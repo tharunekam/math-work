@@ -1,0 +1,136 @@
+name: Verify Delacorte H2
+
+'on':
+  push:
+    branches: ['codex/54d670a7/oeis-a261177-r1-h2']
+    paths:
+      - 'oeis-a261177/proofs/oeis-a261177.R1.H2.lean'
+      - '.github/workflows/verify-a261177-h2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-oeis-a261177-r1-h2
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/codex/54d670a7/oeis-a261177-r1-h2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      OMA_CHECK_GIT_SOURCE: '1'
+      FILE: proofs/oeis-a261177.R1.H2.lean
+      PROOF_SHA256: b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f
+      CHECKER_SHA: 9262036acff8e2056eb6177dca88999801347a0a
+      FC_SHA: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Set up temporary directories
+        run: |
+          set -euo pipefail
+          session="$RUNNER_TEMP/a261177"
+          mkdir -p "$session/evidence"
+          {
+            echo "EVIDENCE=$session/evidence"
+            echo "CHECKER=$session/checker"
+            echo "ELAN_HOME=$session/elan"
+            echo "OMA_FC=$session/fc"
+            echo "MATHLIB_CACHE_DIR=$session/mathlib-cache"
+          } >> "$GITHUB_ENV"
+          echo "$session/elan/bin" >> "$GITHUB_PATH"
+          printf 'Source commit %s\nProof SHA-256 %s\nChecker %s\nFormal Conjectures %s\nMathlib %s\n' \
+            "$GITHUB_SHA" "$PROOF_SHA256" "$CHECKER_SHA" "$FC_SHA" "$MATHLIB_SHA" \
+            | tee "$session/evidence/check.log"
+          df -h "$session" | tee -a "$session/evidence/check.log"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: oeis-a261177/proofs
+
+      - name: Stage and lint the exact proof against the pinned catalog
+        run: |
+          set -euo pipefail
+          exec > >(tee -a "$EVIDENCE/check.log") 2>&1
+          git init -q "$CHECKER"
+          git -C "$CHECKER" remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git -C "$CHECKER" config remote.origin.promisor true
+          git -C "$CHECKER" config remote.origin.partialclonefilter blob:none
+          git -C "$CHECKER" sparse-checkout set --cone tools data
+          git -C "$CHECKER" fetch -q --depth=1 --filter=blob:none origin "$CHECKER_SHA"
+          git -C "$CHECKER" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$CHECKER" rev-parse HEAD)" = "$CHECKER_SHA"
+          cd "$CHECKER"
+          mkdir -p proofs reductions statements
+          git -C "$GITHUB_WORKSPACE" show "$GITHUB_SHA:oeis-a261177/$FILE" > "$FILE"
+          printf '%s  %s\n' "$PROOF_SHA256" "$FILE" | sha256sum --check --strict
+          for dep in reductions/oeis-a261177.R1.lean statements/oeis-a261177.lean; do
+            git show "HEAD:$dep" > "$dep"
+          done
+          jq -e --arg rev "$FC_SHA" '.meta.upstreamCommit == $rev' data/catalog.json
+          python3 -I tools/lint.py "$FILE" data/catalog.json | tee "$EVIDENCE/lint.json"
+
+      - name: Install the pinned Lean toolchain and fetch the Mathlib cache
+        run: |
+          set -euo pipefail
+          exec > >(tee -a "$EVIDENCE/check.log") 2>&1
+          git init -q "$OMA_FC"
+          cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git fetch -q --depth=1 origin "$FC_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$FC_SHA"
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          jq -e --arg rev "$MATHLIB_SHA" '[.packages[] | select(.name == "mathlib") | .rev] == [$rev]' lake-manifest.json
+
+          installer="$RUNNER_TEMP/a261177/installer"
+          mkdir -p "$installer"
+          curl -fsSL --retry 2 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$installer/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 \
+            "$installer/elan.tar.gz" | sha256sum --check --strict
+          tar -xzf "$installer/elan.tar.gz" -C "$installer" elan-init
+          "$installer/elan-init" -y --default-toolchain none --no-modify-path
+          # A fresh runner can see a transient cache download failure.
+          if ! "$ELAN_HOME/bin/lake" exe cache get; then
+            sleep 30
+            "$ELAN_HOME/bin/lake" exe cache get
+          fi
+          "$ELAN_HOME/bin/lean" --version
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_SHA"
+          df -h "$OMA_FC"
+
+      - name: Run the official kernel check and axiom audit
+        run: |
+          set -euo pipefail
+          cd "$CHECKER"
+          bash tools/check.sh "$FILE" "$EVIDENCE/verdict.json" 2>&1 | tee -a "$EVIDENCE/check.log"
+          jq -e '.verdict == "accepted" and .target == "OMA.R_oeis_a261177_R1.H2" and .theorem == "OMA.solution"' \
+            "$EVIDENCE/verdict.json"
+
+      - name: Record the outcome
+        if: always()
+        run: |
+          set -euo pipefail
+          if [[ -s "$EVIDENCE/verdict.json" ]]; then
+            cat "$EVIDENCE/verdict.json" | tee -a "$EVIDENCE/check.log"
+          else
+            echo 'The official checker produced no verdict.' | tee -a "$EVIDENCE/check.log"
+          fi
+          df -h "$RUNNER_TEMP" | tee -a "$EVIDENCE/check.log"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oeis-a261177-r1-h2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/a261177/evidence/
+          if-no-files-found: error
