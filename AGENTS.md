@@ -1,5 +1,7 @@
 # Agent operating instructions
 
+**Latest execution entrypoint:** read NEXT_AGENT_PROMPT.md and FRONTIER_CHECKPOINT.md before continuing. COMPLETION_CHECKLIST.md and COMPLETION_LEDGER.json are the master 31-gate contract. The original-tree exporter is available for the original workspace; its synthetic tests are not original-artifact recovery. Use the existing private repository and no duplicate shared claims.
+
 ## Objective
 
 Drive the two named projects to genuine complete outcomes, not status reports or a PR-count target. Prioritize publication of the already established Suranyi counterexample; attack the remaining central Shallit proof/refutation gap concurrently under verified ownership. Do not change targets.

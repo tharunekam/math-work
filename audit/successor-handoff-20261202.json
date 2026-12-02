@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-02",
+  "scope": "Private archival handoff and synthetic exporter tests, no new mathematical or canonical result",
+  "base_commit": "8e3181f2af37d9416e8d98b320a57f2a0eff6904",
+  "base_tree": "2c7d774ede7e985ab8bb4742517ceddc955654ad",
+  "bundle_blob": "7f74992559e2f703487ab9d4ec5f6188984f828d",
+  "bundle_sha256": "0f0bf19f52d331b9b51f6f986af98d0e2c6edd5f0721fbc796043e3076f96c15",
+  "new_exporter": {
+    "path": "tools/export_original_checkpoint.py",
+    "local_sha256": "0d8e4dfcd9869bbc759c6aff3fd1db5453a6d2fc0dd6f8247b3f160bd4303e6d",
+    "local_git_blob": "0552262cc1649e42457a1cfa3e90f52dd2ef036c",
+    "local_bytes": 8692,
+    "command": "python3 tools/export_original_checkpoint.py --self-test",
+    "exit_code": 0,
+    "stdout": {
+      "self_test": "PASS",
+      "positive": 1,
+      "negative": 5,
+      "actual_original_export": false
+    },
+    "negative_tests": [
+      "count",
+      "byte count",
+      "SHA-256",
+      "missing anchor",
+      "existing output"
+    ],
+    "scope_limit": "Fixture only; original paths, actual counts and original receipts not independently recovered or rechecked."
+  },
+  "original_full_packet_recovered": false,
+  "original_shallit_checkpoint_recovered": false,
+  "new_lean_pass": false,
+  "shared_control_mutations": 0,
+  "new_canonical_submissions": 0,
+  "new_prize_awards": 0
+}

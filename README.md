@@ -1,5 +1,7 @@
 # Math Work — Shallit and Suranyi research handoff
 
+**Latest successor entrypoint: [NEXT_AGENT_PROMPT.md](NEXT_AGENT_PROMPT.md).** This is the complete copy/paste execution handoff. Read [FRONTIER_CHECKPOINT.md](FRONTIER_CHECKPOINT.md) for the detailed current research frontier and [COMPLETION_CHECKLIST.md](COMPLETION_CHECKLIST.md) / [COMPLETION_LEDGER.json](COMPLETION_LEDGER.json) for all 31 evidence gates. The new [original-tree exporter](tools/export_original_checkpoint.py) lets an agent with the original Git objects recover both immutable research trees and validate their contents; it was fixture-tested, not run against the unavailable originals. The existing 73-file recovery bundle remains unchanged. No new proof acceptance or prize award is claimed.
+
 This is the private, durable research branch `research/shallit-suranyi` in `tharunekam/math-work`. It preserves the complete 73-file recovered checkpoint and makes the next-agent instructions and selected exact source files directly browsable. **This is an archival checkpoint, not a canonical mathematical submission, claim transfer, proof acceptance, or prize award.**
 
 ## Start here
