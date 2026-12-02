@@ -2,6 +2,12 @@
 
 Checkpoint date: 2026-12-02 (America/Chicago). Owner: @tharunekam. Destination: private math-work repository, isolated branch handoff/a070251-20261202. This is a research handoff, NOT an upstream proof PR or a completed canonical acceptance.
 
+## Cross-device handoff — final preservation update
+
+All 58 original research archive members are committed as ordinary files on this branch. The additional complete historical review-request draft is also committed as [A070251-review-request.md](A070251-review-request.md), byte-for-byte identical to its Library original (SHA-256 `040f29b0dd765797e7f3a38044248c30f5d467018764e5aa7678c68cb5ee51d9`; Git blob `ff0a797e6e690cbba82de0cff190495731f49b1f`). This is a historical draft, not a request to create a second public issue.
+
+See [ARTIFACT-INDEX.md](ARTIFACT-INDEX.md) for the complete current inventory and clone/replay commands. A new device can start from the Git branch without the prior scratch workspace or Library. The original compressed archive containers and published PDF remain referenced by their immutable digests and original locations; their extracted source and evidence are committed. Do not identify a different PDF copy as the exact published file.
+
 ## 0. Mission and first actions
 
 You are the successor agent responsible for finishing the four positive OEIS A070251 conjecture groups and getting them legitimately registered, checked, reviewed, merged and recognized in lefttosolve2/open-math-agents. In parallel, when and only when a fresh nonoverlapping claim is established, pursue one whole open problem, preferably the fractional 3n+1 cash-prize conjecture. Do not redo solved work, duplicate submissions, or overlap other sessions. Continue useful work while possible. Do not claim ongoing computation between runs. The user's completion requirement is actual upstream merge and catalogue recognition, not a local Lean pass, public issue, fork merge, helper lemma, or finite negative search.

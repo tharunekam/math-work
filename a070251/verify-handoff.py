@@ -22,3 +22,9 @@ if errors:
     raise SystemExit("\n".join(errors))
 print(f"PASS: {len(records)} original payload files match their recorded Git blob hashes and sizes.")
 print("Original manifests are preserved; review and run the pinned proof verification when a new gate requires it.")
+
+# Additional exact historical review draft, separate from the 58 archive members.
+review = (root / "a070251/A070251-review-request.md").read_bytes()
+if len(review) != 32246 or hashlib.sha256(review).hexdigest() != "040f29b0dd765797e7f3a38044248c30f5d467018764e5aa7678c68cb5ee51d9":
+    raise SystemExit("Historical review request: original length or SHA-256 mismatch")
+print("PASS: additional original review-request draft matches its recorded SHA-256.")

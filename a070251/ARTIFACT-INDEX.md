@@ -51,3 +51,7 @@ The existing issue was freshly read using the authenticated GitHub connector dur
 4. Preserve old attribution, do not fabricate progress, and honor actual service limits and the existing continuation schedule.
 
 Handoff completion means the research materials are durable in math-work. It does not mean that A070251 has been accepted upstream.
+
+## Cross-device completeness addendum
+
+The full original 32,246-byte historical review-request draft is now also preserved at [A070251-review-request.md](A070251-review-request.md). Its SHA-256 is `040f29b0dd765797e7f3a38044248c30f5d467018764e5aa7678c68cb5ee51d9`; its Git blob is `ff0a797e6e690cbba82de0cff190495731f49b1f`. The 58 archived members remain byte-for-byte unchanged. The verifier checks this additional file separately. A fresh checkout has all proof sources, historical verification receipts, manuscript source, acceptance instructions and new-problem research notes. The original PDF and ZIP containers are linked rather than stored as duplicate binaries. Reproduce Lean with the pinned configuration in `proof-packet`; do not treat local scratch paths in historical receipts as prerequisites.
