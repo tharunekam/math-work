@@ -1,0 +1,9 @@
+# Start here
+
+Read [HANDOFF.md](HANDOFF.md) first. This is the private continuation branch for the verified A070251 positive proofs and the unreserved fractional 3n+1 research candidate.
+
+Run `python3 verify_checkout.py` from this directory before altering any source. Every original text member of the 37-entry A070251 proof ZIP is now present here, including its original manifest, component proofs, complete combined proof, official wrapper, exact verification receipts, original Apache license and notices. The only filename mapping is original REPRODUCE.md -> a070251/REPRODUCE_ORIGINAL.md; the additional handoff reproduction guide keeps REPRODUCE.md. The original README, checkpoint and submission drafts preserve their historical pre-publication state; they are NOT current status. Do not resubmit. Use HANDOFF.md, STATUS.json, compliance/current-submission-status.md and the existing upstream issue #182985.
+
+The independently reviewed mathematical manuscript and review are exact original text files in manuscript/. The original fractional source audit and proposed method, compliance receipt and registration assessment are committed too. The original PDF, ZIP containers, remaining historical snapshots and PDF builder are referenced in ARTIFACTS.md and preserved in the original attachments/Library; public ZIP/PDF can be restored with restore_artifacts.py and checked against hashes. No proof work needs to restart from scratch. Do not claim a new compiler result or merge based solely on these Git integrity checks.
+
+The user wants successors to execute the next unblocked item, not simply repeat status checks. Respect live fleet coordination, no duplicate submissions, and the project's current registration and submission rules. No claim or authorization is conferred by this branch. Finish with upstream merge evidence and actual accepted scope, then advance to the next eligible whole problem.
