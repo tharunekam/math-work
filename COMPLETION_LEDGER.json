@@ -1,0 +1,463 @@
+{
+  "schema": "math-work-completion-v1",
+  "snapshot_date": "2026-12-02",
+  "snapshot_parent": "e20bf7762fd43643f833f275c676eaf852af7b2b",
+  "repository": "tharunekam/math-work",
+  "branch": "research/shallit-suranyi",
+  "completion_rule": "All applicable gates must pass with evidence. historical_pass is not pass. No percentages or arbitrary PR quotas. If a prize is not offered or finally denied, record actual disposition; never imply payout. External gate decisions require primary records, not a self-authored status label.",
+  "definitions": {
+    "pass": "Current evidence supports the gate.",
+    "historical_pass": "Prior successful formal work reported, but actual source or receipt unavailable; not closed.",
+    "blocked": "Missing necessary artifact/ownership/runtime or mathematical prerequisite.",
+    "pending": "Requires work, review, or external decision; not closed."
+  },
+  "totals": {
+    "pass": 6,
+    "historical_pass": 3,
+    "blocked": 5,
+    "pending": 17
+  },
+  "gates": [
+    {
+      "id": "A01",
+      "lane": "shared",
+      "title": "Private GitHub archive exists and is readable",
+      "status": "pass",
+      "depends_on": [],
+      "evidence": [
+        "audit/completion-audit-20261202.json",
+        "audit/remote-bundle-readback.json"
+      ],
+      "completion_evidence_required": "Private repo, immutable commit/tree, confirmed byte hash and remote readback.",
+      "next_action": "Preserve existing archive and use namespaced checkpoint branches."
+    },
+    {
+      "id": "A02",
+      "lane": "shared",
+      "title": "Recoverable archive restores with complete manifest",
+      "status": "pass",
+      "depends_on": [
+        "A01"
+      ],
+      "evidence": [
+        "audit/recovery-verification.json",
+        "audit/recovery-negative-tests.json",
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Git fsck, exact recovered commit, full manifest coverage, successful and negative tests.",
+      "next_action": "Run bootstrap only for a new clone or changed archive; do not repeat unchanged checks."
+    },
+    {
+      "id": "A03",
+      "lane": "shared",
+      "title": "Persistent execution handoff and continuation configured",
+      "status": "pass",
+      "depends_on": [
+        "A01"
+      ],
+      "evidence": [
+        "AGENTS.md",
+        "EXECUTE_NEXT.md",
+        "HANDOFF.md",
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Actionable runbook and enabled existing continuation; actual original workspace access is a separate gate.",
+      "next_action": "Use single existing schedule; sync progress with successor; no duplicate task."
+    },
+    {
+      "id": "A04",
+      "lane": "shared",
+      "title": "Live ownership and exclusive writer re-established",
+      "status": "blocked",
+      "depends_on": [
+        "A01"
+      ],
+      "evidence": [
+        "MISSING_ARTIFACTS.md",
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Current original root/agent status or explicit exclusive transfer, current protocol/CONTROL and latest backoff receipt; sole coordinator confirmed. No expired-lease assumption.",
+      "next_action": "Recover original SESSION.json and coordinator, or arrange explicit collision-free ownership transfer. No shared GitHub mutations before this."
+    },
+    {
+      "id": "A05",
+      "lane": "shared",
+      "title": "Pinned Lean/checker execution environment available",
+      "status": "blocked",
+      "depends_on": [
+        "A01"
+      ],
+      "evidence": [
+        "STATUS.json",
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Actual Lean version, exact canonical dependency/tool pins, clean isolated workspace and usable checker/cache.",
+      "next_action": "Restore original pinned runtime or prepare authorized clean runtime against current canonical pins. No HOME/shared cache mutation."
+    },
+    {
+      "id": "S01",
+      "lane": "suranyi",
+      "title": "Exact source proposition and complete mathematical witness",
+      "status": "pass",
+      "depends_on": [],
+      "evidence": [
+        "research/suranyi/COUNTEREXAMPLE.md",
+        "audit/source-and-routing-20261202.md"
+      ],
+      "completion_evidence_required": "Exact Conjecture 3, complex Hermitian PSD domain, ordered product and all quantifiers; full explicit contradiction.",
+      "next_action": "Preserve the known m=8,N=2 witness; no optional strengthening."
+    },
+    {
+      "id": "S02",
+      "lane": "suranyi",
+      "title": "Independent exact arithmetic replay",
+      "status": "pass",
+      "depends_on": [
+        "S01"
+      ],
+      "evidence": [
+        "audit/suranyi-exact-replay.json",
+        "research/suranyi/verify_archived_witness.py",
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Exact PSD justification, dense and closed-form arithmetic agree; violation 51,233,976.",
+      "next_action": "No repeated arithmetic unless source or witness changes."
+    },
+    {
+      "id": "S03",
+      "lane": "suranyi",
+      "title": "Recover frozen original formal packet or authorized reconstruction",
+      "status": "blocked",
+      "depends_on": [
+        "A04"
+      ],
+      "evidence": [
+        "MISSING_ARTIFACTS.md",
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Original 19 files/33303 bytes with recorded hashes, original commit f555b9fef6b3149c18a547af40fcb446bf20dc3f, statement/proof, audit, certificate, raw checker verdict and reviews; or explicitly labeled fresh reconstruction with new verification.",
+      "next_action": "Export from original root with tools/recover_suranyi_handoff.py; if irrecoverable, reconstruct under exclusive ownership; never edit frozen bytes."
+    },
+    {
+      "id": "S04",
+      "lane": "suranyi",
+      "title": "Complete formal source-faithfulness and independent review",
+      "status": "historical_pass",
+      "depends_on": [
+        "S03"
+      ],
+      "evidence": [
+        "MISSING_ARTIFACTS.md",
+        "HANDOFF.md"
+      ],
+      "completion_evidence_required": "Actual source bytes; independent restatement of full quantified target, type equality, exact proof/certificate review, attribution and novelty check.",
+      "next_action": "Recover original independent Audit.lean and logs or re-audit fresh reconstructed files."
+    },
+    {
+      "id": "S05",
+      "lane": "suranyi",
+      "title": "Full Lean kernel and axiom verification",
+      "status": "historical_pass",
+      "depends_on": [
+        "A05",
+        "S03",
+        "S04"
+      ],
+      "evidence": [
+        "MISSING_ARTIFACTS.md",
+        "STATUS.json"
+      ],
+      "completion_evidence_required": "Ordinary and strict exact pinned builds of full disproof; exit 0; actual imported exact target/axiom audit; no sorryAx, native_decide or custom axioms; hashes bind receipts to proof.",
+      "next_action": "Accept historical receipts only after byte/pin recovery; rebuild if bytes/pins changed. Do not count auxiliary theorems."
+    },
+    {
+      "id": "S06",
+      "lane": "suranyi",
+      "title": "Unmodified local reference checker acceptance",
+      "status": "historical_pass",
+      "depends_on": [
+        "S05"
+      ],
+      "evidence": [
+        "MISSING_ARTIFACTS.md",
+        "STATUS.json"
+      ],
+      "completion_evidence_required": "Raw accepted checker verdict and trusted nonce audit against actual faithful statement and proof; note whether draft or official statement.",
+      "next_action": "Recover prior raw receipt; repeat only if proof/statement/checker changed. Draft pass is not CI."
+    },
+    {
+      "id": "S07",
+      "lane": "suranyi",
+      "title": "Authorized canonical curation/registration",
+      "status": "pending",
+      "depends_on": [
+        "A04",
+        "S01"
+      ],
+      "evidence": [
+        "audit/source-and-routing-20261202.md",
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Fresh canonical duplicate/novelty checks and actual maintainer-approved route for already-resolved unregistered target; official statement or approved alternative accepted by canonical maintainers.",
+      "next_action": "Use sole writer; preserve honest solved status; no stale open proposal, fake ID, self-approval or unauthorized messages."
+    },
+    {
+      "id": "S08",
+      "lane": "suranyi",
+      "title": "Reviewable immutable publication and canonical full-result PR",
+      "status": "pending",
+      "depends_on": [
+        "A04",
+        "S03",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Allowlisted complete research packet on fenced branch, immutable public proof link where permitted, actual canonical PR URL and exact head; allowed current submission route.",
+      "next_action": "Coordinator publishes only permitted paths; no mixed root push, duplicate PR or early submission. Record fork PR separately."
+    },
+    {
+      "id": "S09",
+      "lane": "suranyi",
+      "title": "Official CI exact-target proof acceptance",
+      "status": "pending",
+      "depends_on": [
+        "S08"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Official per-file accepted verdict tied to current submitted head, exact statement and proof; no unreviewed changes.",
+      "next_action": "Address legitimate failures/reviews with source-bound receipts; recheck changed head."
+    },
+    {
+      "id": "S10",
+      "lane": "suranyi",
+      "title": "Canonical full-result merge and credited resolution",
+      "status": "pending",
+      "depends_on": [
+        "S09"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Canonical repository PR merged=true, actual merge commit and matching proof/credited resolution on canonical main.",
+      "next_action": "Read back official merge and target file; fork/private merge or statement-only merge cannot pass."
+    },
+    {
+      "id": "S11",
+      "lane": "suranyi",
+      "title": "Prize disposition documented",
+      "status": "pending",
+      "depends_on": [
+        "S10"
+      ],
+      "evidence": [
+        "PRIZE_AND_ACCEPTANCE.md"
+      ],
+      "completion_evidence_required": "Current primary-source prize terms or reasoned documented absence of verified offer; if eligible, issuer-approved claim, adjudication and payout evidence.",
+      "next_action": "No verified offer known. Do not invent a claim; pursue only legitimate established entitlement."
+    },
+    {
+      "id": "H01",
+      "lane": "shallit",
+      "title": "Exact source and published GBP 50 offer",
+      "status": "pass",
+      "depends_on": [],
+      "evidence": [
+        "audit/completion-audit-20261202.json",
+        "audit/source-and-routing-20261202.md"
+      ],
+      "completion_evidence_required": "Original slide 32 matrix definition, slide 35 exact morphism and Problem 9 offer; current author-page distinction from Problem 8.",
+      "next_action": "Preserve original coding and published amount; offer is not current eligibility or award."
+    },
+    {
+      "id": "H02",
+      "lane": "shallit",
+      "title": "Recover latest full Shallit research/checkpoint",
+      "status": "blocked",
+      "depends_on": [
+        "A04"
+      ],
+      "evidence": [
+        "MISSING_ARTIFACTS.md",
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Original e18c819428c480ecf0e5b8029b154f3253595bfc, 1208 files/428 source bindings, source manifest and latest ownership/task state; or documented exclusive handoff using available evidence.",
+      "next_action": "Retrieve original checkpoint and current owner notes before resuming central deductions. Earlier 45-file archive is not latest full checkpoint."
+    },
+    {
+      "id": "H03",
+      "lane": "shallit",
+      "title": "Complete proof or genuine exact counterexample",
+      "status": "blocked",
+      "depends_on": [
+        "H01",
+        "H02"
+      ],
+      "evidence": [
+        "HANDOFF.md",
+        "MISSING_ARTIFACTS.md"
+      ],
+      "completion_evidence_required": "Proof for every k>=0,n>=1, or actual original-coding nonzero integer kernel of singular H_n(k), not modular zero/recoding/auxiliary classifier.",
+      "next_action": "Under exclusive ownership attack critical extra row and D|g^2/integral predictor frontier; one exact original singular witness suffices. Do not extend generic finite sweeps."
+    },
+    {
+      "id": "H04",
+      "lane": "shallit",
+      "title": "Independent full mathematical and source review",
+      "status": "pending",
+      "depends_on": [
+        "H03"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Complete review of all proof dependencies or exact witness replay; primary source correspondence, novelty and honest authorship; no hidden hypothesis.",
+      "next_action": "Use separate reviewer; verify least-singular-order and square/overlap dependencies if that route is used."
+    },
+    {
+      "id": "H05",
+      "lane": "shallit",
+      "title": "Full source-faithful Lean verification",
+      "status": "pending",
+      "depends_on": [
+        "A05",
+        "H03",
+        "H04"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Full AllNonzero theorem or negation with exact source type; strict pinned build, independent imported audit and admissible axioms; no sorryAx/native_decide/custom axioms.",
+      "next_action": "Reuse verified auxiliary files only when exact bytes/pins match; do not equate auxiliary proofs to solution."
+    },
+    {
+      "id": "H06",
+      "lane": "shallit",
+      "title": "Unmodified local reference checker acceptance",
+      "status": "pending",
+      "depends_on": [
+        "H05"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Raw accepted checker verdict bound to full exact target, statement, proof and pins.",
+      "next_action": "Run applicable checker with actual proof; no fabricated or inherited receipts."
+    },
+    {
+      "id": "H07",
+      "lane": "shallit",
+      "title": "Valid canonical registration/statement",
+      "status": "pending",
+      "depends_on": [
+        "A04",
+        "H01"
+      ],
+      "evidence": [
+        "audit/completion-audit-20261202.json"
+      ],
+      "completion_evidence_required": "Fresh no-duplicate/current-open check; permitted proposal route if still open, genuine independent approvals and review window, accepted faithful Lean statement; if solved before registration, honest curation instead.",
+      "next_action": "Coordinator checks current protocol. Do not reopen old proposal if problem now resolved. Registration may run in parallel with proof."
+    },
+    {
+      "id": "H08",
+      "lane": "shallit",
+      "title": "Reviewable canonical full-result submission",
+      "status": "pending",
+      "depends_on": [
+        "A04",
+        "H04",
+        "H05",
+        "H06",
+        "H07"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Complete result PR URL, exact head and allowed lease/route, only intended files, immutable proof links.",
+      "next_action": "Submit through authorized canonical procedure and current batch/queue rules; do not double submit."
+    },
+    {
+      "id": "H09",
+      "lane": "shallit",
+      "title": "Official CI and reviewer acceptance",
+      "status": "pending",
+      "depends_on": [
+        "H08"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Official full proof checker accepted per file and head, legitimate review concerns answered.",
+      "next_action": "If proof or statement changes, reopen affected verification gates."
+    },
+    {
+      "id": "H10",
+      "lane": "shallit",
+      "title": "Canonical full-result merge and credited resolution",
+      "status": "pending",
+      "depends_on": [
+        "H09"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Canonical PR merged=true, actual merge SHA and exact proof on canonical main; credited resolution.",
+      "next_action": "Read back merged proof and official status; no fork or private merge substitution."
+    },
+    {
+      "id": "H11",
+      "lane": "shallit",
+      "title": "Current prize eligibility, novelty and claim route",
+      "status": "pending",
+      "depends_on": [
+        "H01"
+      ],
+      "evidence": [
+        "audit/completion-audit-20261202.json",
+        "PRIZE_AND_ACCEPTANCE.md"
+      ],
+      "completion_evidence_required": "Current offer validity, exact terms/eligibility, disclosure of AI assistance and contributors, issuer-approved claim process, novelty; not inferred from other prizes.",
+      "next_action": "Research terms, prepare a claim evidence packet, refresh eligibility at completion. No external emails/posts without required authorization."
+    },
+    {
+      "id": "H12",
+      "lane": "shallit",
+      "title": "Legitimate complete-result prize claim submitted",
+      "status": "pending",
+      "depends_on": [
+        "H10",
+        "H11"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Authorized issuer-channel submission with exact source, complete proof, independent review, verification/merge links and attribution; dated submission receipt.",
+      "next_action": "Obtain any missing external communication authorization; do not claim prize on partial research."
+    },
+    {
+      "id": "H13",
+      "lane": "shallit",
+      "title": "Issuer adjudication and award evidence",
+      "status": "pending",
+      "depends_on": [
+        "H12"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Actual issuer decision, amount/currency and claimant; if legitimately declined, document reason without declaring prize awarded.",
+      "next_action": "Respond to legitimate questions and preserve issuer decision. A denial is not an award."
+    },
+    {
+      "id": "H14",
+      "lane": "shallit",
+      "title": "Payout confirmed or final documented disposition",
+      "status": "pending",
+      "depends_on": [
+        "H13"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "Actual payment confirmation if awarded; if no payment is owed, explicit final adjudication/disposition, not fabricated receipt.",
+      "next_action": "Follow issuer instructions; record payout separately and avoid collecting unnecessary financial credentials."
+    },
+    {
+      "id": "Z01",
+      "lane": "shared",
+      "title": "Final independent completion audit and archive",
+      "status": "pending",
+      "depends_on": [
+        "S10",
+        "S11",
+        "H10",
+        "H14"
+      ],
+      "evidence": [],
+      "completion_evidence_required": "All applicable gates backed by immutable evidence; proof and receipts in private archive; both canonical full-result merges and honest prize outcomes, no unresolved blockers or duplicate claims.",
+      "next_action": "Audit every gate; only then declare completion and retire the single continuation if appropriate."
+    }
+  ]
+}
