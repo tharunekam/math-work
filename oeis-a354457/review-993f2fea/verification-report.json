@@ -1,0 +1,71 @@
+{
+  "target": "oeis-a354457",
+  "lane": "independent verification only; existing development and submission ownership retained",
+  "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+  "proof_bytes": 40470,
+  "source_commit": "029c92c59bce1693125e2ac10ec09b12878b7671",
+  "source_path": "oeis-a354457/proofs/oeis-a354457.lean",
+  "coordination_issue": "https://github.com/tharunekam/math-work/issues/4",
+  "source_reviews": [
+    {
+      "reviewer_id": "/root/claims_audit",
+      "problem_id": "oeis-a354457",
+      "proof_file": "oeis-a354457.lean",
+      "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+      "source_url": "https://oeis.org/A354457",
+      "source_conjecture": "Jon E. Schoenfield conjectured that the two least attainable values coincide for every integer n ≥ 2.",
+      "scope": "All integers n ≥ 2. The fixed-product result compares the feasible values m themselves and implies the equality of minima.",
+      "source_fidelity": "pass",
+      "forbidden_tokens_observed": [],
+      "source_inspection": "No sorry, added axiom declarations, native_decide, or unsafe commands were observed in the reviewed proof source.",
+      "factor_reconstruction": "Given 2n distinct positive integers with product m², the proof constructs two disjoint sets of n positive integers, each with product m. The construction may replace the original factors. For example, {1,4,9,25} has product 30² and all its pair products are squares, while 1 × 30 = 2 × 15 gives a valid replacement.",
+      "nonempty_minima": "For each n ≥ 2, the 2n distinct squares 1² through (2n)² have product ((2n)!)². This supplies an admissible square root m = (2n)!. The fixed-product implication supplies two disjoint n-element sets at the same m. Each feasible set of natural numbers therefore has a least element.",
+      "fresh_kernel_verdict": "pending",
+      "upstream_acceptance": "unconfirmed"
+    },
+    {
+      "problem_id": "oeis-a354457",
+      "reviewer_id": "/root/math_work_audit",
+      "proof_file": "oeis-a354457.lean",
+      "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+      "source_review": "pass",
+      "exact_statement": {
+        "registered": "∀ n : ℕ, 2 ≤ n → OMA.S_oeis_a354457.a n = OMA.S_oeis_a354457.b n",
+        "final_declaration": "theorem OMA.solution : type_of% @OMA.S_oeis_a354457.main",
+        "assessment": "The proof handles every n ≥ 2. It proves that the two sets of admissible products coincide, then applies congrArg sInf. The forward implication uses a disjoint union of two n-element sets. The converse constructs two disjoint n-element sets for each admissible square root m. The latter sets can contain factors outside the original set."
+      },
+      "construction": {
+        "compression": "Downward compression preserves the cardinality 2n and weakly decreases each coordinate sum. Among feasible sets of the same cardinality it minimizes total coordinate weight. Replacing a vector by a missing lower vector would strictly reduce that weight.",
+        "rounding": "The proof peels pairs of vectors from the finite downset. A balanced orientation of their coordinate differences places one vector from each pair into each of two disjoint n-element rows. In each coordinate the row sums differ by at most one, so each row sum is at most the ceiling of half the compressed sum.",
+        "inflation": "The original coordinate sum equals twice the target exponent. Compression and rounding therefore put the two row sums at or below that target. A collision-free increment or exchange preserves disjointness and both cardinalities while decreasing the total remaining deficit. Induction yields two rows with each coordinate sum equal to the target.",
+        "arithmetic_bridge": "The proof indexes the primes dividing m or any original factor. Encoding a positive integer records its exponents at those primes. Decoding recovers every original factor and m because their full prime supports are covered. Conversely, encoding any decoded vector recovers that vector because the primes are distinct. Thus decoding preserves the cardinalities and disjointness of the constructed rows. Its multiplicativity sends each coordinate-sum vector to the product of its row, exactly m. All decoded factors are positive."
+      },
+      "scope_example": "For n = 2 the set {1, 2, 3, 24} has product 12² and no pair within it has product 12. The two disjoint sets {1, 12} and {2, 6} demonstrate the conclusion for this m.",
+      "source_integrity": {
+        "forbidden_tokens_found": [],
+        "checked_tokens": [
+          "sorry",
+          "sorryAx",
+          "admit",
+          "axiom",
+          "native_decide",
+          "unsafe",
+          "extern"
+        ],
+        "imported_statement": "The registered statement contains the customary placeholder. The only reference to its main theorem in the submitted proof is type_of% in the final declaration."
+      },
+      "dynamic_checker": "pending at the time of this review",
+      "upstream_status": "unconfirmed"
+    }
+  ],
+  "fresh_official_check": {
+    "status": "running",
+    "runtime": "Lean 4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checker_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+    "checker_repository_head": "9262036acff8e2056eb6177dca88999801347a0a"
+  },
+  "upstream_pr": null,
+  "upstream_merge_confirmed": false
+}
