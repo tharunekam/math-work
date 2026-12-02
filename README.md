@@ -1,7 +1,40 @@
-# Math Work
+# Math Work — Shallit and Suranyi research handoff
 
-Private research archive and reproducible verification workspace.
+This is the private, durable research branch `research/shallit-suranyi` in `tharunekam/math-work`. It preserves the complete 73-file recovered checkpoint and makes the next-agent instructions and selected exact source files directly browsable. **This is an archival checkpoint, not a canonical mathematical submission, claim transfer, proof acceptance, or prize award.**
 
-Use dedicated research branches for each project. Preserve source statements, immutable proof artifacts, exact verification receipts, ownership handoffs, and publication/prize evidence. A commit or merge here is a private archival milestone, not canonical acceptance or prize recognition.
+## Start here
 
-The initial dual-project branch is `research/shallit-suranyi`. Read its `HANDOFF.md`, `MISSING_ARTIFACTS.md` and recovery index before execution.
+1. Read [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md), [STATUS.json](STATUS.json), and [MISSING_ARTIFACTS.md](MISSING_ARTIFACTS.md). The original handoff was written before this private repository existed; **the destination in AGENTS.md supersedes its older proposed repository name.** Its mathematical details, historical receipts, ownership cautions and source hashes remain preserved.
+2. Restore the complete [recovery bundle](recovery/open-math-handoff.bundle) directly from this Git clone. No human download is needed.
+3. Recover the original full research workspace or explicitly coordinate an exclusive handoff. Keep Suranyi publication and Shallit's cash-prize mathematics moving in parallel without interfering with existing owners.
+
+## Exact restore commands
+
+From a persistent authenticated Git workspace:
+
+```bash
+git clone --single-branch --branch research/shallit-suranyi https://github.com/tharunekam/math-work.git
+cd math-work
+printf '%s  %s\n' '0f0bf19f52d331b9b51f6f986af98d0e2c6edd5f0721fbc796043e3076f96c15' recovery/open-math-handoff.bundle | sha256sum -c -
+git bundle verify recovery/open-math-handoff.bundle
+git clone --branch main "$(pwd)/recovery/open-math-handoff.bundle" ../math-work-recovered
+cd ../math-work-recovered
+test "$(git rev-parse HEAD)" = d61cdc92cb8591a052549f93dd85cf6d58b40f26
+git fsck --full
+sha256sum -c SHA256SUMS
+```
+
+The archived bundle contains all 73 files from the local recovery commit, including the 72-entry source manifest, two original Shallit archives, expanded earlier proof/review/receipt sources, exact supplementary Suranyi scripts, and the recovery exporter. The root handoff and selected source files in this branch duplicate exact verified blobs for convenience.
+
+**Important limitation:** the bundle is the complete *recovered* package, not the original full research workspace. The original 19-file Suranyi formal proof packet and the later 1,208-file Shallit checkpoint are not available here. Their expected immutable hashes and locations are documented in the missing-artifact ledger. Do not claim they have been recovered, recompiled or accepted.
+
+## Research priorities
+
+| Lane | Mathematical status | Formal status | Canonical/prize status |
+| --- | --- | --- | --- |
+| Masoumi matrix Suranyi conjecture | Complete counterexample | Prior full Lean and local checker passed; original sources to recover | Canonical routing, CI, submission and merge unconfirmed; no verified prize |
+| Shallit integer Hankel determinants | Open | Prior auxiliary Lean results only | Canonical completion pending; published GBP 50 offer, not awarded |
+
+See [research/suranyi/COUNTEREXAMPLE.md](research/suranyi/COUNTEREXAMPLE.md) for the exact human disproof and [PRIZE_AND_ACCEPTANCE.md](PRIZE_AND_ACCEPTANCE.md) for the submission and prize gates. Always refresh external rules and ownership with the authorized coordinator before shared publication.
+
+Continue durable branch checkpoints for each new mathematical result, receipt and authorized publication milestone. Never make a private archive merge stand in for official acceptance.
