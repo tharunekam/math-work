@@ -1,0 +1,20 @@
+A350417.Event.concreteCalendar {n H : ℕ} (small : n < 64) : CalendarSpec n H
+A350417.Event.CalOK.post_width_le {n t F : ℕ} {c : ℕ → ℕ} (ok : CalOK n t F c) (S : Finset ℕ)
+  (bounds : ∀ s ∈ S, 0 < s ∧ s ≤ n) (fill : ∑ s ∈ S, s = F) {k : ℕ} (positive : 0 < k) : addRelease c t S (t + k) ≤ n
+A350417.Event.packCal_addRelease {n t : ℕ} (c : ℕ → ℕ) (S : Finset ℕ) (bounds : ∀ s ∈ S, 0 < s ∧ s ≤ n) :
+  packCal n t (addRelease c t S) = packCal n t c + sizeCal S
+A350417.Event.packed_firstDigit {n t F u : ℕ} {c : ℕ → ℕ} (ok : CalOK n t F c) (small : n < 64) (S : Finset ℕ)
+  (bounds : ∀ s ∈ S, 0 < s ∧ s ≤ n) (fill : ∑ s ∈ S, s = F) (step : t < u) (pos : 0 < addRelease c t S u)
+  (gap : ∀ (j : ℕ), t < j → j < u → addRelease c t S j = 0) :
+  Numeric.firstDigit (n + 1) (packCal n t c + sizeCal S) = u - t
+A350417.Event.packed_advance {n t F u : ℕ} {c : ℕ → ℕ} (ok : CalOK n t F c) (small : n < 64) (S : Finset ℕ)
+  (bounds : ∀ s ∈ S, 0 < s ∧ s ≤ n) (fill : ∑ s ∈ S, s = F) (step : t < u)
+  (gap : ∀ (j : ℕ), t < j → j < u → addRelease c t S j = 0) :
+  have z := packCal n t c + sizeCal S;
+  have shifted := z / 64 ^ (u - t);
+  shifted % 64 = addRelease c t S u ∧ shifted - shifted % 64 = packCal n u (addRelease c t S)
+A350417.Event.packed_terminal_iff {n t F H : ℕ} {c : ℕ → ℕ} (ok : CalOK n t F c) (small : n < 64) (hn : 0 < n)
+  (S : Finset ℕ) (bounds : ∀ s ∈ S, 0 < s ∧ s ≤ n) (fill : ∑ s ∈ S, s = F) :
+  (∀ (j : ℕ), t < j → j < H → addRelease c t S j = 0) ↔ H ≤ t + Numeric.firstDigit (n + 1) (packCal n t c + sizeCal S)
+'A350417.Event.concreteCalendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A350417.Event.CalendarClient.initial_width_61' depends on axioms: [propext, Classical.choice, Quot.sound]
