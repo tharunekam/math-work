@@ -1,0 +1,68 @@
+PRIMITIVE GAUSSIAN FERMAT-CATALAN CONSTRUCTION
+Candidate for Ed Pegg Jr.'s historical challenge, 2026-12-02
+
+1. Statement and exact arithmetic
+Let X=26823*i, Y=1451071247740792*(1-i), Z=24216156455*i,
+where i^2=-1. Then
+X^7+Y^2=Z^3.
+
+Put u=26823, v=1451071247740792, w=24216156455.
+u^7=9989677021949269243835780321847
+2*v^2=4211215532040037903928041574528
+w^3=14200892553989307147763821896375
+The first two integers add exactly to the third.
+Since i^7=i^3=-i and (1-i)^2=-2i, multiplying the scalar
+identity by -i gives the stated Gaussian identity.
+
+2. Primitive nonunits
+The multiplicative Gaussian norm N(a+bi)=a^2+b^2 gives
+N(X)=719473329
+N(Y)=4211215532040037903928041574528
+N(Z)=586422233453038167025
+Each is greater than one, so all three bases are nonzero nonunits.
+The gcd of each pair of these positive integer norms equals 1.
+If a Gaussian integer divides two bases, its norm divides both
+integer norms by multiplicativity. That norm must be 1, making
+the Gaussian divisor a unit. Thus each pair is coprime.
+The attached Lean source also exhibits exact Gaussian Bezout
+certificates.
+
+3. Exponents
+1/7+1/2+1/3=41/42<1.
+
+4. Finite exclusion (not absolute novelty)
+The accompanying Lean certificate lists 20 specific comparison
+displays (11 Gaussian and 9 classical nonunit identities).
+The maximum norm of their powered terms is 814643906939963190206891401201, less
+than 10^40. The norm of X^7 is 99793647002861220745677793254810474512140524850028674905491409, greater than 10^40.
+Multiplication by a Gaussian unit, simultaneous conjugation and
+permutation preserve the multiset of norms of the signed powered
+terms, so the candidate cannot be equivalent to any of those 20
+displays under these operations. This is a finite exclusion
+result, not a classification, a proof of historical priority,
+or a solution to the general finiteness conjecture.
+
+5. Reproduction and provenance
+Construction specializes Poonen, Schaefer and Stoll, arXiv:math/0508174,
+equation (7.4), a=-30, b=272, point (4:-20:1).
+https://arxiv.org/abs/math/0508174
+Search and formalization used AI assistance.
+The previously independently replayed Lean 4.33.1 certificate
+proves PeggCandidate.Standard.full_construction using Mathlib
+GaussianInt and IsCoprime. Pinned Lean commit:
+819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Pinned Mathlib commit: 0df444a360eaa60ab8c11dca51a86af692955474
+SHA-256 of exact attached GaussianFermatCatalanMathlib.lean:
+63cc9bf5563056039bc848c58f4f8e044bf08d3166cd61b46f2de4dcf3a15076
+A prior replay passed with only propext, Classical.choice, Quot.sound.
+Exact integer arithmetic, norm gcds, and finite norm bounds were
+rechecked on 2026-12-02. The source hash was matched to the
+previously verified proof; no new Lean kernel run is claimed.
+
+Full source and derivation archive:
+https://github.com/tharunekam/open-math-agents/tree/af37edf38d1993992f8352f564ee260939e8edfd/research/gaussian-fermat-catalan-identity
+Public complete Mathlib proof and review request:
+https://github.com/lefttosolve2/open-math-agents/issues/183494
+
+Historical priority and the continuing validity of the $10 offer
+are questions for the organizer; neither is asserted as settled.
