@@ -1,3 +1,7 @@
+# Current successor checkpoint
+
+**Start with [HANDOFF_EXECUTION.md](HANDOFF_EXECUTION.md).** This isolated handoff branch preserves every file from the earlier private archive, adds fresh recovery reconciliation and a tested exact critical-border oracle. The full original later source trees remain unrecovered. All earlier documentation below is retained for provenance; use the new branch name in HANDOFF_EXECUTION.md for cloning.
+
 # Math Work — Shallit and Suranyi research handoff
 
 **Latest successor entrypoint: [NEXT_AGENT_PROMPT.md](NEXT_AGENT_PROMPT.md).** This is the complete copy/paste execution handoff. Read [FRONTIER_CHECKPOINT.md](FRONTIER_CHECKPOINT.md) for the detailed current research frontier and [COMPLETION_CHECKLIST.md](COMPLETION_CHECKLIST.md) / [COMPLETION_LEDGER.json](COMPLETION_LEDGER.json) for all 31 evidence gates. The new [original-tree exporter](tools/export_original_checkpoint.py) lets an agent with the original Git objects recover both immutable research trees and validate their contents; it was fixture-tested, not run against the unavailable originals. The existing 73-file recovery bundle remains unchanged. No new proof acceptance or prize award is claimed.
