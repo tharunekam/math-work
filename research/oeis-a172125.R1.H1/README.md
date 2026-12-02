@@ -29,3 +29,7 @@ Git blob: `6b8fc92bac20bd9874baf8890d591dc1a9fd5e69`.
 Lean v4.33.1; formal-conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. The canonical checker and prerequisites are unmodified.
 
 Claim: `oeis-a172125.R1.H1`; desk lease `123cb426-0001-4338-8c53-a30093879573`. Other sessions should leave this exact target to the owner above.
+
+## Reproduce the independent arithmetic audit
+
+With Python and `python-flint` installed, run `python audit.py --output static-audit-portable.json` from this directory. Alternatively supply a Lean source path and `--witnesses` path. This checks the source numerals, complete Lucas identities, backward certificate dependencies, and all 100 product witnesses. It does not replace Lean compilation or the official axiom audit.
