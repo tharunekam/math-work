@@ -38,3 +38,7 @@ The archived bundle contains all 73 files from the local recovery commit, includ
 See [research/suranyi/COUNTEREXAMPLE.md](research/suranyi/COUNTEREXAMPLE.md) for the exact human disproof and [PRIZE_AND_ACCEPTANCE.md](PRIZE_AND_ACCEPTANCE.md) for the submission and prize gates. Always refresh external rules and ownership with the authorized coordinator before shared publication.
 
 Continue durable branch checkpoints for each new mathematical result, receipt and authorized publication milestone. Never make a private archive merge stand in for official acceptance.
+
+## Executable continuation and latest audit
+
+Start with [EXECUTE_NEXT.md](EXECUTE_NEXT.md). Run `python3 tools/verify_recovery.py --restore ../math-work-recovered` in an authenticated clone to verify and restore the exact archive; run `python3 research/suranyi/verify_archived_witness.py` for the known full exact arithmetic disproof. Both tools were tested locally, with actual receipts in [audit/](audit/). [Source and routing audit](audit/source-and-routing-20261202.md) records the current public rules and prize limitations. A remote archive readback verified the actual bundle bytes against the recorded SHA-256. No new Lean, canonical or prize receipt is claimed.
