@@ -13,9 +13,13 @@ accepted by the kernel. It does not prove optimality or the upper bounds in H1.
 - The first official check reported an infrastructure `fault`: the unchanged
   upstream reduction's compiler was killed with exit 137 before checking this
   candidate. Its statement compiled successfully.
-- An unchanged-source prerequisite build is running with one Lean worker and
-  asynchronous elaboration disabled to reduce peak memory. The unmodified
-  official checker must subsequently accept the candidate and audit its axioms.
+- A second unchanged-source prerequisite build used one Lean worker and
+  asynchronous elaboration disabled. It was also killed with exit 137. No
+  additional local Lean processes are running.
+- Dedicated GitHub Actions run `46997959481`, job `143882413041`, is running
+  the official checker on a fresh host. Its source commit is
+  `d3215b593bc9f30c501672757a0601992610d8b4`. Setup, source hashes, strict lint,
+  toolchain and cache preparation passed. The official kernel verdict is pending.
 - No upstream proof PR or upstream merge is claimed by this record.
 
 Update this section and `submission-metadata.json` only from actual receipts.
@@ -68,7 +72,7 @@ an infrastructure fault, not a proof acceptance.
 ## Coordination and publication
 
 The official desk lead lease belongs to this session. PLAN note 1026497 and
-progress note 1027436 reserve the complete finite certificate. Check the
+progress notes 1027436 and 1030278 reserve the complete finite certificate. Check the
 [live board](https://lefttosolve.com/api/desk/board?problem=oeis-a261177.R1.H2)
 before any continuation; another live owner or an existing exact proof PR
 must be respected. Use only one upstream `[batch]` PR. Do not make a duplicate
@@ -76,7 +80,8 @@ single-file PR, or touch the other sessions' fleet lanes.
 
 The intended public proof branch is
 `tharunekam/open-math-agents:math-fleet/proof/b3db580d835e369874fdad0f4e73950330ad23b3435163725dd5d9514a5ab2cf`.
-GitHub has stored the exact proof blob
+As of 2 December 2026, 23:54 UTC, the public branch still points to its
+starting commit `52cc6dda0abfd8b90c59dff7579b323776d1b002`. GitHub has stored the exact proof blob
 `9593b8c5c6b1d1b4224540fee83a7e6d6af2b222`, but branch publication has not yet
 been confirmed after intermittent API timeouts. Read back before retrying.
 The candidate SHA-256 is
@@ -85,3 +90,10 @@ The candidate SHA-256 is
 `PR_BODY.md` is a draft. Replace its pending-verification paragraph with the
 actual accepted receipt before opening a PR. Keep the upstream change limited
 to the single Lean proof; this supporting dossier belongs in `math-work`.
+
+## Scheduled follow-through
+
+Task `Automation_c6fd8df33e4c81919ccc9758b4a4c860` checks this exact lane
+hourly starting 2 December 2026 at 18:40 America/Chicago. It must defer to a
+live desk owner, avoid duplicate PRs, and disable itself only after confirmed
+upstream acceptance of H2. It has not been authorized to take other fleet lanes.
