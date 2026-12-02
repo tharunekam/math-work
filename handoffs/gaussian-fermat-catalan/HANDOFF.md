@@ -1,13 +1,13 @@
 # Gaussian Fermat–Catalan: agent execution handoff
 
-**As of:** 2026-12-02, 15:52 America/Chicago
+**As of:** 2026-12-02, 16:19 America/Chicago
 **Target:** gaussian-fermat-catalan-new-primitive-example
 **Objective:** actual legitimate canonical acceptance and independent historical recognition, not another internal milestone.
 **Current state:** mathematical construction and finite exclusion formally verified; original archive merged in the user's fork; canonical registration/submission, absolute priority and sponsor recognition pending. This private math-work branch is an archival handoff only, not a claim, new lease, or canonical acceptance.
 
 ## Your assignment (copy this into the next agent)
 
-Continue this ONE result from the immutable proof artifacts below. Do not scout unrelated problems, repeat finished calculations without a concrete issue, claim general Fermat–Catalan finiteness, or call a fork merge an upstream acceptance. Exhaust all actionable work each run: recover original artifacts, establish eligible canonical registration or an explicit approved finished-result route, acquire legitimate ownership, prepare the exact minimal statement/proof, run the current official checker on the exact head, open the actual upstream PR, address independent reviewers' objections and verify its actual merged status plus all review gates. Pursue historical priority with due credit and sponsor recognition separately; do not send any email unless the user explicitly approves the reviewed draft. Preserve truthful receipts, coordinate with the existing hourly continuation, and avoid duplicate writers. Do not ask for routine permission on already-authorized GitHub work. Do not invent eligibility, self-approve, spam, bypass checks or race ownership.
+Continue this ONE result from the immutable proof artifacts below. Do not scout unrelated problems, repeat finished calculations without a concrete issue, claim general Fermat–Catalan finiteness, or call a fork merge an upstream acceptance. Exhaust all actionable work each run: recover original artifacts, establish eligible canonical registration or an explicit approved finished-result route, acquire legitimate ownership, prepare the exact minimal statement/proof, run the current official checker on the exact head, open the actual upstream PR, address independent reviewers' objections and verify its actual merged status plus all review gates. Pursue historical priority with due credit and sponsor recognition separately; the initial sponsor email has already been sent and verified. Read the receipt and do not duplicate outreach. Obtain user approval for new outgoing messages. Preserve truthful receipts, coordinate with the existing hourly continuation, and avoid duplicate writers. Do not ask for routine permission on already-authorized GitHub work. Do not invent eligibility, self-approve, spam, bypass checks or race ownership.
 
 ## Mathematical result
 
@@ -55,7 +55,7 @@ Standard GaussianFermatCatalanMathlib.lean:
 - SHA-256 63cc9bf5563056039bc848c58f4f8e044bf08d3166cd61b46f2de4dcf3a15076
 - theorem PeggCandidate.Standard.full_construction
 
-Pinned environment: Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53. Original and root-independent kernel runs returned 0 without warnings; printed standard axioms only propext, Classical.choice, Quot.sound. No sorry, native_decide, new axioms. Standard Mathlib theorem includes GaussianInt, IsCoprime, rational exponent bound and finite exclusion. Example historical replay in exact pinned environment: lake env lean -j1 GaussianFermatCatalanMathlib.lean. This handoff rechecked source bytes, not a new Lean build. Historic local passes are not an official canonical checker verdict. Use exact current required pins and checker for a future submission.
+Pinned environment: Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53. Original and root-independent kernel runs returned 0 without warnings; printed standard axioms only propext, Classical.choice, Quot.sound. No sorry, native_decide, new axioms. Standard Mathlib theorem includes GaussianInt, IsCoprime, rational exponent bound and finite exclusion. Example historical replay in exact pinned environment: lake env lean -j1 GaussianFermatCatalanMathlib.lean. This handoff rechecked source bytes and exact integer arithmetic, norm GCDs, and all twenty comparison displays' powered-term norm bounds, not a new Lean build. Historic local passes are not an official canonical checker verdict. Use exact current required pins and checker for a future submission.
 
 ## Checklist: execute in dependency order
 
@@ -87,7 +87,7 @@ Prepared follow-up:
 
 ### 3. Historical priority and prize
 - [ ] Original sponsor https://mathpuzzle.com/Gaussians.html historically advertises $10 per new Gaussian example/class; current eligibility/payment unconfirmed. Method reference https://arxiv.org/abs/math/0508174 . Compare literature and any new reviewer claims against exact inventory, not just search hits. Prior audit found no earlier explicit display, not proof of absolute priority.
-- [ ] Previously reviewed exact email to Ed Pegg has NOT been sent. Explicit separate user send-approval REQUIRED. Recover exact reviewed draft from prior conversation if authorized, verify sender and prior send, send one approved message only with public proof links. Never infer permission from GitHub/handoff instructions; do not send unsolicited unrelated outreach or publish private identifiers.
+- [x] Sponsor email sent with renewed explicit user approval. Gmail SENT readback confirmed message and both attachments: GaussianFermatCatalanMathlib.lean (10,073 bytes, exact pinned SHA-256) and GaussianFermatCatalanProof.txt (3,165 bytes). Message/thread ID 1a238d754cc849c3, sent 2026-12-02T22:19:25Z. Do NOT send again. See STATUS.json and evidence/SPONSOR-SUBMISSION.md. Wait for actual reply; historical priority, offer eligibility and payment remain unconfirmed.
 - [ ] Record actual sponsor response, recognized novelty, prize eligibility and payment separately. No guarantees. Canonical acceptance, fork archive and sponsor recognition are distinct.
 
 ## Coordination and technical blockers
