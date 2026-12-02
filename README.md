@@ -13,3 +13,5 @@ The initial dual-project branch is `research/shallit-suranyi`. Read its `HANDOFF
 **[AGENT_HANDOFF_PROMPT.md](AGENT_HANDOFF_PROMPT.md)** — full copy-paste prompt and expanded completion plan for successor agents.
 
 The complete original Lean proof packet text and historical verifier records are preserved under [work/a070251-fractional-3n1/](work/a070251-fractional-3n1/). This research-archive branch does not indicate an upstream accepted PR or mathematical prize.
+
+**[ORIGINAL_CHAT_HANDOFF_PROMPT.md](ORIGINAL_CHAT_HANDOFF_PROMPT.md)** — original concise chat handoff, preserved separately from the expanded successor prompt.

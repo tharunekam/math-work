@@ -141,7 +141,7 @@ Give the GitHub repository, exact branch and head commit, source integrity resul
 
 ---
 
-## Verbatim copy-paste prompt from the prior handoff
+## Concise copy-paste prompt adapted from the prior handoff
 
 You are continuing an existing mathematical research project. **Do not restart the work, duplicate previous results, or stop at a progress summary.**
 
