@@ -1,6 +1,6 @@
 # Start here
 
-Read [HANDOFF.md](HANDOFF.md) first. This is the private continuation branch for the verified A070251 positive proofs and the unreserved fractional 3n+1 research candidate.
+Read [HANDOFF.md](HANDOFF.md) first. The [CHECKPOINT_INTEGRITY.md](CHECKPOINT_INTEGRITY.md) and [PARENT_TREE_INDEX.json](PARENT_TREE_INDEX.json) record the exact Git readback and remaining optional artifacts. This is the private continuation branch for the verified A070251 positive proofs and the unreserved fractional 3n+1 research candidate.
 
 Run `python3 verify_checkout.py` from this directory before altering any source. Every original text member of the 37-entry A070251 proof ZIP is now present here, including its original manifest, component proofs, complete combined proof, official wrapper, exact verification receipts, original Apache license and notices. The only filename mapping is original REPRODUCE.md -> a070251/REPRODUCE_ORIGINAL.md; the additional handoff reproduction guide keeps REPRODUCE.md. The original README, checkpoint and submission drafts preserve their historical pre-publication state; they are NOT current status. Do not resubmit. Use HANDOFF.md, STATUS.json, compliance/current-submission-status.md and the existing upstream issue #182985.
 

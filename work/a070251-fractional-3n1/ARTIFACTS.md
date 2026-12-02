@@ -1,6 +1,8 @@
 # Exact artifacts and recovery
 
-The branch stores the combined Lean certificate, guard file, unchanged upstream statement, independent audit, pinned Lake project, original self-contained review draft, exact verification receipts and logs directly as Git text files. SHA256SUMS verifies those historical files. The original full packet includes additional components, build script, full upstream license/notice, official compatibility wrapper and raw/normalized receipts. The original PDF and original ZIP files are referenced below, not embedded as binary Git files in this initial handoff. Do not confuse restored original bytes with newly authored files. The original draft is historical; the issue is already published.
+**Checkpoint note (December 2, 2026):** Every original text member of the 37-entry A070251 proof packet is present directly in `a070251/`, including the original full combined proof, all component proofs, original LICENSE and NOTICE, the complete official compatibility wrapper, original build assembler and historical logs. The original `REPRODUCE.md` is preserved as `REPRODUCE_ORIGINAL.md`. The separate handoff-specific `REPRODUCE.md` explains the successor workflow. For an independent exact remote integrity audit, see [CHECKPOINT_INTEGRITY.md](CHECKPOINT_INTEGRITY.md) and the pinned [PARENT_TREE_INDEX.json](PARENT_TREE_INDEX.json).
+
+**Binary archive scope:** The original ZIP containers, paper PDF and remaining optional historical source snapshots/PDF builder are *referenced*, not committed as binaries. This distinction does not affect the presence of the original Lean sources and verification text. The manuscript mathematical note, independent manuscript review, compliance registration assessment, and fractional search method are already committed as exact original text files. See the recovery table below for the source archives.
 
 ## Public immutable attachments
 
