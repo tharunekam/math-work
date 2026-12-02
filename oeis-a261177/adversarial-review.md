@@ -1,0 +1,14 @@
+# Independent review of oeis-a261177.R1.H2
+
+**Static review passed.** The reviewed proof has SHA-256 `b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f`. Kernel acceptance and the transitive axiom report require the separate official checker receipt.
+
+| Check | Independent observation |
+| --- | --- |
+| Provenance | The post dated 14 June 2017 reproduces a 20-by-20 entry attributed to Markus Sigg and dated 30 November 2015 at 11:22. The post records the score 51,095,165. [Contest discussion](https://dxdy.ru/post1225429.html#p1225429) |
+| Transcription | I extracted the 20 rows immediately following that attribution from the archived HTML. Their 400 entries agree with `grid.json`, contain each integer from 1 through 400 once, and agree with the Lean label array after subtracting one. Independently locating each label in these rows reproduced the entire Lean inverse array. |
+| Indexing and injectivity | The pinned Mathlib definition of `finProdFinEquiv` sends a pair to its column plus 20 times its row. The inverse-array identity covers every `Fin 400` and makes the label lookup injective. Composition with the product equivalence gives exactly the injectivity required by H2. |
+| Arithmetic | An independent direct calculation over the 160,000 ordered pairs in the posted grid gave 102,190,330. Each summand uses the gcd of the positive labels and the squared differences of both integer coordinates. Division by two gives 51,095,165 exactly. |
+| Target | The score lemma mentions the imported `OMA.S_oeis_a261177.val` verbatim. Its equality gives the required inequality in the correct direction. The exported theorem supplies a witness for `OMA.R_oeis_a261177_R1.H2`. The parent reduction's `certified_lower` converts such a witness to a lower bound on the maximum, and `main` still requires H1 for the collection of upper bounds. |
+| Checker | At checker commit `9262036acff8e2056eb6177dca88999801347a0a`, the checked-out statement, reduction, checker script and lint script match their Git objects. The official lint command exited zero with an empty error list, classified this file as a step proof, selected the exact H2 target and required the sole import used by the proof. The checker separately enforces the root-qualified target and audits the axioms of `OMA.solution`. |
+
+The source uses `decide +kernel` for the finite inverse check and score equality. The unchanged parent reduction already uses this strategy for the size-19 witness over 130,321 ordered pairs. Size 20 requires 160,000. The checker gives the imported module build 20 minutes and the submission check a separate 30 minutes. A confirmed resource failure in the score lemma could be addressed by splitting the outer product sum with `Fintype.sum_prod_type`, certifying 20 first-coordinate subtotals as separate closed Lean lemmas, then summing their values and dividing by two.
