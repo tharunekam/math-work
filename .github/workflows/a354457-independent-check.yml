@@ -15,12 +15,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Check out the exact evidence branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
           persist-credentials: false
       - name: Check out the pinned official checker
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9262036acff8e2056eb6177dca88999801347a0a
@@ -32,7 +32,7 @@ jobs:
             /data/
             /statements/oeis-a354457.lean
       - name: Check out pinned Formal Conjectures
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -63,7 +63,7 @@ jobs:
           cat "$GITHUB_WORKSPACE/results/verdict.json"
       - name: Preserve checker evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: a354457-independent-checker-results
           path: results/
