@@ -2,6 +2,13 @@
 
 **Copy this entire prompt to the successor with a persistent authenticated execution workspace, preferably the original research root if accessible.** This is the latest private archival handoff, December 2, 2026. It supersedes old repository-destination instructions in HANDOFF.md and the embedded bundle. The original mathematical and verification provenance remains immutable.
 
+## Latest directly browsable checkpoint — December 2, 2026
+
+The existing 73-file recovery bundle is now expanded byte-for-byte in [recovery/expanded-d61cdc92/](recovery/expanded-d61cdc92/) on this same private branch. You can inspect every recovered historical Lean file, exact code, review, certificate helper, original archive, manifest, and runtime receipt directly through GitHub. [The expansion ledger](audit/expanded-recovery-20261202.json) records each original Git blob ID, SHA-256 and size. The embedded original Git bundle and prior research files remain unchanged. The latest original root checkpoint is still not recovered: this is the exact 73-file earlier recovery, not the 1,208-file research tree or frozen 19-file Surányi proof. Do not claim more.
+
+Read [SNAPSHOT_AND_RESUME.md](SNAPSHOT_AND_RESUME.md) for the prioritized, concrete execution queue and a source map. Use the direct expansion for reading/review; run the existing bundle restoration only if you need an isolated Git repository with its original history. The old coordination scripts and proposal JSON in the historical archive are evidence only, never runnable ownership authorization. No additional stale public submissions, shared-registry changes, or external emails/posts are authorized by the expansion.
+
+
 ## Mission
 
 You are the execution lead for two existing mathematics projects, not a problem scout. Finish both, in parallel where ownership allows. Surányi already has a complete exact disproof and historically verified Lean proof; your goal is to recover/preserve the original proof artifacts and get the result genuinely accepted through a permitted canonical route. Shallit remains open; resolve the actual all-shift/all-order determinant problem, independently review and formally verify the full result, then submit through the legitimate route and pursue the documented GBP 50 prize when eligible. Do not switch targets, invent submissions, optimize for PR count, redo verified work, or misrepresent auxiliary theorems as solutions.

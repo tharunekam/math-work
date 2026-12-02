@@ -44,3 +44,7 @@ Continue durable branch checkpoints for each new mathematical result, receipt an
 ## Executable continuation and latest audit
 
 Start with [EXECUTE_NEXT.md](EXECUTE_NEXT.md). Run `python3 tools/verify_recovery.py --restore ../math-work-recovered` in an authenticated clone to verify and restore the exact archive; run `python3 research/suranyi/verify_archived_witness.py` for the known full exact arithmetic disproof. Both tools were tested locally, with actual receipts in [audit/](audit/). [Source and routing audit](audit/source-and-routing-20261202.md) records the current public rules and prize limitations. A remote archive readback verified the actual bundle bytes against the recorded SHA-256. No new Lean, canonical or prize receipt is claimed.
+
+## Browse all recovered source bytes directly
+
+[SNAPSHOT_AND_RESUME.md](SNAPSHOT_AND_RESUME.md) is the current concise execution index. The exact 73 recovered files are also available as [a browsable tree](recovery/expanded-d61cdc92/) with [full per-file integrity ledger](audit/expanded-recovery-20261202.json); no archive extraction is needed for reading. This is the same earlier recovery, not the missing full original proof/checkpoint. The original Git bundle remains immutable.

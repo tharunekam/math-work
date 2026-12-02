@@ -1,0 +1,25 @@
+# Original artifacts to recover (not in this bundle)
+
+All values below are historical handoff references from the original root. Their presence here is not a new hash check of the unavailable files. Preserve exact original bytes or use a separately verified reconstruction. In the current packaging environment the original root, coordinator and pinned runtime are absent.
+
+## Suranyi
+
+- Original frozen public commit `f555b9fef6b3149c18a547af40fcb446bf20dc3f`, 19 files, 33,303 bytes; `site/research/suranyi-matrix-trace-inequality/`. Ledger `/tmp/math-fresh-8d35-yhb1brft/suranyi-public-freeze.json`.
+- `SuranyiCounterexample.lean`: `6fec6bc4b0b9520e7c3623e3dc6d5c4f356a165c88ff4bdaabdbb48206e2c185`; exports `SuranyiResearch.disproof : Not SuranyiResearch.conjecture`. Original normal and strict autoImplicit=false/relaxedAutoImplicit=false builds exit 0. Public olean `be7c0ee943a3febc6394abe9db379244f247a7e0c6e6e62bd3a7edb5efa8e8c2`.
+- `Audit.lean`: `8902972b953ee3b00871ce6bef47be1c8f753e431a5552e2b4b40a5f1421d457` independently restates whole exact conjecture and disproof via definitional equality. Axiom log `60e978f4e22b54896677a880db6c4cc97c8957aca0b1df1cb2d276bbc1485ef3`; standard propext/Classical.choice/Quot.sound; independent formal review `d0f009386a179cb8be46839786ffca394e8d3b188c89a9767cc7c03a945e180a`.
+- `certificate.json`: `8c4b21b8947978f3042e0a32c78a79e3a805f89ed9c429161fc5db296f1aafb1`.
+- Canonical-format private proof `178a8c8c9fa3a1af26a1da27936120c7ea4ea07841b2e62702ebeb53b8a3ead4`; draft statement `182c56576860e5c43adef2bd27d479fa04f6bc54c7aaf75c6331306e644639b9`. Original unmodified local `tools/check.sh` exit 0, verdict accepted, trusted nonce scan; raw `/tmp/math-fresh-8d35-yhb1brft/suranyi-reference-verdict.json`. This was against an unregistered draft, not official CI. Historical open-status proposal `aa44c25cc39a43290f6e41ebeffa0f1175196eeee5c7da2c7f9d280f58e08856` is stale; do not publish as unresolved.
+- `/tmp/claim-8d35/suranyi/final-package/file-ledger.json`: `191da91050f8146d92eb28a5bb66383d57f900910574c70cedede55b46a510f1`; `tree-elements.json`: `ebf05953207d3fe7876519a6d39804479b5136f1e0b037a0c7e31fcb3976a6ad`; `/tmp/claim-8d35/suranyi/fork-pr-body-reference.md`: `084ac38ef0bb23b643712a32ccf059a8b5f0f05decb6aee89f5de7cec44f8d57`. `maintainer-routing-inquiry-draft.md`, `routing-notes.md` in same directory, unposted last known.
+
+## Shallit
+
+- Original root commit `e18c819428c480ecf0e5b8029b154f3253595bfc`, branch `research/dual-math-checkpoint-8d35`, 1208 Shallit files, 428 source bindings; `site/research/shallit-bctcs2014-hankel/`. Full latest packet unavailable. The two recovered earlier archives are not this entire packet.
+- Draft statement `3fe5238a271e42f690bc46f587f12ad488f40c14bc685816b6e9cc7bef6ba39c` intentional main sorry; proposal JSON `f97b20bc706fac6a1d2bc752071eaa235c8949dd3b9138e50b1facf8e10c1f7a`, old proposal branch at base cee2408e (no confirmed PR/ownership).
+- `formal/ShallitDefinitions.lean` `a7908b1cb10ec27f91eb6ece2c5ace3a0be663f8e814fdbdc8a8b64eab9babc3`; `formal/ShallitOverlap.lean` `041b71f676ff25b6f5d52a75e4c3143f428c3528f3bf39b23e16b16456c9cb41`; `formal/ShallitSquareExtension.lean` `f4fb5fbe0c8f9a6d111874dc00577043a685735df28eb23ad9caf24c671dcefa`. All previously strict build/exact-type/axiom audit pass in original root. These prove auxiliary lemmas only; no final AllNonzero.
+- `remaining-goal.md` `a1db85db487a0b6a01290f59b8d31577a9e3de4d5e17686795dffc881e57d41c`, review `7476d91deee18ba003354adb3347e2ad0732e0fe6801d401106d436f8e62098b`. `integral-predictor.md` `049572f3b2cde98daba93fe474f563ea6117fecdfaf2ae6abc68b782ff518ca8`; `predictor/rectangular-index-smith-border.md` `328451dda4de40dab2dd64082c79c9473df2ffd20a44cf9eec350f65af5bdd5e`. `circulant-three.md` `5f8fd5388a2394acdc4837c2ee6c711dd97f565be88eb82a23c62ccfb3dc4f98`.
+- `joint/odd_saturation/two-phase-reduction.md` `23eb19e87880787ba4a4545477ea934abe72bdbfc8ecf45ef13b7af01cd6b998`; `joint-odd-saturation.md` `3c100a60d08f54716420902f170a38856e6585e5cf158cee2856b18522c4b758`; `phase-five.md` `c57171238fab87a85e458be79e9d5a81aadfb48a2d726c81daa8a620567ed209`. `phase/rectangular-parity-descent.md` `d38c119a2210e21d63b260b0b950d667193d16d9bc714e1236bc65d85bf5a5bf`.
+- Five-column theorem `dfapermutations.cpp` `a45ac551e0a47702b4348c2a7b2117fca66c3414cec72158191767bca1fed2cb`; `five-closed-all81.csv` `1b2790fa88f5adc55a4482261305f5780a04d508f02c8f0ecaf274ac426e7234`; `/tmp/claim-8d35/shallit/five-closure-review.md` `0134b86b9e97fd49c7c25613ea99373dfa26ba095790c2b80d61013dc0e9fdd0`.
+
+## Runtime and coordination
+
+Original current `SESSION.json`, original `verify-lean`, complete immutable runtime and package caches, latest active-agent state, fresh protocol/CONTROL and current coordinator retry receipt missing. Historical last rate-limit receipt `/tmp/claim-8d35/suranyi-retry-1250.json`, `731a854845a273210444cda4d6dfc364429d39dac6b5ea600c2e6a38f41b6b8a`. Live ownership, official CI, canonical registration, submission, merges and prize adjudication remain unconfirmed. Do not interpret these references as proof of current access or acceptance.

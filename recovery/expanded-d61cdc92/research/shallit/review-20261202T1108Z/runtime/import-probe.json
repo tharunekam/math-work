@@ -1,0 +1,503 @@
+{
+  "started_at_utc": "2026-12-02T11:04:17.715465+00:00",
+  "probe_scope": "Import Mathlib.Data.Rat.Defs only, then print Rat type; no original proof or Definitions compilation.",
+  "source_sha256": "a9dc77297a39204ffc68bfc5290ab288f97ab390ad59e8c230013f43059e795b",
+  "pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "lean_path": "/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "read_only_dependencies": true,
+  "network_calls": false,
+  "new_builds_or_downloads": false,
+  "probe_count": 1,
+  "probe_time_budget_seconds": 28,
+  "initial_memory": {
+    "MemTotal": "10206448 kB",
+    "MemFree": "988328 kB",
+    "MemAvailable": "1817504 kB",
+    "Cached": "4616124 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB"
+  },
+  "observations": [
+    {
+      "elapsed_seconds": 0.514,
+      "memory": {
+        "MemTotal": "10206448 kB",
+        "MemFree": "934600 kB",
+        "MemAvailable": "1739964 kB",
+        "Cached": "4597484 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "processes": [
+        {
+          "pid": 9,
+          "name": "bwrap",
+          "state": "S (sleeping)",
+          "rss": "920 kB",
+          "vm_peak": "3596 kB",
+          "threads": "1",
+          "cpu_ticks_user": "0",
+          "cpu_ticks_system": "0",
+          "wait_channel": "do_sys_poll",
+          "io": {
+            "rchar": "10812",
+            "wchar": "8",
+            "syscr": "21",
+            "syscw": "1",
+            "read_bytes": "4096",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 0,
+          "mapped_ir_count": 0,
+          "mapped_olean_sample": []
+        },
+        {
+          "pid": 10,
+          "name": "lean",
+          "state": "S (sleeping)",
+          "rss": "118000 kB",
+          "vm_peak": "4641388 kB",
+          "threads": "4",
+          "cpu_ticks_user": "3",
+          "cpu_ticks_system": "7",
+          "wait_channel": "__futex_wait",
+          "io": {
+            "rchar": "118229",
+            "wchar": "30",
+            "syscr": "744",
+            "syscw": "4",
+            "read_bytes": "2191360",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 420,
+          "mapped_ir_count": 140,
+          "mapped_olean_sample": [
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WF.olean.private",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WF.olean.server",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFComputable.olean",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFComputable.olean.private",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFComputable.olean.server",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFTactics.olean",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFTactics.olean.private",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFTactics.olean.server"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 2.026,
+      "memory": {
+        "MemTotal": "10206448 kB",
+        "MemFree": "916680 kB",
+        "MemAvailable": "1712264 kB",
+        "Cached": "4586952 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "processes": [
+        {
+          "pid": 9,
+          "name": "bwrap",
+          "state": "S (sleeping)",
+          "rss": "920 kB",
+          "vm_peak": "3596 kB",
+          "threads": "1",
+          "cpu_ticks_user": "0",
+          "cpu_ticks_system": "0",
+          "wait_channel": "do_sys_poll",
+          "io": {
+            "rchar": "10812",
+            "wchar": "8",
+            "syscr": "21",
+            "syscw": "1",
+            "read_bytes": "4096",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 0,
+          "mapped_ir_count": 0,
+          "mapped_olean_sample": []
+        },
+        {
+          "pid": 10,
+          "name": "lean",
+          "state": "S (sleeping)",
+          "rss": "177504 kB",
+          "vm_peak": "4892436 kB",
+          "threads": "4",
+          "cpu_ticks_user": "8",
+          "cpu_ticks_system": "22",
+          "wait_channel": "__futex_wait",
+          "io": {
+            "rchar": "269853",
+            "wchar": "30",
+            "syscr": "2467",
+            "syscw": "4",
+            "read_bytes": "8876032",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 1455,
+          "mapped_ir_count": 484,
+          "mapped_olean_sample": [
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFComputable.olean.private",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFComputable.olean.server",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFExtrinsicFix.olean",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFExtrinsicFix.olean.private",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFExtrinsicFix.olean.server",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFTactics.olean",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFTactics.olean.private",
+            "/tmp/oma-5785793eef56-init-artifacts/Init/WFTactics.olean.server"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 5.064,
+      "memory": {
+        "MemTotal": "10206448 kB",
+        "MemFree": "976320 kB",
+        "MemAvailable": "1622292 kB",
+        "Cached": "4503768 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "processes": [
+        {
+          "pid": 9,
+          "name": "bwrap",
+          "state": "S (sleeping)",
+          "rss": "920 kB",
+          "vm_peak": "3596 kB",
+          "threads": "1",
+          "cpu_ticks_user": "0",
+          "cpu_ticks_system": "0",
+          "wait_channel": "do_sys_poll",
+          "io": {
+            "rchar": "10812",
+            "wchar": "8",
+            "syscr": "21",
+            "syscw": "1",
+            "read_bytes": "4096",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 0,
+          "mapped_ir_count": 0,
+          "mapped_olean_sample": []
+        },
+        {
+          "pid": 10,
+          "name": "lean",
+          "state": "S (sleeping)",
+          "rss": "204180 kB",
+          "vm_peak": "5557816 kB",
+          "threads": "4",
+          "cpu_ticks_user": "13",
+          "cpu_ticks_system": "65",
+          "wait_channel": "__futex_wait",
+          "io": {
+            "rchar": "589557",
+            "wchar": "30",
+            "syscr": "6100",
+            "syscw": "4",
+            "read_bytes": "287891456",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 3636,
+          "mapped_ir_count": 1212,
+          "mapped_olean_sample": [
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/RecurringRule.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/RecurringRule.olean.server",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean.server",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean.server"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 10.172,
+      "memory": {
+        "MemTotal": "10206448 kB",
+        "MemFree": "959752 kB",
+        "MemAvailable": "1650104 kB",
+        "Cached": "4548564 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "processes": [
+        {
+          "pid": 9,
+          "name": "bwrap",
+          "state": "S (sleeping)",
+          "rss": "920 kB",
+          "vm_peak": "3596 kB",
+          "threads": "1",
+          "cpu_ticks_user": "0",
+          "cpu_ticks_system": "0",
+          "wait_channel": "do_sys_poll",
+          "io": {
+            "rchar": "10812",
+            "wchar": "8",
+            "syscr": "21",
+            "syscw": "1",
+            "read_bytes": "4096",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 0,
+          "mapped_ir_count": 0,
+          "mapped_olean_sample": []
+        },
+        {
+          "pid": 10,
+          "name": "lean",
+          "state": "S (sleeping)",
+          "rss": "233608 kB",
+          "vm_peak": "6241292 kB",
+          "threads": "4",
+          "cpu_ticks_user": "24",
+          "cpu_ticks_system": "132",
+          "wait_channel": "__futex_wait",
+          "io": {
+            "rchar": "908029",
+            "wchar": "30",
+            "syscr": "9719",
+            "syscw": "4",
+            "read_bytes": "905203712",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 5805,
+          "mapped_ir_count": 1935,
+          "mapped_olean_sample": [
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/RecurringRule.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/RecurringRule.olean.server",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean.server",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean.server"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 20.429,
+      "memory": {
+        "MemTotal": "10206448 kB",
+        "MemFree": "1008116 kB",
+        "MemAvailable": "1421992 kB",
+        "Cached": "4273136 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "processes": [
+        {
+          "pid": 9,
+          "name": "bwrap",
+          "state": "S (sleeping)",
+          "rss": "920 kB",
+          "vm_peak": "3596 kB",
+          "threads": "1",
+          "cpu_ticks_user": "0",
+          "cpu_ticks_system": "0",
+          "wait_channel": "do_sys_poll",
+          "io": {
+            "rchar": "10812",
+            "wchar": "8",
+            "syscr": "21",
+            "syscw": "1",
+            "read_bytes": "4096",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 0,
+          "mapped_ir_count": 0,
+          "mapped_olean_sample": []
+        },
+        {
+          "pid": 10,
+          "name": "lean",
+          "state": "S (sleeping)",
+          "rss": "444528 kB",
+          "vm_peak": "6241292 kB",
+          "threads": "4",
+          "cpu_ticks_user": "32",
+          "cpu_ticks_system": "265",
+          "wait_channel": "__futex_wait",
+          "io": {
+            "rchar": "908029",
+            "wchar": "30",
+            "syscr": "9719",
+            "syscw": "4",
+            "read_bytes": "3422220288",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 5805,
+          "mapped_ir_count": 1935,
+          "mapped_olean_sample": [
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/RecurringRule.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/RecurringRule.olean.server",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean.server",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean.server"
+          ]
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 27.221,
+      "memory": {
+        "MemTotal": "10206448 kB",
+        "MemFree": "1009204 kB",
+        "MemAvailable": "1539032 kB",
+        "Cached": "4426668 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      },
+      "processes": [
+        {
+          "pid": 9,
+          "name": "bwrap",
+          "state": "S (sleeping)",
+          "rss": "920 kB",
+          "vm_peak": "3596 kB",
+          "threads": "1",
+          "cpu_ticks_user": "0",
+          "cpu_ticks_system": "0",
+          "wait_channel": "do_sys_poll",
+          "io": {
+            "rchar": "10812",
+            "wchar": "8",
+            "syscr": "21",
+            "syscw": "1",
+            "read_bytes": "4096",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 0,
+          "mapped_ir_count": 0,
+          "mapped_olean_sample": []
+        },
+        {
+          "pid": 10,
+          "name": "lean",
+          "state": "S (sleeping)",
+          "rss": "468780 kB",
+          "vm_peak": "6241292 kB",
+          "threads": "4",
+          "cpu_ticks_user": "55",
+          "cpu_ticks_system": "370",
+          "wait_channel": "__futex_wait",
+          "io": {
+            "rchar": "908029",
+            "wchar": "30",
+            "syscr": "9719",
+            "syscw": "4",
+            "read_bytes": "5227065344",
+            "write_bytes": "0",
+            "cancelled_write_bytes": "0"
+          },
+          "mapped_olean_count": 5805,
+          "mapped_ir_count": 1935,
+          "mapped_olean_sample": [
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/RecurringRule.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/RecurringRule.olean.server",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/TimeZone.olean.server",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean.private",
+            "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/lib/lean/Std/Time/Zoned/ZoneRules.olean.server"
+          ]
+        }
+      ]
+    }
+  ],
+  "selected_cache_artifacts": {
+    "Mathlib/Data/Rat/Defs.olean": {
+      "bytes": 122680,
+      "sha256": "cc9632c1073ef110f7ea40d365b454da4d06b3d63f012255c358954f11c61c65",
+      "header_version_matches": true
+    },
+    "Mathlib/Data/Rat/Defs.olean.private": {
+      "bytes": 127904,
+      "sha256": "1527c6c34eb28c3bbf05059b4a8c1b24bcb1ef08719fae079f6f92961dc6e2b3",
+      "header_version_matches": true
+    },
+    "Mathlib/Data/Rat/Defs.olean.server": {
+      "bytes": 16776,
+      "sha256": "eb701fe45e83a5a1ef7db608d571c2ae0045dbdfdb629354444377851a8ad981",
+      "header_version_matches": true
+    },
+    "Mathlib/Init.olean": {
+      "bytes": 19416,
+      "sha256": "fae39420364104aa658431391a5bf2d306c711beb27498ef044f4ef383c52340",
+      "header_version_matches": true
+    }
+  },
+  "command": [
+    "bwrap",
+    "--die-with-parent",
+    "--ro-bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--ro-bind",
+    "/dev/shm/shallit-7200-complementary-review/runtime",
+    "/dev/shm/shallit-7200-complementary-review/runtime",
+    "--chdir",
+    "/dev/shm/shallit-7200-complementary-review/runtime",
+    "--setenv",
+    "LEAN_PATH",
+    "/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/5785793eef56/lean-runtime/formal-conjectures/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "--setenv",
+    "LEAN_NUM_THREADS",
+    "2",
+    "/workspace/scratch/5785793eef56/lean-runtime/lean-4.33.1-linux/bin/lean",
+    "/dev/shm/shallit-7200-complementary-review/runtime/ImportOnly.lean"
+  ],
+  "shared_locks": [
+    "/workspace/scratch/5785793eef56/lean-runtime/runtime.lock",
+    "/tmp/math-fresh-8d35-yhb1brft/verification.lock"
+  ],
+  "pid": 9,
+  "completed_at_utc": "2026-12-02T11:04:45.767205+00:00",
+  "elapsed_seconds": 28.048,
+  "exit_code": -9,
+  "timed_out": true,
+  "status": "timed_out",
+  "final_memory": {
+    "MemTotal": "10206448 kB",
+    "MemFree": "1004528 kB",
+    "MemAvailable": "1517188 kB",
+    "Cached": "4414012 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB"
+  },
+  "stdout": "",
+  "stderr": "",
+  "full_proof_verified": false,
+  "official_checked": false
+}
