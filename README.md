@@ -1,5 +1,7 @@
 # Current successor checkpoint
 
+**Switching devices? [COPY_PASTE_PROMPT.md](COPY_PASTE_PROMPT.md) contains the complete copy/paste prompt and fresh-device bootstrap.** All recovered source material, the full execution handoff, and the explicit missing-artifact inventory are in this branch. Clone `handoff/shallit-suranyi-20261202` rather than an older branch.
+
 **Start with [HANDOFF_EXECUTION.md](HANDOFF_EXECUTION.md).** This isolated handoff branch preserves every file from the earlier private archive, adds fresh recovery reconciliation and a tested exact critical-border oracle. The full original later source trees remain unrecovered. All earlier documentation below is retained for provenance; use the new branch name in HANDOFF_EXECUTION.md for cloning.
 
 # Math Work — Shallit and Suranyi research handoff
