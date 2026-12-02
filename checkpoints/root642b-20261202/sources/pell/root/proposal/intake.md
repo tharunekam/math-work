@@ -1,0 +1,29 @@
+# Sun’s prime and Pell numbers conjecture
+
+Research and overlap audit, December 2, 2026, 11:10 UTC. Provisional local work.
+
+## Mathematical target and historical offer
+
+Zhi-Wei Sun posed the conjecture on January 10, 2009. His Conjecture 1.7 uses the Pell sequence $P_0=0$, $P_1=1$, $P_{j+2}=2P_{j+1}+P_j$. The question asks whether every integer $n>5$ equals $p+P_s+2P_t$, with $p$ an odd prime. It first permits nonnegative indices, then explicitly strengthens the conclusion to $s,t\geq1$. Sun's own OEIS record states the positive-index version. Its sequence entries are the inner sums and its comments state the conjecture. [Original paper, p. 4](https://arxiv.org/pdf/0901.3075) · [Author’s OEIS record](https://oeis.org/A154536/internal)
+
+Sun’s Remark 1.8 documents a personal offer of US$1,000 for the first affirmative proof published in a well-known mathematical journal and US$100 for the first explicit counterexample he can check by computer. OEIS records a monetary offer on the positive-index formulation. Documentary evidence establishes the recorded offer. Recent personal sponsor reaffirmation and eventual payment remain unconfirmed. [Published chapter, pp. 341–353](https://doi.org/10.1007/978-0-387-68361-4_24)
+
+## Historical coverage and nearby work
+
+- D. S. McNeil checked the positive-index conjecture through $5\times10^{13}$, according to Sun in both the paper and OEIS. Sun also explored short intervals at very large values. His paper’s representation function $r(n)$ counts nonnegative indices and permits any prime, including 2. Across $[10^{50},10^{50}+10081]$ the minimum reported normalized count occurs at $10^{50}+10045$, with 76 representations. In $[10^{200},10^{200}+100]$ the corresponding extrema have 443 and 824 representations. These samples are separate from the consecutively checked bound. [Sun, pp. 9–10](https://arxiv.org/pdf/0901.3075) · [OEIS](https://oeis.org/A154536/internal)
+- Sun’s Corollary 1.11 proves uniqueness of each inner sum for positive indices. When zero indices are allowed there can be collisions. For example $4=P_0+2P_2=P_2+2P_1$. An implementation may deduplicate by the value of a sum, but must preserve the distinction between positive-index and zero-index witnesses. [Sun, Theorem 1.9 and Remark 1.10](https://arxiv.org/pdf/0901.3075)
+- Published counterexamples for coefficients 1, 3 and 4 are $2176$, $393185153350$, and $872377759846$, respectively. The companion Pell sequence uses a different recurrence seed. The local canonical catalogue’s reference to A154536 occurs under A155114, which uses Fibonacci numbers. Sun’s August 2026 preprint establishes results with two primes and several Fibonacci or Lucas numbers. None of these results settles coefficient two for Pell numbers. [OEIS A154536](https://oeis.org/A154536/internal) · [OEIS A155114](https://oeis.org/A155114) · [Sun, 2026](https://arxiv.org/abs/2608.18197)
+
+## Literature and ownership checks
+
+Searches used the OEIS identifier, conjecture number with author and paper title, and variants of “prime, a Pell number and twice a Pell number”. Public primary-source searches, including arXiv, Hexagon and Sun’s published records, plus a citing-works lookup for the published chapter, returned no proof or explicit counterexample for coefficient two. The seven OpenAlex citing records retrieved for the published chapter included Dubickas on one member of a recurrence and Sun’s 2026 Fibonacci/Lucas work. This is a dated search result, with incomplete indexing of mathematical literature. [OpenAlex citing works](https://api.openalex.org/works?filter=cites:W1947306769) · [Original arXiv record](https://arxiv.org/abs/0901.3075)
+
+At canonical commit `31fd65e096660d6da81424af5542cbe783d52500`, the direct ID is absent from the tracked proposal and proof paths and the catalogue. A scan of `catalog.json`, `extra.json`, `extra2.json`, `extra3.json.gz`, and `statements.json` found the distinct A155114 cross-reference above. The LeftToSolve problem text request returned HTTP 404. Its desk board reported a database outage, and the earliest single-file PR snapshot was empty as of 10:16:31 UTC. Recent personal context and an older CONTROL snapshot yielded no known session owner. Fresh canonical PRs, accepted proposals, equivalent statements and live fleet ownership still require verification before any public action. A lack of matches in the cached or degraded sources cannot establish exclusive ownership.
+
+## Exact coverage of a candidate integer
+
+For any proposed $N>5$, an odd prime is at least three, so it suffices to consider $P_s+2P_t\leq N-3$. Both sequences are strictly increasing in their index. Generate the recurrence with exact integers until the next single term as well as the next doubled term crosses $N-3$, then enumerate all eligible ordered pairs. Check the positive indices first. If every corresponding difference is composite or even, the stated positive-index claim fails. In that case, inspect the zero-index cases and report whether they furnish an odd prime. A proper-divisor certificate for an odd difference $m$ needs $1<d<m$ and $d\mid m$. In particular, a sieve flag indicating divisibility by $d$ cannot exclude the prime $m=d$. Include all pair ranges, divisors and the recurrence stopping terms so every step can be replayed with integer arithmetic.
+
+## Proposed catalogue submission
+
+Suggested required PR title `Problem proposal: Sun's conjecture on sums of an odd prime and Pell numbers`. Include only `content/proposals/oeis-a154536.json` in that PR. The pinned repository workflow defaults to 48 hours open and three qualified independent approvals of the current head. A recorded objection can block acceptance and submitting the proposal does not reserve the problem. Refresh overlap and revalidate against current main before publishing. The reference PDF has SHA-256 `ae837e50fba7667491338548233014d233b98ec15dcf9905fb2a86486796c497`.
