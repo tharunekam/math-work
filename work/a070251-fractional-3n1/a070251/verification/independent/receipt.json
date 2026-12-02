@@ -1,0 +1,75 @@
+{
+  "scope": "Independent compilation of the combined A070251 certificate, root-qualified type guards for its positive source clauses, and axiom inspection of nine declarations.",
+  "result": "pass",
+  "verified_on_utc": "2026-12-02",
+  "compiler": "Lean 4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "certificate_file": "A070251.lean",
+  "certificate_sha256": "f04d82248c27f7294f0d877ec67094ab416e6cd1a225a9e991cd9a36a70b7682",
+  "audit_sha256": "9a1685573b47098c7dde31774d03826bee6c4cff94014aa73717fdcfa62c66c1",
+  "stdout_sha256": "3d93b0e28bdf7626e069600638e195c8bbb595f3d76d8ada051cec965d4d5e0e",
+  "exact_byte_comparison": "The independently compiled copy compared byte-for-byte equal to the distributed A070251.lean.",
+  "working_directory": "A fresh isolated directory containing A070251.lean and Audit.lean.",
+  "runtime_lock": "Both compiler invocations ran under a shared advisory runtime.lock in the selected runtime. Before invoking Lean, the replay verified that the resolved executable matched the bin/lean executable of that same pinned runtime. All generated modules were written to a fresh isolated directory.",
+  "path_requirement": "Place the pinned Lean executable on PATH and the pinned populated Mathlib and its dependencies on LEAN_PATH.",
+  "commands": [
+    "export LEAN_PATH=\"$PWD:$LEAN_PATH\"",
+    "lean --version",
+    "sha256sum A070251.lean Audit.lean",
+    "lean -o A070251.olean A070251.lean",
+    "lean Audit.lean"
+  ],
+  "certificate_exit_code": 0,
+  "audit_exit_code": 0,
+  "axioms": {
+    "A070251.prime_support_initial_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A070251.squarefree_clause": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A070251.a_eight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A070251.a_nine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A070251.six_squarefree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A070251.composite_dvd_unrelated_factorial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A070251.twice_prime_conjectures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A070251.divisibility_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A070251.source_conjectures_resolved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "status": "Independent local Lean kernel verification. Canonical submission status is tracked separately.",
+  "runtime_coordination": "Correctly locked replay of the same certificate and audit after the earlier lock-path mismatch recorded in prior-lock-incident.json.",
+  "verified_at_utc": "2026-12-02T08:47:39Z"
+}
