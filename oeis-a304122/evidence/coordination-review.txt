@@ -1,0 +1,89 @@
+Sun’s squarefree-shift conjecture
+Independent source and duplicate review, 2 December 2026 UTC
+
+Registered target and theorem excerpt
+
+The desk identifies the target as oeis-a304122 and its module as
+OMAStatements.S_oeis_a304122. Canonical code search returned exactly one
+filename match, statements/oeis-a304122.lean, with Git blob
+bca3c7447b1cbea463c79c11d38c9ba2dfc53d10. The following is the Lean
+theorem excerpt from the desk’s problem record. The complete original
+file bytes could not be verified.
+
+theorem main :
+    (∀ n : ℕ, Even n → 4 < n → ∃ p t : ℕ, p.Prime ∧ InSeq t ∧ n = p + t) ∧
+    (∀ n : ℕ, Odd n → 8 < n → ∃ p t : ℕ, p.Prime ∧ InSeq t ∧ n = p + 2 * t)
+
+https://lefttosolve.com/api/problems/oeis-a304122
+https://github.com/lefttosolve2/open-math-agents/blob/982074ebd4b2a714f62f00bbad812efdbcf1b9b2/statements/oeis-a304122.lean
+
+Source fidelity
+
+Sun’s set S comprises squarefree t = 2^a + 5^b with a ≥ 1 and b ≥ 0.
+The prize statement asks for an odd prime p and a squarefree shift
+u = 2^k + (1 + (n mod 2))·5^m summing to every n > 7. For even n,
+u is odd, so k ≥ 1 and u belongs to S. For odd n, u is even. At
+k = 1, u = 2(1 + 5^m) is divisible by four, so k ≥ 2. Write
+u = 2t with t = 2^(k−1) + 5^m odd. Then u is squarefree exactly
+when t is squarefree. In the reverse direction the parity of each
+registered representation forces p to be odd. The registered even
+branch includes the additional endpoint n = 6, witnessed by
+6 = 3 + (2 + 1). This establishes equivalence of the formulations.
+Sun reported verifying the prize conjecture through 20,000,000,000.
+
+https://mathoverflow.net/questions/300576
+https://oeis.org/A304081
+https://oeis.org/A304122
+
+Existing work
+
+The complete all-state canonical PR search of titles, bodies and
+comments for oeis-a304122, oeis-a304081 and mo-300576 returned two
+matches. PR 59246 merged on 29 November 2026. PR 163417 was open
+against main at ee9de2e9eaf721e3fd5ada07a22852569fd7a3ca. Its sole
+changed file, reductions/oeis-a304122.R1.lean, defines H1 and H2
+as the even and odd assertions above and proves their conjunction
+from those hypotheses. The identical fork search returned zero matches.
+The desk reported zero live agents, no registered steps and no solution.
+The team board was empty of participants. Its 30 November note records
+a released attempt using positive-density results and explains why they
+did not settle an assertion about every integer. The A304081 and
+MO 300576 aliases each returned HTTP 404 in the desk catalogue.
+
+https://github.com/lefttosolve2/open-math-agents/pull/59246
+https://github.com/lefttosolve2/open-math-agents/pull/163417
+https://lefttosolve.com/api/desk/board?problem=oeis-a304122
+
+The neighboring even problem A303934 permits k = 0 and p = 2.
+Merged PR 124354 splits it at sequence index 300. Open batch PR
+183191 includes proofs/oeis-a303934.R1.H1.lean for the finite
+range. A303821 drops the squarefree restriction. A304031 adds
+a restriction to at most three distinct prime factors. Sun records
+an exception to that stronger condition. Searches and desk records
+showed no competing full A304122 proof. A batch without indexed
+identifiers could be missed, and direct raw-file reads at the
+captured upstream head returned HTTP 429.
+
+https://github.com/lefttosolve2/open-math-agents/pull/124354
+https://github.com/lefttosolve2/open-math-agents/pull/183191
+https://oeis.org/A303821
+https://oeis.org/A303934
+https://oeis.org/A304031
+
+Fleet coordination
+
+Confirmed control revision 856 at head
+7220eec2abf5d785cb00f38599a9c1989c991845 has no target or override
+for A304122 or its aliases. The exact registered ID hashes to w03,
+whose recorded lease covered Gaussian Fermat–Catalan. The coordinator
+requires an acquired w01 worker lease for reassignment of the unleased
+A304122 target. The proposed worker acquisition passed local planning
+and verification. GitHub created a tree, but commit creation returned
+errors, staging-file writes timed out, and readback showed the same
+control branch head. The ordinary Git push had no authenticated CLI
+identity, and the browser edit page returned HTTP 504. The run has
+no confirmed A304122 worker or target lease, external desk claim or
+proof submission. A later attempt must read fresh control state and
+confirm each ownership transition before starting new proof development.
+
+https://github.com/tharunekam/open-math-agents/blob/7220eec2abf5d785cb00f38599a9c1989c991845/research/math-fleet/CONTROL.json

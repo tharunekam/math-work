@@ -1,0 +1,85 @@
+Sun's squarefree-shift conjecture, odd branch
+Source and feasibility review, 2026-12-02
+
+Zhi-Wei Sun asks whether each integer n > 7 can be written as
+
+    n = p + u,  u = 2^k + (1 + n mod 2) 5^m,
+
+where p is an odd prime, k,m are nonnegative integers and u is
+squarefree. His signed OEIS entry reports exhaustive verification up
+to 20,000,000,000 and advertises US $2,500 for the first proof and
+US $250 for the first explicit counterexample. The same author gives
+both forms of the conjecture in MathOverflow 300576.
+
+https://oeis.org/A304081/internal
+https://mathoverflow.net/questions/300576
+https://oeis.org/A304122
+
+Odd normalization
+
+For odd n, u is even. At k=0, u is odd. At k=1, u=2(1+5^m) is
+divisible by 4. Thus any representation has k>=2. Write a=k-1>=1,
+b=m>=0, and t=2^a+5^b. Then t is odd, u=2t, and u is squarefree
+exactly when t is squarefree. The positive integers 2^a+5^b that
+are squarefree form the sequence A304122. For a fixed odd n it
+suffices to enumerate all a>=1,b>=0 with 2(2^a+5^b)<=n-3.
+
+Elementary local restrictions
+
+* Modulo 9, 5 is the inverse of 2, and 2 has order 6. Thus 9|t
+  exactly when 2^(a+b)=-1 modulo 9, or a+b=3 modulo 6.
+* Modulo 3, t vanishes for opposite parities, equals 2 for both
+  exponents even, and equals 1 for both exponents odd. Thus for
+  n=0 modulo 3, opposite parity forces 3|p. For n=1 modulo 3,
+  both even forces 3|p. For n=2 modulo 3, both odd forces 3|p.
+  Keep p=3 as a valid prime even when this filter fires.
+* For b>=1, t=2^a modulo 5, so 5 never divides t. For n=4
+  modulo 5, this forces 5|p precisely when a=1 modulo 4.
+  For b=0, t=2^a+1. In the same n class, 5|p precisely when
+  a=0 modulo 4. Also, 25|t exactly when a=10 modulo 20 on this
+  edge, since 2 has order 20 modulo 25. Keep the case p=5.
+
+Calibration against published examples
+
+The table counts exponent pairs with p>=3, allowing a pair through
+a bound B when no odd prime q<=B has q^2|t or (q|p and q<p).
+It counts pairs directly, without assuming uniqueness of exponential
+representations for a given value of t. The initial column uses no
+divisibility filters. Complete tests factor each t and test each p.
+
+       n        initial   3    5    7   13   31   97  251  997  complete
+      9,574,899   219    110   74   57   46   34   23   15    5     1
+  6,447,154,629   433    216  151  123   79   62   37   23   15     2
+
+The two pairs in the latter case have (a,b)=(14,0) and (14,12).
+Their respective t values are 16,385 and 244,157,009 and their
+primes are 6,447,121,859 and 5,958,840,611. This reproduces Sun's
+examples. The first case gives (a,b,p)=(18,0,9,050,609).
+
+What a covering argument can establish
+
+For a prime q other than 2 and 5, the residue of an exponent pair
+modulo (ord_q(2), ord_q(5)) determines the residue of 2t modulo q.
+One choice of n modulo q rules out the pairs with 2t=n modulo q,
+apart from equality p=q. Square divisibility q^2|t has an independent
+periodic test using the orders modulo q^2. A choice of one residue
+per distinct prime is therefore a legitimate CRT sieve. For q=5 one
+must separate b=0 from b>=1 for tests modulo 5 as above. Exponent
+thresholds are also necessary for nonunits in any prime-power variant.
+
+A proposed complete covering would have to cover the entire product
+of exponent residue classes for its chosen moduli and address p=q.
+This review found no such covering. For one explicit n, only the
+finite exponent region above needs certification. Assigning one new
+prime to every surviving pair can increase the CRT modulus and the
+least available positive n, which can introduce further exponent
+pairs. A fixed search window or a complete check against the final
+n avoids that circular argument.
+
+For targeted computation, a residue profile from one of the two
+calibration cases can preserve some small-prime exclusions in a new
+arithmetic progression. Its value is empirical. The surviving count
+depends on the final n and the expanding exponent bounds. A certificate
+for a new counterexample can list a square divisor of t or a proper
+divisor of n-2t for each admissible pair. None of the computations here
+uses a candidate beyond the author's published range.

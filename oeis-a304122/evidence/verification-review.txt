@@ -1,0 +1,66 @@
+Independent review of three published examples of A304081 and A304122
+
+Reviewed script SHA-256
+ac4181402f2596cde48ac12b85834d376352787d92062858415808fc298e8712
+
+Reviewed JSON SHA-256
+85fb13349bb90d274346eb46fec3e2b40e359d6ffd959ebfcd25c422e9005fd3
+
+The hash recorded inside the JSON matches the script. I independently enumerated
+all pairs from lists of powers starting at 1 and factored by direct division by
+2 and every odd integer up to the square root of the current cofactor. This
+second computation used no sieve, primality library, or helpers from the
+reviewed script. It reproduced every prime, original exponent pair, shift,
+shift factorization, registered exponent pair, and registered factorization
+in the JSON, as well as the three counts in each row below.
+
+n                 Pairs considered   Squarefree shifts¹   Representations
+9,574,899                      239                 180                 1
+6,447,154,629                  461                 347                 2
+20,000,000,001                 523                 393                24
+
+¹ Counts exponent pairs that give squarefree shifts, before filtering for an
+odd prime remainder. The first two representation counts appear in A304081.
+M500 gives one witness for the third input. The computation above gives its
+full count of 24.
+
+For the first input, the odd prime is 9,050,609 and the shift factors as
+524,290 = 2·5·13·37·109. For the second input, the primes are 6,447,121,859
+and 5,958,840,611. Their respective shifts factor as 32,770 = 2·5·29·113
+and 488,314,018 = 2·17·41·433·809. For the M500 witness the prime is
+7,792,968,719 and the shift is 12,207,031,282 = 2·3049·2001809. The latter
+also equals 2^5 + 2·5^14.
+
+The original enumeration includes both zero exponents and the endpoint
+shift = n − 3. A larger shift leaves a remainder below the smallest odd
+prime. The registered enumeration starts k at 1 and m at 0. Its condition
+on the shift includes every positive prime remainder, including 2. Such a
+remainder is automatically odd for the registered targets by parity. Its k
+bound exceeds the largest feasible exponent since 2^bit_length(n) > n.
+
+For even n an original representation requires k ≥ 1 by parity, and the
+registered shift is the original shift. For odd n parity excludes k = 0. At
+k = 1 the shift is 2(1 + 5^m), divisible by four. Thus a valid original pair
+has k ≥ 2. Dividing its shift by two gives the odd registered term with
+exponents k − 1 and m. Its squarefreeness is equivalent to that of twice
+the term. The script compares sets of (prime, shift) for these formulations.
+The independent comparison additionally matched exponent pairs one for one.
+Small published examples at 6, 8, 9, 10, 15, 35 and 91 exercised both parity
+branches, including the prime remainder 3.
+
+The script's primality and factorization routines assume the supplied prime
+list covers every prime up to the square root of their argument. The run
+satisfies this condition. All tested arguments are positive and bounded by
+the maximum input. The sieve includes all 13,132 primes through 141,422.
+Exhaustion of that list suffices for primality if no divisor was
+found. Perfect squares are handled by testing q when q² equals the argument.
+Separate tests with a list ending at the square-root bound checked prime
+inputs in the last sieve gap and composite prime squares.
+
+These checks establish the three finite results in the JSON.
+
+Sources
+https://oeis.org/A304081
+https://oeis.org/A304122
+https://mathoverflow.net/questions/300576
+https://m500.org.uk/wp-content/uploads/2020/06/M288WEB.pdf (printed page 16)
