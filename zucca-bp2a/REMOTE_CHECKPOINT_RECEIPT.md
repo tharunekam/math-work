@@ -17,6 +17,10 @@ Authenticated ref readback matched the initial commit; recursive tree readback w
 
 Original image replay: PASS, 16 pieces, 16 unique D4 matches, nearest alternative 72 pixels. Offline replay (no Pillow/source image required): PASS with identical affine records. Compared all 16 expanded records to the original archived piece_mapping.json; every field equalled the original. Original archive SHA256 and all 30 payload hashes and sizes independently verified.
 
-## Honest boundary
+## Historical boundary at the initial checkpoint
 
 The private branch contains the complete operational source data, exact audit masks, replay code, source geometry, literature/novelty findings, coordination evidence, verification policy, completion checklist, handoff prompt and original manifest/recovery instructions. It does not contain the raw 127391-byte original ZIP, full original PNGs, or verbatim historical audit reports; those remain in the separately preserved original Library archive identified in archive/README.md. The original archive can be imported when an authorized executor can transfer its bytes normally. No solved theorem, Lean proof, fleet claim, canonical PR, merge or sponsor acceptance exists at this checkpoint.
+
+## Superseding portability update
+
+The limitation described above applied only to the initial snapshot. The original ZIP has since been transferred exactly and included at `archive/Zucca-BP2a-research-checkpoint.zip` in the later portability commit. The Git blob SHA is `62bb5d96b262f94fd7c63ec42ed40125696063b8`; original SHA-256 is `d78d68ab6cfdb1b46be9214aa2009c84f5bcab6a1b8d29edfac25225728a8387`. See `ARCHIVE_TRANSFER_RECEIPT.md` and `archive/README.md`. The original 30 payloads and manifest are now available directly from the Git repository. The mathematical and canonical acceptance status has not changed.

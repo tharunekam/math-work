@@ -1,7 +1,29 @@
-# Original archive recovery
+# Complete original research archive
 
-Original filename Zucca-BP2a-research-checkpoint.zip, Library file libfile_8d8c113c4f548191a53b2cb2efb8a29e version 0; attached conversation file file_00000000c93481f588064df04cccd7ff. Size 127391 bytes. SHA256 d78d68ab6cfdb1b46be9214aa2009c84f5bcab6a1b8d29edfac25225728a8387. Original scratch path /dev/shm/zucca_bp2a/Zucca-BP2a-research-checkpoint.zip, not guaranteed to persist. The connector cannot directly ingest the local binary archive; this branch does not contain the original ZIP or full PNGs. The original archive remains in the user's Library and contains 31 members, including MANIFEST.json and 30 payloads. All 30 were independently verified at handoff time. The original manifest contents are reconstructed as JSON in original_manifest.json; they enumerate every original file, size and SHA256. Do not claim that omitted historical files or PNGs are checked into the branch. Restore the archive in an authorized environment via the existing Library file or conversation attachment, run python3 verify_original_archive.py /path/to/Zucca-BP2a-research-checkpoint.zip --extract-to original_archive, then use the original audit scripts and reports. If the agent can transfer the raw archive through normal authenticated Git in a persistent executor, append it to this private branch after verifying SHA256 and permission; do not touch other branches. No secrets or credentials are needed in the archive.
+The exact original binary is now committed in this directory as [Zucca-BP2a-research-checkpoint.zip](Zucca-BP2a-research-checkpoint.zip). It is not a reconstructed ZIP. The full original historical record is available from the private Git repository, including all source PNGs, exact mappings, original Python scripts, original full audit reports, claim-failure receipts, and the original HANDOFF.md and VERIFICATION_POLICY.md.
 
-The primary data and offline audit needed for mathematical work are already in the parent directory. Source image URLs, original PNG hashes and reconstruction method are in source_provenance.json. For exact reproduction of the full historical checkpoint, use original ZIP rather than regenerate images and pretend the original bytes match.
+- Bytes: 127391
+- SHA-256: d78d68ab6cfdb1b46be9214aa2009c84f5bcab6a1b8d29edfac25225728a8387
+- Git blob SHA: 62bb5d96b262f94fd7c63ec42ed40125696063b8
+- ZIP members: 31 (30 payloads plus MANIFEST.json)
+- All 30 original payload sizes and SHA-256 hashes verified before transfer.
+- original_manifest.json is byte-for-byte equal to the ZIP's MANIFEST.json.
 
-If source image recovery is needed: retrieve the four source GIFs from the author's mirror normally (respect network/access controls), retain original files, use Pillow to convert to PNG without geometric edits. PNG encodings may vary by Pillow version, so check exact decoded RGB SHA-256 of bp2gen against source_data.json, not just dimensions. Verify full source crops by running verify_source.py --source-image bp2gen.gif. Original PNG SHA256 values remain evidence of archived files. No source recovery is required for the offline verifier.
+No original device, Library access, or previous conversation is needed. Historical backup: Library file libfile_8d8c113c4f548191a53b2cb2efb8a29e version 0 and conversation attachment file_00000000c93481f588064df04cccd7ff. These are fallback references only.
+
+## Verify and extract
+
+From the parent zucca-bp2a directory:
+
+```sh
+python3 archive/verify_original_archive.py archive/Zucca-BP2a-research-checkpoint.zip --extract-to /tmp/zucca-bp2a-original
+python3 verify_source.py --output /tmp/zucca-expanded-mapping.json
+# Optional original image replay (requires Pillow):
+python3 verify_source.py --source-image /tmp/zucca-bp2a-original/sources/bp2gen.png
+```
+
+The archive verifier compares the archive size and SHA-256, verifies the manifest and all payload sizes and SHA-256 values, and extracts only the exact expected member names. Pick a new extraction directory if the example path already exists.
+
+Use the current top-level AGENT_PROMPT.md and HANDOFF.md as the controlling handoff. Archived instructions reflect historical state and must not be mistaken for current ownership, current toolchain availability, or current prize terms. Original source reports are preserved unmodified.
+
+The primary data and offline audit needed for mathematical work are also in the parent directory. Source image URLs, original PNG hashes and reconstruction method are in source_provenance.json. The original PNGs are inside the ZIP; no remote image recovery is needed for replay. If recovering author GIFs separately, verify original RGB identity and preserve provenance. A source audit is not a proof or canonical submission.

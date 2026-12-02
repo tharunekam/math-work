@@ -1,6 +1,6 @@
 # Existing continuation — exact saved instructions
 
-Snapshot of the existing task prompt, preserved for handoff. This is a record, not a request to create a second automation or to reuse stale leases. When transferring ownership, coordinate with the existing task and verify live state.
+Snapshot of the existing task prompt, preserved for handoff. This is a record, not a request to create a second automation or to reuse stale leases. **Portability update:** the exact original archive is now committed at archive/Zucca-BP2a-research-checkpoint.zip; use this local copy rather than the historical Library and scratch paths referenced below. The prompt text after the separator is preserved as originally saved. When transferring ownership, coordinate with the existing task and verify live state.
 
 ---
 

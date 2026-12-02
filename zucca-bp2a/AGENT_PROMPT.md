@@ -8,7 +8,7 @@ Working directory within repository: zucca-bp2a/
 Target: zucca-break-paste-dominoes-4x8
 Default fleet worker: w10
 
-Use a persistent, authenticated, network-enabled coding executor. Read HANDOFF.md in full, then SOURCE_MODEL.md, LITERATURE_AND_PRIOR_ART.md, VERIFICATION_POLICY.md, COMPLETION_CHECKLIST.md, ACCEPTANCE_RUNBOOK.md, CONTINUATION_PROMPT.md, REMOTE_CHECKPOINT_RECEIPT.md, coordination_history.json, verification_receipt.json and archive/README.md. Use the latest branch head; inspect the tree for additional archived materials. Run the offline source verifier before starting. The entire exact 16-piece affine inventory and source audit masks are committed as source_data.json.
+Use a persistent, authenticated, network-enabled coding executor. Read HANDOFF.md in full, then SOURCE_MODEL.md, LITERATURE_AND_PRIOR_ART.md, VERIFICATION_POLICY.md, COMPLETION_CHECKLIST.md, ACCEPTANCE_RUNBOOK.md, CONTINUATION_PROMPT.md, REMOTE_CHECKPOINT_RECEIPT.md, coordination_history.json, verification_receipt.json and archive/README.md. Use the latest branch head. The complete original 127391-byte research ZIP is now committed at archive/Zucca-BP2a-research-checkpoint.zip; verify its SHA-256 and all 30 original payloads with archive/verify_original_archive.py. Read the extracted original handoff, verification policy and audits. No ChatGPT Library or previous-device access is required. Run the offline source verifier before starting. The entire exact 16-piece affine inventory and source audit masks are committed as source_data.json.
 
 The original problem is to tile a 4-by-8 rectangle with exactly the 16 pictured composite pieces of Livio Zucca's Break & Paste Dominoes BP2a, each once. Historical prize $1,000, current eligibility unverified. The checkpoint is UNCLAIMED, UNSOLVED, not Lean-verified, not canonically submitted or merged. Do not claim otherwise. Do not confuse source reconstruction with a mathematical solution.
 
@@ -29,6 +29,7 @@ If a gate remains genuinely blocked, document the exact evidence and pursue inde
 ```sh
 git clone --branch research/zucca-bp2a-checkpoint --single-branch https://github.com/tharunekam/math-work.git
 cd math-work/zucca-bp2a
+python3 archive/verify_original_archive.py archive/Zucca-BP2a-research-checkpoint.zip --extract-to /tmp/zucca-bp2a-original
 python3 verify_source.py --output /tmp/zucca-expanded-mapping.json
 ```
 

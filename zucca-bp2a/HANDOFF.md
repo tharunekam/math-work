@@ -49,4 +49,17 @@ Follow COMPLETION_CHECKLIST.md and record evidence for every gate. Commit meanin
 
 Historical nonexhaustive exclusions: A302920, A070251, A354457, A399743, A401119, A117547, A401609, A356756/A356751, A329105, A379773, A280430, MO259173, MO264127 and H1/H2, MO224121, MO341854, MO387302, MO503885, MO361229, MO460505, MO511399, MO512339 prime cyclic, Erdos827/647, Green14, BusyBeaver, Chebyshev/product-partition, Shallit2014#9/Oberwolfach44, Suranyi matrix conjecture3, fractional Collatz/arxiv2006.11634, Gaussian Fermat–Catalan. Refresh live claims, equivalent targets and other-session exclusions; this list is not a substitute.
 
-Archive provenance: original Zucca-BP2a-research-checkpoint.zip 127391 bytes; SHA256 d78d68ab6cfdb1b46be9214aa2009c84f5bcab6a1b8d29edfac25225728a8387; Library file libfile_8d8c113c4f548191a53b2cb2efb8a29e version 0. Exact original binary remains separately preserved; the private branch does NOT pretend to contain the ZIP. Original full audit documents and four full source images can be restored from that archive, or source GIFs recovered via recorded URLs. The committed data and verifier are sufficient to reproduce all original affine records offline. See archive/README.md and the full original 30-payload manifest. All original payload hashes were independently checked before this snapshot. No proof search started in this handoff run.
+Archive provenance: original Zucca-BP2a-research-checkpoint.zip 127391 bytes; SHA256 d78d68ab6cfdb1b46be9214aa2009c84f5bcab6a1b8d29edfac25225728a8387; Library file libfile_8d8c113c4f548191a53b2cb2efb8a29e version 0. The exact original binary is now committed at archive/Zucca-BP2a-research-checkpoint.zip (Git blob 62bb5d96b262f94fd7c63ec42ed40125696063b8). All original full audit documents, source images, scripts, and receipts are in this ZIP. The Library reference is historical backup only; no Library or chat access is needed. The committed data and verifier are sufficient to reproduce all original affine records offline. See archive/README.md and the full original 30-payload manifest. All original payload hashes were independently checked before this snapshot. No proof search started in this handoff run.
+
+## Device-independent full recovery
+
+From the zucca-bp2a directory, verify and extract the committed archive (no previous device needed):
+
+```sh
+python3 archive/verify_original_archive.py archive/Zucca-BP2a-research-checkpoint.zip --extract-to /tmp/zucca-bp2a-original
+python3 verify_source.py --output /tmp/zucca-expanded-mapping.json
+# Optional original image replay (requires Pillow):
+python3 verify_source.py --source-image /tmp/zucca-bp2a-original/sources/bp2gen.png
+```
+
+The original archive contains the historical HANDOFF.md and VERIFICATION_POLICY.md. Read those together with the newer top-level handoff, AGENT_PROMPT.md, ACCEPTANCE_RUNBOOK.md, CONTINUATION_PROMPT.md, and ARCHIVE_TRANSFER_RECEIPT.md. Use the current live fleet protocol and actual ownership checks rather than stale snapshots. The mathematical/Lean/upstream/prize status is unchanged: open, unclaimed, unsolved, unsubmitted.
