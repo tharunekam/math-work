@@ -35,3 +35,7 @@ All prior gate evidence and uncompleted gates are documented. There is no target
 ## Transfer scope
 
 Latest operational source files and data were transferred directly as text. The earlier overlapping ZIP bundles, temporary coordination proposals, and every raw timing log are not duplicated here; their archive identities are recorded in ARCHIVE_INDEX.md. No stale lease proposal should be applied. Keep working notes, new search manifests and certificates, and reproducible logs on this branch. Never force-push shared refs.
+
+## Moving to a new device
+
+Copy the exact instructions from [AGENT_PROMPT.md](AGENT_PROMPT.md) into the new agent. Everything needed for the operational continuation is committed in this branch; no prior chat, local ZIP download or local workspace is required. Original superseded archive bundles and unexecuted historical coordination proposals are indexed, not live inputs. The fresh agent must fetch current ownership and runtime information independently.
