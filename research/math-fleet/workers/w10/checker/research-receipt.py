@@ -7,7 +7,9 @@ import sys
 
 results = Path(sys.argv[1])
 names = ['OMA.A353709PrefixCover.three_mask_cover_before',
-         'OMA.A353709PrefixCover.prefix_three_mask_cover']
+         'OMA.A353709PrefixCover.prefix_three_mask_cover',
+         'OMA.A353709PrefixCover.cubic_bound_at_choice',
+         'OMA.A353709PrefixCover.growth_cubic']
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 messages = []
 parse_errors = []
@@ -47,7 +49,7 @@ receipt = {
     'exit_code': rc,
     'compiler_errors': errors,
     'json_parse_error_lines': parse_errors,
-    'limitation': 'These lemmas establish a finite-prefix three-mask cover; the original bijectivity statement is not proved.'
+    'limitation': 'These lemmas establish a finite-prefix three-mask cover and an index-cubed growth bound; the original bijectivity statement is not proved.'
 }
 (results / 'research-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
 print(json.dumps(receipt, indent=2))

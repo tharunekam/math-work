@@ -91,7 +91,9 @@ jobs:
         run: |
           set -euo pipefail
           cp "evidence/$RESEARCH/PrefixCover.lean" formal/PrefixCover.lean
-          printf '\n#check OMA.A353709PrefixCover.three_mask_cover_before\n#check OMA.A353709PrefixCover.prefix_three_mask_cover\n#print axioms OMA.A353709PrefixCover.three_mask_cover_before\n#print axioms OMA.A353709PrefixCover.prefix_three_mask_cover\n' >> formal/PrefixCover.lean
+          for name in three_mask_cover_before prefix_three_mask_cover cubic_bound_at_choice growth_cubic; do
+            printf '\n#check OMA.A353709PrefixCover.%s\n#print axioms OMA.A353709PrefixCover.%s\n' "$name" "$name" >> formal/PrefixCover.lean
+          done
           lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
           toolchain=$(dirname "$(dirname "$lean_bin")")
           base="$RUNNER_TEMP/w10-research-rootfs"

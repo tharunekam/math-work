@@ -164,4 +164,31 @@ theorem prefix_three_mask_cover {m n : ℕ} (hm : m ≤ a (n+2)) :
     exact ⟨n+2, 0, 0, le_rfl, Nat.zero_le _, Nat.zero_le _,
       by simp [hzero], by simp [hzero], by simp [hzero], by simp [hzero, heq]⟩
 
+/-- A value below the next choice is recovered from a triple of earlier indices. -/
+theorem cubic_bound_at_choice (n : ℕ) : a (n+2) ≤ (n+2)^3 := by
+  classical
+  let recover : Fin (n+2) × Fin (n+2) × Fin (n+2) → ℕ :=
+    fun t => (a t.1.val ||| a t.2.1.val) ||| a t.2.2.val
+  have witness (m : Fin (a (n+2))) :
+      ∃ t : Fin (n+2) × Fin (n+2) × Fin (n+2), recover t = m.val := by
+    obtain ⟨i, j, k, hi, hj, hk, _, _, _, hjoint⟩ :=
+      three_mask_cover_before (n := n) m.isLt
+    exact ⟨(⟨i, hi⟩, ⟨j, hj⟩, ⟨k, hk⟩), hjoint⟩
+  let encode (m : Fin (a (n+2))) := Classical.choose (witness m)
+  have decode (m : Fin (a (n+2))) : recover (encode m) = m.val :=
+    Classical.choose_spec (witness m)
+  have hinj : Function.Injective encode := by
+    intro u v h
+    exact Fin.ext ((decode u).symm.trans ((congrArg recover h).trans (decode v)))
+  simpa [pow_succ, Nat.mul_assoc] using Fintype.card_le_of_injective encode hinj
+
+/-- Every term, including the two prescribed seed values, is at most its index cubed. -/
+theorem growth_cubic (n : ℕ) : a n ≤ n^3 := by
+  cases n with
+  | zero => change 0 ≤ 0^3; decide
+  | succ n =>
+    cases n with
+    | zero => change 1 ≤ 1^3; decide
+    | succ n => exact cubic_bound_at_choice n
+
 end OMA.A353709PrefixCover
