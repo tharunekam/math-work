@@ -1,0 +1,89 @@
+name: W01 A187142 official checker
+on:
+  push:
+    branches:
+      - research/math-fleet/w01
+    paths:
+      - .github/workflows/w01-a187142-check.yml
+      - research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean
+      - research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/submission-manifest.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w01-a187142-9b970b7031c0-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the exact research evidence
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - name: Check out the unmodified pinned official checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet checker
+          git -C checker remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git -C checker config core.sparseCheckout true
+          git -C checker config core.sparseCheckoutCone false
+          mkdir -p checker/.git/info
+          printf '%s\n' /tools/ /data/ /statements/oeis-a187142.lean /reductions/oeis-a187142.R1.lean > checker/.git/info/sparse-checkout
+          git -C checker -c protocol.version=2 fetch --depth=1 --filter=blob:none origin f708c6717880edbf799350a04cad219a45585209
+          git -C checker checkout --detach FETCH_HEAD
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Get the pinned Mathlib cache
+        working-directory: formal
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: lake exe cache get
+      - name: Check the exact archived proof with the official checker
+        working-directory: checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p proofs "$GITHUB_WORKSPACE/results"
+          evidence_dir="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142"
+          cp "$evidence_dir/proofs/oeis-a187142.R1.H1.lean" proofs/oeis-a187142.R1.H1.lean
+          proof_digest=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["proof_sha256"])' "$evidence_dir/submission-manifest.json")
+          printf '%s  %s\n' "$proof_digest" proofs/oeis-a187142.R1.H1.lean | sha256sum --check
+          test "$(git hash-object reductions/oeis-a187142.R1.lean)" = 73e9bccd0ffaddc0ebbf26d0bf2025a11c71e5a8
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD > "$GITHUB_WORKSPACE/results/evidence-head.txt"
+          git rev-parse HEAD > "$GITHUB_WORKSPACE/results/checker-head.txt"
+          git -C "$GITHUB_WORKSPACE/formal" rev-parse HEAD > "$GITHUB_WORKSPACE/results/formal-head.txt"
+          lean --version > "$GITHUB_WORKSPACE/results/lean-version.txt"
+          sha256sum proofs/oeis-a187142.R1.H1.lean > "$GITHUB_WORKSPACE/results/proof-sha256.txt"
+          free -m > "$GITHUB_WORKSPACE/results/runner-memory.txt"
+          export OMA_FC="$GITHUB_WORKSPACE/formal" OMA_CHECK_GIT_SOURCE=1
+          set +e
+          bash tools/check.sh proofs/oeis-a187142.R1.H1.lean "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee "$GITHUB_WORKSPACE/results/check.log"
+          check_rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$check_rc" > "$GITHUB_WORKSPACE/results/check-exit-code.txt"
+          if test -f "$GITHUB_WORKSPACE/results/verdict.json"; then cat "$GITHUB_WORKSPACE/results/verdict.json"; fi
+          exit "$check_rc"
+      - name: Preserve exact checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w01-a187142-official-checker-results
+          path: results/
+          if-no-files-found: warn
