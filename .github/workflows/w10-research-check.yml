@@ -4,6 +4,9 @@ on:
     branches: [research/math-fleet/w10]
     paths:
       - research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/PrefixCover.lean
+      - .github/workflows/w10-research-check.yml
+      - research/math-fleet/workers/w10/checker/research-run.sh
+      - research/math-fleet/workers/w10/checker/research-receipt.py
 permissions:
   contents: read
 concurrency:
@@ -88,7 +91,7 @@ jobs:
           for name in bin sbin lib lib64; do ln -s "usr/$name" "$base/$name"; done
           tar -C "$base" -cf - . | docker import - w10-research-rootfs:local > /dev/null
           checker_rc=0
-          timeout -k 20 3300 docker run --rm --init --network none --read-only \
+          timeout -k 20 3300 docker run --rm --network none --read-only \
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
             --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
             -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
