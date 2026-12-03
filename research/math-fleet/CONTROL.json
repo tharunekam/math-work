@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T10:41:58.405002Z",
-      "op": "heartbeat",
-      "revision": 1127,
-      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
-      "target": "mo-121687",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T10:42:54.882000Z",
       "op": "record",
       "revision": 1128,
@@ -815,9 +807,17 @@
       "run_id": "w10-180210011b6a-20261203-prize-root",
       "target": null,
       "worker": "w10"
+    },
+    {
+      "at": "2026-12-03T13:46:31Z",
+      "op": "record",
+      "revision": 1227,
+      "run_id": "w04-20261203-brave-a242879-3a0c62df",
+      "target": "oeis-a242879.R1.H1",
+      "worker": "w04"
     }
   ],
-  "revision": 1226,
+  "revision": 1227,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4795,7 +4795,21 @@
             "packet_commit": "7ce3ff69f6129de356f312388e58df41431f699e",
             "packet_path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/cli-handoff",
             "route": "authenticated manual CLI; preserve raw checked commit and custom PR_BODY.md",
-            "status": "local accepted; no confirmed fork ref, upstream PR or canonical landing"
+            "status": "HOLD: foreign exact-file PR #186884 open; do not submit duplicate"
+          },
+          "publication_hold": {
+            "complete_changed_file_count": 7,
+            "foreign_blob_sha": "04022d235fc7559e64d61bbc5a103bf016fdb9e3",
+            "foreign_source_sha256": "b049f8f3c6750883adb4b5b022f0c53688ea442303a7f6f64ad9e6d6ac22d153",
+            "handoff_issue_updated_in_local_brave": "https://github.com/tharunekam/math-work/issues/33",
+            "independent_git_tree_confirmed": true,
+            "observed_at": "2026-12-03T13:43:17Z",
+            "path": "proofs/oeis-a242879.R1.H1.lean",
+            "pr_head_sha": "f82de0cdeadff3745ab750c400192dcad3193eb4",
+            "pr_state": "OPEN",
+            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186884",
+            "reason": "competing_exact_proof_pr",
+            "resume_condition": "Fresh exact-file lookup confirms foreign submission disposed of without canonical target closure; preserve foreign priority until then."
           },
           "scope": "Exact registered finite H1 for4<=n<=3000; H2 and original general conjecture remain open.",
           "source_archive": {
@@ -4813,7 +4827,7 @@
         },
         "owner": "w04",
         "stage": "official_checked",
-        "updated_at": "2026-12-03T11:53:26Z"
+        "updated_at": "2026-12-03T13:46:31Z"
       }
     },
     "oeis-a265733.R1.H1": {
@@ -6987,7 +7001,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T13:46:13.376836Z",
+  "updated_at": "2026-12-03T13:46:31Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
