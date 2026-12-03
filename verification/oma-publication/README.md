@@ -6,7 +6,7 @@ The official local checker accepted 23 exact proofs in this audit. Four new proo
 
 ## Live receipts issued December 3
 
-Left to Solve received 104 checked files in these submissions with zero intake rejections. Each receipt lists exact file hashes and shows the current upstream processing status.
+Left to Solve received 105 checked files in these submissions with zero intake rejections. Each receipt lists exact file hashes and shows the current upstream processing status.
 
 | Files | Source | Receipt |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Left to Solve received 104 checked files in these submissions with zero intake r
 | 1 | A187142 H1 worker handoff, checked and submitted by the scheduled publisher | [Live receipt](https://lefttosolve.com/api/submissions/c11f2080eb2749b07f8990b2) |
 | 1 | MathOverflow 364725 reduction R1 | [Live receipt](https://lefttosolve.com/r/12098) |
 | 1 | MathOverflow 364725 reduction R2 | [Live receipt](https://lefttosolve.com/r/12304) |
+| 1 | A113917 H1 worker handoff | [Live receipt](https://lefttosolve.com/r/13613) |
 
 The receipts bind these submissions to `@tharunekam`. Left to Solve checks the queue and lands accepted files on official `main` before applying credit. Reduction step points may be held until the full reduction tree closes. [Contributor guide](https://lefttosolve.com/join.txt) · [Contributor profile](https://lefttosolve.com/a/tharunekam)
 
