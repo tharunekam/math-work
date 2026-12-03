@@ -1,0 +1,38 @@
+Current production candidate
+============================
+SHA-256 9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b, 111812 bytes, Git blob 0021c5f02293ab3615a4fb18fe1ff93492c21642. Symbolic fragment 136cbd699fde101bb6b462c8c52844158ec431c429b5ccf640b6b0e8457457bb and finite fragment 6b237905af59414fe277ffe9222c51fcd49768e5990a6d69bd6079936012c741.
+
+The revised finite theorem contains one declaration and 716 closed arithmetic checks. For each natural length n in [4,719], I interpreted the Lean source's decision tree, including nested bullet indentation, and verified that after 9 or 10 comparisons the selected literal k equals n, with the exact modulus from the independently checked table. Every literal was present once. The row at k supplies both the equality to n and a closed proof of passes(k,m). This check establishes m divides the full modulus and that the weaker sieve yields at most 4k candidates including the repunit. Monotonicity and substitution complete the bound with no added assumptions. The finite theorem locally scopes its recursion-depth and heartbeat options. It uses one declaration to reduce the earlier parallel scheduling overhead; the source audit alone does not measure peak memory or imply a completed checker run.
+
+The original import, precise OMA.solution target, whole-primorial factorization, and final composition all pass the same integrity checks as the previous candidate. The current comments correctly attribute the parent procedure and describe the image bound. The inaccurate collision sentence in the superseded candidate has been corrected. The pinned lint result is positive. At the time of this audit, the exact integrated proof still awaited its official checker verdict.
+
+Detailed arithmetic and historical evidence
+===========================================
+
+Independent review of oeis-a265733.R1.H1
+=========================================
+
+Audit basis
+The parent reduction on upstream commit a863f1f4d19cd28d108a7c9d19934c556da2caff has Git blob 98999fa5c80049f5c64c68126e25370ff4d65bf1. Its underlying statement has blob b9c52701f2e2e3a2115724ef887cbef881409c39. The exact target is H1 in namespace OMA.R_oeis_a265733_R1. The natural period in this definition unfolds to 720. It suffices to prove a(n) ≤ 4n at every natural length from 4 through 719, leaving the final premise 4n < bound(n) unused. H2 and the unbounded parent statement are outside this conclusion.
+
+Independent arithmetic
+replay.py computes R_n from (10^n − 1)/9 and sieves digit changes over a bit vector indexed by exponents i. The bits representing bad positions for each prime q and each replacement digit d are the powers 10^i congruent to −R_n/(d−1) modulo q when q does not divide d−1. If q divides d−1, either every position is bad or every position survives this prime, according to q | R_n. Trial division constructs the primes. All bits above i=n−1 are masked out. Nothing from certificate-counts.csv enters the calculation of the counts.
+
+The old modulus factors into the exact 17 primes listed by the parent. On the checked interval both the old n and i residues equal n and i, respectively. The quotient term in the parent bound vanishes. The old antecedent holds at 124 lengths. The independently computed first passing cutoff and count at 281 both agree with the CSV at every length. That CSV's SHA-256 is 043a631e3b2eea596548aa5a99397bc38e90bebc3ac7c689e3ecc201b5d99974.
+
+Found and corrected: omitting both 2 and 5 from the primes through 251 produces 2114 survivors including the unconditional repunit when n=528, exceeding 2112. It is the sole failure. All 54 primes through 251 give 2112 and restore the claimed full interval. The full product is 64266330917908644872330635228106713310880186591609208114244758680898150367880703152525200743234420230. All 716 lengths pass and n=528 is the only equality. For n=420 the full prime sieve through 241 gives 1692, through 251 gives 1658, and through 281 gives 1634 against the bound 1680. It is the only failure at 241.
+
+Mathematical/formal interface
+The formal a(n) counts primes in [10^(n−1), 10^n). The upper endpoint yields at most n decimal digits, and the lower endpoint yields strictly more than n−1 digits. Since n≥4, their length is exactly n. The count hypothesis becomes n≤count(1)+1. In the least-significant-first list used by Nat.digits, a head 1 advances a changed position by one, multiplication by 10, and a differing head forces the tail to consist entirely of ones. This gives either R_n or R_n+(d−1)10^i, where i<n, d<10, d≠1. The raw formula must use integers for d−1 because d can be zero. A genuine witness has raw=p as an integer; its toNat recovers p. Admitting leading-zero changes only enlarges the set. The repunit contributes at most one even if composite. Injectivity of the map from pairs to numbers is unnecessary.
+
+A counted prime exceeds 251 because it is at least 10^(n−1)≥1000. Each of the positive factors in the primorial is smaller than p and relatively prime to p. Product closure establishes the gcd condition. Thus the representing changed pair is included in the sieve. The set of counted primes is contained in the repunit adjoined to the image of the surviving pairs. Taking cardinalities gives a(n)≤1+surviving(n). The finite calculation counts pairs unconditionally and reserves the additional one as required.
+
+Status
+The independent arithmetic and the symbolic proof interface have been reviewed. This report by itself does not record a Lean checker verdict.
+
+Historical review of superseded 90-block candidate
+I read the exact 47,453-byte candidate with SHA-256 d4927c233cbb714f6b827687b9bbd57587a544b5cc1edd0ffe45077081d34d7b (Git d1921bdf70fa25e60bbf9fad5fd1397641b01dde). The only import is OMAReductions.R_oeis_a265733_R1. The new helpers are contained in A265733Sieve. OMA.solution states the registered H1 verbatim. The body uses 4≤n for the symbolic bound, n<720 for Fin 720, discards the unnecessary old bound premise, and composes the symbolic and finite bounds. The source explicitly credits the original OEIS entry and the reduction pinned above. The pinned source lint receipt is positive. I found no explicit assumption, sorry, unsafe implementation, compiler oracle, or target shadowing. These source checks are independent of the kernel's proof-term and axiom audit.
+
+The certificate verifies each row modulus divides the full product before using coprimality monotonicity; a weaker sieve majorizes survivors. The natural-valued recursion counts exactly the rows and digits of the finset filter, using integers for signed digit changes. Direct gcd replay of all 2,329,506 changed pairs reproduced every one of the 716 advertised row counts in adaptive-moduli.csv (SHA-256 034a2cf8e0ad9008fce00bab7d0a4c6e5bf63edb2f377c4e917ec35120e99e12). The source's 90 blocks encode exactly those 716 moduli with correct starts and lengths. The binary dispatch reaches the correct block for every individual n. Scope on each kernel recursion option satisfies static lint.
+
+One historical wording issue remains at the hash above: the header says distinct pairs can yield the same number. For fixed length n they cannot, by uniqueness of decimal representation, but injectivity is unnecessary for the cardinality upper bound. Replace this sentence with the image-cardinality inequality or note that injectivity is not used.

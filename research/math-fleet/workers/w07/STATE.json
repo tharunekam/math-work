@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T08:53:45Z",
-  "status": "checkpointed_research_helpers_verified_root_open",
-  "active_run": null,
-  "active_target": null,
+  "updated_at": "2026-12-03T09:14:00Z",
+  "status": "official_checked_publication_handoff_preparing",
+  "active_run": "w07-20261203-54d670a7-a265733-finish",
+  "active_target": "oeis-a265733.R1.H1",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
@@ -24,23 +24,25 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "stage": "research",
-    "new_exact_proofs_accepted": 0,
-    "new_submissions": 0,
+    "stage": "official_checked",
+    "official_local_accepted": 1,
+    "new_upstream_merges": 0,
     "root_proved": false,
-    "kernel_checked": false,
-    "official_checked": false,
-    "registered_H2_width_bound_excluded": 60,
-    "obstruction_kernel_checked": false,
-    "standalone_research_helpers_kernel_checked": 2,
-    "helper_receipt": "research/math-fleet/workers/w07/runs/20261203T0739Z-a087597-594793f51e18/kernel/receipts/checked.json"
+    "kernel_checked": true,
+    "official_checked": true,
+    "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+    "candidate_head": "3a3698cb726eecb1be7568065892e525af306c56",
+    "verdict": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/verdict.json",
+    "receipt": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/checker-receipt.json",
+    "independent_review": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/review/final-binding.json",
+    "scope": "Registered finite H1, every 4 <= n < 720. Unbounded H2 and parent root remain separate."
   },
-  "next_action": "Do not recheck unchanged helpers or replay excluded searches. Resume A087597 only with an unexcluded construction or a concrete new argument; otherwise admit a distinct eligible w07 whole target, with cash-prize preference and full novelty/ownership checks. No full-root candidate is ready for publication.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0739Z-a087597-594793f51e18/progress.json",
+  "next_action": "Record official_checked with immutable accepted receipt and independent review; create publisher-ready marker and release exact target under current fences. Monitor the authenticated publisher through upstream PR and merge while continuing the next disjoint exact target.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/progress.json",
   "ownership_fence": {
-    "worker_generation": 15,
+    "worker_generation": 16,
     "target_generation": 1,
-    "control_head": "41a10bffa25cc09d89e3193ca891b734b464e6c6"
+    "control_head": "f5c595fe882c6a7cfa350f5f7e863102fa2bab5c"
   },
   "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
   "prior_official_checked_handoff": {
@@ -63,5 +65,12 @@
   "last_target": "oeis-a087597",
   "last_checked_source_commit": "783255999afc09868a0e687579502875fe27ae01",
   "external_claim_held": false,
-  "worker_release": "Pending guarded coordinator finish after this checkpoint; inspect live CONTROL."
+  "worker_release": null,
+  "prior_checkpoint": {
+    "head": "7fbf648048c1c7ccf84b6b75e37f8d8b8a541e26",
+    "run": "w07-20261203-594793f51e18-fresh-root",
+    "target": "oeis-a087597",
+    "progress": "research/math-fleet/workers/w07/runs/20261203T0739Z-a087597-594793f51e18/progress.json",
+    "snapshot": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/prior-worker-state.json"
+  }
 }
