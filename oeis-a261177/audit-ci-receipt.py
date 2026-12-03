@@ -29,6 +29,7 @@ p = argparse.ArgumentParser()
 p.add_argument('archive', type=Path)
 p.add_argument('--workflow-commit', required=True)
 p.add_argument('--artifact-digest')
+p.add_argument('--proof', type=Path, help='Proof file; defaults to the sibling proofs directory.')
 args = p.parse_args()
 digest = hashlib.sha256(args.archive.read_bytes()).hexdigest()
 if args.artifact_digest:
@@ -52,7 +53,7 @@ for line in (f'Source commit {args.workflow_commit}', f'Proof SHA-256 {PROOF_SHA
              f'Formal Conjectures {FC_SHA}', f'Mathlib {MATHLIB_SHA}', f"{EXPECTED['file']}: OK"):
     require(line in log.splitlines(), f'Missing exact recorded line {line}')
 require('Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)' in log, 'Wrong toolchain')
-proof_path = Path(__file__).resolve().parent.parent / 'a261177' / EXPECTED['file']
+proof_path = args.proof or Path(__file__).resolve().parent / EXPECTED['file']
 require(hashlib.sha256(proof_path.read_bytes()).hexdigest() == PROOF_SHA, 'Local proof digest mismatch')
 report = v['log'].splitlines()
 markers = [n for n, line in enumerate(report) if re.fullmatch(r'OMA_AUDIT_[0-9a-f]{32}', line)]

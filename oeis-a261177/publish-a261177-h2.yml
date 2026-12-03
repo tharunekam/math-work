@@ -1,0 +1,187 @@
+name: Publish Delacorte H2 proof
+
+'on':
+  push:
+    branches: ['coordination/publish-a261177-54d670a7']
+    paths: ['.github/workflows/publish-a261177-h2.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-a261177-h2
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'tharunekam/open-math-agents' && github.ref == 'refs/heads/coordination/publish-a261177-54d670a7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: 52cc6dda0abfd8b90c59dff7579b323776d1b002
+      EXPECTED_BLOB: 9593b8c5c6b1d1b4224540fee83a7e6d6af2b222
+      EXPECTED_TREE: 51d02a2712d8ec2b509c957f987426720b966d60
+      PROOF_SHA256: b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f
+      PROOF_PATH: proofs/oeis-a261177.R1.H2.lean
+      TARGET_REF: refs/heads/math-fleet/proof/b3db580d835e369874fdad0f4e73950330ad23b3435163725dd5d9514a5ab2cf
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          sparse-checkout: .github/workflows
+          persist-credentials: true
+
+      - name: Publish one proof commit on the reserved fork branch
+        shell: bash
+        env:
+          GIT_AUTHOR_NAME: 'github-actions[bot]'
+          GIT_AUTHOR_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
+          GIT_COMMITTER_NAME: 'github-actions[bot]'
+          GIT_COMMITTER_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
+        run: |
+          set -euo pipefail
+          # Check the advertised ref before doing any work.
+          existing=$(git ls-remote --exit-code --refs origin "$TARGET_REF")
+          if [[ "$existing" != "$BASE"$'\t'"$TARGET_REF" ]]; then
+            echo 'Reserved branch has moved. Publication stopped.' >&2
+            exit 1
+          fi
+
+          git fetch --quiet --depth=1 --filter=blob:none --no-tags origin "$BASE"
+          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
+          work=$(mktemp -d "$RUNNER_TEMP/a261177-publish.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          base64 --decode > "$work/proof.lean" <<'PROOF_B64'
+          aW1wb3J0IE9NQVJlZHVjdGlvbnMuUl9vZWlzX2EyNjExNzdfUjEKCi8tIQojIFRoZSBzaXplLTIw
+          IERlbGFjb3J0ZSBsb3dlciBib3VuZAoKTWFya3VzIFNpZ2cgZm91bmQgdGhlIHNjb3JlIDUxLDA5
+          NSwxNjUgb24gMzAgTm92ZW1iZXIgMjAxNS4gSGlzIGdyaWQKd2FzIHJlcHJvZHVjZWQgb24gMTQg
+          SnVuZSAyMDE3IGF0IGh0dHBzOi8vZHhkeS5ydS9wb3N0MTIyNTQyOS5odG1sI3AxMjI1NDI5LgpU
+          aGUgdGFyZ2V0IGlzIHRoZSBzaXplLTIwIGxvd2VyIGJvdW5kIHJlY29yZGVkIGluIGh0dHBzOi8v
+          b2Vpcy5vcmcvQTI2MTE3Ny4KVGhlIHRhYmxlIGdpdmVzIHRoZSBwdWJsaXNoZWQgbGFiZWxzIG1p
+          bnVzIG9uZSBpbiByb3ctbWFqb3Igb3JkZXIuClRoZSBpbnZlcnNlIHRhYmxlIHJlY29yZHMgdGhl
+          IHBvc2l0aW9uIG9mIGVhY2ggbGFiZWwgbWludXMgb25lLgoKTGVhbiBmb3JtYWxpemF0aW9uOiBA
+          dGhhcnVuZWthbS4gVGhlIGdyaWQgYW5kIHRoZSBoaXN0b3JpY2FsIHNjb3JlIGFyZSBTaWdnJ3Mu
+          Ci0vCgpuYW1lc3BhY2UgRGVsYWNvcnRlMjAKCnByaXZhdGUgZGVmIGxhYmVscyA6IEFycmF5IChG
+          aW4gNDAwKSA6PQogICNbMjM5LCAyNzksIDI4NywgMzA3LCAyMjcsIDcxLCAzNjcsIDEwOSwgMzIx
+          LCA1MywgMTI3LCA0MSwgMjY1LCAxMjksIDM4NCwgMTU5LCAzMjMsIDI2MywgMjUxLCAzMzUsCiAg
+          ICAxNzksIDMxMSwgMTk5LCAyNzUsIDE4MSwgMTg1LCAyMzEsIDE4NywgNTEsIDExOCwgNjcsIDI3
+          LCAyMywgMjQ3LCAxNzMsIDI3MiwgMTY0LCAyMzMsIDE5NywgMjA5LAogICAgMzE0LCAxNDksIDE5
+          NCwgOTksIDI0NSwgMjc4LCAzMSwgMjQzLCAyMCwgODUsIDE5MywgNjgsIDExNCwgODAsIDI2MCwg
+          MTcwLCAxNjksIDE4OCwgMzkxLCAyNjksCiAgICAyNTksIDU5LCAyOTYsIDM0MywgMTQ3LCAxNDQs
+          IDIwOCwgMTQ1LCAzNzAsIDM5NCwgMzkyLCAyNTgsIDIxLCAyNiwgMTgyLCAxOSwgMjIxLCAxNzQs
+          IDIwMywgMTkxLAogICAgMzA1LCAxODksIDc0LCAxNDIsIDEyNCwgMjQ2LCAxMjAsIDI0LCAzMDIs
+          IDIyNSwgMzI1LCAzNjEsIDI5MCwgMjA0LCAyOTgsIDI2NywgMTYzLCAxNDYsIDI1NCwgMTMxLAog
+          ICAgMTc1LCAxNTEsIDM4NiwgMjExLCAzOTAsIDM1NCwgMjQ4LCAyOTcsIDE3OCwgNDYsIDI4OCwg
+          MzYwLCAzMTMsIDMyNiwgMTQxLCAxNjgsIDEyOCwgOTcsIDI0OSwgMjI0LAogICAgMjg0LCAyOSwg
+          MTU0LCAxNTcsIDI4NiwgMzA4LCAxOTYsIDEwLCAxMzgsIDY2LCAxMDYsIDU4LCA3MiwgMTk4LCA3
+          LCA0OCwgOTMsIDE3LCAzNTMsIDc5LAogICAgMzczLCA2MywgMjM1LCAxNzcsIDIxOCwgMjczLCAx
+          MjYsIDQsIDAsIDM5NiwgMzg4LCAzODIsIDYsIDg4LCAzMDEsIDM4MCwgMzc2LCAxNDAsIDMxNywg
+          MjA3LAogICAgNzcsIDQzLCAxMTAsIDEzLCAzODEsIDE5MiwgNjAsIDM3OCwgMzcyLCAzNjYsIDM1
+          OCwgMzUyLCAzNDgsIDcwLCA0MiwgNSwgMjE2LCAzMiwgMjQxLCAxMTMsCiAgICAxMTYsIDEyMywg
+          NTAsIDE2NSwgMjEzLCAzNiwgMTA4LCAzNDYsIDMzNiwgMzMwLCAzMTYsIDMxMiwgMzEwLCAxMTIs
+          IDE2NiwgMzQ1LCA5LCAxMjIsIDE4NCwgMTM1LAogICAgMzY5LCAxMzIsIDU3LCAyMzQsIDMzMywg
+          MTcyLCAxLCAzMDYsIDI5MiwgMjgyLCAyODAsIDI3NiwgMjcwLCAyLCAxMiwgMjA1LCAyOTQsIDEy
+          MSwgMTE1LCAyNTUsCiAgICAyMjksIDIwNiwgMTU4LCAyMDIsIDIwMCwgNzgsIDE1MCwgMjY4LCAy
+          NjIsIDI1NiwgMjUwLCAyNDAsIDIzOCwgMTM2LCAxOTAsIDM4NSwgMzQwLCAzMzEsIDE4NiwgNTUs
+          CiAgICAyNzEsIDI0NCwgMTc2LCAyMjAsIDI2NiwgMywgNDAsIDEwMCwgMjMyLCAyMjgsIDIyNiwg
+          MjIyLCA4MiwgNTIsIDIwMSwgMzM0LCA0NSwgMzU1LCA0NCwgMjM3LAogICAgMjMwLCAyODEsIDU0
+          LCAyNSwgMjE0LCAyNjEsIDI4LCAzMCwgMTU2LCAxMDIsIDIxMCwgMTQ4LCAxNiwgMTMwLCAzMjAs
+          IDI2NCwgMzIyLCA5NCwgMTUyLCAzMDMsCiAgICAxMTEsIDY1LCA3NSwgODQsIDYxLCAxMzMsIDM5
+          NywgOTYsIDE4MCwgMTYyLCAyMiwgMTgsIDI3NywgMzkzLCAyMzYsIDMxOCwgMzE1LCA0OSwgMzA5
+          LCAxMDcsCiAgICAyOTMsIDM1NiwgMzksIDMzNywgMjgzLCAyNTIsIDM0MiwgMzM4LCAyNTMsIDgs
+          IDIxNywgMzU3LCAyMTIsIDM2NCwgODEsIDM4LCAxNzEsIDk4LCAzNDQsIDIxOSwKICAgIDM0OSwg
+          ODMsIDEzNCwgMzI3LCA5MCwgMTEsIDE1LCAxMDUsIDExNywgMzA0LCAzMjgsIDMwMCwgNzMsIDM3
+          LCAzNCwgNzYsIDI5NSwgMjg1LCAzNTEsIDM3OSwKICAgIDIxNSwgODksIDE5NSwgNDcsIDM2NSwg
+          MzYyLCAyNDIsIDU2LCA4NiwgMzMsIDE0LCA5MiwgMjkxLCA2NCwgOTEsIDI4OSwgMTM3LCAzOTgs
+          IDEzOSwgMTE5LAogICAgMzc3LCAzODMsIDMzOSwgMzQ3LCAxNjEsIDg3LCA2MiwgMjc0LCAzNjgs
+          IDM4NywgMTYwLCAzMzIsIDMyNCwgMzc1LCAxODMsIDE1MywgMzcxLCAxMjUsIDE0MywgMjk5LAog
+          ICAgMzk1LCAzMjksIDE2NywgMzE5LCAzNDEsIDIyMywgMzc0LCA2OSwgMzUsIDEwMywgMjU3LCAx
+          MDEsIDM1MCwgMTA0LCA5NSwgMTU1LCAzNjMsIDM5OSwgMzg5LCAzNTldCgpwcml2YXRlIGRlZiBw
+          b3NpdGlvbnMgOiBBcnJheSAoRmluIDQwMCkgOj0KICAjWzE0OCwgMjA2LCAyMTMsIDI0NSwgMTQ3
+          LCAxNzUsIDE1MiwgMTM0LCAzMDksIDE5NiwgMTI3LCAzMjUsIDIxNCwgMTYzLCAzNTAsIDMyNiwg
+          MjcyLCAxMzcsIDI5MSwgNzUsCiAgICA0OCwgNzIsIDI5MCwgMzIsIDg3LCAyNjMsIDczLCAzMSwg
+          MjY2LCAxMjEsIDI2NywgNDYsIDE3NywgMzQ5LCAzMzQsIDM4OCwgMTg1LCAzMzMsIDMxNSwgMzAy
+          LAogICAgMjQ2LCAxMSwgMTc0LCAxNjEsIDI1OCwgMjU2LCAxMDksIDM0MywgMTM1LCAyOTcsIDE4
+          MiwgMjgsIDI1MywgOSwgMjYyLCAyMzksIDM0NywgMjAyLCAxMzEsIDYxLAogICAgMTY2LCAyODQs
+          IDM2NiwgMTQxLCAzNTMsIDI4MSwgMTI5LCAzMCwgNTEsIDM4NywgMTczLCA1LCAxMzIsIDMzMiwg
+          ODIsIDI4MiwgMzM1LCAxNjAsIDIyNSwgMTM5LAogICAgNTMsIDMxNCwgMjUyLCAzMjEsIDI4Mywg
+          NDksIDM0OCwgMzY1LCAxNTMsIDM0MSwgMzI0LCAzNTQsIDM1MSwgMTM2LCAyNzcsIDM5NCwgMjg3
+          LCAxMTcsIDMxNywgNDMsCiAgICAyNDcsIDM5MSwgMjY5LCAzODksIDM5MywgMzI3LCAxMzAsIDI5
+          OSwgMTg2LCA3LCAxNjIsIDI4MCwgMTkzLCAxNzksIDUyLCAyMTgsIDE4MCwgMzI4LCAyOSwgMzU5
+          LAogICAgODYsIDIxNywgMTk3LCAxODEsIDg0LCAzNzcsIDE0NiwgMTAsIDExNiwgMTMsIDI3Mywg
+          OTksIDIwMSwgMjg1LCAzMjIsIDE5OSwgMjMzLCAzNTYsIDEyOCwgMzU4LAogICAgMTU3LCAxMTQs
+          IDgzLCAzNzgsIDY1LCA2NywgOTcsIDY0LCAyNzEsIDQxLCAyMjYsIDEwMSwgMjc4LCAzNzUsIDEy
+          MiwgMzk1LCAyNjgsIDEyMywgMjIyLCAxNSwKICAgIDM3MCwgMzY0LCAyODksIDk2LCAzNiwgMTgz
+          LCAxOTQsIDM4MiwgMTE1LCA1NiwgNTUsIDMxNiwgMjA1LCAzNCwgNzcsIDEwMCwgMjQyLCAxNDMs
+          IDEwOCwgMjAsCiAgICAyODgsIDI0LCA3NCwgMzc0LCAxOTgsIDI1LCAyMzgsIDI3LCA1NywgODEs
+          IDIzNCwgNzksIDE2NSwgNTAsIDQyLCAzNDIsIDEyNiwgMzgsIDEzMywgMjIsCiAgICAyMjQsIDI1
+          NCwgMjIzLCA3OCwgOTMsIDIxNSwgMjIxLCAxNTksIDY2LCAzOSwgMjcwLCAxMDMsIDMxMiwgMTg0
+          LCAyNjQsIDM0MCwgMTc2LCAzMTAsIDE0NCwgMzE5LAogICAgMjQzLCA3NiwgMjUxLCAzODUsIDEx
+          OSwgODksIDI1MCwgNCwgMjQ5LCAyMjAsIDI2MCwgMjYsIDI0OCwgMzcsIDIwMywgMTQyLCAyOTQs
+          IDI1OSwgMjMyLCAwLAogICAgMjMxLCAxNzgsIDM0NiwgNDcsIDI0MSwgNDQsIDg1LCAzMywgMTA2
+          LCAxMTgsIDIzMCwgMTgsIDMwNSwgMzA4LCA5OCwgMjE5LCAyMjksIDM5MCwgNzEsIDYwLAogICAg
+          NTQsIDI2NSwgMjI4LCAxNywgMjc1LCAxMiwgMjQ0LCA5NSwgMjI3LCA1OSwgMjEyLCAyNDAsIDM1
+          LCAxNDUsIDM2NywgMjMsIDIxMSwgMjkyLCA0NSwgMSwKICAgIDIxMCwgMjYxLCAyMDksIDMwNCwg
+          MTIwLCAzMzcsIDEyNCwgMiwgMTEwLCAzNTUsIDkyLCAzNTIsIDIwOCwgMzAwLCAyMTYsIDMzNiwg
+          NjIsIDEwNywgOTQsIDM3OSwKICAgIDMzMSwgMTU0LCA4OCwgMjc5LCAzMjksIDgwLCAyMDcsIDMs
+          IDEyNSwgMjk4LCAxOTIsIDIxLCAxOTEsIDExMiwgNDAsIDI5NiwgMTkwLCAxNTgsIDI5NSwgMzgz
+          LAogICAgMjc0LCA4LCAyNzYsIDE2LCAzNzIsIDkwLCAxMTMsIDMyMywgMzMwLCAzODEsIDE4OSwg
+          MjM3LCAzNzEsIDIwNCwgMjU1LCAxOSwgMTg4LCAzMDMsIDMwNywgMzYyLAogICAgMjM2LCAzODQs
+          IDMwNiwgNjMsIDMxOCwgMTk1LCAxODcsIDM2MywgMTcyLCAzMjAsIDM5MiwgMzM4LCAxNzEsIDEz
+          OCwgMTA1LCAyNTcsIDMwMSwgMzExLCAxNzAsIDM5OSwKICAgIDExMSwgOTEsIDM0NSwgMzk2LCAz
+          MTMsIDM0NCwgMTY5LCA2LCAzNjgsIDIwMCwgNjgsIDM3NiwgMTY4LCAxNDAsIDM4NiwgMzczLCAx
+          NTYsIDM2MCwgMTY3LCAzMzksCiAgICAxNTUsIDE2NCwgMTUxLCAzNjEsIDE0LCAyMzUsIDEwMiwg
+          MzY5LCAxNTAsIDM5OCwgMTA0LCA1OCwgNzAsIDI5MywgNjksIDM4MCwgMTQ5LCAyODYsIDM1Nywg
+          Mzk3XQoKcHJpdmF0ZSBkZWYgbGFiZWxBdCAoaSA6IEZpbiA0MDApIDogRmluIDQwMCA6PSBsYWJl
+          bHNbaS52YWxdPy5nZXREIDAKCnByaXZhdGUgZGVmIHBvc2l0aW9uT2YgKGogOiBGaW4gNDAwKSA6
+          IEZpbiA0MDAgOj0gcG9zaXRpb25zW2oudmFsXT8uZ2V0RCAwCgpwcml2YXRlIGRlZiBmaWxsaW5n
+          IChwIDogRmluIDIwIMOXIEZpbiAyMCkgOiBGaW4gNDAwIDo9CiAgbGFiZWxBdCAoZmluUHJvZEZp
+          bkVxdWl2IHApCgpzZXRfb3B0aW9uIG1heFJlY0RlcHRoIDIwMDAwIGluCnByaXZhdGUgdGhlb3Jl
+          bSBmaWxsaW5nX2luamVjdGl2ZSA6IEZ1bmN0aW9uLkluamVjdGl2ZSBmaWxsaW5nIDo9IGJ5CiAg
+          aGF2ZSBoIDogRnVuY3Rpb24uTGVmdEludmVyc2UgcG9zaXRpb25PZiBsYWJlbEF0IDo9IGJ5CiAg
+          ICBjaGFuZ2Ug4oiAIGkgOiBGaW4gNDAwLCBwb3NpdGlvbk9mIChsYWJlbEF0IGkpID0gaQogICAg
+          ZGVjaWRlICtrZXJuZWwKICBleGFjdCBoLmluamVjdGl2ZS5jb21wIGZpblByb2RGaW5FcXVpdi5p
+          bmplY3RpdmUKCnNldF9vcHRpb24gbWF4UmVjRGVwdGggMjAwMDAgaW4Kc2V0X29wdGlvbiBtYXhI
+          ZWFydGJlYXRzIDYwMDAwMDAgaW4KcHJpdmF0ZSB0aGVvcmVtIGZpbGxpbmdfc2NvcmUgOgogICAg
+          T01BLlNfb2Vpc19hMjYxMTc3LnZhbCAyMCAoZnVuIHAgPT4gKGZpbGxpbmcgcCA6IOKElSkgKyAx
+          KSA9IDUxMDk1MTY1IDo9IGJ5CiAgZGVjaWRlICtrZXJuZWwKCmVuZCBEZWxhY29ydGUyMAoKdGhl
+          b3JlbSBPTUEuc29sdXRpb24gOiBPTUEuUl9vZWlzX2EyNjExNzdfUjEuSDIgOj0KICDin6hEZWxh
+          Y29ydGUyMC5maWxsaW5nLCBEZWxhY29ydGUyMC5maWxsaW5nX2luamVjdGl2ZSwgRGVsYWNvcnRl
+          MjAuZmlsbGluZ19zY29yZS5nZeKfqQo=
+          PROOF_B64
+          printf '%s  %s\n' "$PROOF_SHA256" "$work/proof.lean" | sha256sum --check --strict --status
+          blob=$(git hash-object -w --no-filters "$work/proof.lean")
+          test "$blob" = "$EXPECTED_BLOB"
+
+          # Assemble the entire parent tree in a temporary index without checking out its files.
+          export GIT_INDEX_FILE="$work/index"
+          git -c core.sparseCheckout=false read-tree "$BASE"
+          git -c core.sparseCheckout=false update-index --add --cacheinfo "100644,$blob,$PROOF_PATH"
+          tree=$(git -c core.sparseCheckout=false write-tree --missing-ok)
+          test "$tree" = "$EXPECTED_TREE"
+          added=$(git diff-tree --no-commit-id --no-renames -r --name-status "$BASE^{tree}" "$tree")
+          test "$added" = $'A\t'"$PROOF_PATH"
+          commit=$(git commit-tree "$tree" -p "$BASE" -m 'Prove the Delacorte size-20 lower bound (oeis-a261177.R1.H2)')
+          export commit
+
+          # The hook sees the old object ID from the push handshake. This also catches
+          # a deletion or backwards move after the first check, before the ref update.
+          mkdir "$work/hooks"
+          cat > "$work/hooks/pre-push" <<'PRE_PUSH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          test "$1" = origin
+          read -r local_ref local_oid remote_ref remote_oid
+          test "$local_ref" = "$commit"
+          test "$local_oid" = "$commit"
+          test "$remote_ref" = "$TARGET_REF"
+          test "$remote_oid" = "$BASE"
+          if read -r _; then exit 1; fi
+          PRE_PUSH
+          chmod 700 "$work/hooks/pre-push"
+          git -c core.hooksPath="$work/hooks" push --quiet origin "$commit:$TARGET_REF"
+          published=$(git ls-remote --exit-code --refs origin "$TARGET_REF")
+          test "$published" = "$commit"$'\t'"$TARGET_REF"
+          printf 'Published commit %s\nProof SHA-256 %s\n' "$commit" "$PROOF_SHA256"

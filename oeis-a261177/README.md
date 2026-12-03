@@ -97,3 +97,20 @@ Task `Automation_c6fd8df33e4c81919ccc9758b4a4c860` checks this exact lane
 hourly starting 2 December 2026 at 18:40 America/Chicago. It must defer to a
 live desk owner, avoid duplicate PRs, and disable itself only after confirmed
 upstream acceptance of H2. It has not been authorized to take other fleet lanes.
+
+## Git publication fallback
+
+`publish-a261177-h2.yml` is a reviewed publisher, not a Lean verification
+job. Its activation requires an actual accepted official verdict for the
+embedded proof hash. It is intended for a separate
+`coordination/publish-a261177-54d670a7` branch in the public fork and must never
+be included in the upstream proof PR. The public publisher branch creation
+was attempted but is not yet confirmed; read its ref before retrying.
+
+The publisher uses the fork's ordinary repository-scoped Actions checkout
+credentials only for a plain Git push to the exact reserved proof branch.
+It never prints or extracts credentials, changes repository settings, pushes
+upstream, or opens a PR. It requires the old branch SHA during the push
+handshake, checks the entire new tree and the one-file diff, and verifies
+the published ref. A moved or deleted target safely stops it. Its successful
+local rehearsal and static review do not establish kernel acceptance.
