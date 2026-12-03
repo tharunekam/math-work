@@ -1,0 +1,88 @@
+{
+  "reviewer_id": "/root/a185046_review",
+  "reviewer_role": "independent non-author source and receipt reviewer",
+  "reviewed_at_utc": "2026-12-03T14:03:14Z",
+  "review_status": "pass",
+  "scope": "exact source and finite mathematical argument",
+  "target": "oeis-a185046.R2.H1",
+  "declaration": "OMA.solution : OMA.R_oeis_a185046_R2.H1",
+  "target_generation": 2,
+  "worker_generation": 17,
+  "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
+  "source": {
+    "file": "candidate-v2.lean",
+    "bytes": 517401,
+    "sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+    "git_blob": "1b38b01d1888fc1733aa96ac107c50ce98898b15",
+    "staged_file": "checker/proofs/oeis-a185046.R2.H1.lean",
+    "staged_bytes_identical": true,
+    "prior_audit_and_replay_source_match": true
+  },
+  "canonical_guard": {
+    "upstream_main": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+    "directly_compared_staged_git_blobs": 8,
+    "all_matched_guard_upstream_blobs": true,
+    "reduction_git_blob": "f7eea5b7f2662939a042810c8092122d6c5454df",
+    "statement_git_blob": "58894b2e22681a0f95a2e265c2384c74cf9b3e5b",
+    "note": "The initial guard recorded null for the then-unstaged reduction and statement. Their actual current staged bytes match both the upstream entries in that guard and the previous clean audit."
+  },
+  "dependency_review": {
+    "sole_source_import": "OMAReductions.R_oeis_a185046_R2",
+    "explicit_OMA_names": [
+      "OMA.R_oeis_a185046_R2.H1",
+      "OMA.solution"
+    ],
+    "helper_namespaces": [
+      "A185046",
+      "A185GCD"
+    ],
+    "source_uses_target_as": "declared goal of from_blocks and OMA.solution",
+    "reduction_target_location": "reductions/oeis-a185046.R2.lean:47-48",
+    "notes": "H1 is the closed finite proposition, with the inclusive bound, oddness, cube exclusion, primalities and additive equality. The parent statement has the canonical sorry at line 32. Its theorem and the H1/H2 reduction main are absent from the candidate source and the inspected logical argument. All supplied certificate equalities use kernel decisions. There are no candidate sorry/admit/axiom or native-decide/unsafe constructs. Options are local recursion-depth and heartbeat limits. The checker must still audit the elaborated dependency closure."
+  },
+  "proof_review": [
+    {
+      "source_lines": "51-81, 94-242, 280-469",
+      "finding": "For each dense odd prime p ≤ 503, a surviving bit gives q ≥ 2. If q were composite, its least prime factor d would satisfy d² ≤ q ≤ 63,631,763, hence d ≤ 7,976. The generated sorted trial list includes every such prime. The periodic strike marks every valid multiple from d², contradicting survival. Odd parity reconstructs the exact subtraction-free witness equation."
+    },
+    {
+      "source_lines": "471-501, 508-596, 774-904, 906-1579",
+      "finding": "Cube bits supply explicit odd cube roots. Sparse bits trace to an aligned entry in the same decoded list used by the primality checks. A checked 409-rank prime dictionary, parity and bounds give each p and the equation. Each low q is coprime to four wheel sections and each high q to all 64. Their strict square bounds and coverage of every possible least prime factor by those wheel products establish q prime."
+    },
+    {
+      "source_lines": "244-273, 1586-2211, 2216-2225",
+      "finding": "Every eligible m gives i=(m−1)/2 in 0..2,500,000. The 77 blocks, width 32,768, check exactly the in-range bits, including 9,633 indices in the final block. The OR combines dense, sparse and cube masks. A cube case contradicts the original noncube assumption. Both witness paths produce prime p,q and m+2q=p³."
+    }
+  ],
+  "new_lightweight_checks": {
+    "dense_certificate_offsets_and_dispatch_match_all_77": true,
+    "all_153_sparse_group_ranges_cover_exactly_1221_piece_keys_and_are_used": true,
+    "all_64_wheel_checks_used": true,
+    "four_and_sixty_four_section_square_bounds_verified": true,
+    "endpoint_and_final_block_length_verified": true
+  },
+  "prior_numerical_replay": {
+    "reused_unchanged": true,
+    "recomputed_large_sieves": false,
+    "odd_indices": 2500001,
+    "cubes": 85,
+    "noncubes": 2499916,
+    "dense_bits": 2399269,
+    "dense_cube_overlap": 14,
+    "sparse_witnesses": 100661,
+    "uncovered": 0,
+    "arithmetic_crosscheck": "2399269 - 14 + 100661 = 2499916 = 2500001 - 85"
+  },
+  "receipt_sha256": {
+    "v2-clean-candidate-audit.json": "0f497ce0e6df39c3020cce81c65b828f544cf5f0cb5f56cf4a9270c18f1ce7fb",
+    "v2-independent-replay.json": "642b1f10f0bce64aa1ddfda749de5ff42de8241457c3aad16e172e78f4c0edf9",
+    "source-guard.json": "574f84cc6c03b81c3e98db0d43ea3ee97acac7a72121903c11c51b9cc36c2fec"
+  },
+  "official_kernel_acceptance": {
+    "status": "pending",
+    "official_run_started_utc": "2026-12-03T14:01:12.432669+00:00",
+    "compiled_by_this_reviewer": false,
+    "verdict_reviewed": false
+  },
+  "findings": []
+}

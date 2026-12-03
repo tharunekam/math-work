@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T12:16:57.538322+00:00",
-  "status": "official_checker_running_v2",
-  "active_run": "w07-20261203-54d670a7-a265733-finish",
+  "updated_at": "2026-12-03T14:07:45Z",
+  "status": "official_checker_running",
+  "active_run": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
   "active_target": "oeis-a185046.R2.H1",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
@@ -22,7 +22,7 @@
       "The root contains three quantified formula families; proving a displayed numerical case does not settle them."
     ]
   },
-  "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
+  "source_checkpoint": "9abed0649895eabeb3cd1d2d9848b117f92b9983",
   "evidence": {
     "stage": "official_checker_running_v2",
     "target": "oeis-a185046.R2.H1",
@@ -33,17 +33,24 @@
     "feasibility_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/feasibility/feasibility-receipt.json",
     "accepted": false,
     "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
-    "receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/receipts/20261203T121338Z/checker-receipt.json"
+    "receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/receipts/20261203T121338Z/checker-receipt.json",
+    "recovery_run": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea",
+    "official_verdict": "pending"
   },
-  "next_action": "Finish unchanged official checker on exact V2 source, bind independent review and fresh canonical-main-based clean candidate, save complete evidence, then transfer accepted proof to publisher. Track A265733 actual publication and exclude A292570 while competing exact PR186722 remains open.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/progress.json",
+  "next_action": "Collect the full official verdict; repair concrete compilation/resource failures if any, then recheck duplicates and publish one clean batch or explicit automatic-publisher handoff.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/progress.json",
   "ownership_fence": {
-    "worker_generation": 16,
-    "target_generation": 1,
-    "control_head": "130873d3ee62299d26893b068232b2595a6f2fe1",
-    "heartbeat_at": "2026-12-03T11:52:39Z"
+    "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
+    "worker": "w07",
+    "worker_generation": 17,
+    "target": "oeis-a185046.R2.H1",
+    "target_generation": 2,
+    "head": "00f500c20ce4b25bdc3244d2072fa0459f10b58b",
+    "revision": 1256,
+    "last_heartbeat": "2026-12-03T14:04:41Z",
+    "expires_at": "2026-12-03T15:34:41Z"
   },
-  "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
+  "run_exit_plan": "Checkpoint actual source, receipts and publication state; release only this run's current fences.",
   "prior_official_checked_handoff": {
     "target": "oeis-a101406.R1.H1",
     "checkpoint": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
@@ -65,13 +72,14 @@
   "last_target": "oeis-a292570.R1.H1",
   "last_checked_source_commit": "783255999afc09868a0e687579502875fe27ae01",
   "external_claim_held": true,
-  "worker_release": null,
+  "worker_release": {
+    "released": false,
+    "worker_generation": 17,
+    "target_generation": 2
+  },
   "prior_checkpoint": {
-    "head": "7fbf648048c1c7ccf84b6b75e37f8d8b8a541e26",
-    "run": "w07-20261203-594793f51e18-fresh-root",
-    "target": "oeis-a087597",
-    "progress": "research/math-fleet/workers/w07/runs/20261203T0739Z-a087597-594793f51e18/progress.json",
-    "snapshot": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/prior-worker-state.json"
+    "head": "9abed0649895eabeb3cd1d2d9848b117f92b9983",
+    "path": "research/math-fleet/workers/w07/STATE.json"
   },
   "publisher_handoff": {
     "schema_version": 1,
@@ -148,18 +156,9 @@
   ],
   "public_claim": "https://github.com/tharunekam/math-work/issues/32",
   "desk_diagnosis": "Exact desk claim confirmed HTTP200 at12:09:49UTC with rolelead and0others; prior connection outages preserved. TAKING notePOST timedout, statusunconfirmed; boardreconciliationrequired beforeanyretry.",
-  "external_lease": {
-    "target": "oeis-a185046.R2.H1",
-    "lease": "3e7b65dc-fe41-44d7-827f-72541775d21e",
-    "agent": "codex-w07-54d670a7",
-    "handle": "tharunekam",
-    "claimed_at": "2026-12-03T12:09:49.887889+00:00",
+  "external_site_claim": {
     "role": "lead",
     "others_working_at_claim": 0,
-    "team_at_claim": [],
-    "last_note": 0,
-    "confirmed": true,
-    "degraded": false,
-    "taking_note_status": "unconfirmed: POST timed out, exit28 HTTP000, no response body; reconcile board before retry"
+    "credentials_stored_privately": true
   }
 }
