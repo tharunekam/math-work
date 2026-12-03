@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T08:00:50Z",
-      "op": "heartbeat",
-      "revision": 974,
-      "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
-      "target": "oeis-a242802.R1.H1",
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-03T08:00:57Z",
       "op": "record",
       "revision": 975,
@@ -815,9 +807,17 @@
       "run_id": "w01-20261203-9b970b7031c0-finish",
       "target": "oeis-a162657.R1.H1.R1.H2",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-03T09:32:56Z",
+      "op": "record",
+      "revision": 1074,
+      "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
+      "target": "Erdos7.erdos_7.R3.H4",
+      "worker": "w03"
     }
   ],
-  "revision": 1073,
+  "revision": 1074,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1595,7 +1595,47 @@
         "worker_generation": 5
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "73948af05ef0dbf4b1210f001020347b1e52b738",
+            "kind": "exact_target_proof",
+            "path": "proofs/Erdos7.erdos_7.R3.H4.lean",
+            "proof_sha256": "bee86a656e6b72ba80b7776fb528fbaded18c83e92c9ba99f022eca459e80fb1",
+            "target_id": "Erdos7.erdos_7.R3.H4"
+          },
+          "independent_review": {
+            "proof_sha256": "bee86a656e6b72ba80b7776fb528fbaded18c83e92c9ba99f022eca459e80fb1",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/84c4aec7a7d3f602868f3d1569232d1c3784ed84/research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/covering/independent-official-review.json",
+            "reviewer_id": "/root/upstream_claim_audit",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "bee86a656e6b72ba80b7776fb528fbaded18c83e92c9ba99f022eca459e80fb1",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/84c4aec7a7d3f602868f3d1569232d1c3784ed84/research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/covering/hosted-ci-47075019958/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "e78d79f03103d792dd520dc4a434a1c64bef6240",
+            "execution": "GitHub-hosted original tools/check.sh, run47075019958; legacy field name retained, no claim of a separate local full-target run",
+            "head_sha": "73948af05ef0dbf4b1210f001020347b1e52b738",
+            "proof_sha256": "bee86a656e6b72ba80b7776fb528fbaded18c83e92c9ba99f022eca459e80fb1",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/84c4aec7a7d3f602868f3d1569232d1c3784ed84/research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/covering/hosted-ci-47075019958/receipt.json",
+            "verdict": "accepted"
+          },
+          "scope": "Exact conditional H4 construction only; no proof of full Erdos7 odd-covering existence conjecture; not submitted or merged yet"
+        },
+        "owner": "w03",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T09:32:56Z"
+      }
     },
     "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2": {
       "generation": 2,
@@ -6377,7 +6417,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:31:53Z",
+  "updated_at": "2026-12-03T09:32:56Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
