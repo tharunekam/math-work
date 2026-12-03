@@ -27,6 +27,7 @@ SITE = "https://lefttosolve.com"
 CONTROL = "research/math-fleet/CONTROL.json"
 RECOVERY = "verification/oma-recovery-20261203"
 READY = "verification/oma-publication/ready.json"
+BATCH_HOLDS = "verification/oma-publication/batch-holds.json"
 STATE_REF = "refs/remotes/oma-publisher"
 RECHECK = {"partially_landed", "earlier_pr", "upstream_inputs_changed", "upstream_target_changed",
            "overlapping_pr", "worker_handoff_changed", "site_overlap"}
@@ -1028,6 +1029,32 @@ def own_open_paths(math_work, archive_ref, state, active_batches):
     return paths
 
 
+def known_open_batch_paths(math_work, main):
+    if not tree(math_work, main, [BATCH_HOLDS]):
+        return set()
+    hold = repo_json(math_work, main, BATCH_HOLDS)
+    files = hold["files"]
+    if hold["upstream"] != UPSTREAM or any(not SOURCE_PATH.fullmatch(path) for path in files):
+        raise ValueError("invalid archived batch holds")
+    numbers = {number for prs in files.values() for number in prs}
+    if any(type(n) is not int or n < 1 for n in numbers):
+        raise ValueError("invalid upstream PR number in batch holds")
+    if not numbers:
+        return set()
+    fields = " ".join(f"p{n}: pullRequest(number:{n}) {{ state baseRefName }}" for n in sorted(numbers))
+    try:
+        data = publisher_graphql('query { repository(owner:"lefttosolve2", name:"open-math-agents") { '
+                                 + fields + " } }")
+    except Unavailable:
+        # Preserve these exact holds until GitHub confirms a closure.
+        return set(files)
+    repo = data.get("repository")
+    if not isinstance(repo, dict) or any(not repo.get(f"p{n}") for n in numbers):
+        return set(files)
+    opened = {n for n in numbers if repo[f"p{n}"]["state"] == "OPEN" and repo[f"p{n}"]["baseRefName"] == "main"}
+    return {path for path, prs in files.items() if opened.intersection(prs)}
+
+
 def fetch_upstream(oma):
     head = gh_json(f"repos/{UPSTREAM}/git/ref/heads/main")["object"]["sha"]
     if not GIT_SHA.fullmatch(head):
@@ -1098,6 +1125,11 @@ def sync_fork_main(oma, canonical, dry_run):
 
 
 def publish(args, state_file, state, priority_paths=None):
+    site, site_active, site_history = None, set(), set()
+    if getattr(args, "site_key", None) is not None:
+        site_active, site_history = site_submissions(args.state_dir, state, args.dry_run)
+        if not args.dry_run:
+            write_json(state_file, state)
     main, control, upstream = fetch_context(args)
     load_starter_batches(args.math_work, args.oma, main, state["batches"])
     state.pop("error", None)
@@ -1108,9 +1140,7 @@ def publish(args, state_file, state, priority_paths=None):
     for batch in state["batches"].values():
         batch.setdefault("status", "ready")
     batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
-    site, site_active, site_history = None, set(), set()
     if getattr(args, "site_key", None) is not None:
-        site_active, site_history = site_submissions(args.state_dir, state, args.dry_run)
         code, settings = site_request("/api/submit")
         if code != 200 or settings.get("mode") not in {"live", "shadow"}:
             raise Unavailable(f"Left to Solve did not confirm its submission mode (HTTP {code})")
@@ -1124,7 +1154,7 @@ def publish(args, state_file, state, priority_paths=None):
         else:
             # The live receipt checker evaluates earlier upstream batches
             # before landing, including batches whose diffs are unavailable.
-            priority_paths = lambda _: set()
+            priority_paths = lambda _: known_open_batch_paths(args.math_work, main)
     open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
     try:
         open_paths.update(priority_paths(state))

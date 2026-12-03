@@ -48,6 +48,8 @@ The shared repository accepts connector writes. Use the published handoff when a
 
 The publisher checks upstream, live ownership, and filing order, and re-runs the official checker on new handoffs. In live mode it signs with the GitHub-registered key available to the local SSH agent and reads back the public receipt. The site checks earlier filings before merging. In shadow mode the publisher verifies the fork head and opens a batch PR. The local status tracks receipts, PRs, and exact files found on canonical main.
 
+The [batch holds](verification/oma-publication/batch-holds.json) record exact targets found in earlier upstream batches during recovery. The publisher checks whether those PRs are still open before sending the affected files.
+
 The macOS publisher runs every 30 minutes under the signed-in local account. It resumes the active recovery batch, rechecks eligible files individually from the retired batch, and reads new verified worker handoffs. A failed filing-order lookup or ambiguous write is reconciled before retrying. The upstream project runs its normal checks and merges eligible results. [Proof archive](verification/oma-recovery-20261203) · [Apple LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
 ```sh

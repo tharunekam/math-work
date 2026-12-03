@@ -158,6 +158,17 @@ build_open_paths() {{
         fork.assert_not_called()
         pull.assert_not_called()
 
+    def test_known_batch_hold_clears_after_pr_closure(self):
+        hold = {"upstream": publisher.UPSTREAM, "files": {LATIN: [183710], A172125: [185742]}}
+        states = {"repository": {"p183710": {"state": "OPEN", "baseRefName": "main"},
+                                 "p185742": {"state": "CLOSED", "baseRefName": "main"}}}
+        with mock.patch.object(publisher, "tree", return_value={publisher.BATCH_HOLDS: "a" * 40}), \
+                mock.patch.object(publisher, "repo_json", return_value=hold), \
+                mock.patch.object(publisher, "publisher_graphql",
+                                  side_effect=[states, publisher.Unavailable("GitHub HTTP 502")]):
+            self.assertEqual(publisher.known_open_batch_paths(None, "main"), {LATIN})
+            self.assertEqual(publisher.known_open_batch_paths(None, "main"), {LATIN, A172125})
+
     def test_opaque_titles_both_batches_and_cache(self):
         self.assertEqual((len(LATIN_BATCH), len(OEIS_BATCH)), (9, 20))
         listing = search_page([self.latin, self.oeis])
