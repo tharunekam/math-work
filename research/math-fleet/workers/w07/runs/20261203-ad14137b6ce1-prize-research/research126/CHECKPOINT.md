@@ -1,5 +1,21 @@
 # w07 research checkpoint: Erdős 126 little-o variant
 
+## Sixth checkpoint: 2026-12-03, approximately 18:00 UTC
+
+The exact integer root remains unproved and unrefuted. No root Lean check, official acceptance, PR, merge or prize payment has occurred. All earlier publishing handoffs retain their existing publisher.
+
+The function-field lower bound now covers affine dimension at most three with arbitrary complex roots and degrees. The proof in `construction/function-field-affine-three.md` separates valuation layers into points, lines and planes. A rational plane curve parametrizes the plane normals; real incidences control smooth normals and a polar/Bézout squared-multiplicity bound controls singular normals. The independent detailed review and the final integrity review bind the exact source hash. This is a handwritten polynomial-factor theorem; it does not give a uniform numerical-prime bound at a chosen integer specialization.
+
+`construction/integer-transfer.md` makes the remaining gap explicit and proves a constructive average bound. For positive distinct integer polynomial vertices on [X,2X), with c content primes, primitive radical product P, R=deg P and coefficient norm H, some integer parameter has at most c+R(log log X+O(1))+log H/log X supporting primes. No family meeting the needed little-o criterion is supplied. The final review corrected one ambiguous sentence: T=0 simultaneously recovers an arbitrary given integer instance; there is no uniqueness claim about the parameter or its primes.
+
+`experiments/final-integrity-review.md` independently passes the affine-three, integer-transfer and symbolic-rectangle arguments within their exact recorded scopes. The reviewed sources do not establish the root. The latest work tests whether an exceptional identity parameter can yield distinct positive integer vertices with a completely controlled numerical prime support, outside the saved structural obstructions.
+
+Prize correction: the sponsor displays a $2,371 value for this Erdős126 variant, but its [FAQ](https://conjectures.io/faq) says prizes are paid in Alpha tokens after proof and review approval. It is not a direct US-dollar cash offer. No payment, wallet, prize submission or private chat-log upload was attempted. The read-only audit in `new-route/prize-selection-audit.md` found Sun's direct 1,680 RMB offer for A280831 and US $2,500 affirmative-proof offer for A308734, with mathematical aliases and competing supporting work recorded. Neither reserve has been claimed or researched here; both need fresh collision checks and a legitimate claim before development.
+
+A fresh Brave read at 17:56:37 UTC returned four historical notes from the exact external board, with boardEnabled=false and an empty team, without a degraded field. Current external inactivity is still unverified. The prior explicit database outage is historical. `external-board-1756.json` records this distinction. The internal w07 claim remains fenced and verified.
+
+The existing hourly continuation prompt was updated at 17:58:33 UTC and read back identically, with its schedule unchanged. It now carries the precise prime-power condition, the newer mathematical gaps, the token/cash distinction, all-alias collision requirements and the existing publisher's ownership. The first recorded completed run only deferred to the foreground owner; it did not produce a proof. `continuation-receipt.json` records actual run and update evidence without private automation identifiers.
+
 ## Fifth checkpoint: 2026-12-03, approximately 17:41 UTC
 
 The full prize target remains unresolved. The following are supporting mathematical results with explicit scope, not a root proof, an official root checker acceptance, an upstream submission or a merge. The original Gaussian helper and separate numerical audit retain their exact local Lean receipts.
@@ -46,7 +62,7 @@ The exact target is `Erdos126.erdos_126.variants.isLittleO`. For an n-element se
 
 The fleet claim was acquired through the unmodified coordination planner, proposal verifier, expected-head CAS, and readback. The public claim and nonoverlap evidence are in `claim-receipt.json` and `scout/`. Five pending PR tips were fetched and individually checked; none contains the exact root proof file. Supporting reductions and leaves remain with their authors.
 
-A separate Conjectures.io page advertised a $2,371 bounty for this exact variant when checked on December 3, 2026. Its amount and acceptance terms are external and are not guaranteed. The $250 historical prize displayed on Left to Solve belongs to the solved main problem.
+A separate Conjectures.io page advertised a $2,371 value for this exact variant when checked on December 3, 2026. Its FAQ specifies Alpha-token payment, not a direct US-dollar cash award; the amount and acceptance are not guaranteed. The $250 historical prize displayed on Left to Solve belongs to the solved main problem.
 
 ## Research division
 
@@ -125,7 +141,7 @@ The next research directions are unstructured families with vanishing normalized
 
 Choose Gaussian factors above distinct split rational primes. The absolute real parts of all conjugation choices give 2^(d−1) distinct positive integers. For any pair of choices, splitting the agreeing and disagreeing coordinates gives products U,V, and the two full products are UV and U conjugate(V). Their real-part sum is 2 Re(U)Re(V); their difference is −2 Im(U)Im(V). Thus each sum of absolute real parts factors through two partial coordinates with no unknown cofactor.
 
-This family genuinely reaches superpolynomial primitive height, but the tested examples have too many primes. At d=10, the 512-vertex example has 10,650 supporting primes; all 130,816 pair identities were checked. Direct pair-sum factorization was also compared for d≤8. These are exact finite examples, not asymptotic evidence of success. The experiments note proves that any n-word sign code uses at least 2 binom(n,2)/sqrt(floor(n/2)) distinct formal partial factors. Code selection alone cannot compress the pool to linear size. Actual coordinates or their prime divisors may coincide; controlling this arithmetic sharing is the remaining construction gap. The note also excludes a sufficiently extreme jump in the final generator's height. See experiments/gaussian-conjugation.md and the associated code and receipts.
+This family can reach superpolynomial gcd-reduced pair-sum height; that alone does not prove the required superpolynomial maximum individual prime-power height. The tested examples have too many primes. At d=10, the 512-vertex example has 10,650 supporting primes; all 130,816 pair identities were checked. Direct pair-sum factorization was also compared for d≤8. These are exact finite examples, not asymptotic evidence of success. The experiments note proves that any n-word sign code uses at least 2 binom(n,2)/sqrt(floor(n/2)) distinct formal partial factors. Code selection alone cannot compress the pool to linear size. Actual coordinates or their prime divisors may coincide; controlling this arithmetic sharing is the remaining construction gap. The note also excludes a sufficiently extreme jump in the final generator's height. See experiments/gaussian-conjugation.md and the associated code and receipts.
 
 ### Lean-checked Gaussian helper
 
