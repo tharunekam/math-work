@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-02T04:27:59.350356Z",
-      "op": "authorize_publish",
-      "revision": 819,
-      "run_id": "interactive-w02-20261202T0402Z-mo387302",
-      "target": "mo-387302",
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-02T04:38:53.734932Z",
       "op": "finish",
       "revision": 820,
@@ -815,9 +807,17 @@
       "run_id": "manual-w02-05e0b90a0d8e-20261203",
       "target": "oeis-a242802.R1.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-03T07:16:03Z",
+      "op": "record",
+      "revision": 919,
+      "run_id": "w01-20261203-9b970b7031c0-finish",
+      "target": "oeis-a162657.R1.H1.R1.H2",
+      "worker": "w01"
     }
   ],
-  "revision": 918,
+  "revision": 919,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3431,7 +3431,59 @@
         "worker_generation": 17
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "archive_commit": "41000a9c2701551d3ab88d98bcd2fc94eed293c5",
+            "archive_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/proofs/oeis-a162657.R1.H1.R1.H2.lean",
+            "archive_repository": "tharunekam/math-work",
+            "bytes": 287,
+            "checked_path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
+            "kind": "exact_target_proof",
+            "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/proofs/oeis-a162657.R1.H1.R1.H2.lean",
+            "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
+            "target_id": "oeis-a162657.R1.H1.R1.H2"
+          },
+          "independent_review": {
+            "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/review.json",
+            "reviewer_id": "independent-mathematical-source-reviewer",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checked_path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
+            "checker_revision": "f708c6717880edbf799350a04cad219a45585209",
+            "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "lean": "4.33.1",
+            "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
+            "receipt_sha256": "c70291de7f7e2212ab410ef1df8f0d79c25104ff5d0f7df2724810fc63efb106",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/verdict.json",
+            "verdict": "accepted"
+          },
+          "publication": {
+            "canonical_submission_path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
+            "deterministic_branch": "math-fleet/proof/e06b6e7b05cc8ec8f6abe21d2800396a81868174eb3c666067b73ff743d0ce02",
+            "handoff_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/CLI-PUBLISHER.md",
+            "status": "awaiting_verified_publication_head"
+          },
+          "scope": "Known H2 divisor-sum identity, independently reviewed. No resolution of the three-prime-factor condition or parent denominator conjecture."
+        },
+        "owner": "w01",
+        "stage": "kernel_checked",
+        "updated_at": "2026-12-03T07:16:03Z"
+      }
     },
     "oeis-a202941": {
       "generation": 1,
@@ -5548,7 +5600,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:15:46Z",
+  "updated_at": "2026-12-03T07:16:03Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
