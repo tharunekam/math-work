@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T19:20:03Z",
-      "op": "heartbeat",
-      "revision": 1452,
-      "run_id": "w01-20261203-9b970b7031c0-brave",
-      "target": null,
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-03T19:35:33Z",
       "op": "take",
       "revision": 1453,
@@ -815,9 +807,17 @@
       "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
       "target": "Green14.W_3_17.R1.H1.R1.H4",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-03T23:40:27.166671Z",
+      "op": "acquire",
+      "revision": 1552,
+      "run_id": "w10-c9287f9eb6e5-20261203T2340Z-finish",
+      "target": "mo-341854",
+      "worker": "w10"
     }
   ],
-  "revision": 1551,
+  "revision": 1552,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -3491,8 +3491,17 @@
       }
     },
     "mo-341854": {
-      "generation": 4,
-      "lease": null,
+      "generation": 5,
+      "lease": {
+        "expires_at": "2026-12-04T01:10:27.166671Z",
+        "heartbeat_at": "2026-12-03T23:40:27.166671Z",
+        "run_id": "w10-c9287f9eb6e5-20261203T2340Z-finish",
+        "started_at": "2026-12-03T23:40:27.166671Z",
+        "target": "mo-341854",
+        "target_generation": 5,
+        "worker": "w10",
+        "worker_generation": 18
+      },
       "publish_intent": {
         "branch": "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
         "expires_at": "2026-12-03T22:37:15.487053Z",
@@ -8073,7 +8082,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T23:38:32Z",
+  "updated_at": "2026-12-03T23:40:27.166671Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -8176,8 +8185,15 @@
       }
     },
     "w10": {
-      "generation": 17,
-      "lease": null
+      "generation": 18,
+      "lease": {
+        "expires_at": "2026-12-04T01:10:27.166671Z",
+        "heartbeat_at": "2026-12-03T23:40:27.166671Z",
+        "run_id": "w10-c9287f9eb6e5-20261203T2340Z-finish",
+        "started_at": "2026-12-03T23:40:27.166671Z",
+        "target": "mo-341854",
+        "worker_generation": 18
+      }
     }
   }
 }
