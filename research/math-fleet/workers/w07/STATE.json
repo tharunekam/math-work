@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T07:17:10Z",
-  "status": "official_checked_ready_for_authenticated_publisher",
-  "active_run": "codex-w07-993f2fea-20261203T0642Z-a101406",
-  "active_target": "oeis-a101406.R1.H1",
+  "updated_at": "2026-12-03T07:48:00Z",
+  "status": "research_infinite_triangular_digit_difference_family",
+  "active_run": "w07-20261203-594793f51e18-fresh-root",
+  "active_target": "oeis-a087597",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
@@ -24,26 +24,25 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
+    "stage": "research",
     "new_exact_proofs_accepted": 0,
     "new_submissions": 0,
-    "current_lane": {
-      "scope": "Existence for n=1..100 only; no assertion for n>100 or leastness.",
-      "proof_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
-      "full_target_kernel_checked": true,
-      "official_checked": true,
-      "independent_review": "pass",
-      "submitted": false,
-      "accepted": false,
-      "receipt": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/official-verdict.json"
-    }
+    "root_proved": false,
+    "kernel_checked": false,
+    "official_checked": false
   },
-  "next_action": "The authenticated CLI publisher should reacquire the exact w07 lane and publish this complete official-checked packet, reconciling any existing branch/PR first. Acceptance remains pending canonical upstream merge.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
+  "next_action": "Resolve the algebraic leading-coefficient obstruction for repeated decimal patterns; seek a complete infinite family or prove the exact obstruction without claiming parent closure.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0739Z-a087597-594793f51e18/progress.json",
   "ownership_fence": {
-    "worker_generation": 14,
+    "worker_generation": 15,
     "target_generation": 1,
-    "control_head": "4be2db72e9c57ef568408df8d95cd4640f197b1d"
+    "control_head": "41a10bffa25cc09d89e3193ca891b734b464e6c6"
   },
-  "handoff": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/publisher-handoff.json",
-  "run_exit_plan": "Release this worker and target after this checkpoint; live CONTROL is authoritative."
+  "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
+  "prior_official_checked_handoff": {
+    "target": "oeis-a101406.R1.H1",
+    "checkpoint": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
+    "handoff": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/publisher-handoff.json",
+    "scope": "Existence for n=1..100 only; no assertion for n>100 or leastness."
+  }
 }
