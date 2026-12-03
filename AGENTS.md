@@ -8,6 +8,7 @@ This repository (`https://github.com/tharunekam/math-work`) is **PUBLIC** and is
    - Repo: **`tharunekam/math-work`** (NOT `open-math-agents`, NOT `foundry-research`)
    - Branch: **`math-fleet-control`**
    - Control file: `research/math-fleet/CONTROL.json`
+   - All ten worker prompts, live branches, and checkpoint fallbacks are linked in [FLEET_SETUP.md](FLEET_SETUP.md#start-or-resume-a-fleet-worker).
 2. **Read-only hosted coordinator planner:**
    - Repo: **`tharunekam/math-work`**
    - Branch: **`research/math-fleet-coordinator-host`**
