@@ -1,49 +1,45 @@
-# A265733 H1: finite prime-count sieve
+# A265733 R1 H1: exact finite-sieve proof packet
 
-## Scope and current stage
+## Current state
 
-Target: `oeis-a265733.R1.H1`, with theorem `OMA.solution : OMA.R_oeis_a265733_R1.H1`.
+Session `54d670a7c259` is contributing an isolated research and verification packet, coordinated in [math-work issue 24](https://github.com/tharunekam/math-work/issues/24). This session does not hold a fleet worker or target lease and has not opened an upstream submission. A current worker owner must integrate this packet under its own valid coordination fences.
 
-This is an isolated research and verification helper packet from session `54d670a7c259`. The default fleet owner is w07. The live w07 session is developing a different exact target, `oeis-a087597`. This packet does not acquire or impersonate that worker, mutate its branch or registry, or authorize an upstream submission. The exact H1 proof path had no matching proof in the direct Git/PR audit; the pending-path service returned 503, so its stale index is not treated as live filing-order clearance.
+The complete Lean candidate is `proofs/oeis-a265733.R1.H1.lean`. Its SHA-256 is `9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b`, Git blob is `0021c5f02293ab3615a4fb18fe1ff93492c21642`, and size is 111,812 bytes.
 
-The ordinary finite argument and an independent arithmetic replay cover every length **4 through 719**, which is stronger than H1's conditional obligation on that interval. **Lean implementation is in progress. There is no official checker acceptance or upstream merge for this packet yet.**
+**Official lint passes and independent source/replay review passes. The full official kernel verdict is pending. This is not yet a checked or accepted submission.** The original statement module compiled on 2026-12-03 at 08:25:56 UTC; the original prerequisite reduction is compiling before the complete unmodified checker run.
 
-The source OEIS entry already reports stronger finite numerical bounds. This contribution is a proposed Lean formalization of a known finite inequality, not a new proof of the full unbounded conjecture. The separate H2 tail is outside this packet.
+## Exact target and prerequisite
 
-## Argument
+- Submission path: `proofs/oeis-a265733.R1.H1.lean`.
+- Import: `OMAReductions.R_oeis_a265733_R1`.
+- Theorem: `OMA.solution : OMA.R_oeis_a265733_R1.H1`.
+- Prerequisite: `reductions/oeis-a265733.R1.lean`, blob `98999fa5c80049f5c64c68126e25370ff4d65bf1`.
+- Original statement: `statements/oeis-a265733.lean`, blob `b9c52701f2e2e3a2115724ef887cbef881409c39`.
+- Prepared checker revision: `a863f1f4d19cd28d108a7c9d19934c556da2caff`.
+- FormalConjectures revision: `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+- Mathlib revision: `0df444a360eaa60ab8c11dca51a86af692955474`; Lean 4.33.1.
 
-Write (R_n=1+10+\cdots+10^{n-1}). Any n-digit prime with at least n−1 copies of digit 1 is either (R_n) or
+The registered H1 is a finite implication for lengths `4 <= n < 720`. The candidate proves the stronger inequality `a n <= 4*n` throughout that interval and consequently does not need the extra antecedent `4*n < bound n`. It does not prove the unbounded H2 or the full A265733 root conjecture. OEIS already reports stronger finite numerical results; this work formalizes the exact registered finite leaf.
 
-```text
-R_n + (d - 1) * 10^i,   0 <= i < n,   d in {0,2,3,4,5,6,7,8,9}.
-```
+## Proof and evidence
 
-Let M be the product of **all 54 primes at most 251**, including 2 and 5:
+Every relevant prime is a repunit or differs from it at a single decimal position. A prime of at least four digits is coprime to the product of the 54 primes at most 251. The proof counts the repunit unconditionally and bounds the changed-digit candidates by their surviving position/digit codes. It intentionally overcounts leading-zero changes and uses image cardinality bounds rather than assuming a bijection.
 
-```text
-64266330917908644872330635228106713310880186591609208114244758680898150367880703152525200743234420230
-```
+For each of the 716 lengths, a concrete adaptive divisor of that fixed prime product gives a smaller computational sieve. Lean checks both the divisor relation and the finite bound with `decide +kernel`. The full product includes 2 and 5: omitting them makes the proposed bound fail at length 528.
 
-Every genuine prime under consideration is at least 1000 and is coprime to M. Counting the repunit unconditionally and counting every surviving changed-digit code, including codes with a leading zero, gives an upper bound for the original prime count. The finite certificate verifies that this upper bound is at most 4n at all 716 lengths.
+The finite certificate is a single declaration containing 716 sequential closed kernel checks, followed by binary dispatch. The previous version with 90 top-level blocks was killed with exit 137 before a verdict; it is superseded. Individual kernel pilots and the sequential high-length diagnostic passed, but those diagnostics do not replace the pending exact-file official check.
 
-The code-to-number map need not be injective: image cardinality is at most the number of codes. The strengthened sieve therefore requires no primality test on a 719-digit candidate.
+- `review/assembled-source.json` binds the independent source audit to the exact candidate hash.
+- `review/adaptive-replay.json` records an independent direct-integer-gcd replay of all 2,329,506 changed-digit codes across all 716 lengths.
+- `finite-dev/adaptive-moduli.csv` contains the audited adaptive moduli.
+- `regenerate_finite.py` reproducibly regenerates `Finite.lean`; `--check` matched the saved certificate.
+- `receipts/lint.json` is the repository's official lint result for the exact target.
+- `Symbolic.lean` and `Finite.lean` are the assembly components; the self-contained file under `proofs/` is the submission artifact.
 
-## Independent review and a resolved error
+The symbolic digit-classification proof is adapted from the credited original R1 source. The submitted theorem imports the original upstream reduction and does not replace or shadow its definitions. No `sorry`, `native_decide`, new axiom, unsafe declaration, or compiler-trust bypass is used.
 
-An independent reviewer reconstructed every count with a separate modular-bitset method. All 716 lengths pass for the full primorial through 251. The tight case is n=528, where the upper bound is exactly 2112=4n. The length n=420 requires prime 251 when using consecutive prime cutoffs.
+## Publication requirements
 
-An initial proposed optimization omitted 2 and 5. Both the proof author and independent reviewer found it invalid at n=528: it gave 2114, exceeding 2112. That variant is rejected. The Lean implementation uses the full primorial including both primes.
+After a successful unmodified official checker run, save its verdict, stdout/stderr, exact source hash, checker revision, prerequisite blob, and dependency pins in this packet. Recheck current fleet ownership and upstream exact-path/PR status. A clean submission branch must be based on current `lefttosolve2/open-math-agents:main`, pushed to `tharunekam/open-math-agents`, and proposed as a `[batch]` PR. After any PR timeout, search for the exact existing PR before retrying. Record completion only when this proof is present on upstream main.
 
-## Source and attribution
-
-- [OEIS A265733](https://oeis.org/A265733/internal).
-- The accepted original statement has Git blob `b9c52701f2e2e3a2115724ef887cbef881409c39`.
-- The merged prerequisite `reductions/oeis-a265733.R1.lean` has Git blob `98999fa5c80049f5c64c68126e25370ff4d65bf1` and landed through [upstream PR #175412](https://github.com/lefttosolve2/open-math-agents/pull/175412).
-- The digit classification and image-cardinality proof are adapted from that existing reduction, with its credit preserved.
-- The finite certificate CSV has SHA-256 `043a631e3b2eea596548aa5a99397bc38e90bebc3ac7c689e3ecc201b5d99974`. It includes first sufficient prime cutoffs and a separate 281-prime-cutoff replay; consult the independent review for the fixed-251 counts.
-
-## Active implementation
-
-The work is split into a symbolic Lean cardinality bound, a finite kernel-checked certificate, and an independent exact-statement/arithmetical review. The compiled dependency runtime has been tested with the actual pinned Lean 4.33.1 toolchain and Mathlib. The final candidate must pass the current unmodified official checker, exact target guard, axiom audit, and independent source review before it can be offered for a coordinated clean upstream batch.
-
-Only a legitimately fenced publisher may record submission or acceptance. Before publication, recheck current upstream paths, prerequisite blobs, competing proof PRs and live ownership.
+The existing archived Delacorte H2 publication packet is separately owned by the w08 publisher and is not part of this A265733 submission.
