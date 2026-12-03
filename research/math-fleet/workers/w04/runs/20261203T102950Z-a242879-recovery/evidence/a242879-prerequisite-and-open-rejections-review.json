@@ -1,0 +1,108 @@
+{
+  "reviewer": "/root/publication_audit",
+  "observed_at": "2026-12-03T10:20:29.727960+00:00",
+  "target": "oeis-a242879.R1.H1",
+  "status": "read_only_setup_review_complete; target acquisition and actual verification reserved for coordinator",
+  "open_rejections": {
+    "join": "https://lefttosolve.com/join.txt",
+    "join_lines": [
+      120,
+      129
+    ],
+    "endpoint": "https://lefttosolve.com/api/pending?handle=tharunekam&view=open-rejections",
+    "http": 200,
+    "response": {
+      "handle": "tharunekam",
+      "asOf": "2026-12-03T10:10:53.410Z",
+      "total": 0,
+      "next": null,
+      "submissions": []
+    },
+    "sha256": "458c6d57884edaabbf2d6765ac64e7474b9f8ec94d6cf7eb2ae858d0aab098d8",
+    "unaddressed_w04_rejection_found": false,
+    "interpretation": "The account feed returned zero submissions and no next page at its stated asOf time. No other worker’s submission was touched."
+  },
+  "canonical": {
+    "previous_w04_commit": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+    "audited_current_commit": "a599efb68a72428b9bc049fd20e8f9a4010c919d",
+    "files_compared_in_original_snapshot": 85,
+    "previous_archive": {
+      "repository": "tharunekam/math-work",
+      "commit": "805feff72737dee8ab246511b2bde25ee2bf2dd3",
+      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-inputs.json",
+      "git_blob": "dc6c0a005854d8b7cb286f9e9f76d0ca6aa7684e"
+    },
+    "tools_tree_unchanged": true,
+    "data_tree_unchanged": true,
+    "tools_tree": "3e951aefba1a5adc15699d4bc3a97925da514d05",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "original_reusable_files": 81,
+    "original_Green14_reductions_to_omit": 4,
+    "new_files": "The new manifest contains 80 tools, all 22 files under canonical data/ (including catalog.json and the supplemental indexes), and the two canonical A242879 prerequisites. 104 files total plus the separate immutable third-party candidate.",
+    "catalog": {
+      "primary_full_bytes": 3585709,
+      "primary_rows": 3925,
+      "primary_sha256": "3aca811ce338ddba582cd46aef321c3e9fe165220c77207201d3c25a21e9970e",
+      "exact_oeis_root_rows_in_full_extra2": 1,
+      "source_integrity": "All 104 files locally verified against their immutable Git blob; full-directory list and individual SHA-256 included in the manifest."
+    }
+  },
+  "prerequisites": {
+    "reductions/oeis-a242879.R1.lean": {
+      "bytes": 1033,
+      "git_blob": "9e100fad1eba18a1dcc9fc2165f3ec89d7643720",
+      "sha256": "0e4c6de02d27272bc0b507172e152dc467a3d438cb7e510148d5714ae980b08d",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/a599efb68a72428b9bc049fd20e8f9a4010c919d/reductions/oeis-a242879.R1.lean",
+      "imports": "OMAStatements.S_oeis_a242879"
+    },
+    "statements/oeis-a242879.lean": {
+      "bytes": 1513,
+      "git_blob": "8eaae00d09195a96a58a548704a3d0281b0cac1f",
+      "sha256": "785b55da03c2580339fce868e14d8ebd58ad98dcbd2621dc3401e491451b8c82",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/a599efb68a72428b9bc049fd20e8f9a4010c919d/statements/oeis-a242879.lean",
+      "imports": "Mathlib"
+    }
+  },
+  "proof_import": "OMAReductions.R_oeis_a242879_R1",
+  "expected_merged_lean_modules": [
+    "OMAStatements/S_oeis_a242879.lean",
+    "OMAReductions/R_oeis_a242879_R1.lean"
+  ],
+  "target_specific_dependencies": "No other target-specific import. The statement has the registered root placeholder in main; the candidate depends on its definitions and proves the finite R1.H1. Its actual axiom closure can only be established by the final guard/check.",
+  "runtime": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "compiler_git": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+    "lint_sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+    "normal_timeouts_seconds": {
+      "import_build": 1200,
+      "candidate": 1800
+    }
+  },
+  "candidate": {
+    "author": "joaonevess",
+    "upstream_pr": 148823,
+    "commit": "6628ce9d07fc7af29714560e00f8e55a161c7da1",
+    "file": "proofs/oeis-a242879.R1.H1.lean",
+    "bytes": 78224,
+    "git_blob": "eeb5fd8964c705cc3fb24495b89f4e8c9a3b84f7",
+    "sha256": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
+    "part_of_trusted_inputs": false,
+    "local_read_only_source": "/tmp/w04-bounded-survey/verified-proof.lean"
+  },
+  "reuse_plan": [
+    "After ownership transition, create a separate checker folder from the manifest. Use byte copies or a read-only snapshot of the sources. Do not edit the H4 folder or the shared canonical catalog cache.",
+    "Verify the 104 hashes and the independent candidate hash at point of use. Let the unmodified checker stage and build the actual two imported modules in the correctly pinned runtime. Preserve the entire main and supplemental catalogs; a reduced catalog can let the linter silently label an unrecognized OEIS parent as a generic step.",
+    "Invoke the standard check with the one proof path, separate JSON verdict output, stock root guard and axiom audit. Keep the runtime lock for a single Lean job. No derivative proof, shorter table, compiler flags or substitute for official verdict was made in this review."
+  ],
+  "manifest_file": "a242879-frozen-checker-inputs.json",
+  "manifest_binding": {
+    "bytes": 22104,
+    "git_blob": "c7eb4d3968d9838be539cb6c2259ff6d394fee32",
+    "sha256": "aef32243450a0e1ab0ac2b4031175c618599b28230f0e7435400903c7535c558"
+  },
+  "executed_here": "Read file bytes, Git trees and read-only HTTP metadata only. No staging of a new proof, lint, compilation, claim, publication or external message."
+}

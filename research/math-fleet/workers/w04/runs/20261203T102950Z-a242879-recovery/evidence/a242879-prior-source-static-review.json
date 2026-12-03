@@ -1,0 +1,123 @@
+{
+  "scope": "Read-only review of the exact existing source filed by joaonevess. No Lean process, target claim, branch change, or new witness discovery. Numerical checks below validate only the literal data supplied in that source.",
+  "reviewed_at": "2026-12-03T10:18:39+00:00",
+  "target": "oeis-a242879.R1.H1",
+  "provenance": {
+    "original_author": "joaonevess",
+    "original_pr": "https://github.com/lefttosolve2/open-math-agents/pull/148823",
+    "original_head": "6628ce9d07fc7af29714560e00f8e55a161c7da1",
+    "original_pr_closed_at": "2026-11-30T10:20:11Z",
+    "original_pr_merged_at": null,
+    "git_blob": "eeb5fd8964c705cc3fb24495b89f4e8c9a3b84f7",
+    "sha256": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
+    "bytes": 78224,
+    "source_url": "https://github.com/lefttosolve2/open-math-agents/blob/6628ce9d07fc7af29714560e00f8e55a161c7da1/proofs/oeis-a242879.R1.H1.lean",
+    "prior_official_record": {
+      "run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46398080211",
+      "job": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46398080211/job/141777118257",
+      "conclusion": "failure",
+      "matching_head_workflow_runs": 1,
+      "compile_and_axiom_step": "skipped",
+      "actual_checker_or_accepted_axiom_receipt_found": false,
+      "merger_comment": "https://github.com/lefttosolve2/open-math-agents/pull/148823#issuecomment-7275450727",
+      "why": "The bot permanently closed this PR because the prerequisite reduction had not yet merged. Pinned dependencies, toolchain/cache and compile/axiom-audit steps were skipped."
+    },
+    "credit": "The source and its mathematics are joaonevess’s. If this account submitted and merged a PR, the project’s solver-of-record rule would attribute the merge to that PR author; explaining provenance in prose does not transfer site credit."
+  },
+  "statement": {
+    "scope": "For each natural n with 4 ≤ n ≤ 3000, produce 0 < k < n with G(k) and G(n-k). For each argument j the predicate requires a prime q < the j-th prime, satisfying j q ≡ 1 modulo the j-th prime. The full conjecture and tail n > 3000 are outside H1.",
+    "import": "OMAReductions.R_oeis_a242879_R1",
+    "declaration": "theorem OMA.solution : OMA.R_oeis_a242879_R1.H1",
+    "prerequisite_paths_and_blobs": {
+      "reductions/oeis-a242879.R1.lean": "9e100fad1eba18a1dcc9fc2165f3ec89d7643720",
+      "statements/oeis-a242879.lean": "8eaae00d09195a96a58a548704a3d0281b0cac1f"
+    },
+    "canonical_commit_observed": "a599efb68a72428b9bc049fd20e8f9a4010c919d",
+    "merged_reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/140226"
+  },
+  "safety_and_logic": {
+    "soundness_declaration_lines": {
+      "pB_sound": 13,
+      "cB_sound": 27,
+      "gap_sound": 35,
+      "count_step": 40,
+      "count_all": 184,
+      "nth_eq": 201,
+      "gchk_sound": 212,
+      "gG": 348
+    },
+    "prime_checker": "pB tests 2 ≤ p < 27556 and trial divisors d=2,…,167. If p is composite its least prime factor has square ≤ p; the bound ensures that factor is in range. cB proves non-primality by a proper divisor of m. gapB checks every integer strictly between adjacent supplied primes.",
+    "indexing": "count_step propagates exact counts across each prime-free gap. count_all starts at primeAt(0)=2. Nat.nth_count identifies the zero-based index; gchk uses j−1 for the positive one-based j in G. The finite output table is indexed by n−4.",
+    "witness_logic": "For each n, okN checks both k bounds, gchk k p1 and gchk (n−k) p2. Each gchk checks primality, prime bound and modular remainder 1. gG converts remainder equality into Nat.ModEq; OMA.solution applies the exact finite H1 statement.",
+    "static_scan": "Only the target reduction is imported; 41 occurrences of by decide +kernel (20 gap chunks, 20 witness chunks, initial prime identity). No explicit axioms or forbidden trust escape names found. Source inspection does not determine transitive axiom closure."
+  },
+  "independent_supplied_data_validation": {
+    "prime_chunks": [
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      1
+    ],
+    "first_prime": 2,
+    "last_prime": 27457,
+    "prime_table_count": 3001,
+    "direct_comparison": "An independent integer sieve listed every prime through 27457 and matched all 3001 archived entries in order. Therefore all 3000 encoded intervals have the expected prime-free interior.",
+    "witness_chunk_sizes": [
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      147
+    ],
+    "first_n": 4,
+    "last_n": 3000,
+    "rows": 2997,
+    "congruences_verified": 5994,
+    "checks": "For each of the 2997 supplied triples, both prime-modulus indices, primality of both witnesses, the two strict size bounds, the two modular residues and 0 < k < n all passed. No search for new triples was performed.",
+    "largest_prime_witness": 26903
+  },
+  "pin_and_verdict_boundary": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "runtime_toolchain": "leanprover/lean4:v4.33.1",
+    "runtime_mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "allowed_transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "historical_timing_gate": "A source proof, a creator’s self-report, a skipped upstream job and an official kernel acceptance are separate. The old target CI did not establish an acceptance; the existing sequencing review documents its pre-merge dependency gate.",
+    "current_kernel_outcome": "Not checked by this audit. An unchanged official run on the exact canonical prerequisite and appended target/axiom guards is required to establish kernel acceptance."
+  }
+}
