@@ -1,0 +1,197 @@
+{
+  "snapshot": "409d449682945656d92b79ebf3cd7ba8d0e9fa5f",
+  "scope": "Original direct-file research-solved catalogue entries, excluding reductions and warm-ups",
+  "counts": {
+    "catalogue_known": 1805,
+    "w01_hash": 180,
+    "w01_with_direct_file": 154,
+    "without_direct_file": 26,
+    "exact_desk_boards_retrieved": 26
+  },
+  "pending_index_as_of": "2026-12-03T16:24:46.529Z",
+  "assessments": [
+    {
+      "id": "Erdos604.erdos_604.variants.katz_tardos",
+      "theorem": "theorem erdos_604.variants.katz_tardos :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,\n      (n : ℝ) ^ ((48 - 14 * Real.exp 1) / (55 - 16 * Real.exp 1) - ε) ≤\n        (pinnedDistinctDistances n : ℝ)",
+      "exact_desk_latest_note": 138545,
+      "desk_team": [],
+      "assessment": "The exact family desk records accepted proof leaves and an existing solver handling the final leaf, via #6327, #9772 and #13390. The platform closes roots automatically when their trees close."
+    },
+    {
+      "id": "Erdos1165.erdos_1165",
+      "theorem": "theorem erdos_1165 {Ω : Type*} [MeasureSpace Ω] [IsProbabilityMeasure (ℙ : Measure Ω)]\n    {X : ℕ → Ω → ℤ × ℤ} (hX : IsSimpleRandomWalkSteps X) (r : ℕ) (hr : 3 ≤ r) :\n    ℙ {ω | ∃ᶠ n in atTop, (favouriteSites X n ω).encard = (r : ℕ∞)} = erdos_1165.answer r",
+      "exact_desk_latest_note": 498494,
+      "desk_team": [],
+      "assessment": "Exact external Lean proof recorded on the desk; full HLOZ 2024 random-walk theorem otherwise required."
+    },
+    {
+      "id": "OeisA218585.conjecture_4",
+      "theorem": "theorem conjecture_4 :\n    ¬ Filter.atTop.Tendsto\n      (fun N : ℕ =>\n        (∑ p ∈ (Finset.range N).filter (fun p => p.Prime ∧ p % 3 = 1), ((xp p : ℝ) ^ 2)) /\n        (∑ p ∈ (Finset.range N).filter (fun p => p.Prime ∧ p % 3 = 1), ((yp p : ℝ) ^ 2)))\n      (nhds (52 / 9 : ℝ))",
+      "exact_desk_latest_note": 73795,
+      "desk_team": [],
+      "assessment": "Hecke equidistribution of Eisenstein prime angles needed; formalized disk and integration lemmas do not supply it."
+    },
+    {
+      "id": "Bugeaud32.adamczewski_faverjon",
+      "theorem": "theorem adamczewski_faverjon {r : ℕ} (b : Fin r → ℕ) (hb : ∀ i, 2 ≤ b i)\n    (hind : Nat.MultiplicativelyIndependentFamily b)\n    (ξ : Fin r → ℝ) (hauto : ∀ i, IsBroadlyAutomaticInBase (b i) (ξ i))\n    (hirr : ∀ i, Irrational (ξ i)) :\n    AlgebraicIndependent ℚ ξ",
+      "exact_desk_latest_note": 162521,
+      "desk_team": [],
+      "assessment": "Adamczewski–Faverjon multidimensional Mahler lifting/purity; existing R1.H2 reduction, no full local Mathlib prerequisite."
+    },
+    {
+      "id": "InscribedSquare.exists_inscribed_rectangle_of_smooth",
+      "theorem": "theorem exists_inscribed_rectangle_of_smooth (γ : Circle → ℝ²)\n    (hγ : IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ γ) (r : ℝ) (hr : r > 0) :\n    ∃ t₁ t₂ t₃ t₄, IsRectangle (γ t₁) (γ t₂) (γ t₃) (γ t₄) r",
+      "exact_desk_latest_note": 159629,
+      "desk_team": [],
+      "assessment": "Greene–Lobb requires nonexistence of a Lagrangian Klein bottle in C^2. Neither the accepted arbitrary-aspect-existential theorem nor the C² square gives prescribed ratio."
+    },
+    {
+      "id": "PartitionParity.ahlgren.odd",
+      "theorem": "theorem ahlgren.odd : ∀ r t, 0 < t →\n    (fun X : ℝ ↦ √X / X.log) =O[atTop]\n      fun X : ℝ ↦ ({n : ℕ | n ≤ X ∧ n ≡ r [MOD t] ∧ Odd (partitionNumber n)}.ncard : ℝ)",
+      "exact_desk_latest_note": 154127,
+      "desk_team": [],
+      "assessment": "Ahlgren and Radu require modular form progressions for parity; ordinary partition facts do not give quantitative lower bounds in every arithmetic progression."
+    },
+    {
+      "id": "PartitionParity.bellaiche_green_soundararajan.odd",
+      "theorem": "theorem bellaiche_green_soundararajan.odd :\n    (fun X : ℝ ↦ √X / X.log.log) =O[atTop]\n      fun X : ℝ ↦ ({n : ℕ | n ≤ X ∧ Odd (partitionNumber n)}.ncard : ℝ)",
+      "exact_desk_latest_note": 441639,
+      "desk_team": [],
+      "assessment": "Desk lists released Lean proof / stronger unconditional lower bound."
+    },
+    {
+      "id": "RiemannHypothesis.lagarias_criterion",
+      "theorem": "theorem lagarias_criterion : RiemannHypothesis ↔\n    ∀ n > 1, σ 1 n < harmonic n + exp (harmonic n) * log (harmonic n)",
+      "exact_desk_latest_note": 154697,
+      "desk_team": [],
+      "assessment": "Desk records completed kernel reconstruction and coordinated child work; primitive Lagarias equivalence not supplied by Mathlib."
+    },
+    {
+      "id": "RiemannHypothesis.lagarias_criterion_rhs",
+      "theorem": "theorem lagarias_criterion_rhs {n : ℕ} (hn : 1 < n) :\n    σ 1 n < harmonic n + exp (harmonic n) * log (harmonic n)",
+      "exact_desk_latest_note": 166001,
+      "desk_team": [],
+      "assessment": "Requires the unconditional RH proof and the actual Lagarias equivalence; neither available as pinned Mathlib theorem."
+    },
+    {
+      "id": "RiemannHypothesis.weil_positivity_criterion_rhs",
+      "theorem": "theorem weil_positivity_criterion_rhs {g : C_c(ℝ, ℝ)} (hg : ContDiff ℝ ∞ g)\n    (h : IsTestFunction g) :\n    weilArchimedean (g ⋆ fun x ↦ g (-x)) +\n      ∑' p : Nat.Primes, weilNonArchimedean p (g ⋆ fun x ↦ g (-x)) ≤ 0",
+      "exact_desk_latest_note": 437576,
+      "desk_team": [],
+      "assessment": "External formal proof cited on desk and criteria require a substantial explicit-formula development."
+    },
+    {
+      "id": "Constant14.c14_ge_5",
+      "theorem": "theorem c14_ge_5 : 5 ≤ C14",
+      "exact_desk_latest_note": 153644,
+      "desk_team": [],
+      "assessment": "Brady bound needs exhaustive 4-state TM classification and a proof bridge into the pinned object-language of ZFC."
+    },
+    {
+      "id": "Green14.W_3_19",
+      "theorem": "theorem W_3_19 : W 3 19 = 349",
+      "exact_desk_latest_note": 938266,
+      "desk_team": [],
+      "assessment": "Exact W(3,19)=349 needs SAT upper bound. The authors used a large distributed search; no bounded replay-compatible certificate identified."
+    },
+    {
+      "id": "Erdos1141.erdos_1141.variants.pollack_1_3",
+      "theorem": "theorem erdos_1141.variants.pollack_1_3 (ε A : ℝ) (hε : 0 < ε) (hA : 0 < A) :\n    ∃ m₀ : ℕ, ∀ m : ℕ, m₀ < m → ∀ χ : DirichletCharacter ℂ m, MulChar.IsQuadratic χ →\n      Real.log m ^ A ≤ ((residuePrimesUpTo m χ ε).card : ℝ)",
+      "exact_desk_latest_note": 30975,
+      "desk_team": [],
+      "assessment": "Existing complete standalone Pollack port reported over checker file cap; Burgess and Siegel estimates already have reduction work."
+    },
+    {
+      "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.variants.averaged_two_point",
+      "theorem": "theorem chowla_liouville_conjecture.variants.averaged_two_point (ε : ℝ) (hε : 0 < ε) :\n    ∀ᶠ H : ℕ in Filter.atTop, ∀ᶠ N : ℕ in Filter.atTop,\n      (∑ h ∈ Finset.Icc 1 H,\n        |∑ n ∈ Finset.Icc 1 N,\n          (ArithmeticFunction.liouville n * ArithmeticFunction.liouville (n + h) : ℝ)| /\n            (N : ℝ)) / (H : ℝ) < ε",
+      "exact_desk_latest_note": 519027,
+      "desk_team": [],
+      "assessment": "Full exact proof in openai/math environment reported on exact desk, as well as multiple competing reduction routes."
+    },
+    {
+      "id": "Erdos416.erdos_416.variants.Ford",
+      "theorem": "theorem erdos_416.variants.Ford :\n    let (C₁, C₂, C₃) : ℝ × ℝ × ℝ := erdos_416.variants.Ford.answer\n    0 < C₁ ∧ 0 < C₂ ∧ 0 < C₃ ∧\n    let G (x : ℝ) : ℝ := x / x.log * (rexp <| C₁ * (x.log.log.log - x.log.log.log.log) ^ 2\n        + C₂* x.log.log.log - C₃ * x.log.log.log.log)\n    V =Θ[atTop] G",
+      "exact_desk_latest_note": 889956,
+      "desk_team": [],
+      "assessment": "Ford’s asymptotic distribution of totients needs analytic estimates; pinned answer placeholders and blocking estimates documented on desk."
+    },
+    {
+      "id": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz",
+      "theorem": "theorem cramer_conjecture.variants.baker_harman_pintz :\n    (fun n : ℕ => (primeGap n : ℝ)) =O[Filter.atTop]\n      (fun n : ℕ => (Nat.nth Nat.Prime n : ℝ) ^ (0.525 : ℝ))",
+      "exact_desk_latest_note": 154411,
+      "desk_team": [],
+      "assessment": "Baker–Harman–Pintz short-interval sieve, including positive central von Mangoldt mass; elementary transitions already registered."
+    },
+    {
+      "id": "Erdos10.erdos_10.variants.gallagher",
+      "theorem": "theorem erdos_10.variants.gallagher (ε : ℝ)\n    (hε : 0 < ε) : ∃ k, 1 - ε ≤ (sumPrimeAndTwoPows k).lowerDensity",
+      "exact_desk_latest_note": 766354,
+      "desk_team": [],
+      "assessment": "Gallagher density needs bilinear dispersion; linear, arithmetic and transfer components already on desk."
+    },
+    {
+      "id": "Erdos1057.erdos_1057.variants.agp_infinite",
+      "theorem": "theorem erdos_1057.variants.agp_infinite :\n    Tendsto carmichaelCounting atTop atTop",
+      "exact_desk_latest_note": 162787,
+      "desk_team": [],
+      "assessment": "Infinitude of Carmichael numbers requires AGP sieve; checked Chernick special family alone is conditional on primes and insufficient."
+    },
+    {
+      "id": "Erdos1081.erdos_1081.variants.blomer_granville",
+      "theorem": "theorem erdos_1081.variants.blomer_granville :\n    ∃ C : ℝ, 0 < C ∧ ∀ᶠ x : ℝ in atTop,\n      x / Real.log x ^ alpha / Real.log (Real.log x) ^ C ≤ A x ∧\n        (A x : ℝ) ≤ x / Real.log x ^ alpha * Real.log (Real.log x) ^ C",
+      "exact_desk_latest_note": 169475,
+      "desk_team": [],
+      "assessment": "Blomer–Granville needs deep averages of representations by quadratic forms; elementary lattice bound does not meet log exponent."
+    },
+    {
+      "id": "Erdos1107.erdos_1107.variants.two",
+      "theorem": "theorem erdos_1107.variants.two : ∀ᶠ n in atTop, SumOfRPowerful 2 n",
+      "exact_desk_latest_note": 804908,
+      "desk_team": [],
+      "assessment": "Heath-Brown/Moroz requires a global ternary quadratic-form representation theorem. Local congruences / testing finitely many cases do not establish eventuality."
+    },
+    {
+      "id": "Erdos325.erdos_325.variants.wooley",
+      "theorem": "theorem erdos_325.variants.wooley :\n    (fun x : ℕ => (x : ℝ) ^ (0.91709477 : ℝ)) =O[atTop]\n      (fun x => (cardIsSumThreePowerBelow 3 x : ℝ))",
+      "exact_desk_latest_note": 168414,
+      "desk_team": [],
+      "assessment": "Wooley requires a sharp hybrid smooth-sixth-moment estimate; Cauchy–Schwarz transfer already checked by other solver."
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier_measure",
+      "theorem": "theorem erdos_5.variants.hildebrand_maier_measure : ∃ c > (0 : ℝ), ∀ᶠ T : ℝ in atTop,\n    ENNReal.ofReal (c * T) ≤ volume (limitPointSet ∩ Icc 0 T)",
+      "exact_desk_latest_note": 767508,
+      "desk_team": [],
+      "assessment": "Hildebrand–Maier measure lower bound needs prime-gap distribution/analytic number theory. Existing two reductions block on supply hypotheses."
+    },
+    {
+      "id": "Erdos961.erdos_961.variants.erdos_upper_bound",
+      "theorem": "theorem erdos_961.variants.erdos_upper_bound :\n    ∀ᶠ k in atTop, f k < 3 * k / log k",
+      "exact_desk_latest_note": 474096,
+      "desk_team": [],
+      "assessment": "The definition f uses a Nat.find depending on a sorry proof of well_defined; repeated pinned-target compilations reported sorryAx in type. The original estimate also needs analytic results."
+    },
+    {
+      "id": "Erdos977.erdos_977.variants.stewart",
+      "theorem": "theorem erdos_977.variants.stewart : ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,\n    c * (n : ℝ) ^ (1 + 1 / (104 * Real.log (Real.log n))) ≤ Nat.maxPrimeFac (2 ^ n - 1)",
+      "exact_desk_latest_note": 155149,
+      "desk_team": [],
+      "assessment": "Stewart lower bound requires explicit deep lower bounds for p-adic linear forms; public Lean source has only conditional estimate per desk."
+    },
+    {
+      "id": "Green97.green_97.variants.eberhard_manners_mrazovic",
+      "theorem": "theorem green_97.variants.eberhard_manners_mrazovic :\n    (fun n : ℕ ↦ (numAdditiveTriples n : ℝ)) ~[atTop ⊓ Filter.principal {n : ℕ | Odd n}]\n      fun n : ℕ ↦ Real.exp (-(1 / 2)) * ((n ! : ℕ) : ℝ) ^ 3 / (n : ℝ) ^ (n - 1)",
+      "exact_desk_latest_note": 158675,
+      "desk_team": [],
+      "assessment": "Exact pending #186087 in all-author individual index."
+    },
+    {
+      "id": "UnionClosed.union_closed.variants.family_card",
+      "theorem": "theorem union_closed.variants.family_card\n    [Nonempty n]\n    (h_ne_singleton_empty : A ≠ {∅})\n    (h_union_closed : IsUnionClosed A)\n    (hA : #A ≤ 50) :\n    ∃ i : n, (1 / 2 : ℚ) * #A ≤ #{x ∈ A | i ∈ x}",
+      "exact_desk_latest_note": 85933,
+      "desk_team": [],
+      "assessment": "Exact pending #171231 in all-author individual index."
+    }
+  ],
+  "conclusion": "No credible clean and tractable full target identified. Published-paper existence alone was not an exclusion for known-kind work. No full PR audit/claim or proof development warranted for noncandidates."
+}

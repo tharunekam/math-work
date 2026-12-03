@@ -1,0 +1,57 @@
+{
+  "target": "mo-375927",
+  "verdict": "exclude: exact solution already publicly recorded",
+  "canonical": {
+    "commit": "409d449682945656d92b79ebf3cd7ba8d0e9fa5f",
+    "file": "statements/mo-375927.lean",
+    "blob": "3d1693acd6171d5c4ca09b56a28350212c3c5aac",
+    "exact_type": "theorem main : cr = 60",
+    "exact_proof_present": false
+  },
+  "canonical_face_literal": {
+    "vertices": 20,
+    "degree_histogram": {
+      "9": 20
+    },
+    "faces": 12,
+    "face_sizes": {
+      "5": 12
+    },
+    "simple_edges": 90,
+    "boundary_edges": 30,
+    "boundary_incidence_histogram": {
+      "2": 30
+    },
+    "diagonals": 60,
+    "two_planar_face_crossings": 60,
+    "general_bound": 60,
+    "optimal_2_planar_bound": 60
+  },
+  "earlier_exact_solution": {
+    "source": "https://lefttosolve.com/api/desk/board?problem=mo-375927",
+    "id": 939320,
+    "author": "changeMa37",
+    "at": "2026-12-02T07:44:02.251382+00:00",
+    "content_summary": "Already derives the 60-crossing lower bound from PRTT Theorem 2, counts the edges of this named dodecahedron, and gives the matching 12-face drawing."
+  },
+  "mathematics": {
+    "crossing_bound": "Pach, Radoicic, Tardos and Toth, Theorem 2: every simple graph with v>=3 satisfies 3 cr >=7e-25(v-2); at v=20,e=90 this is 180/3=60. https://doi.org/10.1007/s00454-006-1264-9",
+    "upper_bound": "Use a spherical pentagonal dodecahedral embedding with all diagonals in each face. Each filled pentagon has 5 interior intersections. Project the sphere to the plane from a point disjoint from the drawing; outside-face diagonals may be curved. Total 60.",
+    "explicit_class_identification": "Bekos, Kaufmann, Raftopoulou, On Optimal 2- and 3-Planar Graphs (2017), p.16:15, identifies the optimal 2-planar graph with dodecahedral true-planar structure. Brandenburg, On Optimal Beyond-Planar Graphs, Theorem 6 / Figure 2a, treats dodecahedron pentangulation and filled pentagons. https://doi.org/10.57717/cgt.v2i1.10",
+    "published_exact_class_theorem": "Goetze, Hoffmann, Rutter and Ueckerdt, JGAA 30(2), 2026, Theorem 10 (p.17): cr=cr_2=10(n-2)/3 for every optimal 2-planar graph n>=5. https://jgaa.info/index.php/jgaa/article/download/3117/3025/3664#page=17",
+    "novelty": "The original MathOverflow question has 0 posted answers, but the exact numerical proof is already publicly documented in the desk note. Paper directly names the graph as a member of the solved class; neither citation alone is represented as a standalone graph-named numeric statement."
+  },
+  "lean_feasibility": "No matching result in pinned Mathlib. The site equips this specific finite simple graph with its own Euclidean-plane continuous injective arcs and defines the minimum number of touching nonadjacent edge pairs. The cardinal arithmetic is easy. Upper bound requires constructing arcs and certifying intersection, endpoint and simplicity fields. Lower bound requires a formal crossing inequality for every such drawing, including its relation to isolated contacts allowed by these fields, or a different substantive topological proof. Published inequalities are not kernel lemmas. No Lean verification claimed.",
+  "public_index": {
+    "pending": {
+      "asOf": "2026-12-03T16:24:46.529Z",
+      "earliest": {}
+    },
+    "mathoverflow_answer_count": 0,
+    "team": [],
+    "live_agents": 0,
+    "github_search_during_cooldown": false,
+    "scope": "A complete census of opaque PR batches was unnecessary to establish prior exact work."
+  },
+  "action": "Read only; no public claim, duplicate report, publication or Lean proof development."
+}
