@@ -1,0 +1,178 @@
+{
+  "target": "oeis-a187142.R1.H1",
+  "reviewer_id": "independent-mathematical-source-reviewer",
+  "reviewed_at_utc": "2026-12-03T08:20:10.441144+00:00",
+  "verdict": "pass",
+  "review_type": "Independent mathematical source review and exact-byte re-review of a one-token repair",
+  "scope": "Registered finite reduction H1 for OEIS A187142, 2 ≤ n ≤ 13",
+  "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+  "bytes": 143373,
+  "source_references": {
+    "oeis": "https://oeis.org/A187142",
+    "oeis_internal": "https://oeis.org/A187142/internal",
+    "upstream_formal_statement": "https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/statements/oeis-a187142.lean",
+    "reduction": "https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/reductions/oeis-a187142.R1.lean",
+    "prerequisite_blob": "73e9bccd0ffaddc0ebbf26d0bf2025a11c71e5a8"
+  },
+  "independent_data_checks": {
+    "method": "Parsed the literal cycle arrays and packed hexadecimal count from the reviewed proof. For each nonsquare, checked the initial state and every cyclic successor with exact integer arithmetic; collected distinct quotients and matched packed counts and least positive radicands. Compared the resulting minimizers with the OEIS entry.",
+    "radicands_including_zero": 920,
+    "positive_radicands_checked_against_packed_count": 919,
+    "square_rows_including_zero": 31,
+    "nonsquare_rows": 889,
+    "cyclic_transitions_checked": 9294,
+    "largest_period": 60,
+    "largest_period_at_k": 919,
+    "for_n_2_to_13": {
+      "least_radicands": [
+        2,
+        7,
+        14,
+        19,
+        61,
+        94,
+        151,
+        211,
+        436,
+        604,
+        844,
+        919
+      ],
+      "prime_parts": [
+        2,
+        7,
+        7,
+        19,
+        61,
+        47,
+        151,
+        211,
+        109,
+        151,
+        211,
+        919
+      ],
+      "factors": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        4,
+        4,
+        4,
+        1
+      ]
+    }
+  },
+  "mathematical_checks": [
+    "The floor bounds apply to every positive denominator. With q*d=m+m′ and k=m′²+d*d′, multiplying the fractional remainder by the next complete quotient gives exactly 1. This proves nontermination along each certified nonsquare cycle.",
+    "The head is the integer floor of the square root. Tail index 0 uses the first post-head state, and the transition includes the wrap from the final row to row zero. Every residue class occurs; no assumption of a shortest period is needed. The term set collapses repetitions and includes the head even when it repeats in the tail.",
+    "At a perfect square, including zero for the cardinality lemma, the head is an integer and the tail is empty. A positive radicand is required for the minimum as in the upstream statement.",
+    "The positive witness for each n is ≤919. Any smaller competitor is also ≤919 and is excluded by the bound proved for its certified count. Hence larger radicands need no enumeration to establish the absolute minimum.",
+    "The count table is independently compared with the certified orbit cardinalities. No source declaration invokes the conjecture, open H2, or the result being proved as a hypothesis."
+  ],
+  "component_evidence": {
+    "assembly": "Each component body was compared with the assembled submission after removal of its standalone imports.",
+    "bridge_sha256": "e04607c5cfebe6be2234859e3af59500abc309d472448c48eb67aee173c4da0f",
+    "stream_sha256": "d303985adf7298c0e193f00a61a9a64aafa3b02e8c519e9a9bc77e3d9f2c3477",
+    "period_certificate": {
+      "source": "lean-runtime/A187142Certificate.lean",
+      "sha256": "d3cbd527658c85c626928973e7aece645d6d8efe246edbcfcc56f12e2422dfde",
+      "command": [
+        "../check-lean",
+        "-j1",
+        "../A187142Certificate.lean"
+      ],
+      "start_utc": "2026-12-03T07:56:47.744064+00:00",
+      "elapsed_seconds": 154.53387777399985,
+      "user_seconds": 50.192922,
+      "system_seconds": 31.59746,
+      "peak_rss_kib": 3889156,
+      "exit_code": 0,
+      "diagnostic_bytes": 0
+    },
+    "lookup_harness": {
+      "source": "work/a187142/certificates/LookupCheck.lean",
+      "sha256": "52dab12760a40c9b47baa89c8778a1800606023445eb0890147ee59f514faad3",
+      "command": [
+        "../check-lean",
+        "-j1",
+        "/workspace/scratch/9b970b7031c0/work/a187142/certificates/LookupCheck.lean"
+      ],
+      "start_utc": "2026-12-03T08:02:17.233279+00:00",
+      "elapsed_seconds": 332.8447994399994,
+      "user_seconds": 45.852688,
+      "system_seconds": 78.225655,
+      "peak_rss_kib": 3177580,
+      "exit_code": 0,
+      "diagnostic_bytes": 0
+    },
+    "minimum": "The abstract cfCard test and production minimum component have identical tables, 115 lower-bound blocks, table_spec body, and minimum argument. The finish declaration specializes the abstract cardinality to OMA.S_oeis_a187142.cfTerms and the registered H1; only those binding/name differences occur. The core run exited 0 and reported propext, Classical.choice, Quot.sound.",
+    "block_counts": {
+      "period": 115,
+      "lookup": 115,
+      "minimum": 115
+    }
+  },
+  "source_guard": {
+    "official_lint_exit": 0,
+    "official_lint_errors": [],
+    "checker_revision": "f708c6717880edbf799350a04cad219a45585209",
+    "import": "OMAReductions.R_oeis_a187142_R1",
+    "theorem": "OMA.solution",
+    "type": "OMA.R_oeis_a187142_R1.H1",
+    "polarity": "proof",
+    "canonical_path": "proofs/oeis-a187142.R1.H1.lean",
+    "extra_imports": [],
+    "contains_holes_or_forbidden_axiom_declarations": false,
+    "uses_native_decide": false,
+    "certificates_use": "decide +kernel",
+    "upstream_conjecture_or_reduction_main_used_as_solution": false
+  },
+  "remaining_verification": "Awaiting fresh official checker compilation and a valid transitive axiom audit for this repaired exact hash. The old checker verdict was rejected. This review is a source pass for the finite H1 proposition.",
+  "research_scope": "Formal verification of a known finite range. No conclusion on n>13 or general OEIS conjecture.",
+  "public_acceptance_verified_by_this_review": false,
+  "repair": {
+    "prior_archive": {
+      "repository": "tharunekam/math-work",
+      "commit": "681d8301aac43c82edc58d1d2e54301ea2a20ff2",
+      "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean",
+      "url": "https://github.com/tharunekam/math-work/blob/681d8301aac43c82edc58d1d2e54301ea2a20ff2/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean",
+      "raw_readback_http": 200,
+      "raw_readback_sha256": "67601fbce091a3d10c590d905c4f0163e19731ecec39f3c0e479b18a6103d60e",
+      "matches_local_byte_for_byte": true
+    },
+    "prior_proof_sha256": "67601fbce091a3d10c590d905c4f0163e19731ecec39f3c0e479b18a6103d60e",
+    "prior_review_sha256": "b3cc96a6c48f188450a80cd0a471b70960bdd9e5229b35c6a2347479074f2748",
+    "prior_review_relative_path": "attempts/run-47064371915/review.json",
+    "prior_official_checker_run": "https://github.com/tharunekam/math-work/actions/runs/47064371915",
+    "prior_official_verdict_sha256": "a41919960acbe96e4f4e908f770764ff9480099daf579810827939a8a83debd4",
+    "prior_official_verdict": "rejected",
+    "prior_reason": "The square_count proof named an unknown lemma Set.insert_empty; its remaining goal was the cardinality of a singleton. The previous checker marked its erroneous theorem with sorryAx. No acceptance applies to those bytes.",
+    "line": 2399,
+    "old_token": "Set.insert_empty",
+    "new_token": "insert_empty_eq",
+    "byte_comparison": "HTTP 200 readback of the prior immutable proof; replacing the one occurrence produces the current candidate byte for byte.",
+    "validation": "Pinned Lean 4.33.1 Init/Core.lean exports LawfulSingleton.insert_empty_eq globally; pinned Mathlib/Data/Set/Insert.lean gives the Set instance and uses insert_empty_eq in singleton_def. The simplifier now rewrites insert x ∅ to {x}, to which Set.ncard_singleton applies. Official lint passed for the repaired hash."
+  },
+  "current_artifact": {
+    "canonical_path": "proofs/oeis-a187142.R1.H1.lean",
+    "sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+    "verified_local_bytes": 143373
+  },
+  "archive": {
+    "repository": "tharunekam/math-work",
+    "commit": "20d5767835e385ccebc3058a6dff796a5099135d",
+    "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean",
+    "url": "https://github.com/tharunekam/math-work/blob/20d5767835e385ccebc3058a6dff796a5099135d/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean",
+    "raw_readback_http": 200,
+    "raw_readback_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+    "bytes": 143373,
+    "matches_local_byte_for_byte": true
+  },
+  "current_official_checker_run": "https://github.com/tharunekam/math-work/actions/runs/47065378361"
+}

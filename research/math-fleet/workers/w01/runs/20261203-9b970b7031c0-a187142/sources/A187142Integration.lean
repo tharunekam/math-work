@@ -56,7 +56,7 @@ theorem square_count {k : ℕ} (hk : k.sqrt * k.sqrt = k) :
   simp only [OMA.S_oeis_a187142.cfTerms, hs', GenContFract.of_h_eq_floor,
     Int.floor_intCast, GenContFract.of_s_of_int, Stream'.Seq.get?_nil,
     reduceCtorEq, false_and, exists_false, Set.setOf_false,
-    Set.insert_empty, Set.ncard_singleton]
+    insert_empty_eq, Set.ncard_singleton]
 
 theorem certified_count {k : ℕ} (hk : k ≤ 919) :
     (OMA.S_oeis_a187142.cfTerms k).ncard = A187142Cert.count k := by
