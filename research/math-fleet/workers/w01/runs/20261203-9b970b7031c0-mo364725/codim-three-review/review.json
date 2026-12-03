@@ -1,0 +1,32 @@
+{
+  "verdict": "pass",
+  "reviewer": "artifact_ready",
+  "role": "Authored prerequisite ConeCollapse and previously reused R1 chain/free-pair helpers. Did not author Cut, Stage, CodimThree or combined checker. Audited immutable sources and successful local receipts without rerunning the build.",
+  "target": "W01MO364725.CodimThree.codim_three_extension",
+  "theorem_source_sha256": "3d5ab3e9b152a81ed5135e39e8c900d9ac2a5381c1efd3eec5f0c0bffee41826",
+  "source_bytes": 5006,
+  "canonical_statement_git_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+  "accepted_R1_sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+  "full_scope": "All positive dimensions n on precisely m=n+3 labelled vertices. The theorem retains IsComplex, HasDim and reduced signed integral acyclicity and proves the original conclusion exactly. It needs no missing-face density bound and omits the original all-singletons premise, so it implies the registered subfamily.",
+  "checkpoints": {
+    "manifest_sha256": "69ee35dfd7acd4d8885d19368f4645366c6414495ff1739716bfea1b258c0ff7",
+    "verified_manifest_files": 14,
+    "verified_lean_sources_including_axiom_audit": 7,
+    "raw_combined_receipt_sha256": "b2b62451a2e45229cf59323e14cd855bde1c8e5554d542afe8a8001c6bf6732c",
+    "exit": 0,
+    "axiom_reports": [
+      "'W01MO364725.CodimThree.missing_pair_across' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W01MO364725.CodimThree.initial_stage' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W01MO364725.CodimThree.grow_stage' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W01MO364725.CodimThree.codim_three_extension' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "scope": "strict separate-module local kernel proof of all positive dimensions with m=n+3; canonical definitions and required accepted R1 bodies; no hosted verdict"
+  },
+  "findings": [
+    "Canonical IsComplex, HasDim, signed integer boundary and Acyclic bodies match canonical text exactly. Frozen required R1 helper bodies are a byte substring of the accepted full R1 proof. Sources contain no imported statement main, admissions or new axioms.",
+    "A cut with every cross-complement present would carry a nonzero n-cycle from the boundary of the part of the full-simplex boundary supported on opposites of cut vertices. Within either side contributions vanish (zero or boundary-squared). At a crossing pair its coefficient is a product of nonzero signs. Integral acyclicity and exact dimension preclude a filling of that nonzero cycle.",
+    "The starting cone contains every original face and n-element ridge, is closed under the apex, and omits the full vertex set and exactly one of the (m-1)-element opposite faces. Intermediate stages may have dimension n+1.",
+    "Each processed-set enlargement chooses a cross-complement e of size n+1 outside X. Its unique proper coface is the opposite f of size n+2; the other opposite and full simplex are absent. Removing e and f preserves X, every n-element ridge, closure and all-degree integral acyclicity.",
+    "Finite maximality processes every vertex. With no opposite or full simplex left, every final face has size at most n+1. The original exact-dimension witness remains. This establishes the codimension-three subfamily, with no hosted verdict or claim to other codimensions."
+  ]
+}

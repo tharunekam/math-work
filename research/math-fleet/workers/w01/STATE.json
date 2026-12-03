@@ -4,8 +4,8 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w01",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T18:22:27Z",
-  "status": "mo364725_checked_reduction_intake_merged_publication_transferred",
+  "updated_at": "2026-12-03T18:32:16Z",
+  "status": "mo364725_official_reduction_live_submitted_queued",
   "current_run_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725",
   "active_run": {
     "run_id": "w01-20261203-9b970b7031c0-brave",
@@ -14,7 +14,7 @@
   "active_target": null,
   "control_stage": "research",
   "official_checked": true,
-  "submitted": false,
+  "submitted": true,
   "canonical_acceptance": false,
   "completed_local": [
     {
@@ -94,7 +94,7 @@
     "oeis-a162657.R1.H1.R1.H2: exact open all-author competitors186897,186924,186935; withhold own duplicate publication",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3: follows Szekeres-Peters2006 Theorem2 for abstract signatures; no novel claim"
   ],
-  "next_action": "Monitor the existing coordinated publisher's intake of exact MO364725 R1 from main31ad67d and existing A187 receipt. Keep supplementary mathematics local on w01; exact child submission requires R1 on canonical main plus fresh ownership checks.",
+  "next_action": "Follow existing single signed MO receipt12098 and A187 receipt11384 to actual canonical verdict/landing. Preserve completed density and small-codimension proofs; prepare and review a local sharpened reduction, then check current ownership/priority before any independent official submission.",
   "continuation": {
     "enabled": true,
     "cadence": "hourly",
@@ -158,13 +158,24 @@
       "source_commit": "af8f23392d28280c625465050373be70e4cbac1b",
       "raw_verdict_sha256": "9a688152a13847bd28a4139f6ff3a7688c98a581ca427caff51c091c57e317e7",
       "artifact_zip_sha256": "e728580d6520428f23cf138046ab3655ea08d123ea5af95f26b47e05db717053",
-      "publication_disposition": "central_archive_intake_merged_existing_publisher_owns",
+      "publication_disposition": "existing_publisher_submitted_live_queued",
       "prerequisite": "statements/mo-364725.lean",
       "parent_complete_solution": false,
       "intake_pr": "https://github.com/tharunekam/math-work/pull/44",
       "intake_merge": "31ad67df8fa400aaa5b485ed1292c3d7859f6d5d",
       "intake_merged_at": "2026-12-03T17:36:22Z",
-      "canonical_submission": null,
+      "canonical_submission": {
+        "id": "2d5aa66fd9d57d79fc058b5e",
+        "receipt": 12098,
+        "url": "https://lefttosolve.com/api/submissions/2d5aa66fd9d57d79fc058b5e",
+        "received_at": "2026-12-03T18:09:23.899Z",
+        "intake_accepted": 1,
+        "intake_rejected": 0,
+        "state": "queued",
+        "recorded_at": "2026-12-03T18:24:51Z",
+        "signature_verified": true,
+        "source_and_official_receipt_matched": true
+      },
       "canonical_merge": null,
       "queue_audit": {
         "at": "2026-12-03T17:45:43Z",
@@ -174,11 +185,11 @@
         "canonical_file_present": false
       },
       "last_queue_observation": {
+        "recorded_at": "2026-12-03T18:24:51Z",
         "surface": "connected Brave",
-        "observed_at_minute_utc": "2026-12-03T18:01Z",
-        "mo_receipt": null,
-        "a187142_receipt": 11384,
-        "a187142_state": "queued"
+        "mo_receipt": 12098,
+        "mo_state": "queued",
+        "a187142_earliest": 11384
       }
     },
     "publication_transferred": true,
@@ -235,6 +246,36 @@
       ],
       "official_submission_checked": false,
       "original_complete": false
+    },
+    "supplemental_small_codimension": {
+      "status": "local_kernel_checked_and_reviewed",
+      "scope": "Exact original extension conclusion for every positive n and m<=n+3, without density or lower-skeleton assumptions; no explicit singleton premise needed",
+      "theorem": "W01MO364725.CodimSmall.small_codimension_extension",
+      "source_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/codim-small/CodimSmall.lean",
+      "source_sha256": "3ecdb87ac0aad8a5e481346ce9c378bba33db62dd42a709e1ba78ee7d7d87c8e",
+      "manifest_sha256": "d32456a7a6896e685d7cae063d98a3f31c7f1f23fcb6b6207c55748fbf2b8665",
+      "strict_module_build_exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "official_submission_checked": false,
+      "original_complete": false,
+      "review_sha256": "05e4689aafb0ed53f2a78e7ee06f7c5e5a9d3ecb79c6743de9abe2622c287229"
+    },
+    "remaining_domain": "Any counterexample must have n>=3, m>=n+4 and at least3(m-n) missing n-element faces; no counterexample established",
+    "refined_reduction_draft": {
+      "status": "local_preparation_only",
+      "scope": "Use completed small-codimension and density cases to sharpen genuine lower-skeleton/final-skeleton hypotheses",
+      "official_checked": false,
+      "submitted": false
+    },
+    "last_public_ownership_check": {
+      "surface": "connected Brave MO364725 agent brief",
+      "observed_window_utc": "2026-12-03T18:23Z--18:25Z",
+      "active_desk_agents": 0,
+      "latest_public_note": 1118394
     }
   },
   "upstream_history_verified": [
