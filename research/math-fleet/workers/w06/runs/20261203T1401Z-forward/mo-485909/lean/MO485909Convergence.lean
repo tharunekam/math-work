@@ -12,6 +12,7 @@ namespace OMA.S_mo_485909
 
 theorem sequence_energy_finite (n : ℕ) : energy (sequence n) < ⊤ := by
   unfold sequence
+  dsimp only
   split_ifs with h
   · rw [energy_row]
     simp
@@ -30,6 +31,7 @@ theorem sequence_energy_tendsto :
   rcases hn with hz | hj
   · simp [hz]
   · unfold sequence
+    dsimp only
     split_ifs with h
     · rw [energy_row]
       exact hJ _ hj
@@ -38,13 +40,16 @@ theorem sequence_energy_tendsto :
 theorem sequence_l2Norm_tendsto :
     Tendsto (fun n => l2Norm (sequence n)) atTop (𝓝 0) := by
   have h : Tendsto (fun n => (energy (sequence n)).toReal) atTop (𝓝 (0 : ℝ)) := by
-    simpa using (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp sequence_energy_tendsto
-  simpa only [l2Norm, Real.sqrt_zero] using (Real.continuous_sqrt.tendsto 0).comp h
+    simpa only [Function.comp_def, ENNReal.toReal_zero] using
+      (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp sequence_energy_tendsto
+  simpa only [Function.comp_def, l2Norm, Real.sqrt_zero] using
+    (Real.continuous_sqrt.tendsto 0).comp h
 
 noncomputable def cutoff (J : ℕ) : Algebra :=
   ⟨fun j => if j < J then 1 else 1 - Matrix.single 0 0 (1 : ℂ),
     memℓp_infty_iff.mpr ⟨1, by
       rintro _ ⟨j, rfl⟩
+      change ‖(if j < J then (1 : Block j) else 1 - Matrix.single 0 0 (1 : ℂ))‖ ≤ 1
       split_ifs
       · simp
       · exact block_compl_norm_le_one j 0⟩⟩
@@ -74,13 +79,16 @@ theorem trace_cutoff_compl (J : ℕ) :
     change (2 ^ j : ℝ≥0∞)⁻¹ *
       ENNReal.ofReal (Matrix.trace ((1 : Block j) - cutoff J j)).re = _
     by_cases hj : j < J <;> simp [cutoff, hj]
-  rw [hterm, ← ENNReal.summable.sum_add_tsum_nat_add J]
   have hs : (∑ j ∈ Finset.range J,
       if j < J then (0 : ℝ≥0∞) else (2 ^ j : ℝ≥0∞)⁻¹) = 0 := by
     apply Finset.sum_eq_zero
     intro j hj
     simp [Finset.mem_range.mp hj]
-  rw [hs, zero_add]
+  have ht := Summable.sum_add_tsum_nat_add'
+    (f := fun j : ℕ => if j < J then (0 : ℝ≥0∞) else (2 ^ j : ℝ≥0∞)⁻¹)
+    (k := J) ENNReal.summable
+  rw [hs, zero_add] at ht
+  rw [hterm, ← ht]
   apply tsum_congr
   intro n
   simp [Nat.not_lt.mpr (Nat.le_add_left J n)]
@@ -88,8 +96,8 @@ theorem trace_cutoff_compl (J : ℕ) :
 theorem trace_cutoff_compl_tendsto :
     Tendsto (fun J => trace (1 - cutoff J)) atTop (𝓝 0) := by
   simp_rw [trace_cutoff_compl]
-  apply ENNReal.tendsto_sum_nat_add
-  simp [ENNReal.inv_pow]
+  exact ENNReal.tendsto_sum_nat_add (fun j : ℕ => (2 ^ j : ℝ≥0∞)⁻¹)
+    (by simp [ENNReal.inv_pow])
 
 theorem cutoff_mul_row_zero (J j : ℕ) (k : Fin (2 ^ j)) (hj : J ≤ j) :
     cutoff J * row j k = 0 := by
@@ -111,6 +119,7 @@ theorem cutoff_mul_sequence_eventually_zero (J : ℕ) :
   rcases hn with hz | hj
   · simp [hz]
   · unfold sequence
+    dsimp only
     split_ifs with h
     · exact cutoff_mul_row_zero J _ _ hj
     · simp

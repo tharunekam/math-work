@@ -119,7 +119,9 @@ theorem trace_normal_blockNet {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [N
     intro i
     apply ENNReal.tsum_le_tsum
     intro j
-    exact mul_le_mul_left (ENNReal.ofReal_le_ofReal ((hmono j).ge_of_tendsto (htr j) i)) _
+    simpa only [mul_comm] using
+      (mul_le_mul_left (ENNReal.ofReal_le_ofReal ((hmono j).ge_of_tendsto (htr j) i))
+        ((2 ^ j : ℝ≥0∞)⁻¹))
 
 noncomputable abbrev ModelFiber (j : ℕ) := EuclideanSpace ℂ (Fin (2 ^ j))
 noncomputable abbrev ModelHilbert := lp ModelFiber 2
@@ -157,8 +159,8 @@ theorem fiberCut_commutes (a : Algebra) (j : ℕ) :
   intro x
   apply lp.ext
   funext i
-  change lp.single 2 j ((fiberEquiv j) (a j) (x j)) i =
-    (fiberEquiv i) (a i) (lp.single 2 j (x j) i)
+  change lp.single (E := ModelFiber) 2 j ((fiberEquiv j) (a j) (x j)) i =
+    (fiberEquiv i) (a i) (lp.single (E := ModelFiber) 2 j (x j) i)
   by_cases h : i = j
   · subst i
     rw [lp.single_apply_self, lp.single_apply_self]
@@ -199,6 +201,7 @@ theorem compressionFamily_blockAction (a : Algebra) : compressionFamily (blockAc
   intro v
   change (fiberEquiv j) (a j) ((lp.single 2 j v) j) = _
   rw [lp.single_apply_self]
+  rfl
 
 theorem blockAction_compressionFamily {T : ModelHilbert →L[ℂ] ModelHilbert}
     (hT : T ∈ operatorModel) : blockAction (compressionFamily T) = T := by
@@ -287,7 +290,7 @@ theorem trace_normal_strong {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Non
     have hdiag (c : Algebra) : (((blockAction c x) j) k).re = ((c j) k k).re := by
       change (((fiberEquiv j) (c j) ((lp.single 2 j v) j)) k).re = _
       rw [lp.single_apply_self]
-      simp [fiberEquiv, v, Matrix.mulVec_single_one]
+      simp [fiberEquiv, v]
     have hl := hc.continuousAt.tendsto.comp (hSOT x)
     change Tendsto (fun i => (((blockAction (a i) x) j) k).re) atTop
       (𝓝 (((blockAction b x) j) k).re) at hl
@@ -365,8 +368,14 @@ theorem blockPositive_iff_operatorPositive (a : Algebra) :
     rw [haction] at hcomp
     obtain ⟨y, hy⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp
       ((ContinuousLinearMap.nonneg_iff_isPositive _).mpr hcomp)
-    have he := congrArg (fun x => (fiberEquiv j).symm x) hy
-    rw [StarAlgEquiv.symm_apply_apply, map_mul, map_star] at he
+    have he : a j = star ((fiberEquiv j).symm y) * (fiberEquiv j).symm y := calc
+      a j = (fiberEquiv j).symm ((fiberEquiv j) (a j)) :=
+        ((fiberEquiv j).symm_apply_apply _).symm
+      _ = (fiberEquiv j).symm (star y * y) := congrArg (fun z => (fiberEquiv j).symm z) hy
+      _ = (fiberEquiv j).symm (star y) * (fiberEquiv j).symm y :=
+        (fiberEquiv j).symm.map_mul' _ _
+      _ = _ := congrArg (fun z : Block j => z * (fiberEquiv j).symm y)
+        ((fiberEquiv j).symm.map_star' y)
     rw [he]
     exact Matrix.posSemidef_conjTranspose_mul_self _
 
