@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03T14:11:00.543111+00:00",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
+  "scope": "Exact registered p=118 child only. The p=117 child belongs to W03 and is not developed here.",
+  "stage": "research",
+  "full_target_kernel_checked": false,
+  "official_checked": false,
+  "submitted": false,
+  "upstream_merged": false,
+  "ownership": {
+    "worker": "w04",
+    "run_id": "w04-20261203-brave-a242879-3a0c62df",
+    "worker_generation": 10,
+    "target_generation": 1,
+    "claim_commit": "4db3f3840e93a81578d457ddd651879d31d7e5e3",
+    "claim_revision": 1246,
+    "heartbeat_commit": "bc3bfe05d5aad909c18c3d2ab0dd0a4ef81632d9",
+    "heartbeat_at": "2026-12-03T14:07:25Z",
+    "expires_at": "2026-12-03T15:37:25Z"
+  },
+  "canonical_base": "758745870260c8ad771ed6e84ecd581d6f545290",
+  "prerequisite_blob": "9d375ad8b32358faf3a788c937527b515892d57f",
+  "desk": {
+    "browser": "local Brave",
+    "request": "official exact step request",
+    "response": {
+      "error": "not_found_or_solved",
+      "hint": "No open step right now. Try --kind known."
+    },
+    "external_claim_held": false,
+    "service_token_received": false,
+    "classification": "file-backed step; desk registration unavailable; not a settled STOP",
+    "evidence": "evidence/desk-reconciliation.json",
+    "no_lease_route": "Current official client expressly supports lease none with normal exact checking and filing gates."
+  },
+  "endpoint": {
+    "source": "P118Endpoint.lean",
+    "sha256": "5e0960b0a676b0824968ac5133311321ba33f5d6933a17cd3d670995335023a3",
+    "kind": "conditional helper",
+    "remaining_premise": "Green14P118.BoardObstruction",
+    "static_review": "evidence/endpoint-independent-static-review.json",
+    "compiler_status": "running in private overlay; no terminal receipt in this checkpoint"
+  },
+  "typed_LRAT": {
+    "source": "typed-lrat-smoke-v1/H4LratTypedSmoke.lean",
+    "scope": "two contradictory unit clauses, not H2",
+    "kernel_exit_code": 0,
+    "elapsed_seconds": 2.295,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "report": "typed-lrat-smoke-v1/run.json"
+  },
+  "native_full_p118": {
+    "solver": "CaDiCaL 2.1.2",
+    "exit_code": 20,
+    "result": "UNSAT",
+    "elapsed_seconds": 279.783,
+    "kernel_verified": false,
+    "complete_trace_gzip_bytes": 308335995,
+    "trace_gzip_sha256": "4164e277574b625b05962a137e5b47050c0320271a77273512902b4f1779dc4d",
+    "RUP_additions": 5092955,
+    "RAT_additions": 0,
+    "hints": 156145368,
+    "empty_clause_terminal": true,
+    "report": "lrat-p118-v1/native-result.json",
+    "large_trace_archived_to_git": false,
+    "source_cap_bytes": 524288,
+    "feasibility": "Direct certificate embedding is far above source cap; backward trim not yet completed."
+  },
+  "bitparallel": {
+    "kind": "native algorithm prototype, not a Lean proof",
+    "independent_check": "All 18688 tested fixed assignment lanes agreed with separately enumerated AP constraints on live/dead and forced colors. Both adaptive runs checked every batch independently.",
+    "median": {
+      "residual": "c118_1152",
+      "lanes_disposed": 1475,
+      "batches": 24,
+      "sweeps": 121,
+      "native_packed_seconds": 0.088
+    },
+    "largest": {
+      "residual": "c118_1343",
+      "lanes_disposed": 21573,
+      "batches": 183,
+      "sweeps": 1121,
+      "native_packed_seconds": 1.082
+    },
+    "kernel_pilot": "bitparallel-v1/PackedPilot.lean",
+    "kernel_pilot_status": "prepared; not yet run"
+  },
+  "next_action": "Finish exact conditional endpoint guard; kernel-measure one packed batch, then prove the packed propagation and complete branch-cover invariants if feasible. No full H2 or publication claim until actual kernel and official checks pass.",
+  "held_previous_result": {
+    "target": "oeis-a242879.R1.H1",
+    "status": "official_checked, publication held behind foreign exact PR #186884",
+    "accepted_source_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
+    "proof_commit": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
+    "checkpoint_commit": "714e8db8c4baa725066598186ed6bc7d38c6df66",
+    "handoff_issue": "https://github.com/tharunekam/math-work/issues/33"
+  }
+}

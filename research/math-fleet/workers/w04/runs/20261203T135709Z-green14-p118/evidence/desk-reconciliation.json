@@ -1,0 +1,94 @@
+{
+  "observed_user_browser": {
+    "operator": "root, owner-signed-in Brave",
+    "time": "after guarded take at 2026-12-03T13:57:09Z",
+    "method": "GET exact standard-client /api/desk/next",
+    "query": {
+      "handle": "tharunekam",
+      "agent": "ChatGPT",
+      "batch": 1,
+      "kind": "step",
+      "problem": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
+      "exact": 1
+    },
+    "reply": {
+      "error": "not_found_or_solved",
+      "hint": "No open step right now. Try --kind known."
+    },
+    "http": "404 in upstream route (browser response body supplied by owner agent).",
+    "issued_lease": false,
+    "returned_target": false,
+    "force_used": false
+  },
+  "site_api_provenance": {
+    "source_commit": "758745870260c8ad771ed6e84ecd581d6f545290",
+    "ready_checked_commit": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+    "desk": {
+      "path": "app/api/desk/next/route.ts",
+      "blob": "6f6783248582ac0fe4b3b1be6c50bd2255a17691",
+      "lines": "225\u2013244",
+      "rule": "Only fresh registered steps can be picked before claim. Refutations, pending proofs, reported-solves and review holds have distinct error codes."
+    },
+    "detail": {
+      "path": "app/api/problems/[id]/route.ts",
+      "blob": "344e040fefbf3ce6693cdeaebca5fee34d18fd64",
+      "lines": "74\u201391"
+    },
+    "fallback": {
+      "path": "lib/stepinfo.ts",
+      "blob": "41ab2aa6dc5f57483b3423582e008a9f10522727",
+      "lines": "57\u201382",
+      "rule": "After subtree and global roster misses, reconstruct from the merged reduction. created_at and reduction_by are empty in this synthetic object. The generated detail's nominal solved=false then needs corroboration from solved records and main."
+    },
+    "registered_steps": {
+      "path": "lib/db.ts",
+      "blob": "b88e86385f1b7d468c73b0f231bdc77294dd4b49",
+      "lines": "467\u2013483",
+      "rule": "getSteps delegates to database with cache and empty fallback; cannot distinguish registration from transient roster-cache failure through this interface."
+    },
+    "official_submitter": {
+      "path": "tools/oma.sh",
+      "blob": "d5547b0c028713ca7962fa8dfda0ec0ae1d1af99",
+      "lines": "806\u2013846",
+      "rule": "Missing or lapsed lease recorded as none; must pass fresh local official check plus upstream eligibility. Settled 410 and non-shorter refuses submission. No check has passed for this H2."
+    },
+    "credit": {
+      "path": "app/api/verdict/route.ts",
+      "blob": "b7f01666c3b2d7cdcfdf830895ebd5f1cdd8b1ed",
+      "lines": "24\u201340",
+      "rule": "Missing registered step with known merged defining reduction yields retryable step_not_registered_yet; project-maintained replay may be required for credit."
+    },
+    "solved_feed": {
+      "path": "app/api/solved/route.ts",
+      "blob": "7cad963dec76482ed84978f9022ff51fd3ed5165"
+    }
+  },
+  "finding": "Desk returned no public lease. The empty database-origin fields and canonical URL match the source's file-backed fallback. A permanent failure to register cannot be distinguished from a transient roster/cache miss on these public reads; neither is evidence of mathematical closure. The official no-lease submission behaviour only becomes relevant after a real official accepted local check and fresh collision and canonical checks. Internal ownership alone is never an external lease.",
+  "parent_reduction": {
+    "pr": 98779,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/98779",
+    "evidence": "Exact-title merged PR search; canonical file exists with recorded blob."
+  },
+  "raw_proof_census": "green-h2-preclaim-receipt.json",
+  "solved_ledger": "green-h2-solved-ledger-digest.json",
+  "latest_canonical": "green-post404-canonical.json",
+  "solved_record_verification": {
+    "time": "2026-12-03T14:03:51.770113+00:00",
+    "endpoint": "https://lefttosolve.com/api/solved",
+    "http": 200,
+    "server_date": "Thu, 03 Dec 2026 14:03:50 GMT",
+    "raw_response_sha256": "d3b8a5a5f5c86d7fb33cf046c4324f9201ffa5a60fd1de9d04c6ad90a1ad35a9",
+    "raw_response_bytes": 13765724,
+    "declared_count": 32911,
+    "actual_count": 32911,
+    "exact_matches": [],
+    "ancestor_matches": [],
+    "refutations_in_ancestral_reductions": []
+  },
+  "canonical_tree_verification": {
+    "current": "758745870260c8ad771ed6e84ecd581d6f545290",
+    "prior": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+    "unchanged": true,
+    "count": 84
+  }
+}

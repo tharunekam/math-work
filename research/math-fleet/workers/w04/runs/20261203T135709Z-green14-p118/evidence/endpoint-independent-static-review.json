@@ -1,0 +1,16 @@
+{
+  "scope": "Independent static check of the conditional endpoint transfer; kernel result pending.",
+  "reviewer": "/root/w04_live_reconcile",
+  "sha256": "5e0960b0a676b0824968ac5133311321ba33f5d6933a17cd3d670995335023a3",
+  "prerequisite_git_blob": "9d375ad8b32358faf3a788c937527b515892d57f",
+  "typed_conclusion": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1_H4_R1.H2",
+  "assumption": "Green14P118.BoardObstruction asserts every extension with 118/217 red and 108..117 blue has a correctly bounded red 3-AP or blue 15-AP. It is not supplied by the helper.",
+  "checked": [
+    "The two colors and their 3- and 15-term lengths agree with the canonical H2 hypotheses. Bounds use a+2d or a+14d<218. The old board is precisely 0..216.",
+    "The extension has 118 and 217 red. Midpoint and gap force blue throughout [108,118). Positive endpoints and d are enforced.",
+    "Every blue AP either remains in the old board, contradicting noBlue, or ends at the new red point. Every red AP in the old board contradicts noRed; when its last term is 217, its first two terms give the required red pair at 217-2d and 217-d, with 1<=d<=108.",
+    "No OMA.solution or full H2 proof is asserted. The evidence names the previous canonical mathematical source."
+  ],
+  "outcome": "static_pass_conditional_only",
+  "compiled_at_review": false
+}

@@ -1,0 +1,66 @@
+{
+  "scope": "Generic closed contradiction of a positive and a negative unit on one variable. No Green14 theorem is compiled.",
+  "kind": "kernel diagnostic",
+  "command": [
+    "bash",
+    "/workspace/scratch/3a0c62df6bd8/lean-runtime/bin/runtime_lock.sh",
+    "exclusive",
+    "/workspace/scratch/3a0c62df6bd8/lean-runtime",
+    "--",
+    "/workspace/scratch/3a0c62df6bd8/lean-runtime/bin/readonly-cache",
+    "bash",
+    "-c",
+    "source \"$1\"; shift; exec \"$@\"",
+    "typed-lrat-diagnostic",
+    "/workspace/scratch/3a0c62df6bd8/lean-runtime/env.sh",
+    "timeout",
+    "--kill-after=5",
+    "60",
+    "lake",
+    "env",
+    "lean",
+    "--json",
+    "/workspace/scratch/3a0c62df6bd8/w04-green-h2/typed-lrat-smoke-v1/H4LratTypedSmoke.lean"
+  ],
+  "working_directory": "/workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures",
+  "source_sha256": "44395d9c2b509471dcb4f093cc55e7ba1be03ca659ad7406f6ff0d2ca871d495",
+  "started_at": "2026-12-03T13:59:53.071626+00:00",
+  "official_checker_run": false,
+  "solver_run": false,
+  "exit_code": 0,
+  "finished_at": "2026-12-03T13:59:55.366319+00:00",
+  "wall_seconds": 2.295,
+  "children_maxrss_kib": 831340,
+  "inputs_unchanged": true,
+  "errors": [],
+  "type_guard_observed": true,
+  "sentinel_observed": true,
+  "axiom_audit": {
+    "line": "'H4LratTypedSmoke.unsat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "names": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowlist_only": true
+  },
+  "generic_kernel_pass": true,
+  "outputs": {
+    "stdout.jsonl": {
+      "bytes": 982,
+      "sha256": "f376485ada45d2991bc2b72344557f1b909747baf3d8ae849978e23d6712d03f"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inputs-before.json": {
+      "bytes": 1793,
+      "sha256": "bf003906a04d4c64c3f57e66cff6d250fcb48906d3238530ace580e6702239ea"
+    },
+    "inputs-after.json": {
+      "bytes": 1793,
+      "sha256": "bf003906a04d4c64c3f57e66cff6d250fcb48906d3238530ace580e6702239ea"
+    }
+  }
+}
