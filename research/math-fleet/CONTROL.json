@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T01:30:20.534413Z",
-      "op": "migrate_upstream_repository",
-      "revision": 858,
-      "run_id": "upstream-publication-recovery-20261203",
-      "target": null,
-      "worker": null
-    },
-    {
       "at": "2026-12-03T03:20:05.058098Z",
       "op": "acquire",
       "revision": 859,
@@ -815,9 +807,17 @@
       "run_id": "w01-20261203-9b970b7031c0-finish",
       "target": "oeis-a187142.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-03T07:44:55Z",
+      "op": "record",
+      "revision": 958,
+      "run_id": "w10-20261203-publication-recovery",
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2",
+      "worker": "w10"
     }
   ],
-  "revision": 957,
+  "revision": 958,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1865,7 +1865,112 @@
         "worker_generation": 12
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "base_sha": "c3308c34b32c8c0925d5e6f1b8940b8ce2cf6886",
+            "candidate_tree": "67ec518b29b315585fd0cd842c9262a576084f0e",
+            "head_sha": "0d745c75195f25ffb7575c302a19afb3e843337c",
+            "kind": "exact_target_proof",
+            "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2.lean",
+            "proof_sha256": "937326fe7c16afc999a46dd01b35ef33e5c3450a1dec8ac405d1d54113b02551",
+            "scope": "One known Green14 substep; the parent problem remains unresolved.",
+            "target_id": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2"
+          },
+          "candidate_bundle": {
+            "branch": "math-fleet/proof/c1043e9be8a00d97fd1655a544e9322442d58aef74f658e2f326557127884bb5",
+            "bytes": 20028,
+            "head_sha": "0d745c75195f25ffb7575c302a19afb3e843337c",
+            "path": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/publication/green14-five-file-submission.bundle",
+            "prerequisite_sha": "c3308c34b32c8c0925d5e6f1b8940b8ce2cf6886",
+            "sha256": "960387766cd36d0bed6fbb392b5ec94ba966b3d20def0dad38f99ac98264c6fc"
+          },
+          "independent_review": {
+            "hosted_check_review_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/independent-review/hosted-check.review.json",
+            "prerequisite_review_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/independent-review/hosted-prerequisites.review.json",
+            "proof_sha256": "937326fe7c16afc999a46dd01b35ef33e5c3450a1dec8ac405d1d54113b02551",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/independent-review/candidate-head.review.json",
+            "report_sha256": "5bda5449e27ec5ca2bd9c31d34ec0799828f32fac0e2437d6b5d86153fc6438a",
+            "reviewer_id": "independent_review_recovery",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "937326fe7c16afc999a46dd01b35ef33e5c3450a1dec8ac405d1d54113b02551",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/hosted-check/47052755983/artifact/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "actual_workflow_head": "f242bdbdac3723b5d9cca11cf1ecc5bda5da9b85",
+            "actual_workflow_run": 47052755983,
+            "binding": "Exact accepted source bytes, all fifteen trusted input blobs, eight unique dependency module mappings, and unchanged runtime pins independently bound to the clean candidate commit.",
+            "checker_revision": "5c70424381b568311d4737d36992f205aa83d756",
+            "ci_executed_at_candidate_head": false,
+            "head_sha": "0d745c75195f25ffb7575c302a19afb3e843337c",
+            "proof_sha256": "937326fe7c16afc999a46dd01b35ef33e5c3450a1dec8ac405d1d54113b02551",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/publication/checked-head-binding.json",
+            "verdict": "accepted"
+          },
+          "prerequisites": [
+            {
+              "actual_workflow_head": "7d9687710492182245fa5e178cdd59bc0a549fe9",
+              "actual_workflow_run": 47055388015,
+              "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean",
+              "proof_sha256": "23a907694e6d7b086ae336f366748eb8f42df5b739a3f77e91fcecabffae7cfb",
+              "report_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/hosted-check/47055388015/artifact/check-01/verdict.json",
+              "report_sha256": "18456dcbd96a16524f0de2ebb9bb96f93e77637079ed27b58ee985e7e621dd65",
+              "verdict": "accepted"
+            },
+            {
+              "actual_workflow_head": "7d9687710492182245fa5e178cdd59bc0a549fe9",
+              "actual_workflow_run": 47055388015,
+              "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean",
+              "proof_sha256": "956281714816e8eec8e2c0504fe671b8634f3fb4a057eaf361a4fe3fe3451dda",
+              "report_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/hosted-check/47055388015/artifact/check-02/verdict.json",
+              "report_sha256": "5e36ee1c11c5b3ba74c9614a80e4c1ba2e7fc156edf7183b6d0d33d372c1f8b8",
+              "verdict": "accepted"
+            },
+            {
+              "actual_workflow_head": "7d9687710492182245fa5e178cdd59bc0a549fe9",
+              "actual_workflow_run": 47055388015,
+              "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.lean",
+              "proof_sha256": "1153032f92b03e898e3aade343cd718da8b15962e7b4950c1d40269e5a4112cb",
+              "report_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/hosted-check/47055388015/artifact/check-03/verdict.json",
+              "report_sha256": "33651d8be713e6e6818cef6eeb76b6593218c88e59345cb1795b2bf8d9455f09",
+              "verdict": "accepted"
+            },
+            {
+              "actual_workflow_head": "7d9687710492182245fa5e178cdd59bc0a549fe9",
+              "actual_workflow_run": 47055388015,
+              "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.lean",
+              "proof_sha256": "d173e47c725de2ce7edbb433474e6e066b2febbe16459f21dd2af68516e39ac1",
+              "report_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/hosted-check/47055388015/artifact/check-04/verdict.json",
+              "report_sha256": "237ac90ea8378d2ebde51890101e14e54b8cde4ead0e20defec1886052ba484b",
+              "verdict": "accepted"
+            }
+          ],
+          "publication": {
+            "blocker": "Connector create_tree failed with ReadTimeout, then internal error; exact ref and PR readbacks found neither. No publication success is claimed.",
+            "fork_ref_write_attempts": 0,
+            "fork_write_attempts": 2,
+            "handoff_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/publication/CLI-HANDOFF.md",
+            "reconciliation_ref": "https://github.com/tharunekam/math-work/blob/f651fdadc5531bc9cb0b907553d70d0d1fbf0c98/research/math-fleet/workers/w10/runs/20261203-publication-recovery/publication/fork-write-reconciliation.json",
+            "status": "ready_for_cli_publisher",
+            "upstream_merged": false,
+            "upstream_pr_create_attempts": 0,
+            "upstream_pr_url": null
+          }
+        },
+        "owner": "w10",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T07:44:55Z"
+      }
     },
     "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4": {
       "generation": 4,
@@ -5757,7 +5862,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:44:22Z",
+  "updated_at": "2026-12-03T07:44:55Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
