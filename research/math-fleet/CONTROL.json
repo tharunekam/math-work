@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T07:14:01.774476Z",
-      "op": "heartbeat",
-      "revision": 915,
-      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
-      "target": null,
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T07:14:47Z",
       "op": "heartbeat",
       "revision": 916,
@@ -815,9 +807,17 @@
       "run_id": "w06-498124f15476-20261203-new-root",
       "target": "mo-20135",
       "worker": "w06"
+    },
+    {
+      "at": "2026-12-03T08:32:56Z",
+      "op": "record",
+      "revision": 1015,
+      "run_id": "w01-20261203-9b970b7031c0-finish",
+      "target": "oeis-a162657.R1.H1.R1.H2",
+      "worker": "w01"
     }
   ],
-  "revision": 1014,
+  "revision": 1015,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3761,13 +3761,18 @@
         "evidence": {
           "artifact": {
             "archive_commit": "41000a9c2701551d3ab88d98bcd2fc94eed293c5",
+            "archive_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/proofs/oeis-a162657.R1.H1.R1.H2.lean",
             "archive_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/proofs/oeis-a162657.R1.H1.R1.H2.lean",
             "archive_repository": "tharunekam/math-work",
             "bytes": 287,
             "checked_path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
+            "head_repository": "tharunekam/math-work",
+            "head_sha": "eb8791b11a73fd7e37911c1b324acb2b9ce4cdb3",
             "kind": "exact_target_proof",
-            "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/proofs/oeis-a162657.R1.H1.R1.H2.lean",
+            "path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
             "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
+            "receipt_archive_commit": "41000a9c2701551d3ab88d98bcd2fc94eed293c5",
+            "source_head_role": "Immutable source candidate carrying exact checked bytes while original local checker was running; not a fork submission head",
             "target_id": "oeis-a162657.R1.H1.R1.H2"
           },
           "independent_review": {
@@ -3792,23 +3797,29 @@
             "checked_path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
             "checker_revision": "f708c6717880edbf799350a04cad219a45585209",
             "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "head_sha": "eb8791b11a73fd7e37911c1b324acb2b9ce4cdb3",
             "lean": "4.33.1",
             "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
             "receipt_sha256": "c70291de7f7e2212ab410ef1df8f0d79c25104ff5d0f7df2724810fc63efb106",
             "report_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/verdict.json",
-            "verdict": "accepted"
+            "source_binding_review_ref": "https://github.com/tharunekam/math-work/blob/c470027d565db535729407c9f39d9ba6fb04755c/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/source-binding-review.json",
+            "source_head_role": "Immutable source candidate carrying exact checked bytes while original local checker was running; not a fork submission head",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/verdict.json"
           },
           "publication": {
+            "canonical_pr": null,
             "canonical_submission_path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
-            "deterministic_branch": "math-fleet/proof/e06b6e7b05cc8ec8f6abe21d2800396a81868174eb3c666067b73ff743d0ce02",
-            "handoff_ref": "https://github.com/tharunekam/math-work/blob/41000a9c2701551d3ab88d98bcd2fc94eed293c5/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/CLI-PUBLISHER.md",
-            "status": "awaiting_verified_publication_head"
+            "handoff_ref": "https://github.com/tharunekam/math-work/blob/c470027d565db535729407c9f39d9ba6fb04755c/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/AUTOMATIC-PUBLISHER-HANDOFF.md",
+            "publisher_ready": false,
+            "reason": "Existing w08 session owns shared publisher all-author batch occupancy fix. No marker until deployed protection or an isolated coordinated route is verified.",
+            "status": "held_for_safe_publisher"
           },
           "scope": "Known H2 divisor-sum identity, independently reviewed. No resolution of the three-prime-factor condition or parent denominator conjecture."
         },
         "owner": "w01",
-        "stage": "kernel_checked",
-        "updated_at": "2026-12-03T07:16:03Z"
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T08:32:56Z"
       }
     },
     "oeis-a187142.R1.H1": {
@@ -6123,7 +6134,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T08:32:03Z",
+  "updated_at": "2026-12-03T08:32:56Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
