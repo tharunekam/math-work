@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root/erdos126_construction",
+  "reviewed_at_utc": "2026-12-03T16:59:35.754732+00:00",
+  "source": "GaussianConjugation.lean",
+  "source_sha256": "621a9102c84ab5cd3ac7b4bde88d2a0ae1292ddfb0ee1365df133c15980e92d4",
+  "compile_receipt": "kernel-check.json",
+  "receipt_sha256": "821c97700eab5801b1961b79e89e4477894adddbf8dabda81970c8899e24db5f",
+  "independent_check": "Read the complete source and compile-wrapper logic, independently recomputed both digests and matched the source digest against the existing successful receipt. Did not run a second compilation.",
+  "kernel_evidence": {
+    "exit_code": 0,
+    "source_unchanged": true,
+    "stderr_empty": true,
+    "axioms": "All six printed declarations use only propext, Quot.sound and (on four declarations) Classical.choice. No sorryAx is reported."
+  },
+  "mathematical_checks": [
+    "The agreeing and disagreeing filters partition the finite index set. Equal Bool bits select equal Gaussian factors and unequal bits select their conjugates. Gaussian conjugation preserves products, producing U V and U conjugate(V), including empty filters.",
+    "Writing U=a+bi and V=c+di gives real-part sum 2ac and difference -2bd exactly.",
+    "Integer natAbs is multiplicative. Euclid\u2019s lemma twice sends each natural prime dividing the absolute value of the signed real-part sum to 2 or one of the two partial-product real parts. Zero real parts are covered under ordinary divisibility.",
+    "The formal hypothesis concerns |Re Z\u03c3 + Re Z\u03c4|. If different signs are possible, it does not assert the identical real-factor conclusion for |Re Z\u03c3|+|Re Z\u03c4|; same-sign selection suffices for the positive-real-part construction."
+  ],
+  "scope": "Checked helper for finite Gaussian integer sign products. It supplies no bound for the number of distinct primes in these partial factors, no asymptotic clique cardinality, no proof of Erdos126.erdos_126.variants.isLittleO and no official submission or acceptance.",
+  "verdict": "PASS within stated scope"
+}

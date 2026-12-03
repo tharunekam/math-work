@@ -1,0 +1,28 @@
+{
+  "reviewer": "/root/erdos126_construction",
+  "reviewed_at_utc": "2026-12-03T17:01:09.415219+00:00",
+  "source": "GaussianConjugation.lean",
+  "source_sha256": "852fe75cfaa0d64bf07a6d6a7cfcd337869aee05eea3e46765db454c9c6034bc",
+  "compile_receipt": "kernel-check.json",
+  "receipt_sha256": "0e193e2b223a9f1b096f8a72b038418555bfbd2a75c6ad9add76706289894ba4",
+  "preserved_prior_review": "independent-review-prior-ea28fd0855e0.json",
+  "preserved_prior_review_sha256": "ea28fd0855e092d1ec92c1f2134eca1122eb298a5928bcdda4bc94dd87dd7e92",
+  "independent_check": "Read the source and rechecked the added sign-agnostic prime-support proof. Independently recomputed digests of the source, the current kernel receipt and the preserved prior review. No second compilation was run by this reviewer.",
+  "kernel_evidence": {
+    "exit_code": 0,
+    "source_unchanged": true,
+    "stderr_empty": true,
+    "axiom_declarations": 10,
+    "axioms": "Every declaration printed only a subset of propext, Classical.choice and Quot.sound."
+  },
+  "mathematical_checks": [
+    "The agreeing and disagreeing filters partition the finite index set. Equal Bool bits select equal Gaussian factors and unequal bits select their conjugates. Gaussian conjugation preserves products, producing U V and U conjugate(V), including empty filters.",
+    "Writing U=a+bi and V=c+di gives real-part sum 2ac and difference -2bd exactly.",
+    "Integer natAbs is multiplicative. Euclid\u2019s lemma twice sends each natural prime dividing the absolute value of the signed real-part sum to 2 or one of the two partial-product real parts. Zero real parts are covered under ordinary divisibility.",
+    "Ordinary divisibility also covers a zero partial factor. One does not thereby identify all primes with primeFactors(0), which has the usual separate Lean convention.",
+    "For integer a and b, |a|+|b| equals |a+b| for equal signs and |a-b| for differing signs; either branch handles zero. Thus for unrestricted real signs the exact eligible factors are 2, |Re U|, |Re V|, |Im U| and |Im V|.",
+    "The final finite-index theorem applies that unsigned-prime inclusion to precisely the agreeing/disagreeing partial products. It covers arbitrary finite Boolean patterns, including coincident patterns and empty coordinate sets."
+  ],
+  "scope": "Finite Gaussian integer sign-product identities and prime-support containment, including primes of the sum of absolute real parts without a sign side condition. There is no asymptotic bound on the union of the partial-factor prime supports, proof of the designated Erd\u0151s little-o root, or official submission or acceptance.",
+  "verdict": "PASS within stated scope"
+}

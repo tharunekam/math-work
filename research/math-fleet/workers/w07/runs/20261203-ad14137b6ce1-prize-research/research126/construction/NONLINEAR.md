@@ -121,3 +121,9 @@ Here sum_{t<p≤n} log(p)/(p−1)=log(n/t)+O(1) is Mertens's first theorem, unif
     sum_{p∈P} log Q_p ≥ (2−o(1)) n log(n/t).
 
 As t~k log k for growing k, an individual power satisfies log Q ≥ (2−o(1))(n/k) log(n/t). This estimate does not cap Q in terms of n. Arbitrarily deep, many-edge congruences at the supporting primes are still the missing case.
+
+The high-power degree condition can also be sharpened at every fixed threshold T=n^C≥4. For a vertex a let d(a) denote the number of distinct supporting primes p for which at least one incident primitive sum has p-part exceeding T. For each p, let j be the smallest integer with p^j>T. Its edges come only from equal v_p classes; after stripping the common power, they join opposite residue classes mod p^j. No unit is self-opposite at this modulus. Each high-power subgraph is thus a disjoint union of bipartite pieces. Choose one side independently and uniformly from each nonempty piece and discard its opposite side. The expected size of the independent set retained for all p is Σ_a 2^{−d(a)}≥n·2^{−(Σ_a d(a))/n}. A retained m-set has all primitive prime powers ≤T and at most k supporting primes. The finite height bound gives m≪_C k log n for m large enough (and an absolute additive constant for small m). Thus
+
+    (1/n) Σ_a d(a) ≥ log₂[n/(O_C(1+k log n))].
+
+In particular a putative sequence with k=o(n/log n) requires the average number of *different* superpolynomial-threshold p-adic incidences per vertex to diverge for every fixed C. In the quadratic-scale case k=O(√n), the right side grows on the order of log n.
