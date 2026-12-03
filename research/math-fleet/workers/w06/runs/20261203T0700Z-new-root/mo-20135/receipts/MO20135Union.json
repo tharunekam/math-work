@@ -1,0 +1,28 @@
+{
+  "scope": "component Lean kernel and axiom check",
+  "source": "/workspace/scratch/498124f15476/runtime/research/MO20135Union.lean",
+  "source_sha256": "8ab9fb887c07b1b93992f538cb00bc48834feebf2183891a00c804c050b302e7",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command": [
+    "bash",
+    "/workspace/scratch/993f2fea07fd/fleet/research/math-fleet/tools/runtime_lock.sh",
+    "shared",
+    "/workspace/scratch/993f2fea07fd/lean-env",
+    "--",
+    "/workspace/scratch/498124f15476/runtime/run",
+    "fc",
+    "bash",
+    "-c",
+    "dirs=(.lake/packages/*/.lake/build/lib/lean); export LEAN_PATH=\"$(IFS=:; echo \"${dirs[*]}\")\"; exec lean --stdin"
+  ],
+  "stdin": "Source file contents, then a newline, then the following audit commands.",
+  "axiom_commands": [
+    "#print axioms OMA.S_mo_20135.card_filter_inter_ge_eq_zero_of_lt",
+    "#print axioms OMA.S_mo_20135.card_filter_inter_ge_le",
+    "#print axioms OMA.S_mo_20135.card_bad_edges_le_sum"
+  ],
+  "output": "'OMA.S_mo_20135.card_filter_inter_ge_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OMA.S_mo_20135.card_filter_inter_ge_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OMA.S_mo_20135.card_bad_edges_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "exit_code": 0,
+  "time_utc": "2026-12-03T07:48:32.501690+00:00"
+}
