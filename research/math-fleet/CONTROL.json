@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-02T03:31:06.137409Z",
-      "op": "finish",
-      "revision": 807,
-      "run_id": "interactive-w05-20261202T031759Z-mo259173-full",
-      "target": "mo-259173",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-02T03:31:13.226479Z",
       "op": "finish",
       "revision": 808,
@@ -815,9 +807,17 @@
       "run_id": "w10-20261203-publication-recovery",
       "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2",
       "worker": "w10"
+    },
+    {
+      "at": "2026-12-03T07:07:13Z",
+      "op": "record",
+      "revision": 907,
+      "run_id": "codex-w07-993f2fea-20261203T0642Z-a101406",
+      "target": "oeis-a101406.R1.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 906,
+  "revision": 907,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2898,7 +2898,50 @@
         "worker_generation": 14
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "49c23adec1b126afd43d001811669cef352c8722",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a101406.R1.H1.lean",
+            "proof_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
+            "target_id": "oeis-a101406.R1.H1"
+          },
+          "collision_audit_ref": "https://github.com/tharunekam/math-work/blob/f42b18bbfaadbab84f3e789dbdb2d844ce68ebb1/research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/final-collision-audit.json",
+          "independent_review": {
+            "proof_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/f42b18bbfaadbab84f3e789dbdb2d844ce68ebb1/research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/independent-review.json",
+            "reviewer_id": "codex-993f2fea-independent-runtime",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/f42b18bbfaadbab84f3e789dbdb2d844ce68ebb1/research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/official-verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "c7d2028757a8074b03533f725cf054a7aaa1c00c",
+            "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+            "head_binding_ref": "https://github.com/tharunekam/math-work/blob/f42b18bbfaadbab84f3e789dbdb2d844ce68ebb1/research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/candidate-head-receipt.json",
+            "head_sha": "49c23adec1b126afd43d001811669cef352c8722",
+            "proof_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/f42b18bbfaadbab84f3e789dbdb2d844ce68ebb1/research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/official-verdict.json",
+            "verdict": "accepted"
+          },
+          "scope": "Finite reduction step: existence for all 1≤n≤100; does not settle the unrestricted parent conjecture.",
+          "source_guard_ref": "https://github.com/tharunekam/math-work/blob/f42b18bbfaadbab84f3e789dbdb2d844ce68ebb1/research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/latest-source-guard.json"
+        },
+        "owner": "w07",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T07:07:13Z"
+      }
     },
     "oeis-a108068.R1.H1": {
       "generation": 2,
@@ -5490,7 +5533,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:05:21Z",
+  "updated_at": "2026-12-03T07:07:13Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
