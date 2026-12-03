@@ -2,15 +2,14 @@
   "active_run": {
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "worker_generation": 5,
-    "target": "mo-515077",
+    "target": null,
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "395d2fe85a59acda9dc2db4527802406b5f86fa5",
-    "target_generation": 1,
-    "target_claim_commit": "c852541b6ff118964a875721f6f65d5fea463d89",
-    "last_coordinator_operation_commit": "395d2fe85a59acda9dc2db4527802406b5f86fa5",
-    "heartbeat_at": "2026-12-03T11:15:34Z"
+    "heartbeat_commit": "d361326bd9666488c078bedae50c5c4d7b0341e1",
+    "target_generation": null,
+    "last_coordinator_operation_commit": "d361326bd9666488c078bedae50c5c4d7b0341e1",
+    "heartbeat_at": "2026-12-03T11:36:08Z"
   },
-  "active_target": "mo-515077",
+  "active_target": null,
   "control_branch": "math-fleet-control",
   "evidence": {
     "controller_recovery": {
@@ -871,7 +870,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Complete public MO515077 blocker note and fenced exact-target release after this durable checkpoint, then admit a distinct substantive w03 obligation. Keep H4 and graph artifacts held for competitors and do not call them tharunekam submissions or merges.",
+  "next_action": "Finish admission of a distinct substantive w03 target using original sources, current canonical closure, exact-path pending PRs, CONTROL and public desk. Preserve competing-PR holds and coordinate any cleanup of already-resolved own PRs before acting.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -891,8 +890,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "mo515077_mathematical_boundary_saved_preparing_next_admission",
-  "updated_at": "2026-12-03T11:17:43Z",
+  "status": "admitting_next_target_after_reviewed_mathematical_boundary",
+  "updated_at": "2026-12-03T11:38:11Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -1230,7 +1229,9 @@
       "current_marker_status": "withdrawn_due_to_exact_competing_path",
       "previous_ready_marker_blob": "45a2d2c24cc9c0746c74efdc1d7e917e64340b13",
       "competitor_source_comparison": "upstream-186650-full-source-comparison.json",
-      "competitor_source_scope": "Different proof with independent provenance; no claim of copied work."
+      "competitor_source_scope": "Different proof with independent provenance; no claim of copied work.",
+      "current_marker_commit": "2a65579fa762cda68d7154698aec0b6e48b9285a",
+      "latest_paired_watch": "watch-1124-paired.json"
     },
     "next_action": "Track competing PR186650 through real upstream verdict and canonical integration. Do not publish a duplicate. Reconsider the unchanged accepted own artifact only after this competitor closes without integration and a fresh complete admission/coordination check succeeds.",
     "official_checked_control_commit": "9b490a58e74d14a47c1f63a2ae5431b8e7e92fd1",
@@ -1309,7 +1310,7 @@
       ]
     }
   ],
-  "continuation_rule": "H4 is independently checked but its central-publisher opt-in is withdrawn because third-party PR186650 contains the exact target path. Preserve both accepted proof packets; do not claim third-party publication as tharunekam work. Graph target remains held for PR186452. New owned research is mo-515077, still unsolved.",
+  "continuation_rule": "The worker is active with no current target. MO515077 was released after saving the reviewed unresolved boundary. Both checked H4 and graph artifacts remain held for competing upstream submissions; do not publish duplicate exact targets or attribute third-party submissions to this account.",
   "literature_screen_a261593": {
     "result": "already_reported_solved_elsewhere",
     "claim_http": 409,
@@ -1385,12 +1386,12 @@
     ],
     "ordinary_result_source": "theory/STRUCTURE.md",
     "independent_ordinary_review": "theory/independent-review.md",
-    "unresolved": "Comparison of consecutive finite quotient spheres in the intermediate range. The terminal criterion does not bound components with larger unfilled cycle rank; odd moduli can have horizontal covered S-pairs. No realization of the paired-hexagon obstruction as a complete rooted congruence sphere is established.",
+    "unresolved": "A uniform aggregate incidence comparison between consecutive spheres in the intermediate range. Individual tail components can grow while the total shrinks; the reviewed rank threshold does not locate the peak.",
     "lean_proof": null,
     "official_verdict": null,
     "upstream_pr": null,
     "merged": false,
-    "next": "Leave the complete precise blocker and artifacts on the public desk, release this exact target after the checkpoint is durable, and select another fully admitted w03 target. Do not repeat completed BFS or present these partial results as universal unimodality.",
+    "next": "Only restart with a new aggregate comparison or an actual modulus showing a rise after a fall. Do not repeat the completed finite searches or treat the partial theory as a proof of the registered universal statement.",
     "ordinary_result_sources": [
       "theory/STRUCTURE.md",
       "deep-theory/layers.md",
@@ -1405,7 +1406,7 @@
       "deep-theory/layers.md": "f248b6ae2e8d5d0eefbb1518f0610bb2317cc54951e80746265ada59f511a198",
       "deep-theory/terminal.md": "78f608c395c1b2a24230373bbbf58f0ff6fd58540d9b9c70491352c45ff11eea"
     },
-    "status": "blocked_global_incidence_comparison",
+    "status": "released_missing_lemma",
     "boundary": "deep-theory/bridge-obstruction.md",
     "boundary_sha256": "a1adcbf503fad10e4acaff66260dbfcb31b39cfbf9c5d71717c5750ca5331707",
     "diagnostic": "tail-diagnostic/README.md",
@@ -1429,7 +1430,16 @@
     "counterexamples_to_registered_target": [],
     "unreviewed_restart_note": "deep-theory/diagonal-restart.md",
     "unreviewed_restart_scope": "Proposed lower bounds for individual diagonal distances; no sphere increase, Lean proof or reviewed universal conclusion.",
-    "restart_condition": "A new aggregate incidence comparison across the intermediate tail components, or an explicit modulus where the adjusted full-group layer differences reverse after a decrease. The saved topology criterion alone cannot locate or bridge the peak."
+    "restart_condition": "A new aggregate incidence comparison across the intermediate tail components, or an explicit modulus where the adjusted full-group layer differences reverse after a decrease. The saved topology criterion alone cannot locate or bridge the peak.",
+    "active": false,
+    "public_lease_status": "released",
+    "public_final_note": 1082960,
+    "public_release_reason": "missing_lemma",
+    "public_note_receipt": "boundary-desk-response.json",
+    "public_release_receipt": "boundary-desk-release.json",
+    "internal_release_commit": "490439383da9156157efe73a3566e4a4885950c0",
+    "internal_release_readback": "control-release-1125/readback.json",
+    "complete_boundary_checkpoint": "277cef904c4ba684cc930a297acf6683f4d8746f"
   },
   "session_totals": {
     "complete_registered_targets_official_checked": 2,
@@ -1448,5 +1458,50 @@
     "git_push_dry_run": "failed: no GitHub username available with terminal prompts disabled",
     "browser": "manual authentication handoff is pending user return; do not control this browser until the user returns control",
     "secrets_saved": false
+  },
+  "historical_account_merge": {
+    "pr": 136105,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/136105",
+    "author": "tharunekam",
+    "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+    "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+    "shard_worker": "w03",
+    "control_target_record": null,
+    "control_explicit_assignment": null,
+    "merged_at": "2026-12-02T14:09:51Z",
+    "actor": "github-actions[bot]",
+    "event_api": "https://api.github.com/repos/lefttosolve2/open-math-agents/issues/events/37967651928",
+    "head": "fcf48a95f8c06956287c7f973507eb7953acfba7",
+    "merge_commit": "90d33e78eba6f431fe4bc3a512e2ba98d943125d",
+    "canonical_snapshot": "6ea113aaf72cf318ae5007880cb60709421905f8",
+    "git_blob_at_head_merge_and_canonical": "e5caa32363a1971aeec5cb7a979f12a4a799a1f5",
+    "proof_bytes": 479509,
+    "proof_sha256": "97c887d62918a2971684ddcdf0233e6d8b602e84af015bab2b7992635f4261d6",
+    "classification": "Previously merged December 2. Historical account reconciliation only. No new contribution, new merge, or fresh official-checker verdict from this session."
+  },
+  "legacy_open_pr_audit": {
+    "canonical_snapshot": "44a1159e8f69cbc6cfe55a29d78b653311f39c25",
+    "prs": [
+      181096,
+      181060,
+      176311,
+      175991,
+      152861,
+      151058,
+      150826,
+      150699,
+      124842
+    ],
+    "all_nine_targets_have_canonical_reductions_and_all_required_child_proofs": true,
+    "explicit_live_briefs_already_solved": 7,
+    "briefs_stale_despite_full_canonical_closure": [
+      150699,
+      181096
+    ],
+    "new_lean_verifications": 0,
+    "new_submissions": 0,
+    "remote_cleanup_performed": false,
+    "evidence_root": "research/math-fleet/workers/w03/runs/20261203T1138Z-release-audit/legacy-pr-audit",
+    "action": "Prepare reversible retirement only after checking shared ownership and live PR head; do not resubmit or call these pending duplicates newly merged solutions."
   }
 }
