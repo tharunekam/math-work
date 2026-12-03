@@ -1,0 +1,32 @@
+{
+  "verdict": "ready for hosted checker run",
+  "reviewer": "artifact_ready",
+  "scope": "Local packaging/source and workflow audit only. Original-source unmodified current-checker execution remains the output of the forthcoming separate hosted job. No hosted verdict or external mutation by reviewer.",
+  "source_path": "reductions/mo-364725.R2.lean",
+  "source_sha256": "f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258",
+  "source_git_blob": "8aa2c0a7fbe7863b060425fa2d319b89d016b073",
+  "source_bytes": 97688,
+  "workflow_sha256": "34865ad28ccaef3945d81bbeb370c6975bface929cbc647a27c24a384ca2be9f",
+  "submission_manifest_sha256": "eb69d756fb3b21f560b427490b1abc0033c94a8ec4ef2faf186471a9a5f96fe4",
+  "canonical_checker_pin": "c8ca5c5c0436b9a20870fd1f73e4166c827d9e64",
+  "prerequisite_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "bash_syntax_verified_blocks": [
+    "Validate the archived submission",
+    "Check out the official checker and verify the reduction slot",
+    "Verify project pins and install the matching Lean release",
+    "Get the pinned Mathlib cache",
+    "Run the unmodified upstream checker"
+  ],
+  "finding": "The initial workflow wrote the evidence-checkout-relative filename in submission-sha256.txt, inconsistent with the existing archive receipt parser. Corrected workflow generates the record from the copied candidate in the checker directory before invocation and records the canonical relative path.",
+  "checks": [
+    "On push source, manifest, and workflow share one research-branch evidence checkout; expected candidate hash, Git blob, length and evidence commit are enforced. Three declared trigger paths match files to stage. Actions are pinned and permissions are read-only.",
+    "Shallow canonical fetch checks exact commit, validates both tracked and file hashes of official statement, and persists a real Git-tree result for occupied/absent R2 even in sparse checkout. Candidate added only after absence and clean official tools/data checks. Local absence of this current commit does not imply anything about slot status.",
+    "Workflow checks catalog Formal Conjectures commit, lake manifest Mathlib pin, actual package git head, lean-toolchain text, executable --githash and version. Local pinned manifest/toolchain confirm these values.",
+    "Unmodified bash tools/check.sh gets relative reductions/mo-364725.R2.lean, an absolute results path, actual OMA_FC and OMA_CHECK_GIT_SOURCE=1. Captures raw verdict, log, exit code and both pipe statuses. Checks explicit accepted/ok/reduction/target/theorem/prerequisite labels and exactly two hypotheses, as used in the real earlier R1 hosted receipt.",
+    "Evidence artifact uploads even after a failure. A green local receipt is not substituted for the incoming hosted verdict. Files ensuring read-only remote actions were only inspected."
+  ]
+}

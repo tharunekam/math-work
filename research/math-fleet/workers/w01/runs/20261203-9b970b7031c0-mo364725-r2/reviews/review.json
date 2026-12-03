@@ -1,0 +1,45 @@
+{
+  "verdict": "pass for mathematical and local-static admissibility; external checker, duplicate and routing adjudication separate",
+  "reviewer": "artifact_ready",
+  "relationship": "Authored various signed chain/free-pair and density helper modules as well as the refactored 19-theorem Small.inc. Did not author refined H definitions, main assembly, cutoff branching or local candidate verifier.",
+  "target": "reductions/mo-364725.R2.lean",
+  "sha256": "f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258",
+  "bytes": 97688,
+  "theorems": 62,
+  "definitions": [
+    "H1",
+    "H2"
+  ],
+  "imports": [
+    "import OMAStatements.S_mo_364725",
+    "import Mathlib.Data.ZMod.Basic",
+    "import Mathlib.Algebra.Order.BigOperators.Group.Finset"
+  ],
+  "prior_R1_accepted_sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+  "literal_comparison": "Removing exactly n+4\u2264m and 3*(m-n)\u2264the missing-n-set count from each new H yields its corresponding accepted R1 H verbatim modulo whitespace. H1 still starts with full edges in n\u22654 and requires the next lower rank. H2 still starts with that rank in n\u22653 and requires the n-element rank. No H references another H, the parent or an imported sibling.",
+  "semantic_assessment": "Genuine strengthening of the existing two-stage reduction by discharging two infinite regimes. It is not a distinct structural decomposition or a proof of the full original. It is not a mere exhaustive logical case split: each residual has a different geometric conclusion, and codimension/density branches are proved unconditionally in 62 theorem declarations.",
+  "intermediate_sets": "The main first discharges small codimension and low dimension, then the density case on X. It completes edges in Y. When n>=4 it rechecks Y before using H1; after H1 it rechecks U before H2. For n=3 the edge-complete Y already meets H2\u2019s lower-rank premise and is also rechecked. Thus the sparse-residual premise is never falsely inherited by supersets. All transitive inclusions, original dimensions, signed acyclicity, and singletons are preserved.",
+  "strictness_examples": [
+    "Codimension alone: n=3, m=6, apex-cone over the complete graph on the other five vertices with one base triangle. It has a complete edge skeleton, nine missing 3-subsets, and is integral-acyclic by the apex lemma. It is an old H2 instance excluded by codimension even though nine exceeds the density cutoff eight.",
+    "Density alone: n=4, m=8, apex-cone over all nonapex faces of size <=4 avoiding a fixed triple of nonapex vertices. It contains all edges, misses that triple, and misses exactly five 4-subsets, below cutoff eleven. It is an old H1 instance with actual missing lower faces and m>n+3. Finite face counts and apex closure independently checked."
+  ],
+  "source_and_execution": {
+    "actual_static_linter": "409d449682945656d92b79ebf3cd7ba8d0e9fa5f",
+    "lint_exit": 0,
+    "focused_exit": 0,
+    "focused_axiom_line": "'OMA.R_mo_364725_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "focused_warning": "The canonical statement prerequisite contains its supplied sorry. The checked new main depends only on the standard three axioms. The candidate file has no admissions.",
+    "official_check_on_new_exact_candidate": null,
+    "pinned_rules_comparison": "See static-rule-source.json for evidence boundaries.",
+    "exact_original_import_attempt": {
+      "exit": 124,
+      "timeout_seconds": 150,
+      "reached_candidate": false,
+      "last_output": [
+        "compiling OMAStatements/S_mo_364725"
+      ],
+      "distinction": "Focused exact-draft compile passed with independently asserted original type. Cold local run using original import Mathlib timed out in the prerequisite before candidate compilation."
+    }
+  },
+  "publication_scope": "Requires normal current exact R2 path/slot and priority review, actual claim/fence and coordinated route. R1 continues to have a distinct earlier receipt. No public action by this reviewer."
+}

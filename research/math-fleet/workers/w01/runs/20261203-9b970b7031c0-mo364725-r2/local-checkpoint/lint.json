@@ -1,0 +1,33 @@
+{
+  "scope": "exact local candidate byte string in an ephemeral filename fixture; local static checker at 409d4496",
+  "linter_sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+  "candidate_sha256": "f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258",
+  "bytes": 97688,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "/workspace/scratch/9b970b7031c0/work/erdos142/checker/tools/lint.py",
+    "reductions/mo-364725.R2.lean",
+    "/workspace/scratch/9b970b7031c0/work/erdos142/checker/data/catalog.json"
+  ],
+  "exit": 0,
+  "result": {
+    "file": "reductions/mo-364725.R2.lean",
+    "type": "reduction",
+    "problem": "mo-364725.R2",
+    "hypotheses": [
+      "\u2200 (n m : \u2115) (X : Finset (Finset (Fin m))), 4 \u2264 n \u2192 n + 4 \u2264 m \u2192\n    3 * (m - n) \u2264 (Finset.univ.filter (fun s : Finset (Fin m) => s.card = n \u2227 s \u2209 X)).card \u2192\n    IsComplex X \u2192 HasDim X n \u2192 (\u2200 v : Fin m, {v} \u2208 X) \u2192 Acyclic X \u2192\n    (\u2200 s : Finset (Fin m), s.card = 2 \u2192 s \u2208 X) \u2192\n    \u2203 Y : Finset (Finset (Fin m)), X \u2286 Y \u2227 IsComplex Y \u2227 HasDim Y n \u2227 Acyclic Y \u2227\n      \u2200 s : Finset (Fin m), s.card = n - 1 \u2192 s \u2208 Y",
+      "\u2200 (n m : \u2115) (X : Finset (Finset (Fin m))), 3 \u2264 n \u2192 n + 4 \u2264 m \u2192\n    3 * (m - n) \u2264 (Finset.univ.filter (fun s : Finset (Fin m) => s.card = n \u2227 s \u2209 X)).card \u2192\n    IsComplex X \u2192 HasDim X n \u2192 (\u2200 v : Fin m, {v} \u2208 X) \u2192 Acyclic X \u2192\n    (\u2200 s : Finset (Fin m), s.card = n - 1 \u2192 s \u2208 X) \u2192\n    \u2203 Y : Finset (Finset (Fin m)), X \u2286 Y \u2227 IsComplex Y \u2227 HasDim Y n \u2227 Acyclic Y \u2227\n      \u2200 s : Finset (Fin m), s.card = n \u2192 s \u2208 Y"
+    ],
+    "module": "OMAReductions.R_mo_364725_R2",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_mo_364725_R2.main",
+    "imports": "OMAStatements.S_mo_364725",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_364725.main",
+    "decl": "OMA.S_mo_364725.main",
+    "prerequisite": "statements/mo-364725.lean"
+  }
+}

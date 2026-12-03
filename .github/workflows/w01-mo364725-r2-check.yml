@@ -1,0 +1,183 @@
+name: W01 MO364725 R2 official reduction checker
+on:
+  push:
+    branches:
+      - research/math-fleet/w01
+    paths:
+      - .github/workflows/w01-mo364725-r2-check.yml
+      - research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725-r2/reductions/mo-364725.R2.lean
+      - research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725-r2/submission-manifest.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w01-mo364725-r2-9b970b7031c0-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CHECKER_SHA: c8ca5c5c0436b9a20870fd1f73e4166c827d9e64
+      FORMAL_SHA: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_SHA: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_VERSION: 4.33.1
+      SOURCE_PATH: reductions/mo-364725.R2.lean
+      SOURCE_SHA256: f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258
+      SOURCE_BLOB: 8aa2c0a7fbe7863b060425fa2d319b89d016b073
+      STATEMENT_PATH: statements/mo-364725.lean
+      STATEMENT_BLOB: 94f33fe0d27ee2528a59907c08ccc93217e8ae62
+      EVIDENCE_DIR: research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725-r2
+    steps:
+      - name: Check out the exact workflow evidence
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - name: Validate the archived submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C evidence rev-parse HEAD | tee results/evidence-head.txt
+          test "$(cat results/evidence-head.txt)" = "$GITHUB_SHA"
+          cp "evidence/$EVIDENCE_DIR/submission-manifest.json" results/submission-manifest.json
+          python3 -I - <<'PY'
+          import json, os
+          from pathlib import Path
+          manifest = json.loads(Path("results/submission-manifest.json").read_text())
+          env = os.environ
+          expected = {
+              "target": "mo-364725", "submission_kind": "reduction",
+              "submission_path": env["SOURCE_PATH"], "submission_sha256": env["SOURCE_SHA256"],
+              "submission_blob": env["SOURCE_BLOB"], "submission_bytes": 97688,
+              "upstream_repository": "lefttosolve2/open-math-agents",
+              "checker_commit": env["CHECKER_SHA"], "statement_path": env["STATEMENT_PATH"],
+              "statement_blob": env["STATEMENT_BLOB"], "formal_conjectures_commit": env["FORMAL_SHA"],
+              "mathlib_commit": env["MATHLIB_SHA"], "lean_version": env["LEAN_VERSION"],
+              "lean_commit": env["LEAN_SHA"],
+          }
+          for field, value in expected.items():
+              if manifest.get(field) != value:
+                  raise SystemExit(f"Manifest mismatch in {field}")
+          PY
+          source="evidence/$EVIDENCE_DIR/$SOURCE_PATH"
+          printf '%s  %s\n' "$SOURCE_SHA256" "$source" | sha256sum --check
+          test "$(wc -c < "$source")" -eq 97688
+          test "$(git -C evidence rev-parse "HEAD:$EVIDENCE_DIR/$SOURCE_PATH")" = "$SOURCE_BLOB"
+      - name: Check out the official checker and verify the reduction slot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet checker
+          git -C checker remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git -C checker config core.sparseCheckout true
+          git -C checker config core.sparseCheckoutCone false
+          mkdir -p checker/.git/info
+          printf '%s\n' /tools/ /data/ "/$STATEMENT_PATH" "/$SOURCE_PATH" > checker/.git/info/sparse-checkout
+          git -C checker -c protocol.version=2 fetch --no-tags --depth=1 --filter=blob:none origin "$CHECKER_SHA"
+          git -C checker checkout --detach FETCH_HEAD
+          cd checker
+          git rev-parse HEAD | tee ../results/checker-head.txt
+          test "$(cat ../results/checker-head.txt)" = "$CHECKER_SHA"
+          git ls-tree -r --full-tree "$CHECKER_SHA" -- "$SOURCE_PATH" > ../results/target-ls-tree.txt
+          if test -s ../results/target-ls-tree.txt; then
+            cat ../results/target-ls-tree.txt >&2
+            echo "The canonical reduction path is occupied at the pinned commit." >&2
+            exit 1
+          fi
+          git ls-tree --full-tree "$CHECKER_SHA" -- "$STATEMENT_PATH" > ../results/statement-ls-tree.txt
+          test "$(git rev-parse "$CHECKER_SHA:$STATEMENT_PATH")" = "$STATEMENT_BLOB"
+          test "$(git hash-object --no-filters "$STATEMENT_PATH")" = "$STATEMENT_BLOB"
+          git diff --exit-code HEAD -- tools data "$STATEMENT_PATH"
+          sha256sum tools/check.sh tools/lint.py data/catalog.json > ../results/checker-sha256.txt
+          python3 -I - <<'PY'
+          import json, os
+          from pathlib import Path
+          catalog = json.loads(Path("data/catalog.json").read_text())
+          if catalog["meta"]["upstreamCommit"] != os.environ["FORMAL_SHA"]:
+              raise SystemExit("Pinned checker catalog requires a different Formal Conjectures checkout")
+          PY
+      - name: Check out the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify project pins and install the matching Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C formal rev-parse HEAD | tee results/formal-head.txt
+          test "$(cat results/formal-head.txt)" = "$FORMAL_SHA"
+          test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v$LEAN_VERSION"
+          python3 -I - <<'PY'
+          import json, os
+          from pathlib import Path
+          packages = json.loads(Path("formal/lake-manifest.json").read_text())["packages"]
+          if [p["rev"] for p in packages if p["name"] == "mathlib"] != [os.environ["MATHLIB_SHA"]]:
+              raise SystemExit("Formal Conjectures requires a different Mathlib revision")
+          PY
+          lean_dir="$RUNNER_TEMP/lean-release"
+          mkdir -p "$lean_dir"
+          curl --fail --silent --show-error --location --retry 2 \
+            "https://releases.lean-lang.org/lean4/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" \
+            --output "$RUNNER_TEMP/lean-release.tar.zst"
+          tar --zstd --extract --file "$RUNNER_TEMP/lean-release.tar.zst" --strip-components=1 --directory "$lean_dir"
+          rm "$RUNNER_TEMP/lean-release.tar.zst"
+          test "$("$lean_dir/bin/lean" --githash)" = "$LEAN_SHA"
+          "$lean_dir/bin/lean" --version | tee results/lean-version.txt
+          printf '%s\n' "$lean_dir/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned Mathlib cache
+        working-directory: formal
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib-head.txt
+          test "$(cat ../results/mathlib-head.txt)" = "$MATHLIB_SHA"
+      - name: Run the unmodified upstream checker
+        shell: bash
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          test ! -e "$SOURCE_PATH"
+          mkdir -p reductions
+          cp "$GITHUB_WORKSPACE/evidence/$EVIDENCE_DIR/$SOURCE_PATH" "$SOURCE_PATH"
+          printf '%s  %s\n' "$SOURCE_SHA256" "$SOURCE_PATH" | sha256sum --check
+          sha256sum "$SOURCE_PATH" > "$results/submission-sha256.txt"
+          git diff --exit-code HEAD -- tools data "$STATEMENT_PATH"
+          export OMA_FC="$GITHUB_WORKSPACE/formal" OMA_CHECK_GIT_SOURCE=1
+          set +e
+          bash tools/check.sh "$SOURCE_PATH" "$results/verdict.json" 2>&1 | tee "$results/check.log"
+          pipeline=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${pipeline[0]}" > "$results/check-exit-code.txt"
+          if test -s "$results/verdict.json"; then cat "$results/verdict.json"; fi
+          if test "${pipeline[0]}" -ne 0; then exit "${pipeline[0]}"; fi
+          if test "${pipeline[1]}" -ne 0; then exit "${pipeline[1]}"; fi
+          python3 -I - "$results/verdict.json" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          v = json.loads(Path(sys.argv[1]).read_text())
+          expected = {
+              "verdict": "accepted", "ok": True, "type": "reduction",
+              "file": os.environ["SOURCE_PATH"], "problem": "mo-364725.R2",
+              "target": "type_of% @OMA.S_mo_364725.main", "theorem": "OMA.R_mo_364725_R2.main",
+              "prerequisite": os.environ["STATEMENT_PATH"],
+          }
+          if any(v.get(k) != val for k, val in expected.items()) or len(v.get("hypotheses", [])) != 2:
+              raise SystemExit("Checker output does not identify acceptance of the expected two-step reduction")
+          PY
+      - name: Preserve original checker and provenance records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w01-mo364725-r2-official-checker-results
+          path: results/
+          if-no-files-found: warn
