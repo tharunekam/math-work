@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T14:08:18Z",
-      "op": "heartbeat",
-      "revision": 1263,
-      "run_id": "w06-498124f15476-20261203T1401-forward",
-      "target": null,
-      "worker": "w06"
-    },
-    {
       "at": "2026-12-03T14:09:05.301233Z",
       "op": "heartbeat",
       "revision": 1264,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203-brave-a242879-3a0c62df",
       "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T15:30:57Z",
+      "op": "record",
+      "revision": 1363,
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
+      "target": "oeis-a113917.R1.H2.R1.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 1362,
+  "revision": 1363,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4462,34 +4462,35 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "45a9e70e114d5c7da70ccb5b128200e50be6def4",
+            "head_sha": "ff8d2d4a5e5a209facf3d56ed3fa6c32786a5c2e",
             "kind": "research",
-            "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/candidate/oeis-a113917.R1.H2.R1.H1.lean",
-            "proof_sha256": "6addeb999c0c499d358d05351c50c06c9c27c7ad3d8e2c8f6a7af628fd357464",
+            "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/candidate/oeis-a113917.R1.H2.R1.H1.lean",
+            "proof_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
             "target_id": "oeis-a113917.R1.H2.R1.H1"
           },
-          "candidate_bytes": 421277,
+          "candidate_bytes": 395105,
           "canonical_accepted": false,
           "desk_status": "Assignment endpoint returned not_found_or_solved; canonical proof absent and exact live step unsolved in independently saved receipt.",
           "external_lease": null,
           "independent_source_review": {
             "kernel_acceptance": false,
-            "report_ref": "https://github.com/tharunekam/math-work/blob/45a9e70e114d5c7da70ccb5b128200e50be6def4/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/candidate-audit.json",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/ff8d2d4a5e5a209facf3d56ed3fa6c32786a5c2e/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/independent/grouped-audit.json",
             "verdict": "pass"
           },
           "pr_url": null,
+          "previous_full_attempts": "Original source default and -j2 both ended SIGKILL without a Lean verdict. Grouped version preserves all certificate values, 256 part checks and 255 connecting nodes.",
           "public_claim": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
-          "remaining": "Compile exact canonical target, run unmodified official checker and independent statement/axiom audit, then fresh eligibility and one clean batch PR.",
+          "remaining": "Run the unchanged official checker under the same exclusive runtime lock; if accepted bind exact checked bytes to clean latest-main submission commit, refresh eligibility, and publish one canonical batch PR.",
           "scope": "Exact base-six all-orbit greatest-value hypothesis; no claim for base seven or higher bases.",
           "static_lint": {
             "ok": true,
-            "report_ref": "https://github.com/tharunekam/math-work/blob/45a9e70e114d5c7da70ccb5b128200e50be6def4/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/candidate/lint.json"
+            "report_ref": "https://github.com/tharunekam/math-work/blob/ff8d2d4a5e5a209facf3d56ed3fa6c32786a5c2e/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/candidate/lint.json"
           },
-          "status": "candidate_static_review_pass_kernel_compilation_pending"
+          "status": "grouped_candidate_independently_reviewed_waiting_for_exclusive_official_checker"
         },
         "owner": "w02",
         "stage": "research",
-        "updated_at": "2026-12-03T14:40:04Z"
+        "updated_at": "2026-12-03T15:30:57Z"
       }
     },
     "oeis-a114786.R1.H1": {
@@ -7524,7 +7525,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T15:29:49Z",
+  "updated_at": "2026-12-03T15:30:57Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
