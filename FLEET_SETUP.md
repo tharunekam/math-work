@@ -9,7 +9,7 @@
    - `research/math-fleet-control` (`195` files, `CONTROL.json`, planner configs) has been migrated to branch **`math-fleet-control`** in public **`tharunekam/math-work`**.
    - Hosted read-only planner runs on branch **`research/math-fleet-coordinator-host`** in **`tharunekam/math-work`**, targeting `math-fleet-control`.
    - `tharunekam/math-work` is an isolated, non-fork repo (`~0.5s` API latency, immune to the `lefttosolve2/open-math-agents` fork-network HAProxy queue).
-   - Full lossless backups before re-forking are preserved on `tharunekam/math-work`:
+   - Lossless backups of the original fork are preserved on `tharunekam/math-work`:
      - **`archive/oma-fork-main-20261202`** (`653` unique custom/un-upstreamed files from old `tharunekam/open-math-agents:main`)
      - **`archive/open-prs-20261202`** (snapshots + `manifest.json` of all `76` open OMA PRs)
 
@@ -28,4 +28,4 @@
    - Upstream repo: `https://github.com/lefttosolve2/open-math-agents`
    - Credit is recorded by PR author (`pr.user.login` = `tharunekam`).
    - Do **not** push anything to `foundry-research`.
-   - Submission fork status: cleanly deleting & re-forking `tharunekam/open-math-agents` (`main` branch only, Actions disabled) without adding another GitHub organization. Meanwhile, commit and push all new work/checkpoints/proof candidates to **`tharunekam/math-work`**.
+   - Use the existing `tharunekam/open-math-agents` submission fork with Actions disabled and main synchronized to canonical upstream. [Current fleet setup](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md)
