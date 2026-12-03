@@ -4,15 +4,17 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T11:48:32Z",
-  "status": "a242879_H1_official_checker_accepted_upstream_publication_pending",
+  "updated_at": "2026-12-03T11:52:56Z",
+  "status": "official_local_check_accepted_complete_CLI_handoff_pending_upstream",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
     "worker_generation": 9,
     "target": "oeis-a242879.R1.H1",
     "target_generation": 1,
-    "claim_commit": "27156cbf7c00c3f32bab3351685740a5db17d1af"
+    "claim_commit": "27156cbf7c00c3f32bab3351685740a5db17d1af",
+    "phase": "verification_and_handoff_complete_finishing_lease",
+    "ownership_authority": "Read the live CONTROL.json on math-fleet-control; these recorded generation9/run fences are not authority after finish."
   },
   "active_target": "oeis-a242879.R1.H1",
   "current_run_path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery",
@@ -60,7 +62,7 @@
     "input_manifest_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/clean-head/verification/attempt2-split15-inputs-before.json",
     "latest_collision_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-open-batch-path-review-1133.json",
     "official_verdict": "accepted",
-    "next_action": "Finalize the exact-source CLI publication packet and immutable accepted receipts, record official_checked in CONTROL, complete fresh collision checks, then publish the exact checked commit through a fenced [batch] PR. GitHub fork writes remain unavailable in this session; preserve full original attribution and do not claim upstream completion.",
+    "next_action": "Publish the preserved exact checked commit via the authenticated CLI handoff in math-work issue33, after a fresh W04 ownership acquisition and current deconfliction.",
     "prerequisites": [
       {
         "path": "statements/oeis-a242879.lean",
@@ -198,7 +200,7 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Transfer the archived exact checked commit through the authenticated CLI publisher using the custom PR body and a fresh fenced publication intent, reconcile refs/PRs after timeouts, and record actual upstream per-file acceptance and canonical landing. Local official verification is complete; upstream submission and merge remain outstanding.",
+  "next_action": "Acquire W04 and target together under a fresh run_id, use returned fences, recheck upstream collisions and exact branch, then authorize/publish the preserved exact checked commit using the supplied custom PR body. Upstream submission and merge remain outstanding; issue33 is a handoff, not an automatic publisher dispatch.",
   "publication_route": {
     "status": "exact_checked_CLI_packet_complete_pending_authenticated_publication",
     "preferred": "worker-owned clean canonical-base fork branch and custom batch PR",
@@ -261,7 +263,12 @@
       "automatic_publisher_ready_marker": false,
       "publication_intent_created": false,
       "upstream_pr": null,
-      "canonical_upstream_merged": false
+      "canonical_upstream_merged": false,
+      "archive_commit": "7ce3ff69f6129de356f312388e58df41431f699e",
+      "readback_verified": true,
+      "issue_url": "https://github.com/tharunekam/math-work/issues/33",
+      "record_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/publication-handoff.json",
+      "ownership_handoff": "This verification run will finish both leases after the archived packet and issue readback. CONTROL is authoritative; successor must reacquire with fresh fences."
     },
     "current_route_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-publication-route-1140.json",
     "exact_branch_pr_lookup": {
@@ -318,5 +325,14 @@
       "reason_reserved": "The direct split15 candidate passed full official verification; no further alternative compilation is needed for this target."
     }
   ],
-  "control_official_checked_commit": "9a90b8053a5053f8b22e399e4c47c2b0593b8af7"
+  "control_official_checked_commit": "9a90b8053a5053f8b22e399e4c47c2b0593b8af7",
+  "continuation": {
+    "updated_at": "2026-12-03T11:52:15.338483+00:00",
+    "next_run_time": "2026-12-03T06:17:40-06:00",
+    "enabled": true,
+    "schedule_unchanged": true,
+    "prompt_status": "accepted_A242_H1_exact_CLI_handoff_pending_upstream",
+    "task_title": "Advance w04 math proofs",
+    "scope": "Resume this exact accepted target through genuine upstream landing; do not duplicate other live runs."
+  }
 }
