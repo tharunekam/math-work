@@ -1,0 +1,50 @@
+{
+  "reviewer": "/root/publication_audit",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+  "proof_git_blob": "17fb3d1b0eb42446be016e4d8a15c7d5342d22c2",
+  "proof_bytes": 524025,
+  "expected_source_leaves": 1585,
+  "progression_rows": 1590,
+  "requested_leaves": 1585,
+  "closed_leaves": 1585,
+  "mode": "all_source_leaves",
+  "status": "all_residual_leaves_closed",
+  "termination": "exit_0",
+  "by_first_red": {
+    "117": {
+      "source_leaves": 661,
+      "closed": 661,
+      "nodes": 28472016,
+      "splits": 6125927,
+      "forces": 16219501,
+      "conflicts": 6126588,
+      "max_action_depth": 41
+    },
+    "118": {
+      "source_leaves": 924,
+      "closed": 924,
+      "nodes": 41368311,
+      "splits": 9498650,
+      "forces": 22370087,
+      "conflicts": 9499574,
+      "max_action_depth": 40
+    }
+  },
+  "leaf_input_sha256": "d1de9eda098a5866c9b74253a3f08fd604af3efcab1fecb4689e824b5884eb52",
+  "leaf_table_file": "leaves.tsv",
+  "leaf_table_sha256": "c06d393ebdc927346cc02dd3cc87923b99b227d845f84ff70756ea3c6822b85d",
+  "python_sha256": "26491ad0136afb98c4580571bbea132827fc556c9aebb6297e3c98d9c7b6b0d3",
+  "native_source_sha256": "4ee1ca80798bd36e32e35bcd95c951374640c439509662dd8cf0aa7b265cc704",
+  "bounds": {
+    "wall_seconds": 300,
+    "split_force_conflict_nodes": 180000000,
+    "leaf_fuel": 218,
+    "search_threads": 1,
+    "nice": 15
+  },
+  "elapsed_seconds": 188.662,
+  "kernel_verdict": null,
+  "method": "Extract every referenced check_sound 218 leaf from the SHA-bound source. Traverse its choose/erase ancestry using ordinary point sets; check all explicit forcing rows. On each residual position enumerate the 1590 geometric 15-term APs, discarding those already containing a selected red point. Choose the first shortest remaining row in increasing d, then a; force a singleton, otherwise branch on its smallest candidate. Adding red rules out the three geometric red-triple completions. An empty candidate intersection is a contradiction. Enumerate both arms of every split using at most 218 actions per path.",
+  "scope": "Independent finite search on the exact H4 leaf states. This program does not run Lean and supplies neither kernel acceptance nor mathematical publication credit."
+}

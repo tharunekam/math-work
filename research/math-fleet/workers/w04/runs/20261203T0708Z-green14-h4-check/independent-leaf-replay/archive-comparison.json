@@ -1,0 +1,70 @@
+{
+  "subject": "Green14 exact-source residual search audit",
+  "reviewer": "/root/publication_audit",
+  "outcome": "independent_full_geometric_replay_matches_archived_counts",
+  "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+  "proof_git_blob": "17fb3d1b0eb42446be016e4d8a15c7d5342d22c2",
+  "audited_leaf_count": 1585,
+  "search_nodes": 69840327,
+  "by_first_red": {
+    "117": {
+      "observed": {
+        "leaves": 661,
+        "nodes": 28472016,
+        "max_nodes_in_one_leaf": 79298
+      },
+      "archive_manifest_as_read_by_coordinator": {
+        "leaves": 661,
+        "nodes": 28472016,
+        "max_nodes_in_one_leaf": 79298
+      },
+      "maximal_leaves": [
+        "c117_84"
+      ]
+    },
+    "118": {
+      "observed": {
+        "leaves": 924,
+        "nodes": 41368311,
+        "max_nodes_in_one_leaf": 79249
+      },
+      "archive_manifest_as_read_by_coordinator": {
+        "leaves": 924,
+        "nodes": 41368311,
+        "max_nodes_in_one_leaf": 79249
+      },
+      "maximal_leaves": [
+        "c118_1343"
+      ]
+    }
+  },
+  "archive_comparison": {
+    "retrieved_by": "/root (coordinator); publication_audit did not fetch these remote files",
+    "repository": "tharunekam/math-work",
+    "commit": "3c309881c58b34ac939d521bb4b7633d93ee487e",
+    "directory": "research/math-fleet/workers/w04/runs/20261201T2227Z-h4-balanced-full-check/",
+    "records": [
+      {
+        "name": "BALANCED_SOURCE_MANIFEST.json",
+        "bytes": 3599,
+        "git_blob": "905f645b04913b087255da6316afb7173fbaec64",
+        "role": "Source-bound generation totals and maximum leaf sizes, compared after completing the independent search."
+      },
+      {
+        "name": "INDEPENDENT_ASSEMBLY_REVIEW.json",
+        "bytes": 3389,
+        "git_blob": "14d5db9d2e9b6fcfd91c23f4247fc28a7e4d302d",
+        "prior_independent_full_search_replayed": false,
+        "role": "Reviewed assembly and representative largest leaves. It did not report independently replaying every residual leaf."
+      }
+    ]
+  },
+  "reproduction": "From the directory containing replay.py and search.cpp, run python3 replay.py --source /path/to/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean. Requires Python 3, GNU nice and a C++20 g++ compiler. The deterministic output table is leaves.tsv; result.json also records elapsed time.",
+  "deliverables_sha256": {
+    "replay.py": "26491ad0136afb98c4580571bbea132827fc556c9aebb6297e3c98d9c7b6b0d3",
+    "search.cpp": "4ee1ca80798bd36e32e35bcd95c951374640c439509662dd8cf0aa7b265cc704",
+    "leaves.tsv": "c06d393ebdc927346cc02dd3cc87923b99b227d845f84ff70756ea3c6822b85d",
+    "result.json": "58f3df63b9d94b0656435e6522b083c8ba35c532f9c31e776d48fbcce7a33eca"
+  },
+  "scope": "Native evidence for all 1585 source-bound subproblems. No Lean run, theorem acceptance, upstream merge, or new mathematical discovery is recorded."
+}

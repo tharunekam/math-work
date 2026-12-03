@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-12-03T08:07:05Z",
-  "status": "preparing_canonical_runtime_no_h4_verdict",
+  "updated_at": "2026-12-03T08:20:08Z",
+  "status": "native_full_replay_passed_preparing_canonical_runtime",
   "active_run": {
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
     "worker_generation": 9,
@@ -11,7 +11,7 @@
     "worker": "w04",
     "target_generation": 4,
     "target_acquisition_commit": "7555c1c2251f4a54605517ef16bc843b2b7f60d8",
-    "last_heartbeat_commit": "decfb595983e8391389c961e94238736312d20d7"
+    "last_heartbeat_commit": "1667ea3886f603336d1bb98f23eabdb21ccec8da"
   },
   "active_target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
   "control_branch": "math-fleet-control",
@@ -482,7 +482,7 @@
       }
     }
   },
-  "next_action": "Finish the unchanged canonical prerequisite as normal runtime preparation, then run the unchanged official checker with its original limits. Independently validate exact residual leaves. Do not submit or mark solved without a genuine accepted verdict.",
+  "next_action": "Complete the unchanged canonical prerequisite, then run the unchanged official Lean checker with its original limits. Full geometric replay has passed all 1,585 residual leaves; kernel verification remains pending.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -1206,7 +1206,7 @@
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
-    "next_action": "Finish the unchanged canonical prerequisite as normal runtime preparation, then run the unchanged official checker with its original limits. Independently validate exact residual leaves. Do not submit or mark solved without a genuine accepted verdict.",
+    "next_action": "Complete the unchanged canonical prerequisite, then run the unchanged official Lean checker with its original limits. Full geometric replay has passed all 1,585 residual leaves; kernel verification remains pending.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
     "retry_status_checked_at": "2026-12-03T06:40:00Z",
     "independent_review": {
@@ -1284,6 +1284,39 @@
       "candidate_proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
       "status": "running",
       "receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/prerequisite-setup-start.json"
+    },
+    "native_full_replay": {
+      "status": "all_residual_leaves_closed",
+      "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+      "source_leaves": 1585,
+      "closed_leaves": 1585,
+      "total_nodes": 69840327,
+      "by_first_red": {
+        "117": {
+          "source_leaves": 661,
+          "closed": 661,
+          "nodes": 28472016,
+          "splits": 6125927,
+          "forces": 16219501,
+          "conflicts": 6126588,
+          "max_action_depth": 41
+        },
+        "118": {
+          "source_leaves": 924,
+          "closed": 924,
+          "nodes": 41368311,
+          "splits": 9498650,
+          "forces": 22370087,
+          "conflicts": 9499574,
+          "max_action_depth": 40
+        }
+      },
+      "result_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/independent-leaf-replay/result.json",
+      "result_sha256": "58f3df63b9d94b0656435e6522b083c8ba35c532f9c31e776d48fbcce7a33eca",
+      "comparison_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/independent-leaf-replay/archive-comparison.json",
+      "reviewer": "/root/publication_audit",
+      "kernel_verdict": null,
+      "official_acceptance": false
     }
   },
   "active_work": {
@@ -1306,7 +1339,7 @@
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
-    "next_action": "Finish the unchanged canonical prerequisite as normal runtime preparation, then run the unchanged official checker with its original limits. Independently validate exact residual leaves. Do not submit or mark solved without a genuine accepted verdict.",
+    "next_action": "Complete the unchanged canonical prerequisite, then run the unchanged official Lean checker with its original limits. Full geometric replay has passed all 1,585 residual leaves; kernel verification remains pending.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
     "retry_status_checked_at": "2026-12-03T06:40:00Z",
     "independent_review": {
@@ -1384,6 +1417,39 @@
       "candidate_proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
       "status": "running",
       "receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/prerequisite-setup-start.json"
+    },
+    "native_full_replay": {
+      "status": "all_residual_leaves_closed",
+      "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+      "source_leaves": 1585,
+      "closed_leaves": 1585,
+      "total_nodes": 69840327,
+      "by_first_red": {
+        "117": {
+          "source_leaves": 661,
+          "closed": 661,
+          "nodes": 28472016,
+          "splits": 6125927,
+          "forces": 16219501,
+          "conflicts": 6126588,
+          "max_action_depth": 41
+        },
+        "118": {
+          "source_leaves": 924,
+          "closed": 924,
+          "nodes": 41368311,
+          "splits": 9498650,
+          "forces": 22370087,
+          "conflicts": 9499574,
+          "max_action_depth": 40
+        }
+      },
+      "result_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/independent-leaf-replay/result.json",
+      "result_sha256": "58f3df63b9d94b0656435e6522b083c8ba35c532f9c31e776d48fbcce7a33eca",
+      "comparison_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/independent-leaf-replay/archive-comparison.json",
+      "reviewer": "/root/publication_audit",
+      "kernel_verdict": null,
+      "official_acceptance": false
     }
   },
   "latest_candidate": {
