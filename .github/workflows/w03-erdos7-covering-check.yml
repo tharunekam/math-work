@@ -1,0 +1,159 @@
+name: Verify w03 odd covering proof
+on:
+  push:
+    branches: [research/math-fleet/w03]
+    paths:
+      - .github/workflows/w03-erdos7-covering-check.yml
+      - research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/covering/proofs/Erdos7.erdos_7.R3.H4.lean
+permissions:
+  contents: read
+concurrency:
+  group: w03-erdos7-covering-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      BASE: e78d79f03103d792dd520dc4a434a1c64bef6240
+      CHECKED_HEAD: 73948af05ef0dbf4b1210f001020347b1e52b738
+      FILE: proofs/Erdos7.erdos_7.R3.H4.lean
+      PACKET: research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/covering
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e78d79f03103d792dd520dc4a434a1c64bef6240
+          path: checker
+          persist-credentials: false
+      - name: Reconstruct and verify the exact clean candidate
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test ! -e "$FILE"
+          mkdir -p proofs "$GITHUB_WORKSPACE/results"
+          cp "$GITHUB_WORKSPACE/evidence/$PACKET/$FILE" "$FILE"
+          echo "bee86a656e6b72ba80b7776fb528fbaded18c83e92c9ba99f022eca459e80fb1  $FILE" | sha256sum -c -
+          git add -- "$FILE"
+          tree=$(git write-tree)
+          commit=$(git hash-object -w -t commit --stdin <<'COMMIT'
+          tree 63041b75e952bce1719b807f2fb89d2422462d57
+          parent e78d79f03103d792dd520dc4a434a1c64bef6240
+          author Tharun <87104995+tharunekam@users.noreply.github.com> 1796289427 -0500
+          committer Tharun <87104995+tharunekam@users.noreply.github.com> 1796289427 -0500
+          
+          Prove the odd covering construction from fiber covers
+          COMMIT
+          )
+          test "$commit" = "$CHECKED_HEAD"
+          test "$tree" = "$(git rev-parse "$commit^{tree}")"
+          git checkout --quiet --detach "$commit"
+          test -z "$(git status --porcelain)"
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+          def info(name):
+              data = pathlib.Path(name).read_bytes()
+              blob = git("hash-object", name)
+              if blob != git("rev-parse", "HEAD:" + name):
+                  raise SystemExit("Dirty checker or candidate file: " + name)
+              return dict(path=name, bytes=len(data), blob=blob, sha256=hashlib.sha256(data).hexdigest(), matches_git_bytes=True)
+          inputs = []
+          for line in """86418813a1ec40ac6f59c89920c7201c5788af1a tools/check.sh
+          1de1860775096b64aa201a05483e73a5b8309d61 tools/lint.py
+          6b81caa744f8df65222a8262aace22bb90e7dd09 tools/large_proofs.txt
+          9015b86e89b0de2725b18088f46a3bdc330b3a7b tools/oma_audit.lean
+          e0e6064c6c70e6e184a9186571a4a4131bfc128b tools/oma_stage.lean
+          a13369755aaf056681e56e446673c55d7fbd145d tools/proof_checkout.py
+          a9ce8999fa8f93813d0477e74a15f82f63133996 data/catalog.json
+          59b2553869490d189666e27e2829ef474745ade8 data/extra.json
+          f1023327246b38c6ee483d1b18d4270071dc0b2d data/extra2.json
+          7668ef6da2e272c866a4a99fba4a81da7de9c635 data/extra3.json.gz
+          c7e3a90b0b2fa2534c58799709dbd2416c98ab3a data/placeholders.json
+          dc03f0480aa1bfac9a8960019434a95abd909105 reductions/Erdos7.erdos_7.R3.lean""".splitlines():
+              expected, name = line.split()
+              bound = info(name)
+              if expected != bound["blob"]:
+                  raise SystemExit("Canonical input changed: " + name)
+              inputs.append(bound)
+          proof = info(os.environ["FILE"])
+          candidate = {"head": git("rev-parse", "HEAD"), "base": git("rev-parse", "HEAD^"), "proof": proof}
+          binding = {"local_candidate": candidate, "bound_canonical_inputs": inputs,
+                     "evidence_repository": os.environ["GITHUB_REPOSITORY"], "evidence_head": os.environ["GITHUB_SHA"],
+                     "actions_run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+          pathlib.Path("../results/inputs.json").write_text(json.dumps(binding, indent=2) + "\n")
+          PY
+          python3 -I tools/lint.py "$FILE" data/catalog.json > "$GITHUB_WORKSPACE/results/lint.json"
+      - name: Fetch the pinned Formal Conjectures checkout
+        id: fc
+        working-directory: checker
+        run: |
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          test "$C" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC" && cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD
+      - name: Install Lean and fetch the pinned Mathlib cache
+        run: |
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          retry() { for i in 1 2 3 4; do "$@" && return 0; echo "attempt $i failed: $*"; sleep $((i * 20)); done; return 1; }
+          retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          retry sh /tmp/elan-init.sh -y --default-toolchain none
+          cd "$OMA_FC" && retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Run the official check and retain its exact result
+        working-directory: checker
+        env:
+          OMA_CHECK_GIT_SOURCE: "1"
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          test "$(git rev-parse HEAD)" = "$CHECKED_HEAD"
+          git -C "$OMA_FC" rev-parse HEAD > "$results/formal-commit"
+          (cd "$OMA_FC" && lean --version && lake --version) > "$results/toolchain.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$results/toolchain.txt"
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  $OMA_FC/lake-manifest.json" | sha256sum -c -
+          echo "74398d221227bcb2bdd7f3d9f070f438c5d3536e079fb1b9281d7e1be601941e  $OMA_FC/FormalConjectures/ErdosProblems/7.lean" | sha256sum -c -
+          echo "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  $OMA_FC/lean-toolchain" | sha256sum -c -
+          grep -E 'MemTotal|MemAvailable' /proc/meminfo > "$results/memory.txt"
+          status=0
+          tools/check.sh "$FILE" "$results/verdict.json" > "$results/check.log" 2>&1 || status=$?
+          printf '%s\n' "$status" > "$results/check.exit"
+          cat "$results/check.log"
+          python3 -I - "$status" <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          r = pathlib.Path("../results")
+          raw = (r / "verdict.json").read_bytes()
+          verdict = json.loads(raw)
+          inputs = (r / "inputs.json").read_bytes()
+          candidate = json.loads(inputs)["local_candidate"]
+          final = pathlib.Path(candidate["proof"]["path"]).read_bytes()
+          if hashlib.sha256(final).hexdigest() != candidate["proof"]["sha256"] or subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() != candidate["head"]:
+              raise SystemExit("Candidate changed during hosted check")
+          status = int(sys.argv[1])
+          receipt = {"scope": "GitHub-hosted execution of original tools/check.sh", "candidate": candidate,
+                     "inputs_sha256": hashlib.sha256(inputs).hexdigest(), "official_verdict": verdict,
+                     "raw_sha256": {"verdict.json": hashlib.sha256(raw).hexdigest()},
+                     "checker_exit": status, "harness_exit": 0 if status == 0 and verdict.get("verdict") == "accepted" else 1,
+                     "actions_run": "https://github.com/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+                     "evidence_head": os.environ["GITHUB_SHA"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+          (r / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(raw.decode())
+          sys.exit(receipt["harness_exit"])
+          PY
+      - name: Preserve raw verification evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w03-erdos7-covering-verification-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
