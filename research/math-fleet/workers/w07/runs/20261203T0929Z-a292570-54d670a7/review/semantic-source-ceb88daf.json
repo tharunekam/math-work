@@ -1,0 +1,28 @@
+{
+  "reviewer": "runtime_ready",
+  "reviewed_at": "2026-12-03T10:15:40.675749+00:00",
+  "kind": "static semantic review of this exact draft; not a Lean compiler or official checker verdict",
+  "input_sha256": "ceb88dafe46f43ad776115ae3eb56840434298a2980ab905abcaa7eeace3854b",
+  "bytes": 232622,
+  "source_statement_blob": "e1837d2a2bb534af8a806c5914de81e70b91823f",
+  "source_reduction_blob": "5d225c5b30b11e79ee6a1dfec9b54d2ed47b0177",
+  "parts_sha256": {
+    "classification/Classification.lean": "4c194de10c490c6f19ad4fb7b6c16d7c8ee693023ce2672c172f8cb589831358",
+    "symbolic/Interface.lean": "d966738f9f6543537c0146aca91c05e03dac52dac1a2fe441a23d2b0cf5c8782",
+    "symbolic/Bridge.part": "285cac1c7adaf3f7700fe36bca0615c8450b5cb8da4310fbfec2d4ff3bc961c7",
+    "coverage/SplitSound.part": "a963f648cfbeffa2c09043729768a8dd5ff8df3906817963c7b27ff18c6555d3",
+    "coverage/Lanes.part": "663a445761238081107c35d17886c1ce25175921e66a7bb7572c6a4c3ecc1441",
+    "coverage/Packed.part": "70433fdfbd1be8e9792fbf43791f99d772e099824f999dd73e2e9891fdeef914"
+  },
+  "scope_and_independence": "Reviewed another author’s row semantics, witness reconstruction, and lane/split arguments. Reviewed my classification lemmas against the pinned library source; that portion is author review. Existing separate numerical audits cover the emitted row and mask data.",
+  "finding": "No mathematical gap found in the covered arguments. Elaboration and finite kernel performance remain to be tested.",
+  "obligations": {
+    "input": "Pandigitality places every member of List.range 10 in the decimal digit list; the bound N < 10^10 forces at most ten places. The duplicate-free range is a subpermutation, and the reverse length bound gives a permutation. Pandigitality excludes N=0; getLast_digit_ne_zero is the original base-ten leading-digit theorem.",
+    "row_selection": "A nonzero accepting mask supplies a set bit. The bit belongs to the initial mask, making its row index <1784. Intersections can only discard bits, so transition and finish masks need no separate global width assumption.",
+    "place_arithmetic": "Digits are least-significant first. The accepting starting bit gives zero initial carry; each edge equates column carry-out to the next carry-in. Induction on adjacent digits and the division algorithm sum the columns exactly. The last outgoing carry equals the row final carry, appended precisely when nonzero.",
+    "canonical_digits": "The row bounds imply all partner and result entries are below ten. Terminal conditions ensure the partner has a nonzero leading digit and the result has a nonzero leading digit either at the terminal column or the appended carry. Original digits_ofDigits then recovers both lists.",
+    "witness": "All ten input digits occur. Surjectivity of the partner map gives pandigitality of M; its ten list entries prove M<10^10. Every result digit 0..9 is supplied by either the row output map or the possible final carry. The argument allows eleven output digits, as the target permits.",
+    "coverage": "Each admissible permutation splits after five positions; the ten-bit key certifies the low subset, with the high half its complement. The cap on the last digit is applied only at the most-significant end. The packed lanes have width 1785 for 1784-bit masks; adding 2^1784-1 raises each sentinel exactly when that intersection is nonzero, without overflowing into the next lane. The symbolic lane lemma proves the implication for each suffix.",
+    "scope": "The conclusion is the registered bounded H1 under OMAReductions, not the separate H2 for longer inputs. The exact draft contains no invocation of the open statement theorem or of the reduction theorem."
+  }
+}
