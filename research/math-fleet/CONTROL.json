@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T08:55:27Z",
-      "op": "record",
-      "revision": 1041,
-      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
-      "target": "oeis-a354457",
-      "worker": "w08"
-    },
-    {
       "at": "2026-12-03T08:55:43.127000Z",
       "op": "heartbeat",
       "revision": 1042,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203-a172125-fleet-3a0c62df",
       "target": "oeis-a242879.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T10:56:43Z",
+      "op": "record",
+      "revision": 1141,
+      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
+      "target": "oeis-a242879.R1.H1",
+      "worker": "w04"
     }
   ],
-  "revision": 1140,
+  "revision": 1141,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4508,6 +4508,19 @@
       "publish_intent": null,
       "record": {
         "evidence": {
+          "actual_official_run": {
+            "candidate_compiler_exit_code": 137,
+            "checker_exit_code": 1,
+            "checker_revision": "4c4611c0e4aa3f7a3de964f96797296adbfdd7fd",
+            "completed_statement_guard": false,
+            "execution_worktree_head": null,
+            "finished_at": "2026-12-03T10:52:10.339560+00:00",
+            "observed_axioms": null,
+            "source_sha256_after": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
+            "source_sha256_before": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
+            "termination_cause": "undetermined",
+            "verdict": "rejected"
+          },
           "artifact": {
             "head_sha": "2f7eed4796a89c5285e0b2023580961d638adb36",
             "kind": "exact_target_proof",
@@ -4515,34 +4528,19 @@
             "proof_sha256": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
             "target_id": "oeis-a242879.R1.H1"
           },
-          "checker": {
-            "native_limits_unchanged": true,
-            "revision": "4c4611c0e4aa3f7a3de964f96797296adbfdd7fd",
-            "started_at": "2026-12-03T10:36:47.242829+00:00",
-            "status": "running"
-          },
-          "evidence_ref": "https://github.com/tharunekam/math-work/tree/6071c23024482b097f6c97e5850aa3d593890eb7/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery",
-          "external_claim_held": false,
+          "next_action": "Split and serialize kernel certificate computations with independent coverage review and a focused pilot before another full stock check.",
+          "original_author": "joaonevess",
+          "original_source_pr": "https://github.com/lefttosolve2/open-math-agents/pull/148823",
           "publication_ready": false,
-          "scope": "Registered finite H1 for 4 <= n <= 3000; general conjecture and H2 remain open.",
-          "source_archive": {
-            "commit": "2f7eed4796a89c5285e0b2023580961d638adb36",
-            "execution_worktree_head": null,
-            "path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/proofs/oeis-a242879.R1.H1.lean",
-            "repository": "tharunekam/math-work"
-          },
-          "source_origin": {
-            "author": "joaonevess",
-            "head_sha": "6628ce9d07fc7af29714560e00f8e55a161c7da1",
-            "new_authorship_claimed": false,
-            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148823",
-            "unchanged": true
-          },
-          "status": "official_check_running_no_accepted_receipt"
+          "report_ref": "https://github.com/tharunekam/math-work/tree/db1d54ce3df450d0ddffa05193383ccc291b6e0f/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery",
+          "source_scope": "Finite4<=n<=3000 only; general conjecture and H2 remain open",
+          "source_unchanged": true,
+          "status": "original_source_rejected_refactoring_certified_computation",
+          "upstream_pr": null
         },
         "owner": "w04",
         "stage": "research",
-        "updated_at": "2026-12-03T10:44:29Z"
+        "updated_at": "2026-12-03T10:56:43Z"
       }
     },
     "oeis-a265733.R1.H1": {
@@ -6716,7 +6714,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T10:56:36Z",
+  "updated_at": "2026-12-03T10:56:43Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
