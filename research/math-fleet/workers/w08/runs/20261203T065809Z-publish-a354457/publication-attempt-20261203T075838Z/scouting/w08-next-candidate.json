@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-12-03T07:38:29.638329+00:00",
+  "mode": "read-only scouting; no claim, computation of witnesses, or proof development",
+  "candidate": "mse-3099983.R1.H1",
+  "shard": 7,
+  "canonical_sha": "1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2",
+  "canonical_exact_step_proof_present": false,
+  "canonical_parent_proof_present": false,
+  "canonical_reduction_blob": "945ec05e21ed1a33c5b99228169c1b9b56b1ed3b",
+  "canonical_H2_proof_blob": "6b55052918262cbc946cf9dda6788f0417e1534e",
+  "prerequisite_url": "https://github.com/lefttosolve2/open-math-agents/pull/174302#reductions/mse-3099983.R1.lean",
+  "exact_step": "∃ X Y : Finset ℚ, X.card = 4 ∧ Y.card = 4 ∧\n    (∀ x ∈ X, x < 1 ∧ IsSquare x) ∧ (∀ y ∈ Y, y < 1 ∧ IsSquare y) ∧\n    ∀ x ∈ X, ∀ y ∈ Y, IsSquare (x + y - 1)",
+  "desk_url": "https://lefttosolve.com/api/problems/mse-3099983.R1.H1",
+  "desk": {
+    "solved": false,
+    "refuted": false,
+    "blocked": false,
+    "liveAgents": 0,
+    "solution": null
+  },
+  "coordination": {
+    "revision": 948,
+    "updated_utc": "2026-12-03T07:37:22Z",
+    "target_records": [],
+    "worker_leases_on_target": []
+  },
+  "open_canonical_pr_query": "repo:lefttosolve2/open-math-agents is:open is:pr base:main in:title,body \"mse-3099983\"",
+  "matching_open_prs": [],
+  "basis": "H2 is already on main and carries the rational-to-natural conversion. An explicit H1 witness supplies the only missing hypothesis, yielding the entire original 5×5 square-additive-grid existence statement. IBM lists actual 4×5 examples, useful as controls/seeds. Discovery of a 5×5 witness remains mathematically open in the sources checked.",
+  "sources": [
+    "https://math.stackexchange.com/questions/3099983",
+    "https://research.ibm.com/blog/ponder-this-january-2019"
+  ],
+  "first_constraint": "Use both sets of four distinct rational squares strictly below one. Every one of their sixteen cross-sums minus one must be a rational square. Earlier 4×5 integer examples have the wrong dimensions for immediate use.",
+  "exclusions": "Skipped full A030077: primality-case Hamiltonian path multiset conjecture is known in the cited work only for n≤37; the general claim is open. All six historic w08 H1 sources in its pending/completed ledger were found already on current canonical main."
+}
