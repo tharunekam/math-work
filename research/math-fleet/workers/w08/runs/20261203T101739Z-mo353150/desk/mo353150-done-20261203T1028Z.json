@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-03T10:29:09.334986+00:00",
+  "target": "mo-353150",
+  "http_status": "200",
+  "process_exit": 0,
+  "response_sha256": "0b2aae626c8092c8f22ea0372bd401853be2cd59c7245ce44ef1ac7398f5e9ff",
+  "ok": true,
+  "id": 1078664,
+  "note": "DONE: Complete registered mo-353150 theorem verified by the unmodified official Lean checker at 2026-12-03T10:24:00Z, exit 0, accepted. Scope is the three degree-three identities for all integer x,y,z; the general all-degree conjecture remains outside the registered statement. Local clean one-file head b6c4da031fd47a4ec8e3dde0f5e89e751882752a on canonical3367b3d3987524946cdcfd8291e66268141246e6. Proof SHA256440e3a8f7970d70b75c3d6d4c6fe2a6df6ab3edb7a0fea59a15047bc37a7ebe3. Independent source/tableau/coefficient review passed on the same bytes. Canonical PR and merge pending; w08 owns the publication handoff.\n\nimport OMAStatements.S_mo_353150\n\nopen OMA.S_mo_353150\n\nset_option maxRecDepth 8192 in\nset_option maxHeartbeats 2000000 in\ntheorem OMA.solution : type_of% @OMA.S_mo_353150.main := by\n  intro x y z\n  have rowThree : tableaux [3] row = 1 := by decide\n  have rowOneTwo : tableaux [1, 2] row = 1 := by decide\n  have rowSingles : tableaux [1, 1, 1] row = 1 := by decide\n  have hookThree : tableaux [3] hook = 1 := by decide\n  have hookOneTwo : tableaux [1, 2] hook = 2 := by decide\n  have hookSingles : tableaux [1, 1, 1] hook = 2 := by decide\n  have columnThree : tableaux [3] column = 1 := by decide\n  have columnOneTwo : tableaux [1, 2] column = 1 := by decide\n  have columnSingles : tableaux [1, 1, 1] column = 1 := by decide\n  refine \u27e8?_, ?_, ?_\u27e9\n  \u00b7 simp [expand, schur3, schur21, rowThree, rowOneTwo, rowSingles] <;> ring\n  \u00b7 simp [expand, schur3, schur21, hookThree, hookOneTwo, hookSingles] <;> ring\n  \u00b7 simp [expand, schur3, schur21, columnThree, columnOneTwo, columnSingles] <;> ring\n"
+}

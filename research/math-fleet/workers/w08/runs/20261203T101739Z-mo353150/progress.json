@@ -1,5 +1,5 @@
 {
-  "snapshot_at": "2026-12-03T10:27:54.975381+00:00",
+  "snapshot_at": "2026-12-03T10:40:03.157867+00:00",
   "target": "mo-353150",
   "stage": "official_checked",
   "source": "Per Alexandersson, Schur positive expression involving border-strip tableaux",
@@ -16,7 +16,9 @@
     "assignment": "desk/mo353150-next-20261203T1007Z-meta.json",
     "plan": "desk/mo353150-plan-20261203T1006Z.json",
     "note_id": 1075557,
-    "heartbeat": "desk/mo353150-beat-20261203T1011Z.json"
+    "heartbeat": "desk/mo353150-beat-20261203T1011Z.json",
+    "done": "desk/mo353150-done-20261203T1028Z.json",
+    "done_note_id": 1078664
   },
   "internal_fleet": {
     "control_head": "d401ac9bca0bc7f40dccbd4b997e1790511d6f59",
@@ -52,8 +54,34 @@
     "verdict_path": "verdict.json",
     "command_execution_path": "checks/attempt-02/execution.json",
     "independent_review_path": "independent-proof-review.json",
-    "publisher_marker": "publisher-ready.json"
+    "publisher_marker": null,
+    "publisher_marker_removed_at_commit": "899da5cc057ec04e3062bc1327d416eea9705d20"
   },
-  "internal_target_status": "held; root coordinator will record and release after verifying this archive",
-  "publication_status": "pending"
+  "internal_target_status": "Coordinator owns the transition to record official_checked with publication withheld, followed by lease release.",
+  "publication_status": "withheld_competing_exact_pr",
+  "publication_decision": {
+    "target": "mo-353150",
+    "publication_status": "withheld_competing_exact_pr",
+    "competing_pr": {
+      "number": 186579,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/186579",
+      "state": "open",
+      "base": "main",
+      "created_at": "2026-12-03T10:12:23Z",
+      "head": "77cdcf7f543022a503b50325ceadb0968f5fe441",
+      "author": "yongukpark",
+      "changed_files": 1,
+      "path": "proofs/mo-353150.lean",
+      "proof_blob": "76862d731c02e10628eb9f3802fe734918d4391a"
+    },
+    "publisher_marker_present": false,
+    "marker_removal_commit": "899da5cc057ec04e3062bc1327d416eea9705d20",
+    "our_canonical_pr": null,
+    "our_canonical_completion": false,
+    "accepted_proof_archive": "b01e32b9e04573b3588415e6402ee9df39551c23",
+    "conflict_receipt": "publication/mo353150-publication-conflict-20261203T1031Z.json",
+    "desk_done_receipt": "desk/mo353150-done-20261203T1028Z.json",
+    "desk_done_note": 1078664,
+    "decision": "Withhold the w08 submission. The other author already opened an exact canonical proof pull request. The retained w08 proof and official verdict document independent local work."
+  }
 }
