@@ -59,11 +59,13 @@ private theorem broadcast_eq (n x : ℕ) : broadcast n x = x * stride 1785 n := 
   by_cases h : n = 96
   · subst n
     have e : copies96 1 = stride 1785 96 := by decide +kernel
-    simp only [broadcast, if_pos rfl, copies96_linear x, e]
+    change copies96 x = x * stride 1785 96
+    rw [copies96_linear x, e]
   · by_cases b : n = 120
     · subst n
       have e : copies120 1 = stride 1785 120 := by decide +kernel
-      simp only [broadcast, if_neg h, if_pos rfl, copies120_linear x, e]
+      change copies120 x = x * stride 1785 120
+      rw [copies120_linear x, e]
     · simp [broadcast, h, b]
 
 private theorem fastPack_eq (ys : List ℕ) :
@@ -74,10 +76,10 @@ private theorem fastPack_eq (ys : List ℕ) :
 
 private theorem checkGroup_eq (p : ℕ) (ys : List ℕ) :
     checkGroup p (makeGroup ys) = laneCheck 1784 p ys := by
-  let r := stride 1785 ys.length
-  have e : 2^1784*r - r = (2^1784-1)*r := by rw [Nat.sub_mul]; simp
-  simp only [checkGroup, makeGroup, laneCheck, broadcast_eq, one_mul, fastPack_eq, Nat.shiftLeft_eq]
-  simpa only [Nat.mul_comm (stride 1785 ys.length) (2^1784), e]
+  have padding (r : ℕ) : 2^1784*r - r = (2^1784-1)*r := by rw [Nat.sub_mul, Nat.one_mul]
+  simp only [checkGroup, makeGroup, laneCheck, broadcast_eq, one_mul, fastPack_eq,
+    Nat.shiftLeft_eq, show 1784+1 = 1785 by decide,
+    Nat.mul_comm (stride 1785 ys.length) (2^1784), padding]
 
 private theorem fastSplit_eq (m : Masks) (k : ℕ) : fastSplit m k = packedSplit m k := by
   simp only [fastSplit, packedSplit, checkGroup_eq, laneCheck, acceptsGroup, packedGroup]

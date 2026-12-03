@@ -1000,11 +1000,13 @@ private theorem broadcast_eq (n x : ℕ) : broadcast n x = x * stride 1785 n := 
   by_cases h : n = 96
   · subst n
     have e : copies96 1 = stride 1785 96 := by decide +kernel
-    simp only [broadcast, if_pos rfl, copies96_linear x, e]
+    change copies96 x = x * stride 1785 96
+    rw [copies96_linear x, e]
   · by_cases b : n = 120
     · subst n
       have e : copies120 1 = stride 1785 120 := by decide +kernel
-      simp only [broadcast, if_neg h, if_pos rfl, copies120_linear x, e]
+      change copies120 x = x * stride 1785 120
+      rw [copies120_linear x, e]
     · simp [broadcast, h, b]
 
 private theorem fastPack_eq (ys : List ℕ) :
@@ -1015,10 +1017,10 @@ private theorem fastPack_eq (ys : List ℕ) :
 
 private theorem checkGroup_eq (p : ℕ) (ys : List ℕ) :
     checkGroup p (makeGroup ys) = laneCheck 1784 p ys := by
-  let r := stride 1785 ys.length
-  have e : 2^1784*r - r = (2^1784-1)*r := by rw [Nat.sub_mul]; simp
-  simp only [checkGroup, makeGroup, laneCheck, broadcast_eq, one_mul, fastPack_eq, Nat.shiftLeft_eq]
-  simpa only [Nat.mul_comm (stride 1785 ys.length) (2^1784), e]
+  have padding (r : ℕ) : 2^1784*r - r = (2^1784-1)*r := by rw [Nat.sub_mul, Nat.one_mul]
+  simp only [checkGroup, makeGroup, laneCheck, broadcast_eq, one_mul, fastPack_eq,
+    Nat.shiftLeft_eq, show 1784+1 = 1785 by decide,
+    Nat.mul_comm (stride 1785 ys.length) (2^1784), padding]
 
 private theorem fastSplit_eq (m : Masks) (k : ℕ) : fastSplit m k = packedSplit m k := by
   simp only [fastSplit, packedSplit, checkGroup_eq, laneCheck, acceptsGroup, packedGroup]
@@ -1055,7 +1057,7 @@ private theorem walk_split (m : Masks) (left : List ℕ) (b : ℕ) (right : List
     walk m s a (left ++ b :: right) =
       (before m s a left).2 &&& (m.edge (before m s a left).1 b &&& after m b right) := by
   induction left generalizing s a with
-  | nil => simp [before, walk, walks_after, Nat.and_assoc]
+  | nil => simp [before, after, walks_after]
   | cons x xs ih => simpa only [List.cons_append, walk, before] using ih (s &&& m.edge a x) x
 
 private theorem before_ends (m : Masks) (xs : List ℕ) (a b s : ℕ) :
@@ -1122,8 +1124,10 @@ theorem bySplit_sound (m : Masks) (check : ℕ → List ℕ → Bool)
   have hk : key < 1024 := listBits_lt low (fun j hj =>
     List.mem_range.mp (hp'.mem_iff.mp (List.mem_append_left _ hj)))
   obtain ⟨pl,ph⟩ := split_perms low high hp'
-  have lenlo : (splitLists key).1.length = 5 := by simpa only [← pl.length_eq] using hl5
-  have lenhi : (splitLists key).2.length = 5 := by simpa only [← ph.length_eq] using hh5
+  change low.Perm (splitLists key).1 at pl
+  change high.Perm (splitLists key).2 at ph
+  have lenlo : (splitLists key).1.length = 5 := pl.length_eq.symm.trans hl5
+  have lenhi : (splitLists key).2.length = 5 := ph.length_eq.symm.trans hh5
   have cin := cert ⟨key,hk⟩
   change (if (splitLists key).1.length != 5 || (splitLists key).2.length != 5 then true else _) = true at cin
   simp only [lenlo, lenhi, bne_self_eq_false, Bool.false_or, Bool.false_eq_true, if_false] at cin
@@ -1137,7 +1141,7 @@ theorem bySplit_sound (m : Masks) (check : ℕ → List ℕ → Bool)
     simp [hl5] at hx
     omega
   have hrow := List.all_eq_true.mp (List.all_eq_true.mp cin a ha) xs
-    (by simpa only [lenx] using mem_permOrders xs _ pin)
+    (by simpa only [lenx, splitLists] using mem_permOrders xs _ pin)
   have ph' : (f::t).Perm (splitLists key).2 := by simpa only [fy] using ph
   have plen : t.length = 4 := by
     have hx := congrArg List.length fy
@@ -1189,132 +1193,132 @@ theorem actualCovers : Covers actualMasks := by
   apply fastSplit_sound
   intro i
   by_cases h512 : i.val < 512
-    · by_cases h256 : i.val < 256
-      · by_cases h128 : i.val < 128
-        · by_cases h64 : i.val < 64
-          · by_cases h32 : i.val < 32
-            · by_cases h16 : i.val < 16
-              · exact fromPacket i.val 0 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 16 (by omega) (by omega) (by decide +kernel)
-            · by_cases h48 : i.val < 48
-              · exact fromPacket i.val 32 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 48 (by omega) (by omega) (by decide +kernel)
-          · by_cases h96 : i.val < 96
-            · by_cases h80 : i.val < 80
-              · exact fromPacket i.val 64 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 80 (by omega) (by omega) (by decide +kernel)
-            · by_cases h112 : i.val < 112
-              · exact fromPacket i.val 96 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 112 (by omega) (by omega) (by decide +kernel)
-        · by_cases h192 : i.val < 192
-          · by_cases h160 : i.val < 160
-            · by_cases h144 : i.val < 144
-              · exact fromPacket i.val 128 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 144 (by omega) (by omega) (by decide +kernel)
-            · by_cases h176 : i.val < 176
-              · exact fromPacket i.val 160 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 176 (by omega) (by omega) (by decide +kernel)
-          · by_cases h224 : i.val < 224
-            · by_cases h208 : i.val < 208
-              · exact fromPacket i.val 192 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 208 (by omega) (by omega) (by decide +kernel)
-            · by_cases h240 : i.val < 240
-              · exact fromPacket i.val 224 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 240 (by omega) (by omega) (by decide +kernel)
-      · by_cases h384 : i.val < 384
-        · by_cases h320 : i.val < 320
-          · by_cases h288 : i.val < 288
-            · by_cases h272 : i.val < 272
-              · exact fromPacket i.val 256 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 272 (by omega) (by omega) (by decide +kernel)
-            · by_cases h304 : i.val < 304
-              · exact fromPacket i.val 288 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 304 (by omega) (by omega) (by decide +kernel)
-          · by_cases h352 : i.val < 352
-            · by_cases h336 : i.val < 336
-              · exact fromPacket i.val 320 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 336 (by omega) (by omega) (by decide +kernel)
-            · by_cases h368 : i.val < 368
-              · exact fromPacket i.val 352 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 368 (by omega) (by omega) (by decide +kernel)
-        · by_cases h448 : i.val < 448
-          · by_cases h416 : i.val < 416
-            · by_cases h400 : i.val < 400
-              · exact fromPacket i.val 384 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 400 (by omega) (by omega) (by decide +kernel)
-            · by_cases h432 : i.val < 432
-              · exact fromPacket i.val 416 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 432 (by omega) (by omega) (by decide +kernel)
-          · by_cases h480 : i.val < 480
-            · by_cases h464 : i.val < 464
-              · exact fromPacket i.val 448 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 464 (by omega) (by omega) (by decide +kernel)
-            · by_cases h496 : i.val < 496
-              · exact fromPacket i.val 480 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 496 (by omega) (by omega) (by decide +kernel)
-    · by_cases h768 : i.val < 768
-      · by_cases h640 : i.val < 640
-        · by_cases h576 : i.val < 576
-          · by_cases h544 : i.val < 544
-            · by_cases h528 : i.val < 528
-              · exact fromPacket i.val 512 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 528 (by omega) (by omega) (by decide +kernel)
-            · by_cases h560 : i.val < 560
-              · exact fromPacket i.val 544 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 560 (by omega) (by omega) (by decide +kernel)
-          · by_cases h608 : i.val < 608
-            · by_cases h592 : i.val < 592
-              · exact fromPacket i.val 576 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 592 (by omega) (by omega) (by decide +kernel)
-            · by_cases h624 : i.val < 624
-              · exact fromPacket i.val 608 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 624 (by omega) (by omega) (by decide +kernel)
-        · by_cases h704 : i.val < 704
-          · by_cases h672 : i.val < 672
-            · by_cases h656 : i.val < 656
-              · exact fromPacket i.val 640 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 656 (by omega) (by omega) (by decide +kernel)
-            · by_cases h688 : i.val < 688
-              · exact fromPacket i.val 672 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 688 (by omega) (by omega) (by decide +kernel)
-          · by_cases h736 : i.val < 736
-            · by_cases h720 : i.val < 720
-              · exact fromPacket i.val 704 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 720 (by omega) (by omega) (by decide +kernel)
-            · by_cases h752 : i.val < 752
-              · exact fromPacket i.val 736 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 752 (by omega) (by omega) (by decide +kernel)
-      · by_cases h896 : i.val < 896
-        · by_cases h832 : i.val < 832
-          · by_cases h800 : i.val < 800
-            · by_cases h784 : i.val < 784
-              · exact fromPacket i.val 768 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 784 (by omega) (by omega) (by decide +kernel)
-            · by_cases h816 : i.val < 816
-              · exact fromPacket i.val 800 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 816 (by omega) (by omega) (by decide +kernel)
-          · by_cases h864 : i.val < 864
-            · by_cases h848 : i.val < 848
-              · exact fromPacket i.val 832 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 848 (by omega) (by omega) (by decide +kernel)
-            · by_cases h880 : i.val < 880
-              · exact fromPacket i.val 864 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 880 (by omega) (by omega) (by decide +kernel)
-        · by_cases h960 : i.val < 960
-          · by_cases h928 : i.val < 928
-            · by_cases h912 : i.val < 912
-              · exact fromPacket i.val 896 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 912 (by omega) (by omega) (by decide +kernel)
-            · by_cases h944 : i.val < 944
-              · exact fromPacket i.val 928 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 944 (by omega) (by omega) (by decide +kernel)
-          · by_cases h992 : i.val < 992
-            · by_cases h976 : i.val < 976
-              · exact fromPacket i.val 960 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 976 (by omega) (by omega) (by decide +kernel)
-            · by_cases h1008 : i.val < 1008
-              · exact fromPacket i.val 992 (by omega) (by omega) (by decide +kernel)
-              · exact fromPacket i.val 1008 (by omega) (by omega) (by decide +kernel)
+  · by_cases h256 : i.val < 256
+    · by_cases h128 : i.val < 128
+      · by_cases h64 : i.val < 64
+        · by_cases h32 : i.val < 32
+          · by_cases h16 : i.val < 16
+            · exact fromPacket i.val 0 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 16 (by omega) (by omega) (by decide +kernel)
+          · by_cases h48 : i.val < 48
+            · exact fromPacket i.val 32 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 48 (by omega) (by omega) (by decide +kernel)
+        · by_cases h96 : i.val < 96
+          · by_cases h80 : i.val < 80
+            · exact fromPacket i.val 64 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 80 (by omega) (by omega) (by decide +kernel)
+          · by_cases h112 : i.val < 112
+            · exact fromPacket i.val 96 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 112 (by omega) (by omega) (by decide +kernel)
+      · by_cases h192 : i.val < 192
+        · by_cases h160 : i.val < 160
+          · by_cases h144 : i.val < 144
+            · exact fromPacket i.val 128 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 144 (by omega) (by omega) (by decide +kernel)
+          · by_cases h176 : i.val < 176
+            · exact fromPacket i.val 160 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 176 (by omega) (by omega) (by decide +kernel)
+        · by_cases h224 : i.val < 224
+          · by_cases h208 : i.val < 208
+            · exact fromPacket i.val 192 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 208 (by omega) (by omega) (by decide +kernel)
+          · by_cases h240 : i.val < 240
+            · exact fromPacket i.val 224 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 240 (by omega) (by omega) (by decide +kernel)
+    · by_cases h384 : i.val < 384
+      · by_cases h320 : i.val < 320
+        · by_cases h288 : i.val < 288
+          · by_cases h272 : i.val < 272
+            · exact fromPacket i.val 256 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 272 (by omega) (by omega) (by decide +kernel)
+          · by_cases h304 : i.val < 304
+            · exact fromPacket i.val 288 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 304 (by omega) (by omega) (by decide +kernel)
+        · by_cases h352 : i.val < 352
+          · by_cases h336 : i.val < 336
+            · exact fromPacket i.val 320 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 336 (by omega) (by omega) (by decide +kernel)
+          · by_cases h368 : i.val < 368
+            · exact fromPacket i.val 352 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 368 (by omega) (by omega) (by decide +kernel)
+      · by_cases h448 : i.val < 448
+        · by_cases h416 : i.val < 416
+          · by_cases h400 : i.val < 400
+            · exact fromPacket i.val 384 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 400 (by omega) (by omega) (by decide +kernel)
+          · by_cases h432 : i.val < 432
+            · exact fromPacket i.val 416 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 432 (by omega) (by omega) (by decide +kernel)
+        · by_cases h480 : i.val < 480
+          · by_cases h464 : i.val < 464
+            · exact fromPacket i.val 448 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 464 (by omega) (by omega) (by decide +kernel)
+          · by_cases h496 : i.val < 496
+            · exact fromPacket i.val 480 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 496 (by omega) (by omega) (by decide +kernel)
+  · by_cases h768 : i.val < 768
+    · by_cases h640 : i.val < 640
+      · by_cases h576 : i.val < 576
+        · by_cases h544 : i.val < 544
+          · by_cases h528 : i.val < 528
+            · exact fromPacket i.val 512 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 528 (by omega) (by omega) (by decide +kernel)
+          · by_cases h560 : i.val < 560
+            · exact fromPacket i.val 544 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 560 (by omega) (by omega) (by decide +kernel)
+        · by_cases h608 : i.val < 608
+          · by_cases h592 : i.val < 592
+            · exact fromPacket i.val 576 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 592 (by omega) (by omega) (by decide +kernel)
+          · by_cases h624 : i.val < 624
+            · exact fromPacket i.val 608 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 624 (by omega) (by omega) (by decide +kernel)
+      · by_cases h704 : i.val < 704
+        · by_cases h672 : i.val < 672
+          · by_cases h656 : i.val < 656
+            · exact fromPacket i.val 640 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 656 (by omega) (by omega) (by decide +kernel)
+          · by_cases h688 : i.val < 688
+            · exact fromPacket i.val 672 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 688 (by omega) (by omega) (by decide +kernel)
+        · by_cases h736 : i.val < 736
+          · by_cases h720 : i.val < 720
+            · exact fromPacket i.val 704 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 720 (by omega) (by omega) (by decide +kernel)
+          · by_cases h752 : i.val < 752
+            · exact fromPacket i.val 736 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 752 (by omega) (by omega) (by decide +kernel)
+    · by_cases h896 : i.val < 896
+      · by_cases h832 : i.val < 832
+        · by_cases h800 : i.val < 800
+          · by_cases h784 : i.val < 784
+            · exact fromPacket i.val 768 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 784 (by omega) (by omega) (by decide +kernel)
+          · by_cases h816 : i.val < 816
+            · exact fromPacket i.val 800 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 816 (by omega) (by omega) (by decide +kernel)
+        · by_cases h864 : i.val < 864
+          · by_cases h848 : i.val < 848
+            · exact fromPacket i.val 832 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 848 (by omega) (by omega) (by decide +kernel)
+          · by_cases h880 : i.val < 880
+            · exact fromPacket i.val 864 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 880 (by omega) (by omega) (by decide +kernel)
+      · by_cases h960 : i.val < 960
+        · by_cases h928 : i.val < 928
+          · by_cases h912 : i.val < 912
+            · exact fromPacket i.val 896 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 912 (by omega) (by omega) (by decide +kernel)
+          · by_cases h944 : i.val < 944
+            · exact fromPacket i.val 928 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 944 (by omega) (by omega) (by decide +kernel)
+        · by_cases h992 : i.val < 992
+          · by_cases h976 : i.val < 976
+            · exact fromPacket i.val 960 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 976 (by omega) (by omega) (by decide +kernel)
+          · by_cases h1008 : i.val < 1008
+            · exact fromPacket i.val 992 (by omega) (by omega) (by decide +kernel)
+            · exact fromPacket i.val 1008 (by omega) (by omega) (by decide +kernel)
 
 end A292570
 

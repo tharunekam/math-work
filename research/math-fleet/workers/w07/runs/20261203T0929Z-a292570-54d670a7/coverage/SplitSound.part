@@ -28,7 +28,7 @@ private theorem walk_split (m : Masks) (left : List ℕ) (b : ℕ) (right : List
     walk m s a (left ++ b :: right) =
       (before m s a left).2 &&& (m.edge (before m s a left).1 b &&& after m b right) := by
   induction left generalizing s a with
-  | nil => simp [before, walk, walks_after, Nat.and_assoc]
+  | nil => simp [before, after, walks_after]
   | cons x xs ih => simpa only [List.cons_append, walk, before] using ih (s &&& m.edge a x) x
 
 private theorem before_ends (m : Masks) (xs : List ℕ) (a b s : ℕ) :
@@ -95,8 +95,10 @@ theorem bySplit_sound (m : Masks) (check : ℕ → List ℕ → Bool)
   have hk : key < 1024 := listBits_lt low (fun j hj =>
     List.mem_range.mp (hp'.mem_iff.mp (List.mem_append_left _ hj)))
   obtain ⟨pl,ph⟩ := split_perms low high hp'
-  have lenlo : (splitLists key).1.length = 5 := by simpa only [← pl.length_eq] using hl5
-  have lenhi : (splitLists key).2.length = 5 := by simpa only [← ph.length_eq] using hh5
+  change low.Perm (splitLists key).1 at pl
+  change high.Perm (splitLists key).2 at ph
+  have lenlo : (splitLists key).1.length = 5 := pl.length_eq.symm.trans hl5
+  have lenhi : (splitLists key).2.length = 5 := ph.length_eq.symm.trans hh5
   have cin := cert ⟨key,hk⟩
   change (if (splitLists key).1.length != 5 || (splitLists key).2.length != 5 then true else _) = true at cin
   simp only [lenlo, lenhi, bne_self_eq_false, Bool.false_or, Bool.false_eq_true, if_false] at cin
@@ -110,7 +112,7 @@ theorem bySplit_sound (m : Masks) (check : ℕ → List ℕ → Bool)
     simp [hl5] at hx
     omega
   have hrow := List.all_eq_true.mp (List.all_eq_true.mp cin a ha) xs
-    (by simpa only [lenx] using mem_permOrders xs _ pin)
+    (by simpa only [lenx, splitLists] using mem_permOrders xs _ pin)
   have ph' : (f::t).Perm (splitLists key).2 := by simpa only [fy] using ph
   have plen : t.length = 4 := by
     have hx := congrArg List.length fy
