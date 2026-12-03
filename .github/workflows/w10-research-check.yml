@@ -1,0 +1,114 @@
+name: W10 research lemma check
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/PrefixCover.lean
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w10-recovery-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CHECK: research/math-fleet/workers/w10/checker
+      RESEARCH: research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Check out the exact request and archived installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/checker/
+            /research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Check out the pinned official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a863f1f4d19cd28d108a7c9d19934c556da2caff
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            statements
+            reductions
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact research lemma and pinned statement
+        run: |
+          set -euo pipefail
+          test "$(git -C checker rev-parse HEAD)" = a863f1f4d19cd28d108a7c9d19934c556da2caff
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          mkdir -p results formal/OMAStatements
+          cp checker/statements/oeis-a353709.lean formal/OMAStatements/S_oeis_a353709.lean
+          cp "evidence/$RESEARCH/PrefixCover.lean" formal/PrefixCover.lean
+          printf '\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' >> formal/lakefile.toml
+          printf '\n#check OMA.A353709PrefixCover.three_mask_cover_before\n#check OMA.A353709PrefixCover.prefix_three_mask_cover\n#print axioms OMA.A353709PrefixCover.three_mask_cover_before\n#print axioms OMA.A353709PrefixCover.prefix_three_mask_cover\n' >> formal/PrefixCover.lean
+          sha256sum "evidence/$RESEARCH/PrefixCover.lean" > results/source.sha256
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+          cp checker/statements/oeis-a353709.lean results/pinned-statement.lean
+          cp "evidence/$RESEARCH/PrefixCover.lean" results/PrefixCover.lean
+      - name: Restore the same pinned toolchain used by the w10 recovery job
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan --version > results/elan-version.txt
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
+          cp formal/lake-manifest.json results/
+      - name: Compile and audit research lemmas offline
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w10-research-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,work,out} "$RUNNER_TEMP/w10-research-out"
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$base/$name"; done
+          tar -C "$base" -cf - . | docker import - w10-research-rootfs:local > /dev/null
+          checker_rc=0
+          timeout -k 20 3300 docker run --rm --init --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/evidence:/evidence:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/formal/.git:$PWD/formal/.git:ro" \
+            -v "$PWD/formal/.lake/packages:$PWD/formal/.lake/packages:ro" -v "$RUNNER_TEMP/w10-research-out:/out:rw" \
+            -e HOME=/tmp -e LANG=C.UTF-8 \
+            -e PATH="$toolchain/bin:/usr/bin:/bin" -e EVIDENCE_COMMIT="$GITHUB_SHA" \
+            -w "$PWD/formal" w10-research-rootfs:local bash \
+            "/evidence/$CHECK/research-run.sh" > results/compile-console.log 2>&1 || checker_rc=$?
+          printf '%s\n' "$checker_rc" > results/research.exit
+          cp -a "$RUNNER_TEMP/w10-research-out/." results/
+          python3 -I "evidence/$CHECK/research-receipt.py" results
+          test "$checker_rc" = 0
+          jq -e '.kind == "research_lemma_compile" and .kernel_compile_success == true and .axioms_allowed == true and .full_root_accepted == false' results/research-receipt.json
+      - name: Preserve checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-research-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
