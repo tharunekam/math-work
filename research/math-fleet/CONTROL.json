@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T04:18:22.017043Z",
-      "op": "finish",
-      "revision": 870,
-      "run_id": "w07-20261203-reviewed-notes-pr-a1",
-      "target": null,
-      "worker": "w07"
-    },
-    {
       "at": "2026-12-03T04:20:09.764727Z",
       "op": "heartbeat",
       "revision": 871,
@@ -815,9 +807,17 @@
       "run_id": "w09-20261203-2e5e7e862e5e-new-math",
       "target": "mo-121687",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-03T07:54:31Z",
+      "op": "record",
+      "revision": 970,
+      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
+      "target": "oeis-a354457",
+      "worker": "w08"
     }
   ],
-  "revision": 969,
+  "revision": 970,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5382,7 +5382,59 @@
         "worker_generation": 11
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "3152506c920db7440af5914a2b169a746038f71b",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a354457.lean",
+            "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+            "target_id": "oeis-a354457"
+          },
+          "independent_review": {
+            "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/83989ffec27e0109f97c7f319bac64ae5a7d9b02/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/3152506c920db7440af5914a2b169a746038f71b/independent-review.json",
+            "reviewer_id": "root/proof_package_recovery",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/83989ffec27e0109f97c7f319bac64ae5a7d9b02/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/3152506c920db7440af5914a2b169a746038f71b/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "fb72162b93fbe7a50ddbea840625c4cba123f4e7",
+            "head_sha": "3152506c920db7440af5914a2b169a746038f71b",
+            "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/83989ffec27e0109f97c7f319bac64ae5a7d9b02/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/3152506c920db7440af5914a2b169a746038f71b/verdict.json",
+            "verdict": "accepted"
+          },
+          "publication_batch": {
+            "base": "main",
+            "branch": "oma/batch-a354457",
+            "fork_repository": "tharunekam/open-math-agents",
+            "input_equivalence_ref": "https://github.com/tharunekam/math-work/blob/83989ffec27e0109f97c7f319bac64ae5a7d9b02/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/single-head-source-review.json",
+            "intent_ref": "https://github.com/tharunekam/math-work/blob/83989ffec27e0109f97c7f319bac64ae5a7d9b02/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/durablepublicationintent.json",
+            "local_execution_head_sha": "3152506c920db7440af5914a2b169a746038f71b",
+            "local_execution_on_submission_head_completed": false,
+            "nonce": "67d7b20e904b6698edbb7de1797ef7f7",
+            "note": "The local checker accepted the recorded execution head. The existing submission head has identical proof, registered statement, whole tools/data trees and toolchain pins. No local verdict is asserted for the interrupted/deferred run on the submission head; canonical CI must provide that head's acceptance.",
+            "repository": "lefttosolve2/open-math-agents",
+            "status": "prepared_existing_branch",
+            "submission_head_sha": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1"
+          }
+        },
+        "owner": "w08",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T07:54:31Z"
+      }
     },
     "oeis-a374068": {
       "generation": 1,
@@ -5875,7 +5927,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:53:57.890751Z",
+  "updated_at": "2026-12-03T07:54:31Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
