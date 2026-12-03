@@ -1,0 +1,35 @@
+name: W01 public GraphQL read probe
+on:
+  push:
+    branches:
+      - research/math-fleet/w01
+    paths:
+      - .github/workflows/w01-public-read-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Read one pinned public prerequisite through GraphQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          set +e
+          gh api graphql -f query='query { repository(owner: "lefttosolve2", name: "open-math-agents") { nameWithOwner object(expression: "23b319aa7cb0fa9f941803bea6081166e41a0c57:reductions/oeis-a187142.R1.lean") { oid } } rateLimit { remaining resetAt } }' > results/probe.json 2> results/probe.stderr
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > results/exit-code.txt
+          cat results/probe.json
+          if test "$rc" -ne 0; then cat results/probe.stderr; exit "$rc"; fi
+          python3 -c 'import json; d=json.load(open("results/probe.json")); assert not d.get("errors"); assert d["data"]["repository"]["nameWithOwner"]=="lefttosolve2/open-math-agents"; assert d["data"]["repository"]["object"]["oid"]=="73e9bccd0ffaddc0ebbf26d0bf2025a11c71e5a8"; print("Authorized public prerequisite read verified")'
+      - name: Preserve read-only probe evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w01-public-graphql-probe
+          path: results/
