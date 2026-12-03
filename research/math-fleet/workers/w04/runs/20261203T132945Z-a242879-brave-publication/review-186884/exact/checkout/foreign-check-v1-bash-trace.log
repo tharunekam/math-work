@@ -1,0 +1,218 @@
++ set -uo pipefail
++ FILE=proofs/oeis-a242879.R1.H1.lean
++++ dirname tools/check.sh
+++ cd tools/..
+++ pwd
++ ROOT=/workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout
++ '[' -n /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/foreign-check-v1-verdict.json ']'
++++ dirname /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/foreign-check-v1-verdict.json
+++ cd /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout
+++ pwd
+++ basename /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/foreign-check-v1-verdict.json
++ OUT=/workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/foreign-check-v1-verdict.json
++ FC=/workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures
++ [[ '' == --batch-lint-result ]]
+++ python3 -I /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/tools/lint.py proofs/oeis-a242879.R1.H1.lean /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/data/catalog.json
++ LINT='{"file": "proofs/oeis-a242879.R1.H1.lean", "type": "step", "problem": "oeis-a242879.R1.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a242879_R1", "errors": [], "target": "OMA.R_oeis_a242879_R1.H1", "prerequisite": "reductions/oeis-a242879.R1.lean", "needsReduction": "oeis-a242879.R1"}'
++ LINT_OK=0
++ '[' 0 -ne 0 ']'
++ [[ '' == --batch-lint-only ]]
++ '[' -n '' ']'
+++ field imports
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "proofs/oeis-a242879.R1.H1.lean", "type": "step", "problem": "oeis-a242879.R1.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a242879_R1", "errors": [], "target": "OMA.R_oeis_a242879_R1.H1", "prerequisite": "reductions/oeis-a242879.R1.lean", "needsReduction": "oeis-a242879.R1"}' imports
++ MODULE=OMAReductions.R_oeis_a242879_R1
+++ field theorem
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "proofs/oeis-a242879.R1.H1.lean", "type": "step", "problem": "oeis-a242879.R1.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a242879_R1", "errors": [], "target": "OMA.R_oeis_a242879_R1.H1", "prerequisite": "reductions/oeis-a242879.R1.lean", "needsReduction": "oeis-a242879.R1"}' theorem
++ THM=OMA.solution
+++ python3 -I -c 'import json;print(json.load(open("/workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/data/catalog.json"))["meta"]["upstreamCommit"])'
++ WANT=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+++ git -C /workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures rev-parse HEAD
++ HAVE=9097e2f90e66d2f6244209cb1c07f7120d17ec53
++ '[' 9097e2f90e66d2f6244209cb1c07f7120d17ec53 = 9097e2f90e66d2f6244209cb1c07f7120d17ec53 ']'
++ cd /workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures
++ configure_library reductions OMAReductions
++ local source=/workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/reductions library=OMAReductions
++ [[ -d /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/reductions ]]
++ mkdir -p OMAReductions
++ python3 -I -c '
+import sys
+lib = sys.argv[1]
+opts = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+globs = "globs = [\"%s.+\"]" % lib
+text = open("lakefile.toml", encoding="utf-8").read()
+if "name = \"%s\"" % lib not in text:
+    text += "\n[[lean_lib]]\nname = \"%s\"\n%s\n%s\n" % (lib, globs, opts)
+elif globs + "\n" + opts not in text:
+    text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+else:
+    sys.exit(0)
+open("lakefile.toml", "w", encoding="utf-8").write(text)
+' OMAReductions
++ configure_library statements OMAStatements
++ local source=/workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/statements library=OMAStatements
++ [[ -d /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/statements ]]
++ mkdir -p OMAStatements
++ python3 -I -c '
+import sys
+lib = sys.argv[1]
+opts = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+globs = "globs = [\"%s.+\"]" % lib
+text = open("lakefile.toml", encoding="utf-8").read()
+if "name = \"%s\"" % lib not in text:
+    text += "\n[[lean_lib]]\nname = \"%s\"\n%s\n%s\n" % (lib, globs, opts)
+elif globs + "\n" + opts not in text:
+    text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+else:
+    sys.exit(0)
+open("lakefile.toml", "w", encoding="utf-8").write(text)
+' OMAStatements
++ [[ OMAReductions.R_oeis_a242879_R1 != Mathlib ]]
++ [[ OMAReductions.R_oeis_a242879_R1 != FormalConjectures.* ]]
++ STAGING_ARGS=()
++ [[ '' == 1 ]]
+++ timeout 60 lean --run /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/tools/oma_stage.lean /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout OMAReductions.R_oeis_a242879_R1
++ STAGING_LOG=
+++ field type
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "proofs/oeis-a242879.R1.H1.lean", "type": "step", "problem": "oeis-a242879.R1.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a242879_R1", "errors": [], "target": "OMA.R_oeis_a242879_R1.H1", "prerequisite": "reductions/oeis-a242879.R1.lean", "needsReduction": "oeis-a242879.R1"}' type
++ TYPE=step
++ '[' OMAReductions.R_oeis_a242879_R1 '!=' Mathlib ']'
+++ timeout 1200 lake build OMAReductions.R_oeis_a242879_R1
++ LOG='⚠ [8706/8707] Replayed OMAStatements.S_oeis_a242879
+warning: OMAStatements/S_oeis_a242879.lean:32:8: declaration uses `sorry`
+Build completed successfully (8707 jobs).'
++ SUB=OMASubmission_18.lean
+++ python3 -I -c 'import json,sys;print(" ".join(json.loads(sys.argv[1]).get("skipAxiomsOf") or []))' '{"file": "proofs/oeis-a242879.R1.H1.lean", "type": "step", "problem": "oeis-a242879.R1.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a242879_R1", "errors": [], "target": "OMA.R_oeis_a242879_R1.H1", "prerequisite": "reductions/oeis-a242879.R1.lean", "needsReduction": "oeis-a242879.R1"}'
++ SKIP=
+++ python3 -I -c '
+import json, sys
+d = json.loads(sys.argv[1]); t = d.get("target") or ""; th = d.get("theorem") or ""; ty = d.get("type")
+if not t or not th or ty == "statement":
+    sys.exit()
+root = ("type_of% @_root_." + t[len("type_of% @"):]) if t.startswith("type_of% @") else ("_root_." + t)
+if ty == "reduction":
+    ns = th[: -len(".main")]
+    chain = "".join("_root_.%s.H%d → " % (ns, i) for i in range(1, len(d.get("hypotheses") or []) + 1))
+    print("example : %s%s := _root_.%s" % (chain, root, th))
+elif d.get("skipAxiomsOf"):
+    print("example : _root_.%s = _root_.OMA.answer → %s := _root_.%s" % (d["skipAxiomsOf"][0], root, th))
+elif th.endswith(".disproof"):
+    print("example : ¬ (%s) := _root_.%s" % (root, th))
+else:
+    print("example : %s := _root_.%s" % (root, th))
+' '{"file": "proofs/oeis-a242879.R1.H1.lean", "type": "step", "problem": "oeis-a242879.R1.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a242879_R1", "errors": [], "target": "OMA.R_oeis_a242879_R1.H1", "prerequisite": "reductions/oeis-a242879.R1.lean", "needsReduction": "oeis-a242879.R1"}'
++ GUARD='example : _root_.OMA.R_oeis_a242879_R1.H1 := _root_.OMA.solution'
+++ head -c 16 /dev/urandom
+++ od -An -tx1
+++ tr -d ' \n'
++ NONCE=OMA_AUDIT_ffab11412b33f260bff677209afc3b3f
++ ROOT_SKIP=
++ '[' -n '' ']'
++ cat /workspace/scratch/3a0c62df6bd8/w04-browser-reconcile/review-186884/exact/checkout/proofs/oeis-a242879.R1.H1.lean
++ printf '\n%s\n#print "%s"\n#print axioms _root_.%s\n' 'example : _root_.OMA.R_oeis_a242879_R1.H1 := _root_.OMA.solution' OMA_AUDIT_ffab11412b33f260bff677209afc3b3f OMA.solution
++ OPTS=()
++ case "$TYPE" in
+++ wc -l
++ case "$TYPE" in
++ AUDIT_LINE=205
+++ cat OMASubmission_18.lean.lines
+++ echo 0 0
++ INSERTED='0 0'
++ rm -f OMASubmission_18.lean.lines
++ ERR=OMASubmission_18.stderr
+++ timeout 1800 lake env lean --json OMASubmission_18.lean
++ MSGS='{"caption":"","data":"OMA_AUDIT_ffab11412b33f260bff677209afc3b3f","endPos":{"column":6,"line":204},"fileName":"OMASubmission_18.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":204},"severity":"information"}
+{"caption":"","data":"'\''OMA.solution'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":205},"fileName":"OMASubmission_18.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":205},"severity":"information"}'
++ RC=0
+++ printf '%s\n' '{"caption":"","data":"OMA_AUDIT_ffab11412b33f260bff677209afc3b3f","endPos":{"column":6,"line":204},"fileName":"OMASubmission_18.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":204},"severity":"information"}
+{"caption":"","data":"'\''OMA.solution'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":205},"fileName":"OMASubmission_18.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":205},"severity":"information"}'
+++ python3 -I -c '
+import json, os, sys
+sub, (after, added) = sys.argv[2], map(int, sys.argv[3].split())
+out = []
+for line in os.fsdecode(sys.stdin.buffer.read()).split("\n"):
+    try:
+        m = json.loads(line)
+        text, sev = m["data"], m["severity"]
+        if m.get("caption"):
+            text = m["caption"] + ":\n" + text
+        if sev != "information":
+            line = m["pos"]["line"]
+            if added and m["fileName"] == sub and line >= after + added:
+                line -= added
+            text = "%s:%d:%d: %s: %s" % (m["fileName"], line, m["pos"]["column"], sev, text)
+    except (ValueError, KeyError, TypeError):
+        text = line
+    out.append(text[:-1] if text.endswith("\n") else text)
+while out and not out[-1]:
+    out.pop()
+try:
+    err = open(sys.argv[1], "rb").read()
+except OSError:
+    err = b""
+if err:
+    out.append(os.fsdecode(err))
+sys.stdout.buffer.write(os.fsencode("\n".join(out)))
+' OMASubmission_18.stderr OMASubmission_18.lean '0 0'
++ LOG='OMA_AUDIT_ffab11412b33f260bff677209afc3b3f
+'\''OMA.solution'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ rm -f OMASubmission_18.lean OMASubmission_18.stderr
++ '[' 0 -eq 124 ']'
++ '[' 0 -ne 0 ']'
++ SCAN_RC=0
++ printf '%s\n' 'OMA_AUDIT_ffab11412b33f260bff677209afc3b3f
+'\''OMA.solution'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ grep -aE '(^|:)[0-9]+:[0-9]+: error'
++ SCAN_RC=1
++ case "$SCAN_RC" in
++ '[' step = statement ']'
+++ printf %s '{"caption":"","data":"OMA_AUDIT_ffab11412b33f260bff677209afc3b3f","endPos":{"column":6,"line":204},"fileName":"OMASubmission_18.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":204},"severity":"information"}
+{"caption":"","data":"'\''OMA.solution'\'' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":205},"fileName":"OMASubmission_18.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":205},"severity":"information"}'
+++ python3 -I -c '
+import json, os, re, sys
+lines, thm, nonce, sub = os.fsdecode(sys.stdin.buffer.read()).split("\n"), sys.argv[1], sys.argv[2], sys.argv[3]
+audit_line = int(sys.argv[4])
+def message(line):
+    try:
+        m = json.loads(line)
+    except ValueError:
+        return None
+    return m if isinstance(m, dict) and isinstance(m.get("data"), str) else None
+def at(m, line):
+    # an information message of the given line of the compiled file, from the command that starts there
+    pos = m.get("pos")
+    return (m.get("fileName") == sub and m.get("severity") == "information" and not m.get("caption")
+            and isinstance(pos, dict) and pos.get("line") == line and pos.get("column") == 0)
+marks = [i for i, line in enumerate(lines)
+         if (m := message(line)) and m["data"] == nonce and at(m, audit_line - 1)]
+if len(marks) != 1:
+    print("NOAX"); sys.exit()
+# Exactly one report-shaped line after the marker (other messages, such as linter warnings, may come in between),
+# and it is a message of the audit command.
+shaped = re.compile(r"depends? on (any )?axioms")
+reports = [line for line in lines[marks[0] + 1:] if shaped.search((message(line) or {}).get("data", line))]
+if len(reports) != 1:
+    print("NOAX"); sys.exit()
+m = message(reports[0])
+if not m or not at(m, audit_line):
+    print("NOAX"); sys.exit()
+quoted_thm = re.escape("\x27" + thm + "\x27")
+report = m["data"].rstrip()
+if re.fullmatch(quoted_thm + r" does not depend on any axioms", report):
+    print("OK"); sys.exit()
+r = re.fullmatch(quoted_thm + r" depends on axioms: \[([^\]]*)\]", report)
+if not r:
+    print("NOAX"); sys.exit()
+ax = {a.strip() for a in r.group(1).replace("\n", " ").split(",") if a.strip()}
+bad = ax - {"propext", "Classical.choice", "Quot.sound"}
+print("OK" if not bad else "BAD " + ", ".join(sorted(bad)))
+' OMA.solution OMA_AUDIT_ffab11412b33f260bff677209afc3b3f OMASubmission_18.lean 205
++ AX=OK
++ case "$AX" in
++ emit accepted 'kernel accepted; axioms within propext, Classical.choice, Quot.sound' 'OMA_AUDIT_ffab11412b33f260bff677209afc3b3f
+'\''OMA.solution'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ local 'L=OMA_AUDIT_ffab11412b33f260bff677209afc3b3f
+'\''OMA.solution'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ '[' 116 -le 6000 ']'
++ python3 -I -c 'import json,sys; d=json.loads(sys.argv[1]); d.update(verdict=sys.argv[2], reason=sys.argv[3], log=sys.argv[4][-6000:]); print(json.dumps(d, ensure_ascii=False))' '{"file": "proofs/oeis-a242879.R1.H1.lean", "type": "step", "problem": "oeis-a242879.R1.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_oeis_a242879_R1", "errors": [], "target": "OMA.R_oeis_a242879_R1.H1", "prerequisite": "reductions/oeis-a242879.R1.lean", "needsReduction": "oeis-a242879.R1"}' accepted 'kernel accepted; axioms within propext, Classical.choice, Quot.sound' 'OMA_AUDIT_ffab11412b33f260bff677209afc3b3f
+'\''OMA.solution'\'' depends on axioms: [propext, Classical.choice, Quot.sound]'
++ exit 0

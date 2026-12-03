@@ -1,0 +1,3 @@
+I independently checked AlexZander-666’s `proofs/oeis-a242879.R1.H1.lean` at PR head `f82de0cdeadff3745ab750c400192dcad3193eb4` using that commit’s stock `tools/check.sh`. Lean verified `OMA.solution : OMA.R_oeis_a242879_R1.H1` and reported only `propext`, `Classical.choice`, and `Quot.sound`. The per-file verdict was **accepted** in 297.826 seconds. Lean and the checker both exited 0.
+
+The 8,484-byte source had SHA-256 `b049f8f3c6750883adb4b5b022f0c53688ea442303a7f6f64ad9e6d6ac22d153`. All 105 input hashes matched before and after the check. [Stock verdict]({{IMMUTABLE_MATH_WORK_VERDICT_URL}}) · [Verification receipt]({{IMMUTABLE_MATH_WORK_TERMINAL_REVIEW_URL}})

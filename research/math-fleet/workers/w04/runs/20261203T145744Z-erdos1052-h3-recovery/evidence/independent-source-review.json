@@ -1,0 +1,84 @@
+{
+  "reviewed_at": "2026-12-03T15:02:08.685751+00:00",
+  "role": "independent source, mathematics and stock static policy review",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
+  "actual_candidate_head": "b83912ab83aefeb9ba89d40977a37cfcef6e4d66",
+  "actual_candidate_base": "b580ac3369b1bdf1d8c0606ac8365817d646aa72",
+  "original_author": "parker-spec",
+  "original_pr": "https://github.com/lefttosolve2/open-math-agents/pull/108944",
+  "original_pr_head": "655cbfaa612130e3a86a518ca88b1ad0aec80a26",
+  "original_disposition": "Closed before the defining reduction reached main. Prior message invited a new PR after its prerequisite merged. No mathematical or kernel rejection of these proof bytes was reported in that message.",
+  "recovery_credit": "Unmodified Parker-spec proof from #108944. Attribute the mathematics and complete source to parker-spec and W04 verification/recovery separately.",
+  "candidate_records": {
+    "git_blob": "842159e2f3c82cd74ea028bdf4c43f8f0d5d7acf",
+    "sha256": "c1b93e13b996fa2ab6e5442e7478d5fcfad9d9d500759775fd67fa9137f20360",
+    "bytes": 8318,
+    "lines": 139,
+    "same_bytes_as_original_pr": true
+  },
+  "prerequisite": {
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.lean",
+    "git_blob": "79cfc7fb5976ff4ead8b3f1fd9e04758c11f7b2b",
+    "source_sha256": "44b9cf90a75345fcb14bb5f34c95fc80915eaefbb02c97050fce5fa28b1350cf",
+    "physical_reviewed_immutable_bytes": true
+  },
+  "root_reduction": {
+    "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+    "blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+    "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "reused_lemmas": [
+      "prod_primeFactors_pow_self",
+      "prod_eq_two_mul"
+    ],
+    "first_lemma_line": 161,
+    "second_lemma_line": 266
+  },
+  "stronger_type_comparison": {
+    "canonical_closing_conjunction_equal_modulo_whitespace_and_one_outer_parenthesis": true,
+    "normalized_conjunction_sha256": "db8a64bd569d7d88925b20365c12e4bece124294a3e1ff516080da83cc9094fa",
+    "stronger_assumption": "IsUnitaryPerfect n alone, which gives n>0 and its proper unitary divisor sum.",
+    "specialization": "The canonical H3 quantifies a set S and imposes its membership/cardinality and location properties plus constraints on the 2-adic valuation and prime divisors. OMA.solution introduces these assumptions and returns exactly abund_cross_card hn, whose conjunction agrees word for word with the canonical conclusion."
+  },
+  "mathematics": {
+    "evenness": "For odd positive n, each 1+p^e in its unitary divisor product is even, so 2^omega(n) divides 2n. Comparison of valuations gives omega(n)≤1. The empty factorization would give 1=2n. A single prime factor gives n=p^e≥2 and 1+n=2n, a contradiction.",
+    "rational_identity": "The products over all prime powers of (1+p^e) and p^e are 2n and n. Their ratio is 2, since n>0. Removing the nonzero factor for 2 leaves 2·2^v/(2^v+1); positivity justifies every division.",
+    "cross_divisibility": "q^e divides n and hence 2n. Factor the latter product into 1+q^e and all other terms, then cancel the coprime factor 1+q^e against q^e by their consecutive-integer gcd.",
+    "weighted_count": "The 2-adic valuation of 2n is v+1. Its factor 1+2^v is odd (v≥1). Each remaining factor 1+p^e contributes at least 1, at least 2 for e=1 and p≡3 mod 4, and at least 3 for e=1 and p≡7 mod 8. The mod-8 class lies in the mod-4 class, accounting for both extra weights. Sum over the odd prime factors.",
+    "nonvacuity_check": "The stronger result applies to the positive unitary perfect n=6 independent of all S hypotheses. The odd factor set is {3}; the ratio is 4/3 on both sides, 3 divides 3, and the weighted count 1+1+0 equals v2(6)+1=2.",
+    "root_placeholder_is_not_used": "The FormalConjectures file contains a placeholder proof of even_of_isUnitaryPerfect. The candidate independently proves 2∈n.primeFactors and never refers to that placeholder or the root finiteness conjecture. Its two explicit ancestor lemmas have ordinary proof bodies. The transitive forbidden-axiom audit is still the separate official checker job."
+  },
+  "policy": {
+    "imported_modules": [
+      "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R3_H3_R1_H2_R1"
+    ],
+    "declarations": [
+      "two_mem_pf",
+      "abund_cross_card",
+      "OMA.solution"
+    ],
+    "source_scan": "No placeholder, axiom declaration, unsafe evaluation, metaprogram, trust override or file action found; uses ordinary arithmetic and Finset tactics.",
+    "stock_lint_sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+    "stock_checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+    "stock_lint_exit": 0,
+    "stock_lint_result": {
+      "file": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3.lean",
+      "type": "step",
+      "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R3_H3_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R3_H3_R1_H2_R1.H3",
+      "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.lean",
+      "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1"
+    },
+    "stock_lint_receipt_sha256": "c8b9f58d844680e49a4292e8f9632751925ba28457308b4f7bccfeea9709f1dc",
+    "static_outcome": "pass",
+    "fc_1052_source_sha256": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+    "official_checker_run_by_this_reviewer": false,
+    "actual_kernel_axioms_or_acceptance_observed_by_this_reviewer": false
+  },
+  "scope": "No candidate, dependency or checkout source was changed. No Lean compilation, submission, external claim or remote edit in this review."
+}
