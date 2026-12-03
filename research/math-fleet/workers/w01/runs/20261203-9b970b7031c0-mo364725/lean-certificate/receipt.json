@@ -1,0 +1,68 @@
+{
+  "observed_at_utc": "2026-12-03T17:10:12.408991+00:00",
+  "scope": "Reusable integral chain certificates for the registered finite simplicial notions; no proof or refutation of the MO question.",
+  "author": "w01 support, artifact_ready",
+  "source": {
+    "path": "/tmp/w01-dec3-nexts/mo-364725.lean",
+    "sha256": "ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c",
+    "bytes": 3000
+  },
+  "definition_span_sha256": "d475c5a0710faa72ff51e6c1866f1ae6b227138348a7d4506889aecc25b1af26",
+  "exact_verbatim_definition_span": true,
+  "helper": {
+    "path": "/workspace/scratch/9b970b7031c0/work/mo364725/lean-certificate/Bridge.inc",
+    "sha256": "9303b09f45bb1542a95fdb70af1ddcb078e62213d863e27493811126024ef2ca",
+    "bytes": 4685
+  },
+  "replays": [
+    {
+      "input": {
+        "path": "/workspace/scratch/9b970b7031c0/work/mo364725/lean-certificate/Focused.lean",
+        "sha256": "418e11f66d6ea9dc958eef275c0f7c9cc78ea76780845c3bad6c48644e82d6ea",
+        "bytes": 6407
+      },
+      "command": "lean-runtime/run-v2 lean work/mo364725/lean-certificate/Focused.lean",
+      "exit": 0,
+      "log": {
+        "path": "/workspace/scratch/9b970b7031c0/work/mo364725/lean-certificate/focused.log",
+        "sha256": "e165ab5ce5c8c67ef6aad965d886d982d5a5f001cad4708cf456179092c55c81",
+        "bytes": 380
+      },
+      "axiom_audit": [
+        "'W01MO364725.fill_from_columns' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W01MO364725.acyclic_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W01MO364725.acyclic_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W01MO364725.not_acyclic_of_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "input": {
+        "path": "/workspace/scratch/9b970b7031c0/work/mo364725/lean-certificate/IntervalExample.lean",
+        "sha256": "d7cf120f36dd599fc5a5f31f6366aa94c491524e032e035eabccf2a26ffed2d5",
+        "bytes": 7401
+      },
+      "command": "lean-runtime/run-v2 lean work/mo364725/lean-certificate/IntervalExample.lean",
+      "exit": 0,
+      "log": {
+        "path": "/workspace/scratch/9b970b7031c0/work/mo364725/lean-certificate/interval.log",
+        "sha256": "d9debb64293d6aeb2ed16ee8659a92167159bd222b9a7ba8019ce28c4b6edc96",
+        "bytes": 220
+      },
+      "axiom_audit": [
+        "'W01MO364725.IntervalExample.interval_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'W01MO364725.IntervalExample.disconnected_not_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "verified": "Focused-import Lean kernel diagnostics using the exact literal definition span, not unmodified official check.sh",
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "examples": [
+    "The interval with two vertices and one edge is acyclic, certified by finite contraction matrices.",
+    "The disconnected two-vertex complex has a nonboundary 0-cycle detected modulo 2."
+  ],
+  "no_shared_cache_changes": true
+}
