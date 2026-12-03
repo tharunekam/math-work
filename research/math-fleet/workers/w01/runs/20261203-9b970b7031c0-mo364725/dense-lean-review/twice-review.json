@@ -1,0 +1,31 @@
+{
+  "verdict": "pass",
+  "reviewer_id": "artifact_ready",
+  "scope": "twice_dense_extension with missing n-subsets <= 2*(m-n). Locally compiled sufficient condition; no hosted verdict or unrestricted proof.",
+  "review_relationship": "Previously authored DenseParity, general elementary expansion, and reused R1 chain/free-pair helpers. Did not author Stopping, Lower or DenseTwice; independently audited sources and receipts without recompilation.",
+  "canonical_statement_git_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+  "canonical_check": "Exact IsComplex, HasDim, signed integral sgn/bd, IsChain, Acyclic bodies match canonical bytes. Conclusion matches the original modulo whitespace. Ground type, vertex and dimension hypotheses all match. Only additional premise is the displayed density bound.",
+  "modules": {
+    "GeneralExpansion.lean": "a2584f88d87c15c239da69cc071317822b1b9333cf667b4307e97a87763f0631",
+    "Dense.lean": "f3bd542c447581865492a143a0ae41f1d81df4899617e679975cb79db4f729b4",
+    "DenseParity.lean": "c592904edb80d8050cd341b87ba25d1108d26d349fc2ce44d6f0e82cbb2688ac",
+    "Stopping.lean": "008ec718eda54004df93af5f71279de0d43ba326d35226148db2cca231751572",
+    "Lower.lean": "21e6e5d0304adf54cf46dcc78ea53cd8be95e1cd0811fdf031a6ded140633fea",
+    "DenseTwice.lean": "405041f7c2a14c26bc2aa654137e99e556b0ad7ab8e875390581cafb97379694"
+  },
+  "verification": {
+    "raw_exit": 0,
+    "strict_separate_module_replay": 0,
+    "kernel_report": [
+      "'W01MO364725.DenseTwice.twice_dense_extension' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "manifest_files_verified": 18,
+    "check_scope": "strict local Lean kernel check, separate modules using canonical definition bodies and pinned R1 helper bodies; no hosted verdict"
+  },
+  "reasoning": [
+    "Dimension one follows directly from all singletons. A finite maximal extension exists among the actual original complexes containing X. It inherits the input density bound by inclusion.",
+    "Two different missing lower faces force at least 2(m-n)+1 missing ridges because their one-vertex-enlargement families overlap at most once. A remaining missing lower face admits a free expansion, which maximality excludes. No lower-completeness premise is passed to the final theorem.",
+    "Once the lower skeleton is complete, maximality forces stopping. A coface with >=3 absent facets forces at least two additional ridges for each vertex outside, contradicting the density cap. A unique absent facet is incompatible with stopping, ruling out odd incidence at every coface.",
+    "Integral acyclicity and complete lower rank imply some odd coface for each missing ridge, via signed boundary, integral filling, and mod-two evaluation. This contradicts stopping. No mod-two weakening was substituted."
+  ]
+}
