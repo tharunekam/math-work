@@ -1,0 +1,63 @@
+{
+  "utc": "2026-12-03T20:44:52.596581+00:00",
+  "verdict": "PASS",
+  "author": "multi_prime",
+  "independent_reviewer": "canonical_live",
+  "reviewer_relationship": "Reviewer previously worked on two-factor Moore joins and reviewed the older two-factor signed-forest construction. The multifactor arithmetic, graph partition, source, and producer replay were authored by multi_prime. This reviewer wrote a separate actual-facet and product-graph verification.",
+  "proof_sha256": "b5eb92a09acace9734766a50c1f68d91c980fc44c9580181763de0480cee06ac",
+  "source_manifest_sha256": "d69d3d0f65955232df5978a568c06cf788b1c294fe7230a0b485e64c935a792c",
+  "original_recorded_replay_sha256": "b001b1572a235aacd3d3614b128d835123d7efab2f00029347c6ea06b0e6f17a",
+  "original_replay_source_sha256": "ed2bab71996ced82913e1cadce7f073bf96e8bc6640d976e5ad7204ea547d106",
+  "theorem_scope": "Standard triangulated mapping cones of the positive degree coverings of a circle, k≥2, collective gcd(d_i)=1. Ordinary mathematical restricted-family result for the original; does not solve all inputs.",
+  "checks": {
+    "input_integral_acyclicity": "Each prime misses at least one degree. The chain tensor for the join is then acyclic over that field. Since the finite homology is finitely generated, UCT excludes both free and prime-torsion integral reduced homology.",
+    "arithmetic": "Subtraction of a smaller positive entry from a larger preserves positivity and gcd, decreasing the sum. Terminal all-ones vector follows from the collective gcd. Reversing elementary row additions on the identity produces a nonnegative U with determinant +1 and specified row sums. Any singleton-supported column is primitive, so its only entry is one.",
+    "connected_shells": "Nearest unvisited mark paths add exactly one mark; their new vertices form a path. A one-axis shell of singleton quota is connected. For a multi-axis shell, its fixed-new-coordinate slabs are connected. All slabs on different axes intersect and a slab on another axis bridges slabs on the same axis. The first box is connected, quota columns are nonempty, and growth exhausts the marks in every fiber. Extending into unmarked product vertices cannot change counts.",
+    "ordinary_factor_rows": "After excluding the bottom seam, the regular ridge graph of each oriented disk or terminal annulus is connected. Taking all factor vertices in contiguous blocks gives consistent join signs. A regular ridge from one factor supplies an actual difference row after facet signs. Every chosen bottom-edge row has its d_i incidences with one sign; fixing all other factors at unmarked triangles yields distinct actual marked fibers.",
+    "global_apex": "The terminal cap vertex is the one global chart apex. Each apex-containing original join facet has exactly one off-apex ridge and these rows are pairwise distinct. Terminal upper boundary edges are excluded from regular selections. Every other chosen ridge either contains a full terminal cylinder triangle or a terminal interior/bottom edge, so it survives all cap pivots. Restoring cap units gives a block triangular matrix. Remaining global cone units cannot duplicate an old column; an apex cone top has only its own coordinate and hence any already-used one has its coordinate among the cap pivots.",
+    "full_acyclic_extension": "Forest elimination identifies all vertices within each connected product part over the integers. The remaining branch rows are U. Appending the remaining cone coordinates gives an integral basis of ambient top-cycle boundaries. The full lower skeleton kills all lower reduced homology and old top faces remain, ensuring exact dimension."
+  },
+  "independent_computation": {
+    "original_frozen_replay_exact_byte_match": true,
+    "independent_method": "Oriented actual cylinder and cap triangles, independent high-index rooted growth, retraction of unused vertices per factor, full sparse Cartesian adjacency components via scipy, exact 3-by-3 Laplace determinant",
+    "factor_active_complex_sizes": [
+      54,
+      90,
+      90
+    ],
+    "ordinary_coherent_factor_edges": [
+      72,
+      120,
+      90
+    ],
+    "independent_shell_sizes": [
+      44616,
+      66054,
+      326730
+    ],
+    "connected_components": 3,
+    "common_sign_branch_counts": [
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        5,
+        2,
+        3
+      ],
+      [
+        7,
+        2,
+        6
+      ]
+    ],
+    "active_join_facets": 437400,
+    "old_facets": 656100,
+    "cap_pivots": 218700,
+    "forest_edges_needed": 437397,
+    "residual_determinant": 1
+  },
+  "interpretation": "Original deterministic producer replay reproduced byte-for-byte. Independent product shell vertex counts differ, as expected from different choices, and produce the same signed unit conclusion. The 656100-square determinant is certified by its integer elementary decomposition, not evaluated densely. No Lean run or hosted acceptance is claimed."
+}
