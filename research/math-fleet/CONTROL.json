@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T22:24:46Z",
-      "op": "record",
-      "revision": 765,
-      "run_id": "interactive-w05-20261201T2134Z-a114786",
-      "target": "oeis-a114786.R1.H1",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-01T22:26:30Z",
       "op": "record",
       "revision": 766,
@@ -815,9 +807,17 @@
       "run_id": "interactive-w01-prime-archive-20261203T034112Z",
       "target": "research-mo-512339-prime-cyclic",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-03T03:52:55Z",
+      "op": "record",
+      "revision": 865,
+      "run_id": "interactive-w01-prime-archive-20261203T034112Z",
+      "target": "research-mo-512339-prime-cyclic",
+      "worker": "w01"
     }
   ],
-  "revision": 864,
+  "revision": 865,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5379,10 +5379,53 @@
         "worker_generation": 16
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "archive_merge_sha": "7d53afe4e9b0504108f2e801b3bc6c3275b9521e",
+            "historical_source_head": "112c214b7e5dd7c0a53c874af2e80425f2078c1d",
+            "kind": "research",
+            "path": "research/mo512339/PrimeCyclic.lean",
+            "proof_sha256": "acb05b20319ad0c1fb6e79613a6e0e9b9784674ab2f9e47246a50f00e7f8eca3",
+            "target_id": "research-mo-512339-prime-cyclic"
+          },
+          "independent_review": {
+            "proof_sha256": "acb05b20319ad0c1fb6e79613a6e0e9b9784674ab2f9e47246a50f00e7f8eca3",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/7d53afe4e9b0504108f2e801b3bc6c3275b9521e/research/mo512339/independent-review.md",
+            "reviewer_id": "independent-prime-cyclic-audit-20261203",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "fresh_run_performed": false,
+            "guard_sha256": "f7457fda1fa09d3885530c801e67c3c8c456c62576786a7c2b39fcfc1521b52b",
+            "proof_sha256": "acb05b20319ad0c1fb6e79613a6e0e9b9784674ab2f9e47246a50f00e7f8eca3",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/7d53afe4e9b0504108f2e801b3bc6c3275b9521e/research/mo512339/ci/original-run/result.json",
+            "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46837302565",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "research_archive": {
+            "canonical_acceptance": false,
+            "head_sha": "6bf4faaf22a0d9a0755a0baba3942951dd7bf940",
+            "merge_sha": "7d53afe4e9b0504108f2e801b3bc6c3275b9521e",
+            "merged_at": "2026-12-03T03:51:56Z",
+            "pr_url": "https://github.com/tharunekam/math-work/pull/9"
+          },
+          "scope": "Complete n=2,N=7 prime-modulus cyclic follow-up counterexample; ordinary convolution and unfair0-1polynomialconjecture remain outside this result."
+        },
+        "owner": "w01",
+        "stage": "kernel_checked",
+        "updated_at": "2026-12-03T03:52:55Z"
+      }
     }
   },
-  "updated_at": "2026-12-03T03:51:13Z",
+  "updated_at": "2026-12-03T03:52:55Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
