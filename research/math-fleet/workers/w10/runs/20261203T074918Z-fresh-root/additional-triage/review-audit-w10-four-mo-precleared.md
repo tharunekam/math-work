@@ -1,0 +1,12 @@
+# Four source checks after exact-path preclearance
+
+All four MathOverflow questions were unanswered on their original pages when retrieved. An empty proof-path result did not establish mathematical originality.
+
+| Original question | Exact frozen registration and prior art |
+| --- | --- |
+| [MO256078](https://mathoverflow.net/questions/256078) | An actual finite group with a prescribed regular action on Nielsen fibers, or a refutation. The desk names Ho2ru's exact, standard-axiom refutation on 2 December, as well as a separate metabelian exclusion. The registration is [PR 174103](https://github.com/lefttosolve2/open-math-agents/pull/174103). No competing independent development is appropriate. |
+| [MO301313](https://mathoverflow.net/questions/301313) | The original asks for a polynomial-time procedure to sign the support of an arbitrary binary matrix to total unimodularity. The registration proves only the one-row case. Camion signing followed by binary regular-matroid recognition is the classical general procedure. [Implemented algorithm and references](https://discopt.github.io/cmr/camion.html) |
+| [MO92421](https://mathoverflow.net/questions/92421) | The well-quasi-order of finite plane graphs under embedded minors has been published. The desk also identifies a paper treating the plane-specific formulation. [Medina, Mohar, Salazar](https://arxiv.org/abs/1905.01830) · [Lunel and Maria](https://arxiv.org/abs/2512.04074) |
+| [MO88864](https://mathoverflow.net/questions/88864) | Asks for fixed-scale polynomial lower growth of the required number of colors on Cartesian powers of some bounded-degree graph, with no uniform diameter bound across different powers. The formalization uses the correct sum metric and states the existence half, omitting the subsequent specific question for a binary tree. Dranishnikov and Sapir's revised Section 3, Question 3.9 isolates the analogous problem already for the integer line at scale two. Hex uses a stronger adjacency or a scale growing with dimension. Their corrigendum imposes extra control on cluster diameters for the former exponential-growth claims. A general bounded-degree graph is allowed, but neither choosing expanders nor local tree expansion alone gave a lower bound growing with dimension. No complete proof was obtained. [Primary paper](https://preprints.ihes.fr/storage/ds_.pdf) |
+
+No target was claimed from this list.
