@@ -1,0 +1,77 @@
+namespace MobiusAlignment
+
+open Polynomial
+open scoped Polynomial
+
+theorem sparse_perturb_degree (k : ℕ) (a c : ℂ) :
+    (sparseBase k + C a * X + C c : ℂ[X]).natDegree = k + 4 := by
+  have h₁ : (C a * X : ℂ[X]).natDegree ≤ 1 := by
+    simpa using (natDegree_mul_le (C a) (X : ℂ[X]))
+  have h₂ : (sparseBase k + C a * X).natDegree = k + 4 := by
+    rw [natDegree_add_eq_left_of_natDegree_lt, natDegree_sparseBase]
+    rw [natDegree_sparseBase]
+    omega
+  rw [natDegree_add_eq_left_of_natDegree_lt, h₂]
+  simp [h₂]
+
+theorem sparse_perturb_monic (k : ℕ) (a c : ℂ) :
+    (sparseBase k + C a * X + C c : ℂ[X]).Monic := by
+  rw [Monic, Polynomial.leadingCoeff,
+    sparse_perturb_degree, coeff_add, coeff_add]
+  have h₁ : (C a * X : ℂ[X]).coeff (k+4) = 0 := by
+    apply coeff_eq_zero_of_natDegree_lt
+    apply lt_of_le_of_lt (natDegree_mul_le ..)
+    simp
+  have h₂ : (C c : ℂ[X]).coeff (k+4) = 0 := by simp
+  rw [h₁, h₂, add_zero, add_zero, ← natDegree_sparseBase, coeff_natDegree]
+  exact monic_sparseBase _
+
+/-- Perturbing the linear and constant coefficients only affects terms below
+the leading term of the Gram polynomial. -/
+theorem gram_sparse_perturb_degree (k : ℕ) (a c : ℂ) :
+    (gramOfPolynomial (k+4) (sparseBase k + C a * X + C c)).natDegree = 2*k+4 := by
+  let B := sparseBase k
+  let E : ℂ[X] := C a * X + C c
+  let m : ℂ := (k : ℂ) + 4
+  have hE : E.natDegree ≤ 1 := by
+    apply (natDegree_add_le ..).trans
+    apply max_le
+    · simpa using (natDegree_mul_le (C a) (X : ℂ[X]))
+    · simp
+  have hd : E.derivative = C a := by simp [E, derivative_C_mul_X]
+  have hsplit : gramOfPolynomial (k+4) (B+E) = gramOfPolynomial (k+4) B +
+      (C (m-1) * (2 * C a * B.derivative + C a ^ 2) -
+        C m * E * B.derivative.derivative) := by
+    simp only [gramOfPolynomial, map_add, hd, derivative_C, add_zero]
+    simp only [m, Nat.cast_add, Nat.cast_ofNat]
+    ring
+  have hdB : B.derivative.natDegree = k+3 := by
+    simp [B, natDegree_sparseBase, natDegree_derivative]
+  have hdB₂ : B.derivative.derivative.natDegree = k+2 := by
+    rw [natDegree_derivative, hdB]
+    omega
+  have hC (z : ℂ) (g : ℂ[X]) : (C z * g).natDegree ≤ g.natDegree := by
+    simpa using natDegree_mul_le (C z) g
+  have hpart₁ : (2 * C a * B.derivative : ℂ[X]).natDegree ≤ k+3 := by
+    change (C 2 * C a * B.derivative : ℂ[X]).natDegree ≤ _
+    rw [← map_mul]
+    simpa only [hdB] using hC (2*a) B.derivative
+  have hpart₂ : ((C a : ℂ[X])^2).natDegree ≤ k+3 := by
+    rw [← map_pow]
+    simp
+  have hpart₃ : (C m * E * B.derivative.derivative).natDegree ≤ k+3 := by
+    apply (natDegree_mul_le ..).trans
+    have h := (hC m E).trans hE
+    omega
+  have hsmall : (C (m-1) * (2 * C a * B.derivative + C a ^ 2) -
+        C m * E * B.derivative.derivative).natDegree ≤ k+3 := by
+    refine (natDegree_sub_le ..).trans (max_le ?_ hpart₃)
+    exact (hC _ _).trans ((natDegree_add_le ..).trans (max_le hpart₁ hpart₂))
+  change (gramOfPolynomial (k+4) (B + C a * X + C c)).natDegree = _
+  rw [add_assoc, show C a * X + C c = E by rfl, hsplit, natDegree_add_eq_left_of_natDegree_lt]
+  · exact natDegree_gram_sparseBase k
+  · change _ < (gramOfPolynomial (k+4) (sparseBase k)).natDegree
+    rw [natDegree_gram_sparseBase]
+    omega
+
+end MobiusAlignment

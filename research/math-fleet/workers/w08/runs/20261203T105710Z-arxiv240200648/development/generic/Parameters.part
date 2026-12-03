@@ -1,0 +1,71 @@
+theorem map_nodePoly {S : Type*} [CommRing S] (φ : R →+* S) (x : Fin n → R) :
+    (nodePoly x).map φ = nodePoly (φ ∘ x) := by
+  simp [nodePoly, Lagrange.nodal, Polynomial.map_prod]
+
+theorem map_omitPoly {S : Type*} [CommRing S] (φ : R →+* S) (x : Fin n → R) (i : Fin n) :
+    (omitPoly x i).map φ = omitPoly (φ ∘ x) i := by
+  simp [omitPoly, Lagrange.nodal, Polynomial.map_prod]
+
+theorem map_centeredNumer {S : Type*} [CommRing S] (φ : R →+* S) (x y : Fin n → R) :
+    (centeredNumer x y).map φ = centeredNumer (φ ∘ x) (φ ∘ y) := by
+  simp [centeredNumer, Polynomial.map_sum, map_omitPoly]
+
+theorem map_gram {S : Type*} [CommRing S] (φ : R →+* S) (x : Fin n → R) :
+    (gram x).map φ = gram (φ ∘ x) := by
+  simp [gram, Polynomial.map_sum, map_omitPoly]
+
+theorem map_criticalPoly {S : Type*} [CommRing S] (φ : R →+* S) (x y : Fin n → R) :
+    (criticalPoly x y).map φ = criticalPoly (φ ∘ x) (φ ∘ y) := by
+  simp [criticalPoly, ← Polynomial.derivative_map, map_centeredNumer, map_gram]
+
+def forbiddenPoly (x y : Fin n → R) : R[X] := nodePoly x * centeredNumer x y * gram x
+
+theorem map_forbiddenPoly {S : Type*} [CommRing S] (φ : R →+* S) (x y : Fin n → R) :
+    (forbiddenPoly x y).map φ = forbiddenPoly (φ ∘ x) (φ ∘ y) := by
+  simp [forbiddenPoly, map_nodePoly, map_centeredNumer, map_gram]
+
+def RegularCriticalData (x y : Fin n → ℂ) : Prop :=
+  ((criticalPoly x y).natDegree = 3*n-8 ∧ (criticalPoly x y).Separable ∧
+      IsCoprime (criticalPoly x y) (forbiddenPoly x y)) ∧
+  ((gram x).natDegree = 2*(n-2) ∧ (gram x).Separable ∧ IsCoprime (gram x) (centeredNumer x y))
+
+abbrev ParameterRing (n : ℕ) := MvPolynomial (Fin n ⊕ Fin n) ℝ
+
+def genericX (n : ℕ) (i : Fin n) : ParameterRing n := MvPolynomial.X (.inl i)
+def genericY (n : ℕ) (i : Fin n) : ParameterRing n := MvPolynomial.X (.inr i)
+
+def criticalCertificate (n : ℕ) : ParameterRing n :=
+  goodParameterCertificate (criticalPoly (genericX n) (genericY n))
+    (forbiddenPoly (genericX n) (genericY n)) (3*n-8) *
+  goodParameterCertificate (gram (genericX n)) (centeredNumer (genericX n) (genericY n)) (2*(n-2))
+
+theorem specialize_criticalCertificate (hn : 4 ≤ n) (φ : ParameterRing n →+* ℂ) :
+    φ (criticalCertificate n) ≠ 0 ↔ RegularCriticalData (φ ∘ genericX n) (φ ∘ genericY n) := by
+  let x := genericX n
+  let y := genericY n
+  have hH : ((criticalPoly x y).map φ).natDegree ≤ 3*n-8 :=
+    Polynomial.natDegree_map_le.trans (criticalPoly_natDegree_le hn x y)
+  have hQ : ((gram x).map φ).natDegree ≤ 2*(n-2) :=
+    Polynomial.natDegree_map_le.trans (gram_natDegree_le (by omega) x)
+  rw [criticalCertificate, map_mul, mul_ne_zero_iff,
+    map_goodParameterCertificate_ne_zero_iff φ _ _ _ hH (by omega),
+    map_goodParameterCertificate_ne_zero_iff φ _ _ _ hQ (by omega)]
+  simp only [RegularCriticalData, map_criticalPoly, map_forbiddenPoly, map_gram, map_centeredNumer]
+
+theorem exists_real_certificate_of_witness (hn : 4 ≤ n)
+    (hw : ∃ x y : Fin n → ℂ, RegularCriticalData x y) :
+    ∃ p : ParameterRing n, p ≠ 0 ∧ ∀ x y : Fin n → ℝ,
+      p.eval (Sum.elim x y) ≠ 0 → RegularCriticalData (fun i => x i) (fun i => y i) := by
+  obtain ⟨xw,yw,hw⟩ := hw
+  let ψ : ParameterRing n →+* ℂ := MvPolynomial.eval₂Hom (algebraMap ℝ ℂ) (Sum.elim xw yw)
+  have hx : ψ ∘ genericX n = xw := by funext i; simp [ψ, genericX]
+  have hy : ψ ∘ genericY n = yw := by funext i; simp [ψ, genericY]
+  have hp : ψ (criticalCertificate n) ≠ 0 :=
+    (specialize_criticalCertificate hn ψ).mpr (by simpa [hx,hy] using hw)
+  refine ⟨criticalCertificate n, fun hz => hp (by rw [hz,map_zero]), ?_⟩
+  intro x y hg
+  let φ : ParameterRing n →+* ℂ := (algebraMap ℝ ℂ).comp (MvPolynomial.eval (Sum.elim x y))
+  have hφ : φ (criticalCertificate n) ≠ 0 := by simpa [φ] using hg
+  have hx : (φ ∘ genericX n) = fun i => (x i : ℂ) := by funext i; simp [φ, genericX]
+  have hy : (φ ∘ genericY n) = fun i => (y i : ℂ) := by funext i; simp [φ, genericY]
+  simpa [hx,hy] using (specialize_criticalCertificate hn φ).mp hφ

@@ -1,0 +1,66 @@
+namespace MobiusAlignment
+
+open Polynomial
+open scoped Polynomial
+
+theorem exists_separable_gram (n : ℕ) (hn : 4 ≤ n) :
+    ∃ P : ℂ[X], P.Monic ∧ P.natDegree = n ∧ P.Separable ∧
+      (gramOfPolynomial n P).Separable ∧
+      (gramOfPolynomial n P).natDegree = 2*n-4 := by
+  classical
+  obtain ⟨k, rfl⟩ : ∃ k, n = k+4 := ⟨n-4, by omega⟩
+  let B := sparseBase k
+  have degB : B.natDegree = k+4 := natDegree_sparseBase k
+  have degB₂ : B.derivative.derivative.natDegree = k+2 := by
+    rw [natDegree_derivative, natDegree_derivative, degB]
+    omega
+  have neB₂ : B.derivative.derivative ≠ 0 := by
+    intro h
+    simp [h] at degB₂
+  obtain ⟨a, ha⟩ := (finite_noncoprime_pencil B.derivative 1 B.derivative.derivative
+    (by simp) neB₂).exists_notMem
+  have hB : IsCoprime (B.derivative - C a) B.derivative.derivative := by
+    simpa only [Set.mem_setOf_eq, mul_one, not_not] using ha
+  let A := B + C (-a) * X
+  have hAdeg : A.natDegree = k+4 := by
+    simpa [A, B] using sparse_perturb_degree k (-a) 0
+  have dA : A.derivative = B.derivative - C a := by simp [A, derivative_C_mul_X, sub_eq_add_neg]
+  have ddA : A.derivative.derivative = B.derivative.derivative := by simp [dA]
+  have hAd : IsCoprime A.derivative A.derivative.derivative := by rwa [ddA, dA]
+  let G := gramOfPolynomial (k+4) A
+  let N : ℂ := k+4
+  have hN : N ≠ 0 := by dsimp [N]; exact_mod_cast (by omega : k+4 ≠ 0)
+  have hN' : N-1 ≠ 0 := by
+    dsimp [N]
+    have h : (k:ℂ)+4-1 = ((k+3:ℕ):ℂ) := by push_cast; ring
+    rw [h]
+    exact_mod_cast (by omega : k+3 ≠ 0)
+  have hGdeg : G.natDegree = 2*k+4 := by
+    simpa [G, A, B] using gram_sparse_perturb_degree k (-a) 0
+  have hcop : IsCoprime G (-(C N * A.derivative.derivative)) := by
+    apply (coprime_iff_no_common_root ..).mpr
+    intro z
+    by_cases hz : A.derivative.derivative.eval z = 0
+    · left
+      have hp := ((coprime_iff_no_common_root ..).mp hAd z).resolve_right (not_not.mpr hz)
+      simpa [G, gramOfPolynomial, N, hz, hN', hp] using
+        (mul_ne_zero hN' (pow_ne_zero 2 hp))
+    · right
+      simpa only [eval_neg, eval_mul, eval_C, neg_ne_zero] using mul_ne_zero hN hz
+  have hbad := finite_inseparable_pencil_of_pos_degree A 1 (by simp) (by omega)
+  obtain ⟨c, hG, hc⟩ := exists_separable_pencil_avoiding G _ hcop (by omega) _ hbad
+  have hPsep : (A - C c).Separable := by
+    simpa only [Set.mem_setOf_eq, not_not, mul_one] using hc
+  have hP (c : ℂ) : A - C c = sparseBase k + C (-a) * X + C (-c) := by
+    simp [A, B, sub_eq_add_neg]
+  refine ⟨A-C c, ?_, ?_, hPsep, ?_, ?_⟩
+  · rw [hP]; exact sparse_perturb_monic .. 
+  · rw [hP]; exact sparse_perturb_degree ..
+  · convert hG using 1
+    simp only [G, gramOfPolynomial, map_sub, derivative_C, sub_zero, Nat.cast_add,
+      Nat.cast_ofNat, N]
+    ring
+  · rw [hP, gram_sparse_perturb_degree]
+    omega
+
+end MobiusAlignment

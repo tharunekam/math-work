@@ -1,0 +1,21 @@
+theorem exists_regularCriticalData_of_polynomials (hn : 4 ≤ n) (P L Q H : ℂ[X])
+    (hPm : P.Monic) (hPd : P.natDegree = n) (hPs : P.Separable)
+    (hLd : L.natDegree ≤ n-2)
+    (hQdef : Q = (C (n : ℂ)-1) * P.derivative^2 - C (n : ℂ)*P*P.derivative.derivative)
+    (hHdef : H = C 2 * L.derivative * Q - L * Q.derivative)
+    (hQd : Q.natDegree = 2*(n-2)) (hQs : Q.Separable)
+    (hHd : H.natDegree = 3*n-8) (hHs : H.Separable)
+    (hHP : IsCoprime H P) (hHQ : IsCoprime H Q) (hHL : IsCoprime H L) :
+    ∃ x y : Fin n → ℂ, RegularCriticalData x y := by
+  obtain ⟨x,hx,hP⟩ := exists_nodes_of_separable_monic P hPm hPs hPd
+  obtain ⟨y,hL⟩ := exists_centeredNumer_eq (by omega) x hx L hLd
+  have hQ : gram x = Q := by rw [gram_identity, hP, hQdef]
+  have hH : criticalPoly x y = H := by rw [criticalPoly, hL, hQ, hHdef]
+  have hQL : IsCoprime Q L := by
+    obtain ⟨a,b,hab⟩ := hHQ
+    refine ⟨a * C 2 * L.derivative + b, -(a * Q.derivative), ?_⟩
+    rw [hHdef] at hab
+    linear_combination hab
+  refine ⟨x,y,?_⟩
+  rw [RegularCriticalData, forbiddenPoly, hH, hP, hL, hQ]
+  exact ⟨⟨hHd, hHs, (hHP.mul_right hHL).mul_right hHQ⟩, hQd, hQs, hQL⟩

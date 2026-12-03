@@ -1,0 +1,18 @@
+theorem exists_nodes_of_separable_monic (P : ℂ[X]) (hm : P.Monic) (hs : P.Separable)
+    (hd : P.natDegree = n) : ∃ x : Fin n → ℂ, Function.Injective x ∧ nodePoly x = P := by
+  classical
+  let s := P.roots.toFinset
+  have hcard : Fintype.card s = n := by
+    rw [Fintype.card_coe, Multiset.toFinset_card_of_nodup (Polynomial.nodup_roots hs),
+      ← (IsAlgClosed.splits P).natDegree_eq_card_roots, hd]
+  let e : Fin n ≃ s := (Fintype.equivFinOfCardEq hcard).symm
+  let x : Fin n → ℂ := fun i => (e i).val
+  refine ⟨x, Subtype.val_injective.comp e.injective, ?_⟩
+  calc
+    nodePoly x = ∏ i : s, (X - C (i : ℂ)) :=
+      Fintype.prod_equiv e _ _ (fun _ => rfl)
+    _ = ∏ z ∈ s, (X - C z) := Finset.prod_coe_sort _ _
+    _ = P := by
+      rw [(IsAlgClosed.splits P).eq_prod_roots_of_monic hm]
+      change (s.val.map (fun z => (X : ℂ[X]) - C z)).prod = _
+      rw [show s.val = P.roots by exact (Multiset.toFinset_val _).trans (Polynomial.nodup_roots hs).dedup]

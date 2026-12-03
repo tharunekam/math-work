@@ -1,0 +1,95 @@
+namespace MobiusAlignment
+
+open Polynomial
+open scoped Polynomial
+
+theorem exists_separable_critical (Q P : ℂ[X]) (D : ℕ) (hD : 2 ≤ D)
+    (hQ : Q.natDegree = 2*D) (hSep : Q.Separable) (hP : P ≠ 0) :
+    ∃ L : ℂ[X], L.natDegree = D ∧
+      (pencilCritical L Q).natDegree = 3*D-2 ∧
+      (pencilCritical L Q).Separable ∧ IsCoprime (pencilCritical L Q) P ∧
+      IsCoprime (pencilCritical L Q) Q ∧ IsCoprime (pencilCritical L Q) L := by
+  classical
+  obtain ⟨s, hs, hsdeg⟩ := exists_shift_full_degree Q D hD hQ
+  let T : ℂ[X] := X-C s
+  let M := T^D
+  let H := pencilCritical M Q
+  have hTdeg : T.natDegree = 1 := by simp [T]
+  have degM : M.natDegree = D := by simp [M, natDegree_pow, hTdeg]
+  have dM : M.derivative = C (D:ℂ) * T^(D-1) := by
+    simp [M, T, derivative_pow, mul_comm, mul_left_comm]
+  have factor : H = T^(D-1) * (C ((2*D:ℕ):ℂ)*Q - T*Q.derivative) := by
+    have hM : M = T^(D-1) * T := by rw [← pow_succ]; congr 1; omega
+    dsimp only [H, pencilCritical]
+    rw [dM, hM]
+    push_cast
+    ring
+  have degH : H.natDegree = 3*D-2 := by
+    rw [factor, natDegree_mul]
+    · rw [natDegree_pow, hTdeg, hsdeg]
+      omega
+    · apply pow_ne_zero
+      simp [T]
+    · intro hzero
+      change (_ - T * _).natDegree = _ at hsdeg
+      rw [hzero, natDegree_zero] at hsdeg
+      omega
+  have hHQ : IsCoprime H (-Q.derivative) := by
+    apply (coprime_iff_no_common_root ..).mpr
+    intro z
+    by_cases hz : Q.derivative.eval z = 0
+    · left
+      have hqz : Q.eval z ≠ 0 :=
+        ((coprime_iff_no_common_root ..).mp hSep z).resolve_right (not_not.mpr hz)
+      have htz : z-s ≠ 0 := fun h => hs ((sub_eq_zero.mp h) ▸ hz)
+      have hDn : (D:ℂ) ≠ 0 := by exact_mod_cast (by omega : D ≠ 0)
+      simp [H, pencilCritical, hz, dM, T, hDn, htz, hqz]
+    · right; simpa using hz
+  let badP := {b : ℂ | ¬ IsCoprime (H - C b * (-Q.derivative)) P}
+  let badQ := {b : ℂ | ¬ IsCoprime (M - C b * 1) Q}
+  let badL := {b : ℂ | ¬(M - C b * 1).Separable}
+  have hfP : badP.Finite := finite_noncoprime_pencil _ _ _ hHQ hP
+  have hfQ : badQ.Finite := finite_noncoprime_pencil _ _ _ (by simp) hSep.ne_zero
+  have hfL : badL.Finite := finite_inseparable_pencil_of_pos_degree _ _ (by simp) (by omega)
+  obtain ⟨b, hHsep, hb⟩ := exists_separable_pencil_avoiding H _ hHQ (by omega)
+    ((badP ∪ badQ) ∪ badL) ((hfP.union hfQ).union hfL)
+  let L := M - C b
+  have hconst : pencilCritical L Q = H - C b * (-Q.derivative) := by
+    simp only [L, H, pencilCritical, map_sub, derivative_C, sub_zero]
+    ring
+  have copP : IsCoprime (pencilCritical L Q) P := by
+    rw [hconst]
+    by_contra h
+    exact hb (Or.inl (Or.inl h))
+  have copQ : IsCoprime L Q := by
+    by_contra h
+    exact hb (Or.inl (Or.inr (by simpa [badQ, L] using h)))
+  have sepL : L.Separable := by
+    by_contra h
+    exact hb (Or.inr (by simpa [badL, L] using h))
+  refine ⟨L, ?_, ?_, hconst.symm ▸ hHsep, copP, ?_, ?_⟩
+  · change (M - C b).natDegree = D
+    rw [natDegree_sub_eq_left_of_natDegree_lt, degM]
+    simp [degM]; omega
+  · rw [hconst, natDegree_sub_eq_left_of_natDegree_lt, degH]
+    have hb₁ := natDegree_mul_le (C b) (-Q.derivative)
+    simp only [natDegree_C, zero_add, natDegree_neg, natDegree_derivative, hQ] at hb₁
+    omega
+  · apply (coprime_iff_no_common_root ..).mpr
+    intro z
+    by_cases hz : Q.eval z = 0
+    · left
+      have hx := ((coprime_iff_no_common_root ..).mp copQ z).resolve_right (not_not.mpr hz)
+      have hy := ((coprime_iff_no_common_root ..).mp hSep z).resolve_left (not_not.mpr hz)
+      simp [pencilCritical, hz, hx, hy]
+    · exact Or.inr hz
+  · apply (coprime_iff_no_common_root ..).mpr
+    intro z
+    by_cases hz : L.eval z = 0
+    · left
+      have hx := ((coprime_iff_no_common_root ..).mp copQ z).resolve_left (not_not.mpr hz)
+      have hy := ((coprime_iff_no_common_root ..).mp sepL z).resolve_left (not_not.mpr hz)
+      simp [pencilCritical, hz, hx, hy]
+    · exact Or.inr hz
+
+end MobiusAlignment

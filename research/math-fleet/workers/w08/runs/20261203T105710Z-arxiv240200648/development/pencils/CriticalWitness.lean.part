@@ -1,0 +1,57 @@
+namespace MobiusAlignment
+
+open Polynomial
+open scoped Polynomial
+
+noncomputable def pencilCritical (L Q : ℂ[X]) : ℂ[X] :=
+  C 2 * L.derivative * Q - L * Q.derivative
+
+private theorem natDegree_euler_remainder (Q : ℂ[X]) (m : ℕ) (hm : Q.natDegree = m+1) :
+    (C ((m+1:ℕ):ℂ) * Q - X*Q.derivative).natDegree ≤ m := by
+  let E := C ((m+1:ℕ):ℂ) * Q - X*Q.derivative
+  have hzero : E.coeff (m+1) = 0 := by
+    simp only [E, coeff_sub, coeff_C_mul, coeff_X_mul, coeff_derivative, Nat.cast_succ]
+    ring
+  have U : E.natDegree ≤ m+1 := by
+    refine (natDegree_sub_le ..).trans (max_le ?_ ?_)
+    · simpa [hm] using (natDegree_mul_le (C ((m+1:ℕ):ℂ)) Q)
+    · simpa [natDegree_derivative, hm, Nat.add_comm] using
+        (natDegree_mul_le (X : ℂ[X]) Q.derivative)
+  change E.natDegree ≤ m
+  by_contra! h
+  have he : E.natDegree = m+1 := by omega
+  have hn : E ≠ 0 := by intro hz; simp [hz] at he
+  exact (leadingCoeff_ne_zero.mpr hn) (by simpa only [← coeff_natDegree, he] using hzero)
+
+private theorem exists_shift_full_degree (Q : ℂ[X]) (D : ℕ) (hD : 2 ≤ D)
+    (hQ : Q.natDegree = 2*D) :
+    ∃ s : ℂ, Q.derivative.eval s ≠ 0 ∧
+      (C ((2*D:ℕ):ℂ) * Q - (X-C s) * Q.derivative).natDegree = 2*D-1 := by
+  let j := 2*D-1
+  have hj : j+1 = 2*D := by dsimp [j]; omega
+  have dq : Q.derivative.natDegree = j := by rw [natDegree_derivative, hQ]
+  have hq : Q.derivative ≠ 0 := by
+    exact derivative_ne_zero.mpr (by omega)
+  have hz : Q.derivative.coeff j ≠ 0 := by rw [← dq, coeff_natDegree]; exact leadingCoeff_ne_zero.mpr hq
+  let E : ℂ[X] := C ((2*D:ℕ):ℂ) * Q - X * Q.derivative
+  have hE : E.natDegree ≤ j := by
+    dsimp [E]
+    rw [← hj]
+    exact natDegree_euler_remainder Q j (hQ.trans hj.symm)
+  let forbidden := -E.coeff j / Q.derivative.coeff j
+  obtain ⟨s, hs⟩ := ((finite_setOfPred_isRoot hq).union (Set.finite_singleton forbidden)).exists_notMem
+  have hs₁ : Q.derivative.eval s ≠ 0 := fun hx => hs (Or.inl hx)
+  have hs₂ : s ≠ forbidden := fun hx => hs (Or.inr hx)
+  refine ⟨s, hs₁, ?_⟩
+  have hep : C ((2*D:ℕ):ℂ) * Q - (X-C s) * Q.derivative = E + C s * Q.derivative := by
+    dsimp [E]; ring
+  rw [hep]
+  apply natDegree_eq_of_le_of_coeff_ne_zero
+  · apply (natDegree_add_le ..).trans (max_le hE ?_)
+    simpa only [natDegree_C, zero_add, dq] using natDegree_mul_le (C s) Q.derivative
+  · rw [coeff_add, coeff_C_mul]
+    intro h
+    apply hs₂
+    exact (eq_div_iff hz).mpr (by linear_combination h)
+
+end MobiusAlignment

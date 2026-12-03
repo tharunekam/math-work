@@ -1,0 +1,25 @@
+namespace MobiusAlignment
+
+open Polynomial
+open scoped Polynomial
+
+variable {K : Type*} [Field K] [IsAlgClosed K]
+
+theorem finite_noncoprime_pencil (A B R : K[X]) (hAB : IsCoprime A B) (hR : R ≠ 0) :
+    {c : K | ¬ IsCoprime (A - C c * B) R}.Finite := by
+  classical
+  apply ((Polynomial.finite_setOfPred_isRoot hR).image
+    (fun z : K => A.eval z / B.eval z)).subset
+  intro c hc
+  change ¬ IsCoprime (A - C c * B) R at hc
+  rw [coprime_iff_no_common_root] at hc
+  push_neg at hc
+  obtain ⟨z, hz, hr⟩ := hc
+  simp only [eval_sub, eval_mul, eval_C] at hz
+  have hB : B.eval z ≠ 0 := by
+    intro hzero
+    have hA : A.eval z = 0 := by simpa [hzero] using hz
+    exact ((coprime_iff_no_common_root A B).mp hAB z).elim (· hA) (· hzero)
+  exact ⟨z, hr, (div_eq_iff hB).mpr (sub_eq_zero.mp hz)⟩
+
+end MobiusAlignment
