@@ -1,0 +1,35 @@
+/workspace/scratch/2e5e7e862e5e/mo121687/contraction-lean/TopBinomial.lean:15:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?m.92 + ?m.93).choose ?m.92
+in the target expression
+  L.choose (c + d) * (c + d).choose d = L.choose d * (L - d).choose c
+
+L c d : ℕ
+h₁ : L.choose (c + d) * (c + d).choose c = L.choose c * (L - c).choose d
+h₂ : L.choose (c + d) * (c + d).choose d = L.choose d * (L - d).choose c
+⊢ L.choose c * (L - c).choose d = L.choose d * (L - d).choose c
+/workspace/scratch/2e5e7e862e5e/mo121687/contraction-lean/TopBinomial.lean:43:10: error: mod_cast has type
+  Eq.{1} (L.choose c * (L - c).choose d) (L.choose d * (L - d).choose c)
+but is expected to have type
+  Eq.{u_1 + 1} ↑(L.choose c * (L - c).choose d) ↑(L.choose d * (L - d).choose c)
+/workspace/scratch/2e5e7e862e5e/mo121687/contraction-lean/TopBinomial.lean:46:52: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  b ≥ 0
+  b - e ≥ 1
+  a ≥ 0
+  a - b + e ≤ -1
+  a ≤ 0
+  a + e ≥ 0
+where
+ a := ↑d
+ b := ↑c
+ e := ↑(L - d)
+/workspace/scratch/2e5e7e862e5e/mo121687/contraction-lean/TopBinomial.lean:72:0: warning: automatically included section variable(s) unused in theorem `MO121687.TopHinge.put_sub_call`:
+  [LinearOrder K]
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'MO121687.TopHinge.binMass_gain' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MO121687.TopHinge.put_ge_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]

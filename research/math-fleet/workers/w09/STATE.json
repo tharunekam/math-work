@@ -5,11 +5,11 @@
     "worker_generation": 13,
     "target": "mo-121687",
     "target_generation": 1,
-    "control_head": "524aa35b1105296dcf0ecb35b6acea81fa9339e7",
-    "revision": 1040,
+    "control_head": "917499b6617bdcfbd796637f93fbd5943d512ee9",
+    "revision": 1076,
     "readback_confirmed": true,
-    "heartbeat_at": "2026-12-03T08:55:19.519405Z",
-    "expires_at": "2026-12-03T10:25:19.519405Z"
+    "heartbeat_at": "2026-12-03T09:34:42.685506Z",
+    "expires_at": "2026-12-03T11:04:42.685506Z"
   },
   "active_target": "mo-121687",
   "checkpoint_history": [
@@ -134,6 +134,13 @@
       "previous_active_target": "mo-511399",
       "previous_status": "bounded_search_no_sixth_square_input",
       "previous_next_action": "Commit and verify this exact bounded search; record research and finish the run. Original six-square-input existence problem remains open, no answer submission. Do not repeat the archived ranges or prior board work. Full MO503885 canonical submission179759 remains pending hosted verdict; its complete exact packet and submission receipt are preserved in latest_mo503885_result and previous checkpoint."
+    },
+    {
+      "updated_at": "2026-12-03T09:01:28.907509+00:00",
+      "status": "full_conjecture_research_large_dimensions_proved_remaining_finite_gap",
+      "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z",
+      "mathematical_status": "Original conjecture proved for every n>=42000 in every layer, independently reviewed; all n>=3 common-base degrees<=D/3 proved and reviewed; exact finite n7..16 flows under independent review; full finite gap unresolved",
+      "lean_status": "Complete original one-exceptional rational faces plus scalar convex order and general coefficient recurrence standalone checked; no exact-root Lean theorem"
     }
   ],
   "control_branch": "math-fleet-control",
@@ -380,17 +387,17 @@
     "new_proofs": 0,
     "new_submissions": 0,
     "new_acceptances": 0,
-    "external_claim": "lead; public notes1065564,1065864,1066734 accepted; no active teammates listed",
+    "external_claim": "lead; no active teammates at 09:34; public progress update after this checkpoint",
     "runtime_smoke": "Pinned Lean4.33.1; standalone helper source and axiom audit passed",
     "investigations": [
       "structural decomposition",
       "combinatorial coefficient dominance",
       "exact sparse coefficient search"
     ],
-    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/root/CURRENT_STATUS.md",
-    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z",
-    "mathematical_status": "Original conjecture proved for every n>=42000 in every layer, independently reviewed; all n>=3 common-base degrees<=D/3 proved and reviewed; exact finite n7..16 flows under independent review; full finite gap unresolved",
-    "lean_status": "Complete original one-exceptional rational faces plus scalar convex order and general coefficient recurrence standalone checked; no exact-root Lean theorem",
+    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/root/CURRENT_STATUS.md",
+    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z",
+    "mathematical_status": "Complete original coefficient inequality for every n>=3; all infinite-parameter arguments independently reviewed; exact finite certificates fully reproduced. Formal root check and canonical acceptance still outstanding.",
+    "lean_status": "Standalone coefficient/scalar helpers checked; connected full-root formalization underway in TopOrder, TopHinge, TopKernel and finite certificate modules. No exact-root official checker receipt.",
     "helper": {
       "theorem": "MO121687.CoefficientKernel.coefficient_correct",
       "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
@@ -414,27 +421,38 @@
       "full_original_theorem": false
     },
     "large_dimensions": {
-      "n_at_least": 42000,
+      "n_at_least": 40,
       "all_coefficients": true,
       "mathematical_review": true,
       "Lean_checked": false,
       "official_checker": false,
-      "proof": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/asymptotic-review/improved-cutoff.md",
-      "prerequisite": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/contraction/large-n-anchor.md",
-      "review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/root/improved-cutoff-independent-review.md",
-      "constants": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/root/improved-cutoff-constants-receipt.json",
-      "full_original_theorem": false
+      "proof": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/uniform/UNIFIED_PROOF_MAP.md"
     },
     "finite_dimensions": {
-      "n_from": 7,
-      "n_to": 16,
-      "exact_integer_flow_receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/contraction/finite-exact-receipt.jsonl",
-      "compressed_in": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/exact-computation-records.zip",
-      "independent_review": "in progress",
+      "n_from": 3,
+      "n_to": 39,
+      "paired_flow_dimensions": 33,
+      "positive_edges": 74295,
+      "low_dimension_receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/uniform/low-dimensions-receipt.json",
+      "flow_review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/root/paired-certificates-independent-review.md",
+      "compressed_in": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/exact-computation-records.zip",
+      "independent_review": true,
       "Lean_checked": false
+    },
+    "mathematical_proof_complete": true,
+    "mathematical_proof_reviewed": true,
+    "mathematical_proof_map": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/uniform/UNIFIED_PROOF_MAP.md",
+    "full_root_lean_checked": false,
+    "root_official_checker": false,
+    "top_group_evidence": {
+      "analytic_review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/contraction/review-top-averaging.md",
+      "reference_grids": 2299,
+      "finite_boxes": 6961,
+      "finite_parameter_triples": 402230,
+      "independent_audit": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/finite-final-review/audit.md"
     }
   },
-  "next_action": "Prove or certify the finite dimensions below42000 using a generic dimension recursion, top-block finite averaging, or parametric certificate; complete independent finite-flow audit. Do not call large-n theorem, all two-level cases or scalar Lean helpers a full root solution.",
+  "next_action": "Complete connected all-n Lean proof and verified finite arithmetic, refresh exact canonical target and PRs, run unchanged official checker, independently review matching bytes, then clean [batch] PR and confirm actual merge. Do not restart solved mathematical subproblems or count helper checks as root acceptance.",
   "previous_active_run": {
     "run_id": "interactive-w09-20261202T0438Z-mo503885",
     "worker_generation": 10,
@@ -462,8 +480,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "full_conjecture_research_large_dimensions_proved_remaining_finite_gap",
-  "updated_at": "2026-12-03T09:01:28.907509+00:00",
+  "status": "complete_mathematical_proof_independently_reviewed_full_lean_in_progress",
+  "updated_at": "2026-12-03T09:39:35.040856+00:00",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",

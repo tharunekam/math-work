@@ -1,0 +1,18 @@
+/workspace/scratch/2e5e7e862e5e/mo121687/scalar-lean/ScalarBounds.lean:53:27: error: failed to prove positivity/nonnegativity/nonzeroness
+/workspace/scratch/2e5e7e862e5e/mo121687/scalar-lean/ScalarBounds.lean:55:27: error: linarith failed to find a contradiction
+m : ℕ
+hm : 12 ≤ m
+hm' : 12 ≤ ↑m
+hp : 324 / 2401 ≤ atomZero m
+hp0 : 0 ≤ atomZero m
+hmul : 0 ≤ (↑m + 1) * (atomZero m - 324 / 2401)
+hp2 : 2 ^ 12 ≤ 2 ^ m
+hrec : (2 ^ m)⁻¹ ≤ 1 / 4096
+hdiv : (↑m + 1) / (↑m + 1 - 1) ≤ 2
+a✝ : 4 * (↑m + 1) * atomZero m - 2 ≤ (↑m + 1 - 3) / 2 + 1 / 2 ^ m
+⊢ False
+failed
+'MO121687.Scalar.atomZero_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO121687.Scalar.hinge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO121687.Scalar.hinge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO121687.Scalar.three_large_margins' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
