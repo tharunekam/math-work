@@ -108,6 +108,20 @@ for every `t ≤ A`. Hence every global maximizer `N` of `g_L` exceeds `A`. Its 
 
 Any finite subset of `S` lies below some `A`, proving the proposition and dissociation by the same submultiset argument used in the finite case.
 
+### Quantitative consequence of a first binary departure
+
+This consequence was independently identified by `/root/runtime_audit`.
+
+Suppose `B=2^k` and the first nonbinary denomination is `A=B+r`, with `0<r<B`. Every denomination below `A` is one of `1,2,...,B`, and all those powers of two occur. Then under `UniqueSSR` and unboundedness of `S`,
+
+`f(n) ≤ k` for every nonnegative `n`.
+
+For any positive `L`, a maximizer `N` of `g_L` cannot satisfy `N≥A`. If it did, its unique optimal multiset would contain `A` and every binary denomination appearing in the binary expansion of `A`. That expansion has at least two distinct terms. Replacing those terms by one additional `A` would shorten the representation. Hence every maximizer lies below `A`.
+
+Below `A`, shortest lengths are binary digit sums. All integers less than `A<2B` have digit sum at most `k`: the only number below `2B` with `k+1` set bits is `2B−1`, and it is not less than `A`. Thus every maximizer has length at most `k`. If some `u` had `f(u)>k`, choose `L>u`; then `g_L(u)>Lk`, while every maximizer below `A` has `g_L(N)≤Lk`, a contradiction.
+
+Moreover `f(B−1)=k`, so the global maximum is exactly `k`. Any counterexample to the registered root with first departure in `(2^k,2^(k+1))` would therefore be an additive basis of order at most `k`, with unique shortest representations. This is a necessary condition, not a contradiction: excluding such a basis with unbounded gaps remains necessary.
+
 ## 3. What remains for the registered infinite theorem
 
 Either of the following would finish a new bridge; neither is currently established here:

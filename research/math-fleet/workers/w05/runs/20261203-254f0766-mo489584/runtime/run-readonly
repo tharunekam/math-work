@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Only for pure Lean compilation against prebuilt imports; no builds or check.sh.
+set -euo pipefail
+runtime_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+exec 8</workspace/scratch/993f2fea07fd/lean-env/runtime.lock
+flock --shared --timeout 30 --conflict-exit-code 75 8
+export PATH="$runtime_dir/toolchain/bin:$PATH"
+export OMA_FC="$runtime_dir/formal-conjectures"
+export MATHLIB_NO_CACHE_ON_UPDATE=1
+export TMPDIR=/tmp
+export GIT_OPTIONAL_LOCKS=0
+exec bwrap --sync-fd 8 --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp -- "$@"

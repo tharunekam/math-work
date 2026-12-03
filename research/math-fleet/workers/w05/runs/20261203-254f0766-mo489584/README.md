@@ -40,3 +40,11 @@ Theoretical work now includes two independently reviewed paper arguments: (1) ev
 The finite search received an independent review of every pruning rule and cross-checks of1,141 dynamic-programming queries plus three full small trees. `exhausted` alone does not establish exclusion; empty survivors are also required. The saved B256 summary checks both. New uniform-gap searches suggest the stronger binary-prefix gap bound r after firstextra B+r; this remains conjectural and all finite search must be distinguished from a general proof.
 
 A third shared-runtime lock attempt also exited75 before the compiler started. Auxiliary Lean files remain unchecked; the smoke-test receipt remains only an environment test.
+
+## Formalization checkpoint (2026-12-03, approximately 08:03 UTC)
+
+`formal/MaximumPrinciple.lean` now contains a substantive candidate proof of the reviewed maximum principle, including the explicit cutoff, common shortest representation, and distinct subset sums under the explicit unbounded-length hypothesis. Its exact-definition standalone version and receipt are saved. The first compiler run was still in progress when this snapshot was taken; it had not returned a verdict. Do not count a running or timed-out command as kernel acceptance. The original auxiliary `UniqueSSR.lean` is still separately unchecked.
+
+The independent structural review and proposition interfaces are saved. The first departure A in(2^k,2^(k+1)) forces f(n)<=k by the reviewed maximum principle, while f(2^k-1)=k. The infinite bridge from bounded shortest length to bounded gaps remains open. Two fresh ultra-effort investigators are attacking complementary parts of that precise gap.
+
+Runtime wrappers now explicitly retain their flock descriptor through bubblewrap using `--sync-fd 8`; the hardening receipt records that change. Future checks must use the hardened wrappers. The initial running read-only check predates this wrapper hardening; retain that provenance and do not infer an exclusive build lock from it.
