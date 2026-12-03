@@ -3,23 +3,23 @@
   "worker_id": "w08",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w08",
-  "updated_at": "2026-12-03T14:57:24Z",
+  "updated_at": "2026-12-03T22:11:24.636271+00:00",
   "active_target": "arxiv-2602.07563",
   "status": "active_research_full_general_case_unresolved",
   "active_run": {
-    "expires_at": "2026-12-03T16:21:58Z",
-    "heartbeat_at": "2026-12-03T14:51:58Z",
-    "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
-    "started_at": "2026-12-03T06:58:09Z",
+    "expires_at": "2026-12-03T23:38:45Z",
+    "heartbeat_at": "2026-12-03T22:08:45Z",
+    "run_id": "codex-w08-e63cbe13d461-20261203T2155Z-resume",
+    "started_at": "2026-12-03T22:02:23Z",
     "target": "arxiv-2602.07563",
-    "target_generation": 1,
+    "worker_generation": 12,
     "worker": "w08",
-    "worker_generation": 11,
-    "control_head": "0d456bea97798656fed6183916f69e977d290fb4",
-    "revision": 1322,
+    "target_generation": 2,
+    "control_head": "f215e42c91eaff63fd3a125b99066229fddd3347",
+    "revision": 1474,
     "readback_confirmed": true
   },
-  "previous_checkpoint": "8a5da92f382799d5256f7f1036cfb8aa755db6fb",
+  "previous_checkpoint": "122a650a04e8942948126c455ad4343b5931f527",
   "completed_results": [
     {
       "acceptance_record_commit": "6b9d1ae0aa455f5d6e6624f9ebf21dc9b1585a26",
@@ -603,7 +603,7 @@
       "target": "oeis-a261177.R1.H2",
       "scope": "size-20 lower-bound intermediate step",
       "stage": "official_checked",
-      "publication_status": "central_intake_restored_upstream_pending",
+      "publication_status": "exact_checked_proof_pending_in_other_author_pr",
       "source_commit": "519837d55c70a5c0136b15be53a802b67073dba6",
       "proof_sha256": "b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f",
       "central_intake_pr": "https://github.com/tharunekam/math-work/pull/31",
@@ -611,18 +611,57 @@
       "canonical_pr": null,
       "canonical_merged": false,
       "designated_route": "existing authenticated CLI batch publisher",
-      "receipt": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/followthrough-20261203T1053Z/h2-central-intake-merged.json"
+      "receipt": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/followthrough-20261203T1053Z/h2-central-intake-merged.json",
+      "external_submissions": [
+        {
+          "number": 185392,
+          "author": "AlfredMelson",
+          "opened_utc": "2026-12-02T21:23:03Z",
+          "state": "open",
+          "merged_at": null,
+          "base": "main",
+          "head": "7e0b8e7e9f2d9be3388b8d86b542c3fb7ca24dc2",
+          "changed_path": "proofs/oeis-a261177.R1.H2.lean",
+          "blob": "ff4053cada51627fc3e5d50ce2ab9075d7aa3603",
+          "status": "added",
+          "bytes": 5019,
+          "sha256": "6a93027df295e9eb9b763752ea170e4f846cadad5e16b359c6adecb16ddd34bc",
+          "same_checked_bytes": false,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/185392",
+          "files_api": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/185392/files?per_page=1&page=7"
+        },
+        {
+          "number": 187543,
+          "author": "UberMetroid",
+          "opened_utc": "2026-12-03T18:57:20Z",
+          "state": "open",
+          "merged_at": null,
+          "base": "main",
+          "head": "4de20d7811c78568a0fca5fdf3b01f265dbda4f4",
+          "changed_path": "proofs/oeis-a261177.R1.H2.lean",
+          "blob": "9593b8c5c6b1d1b4224540fee83a7e6d6af2b222",
+          "status": "added",
+          "bytes": 5438,
+          "sha256": "b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f",
+          "same_checked_bytes": true,
+          "attribution_in_body": "Lean formalization by @tharunekam; construction by Markus Sigg",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/187543",
+          "files_api": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/187543/files?per_page=1&page=1"
+        }
+      ],
+      "own_pr_created": false,
+      "central_intake_unchanged": true
     },
     {
       "target": "arxiv-2402.00648",
       "stage": "official_checked",
-      "scope": "complete registered conjecture for every n≥4",
+      "scope": "complete registered conjecture for every n\u22654",
       "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
       "local_checked_head": "19027beeed380258dbd848c3cc2117de1e73d6bb",
       "run_record": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648",
       "official_verdict_path": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/verdict.json",
-      "publication_status": "official_checked_released_to_cli_publisher",
-      "publisher_ready_marker": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/publisher-ready.json",
+      "publication_status": "withheld_competing_exact_pr",
+      "publisher_ready_marker": null,
       "canonical_pr": null,
       "canonical_merged": false,
       "designated_route": "existing authenticated CLI tools/oma_publish.py",
@@ -632,10 +671,48 @@
       "released_at": "2026-12-03T11:54:10Z",
       "desk_released_at": "2026-12-03T11:55:15.722534Z",
       "publisher_discovery": "current unchanged checked_worker_candidates actually yielded exact source from real Git objects",
-      "actual_authenticated_publisher_execution": false
+      "actual_authenticated_publisher_execution": false,
+      "previous_publisher_ready_marker": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/publisher-ready.json",
+      "competing_prs": [
+        {
+          "number": 187177,
+          "author": "MattGaiser",
+          "opened_utc": "2026-12-03T17:46:24Z",
+          "state": "open",
+          "merged_at": null,
+          "base": "main",
+          "head": "6bed9daa2ee62d9264b9d601a1a0b45d1b70a4ed",
+          "changed_path": "proofs/arxiv-2402.00648.lean",
+          "blob": "9b175ad8d0989897d36adfe5455d7af7bde58f06",
+          "status": "added",
+          "bytes": 48532,
+          "sha256": "ef2a058504437d1546bb2b45ea26b5e1e217870c2cf597f14c7646bca2943b7b",
+          "same_checked_bytes": false,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/187177",
+          "files_api": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/187177/files?per_page=1&page=39"
+        },
+        {
+          "number": 187260,
+          "author": "AgenticEdge-CA",
+          "opened_utc": "2026-12-03T18:00:08Z",
+          "state": "open",
+          "merged_at": null,
+          "base": "main",
+          "head": "3087e5f4d24e50566db6ca522724739d7e144d0e",
+          "changed_path": "proofs/arxiv-2402.00648.lean",
+          "blob": "b0e98ef3f7d17dc9fd8dd0dca789e4a77d828dca",
+          "status": "added",
+          "bytes": 65600,
+          "sha256": "3098dcf45ee73563df5b28c2e10e2a24fd8a162e074f1d46583c7475b38dd688",
+          "same_checked_bytes": false,
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/187260",
+          "files_api": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/187260/files?per_page=1&page=3"
+        }
+      ],
+      "checked_proof_and_receipts_preserved": true
     }
   ],
-  "run_record": "research/math-fleet/workers/w08/runs/20261203T145158Z-arxiv260207563",
+  "run_record": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume",
   "evidence": {
     "source": "https://arxiv.org/abs/2602.07563",
     "conjecture": "Conjecture11",
@@ -651,9 +728,9 @@
     "canonical_pr": null,
     "canonical_merged": false,
     "publication_ready_marker": null,
-    "mathematical_progress": "research/math-fleet/workers/w08/runs/20261203T145158Z-arxiv260207563/queue/derivation.md"
+    "mathematical_progress": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/wastlund"
   },
-  "next_action": "Pursue disjoint queue/spectral, analytic log-coefficient, and polynomial-stability attacks on the full Wastlund target; keep live heartbeats and save substantive results. Resume Brave publication only after the conversation supplies the required local browser context. Preserve the existing single CLI publisher handoffs for the complete checked Mobius/A354457 and H2. Record completion only with exact canonical evidence.",
+  "next_action": "Continue disjoint prefix-cumulant and numerator-trace attacks on the full Wastlund conjecture; formalize only proved implications using the pinned runtime. Follow A354457 through the single existing publisher after fresh canonical membership is known; user may run that same prepared publisher. Track the exact H2 proof in PR187543 without duplicate filing. Do not resubmit Mobius while competing proofs are pending.",
   "repository": "tharunekam/math-work",
   "historical_results_note": "Pre-existing result entries are preserved as historical records. A fork merge or research merge is not canonical acceptance; this run claims no new canonical merge.",
   "next_source_review": {
@@ -664,19 +741,37 @@
     "exclude_competing_mo427112": true
   },
   "research_checkpoint": {
-    "run": "research/math-fleet/workers/w08/runs/20261203T145158Z-arxiv260207563",
-    "manifest": "archive-manifest.json",
-    "scope": "Full Wastlund arbitrary-size zero-free disk conjecture remains unproved. New queue and spectral representations plus exact recurrence checks are research only.",
-    "desk_plan_note": 1101046,
-    "worker_generation": 11,
-    "target_generation": 1
+    "run": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume",
+    "manifest": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/archive-manifest.json",
+    "target": "arxiv-2602.07563",
+    "worker_generation": 12,
+    "target_generation": 2,
+    "full_solution_obtained": false,
+    "target_lean_checked": false,
+    "paper_results": [
+      "positive queue representation",
+      "all-rectangle k=4,5,6 exact Hurwitz certificates",
+      "independent k=5 arithmetic replay",
+      "explicit cubic rectangular disk",
+      "all-parameter smaller analytic disk",
+      "square growing disk with independent audit"
+    ],
+    "prior_work_credit": [
+      "Johan Wastlund",
+      "IbnouT desk notes1118101/1118439",
+      "prior Gaussian limit and sampler"
+    ],
+    "limitations": "Partial results and Python exact arithmetic are not a proof of the full target or a Lean verdict."
   },
   "publication_monitor": {
-    "source": "research/math-fleet/workers/w08/runs/20261203T1410Z-reselection/publication/exact-canonical-monitor.json",
-    "a354_fork_tree_write": "ReadTimeout; exact object readback InternalError; no branch or PR change",
-    "last_browser_attempt": "User confirmed extension connected; tool still lacked originating conversation context and exposed no tabs.",
-    "single_cli_handoffs_preserved": true,
-    "canonical_completion_claimed": false
+    "receipt": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/publication/publication-reconciliation.json",
+    "a354457_packet": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/publication/A354457-handoff.md",
+    "a354457_current_canonical_membership": "unverified: HTTP429 and native fetch timeout",
+    "mobius_ready_marker_removed_due_to_competing_exact_prs": true,
+    "h2_exact_source_in_upstream_pr": 187543,
+    "h2_upstream_pr_author": "UberMetroid",
+    "canonical_completion_claimed": false,
+    "brave": "new originating message still returned missing browser context before any tabs"
   },
   "previous_target_checkpoint": {
     "target": "arxiv-2609.07551",
