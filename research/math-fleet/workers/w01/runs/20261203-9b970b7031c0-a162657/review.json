@@ -1,0 +1,28 @@
+{
+  "target": "oeis-a162657.R1.H1.R1.H2",
+  "reviewer_id": "independent-mathematical-source-reviewer",
+  "reviewed_at_utc": "2026-12-03T06:53:59.083001+00:00",
+  "verdict": "pass",
+  "scope": "Independent source and proof inspection of the exact H2 dependency",
+  "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
+  "checker_repository_commit": "f708c6717880edbf799350a04cad219a45585209",
+  "required_import": "OMAReductions.R_oeis_a162657_R1_H1_R1",
+  "theorem": "OMA.solution",
+  "target_declaration": "OMA.R_oeis_a162657_R1_H1_R1.H2",
+  "proof_constant": "OMA.R_oeis_a162657_R1.sigma_eq",
+  "sources": {
+    "oeis": "https://oeis.org/A162657",
+    "parent_statement": "https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/statements/oeis-a162657.lean",
+    "step": "https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/reductions/oeis-a162657.R1.H1.R1.lean#L28",
+    "existing_bridge": "https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/reductions/oeis-a162657.R1.lean#L184",
+    "mathlib_identity": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/ArithmeticFunction/Misc.lean#L169",
+    "natural_divisors_at_zero": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Divisors.lean#L243"
+  },
+  "edge_cases": {
+    "m=0": "Nat.divisors 0 is empty. Its sum is 0. The arithmetic function sigma 1 also takes the value 0 at 0.",
+    "m=1": "The only divisor is 1. Both sides equal 1."
+  },
+  "proof_dependency_review": "The only proof constant has precisely the required universally quantified type. Its body rewrites by ArithmeticFunction.sigma_one_apply. The reviewed chain does not invoke either upstream main theorem, the open H1, or a placeholder.",
+  "novelty": "Records a known identity as the missing H2 proof. The denominator conjecture and its remaining H1 require separate proofs.",
+  "kernel_status": "Source review only. Use the official checker verdict for the transitive axiom audit."
+}

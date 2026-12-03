@@ -1,0 +1,11 @@
+# Independent source review of A162657.R1.H1.R1.H2
+
+**Source-review verdict** — Pass for the H2 dependency. The reviewed proof has SHA-256 `dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417`.
+
+The OEIS entry defines a sequence through denominators of reciprocal-divisor sums. The upstream conjecture asks for a positive witness for every positive denominator. In the nested reduction, H1 carries the remaining existence problem for integers with at least three distinct prime factors. H2 asks only for equality of the ordinary divisor sum and `ArithmeticFunction.sigma 1 m` for every natural `m`. [OEIS entry](https://oeis.org/A162657) · [Upstream conjecture](https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/statements/oeis-a162657.lean) · [Nested reduction](https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/reductions/oeis-a162657.R1.H1.R1.lean#L28)
+
+The proof imports the module defining H2 and supplies `OMA.R_oeis_a162657_R1.sigma_eq`. Its type matches H2 after unfolding that definition. The parent already proves this lemma by rewriting with `ArithmeticFunction.sigma_one_apply`. Mathlib defines sigma at exponent one as the sum of the first powers of the divisors. The proof chain uses the divisor-sum identity directly and has no dependency on H1 or the conjecture's placeholder. [Parent bridge](https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/reductions/oeis-a162657.R1.lean#L184) · [Mathlib identity](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/ArithmeticFunction/Misc.lean#L169)
+
+The quantifier includes zero. Lean defines `Nat.divisors 0` as the empty finset, so its sum and `sigma 1 0` are both zero. At one, the only divisor is one and both values are one. [Divisors of zero](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/Divisors.lean#L243)
+
+This contribution records an existing identity for reuse by the nested reduction. The official checker supplies the machine verdict and transitive axiom audit separately.
