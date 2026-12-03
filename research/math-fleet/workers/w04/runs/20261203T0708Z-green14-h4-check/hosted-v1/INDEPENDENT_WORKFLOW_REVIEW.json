@@ -1,0 +1,93 @@
+{
+  "reviewer": "/root/publication_audit",
+  "status": "pass_static_review",
+  "scope": "Revised one-target hosted workflow; no workflow, installer, compiler or checker executed by this reviewer.",
+  "draft_files": {
+    ".github/workflows/w04-green14-h4-check.yml": {
+      "sha256": "0ef3a8b1f67642c53f8ef29b37d6e6cfb830d7796e4ab6643f918f863ee8f96d",
+      "git_blob": "c654ae7575e471adf9f1eac751762468327fbe26",
+      "bytes": 6714
+    },
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/hosted-v1/request.json": {
+      "sha256": "b1168d6716a48a496deac03c5d605b1d55e912b45f107d82c1d8a86b1f853738",
+      "git_blob": "ab17bfebfcf0605f7267bc10ee26477c472788ea",
+      "bytes": 6329
+    },
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/hosted-v1/verify.py": {
+      "sha256": "ecb6286819edc3de01cf1d751d98fb530e006d5dba9c83be9200ac9c38550c52",
+      "git_blob": "0e8ff3c8c8203f94449332d49bbafea4a3a347d3",
+      "bytes": 17235
+    }
+  },
+  "blocking_findings": [],
+  "trigger_and_permissions": {
+    "repository": "tharunekam/math-work",
+    "push_branch": "research/math-fleet/w04",
+    "single_changed_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/hosted-v1/request.json",
+    "token_permissions": {
+      "contents": "read"
+    },
+    "isolated_concurrency_group": true,
+    "checkout_credentials_persisted": false,
+    "external_writes": "The workflow uploads its run artifact. No API mutations of a fork, target, or another worker are present."
+  },
+  "proof_and_checker": {
+    "archive_commit": "805feff72737dee8ab246511b2bde25ee2bf2dd3",
+    "proof": {
+      "path": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+      "bytes": 524025,
+      "sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+      "git_blob": "17fb3d1b0eb42446be016e4d8a15c7d5342d22c2",
+      "origin": "source_archive",
+      "canonical_blob_at_pin": null
+    },
+    "official_checker_commit": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+    "official_script": {
+      "sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+      "git_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+      "bytes": 15988
+    },
+    "full_catalog_sha256": "3aca811ce338ddba582cd46aef321c3e9fe165220c77207201d3c25a21e9970e",
+    "ancestor_count": 4,
+    "ancestor_blobs": [
+      "ff267fc434efa0f859a94a8fad21a4bc5b07cc99",
+      "f895eefd72c5b21ac416307cc46073971da5eb63",
+      "2c0a6376e4d2cce51693752cfa4972e207118cfc",
+      "0606a2112a68884673db272b1bc8ec28829c34e0"
+    ],
+    "verified_archive_receipt_hashes": {
+      "evidence/checker-core.json": "a39c3869d304a698c1707cd509d27197acc2644ee15498d5699b5618dc44d611",
+      "evidence/checker-inputs.json": "b0083d0776c9b167e37dc2001d93b3d464ec6187a0bebdaf2c6c53cca90aaf0d"
+    },
+    "policy": "The pin is checked against Git HEAD. The 85 original input records are verified, all catalog data and tools are checked out, and the four canonical reduction files match the required source blobs. The proof is the only file added to the checker checkout."
+  },
+  "runtime": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lock_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "checked_package_count": 9,
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "compiler_verification": "The revised verifier compares the full requested 40-hex commit with a fixed constant and matches the delimited commit in actual Lean version output. The pinned FC manifest and lean-toolchain were independently read and hashed.",
+    "installer": {
+      "commit": "f242bdbdac3723b5d9cca11cf1ecc5bda5da9b85",
+      "blob": "ab8c346be2d665b2c77a6eba0dc2338c43413a9c",
+      "sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+      "bytes": 9823,
+      "manager": "Pinned shell installer downloads the current official Elan manager. The actual manager version is logged."
+    }
+  },
+  "bounds_seconds": {
+    "hosted_job": 4500,
+    "cache_acquisition": 900,
+    "official_invocation_outer": 3150,
+    "canonical_dependency_build": 1200,
+    "canonical_lean_check": 1800
+  },
+  "acceptance_gate": "Only the pinned unmodified tools/check.sh may supply an accepted original verdict. Exit zero, exact lint identities, root-qualified target guard, official acceptance reason, nonce/position-bound official audit, exactly one final axiom report within the three allowed axioms and post-check input/runtime checks are required.",
+  "evidence": "Original official verdict and SHA-256, logs, commands, process exit state, input and runtime snapshots, bootstrap/resource logs, and final SHA256SUMS are archived on normal completion or recoverable failure. A runner cancellation can prevent upload.",
+  "nonblocking_findings": [
+    "An early checker fault may leave result.status as infrastructure_fault if a post-check staged-file validation fails. When a verdict was produced, verdict.json, its SHA-256, official_verdict, and checker exit distinguish this from a mathematical rejection.",
+    "Hosted cache availability, disk and completion within the time bounds remain untested. This review establishes no Lean verdict or upstream acceptance."
+  ]
+}

@@ -1,0 +1,144 @@
+# Adapted from math-work's W10 recovery workflow at f242bdbdac3723b5d9cca11cf1ecc5bda5da9b85.
+name: W04 Green 14 H4 kernel check
+
+on:
+  push:
+    branches:
+      - research/math-fleet/w04
+    paths:
+      - research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/hosted-v1/request.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: math-fleet-w04-green14-h4-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w04'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Record starting runner resources
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/w04-green14-bootstrap"
+          { date -u; nproc; free -b; df -B1 "$GITHUB_WORKSPACE"; } > "$RUNNER_TEMP/w04-green14-bootstrap/start-resources.log"
+
+      - name: Check out this exact verification request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w04-green14-h4-check.yml
+            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/hosted-v1/
+
+      - name: Check out the immutable W04 proof and original checker receipts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 805feff72737dee8ab246511b2bde25ee2bf2dd3
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean
+            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-core.json
+            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-inputs.json
+
+      - name: Check out the archived Elan installer used by W10
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f242bdbdac3723b5d9cca11cf1ecc5bda5da9b85
+          path: installer
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+
+      - name: Check out the pinned unmodified official checker and canonical ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 007c0c6f58b7dec5780920e44b0859e555e7fb6a
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Green14.W_3_15.R1.lean
+            /reductions/Green14.W_3_15.R1.H1.R1.lean
+            /reductions/Green14.W_3_15.R1.H1.R1.H3.R1.lean
+            /reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean
+
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Verify the archived installer and install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/installer/research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh"
+          w04_bootstrap="$RUNNER_TEMP/w04-green14-bootstrap"
+          mkdir -p "$w04_bootstrap"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check | tee "$w04_bootstrap/installer-check.log"
+          sh "$installer" -y --no-modify-path --default-toolchain none 2>&1 | tee "$w04_bootstrap/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$w04_bootstrap/toolchain-install.log"
+          "$HOME/.elan/bin/elan" --version | tee "$w04_bootstrap/elan-version.log"
+
+      - name: Run the one-target check under an exclusive runtime lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/hosted-v1/verify.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --source "$GITHUB_WORKSPACE/source" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --results "$GITHUB_WORKSPACE/results"
+
+      - name: Preserve bootstrap logs and checksum the original evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results/bootstrap"
+          if [ -d "$RUNNER_TEMP/w04-green14-bootstrap" ]; then
+            cp -a "$RUNNER_TEMP/w04-green14-bootstrap/." "$GITHUB_WORKSPACE/results/bootstrap/"
+          fi
+          { date -u; nproc; free -b; df -B1 "$GITHUB_WORKSPACE"; } > "$GITHUB_WORKSPACE/results/final-resources.log"
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          root = Path(os.environ['GITHUB_WORKSPACE']) / 'results'
+          if not (root / 'result.json').exists():
+              import json
+              (root / 'result.json').write_text(json.dumps({
+                  'status': 'infrastructure_fault', 'reason': 'Verifier did not produce an outcome',
+                  'github_sha': os.environ['GITHUB_SHA'], 'github_run_id': os.environ['GITHUB_RUN_ID'],
+                  'proof_sha256': '8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15'
+              }, indent=2) + '\n')
+          lines = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix()
+                   for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS']
+          (root / 'SHA256SUMS').write_text('\n'.join(lines) + '\n')
+          PY
+
+      - name: Upload the actual checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w04-green14-h4-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
