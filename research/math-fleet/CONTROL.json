@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T04:49:29.888537Z",
-      "op": "release_target",
-      "revision": 875,
-      "run_id": "manual-w05-toeplitz-20261203-a850dc3d",
-      "target": "oeis-a203529",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-03T04:50:57.691592Z",
       "op": "acquire",
       "revision": 876,
@@ -815,9 +807,17 @@
       "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
       "target": "oeis-a242802.R1.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-03T08:00:57Z",
+      "op": "record",
+      "revision": 975,
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
+      "target": "oeis-a242802.R1.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 974,
+  "revision": 975,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3899,16 +3899,18 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "ab8eed62b1641bd1432b6704478f97f781180d4c",
+            "head_sha": "cd00e2a1a5a1444c2034649b6aa402904d5e6b62",
             "kind": "exact_target_proof",
             "path": "proofs/oeis-a242802.R1.H1.lean",
             "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
             "target_id": "oeis-a242802.R1.H1"
           },
-          "blockage": "Fork object writes timed out; browser HTTP504; exact fork tree and branch subsequently 404. Complete clean bundle is on math-work for the CLI publisher.",
+          "blockage": "Fork preparation ref verified at clean upstream base; Git data and Contents API writes time out; browser final commit explicitly rejected. Ordinary HTTPS Git dry-run requires unavailable username authentication. User-directed live completion continues after required CLI sign-in.",
           "canonical_accepted": false,
-          "continuation": "https://github.com/tharunekam/math-work/blob/c6485d63825dccee0f3c15b66a6516fe4e8a8e0c/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/submission/CONTINUATION.json",
+          "canonical_publication_authorized": false,
+          "continuation": "https://github.com/tharunekam/math-work/blob/b47e74e4dad03539a19c4c14e78d632d4d6cc287/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/CONTINUATION_PAUSED.json",
           "continuation_paused_by_user": true,
+          "direct_publication_status": "https://github.com/tharunekam/math-work/blob/b47e74e4dad03539a19c4c14e78d632d4d6cc287/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/DIRECT_PUBLICATION_STATUS.json",
           "fork_publication_verified": false,
           "handoff_review": "https://github.com/tharunekam/math-work/blob/c6485d63825dccee0f3c15b66a6516fe4e8a8e0c/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/review/publication-handoff-review.json",
           "independent_review": {
@@ -3930,13 +3932,14 @@
             "sorry_ax": false,
             "statement_guard": true
           },
-          "latest_research_commit": "c6485d63825dccee0f3c15b66a6516fe4e8a8e0c",
+          "latest_research_commit": "b47e74e4dad03539a19c4c14e78d632d4d6cc287",
           "official_local": {
             "checker_revision": "f708c6717880edbf799350a04cad219a45585209",
-            "commit_binding_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/candidate-head-binding.json",
-            "head_sha": "ab8eed62b1641bd1432b6704478f97f781180d4c",
+            "commit_binding_ref": "https://github.com/tharunekam/math-work/blob/b47e74e4dad03539a19c4c14e78d632d4d6cc287/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/candidate-head-binding-a863.json",
+            "head_sha": "cd00e2a1a5a1444c2034649b6aa402904d5e6b62",
             "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
             "report_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/command-receipt.json",
+            "unchanged_inputs_ref": "https://github.com/tharunekam/math-work/blob/b47e74e4dad03539a19c4c14e78d632d4d6cc287/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/official-13-inputs-a863.json",
             "verdict": "accepted",
             "verdict_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/verdict.json"
           },
@@ -3951,6 +3954,7 @@
             "canonical_publication_authorized": false,
             "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
             "purpose": "Prepare exact already-checked proof on an isolated fork branch, verify actual server commit, then rebind before canonical publication.",
+            "result": "Preparation branch exists at base only; exact proof file absent in observed tree. No canonical branch or PR.",
             "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
             "target_generation": 2,
             "worker_generation": 22
@@ -3958,7 +3962,7 @@
         },
         "owner": "w02",
         "stage": "official_checked",
-        "updated_at": "2026-12-03T07:37:54Z"
+        "updated_at": "2026-12-03T08:00:57Z"
       }
     },
     "oeis-a267861.R1.H1": {
@@ -5927,7 +5931,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T08:00:50Z",
+  "updated_at": "2026-12-03T08:00:57Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
