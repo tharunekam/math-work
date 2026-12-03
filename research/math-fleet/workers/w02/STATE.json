@@ -1,17 +1,16 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-12-03T07:28:35Z",
-  "status": "official_checked_publication_handoff",
+  "updated_at": "2026-12-03T08:00:09Z",
+  "status": "official_checked_direct_publication_auth_needed",
   "active_run": {
-    "run_id": "manual-w02-05e0b90a0d8e-20261203",
-    "worker_generation": 21,
-    "target_generation": 1,
-    "started_at": "2026-12-03T06:45:29.221304Z",
-    "phase": "final_handoff_checkpoint_before_worker_finish",
-    "target_lease_released": true
+    "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
+    "worker_generation": 22,
+    "target_generation": 2,
+    "started_at": "2026-12-03T07:35:51Z",
+    "phase": "awaiting_user_cli_authentication_after_fork_file_write_failures"
   },
-  "active_target": null,
+  "active_target": "oeis-a242802.R1.H1",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w02",
   "seed": {
@@ -51,18 +50,18 @@
     "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
     "proof_bytes": 30701,
     "proof_git_blob": "2e414d01cccca823f1b7050ddef8a2af96ac54e8",
-    "candidate_head": "ab8eed62b1641bd1432b6704478f97f781180d4c",
-    "submission_base": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+    "candidate_head": "cd00e2a1a5a1444c2034649b6aa402904d5e6b62",
+    "submission_base": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
     "official_verdict": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/verdict.json",
     "official_command_receipt": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/command-receipt.json",
-    "candidate_head_binding": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/candidate-head-binding.json",
+    "candidate_head_binding": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/candidate-head-binding-a863.json",
     "independent_review": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/review/independent-review.json",
     "canonical_accepted": false,
     "fork_remote_verified": false,
     "pr_url": null,
-    "target_lease_released": true
+    "target_lease_released": false
   },
-  "next_action": "Exact-target hourly continuation or authenticated CLI publisher: read latest packet and live CONTROL, acquire legitimate w02 ownership, reconcile existing branch/PR/main, publish the checked H1 once, and record its actual upstream acceptance. Do not duplicate Delacorte H2, A354457 batch, or MO387302 PR179310.",
+  "next_action": "Complete user-approved GitHub CLI authentication in this active workspace; use ordinary authenticated Git push for the clean checked candidate after current ownership/eligibility checks and exact-head publish intent. Open one canonical [batch] PR and follow actual per-file upstream acceptance. Do not restart an hourly task or treat the empty prep branch as a proof push.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -848,7 +847,7 @@
     "stage": "official_checked",
     "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
     "report": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/REPORT.md",
-    "remaining": "Exact-target hourly continuation or authenticated CLI publisher: read latest packet and live CONTROL, acquire legitimate w02 ownership, reconcile existing branch/PR/main, publish the checked H1 once, and record its actual upstream acceptance. Do not duplicate Delacorte H2, A354457 batch, or MO387302 PR179310."
+    "remaining": "Complete user-approved GitHub CLI authentication in this active workspace; use ordinary authenticated Git push for the clean checked candidate after current ownership/eligibility checks and exact-head publish intent. Open one canonical [batch] PR and follow actual per-file upstream acceptance. Do not restart an hourly task or treat the empty prep branch as a proof push."
   },
   "integration_summary": {
     "existing_proofs_merged": [
@@ -1432,8 +1431,8 @@
     "publication_instructions": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/submission/PUBLISH.md",
     "official_local_verdict": "accepted",
     "independent_review": "pass",
-    "candidate_head": "ab8eed62b1641bd1432b6704478f97f781180d4c",
-    "candidate_parent": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+    "candidate_head": "cd00e2a1a5a1444c2034649b6aa402904d5e6b62",
+    "candidate_parent": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
     "canonical_branch": "math-fleet/proof/e0a038d5fdb1f3bf6a07476c25faf8f0df0e4960b3b24199658cf015e1696ab7",
     "fork_remote_verified": false,
     "pr_url": null,
@@ -1445,14 +1444,20 @@
     "handoff_review": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/review/publication-handoff-review.json",
     "handoff_status": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/submission/HANDOFF_STATUS.json",
     "public_done_note": 1064932,
-    "target_release_control_commit": "06ca027d5a20532e26d497e11a79b65a7bc3ce7e"
+    "target_release_control_commit": "06ca027d5a20532e26d497e11a79b65a7bc3ce7e",
+    "candidate_binding": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/candidate-head-binding-a863.json",
+    "resumed_run_path": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734",
+    "publication_status": "Unmerged; ordinary Git authentication needed after Git data, Contents API and browser save failures.",
+    "prep_branch": "math-fleet/staging/w02-a242802-h1-20261203T0734",
+    "prep_branch_last_verified_head": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+    "hourly_task_enabled": false
   },
   "target_continuation": {
     "title": "Finish A242802 H1 upstream",
     "schedule": "BEGIN:VEVENT\nDTSTART:20261203T072351Z\nRRULE:FREQ=HOURLY\nEND:VEVENT",
     "default_timezone": "America/Chicago",
     "timing_mode": "condition_watch",
-    "enabled_readback": true,
+    "enabled_readback": false,
     "next_run_time": "2026-12-03T01:23:51-06:00",
     "checked_at": "2026-12-03T07:23:34.160Z",
     "target_id": "oeis-a242802.R1.H1",
@@ -1462,6 +1467,8 @@
     "model_selection_verified": false,
     "reasoning_effort_selection_verified": false,
     "disable_after": "Exact H1 accepted and present on canonical upstream main; confirmed official/merge evidence recorded.",
-    "notification": "Only meaningful progress, a new actionable blocker, or confirmed completion; no repeated empty reports."
+    "notification": "Only meaningful progress, a new actionable blocker, or confirmed completion; no repeated empty reports.",
+    "paused_by_user_instruction": true,
+    "paused_at": "2026-12-03T07:35:00Z"
   }
 }
