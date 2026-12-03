@@ -1,0 +1,26 @@
+{
+  "file": "reductions/mo-121687.R2.lean",
+  "type": "reduction",
+  "problem": "mo-121687.R2",
+  "hypotheses": [
+    "∀ (n r : ℕ), 4 ≤ n → r < n →\n    let x : Fin n → MvPolynomial (Fin n) ℚ :=\n      fun k => ∑ i ∈ Finset.univ.filter (fun i => i ≤ k), X i\n    ∀ m, ((∏ i, x i)^r).coeff m ≤\n      (C (1 / (n.choose r : ℚ)) *\n        ∑ T ∈ Finset.univ.powersetCard r, ∏ i ∈ T, (x i)^n).coeff m",
+    "∀ (n : ℕ), 4 ≤ n → n < 40 → ∀ A : Fin n → MvPolynomial (Fin n) ℚ,\n    (∀ i m, 0 ≤ (A i).coeff m) →\n    (∀ i j, i ≤ j → ∀ m, (A i).coeff m ≤ (A j).coeff m) →\n    let rounded := fun S : Finset (Fin n) =>\n      let U : Finset (Fin n) := if S = Finset.univ then ∅ else S\n      let b := 2 * (n - 1 - U.card)\n      (∏ i ∈ U, A i)^2 * (∏ i, A i)^(b/n) *\n        (C (1 / (n.choose (b%n) : ℚ)) *\n          ∑ T ∈ Finset.univ.powersetCard (b%n), ∏ i ∈ T, A i)\n    ∀ m, (C ((1/2 : ℚ)^n) * ∑ S, rounded S).coeff m ≤\n      ((C (1/(n : ℚ)) * ∑ i, A i)^(2*n-2)).coeff m",
+    "∀ (n : ℕ), 40 ≤ n → n ≤ 228 → ∀ A : Fin n → MvPolynomial (Fin n) ℚ,\n    (∀ i m, 0 ≤ (A i).coeff m) →\n    (∀ i j, i ≤ j → ∀ m, (A i).coeff m ≤ (A j).coeff m) →\n    let rounded := fun S : Finset (Fin n) =>\n      let U : Finset (Fin n) := if S = Finset.univ then ∅ else S\n      let b := 2 * (n - 1 - U.card)\n      (∏ i ∈ U, A i)^2 * (∏ i, A i)^(b/n) *\n        (C (1 / (n.choose (b%n) : ℚ)) *\n          ∑ T ∈ Finset.univ.powersetCard (b%n), ∏ i ∈ T, A i)\n    ∀ m, (C ((1/2 : ℚ)^n) * ∑ S, rounded S).coeff m ≤\n      ((C (1/(n : ℚ)) * ∑ i, A i)^(2*n-2)).coeff m",
+    "∀ (n : ℕ), 229 ≤ n → ∀ A : Fin n → MvPolynomial (Fin n) ℚ,\n    (∀ i m, 0 ≤ (A i).coeff m) →\n    (∀ i j, i ≤ j → ∀ m, (A i).coeff m ≤ (A j).coeff m) →\n    let rounded := fun S : Finset (Fin n) =>\n      let U : Finset (Fin n) := if S = Finset.univ then ∅ else S\n      let b := 2 * (n - 1 - U.card)\n      (∏ i ∈ U, A i)^2 * (∏ i, A i)^(b/n) *\n        (C (1 / (n.choose (b%n) : ℚ)) *\n          ∑ T ∈ Finset.univ.powersetCard (b%n), ∏ i ∈ T, A i)\n    ∀ m, (C ((1/2 : ℚ)^n) * ∑ S, rounded S).coeff m ≤\n      ((C (1/(n : ℚ)) * ∑ i, A i)^(2*n-2)).coeff m"
+  ],
+  "module": "OMAReductions.R_mo_121687_R2",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.R_mo_121687_R2.main",
+  "imports": "OMAStatements.S_mo_121687",
+  "errors": [],
+  "target": "type_of% @OMA.S_mo_121687.main",
+  "decl": "OMA.S_mo_121687.main",
+  "prerequisite": "statements/mo-121687.lean",
+  "source_sha256": "3a485384790873030dd901455078fbca9f5c32a9afa7559f0542ecfbb639f9f0",
+  "pinned_statement_sha256": "4c08c8ab522b8853726ea140c928a06a012a1dcef055c7c5ae1b18d490e6a63e",
+  "checker_git_head": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+  "linter_sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+  "compile_status": "lint only; no Lean compilation was run for this illustrative layout"
+}

@@ -1,0 +1,11 @@
+/workspace/scratch/2e5e7e862e5e/mo121687/full-lean/FastSchedule.lean:15:56: error: unsolved goals
+n s g a h : ℕ
+r : Array ℕ
+⊢ (∀ x < h, 0 < weight r x) →
+    ((∀ x < h - 1,
+        n - s + (a + x) < g ∨
+          weight r (x + 1) * ((a + x + 1) * (n - s - (g - (a + x)) + 1)) ≤
+            weight r x * ((s - (a + x)) * (g - (a + x)))) ↔
+      ∀ j < h - 1,
+        g ≤ n - s + (a + j) →
+          weight r (j + 1) * ((a + j + 1) * (n - s - (g - (a + j)) + 1)) ≤ weight r j * ((s - (a + j)) * (g - (a + j))))

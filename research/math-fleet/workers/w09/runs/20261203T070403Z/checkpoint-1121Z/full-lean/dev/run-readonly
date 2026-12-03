@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+runtime_dir=/workspace/scratch/2e5e7e862e5e/lean-runtime
+owner_dir=/workspace/scratch/2e5e7e862e5e/mo121687/full-lean
+peer_dir=/workspace/scratch/993f2fea07fd/lean-env
+exec 8>"$runtime_dir/runtime.lock"
+flock -x 8
+date -u "+%s private ${!#}" >> "$owner_dir/dev/lean-start.log"
+exec 9<"$peer_dir/runtime.lock"
+flock -s 9
+date -u "+%s acquired ${!#}" >> "$owner_dir/dev/lean-start.log"
+export PATH="$peer_dir/lean-4.33.1-linux/bin:$PATH"
+exec bwrap --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp --bind "$owner_dir" "$owner_dir" "$@"

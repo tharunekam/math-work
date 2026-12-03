@@ -1,0 +1,42 @@
+/workspace/scratch/2e5e7e862e5e/mo121687/uniform/PackedArithmetic.lean:102:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H.testBit k
+in the target expression
+  ((enc B n C).testBit (k + (k + 1) * i) && (enc B n fun x => H).testBit (k + (k + 1) * i)) =
+    (enc B n fun x => H).testBit (k + (k + 1) * i)
+
+k n : ℕ
+f h : ℕ → ℕ
+hf : ∀ i < n, f i < 2 ^ k
+hh : ∀ i < n, h i < 2 ^ k
+H : ℕ := 2 ^ k
+B : ℕ := 2 ^ (k + 1)
+C : ℕ → ℕ := fun i => H + f i - h i
+hH : 0 < H
+hB : B = H * 2
+hC : ∀ i < n, C i < B
+he : enc B n C + enc B n h = (enc B n fun x => H) + enc B n f
+he' : (enc B n fun x => H) + enc B n f - enc B n h = enc B n C
+hc : (enc B n C &&& enc B n fun x => H) = enc B n fun x => H
+i : ℕ
+hi : i < n
+hG : (enc (2 ^ (k + 1)) n fun x => H).testBit (k + (k + 1) * i) = H.testBit k
+hs : (enc (2 ^ (k + 1)) n C).testBit (k + (k + 1) * i) = (C i).testBit k
+hbit :
+  ((enc B n C).testBit (k + (k + 1) * i) && (enc B n fun x => H).testBit (k + (k + 1) * i)) =
+    (enc B n fun x => H).testBit (k + (k + 1) * i)
+ht : H.testBit k = true
+⊢ h i ≤ f i
+/workspace/scratch/2e5e7e862e5e/mo121687/uniform/PackedArithmetic.lean:100:29: warning: This simp argument is unused:
+  hG
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.testBit_and, hs] at hbit
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2e5e7e862e5e/mo121687/uniform/PackedArithmetic.lean:100:32: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.testBit_and, hG] at hbit
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

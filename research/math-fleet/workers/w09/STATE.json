@@ -5,11 +5,11 @@
     "worker_generation": 13,
     "target": "mo-121687",
     "target_generation": 1,
-    "control_head": "16c202421c2bb32d1d904dbe50b5493f24e576ee",
-    "revision": 1127,
+    "control_head": "0fa2677a831decd7c5a288e9fbe307accbab935f",
+    "revision": 1153,
     "readback_confirmed": true,
-    "heartbeat_at": "2026-12-03T10:41:58.405002Z",
-    "expires_at": "2026-12-03T12:11:58.405002Z"
+    "heartbeat_at": "2026-12-03T11:18:44.728613Z",
+    "expires_at": "2026-12-03T12:48:44.728613Z"
   },
   "active_target": "mo-121687",
   "checkpoint_history": [
@@ -161,6 +161,11 @@
         "largest_count": 5,
         "full_original_solution": false
       }
+    },
+    {
+      "updated_at": "2026-12-03T10:45:23.988614+00:00",
+      "status": "complete_mathematical_proof_general_lean_theory_checked_finite_certificates_in_progress",
+      "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z"
     }
   ],
   "control_branch": "math-fleet-control",
@@ -172,7 +177,10 @@
     "new_canonical_acceptances": 0,
     "endpoint_dimensions": 35,
     "endpoint_coefficients": 40250,
-    "finite_grid_triples": 410254
+    "finite_grid_triples": 410254,
+    "finite_active_records": 439,
+    "finite_active_intervals": 5618,
+    "finite_active_triples": 165993
   },
   "evidence": {
     "scope": "Bounded research records only. No complete answer or proof submission.",
@@ -407,17 +415,17 @@
     "new_proofs": 0,
     "new_submissions": 0,
     "new_acceptances": 0,
-    "external_claim": "lead; public note1073339; beat10:42 showed no teammates or new notes",
+    "external_claim": "lead; new public progress note1082789; beat11:18 showed no teammates or new notes",
     "runtime_smoke": "Pinned Lean4.33.1; standalone helper source and axiom audit passed",
     "investigations": [
       "structural decomposition",
       "combinatorial coefficient dominance",
       "exact sparse coefficient search"
     ],
-    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/FORMALIZATION_STATUS.md",
-    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z",
+    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/root/FORMALIZATION_STATUS.md",
+    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z",
     "mathematical_status": "Complete original coefficient inequality for every n>=3; all infinite-parameter arguments independently reviewed; exact finite certificates fully reproduced. Formal root check and canonical acceptance still outstanding.",
-    "lean_status": "H1, exact original reduction, top iteration, q1 all-parameter, q0 g>=40, dense q0, dimension4 endpoint, endpoint representation and generic finite-grid/license bridges checked. Conditional exact guarded root checked. Finite endpoint arithmetic, finite reference/coverage reflection, and residual infinite references remain; no full-root official acceptance.",
+    "lean_status": "Exact RootTwo guarded-family reduction checked, conditional on ThreeEndpoints and FiniteMiddleGrids. All infinite branches, n4, general endpoint representation/positivity bridge and fast falling-factorial normalization checked. Full endpoint rollout active, finite packed verifier soundness/numerics/coverage still pending. No exact full-root official verdict or canonical submission.",
     "helper": {
       "theorem": "MO121687.CoefficientKernel.coefficient_correct",
       "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
@@ -471,7 +479,7 @@
       "finite_parameter_triples": 402230,
       "independent_audit": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/finite-final-review/audit.md"
     },
-    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/FORMALIZATION_STATUS.md",
+    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/root/FORMALIZATION_STATUS.md",
     "endpoint_simplification": {
       "n_from": 5,
       "n_to": 39,
@@ -485,16 +493,38 @@
       "Lean_checked": false
     },
     "resource_coordination": "All w09 compilers now serialized under existing private exclusive runtime.lock plus existing peer-cache shared lock; no shared-cache or peer-lock changes.",
-    "matching_receipts": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/current-matching-receipts.json",
+    "matching_receipts": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/root/current-matching-receipts.json",
     "finite_grid_witness": {
-      "records": 499,
-      "intervals": 9609,
-      "actual_triples": 410254,
+      "original_records": 499,
+      "active_records": 439,
+      "active_intervals": 5618,
+      "active_triples": 165993,
       "Lean_checked": false,
       "independent_review": true
+    },
+    "root_review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/contraction-lean/root-split-review.md",
+    "endpoint_fast_route": {
+      "source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/contraction-lean/ThreeFalling.lean",
+      "numbers": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/contraction-lean/ThreeFallingNumbers.lean",
+      "source_sha256": "444bcf9b67dc1674fd2dc488a0647fa7609b9cc0607ba86185b759f6f089fc20",
+      "standard_axioms_only": true,
+      "all_n_ge5_conversion_checked": true,
+      "dimension39_active_seconds": 7.56,
+      "matching_endpoint_dimensions_at_snapshot": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        39
+      ],
+      "all_dimensions_checked": false
     }
   },
-  "next_action": "Finish kernel-reflected endpoint rows, finite reference rows and interval coverage, and the moderate/infinite q0 branch. Assemble exact all-n root, inspect axiom audit, run unchanged official checker, refresh canonical main/existing PRs, create clean batch PR and follow actual merge. No helper/ordinary-math result counts as complete acceptance.",
+  "next_action": "Finish actual n5..39 endpoint rollout/aggregate; prove packed all-degree finite-grid verifier soundness and run every active record plus coverage; integrate compact source to exact guarded root; byte-matched review and unchanged official checker; refresh upstream and create complete clean batch submission, then follow actual merge. Keep source <=512KiB and proof runtime<=30min without weakening the theorem or unsafe evaluator.",
   "previous_active_run": {
     "run_id": "interactive-w09-20261202T0438Z-mo503885",
     "worker_generation": 10,
@@ -522,8 +552,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "complete_mathematical_proof_general_lean_theory_checked_finite_certificates_in_progress",
-  "updated_at": "2026-12-03T10:45:23.988614+00:00",
+  "status": "all_infinite_branches_lean_checked_two_finite_root_obligations_in_progress",
+  "updated_at": "2026-12-03T11:21:08.709006+00:00",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",

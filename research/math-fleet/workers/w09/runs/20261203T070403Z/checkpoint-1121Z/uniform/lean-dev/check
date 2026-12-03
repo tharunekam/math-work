@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+dir="$(cd "$(dirname "$0")/.." && pwd)"
+root="$(cd "$dir/../.." && pwd)"
+runtime="$root/lean-runtime"
+peer=/workspace/scratch/993f2fea07fd/lean-env
+exec 8<>"$runtime/runtime.lock"
+flock -x 8
+exec 9<"$peer/runtime.lock"
+flock -s 9
+export PATH="$peer/lean-4.33.1-linux/bin:$PATH"
+cd "$runtime/formal"
+date -u "+%s start $1" >> "$dir/lean-dev/timing.log"
+trap 'date -u "+%s end $1 $?" >> "$dir/lean-dev/timing.log"' EXIT
+bwrap --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp --bind "$dir" "$dir" lake env bash -c 'export LEAN_PATH="$1/lean-dev:$1/../full-lean:$1/../contraction-lean:$1/../root-lean:$LEAN_PATH"; exec lean -j1 --root="$1" -o "$1/lean-dev/$2.olean" "$1/$2.lean"' _ "$dir" "$1"
