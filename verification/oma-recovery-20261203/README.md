@@ -18,14 +18,14 @@ The continuation archive records one Erdős 1 proof and all 75 Green14 files acc
 
 ## Resume the upstream submissions
 
-Each manifest records the canonical base, exact fork head, and file list. The original 21-file branch was retired after two files were found in earlier upstream batches. The publisher reads its checked proofs individually and tests each for eligibility. The Green14 and Erdős branch is the active archived batch.
+Each manifest records the canonical base, exact fork head, and file list. The original 21-file branch was retired after two files were found in earlier upstream batches. The publisher reads its checked proofs individually and tests each for eligibility. The Green14 and Erdős batch is tracked by its [signed Left to Solve receipt](https://lefttosolve.com/api/submissions/7719e93de7a058b756cf5aac).
 
 | Batch | Fork branch | Manifest | PR description |
 | --- | --- | --- | --- |
 | Retired recovered proofs | `oma/batch-20261202-231215-13p` | [Manifest](manifest.json) | [Historical PR body](upstream-pr.md) |
 | Green14 and Erdős | `oma/batch-20261203-041200-c20e` | [Manifest](followup/manifest.json) | [PR body](followup/upstream-pr.md) |
 
-Use [automatic publication](../../FLEET_SETUP.md#automatic-publication) for the current queue. To reconcile the active branch by hand, use a GitHub CLI session authenticated as `tharunekam` and look up the exact fork head and upstream PR.
+Use [automatic publication](../../FLEET_SETUP.md#automatic-publication) for new handoffs and the [publication audit](../oma-publication) for the live receipts. To reconcile historical GitHub filings, use a GitHub CLI session authenticated as `tharunekam` and look up the exact fork head and upstream PR.
 
 ```sh
 oma_batch_branch=oma/batch-20261203-041200-c20e
@@ -36,4 +36,4 @@ gh api --method GET repos/lefttosolve2/open-math-agents/pulls \
   --jq '[.[] | {number, html_url, state, merged_at, head: .head.sha}]'
 ```
 
-Match the head to the manifest and reconcile the existing PR if one is returned. The publisher also checks canonical main, Left to Solve's pending view, and the files of earlier upstream batches. The [active PR description](followup/upstream-pr.md) identifies the checked payload.
+Match the head to the manifest and reconcile the existing PR if one is returned. The publisher also checks canonical main, Left to Solve's pending view, and the files of earlier upstream batches. The [batch description](followup/upstream-pr.md) identifies the checked payload.
