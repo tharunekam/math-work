@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-12-03T10:09:05Z",
-  "status": "strict_state_evaluator_pilot_running",
+  "updated_at": "2026-12-03T10:28:17Z",
+  "status": "h4_diagnostics_complete_pending_target_release",
   "active_run": {
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
     "worker_generation": 9,
@@ -482,7 +482,7 @@
       }
     }
   },
-  "next_action": "Wait for the existing exclusive strict-state run, then measure the prepared786-node baseline and equal staged-action evaluator sequentially. Keep all full-target acceptance flags false. Any alternative target remains read-only until a formal ownership transition.",
+  "next_action": "Release the H4 target with the complete honest research handoff, then acquire oeis-a242879.R1.H1 only after the fresh collision audit completes. Continue toward a real accepted upstream submission.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -1168,7 +1168,7 @@
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
-    "next_action": "Wait for the existing exclusive strict-state run, then measure the prepared786-node baseline and equal staged-action evaluator sequentially. Keep all full-target acceptance flags false. Any alternative target remains read-only until a formal ownership transition.",
+    "next_action": "Release the H4 target with the complete honest research handoff, then acquire oeis-a242879.R1.H1 only after the fresh collision audit completes. Continue toward a real accepted upstream submission.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
     "retry_status_checked_at": "2026-12-03T06:40:00Z",
     "independent_review": {
@@ -2029,11 +2029,11 @@
       "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
       "script_sha256": "ad194923710a6147a72e5d348fddc9a2ac3708aeab9fed17c06cd39bdc8cf30a",
       "native_candidate_deadline_seconds": 1800,
-      "status": "running",
+      "status": "finished",
       "last_progress": {
         "event": "progress",
-        "at": "2026-12-03T09:52:46.477906+00:00",
-        "elapsed_seconds": 120.006,
+        "at": "2026-12-03T10:15:16.792872+00:00",
+        "elapsed_seconds": 1470.321,
         "processes": [
           {
             "pid": 11,
@@ -2048,7 +2048,7 @@
             "pid": 12,
             "ppid": 11,
             "cpu_ticks": 43,
-            "rss_kib": 69544,
+            "rss_kib": 73512,
             "threads": 3,
             "state": "S",
             "command": "lake"
@@ -2056,19 +2056,41 @@
           {
             "pid": 60,
             "ppid": 12,
-            "cpu_ticks": 6773,
-            "rss_kib": 2196624,
+            "cpu_ticks": 139719,
+            "rss_kib": 5970592,
             "threads": 12,
             "state": "S",
             "command": "lean"
           }
         ],
-        "rss_sum_kib": 2266936,
-        "cpu_seconds": 68.16,
+        "rss_sum_kib": 6044872,
+        "cpu_seconds": 1397.62,
         "stdout_bytes": 8895,
         "stderr_bytes": 194
       },
+      "finished_at": "2026-12-03T10:15:35.819881+00:00",
+      "exit_code": 137,
+      "elapsed_seconds": 1489.348,
+      "source_unchanged": true,
+      "guarded_source_unchanged": true,
+      "waited_children_maxrss_kib": 6018512,
+      "official_verdict": null,
+      "outputs": {
+        "stdout.jsonl": {
+          "bytes": 8895,
+          "sha256": "3ea2c31debc57ad3e754c5b854c0b503b3b22df6438fa416acdab6ac8b22120a"
+        },
+        "stderr.log": {
+          "bytes": 194,
+          "sha256": "c4c40202959fdfaa58616491d92c958a160ebc6d3e25b4075752549de9b53913"
+        },
+        "progress.jsonl": {
+          "bytes": 25997,
+          "sha256": "06d6e9d355f2a362f66b58ad8a15ad7fde2d43b0aef0082031c7ba9b88ad4778"
+        }
+      },
       "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/strict-state-v1/pilot/diagnostic-strict-state-largest-leaf-v1/run.json",
+      "terminal_review_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/strict-state-v1/terminal-review.json",
       "full_H4_proof": false,
       "official_accepted": false
     },
@@ -2080,24 +2102,44 @@
       "private_task_identifier_omitted": true
     },
     "strict_small_pilot": {
-      "status": "prepared_not_started",
+      "status": "passed",
       "source_sha256": "c518058f5930e71b76e4df1cc280d26566219cbbb56ce9dcb3f1d7435bfe8a69",
       "source_git_blob": "fb5260f75375f587286b7b95006816a5af08578f",
       "source_bytes": 60311,
       "source_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/strict-small-v1/H4StrictResidual117_84_786.lean",
       "scope": "one786-node internal residual, Closed residualState5; not registered H4",
       "full_H4_proof": false,
-      "official_verdict": null
+      "official_verdict": null,
+      "exit_code": 0,
+      "elapsed_seconds": 141.251,
+      "profile_import_seconds": 125,
+      "profile_type_checking_seconds": 9.03,
+      "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/strict-small-v1/pilot/diagnostic-small-strict-786-v1/run.json",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "stable_action_pilot": {
-      "status": "prepared_not_started",
+      "status": "passed",
       "source_sha256": "d1902784617f2200b8fe44053380aacaf2509df3980d921edfe1820137477655",
       "source_git_blob": "bf4f38fd9a363eb1987453c2c3a8f1b0dae08fe9",
       "source_bytes": 63737,
       "source_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/strict-action-v1/H4StrictActionResidual117_84_786.lean",
       "scope": "matched786-node internal residual and all-state action equality; not registered H4",
       "full_H4_proof": false,
-      "official_verdict": null
+      "official_verdict": null,
+      "exit_code": 0,
+      "elapsed_seconds": 179.29,
+      "profile_import_seconds": 157,
+      "profile_type_checking_seconds": 14,
+      "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/strict-action-v1/pilot/diagnostic-stable-action-786-v1/run.json",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     "strict_small_queue_attempt": {
       "observed_at": "2026-12-03T10:08:07Z",
@@ -2112,7 +2154,16 @@
       "source_sha256": "44395d9c2b509471dcb4f093cc55e7ba1be03ca659ad7406f6ff0d2ca871d495",
       "scope": "trivial contradiction only; not H4",
       "official_verdict": null
-    }
+    },
+    "native_alternatives_archive": {
+      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/native-alternatives-v1",
+      "manifest_sha256": "9ee546ab7daafbd2101434ecdd932ea964c45d1d2e55e830efa5f2adf981af93",
+      "verified_text_members": 55,
+      "full_kernel_solution": false
+    },
+    "handoff_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/HANDOFF.md",
+    "status": "deferred_kernel_scaling",
+    "resume_requirement": "A materially smaller certified kernel computation or source-cap-feasible certificate; do not repeat unchanged failed runs."
   },
   "active_work": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
