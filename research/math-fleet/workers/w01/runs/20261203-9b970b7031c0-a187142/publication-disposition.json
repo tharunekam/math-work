@@ -1,0 +1,86 @@
+{
+  "schema": "w01-publication-disposition-v1",
+  "recorded_at": "2026-12-03T09:38:57Z",
+  "research_repository": "tharunekam/math-work",
+  "research_branch": "research/math-fleet/w01",
+  "submission_fork": "tharunekam/open-math-agents",
+  "canonical_repository": "lefttosolve2/open-math-agents",
+  "canonical_base_branch": "main",
+  "exact_source_proofs": "Both accepted by the unmodified official checker and independently reviewed.",
+  "targets": [
+    {
+      "id": "oeis-a187142.R1.H1",
+      "path": "proofs/oeis-a187142.R1.H1.lean",
+      "sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+      "bytes": 143373,
+      "scope": "Finite n=2..13 reduction step; infinite tail and parent conjecture remain open.",
+      "archive": "4f2e37951661707f02162df43ba415a8ec5ebcdc",
+      "check_run": 47065378361
+    },
+    {
+      "id": "oeis-a162657.R1.H1.R1.H2",
+      "path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
+      "sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
+      "bytes": 287,
+      "scope": "Known divisor-sum identity; three-prime-factor core and parent conjecture remain open.",
+      "archive": "41000a9c2701551d3ab88d98bcd2fc94eed293c5",
+      "source_binding_archive": "c470027d565db535729407c9f39d9ba6fb04755c"
+    }
+  ],
+  "bundle": {
+    "archive": "93aebdf78426edbaa5c1c93cafa330c2429c4b62",
+    "directory": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/two-proof-publisher",
+    "sha256": "988f6e105cd120e2edb4fd74f93ec18f4f215666ec75ad8ee2ecd3598172ffc0",
+    "head": "7d9086400c37993a5882781d3a1688810f19290d",
+    "base": "23b319aa7cb0fa9f941803bea6081166e41a0c57",
+    "exact_two_additions": true,
+    "independent_transport_review": "pass",
+    "checked_source_inputs_equal": true,
+    "new_head_checker_execution": null
+  },
+  "canonical_pr": null,
+  "canonical_merge": null,
+  "publisher_ready_marker": false,
+  "occupancy": {
+    "outcome": "inconclusive",
+    "audit_runs": [
+      47071953068,
+      47073200592,
+      47075685670
+    ],
+    "small_probe_run": 47077004198,
+    "small_probe": {
+      "graphql_file_reads": "HTTP502",
+      "rest_roster_sample": "HTTP200"
+    },
+    "auxiliary_path": "proofs/oeis-a354457.lean",
+    "auxiliary_owner": "w08",
+    "auxiliary_result": "inconclusive; no transfer"
+  },
+  "transport": {
+    "tree_mutation": "Internal MCP error; exact-tree read-back timeout; no ref or PR created by that route",
+    "branch_attempt": "oma/batch-w01-20261203-9b970b7031c0",
+    "branch_base": "8e78ea926f66f6451bf0cd9745d05ddbab2ef04b",
+    "branch_response": "ReadTimeout UNKNOWN",
+    "reconciled_observation": "Exact git advertisement returned no branch; all-state canonical PR lookup returned[]",
+    "proof_file_writes": 0,
+    "pr_creation_attempts": 0,
+    "reason_for_no_retry": "Same degraded fork service; no materially working transport demonstrated."
+  },
+  "publisher": {
+    "source_fix_pr": 28,
+    "source_fix_commit": "353f0ad71e3594f3a9806bb2c31fe49398880d32",
+    "script_sha256": "afdfa861132b9cd54315240ec8d650e112bf764cc0983f0c337cbb23c2006be4",
+    "installed_copy_verified": false,
+    "owner": "w08",
+    "hold": "No markers until protected installed publisher is verified or isolated authenticated CLI takes this exact packet."
+  },
+  "continuation": {
+    "enabled": true,
+    "cadence": "hourly",
+    "timezone": "America/Chicago",
+    "ownership": "Defer if a live foreground or other run holds w01/target; reconcile exact writes before retry."
+  },
+  "lease_disposition": "Checkpoint precedes own lease release. Live CONTROL and subsequent desk release are authoritative; no new owner may infer a lease from this historical run.",
+  "next_action": "Resume from current fleet guide/live CONTROL. Reconcile these exact targets and uncertain branch. Establish complete eligibility and a working authorized isolated transport or verified deployed publisher, refresh canonical base/prerequisites, run required precise-head checks, send one [batch] PR, and record actual per-file canonical CI and merge."
+}
