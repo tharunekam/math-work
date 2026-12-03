@@ -14,7 +14,7 @@ The unmodified official `tools/check.sh` accepted the file on 2026-12-03 at 07:0
 
 The checker checkout was `f708c6717880edbf799350a04cad219a45585209`. Its checker, lint, catalog, statement and reduction inputs were compared with submission base `007c0c6f58b7dec5780920e44b0859e555e7fb6a` and matched. Pins: Lean 4.33.1, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
 
-A separately tasked reviewer checked the exact same proof hash, compiled both a fully qualified target guard and the expanded quantified statement, audited the axioms, and independently recomputed the certificate arithmetic. The independent reviewer also compared all 3,000 published OEIS sequence counts against independently generated counts. Both the Lean check and the independent review passed. See `review/independent-review.json`, `review/independent-kernel.json`, and `review/source-review.md`.
+A separately tasked reviewer checked the exact same proof hash, compiled both a fully qualified target guard and the expanded quantified statement, audited the axioms, and independently recomputed the certificate arithmetic. The independent reviewer also compared the first 3,000 counts in Sun’s 10,000-entry OEIS table against independently generated counts. Both the Lean check and the independent review passed. See `review/independent-review.json`, `review/independent-kernel.json`, and `review/source-review.md`.
 
 ## Proof method
 

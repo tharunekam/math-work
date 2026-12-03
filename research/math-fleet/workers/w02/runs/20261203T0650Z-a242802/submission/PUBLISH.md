@@ -98,12 +98,15 @@ fi
 test "$(git ls-remote --heads "$fork_url" "refs/heads/$branch")" = "$(printf '%s\trefs/heads/%s' "$candidate" "$branch")"
 ```
 
+The archived PR body lists the exact file with `none` in the lease column. The current client uses this value when the publisher has no recorded site lease for the target. At publication, use the authorized route and the publisher's current lease state. If the publisher holds a current desk lease, let the normal reference client insert that lease into its per-file row, or put the current lease in the row of a private, temporary PR body. Keep the version archived in `math-work` free of service lease tokens. A historical or released lease cannot stand in for a current lease. Use the resulting body path as `pr_body` below. [Reference batch client](https://github.com/lefttosolve2/open-math-agents/blob/007c0c6f58b7dec5780920e44b0859e555e7fb6a/tools/oma.sh#L665)
+
 Repeat the exact PR lookup and fence check. When the branch is verified and no matching PR exists, run the following command once. If GitHub times out, recover the actual outcome through the reconciler before attempting another write.
 
 ```bash
+pr_body=${pr_body:-"$packet_dir/PR_BODY.md"}
 pr_url=$(gh pr create --repo "$up" --base main --head "$owner:$branch" \
   --title '[batch] Prove oeis-a242802.R1.H1 for 4 through 3000' \
-  --body-file "$packet_dir/PR_BODY.md")
+  --body-file "$pr_body")
 gh pr view "$pr_url" --repo "$up" --json url,state,baseRefName,headRefOid,headRefName,changedFiles,files
 ```
 
