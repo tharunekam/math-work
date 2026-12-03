@@ -1,0 +1,16 @@
+{
+  "reviewer": "upstream_claim_audit-source-soundness",
+  "scope": "Independent mathematical and source review of helper, without re-running the Lean build.",
+  "path": "investigation/w03-20261203/graph/RegularToSRG.lean",
+  "sha256": "7ebf5838a68585dfe8166becd43bff14f80b6d2fc415350d1d742b9d34fe3347",
+  "git_blob": "44280c2ecfb9442985d6e707e45865307008ce8b",
+  "statement": "For finite simple graphs, card V=k+2 and degree=k everywhere imply SRG(k+2,k,k−2,k).",
+  "observations": [
+    "The complement-degree formula gives degree exactly one at every vertex, including the k=0 boundary.",
+    "Two distinct vertices cannot have a common neighbor in the complement: symmetry would put both in its one-element neighborhood. This supplies both the adjacent and distinct-nonadjacent common-neighbor obligations.",
+    "The existing mathlib complement theorem gives degree ((k+2)-1-1), adjacent common count ((k+2)-(2*1-0)-2), and nonadjacent count ((k+2)-(2*1-0)). These reduce to k, k−2 and k using truncated Nat subtraction.",
+    "No assumption of positivity, evenness, or original graph connectivity is needed for this helper. Those hypotheses belong to the final application.",
+    "The text has no sorry, added axioms, unsafe declarations, or admitted steps."
+  ],
+  "review_result": "Mathematically sound as written. Kernel verdict belongs to the exact official compile."
+}
