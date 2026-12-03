@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 90
     env:
       CHECK: research/math-fleet/workers/w10/checker
+      CHECKER_COMMIT: b14f6cfb60476ab668808923182cd476d38c7a5a
+      STATEMENT_SHA256: 203232eefcd8f0e2b8ee461ed326515146342e873e057d03efc1de82aabcd8cf
       INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
     steps:
       - name: Check out the exact request and archived installer
@@ -27,12 +29,13 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w10/checker/
+            /research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/proofs/mo-238755.lean
             /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
       - name: Check out the pinned official checker
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: a863f1f4d19cd28d108a7c9d19934c556da2caff
+          ref: ${{ env.CHECKER_COMMIT }}
           path: checker
           persist-credentials: false
           sparse-checkout: |
@@ -50,12 +53,23 @@ jobs:
       - name: Stage and lint the exact root proof
         run: |
           set -euo pipefail
-          test "$(git -C checker rev-parse HEAD)" = a863f1f4d19cd28d108a7c9d19934c556da2caff
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           jq -e --arg pin "$(git -C formal rev-parse HEAD)" '.meta.upstreamCommit == $pin' checker/data/catalog.json
           proof=$(python3 -I "evidence/$CHECK/stage.py" evidence checker results "$GITHUB_SHA")
+          test "$proof" = proofs/mo-238755.lean
+          mkdir -p results/proofs
+          cp "checker/$proof" "results/$proof"
+          digest=$(jq -er '.sha256' results/inputs.json)
+          printf '%s  %s\n' "$digest" "$proof" > results/proof.sha256
+          (cd results && sha256sum --check proof.sha256)
+          printf '%s  %s\n' "$STATEMENT_SHA256" checker/statements/mo-238755.lean | sha256sum --check
+          cp checker/statements/mo-238755.lean results/pinned-statement.lean
+          git -C checker ls-tree "$CHECKER_COMMIT" -- tools data/catalog.json statements/mo-238755.lean > results/canonical-git-objects.txt
+          sha256sum checker/tools/check.sh checker/tools/lint.py checker/tools/oma_stage.lean checker/tools/oma_audit.lean > results/checker-programs.sha256
+          git -C formal rev-parse HEAD > results/formal-conjectures-commit.txt
           (cd checker && python3 -I tools/lint.py "$proof" data/catalog.json) > results/lint.json
-          jq -e --arg file "$proof" '.ok == true and .type == "proof" and .file == $file' results/lint.json
+          jq -e --arg file "$proof" '.ok == true and .type == "proof" and .file == $file and .theorem == "OMA.disproof" and .decl == "OMA.S_mo_238755.main" and .imports == "OMAStatements.S_mo_238755"' results/lint.json
       - name: Restore the same pinned toolchain used by the w10 recovery job
         run: |
           set -euo pipefail
@@ -71,6 +85,31 @@ jobs:
           (cd formal && lake exe cache get) > results/cache.log 2>&1
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
           cp formal/lake-manifest.json results/
+      - name: Prebuild the pinned canonical statement before the offline check
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p formal/OMAReductions formal/OMAStatements
+          python3 -I - <<'PYTHON'
+          from pathlib import Path
+          path = Path("formal/lakefile.toml")
+          text = path.read_text(encoding="utf-8")
+          for lib in ("OMAReductions", "OMAStatements"):
+              name = f'name = "{lib}"'
+              globs = f'globs = ["{lib}.+"]'
+              opts = 'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }'
+              if name not in text:
+                  text += f"\n[[lean_lib]]\n{name}\n{globs}\n{opts}\n"
+              elif globs + "\n" + opts not in text:
+                  text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+          path.write_text(text, encoding="utf-8")
+          PYTHON
+          git -C checker show "$CHECKER_COMMIT:statements/mo-238755.lean" > formal/OMAStatements/S_mo_238755.lean
+          printf '%s  %s\n' "$STATEMENT_SHA256" formal/OMAStatements/S_mo_238755.lean | sha256sum --check
+          cp formal/lakefile.toml results/prebuild-lakefile.toml
+          (cd formal && lake build OMAStatements.S_mo_238755) > results/statement-build.log 2>&1
+          test -s formal/.lake/build/lib/lean/OMAStatements/S_mo_238755.olean
+          sha256sum formal/.lake/build/lib/lean/OMAStatements/S_mo_238755.olean > results/statement-olean.sha256
       - name: Compile with the official checker offline
         run: |
           set -euo pipefail
@@ -96,8 +135,10 @@ jobs:
           printf '%s\n' "$checker_rc" > results/check.exit
           verdict="$RUNNER_TEMP/w10-out/verdict.json"
           if [[ -f "$verdict" && ! -L "$verdict" ]]; then cp -- "$verdict" results/verdict.json; fi
+          cmp "checker/$proof" "results/$proof"
+          (cd results && sha256sum --check proof.sha256)
           test "$checker_rc" = 0
-          jq -e --arg file "$proof" '.ok == true and .type == "proof" and .file == $file and .verdict == "accepted" and .reason == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"' results/verdict.json
+          jq -e --arg file "$proof" '.ok == true and .type == "proof" and .file == $file and .theorem == "OMA.disproof" and .decl == "OMA.S_mo_238755.main" and .imports == "OMAStatements.S_mo_238755" and .verdict == "accepted" and .reason == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"' results/verdict.json
       - name: Preserve checker evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
