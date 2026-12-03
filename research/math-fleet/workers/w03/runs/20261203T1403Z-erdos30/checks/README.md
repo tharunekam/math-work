@@ -42,3 +42,12 @@ Every review identifies the precise source SHA-256. These ordinary reviews do no
 ## Concrete counterexample worth retaining
 
 For the Sidon set `{0,1,4,10,18}` and span cap `17`, the truncated middle block at mark `4` is `[[1,1],[1,0]]`. The full truncated matrix has rank `4`, exceeding `k-2=3`. It has `F3=7` and Gram-square trace `15`, so the tempting rank-based inequality `F3^2 <= (k-2)*trace` would read `49<=45` and is false. The exact boundary identity survives: `15=7+4*2+4*0`.
+
+## Completed specified linear third-moment construction
+
+`linear-third-moment-countermodel.ordinary-review.json` and `.md`, plus
+`linear-third-moment-root-review.json`, bind to final source
+`e7d690d93a1e633ec95ca65fd8ca540da7361b4233555201ce6a241f8db7be06`.
+Both ordinary reviews pass the stated all-t>=10000 linear moment system.
+Conditional PSD, degree-four collisions, actual Sidon sets, and the full
+Erdos30 theorem are outside the claim. The theorem is not Lean-checked.

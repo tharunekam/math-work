@@ -90,12 +90,35 @@ lower bound without a prime-gap assumption. Averaging the available gap
 length and listing the exact collision equations do not establish this
 small-residual-budget avoidance estimate.
 
+## Completed ordinary theorem about a specified linear moment system
+
+`upper/linear-third-moment-countermodel.md` now has a complete ordinary proof
+independently reviewed by root and prize_scout. For every integer t>=10000,
+set n=t^4+t^3+t and k=t^2+t. The construction gives rational moments through
+degree three satisfying the prescribed block pair marginals, all local
+three-coordinate Boolean probability inequalities, exact fixed-cardinality
+identities, ordinary AP zeros, and both x_z and (1-x_z) conditional difference
+caps at every site and distance. Yet (k-sqrt(n))/n^(1/4) tends to1/2.
+
+Thus those precisely listed linear constraints cannot force an upper error
+o(n^(1/4)). The proof retains the interval boundary. It does not construct
+actual Sidon sets, conditional PSD matrices, a degree-four collision model,
+or a full semidefinite relaxation. No historical novelty is claimed and no
+Lean check of this new ordinary theorem has been performed.
+
+Final source SHA-256:
+`e7d690d93a1e633ec95ca65fd8ca540da7361b4233555201ce6a241f8db7be06`.
+The two independent receipts are in
+`checks/linear-third-moment-root-review.json` and
+`checks/linear-third-moment-countermodel.ordinary-review.json`.
+
 ## Current research continuation
 
-The upper lane is testing boundary-dependent third moments and retaining
-location information in the conditional capacities. Any claimed relaxation
-construction must check every stated consistency and positivity constraint;
-partial affine consistency is not sufficient.
+The specified linear third-moment route is now understood: its exact
+constraints permit the quarter-power surplus. A next attack must add
+substantive information outside that system, such as conditional PSD or
+exact degree-four zero-collision relations. No such extension or stronger
+upper bound is established in this packet.
 
 The lower lane has isolated the unproved Singer compression estimate. A
 new construction or a real collision-avoidance proof is still needed.

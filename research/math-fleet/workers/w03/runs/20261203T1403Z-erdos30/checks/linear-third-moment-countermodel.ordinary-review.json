@@ -1,0 +1,49 @@
+{
+  "reviewed_utc": "2026-12-03T15:11:33.315525+00:00",
+  "reviewer": "/root/prize_scout",
+  "review_kind": "Independent ordinary mathematical and scope review; no compiler or large LP",
+  "source": "/workspace/scratch/764add3cd876/erdos30-research/upper/linear-third-moment-countermodel.md",
+  "source_sha256": "e7d690d93a1e633ec95ca65fd8ca540da7361b4233555201ce6a241f8db7be06",
+  "source_bytes": 13829,
+  "previous_reviewed_draft_sha256": "e55692ada77c1396684b207fcb0bfee8414f3214e3dde05c5c677f2545a5f935",
+  "final_delta_verified": {
+    "changes": [
+      "Reviewed-status metadata",
+      "Explicit deficit-sum definition for interior rows",
+      "Explicit exclusion of both removed-edge endpoints for wrap-endpoint rows"
+    ],
+    "exact_reversal_recovers_previous_draft_hash": true
+  },
+  "framework_source": "/workspace/scratch/764add3cd876/erdos30-research/upper/third-moment-repair-framework.md",
+  "framework_source_sha256": "34079ea36c0c9d8d48e263656286237b004a7208a1c80dfcf915ae0672b99274",
+  "verdict": "PASS for the explicitly listed linear degree-three constraints and local Boolean distributions, for every integer t>=10000. This is not a kernel-verified or conditional-PSD result.",
+  "independent_checks": {
+    "first_and_second_moments": "The shifted equal-occupancy block distribution gives exactly p and w, np=k, regular pair sums, pair positivity, and the ordinary first/second moment matrix PSD. The displayed all-distance pair caps are correct.",
+    "pair_right_inverse": "Direct summation gives LR=Id. The sup-norm bracket is below8 for n>=26.",
+    "AP_projection": "Pair AP completions<=3, vertex AP incidences<=n-1, and total AP count<=n(n-1)/4 give C_n<=18/(n-4). The Neumann correction preserves pair sums and kills exactly ordinary AP triples.",
+    "AP_free_inverse": "R_F is a right inverse, vanishes on ordinary AP triples, and obeys 8/(n-22)<=9/n for n>=198.",
+    "positive_baseline": "The stated alpha,c bounds imply the positive non-AP floor5*alpha*p^2/356; alpha>=p/2 and y1<=2p^3 are valid.",
+    "baseline_conditional_rows": "The interior and wrap-endpoint formulas are exact with the distinct S definitions now explicitly stated. At an endpoint, its removed-edge partner contributes delta_d and must be excluded from S.",
+    "short_baseline_target": "The wrap formulas give the stated2p^2 bound for t>=8. AP correction is at most80p^3; the theorem threshold t>=10000 supplies80p<=1 and hence the3p^2 target bound.",
+    "long_baseline_margin": "For interior sites, a contiguous complement of length at leastB contains at least half the triangular-kernel mass. The three distance regimes together yield margin at leastp^2/4.",
+    "transfer_support": "Allowed entries have exactly one ordinary short edge and are ordinary non-AP triples. Distinct short distances therefore have disjoint tensor supports.",
+    "transfer_counts": "At most3H+1 forbidden columns per row leaves at leastn-7H-2 common columns. Antisymmetric row transfers give exact row targets, exact zero column sums, and norm<=4/n.",
+    "pair_feedback": "A long pair has at most4H candidate third vertices. Thus ||E||<=144/t and E preserves the zero-total row subspace; the Neumann inverse is valid there.",
+    "final_correction": "Delta has zero pair sums, zero AP values, exact short-row target, norm<=48p^2/n, and long-row effect<=960p^2/t.",
+    "all_local_atoms": "The final non-AP floor(5/712-48/k)p^3 is positive, and y<=3p^3. Together with pair bounds and p<=1/9 these give all eight nonnegative atoms on every triple.",
+    "all_conditional_caps": "Short rows equalp*R_d. For long rows, 80p+960/t<1/4 at t>=10000 preserves the cap. Complementary caps follow from short equality and longR_d<=1-p.",
+    "fixed_cardinality_and_rationality": "Degree<=3 cardinality identities follow from np=k, pair regularity, and Ly=(k-2)w. All finite operators and both inverse matrices are rational.",
+    "asymptotic_scale": "The exact n=t^4+t^3+t and k=t^2+t give (k-sqrt(n))/n^(1/4)->1/2."
+  },
+  "scope_limits": [
+    "No actual Sidon sets or globally realizable distribution on subsets are constructed.",
+    "No conditional moment-matrix PSD is established.",
+    "No moments or zero-collision equations of degree four are supplied.",
+    "No assertion about every valid cubic inequality or a complete semidefinite hierarchy is made.",
+    "No proof or refutation of Erdos30 follows.",
+    "The conclusion is a feasibility obstruction only for the explicitly listed linear constraints and local Boolean atom inequalities."
+  ],
+  "compilation_performed": false,
+  "large_LP_performed": false,
+  "finite_extrapolation_used": false
+}
