@@ -1,0 +1,92 @@
+{
+  "observed_utc": "2026-12-03T08:49:39.340347+00:00",
+  "worker": "w08",
+  "fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "canonical": "1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2",
+  "candidate_count": 5,
+  "recommended_for_claim": [],
+  "occupancy_scope": "None of the five exact proof paths occurs at the immutable canonical snapshot or on any of 136 locally cached earlier open-PR refs checked with git ls-tree. Fresh GitHub open-PR identifier searches found only substeps, reductions, variants and an unrelated mentioning PR; these checks do not guarantee absence from a newer unlabeled batch. No claim/development/compile performed.",
+  "targets": [
+    {
+      "exact_target": "Erdos402.erdos_402",
+      "sha256_mod_10": 7,
+      "pinned_lean_signature": "theorem erdos_402 (A : Finset ℕ) (h₁ : 0 ∉ A) (h₂ : A.Nonempty) : ∃ᵉ (a ∈ A) (b ∈ A),\n    a.gcd b ≤ (a / A.card : ℚ)",
+      "pinned_source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/402.lean#L38",
+      "direct_main_proof_file": false,
+      "direct_exact_pr_literal_matches": [],
+      "related_open_prs": [
+        148779,
+        156861,
+        158656
+      ],
+      "assessment": "The published Balasubramanian–Soundararajan theorem is the exact result. Canonical main already has the sufficiently-large-cardinality Szegedy–Zaharescu proof; its final bound is eventual, obtained from asymptotic prime number estimates without a concrete usable threshold. R2.H1 covers the reduced finite block through cardinality 7,000. R2.H2 still requires all larger cardinalities under the residual hypotheses. Its next reduction asks for explicit prime intervals in the medium range up to 2,220,000,000,000 and an unbounded large-cardinality tail. Finite example checking and the existing eventual theorem do not bridge the thresholds.",
+      "primary_sources": [
+        "https://doi.org/10.4064/aa-75-1-1-38",
+        "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/proofs/Erdos402.erdos_402.variants.szegedy_zaharescu_weak.lean",
+        "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/reductions/Erdos402.erdos_402.R2.H2.R1.lean"
+      ]
+    },
+    {
+      "exact_target": "Constant14.c14_le_748",
+      "sha256_mod_10": 7,
+      "pinned_lean_signature": "theorem c14_le_748 : C14 ≤ 748",
+      "pinned_source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OptimizationConstants/14.lean#L1757",
+      "direct_main_proof_file": false,
+      "direct_exact_pr_literal_matches": [],
+      "related_open_prs": [
+        182868,
+        162726,
+        147532
+      ],
+      "assessment": "C14 is the least state count for a binary machine whose halting and nonhalting sentences are both unprovable inside the pinned FFL ZFC calculus. An explicit 230-state machine would suffice numerically. On the canonical R2 route the machine table is already literal, yet there is no kernel theorem translating both external machine semantics and the internal PA/ZFC consistency argument. Existing Lean Cryptids smaller-than-748 machines formally characterize the proof search but explicitly leave internalization and full ZF-independence separate.",
+      "primary_sources": [
+        "https://github.com/elliotglazer/k230-rocq",
+        "https://github.com/google-deepmind/cryptids/blob/main/Cryptids/README.md",
+        "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/reductions/Constant14.c14_le_748.R2.lean"
+      ]
+    },
+    {
+      "exact_target": "Constant14.c14_upper_bound_improved",
+      "sha256_mod_10": 7,
+      "pinned_lean_signature": "theorem c14_upper_bound_improved : C14 < 230",
+      "pinned_source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OptimizationConstants/14.lean#L1771",
+      "direct_main_proof_file": false,
+      "direct_exact_pr_literal_matches": [],
+      "related_open_prs": [],
+      "assessment": "The pinned statement has strict inequality; 230 states exactly does not suffice. Elliot Glazer publishes a 215-working-state witness and a checked PA/Metamath Zero proof that it halts iff ZFC is inconsistent. That is a genuine external ground for the theorem. The checked MM0 artifact uses another arithmetization and does not supply the pinned FFL ZFC derivations/independence. The canonical R1 still needs choice conservativity for nonhalting and an at-most-229-state unprovability theorem in its own calculus. This is a portability project, not a numerical witness check.",
+      "primary_sources": [
+        "https://github.com/elliotglazer/k215-pa",
+        "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/reductions/Constant14.c14_upper_bound_improved.R1.lean"
+      ]
+    },
+    {
+      "exact_target": "RiemannHypothesis.robin_criterion_rhs",
+      "sha256_mod_10": 7,
+      "pinned_lean_signature": "theorem robin_criterion_rhs {n : ℕ} (hn : n > 5040) :\n    σ 1 n < exp eulerMascheroniConstant * n * log (log n)",
+      "pinned_source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/RiemannHypothesisEquivalents.lean#L52",
+      "direct_main_proof_file": false,
+      "direct_exact_pr_literal_matches": [],
+      "related_open_prs": [],
+      "assessment": "The pinned declaration asserts Robin’s inequality for all n>5040 without assuming RH. The preceding equivalence is the known criterion. Proving this RHS unconditionally would settle the Riemann hypothesis. Canonical R1.H1 and R1.H2 cover finite parts. H3 is the unbounded colossally abundant case; the existing finite certificates leave that essential condition open.",
+      "primary_sources": [
+        "https://arxiv.org/abs/2602.04022",
+        "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/reductions/RiemannHypothesis.robin_criterion_rhs.R1.lean"
+      ]
+    },
+    {
+      "exact_target": "PartitionParity.bellaiche_nicolas.even_explicit",
+      "sha256_mod_10": 7,
+      "pinned_lean_signature": "theorem bellaiche_nicolas.even_explicit : ∀ x : ℝ, 1 < x →\n    0.069 * √x * x.log.log ≤ ({n : ℕ | n ≤ x ∧ Even (partitionNumber n)}.ncard : ℝ)",
+      "pinned_source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/PartitionParity.lean#L122",
+      "direct_main_proof_file": false,
+      "direct_exact_pr_literal_matches": [],
+      "related_open_prs": [],
+      "assessment": "The exact explicit lower bound for every real x>1 is inequality (1.16) in Bellaïche–Nicolas, proved in §6. The canonical reduction already handles the real inequalities but still requires Nicolas’s older explicit lower bound and a support/counting and convolution estimate in mod-two powers of the discriminant. Kolberg’s infinitude theorem is available but gives no such quantitative estimate. No eligible exact root or bridge proof was located.",
+      "primary_sources": [
+        "https://people.brandeis.edu/~jbellaic/preprint/ParitecoefV6.pdf",
+        "https://doi.org/10.1007/s11139-014-9645-9",
+        "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/reductions/PartitionParity.bellaiche_nicolas.even_explicit.R1.lean"
+      ]
+    }
+  ]
+}
