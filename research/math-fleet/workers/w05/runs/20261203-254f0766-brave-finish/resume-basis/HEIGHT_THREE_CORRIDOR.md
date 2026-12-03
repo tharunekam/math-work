@@ -6,13 +6,15 @@ Paper argument and exact finite computations for MO 489584, 3 December 2026. Thi
 
 ## Statement subject to the pending gate
 
-Let S be an infinite set of positive integers for which every positive total has a unique shortest multiset, with shortest length f. Suppose B=2^k, all powers of two through B belong to S, and the first different coin above B is A with B<A<2B. Thus all coins strictly below A are exactly the powers through B. Assume each positive denomination difference has at most two occurrences, and no arithmetic progression of positive step is everywhere of rank at most two. These two facts are the previously established consequences of UniqueSSR and unbounded gaps used here.
+Let S be an infinite set of positive integers for which every positive total has a unique shortest multiset, with shortest length f. Suppose B=2^k, all powers of two through B belong to S, and the first different coin above B is A with B<A<2B. Thus all coins strictly below A are exactly the powers through B. Assume that gaps immediately after coins of S are unbounded. We use the resulting facts that each positive denomination difference occurs at most twice and that no arithmetic progression of positive step is everywhere of rank at most two. Their short derivations follow.
 
 Let Q be dyadic, s=log₂(B/Q)≥7, and B≤N≤2A−B/2. Then it is impossible that
 
     f(N+tQ) ≤ 3 for every nonnegative integer t.
 
 The same proof applies whenever the room before 2A is strictly greater than the corresponding cumulative travel bound computed below. The arithmetic progression may have any phase modulo Q.
+
+For the difference bound, two distinct two-coin multisets of the same sum force that sum to be a coin, by uniqueness of shortest representations. Suppose a<b<c are three lower endpoints of pairs at the same positive difference d. Then a+b+d and a+c+d are coins via (a+d)+b=a+(b+d) and its c analogue. From (a+c+d)+b=(a+b+d)+c and (a+c+d)+(b+d)=(a+b+d)+(c+d), both a+b+c+d and a+b+c+2d are coins. The compared multisets in the first equality differ since a+c+d>c, and in the second since a+c+d>c+d. Thus a+b+c+d is another lower endpoint at difference d. Repeating with a,b fixed gives an infinite arithmetic progression c+j(a+b+d) of coins, contradicting the unbounded gaps. This proves the bound of two.
 
 The order-two obstruction also follows directly from the difference bound. Write M(X)=|S∩[1,X]|. Counting all positive differences gives M(X)≤3√X for X≥1. If a fixed arithmetic progression had eventual rank at most two, it would supply ≫X different sums of at most two coins up to X, with the implicit constant depending on its step. Hence M(X)≥c√X eventually for some c>0. Choose an integer R with 3/√R≤c/2. Each sufficiently late block (X/R,X] contains at least c√X/2 coins. For a large positive integer L and L≤X≤c²L²/64, split the block into at most 2X/L bins of diameter at most L. Their mean occupancy is at least two; Cauchy–Schwarz gives at least c²L/32 intrabin pairs. The disjoint blocks obtained from X=R^j L in the given range number arbitrarily many as L increases. Their combined pairs eventually exceed 2L, violating the bound of two pairs for each difference from 1 through L. This proves the obstruction even for an eventual order-two bound on a fixed progression.
 
@@ -84,6 +86,8 @@ The strict inequality follows from sqrt(P)≥64s, since 2/4096+34 sqrt(2)/64<1. 
 At each stage s an impossible window of W_s sites advances at most (W_s−1)Q to the first fractional witness, then at most 3Q to the start of a new ray. Thus the total advance is at most (W_s+2)B/2^s and s strictly increases. Decreasing the step by more than a factor of two skips some of the nonnegative travel allowances. Starts never decrease, so all tests are at least B. Once the finite search table is fully replayed, its s=7,…,18 contribution for widths 16,21,25,32,33,34,96,100,112,128,144,160 is 48191/131072 times B. Including all subsequent dimensions gives the upper bound
 
     (16972601263143/35184372088832) B < 0.483 B < B/2.
+
+Starting at stage j≥7 omits the earlier charges. For j=8,9,10,11,12,13 respectively, the upper bounds from the same table are 12024798938151, 8863703008295, 7008277136423, 5840046031911, 5238750610471, and 4929512965159, all in units B/35184372088832. Thus a protected three-bit mask E at a coin C can be justified locally whenever p=min(E) has log₂(B/p)=j≥7 and C+sum(E) has room for this remaining budget. The two-bit predecessor is always optimal; failure at the third bit would produce precisely the excluded ray starting at C+sum(E).
 
 Therefore every test stays strictly below 2A even at the last stage. The strict descent of the dyadic step among positive integers cannot continue indefinitely; at Q=1 no fractional digit exists, contradicting the impossibility of covering that stage's test window.
 

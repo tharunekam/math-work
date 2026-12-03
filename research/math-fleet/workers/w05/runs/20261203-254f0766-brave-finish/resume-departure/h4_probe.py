@@ -6,18 +6,24 @@ from bisect import bisect_left
 def masks(s,h,rep=False):
  powers=[1<<j for j in range(s)]
  return sorted(set(sum(E) for k in range(h+1) for E in (itertools.combinations_with_replacement if rep else itertools.combinations)(powers,k)))
+def tau(j):
+ return {7:.483,8:.342,9:.252,10:.20,11:.166,12:.149,13:.141,14:.129,15:.122,16:.119,17:.117,18:.116}.get(j,.116 if j<23 else .053)
 @functools.cache
 def forbid(s,cap):
  # full globally protected two-masks and three-masks with sum <B/4 and min <B/512.
  B=1<<s
- good=set(masks(s,2))
- for E in itertools.combinations([1<<j for j in range(s)],3):
-  if sum(E)<B//4 and min(E)<=B//512: good.add(sum(E))
- good=sorted(good)
+ protected_by_rank=[[],[],[],[]]
+ for k in range(4):
+  for E in itertools.combinations([1<<j for j in range(s)],k):
+   if k<3 or (s-(min(E).bit_length()-1)>=7 and sum(E)/B+tau(s-(min(E).bit_length()-1))<.7):
+    protected_by_rank[k].append(sum(E))
  D=set()
- for j,b in enumerate(good):
-  l=bisect_left(good,b-cap+1,0,j)
-  D.update(b-a for a in good[l:j])
+ for k,U in enumerate(protected_by_rank):
+  V=masks(s+1,k,True)
+  for a in U:
+   l=bisect_left(V,a-cap+1);r=bisect_left(V,a+cap)
+   D.update(abs(a-x) for x in V[l:r])
+ D.discard(0)
  return D
 def weights(s,W,block,shift):
  E=masks(s+1,3,True)

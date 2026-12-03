@@ -83,7 +83,7 @@ private theorem exists_short_binary_scaled {S : Set ℕ} (Q j n : ℕ)
     obtain ⟨i, hi, rfl⟩ := hD b (by simpa using hb)
     exact hpows i hi
   · rw [sum_map_scale, hsum]
-  · simpa only [Multiset.card_map] using hlt
+  · simpa only [Multiset.card_map, Finset.card_def] using hlt
 
 /-- A failed binary step from an optimum omitting that step propagates its
 rank bound to the entire forward arithmetic progression. -/
@@ -118,7 +118,7 @@ theorem rank_step_ray {S : Set ℕ} (hu : UniqueSSR S)
         exact cons_rep (hpows i hi) (hR _).1
       · rw [Multiset.card_cons]
         omega
-    have hzero := forced 0 (by omega) (by simpa using ht)
+    have hzero := forced 0 (by omega) (by simpa only [pow_zero] using (show 1 ≤ t by omega))
     have hupper : (R (x+Q+t*Q)).card ≤ q+1 := by
       rw [← hzero, Multiset.card_cons]
       have hprev := ih (t-2^0) (by simp; omega)
@@ -164,7 +164,7 @@ theorem rank_step_ray {S : Set ℕ} (hu : UniqueSSR S)
       obtain ⟨V, hV⟩ := Multiset.le_iff_exists_add.mp hsub
       have hVshort : IsShortest S V.sum V := by
         have hs := hR (x+Q+t*Q)
-        rw [hV, add_comm] at hs
+        rw [hV, add_comm (gridPowers Q j) V] at hs
         exact shortest_part hs
       have hVcard : j+V.card = q+1 := by
         rw [hV, Multiset.card_add, gridPowers_card] at hcard
@@ -196,8 +196,7 @@ theorem rank_step_ray {S : Set ℕ} (hu : UniqueSSR S)
           · rw [Multiset.card_cons, hfx]
         have hmem : Q ∈ (2^j*Q) ::ₘ R x := by
           rw [hother, ← hzero]
-          simpa only [pow_zero, Nat.one_mul] using
-            (Multiset.mem_cons_self (2^0*Q) (R (x+Q+(t-2^0)*Q)))
+          exact Multiset.mem_cons.mpr (Or.inl (by simp))
         rcases Multiset.mem_cons.mp hmem with heq | hm
         · have hpow := Nat.pow_lt_pow_right (by decide : 1 < 2) hjpos
           have hlt := Nat.mul_lt_mul_of_pos_right hpow hQ
