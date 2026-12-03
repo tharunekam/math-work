@@ -52,16 +52,15 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Stage the exact research lemma and pinned statement
+      - name: Stage the pinned canonical statement
         run: |
           set -euo pipefail
           test "$(git -C checker rev-parse HEAD)" = a863f1f4d19cd28d108a7c9d19934c556da2caff
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           mkdir -p results formal/OMAStatements
+          printf '%s  %s\n' 19e0fff5e5c7f237ad21f59192426bed6086309b1e37b2a6d7e1ad586ea2e877 checker/statements/oeis-a353709.lean | sha256sum --check
           cp checker/statements/oeis-a353709.lean formal/OMAStatements/S_oeis_a353709.lean
-          cp "evidence/$RESEARCH/PrefixCover.lean" formal/PrefixCover.lean
           printf '\n[[lean_lib]]\nname = "OMAStatements"\nglobs = ["OMAStatements.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' >> formal/lakefile.toml
-          printf '\n#check OMA.A353709PrefixCover.three_mask_cover_before\n#check OMA.A353709PrefixCover.prefix_three_mask_cover\n#print axioms OMA.A353709PrefixCover.three_mask_cover_before\n#print axioms OMA.A353709PrefixCover.prefix_three_mask_cover\n' >> formal/PrefixCover.lean
           sha256sum "evidence/$RESEARCH/PrefixCover.lean" > results/source.sha256
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
           cp checker/statements/oeis-a353709.lean results/pinned-statement.lean
@@ -81,9 +80,18 @@ jobs:
           (cd formal && lake exe cache get) > results/cache.log 2>&1
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
           cp formal/lake-manifest.json results/
+      - name: Build the canonical dependency before staging the research source
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          (cd formal && lake build OMAStatements.S_oeis_a353709) > results/statement-build.log 2>&1
+          test -s formal/.lake/build/lib/lean/OMAStatements/S_oeis_a353709.olean
+          sha256sum formal/.lake/build/lib/lean/OMAStatements/S_oeis_a353709.olean > results/statement-olean.sha256
       - name: Compile and audit research lemmas offline
         run: |
           set -euo pipefail
+          cp "evidence/$RESEARCH/PrefixCover.lean" formal/PrefixCover.lean
+          printf '\n#check OMA.A353709PrefixCover.three_mask_cover_before\n#check OMA.A353709PrefixCover.prefix_three_mask_cover\n#print axioms OMA.A353709PrefixCover.three_mask_cover_before\n#print axioms OMA.A353709PrefixCover.prefix_three_mask_cover\n' >> formal/PrefixCover.lean
           lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
           toolchain=$(dirname "$(dirname "$lean_bin")")
           base="$RUNNER_TEMP/w10-research-rootfs"
@@ -97,7 +105,11 @@ jobs:
             -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
             -v "$toolchain:$toolchain:ro" -v "$PWD/evidence:/evidence:ro" \
             -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/formal/.git:$PWD/formal/.git:ro" \
-            -v "$PWD/formal/.lake/packages:$PWD/formal/.lake/packages:ro" -v "$RUNNER_TEMP/w10-research-out:/out:rw" \
+            -v "$PWD/formal/.lake/packages:$PWD/formal/.lake/packages:ro" \
+            -v "$PWD/formal/.lake/build:$PWD/formal/.lake/build:ro" \
+            -v "$PWD/formal/OMAStatements:$PWD/formal/OMAStatements:ro" \
+            -v "$PWD/formal/PrefixCover.lean:$PWD/formal/PrefixCover.lean:ro" \
+            -v "$RUNNER_TEMP/w10-research-out:/out:rw" \
             -e HOME=/tmp -e LANG=C.UTF-8 \
             -e PATH="$toolchain/bin:/usr/bin:/bin" -e EVIDENCE_COMMIT="$GITHUB_SHA" \
             -w "$PWD/formal" w10-research-rootfs:local bash \

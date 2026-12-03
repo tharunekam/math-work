@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-lake build OMAStatements.S_oeis_a353709 > /out/statement-build.log 2>&1
+test -s .lake/build/lib/lean/OMAStatements/S_oeis_a353709.olean
 set +e
 lake env lean --json -DautoImplicit=false -DmaxHeartbeats=1000000 PrefixCover.lean > /out/lean-messages.jsonl 2> /out/lean-stderr.log
 rc=$?
