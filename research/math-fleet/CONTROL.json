@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T08:06:28.445807Z",
-      "op": "heartbeat",
-      "revision": 981,
-      "run_id": "w05-20261203-254f0766-fresh-full",
-      "target": "mo-489584",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-03T08:06:36.733411Z",
       "op": "record",
       "revision": 982,
@@ -815,9 +807,17 @@
       "run_id": "w01-20261203-9b970b7031c0-finish",
       "target": "oeis-a162657.R1.H1.R1.H2",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-03T09:42:17.145000Z",
+      "op": "record",
+      "revision": 1081,
+      "run_id": "w10-20261203-71932e91-fresh-root",
+      "target": "oeis-a353709",
+      "worker": "w10"
     }
   ],
-  "revision": 1080,
+  "revision": 1081,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5837,7 +5837,43 @@
         "worker_generation": 13
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "f146281c663453472384d93fa2a40bde6fadcdd7",
+            "kind": "research",
+            "path": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/PrefixCover.lean",
+            "proof_sha256": "3d2d9a61355d4e5d547bc4d5565ec15668e93a1aacbb480082e528093ab67b95",
+            "target_id": "oeis-a353709"
+          },
+          "full_root_solved": false,
+          "independent_review": {
+            "report_ref": "https://github.com/tharunekam/math-work/blob/cea4003a8c7c3adcfd0541e7781a696866764250/research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/verification/attempt-4/ROOT_REVIEW.json",
+            "reviewer_id": "root-independent-artifact-review"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "3d2d9a61355d4e5d547bc4d5565ec15668e93a1aacbb480082e528093ab67b95",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/cea4003a8c7c3adcfd0541e7781a696866764250/research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/verification/attempt-4/research-receipt.json",
+            "sorry_ax": false,
+            "statement_guard": true,
+            "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47074511164"
+          },
+          "official_check_accepted": false,
+          "remaining": "Unconditional surjectivity is unresolved; no exact target proof/disproof, no official submission.",
+          "result": "Four checked declarations: strict and inclusive three-mask finite-prefix covers; a(n+2)<=(n+2)^3; a(n)<=n^3 for every natural n.",
+          "scope": "Research-only supporting theorems, not the original bijectivity statement.",
+          "upstream_merged": false
+        },
+        "owner": "w10",
+        "stage": "kernel_checked",
+        "updated_at": "2026-12-03T09:42:17.145000Z"
+      }
     },
     "oeis-a354457": {
       "generation": 1,
@@ -6448,7 +6484,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:41:29Z",
+  "updated_at": "2026-12-03T09:42:17.145000Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
