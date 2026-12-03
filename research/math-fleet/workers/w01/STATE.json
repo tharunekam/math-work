@@ -4,8 +4,8 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w01",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T14:24:00Z",
-  "status": "a187142_manual_brave_publisher_active",
+  "updated_at": "2026-12-03T15:18:20Z",
+  "status": "a187142_cli_intake_eligible_after_brave_reconciliation",
   "current_run_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142",
   "scope": "A162657 standard divisor-sum H2 identity; previous A187142 finite H1 n2..13 also officially accepted. Both parent conjectures remain open.",
   "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
@@ -14,7 +14,7 @@
   "submitted": false,
   "canonical_acceptance": false,
   "previous_checkpoint": "archive/fleet-worker-checkpoints-20261203:research/math-fleet/workers/w01/STATE.json",
-  "next_action": "Brave fork /branches now works and supports upstream main. Foreground w01 reacquired exact A187142 target in CONTROL11e6ceef82fe3e66c62817c6d08182cac8aee258; this live lease excludes shared intake. Create clean deterministic source branch in Brave, verify exact pushed bytes/base, run official checker on new head, then authorize and open one [batch] PR. A162657 remains with coordinated archive intake. Reconcile any ambiguous writes before retry.",
+  "next_action": "Existing coordinated CLI publisher picks up the exact A187 ready marker after release1ea9946, checks against current canonical base, pushes one batch to tharunekam/open-math-agents and opens one canonical [batch] PR; w01 tracks actual exact-head CI and merge. Foreground direct branch stays empty at68a5 and is retired.",
   "exclusions": [
     "oeis-a261177.R1.H2: active other-session automation/publisher",
     "oeis-a172125.R1.H1: active other-session automation plus competitor185742",
@@ -68,12 +68,12 @@
     "source_binding_review": "source-binding-review.json"
   },
   "publication": {
-    "status": "manual_brave_publisher_active",
+    "status": "cli_intake_eligible",
     "source_checks": "accepted",
     "publisher_ready": true,
     "marker_commit": "306aced90652e638a070908ebe7e1c0469c1182a",
     "marker_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/publisher-ready.json",
-    "control_transfer_release": "905c292d808847761903faf801cf845babbb8a04",
+    "control_transfer_release": "1ea9946ced168022846f3a84feca010639f342fb",
     "canonical_pr": null,
     "canonical_merge": null,
     "source_checker_execution": "47065378361",
@@ -82,9 +82,15 @@
     "browser_receipt": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/brave-publication-receipt.json",
     "obsolete_hold": "Previous installed-version-only marker hold superseded by verified PR30 fail-closed manifest retirement; source deployment and actual publication are still distinct outcomes.",
     "coordination_comment": "https://github.com/tharunekam/math-work/issues/1#issuecomment-7380448006",
-    "publication_owner": "w01 foreground Brave",
+    "publication_owner": "existing coordinated CLI publisher (pickup unobserved)",
     "takeover_control": "11e6ceef82fe3e66c62817c6d08182cac8aee258",
-    "takeover_reason": "Fork branches UI now works; both exact targets still had no canonical PR, generated branch, live target lease or publish intent before own takeover."
+    "takeover_reason": "Fork branches UI now works; both exact targets still had no canonical PR, generated branch, live target lease or publish intent before own takeover.",
+    "takeover_retired_at": "2026-12-03T15:18:20Z",
+    "manual_branch": "math-fleet/proof/93f765c5f42d2fa6520c3494b0e2ee19a5eeae7087a41faeb1bf79fc52fb9c72",
+    "manual_branch_head": "68a5d9e4622c792489f37b7f3467c287cc68bbf0",
+    "manual_branch_has_proof": false,
+    "manual_publication_retired": true,
+    "browser_failure_receipt": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-brave/a187142-final-publication-disposition.json"
   },
   "last_run": {
     "run_id": "w01-20261203-9b970b7031c0-finish",
@@ -92,19 +98,27 @@
     "target_generation": 2
   },
   "last_target": "oeis-a162657.R1.H1.R1.H2",
-  "lease_disposition": "A187142 exact-target lease released in CONTROL905c292d808847761903faf801cf845babbb8a04 after committed marker. Foreground w01 worker lease remains live for continued research/tracking; live CONTROL is authoritative.",
+  "lease_disposition": {
+    "worker": "w01",
+    "worker_generation": 18,
+    "worker_lease": "foreground remains live without a target",
+    "released_target": "oeis-a187142.R1.H1",
+    "target_generation": 3,
+    "target_lease": null,
+    "control_commit": "1ea9946ced168022846f3a84feca010639f342fb"
+  },
   "continuation": {
     "enabled": true,
     "cadence": "hourly",
     "timezone": "America/Chicago",
-    "ownership": "Defer if a live foreground or other run holds w01/target; reconcile exact writes before retry."
+    "ownership": "Defer to current CONTROL and the single coordinated CLI publisher; do not retry retired direct browser branch or create a parallel A187/A162 submission."
   },
   "active_run": {
     "run_id": "w01-20261203-9b970b7031c0-brave",
     "worker_generation": 18,
     "target_generation": 3
   },
-  "active_target": "oeis-a187142.R1.H1",
+  "active_target": null,
   "recent_scout_collision": {
     "target": "oeis-a281543.R1.H1",
     "other_lead": "bdolan02",
