@@ -1,0 +1,9 @@
+# Frozen H4 search checkpoint
+
+The exact target remains open. See status.json for the completed-search node counts and the outstanding cube count as of this snapshot. Frontier records identify externally exhausted regions. Only the explicitly listed conditional certificates contain independently replayed evidence. The frontier does not constitute a full certificate. Ongoing work continues outside this directory.
+
+The pinned external solver source is provided under its MIT license. The source and fixed input hashes are recorded in manifest.json. Generated CNF instances and compiled executables are omitted. The original H4 DIMACS is regenerated with certificate/encode.py from the preceding checkpoint. The independently strengthened six-motif DIMACS is regenerated with strategy/motif_cnf.py and its supporting frozen template files. The eight-red strict-subinterval instance uses the arithmetic filter in reproduce.py. Run reproduce.py with the path to the original DIMACS to independently replay the two binary positive-clause proofs.
+
+The 35-blue lifted RUP and DPLL certificates use check_subtree.py against the original formula. The script expects the base certificate directory as a sibling to the installed lookahead directory. The pinned tawSolver source builds with g++ -std=c++11 -O3 -DNDEBUG. Its observational patch is instrument.py. The hitting solver builds with g++ -std=c++20 -O3 -mpopcnt -DNDEBUG. Its baseline 60-second measurements were made before adding the assertion on a completed SAT model. This assertion is inactive throughout the recorded UNKNOWN run. The full 8-red H4 cert uses the unstrengthened original.
+
+Every .bin in this export is data for a conditional certificate. manifest.json records SHA-256 as well as the Git blob ID for every included file other than itself.

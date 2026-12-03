@@ -1,0 +1,113 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2
+c clang++-Clang 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)
+c Jan  1 1980 00:00:00
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 2 seconds real time (due to '-t 2')
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/workspace/scratch/05e0b90a0d8e/resume/green/lookahead/subtree/untrimmed.lrat'
+c writing non-binary proof trace to '/workspace/scratch/05e0b90a0d8e/resume/green/lookahead/subtree/untrimmed.lrat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/workspace/scratch/05e0b90a0d8e/resume/green/lookahead/subtree/input.cnf'
+c opening file to read '/workspace/scratch/05e0b90a0d8e/resume/green/lookahead/subtree/input.cnf'
+c found 'p cnf 278 21637' header
+c parsed 21637 clauses in 0.01 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c   --compact=false                (different from default 'true')
+c   --decompose=false              (different from default 'true')
+c   --deduplicate=false            (different from default 'true')
+c   --elim=false                   (different from default 'true')
+c   --lrat=true                    (different from default 'false')
+c   --probe=false                  (different from default 'true')
+c   --subsume=false                (different from default 'true')
+c   --ternary=false                (different from default 'true')
+c   --transred=false               (different from default 'true')
+c   --vivify=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail     variables
+c          level   conflicts       glue      remaining
+c 
+c *  0.01  5  0 0   0    0    0  0% 0 21600 180 65%
+c {  0.01  5  0 0   0    0    0  0% 0 21600 180 65%
+c i  0.01  6  4 0   0   79   32 68% 3 21600 179 64%
+c i  0.01  6  4 0   0  135   50 69% 3 21600 167 60%
+c i  0.01  6  4 0   0  156   64 69% 3 21600 166 60%
+c i  0.01  6  4 0   0  166   70 69% 3 21600 103 37%
+c i  0.01  6  4 0   0  167   70 69% 3 21600 102 37%
+c }  0.01  6  4 0   0  169   70 69% 3 21600  62 22%
+c 0  0.01  6  4 0   0  169   70 69% 3 21600  62 22%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file '/workspace/scratch/05e0b90a0d8e/resume/green/lookahead/subtree/untrimmed.lrat' closed
+c LRAT 339 added clauses 79.21%
+c LRAT 89 deleted clauses 20.79%
+c LRAT 64521 bytes (0.06 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.01  160.57% parse
+c         0.00   98.45% search
+c         0.00   82.36% unstable
+c         0.00   15.87% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.00   37.18% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:                30        17.75 %  of conflicts
+c conflicts:                   169     41462.22    per second
+c decisions:                   187     45878.31    per second
+c fixed:                       216        77.70 %  of all variables
+c learned:                     163        96.45 %  per conflict
+c learned_lits:               1870       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                   1004        53.69 %  learned literals
+c minishrunken:                 85         4.55 %  learned literals
+c otfs:                          2         1.18 %  of conflict
+c propagations:               5767         1.41 M  per second
+c subsumed:                     87         0.40 %  of all clauses
+c strengthened:                  2         0.01 %  of all clauses
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.01    seconds
+c total real time since initialization:            0.01    seconds
+c maximum resident set size of process:           15.71    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
