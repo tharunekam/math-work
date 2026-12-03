@@ -6,7 +6,9 @@
     "acquisition_commit": "d5c3de00a320ca845c64af2552c0dc11d58063b1",
     "heartbeat_commit": "9265f6f381438bdd27402b879d1c5c94f2688dc7",
     "target_generation": 1,
-    "target_acquisition_commit": "6a8d51e1e10ef609d18e2ae57c43608a9dd2a4ec"
+    "target_acquisition_commit": "6a8d51e1e10ef609d18e2ae57c43608a9dd2a4ec",
+    "official_checked_commit": "ad4d2e14144fa155a37b392eaa9410c5e06dceeb",
+    "lease_disposition": "Final checkpoint saved before coordinator finish; live CONTROL is authoritative for release."
   },
   "active_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2",
   "control_branch": "math-fleet-control",
@@ -1919,7 +1921,7 @@
     "target_generation": 1,
     "publication_checkpoint": "Research complete; release this same fence after publication is verified."
   },
-  "next_action": "Finish independent clean-head binding, record official_checked, and release the checked target for CLI publication. The CLI publisher must reconcile current canonical/fork/PR state, authorize publication through the coordinator, push to the submission fork and open the batch PR. Record completion only on canonical merge.",
+  "next_action": "CLI publisher reconciles current base, overlapping batch, exact branch and PR; acquires a current publish intent for this exact commit; pushes the five-file branch and opens the prepared [batch] PR. Record submitted only on confirmed matching PR/head and accepted only after upstream merge.",
   "older_run_history": [
     {
       "completed_at": "2026-11-30T01:35:50.706Z",
@@ -2031,8 +2033,8 @@
     "worker_id": "w10"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "checked_batch_prepared_for_cli_publication_after_connector_write_failures",
-  "updated_at": "2026-12-03T07:30:59.561440+00:00",
+  "status": "official_checked_cli_handoff",
+  "updated_at": "2026-12-03T07:46:01Z",
   "worker_id": "w10",
   "latest_e472_prefix_research": {
     "target": "Erdos472.erdos_472.R1.H2",
@@ -2220,7 +2222,7 @@
     "original_accepted_receipts": 13,
     "fresh_kernel_acceptances": 1,
     "integrity_audit": "passed",
-    "independent_review": "passed_for_archived_handoff",
+    "independent_review": "passed_for_all_five_actual_checks_and_exact_clean_candidate",
     "live_pending_eligibility": "earlier_order_unconfirmed_http_403_advisory_in_current_reference_client",
     "upstream_pr_created": false,
     "upstream_merge_recorded": false,
@@ -2238,13 +2240,13 @@
       "adversarial_driver_tests_passed": 10,
       "fresh_kernel_verdict": "accepted",
       "canonical_accepted": false,
-      "publication_eligibility": "unconfirmed",
+      "publication_eligibility": "checked_candidate_ready; publisher must refresh ownership, duplicate lookup and current-input comparison",
       "workflow_run_url": "https://github.com/tharunekam/math-work/actions/runs/47052755983",
       "workflow_head": "f242bdbdac3723b5d9cca11cf1ecc5bda5da9b85",
       "artifact_zip_sha256": "ddf28796d6cc9b85cc5495b269f4b3dd336667607a6915976a60a07843190766",
       "verdict_sha256": "106344e6f0c10cc40bf14252ea6a9b309d2df17d189b4eca22e072bf3072c901",
       "independent_receipt_review_sha256": "2facd050ae4e0252239cd81c1885661d347124d0ac2dede6a291f329506bd14e",
-      "prerequisite_fresh_checks_needed": 4
+      "prerequisite_fresh_checks_needed": 0
     },
     "saved_fresh_receipt_commit": "80fb0f69e8d32e518b63a78828d0d9691544db93",
     "prerequisite_check": {
@@ -2260,7 +2262,7 @@
     },
     "fresh_prerequisite_rechecks": 4,
     "publication": {
-      "status": "connector_fork_tree_writes_failed_cli_bundle_prepared",
+      "status": "official_checked_cli_handoff",
       "tree_write_attempts": 2,
       "fork_ref_write_attempts": 0,
       "pr_create_attempts": 0,
@@ -2270,7 +2272,13 @@
       "candidate_base": "c3308c34b32c8c0925d5e6f1b8940b8ce2cf6886",
       "branch": "math-fleet/proof/c1043e9be8a00d97fd1655a544e9322442d58aef74f658e2f326557127884bb5",
       "bundle_sha256": "960387766cd36d0bed6fbb392b5ec94ba966b3d20def0dad38f99ac98264c6fc",
-      "upstream_merged": false
-    }
+      "upstream_merged": false,
+      "head_binding_review_sha256": "5bda5449e27ec5ca2bd9c31d34ec0799828f32fac0e2437d6b5d86153fc6438a",
+      "bundle_bytes": 20028,
+      "official_checked_registry_commit": "ad4d2e14144fa155a37b392eaa9410c5e06dceeb",
+      "no_fork_ref_or_pr_created": true
+    },
+    "official_checked_registry_commit": "ad4d2e14144fa155a37b392eaa9410c5e06dceeb",
+    "registry_handoff": "research/math-fleet/workers/w10/runs/20261203-publication-recovery/publication/registry-handoff.json"
   }
 }

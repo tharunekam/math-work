@@ -37,4 +37,6 @@ Those receipts remain historical. Their common checker base could not be fetched
 
 Run `w10-20261203-publication-recovery` uses worker generation 12 and exact-target generation 1. Target acquisition was confirmed at control commit `6a8d51e1e10ef609d18e2ae57c43608a9dd2a4ec`; this checkpoint follows heartbeat `9265f6f381438bdd27402b879d1c5c94f2688dc7`.
 
-The other sixteen originally unchecked archive sources map to other workers. This run verified the only w10 source in that bounded set. Final work is saving the head-binding receipt and registry handoff for CLI publication.
+The other sixteen originally unchecked archive sources map to other workers. This run verified the only w10 source in that bounded set. The exact clean commit is now recorded as `official_checked` at [control commit ad4d2e14144fa155a37b392eaa9410c5e06dceeb](https://github.com/tharunekam/math-work/blob/ad4d2e14144fa155a37b392eaa9410c5e06dceeb/research/math-fleet/CONTROL.json). The [final independent head review](independent-review/candidate-head.review.json) and [registry handoff](publication/registry-handoff.json) preserve its exact binding.
+
+This final research checkpoint precedes coordinator `finish`. Current `math-fleet-control:research/math-fleet/CONTROL.json` is authoritative for the subsequent worker and target lease release. The CLI publisher must acquire its own current ownership and publication intent; it must not reuse this run's generation or claim canonical completion before merge.
