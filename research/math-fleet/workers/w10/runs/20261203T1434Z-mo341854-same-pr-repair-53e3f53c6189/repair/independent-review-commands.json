@@ -1,0 +1,398 @@
+[
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "show-ref"
+    ],
+    "exit_code": 0,
+    "stdout": "ca8ffb91523457bf086e0bbfc818b420de865548 refs/heads/fresh-checker-review-main-20261203\nf057eb55f1c5ec48d92772dc65987417b559f735 refs/heads/local/w10-merge-repair-75874587-20261203\n67a0d8a2ad041598284671e9e815b16821185c24 refs/heads/local/w10-merge-repair-ca8ffb91-20261203\n758745870260c8ad771ed6e84ecd581d6f545290 refs/heads/main\ne1a6d5dcfebf0ca3236caa9649b06868de695b85 refs/heads/submission\n758745870260c8ad771ed6e84ecd581d6f545290 refs/heads/validation-canonical-20261203-75874587\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "cat-file",
+      "commit",
+      "67a0d8a2ad041598284671e9e815b16821185c24"
+    ],
+    "exit_code": 0,
+    "stdout": "tree 79d898e6d3ca8a5d1d4e3da3ee4dc84e0f072c6e\nparent e1a6d5dcfebf0ca3236caa9649b06868de695b85\nparent ca8ffb91523457bf086e0bbfc818b420de865548\nauthor Codex <codex@openai.com> 1796308717 +0000\ncommitter Codex <codex@openai.com> 1796308717 +0000\n\nMerge canonical baseline for existing MO341854 submission\n\nPreserve existing PR #177886 and the unchanged official-checked proof.\nCanonical baseline: ca8ffb91523457bf086e0bbfc818b420de865548\nProof SHA-256: dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c\nTree is exactly the captured canonical baseline plus proofs/mo-341854.lean.\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "rev-parse",
+      "67a0d8a2ad041598284671e9e815b16821185c24^{tree}"
+    ],
+    "exit_code": 0,
+    "stdout": "79d898e6d3ca8a5d1d4e3da3ee4dc84e0f072c6e\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "merge-base",
+      "ca8ffb91523457bf086e0bbfc818b420de865548",
+      "67a0d8a2ad041598284671e9e815b16821185c24"
+    ],
+    "exit_code": 0,
+    "stdout": "ca8ffb91523457bf086e0bbfc818b420de865548\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+      "67a0d8a2ad041598284671e9e815b16821185c24"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "diff",
+      "--name-status",
+      "--no-renames",
+      "ca8ffb91523457bf086e0bbfc818b420de865548",
+      "67a0d8a2ad041598284671e9e815b16821185c24"
+    ],
+    "exit_code": 0,
+    "stdout": "A\tproofs/mo-341854.lean\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "diff",
+      "--name-status",
+      "--no-renames",
+      "ca8ffb91523457bf086e0bbfc818b420de865548...67a0d8a2ad041598284671e9e815b16821185c24"
+    ],
+    "exit_code": 0,
+    "stdout": "A\tproofs/mo-341854.lean\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "diff",
+      "--numstat",
+      "--no-renames",
+      "ca8ffb91523457bf086e0bbfc818b420de865548...67a0d8a2ad041598284671e9e815b16821185c24"
+    ],
+    "exit_code": 0,
+    "stdout": "901\t0\tproofs/mo-341854.lean\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "ca8ffb91523457bf086e0bbfc818b420de865548",
+      "--",
+      "proofs/mo-341854.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "proofs/mo-341854.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob 27be221169753ea9af86f3c5033851d19e3ec38a\tproofs/mo-341854.lean\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "67a0d8a2ad041598284671e9e815b16821185c24:proofs/mo-341854.lean"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 41359,
+      "sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
+    },
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "e1a6d5dcfebf0ca3236caa9649b06868de695b85:proofs/mo-341854.lean"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 41359,
+      "sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
+    },
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/math-work/.git",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "16f48f7d02d799e5dc9f97bf61acd8f6492cc71a:research/math-fleet/workers/w10/runs/20261203T1358Z-publication-followthrough-53e3f53c6189/proofs/mo-341854.lean"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 41359,
+      "sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
+    },
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/math-work/.git",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "16f48f7d02d799e5dc9f97bf61acd8f6492cc71a:research/math-fleet/workers/w10/runs/20261203T1358Z-publication-followthrough-53e3f53c6189/verdict.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"file\": \"proofs/mo-341854.lean\", \"type\": \"proof\", \"problem\": \"mo-341854\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAStatements.S_mo_341854\", \"errors\": [], \"target\": \"type_of% @OMA.S_mo_341854.main\", \"decl\": \"OMA.S_mo_341854.main\", \"prerequisite\": \"statements/mo-341854.lean\", \"verdict\": \"accepted\", \"reason\": \"kernel accepted; axioms within propext, Classical.choice, Quot.sound\", \"log\": \"OMA_AUDIT_ba31a4a0b5884b2a25db7a389102ea73\\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\"}\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/math-work/.git",
+    "argv": [
+      "git",
+      "cat-file",
+      "blob",
+      "16f48f7d02d799e5dc9f97bf61acd8f6492cc71a:research/math-fleet/workers/w10/runs/20261203T1358Z-publication-followthrough-53e3f53c6189/receipt.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"schema_version\": 1,\n  \"target\": \"mo-341854\",\n  \"path\": \"proofs/mo-341854.lean\",\n  \"proof_sha256\": \"dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c\",\n  \"checker_repository\": \"lefttosolve2/open-math-agents\",\n  \"checker_revision\": \"758745870260c8ad771ed6e84ecd581d6f545290\",\n  \"formal_conjectures_revision\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\n  \"lake_manifest_sha256\": \"c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9\",\n  \"versions\": {\n    \"lean\": \"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\",\n    \"lake\": \"Lake version 5.0.0-src+819816b (Lean version 4.33.1)\"\n  },\n  \"cwd\": \"/workspace/scratch/53e3f53c6189/check-runtime/checker\",\n  \"command\": [\n    \"flock\",\n    \"-n\",\n    \"-E\",\n    \"75\",\n    \"/workspace/scratch/53e3f53c6189/check-runtime/formal-conjectures/runtime.lock\",\n    \"timeout\",\n    \"3100\",\n    \"bash\",\n    \"tools/check.sh\",\n    \"proofs/mo-341854.lean\",\n    \"/workspace/scratch/53e3f53c6189/check-runtime/receipts/mo-341854/verdict.json\"\n  ],\n  \"started_at\": \"2026-12-03T14:10:36.258699+00:00\",\n  \"official_checker_modified\": false,\n  \"official_feature_flags\": [],\n  \"new_upstream_acceptance_claimed\": false,\n  \"finished_at\": \"2026-12-03T14:11:55.285106+00:00\",\n  \"exit_code\": 0,\n  \"verdict\": \"accepted\",\n  \"reason\": \"kernel accepted; axioms within propext, Classical.choice, Quot.sound\",\n  \"raw_verdict_sha256\": \"cd927d001d472a8abeef7cba932d8a6eb79db55449bde7da0b0cc72c553084cb\",\n  \"official_checked\": true,\n  \"console_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "tools/check.sh"
+    ],
+    "exit_code": 0,
+    "stdout": "100755 blob 86418813a1ec40ac6f59c89920c7201c5788af1a\ttools/check.sh\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "tools/lint.py"
+    ],
+    "exit_code": 0,
+    "stdout": "100755 blob 1de1860775096b64aa201a05483e73a5b8309d61\ttools/lint.py\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "tools/oma_stage.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob e0e6064c6c70e6e184a9186571a4a4131bfc128b\ttools/oma_stage.lean\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "tools/oma_audit.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob 9015b86e89b0de2725b18088f46a3bdc330b3a7b\ttools/oma_audit.lean\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "tools/proof_checkout.py"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob a13369755aaf056681e56e446673c55d7fbd145d\ttools/proof_checkout.py\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "tools/large_proofs.txt"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob 6b81caa744f8df65222a8262aace22bb90e7dd09\ttools/large_proofs.txt\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "data/catalog.json"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob a9ce8999fa8f93813d0477e74a15f82f63133996\tdata/catalog.json\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "data/extra.json"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob 59b2553869490d189666e27e2829ef474745ade8\tdata/extra.json\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "data/extra2.json"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob f1023327246b38c6ee483d1b18d4270071dc0b2d\tdata/extra2.json\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "data/extra3.json.gz"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob 7668ef6da2e272c866a4a99fba4a81da7de9c635\tdata/extra3.json.gz\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "data/placeholders.json"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob c7e3a90b0b2fa2534c58799709dbd2416c98ab3a\tdata/placeholders.json\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "statements/mo-341854.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob 1535df1f7261d69c9f6aa95c9b30aa5aacb8f33f\tstatements/mo-341854.lean\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "ls-tree",
+      "67a0d8a2ad041598284671e9e815b16821185c24",
+      "--",
+      "statements/mo-503885.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "100644 blob 766d846a1bee1d8243bebf7234a2685affe18723\tstatements/mo-503885.lean\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "bundle",
+      "list-heads",
+      "/workspace/scratch/53e3f53c6189/audit-w10/merge-repair-current/w10-existing-pr-merge-repair.bundle"
+    ],
+    "exit_code": 0,
+    "stdout": "67a0d8a2ad041598284671e9e815b16821185c24 refs/heads/local/w10-merge-repair-ca8ffb91-20261203\n",
+    "stderr": ""
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "bundle",
+      "verify",
+      "/workspace/scratch/53e3f53c6189/audit-w10/merge-repair-current/w10-existing-pr-merge-repair.bundle"
+    ],
+    "exit_code": 0,
+    "stdout": "The bundle contains this ref:\n67a0d8a2ad041598284671e9e815b16821185c24 refs/heads/local/w10-merge-repair-ca8ffb91-20261203\nThe bundle requires these 2 refs:\nca8ffb91523457bf086e0bbfc818b420de865548 \ne1a6d5dcfebf0ca3236caa9649b06868de695b85 \nThe bundle uses this hash algorithm: sha1\n",
+    "stderr": "/workspace/scratch/53e3f53c6189/audit-w10/merge-repair-current/w10-existing-pr-merge-repair.bundle is okay\n"
+  },
+  {
+    "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+    "argv": [
+      "git",
+      "show-ref"
+    ],
+    "exit_code": 0,
+    "stdout": "ca8ffb91523457bf086e0bbfc818b420de865548 refs/heads/fresh-checker-review-main-20261203\nf057eb55f1c5ec48d92772dc65987417b559f735 refs/heads/local/w10-merge-repair-75874587-20261203\n67a0d8a2ad041598284671e9e815b16821185c24 refs/heads/local/w10-merge-repair-ca8ffb91-20261203\n758745870260c8ad771ed6e84ecd581d6f545290 refs/heads/main\ne1a6d5dcfebf0ca3236caa9649b06868de695b85 refs/heads/submission\n758745870260c8ad771ed6e84ecd581d6f545290 refs/heads/validation-canonical-20261203-75874587\n",
+    "stderr": ""
+  }
+]
