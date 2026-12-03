@@ -1,0 +1,35 @@
+{
+  "reviewed_utc": "2026-12-03T12:05:11.696369+00:00",
+  "decision": "Exclude all three. All are narrowly formalized examples or observations; none resolves the respective source question.",
+  "sources": "Original question bodies were checked using MathOverflow and the official Stack Exchange questions API. All three API records showed zero posted answers. This measures the threads only.",
+  "targets": {
+    "mo-218699": {
+      "source": "https://mathoverflow.net/questions/218699/full-distribution-of-fpts-in-random-walks-on-graphs",
+      "source_request": "Literature on full first-passage-time distributions for general graph families and random graphs, especially Barabási or other scale-free networks. The author already identifies complete graphs as elementary.",
+      "literal": "For one fixed two-by-two transient block of a walk on K3, power k acts on the constant vector by (1/2)^k. The successive scalar differences have geometric form.",
+      "status": "Elementary case explicitly set aside in the original post. The all-ones vector is a 1/2-eigenvector so induction and elementary arithmetic prove the literal claim. A modest Lean proof is feasible. This adds no first-passage law for the families asked about.",
+      "related_primary": "https://doi.org/10.1103/PhysRevLett.109.088701",
+      "related_scope": "Hwang, Lee and Kahng studied scaling of distributions averaged over starting nodes in heterogeneous networks. This illustrates the distinction from the K3 observation.",
+      "statement_git_blob": "b5fc3a1139198356ba86524d8257ceeeffc22589",
+      "decision": "exclude from full-source target queue"
+    },
+    "mo-214942": {
+      "source": "https://mathoverflow.net/questions/214942/behavior-of-fundamental-solution-for-parabolic-equation-on-non-compact-complete",
+      "source_request": "Necessary and sufficient conditions for an operator on L²(M) to have a smooth kernel decaying at infinity together with all derivatives, for a complete noncompact Riemannian manifold. The author gives the Euclidean heat kernel as an example.",
+      "literal": "A polynomial weight times one one-dimensional Gaussian tends to zero at infinity for each fixed t>0. There are no operators, manifold parameters, or derivative estimates.",
+      "status": "The stronger real-exponent result is already formalized in pinned Mathlib, Gaussian/PoissonSummation.lean line 69, tendsto_rpow_abs_mul_exp_neg_mul_sq_cocompact. Take a=1/(4t), s=m, and multiply by the normalizing constant. This supplies a modest proof of the registered example only.",
+      "related_primary": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/Gaussian/PoissonSummation.lean#L69",
+      "statement_git_blob": "071fde78d9916d431ffaafa43dab1638dedca0e5",
+      "decision": "exclude from full-source target queue"
+    },
+    "mo-234187": {
+      "source": "https://mathoverflow.net/questions/234187/how-to-enumerate-a-discrete-group-of-matrices-by-their-frobenius-norm",
+      "source_request": "An efficient algorithm taking generators of a discrete subgroup of SL₂(C) and enumerating group elements in increasing Frobenius-norm levels. Comments address a geometric-finiteness specialization.",
+      "literal": "For a real 2-by-2 determinant-one matrix the sum of the four squared entries is at least 2, and equality holds for the identity.",
+      "status": "The identity a²+b²+c²+d²−2(ad−bc)=(a−d)²+(b+c)² proves the inequality immediately. The Lean proof would be elementary. The statement has no generated group, complex entries, algorithm, completeness, ordering, or complexity claim.",
+      "statement_git_blob": "a5a55dea9ce14832bdf88bc811ca0b5249643bd8",
+      "decision": "exclude from full-source target queue"
+    }
+  },
+  "scope": "Read-only source comparison; no eligibility or occupancy check, Lean execution, implementation, or remote mutation."
+}

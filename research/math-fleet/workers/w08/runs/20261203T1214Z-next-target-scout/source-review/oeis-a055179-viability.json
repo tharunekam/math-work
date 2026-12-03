@@ -1,0 +1,22 @@
+{
+  "id": "oeis-a055179",
+  "statement_git_blob": "39fc89cabb819c8be7a3a72ddbebe34df4adb9c6",
+  "reviewed_utc": "2026-12-03T12:13:16.209746+00:00",
+  "decision": "Mathematically substantive and data-faithful after correcting inconsistent name references. No complete proof route established, so no modest Lean plan justified.",
+  "registered_target": "The seed-3 cumulative noun-before-adjective first-occurrence sequence is a bijection of the positive integers.",
+  "primary_sources": [
+    "https://oeis.org/A055179",
+    "https://oeis.org/A055177",
+    "https://oeis.org/A055171",
+    "https://oeis.org/A055191",
+    "https://faculty.evansville.edu/ck6/integer/unsolved.html"
+  ],
+  "fidelity": "The written name points to the seed-1 and seed-5 entries. The Lean source explicitly follows A055177, whose seed is 3. Independently iterating the counts reproduces the entire published A055179 DATA prefix. The recurrence uses all previous cumulative counts and preserves order of first appearance.",
+  "reproduced_data_terms": 63,
+  "stage_to_reproduce": 26,
+  "source_status": "A055179 and A055177 both explicitly state the coverage/permutation claim as conjectural. Kimberling lists the broader problem as A Hard Count, Problem 4, originating with Crux Mathematicorum problem 2386 in 1998. Targeted search identified no published proof resolving seed 3.",
+  "easy_parts": "Stages are nested and positive; first occurrences therefore give distinct positive values with stable positions. Each stage reprints the seed as a noun and publishes its strictly increasing previous counts, giving infinitely many labels.",
+  "precise_gap": "For an existing label x at stage t, c_(t+1)(x)=c_t(x)+1+#{y:c_t(y)=x}; newly seen x starts as that last cardinality. Multiplicities can overshoot a prescribed m when a count is printed more than once, so unboundedness does not give surjectivity. A verified chronology reaching prescribed arbitrary counts or an equivalent structural bound is missing.",
+  "equivalent_id": "oeis-a055177",
+  "occupancy": "outside this review"
+}
