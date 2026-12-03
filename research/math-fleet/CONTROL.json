@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T09:59:25.668707Z",
-      "op": "heartbeat",
-      "revision": 1096,
-      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
-      "target": "mo-121687",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T10:02:28Z",
       "op": "heartbeat",
       "revision": 1097,
@@ -815,9 +807,17 @@
       "run_id": "w09-20261203-2e5e7e862e5e-new-math",
       "target": "mo-121687",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-03T13:10:14.000676Z",
+      "op": "record",
+      "revision": 1196,
+      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
+      "target": "mo-121687",
+      "worker": "w09"
     }
   ],
-  "revision": 1195,
+  "revision": 1196,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2569,16 +2569,47 @@
       "publish_intent": null,
       "record": {
         "evidence": {
-          "canonical_accepted": false,
-          "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z",
-          "checkpoint_commit": "fd66131d56dd086cedbacb6c800c5a8962e95643",
-          "full_root_lean_checked": false,
-          "official_full_status": "v4 running; priorv3rejectedemptylog; serialreflectionmemoryrepair",
-          "source_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be"
+          "artifact": {
+            "kind": "exact_target_proof",
+            "path": "proofs/mo-121687.lean",
+            "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+            "publication_head_pending": true,
+            "source_ref": "https://github.com/tharunekam/math-work/blob/890e5b864c4acdd36bc80bf728b24b4a76eba81d/research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/proofs/mo-121687.lean",
+            "target_id": "mo-121687"
+          },
+          "independent_review": {
+            "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/890e5b864c4acdd36bc80bf728b24b4a76eba81d/research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/review/RELEASE.md",
+            "reviewer_id": "independent-release-review-gpt62astra-ultra",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/890e5b864c4acdd36bc80bf728b24b4a76eba81d/research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/official/receipt.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "accepted_at": "2026-12-03T12:44:17.743782Z",
+            "checker_revision": "44a1159e8f69cbc6cfe55a29d78b653311f39c25",
+            "head_sha": null,
+            "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+            "publication_binding_pending": true,
+            "report_ref": "https://github.com/tharunekam/math-work/blob/890e5b864c4acdd36bc80bf728b24b4a76eba81d/research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/official/verdict.json",
+            "verdict": "accepted"
+          },
+          "scope": "complete_original_all_n_ge_3",
+          "status_note": "Whole exact original target officially accepted locally; kernel_checked registry stage retained until a truthful publication-head binding exists. Fork stage at d79de61 still lacks proof after reconciled write timeout. Canonical PR and merge are pending."
         },
         "owner": "w09",
-        "stage": "research",
-        "updated_at": "2026-12-03T12:25:56.017863Z"
+        "stage": "kernel_checked",
+        "updated_at": "2026-12-03T13:10:14.000676Z"
       }
     },
     "mo-138313": {
@@ -6873,7 +6904,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T13:07:31.238746Z",
+  "updated_at": "2026-12-03T13:10:14.000676Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
