@@ -3,26 +3,27 @@
   "worker_id": "w08",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w08",
-  "updated_at": "2026-12-02T05:18:55.234Z",
-  "active_target": "mo-460505",
-  "status": "partial_geometry_obstruction_only",
+  "updated_at": "2026-12-03T06:45:00Z",
+  "active_target": "oeis-a354457",
+  "status": "checked_full_target_in_existing_batch_cli_publication_pending",
   "active_run": {
-    "expires_at": "2026-12-02T06:47:02.591590Z",
-    "heartbeat_at": "2026-12-02T05:17:02.591590Z",
-    "run_id": "interactive-w08-20261202T0521Z-mo460505",
-    "started_at": "2026-12-02T05:17:02.591590Z",
-    "target": "mo-460505",
-    "target_generation": 1,
     "worker": "w08",
-    "worker_generation": 8,
-    "control_head": "aaf15d8255cf752f8563fe0a0100e085f6222537",
-    "revision": 828,
-    "readback_confirmed": true
+    "run_id": "codex-w08-e63cbe13d461-20261203T064038Z-a354457-handoff",
+    "worker_generation": 10,
+    "target": null,
+    "target_generation": null,
+    "expires_at": "2026-12-03T08:10:38Z",
+    "heartbeat_at": "2026-12-03T06:40:38Z",
+    "control_head": "be33d9daf970a4187739db9f97d46de4c9e49f1c",
+    "revision": 882,
+    "readback_confirmed": true,
+    "scope": "worker-only archival handoff"
   },
   "previous_checkpoint": {
-    "commit": "d049c8e90a91b379017cdd935db2ae2e7c935247",
+    "commit": "1e6aa142cd2df23ec6fa3fc785ac4d0ad605c4ee",
     "path": "research/math-fleet/workers/w08/STATE.json",
-    "status": "a267861_PR135_official_CI_success_merge_pending"
+    "status": "partial_geometry_obstruction_only",
+    "preserved_exact_blob": "94dc78384690dae70786213545a1b5385a7f16a1"
   },
   "completed_results": [
     {
@@ -552,51 +553,43 @@
         "statement_source_commit": "099ae122fa4a4055418e03952e297907267d30a4",
         "unchanged_proof_bytes": true
       }
+    },
+    {
+      "target": "oeis-a354457",
+      "scope": "complete_formal_target",
+      "status": "checked_source_staged_in_existing_batch_upstream_pending",
+      "run_record": "research/math-fleet/workers/w08/runs/20261203T064038Z-a354457-handoff",
+      "publication": {
+        "repository": "lefttosolve2/open-math-agents",
+        "base": "main",
+        "fork": "tharunekam/open-math-agents",
+        "branch": "oma/batch-20261202-231215-13p",
+        "observed_head": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
+        "recorded_base": "67ca77ada29928a142248d4adcd84a59ce6b6e37",
+        "duplicate_branch_prohibited": true,
+        "existing_batch_pr_description": "https://github.com/tharunekam/math-work/blob/main/verification/oma-recovery-20261203/upstream-pr.md",
+        "lookup_receipt": "preflight/summary.json"
+      },
+      "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+      "canonical_merged": false
     }
   ],
-  "run_record": "research/math-fleet/workers/w08/runs/20261202T0517Z-mo460505",
+  "run_record": "research/math-fleet/workers/w08/runs/20261203T064038Z-a354457-handoff",
   "evidence": {
-    "scope": "Five bounded MO460505 research files. The source target remains open. This upload manifest is outside its own allowlist.",
-    "parent_conjecture_closed": false,
-    "full_original_solution": false,
-    "formal_proof": false,
-    "official_checker_accepted": false,
-    "canonical_submission": null,
-    "obstruction_sha256": "43d1375784b64618c15b08089566530cf8e709ff8ae08bb44ae52939c6f1ff16",
-    "independent_check": "Residue-difference enumeration independently agrees with bit-mask intersections for the two needed multipliers; both exclude compatible pairs.",
-    "file_manifest": [
-      {
-        "path": "obstruction.md",
-        "bytes": 7022,
-        "sha256": "43d1375784b64618c15b08089566530cf8e709ff8ae08bb44ae52939c6f1ff16",
-        "git_blob_sha1": "f22c8b72c9379950044bd3dc3085e2f9f8a111d1"
-      },
-      {
-        "path": "cyclic_planes.py",
-        "bytes": 1766,
-        "sha256": "0bdca408114c01d032114c0e931ae07e0769e5cc77f72bed2c4a79e36ef760f0",
-        "git_blob_sha1": "260d15782c2b91381f63d5b7fedab757219b56ad"
-      },
-      {
-        "path": "cyclic_planes_results.json",
-        "bytes": 590,
-        "sha256": "6ce26c7c5eca0ce42d80920fe452b460bbbfd3f74fcf272b1c09cab5c00f17f2",
-        "git_blob_sha1": "58a20550d9ab3fabe3f97b4a25a6baa7b14e1f3f"
-      },
-      {
-        "path": "verify_cyclic_planes.py",
-        "bytes": 1204,
-        "sha256": "252879bb346351a424bfcb0a41e66222a77e2ed8ecef1e8893317d0d5fa88fdf",
-        "git_blob_sha1": "c96c3b459f2917d2e761db4fa324c690c07e85a6"
-      },
-      {
-        "path": "status.json",
-        "bytes": 926,
-        "sha256": "05a223813aacc5dfd0d4fb827cb94926a85180261c18c8ae7773561c84ca842f",
-        "git_blob_sha1": "acc2484c5eebed93ed3dd68eefffe9c7d057bb89"
-      }
-    ]
+    "target": "oeis-a354457",
+    "scope": "complete_formal_target",
+    "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+    "proof_bytes": 40470,
+    "proof_git_blob": "80a4d90af59ad8d9528c8d3a8bbd742e8f89d6d3",
+    "manifest": "research/math-fleet/workers/w08/runs/20261203T064038Z-a354457-handoff/MANIFEST.json",
+    "official_checker_verdict": "accepted",
+    "canonical_submission_pr": null,
+    "canonical_merged": false,
+    "batch_head": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
+    "batch_branch": "oma/batch-20261202-231215-13p",
+    "check_binding_note": "Historical evidence retains its actual heads. Latest recovery verdict binds source bytes and a canonical checker base; no assertion of CI on this worker head or batch head."
   },
-  "next_action": "Preserve this exact partial obstruction, record research in original coordinator and finish this run. Do not submit it as a solution. Original MO460505 existence question remains open. Scout a new target with fresh public overlap checks; track historical finite submissions without novelty or parent-closure claims.",
-  "repository": "tharunekam/math-work"
+  "next_action": "Authenticated CLI publisher: reconcile current fleet ownership, exact existing batch head and all-state canonical PR lookup; continue that same 21-file batch. Verify any required actual candidate-head gate, then submit one [batch] PR and record A354457 per-file verdict plus actual upstream merge. Do not open a separate A354457 PR. This session can checkpoint via connector; gh auth status reports no authenticated CLI account.",
+  "repository": "tharunekam/math-work",
+  "historical_results_note": "Pre-existing result entries are preserved as historical records. A fork merge or research merge is not canonical acceptance; this run claims no new canonical merge."
 }

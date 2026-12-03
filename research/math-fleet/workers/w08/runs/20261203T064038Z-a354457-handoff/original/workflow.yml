@@ -1,0 +1,73 @@
+name: A354457 independent checker
+on:
+  push:
+    branches:
+      - verification/a354457-e63cbe13d461-20261202
+    paths:
+      - .github/workflows/a354457-independent-check.yml
+      - verification/oeis-a354457/20261202-e63cbe13d461/proofs/oeis-a354457.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: a354457-independent-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the exact evidence branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - name: Check out the pinned official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9262036acff8e2056eb6177dca88999801347a0a
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a354457.lean
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Get the pinned Mathlib cache
+        working-directory: formal
+        run: lake exe cache get
+      - name: Check the exact archived proof with the official checker
+        working-directory: checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p proofs "$GITHUB_WORKSPACE/results"
+          cp "$GITHUB_WORKSPACE/evidence/verification/oeis-a354457/20261202-e63cbe13d461/proofs/oeis-a354457.lean" proofs/oeis-a354457.lean
+          printf '%s  %s\n' 106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d proofs/oeis-a354457.lean | sha256sum --check
+          test "$(git hash-object statements/oeis-a354457.lean)" = 77ac804ff72436be4a3a66f0195a0f4a0578eeeb
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          bash tools/check.sh proofs/oeis-a354457.lean "$GITHUB_WORKSPACE/results/verdict.json" 2>&1 | tee "$GITHUB_WORKSPACE/results/check.log"
+          cat "$GITHUB_WORKSPACE/results/verdict.json"
+      - name: Preserve checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a354457-independent-checker-results
+          path: results/
+          if-no-files-found: warn
