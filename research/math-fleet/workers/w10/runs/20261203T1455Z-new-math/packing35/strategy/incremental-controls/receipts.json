@@ -1,0 +1,91 @@
+[
+  {
+    "name": "unsat_then_sat",
+    "command": [
+      "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+      "--seed=0",
+      "--stats",
+      "-v",
+      "/workspace/scratch/180210011b6a/packing35/strategy/incremental-controls/unsat_then_sat.inccnf"
+    ],
+    "expected_exit_code": 10,
+    "actual_exit_code": 10,
+    "pass_check": true
+  },
+  {
+    "name": "sat_then_unsat",
+    "command": [
+      "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+      "--seed=0",
+      "--stats",
+      "-v",
+      "/workspace/scratch/180210011b6a/packing35/strategy/incremental-controls/sat_then_unsat.inccnf"
+    ],
+    "expected_exit_code": 10,
+    "actual_exit_code": 10,
+    "pass_check": true
+  },
+  {
+    "name": "all_cubes_unsat_but_base_sat",
+    "command": [
+      "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+      "--seed=0",
+      "--stats",
+      "-v",
+      "/workspace/scratch/180210011b6a/packing35/strategy/incremental-controls/all_cubes_unsat_but_base_sat.inccnf"
+    ],
+    "expected_exit_code": 20,
+    "actual_exit_code": 20,
+    "pass_check": true
+  },
+  {
+    "name": "covering_cubes_all_unsat",
+    "command": [
+      "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+      "--seed=0",
+      "--stats",
+      "-v",
+      "/workspace/scratch/180210011b6a/packing35/strategy/incremental-controls/covering_cubes_all_unsat.inccnf"
+    ],
+    "expected_exit_code": 20,
+    "actual_exit_code": 20,
+    "pass_check": true
+  },
+  {
+    "name": "conflict_limited_mixed",
+    "command": [
+      "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+      "--plain",
+      "--no-lucky",
+      "--no-walk",
+      "-c",
+      "1",
+      "-v",
+      "/workspace/scratch/180210011b6a/packing35/strategy/incremental-controls/conflict_limited_mixed.inccnf"
+    ],
+    "actual_exit_code": 0,
+    "lines": [
+      "c parsed 2 cubes in 0.00 seconds process time",
+      "c cube 1 inconclusive in 0.000 sec (50% after 0.00 sec at 0 ms/cube)",
+      "c CUBE 2 UNSATISFIABLE in 0.000 sec (100% after 0.00 sec at 0 ms/cube)",
+      "c 2 cubes solved 100%",
+      "c 1 cubes inconclusive 50%",
+      "c 1 cubes unsatisfiable 50%",
+      "c 0 cubes satisfiable 0%",
+      "c UNKNOWN"
+    ],
+    "scope": "Diagnostic observed semantics; no claim beyond returned outcomes."
+  },
+  {
+    "name": "unknown_then_sat",
+    "actual_exit_code": 0,
+    "observed": "Both cubes INCONCLUSIVE under -c 0; final UNKNOWN.",
+    "hypothesis_corrected": "Zero-conflict limit interrupts before satisfying or contradicting these cubes."
+  },
+  {
+    "name": "unknown_then_unsat",
+    "actual_exit_code": 0,
+    "observed": "Both cubes INCONCLUSIVE under -c 0; final UNKNOWN.",
+    "hypothesis_corrected": "Zero-conflict limit interrupts before satisfying or contradicting these cubes."
+  }
+]

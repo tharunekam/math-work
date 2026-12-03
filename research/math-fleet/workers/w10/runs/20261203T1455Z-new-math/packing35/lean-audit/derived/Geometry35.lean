@@ -69,6 +69,24 @@ theorem area {n : ℕ} {F : Family} (h : IsPacking n F) :
   simpa only [holes,cover_card h,board,Finset.card_product,Finset.card_range]
     using Finset.card_sdiff_add_card_eq_card (covered_subset h)
 
+theorem packing_subset {n : ℕ} {F G : Family} (hF : IsPacking n F)
+    (hGF : G ⊆ F) : IsPacking n G := by
+  constructor
+  · intro s hs
+    exact hF.1 s (hGF hs)
+  · intro s hs t ht ne
+    exact hF.2 (hGF hs) (hGF ht) ne
+
+/-- An at-least-242 packing can be reduced to an exact-242 packing.
+Its fifteen-hole conclusion is about the selected subpacking. -/
+theorem exact_fifteen_subpacking {F : Family} (hF : IsPacking 35 F)
+    (large : 242 ≤ F.card) :
+    ∃ G : Family, IsPacking 35 G ∧ G.card=242 ∧ (holes 35 G).card=15 := by
+  obtain ⟨G,hGF,hG⟩ := Finset.exists_subset_card_eq large
+  have packing := packing_subset hF hGF
+  have ha := area packing
+  exact ⟨G,packing,hG,by omega⟩
+
 theorem anchor_orient_injective {i j a b k l c d : ℕ}
     (ha : a≤1) (hb : b≤1) (hc : c≤1) (hd : d≤1)
     (eq : vCells i j a b=vCells k l c d) :
@@ -154,6 +172,23 @@ theorem disproof_of_finite_bound
   have lower := conjecture 35 (by decide)
   norm_num at lower
   have upper := upper_of_finite_bound cert
+  omega
+
+/-- An exact-fifteen-hole refutation is also sufficient, by subpacking selection. -/
+theorem disproof_of_exact_hole_refutation
+    (cert : ∀ x : Slot → Bool, compatible x → (selectedHoles x).card≠15) :
+    ¬ (type_of% @OMA.S_oeis_a214294.main) := by
+  have upper : OMA.S_oeis_a214294.a 35 ≤ 241 := by
+    unfold OMA.S_oeis_a214294.a
+    apply csSup_le'
+    rintro k ⟨F,hF,rfl⟩
+    by_contra! large
+    obtain ⟨G,hG,_,holesG⟩ := exact_fifteen_subpacking hF (by omega)
+    rw [projection_holes hG] at holesG
+    exact cert _ (select_compatible hG) holesG
+  intro conjecture
+  have lower := conjecture 35 (by decide)
+  norm_num at lower
   omega
 
 abbrev CellId := Fin 1225

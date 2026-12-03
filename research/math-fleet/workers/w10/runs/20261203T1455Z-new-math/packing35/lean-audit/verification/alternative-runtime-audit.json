@@ -1,0 +1,113 @@
+{
+  "recorded_at_utc": "2026-12-03T15:44:23.297214+00:00",
+  "task": "Read-only audit of alternative Lean runtime; no compiler or cache guard executed",
+  "runtime": "/workspace/scratch/9b970b7031c0/lean-runtime",
+  "metadata_compatibility": "Expected Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 match inspected source metadata.",
+  "observed_formal_pins": {
+    "formal": {
+      "git_head_read": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "toolchain_text": "leanprover/lean4:v4.33.1",
+      "manifest_packages": {
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      },
+      "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+    },
+    "formal-v2": {
+      "git_head_read": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "toolchain_text": "leanprover/lean4:v4.33.1",
+      "manifest_packages": {
+        "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      },
+      "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+    }
+  },
+  "installation_reported_lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "installation_reported_verification_time": "2026-12-03T06:47:14.530051+00:00",
+  "installation_reported_lean_binary": {
+    "path": "bin/lean",
+    "bytes": 9024,
+    "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+  },
+  "advertised_cache_protocol": {
+    "method": "Private directory view with hardlinked immutable compiled artifacts; view bind-mounted read-only during compiler execution; metadata checked before and after every run",
+    "own_runtime_lock": "exclusive",
+    "peer_lock": "No longer acquired: no writes to peer files or directories; metadata-change guard detects in-place mutation",
+    "file_count": 130468,
+    "compiled_bytes": 6890691523,
+    "manifest": "cache-view-manifest.json"
+  },
+  "existing_lock_paths": [
+    "/workspace/scratch/9b970b7031c0/lean-runtime/runtime.lock",
+    "/workspace/scratch/9b970b7031c0/lean-runtime/runtime-v2.lock"
+  ],
+  "last_lock_probe": {
+    "timing": "Earlier in this audit, before 2026-12-03T15:43:35Z; not retried for this receipt",
+    "method": "Nonblocking shared flock on both already-advertised runtime lock files",
+    "runtime.lock": "acquired, then released when second lock was unavailable",
+    "runtime-v2.lock": "unavailable",
+    "exit_code": 75,
+    "result": "Stopped before cache guard, version command, or compiler execution"
+  },
+  "conclusion": "Compatible advertised alternative exists, but no safe compiler slot was established. Do not claim helpers are checked. Resume only after existing locks are available and retained, the installed pre/post metadata guard succeeds, and all new output is confined to the owned audit directory.",
+  "not_verified_now": [
+    "Fresh lean --version",
+    "Fresh compiled-cache guard",
+    "Actual package Git HEADs",
+    "Lean compilation of new research modules"
+  ],
+  "changed_peer_files": false,
+  "invented_locks": false,
+  "source_evidence_sha256": {
+    "run": "a3da724f3a9b40cd637e2dfe0ea58e404b14bb89011b72127372efa84fe37cca",
+    "run-v2": "b2dd6131b7172ac9c1eeb92a5c4b6df75aeb6af15ae093e41094655a4aec94ba",
+    "cache_guard.py": "337544d94a5dbebab93d94db6463a71824a19ee9b3eb20dcb757f9043477e15a",
+    "setup-receipt.json": "e98c2f8282b8748ae9ea8dd3625c4d3b058cf8bb2ec8027254d0d460711e205b",
+    "toolchain-hardlink-receipt.json": "c3ca806da8b6fe29b065ac8abfb81b730ad1fc490b1a0eefa317e0a1b429dc54"
+  },
+  "research_source_status": {
+    "complete_size35_unsat_certificate": false,
+    "helper_modules_kernel_checked": false,
+    "files": {
+      "CertificateBridge35.lean": {
+        "bytes": 2287,
+        "sha256": "cebe720b778c4e744db729b15a2d8bd0f8e77f08d28f4184266b27ec7e06a13d"
+      },
+      "Encoding35.lean": {
+        "bytes": 7850,
+        "sha256": "2292bfb08d4ffaeca3d9cc2f7326f1b1f364422c32f2bea7c463faefd3fe4365"
+      },
+      "Geometry35.lean": {
+        "bytes": 9201,
+        "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e"
+      },
+      "ImportProbe.lean": {
+        "bytes": 15,
+        "sha256": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb"
+      },
+      "Rup35.lean": {
+        "bytes": 5752,
+        "sha256": "abc207e498e6669becfc36a59cb4c24352b31fca58b47ee18485ab417846e407"
+      },
+      "Sinz35.lean": {
+        "bytes": 2297,
+        "sha256": "c9aefa4aff92636b86726f364016ea107139b619f4a091bfae0a3ba08867f0e9"
+      }
+    }
+  }
+}

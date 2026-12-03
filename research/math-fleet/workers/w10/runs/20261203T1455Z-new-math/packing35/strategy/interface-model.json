@@ -1,0 +1,27 @@
+{
+  "case": "C3333X3 interface relaxation",
+  "variables": 11258,
+  "clauses": 75228,
+  "interface_placements": 756,
+  "footprint_cells": 325,
+  "cross_cells": 69,
+  "interface_cells_per_quadrant": 64,
+  "input": "/tmp/w10-180210011b6a-packing/strategy/interface/c3333x3-interface.cnf",
+  "input_sha256": "b50f38082f5d860178be57e80ed28a19b2fdca3720ef8cace679b04afe2e56de",
+  "source_sha256": "48d904c1001ac5edf2fc0b4a32c7ecdb776503f43520512741e6692e1f3a36d0",
+  "totalizer_class_sha256": "24e0cc52754a8ccb94cda508ed815b2c28c254c7ba4ba5c09bf8abab880dbb66",
+  "catalog_sha256": "b67c488c439d8b19c87dbfd61c20f4533512fc408a2c8fb250c078e1a15b23d4",
+  "preparation_seconds": 0.15706124099961016,
+  "constraints": [
+    "all interface tile footprints pairwise disjoint",
+    "exactly3cross holes",
+    "exactly one3-hole catalog pattern per quadrant",
+    "catalog holes cannot overlap selected tiles",
+    "each quadrant interface coverage equals1mod5",
+    "four exact signed flux components per quadrant"
+  ],
+  "omitted": [
+    "tiling of remaining quadrant interior cells"
+  ],
+  "scope": "Necessary relaxation of C3333X3. No whole-board packing or impossibility is inferred from SAT."
+}

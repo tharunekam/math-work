@@ -14,7 +14,7 @@ Sources:
 - https://gist.github.com/lania980/856178980c492ca971b36582403e0028/495a5e2f373c278093b098f5fce14fea72b1bca0
 - https://gist.github.com/lania980/99df2a1600a8f2ee1d08107f7c9308e7/31c40730295d071255ce54ac42f055eb58896127
 
-All work in this audit is under /workspace/scratch/180210011b6a/packing35/source-audit. No remote write, claim, SAT solver invocation, exhaustive corner search, LRAT replay, or Lean compilation was performed.
+All work in this audit is under /workspace/scratch/180210011b6a/packing35/source-audit. No remote write, claim, new full-board discovery search, or Lean compilation was performed. The initial source audit used no solver. Subsequent dependency-only replays are recorded below.
 
 The machine receipt source-audit-receipt.json records every tracked file's bytes and SHA-256, exact revisions, positive-control checks, and the six regenerated CNF hashes.
 
@@ -58,7 +58,7 @@ Codes are 64*row+column. The resulting ordered table reproduces all six publishe
 | A2-proof | 10,661 | 230,265 | 4,352 |
 | B-proof | 9,353 | 226,044 | 4,352 |
 
-Positive witnesses establish that listed patterns are realizable. They do not establish catalog exhaustiveness. Exhaustiveness still requires the catalog-proof certificate, and the twelve-hole conclusion still requires its other refutations.
+Positive witnesses establish that listed patterns are realizable. They do not alone establish catalog exhaustiveness. The catalog-proof and other five dependency certificates have subsequently been regenerated and independently replayed, as recorded below. Lean semantic and kernel validation remain separate obligations.
 
 An additional exact baseline comparison for the strategy worker matched the original system_geometry.problem('C','parity'): 14,332 variables, 244,810 clauses, SHA-256 025d7eec3abcc93639bb30340a562afdf56332f24815c66b898b033f93924f7b. This was an in-memory encoding comparison, with no solver run.
 
@@ -151,3 +151,13 @@ For the earlier four-certificate release:
 Do not invoke frontier.py merely to repeat the ten recorded UNKNOWN cases. Its names, modes, budgets, and exact prior results are already in frontier.log.
 
 A Python/Node LRAT replay is still not a Lean-kernel proof. A final result must connect the physical encoding and refutation to the registered IsPacking definition and its supremum. To disprove the root via side 35, exclude every 242-tile arrangement, equivalently every exact fifteen-hole board. Any packing with more than 242 tiles has a 242-tile subpacking, so excluding exactly 242 suffices for the upper bound 241. Proving a lower value for a symmetry-restricted or seed-restricted family is insufficient.
+
+## Subsequent dependency replay and structural classification
+
+The catalog-only replay passed with exactly the published CNF and trimmed proof hashes,21,705 retained RUP additions, and an independently verified empty clause. See catalog-replay-receipt.json and replay_catalog_only.py. The662 positive corner controls were verified against the same catalog bytes.
+
+All five remaining dependency replays also passed sequentially using CaDiCaL2.1.2,seed0,a350,000-conflict cap and a300-second wall limit per solver. Each matched the published CNF and proof hashes, and the independent JS checker verified its empty clause. Retained RUP counts were corner9:258,depth12:10,415,A0:138,536,A2:174,171,B:156,369. See remaining-lemmas-replay-receipt.json and replay_remaining_lemmas.py. These are replays of published results, not newly discovered bounds.
+
+Large regenerated certificates remain under /tmp/w10-180210011b6a-packing/catalog-replay and /tmp/w10-180210011b6a-packing/remaining-0937-replay. The cloned gists themselves still omit those certificate bytes.
+
+The new finite catalog classification is recorded in STRUCTURAL_LEMMA.md, corner-macrofamilies.json and corner-macrofamilies-receipt.json. It reduces the331 transpose representatives to macro families of100,151 and80. The core-free family has an exact73-cell hole support and216 forced-covered cells. This supports a compact search partition; it does not settle the full35-square target.

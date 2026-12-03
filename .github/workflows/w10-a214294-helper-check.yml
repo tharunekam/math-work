@@ -1,0 +1,127 @@
+name: W10 A214294 conditional helper check
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/**
+      - research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/ci/**
+      - .github/workflows/w10-a214294-helper-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w10-a214294-conditional-helpers
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Initialize evidence output
+        run: mkdir -p results
+      - name: Check out the exact helper request and archived installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/
+            /research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/ci/
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Read the pinned canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: d61454e96eda304c0866bf78fa53f2c8ba011321
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/oeis-a214294.lean
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify pins and stage only the canonical statement
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/ci/a214294-helper-check.py" prepare \
+            --packet "evidence/$PACKET" --formal formal --canonical canonical \
+            --results results --installer "evidence/$INSTALLER"
+      - name: Restore the archived installer and exact Lean release
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          timeout -k 15 300 bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          timeout -k 15 600 elan toolchain install leanprover/lean4:v4.33.1
+          elan --version > results/elan-version.txt
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'version 4.33.1,' results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+      - name: Restore and verify pinned Mathlib dependencies
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          (cd formal && timeout -k 20 1200 lake exe cache get) > results/cache.log 2>&1
+          while read -r name rev; do
+            actual_rev=$(git -C "formal/.lake/packages/$name" rev-parse HEAD)
+            test "$actual_rev" = "$rev"
+            printf '%s\t%s\n' "$name" "$actual_rev" >> results/dependency-heads.tsv
+          done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp formal/lake-manifest.json results/
+      - name: Compile the pinned statement dependency
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          (cd formal && timeout -k 15 300 lake build OMAStatements.S_oeis_a214294) > results/statement-build.log 2>&1
+          test -s formal/.lake/build/lib/lean/OMAStatements/S_oeis_a214294.olean
+          sha256sum formal/.lake/build/lib/lean/OMAStatements/S_oeis_a214294.olean > results/statement-olean.sha256
+      - name: Compile all five conditional helpers and audit their axioms offline
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          rootfs="$RUNNER_TEMP/w10-a214294-helper-rootfs"
+          output="$RUNNER_TEMP/w10-a214294-helper-output"
+          mkdir -p "$rootfs"/{usr,etc,tmp,work,out} "$output"
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$rootfs/$name"; done
+          tar -C "$rootfs" -cf - . | docker import - w10-a214294-helper-rootfs:local > /dev/null
+          container="w10-a214294-helpers-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          helper_rc=0
+          timeout -k 20 2700 docker run --rm --name "$container" --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/evidence:/evidence:ro" \
+            -v "$PWD/formal:$PWD/formal:ro" -v "$output:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
+            -w /out w10-a214294-helper-rootfs:local python3 -I \
+            "/evidence/$PACKET/ci/a214294-helper-check.py" compile \
+            --packet "/evidence/$PACKET" --formal "$PWD/formal" \
+            --output /out --lean "$lean_bin" > results/compile-console.log 2>&1 || helper_rc=$?
+          printf '%s\n' "$helper_rc" > results/helper.exit
+          cp -a "$output/." results/
+          python3 -I "evidence/$PACKET/ci/a214294-helper-check.py" receipt \
+            --results results --exit-code "$helper_rc"
+          test "$helper_rc" = 0
+          jq -e '.kind == "research_helpers_only" and .research_helpers_only == true and .helper_check_passed == true and .full_root_accepted == false and .official_tools_check_sh_run == false' results/research-helper-receipt.json
+      - name: Preserve conditional helper evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-a214294-conditional-helpers-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
