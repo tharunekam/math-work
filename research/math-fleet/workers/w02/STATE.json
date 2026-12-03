@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-12-03T06:55:08Z",
-  "status": "finite_target_claimed_lean_development",
+  "updated_at": "2026-12-03T07:18:31Z",
+  "status": "official_checked_publication_blocked",
   "active_run": {
     "run_id": "manual-w02-05e0b90a0d8e-20261203",
     "worker_generation": 21,
@@ -29,7 +29,7 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "scope": "The complete registered finite step: all n with 3<n and n≤3000. H2 is separate.",
+    "scope": "The complete registered finite step: all n with 3<n and n\u22643000. H2 is separate.",
     "internal_claim_commit": "a379d6df70bdfe144851c451a42ebb484bcacbb1",
     "desk": {
       "exact_target": "oeis-a242802.R1.H1",
@@ -42,10 +42,22 @@
     "numerical_witnesses": 2997,
     "offset_count": 40,
     "max_offset": 140,
-    "proof_status": "not yet kernel checked",
-    "artifacts": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802"
+    "proof_status": "official_checker_accepted_independent_review_pass",
+    "artifacts": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802",
+    "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
+    "proof_bytes": 30701,
+    "proof_git_blob": "2e414d01cccca823f1b7050ddef8a2af96ac54e8",
+    "candidate_head": "ab8eed62b1641bd1432b6704478f97f781180d4c",
+    "submission_base": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+    "official_verdict": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/verdict.json",
+    "official_command_receipt": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/command-receipt.json",
+    "candidate_head_binding": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/candidate-head-binding.json",
+    "independent_review": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/review/independent-review.json",
+    "canonical_accepted": false,
+    "fork_remote_verified": false,
+    "pr_url": null
   },
-  "next_action": "Complete GoodOffsets and finite coverage certificates; assemble unchanged H1, run official check and independent exact-hash audit. Recheck live eligibility, then publish one clean canonical batch. Continue monitoring existing MO387302 PR179310.",
+  "next_action": "Authenticated CLI publisher restores the verified clean bundle, reconciles live ownership/eligibility and canonical PR state, pushes the fork branch, opens one [batch] PR, and follows it through actual upstream acceptance.",
   "external_claim_held": true,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -291,7 +303,7 @@
     },
     "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802"
   ],
-  "current_run_path": "research/math-fleet/workers/w02/runs/20261202T0435Z-mo387302-submission",
+  "current_run_path": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802",
   "last_run": {
     "run_id": "w02-continuation-20261130T1348Z",
     "worker_generation": 13,
@@ -311,6 +323,13 @@
       "kind": "uniform_asymptotic_gap_unproved",
       "evidence": "research/math-fleet/workers/w02/runs/20261130T035641Z/REPORT.md",
       "needed": "For every m>=1 show eventual stabilization of exceptional counts, or construct near-minimum bases with o(h3(k)) clone count for every sufficiently large k."
+    },
+    {
+      "target": "oeis-a242802.R1.H1",
+      "kind": "submission_fork_transport_unavailable",
+      "observed": "GitHub connector create_blob and create_tree timed out; browser GitHub 504 after one recovery; expected tree and branch subsequently 404. math-work remains writable.",
+      "report": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/publication/final-fork-objects.json",
+      "proof_gap": false
     }
   ],
   "runtime": {
@@ -354,7 +373,7 @@
   "previous_run_commit": "c9a5bb9bdf502734b4fd3c946533999497e6a5da",
   "hourly_continuation": {
     "title": "Math 02 Graphs",
-    "enabled_readback": true,
+    "enabled_readback": null,
     "timezone": "America/Chicago",
     "minute": 51,
     "recurrence": "hourly",
@@ -366,7 +385,9 @@
     "announced_acceptances": [],
     "settings_observed_at": "2026-11-30T06:08:53Z",
     "reasoning_effort_selection_verified": false,
-    "settings_modified_this_run": false
+    "settings_modified_this_run": false,
+    "current_live_lookup": "2026-12-03: available Automations lookup did not expose the historical Math 02 Graphs task; historical enabled_readback is not evidence that it remains active. No duplicate task created.",
+    "historical_enabled_readback": true
   },
   "candidate_queue": {
     "prior_queue_summary": {
@@ -814,30 +835,11 @@
     "ordinary_geometry_manuscripts_reviewed": true
   },
   "current_work": {
-    "target_id": "mo-361229",
-    "scope": "For every pair of finitely generated commutative unital Z-algebras R and S, an abstract ring isomorphism of their profinite completions and IsDomain R imply IsDomain S.",
-    "stage": "research",
-    "mathematical_status": "Complete written argument relying on cited classical arithmetic geometry; independent mathematical/source review passed.",
-    "proof_path": "research/math-fleet/workers/w02/runs/20261202T033120Z-mo361229/proof.md",
-    "proof_sha256": "287e38a4534f407e4b38ed796b019dca8dd309f8ee95ece67cc68902b9e257aa",
-    "paper_path": "research/math-fleet/workers/w02/runs/20261202T033120Z-mo361229/profinite-domains.pdf",
-    "paper_sha256": "142e60e4303b8f127b2e99bd4a6636513d67a5369cad4bda434fe2e64a107123",
-    "manifest_path": "research/math-fleet/workers/w02/runs/20261202T033120Z-mo361229/MANIFEST.sha256",
-    "manifest_sha256": "67fe298f6d41a4295fa551d1ebb410183928025a0164eb039d489bbca591d73a",
-    "review_path": "research/math-fleet/workers/w02/runs/20261202T033120Z-mo361229/independent-review.md",
-    "prior_work": "Original local-factor observation by Andrei Jaikin-Zapirain; zeta-function route suggested by Laurent Moret-Bailly in2020; related geometric finite-field proof and component argument by Jaikin-Zapirain in2023; Serre arithmetic component-count theorem is classical.",
-    "canonical_statement_pr": "https://github.com/lefttosolve2/open-math-agents/pull/117604",
-    "overlap_preflight": "Exact canonical all-history search found only merged statement117604 and zero matching issues; site status checked separately. These are bounded public checks, not exclusive private-work assurances.",
-    "full_lean_proof": false,
-    "official_checked": false,
-    "canonical_accepted": false,
-    "claim_of_historical_priority": false,
-    "next_action": "Follow mathematical/source feedback in existing statement PR117604. The full written solution is preserved; project acceptance still needs a complete Lean proof of the arithmetic-zeta and algebraic background. Advance a distinct tractable target without representing this note as an accepted proof.",
-    "status": "complete_written_solution_published_formalization_outstanding",
-    "packet_commit": "86009d1c23e877761a6379c5544e9627e800e333",
-    "canonical_discussion_url": "https://github.com/lefttosolve2/open-math-agents/pull/117604#issuecomment-7334076576",
-    "posted_body_verified": true,
-    "coordinator_record_commit": "77f2bf615cd681d7d74e05461bcd9b7cb63bb5d3"
+    "target": "oeis-a242802.R1.H1",
+    "stage": "official_checked",
+    "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
+    "report": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/REPORT.md",
+    "remaining": "Fork publication, upstream PR, and actual upstream acceptance."
   },
   "integration_summary": {
     "existing_proofs_merged": [
@@ -960,9 +962,9 @@
   "last_completed_checkpoint": "f7a1b5dbb43615aaa9bd4c3e141b6eb650f946ab",
   "target_release_control_commit": "c904d6d76bec62dd5df5778bb03fd39028646576",
   "next_steps": [
-    "Read fresh CONTROL and acquire w02 through the planner and guarded update before mutations.",
-    "Reuse the30 verified lemmas and reviewed cycle-cost bounds; target the uniform chromatic-increase or same-base cover-cost condition.",
-    "For the optional finite follow-up, change strategy on the saved ten-probe conjunction before attempting to resolve whether one original coloring extends to all600 probes."
+    "Authenticated CLI publisher restores the verified clean bundle, reconciles live ownership/eligibility and canonical PR state, pushes the fork branch, opens one [batch] PR, and follows it through actual upstream acceptance.",
+    "Preserve and monitor existing MO387302 PR179310; do not open a duplicate.",
+    "Only mark the A242802 H1 result complete upstream after exact proof bytes land on canonical main with real acceptance/merge evidence."
   ],
   "finite_cover_continuation": {
     "stage": "kernel_checked",
@@ -1228,7 +1230,7 @@
     "validation_status": "research_only_verification_pending",
     "next_action": "Prove Rademacher/Lehmer TwoTermMajorant for Mathlib Nat.Partition and finite H1 inside Lean; check candidate in pinned runtime and original checker, obtain independent review, confirm exact target eligibility and lease before development/publication. Do not rerun H2 or unchanged finite computations."
   },
-  "previous_next_action_before_mo361229": "W22 singleton-only demand minimum is 18 versus full minimum22. Do not substitute singleton tests for full covers. General support containment criterion and explicit counterexample preserved; seek nonsingleton structural bounds, reuse w10 independently checked 23–26 vertex variants, and admit a new exact target only through original full coordinator and current eligibility checks.",
+  "previous_next_action_before_mo361229": "W22 singleton-only demand minimum is 18 versus full minimum22. Do not substitute singleton tests for full covers. General support containment criterion and explicit counterexample preserved; seek nonsingleton structural bounds, reuse w10 independently checked 23\u201326 vertex variants, and admit a new exact target only through original full coordinator and current eligibility checks.",
   "previous_current_run_path_before_mo361229": "research/math-fleet/workers/w02/runs/20261130T1348Z-host-quotient",
   "latest_mo361229_result": {
     "target_id": "mo-361229",
@@ -1409,5 +1411,25 @@
         "merged": false
       }
     }
+  },
+  "latest_a242802_result": {
+    "target_id": "oeis-a242802.R1.H1",
+    "scope": "Complete registered finite H1: integers 4 through 3000; H2 and the whole conjecture remain unresolved.",
+    "checked_at": "2026-12-03T07:04:49.930293Z",
+    "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
+    "proof_path": "proofs/oeis-a242802.R1.H1.lean",
+    "run_path": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802",
+    "report": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/REPORT.md",
+    "publication_instructions": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/submission/PUBLISH.md",
+    "official_local_verdict": "accepted",
+    "independent_review": "pass",
+    "candidate_head": "ab8eed62b1641bd1432b6704478f97f781180d4c",
+    "candidate_parent": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+    "canonical_branch": "math-fleet/proof/e0a038d5fdb1f3bf6a07476c25faf8f0df0e4960b3b24199658cf015e1696ab7",
+    "fork_remote_verified": false,
+    "pr_url": null,
+    "upstream_merged": false,
+    "blocking_evidence": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/publication/final-fork-objects.json",
+    "next_action": "Authenticated CLI publisher restores the verified clean bundle, reconciles live ownership/eligibility and canonical PR state, pushes the fork branch, opens one [batch] PR, and follows it through actual upstream acceptance."
   }
 }

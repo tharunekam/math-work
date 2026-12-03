@@ -1,0 +1,9 @@
+# Independent source review of A242802.R1.H1
+
+Zhi-Wei Sun defines A242802(n) as the number of primes p below n for which k = n − p belongs to A242754. The 2014 conjecture asserts positivity for n > 3. In A242754, a positive k qualifies precisely when a prime q smaller than the k-th prime satisfies kq ≡ 1 modulo that prime. The registered Lean definitions match both conditions. [A242802](https://oeis.org/A242802) · [A242754](https://oeis.org/A242754)
+
+The statement defines the k-th prime as Nat.nth Nat.Prime (k − 1), which indexes 2 as the first prime when k = 1. Positivity of k appears in InA242754. The strict inequality p < n makes n − p positive in natural arithmetic. Since q is prime, it is positive. The bound q < nthPrime k and the remainder test select the ordinary positive inverse. The reduction H1 covers every integer 4 through 3000 inclusive, and H2 separately covers n > 3000. [Registered statement](https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/statements/oeis-a242802.lean) · [Registered reduction](https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/reductions/oeis-a242802.R1.lean)
+
+The independent script checks the 2,997 witnesses by trial division, computes prime indices independently, and checks every modular inverse. It recomputes the complete representation count at every index from 1 through 3000 and compares it with Sun's published table. All 3000 counts match. In particular, the counts are zero at 1, 2 and 3, and positive throughout H1. The output binds both witness inputs and the independent comparison table by SHA-256. [Sun's table](https://oeis.org/A242802/b242802.txt)
+
+Sun already tabulates counts through 10,000. The deposited reduction reports numerical checks through 100,000. A successful kernel-checked submission would establish the registered finite obligation in Lean. The infinite-range conjecture remains open in this work.
