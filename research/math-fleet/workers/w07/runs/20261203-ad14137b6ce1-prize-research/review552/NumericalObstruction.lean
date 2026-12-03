@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T16:07:00Z",
+  "updated_at": "2026-12-03T16:47:42.710Z",
   "status": "research_in_progress",
   "active_run": "w07-ad14137b6ce1-20261203-prize-research",
   "active_target": "Erdos126.erdos_126.variants.isLittleO",
@@ -22,7 +22,7 @@
       "The root contains three quantified formula families; proving a displayed numerical case does not settle them."
     ]
   },
-  "source_checkpoint": "9abed0649895eabeb3cd1d2d9848b117f92b9983",
+  "source_checkpoint": "1c8dea33e5359ef09cb80c1049dc2b361b7c2349",
   "evidence": {
     "classification": "research_in_progress",
     "target": "Erdos126.erdos_126.variants.isLittleO",
@@ -36,20 +36,33 @@
     "supporting_audit": {
       "target": "Erdos552 numerical non-entailment only",
       "source": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/review552/NumericalObstruction.lean",
-      "sha256": "852977490d4797f730f52be93df19a60bdfcb487b3754ee31073ffc52fc95e4e",
-      "status": "mathematical_review_pass_kernel_recheck_blocked_by_shared_cache_lock",
-      "not_root_solution": true
+      "sha256": "1581c164c0faaaf3ffca086c6daa22453db6f74609ab4dd0811ade9a2fd8819f",
+      "status": "mathematical_review_pass_lean_kernel_exit_0",
+      "not_root_solution": true,
+      "receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/review552/kernel-check.json",
+      "receipt_sha256": "49668a3443eb50732e5badd0066380a73d22cedf9b491879aab46890d51ac880",
+      "independent_followup": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/review552/verification-followup.json",
+      "official_root_checker_accepted": false
+    },
+    "research_results": {
+      "lean_checked": false,
+      "literature_novelty_verified": false,
+      "primitive_prime_power_height": "A little-o witness must have superpolynomial maximum primitive prime-power height.",
+      "additive_structure": "Positive-density fixed-rank additive boxes and fixed additive doubling are excluded by reviewed written arguments.",
+      "multiplicative_structure": "Positive-density fixed-rank multiplicative boxes, including arbitrary rational affine images, are excluded by reviewed written arguments.",
+      "abstract_barrier": "An explicit quadratic-size abstract signed-family/CND example blocks an r log r bound from those axioms alone; no integer realization is provided.",
+      "full_root_status": "unresolved"
     }
   },
-  "next_action": "Continue full-root research in three complementary arms; maintain fenced fleet claim; independently review any complete argument, then exact Lean + official lint/check before a clean [batch] submission.",
+  "next_action": "Continue exact full-root research on unstructured, high-height families or additional arithmetic constraints; do not repeat fixed periodic or bounded-doubling routes. Maintain fenced claim, preserve publisher handoffs, and require full mathematical proof plus exact Lean/official checks before a clean [batch] PR.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/claim-receipt.json",
   "ownership_fence": {
     "worker_generation": 18,
     "target_generation": 1,
     "run_id": "w07-ad14137b6ce1-20261203-prize-research",
     "control_claim_commit": "aff0d494cd2b15e0f9e00ee5930c10efbea9193f",
-    "control_last_heartbeat_commit": "2657c06d97b6424d9028c0b903c9542a9d7b567b",
-    "heartbeat_at": "2026-12-03T16:03:26.273947Z"
+    "control_last_heartbeat_commit": "a0dfb2317a6effe732b44fa2001781eb05cc50d5",
+    "heartbeat_at": "2026-12-03T16:46:28.083346Z"
   },
   "run_exit_plan": "Persist exact research progress and receipts on w07, preserve existing CLI publisher ownership, release own claims if stopping; record root completion only after observed upstream merge.",
   "prior_official_checked_handoff": {
@@ -59,16 +72,19 @@
     "scope": "Existence for n=1..100 only; no assertion for n>100 or leastness."
   },
   "continuation": {
-    "existing_w07_automation_verified": false,
-    "current_lookup": "No matching w07 task in current automation lookup",
-    "new_automation_created": false,
+    "existing_w07_automation_verified": true,
+    "current_lookup": "One enabled hourly continuation created after confirming no prior w07 timer.",
+    "new_automation_created": true,
     "existing_publisher_handoff_active": true,
-    "production_publisher_execution_verified": false
+    "production_publisher_execution_verified": false,
+    "live_owner_deferral": true,
+    "scheduler_model_configuration": "not_reported",
+    "actual_scheduled_execution_verified": false
   },
   "last_run": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
   "last_target": "oeis-a185046.R2.H1",
   "last_checked_source_commit": "783255999afc09868a0e687579502875fe27ae01",
-  "external_claim_held": true,
+  "external_claim_held": false,
   "worker_release": {
     "released": false,
     "previous_release_record": {
@@ -90,7 +106,7 @@
     "created_at": "2026-12-03T14:48:56Z",
     "worker": "w07",
     "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
-    "scope": "Exact finite H1, all odd noncubes m ≤ 5000001; unbounded parent remains separate.",
+    "scope": "Exact finite H1, all odd noncubes m \u2264 5000001; unbounded parent remains separate.",
     "proof": {
       "path": "proofs/oeis-a185046.R2.H1.lean",
       "sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
@@ -172,7 +188,7 @@
     "url": "https://github.com/tharunekam/math-work/issues/37#issuecomment-7384158931",
     "target": "Erdos126.erdos_126.variants.isLittleO"
   },
-  "desk_diagnosis": "Recovery exact desk claim returned HTTP200 with lead role and zero others. The later heartbeat POST returned HTTP403; current desk lease is unconfirmed. Internal worker/target ownership is renewed and verified.",
+  "desk_diagnosis": "Initial exact desk claim returned lead role and zero others at approximately 16:01 UTC. Plan POST was HTTP403. Exact-target board at approximately 16:38 UTC explicitly reported database down. Current external claim/activity is unconfirmed. Internal worker/target ownership is renewed and verified.",
   "external_site_claim": {
     "site": "lefttosolve.com",
     "target": "Erdos126.erdos_126.variants.isLittleO",
@@ -183,7 +199,11 @@
     "lease_value_persisted_in_public_repo": false,
     "plan_post_http_status": 403,
     "plan_note_success": false,
-    "heartbeat_status": "not_yet_successful"
+    "heartbeat_status": "unconfirmed",
+    "board_last_checked_approximately": "2026-12-03T16:38:00Z",
+    "board_degraded": true,
+    "board_enabled": false,
+    "current_external_activity": "unknown_due_to_database_outage"
   },
   "prior_run_state": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/prior-STATE.json"
 }

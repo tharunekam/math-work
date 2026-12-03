@@ -19,47 +19,34 @@ the actual Ramsey number is 6. The original graph problem remains unresolved
 by this work. This packet is not an OMA solution or disproof, official OMA
 acceptance, prize claim, or upstream submission.
 
-## Verification status: mathematical review passes; kernel recheck blocked
+## Verification status: exact source passes Lean
 
-**These revised source bytes have not completed a successful Lean run.**
-The actual runtime-wrapper retry returned exit 75 after 30.060 seconds because
-the shared cache read lock could not be acquired. Our private lock was
-available. The compiler did not start and produced no theorem or axiom output.
-A subsequent bounded wait from 15:41:31 to 15:49:31 UTC on 2026-12-03 never
-observed the shared lock becoming available. Both failed invocations and the
-480-second wait are preserved. No lock was bypassed and no foreign process was
-modified. No compiler or wait process remains running for this packet.
+The exact current source compiled successfully on 2026-12-03, starting at
+16:10:38 UTC, with exit 0 after 20.706 seconds. All ten printed axiom reports,
+including the final non-entailment theorem, contain only `propext`,
+`Classical.choice`, and `Quot.sound`. The unmodified isolated runtime wrapper
+acquired the ordinary shared-cache lease; no lock was bypassed.
+
+The earlier mathematical review applies to every definition and theorem body:
+the only subsequent source change adds `Mathlib.Data.Nat.Prime.Basic`, which
+supplies the prime predicate and its elementary bound. Removing that one import
+reproduces the independently reviewed source hash. The initial attempt after
+lock release correctly exposed the missing import; that failed receipt is
+preserved rather than replaced by a claim of success.
 
 | Artifact | SHA-256 |
 |---|---|
-| Lean source | `852977490d4797f730f52be93df19a60bdfcb487b3754ee31073ffc52fc95e4e` |
-| Current failed runtime receipt | `db7ab579921f04a349b81ea9770a0d39d3d9fa890399a244012f260831c4bafd` |
-| Bounded lock-wait receipt | `93b37feec236b9f1486078d57ce83fff6d6852d5b4f25c4e3f2df92976d9429e` |
-| Independent review | `0d4a87626a1e0984d4e6391412af1dac1eec645cb5898ea2a1b68eee4885e914` |
-| Handwritten mathematical review | `805914c573fb5e5593cffc33b9fe65c1798554b79e3dfa96a0f524f837e77f2c` |
+| Exact checked Lean source | `1581c164c0faaaf3ffca086c6daa22453db6f74609ab4dd0811ade9a2fd8819f` |
+| Successful kernel receipt | `49668a3443eb50732e5badd0066380a73d22cedf9b491879aab46890d51ac880` |
+| Verification followup | `f9af869b79d7348776ef85917330a28af9a34d0973974c78d560d37969549a8a` |
 
-- `kernel-check.json` records the most recent actual invocation, exit 75.
-- `kernel-check.lock-busy-20261203T153022Z.json` preserves the original failed invocation unchanged.
-- `kernel-check.lock-busy-20261203153540Z.json` preserves the reviewer's failed retry unchanged.
-- `kernel-wait.json` records the completed bounded wait without compilation.
-- `independent-review.json` separates the mathematical pass from the blocked kernel gate.
-- `runtime-setup.json` records Lean 4.33.1, Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`, and dependency pins.
-
-The earlier successful compilation covered source SHA-256
-`1a3dcc3428a7a8f894dad7500eb5c10ab5421690a119381c73187ddac97d92d2`.
-That result does not verify this revision.
-
-To finish verification, first coordinate with the owner of the shared cache
-lock at `/workspace/scratch/993f2fea07fd/lean-env/runtime.lock`. Once available,
-run the unmodified wrapper on these exact bytes:
-
-```sh
-timeout 180 /workspace/scratch/ad14137b6ce1/runtime/lean /workspace/scratch/ad14137b6ce1/review552/NumericalObstruction.lean
-```
-
-Capture the actual exit status and printed axiom lists, verify the source hash
-is unchanged, and then refresh the receipt, independent review, and this file.
-Do not substitute the older successful receipt.
+`verification-followup.json` binds the current source to the successful receipt
+and to the earlier independent mathematical review. `independent-review.json`
+is preserved as its historical record, including the then-blocked kernel gate.
+The lock-busy receipts, bounded-wait receipt, and missing-import compilation
+receipt remain available. This is a Lean check of the supporting audit only;
+it is not an official OMA root acceptance or a solution of either original
+Erdős problem.
 
 ## Handwritten and formal scopes
 
