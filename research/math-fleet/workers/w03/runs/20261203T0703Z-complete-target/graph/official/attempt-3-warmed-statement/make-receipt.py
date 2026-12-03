@@ -35,7 +35,9 @@ staged=[]
 for name, dep in read(official/"merged-closure.json").items():
     path = fc/(name.replace(".","/")+".lean")
     assert sha(path) == dep["sha256"]
-    staged.append({"module":name,"blob":dep["blob"],"sha256":dep["sha256"],"path":str(path)})
+    olean=fc/".lake/build/lib/lean"/(name.replace(".","/")+".olean")
+    artifact=({"path":str(olean),"bytes":olean.stat().st_size,"sha256":sha(olean)} if olean.is_file() else None)
+    staged.append({"module":name,"blob":dep["blob"],"sha256":dep["sha256"],"path":str(path),"olean":artifact})
 ex = int((out/"check.exit").read_text())
 guarded = int((out/"guarded.exit").read_text())
 assert guarded==ex
@@ -63,6 +65,7 @@ d={"scope":"Local execution of the unmodified canonical tools/check.sh",
    "raw_verdict":verd,"observed_axioms":axioms,"type_guard_and_axiom_audit_passed":verd["verdict"]=="accepted",
    "raw_files_sha256":{f:sha(out/f) for f in ["verdict.json","check.stdout","check.stderr","harness.stdout","harness.stderr","run.sh","watch.py","process.jsonl","end.json","guarded.exit"]},
    "earlier_checks":[{"attempt":1,"raw_verdict_sha256":sha(official/"attempt-1-git-stager"/"verdict.json")},{"attempt":2,"raw_verdict_sha256":sha(official/"attempt-2-canonical-staging"/"verdict.json")}],
+   "runtime_toolchain_deduplication_observation":read(out/"toolchain-hardlink-observation.json"),
    "publication_status":"This receipt records a local check only."}
 (out/"receipt.json").write_text(json.dumps(d,indent=2)+"\n")
 print(verd["verdict"],sha(out/"verdict.json"),sha(out/"receipt.json"),axioms)

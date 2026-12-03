@@ -4,7 +4,7 @@
     "worker_generation": 5,
     "target": "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "b107782d9bffc54b41d08b7fe9d0e3e186531ffa",
+    "heartbeat_commit": "835cee8c83d165f2ddc007d99d44693beb6061c7",
     "target_generation": 1,
     "target_acquisition_commit": "b0935d9d10b865b4dd6fa72bc2de3b4bd4d92b99"
   },
@@ -865,9 +865,11 @@
         "summary_sha256": "7a32b7202343c3736a4d7a6543e02d3493961a758275ab9c5bacada775e37f55",
         "input_layout_preserved": true
       }
-    }
+    },
+    "exact_targets_officially_checked_this_run": 1,
+    "canonical_merges_this_run": 0
   },
-  "next_action": "Finish original full checker attempt 3 (or exact-source hosted fallback), bind actual accepted verdict and axiom audit, then publish clean batch fork branch/PR and verify canonical merge; retain all failures and distinguish checked candidate from any rebased submission head.",
+  "next_action": "Record this exact hosted acceptance and independent review in CONTROL, release the internal graph target while retaining worker ownership, monitor external PR186452 without duplicating it, and acquire a fresh verified unoccupied w03 target. Resume graph publication only if the competing PR no longer blocks it and canonical main still lacks the proof.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -887,8 +889,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "exact_proof_assembled_official_check_running",
-  "updated_at": "2026-12-03T08:31:32Z",
+  "status": "official_checked_external_pr_pending",
+  "updated_at": "2026-12-03T08:48:18Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -976,15 +978,15 @@
     "natural_merge_base_confirmed": false
   },
   "latest_graph_proof": {
-    "updated_at": "2026-12-03T08:31:32Z",
+    "updated_at": "2026-12-03T08:48:18Z",
     "target": "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
     "worker": "w03",
     "worker_generation": 5,
     "target_generation": 1,
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "control_claim_commit": "b0935d9d10b865b4dd6fa72bc2de3b4bd4d92b99",
-    "control_heartbeat_commit": "b107782d9bffc54b41d08b7fe9d0e3e186531ffa",
-    "heartbeat_at": "2026-12-03T08:29:55Z",
+    "control_heartbeat_commit": "835cee8c83d165f2ddc007d99d44693beb6061c7",
+    "heartbeat_at": "2026-12-03T08:39:09Z",
     "coordination_comment": "https://github.com/tharunekam/math-work/issues/1#issuecomment-7371241012",
     "public_desk": {
       "lease": "9ad0f8ed-29e5-459f-a1b9-180753156917",
@@ -993,7 +995,13 @@
       "plan_note": 1066089,
       "latest_heartbeat_evidence": "desk-beat-0829-response.json",
       "latest_heartbeat_ok": true,
-      "team": []
+      "team": [],
+      "status": "released",
+      "release_reason": "other",
+      "release_evidence": "desk-release-response.json",
+      "done_note": 1068002,
+      "done_note_evidence": "desk-done-response.json",
+      "reason": "Independent earlier-open exact-target proof PR; no competing PR will be created"
     },
     "candidate": {
       "base": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
@@ -1008,9 +1016,9 @@
       "helper_kernel_exit": 0,
       "helper_sha256": "7ebf5838a68585dfe8166becd43bff14f80b6d2fc415350d1d742b9d34fe3347",
       "independent_source_review": "pass",
-      "complete_official_verdict": null,
+      "complete_official_verdict": "accepted",
       "official_attempt_1": "infrastructure fault before Lean: read-only git fallback staging",
-      "next_attempt": "Original official checker attempt 3 is active under the exclusive runtime lock; it has reached R2 after the warmed statement module.",
+      "next_attempt": null,
       "official_attempt_2": {
         "verdict": "fault",
         "exit_code": 2,
@@ -1024,11 +1032,28 @@
         "scope": "Trusted prerequisite only; not complete candidate acceptance"
       },
       "attempt_3": {
-        "status": "running",
-        "started_at": "2026-12-03T08:25:06.031904Z",
-        "directory": "official/attempt-3-warmed-statement"
+        "status": "terminated_after_hosted_acceptance",
+        "exit_code": 130,
+        "local_verdict": null,
+        "scope": "Three genuine canonical ancestors compiled; fourth incomplete; no local candidate verdict",
+        "receipt": "official/attempt-3-warmed-statement/termination-receipt.json"
       },
-      "independent_final_source_review": "independent-final-source-review.json"
+      "independent_final_source_review": "independent-final-source-review.json",
+      "complete_kernel_checked": true,
+      "official_receipt": "hosted-ci-47068090280/receipt.json",
+      "official_verdict_file": "hosted-ci-47068090280/verdict.json",
+      "official_verdict_sha256": "bea4cae7be023b12fb9438444a8af387a28319db30a1b5cac5e0bb54df149f66",
+      "official_receipt_sha256": "5e5e7c44bf2c49aad83d6d5880bb199c5926e82d3a42242de89ffcedb0b2d963",
+      "official_inputs_sha256": "9e84d7485d85bc9d20e8f4cf5f5a330bbf99a01597919cb1de23b46bba79c9d7",
+      "statement_guard": true,
+      "sorry_ax": false,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "execution": "GitHub-hosted original tools/check.sh; raw ZIP and genuine job log retained",
+      "independent_official_review": "independent-official-review.json"
     },
     "publication": {
       "fork": "tharunekam/open-math-agents",
@@ -1039,7 +1064,21 @@
       "intended_branch": "oma/batch-20261203-0742-w03-regular-coloring",
       "attempts": "publication-attempts.json",
       "publisher_script": "publish.sh",
-      "fork_head_confirmed": false
+      "fork_head_confirmed": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+      "status": "hold_for_independent_exact_target_pr",
+      "fork_branch_exists": true,
+      "proof_commit_confirmed": false,
+      "external_pr": {
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/186452",
+        "author": "AlexZander-666",
+        "created_at": "2026-12-03T08:36:45Z",
+        "head": "388dbc352d1eeb9f0fe90d3fb626e7582b9c7685",
+        "proof_blob": "9b10983567cf1b8fc360e9ffffd1cce105f81cdd",
+        "same_proof": false,
+        "state_at_audit": "open",
+        "merged_at_audit": false
+      },
+      "collision_audit": "0842-publication-collision-audit.json"
     },
     "scope": "Complete registered infinite-family H1; known mathematical theorem formalization; sibling H2 and paper root remain open.",
     "continuation": {
@@ -1054,9 +1093,19 @@
       "reasoning_effort_setting_verified": false
     },
     "hosted_verification": {
-      "status": "reviewed proposal; not installed or triggered at checkpoint creation",
-      "proposal": "verify-workflow-proposal.yml",
-      "feasibility": "VERIFY_WORKFLOW_FEASIBILITY.md"
+      "repository": "tharunekam/math-work",
+      "run_id": 47068090280,
+      "job_id": 144120171536,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47068090280",
+      "evidence_head": "8b77bb18eab1cad6b83a9d61499bf0fe8861d94e",
+      "checked_candidate_head": "1763e916a6f0d7aacf421a2910b292415802612e",
+      "workflow_sha256": "a5e77948bef71ff65b410d135626df1e088a25dc596920fd47775ff6a74eab84",
+      "status": "completed",
+      "last_observed": "Original official checker accepted exact target at 08:40:07 UTC; actual artifact and job log validated.",
+      "accepted_verdict_observed": true,
+      "conclusion": "success",
+      "artifact_id": 15701595779,
+      "artifact_sha256": "31696fdee5807246e9a96ea02984c75a9e7ba2e54130565d679cda9941e29610"
     }
   }
 }

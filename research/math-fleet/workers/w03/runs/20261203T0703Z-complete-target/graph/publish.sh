@@ -16,7 +16,7 @@ stop() { printf '%s\n' "$*" >&2; exit 1; }
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 
-# These receipts were produced by the unmodified checker on the clean one-file commit.
+# These receipts were produced by the unmodified hosted checker on the clean one-file commit.
 python3 -I - "$packet" "$proof" "$blob" > "$scratch/checked-inputs.tsv" <<'PY'
 import hashlib, json, pathlib, re, sys
 packet, path, blob = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
@@ -26,13 +26,15 @@ def require(test, message):
     if not test:
         raise SystemExit(message)
 try:
-    receipt = json.loads((packet/'official/receipt.json').read_bytes())
-    raw = (packet/'official/verdict.json').read_bytes()
+    receipt_raw = (packet/'hosted-ci-47068090280/receipt.json').read_bytes()
+    require(hashlib.sha256(receipt_raw).hexdigest() == '5e5e7c44bf2c49aad83d6d5880bb199c5926e82d3a42242de89ffcedb0b2d963', 'Hosted receipt digest differs.')
+    receipt = json.loads(receipt_raw)
+    raw = (packet/'hosted-ci-47068090280/verdict.json').read_bytes()
     verdict = json.loads(raw)
     proof = (packet/path).read_bytes()
     body = (packet/'PR_BODY.md').read_text()
     candidate = receipt['candidate']
-    inputs_raw = (packet/'official/inputs.json').read_bytes()
+    inputs_raw = (packet/'hosted-ci-47068090280/inputs.json').read_bytes()
     inputs = json.loads(inputs_raw)
     require(hashlib.sha256(inputs_raw).hexdigest() == receipt['inputs_sha256'] and
             inputs['local_candidate'] == candidate, 'Input manifest does not match the receipt.')
@@ -86,13 +88,14 @@ record_result() {
 import datetime, json, os, pathlib, tempfile, sys
 packet = pathlib.Path(sys.argv[1])
 target, branch, stage, head, base, url, merged = sys.argv[2:]
-checked = json.loads((packet/'official/receipt.json').read_text())['candidate']
+checked = json.loads((packet/'hosted-ci-47068090280/receipt.json').read_text())['candidate']
 result = {'target': target, 'observed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
           'fork': 'tharunekam/open-math-agents', 'branch': branch, 'stage': stage,
           'published_head': head, 'published_base': base, 'checked_source_head': checked['head'],
           'checked_source_base': checked['base'], 'proof': checked['proof']['path'],
           'proof_blob': checked['proof']['blob'], 'proof_sha256': checked['proof']['sha256'],
-          'local_checker_ran_on_published_head': head == checked['head'],
+          'official_checker_ran_on_published_head': head == checked['head'],
+          'checker_run': 'https://github.com/tharunekam/math-work/actions/runs/47068090280',
           'upstream_pr': url or None, 'upstream_merged_at': None if merged == 'unmerged' else merged}
 with tempfile.NamedTemporaryFile('w', dir=packet, delete=False) as output:
     json.dump(result, output, indent=2)
@@ -126,6 +129,14 @@ reconcile_pr() {
 fork_tip() { git ls-remote --heads fork "refs/heads/$branch" | cut -f1; }
 reconcile_pr
 prior=$(fork_tip)
+# This competing batch was verified separately even before the text search indexed it.
+prior_state=$(gh api "repos/$repo/pulls/186452" --jq .state) || stop 'Cannot reconcile the known competing PR #186452.'
+if [[ $prior_state == open ]]; then
+  prior_files=$(gh api --paginate "repos/$repo/pulls/186452/files" --jq '.[] | select(.status != "removed") | .filename') || stop 'Cannot verify files of #186452.'
+  if grep -Fxq "$proof" <<< "$prior_files"; then
+    stop "Publication on hold: https://github.com/$repo/pull/186452 already contains this exact target."
+  fi
+fi
 git fetch --quiet --filter=blob:none --depth=2 --no-tags upstream refs/heads/main
 base=$(git rev-parse FETCH_HEAD)
 if [[ -n $(git ls-tree "$base" -- "$proof") ]]; then
@@ -211,7 +222,7 @@ fi
 record_result fork_pushed "$head" "$diff_base" '' unmerged
 reconcile_pr
 cp "$packet/PR_BODY.md" "$scratch/PR_BODY.md"
-printf '\nThe published head is `%s` with parent `%s`. The local checker ran on `%s`. Both heads contain proof blob `%s`.\n' \
+printf '\nThe published head is `%s` with parent `%s`. The GitHub-hosted checker ran on `%s`. Both heads contain proof blob `%s`.\n' \
   "$head" "$diff_base" "$checked_head" "$blob" >> "$scratch/PR_BODY.md"
 gh pr create --repo "$repo" --base main --head "$owner:$branch" --title "$title" --body-file "$scratch/PR_BODY.md" || {
   reconcile_pr

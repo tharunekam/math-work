@@ -11,8 +11,8 @@ Each vertex is missing one neighbor, so the complement is a perfect matching. Di
 
 | Verification | Result |
 | --- | --- |
-| Official checker on the full proof | The latest run returned an infrastructure fault while building an imported module. Candidate checking is pending. |
-| Candidate commit | `1763e916a6f0d7aacf421a2910b292415802612e` |
+| Official checker on the full proof | Accepted by the original upstream checker on a GitHub-hosted runner. [Run 47068090280](https://github.com/tharunekam/math-work/actions/runs/47068090280/job/144120171536) |
 | Proof SHA-256 | `19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5` |
-| Head bound to the accepted receipt | Pending |
-| Axiom audit | Pending an accepted full-proof run |
+| Checked head | `1763e916a6f0d7aacf421a2910b292415802612e` |
+| Raw verdict SHA-256 | `bea4cae7be023b12fb9438444a8af387a28319db30a1b5cac5e0bb54df149f66` |
+| Axiom audit | `propext`, `Classical.choice`, `Quot.sound` |

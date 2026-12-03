@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T08:01:26.179100+00:00",
+  "updated_at": "2026-12-03T08:41:35.682047+00:00",
   "intended_repository": "tharunekam/open-math-agents",
   "intended_branch": "oma/batch-20261203-0742-w03-regular-coloring",
   "intended_upstream": "lefttosolve2/open-math-agents",
@@ -26,14 +26,45 @@
       "step": "git push --dry-run",
       "outcome": "fatal: could not read Username for https://github.com: terminal prompts disabled",
       "remote_write": false
+    },
+    {
+      "step": "create_branch retry at 08:35 UTC",
+      "outcome": "success",
+      "readback": "exact fork branch at a863f1f4d19cd28d108a7c9d19934c556da2caff"
+    },
+    {
+      "step": "create_tree one nested proof path",
+      "outcome": "GitHub HTTP422 request timeout; server advised incremental tree construction",
+      "remote_ref_advanced": false
+    },
+    {
+      "step": "create_tree proofs subtree only",
+      "outcome": "ReadTimeout after 10 seconds; expected tree GET also timed out",
+      "object_existence": "unconfirmed",
+      "remote_ref_advanced": false
+    },
+    {
+      "step": "atomic contents API create_file on owned submission branch",
+      "outcome": "ReadTimeout after 10 seconds",
+      "readback": "exact fork ref remains a863f1f4d19cd28d108a7c9d19934c556da2caff at 08:38 UTC"
+    },
+    {
+      "step": "cloud browser open owned submission branch and one reload",
+      "outcome": "GitHub HTTP504 Unicorn error both times",
+      "error_excerpt": "We couldn't respond to your request in time.",
+      "issue_id": "36f2b985-d2c6-47bb-aabc-54d9d861f4cc",
+      "mutations": false
     }
   ],
   "existing_pr_lookup": {
     "query": "state=all&head=tharunekam:oma/batch-20261203-0742-w03-regular-coloring&base=main",
     "result": [],
-    "at": "2026-12-03T07:55:00Z"
+    "at": "2026-12-03T08:34:00Z"
   },
   "published": false,
   "merged": false,
-  "next_attempt_rule": "Fresh exact ref and PR reconciliation before any retry; never create a duplicate branch or PR."
+  "next_attempt_rule": "Fresh exact ref and PR reconciliation before any retry; never create a duplicate branch or PR.",
+  "fork_branch_exists": true,
+  "fork_head_confirmed": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+  "proof_commit_confirmed": false
 }
