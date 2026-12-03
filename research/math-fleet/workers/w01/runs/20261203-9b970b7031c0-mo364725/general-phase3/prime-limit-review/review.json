@@ -1,0 +1,64 @@
+{
+  "reviewer": "artifact_ready",
+  "review_utc": "2026-12-03T20:29:31.731026+00:00",
+  "relationship": "I did not author the theorem or its original finite calculation. I constructed independent exact example, geometry, and integer-bound checks.",
+  "input_proof": "work/mo364725/general-phase3/finite/checkpoint-prime-limit-3c2a93fa151d/MIXED-PRIME-LIMIT.md",
+  "source_sha256": "3c2a93fa151d30313c94dcad8411a527c385c8d9959bfab7341ffa149cc4c089",
+  "input_manifest_sha256": "44d4b33fa0f129fff5c7d759b4fbfab1d7a347f7f97d667d09ffeaf1c0100c60",
+  "bound_receipt_sha256": "53756273a7870eaf8ab152e1f7617d4414c6d6b3d7bbea480760c0c95d782310",
+  "verdict": "pass as an ordinary theorem for a genuine finite integral-acyclic 3-complex",
+  "required_corrections": [],
+  "scope": "For every pair of distinct odd primes, in any vertex count, or any pair of distinct primes on at most 12 vertices, some completion retaining the original tetrahedra has acyclic reduced homology over both fields. A completion may depend on the pair. The theorem excludes two-prime matroid rank-cut certificates in those regimes. It proves neither integral acyclicity nor a basis that works simultaneously at all primes.",
+  "checks": [
+    {
+      "claim": "Graph completion and contracted representation",
+      "assessment": "Reduced integral H0=0 and nonempty dimension three give a connected old graph. Any noncomplete connected graph has a distance-two nonedge, and its edge plus the two-edge-path triangle are a free pair. This preserves the mandatory top facets, exact dimension and integral acyclicity. For the full graph, an integer combination of missing triangles has boundary a graph cycle supported in X. Fill it with opposite sign in X by H1=0. This proves the surjectivity of ambient 2-cycle projection to the free missing-row module L. Its kernel is exactly cycles supported in X, hence the old tetrahedron-boundary lattice by H2=0, on independent old columns by H3=0. The free quotient shows contraction agrees with reduction over every field."
+    },
+    {
+      "claim": "Integer kernel generation and colored interfaces",
+      "assessment": "In the finite pair (Δ(V),X) the relative C3 is the free module on nonmandatory tetrahedra, C2 is free on missing triangles, and C4 has all 4-simplices since dim X=3. Every relative 3-cycle lifts to an absolute 3-chain with 2-boundary supported in X. Fill that boundary in X over Z, subtract, and fill the resulting absolute 3-cycle by actual 4-simplices in the full simplex. Thus the restricted 4-boundaries generate the entire integer kernel, not merely its saturation or its rational span. Choose every mandatory tetrahedron blue. Given any vector in LU∩LV, subtract its red and blue integer representations to get a kernel element. Express it in those 4-boundaries and keep its red entries. Applying D yields this vector expressed in the restricted red interfaces. Conversely each interface has both representations. The genuine ambient lift used in the norm argument is ∂ of the signed red part, with mandatory blue terms accounted for through full boundary cancellation."
+    },
+    {
+      "claim": "Saturated interface and modular ranks",
+      "assessment": "Surjectivity gives L/LU ≅ LV/I. The torsion is (LV∩span_Q I)/I = (LV∩H)/I and embeds in H/I, where H=L∩span_Q I is primitive. Smith normal form makes a−rank_p(U) the p-torsion dimension of the former group, at most h−rank_p(C) for an integer generator matrix C of I. The same holds for the opposite orientation and prime q. A failed matroid cut requires the sum of these deficits >h, so r_p+r_q<h. All full h-row minors of C are divisible by the product of the nonzero Smith factors; consequently each nonzero one is divisible by p^(h−r_p) q^(h−r_q). The h=0 case cannot fail. Edmonds’ min-max theorem applies to finite representable matroids on the same nonmandatory ground set; both have rank rank(L)."
+    },
+    {
+      "claim": "Local cut bounds and binary types",
+      "assessment": "On the five facets of an oriented 4-simplex each triangle is shared by exactly two facets with opposite induced coefficient. Different colors yield one signed unit. The support is a cut of K5 with at most six edges. Distinct 4-simplices sharing two triangle coordinates must share a tetrahedron. On common nonzero rows, both red boundaries are uniformly the contribution from that tetrahedron, or uniformly the negative blue contribution if it is blue. Alternating tetrahedron orientation is inherited up to a common sign. Every 2-by-2 minor is therefore 0 or ±1. Equal nonzero binary supports for rows (or columns) imply rational proportionality because a mismatch of sign ratios would produce a determinant ±2. The h rationally independent rows have distinct nonzero binary types, giving h<=2^r−1. Evaluation on a nonzero coordinate column is a nonzero functional on the r-dimensional binary row space; there are at most 2^(r−1)−1 nonzero types evaluating to zero and at most six selected rows evaluating to one, giving h<=2^(r−1)+5. For r<=2, h<=3 and all nonzero 3-minors have magnitude <=2 by unit-pivot Schur reduction to a 2-by-2 matrix with entries 0,±1, so an odd-prime rank cannot drop."
+    },
+    {
+      "claim": "Projection, eigenvalue padding and determinants",
+      "assessment": "The orthogonal subspace of real 2-cycles in N ambient triangle coordinates has rank R by cone coordinates, codimension K. Signed coordinate permutations from vertex permutations preserve it and are transitive, hence the orthogonal projector P has constant diagonal R/N. With actual full-cycle columns Z, a restricted coordinate minor pairs their exterior product with the exterior product of the P-projected coordinate vectors. Cauchy–Schwarz and Gram/Hadamard give determinant squared <=6^h det P[J,J]. One bound is (R/N)^h. For Q=1−P, Q[J,J] is a positive contraction with rank t<=min(h,K), trace 3h/m. det P[J,J] equals the product of the t factors 1−lambda; its h−t zero eigenvalues of Q contribute factors 1, so one can instead pad t to K with zeros whether h>K or h<K. AM-GM gives (1−3h/(mK))^K=(1−h/N)^K."
+    },
+    {
+      "claim": "Prime and finite arithmetic",
+      "assessment": "A deficient cut for two odd primes forces every nonzero h-minor to have magnitude at least 3^(h+1), above 6^(h/2). For m<=9 the diagonal projection gives magnitude <=2^h, below the lower bound 2^(h+1) even for prime two. For m=10..12, consider p=2 and q>=3. Holding h,r2 fixed, its weakest possible nonzero integer-minor bound has q=3 and max allowed r_q=h−r2−1. Squaring gives (2^(h−r2)*3^(r2+1))^2. Independently compared against both unnormalised exact upper bounds for every h=1..R and every permitted r2, rather than rerunning the source script. All are strictly contradictory. The extremal fractions agree exactly with the source, including h=69,r2=7 at 12 vertices. The remaining candidate region for this type of cut is m>=13 with 2 and an odd prime; existence there is open."
+    }
+  ],
+  "crosschecks": {
+    "driver": "independent_checks.py",
+    "driver_sha256": "4cad059dc50d6159057a74d9d5a015ea2d42dd3830daa9f353aba1b42f39acd1",
+    "results": "results.json",
+    "results_sha256": "27ef6887f9bc2a27f61d51f577e974fd25bc520b1a338d40f52b08a7b857f659",
+    "finite_counts": {
+      "4": 0,
+      "5": 1,
+      "6": 25,
+      "7": 133,
+      "8": 464,
+      "9": 1285,
+      "10": 3048,
+      "11": 6450,
+      "12": 12493
+    },
+    "explicit_examples": [
+      "All 512 globally consistent bicolorings of two incident 4-simplices on six vertices; 97,280 two-row determinant checks, maximum 1. Squared norms 0,4,6.",
+      "A cone 2-tree on six vertices with two original tetrahedra attached by free pairs. The 8-by-13 missing-row matrix has an explicitly parametrized integral kernel of rank five. The column Hermite form of restricted 4-boundaries equals its kernel basis Hermite form. For seven red/blue partitions the generated interface Hermite forms agree exactly with independent kernel parametrization; an explicit exact cycle projector has rank ten and diagonal one half."
+    ]
+  },
+  "matroid_minmax_reference": "https://math.mit.edu/~goemans/18453S17/matroid-intersect-notes.pdf",
+  "limitations": [
+    "No empirical enumeration of arbitrary three-complexes was used as universal evidence. The argument is ordinary mathematics, independently checked, without a Lean or hosted original-problem verdict.",
+    "The min-max statement is for two matroids. Pair-dependent bases can have determinant divisible by other primes, so the integral existence question remains open."
+  ]
+}

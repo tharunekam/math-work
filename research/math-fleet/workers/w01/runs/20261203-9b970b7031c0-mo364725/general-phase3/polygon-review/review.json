@@ -1,0 +1,23 @@
+{
+  "reviewer": "artifact_ready",
+  "reviewed_utc": "2026-12-03T20:26:07.415745+00:00",
+  "input": "work/mo364725/general-phase3/theory/ODD-SUPPORT-AND-POLYGON-PIVOTS.md",
+  "source_sha256": "c75563d533936d3655257ae1f5a2c76718b91c5191f552e05c31270549ae8401",
+  "verdict": "pass under the stated absolute carrier and relative private-diagonal assumptions",
+  "required_corrections": [],
+  "checks": [
+    "A connected nonzero odd-characteristic support has no degree-one edge. On the graph of triangles joined by degree-two edges, the actual cycle propagates a chosen nonzero coefficient by signed units. Any inconsistent edge circuit would annihilate twice that coefficient, impossible. A single regular component supplies an honest integral chain with signs ±1 and with boundary only on branching edges; Q-independence of the entire support forces this boundary to be nonzero. It is an integral graph 1-cycle, so the branching edge graph contains a simple cycle of at least three genuine edges. With the Euler rank bound e>=s+f−1 this gives 3f−2e>=3 and f>=2s+1. For p=3, finite classification implies s>=8 and f>=17. The argument requires no manifold, triangulated closed surface, or field-lift assumption.",
+    "The previously checked determinant exchange lives in a cofactor circuit with at most r+1 real triangle columns. The two proper nonempty prime supports have overlap only at designated unit coefficients. At least 10+17−q columns are needed, so r+q<=25 is impossible for the obstruction, including every primitive, independent prescribed set of size at most four. The conclusion is a basis for the generated image, not necessarily a primitive image in its ambient graph-cycle lattice.",
+    "The hereditary improvement counts overlap only on the s vertices of a connected mod-two carrier: at least 2s−2 and 17 columns, at most s−2 shared, hence at least s+17>=23 against 22 available. For a polygon triangulation without interior vertices, any induced subgraph is outerplanar and any outerplanar graph on s>=2 vertices has at most s−2 triangles. Triangles on a subset of the cap are a subfamily of those graph triangles. Boundary ear elimination gives a unit minor on all cap columns; any subset then remains independent and primitive. The external support bound is the previously reviewed finite classification, not formal Lean evidence.",
+    "In the relative deduction, auxiliary triangles and ordinary branch triangles are separate except the explicitly identified length-three coincidence. All interior diagonals are absent from E(S), so a cap chain whose boundary is supported on E(S) has no coefficient on a private internal diagonal. Internal dual-edge cancellation forces every oriented triangle coefficient to be the same, integrally and over F2 or Q; its boundary is then a multiple of the polygon. The unicyclic overlap (even with arbitrary forest appendages) has precisely that cycle group.",
+    "The homomorphism on U is defined by decomposing a vector as old boundary plus cap boundary and projecting ONLY the old part. It is not necessary to assume every private diagonal disappears under literal ambient edge projection. The intersection calculation makes the map well-defined, and if its value is zero the old part is a multiple of the cycle and lies in ZD. Surjectivity and kernel ZD follow. An integral basis containing D then yields actual projected branch columns spanning the relative image and a coordinate unit minor of relative 2-cycles. Equal augmented ranks over Q/F2, after subtraction of the common |D|, are needed separately to rule out relative 2-torsion and apply the fixed-apex criterion."
+  ],
+  "finite_corroboration": {
+    "script": "check_caps.py",
+    "script_sha256": "e67d306590560e91a0792644143b2df53d0a557bb50f160d4452590eb0469927",
+    "output": "cap-checks.json",
+    "output_sha256": "e1c938a6210a1befbdd5a7e8c9978feb40b01edec3057780ac8779092bb9bab8",
+    "detail": "All 196 convex polygon triangulations of sizes 3 through 8 satisfy the claimed bound on every subset. Exact integer Smith forms in the heptagonal two-disk example give 11 augmented, five cap, and six projected unit factors, as predicted."
+  },
+  "limits": "Sufficient coordinate and rank criteria only. No general unicyclic-overlap or full original solution, no official or Lean acceptance."
+}
