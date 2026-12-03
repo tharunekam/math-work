@@ -29,8 +29,8 @@ git init oma-green14-publication
 cd oma-green14-publication
 git remote add upstream https://github.com/lefttosolve2/open-math-agents.git
 git remote add fork https://github.com/tharunekam/open-math-agents.git
-git fetch --no-tags --filter=blob:none upstream main
-git cat-file -e "$base^{commit}" || git fetch --no-tags --filter=blob:none upstream "$base"
+git fetch --depth=1 --no-tags --filter=blob:none upstream main
+git cat-file -e "$base^{commit}" || git fetch --depth=1 --no-tags --filter=blob:none upstream "$base"
 git bundle verify "$pub/green14-five-file-submission.bundle"
 git fetch "$pub/green14-five-file-submission.bundle" "refs/heads/$branch:refs/heads/$branch"
 test "$(git rev-parse "refs/heads/$branch")" = "$commit"
