@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Serialize this private runtime and retain the shared cache read lock until exit.
+set -euo pipefail
+runtime_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+session_dir=$(dirname "$runtime_dir")
+shared_runtime=/workspace/scratch/993f2fea07fd/lean-env
+
+if [[ $# -eq 0 ]]; then
+  printf '%s\n' 'Usage: runtime/run COMMAND [ARGS...]' >&2
+  exit 2
+fi
+
+exec 8>"$runtime_dir/runtime.lock"
+flock --exclusive --timeout 30 --conflict-exit-code 75 8
+exec 9<"$shared_runtime/runtime.lock"
+flock --shared --timeout 30 --conflict-exit-code 75 9
+
+export PATH="$shared_runtime/lean-4.33.1-linux/bin:$PATH"
+export OMA_FC="$runtime_dir/formal"
+export OMA_CHECK_GIT_SOURCE=1
+export MATHLIB_NO_CACHE_ON_UPDATE=1
+export MATHLIB_CACHE_DIR="$runtime_dir/cache/mathlib"
+export XDG_CACHE_HOME="$runtime_dir/cache"
+export TMPDIR=/tmp
+export GIT_OPTIONAL_LOCKS=0
+
+# Do not exec bwrap: this parent retains both flock descriptors for the entire run.
+set +e
+bwrap --die-with-parent --ro-bind / / \
+  --bind "$session_dir" "$session_dir" \
+  --dev-bind /dev /dev --proc /proc --tmpfs /tmp -- "$@"
+run_result=$?
+set -e
+exit "$run_result"

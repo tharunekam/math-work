@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T15:25:43Z",
-  "status": "verification_complete_publication_pending",
-  "active_run": null,
-  "active_target": null,
+  "updated_at": "2026-12-03T16:07:00Z",
+  "status": "research_in_progress",
+  "active_run": "w07-ad14137b6ce1-20261203-prize-research",
+  "active_target": "Erdos126.erdos_126.variants.isLittleO",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
@@ -24,31 +24,34 @@
   },
   "source_checkpoint": "9abed0649895eabeb3cd1d2d9848b117f92b9983",
   "evidence": {
-    "stage": "official_kernel_accepted",
-    "target": "oeis-a185046.R2.H1",
-    "proof_complete": true,
-    "kernel_checked": true,
-    "official_checked": true,
-    "scope": "Full registered finite leaf: all2499916 odd noncubes m<=5000001 have prime-cube witnesses. Existing ordinary range verification credited to R2 author; this lane develops a formal Lean certificate.",
-    "feasibility_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/feasibility/feasibility-receipt.json",
-    "accepted": false,
-    "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
-    "receipt": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-command-receipt.json",
-    "recovery_run": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea",
-    "official_verdict": "accepted",
+    "classification": "research_in_progress",
+    "target": "Erdos126.erdos_126.variants.isLittleO",
+    "root_proved": false,
+    "root_refuted": false,
+    "root_lean_checked": false,
+    "root_official_checker_accepted": false,
+    "upstream_pr": null,
     "upstream_merged": false,
-    "verdict": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-verdict.json",
-    "independent_acceptance_review": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/independent-acceptance-review.json",
-    "candidate_commit": "9bef3048546ce82d60907e149e98ce62dc2cebce"
+    "checkpoint": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/CHECKPOINT.md",
+    "supporting_audit": {
+      "target": "Erdos552 numerical non-entailment only",
+      "source": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/review552/NumericalObstruction.lean",
+      "sha256": "852977490d4797f730f52be93df19a60bdfcb487b3754ee31073ffc52fc95e4e",
+      "status": "mathematical_review_pass_kernel_recheck_blocked_by_shared_cache_lock",
+      "not_root_solution": true
+    }
   },
-  "next_action": "Authenticated publisher: use current installed publisher or coordinate marker withdrawal and exact-commit manual restoration. Reconcile existing batch/canonical branch/PR before any write; record actual head, per-file CI and canonical landing. No additional research target was admitted after duplicate/feasibility screening.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/final-handoff.json",
+  "next_action": "Continue full-root research in three complementary arms; maintain fenced fleet claim; independently review any complete argument, then exact Lean + official lint/check before a clean [batch] submission.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/claim-receipt.json",
   "ownership_fence": {
-    "worker": "w07",
-    "generation": 17,
-    "lease": null
+    "worker_generation": 18,
+    "target_generation": 1,
+    "run_id": "w07-ad14137b6ce1-20261203-prize-research",
+    "control_claim_commit": "aff0d494cd2b15e0f9e00ee5930c10efbea9193f",
+    "control_last_heartbeat_commit": "2657c06d97b6424d9028c0b903c9542a9d7b567b",
+    "heartbeat_at": "2026-12-03T16:03:26.273947Z"
   },
-  "run_exit_plan": "Checkpoint actual source, receipts and publication state; release only this run's current fences.",
+  "run_exit_plan": "Persist exact research progress and receipts on w07, preserve existing CLI publisher ownership, release own claims if stopping; record root completion only after observed upstream merge.",
   "prior_official_checked_handoff": {
     "target": "oeis-a101406.R1.H1",
     "checkpoint": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
@@ -65,13 +68,16 @@
   "last_run": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
   "last_target": "oeis-a185046.R2.H1",
   "last_checked_source_commit": "783255999afc09868a0e687579502875fe27ae01",
-  "external_claim_held": false,
+  "external_claim_held": true,
   "worker_release": {
-    "released": true,
-    "worker_generation": 17,
-    "target_released": true,
-    "target_generation": 2,
-    "control_commit": "c3b876b7c73495f836a04c045a7f8b9edb31e6a2"
+    "released": false,
+    "previous_release_record": {
+      "released": true,
+      "worker_generation": 17,
+      "target_released": true,
+      "target_generation": 2,
+      "control_commit": "c3b876b7c73495f836a04c045a7f8b9edb31e6a2"
+    }
   },
   "prior_checkpoint": {
     "head": "9abed0649895eabeb3cd1d2d9848b117f92b9983",
@@ -162,12 +168,22 @@
       "upstream_merged": false
     }
   ],
-  "public_claim": "https://github.com/tharunekam/math-work/issues/32",
+  "public_claim": {
+    "url": "https://github.com/tharunekam/math-work/issues/37#issuecomment-7384158931",
+    "target": "Erdos126.erdos_126.variants.isLittleO"
+  },
   "desk_diagnosis": "Recovery exact desk claim returned HTTP200 with lead role and zero others. The later heartbeat POST returned HTTP403; current desk lease is unconfirmed. Internal worker/target ownership is renewed and verified.",
   "external_site_claim": {
-    "role_at_successful_claim": "lead",
-    "others_working_at_claim": 0,
-    "last_heartbeat_http_status": 403,
-    "current_lease_confirmed": false
-  }
+    "site": "lefttosolve.com",
+    "target": "Erdos126.erdos_126.variants.isLittleO",
+    "role": "lead",
+    "othersWorking_at_claim": 0,
+    "claim_response_returned_lease": true,
+    "claim_time_approximate": "2026-12-03T16:01:00Z",
+    "lease_value_persisted_in_public_repo": false,
+    "plan_post_http_status": 403,
+    "plan_note_success": false,
+    "heartbeat_status": "not_yet_successful"
+  },
+  "prior_run_state": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/prior-STATE.json"
 }

@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-03T15:50:30.106092+00:00",
+  "reviewer": "/root/fleet_audit",
+  "review_type": "Independent mathematical, statement, source, and byte-binding review; runtime-wrapper retry and bounded lock-availability wait were performed, but Lean could not start",
+  "verdict": "MATHEMATICAL_REVIEW_PASS_KERNEL_RECHECK_BLOCKED_BY_SHARED_CACHE_LOCK",
+  "artifacts": {
+    "lean_source": {
+      "file": "NumericalObstruction.lean",
+      "sha256": "852977490d4797f730f52be93df19a60bdfcb487b3754ee31073ffc52fc95e4e",
+      "bytes": 7233
+    },
+    "kernel_receipt": {
+      "file": "kernel-check.json",
+      "sha256": "db7ab579921f04a349b81ea9770a0d39d3d9fa890399a244012f260831c4bafd",
+      "bytes": 1527
+    },
+    "lock_wait_receipt": {
+      "file": "kernel-wait.json",
+      "sha256": "93b37feec236b9f1486078d57ce83fff6d6852d5b4f25c4e3f2df92976d9429e",
+      "bytes": 398
+    },
+    "runtime_setup": {
+      "file": "runtime-setup.json",
+      "sha256": "7b311cba8a1ac52cb248ef80d91411ecb1f148d047b4b3413ba21964d86673ae",
+      "bytes": 2875
+    },
+    "handwritten_mathematical_review": {
+      "file": "CountermodelReview.md",
+      "sha256": "805914c573fb5e5593cffc33b9fe65c1798554b79e3dfa96a0f524f837e77f2c",
+      "bytes": 13865
+    }
+  },
+  "exact_scope": {
+    "actual_prize_target": "Erdos552.erdos_552.parts.ii",
+    "meaning": "One explicitly defined abstract sequence satisfies every field of NumericalInputs and fails the abstract unbounded-deficit property.",
+    "original_problem_solved": false,
+    "original_problem_disproved": false,
+    "graph_realization_claimed": false,
+    "official_oma_verdict": null,
+    "upstream_submission_claimed": false,
+    "upstream_merge_claimed": false,
+    "all_known_ramsey_numerical_facts_modeled": false,
+    "remaining_original_target_status": "OPEN; this packet supplies no proof or disproof of the actual graph Ramsey statement",
+    "source_final_declaration": "Erdos552NumericalAudit.selected_numerics_insufficient",
+    "source_final_statement": "not (forall f : Nat -> Nat, NumericalInputs f -> UnboundedDeficit f)",
+    "revised_source_kernel_verified": false
+  },
+  "model_definition": {
+    "lean": "model n := if n = 1 then 4 else n + n.sqrt + 1",
+    "values": "F(0)=1, F(1)=4, F(2)=4; F(n)=n+floor(sqrt(n))+1 for n>=2",
+    "boundary_warning": "Chen increment is stated only for n>=1. At n=0 the increment is 3, so a universal n>=0 increment bound would be false.",
+    "known_value_mismatch": "F(3)=5 while R(C4,K1,3)=6. This is a model of selected constraints, not the actual Ramsey sequence or its complete known value table."
+  },
+  "independent_quantifier_and_math_checks": [
+    {
+      "declaration": "model_monotone",
+      "domain": "all natural n,m with n<=m",
+      "result": "PASS",
+      "reason": "Floor square root is monotone; special transitions are 1<=4 and 4=4."
+    },
+    {
+      "declaration": "chen_increment",
+      "domain": "n is natural and 1<=n",
+      "result": "PASS",
+      "reason": "At n=1 the increment is zero. At n>=2, floor square root rises by at most one, so F rises by at most two."
+    },
+    {
+      "declaration": "square_anchor",
+      "domain": "q is natural and 2<=q",
+      "result": "PASS",
+      "reason": "floor(sqrt(q^2))=q. The special n=1 case is excluded."
+    },
+    {
+      "declaration": "square_succ_anchor",
+      "domain": "q is natural and 2<=q",
+      "result": "PASS",
+      "reason": "q^2<=q^2+1<(q+1)^2. The handwritten extension q>=1 is also correct but stronger than this Lean declaration."
+    },
+    {
+      "declaration": "parsons_upper",
+      "domain": "n is natural and 2<=n",
+      "result": "PASS",
+      "reason": "floor(sqrt(n))<=sqrt(n)<=ceil(sqrt(n)); add n+1. No claim at n=1."
+    },
+    {
+      "declaration": "boza_square_plus_three",
+      "domain": "m is natural and 2<=m",
+      "result": "PASS",
+      "reason": "m^2<=m^2+3<(m+1)^2, giving equality F(m^2+3)=m^2+m+4 and hence the stated bound."
+    },
+    {
+      "declaration": "boza_dichotomy",
+      "domain": "positive natural a,b",
+      "result": "PASS",
+      "reason": "If the first disjunct fails and s=floor(sqrt(a)), then b>=s+2. Thus a+b<b^2, floor(sqrt(a+b))<=b-1, and F(a+b)<=a+2b. The patched value F(1)=4 only strengthens the baseline lower bound."
+    },
+    {
+      "declaration": "model_above_sqrt",
+      "domain": "every natural n",
+      "result": "PASS",
+      "reason": "sqrt(n)<floor(sqrt(n))+1; the exceptional value n=1 also gives the strict inequality."
+    },
+    {
+      "declaration": "no_positive_deficit and deficit_set_empty",
+      "domain": "every real c>0 and every natural n",
+      "result": "PASS",
+      "reason": "The strict lower inequality F(n)>n+sqrt(n) excludes F(n)<=n+sqrt(n)-c at every index, not just eventually."
+    },
+    {
+      "declaration": "model_inputs",
+      "domain": "one and the same model function for all structure fields",
+      "result": "PASS",
+      "reason": "The prime-square fields use Prime.two_le to invoke the stronger model lemmas. The Boza field uses m>=8 to obtain m>=2 and retains the congruence hypothesis in the structure. All other fields are unchanged and hold simultaneously."
+    },
+    {
+      "declaration": "model_not_unbounded_deficit",
+      "domain": "negation of forall real c>0, the corresponding index set is infinite",
+      "result": "PASS",
+      "reason": "Instantiate c=1; the index set is empty and therefore cannot be infinite."
+    },
+    {
+      "declaration": "selected_numerics_insufficient",
+      "domain": "negation of the implication for all functions Nat -> Nat",
+      "result": "PASS",
+      "reason": "Instantiate an assumed universal implication at model and model_inputs, contradicting model_not_unbounded_deficit."
+    }
+  ],
+  "source_domain_cautions": [
+    "Revised NumericalInputs uses prime q for both square anchors and m>=8 with m%6=2 for the Boza family. These selected fields now retain their intended published domains.",
+    "The model-specific square and square-plus-three lemmas remain stronger, holding for every q>=2 or m>=2 respectively. Those stronger statements are not asserted for the actual Ramsey function.",
+    "For example, extending the actual Boza bound to m=3 would demand f(12)<=16, while the cited value table gives f(12)=17. The revised NumericalInputs no longer imposes that extension.",
+    "This is a model of the enumerated numerical constraints, not all known Ramsey values. F(3)=5 differs from the actual value 6. Additional numerical or graph information could exclude the model."
+  ],
+  "handwritten_review": {
+    "result": "PASS_AS_MATHEMATICAL_ARGUMENTS_WITH_EXPLICIT_SCOPE",
+    "independently_checked_additional_arguments": [
+      "General square-interval formula and square-successor boundary q=1.",
+      "Improved Parsons ceiling bound with sqrt(n-1), n>=2; alternate floor bound.",
+      "Boza disjunction extended to all natural a,b, including zero boundaries.",
+      "Both functional corollaries, with natural subtraction in the exact index 2*n+1-F(n).",
+      "Empty deficit sets for c>=0 and the compatible coarse lower estimate.",
+      "Exact telescoping reduction of the R1 jump-count inequality to F(n)+K<=n+floor(sqrt(n)), impossible for K>=0."
+    ],
+    "kernel_check_boundary": "Only declarations actually present in the bound NumericalObstruction.lean are covered by the compiler receipt. In particular the improved sqrt(n-1) bound, functional corollaries, and R1 jump-count theorem are not formalized there.",
+    "r1_relationship": "Registered R1.H1 and R1.H2 can hold for the model substitution while R1.H3 fails. This does not falsify the registered reduction theorem, which requires H3, and says nothing adverse about the graph-based R2 or integer-core R3 reductions."
+  },
+  "receipt_review": {
+    "source_hash_matches_exact_bytes": true,
+    "observed_exit_code": 75,
+    "observed_stderr": "",
+    "observed_check_timestamp_utc": "2026-12-03T15:35:40.485829+00:00",
+    "reported_final_theorem_axioms": null,
+    "all_ten_printed_axiom_reports_use_only_these_axioms": null,
+    "custom_axiom_or_admitted_declaration_found_in_source": false,
+    "reviewer_reran_compiler": false,
+    "compiler_started_successfully": false,
+    "reason": "The shared cache lock was unavailable for a read lock. Actual runtime-wrapper retry returned75 after30.060seconds. A subsequent480-second bounded nonblocking wait never observed availability. No Lean theorem output was produced.",
+    "receipt_characterization": "The current receipt is a failed runtime-wrapper invocation caused by lock contention, not a Lean proof failure, successful kernel check, or official OMA verdict.",
+    "preserved_failures": [
+      {
+        "file": "kernel-check.lock-busy-20261203T153022Z.json",
+        "sha256": "2aaf62fd82e0e9ab22da37a7d16c99924da67642d42f349b9c4ee6ed44a760ac",
+        "bytes": 525
+      },
+      {
+        "file": "kernel-check.lock-busy-20261203153540Z.json",
+        "sha256": "db7ab579921f04a349b81ea9770a0d39d3d9fa890399a244012f260831c4bafd",
+        "bytes": 1527
+      }
+    ],
+    "reviewer_invoked_runtime_wrapper": true,
+    "bounded_wait": {
+      "receipt": {
+        "file": "kernel-wait.json",
+        "sha256": "93b37feec236b9f1486078d57ce83fff6d6852d5b4f25c4e3f2df92976d9429e",
+        "bytes": 398
+      },
+      "elapsed_seconds": 480.0,
+      "outcome": "Shared read lock remained unavailable throughout; no additional compiler invocation occurred."
+    },
+    "source_unchanged_after_wait": true
+  },
+  "references": [
+    {
+      "url": "https://arxiv.org/html/2409.12770v2",
+      "version": "v2, 12 June 2026",
+      "use": "Primary domain cross-check: Corollary 3, Theorems 4 and 6; small-value table f(3)=6 and f(12)=17. Independently opened by reviewer."
+    },
+    {
+      "url": "https://doi.org/10.1016/0012-365X(95)00340-3",
+      "use": "Chen increment for positive indices, as identified by the source-review agent; publisher page was inaccessible in this reviewer's direct open."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos552.erdos_552.parts.ii.R1.lean",
+      "use": "Exact H1/H2/H3 quantifiers and count_jumps identity independently read from the existing local checker worktree."
+    },
+    {
+      "url": "https://www.erdosproblems.com/552",
+      "use": "Original target interpretation and distinction from an abstract-sequence countermodel."
+    }
+  ],
+  "coordination": "Session owns w07 generation18, run w07-ad14137b6ce1-20261203-prize-research, with no exact target claim. This remains an independent local review artifact; no external comment or publication by reviewer.",
+  "supersedes_review_sha256": "015ea2add643c9f869cd3792b49c9a5254990a522c6cf7265d9d50457538bc29",
+  "verification_gate": {
+    "status": "BLOCKED",
+    "required_next_step": "Coordinate completion/release with the shared-cache runtime owner, then invoke the unmodified runtime/lean wrapper on the exact bound source. Replace the receipt and refresh this review only after observing the actual result.",
+    "shared_lock_path": "/workspace/scratch/993f2fea07fd/lean-env/runtime.lock",
+    "private_lock_observed_available": true,
+    "foreign_process_or_lock_modified": false,
+    "running_compiler_or_wait_process_left": false,
+    "earlier_success_does_not_apply": "The prior exit0 receipt covered SHA2561a3dcc3428a7a8f894dad7500eb5c10ab5421690a119381c73187ddac97d92d2, not this revision."
+  }
+}

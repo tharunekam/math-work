@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Direct Lean execution against the pinned prebuilt imports; no Lake update/build.
+set -euo pipefail
+runtime_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+export LEAN_PATH="$(python3 - "$runtime_dir/formal" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+formal = Path(sys.argv[1])
+manifest = json.loads((formal / 'lake-manifest.json').read_text())
+paths = [formal / '.lake/build/lib/lean']
+paths.extend(formal / '.lake/packages' / entry['name'] / '.lake/build/lib/lean'
+             for entry in manifest['packages'])
+print(':'.join(map(str, paths)))
+PY
+)"
+exec "$runtime_dir/run" /workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/lean "$@"

@@ -1,0 +1,54 @@
+{
+  "scope": "Bounded source screening only; no proof development, claims, or publication. No GitHub searches performed.",
+  "date_utc": "2026-12-03",
+  "catalog_snapshot": "upstream/data/extra2.json",
+  "recommendation": "No candidate has a source-supported finite proof route. A086469 is the clearest structural candidate for a separate mathematical feasibility study. A067874 has a cross-ID duplicate that must be coordinated first.",
+  "targets": [
+    {
+      "id": "oeis-a086469",
+      "definition": "For positive n, group divisors by the multiset of exponents in their prime factorizations, choose the smallest divisor in each group, and sum those minima (including 1).",
+      "whole_claim": "psigma(n)=2*n if and only if n=18.",
+      "source_status": "OEIS still explicitly labels uniqueness a conjecture; table covers n=1..10000.",
+      "assessment": "Potential structural classification, but unbounded exponent signatures and prime assignments remain. Checking the witness 18 is not a solution of uniqueness.",
+      "sources": ["https://oeis.org/A086469"],
+      "web_refs": ["turn745600070search2", "turn120136769search5"]
+    },
+    {
+      "id": "oeis-a067874",
+      "definition": "The Pell-parameter sequence consists of positive x for which x^2-1 is squarefree; the conjecture includes every nontrivial primorial x.",
+      "whole_claim": "Every primorial P>1 has P^2-1 squarefree.",
+      "duplicate": "Mathematically equivalent to oeis-a007675: for each prime p, p#-1, p#, p#+1 are squarefree. The primorial itself is automatically squarefree, and its two odd neighbors are coprime.",
+      "source_status": "Both OEIS entries still explicitly state the conjecture. A007675 already has a formal root statement on Left to Solve.",
+      "assessment": "A square factor of one primorial neighbor would give a finite disproof; no counterexample or finite completeness bound located in this bounded source screen.",
+      "sources": ["https://oeis.org/A067874", "https://oeis.org/A007675", "https://lefttosolve.com/p/oeis-a007675"],
+      "web_refs": ["turn120136769search4", "turn745600070search0", "turn745600070search1"]
+    },
+    {
+      "id": "oeis-a217495",
+      "definition": "Prime values p=2*n^2+46*n+21 for nonnegative integer n.",
+      "whole_claim": "Every such p has composite Mersenne number 2^p-1.",
+      "source_status": "Exact title and conjecture confirmed in canonical local catalog; OEIS Conjectures/List repeats the same conjecture. Direct entry fetch failed, so live entry wording/version was not independently retrieved.",
+      "assessment": "No uniform factor or finite reduction appears in retrieved primary material. A known Mersenne-prime exponent satisfying the quadratic would be a finite disproof, but none was established here.",
+      "sources": ["https://oeis.org/A217495", "https://oeis.org/wiki/Talk%3AConjectures/List"],
+      "web_refs": ["turn745600070search3"]
+    },
+    {
+      "id": "oeis-a270928",
+      "definition": "a(n) counts positive ordered-by-size indices x<=y<=z with n=x(x-1)/2+y(y-1)/2+z(z-1)/2 and at least one of x,y,z prime.",
+      "whole_claim": "a(n)>0 for every positive n except 225; catalog additionally includes an exact 28-element list for the n with a(n)=1.",
+      "source_status": "OEIS still conjectural; positivity claim is Conjecture 1.2(i) of Sun, J. Number Theory 171 (2017), 275-283.",
+      "assessment": "Prime-index representation restriction is substantive. Gauss's three-triangular-number theorem alone does not settle it. The catalog also includes uniqueness-count classification, so positivity alone may not exhaust the original root.",
+      "sources": ["https://oeis.org/A270928"],
+      "web_refs": ["turn288300581search0"]
+    },
+    {
+      "id": "oeis-a373634",
+      "definition": "Positive integers not expressible as P+k*(15*k-13)/2, where P is a positive practical number and k is a nonnegative integer. Practical means every positive integer <=P is a sum of distinct positive divisors of P.",
+      "whole_claim": "The exception set is finite and its largest member is 9314.",
+      "source_status": "Somu-Tran 2024 Table 1 lists 106 exceptions below 10^8, largest 9314; Conjecture 13 still leaves eventual one-polygonal-number representability open. Their Theorem 2 allows two polygonal numbers and cannot substitute.",
+      "assessment": "No finite proof bound for the one-17-gonal case is supplied. A finite search through 10^8 is evidence, not a proof of the global maximum.",
+      "sources": ["https://oeis.org/A373634", "https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf"],
+      "web_refs": ["turn120136769search1", "turn527315071view0", "turn288300581view1"]
+    }
+  ]
+}

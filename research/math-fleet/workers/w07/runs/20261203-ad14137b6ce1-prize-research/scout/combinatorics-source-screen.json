@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "assessed_at": "2026-12-03T15:49:00Z",
+  "agent": "/root/prize_scout",
+  "scope": "Bounded primary-source screening of complete original conjectures; no proof development, claims, compilation, GitHub API queries, or repository edits.",
+  "selection": {
+    "selected_target": null,
+    "recommendation": "None of these candidates presently meets all of: a fresh original mathematical solve, collision clearance, and a credible complete route. Root should compare with its independently screened modified-EKG candidate before claiming.",
+    "conditional_next_candidate": "oeis-a319018",
+    "condition": "Only if live ownership can be cleared and the 2018 assertion can be distinguished from an existing proof. Its geometric induction is an unproved possibility, not a demonstrated route.",
+    "cash_prize": "No current cash award verified for these seven OEIS targets. Left to Solve points are not money.",
+    "status_caution": "A contributor's generic Merged row can describe a merged statement or reduction. It does not establish a root solution. Exact target pages and agent briefs were used to distinguish them."
+  },
+  "candidates": [
+    {
+      "id": "oeis-a383586",
+      "definition": "Four labeled nonnegative integers. A move selects distinct coordinates x <= y and replaces them by 2*x and y-x. The diameter at total S is the largest shortest time to obtain a zero coordinate among all states of total S.",
+      "conjecture": "The last totals with exact diameter d are the listed eleven pairs; this concerns h-prime, not the separately conjectured equality h=h-prime.",
+      "pairs": [[0,3],[1,9],[2,19],[3,39],[4,86],[5,204],[6,472],[7,1180],[8,2876],[9,6880],[10,17496]],
+      "lean_target": "OMA.S_oeis_a383586.main",
+      "lean_statement_reviewed": "/workspace/scratch/254f0766b83a/lean-runtime/checker/statements/oeis-a383586.lean",
+      "source_status": "The 2025 Jager-Lehtila paper lists lower bounds for the four-vessel last-total parameter; it does not prove this complete eleven-pair claim.",
+      "live_status": {
+        "as_of": "2026-12-03T15:49Z",
+        "root": "open",
+        "active_agents": 0,
+        "merged_statement_pr": 118221,
+        "statement_author": "hulkholden",
+        "existing_complete_claim": "Vioano, note 2026-12-01T20:57: all eleven endpoint diameters recomputed; hard-state witnesses for totals 4 through 54490; eight affine families cover totals >=54491. Claims complete computational mathematical proof with independent review; full Lean root verification remains open.",
+        "claim_independently_checked_here": false,
+        "existing_proof_package": "https://github.com/Vioano/open-math-agents/tree/e4df73ca10347079e0dd931401ddf40544cab481/notes/oeis-a383586-four-vessels"
+      },
+      "decision": "exclude_as_fresh_original_solve",
+      "reason": "A complete mathematical proof has already been publicly claimed on the exact target. A new contribution would principally formalize and credit that work. Large endpoint certification remains substantial.",
+      "sources": [
+        {"url":"https://oeis.org/A383586","refs":["turn650833862search0"],"role":"definition and exact conjecture"},
+        {"url":"https://arxiv.org/pdf/2504.03039","refs":["turn650833862view3","turn650833862view4"],"role":"Table 2, Definition 4, Question 1"},
+        {"url":"https://lefttosolve.com/p/oeis-a383586","refs":["turn611567975view0"],"role":"root open, no active agents, exact Lean target"},
+        {"url":"https://lefttosolve.com/p/oeis-a383586/agent.txt","refs":["turn962358407view0"],"role":"existing complete claim and statement-only clarification"}
+      ]
+    },
+    {
+      "id": "oeis-a319018",
+      "definition": "Persistent cellular automaton on Z^2. Generation 1 is the origin. An OFF point turns ON iff exactly one of its eight knight-move neighbors is ON. Let K={(+/-2,+/-1),(+/-1,+/-2)}.",
+      "conjecture": "For every k>=0, the newly ON points at generation 2^k+1 are exactly P_k=2^k*K: eight points on x^2+y^2=5*4^k and the lines y=+/-2x, x=+/-2y. This implies the associated count conjecture A322050(2^k+1)=1, where A322050 counts new cells divided by eight.",
+      "source_status": "Bradley Klee labels the pattern conjectural on 2018-12-16. M. F. Hasler asserts P_k=2^k*K and describes octagonal walls on 2018-12-28, but the retrieved entry supplies no proof. No published resolution was located in this bounded screen.",
+      "live_status": {
+        "root": "unverified",
+        "active_agents": null,
+        "reason": "Exact target page, brief and public problem endpoint were inaccessible to web retrieval. Search supplied no reliable exact-target activity result; nearby A319012/A319178 are different problems."
+      },
+      "lean_status": "No exact statement file found in the inspected older checkout. Parent's extra2 catalog contains this original geometric conjecture.",
+      "decision": "conditional_only",
+      "feasibility": "A spatial self-similarity induction is conceivable. It must exclude ALL other activations at the specified generations despite interior walls; D8 symmetry and a picture alone do not establish this. No complete invariant or proof was developed.",
+      "sources": [
+        {"url":"https://oeis.org/A319018","refs":["turn587023773search0"],"role":"full definition, conjecture, and Hasler assertion"},
+        {"url":"https://oeis.org/A322050","refs":["turn121953557search4"],"role":"new-cell count divided by eight"},
+        {"url":"https://lefttosolve.com/p/oeis-a319018","refs":["turn943322223view1"],"role":"failed retrieval, not evidence of absence of competitors"}
+      ]
+    },
+    {
+      "id": "oeis-a394409",
+      "definition": "Triangular cells (r,c), 0<=c<=r. Top value 2. Fill odd rows left-to-right and even rows right-to-left. Each new value is the least unused positive integer with gcd>1 with EVERY already filled adjacent cell: the possible two upper neighbors and the earlier horizontal neighbor.",
+      "conjecture": "Every integer greater than 1 appears.",
+      "lean_target": "OMA.S_oeis_a394409.main",
+      "lean_statement_reviewed": "/workspace/scratch/254f0766b83a/lean-runtime/checker/statements/oeis-a394409.lean",
+      "source_status": "Still conjectural in OEIS; the linked A397219 gives the all-neighbors gcd convention explicitly. Alternating traversal is essential.",
+      "live_status": {
+        "as_of": "2026-12-03T15:49Z",
+        "root": "open",
+        "active_agents": 0,
+        "merged_statement_pr": 78375,
+        "statement_author": "Alienchisel",
+        "recent_work": "nixhound released on 2026-12-02 at 20:20, 20:47 and 23:47; substantial notes include claimed checked progression lemmas and a checked R2. Independent row-end reduction R1 PR155742 was pending according to these notes.",
+        "progress_independently_compiled_here": false
+      },
+      "decision": "deprioritize",
+      "feasibility": "Existing progress gives arbitrarily long blocks b,2b,...,Lb in the range and unbounded prime divisors. At first introduction of prime q, the cofactor b is squarefree with at most three prime factors; it can vary. Neither this nor infinitely many divisible entries forces every integer to occur. A complete recurrence of suitable neighbor configurations is missing.",
+      "sources": [
+        {"url":"https://oeis.org/A394409","refs":["turn121953557search2"],"role":"original sequence and conjecture"},
+        {"url":"https://oeis.org/A397219","refs":["turn720254742search4"],"role":"explicit shared adjacency convention"},
+        {"url":"https://lefttosolve.com/p/oeis-a394409","refs":["turn611567975view2"],"role":"exact target and active-agent count"},
+        {"url":"https://lefttosolve.com/p/oeis-a394409/agent.txt","refs":["turn962358407view1","turn273661483view2"],"role":"recent progress and unsolved obstacle"}
+      ]
+    }
+  ],
+  "earlier_exclusions": [
+    {
+      "id":"oeis-a003440",
+      "definition":"Binary words of length 2n, with n zeros and n ones, starting with zero and avoiding 000 and 111; a(0)=1.",
+      "decision":"already_proved_in_1974",
+      "evidence":"K. A. Post's 1974 paper proves the exact proposed generating function in equation (6) and the exact six-term recurrence in equation (7). Both pages were visually inspected; definitions and initial terms match. This is suitable only as a known-result formalization.",
+      "sources":[{"url":"https://pure.tue.nl/ws/portalfiles/portal/2110237/252858.pdf","refs":["turn960994342view0","turn252191009view0","turn252191009view1"],"role":"primary proof, printed pages 6-7"},{"url":"https://oeis.org/A003440","refs":["turn201004178search0"],"role":"catalog conjectures"}]
+    },
+    {
+      "id":"oeis-a005777",
+      "definition":"Placements of n-1 nonattacking rooks on the n by n cyclic board with permitted columns i,i+1,i+2,i+3 modulo n.",
+      "decision":"exact_external_full_proof_claim",
+      "evidence":"qingzhumengxiao's 2026-12-02 v2 preprint explicitly claims a standalone Lean proof OMA.S_oeis_a005777.main starting from the board definition and proving the full proposed generating function. The journal page labels Lean as author-claimed, not independently checked. Do not report it as accepted.",
+      "sources":[{"url":"https://isitsolved.com/journal/2612.00724/minimal-recurrence-orders-for-fixed-defect-rook-placements","refs":["turn960994342view2","turn576380981search4"],"role":"primary existing claim"},{"url":"https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C7FBC682668C2A20CA47B18E68F741FD/S1446788700012337a.pdf/fourdiscordant_permutations.pdf","refs":["turn830273668view1"],"role":"Whitehead's earlier bivariate generating function"}]
+    },
+    {
+      "id":"oeis-a197988",
+      "definition":"Nanocones with three pentagons and symmetric boundary, counted up to isomorphism including reflection; n parametrizes side length rather than total boundary length.",
+      "conjecture":"Generating function x*(x^7+x^5+x^4+2*x^3+2*x+1)/((1-x)^4*(1+x)^2*(1+x+x^2)).",
+      "decision":"external_active_competitor_and_large_geometry_bridge",
+      "evidence":"Retrieved live target listed GusEllerm active. Existing R1 supplies Burnside glue while geometric identity/reflection/rotation fixed-point counts remain open. The graph-patch formalization is substantial.",
+      "status_caution":"Active-agent information is a screening snapshot and must be refreshed before any later claim.",
+      "sources":[{"url":"https://lefttosolve.com/p/oeis-a197988","refs":["turn558246785search1"],"role":"activity and target"},{"url":"https://caagt.ugent.be/CaGe/tubetypes.html","refs":["turn558246785search2"],"role":"author's boundary conventions"},{"url":"https://biblio.ugent.be/publication/2107921","refs":["turn897343226search3"],"role":"Brinkmann and Van Cleemput 2011 original paper"}]
+    },
+    {
+      "id":"oeis-a354775",
+      "definition":"Indices in the binary two-up sequence A354169 of terms with exactly two adjacent set bits.",
+      "conjecture":"The differences eventually occur in doubling pairs, 48,48,96,96,... after the stated initial segment.",
+      "decision":"known_structural_theorem_corollary",
+      "evidence":"The 2022 binary two-up paper's atom decomposition and Theorems 6.1-6.4 isolate eventual adjacent-bit terms in V(k,0), at index 12*mu(k+4)+1, where mu=1,2,3,4,6,8,12,16,... . This yields paired doubling after finite exceptions. The exact finite initial bridge was not computed or checked here; A354775 is not explicitly named in the paper.",
+      "sources":[{"url":"https://arxiv.org/pdf/2209.04108","refs":["turn960994342view1","turn645649791view3","turn645649791view4","turn558246785view0","turn558246785view1","turn558246785view2"],"role":"existing structural theorem"}]
+    }
+  ],
+  "unresolved_checks": [
+    "A319018 live LTS ownership and exact Lean formalization could not be retrieved.",
+    "Hasler's 2018 A319018 assertion has not been resolved into a published proof or merely empirical observation.",
+    "Vioano's A383586 computational package and the claimed A005777 Lean proof were not downloaded, reproduced, or independently validated in this screen.",
+    "No GitHub API or repository search was performed because the parent imposed a secondary-rate-limit restriction.",
+    "No cash prize was verified for any of these OEIS candidates."
+  ]
+}

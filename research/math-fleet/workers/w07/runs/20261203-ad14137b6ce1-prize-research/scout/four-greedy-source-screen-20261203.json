@@ -1,0 +1,45 @@
+{
+  "scope": "Bounded primary-source screening. No claims, GitHub searches, computations, or proof development. Ownership and existing-PR clearance remain root's responsibility.",
+  "date_utc": "2026-12-03",
+  "recommendation": "A382091 is the best fit for an EKG-style finite-obstruction feasibility investigation. Its dynamic prime-balance rule is a new mathematical obligation, not covered verbatim by the standard EKG theorem. The other three need digit/pair-state recurrence arguments beyond minimal-missing reasoning alone.",
+  "targets": [
+    {
+      "id": "oeis-a357433",
+      "exact_rule": "a(1)=1, a(2)=2. For n>2, set S=sum_{i<n}a(i) and B=the concatenation of the ordinary binary representations of a(1),...,a(n-1). Choose the least unused positive x such that the ordinary binary representation of S+x occurs as a contiguous substring of B.",
+      "claim": "Permutation of positive integers.",
+      "source_activity": "OEIS still labels the permutation property conjectural. Entry author date 2022-09-28; retrieved internal revision #11 dated 2023-01-16. Numerical comments concern first 20000 terms.",
+      "assessment": "The tested word for a fixed missing m is binary(S+m), which changes with the whole running sum. Unbounded terms or growing B do not alone imply that this moving word becomes a substring. No standard static finite-obstruction argument identified.",
+      "sources": ["https://oeis.org/A357433", "https://oeis.org/A357433/internal"],
+      "web_refs": ["turn165489412search0", "turn165489412search5"]
+    },
+    {
+      "id": "oeis-a300896",
+      "exact_rule": "Lexicographically earliest sequence of distinct positive integers such that every three consecutive terms sum to a fibbinary integer. Equivalently start 1,2 and append the least unused positive x for which a(n-2)+a(n-1)+x has no adjacent 1 bits in binary.",
+      "claim": "Permutation of positive integers (the entry says natural numbers while the defining terms are positive).",
+      "source_activity": "OEIS still labels permutation conjectural; author Remy Sigrist, 2018-03-14, with 10000-term table and PARI program linked.",
+      "assessment": "There are always arbitrarily large legal extensions, because powers of two are fibbinary. Coverage instead requires the changing sum of the last two values to enter a suitable translate of the sparse fibbinary set for every missing m. Basic finite-obstruction/minimal-missing reasoning does not supply this recurrence.",
+      "sources": ["https://oeis.org/A300896", "https://oeis.org/A003714"],
+      "web_refs": ["turn165489412search1", "turn235902327search1"]
+    },
+    {
+      "id": "oeis-a359736",
+      "exact_rule": "Let d(k)=min_{j>=0}|k-j^2|, and let dec(k) be the ordinary decimal digit word, with dec(0)=0. Maintain an initially empty queue Q. Choose the least unused nonnegative k such that dec(d(k)) is a prefix of Q concatenated with dec(k), then delete this prefix to obtain the new queue. Sequence begins 0,10,1,2,6,42,20,7,11,4,56,3,5,... .",
+      "critical_correction": "The required equality is equality of infinite decimal digit concatenations of the terms and their square distances. It is not equality of order patterns, inequalities, or digit multisets.",
+      "claim": "Permutation of nonnegative integers.",
+      "source_activity": "Primary author post dated 2023-01-11, with Hasler's response explicitly prepending 0 and providing the generic PARI greedy queue algorithm; cached primary PDF printed 2024-12-21. Local canonical catalog still calls permutation conjectural. Direct live OEIS-entry retrieval failed.",
+      "assessment": "A missing m is admissible only when its distance digits match the current queue head (with own digits appended). Infinite families of numbers at fixed square distance do not themselves force the required queue head to recur. No immediate finite-obstruction argument identified.",
+      "sources": ["https://oeis.org/A359736/a359736.pdf", "https://cinquantesignes.blogspot.com/2023/01/digit-spines.html", "https://oeis.org/A359734"],
+      "web_refs": ["turn561414827search6", "turn914226618search5", "turn914226618search2"]
+    },
+    {
+      "id": "oeis-a382091",
+      "exact_rule": "a(1)=1, a(2)=2. At each later step choose the least unused positive x with gcd(x,a(n-1))>1 such that the number of prime terms congruent to1 modulo4 among the updated prefix is at least the number congruent to3 modulo4. A prime congruent to3 modulo4 is permitted exactly when the previous balance is positive; composites and primes congruent to1 modulo4 do not reduce the balance.",
+      "claim": "Permutation of positive integers. Catalog also quotes a separate speculative fixed-point observation (only1,2,77,121 seen through100000 terms); choose exact formal scope carefully.",
+      "source_activity": "Scott R. Shannon entry dated 2025-03-15. Latest explicitly dated observation retrieved is Bill McEachen's 2026-02-23 description of five approximate plot lines. Permutation remains labelled conjectural in the retrieved page.",
+      "assessment": "Most promising of these four for an adaptation of the EKG permutation proof. Standard EKG Lemmas3-4 use a missing multiple immediately whenever a sufficiently late multiple appears. This fails verbatim for an omitted prime congruent to3 modulo4 at balance0. Establishing simultaneous repeated multiple opportunities and available prime balance is the distinctive unresolved obligation in this screen.",
+      "primary_precedent": "Lagarias, Rains, Sloane, The EKG Sequence, arXiv:math/0204011, Section2 Lemmas3-4 and Theorem1; Section8 generalizations concern gcd thresholds and finite prefixes, not this running prime-count restriction.",
+      "sources": ["https://oeis.org/A382091", "https://arxiv.org/pdf/math/0204011"],
+      "web_refs": ["turn165489412search3", "turn914226618view1", "turn235902327view2"]
+    }
+  ]
+}
