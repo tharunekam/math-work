@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T17:29:10.238826Z",
-      "op": "record",
-      "revision": 1427,
-      "run_id": "scheduled-w09-20261203T1722Z-rule30",
-      "target": "Rule30.centerColumn_not_eventually_periodic",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T17:30:25.830253Z",
       "op": "finish",
       "revision": 1428,
@@ -815,9 +807,17 @@
       "run_id": "w06-498124f15476-20261203T2236-followthrough",
       "target": null,
       "worker": "w06"
+    },
+    {
+      "at": "2026-12-03T23:01:07.012503Z",
+      "op": "record",
+      "revision": 1527,
+      "run_id": "w07-993f2fea-20261203T2156Z-finish-publish",
+      "target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 1526,
+  "revision": 1527,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -833,7 +833,57 @@
         "worker_generation": 19
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "a38596dbf8be980d8fd6599bf611e9c8e8fe828a",
+            "kind": "exact_target_proof",
+            "path": "proofs/Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1.lean",
+            "proof_sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4",
+            "research_commit": "5b55d3d85d908b64075905265a6c0549271ede23",
+            "source_ref": "https://github.com/tharunekam/math-work/blob/5b55d3d85d908b64075905265a6c0549271ede23/research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/proofs/Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1.lean",
+            "target_id": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/5b55d3d85d908b64075905265a6c0549271ede23/research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/independent-review/independent-review.json",
+            "reviewer_id": "/root/nikoghosyan_independent_review",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/5b55d3d85d908b64075905265a6c0549271ede23/research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/official-verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+            "exit_code": 0,
+            "head_sha": "a38596dbf8be980d8fd6599bf611e9c8e8fe828a",
+            "proof_sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/5b55d3d85d908b64075905265a6c0549271ede23/research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/official-checker-receipt.json",
+            "source_guard_ref": "https://github.com/tharunekam/math-work/blob/5b55d3d85d908b64075905265a6c0549271ede23/research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/submission/restore/current-parent-verification.json",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/5b55d3d85d908b64075905265a6c0549271ede23/research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/official-verdict.json"
+          },
+          "scope": {
+            "exact_child_proved": true,
+            "known_theorem": "Nikoghosyan arXiv0905.1394v1 Theorem1",
+            "parent_bondy_conjecture_proved": false,
+            "server_accepted": false,
+            "upstream_merged": false
+          }
+        },
+        "owner": "w07",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T23:01:07.012503Z"
+      }
     },
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
       "generation": 1,
@@ -7918,7 +7968,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T23:00:12Z",
+  "updated_at": "2026-12-03T23:01:07.012503Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
