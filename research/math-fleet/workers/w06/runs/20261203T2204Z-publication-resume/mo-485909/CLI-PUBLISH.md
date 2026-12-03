@@ -91,4 +91,4 @@ git -C mo485909-publish show origin/main:statements/mo-485909.lean | sha256sum
 git -C mo485909-publish show origin/main:proofs/mo-485909.lean | sha256sum
 ```
 
-Set `math_pr_url` to the actual observed PR URL, including after timeout reconciliation. Use the original coordinator's `observe_acceptance` with the successful upstream check, matching merge and exact file evidence. Preserve the new receipt on the w06 branch. Do not mark the whole problem accepted from a statement-only landing, a queued receipt, or the local checker alone. Human translation review and any subsequent credit hold remain upstream decisions; this packet claims no cash prize or historical first discovery.
+Set `math_pr_url` to the actual observed PR URL, including after timeout reconciliation. Use the original coordinator's `observe_acceptance` with the successful upstream check, matching merge and exact file evidence. Preserve the new receipt on the w06 branch. Do not mark the whole problem accepted from a statement-only landing, a queued receipt, or the local checker alone. Human translation review and any subsequent credit hold remain upstream decisions.

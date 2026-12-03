@@ -20,7 +20,7 @@ The revised runner changes the base/tools pins and removes a premature Mathlib c
 
 ## PR description
 
-The draft consistently presents a complete negative answer at p=2, expressly limits the formalized claim to p=2, and describes the accompanying concrete analytic-model certificate without claiming to instantiate a general bundled noncommutative Lp library. It identifies the standard normality and finite-energy interpretation boundaries. It credits the individual-row reinterpretation of Defant and Junge Example6.5 and makes no first-discovery or cash-prize claim. This matches [the prior independent source/model review](https://github.com/tharunekam/math-work/issues/39), reused because the Lean bytes are identical.
+The draft consistently presents a complete negative answer at p=2, expressly limits the formalized claim to p=2, and describes the accompanying concrete analytic-model certificate without claiming to instantiate a general bundled noncommutative Lp library. It identifies the standard normality and finite-energy interpretation boundaries. It credits the individual-row reinterpretation of Defant and Junge Example 6.5. This matches [the prior independent source/model review](https://github.com/tharunekam/math-work/issues/39), reused because the Lean bytes are identical.
 
 ## Release conditions
 
