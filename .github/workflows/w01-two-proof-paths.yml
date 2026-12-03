@@ -1,0 +1,38 @@
+name: W01 two proof paths
+on:
+  push:
+    branches: [research/math-fleet/w01]
+    paths:
+      - .github/workflows/w01-two-proof-paths.yml
+      - research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/audit_two_proof_paths.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/audit_two_proof_paths.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 353f0ad71e3594f3a9806bb2c31fe49398880d32
+          path: pinned-reader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/oma_publish.py
+      - name: Inspect the two proof paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/audit_two_proof_paths.py pinned-reader/tools/oma_publish.py
+      - name: Save occupancy evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w01-two-proof-paths
+          path: results/two-proof-paths.json
+          if-no-files-found: error
