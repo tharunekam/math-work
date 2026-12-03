@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T08:42:20.321446Z",
-      "op": "heartbeat",
-      "revision": 1024,
-      "run_id": "w05-20261203-254f0766-fresh-full",
-      "target": "mo-489584",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-03T08:43:25Z",
       "op": "heartbeat",
       "revision": 1025,
@@ -815,9 +807,17 @@
       "run_id": "w10-20261203-71932e91-fresh-root",
       "target": "mo-238755",
       "worker": "w10"
+    },
+    {
+      "at": "2026-12-03T10:41:30Z",
+      "op": "record",
+      "revision": 1124,
+      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
+      "target": "mo-353150",
+      "worker": "w08"
     }
   ],
-  "revision": 1123,
+  "revision": 1124,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2874,7 +2874,62 @@
         "worker_generation": 11
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "b6c4da031fd47a4ec8e3dde0f5e89e751882752a",
+            "kind": "exact_target_proof",
+            "path": "proofs/mo-353150.lean",
+            "proof_sha256": "440e3a8f7970d70b75c3d6d4c6fe2a6df6ab3edb7a0fea59a15047bc37a7ebe3",
+            "target_id": "mo-353150"
+          },
+          "independent_review": {
+            "proof_sha256": "440e3a8f7970d70b75c3d6d4c6fe2a6df6ab3edb7a0fea59a15047bc37a7ebe3",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/b01e32b9e04573b3588415e6402ee9df39551c23/research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/independent-proof-review.json",
+            "reviewer_id": "root/a354_exact_head_check",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "440e3a8f7970d70b75c3d6d4c6fe2a6df6ab3edb7a0fea59a15047bc37a7ebe3",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/b01e32b9e04573b3588415e6402ee9df39551c23/research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "canonical_base": "3367b3d3987524946cdcfd8291e66268141246e6",
+            "checker_revision": "b6c4da031fd47a4ec8e3dde0f5e89e751882752a",
+            "head_sha": "b6c4da031fd47a4ec8e3dde0f5e89e751882752a",
+            "proof_sha256": "440e3a8f7970d70b75c3d6d4c6fe2a6df6ab3edb7a0fea59a15047bc37a7ebe3",
+            "provenance_ref": "https://github.com/tharunekam/math-work/blob/b01e32b9e04573b3588415e6402ee9df39551c23/research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/checks/attempt-02/execution.json",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/b01e32b9e04573b3588415e6402ee9df39551c23/research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/verdict.json",
+            "verdict": "accepted"
+          },
+          "publication_batch": {
+            "canonical_completion_by_us": false,
+            "canonical_submission_by_us": false,
+            "competing_created_at": "2026-12-03T10:12:23Z",
+            "competing_exact_file": "proofs/mo-353150.lean",
+            "competing_head": "77cdcf7f543022a503b50325ceadb0968f5fe441",
+            "competing_pr": "https://github.com/lefttosolve2/open-math-agents/pull/186579",
+            "conflict_archive": "https://github.com/tharunekam/math-work/blob/5dac6e27a716aef9288f575d5116d4500068b650/research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/publication/mo353150-publication-conflict-20261203T1031Z.json",
+            "local_checked_commit_pushed_to_fork": false,
+            "marker_removed_commit": "899da5cc057ec04e3062bc1327d416eea9705d20",
+            "our_desk_claim_at": "2026-12-03T10:04:22Z",
+            "publisher_marker_active": false,
+            "source_scope": "All three registered degree-three identities for arbitrary integer x,y,z; not the general all-degree conjecture.",
+            "status": "withheld_due_to_exact_open_competing_pr"
+          }
+        },
+        "owner": "w08",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T10:41:30Z"
+      }
     },
     "mo-361229": {
       "generation": 1,
@@ -6574,7 +6629,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T10:39:57.090000Z",
+  "updated_at": "2026-12-03T10:41:30Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
