@@ -1,28 +1,31 @@
 # Delacorte size-20 lower bound: `oeis-a261177.R1.H2`
 
-This directory records one exact, publicly claimed Left to Solve task. The
-candidate certifies Markus Sigg's published 20-by-20 arrangement with score
-51,095,165. It proves the complete registered H2 lower-bound statement, if
-accepted by the kernel. It does not prove optimality or the upper bounds in H1.
+Lean accepted the complete registered H2 lower-bound statement for the
+20-by-20 Delacorte grid. The proof certifies Markus Sigg's historical
+arrangement and its score of 51,095,165. Optimality at size 20 and the
+separate H1 upper bounds lie outside this theorem.
 
 ## Status
 
-- Candidate proof, source transcription, inverse table, three independent score
-  calculations, and adversarial static review are complete.
-- The official lint check passes for the exact target and import.
-- The first official check reported an infrastructure `fault`: the unchanged
-  upstream reduction's compiler was killed with exit 137 before checking this
-  candidate. Its statement compiled successfully.
-- A second unchanged-source prerequisite build used one Lean worker and
-  asynchronous elaboration disabled. It was also killed with exit 137. No
-  additional local Lean processes are running.
-- Dedicated GitHub Actions run `46997959481`, job `143882413041`, is running
-  the official checker on a fresh host. Its source commit is
-  `d3215b593bc9f30c501672757a0601992610d8b4`. Setup, source hashes, strict lint,
-  toolchain and cache preparation passed. The official kernel verdict is pending.
-- No upstream proof PR or upstream merge is claimed by this record.
-
-Update this section and `submission-metadata.json` only from actual receipts.
+- On 3 December 2026 at 00:14:31 UTC, the pinned official checker accepted
+  `OMA.solution : OMA.R_oeis_a261177_R1.H2`. Its axiom report lists
+  `propext`, `Classical.choice`, and `Quot.sound`.
+  [Official verdict](verification/official-verdict.json) ·
+  [Independent receipt audit](verification/independent-receipt-audit.json)
+- The dedicated runner used source commit
+  `d3215b593bc9f30c501672757a0601992610d8b4`. The downloaded artifact
+  (ID `15670880496`) matches GitHub's SHA-256,
+  `ef3e54bb6782781651b42e9295f34c19001d2dd6d92879ab60545076a0f35e96`.
+  The official verdict SHA-256 is
+  `db00ca36fa32ba3e3589fa083937a82aa8bc8d9652502bc6471c4bb95daa3269`.
+  [Run 46997959481, job 143882413041](https://github.com/tharunekam/math-work/actions/runs/46997959481/job/143882413041)
+- Strict lint, the independent arithmetic check, and adversarial static review
+  also passed. Two earlier local runs exhausted memory while building the
+  existing upstream reduction. [Lint result](verification/lint.json) ·
+  [Arithmetic check](independent-audit.json) · [CI log](verification/check.log)
+- Public proof-branch publication is unconfirmed. The upstream proof PR and
+  merge are pending. The prerequisite R1 reduction is already upstream.
+  [Parent reduction PR #137944](https://github.com/lefttosolve2/open-math-agents/pull/137944)
 
 ## Exact target
 
@@ -65,9 +68,12 @@ only `proofs/oeis-a261177.R1.H2.lean` into the checker checkout and run:
 OMA_CHECK_GIT_SOURCE=1 bash tools/check.sh proofs/oeis-a261177.R1.H2.lean /absolute/path/verdict.json
 ```
 
-The final receipt must say `accepted`, and the root-qualified theorem audit
-must use only the project's permitted axioms. A failed dependency build is
-an infrastructure fault, not a proof acceptance.
+The accepted receipt contains the following kernel report for the
+root-qualified theorem.
+
+```text
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
 ## Coordination and publication
 
@@ -87,9 +93,9 @@ been confirmed after intermittent API timeouts. Read back before retrying.
 The candidate SHA-256 is
 `b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f`.
 
-`PR_BODY.md` is a draft. Replace its pending-verification paragraph with the
-actual accepted receipt before opening a PR. Keep the upstream change limited
-to the single Lean proof; this supporting dossier belongs in `math-work`.
+[The PR draft](PR_BODY.md) includes the accepted receipt for upstream
+reviewers. The upstream change consists of the single Lean proof. The
+supporting dossier belongs in `math-work`.
 
 ## Scheduled follow-through
 
@@ -101,8 +107,8 @@ upstream acceptance of H2. It has not been authorized to take other fleet lanes.
 ## Git publication fallback
 
 `publish-a261177-h2.yml` is a reviewed publisher, not a Lean verification
-job. Its activation requires an actual accepted official verdict for the
-embedded proof hash. It is intended for a separate
+job. The official receipt now confirms acceptance for its embedded proof
+hash. The publisher is intended for a separate
 `coordination/publish-a261177-54d670a7` branch in the public fork and must never
 be included in the upstream proof PR. The public publisher branch creation
 was attempted but is not yet confirmed; read its ref before retrying.
@@ -112,5 +118,4 @@ credentials only for a plain Git push to the exact reserved proof branch.
 It never prints or extracts credentials, changes repository settings, pushes
 upstream, or opens a PR. It requires the old branch SHA during the push
 handshake, checks the entire new tree and the one-file diff, and verifies
-the published ref. A moved or deleted target safely stops it. Its successful
-local rehearsal and static review do not establish kernel acceptance.
+the published ref. A moved or deleted target stops the publisher.
