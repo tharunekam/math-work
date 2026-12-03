@@ -871,7 +871,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Continue owned MO515077 research and public/internal heartbeats; keep accepted H4 with the central CLI publisher and monitor actual canonical arrival. Preserve both accepted proof packets and H4 readiness marker.",
+  "next_action": "Continue owned MO515077 research and heartbeats; monitor H4 competing PR186650 and graph competing PR186452. Neither accepted own artifact is currently eligible for a duplicate upstream submission.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -891,8 +891,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "owned_mo515077_complete_unimodality_research",
-  "updated_at": "2026-12-03T10:37:04Z",
+  "status": "owned_mo515077_research_h4_competing_pr_hold",
+  "updated_at": "2026-12-03T10:57:55Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -1114,13 +1114,13 @@
     "internal_target_lease": "released"
   },
   "latest_covering_proof": {
-    "updated_at": "2026-12-03T09:59:32Z",
+    "updated_at": "2026-12-03T10:57:55Z",
     "worker": "w03",
     "worker_generation": 5,
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "target": "Erdos7.erdos_7.R3.H4",
     "target_generation": 1,
-    "status": "official_checked_released_central_publisher_discovery_confirmed",
+    "status": "official_checked_hold_competing_upstream_pr",
     "scope": "Complete registered conditional construction H4, based on Theorem3.2 of Harrington-Sun-Wong. Does not prove the whole open odd covering existence problem and does not claim mathematical novelty for the known construction.",
     "canonical_parent_path": "reductions/Erdos7.erdos_7.R3.lean",
     "canonical_parent_blob": "dc03f0480aa1bfac9a8960019434a95abd909105",
@@ -1193,7 +1193,7 @@
       "fork": "tharunekam/open-math-agents",
       "upstream": "lefttosolve2/open-math-agents",
       "base": "main",
-      "status": "transferred_to_central_publisher_discovered_exactly_once",
+      "status": "hold_competing_upstream_pr_186650",
       "upstream_pr": null,
       "merged": false,
       "proof_commit_on_fork_confirmed": false,
@@ -1218,9 +1218,17 @@
       "internal_release_commit": "649e1cabf065aea2591546e6ce5f6bccefe5a392",
       "publisher_source_git_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
       "publisher_discovered_files": 1,
-      "publisher_host_run_observed": false
+      "publisher_host_run_observed": false,
+      "publisher_opt_in": false,
+      "competing_pr": "https://github.com/lefttosolve2/open-math-agents/pull/186650",
+      "competing_author": "deepqntm",
+      "competing_head": "92e9db0938b2b826103ad5f19eebf8f547bac601",
+      "competing_blob": "1af4bdfa06b13d8250d90e6e6ff0a51c170d3b2c",
+      "own_upstream_pr": null,
+      "current_marker_status": "withdrawn_due_to_exact_competing_path",
+      "previous_ready_marker_blob": "45a2d2c24cc9c0746c74efdc1d7e917e64340b13"
     },
-    "next_action": "Leave H4 publication with the central publisher. Monitor canonical status by exact file and PR head. Preserve the run-root marker and keep subsequent research in a separate directory.",
+    "next_action": "Track competing PR186650 through real upstream verdict and canonical integration. Do not publish a duplicate. Reconsider the unchanged accepted own artifact only after this competitor closes without integration and a fresh complete admission/coordination check succeeds.",
     "official_checked_control_commit": "9b490a58e74d14a47c1f63a2ae5431b8e7e92fd1",
     "internal_target_release": "649e1cabf065aea2591546e6ce5f6bccefe5a392"
   },
@@ -1243,7 +1251,10 @@
     "marker": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/publisher-ready.json",
     "receipt": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/covering/publication/publisher-discovery-actual.json",
     "reclaim": false,
-    "manual_duplicate_publication": false
+    "manual_duplicate_publication": false,
+    "status": "intake_opt_in_withdrawn_competing_pr",
+    "active": false,
+    "competing_pr": 186650
   },
   "last_handoff_run_path": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target",
   "recent_skipped_admissions": [
@@ -1275,7 +1286,7 @@
       "proof_development_started": false
     }
   ],
-  "continuation_rule": "H4 publication belongs to the central publisher. Preserve its run-root publisher-ready.json and leave the existing handoff active. Keep its upstream PR and merge under read-only observation. A new target requires an independently clear public desk claim and an internal fenced acquisition before proof development.",
+  "continuation_rule": "H4 is independently checked but its central-publisher opt-in is withdrawn because third-party PR186650 contains the exact target path. Preserve both accepted proof packets; do not claim third-party publication as tharunekam work. Graph target remains held for PR186452. New owned research is mo-515077, still unsolved.",
   "literature_screen_a261593": {
     "result": "already_reported_solved_elsewhere",
     "claim_http": 409,
@@ -1322,26 +1333,54 @@
     },
     "independent_admission": "independent-admission.json",
     "finite_exploration": {
-      "first": 2,
-      "last": 200,
-      "cases": 199,
+      "contiguous_range": [
+        2,
+        256
+      ],
+      "additional_moduli": [
+        343,
+        512,
+        625,
+        729,
+        945,
+        1024
+      ],
+      "distinct_cases": 261,
       "counterexamples": [],
-      "exact_independent_crosscheck_cases": 42,
+      "exact_independent_full_bfs_comparisons": 42,
+      "exact_quotient_full_bfs_comparisons": 198,
       "primary_published_table_crosscheck_cases": 9,
       "kernel_verified": false,
-      "receipt": "exploration-receipt.json"
+      "receipt": "quotient/receipt.json",
+      "independent_audit": "independent-review/check-results.json"
     },
     "ordinary_results": [
       "Exact central-sign quotient reconstruction of every sphere for n>2.",
-      "Strictly increasing integral initial spheres and explicit modulus-dependent injection bounds."
+      "Two-cutoff correction polynomial with an explicit even-antipode case.",
+      "Trace and parabolic congruence injectivity criterion giving exact increasing initial layers.",
+      "For even n, quotient tails decrease once every filled-hexagon component has first homology rank at most one; rank zero implies weak descent for the original SL layers from radius max(d,3)."
     ],
     "ordinary_result_source": "theory/STRUCTURE.md",
     "independent_ordinary_review": "theory/independent-review.md",
-    "unresolved": "Shape of the finite spheres after congruence identifications. No universal peak and no finite counterexample established.",
+    "unresolved": "Comparison of consecutive finite quotient spheres in the intermediate range. The terminal criterion does not bound components with larger unfilled cycle rank; odd moduli can have horizontal covered S-pairs. No realization of the paired-hexagon obstruction as a complete rooted congruence sphere is established.",
     "lean_proof": null,
     "official_verdict": null,
     "upstream_pr": null,
     "merged": false,
-    "next": "Extend exact computation with the reviewed quotient formula using compact indexing; independently attack late-layer monotonicity. A found counterexample requires independent replay and a genuine exact-target Lean certificate."
+    "next": "Use the reviewed exact formulas to examine the missing intermediate comparison. A motivated diagnostic is tail-component homology near the broad peak at n=40 and the long tail at n=194, and horizontal face S-pairs at odd n=5 and n=193. Finite checks and conditional descent are not a solution to the registered universal theorem.",
+    "ordinary_result_sources": [
+      "theory/STRUCTURE.md",
+      "deep-theory/layers.md",
+      "deep-theory/terminal.md"
+    ],
+    "independent_ordinary_reviews": [
+      "theory/independent-review.md",
+      "independent-review/layers.md",
+      "independent-review/terminal.md"
+    ],
+    "reviewed_source_sha256": {
+      "deep-theory/layers.md": "f248b6ae2e8d5d0eefbb1518f0610bb2317cc54951e80746265ada59f511a198",
+      "deep-theory/terminal.md": "78f608c395c1b2a24230373bbbf58f0ff6fd58540d9b9c70491352c45ff11eea"
+    }
   }
 }
