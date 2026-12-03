@@ -1,6 +1,6 @@
 {
-  "timeUTC": "2026-12-03T08:24:27.381996+00:00",
-  "status": "unverified-new-extension",
+  "timeUTC": "2026-12-03T08:37:16.686371+00:00",
+  "status": "kernel-checked-auxiliary",
   "source": "GlobalLengthBound.lean",
   "sourceSHA256": "31389ff813c95dbf69ac15602cb8f6f1666af449f399dc2b4b0cd9242b977712",
   "verifiedBase": "MaximumPrincipleMinimal.lean",
@@ -18,6 +18,46 @@
   "conclusion": "length(R n)\u2264K for every n",
   "officialCheckerRun": false,
   "rootSolved": false,
-  "attempts": [],
-  "compilerAndPackagePins": "../../lean-runtime/manual-lean-path.json"
+  "attempts": [
+    {
+      "timeUTC": "2026-12-03T08:27:17.196108+00:00",
+      "command": "timeout --signal=TERM --kill-after=10s 180s lean-runtime/run-lean-readonly -Dprofiler=true coin/formal/GlobalLengthBound.lean",
+      "exitCode": 75,
+      "log": "global-length-bound.check.log",
+      "outcome": "Could not acquire common shared runtime lock within30 seconds; Lean never started."
+    },
+    {
+      "waitStartedUTC": "2026-12-03T08:30:48Z",
+      "compilerStartedUTC": "2026-12-03T08:32:00Z",
+      "logLastWrittenUTC": "2026-12-03T08:32:06.002546+00:00",
+      "sourceSHA256": "31389ff813c95dbf69ac15602cb8f6f1666af449f399dc2b4b0cd9242b977712",
+      "command": "bash coin/formal/check-global-length-bound-queued.sh (600-second shared-lock wait; then timeout --signal=TERM --kill-after=10s 180s lean-runtime/run-lean-readonly -Dprofiler=true /workspace/scratch/254f0766b83a/coin/formal/GlobalLengthBound.lean)",
+      "exitCode": 0,
+      "log": "global-length-bound.queued.log",
+      "logSHA256": "3598ffb92cca3d2e2f3981e2a0bfbf14b5018291de0a1b851cf199f73cd6e0f1",
+      "importSecondsReported": 4.6,
+      "trustedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outcome": "First actual compiler invocation passed, with no source fixes. Initial attempt could not obtain runtime lock and never started Lean.",
+      "officialCheckerRun": false
+    }
+  ],
+  "compilerAndPackagePins": "../../lean-runtime/manual-lean-path.json",
+  "exitCode": 0,
+  "log": "global-length-bound.queued.log",
+  "logSHA256": "3598ffb92cca3d2e2f3981e2a0bfbf14b5018291de0a1b851cf199f73cd6e0f1",
+  "trustedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "auditedTheorems": [
+    "OMA.CoinMaximum489584.score_maximum_below_of_shortening",
+    "OMA.CoinMaximum489584.global_length_bound_of_shortening"
+  ],
+  "upstreamAccepted": false,
+  "runtimeIsolation": "Whole-process common shared flock retained by bwrap --sync-fd 8; filesystem read-only except private /tmp; outer shared lock waited at most 600 seconds before 180-second compiler limit."
 }

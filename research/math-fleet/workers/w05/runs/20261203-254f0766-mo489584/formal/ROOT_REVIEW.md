@@ -23,3 +23,10 @@ The successful full-file run exits 0. Its three printed theorem audits contain o
 ## Decision
 
 This is a verified auxiliary theorem and can be reused as mathematical infrastructure. It is **not** a proof of mo-489584, an official checker acceptance, a publishable root submission, a new accepted reduction, or an upstream merge. The infinite implication still missing is identified in the research notes. No upstream publication is authorized by this review.
+
+## Explicit shortening extension review
+
+Root inspected the complete new theorem statements and proof bodies, the successful compiler log, and the exact receipt. The extension preserves the previously checked file as a byte-for-byte prefix. The maximum-containment argument places the finite squarefree shortening witness inside a shortest representation, giving a contradiction for every maximizer at or above the stated threshold. Choosing L=n+1 then proves the global bound. All shortening, prefix-bound, positivity, unboundedness and uniqueness assumptions remain explicit. Both new declarations report only propext, Classical.choice and Quot.sound. No exact-root theorem or official root-checker acceptance is present.
+
+Verified extension source SHA256: 31389ff813c95dbf69ac15602cb8f6f1666af449f399dc2b4b0cd9242b977712.
+Verified successful log SHA256: 3598ffb92cca3d2e2f3981e2a0bfbf14b5018291de0a1b851cf199f73cd6e0f1.
