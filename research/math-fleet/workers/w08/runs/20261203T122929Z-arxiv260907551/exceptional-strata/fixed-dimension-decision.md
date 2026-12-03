@@ -1,0 +1,21 @@
+# Reduction of the smooth quartic problem to real algebra in each fixed dimension
+
+The complex-characteristic theorem and its finite-type bound imply a terminating decision procedure, in principle, for existence of a nonconstant smooth solution of quartic equation (9.2) on some open subset of a specified $\mathbb R^n$. This concerns the necessary quartic system. No bounds on the number of compatibility equations or practical running times are asserted here.
+
+1. If a smooth field is nonconstant on a connected domain, its differential is nonzero on a nonempty open set. Somewhere in this set the product $K:\mathrm{Sym}^2 V\to V$ has locally constant rank $s$. It suffices to decide existence on such locally constant-rank open sets.
+
+2. Cover the support-rank-$s$ stratum by finitely many rational charts. Take one coordinate projection on which the support $s$-plane is a graph, use its graph entries as coordinates, and specify the coefficients of the cubic in that graph basis (viewing the cubic as a symmetric contravariant tensor using the ambient metric). The actual support has dimension $s$ on a union of nonvanishing maximal-minor charts. Inversion of the graph basis and of the product-rank data is rational locally. This gives $N=s(n-s)+\binom{s+2}{3}$ dependent coordinates. Zero rank is immediate.
+
+3. Put $j=n(N-1)+1$. Differentiate the first-order polynomial/rational equations through order $j-1$. The coefficient matrix of the order-$j$ unknowns has full column rank on the stratum. Cover by the finitely many choices of its nonzero maximal minors. In each resulting chart the solved order-$j$ derivatives are rational functions of the lower symmetric jet coordinates $z=(z^\alpha_I)_{|I|<j}$. Substitute those expressions in all unsolved prolonged equations, including lower-order equations, to obtain polynomial/rational residuals. Work over the rational coefficient ring of the jet coordinates localized at all chosen nonzero denominators. If $j=1$, the chart is already solved with first derivatives zero, as the original equations are homogeneous in them.
+
+4. Make $n$ derivations $X_i$ of this localized ring: on $z^\alpha_I$ take $z^\alpha_{I+e_i}$ if $|I|+1<j$, and take the solved rational value otherwise. Start with the ideal of all residuals and all coordinates of $[X_i,X_k]$ for every $i,k$. Form successively
+
+       I ← I + sumᵢ (Xᵢ applied to a finite generating set of I).
+
+   Differentiating generators suffices by Leibniz's rule. The ascending chain stabilizes because the localized polynomial ring is Noetherian, and ideal equality in it is effective by Gröbner bases with auxiliary inverse variables. Thus this algorithm terminates even if the stable ideal is not radical.
+
+5. Test whether its real zero set in the chart contains a jet with a nonzero first-derivative coordinate. This is real algebraic feasibility with finitely many nonvanishing conditions and is decidable by quantifier elimination over the real closed field. A genuine solution yields such a jet at every point of nonzero differential because all residuals, commutator components and iterated derivatives vanish along its jet graph.
+
+6. Conversely, each point of the stable real zero set is locally preserved by the analytic flows of all $X_i$. For a generator vector $f$ of the stable ideal, $X_i f=A_i f$ with entries in the localized coordinate ring. Along any individual flow this yields a homogeneous linear ordinary differential equation for $f$ and preserves its zeros. The bracket fields vanish on all these orbits, so the flows commute there, including at singular points of the stable variety. One proof differentiates the pushforward of $X_k$ by the $X_i$ flow, whose derivative is a pushforward of the bracket and hence zero along the orbit. Composing the flows gives a real analytic map $z(x)$ with $\partial_i z=X_i(z)$. Its coordinate shift identities make $z$ the jet of its order-zero component, and its residuals ensure the original quartic equations. A nonzero first derivative therefore produces a nonconstant solution.
+
+The finite collection of branches returns existence exactly when at least one is feasible. This reduction neither executes the Gröbner calculations in general dimensions nor bounds the number of dimensions requiring examination for the all-dimensional conjecture.
