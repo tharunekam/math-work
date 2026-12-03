@@ -1,0 +1,11 @@
+--- old/review_terminal.py
++++ local-candidate-v2/review_terminal.py
+@@ -6,7 +6,7 @@
+ import subprocess
+ p=Path(__file__).resolve().parent
+ c=p/"checkout"
+-tag="attempt1-original"
++tag="local-c2-attempt1"
+ def artifact(name):return c/(tag+"-"+name)
+ def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+ def data(f):return json.loads(f.read_bytes())

@@ -1,0 +1,174 @@
+name: Verify W04 Erdős 1052 H3
+on:
+  push:
+    branches: [research/math-fleet/w04]
+    paths:
+      - research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-verification/request.json
+permissions:
+  contents: read
+concurrency:
+  group: w04-erdos1052-h3-verification
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w04' && github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 320
+    env:
+      LANE: research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-verification
+    steps:
+      - name: Read the packet from the immutable request event
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w04-erdos1052-h3-verify.yml
+            /research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-verification/
+      - name: Verify the exact request changed in this push
+        id: request
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          directory="$RUNNER_TEMP/w04-erdos-check/results"
+          mkdir -p "$directory"
+          trap 'printf "%s\n" "$?" > "$directory/request-exit.txt"' EXIT
+          [[ "$BEFORE" =~ ^[0-9a-f]{40}$ && "$BEFORE" != 0000000000000000000000000000000000000000 ]]
+          if ! GIT_NO_LAZY_FETCH=1 git -C evidence cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git -c credential.helper= -C evidence fetch --no-tags --depth=1 --filter=blob:none https://github.com/tharunekam/math-work.git "$BEFORE"
+          fi
+          resource="$LANE/request.json"
+          old=$(git -C evidence ls-tree "$BEFORE" -- "$resource")
+          new=$(git -C evidence ls-tree "$GITHUB_SHA" -- "$resource")
+          changed=false
+          if [[ -n "$new" && "$old" != "$new" ]]; then changed=true; fi
+          jq -n --arg before "$BEFORE" --arg after "$GITHUB_SHA" --arg old "$old" --arg new "$new" --arg changed "$changed" '{before:$before,after:$after,old_entry:$old,new_entry:$new,changed:$changed}' > "$directory/request-change.json"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+      - name: Restore and validate the exact detached verification checkout
+        id: restore
+        if: steps.request.outputs.changed == 'true'
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/w04-erdos-check/results"
+          trap 'printf "%s\n" "$?" > "$RUNNER_TEMP/w04-erdos-check/results/restore-exit.txt"' EXIT
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I "evidence/$LANE/runner.py" restore 2>&1 | tee "$RUNNER_TEMP/w04-erdos-check/results/restore.log"
+      - name: Read the public Formal Conjectures pin
+        id: formal
+        if: steps.request.outputs.changed == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install the pinned Lean distribution and obtain Mathlib's public cache
+        id: setup
+        if: steps.request.outputs.changed == 'true'
+        timeout-minutes: 70
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/w04-erdos-check"
+          trap 'rc=$?; printf "%s\n" "$rc" > "$work/results/setup-exit.txt"; if declare -F cleanup_cache > /dev/null; then cleanup_cache; fi; exit "$rc"' EXIT
+          mkdir -p "$work/toolchain" "$work/downloads"
+          exec > >(tee "$work/results/setup.log") 2>&1
+          df -B1 "$work"
+          free -b
+          disk_free() { df -B1 --output=avail "$work" | tail -1 | tr -d ' '; }
+          test "$(disk_free)" -ge 12000000000 || { echo 'Setup needs at least 12.0 GB free initially'; exit 2; }
+          release="$work/downloads/lean-4.33.1-linux.tar.zst"
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 2 --max-time 900 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output "$release"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$release" | sha256sum --check -
+          tar --zstd -xf "$release" -C "$work/toolchain" --strip-components=1
+          rm -- "$release"
+          export PATH="$work/toolchain/bin:$PATH"
+          export XDG_CACHE_HOME="$work/cache"
+          echo "$work/toolchain/bin" >> "$GITHUB_PATH"
+          echo "XDG_CACHE_HOME=$XDG_CACHE_HOME" >> "$GITHUB_ENV"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check -
+          lean --version
+          lake --version
+          export MATHLIB_CACHE_DIR="$work/downloads/mathlib-transient"
+          mkdir -m 700 "$MATHLIB_CACHE_DIR"
+          mem_kib=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          on_tmpfs=false
+          if (( mem_kib >= 11718750 )); then
+            test "$(disk_free)" -ge 8800000000 || { echo 'Insufficient SSD for pinned packages and private build'; exit 2; }
+            # Keep only compressed public cache downloads on RAM-backed scratch; no cache execution.
+            sudo -n mount -t tmpfs -o "size=3G,nodev,nosuid,noexec,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$MATHLIB_CACHE_DIR"
+            on_tmpfs=true
+          else
+            test "$(disk_free)" -ge 11800000000 || { echo 'Insufficient SSD for a disk-backed cache restore'; exit 2; }
+          fi
+          cleanup_cache() {
+            if [[ $on_tmpfs == true ]]; then
+              sudo -n umount "$MATHLIB_CACHE_DIR"
+            else
+              find "$MATHLIB_CACHE_DIR" -mindepth 1 -depth -delete
+            fi
+          }
+          # The pinned cache client uses system curl and the distribution's leantar.
+          curl --version | head -1
+          python3 -I "evidence/$LANE/runner.py" cache
+          df -B1 "$work"
+      - name: Build the six canonical reduction prerequisites from source
+        id: prebuild
+        if: steps.request.outputs.changed == 'true'
+        timeout-minutes: 155
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'printf "%s\n" "$?" > "$RUNNER_TEMP/w04-erdos-check/results/prebuild-exit.txt"' EXIT
+          python3 -I "evidence/$LANE/runner.py" prebuild 2>&1 | tee "$RUNNER_TEMP/w04-erdos-check/results/prebuild-wrapper.log"
+      - name: Run the unchanged stock checker and bind its terminal evidence
+        id: stock
+        if: steps.request.outputs.changed == 'true'
+        timeout-minutes: 57
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'printf "%s\n" "$?" > "$RUNNER_TEMP/w04-erdos-check/results/stock-wrapper-exit.txt"' EXIT
+          candidate="$RUNNER_TEMP/w04-erdos-check/candidate"
+          sudo -n mount --bind "$candidate" "$candidate"
+          sudo -n mount -o remount,bind,ro "$candidate"
+          python3 -I "evidence/$LANE/runner.py" check 2>&1 | tee "$RUNNER_TEMP/w04-erdos-check/results/stock-wrapper.log"
+      - name: Record phase outcomes, including infrastructure failures
+        if: always()
+        shell: bash
+        env:
+          REQUEST_OUTCOME: ${{ steps.request.outcome }}
+          REQUEST_CHANGED: ${{ steps.request.outputs.changed }}
+          RESTORE_OUTCOME: ${{ steps.restore.outcome }}
+          FORMAL_OUTCOME: ${{ steps.formal.outcome }}
+          SETUP_OUTCOME: ${{ steps.setup.outcome }}
+          PREBUILD_OUTCOME: ${{ steps.prebuild.outcome }}
+          STOCK_OUTCOME: ${{ steps.stock.outcome }}
+        run: |
+          set -euo pipefail
+          directory="$RUNNER_TEMP/w04-erdos-check/results"
+          mkdir -p "$directory"
+          jq -n '{request:env.REQUEST_OUTCOME, changed:env.REQUEST_CHANGED, restore:env.RESTORE_OUTCOME, formal:env.FORMAL_OUTCOME, setup:env.SETUP_OUTCOME, prebuild:env.PREBUILD_OUTCOME, stock:env.STOCK_OUTCOME, event_sha:env.GITHUB_SHA, run_id:env.GITHUB_RUN_ID, attempt:env.GITHUB_RUN_ATTEMPT}' > "$directory/actions-phases.json"
+          if mountpoint -q "$RUNNER_TEMP/w04-erdos-check/candidate"; then
+            sudo -n umount "$RUNNER_TEMP/w04-erdos-check/candidate"
+          fi
+      - name: Preserve the recorded verification outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w04-erdos1052-h3-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w04-erdos-check/results/
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 3

@@ -1,0 +1,57 @@
+{
+  "branch": "research/math-fleet/w04",
+  "preparation_only": true,
+  "pre_review_request_has_enabled_flag": false,
+  "deploy_before_request": [
+    {
+      "local": "w04-erdos1052-h3-verify.yml",
+      "destination": ".github/workflows/w04-erdos1052-h3-verify.yml",
+      "bytes": 9179,
+      "sha256": "6f876f69e8f26f69e6be2abed754c95ece1177479cf42aef16c5107b0579922a"
+    },
+    {
+      "local": "runner.py",
+      "destination": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-verification/runner.py",
+      "bytes": 27273,
+      "sha256": "fb339ccc15391750969c1ee9e572f8423d1dbd5268ec995e028d33499662c08e"
+    },
+    {
+      "local": "commit.raw",
+      "destination": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-verification/commit.raw",
+      "bytes": 427,
+      "sha256": "4f2a6c6310009c660d94cbd826f648abe4899a83599fce138741ec4ad5dc4a15"
+    },
+    {
+      "local": "proof.lean",
+      "destination": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-verification/proof.lean",
+      "bytes": 8318,
+      "sha256": "c1b93e13b996fa2ab6e5442e7478d5fcfad9d9d500759775fd67fa9137f20360"
+    },
+    {
+      "local": "inputs.json",
+      "destination": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-verification/inputs.json",
+      "bytes": 27082,
+      "sha256": "f947f018ceee1d5fec9e302e8a4515376319ea640699b56106f03b39e6261e67"
+    }
+  ],
+  "activation_after_root_review": {
+    "local_source": "request.review.json",
+    "source_sha256": "40e34a054cfbec1baa3be6b8b92b8e9d88dc5899cd0de370409f4315169d1fc8",
+    "permitted_delta": "Change only approved_for_verification from false to true after the owner approves this revision. A JSON copy with 2-space indentation, LF and a final newline has the expected enabled SHA256 below.",
+    "expected_approved_request_sha256": "a169f5fe9f14d3d5dfdd6c59221e31eac932c4ed249f02770c514f7c25148dfa",
+    "destination": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-verification/request.json"
+  },
+  "excluded_from_runtime": [
+    "README.md",
+    "request.template.json",
+    "deployment-map.json",
+    "review/"
+  ],
+  "validation": {
+    "latest_offline_smoke_sha256": "6f84f5ef172d6ef622b403dbf621b684fdd68ffbd19334866a92bb390576001e",
+    "worker_tree_inventory_sha256": "1c42a4c0e9b5fd09d92909f0d2927eb6221ce96d6c66be4d735589b8dc9c14dd",
+    "local_candidate_source": "w04-erdos1052-h3/local-candidate-v2/restoration-packet",
+    "compiler_run": false,
+    "remote_write": false
+  }
+}

@@ -1,0 +1,11 @@
+--- old/run_bound.py
++++ local-candidate-v2/run_bound.py
+@@ -18,7 +18,7 @@
+ expected_head = sys.argv[5]
+ manifest_file = Path(__file__).with_name("inputs.json")
+ manifest_data = manifest_file.read_bytes()
+-assert hashlib.sha256(manifest_data).hexdigest() == "9b05a7b59ad88be3d4bf5977c19669ec7ad4becd8c9a91c4f72fd4c794a6fc30"
++assert hashlib.sha256(manifest_data).hexdigest() == "f947f018ceee1d5fec9e302e8a4515376319ea640699b56106f03b39e6261e67"
+ pinned = json.loads(manifest_data)
+ assert expected_head == pinned["head_sha"], "head differs from frozen attributed candidate commit"
+ candidate = checker / source

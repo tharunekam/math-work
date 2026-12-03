@@ -1,0 +1,24 @@
+--- old/prepare_manifest.py
++++ local-candidate-v2/prepare_manifest.py
+@@ -11,9 +11,9 @@
+ 
+ ROOT = Path(__file__).resolve().parent
+ C = ROOT / "checkout"
+-RT = ROOT.parent / "lean-runtime"
+-H = "b83912ab83aefeb9ba89d40977a37cfcef6e4d66"
+-BASE = "b580ac3369b1bdf1d8c0606ac8365817d646aa72"
++RT = ROOT.parent.parent / "lean-runtime"
++H = "c70e934a2b4605746b8c467079ff16b3a13d48e2"
++BASE = "fc3b32490b13830828225e2c908b8b77b3d5c074"
+ ID = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3"
+ TARGET = "proofs/"+ID+".lean"
+ HASH = "c1b93e13b996fa2ab6e5442e7478d5fcfad9d9d500759775fd67fa9137f20360"
+@@ -42,7 +42,7 @@
+     assert raw==(ROOT/"commit.raw").read_bytes() and oid("commit",raw)==H and git("rev-parse","HEAD").decode().strip()==H
+     parents=re.findall(rb"(?m)^parent ([a-f0-9]{40})$",raw.split(b"\n\n",1)[0])
+     tree=git("rev-parse",H+"^{tree}").decode().strip()
+-    assert parents==[BASE.encode()] and tree=="9879d24a131ea90c20462e3663897afcd31b7d2d"
++    assert parents==[BASE.encode()] and tree=="7d2d253bf4e22854f2b5e6bbaa1655dd55fd690a"
+     assert git("diff-tree","--no-commit-id","--name-status","-r",BASE,H).decode()=="A\t"+TARGET+"\n"
+     assert Path(git("rev-parse","--show-toplevel").decode().strip()).resolve()==C.resolve()
+     assert subprocess.run(["git","-C",str(C),"symbolic-ref","-q","HEAD"],capture_output=True).returncode==1
