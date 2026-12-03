@@ -1,0 +1,34 @@
+{
+  "reviewer": "upstream_claim_audit",
+  "role": "Independent reviewer, no contribution to candidate Lean code",
+  "reviewed_at_utc": "2026-12-03T09:17:50+00:00",
+  "disposition": "pass",
+  "review_type": "Exact source and mathematical review pending official kernel receipt",
+  "target": "OMA.R_Erdos7_erdos_7_R3.H4",
+  "theorem": "OMA.solution",
+  "path": "proofs/Erdos7.erdos_7.R3.H4.lean",
+  "proof_sha256": "bee86a656e6b72ba80b7776fb528fbaded18c83e92c9ba99f022eca459e80fb1",
+  "proof_blob": "5c046e3770700e83f0bd8dd801ddf6fc149b2499",
+  "proof_bytes": 12554,
+  "proof_lines": 276,
+  "parent_blob": "dc03f0480aa1bfac9a8960019434a95abd909105",
+  "ordinary_proof_review_sha256": "a321a15ad43b0d9349f32f67f1cd3f1408d283034d1c825c91ffc12ac9f6d319",
+  "source": {
+    "authors": [
+      "Joshua Harrington",
+      "Yewen Sun",
+      "Tony W. H. Wong"
+    ],
+    "work": "Covering systems with odd moduli, Theorem 3.2, pp. 7\u20138",
+    "url": "https://arxiv.org/pdf/2104.00602#page=7"
+  },
+  "findings": [
+    "OMA.solution unfolds the registered conditional FiberData and passes exactly its hypotheses to finiteCover. The source imports the canonical R3 module followed exclusively by Mathlib modules. No sibling hypothesis or parent conclusion is invoked. This proves only the conditional leaf.",
+    "core_eq_of_prime_pow_mul_eq cancels the smaller common exponent, including exponent zero, and uses the p-free core hypotheses to exclude unequal exponents. residueLabels extends the functions from the actual finite entries using the two supplied injectivity conditions. residueAssignment extends the residue from every (exponent,p-free core) pair by that proved injection. Function.extend defaults cannot change the label of an actual witness.",
+    "The fresh prime is above p and every core in B or any L fiber. The branches with cores q and 1 are therefore disjoint from all supplied cores. The base branch has exponent zero, and the lifted branch has a strictly positive exponent even at i=0. A base core can coincide numerically with a fiber core without a residue conflict.",
+    "The finite output contains all odd moduli from 2 through p^q*q. Every produced witness p^e*m is odd, exceeds one, and fits that bound. Extra moduli receive a single integer residue through the total assignment. Each z is already covered by an explicitly justified witness, so enlarging the finite set preserves coverage and supplies distinct moduli as a Finset.",
+    "digit_or_power_dvd is induction up to q\u22121 over arbitrary integer z. Its Euclidean remainder argument gives a strictly positive digit even for a negative quotient. Digit one is covered by a pure power; all digits from 2 through p\u22121 call cover on z itself. The low index may be zero. terminalIndex handles the high branch including z=0, arbitrary negative z and the residue q\u22121, using p^j dividing p^(q\u22121).",
+    "crtCover gives congruences to both residues using the Bezout coefficient and coprimality, then combines them modulo the product. All uses establish coprimality from p-free cores or fresh q. No square-freeness or unwarranted disjointness among supplied cores is required."
+  ],
+  "trust_observation": "Source contains no explicit new axioms, placeholders or unsafe compilation. Classical choice enters through classical reasoning and function extension. The authoritative axiom list awaits the actual verdict."
+}

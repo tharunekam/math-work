@@ -1,0 +1,12 @@
+PLAN: Own the exact registered Erdos7.erdos_7.R3.H4 conditional transformation. Internal fleet w03/gen5, targetgen1, CONTROL claim f010276520874b9e8aaa205d0eab284cc9fff40b. Research/checkpoints: tharunekam/math-work branch research/math-fleet/w03. No competing exact proof/child/PR at canonical e78d79f03103d792dd520dc4a434a1c64bef6240. Parent PR141031 is merged; exact parent blob dc03f0480aa1bfac9a8960019434a95abd909105.
+
+Use Harrington–Sun–Wong, Covering systems with odd moduli, arxiv2104.00602, Thm3.2, pp7–8. Choose an odd prime q greater than p and every finite core modulus. Construct four finite families: original base B; p^i modulo p^(i+1), 0<=i<=q−2; CRT lifts of each Lξ class at residue ξ*p^i modulo p^(i+1), for2<=ξ<p; and CRT residues0 modulo p^i and i modulo q, 0<=i<q.
+
+lemma pow_core_injective (p a b m n : Nat) (hp : p.Prime) (hm : Not (p ∣ m)) (hn : Not (p ∣ n)) : p^a*m=p^b*n -> a=b ∧ m=n
+lemma crt_lift : coprime prime-power/core moduli admit the prescribed pair of integer residues
+lemma cover_all_integers : the four families cover every integer, including zero and negative integers
+lemma distinct_odd_moduli : equality of family moduli identifies the same residue class; every modulus is odd and greater than1
+
+Two proof agents split arithmetic injectivity/fresh prime from CRT/construction/coverage. A separate non-contributor reviews the exact source and checker receipts. Root handles claims, persistence, official verification and clean [batch] publication. First test divisibility by p^(q−1), covering the zero case without an undefined maximal valuation; otherwise use the first missing p-power and its nonzero digit. Use final displayed family ranges from the paper, including i=0 and ξ=p−1.
+
+This closes the complete H4 implication only. It does not construct the open H1 repeated-prime witness or claim the whole Erdős7 problem solved. Full proof/check/PR/merge remains to be completed.
