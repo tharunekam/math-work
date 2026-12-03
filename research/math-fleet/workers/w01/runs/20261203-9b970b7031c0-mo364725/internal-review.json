@@ -1,0 +1,52 @@
+{
+  "reviewed_artifact": "/workspace/scratch/9b970b7031c0/work/mo364725/reduction-candidate/checkpoint-b35548f0c820/reductions/mo-364725.R1.lean",
+  "sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+  "bytes": 18525,
+  "canonical_statement_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+  "canonical_statement_sha256": "ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c",
+  "actual_definitions": [
+    "H1",
+    "H2"
+  ],
+  "theorems": [
+    "dimension_one",
+    "bd_add_mul",
+    "sgn_self_insert",
+    "sgn_insert_before",
+    "sgn_insert_after",
+    "sgn_square",
+    "bd_bd",
+    "bd_unit_support",
+    "bd_unit_insert",
+    "bd_at_free",
+    "acyclic_free_pair",
+    "path_subface",
+    "add_edge_triangle",
+    "complete_of_transitive",
+    "complete_edges",
+    "dimension_two",
+    "main"
+  ],
+  "focused_sha256": "701ea11f757d61b6dd0573f8367651e7c1e02b4e596714faf21fbc9e7e5727f7",
+  "reconciliation": {
+    "canonical_definitions_match_diagnostic_byte_for_byte_after_trailing_whitespace": true,
+    "all_reduction_namespace_text_matches_focused_after_replacing_type_of_with_parenthesized_literal_canonical_target": true,
+    "checkpoint_focused_exit": 0,
+    "checkpoint_focused_output": "'OMA.R_mo_364725_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "official_checker_status_here": "not run by reviewer"
+  },
+  "scope": {
+    "H1": "n\u22654, acyclic n-complex, complete edges, complete faces of cardinality n\u22121 in an acyclic extension on the same Fin m",
+    "H2": "n\u22653, acyclic n-complex, all faces of cardinality n\u22121 already present, complete faces of cardinality n in an acyclic extension on the same Fin m",
+    "main": "n=1 returns X; n=2 actual all-edges theorem. For n\u22653 prove complete edges first, then H2 directly for n=3 since n\u22121=2; for n\u22654 apply H1 then H2. All inclusions composed, singleton vertices inherited, exact dimension and acyclicity preserved."
+  },
+  "mathematical_audit": [
+    "Integer orientation flip and sign square are valid; bd\u2218bd follows from swapping distinct vertices in a finite double sum.",
+    "For the missing nonempty face e the newly adjoined coface f is its unique possible supporting coface. Any cycle has c(f)=0; subtracting sign\u00b7c(e) times the boundary of f removes its e component. Old integer filler plus the same multiple of f completes the argument for every chain degree, including reduced degree zero.",
+    "For distinct vertices u,v,w the only new faces of the triangle are uw and uvw; all nonempty subfaces meet IsComplex, cardinality\u22643 preserves n\u22652 and old top witness remains.",
+    "Transitivity plus reduced H0=0 gives a complete edge relation by restricting the boundary filler for [u]\u2212[w] to the class of u and computing its total augmented boundary. Maximum size among actual finite same-dimension acyclic supercomplexes gives transitivity by strict gain of the missing edge.",
+    "H1 and H2 refer to their own hypotheses and the canonical primitive definitions; the expressions do not refer to each other or the target. Their statement and analytic roles differ. Dimension one and two close without either H. The nontrivial uniform edge normalisation is used for both higher-dimensional paths."
+  ],
+  "eligibility": "Source presents a two-step substantive reduction under the current join guidelines. The 16 real helper lemmas establish the low-dimensional solution and higher-dimensional precondition. Remaining high-dimensional assertions are open. No full win, tree closure, scoring, official-check or publication outcome is claimed.",
+  "review_authorship": "I independently inspected the exact implementation and diagnostic mapping. I had supplied the ordinary elementary-expansion argument and proposed the mathematical split. This is an internal collaborator review, not an independent public /confirm vote."
+}

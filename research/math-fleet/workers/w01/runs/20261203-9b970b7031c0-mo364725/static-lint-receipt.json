@@ -1,0 +1,58 @@
+{
+  "source_sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+  "static_linter": "/workspace/scratch/9b970b7031c0/work/erdos142/checker/tools/lint.py",
+  "linter_sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+  "canonical_root": "409d449682945656d92b79ebf3cd7ba8d0e9fa5f",
+  "stage": "/tmp/w01-mo364725-lint-whqbin8f",
+  "command": [
+    "python",
+    "-I",
+    "/workspace/scratch/9b970b7031c0/work/erdos142/checker/tools/lint.py",
+    "reductions/mo-364725.R1.lean",
+    "/workspace/scratch/9b970b7031c0/work/erdos142/checker/data/catalog.json"
+  ],
+  "exit": 0,
+  "stdout": {
+    "file": "reductions/mo-364725.R1.lean",
+    "type": "reduction",
+    "problem": "mo-364725.R1",
+    "hypotheses": [
+      "\u2200 (n m : \u2115) (X : Finset (Finset (Fin m))), 4 \u2264 n \u2192 IsComplex X \u2192 HasDim X n \u2192\n    (\u2200 v : Fin m, {v} \u2208 X) \u2192 Acyclic X \u2192\n    (\u2200 s : Finset (Fin m), s.card = 2 \u2192 s \u2208 X) \u2192\n    \u2203 Y : Finset (Finset (Fin m)), X \u2286 Y \u2227 IsComplex Y \u2227 HasDim Y n \u2227 Acyclic Y \u2227\n      \u2200 s : Finset (Fin m), s.card = n - 1 \u2192 s \u2208 Y",
+      "\u2200 (n m : \u2115) (X : Finset (Finset (Fin m))), 3 \u2264 n \u2192 IsComplex X \u2192 HasDim X n \u2192\n    (\u2200 v : Fin m, {v} \u2208 X) \u2192 Acyclic X \u2192\n    (\u2200 s : Finset (Fin m), s.card = n - 1 \u2192 s \u2208 X) \u2192\n    \u2203 Y : Finset (Finset (Fin m)), X \u2286 Y \u2227 IsComplex Y \u2227 HasDim Y n \u2227 Acyclic Y \u2227\n      \u2200 s : Finset (Fin m), s.card = n \u2192 s \u2208 Y"
+    ],
+    "module": "OMAReductions.R_mo_364725_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_mo_364725_R1.main",
+    "imports": "OMAStatements.S_mo_364725",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_364725.main",
+    "decl": "OMA.S_mo_364725.main",
+    "prerequisite": "statements/mo-364725.lean"
+  },
+  "stderr": "",
+  "compared_snapshot": "0b73a6dd4e14a306680dc08ffec557cb75687386",
+  "compared_inputs": {
+    "tools/lint.py": {
+      "canonical_git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "used_git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "same": true
+    },
+    "data/catalog.json": {
+      "canonical_git_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "used_git_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "same": true
+    },
+    "data/extra.json": {
+      "canonical_git_blob": "59b2553869490d189666e27e2829ef474745ade8",
+      "used_git_blob": "59b2553869490d189666e27e2829ef474745ade8",
+      "same": true
+    },
+    "statements/mo-364725.lean": {
+      "canonical_git_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+      "used_git_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+      "same": true
+    }
+  }
+}
