@@ -1,0 +1,13 @@
+[
+  "bash",
+  "${FLEET_TOOL_CHECKOUT}/research/math-fleet/tools/runtime_lock.sh",
+  "exclusive",
+  "${PINNED_LEAN_RUNTIME}",
+  "--",
+  "bash",
+  "-c",
+  "set -euo pipefail\n. ${PINNED_LEAN_RUNTIME}/env.sh\nunset OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES OMA_CHECK_GIT_SOURCE\ncd \"$1\"\nbash tools/check.sh proofs/oeis-a354457.lean \"$2/verdict.json\" 2>&1 | tee \"$2/check.log\"",
+  "bash",
+  "${PUBLICATION_WORKDIR}/candidate-single",
+  "${PUBLICATION_WORKDIR}/head-check/a3d851ac1a328e9df0c71d6fa2b1545af716beb1/retry-20261203T0743Z"
+]

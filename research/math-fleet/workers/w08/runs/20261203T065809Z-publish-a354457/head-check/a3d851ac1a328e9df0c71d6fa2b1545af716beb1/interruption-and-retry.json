@@ -1,0 +1,54 @@
+{
+  "kind": "verification execution interruption and retry",
+  "recorded_at_utc": "2026-12-03T07:45:56.941016+00:00",
+  "candidate_head": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1",
+  "public_fork_branch": "oma/batch-a354457",
+  "publication_intent_nonce": "67d7b20e904b6698edbb7de1797ef7f7",
+  "target": "oeis-a354457",
+  "worker": "w08",
+  "worker_generation": 11,
+  "target_generation": 1,
+  "first_attempt": {
+    "execution_reported_lost_at_utc": "2026-12-03T07:34:57Z",
+    "error_description": "The original executor connection was lost after the executor key changed.",
+    "observation_source": "publisher monitoring the execution",
+    "verdict_file_present": false,
+    "exit_receipt_present": false,
+    "original_log_bytes": 0,
+    "visible_inputs": [
+      "command.json",
+      "inputs.json",
+      "check.log"
+    ],
+    "verbatim_exec_transport_error": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: exec-server protocol error: executor key changed during session recovery"
+  },
+  "shared_runtime_observations": [
+    {
+      "observed_utc": "2026-12-03T07:36Z",
+      "observation": "runtime lock was busy"
+    },
+    {
+      "observed_utc": "2026-12-03T07:43:11Z",
+      "observation": "runtime lock observed free on independent check; no new checker-generated sources observed after 07:34 UTC"
+    }
+  ],
+  "retry": {
+    "directory": "retry-20261203T0743Z",
+    "started_at_utc": "2026-12-03T07:44:24.647423+00:00",
+    "exit": {
+      "exit_code": 75,
+      "finished_at": "2026-12-03T07:44:54.676229+00:00",
+      "input_files_unchanged": true,
+      "checked_head_after": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1"
+    },
+    "verdict_file_present": false,
+    "meaning": "The common runtime lock timed out; its documented status 75 defers verification. No Lean verdict was produced.",
+    "actual_checker_executed": false
+  },
+  "earlier_distinct_head": "3152506c920db7440af5914a2b169a746038f71b",
+  "earlier_distinct_head_A354457_result": "accepted; archived under its exact head",
+  "current_candidate_official_verdict": null,
+  "canonical_pr_url": null,
+  "canonical_merged": false,
+  "next_action": "Coordinate a free common runtime window, run the unmodified checker on this exact candidate, and publish only after the result and duplicate checks are verified."
+}
