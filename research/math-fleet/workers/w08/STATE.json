@@ -3,7 +3,7 @@
   "worker_id": "w08",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w08",
-  "updated_at": "2026-12-03T22:29:40.817282+00:00",
+  "updated_at": "2026-12-03T22:33:22Z",
   "active_target": "arxiv-2602.07563",
   "status": "active_research_full_general_case_unresolved",
   "active_run": {
@@ -19,7 +19,7 @@
     "revision": 1495,
     "readback_confirmed": true
   },
-  "previous_checkpoint": "0893fccbad74c1b0b3da7b779084c854d54e9f6c",
+  "previous_checkpoint": "ee31be7b078eb733b29b09e487f8f6b59ea22ac4",
   "completed_results": [
     {
       "acceptance_record_commit": "6b9d1ae0aa455f5d6e6624f9ebf21dc9b1585a26",
@@ -655,7 +655,7 @@
     {
       "target": "arxiv-2402.00648",
       "stage": "official_checked",
-      "scope": "complete registered conjecture for every n\u22654",
+      "scope": "complete registered conjecture for every n≥4",
       "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
       "local_checked_head": "19027beeed380258dbd848c3cc2117de1e73d6bb",
       "run_record": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648",
@@ -767,14 +767,30 @@
       "Positive numerator matrix realizations for squares k=3,4,5; dimensions3,68,282",
       "All-order positive cumulants if max(m,n)>=1024k^4, or >=1024k^3 when min(m,n)=k; independently audited",
       "Exact counterexamples to grouped-prefix and harmonic-parameter coefficient positivity",
-      "Finite bivariate scalar cumulant Newton certificates for k2..8, orders1..12",
-      "Draft Lean minimum-cost bounds and continuity; compilation pending"
+      "Finite bivariate scalar cumulant Newton certificates for k2..8, orders1..12"
+    ],
+    "kernel_checked_helpers": [
+      {
+        "path": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/wastlund/lean/CostBounds.lean",
+        "sha256": "30c317a410238980ca92ec2f2bad369750414694fd4da2952e3cea380a0960f1",
+        "declarations": 6,
+        "scope": "continuity and all-parameter minimum-cost bounds, including k=0",
+        "exit_code": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "receipt": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/publication/cost-bounds-receipt.json",
+        "independent_review": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/publication/independent-cost-bounds-review.md",
+        "full_target": false
+      }
     ]
   },
   "publication_monitor": {
     "receipt": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/publication/publication-reconciliation.json",
     "a354457_packet": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume/publication/A354457-handoff.md",
-    "a354457_current_canonical_membership": "inconclusive: current exact-file reads fail; pinned git acquisition pending",
+    "a354457_current_canonical_membership": "inconclusive: immutable-head reads HTTP429/timeouts and native fetch exit124; existing publisher handoff remains ready",
     "mobius_ready_marker_removed_due_to_competing_exact_prs": true,
     "h2_exact_source_in_upstream_pr": 187543,
     "h2_upstream_pr_author": "UberMetroid",

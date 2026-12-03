@@ -30,7 +30,7 @@ private theorem minCost_eq_iInf {k m n : ℕ} (a : Costs m n) :
 theorem continuous_minCost {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n) :
     Continuous (minCost (m := m) (n := n) k) := by
   classical
-  letI : Nonempty (Matching k m n) := ⟨(Fin.castLEEmb hkm, Fin.castLEEmb hkn)⟩
+  let : Nonempty (Matching k m n) := ⟨(Fin.castLEEmb hkm, Fin.castLEEmb hkn)⟩
   simp_rw [show minCost (m := m) (n := n) k = fun a =>
       ⨅ p : Matching k m n, ∑ i, a (p.1 i) (p.2 i) from
     funext minCost_eq_iInf, ← Finset.inf'_univ_eq_ciInf]
@@ -41,7 +41,7 @@ theorem continuous_minCost {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n) :
 theorem minCost_nonneg {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n)
     (a : Costs m n) (ha : ∀ i j, 0 ≤ a i j) : 0 ≤ minCost k a := by
   classical
-  letI : Nonempty (Matching k m n) := ⟨(Fin.castLEEmb hkm, Fin.castLEEmb hkn)⟩
+  let : Nonempty (Matching k m n) := ⟨(Fin.castLEEmb hkm, Fin.castLEEmb hkn)⟩
   rw [minCost_eq_iInf]
   exact le_ciInf fun p => Finset.sum_nonneg fun i _ => ha (p.1 i) (p.2 i)
 
@@ -52,7 +52,7 @@ theorem minCost_le_matching {k m n : ℕ} (a : Costs m n)
   exact ciInf_le (Set.finite_range _).bddBelow (row, col)
 
 @[simp] theorem minCost_zero {m n : ℕ} (a : Costs m n) : minCost 0 a = 0 := by
-  letI : Nonempty (Matching 0 m n) :=
+  let : Nonempty (Matching 0 m n) :=
     ⟨(Fin.castLEEmb (Nat.zero_le m), Fin.castLEEmb (Nat.zero_le n))⟩
   simp [minCost_eq_iInf]
 
@@ -74,9 +74,9 @@ private theorem sum_translates {k m n : ℕ} [NeZero m] [NeZero n]
         _ = ∑ r, ∑ s, a (row i + r) s := by
           apply Finset.sum_congr rfl
           intro r _
-          exact (Equiv.addLeft (col i)).sum_comp (a (row i + r))
+          exact Equiv.sum_comp (Equiv.addLeft (col i)) (a (row i + r))
         _ = ∑ r, ∑ s, a r s :=
-          (Equiv.addLeft (row i)).sum_comp (fun r => ∑ s, a r s)
+          Equiv.sum_comp (Equiv.addLeft (row i)) (fun r => ∑ s, a r s)
     _ = _ := by simp [nsmul_eq_mul]
 
 theorem minCost_le_average {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n)
@@ -88,8 +88,8 @@ theorem minCost_le_average {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n)
     simp
   have hm : 0 < m := by omega
   have hn : 0 < n := by omega
-  letI : NeZero m := ⟨hm.ne'⟩
-  letI : NeZero n := ⟨hn.ne'⟩
+  let : NeZero m := ⟨hm.ne'⟩
+  let : NeZero n := ⟨hn.ne'⟩
   let row := Fin.castLEEmb hkm
   let col := Fin.castLEEmb hkn
   have shift_le (r : Fin m) (s : Fin n) :
