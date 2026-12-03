@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-02T05:04:14.338283Z",
-      "op": "authorize_publish",
-      "revision": 825,
-      "run_id": "interactive-w09-20261202T0438Z-mo503885",
-      "target": "mo-503885",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-02T05:14:18.482288Z",
       "op": "finish",
       "revision": 826,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203-a172125-fleet-3a0c62df",
       "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T07:19:35Z",
+      "op": "record",
+      "revision": 925,
+      "run_id": "manual-w02-05e0b90a0d8e-20261203",
+      "target": "oeis-a242802.R1.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 924,
+  "revision": 925,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3704,7 +3704,55 @@
         "worker_generation": 21
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "ab8eed62b1641bd1432b6704478f97f781180d4c",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a242802.R1.H1.lean",
+            "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
+            "target_id": "oeis-a242802.R1.H1"
+          },
+          "blockage": "Fork object writes timed out; browser HTTP504; exact fork tree and branch subsequently 404. Complete clean bundle is on math-work for the CLI publisher.",
+          "canonical_accepted": false,
+          "fork_publication_verified": false,
+          "independent_review": {
+            "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/review/independent-review.json",
+            "reviewer_id": "fleet_coordination_independent_reviewer",
+            "reviewer_type": "separately tasked AI agent",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/review/independent-kernel.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "f708c6717880edbf799350a04cad219a45585209",
+            "commit_binding_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/candidate-head-binding.json",
+            "head_sha": "ab8eed62b1641bd1432b6704478f97f781180d4c",
+            "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/command-receipt.json",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/verdict.json"
+          },
+          "pr_url": null,
+          "publication_handoff": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/submission/PUBLISH.md",
+          "research_commit": "af08ef4929f310db4b5f74cfb7b1cd8d27c29efa",
+          "scope": "Complete finite H1, all integers 4 through 3000; infinite H2 and the parent conjecture remain unresolved."
+        },
+        "owner": "w02",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T07:19:35Z"
+      }
     },
     "oeis-a267861.R1.H1": {
       "generation": 4,
@@ -5620,7 +5668,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:19:22Z",
+  "updated_at": "2026-12-03T07:19:35Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
