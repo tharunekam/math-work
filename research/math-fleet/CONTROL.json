@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T16:58:58.282650Z",
-      "op": "heartbeat",
-      "revision": 1417,
-      "run_id": "w10-180210011b6a-20261203T1455Z-new-math",
-      "target": "oeis-a214294",
-      "worker": "w10"
-    },
-    {
       "at": "2026-12-03T17:03:33Z",
       "op": "take",
       "revision": 1418,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203T2202-brave-h3-3a0c62df",
       "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T22:42:17Z",
+      "op": "record",
+      "revision": 1517,
+      "run_id": "codex-w08-e63cbe13d461-20261203T2155Z-resume",
+      "target": "arxiv-2602.07563",
+      "worker": "w08"
     }
   ],
-  "revision": 1516,
+  "revision": 1517,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -2776,23 +2776,30 @@
         "evidence": {
           "canonical_merged": false,
           "canonical_pr": null,
-          "desk_plan_note": 1149323,
           "full_solution_obtained": false,
-          "prior_work_credit": [
-            "Johan Wastlund",
-            "IbnouT desk1118101/1118439"
+          "helper_allowed_axioms_only": true,
+          "helper_kernel_exit_code": 0,
+          "independent_review": true,
+          "kernel_helpers": [
+            {
+              "declarations": 6,
+              "path": "wastlund/lean/CostBounds.lean",
+              "sha256": "30c317a410238980ca92ec2f2bad369750414694fd4da2952e3cea380a0960f1"
+            },
+            {
+              "declarations": 3,
+              "path": "wastlund/lean/MomentIntegrability.lean",
+              "sha256": "17801bcae2ff41b678de02e8b36b435f0de4f128c1d6d4686ae644786ec90e47"
+            }
           ],
-          "publication_status": "Other complete checked files remain in their exact handoffs; Mobius marker retired due to competing exact PRs; no Wastlund submission.",
-          "research_commit": "0893fccbad74c1b0b3da7b779084c854d54e9f6c",
-          "research_path": "research/math-fleet/workers/w08/runs/20261203T2155Z-resume",
-          "scope": "Full registered Conjecture 11 remains unresolved; paper and exact-arithmetic partial results only.",
-          "source": "https://arxiv.org/html/2602.07563v1",
+          "research_commit": "c553f8934821ffbee3e332ab45d1e6b2c5a12ac5",
+          "scope": "Nine kernel-checked prerequisite lemmas; full zero-free main unresolved",
           "target_id": "arxiv-2602.07563",
           "target_lean_checked": false
         },
         "owner": "w08",
         "stage": "research",
-        "updated_at": "2026-12-03T22:22:17Z"
+        "updated_at": "2026-12-03T22:42:17Z"
       }
     },
     "arxiv-2609.07551": {
@@ -7896,7 +7903,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T22:41:01Z",
+  "updated_at": "2026-12-03T22:42:17Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
