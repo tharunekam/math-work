@@ -1,0 +1,224 @@
+diff --git a/tests/test_oma_publish_batch_priority.py b/tests/test_oma_publish_batch_priority.py
+index 5cf1dc2..3554882 100644
+--- a/tests/test_oma_publish_batch_priority.py
++++ b/tests/test_oma_publish_batch_priority.py
+@@ -196,7 +196,7 @@ class BatchPriority(TestCase):
+             def patch(name, **kwargs):
+                 return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+             patch("fetch_context", return_value=(None, {"targets": {}}, upstream))
+-            patch("starter_batches", return_value=[starter])
++            patch("load_starter_batches", side_effect=lambda *args: args[-1].update({starter["branch"]: starter}))
+             patch("sync_fork_main", return_value={})
+             patch("own_open_paths", return_value=set())
+             patch("competing_batch_paths", return_value=set(LATIN_BATCH + OEIS_BATCH))
+diff --git a/tests/test_oma_publish_starter_retirement.py b/tests/test_oma_publish_starter_retirement.py
+new file mode 100644
+index 0000000..ea04f0b
+--- /dev/null
++++ b/tests/test_oma_publish_starter_retirement.py
+@@ -0,0 +1,102 @@
++"""Check recovery manifest migration and the processing of cached starters."""
++from contextlib import ExitStack
++import json
++from pathlib import Path
++from types import SimpleNamespace
++from unittest import TestCase, mock
++
++from tools import oma_publish as publisher
++
++
++ROOT = Path(__file__).resolve().parents[1]
++RECOVERY = ROOT / publisher.RECOVERY
++MANIFEST = json.loads((RECOVERY / "manifest.json").read_text())
++FOLLOWUP = json.loads((RECOVERY / "followup/manifest.json").read_text())["submission"]
++RETIRED = MANIFEST["retired_upstream_batch"]
++
++
++class StarterRetirementTests(TestCase):
++    def mock_archive(self, stack, manifest):
++        def read_manifest(repo, revision, path):
++            if path == f"{publisher.RECOVERY}/manifest.json":
++                return manifest
++            if path == f"{publisher.RECOVERY}/followup/manifest.json":
++                return {"submission": FOLLOWUP}
++            self.fail(f"Unexpected archive path: {path}")
++
++        def diff(repo, base, head):
++            if head == FOLLOWUP["fork_head"]:
++                return dict.fromkeys(FOLLOWUP["files"], "c" * 40)
++            self.assertEqual(head, RETIRED["head_sha"])
++            return {f"proofs/old-{n}.lean": "b" * 40 for n in range(RETIRED["proof_count"])}
++
++        stack.enter_context(mock.patch.object(publisher, "repo_json", side_effect=read_manifest))
++        stack.enter_context(mock.patch.object(publisher, "git_blob", return_value=b"body"))
++        return stack.enter_context(mock.patch.object(publisher, "batch_diff", side_effect=diff))
++
++    def test_retirement_precedes_submission_and_recheck_and_preserves_handoffs(self):
++        branch = RETIRED["fork_branch"]
++        occupied = "proofs/oeis-a172125.R1.H1.lean"
++        handoff = "proofs/oeis-a354457.lean"
++        args = SimpleNamespace(math_work=None, oma=None, dry_run=False, formal_conjectures=None, state_dir=None)
++        for initial in [None, "ready", *sorted(publisher.RECHECK)]:
++            with self.subTest(initial=initial), ExitStack() as stack:
++                batches = {}
++                if initial is not None:
++                    batches[branch] = {"branch": branch, "head": RETIRED["head_sha"], "status": initial,
++                                       "files": {occupied: "1" * 40, handoff: "2" * 40}}
++                state = {"batches": batches, "receipts": {}, "external_prs": {}}
++                diff = self.mock_archive(stack, MANIFEST)
++                def patch(name, **kwargs):
++                    return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
++
++                patch("fetch_context", return_value=("main", {"targets": {}}, {"head": "d" * 40, "files": {}}))
++                patch("sync_fork_main", return_value={})
++                patch("own_open_paths", return_value=set())
++                guard = patch("competing_batch_paths", return_value={occupied})
++                consider = patch("consider_batch", return_value=False)
++                patch("checked_worker_candidates", return_value=[
++                    {"path": path, "source": b"public proof", "digest": "e" * 64} for path in [occupied, handoff]])
++                patch("archived_ready", return_value=[])
++                patch("earlier_paths", return_value={})
++                fresh = patch("fresh_checks", return_value=[])
++                publisher.publish(args, None, state)
++
++                diff.assert_called_once_with(None, FOLLOWUP["canonical_base"], FOLLOWUP["fork_head"])
++                self.assertEqual(consider.call_count, 1)
++                self.assertEqual(consider.call_args.args[3]["branch"], FOLLOWUP["fork_branch"])
++                guard.assert_called_once_with(state)
++                self.assertEqual([row["path"] for row in fresh.call_args.args[4]], [handoff])
++                if initial is None:
++                    self.assertNotIn(branch, batches)
++                else:
++                    self.assertEqual(batches[branch]["status"], "retired")
++                    self.assertEqual(batches[branch]["head"], RETIRED["head_sha"])
++
++    def test_different_cached_head_on_same_branch_is_preserved(self):
++        entry = {"branch": RETIRED["fork_branch"], "status": "ready", "head": "a" * 40}
++        batches = {entry["branch"]: entry}
++        with ExitStack() as stack:
++            self.mock_archive(stack, MANIFEST)
++            publisher.load_starter_batches(None, None, "main", batches)
++        self.assertEqual(entry["status"], "ready")
++
++    def test_v1_preserves_both_starters(self):
++        batches = {}
++        with ExitStack() as stack:
++            self.mock_archive(stack, {"schema_version": 1, "upstream_batch": RETIRED})
++            publisher.load_starter_batches(None, None, "main", batches)
++        self.assertEqual(set(batches), {RETIRED["fork_branch"], FOLLOWUP["fork_branch"]})
++
++    def test_v2_manifest_has_no_active_legacy_key(self):
++        self.assertEqual(MANIFEST["schema_version"], 2)
++        self.assertNotIn("upstream_batch", MANIFEST)
++        self.assertEqual(RETIRED["head_sha"], "b20ac3b8c337f53a464f53d3f47913d388bc8078")
++        self.assertEqual(RETIRED["proof_count"], 21)
++        self.assertEqual(set(MANIFEST["retirement"]["conflicting_upstream_prs"]), {
++            "proofs/oeis-a172125.R1.H1.lean", "proofs/LatinSquare.growthRateZn.R1.H1.lean"})
++        with ExitStack() as stack:
++            diff = self.mock_archive(stack, dict(MANIFEST, upstream_batch=RETIRED))
++            with self.assertRaises(publisher.Unavailable):
++                publisher.load_starter_batches(None, None, "main", {})
++            diff.assert_not_called()
+diff --git a/tools/oma_publish.py b/tools/oma_publish.py
+index dc7a278..8d95e96 100644
+--- a/tools/oma_publish.py
++++ b/tools/oma_publish.py
+@@ -179,13 +179,27 @@ def batch_diff(repo, base, head):
+     return entries
+ 
+ 
+-def starter_batches(math_work, oma, main):
+-    first = repo_json(math_work, main, f"{RECOVERY}/manifest.json")["upstream_batch"]
++def load_starter_batches(math_work, oma, main, batches):
++    recovery = repo_json(math_work, main, f"{RECOVERY}/manifest.json")
++    specs = []
++    if recovery["schema_version"] == 1:
++        first = recovery["upstream_batch"]
++        specs.append((first["fork_branch"], first["head_sha"], first["base_sha"],
++                      f"{RECOVERY}/upstream-pr.md", first["proof_count"]))
++    elif recovery["schema_version"] == 2 and "upstream_batch" not in recovery:
++        retired = recovery["retired_upstream_batch"]
++        branch, head = retired["fork_branch"], retired["head_sha"]
++        if not BATCH_REF.fullmatch(branch) or not GIT_SHA.fullmatch(head):
++            raise Unavailable("invalid retired fork batch")
++        cached = batches.get(branch)
++        if cached is not None and cached["head"] == head:
++            cached["status"] = "retired"
++    else:
++        raise Unavailable("unsupported recovery manifest")
++
+     second = repo_json(math_work, main, f"{RECOVERY}/followup/manifest.json")["submission"]
+-    specs = (
+-        (first["fork_branch"], first["head_sha"], first["base_sha"], f"{RECOVERY}/upstream-pr.md", first["proof_count"]),
+-        (second["fork_branch"], second["fork_head"], second["canonical_base"], f"{RECOVERY}/followup/upstream-pr.md", len(second["files"])),
+-    )
++    specs.append((second["fork_branch"], second["fork_head"], second["canonical_base"],
++                  f"{RECOVERY}/followup/upstream-pr.md", len(second["files"])))
+     for branch, head, base, body_path, count in specs:
+         if not BATCH_REF.fullmatch(branch) or not all(GIT_SHA.fullmatch(sha) for sha in (base, head)):
+             raise Unavailable("invalid archived fork batch")
+@@ -193,9 +207,9 @@ def starter_batches(math_work, oma, main):
+         if len(files) != count:
+             raise Unavailable("archived batch count does not match its Git tree")
+         body = git_blob(math_work, main, body_path).decode()
+-        yield {"branch": branch, "head": head, "base": base, "files": files, "status": "ready",
+-               "title": f"[batch] {count} verified Lean files from the recovery archive", "body": body,
+-               "published": True, "next_attempt": 0}
++        batches.setdefault(branch, {"branch": branch, "head": head, "base": base, "files": files, "status": "ready",
++                                    "title": f"[batch] {count} verified Lean files from the recovery archive", "body": body,
++                                    "published": True, "next_attempt": 0})
+ 
+ 
+ def record_status(batch, upstream_files, pr):
+@@ -826,14 +840,13 @@ def sync_fork_main(oma, canonical, dry_run):
+ 
+ def publish(args, state_file, state):
+     main, control, upstream = fetch_context(args)
+-    for batch in starter_batches(args.math_work, args.oma, main):
+-        state["batches"].setdefault(batch["branch"], batch)
++    load_starter_batches(args.math_work, args.oma, main, state["batches"])
+     state.pop("error", None)
+     try:
+         state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
+     except Unavailable as error:
+         state["fork_main"] = {"status": "retry", "error": str(error)}
+-    batches = state["batches"].values()
++    batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
+     open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
+     open_paths.update(competing_batch_paths(state))
+     sent = False
+diff --git a/verification/oma-recovery-20261203/manifest.json b/verification/oma-recovery-20261203/manifest.json
+index f39bb1e..d2a827f 100644
+--- a/verification/oma-recovery-20261203/manifest.json
++++ b/verification/oma-recovery-20261203/manifest.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": 1,
++  "schema_version": 2,
+   "lint_base": "7348487b2003144d31b916568e865e5c0d6fa0d8",
+   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+   "allowed_axioms": [
+@@ -264,7 +264,7 @@
+       "rerun_receipt_sha256": "1ef7595768685a4fbef822dbc194cfcb14bd1b87467bed620292da3a736c5f41"
+     }
+   ],
+-  "upstream_batch": {
++  "retired_upstream_batch": {
+     "repository": "lefttosolve2/open-math-agents",
+     "fork_repository": "tharunekam/open-math-agents",
+     "fork_branch": "oma/batch-20261202-231215-13p",
+@@ -276,6 +276,14 @@
+     "upstream_pull_requests": [],
+     "last_create_error": "HTTP 502"
+   },
++  "retirement": {
++    "reason": "The original 21-file batch contains two paths already submitted in earlier upstream batches. Retire this exact batch and retain its verification evidence.",
++    "conflicting_upstream_prs": {
++      "proofs/oeis-a172125.R1.H1.lean": "https://github.com/lefttosolve2/open-math-agents/pull/185742",
++      "proofs/LatinSquare.growthRateZn.R1.H1.lean": "https://github.com/lefttosolve2/open-math-agents/pull/183710"
++    },
++    "previous_manifest": "https://github.com/tharunekam/math-work/blob/353f0ad71e3594f3a9806bb2c31fe49398880d32/verification/oma-recovery-20261203/manifest.json"
++  },
+   "rerun_base": "7348487b2003144d31b916568e865e5c0d6fa0d8",
+   "rerun_accepted_count": 23
+ }

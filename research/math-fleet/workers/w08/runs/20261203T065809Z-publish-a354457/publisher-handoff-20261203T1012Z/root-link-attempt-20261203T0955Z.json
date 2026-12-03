@@ -1,0 +1,42 @@
+{
+  "start": {
+    "current_time": "2026-12-03 09:55:13 UTC"
+  },
+  "args": {
+    "repository_full_name": "tharunekam/open-math-agents",
+    "base_tree_sha": "5fdbdc4095ed0c315aa244ea946bcd964fe57d77",
+    "tree_elements": [
+      {
+        "path": "proofs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "5522f0962f8768fc6c430ecb01916cc784333d98"
+      }
+    ]
+  },
+  "expected_root_tree": "76a80b24e7e323aaf7264748da60393517aeea4d",
+  "purpose": "Resolve possibly-created huge proofs tree by constructing its small root; require exact expected root digest.",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GitHub API error 422: {\"message\":\"tree.sha 5522f0962f8768fc6c430ecb01916cc784333d98 is not a valid tree\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#create-a-tree\",\"status\":\"422\"}"
+      }
+    ],
+    "structuredContent": {
+      "error": "GitHub API error 422: {\"message\":\"tree.sha 5522f0962f8768fc6c430ecb01916cc784333d98 is not a valid tree\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#create-a-tree\",\"status\":\"422\"}",
+      "error_code": "INVALID_ARGUMENT",
+      "error_data": {
+        "message": "tree.sha 5522f0962f8768fc6c430ecb01916cc784333d98 is not a valid tree",
+        "documentation_url": "https://docs.github.com/rest/git/trees#create-a-tree",
+        "status": "422"
+      }
+    },
+    "isError": true
+  },
+  "finished": {
+    "current_time": "2026-12-03 09:55:25 UTC"
+  },
+  "result_interpretation": "GitHub HTTP422 says the expected child SHA is not a valid tree. No root tree/commit/ref mutation succeeded; fresh branch remains last observed canonical base. Do not submit it.",
+  "proof_committed_observed": false
+}

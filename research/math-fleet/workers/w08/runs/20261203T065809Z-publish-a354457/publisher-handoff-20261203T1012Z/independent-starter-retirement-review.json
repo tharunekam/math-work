@@ -1,0 +1,41 @@
+{
+  "verdict": "pass",
+  "reviewer": "a354_exact_head_check",
+  "reviewed_at": "2026-12-03T10:11:28.517010+00:00",
+  "base": "353f0ad71e3594f3a9806bb2c31fe49398880d32",
+  "patch_git_diff_binary_sha256": "08de80fa91aba0d0c88a597f1abd37a35efe8d893bcdb1a87a37e6318190d977",
+  "files": {
+    "tools/oma_publish.py": "815a95fc7a5bf331dfefea266cc75be74194f44c14cb92a5a3dfc914ffc9c994",
+    "verification/oma-recovery-20261203/manifest.json": "65ef4e501cf507566e7cd81f3878d217be04dc3dda489f3b57378381b95265c2",
+    "tests/test_oma_publish_starter_retirement.py": "eb59fe12b330a5ed52c88515cc46bc8efaf7df28a8bfb86931fb88717e4fb62d",
+    "tests/test_oma_publish_batch_priority.py": "8f23a100bbf16b4d478ec693222b5524b567fc0c4fa11adfb797368c752dc2d5"
+  },
+  "changed_publisher_functions": [
+    "load_starter_batches",
+    "publish",
+    "starter_batches"
+  ],
+  "historical_script_behavior": [
+    {
+      "script_sha256": "40ce18b4edc46c8a3af8fd13193b7d114f4a4b08708bf5c1608ffa368fb6af3b",
+      "states_blocked": 7,
+      "result": "Every ready/RECHECK cache stopped before fork synchronization, consideration, extraction, or fresh checks."
+    },
+    {
+      "script_sha256": "afdfa861132b9cd54315240ec8d650e112bf764cc0983f0c337cbb23c2006be4",
+      "states_blocked": 7,
+      "result": "Every ready/RECHECK cache stopped before fork synchronization, consideration, extraction, or fresh checks."
+    }
+  ],
+  "checks": {
+    "repository_tests": "15 passed",
+    "git_diff_check": "pass",
+    "retired_batch_metadata_identical": true,
+    "all_other_historical_manifest_fields_except_schema_equal": true,
+    "historical_verification_rows_unchanged": 23,
+    "followup_manifest_bytes_unchanged": true,
+    "all_author_guard_functions_unchanged": true,
+    "worker_intake_and_fresh_checks_functions_unchanged": true
+  },
+  "scope": "With migrated main fetched, the original exact 21-file branch/head is excluded from consideration, occupancy, history-based suppression, and RECHECK source extraction. Requested worker or archive proofs can proceed independently through the all-author guard. The follow-up starter remains active. Retired files and prior PR metadata are retained. An older binary reading migrated main fails closed, including follow-up intake until the binary is updated. A process already past manifest loading on pre-migration main can finish under its prior snapshot. No local launch agent deployment or live upstream submission was exercised."
+}
