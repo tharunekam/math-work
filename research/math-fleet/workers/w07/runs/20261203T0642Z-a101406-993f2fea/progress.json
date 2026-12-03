@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03T06:51:03Z",
+  "worker": "w07",
+  "run_id": "codex-w07-993f2fea-20261203T0642Z-a101406",
+  "target": "oeis-a101406.R1.H1",
+  "target_type": "registered finite reduction step",
+  "statement": "∀ n : ℕ, 1 ≤ n → n ≤ 100 → ∃ k : ℕ, (k ^ n * (k ^ n - 1) - 1).Prime",
+  "stage": "research",
+  "scope": "Existence for n=1..100 only; no assertion for n>100 or leastness.",
+  "claim": {
+    "control_repository": "tharunekam/math-work",
+    "control_branch": "math-fleet-control",
+    "control_head": "4be2db72e9c57ef568408df8d95cd4640f197b1d",
+    "control_blob": "bdd13d535231ed82d2d6c841e13833bd21c0b00a",
+    "revision": 886,
+    "state_sha256": "017e66d1f64c6ef95810be28c3942d487d3606114664ec00dc2b314e9e1c335c",
+    "lease": {
+      "expires_at": "2026-12-03T08:16:00Z",
+      "heartbeat_at": "2026-12-03T06:46:00Z",
+      "run_id": "codex-w07-993f2fea-20261203T0642Z-a101406",
+      "started_at": "2026-12-03T06:46:00Z",
+      "target": "oeis-a101406.R1.H1",
+      "target_generation": 1,
+      "worker": "w07",
+      "worker_generation": 14
+    },
+    "verified_readback": true
+  },
+  "site_claim": {
+    "held": false,
+    "attempted_at": "2026-12-03T06:47:22Z",
+    "http_status": 404,
+    "error": "not_found_or_solved",
+    "observed_problem_status": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "board_empty": true
+  },
+  "source": {
+    "upstream_repository": "lefttosolve2/open-math-agents",
+    "upstream_main": "c7d2028757a8074b03533f725cf054a7aaa1c00c",
+    "prerequisite": "reductions/oeis-a101406.R1.lean",
+    "import": "OMAReductions.R_oeis_a101406_R1",
+    "theorem": "OMA.solution : OMA.R_oeis_a101406_R1.H1",
+    "lean": "4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf"
+  },
+  "milestones": {
+    "generic_criterion": "Compiled and allowed-axiom audited; exact helper receipt included.",
+    "numerical_certificates": "100 rows independently verified arithmetically; not a Lean verdict.",
+    "full_lean_target": "Combined source assembled; kernel test running.",
+    "official_checker": "not run yet",
+    "upstream_pr": null,
+    "upstream_merge": null
+  },
+  "artifacts": {
+    "Criterion.lean": {
+      "sha256": "f6b0d8dbcbc168aed0d8943b30f47b5a9cc42e74f53896682948435f198fffb5"
+    },
+    "criterion-receipt.json": {
+      "sha256": "b55e91d0e73f0ef3860835cab7ce5fe91209c6bdfff714904855b67c19f0b859"
+    },
+    "criterion-compile.log": {
+      "sha256": "60258b07d3ab1cf74be50abd47baab38c350b89187408b60aa4c6359144e95d4"
+    },
+    "independent-numeric-audit.py": {
+      "sha256": "d92b516ae5b79928fa3563425878cc85b013a9e4823663d9f0edc9abe182fb26"
+    },
+    "independent-numeric-audit.json": {
+      "sha256": "5b701049c1df9a6294d8764fb40cd9e59b7794a171add78d37ccb020a3a271ab"
+    },
+    "independent-review.json": {
+      "sha256": "acfa5a9da1494ff1b0338bad8a52888e17db7bc155c4091cb31929e60cce6828"
+    },
+    "fleet-claim-receipt.json": {
+      "sha256": "93a6fae8516b13a9a7b5f4c2f749d4b38b64223682ecac3ff086afaa428a4f12"
+    },
+    "accepted-gaussian-provenance.json": {
+      "sha256": "3d40d527a55b50d645240677838d1700dad76116287294ca294a942a4555a5bc"
+    },
+    "a101406-gaussian-witnesses.json": {
+      "sha256": "5ee5ae46191d778d6d356a6254c21c2ee3e2bf7131584144a4a91859dd5c0d87"
+    }
+  },
+  "next_action": "Finish all 100 kernel-checked rows, assemble exact theorem, run current unmodified official checker, obtain exact-byte independent review, then publish a clean upstream batch or leave the complete checked packet on w07 for the CLI publisher.",
+  "publishing": {
+    "fork": "tharunekam/open-math-agents",
+    "upstream": "lefttosolve2/open-math-agents:main",
+    "path": "proofs/oeis-a101406.R1.H1.lean",
+    "batch_required": true,
+    "unknown_write_policy": "After timeout/502 reconcile existing exact branch and PR before retrying."
+  }
+}

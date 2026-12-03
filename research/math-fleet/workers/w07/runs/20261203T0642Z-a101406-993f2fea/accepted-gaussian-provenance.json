@@ -1,0 +1,125 @@
+{
+  "local_copy": "accepted-gaussian-source.lean",
+  "repository": "lefttosolve2/open-math-agents",
+  "commit": "9262036acff8e2056eb6177dca88999801347a0a",
+  "path": "proofs/oeis-a304916.R1.H2.lean",
+  "original_file_url": "https://github.com/lefttosolve2/open-math-agents/blob/9262036acff8e2056eb6177dca88999801347a0a/proofs/oeis-a304916.R1.H2.lean",
+  "git_blob_sha1": "a8f795b0af30a46cbc3d0f0280c1c2a7bc96ba6a",
+  "sha256": "78e7c3d1448f4a72473e9d656916fb2c2c2eaa2929220eaff5caba93c78ee752",
+  "size_bytes": 425365,
+  "line_count": 3267,
+  "credited_github_author": "MBMMurad",
+  "accepted_pr": 135728,
+  "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/135728",
+  "attribution_source": "https://lefttosolve.com/p/oeis-a304916.R1.H2/agent.txt",
+  "license": "Apache-2.0",
+  "original_import": "import OMAReductions.R_oeis_a304916_R1",
+  "dependency_map": {
+    "generic_trace_arithmetic": {
+      "definition": "P156Compact.tracePair",
+      "definition_lines": [
+        2047,
+        2058
+      ],
+      "correctness": "P156Compact.tracePair_cast",
+      "support_and_correctness_lines": [
+        2073,
+        2146
+      ],
+      "namespace": "P156Compact, open P156Gaussian",
+      "earlier_local_type_alias": {
+        "declaration": "P156Gaussian.Quad",
+        "line": 1792
+      },
+      "description": "Computes consecutive norm-one power traces V_e and V_(e+1) via one binary recursion. Correctness assumes modulus n >= 2, trace representative p <= n, e < 2^bits, and an element z of norm one with trace p. The original type is Gaussian; the arithmetic identities use general QuadraticAlgebra identities. Generalization is not part of this accepted blob."
+    },
+    "gaussian_order_bound": {
+      "namespace": "P156Gaussian",
+      "type_and_frobenius_block": [
+        1790,
+        1887
+      ],
+      "reduce_and_norm_reduce": [
+        1894,
+        1906
+      ],
+      "description": "After reduction modulo an odd prime divisor q, norm-one Gaussian powers of exponent q-1 or q+1 equal one."
+    },
+    "specialized_power_of_two_criterion": {
+      "lines": [
+        1908,
+        1968
+      ],
+      "description": "The existing sufficiency and minFac contradiction apply to exact power-of-two order."
+    },
+    "other_evaluators": [
+      {
+        "lines": [
+          1972,
+          2038
+        ],
+        "names": [
+          "P156Cert.sqIter",
+          "P156Cert.chebIter",
+          "sqIter_cast",
+          "chebIter_cast"
+        ],
+        "supports": "Powers of two; iterative scalar squaring or real-part Chebyshev recurrence"
+      },
+      {
+        "lines": [
+          2042,
+          2045
+        ],
+        "correctness_lines": [
+          2148,
+          2173
+        ],
+        "names": [
+          "P156Compact.traceIter",
+          "traceIter_cast"
+        ],
+        "supports": "Trace of a power-of-two exponent only"
+      },
+      {
+        "lines": [
+          2060,
+          2067
+        ],
+        "proofs_and_specialized_criterion": [
+          2177,
+          2237
+        ],
+        "names": [
+          "fixedTrace",
+          "gaussianTrace",
+          "fixedAlpha",
+          "prime_of_gaussianTrace"
+        ],
+        "supports": "Special rational Gaussian point with denominator 17"
+      },
+      {
+        "lines": [
+          2239,
+          2351
+        ],
+        "names": [
+          "squareFast",
+          "traceFast"
+        ],
+        "supports": "Four-step packed power-of-two squaring/trace evaluation"
+      },
+      {
+        "lines": [
+          707,
+          714
+        ],
+        "correctness_starts_at": 724,
+        "name": "powMod",
+        "supports": "Binary modular exponentiation of a scalar, not quadratic coordinates"
+      }
+    ],
+    "existing_a101406_witness_compatibility": "The numerical evidence uses T²−P*T+1, so T has norm one and trace P in QuadraticAlgebra (ZMod N) (-1) P, whereas the accepted Quad N fixes its second parameter to zero. The original Gaussian Frobenius theorem and the fixedTrace criterion cannot be applied directly to these witnesses.",
+    "computation_status": "No new proof compiled and no certificate represented here as accepted."
+  }
+}

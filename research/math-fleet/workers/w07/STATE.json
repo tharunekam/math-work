@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-11-29T22:40:07.938829Z",
-  "status": "ready_unclaimed",
-  "active_run": null,
-  "active_target": null,
-  "control_branch": "research/math-fleet-control",
+  "updated_at": "2026-12-03T06:51:03Z",
+  "status": "research",
+  "active_run": "codex-w07-993f2fea-20261203T0642Z-a101406",
+  "active_target": "oeis-a101406.R1.H1",
+  "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
     "worker_id": "w07",
@@ -25,7 +25,21 @@
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
     "new_exact_proofs_accepted": 0,
-    "new_submissions": 0
+    "new_submissions": 0,
+    "current_lane": {
+      "scope": "Existence for n=1..100 only; no assertion for n>100 or leastness.",
+      "generic_criterion_sha256": "f6b0d8dbcbc168aed0d8943b30f47b5a9cc42e74f53896682948435f198fffb5",
+      "full_target_kernel_checked": false,
+      "official_checked": false,
+      "submitted": false,
+      "accepted": false
+    }
   },
-  "next_action": "Inspect the exact minimal-polynomial discriminant statement for 2*cos(pi/n), primary OEIS references, and existing reductions/PRs. Look for a tractable prime-power polynomial or discriminant identity supported by Mathlib. Confirm the exact child target and ownership before proof development, and check all natural-number divisions and n=2 boundary cases."
+  "next_action": "Finish all 100 kernel-checked rows, assemble exact theorem, run current unmodified official checker, obtain exact-byte independent review, then publish a clean upstream batch or leave the complete checked packet on w07 for the CLI publisher.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
+  "ownership_fence": {
+    "worker_generation": 14,
+    "target_generation": 1,
+    "control_head": "4be2db72e9c57ef568408df8d95cd4640f197b1d"
+  }
 }

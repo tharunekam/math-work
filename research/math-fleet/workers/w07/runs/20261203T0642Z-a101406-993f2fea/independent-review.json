@@ -1,0 +1,59 @@
+{
+  "review_state": "Independent certificate and original-source audit complete; assembled Lean submission pending.",
+  "target": "oeis-a101406.R1.H1",
+  "upstream_main": "c7d2028757a8074b03533f725cf054a7aaa1c00c",
+  "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+  "reduction_sha256": "5028a5798d0e6be070864e360a5057e2f286465d0ab21e3c63949adeba91e2e2",
+  "statement_sha256": "bfed5562455432f309f29394176a121e5941b3ef5d8828834f9b529c861eccb5",
+  "reused_helper_source_sha256": "78e7c3d1448f4a72473e9d656916fb2c2c2eaa2929220eaff5caba93c78ee752",
+  "witnesses_sha256": "5ee5ae46191d778d6d356a6254c21c2ee3e2bf7131584144a4a91859dd5c0d87",
+  "scope": "Existence of a witness k for each natural n with 1 ≤ n ≤ 100, with natural subtraction throughout. Leastness and n>100 are outside this target.",
+  "arithmetic_review": {
+    "n_values": "Every integer from 1 through 100 once",
+    "method": "MSB-first powering of the supplied z itself, at exponent y=x/k, followed by powering that result by k; the actual certificate supplies z^x=1 and gcd(N,norm(z^y−1).val)=1.",
+    "checks_for_all_100": [
+      "k prime by trial division through isqrt(k)",
+      "x = k^n ≥ 5",
+      "N = x(x−1)−1 > 1, odd",
+      "real² + imaginary² ≡ 1 mod N",
+      "full power (1,0) mod N",
+      "gcd(real part of lower power − 1,N)=1",
+      "gcd(imaginary part of lower power,N)=1",
+      "gcd((real−1)²+imaginary² mod N,N)=1 for z^(x/k)"
+    ],
+    "n_1": {
+      "k": 5,
+      "x": 5,
+      "N": 19,
+      "a": 7,
+      "b": 16,
+      "lower_exponent": 1,
+      "lower_real": 7,
+      "lower_imaginary": 16,
+      "delta_norm": 7
+    },
+    "largest_x_bit_length": 1315,
+    "largest_x_n": 92,
+    "numeric_receipt_sha256": "5b701049c1df9a6294d8764fb40cd9e59b7794a171add78d37ccb020a3a271ab"
+  },
+  "criterion_review": [
+    "x≥3 ensures N>1, and both subtractions agree with their integer values. x and x−1 have opposite parity, so 2 cannot divide N.",
+    "For p=N.minFac when N is composite, reduce the supplied z modulo p. Were w^(x/k)=1, the norm of z^(x/k)−1 would reduce to zero modulo p, so p would divide both N and norm.val. This contradicts the certified gcd. Together with w^x=1 and writing n=m+1, the prime-power order lemma gives orderOf w=x, also for m=0.",
+    "The norm-one Frobenius lemma implies w^(p−1)=1 or w^(p+1)=1. The lower bound p−1>0 follows from primality. Hence x≤p+1, including in split quadratic algebras.",
+    "If N were composite then its least prime divisor q satisfies q²≤N<x², hence q<x. The divisibility x|(q−1) is impossible. From x|(q+1) and 0<q+1≤x one gets q=x−1. Then q would divide both x(x−1) and N=x(x−1)−1, contradicting q being prime."
+  ],
+  "final_file_sha256": null,
+  "final_axiom_audit": null,
+  "certificate_logic": [
+    "value_times proves modular Gaussian multiplication over ZMod N, with the natural subtraction protected by adding N.",
+    "powerLoop_spec proves by induction that the output represents accumulator times base^exponent. The Boolean explicitly proves both strict exponent-versus-bit bounds, initial and intermediate norm statements, y*k=x, and full identity.",
+    "deltaNorm_spec identifies the mod-N sum of squares of the lower-power difference with the exact natural representative used by Nat.Coprime.",
+    "rowFromCheck applies prime_of_gaussian with x=k^n, N=x(x−1)−1 and the row witness itself. No exponent x−1 is involved in the candidate."
+  ],
+  "row_review": "Matched all 100 displayed row parameters, both exact bit lengths, Gaussian coordinates, and complete 1..100 interval dispatch of Rows.lean.",
+  "reviewed_parts": {
+    "Criterion.lean": "f6b0d8dbcbc168aed0d8943b30f47b5a9cc42e74f53896682948435f198fffb5",
+    "Certificate.lean": "3d49b02159be8617ce03c920928f7e34d31cb0746dd38cbf729c264bc2543dd3",
+    "Rows.lean": "7408f286af9e13dbb8b8090020a0c2c632302bd064c6fbb7e52d8c0d164c3c40"
+  }
+}
