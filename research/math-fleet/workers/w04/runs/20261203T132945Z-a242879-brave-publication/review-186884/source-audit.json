@@ -1,0 +1,108 @@
+{
+  "scope": "Native source arithmetic and stock static lint only; no foreign proof compiled here and no remote mutation.",
+  "source_credit": "AlexZander-666's independently submitted batch, reduction credit goldjoshua81-dev, foreign file lines 3–7",
+  "head": "f82de0cdeadff3745ab750c400192dcad3193eb4",
+  "path": "proofs/oeis-a242879.R1.H1.lean",
+  "mode": "100644",
+  "bytes": 8484,
+  "sha256": "b049f8f3c6750883adb4b5b022f0c53688ea442303a7f6f64ad9e6d6ac22d153",
+  "git_blob": "04022d235fc7559e64d61bbc5a103bf016fdb9e3",
+  "tree_pins": {
+    "proofs/oeis-a242879.R1.H1.lean": "04022d235fc7559e64d61bbc5a103bf016fdb9e3",
+    "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "reductions/oeis-a242879.R1.lean": "9e100fad1eba18a1dcc9fc2165f3ec89d7643720",
+    "statements/oeis-a242879.lean": "8eaae00d09195a96a58a548704a3d0281b0cac1f"
+  },
+  "rows": 161,
+  "distinct_positive_indices": 161,
+  "index_range": [
+    2,
+    1999
+  ],
+  "max_prime_modulus": 17387,
+  "prime_test_bound_strict": 17424,
+  "verified_math": [
+    "Eratosthenes sieve agrees with the factorial-gcd test at every integer in its strict interval.",
+    "At every row the incremental prime count and independent full prime count below q both equal m−1; q,r are prime, r<q and m*r mod q=1.",
+    "For every n from 4 through 3000 independently enumerated at least one x with 0<x<n and both x,n−x present. A separate bitset computation reproduced the whole 2,997-bit band."
+  ],
+  "n_count": 2997,
+  "examples": {
+    "4": [
+      2,
+      2
+    ],
+    "5": [
+      2,
+      3
+    ],
+    "1999": [
+      3,
+      1996
+    ],
+    "2999": [
+      1007,
+      1992
+    ],
+    "3000": [
+      1004,
+      1996
+    ]
+  },
+  "minimum_witness_multiplicity": 1,
+  "maximum_witness_multiplicity": 24,
+  "lean_reading": {
+    "42–60": "Any composite below 132² has least prime factor at most 131. The converse uses primality and 131<n.",
+    "62–110": "Nat.count counts primes strictly below q; Nat.nth_count converts the zero-based m−1 index to the canonical pr m. The modular inverse prime r then witnesses canonical G m.",
+    "112–126": "rows_checked uses ordinary decide +kernel, then every listed index is positive and satisfies G.",
+    "128–195": "Each set bit of the shifted sum mask decodes to x and n−x in the certified list; both indices positive implies x<n. band contains precisely n=4 through n=3000.",
+    "199–201": "OMA.solution has the literal canonical finite H1 type; H2 is not asserted."
+  },
+  "ordinary_kernel_guard_lines": [
+    115,
+    180
+  ],
+  "canonical_static_gate": {
+    "file": "proofs/oeis-a242879.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a242879.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a242879_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a242879_R1.H1",
+    "prerequisite": "reductions/oeis-a242879.R1.lean",
+    "needsReduction": "oeis-a242879.R1"
+  },
+  "static_gate_file_pins": {
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/large_proofs.txt": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+    "reductions/oeis-a242879.R1.lean": "9e100fad1eba18a1dcc9fc2165f3ec89d7643720",
+    "statements/oeis-a242879.lean": "8eaae00d09195a96a58a548704a3d0281b0cac1f",
+    "data/utility.json": "b06e68d1ccf96eb5be69250d3f2254a0f41e007c",
+    "data/statements.json": "ffda2d2d071e76c82c0c0eca8dfd2f56be7fc277",
+    "data/elsewhere_cleared.json": "0fc9616405960659130060bbc44787c10025eef9",
+    "data/settled_elsewhere.json": "cabf204aaebe4ec5dbc3b9f1e4932df69854ef94",
+    "data/fc_files.json.gz": "9fbb2bc2cd03a5e6156aafd1ab9f9d79c1994adf",
+    "data/placeholders.json": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+    "data/extra.json": "59b2553869490d189666e27e2829ef474745ade8",
+    "data/status_overrides.json": "41be8c8dbcb8954f83ae1a36462ad249d0b4c0af",
+    "data/extra3.json.gz": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+    "data/extra2.json": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+    "data/catalog.json": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+    "data/settled_elsewhere/libraries.json": "8e594d82bc3db149cb8bc3af662b01f700303b21",
+    "data/settled_elsewhere/not_open.json": "46baa581239a731a5907fd80f24832958d1fae4f",
+    "data/settled_elsewhere/registries.json": "1a73d51fc5e1e0697f03cf75ea1dbdc2383cf65a",
+    "data/settled_elsewhere/qa_opg_arxiv.json": "c51b5ab93e2ba40913a6a2ceaac28fd06368664b",
+    "data/settled_elsewhere/oeis.json": "40bf4f23d427d05d626b16543408e50e4fd4b9f6",
+    "data/settled_elsewhere/community_reports.json": "7efc63a673fef416c0a673bdb7eed5baa5421753",
+    "data/sources/wikipedia_unsolved.wiki": "510d64617601666e31cf2cc5ca5df2d9e037673e",
+    "data/sources/curated.json": "493f2649310adfb04e2b5faf94b8cff2858d9057",
+    "data/sources/stackexchange.json": "0728567b45251c55bec985ef4482489e7223b05d",
+    "data/sources/wikipedia_conjectures.wiki": "5450b48a8dede5b905af6e770659dcfb36985d5f",
+    "data/sources/opg.json": "614d1e4779dc63178b3bcfe89adc90cf249776c7"
+  }
+}

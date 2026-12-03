@@ -1,0 +1,194 @@
+{
+  "finished_at": "2026-12-03T14:41:27.277883+00:00",
+  "scope": "single generic propagation sweep on the 218-point board plus an independent specialization to exact original 128-lane private pilot definitions",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
+  "canonical_pinned": "758745870260c8ad771ed6e84ecd581d6f545290",
+  "main_source": "PropagationSound.lean",
+  "source_bytes": 12453,
+  "main_source_sha256": "d540a3aa5a0cf4d4dc945f7e1c582c2c2581d101f4ebfd66a12a6673c7015a18",
+  "toolchain": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "runtime_lock": "shared",
+  "private_build": "propagation-sound-v1",
+  "checked_theorem": "Green14Packed.Sweep.sweep_sound",
+  "hypotheses": [
+    "lane < width",
+    "sound bounded red and blue planes for an actual coloring",
+    "no red length-3 AP",
+    "no blue length-15 AP"
+  ],
+  "conclusions": [
+    "all resulting red and blue lane bits are in [0,218) and have the asserted color",
+    "every bit in this lane of the accumulated bad mask is false, including outside-board points"
+  ],
+  "proof_checks": {
+    "BitWindowSound": {
+      "name": "BitWindowSound",
+      "completed_at": "2026-12-03T14:37:06.218450+00:00",
+      "source_sha256": "62a51bec663da8430345951121aeb731e7a7e8a9dc090ef21b36e75bbe5da56f",
+      "exit": 0,
+      "elapsed_seconds": 24.394,
+      "max_rss_kib": 1317660,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/workspace/scratch/3a0c62df6bd8/lean-runtime/lean-4.33.1-linux/bin/lean",
+        "-o",
+        "BitWindowSound.olean",
+        "BitWindowSound.lean"
+      ],
+      "olean_sha256": "d2c832daa377dedbc8be2818b41b1a72135674675451d8f36dab1bae8687d426"
+    },
+    "LaneGeometry": {
+      "name": "LaneGeometry",
+      "completed_at": "2026-12-03T14:37:15.062894+00:00",
+      "source_sha256": "ae62af59ac38ae7424496516cbb14bb325519436ab8121755e07e8046e391bca",
+      "exit": 0,
+      "elapsed_seconds": 8.842,
+      "max_rss_kib": 1380532,
+      "log_sha256": "cfcd25b874c1e5cc49664520d1986e89f4d93ef426ab50ec995b144e4b6a902f",
+      "argv": [
+        "/workspace/scratch/3a0c62df6bd8/lean-runtime/lean-4.33.1-linux/bin/lean",
+        "-o",
+        "LaneGeometry.olean",
+        "LaneGeometry.lean"
+      ],
+      "olean_sha256": "cc68861d1ccc36273af0bdc8583030f0153c5ae435182855cab6d523c5ea27cc"
+    },
+    "PropagationSound": {
+      "name": "PropagationSound",
+      "completed_at": "2026-12-03T14:38:37.594680+00:00",
+      "source_sha256": "d540a3aa5a0cf4d4dc945f7e1c582c2c2581d101f4ebfd66a12a6673c7015a18",
+      "exit": 0,
+      "elapsed_seconds": 5.134,
+      "max_rss_kib": 1438468,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "/workspace/scratch/3a0c62df6bd8/lean-runtime/lean-4.33.1-linux/bin/lean",
+        "-o",
+        "PropagationSound.olean",
+        "PropagationSound.lean"
+      ],
+      "olean_sha256": "e056bb6041540657ec735e8d9358420b0e34dbecb13e17b3758c79aea1c5544f"
+    },
+    "PropagationAudit": {
+      "name": "PropagationAudit",
+      "completed_at": "2026-12-03T14:39:30.447585+00:00",
+      "source_sha256": "5458d8dde6c96746dace9bf3ef1c7c556a4450554d6f87c97df15783d700cbad",
+      "exit": 0,
+      "elapsed_seconds": 6.302,
+      "max_rss_kib": 1492068,
+      "log_sha256": "3325eb499d606ebb3476caa0fa2f05e8821e210e4738e1fa291cdf6d8ed3456f",
+      "argv": [
+        "/workspace/scratch/3a0c62df6bd8/lean-runtime/lean-4.33.1-linux/bin/lean",
+        "-o",
+        "PropagationAudit.olean",
+        "PropagationAudit.lean"
+      ],
+      "olean_sha256": "aea7ee3a5c30332ecdf3003c0e56bb8bec4396533b5eb58013fd11600e274b4d"
+    },
+    "PilotEquivalenceAudit": {
+      "name": "PilotEquivalenceAudit",
+      "completed_at": "2026-12-03T14:40:48.314091+00:00",
+      "source_sha256": "e4e5c3162847bb63c44d962d70cc32201174791683ecdd3eb89a1b89006531e6",
+      "exit": 0,
+      "elapsed_seconds": 6.41,
+      "max_rss_kib": 1383488,
+      "log_sha256": "ad4e74cefffe98f1f05e21c534f3b624377679e3bd77acbae1b96aa0f909cceb",
+      "argv": [
+        "/workspace/scratch/3a0c62df6bd8/lean-runtime/lean-4.33.1-linux/bin/lean",
+        "-o",
+        "PilotEquivalenceAudit.olean",
+        "PilotEquivalenceAudit.lean"
+      ],
+      "olean_sha256": "825a296ace167f37b16a36ee054cc3830ee6e0f305033f30f79921bae2800fd5"
+    }
+  },
+  "axioms_by_declaration": {
+    "Green14Packed.Sweep.stage_eq": [],
+    "Green14Packed.Sweep.pairStage_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.blueWindow_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.expand_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.clip_planes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.overlap_clear": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.redStep_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.redPass_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.allBlue_clear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.almostRed_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.bluePass_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Green14Packed.Sweep.sweep_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "_private.PilotEquivalenceAudit.0.Green14PackedPilot.pilotWindow": [
+      "propext"
+    ],
+    "_private.PilotEquivalenceAudit.0.Green14PackedPilot.pilotExpand": [
+      "propext"
+    ],
+    "_private.PilotEquivalenceAudit.0.Green14PackedPilot.pilotRedPass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "_private.PilotEquivalenceAudit.0.Green14PackedPilot.pilotBluePass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "_private.PilotEquivalenceAudit.0.Green14PackedPilot.pilotSweepSound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "pilot_original_source_sha256": "51851d609e5a67e1624f090e5858fd6e5c6ee21228da7cb60d4b0f684f327ba4",
+  "pilot_prefix_bytes": 2072,
+  "pilot_prefix_sha256": "39e27c4f4d5cf871768be976d9058331de5898a4bc4fc2956beeef9ff7265e4a",
+  "pilot_prefix_verified_verbatim": true,
+  "guarded_pilot_definitions": [
+    "blueWindow",
+    "expand15",
+    "redPass",
+    "bluePass"
+  ],
+  "explicitly_unproved": [
+    "specific lane survival/closure, initial assignment enumeration, iterative runtime agreement/termination, cover of all assignments, BoardObstruction, and the unconditioned H2 theorem"
+  ],
+  "official_checker_run": false,
+  "full_H2_checked": false,
+  "private_runner_sha256": "c8f2758da09eb31be314aa786e527d9f4e0843d58507804a312a06967d175df4"
+}

@@ -1,0 +1,84 @@
+{
+  "window-sound-v2": {
+    "file": "BitWindowSound.lean",
+    "pin": "62a51bec663da8430345951121aeb731e7a7e8a9dc090ef21b36e75bbe5da56f",
+    "guard_types": [
+      "window15_correct",
+      "expand15_correct"
+    ],
+    "axioms": {
+      "window15_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "expand15_correct": [
+        "propext",
+        "Quot.sound"
+      ],
+      "almost_forces": [
+        "propext"
+      ]
+    },
+    "semantic_review": [
+      "The staged native and Lean joins realize allA && shifted(allB), and (almostA && shifted(allB)) || (allA && shifted(almostB)). The proof uses the same 1,2,4,8,12,14 offsets to cover 15 positions.",
+      "AlmostAt permits any one excepted position, including a window in which all 15 bits are already true. Given sound blue bits, a known-false bit at t and some actual red, almost_forces identifies t with the only position able to be red.",
+      "expand15 uses shifts 1,2,4,7; its soundness gives an originating anchor at offset 0..14 for every output set bit. One-way implications suffice for propagating sound forced facts."
+    ],
+    "guarded_source_sha256": "37b4e432cdbbdc5bf784cb79d1a0aaa5e6400bfaf79ba9260f67c4c4573024b2",
+    "receipt_sha256": "287adeb924f39475e236ca91fc83e8af2f554cd1c8afc4f6f2bd0438d27dfd7f",
+    "stdout_sha256": "de1e500ab1ced335d72117dcfe91932586c4fd63e07e65bd92a3d37a700f3d2a",
+    "root_source_exact_prefix_of_compiled_guard": true,
+    "receipt_files_hash_and_sizes_match": true,
+    "terminal_exit_code": 0,
+    "warnings": [],
+    "errors": 0
+  },
+  "lane-geometry-v1": {
+    "file": "LaneGeometry.lean",
+    "pin": "ae62af59ac38ae7424496516cbb14bb325519436ab8121755e07e8046e391bca",
+    "guard_types": [
+      "lowMask_lane",
+      "shiftLeft_lane",
+      "shiftRight_lane"
+    ],
+    "axioms": {
+      "lowMask_lane": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "shiftLeft_lane": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "shiftRight_lane": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "semantic_review": [
+      "For lane < width, point*width+lane < bound*width is equivalent to point < bound. lowMask_lane applies this to the finite anchor mask.",
+      "A right shift by distance*width advances the point exactly and preserves its lane. A left shift zeros the bit for distance>point, otherwise reads the same lane at point-distance.",
+      "progression_lane_index transports an offset inside the packed window to the same lane at start + offset*distance. All bounds involving an actual lane explicitly assume lane<width, which also excludes zero width."
+    ],
+    "guarded_source_sha256": "eddfed0d0eafcdf7f591e3df6d977a7607cab28ccab359248e587709cf0c63e3",
+    "receipt_sha256": "272c9daff28d71b5d3e6d371e24a41bfac0378ff24e9de681137b97e3d582603",
+    "stdout_sha256": "9e1afd5fc71a1ada55d26a4558b80c7e701089e23ce7d6e2eabf3b452b39eafe",
+    "root_source_exact_prefix_of_compiled_guard": true,
+    "receipt_files_hash_and_sizes_match": true,
+    "terminal_exit_code": 0,
+    "warnings": [
+      [
+        "linter.unusedSimpArgs",
+        "This simp argument is unused:"
+      ],
+      [
+        "linter.unusedSimpArgs",
+        "This simp argument is unused:"
+      ]
+    ],
+    "errors": 0
+  },
+  "scope": "Generic arithmetic and propagation-window results only. They do not establish the red-triple rule, all 15-row board coverage, compatible queue repacking, exhaustive learned branch hints, closure on any residual, or H2."
+}

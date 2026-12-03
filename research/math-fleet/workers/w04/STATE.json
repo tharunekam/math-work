@@ -4,7 +4,7 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T14:33:38.970892+00:00",
+  "updated_at": "2026-12-03T14:49:53Z",
   "status": "research_green14_p118_compact_certificates",
   "active_run": {
     "worker": "w04",
@@ -50,7 +50,9 @@
       "kind": "conditional helper",
       "remaining_premise": "Green14P118.BoardObstruction",
       "static_review": "evidence/endpoint-independent-static-review.json",
-      "compiler_status": "Separate root-qualified type/axiom import still running at this checkpoint. BoardObstruction remains unproved."
+      "compiler_status": "Kernel-checked conditional helper: all three compilation/guard stages exit0, actual axioms propext, Classical.choice, Quot.sound. BoardObstruction remains unproved.",
+      "terminal_receipt": "kernel-stage2-20261203T1445/checkout-evidence/endpoint-kernel-receipt.json",
+      "receipt_sha256": "008ab347fd16e7cb9ac1a52d5865c5064fca26fb3b1b7f7e2bbced359a3b085d"
     },
     "native_full_p118": {
       "solver": "CaDiCaL 2.1.2",
@@ -67,10 +69,17 @@
       "report": "lrat-p118-v1/native-result.json",
       "large_trace_archived_to_git": false,
       "source_cap_bytes": 524288,
-      "feasibility": "Direct certificate embedding is far above source cap; backward trim not yet completed."
+      "feasibility": "Native backward trim and complete retained RUP replay passed. This certificate still exceeds source limit by hundreds of times. No full-board kernel check.",
+      "trimmed_rup_additions": 4369465,
+      "trimmed_hints": 137254403,
+      "trimmed_binary_bytes": 559472716,
+      "trimmed_gzip_bytes": 263936673,
+      "trimmed_binary_sha256": "ba9db6242a3fbefccc3a68fd958991969f225d9b22bb25cbcd278e591655f030",
+      "trim_receipt": "kernel-stage2-20261203T1445/lrat-p118-v1/trim-result.json",
+      "trim_receipt_sha256": "64e7159d1af47b0adc64d76bef1010ab37dce97a622015038d04e3ef308e260c"
     },
     "bitparallel": {
-      "kind": "native algorithm prototype, not a Lean proof",
+      "kind": "Native full algorithm prototype plus kernel-checked individual computation batches and generic single-sweep soundness; no full H2 proof.",
       "independent_check": "All 18688 tested fixed assignment lanes agreed with separately enumerated AP constraints on live/dead and forced colors. Both adaptive runs checked every batch independently.",
       "median": {
         "residual": "c118_1152",
@@ -87,10 +96,10 @@
         "native_packed_seconds": 1.082
       },
       "kernel_pilot": "bitparallel-v1/PackedPilot.lean",
-      "kernel_pilot_status": "prepared; not yet run"
+      "kernel_pilot_status": "128-lane actual batch and 8192-lane replicated fixture kernel-checked; exact hashes in checked_helpers. Replication is a scaling experiment, not extra independent search coverage."
     },
-    "next_action": "Measure heterogeneous p118 coverage and branch-selection/packing cost; complete generic propagation and branch-cover soundness before an exact full candidate. Do not extrapolate the wide repeated fixture into full H2 acceptance.",
-    "latest_milestone": "research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/kernel-stage1-20261203T1432/milestone.json",
+    "next_action": "Retain verified research. Do not rerun the unchanged full H2 search: current measured method has no credible official-budget fit. Audit easier eligible W04 targets without overlap; resume H2 only with a materially smaller verified certificate/search route and fresh eligibility checks.",
+    "latest_milestone": "research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/kernel-stage2-20261203T1445/README.md",
     "checked_helpers": {
       "window_helpers": {
         "source": "BitWindowSound.lean",
@@ -153,7 +162,39 @@
         "sweeps": 6,
         "scope": "Original batch replicated 64 times at each point. This tests scaling, not fresh independent search cases.",
         "throughput_gain_vs128": 12.66
+      },
+      "single_sweep": {
+        "source": "kernel-stage2-20261203T1445/PropagationSound.lean",
+        "sha256": "d540a3aa5a0cf4d4dc945f7e1c582c2c2581d101f4ebfd66a12a6673c7015a18",
+        "kernel_exit": 0,
+        "seconds": 5.134,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exact_pilot_equivalence_guard": true,
+        "receipt": "kernel-stage2-20261203T1445/propagation-sound-v1/verified-sweep.json",
+        "receipt_sha256": "12054d5480cbdc58e0b8a326995997a8e40f1ff951ab1dd1535d1cecaf9957b5",
+        "scope": "Generic one-sweep soundness including 108 red distances, 15 blue distances, bounds and every conflict bit. No branch/coverage/BoardObstruction proof."
       }
+    },
+    "survey": {
+      "receipt": "kernel-stage2-20261203T1445/bitparallel-survey-v1/summary.json",
+      "sha256": "7ff3e835bbd2a7fe7a4ca0d45c00ee9e399d16a6945d2d5e32d4b8af171bd39f",
+      "complete_native_residuals": 8,
+      "total_residuals": 924,
+      "splits": 22526,
+      "lanes": 45060,
+      "illustrative_projected_propagation_seconds": [
+        4731,
+        5499
+      ],
+      "official_candidate_seconds": 1800,
+      "illustrative_zlib_hints_bytes": 2184785,
+      "source_limit_bytes": 524288,
+      "forecast_is_lower_bound": false,
+      "full_H2_kernel_checked": false
     }
   },
   "latest_candidate": null,
@@ -198,7 +239,7 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Measure heterogeneous p118 coverage and branch-selection/packing cost; complete generic propagation and branch-cover soundness before an exact full candidate. Do not extrapolate the wide repeated fixture into full H2 acceptance.",
+  "next_action": "Retain verified research. Do not rerun the unchanged full H2 search: current measured method has no credible official-budget fit. Audit easier eligible W04 targets without overlap; resume H2 only with a materially smaller verified certificate/search route and fresh eligibility checks.",
   "publication_route": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
     "status": "not_ready_research",
@@ -473,7 +514,7 @@
     "target_release_commit": "4a10f5f2d112344c4811fb9e67199101e1d53a7a",
     "published_hold_issue": {
       "url": "https://github.com/tharunekam/math-work/issues/33",
-      "title": "HOLD \u2014 W04 checked A242879 H1; competing upstream PR #186884",
+      "title": "HOLD — W04 checked A242879 H1; competing upstream PR #186884",
       "saved_at": "2026-12-03T13:45:45Z",
       "readback": "research/math-fleet/workers/w04/runs/20261203T132945Z-a242879-brave-publication/evidence/issue33-readback.json",
       "saved_in": "signed-in local Brave"
@@ -538,5 +579,15 @@
     }
   ],
   "prior_a242_control_official_checked_commit": "9a90b8053a5053f8b22e399e4c47c2b0593b8af7",
-  "latest_held_target_status": "research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/kernel-stage1-20261203T1432/held-target-status-1417.json"
+  "latest_held_target_status": "research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/kernel-stage1-20261203T1432/held-target-status-1417.json",
+  "latest_foreign_a242_review": {
+    "pr": 186884,
+    "head": "f82de0cdeadff3745ab750c400192dcad3193eb4",
+    "status": "open at 14:39–14:40 UTC; no public check runs/comments/reviews then",
+    "source_sha256": "b049f8f3c6750883adb4b5b022f0c53688ea442303a7f6f64ad9e6d6ac22d153",
+    "local_review": "Independent mathematical replay and stock lint passed; official compiler preparation only.",
+    "review_sha256": "c5a46ae5afa91841864402d902398421fad4a00cd7d53b08ffa05541ce501e54",
+    "attribution": "AlexZander-666; not a W04 submission",
+    "publication_hold": true
+  }
 }
