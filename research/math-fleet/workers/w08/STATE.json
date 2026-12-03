@@ -3,9 +3,9 @@
   "worker_id": "w08",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w08",
-  "updated_at": "2026-12-03T08:53:36Z",
+  "updated_at": "2026-12-03T09:07:38.847301+00:00",
   "active_target": "oeis-a354457",
-  "status": "official_checked_publisher_fix_merged_deployment_pending",
+  "status": "exact_head_official_checked_canonical_publication_pending",
   "active_run": {
     "expires_at": "2026-12-03T10:13:25Z",
     "heartbeat_at": "2026-12-03T08:43:25Z",
@@ -21,10 +21,10 @@
     "scope": "one-proof canonical batch publication"
   },
   "previous_checkpoint": {
-    "commit": "8e1ece7f49db5df8b4d05f53d87a1005f3d9fded",
+    "commit": "47d432ca8622e888d419ff013426468d809eaf59",
     "path": "research/math-fleet/workers/w08/STATE.json",
-    "preserved_exact_blob": "83c87800567bdbf92117ed2638ea16384fa65713",
-    "history": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/history/previous-STATE-8e1ece7f.json"
+    "preserved_exact_blob": "40f736e110b0f6bb7ac3a6df561f8e8d67770619",
+    "history": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/history/previous-STATE-47d432ca.json"
   },
   "completed_results": [
     {
@@ -588,7 +588,7 @@
     "candidate_branch": "oma/batch-a354457",
     "candidate_head": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1",
     "candidate_tree": "bfc214fd857fa9d2541020877e1a52db592bce94",
-    "candidate_head_checker": "Own completed local verdict unavailable; first executor disconnected and subsequent lock acquisition returned 75. Canonical submitted-head CI pending.",
+    "candidate_head_checker": "Official checker accepted the exact local candidate head, with process exit 0 and the three standard axioms.",
     "existing_branch_readiness": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/existing-single-branch-readiness.json",
     "independent_source_review": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/single-head-source-review.json",
     "publication_intent": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/durablepublicationintent.json",
@@ -596,9 +596,9 @@
     "archived_19_file_packet": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/archived-19-file-packet",
     "archived_19_file_A354457_verdict": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/3152506c920db7440af5914a2b169a746038f71b/verdict.json",
     "prior_progress": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/progress.json",
-    "candidate_execution_record": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/a3d851ac1a328e9df0c71d6fa2b1545af716beb1/interruption-and-retry.json",
+    "candidate_execution_record": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/a3d851ac1a328e9df0c71d6fa2b1545af716beb1/retry-20261203T0905Z/provenance.json",
     "eligibility_delta": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/a354457-late-open-pr-delta.json",
-    "local_checked_head": "3152506c920db7440af5914a2b169a746038f71b",
+    "local_checked_head": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1",
     "local_official_verdict": "accepted",
     "source_equivalence_review": "https://github.com/tharunekam/math-work/blob/68f70dfd5ea84699c1f14bf971967b74b1101c2d/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/a3d851ac1a328e9df0c71d6fa2b1545af716beb1/input-equivalence-review.json",
     "publisher_pr_body": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/single-pr-body-ready.md",
@@ -642,9 +642,21 @@
         "new_target_claimed": false,
         "conclusion": "No exact root proof was found at the pinned canonical revision or in the bounded local and identifier-based open-PR checks. Later unlabeled batches may contain these paths. The scout did not develop or compile a proof."
       }
+    },
+    "previous_local_checked_head": "3152506c920db7440af5914a2b169a746038f71b",
+    "previous_candidate_execution_record": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/a3d851ac1a328e9df0c71d6fa2b1545af716beb1/interruption-and-retry.json",
+    "exact_head_verification": {
+      "commit": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1",
+      "tree": "bfc214fd857fa9d2541020877e1a52db592bce94",
+      "verdict": "accepted",
+      "source": "proofs/oeis-a354457.lean",
+      "verdict_path": "verdict.json",
+      "report": "head-check/a3d851ac1a328e9df0c71d6fa2b1545af716beb1/retry-20261203T0905Z/provenance.json",
+      "prior_manifest": "history/previous-ARCHIVE-MANIFEST-47d432ca.json",
+      "superseded_root_verdict": "history/previous-verdict-47d432ca.json"
     }
   },
-  "next_action": "Hold the A354457 marker and release until the signed-in macOS publisher confirms the merged all-author batch check on its installed copy and dry run. The foreground owner retains the existing lease. Continue tracking canonical submission and merge after publisher pickup.",
+  "next_action": "The foreground owner retains the target lease and handles publication and canonical PR/merge verification.",
   "repository": "tharunekam/math-work",
   "historical_results_note": "Pre-existing result entries are preserved as historical records. A fork merge or research merge is not canonical acceptance; this run claims no new canonical merge."
 }
