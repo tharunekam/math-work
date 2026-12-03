@@ -31,13 +31,15 @@ class StarterRetirementTests(TestCase):
             return {f"proofs/old-{n}.lean": "b" * 40 for n in range(RETIRED["proof_count"])}
 
         stack.enter_context(mock.patch.object(publisher, "repo_json", side_effect=read_manifest))
-        stack.enter_context(mock.patch.object(publisher, "git_blob", return_value=b"body"))
+        stack.enter_context(mock.patch.object(publisher, "git_blob", side_effect=lambda _, __, path: (ROOT / path).read_bytes()))
         return stack.enter_context(mock.patch.object(publisher, "batch_diff", side_effect=diff))
 
     def test_retirement_precedes_submission_and_recheck_and_preserves_handoffs(self):
         branch = RETIRED["fork_branch"]
         occupied = "proofs/oeis-a172125.R1.H1.lean"
         handoff = "proofs/oeis-a354457.lean"
+        earlier = set(MANIFEST["retirement"]["conflicting_upstream_prs"])
+        eligible_archive = {row["path"] for row in MANIFEST["files"]} - earlier
         args = SimpleNamespace(math_work=None, oma=None, dry_run=False, formal_conjectures=None, state_dir=None)
         for initial in [None, "ready", *sorted(publisher.RECHECK)]:
             with self.subTest(initial=initial), ExitStack() as stack:
@@ -53,20 +55,20 @@ class StarterRetirementTests(TestCase):
                 patch("fetch_context", return_value=("main", {"targets": {}}, {"head": "d" * 40, "files": {}}))
                 patch("sync_fork_main", return_value={})
                 patch("own_open_paths", return_value=set())
-                guard = patch("competing_batch_paths", return_value={occupied})
+                guard = patch("competing_batch_paths", return_value=earlier)
                 consider = patch("consider_batch", return_value=False)
                 patch("checked_worker_candidates", return_value=[
                     {"path": path, "source": b"public proof", "digest": "e" * 64} for path in [occupied, handoff]])
                 patch("archived_ready", return_value=[])
                 patch("earlier_paths", return_value={})
                 fresh = patch("fresh_checks", return_value=[])
-                publisher.publish(args, None, state)
+                publisher.publish(args, None, state, priority_paths=guard)
 
                 diff.assert_called_once_with(None, FOLLOWUP["canonical_base"], FOLLOWUP["fork_head"])
                 self.assertEqual(consider.call_count, 1)
                 self.assertEqual(consider.call_args.args[3]["branch"], FOLLOWUP["fork_branch"])
                 guard.assert_called_once_with(state)
-                self.assertEqual([row["path"] for row in fresh.call_args.args[4]], [handoff])
+                self.assertEqual({row["path"] for row in fresh.call_args.args[4]}, eligible_archive | {handoff})
                 if initial is None:
                     self.assertNotIn(branch, batches)
                 else:

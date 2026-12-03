@@ -324,23 +324,34 @@ def archived_ready(math_work, main):
     if not tree(math_work, main, [READY]):
         return
     for entry in repo_json(math_work, main, READY)["files"]:
+        yield archive_candidate(math_work, main, str(Path(READY).parent), entry["path"], entry["source"],
+                                entry["sha256"], entry["receipt"], entry["receipt_sha256"])
+
+
+def archive_candidate(math_work, main, directory, path, source, digest, receipt_path, receipt_digest):
+    for name in (source, receipt_path):
+        if not name.startswith(directory + "/") or ".." in Path(name).parts:
+            raise ValueError(f"archived submission data must stay under {directory}")
+    if not SOURCE_PATH.fullmatch(path) or not DIGEST.fullmatch(digest):
+        raise ValueError("invalid archived submission")
+    raw = git_blob(math_work, main, source)
+    receipt = git_blob(math_work, main, receipt_path)
+    if sha256(raw) != digest or sha256(receipt) != receipt_digest:
+        raise ValueError("archive proof or receipt changed")
+    accepted_receipt(receipt, path)
+    return {"path": path, "source": raw, "digest": digest, "worker": None, "receipt_commit": main}
+
+
+def retired_ready(math_work, main):
+    recovery = repo_json(math_work, main, f"{RECOVERY}/manifest.json")
+    if recovery["schema_version"] != 2:
+        return
+    # Retiring a branch prevents replaying its combined PR. Its checked files
+    # remain independent candidates, even when this machine has no old journal.
+    for entry in recovery["files"]:
         path = entry["path"]
-        source = entry["source"]
-        receipt_path = entry["receipt"]
-        digest = entry["sha256"]
-        for name in (source, receipt_path):
-            p = Path(name)
-            if not name.startswith("verification/oma-publication/") or ".." in p.parts:
-                raise ValueError("archived submission data must stay under verification/oma-publication")
-        if not SOURCE_PATH.fullmatch(path) or not DIGEST.fullmatch(digest):
-            raise ValueError("invalid archived submission")
-        raw = git_blob(math_work, main, source)
-        receipt = git_blob(math_work, main, receipt_path)
-        if sha256(raw) != digest or sha256(receipt) != entry["receipt_sha256"]:
-            raise ValueError("archive proof or receipt changed")
-        accepted_receipt(receipt, path)
-        yield {"path": path, "source": raw, "digest": digest, "worker": None,
-               "receipt_commit": main}
+        yield archive_candidate(math_work, main, RECOVERY, path, f"{RECOVERY}/{path}", entry["sha256"],
+                                f"{RECOVERY}/{entry['rerun_receipt']}", entry["rerun_receipt_sha256"])
 
 
 def make_checker(oma, canonical, folder):
@@ -440,7 +451,7 @@ def prepare_batch(oma, base, accepted, state_dir):
     body += "| File | Problem | Lease |\n|---|---|---|\n"
     body += "\n".join(f"| `{path}` | {SITE}/p/{Path(path).stem} | none |" for path in files) + "\n"
     return {"branch": branch, "base": base, "head": head, "files": files, "title": title,
-            "body": body, "published": False, "next_attempt": 0,
+            "body": body, "published": False, "status": "ready", "next_attempt": 0,
             "worker_sources": {path: {"worker": row["worker"], "digest": row["digest"], "folder": row["folder"]}
                                for path, row in accepted.items() if row["worker"]}}
 
@@ -499,7 +510,8 @@ def worker_batch_authorized(math_work, entry):
     return True
 
 
-def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_submit, open_paths=()):
+def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_submit, open_paths=(),
+                   priority_paths=None):
     branch, head = entry["branch"], entry["head"]
     pr = existing_pr(branch)
     if not record_status(entry, upstream["files"], pr):
@@ -536,7 +548,8 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
         return False
     # A worker check or provider retry may have taken minutes. Refresh all
     # authors' open batches before publishing the ref, and again after a push.
-    if set(entry["files"]).intersection(competing_batch_paths(state)):
+    priority_paths = priority_paths or competing_batch_paths
+    if set(entry["files"]).intersection(priority_paths(state)):
         entry["status"] = "overlapping_pr"
         return False
     if tip is None:
@@ -554,7 +567,7 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
         if pr:
             record_status(entry, upstream["files"], pr)
             return False
-        if set(entry["files"]).intersection(competing_batch_paths(state)):
+        if set(entry["files"]).intersection(priority_paths(state)):
             entry["status"] = "overlapping_pr"
             return False
     entry.update(status="checking_pr_response", next_attempt=int(time.time()) + INTERVAL)
@@ -611,7 +624,7 @@ def publisher_graphql(query, **variables):
     return response["data"]
 
 
-def open_competing_batches():
+def open_competing_batches(updated_since=None):
     # Search caps each filter at 1,000 results. Split dense creation-time
     # windows before paginating; both halves are inclusive and disjoint.
     def date(seconds):
@@ -620,11 +633,18 @@ def open_competing_batches():
     windows = [(0, int(time.time()))]
     batches, seen = {}, set()
     initial_count = None
+    search = BATCH_SEARCH
+    if updated_since:
+        # Changed-file counts require a Git diff on the API server. The local
+        # Git index only needs identities for recently changed PRs.
+        search = search.replace(" changedFiles", "")
     while windows:
         start, end = windows.pop()
         query = (f'repo:{UPSTREAM} is:pr is:open base:main in:title "[batch]" '
                  f'created:{date(start)}..{date(end)} sort:created-asc')
-        page = publisher_graphql(BATCH_SEARCH, filter=query)["search"]
+        if updated_since:
+            query += f" updated:>={updated_since}"
+        page = publisher_graphql(search, filter=query)["search"]
         count = page["issueCount"]
         if type(count) is not int or count < 0 or not isinstance(page.get("nodes"), list):
             raise Unavailable("invalid GitHub open-batch search response")
@@ -662,7 +682,7 @@ def open_competing_batches():
             if not cursor or cursor in cursors or len(numbers) >= count:
                 raise Unavailable("GitHub returned incomplete open-batch pagination")
             cursors.add(cursor)
-            page = publisher_graphql(BATCH_SEARCH, filter=query, cursor=cursor)["search"]
+            page = publisher_graphql(search, filter=query, cursor=cursor)["search"]
         if len(numbers) != count:
             raise Unavailable("GitHub returned an incomplete open-batch inventory")
     if len(seen) != initial_count:
@@ -747,6 +767,59 @@ def collect_competing_batch_paths(state):
                 "identity": batch_identity(pr), "paths": sorted(path for path in paths if SOURCE_PATH.fullmatch(path)),
             }
     return {path for number in batches for path in cache[str(number)]["paths"]}
+
+
+class GitBatchPriority:
+    """Use upstream's Git path index and refresh PRs updated during a run."""
+
+    def __init__(self, oma, canonical, state_dir):
+        self.oma = oma
+        self.canonical = canonical
+        self.state_dir = state_dir
+        self.repo = state_dir / "batch-index"
+        self.paths = set()
+        self.since = None
+
+    def open_paths(self, state):
+        previous = self.since
+        since = (dt.datetime.now(dt.UTC) - dt.timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if not (self.repo / ".git").is_dir():
+            self.repo.mkdir(parents=True, exist_ok=True)
+            git(self.repo, "init", "--quiet")
+            git(self.repo, "remote", "add", "origin", f"https://github.com/{UPSTREAM}.git")
+            objects = git_text(self.oma, "rev-parse", "--path-format=absolute", "--git-path", "objects")
+            (self.repo / ".git/objects/info/alternates").write_text(objects + "\n")
+        if git_text(self.repo, "remote", "get-url", "origin") != f"https://github.com/{UPSTREAM}.git":
+            raise Unavailable("the batch index has an unexpected origin")
+
+        with tempfile.TemporaryDirectory(dir=self.state_dir, prefix="batch-paths-") as tmp:
+            scratch = Path(tmp)
+            queue = scratch / "queue.tsv"
+            if previous:
+                changed = open_competing_batches(updated_since=previous)
+                queue.write_text("".join(f"{n} {(pr.get('author') or {}).get('login', '-')} {pr['createdAt']}\n"
+                                         for n, pr in sorted(changed.items())))
+            library = scratch / "batch_lib.sh"
+            library.write_bytes(git_blob(self.oma, self.canonical, "tools/batch_lib.sh"))
+            script = """
+source "$1" || exit
+WS=$2 REPO=$3
+queue=$4 output=$5
+[[ -f $queue ]] || list_open_batches "$queue" || exit
+build_open_paths "$queue" "$output" || exit
+[[ ! -e $output.partial && ! -s $output.missing ]]
+"""
+            env = dict(os.environ, BATCH_LIST_SECONDS="600", BATCH_MAP_SECONDS="900")
+            coreutils = Path("/opt/homebrew/opt/coreutils/libexec/gnubin")
+            if coreutils.is_dir():
+                env["PATH"] = str(coreutils) + os.pathsep + env["PATH"]
+            out = scratch / "paths.tsv"
+            run("bash", "-uo", "pipefail", "-c", script, "oma-batch-paths", str(library), str(self.repo),
+                UPSTREAM, str(queue), str(out), timeout=1600, env=env)
+            self.paths.update(path for line in out.read_text().splitlines()
+                              if SOURCE_PATH.fullmatch(path := line.partition("\t")[0]))
+        self.since = since
+        return self.paths.copy()
 
 
 def own_open_paths(math_work, archive_ref, state, active_batches):
@@ -838,7 +911,7 @@ def sync_fork_main(oma, canonical, dry_run):
     return {"status": "current" if after == canonical else "retry", "head": after, "upstream": canonical}
 
 
-def publish(args, state_file, state):
+def publish(args, state_file, state, priority_paths=None):
     main, control, upstream = fetch_context(args)
     load_starter_batches(args.math_work, args.oma, main, state["batches"])
     state.pop("error", None)
@@ -846,14 +919,17 @@ def publish(args, state_file, state):
         state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
     except Unavailable as error:
         state["fork_main"] = {"status": "retry", "error": str(error)}
+    for batch in state["batches"].values():
+        batch.setdefault("status", "ready")
     batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
+    priority_paths = priority_paths or GitBatchPriority(args.oma, upstream["head"], args.state_dir).open_paths
     open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
-    open_paths.update(competing_batch_paths(state))
+    open_paths.update(priority_paths(state))
     sent = False
     for batch in batches:
         try:
             sent = consider_batch(args.math_work, args.oma, upstream, batch, state_file, state,
-                                  not args.dry_run and not sent, open_paths) or sent
+                                  not args.dry_run and not sent, open_paths, priority_paths) or sent
         except (Unavailable, ValueError, KeyError) as error:
             if time.time() >= batch["next_attempt"]:
                 failure(batch, error)
@@ -865,6 +941,7 @@ def publish(args, state_file, state):
     active_targets = {target for target, entry in control["targets"].items() if target_reserved(entry)}
     candidates = {}
     sources = (*checked_worker_candidates(args.math_work, control), *archived_ready(args.math_work, main),
+               *retired_ready(args.math_work, main),
                *recheck_candidates(args.oma, batches))
     for row in sources:
         path, raw = row["path"], row["source"]
@@ -892,7 +969,8 @@ def publish(args, state_file, state):
         state["batches"][batch["branch"]] = batch
         write_json(state_file, state)
         try:
-            consider_batch(args.math_work, args.oma, fetch_upstream(args.oma), batch, state_file, state, True, open_paths)
+            consider_batch(args.math_work, args.oma, fetch_upstream(args.oma), batch, state_file, state,
+                           True, open_paths, priority_paths)
         except (Unavailable, ValueError, KeyError) as error:
             failure(batch, error)
 

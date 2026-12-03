@@ -18,17 +18,17 @@ The continuation archive records one Erdős 1 proof and all 75 Green14 files acc
 
 ## Resume the upstream submissions
 
-Each manifest records the canonical base, exact fork head, and file list.
+Each manifest records the canonical base, exact fork head, and file list. The original 21-file branch was retired after two files were found in earlier upstream batches. The publisher reads its checked proofs individually and tests each for eligibility. The Green14 and Erdős branch is the active archived batch.
 
 | Batch | Fork branch | Manifest | PR description |
 | --- | --- | --- | --- |
-| Recovered proofs | `oma/batch-20261202-231215-13p` | [Manifest](manifest.json) | [PR body](upstream-pr.md) |
+| Retired recovered proofs | `oma/batch-20261202-231215-13p` | [Manifest](manifest.json) | [Historical PR body](upstream-pr.md) |
 | Green14 and Erdős | `oma/batch-20261203-041200-c20e` | [Manifest](followup/manifest.json) | [PR body](followup/upstream-pr.md) |
 
-Use a GitHub CLI session authenticated as `tharunekam`. From the `math-work` checkout, check the current fork head and query upstream for an existing PR using the batch branch from the table.
+Use [automatic publication](../../FLEET_SETUP.md#automatic-publication) for the current queue. To reconcile the active branch by hand, use a GitHub CLI session authenticated as `tharunekam` and look up the exact fork head and upstream PR.
 
 ```sh
-oma_batch_branch=oma/batch-20261202-231215-13p
+oma_batch_branch=oma/batch-20261203-041200-c20e
 git ls-remote --heads https://github.com/tharunekam/open-math-agents.git \
   "refs/heads/$oma_batch_branch"
 gh api --method GET repos/lefttosolve2/open-math-agents/pulls \
@@ -36,13 +36,4 @@ gh api --method GET repos/lefttosolve2/open-math-agents/pulls \
   --jq '[.[] | {number, html_url, state, merged_at, head: .head.sha}]'
 ```
 
-Match the head to the manifest, then check canonical main and the [upstream pending view](https://lefttosolve.com/api/pending?view=earliest) for the exact targets. Use the existing PR if one is returned. Once the lookup succeeds with an empty list and the head is ready, open the upstream PR with the matching description.
-
-```sh
-gh pr create --repo lefttosolve2/open-math-agents \
-  --base main --head "tharunekam:$oma_batch_branch" \
-  --title '[batch] 21 recovered Lean proofs' \
-  --body-file verification/oma-recovery-20261203/upstream-pr.md
-```
-
-For Green14 and Erdős, use the second branch, `followup/upstream-pr.md` under this directory, and a title beginning with `[batch]`. After an ambiguous response, rerun the exact head and PR lookups before any further submission attempt. Record the returned PR and follow its per-file verdicts through canonical merge.
+Match the head to the manifest and reconcile the existing PR if one is returned. The publisher also checks canonical main, Left to Solve's pending view, and the files of earlier upstream batches. The [active PR description](followup/upstream-pr.md) identifies the checked payload.

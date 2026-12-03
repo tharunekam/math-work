@@ -3,6 +3,7 @@
 from contextlib import ExitStack
 import hashlib
 import importlib.util
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from pathlib import Path
 from unittest import TestCase, main, mock
@@ -71,6 +72,44 @@ class BatchPriority(TestCase):
         self.latin = batch(183710, LATIN_BATCH, "IvanWest33", "bb55b7fcdfad713a2d1be13dddc6571d4efd3686",
                            "  [BATCH] 9 files: 5 MO direct proofs + 4 closing step proofs")
         self.oeis = batch(185742, OEIS_BATCH, "green-notes", "b49e8d83862ea50dabc67a4fcd2222a2a427fdba")
+
+    def test_git_index_reads_changed_batches_and_rejects_partial_map(self):
+        library = f"""
+list_open_batches() {{ printf '183710 other 2026-12-02T00:00:00Z\\n' > "$1"; }}
+build_open_paths() {{
+    case $(cut -d' ' -f1 "$1") in
+        183710) printf '{LATIN}\\t183710\\n' > "$2" ;;
+        185742) printf '{A172125}\\t185742\\n' > "$2" ;;
+        *) touch "$2.partial" ;;
+    esac
+}}
+""".encode()
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "batch-index/.git").mkdir(parents=True)
+            index = publisher.GitBatchPriority(root, "a" * 40, root)
+            with mock.patch.object(publisher, "git_text", return_value=f"https://github.com/{publisher.UPSTREAM}.git"), \
+                    mock.patch.object(publisher, "git_blob", return_value=library), \
+                    mock.patch.object(publisher, "open_competing_batches", side_effect=[{185742: self.oeis}, {1: self.oeis}]):
+                self.assertEqual(index.open_paths({}), {LATIN})
+                self.assertEqual(index.open_paths({}), {LATIN, A172125})
+                with self.assertRaises(publisher.Unavailable):
+                    index.open_paths({})
+
+    def test_prepared_batch_starts_ready(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            publisher.git(root, "init", "--quiet")
+            publisher.git(root, "config", "user.name", "Publisher test")
+            publisher.git(root, "config", "user.email", "test@example.com")
+            publisher.git(root, "commit", "--quiet", "--allow-empty", "-m", "Test base")
+            base = publisher.checkout_commit(root, "HEAD")
+            raw = b"Lean source fixture\n"
+            batch = publisher.prepare_batch(root, base, {A354457: {
+                "worker": None, "digest": publisher.sha256(raw), "source": raw,
+            }}, root)
+            self.assertEqual(batch["status"], "ready")
+            self.assertEqual(publisher.git_blob(root, batch["head"], A354457), raw)
 
     def test_opaque_titles_both_batches_and_cache(self):
         self.assertEqual((len(LATIN_BATCH), len(OEIS_BATCH)), (9, 20))
@@ -199,15 +238,16 @@ class BatchPriority(TestCase):
             patch("load_starter_batches", side_effect=lambda *args: args[-1].update({starter["branch"]: starter}))
             patch("sync_fork_main", return_value={})
             patch("own_open_paths", return_value=set())
-            patch("competing_batch_paths", return_value=set(LATIN_BATCH + OEIS_BATCH))
+            priority = patch("competing_batch_paths", return_value=set(LATIN_BATCH + OEIS_BATCH))
             patch("existing_pr", return_value=None)
             patch("checked_worker_candidates", return_value=[])
             patch("archived_ready", return_value=[])
+            patch("retired_ready", return_value=[])
             patch("git", side_effect=lambda *argv: next(contents[k] for k, oid in files.items() if oid == argv[-1]))
             patch("earlier_paths", return_value={})
             fresh = patch("fresh_checks", return_value={})
             post = patch("create_pr")
-            publisher.publish(args, None, state)
+            publisher.publish(args, None, state, priority_paths=priority)
         self.assertEqual(starter["status"], "overlapping_pr")
         self.assertEqual({r["path"] for r in fresh.call_args.args[4]}, set(paths) - {LATIN, A172125})
         post.assert_not_called()
