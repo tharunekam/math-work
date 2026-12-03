@@ -20,9 +20,12 @@
   "new_pr_created": false,
   "publisher_ready_created": false,
   "publisher_ready_reason": "Existing PR177886 must be repaired in place. Automatic publisher does not implement same-PR repair and recognizes only path and sha256 markers.",
-  "ownership": "Fresh worker15/target3 fences acquired after previous owner released. Final lease release is recorded separately in coordination-closeout.json.",
+  "ownership": "This run acquired fresh worker15/target3 fences after prior release, then finished and released both leases. See coordination-closeout.json for exact CAS and readback receipts.",
   "write_attempts": "repair-attempt-receipt.json",
   "repair_instructions": "repair/README.md",
   "proof_bytes_unchanged": true,
-  "external_action_required": "Use an authenticated Git or GitHub integration capable of transferring the verified commit, with fresh valid coordination fences and exact existing-head readback. Update only the existing PR branch by a normal fast-forward; record the actual new PR head and continue canonical batch tracking."
+  "external_action_required": "Use an authenticated Git or GitHub integration capable of transferring the verified commit, with fresh valid coordination fences and exact existing-head readback. Update only the existing PR branch by a normal fast-forward; record the actual new PR head and continue canonical batch tracking.",
+  "leases_released": true,
+  "official_record_commit": "3af71711a48d717e2580aaf9152a938b604450b7",
+  "lease_release_commit": "77dae99a7a9a2afc6b4383a37143a50ca2cb1861"
 }
