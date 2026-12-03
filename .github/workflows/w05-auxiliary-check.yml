@@ -1,0 +1,55 @@
+name: w05 pinned auxiliary Lean checks
+on:
+  push:
+    branches: [research/math-fleet/w05]
+    paths:
+      - .github/workflows/w05-auxiliary-check.yml
+      - research/math-fleet/workers/w05/runs/20261203-254f0766-brave-finish/HOSTED_CHECK_REQUEST.json
+permissions:
+  contents: read
+concurrency:
+  group: w05-pinned-auxiliary-checks
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w05'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the exact research commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Get the pinned Mathlib cache
+        working-directory: formal
+        run: lake exe cache get
+      - name: Check exact sources and record their axioms
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          w05_run="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w05/runs/20261203-254f0766-brave-finish"
+          python3 "$w05_run/resume-root/hosted_aux_check.py" --run-root "$w05_run" --formal-root "$GITHUB_WORKSPACE/formal" --results "$GITHUB_WORKSPACE/results"
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w05-auxiliary-lean-receipts
+          path: results/
+          if-no-files-found: warn

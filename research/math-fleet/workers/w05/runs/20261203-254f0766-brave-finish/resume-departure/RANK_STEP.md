@@ -21,3 +21,13 @@ Let a≥B be an actual coin, and let E be a set of q≥1 distinct powers of two 
 By induction on q, if every fixed progression meets arbitrarily large ranks at least H, then for every 0≤q<H and every such E, R(a+sum E) is exactly a together with E. This includes the previously studied stabilized-gcd-one branch at height H and, more generally, applies with the minimum typical class height H₀. The independent transport argument of the bounded-basis worker also gives this mask consequence. It does not require any assumption of binary behavior for an arbitrary large total x in the more general single-step result above.
 
 Thus for two actual large coins X,Y, the number d=Y−X cannot be the signed sum of distinct binary powers <B with fewer than H positive and fewer than H negative terms, since X+sum(positive terms) and Y+sum(negative terms) would be distinct prescribed optima of the same sum. If X or Y equals B, all these small terms are still strictly below the large denominations, ensuring the two multisets differ.
+
+## Every first failure is an ordinary binary carry in the predecessor optimum
+
+In the general single-step theorem remove the assumption that Q is absent from U=R(x), while keeping m=f(x)≥1, x≥2^m Q, the full coin chain Q,…,2^m Q, N=x+Q and f(N)≤m. If f(N+tQ)>m has a first solution, then t=2^j−1 with 1≤j≤m. Moreover U contains all powers Q,…,2^{j−1}Q and
+
+    R(N) = U minus one of each Q,…,2^{j−1}Q plus one 2^jQ.
+
+Indeed the preceding first-failure proof through the contradiction for z>0 is identical, leaving z=0 and t=2^j−1. The rank at the failing point is m+1. The candidate U with an extra 2^jQ also has length m+1 and exactly that sum. Therefore it equals the unique optimum there, and the forced lower j powers belong to U (the appended coin is different). Deleting them gives an optimal representation of N, proving the displayed equality by uniqueness. All operations are multiset operations.
+
+Consequently any coin in R(N) absent from U and outside the list of higher grid powers 2Q,…,2^mQ prevents a failure at every t. For example, if a new denomination O appears in R(N) while N−Q<O and O>B≥2^mQ, the whole grid beginning at N has rank at most f(N−Q). This version applies whether or not the predecessor optimum contains Q. If N strictly shortens the old optimum using only earlier denominations, then f(N)≤f(N−Q) follows by appending Q to the previous old optimum, provided that previous optimum only uses old denominations.
