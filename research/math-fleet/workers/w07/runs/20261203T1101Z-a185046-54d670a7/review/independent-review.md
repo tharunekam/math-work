@@ -1,0 +1,26 @@
+# Independent review of oeis-a185046.R2.H1
+
+The 488,580-byte Lean proof has SHA-256 `a6efbeb54e639be659b9a30ac510c48038b6364e783c4a06c2ecb9d2c2fa37e9`. The source and certificate review passed. The official checker run was still in progress when this record was written.
+
+## Statement and provenance
+
+`OMA.solution` directly has the type `OMA.R_oeis_a185046_R2.H1`. The original H1 quantifies over every odd natural number $m\leq5{,}000{,}001$ that differs from every natural cube. It concludes that primes $p,q$ exist with $m+2q=p^3$. The hypothesis permits $q=2$, as illustrated by $23+2\cdot2=3^3$. The original reduction also requires H2 to prove the unbounded conjecture.
+
+The local copies of the statement and reduction reproduce the upstream Git blob IDs `58894b2e22681a0f95a2e265c2384c74cf9b3e5b` and `f7eea5b7f2662939a042810c8092122d6c5454df`, respectively. @perturbedmuffin reported this entire finite bound in reduction PR #132550. This submission formalizes that existing finite computation.
+
+The production manifest has SHA-256 `4786a65f6d5bbf7e8fa8e9764ef342859735a85acf40f28bdd9e331002feabac`. I reconstructed the proof byte for byte from the seven manifest parts and the one canonical reduction import. Inspection found no new axioms, admitted proof steps, native decisions, unsafe declarations, custom elaborators or reference to the unbounded theorem. The source enables only the recursion-depth and heartbeat settings. Its concrete equalities use `decide +kernel`.
+
+## Arithmetic and coverage
+
+- **Dense witnesses.** The valid mask requires $j<\min(32768,\mathit{top}-1)$, so $q=\mathit{top}-j\geq2$ even with truncated natural subtraction. For each odd witness prime $p\leq503$, the upper bound is $q\leq(503^3-1)/2=63{,}631{,}763$. A composite $q$ would have a prime least factor $d$ with $d^2\leq q$, hence $d\leq7976$. The sorted trial list includes each such prime. The periodic strike has the appropriate residue and covers through $j=\mathit{top}-d^2$ inclusively. The proof uses oddness and the lower bound on $q$ to recover the exact additive identity without truncation.
+- **Sparse witnesses.** I decoded the source's two prefix codes and its prime lookup, including their conditional dispatch. All 100,661 distinct indices yielded prime $p,q$ and exactly $m+2q=p^3$ under separate integer arithmetic and primality checks. I also recomputed all 1,221 block coprimalities and divisibilities, all 64 large-tier wheel coprimalities and all four small-tier divisibilities from the embedded integers. The 99,559 small-tier and 1,102 large-tier witnesses each satisfy the strict square bound used by the least-factor argument. The largest observed $q$ was 885,119,542,231. The Lean decoder checks the additive identity for every entry, which rules out spurious equality from truncated subtraction or integer division.
+- **Cubes and block boundaries.** The source inserts exactly the odd cubes with roots from 1 through 169. The cube branch constructs the root algebraically. For every admissible input, $m=2i+1$ gives $0\leq i\leq2{,}500{,}000$. Quotient and remainder by 32,768 recover the correct block and offset. I checked the 77 leaves for block numbers 0 through 76. The first 76 blocks have length 32,768 and the last has length 9,633, including index 2,500,000.
+- **Independent replay.** For every in-range bit I compared the source's dense sieve formula against an independently constructed Eratosthenes prime table. All 77 comparisons were exact. The dense masks contain 2,399,269 indices, including 14 cubes. The sparse data supplies 100,661 further noncubes. There are 85 cubes, giving 2,499,916 covered noncubes and zero unaccounted-for indices. The inclusive endpoint has the witness $5{,}000{,}001+2\cdot276{,}220{,}883=823^3$.
+
+## Checker evidence
+
+The minimal-import sparse test `lucas/TierFull503.lean` has SHA-256 `e76db5d96c475f04153697174b8df06a1cd13971dbd878350002289512930a8f`. I compared its nonblank source lines with the sparse production part after excluding imports and diagnostic commands. They match. Its exit status was zero, its axiom report listed `propext`, `Classical.choice` and `Quot.sound`, and the resource receipt recorded 173.41 seconds and 5,887,712 KiB peak RSS. The first dense test `Numeric503W32768.lean` also exited zero. Its diagnostic log attributes 8.69 seconds to type checking, and the resource receipt records 1,900,760 KiB peak RSS. These two checks cover components.
+
+The exact finite proof's official checker receipt is `receipts/20261203T115355Z/checker-receipt.json` under the A185046 work directory. Its initial state bound the source digest and both upstream blobs above to checker revision `a863f1f4d19cd28d108a7c9d19934c556da2caff`, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, and Lean 4.33.1. The final result is pending.
+
+The independent replay program and its per-block output are preserved alongside this report as `independent_replay.py` and `independent-replay.json`. Running `python independent_replay.py` requires NumPy and SymPy. The program reads certificate bytes from the assembled proof and performs its checks without any producer code or ordinary replay outputs.

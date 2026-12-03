@@ -1,0 +1,10 @@
+theorem OMA.solution : OMA.R_oeis_a185046_R2.H1 := by
+  refine A185046.from_blocks A185046.otherMask
+    (A185046.denseMask_sound A185046.densePSpec A185046.trialDComplete A185046.trialSorted)
+    ?_ A185046.denseBlocks
+  intro start j h
+  have bits : (A185046.cubeMask start).testBit j ∨ (A185GCD.mask start A185046.width).testBit j := by
+    simpa only [A185046.otherMask, Nat.testBit_or, Bool.or_eq_true] using h
+  rcases bits with h | h
+  · exact Or.inl (A185046.cubeMask_sound h)
+  · exact Or.inr (A185GCD.sound h)

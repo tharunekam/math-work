@@ -1,0 +1,35 @@
+namespace A185046
+
+noncomputable def width : ℕ := 32768
+
+noncomputable def ones (w : ℕ) : ℕ := (1 <<< w) - 1
+
+noncomputable def period (w d : ℕ) : ℕ := ones (d * ((w + d - 1) / d)) / ones d
+
+noncomputable def strike (w top d mask : ℕ) : ℕ :=
+  let proposed := mask <<< (top % d)
+  if top - d*d + 1 < w then proposed &&& ones (top-d*d+1) else proposed
+
+noncomputable def strikes (w top : ℕ) : List (ℕ × ℕ) → ℕ
+  | [] => 0
+  | (d, mask) :: rest =>
+    if d*d ≤ top then strike w top d mask ||| strikes w top rest else 0
+
+noncomputable def survivors (start p : ℕ) (table : List (ℕ × ℕ)) : ℕ :=
+  let top := (p^3 - 1) / 2 - start
+  let valid := ones (min width (top-1))
+  valid ^^^ (valid &&& strikes width top table)
+
+noncomputable def unionFor (start : ℕ) (table : List (ℕ × ℕ)) : List ℕ → ℕ
+  | [] => 0
+  | p :: rest => survivors start p table ||| unionFor start table rest
+
+noncomputable def trialTable : List (ℕ × ℕ) := trialDs.map (fun d => (d, period width d))
+
+noncomputable def denseMask (start : ℕ) : ℕ := unionFor start trialTable densePs
+
+noncomputable def coveredBlock (start other : ℕ) : Bool :=
+  let valid := ones (min width (2500001-start))
+  ((denseMask start ||| other) &&& valid) == valid
+
+end A185046
