@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T08:54:09Z",
-      "op": "heartbeat",
-      "revision": 1036,
-      "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
-      "target": null,
-      "worker": "w03"
-    },
-    {
       "at": "2026-12-03T08:54:24Z",
       "op": "record",
       "revision": 1037,
@@ -815,9 +807,17 @@
       "run_id": "w07-20261203-54d670a7-a265733-finish",
       "target": "oeis-a292570.R1.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-12-03T10:53:06Z",
+      "op": "record",
+      "revision": 1136,
+      "run_id": "w07-20261203-54d670a7-a265733-finish",
+      "target": "oeis-a292570.R1.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 1135,
+  "revision": 1136,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5059,7 +5059,52 @@
         "worker_generation": 16
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a292570.R1.H1.lean",
+            "proof_sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+            "target_id": "oeis-a292570.R1.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/review/final-verdict.json",
+            "reviewer_id": "codex-independent-a292570-final-review-54d670a7",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+            "head_sha": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
+            "proof_sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/checker-receipt.json",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/verdict.json"
+          },
+          "prerequisite": {
+            "blob": "5d225c5b30b11e79ee6a1dfec9b54d2ed47b0177",
+            "path": "reductions/oeis-a292570.R1.lean",
+            "verified_main": "046b32a820cf98ee1e2fcd91ce8d3ca2dfc50d3e"
+          },
+          "scope": "Exact finite A292570 R1 H1: every pandigital N < 10^10 has a pandigital partner M < 10^10 with pandigital sum. The sum may have eleven digits. All 3265920 inputs covered. H2 and the unbounded root are outside this result."
+        },
+        "owner": "w07",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T10:53:06Z"
+      }
     },
     "oeis-a302920": {
       "generation": 1,
@@ -6680,7 +6725,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T10:52:04Z",
+  "updated_at": "2026-12-03T10:53:06Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
