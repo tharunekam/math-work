@@ -7,3 +7,9 @@ Twenty-one files were prepared for an upstream batch. Two proofs have earlier op
 The [fork archive](https://github.com/tharunekam/math-work/tree/archive/oma-fork-main-20261202) holds 653 files, including 115 Lean files. The [open-PR archive](https://github.com/tharunekam/math-work/tree/archive/open-prs-20261202) preserves the exact submitted snapshots of 76 upstream PRs as of December 2.
 
 For the mathematical statements, exact sources, and stronger independent verification, see [A172125 H1](../../research/oeis-a172125.R1.H1), [A261177 H2](https://github.com/tharunekam/math-work/tree/6063e032f7f6fee11f35351801d46bf40488e332/oeis-a261177), and [A354457](../oeis-a354457/20261202-e63cbe13d461).
+
+## Upstream batch
+
+The 21-file batch is staged on the submission fork at commit [b20ac3b8c3](https://github.com/tharunekam/open-math-agents/commit/b20ac3b8c337f53a464f53d3f47913d388bc8078). The manifest identifies its base, branch, and files. This batch includes A354457, A172125 H1, and A261177 H2, each of which passed a fresh local kernel check during this recovery.
+
+At 01:34 UTC on December 3, GitHub returned HTTP 502 during upstream PR creation. The subsequent lookup found zero PRs for the batch branch. Look up the batch branch in the [upstream repository](https://github.com/lefttosolve2/open-math-agents/pulls) before retrying a timed-out submission.
