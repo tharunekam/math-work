@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T14:30:46.597742Z",
-      "op": "take",
-      "revision": 1295,
-      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
-      "target": "mo-503885",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T14:30:55.449904Z",
       "op": "reconcile_publish",
       "revision": 1296,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203-brave-a242879-3a0c62df",
       "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T16:16:22Z",
+      "op": "record",
+      "revision": 1395,
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
+      "target": "oeis-a113917.R1.H2.R1.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 1394,
+  "revision": 1395,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4517,35 +4517,69 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "ff8d2d4a5e5a209facf3d56ed3fa6c32786a5c2e",
-            "kind": "research",
-            "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/candidate/oeis-a113917.R1.H2.R1.H1.lean",
+            "head_sha": "aa3a56f2db541ecdc37386e4672992f45fdd1de0",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
             "proof_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
             "target_id": "oeis-a113917.R1.H2.R1.H1"
           },
-          "candidate_bytes": 395105,
-          "canonical_accepted": false,
-          "desk_status": "Assignment endpoint returned not_found_or_solved; canonical proof absent and exact live step unsolved in independently saved receipt.",
+          "base_sha": "ac076b127c02829afe6a2a68c83e51a0d71b34bf",
+          "bundle": {
+            "bytes": 145898,
+            "ref": "https://github.com/tharunekam/math-work/blob/eba0310f2392644f9995bfde4cd3cf7ae7c9b818/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/git/oeis-a113917.R1.H2.R1.H1-ac076.bundle",
+            "sha256": "752e0a806c8efb149b966657729beed4f9885ae349c1851fb6d6d0ea443fa7de"
+          },
           "external_lease": null,
-          "independent_source_review": {
-            "kernel_acceptance": false,
-            "report_ref": "https://github.com/tharunekam/math-work/blob/ff8d2d4a5e5a209facf3d56ed3fa6c32786a5c2e/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/independent/grouped-audit.json",
+          "independent_review": {
+            "official_review_ref": "https://github.com/tharunekam/math-work/blob/4431ce07fba4ccd8e77dbfe9ee3e4686596cbea7/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/independent/official-review.json",
+            "proof_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/eba0310f2392644f9995bfde4cd3cf7ae7c9b818/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/independent/publication-binding-review.json",
+            "reviewer_id": "/root/publication_audit",
             "verdict": "pass"
           },
-          "pr_url": null,
-          "previous_full_attempts": "Original source default and -j2 both ended SIGKILL without a Lean verdict. Grouped version preserves all certificate values, 256 part checks and 255 connecting nodes.",
-          "public_claim": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
-          "remaining": "Run the unchanged official checker under the same exclusive runtime lock; if accepted bind exact checked bytes to clean latest-main submission commit, refresh eligibility, and publish one canonical batch PR.",
-          "scope": "Exact base-six all-orbit greatest-value hypothesis; no claim for base seven or higher bases.",
-          "static_lint": {
-            "ok": true,
-            "report_ref": "https://github.com/tharunekam/math-work/blob/ff8d2d4a5e5a209facf3d56ed3fa6c32786a5c2e/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/candidate/lint.json"
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/4431ce07fba4ccd8e77dbfe9ee3e4686596cbea7/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/official/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
           },
-          "status": "grouped_candidate_independently_reviewed_waiting_for_exclusive_official_checker"
+          "official_local": {
+            "checker_revision": "f708c6717880edbf799350a04cad219a45585209",
+            "command_ref": "https://github.com/tharunekam/math-work/blob/4431ce07fba4ccd8e77dbfe9ee3e4686596cbea7/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/official/command-receipt.json",
+            "head_sha": "aa3a56f2db541ecdc37386e4672992f45fdd1de0",
+            "proof_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/eba0310f2392644f9995bfde4cd3cf7ae7c9b818/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/git/candidate-head-binding.json",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/4431ce07fba4ccd8e77dbfe9ee3e4686596cbea7/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/official/verdict.json"
+          },
+          "prerequisite": {
+            "blob": "41a2c584e61ec3d87ca2e96477f653449429fa0f",
+            "on_canonical_base": true,
+            "path": "reductions/oeis-a113917.R1.H2.R1.lean"
+          },
+          "public_claim": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
+          "publication": {
+            "canonical_branch_write_attempted": false,
+            "ledger_ref": "https://github.com/tharunekam/math-work/blob/eba0310f2392644f9995bfde4cd3cf7ae7c9b818/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/publication-attempts.json",
+            "merged": false,
+            "publisher_instructions": "https://github.com/tharunekam/math-work/blob/eba0310f2392644f9995bfde4cd3cf7ae7c9b818/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/git/PUBLISH.md",
+            "staging_branch": "math-fleet/staging/w02-a113917-h1-20261203T1609",
+            "staging_ref_readback": "timeout",
+            "status": "local_clean_commit_ready; fork staging ref write unresolved after timeout",
+            "upstream_pr_create_attempted": false
+          },
+          "scope": "Complete registered base-six all-orbit greatest-value hypothesis. The general parent and base-seven/higher-base obligations are not claimed.",
+          "sole_file_addition": true
         },
         "owner": "w02",
-        "stage": "research",
-        "updated_at": "2026-12-03T15:30:57Z"
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T16:16:22Z"
       }
     },
     "oeis-a114786.R1.H1": {
@@ -7580,7 +7614,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T16:15:30Z",
+  "updated_at": "2026-12-03T16:16:22Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
