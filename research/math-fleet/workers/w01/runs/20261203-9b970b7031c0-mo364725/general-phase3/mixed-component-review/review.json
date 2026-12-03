@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-03T21:12:16Z",
+  "reviewer": "root mathematical review",
+  "author": "fleet_live",
+  "source": "theory/MIXED-COMPONENT-ELIMINATION.md",
+  "source_sha256": "f446c7d73203019e1b748197716d6d5efa19b5177b40f0a0a4b9ba8e03f80a21",
+  "verdict": "pass_as_ordinary_conditional_argument",
+  "reviewer_independence": "Root did not author the mixed-component proof. Root assembled earlier Lean reductions and reviewed the current deduction using the separately audited triple-incidence and arbitrary-link results.",
+  "checked": [
+    "Original global acyclicity supplies rational injectivity of the branch edge boundary when all unanchored components are noncoherent, and binary injectivity of the full top boundary. No acyclicity of a successively deleted subcomplex is used.",
+    "Previously eliminated tetrahedra contribute only to earlier columns. A currently private branch triangle with one occurrence in G is an anchor, and one with two occurrences is an ordinary edge on G, with its genuine incidence signs.",
+    "Adding these private ordinary edges keeps the connected G unbalanced and keeps the graph simple: two distinct tetrahedra cannot share two triangular faces.",
+    "If there is no private anchor and no private triple, the binary sum of G has a nonzero boundary supported on at most two exceptional triangles. The projected triangle columns are rationally independent and totally unimodular, so their binary boundaries are independent, a contradiction.",
+    "Failure of every unit signed sweep on the private triples concentrates each designated row with three equal signs in one balanced cluster. The <=2 exceptional rows are the only remaining coefficients.",
+    "Actual interface ports are boundaries of subsets of the four faces of one tetrahedron. The previously independently verified two-triangle/one-port total-unimodularity argument applies after arbitrary link-edge deletion.",
+    "Mixed-field tree peeling yields rational nuisance-span membership of each cluster boundary. Global branch-column independence forces the private triple coefficients to vanish, contradicting their concentration.",
+    "All rows selected for an earlier component vanish on every later component. Selected rows cannot repeat. Reassembly is a block lower triangular full-column minor with unit diagonal blocks."
+  ],
+  "limitations": [
+    "This is an ordinary proof with structural hypotheses, not a Lean checker receipt.",
+    "No new computational replay was possible after the executor disconnected. Earlier triple/arbitrary-link finite comparisons were independently audited in review c857c1e9d51e535b86a7c56a43e296bf4eb4df300bf7e5ac1bbe86da86355ba2.",
+    "The qualifying elimination order is required. Dense interactions without such an order and coherent-component residuals remain untreated.",
+    "The unrestricted original problem remains open."
+  ],
+  "source_recovery": {
+    "method": "Exact text recovered from the last successful local file read and matched byte-for-byte by SHA256 after executor disconnection",
+    "expected_sha256": "f446c7d73203019e1b748197716d6d5efa19b5177b40f0a0a4b9ba8e03f80a21",
+    "matched": true
+  }
+}
