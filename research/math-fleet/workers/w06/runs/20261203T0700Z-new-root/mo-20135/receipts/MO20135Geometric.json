@@ -1,0 +1,27 @@
+{
+  "scope": "component Lean kernel and axiom check",
+  "source": "/workspace/scratch/498124f15476/runtime/research/MO20135Geometric.lean",
+  "source_sha256": "215756e50d7cbb3170ec68b6ceca1085a915a5565f30d14c5feb5a6fed100c98",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command": [
+    "bash",
+    "/workspace/scratch/993f2fea07fd/fleet/research/math-fleet/tools/runtime_lock.sh",
+    "shared",
+    "/workspace/scratch/993f2fea07fd/lean-env",
+    "--",
+    "/workspace/scratch/498124f15476/runtime/run",
+    "fc",
+    "bash",
+    "-c",
+    "dirs=(.lake/packages/*/.lake/build/lib/lean); export LEAN_PATH=\"$(IFS=:; echo \"${dirs[*]}\")\"; exec lean --stdin"
+  ],
+  "stdin": "Source file contents, then a newline, then the following audit commands.",
+  "axiom_commands": [
+    "#print axioms OMA.S_mo_20135.sum_quarter_Icc_le",
+    "#print axioms OMA.S_mo_20135.card_le_twice_good_of_geometric"
+  ],
+  "output": "'OMA.S_mo_20135.sum_quarter_Icc_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OMA.S_mo_20135.card_le_twice_good_of_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "exit_code": 0,
+  "time_utc": "2026-12-03T07:50:15.536329+00:00"
+}

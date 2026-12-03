@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-12-03T07:49:30Z",
+  "updated_at": "2026-12-03T08:09:20Z",
   "status": "research",
   "active_run": "w06-498124f15476-20261203-new-root",
   "active_target": "mo-20135",
@@ -972,7 +972,7 @@
     "worker_generation": 11,
     "checkpoint_directory": "research/math-fleet/workers/w06/runs/20261203T0700Z-new-root",
     "control_acquisition": "212a6948cf64dc84a1e93924b421da3097bc88c2",
-    "control_head_observed": "130265da39fe1c29fa76b29136e091f0b966c69f",
+    "control_head_observed": "ef9b48722525f67383a10e2ebb6421a1028d7a1e",
     "scope": "Fresh full-root solution; existing fleet efforts excluded",
     "exact_target_lease": {
       "target": "mo-20135",
@@ -991,13 +991,25 @@
       "reasoning_effort": "ultra",
       "selector_requested_and_accepted": true
     },
-    "next_action": "Integrate and check the entire graph-counting proof. Snapshots without matching component receipts remain unverified; no official checked target or submission.",
+    "next_action": "Finish final integrated kernel check; official checker deferred after runtime lock exit75. Preserve exact files and resolve earlier statement-path priority before submitting a clean batch.",
     "ordinary_argument": "complete and independently reviewed; prior technique is published, mathematical novelty not established",
     "site_claim": "queue_state_unavailable; no service lease acquired",
     "component_receipts": [
       "MO20135Asymptotics.json",
       "MO20135Cutoff.json",
       "MO20135Union.json"
-    ]
+    ],
+    "proof_candidate": {
+      "target": "mo-20135",
+      "proof_sha256": "7f6c612a33176b61c4810fd38a45793bf5ca83ff38e5ad736b9fb1ca5438325a",
+      "statement_sha256": "dedcf241dcbbe485a2bebc04f6212c8c3c085714d10823bcc1c9e47ff73be401",
+      "private_checker_head": "ebea24dbf48917464afa43218bba1e78d5c9ae83",
+      "upstream_base": "f9bb78b92c4f2e6d546ec9475d62a92d1e950f75",
+      "independent_source_review": "pass",
+      "official_verdict": null,
+      "kernel_complete": false,
+      "publication_blocker": "earlier statement-only PR164315 uses same path but omits actual counting question",
+      "handoff": "research/math-fleet/workers/w06/runs/20261203T0700Z-new-root/mo-20135/HANDOFF.md"
+    }
   }
 }

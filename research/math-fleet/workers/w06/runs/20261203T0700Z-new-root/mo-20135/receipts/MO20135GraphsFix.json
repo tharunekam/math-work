@@ -1,0 +1,22 @@
+{
+  "kind": "component_kernel_check",
+  "source_path": "runtime/research/MO20135GraphsFix.lean",
+  "sha256": "cafcdc5f6003e8e9826ae6065068d66f9f4c57f7589eb8f2497a5dbeaafde465",
+  "lean_version": "4.33.1",
+  "lean_release_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "upstream_checker_checkout": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+  "command": "bash /workspace/scratch/993f2fea07fd/fleet/research/math-fleet/tools/runtime_lock.sh shared /workspace/scratch/993f2fea07fd/lean-env -- runtime/run fc bash -e -o pipefail -c 'export LEAN_PATH=\"$PWD/.lake/build/lib/lean\"; for dir in \"$PWD\"/.lake/packages/*/.lake/build/lib/lean; do LEAN_PATH=\"$LEAN_PATH:$dir\"; done; (cat /workspace/scratch/498124f15476/runtime/research/MO20135GraphsFix.lean; echo \"#print axioms OMA.S_mo_20135.card_possible_edges_le\"; echo \"#print axioms OMA.S_mo_20135.card_goodEdges_le_localGraphs\") | lean --stdin'",
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "output": "'OMA.S_mo_20135.card_possible_edges_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OMA.S_mo_20135.card_goodEdges_le_localGraphs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "theorems": [
+    "OMA.S_mo_20135.card_possible_edges_le",
+    "OMA.S_mo_20135.card_goodEdges_le_localGraphs"
+  ]
+}

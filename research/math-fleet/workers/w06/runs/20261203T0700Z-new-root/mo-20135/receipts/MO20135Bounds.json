@@ -1,0 +1,30 @@
+{
+  "kind": "component_kernel_and_axiom_check",
+  "source_path": "runtime/research/MO20135Bounds.lean",
+  "sha256": "d9f28baa713a808bbb1339046de05a11d17069eb9dcdece7de065e145b03ff90",
+  "lean_version": "4.33.1",
+  "lean_release_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command": [
+    "bash",
+    "/workspace/scratch/993f2fea07fd/fleet/research/math-fleet/tools/runtime_lock.sh",
+    "shared",
+    "/workspace/scratch/993f2fea07fd/lean-env",
+    "--",
+    "/workspace/scratch/498124f15476/runtime/run",
+    "fc",
+    "bash",
+    "-c",
+    "dirs=(.lake/packages/*/.lake/build/lib/lean); export LEAN_PATH=\"$(IFS=:; echo \"${dirs[*]}\")\"; exec lean --stdin"
+  ],
+  "stdin": "Source bytes followed by newline and audit commands shown below",
+  "axiom_commands": [
+    "#print axioms OMA.S_mo_20135.choose_le_three_mul_div_pow",
+    "#print axioms OMA.S_mo_20135.choose_sub_le_ratio_pow",
+    "#print axioms OMA.S_mo_20135.choose_bad_set_term_le"
+  ],
+  "exit_code": 0,
+  "output": "'OMA.S_mo_20135.choose_le_three_mul_div_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OMA.S_mo_20135.choose_sub_le_ratio_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OMA.S_mo_20135.choose_bad_set_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "time_utc": "2026-12-03T07:53:55.956092+00:00"
+}
