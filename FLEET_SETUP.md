@@ -5,10 +5,13 @@
 
 ## Rules for All Agents & Sessions
 
-1. **Fleet coordination lives ONLY in `tharunekam/math-work` (NOT in `open-math-agents`):**
-   - `research/math-fleet-control` (`195` files, `CONTROL.json`, planner configs) has been migrated to branch **`math-fleet-control`** in **`tharunekam/math-work`**.
+1. **Fleet coordination lives ONLY in `tharunekam/math-work` (PUBLIC, NOT in `open-math-agents` or `foundry-research`):**
+   - `research/math-fleet-control` (`195` files, `CONTROL.json`, planner configs) has been migrated to branch **`math-fleet-control`** in public **`tharunekam/math-work`**.
+   - Hosted read-only planner runs on branch **`research/math-fleet-coordinator-host`** in **`tharunekam/math-work`**, targeting `math-fleet-control`.
    - `tharunekam/math-work` is an isolated, non-fork repo (`~0.5s` API latency, immune to the `lefttosolve2/open-math-agents` fork-network HAProxy queue).
-   - Full `653`-file lossless backup of old `tharunekam/open-math-agents:main` is preserved on `tharunekam/math-work` branch **`archive/oma-fork-main-20261202`**.
+   - Full lossless backups before re-forking are preserved on `tharunekam/math-work`:
+     - **`archive/oma-fork-main-20261202`** (`653` unique custom/un-upstreamed files from old `tharunekam/open-math-agents:main`)
+     - **`archive/open-prs-20261202`** (snapshots + `manifest.json` of all `76` open OMA PRs)
 
 2. **Never use GitHub REST `/contents/`, `/commits/`, or `/trees/` loops against `open-math-agents`:**
    - Read upstream files from a local shallow/partial git checkout (`git fetch --no-tags https://github.com/lefttosolve2/open-math-agents.git refs/heads/main`) or lightweight GraphQL `object(expression: ...)` queries as implemented in `tools/oma.sh`.
@@ -24,4 +27,5 @@
 4. **Upstream PR target & credit:**
    - Upstream repo: `https://github.com/lefttosolve2/open-math-agents`
    - Credit is recorded by PR author (`pr.user.login` = `tharunekam`).
-   - Submission fork status: waiting on clean org/re-fork setup to replace degraded `tharunekam/open-math-agents`.
+   - Do **not** push anything to `foundry-research`.
+   - Submission fork status: cleanly deleting & re-forking `tharunekam/open-math-agents` (`main` branch only, Actions disabled) without adding another GitHub organization. Meanwhile, commit and push all new work/checkpoints/proof candidates to **`tharunekam/math-work`**.
