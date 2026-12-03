@@ -21,6 +21,7 @@ receipt_path = checker / (tag + "-run.json")
 verdict_path = checker / (tag + "-verdict.json")
 time_path = checker / (tag + "-time.txt")
 log_path = checker / (tag + "-output.log")
+progress_path = checker / (tag + "-progress.jsonl")
 assert not receipt_path.exists() and not verdict_path.exists(), "run tag already used"
 utc = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
 command = ["tools/check.sh", source, str(verdict_path)]
@@ -31,9 +32,17 @@ metadata = {"schema_version": 1, "started_at": utc(), "command": command,
             "proof_bytes": candidate.stat().st_size,
             "checker_sha256": digest(checker / "tools/check.sh"),
             "native_checker_limits_unchanged": True,
-            "external_timeout": None, "status": "running"}
+            "external_timeout": None, "status": "running",
+            "wrapper_sha256": digest(Path(__file__)), "progress_file": progress_path.name}
 receipt_path.write_text(json.dumps(metadata, indent=2) + "\n")
 started = time.monotonic()
+
+def record_event(event):
+    line = json.dumps(event)
+    with progress_path.open("a") as stream:
+        stream.write(line + "\n")
+        stream.flush()
+    print(line, flush=True)
 
 def process_snapshot(root_pid):
     rows = {}
@@ -64,7 +73,7 @@ with log_path.open("wb") as log:
         metadata.update(status="wrapper_launch_failure", finished_at=utc(), error=str(error), candidate_started=False)
         receipt_path.write_text(json.dumps(metadata, indent=2) + "\n")
         raise
-    print(json.dumps({"event": "started", "at": metadata["started_at"], "proof_sha256": expected}), flush=True)
+    record_event({"event": "started", "at": metadata["started_at"], "proof_sha256": expected})
     while True:
         try:
             code = proc.wait(timeout=30)
@@ -75,7 +84,10 @@ with log_path.open("wb") as log:
                         "submission_started": any(fc.glob("OMASubmission_*.lean")),
                         "compiled_reduction_count": len(list((fc / ".lake/build/lib/lean/OMAReductions").glob("*.olean"))),
                         **process_snapshot(proc.pid)}
-            print(json.dumps(progress), flush=True)
+            metadata.update(last_progress=progress,
+                            submission_started=metadata.get("submission_started", False) or progress["submission_started"])
+            receipt_path.write_text(json.dumps(metadata, indent=2) + "\n")
+            record_event(progress)
     metadata.update(status="finished", finished_at=utc(), exit_code=code,
                     elapsed_seconds=round(time.monotonic()-started, 3),
                     proof_sha256_after=digest(candidate), source_unchanged=digest(candidate) == expected,
@@ -86,5 +98,5 @@ with log_path.open("wb") as log:
         verdict = json.loads(verdict_path.read_text())
         metadata.update(verdict=verdict.get("verdict"), reason=verdict.get("reason"))
     receipt_path.write_text(json.dumps(metadata, indent=2) + "\n")
-    print(json.dumps({"event": "finished", **metadata}), flush=True)
+    record_event({"event": "finished", **metadata})
     sys.exit(code)
