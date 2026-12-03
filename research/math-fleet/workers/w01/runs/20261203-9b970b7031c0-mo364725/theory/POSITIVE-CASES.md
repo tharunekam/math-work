@@ -1,0 +1,60 @@
+# Integral acyclic extension on a fixed finite vertex set
+
+These ordinary mathematical results concern the registered finite statement `mo-364725`. The submitted reduction `mo-364725.R1` proves dimensions one and two and completes the edge skeleton in every higher dimension. The following arguments are separate research results. None of these arguments settles the unrestricted higher-dimensional question. The small-rank census is a Python calculation with a finite completeness argument. It has no Lean certificate.
+
+## Exact integral criterion
+
+Write m for the number of vertices and n for the positive dimension of the given integral-acyclic complex X. Let F be its set of n-simplices. Form S by retaining F and including every simplex of dimension at most n−1. Let M be the set of (n−1)-simplices missing from X. The integral long exact sequence of (S,X) identifies the reduced group H̃ₙ₋₁(S) with Hₙ₋₁(S,X), also in n=1 using reduced degree zero. There are no relative n-chains, so this last group is the lattice L of relative cycles in Zᴹ. It is free. All chains in degree n already belong to X, hence Hₙ(S)=0. In degrees below n−1 the complete skeleton has zero reduced homology. The oriented boundary of each n-simplex outside F projects onto its entries in M. These columns generate L over the integers, since adding all n-simplices of the complete n-skeleton kills H̃ₙ₋₁(S).
+
+The rank r of L is binomial(m−1,n)−|F|. The full simplex cycle group in degree n−1 has rank binomial(m−1,n), as seen from the fundamental cycles given by cones over faces avoiding a fixed apex. The top boundary on F is injective by acyclicity. A collection of exactly r additional n-simplices gives an integral-acyclic extension if and only if its projected columns form a Z-basis of L. This follows from the long exact sequence of the new complex relative to S. Its only relative chains are the new n-cells. A successful extension already contains S by the full skeleton requirement.
+
+If the (n−2)-skeleton of X is complete, as in the submitted H2, the lower relative boundary vanishes and L=Zᴹ. Even without that hypothesis, pick any r coordinates on which projection of L has full rank, and let δ be the absolute determinant of a projected lattice basis. For every full-rank choice of r columns, its projected determinant equals δ times its index in L. The gcd of the indices is one, since all the columns generate L. Equivalently, in lattice coordinates one may choose an integral right inverse and expand the determinant of the identity by Cauchy–Binet.
+
+### A sufficient condition in all dimensions
+
+Suppose r coordinates of full projection rank can be chosen so that each candidate n-simplex contains at most two of those (n−1)-faces. All absolute nonzero projected r-minors are powers of two. Expand a row or column of support zero or one. If none remains, the count of nonzeros in the square matrix forces exactly two per row and column. Each connected square block is a signed bipartite cycle, with two nonzero determinant monomials, so its absolute determinant is zero or two. Thus every index is a power of two and their gcd is one, so some index is one. The case r=0 uses S itself.
+
+Even without the projection sparsity condition, r≤3 suffices by a short argument. No two simplicial boundary columns share two rows, because two distinct n-simplices have at most one common facet. In a square of order three with no row or column of support at most one, all supports have size two. A row of support three would preclude the required two entries in any other row. This leaves a single bipartite cycle, of absolute determinant zero or two. The same sparse-cofactor argument covers the smaller orders. All nonzero r-minors are therefore one or two in absolute value and the index argument applies.
+
+## The range of at most n+3 vertices
+
+For m=n+1 the complex is the full simplex. For m=n+2 some n-dimensional facet of the boundary of the ambient (n+1)-simplex must be absent from X, since the oriented sum of all facets would be a nonzero top cycle. Retain the rest of that boundary together with all proper faces of the missing facet. This is a cone, contains X, and meets the requirements.
+
+For m=n+3 take the combinatorial Alexander dual A of X on these m vertices. It contains all singleton vertices, because X has no simplex on n+2 vertices. Duality gives trivial reduced integral cohomology of A. The finite-generation universal coefficient theorem, or duality in the reverse direction, gives its connectedness. Choose any graph spanning tree T of A. The complex Y dual to T contains X by reversed inclusion. It has dimension at most n since T contains all vertices, and exactly n since it contains X. It contains every n-vertex face because T has no three-vertex face. Integral Alexander duality gives acyclicity of Y from the contractibility of T.
+
+## Exact successful constructions for the coprime Moore joins
+
+For p,q≥2 coprime, let Mₚ,Mq be the standard two-dimensional simplicial Moore mapping cones of circle covers of degrees p,q. Each consists of the triangulated mapping cylinder with a cap cone on the upper circle, with distinct upper vertices for the different sheets. Mayer–Vietoris for the mapping cone gives the single reduced group H₁(Mₚ)=Z/p. The join K=Mₚ*Mq is integral-acyclic by the reduced join Künneth formula, since the tensor product and Tor groups for Z/p and Z/q both vanish. Its top facets are ordered pairs of triangles.
+
+Take the cap apex v of the q factor as a cone-coordinate vertex for the full simplex on the join vertex set. In degree four, all coordinates are the oriented four-faces avoiding v. The projection of the cycle lattice to these coordinates is an isomorphism. Coning each eligible four-face to v supplies its signed unit. For each original five-simplex containing v, its unique facet omitting v gives a distinct pivot row. These rows consist of a p-factor triangle and an upper edge of the q-factor. Retain the pivots and omit their rows for the remaining argument. This leaves all columns (x,y) with x an arbitrary p-factor triangle and y a q-factor cylinder triangle. The pivot columns have support only on their own row in the global cone coordinates, so cross entries from the other columns do not affect the block determinant.
+
+Temporarily treat the bottom branch edges of both factors as seams, including the degree-two case. The remaining degree-two ridge adjacencies of the first factor form the connected dual sheet graph G of a coherently oriented triangulated disk before quotienting its boundary; those of the second form the connected graph H of a coherently oriented annulus before the quotient of the bottom edge. Interior orientations put opposite signs at adjacent triangles. The signs from the join boundary on the second factor differ only by a common degree sign. Thus ordinary ridge rows on the remaining columns include all signed edges of G □ H. Across any selected bottom seam of the p factor, p distinct incident triangles have the same boundary sign by the orientation-preserving degree-p map; call this triangle set P. There is a corresponding q-element set Q of second-factor cylinder triangles. For every y₀ in H and x₀ in G, the two branch rows on P×{y₀} and {x₀}×Q are available, have constant sign across their supports, and avoid the cap pivot rows.
+
+Choose 0<a<p and 0<b<q with |aq−bp|=1 by Bézout. In G, grow a connected set one vertex at a time from a point of P until it contains exactly a marked points. This gives a proper nonempty connected set U. Likewise choose V in H meeting Q in exactly b points. Choose x₀∈U and y₀∈V. The rectangle U×V is connected. Its complement is connected as well. For u∉U and v'∉V the rows G×{v'} and columns {u}×H are whole fibers in the complement. All such fibers form a connected union and cover the complement. Taking an ordinary spanning tree in each part leaves two integral component coordinates. Equivalently, each oriented tree-edge row identifies its two endpoint basis vectors in the free row quotient with no torsion. The two branch rows then give residual rows (a,p−a) and (b,q−b), up to individual signs. Their determinant has absolute value one. The selected ordinary rows, branch rows and cap rows yield a full-column square minor of the original top-facet boundaries in cone coordinates of determinant ±1. Add cone top facets for the complementary coordinate rows. The resulting matrix is an integral basis for the degree-four cycle lattice, so the join has the desired same-vertex five-dimensional acyclic extension with complete four-skeleton.
+
+This proof uses the specified mapping-cylinder triangulations and their connected coherently oriented regular dual sheet graphs. It covers arbitrary coprime degrees in this family. It makes no assertion about arbitrary triangulations of all Moore spaces.
+
+## Computational extension of the corank bound
+
+Run `python simplex_minors.py --max-order 7 --output small-minors.json` in this directory. The program considers the oriented codimension-one boundary of every simplex in arbitrary dimension, with arbitrary selected square row and column subsets of each tested order.
+
+A sparse row or column reduces the determinant by cofactor expansion, while a disconnected incidence graph with nonzero determinant splits into square connected blocks. In a connected block, order the facet rows along a growing tree of row adjacencies. Each new facet differs from an earlier one by exchanging one vertex because they share a coface. Record for each ground vertex the bit mask of selected rows containing it. Vertices in no row can be dropped. Vertices common to all rows can be moved first in the ground order and removed, changing the boundary matrix only by row and column orientation signs. Such vertices could become noncommon at a later exchange, so the program explicitly permits removing a previously common vertex at every generation. It also permits gaining a previously unused vertex. All other exchange choices are enumerated by bitmask type. The rows at stage k have at most 2k−2 active ground vertices. Relabeling rows and permuting ground vertices give isomorphic families; incidence color refinement restricts the permutations to test, followed by exact lexicographic canonicalization within each color class.
+
+Every retained column has at least two row entries, so it is the union of some pair of selected rows differing by one vertex. All such unions are enumerated, all possible k-column sets tried, and all signs computed from the ordered vertices. Fraction-free integer elimination produces each absolute determinant. The counts below cover nonsparse squares arising from connected row families. Some such squares can also split into blocks for a particular choice of columns.
+
+| Order | Connected row families | Nonsparse squares | Absolute determinant counts |
+| --- | ---: | ---: | --- |
+| 2 | 1 | 0 | none |
+| 3 | 3 | 1 | 0×1 |
+| 4 | 10 | 4 | 0×4 |
+| 5 | 52 | 16 | 0×14, 1×1, 2×1 |
+| 6 | 496 | 107 | 0×98, 1×5, 2×4 |
+| 7 | 7,881 | 799 | 0×716, 1×56, 2×27 |
+
+Cofactor induction gives absolute minor values zero or one through order four and zero, one, or two through order seven. A product of two nonunit connected components would require order at least ten. Combining this computation with the quotient-index argument gives the extension whenever r≤7. The supplied JSON includes sample matrices and counts. The computation does not provide an unrestricted result.
+
+## Sources
+
+The finite registered Lean statement is `statements/mo-364725.lean`, Git blob `94f33fe0d27ee2528a59907c08ccc93217e8ae62`. The original question is https://mathoverflow.net/questions/364725/acyclic-extensions-of-acyclic-simplicial-complexes.
+
+Integral higher-dimensional spanning-tree terminology and the published two-Moore obstruction in a different, nonacyclic complex appear in Duval, Klivans and Martin, *Critical Groups of Simplicial Complexes*, Remark 3.5, https://www.dam.brown.edu/people/cklivans/critical.pdf. The example has H₂≅Z. The simplicial and cellular tree survey by the same authors is https://arxiv.org/abs/1506.06819.
