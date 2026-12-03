@@ -1,0 +1,57 @@
+{
+  "checked_utc": "2026-12-03T14:56:13Z",
+  "target": "oeis-a261176.R1.H2",
+  "classification": "Keep excluded. The published order-11 grid misses the required upper bound.",
+  "canonical_main": "a38e33569fc308fe1a48b74a212098e08e73e4e3",
+  "exact_goal": "∀ n : ℕ, 7 ≤ n → n ≤ 23 → ∃ f : Fin n × Fin n → ℕ, Function.Injective f ∧ (∀ p, 1 ≤ f p ∧ f p ≤ n ^ 2) ∧ cost n f ≤ data.getD (n - 1) 0",
+  "logical_type": "Existential upper bound for each order.",
+  "merged_progress": {
+    "theorem": "OMA.DelacorteMoments.archived_upper",
+    "source": "https://github.com/lefttosolve2/open-math-agents/blob/a38e33569fc308fe1a48b74a212098e08e73e4e3/reductions/oeis-a261176.R2.lean#L246",
+    "scope": "Constructive witness for each 1 ≤ n ≤ 23, n ≠ 11."
+  },
+  "remaining_goal": "At n=11 exhibit a permutation of 1..121 of score at most 429467, equivalently the exact registered R2.H1.",
+  "source": {
+    "R1": "https://github.com/lefttosolve2/open-math-agents/blob/a38e33569fc308fe1a48b74a212098e08e73e4e3/reductions/oeis-a261176.R1.lean#L19",
+    "R2": "https://github.com/lefttosolve2/open-math-agents/blob/a38e33569fc308fe1a48b74a212098e08e73e4e3/reductions/oeis-a261176.R2.lean#L326",
+    "target_data": "https://github.com/lefttosolve2/open-math-agents/blob/a38e33569fc308fe1a48b74a212098e08e73e4e3/statements/oeis-a261176.lean#L32",
+    "original_data": "https://oeis.org/A261176/b261176.txt",
+    "original_data_row_observed": "11 429467",
+    "layout": "https://github.com/burk/delacorte/blob/master/squares/min/11",
+    "layout_git_blob": "2bb535552a9d2b66a15e30babe7392148af32d0e"
+  },
+  "independent_score_replay": {
+    "rows": 11,
+    "columns": 11,
+    "valid_permutation": true,
+    "distinct_unordered_pairs": 7260,
+    "cost": 429647,
+    "gap_above_limit": 180,
+    "interpretation": "Fails to witness the existential claim. Refutation would require a bound strictly larger than 429467 for every valid permutation."
+  },
+  "admission_snapshot": {
+    "control_revision": 1324,
+    "family_fleet_targets": 0,
+    "R1_H2_and_R2_H1_live_agents": 0,
+    "both_step_solved_flags": false,
+    "canonical_direct_proofs_present": false,
+    "R1_H2_foreign_earliest_file": "empty",
+    "earliest_snapshot_as_of": "2026-12-03T14:52:25.351Z",
+    "all_state_family_prs": [
+      178000,
+      177996,
+      67598,
+      135765,
+      139579,
+      125975,
+      144696
+    ],
+    "exact_step_notes": [
+      925587,
+      938096
+    ],
+    "exact_step_board": "https://www.lefttosolve.com/api/desk/board?problem=oeis-a261176.R1.H2&since=0"
+  },
+  "restart": "A valid 11×11 layout of score ≤429467 suffices. A local search failing to improve 429647 does not prove a global lower bound.",
+  "actions": "Eligibility lookup, archived-source inspection and rescoring of the one existing grid only."
+}
