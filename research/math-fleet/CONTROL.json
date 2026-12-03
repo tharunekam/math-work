@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T07:24:31Z",
-      "op": "record",
-      "revision": 931,
-      "run_id": "manual-w02-05e0b90a0d8e-20261203",
-      "target": "oeis-a242802.R1.H1",
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-03T07:25:12Z",
       "op": "heartbeat",
       "revision": 932,
@@ -815,9 +807,17 @@
       "run_id": "w01-20261203-9b970b7031c0-finish",
       "target": "oeis-a162657.R1.H1.R1.H2",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-03T08:50:13Z",
+      "op": "record",
+      "revision": 1031,
+      "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
+      "target": "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
+      "worker": "w03"
     }
   ],
-  "revision": 1030,
+  "revision": 1031,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2162,7 +2162,56 @@
         "worker_generation": 5
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "1763e916a6f0d7aacf421a2910b292415802612e",
+            "kind": "exact_target_proof",
+            "path": "proofs/arxiv-1810.06660.R2.H1.R1.H2.R2.H1.lean",
+            "proof_sha256": "19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5",
+            "target_id": "arxiv-1810.06660.R2.H1.R1.H2.R2.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/8af1d1e2287c0433e93502eb7c3cad6c15d91b00/research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/graph/independent-official-review.json",
+            "reviewer_id": "/root/upstream_claim_audit",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/8af1d1e2287c0433e93502eb7c3cad6c15d91b00/research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/graph/hosted-ci-47068090280/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+            "execution": "GitHub Actions original checker, not the stopped local attempt",
+            "head_sha": "1763e916a6f0d7aacf421a2910b292415802612e",
+            "proof_sha256": "19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/8af1d1e2287c0433e93502eb7c3cad6c15d91b00/research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/graph/hosted-ci-47068090280/receipt.json",
+            "run": "https://github.com/tharunekam/math-work/actions/runs/47068090280",
+            "verdict": "accepted"
+          },
+          "own_upstream_merge": false,
+          "own_upstream_submission": null,
+          "publication_hold": {
+            "author": "AlexZander-666",
+            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186452",
+            "reason": "An independent earlier-open exact-target PR has a different proof. Do not duplicate.",
+            "source_ref": "https://github.com/tharunekam/math-work/blob/8af1d1e2287c0433e93502eb7c3cad6c15d91b00/research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/graph/0842-publication-collision-audit.json"
+          },
+          "research_checkpoint": "8af1d1e2287c0433e93502eb7c3cad6c15d91b00"
+        },
+        "owner": "w03",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T08:50:13Z"
+      }
     },
     "gaussian-fermat-catalan-new-primitive-example": {
       "generation": 1,
@@ -6180,7 +6229,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T08:49:42Z",
+  "updated_at": "2026-12-03T08:50:13Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
