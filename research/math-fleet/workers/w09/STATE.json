@@ -5,11 +5,11 @@
     "worker_generation": 13,
     "target": "mo-121687",
     "target_generation": 1,
-    "control_head": "068ad30619460f5dc073a0a6f4a262ad1c6baab1",
-    "revision": 1002,
+    "control_head": "c90efaf2771d784828b366a2650d67322f074689",
+    "revision": 1016,
     "readback_confirmed": true,
-    "heartbeat_at": "2026-12-03T08:24:34.126625Z",
-    "expires_at": "2026-12-03T09:54:34.126625Z"
+    "heartbeat_at": "2026-12-03T08:34:26.590619Z",
+    "expires_at": "2026-12-03T10:04:26.590619Z"
   },
   "active_target": "mo-121687",
   "checkpoint_history": [
@@ -380,29 +380,41 @@
     "new_proofs": 0,
     "new_submissions": 0,
     "new_acceptances": 0,
-    "external_claim": "lead; public notes 1065564 and 1065864 accepted; no active teammates listed",
+    "external_claim": "lead; public notes1065564,1065864,1066734 accepted; no active teammates listed",
     "runtime_smoke": "Pinned Lean4.33.1; standalone helper source and axiom audit passed",
     "investigations": [
       "structural decomposition",
       "combinatorial coefficient dominance",
       "exact sparse coefficient search"
     ],
-    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0827Z/root/CURRENT_STATUS.md",
-    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0827Z",
-    "mathematical_status": "Full conjecture unresolved; all two-level specializations for all n>=4 proved with independently reviewed exact interval certificate; first obstructed derivative layer and growing near-diagonal region proved pending review",
-    "lean_status": "General coefficient recurrence standalone kernel checked; scalar convex order and literal one-exceptional polynomial accepted in-memory, fresh standalone check awaits peer cache lock",
+    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/root/CURRENT_STATUS.md",
+    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z",
+    "mathematical_status": "Full conjecture unresolved; all two-level specializations mathematically proved and independently reviewed; uniform derivative regions independently reviewed; remaining joint routes active",
+    "lean_status": "Two one-exceptional original rational polynomial faces standalone Lean checked and independently reviewed, all n>=4 and all coefficients; general coefficient recurrence also checked; no exact-root theorem",
     "helper": {
       "theorem": "MO121687.CoefficientKernel.coefficient_correct",
       "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
-      "source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0827Z/root/CoefficientKernel.lean",
-      "receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0827Z/search/runtime-debug/CoefficientKernel.check.json",
-      "review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0827Z/structural/coefficient-kernel-independent-review.md",
+      "source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/root/CoefficientKernel.lean",
+      "receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/search/runtime-debug/CoefficientKernel.check.json",
+      "review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/structural/coefficient-kernel-independent-review.md",
       "official_checker": false
     },
     "new_root_proofs": 0,
-    "continuation": "Scoped private continuation configured; live leases take precedence"
+    "continuation": "Scoped private continuation configured; live leases take precedence",
+    "scalar_faces": {
+      "source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/scalar-lean/HomogeneousFaces.lean",
+      "source_sha256": "80cedc78ee1a1a97938be4487f1535ab7feced463a17231884acc496b31fc399",
+      "prerequisite_source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/scalar-lean/ScalarBase.lean",
+      "prerequisite_sha256": "ef36f839d7dd92260b4c1bfb30a3ea7c53fa18b79a19462af91e2c79be51119a",
+      "receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/scalar-lean/HomogeneousFaces.check.json",
+      "axioms": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/scalar-lean/axiom-audit.json",
+      "review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/scalar-review/independent-review.md",
+      "declaration": "MO121687.Scalar.indexed_face_coeff_nonneg",
+      "official_checker": false,
+      "full_original_theorem": false
+    }
   },
-  "next_action": "Prove the full joint comparison via occupancy discovery coupling or full-order derivative contraction; finish scalar standalone receipt when peer cache lock is free. Do not claim scalar marginal or helper as exact root proof.",
+  "next_action": "Complete a uniform joint argument: squared-difference certificate, minimum-translation donor comparison and disjoint occupancy probability bound. Scalar research lemmas complete; do not publish them as a full root solution.",
   "previous_active_run": {
     "run_id": "interactive-w09-20261202T0438Z-mo503885",
     "worker_generation": 10,
@@ -430,8 +442,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "full_conjecture_research_all_two_level_specializations_proved",
-  "updated_at": "2026-12-03T08:27:24.308654+00:00",
+  "status": "full_conjecture_research_with_verified_scalar_faces",
+  "updated_at": "2026-12-03T08:41:48.433990+00:00",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",
@@ -469,7 +481,15 @@
     "lean_packet_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/README.md",
     "formal_intermediate_coefficient": "233/51",
     "written_coefficient": "7/2",
-    "submission_receipt": "research/math-fleet/workers/w09/runs/20261202T0506Z-mo503885-submission/submission.json"
+    "submission_receipt": "research/math-fleet/workers/w09/runs/20261202T0506Z-mo503885-submission/submission.json",
+    "last_readback": {
+      "at": "2026-12-03T08:34:00Z",
+      "state": "open",
+      "merged": false,
+      "head": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "check_runs": 0,
+      "comments": 0
+    }
   },
   "previous_checkpoint": {
     "commit": "d3070920a3f4342a14a2f327b2515f752c2dee04",
