@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T22:08:14Z",
-  "status": "tracking_live_submission_and_selecting_next_target",
+  "updated_at": "2026-12-03T22:46:45Z",
+  "status": "proof_integration_in_progress",
   "active_run": "w07-993f2fea-20261203T2156Z-finish-publish",
-  "active_target": null,
+  "active_target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
@@ -119,14 +119,15 @@
       "root_solved": false
     }
   },
-  "next_action": "Reconcile live receipt11277 for a final server disposition and canonical merge. Do not resubmit the same accepted bytes. Foreground w07 generation19 is auditing newly merged exact obligations for an eligible next complete target. Preserve the existing research126 handoff; its original root continuation remains available in prior_research_next_action.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T2156Z-a185046-reconciliation/publication-route/route-audit.json",
+  "next_action": "Respect live w07 generation19 and target generation1. Resume exact Nikoghosyan integration from current_proof_work. Existing A185046 signed receipt11277 remains queued and must not be resubmitted. Preserve all prior research and checked handoffs.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/snapshot-manifest.json",
   "ownership_fence": {
     "worker_generation": 19,
+    "target_generation": 1,
     "run_id": "w07-993f2fea-20261203T2156Z-finish-publish",
-    "control_claim_commit": "8fe6040da24b57014f82c33e56bc932248730e72",
-    "heartbeat_at": "2026-12-03T22:06:08.188666Z",
-    "target": null
+    "control_claim_commit": "8714a05f5898601f88e67405991e3be13cca7c92",
+    "control_last_heartbeat_commit": "6b85613f312363a0843d5301673f0fdf59949fc5",
+    "heartbeat_at": "2026-12-03T22:38:47.090014Z"
   },
   "run_exit_plan": "Own worker and target leases released through the unchanged planner and verified by readback. The guarded continuation must freshly acquire ownership. Full root remains unresolved; all prior publisher handoffs preserved.",
   "prior_official_checked_handoff": {
@@ -390,5 +391,20 @@
     "evidence_root": "research/math-fleet/workers/w07/runs/20261203T2156Z-a185046-reconciliation",
     "unchanged_publisher_marker": true
   },
-  "prior_research_next_action": "The enabled continuation must read live CONTROL, acquire fresh w07 and exact-target fences if available, and resume from RESEARCH-HANDOFF.md. Solve pairwise compatibility at growing orders or another complete arithmetic route; do not repeat existing finite scans without a concrete reason. Exact Lean/official checks and upstream merge remain outstanding for the root."
+  "prior_research_next_action": "The enabled continuation must read live CONTROL, acquire fresh w07 and exact-target fences if available, and resume from RESEARCH-HANDOFF.md. Solve pairwise compatibility at growing orders or another complete arithmetic route; do not repeat existing finite scans without a concrete reason. Exact Lean/official checks and upstream merge remain outstanding for the root.",
+  "current_proof_work": {
+    "target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
+    "scope": "Known Nikoghosyan longest-cycle theorem, not full Bondy conjecture",
+    "stage": "helper_integration",
+    "primary_source": "https://arxiv.org/abs/0905.1394",
+    "claim_issue": "https://github.com/tharunekam/math-work/issues/50",
+    "artifact_root": "research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan",
+    "exact_target_kernel_checked": false,
+    "official_checked": false,
+    "submitted": false,
+    "merged": false,
+    "site_lease_received": false,
+    "site_claim_error": "404 not_found_or_solved; independent current problem API remains unsolved/unblocked and queue/team empty",
+    "next_action": "Finish active-terminal degree cases; assemble exact proof; run original statement/axiom audit and unmodified official checker; obtain nonauthor independent review and reconcile live publication."
+  }
 }

@@ -1,0 +1,112 @@
+{
+  "target": "oeis-a358268.R2.H1",
+  "assessment": "Existing stronger formalized submission establishes priority for the mathematical construction; do not make a new independent proof claim.",
+  "exact_statement": "For every sufficiently large natural exponent n there exists a positive integer k such that s₂(kⁿ) = n·s₂(k).",
+  "upstream": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+  "r2_blob": "9aeeab133b8ae72462a28e36faa096af3d9df412",
+  "r1_blob": "6780e2ea3af345dc766cf744fc36a35cb624c272",
+  "root_blob": "c1b3454a9eaa12ff87fd357550f5fc672e232567",
+  "exact_path": "proofs/oeis-a358268.R2.H1.lean",
+  "captured_proof_absent": true,
+  "control": {
+    "revision": 1479,
+    "timestamp": "2026-12-03T22:12:46.872859Z",
+    "exact_target_entry": null,
+    "transfer": null
+  },
+  "live_site": {
+    "leaf": "unsolved, unblocked, zero current agents",
+    "unfiltered_queue": {
+      "enabled": true,
+      "live": true,
+      "earliest": {}
+    },
+    "semantic_alias_live_signed_queue_empty": true
+  },
+  "search": {
+    "exact_R2_leaf": "Zero title/body/comment matches across all authors/states",
+    "family_prs": [
+      58338,
+      116164,
+      142978,
+      160770
+    ],
+    "closed_merged_prs": [
+      58338,
+      116164,
+      142978
+    ]
+  },
+  "earlier_submission": {
+    "number": 160770,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/160770",
+    "author": "loredan1994",
+    "opened": "2026-11-30T16:21:56Z",
+    "head": "8f1929d9a7ebf8a1b1259698c8b0eca8e88e013f",
+    "actual_file": "proofs/oeis-a358268.R1.H1.lean",
+    "filename_verified": true,
+    "source_lines": 821,
+    "state": "open",
+    "merged": false,
+    "statement": "For each natural n ≥ 3 there exists a positive k with s₂(kⁿ) = n·s₂(k).",
+    "construction": "A polynomial with 6n nonzero coefficients in its nth power, together with separated bit blocks and a finite-state scalar lemma controlling the weights of bounded coefficient multiples.",
+    "author_reported_kernel_acceptance": true,
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "upstream_checks": [
+      {
+        "id": 46463121248,
+        "name": "",
+        "status": "completed",
+        "conclusion": "startup_failure",
+        "run_number": 1574,
+        "jobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46463121248/jobs",
+        "logs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46463121248/logs",
+        "workflow_id": 434371010
+      }
+    ],
+    "upstream_per_file_acceptance_observed": false,
+    "consequence": "Taking threshold N=3 directly yields eventual existence. The prior result covers the entire requested R2.H1 existence leaf, independently of the separate eventual exclusion branch required to prove the parent divergence conjecture."
+  },
+  "literature": [
+    {
+      "author": "J. C. Saunders",
+      "title": "Sums of digits in q-ary expansions",
+      "url": "https://arxiv.org/abs/1311.0515",
+      "location": "Theorem 3; Section 5",
+      "verified": "For q=2 the ratio s₂(k²)/s₂(k) realizes each positive rational. The paper leaves higher integer powers unresolved for its full rational-surjectivity question."
+    },
+    {
+      "authors": "M. Madritsch and T. Stoll",
+      "title": "On simultaneous digital expansions of polynomial values",
+      "url": "https://doi.org/10.1007/s10474-014-0394-4",
+      "location": "Theorem 1.1",
+      "verified": "For fixed positive, distinct-degree polynomials mapping naturals to naturals, the quotient of their base-q digit sums is dense in the positive reals. This gives arbitrary approximations to h for x^h versus x, without a bound forcing exact equality."
+    },
+    {
+      "authors": "K. G. Hare, S. Laishram and T. Stoll",
+      "title": "The sum of digits of n and n²",
+      "url": "https://arxiv.org/abs/1001.4170",
+      "location": "Theorem 1.1 and Proposition 2.1",
+      "verified": "For degree at least 2 and positive leading coefficient, many odd k have s₂(p(k)) = s₂(k), giving multiplier 1. Proposition 2.1 gives exact noninterfering digit-block splitting formulas."
+    },
+    {
+      "authors": "K. G. Hare, S. Laishram and T. Stoll",
+      "title": "Stolarsky's conjecture and the sum of digits of polynomial values",
+      "url": "https://arxiv.org/abs/1001.4169",
+      "verified": "For fixed h≥2 the liminf of s₂(k^h)/s₂(k) is 0. This extremal result does not force an exact hit."
+    },
+    {
+      "author": "G. Melfi",
+      "title": "On certain positive integer sequences",
+      "url": "https://www.rivmat.unipr.it/fulltext/2004-3s/pdf/16.pdf",
+      "location": "Section 5, Theorem 4 and Conjecture 3, p.259",
+      "verified": "Defines the (2,h,h) family and conjectures a positive asymptotic for the count for every fixed h; the proven polynomial lower bound in Theorem 4 concerns (2,2,2)."
+    }
+  ],
+  "scope": "Read-only prior-art and eligibility check; no mathematical development, independent recompilation, submission or claim.",
+  "checked_utc": "2026-12-03 22:25:26 UTC"
+}
