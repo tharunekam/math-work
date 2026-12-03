@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-12-03T14:20:07Z",
-  "status": "candidate_generated_uncompiled",
+  "updated_at": "2026-12-03T15:15:21Z",
+  "status": "direct_kernel_retry_pending",
   "active_run": {
     "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
     "worker_generation": 23,
     "target_generation": 1,
     "started_at": "2026-12-03T13:20:18.328357Z",
     "phase": "research",
-    "last_confirmed_heartbeat": "2026-12-03T14:19:52Z",
-    "last_confirmed_expiration": "2026-12-03T15:49:52Z",
-    "heartbeat_control_commit": "b442a224c9f9b6e5a79ba4f52d3a71fc80bb831e"
+    "last_confirmed_heartbeat": "2026-12-03T15:15:17Z",
+    "last_confirmed_expiration": "2026-12-03T16:45:17Z",
+    "heartbeat_control_commit": "645fdb6beb78c03c46bb912f913af9b64b8d86b3"
   },
   "active_target": "oeis-a113917.R1.H2.R1.H1",
   "control_branch": "math-fleet-control",
@@ -63,7 +63,7 @@
       },
       "subsequent_public_lease": "Exact browser desk/next returned not_found_or_solved; no public lease issued. Separate exact problem API reports solved:false, blocked:false, refuted:false, liveAgents:0."
     },
-    "proof_status": "candidate_generated_uncompiled",
+    "proof_status": "direct_kernel_retry_pending",
     "official_verdict": null,
     "pr_url": null,
     "canonical_accepted": false,
@@ -91,9 +91,59 @@
     },
     "static_certificate_audit": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/candidate-audit.json",
     "independent_orbit_computation": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/orbit-results.json",
-    "lean_check": null
+    "lean_check": {
+      "status": "pending",
+      "full_proof_compiler_result": null
+    },
+    "public_taking_comment": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
+    "canonical_prerequisites": {
+      "compiled": true,
+      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/stage.log",
+      "input_hashes": [
+        {
+          "module": "OMAStatements/S_oeis_a113917",
+          "git_blob": "33dfcdae0bce3d7980df35f77f62d0231f50fbfe",
+          "sha256": "1f7d7015ee3bd7f70f6f0873d6e16e4a8ef7e883f1f9a86baad6548173254ff9",
+          "already_built_in_shared_runtime": true
+        },
+        {
+          "module": "OMAReductions/R_oeis_a113917_R1",
+          "git_blob": "dce800d3311076be037c9b04550858ea1cca39bd",
+          "sha256": "116dc6b348fd84f0b8d542fcba76dbe74652e0ef03a6e6df96b5a50e5f03cd3f",
+          "already_built_in_shared_runtime": true
+        },
+        {
+          "module": "OMAReductions/R_oeis_a113917_R1_H2_R1",
+          "git_blob": "41a2c584e61ec3d87ca2e96477f653449429fa0f",
+          "sha256": "f1e166eef71b4cb6e6fd887f737c7a201f3870ff4575b04bad46e39770b5b6c6",
+          "already_built_in_shared_runtime": true
+        }
+      ]
+    },
+    "first_full_attempt": {
+      "status": "terminated_by_SIGKILL_without_theorem_verdict",
+      "exit": -9,
+      "seconds": 386.112,
+      "peak_rss_kib": 5044936,
+      "log_bytes": 0,
+      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/canonical-full-receipt.json"
+    },
+    "active_retry": {
+      "status_at_1515Z": "running, verification pending",
+      "flag": "-j2",
+      "candidate_sha256": "6addeb999c0c499d358d05351c50c06c9c27c7ad3d8e2c8f6a7af628fd357464",
+      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/j2-start.json"
+    },
+    "standby_candidate": {
+      "sha256": "b2e1c0dd4f5af9b083850f8087953750636f216daca95e277826d0d8a05a65bc",
+      "bytes": 420698,
+      "status": "standby; symbolic soundness lemma compiled, closure and exact theorem unverified",
+      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/fallback-receipt.json",
+      "review": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/fallback-audit.json"
+    },
+    "submission_draft": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/submission-draft/metadata.json"
   },
-  "next_action": "Compile and independently review the 421277-byte candidate for the exact base-six hypothesis.",
+  "next_action": "Inspect the terminal receipt for the two-worker direct Lean attempt. Bind an official checker verdict to the exact candidate before publication.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -367,7 +417,38 @@
     "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/availability/canonical-family-tree.tsv",
     "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/availability/site-receipts.json",
     "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/availability/historical-pr-trees.json",
-    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/availability/reduction-discussion.json"
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/availability/reduction-discussion.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/coordination/public-claim-comment.md",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/coordination/public-claim-receipt.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/coordination/research-checkpoint-receipt.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/coordination/heartbeat-receipt.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/canonical-full-receipt.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/canonical-full.log",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/canonical-full-driver.log",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/canonical-full.py",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/stage.log",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/stage-attempts.log",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/stage-inputs.sh",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/official-preflight.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/local-kernel-receipt.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/canonical-low-memory.py",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/j2-start.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/fallback-receipt.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/make-source.py",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/oeis-a113917.R1.H2.R1.H1.lean",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/SinglePassLogic.lean",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/SinglePassLogic.log",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/SinglePassLogic.exit",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/fallback-audit.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/review_split_fallback.py",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/submission-draft/PR_TITLE.txt",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/submission-draft/PR_BODY.md",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/submission-draft/metadata.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/mo387302/mo387302-selector-diff-1442.txt",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/mo387302/mo387302-upstream-1442.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/mo387302/mo387302-tree-1442.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/mo387302/mo387302-upstream-1515.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/MANIFEST.json"
   ],
   "current_run_path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917",
   "last_run": {
@@ -921,12 +1002,15 @@
   },
   "current_work": {
     "target": "oeis-a113917.R1.H2.R1.H1",
-    "stage": "candidate_generated_uncompiled",
+    "stage": "direct_kernel_retry_pending",
     "scope": "Existence of a greatest value in the full base-six zero-split orbit beginning at 2.",
     "primary_implementer": "checker_setup",
     "independent_review": "publication_audit",
     "publication_and_desk_owner": "root",
-    "report": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/coordination/README.md"
+    "report": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/coordination/README.md",
+    "first_attempt": "Exited -9 before the axiom print or theorem verdict.",
+    "active_attempt": "Same candidate, lean -j2; terminal evidence pending at snapshot time.",
+    "official_verdict": null
   },
   "integration_summary": {
     "existing_proofs_merged": [
@@ -1049,9 +1133,8 @@
   "last_completed_checkpoint": "f7a1b5dbb43615aaa9bd4c3e141b6eb650f946ab",
   "target_release_control_commit": "2f9b2c3d79772b8283ca3b0552b9b0046a2eda42",
   "next_steps": [
-    "Compile and independently review the 421277-byte candidate for the exact base-six hypothesis.",
-    "Verify the exact resulting proof with the project checker and record the actual verdict.",
-    "The root publisher rechecks current ownership and competing exact-file activity before any publication."
+    "Inspect the terminal receipt for the two-worker direct Lean attempt. Bind an official checker verdict to the exact candidate before publication.",
+    "Refresh competitor status, submission head, and exact-file eligibility before any external publication."
   ],
   "finite_cover_continuation": {
     "stage": "kernel_checked",
@@ -1406,6 +1489,16 @@
     "lean_packet_commit": "c4720b645b334cf8c2a980a2584d3027b67050cc",
     "formal_construction": "Finite dyadic/tensor family in dimension 2*2^(3k^2), ||L|| >=(87/200)(1+k/64)^3-6/25; exact full target negation. Distinct from stronger quantitative written Toeplitz construction.",
     "latest_queue_observation": {
+      "as_of": "2026-12-03T15:15:21Z",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
+      "head": "093ea227def3252497f8b434ccbda53c6dfd5006",
+      "status": "open, unmerged; canonical proof absent, sole exact-head workflow skipped, no per-file verdict observed.",
+      "main": "1a446866ad793b8be99a95eea6187c67a2e288d8",
+      "current_selector": "Canonical batch_lib.sh scans all open batches in timestamp windows; the previous 1,000-result ceiling has been removed. No individual execution or verdict was observed.",
+      "report": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/mo387302/mo387302-upstream-1515.json",
+      "selection_diff": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/mo387302/mo387302-selector-diff-1442.txt"
+    },
+    "prior_queue_observation_1356Z": {
       "as_of": "2026-12-03 13:56:54 UTC",
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
       "head": "093ea227def3252497f8b434ccbda53c6dfd5006",
