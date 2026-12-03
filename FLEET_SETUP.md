@@ -51,7 +51,7 @@ Read the current prompt for your assigned worker, the live control record, and t
 
 Workers can read these public branches without a GitHub token. A GitHub connector session with write access to `math-work` can save its proof, exact target, digest, prerequisite and checker receipts on its worker branch. Use the hosted read-only planner for control proposals when local execution is unavailable. Open the upstream batch from a Git or CLI session authenticated as `tharunekam`. [Hosted planner](https://github.com/tharunekam/math-work/blob/research/math-fleet-coordinator-host/research/math-fleet/hosted-coordinator/README.md)
 
-The former operating-protocol URL redirects saved worker prompts to the live instructions. [Legacy entry point](https://github.com/tharunekam/open-math-agents/blob/research/math-fleet-control/research/math-fleet/docs/OPERATING_PROTOCOL.md)
+The former operating protocol carries a link to the live instructions. Open math-work directly if GitHub rate-limits the fork. [Legacy entry point](https://github.com/tharunekam/open-math-agents/blob/research/math-fleet-control/research/math-fleet/docs/OPERATING_PROTOCOL.md)
 
 ## Set up a submission checkout
 
