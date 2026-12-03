@@ -8,7 +8,7 @@
 1. **Fleet coordination lives ONLY in `tharunekam/math-work` (PUBLIC, NOT in `open-math-agents` or `foundry-research`):**
    - `research/math-fleet-control` (`195` files, `CONTROL.json`, planner configs) has been migrated to branch **`math-fleet-control`** in public **`tharunekam/math-work`**.
    - Hosted read-only planner runs on branch **`research/math-fleet-coordinator-host`** in **`tharunekam/math-work`**, targeting `math-fleet-control`.
-   - `tharunekam/math-work` is an isolated, non-fork repo (`~0.5s` API latency, immune to the `lefttosolve2/open-math-agents` fork-network HAProxy queue).
+   - `tharunekam/math-work` is an independent repository with its own GitHub access path. The migrated hosted planner passed its [read-only smoke run](https://github.com/tharunekam/math-work/actions/runs/47006765527).
    - Full lossless backups before re-forking are preserved on `tharunekam/math-work`:
      - **`archive/oma-fork-main-20261202`** (`653` unique custom/un-upstreamed files from old `tharunekam/open-math-agents:main`)
      - **`archive/open-prs-20261202`** (snapshots + `manifest.json` of all `76` open OMA PRs)
@@ -28,4 +28,6 @@
    - Upstream repo: `https://github.com/lefttosolve2/open-math-agents`
    - Credit is recorded by PR author (`pr.user.login` = `tharunekam`).
    - Do **not** push anything to `foundry-research`.
-   - Submission fork status: cleanly deleting & re-forking `tharunekam/open-math-agents` (`main` branch only, Actions disabled) without adding another GitHub organization. Meanwhile, commit and push all new work/checkpoints/proof candidates to **`tharunekam/math-work`**.
+   - Use `tharunekam/open-math-agents` as the submission fork. Its `main` fast-forwarded to upstream on December 3 UTC. The fork has Actions disabled and retains the branches for existing upstream PRs.
+   - For a timed-out write, read back the exact branch head and look up any PR for that head before retrying. Archive the checked proof bytes and receipts in `math-work` while publication is blocked. See the [recovery archive](verification/oma-recovery-20261203) for the recovered files.
+   - The upstream [contributor guide](https://lefttosolve.com/join.txt) describes the batch checker, review requirements, and credit.
