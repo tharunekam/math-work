@@ -17,22 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T16:37:13Z",
-      "op": "record",
-      "revision": 1405,
-      "run_id": "w04-20261203-brave-a242879-3a0c62df",
-      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
-      "worker": "w04"
-    },
-    {
-      "at": "2026-12-03T16:38:06.736392Z",
-      "op": "heartbeat",
-      "revision": 1406,
-      "run_id": "w07-ad14137b6ce1-20261203-prize-research",
-      "target": "Erdos126.erdos_126.variants.isLittleO",
-      "worker": "w07"
-    },
-    {
       "at": "2026-12-03T16:40:50Z",
       "op": "heartbeat",
       "revision": 1407,
@@ -815,9 +799,25 @@
       "run_id": "w06-20261203T2204Z-publication-resume",
       "target": "mo-485909",
       "worker": "w06"
+    },
+    {
+      "at": "2026-12-03T22:34:40.898267Z",
+      "op": "reconcile_publish",
+      "revision": 1505,
+      "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
+      "target": "mo-341854",
+      "worker": "w10"
+    },
+    {
+      "at": "2026-12-03T22:34:40.901181Z",
+      "op": "finish",
+      "revision": 1506,
+      "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
+      "target": "mo-341854",
+      "worker": "w10"
     }
   ],
-  "revision": 1504,
+  "revision": 1506,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -3382,25 +3382,32 @@
     },
     "mo-341854": {
       "generation": 4,
-      "lease": {
-        "expires_at": "2026-12-03T23:57:15.484176Z",
-        "heartbeat_at": "2026-12-03T22:27:15.484176Z",
-        "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
-        "started_at": "2026-12-03T22:27:15.484176Z",
-        "target": "mo-341854",
-        "target_generation": 4,
-        "worker": "w10",
-        "worker_generation": 17
-      },
+      "lease": null,
       "publish_intent": {
         "branch": "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
         "expires_at": "2026-12-03T22:37:15.487053Z",
         "head_sha": "67a0d8a2ad041598284671e9e815b16821185c24",
         "nonce": "08dc224cf283102437d4802514f96781",
         "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+        "reconciliation": {
+          "branch": "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
+          "checked_at": "2026-12-03T22:34:40.898037Z",
+          "complete": true,
+          "matching_pr_count": 1,
+          "source_urls": [
+            "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+            "https://api.github.com/repos/tharunekam/open-math-agents/git/ref/heads/math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b"
+          ],
+          "submission": {
+            "head_sha": "67a0d8a2ad041598284671e9e815b16821185c24",
+            "path": "proofs/mo-341854.lean",
+            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+            "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
+          }
+        },
         "repair_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
         "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "mo-341854",
         "target_generation": 4,
         "worker": "w10",
@@ -3456,10 +3463,16 @@
             "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
             "report_ref": "https://github.com/tharunekam/math-work/blob/c5a11c85c9f1ef31e52b26d18a1b9daa09b5e2d7/research/math-fleet/workers/w10/runs/20261203T1434Z-mo341854-same-pr-repair-53e3f53c6189/verdict.json",
             "verdict": "accepted"
+          },
+          "submission": {
+            "head_sha": "67a0d8a2ad041598284671e9e815b16821185c24",
+            "path": "proofs/mo-341854.lean",
+            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+            "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
           }
         },
         "owner": "w10",
-        "stage": "official_checked",
+        "stage": "submitted",
         "updated_at": "2026-12-03T14:43:28Z"
       },
       "repair_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
@@ -7862,7 +7875,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T22:33:55.718906Z",
+  "updated_at": "2026-12-03T22:34:40.901181Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -7959,14 +7972,7 @@
     },
     "w10": {
       "generation": 17,
-      "lease": {
-        "expires_at": "2026-12-03T23:57:15.484176Z",
-        "heartbeat_at": "2026-12-03T22:27:15.484176Z",
-        "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
-        "started_at": "2026-12-03T22:27:15.484176Z",
-        "target": "mo-341854",
-        "worker_generation": 17
-      }
+      "lease": null
     }
   }
 }
