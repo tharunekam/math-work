@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T14:02:15Z",
-      "op": "acquire",
-      "revision": 1250,
-      "run_id": "w06-498124f15476-20261203T1401-forward",
-      "target": null,
-      "worker": "w06"
-    },
-    {
       "at": "2026-12-03T14:02:42Z",
       "op": "record",
       "revision": 1251,
@@ -815,9 +807,17 @@
       "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
       "target": "arxiv-2602.07563",
       "worker": "w08"
+    },
+    {
+      "at": "2026-12-03T15:19:52Z",
+      "op": "record",
+      "revision": 1350,
+      "run_id": "w06-498124f15476-20261203T1401-forward",
+      "target": "mo-485909",
+      "worker": "w06"
     }
   ],
-  "revision": 1349,
+  "revision": 1350,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3637,28 +3637,47 @@
       "publish_intent": null,
       "record": {
         "evidence": {
+          "artifact": {
+            "head_sha": "aacd1ac8f0a87ef369fa527108115eda8dbc9dea",
+            "kind": "exact_target_proof",
+            "path": "proofs/mo-485909.lean",
+            "proof_sha256": "bd1919e844db344c72c4aa83a86deedcd66d4cee4c2c206b7392c433757a16eb",
+            "target_id": "mo-485909"
+          },
           "cash_prize_verified": false,
-          "claim_role": "lead",
-          "compile_run": "https://github.com/tharunekam/math-work/actions/runs/47128968665",
-          "compile_status": "in_progress; research compilation only",
-          "historical_priority": "unresolved; credit published matrix-unit techniques",
-          "mathematical_reviewers": [
-            "target_scout",
-            "runtime_audit",
-            "prize_scout"
-          ],
-          "public_plan_note": 1098165,
-          "research_commit": "bdcc970d54ea218848fe89f80fc0991cc36d856f",
-          "research_url": "https://github.com/tharunekam/math-work/tree/bdcc970d54ea218848fe89f80fc0991cc36d856f/research/math-fleet/workers/w06/runs/20261203T1401Z-forward/mo-485909",
-          "scope": "whole source question; negative answer already proved in ordinary mathematics, Lean compilation in progress",
-          "source_url": "https://mathoverflow.net/questions/485909/does-b-a-u-convergence-imply-a-u-convergence-for-l-p-norm-convergent-sequenc",
-          "status": "formalizing_full_counterexample",
-          "target": "mo-485909",
-          "upstream_submission": null
+          "human_translation_review": "pending upstream",
+          "independent_review": {
+            "proof_sha256": "bd1919e844db344c72c4aa83a86deedcd66d4cee4c2c206b7392c433757a16eb",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/2617e4e07af01cd915d57fbcb30c191384748585/research/math-fleet/workers/w06/runs/20261203T1401Z-forward/mo-485909/PROOF-REVIEW.md",
+            "reviewer_id": "runtime_audit",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "bd1919e844db344c72c4aa83a86deedcd66d4cee4c2c206b7392c433757a16eb",
+            "report_ref": "https://github.com/tharunekam/math-work/actions/runs/47135996805",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "43f90123af851fab6e27c0ac3475d2caaae1dcb5",
+            "head_sha": "aacd1ac8f0a87ef369fa527108115eda8dbc9dea",
+            "proof_sha256": "bd1919e844db344c72c4aa83a86deedcd66d4cee4c2c206b7392c433757a16eb",
+            "report_ref": "https://github.com/tharunekam/math-work/actions/runs/47135996805",
+            "verdict": "accepted"
+          },
+          "scope": "Whole negative answer at p=2; concrete von Neumann algebra and faithful normal semifinite trace certificate",
+          "statement_path": "statements/mo-485909.lean",
+          "statement_sha256": "1892f3db049a26fce19a8ad73629a66e8f765e40f0faa23653a98b4b96e6d9cd"
         },
         "owner": "w06",
-        "stage": "research",
-        "updated_at": "2026-12-03T14:40:46Z"
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T15:19:52Z"
       }
     },
     "mo-489584": {
@@ -7469,7 +7488,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T15:19:22Z",
+  "updated_at": "2026-12-03T15:19:52Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
