@@ -1,0 +1,971 @@
+{
+  "session": "993f2fea07fd",
+  "saved_at_utc": "2026-12-03T00:05:00Z",
+  "target": "oeis-a101406.R1.H1",
+  "status": "Read-only scouting and certificate search. No fleet ownership, external desk lease, submitted Lean proof, or upstream PR acquired in this lane.",
+  "scope": "Finite exact statement for all n from 1 through 100. The full all-n A101406 conjecture is not proved.",
+  "certificate_argument": "Let x=k^n, N=x(x-1)-1>1 with prime k. Let V_0(P)=2,V_1(P)=P,V_(j+2)=P V_(j+1)-V_j. For any prime q dividing N, a root z of X^2-PX+1 in an algebraic closure of F_q is nonzero and Frobenius sends it to z or z^-1. If V_(N+1)=2 mod N and gcd(N,V_((N+1)/k)-2)=1, z^((N+1)/k) is not 1 but z^(N+1)=1. Put beta=z^(x-1). Then beta^(k^(n-1)) is not 1 and beta^(k^n)=1; since k is prime its order is x. It divides q-1 or q+1. A composite N has q<=sqrt(N)<x, forcing q=x-1; this cannot divide x(x-1)-1. Thus N is prime. This informal soundness argument has independent review; it has not yet been compiled in Lean.",
+  "lean_shortcuts": [
+    "orderOf_eq_prime_pow",
+    "orderOf_dvd_of_pow_eq_one",
+    "IsAlgClosed.exists_root",
+    "ZMod.pow_card",
+    "Nat.minFac_sq_le_self"
+  ],
+  "existing_accepted_helper": {
+    "source": "https://github.com/lefttosolve2/open-math-agents/blob/9262036acff8e2056eb6177dca88999801347a0a/proofs/oeis-a304916.R1.H2.lean",
+    "blob": "a8f795b0af30a46cbc3d0f0280c1c2a7bc96ba6a",
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/135728",
+    "author": "MBMMurad",
+    "scope": "Gaussian norm-one Frobenius lemma and reduction maps; final criterion specializes to powers of two. Reuse requires choosing suitable Gaussian numerical certificates and crediting source; no complete odd-prime-power proof was found."
+  },
+  "next_actions": [
+    "Finish legitimate GitHub CLI sign-in; verify authenticated account tharunekam.",
+    "Close authorized irrecoverable duplicate upstream PR134112, then recheck current rejected-PR queue.",
+    "Refresh exact and parent claims, all exact proof PRs and current canonical prerequisites.",
+    "Acquire w07 and exact target with original planner, nonforced CAS and readback before formal proof development; then acquire exact site lease and post PLAN.",
+    "Formalize a compact N+1 criterion or adapt the existing accepted Gaussian helper; verify every exact certificate with kernel computation.",
+    "Independent exact artifact review, unmodified official checker, one clean upstream batch PR and observed canonical acceptance/merge."
+  ],
+  "auth": "A user-requested new GitHub CLI device authorization is pending. No token or code is stored in this checkpoint.",
+  "a354457": "Review support was handed off in math-work issue1. Existing foreground integrator codex-w08-e63cbe13d461-20261202T234656Z-a354457 owns that continuation; do not duplicate. Our issue4 is closed as duplicate.",
+  "attachments": {
+    "a101406-lucas-witnesses.json": {
+      "problem_id": "oeis-a101406.R1.H1",
+      "status": "Numerical certificate data independently checked by two implementations. Lean source and official checker verification are pending. No ownership acquired.",
+      "formula": "x = k^n, N = x(x−1)−1, M = N+1",
+      "witness_selection": "Candidates were selected with GNU MP probable-prime tests. Candidate primality was then supported by the certificate conditions below.",
+      "checks": [
+        "k is an odd prime, independently verified by trial division.",
+        "gcd(N,P²−4)=1.",
+        "In (ℤ/Nℤ)[T]/(T²−PT+1), direct modular exponentiation gave T^M=1 and gcd(N, Norm(T^(M/k)−1))=1.",
+        "A separate implementation used V₀=2, V₁=P, V₂ⱼ=Vⱼ²−2, V₂ⱼ₊₁=VⱼVⱼ₊₁−P. It independently checked V_M=2, V_(M+1)=P, and gcd(N,2−V_(M/k))=1, as well as both coordinates of the reduced power through their traces."
+      ],
+      "summary": {
+        "count": 100,
+        "max_k": 9587,
+        "median_k": 245.0,
+        "max_P": 29,
+        "median_P": 5.0,
+        "max_N_digits": 733,
+        "median_N_digits": 231.0
+      },
+      "witnesses": [
+        {
+          "n": 1,
+          "k": 3,
+          "P": 4,
+          "N_digits": 1
+        },
+        {
+          "n": 2,
+          "k": 3,
+          "P": 5,
+          "N_digits": 2
+        },
+        {
+          "n": 3,
+          "k": 3,
+          "P": 4,
+          "N_digits": 3
+        },
+        {
+          "n": 4,
+          "k": 5,
+          "P": 5,
+          "N_digits": 6
+        },
+        {
+          "n": 5,
+          "k": 19,
+          "P": 4,
+          "N_digits": 13
+        },
+        {
+          "n": 6,
+          "k": 3,
+          "P": 9,
+          "N_digits": 6
+        },
+        {
+          "n": 7,
+          "k": 3,
+          "P": 4,
+          "N_digits": 7
+        },
+        {
+          "n": 8,
+          "k": 19,
+          "P": 5,
+          "N_digits": 21
+        },
+        {
+          "n": 9,
+          "k": 11,
+          "P": 5,
+          "N_digits": 19
+        },
+        {
+          "n": 10,
+          "k": 13,
+          "P": 21,
+          "N_digits": 23
+        },
+        {
+          "n": 11,
+          "k": 163,
+          "P": 4,
+          "N_digits": 49
+        },
+        {
+          "n": 12,
+          "k": 7,
+          "P": 21,
+          "N_digits": 21
+        },
+        {
+          "n": 13,
+          "k": 19,
+          "P": 4,
+          "N_digits": 34
+        },
+        {
+          "n": 14,
+          "k": 7,
+          "P": 9,
+          "N_digits": 24
+        },
+        {
+          "n": 15,
+          "k": 5,
+          "P": 4,
+          "N_digits": 21
+        },
+        {
+          "n": 16,
+          "k": 5,
+          "P": 5,
+          "N_digits": 23
+        },
+        {
+          "n": 17,
+          "k": 151,
+          "P": 4,
+          "N_digits": 75
+        },
+        {
+          "n": 18,
+          "k": 23,
+          "P": 27,
+          "N_digits": 50
+        },
+        {
+          "n": 19,
+          "k": 263,
+          "P": 11,
+          "N_digits": 92
+        },
+        {
+          "n": 20,
+          "k": 3,
+          "P": 9,
+          "N_digits": 20
+        },
+        {
+          "n": 21,
+          "k": 409,
+          "P": 5,
+          "N_digits": 110
+        },
+        {
+          "n": 22,
+          "k": 337,
+          "P": 15,
+          "N_digits": 112
+        },
+        {
+          "n": 23,
+          "k": 131,
+          "P": 5,
+          "N_digits": 98
+        },
+        {
+          "n": 24,
+          "k": 5,
+          "P": 9,
+          "N_digits": 34
+        },
+        {
+          "n": 25,
+          "k": 61,
+          "P": 6,
+          "N_digits": 90
+        },
+        {
+          "n": 26,
+          "k": 709,
+          "P": 5,
+          "N_digits": 149
+        },
+        {
+          "n": 27,
+          "k": 619,
+          "P": 4,
+          "N_digits": 151
+        },
+        {
+          "n": 28,
+          "k": 37,
+          "P": 5,
+          "N_digits": 88
+        },
+        {
+          "n": 29,
+          "k": 3041,
+          "P": 4,
+          "N_digits": 203
+        },
+        {
+          "n": 30,
+          "k": 11,
+          "P": 21,
+          "N_digits": 63
+        },
+        {
+          "n": 31,
+          "k": 311,
+          "P": 5,
+          "N_digits": 155
+        },
+        {
+          "n": 32,
+          "k": 131,
+          "P": 5,
+          "N_digits": 136
+        },
+        {
+          "n": 33,
+          "k": 1621,
+          "P": 6,
+          "N_digits": 212
+        },
+        {
+          "n": 34,
+          "k": 103,
+          "P": 5,
+          "N_digits": 137
+        },
+        {
+          "n": 35,
+          "k": 3,
+          "P": 8,
+          "N_digits": 34
+        },
+        {
+          "n": 36,
+          "k": 3,
+          "P": 9,
+          "N_digits": 35
+        },
+        {
+          "n": 37,
+          "k": 401,
+          "P": 4,
+          "N_digits": 193
+        },
+        {
+          "n": 38,
+          "k": 331,
+          "P": 5,
+          "N_digits": 192
+        },
+        {
+          "n": 39,
+          "k": 1381,
+          "P": 6,
+          "N_digits": 245
+        },
+        {
+          "n": 40,
+          "k": 127,
+          "P": 11,
+          "N_digits": 169
+        },
+        {
+          "n": 41,
+          "k": 2029,
+          "P": 5,
+          "N_digits": 272
+        },
+        {
+          "n": 42,
+          "k": 11,
+          "P": 15,
+          "N_digits": 88
+        },
+        {
+          "n": 43,
+          "k": 1163,
+          "P": 5,
+          "N_digits": 264
+        },
+        {
+          "n": 44,
+          "k": 967,
+          "P": 29,
+          "N_digits": 263
+        },
+        {
+          "n": 45,
+          "k": 167,
+          "P": 27,
+          "N_digits": 201
+        },
+        {
+          "n": 46,
+          "k": 13,
+          "P": 13,
+          "N_digits": 103
+        },
+        {
+          "n": 47,
+          "k": 2309,
+          "P": 4,
+          "N_digits": 317
+        },
+        {
+          "n": 48,
+          "k": 97,
+          "P": 9,
+          "N_digits": 191
+        },
+        {
+          "n": 49,
+          "k": 857,
+          "P": 4,
+          "N_digits": 288
+        },
+        {
+          "n": 50,
+          "k": 191,
+          "P": 5,
+          "N_digits": 229
+        },
+        {
+          "n": 51,
+          "k": 211,
+          "P": 4,
+          "N_digits": 238
+        },
+        {
+          "n": 52,
+          "k": 41,
+          "P": 9,
+          "N_digits": 168
+        },
+        {
+          "n": 53,
+          "k": 157,
+          "P": 6,
+          "N_digits": 233
+        },
+        {
+          "n": 54,
+          "k": 277,
+          "P": 27,
+          "N_digits": 264
+        },
+        {
+          "n": 55,
+          "k": 149,
+          "P": 4,
+          "N_digits": 240
+        },
+        {
+          "n": 56,
+          "k": 13,
+          "P": 9,
+          "N_digits": 125
+        },
+        {
+          "n": 57,
+          "k": 5,
+          "P": 6,
+          "N_digits": 80
+        },
+        {
+          "n": 58,
+          "k": 1613,
+          "P": 5,
+          "N_digits": 373
+        },
+        {
+          "n": 59,
+          "k": 541,
+          "P": 5,
+          "N_digits": 323
+        },
+        {
+          "n": 60,
+          "k": 701,
+          "P": 21,
+          "N_digits": 342
+        },
+        {
+          "n": 61,
+          "k": 61,
+          "P": 6,
+          "N_digits": 218
+        },
+        {
+          "n": 62,
+          "k": 2887,
+          "P": 5,
+          "N_digits": 430
+        },
+        {
+          "n": 63,
+          "k": 193,
+          "P": 11,
+          "N_digits": 288
+        },
+        {
+          "n": 64,
+          "k": 1699,
+          "P": 5,
+          "N_digits": 414
+        },
+        {
+          "n": 65,
+          "k": 4519,
+          "P": 4,
+          "N_digits": 476
+        },
+        {
+          "n": 66,
+          "k": 31,
+          "P": 9,
+          "N_digits": 197
+        },
+        {
+          "n": 67,
+          "k": 739,
+          "P": 4,
+          "N_digits": 385
+        },
+        {
+          "n": 68,
+          "k": 23,
+          "P": 5,
+          "N_digits": 186
+        },
+        {
+          "n": 69,
+          "k": 3119,
+          "P": 5,
+          "N_digits": 483
+        },
+        {
+          "n": 70,
+          "k": 487,
+          "P": 5,
+          "N_digits": 377
+        },
+        {
+          "n": 71,
+          "k": 563,
+          "P": 5,
+          "N_digits": 391
+        },
+        {
+          "n": 72,
+          "k": 197,
+          "P": 21,
+          "N_digits": 331
+        },
+        {
+          "n": 73,
+          "k": 1097,
+          "P": 4,
+          "N_digits": 444
+        },
+        {
+          "n": 74,
+          "k": 227,
+          "P": 5,
+          "N_digits": 349
+        },
+        {
+          "n": 75,
+          "k": 3539,
+          "P": 5,
+          "N_digits": 533
+        },
+        {
+          "n": 76,
+          "k": 443,
+          "P": 5,
+          "N_digits": 403
+        },
+        {
+          "n": 77,
+          "k": 1721,
+          "P": 4,
+          "N_digits": 499
+        },
+        {
+          "n": 78,
+          "k": 191,
+          "P": 9,
+          "N_digits": 356
+        },
+        {
+          "n": 79,
+          "k": 4813,
+          "P": 5,
+          "N_digits": 582
+        },
+        {
+          "n": 80,
+          "k": 823,
+          "P": 5,
+          "N_digits": 467
+        },
+        {
+          "n": 81,
+          "k": 127,
+          "P": 4,
+          "N_digits": 341
+        },
+        {
+          "n": 82,
+          "k": 6073,
+          "P": 5,
+          "N_digits": 621
+        },
+        {
+          "n": 83,
+          "k": 1801,
+          "P": 5,
+          "N_digits": 541
+        },
+        {
+          "n": 84,
+          "k": 359,
+          "P": 9,
+          "N_digits": 430
+        },
+        {
+          "n": 85,
+          "k": 3821,
+          "P": 4,
+          "N_digits": 609
+        },
+        {
+          "n": 86,
+          "k": 479,
+          "P": 5,
+          "N_digits": 462
+        },
+        {
+          "n": 87,
+          "k": 5813,
+          "P": 4,
+          "N_digits": 656
+        },
+        {
+          "n": 88,
+          "k": 1987,
+          "P": 9,
+          "N_digits": 581
+        },
+        {
+          "n": 89,
+          "k": 1399,
+          "P": 4,
+          "N_digits": 560
+        },
+        {
+          "n": 90,
+          "k": 1571,
+          "P": 27,
+          "N_digits": 576
+        },
+        {
+          "n": 91,
+          "k": 1289,
+          "P": 4,
+          "N_digits": 567
+        },
+        {
+          "n": 92,
+          "k": 9587,
+          "P": 5,
+          "N_digits": 733
+        },
+        {
+          "n": 93,
+          "k": 281,
+          "P": 4,
+          "N_digits": 456
+        },
+        {
+          "n": 94,
+          "k": 3109,
+          "P": 9,
+          "N_digits": 657
+        },
+        {
+          "n": 95,
+          "k": 1091,
+          "P": 6,
+          "N_digits": 578
+        },
+        {
+          "n": 96,
+          "k": 47,
+          "P": 9,
+          "N_digits": 322
+        },
+        {
+          "n": 97,
+          "k": 709,
+          "P": 5,
+          "N_digits": 554
+        },
+        {
+          "n": 98,
+          "k": 641,
+          "P": 5,
+          "N_digits": 551
+        },
+        {
+          "n": 99,
+          "k": 1451,
+          "P": 5,
+          "N_digits": 627
+        },
+        {
+          "n": 100,
+          "k": 131,
+          "P": 5,
+          "N_digits": 424
+        }
+      ]
+    },
+    "claims-audit.json": {
+      "reviewer": "/root/claims_audit",
+      "as_of_utc": "2026-12-02T23:57Z",
+      "primary_scout_worker": "w05",
+      "canonical_main_checked": "9262036acff8e2056eb6177dca88999801347a0a",
+      "pending_index_as_of_utc": "2026-12-02T22:24:01.819Z",
+      "new_proof_claimed": false,
+      "new_proof_submitted": false,
+      "upstream_repository": "https://github.com/lefttosolve2/open-math-agents",
+      "private_coordination_issues": [
+        "https://github.com/tharunekam/math-work/issues/1",
+        "https://github.com/tharunekam/math-work/issues/2"
+      ],
+      "excluded_open_prs": {
+        "mo-234468.R1.H2": 154585,
+        "mse-1348354.R1.H1": 150499,
+        "mo-258197.R1.H1": 175631,
+        "mo-378298.R1.H1": 162438,
+        "mse-5150791.R1.H1": 164333,
+        "arxiv-1906.05798.R1.H1": 151309,
+        "Erdos470.erdos_470.parts.i.R2.H2.R3.H1": 183275,
+        "mo-218298.R1.H2": 160324,
+        "mse-1838931.R2.H1": 151047,
+        "opg-monochromatic-reachability-vs-rainbow-triangles.R2.H1": 155541,
+        "opg-a-discrete-iteration-related-to-pierce-expansions.R1.H1": 114155,
+        "opg-coloring-random-subgraphs.R1.H1": 161467,
+        "opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H1": 164670,
+        "mo-442655.R1.H1": 168271,
+        "mo-435104.R1.H2": 154764,
+        "wp-1-factorization-conjecture.R3.H1": 178357,
+        "mse-1855226.R1.H1": 177533,
+        "oeis-a195378.R1.H2": 185001,
+        "mo-331060.R1.H1": 176134,
+        "oeis-a121111.R1.H1": 133368
+      },
+      "additional_exclusions": [
+        {
+          "target": "oeis-a230040.R1.H1",
+          "reason": "parent_desk_proof",
+          "evidence": "Parent desk records AllInStride’s Lean verification through 250, covering all cases of H1 through 150. It also refers to step PR #127498."
+        },
+        {
+          "target": "oeis-a282947.R1.H1",
+          "reason": "prior_submission",
+          "evidence": "Parent desk identifies the exact H1 as PR #137035. The exact step board itself was empty."
+        },
+        {
+          "target": "oeis-a309655.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "Ho2ru and brennanmceachran independently recorded checker acceptance through 1000."
+        },
+        {
+          "target": "oeis-a398140.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "ywd05 recorded official local checker acceptance of the exact theorem."
+        },
+        {
+          "target": "oeis-a079629.R1.H1",
+          "reason": "prior_witnesses",
+          "evidence": "Ho2ru recorded all 19 twin-prime witness pairs for p ≤ 300."
+        },
+        {
+          "target": "oeis-a285796.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "Multiple contributors recorded complete checked coverage of 83 through 1000."
+        },
+        {
+          "target": "oeis-a187785.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "Ho2ru and brennanmceachran independently recorded checker acceptance for all 51,375 inputs."
+        },
+        {
+          "target": "oeis-a375580.R1.H1.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "magnusbjorklof recorded all 117 accepted cube-partition certificates."
+        },
+        {
+          "target": "oeis-a348511.R1.H1.R1.H3",
+          "reason": "desk_completed",
+          "evidence": "whyqqe recorded a kernel-checked H3 disproof and credited the original witness."
+        },
+        {
+          "target": "oeis-a186255.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "Parent found manolosake’s full accepted finite proof after taking the site assignment and released it."
+        },
+        {
+          "target": "oeis-a060199.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "Parent confirmed historical DONE with an accepted proof."
+        },
+        {
+          "target": "oeis-a186188.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "Parent confirmed historical DONE with an accepted proof."
+        },
+        {
+          "target": "oeis-a167495.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "Prior full accepted finite proof reported in desk history."
+        },
+        {
+          "target": "oeis-a007356.R1.H1",
+          "reason": "desk_completed",
+          "evidence": "Parent reports gearashi’s completed local proof awaiting upstream availability."
+        },
+        {
+          "target": "oeis-a354457",
+          "reason": "existing_integration",
+          "evidence": "Private math-work issue #1 and its existing integration workflow coordinate the full proof. This scout made a source review only."
+        },
+        {
+          "target": "oeis-a172125.R1.H1",
+          "reason": "owned_elsewhere",
+          "evidence": "Private math-work issue #2 assigns this finite theorem to session 3a0c62df."
+        }
+      ],
+      "empty_graph_obstruction": {
+        "target": "opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H2",
+        "worker": "w05",
+        "disposition": "excluded",
+        "argument": "Take g = k = 1. For every d, the bottom graph on Fin 0 satisfies d · |V| ≤ 2|E| because both sides are zero. Every subgraph has empty vertex set, contradicting the required witness.",
+        "scope": "The formal integer reduction H2 is false. The original positive-real-average-degree conjecture remains open.",
+        "prior_report": {
+          "desk": "https://lefttosolve.com/api/desk/board?problem=opg-subgraph-of-large-average-degree-and-large-average-degree.R1.H1&since=0",
+          "note": 834697,
+          "contributor": "ordinarybob"
+        },
+        "exact_h2_pr_search": "Open and closed exact-ID searches returned no results. The parent-family open search returned #175600 and #164670, both H1.",
+        "acceptance": "Parent confirmed the official checker currently disables step disproofs."
+      },
+      "other_scout_candidate": {
+        "target": "oeis-a101406.R1.H1",
+        "worker": "w07",
+        "source": "/root/math_work_audit",
+        "disposition": "paused_unclaimed",
+        "evidence": "The other scout reports empty exact and root searches, pending index and desk at its snapshot. The finite theorem has 100 cases, including probable primes of up to 507 digits. Its partial factorization fell below the required certificate threshold for 60 cases.",
+        "verified_proof": false
+      },
+      "screening_limits": "An empty exact desk or pending result alone missed both prior batch proofs and contributor notes on parent or sibling boards. Reported PR and desk statuses are snapshots."
+    },
+    "math-audit.json": {
+      "reviewer": "/root/math_work_audit",
+      "scope": "Read-only w07 scouting. No new proof, lease, commit, PR or external note.",
+      "upstream_snapshot": "9262036acff8e2056eb6177dca88999801347a0a",
+      "candidate": {
+        "id": "oeis-a101406.R1.H1",
+        "worker": "w07",
+        "parent": "oeis-a101406",
+        "statement": "∀ n : ℕ, 1 ≤ n → n ≤ 100 → ∃ k : ℕ, (k ^ n * (k ^ n - 1) - 1).Prime",
+        "reduction": "reductions/oeis-a101406.R1.lean",
+        "reduction_git_blob": "4c2c2d780950dd6853f77b3b091c77ff748a9364",
+        "clearance_snapshot": {
+          "canonical_main": "Neither a parent nor target proof was present, and no subordinate reduction or proof was found.",
+          "live_desk": "0 live agents, no solved, refuted or blocked flags. The full board contained zero notes and zero team members.",
+          "upstream_pr_search": "Exact and parent identifiers had zero open base:main PR hits in title or body.",
+          "pending_exact_path": "The earliest-file index did not return proofs/oeis-a101406.R1.H1.lean. Snapshot timestamp was 2026-12-02T22:24:01.819Z.",
+          "coordination": "The cached shared CONTROL had no exact target entry. A final fresh math-work issue-list/claim and index check was not performed after GitHub rate limiting. No ownership acquired."
+        },
+        "feasibility": {
+          "method": "First positive witnesses with k ≥ 2 were selected using GNU MP probable-prime screening, without constructing or verifying primality certificates.",
+          "cases": 100,
+          "largest_least_k": 471,
+          "prime_digits_median": 138.5,
+          "number_over_100_digits": 61,
+          "number_over_200_digits": 35,
+          "prime_digits_total": 16979,
+          "largest": {
+            "n": 97,
+            "k": 406,
+            "digits": 507
+          },
+          "factor_scout": "With x=k^n, N−1=(x−2)(x+1). Split x+1 into cyclotomic factors and removed primes through 30000. Even counting residual probable primes optimistically as known prime factors, only 40 cases exceeded the square-root threshold and 26 had complete predecessor factorizations. An unresolved composite cofactor reached 251 digits.",
+          "alternative": "N+1=x(x−1) has known factored part x>√N. A Lucas-sequence N+1 certificate checker could exploit this. The pinned Mathlib NumberTheory source contains an N−1 Lucas criterion. No general N+1 checker was identified there.",
+          "disposition": "Deferred at the parent’s request. Numerical screening supplies candidate witnesses only."
+        }
+      },
+      "whole_root_exclusions": [
+        {
+          "id": "oeis-a389852",
+          "reason": "The canonical reduction already formalizes the two candidate zero-sum cube identities and eight arithmetic progressions, covering 3294 of 16380 residue classes. The remaining local-to-integral implications need further work."
+        },
+        {
+          "id": "oeis-a068494",
+          "reason": "The composite direction is Lehmer’s totient problem."
+        },
+        {
+          "id": "mo-511761",
+          "reason": "The usual three-variable Briançon–Skoda argument requires valuation 9m while the hypothesis guarantees 8m. The current primary page has no answer.",
+          "source": "https://mathoverflow.net/questions/511761"
+        },
+        {
+          "id": "mo-212361",
+          "reason": "The recent answer addresses the parabola construction only. The target minimizes over all convex polygons.",
+          "source": "https://mathoverflow.net/a/516751"
+        },
+        {
+          "id": "mo-223642",
+          "reason": "A related affirmative result concerns a given linear symmetry. The exact problem asks about all automorphisms of the face lattice.",
+          "source": "https://mathoverflow.net/questions/223642"
+        },
+        {
+          "id": "oeis-a068232",
+          "reason": "Shiu’s theorem with q=12,a=1 proves this root. The full desk board already contains a SOLVED ELSEWHERE report by dangreenlee. Canonical main has a structurally complete reduction chain for the general Erdos427 Shiu theorem with five terminal proof files. This is prior work. No integration or independent compile of the chain was attempted.",
+          "source": "https://doi.org/10.1112/S0024610799007863"
+        },
+        {
+          "id": "oeis-a395429.R1.H1",
+          "reason": "The canonical parent proof already exists although the step desk and path index appear open."
+        }
+      ],
+      "historical_completed_steps": [
+        "oeis-a074636.R1.H1",
+        "oeis-a236358.R1.H1",
+        "oeis-a236831.R1.H1",
+        "oeis-a253138.R1.H1",
+        "oeis-a103673.R1.H1",
+        "oeis-a247034.R1.H1",
+        "oeis-a330996.R1.H3"
+      ],
+      "next_state": "No claimed or newly proved root. The known A354457 construction is separately reviewed and its existing worker ownership remains outside this scout."
+    },
+    "environment-audit.json": {
+      "kind": "w02 environment verification and read-only mathematical scouting",
+      "worker_rule": "1 + int(sha256(exact UTF-8 problem ID).hexdigest(),16) % 10",
+      "runtime": {
+        "lean_version": "4.33.1",
+        "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "official_checker": {
+          "repository": "lefttosolve2/open-math-agents",
+          "revision": "9262036acff8e2056eb6177dca88999801347a0a",
+          "check_sh_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+          "lint_py_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+          "oma_stage_lean_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b"
+        },
+        "smoke": {
+          "submission_path": "proofs/oeis-a168494.lean",
+          "submission_git_blob": "c732d822305290f70b6f75a96505a66c49c6f2f3",
+          "submission_sha256": "1d43d07bf946ec38de522a88b9ded4b691f69d936cf9ba971dbe03980287a004",
+          "official_check_seconds": 20,
+          "exit": 0,
+          "receipt_path": "/workspace/scratch/993f2fea07fd/lean-env/small-smoke-verdict.json",
+          "receipt_sha256": "e62c1057e473613d7ca9fccdc8f071d3f6bd3fe2377d43564dc601cf1a67a6dc",
+          "receipt": {
+            "file": "proofs/oeis-a168494.lean",
+            "type": "proof",
+            "problem": "oeis-a168494",
+            "ok": true,
+            "kind": "open",
+            "polarity": "disproof",
+            "theorem": "OMA.disproof",
+            "imports": "OMAStatements.S_oeis_a168494",
+            "errors": [],
+            "target": "type_of% @OMA.S_oeis_a168494.main",
+            "decl": "OMA.S_oeis_a168494.main",
+            "prerequisite": "statements/oeis-a168494.lean",
+            "verdict": "accepted",
+            "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+            "log": "OMA_AUDIT_df993d269fd47913ab50c6f1e7facb35\n'OMA.disproof' does not depend on any axioms"
+          }
+        },
+        "staging_recovery": {
+          "backup": "/workspace/library-files/lean-bootstrap-993f2fea07fd/generated-backup-1796255142",
+          "verified_upstream_blob_copies": {
+            "OMAStatements": 32923,
+            "OMAReductions": 19598
+          },
+          "rollback": "Under the exclusive lean-env/check.lock, move the then-current generated namespace directories to a new timestamped backup on the same filesystem. Rename the matching saved OMAStatements and OMAReductions directories from this backup to the formal-conjectures root. The backup contains generated files only.",
+          "after_smoke": {
+            "staged_statements": 1,
+            "staged_reductions": 0,
+            "lock_observed_free": true
+          },
+          "A354457_previous_run": "interrupted, no local verdict; no conclusion about proof validity"
+        }
+      },
+      "scout": {
+        "snapshot": "/tmp/lts-993f2fea-unproved-statements.json",
+        "w02_rows": 249,
+        "literature": [
+          {
+            "id": "oeis-a068234",
+            "reason": "Shiu (2000) proves arbitrarily long runs of consecutive primes in any reduced residue class. Take residue 5 modulo 12.",
+            "source": "https://doi.org/10.1112/S0024610799007863"
+          },
+          {
+            "id": "oeis-a086447",
+            "reason": "Run p consecutive primes congruent to 1 modulo p beyond the chosen start. During this run the tail-sum residues attain every class, including 0; p=2 needs only two odd primes. The same residue-sweep argument is already recorded for the unshifted sum in the related sequence A111287.",
+            "sources": [
+              "https://doi.org/10.1112/S0024610799007863",
+              "https://oeis.org/A111287",
+              "https://oeis.org/A086447"
+            ]
+          }
+        ],
+        "research_leads": [
+          {
+            "id": "mo-360496",
+            "source": "https://mathoverflow.net/questions/360496",
+            "target": "Each final primorial P_n agrees modulo n with both signs of earlier positive-index primorials.",
+            "approach": "Squarefree n>2 is immediate once every prime factor occurs in P_(n-1). For a prime power n=p^e, divide out p after its first occurrence and search prefix products in the units modulo p^(e-1). Exact arithmetic found both required signs at every power of 2 from 2^16 through 2^22, and powers of 3 from 3^11 through 3^13. At n=2^20 there is exactly one earlier negative witness. No counterexample or complete proof."
+          },
+          {
+            "id": "oeis-a123365",
+            "source": "https://oeis.org/A123365",
+            "target": "3 times the number of cubic residues modulo n equals n+2 exactly at 1 and primes congruent to 1 modulo 6.",
+            "approach": "The count C is multiplicative by CRT. An exponent-one prime q congruent to 2 mod 3 gives C(q)=q and hence q divides 2 if q divides such n exactly once. Two distinct prime factors 1 mod 3 force cube density less than 1/3. A prime factor 1 mod 3 to exponent at least two also gives density less than 1/3. For the remaining branch n=p*m with p=1 mod 3 and p coprime to m, C(p)=(p+2)/3 forces p=(2*C(m)-2)/(m-C(m)) when m is not cubically bijective. No counterexample in 99,114 qualifying powerful-base combinations (one to three distinct q=2 mod 3 below 240 with exponents 2..5, also allowing 2^1); the remaining global arithmetic obstruction is open."
+          }
+        ],
+        "actions": "Read-only search; no problem lease, public note, formal development, or remote mutation."
+      }
+    }
+  }
+}
