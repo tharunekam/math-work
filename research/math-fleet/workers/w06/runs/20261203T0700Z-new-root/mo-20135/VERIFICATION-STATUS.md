@@ -39,3 +39,9 @@ An hourly continuation task has been created and confirmed enabled. It shares w0
 The theorem constructs the hereditary class of graphs in which every vertex subset S spans at most 2|S| edges. The class has labeled speed at most n^(6n). With the original inverse n log n cutoff and c=1, its local closure eventually contains at least n^(tn) labeled graphs for every natural t.
 
 The probabilistic local-sparsity technique is published, including Proposition 1 of Michael Krivelevich's *Finding and using expanders in locally sparse graphs*. The contribution here is the complete precise answer and Lean formalization; historical novelty is not established. This target has no listed cash prize, and no prize or payout is claimed.
+
+## Handoff update at 08:51 UTC
+
+Public coordination note 1068254 now records the accepted exact proof, immutable source/receipt links, prior-art attribution and the blocking earlier PR. The site acknowledged release of this active service lease with HTTP 200 and `ok: true` while contributor-message approval and path-priority resolution are pending. A later run must acquire a fresh site lease; the earlier lease must not be treated as current.
+
+The hourly continuation already executed once and correctly skipped this active w06 run. Its next scheduled check is December 3 at 03:40 America/Chicago. The latest mathematical source and official receipts remain unchanged. Both publication and the cash-prize objective are still incomplete. The scoped prize audit is preserved alongside this handoff; it excludes already credited roots and records the unresolved mathematical barriers for the remaining candidates.
