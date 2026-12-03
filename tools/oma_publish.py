@@ -520,6 +520,11 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
     if not worker_batch_authorized(math_work, entry):
         entry["status"] = "worker_handoff_changed"
         return False
+    # A worker check or provider retry may have taken minutes. Refresh all
+    # authors' open batches before publishing the ref, and again after a push.
+    if set(entry["files"]).intersection(competing_batch_paths(state)):
+        entry["status"] = "overlapping_pr"
+        return False
     if tip is None:
         result = run("git", "-C", str(oma), "push", "origin", f"{head}:refs/heads/{branch}",
                      timeout=65, required=False)
@@ -534,6 +539,9 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
         pr = existing_pr(branch)
         if pr:
             record_status(entry, upstream["files"], pr)
+            return False
+        if set(entry["files"]).intersection(competing_batch_paths(state)):
+            entry["status"] = "overlapping_pr"
             return False
     entry.update(status="checking_pr_response", next_attempt=int(time.time()) + INTERVAL)
     write_json(state_file, state)
@@ -562,6 +570,169 @@ def recheck_candidates(oma, batches):
             source = batch.get("worker_sources", {}).get(path, {})
             if not source:
                 yield {"path": path, "source": raw, "digest": sha256(raw), "worker": None}
+
+
+# The site's earliest-path service covers single-file filings. Upstream's
+# batch_pr.sh also consults the paths changed by all authors' open [batch] PRs, including a different batch from this account.
+BATCH_FIELDS = """
+    id number title state createdAt updatedAt baseRefName baseRefOid headRefOid changedFiles
+    repository { nameWithOwner } author { login }
+"""
+BATCH_SEARCH = """
+    query($filter: String!, $cursor: String) {
+      search(query: $filter, type: ISSUE, first: 100, after: $cursor) {
+        issueCount pageInfo { endCursor hasNextPage }
+        nodes { ... on PullRequest { %s } }
+      }
+    }
+""" % BATCH_FIELDS
+
+
+def publisher_graphql(query, **variables):
+    params = [arg for name, value in variables.items() if value is not None
+              for arg in ("-f", f"{name}={value}")]
+    response = gh_json("graphql", "-f", f"query={query}", *params)
+    if response.get("errors") or not isinstance(response.get("data"), dict):
+        raise Unavailable("GitHub did not complete the open-batch lookup")
+    return response["data"]
+
+
+def open_competing_batches():
+    # Search caps each filter at 1,000 results. Split dense creation-time
+    # windows before paginating; both halves are inclusive and disjoint.
+    def date(seconds):
+        return dt.datetime.fromtimestamp(seconds, dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    windows = [(0, int(time.time()))]
+    batches, seen = {}, set()
+    initial_count = None
+    while windows:
+        start, end = windows.pop()
+        query = (f'repo:{UPSTREAM} is:pr is:open base:main in:title "[batch]" '
+                 f'created:{date(start)}..{date(end)} sort:created-asc')
+        page = publisher_graphql(BATCH_SEARCH, filter=query)["search"]
+        count = page["issueCount"]
+        if type(count) is not int or count < 0 or not isinstance(page.get("nodes"), list):
+            raise Unavailable("invalid GitHub open-batch search response")
+        if initial_count is None:
+            initial_count = count
+        if count > 1000:
+            if not page["nodes"]:
+                raise Unavailable("GitHub omitted the oldest open batch in a crowded window")
+            first = int(dt.datetime.fromisoformat(page["nodes"][0]["createdAt"]).timestamp())
+            split = (max(start, first) + end) // 2
+            if split >= end:
+                raise Unavailable("GitHub search cannot cover this one-second batch window")
+            windows.extend([(split + 1, end), (start, split)])
+            continue
+        numbers, cursors = set(), set()
+        while True:
+            if page["issueCount"] != count or not isinstance(page["nodes"], list):
+                raise Unavailable("the open-batch inventory changed during pagination")
+            if type(page["pageInfo"]["hasNextPage"]) is not bool:
+                raise Unavailable("GitHub omitted open-batch pagination metadata")
+            for pr in page["nodes"]:
+                if (not pr or pr["state"] != "OPEN" or pr["baseRefName"] != "main"
+                        or pr["repository"]["nameWithOwner"].lower() != UPSTREAM):
+                    raise Unavailable("GitHub returned an unexpected open-batch listing")
+                number = pr["number"]
+                if number in seen:
+                    raise Unavailable("duplicate PR in the open-batch inventory")
+                seen.add(number)
+                numbers.add(number)
+                if re.match(r"^\s*\[batch\]", pr["title"], re.I):
+                    batches[number] = pr
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            cursor = page["pageInfo"]["endCursor"]
+            if not cursor or cursor in cursors or len(numbers) >= count:
+                raise Unavailable("GitHub returned incomplete open-batch pagination")
+            cursors.add(cursor)
+            page = publisher_graphql(BATCH_SEARCH, filter=query, cursor=cursor)["search"]
+        if len(numbers) != count:
+            raise Unavailable("GitHub returned an incomplete open-batch inventory")
+    if len(seen) != initial_count:
+        raise Unavailable("open-batch count changed between creation-time windows")
+    return batches
+
+
+def batch_identity(pr):
+    # This is the base OID on the PR. Reading the live main ref here would
+    # invalidate thousands of still-identical PR inventories on every merge.
+    if (not GIT_SHA.fullmatch(pr.get("baseRefOid") or "") or not GIT_SHA.fullmatch(pr.get("headRefOid") or "")
+            or not pr.get("updatedAt") or type(pr.get("changedFiles")) is not int or pr["changedFiles"] < 0):
+        raise Unavailable("GitHub omitted the revision or changed-file count of a batch")
+    return [pr["baseRefOid"], pr["headRefOid"], pr["updatedAt"], pr["changedFiles"]]
+
+
+def same_open_batch(expected, actual):
+    if (not actual or actual["id"] != expected["id"] or actual["number"] != expected["number"]
+            or actual["state"] != "OPEN" or actual["baseRefName"] != "main"
+            or actual["repository"]["nameWithOwner"].lower() != UPSTREAM
+            or batch_identity(actual) != batch_identity(expected)):
+        raise Unavailable("the open batch changed while its files were being read")
+
+
+def rest_batch_files(pr):
+    # REST includes the old path for renames. For large file lists, require
+    # every page and verify the PR revision again after the final page.
+    if pr["changedFiles"] > 3000:
+        raise Unavailable("open batch exceeds the GitHub file-list limit")
+    pages = gh_json("--paginate", "--slurp", "--method", "GET",
+                    f"repos/{UPSTREAM}/pulls/{pr['number']}/files", "-F", "per_page=100")
+    if not isinstance(pages, list) or any(not isinstance(page, list) for page in pages):
+        raise Unavailable("invalid open-batch file pagination")
+    files = [row for page in pages for row in page]
+    paths = {row["filename"] for row in files}
+    if len(paths) != len(files) or len(files) != pr["changedFiles"]:
+        raise Unavailable("incomplete open-batch file list")
+    for row in files:
+        if row["status"] == "renamed":
+            if not row.get("previous_filename"):
+                raise Unavailable("GitHub omitted the previous filename of a rename")
+            paths.add(row["previous_filename"])
+    query = "query($id: ID!) { node(id: $id) { ... on PullRequest { %s } } }" % BATCH_FIELDS
+    same_open_batch(pr, publisher_graphql(query, id=pr["id"])["node"])
+    return paths
+
+
+def competing_batch_paths(state):
+    try:
+        return collect_competing_batch_paths(state)
+    except (KeyError, AttributeError, IndexError, TypeError) as error:
+        raise Unavailable("GitHub returned malformed open-batch data") from error
+
+
+def collect_competing_batch_paths(state):
+    batches = open_competing_batches()
+    cache = state.setdefault("competing_batch_files", {})
+    missing = [pr for number, pr in batches.items()
+               if cache.get(str(number), {}).get("identity") != batch_identity(pr)]
+    # Fetch the common case in groups. Each response binds its file list and
+    # revision in the same PR object, avoiding one REST request per open batch.
+    for offset in range(0, len(missing), 20):
+        group = missing[offset:offset + 20]
+        nodes = " ".join(f"p{i}: node(id:{json.dumps(pr['id'])}) {{ ... on PullRequest {{ {BATCH_FIELDS}"
+                         " files(first:100) { totalCount pageInfo { hasNextPage } nodes { path changeType } } } }"
+                         for i, pr in enumerate(group))
+        result = publisher_graphql("query { " + nodes + " }")
+        for i, pr in enumerate(group):
+            row = result[f"p{i}"]
+            same_open_batch(pr, row)
+            files = row["files"]
+            if (files["totalCount"] != pr["changedFiles"] or not isinstance(files["nodes"], list)
+                    or type(files["pageInfo"]["hasNextPage"]) is not bool):
+                raise Unavailable("inconsistent open-batch changed-file count")
+            if files["pageInfo"]["hasNextPage"] or any(f["changeType"] == "RENAMED" for f in files["nodes"]):
+                paths = rest_batch_files(pr)
+            else:
+                paths = {f["path"] for f in files["nodes"]}
+                if len(paths) != pr["changedFiles"] or len(files["nodes"]) != len(paths):
+                    raise Unavailable("GitHub returned an incomplete open-batch file list")
+            cache[str(pr["number"])] = {
+                "identity": batch_identity(pr), "paths": sorted(path for path in paths if SOURCE_PATH.fullmatch(path)),
+            }
+    return {path for number in batches for path in cache[str(number)]["paths"]}
 
 
 def own_open_paths(math_work, archive_ref, state, active_batches):
@@ -664,6 +835,7 @@ def publish(args, state_file, state):
         state["fork_main"] = {"status": "retry", "error": str(error)}
     batches = state["batches"].values()
     open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
+    open_paths.update(competing_batch_paths(state))
     sent = False
     for batch in batches:
         try:
