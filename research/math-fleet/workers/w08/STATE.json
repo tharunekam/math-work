@@ -3,29 +3,28 @@
   "worker_id": "w08",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w08",
-  "updated_at": "2026-12-03T08:14:04Z",
+  "updated_at": "2026-12-03T08:25:39Z",
   "active_target": "oeis-a354457",
-  "status": "checked_proof_prepared_manual_publication_held_for_automatic_handoff",
+  "status": "official_checked_publisher_batch_deconfliction_fix_in_progress",
   "active_run": {
-    "expires_at": "2026-12-03T09:41:13Z",
-    "heartbeat_at": "2026-12-03T08:11:13Z",
+    "expires_at": "2026-12-03T09:50:35Z",
+    "heartbeat_at": "2026-12-03T08:20:35Z",
     "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
     "started_at": "2026-12-03T06:58:09Z",
     "target": "oeis-a354457",
     "target_generation": 1,
     "worker": "w08",
     "worker_generation": 11,
-    "control_head": "2f694977a69ec6a4e80b5e8ed5d5f9a24af3683b",
-    "revision": 987,
+    "control_head": "0c5c34ae5cef55adcf28c35c75c92db60377f216",
+    "revision": 997,
     "readback_confirmed": true,
     "scope": "one-proof canonical batch publication"
   },
   "previous_checkpoint": {
-    "commit": "667c94c19cab6b156db3f01bf065acddd2e4c8a9",
+    "commit": "bc45167d0bda2d9f2653aa895cf2561bf4e1f6aa",
     "path": "research/math-fleet/workers/w08/STATE.json",
-    "status": "checked_source_ready_for_existing_branch_submission",
-    "preserved_exact_blob": "2a7b90ae84be6a6bc8f3346dfa051c32bc41a81a",
-    "history": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/history/previous-STATE-667c94c1.json"
+    "preserved_exact_blob": "4c69d4382253312baa6185a38c3b2f380f27a864",
+    "history": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/history/previous-STATE-bc45167d.json"
   },
   "completed_results": [
     {
@@ -559,18 +558,19 @@
     {
       "target": "oeis-a354457",
       "scope": "complete_formal_target",
-      "status": "checked_source_staged_in_existing_batch_upstream_pending",
-      "run_record": "research/math-fleet/workers/w08/runs/20261203T064038Z-a354457-handoff",
+      "status": "official_checked_manual_attempt_failed_publisher_handoff_not_released",
+      "run_record": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457",
       "publication": {
         "repository": "lefttosolve2/open-math-agents",
         "base": "main",
         "fork": "tharunekam/open-math-agents",
-        "branch": "oma/batch-20261202-231215-13p",
-        "observed_head": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
-        "recorded_base": "67ca77ada29928a142248d4adcd84a59ce6b6e37",
-        "duplicate_branch_prohibited": true,
-        "existing_batch_pr_description": "https://github.com/tharunekam/math-work/blob/main/verification/oma-recovery-20261203/upstream-pr.md",
-        "lookup_receipt": "preflight/summary.json"
+        "branch": "oma/batch-a354457",
+        "observed_head": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1",
+        "canonical_pr": null,
+        "manual_route_on_hold": true,
+        "automatic_handoff_on_hold": true,
+        "archived_21_file_batch": "oma/batch-20261202-231215-13p",
+        "archived_batch_requires_known_conflict_exclusions": true
       },
       "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
       "canonical_merged": false
@@ -607,9 +607,10 @@
     "same_run_proof": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/proofs/oeis-a354457.lean",
     "same_run_raw_verdict": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/verdict.json",
     "automatic_publisher_marker_written": false,
-    "publication_lane_transition": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publication-lane-transition.json"
+    "publication_lane_transition": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publication-lane-transition.json",
+    "publisher_deconfliction_report": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publisher-deconfliction/report.json"
   },
-  "next_action": "Hold further manual PR attempts on oma/batch-a354457 and hold A354457 in the larger archive while the w08 owner reconciles transfer to the supported signed-in macOS publisher. A marker and lease release have not occurred. Confirm the transfer before a publisher acts; record actual future PR and canonical per-file merge.",
+  "next_action": "Finish the reviewed all-author batch occupancy fix or obtain an explicit safe one-file publisher takeover. Preserve the known competing files and hold marker/release until the deployed publisher honors them; then transfer and track actual canonical CI and landing.",
   "repository": "tharunekam/math-work",
   "historical_results_note": "Pre-existing result entries are preserved as historical records. A fork merge or research merge is not canonical acceptance; this run claims no new canonical merge."
 }

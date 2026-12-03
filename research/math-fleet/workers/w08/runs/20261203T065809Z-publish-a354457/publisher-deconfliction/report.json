@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-03T08:25:39Z",
+  "target": "oeis-a354457",
+  "status": "publication_waiting_for_correct_batch_deconfliction",
+  "canonical_pr": null,
+  "canonical_merged": false,
+  "existing_branch": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "oma/batch-a354457",
+    "head": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1",
+    "actual_publication_attempt": "403 Resource not accessible by integration",
+    "all_state_pr_lookup": [],
+    "lookup_at": "2026-12-03T08:24:10Z"
+  },
+  "automatic_publisher": {
+    "source_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+    "marker_written": false,
+    "target_released": false,
+    "installed_copy_updated": false,
+    "issue": "Single-PR earliest index plus owner's own open PRs does not detect other authors' batches.",
+    "prepared_change": "All-author open-batch inventory with completeness and head binding; regression tests and independent review in progress.",
+    "requires_before_release": [
+      "A verified installed publisher fix or equivalent enforceable exclusions/retired starter",
+      "An explicitly coordinated unique publisher",
+      "Fresh exact branch/PR and ownership reconciliation"
+    ]
+  },
+  "priority_response": {
+    "asOf": "2026-12-03T08:07:43.421Z",
+    "earliest": {}
+  },
+  "known_competitors": [
+    {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/185742",
+      "state": "open",
+      "merged": false,
+      "base": "main",
+      "author": "green-notes",
+      "head": "b49e8d83862ea50dabc67a4fcd2222a2a427fdba",
+      "changed_files": 20,
+      "listed_files": 20,
+      "exact_path": "proofs/oeis-a172125.R1.H1.lean",
+      "observed_at": "2026-12-03T08:14:57Z",
+      "inventory_file": "pr185742-files.tsv"
+    },
+    {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/183710",
+      "state": "open",
+      "merged": false,
+      "base": "main",
+      "author": "IvanWest33",
+      "head": "bb55b7fcdfad713a2d1be13dddc6571d4efd3686",
+      "changed_files": 9,
+      "listed_files": 9,
+      "exact_path": "proofs/LatinSquare.growthRateZn.R1.H1.lean",
+      "observed_at": "2026-12-03T08:14:57Z",
+      "inventory_file": "pr183710-files.tsv"
+    }
+  ],
+  "coordination_comments": [
+    "https://github.com/tharunekam/math-work/pull/7#issuecomment-7372043809",
+    "https://github.com/tharunekam/math-work/pull/7#issuecomment-7372124886",
+    "https://github.com/tharunekam/math-work/issues/1#issuecomment-7372092892"
+  ],
+  "continuation": {
+    "existing_hourly_task_enabled": true,
+    "live_foreground_skip": true,
+    "scope": "Follow actual proof through canonical acceptance; continue unoccupied w08 work after completion",
+    "no_new_timer_created": true
+  },
+  "ownership": {
+    "head": "0c5c34ae5cef55adcf28c35c75c92db60377f216",
+    "blob": "55ec55e5ed081040640ab503c2cefdc9b53e72c6",
+    "revision": 997,
+    "worker": {
+      "generation": 11,
+      "lease": {
+        "expires_at": "2026-12-03T09:50:35Z",
+        "heartbeat_at": "2026-12-03T08:20:35Z",
+        "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
+        "started_at": "2026-12-03T06:58:09Z",
+        "target": "oeis-a354457",
+        "worker_generation": 11
+      }
+    },
+    "target": {
+      "expires_at": "2026-12-03T09:50:35Z",
+      "heartbeat_at": "2026-12-03T08:20:35Z",
+      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
+      "started_at": "2026-12-03T06:58:09Z",
+      "target": "oeis-a354457",
+      "target_generation": 1,
+      "worker": "w08",
+      "worker_generation": 11
+    }
+  },
+  "primary_source": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "fb72162b93fbe7a50ddbea840625c4cba123f4e7",
+    "batch_pr": {
+      "path": "tools/batch_pr.sh",
+      "blob": "f1415ed1afa5271d7395ceeeae3c858153bbfd1e",
+      "sha256": "87c2bd5307e4bee4ccc671d60cbc5567a087bc494152e231677d73fab752af58"
+    },
+    "batch_lib": {
+      "path": "tools/batch_lib.sh",
+      "blob": "5707b25aa41fc864880f24db2c5f76b4b75ce053",
+      "sha256": "385f55fabd5d3d267dcabd79f7f5d57702bbc5752f49798d0ad804d9c7217f52"
+    },
+    "finding": "The single-PR earliest index and separate BATCH_OPEN_PATHS inventory are different checks. Both known competing paths belong to other authors' open batches."
+  }
+}
