@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-12-03T22:20:11.727162+00:00",
-  "status": "paired_publication_exact_head_official_checked",
+  "updated_at": "2026-12-03T22:30:00.018811+00:00",
+  "status": "complete_checked_pair_staged_for_cli_publication",
   "active_run": "w06-20261203T2204Z-publication-resume",
   "active_target": "mo-485909",
   "control_branch": "math-fleet-control",
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Read fresh exact-head official checker result; save raw verdicts, authorize verified publication and complete either direct clean fork PR or exact CLI pair handoff.",
+  "next_action": "CLI publisher: resume complete checked MO485909 pair from math-work PR47, acquire fresh w06/target fences, reconcile current exact filings/canonicalref and timed-out candidatewrite, import verified bundle at9f81f3dcff6dc3a1d520c0809c51ea97ff6689d5, authorize publication, push exactcheckedhead and open onepaired upstreambatch. Recordactualmerge only afterupstreamchecks andbothcanonicalfilehashes. Do not rerununchangedproof research orusea proof-onlymarker.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -1194,6 +1194,32 @@
     "transport": "Fork blob timeouts reconciled with exact readable bytes; tree creation failed and expected tree readback404. Clean paired bundle preserved.",
     "independent_review": "https://github.com/tharunekam/math-work/issues/39",
     "official_run": "https://github.com/tharunekam/math-work/actions/runs/47214418575",
-    "official_receipt": "receipts/mo-485909-official-accepted.json"
+    "official_receipt": "receipts/mo-485909-official-accepted.json",
+    "handoff_pr": "https://github.com/tharunekam/math-work/pull/47",
+    "handoff_branch": "handoff/mo-485909-checked-pair-20261203",
+    "handoff_head": "1881fa4ec344406cda70f5c8c6e992ffb65ac0a0",
+    "evidence_checkpoint": "74fb42aebbc12b9c683db708173befed60dc3328",
+    "control_official_record": "b9b899edebb1ca4b88bb4bcf2e13ff9bc7ac3ecf",
+    "run_phase": "Complete verified pair and independent receipt reviews saved; release own leases for authenticated CLI publisher",
+    "new_proof_sources": 0,
+    "whole_counterexample_verified": true,
+    "cash_prize_verified": false,
+    "publication_instructions": "CLI-PUBLISH.md",
+    "proof_only_publisher_marker_allowed": false
+  },
+  "next_research_screen": {
+    "status": "read_only_unclaimed",
+    "first_candidate": "OeisA69191.conjecture_2",
+    "source": "https://oeis.org/A069191",
+    "scope": "Whole alternating prime-matrix spectral conjecture for n>=24; a certified integer nullvector or opposite eigenvalue pair would refute it",
+    "previous_checks": "Prior merged reduction PR120804 reports ranks through n=60; read its notes before any new screen",
+    "live_availability_verified": false,
+    "new_computation_or_proof": false,
+    "exclusions": [
+      "OeisA215926.conjecture_1 reduces to almost-perfect-number conjectures",
+      "mo-514729 has substantial active external Bernoulli-entropy research",
+      "mo-516513 has existing primitive-abundance work through five prime factors",
+      "OeisA239957.conjecture remains blocked by short inhomogeneous character sums; no new Burgess route"
+    ]
   }
 }
