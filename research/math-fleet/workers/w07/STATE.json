@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T18:15:22.015Z",
-  "status": "research_handoff_ready",
-  "active_run": "w07-ad14137b6ce1-20261203-prize-research",
-  "active_target": "Erdos126.erdos_126.variants.isLittleO",
+  "updated_at": "2026-12-03T18:18:57.113Z",
+  "status": "research_checkpointed",
+  "active_run": null,
+  "active_target": null,
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
@@ -22,9 +22,9 @@
       "The root contains three quantified formula families; proving a displayed numerical case does not settle them."
     ]
   },
-  "source_checkpoint": "6df04b05586dfb890781790b5f07890084c3b7fd",
+  "source_checkpoint": "2bc4f554c05d0ddf4f048951f176a224d0f2979c",
   "evidence": {
-    "classification": "research_handoff_ready",
+    "classification": "research_checkpointed_root_unresolved",
     "target": "Erdos126.erdos_126.variants.isLittleO",
     "root_proved": false,
     "root_refuted": false,
@@ -119,7 +119,7 @@
       "root_solved": false
     }
   },
-  "next_action": "Freshly acquire w07 and the exact target after live ownership clears. Read RESEARCH-HANDOFF.md, the cyclotomic moment theorem and exact numerical results. Investigate superlinear pairwise cyclotomic-compatible q-multinomial families at growing orders, especially beyond fixed-moment tests, or a new genuinely arithmetic root route. The full root remains unsolved. Do not repeat the bounded scans or relabel supporting theorems as a root solution.",
+  "next_action": "The enabled continuation must read live CONTROL, acquire fresh w07 and exact-target fences if available, and resume from RESEARCH-HANDOFF.md. Solve pairwise compatibility at growing orders or another complete arithmetic route; do not repeat existing finite scans without a concrete reason. Exact Lean/official checks and upstream merge remain outstanding for the root.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/claim-receipt.json",
   "ownership_fence": {
     "worker_generation": 18,
@@ -128,9 +128,11 @@
     "control_claim_commit": "aff0d494cd2b15e0f9e00ee5930c10efbea9193f",
     "control_last_heartbeat_commit": "0dfa110f778db4683c756dddd6a0ba9836c42696",
     "heartbeat_at": "2026-12-03T18:13:35.925485Z",
-    "control_revision": 1440
+    "control_revision": 1440,
+    "released_at": "2026-12-03T18:17:50.489192Z",
+    "release_commit": "ca15183570cd9853e340c47c7af00ae5cd80b7b0"
   },
-  "run_exit_plan": "After checkpoint readback, record research-only evidence through the unchanged planner, then finish only this run's leases with the original fences and verify release. The live control branch remains authoritative. Preserve prior publishers and the enabled guarded continuation.",
+  "run_exit_plan": "Own worker and target leases released through the unchanged planner and verified by readback. The guarded continuation must freshly acquire ownership. Full root remains unresolved; all prior publisher handoffs preserved.",
   "prior_official_checked_handoff": {
     "target": "oeis-a101406.R1.H1",
     "checkpoint": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
@@ -160,21 +162,28 @@
     "update_readback_matched": true,
     "schedule_unchanged": true
   },
-  "last_run": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
-  "last_target": "oeis-a185046.R2.H1",
+  "last_run": "w07-ad14137b6ce1-20261203-prize-research",
+  "last_target": "Erdos126.erdos_126.variants.isLittleO",
   "last_checked_source_commit": "783255999afc09868a0e687579502875fe27ae01",
   "external_claim_held": false,
   "worker_release": {
-    "released": false,
+    "released": true,
+    "target_released": true,
+    "release_pending": false,
+    "run_id": "w07-ad14137b6ce1-20261203-prize-research",
+    "worker_generation": 18,
+    "target_generation": 1,
+    "control_commit": "ca15183570cd9853e340c47c7af00ae5cd80b7b0",
+    "control_revision": 1442,
+    "released_at": "2026-12-03T18:17:50.489192Z",
+    "reason": "Reviewed research saved and read back at 2bc4f554c05d0ddf4f048951f176a224d0f2979c; research-only registry evidence recorded at b44b603e6f56764aa63f769b63dff57582e6fa33. All current subagents and checks completed. Release this run for guarded continuation; the full root remains unresolved and no completion or upstream acceptance is asserted.",
     "previous_release_record": {
       "released": true,
       "worker_generation": 17,
       "target_released": true,
       "target_generation": 2,
       "control_commit": "c3b876b7c73495f836a04c045a7f8b9edb31e6a2"
-    },
-    "release_pending": true,
-    "release_reason": "Save reviewed research and a concrete next mathematical obligation, then release this foreground run for guarded scheduled continuation. The exact root remains unresolved."
+    }
   },
   "prior_checkpoint": {
     "head": "9abed0649895eabeb3cd1d2d9848b117f92b9983",
@@ -346,6 +355,14 @@
     "root_publisher_ready": false,
     "all_current_research_agents_completed": true,
     "all_current_checker_processes_completed": true,
-    "release_planned": true
+    "release_planned": false,
+    "ownership_released": true,
+    "checkpoint_commit": "2bc4f554c05d0ddf4f048951f176a224d0f2979c"
+  },
+  "research_registry": {
+    "stage": "research",
+    "control_commit": "b44b603e6f56764aa63f769b63dff57582e6fa33",
+    "control_revision": 1441,
+    "proof_or_root_acceptance": false
   }
 }

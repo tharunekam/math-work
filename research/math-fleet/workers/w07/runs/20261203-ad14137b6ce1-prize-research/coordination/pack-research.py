@@ -17,6 +17,10 @@ claim.update(fleet_heartbeat_commit=fence['control_last_heartbeat_commit'],
              fleet_heartbeat_revision=fence['control_revision'])
 claim['left_to_solve'] = state['external_site_claim']
 claim['root_proof_status'] = 'not_proved_or_refuted'
+claim['fleet_release'] = state.get('worker_release', {})
+if state.get('prize_audit'):
+    claim['bounty']['payment_currency'] = state['prize_audit']['payout_currency']
+    claim['bounty']['direct_usd_cash_offer'] = state['prize_audit']['direct_usd_cash_offer']
 claim_path.write_text(json.dumps(claim, indent=2) + '\n')
 paths = sorted(p for directory in ['research126', 'review552']
                for p in (root / directory).rglob('*')

@@ -1,5 +1,11 @@
 # w07 research checkpoint: Erdős 126 little-o variant
 
+## Verified ownership handoff: 2026-12-03, 18:17:50 UTC
+
+The seventh mathematical checkpoint was saved and exactly read back at commit `2bc4f554c05d0ddf4f048951f176a224d0f2979c`. The unchanged fleet planner then recorded stage `research` at control commit `b44b603e6f56764aa63f769b63dff57582e6fa33`, revision 1441. Its evidence explicitly leaves the full root unproved, unrefuted, unchecked and unsubmitted.
+
+Only this run's worker and target leases were released through the verified `finish` transition at control commit `ca15183570cd9853e340c47c7af00ae5cd80b7b0`, revision 1442. Readback confirmed both leases null while retaining the research record. This is an ownership handoff to permit guarded continuation; it is not completion of the mathematical target. New work requires fresh ownership and current collision checks. The exact receipts are `registry-research-receipt.json` and `ownership-release-receipt.json`.
+
 ## Seventh checkpoint: 2026-12-03, approximately 18:15 UTC
 
 The exact root is still unproved and unrefuted. The completed pass is saved as a research handoff, with no root publisher-ready marker, PR, official acceptance or merge. Read `RESEARCH-HANDOFF.md` for the exact next mathematical obligation and all validation scopes.
