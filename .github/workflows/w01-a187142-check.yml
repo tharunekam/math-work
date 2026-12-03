@@ -17,6 +17,8 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
     steps:
       - name: Check out the exact research evidence
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
