@@ -1,0 +1,159 @@
+{
+  "checked_at_utc": "2026-12-03T23:53:31Z",
+  "review_scope": "Independent review of MO474969 CLI publisher and isolated offline correction.",
+  "review_base": {
+    "worker_commit": "fd56654fddaeb34fd48d4ef97711f07373f92ada",
+    "packet_tree": "45470b0e603d6ceb750cefd89e99e370e1b37a48",
+    "publisher_sha256": "cd650f3836ef7cad8fc31ed22da4cd3bbc63ecdd905d07bda4709e4413aff0e4"
+  },
+  "python_source_sha256": "0483b70c5c616a867057df9c918c4f286818838dc2fd80237f29145251aefc77",
+  "prior_review": {
+    "checked_at_utc": "2026-12-03T22:58:15.334424+00:00",
+    "python_source_sha256": "cd650f3836ef7cad8fc31ed22da4cd3bbc63ecdd905d07bda4709e4413aff0e4",
+    "python_syntax": "PASS",
+    "guard_cases": [
+      "single added proposal accepted",
+      "modified proposal rejected",
+      "extra changed file rejected",
+      "exact branch accepted",
+      "different branch rejected",
+      "complete zero-result search accepted",
+      "incomplete search rejected",
+      "existing PR rejected",
+      "existing clean canonical base accepted",
+      "existing exact proposal accepted without rewrite",
+      "moved branch rejected",
+      "different branch bytes rejected",
+      "wrong existing branch diff rejected",
+      "exact PR metadata accepted",
+      "wrong PR head rejected",
+      "extra PR file rejected",
+      "draft PR rejected"
+    ],
+    "guard_case_count": 17,
+    "static_checks": [
+      "No force option",
+      "Immutable expected commit pushed",
+      "Committed blob checked before push",
+      "Explicit github.com PR host",
+      "Pinned body snapshot used",
+      "PR body readback compared"
+    ],
+    "independent_review": {
+      "reviewer": "/root/recover_w02",
+      "scope": "Existing clean-base branch, normal fast-forward, existing-PR and mismatch stops, bounded write reconciliation",
+      "verdict": "No concrete flaw found in scoped guards",
+      "suggestion": "Compare final PR body to prepared text",
+      "suggestion_addressed": true
+    },
+    "remote_commands_executed": false,
+    "external_processes_allowed_in_guard_tests": false,
+    "limits": "Guard tests ran in process. The separate ancestry test spawned local Git only. No live CLI publisher, authentication, network transport, or GitHub write was exercised.",
+    "bash_syntax": "PASS",
+    "offline_guard_result": "PASS on the current source",
+    "static_check_result": "PASS on the current source",
+    "local_git_ancestry_test": {
+      "source": "test_git_ancestry.py",
+      "source_sha256": "ebd3d68b14a487fd4d1c149f490a40ab417e7ae3c3686283213af45da1fb5435",
+      "command": "python -B test_git_ancestry.py -v",
+      "git_version": "2.56.1",
+      "exit_code": 0,
+      "canonical_commits": 7,
+      "fork_head_commits_behind": 5,
+      "old_clone": "Depth-one clone: local merge-base check returned 1, normal push rejected as non-fast-forward, fork head retained the original SHA.",
+      "repaired_clone": "Production canonical clone and fork fetch: local merge-base check returned 0, normal push accepted, exact new fork SHA and pinned proposal blob verified.",
+      "transport": "Disposable file:// repositories only; all other Git protocols disabled and the GitHub comparison mocked."
+    },
+    "ancestry_fix_review": {
+      "reviewer": "/root/full_proof_review",
+      "finding": "Depth-one canonical clone could hide ancestry of an older canonical fork head.",
+      "correction": "Fetch full canonical main history, retaining blob filtering and sparse checkout. The fork fetch remains bounded to depth two.",
+      "result": "PASS. Independently re-ran both local Git cases and inspected production clone, normal push refspec, blob assertion, old-head retention and repaired exact ref readback."
+    }
+  },
+  "independent_baseline_reproductions": [
+    {
+      "case": "tags",
+      "original_result": "proposal_pr_created_and_readback_verified",
+      "refs": [
+        "refs/heads/math-fleet/proposal/mo-474969-924dd6484693",
+        "refs/tags/local-test-tag",
+        "refs/tags/upstream-test-tag"
+      ],
+      "entry": "100644 blob 9bfd340fae10eb604d805fb451a63544a02d019d\tcontent/proposals/mo-474969.json",
+      "pushes": 1,
+      "simulated_prs": 1
+    },
+    {
+      "case": "executable",
+      "original_result": "proposal_pr_created_and_readback_verified",
+      "refs": [
+        "refs/heads/math-fleet/proposal/mo-474969-924dd6484693"
+      ],
+      "entry": "100755 blob 9bfd340fae10eb604d805fb451a63544a02d019d\tcontent/proposals/mo-474969.json",
+      "pushes": 0,
+      "simulated_prs": 1
+    },
+    {
+      "case": "symlink",
+      "original_result": "proposal_pr_created_and_readback_verified",
+      "refs": [
+        "refs/heads/math-fleet/proposal/mo-474969-924dd6484693"
+      ],
+      "entry": "120000 blob 9bfd340fae10eb604d805fb451a63544a02d019d\tcontent/proposals/mo-474969.json",
+      "pushes": 0,
+      "simulated_prs": 1
+    }
+  ],
+  "actual_entrypoint_coverage": "Runner.execute used for publication and read-only recovery. Git used disposable file:// remotes. All gh calls were simulated with no network transport, credentials or signing keys.",
+  "offline_suite": {
+    "command": "python -B -m unittest discover -v",
+    "git_version": "2.56.1",
+    "python_version": "3.12.16",
+    "result": "PASS",
+    "test_methods": 12,
+    "results": [
+      "test_existing_canonical_ancestor (test_git_ancestry.GitAncestryTest.test_existing_canonical_ancestor) ... ok",
+      "test_200_null_is_not_an_absent_ref (test_publication_recovery.PublicationRecoveryTest.test_200_null_is_not_an_absent_ref) ... ok",
+      "test_diverged_parent_rejected (test_publication_recovery.PublicationRecoveryTest.test_diverged_parent_rejected) ... ok",
+      "test_executable_and_symlink_rejected (test_publication_recovery.PublicationRecoveryTest.test_executable_and_symlink_rejected) ... ok",
+      "test_existing_exact_commit_has_no_ref_write (test_publication_recovery.PublicationRecoveryTest.test_existing_exact_commit_has_no_ref_write) ... ok",
+      "test_existing_pr_recovery_is_verified_read_only (test_publication_recovery.PublicationRecoveryTest.test_existing_pr_recovery_is_verified_read_only) ... ok",
+      "test_mismatched_push_readback_stops_before_pr (test_publication_recovery.PublicationRecoveryTest.test_mismatched_push_readback_stops_before_pr) ... ok",
+      "test_normal_push_refuses_divergence_but_can_recreate_a_deleted_branch (test_publication_recovery.PublicationRecoveryTest.test_normal_push_refuses_divergence_but_can_recreate_a_deleted_branch) ... ok",
+      "test_older_base_lost_responses_exact_readback_one_ref_only (test_publication_recovery.PublicationRecoveryTest.test_older_base_lost_responses_exact_readback_one_ref_only) ... ok",
+      "test_unlisted_creation_stops_without_retry (test_publication_recovery.PublicationRecoveryTest.test_unlisted_creation_stops_without_retry) ... ok",
+      "test_unreadable_local_ancestry_stops (test_publication_recovery.PublicationRecoveryTest.test_unreadable_local_ancestry_stops) ... ok",
+      "test_unverified_recoveries_and_duplicate_publication_stop (test_publication_recovery.PublicationRecoveryTest.test_unverified_recoveries_and_duplicate_publication_stop) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 12 tests in 2.710s",
+      "",
+      "OK"
+    ]
+  },
+  "baseline_integrity": "All eight original SHA256SUMS entries verified. Original test_git_ancestry.py passed before changes.",
+  "canonical_validation": {
+    "source_base": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+    "checker_sha256": "204458f61c5514d4e192661aa80bc0aa479a51cf46ffdf3cf29f43a6f366789f",
+    "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
+    "normal_exit": 0,
+    "author_exit": 0,
+    "author": "tharunekam",
+    "errors": [],
+    "known_ids": 62802,
+    "known_titles": 62362,
+    "id_and_title_absent": true,
+    "inputs": "All four catalog files matched the immutable foreground PREFLIGHT_RECEIPT by SHA-256."
+  },
+  "public_writes": 0,
+  "qualification": "The local fork tests include both demonstrated baseline failures and success paths. The canonical validator was separately run with the preserved authentic data. The branch ref read and non-forced push are separate operations. Live GitHub availability, eventual search visibility and the community decision remain external.",
+  "owner_body_reconciliation": {
+    "worker_commit": "d77715bd20c6b5e1c01c9419833882c50a0213e3",
+    "git_blob": "d626dcd81b4375ce7325faeeab26a98a82f38547",
+    "sha256": "93795a4b185f13cae9b86dc7a50d6336a54df7bffe8e7b3fe0389becd5b72983",
+    "bytes": 2268,
+    "owner_body_readback": "PASS (existing PR verification test)",
+    "earlier_1551_byte_body_readback": "Rejected in read-only reconciliation with no writes"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "source": "https://github.com/tharunekam/math-work/blob/main/tools/oma_publish.py",
+  "git_blob": "c02d9aaea5f145f8cabd36d603c48e9c05440fbd",
+  "excerpts": [
+    {
+      "start": 363,
+      "end": 382,
+      "source": "def record_status(batch, upstream_files, pr):\n    landed = sum(upstream_files.get(path) == oid for path, oid in batch[\"files\"].items())\n    batch.update(landed=landed, checked_at=timestamp())\n    if pr:\n        batch[\"pr\"] = pr[\"html_url\"]\n        if pr[\"head\"][\"sha\"] != batch[\"head\"]:\n            batch[\"status\"] = \"pr_head_changed\"\n            return False\n        batch[\"status\"] = \"open\" if pr[\"state\"] == \"open\" else \"closed\"\n        if landed == len(batch[\"files\"]):\n            batch[\"status\"] = \"landed\"\n        return False\n    if landed == len(batch[\"files\"]):\n        batch[\"status\"] = \"landed\"\n        return False\n    if landed:\n        if batch[\"status\"] not in RECHECK:\n            batch[\"status\"] = \"partially_landed\"\n        return False\n    return True"
+    },
+    {
+      "start": 694,
+      "end": 708,
+      "source": "def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_submit, open_paths=(),\n                   priority_paths=None, site=None):\n    if not upstream_paths_known(upstream, entry[\"files\"]):\n        return False\n    branch, head = entry[\"branch\"], entry[\"head\"]\n    pr = existing_pr(branch)\n    if not record_status(entry, upstream[\"files\"], pr):\n        return False\n    if entry[\"status\"] in RECHECK:\n        return False\n    if not allow_submit or entry[\"next_attempt\"] > time.time():\n        return False\n    if open_paths and set(entry[\"files\"]).intersection(open_paths):\n        entry[\"status\"] = \"overlapping_pr\"\n        return False"
+    },
+    {
+      "start": 726,
+      "end": 739,
+      "source": "    competitors = earlier_paths(entry[\"files\"])\n    if competitors:\n        entry.update(status=\"earlier_pr\", earlier=competitors)\n        return False\n    if not worker_batch_authorized(math_work, entry):\n        entry[\"status\"] = \"worker_handoff_changed\"\n        return False\n    if site is not None:\n        if site_earliest(entry[\"files\"]):\n            entry[\"status\"] = \"site_overlap\"\n            return False\n        try:\n            record = submit_site_batch(oma, entry, site[\"directory\"], site[\"key\"], site[\"limits\"])\n        except (Unavailable, ValueError, KeyError) as error:"
+    },
+    {
+      "start": 1035,
+      "end": 1066,
+      "source": "def own_open_paths(math_work, archive_ref, state, active_batches):\n    result = gh_json(\"--method\", \"GET\", \"search/issues\", \"-f\",\n                     f\"q=repo:{UPSTREAM} is:pr is:open author:{OWNER} base:main\",\n                     \"-F\", \"per_page=100\")\n    if result.get(\"incomplete_results\") or result[\"total_count\"] != len(result[\"items\"]):\n        raise Unavailable(\"the upstream list of the owner's open PRs is incomplete\")\n    opened = {row[\"number\"]: row[\"updated_at\"] for row in result[\"items\"]}\n    tracked = {int(batch[\"pr\"].rsplit(\"/\", 1)[1]) for batch in active_batches if batch.get(\"pr\")}\n    paths = set()\n    archive_paths = {}\n    for entry in tree(math_work, archive_ref, [\"archive_open_prs_20261202\"]):\n        match = re.fullmatch(r\"archive_open_prs_20261202/pr_([0-9]+)/(.*)\", entry)\n        if match and SOURCE_PATH.fullmatch(match[2]):\n            archive_paths.setdefault(int(match[1]), set()).add(match[2])\n    for pr, modified in opened.items():\n        if pr in tracked:\n            continue\n        if pr in archive_paths:\n            paths.update(archive_paths[pr])\n            continue\n        cache = state[\"external_prs\"].get(str(pr))\n        if not cache or cache[\"updated_at\"] != modified:\n            entries = gh_json(\"--paginate\", \"--slurp\", \"--method\", \"GET\",\n                              f\"repos/{UPSTREAM}/pulls/{pr}/files\", \"-F\", \"per_page=100\")\n            entries = [row for page in entries for row in page]\n            if not entries or len(entries) >= 3000:\n                raise Unavailable(f\"upstream did not return a complete file list for PR {pr}\")\n            cache = {\"updated_at\": modified, \"files\": [row[\"filename\"] for row in entries]}\n            state[\"external_prs\"][str(pr)] = cache\n        paths.update(cache[\"files\"])\n    state[\"open_pr_count\"] = len(opened)\n    return paths"
+    },
+    {
+      "start": 1267,
+      "end": 1279,
+      "source": "    for batch in state[\"batches\"].values():\n        batch.setdefault(\"status\", \"ready\")\n    batches = [batch for batch in state[\"batches\"].values() if batch[\"status\"] != \"retired\"]\n    if not priority_paths:\n        if site is None:\n            priority_paths = GitBatchPriority(args.oma, upstream[\"head\"], args.state_dir).open_paths\n        else:\n            # The live receipt checker evaluates earlier upstream batches\n            # before landing, including batches whose diffs are unavailable.\n            priority_paths = lambda _: known_open_batch_paths(args.math_work, main)\n    open_paths = own_open_paths(args.math_work, f\"{STATE_REF}/archived-prs\", state, batches)\n    try:\n        open_paths.update(priority_paths(state))"
+    },
+    {
+      "start": 1308,
+      "end": 1331,
+      "source": "    covered = {path for batch in batches for path in batch[\"files\"]\n               if batch[\"status\"] not in RECHECK | {\"closed\", \"landed\", \"pr_head_changed\", \"site_tracked\"}}\n    covered.update(open_paths)\n    covered.update(site_active)\n    historical_blobs = {(path, oid) for batch in batches if batch[\"status\"] not in RECHECK\n                        for path, oid in batch[\"files\"].items()}\n    historical_blobs.update(site_history)\n    active_targets = {target for target, entry in control[\"targets\"].items() if target_reserved(entry)}\n    candidates = {}\n    archive = tuple(archived_ready(args.math_work, main))\n    paired = {row[\"path\"]: row[\"paired_paths\"] for row in archive if \"paired_paths\" in row}\n    sources = (*checked_worker_candidates(args.math_work, control), *archive,\n               *retired_ready(args.math_work, main),\n               *recheck_candidates(args.oma, batches))\n    for row in sources:\n        path, raw = row[\"path\"], row[\"source\"]\n        blob = hashlib.sha1(f\"blob {len(raw)}\\0\".encode() + raw).hexdigest()\n        cached = state[\"receipts\"].get(row[\"digest\"], {})\n        current_blob = upstream[\"files\"].get(path)\n        if (path in covered or Path(path).stem in active_targets or (path, blob) in historical_blobs\n                or current_blob == blob or (current_blob and not path.startswith(\"proofs/\"))\n                or (cached.get(\"status\") == \"upstream_incumbent\" and cached.get(\"incumbent\") == current_blob)\n                or (cached.get(\"status\") in {\"rejected\", \"fault\"} and cached.get(\"next_attempt\", 0) > time.time())):\n            continue"
+    }
+  ]
+}
