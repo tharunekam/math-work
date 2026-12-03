@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-03T15:30:07Z",
+  "worker": "w03",
+  "run_id": "w03-764add3cd876-20261203-chat2-support",
+  "worker_generation": 7,
+  "target": "mo-474969",
+  "target_generation": 4,
+  "claim_commit": "ccf8f9462109ad85b4e14317a0142c4b5d832866",
+  "complete_mathematical_proof": true,
+  "standalone_kernel_checked": true,
+  "catalog_admitted": false,
+  "statement_admitted": false,
+  "official_checker_verdict": null,
+  "upstream_pr": null,
+  "upstream_merge": null,
+  "proposal": {
+    "file": "content/proposals/mo-474969.json",
+    "sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
+    "git_blob": "9bfd340fae10eb604d805fb451a63544a02d019d",
+    "branch": "math-fleet/proposal/mo-474969-924dd6484693",
+    "fork": "tharunekam/open-math-agents",
+    "upstream": "lefttosolve2/open-math-agents:main"
+  },
+  "fresh_canonical_bases": [
+    "1a446866ad793b8be99a95eea6187c67a2e288d8",
+    "a36a3a5d54ba48479e176bf4c03ebdc322f96e70"
+  ],
+  "browser_path_reconciliation": {
+    "base": "1a446866ad793b8be99a95eea6187c67a2e288d8",
+    "statements": "GitHub rendered 404: branch does not contain statements/mo-474969.lean",
+    "proofs": "GitHub rendered 404: branch does not contain proofs/mo-474969.lean"
+  },
+  "attempts": [
+    {
+      "kind": "Brave Create a branch",
+      "source": "lefttosolve2/open-math-agents:main",
+      "result": "Create requested twice, with exact-ref absence reconciliation between attempts. Dialog never confirmed creation. Final dialog canceled."
+    },
+    {
+      "kind": "Connector create_branch",
+      "base_sha": "a36a3a5d54ba48479e176bf4c03ebdc322f96e70",
+      "result": "ReadTimeout"
+    },
+    {
+      "kind": "Connector create_blob",
+      "expected_sha": "9bfd340fae10eb604d805fb451a63544a02d019d",
+      "result": "ReadTimeout; subsequent exact git/blob read returned404"
+    },
+    {
+      "kind": "Brave alternate upstream directory navigation",
+      "result": "Page.navigate timeout; editor was not reached"
+    }
+  ],
+  "reconciled": {
+    "exact_fork_branch_api": "404 after uncertain branch writes",
+    "exact_fork_branch_browser": "404 Ref is invalid after connector timeout",
+    "git_ls_remote": "exit0, no matching branch",
+    "all_state_exact_head_prs": [],
+    "proposal_blob_after_timeout": "404"
+  },
+  "pr_create_attempted": false,
+  "next_action": "A legitimately authenticated CLI publisher should acquire worker/target fences and publish this exact proposal from fresh canonical main. Reconcile branch and all-state PR before retry. Admission remains uncertain and requires independent review; no proof-ready marker exists.",
+  "admission": {
+    "approvals": 3,
+    "minimum_age_hours": 48,
+    "exact_current_head": true,
+    "qualified_reviewers": true,
+    "no_eligible_objection": true,
+    "no_proposal_hold": true,
+    "non_draft": true,
+    "statement_review_and_merge_before_proof": true,
+    "workflow_cadence": "Current proposals.yml is workflow_dispatch only. README cadence is not confirmed; do not promise an automatic merge time."
+  }
+}
