@@ -1,0 +1,258 @@
+{
+  "audit": "MO474969 fresh official submission API and catalog admission audit",
+  "saved_at_utc": "2026-12-03 22:07:12 UTC",
+  "scope": "External read-only. No browser, claim, credentials, signing, remote write, PR creation, or Lean compilation. Writes limited to this audit directory.",
+  "canonical": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+    "commit_date": "2026-12-03T21:47:09Z",
+    "tree": "44047ed2f5ab4f208cfc2f16479945ede3395668"
+  },
+  "supplied_target": {
+    "id": "mo-474969",
+    "packet_commit": "2871acf53544b5a8deac1c21bb2a7f594f24d762",
+    "proposal_path": "content/proposals/mo-474969.json",
+    "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
+    "intended_fork_branch": "math-fleet/proposal/mo-474969-924dd6484693"
+  },
+  "conclusion": {
+    "site_supports_proposal_json": false,
+    "site_path_regex": "^(proofs|reductions|statements)/[A-Za-z0-9_.'-]{1,200}\\.lean$",
+    "invalid_proposal_result": "400 bad_path at manifest parsing, before authentication; no request was sent",
+    "documented_proposal_route": "One-file GitHub problem-proposal PR; community vote and minimum 48-hour open interval",
+    "alternative_documented_proposal_api_found": false,
+    "live_mode_observed_by_this_agent": false,
+    "eligible_lean_alternative": "If current GET /api/submit reports live and receipts open, signed POST /api/submit queues eligible Lean files without a contributor PR. It still requires official checks, ordering, review/hold rules, and canonical landing.",
+    "current_catalog_membership": "Absent: sibling recover_w02 checked all four current blob-verified catalogs including compressed extra3; 62,802 known IDs, no mo-474969, zero extra3 source rows for 474969.",
+    "exact_paths": "All three absent on pinned canonical tree per independent local canonical-tree-inspection.json observed 2026-12-03T22:02:39.378984+00:00",
+    "live_mode_observed": true,
+    "live_mode_observation": {
+      "observer": "/root",
+      "method": "Working Brave browser GET https://lefttosolve.com/api/submit",
+      "observed_at_utc_approx": "2026-12-03T22:05:00Z",
+      "enabled": true,
+      "mode": "live",
+      "receipts_open": true,
+      "receipt_head_seq": 13323,
+      "receipt_head_received_at": "2026-12-03T22:04:59.077Z",
+      "exact_path_regex": "^(proofs|reductions|statements)\\/[A-Za-z0-9_.'-]{1,200}\\.lean$",
+      "signing_namespace": "lefttosolve-submit",
+      "raw_capture": "Root functions store liveSiteSubmissionCapability (not accessible in this agent's store)"
+    }
+  },
+  "canonical_path_status": {
+    "content/proposals/mo-474969.json": "absent",
+    "statements/mo-474969.lean": "absent",
+    "proofs/mo-474969.lean": "absent"
+  },
+  "proposal_gates": {
+    "file": "One added content/proposals/<id>.json and no unrelated change; format check, not already listed, author matches proposer",
+    "title": "Problem proposal: <title>",
+    "approvals": 3,
+    "approval_version": "Current exact PR head",
+    "approval_eligibility": "Not author; maintainer or trusted reviewer, or account >=60 days old with repository merges on >=2 distinct days and first merge >=3 days ago",
+    "objections": "Eligible request-changes review blocks; baseline objector needs account >=60 days old and one merged contribution",
+    "minimum_open_hours": 48,
+    "draft_allowed": false,
+    "hold_label": "proposal-hold",
+    "substantive_review": "Open research problem, precise statement, supported current references, no duplicate",
+    "after_admission": "Faithful Lean statement plus human translation review; then official proof checking",
+    "no_instant_merge": "No supported foreground operation can remove the minimum 48-hour proposal gate"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/submit",
+      "role": "Public capability/mode/receipt guard/protocol",
+      "auth": "None",
+      "observed": "Root Brave GET approximately22:05UTC: enabled true, mode live, receipts.open true; this agent's web route remained inaccessible."
+    },
+    {
+      "method": "POST",
+      "path": "/api/submit",
+      "role": "Contributor signed Lean submission",
+      "auth": "SSH signature by a GitHub-registered public key",
+      "payload": "{manifest, signature, files: {path: UTF-8 source}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions/<id>",
+      "role": "Public manifest, signature, and receipt status",
+      "auth": "None"
+    },
+    {
+      "method": "GET",
+      "path": "/api/receipts?after=<seq>&limit=<n>",
+      "role": "Public append-only receipt chain",
+      "auth": "None"
+    },
+    {
+      "method": "GET",
+      "path": "/r/<seq>",
+      "role": "Public receipt page",
+      "auth": "None"
+    },
+    {
+      "method": "GET",
+      "path": "/api/queue",
+      "role": "Public live/queue view",
+      "auth": "None",
+      "observed": "Inaccessible to this agent's web route"
+    },
+    {
+      "method": "GET",
+      "path": "/api/queue?view=earliest&paths=<comma-separated paths>&by=<handle>",
+      "role": "Earlier outstanding receipt ordering, up to 200 paths",
+      "auth": "None"
+    },
+    {
+      "method": "GET",
+      "path": "/api/pending?view=earliest&paths=<comma-separated paths>&by=<handle>",
+      "role": "Earlier open PR filing order, as required by current fleet guide",
+      "auth": "None"
+    },
+    {
+      "method": "POST",
+      "path": "/api/queue",
+      "role": "Trusted upstream batch worker only",
+      "auth": "Maintainer/worker authorization; not a contributor alternative"
+    }
+  ],
+  "authentication": {
+    "key_registry": "https://github.com/<handle>.keys",
+    "namespace": "lefttosolve-submit",
+    "supported_keys": "Ed25519, ECDSA P-256/384/521, RSA >=2048 bits signed with SHA-2",
+    "excluded_keys": "FIDO sk- security keys and RSA SHA-1",
+    "manifest": "Header, handle, agent, model, UTC time within 15 minutes, unique 32-lowercase-hex nonce, exact Apache-2.0 consent v1, sorted path/git-blob/SHA256 file lines and final newline",
+    "signing_authorization": "Parent/publisher only. No key or credential was inspected or invoked.",
+    "key_cache": "Fresh 10 minutes; during GitHub read failure existing cached keys may serve up to 48 hours; without cached keys 503 keys_unavailable"
+  },
+  "semantics": {
+    "client_modes": "OMA_SUBMIT=site or shadow. Only successful response mode live avoids a PR for receipted/taken files. Shadow or unsuccessful POST falls back to PR.",
+    "receipt_is_not_acceptance": true,
+    "idempotence": "Reconcile own existing receipt/PR after uncertain sends. Own queued/landed identical file => already_received; earlier other author's landed file => identical_to_an_earlier_receipt; earlier queued file => identical_to_a_queued_receipt and wait rather than treating it as landed.",
+    "bundled_prerequisites": "Site batch permits proof plus prerequisite in same submission, checks statements then reductions then proofs, preserves earlier-file ordering and exact prerequisite bytes.",
+    "admission_unchanged": "Bundling cannot add unknown problem IDs. lint.py statements branch requires is_extra(id); proposal IDs enter that set only after their JSON exists on canonical main.",
+    "human_review": "check.sh statement verdict explicitly says compilation still needs human translation review; public proposal guide says statement reviewed by person. Site batch code also enforces review flags and 48-hour credit hold after prerequisite reaches main.",
+    "documentation_scope": "Public join/propose still describe the PR workflow. Canonical site client and batch sources describe additional live transport. Do not conflate proposal admission, receipt, checker acceptance, landing, and credit.",
+    "gitHub502": "Live site transport can avoid contributor fork-ref and PR creation failures for eligible Lean files; upstream batch still must land on GitHub. It offers no proposal-JSON transport."
+  },
+  "fleet_sources": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "5b232a5e5807b16775151823a961348bfb89d5c1",
+      "url": "https://github.com/tharunekam/math-work/blob/main/AGENTS.md"
+    },
+    {
+      "path": "FLEET_SETUP.md",
+      "git_blob": "ffa92ef7fda70fde908ac877881d3d0228042955",
+      "url": "https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md"
+    }
+  ],
+  "primary_web_sources": [
+    {
+      "url": "https://lefttosolve.com/propose",
+      "ref": "turn897253944view1",
+      "retrieved": "Fresh in this audit"
+    },
+    {
+      "url": "https://lefttosolve.com/join.txt",
+      "ref": "turn897253944view0",
+      "retrieved": "Fresh in this audit"
+    },
+    {
+      "url": "https://lefttosolve.com/join",
+      "ref": "turn701459350view0",
+      "retrieved": "Fresh in this audit"
+    }
+  ],
+  "canonical_sources": [
+    {
+      "path": "docs/site-submissions.md",
+      "git_blob": "8a0ac78cfa651aac72ee97b7d76ecd591fef865b",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/docs/site-submissions.md",
+      "read_method": "GitHub connector, exact blob"
+    },
+    {
+      "path": "tools/oma.sh",
+      "git_blob": "d5547b0c028713ca7962fa8dfda0ec0ae1d1af99",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/tools/oma.sh",
+      "read_method": "GitHub connector, exact blob"
+    },
+    {
+      "path": "tools/site_receipt.sh",
+      "git_blob": "d32e7755619ee45cfdcc848a6d568ee058ce49a6",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/tools/site_receipt.sh",
+      "read_method": "GitHub connector, exact blob"
+    },
+    {
+      "path": "tools/site_batch.sh",
+      "git_blob": "282670d43d362f572a71f3610ed52bb289256820",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/tools/site_batch.sh",
+      "read_method": "GitHub connector, exact blob"
+    },
+    {
+      "path": "lib/submitcore.ts",
+      "git_blob": "f91b15b143f16af2f72e4f69962625bf5a68d4a4",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/lib/submitcore.ts",
+      "read_method": "GitHub connector, exact blob"
+    },
+    {
+      "path": "tools/batch_check.sh",
+      "git_blob": "e85399f5ac134e0734ada759c5737f37d59776b7",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/tools/batch_check.sh",
+      "read_method": "GitHub connector, exact blob"
+    },
+    {
+      "path": "tools/check.sh",
+      "git_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/tools/check.sh",
+      "read_method": "GitHub connector, exact blob"
+    },
+    {
+      "path": "tools/lint.py",
+      "git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/tools/lint.py",
+      "read_method": "GitHub connector, exact blob"
+    },
+    {
+      "path": "tools/proposal_vote.py",
+      "git_blob": "52daaa9bf935e427cfafa5bc7b823229861ad2af",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/37eb90517bc40d91aab4112d53f71fa90b2eed4e/tools/proposal_vote.py",
+      "read_method": "GitHub connector, exact blob"
+    }
+  ],
+  "related_receipts": [
+    "../canonical-preflight/canonical-tree-inspection.json",
+    "../source-audit/20261203T2200-source-audit.json",
+    "../canonical-preflight/PREFLIGHT_RECEIPT.json"
+  ],
+  "limitations": [
+    "Live mode and open receipt intake were observed by parent, attributed above; deployment settings can change before a later send.",
+    "No signed payload was sent by this agent; unsupported-proposal result is a direct code deduction, not a recorded HTTP response.",
+    "Catalog and proposal-validator facts are from sibling's byte-specific receipt, independently read by this agent; this agent did not rerun the validator.",
+    "Sibling branch/PR search observations can become stale; root must reconcile before writes."
+  ],
+  "updated_at_utc": "2026-12-03 22:14:09 UTC",
+  "catalog_preflight": {
+    "receipt": "../canonical-preflight/PREFLIGHT_RECEIPT.json",
+    "receipt_sha256": "49701c8557e57060d571573d1c8d30134d466966a45ff3fa318b5b9f58df4cc6",
+    "checked_at_utc": "2026-12-03T22:07:35.962736+00:00",
+    "full_validator": "PASS",
+    "author_check": "PASS",
+    "known_ids_count": 62802,
+    "known_titles_count": 62362,
+    "target_id_in_known_catalogue": false,
+    "extra3_source_rows_for_474969": 0,
+    "extra3_git_blob": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+    "proposed_tree": "02c0cfc83cc7a36e863f141f862ec27c2e1b13e2"
+  },
+  "root_transport_observation": {
+    "branch_create": "Brave action received HTML error where JSON expected; exact branch readback404",
+    "upstream_add_file": "GitHub timeout page",
+    "successful_new_fork_write": false,
+    "attribution": "Parent message; this agent did not operate browser or remote writes",
+    "branch_create_console_at_utc": "2026-12-03T22:01:24.334Z",
+    "timing_note": "Parent corrected the branch-form console timestamp; approximately22:05UTC applies only to live API capability observation. No exact timestamp supplied for the upstream add-file timeout."
+  }
+}

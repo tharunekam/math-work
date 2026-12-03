@@ -1,0 +1,44 @@
+{
+  "prepared_at_utc": "2026-12-03T22:11:56.404562+00:00",
+  "canonical_commit": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+  "canonical_root_tree": "44047ed2f5ab4f208cfc2f16479945ede3395668",
+  "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
+  "proposal_git_blob": "9bfd340fae10eb604d805fb451a63544a02d019d",
+  "method": "Three shallow complete-tree requests, leaf to root, with no base_tree_sha. Existing direct entries preserved by SHA; proposal content appears only in leaf request.",
+  "steps": [
+    {
+      "request_file": "/workspace/scratch/764add3cd876/resume-2157/canonical-preflight/incremental-trees/01-proposals-tree.json",
+      "directory": "content/proposals",
+      "entries": 2,
+      "request_bytes": 2115,
+      "request_sha256": "82fe4cb158b09afc13a5d44f6796ef72278900f9237d2083562d9a6ae7b3f756",
+      "base_directory_tree": "17ba198790a6fd4cfc3b225a1ea58da46be0986f",
+      "expected_created_tree_sha": "c6404624de07f9dfe64752c37b49d6e776c69f84"
+    },
+    {
+      "request_file": "/workspace/scratch/764add3cd876/resume-2157/canonical-preflight/incremental-trees/02-content-tree.json",
+      "directory": "content",
+      "entries": 17,
+      "request_bytes": 2548,
+      "request_sha256": "92357043a3e2921dea99cc14d0b387762cb7f3e1a1f0074e7c55d0fc2b337ee4",
+      "base_directory_tree": "9df2481ff887b187d32094164b52842bba135281",
+      "expected_created_tree_sha": "aec63108092b2db9572d4e600740005c3fedd900"
+    },
+    {
+      "request_file": "/workspace/scratch/764add3cd876/resume-2157/canonical-preflight/incremental-trees/03-root-tree.json",
+      "directory": "(repository root)",
+      "entries": 33,
+      "request_bytes": 4783,
+      "request_sha256": "9a6c4034a7e2c91d4c65fd6423053640f315c2502af38f3bf473880f0aebfd16",
+      "base_directory_tree": "44047ed2f5ab4f208cfc2f16479945ede3395668",
+      "expected_created_tree_sha": "02c0cfc83cc7a36e863f141f862ec27c2e1b13e2"
+    }
+  ],
+  "expected_final_root_tree": "02c0cfc83cc7a36e863f141f862ec27c2e1b13e2",
+  "matches_preflight_proposed_tree": true,
+  "full_recursive_diff": [
+    "A\tcontent/proposals/mo-474969.json"
+  ],
+  "remote_mutations": false,
+  "instructions": "Send requests in numbered order. Require each returned tree SHA to equal expected_created_tree_sha before continuing. The final tree equals the already independently patch-verified preflight tree."
+}

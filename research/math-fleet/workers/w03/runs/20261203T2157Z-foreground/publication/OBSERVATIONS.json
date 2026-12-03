@@ -1,0 +1,91 @@
+{
+  "target": "mo-474969",
+  "recorded_at_utc": "2026-12-03 22:15:36 UTC",
+  "evidence_source": "Parent's live browser and connector observations; preserved request preparation is from sibling canonical preflight.",
+  "intended_repository": "tharunekam/open-math-agents",
+  "intended_branch": "math-fleet/proposal/mo-474969-924dd6484693",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "events": [
+    {
+      "at_utc": "2026-12-03T22:01:24.334Z",
+      "operation": "Brave branch form",
+      "result": "HTML error returned where JSON expected; console SyntaxError",
+      "branch_readback": "404",
+      "timing": "Exact console timestamp supplied by root"
+    },
+    {
+      "at_utc": null,
+      "operation": "Direct upstream add-file editor",
+      "result": "GitHub timeout page",
+      "timing": "Root did not supply exact timestamp"
+    },
+    {
+      "at_utc_approx": "2026-12-03T22:05:00Z",
+      "operation": "Brave GET /api/submit",
+      "result": {
+        "enabled": true,
+        "mode": "live",
+        "receipts_open": true,
+        "head_seq": 13323,
+        "head_received_at": "2026-12-03T22:04:59.077Z"
+      },
+      "path_grammar": "^(proofs|reductions|statements)\\/[A-Za-z0-9_.'-]{1,200}\\.lean$",
+      "namespace": "lefttosolve-submit"
+    },
+    {
+      "window_utc": "2026-12-03 22:10\u201322:11 UTC",
+      "operation": "Prewrite reconciliation",
+      "exact_fork_ref_http": 404,
+      "all_state_upstream_pr_query": "474969",
+      "total_count": 0,
+      "incomplete_results": false
+    },
+    {
+      "window_utc": "2026-12-03 22:10\u201322:11 UTC",
+      "operation": "Create tree with checked canonical base tree and one inline proposal",
+      "result": "HTTP422: request timed out/input too large; service recommended incremental tree construction",
+      "base_tree": "44047ed2f5ab4f208cfc2f16479945ede3395668"
+    },
+    {
+      "at_utc_approx": "2026-12-03T22:12:00Z",
+      "operation": "Incremental content/proposals leaf create_tree",
+      "request_file": "incremental-trees/01-proposals-tree.json",
+      "entries": 2,
+      "request_bytes": 2115,
+      "base_tree_used": false,
+      "expected_tree": "c6404624de07f9dfe64752c37b49d6e776c69f84",
+      "result": "Tool Internal error"
+    },
+    {
+      "at_utc_approx": "2026-12-03T22:12:00Z",
+      "operation": "Read exact expected leaf",
+      "expected_tree": "c6404624de07f9dfe64752c37b49d6e776c69f84",
+      "result": "Timed out",
+      "conclusion": "Leaf existence indeterminate"
+    },
+    {
+      "at_utc_approx": "2026-12-03T22:14:00Z",
+      "operation": "Independent exact-leaf fetch from a new empty bare repository",
+      "expected_tree": "c6404624de07f9dfe64752c37b49d6e776c69f84",
+      "result": "curl low-speed 20-second timeout",
+      "conclusion": "Leaf existence remains indeterminate",
+      "source": "Root observation"
+    }
+  ],
+  "final_observed_state": {
+    "leaf_object_existence": "indeterminate",
+    "branch_status": "Absent at last exact read in 22:10\u201322:11 UTC; no dependent ref mutation followed the leaf attempt",
+    "upstream_pr": null,
+    "upstream_merge": null,
+    "dependent_commit_request_issued_after_leaf": false,
+    "dependent_ref_request_issued_after_leaf": false,
+    "dependent_pr_request_issued_after_leaf": false,
+    "repeated_tree_calls_stopped": true,
+    "independent_fetch_confirmation": "New empty bare-repository fetch also timed out; no authoritative presence or absence read was obtained.",
+    "further_remote_mutations_after_independent_fetch": false
+  },
+  "interpretation": "No proposal was admitted or PR/merge observed. An unreferenced tree may or may not have been created; its unknown state cannot be presented as a successful publication.",
+  "request_preparation_receipt": "incremental-trees/INCREMENTAL_TREE_RECEIPT.json",
+  "request_preparation_scope": "This preserved receipt predates the remote attempt. Its remote_mutations:false field describes preparation only.",
+  "updated_at_utc": "2026-12-03T22:17:57.467383+00:00"
+}
