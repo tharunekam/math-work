@@ -1,0 +1,259 @@
+{
+  "schema": "w01-independent-publisher-marker-transfer-review-v1",
+  "observed_at_utc": "2026-12-03 13:29:57 UTC",
+  "reviewer": "Independent read-only fleet coordination reviewer",
+  "verdict": "pass for publishing the A187142 run-root readiness marker",
+  "scope": "Worker handoff for the exact checked A187142 reduction step. The automated publisher retains its latest upstream, competing-batch, fresh checker, ownership and submission checks.",
+  "pins": {
+    "control_commit": "1efa44a78e404f9a67e9d097d8443c7cf55b5c45",
+    "control_blob": "6025a652ff54c43454d7639538a8125f77cba7ac",
+    "control_revision": 1202,
+    "worker_head": "cae6c1be5c82d50d027ec9ba9cdd96c75537fa6f",
+    "math_work_main": "c711d2cb557501d7a5b28d8868bd29b5d64d7255",
+    "publisher_blob": "8d95e965def90f2e2b64c70fb78980755c07bd72",
+    "publisher_sha256": "815a95fc7a5bf331dfefea266cc75be74194f44c14cb92a5a3dfc914ffc9c994",
+    "migrated_manifest_blob": "d2a827f197d538ff80c17eeb4f78c128ddaa60a1",
+    "retirement_pr": "https://github.com/tharunekam/math-work/pull/30",
+    "retirement_merge_commit": "78b83e0d31131e3d0c28477ba7f64a232088b238",
+    "all_author_guard_pr": "https://github.com/tharunekam/math-work/pull/28",
+    "all_author_guard_merge_commit": "353f0ad71e3594f3a9806bb2c31fe49398880d32",
+    "legacy_publisher_blobs": [
+      "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+      "dc7a278d5791118e5d026b7110586f0e12798734"
+    ],
+    "legacy_script_commits": [
+      "1140eb6f496678fac64b5d942b12e9cd3393d988",
+      "353f0ad71e3594f3a9806bb2c31fe49398880d32"
+    ],
+    "sources": [
+      "https://github.com/tharunekam/math-work/blob/c711d2cb557501d7a5b28d8868bd29b5d64d7255/tools/oma_publish.py",
+      "https://github.com/tharunekam/math-work/blob/78b83e0d31131e3d0c28477ba7f64a232088b238/verification/oma-recovery-20261203/manifest.json",
+      "https://github.com/tharunekam/math-work/blob/78b83e0d31131e3d0c28477ba7f64a232088b238/tests/test_oma_publish_starter_retirement.py",
+      "https://github.com/tharunekam/math-work/pull/7#issuecomment-7375059013"
+    ]
+  },
+  "legacy_replay": {
+    "legacy_script_count": 2,
+    "cache_states": [
+      null,
+      "ready",
+      "earlier_pr",
+      "overlapping_pr",
+      "partially_landed",
+      "upstream_inputs_changed",
+      "upstream_target_changed",
+      "worker_handoff_changed"
+    ],
+    "attempts": 16,
+    "passed": 16,
+    "manifest_schema": 2,
+    "retired_branch": "oma/batch-20261202-231215-13p",
+    "retired_head": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
+    "retired_count": 21,
+    "conflicting_upstream_prs": {
+      "proofs/oeis-a172125.R1.H1.lean": "https://github.com/lefttosolve2/open-math-agents/pull/185742",
+      "proofs/LatinSquare.growthRateZn.R1.H1.lean": "https://github.com/lefttosolve2/open-math-agents/pull/183710"
+    },
+    "method": "Executed the pinned legacy starter_batches and publish function bodies in Python with the real migrated manifest, a stubbed fetch_context, and traps on fork synchronization, marker intake, batch preparation and publication. The fresh case and all seven cached cases stopped on the missing upstream_batch key for each script.",
+    "current_behavior": "The current loader recognizes schema 2 without the active upstream_batch key, excludes the exact retired branch/head from future processing, and preserves its audit record. Other cached heads are treated separately.",
+    "limit": "A process already holding a pre-migration snapshot and the actual Mac installation state are outside this replay. Both prior scripts fetch main, control and worker refs together at invocation startup. This independent review covers the behavior after a fetch of the migrated main."
+  },
+  "proof_mapping": {
+    "target": "oeis-a187142.R1.H1",
+    "worker": "w01",
+    "worker_run": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142",
+    "stage": "official_checked",
+    "checked_source_head": "20d5767835e385ccebc3058a6dff796a5099135d",
+    "receipt_archive_commit": "4f2e37951661707f02162df43ba415a8ec5ebcdc",
+    "proof_blob": "00b446fc0e65399c8ab9ae11630b60a35da1c85f",
+    "verdict_blob": "971a6f33552e5a6581fe88bc18f5cb84e015d982",
+    "review_blob": "0d50ea60c5b5ad913177ae71df6318ac4364cdbd",
+    "proof_bytes": 143373,
+    "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+    "verdict_sha256": "883ce1ecce8fd251eae95ff23d7cc4c496638e52556f61170c663ec92ef44b86",
+    "review_sha256": "ba966666cd8b7e98b9413de9d953846568a4be4defcac82e2a563f9f0ce96cb3",
+    "guarded_control_observation": {
+      "worker_generation": 17,
+      "worker_lease": null,
+      "target_generation": 1,
+      "target_lease": null,
+      "publish_intent": null
+    },
+    "archive_paths": [
+      "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean",
+      "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/verdict.json",
+      "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/review.json"
+    ],
+    "receipt_url": "https://github.com/tharunekam/math-work/blob/4f2e37951661707f02162df43ba415a8ec5ebcdc/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/verdict.json",
+    "review_url": "https://github.com/tharunekam/math-work/blob/4f2e37951661707f02162df43ba415a8ec5ebcdc/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/review.json"
+  },
+  "handoff": {
+    "marker_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/publisher-ready.json",
+    "marker": {
+      "path": "proofs/oeis-a187142.R1.H1.lean",
+      "sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e"
+    },
+    "intake_result": "With only the exact proposed marker overlaid, the unmodified checked_worker_candidates logic finds one A187142 candidate matching the reviewed 143373 bytes. Missing/wrong marker, live lease and authorized intent each yield zero.",
+    "implementation": "The test ran the current publisher's exact pure selection and receipt-validation functions with pinned real CONTROL evidence, raw proof and receipt bytes. Git lookups were stubbed to those verified objects. The proposed marker was supplied only in-memory. An actual marker commit and released target require subsequent live readback.",
+    "a162657": "The accepted A162657 proof already has an independent entry in the main archive intake. This decision changes only A187142. A162657 can continue through its existing publisher.",
+    "scope_of_confirmation": "This review does not observe a publisher run, live all-author filing clearance, fork write, upstream PR, merge, or a new checker execution."
+  },
+  "execution_output": {
+    "legacy_cases": [
+      {
+        "script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+        "cached_status": null,
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+        "cached_status": "ready",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+        "cached_status": "earlier_pr",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+        "cached_status": "overlapping_pr",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+        "cached_status": "partially_landed",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+        "cached_status": "upstream_inputs_changed",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+        "cached_status": "upstream_target_changed",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+        "cached_status": "worker_handoff_changed",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+        "cached_status": null,
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+        "cached_status": "ready",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+        "cached_status": "earlier_pr",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+        "cached_status": "overlapping_pr",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+        "cached_status": "partially_landed",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+        "cached_status": "upstream_inputs_changed",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+        "cached_status": "upstream_target_changed",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      },
+      {
+        "script_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+        "cached_status": "worker_handoff_changed",
+        "outcome": "KeyError: upstream_batch",
+        "last_call": "manifest",
+        "side_effects": 0
+      }
+    ],
+    "candidate_cases": [
+      {
+        "setting": "no_marker",
+        "candidates": 0
+      },
+      {
+        "setting": "exact_marker",
+        "candidates": 1
+      },
+      {
+        "setting": "wrong_digest",
+        "candidates": 0
+      },
+      {
+        "setting": "live_lease",
+        "candidates": 0
+      },
+      {
+        "setting": "authorized_intent",
+        "candidates": 0
+      }
+    ],
+    "proof_bytes": 143373,
+    "hashes": [
+      "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+      "883ce1ecce8fd251eae95ff23d7cc4c496638e52556f61170c663ec92ef44b86",
+      "ba966666cd8b7e98b9413de9d953846568a4be4defcac82e2a563f9f0ce96cb3"
+    ]
+  },
+  "reproduction": {
+    "actual_command": "python3 -B -c <harness_python> <JSON containing pinned selected function bodies, manifest, CONTROL entry, marker, and Git object identities>",
+    "working_inputs": "Proof, verdict and review bytes present in the prior w01 workspace were hashed and matched to the immutable Git objects read from the receipt archive.",
+    "object_verification_commands": [
+      "sha256sum lean-runtime/checker/proofs/oeis-a187142.R1.H1.lean work/a187142/verdict.json work/a187142/review.json",
+      "git hash-object lean-runtime/checker/proofs/oeis-a187142.R1.H1.lean",
+      "git hash-object work/a187142/verdict.json",
+      "git hash-object work/a187142/review.json"
+    ],
+    "exit_code": 0,
+    "rerun_command": "python3 -B -c 'import json,sys; exec(json.load(open(sys.argv[1]))[\"reproduction\"][\"loader_python\"])' brave-handoff-review.json /path/to/math-work",
+    "loader_python": "import copy, hashlib, json, os, re, subprocess, sys, tempfile\nfrom pathlib import Path\ndocument=json.loads(Path(sys.argv[1]).read_text())\nrepo=str(Path(sys.argv[2]).resolve())\ndef data(expr): return subprocess.check_output(['git','-C',repo,'cat-file','blob',expr])\ndef defs(src,names):\n return '\\n'.join(re.search(r'^def '+n+r'\\(.*(?:\\n(?!def ).*)*',src,re.M).group() for n in names)\np=document['pins']; b=document['proof_mapping']; h=document['handoff']\nold={oid:defs(data(oid).decode(),['starter_batches','publish']) for oid in p['legacy_publisher_blobs']}\ncurrent_script=data(p['publisher_blob']).decode()\nconstants='\\n'.join(s for s in current_script.splitlines() if re.match(r'^((WORKER|SOURCE_PATH|DIGEST|STATE_REF) =)',s))\nactive=constants+'\\n'+defs(current_script,['receipt_location','accepted_receipt','target_reserved','opted_in','checked_worker_candidates'])\ncontrol=json.loads(data(p['control_commit']+':research/math-fleet/CONTROL.json'))\npayload=dict(old=old,current=active,statuses=document['legacy_replay']['cache_states'],manifest=json.loads(data(p['migrated_manifest_blob'])),entry=control['targets'][b['target']],folder=b['worker_run'],receipt_commit=b['receipt_archive_commit'],marker=h['marker'],objects=[b['proof_blob'],b['verdict_blob'],b['review_blob']])\nwith tempfile.TemporaryDirectory() as tmp:\n root=Path(tmp)\n for path,oid in [('lean-runtime/checker/'+h['marker']['path'],b['proof_blob']),('work/a187142/verdict.json',b['verdict_blob']),('work/a187142/review.json',b['review_blob'])]:\n  dest=root/path; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(data(oid))\n proc=subprocess.run([sys.executable,'-B','-c',document['reproduction']['harness_python'],json.dumps(payload)],cwd=root,text=True,capture_output=True,check=True)\n actual=json.loads(proc.stdout)\n assert actual==document['execution_output']\n print('PASS: 16 legacy runs; 5 A187142 intake cases; all three byte hashes verified')",
+    "harness_python": "import copy, datetime as dt, hashlib, json, re, sys\nfrom pathlib import Path\nfrom types import SimpleNamespace\nfrom urllib.parse import urlsplit, unquote\ninp=json.loads(sys.argv[1])\nclass Unavailable(Exception): pass\ndef sha256(data): return hashlib.sha256(data).hexdigest()\ndef blob_id(data): return hashlib.sha1(f'blob {len(data)}\\0'.encode()+data).hexdigest()\ndef forbidden(*args,**kwargs): raise AssertionError('unexpected publication or data access')\nresults=[]\nfor oid, defs in inp['old'].items():\n for status in inp['statuses']:\n  events=[]\n  def fetch_context(args):\n   events.append('fetch_context')\n   return ('new_main', {}, {'head':'unused'})\n  def repo_json(repo, rev, path):\n   assert rev=='new_main' and path=='verification/oma-recovery-20261203/manifest.json'\n   events.append('manifest')\n   return inp['manifest']\n  ns={n:forbidden for n in ('sync_fork_main','consider_batch','fresh_checks','checked_worker_candidates','archived_ready','prepare_batch','recheck_candidates','batch_diff')}\n  ns.update({'fetch_context':fetch_context,'repo_json':repo_json,'RECOVERY':'verification/oma-recovery-20261203'})\n  exec(defs,ns)\n  retired=inp['manifest']['retired_upstream_batch']\n  batches={} if status is None else {retired['fork_branch']:{'head':retired['head_sha'],'status':status}}\n  try: ns['publish'](SimpleNamespace(math_work=None, oma=None, dry_run=False), None, {'batches':batches})\n  except KeyError as err: assert err.args==('upstream_batch',), err\n  else: raise AssertionError('old publisher unexpectedly continued')\n  assert events==['fetch_context','manifest'], events\n  results.append({'script_blob':oid,'cached_status':status,'outcome':'KeyError: upstream_batch','last_call':'manifest','side_effects':0})\nmarker=inp['marker']; folder=inp['folder']; target=Path(marker['path']).stem; receipt_commit=inp['receipt_commit']\nproof=Path('lean-runtime/checker/'+marker['path']).read_bytes()\nverdict=Path('work/a187142/verdict.json').read_bytes()\nreview=Path('work/a187142/review.json').read_bytes()\nassert len(proof)==143373 and sha256(proof)==marker['sha256']\nraws=(proof,verdict,review); assert [blob_id(x) for x in raws]==inp['objects']\nassert json.loads(review)['proof_sha256']==marker['sha256'] and json.loads(review)['verdict']=='pass'\nproof_path=folder+'/'+marker['path']; marker_path=folder+'/publisher-ready.json'\nworker_ref='refs/remotes/oma-publisher/workers/w01'\ndef tree(repo,revision,paths):\n if revision==worker_ref and paths==[marker_path]: return {marker_path:'simulated'} if test_marker else {}\n if revision==receipt_commit and paths==[folder]: return {proof_path:inp['objects'][0],folder+'/verdict.json':inp['objects'][1]}\n raise AssertionError((revision, paths))\ndef repo_json(repo,revision,path):\n assert (revision,path)==(worker_ref,marker_path)\n return test_marker\ndef git_blob(repo,revision,path):\n assert (revision,path)==(receipt_commit,folder+'/verdict.json')\n return verdict\ndef git(repo,*args):\n assert args==('cat-file','blob',inp['objects'][0])\n return proof\nexec(inp['current'],globals())\nintakes=[]\nfor setting in ['no_marker','exact_marker','wrong_digest','live_lease','authorized_intent']:\n test_marker=marker.copy()\n control={'targets':{target:copy.deepcopy(inp['entry'])}}\n entry=control['targets'][target]\n if setting=='no_marker': test_marker=None\n if setting=='wrong_digest': test_marker['sha256']='0'*64\n if setting=='live_lease': entry['lease']={'expires_at':'2099-01-01T00:00:00Z'}\n if setting=='authorized_intent': entry['publish_intent']={'state':'authorized'}\n rows=list(checked_worker_candidates(None,control))\n assert len(rows)==int(setting=='exact_marker'), setting\n if rows: assert rows[0]['path']==marker['path'] and rows[0]['source']==proof and rows[0]['digest']==marker['sha256']\n intakes.append({'setting':setting,'candidates':len(rows)})\nprint(json.dumps({'legacy_cases':results,'candidate_cases':intakes,'proof_bytes':len(proof),'hashes':[sha256(x) for x in raws]}))"
+  }
+}

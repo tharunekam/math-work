@@ -4,9 +4,9 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w01",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T09:41:15Z",
-  "status": "two_official_checked_proofs_handoff_ready_publication_blocked",
-  "current_run_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657",
+  "updated_at": "2026-12-03T13:40:31Z",
+  "status": "a187142_handed_to_publisher_a162657_already_in_intake",
+  "current_run_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142",
   "scope": "A162657 standard divisor-sum H2 identity; previous A187142 finite H1 n2..13 also officially accepted. Both parent conjectures remain open.",
   "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
   "independent_source_review": "pass",
@@ -14,7 +14,7 @@
   "submitted": false,
   "canonical_acceptance": false,
   "previous_checkpoint": "archive/fleet-worker-checkpoints-20261203:research/math-fleet/workers/w01/STATE.json",
-  "next_action": "Resume from current fleet guide/live CONTROL. Reconcile these exact targets and uncertain branch. Establish complete eligibility and a working authorized isolated transport or verified deployed publisher, refresh canonical base/prerequisites, run required precise-head checks, send one [batch] PR, and record actual per-file canonical CI and merge.",
+  "next_action": "Track the single coordinated publisher for both exact proofs. Do not remove the A187 marker based on superseded deployment-only concerns or create a parallel direct A162/A187 submission. Refresh actual fork/PR/head and canonical verdict/merge when observed; publisher retains full eligibility checks. Continue only separately claimed unoccupied w01 mathematics while external publication is pending.",
   "exclusions": [
     "oeis-a261177.R1.H2: active other-session automation/publisher",
     "oeis-a172125.R1.H1: active other-session automation plus competitor185742",
@@ -39,8 +39,10 @@
       "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142",
       "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
       "canonical_acceptance": false,
-      "publisher_ready": false,
-      "fleet_target_released": true
+      "publisher_ready": true,
+      "fleet_target_released": true,
+      "publication_owner": "coordinated publisher",
+      "marker_commit": "306aced90652e638a070908ebe7e1c0469c1182a"
     },
     {
       "target": "oeis-a162657.R1.H1.R1.H2",
@@ -49,7 +51,9 @@
       "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
       "canonical_acceptance": false,
       "publisher_ready": false,
-      "control_stage": "official_checked"
+      "control_stage": "official_checked",
+      "publication_owner": "coordinated publisher archive intake",
+      "intake_manifest": "verification/oma-publication/ready.json at c711d2cb557501d7a5b28d8868bd29b5d64d7255"
     }
   ],
   "official_check": {
@@ -64,67 +68,19 @@
     "source_binding_review": "source-binding-review.json"
   },
   "publication": {
-    "status": "held_for_read_and_write_recovery",
+    "status": "transferred_to_coordinated_publisher",
     "source_checks": "accepted",
-    "publisher_ready": false,
-    "candidate_head": "7d9086400c37993a5882781d3a1688810f19290d",
-    "candidate_base": "23b319aa7cb0fa9f941803bea6081166e41a0c57",
-    "bundle_sha256": "988f6e105cd120e2edb4fd74f93ec18f4f215666ec75ad8ee2ecd3598172ffc0",
-    "independent_transport_review": "pass",
-    "new_head_checker_execution": null,
+    "publisher_ready": true,
+    "marker_commit": "306aced90652e638a070908ebe7e1c0469c1182a",
+    "marker_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/publisher-ready.json",
+    "control_transfer_release": "905c292d808847761903faf801cf845babbb8a04",
     "canonical_pr": null,
-    "known_blocker": "Canonical all-author occupancy could not complete on three read-only attempts. Both fork GitData tree and narrow branch creation routes failed. Exact source proofs and independent bundle remain ready. Shared publisher code fix merged, installed Mac digest/dry-run still unverified. No marker, observed fork ref or canonical PR.",
-    "bundle_archive_commit": "93aebdf78426edbaa5c1c93cafa330c2429c4b62",
-    "transport_failure_receipt_commit": "f9b83f9da36749dffab74ee729d35cd36403f828",
-    "publisher_fix": {
-      "source_pr": 28,
-      "merge_commit": "353f0ad71e3594f3a9806bb2c31fe49398880d32",
-      "script_sha256": "afdfa861132b9cd54315240ec8d650e112bf764cc0983f0c337cbb23c2006be4",
-      "installed_mac_copy": "unverified",
-      "owner": "w08"
-    },
-    "audit": {
-      "prior_attempts": [
-        {
-          "run_id": 47071953068,
-          "outcome": "inconclusive",
-          "reason": "HTTP502 before census"
-        },
-        {
-          "run_id": 47073200592,
-          "outcome": "inconclusive",
-          "reason": "Four HTTP502 main object lookups before census",
-          "report_sha256": "b492074bf176a71f72b6b214e6916a819d378ab601931dd47cbcf1f04585abce"
-        },
-        {
-          "run_id": 47075685670,
-          "outcome": "inconclusive",
-          "reason": "Four HTTP502 results on opening 100-PR census metadata query; zero complete file lists",
-          "report_sha256": "5dff7870c93a815b4c3bae17ddc65b76e900c040546d00cb6bb882376ae4c481"
-        }
-      ],
-      "current_driver_sha256": "8aa7ba7f896a49fef88b3bf69cd8e90ef29b028c8814bf32538fc164308e20e6",
-      "current_route": "Complete PR changed-file lists via pinned PR28 collector, final fresh census, then one anonymous canonical-main fetch.",
-      "auxiliary_path": "proofs/oeis-a354457.lean",
-      "auxiliary_owner": "w08",
-      "auxiliary_scope": "Read-only occupancy only; no ownership or publication transfer",
-      "small_probe": {
-        "run_id": 47077004198,
-        "status": "completed",
-        "outcome": "inconclusive",
-        "graphql_file_read_status": 502,
-        "rest_one_row_status": 200,
-        "raw_receipt_sha256": "b05337fb548635c0e8dfab2b58b9d06e9b21afb648ea49156b7944511bcc0cf4"
-      }
-    },
-    "contents_route": {
-      "planned_branch": "oma/batch-w01-20261203-9b970b7031c0",
-      "base": "8e78ea926f66f6451bf0cd9745d05ddbab2ef04b",
-      "result": "create_branch ReadTimeout UNKNOWN; subsequent exact git advertisement empty and exact all-state upstream PR lookup[]; no proof-file write or PR creation attempted",
-      "receipt": "two-proof-publisher/contents-route-attempt.json"
-    },
-    "final_handoff_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/FINAL-PUBLISHER-HANDOFF.md",
-    "disposition_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/publication-disposition.json"
+    "canonical_merge": null,
+    "source_checker_execution": "47065378361",
+    "new_fork_head_checker_execution": null,
+    "review_file": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/brave-handoff-review.json",
+    "browser_receipt": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/brave-publication-receipt.json",
+    "obsolete_hold": "Previous installed-version-only marker hold superseded by verified PR30 fail-closed manifest retirement; source deployment and actual publication are still distinct outcomes."
   },
   "last_run": {
     "run_id": "w01-20261203-9b970b7031c0-finish",
@@ -132,11 +88,16 @@
     "target_generation": 2
   },
   "last_target": "oeis-a162657.R1.H1.R1.H2",
-  "lease_disposition": "A187 desk handoff and release reason other verified. This checkpoint precedes guarded CONTROL finish for own worker and active A162657 target; subsequent CONTROL event is authoritative.",
+  "lease_disposition": "A187142 exact-target lease released in CONTROL905c292d808847761903faf801cf845babbb8a04 after committed marker. Foreground w01 worker lease remains live for continued research/tracking; live CONTROL is authoritative.",
   "continuation": {
     "enabled": true,
     "cadence": "hourly",
     "timezone": "America/Chicago",
     "ownership": "Defer if a live foreground or other run holds w01/target; reconcile exact writes before retry."
-  }
+  },
+  "active_run": {
+    "run_id": "w01-20261203-9b970b7031c0-brave",
+    "worker_generation": 18
+  },
+  "active_target": null
 }
