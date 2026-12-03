@@ -7,7 +7,9 @@ namespace OMA.S_mo_485909
 
 theorem sequence_pair (j : ℕ) (k : Fin (2 ^ j)) :
     sequence (Nat.pair j k.val) = row j k := by
-  simp [sequence, Nat.unpair_pair, k.isLt]
+  unfold sequence
+  rw [Nat.unpair_pair]
+  exact dif_pos k.isLt
 
 /-- Every bounded set of stages contributes only finitely many terms. -/
 theorem eventually_sequence_stage_ge (J : ℕ) :

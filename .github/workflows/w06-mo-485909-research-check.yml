@@ -92,7 +92,7 @@ jobs:
           printf '%s\n' "source=$GITHUB_SHA" "fc=$FC_SHA" "mathlib=$MATHLIB_SHA" \
             "run_id=$GITHUB_RUN_ID" "scope=research compilation; not official checker acceptance" > "$results/pins.txt"
           overall=0
-          for name in MO485909Defs MO485909Enumeration MO485909Matrix MO485909Convergence MO485909NonAU MO485909Model; do
+          for name in MO485909Defs MO485909Enumeration MO485909Matrix MO485909Convergence MO485909NonAU MO485909Model MO485909Main; do
             code=0
             lean --root="$source_dir" -o "$source_dir/$name.olean" "$source_dir/$name.lean" > "$results/$name.log" 2>&1 || code=$?
             cat "$results/$name.log"

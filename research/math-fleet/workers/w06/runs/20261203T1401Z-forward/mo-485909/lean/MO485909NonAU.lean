@@ -20,11 +20,19 @@ theorem exists_large_diagonal (e : Algebra)
       (2 ^ i : ℝ≥0∞)⁻¹ * ENNReal.ofReal (Matrix.trace ((1 - e) i)).re) j) h
   have hquot : (Matrix.trace ((1 - e) j)).re / (2 : ℝ) ^ j < 1 / 2 := by
     apply (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 1 / 2)).mp
-    simpa only [ENNReal.ofReal_div_of_pos hdim, hscale, div_eq_mul_inv, mul_comm] using hterm
+    calc
+      ENNReal.ofReal ((Matrix.trace ((1 - e) j)).re / (2 : ℝ) ^ j) =
+          ENNReal.ofReal (Matrix.trace ((1 - e) j)).re / ENNReal.ofReal ((2 : ℝ) ^ j) :=
+        ENNReal.ofReal_div_of_pos hdim
+      _ = (2 ^ j : ℝ≥0∞)⁻¹ * ENNReal.ofReal (Matrix.trace ((1 - e) j)).re := by
+        rw [hscale, div_eq_mul_inv, mul_comm]
+      _ < _ := hterm
   have hdef := (div_lt_iff₀ hdim).mp hquot
   change (Matrix.trace ((1 : Block j) - e j)).re < (1 / 2) * (2 : ℝ) ^ j at hdef
+  have hre : ((2 : ℂ) ^ j).re = (2 : ℝ) ^ j := by
+    simpa only [Complex.ofReal_pow, Complex.ofReal_ofNat] using Complex.ofReal_re ((2 : ℝ) ^ j)
   have htr : (2 : ℝ) ^ j - (Matrix.trace (e j)).re < (1 / 2) * (2 : ℝ) ^ j := by
-    simpa [Matrix.trace_sub, Matrix.trace_one] using hdef
+    simpa [Matrix.trace_sub, Matrix.trace_one, hre] using hdef
   by_contra! hall
   have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin (2 ^ j))))
     (fun k _ => hall k)
@@ -43,7 +51,9 @@ theorem not_almostUniformlyZero_of_row_bound
   obtain ⟨k, hk⟩ := exists_large_diagonal e he N
   have hi := hN (Nat.pair N k.val) (Nat.left_le_pair N k.val)
   have hs : sequence (Nat.pair N k.val) = row N k := by
-    simp [sequence, Nat.unpair_pair, k.isLt]
+    unfold sequence
+    rw [Nat.unpair_pair]
+    exact dif_pos k.isLt
   rw [hs] at hi
   exact (not_lt_of_ge ((hrow N k e).trans hi.le)) hk
 

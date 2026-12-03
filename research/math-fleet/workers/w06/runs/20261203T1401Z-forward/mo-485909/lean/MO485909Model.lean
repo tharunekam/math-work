@@ -119,17 +119,20 @@ theorem trace_normal_blockNet {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [N
     intro i
     apply ENNReal.tsum_le_tsum
     intro j
-    exact mul_le_mul_left' (ENNReal.ofReal_le_ofReal ((hmono j).ge_of_tendsto (htr j) i)) _
+    exact mul_le_mul_left (ENNReal.ofReal_le_ofReal ((hmono j).ge_of_tendsto (htr j) i)) _
 
 noncomputable abbrev ModelFiber (j : ℕ) := EuclideanSpace ℂ (Fin (2 ^ j))
 noncomputable abbrev ModelHilbert := lp ModelFiber 2
 
+noncomputable abbrev fiberEquiv (j : ℕ) :=
+  Matrix.toEuclideanCLM (n := Fin (2 ^ j)) (𝕜 := ℂ)
+
 noncomputable def blockAction (a : Algebra) : ModelHilbert →L[ℂ] ModelHilbert :=
-  lp.mapCLM 2 (fun j => Matrix.toEuclideanCLM (a j)) (norm_nonneg a)
+  lp.mapCLM 2 (fun j => (fiberEquiv j) (a j)) (norm_nonneg a)
     (fun j => lp.norm_apply_le_norm ENNReal.top_ne_zero a j)
 
 @[simp] theorem blockAction_apply (a : Algebra) (x : ModelHilbert) (j : ℕ) :
-    (blockAction a x) j = Matrix.toEuclideanCLM (a j) (x j) := rfl
+    (blockAction a x) j = (fiberEquiv j) (a j) (x j) := rfl
 
 noncomputable def fiberCut (j : ℕ) : ModelHilbert →L[ℂ] ModelHilbert :=
   (lp.singleContinuousLinearMap ℂ ModelFiber 2 j).comp (lp.evalCLM ℂ ModelFiber 2 j)
@@ -154,15 +157,15 @@ theorem fiberCut_commutes (a : Algebra) (j : ℕ) :
   intro x
   apply lp.ext
   funext i
-  change lp.single 2 j (Matrix.toEuclideanCLM (a j) (x j)) i =
-    Matrix.toEuclideanCLM (a i) (lp.single 2 j (x j) i)
+  change lp.single 2 j ((fiberEquiv j) (a j) (x j)) i =
+    (fiberEquiv i) (a i) (lp.single 2 j (x j) i)
   by_cases h : i = j
   · subst i
     rw [lp.single_apply_self, lp.single_apply_self]
   · simp [lp.single_apply_ne, h]
 
 theorem blockAction_mem (a : Algebra) : blockAction a ∈ operatorModel := by
-  apply (StarSubalgebra.mem_centralizer_iff).2
+  apply (StarSubalgebra.mem_centralizer_iff ℂ).2
   rintro _ ⟨j, rfl⟩
   exact ⟨fiberCut_commutes a j, by simpa [fiberCut_selfAdjoint] using fiberCut_commutes a j⟩
 
@@ -181,20 +184,20 @@ theorem fiberCompression_norm_le (T : ModelHilbert →L[ℂ] ModelHilbert) (j : 
     _ = _ := by rw [lp.norm_single (by norm_num)]
 
 noncomputable def compressionFamily (T : ModelHilbert →L[ℂ] ModelHilbert) : Algebra :=
-  ⟨fun j ↦ Matrix.toEuclideanCLM.symm (fiberCompression T j), memℓp_infty ⟨‖T‖, by
+  ⟨fun j ↦ (fiberEquiv j).symm (fiberCompression T j), memℓp_infty ⟨‖T‖, by
     rintro _ ⟨j, rfl⟩
-    change ‖Matrix.toEuclideanCLM (Matrix.toEuclideanCLM.symm (fiberCompression T j))‖ ≤ _
+    change ‖(fiberEquiv j) ((fiberEquiv j).symm (fiberCompression T j))‖ ≤ _
     simpa using fiberCompression_norm_le T j⟩⟩
 
 theorem compressionFamily_blockAction (a : Algebra) : compressionFamily (blockAction a) = a := by
   apply lp.ext
   funext j
-  apply Matrix.toEuclideanCLM.injective
-  change Matrix.toEuclideanCLM (Matrix.toEuclideanCLM.symm (fiberCompression (blockAction a) j)) = _
+  apply (fiberEquiv j).injective
+  change (fiberEquiv j) ((fiberEquiv j).symm (fiberCompression (blockAction a) j)) = _
   rw [StarAlgEquiv.apply_symm_apply]
   apply ContinuousLinearMap.ext
   intro v
-  change Matrix.toEuclideanCLM (a j) ((lp.single 2 j v) j) = _
+  change (fiberEquiv j) (a j) ((lp.single 2 j v) j) = _
   rw [lp.single_apply_self]
 
 theorem blockAction_compressionFamily {T : ModelHilbert →L[ℂ] ModelHilbert}
@@ -203,11 +206,11 @@ theorem blockAction_compressionFamily {T : ModelHilbert →L[ℂ] ModelHilbert}
   intro x
   apply lp.ext
   funext j
-  have hc := (StarSubalgebra.mem_centralizer_iff.mp hT (fiberCut j) ⟨j, rfl⟩).1
+  have hc := ((StarSubalgebra.mem_centralizer_iff ℂ).mp hT (fiberCut j) ⟨j, rfl⟩).1
   have he := congrArg (fun S : ModelHilbert →L[ℂ] ModelHilbert => (S x) j) hc
   change (lp.single 2 j ((T x) j)) j = (T (lp.single 2 j (x j))) j at he
   rw [lp.single_apply_self] at he
-  change Matrix.toEuclideanCLM (Matrix.toEuclideanCLM.symm (fiberCompression T j)) (x j) = _
+  change (fiberEquiv j) ((fiberEquiv j).symm (fiberCompression T j)) (x j) = _
   rw [StarAlgEquiv.apply_symm_apply]
   exact he.symm
 
@@ -226,7 +229,7 @@ theorem blockAction_norm (a : Algebra) : ‖blockAction a‖ = ‖a‖ := by
     intro j
     have h := congrArg (fun z : Algebra => z j) (compressionFamily_blockAction a)
     rw [← h, Matrix.cstar_norm_def]
-    change ‖Matrix.toEuclideanCLM (Matrix.toEuclideanCLM.symm (fiberCompression (blockAction a) j))‖ ≤ _
+    change ‖(fiberEquiv j) ((fiberEquiv j).symm (fiberCompression (blockAction a) j))‖ ≤ _
     rw [StarAlgEquiv.apply_symm_apply]
     exact fiberCompression_norm_le _ _
 
@@ -236,8 +239,8 @@ theorem blockAction_mul (a b : Algebra) :
   intro x
   apply lp.ext
   funext j
-  change Matrix.toEuclideanCLM (a j * b j) (x j) =
-    Matrix.toEuclideanCLM (a j) (Matrix.toEuclideanCLM (b j) (x j))
+  change (fiberEquiv j) (a j * b j) (x j) =
+    (fiberEquiv j) (a j) ((fiberEquiv j) (b j) (x j))
   rw [map_mul]
   rfl
 
@@ -247,8 +250,8 @@ theorem blockAction_star (a : Algebra) : blockAction (star a) = star (blockActio
   rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
   congr 1
   funext j
-  change inner ℂ (Matrix.toEuclideanCLM (star (a j)) (x j)) (y j) =
-    inner ℂ (x j) (Matrix.toEuclideanCLM (a j) (y j))
+  change inner ℂ ((fiberEquiv j) (star (a j)) (x j)) (y j) =
+    inner ℂ (x j) ((fiberEquiv j) (a j) (y j))
   rw [map_star]
   exact ContinuousLinearMap.adjoint_inner_left _ _ _
 
@@ -281,15 +284,22 @@ theorem trace_normal_strong {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Non
     have hc : Continuous (fun y : ModelHilbert => ((y j) k).re) :=
       Complex.continuous_re.comp ((PiLp.continuous_apply _ _ k).comp
         (lp.evalCLM ℂ ModelFiber 2 j).continuous)
+    have hdiag (c : Algebra) : (((blockAction c x) j) k).re = ((c j) k k).re := by
+      change (((fiberEquiv j) (c j) ((lp.single 2 j v) j)) k).re = _
+      rw [lp.single_apply_self]
+      simp [fiberEquiv, v, Matrix.mulVec_single_one]
     have hl := hc.continuousAt.tendsto.comp (hSOT x)
-    simpa [Function.comp_def, x, v, lp.single_apply_self, Matrix.mulVec_single_one] using hl
+    change Tendsto (fun i => (((blockAction (a i) x) j) k).re) atTop
+      (𝓝 (((blockAction b x) j) k).re) at hl
+    simp_rw [hdiag] at hl
+    exact hl
 
 theorem blockAction_one : blockAction 1 = 1 := by
   apply ContinuousLinearMap.ext
   intro x
   apply lp.ext
   funext j
-  change Matrix.toEuclideanCLM (1 : Block j) (x j) = x j
+  change (fiberEquiv j) (1 : Block j) (x j) = x j
   simp
 
 theorem blockAction_add (a b : Algebra) :
@@ -298,7 +308,7 @@ theorem blockAction_add (a b : Algebra) :
   intro x
   apply lp.ext
   funext j
-  change Matrix.toEuclideanCLM (a j + b j) (x j) = _
+  change (fiberEquiv j) (a j + b j) (x j) = _
   rw [map_add]
   rfl
 
@@ -308,7 +318,7 @@ theorem blockAction_sub (a b : Algebra) :
   intro x
   apply lp.ext
   funext j
-  change Matrix.toEuclideanCLM (a j - b j) (x j) = _
+  change (fiberEquiv j) (a j - b j) (x j) = _
   rw [map_sub]
   rfl
 
@@ -317,7 +327,7 @@ theorem blockAction_smul (c : ℂ) (a : Algebra) : blockAction (c • a) = c •
   intro x
   apply lp.ext
   funext j
-  change Matrix.toEuclideanCLM (c • a j) (x j) = _
+  change (fiberEquiv j) (c • a j) (x j) = _
   rw [map_smul]
   rfl
 
@@ -347,15 +357,15 @@ theorem blockPositive_iff_operatorPositive (a : Algebra) :
     have hc := ha.adjoint_conj (lp.singleContinuousLinearMap ℂ ModelFiber 2 j)
     rw [single_adjoint_eq_eval] at hc
     have hcomp : (fiberCompression (blockAction a) j).IsPositive := hc
-    have haction : fiberCompression (blockAction a) j = Matrix.toEuclideanCLM (a j) := by
+    have haction : fiberCompression (blockAction a) j = (fiberEquiv j) (a j) := by
       apply ContinuousLinearMap.ext
       intro v
-      change Matrix.toEuclideanCLM (a j) ((lp.single 2 j v) j) = _
+      change (fiberEquiv j) (a j) ((lp.single 2 j v) j) = _
       rw [lp.single_apply_self]
     rw [haction] at hcomp
     obtain ⟨y, hy⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp
       ((ContinuousLinearMap.nonneg_iff_isPositive _).mpr hcomp)
-    have he := congrArg (fun x => Matrix.toEuclideanCLM.symm x) hy
+    have he := congrArg (fun x => (fiberEquiv j).symm x) hy
     rw [StarAlgEquiv.symm_apply_apply, map_mul, map_star] at he
     rw [he]
     exact Matrix.posSemidef_conjTranspose_mul_self _
