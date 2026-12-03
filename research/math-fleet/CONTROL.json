@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T07:21:32Z",
-      "op": "heartbeat",
-      "revision": 928,
-      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
-      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-      "worker": "w04"
-    },
-    {
       "at": "2026-12-03T07:21:53.907137Z",
       "op": "take",
       "revision": 929,
@@ -815,9 +807,17 @@
       "run_id": "w09-20261203-2e5e7e862e5e-new-math",
       "target": "mo-121687",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-03T08:46:54Z",
+      "op": "record",
+      "revision": 1028,
+      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
+      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+      "worker": "w04"
     }
   ],
-  "revision": 1027,
+  "revision": 1028,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1979,10 +1979,12 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "9b239b47d0b8c852c0d6334aed95b1e57202ba37",
-            "kind": "exact_target_proof",
-            "path": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
-            "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+            "bytes": 517677,
+            "head_sha": "e7d025ae63cf2ec7569b5d99e8796ae22e57fcde",
+            "kind": "exact_target_proof_candidate",
+            "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+            "proof_git_blob": "0434864c5692b5a7714f6c5d5cbea7074c8e390f",
+            "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
             "target_id": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4"
           },
           "bounded_retry": {
@@ -1994,52 +1996,57 @@
             "status": "completed_infrastructure_interruption"
           },
           "compiler_diagnostic": {
+            "elapsed_seconds": 476.219,
+            "exit_code": 137,
+            "finished_at": "2026-12-03T08:42:32.062366+00:00",
             "guarded_source_sha256": "98173b8c37296432abee4146ac2c4ee2a3dc931520437e36a4a97b0fb7c01df1",
             "kind": "raw_compiler_diagnostic_not_official_verdict",
+            "last_observed_lean_threads": 672,
             "official_verdict": null,
             "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
             "reason": "The official verdict log ends mid-JSON without a diagnostic. Capture uncensored stdout/stderr and numeric compiler exit under the same standard options and deadline before changing the proof.",
-            "run_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/diagnostic-default-v1/start.json",
+            "review_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/default-kill-and-serial-transition.json",
+            "run_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/diagnostic-default-v1/run.json",
             "scheduling": "default",
+            "scope": "Raw compiler termination; no formal acceptance. Exit137 is consistent with SIGKILL; an OOM cause is not established.",
             "started_at": "2026-12-03T08:34:35.842439+00:00",
-            "status": "running"
+            "status": "finished",
+            "stderr_bytes": 0,
+            "stdout_bytes": 4096
           },
           "complete_evidence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/CURRENT_STATUS.json",
           "current_official_check": {
             "candidate_started": true,
             "checker_main": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
-            "checkpoint_commit": "f6cf5de5e76f2cc091fd6ab64931a5b6d57c762e",
-            "compiled_canonical_prerequisites_before_start": 4,
-            "elapsed_seconds": 463.189,
-            "exit_code": 1,
-            "finished_at": "2026-12-03T08:30:24.238266+00:00",
+            "checkpoint_commit": "e7d025ae63cf2ec7569b5d99e8796ae22e57fcde",
+            "exit_code": null,
+            "external_bash_trace": true,
             "last_observed_progress": {
-              "at": "2026-12-03T08:30:11.153018+00:00",
+              "at": "2026-12-03T08:44:40.046798+00:00",
               "compiled_reduction_count": 4,
-              "cpu_seconds": 277.19,
-              "elapsed_seconds": 450.1,
+              "cpu_seconds": 23.94,
+              "elapsed_seconds": 90,
               "event": "progress",
               "process_count": 5,
-              "rss_sum_kib": 5364184,
+              "rss_sum_kib": 457284,
               "submission_started": true
             },
-            "progress_journal": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt4-prepared-progress.jsonl",
-            "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
-            "reason": "does not compile",
-            "run_receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt4-prepared-run.json",
+            "progress_journal": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-progress.jsonl",
+            "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
+            "run_receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-run.json",
             "standard_deadlines_unchanged": true,
-            "started_at": "2026-12-03T08:22:41.048479+00:00",
-            "status": "finished",
-            "verdict": "rejected",
-            "verdict_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt4-prepared-verdict.json",
-            "verdict_sha256": "14af29b3aa3bda80a8db95c01a84d35f2fc50d4b11033b4c76cb773faa585e50"
+            "started_at": "2026-12-03T08:43:10.013525+00:00",
+            "status": "running",
+            "verdict": null
           },
           "independent_review": {
-            "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
-            "report_ref": "https://github.com/tharunekam/math-work/tree/0866d8fe745d2458f27b2c8dbe177d72594ec268/research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/independent-review.json",
+            "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
             "reviewer": "/root/publication_audit",
-            "status": "pass_subject_to_kernel_check"
+            "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/source-equivalence.json",
+            "status": "source_equivalence_pass_subject_to_kernel_check",
+            "transition_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/default-kill-and-serial-transition.json"
           },
+          "live_desk_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/live-desk-20261203T0840Z.json",
           "local_preparation": {
             "actual_receipts_ref": "https://github.com/tharunekam/math-work/tree/7390ed53611717ad9018280bfc167d988b03effe/research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence",
             "cause": "native dependency-build deadline reached; three canonical prerequisites were built",
@@ -2058,7 +2065,20 @@
             "status": "all_residual_leaves_closed",
             "total_search_nodes": 69840327
           },
+          "native_replay_source_transition": {
+            "active_proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
+            "all_states_bodies_and_booleans_identical": true,
+            "original_replay_proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+            "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/source-equivalence.json"
+          },
           "new_independent_mathematical_discovery_count": 0,
+          "original_artifact": {
+            "head_sha": "9b239b47d0b8c852c0d6334aed95b1e57202ba37",
+            "kind": "exact_target_proof",
+            "path": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+            "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+            "target_id": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4"
+          },
           "previous_run": {
             "id": 46758988346,
             "outcome": "runner_shutdown_exit143_no_mathematical_verdict_no_artifact"
@@ -2070,7 +2090,7 @@
             "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/prerequisite-setup-completed.json",
             "status": "completed"
           },
-          "scope": "Exact H4 proof candidate. Independent all-leaf native replay passed; actual full official checker rejected with does not compile and an abruptly ended log. Numeric compiler termination is being diagnosed; no formal acceptance or publication claimed.",
+          "scope": "Exact H4 candidate with identical proof bodies and search data; private residual proof declarations serialize expensive kernel calculations. Official verification is running. Full native replay of all 1585 identical residual leaves passed. No official acceptance or upstream submission yet.",
           "site_claim": {
             "exact_target_unchanged": true,
             "guide_allows_checked_submission_during_outage": true,
@@ -2082,7 +2102,7 @@
         },
         "owner": "w04",
         "stage": "research",
-        "updated_at": "2026-12-03T08:35:25Z"
+        "updated_at": "2026-12-03T08:46:54Z"
       }
     },
     "VizingConjecture.vizing_conjecture.R2.H1": {
@@ -6160,7 +6180,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T08:44:49.739777Z",
+  "updated_at": "2026-12-03T08:46:54Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
