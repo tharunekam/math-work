@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T18:18:57.113Z",
-  "status": "research_checkpointed",
-  "active_run": null,
+  "updated_at": "2026-12-03T22:08:14Z",
+  "status": "tracking_live_submission_and_selecting_next_target",
+  "active_run": "w07-993f2fea-20261203T2156Z-finish-publish",
   "active_target": null,
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
@@ -119,18 +119,14 @@
       "root_solved": false
     }
   },
-  "next_action": "The enabled continuation must read live CONTROL, acquire fresh w07 and exact-target fences if available, and resume from RESEARCH-HANDOFF.md. Solve pairwise compatibility at growing orders or another complete arithmetic route; do not repeat existing finite scans without a concrete reason. Exact Lean/official checks and upstream merge remain outstanding for the root.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/claim-receipt.json",
+  "next_action": "Reconcile live receipt11277 for a final server disposition and canonical merge. Do not resubmit the same accepted bytes. Foreground w07 generation19 is auditing newly merged exact obligations for an eligible next complete target. Preserve the existing research126 handoff; its original root continuation remains available in prior_research_next_action.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T2156Z-a185046-reconciliation/publication-route/route-audit.json",
   "ownership_fence": {
-    "worker_generation": 18,
-    "target_generation": 1,
-    "run_id": "w07-ad14137b6ce1-20261203-prize-research",
-    "control_claim_commit": "aff0d494cd2b15e0f9e00ee5930c10efbea9193f",
-    "control_last_heartbeat_commit": "0dfa110f778db4683c756dddd6a0ba9836c42696",
-    "heartbeat_at": "2026-12-03T18:13:35.925485Z",
-    "control_revision": 1440,
-    "released_at": "2026-12-03T18:17:50.489192Z",
-    "release_commit": "ca15183570cd9853e340c47c7af00ae5cd80b7b0"
+    "worker_generation": 19,
+    "run_id": "w07-993f2fea-20261203T2156Z-finish-publish",
+    "control_claim_commit": "8fe6040da24b57014f82c33e56bc932248730e72",
+    "heartbeat_at": "2026-12-03T22:06:08.188666Z",
+    "target": null
   },
   "run_exit_plan": "Own worker and target leases released through the unchanged planner and verified by readback. The guarded continuation must freshly acquire ownership. Full root remains unresolved; all prior publisher handoffs preserved.",
   "prior_official_checked_handoff": {
@@ -196,7 +192,7 @@
     "created_at": "2026-12-03T14:48:56Z",
     "worker": "w07",
     "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
-    "scope": "Exact finite H1, all odd noncubes m \u2264 5000001; unbounded parent remains separate.",
+    "scope": "Exact finite H1, all odd noncubes m ≤ 5000001; unbounded parent remains separate.",
     "proof": {
       "path": "proofs/oeis-a185046.R2.H1.lean",
       "sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
@@ -364,5 +360,35 @@
     "control_commit": "b44b603e6f56764aa63f769b63dff57582e6fa33",
     "control_revision": 1441,
     "proof_or_root_acceptance": false
-  }
+  },
+  "prior_ownership_fence": {
+    "worker_generation": 18,
+    "target_generation": 1,
+    "run_id": "w07-ad14137b6ce1-20261203-prize-research",
+    "control_claim_commit": "aff0d494cd2b15e0f9e00ee5930c10efbea9193f",
+    "control_last_heartbeat_commit": "0dfa110f778db4683c756dddd6a0ba9836c42696",
+    "heartbeat_at": "2026-12-03T18:13:35.925485Z",
+    "control_revision": 1440,
+    "released_at": "2026-12-03T18:17:50.489192Z",
+    "release_commit": "ca15183570cd9853e340c47c7af00ae5cd80b7b0"
+  },
+  "prior_latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/claim-receipt.json",
+  "publication_reconciliation": {
+    "updated_at": "2026-12-03T22:08:14Z",
+    "target": "oeis-a185046.R2.H1",
+    "status": "submitted_live_queued",
+    "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+    "receipt_url": "https://lefttosolve.com/r/11277",
+    "submission_id": "5d8552b46dfc9f5a11686e8b",
+    "received_at": "2026-12-03T15:42:50.699Z",
+    "last_observed_at": "2026-12-03T22:06:42Z",
+    "site_mode": "live",
+    "server_final_verdict": null,
+    "merge_commit": null,
+    "publisher_pickup_observed": true,
+    "duplicate_upload_needed": false,
+    "evidence_root": "research/math-fleet/workers/w07/runs/20261203T2156Z-a185046-reconciliation",
+    "unchanged_publisher_marker": true
+  },
+  "prior_research_next_action": "The enabled continuation must read live CONTROL, acquire fresh w07 and exact-target fences if available, and resume from RESEARCH-HANDOFF.md. Solve pairwise compatibility at growing orders or another complete arithmetic route; do not repeat existing finite scans without a concrete reason. Exact Lean/official checks and upstream merge remain outstanding for the root."
 }
