@@ -1,0 +1,663 @@
+{
+  "reviewer_id": "/root/a185046_review",
+  "target": "oeis-a185046.R2.H1",
+  "status": "fallback analysis only",
+  "activation_condition": "Terminal official timeout or resource failure, followed by a fresh source-bound official check.",
+  "source_file": "candidate-v2.lean",
+  "source_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+  "bytes": 517401,
+  "rule": "No change was written to the candidate or checker.",
+  "change": {
+    "declaration": "A185GCD.mask",
+    "line": 873,
+    "before": "  if start%2048 = 0 then bitBlocks (start/2048) width 32 else 0",
+    "after": "  if start%2048 = 0 then bitBlocks (start/2048) width 16 else 0",
+    "resulting_source_sha256_if_this_is_the_only_edit": "608ac1ff91b597d67c5aec94b6e2160e5d1bc0bb83148aedbd3b723f81cb0b2f"
+  },
+  "argument": [
+    "At source lines 834-838, bitList admits an entry only when j=(k-base)*2048 + w%2048 is strictly less than width. For k=base+r with 16 \u2264 r < 32, j \u2265 32768. Every such bitList is zero when width=32768, by induction on its entry list. Lines 857-859 combine exactly the first n such lists by OR. Thus the full 32768-bit sparse values for n=32 and n=16 agree for each aligned start; unaligned starts use zero in both definitions.",
+    "The 77 certificate inputs (dc0 through dc76) have start=32768*b, width=32768 and base=start/2048=16*b. The first 76 valid windows contain 32768 indices. Block 76 starts at 2490368, with valid offsets 0..9632 ending at index 2500000. Those fit its first five pieces 1216..1220 (the final piece contributes at most valid offset 1440 within that piece). All keys k\u22651221 decode to an empty list. The above equivalence even preserves bits outside the valid prefix before the final coveredBlock mask.",
+    "A185GCD.bitBlocks_sound already quantifies over every n, and sound_if requires only that a set bit gives a witness. Replacing 32 with 16 allows that generic proof to instantiate n=16. The generic masks at unrelated widths >32768 may differ, but no coverage certificate invokes those widths. The target, dense mask, cube mask, decoder, primality and witness arguments are unchanged by the hypothetical edit."
+  ],
+  "existing_replay": {
+    "file": "v2-independent-replay.json",
+    "sha256": "642b1f10f0bce64aa1ddfda749de5ff42de8241457c3aad16e172e78f4c0edf9",
+    "source_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+    "prior_uncovered": 0,
+    "dense_bits": 2399269,
+    "cubes": 85,
+    "dense_cube_overlap": 14,
+    "sparse_entries": 100661,
+    "link": "The hash-bound original independent replay established zero uncovered. Sparse masks were compared bit-for-bit at every one of the 77 starts; the 16-piece and 32-piece sparse hashes coincide. The prospective single-line diff touches neither the other two masks nor coveredBlock. This transfers all previous mathematical coverage results, without re-running prime checks or the dense sieve. A changed source has its own official verdict and review binding."
+  },
+  "direct_mask_replay": {
+    "verified_equal_blocks": 77,
+    "aggregate_mask_sha256": "6039f400a95249c75545fd89b77580f889ad4f2add46bed2cf10cbb09a5a022b",
+    "encoding": "Concatenation in block order of 77 unsigned 32768-bit sparse masks, each serialized into 4096 little-endian bytes.",
+    "original_visits_to_existing_pieces": 2426,
+    "proposed_visits_to_existing_pieces": 1221,
+    "removed_visits_to_existing_pieces": 1205,
+    "original_decoded_entries_visited": 200850,
+    "proposed_decoded_entries_visited": 100661,
+    "removed_decoded_entries_visited": 100189,
+    "timing": "Traversal counts describe the straightforward evaluation; no new kernel wall-time measurement was taken."
+  },
+  "blocks": [
+    {
+      "block": 0,
+      "start": 0,
+      "valid_indices": 32768,
+      "base_piece": 0,
+      "sparse_bits": 472,
+      "full_mask_sha256": "f45572474bfea2ab07d40c2f3dcaaaeb4ebed654027ca89dd8afe55731b421fb"
+    },
+    {
+      "block": 1,
+      "start": 32768,
+      "valid_indices": 32768,
+      "base_piece": 16,
+      "sparse_bits": 602,
+      "full_mask_sha256": "80b2842fe6814874b1211bc95b9de3ee785e0df8f67448a37dfc0e87f5807f7a"
+    },
+    {
+      "block": 2,
+      "start": 65536,
+      "valid_indices": 32768,
+      "base_piece": 32,
+      "sparse_bits": 667,
+      "full_mask_sha256": "87913ae2db77fbaf3cae7ce7b66ccd98e62e5e221c07dc768d2c103aa9505103"
+    },
+    {
+      "block": 3,
+      "start": 98304,
+      "valid_indices": 32768,
+      "base_piece": 48,
+      "sparse_bits": 699,
+      "full_mask_sha256": "da893fc164a36c13e657cc43f805edfa6d3a5e789d8403dd18af5c892e99950a"
+    },
+    {
+      "block": 4,
+      "start": 131072,
+      "valid_indices": 32768,
+      "base_piece": 64,
+      "sparse_bits": 719,
+      "full_mask_sha256": "40c37509e2c36a8029aa790078b75ac2415e5ae3b83391eab3035c67456ba1ec"
+    },
+    {
+      "block": 5,
+      "start": 163840,
+      "valid_indices": 32768,
+      "base_piece": 80,
+      "sparse_bits": 755,
+      "full_mask_sha256": "d42b9f4659ffc93b085fe41a4b727c99bc8a96f7853301638a4a7862351e1bd5"
+    },
+    {
+      "block": 6,
+      "start": 196608,
+      "valid_indices": 32768,
+      "base_piece": 96,
+      "sparse_bits": 802,
+      "full_mask_sha256": "74ce2de0de3428b4d3c0c36e200b56dec54ec29e82c4bfe4eaee806f40045a02"
+    },
+    {
+      "block": 7,
+      "start": 229376,
+      "valid_indices": 32768,
+      "base_piece": 112,
+      "sparse_bits": 813,
+      "full_mask_sha256": "714e9b63fd792af2c177a1d08b73f72d7738d61aa376cefdbdac3f51e17dcf30"
+    },
+    {
+      "block": 8,
+      "start": 262144,
+      "valid_indices": 32768,
+      "base_piece": 128,
+      "sparse_bits": 886,
+      "full_mask_sha256": "9fdd5b1c1d1078ef925b0a864201a12c5c5ecc2a2afb361a4bb77c8d1ba5633b"
+    },
+    {
+      "block": 9,
+      "start": 294912,
+      "valid_indices": 32768,
+      "base_piece": 144,
+      "sparse_bits": 896,
+      "full_mask_sha256": "8d77750475a2b8818e1a6ce44ef5313e5a72c399ae79dc7e9c1e773092f14da1"
+    },
+    {
+      "block": 10,
+      "start": 327680,
+      "valid_indices": 32768,
+      "base_piece": 160,
+      "sparse_bits": 902,
+      "full_mask_sha256": "b8875eefeabe3eb53cc783d813c66b89b3b62babf83cd42efb08aea501ac92d1"
+    },
+    {
+      "block": 11,
+      "start": 360448,
+      "valid_indices": 32768,
+      "base_piece": 176,
+      "sparse_bits": 920,
+      "full_mask_sha256": "bf790ce95a0bb5a014c578986a057242e8d537a235c4dc7388686b9d08c52831"
+    },
+    {
+      "block": 12,
+      "start": 393216,
+      "valid_indices": 32768,
+      "base_piece": 192,
+      "sparse_bits": 891,
+      "full_mask_sha256": "63c57241b6b20785c82f579e21690aff63eefeb16192f2a97f4a0902c752b8e6"
+    },
+    {
+      "block": 13,
+      "start": 425984,
+      "valid_indices": 32768,
+      "base_piece": 208,
+      "sparse_bits": 900,
+      "full_mask_sha256": "100b7b675e5d6fa19c553aa1510e8c058cb75a54d357be5a11e53dac7a346a17"
+    },
+    {
+      "block": 14,
+      "start": 458752,
+      "valid_indices": 32768,
+      "base_piece": 224,
+      "sparse_bits": 965,
+      "full_mask_sha256": "c4745027fa0bb99d4cf45b36b20725d70887ec1f07188062a49a97d677e3ee1a"
+    },
+    {
+      "block": 15,
+      "start": 491520,
+      "valid_indices": 32768,
+      "base_piece": 240,
+      "sparse_bits": 967,
+      "full_mask_sha256": "8d54974d1b3da0498b5e4c63292a278265b301f82c5ecab5815b9c16657734f0"
+    },
+    {
+      "block": 16,
+      "start": 524288,
+      "valid_indices": 32768,
+      "base_piece": 256,
+      "sparse_bits": 1040,
+      "full_mask_sha256": "1736c6403ad598527a9e44d93ca90fb1b849ef2dcbb51910c9063e51802bf2b8"
+    },
+    {
+      "block": 17,
+      "start": 557056,
+      "valid_indices": 32768,
+      "base_piece": 272,
+      "sparse_bits": 1112,
+      "full_mask_sha256": "7e31c17d99ced72441f55e3f5e0342dec658a80c0006e65d170c79478d31a564"
+    },
+    {
+      "block": 18,
+      "start": 589824,
+      "valid_indices": 32768,
+      "base_piece": 288,
+      "sparse_bits": 1061,
+      "full_mask_sha256": "9271765ed16ae6a7f4844932faef1a47de1647b1f0fd7e40e52352afb07b2385"
+    },
+    {
+      "block": 19,
+      "start": 622592,
+      "valid_indices": 32768,
+      "base_piece": 304,
+      "sparse_bits": 1138,
+      "full_mask_sha256": "bfbf67dbc8906c1ac12536c12bb42e036856d346c471664081ca808d790c3ce4"
+    },
+    {
+      "block": 20,
+      "start": 655360,
+      "valid_indices": 32768,
+      "base_piece": 320,
+      "sparse_bits": 1164,
+      "full_mask_sha256": "2cc8b3f1b38805b4f65240ec04f901bd03d77f2c3b8730194f6de727151316f4"
+    },
+    {
+      "block": 21,
+      "start": 688128,
+      "valid_indices": 32768,
+      "base_piece": 336,
+      "sparse_bits": 1208,
+      "full_mask_sha256": "c87dfc0c0be69f1adb0c8f2970bbe9670b219f7f5ab664691dcc76c081bda032"
+    },
+    {
+      "block": 22,
+      "start": 720896,
+      "valid_indices": 32768,
+      "base_piece": 352,
+      "sparse_bits": 1254,
+      "full_mask_sha256": "67af194fccc3bde04e260309fbd03eae680f87700c0d0b18d52ae38472085159"
+    },
+    {
+      "block": 23,
+      "start": 753664,
+      "valid_indices": 32768,
+      "base_piece": 368,
+      "sparse_bits": 1267,
+      "full_mask_sha256": "81385019aa5777ca180884c6a6ec20cc84ab19c7854cf882912e08e00d6a4e37"
+    },
+    {
+      "block": 24,
+      "start": 786432,
+      "valid_indices": 32768,
+      "base_piece": 384,
+      "sparse_bits": 1245,
+      "full_mask_sha256": "0ae24f6372a0fc98c960775341d1fa3acf9077f6e35611298aa8471162e96d32"
+    },
+    {
+      "block": 25,
+      "start": 819200,
+      "valid_indices": 32768,
+      "base_piece": 400,
+      "sparse_bits": 1172,
+      "full_mask_sha256": "c2640e5cfaf3b358a6424f04aa06efcc8cbffd30ba9b77864879cf359a59f010"
+    },
+    {
+      "block": 26,
+      "start": 851968,
+      "valid_indices": 32768,
+      "base_piece": 416,
+      "sparse_bits": 1259,
+      "full_mask_sha256": "8adf9bed750e48ad212d26fe0f1cc2722fb3b1fd58c0b6b6b41fbb22a4a01fd6"
+    },
+    {
+      "block": 27,
+      "start": 884736,
+      "valid_indices": 32768,
+      "base_piece": 432,
+      "sparse_bits": 1240,
+      "full_mask_sha256": "66eeaea3c9d1f6d3a4a2764822a472e4b2366d46b2e850efa2f10531dac701e2"
+    },
+    {
+      "block": 28,
+      "start": 917504,
+      "valid_indices": 32768,
+      "base_piece": 448,
+      "sparse_bits": 1260,
+      "full_mask_sha256": "c902ced49648d3ffc35271fbe9b70ee5e04485e4ac1ec16e8afa7868a173cc36"
+    },
+    {
+      "block": 29,
+      "start": 950272,
+      "valid_indices": 32768,
+      "base_piece": 464,
+      "sparse_bits": 1184,
+      "full_mask_sha256": "3a960e849c5a790bba22ae3db321dbbc97b5479073658d96d38c922f6f7d8ff8"
+    },
+    {
+      "block": 30,
+      "start": 983040,
+      "valid_indices": 32768,
+      "base_piece": 480,
+      "sparse_bits": 1246,
+      "full_mask_sha256": "681999dda9b4ec797b39ef14b16941a5c15cf250186a4210f69893d71cec3ba4"
+    },
+    {
+      "block": 31,
+      "start": 1015808,
+      "valid_indices": 32768,
+      "base_piece": 496,
+      "sparse_bits": 1310,
+      "full_mask_sha256": "d6303fb1ee3baabd21aeacc1a5f7d4315db96566cf5a17ae8f30db557322cff4"
+    },
+    {
+      "block": 32,
+      "start": 1048576,
+      "valid_indices": 32768,
+      "base_piece": 512,
+      "sparse_bits": 1338,
+      "full_mask_sha256": "d5ea63e305cc1f7d410854235371dc962082d412f42f975a5fe38838b66c520f"
+    },
+    {
+      "block": 33,
+      "start": 1081344,
+      "valid_indices": 32768,
+      "base_piece": 528,
+      "sparse_bits": 1277,
+      "full_mask_sha256": "7f77ebffdba568f2fa7390674409eb02907b7efe7371ce35943c309bc0324d9e"
+    },
+    {
+      "block": 34,
+      "start": 1114112,
+      "valid_indices": 32768,
+      "base_piece": 544,
+      "sparse_bits": 1371,
+      "full_mask_sha256": "2692776fa3cccef4c694ec7afe8572f55c0422acf236becb7545f36bd9549ffd"
+    },
+    {
+      "block": 35,
+      "start": 1146880,
+      "valid_indices": 32768,
+      "base_piece": 560,
+      "sparse_bits": 1313,
+      "full_mask_sha256": "76a67ec4c09eab2ae6b8628166109cff87c227041e91c574535fdfdd9799e1ad"
+    },
+    {
+      "block": 36,
+      "start": 1179648,
+      "valid_indices": 32768,
+      "base_piece": 576,
+      "sparse_bits": 1314,
+      "full_mask_sha256": "ba4d0945e400c48aaa735b5da2858ded89cc05adfd6895789e4b6a1cf5ee3c79"
+    },
+    {
+      "block": 37,
+      "start": 1212416,
+      "valid_indices": 32768,
+      "base_piece": 592,
+      "sparse_bits": 1296,
+      "full_mask_sha256": "a162912fc7100fafebc047f81bb1b0fd16d7d44670d930c182903c06f40b84b5"
+    },
+    {
+      "block": 38,
+      "start": 1245184,
+      "valid_indices": 32768,
+      "base_piece": 608,
+      "sparse_bits": 1324,
+      "full_mask_sha256": "59839f9c0279e44e0f7cd167258a3ec31f616219ac51b26a9990a51eef30b276"
+    },
+    {
+      "block": 39,
+      "start": 1277952,
+      "valid_indices": 32768,
+      "base_piece": 624,
+      "sparse_bits": 1364,
+      "full_mask_sha256": "53c89a9ff6863078dab2558960df22587ace40e2841c9f7b295e74362e5a0bfc"
+    },
+    {
+      "block": 40,
+      "start": 1310720,
+      "valid_indices": 32768,
+      "base_piece": 640,
+      "sparse_bits": 1372,
+      "full_mask_sha256": "89578bb7edfd1fe47a1923f7a5637823428dcac0158dd1c5dcca5b449a3964ad"
+    },
+    {
+      "block": 41,
+      "start": 1343488,
+      "valid_indices": 32768,
+      "base_piece": 656,
+      "sparse_bits": 1473,
+      "full_mask_sha256": "26b02b85a36961d47e66e0cd70cc2fe2420c2b8561253c5296a07eb79ff647b3"
+    },
+    {
+      "block": 42,
+      "start": 1376256,
+      "valid_indices": 32768,
+      "base_piece": 672,
+      "sparse_bits": 1460,
+      "full_mask_sha256": "58619f3c3214def0b60516ccd5106019688e7b98c806dc3cb72fda3f7048e45a"
+    },
+    {
+      "block": 43,
+      "start": 1409024,
+      "valid_indices": 32768,
+      "base_piece": 688,
+      "sparse_bits": 1436,
+      "full_mask_sha256": "6d3d3aece19ade2ee1110966f30d297166279920e0578611e71cd541a8757058"
+    },
+    {
+      "block": 44,
+      "start": 1441792,
+      "valid_indices": 32768,
+      "base_piece": 704,
+      "sparse_bits": 1416,
+      "full_mask_sha256": "ef9aeaf09183bf95adc8127c2fe44e5b9aab99293178f001038a3bd877cdde0c"
+    },
+    {
+      "block": 45,
+      "start": 1474560,
+      "valid_indices": 32768,
+      "base_piece": 720,
+      "sparse_bits": 1475,
+      "full_mask_sha256": "6f1114fdfafbd127939bb9e06766843f12475a71a18e77e5faabc7f28aba95ec"
+    },
+    {
+      "block": 46,
+      "start": 1507328,
+      "valid_indices": 32768,
+      "base_piece": 736,
+      "sparse_bits": 1440,
+      "full_mask_sha256": "af18eda76047aa5c512c6d6c93788016f324c56fad2507d9286806211c179331"
+    },
+    {
+      "block": 47,
+      "start": 1540096,
+      "valid_indices": 32768,
+      "base_piece": 752,
+      "sparse_bits": 1395,
+      "full_mask_sha256": "801211c9e8ea2c91b69b8c7e79c6b8f248c1c756ed42a3b1456d4faa8d027f25"
+    },
+    {
+      "block": 48,
+      "start": 1572864,
+      "valid_indices": 32768,
+      "base_piece": 768,
+      "sparse_bits": 1425,
+      "full_mask_sha256": "47ceb37ec24754caee261e7ed24f9b92109c50e96a8ba8c1f50737d615a12612"
+    },
+    {
+      "block": 49,
+      "start": 1605632,
+      "valid_indices": 32768,
+      "base_piece": 784,
+      "sparse_bits": 1385,
+      "full_mask_sha256": "6a5d1f470ff6f6fc8ea598d876df52f081f828409f3d64c3b70f50c2b89ceb81"
+    },
+    {
+      "block": 50,
+      "start": 1638400,
+      "valid_indices": 32768,
+      "base_piece": 800,
+      "sparse_bits": 1424,
+      "full_mask_sha256": "ecf3ee190662d5f626b21640912157e9223181f9c9eb8abb91daf825f0a51f6c"
+    },
+    {
+      "block": 51,
+      "start": 1671168,
+      "valid_indices": 32768,
+      "base_piece": 816,
+      "sparse_bits": 1515,
+      "full_mask_sha256": "2b69089125997f93d2bfe5fa960c8055a6019edd6276d2f4d0ccfc467836c1f8"
+    },
+    {
+      "block": 52,
+      "start": 1703936,
+      "valid_indices": 32768,
+      "base_piece": 832,
+      "sparse_bits": 1518,
+      "full_mask_sha256": "3f9749953c11b48db9502bf95e8169ab847ea932b026045ffc28d83e433b211b"
+    },
+    {
+      "block": 53,
+      "start": 1736704,
+      "valid_indices": 32768,
+      "base_piece": 848,
+      "sparse_bits": 1618,
+      "full_mask_sha256": "4b92728fbdfbdcd2dd2e066f5acf6e89d73e71c99ec628844ed15d1a000f6f39"
+    },
+    {
+      "block": 54,
+      "start": 1769472,
+      "valid_indices": 32768,
+      "base_piece": 864,
+      "sparse_bits": 1649,
+      "full_mask_sha256": "a002be0676b2a6908f94df34a6115a0083fc8c671f3a38a85edc0abfbefd25ca"
+    },
+    {
+      "block": 55,
+      "start": 1802240,
+      "valid_indices": 32768,
+      "base_piece": 880,
+      "sparse_bits": 1633,
+      "full_mask_sha256": "b1440630249f096e93f47dde25d0358a9a8ece30f50b039096ab1c7ba634e336"
+    },
+    {
+      "block": 56,
+      "start": 1835008,
+      "valid_indices": 32768,
+      "base_piece": 896,
+      "sparse_bits": 1554,
+      "full_mask_sha256": "61b03ca8ce98ee5310a8fa48e02a8649407926c63c642d4a18a1c31b1e686808"
+    },
+    {
+      "block": 57,
+      "start": 1867776,
+      "valid_indices": 32768,
+      "base_piece": 912,
+      "sparse_bits": 1580,
+      "full_mask_sha256": "82875f6e70f597a5ca4e9e8ca87b46de884d2b431276a3e90beaf354db3684bf"
+    },
+    {
+      "block": 58,
+      "start": 1900544,
+      "valid_indices": 32768,
+      "base_piece": 928,
+      "sparse_bits": 1564,
+      "full_mask_sha256": "1dacc4be2d6b56ecc17f6365177650fd3aabd4e1b56eb283c98fc08160aec1e5"
+    },
+    {
+      "block": 59,
+      "start": 1933312,
+      "valid_indices": 32768,
+      "base_piece": 944,
+      "sparse_bits": 1680,
+      "full_mask_sha256": "5130dc591462053e3fe002d7afd5dc80f4fd3359a7d07fe8006fc0d3ec8e4b1a"
+    },
+    {
+      "block": 60,
+      "start": 1966080,
+      "valid_indices": 32768,
+      "base_piece": 960,
+      "sparse_bits": 1614,
+      "full_mask_sha256": "3029f71448155f7b28d18b175a13c64f9188869a500f982df2570b702e00548f"
+    },
+    {
+      "block": 61,
+      "start": 1998848,
+      "valid_indices": 32768,
+      "base_piece": 976,
+      "sparse_bits": 1697,
+      "full_mask_sha256": "8d9c712f5a9e72dea62f8919abbea460bed965eb9198a6880b9cf41648dc8f03"
+    },
+    {
+      "block": 62,
+      "start": 2031616,
+      "valid_indices": 32768,
+      "base_piece": 992,
+      "sparse_bits": 1699,
+      "full_mask_sha256": "bc84bcfcf287d15cae83f7310d88c4a962d916e8998c082869d5f7f6c2ef4dc0"
+    },
+    {
+      "block": 63,
+      "start": 2064384,
+      "valid_indices": 32768,
+      "base_piece": 1008,
+      "sparse_bits": 1683,
+      "full_mask_sha256": "659ed2e0aafc0a2e08790fec14be6530ae4d4173b3faf90b09e4d60d6a5a8ce6"
+    },
+    {
+      "block": 64,
+      "start": 2097152,
+      "valid_indices": 32768,
+      "base_piece": 1024,
+      "sparse_bits": 1594,
+      "full_mask_sha256": "9b90fb660d55978d4af60d9c26adfd73cb8fbcf25e4cb131693a93c577cb507f"
+    },
+    {
+      "block": 65,
+      "start": 2129920,
+      "valid_indices": 32768,
+      "base_piece": 1040,
+      "sparse_bits": 1620,
+      "full_mask_sha256": "80eee1d37e848ba49393a399a43eda05810b16dc0dabae4c46e60ea58e324326"
+    },
+    {
+      "block": 66,
+      "start": 2162688,
+      "valid_indices": 32768,
+      "base_piece": 1056,
+      "sparse_bits": 1723,
+      "full_mask_sha256": "30967c8416301876e3d39c82db19f904983bf208a6a55532057a97792de46d74"
+    },
+    {
+      "block": 67,
+      "start": 2195456,
+      "valid_indices": 32768,
+      "base_piece": 1072,
+      "sparse_bits": 1755,
+      "full_mask_sha256": "cdb0b155677dbd82340abedb7162e76e17407e31ea3bcc1568f35435f05b8b78"
+    },
+    {
+      "block": 68,
+      "start": 2228224,
+      "valid_indices": 32768,
+      "base_piece": 1088,
+      "sparse_bits": 1721,
+      "full_mask_sha256": "e208b12289800c9db2c4221334221546d499ca9ce08abd2c117123bb7d279834"
+    },
+    {
+      "block": 69,
+      "start": 2260992,
+      "valid_indices": 32768,
+      "base_piece": 1104,
+      "sparse_bits": 1724,
+      "full_mask_sha256": "5d8c940273d265fd1a337a46140e6cb3e464dc98c48ffc1b95889019b9af7055"
+    },
+    {
+      "block": 70,
+      "start": 2293760,
+      "valid_indices": 32768,
+      "base_piece": 1120,
+      "sparse_bits": 1745,
+      "full_mask_sha256": "126728ae2d8b450218939b6319005c41845731e367b1744c2b04524680f3cd77"
+    },
+    {
+      "block": 71,
+      "start": 2326528,
+      "valid_indices": 32768,
+      "base_piece": 1136,
+      "sparse_bits": 1801,
+      "full_mask_sha256": "30d74badbbe0c9833c88d41a4957bb14b1474845da353a76c5b8d5d78bf36b96"
+    },
+    {
+      "block": 72,
+      "start": 2359296,
+      "valid_indices": 32768,
+      "base_piece": 1152,
+      "sparse_bits": 1817,
+      "full_mask_sha256": "b45edff3774135c5ec18c3f75d55e1b991ed4b662e6d6668a7d623e7ddfbb994"
+    },
+    {
+      "block": 73,
+      "start": 2392064,
+      "valid_indices": 32768,
+      "base_piece": 1168,
+      "sparse_bits": 1789,
+      "full_mask_sha256": "8ef59582425be7adb924fb5b495fd8b3c3e1177d62fbd52fdb5bf5773c5391d7"
+    },
+    {
+      "block": 74,
+      "start": 2424832,
+      "valid_indices": 32768,
+      "base_piece": 1184,
+      "sparse_bits": 1775,
+      "full_mask_sha256": "e96c3d3307f079a53586fde1d7ff7335846c49e09954e717907b926f4b18c786"
+    },
+    {
+      "block": 75,
+      "start": 2457600,
+      "valid_indices": 32768,
+      "base_piece": 1200,
+      "sparse_bits": 1771,
+      "full_mask_sha256": "99c099ff7f011147bcb3f0f3fdacce710ddd8b6856726d59b7d09470b66949b8"
+    },
+    {
+      "block": 76,
+      "start": 2490368,
+      "valid_indices": 9633,
+      "base_piece": 1216,
+      "sparse_bits": 508,
+      "full_mask_sha256": "d9df4e8a95f9e607ac20e9a808a470a2a5f873dc1cc7f89ac427b7f3a0286844"
+    }
+  ]
+}

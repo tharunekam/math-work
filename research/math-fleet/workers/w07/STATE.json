@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T14:30:27Z",
-  "status": "official_checker_running",
+  "updated_at": "2026-12-03T14:45:14Z",
+  "status": "official_kernel_accepted",
   "active_run": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
   "active_target": "oeis-a185046.R2.H1",
   "control_branch": "math-fleet-control",
@@ -24,20 +24,24 @@
   },
   "source_checkpoint": "9abed0649895eabeb3cd1d2d9848b117f92b9983",
   "evidence": {
-    "stage": "official_checker_running_v2",
+    "stage": "official_kernel_accepted",
     "target": "oeis-a185046.R2.H1",
     "proof_complete": true,
-    "kernel_checked": false,
-    "official_checked": false,
+    "kernel_checked": true,
+    "official_checked": true,
     "scope": "Full registered finite leaf: all2499916 odd noncubes m<=5000001 have prime-cube witnesses. Existing ordinary range verification credited to R2 author; this lane develops a formal Lean certificate.",
     "feasibility_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/feasibility/feasibility-receipt.json",
     "accepted": false,
     "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
     "receipt": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-command-receipt.json",
     "recovery_run": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea",
-    "official_verdict": "pending"
+    "official_verdict": "accepted",
+    "upstream_merged": false,
+    "verdict": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-verdict.json",
+    "independent_acceptance_review": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/independent-acceptance-review.json",
+    "candidate_commit": "9bef3048546ce82d60907e149e98ce62dc2cebce"
   },
-  "next_action": "Collect the full official verdict; repair concrete compilation/resource failures if any, then recheck duplicates and publish one clean batch or explicit automatic-publisher handoff.",
+  "next_action": "Record exact official evidence in control, publish the checked proof through one canonical batch, and follow exact-head CI and canonical merge.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/progress.json",
   "ownership_fence": {
     "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
@@ -45,10 +49,10 @@
     "worker_generation": 17,
     "target": "oeis-a185046.R2.H1",
     "target_generation": 2,
-    "head": "24828cc24770f4551d6c34da6838d6af6fce6cd2",
-    "revision": 1290,
-    "last_heartbeat": "2026-12-03T14:28:54Z",
-    "expires_at": "2026-12-03T15:58:54Z"
+    "head": "a5bdf77418a2cf3c794bcbedd3afa3afa0bbc8f2",
+    "revision": 1314,
+    "last_heartbeat": "2026-12-03T14:44:05Z",
+    "expires_at": "2026-12-03T16:14:05Z"
   },
   "run_exit_plan": "Checkpoint actual source, receipts and publication state; release only this run's current fences.",
   "prior_official_checked_handoff": {
