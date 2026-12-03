@@ -1,0 +1,342 @@
+namespace A292570
+
+private theorem rb0 : rowsRange 0 32 = true := by decide +kernel
+
+private theorem rb32 : rowsRange 32 32 = true := by decide +kernel
+
+private theorem rb64 : rowsRange 64 32 = true := by decide +kernel
+
+private theorem rb96 : rowsRange 96 32 = true := by decide +kernel
+
+private theorem rb128 : rowsRange 128 32 = true := by decide +kernel
+
+private theorem rb160 : rowsRange 160 32 = true := by decide +kernel
+
+private theorem rb192 : rowsRange 192 32 = true := by decide +kernel
+
+private theorem rb224 : rowsRange 224 32 = true := by decide +kernel
+
+private theorem rb256 : rowsRange 256 32 = true := by decide +kernel
+
+private theorem rb288 : rowsRange 288 32 = true := by decide +kernel
+
+private theorem rb320 : rowsRange 320 32 = true := by decide +kernel
+
+private theorem rb352 : rowsRange 352 32 = true := by decide +kernel
+
+private theorem rb384 : rowsRange 384 32 = true := by decide +kernel
+
+private theorem rb416 : rowsRange 416 32 = true := by decide +kernel
+
+private theorem rb448 : rowsRange 448 32 = true := by decide +kernel
+
+private theorem rb480 : rowsRange 480 32 = true := by decide +kernel
+
+private theorem rb512 : rowsRange 512 32 = true := by decide +kernel
+
+private theorem rb544 : rowsRange 544 32 = true := by decide +kernel
+
+private theorem rb576 : rowsRange 576 32 = true := by decide +kernel
+
+private theorem rb608 : rowsRange 608 32 = true := by decide +kernel
+
+private theorem rb640 : rowsRange 640 32 = true := by decide +kernel
+
+private theorem rb672 : rowsRange 672 32 = true := by decide +kernel
+
+private theorem rb704 : rowsRange 704 32 = true := by decide +kernel
+
+private theorem rb736 : rowsRange 736 32 = true := by decide +kernel
+
+private theorem rb768 : rowsRange 768 32 = true := by decide +kernel
+
+private theorem rb800 : rowsRange 800 32 = true := by decide +kernel
+
+private theorem rb832 : rowsRange 832 32 = true := by decide +kernel
+
+private theorem rb864 : rowsRange 864 32 = true := by decide +kernel
+
+private theorem rb896 : rowsRange 896 32 = true := by decide +kernel
+
+private theorem rb928 : rowsRange 928 32 = true := by decide +kernel
+
+private theorem rb960 : rowsRange 960 32 = true := by decide +kernel
+
+private theorem rb992 : rowsRange 992 32 = true := by decide +kernel
+
+private theorem rb1024 : rowsRange 1024 32 = true := by decide +kernel
+
+private theorem rb1056 : rowsRange 1056 32 = true := by decide +kernel
+
+private theorem rb1088 : rowsRange 1088 32 = true := by decide +kernel
+
+private theorem rb1120 : rowsRange 1120 32 = true := by decide +kernel
+
+private theorem rb1152 : rowsRange 1152 32 = true := by decide +kernel
+
+private theorem rb1184 : rowsRange 1184 32 = true := by decide +kernel
+
+private theorem rb1216 : rowsRange 1216 32 = true := by decide +kernel
+
+private theorem rb1248 : rowsRange 1248 32 = true := by decide +kernel
+
+private theorem rb1280 : rowsRange 1280 32 = true := by decide +kernel
+
+private theorem rb1312 : rowsRange 1312 32 = true := by decide +kernel
+
+private theorem rb1344 : rowsRange 1344 32 = true := by decide +kernel
+
+private theorem rb1376 : rowsRange 1376 32 = true := by decide +kernel
+
+private theorem rb1408 : rowsRange 1408 32 = true := by decide +kernel
+
+private theorem rb1440 : rowsRange 1440 32 = true := by decide +kernel
+
+private theorem rb1472 : rowsRange 1472 32 = true := by decide +kernel
+
+private theorem rb1504 : rowsRange 1504 32 = true := by decide +kernel
+
+private theorem rb1536 : rowsRange 1536 32 = true := by decide +kernel
+
+private theorem rb1568 : rowsRange 1568 32 = true := by decide +kernel
+
+private theorem rb1600 : rowsRange 1600 32 = true := by decide +kernel
+
+private theorem rb1632 : rowsRange 1632 32 = true := by decide +kernel
+
+private theorem rb1664 : rowsRange 1664 32 = true := by decide +kernel
+
+private theorem rb1696 : rowsRange 1696 32 = true := by decide +kernel
+
+private theorem rb1728 : rowsRange 1728 32 = true := by decide +kernel
+
+private theorem rb1760 : rowsRange 1760 24 = true := by decide +kernel
+
+private theorem actualRowsChecked (i : ℕ) (hi : i < 1784) :
+    rowOK (actualRow i) actualMasks i = true := by
+  by_cases h896 : i < 896
+  ·
+    by_cases h448 : i < 448
+    ·
+      by_cases h224 : i < 224
+      ·
+        by_cases h96 : i < 96
+        ·
+          by_cases h32 : i < 32
+          ·
+            exact rowsRange_get i 0 32 (by omega) (by omega) rb0
+          ·
+            by_cases h64 : i < 64
+            ·
+              exact rowsRange_get i 32 32 (by omega) (by omega) rb32
+            ·
+              exact rowsRange_get i 64 32 (by omega) (by omega) rb64
+        ·
+          by_cases h160 : i < 160
+          ·
+            by_cases h128 : i < 128
+            ·
+              exact rowsRange_get i 96 32 (by omega) (by omega) rb96
+            ·
+              exact rowsRange_get i 128 32 (by omega) (by omega) rb128
+          ·
+            by_cases h192 : i < 192
+            ·
+              exact rowsRange_get i 160 32 (by omega) (by omega) rb160
+            ·
+              exact rowsRange_get i 192 32 (by omega) (by omega) rb192
+      ·
+        by_cases h320 : i < 320
+        ·
+          by_cases h256 : i < 256
+          ·
+            exact rowsRange_get i 224 32 (by omega) (by omega) rb224
+          ·
+            by_cases h288 : i < 288
+            ·
+              exact rowsRange_get i 256 32 (by omega) (by omega) rb256
+            ·
+              exact rowsRange_get i 288 32 (by omega) (by omega) rb288
+        ·
+          by_cases h384 : i < 384
+          ·
+            by_cases h352 : i < 352
+            ·
+              exact rowsRange_get i 320 32 (by omega) (by omega) rb320
+            ·
+              exact rowsRange_get i 352 32 (by omega) (by omega) rb352
+          ·
+            by_cases h416 : i < 416
+            ·
+              exact rowsRange_get i 384 32 (by omega) (by omega) rb384
+            ·
+              exact rowsRange_get i 416 32 (by omega) (by omega) rb416
+    ·
+      by_cases h672 : i < 672
+      ·
+        by_cases h544 : i < 544
+        ·
+          by_cases h480 : i < 480
+          ·
+            exact rowsRange_get i 448 32 (by omega) (by omega) rb448
+          ·
+            by_cases h512 : i < 512
+            ·
+              exact rowsRange_get i 480 32 (by omega) (by omega) rb480
+            ·
+              exact rowsRange_get i 512 32 (by omega) (by omega) rb512
+        ·
+          by_cases h608 : i < 608
+          ·
+            by_cases h576 : i < 576
+            ·
+              exact rowsRange_get i 544 32 (by omega) (by omega) rb544
+            ·
+              exact rowsRange_get i 576 32 (by omega) (by omega) rb576
+          ·
+            by_cases h640 : i < 640
+            ·
+              exact rowsRange_get i 608 32 (by omega) (by omega) rb608
+            ·
+              exact rowsRange_get i 640 32 (by omega) (by omega) rb640
+      ·
+        by_cases h768 : i < 768
+        ·
+          by_cases h704 : i < 704
+          ·
+            exact rowsRange_get i 672 32 (by omega) (by omega) rb672
+          ·
+            by_cases h736 : i < 736
+            ·
+              exact rowsRange_get i 704 32 (by omega) (by omega) rb704
+            ·
+              exact rowsRange_get i 736 32 (by omega) (by omega) rb736
+        ·
+          by_cases h832 : i < 832
+          ·
+            by_cases h800 : i < 800
+            ·
+              exact rowsRange_get i 768 32 (by omega) (by omega) rb768
+            ·
+              exact rowsRange_get i 800 32 (by omega) (by omega) rb800
+          ·
+            by_cases h864 : i < 864
+            ·
+              exact rowsRange_get i 832 32 (by omega) (by omega) rb832
+            ·
+              exact rowsRange_get i 864 32 (by omega) (by omega) rb864
+  ·
+    by_cases h1344 : i < 1344
+    ·
+      by_cases h1120 : i < 1120
+      ·
+        by_cases h992 : i < 992
+        ·
+          by_cases h928 : i < 928
+          ·
+            exact rowsRange_get i 896 32 (by omega) (by omega) rb896
+          ·
+            by_cases h960 : i < 960
+            ·
+              exact rowsRange_get i 928 32 (by omega) (by omega) rb928
+            ·
+              exact rowsRange_get i 960 32 (by omega) (by omega) rb960
+        ·
+          by_cases h1056 : i < 1056
+          ·
+            by_cases h1024 : i < 1024
+            ·
+              exact rowsRange_get i 992 32 (by omega) (by omega) rb992
+            ·
+              exact rowsRange_get i 1024 32 (by omega) (by omega) rb1024
+          ·
+            by_cases h1088 : i < 1088
+            ·
+              exact rowsRange_get i 1056 32 (by omega) (by omega) rb1056
+            ·
+              exact rowsRange_get i 1088 32 (by omega) (by omega) rb1088
+      ·
+        by_cases h1216 : i < 1216
+        ·
+          by_cases h1152 : i < 1152
+          ·
+            exact rowsRange_get i 1120 32 (by omega) (by omega) rb1120
+          ·
+            by_cases h1184 : i < 1184
+            ·
+              exact rowsRange_get i 1152 32 (by omega) (by omega) rb1152
+            ·
+              exact rowsRange_get i 1184 32 (by omega) (by omega) rb1184
+        ·
+          by_cases h1280 : i < 1280
+          ·
+            by_cases h1248 : i < 1248
+            ·
+              exact rowsRange_get i 1216 32 (by omega) (by omega) rb1216
+            ·
+              exact rowsRange_get i 1248 32 (by omega) (by omega) rb1248
+          ·
+            by_cases h1312 : i < 1312
+            ·
+              exact rowsRange_get i 1280 32 (by omega) (by omega) rb1280
+            ·
+              exact rowsRange_get i 1312 32 (by omega) (by omega) rb1312
+    ·
+      by_cases h1568 : i < 1568
+      ·
+        by_cases h1440 : i < 1440
+        ·
+          by_cases h1376 : i < 1376
+          ·
+            exact rowsRange_get i 1344 32 (by omega) (by omega) rb1344
+          ·
+            by_cases h1408 : i < 1408
+            ·
+              exact rowsRange_get i 1376 32 (by omega) (by omega) rb1376
+            ·
+              exact rowsRange_get i 1408 32 (by omega) (by omega) rb1408
+        ·
+          by_cases h1504 : i < 1504
+          ·
+            by_cases h1472 : i < 1472
+            ·
+              exact rowsRange_get i 1440 32 (by omega) (by omega) rb1440
+            ·
+              exact rowsRange_get i 1472 32 (by omega) (by omega) rb1472
+          ·
+            by_cases h1536 : i < 1536
+            ·
+              exact rowsRange_get i 1504 32 (by omega) (by omega) rb1504
+            ·
+              exact rowsRange_get i 1536 32 (by omega) (by omega) rb1536
+      ·
+        by_cases h1664 : i < 1664
+        ·
+          by_cases h1600 : i < 1600
+          ·
+            exact rowsRange_get i 1568 32 (by omega) (by omega) rb1568
+          ·
+            by_cases h1632 : i < 1632
+            ·
+              exact rowsRange_get i 1600 32 (by omega) (by omega) rb1600
+            ·
+              exact rowsRange_get i 1632 32 (by omega) (by omega) rb1632
+        ·
+          by_cases h1728 : i < 1728
+          ·
+            by_cases h1696 : i < 1696
+            ·
+              exact rowsRange_get i 1664 32 (by omega) (by omega) rb1664
+            ·
+              exact rowsRange_get i 1696 32 (by omega) (by omega) rb1696
+          ·
+            by_cases h1760 : i < 1760
+            ·
+              exact rowsRange_get i 1728 32 (by omega) (by omega) rb1728
+            ·
+              exact rowsRange_get i 1760 24 (by omega) (by omega) rb1760
+
+theorem solution_of_cover (covered : Covers actualMasks) : OMA.R_oeis_a292570_R1.H1 :=
+  from_cover actualMasks actualRow 1784 actualStartBound actualRowsChecked covered
+
+end A292570

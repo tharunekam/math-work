@@ -1,0 +1,2012 @@
+namespace A292570
+
+private theorem atPrefix {i : Fin 1000} (v : ℕ) (h : i.val = v)
+    (closed : prefixBlock actualMasks v = true) : prefixBlock actualMasks i = true :=
+  by simpa only [h] using closed
+
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 0 in
+theorem actualCovers : Covers actualMasks := by
+  apply prefixBlocks_sound
+  intro i
+  by_cases h500 : i.val < 500
+    · by_cases h250 : i.val < 250
+      · by_cases h125 : i.val < 125
+        · by_cases h62 : i.val < 62
+          · by_cases h31 : i.val < 31
+            · by_cases h15 : i.val < 15
+              · by_cases h7 : i.val < 7
+                · by_cases h3 : i.val < 3
+                  · by_cases h1 : i.val < 1
+                    · exact atPrefix 0 (by omega) (by decide +kernel)
+                    · by_cases h2 : i.val < 2
+                      · exact atPrefix 1 (by omega) (by decide +kernel)
+                      · exact atPrefix 2 (by omega) (by decide +kernel)
+                  · by_cases h5 : i.val < 5
+                    · by_cases h4 : i.val < 4
+                      · exact atPrefix 3 (by omega) (by decide +kernel)
+                      · exact atPrefix 4 (by omega) (by decide +kernel)
+                    · by_cases h6 : i.val < 6
+                      · exact atPrefix 5 (by omega) (by decide +kernel)
+                      · exact atPrefix 6 (by omega) (by decide +kernel)
+                · by_cases h11 : i.val < 11
+                  · by_cases h9 : i.val < 9
+                    · by_cases h8 : i.val < 8
+                      · exact atPrefix 7 (by omega) (by decide +kernel)
+                      · exact atPrefix 8 (by omega) (by decide +kernel)
+                    · by_cases h10 : i.val < 10
+                      · exact atPrefix 9 (by omega) (by decide +kernel)
+                      · exact atPrefix 10 (by omega) (by decide +kernel)
+                  · by_cases h13 : i.val < 13
+                    · by_cases h12 : i.val < 12
+                      · exact atPrefix 11 (by omega) (by decide +kernel)
+                      · exact atPrefix 12 (by omega) (by decide +kernel)
+                    · by_cases h14 : i.val < 14
+                      · exact atPrefix 13 (by omega) (by decide +kernel)
+                      · exact atPrefix 14 (by omega) (by decide +kernel)
+              · by_cases h23 : i.val < 23
+                · by_cases h19 : i.val < 19
+                  · by_cases h17 : i.val < 17
+                    · by_cases h16 : i.val < 16
+                      · exact atPrefix 15 (by omega) (by decide +kernel)
+                      · exact atPrefix 16 (by omega) (by decide +kernel)
+                    · by_cases h18 : i.val < 18
+                      · exact atPrefix 17 (by omega) (by decide +kernel)
+                      · exact atPrefix 18 (by omega) (by decide +kernel)
+                  · by_cases h21 : i.val < 21
+                    · by_cases h20 : i.val < 20
+                      · exact atPrefix 19 (by omega) (by decide +kernel)
+                      · exact atPrefix 20 (by omega) (by decide +kernel)
+                    · by_cases h22 : i.val < 22
+                      · exact atPrefix 21 (by omega) (by decide +kernel)
+                      · exact atPrefix 22 (by omega) (by decide +kernel)
+                · by_cases h27 : i.val < 27
+                  · by_cases h25 : i.val < 25
+                    · by_cases h24 : i.val < 24
+                      · exact atPrefix 23 (by omega) (by decide +kernel)
+                      · exact atPrefix 24 (by omega) (by decide +kernel)
+                    · by_cases h26 : i.val < 26
+                      · exact atPrefix 25 (by omega) (by decide +kernel)
+                      · exact atPrefix 26 (by omega) (by decide +kernel)
+                  · by_cases h29 : i.val < 29
+                    · by_cases h28 : i.val < 28
+                      · exact atPrefix 27 (by omega) (by decide +kernel)
+                      · exact atPrefix 28 (by omega) (by decide +kernel)
+                    · by_cases h30 : i.val < 30
+                      · exact atPrefix 29 (by omega) (by decide +kernel)
+                      · exact atPrefix 30 (by omega) (by decide +kernel)
+            · by_cases h46 : i.val < 46
+              · by_cases h38 : i.val < 38
+                · by_cases h34 : i.val < 34
+                  · by_cases h32 : i.val < 32
+                    · exact atPrefix 31 (by omega) (by decide +kernel)
+                    · by_cases h33 : i.val < 33
+                      · exact atPrefix 32 (by omega) (by decide +kernel)
+                      · exact atPrefix 33 (by omega) (by decide +kernel)
+                  · by_cases h36 : i.val < 36
+                    · by_cases h35 : i.val < 35
+                      · exact atPrefix 34 (by omega) (by decide +kernel)
+                      · exact atPrefix 35 (by omega) (by decide +kernel)
+                    · by_cases h37 : i.val < 37
+                      · exact atPrefix 36 (by omega) (by decide +kernel)
+                      · exact atPrefix 37 (by omega) (by decide +kernel)
+                · by_cases h42 : i.val < 42
+                  · by_cases h40 : i.val < 40
+                    · by_cases h39 : i.val < 39
+                      · exact atPrefix 38 (by omega) (by decide +kernel)
+                      · exact atPrefix 39 (by omega) (by decide +kernel)
+                    · by_cases h41 : i.val < 41
+                      · exact atPrefix 40 (by omega) (by decide +kernel)
+                      · exact atPrefix 41 (by omega) (by decide +kernel)
+                  · by_cases h44 : i.val < 44
+                    · by_cases h43 : i.val < 43
+                      · exact atPrefix 42 (by omega) (by decide +kernel)
+                      · exact atPrefix 43 (by omega) (by decide +kernel)
+                    · by_cases h45 : i.val < 45
+                      · exact atPrefix 44 (by omega) (by decide +kernel)
+                      · exact atPrefix 45 (by omega) (by decide +kernel)
+              · by_cases h54 : i.val < 54
+                · by_cases h50 : i.val < 50
+                  · by_cases h48 : i.val < 48
+                    · by_cases h47 : i.val < 47
+                      · exact atPrefix 46 (by omega) (by decide +kernel)
+                      · exact atPrefix 47 (by omega) (by decide +kernel)
+                    · by_cases h49 : i.val < 49
+                      · exact atPrefix 48 (by omega) (by decide +kernel)
+                      · exact atPrefix 49 (by omega) (by decide +kernel)
+                  · by_cases h52 : i.val < 52
+                    · by_cases h51 : i.val < 51
+                      · exact atPrefix 50 (by omega) (by decide +kernel)
+                      · exact atPrefix 51 (by omega) (by decide +kernel)
+                    · by_cases h53 : i.val < 53
+                      · exact atPrefix 52 (by omega) (by decide +kernel)
+                      · exact atPrefix 53 (by omega) (by decide +kernel)
+                · by_cases h58 : i.val < 58
+                  · by_cases h56 : i.val < 56
+                    · by_cases h55 : i.val < 55
+                      · exact atPrefix 54 (by omega) (by decide +kernel)
+                      · exact atPrefix 55 (by omega) (by decide +kernel)
+                    · by_cases h57 : i.val < 57
+                      · exact atPrefix 56 (by omega) (by decide +kernel)
+                      · exact atPrefix 57 (by omega) (by decide +kernel)
+                  · by_cases h60 : i.val < 60
+                    · by_cases h59 : i.val < 59
+                      · exact atPrefix 58 (by omega) (by decide +kernel)
+                      · exact atPrefix 59 (by omega) (by decide +kernel)
+                    · by_cases h61 : i.val < 61
+                      · exact atPrefix 60 (by omega) (by decide +kernel)
+                      · exact atPrefix 61 (by omega) (by decide +kernel)
+          · by_cases h93 : i.val < 93
+            · by_cases h77 : i.val < 77
+              · by_cases h69 : i.val < 69
+                · by_cases h65 : i.val < 65
+                  · by_cases h63 : i.val < 63
+                    · exact atPrefix 62 (by omega) (by decide +kernel)
+                    · by_cases h64 : i.val < 64
+                      · exact atPrefix 63 (by omega) (by decide +kernel)
+                      · exact atPrefix 64 (by omega) (by decide +kernel)
+                  · by_cases h67 : i.val < 67
+                    · by_cases h66 : i.val < 66
+                      · exact atPrefix 65 (by omega) (by decide +kernel)
+                      · exact atPrefix 66 (by omega) (by decide +kernel)
+                    · by_cases h68 : i.val < 68
+                      · exact atPrefix 67 (by omega) (by decide +kernel)
+                      · exact atPrefix 68 (by omega) (by decide +kernel)
+                · by_cases h73 : i.val < 73
+                  · by_cases h71 : i.val < 71
+                    · by_cases h70 : i.val < 70
+                      · exact atPrefix 69 (by omega) (by decide +kernel)
+                      · exact atPrefix 70 (by omega) (by decide +kernel)
+                    · by_cases h72 : i.val < 72
+                      · exact atPrefix 71 (by omega) (by decide +kernel)
+                      · exact atPrefix 72 (by omega) (by decide +kernel)
+                  · by_cases h75 : i.val < 75
+                    · by_cases h74 : i.val < 74
+                      · exact atPrefix 73 (by omega) (by decide +kernel)
+                      · exact atPrefix 74 (by omega) (by decide +kernel)
+                    · by_cases h76 : i.val < 76
+                      · exact atPrefix 75 (by omega) (by decide +kernel)
+                      · exact atPrefix 76 (by omega) (by decide +kernel)
+              · by_cases h85 : i.val < 85
+                · by_cases h81 : i.val < 81
+                  · by_cases h79 : i.val < 79
+                    · by_cases h78 : i.val < 78
+                      · exact atPrefix 77 (by omega) (by decide +kernel)
+                      · exact atPrefix 78 (by omega) (by decide +kernel)
+                    · by_cases h80 : i.val < 80
+                      · exact atPrefix 79 (by omega) (by decide +kernel)
+                      · exact atPrefix 80 (by omega) (by decide +kernel)
+                  · by_cases h83 : i.val < 83
+                    · by_cases h82 : i.val < 82
+                      · exact atPrefix 81 (by omega) (by decide +kernel)
+                      · exact atPrefix 82 (by omega) (by decide +kernel)
+                    · by_cases h84 : i.val < 84
+                      · exact atPrefix 83 (by omega) (by decide +kernel)
+                      · exact atPrefix 84 (by omega) (by decide +kernel)
+                · by_cases h89 : i.val < 89
+                  · by_cases h87 : i.val < 87
+                    · by_cases h86 : i.val < 86
+                      · exact atPrefix 85 (by omega) (by decide +kernel)
+                      · exact atPrefix 86 (by omega) (by decide +kernel)
+                    · by_cases h88 : i.val < 88
+                      · exact atPrefix 87 (by omega) (by decide +kernel)
+                      · exact atPrefix 88 (by omega) (by decide +kernel)
+                  · by_cases h91 : i.val < 91
+                    · by_cases h90 : i.val < 90
+                      · exact atPrefix 89 (by omega) (by decide +kernel)
+                      · exact atPrefix 90 (by omega) (by decide +kernel)
+                    · by_cases h92 : i.val < 92
+                      · exact atPrefix 91 (by omega) (by decide +kernel)
+                      · exact atPrefix 92 (by omega) (by decide +kernel)
+            · by_cases h109 : i.val < 109
+              · by_cases h101 : i.val < 101
+                · by_cases h97 : i.val < 97
+                  · by_cases h95 : i.val < 95
+                    · by_cases h94 : i.val < 94
+                      · exact atPrefix 93 (by omega) (by decide +kernel)
+                      · exact atPrefix 94 (by omega) (by decide +kernel)
+                    · by_cases h96 : i.val < 96
+                      · exact atPrefix 95 (by omega) (by decide +kernel)
+                      · exact atPrefix 96 (by omega) (by decide +kernel)
+                  · by_cases h99 : i.val < 99
+                    · by_cases h98 : i.val < 98
+                      · exact atPrefix 97 (by omega) (by decide +kernel)
+                      · exact atPrefix 98 (by omega) (by decide +kernel)
+                    · by_cases h100 : i.val < 100
+                      · exact atPrefix 99 (by omega) (by decide +kernel)
+                      · exact atPrefix 100 (by omega) (by decide +kernel)
+                · by_cases h105 : i.val < 105
+                  · by_cases h103 : i.val < 103
+                    · by_cases h102 : i.val < 102
+                      · exact atPrefix 101 (by omega) (by decide +kernel)
+                      · exact atPrefix 102 (by omega) (by decide +kernel)
+                    · by_cases h104 : i.val < 104
+                      · exact atPrefix 103 (by omega) (by decide +kernel)
+                      · exact atPrefix 104 (by omega) (by decide +kernel)
+                  · by_cases h107 : i.val < 107
+                    · by_cases h106 : i.val < 106
+                      · exact atPrefix 105 (by omega) (by decide +kernel)
+                      · exact atPrefix 106 (by omega) (by decide +kernel)
+                    · by_cases h108 : i.val < 108
+                      · exact atPrefix 107 (by omega) (by decide +kernel)
+                      · exact atPrefix 108 (by omega) (by decide +kernel)
+              · by_cases h117 : i.val < 117
+                · by_cases h113 : i.val < 113
+                  · by_cases h111 : i.val < 111
+                    · by_cases h110 : i.val < 110
+                      · exact atPrefix 109 (by omega) (by decide +kernel)
+                      · exact atPrefix 110 (by omega) (by decide +kernel)
+                    · by_cases h112 : i.val < 112
+                      · exact atPrefix 111 (by omega) (by decide +kernel)
+                      · exact atPrefix 112 (by omega) (by decide +kernel)
+                  · by_cases h115 : i.val < 115
+                    · by_cases h114 : i.val < 114
+                      · exact atPrefix 113 (by omega) (by decide +kernel)
+                      · exact atPrefix 114 (by omega) (by decide +kernel)
+                    · by_cases h116 : i.val < 116
+                      · exact atPrefix 115 (by omega) (by decide +kernel)
+                      · exact atPrefix 116 (by omega) (by decide +kernel)
+                · by_cases h121 : i.val < 121
+                  · by_cases h119 : i.val < 119
+                    · by_cases h118 : i.val < 118
+                      · exact atPrefix 117 (by omega) (by decide +kernel)
+                      · exact atPrefix 118 (by omega) (by decide +kernel)
+                    · by_cases h120 : i.val < 120
+                      · exact atPrefix 119 (by omega) (by decide +kernel)
+                      · exact atPrefix 120 (by omega) (by decide +kernel)
+                  · by_cases h123 : i.val < 123
+                    · by_cases h122 : i.val < 122
+                      · exact atPrefix 121 (by omega) (by decide +kernel)
+                      · exact atPrefix 122 (by omega) (by decide +kernel)
+                    · by_cases h124 : i.val < 124
+                      · exact atPrefix 123 (by omega) (by decide +kernel)
+                      · exact atPrefix 124 (by omega) (by decide +kernel)
+        · by_cases h187 : i.val < 187
+          · by_cases h156 : i.val < 156
+            · by_cases h140 : i.val < 140
+              · by_cases h132 : i.val < 132
+                · by_cases h128 : i.val < 128
+                  · by_cases h126 : i.val < 126
+                    · exact atPrefix 125 (by omega) (by decide +kernel)
+                    · by_cases h127 : i.val < 127
+                      · exact atPrefix 126 (by omega) (by decide +kernel)
+                      · exact atPrefix 127 (by omega) (by decide +kernel)
+                  · by_cases h130 : i.val < 130
+                    · by_cases h129 : i.val < 129
+                      · exact atPrefix 128 (by omega) (by decide +kernel)
+                      · exact atPrefix 129 (by omega) (by decide +kernel)
+                    · by_cases h131 : i.val < 131
+                      · exact atPrefix 130 (by omega) (by decide +kernel)
+                      · exact atPrefix 131 (by omega) (by decide +kernel)
+                · by_cases h136 : i.val < 136
+                  · by_cases h134 : i.val < 134
+                    · by_cases h133 : i.val < 133
+                      · exact atPrefix 132 (by omega) (by decide +kernel)
+                      · exact atPrefix 133 (by omega) (by decide +kernel)
+                    · by_cases h135 : i.val < 135
+                      · exact atPrefix 134 (by omega) (by decide +kernel)
+                      · exact atPrefix 135 (by omega) (by decide +kernel)
+                  · by_cases h138 : i.val < 138
+                    · by_cases h137 : i.val < 137
+                      · exact atPrefix 136 (by omega) (by decide +kernel)
+                      · exact atPrefix 137 (by omega) (by decide +kernel)
+                    · by_cases h139 : i.val < 139
+                      · exact atPrefix 138 (by omega) (by decide +kernel)
+                      · exact atPrefix 139 (by omega) (by decide +kernel)
+              · by_cases h148 : i.val < 148
+                · by_cases h144 : i.val < 144
+                  · by_cases h142 : i.val < 142
+                    · by_cases h141 : i.val < 141
+                      · exact atPrefix 140 (by omega) (by decide +kernel)
+                      · exact atPrefix 141 (by omega) (by decide +kernel)
+                    · by_cases h143 : i.val < 143
+                      · exact atPrefix 142 (by omega) (by decide +kernel)
+                      · exact atPrefix 143 (by omega) (by decide +kernel)
+                  · by_cases h146 : i.val < 146
+                    · by_cases h145 : i.val < 145
+                      · exact atPrefix 144 (by omega) (by decide +kernel)
+                      · exact atPrefix 145 (by omega) (by decide +kernel)
+                    · by_cases h147 : i.val < 147
+                      · exact atPrefix 146 (by omega) (by decide +kernel)
+                      · exact atPrefix 147 (by omega) (by decide +kernel)
+                · by_cases h152 : i.val < 152
+                  · by_cases h150 : i.val < 150
+                    · by_cases h149 : i.val < 149
+                      · exact atPrefix 148 (by omega) (by decide +kernel)
+                      · exact atPrefix 149 (by omega) (by decide +kernel)
+                    · by_cases h151 : i.val < 151
+                      · exact atPrefix 150 (by omega) (by decide +kernel)
+                      · exact atPrefix 151 (by omega) (by decide +kernel)
+                  · by_cases h154 : i.val < 154
+                    · by_cases h153 : i.val < 153
+                      · exact atPrefix 152 (by omega) (by decide +kernel)
+                      · exact atPrefix 153 (by omega) (by decide +kernel)
+                    · by_cases h155 : i.val < 155
+                      · exact atPrefix 154 (by omega) (by decide +kernel)
+                      · exact atPrefix 155 (by omega) (by decide +kernel)
+            · by_cases h171 : i.val < 171
+              · by_cases h163 : i.val < 163
+                · by_cases h159 : i.val < 159
+                  · by_cases h157 : i.val < 157
+                    · exact atPrefix 156 (by omega) (by decide +kernel)
+                    · by_cases h158 : i.val < 158
+                      · exact atPrefix 157 (by omega) (by decide +kernel)
+                      · exact atPrefix 158 (by omega) (by decide +kernel)
+                  · by_cases h161 : i.val < 161
+                    · by_cases h160 : i.val < 160
+                      · exact atPrefix 159 (by omega) (by decide +kernel)
+                      · exact atPrefix 160 (by omega) (by decide +kernel)
+                    · by_cases h162 : i.val < 162
+                      · exact atPrefix 161 (by omega) (by decide +kernel)
+                      · exact atPrefix 162 (by omega) (by decide +kernel)
+                · by_cases h167 : i.val < 167
+                  · by_cases h165 : i.val < 165
+                    · by_cases h164 : i.val < 164
+                      · exact atPrefix 163 (by omega) (by decide +kernel)
+                      · exact atPrefix 164 (by omega) (by decide +kernel)
+                    · by_cases h166 : i.val < 166
+                      · exact atPrefix 165 (by omega) (by decide +kernel)
+                      · exact atPrefix 166 (by omega) (by decide +kernel)
+                  · by_cases h169 : i.val < 169
+                    · by_cases h168 : i.val < 168
+                      · exact atPrefix 167 (by omega) (by decide +kernel)
+                      · exact atPrefix 168 (by omega) (by decide +kernel)
+                    · by_cases h170 : i.val < 170
+                      · exact atPrefix 169 (by omega) (by decide +kernel)
+                      · exact atPrefix 170 (by omega) (by decide +kernel)
+              · by_cases h179 : i.val < 179
+                · by_cases h175 : i.val < 175
+                  · by_cases h173 : i.val < 173
+                    · by_cases h172 : i.val < 172
+                      · exact atPrefix 171 (by omega) (by decide +kernel)
+                      · exact atPrefix 172 (by omega) (by decide +kernel)
+                    · by_cases h174 : i.val < 174
+                      · exact atPrefix 173 (by omega) (by decide +kernel)
+                      · exact atPrefix 174 (by omega) (by decide +kernel)
+                  · by_cases h177 : i.val < 177
+                    · by_cases h176 : i.val < 176
+                      · exact atPrefix 175 (by omega) (by decide +kernel)
+                      · exact atPrefix 176 (by omega) (by decide +kernel)
+                    · by_cases h178 : i.val < 178
+                      · exact atPrefix 177 (by omega) (by decide +kernel)
+                      · exact atPrefix 178 (by omega) (by decide +kernel)
+                · by_cases h183 : i.val < 183
+                  · by_cases h181 : i.val < 181
+                    · by_cases h180 : i.val < 180
+                      · exact atPrefix 179 (by omega) (by decide +kernel)
+                      · exact atPrefix 180 (by omega) (by decide +kernel)
+                    · by_cases h182 : i.val < 182
+                      · exact atPrefix 181 (by omega) (by decide +kernel)
+                      · exact atPrefix 182 (by omega) (by decide +kernel)
+                  · by_cases h185 : i.val < 185
+                    · by_cases h184 : i.val < 184
+                      · exact atPrefix 183 (by omega) (by decide +kernel)
+                      · exact atPrefix 184 (by omega) (by decide +kernel)
+                    · by_cases h186 : i.val < 186
+                      · exact atPrefix 185 (by omega) (by decide +kernel)
+                      · exact atPrefix 186 (by omega) (by decide +kernel)
+          · by_cases h218 : i.val < 218
+            · by_cases h202 : i.val < 202
+              · by_cases h194 : i.val < 194
+                · by_cases h190 : i.val < 190
+                  · by_cases h188 : i.val < 188
+                    · exact atPrefix 187 (by omega) (by decide +kernel)
+                    · by_cases h189 : i.val < 189
+                      · exact atPrefix 188 (by omega) (by decide +kernel)
+                      · exact atPrefix 189 (by omega) (by decide +kernel)
+                  · by_cases h192 : i.val < 192
+                    · by_cases h191 : i.val < 191
+                      · exact atPrefix 190 (by omega) (by decide +kernel)
+                      · exact atPrefix 191 (by omega) (by decide +kernel)
+                    · by_cases h193 : i.val < 193
+                      · exact atPrefix 192 (by omega) (by decide +kernel)
+                      · exact atPrefix 193 (by omega) (by decide +kernel)
+                · by_cases h198 : i.val < 198
+                  · by_cases h196 : i.val < 196
+                    · by_cases h195 : i.val < 195
+                      · exact atPrefix 194 (by omega) (by decide +kernel)
+                      · exact atPrefix 195 (by omega) (by decide +kernel)
+                    · by_cases h197 : i.val < 197
+                      · exact atPrefix 196 (by omega) (by decide +kernel)
+                      · exact atPrefix 197 (by omega) (by decide +kernel)
+                  · by_cases h200 : i.val < 200
+                    · by_cases h199 : i.val < 199
+                      · exact atPrefix 198 (by omega) (by decide +kernel)
+                      · exact atPrefix 199 (by omega) (by decide +kernel)
+                    · by_cases h201 : i.val < 201
+                      · exact atPrefix 200 (by omega) (by decide +kernel)
+                      · exact atPrefix 201 (by omega) (by decide +kernel)
+              · by_cases h210 : i.val < 210
+                · by_cases h206 : i.val < 206
+                  · by_cases h204 : i.val < 204
+                    · by_cases h203 : i.val < 203
+                      · exact atPrefix 202 (by omega) (by decide +kernel)
+                      · exact atPrefix 203 (by omega) (by decide +kernel)
+                    · by_cases h205 : i.val < 205
+                      · exact atPrefix 204 (by omega) (by decide +kernel)
+                      · exact atPrefix 205 (by omega) (by decide +kernel)
+                  · by_cases h208 : i.val < 208
+                    · by_cases h207 : i.val < 207
+                      · exact atPrefix 206 (by omega) (by decide +kernel)
+                      · exact atPrefix 207 (by omega) (by decide +kernel)
+                    · by_cases h209 : i.val < 209
+                      · exact atPrefix 208 (by omega) (by decide +kernel)
+                      · exact atPrefix 209 (by omega) (by decide +kernel)
+                · by_cases h214 : i.val < 214
+                  · by_cases h212 : i.val < 212
+                    · by_cases h211 : i.val < 211
+                      · exact atPrefix 210 (by omega) (by decide +kernel)
+                      · exact atPrefix 211 (by omega) (by decide +kernel)
+                    · by_cases h213 : i.val < 213
+                      · exact atPrefix 212 (by omega) (by decide +kernel)
+                      · exact atPrefix 213 (by omega) (by decide +kernel)
+                  · by_cases h216 : i.val < 216
+                    · by_cases h215 : i.val < 215
+                      · exact atPrefix 214 (by omega) (by decide +kernel)
+                      · exact atPrefix 215 (by omega) (by decide +kernel)
+                    · by_cases h217 : i.val < 217
+                      · exact atPrefix 216 (by omega) (by decide +kernel)
+                      · exact atPrefix 217 (by omega) (by decide +kernel)
+            · by_cases h234 : i.val < 234
+              · by_cases h226 : i.val < 226
+                · by_cases h222 : i.val < 222
+                  · by_cases h220 : i.val < 220
+                    · by_cases h219 : i.val < 219
+                      · exact atPrefix 218 (by omega) (by decide +kernel)
+                      · exact atPrefix 219 (by omega) (by decide +kernel)
+                    · by_cases h221 : i.val < 221
+                      · exact atPrefix 220 (by omega) (by decide +kernel)
+                      · exact atPrefix 221 (by omega) (by decide +kernel)
+                  · by_cases h224 : i.val < 224
+                    · by_cases h223 : i.val < 223
+                      · exact atPrefix 222 (by omega) (by decide +kernel)
+                      · exact atPrefix 223 (by omega) (by decide +kernel)
+                    · by_cases h225 : i.val < 225
+                      · exact atPrefix 224 (by omega) (by decide +kernel)
+                      · exact atPrefix 225 (by omega) (by decide +kernel)
+                · by_cases h230 : i.val < 230
+                  · by_cases h228 : i.val < 228
+                    · by_cases h227 : i.val < 227
+                      · exact atPrefix 226 (by omega) (by decide +kernel)
+                      · exact atPrefix 227 (by omega) (by decide +kernel)
+                    · by_cases h229 : i.val < 229
+                      · exact atPrefix 228 (by omega) (by decide +kernel)
+                      · exact atPrefix 229 (by omega) (by decide +kernel)
+                  · by_cases h232 : i.val < 232
+                    · by_cases h231 : i.val < 231
+                      · exact atPrefix 230 (by omega) (by decide +kernel)
+                      · exact atPrefix 231 (by omega) (by decide +kernel)
+                    · by_cases h233 : i.val < 233
+                      · exact atPrefix 232 (by omega) (by decide +kernel)
+                      · exact atPrefix 233 (by omega) (by decide +kernel)
+              · by_cases h242 : i.val < 242
+                · by_cases h238 : i.val < 238
+                  · by_cases h236 : i.val < 236
+                    · by_cases h235 : i.val < 235
+                      · exact atPrefix 234 (by omega) (by decide +kernel)
+                      · exact atPrefix 235 (by omega) (by decide +kernel)
+                    · by_cases h237 : i.val < 237
+                      · exact atPrefix 236 (by omega) (by decide +kernel)
+                      · exact atPrefix 237 (by omega) (by decide +kernel)
+                  · by_cases h240 : i.val < 240
+                    · by_cases h239 : i.val < 239
+                      · exact atPrefix 238 (by omega) (by decide +kernel)
+                      · exact atPrefix 239 (by omega) (by decide +kernel)
+                    · by_cases h241 : i.val < 241
+                      · exact atPrefix 240 (by omega) (by decide +kernel)
+                      · exact atPrefix 241 (by omega) (by decide +kernel)
+                · by_cases h246 : i.val < 246
+                  · by_cases h244 : i.val < 244
+                    · by_cases h243 : i.val < 243
+                      · exact atPrefix 242 (by omega) (by decide +kernel)
+                      · exact atPrefix 243 (by omega) (by decide +kernel)
+                    · by_cases h245 : i.val < 245
+                      · exact atPrefix 244 (by omega) (by decide +kernel)
+                      · exact atPrefix 245 (by omega) (by decide +kernel)
+                  · by_cases h248 : i.val < 248
+                    · by_cases h247 : i.val < 247
+                      · exact atPrefix 246 (by omega) (by decide +kernel)
+                      · exact atPrefix 247 (by omega) (by decide +kernel)
+                    · by_cases h249 : i.val < 249
+                      · exact atPrefix 248 (by omega) (by decide +kernel)
+                      · exact atPrefix 249 (by omega) (by decide +kernel)
+      · by_cases h375 : i.val < 375
+        · by_cases h312 : i.val < 312
+          · by_cases h281 : i.val < 281
+            · by_cases h265 : i.val < 265
+              · by_cases h257 : i.val < 257
+                · by_cases h253 : i.val < 253
+                  · by_cases h251 : i.val < 251
+                    · exact atPrefix 250 (by omega) (by decide +kernel)
+                    · by_cases h252 : i.val < 252
+                      · exact atPrefix 251 (by omega) (by decide +kernel)
+                      · exact atPrefix 252 (by omega) (by decide +kernel)
+                  · by_cases h255 : i.val < 255
+                    · by_cases h254 : i.val < 254
+                      · exact atPrefix 253 (by omega) (by decide +kernel)
+                      · exact atPrefix 254 (by omega) (by decide +kernel)
+                    · by_cases h256 : i.val < 256
+                      · exact atPrefix 255 (by omega) (by decide +kernel)
+                      · exact atPrefix 256 (by omega) (by decide +kernel)
+                · by_cases h261 : i.val < 261
+                  · by_cases h259 : i.val < 259
+                    · by_cases h258 : i.val < 258
+                      · exact atPrefix 257 (by omega) (by decide +kernel)
+                      · exact atPrefix 258 (by omega) (by decide +kernel)
+                    · by_cases h260 : i.val < 260
+                      · exact atPrefix 259 (by omega) (by decide +kernel)
+                      · exact atPrefix 260 (by omega) (by decide +kernel)
+                  · by_cases h263 : i.val < 263
+                    · by_cases h262 : i.val < 262
+                      · exact atPrefix 261 (by omega) (by decide +kernel)
+                      · exact atPrefix 262 (by omega) (by decide +kernel)
+                    · by_cases h264 : i.val < 264
+                      · exact atPrefix 263 (by omega) (by decide +kernel)
+                      · exact atPrefix 264 (by omega) (by decide +kernel)
+              · by_cases h273 : i.val < 273
+                · by_cases h269 : i.val < 269
+                  · by_cases h267 : i.val < 267
+                    · by_cases h266 : i.val < 266
+                      · exact atPrefix 265 (by omega) (by decide +kernel)
+                      · exact atPrefix 266 (by omega) (by decide +kernel)
+                    · by_cases h268 : i.val < 268
+                      · exact atPrefix 267 (by omega) (by decide +kernel)
+                      · exact atPrefix 268 (by omega) (by decide +kernel)
+                  · by_cases h271 : i.val < 271
+                    · by_cases h270 : i.val < 270
+                      · exact atPrefix 269 (by omega) (by decide +kernel)
+                      · exact atPrefix 270 (by omega) (by decide +kernel)
+                    · by_cases h272 : i.val < 272
+                      · exact atPrefix 271 (by omega) (by decide +kernel)
+                      · exact atPrefix 272 (by omega) (by decide +kernel)
+                · by_cases h277 : i.val < 277
+                  · by_cases h275 : i.val < 275
+                    · by_cases h274 : i.val < 274
+                      · exact atPrefix 273 (by omega) (by decide +kernel)
+                      · exact atPrefix 274 (by omega) (by decide +kernel)
+                    · by_cases h276 : i.val < 276
+                      · exact atPrefix 275 (by omega) (by decide +kernel)
+                      · exact atPrefix 276 (by omega) (by decide +kernel)
+                  · by_cases h279 : i.val < 279
+                    · by_cases h278 : i.val < 278
+                      · exact atPrefix 277 (by omega) (by decide +kernel)
+                      · exact atPrefix 278 (by omega) (by decide +kernel)
+                    · by_cases h280 : i.val < 280
+                      · exact atPrefix 279 (by omega) (by decide +kernel)
+                      · exact atPrefix 280 (by omega) (by decide +kernel)
+            · by_cases h296 : i.val < 296
+              · by_cases h288 : i.val < 288
+                · by_cases h284 : i.val < 284
+                  · by_cases h282 : i.val < 282
+                    · exact atPrefix 281 (by omega) (by decide +kernel)
+                    · by_cases h283 : i.val < 283
+                      · exact atPrefix 282 (by omega) (by decide +kernel)
+                      · exact atPrefix 283 (by omega) (by decide +kernel)
+                  · by_cases h286 : i.val < 286
+                    · by_cases h285 : i.val < 285
+                      · exact atPrefix 284 (by omega) (by decide +kernel)
+                      · exact atPrefix 285 (by omega) (by decide +kernel)
+                    · by_cases h287 : i.val < 287
+                      · exact atPrefix 286 (by omega) (by decide +kernel)
+                      · exact atPrefix 287 (by omega) (by decide +kernel)
+                · by_cases h292 : i.val < 292
+                  · by_cases h290 : i.val < 290
+                    · by_cases h289 : i.val < 289
+                      · exact atPrefix 288 (by omega) (by decide +kernel)
+                      · exact atPrefix 289 (by omega) (by decide +kernel)
+                    · by_cases h291 : i.val < 291
+                      · exact atPrefix 290 (by omega) (by decide +kernel)
+                      · exact atPrefix 291 (by omega) (by decide +kernel)
+                  · by_cases h294 : i.val < 294
+                    · by_cases h293 : i.val < 293
+                      · exact atPrefix 292 (by omega) (by decide +kernel)
+                      · exact atPrefix 293 (by omega) (by decide +kernel)
+                    · by_cases h295 : i.val < 295
+                      · exact atPrefix 294 (by omega) (by decide +kernel)
+                      · exact atPrefix 295 (by omega) (by decide +kernel)
+              · by_cases h304 : i.val < 304
+                · by_cases h300 : i.val < 300
+                  · by_cases h298 : i.val < 298
+                    · by_cases h297 : i.val < 297
+                      · exact atPrefix 296 (by omega) (by decide +kernel)
+                      · exact atPrefix 297 (by omega) (by decide +kernel)
+                    · by_cases h299 : i.val < 299
+                      · exact atPrefix 298 (by omega) (by decide +kernel)
+                      · exact atPrefix 299 (by omega) (by decide +kernel)
+                  · by_cases h302 : i.val < 302
+                    · by_cases h301 : i.val < 301
+                      · exact atPrefix 300 (by omega) (by decide +kernel)
+                      · exact atPrefix 301 (by omega) (by decide +kernel)
+                    · by_cases h303 : i.val < 303
+                      · exact atPrefix 302 (by omega) (by decide +kernel)
+                      · exact atPrefix 303 (by omega) (by decide +kernel)
+                · by_cases h308 : i.val < 308
+                  · by_cases h306 : i.val < 306
+                    · by_cases h305 : i.val < 305
+                      · exact atPrefix 304 (by omega) (by decide +kernel)
+                      · exact atPrefix 305 (by omega) (by decide +kernel)
+                    · by_cases h307 : i.val < 307
+                      · exact atPrefix 306 (by omega) (by decide +kernel)
+                      · exact atPrefix 307 (by omega) (by decide +kernel)
+                  · by_cases h310 : i.val < 310
+                    · by_cases h309 : i.val < 309
+                      · exact atPrefix 308 (by omega) (by decide +kernel)
+                      · exact atPrefix 309 (by omega) (by decide +kernel)
+                    · by_cases h311 : i.val < 311
+                      · exact atPrefix 310 (by omega) (by decide +kernel)
+                      · exact atPrefix 311 (by omega) (by decide +kernel)
+          · by_cases h343 : i.val < 343
+            · by_cases h327 : i.val < 327
+              · by_cases h319 : i.val < 319
+                · by_cases h315 : i.val < 315
+                  · by_cases h313 : i.val < 313
+                    · exact atPrefix 312 (by omega) (by decide +kernel)
+                    · by_cases h314 : i.val < 314
+                      · exact atPrefix 313 (by omega) (by decide +kernel)
+                      · exact atPrefix 314 (by omega) (by decide +kernel)
+                  · by_cases h317 : i.val < 317
+                    · by_cases h316 : i.val < 316
+                      · exact atPrefix 315 (by omega) (by decide +kernel)
+                      · exact atPrefix 316 (by omega) (by decide +kernel)
+                    · by_cases h318 : i.val < 318
+                      · exact atPrefix 317 (by omega) (by decide +kernel)
+                      · exact atPrefix 318 (by omega) (by decide +kernel)
+                · by_cases h323 : i.val < 323
+                  · by_cases h321 : i.val < 321
+                    · by_cases h320 : i.val < 320
+                      · exact atPrefix 319 (by omega) (by decide +kernel)
+                      · exact atPrefix 320 (by omega) (by decide +kernel)
+                    · by_cases h322 : i.val < 322
+                      · exact atPrefix 321 (by omega) (by decide +kernel)
+                      · exact atPrefix 322 (by omega) (by decide +kernel)
+                  · by_cases h325 : i.val < 325
+                    · by_cases h324 : i.val < 324
+                      · exact atPrefix 323 (by omega) (by decide +kernel)
+                      · exact atPrefix 324 (by omega) (by decide +kernel)
+                    · by_cases h326 : i.val < 326
+                      · exact atPrefix 325 (by omega) (by decide +kernel)
+                      · exact atPrefix 326 (by omega) (by decide +kernel)
+              · by_cases h335 : i.val < 335
+                · by_cases h331 : i.val < 331
+                  · by_cases h329 : i.val < 329
+                    · by_cases h328 : i.val < 328
+                      · exact atPrefix 327 (by omega) (by decide +kernel)
+                      · exact atPrefix 328 (by omega) (by decide +kernel)
+                    · by_cases h330 : i.val < 330
+                      · exact atPrefix 329 (by omega) (by decide +kernel)
+                      · exact atPrefix 330 (by omega) (by decide +kernel)
+                  · by_cases h333 : i.val < 333
+                    · by_cases h332 : i.val < 332
+                      · exact atPrefix 331 (by omega) (by decide +kernel)
+                      · exact atPrefix 332 (by omega) (by decide +kernel)
+                    · by_cases h334 : i.val < 334
+                      · exact atPrefix 333 (by omega) (by decide +kernel)
+                      · exact atPrefix 334 (by omega) (by decide +kernel)
+                · by_cases h339 : i.val < 339
+                  · by_cases h337 : i.val < 337
+                    · by_cases h336 : i.val < 336
+                      · exact atPrefix 335 (by omega) (by decide +kernel)
+                      · exact atPrefix 336 (by omega) (by decide +kernel)
+                    · by_cases h338 : i.val < 338
+                      · exact atPrefix 337 (by omega) (by decide +kernel)
+                      · exact atPrefix 338 (by omega) (by decide +kernel)
+                  · by_cases h341 : i.val < 341
+                    · by_cases h340 : i.val < 340
+                      · exact atPrefix 339 (by omega) (by decide +kernel)
+                      · exact atPrefix 340 (by omega) (by decide +kernel)
+                    · by_cases h342 : i.val < 342
+                      · exact atPrefix 341 (by omega) (by decide +kernel)
+                      · exact atPrefix 342 (by omega) (by decide +kernel)
+            · by_cases h359 : i.val < 359
+              · by_cases h351 : i.val < 351
+                · by_cases h347 : i.val < 347
+                  · by_cases h345 : i.val < 345
+                    · by_cases h344 : i.val < 344
+                      · exact atPrefix 343 (by omega) (by decide +kernel)
+                      · exact atPrefix 344 (by omega) (by decide +kernel)
+                    · by_cases h346 : i.val < 346
+                      · exact atPrefix 345 (by omega) (by decide +kernel)
+                      · exact atPrefix 346 (by omega) (by decide +kernel)
+                  · by_cases h349 : i.val < 349
+                    · by_cases h348 : i.val < 348
+                      · exact atPrefix 347 (by omega) (by decide +kernel)
+                      · exact atPrefix 348 (by omega) (by decide +kernel)
+                    · by_cases h350 : i.val < 350
+                      · exact atPrefix 349 (by omega) (by decide +kernel)
+                      · exact atPrefix 350 (by omega) (by decide +kernel)
+                · by_cases h355 : i.val < 355
+                  · by_cases h353 : i.val < 353
+                    · by_cases h352 : i.val < 352
+                      · exact atPrefix 351 (by omega) (by decide +kernel)
+                      · exact atPrefix 352 (by omega) (by decide +kernel)
+                    · by_cases h354 : i.val < 354
+                      · exact atPrefix 353 (by omega) (by decide +kernel)
+                      · exact atPrefix 354 (by omega) (by decide +kernel)
+                  · by_cases h357 : i.val < 357
+                    · by_cases h356 : i.val < 356
+                      · exact atPrefix 355 (by omega) (by decide +kernel)
+                      · exact atPrefix 356 (by omega) (by decide +kernel)
+                    · by_cases h358 : i.val < 358
+                      · exact atPrefix 357 (by omega) (by decide +kernel)
+                      · exact atPrefix 358 (by omega) (by decide +kernel)
+              · by_cases h367 : i.val < 367
+                · by_cases h363 : i.val < 363
+                  · by_cases h361 : i.val < 361
+                    · by_cases h360 : i.val < 360
+                      · exact atPrefix 359 (by omega) (by decide +kernel)
+                      · exact atPrefix 360 (by omega) (by decide +kernel)
+                    · by_cases h362 : i.val < 362
+                      · exact atPrefix 361 (by omega) (by decide +kernel)
+                      · exact atPrefix 362 (by omega) (by decide +kernel)
+                  · by_cases h365 : i.val < 365
+                    · by_cases h364 : i.val < 364
+                      · exact atPrefix 363 (by omega) (by decide +kernel)
+                      · exact atPrefix 364 (by omega) (by decide +kernel)
+                    · by_cases h366 : i.val < 366
+                      · exact atPrefix 365 (by omega) (by decide +kernel)
+                      · exact atPrefix 366 (by omega) (by decide +kernel)
+                · by_cases h371 : i.val < 371
+                  · by_cases h369 : i.val < 369
+                    · by_cases h368 : i.val < 368
+                      · exact atPrefix 367 (by omega) (by decide +kernel)
+                      · exact atPrefix 368 (by omega) (by decide +kernel)
+                    · by_cases h370 : i.val < 370
+                      · exact atPrefix 369 (by omega) (by decide +kernel)
+                      · exact atPrefix 370 (by omega) (by decide +kernel)
+                  · by_cases h373 : i.val < 373
+                    · by_cases h372 : i.val < 372
+                      · exact atPrefix 371 (by omega) (by decide +kernel)
+                      · exact atPrefix 372 (by omega) (by decide +kernel)
+                    · by_cases h374 : i.val < 374
+                      · exact atPrefix 373 (by omega) (by decide +kernel)
+                      · exact atPrefix 374 (by omega) (by decide +kernel)
+        · by_cases h437 : i.val < 437
+          · by_cases h406 : i.val < 406
+            · by_cases h390 : i.val < 390
+              · by_cases h382 : i.val < 382
+                · by_cases h378 : i.val < 378
+                  · by_cases h376 : i.val < 376
+                    · exact atPrefix 375 (by omega) (by decide +kernel)
+                    · by_cases h377 : i.val < 377
+                      · exact atPrefix 376 (by omega) (by decide +kernel)
+                      · exact atPrefix 377 (by omega) (by decide +kernel)
+                  · by_cases h380 : i.val < 380
+                    · by_cases h379 : i.val < 379
+                      · exact atPrefix 378 (by omega) (by decide +kernel)
+                      · exact atPrefix 379 (by omega) (by decide +kernel)
+                    · by_cases h381 : i.val < 381
+                      · exact atPrefix 380 (by omega) (by decide +kernel)
+                      · exact atPrefix 381 (by omega) (by decide +kernel)
+                · by_cases h386 : i.val < 386
+                  · by_cases h384 : i.val < 384
+                    · by_cases h383 : i.val < 383
+                      · exact atPrefix 382 (by omega) (by decide +kernel)
+                      · exact atPrefix 383 (by omega) (by decide +kernel)
+                    · by_cases h385 : i.val < 385
+                      · exact atPrefix 384 (by omega) (by decide +kernel)
+                      · exact atPrefix 385 (by omega) (by decide +kernel)
+                  · by_cases h388 : i.val < 388
+                    · by_cases h387 : i.val < 387
+                      · exact atPrefix 386 (by omega) (by decide +kernel)
+                      · exact atPrefix 387 (by omega) (by decide +kernel)
+                    · by_cases h389 : i.val < 389
+                      · exact atPrefix 388 (by omega) (by decide +kernel)
+                      · exact atPrefix 389 (by omega) (by decide +kernel)
+              · by_cases h398 : i.val < 398
+                · by_cases h394 : i.val < 394
+                  · by_cases h392 : i.val < 392
+                    · by_cases h391 : i.val < 391
+                      · exact atPrefix 390 (by omega) (by decide +kernel)
+                      · exact atPrefix 391 (by omega) (by decide +kernel)
+                    · by_cases h393 : i.val < 393
+                      · exact atPrefix 392 (by omega) (by decide +kernel)
+                      · exact atPrefix 393 (by omega) (by decide +kernel)
+                  · by_cases h396 : i.val < 396
+                    · by_cases h395 : i.val < 395
+                      · exact atPrefix 394 (by omega) (by decide +kernel)
+                      · exact atPrefix 395 (by omega) (by decide +kernel)
+                    · by_cases h397 : i.val < 397
+                      · exact atPrefix 396 (by omega) (by decide +kernel)
+                      · exact atPrefix 397 (by omega) (by decide +kernel)
+                · by_cases h402 : i.val < 402
+                  · by_cases h400 : i.val < 400
+                    · by_cases h399 : i.val < 399
+                      · exact atPrefix 398 (by omega) (by decide +kernel)
+                      · exact atPrefix 399 (by omega) (by decide +kernel)
+                    · by_cases h401 : i.val < 401
+                      · exact atPrefix 400 (by omega) (by decide +kernel)
+                      · exact atPrefix 401 (by omega) (by decide +kernel)
+                  · by_cases h404 : i.val < 404
+                    · by_cases h403 : i.val < 403
+                      · exact atPrefix 402 (by omega) (by decide +kernel)
+                      · exact atPrefix 403 (by omega) (by decide +kernel)
+                    · by_cases h405 : i.val < 405
+                      · exact atPrefix 404 (by omega) (by decide +kernel)
+                      · exact atPrefix 405 (by omega) (by decide +kernel)
+            · by_cases h421 : i.val < 421
+              · by_cases h413 : i.val < 413
+                · by_cases h409 : i.val < 409
+                  · by_cases h407 : i.val < 407
+                    · exact atPrefix 406 (by omega) (by decide +kernel)
+                    · by_cases h408 : i.val < 408
+                      · exact atPrefix 407 (by omega) (by decide +kernel)
+                      · exact atPrefix 408 (by omega) (by decide +kernel)
+                  · by_cases h411 : i.val < 411
+                    · by_cases h410 : i.val < 410
+                      · exact atPrefix 409 (by omega) (by decide +kernel)
+                      · exact atPrefix 410 (by omega) (by decide +kernel)
+                    · by_cases h412 : i.val < 412
+                      · exact atPrefix 411 (by omega) (by decide +kernel)
+                      · exact atPrefix 412 (by omega) (by decide +kernel)
+                · by_cases h417 : i.val < 417
+                  · by_cases h415 : i.val < 415
+                    · by_cases h414 : i.val < 414
+                      · exact atPrefix 413 (by omega) (by decide +kernel)
+                      · exact atPrefix 414 (by omega) (by decide +kernel)
+                    · by_cases h416 : i.val < 416
+                      · exact atPrefix 415 (by omega) (by decide +kernel)
+                      · exact atPrefix 416 (by omega) (by decide +kernel)
+                  · by_cases h419 : i.val < 419
+                    · by_cases h418 : i.val < 418
+                      · exact atPrefix 417 (by omega) (by decide +kernel)
+                      · exact atPrefix 418 (by omega) (by decide +kernel)
+                    · by_cases h420 : i.val < 420
+                      · exact atPrefix 419 (by omega) (by decide +kernel)
+                      · exact atPrefix 420 (by omega) (by decide +kernel)
+              · by_cases h429 : i.val < 429
+                · by_cases h425 : i.val < 425
+                  · by_cases h423 : i.val < 423
+                    · by_cases h422 : i.val < 422
+                      · exact atPrefix 421 (by omega) (by decide +kernel)
+                      · exact atPrefix 422 (by omega) (by decide +kernel)
+                    · by_cases h424 : i.val < 424
+                      · exact atPrefix 423 (by omega) (by decide +kernel)
+                      · exact atPrefix 424 (by omega) (by decide +kernel)
+                  · by_cases h427 : i.val < 427
+                    · by_cases h426 : i.val < 426
+                      · exact atPrefix 425 (by omega) (by decide +kernel)
+                      · exact atPrefix 426 (by omega) (by decide +kernel)
+                    · by_cases h428 : i.val < 428
+                      · exact atPrefix 427 (by omega) (by decide +kernel)
+                      · exact atPrefix 428 (by omega) (by decide +kernel)
+                · by_cases h433 : i.val < 433
+                  · by_cases h431 : i.val < 431
+                    · by_cases h430 : i.val < 430
+                      · exact atPrefix 429 (by omega) (by decide +kernel)
+                      · exact atPrefix 430 (by omega) (by decide +kernel)
+                    · by_cases h432 : i.val < 432
+                      · exact atPrefix 431 (by omega) (by decide +kernel)
+                      · exact atPrefix 432 (by omega) (by decide +kernel)
+                  · by_cases h435 : i.val < 435
+                    · by_cases h434 : i.val < 434
+                      · exact atPrefix 433 (by omega) (by decide +kernel)
+                      · exact atPrefix 434 (by omega) (by decide +kernel)
+                    · by_cases h436 : i.val < 436
+                      · exact atPrefix 435 (by omega) (by decide +kernel)
+                      · exact atPrefix 436 (by omega) (by decide +kernel)
+          · by_cases h468 : i.val < 468
+            · by_cases h452 : i.val < 452
+              · by_cases h444 : i.val < 444
+                · by_cases h440 : i.val < 440
+                  · by_cases h438 : i.val < 438
+                    · exact atPrefix 437 (by omega) (by decide +kernel)
+                    · by_cases h439 : i.val < 439
+                      · exact atPrefix 438 (by omega) (by decide +kernel)
+                      · exact atPrefix 439 (by omega) (by decide +kernel)
+                  · by_cases h442 : i.val < 442
+                    · by_cases h441 : i.val < 441
+                      · exact atPrefix 440 (by omega) (by decide +kernel)
+                      · exact atPrefix 441 (by omega) (by decide +kernel)
+                    · by_cases h443 : i.val < 443
+                      · exact atPrefix 442 (by omega) (by decide +kernel)
+                      · exact atPrefix 443 (by omega) (by decide +kernel)
+                · by_cases h448 : i.val < 448
+                  · by_cases h446 : i.val < 446
+                    · by_cases h445 : i.val < 445
+                      · exact atPrefix 444 (by omega) (by decide +kernel)
+                      · exact atPrefix 445 (by omega) (by decide +kernel)
+                    · by_cases h447 : i.val < 447
+                      · exact atPrefix 446 (by omega) (by decide +kernel)
+                      · exact atPrefix 447 (by omega) (by decide +kernel)
+                  · by_cases h450 : i.val < 450
+                    · by_cases h449 : i.val < 449
+                      · exact atPrefix 448 (by omega) (by decide +kernel)
+                      · exact atPrefix 449 (by omega) (by decide +kernel)
+                    · by_cases h451 : i.val < 451
+                      · exact atPrefix 450 (by omega) (by decide +kernel)
+                      · exact atPrefix 451 (by omega) (by decide +kernel)
+              · by_cases h460 : i.val < 460
+                · by_cases h456 : i.val < 456
+                  · by_cases h454 : i.val < 454
+                    · by_cases h453 : i.val < 453
+                      · exact atPrefix 452 (by omega) (by decide +kernel)
+                      · exact atPrefix 453 (by omega) (by decide +kernel)
+                    · by_cases h455 : i.val < 455
+                      · exact atPrefix 454 (by omega) (by decide +kernel)
+                      · exact atPrefix 455 (by omega) (by decide +kernel)
+                  · by_cases h458 : i.val < 458
+                    · by_cases h457 : i.val < 457
+                      · exact atPrefix 456 (by omega) (by decide +kernel)
+                      · exact atPrefix 457 (by omega) (by decide +kernel)
+                    · by_cases h459 : i.val < 459
+                      · exact atPrefix 458 (by omega) (by decide +kernel)
+                      · exact atPrefix 459 (by omega) (by decide +kernel)
+                · by_cases h464 : i.val < 464
+                  · by_cases h462 : i.val < 462
+                    · by_cases h461 : i.val < 461
+                      · exact atPrefix 460 (by omega) (by decide +kernel)
+                      · exact atPrefix 461 (by omega) (by decide +kernel)
+                    · by_cases h463 : i.val < 463
+                      · exact atPrefix 462 (by omega) (by decide +kernel)
+                      · exact atPrefix 463 (by omega) (by decide +kernel)
+                  · by_cases h466 : i.val < 466
+                    · by_cases h465 : i.val < 465
+                      · exact atPrefix 464 (by omega) (by decide +kernel)
+                      · exact atPrefix 465 (by omega) (by decide +kernel)
+                    · by_cases h467 : i.val < 467
+                      · exact atPrefix 466 (by omega) (by decide +kernel)
+                      · exact atPrefix 467 (by omega) (by decide +kernel)
+            · by_cases h484 : i.val < 484
+              · by_cases h476 : i.val < 476
+                · by_cases h472 : i.val < 472
+                  · by_cases h470 : i.val < 470
+                    · by_cases h469 : i.val < 469
+                      · exact atPrefix 468 (by omega) (by decide +kernel)
+                      · exact atPrefix 469 (by omega) (by decide +kernel)
+                    · by_cases h471 : i.val < 471
+                      · exact atPrefix 470 (by omega) (by decide +kernel)
+                      · exact atPrefix 471 (by omega) (by decide +kernel)
+                  · by_cases h474 : i.val < 474
+                    · by_cases h473 : i.val < 473
+                      · exact atPrefix 472 (by omega) (by decide +kernel)
+                      · exact atPrefix 473 (by omega) (by decide +kernel)
+                    · by_cases h475 : i.val < 475
+                      · exact atPrefix 474 (by omega) (by decide +kernel)
+                      · exact atPrefix 475 (by omega) (by decide +kernel)
+                · by_cases h480 : i.val < 480
+                  · by_cases h478 : i.val < 478
+                    · by_cases h477 : i.val < 477
+                      · exact atPrefix 476 (by omega) (by decide +kernel)
+                      · exact atPrefix 477 (by omega) (by decide +kernel)
+                    · by_cases h479 : i.val < 479
+                      · exact atPrefix 478 (by omega) (by decide +kernel)
+                      · exact atPrefix 479 (by omega) (by decide +kernel)
+                  · by_cases h482 : i.val < 482
+                    · by_cases h481 : i.val < 481
+                      · exact atPrefix 480 (by omega) (by decide +kernel)
+                      · exact atPrefix 481 (by omega) (by decide +kernel)
+                    · by_cases h483 : i.val < 483
+                      · exact atPrefix 482 (by omega) (by decide +kernel)
+                      · exact atPrefix 483 (by omega) (by decide +kernel)
+              · by_cases h492 : i.val < 492
+                · by_cases h488 : i.val < 488
+                  · by_cases h486 : i.val < 486
+                    · by_cases h485 : i.val < 485
+                      · exact atPrefix 484 (by omega) (by decide +kernel)
+                      · exact atPrefix 485 (by omega) (by decide +kernel)
+                    · by_cases h487 : i.val < 487
+                      · exact atPrefix 486 (by omega) (by decide +kernel)
+                      · exact atPrefix 487 (by omega) (by decide +kernel)
+                  · by_cases h490 : i.val < 490
+                    · by_cases h489 : i.val < 489
+                      · exact atPrefix 488 (by omega) (by decide +kernel)
+                      · exact atPrefix 489 (by omega) (by decide +kernel)
+                    · by_cases h491 : i.val < 491
+                      · exact atPrefix 490 (by omega) (by decide +kernel)
+                      · exact atPrefix 491 (by omega) (by decide +kernel)
+                · by_cases h496 : i.val < 496
+                  · by_cases h494 : i.val < 494
+                    · by_cases h493 : i.val < 493
+                      · exact atPrefix 492 (by omega) (by decide +kernel)
+                      · exact atPrefix 493 (by omega) (by decide +kernel)
+                    · by_cases h495 : i.val < 495
+                      · exact atPrefix 494 (by omega) (by decide +kernel)
+                      · exact atPrefix 495 (by omega) (by decide +kernel)
+                  · by_cases h498 : i.val < 498
+                    · by_cases h497 : i.val < 497
+                      · exact atPrefix 496 (by omega) (by decide +kernel)
+                      · exact atPrefix 497 (by omega) (by decide +kernel)
+                    · by_cases h499 : i.val < 499
+                      · exact atPrefix 498 (by omega) (by decide +kernel)
+                      · exact atPrefix 499 (by omega) (by decide +kernel)
+    · by_cases h750 : i.val < 750
+      · by_cases h625 : i.val < 625
+        · by_cases h562 : i.val < 562
+          · by_cases h531 : i.val < 531
+            · by_cases h515 : i.val < 515
+              · by_cases h507 : i.val < 507
+                · by_cases h503 : i.val < 503
+                  · by_cases h501 : i.val < 501
+                    · exact atPrefix 500 (by omega) (by decide +kernel)
+                    · by_cases h502 : i.val < 502
+                      · exact atPrefix 501 (by omega) (by decide +kernel)
+                      · exact atPrefix 502 (by omega) (by decide +kernel)
+                  · by_cases h505 : i.val < 505
+                    · by_cases h504 : i.val < 504
+                      · exact atPrefix 503 (by omega) (by decide +kernel)
+                      · exact atPrefix 504 (by omega) (by decide +kernel)
+                    · by_cases h506 : i.val < 506
+                      · exact atPrefix 505 (by omega) (by decide +kernel)
+                      · exact atPrefix 506 (by omega) (by decide +kernel)
+                · by_cases h511 : i.val < 511
+                  · by_cases h509 : i.val < 509
+                    · by_cases h508 : i.val < 508
+                      · exact atPrefix 507 (by omega) (by decide +kernel)
+                      · exact atPrefix 508 (by omega) (by decide +kernel)
+                    · by_cases h510 : i.val < 510
+                      · exact atPrefix 509 (by omega) (by decide +kernel)
+                      · exact atPrefix 510 (by omega) (by decide +kernel)
+                  · by_cases h513 : i.val < 513
+                    · by_cases h512 : i.val < 512
+                      · exact atPrefix 511 (by omega) (by decide +kernel)
+                      · exact atPrefix 512 (by omega) (by decide +kernel)
+                    · by_cases h514 : i.val < 514
+                      · exact atPrefix 513 (by omega) (by decide +kernel)
+                      · exact atPrefix 514 (by omega) (by decide +kernel)
+              · by_cases h523 : i.val < 523
+                · by_cases h519 : i.val < 519
+                  · by_cases h517 : i.val < 517
+                    · by_cases h516 : i.val < 516
+                      · exact atPrefix 515 (by omega) (by decide +kernel)
+                      · exact atPrefix 516 (by omega) (by decide +kernel)
+                    · by_cases h518 : i.val < 518
+                      · exact atPrefix 517 (by omega) (by decide +kernel)
+                      · exact atPrefix 518 (by omega) (by decide +kernel)
+                  · by_cases h521 : i.val < 521
+                    · by_cases h520 : i.val < 520
+                      · exact atPrefix 519 (by omega) (by decide +kernel)
+                      · exact atPrefix 520 (by omega) (by decide +kernel)
+                    · by_cases h522 : i.val < 522
+                      · exact atPrefix 521 (by omega) (by decide +kernel)
+                      · exact atPrefix 522 (by omega) (by decide +kernel)
+                · by_cases h527 : i.val < 527
+                  · by_cases h525 : i.val < 525
+                    · by_cases h524 : i.val < 524
+                      · exact atPrefix 523 (by omega) (by decide +kernel)
+                      · exact atPrefix 524 (by omega) (by decide +kernel)
+                    · by_cases h526 : i.val < 526
+                      · exact atPrefix 525 (by omega) (by decide +kernel)
+                      · exact atPrefix 526 (by omega) (by decide +kernel)
+                  · by_cases h529 : i.val < 529
+                    · by_cases h528 : i.val < 528
+                      · exact atPrefix 527 (by omega) (by decide +kernel)
+                      · exact atPrefix 528 (by omega) (by decide +kernel)
+                    · by_cases h530 : i.val < 530
+                      · exact atPrefix 529 (by omega) (by decide +kernel)
+                      · exact atPrefix 530 (by omega) (by decide +kernel)
+            · by_cases h546 : i.val < 546
+              · by_cases h538 : i.val < 538
+                · by_cases h534 : i.val < 534
+                  · by_cases h532 : i.val < 532
+                    · exact atPrefix 531 (by omega) (by decide +kernel)
+                    · by_cases h533 : i.val < 533
+                      · exact atPrefix 532 (by omega) (by decide +kernel)
+                      · exact atPrefix 533 (by omega) (by decide +kernel)
+                  · by_cases h536 : i.val < 536
+                    · by_cases h535 : i.val < 535
+                      · exact atPrefix 534 (by omega) (by decide +kernel)
+                      · exact atPrefix 535 (by omega) (by decide +kernel)
+                    · by_cases h537 : i.val < 537
+                      · exact atPrefix 536 (by omega) (by decide +kernel)
+                      · exact atPrefix 537 (by omega) (by decide +kernel)
+                · by_cases h542 : i.val < 542
+                  · by_cases h540 : i.val < 540
+                    · by_cases h539 : i.val < 539
+                      · exact atPrefix 538 (by omega) (by decide +kernel)
+                      · exact atPrefix 539 (by omega) (by decide +kernel)
+                    · by_cases h541 : i.val < 541
+                      · exact atPrefix 540 (by omega) (by decide +kernel)
+                      · exact atPrefix 541 (by omega) (by decide +kernel)
+                  · by_cases h544 : i.val < 544
+                    · by_cases h543 : i.val < 543
+                      · exact atPrefix 542 (by omega) (by decide +kernel)
+                      · exact atPrefix 543 (by omega) (by decide +kernel)
+                    · by_cases h545 : i.val < 545
+                      · exact atPrefix 544 (by omega) (by decide +kernel)
+                      · exact atPrefix 545 (by omega) (by decide +kernel)
+              · by_cases h554 : i.val < 554
+                · by_cases h550 : i.val < 550
+                  · by_cases h548 : i.val < 548
+                    · by_cases h547 : i.val < 547
+                      · exact atPrefix 546 (by omega) (by decide +kernel)
+                      · exact atPrefix 547 (by omega) (by decide +kernel)
+                    · by_cases h549 : i.val < 549
+                      · exact atPrefix 548 (by omega) (by decide +kernel)
+                      · exact atPrefix 549 (by omega) (by decide +kernel)
+                  · by_cases h552 : i.val < 552
+                    · by_cases h551 : i.val < 551
+                      · exact atPrefix 550 (by omega) (by decide +kernel)
+                      · exact atPrefix 551 (by omega) (by decide +kernel)
+                    · by_cases h553 : i.val < 553
+                      · exact atPrefix 552 (by omega) (by decide +kernel)
+                      · exact atPrefix 553 (by omega) (by decide +kernel)
+                · by_cases h558 : i.val < 558
+                  · by_cases h556 : i.val < 556
+                    · by_cases h555 : i.val < 555
+                      · exact atPrefix 554 (by omega) (by decide +kernel)
+                      · exact atPrefix 555 (by omega) (by decide +kernel)
+                    · by_cases h557 : i.val < 557
+                      · exact atPrefix 556 (by omega) (by decide +kernel)
+                      · exact atPrefix 557 (by omega) (by decide +kernel)
+                  · by_cases h560 : i.val < 560
+                    · by_cases h559 : i.val < 559
+                      · exact atPrefix 558 (by omega) (by decide +kernel)
+                      · exact atPrefix 559 (by omega) (by decide +kernel)
+                    · by_cases h561 : i.val < 561
+                      · exact atPrefix 560 (by omega) (by decide +kernel)
+                      · exact atPrefix 561 (by omega) (by decide +kernel)
+          · by_cases h593 : i.val < 593
+            · by_cases h577 : i.val < 577
+              · by_cases h569 : i.val < 569
+                · by_cases h565 : i.val < 565
+                  · by_cases h563 : i.val < 563
+                    · exact atPrefix 562 (by omega) (by decide +kernel)
+                    · by_cases h564 : i.val < 564
+                      · exact atPrefix 563 (by omega) (by decide +kernel)
+                      · exact atPrefix 564 (by omega) (by decide +kernel)
+                  · by_cases h567 : i.val < 567
+                    · by_cases h566 : i.val < 566
+                      · exact atPrefix 565 (by omega) (by decide +kernel)
+                      · exact atPrefix 566 (by omega) (by decide +kernel)
+                    · by_cases h568 : i.val < 568
+                      · exact atPrefix 567 (by omega) (by decide +kernel)
+                      · exact atPrefix 568 (by omega) (by decide +kernel)
+                · by_cases h573 : i.val < 573
+                  · by_cases h571 : i.val < 571
+                    · by_cases h570 : i.val < 570
+                      · exact atPrefix 569 (by omega) (by decide +kernel)
+                      · exact atPrefix 570 (by omega) (by decide +kernel)
+                    · by_cases h572 : i.val < 572
+                      · exact atPrefix 571 (by omega) (by decide +kernel)
+                      · exact atPrefix 572 (by omega) (by decide +kernel)
+                  · by_cases h575 : i.val < 575
+                    · by_cases h574 : i.val < 574
+                      · exact atPrefix 573 (by omega) (by decide +kernel)
+                      · exact atPrefix 574 (by omega) (by decide +kernel)
+                    · by_cases h576 : i.val < 576
+                      · exact atPrefix 575 (by omega) (by decide +kernel)
+                      · exact atPrefix 576 (by omega) (by decide +kernel)
+              · by_cases h585 : i.val < 585
+                · by_cases h581 : i.val < 581
+                  · by_cases h579 : i.val < 579
+                    · by_cases h578 : i.val < 578
+                      · exact atPrefix 577 (by omega) (by decide +kernel)
+                      · exact atPrefix 578 (by omega) (by decide +kernel)
+                    · by_cases h580 : i.val < 580
+                      · exact atPrefix 579 (by omega) (by decide +kernel)
+                      · exact atPrefix 580 (by omega) (by decide +kernel)
+                  · by_cases h583 : i.val < 583
+                    · by_cases h582 : i.val < 582
+                      · exact atPrefix 581 (by omega) (by decide +kernel)
+                      · exact atPrefix 582 (by omega) (by decide +kernel)
+                    · by_cases h584 : i.val < 584
+                      · exact atPrefix 583 (by omega) (by decide +kernel)
+                      · exact atPrefix 584 (by omega) (by decide +kernel)
+                · by_cases h589 : i.val < 589
+                  · by_cases h587 : i.val < 587
+                    · by_cases h586 : i.val < 586
+                      · exact atPrefix 585 (by omega) (by decide +kernel)
+                      · exact atPrefix 586 (by omega) (by decide +kernel)
+                    · by_cases h588 : i.val < 588
+                      · exact atPrefix 587 (by omega) (by decide +kernel)
+                      · exact atPrefix 588 (by omega) (by decide +kernel)
+                  · by_cases h591 : i.val < 591
+                    · by_cases h590 : i.val < 590
+                      · exact atPrefix 589 (by omega) (by decide +kernel)
+                      · exact atPrefix 590 (by omega) (by decide +kernel)
+                    · by_cases h592 : i.val < 592
+                      · exact atPrefix 591 (by omega) (by decide +kernel)
+                      · exact atPrefix 592 (by omega) (by decide +kernel)
+            · by_cases h609 : i.val < 609
+              · by_cases h601 : i.val < 601
+                · by_cases h597 : i.val < 597
+                  · by_cases h595 : i.val < 595
+                    · by_cases h594 : i.val < 594
+                      · exact atPrefix 593 (by omega) (by decide +kernel)
+                      · exact atPrefix 594 (by omega) (by decide +kernel)
+                    · by_cases h596 : i.val < 596
+                      · exact atPrefix 595 (by omega) (by decide +kernel)
+                      · exact atPrefix 596 (by omega) (by decide +kernel)
+                  · by_cases h599 : i.val < 599
+                    · by_cases h598 : i.val < 598
+                      · exact atPrefix 597 (by omega) (by decide +kernel)
+                      · exact atPrefix 598 (by omega) (by decide +kernel)
+                    · by_cases h600 : i.val < 600
+                      · exact atPrefix 599 (by omega) (by decide +kernel)
+                      · exact atPrefix 600 (by omega) (by decide +kernel)
+                · by_cases h605 : i.val < 605
+                  · by_cases h603 : i.val < 603
+                    · by_cases h602 : i.val < 602
+                      · exact atPrefix 601 (by omega) (by decide +kernel)
+                      · exact atPrefix 602 (by omega) (by decide +kernel)
+                    · by_cases h604 : i.val < 604
+                      · exact atPrefix 603 (by omega) (by decide +kernel)
+                      · exact atPrefix 604 (by omega) (by decide +kernel)
+                  · by_cases h607 : i.val < 607
+                    · by_cases h606 : i.val < 606
+                      · exact atPrefix 605 (by omega) (by decide +kernel)
+                      · exact atPrefix 606 (by omega) (by decide +kernel)
+                    · by_cases h608 : i.val < 608
+                      · exact atPrefix 607 (by omega) (by decide +kernel)
+                      · exact atPrefix 608 (by omega) (by decide +kernel)
+              · by_cases h617 : i.val < 617
+                · by_cases h613 : i.val < 613
+                  · by_cases h611 : i.val < 611
+                    · by_cases h610 : i.val < 610
+                      · exact atPrefix 609 (by omega) (by decide +kernel)
+                      · exact atPrefix 610 (by omega) (by decide +kernel)
+                    · by_cases h612 : i.val < 612
+                      · exact atPrefix 611 (by omega) (by decide +kernel)
+                      · exact atPrefix 612 (by omega) (by decide +kernel)
+                  · by_cases h615 : i.val < 615
+                    · by_cases h614 : i.val < 614
+                      · exact atPrefix 613 (by omega) (by decide +kernel)
+                      · exact atPrefix 614 (by omega) (by decide +kernel)
+                    · by_cases h616 : i.val < 616
+                      · exact atPrefix 615 (by omega) (by decide +kernel)
+                      · exact atPrefix 616 (by omega) (by decide +kernel)
+                · by_cases h621 : i.val < 621
+                  · by_cases h619 : i.val < 619
+                    · by_cases h618 : i.val < 618
+                      · exact atPrefix 617 (by omega) (by decide +kernel)
+                      · exact atPrefix 618 (by omega) (by decide +kernel)
+                    · by_cases h620 : i.val < 620
+                      · exact atPrefix 619 (by omega) (by decide +kernel)
+                      · exact atPrefix 620 (by omega) (by decide +kernel)
+                  · by_cases h623 : i.val < 623
+                    · by_cases h622 : i.val < 622
+                      · exact atPrefix 621 (by omega) (by decide +kernel)
+                      · exact atPrefix 622 (by omega) (by decide +kernel)
+                    · by_cases h624 : i.val < 624
+                      · exact atPrefix 623 (by omega) (by decide +kernel)
+                      · exact atPrefix 624 (by omega) (by decide +kernel)
+        · by_cases h687 : i.val < 687
+          · by_cases h656 : i.val < 656
+            · by_cases h640 : i.val < 640
+              · by_cases h632 : i.val < 632
+                · by_cases h628 : i.val < 628
+                  · by_cases h626 : i.val < 626
+                    · exact atPrefix 625 (by omega) (by decide +kernel)
+                    · by_cases h627 : i.val < 627
+                      · exact atPrefix 626 (by omega) (by decide +kernel)
+                      · exact atPrefix 627 (by omega) (by decide +kernel)
+                  · by_cases h630 : i.val < 630
+                    · by_cases h629 : i.val < 629
+                      · exact atPrefix 628 (by omega) (by decide +kernel)
+                      · exact atPrefix 629 (by omega) (by decide +kernel)
+                    · by_cases h631 : i.val < 631
+                      · exact atPrefix 630 (by omega) (by decide +kernel)
+                      · exact atPrefix 631 (by omega) (by decide +kernel)
+                · by_cases h636 : i.val < 636
+                  · by_cases h634 : i.val < 634
+                    · by_cases h633 : i.val < 633
+                      · exact atPrefix 632 (by omega) (by decide +kernel)
+                      · exact atPrefix 633 (by omega) (by decide +kernel)
+                    · by_cases h635 : i.val < 635
+                      · exact atPrefix 634 (by omega) (by decide +kernel)
+                      · exact atPrefix 635 (by omega) (by decide +kernel)
+                  · by_cases h638 : i.val < 638
+                    · by_cases h637 : i.val < 637
+                      · exact atPrefix 636 (by omega) (by decide +kernel)
+                      · exact atPrefix 637 (by omega) (by decide +kernel)
+                    · by_cases h639 : i.val < 639
+                      · exact atPrefix 638 (by omega) (by decide +kernel)
+                      · exact atPrefix 639 (by omega) (by decide +kernel)
+              · by_cases h648 : i.val < 648
+                · by_cases h644 : i.val < 644
+                  · by_cases h642 : i.val < 642
+                    · by_cases h641 : i.val < 641
+                      · exact atPrefix 640 (by omega) (by decide +kernel)
+                      · exact atPrefix 641 (by omega) (by decide +kernel)
+                    · by_cases h643 : i.val < 643
+                      · exact atPrefix 642 (by omega) (by decide +kernel)
+                      · exact atPrefix 643 (by omega) (by decide +kernel)
+                  · by_cases h646 : i.val < 646
+                    · by_cases h645 : i.val < 645
+                      · exact atPrefix 644 (by omega) (by decide +kernel)
+                      · exact atPrefix 645 (by omega) (by decide +kernel)
+                    · by_cases h647 : i.val < 647
+                      · exact atPrefix 646 (by omega) (by decide +kernel)
+                      · exact atPrefix 647 (by omega) (by decide +kernel)
+                · by_cases h652 : i.val < 652
+                  · by_cases h650 : i.val < 650
+                    · by_cases h649 : i.val < 649
+                      · exact atPrefix 648 (by omega) (by decide +kernel)
+                      · exact atPrefix 649 (by omega) (by decide +kernel)
+                    · by_cases h651 : i.val < 651
+                      · exact atPrefix 650 (by omega) (by decide +kernel)
+                      · exact atPrefix 651 (by omega) (by decide +kernel)
+                  · by_cases h654 : i.val < 654
+                    · by_cases h653 : i.val < 653
+                      · exact atPrefix 652 (by omega) (by decide +kernel)
+                      · exact atPrefix 653 (by omega) (by decide +kernel)
+                    · by_cases h655 : i.val < 655
+                      · exact atPrefix 654 (by omega) (by decide +kernel)
+                      · exact atPrefix 655 (by omega) (by decide +kernel)
+            · by_cases h671 : i.val < 671
+              · by_cases h663 : i.val < 663
+                · by_cases h659 : i.val < 659
+                  · by_cases h657 : i.val < 657
+                    · exact atPrefix 656 (by omega) (by decide +kernel)
+                    · by_cases h658 : i.val < 658
+                      · exact atPrefix 657 (by omega) (by decide +kernel)
+                      · exact atPrefix 658 (by omega) (by decide +kernel)
+                  · by_cases h661 : i.val < 661
+                    · by_cases h660 : i.val < 660
+                      · exact atPrefix 659 (by omega) (by decide +kernel)
+                      · exact atPrefix 660 (by omega) (by decide +kernel)
+                    · by_cases h662 : i.val < 662
+                      · exact atPrefix 661 (by omega) (by decide +kernel)
+                      · exact atPrefix 662 (by omega) (by decide +kernel)
+                · by_cases h667 : i.val < 667
+                  · by_cases h665 : i.val < 665
+                    · by_cases h664 : i.val < 664
+                      · exact atPrefix 663 (by omega) (by decide +kernel)
+                      · exact atPrefix 664 (by omega) (by decide +kernel)
+                    · by_cases h666 : i.val < 666
+                      · exact atPrefix 665 (by omega) (by decide +kernel)
+                      · exact atPrefix 666 (by omega) (by decide +kernel)
+                  · by_cases h669 : i.val < 669
+                    · by_cases h668 : i.val < 668
+                      · exact atPrefix 667 (by omega) (by decide +kernel)
+                      · exact atPrefix 668 (by omega) (by decide +kernel)
+                    · by_cases h670 : i.val < 670
+                      · exact atPrefix 669 (by omega) (by decide +kernel)
+                      · exact atPrefix 670 (by omega) (by decide +kernel)
+              · by_cases h679 : i.val < 679
+                · by_cases h675 : i.val < 675
+                  · by_cases h673 : i.val < 673
+                    · by_cases h672 : i.val < 672
+                      · exact atPrefix 671 (by omega) (by decide +kernel)
+                      · exact atPrefix 672 (by omega) (by decide +kernel)
+                    · by_cases h674 : i.val < 674
+                      · exact atPrefix 673 (by omega) (by decide +kernel)
+                      · exact atPrefix 674 (by omega) (by decide +kernel)
+                  · by_cases h677 : i.val < 677
+                    · by_cases h676 : i.val < 676
+                      · exact atPrefix 675 (by omega) (by decide +kernel)
+                      · exact atPrefix 676 (by omega) (by decide +kernel)
+                    · by_cases h678 : i.val < 678
+                      · exact atPrefix 677 (by omega) (by decide +kernel)
+                      · exact atPrefix 678 (by omega) (by decide +kernel)
+                · by_cases h683 : i.val < 683
+                  · by_cases h681 : i.val < 681
+                    · by_cases h680 : i.val < 680
+                      · exact atPrefix 679 (by omega) (by decide +kernel)
+                      · exact atPrefix 680 (by omega) (by decide +kernel)
+                    · by_cases h682 : i.val < 682
+                      · exact atPrefix 681 (by omega) (by decide +kernel)
+                      · exact atPrefix 682 (by omega) (by decide +kernel)
+                  · by_cases h685 : i.val < 685
+                    · by_cases h684 : i.val < 684
+                      · exact atPrefix 683 (by omega) (by decide +kernel)
+                      · exact atPrefix 684 (by omega) (by decide +kernel)
+                    · by_cases h686 : i.val < 686
+                      · exact atPrefix 685 (by omega) (by decide +kernel)
+                      · exact atPrefix 686 (by omega) (by decide +kernel)
+          · by_cases h718 : i.val < 718
+            · by_cases h702 : i.val < 702
+              · by_cases h694 : i.val < 694
+                · by_cases h690 : i.val < 690
+                  · by_cases h688 : i.val < 688
+                    · exact atPrefix 687 (by omega) (by decide +kernel)
+                    · by_cases h689 : i.val < 689
+                      · exact atPrefix 688 (by omega) (by decide +kernel)
+                      · exact atPrefix 689 (by omega) (by decide +kernel)
+                  · by_cases h692 : i.val < 692
+                    · by_cases h691 : i.val < 691
+                      · exact atPrefix 690 (by omega) (by decide +kernel)
+                      · exact atPrefix 691 (by omega) (by decide +kernel)
+                    · by_cases h693 : i.val < 693
+                      · exact atPrefix 692 (by omega) (by decide +kernel)
+                      · exact atPrefix 693 (by omega) (by decide +kernel)
+                · by_cases h698 : i.val < 698
+                  · by_cases h696 : i.val < 696
+                    · by_cases h695 : i.val < 695
+                      · exact atPrefix 694 (by omega) (by decide +kernel)
+                      · exact atPrefix 695 (by omega) (by decide +kernel)
+                    · by_cases h697 : i.val < 697
+                      · exact atPrefix 696 (by omega) (by decide +kernel)
+                      · exact atPrefix 697 (by omega) (by decide +kernel)
+                  · by_cases h700 : i.val < 700
+                    · by_cases h699 : i.val < 699
+                      · exact atPrefix 698 (by omega) (by decide +kernel)
+                      · exact atPrefix 699 (by omega) (by decide +kernel)
+                    · by_cases h701 : i.val < 701
+                      · exact atPrefix 700 (by omega) (by decide +kernel)
+                      · exact atPrefix 701 (by omega) (by decide +kernel)
+              · by_cases h710 : i.val < 710
+                · by_cases h706 : i.val < 706
+                  · by_cases h704 : i.val < 704
+                    · by_cases h703 : i.val < 703
+                      · exact atPrefix 702 (by omega) (by decide +kernel)
+                      · exact atPrefix 703 (by omega) (by decide +kernel)
+                    · by_cases h705 : i.val < 705
+                      · exact atPrefix 704 (by omega) (by decide +kernel)
+                      · exact atPrefix 705 (by omega) (by decide +kernel)
+                  · by_cases h708 : i.val < 708
+                    · by_cases h707 : i.val < 707
+                      · exact atPrefix 706 (by omega) (by decide +kernel)
+                      · exact atPrefix 707 (by omega) (by decide +kernel)
+                    · by_cases h709 : i.val < 709
+                      · exact atPrefix 708 (by omega) (by decide +kernel)
+                      · exact atPrefix 709 (by omega) (by decide +kernel)
+                · by_cases h714 : i.val < 714
+                  · by_cases h712 : i.val < 712
+                    · by_cases h711 : i.val < 711
+                      · exact atPrefix 710 (by omega) (by decide +kernel)
+                      · exact atPrefix 711 (by omega) (by decide +kernel)
+                    · by_cases h713 : i.val < 713
+                      · exact atPrefix 712 (by omega) (by decide +kernel)
+                      · exact atPrefix 713 (by omega) (by decide +kernel)
+                  · by_cases h716 : i.val < 716
+                    · by_cases h715 : i.val < 715
+                      · exact atPrefix 714 (by omega) (by decide +kernel)
+                      · exact atPrefix 715 (by omega) (by decide +kernel)
+                    · by_cases h717 : i.val < 717
+                      · exact atPrefix 716 (by omega) (by decide +kernel)
+                      · exact atPrefix 717 (by omega) (by decide +kernel)
+            · by_cases h734 : i.val < 734
+              · by_cases h726 : i.val < 726
+                · by_cases h722 : i.val < 722
+                  · by_cases h720 : i.val < 720
+                    · by_cases h719 : i.val < 719
+                      · exact atPrefix 718 (by omega) (by decide +kernel)
+                      · exact atPrefix 719 (by omega) (by decide +kernel)
+                    · by_cases h721 : i.val < 721
+                      · exact atPrefix 720 (by omega) (by decide +kernel)
+                      · exact atPrefix 721 (by omega) (by decide +kernel)
+                  · by_cases h724 : i.val < 724
+                    · by_cases h723 : i.val < 723
+                      · exact atPrefix 722 (by omega) (by decide +kernel)
+                      · exact atPrefix 723 (by omega) (by decide +kernel)
+                    · by_cases h725 : i.val < 725
+                      · exact atPrefix 724 (by omega) (by decide +kernel)
+                      · exact atPrefix 725 (by omega) (by decide +kernel)
+                · by_cases h730 : i.val < 730
+                  · by_cases h728 : i.val < 728
+                    · by_cases h727 : i.val < 727
+                      · exact atPrefix 726 (by omega) (by decide +kernel)
+                      · exact atPrefix 727 (by omega) (by decide +kernel)
+                    · by_cases h729 : i.val < 729
+                      · exact atPrefix 728 (by omega) (by decide +kernel)
+                      · exact atPrefix 729 (by omega) (by decide +kernel)
+                  · by_cases h732 : i.val < 732
+                    · by_cases h731 : i.val < 731
+                      · exact atPrefix 730 (by omega) (by decide +kernel)
+                      · exact atPrefix 731 (by omega) (by decide +kernel)
+                    · by_cases h733 : i.val < 733
+                      · exact atPrefix 732 (by omega) (by decide +kernel)
+                      · exact atPrefix 733 (by omega) (by decide +kernel)
+              · by_cases h742 : i.val < 742
+                · by_cases h738 : i.val < 738
+                  · by_cases h736 : i.val < 736
+                    · by_cases h735 : i.val < 735
+                      · exact atPrefix 734 (by omega) (by decide +kernel)
+                      · exact atPrefix 735 (by omega) (by decide +kernel)
+                    · by_cases h737 : i.val < 737
+                      · exact atPrefix 736 (by omega) (by decide +kernel)
+                      · exact atPrefix 737 (by omega) (by decide +kernel)
+                  · by_cases h740 : i.val < 740
+                    · by_cases h739 : i.val < 739
+                      · exact atPrefix 738 (by omega) (by decide +kernel)
+                      · exact atPrefix 739 (by omega) (by decide +kernel)
+                    · by_cases h741 : i.val < 741
+                      · exact atPrefix 740 (by omega) (by decide +kernel)
+                      · exact atPrefix 741 (by omega) (by decide +kernel)
+                · by_cases h746 : i.val < 746
+                  · by_cases h744 : i.val < 744
+                    · by_cases h743 : i.val < 743
+                      · exact atPrefix 742 (by omega) (by decide +kernel)
+                      · exact atPrefix 743 (by omega) (by decide +kernel)
+                    · by_cases h745 : i.val < 745
+                      · exact atPrefix 744 (by omega) (by decide +kernel)
+                      · exact atPrefix 745 (by omega) (by decide +kernel)
+                  · by_cases h748 : i.val < 748
+                    · by_cases h747 : i.val < 747
+                      · exact atPrefix 746 (by omega) (by decide +kernel)
+                      · exact atPrefix 747 (by omega) (by decide +kernel)
+                    · by_cases h749 : i.val < 749
+                      · exact atPrefix 748 (by omega) (by decide +kernel)
+                      · exact atPrefix 749 (by omega) (by decide +kernel)
+      · by_cases h875 : i.val < 875
+        · by_cases h812 : i.val < 812
+          · by_cases h781 : i.val < 781
+            · by_cases h765 : i.val < 765
+              · by_cases h757 : i.val < 757
+                · by_cases h753 : i.val < 753
+                  · by_cases h751 : i.val < 751
+                    · exact atPrefix 750 (by omega) (by decide +kernel)
+                    · by_cases h752 : i.val < 752
+                      · exact atPrefix 751 (by omega) (by decide +kernel)
+                      · exact atPrefix 752 (by omega) (by decide +kernel)
+                  · by_cases h755 : i.val < 755
+                    · by_cases h754 : i.val < 754
+                      · exact atPrefix 753 (by omega) (by decide +kernel)
+                      · exact atPrefix 754 (by omega) (by decide +kernel)
+                    · by_cases h756 : i.val < 756
+                      · exact atPrefix 755 (by omega) (by decide +kernel)
+                      · exact atPrefix 756 (by omega) (by decide +kernel)
+                · by_cases h761 : i.val < 761
+                  · by_cases h759 : i.val < 759
+                    · by_cases h758 : i.val < 758
+                      · exact atPrefix 757 (by omega) (by decide +kernel)
+                      · exact atPrefix 758 (by omega) (by decide +kernel)
+                    · by_cases h760 : i.val < 760
+                      · exact atPrefix 759 (by omega) (by decide +kernel)
+                      · exact atPrefix 760 (by omega) (by decide +kernel)
+                  · by_cases h763 : i.val < 763
+                    · by_cases h762 : i.val < 762
+                      · exact atPrefix 761 (by omega) (by decide +kernel)
+                      · exact atPrefix 762 (by omega) (by decide +kernel)
+                    · by_cases h764 : i.val < 764
+                      · exact atPrefix 763 (by omega) (by decide +kernel)
+                      · exact atPrefix 764 (by omega) (by decide +kernel)
+              · by_cases h773 : i.val < 773
+                · by_cases h769 : i.val < 769
+                  · by_cases h767 : i.val < 767
+                    · by_cases h766 : i.val < 766
+                      · exact atPrefix 765 (by omega) (by decide +kernel)
+                      · exact atPrefix 766 (by omega) (by decide +kernel)
+                    · by_cases h768 : i.val < 768
+                      · exact atPrefix 767 (by omega) (by decide +kernel)
+                      · exact atPrefix 768 (by omega) (by decide +kernel)
+                  · by_cases h771 : i.val < 771
+                    · by_cases h770 : i.val < 770
+                      · exact atPrefix 769 (by omega) (by decide +kernel)
+                      · exact atPrefix 770 (by omega) (by decide +kernel)
+                    · by_cases h772 : i.val < 772
+                      · exact atPrefix 771 (by omega) (by decide +kernel)
+                      · exact atPrefix 772 (by omega) (by decide +kernel)
+                · by_cases h777 : i.val < 777
+                  · by_cases h775 : i.val < 775
+                    · by_cases h774 : i.val < 774
+                      · exact atPrefix 773 (by omega) (by decide +kernel)
+                      · exact atPrefix 774 (by omega) (by decide +kernel)
+                    · by_cases h776 : i.val < 776
+                      · exact atPrefix 775 (by omega) (by decide +kernel)
+                      · exact atPrefix 776 (by omega) (by decide +kernel)
+                  · by_cases h779 : i.val < 779
+                    · by_cases h778 : i.val < 778
+                      · exact atPrefix 777 (by omega) (by decide +kernel)
+                      · exact atPrefix 778 (by omega) (by decide +kernel)
+                    · by_cases h780 : i.val < 780
+                      · exact atPrefix 779 (by omega) (by decide +kernel)
+                      · exact atPrefix 780 (by omega) (by decide +kernel)
+            · by_cases h796 : i.val < 796
+              · by_cases h788 : i.val < 788
+                · by_cases h784 : i.val < 784
+                  · by_cases h782 : i.val < 782
+                    · exact atPrefix 781 (by omega) (by decide +kernel)
+                    · by_cases h783 : i.val < 783
+                      · exact atPrefix 782 (by omega) (by decide +kernel)
+                      · exact atPrefix 783 (by omega) (by decide +kernel)
+                  · by_cases h786 : i.val < 786
+                    · by_cases h785 : i.val < 785
+                      · exact atPrefix 784 (by omega) (by decide +kernel)
+                      · exact atPrefix 785 (by omega) (by decide +kernel)
+                    · by_cases h787 : i.val < 787
+                      · exact atPrefix 786 (by omega) (by decide +kernel)
+                      · exact atPrefix 787 (by omega) (by decide +kernel)
+                · by_cases h792 : i.val < 792
+                  · by_cases h790 : i.val < 790
+                    · by_cases h789 : i.val < 789
+                      · exact atPrefix 788 (by omega) (by decide +kernel)
+                      · exact atPrefix 789 (by omega) (by decide +kernel)
+                    · by_cases h791 : i.val < 791
+                      · exact atPrefix 790 (by omega) (by decide +kernel)
+                      · exact atPrefix 791 (by omega) (by decide +kernel)
+                  · by_cases h794 : i.val < 794
+                    · by_cases h793 : i.val < 793
+                      · exact atPrefix 792 (by omega) (by decide +kernel)
+                      · exact atPrefix 793 (by omega) (by decide +kernel)
+                    · by_cases h795 : i.val < 795
+                      · exact atPrefix 794 (by omega) (by decide +kernel)
+                      · exact atPrefix 795 (by omega) (by decide +kernel)
+              · by_cases h804 : i.val < 804
+                · by_cases h800 : i.val < 800
+                  · by_cases h798 : i.val < 798
+                    · by_cases h797 : i.val < 797
+                      · exact atPrefix 796 (by omega) (by decide +kernel)
+                      · exact atPrefix 797 (by omega) (by decide +kernel)
+                    · by_cases h799 : i.val < 799
+                      · exact atPrefix 798 (by omega) (by decide +kernel)
+                      · exact atPrefix 799 (by omega) (by decide +kernel)
+                  · by_cases h802 : i.val < 802
+                    · by_cases h801 : i.val < 801
+                      · exact atPrefix 800 (by omega) (by decide +kernel)
+                      · exact atPrefix 801 (by omega) (by decide +kernel)
+                    · by_cases h803 : i.val < 803
+                      · exact atPrefix 802 (by omega) (by decide +kernel)
+                      · exact atPrefix 803 (by omega) (by decide +kernel)
+                · by_cases h808 : i.val < 808
+                  · by_cases h806 : i.val < 806
+                    · by_cases h805 : i.val < 805
+                      · exact atPrefix 804 (by omega) (by decide +kernel)
+                      · exact atPrefix 805 (by omega) (by decide +kernel)
+                    · by_cases h807 : i.val < 807
+                      · exact atPrefix 806 (by omega) (by decide +kernel)
+                      · exact atPrefix 807 (by omega) (by decide +kernel)
+                  · by_cases h810 : i.val < 810
+                    · by_cases h809 : i.val < 809
+                      · exact atPrefix 808 (by omega) (by decide +kernel)
+                      · exact atPrefix 809 (by omega) (by decide +kernel)
+                    · by_cases h811 : i.val < 811
+                      · exact atPrefix 810 (by omega) (by decide +kernel)
+                      · exact atPrefix 811 (by omega) (by decide +kernel)
+          · by_cases h843 : i.val < 843
+            · by_cases h827 : i.val < 827
+              · by_cases h819 : i.val < 819
+                · by_cases h815 : i.val < 815
+                  · by_cases h813 : i.val < 813
+                    · exact atPrefix 812 (by omega) (by decide +kernel)
+                    · by_cases h814 : i.val < 814
+                      · exact atPrefix 813 (by omega) (by decide +kernel)
+                      · exact atPrefix 814 (by omega) (by decide +kernel)
+                  · by_cases h817 : i.val < 817
+                    · by_cases h816 : i.val < 816
+                      · exact atPrefix 815 (by omega) (by decide +kernel)
+                      · exact atPrefix 816 (by omega) (by decide +kernel)
+                    · by_cases h818 : i.val < 818
+                      · exact atPrefix 817 (by omega) (by decide +kernel)
+                      · exact atPrefix 818 (by omega) (by decide +kernel)
+                · by_cases h823 : i.val < 823
+                  · by_cases h821 : i.val < 821
+                    · by_cases h820 : i.val < 820
+                      · exact atPrefix 819 (by omega) (by decide +kernel)
+                      · exact atPrefix 820 (by omega) (by decide +kernel)
+                    · by_cases h822 : i.val < 822
+                      · exact atPrefix 821 (by omega) (by decide +kernel)
+                      · exact atPrefix 822 (by omega) (by decide +kernel)
+                  · by_cases h825 : i.val < 825
+                    · by_cases h824 : i.val < 824
+                      · exact atPrefix 823 (by omega) (by decide +kernel)
+                      · exact atPrefix 824 (by omega) (by decide +kernel)
+                    · by_cases h826 : i.val < 826
+                      · exact atPrefix 825 (by omega) (by decide +kernel)
+                      · exact atPrefix 826 (by omega) (by decide +kernel)
+              · by_cases h835 : i.val < 835
+                · by_cases h831 : i.val < 831
+                  · by_cases h829 : i.val < 829
+                    · by_cases h828 : i.val < 828
+                      · exact atPrefix 827 (by omega) (by decide +kernel)
+                      · exact atPrefix 828 (by omega) (by decide +kernel)
+                    · by_cases h830 : i.val < 830
+                      · exact atPrefix 829 (by omega) (by decide +kernel)
+                      · exact atPrefix 830 (by omega) (by decide +kernel)
+                  · by_cases h833 : i.val < 833
+                    · by_cases h832 : i.val < 832
+                      · exact atPrefix 831 (by omega) (by decide +kernel)
+                      · exact atPrefix 832 (by omega) (by decide +kernel)
+                    · by_cases h834 : i.val < 834
+                      · exact atPrefix 833 (by omega) (by decide +kernel)
+                      · exact atPrefix 834 (by omega) (by decide +kernel)
+                · by_cases h839 : i.val < 839
+                  · by_cases h837 : i.val < 837
+                    · by_cases h836 : i.val < 836
+                      · exact atPrefix 835 (by omega) (by decide +kernel)
+                      · exact atPrefix 836 (by omega) (by decide +kernel)
+                    · by_cases h838 : i.val < 838
+                      · exact atPrefix 837 (by omega) (by decide +kernel)
+                      · exact atPrefix 838 (by omega) (by decide +kernel)
+                  · by_cases h841 : i.val < 841
+                    · by_cases h840 : i.val < 840
+                      · exact atPrefix 839 (by omega) (by decide +kernel)
+                      · exact atPrefix 840 (by omega) (by decide +kernel)
+                    · by_cases h842 : i.val < 842
+                      · exact atPrefix 841 (by omega) (by decide +kernel)
+                      · exact atPrefix 842 (by omega) (by decide +kernel)
+            · by_cases h859 : i.val < 859
+              · by_cases h851 : i.val < 851
+                · by_cases h847 : i.val < 847
+                  · by_cases h845 : i.val < 845
+                    · by_cases h844 : i.val < 844
+                      · exact atPrefix 843 (by omega) (by decide +kernel)
+                      · exact atPrefix 844 (by omega) (by decide +kernel)
+                    · by_cases h846 : i.val < 846
+                      · exact atPrefix 845 (by omega) (by decide +kernel)
+                      · exact atPrefix 846 (by omega) (by decide +kernel)
+                  · by_cases h849 : i.val < 849
+                    · by_cases h848 : i.val < 848
+                      · exact atPrefix 847 (by omega) (by decide +kernel)
+                      · exact atPrefix 848 (by omega) (by decide +kernel)
+                    · by_cases h850 : i.val < 850
+                      · exact atPrefix 849 (by omega) (by decide +kernel)
+                      · exact atPrefix 850 (by omega) (by decide +kernel)
+                · by_cases h855 : i.val < 855
+                  · by_cases h853 : i.val < 853
+                    · by_cases h852 : i.val < 852
+                      · exact atPrefix 851 (by omega) (by decide +kernel)
+                      · exact atPrefix 852 (by omega) (by decide +kernel)
+                    · by_cases h854 : i.val < 854
+                      · exact atPrefix 853 (by omega) (by decide +kernel)
+                      · exact atPrefix 854 (by omega) (by decide +kernel)
+                  · by_cases h857 : i.val < 857
+                    · by_cases h856 : i.val < 856
+                      · exact atPrefix 855 (by omega) (by decide +kernel)
+                      · exact atPrefix 856 (by omega) (by decide +kernel)
+                    · by_cases h858 : i.val < 858
+                      · exact atPrefix 857 (by omega) (by decide +kernel)
+                      · exact atPrefix 858 (by omega) (by decide +kernel)
+              · by_cases h867 : i.val < 867
+                · by_cases h863 : i.val < 863
+                  · by_cases h861 : i.val < 861
+                    · by_cases h860 : i.val < 860
+                      · exact atPrefix 859 (by omega) (by decide +kernel)
+                      · exact atPrefix 860 (by omega) (by decide +kernel)
+                    · by_cases h862 : i.val < 862
+                      · exact atPrefix 861 (by omega) (by decide +kernel)
+                      · exact atPrefix 862 (by omega) (by decide +kernel)
+                  · by_cases h865 : i.val < 865
+                    · by_cases h864 : i.val < 864
+                      · exact atPrefix 863 (by omega) (by decide +kernel)
+                      · exact atPrefix 864 (by omega) (by decide +kernel)
+                    · by_cases h866 : i.val < 866
+                      · exact atPrefix 865 (by omega) (by decide +kernel)
+                      · exact atPrefix 866 (by omega) (by decide +kernel)
+                · by_cases h871 : i.val < 871
+                  · by_cases h869 : i.val < 869
+                    · by_cases h868 : i.val < 868
+                      · exact atPrefix 867 (by omega) (by decide +kernel)
+                      · exact atPrefix 868 (by omega) (by decide +kernel)
+                    · by_cases h870 : i.val < 870
+                      · exact atPrefix 869 (by omega) (by decide +kernel)
+                      · exact atPrefix 870 (by omega) (by decide +kernel)
+                  · by_cases h873 : i.val < 873
+                    · by_cases h872 : i.val < 872
+                      · exact atPrefix 871 (by omega) (by decide +kernel)
+                      · exact atPrefix 872 (by omega) (by decide +kernel)
+                    · by_cases h874 : i.val < 874
+                      · exact atPrefix 873 (by omega) (by decide +kernel)
+                      · exact atPrefix 874 (by omega) (by decide +kernel)
+        · by_cases h937 : i.val < 937
+          · by_cases h906 : i.val < 906
+            · by_cases h890 : i.val < 890
+              · by_cases h882 : i.val < 882
+                · by_cases h878 : i.val < 878
+                  · by_cases h876 : i.val < 876
+                    · exact atPrefix 875 (by omega) (by decide +kernel)
+                    · by_cases h877 : i.val < 877
+                      · exact atPrefix 876 (by omega) (by decide +kernel)
+                      · exact atPrefix 877 (by omega) (by decide +kernel)
+                  · by_cases h880 : i.val < 880
+                    · by_cases h879 : i.val < 879
+                      · exact atPrefix 878 (by omega) (by decide +kernel)
+                      · exact atPrefix 879 (by omega) (by decide +kernel)
+                    · by_cases h881 : i.val < 881
+                      · exact atPrefix 880 (by omega) (by decide +kernel)
+                      · exact atPrefix 881 (by omega) (by decide +kernel)
+                · by_cases h886 : i.val < 886
+                  · by_cases h884 : i.val < 884
+                    · by_cases h883 : i.val < 883
+                      · exact atPrefix 882 (by omega) (by decide +kernel)
+                      · exact atPrefix 883 (by omega) (by decide +kernel)
+                    · by_cases h885 : i.val < 885
+                      · exact atPrefix 884 (by omega) (by decide +kernel)
+                      · exact atPrefix 885 (by omega) (by decide +kernel)
+                  · by_cases h888 : i.val < 888
+                    · by_cases h887 : i.val < 887
+                      · exact atPrefix 886 (by omega) (by decide +kernel)
+                      · exact atPrefix 887 (by omega) (by decide +kernel)
+                    · by_cases h889 : i.val < 889
+                      · exact atPrefix 888 (by omega) (by decide +kernel)
+                      · exact atPrefix 889 (by omega) (by decide +kernel)
+              · by_cases h898 : i.val < 898
+                · by_cases h894 : i.val < 894
+                  · by_cases h892 : i.val < 892
+                    · by_cases h891 : i.val < 891
+                      · exact atPrefix 890 (by omega) (by decide +kernel)
+                      · exact atPrefix 891 (by omega) (by decide +kernel)
+                    · by_cases h893 : i.val < 893
+                      · exact atPrefix 892 (by omega) (by decide +kernel)
+                      · exact atPrefix 893 (by omega) (by decide +kernel)
+                  · by_cases h896 : i.val < 896
+                    · by_cases h895 : i.val < 895
+                      · exact atPrefix 894 (by omega) (by decide +kernel)
+                      · exact atPrefix 895 (by omega) (by decide +kernel)
+                    · by_cases h897 : i.val < 897
+                      · exact atPrefix 896 (by omega) (by decide +kernel)
+                      · exact atPrefix 897 (by omega) (by decide +kernel)
+                · by_cases h902 : i.val < 902
+                  · by_cases h900 : i.val < 900
+                    · by_cases h899 : i.val < 899
+                      · exact atPrefix 898 (by omega) (by decide +kernel)
+                      · exact atPrefix 899 (by omega) (by decide +kernel)
+                    · by_cases h901 : i.val < 901
+                      · exact atPrefix 900 (by omega) (by decide +kernel)
+                      · exact atPrefix 901 (by omega) (by decide +kernel)
+                  · by_cases h904 : i.val < 904
+                    · by_cases h903 : i.val < 903
+                      · exact atPrefix 902 (by omega) (by decide +kernel)
+                      · exact atPrefix 903 (by omega) (by decide +kernel)
+                    · by_cases h905 : i.val < 905
+                      · exact atPrefix 904 (by omega) (by decide +kernel)
+                      · exact atPrefix 905 (by omega) (by decide +kernel)
+            · by_cases h921 : i.val < 921
+              · by_cases h913 : i.val < 913
+                · by_cases h909 : i.val < 909
+                  · by_cases h907 : i.val < 907
+                    · exact atPrefix 906 (by omega) (by decide +kernel)
+                    · by_cases h908 : i.val < 908
+                      · exact atPrefix 907 (by omega) (by decide +kernel)
+                      · exact atPrefix 908 (by omega) (by decide +kernel)
+                  · by_cases h911 : i.val < 911
+                    · by_cases h910 : i.val < 910
+                      · exact atPrefix 909 (by omega) (by decide +kernel)
+                      · exact atPrefix 910 (by omega) (by decide +kernel)
+                    · by_cases h912 : i.val < 912
+                      · exact atPrefix 911 (by omega) (by decide +kernel)
+                      · exact atPrefix 912 (by omega) (by decide +kernel)
+                · by_cases h917 : i.val < 917
+                  · by_cases h915 : i.val < 915
+                    · by_cases h914 : i.val < 914
+                      · exact atPrefix 913 (by omega) (by decide +kernel)
+                      · exact atPrefix 914 (by omega) (by decide +kernel)
+                    · by_cases h916 : i.val < 916
+                      · exact atPrefix 915 (by omega) (by decide +kernel)
+                      · exact atPrefix 916 (by omega) (by decide +kernel)
+                  · by_cases h919 : i.val < 919
+                    · by_cases h918 : i.val < 918
+                      · exact atPrefix 917 (by omega) (by decide +kernel)
+                      · exact atPrefix 918 (by omega) (by decide +kernel)
+                    · by_cases h920 : i.val < 920
+                      · exact atPrefix 919 (by omega) (by decide +kernel)
+                      · exact atPrefix 920 (by omega) (by decide +kernel)
+              · by_cases h929 : i.val < 929
+                · by_cases h925 : i.val < 925
+                  · by_cases h923 : i.val < 923
+                    · by_cases h922 : i.val < 922
+                      · exact atPrefix 921 (by omega) (by decide +kernel)
+                      · exact atPrefix 922 (by omega) (by decide +kernel)
+                    · by_cases h924 : i.val < 924
+                      · exact atPrefix 923 (by omega) (by decide +kernel)
+                      · exact atPrefix 924 (by omega) (by decide +kernel)
+                  · by_cases h927 : i.val < 927
+                    · by_cases h926 : i.val < 926
+                      · exact atPrefix 925 (by omega) (by decide +kernel)
+                      · exact atPrefix 926 (by omega) (by decide +kernel)
+                    · by_cases h928 : i.val < 928
+                      · exact atPrefix 927 (by omega) (by decide +kernel)
+                      · exact atPrefix 928 (by omega) (by decide +kernel)
+                · by_cases h933 : i.val < 933
+                  · by_cases h931 : i.val < 931
+                    · by_cases h930 : i.val < 930
+                      · exact atPrefix 929 (by omega) (by decide +kernel)
+                      · exact atPrefix 930 (by omega) (by decide +kernel)
+                    · by_cases h932 : i.val < 932
+                      · exact atPrefix 931 (by omega) (by decide +kernel)
+                      · exact atPrefix 932 (by omega) (by decide +kernel)
+                  · by_cases h935 : i.val < 935
+                    · by_cases h934 : i.val < 934
+                      · exact atPrefix 933 (by omega) (by decide +kernel)
+                      · exact atPrefix 934 (by omega) (by decide +kernel)
+                    · by_cases h936 : i.val < 936
+                      · exact atPrefix 935 (by omega) (by decide +kernel)
+                      · exact atPrefix 936 (by omega) (by decide +kernel)
+          · by_cases h968 : i.val < 968
+            · by_cases h952 : i.val < 952
+              · by_cases h944 : i.val < 944
+                · by_cases h940 : i.val < 940
+                  · by_cases h938 : i.val < 938
+                    · exact atPrefix 937 (by omega) (by decide +kernel)
+                    · by_cases h939 : i.val < 939
+                      · exact atPrefix 938 (by omega) (by decide +kernel)
+                      · exact atPrefix 939 (by omega) (by decide +kernel)
+                  · by_cases h942 : i.val < 942
+                    · by_cases h941 : i.val < 941
+                      · exact atPrefix 940 (by omega) (by decide +kernel)
+                      · exact atPrefix 941 (by omega) (by decide +kernel)
+                    · by_cases h943 : i.val < 943
+                      · exact atPrefix 942 (by omega) (by decide +kernel)
+                      · exact atPrefix 943 (by omega) (by decide +kernel)
+                · by_cases h948 : i.val < 948
+                  · by_cases h946 : i.val < 946
+                    · by_cases h945 : i.val < 945
+                      · exact atPrefix 944 (by omega) (by decide +kernel)
+                      · exact atPrefix 945 (by omega) (by decide +kernel)
+                    · by_cases h947 : i.val < 947
+                      · exact atPrefix 946 (by omega) (by decide +kernel)
+                      · exact atPrefix 947 (by omega) (by decide +kernel)
+                  · by_cases h950 : i.val < 950
+                    · by_cases h949 : i.val < 949
+                      · exact atPrefix 948 (by omega) (by decide +kernel)
+                      · exact atPrefix 949 (by omega) (by decide +kernel)
+                    · by_cases h951 : i.val < 951
+                      · exact atPrefix 950 (by omega) (by decide +kernel)
+                      · exact atPrefix 951 (by omega) (by decide +kernel)
+              · by_cases h960 : i.val < 960
+                · by_cases h956 : i.val < 956
+                  · by_cases h954 : i.val < 954
+                    · by_cases h953 : i.val < 953
+                      · exact atPrefix 952 (by omega) (by decide +kernel)
+                      · exact atPrefix 953 (by omega) (by decide +kernel)
+                    · by_cases h955 : i.val < 955
+                      · exact atPrefix 954 (by omega) (by decide +kernel)
+                      · exact atPrefix 955 (by omega) (by decide +kernel)
+                  · by_cases h958 : i.val < 958
+                    · by_cases h957 : i.val < 957
+                      · exact atPrefix 956 (by omega) (by decide +kernel)
+                      · exact atPrefix 957 (by omega) (by decide +kernel)
+                    · by_cases h959 : i.val < 959
+                      · exact atPrefix 958 (by omega) (by decide +kernel)
+                      · exact atPrefix 959 (by omega) (by decide +kernel)
+                · by_cases h964 : i.val < 964
+                  · by_cases h962 : i.val < 962
+                    · by_cases h961 : i.val < 961
+                      · exact atPrefix 960 (by omega) (by decide +kernel)
+                      · exact atPrefix 961 (by omega) (by decide +kernel)
+                    · by_cases h963 : i.val < 963
+                      · exact atPrefix 962 (by omega) (by decide +kernel)
+                      · exact atPrefix 963 (by omega) (by decide +kernel)
+                  · by_cases h966 : i.val < 966
+                    · by_cases h965 : i.val < 965
+                      · exact atPrefix 964 (by omega) (by decide +kernel)
+                      · exact atPrefix 965 (by omega) (by decide +kernel)
+                    · by_cases h967 : i.val < 967
+                      · exact atPrefix 966 (by omega) (by decide +kernel)
+                      · exact atPrefix 967 (by omega) (by decide +kernel)
+            · by_cases h984 : i.val < 984
+              · by_cases h976 : i.val < 976
+                · by_cases h972 : i.val < 972
+                  · by_cases h970 : i.val < 970
+                    · by_cases h969 : i.val < 969
+                      · exact atPrefix 968 (by omega) (by decide +kernel)
+                      · exact atPrefix 969 (by omega) (by decide +kernel)
+                    · by_cases h971 : i.val < 971
+                      · exact atPrefix 970 (by omega) (by decide +kernel)
+                      · exact atPrefix 971 (by omega) (by decide +kernel)
+                  · by_cases h974 : i.val < 974
+                    · by_cases h973 : i.val < 973
+                      · exact atPrefix 972 (by omega) (by decide +kernel)
+                      · exact atPrefix 973 (by omega) (by decide +kernel)
+                    · by_cases h975 : i.val < 975
+                      · exact atPrefix 974 (by omega) (by decide +kernel)
+                      · exact atPrefix 975 (by omega) (by decide +kernel)
+                · by_cases h980 : i.val < 980
+                  · by_cases h978 : i.val < 978
+                    · by_cases h977 : i.val < 977
+                      · exact atPrefix 976 (by omega) (by decide +kernel)
+                      · exact atPrefix 977 (by omega) (by decide +kernel)
+                    · by_cases h979 : i.val < 979
+                      · exact atPrefix 978 (by omega) (by decide +kernel)
+                      · exact atPrefix 979 (by omega) (by decide +kernel)
+                  · by_cases h982 : i.val < 982
+                    · by_cases h981 : i.val < 981
+                      · exact atPrefix 980 (by omega) (by decide +kernel)
+                      · exact atPrefix 981 (by omega) (by decide +kernel)
+                    · by_cases h983 : i.val < 983
+                      · exact atPrefix 982 (by omega) (by decide +kernel)
+                      · exact atPrefix 983 (by omega) (by decide +kernel)
+              · by_cases h992 : i.val < 992
+                · by_cases h988 : i.val < 988
+                  · by_cases h986 : i.val < 986
+                    · by_cases h985 : i.val < 985
+                      · exact atPrefix 984 (by omega) (by decide +kernel)
+                      · exact atPrefix 985 (by omega) (by decide +kernel)
+                    · by_cases h987 : i.val < 987
+                      · exact atPrefix 986 (by omega) (by decide +kernel)
+                      · exact atPrefix 987 (by omega) (by decide +kernel)
+                  · by_cases h990 : i.val < 990
+                    · by_cases h989 : i.val < 989
+                      · exact atPrefix 988 (by omega) (by decide +kernel)
+                      · exact atPrefix 989 (by omega) (by decide +kernel)
+                    · by_cases h991 : i.val < 991
+                      · exact atPrefix 990 (by omega) (by decide +kernel)
+                      · exact atPrefix 991 (by omega) (by decide +kernel)
+                · by_cases h996 : i.val < 996
+                  · by_cases h994 : i.val < 994
+                    · by_cases h993 : i.val < 993
+                      · exact atPrefix 992 (by omega) (by decide +kernel)
+                      · exact atPrefix 993 (by omega) (by decide +kernel)
+                    · by_cases h995 : i.val < 995
+                      · exact atPrefix 994 (by omega) (by decide +kernel)
+                      · exact atPrefix 995 (by omega) (by decide +kernel)
+                  · by_cases h998 : i.val < 998
+                    · by_cases h997 : i.val < 997
+                      · exact atPrefix 996 (by omega) (by decide +kernel)
+                      · exact atPrefix 997 (by omega) (by decide +kernel)
+                    · by_cases h999 : i.val < 999
+                      · exact atPrefix 998 (by omega) (by decide +kernel)
+                      · exact atPrefix 999 (by omega) (by decide +kernel)
+
+end A292570

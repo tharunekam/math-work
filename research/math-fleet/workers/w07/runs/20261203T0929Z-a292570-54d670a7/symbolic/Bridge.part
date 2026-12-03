@@ -1,0 +1,197 @@
+namespace A292570
+
+open OMA.S_oeis_a292570
+
+structure Row where
+  partner : ℕ
+  inputs : ℕ
+  finalCarry : ℕ
+
+def Row.part (r : Row) (a : ℕ) : ℕ := (r.partner >>> (4*a)) % 16
+def Row.inc (r : Row) (a : ℕ) : ℕ := (r.inputs.testBit a).toNat
+def Row.column (r : Row) (a : ℕ) : ℕ := a + r.part a + r.inc a
+def Row.out (r : Row) (a : ℕ) : ℕ := r.column a / 10
+def Row.digit (r : Row) (a : ℕ) : ℕ := r.column a % 10
+def Row.extra (r : Row) : List ℕ := if r.finalCarry = 0 then [] else [r.finalCarry]
+
+def Row.lastOK (r : Row) (a : ℕ) : Prop :=
+  r.out a = r.finalCarry ∧ r.part a ≠ 0 ∧ (r.finalCarry ≠ 0 ∨ r.digit a ≠ 0)
+
+instance (r : Row) (a : ℕ) : Decidable (r.lastOK a) := by unfold Row.lastOK; infer_instance
+
+def digitList := List.range 10
+
+def rowOK (r : Row) (m : Masks) (i : ℕ) : Bool :=
+  decide (r.finalCarry < 10) &&
+  digitList.all fun a =>
+    decide (r.part a < 10) &&
+    (digitList.any fun b => r.part b == a) &&
+    ((r.extra.contains a) || (digitList.any fun b => r.digit b == a)) &&
+    (!(m.start a).testBit i || (r.inc a == 0)) &&
+    (!(m.finish a).testBit i || decide (r.lastOK a)) &&
+    (digitList.all fun b => !(m.edge a b).testBit i || (r.out a == r.inc b))
+
+structure RowSound (r : Row) (m : Masks) (i : ℕ) : Prop where
+  finalBound : r.finalCarry < 10
+  partBound : ∀ a < 10, r.part a < 10
+  partSurj : ∀ d < 10, ∃ a < 10, r.part a = d
+  sumSurj : ∀ d < 10, d ∈ r.extra ∨ ∃ a < 10, r.digit a = d
+  startOK : ∀ a < 10, (m.start a).testBit i → r.inc a = 0
+  finishOK : ∀ a < 10, (m.finish a).testBit i → r.lastOK a
+  edgeOK : ∀ a < 10, ∀ b < 10, (m.edge a b).testBit i → r.out a = r.inc b
+
+private theorem rowOK_sound (r : Row) (m : Masks) (i : ℕ) (h : rowOK r m i = true) :
+    RowSound r m i := by
+  simp only [rowOK, digitList, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+    List.any_eq_true, List.mem_range, beq_iff_eq, Bool.or_eq_true, Bool.not_eq_true',
+    List.contains_iff_mem] at h
+  obtain ⟨hf, hall⟩ := h
+  refine ⟨hf, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro a ha
+    exact (hall a ha).1.1.1.1.1
+  · intro a ha
+    exact (hall a ha).1.1.1.1.2
+  · intro a ha
+    exact (hall a ha).1.1.1.2
+  · intro a ha hs
+    rcases (hall a ha).1.1.2 with hn | he
+    · simp_all
+    · exact he
+  · intro a ha hs
+    rcases (hall a ha).1.2 with hn | he
+    · simp_all
+    · exact he
+  · intro a ha b hb hs
+    rcases (hall a ha).2 b hb with hn | he
+    · simp_all
+    · exact he
+
+def Path (r : Row) : ℕ → List ℕ → Prop
+  | a, [] => r.lastOK a
+  | a, b :: l => r.out a = r.inc b ∧ Path r b l
+
+private theorem walk_init_bit (m : Masks) (i : ℕ) (l : List ℕ) (s a : ℕ)
+    (h : (walk m s a l).testBit i) : s.testBit i := by
+  induction l generalizing s a with
+  | nil => exact (show s.testBit i ∧ (m.finish a).testBit i by simpa [walk] using h).1
+  | cons b l ih =>
+    have ht := ih (s &&& m.edge a b) b h
+    exact (show s.testBit i ∧ (m.edge a b).testBit i by simpa using ht).1
+
+private theorem walk_path (r : Row) (m : Masks) (i : ℕ) (v : RowSound r m i)
+    (l : List ℕ) (s a : ℕ) (ha : a < 10) (hl : ∀ d ∈ l, d < 10)
+    (h : (walk m s a l).testBit i) : Path r a l := by
+  induction l generalizing s a with
+  | nil =>
+    apply v.finishOK a ha
+    exact (show s.testBit i ∧ (m.finish a).testBit i by simpa [walk] using h).2
+  | cons b l ih =>
+    have hb : b < 10 := hl _ (by simp)
+    have ht := walk_init_bit m i l (s &&& m.edge a b) b h
+    have hh : s.testBit i ∧ (m.edge a b).testBit i := by simpa using ht
+    exact ⟨v.edgeOK a ha b hb hh.2, ih _ b hb (fun d hd => hl d (by simp [hd])) h⟩
+
+private theorem path_add (r : Row) (l : List ℕ) (a : ℕ) (h : Path r a l) :
+    Nat.ofDigits 10 (a :: l) + Nat.ofDigits 10 ((a :: l).map r.part) + r.inc a =
+      Nat.ofDigits 10 (((a :: l).map r.digit) ++ r.extra) := by
+  have col (b : ℕ) : r.digit b + 10*(r.out b) = b + r.part b + r.inc b :=
+    Nat.mod_add_div _ _
+  induction l generalizing a with
+  | nil =>
+    have he : Nat.ofDigits 10 r.extra = r.finalCarry := by
+      by_cases hf : r.finalCarry = 0 <;> simp [Row.extra, hf]
+    have ho := h.1
+    simp only [List.map_cons, List.map_nil, List.cons_append, List.nil_append,
+      Nat.ofDigits_singleton, Nat.ofDigits_cons, Nat.ofDigits_nil, Nat.mul_zero, Nat.add_zero, he]
+    have := col a
+    omega
+  | cons b l ih =>
+    have e := ih b h.2
+    have c := col a
+    have hab := h.1
+    change (a + 10 * Nat.ofDigits 10 (b :: l)) +
+        (r.part a + 10 * Nat.ofDigits 10 ((b :: l).map r.part)) + r.inc a =
+        r.digit a + 10 * Nat.ofDigits 10 (((b :: l).map r.digit) ++ r.extra)
+    omega
+
+private theorem path_last (r : Row) (l : List ℕ) (a : ℕ) (h : Path r a l) :
+    ((a :: l).map r.part).getLast? ≠ some 0 ∧
+      (((a :: l).map r.digit) ++ r.extra).getLast? ≠ some 0 := by
+  induction l generalizing a with
+  | nil =>
+    have hp := h.2.1
+    have hd := h.2.2
+    by_cases hf : r.finalCarry = 0 <;> simp_all [Row.extra]
+  | cons b l ih =>
+    simpa only [List.map_cons, List.cons_append, List.getLast?_cons_cons] using ih b h.2
+
+private theorem read_digits (l : List ℕ) (hl : ∀ a ∈ l, a < 10)
+    (he : l.getLast? ≠ some 0) : Nat.digits 10 (Nat.ofDigits 10 l) = l := by
+  apply Nat.digits_ofDigits 10 (by decide) l hl
+  intro hn hz
+  exact he (by rw [List.getLast?_eq_getLast hn, hz])
+
+theorem from_cover (m : Masks) (rows : ℕ → Row) (n : ℕ)
+    (startBound : ∀ a < 10, m.start a < 2^n)
+    (checked : ∀ i < n, rowOK (rows i) m i = true)
+    (covered : Covers m) : OMA.R_oeis_a292570_R1.H1 := by
+  intro N hN hp
+  have p := input_perm N hN hp
+  have nz : N ≠ 0 := by
+    intro hz
+    have hh := hp 1 (by decide)
+    simp [hz] at hh
+  have lead := input_lead N hp
+  obtain ⟨i, hi⟩ := Nat.exists_testBit_of_ne_zero (covered _ p lead)
+  cases eq : Nat.digits 10 N with
+  | nil => exact False.elim (Nat.digits_ne_nil_iff_ne_zero.mpr nz eq)
+  | cons a l =>
+    rw [eq] at hi p
+    have mem_iff (d : ℕ) : d ∈ a :: l ↔ d < 10 := by simpa using (p.mem_iff (a := d))
+    have ha : a < 10 := (mem_iff a).1 (by simp)
+    have hs := walk_init_bit m i l (m.start a) a hi
+    have hidx : i < n := by
+      by_contra! hle
+      have hlt := lt_of_lt_of_le (startBound a ha) (Nat.pow_le_pow_right (by decide) hle)
+      simp [Nat.testBit_lt_two_pow hlt] at hs
+    let r := rows i
+    have v : RowSound r m i := rowOK_sound _ _ _ (checked i hidx)
+    have hpath := walk_path r m i v l (m.start a) a ha
+      (fun d hd => (mem_iff d).1 (by simp [hd])) hi
+    have hlast := path_last r l a hpath
+    let partner := (a :: l).map r.part
+    let result := ((a :: l).map r.digit) ++ r.extra
+    have pp : ∀ d ∈ partner, d < 10 := by
+      intro d hd
+      obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hd
+      exact v.partBound x ((mem_iff x).1 hx)
+    have rr : ∀ d ∈ result, d < 10 := by
+      intro d hd
+      rcases List.mem_append.mp hd with h | h
+      · obtain ⟨x, hx, rfl⟩ := List.mem_map.mp h
+        exact Nat.mod_lt _ (by decide)
+      · by_cases hf : r.finalCarry = 0
+        · simp [Row.extra, hf] at h
+        · have he : d = r.finalCarry := by simpa [Row.extra, hf] using h
+          simpa [he] using v.finalBound
+    have pe := read_digits partner pp hlast.1
+    have re := read_digits result rr hlast.2
+    have hsum : N + Nat.ofDigits 10 partner = Nat.ofDigits 10 result := by
+      have h := path_add r l a hpath
+      have hn := Nat.ofDigits_digits 10 N
+      rw [eq] at hn
+      simpa only [v.startOK a ha hs, Nat.add_zero, hn] using h
+    refine ⟨Nat.ofDigits 10 partner, ?_, ?_, ?_⟩
+    · intro d hd
+      rw [pe]
+      obtain ⟨x, hx, he⟩ := v.partSurj d hd
+      exact List.mem_map.mpr ⟨x, (mem_iff x).2 hx, he⟩
+    · have len : partner.length = 10 := by simpa [partner] using p.length_eq
+      simpa [len] using Nat.ofDigits_lt_base_pow_length (by decide : 1 < 10) pp
+    · intro d hd
+      rw [hsum, re]
+      rcases v.sumSurj d hd with hd | ⟨x, hx, he⟩
+      · exact List.mem_append_right _ hd
+      · exact List.mem_append_left _ (List.mem_map.mpr ⟨x, (mem_iff x).2 hx, he⟩)
+
+end A292570

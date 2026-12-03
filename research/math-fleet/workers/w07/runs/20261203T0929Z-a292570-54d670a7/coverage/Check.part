@@ -1,0 +1,16 @@
+namespace A292570
+
+def checkTail (m : Masks) : ℕ → List ℕ → ℕ → ℕ → Bool
+  | 0, _, a, s => a == 0 || s &&& m.finish a != 0
+  | k+1, rem, a, s =>
+      rem.all fun b => checkTail m k (rem.erase b) b (s &&& m.edge a b)
+
+def prefixBlock (m : Masks) (key : ℕ) : Bool :=
+  let a := key / 100
+  let b := key / 10 % 10
+  let c := key % 10
+  if a = b ∨ a = c ∨ b = c then true else
+    checkTail m 7 ((((List.range 10).erase a).erase b).erase c) c
+      ((m.start a &&& m.edge a b) &&& m.edge b c)
+
+end A292570

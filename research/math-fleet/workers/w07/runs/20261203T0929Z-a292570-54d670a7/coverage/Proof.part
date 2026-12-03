@@ -1,0 +1,55 @@
+namespace A292570
+
+theorem checkTail_sound (m : Masks) {l : List ℕ} :
+    ∀ (rem : List ℕ) (a s : ℕ), l.Perm rem →
+      (a :: l).getLast? ≠ some 0 →
+      checkTail m l.length rem a s = true → walk m s a l ≠ 0 := by
+  induction l with
+  | nil =>
+    intro rem a s _ hlast hcheck
+    simpa [checkTail, walk, show a ≠ 0 by simpa using hlast] using hcheck
+  | cons b bs ih =>
+    intro rem a s hp hlast hcheck
+    have hb : b ∈ rem := hp.mem_iff.mp (List.mem_cons_self ..)
+    have htail : bs.Perm (rem.erase b) := by simpa using hp.erase b
+    have hcheck' := (List.all_eq_true.mp hcheck) b hb
+    exact ih (rem.erase b) b (s &&& m.edge a b) htail (by simpa using hlast) hcheck'
+
+theorem prefixBlocks_sound (m : Masks) (cert : ∀ i : Fin 1000, prefixBlock m i = true) :
+    Covers m := by
+  intro l hperm hlast
+  have hlen := hperm.length_eq
+  have hnodup := hperm.nodup_iff.mpr (List.nodup_range (n := 10))
+  rcases l with _ | ⟨a, l⟩
+  · simp at hlen
+  rcases l with _ | ⟨b, l⟩
+  · simp at hlen
+  rcases l with _ | ⟨c, l⟩
+  · simp at hlen
+  simp only [List.length_cons, List.length_range] at hlen
+  have h7 : l.length = 7 := by omega
+  have ha : a < 10 := List.mem_range.mp (hperm.mem_iff.mp (by simp))
+  have hb : b < 10 := List.mem_range.mp (hperm.mem_iff.mp (by simp))
+  have hc : c < 10 := List.mem_range.mp (hperm.mem_iff.mp (by simp))
+  have hab : a ≠ b := by
+    intro heq
+    exact (List.nodup_cons.mp hnodup).1 (by simp [heq])
+  have hac : a ≠ c := by
+    intro heq
+    exact (List.nodup_cons.mp hnodup).1 (by simp [heq])
+  have hbc : b ≠ c := by
+    intro hbc
+    exact (List.nodup_cons.mp (List.nodup_cons.mp hnodup).2).1 (by simp [hbc])
+  have p1 : (b :: c :: l).Perm ((List.range 10).erase a) := by simpa using hperm.erase a
+  have p2 : (c :: l).Perm (((List.range 10).erase a).erase b) := by simpa using p1.erase b
+  have p3 : l.Perm ((((List.range 10).erase a).erase b).erase c) := by simpa using p2.erase c
+  let k := 100*a + 10*b + c
+  have hk : k < 1000 := by dsimp [k]; omega
+  have hka : k / 100 = a := by dsimp [k]; omega
+  have hkb : k / 10 % 10 = b := by dsimp [k]; omega
+  have hkc : k % 10 = c := by dsimp [k]; omega
+  have cc := cert ⟨k, hk⟩
+  simp only [prefixBlock, hka, hkb, hkc, hab, hac, hbc, or_false, if_false] at cc
+  exact checkTail_sound m _ c _ p3 (by simpa using hlast) (by simpa only [h7] using cc)
+
+end A292570
