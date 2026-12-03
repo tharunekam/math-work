@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T13:10:14.000676Z",
-      "op": "record",
-      "revision": 1196,
-      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
-      "target": "mo-121687",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T13:12:12Z",
       "op": "heartbeat",
       "revision": 1197,
@@ -815,9 +807,17 @@
       "run_id": "w09-20261203-2e5e7e862e5e-new-math",
       "target": "mo-503885",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-03T14:30:55.449904Z",
+      "op": "reconcile_publish",
+      "revision": 1296,
+      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
+      "target": "mo-503885",
+      "worker": "w09"
     }
   ],
-  "revision": 1295,
+  "revision": 1296,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3597,9 +3597,25 @@
         "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
         "nonce": "mo503885-full-proof-20261202T0500Z-f403620b",
         "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+        "reconciliation": {
+          "branch": "math-fleet/proof/41ad926b5cd950017c14af3f591409292e039432d60d3c6dc8968925967d3cfe",
+          "checked_at": "2026-12-03T14:30:23Z",
+          "complete": true,
+          "matching_pr_count": 1,
+          "source_urls": [
+            "https://api.github.com/repos/tharunekam/open-math-agents/git/ref/heads/math-fleet/proof/41ad926b5cd950017c14af3f591409292e039432d60d3c6dc8968925967d3cfe",
+            "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls?state=all&head=tharunekam%3Amath-fleet%2Fproof%2F41ad926b5cd950017c14af3f591409292e039432d60d3c6dc8968925967d3cfe&base=main&per_page=100"
+          ],
+          "submission": {
+            "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+            "path": "proofs/mo-503885.lean",
+            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179759",
+            "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4"
+          }
+        },
         "repair_pr_url": null,
         "run_id": "interactive-w09-20261202T0438Z-mo503885",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "mo-503885",
         "target_generation": 1,
         "worker": "w09",
@@ -3646,10 +3662,16 @@
             "report_ref": "https://github.com/tharunekam/open-math-agents/blob/9a12bdb2a76dbf35dd278388cdd7b75348c8aded/research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/verification/official/receipt.json",
             "verdict": "accepted"
           },
-          "scope": "Exact full original finite-group probability-measure theorem at inclusive L1 defect1/10; arbitrary nonabelian groups and zero defect. Formal estimate233/51 implies requested5."
+          "scope": "Exact full original finite-group probability-measure theorem at inclusive L1 defect1/10; arbitrary nonabelian groups and zero defect. Formal estimate233/51 implies requested5.",
+          "submission": {
+            "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+            "path": "proofs/mo-503885.lean",
+            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179759",
+            "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4"
+          }
         },
         "owner": "w09",
-        "stage": "official_checked",
+        "stage": "submitted",
         "updated_at": "2026-12-02T05:02:58.927535Z"
       }
     },
@@ -7249,7 +7271,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T14:30:46.597742Z",
+  "updated_at": "2026-12-03T14:30:55.449904Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
