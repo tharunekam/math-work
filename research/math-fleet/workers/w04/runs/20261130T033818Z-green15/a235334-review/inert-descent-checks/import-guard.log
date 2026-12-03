@@ -1,0 +1,9 @@
+A235334Review.largerPrimeOfInertPart : ∀ (D k : ℕ),
+  0 < D →
+    0 < k →
+      k ≤ D →
+        (∀ (p : ℕ), Nat.Prime p → p ∣ D → p = 2 ∨ p % 4 = 3) →
+          Nat.Prime (2 * (D * k) ^ 2 - 1) →
+            (∀ (a b : ℕ), 0 < a → 0 < b → a * b = (2 * (D * k) ^ 2 - 1) * (2 * (D * k) ^ 2 + 1) → IsSquare (a + b)) →
+              Nat.Prime (2 * (D * k) ^ 2 + 1)
+'A235334Review.largerPrimeOfInertPart' depends on axioms: [propext, Classical.choice, Quot.sound]

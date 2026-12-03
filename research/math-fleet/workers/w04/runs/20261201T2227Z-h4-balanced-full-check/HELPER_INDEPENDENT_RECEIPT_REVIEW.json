@@ -1,0 +1,109 @@
+{
+  "schema": "independent_scoped_helper_receipt_review_v1",
+  "reviewer_id": "proof_recovery_review",
+  "created_at_utc": "2026-12-01T22:22:08.568530+00:00",
+  "evidence_binding_verdict": "pass",
+  "batch_disposition": "rejected because Cbv fails; three separately kernel-checked helper variants",
+  "scope": "The single original benchmarkState closure under its literal NoRedTriples/NoBlueRuns/Compatible guard, for each named variant. Full Green14 H4 is not verified by this artifact.",
+  "run_id": 46756133496,
+  "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46756133496",
+  "job_id": 143036802904,
+  "workflow_commit": "ad8e52212c07196daf59915932c82867e32b6d40",
+  "actual_workflow_conclusion": "failure",
+  "artifact_id": 15546935601,
+  "artifact_zip_sha256": "ade5e80899a91e218fc190113451d9c58cc13cbbc91847d5a18f7ed9734585d2",
+  "artifact_file_count": 36,
+  "manifest_hashes_verified": 35,
+  "all_archive_entries_match_extraction": true,
+  "request_sha256": "a51ed75343775631ea5c497729d1103cc4d24497bc13ae816575bbab4e560506",
+  "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "workflow_sha256": "1119fcb0d5ad50b13c6bba44db934475b13ef75126750b830930223e2584072f",
+  "original_adapter_and_workflow_bytes_verified": true,
+  "environment_before_and_after_byte_identical": true,
+  "pins": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "helpers": [
+    {
+      "variant": "Kernel",
+      "status": "kernel_checked",
+      "source_sha256": "d2a58bb3e5d3c99d8245fccdb04f630e6f8d8b12bdc9f130ac4ae0533f058bfe",
+      "guard_sha256": "af6d3233443cbcedacd6df880b4bf99239695edaceb9f092e0084f7399f8a4d1",
+      "source_commit": "18e2c21223aabe3681668b41fac4a71b28df09d5",
+      "assembled_sha256": "704d8d895bc0966d62a770f5ca685dbf32cf38a3349cfa58c53e92640debcdf7",
+      "exit_code": 0,
+      "timed_out": false,
+      "full_source_and_guard_match_independent_math_review": true,
+      "literal_original_benchmark_guard_verified": true,
+      "actual_axiom_reports": [
+        "'Green14H4BenchKernel.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Green14H4BenchKernelAudit.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "actual_errors": []
+    },
+    {
+      "variant": "Cbv",
+      "status": "rejected",
+      "source_sha256": "16d262e8d2f21cf83777a11b9010d2b52d746d542994edd6119ad52fcda4f6b2",
+      "guard_sha256": "af31909e5a88f36d155166c584aba3f3d497ad1994d806d263a9b624fde13927",
+      "source_commit": "18e2c21223aabe3681668b41fac4a71b28df09d5",
+      "assembled_sha256": "dacc0612650e003343106336c6a5728cc83dda30b6279016c6fb4a08109b47f4",
+      "exit_code": 1,
+      "timed_out": false,
+      "full_source_and_guard_match_independent_math_review": true,
+      "literal_original_benchmark_guard_verified": true,
+      "actual_axiom_reports": [
+        "'Green14H4BenchCbv.leaf' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "'Green14H4BenchCbvAudit.leaf' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      ],
+      "actual_errors": [
+        "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/green14-h4-cbv/assembled.lean:410:39: error: `simp` failed: maximum number of steps exceeded"
+      ]
+    },
+    {
+      "variant": "Literal",
+      "status": "kernel_checked",
+      "source_sha256": "951129ef10acfa8efee8782d755f9cf3fa9a02e9bb1d81be73eabc876f044b7a",
+      "guard_sha256": "ab4b7eb21a6b7a825a3363b91a7364a206706ddc99fa1d3254c3a5971f99ea75",
+      "source_commit": "18e2c21223aabe3681668b41fac4a71b28df09d5",
+      "assembled_sha256": "a310e5946ee9fd5e099e5a990bede2a58bf2713dbf123d5ff67ef83dea31cda6",
+      "exit_code": 0,
+      "timed_out": false,
+      "full_source_and_guard_match_independent_math_review": true,
+      "literal_original_benchmark_guard_verified": true,
+      "actual_axiom_reports": [
+        "'Green14H4BenchLiteral.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Green14H4BenchLiteralAudit.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "actual_errors": []
+    },
+    {
+      "variant": "FastLiteral",
+      "status": "kernel_checked",
+      "source_sha256": "aeff7c52e89633329449c45ed3edfe9c67dca2ca113829c4bb4fabfef9428c7d",
+      "guard_sha256": "2caf5a33b3711073c717c56f06d762a102aaf80218da8a169e96e36724d3db9d",
+      "source_commit": "18e2c21223aabe3681668b41fac4a71b28df09d5",
+      "assembled_sha256": "12cc57f8c991278713628f1bf287eaf8b65ad95fb5b3be908b3623a765d74a45",
+      "exit_code": 0,
+      "timed_out": false,
+      "full_source_and_guard_match_independent_math_review": true,
+      "literal_original_benchmark_guard_verified": true,
+      "actual_axiom_reports": [
+        "'Green14H4BenchFastLiteral.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Green14H4BenchFastLiteralAudit.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "actual_errors": []
+    }
+  ],
+  "official_checked": false,
+  "catalog_acceptance": false,
+  "full_H4_source_8fd743d6_acceptance": false,
+  "individual_speed_ranking_supported": false,
+  "timing_scope": "Invocation records have no individual duration timestamps; each completes below its600-second timeout. No per-variant speed or full-H4 runtime inference is made.",
+  "source_review_reused": "work/proof_review/GREEN14_HELPER_VARIANTS_REVIEW.json",
+  "remote_mutations_performed": false
+}

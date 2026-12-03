@@ -1,0 +1,45 @@
+{
+  "schema": "independent_green14_stronger_route_assessment_v1",
+  "reviewer": "proof_recovery_review",
+  "created_at_utc": "2026-12-01T22:52:53.208239+00:00",
+  "original_source_sha256": "701af16c1e8b11d6714bcb875174f8c555810b0ee3a4ce376eda0c18e2096046",
+  "frozen_candidate_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+  "scope": "Static mathematical assessment of exact-state sharing and binary-clause pruning for the current valid deterministic search. No Lean source change, new checker run, or full search replay.",
+  "exact_state_dag": {
+    "conclusion": "No repeated complete states across distinct valid branches, between ancestors and descendants, or between the two anchor roots.",
+    "invariant_1": "The doubled bit at position 8*p records whether p has ever been chosen red. choose only ORs this field; erase leaves it unchanged.",
+    "invariant_2": "A deleted candidate p cannot be reintroduced by subsequent valid row actions. choose q can add only q, and q is read from the current remaining-candidate mask; q cannot equal an absent p.",
+    "first_divergence_proof": "A split point lies in an uncovered row and is therefore an unassigned candidate. The red child permanently records doubled[8*p]=true. The erase child permanently excludes p, so its doubled[8*p] stays false. Their descendants cannot have identical full states.",
+    "ancestor_proof": "Each actual choose action adds a previously unrecorded red point; each actual erase action permanently removes an unassigned candidate. At least one field changes irreversibly.",
+    "anchor_separation": "Anchor117 chooses point117 initially; anchor118 excludes point117 from the initial candidate mask. The permanent doubled bit distinguishes the entire two trees.",
+    "qualification": "This conclusion concerns the valid selected-row search. The generic splitClosed lemma permits arbitrary p and by itself does not impose freshness or candidate membership.",
+    "bounded_decoder_verification": {
+      "point_indices": 218,
+      "rail_positions": 1590,
+      "distinct_lookup_indices": 1604,
+      "all_exact": true,
+      "all_rail_rows_valid": true
+    }
+  },
+  "binary_clause_route": {
+    "positive_clauses": "For every uncovered progression with exactly two possible red points p,q, obtain x_p OR x_q.",
+    "negative_clauses": "For a pair p,q completing a red arithmetic triple with an already red point, obtain NOT x_p OR NOT x_q.",
+    "soundness": "Any compatible coloring without red triples or blue15-runs satisfies these clauses. Ordinary choose/erase plus complete unit propagation simulates implication propagation for this binary formula.",
+    "direct_unsat_obstruction": "If the binary formula were unsatisfiable, a contradictory implication SCC would contain x and NOT x. Starting with either truth value would unit-propagate to conflict. Thus the completed no-dual-closure scan excludes such a direct binary UNSAT certificate at the scanned retained leaves.",
+    "not_excluded": "One-sided failed literals. The scan records only trials where both children conflict, and only evaluates the blue child if the red child already conflicts. It does not report whether one side alone conflicts.",
+    "productive_next_route": "Record one-sided failed-literal certificates, adopt the forced opposite value, and repeat. Existing splitClosed plus a small check_sound proof for the impossible side and a proof for the continuation composes soundly. Any claimed saving must be measured and then kernel checked in a new exact candidate.",
+    "scope_limit": "The completed scan applies to these retained leaf states after unit saturation, not every deeper state. This assessment does not prove that failed literals will save work."
+  },
+  "existing_scan": {
+    "path": "work/new_proof/next_simplification/UNIT_SPLIT_SCAN_REPORT.json",
+    "sha256": "c7dd7ebf4571aef7cbcfd2ba80abcf15b8d119d0a4b3f2bdfedf0de7e5230513",
+    "complete": true,
+    "leaves": 1585,
+    "points": 272092,
+    "propagation_actions": 287024,
+    "dual_closures": 0
+  },
+  "candidate_changed": false,
+  "full_search_replayed": false,
+  "acceptance_claim": false
+}

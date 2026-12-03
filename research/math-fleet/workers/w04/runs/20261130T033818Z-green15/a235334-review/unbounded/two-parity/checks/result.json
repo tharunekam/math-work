@@ -1,0 +1,127 @@
+{
+  "axiom_auditor_sha256": "188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4",
+  "declarations": [
+    "A235334Review.oddCofactorRatiosUnbounded",
+    "A235334Review.largerPrimeOfOddUnboundedFamily"
+  ],
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard_sha256": "905e9d617df6600f2af70352b232a5f32a30cbed84dbcc9e00672b3eae3b6847",
+  "infinitely_many_simultaneously_prime_normalized_pairs_proved": false,
+  "kernel_verified_admissible_odd_parameter_ratios_unbounded": true,
+  "kernel_verified_odd_unbounded_family_H2": true,
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "objects": {
+    "A235334OddFamily.olean": {
+      "bytes": 5721048,
+      "sha256": "eab6d4403c8a25cabf3fffb5bed3a6066c497c5dcb1d2fddbd522dfebbba49ff"
+    }
+  },
+  "official_acceptance": false,
+  "run_head": "8c1bcf377a29fca361a87a9efa364a1574201bf8",
+  "run_id": "46386605485",
+  "runner": {
+    "bytes": 5509,
+    "sha256": "dedf1732d44b6a93155d2d25b37a45bd92648c65d018bb255d132ce5c98bb332"
+  },
+  "schema": "a235334-odd-unbounded-family-v1",
+  "scope": "For odd d>=3 with each odd prime divisor congruent to 3 modulo 4 and any positive odd e with e^4<2*d^2, D=d^2, k=(2*d*e)^2+1 and u=D*k, prime A and the original positive factor-pair square property imply prime Q. For every natural M some admissible d,e satisfy M*D<k.",
+  "source_sha256": "61cc14f4b891bf4d02cadeef0d5f1aac99022afe77189c492d52c9a31eb79f28",
+  "stages": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/mnt/oma/odd-unbounded-family-result/source.time",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-M10000",
+        "-o",
+        ".lake/build/lib/lean/A235334OddFamily.olean",
+        "A235334OddFamily.lean"
+      ],
+      "declaration_axioms": {
+        "A235334Review.largerPrimeOfOddUnboundedFamily": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A235334Review.oddCofactorRatiosUnbounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "elapsed_seconds": 27.817,
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T09:02:25.949+00:00",
+      "log": {
+        "bytes": 3775,
+        "sha256": "fc2ef5a5a36afe66e0b2b5b13a34783cf3f1f5072fce8147dc37913d560d0b71"
+      },
+      "name": "source",
+      "resources": {
+        "bytes": 842,
+        "sha256": "e4a460a234356e2a0dda4bd2395877f6d6c473d58066dcfa7280241f336401c8"
+      },
+      "started_utc": "2026-11-30T09:01:58.131+00:00",
+      "timeout_seconds": 300
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/mnt/oma/odd-unbounded-family-result/import-guard.time",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-M10000",
+        "A235334OddFamilyGuard.lean"
+      ],
+      "declaration_axioms": {
+        "A235334Review.largerPrimeOfOddUnboundedFamily": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A235334Review.oddCofactorRatiosUnbounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "elapsed_seconds": 4.572,
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T09:02:30.533+00:00",
+      "log": {
+        "bytes": 1040,
+        "sha256": "13391f5475a4a3a5375732b819b2a75a23d5865101c34289c1051651b5def7f0"
+      },
+      "name": "import-guard",
+      "resources": {
+        "bytes": 794,
+        "sha256": "c91146f4804fb350a65d8e26641bbd3e5632a152b996a23e5bbe0c995e23609f"
+      },
+      "started_utc": "2026-11-30T09:02:25.961+00:00",
+      "timeout_seconds": 300
+    }
+  ],
+  "statement_blob": "32d17c25249dd937b0095d3c7b3f06daf1cb765d",
+  "unrestricted_H2_solved": false
+}

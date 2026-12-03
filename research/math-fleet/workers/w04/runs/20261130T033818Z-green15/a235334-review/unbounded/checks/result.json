@@ -1,0 +1,127 @@
+{
+  "axiom_auditor_sha256": "188f01ef6bb19ba659912509235b7eab0a3ccc06b0395a94acc628c520f8b4e4",
+  "declarations": [
+    "A235334Review.cofactorRatiosUnbounded",
+    "A235334Review.largerPrimeOfUnboundedFamily"
+  ],
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "guard_sha256": "8460f11dc6ffd34f39a639407c272eb400c3253e0e4a132d9ccf17f6436c131c",
+  "infinitely_many_simultaneously_prime_normalized_pairs_proved": false,
+  "kernel_verified_admissible_parameter_ratios_unbounded": true,
+  "kernel_verified_unbounded_family_H2": true,
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "objects": {
+    "A235334Unbounded.olean": {
+      "bytes": 6038776,
+      "sha256": "15e209ac5dba5df45cb13816e6e8b37d0a803f1e0690ed3e8887d003044c3d9e"
+    }
+  },
+  "official_acceptance": false,
+  "run_head": "fe3f6c8cbf3e3aac873a1e7dcf8a06c18486985e",
+  "run_id": "46383800469",
+  "runner": {
+    "bytes": 5471,
+    "sha256": "9832d39a73ab0c573758153447ae62726f23408d5621a4be484cedfe586a0ea2"
+  },
+  "schema": "a235334-unbounded-parameter-family-v1",
+  "scope": "For t>=2 with each odd prime divisor of t congruent to 3 modulo 4, D=(6*t^2)^2, k=(6*t+24*t^3)^2+1, u=D*k, prime A and the original positive factor-pair square property imply prime Q. For every natural M some admissible t satisfies M*D<k.",
+  "source_sha256": "fe7f8d3416755bbe40aaec1294dba23d917351b85e695b5014178241814cb3c4",
+  "stages": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/mnt/oma/unbounded-family-result/source.time",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-M10000",
+        "-o",
+        ".lake/build/lib/lean/A235334Unbounded.olean",
+        "A235334Unbounded.lean"
+      ],
+      "declaration_axioms": {
+        "A235334Review.cofactorRatiosUnbounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A235334Review.largerPrimeOfUnboundedFamily": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "elapsed_seconds": 19.935,
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T08:43:14.844+00:00",
+      "log": {
+        "bytes": 3569,
+        "sha256": "0e21cde4b245419bf833406650338467ccdc023151e65a8074e78c5553844ca7"
+      },
+      "name": "source",
+      "resources": {
+        "bytes": 842,
+        "sha256": "332ccffe30b092aa72c0a37049ff3e3a4344038ffe548464a83c0387b59973e5"
+      },
+      "started_utc": "2026-11-30T08:42:54.909+00:00",
+      "timeout_seconds": 300
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/mnt/oma/unbounded-family-result/import-guard.time",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-M10000",
+        "A235334UnboundedGuard.lean"
+      ],
+      "declaration_axioms": {
+        "A235334Review.cofactorRatiosUnbounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "A235334Review.largerPrimeOfUnboundedFamily": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "elapsed_seconds": 4.173,
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T08:43:19.027+00:00",
+      "log": {
+        "bytes": 834,
+        "sha256": "9a15c35bf51b9fa08eb27309b227ee5618b3f8b0b63280f7ea40a266b06308b0"
+      },
+      "name": "import-guard",
+      "resources": {
+        "bytes": 794,
+        "sha256": "5425497a03a41bbc1e504a8a8c56f6edd46bfcf3563bf38ca2ecfbb3eed035dc"
+      },
+      "started_utc": "2026-11-30T08:43:14.854+00:00",
+      "timeout_seconds": 300
+    }
+  ],
+  "statement_blob": "32d17c25249dd937b0095d3c7b3f06daf1cb765d",
+  "unrestricted_H2_solved": false
+}

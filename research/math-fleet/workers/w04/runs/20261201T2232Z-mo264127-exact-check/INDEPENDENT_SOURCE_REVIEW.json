@@ -1,0 +1,534 @@
+{
+  "schema": "independent_exact_source_mathematical_review_v1",
+  "reviewer_id": "proof_recovery_review",
+  "created_at_utc": "2026-12-01T22:10:54.427656+00:00",
+  "verdict": "PASS_FOR_FRESH_OFFICIAL_CHECK",
+  "target_id": "mo-264127.R1.H1",
+  "source_path": "work/new_proof/w04_admission/mo-264127.R1.H1.lean",
+  "source_sha256": "030fcf9aae327e46a98344865d7e9f1573eb6b0e29af94d2f7e7658dcfff94b3",
+  "source_git_blob": "03813a7e57ea39e0c745d9d8083b89512ff460fb",
+  "source_bytes": 37448,
+  "literal_guard": "example : _root_.OMA.R_mo_264127_R1.H1 := _root_.OMA.solution",
+  "source_imports": [
+    "OMAReductions.R_mo_264127_R1",
+    "Mathlib"
+  ],
+  "scope": "All four d=6 and five d=7 registered comparisons, for every real t>=0 and all functions satisfying the exact original ODE/initial/boundary hypotheses. No H2, d>=8, root graph theorem or external leaderboard acceptance claimed.",
+  "ordinary_mathematics_review": [
+    "scalar_nonneg uses the exact integrating factor exp(lam*t), proves its product derivative exp(lam*t)*r(t), and monotonicity on [0,infinity). No sign assumption on lam is required; positivity of exp gives nonnegativity of f.",
+    "row_derivative applies the finite sum derivative and integer-to-real casting, then exchanges finite sums and uses s=r*A+lam*r. Thus the forcing term is exactly the next row evaluation.",
+    "positive_chain applies reverse induction on Fin(k+1). The last row is zero; every initial row value is its nonnegative row sum because all x coordinates start at one. Each predecessor is nonnegative by scalar_nonneg.",
+    "Both literal state arrays contain precisely f1..fd, Psi1..Psid, and U(m,w) with 1<=m and m+w<=d-2. Their derivative successors close in these arrays using exactly the original boundary equalities; every explicit Lean hx and hx0 branch matches the corresponding coordinate.",
+    "The theorem splits exactly d=6 or7, interval_cases covers m=1..d-2, and its nine uses of positive_chain evaluate the desired expression. The last m case in each degree substitutes the two required boundary U terms by Psi. There are no extra premises or weakened endpoint."
+  ],
+  "independent_arithmetic": [
+    {
+      "degree": 6,
+      "state_dimension": 22,
+      "state_declarations_exact": true,
+      "literal_ODE_matrix_exact": true,
+      "nontruncating_natural_subtractions_verified": true,
+      "target_inequalities": 4,
+      "chain_steps": 9,
+      "component_identities_verified": 792,
+      "all_target_rows_exact": true,
+      "all_initial_row_sums_nonnegative": true,
+      "all_terminal_rows_zero": true,
+      "rates": [
+        18,
+        18,
+        14,
+        14,
+        12,
+        12,
+        10,
+        10,
+        6
+      ],
+      "initial_row_sums": [
+        [
+          0,
+          1,
+          32,
+          596,
+          8396,
+          78352,
+          575816,
+          2545056,
+          10199520,
+          0
+        ],
+        [
+          0,
+          1,
+          28,
+          426,
+          4344,
+          26796,
+          144960,
+          537840,
+          2151360,
+          0
+        ],
+        [
+          0,
+          1,
+          25,
+          298,
+          2626,
+          15860,
+          93640,
+          371520,
+          1486080,
+          0
+        ],
+        [
+          0,
+          1,
+          22,
+          264,
+          2496,
+          16512,
+          102144,
+          414720,
+          1658880,
+          0
+        ]
+      ],
+      "largest_absolute_integer_coefficient": 36741600,
+      "boundary_substitutions_verified": [
+        [
+          [
+            "U",
+            2,
+            3
+          ],
+          [
+            "\u03a8",
+            2
+          ]
+        ],
+        [
+          [
+            "U",
+            1,
+            4
+          ],
+          [
+            "\u03a8",
+            1
+          ]
+        ],
+        [
+          [
+            "U",
+            3,
+            2
+          ],
+          [
+            "\u03a8",
+            3
+          ]
+        ],
+        [
+          [
+            "U",
+            2,
+            3
+          ],
+          [
+            "\u03a8",
+            2
+          ]
+        ],
+        [
+          [
+            "U",
+            4,
+            1
+          ],
+          [
+            "\u03a8",
+            4
+          ]
+        ],
+        [
+          [
+            "U",
+            3,
+            2
+          ],
+          [
+            "\u03a8",
+            3
+          ]
+        ],
+        [
+          [
+            "U",
+            5,
+            0
+          ],
+          [
+            "\u03a8",
+            5
+          ]
+        ],
+        [
+          [
+            "U",
+            4,
+            1
+          ],
+          [
+            "\u03a8",
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "degree": 7,
+      "state_dimension": 29,
+      "state_declarations_exact": true,
+      "literal_ODE_matrix_exact": true,
+      "nontruncating_natural_subtractions_verified": true,
+      "target_inequalities": 5,
+      "chain_steps": 12,
+      "component_identities_verified": 1740,
+      "all_target_rows_exact": true,
+      "all_initial_row_sums_nonnegative": true,
+      "all_terminal_rows_zero": true,
+      "rates": [
+        27,
+        27,
+        22,
+        22,
+        17,
+        17,
+        16,
+        15,
+        15,
+        12,
+        12,
+        7
+      ],
+      "initial_row_sums": [
+        [
+          0,
+          1,
+          50,
+          1570,
+          40130,
+          697140,
+          10058580,
+          114354000,
+          1030276080,
+          8529310800,
+          43046640000,
+          213686968320,
+          0
+        ],
+        [
+          0,
+          1,
+          46,
+          1290,
+          28310,
+          370176,
+          3678336,
+          27479808,
+          169382016,
+          1146980736,
+          5078163456,
+          25390817280,
+          0
+        ],
+        [
+          0,
+          1,
+          43,
+          1066,
+          18876,
+          185508,
+          1476612,
+          9835488,
+          61274016,
+          433898208,
+          2000609280,
+          10003046400,
+          0
+        ],
+        [
+          0,
+          1,
+          40,
+          858,
+          14694,
+          157032,
+          1547784,
+          13591584,
+          106927200,
+          849549600,
+          4230144000,
+          21150720000,
+          0
+        ],
+        [
+          0,
+          1,
+          37,
+          830,
+          15400,
+          184500,
+          2002500,
+          18810000,
+          153630000,
+          1238490000,
+          6220800000,
+          31104000000,
+          0
+        ]
+      ],
+      "largest_absolute_integer_coefficient": 991286968320,
+      "boundary_substitutions_verified": [
+        [
+          [
+            "U",
+            2,
+            4
+          ],
+          [
+            "\u03a8",
+            2
+          ]
+        ],
+        [
+          [
+            "U",
+            1,
+            5
+          ],
+          [
+            "\u03a8",
+            1
+          ]
+        ],
+        [
+          [
+            "U",
+            3,
+            3
+          ],
+          [
+            "\u03a8",
+            3
+          ]
+        ],
+        [
+          [
+            "U",
+            2,
+            4
+          ],
+          [
+            "\u03a8",
+            2
+          ]
+        ],
+        [
+          [
+            "U",
+            4,
+            2
+          ],
+          [
+            "\u03a8",
+            4
+          ]
+        ],
+        [
+          [
+            "U",
+            3,
+            3
+          ],
+          [
+            "\u03a8",
+            3
+          ]
+        ],
+        [
+          [
+            "U",
+            5,
+            1
+          ],
+          [
+            "\u03a8",
+            5
+          ]
+        ],
+        [
+          [
+            "U",
+            4,
+            2
+          ],
+          [
+            "\u03a8",
+            4
+          ]
+        ],
+        [
+          [
+            "U",
+            6,
+            0
+          ],
+          [
+            "\u03a8",
+            6
+          ]
+        ],
+        [
+          [
+            "U",
+            5,
+            1
+          ],
+          [
+            "\u03a8",
+            5
+          ]
+        ]
+      ]
+    }
+  ],
+  "integer_component_identities_total": 2532,
+  "analytic_and_indexing_review": "pass",
+  "lean_compile_claimed": false,
+  "prerequisite_manifest": {
+    "observed_main": "b340fb077509e64a53d539b804d2b314a4ac0e1e",
+    "files": [
+      {
+        "repository_path": "reductions/mo-264127.R1.lean",
+        "local_path": "work/new_proof/w04_admission/current_reduction.lean",
+        "bytes": 230745,
+        "sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458",
+        "git_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+        "imports": [
+          "OMAStatements.S_mo_264127",
+          "Mathlib.Analysis.Calculus.Deriv.Basic",
+          "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+          "Mathlib.Analysis.Calculus.Deriv.Pow",
+          "Mathlib.Analysis.Calculus.SmoothSeries",
+          "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+        ]
+      },
+      {
+        "repository_path": "statements/mo-264127.lean",
+        "local_path": "work/new_proof/w04_admission/current_statement.lean",
+        "bytes": 2397,
+        "sha256": "3ffbd8b363433272c09db22fb5b2834118071e1bcceafe2c60f832be172160b4",
+        "git_blob": "7354f43dbbe18d3dfc2a45baa5a34c9acbf251e0",
+        "imports": [
+          "Mathlib.Combinatorics.SimpleGraph.Finite",
+          "Mathlib.Analysis.SpecialFunctions.Exponential",
+          "Mathlib.Tactic"
+        ]
+      }
+    ],
+    "reduction_same_as_credited_972e6293d9f0bbfcbc8930a91220e0a2021f8958": true,
+    "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "bounded_admission": {
+    "exact_and_root_proof_absent_in_pinned_lookup": true,
+    "complete_reduction_tree_sha": "2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a",
+    "reduction_tree_entries": 12678,
+    "reduction_tree_truncated": false,
+    "same_root_reductions": [
+      {
+        "path": "mo-264127.R1.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+        "size": 230745,
+        "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/blobs/308e5590ce6dd34c19bad8cfb5a92ca265cc7271"
+      }
+    ],
+    "registered_H1_descendant_reductions": [],
+    "no_possible_registered_descendant_leaf_closure": true,
+    "tree_provenance": "Cached immutable complete reduction inventory at main2d934eff; subsequent mainb340 change added only MO138313 proof, with reduction tree unchanged.",
+    "open_prs_bound_to_cached_complete_changed_filenames": [
+      {
+        "number": 128,
+        "head": "6f32bbef384232d86ad5c9c05c4948ec5c81270d",
+        "changed_file_count": 2,
+        "exact_target_competition": false
+      },
+      {
+        "number": 127,
+        "head": "8c2f17114f6bd39fbc73f31b601c8d8f6c852eb0",
+        "changed_file_count": 1,
+        "exact_target_competition": false
+      },
+      {
+        "number": 120,
+        "head": "6d73128b5fa7816500d5b7cfc18a23fa02eff4d4",
+        "changed_file_count": 368,
+        "exact_target_competition": false
+      },
+      {
+        "number": 54,
+        "head": "7df750fb8c9406f028bb0208ce02aa54b1b08b56",
+        "changed_file_count": 22,
+        "exact_target_competition": false
+      },
+      {
+        "number": 40,
+        "head": "78c1916a151c96db5e54f3954896a4605dd146d6",
+        "changed_file_count": 18,
+        "exact_target_competition": false
+      },
+      {
+        "number": 34,
+        "head": "be6bf22c1928e6ee38ea1a96fd20374093605674",
+        "changed_file_count": 22,
+        "exact_target_competition": false
+      },
+      {
+        "number": 32,
+        "head": "9ef06bf930109278ca5e77fd7d40ad565ab96263",
+        "changed_file_count": 8,
+        "exact_target_competition": false
+      },
+      {
+        "number": 16,
+        "head": "41ab0c418f4324d1740626dfdf4b2ed0fb49464f",
+        "changed_file_count": 1,
+        "exact_target_competition": false
+      },
+      {
+        "number": 3,
+        "head": "56f9ecb03a771e05ab00605a881f604ddc0e4874",
+        "changed_file_count": 1,
+        "exact_target_competition": false
+      }
+    ],
+    "root_other_reduction_routes": [],
+    "new_broad_remote_queries": 0,
+    "live_coordinator_ownership_required": true
+  },
+  "old_evidence_status": "Recovered packet claimed prior acceptance, but original candidate66f9ea... unavailable and no original raw checker receipt. Fresh exact-head original checker is required; old mathematical work is reused without a new discovery count.",
+  "remaining_actions": [
+    "Root coordinates target ownership/admission and creates an exact-source clean candidate.",
+    "Runtime prepares the original verifier with these two prerequisite files and fixed catalog/checker/FC/Mathlib pins.",
+    "One actual original-checker run must compile the exact final candidate, literal guard and transitive axiom audit before publication."
+  ],
+  "remote_mutations_performed": false
+}

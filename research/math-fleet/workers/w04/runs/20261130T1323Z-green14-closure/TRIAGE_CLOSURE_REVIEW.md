@@ -1,0 +1,13 @@
+# Independent review of the gap-112 closure certificate
+
+**PASS for the composition and the explicitly bounded evidence review.** The frozen CLOSURE.json is SHA256 `f9fa3e1c4ab9feeae6459660c5999540510a34331051de7de3a7deda96a7103c`; its source verifier is `6ba77b97b3e75f8d516f29ef7032c717212942a5db8851cfb1e1e7e6845fabc8`. I did not contribute to this certificate or modify its files.
+
+An independent bottom-up calculation starts with 56 closed terminal targets and discharges reduction layers of sizes 8,4,3,1,1,1,1. Every one of the 75 target names and paths is unique; the root has no incoming edge, every other target has one, and all 74 premise edges resolve. There is no cycle, missing premise or unreachable node. The resulting depth is 7. Applying each accepted reduction theorem to proofs of its displayed premises therefore closes exactly the registered gap-112 H1.
+
+I independently read main commit `7f73d65f2b8183d5586bd69a1c5c0791d4520ab4`, its root tree `051ae47380ad808c8345b77300164cb8142d770d`, and reductions tree `2dbbe0f8e3ac23195f5be2b5973c32738dc7d88a`. All 19 reduction paths and the registered parent match regular-file blobs. The root reduction and representative terminal proofs from PR 115 and PR 118 match both SHA256 and Git-blob identities and their exact declared target/import interfaces. The root partitions its four cases through H1–H4 without an extra premise.
+
+Fresh selected-repository API observations independently bind PR 115 to run 46391932620/job 141756257242/head 16e2312c…/merge a2e84e16…, and PR 118 to run 46392236026/job 141757291697/head fab87396…/merge dc410890…. Both are merged; each job has 14 successful steps, including “Compile and audit axioms” and “Fail unless accepted.” This is stronger than observing a green badge, but is not a new artifact-level audit of every historical axiom record.
+
+The owner's authenticated all 76-source readback and archived earlier admission records remain explicit reused premises. My main proofs-tree request ended with transport closed; I did not infer any result from that failure or retry a large fetch. The source-stream verifier authenticates supplied bytes against the ledger; the external main path-to-blob relation is the executor's responsibility, whereas its local git-show mode checks that relation directly.
+
+This is a compositional closure certificate, not a newly compiled combined Lean module. Its root concerns the gap from 108 to 112 and the stated endpoint extension. The registered parent's sibling H2/H3 (gaps 113/114), ancestor obligations and the complete Green14 theorem are not concluded. No correction is required within this scope. No compilation, artifact download or remote write was performed.
