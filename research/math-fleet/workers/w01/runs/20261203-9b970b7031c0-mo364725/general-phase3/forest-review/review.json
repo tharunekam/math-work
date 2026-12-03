@@ -1,0 +1,57 @@
+{
+  "reviewer": "artifact_ready",
+  "relationship": "I did not author any of the three reviewed proofs. I previously reviewed the fixed-apex framework and a different seven-vertex tetrahedron bag result.",
+  "time_utc": "2026-12-03T20:19:16.121967+00:00",
+  "scope": "Independent ordinary mathematics and a bounded exact equality-case cross-check. No Lean kernel verdict and no unrestricted same-vertex theorem claimed.",
+  "inputs": {
+    "EIGHT-VERTEX-COLUMN-BASES.md": "5e5088e7981bef168b158643834cbe9cc149900e553a62af0722827d51009054",
+    "FORCED-TRIANGLE-COLUMNS.md": "aa1297fe9eb7006d8b019352dfcd47fed87297faa52527d2955fbde465091edf",
+    "NINE-VERTEX-FOREST-OVERLAP.md": "bf5ab9514b0bf58866cedd19281631fa81d51203194296d0a9f6e5cbc7ae5f8f"
+  },
+  "verdicts": {
+    "EIGHT-VERTEX-COLUMN-BASES.md": "pass",
+    "FORCED-TRIANGLE-COLUMNS.md": "pass",
+    "NINE-VERTEX-FOREST-OVERLAP.md": "pass under the actual maximum-degree and forest-overlap premises"
+  },
+  "required_corrections": [],
+  "unproved_dependencies": [
+    "The first-homology restrictions use the published computer-assisted general simplicial-complex classification, not a Lean proof. Its relevant primary statements and abelianizations were independently checked.",
+    "The nine-vertex theorem does not prove that some maximum-degree apex always has acyclic edge overlap. It does not cover a general cyclic overlap. The forced-column theorem on a cyclic overlap proves only the integral coordinate condition without a separate relative 2-torsion exclusion."
+  ],
+  "primary_classification": {
+    "url": "https://arxiv.org/html/2511.02586v1",
+    "theorems": "3.6, 3.10 and 4.8",
+    "checks": [
+      "Thm 3.6 gives a wedge of spheres up to six vertices except the unique six-vertex RP2, so 2-primary H1 torsion needs six vertices.",
+      "Thm 3.10 general connected complexes on at most seven vertices gives F_k, Z/2*F_k, or Z^2, so 3-primary H1 torsion requires at least eight vertices.",
+      "In Thm 4.8 the finite-abelianization possibilities at at most eight vertices have orders 1,2,3,4. The torus and Klein-bottle groups, the braid group B3 and any positive-rank free factor have an infinite cyclic quotient. No claim is made that every H1 is finite."
+    ]
+  },
+  "eight_vertex_checks": [
+    "In the complete graph on eight vertices the integral graph-cycle lattice has rank 21 and cone-triangle boundaries form a Z-basis. Select other actual triangle columns Q rationally complementary to span(U). Trivial intersection means the index for every full extension of a rational column basis S is exactly [Z:U+ZQ][U:ZS]; K does not depend on S. The complex on the complete graph with S and Q has finite H1 exactly this order.",
+    "Column generation gives gcd of positive rank-r basis indices equal to one by Smith form in U. If K>=2 all such indices are 1 or 2. If K=1, absent a unit choose an odd index, necessarily 3. There exists a column t nonzero modulo ZS which generates that prime-order quotient. Thus [S,t,Q] spans Z, has dimension 21 by 22, and its signed maximal cofactors give a primitive generator of its rank-one kernel. Coefficients on Q vanish; deleting a nonzero S coefficient provides a full basis exchange. Every nonzero cofactor is 1,2,3 or4 in magnitude by the same actual simplicial classification.",
+    "With no unit coefficient, supports after reduction modulo two (3) and three (2 or 4) are both nonempty and disjoint. They are proper subsets of the unique rational circuit support, hence rationally independent. In a connected component carrying one of the two modular 2-cycles, each incident edge has at least two triangles, and rational H2 vanishes. UCT forces p-primary torsion in H1. Connected Euler count gives e>=s+f-1, incidence gives 3f>=2e, and hence f>=2s-2. Six/eight-vertex minima give at least 10+14 distinct triangles in at most 22 columns, impossible. This establishes a selectable basis of U itself, even when U is not primitive in the full graph-cycle lattice. The remaining columns then give graph-kernel vectors with an identity coordinate minor."
+  ],
+  "forced_column_checks": [
+    "Independence and primitivity of the actual prescribed lattice ZD in the ambient imply U/ZD is free, and D stays independent modulo all primes. The images of the other columns generate that quotient, so restricted rank-r bases containing D still have their indices of gcd one. This primitivity premise cannot be casually replaced by rational independence.",
+    "The same prime-index-3 extension gives a primitive cofactor relation of support at most r+1 with coefficient ±3 on t. If no unit cofactor is outside D, the supports modulo two and three overlap only at unit entries, at most q. The mod-three support is proper since it omits t. The mod-two support must also be proper: otherwise all coefficients are odd, and the nonzero mod-three relation would then be supported on D, impossible by its mod-three independence. As before the support union has at least 24-q entries, which exceeds r+1 when r+q<=22. Thus an exchange preserving every prescribed column exists.",
+    "In the relative application all original branch columns and the auxiliary triangle columns use only edges of S. The kernel of forgetting E0 consists precisely of cycles of U supported there, hence equals ZD under the required actual-triangle-basis assumption. The integral basis containing D descends to an actual basis of projected branch boundaries. Zero projected original columns are harmless. A graph with one triangular cycle indeed has q=1 and r<=21. This proves a unit coordinate minor of the cycle lattice; absence of relative 2-torsion remains separately required."
+  ],
+  "forest_checks": [
+    "At a chosen maximum-degree old vertex, (A,L) is the deletion/link pair of the original complex, acyclic over Z and F2. A triangle chain on S has vanishing relative boundary precisely when its absolute boundary lies in the overlap forest; that boundary is a graph cycle, hence vanishes over both coefficient rings. This identifies the two cycle lattices on the very same rows, not just their ranks. The integral coordinate minor comes from the 8-vertex result. If H1(S) has no 2-torsion, UCT makes its integral and binary top ranks agree, hence the same holds in the relative chart and the branch cone criterion applies.",
+    "Hypothetical 2-torsion forces rank drop of the actual triangle boundary from Q to F2; choose a rational basis and an inclusion-minimal binary dependence inside it. Its closure C is connected, all edges have even triangle multiplicity at least two, and f is even since 3f is even. Rational H2 vanishes, UCT gives 2-torsion, so 6<=s<=8. The Euler and incidence inequalities, genuine branching multiplicity 3f<=4T, and the double-count 4(d+T)<=9d all hold in the original tetrahedron lists.",
+    "When all edge degrees are two and Euler characteristic is one, binary minimality implies the triangle dual is connected. Splitting pinched vertices by their vertex-link cycles gives a connected closed surface on the same triangles. Orientability would give a rational top cycle already in C; hence its Euler characteristic is at most one. Each split increases Euler characteristic, so there is no split and C is RP2. Three faces from one tetrahedron force a vertex link of length three. The all-four case would be a sphere component. Each degree-three vertex supports at most one such three-face tetrahedron.",
+    "For a graph of cycle rank beta, decompose into biconnected blocks; deleting a minimum degree delta vertex in a cyclic block preserves connectedness, drops beta by delta-1, and costs at most delta(delta-1)/2 triangles. Beta<=7 forces delta<=4 and beta<=5 forces delta<=3. This yields at most 2beta or floor(3beta/2) triangles. For s=7 the only possibilities are (18,12),(20,14),(21,14). The first forces 36<=2T+1 but d<=4+9=13, hence T<=16. The other two force 42<=4T but d<=1+7=8, hence T<=10. For s=8 and e=21 there are at most two degree-three vertices, so T>=20 whereas d<=14 and T<=17. e=22 has no legal even f. For e>=23 one has f>=16 and T>=12 whereas d<=7 and T<=8. Forest intersections with non-C edges bound cycle rank even if the link graph is disconnected.",
+    "On six vertices the full K6 graph, ten triangles and all edge degrees two give the neighborly RP2 with a five-cycle at every vertex. No internal tetrahedron meets three C faces; no noninternal tetrahedron meets two. At most ten internal tetrahedra can be independent. Hence 30<=T+10. Link triangles on the six are forbidden by the forest; at most six include both outsiders, at most two times five use exactly one. Maximality gives T<=20. Equality forces exactly ten internal tetrahedra of C-degree two and ten other nonv tetrahedra each using one outsider and one C triangle. Any row with one outsider has at most two nonv cofaces, any with two has none, so S gains no outside vertices through a branching face.",
+    "Complementing K6 four-sets identifies the full five-boundary with a signed graph coboundary after row/column sign changes. Its image is the tetrahedral cycles of the simplex. The ten present independent tetrahedra thus imply their five missing complement edges connect K6, hence form a tree H. The complementary-nonface design D has pair degree two (inclusion–exclusion using 10 total, 5 incident to each vertex and 2 to each pair); its vertex links are five-cycles. If every D triple meets H then each meets exactly one tree edge. A vertex of degree >=3 contradicts independence number two in the five-cycle link. If H is a path, a leaf x with neighbor a forces all three edges of the four-vertex link path avoiding a to lie in H. The last H edge must attach a to an endpoint, yielding a D triple xab with two H edges. Hence some D triple contains none.",
+    "Its complementary nonface sigma has all three possible internal cofaces by the actual complement condition. It cannot lie in L since its three edges would be a cycle in the overlap. Its embedded triangle loop in the neighborly RP2 is essential: a disk filling a nullhomotopic simple loop would have a complementary Moebius band with an off-boundary vertex. A disk interior vertex would have an edge to that vertex in K6, impossible across the Jordan separation in the triangulation. A disk with no interior vertices and three boundary vertices is its actual simplex. Consequently this nonface kills the generator of Z/2; all further S triangles use already-existing edges on the same six vertices, so H1(S)=0. This contradicts the assumed torsion and proves the conditional extension."
+  ],
+  "finite_crosscheck": {
+    "file": "six-vertex-results.json",
+    "sha256": "f941693f36d8648f7eed83ba1c5ac3e3838d247e1cb1d6e374dd73599e78fea0",
+    "script": "six_vertex_audit.py",
+    "script_sha256": "fb8d06a042d864f755949c5cbadce12dc2f85143368f01dbf42a51cfbfc476e4",
+    "summary": "All 3,003 five-edge choices in K6: complementary tetrahedron binary rank ten iff connected, exactly 1,296 trees. All 12 labeled (6,3,2) designs, every one of their 120 nonfacial triangles has nonzero binary H1 class. All 15,552 design/tree pairs have an H-independent complementary-nonface triple, and every such complementary nonface has all three actual internal cofaces."
+  },
+  "parent_conclusion": "Verified an ordinary sufficient condition on a nine-vertex three-dimensional original: some maximum-tetrahedral-degree old vertex must have forest overlap. No guarantee that every input has such an apex."
+}

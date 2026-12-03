@@ -4,9 +4,9 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w01",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T20:09:04.204162+00:00",
+  "updated_at": "2026-12-03T20:20:39Z",
   "status": "mo364725_original_phase3_research_R1_R2_A187_signed_queued",
-  "current_run_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725-r2",
+  "current_run_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725",
   "active_run": {
     "run_id": "w01-20261203-9b970b7031c0-brave",
     "worker_generation": 18
@@ -427,7 +427,55 @@
         ],
         "scope": "All-dimensional pseudomanifold and projective block refinements, exact sparse-matrix warning and low-count structural filters. These are not claimed as formal or unrestricted results."
       },
-      "next_mathematical_action": "Seek an actual acyclic finite complex whose missing-triangle quotient has no common basis over F2 and F3; alternatively prove a general structural completion criterion. Every complete candidate requires source-exact Lean and the current unmodified official checker."
+      "next_mathematical_action": "Review the genuine cyclic-overlap cases and derive general structural completion criteria; targeted finite search must return an actual complex with an independently verified obstruction, not only a difficult stalled expansion. Two nontrivial-fundamental-group examples instead have explicit integral extensions.",
+      "small_vertex_lattice": {
+        "status": "ordinary_proof_independently_reviewed",
+        "lean_checked": false,
+        "official_checked": false,
+        "sources": [
+          "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/theory/EIGHT-VERTEX-COLUMN-BASES.md",
+          "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/theory/FORCED-TRIANGLE-COLUMNS.md",
+          "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/theory/NINE-VERTEX-FOREST-OVERLAP.md"
+        ],
+        "review": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/forest-review/review.json",
+        "review_sha256": "523f6235c3a3e77c894073e7a62a32e045d1989419e50893a50e2b683ce358bd",
+        "scope": "Any triangle family on <=8 vertices has an integral basis among its columns; primitive required-column extension when r+q<=22; original n=3,m=9 completion when some maximum-tetrahedron-degree vertex has forest branch/link overlap.",
+        "dependencies": "Published GMM&P computer-assisted small-complex classification; ordinary mathematics, not a Lean axiom or checker result.",
+        "independent_finite_check": "15,552 labeled RP2/spanning-tree pairs, 3,003 five-edge omission sets and 120 nonfacial loops."
+      },
+      "triangular_overlap": {
+        "status": "ordinary_proof_under_independent_review",
+        "source": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/theory/NINE-VERTEX-TRIANGULAR-OVERLAP.md",
+        "sha256": "93726a56d289d5edde6f281326be051fa6c8abf09d8aa9a455d47573d7086a59",
+        "scope": "n=3,m=9 with exact triangular branch/link overlap at a maximum-degree apex; not unrestricted.",
+        "lean_checked": false
+      },
+      "targeted_finite_examples": {
+        "status": "positive_extension_found_not_counterexample",
+        "a5_example": {
+          "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/finite/a5-example",
+          "source_sha256": "411fc49967da9c67e1528f4d1b9dc82698e5a368e9a62838fce41d812a2fe2fa",
+          "vertices": 13,
+          "f_vector": [
+            13,
+            78,
+            106,
+            40
+          ],
+          "integral_extension_determinant": -1,
+          "nontrivial_quotient_order": 60,
+          "independent_review": "pending"
+        },
+        "poincare_source": {
+          "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/primary-data/poincare-16-sage.json",
+          "sha256": "7750fee037ffdf36ebb07b7c7387c39ed1b43fe6ecbd8a5ed6fdda06106ec7ae",
+          "sage_commit": "a80cb5260dcf375e17f1923aea15ced01714d024",
+          "source_blob": "81cab1f074f7856034197509769b0fbbc3c94443",
+          "scope": "Primary published 90-facet,16-vertex sphere input; derived punctured extension packet pending freeze."
+        },
+        "original_disproof": false,
+        "lean_checked": false
+      }
     }
   },
   "upstream_history_verified": [
@@ -507,5 +555,6 @@
     "shared_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47154465612",
     "shared_run_observed_at": "2026-12-03T19:26:03Z",
     "shared_run_status": "all six Check and land the batch steps in progress; no exact-receipt verdict observed"
-  }
+  },
+  "official_checked_scope": "A187142 registered leaf and MO364725 R1/R2 reductions only; the unrestricted MO parent remains open."
 }
