@@ -1,0 +1,42 @@
+{
+  "as_of_utc": "2026-12-03T20:56:07.878010+00:00",
+  "verdict": "PASS for the frozen block-tree proof and its separately frozen arbitrary-link refinement",
+  "reviewer": "canonical_live",
+  "author": "fleet_live",
+  "relationship": "Reviewer used the same published small-vertex classification in an earlier bag theorem and discussed the new projected-port corollary after receiving the authors proof. Reviewer did not produce the triple-incidence argument, block sweep, or either frozen source.",
+  "sources": {
+    "TRIPLE-INCIDENCE-BLOCK-TREE.md": "8ec2ace0b6c0f5e929a0520822866df1d1339b7b334cb8a4898d658da6997c13",
+    "TRIPLE-INCIDENCE-ARBITRARY-LINK.md": "80f8a8ea3f0ec419fefd6bb470623015b8f74bdccb58aa0dcb70a3baac986a8e",
+    "BLOCK-SWEEP-AND-MATCHING.md": "5ba6f73a36783858a50c78f1d3a742c645cb8a669af6abae040abd00db649d3d",
+    "NONORIENTABLE-SWEEP.md": "e1e3162174d8cbc8affeed8c9f3253ffc6059d793fa12ec74df227fe615a36cb",
+    "BRANCH-LOCUS-CONE-CHART.md": "2ee468179607ee9461b6f503631c2c40eaa07534a180b57ca9b75e3d4c65e55a"
+  },
+  "primary_classification": "Read Govc, Marzantowicz, Michalak and Pavešić, Corollary 3.7 (only six-vertex non-free-fundamental-group complex is the actual minimal triangulation of RP²) and Theorem 3.10 (the seven-vertex group list has no odd abelianization torsion). https://arxiv.org/html/2511.02586v1#S3.SS2.Thmtheorem3.10",
+  "checks": {
+    "small_carrier": "A rationally independent supporting subset has Euler bound e≥s+f−1. Incidences give 3f+1≥2e. Coning the one quadrilateral produces a true simplicial complex and adds a vertex of degree four, excluding the six-vertex neighborly RP² case at s=5. At odd p the signed degree-two adjacency components are coherently orientable; each nonzero coherent component would give a rational cycle unless its boundary is a nonzero graph cycle on at least three branching edges. Hence 3f+1−2e≥3, consistent with the stated ≥14 bound. This makes R and R+one genuine triangle or quadrilateral rank-stable in the fields needed.",
+    "residual_lattice": "All-prime full minor gcd makes R a saturated integral basis of its nuisance image. The rational coloops give independent integral factors in that image. The relative triple connecting isomorphism identifies the coherent component columns with an integral basis of ker D; projection to P minus I is then unimodular. Each designated coloop has zero coordinate on these columns, so its ±1 evaluation on the remaining component supplies the required actual residual unit.",
+    "cluster_tree": "No two vertices of one unbalanced graph block are in one balanced cluster, or their external bypass would extend the block. The incidence graph including private vertex clusters is a tree. Negative-cycle sweep and ear insertion plus synchronization at each shared articulation yield a connected satisfied signing progressing to its negative one cluster at a time. An unsplittable triple must have all three signed contributions in one cluster with identical signs.",
+    "port_equations": "Each incidence has one actual tetrahedron. The boundary of the selected two, three or four coherently oriented faces is a simple four-cycle, a three-cycle or zero. Balanced cluster interior faces cancel integrally. At a block every ordinary face occurs twice modulo two. Restriction to S loses no L terms under the hypotheses. For a simple cycle no nonempty proper edge restriction is a cycle in either field, so one-field span membership lifts for full curves by the small-carrier lemma; leaf peeling proves every port harmless. Rational coloop independence then contradicts concentration of a triple.",
+    "arbitrary_link": "When P₀ is empty, a projected port has entries 0,±1 and vanishing modulo either prime forces literal zero. For nuisance rank≤2, every matrix consisting of two true triangle boundaries and one simple triangle/square boundary is totally unimodular. Independently checked the support proof of the 3-by-3 case, including the two disjoint opposite edges and the alternative square using the shared edge. Any edge-row restriction preserves this, so the same tree propagation works on arbitrary links.",
+    "scope": "In the absolute chart the full-column boundary minor gives an acyclic spanning two-tree retaining the graph. In the relative chart it gives the required extension using one fixed apex. The general rank-seven result requires the stated disjointness. Arbitrary overlap is covered for nuisance rank at most two."
+  },
+  "independent_finite_checks": [
+    {
+      "port_with_2_faces": 144,
+      "port_restriction_prime_checks": 6192,
+      "port_with_3_faces": 96,
+      "port_with_4_faces": 24
+    },
+    {
+      "checks": {
+        "two_minors": 170754,
+        "configurations": 1618
+      },
+      "three_minor_absolute_histogram": {
+        "0": 88720,
+        "1": 46518
+      }
+    }
+  ],
+  "limitations": "Ordinary proof and exhaustive local port/determinant checks; no full original theorem, Lean or hosted verification."
+}

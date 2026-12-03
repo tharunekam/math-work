@@ -1,0 +1,59 @@
+{
+  "as_of_utc": "2026-12-03T20:56:07.878010+00:00",
+  "verdict": "PASS",
+  "reviewer": "canonical_live",
+  "author": "multi_prime",
+  "relationship": "The reviewer developed the separate two-prime interface lattice bound and reviewed the older Moore-join example. The reviewer did not author the ternary proof, decomposition, or producer census.",
+  "frozen_files": {
+    "TERNARY-UNIT.md": "f74b142f6da4a0c13bdc69d468203ebf1e2dc1c5c57208b8f0cad9aa98e9690c",
+    "check_ternary.py": "2a9140b1bd6f3c0344afd4c1d2acd5bb5b98f0ce317400f1b823816d8a189f96",
+    "manifest.json": "146eeceab71e644ce0df40366b8d1f9ba2cf8a0f24b57297e698c07b5cdb28b2",
+    "ternary-examples.json": "61d020b0527263ac91b25812767c0aef3de0f9d91af1881a0a2013051b994a2b"
+  },
+  "primary_source_checks": {
+    "Whittle": "Downloaded full author-hosted 40-page 1995 JCTB paper; PDF SHA256 40663c6182a3a7bbb755c4614ff7a897be7ed6808e5da538fc4ac769275a84d1. OCR and page inspection confirmed Lemma 6.7 on pp. 254-255 for any fixed near-unimodular representation of a three-connected near-regular matroid. Its whirl argument uses a value outside 0,1 and the six fractional-linear transforms preserving that domain. Corollary 6.8 on p. 258 gives Q uniqueness in the ternary non-near-regular three-connected case. Theorem 7.1 on p. 258 gives the existence of a dyadic matroid representation, not uniqueness in the near-regular case.",
+    "Whittle_url": "https://homepages.ecs.vuw.ac.nz/~whittle/pubs/matroids_representable_over_GF%283%29_and_rationals.pdf",
+    "Bixby": "Reviewed author/journal abstract giving the stronger series-minor characterization. The four ordinary excluded minors are the two rank-two and rank-three five-element uniform matroids, Fano, and dual Fano; L_n for n≥5 has the corresponding five-element minor. The two Fano minors cannot be rationally represented.",
+    "Bixby_url": "https://www.sciencedirect.com/science/article/pii/009589567990056X"
+  },
+  "checked_steps": {
+    "signed_generators": "On the missing facets of one simplex the actual restricted rows are signed differences across its missing ridges. Connected-component indicator relations are signed circuits; isolated zero columns are loops. They obey the bounded coordinate condition for every partial subset and span rationally from actual chain exactness.",
+    "dyadic_equivalence": "Existence of an abstract dyadic realization alone does not control the given scalings. On each generating circuit, normalized Cramer coefficients are units in the multiplicative dyadic group. Consistency of projective scaling equations gives unit normalization by propagating ratios on the circuit-element bipartite graph; components/singletons require independent normalization. Rank equality and spanning of the given kernel justify transferring all determinant ratios.",
+    "near_regular_nonunique_representations": "Writing q=u/v in lowest terms makes |u|,|u−v|,v pairwise coprime. Unless q is 0,1,−1,1/2,2 at least two exceed one, so independent prime valuations force both exponents zero in a signed Laurent monomial evaluating to 1. The cycle-consistency products therefore lift to the Laurent-unit group, and specialization at 2 retains every labelled nonzero minor and signed generating relation. The three exceptional valid values directly give dyadic units.",
+    "two_sum": "A crossing generating circuit yields a nonzero common-line vector z by circuit minimality with entries 0,±1. Thus z is ambient-primitive, belongs to each integral column lattice, and generates their intersection. Contracting the opposite basis except one nonzero z-coordinate gives each augmented side as a matroid minor. Projected crossing circuits stay minimal, signed, and retain condition (1) on subsets with the virtual column by using the complementary subset. Every virtual-side relation lifts via an expression for z on the opposite side, so the new circuits span the entire side kernel. A common integral basis beginning with z on both sides gives the claimed determinant product; one full-rank side and one rank-deficient-by-one side are forced by the total rank formula.",
+    "binary": "A binary rational matroid is regular and its rational representations are projectively equivalent. Using the signed generating relations now transfers only ±1 factors. This is also consistent with the standard elementary proof via fundamental support cycles and their zero determinants.",
+    "complexes": "For a selected basis, the relative complex (Y,X) has the old exact full-simplex lower terms and an injective new top map. The sole possible relative homology is the cycle lattice modulo its selected sublattice. Integral acyclicity of X transfers this via the long exact sequence, including n=1. Cauchy–Binet gives gcd of all basis indices 1; a dyadic list therefore contains a unit.",
+    "finite_examples": "The cone example is genuinely acyclic and its W-union-triple columns restrict to three edge-boundary entries; contracting the 64 actual triangles leaves a restriction U(2,5). It exhibits the limits of the sufficient condition while having its own elementary cone completion."
+  },
+  "independent_finite_results": {
+    "six_vertices": {
+      "independent_method": "batched modular Gaussian determinants with modulus above twice Hadamard bound",
+      "candidate_count": 184756,
+      "histogram": {
+        "0": 138136,
+        "1": 46608,
+        "2": 12
+      }
+    },
+    "thirteen_vertices": {
+      "method": "six independent prime-field Gaussian determinants, recovered signed integer by CRT and Hadamard",
+      "contracted_set_size": 64,
+      "rank_two_points": 5,
+      "max_abs_det_bound": 5559060566555523,
+      "crt_modulus": 1132555580906002709,
+      "signed_pair_determinants": [
+        -1,
+        1,
+        -1,
+        1,
+        -2,
+        1,
+        -3,
+        1,
+        1,
+        -2
+      ]
+    }
+  },
+  "limitations": "Ordinary mathematical proof and exact examples; no Lean or hosted verdict. The theorem is conditional on the rational matroid being ternary."
+}
