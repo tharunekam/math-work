@@ -1,10 +1,15 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-12-01T22:53:42Z",
-  "status": "h4_external_interruption_preserved_single_unchanged_retry_pending",
-  "active_run": "interactive-w04-20261201T2134Z-green14",
-  "active_target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "updated_at": "2026-12-03T06:58:31Z",
+  "status": "verified_handoff_saved_publication_hold",
+  "active_run": {
+    "run_id": "w04-20261203-a172125-fleet-3a0c62df",
+    "worker_generation": 9,
+    "acquisition_commit": "7b7e3b47e0a3e7064536fdbbd276ad07b7db75bb",
+    "target": null
+  },
+  "active_target": null,
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w04",
   "seed": {
@@ -473,7 +478,7 @@
       }
     }
   },
-  "next_action": "Use the unchanged same-repository helper workflow with the exact frozen sources and root-qualified guards in this checkpoint. Inspect actual per-helper exit/timeout and allowed axioms; the existing workflow supplies bounded completion, not precise timings. Use these results to choose a kernel-feasible full H4 certificate. Record that prior full H4 run failed without a recovered verdict, and source partitioning alone is not a full proof. Continue useful eligible work while checks wait; all live ownership must come from current CONTROL.",
+  "next_action": "Hold A172125 H1 while canonical PR185742 is open. Reuse its unchanged accepted proof and receipts. Resume the existing exact Green14 H4 candidate under current ownership and refreshed availability; preserve the confirmed retry shutdown (exit143), and use the stable isolated pinned runtime rather than repeat an interrupted hosted run.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -1154,7 +1159,7 @@
     ],
     "parent_closed": false
   },
-  "current_run_path": "research/math-fleet/workers/w04/runs/20261201T2255Z-h4-interruption-and-retry",
+  "current_run_path": "research/math-fleet/workers/w04/runs/20261203T064623Z-a172125-handoff",
   "helper_benchmark": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
     "source_directory": "research/math-fleet/workers/w04/runs/20261201T2200Z-h4-evaluator-bench",
@@ -1184,14 +1189,16 @@
     "retry_count": 1,
     "retry_request_commit": "a9485530a227d296af70cdea6019aefd96a07305",
     "retry_run": 46762785728,
-    "retry_status": "pending",
+    "retry_status": "completed_infrastructure_interruption",
     "same_source_checker_limits": true,
     "no_further_retry_without_investigation": true,
     "additional_bounded_routes": "No substantial reduction; candidate unchanged",
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261201T2255Z-h4-interruption-and-retry",
-    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution."
+    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution.",
+    "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
+    "retry_status_checked_at": "2026-12-03T06:40:00Z"
   },
   "active_work": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
@@ -1206,14 +1213,16 @@
     "retry_count": 1,
     "retry_request_commit": "a9485530a227d296af70cdea6019aefd96a07305",
     "retry_run": 46762785728,
-    "retry_status": "pending",
+    "retry_status": "completed_infrastructure_interruption",
     "same_source_checker_limits": true,
     "no_further_retry_without_investigation": true,
     "additional_bounded_routes": "No substantial reduction; candidate unchanged",
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261201T2255Z-h4-interruption-and-retry",
-    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution."
+    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution.",
+    "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
+    "retry_status_checked_at": "2026-12-03T06:40:00Z"
   },
   "latest_candidate": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
@@ -1228,14 +1237,16 @@
     "retry_count": 1,
     "retry_request_commit": "a9485530a227d296af70cdea6019aefd96a07305",
     "retry_run": 46762785728,
-    "retry_status": "pending",
+    "retry_status": "completed_infrastructure_interruption",
     "same_source_checker_limits": true,
     "no_further_retry_without_investigation": true,
     "additional_bounded_routes": "No substantial reduction; candidate unchanged",
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261201T2255Z-h4-interruption-and-retry",
-    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution."
+    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution.",
+    "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
+    "retry_status_checked_at": "2026-12-03T06:40:00Z"
   },
   "frozen_h4": {
     "worker": "w04",
@@ -1255,5 +1266,37 @@
       "previous": "6f8c7a8cba669b1b3ec97559e1bb7a7c0a8d9d3e"
     }
   },
-  "repository": "tharunekam/math-work"
+  "repository": "tharunekam/math-work",
+  "previous_checkpoint_ref": {
+    "branch": "research/math-fleet/w04",
+    "commit": "3c309881c58b34ac939d521bb4b7633d93ee487e",
+    "state_blob": "50741d0e4bbc201dd35d81666d73594f238aaa25"
+  },
+  "last_verified_contribution": {
+    "target": "oeis-a172125.R1.H1",
+    "stage": "official_checked",
+    "proof": {
+      "bytes": 134895,
+      "git_blob": "6b8fc92bac20bd9874baf8890d591dc1a9fd5e69",
+      "sha256": "07447fac0cbb47a471f16a9736a788f9779040f3db8e8490a8299a988dbe8ad0"
+    },
+    "packet": "research/math-fleet/workers/w04/runs/20261203T064623Z-a172125-handoff",
+    "publication_hold": {
+      "status": "HOLD",
+      "reason": "competing_exact_proof_pr",
+      "upstream_repository": "lefttosolve2/open-math-agents",
+      "submission_fork": "tharunekam/open-math-agents",
+      "competing_pr": "https://github.com/lefttosolve2/open-math-agents/pull/185742",
+      "competing_author": "green-notes",
+      "competing_head": "b49e8d83862ea50dabc67a4fcd2222a2a427fdba",
+      "competing_proof_blob": "2c4e41f40411ca23553e8be9cafce1b67fa5d40c",
+      "competing_state_observed": "open, non-draft, unmerged; no checker verdict observed",
+      "observed_at": "2026-12-03T06:40:48Z",
+      "our_upstream_pr": null,
+      "our_upstream_merge": null,
+      "do_not_publish_while_competing_pr_open": true,
+      "when_competing_accepted": "Record another contributor's actual outcome without claiming our credit or submitting a duplicate.",
+      "restart_condition": "Competing submission closes without acceptance, exact accepted proof and automatic closure are absent, and fresh eligibility plus live worker/target ownership are confirmed."
+    }
+  }
 }

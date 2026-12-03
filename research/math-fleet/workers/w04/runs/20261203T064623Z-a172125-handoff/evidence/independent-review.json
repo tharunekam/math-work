@@ -1,0 +1,140 @@
+{
+  "reviewer": "/root/publication_audit",
+  "reviewed_at_utc": "2026-12-03T06:54:09Z",
+  "decision": "PASS",
+  "worker": "w04",
+  "target": "oeis-a172125.R1.H1",
+  "repo": "tharunekam/math-work",
+  "original": {
+    "commit": "12aecd3360fb2133f8cc45a0d661b72f7b6ce25a",
+    "path": "research/oeis-a172125.R1.H1/proof.lean"
+  },
+  "recovery": {
+    "commit": "cd80cae64f9f635199170ad51af25df6f5541015",
+    "path": "verification/oma-recovery-20261203/proofs/oeis-a172125.R1.H1.lean",
+    "manifest_path": "verification/oma-recovery-20261203/manifest.json",
+    "manifest": {
+      "git_blob": "5e509233d94306717ead0b90320bc494c43cf549",
+      "sha256": "0d7835c24ace514370ff040fa613d754a787bc374f6d32cc6a900b73da69b5a0",
+      "bytes": 17792
+    },
+    "checker_base": "7348487b2003144d31b916568e865e5c0d6fa0d8",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "candidate": {
+    "git_blob": "6b8fc92bac20bd9874baf8890d591dc1a9fd5e69",
+    "sha256": "07447fac0cbb47a471f16a9736a788f9779040f3db8e8490a8299a988dbe8ad0",
+    "bytes": 134895,
+    "identical_bytes_in_both_commits": true
+  },
+  "scope": {
+    "first_import": "import OMAReductions.R_oeis_a172125_R1",
+    "solution_declaration": "theorem OMA.solution : OMA.R_oeis_a172125_R1.H1 := by",
+    "source_line": 3389,
+    "prerequisite": "reductions/oeis-a172125.R1.lean",
+    "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/137961",
+    "pr_merged_at": "2026-12-02T20:29:35Z",
+    "reduction": {
+      "git_blob": "e7248628490a96c9d6f3cbfb3ef3f995c31a70bb",
+      "sha256": "c7748482af23d9f4ebab56f8093c1add4b3afa8ca89e92c430ae77677081f278",
+      "bytes": 1012
+    },
+    "h1_definition": "def H1 : Prop := ∀ n : ℕ, 1 ≤ n → n ≤ 100 → ∃ k : ℕ, 1 ≤ k ∧ (block n k - 1).Prime",
+    "cases_match_witness_file": 100,
+    "n_min": 1,
+    "n_max": 100,
+    "witness_k_all_positive": true,
+    "tail": "H2 (n > 100) is a separate hypothesis."
+  },
+  "source_audit": {
+    "private_prime_lemmas_counted": 236,
+    "forbidden_source_tokens_found": [],
+    "allowed_kernel_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "original_official_check_exit": 0,
+    "standalone_helper_check_exit": 0,
+    "archived_static_audit_errors": [
+      0,
+      0
+    ],
+    "support_artifacts": {
+      "verification-run.json": {
+        "git_blob": "939e26e3540fe5b1498d1695b8cb95450934cc8b",
+        "sha256": "cf6c6b83e11af67dfdda978fb348e4fc269273c74866d048fe312e1d3c274b79",
+        "bytes": 443
+      },
+      "helper-verification.json": {
+        "git_blob": "397f0630533fb95e6dc1895760037a54c9ecad19",
+        "sha256": "2a55a038466a21a311c3f00df78ba0a64a757812433c4595a2cf0f1075b25106",
+        "bytes": 744
+      },
+      "static-audit.json": {
+        "git_blob": "c34d7a737716df9c402e46c20f1010200a3c8333",
+        "sha256": "2d02c2a870a9ac833c0739aac8f8c504a8b3e418a91229bb4ef869c6691fd97d",
+        "bytes": 453
+      },
+      "static-audit-portable.json": {
+        "git_blob": "1e27fd25ba2573f865bbdf078f998aa1f4b8520b",
+        "sha256": "2a1e7fa448b9748eb3494f86bb6189b1989c700984b53de460861ba25e3032ab",
+        "bytes": 542
+      },
+      "witnesses.json": {
+        "git_blob": "8e1f05edb3528451d8bc6926f889733dac6a0c5f",
+        "sha256": "109683f2622fc0a5978ee2beb49829a0376f19fb7c56d564b19a1df33aca383c",
+        "bytes": 7194
+      }
+    }
+  },
+  "checker_receipts": {
+    "original": {
+      "git_blob": "601d51ff6e4e3f081b278b502dd37b6b0a58dd48",
+      "sha256": "a1d093e962fe032ac891fe15e7f2f9c58ec3ccc66b6875d8bddfd89348f2a5db",
+      "bytes": 587,
+      "path": "research/oeis-a172125.R1.H1/verdict.json",
+      "verdict": "accepted",
+      "audit_id": "OMA_AUDIT_99558fbda79126e349224e8c619b9590"
+    },
+    "lint": {
+      "git_blob": "b9184447ae584719e85aaf5ca0adeafa97282780",
+      "sha256": "24306fffa4bc45e3272007f46097e33a058bc969067cc60b56b68d4e6ad566b3",
+      "bytes": 354,
+      "path": "verification/oma-recovery-20261203/receipts/oeis-a172125.R1.H1.lint.json",
+      "verdict": "lint_passed"
+    },
+    "kernel": {
+      "git_blob": "043aa1c390230e5f3267362c8d29d58219561de6",
+      "sha256": "a903ba6d6118be5dfec294e03a03342f9201fc6ea5c4f22d460bf31458f7eacf",
+      "bytes": 587,
+      "path": "verification/oma-recovery-20261203/receipts/oeis-a172125.R1.H1.kernel.json",
+      "verdict": "accepted",
+      "audit_id": "OMA_AUDIT_1cfe60b40993f3d518131cadd32d1960"
+    },
+    "recheck": {
+      "git_blob": "7af300c38ecd0c123f16e426b1071b2e6a69bd94",
+      "sha256": "8c606947fdd460fbc4821bdf4480fc48824a24c238176b888ddf936b3900f3f8",
+      "bytes": 587,
+      "path": "verification/oma-recovery-20261203/receipts/oeis-a172125.R1.H1.recheck.json",
+      "verdict": "accepted",
+      "audit_id": "OMA_AUDIT_8635087559a8d450f2b3bfae24a3dc99"
+    }
+  },
+  "publication": {
+    "decision": "HOLD",
+    "reason": "An earlier open third-party batch PR adds the identical target path with different source bytes.",
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/185742",
+    "author": "green-notes",
+    "state": "open",
+    "merged": false,
+    "head_commit": "b49e8d83862ea50dabc67a4fcd2222a2a427fdba",
+    "competing_blob": "2c4e41f40411ca23553e8be9cafce1b67fa5d40c",
+    "target_file_status": "added",
+    "own_canonical_merge_verified": false
+  },
+  "limitations": [
+    "Reviewed immutable source and archived checker output. Did not rerun Lean or recompute certificate arithmetic.",
+    "Kernel acceptance establishes the registered finite H1 only. The candidate has no confirmed upstream acceptance or contributor credit."
+  ]
+}
