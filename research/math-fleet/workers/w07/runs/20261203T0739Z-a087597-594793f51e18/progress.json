@@ -38,17 +38,68 @@
     "shifted_cubic": "19120 endpoint-compatible tuples for a in {10,20,40,100,200,400}, 0<abs(b)<=150000, abs(e)<=150000: zero complete-square identities.",
     "unshifted_quartic": "Exact filtered scan abs(b)<=60000, 0<abs(d)<=10000, abs(e)<=100000: no complete identity. Independent smaller-box scan tested 13247994 surviving tuples.",
     "shifted_quartic": "All nine heads a=10^r*{1,2,4}, r=1,2,3, abs(b)<=50000, 0<abs(d)<=10000, abs(e)<=100000: no complete identity; six prescribed near-match endpoint profiles saved.",
-    "targeted_quintic_lift": "175 tuples preserving those six four-cluster profiles, all independently checked: zero polynomial squares. Different endpoint profiles remain open."
+    "targeted_quintic_lift": "175 tuples preserving those six four-cluster profiles, all independently checked: zero polynomial squares. Different endpoint profiles remain open.",
+    "mixed11": "Independently reviewed ordinary proof excludes genuinely denominator-11/33 polynomial indices on any full arithmetic progression of integral exponents; sparse exponents and the root remain open."
   },
   "verification": {
-    "lean_available_locally": false,
+    "lean_available_locally": true,
     "hosted_checker_prepared": true,
     "hosted_checker_deployed": false,
     "new_kernel_verdict": null,
-    "new_official_verdict": null
+    "new_official_verdict": null,
+    "full_Mathlib_import_available": false,
+    "standalone_research_helpers_kernel_checked": 2,
+    "exact_root_kernel_checked": false,
+    "helper_receipt": "research/math-fleet/workers/w07/runs/20261203T0739Z-a087597-594793f51e18/kernel/receipts/checked.json",
+    "helper_sources": [
+      {
+        "module": "terminating",
+        "sha256": "2948b3a26356a5aefae0c2e774227a2942b03ed456644876f66f852d7a20d999",
+        "exit_code": 0,
+        "axioms": {
+          "A087597TerminatingHelper.digitDifference_twenty_square_ne_five_square": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "module": "period22",
+        "sha256": "1bfe4b50178b1e8d3afec882d677cdc84cb68ca5be2cf004d5628f50d960bea6",
+        "exit_code": 0,
+        "axioms": {
+          "A087597Period22.modulus_divides_period": [
+            "propext"
+          ],
+          "A087597Period22.prime_21649": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "A087597Period22.prime_divides_period_once": [
+            "propext"
+          ],
+          "A087597Period22.cyclicNumerator_nonzero": [
+            "propext"
+          ]
+        }
+      }
+    ],
+    "runtime_capacity": "495861760 bytes free after targeted real imports; full Mathlib closure not installed"
   },
   "new_upstream_pr": null,
   "new_upstream_merge": null,
-  "next_action": "Pursue a rational-interior polynomial family with denominator 11, and kernel-check the terminating-leading helper if a permitted local runtime can be provisioned. No root candidate is available for official submission.",
-  "updated_at": "2026-12-03T08:23:14Z"
+  "next_action": "Do not recheck unchanged helpers or replay excluded searches. Resume A087597 only with an unexcluded construction or a concrete new argument; otherwise admit a distinct eligible w07 whole target, with cash-prize preference and full novelty/ownership checks. No full-root candidate is ready for publication.",
+  "updated_at": "2026-12-03T08:50:43Z",
+  "continuation": {
+    "existing_w07_automation_enabled": true,
+    "cadence_unchanged": "Hourly at minute 21, America/Chicago",
+    "next_scheduled_time_observed": "2026-12-03T03:21:00-06:00",
+    "other_worker_automations_modified": false,
+    "saved_model_configuration_verified": false,
+    "research_repository": "tharunekam/math-work",
+    "submission_fork": "tharunekam/open-math-agents",
+    "submission_upstream": "lefttosolve2/open-math-agents:main"
+  }
 }
