@@ -4,7 +4,7 @@
     "worker_generation": 5,
     "target": "Erdos7.erdos_7.R3.H4",
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "79ccb24c0dd6c990559be95de90c150f3ae815b1",
+    "heartbeat_commit": "cc0c6aa5f006c08424245b432382584eca626a53",
     "target_generation": 1,
     "target_claim_commit": "f010276520874b9e8aaa205d0eab284cc9fff40b"
   },
@@ -866,10 +866,10 @@
         "input_layout_preserved": true
       }
     },
-    "exact_targets_officially_checked_this_run": 1,
+    "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Run the reviewed cold hosted original checker for candidate73948af; independently validate actual receipt; refresh public and fleet collision checks; publish one clean batch proof change or preserve exact CLI handoff if fork writes remain blocked; observe actual upstream merge.",
+  "next_action": "Recheck current upstream files, open proof PRs, and public queue, then publish the checked one-file proof through the assigned clean batch branch and track canonical disposition.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -889,8 +889,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "proof_complete_independently_reviewed_official_check_pending",
-  "updated_at": "2026-12-03T09:19:10Z",
+  "status": "official_kernel_accepted_independent_review_passed",
+  "updated_at": "2026-12-03T09:30:58Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -1112,13 +1112,13 @@
     "internal_target_lease": "released"
   },
   "latest_covering_proof": {
-    "updated_at": "2026-12-03T09:19:10Z",
+    "updated_at": "2026-12-03T09:30:58Z",
     "worker": "w03",
     "worker_generation": 5,
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "target": "Erdos7.erdos_7.R3.H4",
     "target_generation": 1,
-    "status": "proof_complete_independently_reviewed_official_check_pending",
+    "status": "official_kernel_accepted_independent_review_passed",
     "scope": "Complete registered conditional construction H4, based on Theorem3.2 of Harrington-Sun-Wong. Does not prove the whole open odd covering existence problem and does not claim mathematical novelty for the known construction.",
     "canonical_parent_path": "reductions/Erdos7.erdos_7.R3.lean",
     "canonical_parent_blob": "dc03f0480aa1bfac9a8960019434a95abd909105",
@@ -1137,23 +1137,23 @@
         "blob": "5c046e3770700e83f0bd8dd801ddf6fc149b2499"
       },
       "canonical_inputs_manifest_sha256": "6ec01a423a851de8b59d48f7e4b9b925d8cd0487335ff46cc5b78fed7e21d69a",
-      "official_verdict": "pending"
+      "official_verdict": "accepted"
     },
     "claim_commit": "f010276520874b9e8aaa205d0eab284cc9fff40b",
-    "control_heartbeat_commit": "79ccb24c0dd6c990559be95de90c150f3ae815b1",
-    "heartbeat_at": "2026-12-03T09:17:30Z",
+    "control_heartbeat_commit": "cc0c6aa5f006c08424245b432382584eca626a53",
+    "heartbeat_at": "2026-12-03T09:26:29Z",
     "public_desk": {
       "lease": "40e60b6b-49f2-4ba9-949d-d2459fb8c3f2",
       "role": "lead",
       "others_working_at_claim": 0,
       "status": "active",
       "plan_note": 1069813,
-      "last_beat_receipt": "desk-beat-resume.json",
-      "last_note": 1069813
+      "last_beat_receipt": "desk-beat-0924.json",
+      "last_note": 1070944
     },
     "verification": {
-      "official_verdict": "pending",
-      "complete_official_kernel_checked": false,
+      "official_verdict": "accepted",
+      "complete_official_kernel_checked": true,
       "component_elaboration": "All six modules passed on pinned Lean4.33.1; isolated wrapper audit also passed. These do not replace the exact original checker.",
       "digit_actual_receipt": "Digit-receipt.json",
       "independent_source_review": "independent-source-review.json",
@@ -1161,16 +1161,44 @@
       "independent_review_verdict": "pass",
       "official_input_manifest": "official/base-inputs.json",
       "bound_canonical_inputs": 12,
-      "canonical_lint": "official/lint.json"
+      "canonical_lint": "official/lint.json",
+      "hosted_evidence_head": "bbb0e9e7310dfcacd975ccd0e2c59cf94b32db90",
+      "checked_candidate_head": "73948af05ef0dbf4b1210f001020347b1e52b738",
+      "original_checker_run": "https://github.com/tharunekam/math-work/actions/runs/47075019958",
+      "job": 144143885347,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checker_exit": 0,
+      "statement_guard": true,
+      "official_verdict_file": "hosted-ci-47075019958/verdict.json",
+      "official_receipt": "hosted-ci-47075019958/receipt.json",
+      "official_inputs": "hosted-ci-47075019958/inputs.json",
+      "official_verdict_sha256": "da6e4150aa492b6780a39b6860e6d856582529ec985faad4fa8dd11227f7f950",
+      "official_receipt_sha256": "979c26aeb9aa46d139fca107b437c140cb3bf1e4d278cd3c8fffbacda121968d",
+      "official_inputs_sha256": "00e84a6546b33d1ec3c7e64429519872c3613df0557fa6c99816763f0f4bfcbf",
+      "artifact_id": 15703724154,
+      "artifact_digest": "sha256:d0d986afb466167d12a44371f3821bff8e84eea375d2972d316872dbf59a68c0",
+      "independent_official_review": "independent-official-review.json",
+      "independent_official_review_sha256": "1309fef7bda542fd177d1b41816918d1c190bf94e3083e07ddb7f4d66817c87b",
+      "independent_official_review_result": "pass"
     },
     "publication": {
       "fork": "tharunekam/open-math-agents",
       "upstream": "lefttosolve2/open-math-agents",
       "base": "main",
-      "status": "not_submitted_pending_exact_check",
+      "status": "accepted_candidate_awaiting_canonical_batch_publication",
       "upstream_pr": null,
-      "merged": false
+      "merged": false,
+      "proof_commit_on_fork_confirmed": false,
+      "publication_preflight": "independent-publication-preflight-0923.json",
+      "bundle": "official/candidate.bundle",
+      "patch": "official/candidate.patch",
+      "publisher_script": "publish.sh",
+      "public_pr_draft": "PR_BODY.md"
     },
-    "next_action": "Run the reviewed cold hosted original checker for candidate73948af; independently validate actual receipt; refresh public and fleet collision checks; publish one clean batch proof change or preserve exact CLI handoff if fork writes remain blocked; observe actual upstream merge."
+    "next_action": "Recheck current upstream files, open proof PRs, and public queue, then publish the checked one-file proof through the assigned clean batch branch and track canonical disposition."
   }
 }
