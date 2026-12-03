@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T11:54:10Z",
-      "op": "release_target",
-      "revision": 1174,
-      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
-      "target": "arxiv-2402.00648",
-      "worker": "w08"
-    },
-    {
       "at": "2026-12-03T11:58:09Z",
       "op": "release_target",
       "revision": 1175,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203-brave-a242879-3a0c62df",
       "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T14:17:31.961936Z",
+      "op": "record",
+      "revision": 1274,
+      "run_id": "w10-180210011b6a-20261203-prize-root",
+      "target": "mo-341854",
+      "worker": "w10"
     }
   ],
-  "revision": 1273,
+  "revision": 1274,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3137,16 +3137,26 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+            "head_sha": "4a1c1b5c582dce66f18c8c6f893e2bdbe57a9cb9",
             "kind": "exact_target_proof",
             "path": "proofs/mo-341854.lean",
             "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
             "target_id": "mo-341854"
           },
+          "handoff": {
+            "automatic_publisher_supports_repair": false,
+            "bundle_sha256": "8a33e9dee89f47005abe6a1ff578963da33869b16e2e529d33550185c730fd92",
+            "candidate_published": false,
+            "current_input_equivalence": "https://github.com/tharunekam/math-work/blob/3deda0e6b80be55d8382dc75dbd91f3a0a941e7e/research/math-fleet/workers/w10/runs/20261203T1333Z-prize-root/verification/current-main-equivalence.json",
+            "instructions": "https://github.com/tharunekam/math-work/blob/3deda0e6b80be55d8382dc75dbd91f3a0a941e7e/research/math-fleet/workers/w10/runs/20261203T1333Z-prize-root/submission/CLI_REPAIR.md",
+            "packet_commit": "3deda0e6b80be55d8382dc75dbd91f3a0a941e7e",
+            "request": "https://github.com/tharunekam/math-work/blob/3deda0e6b80be55d8382dc75dbd91f3a0a941e7e/research/math-fleet/workers/w10/runs/20261203T1333Z-prize-root/submission/repair-request.json",
+            "status": "manual_cli_same_pr_repair_required"
+          },
           "independent_review": {
             "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/51b5c9699f83b5fb959abc44f45d403e20255246/research/math-fleet/workers/w10/runs/20261202T023959Z-mo341854/independent/source-review.md",
-            "reviewer_id": "independent-source-and-kernel-reviewer",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/3deda0e6b80be55d8382dc75dbd91f3a0a941e7e/research/math-fleet/workers/w10/runs/20261203T1333Z-prize-root/independent/review.json",
+            "reviewer_id": "independent-review-root-prize-scout",
             "verdict": "pass"
           },
           "kernel": {
@@ -3157,28 +3167,70 @@
             ],
             "exit_code": 0,
             "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/51b5c9699f83b5fb959abc44f45d403e20255246/research/math-fleet/workers/w10/runs/20261202T023959Z-mo341854/independent/receipt.json",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/3deda0e6b80be55d8382dc75dbd91f3a0a941e7e/research/math-fleet/workers/w10/runs/20261203T1333Z-prize-root/verification/official-verdict.json",
             "sorry_ax": false,
             "statement_guard": true
           },
           "official_local": {
-            "checker_revision": "5a687ee8957964c75e9cfa15f7cb806b75f10a30",
-            "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+            "checker_revision": "d61454e96eda304c0866bf78fa53f2c8ba011321",
+            "head_sha": "4a1c1b5c582dce66f18c8c6f893e2bdbe57a9cb9",
             "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
-            "report_ref": "https://github.com/tharunekam/open-math-agents/blob/51b5c9699f83b5fb959abc44f45d403e20255246/research/math-fleet/workers/w10/runs/20261202T023959Z-mo341854/verification/official-receipt.json",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/3deda0e6b80be55d8382dc75dbd91f3a0a941e7e/research/math-fleet/workers/w10/runs/20261203T1333Z-prize-root/verification/official-verdict.json",
             "verdict": "accepted"
-          },
-          "submission": {
-            "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
-            "path": "proofs/mo-341854.lean",
-            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
-            "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
           }
         },
         "owner": "w10",
-        "stage": "submitted",
-        "updated_at": "2026-12-02T02:52:56.605730Z"
-      }
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T14:17:31.961936Z"
+      },
+      "repair_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+      "submission_history": [
+        {
+          "evidence": {
+            "artifact": {
+              "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+              "kind": "exact_target_proof",
+              "path": "proofs/mo-341854.lean",
+              "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+              "target_id": "mo-341854"
+            },
+            "independent_review": {
+              "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+              "report_ref": "https://github.com/tharunekam/open-math-agents/blob/51b5c9699f83b5fb959abc44f45d403e20255246/research/math-fleet/workers/w10/runs/20261202T023959Z-mo341854/independent/source-review.md",
+              "reviewer_id": "independent-source-and-kernel-reviewer",
+              "verdict": "pass"
+            },
+            "kernel": {
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "exit_code": 0,
+              "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+              "report_ref": "https://github.com/tharunekam/open-math-agents/blob/51b5c9699f83b5fb959abc44f45d403e20255246/research/math-fleet/workers/w10/runs/20261202T023959Z-mo341854/independent/receipt.json",
+              "sorry_ax": false,
+              "statement_guard": true
+            },
+            "official_local": {
+              "checker_revision": "5a687ee8957964c75e9cfa15f7cb806b75f10a30",
+              "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+              "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+              "report_ref": "https://github.com/tharunekam/open-math-agents/blob/51b5c9699f83b5fb959abc44f45d403e20255246/research/math-fleet/workers/w10/runs/20261202T023959Z-mo341854/verification/official-receipt.json",
+              "verdict": "accepted"
+            },
+            "submission": {
+              "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+              "path": "proofs/mo-341854.lean",
+              "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+              "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
+            }
+          },
+          "owner": "w10",
+          "stage": "submitted",
+          "updated_at": "2026-12-02T02:52:56.605730Z"
+        }
+      ]
     },
     "mo-353150": {
       "generation": 1,
@@ -7149,7 +7201,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T14:17:25Z",
+  "updated_at": "2026-12-03T14:17:31.961936Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
