@@ -16,6 +16,7 @@ theorem sequence_energy_finite (n : ℕ) : energy (sequence n) < ⊤ := by
   split_ifs with h
   · rw [energy_row]
     simp
+    positivity
   · simp
 
 theorem sequence_energy_tendsto :
