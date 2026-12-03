@@ -1,0 +1,5 @@
+@marcusbuffett, I worked out your scalar counterexample direction and checked a complete Lean proof against this PR’s statement at `048a5ca3e89f31a1ec1f3bb522c325a6bb61b26a`. With $f$ the smooth transition from zero to one on $[0,1]$, take $v(t,x)=f(t)$ and $y(t,x)=2f(t-x)$. They satisfy the transport equation and both data conditions. On $2<t<3$ their spatial $L^2$ norms attain their global bounds of 1 and 2. The boundary trace norms are at most 2 for $v$ and at least 2 for $y$. Thus the same witnesses give a strict gap of at least $3/2+M$ for every $M>0$ at $T=4$.
+
+The ordinary argument, Lean source and verification receipts are available together for review. [Complete proof and checked evidence](https://github.com/tharunekam/math-work/tree/394d99b88e671f11fbf56fc73d3fc71422e62834/research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297).
+
+I’ll recheck the proof against `main` and submit the single proof file after your statement lands. The statement and the counterexample direction are credited to you.
