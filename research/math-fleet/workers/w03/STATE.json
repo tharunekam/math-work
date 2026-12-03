@@ -4,7 +4,7 @@
     "worker_generation": 5,
     "target": "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "25684ca0aba32db86032b06611b66e7334e7792a",
+    "heartbeat_commit": "b107782d9bffc54b41d08b7fe9d0e3e186531ffa",
     "target_generation": 1,
     "target_acquisition_commit": "b0935d9d10b865b4dd6fa72bc2de3b4bd4d92b99"
   },
@@ -867,7 +867,7 @@
       }
     }
   },
-  "next_action": "Complete official check of the 1499-byte exact-target proof, save bound receipt, publish a clean [batch] PR, and verify canonical merge.",
+  "next_action": "Finish original full checker attempt 3 (or exact-source hosted fallback), bind actual accepted verdict and axiom audit, then publish clean batch fork branch/PR and verify canonical merge; retain all failures and distinguish checked candidate from any rebased submission head.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -878,7 +878,7 @@
     ],
     "default_owner_verified": "w03",
     "external_claim_held": false,
-    "first_action": "Inspect the exact current reduction tree and primary Roney-Dougal–Tracey result; the account already has merged contribution #85229 in this family. Identify one unproved counting or asymptotic-transfer obligation that can be finished with existing Lean infrastructure. Confirm its exact-ID shard and lack of duplicate proof before claiming, and develop a checked proof rather than restating the published theorem.",
+    "first_action": "Inspect the exact current reduction tree and primary Roney-Dougal\u2013Tracey result; the account already has merged contribution #85229 in this family. Identify one unproved counting or asymptotic-transfer obligation that can be finished with existing Lean infrastructure. Confirm its exact-ID shard and lack of duplicate proof before claiming, and develop a checked proof rather than restating the published theorem.",
     "live_availability_verified": false,
     "preference": "Finite groups and asymptotic counting",
     "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
@@ -887,8 +887,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "candidate_assembled_official_check_pending",
-  "updated_at": "2026-12-03T07:46:31Z",
+  "status": "exact_proof_assembled_official_check_running",
+  "updated_at": "2026-12-03T08:31:32Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -976,19 +976,24 @@
     "natural_merge_base_confirmed": false
   },
   "latest_graph_proof": {
-    "updated_at": "2026-12-03T07:46:31Z",
+    "updated_at": "2026-12-03T08:31:32Z",
     "target": "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
     "worker": "w03",
     "worker_generation": 5,
     "target_generation": 1,
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "control_claim_commit": "b0935d9d10b865b4dd6fa72bc2de3b4bd4d92b99",
-    "control_heartbeat_commit": "25684ca0aba32db86032b06611b66e7334e7792a",
-    "heartbeat_at": "2026-12-03T07:43:59Z",
+    "control_heartbeat_commit": "b107782d9bffc54b41d08b7fe9d0e3e186531ffa",
+    "heartbeat_at": "2026-12-03T08:29:55Z",
     "coordination_comment": "https://github.com/tharunekam/math-work/issues/1#issuecomment-7371241012",
     "public_desk": {
-      "lease": null,
-      "error": "queue_state_unavailable"
+      "lease": "9ad0f8ed-29e5-459f-a1b9-180753156917",
+      "role": "lead",
+      "others_working_at_claim": 0,
+      "plan_note": 1066089,
+      "latest_heartbeat_evidence": "desk-beat-0829-response.json",
+      "latest_heartbeat_ok": true,
+      "team": []
     },
     "candidate": {
       "base": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
@@ -1005,15 +1010,53 @@
       "independent_source_review": "pass",
       "complete_official_verdict": null,
       "official_attempt_1": "infrastructure fault before Lean: read-only git fallback staging",
-      "next_attempt": "default on-disk staging with exact canonical dependency closure, exclusive runtime lock"
+      "next_attempt": "Original official checker attempt 3 is active under the exclusive runtime lock; it has reached R2 after the warmed statement module.",
+      "official_attempt_2": {
+        "verdict": "fault",
+        "exit_code": 2,
+        "reason": "Prerequisite build timed out after 1200 seconds before candidate compilation",
+        "receipt": "official/attempt-2-canonical-staging/receipt.json"
+      },
+      "canonical_root_prebuild": {
+        "exit_code": 0,
+        "elapsed_seconds": 689.45,
+        "receipt": "official/dependency-diagnostic/receipt.json",
+        "scope": "Trusted prerequisite only; not complete candidate acceptance"
+      },
+      "attempt_3": {
+        "status": "running",
+        "started_at": "2026-12-03T08:25:06.031904Z",
+        "directory": "official/attempt-3-warmed-statement"
+      },
+      "independent_final_source_review": "independent-final-source-review.json"
     },
     "publication": {
       "fork": "tharunekam/open-math-agents",
       "upstream": "lefttosolve2/open-math-agents",
       "upstream_pr": null,
       "merged": false,
-      "blob_upload": "timeout, reconciled by exact blob GET 404"
+      "blob_upload": "timeout, reconciled by exact blob GET 404",
+      "intended_branch": "oma/batch-20261203-0742-w03-regular-coloring",
+      "attempts": "publication-attempts.json",
+      "publisher_script": "publish.sh",
+      "fork_head_confirmed": false
     },
-    "scope": "Complete registered infinite-family H1; known mathematical theorem formalization; sibling H2 and paper root remain open."
+    "scope": "Complete registered infinite-family H1; known mathematical theorem formalization; sibling H2 and paper root remain open.",
+    "continuation": {
+      "id": "Automation_ef6e5329db90819181d49ad006dd5537",
+      "title": "Complete w03 math proofs",
+      "enabled": true,
+      "schedule": "BEGIN:VEVENT\nDTSTART:20261203T075244Z\nRRULE:FREQ=HOURLY;BYMINUTE=17;BYSECOND=0\nEND:VEVENT",
+      "default_timezone": "America/Chicago",
+      "next_run_at_creation": "2026-12-03T02:17:00-06:00",
+      "cooperation": "Do not acquire or work if w03 or exact target has any live lease; resume from newest STATE after obtaining original planner CAS.",
+      "model_setting_verified": false,
+      "reasoning_effort_setting_verified": false
+    },
+    "hosted_verification": {
+      "status": "reviewed proposal; not installed or triggered at checkpoint creation",
+      "proposal": "verify-workflow-proposal.yml",
+      "feasibility": "VERIFY_WORKFLOW_FEASIBILITY.md"
+    }
   }
 }

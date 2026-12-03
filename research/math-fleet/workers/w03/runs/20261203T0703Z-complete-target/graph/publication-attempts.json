@@ -1,0 +1,39 @@
+{
+  "updated_at": "2026-12-03T08:01:26.179100+00:00",
+  "intended_repository": "tharunekam/open-math-agents",
+  "intended_branch": "oma/batch-20261203-0742-w03-regular-coloring",
+  "intended_upstream": "lefttosolve2/open-math-agents",
+  "intended_base": "main",
+  "target": "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
+  "proof_sha256": "19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5",
+  "attempts": [
+    {
+      "step": "create_blob",
+      "outcome": "ReadTimeout",
+      "readback": "exact Git blob f4634d98c1ca70c1bcef960c9d8a8cc34bf70e0b returned 404"
+    },
+    {
+      "step": "create_branch",
+      "outcome": "ReadTimeout",
+      "readback": "exact branch ref returned 404"
+    },
+    {
+      "step": "browser branch creation",
+      "outcome": "base page first HTTP 504, reloaded successfully; create action and one controlled retry did not change UI",
+      "readback": "exact branch ref returned 404 at 2026-12-03T07:53:22Z"
+    },
+    {
+      "step": "git push --dry-run",
+      "outcome": "fatal: could not read Username for https://github.com: terminal prompts disabled",
+      "remote_write": false
+    }
+  ],
+  "existing_pr_lookup": {
+    "query": "state=all&head=tharunekam:oma/batch-20261203-0742-w03-regular-coloring&base=main",
+    "result": [],
+    "at": "2026-12-03T07:55:00Z"
+  },
+  "published": false,
+  "merged": false,
+  "next_attempt_rule": "Fresh exact ref and PR reconciliation before any retry; never create a duplicate branch or PR."
+}
