@@ -1,47 +1,63 @@
-# A harmonic extension whose Jacobian vanishes on an open subset
+# A harmonic Dirichlet extension with Jacobian zero on an open ball
 
-**Question.** For a smooth Riemannian metric on the closed unit ball and a smooth orientation-preserving immersion of that ball into Euclidean space, must the harmonic extension of its boundary values have invertible differential almost everywhere?
+**Theorem.** There is a smooth Riemannian metric $g$ on the closed unit ball of $\mathbb R^3$ and a smooth orientation-preserving diffeomorphism $f$ of $\mathbb R^3$ such that the $g$-harmonic extension of $f$’s boundary values has rank two throughout the open ball of radius $1/16$ about $(0,0,3/8)$. Moreover, $\det Df=1$ everywhere. This gives a negative answer to MathOverflow 238755. [Original question](https://mathoverflow.net/questions/238755)
 
-**Answer.** No. In dimension three the singular set can contain an open slab in the unit ball. The boundary values in this construction even come from a global smooth diffeomorphism of Euclidean space with Jacobian determinant identically one.
+## Smooth profile
 
-## The functions and their common boundary values
+Let $S$ be the smooth step function used by Mathlib as `Real.smoothTransition`. Explicitly, put $H(t)=e^{-1/t}$ for $t>0$ and $H(t)=0$ for $t\leq 0$, and take $S(t)=H(t)/(H(t)+H(1-t))$. The denominator is positive for all $t$. The function $S$ takes values in $[0,1]$, equals zero for $t\leq 0$, and equals one for $t\geq 1$.
 
-Choose a smooth step function S from ℝ to [0,1] equal to zero on (−∞,0] and equal to one on [1,∞). Define
-```math
-r(u)=\frac1{32}+\left(u-\frac1{32}\right) S(32u-1),
-\qquad q(u)=-\sqrt{r(u)},\qquad \phi(z)=z+q(z^2).
-```
-For u≤1/32 the radicand is 1/32. For u≥1/32 its second summand is nonnegative. Consequently q is smooth on ℝ. For u≥1/16 the step equals one, so r(u)=u and q(u)=−√u. In particular φ(z)=0 when 1/4<z<1/2.
+Define
+$$
+r(u)=\frac{1}{32}+\left(u-\frac{1}{32}\right)S(32u-1),
+\qquad q(u)=-\sqrt{r(u)},
+\qquad \phi(z)=z+q(z^2).
+$$
+For $u\leq 1/32$ we have $r(u)=1/32$. For $u>1/32$ the second summand is nonnegative. Thus $r$ is smooth and bounded below by $1/32$, so $q$ and $\phi$ are smooth on the whole real line. For $u\geq 1/16$, the step equals one and $q(u)=-\sqrt{u}$. If $1/4<z<1/2$, then $1/16<z^2<1/4$ and $\phi(z)=z-\sqrt{z^2}=0$. [Pinned Mathlib definition](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean)
 
-Write B for the unit ball of ℝ³. Define two smooth maps to Euclidean ℝ³ by
-```math
+## Matching Dirichlet data
+
+Write $B=B(0,1)$ and define
+$$
 \begin{aligned}
 w(x,y,z)&=(x,y,xy+\phi(z)),\\
 f(x,y,z)&=(x,y,xy+z+q(1-x^2-y^2)).
 \end{aligned}
-```
-The third component of f is z plus a smooth function of x and y. Its Jacobian matrix is lower triangular with diagonal entries all equal to one, and subtracting the same function yields a global smooth inverse. On the sphere, 1−x²−y²=z², proving w=f there.
+$$
+With $h(x,y)=xy+q(1-x^2-y^2)$, the inverse of $f$ is $(X,Y,Z)\mapsto(X,Y,Z-h(X,Y))$. Its differential is lower triangular with all diagonal entries equal to one, so $f$ is a global orientation-preserving diffeomorphism with $\det Df=1$. On $\partial B$, the equation $1-x^2-y^2=z^2$ gives $w=f$.
 
-## The metric and harmonicity
+## The metric and the harmonic map
 
-Set a(z)=−φ″(z)/2. In Cartesian coordinates define
-```math
-g=\begin{pmatrix}1&-a&0\\-a&1+a^2&0\\0&0&1\end{pmatrix},
+Set $a(z)=-\phi''(z)/2$. In Cartesian coordinates define
+$$
+g=
+\begin{pmatrix}
+1&-a&0\\-a&1+a^2&0\\0&0&1
+\end{pmatrix},
 \qquad
-\sigma=\begin{pmatrix}1+a^2&a&0\\a&1&0\\0&0&1\end{pmatrix}.
-```
-Both matrices are smooth on all of ℝ³ and gσ is the identity. The determinant of g is one. Its quadratic form on (u,v,t) is (u−av)²+v²+t², strictly positive for every nonzero vector. Thus g defines a smooth Riemannian metric. The harmonic equation for a scalar h is div(σ∇h)=0 because √det(g)=1 and g⁻¹=σ.
+\sigma=
+\begin{pmatrix}
+1+a^2&a&0\\a&1&0\\0&0&1
+\end{pmatrix}.
+$$
+Their entries are smooth, $g\sigma=I$, and $\det g=1$. The quadratic form of $g$ on a vector $(u,v,t)$ is $(u-av)^2+v^2+t^2$, strictly positive for every nonzero vector. Thus $g$ is a smooth Riemannian metric on $\mathbb R^3$ and on $\overline B$.
 
-The fluxes for the coordinate functions x and y are (1+a²,a,0) and (a,1,0). Each has divergence zero since a depends only on z. For h=xy+φ(z) the flux is
-```math
-\sigma\nabla h=((1+a^2)y+ax,\; ay+x,\;\phi'(z)).
-```
-Its divergence is a+a+φ″=0. Hence each coordinate of w is harmonic on the ball. The scalar Dirichlet uniqueness theorem, applied componentwise, identifies w as the harmonic extension of the boundary trace of f. For the formal statement, the explicit map already satisfies all the listed conditions on w.
+For a scalar function $s$, the Laplace–Beltrami operator in these coordinates reduces to $\Delta_gs=\operatorname{div}(\sigma\nabla s)$. For $s=x$ and $s=y$, the respective fluxes are $(1+a^2,a,0)$ and $(a,1,0)$. Both divergences vanish because $a$ depends only on $z$. For $s=xy+\phi(z)$ the flux is
+$$
+\sigma\nabla s=\big((1+a^2)y+ax,\;ay+x,\;\phi'(z)\big).
+$$
+Its divergence is $a+a+\phi''=0$. Therefore $w$ is harmonic as a map from $(B,g)$ to Euclidean $\mathbb R^3$. It is smooth on $\overline B$ and has the prescribed trace. Uniqueness for the scalar Dirichlet problem, applied to each coordinate, identifies $w$ with the harmonic extension.
 
-## Positive volume of the singular set
+## An open ball of singular points
 
-The matrix of Dw is lower triangular, with diagonal entries 1, 1, and φ′(z). On the slab 1/4<z<1/2, φ is identically zero. Therefore Dw is singular throughout the intersection of this slab with B. This intersection is a nonempty open subset of Euclidean space, so it has positive Lebesgue measure.
+On $1/4<z<1/2$, the map is $w(x,y,z)=(x,y,xy)$ and its differential has rank exactly two. Set $c=(0,0,3/8)$. If $p=(x,y,z)$ satisfies $\lVert p-c\rVert<1/16$, then
+$$
+\lVert p\rVert<1/16+3/8=7/16<1,
+\qquad |z-3/8|<1/16.
+$$
+It follows that $5/16<z<7/16$, inside the indicated slab. The open ball $B(c,1/16)$ lies in $B$ and has positive three-dimensional Lebesgue measure. The singular set of the harmonic extension therefore has positive measure.
 
-## Attribution
+## Prior work and formal verification
 
-Jin and Kazdan give the classical whole-space rank-drop construction with two coordinate components and a third component of the form −xy+φ(z). Their theorem shows that a smooth metric in dimension three permits rank two on one half-space and three on another. The construction above adapts this mechanism by prescribing an orientation-preserving extension of the spherical boundary data and using a determinant-one metric with an explicit polynomial inverse. I found no treatment of this particular boundary condition in their three-page paper or in the later Alessandrini–Nesi discussion. [Original MathOverflow question](https://mathoverflow.net/questions/238755) · [Jin and Kazdan, *Math. Z.* 207 (1991), 535–537](https://doi.org/10.1007/BF02571406) · [Alessandrini and Nesi, “Quantitative estimates on Jacobians for hybrid inverse problems”](https://mmp.susu.ru/pdf/v8n3st2.pdf)
+Zhiren Jin and Jerry Kazdan constructed a smooth metric on $\mathbb R^3$ and a harmonic map of the form $(x,y,-xy+\psi(z))$ whose rank drops on an open half-space. The construction above uses their rank-drop mechanism. The additional ingredient for this Dirichlet question is the explicit smooth shear $f$, whose restriction to the unit sphere agrees with $w$ and whose determinant equals one throughout the ball. [Jin and Kazdan, *On the rank of harmonic maps*, Math. Z. **207** (1991), 535–537](https://doi.org/10.1007/BF02571406)
+
+The Lean formalization proves `OMA.disproof : ¬ (type_of% @OMA.S_mo_238755.main)` against the statement formalized by @leonidasbuechler. The compiled proof source has SHA-256 `45dc6b72eb110f162c7327f054620e870be08bd44ded26292b8d612cb2e69cad`. [Registered statement](https://github.com/lefttosolve2/open-math-agents/pull/120660) · [Immutable Lean source](https://github.com/tharunekam/math-work/blob/3dfe4f6a69cfdbc0f446ff9aac3be3ada612ed49/research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/mo238755/Counterexample.lean) · [Kernel verification](https://github.com/tharunekam/math-work/actions/runs/47087119350)
