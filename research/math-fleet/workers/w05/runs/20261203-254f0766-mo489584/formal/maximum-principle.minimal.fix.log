@@ -1,0 +1,72 @@
+Starting focused-import pinned Lean at 2026-12-03T08:18:20Z
+Process snapshot at 2026-12-03T08:18:20Z
+    PID    PPID     ELAPSED %CPU STAT WCHAN                    COMMAND
+      1       0       00:00 50.0 Ss   do_wait                  codex
+      2       1       00:00  0.0 S    do_wait                  bash
+      5       2       00:00  0.0 S    do_wait                  bash
+      7       5       00:00  0.0 S    x64_sys_rt_sigsuspend    timeout
+      9       7       00:00  0.0 S    -                        bash
+     10       5       00:00  0.0 R    -                        ps
+Mapped olean regions: 0
+Minor page faults: 86 major page faults: 0
+Process snapshot at 2026-12-03T08:18:35Z
+    PID    PPID     ELAPSED %CPU STAT WCHAN                    COMMAND
+      1       0       00:15  0.1 Ss   do_wait                  codex
+      2       1       00:15  0.0 S    do_wait                  bash
+      5       2       00:15  0.0 S    do_wait                  bash
+      7       5       00:15  0.0 S    x64_sys_rt_sigsuspend    timeout
+      9       7       00:15  0.0 S    do_sys_poll              bwrap
+     21       9       00:15  0.0 S    do_wait                  bwrap
+     22      21       00:15 29.4 Sl   futex_wait               lean
+     30       5       00:00  0.0 R    -                        ps
+lean            /workspace/scratch/254f0766b83a/lean-runtime/toolchain/bin/lean -Dprofiler=true /workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleMinimal.lean
+Mapped olean regions: 6699
+Minor page faults: 37309 major page faults: 23839
+Process snapshot at 2026-12-03T08:18:50Z
+    PID    PPID     ELAPSED %CPU STAT WCHAN                    COMMAND
+      1       0       00:30  0.0 Ss   do_wait                  codex
+      2       1       00:30  0.0 S    do_wait                  bash
+      5       2       00:30  0.0 S    do_wait                  bash
+      7       5       00:30  0.0 S    x64_sys_rt_sigsuspend    timeout
+      9       7       00:30  0.0 S    do_sys_poll              bwrap
+     21       9       00:30  0.0 S    do_wait                  bwrap
+     22      21       00:30 31.8 Sl   futex_wait               lean
+     40       5       00:00  100 R    -                        ps
+lean            /workspace/scratch/254f0766b83a/lean-runtime/toolchain/bin/lean -Dprofiler=true /workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleMinimal.lean
+Mapped olean regions: 6699
+Minor page faults: 86894 major page faults: 54204
+import took 31.7s
+elaboration took 105ms
+'OMA.CoinMaximum489584.score_has_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.coins_mem_at_score_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+cumulative profiling times:
+	attribute application 0.216ms
+	blocked (unaccounted) 206ms
+	compilation (IR) 0.122ms
+	compilation (LCNF base) 6.73ms
+	compilation (LCNF impure) 2.5ms
+	compilation (LCNF mono) 0.366ms
+	congr simp thm 2.46ms
+	dsimp 27.2ms
+	elaboration 338ms
+	fix level params 0.497ms
+	import 31.7s
+	initialization 155ms
+	instantiate metavars 2.58ms
+	interpretation 869ms
+	let-to-have transformation 0.217ms
+	linting 37.9ms
+	module linting 0.00167ms
+	overlappingInstancesLinter 8.33ms
+	parsing 31.6ms
+	process pre-definitions 27.6ms
+	share common exprs 5.18ms
+	simp 120ms
+	tactic execution 434ms
+	tacticAnalysis 55.2ms
+	type checking 323ms
+	typeclass inference 242ms
+Focused-import check exit code: 0

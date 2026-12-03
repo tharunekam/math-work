@@ -1,0 +1,68 @@
+{
+  "timeUTC": "2026-12-03T08:20:04.704958+00:00",
+  "status": "kernel-checked-auxiliary",
+  "imports": [
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Finset.Union",
+    "Mathlib.Data.Finset.Dedup",
+    "Mathlib.Data.Multiset.Replicate",
+    "Mathlib.Algebra.Order.BigOperators.Group.Multiset",
+    "Mathlib.Algebra.BigOperators.Group.Multiset.Basic",
+    "Mathlib.Algebra.Order.Ring.Int",
+    "Mathlib.Algebra.Order.Group.Nat",
+    "Mathlib.Tactic.ByContra",
+    "Lean.Elab.Tactic.Omega",
+    "Lean.Elab.Tactic.NormCast"
+  ],
+  "source": "MaximumPrincipleMinimal.lean",
+  "sourceSHA256": "ed15b98062bef682f98ed89620af32be8c4991e80f2f112c0375ab2bca325c21",
+  "exactDefinitionsAndProofBodySHA256": "fbd8d5d0c618c3daee8d108bb14517245773b2495b832019e90e54f7b892684d",
+  "sameBodyAs": "MaximumPrincipleStandalone.lean",
+  "note": "Only import header changed; exact upstream definitions and every auxiliary proof are identical. Different import closure, not an official root checker run.",
+  "attempts": [
+    {
+      "sourceSHA256": "af619f0991ae1e82072c649c6f142cb9d7fc86e1106cf524fa3ef264089adfd1",
+      "exitCode": 1,
+      "log": "maximum-principle.minimal.log",
+      "diagnostics": [
+        "Nat-to-Nat casts not simplified in coin-bound sum.",
+        "Missing CanonicallyOrderedAdd Nat instance in narrow import closure."
+      ],
+      "trustedAxiomPrintsBeforeFix": [
+        "score_has_maximum",
+        "coins_mem_at_score_maximum"
+      ],
+      "overallAccepted": false
+    },
+    {
+      "sourceSHA256": "ed15b98062bef682f98ed89620af32be8c4991e80f2f112c0375ab2bca325c21",
+      "exitCode": 0,
+      "log": "maximum-principle.minimal.fix.log",
+      "trustedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "officialCheckerRun": false
+    }
+  ],
+  "exitCode": 0,
+  "log": "maximum-principle.minimal.fix.log",
+  "logSHA256": "e5f8f0f80b7cdeadc39ea503fed809dd17362b01f03f91625a3b30d360ffcab4",
+  "trustedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "auditedTheorems": [
+    "OMA.CoinMaximum489584.score_has_maximum",
+    "OMA.CoinMaximum489584.coins_mem_at_score_maximum",
+    "OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length"
+  ],
+  "officialCheckerRun": false,
+  "rootSolved": false,
+  "upstreamAccepted": false,
+  "command": "bash coin/formal/check-maximum-minimal.sh (run-lean-readonly -Dprofiler=true MaximumPrincipleMinimal.lean; 180-second limit)",
+  "runtimeIsolation": "Whole-process common shared flock retained by bwrap --sync-fd 8; filesystem read-only except private /tmp.",
+  "compilerAndPackagePins": "../../lean-runtime/manual-lean-path.json"
+}

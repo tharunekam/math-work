@@ -5,8 +5,11 @@ Reviewer: `/root/runtime_audit`. Reviewed source:
 `4ef6a5a95e8dd192fa4e3f1f6bec44bae8cdce5ff523bb30c9407a7875275bcd`.
 
 Status: the two paper proofs are valid. They do not prove the infinite root
-conjecture. The shared Lean runtime remains locked, and none of these new
-structural statements has a Lean acceptance receipt.
+conjecture. The maximum-principle bridge has now passed a Lean kernel check in
+`MaximumPrincipleMinimal.lean`, with only `propext`, `Classical.choice`, and
+`Quot.sound` in its printed axiom dependencies. The finite Apéry and finite-test
+arguments remain paper proofs here. This is auxiliary verification, not an
+official root-checker acceptance; see `maximum-principle.minimal.receipt.json`.
 
 ## 1. Finite Apéry argument: accepted mathematical review
 

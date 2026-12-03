@@ -48,3 +48,13 @@ A third shared-runtime lock attempt also exited75 before the compiler started. A
 The independent structural review and proposition interfaces are saved. The first departure A in(2^k,2^(k+1)) forces f(n)<=k by the reviewed maximum principle, while f(2^k-1)=k. The infinite bridge from bounded shortest length to bounded gaps remains open. Two fresh ultra-effort investigators are attacking complementary parts of that precise gap.
 
 Runtime wrappers now explicitly retain their flock descriptor through bubblewrap using `--sync-fd 8`; the hardening receipt records that change. Future checks must use the hardened wrappers. The initial running read-only check predates this wrapper hardening; retain that provenance and do not infer an exclusive build lock from it.
+
+## Verified auxiliary milestone (2026-12-03)
+
+The complete `formal/MaximumPrincipleMinimal.lean` now exits0 under pinned Lean4.33.1. SHA256: `ed15b98062bef682f98ed89620af32be8c4991e80f2f112c0375ab2bca325c21`. The final theorem `OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length` uses only `propext`, `Classical.choice`, and `Quot.sound`. The successful log, source, exact receipt, compiler/package manifest and independent root review are saved. Narrowing the imports resolved the full-import I/O bottleneck. The copied problem definitions and complete auxiliary proof body match the canonical candidate exactly.
+
+This certifies the conditional maximum-principle bridge. Its unbounded-shortest-length hypothesis remains explicit. It is not an official root check, a root solution, an upstream PR, or an accepted reduction. The full root still has no proof.
+
+Fresh work in `uniform/` proves local record bounds, an exact binomial-volume restriction, tail length bounds from nearby coins, binary saturation around sufficiently large coins, and an order-two exclusion. `fresh/BOUNDED_RANK.md` proves a periodicity and stabilized tail-gcd restriction on bounded-rank UniqueSSR systems via an invariant mean. The papers received independent mathematical review, but these later results are not Lean checked. The period-one branch with eventual rank at least three remains unresolved. `fresh/LOCAL_OBSTRUCTIONS.md` records the precise obstruction to the attempted descent.
+
+Public duplicate searches refreshed at08:03:47UTC returned no matching open proof title/body or exact path. The board, brief and pending APIs remained inaccessible. No external lease is claimed and publication clearance is incomplete. The internal w05 target claim was last renewed at08:15:49UTC in control revision990; always refresh live ownership.

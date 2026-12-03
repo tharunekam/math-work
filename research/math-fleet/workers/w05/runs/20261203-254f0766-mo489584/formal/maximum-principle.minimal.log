@@ -1,0 +1,97 @@
+Starting focused-import pinned Lean at 2026-12-03T08:16:22Z
+Process snapshot at 2026-12-03T08:16:22Z
+    PID    PPID     ELAPSED %CPU STAT WCHAN                    COMMAND
+      1       0       00:00  0.0 Ss   do_wait                  codex
+      2       1       00:00  0.0 S    do_wait                  bash
+      5       2       00:00  0.0 S    do_wait                  bash
+      7       5       00:00  0.0 S    x64_sys_rt_sigsuspend    timeout
+      9       7       00:00  0.0 S    anon_pipe_read           bash
+     10       5       00:00  0.0 R    -                        ps
+     11       9       00:00  0.0 S    anon_pipe_read           bash
+Process snapshot at 2026-12-03T08:16:37Z
+    PID    PPID     ELAPSED %CPU STAT WCHAN                    COMMAND
+      1       0       00:15  0.0 Ss   do_wait                  codex
+      2       1       00:15  0.0 S    do_wait                  bash
+      5       2       00:15  0.0 S    do_wait                  bash
+      7       5       00:15  0.0 S    x64_sys_rt_sigsuspend    timeout
+      9       7       00:15  0.0 S    do_sys_poll              bwrap
+     22       9       00:15  0.0 S    do_wait                  bwrap
+     23      22       00:15 30.4 Sl   futex_wait               lean
+     28       5       00:00  0.0 R    -                        ps
+lean            /workspace/scratch/254f0766b83a/lean-runtime/toolchain/bin/lean -Dprofiler=true /workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleMinimal.lean
+Mapped olean regions: 6696
+Minor page faults: 34184 major page faults: 18384
+Process snapshot at 2026-12-03T08:16:52Z
+    PID    PPID     ELAPSED %CPU STAT WCHAN                    COMMAND
+      1       0       00:30  0.0 Ss   do_wait                  codex
+      2       1       00:30  0.0 S    do_wait                  bash
+      5       2       00:30  0.0 S    do_wait                  bash
+      7       5       00:30  0.0 S    x64_sys_rt_sigsuspend    timeout
+      9       7       00:30  0.0 S    do_sys_poll              bwrap
+     22       9       00:30  0.0 S    do_wait                  bwrap
+     23      22       00:30 26.7 Sl   futex_wait               lean
+     38       5       00:00  0.0 R    -                        ps
+lean            /workspace/scratch/254f0766b83a/lean-runtime/toolchain/bin/lean -Dprofiler=true /workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleMinimal.lean
+Mapped olean regions: 6696
+Minor page faults: 46721 major page faults: 48940
+interpretation of Mathlib.Tactic.Push.convPull____ took 114ms
+Process snapshot at 2026-12-03T08:17:07Z
+    PID    PPID     ELAPSED %CPU STAT WCHAN                    COMMAND
+      1       0       00:45  0.0 Ss   do_wait                  codex
+      2       1       00:45  0.0 S    do_wait                  bash
+      5       2       00:45  0.0 S    do_wait                  bash
+      7       5       00:45  0.0 S    x64_sys_rt_sigsuspend    timeout
+      9       7       00:45  0.0 S    do_sys_poll              bwrap
+     22       9       00:45  0.0 S    do_wait                  bwrap
+     23      22       00:45 29.9 Sl   futex_wait               lean
+     48       5       00:00  0.0 R    -                        ps
+lean            /workspace/scratch/254f0766b83a/lean-runtime/toolchain/bin/lean -Dprofiler=true /workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleMinimal.lean
+Mapped olean regions: 6696
+Minor page faults: 89316 major page faults: 75787
+import took 50.1s
+typeclass inference of AddRightStrictMono took 116ms
+/workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleMinimal.lean:236:6: error: Type mismatch: After simplification, term
+  Nat.div_add_mod n b
+ has type
+  @Eq ℕ (b * (n / b) + n % b) n
+but is expected to have type
+  @Eq ℕ (b * ↑(n / b) + ↑(n % b)) n
+/workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleMinimal.lean:262:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CanonicallyOrderedAdd ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+tactic execution of Lean.Parser.Tactic.exact took 5.98s
+'OMA.CoinMaximum489584.score_has_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.coins_mem_at_score_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+cumulative profiling times:
+	attribute application 0.179ms
+	blocked (unaccounted) 6.43s
+	compilation (IR) 0.0612ms
+	compilation (LCNF base) 4.64ms
+	compilation (LCNF impure) 1.09ms
+	compilation (LCNF mono) 0.421ms
+	congr simp thm 2.6ms
+	dsimp 34.8ms
+	elaboration 282ms
+	fix level params 0.842ms
+	import 50.1s
+	initialization 139ms
+	instantiate metavars 2.11ms
+	interpretation 1.68s
+	let-to-have transformation 0.261ms
+	linting 61.8ms
+	module linting 0.00185ms
+	overlappingInstancesLinter 31.9ms
+	parsing 21.4ms
+	process pre-definitions 60.2ms
+	share common exprs 5.31ms
+	simp 119ms
+	tactic execution 6.41s
+	tacticAnalysis 72.9ms
+	type checking 297ms
+	typeclass inference 418ms
+Focused-import check exit code: 1

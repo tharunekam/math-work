@@ -223,7 +223,8 @@ theorem shortest_length_coin_bound {S : Set ℕ} (h1 : 1 ∈ S)
       · obtain rfl := Multiset.eq_of_mem_replicate ha
         exact h1
     · dsimp [T]
-      simp only [Multiset.sum_add, Multiset.sum_replicate, nsmul_eq_mul, Nat.mul_one]
+      simp only [Multiset.sum_add, Multiset.sum_replicate, nsmul_eq_mul,
+        Nat.cast_id, Nat.mul_one]
       simpa only [Nat.mul_comm] using Nat.div_add_mod n b
   have hc := (hR n).2 T hT
   have hm := Nat.mod_lt n hbpos

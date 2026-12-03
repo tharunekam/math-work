@@ -1,19 +1,49 @@
 {
   "timeUTC": "2026-12-03T07:56:00.437136+00:00",
-  "status": "unverified-candidate",
+  "status": "proof-body-kernel-checked-with-focused-imports",
   "rootSolved": false,
   "officialCheckerRun": false,
   "auxiliaryOnly": true,
   "candidate": "MaximumPrinciple.lean",
-  "candidateSHA256": "4a3b560aadc45edc364c7be2bd82b10f1aeeb1e28e326832a493717bdb053c97",
+  "candidateSHA256": "1a88b42a3d45f62bd4a481956460be0d32a1884cc27827136dddb8a9d52e5947",
   "standalone": "MaximumPrincipleStandalone.lean",
-  "standaloneSHA256": "d6427397de04c1e03e1eab59a2f5524616609ab495d18a8100451a65f956a87c",
+  "standaloneSHA256": "5a7cca1162360369efeae2bcb7657953f2f758ae1d2ae18a1aa3e8dead591c75",
   "statementSHA256": "445c58dcf872bdf39f7e880dce8f3639a6d9b78fa49d82325dbb33c6c071bdb9",
   "checkerCommit": "2629f13fdae458a97385897aae61d550efc925f3",
   "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "leanVersion": "4.33.1",
   "command": "cd /workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures && ../run-readonly lake env lean /workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleStandalone.lean",
-  "attempts": [],
-  "scope": "Standalone prepends exact upstream IsRep and UniqueSSR definitions. All proofs are auxiliary; final theorem assumes unbounded shortest lengths explicitly."
+  "attempts": [
+    {
+      "timeUTC": "2026-12-03T08:07:02.673358+00:00",
+      "command": "../run-readonly lake env lean /workspace/scratch/254f0766b83a/coin/formal/MaximumPrincipleStandalone.lean",
+      "exitCode": 130,
+      "reason": "Stopped only this session after roughly10 minutes without diagnostics. Prior wrapper did not explicitly retain flock descriptor across bwrap. Exact process phase could not be observed from sibling PID namespace. No acceptance claimed."
+    },
+    {
+      "timeUTC": "2026-12-03T08:10:54.262974+00:00",
+      "command": "../run-readonly bash coin/formal/check-maximum-principle.sh",
+      "exitCode": 124,
+      "log": "maximum-principle.monitored.log",
+      "reason": "180-second timeout. Lake setup preceded a Lean child by about47 seconds. No Lean diagnostics before timeout. Hardened wrapper retained shared lock explicitly."
+    },
+    {
+      "timeUTC": "2026-12-03T08:16:21.804440+00:00",
+      "command": "run-lean-readonly -Dprofiler=true MaximumPrincipleStandalone.lean",
+      "exitCode": 124,
+      "log": "maximum-principle.direct.log",
+      "reason": "300-second timeout. Exact pinned Lean candidate process observed, no Lake. No diagnostics before timeout; import closure still full Mathlib. All nine package heads matched manifest before invocation."
+    }
+  ],
+  "scope": "Canonical OMA-import file and full Mathlib standalone did not finish loading within the recorded bounds. Their exact updated proof body has now passed Lean in the focused-import file with exact upstream IsRep/UniqueSSR definitions. Root missing implication remains unproved.",
+  "originalCandidateSHA256": "4a3b560aadc45edc364c7be2bd82b10f1aeeb1e28e326832a493717bdb053c97",
+  "verifiedSource": "MaximumPrincipleMinimal.lean",
+  "verifiedSourceSHA256": "ed15b98062bef682f98ed89620af32be8c4991e80f2f112c0375ab2bca325c21",
+  "verifiedReceipt": "maximum-principle.minimal.receipt.json",
+  "trustedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }

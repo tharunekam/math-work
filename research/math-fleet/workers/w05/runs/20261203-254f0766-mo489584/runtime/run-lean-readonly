@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Pure pinned Lean invocation; no Lake configuration or dependency mutations.
+set -euo pipefail
+runtime_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+export LEAN_PATH='/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures/.lake/packages/Cli/.lake/build/lib/lean'
+exec "$runtime_dir/run-readonly" "$runtime_dir/toolchain/bin/lean" "$@"
