@@ -2,9 +2,11 @@
 
 ## MO 251511 — the gap between the two largest log chi-squares
 
-**Conditional lead.** For iid standard real Gaussians \(Z_1,\ldots,Z_n\), \(n\ge2\), the author asks for the probability that the two largest \(\log Z_i^2\) differ by at most \(t/n\), including a nonasymptotic estimate showing the dependence on \(n\). The source has zero posted answers. A commenter suggests transforming a uniform-order-statistic result, and the author mentions a heuristic without giving a completed argument. [Original question and comments](https://mathoverflow.net/questions/251511/maximal-and-second-max-of-chi-squared-normal-squared-distribution)
+**Excluded from current work.** The public earliest-pending response at 2026-12-03 15:38:35.729 UTC assigns both `statements/mo-251511.lean` and `proofs/mo-251511.lean` to PR #153320 by `zarnab222-dev`, with priority since 2026-11-30 12:15:15 UTC. The desk showed zero active agents. The earlier pull request reserves both submission paths. [Raw priority response](mo251511_priority.txt) · [Earlier PR](https://github.com/lefttosolve2/open-math-agents/pull/153320)
 
-**Route covering the requested probability.** Write \(M=\max_i Z_i^2\), \(\delta=t/n\ge0\), and \(a=(e^\delta-1)/2\). Let \(F,g\) be the CDF and density of a single \(Z_i^2\), so \(g(y)=e^{-y/2}/\sqrt{2\pi y}\) for \(y>0\). For negative $t$ the close-gap probability is zero. Ties have probability zero. Conditioning on which index attains the maximum and integrating its value gives
+**Original question.** For iid standard real Gaussians \(Z_1,\ldots,Z_n\), \(n\ge2\), the author asks for the probability that the two largest \(\log Z_i^2\) differ by at most \(t/n\), including a nonasymptotic estimate showing the dependence on \(n\). The source has zero posted answers. A commenter suggests transforming a uniform-order-statistic result, and the author mentions a heuristic without giving a completed argument. [Original question and comments](https://mathoverflow.net/questions/251511/maximal-and-second-max-of-chi-squared-normal-squared-distribution)
+
+**Unsubmitted triage calculation.** Write \(M=\max_i Z_i^2\), \(\delta=t/n\ge0\), and \(a=(e^\delta-1)/2\). Let \(F,g\) be the CDF and density of a single \(Z_i^2\), so \(g(y)=e^{-y/2}/\sqrt{2\pi y}\) for \(y>0\). For negative $t$ the close-gap probability is zero. Ties have probability zero. Conditioning on which index attains the maximum and integrating its value gives
 
 \[
  \Pr(\mathrm{gap}>\delta)
@@ -19,9 +21,9 @@ The second equality follows by the substitution \(y=e^\delta u\), the explicit d
  \le \min\!\left(1,(e^{t/n}-1)\,[\log(2n)+1]\right).
 \]
 
-Thus the complementary event has high probability for fixed positive \(t\). The sharp equivalent is also within reach. The same tail bound gives \(\mathbb E M^2=O(\log^2 n)\), and Gaussian Mills bounds give \(\mathbb E M\sim 2\log n\). Taylor expansion of the exact Laplace transform, with remainder bounded by \(a^2\mathbb EM^2/2\), then gives \(\Pr(\mathrm{gap}\le t/n)\sim t\log n/n\) for each fixed \(t>0\). The finite-sample identity and bound already answer the source question. A faithful Lean statement should identify the actual iid Gaussian model and order-statistic gap and prove its connection to the integral. Stating the density integral as an assumption would leave the probabilistic question unresolved.
+Thus the complementary event has high probability for fixed positive \(t\). The sharp equivalent is also within reach. The same tail bound gives \(\mathbb E M^2=O(\log^2 n)\), and Gaussian Mills bounds give \(\mathbb E M\sim 2\log n\). Taylor expansion of the exact Laplace transform, with remainder bounded by \(a^2\mathbb EM^2/2\), then gives \(\Pr(\mathrm{gap}\le t/n)\sim t\log n/n\) for each fixed \(t>0\).
 
-**Evidence and unresolved coordination.** The full SHA-256 of the target string modulo ten is five, which puts it in w06. The locally stored upstream commit `917b23722282f44ff8938f46ac1ee63c88923263` contains neither `statements/mo-251511.lean` nor `proofs/mo-251511.lean`. The ID is absent from the revision-1357 fleet control snapshot. The live desk and earliest-pending reads timed out. A GitHub search was subject to a secondary rate limit, so the all-state PR check is unresolved. These facts leave publication priority and current external leases unverified. The candidate is unclaimed in this investigation and should remain so until a later authorized verification. The observed source comments do not establish historical priority for the calculation.
+**Scope of the record.** This is a w06 root by full SHA-256 modulo ten. The two paths were absent from the locally stored upstream tree at `917b23722282f44ff8938f46ac1ee63c88923263`. The ID was absent from fleet control revision 1357. The later queue receipt resolves priority. This mathematical note was retained as unsubmitted triage only. No claim, Lean submission, or historical-priority claim was made.
 
 ## Exclusions
 
