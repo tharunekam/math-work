@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T11:21:01Z",
-      "op": "heartbeat",
-      "revision": 1154,
-      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
-      "target": "arxiv-2402.00648",
-      "worker": "w08"
-    },
-    {
       "at": "2026-12-03T11:25:04Z",
       "op": "release_target",
       "revision": 1155,
@@ -815,9 +807,17 @@
       "run_id": "w03-764add3cd876-20261203-chat2-support",
       "target": "Erdos30.erdos_30",
       "worker": "w03"
+    },
+    {
+      "at": "2026-12-03T14:04:01Z",
+      "op": "record",
+      "revision": 1254,
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
+      "target": "oeis-a242802.R1.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 1253,
+  "revision": 1254,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4746,12 +4746,30 @@
             "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
             "target_id": "oeis-a242802.R1.H1"
           },
-          "blockage": "Fork preparation ref verified at clean upstream base; Git data and Contents API writes time out; browser final commit explicitly rejected. Ordinary HTTPS Git dry-run requires unavailable username authentication. User-directed live completion continues after required CLI sign-in.",
+          "blockage": "A different contributor's open upstream PR #186884 adds the exact target proof path. Hold publication to avoid duplicate work; the proof remains officially checked and preserved.",
           "canonical_accepted": false,
           "canonical_publication_authorized": false,
-          "continuation": "https://github.com/tharunekam/math-work/blob/b47e74e4dad03539a19c4c14e78d632d4d6cc287/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/CONTINUATION_PAUSED.json",
+          "continuation": "Foreground work only; scheduled continuation remains paused. Resume this target only after the competing exact submission is no longer eligible and a fresh ownership and duplicate audit succeeds.",
           "continuation_paused_by_user": true,
+          "current_research_checkpoint": "https://github.com/tharunekam/math-work/blob/c9521b44c07de6bac5a1e78f7abc03615f010f80/research/math-fleet/workers/w02/STATE.json",
           "direct_publication_status": "https://github.com/tharunekam/math-work/blob/b47e74e4dad03539a19c4c14e78d632d4d6cc287/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/DIRECT_PUBLICATION_STATUS.json",
+          "duplicate_hold": {
+            "audit_as_of": "2026-12-03 13:52:44 UTC",
+            "author": "AlexZander-666",
+            "created_at": "2026-12-03T13:38:40Z",
+            "git_blob": "12ff196bcf5fe230ecc3f6365b98b9caa72cb86f",
+            "head_sha": "f82de0cdeadff3745ab750c400192dcad3193eb4",
+            "merged_at": null,
+            "number": 186884,
+            "our_bytes_differ": true,
+            "our_submission": false,
+            "path": "proofs/oeis-a242802.R1.H1.lean",
+            "receipt": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/publication-audit-latest.json",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/c9521b44c07de6bac5a1e78f7abc03615f010f80/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/publication-audit-latest.json",
+            "sha256": "c240c4dd4273ba4bc9c96aa2cb139b3795f89fcbb1cfecbc0f55d5540903fa32",
+            "state": "open",
+            "url": "https://github.com/lefttosolve2/open-math-agents/pull/186884"
+          },
           "fork_publication_verified": false,
           "handoff_review": "https://github.com/tharunekam/math-work/blob/c6485d63825dccee0f3c15b66a6516fe4e8a8e0c/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/review/publication-handoff-review.json",
           "independent_review": {
@@ -4773,15 +4791,15 @@
             "sorry_ax": false,
             "statement_guard": true
           },
-          "latest_research_commit": "b47e74e4dad03539a19c4c14e78d632d4d6cc287",
+          "latest_research_commit": "c9521b44c07de6bac5a1e78f7abc03615f010f80",
           "official_local": {
             "checker_revision": "f708c6717880edbf799350a04cad219a45585209",
-            "commit_binding_ref": "https://github.com/tharunekam/math-work/blob/b47e74e4dad03539a19c4c14e78d632d4d6cc287/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/candidate-head-binding-a863.json",
+            "commit_binding_ref": "https://github.com/tharunekam/math-work/blob/c9521b44c07de6bac5a1e78f7abc03615f010f80/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/candidate-head-binding-d570.json",
             "head_binding_method": "Exact proof blob and all 13 official inputs identical to the accepted checker invocation; see linked binding and input comparison.",
             "head_sha": "248ef460db858b4e55a471d709f57d2bf7ae1afe",
             "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
             "report_ref": "https://github.com/tharunekam/math-work/blob/75e53bab988de3cd62a59e28542a6ef4764cfa87/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/candidate-head-binding-d570.json",
-            "unchanged_inputs_ref": "https://github.com/tharunekam/math-work/blob/b47e74e4dad03539a19c4c14e78d632d4d6cc287/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/official-13-inputs-a863.json",
+            "unchanged_inputs_ref": "https://github.com/tharunekam/math-work/blob/c9521b44c07de6bac5a1e78f7abc03615f010f80/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/official-inputs-d570.json",
             "verdict": "accepted",
             "verdict_ref": "https://github.com/tharunekam/math-work/blob/af08ef4929f310db4b5f74cfb7b1cd8d27c29efa/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/official/verdict.json"
           },
@@ -4791,20 +4809,20 @@
           "research_commit": "af08ef4929f310db4b5f74cfb7b1cd8d27c29efa",
           "scope": "Complete finite H1, all integers 4 through 3000; infinite H2 and the parent conjecture remain unresolved.",
           "staging_plan": {
-            "base_sha": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
-            "branch": "math-fleet/staging/w02-a242802-h1-20261203T0734",
+            "base_sha": "d5709df4bc50c15201ddf2692c2ad1e415608990",
+            "branch": "math-fleet/staging/w02-a242802-h1-20261203T1320",
             "canonical_publication_authorized": false,
             "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
-            "purpose": "Prepare exact already-checked proof on an isolated fork branch, verify actual server commit, then rebind before canonical publication.",
-            "result": "Preparation branch exists at base only; exact proof file absent in observed tree. No canonical branch or PR.",
-            "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
-            "target_generation": 2,
-            "worker_generation": 22
+            "purpose": "Preserved draft of exact checked proof",
+            "result": "Browser editor staged exact proof but reported Unable to commit; last confirmed remote ref at base, subsequent read unknown; no canonical publication.",
+            "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
+            "target_generation": 3,
+            "worker_generation": 23
           }
         },
         "owner": "w02",
         "stage": "official_checked",
-        "updated_at": "2026-12-03T13:39:51Z"
+        "updated_at": "2026-12-03T14:04:01Z"
       }
     },
     "oeis-a242879.R1.H1": {
@@ -7069,7 +7087,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T14:03:18Z",
+  "updated_at": "2026-12-03T14:04:01Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
