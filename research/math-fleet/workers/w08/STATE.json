@@ -3,28 +3,26 @@
   "worker_id": "w08",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w08",
-  "updated_at": "2026-12-03T11:52:00Z",
-  "active_target": "arxiv-2402.00648",
-  "status": "official_checked_handoff_staged_release_pending",
+  "updated_at": "2026-12-03T12:00:30Z",
+  "active_target": null,
+  "status": "selecting_next_target_with_verified_publication_handoffs",
   "active_run": {
     "expires_at": "2026-12-03T13:07:26Z",
     "heartbeat_at": "2026-12-03T11:37:26Z",
     "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
     "started_at": "2026-12-03T06:58:09Z",
-    "target": "arxiv-2402.00648",
+    "target": null,
     "worker_generation": 11,
     "worker": "w08",
-    "target_generation": 1,
-    "control_head": "7a1f478137e111c6331cda0c19324606ed429e99",
-    "revision": 1162,
-    "readback_confirmed": true,
-    "scope": "Full registered generic count of complex critical Möbius transformations for every n ≥ 4."
+    "control_head": "9521718198472e77ab09a638a941ee2cdc2b2576",
+    "revision": 1174,
+    "readback_confirmed": true
   },
   "previous_checkpoint": {
-    "commit": "cbb91f4cb66d192a9f865d88f9d95c3c1bc53f7b",
+    "commit": "a276aabf7b39535a5191169e8bf994e7895fae7b",
     "path": "research/math-fleet/workers/w08/STATE.json",
-    "preserved_exact_blob": "89c96be524b8d758547e5623e78b5dbe91f00b02",
-    "history": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/history/STATE-before-cbb91f4c.json"
+    "preserved_exact_blob": "64e1fa4e46f79ffe51e9d82177d68997361627ad",
+    "history": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/followthrough-20261203T1200Z/STATE-before-a276aabf.json"
   },
   "completed_results": [
     {
@@ -627,12 +625,18 @@
       "local_checked_head": "19027beeed380258dbd848c3cc2117de1e73d6bb",
       "run_record": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648",
       "official_verdict_path": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/verdict.json",
-      "publication_status": "handoff_staged_release_pending",
+      "publication_status": "official_checked_released_to_cli_publisher",
       "publisher_ready_marker": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/publisher-ready.json",
       "canonical_pr": null,
       "canonical_merged": false,
       "designated_route": "existing authenticated CLI tools/oma_publish.py",
-      "manual_route_on_hold": true
+      "manual_route_on_hold": true,
+      "lease_held": false,
+      "release_record_commit": "9521718198472e77ab09a638a941ee2cdc2b2576",
+      "released_at": "2026-12-03T11:54:10Z",
+      "desk_released_at": "2026-12-03T11:55:15.722534Z",
+      "publisher_discovery": "current unchanged checked_worker_candidates actually yielded exact source from real Git objects",
+      "actual_authenticated_publisher_execution": false
     }
   ],
   "run_record": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648",
@@ -663,14 +667,20 @@
     "actual_checked_head": "19027beeed380258dbd848c3cc2117de1e73d6bb",
     "independent_review_receipt": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/review/independent-review.json",
     "independent_review_sha256": "4186bf1649279d16202fb244f393d4240efbc466e76db860928b4def6475070e",
-    "publication_status": "exact accepted handoff staged for existing authenticated CLI publisher; manual route retired; release pending",
+    "publication_status": "official_checked_released_to_existing_cli_publisher",
     "control_official_record": "65dacaa9bf9fb65051314f26fe166647144194ba",
     "publication_attempts": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/publication/attempt-and-reconciliation.json",
     "publisher_ready_marker": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/publisher-ready.json",
     "independent_receipt_audit": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/review/official-receipt-audit.json",
-    "all_author_preflight": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/publication/preflight/receipt-verified-1146.json"
+    "all_author_preflight": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/publication/preflight/receipt-verified-1146.json",
+    "target_lease": "released",
+    "target_release_record": "9521718198472e77ab09a638a941ee2cdc2b2576",
+    "desk_release_record": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/followthrough-20261203T1200Z/desk-release.json",
+    "publisher_discovery_validation": "research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/followthrough-20261203T1200Z/cli-discovery-validation.json",
+    "manual_route_on_hold": true,
+    "automatic_handoff_on_hold": false
   },
-  "next_action": "Verify publisher marker and full accepted handoff readback, update and release arxiv target in CONTROL for the designated CLI publisher, post honest desk note/release, and refresh STATE. Keep one publisher. Monitor canonical PR and merge, updating completion only after actual landing. Continue next w08 target after fresh claims/deconfliction; do not reprove arxiv2402 or withheld MO353150.",
+  "next_action": "Continue canonical publication monitoring for arxiv2402, A354457 and H2 through the single existing CLI publisher; no repeated manual route while handoffs are active. Confirm actual PR/head/check/merge and canonical source before completion. Select the next exact w08 target from ongoing read-only scouts, refresh literal statement/source/all-author paths/live claims, and take both internal and desk claims before implementation. All full proof sources and receipts are durable.",
   "repository": "tharunekam/math-work",
   "historical_results_note": "Pre-existing result entries are preserved as historical records. A fork merge or research merge is not canonical acceptance; this run claims no new canonical merge."
 }
