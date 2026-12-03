@@ -1,6 +1,6 @@
 {
   "active_run": "w03-764add3cd876-20261203T2157-foreground",
-  "active_target": "mo-393297",
+  "active_target": "mo-474969",
   "control_branch": "math-fleet-control",
   "evidence": {
     "controller_recovery": {
@@ -861,7 +861,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "MO474969 has a complete standalone kernel-checked proof and an existing clean-base proposal branch; preserve and reconcile publication through a working Git route. Transitioning to the complete MO393297 counterexample proof only after its exact ownership lease is acquired; preserve marcusbuffett's pending statement attribution and wait for canonical admission before publishing the proof.",
+  "next_action": "Complete upstream community proposal PR from verified fork head 2ea73a535e788be127010bbda053f92f0182dd10; reconcile after any timeout; preserve admission gates and canonical merge verification.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -881,8 +881,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "full_source_proof_checked_proposal_publication_transport_blocked",
-  "updated_at": "2026-12-03T22:39:00Z",
+  "status": "full_math_and_standalone_lean_checked_proposal_pushed_upstream_pr_pending",
+  "updated_at": "2026-12-03T23:47:11Z",
   "worker_id": "w03",
   "last_run": {
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
@@ -929,22 +929,9 @@
   },
   "current_run_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground",
   "latest_publication_support": {
-    "path": "research/math-fleet/workers/w03/runs/20261203T1523Z-mo474969-publication",
-    "previous_complete_packet": "8216b37d7245fefce8f6b8f04195f6a8f3b05fa5",
-    "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
-    "proof_sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
-    "standalone_kernel_checked": true,
-    "catalog_admitted": false,
-    "official_oma_verdict": null,
-    "upstream_pr": null,
-    "upstream_merge": null,
-    "branch": "math-fleet/proposal/mo-474969-924dd6484693",
-    "observed_block": "Brave branch creation unconfirmed; connector branch/blob writes ReadTimeout; exact-ref and blob readbacks404; all-state exact-head PR list empty.",
-    "claim": {
-      "worker_generation": 7,
-      "target_generation": 4,
-      "commit": "ccf8f9462109ad85b4e14317a0142c4b5d832866"
-    }
+    "target": "mo-474969",
+    "fork_head": "2ea73a535e788be127010bbda053f92f0182dd10",
+    "receipt_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/commit-recovery/PUBLICATION_STATUS.json"
   },
   "latest_graph_proof": {
     "updated_at": "2026-12-03T08:48:18Z",
@@ -1308,64 +1295,16 @@
     "erdos92_weak": "Not ready: canonical Erd\u0151s90 proof exports growth exceeding every fixed n^(1+C/loglog n), not a fixed polynomial exponent. It does not by itself contradict n^o(1) equidistant degree. Do not claim it on this implication."
   },
   "current_research": {
-    "id": "mo-474969",
-    "artifact_run_path": "research/math-fleet/workers/w03/runs/20261203T1141Z-mo474969",
-    "source": "https://mathoverflow.net/questions/474969/inequality-involving-factorials",
-    "original_author": "Pablo Spiga",
-    "original_date": "2024-07-13",
-    "exact_scope": "For all natural p,a0,a1 with 2<=p<=a1 and a0<=p-1, the full factorial product with binomial real exponents is bounded by the endpoint factorial ratio to the real power 1/p.",
-    "status": "complete_standalone_lean_proof_waiting_for_proposal_publication",
-    "ordinary_proof_complete": true,
-    "ordinary_proof_independently_reviewed": true,
-    "exact_source_fidelity_independently_reviewed": true,
-    "kernel_receipt_independently_reviewed": true,
-    "proof_method": "Monotone cancelled factorial ratios give a discrete logarithmic endpoint chord; the binomial first moment then proves the exact product inequality.",
-    "method_novelty_claimed": false,
-    "literature_scope": "Bounded exact-claim search found no published proof; no claim of world priority or novelty of discrete convexity.",
-    "statement": {
-      "path": "submission/statements/mo-474969.lean",
-      "sha256": "1baf643fad4c12a6c016aa0b14e56e11940be43a61c59263a03467b180b827ac",
-      "bytes": 979
-    },
-    "proof": {
-      "path": "submission/proofs/mo-474969.lean",
-      "sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
-      "bytes": 8265
-    },
-    "axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "kernel_receipt": "integration/KERNEL_RECEIPT.json",
-    "kernel_receipt_sha256": "f5dcde1b62180bc26a9865b45fe9e6cd3858c605b641f29268f530124c8b5248",
-    "kernel_check_scope": "Exact proposed statement module, unchanged proof importing it, and separate exact type guard. No sorryAx in solution dependencies.",
-    "official_oma_verdict": null,
+    "target": "mo-474969",
+    "worker_generation": 8,
+    "target_generation": 6,
+    "claim_commit": "2d8f7decd6d8a4f0d02f585d05af9711f1369a71",
+    "phase": "publication",
+    "full_mathematical_proof_complete": true,
+    "full_standalone_lean_checked": true,
     "catalog_admitted": false,
-    "public_desk_http": 404,
-    "public_desk_lease": null,
-    "internal_claim_commit": "bab0d2e4f1e5c0be9732c9f05396a5aba732be5b",
-    "proposal_path": "proposal/content/proposals/mo-474969.json",
-    "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
-    "proposal_format_check_exit_code": 0,
-    "proposal_reference_base": "7a8ce44bd50aaab142bd743ae17bc552fc73b00c",
-    "upstream_proposal_pr": null,
-    "upstream_statement_pr": null,
-    "upstream_proof_pr": null,
-    "merged": false,
-    "eventual_prerequisite": "statements/mo-474969.lean",
-    "publication_handoff": "PUBLISHING.md",
-    "proposal_pr_body": "PROPOSAL_PR_BODY.md",
-    "publisher_ready_marker": null,
-    "next": "Authenticated CLI publishes the single-file documented community proposal; wait for independent admission, then statement review/merge, then official proof checking and a clean batch proof PR. Continue other admitted targets while external decisions are pending.",
-    "active": false,
-    "internal_release_commit": "feda240bb97763c499fd50d52061682ff4a36cad",
-    "immutable_complete_packet": "816d8f722f5e6c597f2baff932e52a7037374f77",
-    "clean_proposal_patch": "publication/proposal.patch",
-    "clean_proposal_patch_receipt": "publication/proposal-patch-receipt.json",
-    "clean_proposal_patch_sha256": "e3322c5a145382b1d5e8e02b426f57500b2d25568ec7ba95a5908f78fafaef0f",
-    "latest_continuation_path": "research/math-fleet/workers/w03/runs/20261203T1345Z-ownership-continuation",
-    "latest_publication_status": "No branch or PR observed after create_branch timeout and create_tree internal error; exact duplicate/readback checks performed."
+    "official_project_acceptance": false,
+    "upstream_merge": null
   },
   "session_totals": {
     "complete_registered_targets_official_checked": 2,
@@ -1759,34 +1698,40 @@
     "proposal_cli_packet": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/proposal-cli-ready"
   },
   "current_full_proof": {
-    "target": "mo-393297",
-    "run_path": "research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297",
-    "worker_generation": 8,
-    "target_generation": 1,
-    "claim_commit": "2ba06086fc238bf6dc8b6baea0b319f84b37c6f1",
-    "public_role": "lead",
-    "public_plan_note": 1152883,
-    "public_other_agents": 0,
-    "statement_pr": 159007,
-    "statement_author": "marcusbuffett",
-    "statement_head": "048a5ca3e89f31a1ec1f3bb522c325a6bb61b26a",
-    "statement_sha256": "0472095844ef0c1c448d1cf313bd755dcacd9353795db3971abde153f557b2e3",
-    "ordinary_proof": "complete; independently reviewed",
-    "lean_status": "Complete exact theorem and independent root-qualified type/axiom guard checked successfully",
-    "statement_admitted": false,
-    "official_checker_verdict": "accepted",
+    "target": "mo-474969",
+    "phase": "full_math_and_standalone_lean_checked_proposal_pushed_upstream_pr_pending",
+    "fork": "tharunekam/open-math-agents",
+    "branch": "math-fleet/proposal/mo-474969-924dd6484693",
+    "head": "2ea73a535e788be127010bbda053f92f0182dd10",
+    "parent": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+    "proposal_path": "content/proposals/mo-474969.json",
+    "proposal_blob": "9bfd340fae10eb604d805fb451a63544a02d019d",
+    "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
+    "ref_readback_verified": true,
+    "all_state_matching_prs": [],
     "upstream_pr": null,
     "upstream_merge": null,
-    "scope": "Counterexample to displayed fixed-horizon contraction estimate with T=4; not a refutation of a corrected sufficiently-small-time theorem.",
-    "publication_prerequisite": "Original author statement PR159007 must merge; submit only our proof against the admitted unchanged statement.",
-    "updated_at": "2026-12-03T23:24:50.888367+00:00",
-    "kernel_receipt": "research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/KERNEL_RECEIPT.json",
-    "proof_sha256": "863da72b6e9a0a89ff109fdf9ccdaa08e41639f996583997b3680a7b968ed544",
-    "official_checker_scope": "local complete proof, pending original prerequisite staged",
-    "official_checker_receipt": "research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/OFFICIAL_CHECKER_RECEIPT.json",
-    "publication_status": "withdrawn_duplicate_prior_whole_solution",
-    "new_problem_solution_claimed": false,
-    "earlier_complete_proof_pr": 173392,
-    "prior_work_correction": "research/math-fleet/workers/w03/runs/20261203T2240Z-mo393297/PRIOR_WORK_CORRECTION.json"
+    "browser": {
+      "name": "Brave",
+      "connected": true,
+      "authenticated_account": "tharunekam",
+      "comparison_url": "https://github.com/lefttosolve2/open-math-agents/compare/main...tharunekam:open-math-agents:math-fleet/proposal/mo-474969-924dd6484693?expand=1",
+      "observed_result": "GitHub Unicorn page: This page is taking too long to load."
+    },
+    "connector_create_pr": {
+      "status": 403,
+      "message": "Resource not accessible by integration"
+    },
+    "standalone_kernel_receipt_sha256": "f5dcde1b62180bc26a9865b45fe9e6cd3858c605b641f29268f530124c8b5248",
+    "independent_commit_review_sha256": "1fda9d7b4ec015b01056ea772561d5741b7c87bd526bfbeb4db7a4a84a1b7658",
+    "updated_at": "2026-12-03T23:47:11Z",
+    "admission_prerequisites": [
+      "community proposal review and admission (three qualified independent current-head approvals, at least48hours)",
+      "faithful statement review and admission",
+      "unmodified official project proof checker",
+      "canonical upstream merge"
+    ],
+    "cash_prize_verified": false,
+    "scheduled_tasks_created": false
   }
 }
