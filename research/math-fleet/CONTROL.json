@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T07:02:33Z",
-      "op": "acquire",
-      "revision": 901,
-      "run_id": "w06-498124f15476-20261203-new-root",
-      "target": null,
-      "worker": "w06"
-    },
-    {
       "at": "2026-12-03T07:03:06Z",
       "op": "heartbeat",
       "revision": 902,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203-a172125-fleet-3a0c62df",
       "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T08:24:09Z",
+      "op": "record",
+      "revision": 1001,
+      "run_id": "w06-498124f15476-20261203-new-root",
+      "target": "mo-20135",
+      "worker": "w06"
     }
   ],
-  "revision": 1000,
+  "revision": 1001,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2380,7 +2380,51 @@
         "worker_generation": 11
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "archive_head": "d673272d3512725346785e2c5d1b51902c0aa54a",
+            "archive_ref": "https://github.com/tharunekam/math-work/blob/d673272d3512725346785e2c5d1b51902c0aa54a/research/math-fleet/workers/w06/runs/20261203T0700Z-new-root/mo-20135/submission/proofs/mo-20135.lean",
+            "head_sha": "ebea24dbf48917464afa43218bba1e78d5c9ae83",
+            "kind": "exact_target_proof",
+            "path": "proofs/mo-20135.lean",
+            "prerequisite": "statements/mo-20135.lean",
+            "prerequisite_sha256": "dedcf241dcbbe485a2bebc04f6212c8c3c085714d10823bcc1c9e47ff73be401",
+            "proof_sha256": "7f6c612a33176b61c4810fd38a45793bf5ca83ff38e5ad736b9fb1ca5438325a",
+            "target_id": "mo-20135"
+          },
+          "independent_review": {
+            "proof_sha256": "7f6c612a33176b61c4810fd38a45793bf5ca83ff38e5ad736b9fb1ca5438325a",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/d673272d3512725346785e2c5d1b51902c0aa54a/research/math-fleet/workers/w06/runs/20261203T0700Z-new-root/mo-20135/reviews/proof.md",
+            "reviewer_id": "/root/runtime_audit",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "7f6c612a33176b61c4810fd38a45793bf5ca83ff38e5ad736b9fb1ca5438325a",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/d673272d3512725346785e2c5d1b51902c0aa54a/research/math-fleet/workers/w06/runs/20261203T0700Z-new-root/mo-20135/receipts/mo-20135-kernel.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "limitations": [
+            "Unmodified official checker pending, isolated CI requested after common runtime exit75 twice.",
+            "Earlier PR164315 holds pending priority for both submission paths but does not state the counting question.",
+            "Known published local-sparsity technique; no historical-priority or cash-prize claim."
+          ],
+          "site": {
+            "claim": "lead with no teammates",
+            "public_note": 1065747
+          }
+        },
+        "owner": "w06",
+        "stage": "kernel_checked",
+        "updated_at": "2026-12-03T08:24:09Z"
+      }
     },
     "mo-259173": {
       "generation": 3,
@@ -6021,7 +6065,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T08:23:42Z",
+  "updated_at": "2026-12-03T08:24:09Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
