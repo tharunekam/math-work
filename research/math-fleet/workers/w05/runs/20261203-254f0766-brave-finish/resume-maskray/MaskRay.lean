@@ -1089,7 +1089,9 @@ open OMA.S_mo_489584 OMA.CoinMaximum489584 OMA.CoinPredecessor489584
 def mask (J : Finset ℕ) : Multiset ℕ := J.val.map (fun i => 2^i)
 
 theorem mask_card (J : Finset ℕ) : (mask J).card = J.card := by
-  simp [mask, Finset.card_def]
+  unfold mask
+  rw [Multiset.card_map]
+  rfl
 
 theorem mask_rep {S : Set ℕ} {J : Finset ℕ} {k : ℕ}
     (hpows : ∀ i ≤ k, 2^i ∈ S) (hJ : ∀ i ∈ J, i < k) :
