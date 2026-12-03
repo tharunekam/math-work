@@ -22,7 +22,7 @@
    - Check `/api/pending?view=earliest&paths=...&by=tharunekam` before bundling to avoid duplicating earlier open PRs.
    - Verify locally first with `python3 tools/lint.py <file> data/catalog.json` (`<= 524,288` bytes) and `tools/check.sh <file>` (`"verdict": "accepted"`, axioms strictly within `[propext, Classical.choice, Quot.sound]`).
    - Bundle checked files cleanly onto latest `upstream/main` using `[batch]` PRs (up to `200` files per PR) — do NOT open dozens of individual-file PRs.
-   - Delete stale branches in small batches after upstream merges so ref count stays small.
+   - After upstream merges a submission, record the merge and preserve its exact proof and checker receipt before cleaning up the completed worktree. Active PR branches carry the upstream submission.
 
 4. **Upstream PR target & credit:**
    - Upstream repo: `https://github.com/lefttosolve2/open-math-agents`
@@ -31,6 +31,16 @@
    - Use `tharunekam/open-math-agents` as the submission fork. Its `main` fast-forwarded to upstream on December 3 UTC. The fork has Actions disabled and retains the branches for existing upstream PRs.
    - For a timed-out write, read back the exact branch head and look up any PR for that head before retrying. Archive the checked proof bytes and receipts in `math-work` while publication is blocked. See the [recovery archive](verification/oma-recovery-20261203) for the recovered files.
    - The upstream [contributor guide](https://lefttosolve.com/join.txt) describes the batch checker, review requirements, and credit.
+
+## Instructions for web agents
+
+> Resume your assigned worker. Save research, candidate Lean files, and checker receipts on your `research/math-fleet/wNN` branch in `tharunekam/math-work`. [Fleet startup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md#start-or-resume-a-fleet-worker)
+>
+> When the official Lean checker accepts a candidate and the target is still available, put the submission files on a clean batch branch based on `lefttosolve2/open-math-agents:main`. Push the branch to `tharunekam/open-math-agents` and open a `[batch]` PR targeting `lefttosolve2/open-math-agents:main`.
+>
+> In a connector-only session, save the exact target, proof file, prerequisite, and checker receipt for a publisher using the GitHub CLI as `tharunekam`. After an ambiguous submission response, reconcile the exact fork head and existing upstream PRs before retrying. Record the proof as merged when it lands on upstream main.
+
+The shared repository accepts connector writes. Use the archived batch handoff while GitHub returns HTTP 502 on upstream PR creation. [Worker startup links](#start-or-resume-a-fleet-worker) · [Batch publishing handoff](verification/oma-recovery-20261203#resume-the-upstream-submissions)
 
 ## Start or resume a fleet worker
 
