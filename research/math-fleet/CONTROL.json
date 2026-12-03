@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-02T05:02:58.927535Z",
-      "op": "record",
-      "revision": 824,
-      "run_id": "interactive-w09-20261202T0438Z-mo503885",
-      "target": "mo-503885",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-02T05:04:14.338283Z",
       "op": "authorize_publish",
       "revision": 825,
@@ -815,9 +807,17 @@
       "run_id": "codex-w07-993f2fea-20261203T0642Z-a101406",
       "target": "oeis-a101406.R1.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-12-03T07:19:22Z",
+      "op": "record",
+      "revision": 924,
+      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
+      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+      "worker": "w04"
     }
   ],
-  "revision": 923,
+  "revision": 924,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -1891,22 +1891,45 @@
           },
           "bounded_retry": {
             "count": 1,
+            "outcome": "runner_shutdown_exit143_no_mathematical_verdict",
             "request_commit": "a9485530a227d296af70cdea6019aefd96a07305",
             "run": 46762785728,
             "source_checker_limits_unchanged": true,
-            "status": "pending"
+            "status": "completed_infrastructure_interruption"
           },
-          "complete_evidence_ref": "https://github.com/tharunekam/open-math-agents/tree/02b0c87c08b1ae680a08e302b144821c1769c11d/research/math-fleet/workers/w04/runs/20261201T2255Z-h4-interruption-and-retry",
+          "complete_evidence_ref": "https://github.com/tharunekam/math-work/tree/0866d8fe745d2458f27b2c8dbe177d72594ec268/research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
+          "current_official_check": {
+            "checker_inputs_ref": "https://github.com/tharunekam/math-work/tree/0866d8fe745d2458f27b2c8dbe177d72594ec268/research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-inputs.json",
+            "checker_revision": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+            "same_candidate": true,
+            "standard_deadlines_unchanged": true,
+            "started_at": "2026-12-03T07:08:36.517516+00:00",
+            "status": "running"
+          },
+          "independent_review": {
+            "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+            "report_ref": "https://github.com/tharunekam/math-work/tree/0866d8fe745d2458f27b2c8dbe177d72594ec268/research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/independent-review.json",
+            "reviewer": "/root/publication_audit",
+            "status": "pass_subject_to_kernel_check"
+          },
           "new_independent_mathematical_discovery_count": 0,
           "previous_run": {
             "id": 46758988346,
             "outcome": "runner_shutdown_exit143_no_mathematical_verdict_no_artifact"
           },
-          "scope": "Exact complete Green14 H4 candidate; no full-source Lean verdict yet"
+          "scope": "Exact complete H4 candidate at p=117 or118. Independent source review passed; current full official verification is in progress. No new upstream submission or acceptance.",
+          "site_claim": {
+            "exact_target_unchanged": true,
+            "guide_allows_checked_submission_during_outage": true,
+            "held": false,
+            "http_status": 503,
+            "last_attempt": "2026-12-03T07:16:52Z",
+            "status": "queue_state_unavailable"
+          }
         },
         "owner": "w04",
         "stage": "research",
-        "updated_at": "2026-12-01T22:53:49Z"
+        "updated_at": "2026-12-03T07:19:22Z"
       }
     },
     "VizingConjecture.vizing_conjecture.R2.H1": {
@@ -5597,7 +5620,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T07:18:17Z",
+  "updated_at": "2026-12-03T07:19:22Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
