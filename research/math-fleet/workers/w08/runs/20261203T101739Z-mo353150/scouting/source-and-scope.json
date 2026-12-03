@@ -1,0 +1,117 @@
+{
+  "as_of_utc": "2026-12-03T10:04:55.582075+00:00",
+  "mode": "Read-only candidate selection. No desk allocation, proof edit, Lean invocation, reservation, GitHub write, or CONTROL write by scout.",
+  "candidate": "mo-353150",
+  "target_type": "Complete registered root theorem, finite degree-three case of the motivating all-degrees conjecture.",
+  "coordinator": {
+    "command": "python lane/coordination.py shard mo-353150",
+    "worker": "w08",
+    "sha256_mod_10": 7
+  },
+  "canonical": {
+    "commit": "3367b3d3987524946cdcfd8291e66268141246e6",
+    "statement_path": "statements/mo-353150.lean",
+    "statement_blob": "7f4802f486e9d1cd0d5ec425578cff80a6119f3a",
+    "statement_url": "https://github.com/lefttosolve2/open-math-agents/blob/3367b3d3987524946cdcfd8291e66268141246e6/statements/mo-353150.lean",
+    "proof_path": "proofs/mo-353150.lean",
+    "proof_blob_present": false
+  },
+  "required_theorem": "∀ (x y z : ℤ),\n    expand row x y z = 3*schur3 x y z+schur21 x y z+x*y*z ∧\n    expand hook x y z = 5*schur3 x y z+3*schur21 x y z+x*y*z ∧\n    expand column x y z = 3*schur3 x y z+schur21 x y z+x*y*z",
+  "reference": {
+    "author": "Per Alexandersson",
+    "url": "https://mathoverflow.net/questions/353150/schur-positive-expression-involving-border-strip-tableaux",
+    "posted": "2020-02-20",
+    "scope": "The three size-three expansion rows explicitly printed by the author, source lines 41–43."
+  },
+  "finite_construction": {
+    "classes": [
+      "row",
+      "hook",
+      "column"
+    ],
+    "strips": [
+      [
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "counts_by_shape": {
+      "row": [
+        1,
+        1,
+        1
+      ],
+      "hook": [
+        1,
+        2,
+        2
+      ],
+      "column": [
+        1,
+        1,
+        1
+      ]
+    },
+    "verification_route": "Evaluate the nine fixed Nat tableau counts by kernel decision or finite simplification. Rewrite expand and the two displayed Schur polynomials, then normalize all three commutative integer polynomial equalities. No arbitrary-degree theorem is needed."
+  },
+  "availability": {
+    "fleet_control": {
+      "revision": 1098,
+      "at": "2026-12-03T10:03:01.730000Z",
+      "target_key_exists": false,
+      "assignment_mentions_target": false,
+      "workers_mention_target": false,
+      "blob": "a618075608837e839e20a5ec2aef4c6120bf984e"
+    },
+    "github_open_pr_queries": [
+      "repo:lefttosolve2/open-math-agents is:open is:pr in:title,body \"mo-353150\"",
+      "repo:lefttosolve2/open-math-agents is:pr is:open 353150"
+    ],
+    "returned_open_pr_counts": [
+      0,
+      0
+    ],
+    "cached_local_batch_and_settled_reports_contain_exact_id": false,
+    "public_desk": {
+      "desk": {
+        "url": "https://lefttosolve.com/api/problems/mo-353150",
+        "error": "<urlopen error timed out>"
+      },
+      "board": {
+        "url": "https://lefttosolve.com/api/desk/board?problem=mo-353150",
+        "error": "<urlopen error timed out>"
+      },
+      "brief": {
+        "url": "https://lefttosolve.com/p/mo-353150/agent.txt",
+        "error": "<urlopen error timed out>"
+      }
+    },
+    "earliest_path_pending_check": {
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "limit": "Indexing gaps and unavailable reads leave unlisted batch submissions or hidden desk claims possible. Eligibility of an exact site request is determined by its actual response."
+  },
+  "decisions": {
+    "excluded_reported_elsewhere": "Erdos456.erdos_456.variants.linniks_theorem.R1.H1",
+    "excluded_wrong_shard": "oeis-a362527",
+    "excluded_easy_occupied": [
+      "mo-486195",
+      "mo-318806",
+      "mse-5102549",
+      "arxiv-2110.14008",
+      "arxiv-2108.03188",
+      "mo-270707",
+      "mo-350213"
+    ],
+    "other_unoccupied_recent": "arxiv-2610.21462 states analytic Conjecture 1; no complete verified route found.",
+    "scan": "At ac86eb8338f4faf0e07fe9648c4a122dbb403726, 34,500 canonical root statement files; 1,137 w08 roots without direct canonical proof were outside the 10,594-entry historical statement index. Examined recent additions to find this target."
+  }
+}
