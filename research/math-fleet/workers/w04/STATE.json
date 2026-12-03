@@ -4,7 +4,7 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T14:11:00.543111+00:00",
+  "updated_at": "2026-12-03T14:33:38.970892+00:00",
   "status": "research_green14_p118_compact_certificates",
   "active_run": {
     "worker": "w04",
@@ -13,9 +13,9 @@
     "target_generation": 1,
     "claim_commit": "4db3f3840e93a81578d457ddd651879d31d7e5e3",
     "claim_revision": 1246,
-    "heartbeat_commit": "bc3bfe05d5aad909c18c3d2ab0dd0a4ef81632d9",
-    "heartbeat_at": "2026-12-03T14:07:25Z",
-    "expires_at": "2026-12-03T15:37:25Z",
+    "heartbeat_commit": "cddabf3f4544bb8e1e42c9ce3978233cd18cf927",
+    "heartbeat_at": "2026-12-03T14:31:55Z",
+    "expires_at": "2026-12-03T16:01:55Z",
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
     "started_at": "2026-12-03T13:29:45Z"
   },
@@ -50,7 +50,7 @@
       "kind": "conditional helper",
       "remaining_premise": "Green14P118.BoardObstruction",
       "static_review": "evidence/endpoint-independent-static-review.json",
-      "compiler_status": "running in private overlay; no terminal receipt in this checkpoint"
+      "compiler_status": "Separate root-qualified type/axiom import still running at this checkpoint. BoardObstruction remains unproved."
     },
     "native_full_p118": {
       "solver": "CaDiCaL 2.1.2",
@@ -89,7 +89,72 @@
       "kernel_pilot": "bitparallel-v1/PackedPilot.lean",
       "kernel_pilot_status": "prepared; not yet run"
     },
-    "next_action": "Finish exact conditional endpoint guard; kernel-measure one packed batch, then prove the packed propagation and complete branch-cover invariants if feasible. No full H2 or publication claim until actual kernel and official checks pass."
+    "next_action": "Measure heterogeneous p118 coverage and branch-selection/packing cost; complete generic propagation and branch-cover soundness before an exact full candidate. Do not extrapolate the wide repeated fixture into full H2 acceptance.",
+    "latest_milestone": "research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/kernel-stage1-20261203T1432/milestone.json",
+    "checked_helpers": {
+      "window_helpers": {
+        "source": "BitWindowSound.lean",
+        "sha256": "62a51bec663da8430345951121aeb731e7a7e8a9dc090ef21b36e75bbe5da56f",
+        "kernel_exit": 0,
+        "seconds": 14.519,
+        "results": [
+          "window15_correct",
+          "expand15_correct",
+          "almost_forces"
+        ],
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "receipt": "window-sound-v2/run.json",
+        "earlier_failure": "window-sound-v1 had three addition-order type mismatches, repaired in v2; do not reuse its sorryAx-bearing failed output."
+      },
+      "lane_geometry": {
+        "source": "LaneGeometry.lean",
+        "sha256": "ae62af59ac38ae7424496516cbb14bb325519436ab8121755e07e8046e391bca",
+        "kernel_exit": 0,
+        "seconds": 12.878,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "receipt": "lane-geometry-v1/run.json",
+        "scope": "Generic lane separation, bit shifts, bounds and progression-index identities."
+      },
+      "packed128": {
+        "source": "bitparallel-v1/PackedPilot.lean",
+        "sha256": "51851d609e5a67e1624f090e5858fd6e5c6ee21228da7cb60d4b0f684f327ba4",
+        "kernel_exit": 0,
+        "declaration_seconds": 1.47,
+        "process_seconds": 5.296,
+        "max_rss_kib": 801268,
+        "axioms": [
+          "propext"
+        ],
+        "input_lanes": 128,
+        "surviving_lanes": 78,
+        "sweeps": 6,
+        "scope": "One real packed batch, not complete residual or H2."
+      },
+      "packed8192": {
+        "source": "bitparallel-wide-v1/PackedWidePilot.lean",
+        "sha256": "d60a89fe52c3693403e889ddbb64eaf50bb073b35fb1a5deff03e262b13a2f17",
+        "kernel_exit": 0,
+        "declaration_seconds": 7.43,
+        "process_seconds": 9.968,
+        "max_rss_kib": 3112964,
+        "axioms": [
+          "propext"
+        ],
+        "input_lanes": 8192,
+        "surviving_lanes": 4992,
+        "contradictory_lanes": 3200,
+        "sweeps": 6,
+        "scope": "Original batch replicated 64 times at each point. This tests scaling, not fresh independent search cases.",
+        "throughput_gain_vs128": 12.66
+      }
+    }
   },
   "latest_candidate": null,
   "source_origin": {
@@ -100,7 +165,7 @@
   },
   "verification_pending": true,
   "previous_state_ref": {
-    "commit": "714e8db8c4baa725066598186ed6bc7d38c6df66",
+    "commit": "af1c23735a8a738a628cb0e2eaf34d933f53c569",
     "path": "research/math-fleet/workers/w04/STATE.json"
   },
   "prior_work": [
@@ -133,7 +198,7 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Finish exact conditional endpoint guard; kernel-measure one packed batch, then prove the packed propagation and complete branch-cover invariants if feasible. No full H2 or publication claim until actual kernel and official checks pass.",
+  "next_action": "Measure heterogeneous p118 coverage and branch-selection/packing cost; complete generic propagation and branch-cover soundness before an exact full candidate. Do not extrapolate the wide repeated fixture into full H2 acceptance.",
   "publication_route": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
     "status": "not_ready_research",
@@ -472,5 +537,6 @@
       "reason_reserved": "The direct split15 candidate passed full official verification; no further alternative compilation is needed for this target."
     }
   ],
-  "prior_a242_control_official_checked_commit": "9a90b8053a5053f8b22e399e4c47c2b0593b8af7"
+  "prior_a242_control_official_checked_commit": "9a90b8053a5053f8b22e399e4c47c2b0593b8af7",
+  "latest_held_target_status": "research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/kernel-stage1-20261203T1432/held-target-status-1417.json"
 }

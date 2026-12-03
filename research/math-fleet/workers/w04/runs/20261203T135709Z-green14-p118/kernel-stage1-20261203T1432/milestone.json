@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03T14:33:38.970892+00:00",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
+  "stage": "research",
+  "full_target_kernel_checked": false,
+  "official_checked": false,
+  "submitted": false,
+  "upstream_merged": false,
+  "window_helpers": {
+    "source": "BitWindowSound.lean",
+    "sha256": "62a51bec663da8430345951121aeb731e7a7e8a9dc090ef21b36e75bbe5da56f",
+    "kernel_exit": 0,
+    "seconds": 14.519,
+    "results": [
+      "window15_correct",
+      "expand15_correct",
+      "almost_forces"
+    ],
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "receipt": "window-sound-v2/run.json",
+    "earlier_failure": "window-sound-v1 had three addition-order type mismatches, repaired in v2; do not reuse its sorryAx-bearing failed output."
+  },
+  "lane_geometry": {
+    "source": "LaneGeometry.lean",
+    "sha256": "ae62af59ac38ae7424496516cbb14bb325519436ab8121755e07e8046e391bca",
+    "kernel_exit": 0,
+    "seconds": 12.878,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "receipt": "lane-geometry-v1/run.json",
+    "scope": "Generic lane separation, bit shifts, bounds and progression-index identities."
+  },
+  "packed128": {
+    "source": "bitparallel-v1/PackedPilot.lean",
+    "sha256": "51851d609e5a67e1624f090e5858fd6e5c6ee21228da7cb60d4b0f684f327ba4",
+    "kernel_exit": 0,
+    "declaration_seconds": 1.47,
+    "process_seconds": 5.296,
+    "max_rss_kib": 801268,
+    "axioms": [
+      "propext"
+    ],
+    "input_lanes": 128,
+    "surviving_lanes": 78,
+    "sweeps": 6,
+    "scope": "One real packed batch, not complete residual or H2."
+  },
+  "packed8192": {
+    "source": "bitparallel-wide-v1/PackedWidePilot.lean",
+    "sha256": "d60a89fe52c3693403e889ddbb64eaf50bb073b35fb1a5deff03e262b13a2f17",
+    "kernel_exit": 0,
+    "declaration_seconds": 7.43,
+    "process_seconds": 9.968,
+    "max_rss_kib": 3112964,
+    "axioms": [
+      "propext"
+    ],
+    "input_lanes": 8192,
+    "surviving_lanes": 4992,
+    "contradictory_lanes": 3200,
+    "sweeps": 6,
+    "scope": "Original batch replicated 64 times at each point. This tests scaling, not fresh independent search cases.",
+    "throughput_gain_vs128": 12.66
+  },
+  "endpoint": {
+    "source_sha256": "5e0960b0a676b0824968ac5133311321ba33f5d6933a17cd3d670995335023a3",
+    "canonical_reduction_exit": 0,
+    "conditional_helper_exit": 0,
+    "guard_status": "Separate root-qualified type/axiom import still running at this checkpoint. BoardObstruction remains unproved."
+  },
+  "next_action": "Measure heterogeneous p118 coverage and branch-selection/packing cost; complete generic propagation and branch-cover soundness before an exact full candidate. Do not extrapolate the wide repeated fixture into full H2 acceptance."
+}

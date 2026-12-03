@@ -1,0 +1,24 @@
+-- Every source point holds 128 lanes. Duplicate only within that point's block.
+private def repeatAux : Nat → Nat → Nat → Nat
+  | 0, _, v => v
+  | steps+1, offset, v =>
+    stage (v ||| (v <<< offset)) fun wide =>
+    repeatAux steps (offset+offset) wide
+
+private def repeatBlock (v : Nat) : Nat := repeatAux 6 128 v
+
+private def widenTree : Nat → Nat → Nat
+  | 0, x => repeatBlock x
+  | depth+1, x =>
+    if x = 0 then 0 else
+    let half := 2^depth
+    let incoming := 128*half
+    let outgoing := width*half
+    stage (x &&& lo incoming) fun low =>
+    stage (x >>> incoming) fun high =>
+    stage (widenTree depth low) fun left =>
+    stage (widenTree depth high) fun right =>
+    left ||| (right <<< outgoing)
+
+-- The highest 38 of the 256 available point blocks are zero.
+private def widen (v : Nat) : Nat := widenTree 8 v
