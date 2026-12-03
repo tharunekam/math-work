@@ -869,7 +869,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Recheck current upstream files, open proof PRs, and public queue, then publish the checked one-file proof through the assigned clean batch branch and track canonical disposition.",
+  "next_action": "Release only H4 target through original coordinator, verify actual marker discovery with unmodified publisher, monitor real upstream publication and merge, and claim a new independently cleared w03 research target in a separate run folder so this marker remains intact.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -889,8 +889,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "official_kernel_accepted_independent_review_passed",
-  "updated_at": "2026-12-03T09:30:58Z",
+  "status": "official_checked_cli_marker_ready_target_release_pending",
+  "updated_at": "2026-12-03T09:48:01Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -1112,13 +1112,13 @@
     "internal_target_lease": "released"
   },
   "latest_covering_proof": {
-    "updated_at": "2026-12-03T09:30:58Z",
+    "updated_at": "2026-12-03T09:48:01Z",
     "worker": "w03",
     "worker_generation": 5,
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "target": "Erdos7.erdos_7.R3.H4",
     "target_generation": 1,
-    "status": "official_kernel_accepted_independent_review_passed",
+    "status": "official_checked_cli_marker_ready_target_release_pending",
     "scope": "Complete registered conditional construction H4, based on Theorem3.2 of Harrington-Sun-Wong. Does not prove the whole open odd covering existence problem and does not claim mathematical novelty for the known construction.",
     "canonical_parent_path": "reductions/Erdos7.erdos_7.R3.lean",
     "canonical_parent_blob": "dc03f0480aa1bfac9a8960019434a95abd909105",
@@ -1189,7 +1189,7 @@
       "fork": "tharunekam/open-math-agents",
       "upstream": "lefttosolve2/open-math-agents",
       "base": "main",
-      "status": "accepted_candidate_awaiting_canonical_batch_publication",
+      "status": "central_cli_publisher_opt_in_target_release_pending",
       "upstream_pr": null,
       "merged": false,
       "proof_commit_on_fork_confirmed": false,
@@ -1197,8 +1197,16 @@
       "bundle": "official/candidate.bundle",
       "patch": "official/candidate.patch",
       "publisher_script": "publish.sh",
-      "public_pr_draft": "PR_BODY.md"
+      "public_pr_draft": "PR_BODY.md",
+      "publisher_marker": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/publisher-ready.json",
+      "publication_owner": "existing central CLI batch publisher after target release",
+      "publisher_source_revision": "353f0ad71e3594f3a9806bb2c31fe49398880d32",
+      "actual_discovery_confirmed": false,
+      "checked_head": "73948af05ef0dbf4b1210f001020347b1e52b738",
+      "exact_accepted_packet": "84c4aec7a7d3f602868f3d1569232d1c3784ed84",
+      "manual_publish_script": "historical guarded fallback; do not run concurrently with central publisher"
     },
-    "next_action": "Recheck current upstream files, open proof PRs, and public queue, then publish the checked one-file proof through the assigned clean batch branch and track canonical disposition."
+    "next_action": "Release only H4 target through original coordinator, verify actual marker discovery with unmodified publisher, monitor real upstream publication and merge, and claim a new independently cleared w03 research target in a separate run folder so this marker remains intact.",
+    "official_checked_control_commit": "9b490a58e74d14a47c1f63a2ae5431b8e7e92fd1"
   }
 }
