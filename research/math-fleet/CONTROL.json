@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T08:34:26.590619Z",
-      "op": "heartbeat",
-      "revision": 1016,
-      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
-      "target": "mo-121687",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T08:34:54.797000Z",
       "op": "heartbeat",
       "revision": 1017,
@@ -815,9 +807,17 @@
       "run_id": "w09-20261203-2e5e7e862e5e-new-math",
       "target": "mo-121687",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-03T10:29:34Z",
+      "op": "record",
+      "revision": 1116,
+      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
+      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+      "worker": "w04"
     }
   ],
-  "revision": 1115,
+  "revision": 1116,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2119,6 +2119,10 @@
             "status": "passed"
           },
           "full_target_accepted": false,
+          "handoff": {
+            "commit": "a9339d7bd17a1c339d174bf33d12abd86d00d5b6",
+            "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/HANDOFF.md"
+          },
           "independent_review": {
             "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
             "reviewer": "/root/publication_audit",
@@ -2154,6 +2158,11 @@
             "status": "runner_shutdown_exit143_no_verdict_no_artifact",
             "url": "https://github.com/tharunekam/math-work/actions/runs/47075150821"
           },
+          "latest_large_probe": {
+            "elapsed_seconds": 1489.348,
+            "exit_code": 137,
+            "source_sha256": "89491d7a5a8b9b053a4593f36b913e108be2f0ab9222b59b70fd4c34758bf687"
+          },
           "latest_pilot": {
             "archive_commit": "5c211d8916af2cacfc1f61582c58b4ec55e6c93d",
             "full_H4_accepted": false,
@@ -2178,6 +2187,12 @@
             "first_run_verdict": "fault",
             "second_run": "executor disconnected; no verdict; lock absent after recovery"
           },
+          "matched_786_node_pilots": {
+            "baseline_type_checking_seconds": 9.03,
+            "both_exit_zero": true,
+            "scope": "Closed residualState5 only, not registered H4",
+            "staged_type_checking_seconds": 14
+          },
           "native_full_replay": {
             "commit": "4ff95ada016a7f015be3e7d3768bcc97dad5ece2",
             "kernel_verdict": null,
@@ -2195,7 +2210,7 @@
             "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/source-equivalence.json"
           },
           "new_independent_mathematical_discovery_count": 0,
-          "next_action": "Collect the strict-state largest-leaf pilot. Its state normalization, evaluator equivalence, and soundness require actual kernel checking. Investigate compact proof splitting or certificate only using genuine verification evidence; no full accepted H4 verdict exists.",
+          "next_action": "Archived honest unfinished H4 handoff. Release this target before taking the independently collision-audited A242879 H1 integration lane.",
           "official_verdict": null,
           "original_artifact": {
             "head_sha": "9b239b47d0b8c852c0d6334aed95b1e57202ba37",
@@ -2208,6 +2223,7 @@
             "id": 46758988346,
             "outcome": "runner_shutdown_exit143_no_mathematical_verdict_no_artifact"
           },
+          "resume_requirement": "A substantially smaller certified computation or source-cap-feasible certificate; do not repeat unchanged failed runs.",
           "runtime_preparation": {
             "commit": "bc47c25cd9857bb35095e569ca2048864c43b585",
             "compiled_canonical_prerequisites": 4,
@@ -2224,16 +2240,17 @@
             "last_attempt": "2026-12-03T07:16:52Z",
             "status": "queue_state_unavailable"
           },
+          "status": "deferred_kernel_scaling",
           "worker_checkpoint": {
             "branch": "research/math-fleet/w04",
-            "commit": "5c211d8916af2cacfc1f61582c58b4ec55e6c93d",
+            "commit": "a9339d7bd17a1c339d174bf33d12abd86d00d5b6",
             "path": "research/math-fleet/workers/w04/STATE.json",
             "repo": "tharunekam/math-work"
           }
         },
         "owner": "w04",
         "stage": "research",
-        "updated_at": "2026-12-03T09:56:11Z"
+        "updated_at": "2026-12-03T10:29:34Z"
       }
     },
     "VizingConjecture.vizing_conjecture.R2.H1": {
@@ -6551,7 +6568,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T10:26:01.415417Z",
+  "updated_at": "2026-12-03T10:29:34Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
