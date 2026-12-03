@@ -94,11 +94,6 @@ if [[ ${CACHE_HIT:-} != true ]]; then
   git -C "$OMA_FC" remote add origin https://github.com/google-deepmind/formal-conjectures.git
   git -C "$OMA_FC" fetch -q --depth=1 origin "$fc"
   git -C "$OMA_FC" checkout -q --detach FETCH_HEAD
-  cd "$OMA_FC"
-  mapfile -t modules < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' \
-    "$submission/$stmt" "$submission/$proof" | sort -u)
-  (( ${#modules[@]} > 0 ))
-  lake exe cache get "${modules[@]}"
 fi
 test -x "$runtime_root/lean-4.33.1-linux/bin/lean"
 test "$(git -C "$OMA_FC" rev-parse HEAD)" = "$fc"
@@ -106,6 +101,15 @@ test "$(cat "$OMA_FC/lean-toolchain")" = leanprover/lean4:v4.33.1
 test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' "$OMA_FC/lake-manifest.json")" = "$mathlib"
 test "$(git -C "$OMA_FC/.lake/packages/mathlib" rev-parse HEAD)" = "$mathlib"
 lean --version | tee "$results/lean-version.txt"
+
+# The cached research runtime may predate an added Mathlib import. Hydrate the
+# exact submitted import closure before invoking the unchanged official checker.
+cd "$OMA_FC"
+mapfile -t modules < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' \
+  "$submission/$stmt" "$submission/$proof" | sort -u)
+(( ${#modules[@]} > 0 ))
+lake exe cache get "${modules[@]}"
+test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$mathlib"
 
 cd "$checker"
 overall=0
