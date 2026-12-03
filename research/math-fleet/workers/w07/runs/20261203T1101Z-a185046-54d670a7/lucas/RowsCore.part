@@ -1,0 +1,12 @@
+private def rowOK (i : Nat) : Bool :=
+  if i < 168 then smallPrime (value i) else
+    let w := row i
+    lucasRow value i (value i) (w % 256) (factors (w / 256 % 16) (w / 4096))
+
+private theorem rowOK_sound {i : Nat} (ih : ∀ j < i, (value j).Prime)
+    (h : rowOK i = true) : (value i).Prime := by
+  unfold rowOK at h
+  split at h
+  · exact smallPrime_sound h
+  · exact lucasRow_sound ih h
+

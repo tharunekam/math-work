@@ -1,0 +1,71 @@
+namespace A185046
+
+private def smallDivisors : List ℕ :=
+  [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,
+   101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199]
+
+private def smallSurvivor (d : ℕ) : Bool :=
+  smallDivisors.all (fun k => decide (k = d ∨ d % k ≠ 0))
+
+set_option maxRecDepth 120000 in
+set_option maxHeartbeats 0 in
+private theorem trialDs_generated : trialDs = (List.range' 2 41037).filter smallSurvivor := by
+  decide +kernel
+
+theorem trialDComplete (d : ℕ) (hp : d.Prime) (hbound : d ≤ 41038) : d ∈ trialDs := by
+  rw [trialDs_generated, List.mem_filter]
+  refine ⟨List.mem_range'_1.mpr ⟨hp.two_le, by omega⟩, List.all_eq_true.mpr ?_⟩
+  intro k hk
+  have hsmall : smallDivisors.all (fun x => decide (2 ≤ x)) = true := by decide +kernel
+  have htwo : 2 ≤ k := of_decide_eq_true (List.all_eq_true.mp hsmall k hk)
+  apply decide_eq_true
+  by_cases h : d % k = 0
+  · exact Or.inl ((hp.eq_one_or_self_of_dvd k (Nat.dvd_of_mod_eq_zero h)).resolve_left (by omega))
+  · exact Or.inr h
+
+theorem trialSorted : trialDs.Pairwise (· ≤ ·) := by
+  rw [trialDs_generated]
+  exact List.Pairwise.filter _ (List.pairwise_le_range' 1)
+
+set_option maxRecDepth 120000 in
+set_option maxHeartbeats 0 in
+theorem densePSpec : ∀ p ∈ densePs, Nat.Prime p ∧ Odd p ∧ p ≤ 1499 := by
+  have hall : densePs.all (fun p => decide (p.Prime ∧ 3 ≤ p ∧ p ≤ 1499)) = true := by
+    decide +kernel
+  intro p hp
+  have h := of_decide_eq_true (List.all_eq_true.mp hall p hp)
+  exact ⟨h.1, h.1.odd_iff.mpr h.2.1, h.2.2⟩
+
+def cubeIndex (k : ℕ) : ℕ := k * (4*k*k + 6*k + 3)
+
+def cubeBits (start : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k+1 =>
+    let tail := cubeBits start k
+    if start ≤ cubeIndex k ∧ cubeIndex k < start + width then
+      (1 <<< (cubeIndex k - start)) ||| tail
+    else tail
+
+def cubeMask (start : ℕ) : ℕ := cubeBits start 85
+
+theorem cubeMask_sound {start j : ℕ} (h : (cubeMask start).testBit j = true) :
+    ∃ c : ℕ, 2 * (start+j) + 1 = c^3 := by
+  suffices hs : ∀ k, (cubeBits start k).testBit j = true → ∃ c : ℕ, 2 * (start+j) + 1 = c^3 from hs 85 h
+  intro k
+  induction k with
+  | zero => simp [cubeBits]
+  | succ k ih =>
+    simp only [cubeBits]
+    split
+    · rename_i hk
+      rw [Nat.testBit_or, Bool.or_eq_true]
+      rintro (hj | hj)
+      · rw [Nat.testBit_shiftLeft, Bool.and_eq_true] at hj
+        have hle := of_decide_eq_true hj.1
+        have hsub := Nat.testBit_one_eq_true_iff_self_eq_zero.mp hj.2
+        have heq : start+j = cubeIndex k := by omega
+        exact ⟨2*k+1, by rw [heq]; unfold cubeIndex; ring⟩
+      · exact ih hj
+    · exact ih
+
+end A185046

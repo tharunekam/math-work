@@ -1,0 +1,5 @@
+theorem sound {start width j : Nat} (h : (mask start width).testBit j = true) :
+    ∃ p q : Nat, p.Prime ∧ q.Prime ∧ (2 * (start + j) + 1) + 2 * q = p ^ 3 :=
+  sound_if rows_pass blocks_pass h
+
+end A185Tail

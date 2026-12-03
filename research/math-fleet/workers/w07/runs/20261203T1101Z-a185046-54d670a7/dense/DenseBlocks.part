@@ -1,0 +1,242 @@
+namespace A185046
+
+def otherMask (start : ℕ) : ℕ := cubeMask start ||| A185Tail.mask start width
+
+set_option maxRecDepth 120000 in
+set_option maxHeartbeats 0 in
+theorem denseBlocks (b : Fin 39) :
+    coveredBlock (b.val * width) (otherMask (b.val * width)) = true := by
+  have hbnd := b.isLt
+  by_cases h19 : b.val < 19
+  ·
+    by_cases h9 : b.val < 9
+    ·
+      by_cases h4 : b.val < 4
+      ·
+        by_cases h2 : b.val < 2
+        ·
+          by_cases h1 : b.val < 1
+          ·
+            have hb : b.val = 0 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 1 := by omega
+            rw [hb]
+            decide +kernel
+        ·
+          by_cases h3 : b.val < 3
+          ·
+            have hb : b.val = 2 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 3 := by omega
+            rw [hb]
+            decide +kernel
+      ·
+        by_cases h6 : b.val < 6
+        ·
+          by_cases h5 : b.val < 5
+          ·
+            have hb : b.val = 4 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 5 := by omega
+            rw [hb]
+            decide +kernel
+        ·
+          by_cases h7 : b.val < 7
+          ·
+            have hb : b.val = 6 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            by_cases h8 : b.val < 8
+            ·
+              have hb : b.val = 7 := by omega
+              rw [hb]
+              decide +kernel
+            ·
+              have hb : b.val = 8 := by omega
+              rw [hb]
+              decide +kernel
+    ·
+      by_cases h14 : b.val < 14
+      ·
+        by_cases h11 : b.val < 11
+        ·
+          by_cases h10 : b.val < 10
+          ·
+            have hb : b.val = 9 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 10 := by omega
+            rw [hb]
+            decide +kernel
+        ·
+          by_cases h12 : b.val < 12
+          ·
+            have hb : b.val = 11 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            by_cases h13 : b.val < 13
+            ·
+              have hb : b.val = 12 := by omega
+              rw [hb]
+              decide +kernel
+            ·
+              have hb : b.val = 13 := by omega
+              rw [hb]
+              decide +kernel
+      ·
+        by_cases h16 : b.val < 16
+        ·
+          by_cases h15 : b.val < 15
+          ·
+            have hb : b.val = 14 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 15 := by omega
+            rw [hb]
+            decide +kernel
+        ·
+          by_cases h17 : b.val < 17
+          ·
+            have hb : b.val = 16 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            by_cases h18 : b.val < 18
+            ·
+              have hb : b.val = 17 := by omega
+              rw [hb]
+              decide +kernel
+            ·
+              have hb : b.val = 18 := by omega
+              rw [hb]
+              decide +kernel
+  ·
+    by_cases h29 : b.val < 29
+    ·
+      by_cases h24 : b.val < 24
+      ·
+        by_cases h21 : b.val < 21
+        ·
+          by_cases h20 : b.val < 20
+          ·
+            have hb : b.val = 19 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 20 := by omega
+            rw [hb]
+            decide +kernel
+        ·
+          by_cases h22 : b.val < 22
+          ·
+            have hb : b.val = 21 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            by_cases h23 : b.val < 23
+            ·
+              have hb : b.val = 22 := by omega
+              rw [hb]
+              decide +kernel
+            ·
+              have hb : b.val = 23 := by omega
+              rw [hb]
+              decide +kernel
+      ·
+        by_cases h26 : b.val < 26
+        ·
+          by_cases h25 : b.val < 25
+          ·
+            have hb : b.val = 24 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 25 := by omega
+            rw [hb]
+            decide +kernel
+        ·
+          by_cases h27 : b.val < 27
+          ·
+            have hb : b.val = 26 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            by_cases h28 : b.val < 28
+            ·
+              have hb : b.val = 27 := by omega
+              rw [hb]
+              decide +kernel
+            ·
+              have hb : b.val = 28 := by omega
+              rw [hb]
+              decide +kernel
+    ·
+      by_cases h34 : b.val < 34
+      ·
+        by_cases h31 : b.val < 31
+        ·
+          by_cases h30 : b.val < 30
+          ·
+            have hb : b.val = 29 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 30 := by omega
+            rw [hb]
+            decide +kernel
+        ·
+          by_cases h32 : b.val < 32
+          ·
+            have hb : b.val = 31 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            by_cases h33 : b.val < 33
+            ·
+              have hb : b.val = 32 := by omega
+              rw [hb]
+              decide +kernel
+            ·
+              have hb : b.val = 33 := by omega
+              rw [hb]
+              decide +kernel
+      ·
+        by_cases h36 : b.val < 36
+        ·
+          by_cases h35 : b.val < 35
+          ·
+            have hb : b.val = 34 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            have hb : b.val = 35 := by omega
+            rw [hb]
+            decide +kernel
+        ·
+          by_cases h37 : b.val < 37
+          ·
+            have hb : b.val = 36 := by omega
+            rw [hb]
+            decide +kernel
+          ·
+            by_cases h38 : b.val < 38
+            ·
+              have hb : b.val = 37 := by omega
+              rw [hb]
+              decide +kernel
+            ·
+              have hb : b.val = 38 := by omega
+              rw [hb]
+              decide +kernel
+
+end A185046

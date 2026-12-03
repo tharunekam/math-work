@@ -1,0 +1,35 @@
+namespace A185046
+
+def width : ℕ := 65536
+
+def ones (w : ℕ) : ℕ := (1 <<< w) - 1
+
+def period (w d : ℕ) : ℕ := ones (d * ((w + d - 1) / d)) / ones d
+
+def strike (w top d mask : ℕ) : ℕ :=
+  let proposed := mask <<< (top % d)
+  if top - d*d + 1 < w then proposed &&& ones (top-d*d+1) else proposed
+
+def strikes (w top : ℕ) : List (ℕ × ℕ) → ℕ
+  | [] => 0
+  | (d, mask) :: rest =>
+    if d*d ≤ top then strike w top d mask ||| strikes w top rest else 0
+
+def survivors (start p : ℕ) (table : List (ℕ × ℕ)) : ℕ :=
+  let top := (p^3 - 1) / 2 - start
+  let valid := ones (min width (top-1))
+  valid ^^^ (valid &&& strikes width top table)
+
+def unionFor (start : ℕ) (table : List (ℕ × ℕ)) : List ℕ → ℕ
+  | [] => 0
+  | p :: rest => survivors start p table ||| unionFor start table rest
+
+def trialTable : List (ℕ × ℕ) := trialDs.map (fun d => (d, period width d))
+
+def denseMask (start : ℕ) : ℕ := unionFor start trialTable densePs
+
+def coveredBlock (start other : ℕ) : Bool :=
+  let valid := ones (min width (2500001-start))
+  ((denseMask start ||| other) &&& valid) == valid
+
+end A185046

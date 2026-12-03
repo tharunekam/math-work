@@ -1,0 +1,39 @@
+private def exPos (w : Nat) : Nat := w % 65536
+private def exP (w : Nat) : Nat := w / 65536 % 16384
+private def exQ (w : Nat) : Nat := w / 1073741824
+
+private def exOK (k w : Nat) : Bool :=
+  decide (exQ w < 7565) && smallPrime (exP w) &&
+    decide (2 * (k*65536 + exPos w) + 1 + 2 * value (exQ w) = (exP w)^3)
+
+private def blockOK (k : Nat) : Bool := (exceptionWords k).all (exOK k)
+
+private def maskList (offset width : Nat) : List Nat → Nat
+  | [] => 0
+  | w :: ws =>
+    let b := exPos w
+    let j := b - offset
+    if offset ≤ b ∧ j < width then (1 <<< j) ||| maskList offset width ws
+    else maskList offset width ws
+
+def mask (start width : Nat) : Nat :=
+  if start / 65536 < 39 then maskList (start % 65536) width (exceptionWords (start / 65536)) else 0
+
+private theorem maskList_sound {off width j : Nat} {ws : List Nat}
+    (h : (maskList off width ws).testBit j = true) :
+    ∃ w ∈ ws, exPos w = off + j := by
+  induction ws with
+  | nil => simp [maskList] at h
+  | cons w ws ih =>
+    simp only [maskList] at h
+    split at h
+    · rename_i hw
+      rw [Nat.testBit_or, Bool.or_eq_true_iff] at h
+      rcases h with h | h
+      · rw [Nat.shiftLeft_eq, Nat.one_mul, Nat.testBit_two_pow, decide_eq_true_eq] at h
+        exact ⟨w, by simp, by omega⟩
+      · obtain ⟨t,ht,he⟩ := ih h
+        exact ⟨t,List.mem_cons_of_mem _ ht,he⟩
+    · obtain ⟨t,ht,he⟩ := ih h
+      exact ⟨t,List.mem_cons_of_mem _ ht,he⟩
+

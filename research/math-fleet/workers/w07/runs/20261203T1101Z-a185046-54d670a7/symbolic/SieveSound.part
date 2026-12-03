@@ -1,0 +1,190 @@
+namespace A185046
+
+/-- A representation of the odd input with index i. -/
+def Witness (i : ℕ) : Prop :=
+  ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2*i+1+2*q = p^3
+
+def CubeOrWitness (i : ℕ) : Prop := (∃ c : ℕ, 2*i+1 = c^3) ∨ Witness i
+
+private theorem ones_bit (w j : ℕ) : (ones w).testBit j = decide (j < w) := by
+  simp [ones, Nat.shiftLeft_eq]
+
+/-- Positions 0,d,...,(h-1)d occupy disjoint digits in base 2^d. -/
+private def geometric (d : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | h+1 => 2^d * geometric d h + 1
+
+private theorem geometric_product (d h : ℕ) :
+    (2^d-1)*geometric d h + 1 = 2^(d*h) := by
+  induction h with
+  | zero => simp [geometric]
+  | succ h ih =>
+    have hpos := Nat.two_pow_pos d
+    have hpred : 2^d-1+1 = 2^d := by omega
+    calc
+      (2^d-1)*geometric d (h+1)+1 =
+          2^d*((2^d-1)*geometric d h)+(2^d-1+1) := by rw [geometric]; ring
+      _ = 2^d*((2^d-1)*geometric d h+1) := by rw [hpred]; ring
+      _ = 2^(d*(h+1)) := by rw [ih, Nat.mul_succ, pow_add, Nat.mul_comm]
+
+private theorem period_geometric (w d : ℕ) (hd : 0 < d) :
+    period w d = geometric d ((w+d-1)/d) := by
+  let h := (w+d-1)/d
+  have hp := geometric_product d h
+  have he : 2^(d*h)-1 = (2^d-1)*geometric d h := by omega
+  have hpos : 0 < 2^d-1 := Nat.sub_pos_of_lt (Nat.one_lt_two_pow hd.ne')
+  simp only [period, ones, Nat.shiftLeft_eq, Nat.one_mul]
+  change (2^(d*h)-1)/(2^d-1) = geometric d h
+  rw [he, Nat.mul_div_cancel_left _ hpos]
+
+private theorem geometric_bit (d h k : ℕ) (hd : 0 < d) (hk : k < h) :
+    (geometric d h).testBit (d*k) = true := by
+  have hp := Nat.one_lt_two_pow hd.ne'
+  induction h generalizing k with
+  | zero => omega
+  | succ h ih =>
+    rw [geometric, Nat.testBit_two_pow_mul_add _ hp]
+    cases k with
+    | zero => simp [hd]
+    | succ k =>
+      have hle : d ≤ d*(k+1) := by rw [Nat.mul_succ]; omega
+      have he : d*(k+1)-d = d*k := by rw [Nat.mul_succ]; omega
+      rw [if_neg (Nat.not_lt.mpr hle), he]
+      exact ih k (by omega)
+
+private theorem period_hit (w d j : ℕ) (hd : 0 < d) (hj : j < w) :
+    (period w d).testBit (d*(j/d)) = true := by
+  rw [period_geometric w d hd]
+  apply geometric_bit _ _ _ hd
+  apply (Nat.le_div_iff_mul_le hd).2
+  have hh := Nat.div_mul_le_self j d
+  rw [Nat.succ_mul]
+  omega
+
+private theorem strike_hit (w top d j : ℕ) (hd : 0 < d) (hj : j < w)
+    (ht : j ≤ top) (hsq : d*d ≤ top-j) (div : d ∣ top-j) :
+    (strike w top d (period w d)).testBit j = true := by
+  have residue : top%d = j%d := by
+    calc
+      top%d = ((top-j)+j)%d := by rw [Nat.sub_add_cancel ht]
+      _ = j%d := by rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd div]; simp
+  have split := Nat.mod_add_div j d
+  have hrem : j - top%d = d*(j/d) := by omega
+  have hsmall : top%d ≤ j := by omega
+  have hshift : (period w d <<< (top%d)).testBit j = true := by
+    rw [Nat.testBit_shiftLeft, hrem]
+    simp [hsmall, period_hit w d j hd hj]
+  by_cases h : top - d*d + 1 < w
+  · simp [strike, h, hshift, ones_bit, show j < top-d*d+1 by omega]
+  · simp [strike, h, hshift]
+
+private theorem strikes_hit (w top j d : ℕ) (divs : List ℕ)
+    (horder : divs.Pairwise (· ≤ ·)) (hmem : d ∈ divs)
+    (hd : 0 < d) (hj : j < w) (ht : j ≤ top)
+    (hsq : d*d ≤ top-j) (div : d ∣ top-j) :
+    (strikes w top (divs.map (fun x => (x,period w x)))).testBit j = true := by
+  induction divs with
+  | nil => simp at hmem
+  | cons x xs ih =>
+    have hp := List.pairwise_cons.mp horder
+    have hx : x ≤ d := by
+      rcases List.mem_cons.mp hmem with he | hm
+      · omega
+      · exact hp.1 d hm
+    have hxx : x*x ≤ top := (Nat.mul_le_mul hx hx).trans (by omega)
+    simp only [List.map_cons, strikes, if_pos hxx, Nat.testBit_or, Bool.or_eq_true]
+    rcases List.mem_cons.mp hmem with rfl | hm
+    · exact Or.inl (strike_hit w top d j hd hj ht hsq div)
+    · exact Or.inr (ih hp.2 hm)
+
+private theorem surviving {v s j : ℕ} (h : (v ^^^ (v &&& s)).testBit j = true) :
+    v.testBit j = true ∧ s.testBit j = false := by
+  rw [Nat.testBit_xor, Nat.testBit_and] at h
+  cases hv : v.testBit j <;> cases hs : s.testBit j <;> simp_all
+
+private theorem survivor_sound (start p j : ℕ)
+    (hp : p.Prime ∧ Odd p ∧ p ≤ 1499)
+    (complete : ∀ d : ℕ, d.Prime → d ≤ 41038 → d ∈ trialDs)
+    (sorted : trialDs.Pairwise (· ≤ ·)) (h : (survivors start p trialTable).testBit j) :
+    Witness (start+j) := by
+  let top := (p^3-1)/2 - start
+  let q := top-j
+  have bits : (ones (min width (top-1))).testBit j = true ∧
+       (strikes width top trialTable).testBit j = false := surviving h
+  have hv : j < min width (top-1) := by simpa only [ones_bit, decide_eq_true_eq] using bits.1
+  obtain ⟨hw,hj⟩ := lt_min_iff.mp hv
+  have hq : 2 ≤ q := by dsimp [q]; omega
+  have prime : q.Prime := by
+    by_contra hn
+    let d := q.minFac
+    have hd : d.Prime := Nat.minFac_prime (by omega)
+    have hsq : d*d ≤ q := by simpa only [d, pow_two] using Nat.minFac_sq_le_self (by omega : 0 < q) hn
+    have upper : q ≤ 1684127249 := by
+      have bound := Nat.pow_le_pow_left hp.2.2 3
+      norm_num at bound
+      dsimp [q,top]
+      omega
+    have small : d ≤ 41038 := by
+      by_contra! tooLarge
+      have hx := Nat.mul_le_mul (show 41039 ≤ d by omega) (show 41039 ≤ d by omega)
+      norm_num at hx
+      omega
+    have hit := strikes_hit width top j d trialDs sorted (complete d hd small) hd.pos hw
+      (by omega) hsq (Nat.minFac_dvd q)
+    exact Bool.noConfusion (hit.symm.trans bits.2)
+  have mod2 : p^3 % 2 = 1 := Nat.odd_iff.mp hp.2.1.pow
+  refine ⟨p,q,hp.1,prime,?_⟩
+  dsimp [q,top] at hq ⊢
+  omega
+
+private theorem union_hit (start j : ℕ) (ps : List ℕ)
+    (h : (unionFor start trialTable ps).testBit j) :
+    ∃ p ∈ ps, (survivors start p trialTable).testBit j := by
+  induction ps with
+  | nil => simp [unionFor] at h
+  | cons p ps ih =>
+    rcases (show (survivors start p trialTable).testBit j ∨
+        (unionFor start trialTable ps).testBit j by simpa [unionFor] using h) with hit | hit
+    · exact ⟨p,by simp,hit⟩
+    · obtain ⟨q,hq,h⟩ := ih hit
+      exact ⟨q,by simp [hq],h⟩
+
+theorem denseMask_sound (ps : ∀ p ∈ densePs, p.Prime ∧ Odd p ∧ p ≤ 1499)
+    (complete : ∀ d : ℕ, d.Prime → d ≤ 41038 → d ∈ trialDs)
+    (sorted : trialDs.Pairwise (· ≤ ·)) (start j : ℕ) (h : (denseMask start).testBit j) :
+    Witness (start+j) := by
+  obtain ⟨p,hm,hp⟩ := union_hit start j densePs h
+  exact survivor_sound start p j (ps p hm) complete sorted hp
+
+theorem from_blocks (other : ℕ → ℕ)
+    (dense : ∀ start j, (denseMask start).testBit j → Witness (start+j))
+    (extra : ∀ start j, (other start).testBit j → CubeOrWitness (start+j))
+    (blocks : ∀ b : Fin 39, coveredBlock (b.val*width) (other (b.val*width)) = true) :
+    OMA.R_oeis_a185046_R2.H1 := by
+  intro m hm ho hc
+  obtain ⟨i, hi⟩ := ho.exists_bit1
+  have hbi : i/width < 39 := by dsimp [width]; omega
+  let b : Fin 39 := ⟨i/width,hbi⟩
+  let j := i%width
+  let start := b.val*width
+  have split : start+j = i := by
+    dsimp [start,j,b]
+    have := Nat.mod_add_div' i width
+    omega
+  have jw : j < width := Nat.mod_lt _ (by decide : 0 < width)
+  have jb : j < min width (2500001-start) := by omega
+  have hb := blocks b
+  change coveredBlock start (other start) = true at hb
+  simp only [coveredBlock, beq_iff_eq] at hb
+  have e := congrArg (fun v : ℕ => v.testBit j) hb
+  simp only [Nat.testBit_and, Nat.testBit_or, ones_bit, decide_eq_true jb, Bool.and_true,
+    Bool.or_eq_true] at e
+  have solved : Witness i := by
+    rcases e with h | h
+    · simpa [split] using dense start j h
+    · rcases extra start j h with cube | good
+      · exact False.elim (hc (by simpa [split,hi] using cube))
+      · simpa [split] using good
+  simpa [Witness,hi] using solved
+
+end A185046

@@ -1,0 +1,22 @@
+private theorem all_prime_if (hrows : scan rowOK 0 7565 = true)
+    (i : Nat) (hi : i < 7565) : (value i).Prime := by
+  induction i using Nat.strong_induction_on with
+  | h i ih =>
+    exact rowOK_sound (fun j hj => ih j hj (Nat.lt_trans hj hi))
+      (scan_sound hrows i (Nat.zero_le _) hi)
+
+private theorem sound_if (hrows : scan rowOK 0 7565 = true)
+    (hblocks : scan blockOK 0 39 = true) {start width j : Nat} (h : (mask start width).testBit j = true) :
+    ∃ p q : Nat, p.Prime ∧ q.Prime ∧ (2 * (start + j) + 1) + 2 * q = p ^ 3 := by
+  unfold mask at h
+  split at h
+  · rename_i hk
+    obtain ⟨w,hw,he⟩ := maskList_sound h
+    have hb := scan_sound hblocks (start / 65536) (Nat.zero_le _) hk
+    have hwgood := List.all_eq_true.mp (show (exceptionWords (start / 65536)).all _ = true from hb) w hw
+    simp only [exOK, Bool.and_eq_true_iff, decide_eq_true_eq] at hwgood
+    refine ⟨exP w,value (exQ w),smallPrime_sound hwgood.1.2,all_prime_if hrows _ hwgood.1.1,?_⟩
+    have hi : start / 65536 * 65536 + exPos w = start + j := by omega
+    simpa only [hi] using hwgood.2
+  · simp at h
+

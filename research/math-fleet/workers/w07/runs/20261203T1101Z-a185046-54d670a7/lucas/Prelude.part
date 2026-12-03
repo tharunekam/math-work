@@ -1,0 +1,115 @@
+namespace A185Tail
+
+private def scan (f : Nat → Bool) (s : Nat) : Nat → Bool
+  | 0 => true
+  | n + 1 => f (s + n) && scan f s n
+
+private theorem scan_sound {f : Nat → Bool} {s n : Nat} (h : scan f s n = true) :
+    ∀ i, s ≤ i → i < s + n → f i = true := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    simp only [scan, Bool.and_eq_true_iff] at h
+    intro i hi hlt
+    by_cases he : i = s + n
+    · simpa [he] using h.1
+    · exact ih h.2 i hi (by omega)
+
+private theorem scan_join {f : Nat → Bool} {s a b : Nat}
+    (ha : scan f s a = true) (hb : scan f (s+a) b = true) : scan f s (a+b) = true := by
+  induction b with
+  | zero => exact ha
+  | succ b ih =>
+    simp only [scan, Bool.and_eq_true_iff] at hb
+    change (f (s + (a + b)) && scan f s (a + b)) = true
+    exact Bool.and_eq_true_iff.mpr ⟨by simpa [Nat.add_assoc] using hb.1, ih hb.2⟩
+
+private def smallPrime (n : Nat) : Bool :=
+  decide (2 ≤ n ∧ n < 12544) &&
+    scan (fun d => decide (d = n ∨ n % d ≠ 0)) 2 110
+
+private theorem smallPrime_sound {n : Nat} (h : smallPrime n = true) : n.Prime := by
+  simp only [smallPrime, Bool.and_eq_true_iff, decide_eq_true_eq] at h
+  by_contra hn
+  have hd := Nat.minFac_prime (by omega : n ≠ 1)
+  have hsq := Nat.minFac_sq_le_self (by omega : 0 < n) hn
+  have hlt : n.minFac < 112 := by
+    by_contra! he
+    have := Nat.mul_le_mul he he
+    simp only [pow_two] at hsq
+    omega
+  have ht := scan_sound h.2 n.minFac hd.two_le hlt
+  simp only [decide_eq_true_eq] at ht
+  exact ht.elim (fun he => hn (he ▸ hd)) (fun he => he (Nat.mod_eq_zero_of_dvd (Nat.minFac_dvd n)))
+
+private def powResidue (n a : Nat) : Nat → Nat → Nat
+  | 0, e => a ^ e % n
+  | k + 1, e =>
+    if e = 0 then 1 % n else
+      let x := powResidue n a k (e / 2)
+      let s := x * x % n
+      if e % 2 = 0 then s else s * a % n
+
+private theorem powResidue_eq (n a k e : Nat) : powResidue n a k e = a ^ e % n := by
+  induction k generalizing e with
+  | zero => rfl
+  | succ k ih =>
+    rw [powResidue]
+    split
+    · rename_i he; simp [he]
+    · simp only [ih, Nat.mul_mod_mod, Nat.mod_mul_mod]
+      split
+      · rename_i he
+        rw [← pow_add]
+        congr 2
+        omega
+      · rename_i he
+        rw [← pow_add, ← pow_succ]
+        congr 2
+        omega
+
+private def factors : Nat → Nat → List (Nat × Nat)
+  | 0, _ => []
+  | k+1, w =>
+    let h := w % 256
+    let z := w / 256
+    let long := h % 4 ≥ 2
+    let i := h / 4 + if long then 64 * (z % 256) else 0
+    let t := if long then z / 256 else z
+    let extra := h % 2 = 1
+    (i, if extra then t % 256 else 1) :: factors k (if extra then t / 256 else t)
+
+private def factorProduct (v : Nat → Nat) : List (Nat × Nat) → Nat
+  | [] => 1
+  | (j,e) :: fs => (v j)^e * factorProduct v fs
+
+private theorem factor_mem {v : Nat → Nat} {fs : List (Nat × Nat)} {d : Nat}
+    (hd : d.Prime) (hs : ∀ t ∈ fs, (v t.1).Prime) (div : d ∣ factorProduct v fs) :
+    ∃ t ∈ fs, d = v t.1 := by
+  induction fs with
+  | nil => exact (hd.not_dvd_one div).elim
+  | cons t ts ih =>
+    rcases t with ⟨j,e⟩
+    rcases hd.dvd_mul.mp div with h | h
+    · exact ⟨(j,e), by simp, (Nat.prime_dvd_prime_iff_eq hd (hs (j,e) (by simp))).mp
+        (hd.dvd_of_dvd_pow h)⟩
+    · obtain ⟨t, ht, he⟩ := ih (fun s h => hs s (List.mem_cons_of_mem _ h)) h
+      exact ⟨t, List.mem_cons_of_mem _ ht, he⟩
+
+private def lucasRow (v : Nat → Nat) (i n a : Nat) (fs : List (Nat × Nat)) : Bool :=
+  decide (1 < n) && decide (factorProduct v fs = n-1) &&
+    decide (powResidue n a 40 (n-1) = 1) &&
+    fs.all (fun t => decide (t.1 < i ∧ powResidue n a 40 ((n-1)/v t.1) ≠ 1))
+
+private theorem lucasRow_sound {v : Nat → Nat} {i n a : Nat} {fs : List (Nat × Nat)}
+    (ih : ∀ j < i, (v j).Prime) (h : lucasRow v i n a fs = true) : n.Prime := by
+  simp only [lucasRow, Bool.and_eq_true_iff, decide_eq_true_eq, List.all_eq_true] at h
+  obtain ⟨⟨⟨hn,hprod⟩,hpow⟩,hall⟩ := h
+  have hz (e : Nat) : (a : ZMod n)^e = 1 ↔ powResidue n a 40 e = 1 := by
+    rw [powResidue_eq, ← Nat.cast_pow, ← Nat.cast_one, ZMod.natCast_eq_natCast_iff',
+      Nat.mod_eq_of_lt hn]
+  apply lucas_primality n (a : ZMod n) ((hz _).mpr hpow)
+  intro d hd hdiv he
+  obtain ⟨t,ht,rfl⟩ := factor_mem hd (fun s hs => ih _ (hall s hs).1) (hprod.symm ▸ hdiv)
+  exact (hall t ht).2 ((hz _).mp he)
+
