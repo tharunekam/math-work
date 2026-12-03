@@ -469,9 +469,21 @@ def checked_worker_candidates(math_work, control):
 def archived_ready(math_work, main):
     if not tree(math_work, main, [READY]):
         return
-    for entry in repo_json(math_work, main, READY)["files"]:
-        yield archive_candidate(math_work, main, str(Path(READY).parent), entry["path"], entry["source"],
+    manifest = repo_json(math_work, main, READY)
+    paths = {entry["path"] for entry in manifest["files"]}
+    paired = {}
+    for group in manifest.get("paired_submissions", []):
+        if len(group) != 2 or len(set(group)) != 2 or set(group) - paths or set(group) & paired.keys():
+            raise ValueError("invalid paired submission in the proof archive")
+        for path in group:
+            paired[path] = group
+    for entry in manifest["files"]:
+        path = entry["path"]
+        row = archive_candidate(math_work, main, str(Path(READY).parent), path, entry["source"],
                                 entry["sha256"], entry["receipt"], entry["receipt_sha256"])
+        if path in paired:
+            row["paired_paths"] = paired[path]
+        yield row
 
 
 def archive_candidate(math_work, main, directory, path, source, digest, receipt_path, receipt_digest):
@@ -516,14 +528,29 @@ def make_checker(oma, canonical, folder):
     return project
 
 
+def check_inputs(requested, upstream_files):
+    available = {row["path"]: row for row in requested}
+    selected = {}
+    for path, row in available.items():
+        if path in selected:
+            continue
+        group = row.get("paired_paths", [path])
+        needed = [member for member in group if member == path or member not in upstream_files]
+        if any(member not in available for member in needed) or len(selected.keys() | set(needed)) > CHECKS_PER_RUN:
+            continue
+        selected.update((member, available[member]) for member in needed)
+    return selected.values()
+
+
 def fresh_checks(oma, upstream, state_dir, formal, requested, receipts):
+    requested = check_inputs(requested, upstream["files"])
     if not requested:
         return {}
     accepted = {}
     with tempfile.TemporaryDirectory(dir=state_dir, prefix="check-") as tmp:
         scratch = Path(tmp)
         checker = make_checker(oma, upstream["head"], scratch)
-        for candidate in requested[:CHECKS_PER_RUN]:
+        for candidate in requested:
             path, raw, digest = candidate["path"], candidate["source"], candidate["digest"]
             src = checker / path
             src.parent.mkdir(parents=True, exist_ok=True)
@@ -572,7 +599,8 @@ def fresh_checks(oma, upstream, state_dir, formal, requested, receipts):
                     src.write_bytes(git_blob(oma, upstream["head"], path))
                 else:
                     src.unlink()
-    return accepted
+    return {path: row for path, row in accepted.items()
+            if all(member in accepted or member in upstream["files"] for member in row.get("paired_paths", []))}
 
 
 def prepare_batch(oma, base, accepted, state_dir):
@@ -1191,7 +1219,9 @@ def publish(args, state_file, state, priority_paths=None):
     historical_blobs.update(site_history)
     active_targets = {target for target, entry in control["targets"].items() if target_reserved(entry)}
     candidates = {}
-    sources = (*checked_worker_candidates(args.math_work, control), *archived_ready(args.math_work, main),
+    archive = tuple(archived_ready(args.math_work, main))
+    paired = {row["path"]: row["paired_paths"] for row in archive if "paired_paths" in row}
+    sources = (*checked_worker_candidates(args.math_work, control), *archive,
                *retired_ready(args.math_work, main),
                *recheck_candidates(args.oma, batches))
     for row in sources:
@@ -1204,6 +1234,8 @@ def publish(args, state_file, state, priority_paths=None):
                 or (cached.get("status") == "upstream_incumbent" and cached.get("incumbent") == current_blob)
                 or (cached.get("status") in {"rejected", "fault"} and cached.get("next_attempt", 0) > time.time())):
             continue
+        if path in paired:
+            row = dict(row, paired_paths=paired[path])
         candidates.setdefault(path, row)
     state["candidate_count"] = len(candidates)
     if args.dry_run or sent or not candidates:
