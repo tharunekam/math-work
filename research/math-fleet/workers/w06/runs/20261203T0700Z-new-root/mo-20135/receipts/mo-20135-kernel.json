@@ -1,0 +1,28 @@
+{
+  "kind": "integrated_kernel_check",
+  "target": "mo-20135",
+  "proof_path": "proofs/mo-20135.lean",
+  "proof_sha256": "7f6c612a33176b61c4810fd38a45793bf5ca83ff38e5ad736b9fb1ca5438325a",
+  "statement_sha256": "dedcf241dcbbe485a2bebc04f6212c8c3c085714d10823bcc1c9e47ff73be401",
+  "prototype_sha256": "f640818a9574a6258d41fd0de63f93118d0e21c98c7800b41d3beee427adf90c",
+  "head_sha": "ebea24dbf48917464afa43218bba1e78d5c9ae83",
+  "upstream_base": "f9bb78b92c4f2e6d546ec9475d62a92d1e950f75",
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": 0,
+  "statement_guard": true,
+  "guard": "example : type_of% @_root_.OMA.S_mo_20135.main := @_root_.OMA.solution",
+  "sorry_ax": false,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "output": "MO20135Combined.lean:53:8: warning: declaration uses sorry (the statement main only)\nMO20135Combined.lean:659:27: warning: deprecated Set.mem_setOf_eq\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "command": "canonical shared runtime lock; runtime/run fc; direct pinned lean with package LEAN_PATH; MO20135Combined.lean",
+  "compilation_note": "The prototype inlines the exact statement and proof bodies and appends a root-qualified guard plus axiom print. The intentional statement sorry is not a dependency of OMA.solution. Official standalone import and checker gates are recorded separately.",
+  "official_verdict": null,
+  "observed_at_utc": "2026-12-03T08:13:15Z"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-12-03T08:09:20Z",
+  "updated_at": "2026-12-03T08:22:17Z",
   "status": "research",
   "active_run": "w06-498124f15476-20261203-new-root",
   "active_target": "mo-20135",
@@ -982,7 +982,7 @@
     },
     "runtime": "private writable checkouts; readonly pinned compiler and Mathlib",
     "upstream_pin": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
-    "new_lean_proofs": 0,
+    "new_lean_proofs": 1,
     "new_submissions": 0,
     "new_acceptances": 0,
     "agents": {
@@ -991,7 +991,7 @@
       "reasoning_effort": "ultra",
       "selector_requested_and_accepted": true
     },
-    "next_action": "Finish final integrated kernel check; official checker deferred after runtime lock exit75. Preserve exact files and resolve earlier statement-path priority before submitting a clean batch.",
+    "next_action": "Observe isolated official CI gate, preserve full verdicts, resolve earlier statement-path priority, then publish one clean batch if eligible. No upstream acceptance yet.",
     "ordinary_argument": "complete and independently reviewed; prior technique is published, mathematical novelty not established",
     "site_claim": "queue_state_unavailable; no service lease acquired",
     "component_receipts": [
@@ -1007,9 +1007,14 @@
       "upstream_base": "f9bb78b92c4f2e6d546ec9475d62a92d1e950f75",
       "independent_source_review": "pass",
       "official_verdict": null,
-      "kernel_complete": false,
+      "kernel_complete": true,
       "publication_blocker": "earlier statement-only PR164315 uses same path but omits actual counting question",
-      "handoff": "research/math-fleet/workers/w06/runs/20261203T0700Z-new-root/mo-20135/HANDOFF.md"
+      "handoff": "research/math-fleet/workers/w06/runs/20261203T0700Z-new-root/mo-20135/HANDOFF.md",
+      "kernel_receipt": "research/math-fleet/workers/w06/runs/20261203T0700Z-new-root/mo-20135/receipts/mo-20135-kernel.json",
+      "site_claim": "lead, no teammates; private lease token held locally",
+      "collaboration_note": 1065747,
+      "earliest_pending_pr": 164315,
+      "verification": "full kernel pass; exact official checks queued for isolated CI because common runtime returned75 twice"
     }
   }
 }

@@ -1,0 +1,143 @@
+name: MO20135 independent checker
+on:
+  push:
+    branches: [research/math-fleet/w06]
+    paths: [.github/workflows/w06-mo-20135-independent-check.yml]
+
+permissions: {}
+concurrency:
+  group: w06-mo-20135-independent-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.event.repository.fork == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      EVIDENCE_SHA: 03bff2ba405ca629145b1cb2030ad79816eaf65e
+      OMA_BASE: f9bb78b92c4f2e6d546ec9475d62a92d1e950f75
+      OMA_TOOLS_TREE: 3e951aefba1a5adc15699d4bc3a97925da514d05
+      STMT_HEAD: 69ba80ad6e94d408f23da35d698942daf8b8caa5
+      PROOF_HEAD: ebea24dbf48917464afa43218bba1e78d5c9ae83
+      FC_SHA: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
+      EVIDENCE_DIR: research/math-fleet/workers/w06/runs/20261203T0700Z-new-root/mo-20135/submission
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Check the archived statement and proof with the pinned official harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          mkdir -p "$results"
+          exec 9>"$RUNNER_TEMP/mo-20135-checker.lock"
+          flock --exclusive --timeout 30 9
+          exec > >(tee "$results/run.log") 2>&1
+          cd "$RUNNER_TEMP"
+          checkout_public() {
+            local repo=$1 sha=$2 dest=$3
+            shift 3
+            git init -q "$dest"
+            git -C "$dest" remote add origin "https://github.com/$repo.git"
+            git -C "$dest" fetch -q --depth=1 --filter=blob:none origin "$sha"
+            if (( $# )); then
+              git -C "$dest" sparse-checkout set --no-cone -- "$@"
+            fi
+            git -C "$dest" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$dest" rev-parse HEAD)" = "$sha"
+          }
+
+          checkout_public tharunekam/math-work "$EVIDENCE_SHA" evidence "/$EVIDENCE_DIR/"
+          git -C evidence fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          checkout_public lefttosolve2/open-math-agents "$OMA_BASE" checker /tools/ /data/ \
+            /statements/mo-20135.lean /proofs/mo-20135.lean
+          checkout_public google-deepmind/formal-conjectures "$FC_SHA" formal
+          checker="$RUNNER_TEMP/checker"
+          export OMA_FC="$RUNNER_TEMP/formal"
+          export OMA_CHECK_GIT_SOURCE=1
+          source_root="$RUNNER_TEMP/evidence/$EVIDENCE_DIR"
+          for name in statement proof; do
+            git -C "$RUNNER_TEMP/evidence" show "$GITHUB_SHA:$EVIDENCE_DIR/git/$name.commit" > "$results/$name.commit"
+          done
+          cd "$checker"
+          test "$(git rev-parse HEAD:tools)" = "$OMA_TOOLS_TREE"
+          for kind in statements proofs; do
+            mkdir -p "$kind"
+            cp "$source_root/$kind/mo-20135.lean" "$kind/mo-20135.lean"
+          done
+          cat > "$results/sha256.txt" <<'HASHES'
+          dedcf241dcbbe485a2bebc04f6212c8c3c085714d10823bcc1c9e47ff73be401  statements/mo-20135.lean
+          7f6c612a33176b61c4810fd38a45793bf5ca83ff38e5ad736b9fb1ca5438325a  proofs/mo-20135.lean
+          28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf  tools/check.sh
+          177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f  tools/lint.py
+          HASHES
+          sha256sum --check "$results/sha256.txt"
+          restore_commit() {
+            local path=$1 record=$2 oid=$3 parent=$4 tree=$5
+            git add --sparse -- "$path"
+            test "$(git write-tree --missing-ok)" = "$tree"
+            test "$(git hash-object -t commit -w "$results/$record.commit")" = "$oid"
+            test "$(git rev-parse "$oid^{tree}")" = "$tree"
+            test "$(git rev-parse "$oid^")" = "$parent"
+            git reset --soft "$oid"
+          }
+          restore_commit statements/mo-20135.lean statement "$STMT_HEAD" "$OMA_BASE" \
+            17cb1850902a0d7bdbeb2101da6f127d0b1023f6
+          restore_commit proofs/mo-20135.lean proof "$PROOF_HEAD" "$STMT_HEAD" \
+            2a6c83a6484c687afafa14943a27da3db21efe14
+          test "$(git rev-parse HEAD)" = "$PROOF_HEAD"
+          git diff --exit-code "$OMA_BASE" HEAD -- tools/ data/
+          git diff --quiet HEAD -- statements/mo-20135.lean proofs/mo-20135.lean
+          test "$(jq -r .meta.upstreamCommit data/catalog.json)" = "$FC_SHA"
+          test "$(cat "$OMA_FC/lean-toolchain")" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' "$OMA_FC/lake-manifest.json")" = "$MATHLIB_SHA"
+
+          cd "$RUNNER_TEMP"
+          archive=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 -o "$archive" \
+            "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+
+          cd "$OMA_FC"
+          lean --version | tee "$results/lean-version.txt"
+          # Fetch the transitive dependencies of the exact statement and proof imports.
+          mapfile -t modules < <(awk '$1=="import" && $2 ~ /^Mathlib\./ {print $2}' \
+            "$source_root/statements/mo-20135.lean" "$source_root/proofs/mo-20135.lean" | sort -u)
+          (( ${#modules[@]} > 0 ))
+          lake exe cache get "${modules[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_SHA"
+          printf '%s\n' "evidence=$EVIDENCE_SHA" "oma_base=$OMA_BASE" "canonical_tools_tree=$OMA_TOOLS_TREE" \
+            "statement_commit=$STMT_HEAD" "checker_head=$PROOF_HEAD" "fc=$FC_SHA" \
+            "mathlib=$MATHLIB_SHA" "workflow_commit=$GITHUB_SHA" "run_id=$GITHUB_RUN_ID" \
+            "run_attempt=$GITHUB_RUN_ATTEMPT" > "$results/pins.txt"
+          cd "$checker"
+          check_one() {
+            local kind=$1 rel="$1/mo-20135.lean"
+            python3 -I tools/lint.py "$rel" data/catalog.json > "$results/$kind-lint.json"
+            local check_rc=0
+            bash tools/check.sh "$rel" "$results/$kind-verdict.json" || check_rc=$?
+            if [[ -f "$results/$kind-verdict.json" ]]; then
+              cat "$results/$kind-verdict.json"
+            fi
+            test "$check_rc" -eq 0
+            jq -e '.verdict == "accepted"' "$results/$kind-verdict.json" > /dev/null
+          }
+          check_one statements
+          test "$(git rev-parse HEAD)" = "$PROOF_HEAD"
+          sha256sum --check "$results/sha256.txt"
+          check_one proofs
+          jq -c '{file, verdict, reason}' "$results/"*-verdict.json
+
+      - name: Preserve the official verdicts and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo-20135-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
