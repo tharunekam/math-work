@@ -21,7 +21,7 @@ No first-discovery or cash-prize claim is made. The matrix-unit mechanism is rel
 
 ### Verification
 
-The statement SHA-256 is `1892f3db049a26fce19a8ad73629a66e8f765e40f0faa23653a98b4b96e6d9cd` and the proof SHA-256 is `bd1919e844db344c72c4aa83a86deedcd66d4cee4c2c206b7392c433757a16eb`. These are the same Lean bytes accepted in [the original official checker run](https://github.com/tharunekam/math-work/actions/runs/47135996805). The rebased submission is checked again at its actual final commit; its fresh receipt is saved with the publication packet before filing.
+The statement SHA-256 is `1892f3db049a26fce19a8ad73629a66e8f765e40f0faa23653a98b4b96e6d9cd` and the proof SHA-256 is `bd1919e844db344c72c4aa83a86deedcd66d4cee4c2c206b7392c433757a16eb`. These are the same Lean bytes accepted in [the original official checker run](https://github.com/tharunekam/math-work/actions/runs/47135996805). The rebased submission passed [the fresh official check](https://github.com/tharunekam/math-work/actions/runs/47214418575/job/144640021440) at statement commit `a55c1f538e11fb2bc6715b4f2e68fd67f8710dea` and proof commit `9f81f3dcff6dc3a1d520c0809c51ea97ff6689d5`. Both lint and checker exit codes are zero. The raw artifact SHA-256 is `24b319785fc3daa28a3fe1fdb219fef79cb58822fdf03186839d5675f98f3757`.
 
 The unchanged official linter and checker are used. The proof's audited axiom set is `propext`, `Classical.choice`, and `Quot.sound`. The clean submission changes exactly the two files listed above, with no checker or catalog modifications.
 

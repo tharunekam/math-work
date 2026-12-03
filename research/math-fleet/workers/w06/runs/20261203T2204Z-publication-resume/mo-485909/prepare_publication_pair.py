@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prepare an unchanged MO485909 pair using only a private index and local objects."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import os
@@ -9,7 +10,10 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-REPO = Path('/workspace/scratch/f1d5558bde9c/submission')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--repository', required=True,
+                    help='Local upstream checkout at the pinned base commit')
+REPO = Path(parser.parse_args().repository).resolve()
 OLD = ROOT.parent.parent / '20261203T1401Z-forward' / 'mo-485909'
 BASE = '37eb90517bc40d91aab4112d53f71fa90b2eed4e'
 TOOLS = '7e418afaec07b4eb3fbd133b402268d22bed642c'
