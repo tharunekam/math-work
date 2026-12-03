@@ -1,0 +1,9 @@
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.solution (p a₀ a₁ : ℕ) :
+  2 ≤ p →
+    a₀ ≤ p - 1 →
+      p ≤ a₁ →
+        ∏ b ∈ Finset.Icc 1 a₁,
+            (↑(a₀ + b * p).factorial / (↑a₀.factorial * ↑b.factorial)) ^
+              (↑(a₁.choose b) * (1 / ↑p ^ b) * (1 - 1 / ↑p) ^ (a₁ - b)) ≤
+          (↑(a₀ + a₁ * p).factorial / (↑a₀.factorial * ↑a₁.factorial)) ^ (1 / ↑p)

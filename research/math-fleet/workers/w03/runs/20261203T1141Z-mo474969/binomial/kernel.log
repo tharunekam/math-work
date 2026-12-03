@@ -1,0 +1,8 @@
+MO474969.binomial_first_moment (m : ℕ) (q : ℝ) :
+  ∑ b ∈ Finset.Icc 1 m, ↑(m.choose b) * q ^ b * (1 - q) ^ (m - b) * ↑b = ↑m * q
+MO474969.weighted_product_le_endpoint_inv (m p : ℕ) (hp : 2 ≤ p) (hpm : p ≤ m) (f : ℕ → ℝ) (hf : ∀ (b : ℕ), 0 < f b)
+  (hchord : ∀ b ≤ m, ↑m * Real.log (f b) ≤ ↑b * Real.log (f m)) :
+  ∏ b ∈ Finset.Icc 1 m, f b ^ (↑(m.choose b) * (1 / ↑p) ^ b * (1 - 1 / ↑p) ^ (m - b)) ≤ f m ^ (1 / ↑p)
+'MO474969.binomial_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO474969.weighted_product_le_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO474969.weighted_product_le_endpoint_inv' depends on axioms: [propext, Classical.choice, Quot.sound]

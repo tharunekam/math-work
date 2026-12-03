@@ -2,14 +2,15 @@
   "active_run": {
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "worker_generation": 5,
-    "target": null,
+    "target": "mo-474969",
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "d361326bd9666488c078bedae50c5c4d7b0341e1",
-    "target_generation": null,
-    "last_coordinator_operation_commit": "d361326bd9666488c078bedae50c5c4d7b0341e1",
-    "heartbeat_at": "2026-12-03T11:36:08Z"
+    "heartbeat_commit": "53cd31f3850363398e4fbacf63dccf2080a4e6da",
+    "target_generation": 1,
+    "last_coordinator_operation_commit": "53cd31f3850363398e4fbacf63dccf2080a4e6da",
+    "heartbeat_at": "2026-12-03T11:48:48Z",
+    "target_claim_commit": "f54929020dbd52500df8d483d2f232db6e6d0c87"
   },
-  "active_target": null,
+  "active_target": "mo-474969",
   "control_branch": "math-fleet-control",
   "evidence": {
     "controller_recovery": {
@@ -870,7 +871,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Finish admission of a distinct substantive w03 target using original sources, current canonical closure, exact-path pending PRs, CONTROL and public desk. Preserve competing-PR holds and coordinate any cleanup of already-resolved own PRs before acting.",
+  "next_action": "Save and publish the exact MO474969 proposal through the authenticated CLI when access is available. In parallel admit a different substantive registered w03 target, without redoing unchanged verified work or duplicating active submissions.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -890,8 +891,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "admitting_next_target_after_reviewed_mathematical_boundary",
-  "updated_at": "2026-12-03T11:38:11Z",
+  "status": "complete_standalone_lean_solution_awaiting_catalog_proposal_publication",
+  "updated_at": "2026-12-03T11:52:30Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -968,7 +969,7 @@
     "next_action": "Look for an explicit identity beyond the dated prior-art inventory and review the source and arithmetic of every candidate.",
     "latest_gaussian_fc_checkpoint": "research/math-fleet/workers/w03/runs/20261202T1013Z-gaussian-fc/CHECKPOINT.json"
   },
-  "current_run_path": null,
+  "current_run_path": "research/math-fleet/workers/w03/runs/20261203T1141Z-mo474969",
   "latest_publication_support": {
     "path": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/publication-support",
     "scope": "Independent source/receipt/input and declared-base three-way-merge review of the already prepared 21-file batch; no proof authored or submitted by this run.",
@@ -1310,7 +1311,7 @@
       ]
     }
   ],
-  "continuation_rule": "The worker is active with no current target. MO515077 was released after saving the reviewed unresolved boundary. Both checked H4 and graph artifacts remain held for competing upstream submissions; do not publish duplicate exact targets or attribute third-party submissions to this account.",
+  "continuation_rule": "MO474969 has a full independently reviewed ordinary proof and exact standalone Lean proof. It is not catalog-admitted; never turn its receipt into an official accepted verdict or publisher-ready marker. Prepare its documented proposal, then wait for independent admission and statement merge before proof filing. H4 and graph competitor holds remain in force.",
   "literature_screen_a261593": {
     "result": "already_reported_solved_elsewhere",
     "claim_http": 409,
@@ -1329,6 +1330,132 @@
     "erdos92_weak": "Not ready: canonical Erd\u0151s90 proof exports growth exceeding every fixed n^(1+C/loglog n), not a fixed polynomial exponent. It does not by itself contradict n^o(1) equidistant degree. Do not claim it on this implication."
   },
   "current_research": {
+    "id": "mo-474969",
+    "artifact_run_path": "research/math-fleet/workers/w03/runs/20261203T1141Z-mo474969",
+    "source": "https://mathoverflow.net/questions/474969/inequality-involving-factorials",
+    "original_author": "Pablo Spiga",
+    "original_date": "2024-07-13",
+    "exact_scope": "For all natural p,a0,a1 with 2<=p<=a1 and a0<=p-1, the full factorial product with binomial real exponents is bounded by the endpoint factorial ratio to the real power 1/p.",
+    "status": "complete_standalone_kernel_verified_not_catalog_admitted",
+    "ordinary_proof_complete": true,
+    "ordinary_proof_independently_reviewed": true,
+    "exact_source_fidelity_independently_reviewed": true,
+    "kernel_receipt_independently_reviewed": true,
+    "proof_method": "Monotone cancelled factorial ratios give a discrete logarithmic endpoint chord; the binomial first moment then proves the exact product inequality.",
+    "method_novelty_claimed": false,
+    "literature_scope": "Bounded exact-claim search found no published proof; no claim of world priority or novelty of discrete convexity.",
+    "statement": {
+      "path": "submission/statements/mo-474969.lean",
+      "sha256": "1baf643fad4c12a6c016aa0b14e56e11940be43a61c59263a03467b180b827ac",
+      "bytes": 979
+    },
+    "proof": {
+      "path": "submission/proofs/mo-474969.lean",
+      "sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
+      "bytes": 8265
+    },
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_receipt": "integration/KERNEL_RECEIPT.json",
+    "kernel_receipt_sha256": "f5dcde1b62180bc26a9865b45fe9e6cd3858c605b641f29268f530124c8b5248",
+    "kernel_check_scope": "Exact proposed statement module, unchanged proof importing it, and separate exact type guard. No sorryAx in solution dependencies.",
+    "official_oma_verdict": null,
+    "catalog_admitted": false,
+    "public_desk_http": 404,
+    "public_desk_lease": null,
+    "internal_claim_commit": "f54929020dbd52500df8d483d2f232db6e6d0c87",
+    "proposal_path": "proposal/content/proposals/mo-474969.json",
+    "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
+    "proposal_format_check_exit_code": 0,
+    "proposal_reference_base": "50aa8794637713a8ddc1e33bd3a8f33247b98d3d",
+    "upstream_proposal_pr": null,
+    "upstream_statement_pr": null,
+    "upstream_proof_pr": null,
+    "merged": false,
+    "eventual_prerequisite": "statements/mo-474969.lean",
+    "publication_handoff": "PUBLISHING.md",
+    "proposal_pr_body": "PROPOSAL_PR_BODY.md",
+    "publisher_ready_marker": null,
+    "next": "Authenticated CLI publishes the single-file documented community proposal; wait for independent admission, then statement review/merge, then official proof checking and a clean batch proof PR. Continue other admitted targets while external decisions are pending."
+  },
+  "session_totals": {
+    "complete_registered_targets_official_checked": 2,
+    "own_new_upstream_prs": 0,
+    "own_new_upstream_merges": 0,
+    "checked_targets": [
+      "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
+      "Erdos7.erdos_7.R3.H4"
+    ],
+    "scope": "Two complete registered conditional/family obligations; not their full parent conjectures. Both currently held because different contributors have earlier open exact-path PRs.",
+    "complete_unregistered_source_questions_standalone_kernel_checked": 1,
+    "unregistered_checked_targets": [
+      "mo-474969"
+    ]
+  },
+  "publication_access": {
+    "github_connector_math_work_writes": "working",
+    "github_cli_authentication": "not_established",
+    "latest_cli_device_result": "expired_token; no authorization granted",
+    "git_push_dry_run": "failed: no GitHub username available with terminal prompts disabled",
+    "browser": "manual authentication handoff is pending user return; do not control this browser until the user returns control",
+    "secrets_saved": false,
+    "upstream_pr_mutation": "GitHub App returned HTTP403 Resource not accessible by integration on PR150826 cleanup; readback proved the PR stayed open and unchanged."
+  },
+  "historical_account_merge": {
+    "pr": 136105,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/136105",
+    "author": "tharunekam",
+    "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+    "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+    "shard_worker": "w03",
+    "control_target_record": null,
+    "control_explicit_assignment": null,
+    "merged_at": "2026-12-02T14:09:51Z",
+    "actor": "github-actions[bot]",
+    "event_api": "https://api.github.com/repos/lefttosolve2/open-math-agents/issues/events/37967651928",
+    "head": "fcf48a95f8c06956287c7f973507eb7953acfba7",
+    "merge_commit": "90d33e78eba6f431fe4bc3a512e2ba98d943125d",
+    "canonical_snapshot": "6ea113aaf72cf318ae5007880cb60709421905f8",
+    "git_blob_at_head_merge_and_canonical": "e5caa32363a1971aeec5cb7a979f12a4a799a1f5",
+    "proof_bytes": 479509,
+    "proof_sha256": "97c887d62918a2971684ddcdf0233e6d8b602e84af015bab2b7992635f4261d6",
+    "classification": "Previously merged December 2. Historical account reconciliation only. No new contribution, new merge, or fresh official-checker verdict from this session."
+  },
+  "legacy_open_pr_audit": {
+    "canonical_snapshot": "44a1159e8f69cbc6cfe55a29d78b653311f39c25",
+    "prs": [
+      181096,
+      181060,
+      176311,
+      175991,
+      152861,
+      151058,
+      150826,
+      150699,
+      124842
+    ],
+    "all_nine_targets_have_canonical_reductions_and_all_required_child_proofs": true,
+    "explicit_live_briefs_already_solved": 7,
+    "briefs_stale_despite_full_canonical_closure": [
+      150699,
+      181096
+    ],
+    "new_lean_verifications": 0,
+    "new_submissions": 0,
+    "remote_cleanup_performed": false,
+    "evidence_root": "research/math-fleet/workers/w03/runs/20261203T1138Z-release-audit/legacy-pr-audit",
+    "action": "Prepare reversible retirement only after checking shared ownership and live PR head; do not resubmit or call these pending duplicates newly merged solutions.",
+    "cleanup_attempt": {
+      "pr": 150826,
+      "result": "integration_forbidden_403",
+      "readback": "open, unchanged body/head, unmerged"
+    },
+    "retirement_handoff": "research/math-fleet/workers/w03/runs/20261203T1141Z-mo474969/legacy-pr-audit/w03-redundant-pr-retirement-handoff.json"
+  },
+  "last_cayley_research": {
     "id": "mo-515077",
     "artifact_run_path": "research/math-fleet/workers/w03/runs/20261203T1025Z-mo515077",
     "registered_scope": "Unimodality for every n>=2 of exact shortest-word layers in SL(2,Z/n) with S,T and inverses. This is the named unimodality subquestion, not all diameter or polynomial-root questions in the source.",
@@ -1440,68 +1567,5 @@
     "internal_release_commit": "490439383da9156157efe73a3566e4a4885950c0",
     "internal_release_readback": "control-release-1125/readback.json",
     "complete_boundary_checkpoint": "277cef904c4ba684cc930a297acf6683f4d8746f"
-  },
-  "session_totals": {
-    "complete_registered_targets_official_checked": 2,
-    "own_new_upstream_prs": 0,
-    "own_new_upstream_merges": 0,
-    "checked_targets": [
-      "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
-      "Erdos7.erdos_7.R3.H4"
-    ],
-    "scope": "Two complete registered conditional/family obligations; not their full parent conjectures. Both currently held because different contributors have earlier open exact-path PRs."
-  },
-  "publication_access": {
-    "github_connector_math_work_writes": "working",
-    "github_cli_authentication": "not_established",
-    "latest_cli_device_result": "expired_token; no authorization granted",
-    "git_push_dry_run": "failed: no GitHub username available with terminal prompts disabled",
-    "browser": "manual authentication handoff is pending user return; do not control this browser until the user returns control",
-    "secrets_saved": false
-  },
-  "historical_account_merge": {
-    "pr": 136105,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/136105",
-    "author": "tharunekam",
-    "target": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
-    "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean",
-    "shard_worker": "w03",
-    "control_target_record": null,
-    "control_explicit_assignment": null,
-    "merged_at": "2026-12-02T14:09:51Z",
-    "actor": "github-actions[bot]",
-    "event_api": "https://api.github.com/repos/lefttosolve2/open-math-agents/issues/events/37967651928",
-    "head": "fcf48a95f8c06956287c7f973507eb7953acfba7",
-    "merge_commit": "90d33e78eba6f431fe4bc3a512e2ba98d943125d",
-    "canonical_snapshot": "6ea113aaf72cf318ae5007880cb60709421905f8",
-    "git_blob_at_head_merge_and_canonical": "e5caa32363a1971aeec5cb7a979f12a4a799a1f5",
-    "proof_bytes": 479509,
-    "proof_sha256": "97c887d62918a2971684ddcdf0233e6d8b602e84af015bab2b7992635f4261d6",
-    "classification": "Previously merged December 2. Historical account reconciliation only. No new contribution, new merge, or fresh official-checker verdict from this session."
-  },
-  "legacy_open_pr_audit": {
-    "canonical_snapshot": "44a1159e8f69cbc6cfe55a29d78b653311f39c25",
-    "prs": [
-      181096,
-      181060,
-      176311,
-      175991,
-      152861,
-      151058,
-      150826,
-      150699,
-      124842
-    ],
-    "all_nine_targets_have_canonical_reductions_and_all_required_child_proofs": true,
-    "explicit_live_briefs_already_solved": 7,
-    "briefs_stale_despite_full_canonical_closure": [
-      150699,
-      181096
-    ],
-    "new_lean_verifications": 0,
-    "new_submissions": 0,
-    "remote_cleanup_performed": false,
-    "evidence_root": "research/math-fleet/workers/w03/runs/20261203T1138Z-release-audit/legacy-pr-audit",
-    "action": "Prepare reversible retirement only after checking shared ownership and live PR head; do not resubmit or call these pending duplicates newly merged solutions."
   }
 }

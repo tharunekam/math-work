@@ -1,0 +1,20 @@
+{
+  "scope": "independent source-to-statement review of final standalone theorem",
+  "inputs_sha256": {
+    "external-admission/spiga-primary.json": "eeb44522873d45e2245f4d5bb1b8608dab32b6eab785a82343002ba122af3669",
+    "mo474969/integration/Complete.lean": "da2e986bab09557ba5faa0177a8e860315587ac0107e355496b14d17e070870b",
+    "mo474969/integration/kernel-check.log": "7453dd5027b2558112d9dd6d0f8d39475b7e8a5af193354b35bd5a2759a81bb4"
+  },
+  "source_question": "https://mathoverflow.net/questions/474969/inequality-involving-factorials",
+  "verified_correspondence": [
+    "Integer p > 1 and p ≤ a₁ with nonnegative a₀,a₁ corresponds to p,a₀,a₁ : ℕ, 2 ≤ p, p ≤ a₁.",
+    "The final public theorem retains a₀ ≤ p - 1. Its use of a₀ < p follows in the stated range, by omega.",
+    "Both factorial numerators retain b * p and a₁ * p. The helpers use commutativity of Nat multiplication. Denominators are products of real casts of the original factorials.",
+    "The product is exactly Finset.Icc 1 a₁. All included b satisfy b ≤ a₁, hence natural difference a₁ - b is the original nonnegative difference.",
+    "Binomial coefficient is a₁.choose b, cast to ℝ, and the displayed exponent has coefficient 1 / (p : ℝ)^b. The helper uses (1 / (p : ℝ))^b; div_pow and one_pow prove their equality.",
+    "The remaining factor has natural exponent a₁-b. Both outer powers of positive factorial ratios use real exponents, including exactly 1/(p : ℝ) on the right.",
+    "The direction is ≤ and no primality hypothesis is present."
+  ],
+  "result": "matches original problem",
+  "formal_scope": "Observed standalone kernel log; this independent review did not recompile. This is neither a catalog admission nor an upstream checker verdict."
+}

@@ -1,0 +1,8 @@
+∀ p a₀ a₁ : ℕ, 2 ≤ p → a₀ ≤ p - 1 → p ≤ a₁ →
+    (∏ b ∈ Finset.Icc 1 a₁,
+      (((a₀ + b * p).factorial : ℝ) /
+        ((a₀.factorial : ℝ) * (b.factorial : ℝ))) ^
+      ((a₁.choose b : ℝ) * (1 / (p : ℝ) ^ b) *
+        (1 - 1 / (p : ℝ)) ^ (a₁ - b))) ≤
+    (((a₀ + a₁ * p).factorial : ℝ) /
+      ((a₀.factorial : ℝ) * (a₁.factorial : ℝ))) ^ (1 / (p : ℝ))

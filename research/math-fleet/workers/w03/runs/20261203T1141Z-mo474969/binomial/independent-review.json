@@ -1,0 +1,29 @@
+{
+  "reviewed_file": "PROOF.md",
+  "reviewed_file_sha256": "43d07eb3d7d79cd8cb717d07d16d22ad60059637e268594698671ca89da9ba2d",
+  "source_url": "https://mathoverflow.net/questions/474969/inequality-involving-factorials",
+  "source_owner": "Pablo Spiga",
+  "source_post_date": "2024-07-13",
+  "source_read": "Opened public source directly. The question body gives the domain and formula. The comment about a1=1 lies outside the question domain.",
+  "covers_all_source_parameters": true,
+  "parameter_correspondence": "a=a0, m=a1. For integers, p>1 is equivalent to 2≤p and 0≤a0≤p−1 to 0≤a<p. The source also requires p≤a1. All are covered.",
+  "formula_correspondence": "b*p=p*b by commutativity in the factorial, including b=m. For natural b and positive real p, (1/p)^b=1/(p^b) by the quotient power law. The product indexes, factorial denominator, binomial coefficient, exponent m−b and RHS exponent 1/p all agree.",
+  "proof_review": "The canceled factor is p(k+1). The product of the remaining positive increasing factors gives increasing ratios. Each initial log increment is at most every later increment, yielding the endpoint logarithmic inequality. The shifted binomial identity gives the exact mean mq. The b=0 term contributes zero to the mean and F(0)=1. Nonnegative weights preserve the bound. The product and RHS are positive, so logarithms preserve and reflect the inequality. The strict observation follows since m≥2 and w1>0 in the source range.",
+  "weighted_lean_file": "binomial/Weighted.lean",
+  "weighted_lean_sha256": "7059955462241792b7514138a9dec96e60a3adda24760350daad6d442aefaa3a",
+  "axiom_report_matches_checked_weighted_source": true,
+  "axiom_report_scope": [
+    "binomial_first_moment",
+    "weighted_product_le_endpoint",
+    "weighted_product_le_endpoint_inv"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_report_file": "binomial/kernel.log",
+  "axiom_report_sha256": "e68cc70bc933ddd7098cc6d983edbddf587a0c65e171bca2565a900562cbe190",
+  "axiom_report_method": "The checked source is the exact Weighted.lean byte prefix of CheckWeighted.lean, followed by #check and #print axioms commands. The kernel receipt reports the same allowed set for all three declarations. The final factorial-inequality compilation is a separate integration check.",
+  "mathematical_gaps": []
+}

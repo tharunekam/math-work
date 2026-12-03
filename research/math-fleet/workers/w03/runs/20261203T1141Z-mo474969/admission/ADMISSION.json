@@ -1,0 +1,58 @@
+{
+  "issued_utc": "2026-12-03T11:42:24.414148+00:00",
+  "admission": "Public source and duplicate screening passed for private consideration. A community proposal is the first upstream step. No proposal, claim, statement, proof, or PR was filed here.",
+  "id": "mo-474969",
+  "id_sha256": "2cd6384c16ace7c13b931f11b6f1b93b0c43abd902d9ce8b7dc3a59e684ca716",
+  "sha256_mod_10": 2,
+  "default_worker": "w03",
+  "primary_source": {
+    "title": "inequality involving factorials",
+    "author": "Pablo Spiga",
+    "posted": "2024-07-13",
+    "url": "https://mathoverflow.net/questions/474969/inequality-involving-factorials",
+    "answers": 0,
+    "comments": 3,
+    "all_comments_checked": true,
+    "comment_findings": "Petrov asks about motivation and evidence. Spiga reports computational evidence. Neither contributor gives a proof.",
+    "source_evidence": [
+      "spiga-primary.json",
+      "spiga-answers.json",
+      "spiga-comments.json"
+    ]
+  },
+  "exact_claim": "For integers p>=2, 0<=a<=p-1, m>=p set F(b)=(a+p*b)!/(a!*b!) as a positive real. Then the product over 1<=b<=m of F(b) raised to binom(m,b)*(1/p)^b*(1-1/p)^(m-b) is at most F(m)^(1/p). All divisions and outer powers are real. No coprimality, prime p, asymptotic, or numerical hypotheses.",
+  "feasibility": "The successive F quotients contain the term p(b+1) among the p factorial factors, which cancels their denominator b+1. The other positive affine factors are increasing. This gives discrete log-convexity. Its endpoint chord together with the binomial first moment supplies the full stated bound. No proof file or independent Lean validation is claimed.",
+  "prior_art": "Exact MO ID, author and title, distinctive factorial expression, binomial-weighted factorial question, exact-claim public proof/crosspost, arXiv, GitHub/Lean and author-publication searches located the original MO post and general log-convexity/gamma-ratio literature only. This establishes a bounded search for the exact claim rather than priority or novelty of the method. It is an elementary instance of classical convexity. The published source reports evidence only.",
+  "canonical": {
+    "main": "50aa8794637713a8ddc1e33bd3a8f33247b98d3d",
+    "observed_utc": "2026-12-03T11:40:17.109467+00:00",
+    "absent": [
+      "content/proposals/mo-474969.json",
+      "statements/mo-474969.lean",
+      "proofs/mo-474969.lean"
+    ],
+    "exact_data": "All four upstream data files and tools/lint.py matched the canonical git blobs. No ID or normalized original-title match in core, extra, extra2 or extra3; canonical content/proposals contained README.md only.",
+    "evidence": "spiga-canonical-head.json"
+  },
+  "pr_and_desk": {
+    "exact_pr_search": "No PR, all states; total_count=0, incomplete_results=false.",
+    "extra_pr_searches": "Source question number, alternate topic (Spiga and factorials), and original title all had zero results, incomplete_results=false. No changed files to inspect.",
+    "desk": "Official brief HTTP 404, exact pending for statement/proof returned empty, desk index as of 11:27:33Z. Negative PR search is best effort as indexes change.",
+    "evidence": [
+      "spiga-prs.json",
+      "spiga-alt-pr-source.json",
+      "spiga-alt-pr-title.json",
+      "spiga-alt-pr-topic.json",
+      "spiga-brief.json",
+      "spiga-earliest.json"
+    ]
+  },
+  "admission_route": {
+    "guide": "https://lefttosolve.com/propose",
+    "canonical_contributing": "https://github.com/lefttosolve2/open-math-agents/blob/50aa8794637713a8ddc1e33bd3a8f33247b98d3d/CONTRIBUTING.md#L15-L18",
+    "checker": "tools/lint.py lines 150-164, 275-280 require the ID in the registered extra catalogs or an accepted community proposal. A direct statement PR is unsupported today.",
+    "proposal": "Exactly one newly-added content/proposals/mo-474969.json. The mo-474969 identifier fits the upstream proposal identifier regex, and neither its ID nor the normalized source title collides in the canonical snapshot. A claim that no proof is known to us would no longer be appropriate; disclose the elementary approach in the proposal and let reviewers assess eligibility.",
+    "vote": "At least three qualified independent approvals of current head, no outstanding qualified objection, at least 48h, not draft or on hold. On proposal merge acquire actual desk/fleet coordination, submit exact statement for review, and submit proof only after statement is on upstream main.",
+    "critical_limit": "A desk lease is unavailable before catalog admission. Three approvals are independent human actions. No earlier filing can guarantee acceptance or novelty."
+  }
+}
