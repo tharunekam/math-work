@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-12-03 16:12:00 UTC",
-  "status": "official_checked_clean_head_prepared_unsubmitted",
+  "updated_at": "2026-12-03T16:39:00Z",
+  "status": "official_checked_publication_blocked_cli_handoff_ready",
   "active_run": {
     "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
     "worker_generation": 23,
     "target_generation": 1,
     "started_at": "2026-12-03T13:20:18.328357Z",
-    "phase": "research",
-    "last_confirmed_heartbeat": "2026-12-03T16:07:53Z",
-    "last_confirmed_expiration": "2026-12-03T17:37:53Z",
-    "heartbeat_control_commit": "ac7583fd3a57cc7d72581ba68600172f3896360b"
+    "phase": "publication_blocked_cli_handoff_ready",
+    "last_confirmed_heartbeat": "2026-12-03T16:36:33Z",
+    "last_confirmed_expiration": "2026-12-03T18:06:33Z",
+    "heartbeat_control_commit": "9e03cc9087d027dc840b7a50f55588203fc74276"
   },
   "active_target": "oeis-a113917.R1.H2.R1.H1",
   "control_branch": "math-fleet-control",
@@ -63,7 +63,7 @@
       },
       "subsequent_public_lease": "Exact browser desk/next returned not_found_or_solved; no public lease issued. Separate exact problem API reports solved:false, blocked:false, refuted:false, liveAgents:0."
     },
-    "proof_status": "official_checked_clean_head_prepared_unsubmitted",
+    "proof_status": "official_checked_publication_blocked_cli_handoff_ready",
     "official_verdict": "accepted",
     "pr_url": null,
     "canonical_accepted": false,
@@ -184,9 +184,123 @@
     "fork_ref_verified": false,
     "upstream_submitted": false,
     "publication_attempts": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/publication-attempts.json",
-    "staging_ref_status": "UNKNOWN: creation and readback both timed out; reconcile exact ref and exact-head PR before any retry."
+    "staging_ref_status": "Staging branch exists at the clean starting base ac076b12, last verified 16:32:59 UTC. No committed proof observed on the fork.",
+    "prior_publication_attempts": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/publication-attempts.json",
+    "staging_observation": {
+      "observation_through_utc": "2026-12-03T16:19:52Z",
+      "provenance": "Reported exact-ref observations and create_file result from root publisher. The research checkpoint writer made no fork write.",
+      "previous_attempts_immutable_commit": "eba0310f2392644f9995bfde4cd3cf7ae7c9b818",
+      "previous_attempts_sha256": "94176af151929dd233e0fd256269108fe998c8aac33d298524d00c6c0f3f874f",
+      "target": "oeis-a113917.R1.H2.R1.H1",
+      "known_local_head": "aa3a56f2db541ecdc37386e4672992f45fdd1de0",
+      "fork": "tharunekam/open-math-agents",
+      "branch": "math-fleet/staging/w02-a113917-h1-20261203T1609",
+      "initial_verified_branch_head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf",
+      "staging_branch_creation_reconciled": true,
+      "accepted_source_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
+      "proof_path": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
+      "create_file": {
+        "at_utc": "2026-12-03T16:17:46Z",
+        "result": "ReadTimeout",
+        "readback_evidence": [
+          {
+            "at_minute_utc": "2026-12-03T16:18Z",
+            "ref_head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
+          },
+          {
+            "at_utc": "2026-12-03T16:19:52Z",
+            "ref_head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
+          }
+        ],
+        "conclusion": "The last recorded exact ref still points to its starting commit. A staging proof write was not confirmed."
+      },
+      "canonical_fork_head_verified": false,
+      "upstream_pr": null,
+      "upstream_merged": false
+    },
+    "official_record_control_commit": "8e33ca7162ace87cd0e35d16e2e2dbf6b7ccc1ab",
+    "staging_observation_1629": {
+      "observation_through_utc_minute": "2026-12-03T16:29Z",
+      "source": "Root publisher’s signed-in editor observations and exact fork-ref readbacks. Times lacking seconds are reported at minute resolution.",
+      "prior_update_sha256": "fb3c839930250597cc9e429e6a5a500ba829ec7942ade91fc405d56acd6deda5",
+      "target": "oeis-a113917.R1.H2.R1.H1",
+      "staging_branch": "math-fleet/staging/w02-a113917-h1-20261203T1609",
+      "exact_ref_readback": [
+        {
+          "at_minute_utc": "2026-12-03T16:24Z",
+          "head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
+        },
+        {
+          "at_minute_utc": "2026-12-03T16:29Z",
+          "head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
+        }
+      ],
+      "browser": {
+        "branch_verified": true,
+        "file_added": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
+        "accepted_source_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
+        "full_editor_clipboard_comparison_equal": true,
+        "characters_read_back": 394981,
+        "saved_text_encoding": "UTF-8",
+        "saved_line_endings": "LF",
+        "pending_file_count": 1,
+        "stage_requested": true,
+        "commit_and_push_requests": 1,
+        "commit_and_push_approx_utc": "2026-12-03T16:28Z",
+        "observed_after_request": "One pending change remained, editor head still base; no new notification or error.",
+        "editor_tab_preserved": true
+      },
+      "staging_proof_commit_verified": false,
+      "canonical_branch_write_attempted": false,
+      "publish_intent_authorized": false,
+      "upstream_pr": null
+    },
+    "staging_observation_1632": {
+      "observed_through_utc": "2026-12-03T16:32:59Z",
+      "prior_append_sha256": "1d4076ced66bfb86426a665241665802439d0581fbd95e19c077c27d624c58e5",
+      "source": "Root publisher reported browser state, attempts and exact fork ref/API object reads.",
+      "target": "oeis-a113917.R1.H2.R1.H1",
+      "staging_branch": "math-fleet/staging/w02-a113917-h1-20261203T1609",
+      "git_api_inline_tree": {
+        "attempt_minute_utc": "2026-12-03T16:29Z",
+        "base_commit": "ac076b127c02829afe6a2a68c83e51a0d71b34bf",
+        "expected_tree": "7548e8185574b4082ac2ccf2dcc5ca86f8d83c07",
+        "response": "ReadTimeout",
+        "expected_tree_readback": "HTTP 404"
+      },
+      "github_dev": {
+        "minute_utc": "2026-12-03T16:32Z",
+        "refreshed_source_control": true,
+        "staged_files": 1,
+        "unstaged_files": 0,
+        "staged_commit_and_push_requests": 1,
+        "result": "Error: Unable to commit.",
+        "reporting_ui": "Remote Repositories",
+        "tab_retained": true
+      },
+      "exact_fork_staging_ref_readback": {
+        "utc": "2026-12-03T16:32:59Z",
+        "sha": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
+      },
+      "staging_proof_commit_confirmed": false,
+      "canonical_fork_write_attempted": false,
+      "publish_intent": false,
+      "upstream_pr": null
+    },
+    "publication_blocked": true,
+    "blocking_observations": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update-1639.json",
+    "cli_handoff": "https://github.com/tharunekam/math-work/blob/eba0310f2392644f9995bfde4cd3cf7ae7c9b818/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/git/PUBLISH.md",
+    "public_claim_update": {
+      "comment_id": 7381476801,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
+      "existing_comment": "TAKING claim remains public with the stale kernel-pending status. Root verified its author and body before trying the edit.",
+      "requested_replacement": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/public-claim-update.md",
+      "update_result": "GitHub integration returned 403 Resource not accessible by integration. Browser timeline could not load, and reloading the claim page timed out. No comment update was verified.",
+      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/claim-update-failure.json",
+      "comment_updated": false
+    }
   },
-  "next_action": "Reconcile the timed-out staging ref and current ownership, exact proof availability and canonical PR status before a new publication attempt.",
+  "next_action": "An authenticated CLI publisher can restore the verified clean bundle. Reconcile the live coordinator leases, staging and canonical branch refs, and upstream exact-file activity before requesting the normal publication fence.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -548,7 +662,23 @@
     "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/coordination/previous-checkpoint-receipt.json",
     "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/coordination/last-confirmed-heartbeat.json",
     "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/README.md",
-    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/MANIFEST.json"
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/MANIFEST.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update-1629.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update-1632.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/previous-checkpoint-receipt.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/mo387302-upstream-1624.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/submission/metadata.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/submission/PR_BODY.md",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/control-cas-record-1796314582630.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/control-cas-heartbeat-1796315076767.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/MANIFEST.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update-1639.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/browser-and-ref-root.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/failed-upload-root-receipts.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/control-cas-heartbeat-1796315793659.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/claim-update-failure.json",
+    "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/public-claim-update.md"
   ],
   "current_run_path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917",
   "last_run": {
@@ -1102,12 +1232,12 @@
   },
   "current_work": {
     "target": "oeis-a113917.R1.H2.R1.H1",
-    "stage": "official_checked_clean_head_prepared_unsubmitted",
+    "stage": "official_checked_publication_blocked_cli_handoff_ready",
     "scope": "Existence of a greatest value in the full base-six zero-split orbit beginning at 2.",
     "primary_implementer": "checker_setup",
     "independent_review": "publication_audit",
     "publication_and_desk_owner": "root",
-    "report": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/README.md",
+    "report": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update-1639.json",
     "active_attempt": "Stock checker completed with accepted exact-file verdict.",
     "official_verdict": "accepted"
   },
@@ -1232,8 +1362,9 @@
   "last_completed_checkpoint": "f7a1b5dbb43615aaa9bd4c3e141b6eb650f946ab",
   "target_release_control_commit": "2f9b2c3d79772b8283ca3b0552b9b0046a2eda42",
   "next_steps": [
-    "Reconcile the timed-out staging ref and current ownership, exact proof availability and canonical PR status before a new publication attempt.",
-    "Bind any authorized canonical fork write and PR to the verified clean head, or save a new checked-input binding if the head changes."
+    "An authenticated CLI publisher can restore the verified clean bundle. Reconcile the live coordinator leases, staging and canonical branch refs, and upstream exact-file activity before requesting the normal publication fence.",
+    "Record any successfully read-back fork head and upstream PR; track the actual canonical per-file outcome.",
+    "When authorized CLI publication is available, update the existing public claim comment with the retained verified status and binding. The existing comment is still stale."
   ],
   "finite_cover_continuation": {
     "stage": "kernel_checked",
@@ -1588,13 +1719,13 @@
     "lean_packet_commit": "c4720b645b334cf8c2a980a2584d3027b67050cc",
     "formal_construction": "Finite dyadic/tensor family in dimension 2*2^(3k^2), ||L|| >=(87/200)(1+k/64)^3-6/25; exact full target negation. Distinct from stronger quantitative written Toeplitz construction.",
     "latest_queue_observation": {
-      "as_of": "2026-12-03 15:55:50 UTC",
+      "as_of": "2026-12-03 16:24:41 UTC",
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
       "head": "093ea227def3252497f8b434ccbda53c6dfd5006",
       "status": "open, unmerged; canonical proof absent, sole exact-head workflow skipped, no per-file verdict observed.",
-      "main": "f66ea7d442027ce395a914e37022284507ecc59b",
+      "main": "3a4a151f1a51d335a47c3f9c9c58334612dc0d5e",
       "current_selector": "Canonical batch_lib.sh scans all open batches in timestamp windows; the previous 1,000-result ceiling has been removed. No individual execution or verdict was observed.",
-      "report": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/mo387302/mo387302-upstream-1555.json",
+      "report": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/mo387302-upstream-1624.json",
       "selection_diff": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/mo387302/mo387302-selector-diff-1442.txt"
     },
     "prior_queue_observation_1356Z": {
@@ -1851,8 +1982,26 @@
       "publish_intent_authorized": false,
       "upstream_pr": null,
       "upstream_merged": false,
-      "staging_ref_status": "UNKNOWN: creation and readback both timed out; reconcile exact ref and exact-head PR before any retry.",
-      "attempts": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/publication-attempts.json"
+      "staging_ref_status": "Staging branch exists at the clean starting base ac076b12, last verified 16:32:59 UTC. No committed proof observed on the fork.",
+      "attempts": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/publication-attempts.json",
+      "prior_staging_observation": {
+        "as_of": "2026-12-03 16:12:00 UTC",
+        "commit": "eba0310f2392644f9995bfde4cd3cf7ae7c9b818",
+        "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/publication-attempts.json"
+      },
+      "current_attempts": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update-1639.json"
+    },
+    "publication_status": "official_checked_publication_blocked_cli_handoff_ready",
+    "publication_diagnostics": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update-1639.json",
+    "cli_handoff_url": "https://github.com/tharunekam/math-work/blob/eba0310f2392644f9995bfde4cd3cf7ae7c9b818/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/git/PUBLISH.md",
+    "public_claim_update": {
+      "comment_id": 7381476801,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
+      "existing_comment": "TAKING claim remains public with the stale kernel-pending status. Root verified its author and body before trying the edit.",
+      "requested_replacement": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/public-claim-update.md",
+      "update_result": "GitHub integration returned 403 Resource not accessible by integration. Browser timeline could not load, and reloading the claim page timed out. No comment update was verified.",
+      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/claim-update-failure.json",
+      "comment_updated": false
     }
   }
 }
