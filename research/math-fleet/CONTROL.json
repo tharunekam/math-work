@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T09:22:20.083870Z",
-      "op": "record",
-      "revision": 1066,
-      "run_id": "w05-20261203-254f0766-fresh-full",
-      "target": "mo-489584",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-03T09:22:54.820834Z",
       "op": "finish",
       "revision": 1067,
@@ -815,9 +807,17 @@
       "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
       "target": "mo-474969",
       "worker": "w03"
+    },
+    {
+      "at": "2026-12-03T11:42:52Z",
+      "op": "record",
+      "revision": 1166,
+      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
+      "target": "arxiv-2402.00648",
+      "worker": "w08"
     }
   ],
-  "revision": 1165,
+  "revision": 1166,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2356,7 +2356,58 @@
         "worker_generation": 11
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "19027beeed380258dbd848c3cc2117de1e73d6bb",
+            "kind": "exact_target_proof",
+            "path": "proofs/arxiv-2402.00648.lean",
+            "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
+            "target_id": "arxiv-2402.00648"
+          },
+          "independent_review": {
+            "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/cbb91f4cb66d192a9f865d88f9d95c3c1bc53f7b/research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/review/independent-review.json",
+            "review_sha256": "4186bf1649279d16202fb244f393d4240efbc466e76db860928b4def6475070e",
+            "reviewer_id": "root/mobius_independent_full_review",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/cbb91f4cb66d192a9f865d88f9d95c3c1bc53f7b/research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "9d3a4eebcda6d723aa89213608e6b42ead33d81c",
+            "execution_ref": "https://github.com/tharunekam/math-work/blob/cbb91f4cb66d192a9f865d88f9d95c3c1bc53f7b/research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/checks/official-attempt-01/execution.json",
+            "finished_at": "2026-12-03T11:38:19.391181Z",
+            "head_sha": "19027beeed380258dbd848c3cc2117de1e73d6bb",
+            "proof_sha256": "9356914b8524be58d597ebdbe8bef18d6c97b4b5b2f22c199d8bd82d7f14db39",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/cbb91f4cb66d192a9f865d88f9d95c3c1bc53f7b/research/math-fleet/workers/w08/runs/20261203T105710Z-arxiv240200648/verdict.json",
+            "verdict": "accepted"
+          },
+          "publication": {
+            "base": "main",
+            "canonical_merged": false,
+            "canonical_pr": null,
+            "canonical_repository": "lefttosolve2/open-math-agents",
+            "fork_repository": "tharunekam/open-math-agents",
+            "publisher_ready_marker": null,
+            "status": "not_submitted_root_preparing_single_fenced_route"
+          },
+          "scope": "Full registered form of Duff–Rydell Conjecture7.6(1): every n≥4, generic real inputs and targets, normalized complex critical Möbius matrices count3n−8. No claim about other conjectures in the paper."
+        },
+        "owner": "w08",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T11:42:52Z"
+      }
     },
     "gaussian-fermat-catalan-new-primitive-example": {
       "generation": 1,
@@ -6776,7 +6827,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T11:41:01Z",
+  "updated_at": "2026-12-03T11:42:52Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
