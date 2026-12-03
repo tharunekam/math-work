@@ -1,0 +1,262 @@
+"""Regression tests for filing order across other authors' batch PRs."""
+
+from contextlib import ExitStack
+import hashlib
+import importlib.util
+from types import SimpleNamespace
+from pathlib import Path
+from unittest import TestCase, main, mock
+
+module_path = Path(__file__).resolve().parents[1] / "tools" / "oma_publish.py"
+spec = importlib.util.spec_from_file_location("oma_publish", module_path)
+publisher = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(publisher)
+
+LATIN = "proofs/LatinSquare.growthRateZn.R1.H1.lean"
+A172125 = "proofs/oeis-a172125.R1.H1.lean"
+A354457 = "proofs/oeis-a354457.lean"
+LATIN_BATCH = """proofs/LatinSquare.growthRateZn.R1.H1.lean
+proofs/mo-212890.lean
+proofs/mo-265118.lean
+proofs/mo-265125.lean
+proofs/mo-392878.lean
+proofs/mo-484810.lean
+proofs/oeis-a002070.R1.H2.lean
+proofs/oeis-a217564.R1.H1.lean
+proofs/wp-sister-beiter-conjecture.R1.H3.lean""".splitlines()
+OEIS_BATCH = """proofs/oeis-a060199.R1.H1.lean
+proofs/oeis-a072342.R1.H1.lean
+proofs/oeis-a085574.R1.H1.lean
+proofs/oeis-a172125.R1.H1.lean
+proofs/oeis-a185956.R1.H1.lean
+proofs/oeis-a186189.R1.H1.lean
+proofs/oeis-a203526.R1.H1.lean
+proofs/oeis-a208243.R1.H1.lean
+proofs/oeis-a209315.R1.H1.lean
+proofs/oeis-a210444.R1.H1.lean
+proofs/oeis-a218007.R1.H1.lean
+proofs/oeis-a230224.R1.H1.lean
+proofs/oeis-a236074.R1.H1.lean
+proofs/oeis-a236358.R1.H1.lean
+proofs/oeis-a236831.R1.H1.lean
+proofs/oeis-a237168.R1.H1.lean
+proofs/oeis-a253138.R1.H1.lean
+proofs/oeis-a253809.R1.H1.lean
+proofs/oeis-a287299.R1.H1.lean
+proofs/oeis-a309655.R1.H1.lean""".splitlines()
+
+
+def batch(number, paths, author, head, title="[batch] recovered results"):
+    return {
+        "id": f"pr-{number}", "number": number, "title": title, "state": "OPEN",
+        "repository": {"nameWithOwner": publisher.UPSTREAM}, "baseRefName": "main",
+        "author": {"login": author}, "baseRefOid": "f" * 40, "headRefOid": head,
+        "createdAt": "2026-12-02T05:01:05Z", "updatedAt": "2026-12-03T06:00:00Z",
+        "changedFiles": len(paths),
+    }
+
+
+def file_list(pr, paths):
+    return dict(pr, files={"totalCount": len(paths), "pageInfo": {"hasNextPage": False},
+                           "nodes": [{"path": path, "changeType": "ADDED"} for path in paths]})
+
+
+def search_page(prs, total=None, more=False, cursor=None):
+    return {"search": {"issueCount": len(prs) if total is None else total, "nodes": prs,
+                       "pageInfo": {"hasNextPage": more, "endCursor": cursor}}}
+
+
+class BatchPriority(TestCase):
+    def setUp(self):
+        self.latin = batch(183710, LATIN_BATCH, "IvanWest33", "bb55b7fcdfad713a2d1be13dddc6571d4efd3686",
+                           "  [BATCH] 9 files: 5 MO direct proofs + 4 closing step proofs")
+        self.oeis = batch(185742, OEIS_BATCH, "green-notes", "b49e8d83862ea50dabc67a4fcd2222a2a427fdba")
+
+    def test_opaque_titles_both_batches_and_cache(self):
+        self.assertEqual((len(LATIN_BATCH), len(OEIS_BATCH)), (9, 20))
+        listing = search_page([self.latin, self.oeis])
+        rows = {"p0": file_list(self.latin, LATIN_BATCH), "p1": file_list(self.oeis, OEIS_BATCH)}
+        state = {}
+        with mock.patch.object(publisher, "publisher_graphql", side_effect=[listing, rows, listing]) as api:
+            paths = publisher.competing_batch_paths(state)
+            self.assertEqual(paths, set(LATIN_BATCH + OEIS_BATCH))
+            self.assertEqual(publisher.competing_batch_paths(state), paths)
+            self.assertNotIn(A354457, paths)
+            self.assertEqual(api.call_count, 3)
+
+    def test_other_batch_by_same_owner_still_reserves_the_path(self):
+        owned = dict(self.latin, author={"login": publisher.OWNER})
+        with mock.patch.object(publisher, "publisher_graphql", side_effect=[
+                search_page([owned]), {"p0": file_list(owned, LATIN_BATCH)}]):
+            reserved = publisher.competing_batch_paths({})
+        self.assertIn(LATIN, reserved)
+        other = {"branch": "oma/another-batch", "head": "d" * 40, "files": {LATIN: "a" * 40},
+                 "status": "ready", "next_attempt": 0}
+        with mock.patch.object(publisher, "existing_pr", return_value=None), \
+                mock.patch.object(publisher, "create_pr") as post:
+            self.assertFalse(publisher.consider_batch(None, None, {"files": {}}, other, None, {}, True, reserved))
+            self.assertEqual(other["status"], "overlapping_pr")
+            post.assert_not_called()
+        entry = {"branch": "oma/batch-ours", "head": "b" * 40, "files": {LATIN: "a" * 40}, "status": "ready"}
+        own_pr = {"head": {"sha": entry["head"]}, "html_url": "https://example.test/pr/9", "state": "open"}
+        with mock.patch.object(publisher, "existing_pr", return_value=own_pr), \
+                mock.patch.object(publisher, "create_pr") as post:
+            self.assertFalse(publisher.consider_batch(None, None, {"files": {}}, entry, None, {}, True, {LATIN}))
+            self.assertEqual(entry["status"], "open")
+            post.assert_not_called()
+
+    def test_complete_search_and_large_window_split(self):
+        start = dict(self.latin, createdAt="2026-12-01T00:00:00Z")
+        older = [dict(start, number=i, id=f"row-{i}") for i in range(1000)]
+        later = dict(self.oeis, number=1001, createdAt="2026-12-03T00:00:00Z")
+        pages = [search_page(older[:100], 1001, True, "ignored")]
+        for i in range(0, len(older), 100):
+            pages.append(search_page(older[i:i + 100], 1000, i < 900, str(i) if i < 900 else None))
+        pages.append(search_page([later]))
+        with mock.patch.object(publisher, "publisher_graphql", side_effect=pages) as api:
+            batches = publisher.open_competing_batches()
+        self.assertEqual(len(batches), 1001)
+        # Each child page can be complete even though a PR disappeared between
+        # querying the root count and querying its two disjoint children.
+        with mock.patch.object(publisher, "publisher_graphql", side_effect=[*pages[:-1], search_page([])]):
+            with self.assertRaises(publisher.Unavailable):
+                publisher.open_competing_batches()
+        self.assertNotEqual(api.call_args_list[0].kwargs["filter"], api.call_args_list[1].kwargs["filter"])
+
+    def test_incomplete_pagination_fails_closed(self):
+        for pages in [[search_page([self.latin], 2)],
+                      [search_page([self.latin], 2, True, "a"), search_page([self.latin], 2)],
+                      [search_page([self.latin], 2, True, "a"), search_page([], 1)]]:
+            with self.subTest(pages=len(pages)), mock.patch.object(publisher, "publisher_graphql", side_effect=pages):
+                with self.assertRaises(publisher.Unavailable):
+                    publisher.open_competing_batches()
+
+    def test_file_count_and_changed_head_fail_closed(self):
+        other_head = dict(self.latin, headRefOid="a" * 40)
+        short = file_list(self.latin, LATIN_BATCH)
+        short["files"]["nodes"].pop()
+        for row in [short, file_list(other_head, LATIN_BATCH),
+                    dict(file_list(self.latin, LATIN_BATCH), state="CLOSED"),
+                    dict(file_list(self.latin, LATIN_BATCH), baseRefName="other")]:
+            with self.subTest(row=row["headRefOid"]), mock.patch.object(
+                    publisher, "publisher_graphql", side_effect=[search_page([self.latin]), {"p0": row}]):
+                with self.assertRaises(publisher.Unavailable):
+                    publisher.competing_batch_paths({})
+
+    def test_deletions_and_renames_include_both_sides(self):
+        pr = batch(123, ["proofs/new.lean", LATIN], "other", "a" * 40)
+        row = file_list(pr, ["proofs/new.lean", LATIN])
+        row["files"]["nodes"][0]["changeType"] = "RENAMED"
+        row["files"]["nodes"][1]["changeType"] = "DELETED"
+        rows = [{"status": "renamed", "filename": "proofs/new.lean", "previous_filename": A172125},
+                {"status": "removed", "filename": LATIN}]
+        with mock.patch.object(publisher, "publisher_graphql", side_effect=[search_page([pr]), {"p0": row}, {"node": pr}]), \
+                mock.patch.object(publisher, "gh_json", return_value=[rows]):
+            self.assertEqual(publisher.competing_batch_paths({}), {A172125, LATIN, "proofs/new.lean"})
+        with mock.patch.object(publisher, "gh_json", return_value=[rows[:1]]):
+            with self.assertRaises(publisher.Unavailable):
+                publisher.rest_batch_files(pr)
+        with mock.patch.object(publisher, "gh_json", return_value=[rows]), \
+                mock.patch.object(publisher, "publisher_graphql", return_value={"node": dict(pr, headRefOid="c" * 40)}):
+            with self.assertRaises(publisher.Unavailable):
+                publisher.rest_batch_files(pr)
+
+    def test_cache_revalidated_for_new_head_base_or_update(self):
+        initial = file_list(self.latin, LATIN_BATCH)
+        for change in [{"headRefOid": "d" * 40}, {"baseRefOid": "a" * 40},
+                       {"updatedAt": "2026-12-03T08:31:01Z"}]:
+            updated = dict(self.latin, **change)
+            changed = file_list(updated, [A354457, *LATIN_BATCH[1:]])
+            state = {}
+            with self.subTest(change=change), mock.patch.object(publisher, "publisher_graphql", side_effect=[
+                    search_page([self.latin]), {"p0": initial}, search_page([updated]), {"p0": changed}]):
+                self.assertIn(LATIN, publisher.competing_batch_paths(state))
+                paths = publisher.competing_batch_paths(state)
+                self.assertNotIn(LATIN, paths)
+                self.assertIn(A354457, paths)
+
+    def test_incomplete_or_malformed_file_payload_defers(self):
+        row = file_list(self.latin, LATIN_BATCH)
+        row["files"] = None
+        with mock.patch.object(publisher, "publisher_graphql", side_effect=[search_page([self.latin]), {"p0": row}]):
+            with self.assertRaises(publisher.Unavailable):
+                publisher.competing_batch_paths({})
+
+    def test_rechecked_candidates_from_conflicting_starter_exclude_both_paths(self):
+        paths = [f"proofs/clean-{n}.lean" for n in range(18)] + [LATIN, A172125, A354457]
+        contents = {path: path.encode() for path in paths}
+        blob = lambda data: hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        files = {path: blob(raw) for path, raw in contents.items()}
+        starter = {"branch": "oma/batch-old", "head": "b" * 40, "base": "c" * 40,
+                   "files": files, "published": True, "status": "ready", "next_attempt": 0}
+        state = {"batches": {}, "receipts": {}, "external_prs": {}}
+        upstream = {"head": "c" * 40, "files": {}}
+        args = SimpleNamespace(math_work=None, oma=None, formal_conjectures=None, state_dir=None, dry_run=False)
+        with ExitStack() as stack:
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            patch("fetch_context", return_value=(None, {"targets": {}}, upstream))
+            patch("starter_batches", return_value=[starter])
+            patch("sync_fork_main", return_value={})
+            patch("own_open_paths", return_value=set())
+            patch("competing_batch_paths", return_value=set(LATIN_BATCH + OEIS_BATCH))
+            patch("existing_pr", return_value=None)
+            patch("checked_worker_candidates", return_value=[])
+            patch("archived_ready", return_value=[])
+            patch("git", side_effect=lambda *argv: next(contents[k] for k, oid in files.items() if oid == argv[-1]))
+            patch("earlier_paths", return_value={})
+            fresh = patch("fresh_checks", return_value={})
+            post = patch("create_pr")
+            publisher.publish(args, None, state)
+        self.assertEqual(starter["status"], "overlapping_pr")
+        self.assertEqual({r["path"] for r in fresh.call_args.args[4]}, set(paths) - {LATIN, A172125})
+        post.assert_not_called()
+
+    def test_late_competitor_after_fork_push_prevents_pr(self):
+        entry = {"branch": "oma/batch-test", "head": "b" * 40, "base": "c" * 40,
+                 "files": {A354457: "a" * 40}, "published": False, "status": "ready", "next_attempt": 0}
+        with ExitStack() as stack:
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            patch("existing_pr", return_value=None)
+            patch("fork_tip", side_effect=[None, entry["head"]])
+            patch("check_batch_inputs", return_value=True)
+            patch("tree", return_value={})
+            patch("earlier_paths", return_value={})
+            patch("worker_batch_authorized", return_value=True)
+            push = patch("run")
+            patch("competing_batch_paths", side_effect=[set(), {A354457}])
+            post = patch("create_pr")
+            publisher.consider_batch(None, None, {"head": entry["base"], "files": {}}, entry, None, {}, True)
+        post.assert_not_called()
+        push.assert_called_once()
+        self.assertEqual(entry["status"], "overlapping_pr")
+
+    def test_submission_gate_even_when_earliest_is_empty(self):
+        other_proofs = {f"proofs/clean-{n}.lean" for n in range(18)}
+        recovered = dict.fromkeys(other_proofs | {LATIN, A172125, A354457}, "a" * 40)
+        for files, blocked in [(recovered, True), ({A354457: "a" * 40}, False)]:
+            entry = {"branch": "oma/batch-test", "head": "b" * 40, "base": "c" * 40,
+                     "files": files, "published": True, "status": "ready", "next_attempt": 0}
+            accepted_pr = {"head": {"sha": entry["head"]}, "state": "open", "html_url": "https://example.com/pr/1"}
+            with self.subTest(blocked=blocked), ExitStack() as stack:
+                def patch(name, **kwargs):
+                    return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+                patch("existing_pr", return_value=None)
+                patch("fork_tip", return_value=entry["head"])
+                patch("check_batch_inputs", return_value=True)
+                patch("tree", return_value={})
+                patch("earlier_paths", return_value={})
+                patch("worker_batch_authorized", return_value=True)
+                patch("write_json")
+                patch("competing_batch_paths", return_value=set(LATIN_BATCH + OEIS_BATCH))
+                post = patch("create_pr", return_value=accepted_pr)
+                result = publisher.consider_batch(None, None, {"head": entry["base"], "files": {}},
+                                                  entry, None, {}, True)
+                self.assertEqual(result, not blocked)
+                self.assertEqual(post.call_count, int(not blocked))
+                self.assertEqual(entry["status"], "overlapping_pr" if blocked else "open")
+
+
+if __name__ == "__main__":
+    main()

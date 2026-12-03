@@ -3,28 +3,28 @@
   "worker_id": "w08",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w08",
-  "updated_at": "2026-12-03T08:25:39Z",
+  "updated_at": "2026-12-03T08:43:59Z",
   "active_target": "oeis-a354457",
-  "status": "official_checked_publisher_batch_deconfliction_fix_in_progress",
+  "status": "official_checked_publisher_fix_merged_deployment_pending",
   "active_run": {
-    "expires_at": "2026-12-03T09:50:35Z",
-    "heartbeat_at": "2026-12-03T08:20:35Z",
+    "expires_at": "2026-12-03T10:00:21Z",
+    "heartbeat_at": "2026-12-03T08:30:21Z",
     "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
     "started_at": "2026-12-03T06:58:09Z",
     "target": "oeis-a354457",
     "target_generation": 1,
     "worker": "w08",
     "worker_generation": 11,
-    "control_head": "0c5c34ae5cef55adcf28c35c75c92db60377f216",
-    "revision": 997,
+    "control_head": "ebb6936692930764166c4e94150d848c0ef6ff6d",
+    "revision": 1024,
     "readback_confirmed": true,
     "scope": "one-proof canonical batch publication"
   },
   "previous_checkpoint": {
-    "commit": "bc45167d0bda2d9f2653aa895cf2561bf4e1f6aa",
+    "commit": "bba6f8b7ef1f3a1bed52c0118e50d24eb6dda65f",
     "path": "research/math-fleet/workers/w08/STATE.json",
-    "preserved_exact_blob": "4c69d4382253312baa6185a38c3b2f380f27a864",
-    "history": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/history/previous-STATE-bc45167d.json"
+    "preserved_exact_blob": "041468174b8f7e4649f9496d98e9a54ed0e42af0",
+    "history": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/history/previous-STATE-bba6f8b7.json"
   },
   "completed_results": [
     {
@@ -608,9 +608,25 @@
     "same_run_raw_verdict": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/verdict.json",
     "automatic_publisher_marker_written": false,
     "publication_lane_transition": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publication-lane-transition.json",
-    "publisher_deconfliction_report": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publisher-deconfliction/report.json"
+    "publisher_deconfliction_report": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publisher-deconfliction/report.json",
+    "publisher_fix": {
+      "status": "merged_on_math_work_main_deployment_pending",
+      "pull_request": "https://github.com/tharunekam/math-work/pull/28",
+      "merge_commit": "353f0ad71e3594f3a9806bb2c31fe49398880d32",
+      "checked_head": "0dcc311edc80a7f76568cf3cda7eebf78713b356",
+      "receipt": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publisher-deconfliction/fix/merge-and-deployment.json",
+      "installed_mac_publisher_confirmation": null
+    },
+    "scout_archive": {
+      "manifest": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/ARCHIVE-MANIFEST.json",
+      "grid": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/scouting/grid/receipt.json",
+      "numeric_source_verification": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/scouting/grid/input-extraction.json",
+      "historical": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/scouting/historical/w08-recovery-seven.json",
+      "site_route": "research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/scouting/site-route/readiness.json",
+      "new_target_claimed": false
+    }
   },
-  "next_action": "Finish the reviewed all-author batch occupancy fix or obtain an explicit safe one-file publisher takeover. Preserve the known competing files and hold marker/release until the deployed publisher honors them; then transfer and track actual canonical CI and landing.",
+  "next_action": "Hold the A354457 marker and release until the signed-in macOS publisher confirms the merged all-author batch check on its installed copy and dry run. The foreground owner retains the existing lease. Continue tracking canonical submission and merge after publisher pickup.",
   "repository": "tharunekam/math-work",
   "historical_results_note": "Pre-existing result entries are preserved as historical records. A fork merge or research merge is not canonical acceptance; this run claims no new canonical merge."
 }

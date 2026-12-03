@@ -1,0 +1,27 @@
+{
+  "reviewer": "fleet_guide_audit",
+  "timestamp_utc": "2026-12-03T08:36:06.400983+00:00",
+  "type": "Independent final test-only review supplement",
+  "previous_unchanged_review": {
+    "file": "independent-publisher-fix-review.json",
+    "sha256": "8345b3d7dd1f905f52ea7e275fe21e5711342ee2732cf623e3b6946e3e544a24"
+  },
+  "implementation": {
+    "git_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+    "sha256": "afdfa861132b9cd54315240ec8d650e112bf764cc0983f0c337cbb23c2006be4",
+    "unchanged_since_prior_review": true
+  },
+  "tests": {
+    "previous_blob": "078c4540eb7c9e79df9433b497985b11b2d39d18",
+    "final_blob": "5cf1dc222ea80cc06b1980a86d936bcedee28c7e",
+    "final_sha256": "c3dcc9c7da517651d4306fa534cbf6b9a6c56d35f7ee984b1f0835f3213954d5",
+    "exact_delta": "One assertion in test_other_batch_by_same_owner_still_reserves_the_path expanded to capture the reserved paths and test a different ready branch. That branch is marked overlapping_pr and create_pr is never called. The original active-branch reconciliation assertion remains. Reversing only that block reproduced the prior file blob."
+  },
+  "independent_rerun": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s publisher-fix/tests -v",
+    "tests": 11,
+    "exit": 0,
+    "result": "pass"
+  },
+  "scope": "No live GraphQL, macOS deployment, or publication claimed."
+}

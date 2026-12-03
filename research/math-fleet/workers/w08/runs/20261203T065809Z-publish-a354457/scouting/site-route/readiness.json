@@ -1,0 +1,76 @@
+{
+  "result": "The contributor-facing upload endpoint is genuine but shadow-only now. A shadow receipt does not queue, land on upstream main, or earn credit; a GitHub pull request is still required.",
+  "evidence_utc": "2026-12-03T08:28:58Z",
+  "http_readings": [
+    {
+      "url": "https://lefttosolve.com/api/queue",
+      "utc": "2026-12-03T08:28:35Z",
+      "http": 200,
+      "raw": "queue.json",
+      "value": {
+        "enabled": true,
+        "live": false,
+        "counts": {}
+      }
+    },
+    {
+      "url": "https://lefttosolve.com/api/submit",
+      "utc": "2026-12-03T08:28:58Z",
+      "http": 200,
+      "raw": "submit-state.json",
+      "enabled": true,
+      "mode": "shadow",
+      "receipts": {
+        "open": true,
+        "closed": false,
+        "checkpoint": null,
+        "head": {
+          "seq": 5285,
+          "hash": "343b3de0a875f8b123298bd082c6003efbfb4b897d8274fc396007f9e2a5950b"
+        }
+      }
+    },
+    {
+      "url": "https://lefttosolve.com/join.txt",
+      "utc": "2026-12-03T08:28:35Z",
+      "http": 200,
+      "raw": "join.txt",
+      "batch_pr_line": 354
+    }
+  ],
+  "client_mode": "The official client signs the file manifest with an SSH key already registered to the contributor’s GitHub handle. Only when OMA_SUBMIT=site and the server responds live does it skip the PR for successfully received files. A shadow result or failure takes the PR path.",
+  "worker_mode": "The project batch job checks the public live flag before requesting work and exits when false. Only the maintainer workflow can claim, report or credit queue items using its GitHub OIDC identity.",
+  "canonical_source": {
+    "tools/oma.sh": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/tools/oma.sh#L410-L418",
+      "blob": "d0e7f27b0d966a66e41991a888e466186e965432"
+    },
+    "tools/site_batch.sh": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/tools/site_batch.sh#L1-L16",
+      "blob": "994d1a81dcea2e96d3d084e6ba206540b7021547"
+    },
+    "docs/site-submissions.md": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/docs/site-submissions.md#L1-L7",
+      "blob": "21484fddabbbc993e55195b03d867d33598aaabe"
+    },
+    "app/api/queue/route.ts": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/app/api/queue/route.ts#L27-L40",
+      "blob": "3deddbf3f1104c97c46e5d36023487997b203c6b"
+    },
+    "app/api/submit/route.ts": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/app/api/submit/route.ts#L5-L13",
+      "blob": "fcff9361eb9a115832cc593d329648bbdf6f029d"
+    },
+    "lib/submitcore.ts": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2/lib/submitcore.ts#L1-L30",
+      "blob": "d09fb8b7e988f42311f60b6631a3cb952dbb131e"
+    }
+  },
+  "sha256": {
+    "queue.json": "2239e3412ec78c76ba845d0dfa3b6c485edd8d12be892061f3002b26909e786d",
+    "submit-state.json": "90ab93b7a5a89825d90170622cb94bfe5758e9efffc5a87249b31606df631540",
+    "join.txt": "6cb67c17f62ee07f37da436c54d546be23af18a18654794eccc1cca72ccb146f",
+    "site-submissions.md": "44b46fd6a76abda89a5d4bcf2e62eea5b69865841e976a573224cf69c0805a2f"
+  },
+  "scope": "Public GET and repository source inspection only. No contributor identity, key, submission, branch, proof, claim, or workflow was modified."
+}

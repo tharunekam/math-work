@@ -1,0 +1,972 @@
+#!/usr/bin/env python3
+"""Publish and reconcile verified math-work batches with Left to Solve."""
+
+import argparse
+import datetime as dt
+import fcntl
+import hashlib
+import json
+import os
+import plistlib
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+
+OWNER = "tharunekam"
+MATH_WORK = f"{OWNER}/math-work"
+FORK = f"{OWNER}/open-math-agents"
+UPSTREAM = "lefttosolve2/open-math-agents"
+SITE = "https://lefttosolve.com"
+CONTROL = "research/math-fleet/CONTROL.json"
+RECOVERY = "verification/oma-recovery-20261203"
+READY = "verification/oma-publication/ready.json"
+STATE_REF = "refs/remotes/oma-publisher"
+RECHECK = {"partially_landed", "earlier_pr", "upstream_inputs_changed", "upstream_target_changed",
+           "overlapping_pr", "worker_handoff_changed"}
+SOURCE_PATH = re.compile(r"(?:proofs|reductions|statements)/[A-Za-z0-9_.'-]{1,200}\.lean")
+WORKER = re.compile(r"w(?:0[1-9]|10)")
+GIT_SHA = re.compile(r"[0-9a-f]{40}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
+BATCH_REF = re.compile(r"oma/batch-[A-Za-z0-9-]{1,80}")
+LABEL = "com.tharunekam.math-work-publisher"
+INTERVAL = 1800
+CHECKS_PER_RUN = 6
+
+
+class Unavailable(Exception):
+    """An external operation failed or did not establish its result."""
+
+
+def timestamp():
+    return dt.datetime.now(dt.UTC).isoformat()
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def write_json(path, value):
+    with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False) as out:
+        json.dump(value, out, indent=2, sort_keys=True)
+        out.write("\n")
+        temporary = Path(out.name)
+    os.replace(temporary, path)
+
+
+def run(*args, cwd=None, data=None, env=None, timeout=60, required=True):
+    try:
+        result = subprocess.run(args, cwd=cwd, input=data, env=env, capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        raise Unavailable(f"{args[0]} timed out") from exc
+    if required and result.returncode:
+        message = result.stderr.decode("utf-8", "replace")
+        status = re.search(r"(?:HTTP\)?\s+|returned error: )(\d{3})", message)
+        if status:
+            cause = f"HTTP {status[1]}"
+        elif "commit_refs_rules" in message:
+            cause = "commit_refs_rules"
+        else:
+            cause = f"exit {result.returncode}"
+        raise Unavailable(f"{args[0]} {args[1]} returned {cause}")
+    return result
+
+
+def git(repo, *args, **kwargs):
+    return run("git", "-C", str(repo), *args, **kwargs).stdout
+
+
+def git_text(repo, *args, **kwargs):
+    return git(repo, *args, **kwargs).decode().strip()
+
+
+def gh_json(*args):
+    value = json.loads(run("gh", "api", *args, timeout=35).stdout)
+    return value
+
+
+def repo_json(repo, revision, path):
+    return json.loads(git(repo, "show", f"{revision}:{path}"))
+
+
+def checkout_commit(repo, revision):
+    return git_text(repo, "rev-parse", f"{revision}^{{commit}}")
+
+
+def tree(repo, revision, paths=()):
+    entries = git(repo, "ls-tree", "-r", "-z", revision, "--", *paths).split(b"\0")
+    result = {}
+    for entry in filter(None, entries):
+        meta, name = entry.split(b"\t", 1)
+        mode, kind, oid = meta.split()
+        if mode in (b"100644", b"100755") and kind == b"blob":
+            result[name.decode()] = oid.decode()
+    return result
+
+
+def git_blob(repo, commit, path):
+    return git(repo, "show", f"{commit}:{path}")
+
+
+def fork_tip(repo, branch):
+    lines = git_text(repo, "ls-remote", "--refs", "origin", f"refs/heads/{branch}", timeout=35).splitlines()
+    if not lines:
+        return None
+    fields = lines[0].split()
+    if len(lines) != 1 or len(fields) != 2 or fields[1] != f"refs/heads/{branch}" or not GIT_SHA.fullmatch(fields[0]):
+        raise Unavailable("fork ref lookup returned an unexpected result")
+    return fields[0]
+
+
+def existing_pr(branch):
+    result = gh_json("--method", "GET", f"repos/{UPSTREAM}/pulls",
+                     "-f", "state=all", "-f", "base=main", "-f", f"head={OWNER}:{branch}")
+    if not isinstance(result, list) or len(result) > 1:
+        raise Unavailable("upstream returned an ambiguous PR list")
+    if not result:
+        return None
+    return validate_pr(result[0], branch)
+
+
+def validate_pr(pr, branch):
+    if (pr["head"]["ref"] != branch or pr["base"]["ref"] != "main"
+            or pr["user"]["login"].lower() != OWNER or pr["head"]["repo"] is None
+            or pr["head"]["repo"]["full_name"].lower() != FORK
+            or pr["base"]["repo"]["full_name"].lower() != UPSTREAM
+            or not re.fullmatch(rf"https://github\.com/{UPSTREAM}/pull/[1-9][0-9]*", pr["html_url"])):
+        raise Unavailable("upstream PR does not match the fork, branch, and author")
+    return pr
+
+
+def earlier_paths(paths):
+    occupied = {}
+    files = sorted(paths)
+    for cursor in range(0, len(files), 18):
+        group = files[cursor:cursor + 18]
+        response = json.loads(run("curl", "--silent", "--show-error", "--fail", "--max-time", "15", "--get",
+                                 f"{SITE}/api/pending", "--data-urlencode", "view=earliest",
+                                 "--data-urlencode", f"by={OWNER}", "--data-urlencode", "paths=" + ",".join(group),
+                                 timeout=18).stdout)
+        rows = response.get("earliest")
+        if not isinstance(rows, dict):
+            raise Unavailable("Left to Solve did not provide an exact-path priority lookup")
+        for path, row in rows.items():
+            matches = [entry for entry in group if path == entry or path.lower() == Path(entry).stem.lower()]
+            if (not matches or not isinstance(row, dict) or type(row.get("pr")) is not int
+                    or row["pr"] < 1 or not isinstance(row.get("by"), str) or not row["by"]):
+                raise Unavailable("Left to Solve returned an invalid priority entry")
+            if row["by"].lower() != OWNER:
+                occupied.update({entry: row["pr"] for entry in matches})
+    return occupied
+
+
+def batch_diff(repo, base, head):
+    changed = git_text(repo, "diff", "--name-status", "--no-renames", f"{base}...{head}").splitlines()
+    paths = {}
+    for row in changed:
+        change, path = row.split("\t", 1)
+        if change not in {"A", "M"} or not SOURCE_PATH.fullmatch(path) or (change == "M" and not path.startswith("proofs/")):
+            raise Unavailable("batch contains a change outside the Lean submission files")
+        paths[path] = change
+    entries = tree(repo, head, sorted(paths)) if paths else {}
+    if set(entries) != set(paths) or not 0 < len(paths) <= 200:
+        raise Unavailable("batch file inventory is incomplete")
+    return entries
+
+
+def starter_batches(math_work, oma, main):
+    first = repo_json(math_work, main, f"{RECOVERY}/manifest.json")["upstream_batch"]
+    second = repo_json(math_work, main, f"{RECOVERY}/followup/manifest.json")["submission"]
+    specs = (
+        (first["fork_branch"], first["head_sha"], first["base_sha"], f"{RECOVERY}/upstream-pr.md", first["proof_count"]),
+        (second["fork_branch"], second["fork_head"], second["canonical_base"], f"{RECOVERY}/followup/upstream-pr.md", len(second["files"])),
+    )
+    for branch, head, base, body_path, count in specs:
+        if not BATCH_REF.fullmatch(branch) or not all(GIT_SHA.fullmatch(sha) for sha in (base, head)):
+            raise Unavailable("invalid archived fork batch")
+        files = batch_diff(oma, base, head)
+        if len(files) != count:
+            raise Unavailable("archived batch count does not match its Git tree")
+        body = git_blob(math_work, main, body_path).decode()
+        yield {"branch": branch, "head": head, "base": base, "files": files, "status": "ready",
+               "title": f"[batch] {count} verified Lean files from the recovery archive", "body": body,
+               "published": True, "next_attempt": 0}
+
+
+def record_status(batch, upstream_files, pr):
+    landed = sum(upstream_files.get(path) == oid for path, oid in batch["files"].items())
+    batch.update(landed=landed, checked_at=timestamp())
+    if pr:
+        batch["pr"] = pr["html_url"]
+        if pr["head"]["sha"] != batch["head"]:
+            batch["status"] = "pr_head_changed"
+            return False
+        batch["status"] = "open" if pr["state"] == "open" else "closed"
+        if landed == len(batch["files"]):
+            batch["status"] = "landed"
+        return False
+    if landed == len(batch["files"]):
+        batch["status"] = "landed"
+        return False
+    if landed:
+        if batch["status"] not in RECHECK:
+            batch["status"] = "partially_landed"
+        return False
+    return True
+
+
+def receipt_location(url):
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.netloc != "github.com":
+        raise ValueError("official receipt must have an immutable math-work URL")
+    match = re.fullmatch(r"/tharunekam/math-work/blob/([a-f0-9]{40})/(.+)", parsed.path)
+    if not match:
+        raise ValueError("official receipt must have an immutable math-work URL")
+    path = unquote(match[2])
+    if Path(path).is_absolute() or ".." in Path(path).parts:
+        raise ValueError("invalid receipt path")
+    return match[1], path
+
+
+def accepted_receipt(raw, path):
+    receipt = json.loads(raw)
+    if receipt.get("file") != path or receipt.get("verdict") != "accepted":
+        raise ValueError("official checker receipt does not accept the exact target")
+    return receipt
+
+
+def target_reserved(entry):
+    intent = entry.get("publish_intent") or {}
+    lease = entry.get("lease") or {}
+    return intent.get("state") == "authorized" or (
+        lease.get("expires_at") is not None
+        and dt.datetime.fromisoformat(lease["expires_at"]) > dt.datetime.now(dt.UTC)
+    )
+
+
+def opted_in(math_work, worker, folder, path, digest):
+    head = f"{STATE_REF}/workers/{worker}"
+    handoff = f"{folder}/publisher-ready.json"
+    if not tree(math_work, head, [handoff]):
+        return False
+    marker = repo_json(math_work, head, handoff)
+    return marker.get("path") == path and marker.get("sha256") == digest
+
+
+def checked_worker_candidates(math_work, control):
+    """Read durable official-check handoffs after the worker releases its lease."""
+    for target, entry in sorted(control["targets"].items()):
+        record = entry.get("record") or {}
+        worker = record.get("owner", "")
+        if record.get("stage") != "official_checked" or not isinstance(worker, str) or not WORKER.fullmatch(worker):
+            continue
+        if target_reserved(entry):
+            continue
+        evidence = record["evidence"]
+        artifact = evidence["artifact"]
+        official = evidence["official_local"]
+        review = evidence["independent_review"]
+        path, digest = artifact["path"], artifact["proof_sha256"]
+        if path != f"proofs/{target}.lean" or not SOURCE_PATH.fullmatch(path) or not DIGEST.fullmatch(digest):
+            continue
+        if (official.get("verdict") != "accepted" or official.get("proof_sha256") != digest
+                or official.get("head_sha") != artifact.get("head_sha") or review.get("verdict") != "pass"
+                or review.get("proof_sha256") != digest
+                or not review.get("reviewer_id") or review["reviewer_id"] == worker):
+            continue
+        worker_root = f"research/math-fleet/workers/{worker}/runs"
+        try:
+            revision, receipt_path = receipt_location(official.get("verdict_ref") or official["report_ref"])
+            if not receipt_path.startswith(worker_root + "/"):
+                continue
+            accepted_receipt(git_blob(math_work, revision, receipt_path), path)
+            run_folder = Path(receipt_path).relative_to(worker_root)
+            if len(run_folder.parts) < 2:
+                continue
+            folder = f"{worker_root}/{run_folder.parts[0]}"
+            if not opted_in(math_work, worker, folder, path, digest):
+                continue
+            choices = tree(math_work, revision, [folder])
+            for local_path, oid in choices.items():
+                if not local_path.endswith(".lean"):
+                    continue
+                raw = git(math_work, "cat-file", "blob", oid)
+                if sha256(raw) == digest:
+                    yield {"path": path, "source": raw, "digest": digest, "worker": worker,
+                           "folder": folder, "receipt_commit": revision}
+                    break
+        except (Unavailable, ValueError, KeyError):
+            # Older reports may live on the former fork. Their bytes need an
+            # explicit archived handoff before the scheduler can publish them.
+            continue
+
+
+def archived_ready(math_work, main):
+    if not tree(math_work, main, [READY]):
+        return
+    for entry in repo_json(math_work, main, READY)["files"]:
+        path = entry["path"]
+        source = entry["source"]
+        receipt_path = entry["receipt"]
+        digest = entry["sha256"]
+        for name in (source, receipt_path):
+            p = Path(name)
+            if not name.startswith("verification/oma-publication/") or ".." in p.parts:
+                raise ValueError("archived submission data must stay under verification/oma-publication")
+        if not SOURCE_PATH.fullmatch(path) or not DIGEST.fullmatch(digest):
+            raise ValueError("invalid archived submission")
+        raw = git_blob(math_work, main, source)
+        receipt = git_blob(math_work, main, receipt_path)
+        if sha256(raw) != digest or sha256(receipt) != entry["receipt_sha256"]:
+            raise ValueError("archive proof or receipt changed")
+        accepted_receipt(receipt, path)
+        yield {"path": path, "source": raw, "digest": digest, "worker": None,
+               "receipt_commit": main}
+
+
+def make_checker(oma, canonical, folder):
+    paths = ["tools", "data", "reductions", "statements"]
+    if git_text(oma, "ls-tree", canonical, "--", "content/proposals"):
+        paths.append("content/proposals")
+    # Write a tar file once when there is eligible new work. Background checks
+    # never switch a working tree or execute code from a worker branch.
+    archive = folder / "canonical.tar"
+    run("git", "-C", str(oma), "archive", "--format=tar", f"--output={archive}", canonical, *paths, timeout=75)
+    project = folder / "checker"
+    project.mkdir()
+    with tarfile.open(archive) as data:
+        data.extractall(project, filter="data")
+    archive.unlink()
+    return project
+
+
+def fresh_checks(oma, upstream, state_dir, formal, requested, receipts):
+    if not requested:
+        return {}
+    accepted = {}
+    with tempfile.TemporaryDirectory(dir=state_dir, prefix="check-") as tmp:
+        scratch = Path(tmp)
+        checker = make_checker(oma, upstream["head"], scratch)
+        for candidate in requested[:CHECKS_PER_RUN]:
+            path, raw, digest = candidate["path"], candidate["source"], candidate["digest"]
+            src = checker / path
+            src.parent.mkdir(parents=True, exist_ok=True)
+            if path in upstream["files"]:
+                old = scratch / "incumbent.lean"
+                old.write_bytes(git_blob(oma, upstream["head"], path))
+                src.write_bytes(raw)
+                if not path.startswith("proofs/") or not run(sys.executable, "-I", "tools/prooflen.py", str(old), str(src),
+                                                            cwd=checker).stdout.startswith(b"shorter "):
+                    receipts[digest] = {"path": path, "status": "upstream_incumbent", "base": upstream["head"],
+                                        "incumbent": upstream["files"][path]}
+                    src.write_bytes(old.read_bytes())
+                    continue
+            else:
+                src.write_bytes(raw)
+            verdict_path = scratch / "verdict.json"
+            verdict_path.unlink(missing_ok=True)
+            environment = dict(os.environ)
+            for key in tuple(environment):
+                if key.startswith(("GH_", "GITHUB_", "OMA_")):
+                    del environment[key]
+            environment["OMA_FC"] = str(formal)
+            with (formal / "runtime.lock").open("a") as runtime_lock:
+                try:
+                    fcntl.flock(runtime_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError as exc:
+                    raise Unavailable("the Lean runtime is busy") from exc
+                result = run("bash", "tools/check.sh", path, str(verdict_path), cwd=checker,
+                             env=environment, timeout=3100, required=False)
+            if not verdict_path.is_file():
+                raise Unavailable("the official checker did not produce a verdict")
+            verdict = json.loads(verdict_path.read_bytes())
+            status = verdict["verdict"]
+            if result.returncode == 0:
+                accepted_receipt(verdict_path.read_bytes(), path)
+                if sha256(src.read_bytes()) != digest:
+                    raise Unavailable("the source changed during the official check")
+                accepted[path] = candidate
+            receipts[digest] = {"path": path, "status": status, "base": upstream["head"],
+                                "reason": verdict.get("reason"),
+                                "next_attempt": int(time.time()) + (7200 if status == "rejected" else INTERVAL)}
+            (state_dir / "receipts").mkdir(exist_ok=True)
+            write_json(state_dir / "receipts" / f"{digest}.json", verdict)
+            if status != "accepted":
+                if path in upstream["files"]:
+                    src.write_bytes(git_blob(oma, upstream["head"], path))
+                else:
+                    src.unlink()
+    return accepted
+
+
+def prepare_batch(oma, base, accepted, state_dir):
+    keys = {path: row["digest"] for path, row in accepted.items()}
+    key = sha256(json.dumps([base, keys], sort_keys=True).encode())
+    branch = f"oma/batch-fleet-{key[:24]}"
+    with tempfile.TemporaryDirectory(dir=state_dir, prefix="index-") as tmp:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp) / "index"))
+        git(oma, "read-tree", base, env=env)
+        files = {}
+        for path, row in sorted(accepted.items()):
+            blob = git_text(oma, "hash-object", "-w", "--stdin", data=row["source"])
+            git(oma, "update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=env)
+            files[path] = blob
+        tree_sha = git_text(oma, "write-tree", env=env)
+        title = f"[batch] {len(files)} verified math-work Lean files"
+        head = git_text(oma, "commit-tree", tree_sha, "-p", base, "-m", title)
+    if batch_diff(oma, base, head) != files:
+        raise Unavailable("prepared branch differs from the checked files")
+    git(oma, "update-ref", f"refs/oma-publisher/{branch}", head)
+    body = "Agent: Codex\n\nThese files passed the official local checker.\n\n"
+    body += "| File | Problem | Lease |\n|---|---|---|\n"
+    body += "\n".join(f"| `{path}` | {SITE}/p/{Path(path).stem} | none |" for path in files) + "\n"
+    return {"branch": branch, "base": base, "head": head, "files": files, "title": title,
+            "body": body, "published": False, "next_attempt": 0,
+            "worker_sources": {path: {"worker": row["worker"], "digest": row["digest"], "folder": row["folder"]}
+                               for path, row in accepted.items() if row["worker"]}}
+
+
+def check_batch_inputs(oma, upstream, batch):
+    # Source files are checked against an exact upstream snapshot. Preserve
+    # imported reduction definitions and the checker inputs while retrying.
+    proof_inputs = {"tools/check.sh", "tools/lint.py", "tools/oma_stage.lean",
+                    "tools/oma_audit.lean", "tools/step-disproofs-enabled", "data/catalog.json"}
+    for path in batch["files"]:
+        target = path.split("/", 1)[1][:-5]
+        pieces = target.split(".")
+        proof_inputs.update(f"reductions/{'.'.join(pieces[:i])}.lean"
+                            for i in range(2, len(pieces) + 1) if re.fullmatch(r"R[0-9]+", pieces[i - 1]))
+        proof_inputs.add(f"statements/{target.split('.R')[0]}.lean")
+    changed = git_text(oma, "diff", "--name-only", batch["base"], upstream, "--", *sorted(proof_inputs))
+    return not changed
+
+
+def create_pr(batch):
+    data = json.dumps({"title": batch["title"], "body": batch["body"], "base": "main",
+                       "head": f"{OWNER}:{batch['branch']}"}).encode()
+    pr = json.loads(run("gh", "api", "--method", "POST", f"repos/{UPSTREAM}/pulls",
+                        "--input", "-", data=data, timeout=35).stdout)
+    return validate_pr(pr, batch["branch"])
+
+
+def failure(batch, error):
+    failures = batch.get("failures", 0) + 1
+    batch.update(status="retry", failures=failures, error=str(error),
+                 next_attempt=int(time.time()) + min(4 * 3600, INTERVAL * (2 ** min(failures - 1, 3))))
+
+
+def worker_batch_authorized(math_work, entry):
+    sources = entry.get("worker_sources", {})
+    git(math_work, "fetch", "--no-tags", "--no-write-fetch-head", "origin",
+        f"+refs/heads/math-fleet-control:{STATE_REF}/control", timeout=45)
+    control = repo_json(math_work, f"{STATE_REF}/control", CONTROL)
+    locations = {f"+refs/heads/research/math-fleet/{item['worker']}:{STATE_REF}/workers/{item['worker']}"
+                 for item in sources.values()}
+    if locations:
+        git(math_work, "fetch", "--no-tags", "--no-write-fetch-head", "origin", *sorted(locations), timeout=45)
+    for path in entry["files"]:
+        target = control["targets"].get(Path(path).stem, {})
+        if target_reserved(target):
+            return False
+        source = sources.get(path)
+        if source is None:
+            continue
+        record = target.get("record") or {}
+        artifact = (record.get("evidence") or {}).get("artifact") or {}
+        if (record.get("stage") != "official_checked" or record.get("owner") != source["worker"]
+                or artifact.get("proof_sha256") != source["digest"]
+                or not opted_in(math_work, source["worker"], source["folder"], path, source["digest"])):
+            return False
+    return True
+
+
+def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_submit, open_paths=()):
+    branch, head = entry["branch"], entry["head"]
+    pr = existing_pr(branch)
+    if not record_status(entry, upstream["files"], pr):
+        return False
+    if entry["status"] in RECHECK:
+        return False
+    if not allow_submit or entry["next_attempt"] > time.time():
+        return False
+    if open_paths and set(entry["files"]).intersection(open_paths):
+        entry["status"] = "overlapping_pr"
+        return False
+    tip = fork_tip(oma, branch)
+    if tip is not None and tip != head:
+        entry["status"] = "fork_head_changed"
+        return False
+    if tip is None and entry["published"]:
+        entry["status"] = "fork_head_missing"
+        return False
+    if not check_batch_inputs(oma, upstream["head"], entry):
+        entry["status"] = "upstream_inputs_changed"
+        return False
+    # A different proof occupying a file added by this branch needs a new
+    # comparison and check. Existing shorter replacements use their base.
+    before = tree(oma, entry["base"], sorted(entry["files"]))
+    if any(upstream["files"].get(path) != before.get(path) for path in entry["files"]):
+        entry["status"] = "upstream_target_changed"
+        return False
+    competitors = earlier_paths(entry["files"])
+    if competitors:
+        entry.update(status="earlier_pr", earlier=competitors)
+        return False
+    if not worker_batch_authorized(math_work, entry):
+        entry["status"] = "worker_handoff_changed"
+        return False
+    # A worker check or provider retry may have taken minutes. Refresh all
+    # authors' open batches before publishing the ref, and again after a push.
+    if set(entry["files"]).intersection(competing_batch_paths(state)):
+        entry["status"] = "overlapping_pr"
+        return False
+    if tip is None:
+        result = run("git", "-C", str(oma), "push", "origin", f"{head}:refs/heads/{branch}",
+                     timeout=65, required=False)
+        if fork_tip(oma, branch) != head:
+            message = result.stderr.decode("utf-8", "replace")
+            reason = "commit_refs_rules" if "commit_refs_rules" in message else f"exit {result.returncode}"
+            raise Unavailable(f"fork push did not publish the checked head ({reason})")
+        entry["published"] = True
+        if not worker_batch_authorized(math_work, entry):
+            entry["status"] = "worker_handoff_changed"
+            return False
+        pr = existing_pr(branch)
+        if pr:
+            record_status(entry, upstream["files"], pr)
+            return False
+        if set(entry["files"]).intersection(competing_batch_paths(state)):
+            entry["status"] = "overlapping_pr"
+            return False
+    entry.update(status="checking_pr_response", next_attempt=int(time.time()) + INTERVAL)
+    write_json(state_file, state)
+    try:
+        pr = create_pr(entry)
+    except (Unavailable, ValueError, KeyError) as error:
+        failure(entry, error)
+        try:
+            pr = existing_pr(branch)
+        except Unavailable:
+            return True
+        if not pr:
+            return True
+    record_status(entry, upstream["files"], pr)
+    entry.pop("error", None)
+    entry.pop("earlier", None)
+    return True
+
+
+def recheck_candidates(oma, batches):
+    for batch in batches:
+        if batch["status"] not in RECHECK:
+            continue
+        for path, oid in batch["files"].items():
+            raw = git(oma, "cat-file", "blob", oid)
+            source = batch.get("worker_sources", {}).get(path, {})
+            if not source:
+                yield {"path": path, "source": raw, "digest": sha256(raw), "worker": None}
+
+
+# The site's earliest-path service covers single-file filings. Upstream's
+# batch_pr.sh also consults the paths changed by all authors' open [batch] PRs, including a different batch from this account.
+BATCH_FIELDS = """
+    id number title state createdAt updatedAt baseRefName baseRefOid headRefOid changedFiles
+    repository { nameWithOwner } author { login }
+"""
+BATCH_SEARCH = """
+    query($filter: String!, $cursor: String) {
+      search(query: $filter, type: ISSUE, first: 100, after: $cursor) {
+        issueCount pageInfo { endCursor hasNextPage }
+        nodes { ... on PullRequest { %s } }
+      }
+    }
+""" % BATCH_FIELDS
+
+
+def publisher_graphql(query, **variables):
+    params = [arg for name, value in variables.items() if value is not None
+              for arg in ("-f", f"{name}={value}")]
+    response = gh_json("graphql", "-f", f"query={query}", *params)
+    if response.get("errors") or not isinstance(response.get("data"), dict):
+        raise Unavailable("GitHub did not complete the open-batch lookup")
+    return response["data"]
+
+
+def open_competing_batches():
+    # Search caps each filter at 1,000 results. Split dense creation-time
+    # windows before paginating; both halves are inclusive and disjoint.
+    def date(seconds):
+        return dt.datetime.fromtimestamp(seconds, dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    windows = [(0, int(time.time()))]
+    batches, seen = {}, set()
+    initial_count = None
+    while windows:
+        start, end = windows.pop()
+        query = (f'repo:{UPSTREAM} is:pr is:open base:main in:title "[batch]" '
+                 f'created:{date(start)}..{date(end)} sort:created-asc')
+        page = publisher_graphql(BATCH_SEARCH, filter=query)["search"]
+        count = page["issueCount"]
+        if type(count) is not int or count < 0 or not isinstance(page.get("nodes"), list):
+            raise Unavailable("invalid GitHub open-batch search response")
+        if initial_count is None:
+            initial_count = count
+        if count > 1000:
+            if not page["nodes"]:
+                raise Unavailable("GitHub omitted the oldest open batch in a crowded window")
+            first = int(dt.datetime.fromisoformat(page["nodes"][0]["createdAt"]).timestamp())
+            split = (max(start, first) + end) // 2
+            if split >= end:
+                raise Unavailable("GitHub search cannot cover this one-second batch window")
+            windows.extend([(split + 1, end), (start, split)])
+            continue
+        numbers, cursors = set(), set()
+        while True:
+            if page["issueCount"] != count or not isinstance(page["nodes"], list):
+                raise Unavailable("the open-batch inventory changed during pagination")
+            if type(page["pageInfo"]["hasNextPage"]) is not bool:
+                raise Unavailable("GitHub omitted open-batch pagination metadata")
+            for pr in page["nodes"]:
+                if (not pr or pr["state"] != "OPEN" or pr["baseRefName"] != "main"
+                        or pr["repository"]["nameWithOwner"].lower() != UPSTREAM):
+                    raise Unavailable("GitHub returned an unexpected open-batch listing")
+                number = pr["number"]
+                if number in seen:
+                    raise Unavailable("duplicate PR in the open-batch inventory")
+                seen.add(number)
+                numbers.add(number)
+                if re.match(r"^\s*\[batch\]", pr["title"], re.I):
+                    batches[number] = pr
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            cursor = page["pageInfo"]["endCursor"]
+            if not cursor or cursor in cursors or len(numbers) >= count:
+                raise Unavailable("GitHub returned incomplete open-batch pagination")
+            cursors.add(cursor)
+            page = publisher_graphql(BATCH_SEARCH, filter=query, cursor=cursor)["search"]
+        if len(numbers) != count:
+            raise Unavailable("GitHub returned an incomplete open-batch inventory")
+    if len(seen) != initial_count:
+        raise Unavailable("open-batch count changed between creation-time windows")
+    return batches
+
+
+def batch_identity(pr):
+    # This is the base OID on the PR. Reading the live main ref here would
+    # invalidate thousands of still-identical PR inventories on every merge.
+    if (not GIT_SHA.fullmatch(pr.get("baseRefOid") or "") or not GIT_SHA.fullmatch(pr.get("headRefOid") or "")
+            or not pr.get("updatedAt") or type(pr.get("changedFiles")) is not int or pr["changedFiles"] < 0):
+        raise Unavailable("GitHub omitted the revision or changed-file count of a batch")
+    return [pr["baseRefOid"], pr["headRefOid"], pr["updatedAt"], pr["changedFiles"]]
+
+
+def same_open_batch(expected, actual):
+    if (not actual or actual["id"] != expected["id"] or actual["number"] != expected["number"]
+            or actual["state"] != "OPEN" or actual["baseRefName"] != "main"
+            or actual["repository"]["nameWithOwner"].lower() != UPSTREAM
+            or batch_identity(actual) != batch_identity(expected)):
+        raise Unavailable("the open batch changed while its files were being read")
+
+
+def rest_batch_files(pr):
+    # REST includes the old path for renames. For large file lists, require
+    # every page and verify the PR revision again after the final page.
+    if pr["changedFiles"] > 3000:
+        raise Unavailable("open batch exceeds the GitHub file-list limit")
+    pages = gh_json("--paginate", "--slurp", "--method", "GET",
+                    f"repos/{UPSTREAM}/pulls/{pr['number']}/files", "-F", "per_page=100")
+    if not isinstance(pages, list) or any(not isinstance(page, list) for page in pages):
+        raise Unavailable("invalid open-batch file pagination")
+    files = [row for page in pages for row in page]
+    paths = {row["filename"] for row in files}
+    if len(paths) != len(files) or len(files) != pr["changedFiles"]:
+        raise Unavailable("incomplete open-batch file list")
+    for row in files:
+        if row["status"] == "renamed":
+            if not row.get("previous_filename"):
+                raise Unavailable("GitHub omitted the previous filename of a rename")
+            paths.add(row["previous_filename"])
+    query = "query($id: ID!) { node(id: $id) { ... on PullRequest { %s } } }" % BATCH_FIELDS
+    same_open_batch(pr, publisher_graphql(query, id=pr["id"])["node"])
+    return paths
+
+
+def competing_batch_paths(state):
+    try:
+        return collect_competing_batch_paths(state)
+    except (KeyError, AttributeError, IndexError, TypeError) as error:
+        raise Unavailable("GitHub returned malformed open-batch data") from error
+
+
+def collect_competing_batch_paths(state):
+    batches = open_competing_batches()
+    cache = state.setdefault("competing_batch_files", {})
+    missing = [pr for number, pr in batches.items()
+               if cache.get(str(number), {}).get("identity") != batch_identity(pr)]
+    # Fetch the common case in groups. Each response binds its file list and
+    # revision in the same PR object, avoiding one REST request per open batch.
+    for offset in range(0, len(missing), 20):
+        group = missing[offset:offset + 20]
+        nodes = " ".join(f"p{i}: node(id:{json.dumps(pr['id'])}) {{ ... on PullRequest {{ {BATCH_FIELDS}"
+                         " files(first:100) { totalCount pageInfo { hasNextPage } nodes { path changeType } } } }"
+                         for i, pr in enumerate(group))
+        result = publisher_graphql("query { " + nodes + " }")
+        for i, pr in enumerate(group):
+            row = result[f"p{i}"]
+            same_open_batch(pr, row)
+            files = row["files"]
+            if (files["totalCount"] != pr["changedFiles"] or not isinstance(files["nodes"], list)
+                    or type(files["pageInfo"]["hasNextPage"]) is not bool):
+                raise Unavailable("inconsistent open-batch changed-file count")
+            if files["pageInfo"]["hasNextPage"] or any(f["changeType"] == "RENAMED" for f in files["nodes"]):
+                paths = rest_batch_files(pr)
+            else:
+                paths = {f["path"] for f in files["nodes"]}
+                if len(paths) != pr["changedFiles"] or len(files["nodes"]) != len(paths):
+                    raise Unavailable("GitHub returned an incomplete open-batch file list")
+            cache[str(pr["number"])] = {
+                "identity": batch_identity(pr), "paths": sorted(path for path in paths if SOURCE_PATH.fullmatch(path)),
+            }
+    return {path for number in batches for path in cache[str(number)]["paths"]}
+
+
+def own_open_paths(math_work, archive_ref, state, active_batches):
+    result = gh_json("--method", "GET", "search/issues", "-f",
+                     f"q=repo:{UPSTREAM} is:pr is:open author:{OWNER} base:main",
+                     "-F", "per_page=100")
+    if result.get("incomplete_results") or result["total_count"] != len(result["items"]):
+        raise Unavailable("the upstream list of the owner's open PRs is incomplete")
+    opened = {row["number"]: row["updated_at"] for row in result["items"]}
+    tracked = {int(batch["pr"].rsplit("/", 1)[1]) for batch in active_batches if batch.get("pr")}
+    paths = set()
+    archive_paths = {}
+    for entry in tree(math_work, archive_ref, ["archive_open_prs_20261202"]):
+        match = re.fullmatch(r"archive_open_prs_20261202/pr_([0-9]+)/(.*)", entry)
+        if match and SOURCE_PATH.fullmatch(match[2]):
+            archive_paths.setdefault(int(match[1]), set()).add(match[2])
+    for pr, modified in opened.items():
+        if pr in tracked:
+            continue
+        if pr in archive_paths:
+            paths.update(archive_paths[pr])
+            continue
+        cache = state["external_prs"].get(str(pr))
+        if not cache or cache["updated_at"] != modified:
+            entries = gh_json("--paginate", "--slurp", "--method", "GET",
+                              f"repos/{UPSTREAM}/pulls/{pr}/files", "-F", "per_page=100")
+            entries = [row for page in entries for row in page]
+            if not entries or len(entries) >= 3000:
+                raise Unavailable(f"upstream did not return a complete file list for PR {pr}")
+            cache = {"updated_at": modified, "files": [row["filename"] for row in entries]}
+            state["external_prs"][str(pr)] = cache
+        paths.update(cache["files"])
+    state["open_pr_count"] = len(opened)
+    return paths
+
+
+def fetch_upstream(oma):
+    git(oma, "fetch", "--no-tags", "--no-write-fetch-head", f"https://github.com/{UPSTREAM}.git",
+        f"+refs/heads/main:{STATE_REF}/upstream", timeout=80)
+    head = checkout_commit(oma, f"{STATE_REF}/upstream")
+    return {"head": head, "files": tree(oma, head, ["proofs", "reductions", "statements"])}
+
+
+def fetch_context(args):
+    math = args.math_work
+    oma = args.oma
+    for checkout, expected in ((math, MATH_WORK), (oma, FORK)):
+        actual = git_text(checkout, "remote", "get-url", "origin")
+        if actual.removesuffix(".git") != f"https://github.com/{expected}":
+            raise Unavailable(f"unexpected origin in {checkout}")
+    if gh_json("user")["login"].lower() != OWNER:
+        raise Unavailable(f"GitHub CLI must be signed in as {OWNER}")
+    git(math, "fetch", "--no-tags", "--no-write-fetch-head", "origin",
+        f"+refs/heads/main:{STATE_REF}/main", f"+refs/heads/math-fleet-control:{STATE_REF}/control",
+        f"+refs/heads/research/math-fleet/w*:{STATE_REF}/workers/w*",
+        f"+refs/heads/archive/open-prs-20261202:{STATE_REF}/archived-prs", timeout=80)
+    main = checkout_commit(math, f"{STATE_REF}/main")
+    control = repo_json(math, f"{STATE_REF}/control", CONTROL)
+    return main, control, fetch_upstream(oma)
+
+
+def summarize(state):
+    return {
+        "last_run": state.get("last_run"), "error": state.get("error"),
+        "open_pr_count": state.get("open_pr_count"),
+        "fork_main": state.get("fork_main"),
+        "available_handoffs": state.get("candidate_count"), "earlier_pr_files": state.get("earlier_pr_files"),
+        "batches": [
+            {key: batch[key] for key in ("branch", "head", "status", "landed", "pr", "error", "next_attempt") if key in batch}
+            | {"files": len(batch["files"])}
+            for batch in state["batches"].values()
+        ],
+        "checked_candidates": len(state["receipts"]),
+    }
+
+
+def sync_fork_main(oma, canonical, dry_run):
+    before = fork_tip(oma, "main")
+    if before == canonical:
+        return {"status": "current", "head": canonical}
+    if not before or run("git", "-C", str(oma), "merge-base", "--is-ancestor", before, canonical,
+                         required=False).returncode:
+        return {"status": "manual reconciliation", "head": before, "upstream": canonical}
+    if dry_run:
+        return {"status": "fast-forward available", "head": before, "upstream": canonical}
+    run("git", "-C", str(oma), "push", "origin", f"{canonical}:refs/heads/main",
+        timeout=55, required=False)
+    after = fork_tip(oma, "main")
+    return {"status": "current" if after == canonical else "retry", "head": after, "upstream": canonical}
+
+
+def publish(args, state_file, state):
+    main, control, upstream = fetch_context(args)
+    for batch in starter_batches(args.math_work, args.oma, main):
+        state["batches"].setdefault(batch["branch"], batch)
+    state.pop("error", None)
+    try:
+        state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
+    except Unavailable as error:
+        state["fork_main"] = {"status": "retry", "error": str(error)}
+    batches = state["batches"].values()
+    open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
+    open_paths.update(competing_batch_paths(state))
+    sent = False
+    for batch in batches:
+        try:
+            sent = consider_batch(args.math_work, args.oma, upstream, batch, state_file, state,
+                                  not args.dry_run and not sent, open_paths) or sent
+        except (Unavailable, ValueError, KeyError) as error:
+            if time.time() >= batch["next_attempt"]:
+                failure(batch, error)
+    covered = {path for batch in batches for path in batch["files"]
+               if batch["status"] not in RECHECK | {"closed", "landed", "pr_head_changed"}}
+    covered.update(open_paths)
+    historical_blobs = {(path, oid) for batch in batches if batch["status"] not in RECHECK
+                        for path, oid in batch["files"].items()}
+    active_targets = {target for target, entry in control["targets"].items() if target_reserved(entry)}
+    candidates = {}
+    sources = (*checked_worker_candidates(args.math_work, control), *archived_ready(args.math_work, main),
+               *recheck_candidates(args.oma, batches))
+    for row in sources:
+        path, raw = row["path"], row["source"]
+        blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+        cached = state["receipts"].get(row["digest"], {})
+        current_blob = upstream["files"].get(path)
+        if (path in covered or Path(path).stem in active_targets or (path, blob) in historical_blobs
+                or current_blob == blob or (current_blob and not path.startswith("proofs/"))
+                or (cached.get("status") == "upstream_incumbent" and cached.get("incumbent") == current_blob)
+                or (cached.get("status") in {"rejected", "fault"} and cached.get("next_attempt", 0) > time.time())):
+            continue
+        candidates.setdefault(path, row)
+    state["candidate_count"] = len(candidates)
+    if args.dry_run or sent or not candidates:
+        return
+    # When a recent batch is waiting for the provider, preserve a newly
+    # discovered handoff and collect it on a later run after the lookup works.
+    competitors = earlier_paths(candidates)
+    state["earlier_pr_files"] = competitors
+    eligible = [row for path, row in candidates.items() if path not in competitors and
+                (path not in upstream["files"] or path.startswith("proofs/"))]
+    accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, eligible, state["receipts"])
+    if accepted:
+        batch = prepare_batch(args.oma, upstream["head"], accepted, args.state_dir)
+        state["batches"][batch["branch"]] = batch
+        write_json(state_file, state)
+        try:
+            consider_batch(args.math_work, args.oma, fetch_upstream(args.oma), batch, state_file, state, True, open_paths)
+        except (Unavailable, ValueError, KeyError) as error:
+            failure(batch, error)
+
+
+def install(args):
+    # Keep the executable and status under the owner's account. The LaunchAgent
+    # uses the already authenticated gh session and stores no GitHub token.
+    state = args.state_dir
+    state.mkdir(parents=True, mode=0o700, exist_ok=True)
+    script = state / "oma_publish.py"
+    path = Path.home() / "Library/LaunchAgents" / f"{LABEL}.plist"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    domain = f"gui/{os.getuid()}"
+    program = [sys.executable, str(script), "--math-work", str(args.math_work),
+               "--oma", str(args.oma), "--formal-conjectures", str(args.formal_conjectures),
+               "--state-dir", str(state)]
+    bin_path = os.pathsep.join(dict.fromkeys([
+        str(Path(sys.executable).parent), "/opt/homebrew/bin", "/usr/local/bin",
+        str(Path.home() / ".elan/bin"), "/usr/bin", "/bin", "/usr/sbin", "/sbin",
+    ]))
+    plist = {
+        "Label": LABEL, "ProgramArguments": program, "RunAtLoad": True, "StartInterval": INTERVAL,
+        "SoftResourceLimits": {"NumberOfFiles": 16384},
+        "StandardOutPath": str(state / "publisher.log"), "StandardErrorPath": str(state / "publisher.log"),
+        "EnvironmentVariables": {"PATH": bin_path, "GH_PROMPT_DISABLED": "1", "GIT_TERMINAL_PROMPT": "0"},
+    }
+    if path.exists():
+        previous = plistlib.loads(path.read_bytes())
+        if previous.get("ProgramArguments", [None, None])[1] != str(script):
+            raise Unavailable("an existing LaunchAgent uses this label with a different script")
+    temporary = state / "oma_publish.py.new"
+    temporary.write_bytes(Path(__file__).read_bytes())
+    os.replace(temporary, script)
+    if run("launchctl", "print", f"{domain}/{LABEL}", required=False).returncode == 0:
+        run("launchctl", "bootout", f"{domain}/{LABEL}")
+    with path.open("wb") as stream:
+        plistlib.dump(plist, stream)
+    run("plutil", "-lint", str(path))
+    run("launchctl", "bootstrap", domain, str(path))
+    print(f"Installed {LABEL}. State and logs: {state}")
+
+
+def main():
+    home = Path.home()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--math-work", type=Path, default=home / "math-work")
+    parser.add_argument("--oma", type=Path, default=home / "open-math-agents")
+    parser.add_argument("--formal-conjectures", type=Path)
+    parser.add_argument("--state-dir", type=Path, default=home / "Library/Application Support/math-work-publisher")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--install", action="store_true", help="install the periodic macOS LaunchAgent")
+    mode.add_argument("--status", action="store_true", help="print the last durable publisher status")
+    mode.add_argument("--dry-run", action="store_true", help="read and reconcile without posting or pushing")
+    args = parser.parse_args()
+    args.formal_conjectures = (args.formal_conjectures or args.oma / ".oma/formal-conjectures").resolve()
+    args.state_dir = args.state_dir.resolve()
+    args.math_work = args.math_work.resolve()
+    args.oma = args.oma.resolve()
+    if args.install:
+        install(args)
+        return
+    args.state_dir.mkdir(parents=True, mode=0o700, exist_ok=True)
+    state_file = args.state_dir / "state.json"
+    if args.status:
+        if state_file.exists():
+            print(json.dumps(summarize(json.loads(state_file.read_bytes())), indent=2, sort_keys=True))
+        else:
+            print("The publisher has yet to record its first run.")
+        return
+    with (args.state_dir / "run.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("The publisher already has a run in progress.")
+            return
+        state = json.loads(state_file.read_bytes()) if state_file.exists() else {
+            "version": 1, "batches": {}, "receipts": {}, "external_prs": {},
+        }
+        state["last_run"] = timestamp()
+        try:
+            publish(args, state_file, state)
+        except (Unavailable, ValueError, KeyError) as error:
+            state["error"] = str(error)
+        if not args.dry_run:
+            write_json(state_file, state)
+        print(json.dumps(summarize(state), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

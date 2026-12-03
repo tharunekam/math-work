@@ -1,0 +1,56 @@
+{
+  "basis": {
+    "repository": "tharunekam/math-work",
+    "ref": "main",
+    "commit": "1140eb6f496678fac64b5d942b12e9cd3393d988",
+    "tree": "7cfb9eca2231969d6a8eb362e3dd05ce1b6a072c",
+    "original_script_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+    "original_script_sha256": "40ce18b4edc46c8a3af8fd13193b7d114f4a4b08708bf5c1608ffa368fb6af3b",
+    "original_script_mode": "100644"
+  },
+  "files": {
+    "tools/oma_publish.py": {
+      "bytes": 46714,
+      "mode": "100644",
+      "sha256": "afdfa861132b9cd54315240ec8d650e112bf764cc0983f0c337cbb23c2006be4",
+      "blob": "dc7a278d5791118e5d026b7110586f0e12798734"
+    },
+    "tests/test_oma_publish_batch_priority.py": {
+      "bytes": 14844,
+      "mode": "100644",
+      "sha256": "c3dcc9c7da517651d4306fa534cbf6b9a6c56d35f7ee984b1f0835f3213954d5",
+      "blob": "5cf1dc222ea80cc06b1980a86d936bcedee28c7e"
+    }
+  },
+  "patch": {
+    "file": "publisher-batch-priority.patch",
+    "bytes": 26282,
+    "sha256": "cabb37f0ea2339e795c7d7880851821be16ae6dc6d945b30e34966b35179c9ea",
+    "git_apply_check": true,
+    "applied_bytes_match": true,
+    "git_diff_check": true
+  },
+  "tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "passed": [
+      "test_cache_revalidated_for_new_head_base_or_update",
+      "test_complete_search_and_large_window_split",
+      "test_deletions_and_renames_include_both_sides",
+      "test_file_count_and_changed_head_fail_closed",
+      "test_incomplete_or_malformed_file_payload_defers",
+      "test_incomplete_pagination_fails_closed",
+      "test_late_competitor_after_fork_push_prevents_pr",
+      "test_opaque_titles_both_batches_and_cache",
+      "test_other_batch_by_same_owner_still_reserves_the_path",
+      "test_rechecked_candidates_from_conflicting_starter_exclude_both_paths",
+      "test_submission_gate_even_when_earliest_is_empty"
+    ],
+    "exit": 0,
+    "run_location": "clean temporary working tree after applying the saved patch"
+  },
+  "known_cases": {
+    "183710": "9-file open batch containing proofs/LatinSquare.growthRateZn.R1.H1.lean",
+    "185742": "20-file open batch containing proofs/oeis-a172125.R1.H1.lean"
+  },
+  "scope": "Local proposed change and fixture-based tests only. No deployment, authenticated live GraphQL smoke, GitHub mutation, or publisher run was performed. The installed macOS process must adopt the reviewed change before relying on it."
+}

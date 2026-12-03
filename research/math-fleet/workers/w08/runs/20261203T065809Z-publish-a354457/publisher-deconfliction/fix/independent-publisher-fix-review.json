@@ -1,0 +1,46 @@
+{
+  "reviewer": "fleet_guide_audit",
+  "completed_at_utc": "2026-12-03T08:33:06.415861+00:00",
+  "scope": "Independent static and local regression review of all-author open-batch proof-path reconciliation. No live publication or signed-in Mac execution.",
+  "baseline": {
+    "math_work_main": "1140eb6f496678fac64b5d942b12e9cd3393d988",
+    "publisher_blob": "b8bd816e1d5794ccd41d8e977b175431d3dfa94d",
+    "upstream": "fb72162b93fbe7a50ddbea840625c4cba123f4e7",
+    "batch_pr_blob": "f1415ed1afa5271d7395ceeeae3c858153bbfd1e",
+    "batch_lib_blob": "5707b25aa41fc864880f24db2c5f76b4b75ce053"
+  },
+  "reviewed": {
+    "tools/oma_publish.py": {
+      "git_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+      "sha256": "afdfa861132b9cd54315240ec8d650e112bf764cc0983f0c337cbb23c2006be4"
+    },
+    "tests/test_oma_publish_batch_priority.py": {
+      "git_blob": "078c4540eb7c9e79df9433b497985b11b2d39d18",
+      "sha256": "df1cc0aea12a0b53e6b5a6ab6696b001a0d96b3b93ccffb4eb847684e52e08cd"
+    }
+  },
+  "suite": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s publisher-fix/tests -v",
+    "tests": 11,
+    "result": "pass"
+  },
+  "additional_checks": [
+    {
+      "method": "Generate 3080 distinct mocked open PRs with UTC creation times. Implement the actual created:start..end and after cursor semantics against that dataset; assert the exact set of returned PR numbers.",
+      "result": "pass; returned all 3080 in 41 requests, no duplicates."
+    },
+    {
+      "method": "Compare saved complete native GitHub changed-file lists for PR 185742 (20/20) and 183710 (9/9) with test fixtures. Subtract from the actual 21-file recovery list.",
+      "result": "pass; only proofs/oeis-a172125.R1.H1.lean and proofs/LatinSquare.growthRateZn.R1.H1.lean collide. The remainder equals the full 19-file allowlist."
+    }
+  ],
+  "identified_and_resolved": [
+    "Global count mismatch between parent search and disjoint partition totals now defers.",
+    "Tracked batches from the same owner now also protect other publication branches."
+  ],
+  "limitations": [
+    "Read-only live GitHub search returned 3080 candidate open batch titles. The complete signed-in GraphQL query execution and scheduled macOS job were not observed.",
+    "Real filing order may change after any successful last check. The canonical project adjudicates actual per-file priority and merging."
+  ],
+  "status": "pass_local_review"
+}
