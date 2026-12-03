@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SOURCE_AND_ORDINARY_MATHEMATICAL_REVIEW_NOT_COMPILED",
+  "reviewer": "crt_research",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedWindowDepth.lean",
+    "sha256": "9021c54f27fd02bf5b79035f21c25dce648bafb3927e6b9314dfc35f51b1c4a4"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedWindowDepth.guard.lean",
+    "sha256": "90f68f871ea94e1af10fbffcc5d9b6c86c8f8191aaad3690faeb568af9e5f04f"
+  },
+  "checks": [
+    "The per-prime factorization criterion is used in the .mp direction to derive divisibility.",
+    "For q<=L, c<=L<q^a forces v_q(c)<a; v_q(p)<=1 then pays v_q(p*c).",
+    "For q>L, neither p nor c is divisible by q; both relevant valuations vanish.",
+    "The quotient equation follows from c|N+1 and positive quotient; N>=L is not required as an additional assumption.",
+    "The p=2 invocation has 2<=L from hL and Nat.dvd_mul_left supplies c|2*c.",
+    "The guard repeats the full theorem statement and references the root-qualified declaration.",
+    "No source or guard mutation performed; no forbidden proof escape found."
+  ],
+  "api_sources": [
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html#Nat.factorization_prime_le_iff_dvd",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html#Nat.Prime.pow_dvd_iff_le_factorization",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Defs.html#Nat.Prime.factorization",
+    "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Dvd.html#Nat.dvd_mul_left"
+  ],
+  "scope": "This proves the generic prime-power-depth to normalized-equations/divisibilities bridge. It does not itself prove the exact Mersenne modulus has those depths, nor the final governor-run/existence target.",
+  "compilation": "Not run by this reviewer. Official current documentation corroborates APIs, but the pinned compiler remains the final check."
+}

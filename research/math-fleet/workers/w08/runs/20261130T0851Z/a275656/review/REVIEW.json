@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS_EXACT_FINITE_SOURCE_ARITHMETIC_GUARD_AND_STATIC_LINT_EVIDENCE",
+  "repository": "tharunekam/open-math-agents",
+  "target_id": "oeis-a275656.R1.H1",
+  "scope": "existing_finite_intermediate_step",
+  "proof": {
+    "path": "proofs/oeis-a275656.R1.H1.lean",
+    "bytes": 10751,
+    "sha256": "848cdb678bf9e127d6b3fa5df1ddd28a5dd88aca65934efe1669603adaef1aa0",
+    "git_blob": "32e868cd2bc45ad7e32ad61b4cd17186292ef291",
+    "proof_source_commit_S": null,
+    "source_commit_status": "Exact proof bytes frozen; later proof-source commit binding is separate."
+  },
+  "source_pins": {
+    "statement_source_commit": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+    "reduction_source_commit": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+    "frozen_checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "reduction_sha256": "aa728e0cac2aa08c9b96611a0c7d547af5e23df3eb12f0a6f02d8582508381c1",
+    "reduction_git_blob": "09b71544e25514078575e140b5f17aac66acd2fd",
+    "statement_sha256": "146728d0c0647478db5504c2edd53196700b90708fb706e6a86b6372b32fcc95",
+    "statement_git_blob": "442aa152831527e61c04486d538399adb43536d7",
+    "controller_authenticated_same_blobs_at_main_and_checker": true
+  },
+  "frozen_artifacts": {
+    "witnesses.json": "80a56ae3728a3e6a405e198d70df5d781d31e51ce1b86704bb3854406b93f6d4",
+    "literal_guard.lean.txt": "680ef62ca5bd8a919a0fd0ecefa09ec85cc7c93f82c107d8d0647ad7b1fe98d9",
+    "generate.py": "7fd7690f6a5c5677fc758cdee0107c50295bf08c7c2c6cdccb6668ca4e7bd52a",
+    "LINT.json": "ec4d5cbfde9bbc584c31f18330657041f04cd07fa578ac4c4015b020beeb5309",
+    "LINT_BINDING.json": "8bca9965ce58369f8ec4c2abaa4cbaa8f36c5ccf95490ae9fcbc26ddf5127952",
+    "run_static_lint.py": "879d30c8d84a28b067a42ffa69cc6345bd125af4066803a6779f8e229527577a"
+  },
+  "mathematical_checks": {
+    "required_n_inclusive": [1, 200],
+    "n_zero_implication_vacuous": true,
+    "variables": "k,x,y,z are natural numbers; zero values allowed",
+    "exact_side_conditions": ["x <= y", "y <= z"],
+    "exact_expression": "4^k * (1+x^2+y^2) + z^2 = n",
+    "checked_witnesses": 200,
+    "all_exact_identities_and_side_conditions_pass": true,
+    "independent_method": "inverse n-z^2 residual; exact powers-of-four factorization; integer square-complement lookup",
+    "independent_witness_difference_count": 55,
+    "minimum_representation_count": 1,
+    "maximum_representation_count": 8,
+    "complete_bounds": {"k": [0, 3], "ordered_coordinates": "0 <= x <= y <= z <= 14"},
+    "complete_source_reconstruction_equal": true,
+    "literal_guard_matches_exact_H1": true,
+    "guard_normalization": "whitespace and only the redundant outer parentheses around the right-associative 0<n implication",
+    "resource_options": {}
+  },
+  "review_evidence": {
+    "independent_enumeration.py": "de9f8800f2c94f762a8fb426d8bab73074f14f99335b89922406d455cbb3ea55",
+    "INDEPENDENT_ENUMERATION.json": "f9de6d5561a719ee543e9ed834d67a6215fdf7bd782cd77db4384d7582998aee",
+    "verify_candidate.py": "7b320f70e5af4cb0210774c76e9e154e155874ae182743cd09f79520fd97fe02",
+    "CANDIDATE_CHECK.json": "e4c8f705cb51df4e863fc53da93679bd5a8bac534ddedb130e787be0be6a604e"
+  },
+  "static_lint": {
+    "author_supplied_original_run_exit_code": 0,
+    "ok": true,
+    "errors": [],
+    "exact_target_and_proof_hash_bound": true,
+    "original_checker_git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+    "original_checker_sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+    "reproducible_staging_script_delta_inspected": true,
+    "reviewer_reran_lint": false
+  },
+  "prior_finite_verification_and_reduction_credit": "@dogaozden",
+  "remaining_gate": "Actual unmodified official hosted checker with exact source and guard, successful exits, allowed axioms and pinned runtime identities.",
+  "material_findings_remaining": [],
+  "lean_run_performed": false,
+  "kernel_success_claimed": false,
+  "remote_reads_performed": false,
+  "remote_mutations_performed": false,
+  "acceptance_or_merge_claimed": false,
+  "novelty_claim": false,
+  "H2_proved": false,
+  "parent_conjecture_closed": false
+}

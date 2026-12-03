@@ -1,0 +1,6 @@
+example : ∀ n : ℕ, n ≤ 300 → 2 < n →
+    ∃ p q : ℕ,
+      (Nat.Prime p ∧ (Nat.Prime (p - 2) ∨ Nat.Prime (p + 2))) ∧
+      (Nat.Prime q ∧ (Nat.Prime (q - 4) ∨ Nat.Prime (q + 4))) ∧
+      p + q = 2 * n :=
+  _root_.OMA.solution

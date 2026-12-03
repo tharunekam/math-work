@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T04:44:12.510341+00:00",
+  "reviewer": "/root/github_status",
+  "verdict": "independent_mathematical_and_source_review_passed_uncompiled",
+  "compiled": false,
+  "actual_axiom_report_obtained": false,
+  "pins": {
+    "CompactCounterexample.lean": {
+      "bytes": 2450,
+      "sha256": "2c186f69c26575a25fdc1826b7b21ac087ce285c7ae58634a0e7987f82928dd9"
+    },
+    "CompactCounterexample.guard.lean": {
+      "bytes": 808,
+      "sha256": "cf21f94fdb44eee6ce2c31107acb1d46a25751b14d288c1b3dce42ff8f8f83e9"
+    }
+  },
+  "declarations": [
+    {
+      "name": "Research.Erdos396.CompactCounterexample.centralBinom_valuation_seventeen",
+      "guard_name": "Research.Erdos396.CompactCounterexample.Guards.centralBinom_valuation_seventeen"
+    },
+    {
+      "name": "Research.Erdos396.CompactCounterexample.power_four_dvd_offset",
+      "guard_name": "Research.Erdos396.CompactCounterexample.Guards.power_four_dvd_offset"
+    },
+    {
+      "name": "Research.Erdos396.CompactCounterexample.power_four_dvd_window",
+      "guard_name": "Research.Erdos396.CompactCounterexample.Guards.power_four_dvd_window"
+    },
+    {
+      "name": "Research.Erdos396.CompactCounterexample.window_not_dvd_centralBinom",
+      "guard_name": "Research.Erdos396.CompactCounterexample.Guards.window_not_dvd_centralBinom"
+    }
+  ],
+  "exact_scope": "Only the nondivisibility core for n=9541773125: the central-binomial 17-valuation is zero, 17^4 divides n-1 and hence the three-term descending factorial, so that factorial does not divide the central binomial.",
+  "proof_review": [
+    {
+      "declaration": "centralBinom_valuation_seventeen",
+      "verdict": "pass",
+      "reason": "17 is prime. The numerical logarithm bound follows from 2n!=0 and 2n<17^10. Kummer represents the central-binomial factorization by the carry filter over Ico 1 10. All nine exact comparisons are false, so the filter is empty and its cardinality is zero. Ordinary decide checks only this finite filter, not the gigantic central binomial."
+    },
+    {
+      "declaration": "power_four_dvd_offset",
+      "verdict": "pass",
+      "reason": "The explicit natural-number witness is exact: 17^4=83521 and 83521*114244=9541773124=n-1."
+    },
+    {
+      "declaration": "power_four_dvd_window",
+      "verdict": "pass",
+      "reason": "The offset-one term belongs to the descending product indexed by Finset.range 3. dvd_prod_of_mem supplies its divisibility into the full product; divisibility transitivity lifts the prime power."
+    },
+    {
+      "declaration": "window_not_dvd_centralBinom",
+      "verdict": "pass",
+      "reason": "Assumed window divisibility would force 17^4 to divide the nonzero central binomial. Prime-power divisibility then gives valuation at least four, contradicting the first theorem."
+    }
+  ],
+  "guard_review": {
+    "all_four_exact_types_match": true,
+    "root_qualified_references": true,
+    "no_imports": true,
+    "no_hash_commands": true,
+    "no_extra_assumptions": true
+  },
+  "independent_numerical_checks": {
+    "n": 9541773125,
+    "twice_n": 19083546250,
+    "17_to_10": 2015993900449,
+    "log_bound_hypotheses_hold": true,
+    "carry_filter": [
+      {
+        "i": 1,
+        "prime_power": 17,
+        "twice_remainder": 2
+      },
+      {
+        "i": 2,
+        "prime_power": 289,
+        "twice_remainder": 2
+      },
+      {
+        "i": 3,
+        "prime_power": 4913,
+        "twice_remainder": 2
+      },
+      {
+        "i": 4,
+        "prime_power": 83521,
+        "twice_remainder": 2
+      },
+      {
+        "i": 5,
+        "prime_power": 1419857,
+        "twice_remainder": 668170
+      },
+      {
+        "i": 6,
+        "prime_power": 24137569,
+        "twice_remainder": 14866740
+      },
+      {
+        "i": 7,
+        "prime_power": 410338673,
+        "twice_remainder": 207967292
+      },
+      {
+        "i": 8,
+        "prime_power": 6975757441,
+        "twice_remainder": 5132031368
+      },
+      {
+        "i": 9,
+        "prime_power": 118587876497,
+        "twice_remainder": 19083546250
+      }
+    ],
+    "offset_witness": 114244,
+    "offset_identity_verified": true
+  },
+  "api_review": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Factorization.html",
+      "names": [
+        "Nat.factorization_choose'"
+      ],
+      "result": "Prime plus log bound yields precisely the Ico-filter cardinality used after rewriting centralBinom and two_mul."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Log.html",
+      "names": [
+        "Nat.log_lt_of_lt_pow"
+      ],
+      "result": "The first hypothesis is nonzero argument y, and the second is y<b^x. Both goals are numerical and match the two norm_num proofs."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/BigOperators.html",
+      "names": [
+        "Nat.descFactorial_eq_prod_range"
+      ],
+      "result": "Descending factorial is the product of n-i over range 3, so offset one is a genuine factor."
+    }
+  ],
+  "api_scope": "Current official documentation corroborates the APIs; actual pinned Lean elaboration remains required.",
+  "source_policy_scan": {
+    "CompactCounterexample.lean": {
+      "forbidden_tokens": [],
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "CompactCounterexample.guard.lean": {
+      "forbidden_tokens": [],
+      "imports": []
+    }
+  },
+  "inherited_conjecture_imports": false,
+  "blocking_findings": [],
+  "not_formalized_here": [
+    "Payment of every prime at most 13",
+    "All whole-window prime-power square bounds",
+    "Exact entire-window factorization",
+    "The finite-S arbitrary-deficit counterfamily",
+    "Any existential Erdos396 claim"
+  ],
+  "prior_arithmetic_review": {
+    "file": "COMPACT_EXAMPLE_REVIEW.json",
+    "sha256": "b22a39259bbf42e0398faebbc580372942f64489b1706fd2ad2fbe17f5cab36d",
+    "scope": "Separate ordinary integer arithmetic validates the additional illustration properties; this does not expand the four Lean statements."
+  }
+}

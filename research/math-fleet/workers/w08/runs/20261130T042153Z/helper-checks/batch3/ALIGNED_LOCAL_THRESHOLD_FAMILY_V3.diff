@@ -1,0 +1,19 @@
+--- AlignedLocalThresholdFamily.v2.lean
++++ AlignedLocalThresholdFamily.v3.lean
+@@ -203,7 +203,7 @@
+   have hmul : 0 < (23 : ℕ) ^ t * seed :=
+     mul_pos (pow_pos (by decide) _) (by norm_num [seed])
+   unfold coefficient
+-  omega
++  exact hmul.trans_le (Nat.le_add_right _ _)
+ 
+ private theorem coefficient_succ (t : ℕ) :
+     coefficient t + 1 = 23 ^ t * (seed + 1) := by
+@@ -292,7 +292,6 @@
+   have hNmod : N % 23 = 12 := by
+     dsimp [N]
+     rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd (hpowdvd.mul_right q)]
+-    norm_num
+   change (N.descFactorial 19).factorization 23 = e
+   rw [Nat.descFactorial_eq_prod_range,
+     Nat.factorization_prod (fun i hi => by

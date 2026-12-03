@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "status": "PASS_independent_universal_review_of_supplied_binary_congruence_injection_not_Lean",
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_input": "The exact binary construction supplied by /root before the complete general-width note was frozen. This review does not bind an unfinished note or claim a compiler verdict.",
+  "parameters": {
+    "M": "Fixed odd integer M >= 3",
+    "T": "The positive multiplicative order of 2 modulo M; necessarily T >= 2",
+    "Delta": "M - 1",
+    "E": "Any fixed lower threshold on the exact binary valuation e",
+    "family": "Positive n = 2^e q with q odd, e >= E, and V_2(q) = e",
+    "ambient_height": "Integer d with n < 2^d, hence t = d-e >= 1",
+    "representatives": "b_j = sum_{i<j} 2^(T*i+1) + sum_{j<=i<Delta} 2^(T*i), for 0 <= j <= Delta",
+    "map": "n' = 2^Delta*n + 2^(d+Delta)*b_j, choosing j for any prescribed residue a modulo M"
+  },
+  "proof_checks": [
+    {
+      "claim": "T >= 2 and exactly Delta binary one-digits in b_j",
+      "reason": "T=1 would imply M divides 2-1, impossible for M>=3. For distinct i the two-position blocks {T*i,T*i+1} do not overlap because T>=2. Exactly one position from each of the Delta blocks is occupied."
+    },
+    {
+      "claim": "V_2(b_j) = Delta",
+      "reason": "When doubling a binary integer, the outgoing carry at a digit equals that digit, independently of the incoming carry. Thus the central-binomial valuation is its number of one-digits, here exactly Delta."
+    },
+    {
+      "claim": "The b_j represent every residue modulo M exactly once",
+      "reason": "2^T is 1 modulo M, so b_j is congruent to 2*j + (Delta-j) = Delta+j. The range j=0,...,Delta contains exactly M consecutive residues."
+    },
+    {
+      "claim": "0 <= b_j < 2^(T*Delta)",
+      "reason": "The largest possible occupied position is T*(Delta-1)+1 < T*Delta. All occupied positions are distinct, so the binary integer lies strictly below that power."
+    },
+    {
+      "claim": "A unique j puts n' in any prescribed residue a modulo M",
+      "reason": "M is odd, so 2^(d+Delta) is a unit modulo M. Solve for b_j congruent to (a-2^Delta*n)*2^(-(d+Delta)); the complete residue list supplies exactly one j. No unit condition on a is required."
+    },
+    {
+      "claim": "The image has exact valuation e+Delta and remains in the same equality-payment family",
+      "reason": "Writing q'=q+2^(d-e)*b_j gives n'=2^(e+Delta)*q'. Since t=d-e>=1, q' stays odd. Since q<2^t, the low digits of q and high digits of b_j are disjoint; their one-counts add. Hence V_2(q')=e+Delta=v_2(n'), and e+Delta>=E. The boundary identity gives the same result because 2*b_j+1 is odd."
+    },
+    {
+      "claim": "Injectivity at each fixed ambient height",
+      "reason": "2^Delta divides every image exactly as a factor, and n'/2^Delta = n+2^d*b_j. Taking its remainder modulo 2^d recovers the original n. This does not require comparing or combining images from different ambient heights."
+    },
+    {
+      "claim": "Strict height bound n' < 2^(d+(T+1)*Delta)",
+      "reason": "The integer bound b_j<=2^(T*Delta)-1 and n<2^d imply n+2^d*b_j<2^(d+T*Delta). Multiplication by 2^Delta gives the asserted bound. Integrality of b_j is used here."
+    },
+    {
+      "claim": "Fixed-progression asymptotic exponent is preserved",
+      "reason": "If the original thresholded family has order Theta(X^sigma_2), the injection loses only the fixed digit amount C=(T+1)*Delta. For arbitrary sufficiently large X choose d=floor(log_2(X+1))-C; images are integers <=X. This supplies a positive lower constant depending on M, while the unrestricted family supplies the upper bound. No equidistribution or uniform-in-M lower constant follows."
+    },
+    {
+      "claim": "Empty forcing modulus is handled separately",
+      "reason": "For M=1 use the identity map. The order/Delta construction is only asserted for odd M>=3. Even M is outside the required coprimality hypothesis."
+    }
+  ],
+  "odd_prime_edge_confirmation": {
+    "p3_risk_identified": "An unshifted high-block one-digit can transmit an incoming carry at p=3.",
+    "parent_confirmed_general_construction": "The general odd-prime representatives are b_rho = p*sum_{i<rho} p^(T*i), whose lowest digit is zero.",
+    "why_this_resolves_it": "p divides b_rho, so p does not divide 2*b_rho+1; the boundary correction vanishes. Their residue is p*rho modulo the coprime modulus, which still covers every class."
+  },
+  "blocking_findings": [],
+  "numerical_scans_performed": false,
+  "compiler_invoked": false,
+  "general_width_note_frozen_and_reviewed_by_this_record": false,
+  "formal_helper_count_changed": false,
+  "formal_selected_statements": 19,
+  "formal_clean_axiom_reports": 38,
+  "growing_modulus_or_prime_set_claim": false,
+  "all_prime_governor_or_R4_endpoint_claim": false,
+  "github_mutations_by_reviewer": false
+}

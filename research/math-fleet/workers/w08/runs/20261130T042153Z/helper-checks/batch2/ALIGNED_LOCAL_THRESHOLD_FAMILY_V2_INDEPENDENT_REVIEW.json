@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T05:51:10.983973+00:00",
+  "status": "PASS_independent_mathematical_source_and_offline_policy_review_actual_compilation_pending",
+  "repository": "tharunekam/open-math-agents",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThresholdFamily.v2.lean",
+    "bytes": 16853,
+    "sha256": "0a291970d2aac1b86b2ee8755cad26f14fb4de645ae89f9a481d8fb03f32d73f"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThresholdFamily.v2.guard.lean",
+    "bytes": 473,
+    "sha256": "810d4689a9671d56a8637be8d470964342f12f51a70952a72b2549cc74c575f9"
+  },
+  "statement_fidelity": {
+    "public_statement": "\u2203 N e : \u2115, B \u2264 N \u2227 19 \u2264 N \u2227 B \u2264 e \u2227 19 \u2264 e \u2227\n      (2743489034562276000 : \u2115) \u2223 N + 1 \u2227\n      (N.descFactorial 19).factorization 23 = e \u2227\n      N.centralBinom.factorization 23 = e \u2227 2 * N < 23 ^ (2 * e)",
+    "guard_statement_identical_modulo_binder_presentation": true,
+    "selected_declarations": [
+      {
+        "name": "Research.Erdos396.AlignedLocalThresholdFamily.arbitrary_height",
+        "guard_name": "Research.Erdos396.AlignedLocalThresholdFamily.Guards.arbitrary_height"
+      }
+    ],
+    "new_public_source_statements": 1,
+    "all_new_supporting_lemmas_private": true
+  },
+  "superseded_v1": {
+    "source_sha256": "925e9fa20c88a5e3fc77cdb286a280c7d9f752a50569f0da8e0d909efd713407",
+    "preserved": true,
+    "sole_change": "Removal of an extraneous explicit proof argument from Nat.factorization_choose_le_log; definition, type, mathematical argument and guard are unchanged."
+  },
+  "copied_prefix": {
+    "bytes": 5514,
+    "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+    "unchanged": true,
+    "original_commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+    "original_blob": "db754515751af31d1427723b99320b97db6a4f1b",
+    "actual_recompilation_evidence_run": 46361746833,
+    "actual_recompilation_evidence": {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run1/INDEPENDENT_RUNTIME_REVIEW.json",
+      "bytes": 20571,
+      "sha256": "8a1536828f2d2daa42c3cea8e85cc8db9161764321cd00ab294820c3161f02c9"
+    },
+    "copied_declarations_counted_as_new": false
+  },
+  "proof_review": [
+    {
+      "part": "Finite seed and low digit",
+      "finding": "The Kummer filters have precisely indices 1..18 and {1}, respectively. The displayed logarithmic bounds are valid. Ordinary decide evaluates finite filters; no astronomical binomial coefficient is reduced. The independent seed arithmetic and its prior finite accepted artifact corroborate the values."
+    },
+    {
+      "part": "All-22 predecessor block",
+      "finding": "At t=0 the input is zero and the central binomial valuation is zero. For t>0, Catalan integrality gives 23^t dividing C(23^t-1). The unconditional binomial valuation/log bound and 2*(23^t-1)<23^(t+1) bound the valuation above by t, forcing exact equality. Nonzero and positivity side conditions are supplied."
+    },
+    {
+      "part": "Positive unit quotient",
+      "finding": "The coefficient is 23^t*seed+(23^t-1), hence positive. Its successor equals 23^t*(seed+1). At t=0 the known seed is a unit; at t>0 divisibility of the coefficient would force 23 dividing 1. The direction of Nat.dvd_add_iff_right.mpr used here agrees with the official declaration."
+    },
+    {
+      "part": "Quotient binomial valuation",
+      "finding": "The checked boundary identity splits the quotient at exponent t. The low predecessor contributes t, the seed contributes 18, and the correction vanishes because 23 does not divide 2*seed+1. This argument includes t=0 without assuming a nonempty digit block."
+    },
+    {
+      "part": "Symbolic period and exact modulus",
+      "finding": "Euler gives 23^phi(M)=1 modulo M, and raising it to B supplies t=phi(M)*B. Congruence of quotient+1 is cancelled correctly to get the quotient congruence. An explicit checked integer witness establishes the seed alignment. No computation expands 23^phi(M)."
+    },
+    {
+      "part": "Endpoint valuation",
+      "finding": "With e=19+t, the low offset 12 has one carry and 24<23^e makes the boundary correction zero. Adding the exact quotient contribution t+18 gives e."
+    },
+    {
+      "part": "Whole 19-term denominator valuation",
+      "finding": "N>=19 ensures every natural subtraction is a positive term. N modulo 23 equals 12, and any divisible term N-i in the range 0<=i<19 must have i=12. The factorization sum therefore has one nonzero term. Its value is exactly e because q is a unit and 23 is prime. This proves the whole descending-factorial valuation, not just one term."
+    },
+    {
+      "part": "Strict size inequality",
+      "finding": "The seed bound gives coefficient+1<=23^(18+t). Multiplying by 23^(19+t) and using 12<23^(19+t) yields N<23^(19+t)*23^(18+t). Multiplication of that bound by 23 is exactly 23^(2*(19+t)), and 2<23 proves the strict target."
+    },
+    {
+      "part": "Unconditional all-threshold quantifier",
+      "finding": "The modulus is positive, so its totient is positive. Thus t=phi(M)*B>=B, e=19+t>=B and e>=19. The separate endpoint-height inequality gives N>=e. The witness includes B=0 and requires no unproved existence premise."
+    }
+  ],
+  "primary_api_checks": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Factorization.html",
+      "finding": "The choose valuation/log upper bound has only implicit natural parameters and no explicit hypothesis; v2 uses the bare theorem. Kummer filter theorem has prime and logarithmic hypotheses matching the fixed filters."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Totient.html",
+      "finding": "Totient positivity is an iff, so .mpr from a positive modulus has the intended direction."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Finite/Basic.html",
+      "finding": "Nat.ModEq.pow_totient takes a coprimality proof and supplies the Euler congruence."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html",
+      "finding": "The add-right cancellation, multiplication, addition and power congruence APIs match the supplied arguments."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Dvd.html",
+      "finding": "Nat.dvd_add_iff_right is oriented from divisor of the second addend to divisor of the sum; .mpr correctly removes the known first addend."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Central.html",
+      "finding": "The successor-divides-central-binomial lemma supplies the lower bound for the all-22 block."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/BigOperators.html",
+      "finding": "The descending factorial product over offsets matches the source; this API was also exercised in the same pinned runtime by the three successful native helpers."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Defs.html",
+      "finding": "Product factorization requires nonzero terms and gives the finite sum used in the window proof; all terms are shown positive."
+    }
+  ],
+  "api_pin_limitation": "Official generated documentation is current, not an immutable copy of Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Actual pinned elaboration and transitive axiom reports remain decisive.",
+  "independent_arithmetic_provenance": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/R4_THRESHOLD_SEED_LIFTS_REVIEW.json",
+      "bytes": 4827,
+      "sha256": "c66def85829ed96f0ea6b69a8444a8844234971a3b06b75fcf2f01772047f9fb"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SEED_AND_SEMIPRIME_INDEPENDENT_AUDIT.json",
+      "bytes": 6161,
+      "sha256": "5bd07c7df97dc951305cb8b755d5ab783f59684ae7436648645ca4771d951983"
+    }
+  ],
+  "offline_policy": {
+    "adapter": {
+      "path": "/workspace/scratch/860df6b767a1/open-math-agents/research/math-fleet/workers/w08/helper-verifier/verify.py",
+      "bytes": 24620,
+      "sha256": "b8bbfc9c6580f1dee4e75bf8044f1c204348c2073158ebcc2d8427670b3d8823"
+    },
+    "source_guard_policy_pass": true,
+    "guard_has_named_root_qualified_reference": true,
+    "assembled_bytes": 17505,
+    "assembled_sha256": "6dc02ecdc5efac6a64d1c1b337cea24fb0eeab16793bdec9082517bf82a1f33a",
+    "audit_sha256": "403ee54084d34ac5f95bcacf4dd0b9874092e9310b67b69a745d420746bb2e8e",
+    "required_actual_axiom_reports": 2,
+    "no_immutable_source_commit_invented": true
+  },
+  "axiom_risk_review": "The source imports only Mathlib, preserves a separately checked BoundaryCarry prefix, uses no conjecture file or inherited admitted theorem, and passes the unchanged forbidden-token policy. All new private dependencies must still be checked transitively by actual source and guard axiom reports.",
+  "scope_limits": [
+    "The selected type asserts exact alignment, exact local valuations at 23, strict size failure and arbitrarily large N and e.",
+    "It does not assert all-small-prime payment in its own public type, even though the ordinary note derives that separately from full fixed R4 admissibility.",
+    "It does not assert payment at all other large primes, full-window divisibility, an R4 witness or catalog closure."
+  ],
+  "compiler_invoked": false,
+  "actual_axiom_outputs_available_for_this_candidate": false,
+  "github_mutations_by_reviewer": false,
+  "unresolved_mathematical_objections": []
+}

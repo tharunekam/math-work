@@ -1,0 +1,40 @@
+{
+  "status": "PASS_independent_ordinary_semantics_and_exact_byte_review_not_compiled",
+  "reviewer": "/root/crt_research",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/SemiprimeExactValuation.v1.lean",
+    "sha256": "8b9c55cf2e3ccdd78c54f080453e5be96be88cdfbe24bb16da009fcf75ebc80b"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/SemiprimeExactValuation.v1.guard.lean",
+    "sha256": "6f72ca88b80ca5417d1deac95fc21b0f3b8134a2b252bac44e4ce6eea6f29ecd"
+  },
+  "checked_prefix": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BoundaryCarry.checked.lean",
+    "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+    "included_exactly_once": true
+  },
+  "proof_checks": [
+    "Forb<p, floor(2b/p)<2<=p; the factorial quotient therefore has zero p-factorization. The checked factorial recurrence and binomial identity give exactV_p(b)=floor(2b/p), includingb=0 andp=2.",
+    "The shifted-cofactor lemma uses2j<p to eliminate the low valuation and incoming boundary correction.",
+    "The bound2floor(Q/p)+1<p makes both the high cofactor valuation and the correction factor valuation vanish; the second block identity leaves exactly the remainder quotient.",
+    "c>=1 givesc<=c^2;4c^2<p therefore puts both endpoint low digits below half of their bases.",
+    "q<2cp andc>0 implyfloor(cq/p)<2c^2, so2floor(cq/p)+1<p.",
+    "p<q andc>0 implyfloor(cp/q)<c, so2floor(cp/q)+1<q.",
+    "The two ring identities correctly rewrite the same endpoint as p*(cq)+(c-1) andq*(cp)+(c-1).",
+    "The payment equivalence follows by1<=a/p iff p<=a for positivep; the guard retains both exact equalities and both inequalities."
+  ],
+  "edge_cases": [
+    "c=1",
+    "cofactor remainder0 in the generic private lemma",
+    "p=2 in the low-digit helper",
+    "quotient0",
+    "strict upper-ratio boundary retained"
+  ],
+  "scope": "Exact local inside-range valuations only. No simultaneous endpoint, no full-window statement, no alignment or height assumed implicitly.",
+  "prior_arithmetic_support": "The independent root and author classifications already checked the same exact valuation formula and strict boundary on disjoint finite audits; no redundant scan repeated here.",
+  "source_mutated": false,
+  "compiler_invoked": false,
+  "blocking_findings": [],
+  "remaining_gate": "Pinned Lean elaboration, kernel verification, axiom audit; github_status separately owns full API audit."
+}

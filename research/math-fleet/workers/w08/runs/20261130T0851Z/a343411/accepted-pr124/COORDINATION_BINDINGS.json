@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "scope": "Exact acceptance and release transition source bindings; full multi-worker CONTROL snapshots are not republished.",
+  "readback_authority": "Controller confirmed the exact remote commit and CONTROL blob after each CAS transition.",
+  "transitions": [
+    {
+      "op": "observe_acceptance",
+      "action_file": "coordination/observe_acceptance.action.json",
+      "action_sha256": "97035491629610f9d6a2964c8c99ee43805b4f6c490036d8c57a85c0adeac45b",
+      "original_proposal_sha256": "c1083ff634f20d12fcdbe6d724d96b7334a45f05263ed4a645b5fc07e0093ff7",
+      "requires": {
+        "branch_head_sha": "fff167462f63bd9a7054ad07b81b1e63c147420b",
+        "control_blob_sha": "f167afc21b32a2d48663e723a50bf04a853b6f34",
+        "state_revision": 544,
+        "state_sha256": "a118bd562068d669ba8f6490b78bffd7d1a057aae35c582de0852855083ee563"
+      },
+      "confirmation": {
+        "control_blob_sha": "e02ef51cdff2e9f848eabd2c432d81ed63d0b62f",
+        "state_revision": 545,
+        "state_sha256": "fc01006b374677a9a45ff06112db31f60d43b15459b143054552b36a6002cf18"
+      },
+      "confirmed_remote_commit": "c594682d1d0174f03b121551c281ef94053f3c43",
+      "exact_readback_confirmed": true
+    },
+    {
+      "op": "release_target",
+      "action_file": "coordination/release_target.action.json",
+      "action_sha256": "71ce4a9082029234f949945a757efab9000d31b9795cedb7bd8500651f74a0da",
+      "original_proposal_sha256": "85d4ce08db226f843306e6168468fa5db631f67d4872e37d6ede9c343b7a0812",
+      "requires": {
+        "branch_head_sha": "c594682d1d0174f03b121551c281ef94053f3c43",
+        "control_blob_sha": "e02ef51cdff2e9f848eabd2c432d81ed63d0b62f",
+        "state_revision": 545,
+        "state_sha256": "fc01006b374677a9a45ff06112db31f60d43b15459b143054552b36a6002cf18"
+      },
+      "confirmation": {
+        "control_blob_sha": "b0957dd17c6cb1274f6b911ea93f7d253b0f0926",
+        "state_revision": 546,
+        "state_sha256": "9782ddbc3dbaa3de79872c150bc588dca364c3e9a6ff864950064bdf4da29adf"
+      },
+      "confirmed_remote_commit": "44fd696f87cae61463507b3a6b4149a4c887881b",
+      "exact_readback_confirmed": true
+    }
+  ]
+}

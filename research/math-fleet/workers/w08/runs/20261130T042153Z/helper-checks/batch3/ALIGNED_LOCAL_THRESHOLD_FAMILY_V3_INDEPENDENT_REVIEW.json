@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T06:09:35.132674+00:00",
+  "status": "PASS_exact_delta_and_source_review_recompilation_required",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThresholdFamily.v3.lean",
+    "bytes": 16877,
+    "sha256": "5d002aca7725c486c4a9169d48cf6ef1b63783ce3c3fba74dfb7a3a633aa5003"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThresholdFamily.v3.guard.lean",
+    "bytes": 473,
+    "sha256": "810d4689a9671d56a8637be8d470964342f12f51a70952a72b2549cc74c575f9"
+  },
+  "previous_source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThresholdFamily.v2.lean",
+    "bytes": 16853,
+    "sha256": "0a291970d2aac1b86b2ee8755cad26f14fb4de645ae89f9a481d8fb03f32d73f"
+  },
+  "previous_full_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_LOCAL_THRESHOLD_FAMILY_V2_INDEPENDENT_REVIEW.json",
+    "bytes": 9910,
+    "sha256": "67e4d050d2e3146d3d15ef13d1bb161f9f8da2296528ea8062b449ac3b5518bd"
+  },
+  "actual_rejected_run": 46363480058,
+  "actual_evidence_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run2/INDEPENDENT_RUNTIME_REVIEW.json",
+    "bytes": 28834,
+    "sha256": "4908487cea6479f1a22dbbef98a41e1fdd6fc888e66b2733d6bd75e8070865f3"
+  },
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.AlignedLocalThresholdFamily.arbitrary_height",
+      "guard_name": "Research.Erdos396.AlignedLocalThresholdFamily.Guards.arbitrary_height"
+    }
+  ],
+  "new_selected_source_statements": 1,
+  "exactly_two_proof_edits_verified": true,
+  "checked_prefix_bytes": 5514,
+  "checked_prefix_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+  "statement_and_final_proof_unchanged": true,
+  "guard_bytes_unchanged": true,
+  "resource_options_added": false,
+  "repair_reasoning": [
+    "Coefficient positivity follows directly from positive 23^t*seed <= 23^t*seed+(23^t-1); trans_le with Nat.le_add_right gives the exact unfolded coefficient goal, without arithmetic normalization of its large numeral.",
+    "The actual pinned compiler reported that the preceding rw had closed hNmod. Removing the following norm_num changes no derivation or premise and removes the concrete no-goals error."
+  ],
+  "adapter": {
+    "path": "/workspace/scratch/860df6b767a1/open-math-agents/research/math-fleet/workers/w08/helper-verifier/verify.py",
+    "bytes": 24620,
+    "sha256": "b8bbfc9c6580f1dee4e75bf8044f1c204348c2073158ebcc2d8427670b3d8823"
+  },
+  "unchanged_adapter_source_guard_policy_passed": true,
+  "assembled_sha256": "cc49b2be441626a53c84a8f7d76949e60933e5de1bd2565214cfed128b2dd748",
+  "assembled_bytes": 17529,
+  "audit_sha256": "403ee54084d34ac5f95bcacf4dd0b9874092e9310b67b69a745d420746bb2e8e",
+  "scope": "Repair of the rejected arbitrary-height local valuation family. It asserts alignment and equal 23-valuations at arbitrarily large exponents/endpoints with the strict size failure. It does not assert full-window divisibility or a common all-prime endpoint.",
+  "copied_prefix_declarations_counted_as_new": false,
+  "kernel_checked": false,
+  "compiler_invoked": false,
+  "github_mutations": false
+}

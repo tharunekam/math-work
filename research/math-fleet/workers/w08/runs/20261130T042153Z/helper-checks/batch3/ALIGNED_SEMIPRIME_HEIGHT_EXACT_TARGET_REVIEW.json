@@ -1,0 +1,145 @@
+{
+  "status": "PASS: independent mathematical, exact-byte and source-policy review; not compiled",
+  "reviewer": "/root/exact_target",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeHeight.lean",
+    "sha256": "a748564a607527cfadc9149bff59117243c226895ebb2bb1ec4a409b60292174"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeHeight.guard.lean",
+    "sha256": "973e2eb4802b7cc13332d5fa87ce274785fcf26116824130215236b7f819b01d"
+  },
+  "checks": {
+    "eight_primes": "Each of2,3,5,7,11,13,17,19 is explicitly supplied to the depth hypothesis and is<=L because L>=19.",
+    "coprime_coverage": "Parsed all28 concrete coprimality power applications from the actual source; exponent suffixes match the corresponding bases, and every unordered pair occurs exactly once.",
+    "power_api": "Official Init.Data.Nat.Coprime declaration: Nat.Coprime.pow (m n : Nat) (H1 : k.Coprime l) : (k^m).Coprime(l^n). The author passes the two exponents then the concrete coprimality proof in the correct order.",
+    "mul_left_api": "Official declaration: Nat.Coprime.mul_left (H1:m.Coprime k) (H2:n.Coprime k) : (m*n).Coprime k. All nested left products match this argument order.",
+    "divisibility_api": "Nat.Coprime.mul_dvd_of_dvd_of_dvd takes coprimality, the first divisor proof, then the second divisor proof; each hdprod step uses exactly these arguments.",
+    "strict_height": "extend_height multiplies the previous strict bound by positiveL, then uses L<=the next factor. Starting withL<2^a2 yieldsL^8<the full product<=N+1.",
+    "normalization": "If p*q<L^7 then p*q+1<=L^7; multiplying by c<=L contradicts N+1>L^8 under the exact normalization equation.",
+    "uniform_component_bound": "Assumingp<=4L^2 gives pq<2c p^2<=32L^5<L^7, using L>=19 and L^5>0. This contradicts the product lower bound. No primality ofp,q is needed.",
+    "guard": "The explicit named root-qualified guard retains every hypothesis and all three strict/non-strict conclusions.",
+    "scope": "No existence theorem or implicit full-window small-prime payment is claimed."
+  },
+  "coprime_pairs_checked": [
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      2,
+      17
+    ],
+    [
+      3,
+      17
+    ],
+    [
+      5,
+      17
+    ],
+    [
+      7,
+      17
+    ],
+    [
+      11,
+      17
+    ],
+    [
+      13,
+      17
+    ],
+    [
+      2,
+      19
+    ],
+    [
+      3,
+      19
+    ],
+    [
+      5,
+      19
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      11,
+      19
+    ],
+    [
+      13,
+      19
+    ],
+    [
+      17,
+      19
+    ]
+  ],
+  "primary_api_source": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Coprime.html",
+  "primary_api_retrieval_reference": "turn211903123view0",
+  "transport": "PASS using unchanged deployed adapter",
+  "assembled_sha256": "c0db6f7fbcf22f97c83d2715cb20f97b16f7efadc6ad7f90dc56108a6178272e",
+  "compiler_invoked": false,
+  "actual_axiom_outputs_available": false,
+  "source_modified": false
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T04:26:20.508794+00:00",
+  "reviewer": "/root/github_status",
+  "target": "Erdos850.erdos_850.R1.H1",
+  "verdict": "independent_source_review_passed_uncompiled",
+  "compiled": false,
+  "actual_axioms_obtained": false,
+  "proof": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/Erdos850.erdos_850.R1.H1.lean",
+    "bytes": 2727,
+    "lines": 70,
+    "sha256": "ac1f7669445bf909322c5910a57fe513b118a62fbaba76427b70049a6496d848"
+  },
+  "sources": {
+    "commit": "3203d50bc2849586d20b24686804382926d0bab6",
+    "reduction": {
+      "path": "reductions/Erdos850.erdos_850.R1.lean",
+      "git_blob": "3640f4c12880de7b5fc7606289b65a11683bb1fc",
+      "sha256": "7fa6a1b7a514cb091281d58c4f21b52a1286fe402217d5c4c96b63a4aa0bc908",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/3203d50bc2849586d20b24686804382926d0bab6/reductions/Erdos850.erdos_850.R1.lean"
+    },
+    "fc_snapshot": {
+      "container": "data/fc_files.json.gz",
+      "container_sha256": "f393a95a7350842a2e11ea5e2fb4bfb7ed19985a8ea97f0282a77ffe53aa422d",
+      "entry": "FormalConjectures/ErdosProblems/850.lean",
+      "entry_sha256": "24f0e116675927653dd2d0eb9e48924da61422569becde831ebe18573fdf186f",
+      "access": "Recovered only from the same approved repository Git object."
+    }
+  },
+  "statement_fidelity": {
+    "exact_target": "OMA.R_Erdos850_erdos_850_R1.H1",
+    "conditional_antecedent": "There exist naturals x,d,k with x>=2,d>=1 and all six factors x,x+1,x+2,x+d,x+d+1,x+d+2 multiplying to a divisor of d^k.",
+    "conclusion": "There exist distinct x,y with matching prime-factor sets at offsets 0,1,2.",
+    "witness": "y=x+d; d>=1 supplies distinctness, x>=2 supplies all nonzero side conditions.",
+    "verdict": "Exact H1, with no extra assumption and no weakened conclusion."
+  },
+  "proof_review": [
+    {
+      "step": "primeFactors_eq_of_common_power",
+      "verdict": "pass",
+      "reason": "Any prime of a divides d^k and therefore d; it then divides a+d=b. Conversely a prime of b divides d and b, so divides a. Nonzero a,b allow both Nat.mem_primeFactors constructions. The helper also handles d=0 and k=0 correctly."
+    },
+    {
+      "step": "six explicit divisibility witnesses",
+      "verdict": "pass",
+      "reason": "Each witness is the product of exactly the other five factors. Ring normalization proves each factor divides P; transitivity with P divides d^k supplies the six common-power hypotheses."
+    },
+    {
+      "step": "three shifted pairs",
+      "verdict": "pass",
+      "reason": "The helper is applied to (x,x+d),(x+1,x+d+1),(x+2,x+d+2) with the same d,k. Omega only supplies natural-number positivity, distinctness and associativity of the shifts."
+    }
+  ],
+  "api_review": [
+    {
+      "name": "Nat.mem_primeFactors",
+      "statement": "p in n.primeFactors iff p.Prime and p divides n and n != 0",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/PrimeFin.html"
+    },
+    {
+      "name": "Nat.Prime.dvd_of_dvd_pow",
+      "statement": "Prime p and p divides m^n imply p divides m, with no positive-exponent hypothesis required.",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Basic.html"
+    },
+    {
+      "name": "Nat.dvd_add_iff_left",
+      "statement": "Given h : k divides n, k divides m iff k divides m+n; thus .mpr has precisely the reverse direction used in the draft.",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Dvd.html"
+    }
+  ],
+  "api_scope": "Current official documentation confirms the used interfaces; compatibility with the actual pinned runtime is to be established by the checker.",
+  "axiom_risk_review": {
+    "forbidden_tokens_after_comment_removal": [],
+    "imports": [
+      "OMAReductions.R_Erdos850_erdos_850_R1"
+    ],
+    "same_repo_fc_root_has_sorry": true,
+    "root_sorry_used_by_proof": false,
+    "explanation": "The imported source contains the open root theorem, but H1 is a standalone Prop definition. The proof term uses only that definition, the newly proved helper, arithmetic tactics and Mathlib lemmas. It never invokes Erdos850.erdos_850 or reduction main. Only an actual transitive #print axioms report can certify the final compiled dependency closure."
+  },
+  "finite_helper_corroboration": {
+    "a_range": [
+      1,
+      200
+    ],
+    "d_range": [
+      0,
+      100
+    ],
+    "k_range": [
+      0,
+      6
+    ],
+    "admissible_triples_checked": 2011,
+    "positive_shift_triples": 810,
+    "d_zero_triples": 1201,
+    "k_zero_triples": 1,
+    "examples": [
+      {
+        "a": 2,
+        "b": 4,
+        "d": 2,
+        "k": 2
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "d": 2,
+        "k": 3
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "d": 2,
+        "k": 4
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "d": 2,
+        "k": 5
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "d": 2,
+        "k": 6
+      }
+    ],
+    "status": "all_admissible_instances_passed",
+    "scope": "Checks the helper only; no assertion that an H2 six-factor certificate exists."
+  },
+  "lint": {
+    "artifact": "ERDOS850_PRECHECK.json",
+    "observed_exit_code": 0,
+    "run_by": "/root/exact_target using unchanged current-main lint",
+    "independent_rerun": false
+  },
+  "remaining": [
+    "Run the unchanged exact-target checker on these proof bytes.",
+    "Inspect the actual theorem and transitive axiom report before claiming formal acceptance."
+  ],
+  "not_claimed": [
+    "Existence of the six-factor certificate H2",
+    "Unconditional Erdos850 conjecture",
+    "Local Lean compilation",
+    "A verified actual axiom report"
+  ],
+  "blocking_findings": []
+}

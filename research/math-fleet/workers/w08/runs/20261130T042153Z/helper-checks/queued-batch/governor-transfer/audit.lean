@@ -1,0 +1,10 @@
+#print axioms _root_.Research.Erdos396.GovernorTransfer.centralBinom_valuation_le_shift
+#print axioms _root_.Research.Erdos396.GovernorTransfer.Guards.centralBinom_valuation_le_shift
+#print axioms _root_.Research.Erdos396.GovernorTransfer.governor_shift_prime_payment
+#print axioms _root_.Research.Erdos396.GovernorTransfer.Guards.governor_shift_prime_payment
+#print axioms _root_.Research.Erdos396.GovernorTransfer.residue_of_window_divisor
+#print axioms _root_.Research.Erdos396.GovernorTransfer.Guards.residue_of_window_divisor
+#print axioms _root_.Research.Erdos396.GovernorTransfer.governor_window_large_prime_payment
+#print axioms _root_.Research.Erdos396.GovernorTransfer.Guards.governor_window_large_prime_payment
+#print axioms _root_.Research.Erdos396.GovernorTransfer.governor_window_dvd_of_small_prime_payment
+#print axioms _root_.Research.Erdos396.GovernorTransfer.Guards.governor_window_dvd_of_small_prime_payment

@@ -1,0 +1,72 @@
+--- verify_pr_artifact.py@3fa4a907
++++ verify_pr_artifact.py@provenance-fix
+@@ -52,7 +52,7 @@
+ 
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__)
+-    for flag in ("expected", "zip", "proof"):
++    for flag in ("expected", "zip", "proof", "job-log"):
+         ap.add_argument("--" + flag, required=True, type=Path)
+     args = ap.parse_args()
+     expected_raw = args.expected.read_bytes()
+@@ -70,12 +70,14 @@
+         need(isinstance(obj, dict), "authenticated metadata is required")
+         for field in fields:
+             positive(obj.get(field), field)
++    need(run["run_attempt"] == job["run_attempt"] == 1,
++         "this narrow auditor supports first attempts only; reruns require a separate audit")
+     number = pr["number"]
+     need(pr["html_url"] == f"https://github.com/{OWNER}/pull/{number}" and
+          pr["base"]["repo"]["full_name"] == pr["head"]["repo"]["full_name"] == OWNER and
+          pr["base"]["ref"] == "main" and pr["head"]["sha"] == S, "PR repository/base/exact head mismatch")
+     successful(run, "check-proof run")
+-    need(run["name"] == "check-proof" and run["path"] == ".github/workflows/check-proof.yml" and
++    need(run["name"] == f"check-proof #{number}" and run["path"] == ".github/workflows/check-proof.yml" and
+          run["event"] == "pull_request" and run["head_sha"] == S and
+          run["repository"]["full_name"] == OWNER and
+          run["html_url"] == f"https://github.com/{OWNER}/actions/runs/{run['id']}", "wrong actual PR run")
+@@ -97,6 +99,34 @@
+     need(len(run_prs) == 1 and run_prs[0]["head"]["sha"] == S and
+          run_prs[0]["base"]["sha"] == parents[0]["sha"],
+          "tested synthetic merge does not match the actual run's PR source/base")
++    retrieval = e["job_log_retrieval"]
++    need(retrieval["repository"] == OWNER and retrieval["job_id"] == job["id"] and
++         retrieval["run_id"] == run["id"] and retrieval["run_attempt"] == 1 and
++         retrieval["source"] == "github_fetch_workflow_job_logs decoded content" and
++         retrieval["api_url"] == f"https://api.github.com/repos/{OWNER}/actions/jobs/{job['id']}/logs",
++         "authenticated job-log retrieval is not bound to this actual job/run/attempt")
++    positive(retrieval["decoded_utf8_bytes"], "decoded job-log byte count")
++    need(isinstance(retrieval["decoded_utf8_sha256"], str) and
++         re.fullmatch(r"[0-9a-f]{64}", retrieval["decoded_utf8_sha256"]),
++         "authenticated decoded job-log hash is required")
++    log_raw = args.job_log.read_bytes()
++    need(len(log_raw) == retrieval["decoded_utf8_bytes"] and
++         sha(log_raw) == retrieval["decoded_utf8_sha256"], "actual job-log bytes mismatch")
++    lines = log_raw.decode("utf-8").splitlines()
++    stamp = r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{7}Z "
++    def command_positions(command):
++        return [i for i, line in enumerate(lines)
++                if re.fullmatch(stamp + re.escape("[command]/usr/bin/git " + command), line)]
++    positions = command_positions("log -1 --format=%H")
++    need(len(positions) == 1 and positions[0] + 1 < len(lines),
++         "expected one actual checkout git-log command and immediate result")
++    checkout_report = re.fullmatch(stamp + r"([0-9a-f]{40})", lines[positions[0] + 1])
++    need(checkout_report is not None and checkout_report[1] == M,
++         "actual checkout commit is not the authenticated tested merge")
++    fetches = command_positions("-c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +" + M + f":refs/remotes/pull/{number}/merge")
++    checkouts = command_positions(f"checkout --progress --force refs/remotes/pull/{number}/merge")
++    need(len(fetches) == len(checkouts) == 1 and fetches[0] < checkouts[0] < positions[0],
++         "actual merge fetch/checkout/log sequence is not bound to this PR")
+     # GitHub surfaces may report the PR source or tested merge in this field.
+     # Both allowed commits are independently bound above; no other SHA is accepted.
+     need(job["head_sha"] in (S, M), "job head is neither verified source nor tested merge")
+@@ -143,6 +173,9 @@
+         "run_id": run["id"], "run_attempt": run["run_attempt"], "job_id": job["id"],
+         "synthetic_merge_commit": M, "synthetic_merge_parents": [p["sha"] for p in parents],
+         "actual_compile_step": "success", "actual_final_acceptance_step": "success",
++        "attempt_policy": "first_attempt_only", "job_log_sha256": sha(log_raw),
++        "job_log_bytes": len(log_raw), "actual_checkout_merge": checkout_report[1],
++        "checkout_report_line": positions[0] + 2,
+         "artifact_id": artifact["id"], "artifact_sha256": sha(archive), "artifact_bytes": len(archive),
+         "pr_txt_sha256": sha(pr_raw), "verdict_sha256": sha(verdict_raw),
+         "actual_axioms": axioms, "official_verdict": "accepted",

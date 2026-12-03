@@ -1,0 +1,38 @@
+{
+  "status": "PASS: independent mathematical and static source review; not compiled",
+  "reviewer": "/root/exact_target",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SemiprimeCarry.lean",
+    "sha256": "0aa65ba35e5617dfa3fc348671f61b493a2fd67862de4d182b3d466e70e77bd7"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SemiprimeCarry.guard.lean",
+    "sha256": "fc1e2f358ba97de89a5faa2f555f6c9ddb4bbf67f2094816285c997ac4baab90"
+  },
+  "checked_prefix_exact_bytes": true,
+  "checked_prefix_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.SemiprimeCarry.balanced_pair_payment",
+      "guard_name": "Research.Erdos396.SemiprimeCarry.Guards.balanced_pair_payment"
+    }
+  ],
+  "checks": {
+    "units_carry": "The residue r is in [0,p); p<=2r forces floor(2r/p)=1. The factorial recurrence gives valuation((2r)!)=1 while valuation(r!)=0, hence valuation(C(r))=1. The block identity can only increase the valuation.",
+    "cofactor_transfer": "For shift j<p, the nonnegative low-residue and correction terms in the checked block identity preserve at least the cofactor valuation.",
+    "corridor": "With t=q-p>0, the lower inequality gives c*t<p and 2*c*t<q; the upper inequality gives p<2*c*t. Thus c*q mod p=c*t has a doubling carry, while c*p mod q=q-c*t has a doubling carry.",
+    "natural_subtraction": "c>=1 supplies (c-1)+1=c. Strict positive c*t<q supplies 0<q-c*t<q. No truncated-subtraction ambiguity remains.",
+    "shift": "c<p<q gives c-1<p and c-1<q; both block decompositions use exactly c*p*q+(c-1).",
+    "scope": "Only a local sufficient condition. No simultaneous endpoint, full-window divisibility, or existence is claimed.",
+    "guard": "Fully explicit named theorem faithfully restates all quantifiers/hypotheses and root-qualified selected source theorem.",
+    "transport": "Unmodified deployed adapter source policy and assembly passed."
+  },
+  "primary_api_sources": [
+    "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Div/Basic.html#Nat.le_div_iff_mul_le",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Factorization.html#Nat.factorization_factorial_eq_zero_of_lt"
+  ],
+  "assembled_sha256": "387cde30c85a6cc030e253a064fa434c91350758494dc74e00884157c7df7d82",
+  "actual_axiom_outputs_available": false,
+  "compiler_invoked": false,
+  "source_modified": false
+}

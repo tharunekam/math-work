@@ -1,0 +1,935 @@
+﻿2026-11-30T06:31:36.9475827Z Current runner version: '2.338.2'
+2026-11-30T06:31:36.9497817Z ##[group]Runner Image Provisioner
+2026-11-30T06:31:36.9498443Z Hosted Compute Agent
+2026-11-30T06:31:36.9498894Z Version: 20261111.635
+2026-11-30T06:31:36.9499374Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T06:31:36.9499867Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T06:31:36.9500355Z Worker ID: {e1d12960-6801-447d-96ed-29e55398e3f2}
+2026-11-30T06:31:36.9500872Z Region: us-east-1
+2026-11-30T06:31:36.9501553Z Cloud: AWS
+2026-11-30T06:31:36.9501952Z ##[endgroup]
+2026-11-30T06:31:36.9502955Z ##[group]Operating System
+2026-11-30T06:31:36.9503429Z Ubuntu
+2026-11-30T06:31:36.9503787Z 24.04.5
+2026-11-30T06:31:36.9504160Z LTS
+2026-11-30T06:31:36.9504516Z ##[endgroup]
+2026-11-30T06:31:36.9504895Z ##[group]Runner Image
+2026-11-30T06:31:36.9505313Z Image: ubuntu-24.04
+2026-11-30T06:31:36.9505719Z Version: 20261122.23.1
+2026-11-30T06:31:36.9506624Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T06:31:36.9507695Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T06:31:36.9508439Z ##[endgroup]
+2026-11-30T06:31:36.9509394Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T06:31:36.9511049Z Contents: read
+2026-11-30T06:31:36.9511728Z Metadata: read
+2026-11-30T06:31:36.9512167Z ##[endgroup]
+2026-11-30T06:31:36.9513720Z Secret source: Actions
+2026-11-30T06:31:36.9514424Z Cache mode: write
+2026-11-30T06:31:36.9514919Z Prepare workflow directory
+2026-11-30T06:31:37.0010386Z Prepare all required actions
+2026-11-30T06:31:37.0063277Z Getting action download info
+2026-11-30T06:31:37.1644875Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T06:31:38.7704852Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-11-30T06:31:39.0505878Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T06:31:39.4346566Z Complete job name: verify-helpers
+2026-11-30T06:31:39.5098843Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-11-30T06:31:39.5100189Z with:
+2026-11-30T06:31:39.5100937Z   ref: 334f51e8db25082bb7689b97f738e5f75ba3acb4
+2026-11-30T06:31:39.5102211Z   path: control
+2026-11-30T06:31:39.5102928Z   fetch-depth: 2
+2026-11-30T06:31:39.5103778Z   persist-credentials: false
+2026-11-30T06:31:39.5105251Z   sparse-checkout: .github/workflows/math-fleet-w08-helper.yml
+research/math-fleet/workers/w08/helper-verifier
+
+2026-11-30T06:31:39.5106814Z   sparse-checkout-cone-mode: false
+2026-11-30T06:31:39.5107780Z   repository: tharunekam/open-math-agents
+2026-11-30T06:31:39.5114426Z   token: ***
+2026-11-30T06:31:39.5115171Z   ssh-strict: true
+2026-11-30T06:31:39.5115914Z   ssh-user: git
+2026-11-30T06:31:39.5116626Z   clean: true
+2026-11-30T06:31:39.5117389Z   fetch-tags: false
+2026-11-30T06:31:39.5118128Z   show-progress: true
+2026-11-30T06:31:39.5118895Z   lfs: false
+2026-11-30T06:31:39.5119606Z   submodules: false
+2026-11-30T06:31:39.5120434Z   set-safe-directory: true
+2026-11-30T06:31:39.5121387Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:31:39.5122499Z env:
+2026-11-30T06:31:39.5123448Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:31:39.5124789Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:39.5125837Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:31:39.5126561Z ##[endgroup]
+2026-11-30T06:31:43.4431631Z Syncing repository: tharunekam/open-math-agents
+2026-11-30T06:31:43.4433044Z ##[group]Getting Git version info
+2026-11-30T06:31:43.4433553Z Working directory is '/home/runner/work/open-math-agents/open-math-agents/control'
+2026-11-30T06:31:43.4434193Z [command]/usr/bin/git version
+2026-11-30T06:31:43.7543980Z git version 2.56.1
+2026-11-30T06:31:43.7558993Z ##[endgroup]
+2026-11-30T06:31:43.7567322Z Temporarily overriding HOME='/home/runner/work/_temp/84b6a9dc-5019-4932-ba35-5e0d5617b0dd' before making global git config changes
+2026-11-30T06:31:43.7567996Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:31:43.7570855Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents/control
+2026-11-30T06:31:43.7907256Z ##[group]Initializing the repository
+2026-11-30T06:31:43.7909722Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents/control
+2026-11-30T06:31:43.8046773Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T06:31:43.8047436Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T06:31:43.8047897Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T06:31:43.8048366Z hint: call:
+2026-11-30T06:31:43.8048697Z hint:
+2026-11-30T06:31:43.8049280Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T06:31:43.8049726Z hint:
+2026-11-30T06:31:43.8050178Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T06:31:43.8050723Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T06:31:43.8051157Z hint:
+2026-11-30T06:31:43.8051795Z hint: 	git branch -m <name>
+2026-11-30T06:31:43.8052173Z hint:
+2026-11-30T06:31:43.8052527Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T06:31:43.8057412Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/control/.git/
+2026-11-30T06:31:43.8065155Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/open-math-agents
+2026-11-30T06:31:43.8105235Z ##[endgroup]
+2026-11-30T06:31:43.8105916Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:31:43.8108368Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T06:31:43.8128794Z ##[endgroup]
+2026-11-30T06:31:43.8129577Z ##[group]Setting up auth
+2026-11-30T06:31:43.8134234Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:31:43.8158815Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:31:44.2443243Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:31:44.2485308Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:31:44.2610858Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:31:44.2632629Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:31:44.2776434Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T06:31:44.2800037Z ##[endgroup]
+2026-11-30T06:31:44.2800695Z ##[group]Fetching the repository
+2026-11-30T06:31:44.2809941Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin 334f51e8db25082bb7689b97f738e5f75ba3acb4
+2026-11-30T06:31:44.7861148Z From https://github.com/tharunekam/open-math-agents
+2026-11-30T06:31:44.7862098Z  * branch            334f51e8db25082bb7689b97f738e5f75ba3acb4 -> FETCH_HEAD
+2026-11-30T06:31:44.7873930Z ##[endgroup]
+2026-11-30T06:31:44.7874529Z ##[group]Determining the checkout info
+2026-11-30T06:31:44.7875063Z ##[endgroup]
+2026-11-30T06:31:44.7875598Z ##[group]Setting up sparse checkout
+2026-11-30T06:31:44.7876021Z [command]/usr/bin/git config core.sparseCheckout true
+2026-11-30T06:31:44.7898911Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-11-30T06:31:44.7920417Z .git/info/sparse-checkout
+2026-11-30T06:31:44.7926520Z ##[endgroup]
+2026-11-30T06:31:44.7926934Z ##[group]Checking out the ref
+2026-11-30T06:31:44.7930892Z [command]/usr/bin/git checkout --progress --force 334f51e8db25082bb7689b97f738e5f75ba3acb4
+2026-11-30T06:31:45.0524118Z Note: switching to '334f51e8db25082bb7689b97f738e5f75ba3acb4'.
+2026-11-30T06:31:45.0524387Z 
+2026-11-30T06:31:45.0524641Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T06:31:45.0525043Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T06:31:45.0525486Z state without impacting any branches by switching back to a branch.
+2026-11-30T06:31:45.0525706Z 
+2026-11-30T06:31:45.0525909Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T06:31:45.0526268Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T06:31:45.0526455Z 
+2026-11-30T06:31:45.0526955Z   git switch -c <new-branch-name>
+2026-11-30T06:31:45.0527559Z 
+2026-11-30T06:31:45.0527673Z Or undo this operation with:
+2026-11-30T06:31:45.0527906Z 
+2026-11-30T06:31:45.0527993Z   git switch -
+2026-11-30T06:31:45.0528202Z 
+2026-11-30T06:31:45.0528459Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T06:31:45.0528764Z 
+2026-11-30T06:31:45.0529008Z HEAD is now at 334f51e w08: verify complete aligned semiprime criterion and prime-power exclusion
+2026-11-30T06:31:45.0540091Z ##[endgroup]
+2026-11-30T06:31:45.0580133Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:31:45.0597993Z 334f51e8db25082bb7689b97f738e5f75ba3acb4
+2026-11-30T06:31:45.0605532Z ##[group]Removing auth
+2026-11-30T06:31:45.0609171Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:31:45.0631959Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:31:45.0817557Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:31:45.0839881Z http.https://github.com/.extraheader
+2026-11-30T06:31:45.0845473Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T06:31:45.0865074Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:31:45.1046720Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:31:45.1066566Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:31:45.1243563Z ##[endgroup]
+2026-11-30T06:31:45.1425268Z ##[group]Run python3 -I -m unittest discover -s control/research/math-fleet/workers/w08/helper-verifier -p test_verify.py -v
+2026-11-30T06:31:45.1425983Z [36;1mpython3 -I -m unittest discover -s control/research/math-fleet/workers/w08/helper-verifier -p test_verify.py -v[0m
+2026-11-30T06:31:45.5956366Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:31:45.5956668Z env:
+2026-11-30T06:31:45.5956972Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:31:45.5957369Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:45.5957701Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:31:45.5957903Z ##[endgroup]
+2026-11-30T06:31:45.7294378Z test_compiler_pin_has_published_prior_runtime_evidence (test_verify.DeploymentTests.test_compiler_pin_has_published_prior_runtime_evidence) ... ok
+2026-11-30T06:31:45.7295415Z test_workflow_keeps_one_lane_read_only_and_cache_restore_only (test_verify.DeploymentTests.test_workflow_keeps_one_lane_read_only_and_cache_restore_only) ... ok
+2026-11-30T06:31:45.7296497Z test_event_repository_branch_commit_and_push_fences (test_verify.EventTests.test_event_repository_branch_commit_and_push_fences) ... ok
+2026-11-30T06:31:45.7297241Z test_exact_single_commit_push (test_verify.EventTests.test_exact_single_commit_push) ... ok
+2026-11-30T06:31:45.7365480Z test_assessment_distinguishes_rejection_shutdown_timeout_and_success (test_verify.EvidenceTests.test_assessment_distinguishes_rejection_shutdown_timeout_and_success) ... ok
+2026-11-30T06:31:45.7424781Z test_changed_assembly_guard_or_command_never_passes (test_verify.EvidenceTests.test_changed_assembly_guard_or_command_never_passes) ... ok
+2026-11-30T06:31:45.7432942Z test_changed_commit_metadata_cannot_reuse_a_semantic_key (test_verify.EvidenceTests.test_changed_commit_metadata_cannot_reuse_a_semantic_key) ... ok
+2026-11-30T06:31:45.7433783Z test_complete_reports_with_allowed_axioms (test_verify.EvidenceTests.test_complete_reports_with_allowed_axioms) ... ok
+2026-11-30T06:31:45.7436133Z test_exact_request_and_provenance_binding (test_verify.EvidenceTests.test_exact_request_and_provenance_binding) ... ok
+2026-11-30T06:31:45.7436846Z test_lean_declaration_names_with_apostrophes (test_verify.EvidenceTests.test_lean_declaration_names_with_apostrophes) ... ok
+2026-11-30T06:31:45.7449321Z test_missing_duplicate_or_changed_provenance_entries_fault (test_verify.EvidenceTests.test_missing_duplicate_or_changed_provenance_entries_fault) ... ok
+2026-11-30T06:31:45.7450327Z test_missing_duplicate_unexpected_and_partial_reports (test_verify.EvidenceTests.test_missing_duplicate_unexpected_and_partial_reports) ... ok
+2026-11-30T06:31:45.7451192Z test_sorry_and_extra_axioms_reject_the_actual_log (test_verify.EvidenceTests.test_sorry_and_extra_axioms_reject_the_actual_log) ... ok
+2026-11-30T06:31:45.7452747Z test_exact_assembly_and_both_audits (test_verify.InputTests.test_exact_assembly_and_both_audits) ... ok
+2026-11-30T06:31:45.7593261Z test_real_git_tree_path_and_symlink_validation (test_verify.InputTests.test_real_git_tree_path_and_symlink_validation) ... ok
+2026-11-30T06:31:45.7594272Z test_regular_blob_exact_hash_and_byte_limit (test_verify.InputTests.test_regular_blob_exact_hash_and_byte_limit) ... ok
+2026-11-30T06:31:45.7602249Z test_shortcuts_and_executable_source_are_refused (test_verify.InputTests.test_shortcuts_and_executable_source_are_refused) ... ok
+2026-11-30T06:31:45.7603265Z test_unsupported_imports_and_guard_without_root_reference (test_verify.InputTests.test_unsupported_imports_and_guard_without_root_reference) ... ok
+2026-11-30T06:31:45.7604215Z test_batch_bounds_and_duplicate_entries (test_verify.SchemaTests.test_batch_bounds_and_duplicate_entries) ... ok
+2026-11-30T06:31:45.7604885Z test_duplicate_json_keys (test_verify.SchemaTests.test_duplicate_json_keys) ... ok
+2026-11-30T06:31:45.7607664Z test_duplicate_or_injected_declarations (test_verify.SchemaTests.test_duplicate_or_injected_declarations) ... ok
+2026-11-30T06:31:45.7609651Z test_foreign_repository_and_nonhelper_purpose (test_verify.SchemaTests.test_foreign_repository_and_nonhelper_purpose) ... ok
+2026-11-30T06:31:45.7611685Z test_four_distinct_helpers_allowed (test_verify.SchemaTests.test_four_distinct_helpers_allowed) ... ok
+2026-11-30T06:31:45.7613432Z test_mutable_or_malformed_hashes (test_verify.SchemaTests.test_mutable_or_malformed_hashes) ... ok
+2026-11-30T06:31:45.7616822Z test_path_traversal_absolute_and_unicode (test_verify.SchemaTests.test_path_traversal_absolute_and_unicode) ... ok
+2026-11-30T06:31:45.7617566Z test_request_labels_do_not_change_semantic_key (test_verify.SchemaTests.test_request_labels_do_not_change_semantic_key) ... ok
+2026-11-30T06:31:45.7619289Z test_unknown_commands_environment_and_flags (test_verify.SchemaTests.test_unknown_commands_environment_and_flags) ... ok
+2026-11-30T06:31:45.7620147Z test_valid_distinct_source_and_guard_commits (test_verify.SchemaTests.test_valid_distinct_source_and_guard_commits) ... ok
+2026-11-30T06:31:45.7620482Z 
+2026-11-30T06:31:45.7620671Z ----------------------------------------------------------------------
+2026-11-30T06:31:45.7621739Z Ran 28 tests in 0.033s
+2026-11-30T06:31:45.7621892Z 
+2026-11-30T06:31:45.7622002Z OK
+2026-11-30T06:31:45.7756636Z ##[group]Run python3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py validate
+2026-11-30T06:31:45.7757208Z [36;1mpython3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py validate[0m
+2026-11-30T06:31:45.7779127Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:31:45.7779443Z env:
+2026-11-30T06:31:45.7779722Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:31:45.7780128Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:45.7780430Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:31:45.7780713Z ##[endgroup]
+2026-11-30T06:31:45.8245810Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-11-30T06:31:45.8246134Z with:
+2026-11-30T06:31:45.8246363Z   repository: google-deepmind/formal-conjectures
+2026-11-30T06:31:45.8246676Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-30T06:31:45.8246925Z   path: fc
+2026-11-30T06:31:45.8247119Z   persist-credentials: false
+2026-11-30T06:31:45.8249022Z   token: ***
+2026-11-30T06:31:45.8249214Z   ssh-strict: true
+2026-11-30T06:31:45.8249486Z   ssh-user: git
+2026-11-30T06:31:45.8249683Z   clean: true
+2026-11-30T06:31:45.8249883Z   sparse-checkout-cone-mode: true
+2026-11-30T06:31:45.8250135Z   fetch-depth: 1
+2026-11-30T06:31:45.8250329Z   fetch-tags: false
+2026-11-30T06:31:45.8250548Z   show-progress: true
+2026-11-30T06:31:45.8250758Z   lfs: false
+2026-11-30T06:31:45.8250949Z   submodules: false
+2026-11-30T06:31:45.8251199Z   set-safe-directory: true
+2026-11-30T06:31:45.8251635Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:31:45.8251899Z env:
+2026-11-30T06:31:45.8252262Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:31:45.8252637Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:45.8252948Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:31:45.8253174Z ##[endgroup]
+2026-11-30T06:31:45.8873058Z Syncing repository: google-deepmind/formal-conjectures
+2026-11-30T06:31:45.8876435Z ##[group]Getting Git version info
+2026-11-30T06:31:45.8876891Z Working directory is '/home/runner/work/open-math-agents/open-math-agents/fc'
+2026-11-30T06:31:45.8897922Z [command]/usr/bin/git version
+2026-11-30T06:31:45.8923220Z git version 2.56.1
+2026-11-30T06:31:45.8935151Z ##[endgroup]
+2026-11-30T06:31:45.8943898Z Temporarily overriding HOME='/home/runner/work/_temp/4ea223af-091e-4a1f-b0db-6c62dd8a3362' before making global git config changes
+2026-11-30T06:31:45.8944672Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:31:45.8946768Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:45.8968939Z ##[group]Initializing the repository
+2026-11-30T06:31:45.8972834Z [command]/usr/bin/git init /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:45.8996613Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T06:31:45.8997287Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T06:31:45.8998097Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T06:31:45.8998693Z hint: call:
+2026-11-30T06:31:45.8998987Z hint:
+2026-11-30T06:31:45.8999429Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T06:31:45.8999872Z hint:
+2026-11-30T06:31:45.9000338Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T06:31:45.9000989Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T06:31:45.9001742Z hint:
+2026-11-30T06:31:45.9002107Z hint: 	git branch -m <name>
+2026-11-30T06:31:45.9002411Z hint:
+2026-11-30T06:31:45.9002817Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T06:31:45.9003553Z Initialized empty Git repository in /home/runner/work/open-math-agents/open-math-agents/fc/.git/
+2026-11-30T06:31:45.9005601Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-11-30T06:31:45.9029363Z ##[endgroup]
+2026-11-30T06:31:45.9029781Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:31:45.9032398Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T06:31:45.9051837Z ##[endgroup]
+2026-11-30T06:31:45.9052212Z ##[group]Setting up auth
+2026-11-30T06:31:45.9056407Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:31:45.9080002Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:31:45.9227241Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:31:45.9248279Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:31:45.9393510Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:31:45.9415257Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:31:45.9557579Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T06:31:45.9581716Z ##[endgroup]
+2026-11-30T06:31:45.9582212Z ##[group]Fetching the repository
+2026-11-30T06:31:45.9587324Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-30T06:31:46.2198283Z From https://github.com/google-deepmind/formal-conjectures
+2026-11-30T06:31:46.2198696Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-11-30T06:31:46.2202299Z ##[endgroup]
+2026-11-30T06:31:46.2202698Z ##[group]Determining the checkout info
+2026-11-30T06:31:46.2204013Z ##[endgroup]
+2026-11-30T06:31:46.2208164Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T06:31:46.2251934Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T06:31:46.2273313Z ##[group]Checking out the ref
+2026-11-30T06:31:46.2276556Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-30T06:31:46.3073936Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-11-30T06:31:46.3074382Z 
+2026-11-30T06:31:46.3074739Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T06:31:46.3075432Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T06:31:46.3076057Z state without impacting any branches by switching back to a branch.
+2026-11-30T06:31:46.3076378Z 
+2026-11-30T06:31:46.3076685Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T06:31:46.3077110Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T06:31:46.3077334Z 
+2026-11-30T06:31:46.3077453Z   git switch -c <new-branch-name>
+2026-11-30T06:31:46.3077649Z 
+2026-11-30T06:31:46.3077744Z Or undo this operation with:
+2026-11-30T06:31:46.3077939Z 
+2026-11-30T06:31:46.3078039Z   git switch -
+2026-11-30T06:31:46.3078191Z 
+2026-11-30T06:31:46.3078470Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T06:31:46.3078764Z 
+2026-11-30T06:31:46.3079149Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-11-30T06:31:46.3080131Z ##[endgroup]
+2026-11-30T06:31:46.3113785Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:31:46.3130911Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-11-30T06:31:46.3137210Z ##[group]Removing auth
+2026-11-30T06:31:46.3139903Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:31:46.3160393Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:31:46.3311630Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:31:46.3328164Z http.https://github.com/.extraheader
+2026-11-30T06:31:46.3333129Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T06:31:46.3355532Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:31:46.3500499Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:31:46.3521652Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:31:46.3663543Z ##[endgroup]
+2026-11-30T06:31:46.3748943Z ##[group]Run python3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py prepare
+2026-11-30T06:31:46.3749566Z [36;1mpython3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py prepare[0m
+2026-11-30T06:31:46.3773153Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:31:46.3773408Z env:
+2026-11-30T06:31:46.3773707Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:31:46.3774117Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:46.3774427Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:31:46.3774657Z ##[endgroup]
+2026-11-30T06:31:47.3257004Z ##[group]Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-11-30T06:31:47.3257386Z with:
+2026-11-30T06:31:47.3257809Z   path: /home/runner/work/open-math-agents/open-math-agents/.elan
+/home/runner/work/open-math-agents/open-math-agents/fc/.lake
+
+2026-11-30T06:31:47.3258699Z   key: math-fleet-v1-Linux-X64-lean4.33.1-fc9097e2f90e66d2f6244209cb1c07f7120d17ec53-mathlib0df444a360eaa60ab8c11dca51a86af692955474-checkere191f84ed55c2358d609a1160837cbc1397e06bd
+2026-11-30T06:31:47.3259365Z   enableCrossOsArchive: false
+2026-11-30T06:31:47.3259619Z   fail-on-cache-miss: false
+2026-11-30T06:31:47.3259848Z   lookup-only: false
+2026-11-30T06:31:47.3260045Z env:
+2026-11-30T06:31:47.3260382Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:31:47.3260759Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:47.3261066Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:31:47.3261494Z ##[endgroup]
+2026-11-30T06:31:47.4105770Z (node:2582) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T06:31:47.4106912Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T06:31:47.5430638Z Cache not found for input keys: math-fleet-v1-Linux-X64-lean4.33.1-fc9097e2f90e66d2f6244209cb1c07f7120d17ec53-mathlib0df444a360eaa60ab8c11dca51a86af692955474-checkere191f84ed55c2358d609a1160837cbc1397e06bd
+2026-11-30T06:31:47.5509482Z ##[group]Run set -euo pipefail
+2026-11-30T06:31:47.5509823Z [36;1mset -euo pipefail[0m
+2026-11-30T06:31:47.5510090Z [36;1mecho "$ELAN_HOME/bin" >> "$GITHUB_PATH"[0m
+2026-11-30T06:31:47.5510385Z [36;1m{[0m
+2026-11-30T06:31:47.5510606Z [36;1m  if [ "$CACHE_HIT" != true ]; then[0m
+2026-11-30T06:31:47.5510932Z [36;1m    curl -fsSL --retry 3 --retry-delay 5 --max-time 90 \[0m
+2026-11-30T06:31:47.5511694Z [36;1m      https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh \[0m
+2026-11-30T06:31:47.5512216Z [36;1m      -o helper-evidence/elan-init.sh[0m
+2026-11-30T06:31:47.5512718Z [36;1m    echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  helper-evidence/elan-init.sh' | sha256sum --check[0m
+2026-11-30T06:31:47.5513287Z [36;1m    sh helper-evidence/elan-init.sh -y --no-modify-path --default-toolchain none[0m
+2026-11-30T06:31:47.5513661Z [36;1m    cd "$OMA_FC"[0m
+2026-11-30T06:31:47.5513976Z [36;1m    "$ELAN_HOME/bin/lake" exe cache get[0m
+2026-11-30T06:31:47.5514356Z [36;1m  else[0m
+2026-11-30T06:31:47.5514628Z [36;1m    echo 'Restored exact trusted cache; identity checks follow.'[0m
+2026-11-30T06:31:47.5514919Z [36;1m  fi[0m
+2026-11-30T06:31:47.5515203Z [36;1m} 2>&1 | tee "$GITHUB_WORKSPACE/helper-evidence/setup.log"[0m
+2026-11-30T06:31:47.5541177Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:31:47.5541756Z env:
+2026-11-30T06:31:47.5542054Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:31:47.5542471Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:31:47.5542776Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:31:47.5542982Z   CACHE_HIT: 
+2026-11-30T06:31:47.5543210Z ##[endgroup]
+2026-11-30T06:31:47.6681019Z helper-evidence/elan-init.sh: OK
+2026-11-30T06:31:47.7224240Z info: downloading installer
+2026-11-30T06:31:48.0917966Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-11-30T06:31:51.3685345Z info: installing /home/runner/work/open-math-agents/open-math-agents/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-11-30T06:31:56.1955750Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-11-30T06:32:20.7139053Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-11-30T06:32:22.3578007Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-11-30T06:32:22.4935008Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-11-30T06:32:22.5019773Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-11-30T06:32:22.6237402Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-11-30T06:32:22.6322878Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-11-30T06:32:22.8070657Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-11-30T06:32:22.8194204Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-11-30T06:32:23.0936545Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-11-30T06:32:23.5669567Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-11-30T06:32:23.8597648Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-11-30T06:32:23.8729288Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-11-30T06:32:24.0740005Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-11-30T06:32:24.0836153Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-11-30T06:32:25.9938012Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-11-30T06:32:26.0186745Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-11-30T06:32:26.2125703Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-11-30T06:32:26.5237421Z ✔ [2/6] Built Cache.Cli (189ms)
+2026-11-30T06:32:26.9242866Z ✔ [4/11] Built Cache.Lean (228ms)
+2026-11-30T06:32:27.4248090Z ✔ [6/12] Built Batteries.Tactic.OpenPrivate (545ms)
+2026-11-30T06:32:27.6249900Z ✔ [7/12] Built Cache.Infra (237ms)
+2026-11-30T06:32:28.5259210Z ✔ [8/13] Built Cache.IO (871ms)
+2026-11-30T06:32:29.0264279Z ✔ [10/27] Built Cache.Hashing (489ms)
+2026-11-30T06:32:30.3277617Z ✔ [11/27] Built Cache.Requests (1.3s)
+2026-11-30T06:32:30.4281079Z ✔ [12/27] Built Cache.Cli:c.o (84ms)
+2026-11-30T06:32:30.5280060Z ✔ [13/27] Built Cache.Lean:c.o (92ms)
+2026-11-30T06:32:31.3292883Z ✔ [14/27] Built Batteries.Tactic.OpenPrivate:c.o (817ms)
+2026-11-30T06:32:32.3302699Z ✔ [15/27] Built Cache.IO:c.o (1.1s)
+2026-11-30T06:32:32.6307615Z ✔ [16/27] Built Cache.Hashing:c.o (292ms)
+2026-11-30T06:32:32.8310925Z ✔ [17/27] Built Cache.Infra:c.o (138ms)
+2026-11-30T06:32:34.7330841Z ✔ [18/27] Built Cache.Requests:c.o (1.9s)
+2026-11-30T06:32:35.0332445Z ✔ [19/27] Built Cache.Marker (361ms)
+2026-11-30T06:32:35.1335133Z ✔ [20/27] Built Cache.Marker:c.o (76ms)
+2026-11-30T06:32:35.5337551Z ✔ [21/27] Built Cache.Query (439ms)
+2026-11-30T06:32:35.7341033Z ✔ [22/27] Built Cache.Query:c.o (200ms)
+2026-11-30T06:32:36.2346383Z ✔ [23/27] Built Cache.Warning (419ms)
+2026-11-30T06:32:36.3346463Z ✔ [24/27] Built Cache.Warning:c.o (173ms)
+2026-11-30T06:32:37.1359910Z ✔ [25/27] Built Cache.Main (775ms)
+2026-11-30T06:32:37.8363365Z ✔ [26/27] Built Cache.Main:c.o (689ms)
+2026-11-30T06:32:38.4371199Z ✔ [27/27] Built cache:exe (635ms)
+2026-11-30T06:32:39.7579680Z Current branch: HEAD
+2026-11-30T06:32:39.7580131Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-11-30T06:32:39.7581073Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-11-30T06:32:40.6503224Z 
+2026-11-30T06:32:40.7524928Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 19 KB/s], Decompressed: 0
+2026-11-30T06:32:40.8522933Z Downloaded: 94 file(s) [attempted 94/8690 = 1%, 1583 KB/s], Decompressed: 15
+2026-11-30T06:32:40.9553220Z Downloaded: 209 file(s) [attempted 209/8690 = 2%, 832 KB/s], Decompressed: 53
+2026-11-30T06:32:41.0546151Z Downloaded: 323 file(s) [attempted 323/8690 = 3%, 692 KB/s], Decompressed: 53
+2026-11-30T06:32:41.1589849Z Downloaded: 454 file(s) [attempted 454/8690 = 5%, 889 KB/s], Decompressed: 128
+2026-11-30T06:32:41.2587223Z Downloaded: 586 file(s) [attempted 586/8690 = 6%, 2235 KB/s], Decompressed: 128
+2026-11-30T06:32:41.3620270Z Downloaded: 722 file(s) [attempted 722/8690 = 8%, 4383 KB/s], Decompressed: 128
+2026-11-30T06:32:41.4620085Z Downloaded: 857 file(s) [attempted 857/8690 = 9%, 305 KB/s], Decompressed: 128
+2026-11-30T06:32:41.5606855Z Downloaded: 999 file(s) [attempted 999/8690 = 11%, 978 KB/s], Decompressed: 128
+2026-11-30T06:32:41.6622641Z Downloaded: 1134 file(s) [attempted 1134/8690 = 13%, 312 KB/s], Decompressed: 128
+2026-11-30T06:32:41.7632638Z Downloaded: 1272 file(s) [attempted 1272/8690 = 14%, 1853 KB/s], Decompressed: 360
+2026-11-30T06:32:41.8624308Z Downloaded: 1414 file(s) [attempted 1414/8690 = 16%, 746 KB/s], Decompressed: 360
+2026-11-30T06:32:41.9624525Z Downloaded: 1551 file(s) [attempted 1551/8690 = 17%, 531 KB/s], Decompressed: 360
+2026-11-30T06:32:42.0627582Z Downloaded: 1691 file(s) [attempted 1691/8690 = 19%, 512 KB/s], Decompressed: 360
+2026-11-30T06:32:42.1642431Z Downloaded: 1819 file(s) [attempted 1819/8690 = 20%, 808 KB/s], Decompressed: 360
+2026-11-30T06:32:42.2653052Z Downloaded: 1957 file(s) [attempted 1957/8690 = 22%, 455 KB/s], Decompressed: 360
+2026-11-30T06:32:42.3653993Z Downloaded: 2090 file(s) [attempted 2090/8690 = 24%, 921 KB/s], Decompressed: 360
+2026-11-30T06:32:42.4683063Z Downloaded: 2227 file(s) [attempted 2227/8690 = 25%, 2284 KB/s], Decompressed: 360
+2026-11-30T06:32:42.5668180Z Downloaded: 2369 file(s) [attempted 2369/8690 = 27%, 1165 KB/s], Decompressed: 360
+2026-11-30T06:32:42.6666196Z Downloaded: 2497 file(s) [attempted 2497/8690 = 28%, 1284 KB/s], Decompressed: 360
+2026-11-30T06:32:42.7672126Z Downloaded: 2637 file(s) [attempted 2637/8690 = 30%, 2255 KB/s], Decompressed: 360
+2026-11-30T06:32:42.8670014Z Downloaded: 2774 file(s) [attempted 2774/8690 = 31%, 888 KB/s], Decompressed: 360
+2026-11-30T06:32:42.9694823Z Downloaded: 2912 file(s) [attempted 2912/8690 = 33%, 436 KB/s], Decompressed: 360
+2026-11-30T06:32:43.0692962Z Downloaded: 3045 file(s) [attempted 3045/8690 = 35%, 659 KB/s], Decompressed: 360
+2026-11-30T06:32:43.1697240Z Downloaded: 3180 file(s) [attempted 3180/8690 = 36%, 5016 KB/s], Decompressed: 360
+2026-11-30T06:32:43.2689084Z Downloaded: 3317 file(s) [attempted 3317/8690 = 38%, 720 KB/s], Decompressed: 360
+2026-11-30T06:32:43.3683961Z Downloaded: 3455 file(s) [attempted 3455/8690 = 39%, 167 KB/s], Decompressed: 360
+2026-11-30T06:32:43.4721185Z Downloaded: 3587 file(s) [attempted 3587/8690 = 41%, 104 KB/s], Decompressed: 360
+2026-11-30T06:32:43.5762732Z Downloaded: 3727 file(s) [attempted 3727/8690 = 42%, 2160 KB/s], Decompressed: 360
+2026-11-30T06:32:43.6752223Z Downloaded: 3862 file(s) [attempted 3862/8690 = 44%, 580 KB/s], Decompressed: 1158
+2026-11-30T06:32:43.7767658Z Downloaded: 4000 file(s) [attempted 4000/8690 = 46%, 1253 KB/s], Decompressed: 1158
+2026-11-30T06:32:43.8745778Z Downloaded: 4115 file(s) [attempted 4115/8690 = 47%, 182 KB/s], Decompressed: 1158
+2026-11-30T06:32:43.9766456Z Downloaded: 4258 file(s) [attempted 4258/8690 = 48%, 2954 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.0802827Z Downloaded: 4394 file(s) [attempted 4394/8690 = 50%, 1241 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.1816628Z Downloaded: 4524 file(s) [attempted 4524/8690 = 52%, 1689 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.2812368Z Downloaded: 4661 file(s) [attempted 4661/8690 = 53%, 711 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.3842804Z Downloaded: 4799 file(s) [attempted 4799/8690 = 55%, 2169 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.4839139Z Downloaded: 4936 file(s) [attempted 4936/8690 = 56%, 384 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.5843726Z Downloaded: 5072 file(s) [attempted 5072/8690 = 58%, 2086 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.6839822Z Downloaded: 5211 file(s) [attempted 5211/8690 = 59%, 228 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.7843238Z Downloaded: 5353 file(s) [attempted 5353/8690 = 61%, 3181 KB/s], Decompressed: 1158
+2026-11-30T06:32:44.9082696Z Downloaded: 5487 file(s) [attempted 5487/8690 = 63%, 1527 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.0109154Z Downloaded: 5554 file(s) [attempted 5554/8690 = 63%, 1867 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.1092773Z Downloaded: 5691 file(s) [attempted 5691/8690 = 65%, 585 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.2092924Z Downloaded: 5819 file(s) [attempted 5819/8690 = 66%, 1430 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.3104833Z Downloaded: 5964 file(s) [attempted 5964/8690 = 68%, 783 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.4115187Z Downloaded: 6101 file(s) [attempted 6101/8690 = 70%, 5026 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.5163050Z Downloaded: 6243 file(s) [attempted 6243/8690 = 71%, 434 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.6135049Z Downloaded: 6374 file(s) [attempted 6374/8690 = 73%, 233 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.7145763Z Downloaded: 6512 file(s) [attempted 6512/8690 = 74%, 91 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.8162795Z Downloaded: 6639 file(s) [attempted 6639/8690 = 76%, 2406 KB/s], Decompressed: 1158
+2026-11-30T06:32:45.9222838Z Downloaded: 6777 file(s) [attempted 6777/8690 = 77%, 1465 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.0216257Z Downloaded: 6917 file(s) [attempted 6917/8690 = 79%, 641 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.1262083Z Downloaded: 7064 file(s) [attempted 7064/8690 = 81%, 364 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.2227309Z Downloaded: 7198 file(s) [attempted 7198/8690 = 82%, 706 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.3249762Z Downloaded: 7334 file(s) [attempted 7334/8690 = 84%, 408 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.4228241Z Downloaded: 7473 file(s) [attempted 7473/8690 = 85%, 430 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.5244124Z Downloaded: 7611 file(s) [attempted 7611/8690 = 87%, 996 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.6259202Z Downloaded: 7751 file(s) [attempted 7751/8690 = 89%, 853 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.7413990Z Downloaded: 7890 file(s) [attempted 7890/8690 = 90%, 204 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.8439119Z Downloaded: 7970 file(s) [attempted 7970/8690 = 91%, 806 KB/s], Decompressed: 1158
+2026-11-30T06:32:46.9445204Z Downloaded: 8116 file(s) [attempted 8116/8690 = 93%, 4836 KB/s], Decompressed: 1158
+2026-11-30T06:32:47.0462948Z Downloaded: 8261 file(s) [attempted 8261/8690 = 95%, 1434 KB/s], Decompressed: 1158
+2026-11-30T06:32:47.1513056Z Downloaded: 8394 file(s) [attempted 8394/8690 = 96%, 6071 KB/s], Decompressed: 1158
+2026-11-30T06:32:47.2514804Z Downloaded: 8533 file(s) [attempted 8533/8690 = 98%, 2064 KB/s], Decompressed: 1158
+2026-11-30T06:32:47.3182962Z Downloaded: 8678 file(s) [attempted 8678/8690 = 99%, 1526 KB/s], Decompressed: 1158
+2026-11-30T06:32:47.3213280Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 1526 KB/s], Decompressed: 1158
+2026-11-30T06:33:07.5306025Z Decompressed 8690 file(s)
+2026-11-30T06:33:07.5306641Z Already decompressed 8690 file(s)
+2026-11-30T06:33:07.6735908Z ##[group]Run python3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py environment
+2026-11-30T06:33:07.6736501Z [36;1mpython3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py environment[0m
+2026-11-30T06:33:07.6763251Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:33:07.6763577Z env:
+2026-11-30T06:33:07.6763911Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:33:07.6764404Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:33:07.6764752Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:33:07.6764990Z ##[endgroup]
+2026-11-30T06:33:08.2336496Z ##[group]Run set -euo pipefail
+2026-11-30T06:33:08.2336879Z [36;1mset -euo pipefail[0m
+2026-11-30T06:33:08.2337175Z [36;1mcd "$OMA_FC"[0m
+2026-11-30T06:33:08.2337601Z [36;1m"$ELAN_HOME/bin/lake" build Mathlib 2>&1 | tee "$GITHUB_WORKSPACE/helper-evidence/import-build.log"[0m
+2026-11-30T06:33:08.2361055Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:33:08.2361538Z env:
+2026-11-30T06:33:08.2361836Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:33:08.2362217Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:33:08.2362515Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:33:08.2362748Z ##[endgroup]
+2026-11-30T06:33:13.3239505Z Build completed successfully (8705 jobs).
+2026-11-30T06:33:13.3546073Z ##[group]Run python3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py check
+2026-11-30T06:33:13.3546829Z [36;1mpython3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py check[0m
+2026-11-30T06:33:13.3577076Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:33:13.3577415Z env:
+2026-11-30T06:33:13.3577744Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:33:13.3578139Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:33:13.3578453Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:33:13.3578690Z ##[endgroup]
+2026-11-30T06:33:25.7758762Z ##[error]Process completed with exit code 1.
+2026-11-30T06:33:25.7798655Z ##[group]Run python3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py finalize
+2026-11-30T06:33:25.7799223Z [36;1mpython3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py finalize[0m
+2026-11-30T06:33:25.7822504Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:33:25.7822818Z env:
+2026-11-30T06:33:25.7823118Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:33:25.7823503Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:33:25.7823846Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:33:25.7824068Z ##[endgroup]
+2026-11-30T06:33:25.9343358Z ##[group]Run python3 -I - <<'PY'
+2026-11-30T06:33:25.9343724Z [36;1mpython3 -I - <<'PY'[0m
+2026-11-30T06:33:25.9343982Z [36;1mimport hashlib[0m
+2026-11-30T06:33:25.9344216Z [36;1mimport json[0m
+2026-11-30T06:33:25.9344440Z [36;1mfrom pathlib import Path[0m
+2026-11-30T06:33:25.9344666Z [36;1m[0m
+2026-11-30T06:33:25.9344923Z [36;1mroot = Path("helper-evidence")[0m
+2026-11-30T06:33:25.9345187Z [36;1mpaths = [[0m
+2026-11-30T06:33:25.9345418Z [36;1m    root / "result.json",[0m
+2026-11-30T06:33:25.9345676Z [36;1m    root / "adapter-error.json",[0m
+2026-11-30T06:33:25.9345946Z [36;1m    root / "validation.json",[0m
+2026-11-30T06:33:25.9346220Z [36;1m    root / "provenance.json",[0m
+2026-11-30T06:33:25.9346490Z [36;1m    root / "environment.json",[0m
+2026-11-30T06:33:25.9346758Z [36;1m    root / "environment-after.json",[0m
+2026-11-30T06:33:25.9347021Z [36;1m][0m
+2026-11-30T06:33:25.9347383Z [36;1mfor pattern in ("*/invocation.json", "*/axioms.json", "*/compile.log"):[0m
+2026-11-30T06:33:25.9347913Z [36;1m    paths.extend(sorted(root.glob(pattern)))[0m
+2026-11-30T06:33:25.9348195Z [36;1mpaths.append(root / "SHA256SUMS")[0m
+2026-11-30T06:33:25.9348465Z [36;1m[0m
+2026-11-30T06:33:25.9348693Z [36;1mremaining = 65536[0m
+2026-11-30T06:33:25.9349062Z [36;1mper_file = 16384[0m
+2026-11-30T06:33:25.9349312Z [36;1m[0m
+2026-11-30T06:33:25.9349521Z [36;1mfor path in paths:[0m
+2026-11-30T06:33:25.9349817Z [36;1m    if path.is_symlink() or not path.is_file():[0m
+2026-11-30T06:33:25.9350107Z [36;1m        continue[0m
+2026-11-30T06:33:25.9350360Z [36;1m    try:[0m
+2026-11-30T06:33:25.9350610Z [36;1m        size = path.stat().st_size[0m
+2026-11-30T06:33:25.9350883Z [36;1m        digest = hashlib.sha256()[0m
+2026-11-30T06:33:25.9351173Z [36;1m        with path.open("rb") as stream:[0m
+2026-11-30T06:33:25.9351711Z [36;1m            for chunk in iter(lambda: stream.read(65536), b""):[0m
+2026-11-30T06:33:25.9352022Z [36;1m                digest.update(chunk)[0m
+2026-11-30T06:33:25.9352320Z [36;1m[0m
+2026-11-30T06:33:25.9352548Z [36;1m        shown = min(size, per_file, remaining)[0m
+2026-11-30T06:33:25.9352907Z [36;1m        print(json.dumps({[0m
+2026-11-30T06:33:25.9353177Z [36;1m            "file": str(path.relative_to(root)),[0m
+2026-11-30T06:33:25.9353438Z [36;1m            "bytes": size,[0m
+2026-11-30T06:33:25.9353734Z [36;1m            "sha256": digest.hexdigest(),[0m
+2026-11-30T06:33:25.9354020Z [36;1m            "displayed_tail_bytes": shown,[0m
+2026-11-30T06:33:25.9354305Z [36;1m            "complete_display": shown == size,[0m
+2026-11-30T06:33:25.9354632Z [36;1m        }, sort_keys=True))[0m
+2026-11-30T06:33:25.9354863Z [36;1m[0m
+2026-11-30T06:33:25.9355111Z [36;1m        if shown:[0m
+2026-11-30T06:33:25.9355357Z [36;1m            with path.open("rb") as stream:[0m
+2026-11-30T06:33:25.9355637Z [36;1m                stream.seek(size - shown)[0m
+2026-11-30T06:33:25.9355926Z [36;1m                data = stream.read(shown)[0m
+2026-11-30T06:33:25.9356259Z [36;1m            for line in data.decode("utf-8", errors="replace").splitlines():[0m
+2026-11-30T06:33:25.9356659Z [36;1m                rendered = json.dumps(line, ensure_ascii=True)[0m
+2026-11-30T06:33:25.9357003Z [36;1m                print("    " + rendered.replace("::", r"\u003a\u003a"))[0m
+2026-11-30T06:33:25.9357333Z [36;1m            remaining -= shown[0m
+2026-11-30T06:33:25.9357599Z [36;1m    except OSError as error:[0m
+2026-11-30T06:33:25.9357847Z [36;1m        print(json.dumps({[0m
+2026-11-30T06:33:25.9358140Z [36;1m            "file": str(path.relative_to(root)),[0m
+2026-11-30T06:33:25.9358427Z [36;1m            "display_error": str(error),[0m
+2026-11-30T06:33:25.9358678Z [36;1m        }, sort_keys=True))[0m
+2026-11-30T06:33:25.9358927Z [36;1mPY[0m
+2026-11-30T06:33:25.9381494Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:33:25.9381814Z env:
+2026-11-30T06:33:25.9382297Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:33:25.9382702Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:33:25.9383029Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:33:25.9383263Z ##[endgroup]
+2026-11-30T06:33:25.9615107Z {"bytes": 2341, "complete_display": true, "displayed_tail_bytes": 2341, "file": "result.json", "sha256": "69f7f1b61a7d018a01177e602d2fdec66c37a6b6cb229b386d715c9901a436a1"}
+2026-11-30T06:33:25.9615891Z     "{"
+2026-11-30T06:33:25.9616138Z     "  \"catalog_acceptance\": false,"
+2026-11-30T06:33:25.9616506Z     "  \"finished_at\": \"2026-11-30T06:33:25.811535+00:00\","
+2026-11-30T06:33:25.9616886Z     "  \"helpers\": ["
+2026-11-30T06:33:25.9617195Z     "    {"
+2026-11-30T06:33:25.9617681Z     "      \"assembled_sha256\": \"3407a17e470ecf68711c7892fe39f57528eeaea0e5adfd2ac2f761fca087396e\","
+2026-11-30T06:33:25.9618251Z     "      \"axioms\": {"
+2026-11-30T06:33:25.9618751Z     "        \"Research.Erdos396.AlignedSemiprimeCriterion.Guards.window_dvd_iff\": {"
+2026-11-30T06:33:25.9619626Z     "          \"actual_report\": \"'Research.Erdos396.AlignedSemiprimeCriterion.Guards.window_dvd_iff' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\","
+2026-11-30T06:33:25.9620522Z     "          \"axioms\": ["
+2026-11-30T06:33:25.9620849Z     "            \"Classical.choice\","
+2026-11-30T06:33:25.9621198Z     "            \"Quot.sound\","
+2026-11-30T06:33:25.9621715Z     "            \"propext\""
+2026-11-30T06:33:25.9621986Z     "          ]"
+2026-11-30T06:33:25.9622346Z     "        },"
+2026-11-30T06:33:25.9622723Z     "        \"Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff\": {"
+2026-11-30T06:33:25.9623326Z     "          \"actual_report\": \"'Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\","
+2026-11-30T06:33:25.9623868Z     "          \"axioms\": ["
+2026-11-30T06:33:25.9624112Z     "            \"Classical.choice\","
+2026-11-30T06:33:25.9624504Z     "            \"Quot.sound\","
+2026-11-30T06:33:25.9624755Z     "            \"propext\""
+2026-11-30T06:33:25.9624991Z     "          ]"
+2026-11-30T06:33:25.9625215Z     "        }"
+2026-11-30T06:33:25.9625530Z     "      },"
+2026-11-30T06:33:25.9625764Z     "      \"compiler_exit_code\": 0,"
+2026-11-30T06:33:25.9626020Z     "      \"declarations\": ["
+2026-11-30T06:33:25.9626262Z     "        {"
+2026-11-30T06:33:25.9626627Z     "          \"guard_name\": \"Research.Erdos396.AlignedSemiprimeCriterion.Guards.window_dvd_iff\","
+2026-11-30T06:33:25.9627132Z     "          \"name\": \"Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff\""
+2026-11-30T06:33:25.9627479Z     "        }"
+2026-11-30T06:33:25.9627675Z     "      ],"
+2026-11-30T06:33:25.9627927Z     "      \"id\": \"erdos396-aligned-semiprime-criterion\","
+2026-11-30T06:33:25.9628305Z     "      \"log\": \"erdos396-aligned-semiprime-criterion/compile.log\","
+2026-11-30T06:33:25.9628640Z     "      \"source_guard_bytes_verified\": true,"
+2026-11-30T06:33:25.9629037Z     "      \"status\": \"kernel_checked\""
+2026-11-30T06:33:25.9629306Z     "    },"
+2026-11-30T06:33:25.9629550Z     "    {"
+2026-11-30T06:33:25.9629917Z     "      \"assembled_sha256\": \"f0f42de05c42b0a2ad3a059b347340f987b0c5609be0c533bd4979987672cb80\","
+2026-11-30T06:33:25.9630298Z     "      \"compiler_exit_code\": 1,"
+2026-11-30T06:33:25.9630551Z     "      \"declarations\": ["
+2026-11-30T06:33:25.9630795Z     "        {"
+2026-11-30T06:33:25.9631186Z     "          \"guard_name\": \"Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power\","
+2026-11-30T06:33:25.9631920Z     "          \"name\": \"Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power\""
+2026-11-30T06:33:25.9632289Z     "        }"
+2026-11-30T06:33:25.9632478Z     "      ],"
+2026-11-30T06:33:25.9632774Z     "      \"id\": \"erdos396-aligned-prime-power-exclusion\","
+2026-11-30T06:33:25.9633148Z     "      \"log\": \"erdos396-aligned-prime-power-exclusion/compile.log\","
+2026-11-30T06:33:25.9633663Z     "      \"reason\": \"compiler returned nonzero; inspect complete compile.log\","
+2026-11-30T06:33:25.9633994Z     "      \"status\": \"rejected\""
+2026-11-30T06:33:25.9634222Z     "    }"
+2026-11-30T06:33:25.9634451Z     "  ],"
+2026-11-30T06:33:25.9634683Z     "  \"new_mathematical_result_claimed\": false,"
+2026-11-30T06:33:25.9634952Z     "  \"official_checked\": false,"
+2026-11-30T06:33:25.9635215Z     "  \"purpose\": \"kernel_helper\","
+2026-11-30T06:33:25.9635488Z     "  \"run_attempt\": \"1\","
+2026-11-30T06:33:25.9635758Z     "  \"run_id\": \"46366949106\","
+2026-11-30T06:33:25.9636001Z     "  \"status\": \"rejected\","
+2026-11-30T06:33:25.9636360Z     "  \"verification_key\": \"0991d2c559d0c9456fa0a738eed23374ff4b287361fba56f1c9167ec742623ad\","
+2026-11-30T06:33:25.9636927Z     "  \"workflow_commit\": \"334f51e8db25082bb7689b97f738e5f75ba3acb4\""
+2026-11-30T06:33:25.9637219Z     "}"
+2026-11-30T06:33:25.9637728Z {"bytes": 497, "complete_display": true, "displayed_tail_bytes": 497, "file": "validation.json", "sha256": "b36d703859351b4e7b4da5c239082ff2bf56d32a793ac673d8cce2cb7498f0db"}
+2026-11-30T06:33:25.9638292Z     "{"
+2026-11-30T06:33:25.9638493Z     "  \"changed_paths\": ["
+2026-11-30T06:33:25.9638854Z     "    \"research/math-fleet/workers/w08/helper-verifier/SOURCE_PREFLIGHT_BATCH4.json\","
+2026-11-30T06:33:25.9639282Z     "    \"research/math-fleet/workers/w08/helper-verifier/request.json\""
+2026-11-30T06:33:25.9639614Z     "  ],"
+2026-11-30T06:33:25.9639953Z     "  \"request_sha256\": \"89bd13a9a749cf61eb1621d8103e887529de8445366c879c8aa387c03b3928f8\","
+2026-11-30T06:33:25.9640314Z     "  \"run_attempt\": \"1\","
+2026-11-30T06:33:25.9640557Z     "  \"run_id\": \"46366949106\","
+2026-11-30T06:33:25.9640805Z     "  \"status\": \"validated\","
+2026-11-30T06:33:25.9641187Z     "  \"verification_key\": \"0991d2c559d0c9456fa0a738eed23374ff4b287361fba56f1c9167ec742623ad\","
+2026-11-30T06:33:25.9642007Z     "  \"workflow_commit\": \"334f51e8db25082bb7689b97f738e5f75ba3acb4\""
+2026-11-30T06:33:25.9642482Z     "}"
+2026-11-30T06:33:25.9642998Z {"bytes": 2933, "complete_display": true, "displayed_tail_bytes": 2933, "file": "provenance.json", "sha256": "f4e74fc0e3b48c59abe16bb67108c23192a3c726d12dd7ae82ff7594a00073c8"}
+2026-11-30T06:33:25.9643673Z     "{"
+2026-11-30T06:33:25.9644033Z     "  \"adapter_sha256\": \"b8bbfc9c6580f1dee4e75bf8044f1c204348c2073158ebcc2d8427670b3d8823\","
+2026-11-30T06:33:25.9644468Z     "  \"inputs\": ["
+2026-11-30T06:33:25.9644748Z     "    {"
+2026-11-30T06:33:25.9645068Z     "      \"assembled_sha256\": \"3407a17e470ecf68711c7892fe39f57528eeaea0e5adfd2ac2f761fca087396e\","
+2026-11-30T06:33:25.9645441Z     "      \"declarations\": ["
+2026-11-30T06:33:25.9645669Z     "        {"
+2026-11-30T06:33:25.9646005Z     "          \"guard_name\": \"Research.Erdos396.AlignedSemiprimeCriterion.Guards.window_dvd_iff\","
+2026-11-30T06:33:25.9646530Z     "          \"name\": \"Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff\""
+2026-11-30T06:33:25.9646858Z     "        }"
+2026-11-30T06:33:25.9647060Z     "      ],"
+2026-11-30T06:33:25.9647271Z     "      \"guard\": {"
+2026-11-30T06:33:25.9647547Z     "        \"commit\": \"60fac77eff7dc8305df010e325916f1fdfb82a09\","
+2026-11-30T06:33:25.9647964Z     "        \"git_blob\": \"a0206242bca5ac7c14742e236208789931511910\","
+2026-11-30T06:33:25.9648475Z     "        \"path\": \"research/math-fleet/workers/w08/runs/20261130T042153Z/helper-checks/batch4/AlignedSemiprimeCriterion.guard.v1.lean\","
+2026-11-30T06:33:25.9649030Z     "        \"sha256\": \"e1ced8978859a4297963d39d67fa68c19c886b8f0d205e7e84a1ee9769e1be3c\""
+2026-11-30T06:33:25.9649409Z     "      },"
+2026-11-30T06:33:25.9649668Z     "      \"id\": \"erdos396-aligned-semiprime-criterion\","
+2026-11-30T06:33:25.9649963Z     "      \"source\": {"
+2026-11-30T06:33:25.9650237Z     "        \"commit\": \"60fac77eff7dc8305df010e325916f1fdfb82a09\","
+2026-11-30T06:33:25.9650560Z     "        \"git_blob\": \"401f31aa70596b192b656e7a3f070500262992d3\","
+2026-11-30T06:33:25.9651172Z     "        \"path\": \"research/math-fleet/workers/w08/runs/20261130T042153Z/helper-checks/batch4/AlignedSemiprimeCriterion.v1.lean\","
+2026-11-30T06:33:25.9651937Z     "        \"sha256\": \"aeb6c497365f08abfc918c84c285377d339f2d18f0817959ae212530f5179fbb\""
+2026-11-30T06:33:25.9652285Z     "      }"
+2026-11-30T06:33:25.9652514Z     "    },"
+2026-11-30T06:33:25.9652694Z     "    {"
+2026-11-30T06:33:25.9653032Z     "      \"assembled_sha256\": \"f0f42de05c42b0a2ad3a059b347340f987b0c5609be0c533bd4979987672cb80\","
+2026-11-30T06:33:25.9653418Z     "      \"declarations\": ["
+2026-11-30T06:33:25.9653640Z     "        {"
+2026-11-30T06:33:25.9654008Z     "          \"guard_name\": \"Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power\","
+2026-11-30T06:33:25.9654540Z     "          \"name\": \"Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power\""
+2026-11-30T06:33:25.9654912Z     "        }"
+2026-11-30T06:33:25.9655200Z     "      ],"
+2026-11-30T06:33:25.9655437Z     "      \"guard\": {"
+2026-11-30T06:33:25.9655811Z     "        \"commit\": \"60fac77eff7dc8305df010e325916f1fdfb82a09\","
+2026-11-30T06:33:25.9656328Z     "        \"git_blob\": \"186d15782e0baf94c2379df5e79724fdac3929d7\","
+2026-11-30T06:33:25.9657019Z     "        \"path\": \"research/math-fleet/workers/w08/runs/20261130T042153Z/helper-checks/batch4/AlignedPrimePowerExclusion.guard.v1.lean\","
+2026-11-30T06:33:25.9657876Z     "        \"sha256\": \"b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed\""
+2026-11-30T06:33:25.9658236Z     "      },"
+2026-11-30T06:33:25.9658515Z     "      \"id\": \"erdos396-aligned-prime-power-exclusion\","
+2026-11-30T06:33:25.9658819Z     "      \"source\": {"
+2026-11-30T06:33:25.9659084Z     "        \"commit\": \"60fac77eff7dc8305df010e325916f1fdfb82a09\","
+2026-11-30T06:33:25.9659425Z     "        \"git_blob\": \"562b72890665c12459739ffdd8897dfe2dd46d0b\","
+2026-11-30T06:33:25.9659946Z     "        \"path\": \"research/math-fleet/workers/w08/runs/20261130T042153Z/helper-checks/batch4/AlignedPrimePowerExclusion.v1.lean\","
+2026-11-30T06:33:25.9660501Z     "        \"sha256\": \"2ece913aaa68d322b4989c943254e0e741a5d6951f6dddd248323088f13a7e59\""
+2026-11-30T06:33:25.9660838Z     "      }"
+2026-11-30T06:33:25.9661040Z     "    }"
+2026-11-30T06:33:25.9661462Z     "  ],"
+2026-11-30T06:33:25.9661696Z     "  \"pins\": {"
+2026-11-30T06:33:25.9661997Z     "    \"formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\","
+2026-11-30T06:33:25.9662409Z     "    \"formal_conjectures_repository\": \"google-deepmind/formal-conjectures\","
+2026-11-30T06:33:25.9662796Z     "    \"lean_commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\","
+2026-11-30T06:33:25.9663147Z     "    \"lean_toolchain\": \"leanprover/lean4:v4.33.1\","
+2026-11-30T06:33:25.9663482Z     "    \"mathlib_commit\": \"0df444a360eaa60ab8c11dca51a86af692955474\""
+2026-11-30T06:33:25.9663779Z     "  },"
+2026-11-30T06:33:25.9664007Z     "  \"purpose\": \"kernel_helper\","
+2026-11-30T06:33:25.9664394Z     "  \"verification_key\": \"0991d2c559d0c9456fa0a738eed23374ff4b287361fba56f1c9167ec742623ad\","
+2026-11-30T06:33:25.9664866Z     "  \"workflow_sha256\": \"e907472b9d67f1d12ee39083e6523ea784ea6e4a026a61918a991f8da819a680\""
+2026-11-30T06:33:25.9665222Z     "}"
+2026-11-30T06:33:25.9665699Z {"bytes": 1262, "complete_display": true, "displayed_tail_bytes": 1262, "file": "environment.json", "sha256": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568"}
+2026-11-30T06:33:25.9666193Z     "{"
+2026-11-30T06:33:25.9666532Z     "  \"fc_manifest_sha256\": \"c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9\","
+2026-11-30T06:33:25.9666917Z     "  \"packages\": {"
+2026-11-30T06:33:25.9667203Z     "    \"Cli\": \"6130a47896ce867c6a4a55373441e59e565bad0f\","
+2026-11-30T06:33:25.9667554Z     "    \"LeanSearchClient\": \"5f4d51b81cbd3f6b32b156bfad9056621a040404\","
+2026-11-30T06:33:25.9667893Z     "    \"Qq\": \"92c15be17b7caf78c2ad767ec40f89052d908d81\","
+2026-11-30T06:33:25.9668336Z     "    \"aesop\": \"3448c0bcc5ce01b2d1546e483ec3620e32df3d0e\","
+2026-11-30T06:33:25.9668670Z     "    \"batteries\": \"4488d40d070b9700d4d5a6aa342f0d40c31b2a2d\","
+2026-11-30T06:33:25.9669157Z     "    \"importGraph\": \"16f02aa7642864af59f1ff0e384a015994db9118\","
+2026-11-30T06:33:25.9669528Z     "    \"mathlib\": \"0df444a360eaa60ab8c11dca51a86af692955474\","
+2026-11-30T06:33:25.9669882Z     "    \"plausible\": \"b7eb3304aeae834b12dda98993a37f6a41f6f0bb\","
+2026-11-30T06:33:25.9670298Z     "    \"proofwidgets\": \"4be2e3d5087eeb272cf5a8853b8f9dd025ef5957\""
+2026-11-30T06:33:25.9670590Z     "  },"
+2026-11-30T06:33:25.9670787Z     "  \"pins\": {"
+2026-11-30T06:33:25.9671102Z     "    \"formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\","
+2026-11-30T06:33:25.9671696Z     "    \"formal_conjectures_repository\": \"google-deepmind/formal-conjectures\","
+2026-11-30T06:33:25.9672113Z     "    \"lean_commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\","
+2026-11-30T06:33:25.9672445Z     "    \"lean_toolchain\": \"leanprover/lean4:v4.33.1\","
+2026-11-30T06:33:25.9672861Z     "    \"mathlib_commit\": \"0df444a360eaa60ab8c11dca51a86af692955474\""
+2026-11-30T06:33:25.9673156Z     "  },"
+2026-11-30T06:33:25.9673345Z     "  \"versions\": {"
+2026-11-30T06:33:25.9673614Z     "    \"elan\": \"elan 4.4.0 (3cc76985a 2026-11-18)\","
+2026-11-30T06:33:25.9673937Z     "    \"lake\": \"Lake version 5.0.0-src+819816b (Lean version 4.33.1)\","
+2026-11-30T06:33:25.9674400Z     "    \"lean\": \"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\""
+2026-11-30T06:33:25.9674820Z     "  }"
+2026-11-30T06:33:25.9675007Z     "}"
+2026-11-30T06:33:25.9675529Z {"bytes": 1262, "complete_display": true, "displayed_tail_bytes": 1262, "file": "environment-after.json", "sha256": "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568"}
+2026-11-30T06:33:25.9676091Z     "{"
+2026-11-30T06:33:25.9676399Z     "  \"fc_manifest_sha256\": \"c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9\","
+2026-11-30T06:33:25.9676791Z     "  \"packages\": {"
+2026-11-30T06:33:25.9677041Z     "    \"Cli\": \"6130a47896ce867c6a4a55373441e59e565bad0f\","
+2026-11-30T06:33:25.9677406Z     "    \"LeanSearchClient\": \"5f4d51b81cbd3f6b32b156bfad9056621a040404\","
+2026-11-30T06:33:25.9677762Z     "    \"Qq\": \"92c15be17b7caf78c2ad767ec40f89052d908d81\","
+2026-11-30T06:33:25.9678081Z     "    \"aesop\": \"3448c0bcc5ce01b2d1546e483ec3620e32df3d0e\","
+2026-11-30T06:33:25.9678443Z     "    \"batteries\": \"4488d40d070b9700d4d5a6aa342f0d40c31b2a2d\","
+2026-11-30T06:33:25.9678805Z     "    \"importGraph\": \"16f02aa7642864af59f1ff0e384a015994db9118\","
+2026-11-30T06:33:25.9679154Z     "    \"mathlib\": \"0df444a360eaa60ab8c11dca51a86af692955474\","
+2026-11-30T06:33:25.9679506Z     "    \"plausible\": \"b7eb3304aeae834b12dda98993a37f6a41f6f0bb\","
+2026-11-30T06:33:25.9679863Z     "    \"proofwidgets\": \"4be2e3d5087eeb272cf5a8853b8f9dd025ef5957\""
+2026-11-30T06:33:25.9680161Z     "  },"
+2026-11-30T06:33:25.9680346Z     "  \"pins\": {"
+2026-11-30T06:33:25.9680648Z     "    \"formal_conjectures_commit\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\","
+2026-11-30T06:33:25.9681113Z     "    \"formal_conjectures_repository\": \"google-deepmind/formal-conjectures\","
+2026-11-30T06:33:25.9681651Z     "    \"lean_commit\": \"819816b2e0a3bf405af45ae5c7af2491d8f5bee6\","
+2026-11-30T06:33:25.9681995Z     "    \"lean_toolchain\": \"leanprover/lean4:v4.33.1\","
+2026-11-30T06:33:25.9682346Z     "    \"mathlib_commit\": \"0df444a360eaa60ab8c11dca51a86af692955474\""
+2026-11-30T06:33:25.9682692Z     "  },"
+2026-11-30T06:33:25.9682915Z     "  \"versions\": {"
+2026-11-30T06:33:25.9683165Z     "    \"elan\": \"elan 4.4.0 (3cc76985a 2026-11-18)\","
+2026-11-30T06:33:25.9683484Z     "    \"lake\": \"Lake version 5.0.0-src+819816b (Lean version 4.33.1)\","
+2026-11-30T06:33:25.9684013Z     "    \"lean\": \"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\""
+2026-11-30T06:33:25.9684413Z     "  }"
+2026-11-30T06:33:25.9684687Z     "}"
+2026-11-30T06:33:25.9685283Z {"bytes": 378, "complete_display": true, "displayed_tail_bytes": 378, "file": "erdos396-aligned-prime-power-exclusion/invocation.json", "sha256": "2ca08d566d8b65f5de8480f7b6275f1658071e4bf369dc2aecebeba161ac0514"}
+2026-11-30T06:33:25.9685892Z     "{"
+2026-11-30T06:33:25.9686104Z     "  \"argv\": ["
+2026-11-30T06:33:25.9686403Z     "    \"/home/runner/work/open-math-agents/open-math-agents/.elan/bin/lake\","
+2026-11-30T06:33:25.9686740Z     "    \"env\","
+2026-11-30T06:33:25.9686937Z     "    \"lean\","
+2026-11-30T06:33:25.9687401Z     "    \"/home/runner/work/open-math-agents/open-math-agents/helper-evidence/erdos396-aligned-prime-power-exclusion/assembled.lean\""
+2026-11-30T06:33:25.9687883Z     "  ],"
+2026-11-30T06:33:25.9688149Z     "  \"cwd\": \"/home/runner/work/open-math-agents/open-math-agents/fc\","
+2026-11-30T06:33:25.9688475Z     "  \"exit_code\": 1,"
+2026-11-30T06:33:25.9688706Z     "  \"timed_out\": false,"
+2026-11-30T06:33:25.9688931Z     "  \"timeout_seconds\": 600"
+2026-11-30T06:33:25.9689243Z     "}"
+2026-11-30T06:33:25.9689829Z {"bytes": 376, "complete_display": true, "displayed_tail_bytes": 376, "file": "erdos396-aligned-semiprime-criterion/invocation.json", "sha256": "fe953d53af71d461388d80251edba65dd6a5749656859356c88f8337c644388b"}
+2026-11-30T06:33:25.9690465Z     "{"
+2026-11-30T06:33:25.9690651Z     "  \"argv\": ["
+2026-11-30T06:33:25.9690938Z     "    \"/home/runner/work/open-math-agents/open-math-agents/.elan/bin/lake\","
+2026-11-30T06:33:25.9691436Z     "    \"env\","
+2026-11-30T06:33:25.9691649Z     "    \"lean\","
+2026-11-30T06:33:25.9692081Z     "    \"/home/runner/work/open-math-agents/open-math-agents/helper-evidence/erdos396-aligned-semiprime-criterion/assembled.lean\""
+2026-11-30T06:33:25.9692543Z     "  ],"
+2026-11-30T06:33:25.9692809Z     "  \"cwd\": \"/home/runner/work/open-math-agents/open-math-agents/fc\","
+2026-11-30T06:33:25.9693170Z     "  \"exit_code\": 0,"
+2026-11-30T06:33:25.9693389Z     "  \"timed_out\": false,"
+2026-11-30T06:33:25.9693622Z     "  \"timeout_seconds\": 600"
+2026-11-30T06:33:25.9693848Z     "}"
+2026-11-30T06:33:25.9694403Z {"bytes": 619, "complete_display": true, "displayed_tail_bytes": 619, "file": "erdos396-aligned-semiprime-criterion/axioms.json", "sha256": "ca953f2953cf8a0d9030456afb4efae95cf0c97ce1efd8ea72b3fe1495bd422a"}
+2026-11-30T06:33:25.9695020Z     "{"
+2026-11-30T06:33:25.9695315Z     "  \"Research.Erdos396.AlignedSemiprimeCriterion.Guards.window_dvd_iff\": {"
+2026-11-30T06:33:25.9695940Z     "    \"actual_report\": \"'Research.Erdos396.AlignedSemiprimeCriterion.Guards.window_dvd_iff' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\","
+2026-11-30T06:33:25.9696501Z     "    \"axioms\": ["
+2026-11-30T06:33:25.9696748Z     "      \"Classical.choice\","
+2026-11-30T06:33:25.9696994Z     "      \"Quot.sound\","
+2026-11-30T06:33:25.9697216Z     "      \"propext\""
+2026-11-30T06:33:25.9697414Z     "    ]"
+2026-11-30T06:33:25.9697626Z     "  },"
+2026-11-30T06:33:25.9697905Z     "  \"Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff\": {"
+2026-11-30T06:33:25.9698498Z     "    \"actual_report\": \"'Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\","
+2026-11-30T06:33:25.9699024Z     "    \"axioms\": ["
+2026-11-30T06:33:25.9699238Z     "      \"Classical.choice\","
+2026-11-30T06:33:25.9699489Z     "      \"Quot.sound\","
+2026-11-30T06:33:25.9699725Z     "      \"propext\""
+2026-11-30T06:33:25.9699984Z     "    ]"
+2026-11-30T06:33:25.9700189Z     "  }"
+2026-11-30T06:33:25.9700392Z     "}"
+2026-11-30T06:33:25.9701001Z {"bytes": 1120, "complete_display": true, "displayed_tail_bytes": 1120, "file": "erdos396-aligned-prime-power-exclusion/compile.log", "sha256": "ac3e888c613eb8cc9c2417078b4ffcba28f79b7ef6b6fb40aa7e8060c2f518cf"}
+2026-11-30T06:33:25.9702285Z     "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/erdos396-aligned-prime-power-exclusion/assembled.lean:282:5: warning: Variable name `hc` is not explicitly referenced."
+2026-11-30T06:33:25.9702916Z     ""
+2026-11-30T06:33:25.9703375Z     "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:"
+2026-11-30T06:33:25.9703843Z     "  [apply] _hc"
+2026-11-30T06:33:25.9704065Z     ""
+2026-11-30T06:33:25.9704380Z     "Note: This linter can be disabled with `set_option linter.unusedVariables false`"
+2026-11-30T06:33:25.9705042Z     "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/erdos396-aligned-prime-power-exclusion/assembled.lean:346:42: error: omega could not prove the goal:"
+2026-11-30T06:33:25.9705688Z     "a possible counterexample may satisfy the constraints"
+2026-11-30T06:33:25.9706023Z     "  g \u2264 -1"
+2026-11-30T06:33:25.9706256Z     "  f \u2265 0"
+2026-11-30T06:33:25.9706473Z     "  d \u2265 1"
+2026-11-30T06:33:25.9706662Z     "  b \u2265 0"
+2026-11-30T06:33:25.9706899Z     "  b \u2265 0"
+2026-11-30T06:33:25.9707101Z     "  a \u2265 0"
+2026-11-30T06:33:25.9707321Z     "  a - b \u2265 1"
+2026-11-30T06:33:25.9707647Z     "  a - f \u2264 0"
+2026-11-30T06:33:25.9707868Z     "where"
+2026-11-30T06:33:25.9708091Z     " a := \u2191p"
+2026-11-30T06:33:25.9708333Z     " b := \u2191c"
+2026-11-30T06:33:25.9708539Z     " d := \u2191e"
+2026-11-30T06:33:25.9708874Z     " f := \u2191(p ^ e)"
+2026-11-30T06:33:25.9709129Z     " g := \u2191(2 * c + 1) / \u2191p"
+2026-11-30T06:33:25.9709584Z     "'Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power' depends on axioms: [propext,"
+2026-11-30T06:33:25.9710006Z     " sorryAx,"
+2026-11-30T06:33:25.9710224Z     " Classical.choice,"
+2026-11-30T06:33:25.9710506Z     " Quot.sound]"
+2026-11-30T06:33:25.9710968Z     "'Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power' depends on axioms: [propext,"
+2026-11-30T06:33:25.9711587Z     " sorryAx,"
+2026-11-30T06:33:25.9711803Z     " Classical.choice,"
+2026-11-30T06:33:25.9712016Z     " Quot.sound]"
+2026-11-30T06:33:25.9712639Z {"bytes": 1438, "complete_display": true, "displayed_tail_bytes": 1438, "file": "erdos396-aligned-semiprime-criterion/compile.log", "sha256": "7397c4337204361681dfa8aa10bf1f3a9d52fb09e00c60e676521014e2784a1b"}
+2026-11-30T06:33:25.9713599Z     "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/erdos396-aligned-semiprime-criterion/assembled.lean:437:5: warning: Variable name `hc` is not explicitly referenced."
+2026-11-30T06:33:25.9714197Z     ""
+2026-11-30T06:33:25.9714625Z     "Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:"
+2026-11-30T06:33:25.9715096Z     "  [apply] _hc"
+2026-11-30T06:33:25.9715336Z     ""
+2026-11-30T06:33:25.9715628Z     "Note: This linter can be disabled with `set_option linter.unusedVariables false`"
+2026-11-30T06:33:25.9716283Z     "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/erdos396-aligned-semiprime-criterion/assembled.lean:714:48: warning: This simp argument is unused:"
+2026-11-30T06:33:25.9716851Z     "  hpr"
+2026-11-30T06:33:25.9717045Z     ""
+2026-11-30T06:33:25.9717291Z     "Hint: Omit it from the simp argument list."
+2026-11-30T06:33:25.9717659Z     "  [apply] simp [hp.factorization, hq.factorization, hqr, Ne.symm hpr, Ne.symm hqr]"
+2026-11-30T06:33:25.9718026Z     ""
+2026-11-30T06:33:25.9718327Z     "Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+2026-11-30T06:33:25.9718998Z     "/home/runner/work/open-math-agents/open-math-agents/helper-evidence/erdos396-aligned-semiprime-criterion/assembled.lean:714:53: warning: This simp argument is unused:"
+2026-11-30T06:33:25.9719562Z     "  hqr"
+2026-11-30T06:33:25.9719750Z     ""
+2026-11-30T06:33:25.9719954Z     "Hint: Omit it from the simp argument list."
+2026-11-30T06:33:25.9720330Z     "  [apply] simp [hp.factorization, hq.factorization, hpr, Ne.symm hpr, Ne.symm hqr]"
+2026-11-30T06:33:25.9720663Z     ""
+2026-11-30T06:33:25.9721065Z     "Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+2026-11-30T06:33:25.9721754Z     "'Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+2026-11-30T06:33:25.9722369Z     "'Research.Erdos396.AlignedSemiprimeCriterion.Guards.window_dvd_iff' depends on axioms: [propext,"
+2026-11-30T06:33:25.9722813Z     " Classical.choice,"
+2026-11-30T06:33:25.9723053Z     " Quot.sound]"
+2026-11-30T06:33:25.9723543Z {"bytes": 2248, "complete_display": true, "displayed_tail_bytes": 2248, "file": "SHA256SUMS", "sha256": "7287bb0ef0f66366865bdc9f7fd03a1a186bc75d211e2d259f7a7f15ef848056"}
+2026-11-30T06:33:25.9724191Z     "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh"
+2026-11-30T06:33:25.9724685Z     "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568  environment-after.json"
+2026-11-30T06:33:25.9725196Z     "e396bfa1e16ad59b62f32b26ba94e27ae5f9f41e75628c85f9126d86e55e8568  environment.json"
+2026-11-30T06:33:25.9725787Z     "f0f42de05c42b0a2ad3a059b347340f987b0c5609be0c533bd4979987672cb80  erdos396-aligned-prime-power-exclusion/assembled.lean"
+2026-11-30T06:33:25.9726505Z     "4e659a52ea89020266d11ec179adc4fffc0d82c4256b7c7e8997511d88adb53f  erdos396-aligned-prime-power-exclusion/audit.lean"
+2026-11-30T06:33:25.9727163Z     "ac3e888c613eb8cc9c2417078b4ffcba28f79b7ef6b6fb40aa7e8060c2f518cf  erdos396-aligned-prime-power-exclusion/compile.log"
+2026-11-30T06:33:25.9727792Z     "b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed  erdos396-aligned-prime-power-exclusion/guard.lean"
+2026-11-30T06:33:25.9728474Z     "2ca08d566d8b65f5de8480f7b6275f1658071e4bf369dc2aecebeba161ac0514  erdos396-aligned-prime-power-exclusion/invocation.json"
+2026-11-30T06:33:25.9729113Z     "2ece913aaa68d322b4989c943254e0e741a5d6951f6dddd248323088f13a7e59  erdos396-aligned-prime-power-exclusion/source.lean"
+2026-11-30T06:33:25.9729748Z     "3407a17e470ecf68711c7892fe39f57528eeaea0e5adfd2ac2f761fca087396e  erdos396-aligned-semiprime-criterion/assembled.lean"
+2026-11-30T06:33:25.9730401Z     "bea9447f05856ef31a93ff5b98c1f0f4e3bf7e716030c1f2d1afac990bb9821a  erdos396-aligned-semiprime-criterion/audit.lean"
+2026-11-30T06:33:25.9731028Z     "ca953f2953cf8a0d9030456afb4efae95cf0c97ce1efd8ea72b3fe1495bd422a  erdos396-aligned-semiprime-criterion/axioms.json"
+2026-11-30T06:33:25.9731800Z     "7397c4337204361681dfa8aa10bf1f3a9d52fb09e00c60e676521014e2784a1b  erdos396-aligned-semiprime-criterion/compile.log"
+2026-11-30T06:33:25.9732454Z     "e1ced8978859a4297963d39d67fa68c19c886b8f0d205e7e84a1ee9769e1be3c  erdos396-aligned-semiprime-criterion/guard.lean"
+2026-11-30T06:33:25.9733084Z     "fe953d53af71d461388d80251edba65dd6a5749656859356c88f8337c644388b  erdos396-aligned-semiprime-criterion/invocation.json"
+2026-11-30T06:33:25.9733722Z     "aeb6c497365f08abfc918c84c285377d339f2d18f0817959ae212530f5179fbb  erdos396-aligned-semiprime-criterion/source.lean"
+2026-11-30T06:33:25.9734264Z     "0107537495e862670c5c48c4a80fb5fef2241f1a0b22029bd1763df610900fbc  import-build.log"
+2026-11-30T06:33:25.9734746Z     "f4e74fc0e3b48c59abe16bb67108c23192a3c726d12dd7ae82ff7594a00073c8  provenance.json"
+2026-11-30T06:33:25.9735196Z     "89bd13a9a749cf61eb1621d8103e887529de8445366c879c8aa387c03b3928f8  request.json"
+2026-11-30T06:33:25.9735658Z     "69f7f1b61a7d018a01177e602d2fdec66c37a6b6cb229b386d715c9901a436a1  result.json"
+2026-11-30T06:33:25.9736102Z     "13c502d2309368380df163b4918f8cb4b9ac62b9434a10a4f46776de6ac942eb  setup.log"
+2026-11-30T06:33:25.9736537Z     "b36d703859351b4e7b4da5c239082ff2bf56d32a793ac673d8cce2cb7498f0db  validation.json"
+2026-11-30T06:33:25.9897713Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-11-30T06:33:25.9898103Z with:
+2026-11-30T06:33:25.9898462Z   name: math-fleet-w08-helper-evidence-334f51e8db25082bb7689b97f738e5f75ba3acb4-1
+2026-11-30T06:33:25.9898996Z   path: helper-evidence/
+2026-11-30T06:33:25.9899255Z   if-no-files-found: error
+2026-11-30T06:33:25.9899508Z   retention-days: 30
+2026-11-30T06:33:25.9899722Z   compression-level: 6
+2026-11-30T06:33:25.9899963Z   overwrite: false
+2026-11-30T06:33:25.9900197Z   include-hidden-files: false
+2026-11-30T06:33:25.9900433Z env:
+2026-11-30T06:33:25.9900707Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:33:25.9901166Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:33:25.9901764Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:33:25.9901977Z ##[endgroup]
+2026-11-30T06:33:26.1123358Z (node:3334) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T06:33:26.1123857Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T06:33:26.1176111Z With the provided path, there will be 23 files uploaded
+2026-11-30T06:33:26.1179654Z Artifact name is valid!
+2026-11-30T06:33:26.1179929Z Root directory input is valid!
+2026-11-30T06:33:26.5064017Z Beginning upload of artifact content to blob storage
+2026-11-30T06:33:26.5401498Z (node:3334) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T06:33:26.5766861Z Uploaded bytes 45411
+2026-11-30T06:33:26.5895521Z Finished uploading artifact content to blob storage!
+2026-11-30T06:33:26.5896128Z SHA256 digest of uploaded artifact zip is 9a8d3d9c3c2cd56df2c258ab84ad8ac916dc14036b9ddbf6f05380bd35d8c27b
+2026-11-30T06:33:26.5897111Z Finalizing artifact upload
+2026-11-30T06:33:26.8831592Z Artifact math-fleet-w08-helper-evidence-334f51e8db25082bb7689b97f738e5f75ba3acb4-1.zip successfully finalized. Artifact ID 15352683449
+2026-11-30T06:33:26.8832419Z Artifact math-fleet-w08-helper-evidence-334f51e8db25082bb7689b97f738e5f75ba3acb4-1 has been successfully uploaded! Final size is 45411 bytes. Artifact ID is 15352683449
+2026-11-30T06:33:26.8836556Z Artifact download URL: https://github.com/tharunekam/open-math-agents/actions/runs/46366949106/artifacts/15352683449
+2026-11-30T06:33:26.8922702Z ##[group]Run python3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py gate
+2026-11-30T06:33:26.8923188Z [36;1mpython3 -I control/research/math-fleet/workers/w08/helper-verifier/verify.py gate[0m
+2026-11-30T06:33:26.8945541Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:33:26.8945743Z env:
+2026-11-30T06:33:26.8945977Z   ELAN_HOME: /home/runner/work/open-math-agents/open-math-agents/.elan
+2026-11-30T06:33:26.8946307Z   OMA_FC: /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:33:26.8946560Z   LEAN_NUM_THREADS: 1
+2026-11-30T06:33:26.8946720Z ##[endgroup]
+2026-11-30T06:33:26.9283412Z ##[error]Process completed with exit code 1.
+2026-11-30T06:33:26.9346952Z Post job cleanup.
+2026-11-30T06:33:26.9974587Z [command]/usr/bin/git version
+2026-11-30T06:33:27.0001410Z git version 2.56.1
+2026-11-30T06:33:27.0025706Z Temporarily overriding HOME='/home/runner/work/_temp/b28a6fd5-8708-4d5c-a630-436118da5346' before making global git config changes
+2026-11-30T06:33:27.0026888Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:33:27.0029967Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents/fc
+2026-11-30T06:33:27.0056896Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:33:27.0079420Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:33:27.0235015Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:33:27.0257683Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:33:27.0406312Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:33:27.0458417Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:33:27.0727964Z Post job cleanup.
+2026-11-30T06:33:27.1370638Z [command]/usr/bin/git version
+2026-11-30T06:33:27.1397562Z git version 2.56.1
+2026-11-30T06:33:27.1421407Z Temporarily overriding HOME='/home/runner/work/_temp/070de8e8-fd51-4167-ad07-3bdea3fad8cc' before making global git config changes
+2026-11-30T06:33:27.1422421Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:33:27.1424832Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-math-agents/open-math-agents/control
+2026-11-30T06:33:27.1450735Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:33:27.1504576Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:33:27.1698076Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:33:27.1719911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:33:27.1912662Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:33:27.1935333Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:33:27.2217610Z Cleaning up orphan processes
+2026-11-30T06:33:27.2436713Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

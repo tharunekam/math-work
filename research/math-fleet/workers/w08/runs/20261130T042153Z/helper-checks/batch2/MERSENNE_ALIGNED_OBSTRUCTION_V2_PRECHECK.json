@@ -1,0 +1,60 @@
+{
+  "status": "frozen_v2_for_independent_delta_review; transport_precheck_pass; recompilation_required",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.v2.lean",
+    "sha256": "0020218378a9cb274c19e1ac6c285a1e341b8cae083c3b715dd2f13209ee9123",
+    "bytes": 15602
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.v2.guard.lean",
+    "sha256": "8adde16b070d9f2012c99271d72c796966db0d13c7926673aa1e4a5f55758734",
+    "bytes": 863
+  },
+  "superseded_source_sha256": "2ad0b11b846f8160f1ab1c6461555e3daa5e7225090fed87a58e49f947a8bfcd",
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.MersenneAlignedWindow.exact_route_obstruction",
+      "guard_name": "Research.Erdos396.MersenneAlignedWindow.Guards.exact_route_obstruction"
+    }
+  ],
+  "statement_and_guard_unchanged": true,
+  "dependency_files_modified": false,
+  "compiler_diagnostic": {
+    "run_id": 46361746833,
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run1/evidence/erdos396-mersenne-alignment/compile.log",
+    "sha256": "2b148330700058debfc8cbf1f964e02a2cb8f47a5257a3ad0dc6d0e2f29885a1"
+  },
+  "diff": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MERSENNE_ALIGNED_OBSTRUCTION_V2.diff",
+    "sha256": "136c5f3ad9c674cc938b00cb60534013aeae84a43538583f55ac90a36aa95012"
+  },
+  "deltas": [
+    {
+      "original_dependency": "AlignedWindowDepth.lean",
+      "original_sha256": "9021c54f27fd02bf5b79035f21c25dce648bafb3927e6b9314dfc35f51b1c4a4",
+      "reason": "Variable-divisor omega normalization omitted quotient nonnegativity.",
+      "repair": "Derive one_le_quotient directly with Nat.le_div_iff_mul_le and Nat.le_of_dvd."
+    },
+    {
+      "original_dependency": "AlignedWindowObstruction.lean",
+      "original_sha256": "52d9322ad77c05e0b6b43d6ceeea776155b04585a6765d34aa51cf5e149f496e",
+      "reason": "Pinned compiler could not resolve Nat.isSquare_iff_even_factorization.mpr.",
+      "repair": "Extract the square from a coprime product with exists_eq_pow_of_mul_eq_pow."
+    }
+  ],
+  "api_sources": [
+    "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Div/Basic.html#Nat.le_div_iff_mul_le",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/Basic.html#exists_eq_pow_of_mul_eq_pow"
+  ],
+  "transport": {
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "assembled_sha256": "e07321a414ee8a1d7604022004d1a718afb82eb72c5f7f5ea54ed653f595944e",
+    "assembled_bytes": 16646,
+    "axiom_commands_requested": [
+      "#print axioms _root_.Research.Erdos396.MersenneAlignedWindow.exact_route_obstruction",
+      "#print axioms _root_.Research.Erdos396.MersenneAlignedWindow.Guards.exact_route_obstruction"
+    ]
+  },
+  "v2_compiler_invoked": false,
+  "v2_actual_axiom_outputs_available": false
+}

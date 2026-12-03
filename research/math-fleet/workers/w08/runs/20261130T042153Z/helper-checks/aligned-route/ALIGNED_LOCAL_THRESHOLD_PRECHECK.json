@@ -1,0 +1,91 @@
+{
+  "status": "complete_frozen_source; author_exact_arithmetic_and_adapter_preflight_passed",
+  "source_path": "target-analysis/AlignedLocalThreshold.lean",
+  "source_sha256": "3f961037d897e3ee442518a12adc56503b25f992c3a56695e846811250290216",
+  "source_bytes": 3400,
+  "guard_path": "target-analysis/AlignedLocalThreshold.guard.lean",
+  "guard_sha256": "14534cab3ce2f620c62e5fd8c80ecf9d8ae860a1a28cb3b913e36bbecf425cab",
+  "guard_bytes": 634,
+  "selected_public_statements": [
+    {
+      "name": "Research.Erdos396.AlignedLocalThreshold.exact_aligned_local_counterexample",
+      "guard_name": "Research.Erdos396.AlignedLocalThreshold.Guards.exact_aligned_local_counterexample"
+    }
+  ],
+  "claim": "At the stated endpoint, the exact width-19 alignment modulus divides N+1, v23(descFactorial N 19)=v23(centralBinom N)=19, and 2N<23^38.",
+  "not_claimed": [
+    "Full-window divisibility",
+    "Payments at every prime greater than19",
+    "A counterexample to the original existential conjecture",
+    "Mathematical novelty",
+    "Lean compilation"
+  ],
+  "source_record": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/aligned_local_threshold_example.json",
+    "sha256": "c95c8fa695d0d02bc47a7400c8d9409d6d31db3809d385e1c62107e15408a8e9"
+  },
+  "arithmetic": {
+    "N": "134331613814595916924579668740094717436029261599999",
+    "M": "2743489034562276000",
+    "alignment_quotient": "48963787397104921106123547246600",
+    "q": "1800318514976012164504501",
+    "q_mod_23": 16,
+    "window_product_decimal_digits": 953,
+    "window_mod_23_pow_20": "746154709275907105619084870",
+    "window_mod_23_pow_19": "0",
+    "window_mod_23_pow_20_over_23_pow_19": 10,
+    "carry_indices": [
+      1,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "carry_count": 19,
+    "independent_legendre_difference_sum": 19,
+    "twice_N": "268663227629191833849159337480189434872058523199998",
+    "23_pow_38": "5567468501746134532846058029734065138452687762629169",
+    "strict_size_inequality": true
+  },
+  "proof_strategy": [
+    "Compute only the exact remainder of a fixed 19-term product; no computational factorization of the giant product.",
+    "Use the remainder to prove divisibility by23^19 and nondivisibility by23^20, then the prime-power/factorization equivalence gives exact window valuation.",
+    "Use Kummer on Ico1 38, justified by2N<23^38. The filter equals the stated19-element set. No binomial coefficient expansion.",
+    "Combine private proofs and ordinary explicit alignment witness in one public statement."
+  ],
+  "pure_adapter_preflight": {
+    "adapter_snapshot_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "functions_called": [
+      "check_source_policy",
+      "assembled_bytes"
+    ],
+    "status": "passed",
+    "assembled_sha256": "7fe35badccf08bc41caf999e5a5aee26d099909a15372ad4e3b6d9c1201bd313",
+    "assembled_bytes": 4237,
+    "audit_sha256": "a11a9f38c401b53a2151abff18b39e8271abc4c2778db4955736a4a56bda8dc9",
+    "expected_axiom_reports": 2,
+    "compiler_invoked": false,
+    "request_or_remote_provenance_validated": false
+  },
+  "primary_API_sources": [
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Factorization.html#Nat.factorization_choose'",
+    "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html#Nat.Prime.pow_dvd_iff_le_factorization",
+    "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Dvd.html#Nat.mod_mod_of_dvd"
+  ],
+  "verification_limit": "Independent source review and actual pinned Lean compilation/axiom reports remain separate gates."
+}

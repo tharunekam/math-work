@@ -1,0 +1,58 @@
+--- verify_artifact.py@40e7e70f
++++ verify_artifact.py@review-fix
+@@ -2,6 +2,7 @@
+ """Audit a real owned-w08 finite-proof artifact; never fetch or run Lean."""
+ import argparse
+ import hashlib
++import io
+ import json
+ from pathlib import Path, PurePosixPath
+ import re
+@@ -92,7 +93,8 @@
+     for flag in ("expected", "zip", "proof", "request", "out"):
+         ap.add_argument("--" + flag, required=True, type=Path)
+     args = ap.parse_args()
+-    expected = read_json(args.expected.read_bytes())
++    expected_raw = args.expected.read_bytes()
++    expected = read_json(expected_raw)
+     target = expected["target_id"]
+     require(target in TARGETS, "target is outside the two-entry allowlist")
+     reduction, reduction_blob, lean_target, module = TARGETS[target]
+@@ -134,7 +136,7 @@
+             sha(archive) == artifact["digest"][7:], "archive size/digest mismatch")
+     payload = {}
+     seen = set()
+-    with zipfile.ZipFile(args.zip) as z:
++    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+         for info in z.infolist():
+             name = safe_name(info.filename.rstrip("/") if info.is_dir() else info.filename)
+             require(name not in seen, "duplicate normalized archive member")
+@@ -268,11 +270,10 @@
+               "checker_exit_code": 0, "proof_exit_code": 0, "catalogue_pr_accepted": False,
+               "parent_conjecture_closed": False, "fresh_lean_run_performed": False,
+               "metadata_authentication": "Controller-supplied authenticated GitHub run/job/artifact observations",
+-              "expected_json_sha256": sha(args.expected.read_bytes()),
++              "expected_json_sha256": sha(expected_raw),
+               "auditor_sha256": sha(Path(__file__).read_bytes())}
+-    require(not args.out.exists() or (args.out.is_dir() and not any(args.out.iterdir())),
+-            "output directory must be absent or empty")
+-    args.out.mkdir(parents=True, exist_ok=True)
++    # Claim one new output directory atomically after every evidence check passes.
++    args.out.mkdir(parents=True, exist_ok=False)
+     for name, data in payload.items():
+         dest = args.out / "hosted" / name
+         dest.parent.mkdir(parents=True, exist_ok=True)
+--- README.md@0d5dd195
++++ README.md@review-fix
+@@ -13,9 +13,9 @@
+       --request /absolute/path/frozen-request.json \
+       --out /absolute/path/new-audit-directory
+ 
+-The output directory must be absent or empty. All checks finish before any extracted evidence or success record is written. On success it saves the original archive payloads under hosted/ and writes AUDIT.json. On failure it exits nonzero without an AUDIT.json success record. These outputs report observation of an existing official run, not a new Lean run or catalog PR acceptance.
++The output directory must not exist. After all evidence checks pass, an atomic directory creation claims it; an existing directory is rejected, including an empty one. The ZIP is parsed from the same in-memory bytes whose authenticated digest was checked. All checks finish before any extracted evidence or success record is written. On success it saves the original archive payloads under hosted/ and writes AUDIT.json. On failure it exits nonzero without an AUDIT.json success record. These outputs report observation of an existing official run, not a new Lean run or catalog PR acceptance.
+ 
+-Required metadata includes completed successful run and job identities, event workflow head W, run attempt, artifact ID/name, exact compressed size, sha256-prefixed archive digest, nonexpired status, and artifact workflow-run binding. Source S remains separate from W. The caller also supplies the exact proof/request SHA-256 and Git blobs, verification key, and independently reviewed driver/workflow SHA-256 values.
++Required metadata includes completed successful run and job identities, event workflow head W, run attempt, artifact ID/name, exact compressed size, sha256-prefixed archive digest, nonexpired status, and artifact workflow-run binding. Source S remains separate from W. The caller also supplies the exact proof/request SHA-256 and Git blobs, verification key, and independently reviewed driver/workflow SHA-256 values. The output records the hash of the initially read expected JSON bytes.
+ 
+ Checks cover ZIP CRC and unique safe paths; complete original SHA256SUMS; byte-identical frozen proof/request; mapped reduction; fixed checker/verifier hashes and catalog/FC manifest; all nine dependency revisions and Lean 4.33.1 full commit; four actual zero exits; literal official source/guard/audit bytes; and exactly one actual theorem-axiom report with no sorryAx or disallowed axiom. The axiom set must match the actual axiom and result JSON records.
+ 

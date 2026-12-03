@@ -1,0 +1,49 @@
+{
+  "status": "PASS_independent_ordinary_semantics_and_exact_byte_review_not_compiled",
+  "reviewer": "/root/crt_research",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/BalancedSemiprimeWindow.v1.lean",
+    "sha256": "bb04b5d0afdd4c009fd5b5fa0206a495edc464a4fbb8ea51d1feceeb60b7fa04"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/BalancedSemiprimeWindow.v1.guard.lean",
+    "sha256": "14bcca0758168a83457973ac39af36a56e9dd9621b1fb1e123f89dbd66f5b000"
+  },
+  "append": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/BalancedSemiprimeWindow.v1.append.lean",
+    "sha256": "9b696b8e33ed5eeb8d209cc189302cd8fc8015c947d36f72bf3c5cc07285e0ec"
+  },
+  "frozen_local_prefix": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SemiprimeCarry.lean",
+    "sha256": "0aa65ba35e5617dfa3fc348671f61b493a2fd67862de4d182b3d466e70e77bd7",
+    "included_exactly_once": true
+  },
+  "selected_statement": "Research.Erdos396.BalancedSemiprimeWindow.window_dvd",
+  "proof_checks": [
+    "N>=L andj<L make every descending-window factor positive, includingN=L andj=L-1.",
+    "For a divisor r>=L ofN-j, j<r andN-j+j=N giveN modr=j; hence r cannot divide two different window terms.",
+    "The local-to-window valuation sum has at most one nonzero term forr>=L; the no-divisor case yields zero. The lemma does not need r prime.",
+    "For1<=c<=L, natural subtraction inN+1-c=cpq correctly yieldsN=cpq+(c-1).",
+    "Forr>L, the coefficientc has r-factorization zero. The two distinct prime factors contribute exactly1 at r=p orr=q and zero otherwise.",
+    "The frozen local corridor theorem therefore pays each term at everyr>L.",
+    "The finalc=j+1 index conversion covers exactly all offsets0<=j<L.",
+    "The full small-prime window-payment premise is used directly; no alignment-depth-to-payment shortcut is made.",
+    "Nonprime factorization coordinates vanish, so coordinatewise factorization comparison implies divisibility of two nonzero naturals."
+  ],
+  "guard_scope": "All term factorizations concern the same endpointN; all primesL<p<q are explicitly distinct; no existence ofN or simultaneous prime pairs is asserted.",
+  "edge_cases_reviewed": [
+    "L=1",
+    "N=L",
+    "c=1",
+    "c=L",
+    "j=0",
+    "j=L-1",
+    "no large divisor at the queried coordinate",
+    "r nonprime"
+  ],
+  "source_mutated": false,
+  "compiler_invoked": false,
+  "axiom_audit_performed": false,
+  "blocking_findings": [],
+  "remaining_gate": "Pinned Lean elaboration, kernel checking, and axiom audit; github_status separately owns API review."
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PASS_independent_universal_mathematical_review_not_Lean",
+  "reviewer": "/root/exact_target",
+  "reviewed_note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/FIXED_FINITE_PRIME_FILTER_SHARPNESS.md",
+    "sha256": "b29c1d84a6021b37fa35a9d4a02935d8498e25de342ca5d3271cdce8e0011eb5",
+    "bytes": 9225
+  },
+  "frozen_dependencies": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SMALL_PRIME_LOCAL_GOVERNOR_SHARPNESS.md",
+      "sha256": "b7185c3032a59accf871abf0d6932904da092b816fd425e13260d1bce0ef3892",
+      "bytes": 9507
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_BOUND.md",
+      "sha256": "030e3e1fe91b521e6de77f264c6e7125b6d0b0823e3951893051f1ace570b95b",
+      "bytes": 14165
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BoundaryCarry.checked.lean",
+      "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "bytes": 5514
+    }
+  ],
+  "prior_family_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/SMALL_PRIME_LOCAL_GOVERNOR_SHARPNESS_EXACT_TARGET_REVIEW.json",
+    "sha256": "d03d6815e9c955ec9a57cb9462e775bb61804c6d1cba99cadda6aa85fdad19ba",
+    "bytes": 4941
+  },
+  "mathematical_checks": {
+    "positive_period_exists": "For M>=2 coprime17, seventeen is a unit in the finite group moduloM, so a positive period T exists. Requiring T>=1 makes all digit positions Ti distinct. M=1 is handled separately by the identity map.",
+    "digit_representatives_and_height": "For 0<=rho<M, b_rho is a sum of rho distinct powers17^(Ti), so b_rho=rho modM and has only0/1 digits. All occupied positions are strictly below B=T*(M-1), hence0<=b_rho<17^B. This also covers rho0.",
+    "boundary_correction_exactly_zero": "V17(b_rho)=0 because doubling digits0/1 creates no carries. Its units digit is0 if rho0 and1 otherwise, so2*b_rho+1 is1 or3 modulo17 and has17-valuation0. The checked block identity therefore preserves V17(q+17^t*b_rho) exactly for every q<17^t; a carry from the low block is permitted.",
+    "exact_exponent_and_congruence": "For n=17^e*q inH below17^d, positivity and the unit quotient force e<d, so t=d-e>=1. The added quotient block is divisible by17 and preserves the unit quotient and carry count e. Choosing rho=(a-n)*17^(-d) modM forces nprime=a modM.",
+    "injection_and_strict_height": "nprime mod17^d=n recovers the original endpoint. Since n<=17^d-1 and b_rho<=17^B-1, nprime<=17^(d+B)-1. Thus the proof uses a genuine injection within the stated strict height, without an omitted extra digit.",
+    "arbitrary_real_height": "For sufficiently largeX choose d=floor(log17(X+1))-B. Then17^(d+B)<=X+1, and integer images less than this power are at mostX. Also lambda^d>=lambda^(-B-1)*(X+1)^sigma, giving a fixed positive multiple ofX^sigma. The unrestricted H count gives the upper bound; images from different heights are not added together.",
+    "forcing_exponent_and_term_valuation": "For ell=floor(log_r19), k=ell+1, a=max(k+ell,v_r(19!)), one has r^a>=r^k>19 and a-k>=ell. If n=-1 modr^a then for1<=u<=19, n-(u-1) has exact r-valuation v_r(u)<=ell because v_r(u)<a.",
+    "local_carry_payment": "The remainder r^a-u equals (r^(a-k)-1)*r^k+(r^k-u), with0<r^k-u<r^k. Its top a-k digits are therefore allr-1. Each produces an outgoing carry for every prime r>=2, regardless of incoming carry. Nonnegative remaining block terms give V_r(n-j)>=a-k>=ell>=v_r(n-j).",
+    "full_window_payment_at_selected_primes": "Summing the exact term valuations gives v_r(W19(n))=v_r(19!). The lowest a digits of n are allr-1, giving V_r(n)>=a>=v_r(19!). No separate unproved governor inheritance is needed for this step.",
+    "finite_set_assembly_and_upper_bound": "The product M_S over r inS excluding17 is coprime17. The established AP theorem with residue-1 supplies Theta_S(X^sigma) H endpoints satisfying every selected deep residue. H supplies every17-local test and its deliberate17-window failure. All endpoints in the full stated set lie in the unrestricted17-window failure set, providing the matching upper bound.",
+    "edge_cases": "rho0, possible incoming boundary carry1, M1, emptyS, S={17}, r>19 with ell0/k1/a1, and the zero-length high-digit block are all covered.",
+    "fixed_parameter_scope": "M, S, T and B are fixed before X tends to infinity. The lower constants may decay like lambda^(-B); no uniform assertion for growingS follows. There is no equidistribution ratio1/M, all-prime governor conclusion, or R4 endpoint claim. H remains divisible by17^2 and incompatible with17 dividing n+1."
+  },
+  "new_numerical_scan_performed": false,
+  "prior_numerical_audits_repeated": false,
+  "blocking_findings": [],
+  "source_changes_requested": [],
+  "compiler_invoked": false,
+  "original_priority_claimed": false,
+  "catalog_closure_claimed": false,
+  "all_prime_governor_claimed": false,
+  "actual_R4_endpoint_claimed": false,
+  "scope": "Every fixed coprime-to17 AP contains Theta(X^sigma17) equality-payment family endpoints. Every fixed finite prime filter leaves Theta_S(X^sigma17) endpoints passing all selected individual tests and all selected non17 window tests while failing the17 window test."
+}

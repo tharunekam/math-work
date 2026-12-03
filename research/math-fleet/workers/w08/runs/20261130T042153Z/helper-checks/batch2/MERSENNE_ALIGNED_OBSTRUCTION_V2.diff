@@ -1,0 +1,65 @@
+--- MersenneAlignedWindowObstruction.lean
++++ MersenneAlignedWindowObstruction.v2.lean
+@@ -132,7 +132,7 @@
+ end Research.Erdos396.MersenneAlignmentDepth
+ 
+ 
+--- Preserved dependency: target-analysis/AlignedWindowDepth.lean
++-- Dependency with recorded v2 compiler repair: target-analysis/AlignedWindowDepth.lean
+ 
+ /-!
+ Prime-power depth supplies the explicit normalized-alignment interface.
+@@ -192,17 +192,15 @@
+     (Nat.dvd_mul_left c 2).trans (halign c hc1 hcL 2 Nat.prime_two (by omega))
+   have hmul : c * ((N + 1) / c) = N + 1 := Nat.mul_div_cancel' hcdiv
+   have hquot : 1 ≤ (N + 1) / c := by
+-    by_contra hnot
+-    have hz : (N + 1) / c = 0 := by omega
+-    rw [hz, Nat.mul_zero] at hmul
+-    omega
++    apply (Nat.le_div_iff_mul_le (by omega : 0 < c)).mpr
++    simpa only [one_mul] using (Nat.le_of_dvd (by omega : 0 < N + 1) hcdiv)
+   have hpred : (N + 1) / c - 1 + 1 = (N + 1) / c := by omega
+   rw [hpred]
+   exact hmul.symm
+ 
+ end Research.Erdos396.AlignedWindowDepth
+ 
+--- Preserved dependency: target-analysis/AlignedWindowObstruction.lean
++-- Dependency with recorded v2 compiler repair: target-analysis/AlignedWindowObstruction.lean
+ 
+ /-!
+ Structural consequences of exact small-prime alignment for a descending window.
+@@ -254,19 +252,19 @@
+       rw [hfactor c hc1 hcL, Nat.mul_add, Nat.mul_one, Nat.add_sub_cancel]
+     have hprod : IsSquare (c * r c) := by simpa only [hterm] using hsq
+     have hrsq : IsSquare (r c) := by
+-      apply Nat.isSquare_iff_even_factorization.mpr
+-      intro p hp
+-      by_cases hpr : p ∣ r c
+-      · have hpc : ¬ p ∣ c := by
+-          intro hpc
+-          exact hsmall c hc1 hcL p hp
+-            ((Nat.le_of_dvd (by omega : 0 < c) hpc).trans hcL) hpr
+-        have heven := Nat.isSquare_iff_even_factorization.mp hprod p hp
+-        rw [Nat.factorization_mul_apply_of_coprime (hcoprime c hc1 hcL),
+-          Nat.factorization_eq_zero_of_not_dvd hpc, Nat.zero_add] at heven
+-        exact heven
+-      · rw [Nat.factorization_eq_zero_of_not_dvd hpr]
+-        exact ⟨0, rfl⟩
++      obtain ⟨a, ha⟩ := hprod
++      have hg : Nat.gcd (r c) c = 1 := (hcoprime c hc1 hcL).symm
++      have hunit : IsUnit (gcd (r c) c) := by
++        change IsUnit (Nat.gcd (r c) c)
++        rw [hg]
++        exact isUnit_one
++      have hpow : r c * c = a ^ 2 := by
++        calc
++          r c * c = c * r c := Nat.mul_comm _ _
++          _ = a * a := ha
++          _ = a ^ 2 := (pow_two a).symm
++      obtain ⟨b, hb⟩ := exists_eq_pow_of_mul_eq_pow hunit hpow
++      exact ⟨b, by simpa only [pow_two] using hb⟩
+     obtain ⟨a, ha⟩ := hrsq
+     have hrem := hmod c hc1 hcL
+     rw [ha, Nat.mul_mod] at hrem

@@ -1,0 +1,102 @@
+{
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T05:47:34.298264+00:00",
+  "status": "PASS_independent_ordinary_mathematical_review",
+  "repository_scope": "tharunekam/open-math-agents",
+  "compiler_invoked": false,
+  "audit": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SEED_AND_SEMIPRIME_INDEPENDENT_AUDIT.json",
+    "bytes": 6161,
+    "sha256": "5bd07c7df97dc951305cb8b755d5ab783f59684ae7436648645ca4771d951983"
+  },
+  "audit_script": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/seed_and_semiprime_independent_audit.py",
+    "bytes": 5344,
+    "sha256": "199217db9f9c2600281c07bcf0b1a2dcf0e6fd9beb0134c5275639050c5f975f"
+  },
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/R4_THRESHOLD_SEED_LIFTS.md",
+    "bytes": 5049,
+    "sha256": "ad1ad9401697cbdd9131da675c035b739500d898b2cb4bf6c647bd9a9f5a4a6c"
+  },
+  "dependencies": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/R4_LOCAL_THRESHOLD_SHARPNESS.md",
+      "bytes": 5800,
+      "sha256": "bb91ea5dbfe634cd52cf3535f8d9741eaf3458e7d72c267da47ec569b734fc78"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/aligned_local_threshold_example.json",
+      "bytes": 2206,
+      "sha256": "c95c8fa695d0d02bc47a7400c8d9409d6d31db3809d385e1c62107e15408a8e9"
+    }
+  ],
+  "exact_source_pin": {
+    "commit": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+    "path": "reductions/Erdos396.erdos_396.R1.H2.R1.H3.R4.lean",
+    "git_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+    "sha256": "c9f280a97f734b0849ae5941669fcbb1a7454d8c5ef5e6259af39e0fcdcd3616",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/3b6b263ff8e2e361638a5e5ba920cb7989d174dc/reductions/Erdos396.erdos_396.R1.H2.R1.H3.R4.lean"
+  },
+  "quantifiers": "For every m>=0, t=phi(M)*m, e=19+t, q=23^t*(q0+1)-1, N=23^e*q+12 satisfy exact modulus alignment, window and binomial 23-valuations both e, and 2N<23^(2e); N and e are unbounded.",
+  "proof_checks": [
+    {
+      "claim": "Exact period and alignment",
+      "reason": "The displayed factorization gives phi(M)=469202530148352000 and gcd(23,M)=1. Euler proves 23^T=1 modulo M. Then q_m=q0 and 23^e=23^19 modulo M, preserving the exact seed alignment. The numerical modular exponent also independently equals 1."
+    },
+    {
+      "claim": "All full R4 admissibility conditions retained",
+      "reason": "The exact modulus equals (19!/2^11) times the primes in (19/2,19]. v2(19!)=16, floor(log2(20))=4<=12, 11<=16, 19<32, and 4095 divides 19!. Full existing R4 small-prime payment applies; depth alone is not used as a replacement."
+    },
+    {
+      "claim": "Initial member and appended block",
+      "reason": "The identity q_m=23^t*q0+(23^t-1) is exact for t=0 too. The seed has 18 base-23 digits all at least 12; t appended 22s give e-1 outgoing carries and a final incoming carry absorbed by the next zero. Units are 16 at t=0 and 22 otherwise."
+    },
+    {
+      "claim": "Binomial valuation and the lower offset",
+      "reason": "The low digit j=12 creates one carry, absorbed at the next zero. The high q block starts at digit e>=19, so there is no interaction. Kummer gives V23(N)=1+(e-1)=e."
+    },
+    {
+      "claim": "Exact window valuation",
+      "reason": "N-12=23^e*q with q a 23-unit. No other one of 19 consecutive terms is divisible by 23. Thus the descending product has valuation exactly e."
+    },
+    {
+      "claim": "Strict size and arbitrarily high witnesses",
+      "reason": "q<=23^(e-1)-1 gives N<23^(2e-1), hence 2N<23^(2e). Positivity q>=1 and T>0 make N>=23^(19+Tm)+12 and e=19+Tm unbounded."
+    },
+    {
+      "claim": "Optional boundary-identity proof",
+      "reason": "For t>0, V23(23^t-1)=t. Since (2q0+1) mod23=10, the boundary correction vanishes. t=0 is explicitly handled separately; no exponent-zero carry claim is silently used."
+    }
+  ],
+  "independent_arithmetic": {
+    "concrete_digit_blocks": 9,
+    "tested_t": [
+      0,
+      1,
+      2,
+      18,
+      19,
+      20,
+      37,
+      100,
+      1000
+    ],
+    "actual_family_modular_lifts": 6,
+    "tested_m": [
+      0,
+      1,
+      2,
+      3,
+      17,
+      1000000
+    ],
+    "distinction": "Nonperiod t tests validate the digit identity only. Actual alignment tests use t=T*m and modular exponentiation; no astronomical lifted integer is claimed to have been expanded."
+  },
+  "scope_limits": [
+    "Proves local payment at 23 and existing full-hypothesis small-prime payment.",
+    "Does not establish payment at all other large primes or any full-window divisibility witness.",
+    "An ordinary unbounded-family proof, not an actual Lean compilation or catalog closure."
+  ],
+  "unresolved_objections": []
+}

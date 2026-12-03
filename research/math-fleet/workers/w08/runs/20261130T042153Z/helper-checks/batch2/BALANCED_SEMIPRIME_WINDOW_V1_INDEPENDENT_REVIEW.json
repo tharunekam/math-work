@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T05:58:52.688372+00:00",
+  "status": "PASS_independent_full_mathematical_source_and_offline_policy_review_compilation_pending",
+  "repository": "tharunekam/open-math-agents",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/BalancedSemiprimeWindow.v1.lean",
+    "bytes": 15818,
+    "sha256": "bb04b5d0afdd4c009fd5b5fa0206a495edc464a4fbb8ea51d1feceeb60b7fa04"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/BalancedSemiprimeWindow.v1.guard.lean",
+    "bytes": 610,
+    "sha256": "14bcca0758168a83457973ac39af36a56e9dd9621b1fb1e123f89dbd66f5b000"
+  },
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.BalancedSemiprimeWindow.window_dvd",
+      "guard_name": "Research.Erdos396.BalancedSemiprimeWindow.Guards.window_dvd"
+    }
+  ],
+  "new_selected_source_statements": 1,
+  "required_actual_axiom_reports": 2,
+  "statement_fidelity": {
+    "named_guard_preserves_all_quantifiers_and_hypotheses": true,
+    "implicit_endpoint_and_width_preserved": true,
+    "positive_width_and_full_endpoint_bound_preserved": true,
+    "full_small_prime_window_payment_explicit": true,
+    "simultaneous_same_endpoint_factorization_for_every_c_explicit": true,
+    "strict_coefficient_dependent_corridor_preserved": true,
+    "root_qualified_reference": true
+  },
+  "dependency_provenance": {
+    "local_carry_source": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SemiprimeCarry.lean",
+      "bytes": 10596,
+      "sha256": "0aa65ba35e5617dfa3fc348671f61b493a2fd67862de4d182b3d466e70e77bd7"
+    },
+    "local_carry_prefix_exact_bytes": 10596,
+    "local_carry_appendix_compiler_status": "not yet compiled; reviewed independently in this combined source",
+    "checked_boundary_prefix_bytes": 5514,
+    "checked_boundary_prefix_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+    "boundary_included_once": true,
+    "boundary_actual_verification_run": 46361746833,
+    "new_window_append": {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/BalancedSemiprimeWindow.v1.append.lean",
+      "bytes": 5222,
+      "sha256": "9b696b8e33ed5eeb8d209cc189302cd8fc8015c947d36f72bf3c5cc07285e0ec"
+    },
+    "copied_public_declarations_selected_as_new": false
+  },
+  "local_carry_review": [
+    {
+      "part": "A high units remainder creates a positive central-binomial valuation",
+      "reason": "For r=n mod p, the hypotheses give p<=2r<2p, hence floor(2r/p)=1. The checked factorial recurrence makes the factorial valuation of 2r exactly one and that of r zero. The central-binomial identity gives valuation one for the low remainder. The general block identity then makes the full n valuation at least one."
+    },
+    {
+      "part": "Transfer a paid cofactor through one prime digit",
+      "reason": "For j<p, the block identity writes Vp(p*q+j) as the cofactor valuation plus nonnegative low and correction terms. It therefore preserves the lower bound one without dropping a potentially positive boundary term."
+    },
+    {
+      "part": "Strict corridor implies both high units remainders",
+      "reason": "With t=q-p>0, the source proves c*t<p and p<2*c*t. Thus cq mod p=c*t is above half p. At q it proves the remainder q-c*t is positive and below q, with q<=2*(q-c*t), using the strict lower corridor and the exact identity (2c-1)t+t=2ct. The quotient/remainder decomposition of c*p then supplies the second carry."
+    },
+    {
+      "part": "Natural subtraction and edge cases",
+      "reason": "c>=1 justifies both c-1+1=c and 2c-1+1=2c. q>p makes t positive. The proof never treats truncated subtraction as ordinary subtraction without an established bound. c=1 and the smallest valid example p=3,q=5 are included."
+    }
+  ],
+  "window_review": [
+    {
+      "part": "Term-to-window index",
+      "reason": "For j in range L use c=j+1. This lies in [1,L], N+1-c=N-j, and N>=L>=c ensures N=c*p*q+(c-1) follows from the term equation. Both local carry conclusions are therefore about the same N."
+    },
+    {
+      "part": "Prime cost exactly zero or one",
+      "reason": "For an arbitrary r>L, c<=L implies c<r and hence its factorization contribution is zero. Nonzero c,p,q justify splitting the term product. The distinct primes p<q contribute one at r=p or r=q and zero otherwise. The simplification conditions include both equality orientations; neither case can contribute two."
+    },
+    {
+      "part": "No duplicated denominator cost",
+      "reason": "For r>=L, any divisible term N-j has N mod r=j because j<r and j<=N. Two such terms have the same index, so the full factorization sum has at most one nonzero summand. If none is divisible every summand is zero. This handles the entire product, rather than only individual inequalities."
+    },
+    {
+      "part": "Factorization and positivity",
+      "reason": "N>=L and j<L imply N-j>0 for every term. This justifies product factorization and the nonzero divisor required by factorization_le_iff_dvd. The central binomial coefficient is also nonzero."
+    },
+    {
+      "part": "Complete prime coverage",
+      "reason": "Every prime r<=L is paid by the explicit full-window premise. Every larger prime is handled by the simultaneous factorizations, local carries and residue isolation. At nonprime r the factorization is zero. Pointwise Finsupp comparison therefore proves actual whole-window divisibility."
+    },
+    {
+      "part": "No hidden existence step",
+      "reason": "The theorem assumes the simultaneous per-c prime pairs at one endpoint. It does not manufacture that endpoint, infer independence, replace the small-prime premise by depth, or infer catalog closure."
+    }
+  ],
+  "known_nonvacuous_instance": {
+    "L": 1,
+    "N": 15,
+    "c": 1,
+    "p": 3,
+    "q": 5,
+    "binomial_30_15": 155117520,
+    "window_divides_binomial": true,
+    "scope": "A width-one consistency check, not a new mathematical result or a width-19 witness."
+  },
+  "supporting_independent_reviews": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BALANCED_SEMIPRIME_CRITERION_REVIEW.json",
+      "bytes": 6273,
+      "sha256": "0ae96911a523c1322245d32b91158c5f111174125d15b6e5e241f2a37c251881"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SEED_AND_SEMIPRIME_INDEPENDENT_AUDIT.json",
+      "bytes": 6161,
+      "sha256": "5bd07c7df97dc951305cb8b755d5ab783f59684ae7436648645ca4771d951983"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run1/INDEPENDENT_RUNTIME_REVIEW.json",
+      "bytes": 20571,
+      "sha256": "8a1536828f2d2daa42c3cea8e85cc8db9161764321cd00ab294820c3161f02c9"
+    }
+  ],
+  "offline_policy": {
+    "adapter": {
+      "path": "/workspace/scratch/860df6b767a1/open-math-agents/research/math-fleet/workers/w08/helper-verifier/verify.py",
+      "bytes": 24620,
+      "sha256": "b8bbfc9c6580f1dee4e75bf8044f1c204348c2073158ebcc2d8427670b3d8823"
+    },
+    "source_guard_policy_pass": true,
+    "assembled_bytes": 16587,
+    "assembled_sha256": "2dc976b3daa657f0fea8b00b6975d1f50ddcde177f8feeffbb7c4fb968f1f665",
+    "audit_sha256": "cf579b407b74a9d8b370744795926def918a0c9056f25af58f1695d8d4b583d8",
+    "no_source_commit_invented": true
+  },
+  "axiom_and_API_risk": "Only Mathlib and the exact checked BoundaryCarry prefix are used. The new local and window supporting lemmas contain complete proofs, no admitted source dependencies and no unsafe or executable elaboration commands. The residue-isolation/product proof follows the actually checked GovernorTransfer pattern. Exact Nat factorization singleton simplifications and the new carry appendix must still pass the pinned compiler; this source review is not that evidence.",
+  "scope_limits": [
+    "A complete conditional whole-window divisibility criterion.",
+    "The joint semiprime factorization premise and explicit small-prime payment remain hypotheses.",
+    "The public theorem uses the narrow balanced corridor; it does not formalize all wider intervals or the exact fractional-part classification.",
+    "No common width-19 endpoint, infinitude, full R4 existence, catalog acceptance or parent-problem solution is asserted."
+  ],
+  "compiler_invoked": false,
+  "actual_axiom_outputs_available_for_this_candidate": false,
+  "unresolved_mathematical_objections": [],
+  "github_mutations_by_reviewer": false
+}

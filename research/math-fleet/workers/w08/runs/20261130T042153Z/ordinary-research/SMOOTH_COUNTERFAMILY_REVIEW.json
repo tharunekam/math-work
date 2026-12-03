@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T04:30:07.703921+00:00",
+  "reviewer": "/root/github_status",
+  "verdict": "independent_mathematical_review_passed",
+  "lean_compiled": false,
+  "catalog_solution": false,
+  "novelty_established": false,
+  "exact_inputs": {
+    "SMOOTH_COUNTERFAMILY.md": {
+      "bytes": 8401,
+      "sha256": "61123db16f2e24d164b0665cc8dc6415bc0add41504e24c85b8be4349f35f7f5"
+    },
+    "smooth_counterfamily.py": {
+      "bytes": 7684,
+      "sha256": "757ea8197b06f8039523f78d2f58961e796015458efbd2546f26df8aa2027a6a"
+    },
+    "smooth_counterfamily_audit.json": {
+      "bytes": 13123,
+      "sha256": "b9db036014a1419164a4b3f63973ce9e8798d94f081cec46743e38fa78f217a7"
+    },
+    "smooth_counterfamily_independent_audit.py": {
+      "bytes": 6408,
+      "sha256": "240801839999078a9c17b1be3d01800c2b1609ac2e7c5779f7f25a2b576ff724"
+    },
+    "SMOOTH_COUNTERFAMILY_INDEPENDENT_AUDIT.json": {
+      "bytes": 46603,
+      "sha256": "4badd882033ceee55c9ad992595e46761e1fe0060f642240bec11ca9e26593b5"
+    }
+  },
+  "theorem_scope": "For every finite prime set S, every fresh prime P>=11, deficit D>=1 and threshold B>=0, construct n>B with width-three window W=n(n-1)(n-2), every entire exact prime power in W squaring to less than 2n, all S primes paid in C(2n,n), and a deficit of at least D at P.",
+  "proof_review": [
+    {
+      "step": "CRT and interval selection",
+      "verdict": "pass",
+      "reason": "The moduli 2,9,125 and distinct selected primes >=7 are pairwise coprime; all chosen residues are units. P outside S and P>=11 imply P does not divide M. For u=P^r>40 P^D M the congruences v=1 mod P^D and uv=b mod M are compatible and define one residue modulo H=P^D M. The explicit least lift above floor(5u/8) lies above 5u/8 and at most floor(5u/8)+H, which is below 7u/10. Thus v is odd, P does not divide v, and gcd(u,v)=1."
+    },
+    {
+      "step": "Seven-block factorization and full-window prime powers",
+      "verdict": "pass",
+      "reason": "The Sophie Germain factors of 4x^4+1 have difference 4x and are odd and individually coprime to x. The two factors of 4x^4-1 differ by 2 and are odd. The middle factors 4,u^4,v^4 are pairwise coprime. The three window terms are pairwise coprime because the endpoints are odd and differ by 2. Consequently every whole-window exact prime power is contained in exactly one of seven pairwise coprime blocks; no hidden exponent is accumulated across blocks."
+    },
+    {
+      "step": "Square bounds",
+      "verdict": "pass",
+      "reason": "For K=2x^2+2x+1, expansion gives 2n-K^2=(x-3)(4x^3+4x^2+4x+8)+25>0 because x>=4. This bounds all four outer blocks. The lower ratio v/u>5/8 gives 8v^4>u^4, hence u^8<8u^4v^4<2n. Since v<u, also v^8<2n. Finally 4^2<2n. A prime with exponent zero has square 1<2n."
+    },
+    {
+      "step": "Selected-prime payment",
+      "verdict": "pass",
+      "reason": "The window exponents at 2,3,5 are respectively 2,1,1. Residues n=5 mod8, 5 mod9 and 80 mod125 produce at least 2,2,1 low-digit carries. Incoming carries cannot arrive from unspecified more significant digits. For any selected prime >=7, x=1 mod that prime yields window residues 5,4,3, so the exponent is zero. These arguments also pay 2,3,5 when absent from S."
+    },
+    {
+      "step": "Unpaid fresh prime and arbitrary deficit",
+      "verdict": "pass",
+      "reason": "Put e=4r,Q=4v^4. The upper ratio gives Q<P^e and v=1 modP^D gives Q=4 modP^D. Since P>=11, the lowest D digits (4 followed by zeros) cause no carry on doubling. At most e-D remaining digits can cause carries, including a possible final carry. For n=P^e Q+1 the offset-one boundary formula has zero low-block valuation and no incoming carry, hence V_P(n)=V_P(Q)<=e-D. The exact denominator exponent is e, since P divides neither v,4,n nor n-2."
+    },
+    {
+      "step": "Arbitrary threshold and finite height",
+      "verdict": "pass",
+      "reason": "u>B and positive v imply n=4(uv)^4+1>B. The lower ratio also gives Q>P^e/2, so P^(2e)/2<n. Since Q is an integer below P^e, n<=P^e(P^e-1)+1<P^(2e). If S is exactly the primes <=Y, then M=75 primorial(Y). Minimal r gives 40P^D M<u<=40P^(D+1)M and therefore the stated strict lower and upper eighth-power bounds."
+    }
+  ],
+  "corrected_findings": [
+    {
+      "issue": "The original cutoff corollary said S contains every prime <=Y, which allows extra primes and does not imply M=75 primorial(Y) or P outside S.",
+      "resolution": "The reviewed note says S is exactly the set of primes <=Y.",
+      "severity_before_fix": "local quantifier/height-formula precision error; main finite-S theorem unaffected"
+    },
+    {
+      "issue": "Potential overextension from this counterfamily to the full existing R4 alignment.",
+      "resolution": "The reviewed note explicitly observes n=4x^4+1 is 0 or 1 mod5, hence cannot satisfy n=-1 modulo a multiple of 5, and disclaims refutation of the full alignment condition.",
+      "check": "For x=0 mod5, n=1; otherwise x^4=1 mod5 and n=0."
+    }
+  ],
+  "independent_computation": {
+    "artifact": "SMOOTH_COUNTERFAMILY_INDEPENDENT_AUDIT.json",
+    "script": "smooth_counterfamily_independent_audit.py",
+    "constructor_independent_of_author": true,
+    "method": "Direct CRT sum formula, separate solution v=1+P^D*t, floor-selected interval lift, exact integer block/gcd checks, Legendre sums and digit-carry counts, plus direct small central-binomial values.",
+    "parameter_sets": 168,
+    "selected_sets_include_primes_above_rogue": true,
+    "requested_deficits": [
+      1,
+      2,
+      5,
+      12
+    ],
+    "thresholds": [
+      "0",
+      "10^80"
+    ],
+    "endpoint_decimal_digits_range": [
+      50,
+      650
+    ],
+    "exact_small_binomial_cases": 2211,
+    "prototype": {
+      "n": 202501,
+      "factorizations": {
+        "202501": {
+          "13": 1,
+          "37": 1,
+          "421": 1
+        },
+        "202500": {
+          "2": 2,
+          "3": 4,
+          "5": 4
+        },
+        "202499": {
+          "11": 1,
+          "41": 1,
+          "449": 1
+        }
+      },
+      "whole_window_prime_power_square_bounds_pass": true,
+      "unpaid_prime": 421,
+      "unpaid_deficit": 1
+    },
+    "result": "all_independent_integer_checks_passed",
+    "large_block_factorization_required": false,
+    "limitation": "Whole-window prime-power certificates in large examples rely on the proven pairwise-coprime block argument; finite tests do not replace that universal proof."
+  },
+  "dependency": {
+    "name": "Research.Erdos396.BoundaryCarry.centralBinom_block_valuation",
+    "source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+    "same_repo_commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/c5d8bcb83f815fd6bb5e8e19ae830681c58f075d/research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+    "review": "The reviewed identity gives the claimed equality at offset one. An equivalent direct Kummer argument has low digit 1, followed by zeros, so doubling generates no carry into the quotient."
+  },
+  "scope_limits": [
+    "Only width three is covered by this theorem.",
+    "The chosen finite payments and prime-power magnitude bounds are insufficient together; this does not address every other endpoint selection condition.",
+    "No arbitrary prescribed alignment or exact appearance pattern is preserved.",
+    "The full R4 alignment at moduli divisible by 5 is not met.",
+    "No successful endpoint, Erdos396 proof/disproof, or width-at-least-19 propagation theorem follows.",
+    "No Lean source or compiler verdict for this new ordinary theorem is claimed.",
+    "The background literature/priority discussion was not independently exhaustively surveyed; no novelty verdict is made."
+  ],
+  "blocking_findings": []
+}

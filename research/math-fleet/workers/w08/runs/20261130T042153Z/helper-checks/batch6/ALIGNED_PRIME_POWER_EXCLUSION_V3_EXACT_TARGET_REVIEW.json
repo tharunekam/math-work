@@ -1,0 +1,47 @@
+{
+  "status": "PASS_independent_exact_single_delta_review_actual_recompilation_required",
+  "reviewer": "/root/exact_target",
+  "reviewed_at_utc": "2026-11-30T07:02:31.907341+00:00",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v3.lean",
+    "sha256": "05943c8e7ed0b87a380975df3a1239f84e98884536722943dcdfc63abd9d7dbe",
+    "bytes": 20177
+  },
+  "appendix": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.append.v3.lean",
+    "sha256": "a9eddc838d0d1e31743504253fc18427a01e6895f192f7ffd7334c32e3940189"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.guard.v3.lean",
+    "sha256": "b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed",
+    "byte_identical_to_v2": true
+  },
+  "prior_mathematical_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_PRIME_POWER_EXCLUSION_V2_EXACT_TARGET_REVIEW.json",
+    "sha256": "e992b4528a1079b0d54eb51c17fe7144208d1c6cdbbfbefad34f2af1f7020c76",
+    "status": "Preserved static review; v2 subsequently rejected by actual elaboration and is not accepted."
+  },
+  "actual_v2_failure": {
+    "run_id": "46368445756",
+    "log_path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run5/evidence/erdos396-prime-power-exclusion-repair/compile.log",
+    "sha256": "46ef63d6c185bd4b84cf4154d9e1e710ad64ee30a399fadafe5b7b88b25c60c3",
+    "source_and_guard_match_actual_artifact": true,
+    "error": "The positivity goal caused Nat.le_div_iff_mul_le to infer Nat.succ 0; one_mul did not normalize that syntactic form. The selected theorem and guard reports contain sorryAx.",
+    "v2_remains_rejected": true
+  },
+  "exact_delta_is_only_typed_intermediate": true,
+  "mathematical_check": "A positive divisor p of 2*c+1 is at most that numerator. Applying Nat.le_div_iff_mul_le with the explicit left bound 1 proves 1 <= (2*c+1)/p. Natural-number strict positivity is definitionally this bound, so exact hdivbound finishes without changing any assumption or conclusion.",
+  "elaboration_rationale": "The explicit type pins the numeral 1 before elaborating the multiplication-side inequality. The existing one_mul rewrite then applies to 1*p, eliminating the actual Nat.succ 0 mismatch. Fresh compilation is still decisive.",
+  "statement_changed": false,
+  "guard_changed": false,
+  "dependencies_changed": false,
+  "resource_options_added": false,
+  "source_policy": "PASS",
+  "guard_policy": "PASS",
+  "assembled_sha256": "c20c73108dc2aaac344fe038e8ec408edf29a3815937d17387d54e1e93e6af4d",
+  "audit_sha256": "4e659a52ea89020266d11ec179adc4fffc0d82c4256b7c7e8997511d88adb53f",
+  "compiler_invoked_for_v3": false,
+  "actual_v3_axiom_reports_available": false,
+  "blocking_findings": [],
+  "remaining_gate": "Actual pinned Lean compilation and allowed-axiom reports for both selected theorem and exact guard."
+}

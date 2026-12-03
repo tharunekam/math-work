@@ -1,0 +1,152 @@
+{
+  "status": "PASS_independent_universal_ordinary_proof_and_finite_certificate_provenance_review_not_Lean",
+  "reviewer": "/root/exact_target",
+  "reviewed_at_utc": "2026-11-30T06:56:17.499946+00:00",
+  "note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_BOUND.md",
+    "sha256": "030e3e1fe91b521e6de77f264c6e7125b6d0b0823e3951893051f1ace570b95b",
+    "bytes": 14165
+  },
+  "main_claim": "For fixed L>=3, unrestricted small-prime failures B_L(X) have order Theta_L(X^sigma_L); on governor runs this supplies only an upper transfer-error bound. The missing governor-run lower bound is not asserted.",
+  "proof_checks": [
+    {
+      "part": "Carry interpretation",
+      "finding": "The digit automaton counts V_p(n) exactly: Legendre gives V_p(n)=sum_k(floor(2n/p^k)-2floor(n/p^k))=sum_k 1_{2(n mod p^k)>=p^k}. Each indicator is the carry leaving the kth lower digit block. A final outgoing carry is counted; the next padded zero creates no further carry."
+    },
+    {
+      "part": "Padded quotient bijection",
+      "finding": "At fixed ambient d, a failure has e=v_p(n)>=1 and t=d-e>=1, with a p-unit q<p^t. The inverse n=p^(d-t)*q is unique for (t,q), so different padding lengths legitimately represent different endpoints. Cost<=d-1 forces e>=1 in the converse. The exact single-term count S_p(d-1), including the binary d=4 example, is correct."
+    },
+    {
+      "part": "Odd generating function",
+      "finding": "The first row (hx,hx^2) has h nonzero digits for each outgoing carry; later rows have h+1,h and h,h+1 choices. det(I-M)=(1-x)(1-hx-px^2), while the numerator is hx(1-x)(1+2x), so cancellation yields hx(1+2x)/(1-hx-px^2)."
+    },
+    {
+      "part": "Binary and canonical conventions",
+      "finding": "The first binary unit digit contributes cost2; each following digit contributes cost1 or2, giving x^2/(1-x-x^2). High zero padding adds length without adding a carry, so multiplying the padded series by (1-x) correctly selects canonical words. The theorem consistently uses the padded series."
+    },
+    {
+      "part": "Recurrence growth",
+      "finding": "All stated initial values and recurrences follow from the generating functions. Lambda>h+1 for odd p and lambda<p; binary lambda is the golden ratio. Upper comparison a(m)<=lambda^m and geometric summation are valid. A positive minimum of the two seed ratios gives the lower comparison by recurrence induction (start at2,3 for binary), proving S(D)=Theta(lambda^D)."
+    },
+    {
+      "part": "Critical matrix and constant",
+      "finding": "Substitution of lambda^2=h*lambda+p and mu=(p-lambda)/h verifies both coordinates of T(1/lambda)*(1,mu)=lambda*(1,mu). Here0<mu<=1, so (1,1)<=mu^(-1)*(1,mu). Nonnegative matrix multiplication from carry state0 yields the exact claimed moment bound. Binary rows sum to lambda, giving equality with mu=1."
+    },
+    {
+      "part": "Low-carry count",
+      "finding": "For R>=1 every counted integer has weight at least lambda^(-(R-1)); the moment therefore bounds A(d,R) by lambda^(d+R-1)/mu. R=0 is correctly separate and has zero count. Including n=0 in A is harmless for an upper bound on n>=L."
+    },
+    {
+      "part": "Window cost",
+      "finding": "At a maximizing offset j, every other valuation is at most v_p(|i-j|): use the unequal-valuation equality when that difference valuation is below e, and maximality otherwise. Summing gives e+v_p(j!)+v_p((L-1-j)!)<=e+v_p((L-1)!), since their product divides (L-1)!."
+    },
+    {
+      "part": "Low exact-valuation case",
+      "finding": "For e<e0, the whole-window cost is at most kappa+e0-1=R, so failed payment implies V_p(n)<R, exactly the stated A(d,R) event. No off-by-one loss occurs, and R=0 makes this case empty."
+    },
+    {
+      "part": "High exact-valuation injection",
+      "finding": "For e>=e0, j<=L-1<p^e and n>=L imply n=p^e*q+j with positive p-unit q and e<d. The block identity gives V_p(n)>=V_p(q), even when2j>=p^e. Failure gives t+V_p(q)<=d+kappa-1. For fixed j the word recovers e and n, so this is an injection. S may count words outside the image; that only enlarges the upper bound. Union over L offsets is valid without choosing a unique maximizing offset."
+    },
+    {
+      "part": "Explicit constants and arbitrary heights",
+      "finding": "Substituting the geometric sum and moment bounds gives precisely C_{p,L}=A-constant+L*lambda^kappa/(lambda-1). Minimal D_p with X<p^D_p has p^(D_p-1)<=X, hence lambda^D_p<=lambda*X^sigma_p. The prime sum is finite for fixed L. The p<L cutoff agrees with the checked transfer at p>=L."
+    },
+    {
+      "part": "Raw sharpness and governor limitation",
+      "finding": "The exact single-term counts and monotonicity between consecutive p-powers give Theta(X^sigma_p). At a maximizing prime p<L, these failures are a subset of unrestricted window failures because n is a window term. Finitely many n<L do not change the order. This lower-bound subset fails the n-governor condition and cannot establish a lower bound on G_L intersect bad; nor is a lower bound asserted inside the actual aligned progression."
+    },
+    {
+      "part": "Existence implication",
+      "finding": "The checked large-prime governor transfer implies success count>=G_L-B_L. A governor-run lower bound with G_L/X^sigma_L tending to infinity along unbounded heights would yield infinitely many successful endpoints. No such lower bound or correlation theorem is assumed to have been proved."
+    }
+  ],
+  "finite_certificate_provenance": {
+    "joint_audit": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_AUDIT.json",
+      "sha256": "a323cdb2296a3c392c4f7ffb6d9a2796575b1b3d5788850e2c62138a616d1e02"
+    },
+    "script": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/joint_carry_valuation.py",
+      "sha256": "987b46bc9c5e43d76313e1016f8a36a4e8bb89fc4a49339b569f4b760fabdb48",
+      "matches_audit": true,
+      "implementation_review": "The padded recurrence, two-state full-cube histogram, threshold R, cutoff e0, strict ambient cube, local sum, prime cutoff and finite interval cap match the proof. Floating operations are confined to display diagnostics."
+    },
+    "displayed_new_height_records": [
+      {
+        "height": 1000000000000,
+        "interval_size": 999999999982,
+        "exception_bound": 999999999982,
+        "relative_bound_decimal_diagnostic": "1"
+      },
+      {
+        "height": 1000000000000000000000000,
+        "interval_size": 999999999999999999999982,
+        "exception_bound": 25254349355183441487321,
+        "relative_bound_decimal_diagnostic": "0.0252543493552"
+      },
+      {
+        "height": 1000000000000000000000000000000000000000000000000,
+        "interval_size": 999999999999999999999999999999999999999999999982,
+        "exception_bound": 122133941329012669158223386301334921831775,
+        "relative_bound_decimal_diagnostic": "1.22133941329e-07"
+      },
+      {
+        "height": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "interval_size": 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999982,
+        "exception_bound": 26067839991806562729231121645792693816708598522058342951213837596604794603136270,
+        "relative_bound_decimal_diagnostic": "2.60678399918e-17"
+      }
+    ],
+    "record_identity_checks": "All28 local entries satisfy the stated R and cost-limit formulas and local bound=A+19*S; four sums and caps match the recorded Q19 values. No endpoint or cube scans were rerun.",
+    "old_comparison_audit": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/QUANTITATIVE_GOVERNOR_INDEPENDENT_AUDIT.json",
+      "sha256": "3d1e7b71d9e52177e81c2b9ba445d255324cef490936d4316dcf6b1a6fd559ef",
+      "width19_records": [
+        {
+          "height": 1000000000000,
+          "interval_size": 999999999982,
+          "exception_bound": 999999999982
+        },
+        {
+          "height": 1000000000000000000000000,
+          "interval_size": 999999999999999999999982,
+          "exception_bound": 42283117796876941587365
+        },
+        {
+          "height": 1000000000000000000000000000000000000000000000000,
+          "interval_size": 999999999999999999999999999999999999999999999982,
+          "exception_bound": 31011329681805856038691138909344694629675942
+        },
+        {
+          "height": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "interval_size": 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999982,
+          "exception_bound": 47481644383679510428022462059907822799987264483241029588971794979315215735175257335151
+        }
+      ],
+      "displayed_ratios_match": true
+    },
+    "exact_exponent_certificate": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SMALL_PRIME_GROWTH_EXACT_CERTIFICATES.json",
+      "sha256": "6a44ff7858084c6782ccbbb4d9cc1b908d2a1019098240ca90c2493cf6a0f8ac",
+      "conclusions": [
+        "For every prime p<19, log_p(lambda_p)<201/250=0.804.",
+        "For p<17 these exponents are below803/1000; the p=17 exponent is above803/1000.",
+        "The maximum over primes p<19 is exactly log_17(4+sqrt(33)), lying strictly between0.803 and0.804."
+      ],
+      "review_scope": "Read exact certificate conclusions and prime/sign coverage; root independently owns the algebraic recurrence/norm-sign audit. The printed logarithms are not used as proof."
+    }
+  },
+  "additional_numerical_scans_performed": false,
+  "source_mutated": false,
+  "Lean_verification_claimed": false,
+  "catalog_closure_claimed": false,
+  "blocking_findings": [],
+  "scope_qualifications": [
+    "Theta is for unrestricted B_L only, not governor-run failures or an aligned progression.",
+    "Finite certificates bound possible failures; they are not counts of runs, successes or endpoints.",
+    "The cardinality condition for governor runs remains an unproved substantive input.",
+    "The earlier qualitative small-prime density result is not counted as a new catalog theorem."
+  ]
+}

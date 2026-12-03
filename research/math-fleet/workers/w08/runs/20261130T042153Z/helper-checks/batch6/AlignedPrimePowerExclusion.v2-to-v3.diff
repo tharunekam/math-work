@@ -1,0 +1,17 @@
+--- AlignedPrimePowerExclusion.v2.lean
++++ AlignedPrimePowerExclusion.v3.lean
+@@ -342,9 +342,11 @@
+       (Nat.div_lt_iff_lt_mul hp.pos).mpr (by omega)
+     have hmul : (2 * c + 1) / p * p = 2 * c + 1 := Nat.div_mul_cancel hd
+     have hquotpos : 0 < (2 * c + 1) / p := by
+-      exact (Nat.le_div_iff_mul_le hp.pos).mpr (by
+-        simpa only [one_mul] using
+-          (Nat.le_of_dvd (by omega : 0 < 2 * c + 1) hd))
++      have hdivbound : 1 ≤ (2 * c + 1) / p :=
++        (Nat.le_div_iff_mul_le hp.pos).mpr (by
++          simpa only [one_mul] using
++            (Nat.le_of_dvd (by omega : 0 < 2 * c + 1) hd))
++      exact hdivbound
+     have hquotone : (2 * c + 1) / p = 1 := by omega
+     have hpeq : p = 2 * c + 1 := by
+       simpa only [hquotone, one_mul] using hmul

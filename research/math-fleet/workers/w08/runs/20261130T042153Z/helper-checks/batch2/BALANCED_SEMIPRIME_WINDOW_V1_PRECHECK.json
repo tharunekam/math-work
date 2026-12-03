@@ -1,0 +1,29 @@
+{
+  "status": "PASS: author mathematical/static/transport precheck; not compiled",
+  "source_sha256": "bb04b5d0afdd4c009fd5b5fa0206a495edc464a4fbb8ea51d1feceeb60b7fa04",
+  "guard_sha256": "14bcca0758168a83457973ac39af36a56e9dd9621b1fb1e123f89dbd66f5b000",
+  "mathematical_checks": {
+    "index_translation": "j in range L maps to c=j+1 in [1,L], with N+1-c=N-j and N=c*p*q+(c-1).",
+    "factorization_cost": "For any r>L, c<r implies its factorization contribution is zero. Distinct primes p<q contribute exactly one at r=p or r=q and zero otherwise.",
+    "payment": "The frozen SemiprimeCarry theorem gives both required valuations at the common endpoint N.",
+    "uniqueness": "Two window terms divisible by r>=L would have identical residues j mod r; their indices are below r, so they are equal. Therefore the full valuation sum has at most one nonzero term.",
+    "small_primes": "Every prime r<=L is paid by the explicit full-window hypothesis; no depth or alignment assumption is silently substituted.",
+    "nonzero": "N>=L and j<L imply every descending-window term is positive, justifying factorization_product and factorization_le_iff_dvd.",
+    "existence_scope": "No endpoint satisfying the hypotheses is asserted. The sufficient implication is nonvacuous at L=1,N=15,p=3,q=5."
+  },
+  "new_selected_public_statements": 1,
+  "copied_public_declarations_counted_as_new": false,
+  "guard_exact_type": true,
+  "dependency_byte_reuse": true,
+  "boundary_namespace_occurrences": 1,
+  "compiler_invoked": false,
+  "actual_axiom_outputs_available": false,
+  "verified_adapted_argument_source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-helper-queue/governor-transfer/source.lean",
+    "sha256": "d1dd002eedd9e290c5a2aa94cf08695eae4cc5822eb73c5dc2a4a29fae41fd16",
+    "matches_actual_artifact_source": true,
+    "actual_run_id": 46361746833,
+    "actual_workflow_commit": "b2824a4244764d73f4c62909f043194a4e56ce86",
+    "status": "kernel_checked for original GovernorTransfer only"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "status": "frozen_candidate_for_independent_review_not_compiled",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v1.lean",
+    "sha256": "4cc891470d46fbbde57098f6ca2dcc0f0a6852f4d47f82bcb384baa2191202d7",
+    "bytes": 41361
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v1.guard.lean",
+    "sha256": "0f8743b0199eee613a983de242c61ad29e68749f090add9ed021a3d58e366e86",
+    "bytes": 633
+  },
+  "chunks": [
+    {
+      "label": "checked BoundaryCarry",
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BoundaryCarry.checked.lean",
+      "original_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "slice_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "initial_import_line_removed": false,
+      "start_byte": 0,
+      "bytes": 5514
+    },
+    {
+      "label": "checked eight-prime height",
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeHeight.lean",
+      "original_sha256": "a748564a607527cfadc9149bff59117243c226895ebb2bb1ec4a409b60292174",
+      "slice_sha256": "321abfe8df3f65ee5a48f7ca942c9cf492045f6ff7826fbd16d5d63ecd3b8165",
+      "initial_import_line_removed": true,
+      "start_byte": 5514,
+      "bytes": 8428
+    },
+    {
+      "label": "checked actual alignment and obstruction v3",
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.v3.lean",
+      "original_sha256": "331b88696f3ea31e9f6585b15598f2e6eb060ea0f0016e21f1643d22fdbd5d3b",
+      "slice_sha256": "61dbc59c62e93d427a608b53d079ba4700237c814324e6baf98ccdc6c0df320c",
+      "initial_import_line_removed": true,
+      "start_byte": 13942,
+      "bytes": 15652
+    },
+    {
+      "label": "prime-power exclusion appendix v2 repair",
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.append.v2.lean",
+      "original_sha256": "8d2eb14d54fa98fb161845cf08dbecfbb40885ef435724390346fc792bf5f494",
+      "slice_sha256": "8d2eb14d54fa98fb161845cf08dbecfbb40885ef435724390346fc792bf5f494",
+      "initial_import_line_removed": false,
+      "start_byte": 29594,
+      "bytes": 6165
+    },
+    {
+      "label": "new distinct-large-prime count",
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v1.append.lean",
+      "original_sha256": "d5c70a149117c0167e85766c99a004c97aaeb8114a36d57f9d7cfc634a3f9cc8",
+      "slice_sha256": "d5c70a149117c0167e85766c99a004c97aaeb8114a36d57f9d7cfc634a3f9cc8",
+      "initial_import_line_removed": false,
+      "start_byte": 35759,
+      "bytes": 5602
+    }
+  ],
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.AlignedLargePrimeCount.many_large_prime_divisors",
+      "guard_name": "Research.Erdos396.AlignedLargePrimeCount.Guards.many_large_prime_divisors"
+    }
+  ],
+  "dependency_declarations_counted_as_new": false,
+  "single_Mathlib_import": true,
+  "BoundaryCarry_included_once": true,
+  "actual_checked_dependencies": {
+    "height": "46364736230",
+    "actual_alignment_and_obstruction": "46363480058",
+    "BoundaryCarry": "previously checked same-repository source, also reused in successful native batches"
+  },
+  "remaining_dependency_gate": "AlignedPrimePowerExclusion v2 repairs the single actual v1 quotient-positivity failure and has an independent exact-delta review. Its exact v2 body is included here; both the repaired exclusion and this composed count still require actual pinned compilation. The rejected v1 proof is not used.",
+  "primary_API_sources": [
+    {
+      "name": "Nat.eq_prime_pow_of_unique_prime_dvd",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factors.html#Nat.eq_prime_pow_of_unique_prime_dvd",
+      "type": "n != 0 -> (forall prime d dividing n, d=p) -> n=p^n.primeFactorsList.length"
+    },
+    {
+      "name": "Nat.nonempty_primeFactors; Nat.mem_primeFactors; Nat.Coprime.disjoint_primeFactors",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/PrimeFin.html"
+    },
+    {
+      "name": "Finset.card_eq_one; Finset.card_le_card",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Card.html"
+    },
+    {
+      "name": "Finset.card_biUnion",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset/Basic.html#Finset.card_biUnion",
+      "type": "PairwiseDisjoint family -> card of biUnion = sum of cards"
+    },
+    {
+      "name": "Finset.mem_biUnion",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Union.html#Finset.mem_biUnion"
+    }
+  ],
+  "transport_adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+  "assembled_sha256": "a628f3a3348d8a32e7fe41b3d32daac7c2544d53cf4433ff1eccfda707e87cb9",
+  "audit_command_sha256": "b7253cab6ed324b3f15747cbe74071285207e3fd3b287c79bc34c5195aee0bbd",
+  "precheck": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_LARGE_PRIME_COUNT_V1_PRECHECK.json",
+    "sha256": "7652767e3eb75988e3acb7ebb9bbf6de3edf8c006a5fc6b7dff910c7575f9d10"
+  },
+  "compiler_invoked": false,
+  "actual_axiom_reports_available": false,
+  "original_result_claimed": false,
+  "catalog_or_parent_closure_claimed": false,
+  "scope": "Formalization of the previously ordinary at-least-2L distinct-large-prime obstruction for a successful aligned window."
+}

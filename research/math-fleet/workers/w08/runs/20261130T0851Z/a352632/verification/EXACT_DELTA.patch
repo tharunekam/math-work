@@ -1,0 +1,166 @@
+--- accepted/verify_request.py
++++ successor/verify_request.py
+@@ -7,16 +7,16 @@
+ 
+ OWNER = "tharunekam/open-math-agents"
+ BRANCH = "refs/heads/research/math-fleet/w08"
+-TARGET = "oeis-a343387.R1.H1"
+-PROOF_PATH = f"proofs/{TARGET}.lean"
++TARGETS = {
++    "oeis-a352632.R1.H1": ("reductions/oeis-a352632.R1.lean", "f8a26420753fc635e55fd4b6b9b8883dc77386f6"),
++    "oeis-a343411.R1.H1": ("reductions/oeis-a343411.R1.lean", "0976990df6febd83f3b25b0c43973fa130f4d99a"),
++}
+ VERIFIER_COMMIT = "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8"
+ VERIFIER_SHA256 = "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c"
+ LAKE_LOG_SHA256 = "5f57b54f98fddf9fa4134c471725fe25e171b8826d1c49c30646940f96d0b8ac"
+-REDUCTION_PATH = "reductions/oeis-a343387.R1.lean"
+-REDUCTION_BLOB = "9563861c5338558bef8a9c225fdb885f276fcfc4"
+-WORKFLOW_PATH = ".github/workflows/math-fleet-w08-a343387-verify.yml"
+-DRIVER_PATH = "research/math-fleet/workers/w08/a343387-verifier/verify_request.py"
+-REQUEST_PATH = "research/math-fleet/workers/w08/a343387-verifier/request.json"
++WORKFLOW_PATH = ".github/workflows/math-fleet-w08-finite-verify.yml"
++DRIVER_PATH = "research/math-fleet/workers/w08/finite-verifier/verify_request.py"
++REQUEST_PATH = "research/math-fleet/workers/w08/finite-verifier/request.json"
+ 
+ 
+ def load_verifier():
+@@ -56,8 +56,10 @@
+     verifier.require(verifier.blob_id(raw) == entry[2], "request Git blob mismatch")
+     request = verifier.validate_request(raw)
+     verifier.require(request["source_repository"] == OWNER, "proof must be in the owner repository")
+-    verifier.require(request["target_id"] == TARGET and request["proof_path"] == PROOF_PATH,
+-                     "wrong exact target")
++    verifier.require(request["target_id"] in TARGETS, "wrong exact target")
++    proof_path = "proofs/" + request["target_id"] + ".lean"
++    verifier.require(request["proof_path"] == proof_path, "wrong exact proof path")
++    reduction_path, reduction_blob = TARGETS[request["target_id"]]
+     verifier.OUT.mkdir(parents=True, exist_ok=True)
+     (verifier.OUT / "request.json").write_bytes(raw)
+     verifier.write_json("validation.json", {
+@@ -67,7 +69,8 @@
+         "request_git_blob": entry[2],
+         "source_commit": request["source_commit"],
+         "owner_workflow_commit": commit,
+-        "parent_reduction_git_blob": REDUCTION_BLOB,
++        "parent_reduction_path": reduction_path,
++        "parent_reduction_git_blob": reduction_blob,
+         "upstream_verifier_commit_in_owner_repository": VERIFIER_COMMIT,
+         "owner_driver_sha256": verifier.digest((owner / DRIVER_PATH).read_bytes()),
+         "owner_workflow_sha256": verifier.digest((owner / WORKFLOW_PATH).read_bytes()),
+@@ -75,16 +78,19 @@
+     verifier.outputs({
+         "source_repository": OWNER,
+         "source_commit": request["source_commit"],
+-        "proof_path": PROOF_PATH,
++        "proof_path": proof_path,
+     })
+ 
+ 
+ def prepare(verifier):
+     request = verifier.request()
+-    verifier.require(request["source_repository"] == OWNER and request["target_id"] == TARGET,
++    verifier.require(request["source_repository"] == OWNER and request["target_id"] in TARGETS,
+                      "wrong exact request")
+-    parent = verifier.git(verifier.CHECKER, "rev-parse", "HEAD:" + REDUCTION_PATH)
+-    verifier.require(parent.stdout.decode().strip() == REDUCTION_BLOB, "parent reduction changed")
++    verifier.require(request["proof_path"] == "proofs/" + request["target_id"] + ".lean",
++                     "wrong exact proof path")
++    reduction_path, reduction_blob = TARGETS[request["target_id"]]
++    parent = verifier.git(verifier.CHECKER, "rev-parse", "HEAD:" + reduction_path)
++    verifier.require(parent.stdout.decode().strip() == reduction_blob, "parent reduction changed")
+     verifier.prepare()
+ 
+ 
+
+--- accepted/math-fleet-w08-a343387-verify.yml
++++ successor/math-fleet-w08-finite-verify.yml
+@@ -1,13 +1,13 @@
+-name: math-fleet-w08-a343387-verify
+-run-name: "Verify A343387 finite R1.H1 · ${{ github.sha }}"
++name: math-fleet-w08-finite-verify
++run-name: "Verify owned w08 finite leaf · ${{ github.sha }}"
+ 
+ on:
+   push:
+     branches: [research/math-fleet/w08]
+     paths:
+-      - .github/workflows/math-fleet-w08-a343387-verify.yml
+-      - research/math-fleet/workers/w08/a343387-verifier/verify_request.py
+-      - research/math-fleet/workers/w08/a343387-verifier/request.json
++      - .github/workflows/math-fleet-w08-finite-verify.yml
++      - research/math-fleet/workers/w08/finite-verifier/verify_request.py
++      - research/math-fleet/workers/w08/finite-verifier/request.json
+ 
+ permissions:
+   contents: read
+@@ -38,9 +38,9 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /.github/workflows/math-fleet-w08-a343387-verify.yml
+-            /research/math-fleet/workers/w08/a343387-verifier/request.json
+-            /research/math-fleet/workers/w08/a343387-verifier/verify_request.py
++            /.github/workflows/math-fleet-w08-finite-verify.yml
++            /research/math-fleet/workers/w08/finite-verifier/request.json
++            /research/math-fleet/workers/w08/finite-verifier/verify_request.py
+ 
+       - name: Check out the previously tested verifier from the owner repository
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+@@ -54,7 +54,7 @@
+ 
+       - name: Validate immutable request and exact source identity
+         id: request
+-        run: python3 -I owner/research/math-fleet/workers/w08/a343387-verifier/verify_request.py validate
++        run: python3 -I owner/research/math-fleet/workers/w08/finite-verifier/verify_request.py validate
+ 
+       - name: Check out the exact proof-only candidate commit
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+@@ -92,7 +92,7 @@
+           git -C fc checkout --quiet --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+ 
+       - name: Verify source hashes, toolchain pins and official lint
+-        run: python3 -I owner/research/math-fleet/workers/w08/a343387-verifier/verify_request.py prepare
++        run: python3 -I owner/research/math-fleet/workers/w08/finite-verifier/verify_request.py prepare
+ 
+       - name: Restore exact trusted compiler and dependency cache
+         id: cache
+@@ -128,7 +128,7 @@
+           } 2>&1 | tee "$GITHUB_WORKSPACE/evidence/setup.log"
+ 
+       - name: Record actual compiler versions and check every dependency revision
+-        run: python3 -I owner/research/math-fleet/workers/w08/a343387-verifier/verify_request.py environment
++        run: python3 -I owner/research/math-fleet/workers/w08/finite-verifier/verify_request.py environment
+ 
+       # Save only the trusted bootstrap/dependencies. Never save after compiling a proof.
+       - name: Save trusted cache before any submitted proof executes
+@@ -142,25 +142,25 @@
+ 
+       - name: Run unmodified official checker and capture complete evidence
+         timeout-minutes: 52
+-        run: python3 -I owner/research/math-fleet/workers/w08/a343387-verifier/verify_request.py check
++        run: python3 -I owner/research/math-fleet/workers/w08/finite-verifier/verify_request.py check
+ 
+       - name: Bind actual guard, full axiom report and exit code
+         if: always()
+-        run: python3 -I owner/research/math-fleet/workers/w08/a343387-verifier/verify_request.py finalize
++        run: python3 -I owner/research/math-fleet/workers/w08/finite-verifier/verify_request.py finalize
+ 
+       - name: Upload actual verification evidence
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+         with:
+-          name: math-fleet-w08-a343387-${{ github.sha }}-${{ github.run_attempt }}
++          name: math-fleet-w08-finite-${{ github.sha }}-${{ github.run_attempt }}
+           path: evidence/
+           if-no-files-found: error
+           retention-days: 30
+ 
+       - name: Show real proof diagnostics and statement-guard evidence
+         if: always()
+-        run: python3 -I owner/research/math-fleet/workers/w08/a343387-verifier/verify_request.py report
++        run: python3 -I owner/research/math-fleet/workers/w08/finite-verifier/verify_request.py report
+ 
+       - name: Require acceptance for the pushed proof
+         if: always()
+-        run: python3 -I owner/research/math-fleet/workers/w08/a343387-verifier/verify_request.py gate
++        run: python3 -I owner/research/math-fleet/workers/w08/finite-verifier/verify_request.py gate

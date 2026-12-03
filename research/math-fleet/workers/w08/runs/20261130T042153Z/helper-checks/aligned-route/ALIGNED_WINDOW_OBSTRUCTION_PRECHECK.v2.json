@@ -1,0 +1,143 @@
+{
+  "status": "complete_source_candidate; independent_review_and_pinned_Lean_check_pending",
+  "proof_sha256": "52d9322ad77c05e0b6b43d6ceeea776155b04585a6765d34aa51cf5e149f496e",
+  "proof_bytes": 5186,
+  "guard_sha256": "8b73b58e47bb934b16a13ed0ade40959d7b0b5dbfebad0d4423624f7d9179d1c",
+  "guard_bytes": 1022,
+  "scope": "Generic complete conditional arithmetic obstruction; no catalog leaf or original conjecture claimed.",
+  "exact_hypotheses": [
+    "3 <= L",
+    "For every 1 <= c <= L, N+1 = c*(r(c)+1)",
+    "For every 1 <= c <= L and prime p <= L, p*c divides N+1"
+  ],
+  "conclusions": [
+    "No prime p <= L divides any r(c)",
+    "Every r(c) is 2 modulo 3",
+    "gcd(c,r(c))=1",
+    "No N+1-c is a square",
+    "The r(c) are pairwise coprime for distinct indices",
+    "N != 4*x^4+j for every natural x and 0 <= j < L"
+  ],
+  "mathematical_steps": [
+    "Cancel positive c from p*c | N+1 = c*(r(c)+1), giving p | r(c)+1.",
+    "A prime dividing r(c) and r(c)+1 would divide 1; this gives roughness and gcd(c,r(c))=1.",
+    "Taking p=3 gives r(c) mod 3 = 2.",
+    "If c*r(c) were square, each nonzero prime exponent of r(c) would be even because the corresponding exponent in c is zero. The factorization criterion makes r(c) square, contradicting its residue mod 3.",
+    "A common prime p of r(c),r(d) must exceed L. The factor equations then give N+1 mod p=c=d since both indices lie below p.",
+    "For N=4*x^4+j, choose c=j+1; N+1-c=(2*x^2)^2 contradicts the nonsquare conclusion."
+  ],
+  "deep_R4_source": {
+    "repository": "tharunekam/open-math-agents",
+    "pin": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+    "path": "reductions/Erdos396.erdos_396.R1.H2.R1.H3.R4.lean",
+    "blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+    "sha256": "c9f280a97f734b0849ae5941669fcbb1a7454d8c5ef5e6259af39e0fcdcd3616",
+    "bridge_status": "Ordinary mathematical derivation of p*c divisibility in crt note; this file does not formalize the Mersenne modulus-to-generic-interface bridge."
+  },
+  "ordinary_note": {
+    "path": "crt-analysis/continuation-0407/R4_ALIGNMENT_OBSTRUCTION.md",
+    "sha256": "b760a2d45ecd18586f6d87b81f6ff64c0d891cc2c0b5fe575aa7d0959fd8f291"
+  },
+  "primary_API_sources": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Dvd.html",
+      "declarations": [
+        "Nat.dvd_of_mul_dvd_mul_left",
+        "Nat.dvd_add_iff_right",
+        "Nat.dvd_mul_left_of_dvd",
+        "Nat.le_of_dvd",
+        "Nat.mod_eq_zero_of_dvd"
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Basic.html",
+      "declarations": [
+        "Nat.Prime.not_coprime_iff_dvd"
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Defs.html",
+      "declarations": [
+        "Nat.isSquare_iff_even_factorization",
+        "Nat.factorization_mul_apply_of_coprime",
+        "Nat.factorization_eq_zero_of_not_dvd"
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Even.html",
+      "declarations": [
+        "IsSquare",
+        "Even"
+      ]
+    }
+  ],
+  "nonvacuity_exact_integer_example": {
+    "L": 19,
+    "s": 12,
+    "M": 2743489034562276000,
+    "Q": 2258015666306400,
+    "N": 2743489034562275999,
+    "M_div_Q": 1215,
+    "r_values": {
+      "1": 2743489034562275999,
+      "2": 1371744517281137999,
+      "3": 914496344854091999,
+      "4": 685872258640568999,
+      "5": 548697806912455199,
+      "6": 457248172427045999,
+      "7": 391927004937467999,
+      "8": 342936129320284499,
+      "9": 304832114951363999,
+      "10": 274348903456227599,
+      "11": 249408094051115999,
+      "12": 228624086213522999,
+      "13": 211037618043251999,
+      "14": 195963502468733999,
+      "15": 182899268970818399,
+      "16": 171468064660142249,
+      "17": 161381707915427999,
+      "18": 152416057475681999,
+      "19": 144394159713803999
+    },
+    "all_generic_hypotheses_and_conclusions_checked": true,
+    "pair_checks": 171,
+    "meaning": "Interface is realized by the exact width-19 Mersenne modulus; this finite check is not the theorem proof."
+  },
+  "verification_limits": [
+    "No local Lean compiler available.",
+    "Current official docs confirm APIs; pinned compiler is definitive.",
+    "No original open theorem or helper with unproved assumptions is imported; source imports Mathlib only.",
+    "Source and guard remain unchanged pending review/compiler feedback."
+  ],
+  "guard_path": "target-analysis/AlignedWindowObstruction.guard.v2.lean",
+  "superseded_guard": {
+    "path": "target-analysis/AlignedWindowObstruction.guard.lean",
+    "sha256": "309b2d32c44c94aacfe7031815d7586d9574696c851703c91fe90f5e2a539fab",
+    "reason": "Anonymous examples and explicit #print commands do not meet the deployed helper adapter input contract. Types were retained in named root-qualified theorem guards."
+  },
+  "pure_adapter_preflight": {
+    "adapter_snapshot_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "functions_called": [
+      "check_source_policy",
+      "assembled_bytes"
+    ],
+    "status": "passed",
+    "declarations": [
+      {
+        "name": "Research.Erdos396.AlignedWindow.obstruction",
+        "guard_name": "Research.Erdos396.AlignedWindow.Guards.obstruction"
+      },
+      {
+        "name": "Research.Erdos396.AlignedWindow.not_translated_fourth_power",
+        "guard_name": "Research.Erdos396.AlignedWindow.Guards.not_translated_fourth_power"
+      }
+    ],
+    "assembled_sha256": "0cddcfd4656fb0e8da730db2417effc27db65d176054976a52d8a7dad859693c",
+    "assembled_bytes": 6518,
+    "audit_sha256": "c51308d2cad5cb4c05fb83359613cda4eaaa83954f26f91d3a0102caafa45c1b",
+    "expected_axiom_reports": 4,
+    "compiler_invoked": false,
+    "request_or_remote_provenance_validated": false
+  }
+}

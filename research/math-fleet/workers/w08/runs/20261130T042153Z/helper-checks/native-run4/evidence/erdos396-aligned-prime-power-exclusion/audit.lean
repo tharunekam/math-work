@@ -1,0 +1,2 @@
+#print axioms _root_.Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power
+#print axioms _root_.Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power

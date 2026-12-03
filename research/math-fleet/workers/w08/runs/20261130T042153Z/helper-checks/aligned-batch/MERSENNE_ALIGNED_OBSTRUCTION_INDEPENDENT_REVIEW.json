@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T05:32:11.528282+00:00",
+  "reviewer": "/root/github_status",
+  "status": "PASS_INDEPENDENT_COMPOSITION_SOURCE_AND_GUARD_REVIEW",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.lean",
+    "sha256": "2ad0b11b846f8160f1ab1c6461555e3daa5e7225090fed87a58e49f947a8bfcd",
+    "bytes": 15598,
+    "lines": 348,
+    "git_blob_from_bytes": "e9ea860eef8347276ba71e3daa83e72f7ac269b9"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.guard.lean",
+    "sha256": "8adde16b070d9f2012c99271d72c796966db0d13c7926673aa1e4a5f55758734",
+    "bytes": 863,
+    "lines": 19,
+    "git_blob_from_bytes": "b61af86f401f6df5cdc04241e15c4aaf7d0674da"
+  },
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.MersenneAlignedWindow.exact_route_obstruction",
+      "guard_name": "Research.Erdos396.MersenneAlignedWindow.Guards.exact_route_obstruction"
+    }
+  ],
+  "preserved_dependency_slices": [
+    {
+      "path": "crt-analysis/continuation-0407/MersenneAlignmentDepth.lean",
+      "original_sha256": "6c78e8b2eee29cd2a6f85718177b7ea8f5ab0305e8e314168b2a6d1fb4f816c9",
+      "original_bytes": 5508,
+      "transformation": "Remove exactly the leading bytes import Mathlib followed by one newline; retain all remaining bytes unchanged.",
+      "body_sha256": "6ebc61799d0e70ab0833f720185522390446491748133644c9c74e28a58fd0d9",
+      "body_bytes": 5493,
+      "assembled_body_byte_offset_start": 548,
+      "assembled_body_byte_offset_end_exclusive": 6041,
+      "independently_exact_slice_verified": true
+    },
+    {
+      "path": "target-analysis/AlignedWindowDepth.lean",
+      "original_sha256": "9021c54f27fd02bf5b79035f21c25dce648bafb3927e6b9314dfc35f51b1c4a4",
+      "original_bytes": 2813,
+      "transformation": "Remove exactly the leading bytes import Mathlib followed by one newline; retain all remaining bytes unchanged.",
+      "body_sha256": "d46e4e2eb13a63863c97e070eba82644ef91570ea8ff04c5bbcf9ed5d2428385",
+      "body_bytes": 2798,
+      "assembled_body_byte_offset_start": 6107,
+      "assembled_body_byte_offset_end_exclusive": 8905,
+      "independently_exact_slice_verified": true
+    },
+    {
+      "path": "target-analysis/AlignedWindowObstruction.lean",
+      "original_sha256": "52d9322ad77c05e0b6b43d6ceeea776155b04585a6765d34aa51cf5e149f496e",
+      "original_bytes": 5186,
+      "transformation": "Remove exactly the leading bytes import Mathlib followed by one newline; retain all remaining bytes unchanged.",
+      "body_sha256": "b5d9d63baaefb97666282c181888ce3173a8dbd14570e5c1b550aac9ea547691",
+      "body_bytes": 5171,
+      "assembled_body_byte_offset_start": 8977,
+      "assembled_body_byte_offset_end_exclusive": 14148,
+      "independently_exact_slice_verified": true
+    }
+  ],
+  "provenance_record": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MERSENNE_ALIGNED_OBSTRUCTION_PROVENANCE.json",
+    "sha256": "c04340461a0c99ac0098078290a9490a5d9f705163a099a593d606c8a33f91b6",
+    "bytes": 3325,
+    "lines": 67,
+    "git_blob_from_bytes": "47104bb4eb4606c4abbc1adb22097715b5ab6f10"
+  },
+  "composition_review": [
+    {
+      "stage": "Mersenne reduced-factorial modulus to prime-power depth",
+      "result": "pass",
+      "reason": "The binary budget permits exact division of L! by 2^(s-1). Factorization of that exact product proves the remaining binary power divides the quotient; the explicit binary-depth inequality makes it greater than L. At odd primes the copied factorial argument produces max(v_p(L!), floor(log_p L)+1) copies and cancels only powers of two, using coprimality. Its output is precisely the depth interface used by the next stage."
+    },
+    {
+      "stage": "Prime-power depth to normalized factor equations and p*c divisibility",
+      "result": "pass",
+      "reason": "For every prime q<=L, a supplied power q^a>L dividing N+1 forces v_q(c)<a whenever 1<=c<=L. Since the prime p contributes at most one further q-copy, v_q(p*c)<=a<=v_q(N+1). Primes q>L divide neither p nor c. The primewise factorization criterion proves p*c divides N+1. Taking p=2 gives c divides N+1. The exact quotient is positive, so its predecessor plus one equals it and the factor equation follows without truncated-subtraction errors."
+    },
+    {
+      "stage": "Normalized interface to roughness, residue, nonsquareness and coprimality",
+      "result": "pass",
+      "reason": "The copied body is byte-identical to the independently reviewed source 52d9322a... apart from removal of its initial import. Final composition uses r(c)=(N+1)/c-1, exactly matching the previous stage. No additional graph, primality or nonzero assumption is invented."
+    },
+    {
+      "stage": "Final translated-fourth-power conclusion",
+      "result": "pass",
+      "reason": "The copied generic translation theorem applies to the same N,L,r and the same complete factor/alignment premises. The final nested conjunction has the source obstruction components followed by the translation conclusion, matching the guard and preserving all quantifiers."
+    }
+  ],
+  "new_dependency_source_inspection": {
+    "MersenneAlignmentDepth": "Full frozen file read in this review. Its three private factorial helpers carry same-repository source credit to deep R4 blob dc5d6dd8b3463f8d5600dea352d6ee35bd440c63. Binary and odd-prime cases were independently checked.",
+    "AlignedWindowDepth": "Full frozen file read in this review. Positivity, the q<=L versus q>L split, prime p factorization bound, factorization-prime divisibility criterion, and quotient predecessor equation were independently checked.",
+    "AlignedWindowObstruction": "Full body previously reviewed at exact SHA256 52d9322a..., and exact copy independently verified in this composition."
+  },
+  "exact_hypotheses": {
+    "variables": "N,L,s natural numbers",
+    "L": "3<=L",
+    "budget": "s-1<=v_2(L!)",
+    "binary_depth": "L<2^(v_2(L!)-(s-1))",
+    "modulus_alignment": "(L!/2^(s-1))*product of primes in (L/2,L] divides N+1",
+    "unneeded_original_route_assumptions": [
+      "2^s-1 divides L!",
+      "floor(log_2(L+1))<=s",
+      "L>=19",
+      "Large-prime payment",
+      "Previous-width successful endpoint"
+    ],
+    "why_omissions_are_sound": "Those extra original-route assumptions concern Mersenne carry payment or existence. The alignment structural consequence uses only the displayed budget, binary depth and modulus divisibility. The theorem is a stronger implication under this smaller premise set."
+  },
+  "guard_review": {
+    "result": "pass",
+    "same_variables_and_premises": true,
+    "conclusions_whitespace_normalized_identical": true,
+    "separately_named": true,
+    "explicit_root_reference": true,
+    "imports": [],
+    "hash_commands": false,
+    "BigOperators_scope": "The allowed open scoped BigOperators command makes the modulus notation explicit."
+  },
+  "scope_and_counting": {
+    "one_new_selected_public_statement": true,
+    "reused_public_dependencies_not_new_results": [
+      "Research.Erdos396.MersenneAlignmentDepth.prime_power_depth",
+      "Research.Erdos396.AlignedWindowDepth.normalized_alignment",
+      "Research.Erdos396.AlignedWindow.obstruction",
+      "Research.Erdos396.AlignedWindow.not_translated_fourth_power"
+    ],
+    "standalone_dependency_helpers_should_not_also_be_queued": true,
+    "ordinary_note_bridge_now_present_in_candidate": "Yes: actual reduced-factorial modulus -> depth -> normalized interface -> obstruction. Kernel verification remains pending.",
+    "not_claimed": [
+      "Central-binomial or full-window divisibility",
+      "The >=2L distinct-large-prime theorem",
+      "A successful endpoint or density bound",
+      "R4 nonexistence or a catalog solution",
+      "Mathematical novelty"
+    ]
+  },
+  "trust_review": {
+    "only_import": "Mathlib",
+    "unsafe_or_native_decide": false,
+    "new_sorry_or_axiom": false,
+    "custom_elaboration_or_external_execution": false,
+    "original_sorry_backed_conjectures_imported": false,
+    "dependency_body_mutations": "Exactly the first 15 bytes import Mathlib plus newline removed from each standalone dependency. Every other byte matches its frozen original.",
+    "selected_axiom_reports": "Actual source and named guard reports will cover the full transitive closure including all copied public/private helper proofs."
+  },
+  "offline_adapter_check": {
+    "artifact": {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/MERSENNE_ALIGNED_OBSTRUCTION_OFFLINE_CHECK.json",
+      "sha256": "76a649223ac27c1611410977f45116d53e236117cb6f929694be5366f4170fe8",
+      "bytes": 3637,
+      "lines": 70,
+      "git_blob_from_bytes": "5f97535dede3293ff2e1c094a1d069ded18afdb4"
+    },
+    "status": "PASS_EXACT_DEPENDENCY_SLICES_AND_PURE_ADAPTER_POLICY",
+    "verifier_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+    "verifier_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "assembled_sha256": "c75d16f24e836f947f367f424ef04bf0bb6835ee0d77b0e5f1e82766d7b7bec5",
+    "assembled_bytes": 16642,
+    "actual_reports_required": 2
+  },
+  "prior_obstruction_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_WINDOW_INDEPENDENT_REVIEW.json",
+    "sha256": "7f2578a4d9a6b4f023a03c11185166b6d730006a7b9dcd5d96c00b5e36554c15",
+    "bytes": 10207,
+    "lines": 211,
+    "git_blob_from_bytes": "a40676340a3ccfa2770f4ccdca9b5c2756bb3489"
+  },
+  "compiler_status": {
+    "local_Lean_run": false,
+    "actual_axioms": null,
+    "kernel_verdict": null,
+    "pending_gate": "Compile these exact source and guard bytes in the pinned deployed helper verifier. No compilation status transfers from source review, byte preservation or ordinary mathematics."
+  },
+  "blocking_findings": []
+}

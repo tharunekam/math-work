@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T05:55:36.103248+00:00",
+  "status": "PASS_independent_ordinary_mathematical_review",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SEMIPRIME_PAYMENT_CLASSIFICATION.md",
+    "bytes": 8300,
+    "sha256": "aa19bd94ef3db3201bfb84fde7f738757dea79e5d9a5ea1b0714660981117442"
+  },
+  "prior_criterion_review": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BALANCED_SEMIPRIME_CRITERION_REVIEW.json",
+    "bytes": 6273,
+    "sha256": "0ae96911a523c1322245d32b91158c5f111174125d15b6e5e241f2a37c251881"
+  },
+  "proof_checks": [
+    {
+      "claim": "Wide sufficient family without the quadratic size threshold",
+      "reason": "For c^2<=a<=2c^2-1, the interval makes a*p+p/2<c*q<(a+1)*p, so the base-p units digit is high. It simultaneously implies c*p<q<2*c*p, so c*p is a high single base-q digit. Since c-1<p<q, the boundary identity transfers both positive carries to n. This only requires p>c locally, or p>L in a full window."
+    },
+    {
+      "claim": "Exact classification when p>4c^2",
+      "reason": "Then 2*(c-1)<p<q, removing the low-offset valuation and boundary correction. If q>=2*c*p, equality would be composite, so 2*c*p<q and the q-valuation is zero. If q<2*c*p, then 2*c*q<4*c^2*p<p^2 and 2*c*p<p^2<q^2, excluding every carry at the second or higher powers. Each valuation is therefore exactly the indicator of its cofactor units remainder exceeding half the base."
+    },
+    {
+      "claim": "Strict boundary treatment",
+      "reason": "Both primes are odd under the threshold, so half-base remainders cannot occur. Neither cofactor ratio is integral because the distinct primes exceed c. Thus the strict fractional-part tests exactly describe the integer carry conditions."
+    },
+    {
+      "claim": "Finite union is exact",
+      "reason": "For 1<r<2c, a=floor(c*r) is in c..2c^2-1 and b=floor(c/r) is in 0..c-1. Intersecting a+1/2<c*r<a+1 and b+1/2<c/r<b+1 gives precisely the displayed max/min endpoints. Every qualifying ratio determines a unique (a,b), hence nonempty open cells are disjoint."
+    },
+    {
+      "claim": "Both earlier subfamilies correctly included",
+      "reason": "The near-equal corridor is exactly a=c,b=c-1. All and only b=0 cells have a in c^2..2c^2-1, length 1/(2c) each and total real ratio length c/2. No probability or joint prime count is inferred."
+    },
+    {
+      "claim": "Large-factor location",
+      "reason": "For m=c*p*q, c*p<q<2*c*p is algebraically equivalent to m<q^2<2*m. This concerns the individual window term m and the large factor, not a uniform necessary size bound at every prime."
+    },
+    {
+      "claim": "Global conditional criterion",
+      "reason": "Distinct primes above L from different window terms cannot coincide, so each costs exactly one. Both local indicators pay all of them, and the full R4 assumptions supply the stated small-prime premise. The classification is exact only inside the expressly specified semiprime class; it does not classify arbitrary successful windows."
+    },
+    {
+      "claim": "Threshold limitation",
+      "reason": "The example c=2,p=5,q=11,n=111 has both valuations one while the smaller-prime units digit is below half the base. Its payment occurs at a higher digit, so the exact first-digit claim really needs an appropriate size hypothesis."
+    }
+  ],
+  "independent_exact_rational_checks": [
+    {
+      "c": 1,
+      "all_nonempty_intervals": 1,
+      "b_zero_intervals": 1,
+      "b_zero_total_length": "1/2",
+      "pairwise_disjoint_open_intervals": true
+    },
+    {
+      "c": 2,
+      "all_nonempty_intervals": 5,
+      "b_zero_intervals": 4,
+      "b_zero_total_length": "1",
+      "pairwise_disjoint_open_intervals": true
+    },
+    {
+      "c": 3,
+      "all_nonempty_intervals": 12,
+      "b_zero_intervals": 9,
+      "b_zero_total_length": "3/2",
+      "pairwise_disjoint_open_intervals": true
+    },
+    {
+      "c": 19,
+      "all_nonempty_intervals": 497,
+      "b_zero_intervals": 361,
+      "b_zero_total_length": "19/2",
+      "pairwise_disjoint_open_intervals": true
+    },
+    {
+      "c": 25,
+      "all_nonempty_intervals": 865,
+      "b_zero_intervals": 625,
+      "b_zero_total_length": "25/2",
+      "pairwise_disjoint_open_intervals": true
+    }
+  ],
+  "small_scope_counterexample": {
+    "n": 111,
+    "c": 2,
+    "p": 5,
+    "q": 11,
+    "V_p": 1,
+    "V_q": 1,
+    "cq_mod_p": 2,
+    "below_half_base": true
+  },
+  "not_repeated": "The author and root already performed substantial prime-pair scans; this review independently checked the proof and exact displayed rational interval counts rather than repeating those scans.",
+  "scope_limits": [
+    "No simultaneous width-19 semiprime endpoint or shared-parameter lower bound is established.",
+    "The ratio-set lengths are ordinary real lengths, not probabilities, independence estimates or prime densities.",
+    "No optimality of p>4c^2 is claimed.",
+    "No Lean compilation, catalog closure or solution of the existential parent problem is claimed."
+  ],
+  "unresolved_mathematical_objections": [],
+  "compiler_invoked": false,
+  "github_mutations_by_reviewer": false
+}

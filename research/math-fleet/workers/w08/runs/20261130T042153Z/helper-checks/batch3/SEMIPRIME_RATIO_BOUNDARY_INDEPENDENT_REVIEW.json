@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T06:10:59.647534+00:00",
+  "status": "PASS_ordinary_mathematics_exact_source_and_guard_review_compilation_required",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SemiprimeRatioBoundary.lean",
+    "bytes": 7918,
+    "sha256": "638eccf3b99a5ca244d2fb0b62dd7d3fc499e34ebb159472c68a3aff3f1af59f",
+    "git_blob_if_committed": "3eff773f7dfe597733d8c1498f15b4287a0026ca"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SemiprimeRatioBoundary.guard.lean",
+    "bytes": 387,
+    "sha256": "54556ec01dc7c0fb2be22b5fa939cf2d9eb6fd3977893f5a2768a7f8c8e6e5df",
+    "git_blob_if_committed": "de4903d0958048d84c972b5d674c44242db8d081"
+  },
+  "append": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SemiprimeRatioBoundary.append.lean",
+    "bytes": 2404,
+    "sha256": "9fe641fb50d1193c1c6962a1d19d51de2918715981024ce59caa7335ab090b19",
+    "git_blob_if_committed": "02f16e5d2c30f1dd0f5fb80c332399cd6b843529"
+  },
+  "checked_prefix": {
+    "bytes": 5514,
+    "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+    "commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+    "repository": "tharunekam/open-math-agents",
+    "path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+    "exact_byte_reuse": true
+  },
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.SemiprimeRatioBoundary.larger_prime_zero_of_ratio",
+      "guard_name": "Research.Erdos396.SemiprimeRatioBoundary.Guards.larger_prime_zero_of_ratio"
+    }
+  ],
+  "selected_source_statements": 1,
+  "new_private_lemmas": 2,
+  "public_statement": "For 1<=c and primes c<p<q, if 2*c*p<=q then v_q(C(cpq+c-1))=0.",
+  "proof_review": [
+    "Equality q=2*c*p is impossible: p divides prime q, so p=1 or p=q, contradicting primality and p<q.",
+    "Therefore 2*c*p<q. Since c<=c*p and c>=1, 2*(c-1)<q. These are exactly the two strict block bounds required.",
+    "If 2*n<r, factorial valuations at n and 2*n vanish, and the checked central-binomial factorial identity yields V_r(n)=0, without requiring r prime.",
+    "At the q-block decomposition q*(c*p)+(c-1), both low/high valuations vanish, and floor(2*(c-1)/q)=0 annihilates the boundary correction.",
+    "The named guard repeats the same implicit natural binders and all six hypotheses; its only body is the root-qualified source theorem. The conclusion concerns a single larger prime, not the whole window."
+  ],
+  "guard_fidelity": "Manual binder, premise and conclusion comparison passes; named guard body is the exact root-qualified source theorem.",
+  "primary_api_sources": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Defs.html#Nat.dvd_prime",
+      "verified_statement": "For prime p, m divides p iff m=1 or m=p."
+    }
+  ],
+  "api_source_limitation": "Official current documentation corroborates API shapes but is not an immutable runtime pin; actual pinned compilation remains decisive.",
+  "adapter": {
+    "path": "/workspace/scratch/860df6b767a1/open-math-agents/research/math-fleet/workers/w08/helper-verifier/verify.py",
+    "bytes": 24620,
+    "sha256": "b8bbfc9c6580f1dee4e75bf8044f1c204348c2073158ebcc2d8427670b3d8823",
+    "git_blob_if_committed": "4fac4af5169832ba1e20aacc5fd95c9985d71b0d"
+  },
+  "adapter_policy_and_root_reference_check": "pass_unchanged_deployed_adapter",
+  "assembled_sha256": "79a0ef3f224bb46c9c4991168899e97a9d16161b27d3a9e3ea2effd5a4f5c1ae",
+  "assembled_bytes": 8494,
+  "audit_sha256": "ce9b38ce1e82ceec02f01754557a125086f6ced7852ed13b595745a0d6f68bf9",
+  "required_actual_axiom_reports": 2,
+  "arithmetic_audit": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/SEMIPRIME_LOCAL_HELPERS_INDEPENDENT_ARITHMETIC.json",
+    "bytes": 45895,
+    "sha256": "ae29d0fc8ad63f94d0d06a5f4a1d3daa201940129112578a8b71f765e98e34d9",
+    "git_blob_if_committed": "9718b1098936b1f6019799aaea813564b94ee4b0"
+  },
+  "arithmetic_summary": {
+    "private_block_cases": 998,
+    "ratio_boundary_cases": 165,
+    "classification_cases": 216
+  },
+  "scope": "Necessary local ratio condition. It gives no simultaneous endpoint, full-window divisibility, prime-pair construction, or catalog closure.",
+  "no_inherited_conjecture_lemma_used": true,
+  "copied_prefix_statements_counted_as_new": false,
+  "new_source_kernel_checked": false,
+  "compiler_invoked": false,
+  "future_immutable_source_commit": null,
+  "github_mutations": false
+}

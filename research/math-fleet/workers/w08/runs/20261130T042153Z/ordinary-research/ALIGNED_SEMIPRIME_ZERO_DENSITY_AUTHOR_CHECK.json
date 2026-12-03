@@ -1,0 +1,46 @@
+{
+  "status": "complete_ordinary_mathematical_proof_author_checked_not_formalized",
+  "author": "/root/exact_target",
+  "created_at_utc": "2026-11-30T06:24:08.364808+00:00",
+  "note": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_SEMIPRIME_ZERO_DENSITY.md",
+    "sha256": "1046d834e06442fe46f1e391bfd3366e88be3d6d26a7e831fdf0325493ad27d3",
+    "bytes": 6485
+  },
+  "duplicate_search": "No prior zero-density statement for the simultaneous paid semiprime branch was found in the selected local ordinary notes. Existing governor notes address different density-zero exceptions and positive-density failure sets.",
+  "claim": "For every fixed L>=1, the paid simultaneous distinct-semiprime branch has zero natural density and zero relative density in every fixed residue class.",
+  "finite_bound": "B_L(X) <= choose(pi(floor(sqrt(2X))),2) <= (sqrt(2X)/H_K + K + P_K)^2/2 for every fixed K>=2.",
+  "proof_checks": [
+    "The c=1 factorization is exactly N=p*q, with distinct primes p<q.",
+    "Since N is a factor of W_L(N), full-window divisibility forces q to divide C(N).",
+    "q>=2p implies strict q>2p by primality and then 2N<q^2, so the factorial valuation formula gives V_q(N)=0, a contradiction.",
+    "Thus q^2<2N<=2X. Unique factorization injects branch endpoints into unordered pairs of primes at most floor(sqrt(2X)).",
+    "For fixed K, prime counting is bounded by K plus integers coprime to P_K. Periodic residue counting gives pi(y)<=K+rho_K*y+P_K.",
+    "The finite Euler product contains every reciprocal 1/n for n<=K, giving rho_K<=1/H_K. Only finitely many geometric-series factors are multiplied.",
+    "Take height to infinity first with K fixed, then K to infinity. The harmonic sum diverges by dyadic grouping.",
+    "A fixed residue class has X/M+O(1) members, so any o(X) subset has relative density zero. No growing-modulus uniformity is asserted."
+  ],
+  "scope_limits": [
+    "Not a Lean or kernel verification claim.",
+    "No simultaneous factorization or primality existence proof.",
+    "Zero density does not imply finiteness and does not rule out the original existential objective.",
+    "The unrestricted successful-window set is not asserted to have zero density.",
+    "Lengths of admissible real ratio intervals are not equated with endpoint densities."
+  ],
+  "sources": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SEMIPRIME_PAYMENT_CLASSIFICATION.md",
+      "sha256": "aa19bd94ef3db3201bfb84fde7f738757dea79e5d9a5ea1b0714660981117442"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/ALIGNED_SEMIPRIME_EXACT_CRITERION.md",
+      "sha256": "e6fb28bf6814197c003c9600b338a69ccf7b3c0147b52fc61cf18d7e61a6726f"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GOVERNOR_RUN_INPUT.md",
+      "sha256": "f3bf901f6ba984164579802ff978229a9dd5305e525c8e7f4e11fa72c93233bc"
+    }
+  ],
+  "new_lean_helper_requested": false,
+  "compiler_invoked": false
+}

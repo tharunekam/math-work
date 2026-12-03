@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T05:14:26.539694+00:00",
+  "reviewer": "/root/github_status",
+  "status": "PASS_INDEPENDENT_MATHEMATICAL_STATIC_SOURCE_AND_GUARD_REVIEW",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedWindowObstruction.lean",
+    "sha256": "52d9322ad77c05e0b6b43d6ceeea776155b04585a6765d34aa51cf5e149f496e",
+    "bytes": 5186,
+    "lines": 115,
+    "git_blob_from_bytes": "84221027936b09c7441183e8b2f7ab4a7c1453d5"
+  },
+  "guard_for_submission": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedWindowObstruction.guard.v2.lean",
+    "sha256": "8b73b58e47bb934b16a13ed0ade40959d7b0b5dbfebad0d4423624f7d9179d1c",
+    "bytes": 1022,
+    "lines": 20,
+    "git_blob_from_bytes": "02fd8463e205027b259c19941bc2c154985e1c14"
+  },
+  "superseded_guard_preserved": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedWindowObstruction.guard.lean",
+    "sha256": "309b2d32c44c94aacfe7031815d7586d9574696c851703c91fe90f5e2a539fab",
+    "bytes": 1087,
+    "lines": 21,
+    "git_blob_from_bytes": "19f1c07ced1f017044cca30066618c24555e76f5"
+  },
+  "declarations": [
+    {
+      "name": "Research.Erdos396.AlignedWindow.obstruction",
+      "guard_name": "Research.Erdos396.AlignedWindow.Guards.obstruction"
+    },
+    {
+      "name": "Research.Erdos396.AlignedWindow.not_translated_fourth_power",
+      "guard_name": "Research.Erdos396.AlignedWindow.Guards.not_translated_fourth_power"
+    }
+  ],
+  "exact_interface": {
+    "domain": "N,L natural numbers; r : Nat -> Nat; L>=3",
+    "factor_equations": "For every 1<=c<=L, N+1=c*(r c+1).",
+    "alignment": "For every 1<=c<=L and prime p<=L, p*c divides N+1.",
+    "obstruction_conclusions": [
+      "For every such c, no prime p<=L divides r c",
+      "r c mod 3 = 2",
+      "c and r c are coprime",
+      "N+1-c is not a square",
+      "Distinct r c in the indexed interval are pairwise coprime"
+    ],
+    "translation_conclusion": "For every j<L and natural x, N is not 4*x^4+j.",
+    "central_binomial_hypothesis": false,
+    "catalog_solution_declaration": false
+  },
+  "source_review": [
+    {
+      "step": "Cancel the positive factor c",
+      "result": "pass",
+      "detail": "hfactor rewrites p*c | N+1 as c*p | c*(r c+1). Nat.dvd_of_mul_dvd_mul_left applies using 0<c and yields p | r c+1; it does not require c to be coprime to p."
+    },
+    {
+      "step": "Roughness and modulus three",
+      "result": "pass",
+      "detail": "If p also divides r c, Nat.dvd_add_iff_right gives p|1, contradicting p>=2. Applying alignment to prime 3, whose bound follows from L>=3, gives (r c+1)%3=0. Omega can derive r c%3=2 from this linear remainder relation."
+    },
+    {
+      "step": "Coprimality with c",
+      "result": "pass",
+      "detail": "Nat.Prime.not_coprime_iff_dvd supplies a common prime. Since c>0, a prime divisor of c is at most c<=L, contradicting roughness of r c."
+    },
+    {
+      "step": "Coprime product square implies normalized factor square",
+      "result": "pass",
+      "detail": "The exact factor equation rewrites the positive window term to c*r c using natural add-sub cancellation. If this product is a square, every prime exponent is even. For a prime dividing r c, coprimality makes its c-valuation zero, and Nat.factorization_mul_apply_of_coprime leaves exactly the r c exponent. For a prime not dividing r c its exponent is zero. Nat.isSquare_iff_even_factorization therefore reconstructs IsSquare(r c)."
+    },
+    {
+      "step": "A square cannot be 2 modulo 3",
+      "result": "pass",
+      "detail": "Unpacking IsSquare gives r c=a*a. Multiplication modulo 3 reduces to residues 0,1,2. Their squares are respectively 0,1,1; norm_num closes all three contradictions. The equality orientation matches the IsSquare definition."
+    },
+    {
+      "step": "Pairwise coprimality of normalized factors",
+      "result": "pass",
+      "detail": "A common prime p would exceed L by roughness. The exact factor equations imply (N+1)%p=c and (N+1)%p=d, because p divides c*r c and d*r d and c,d<p. Therefore c=d, contradicting Pairwise distinctness. Nat.dvd_mul_left_of_dvd has exactly the required multiplier orientation."
+    },
+    {
+      "step": "Exclude every translated central fourth-power term",
+      "result": "pass",
+      "detail": "At c=j+1, j<L gives the interval hypotheses. The nonsquare conclusion concerns N+1-(j+1), which equals 4*x^4 if N=4*x^4+j. The witness 2*x^2 squares to that term by ring. Natural subtraction is justified by the endpoint equality; no unproved offset assumption is introduced."
+    }
+  ],
+  "guard_review": {
+    "result": "pass_for_v2",
+    "separate_named_declarations": true,
+    "exact_full_types_preserved": true,
+    "source_references_root_qualified": true,
+    "no_imports_or_hash_commands": true,
+    "no_stronger_hypotheses_or_reduced_conclusions": true,
+    "expected_actual_axiom_reports": 4,
+    "corrected_transport_issue": "Original guard 309b2d32... used anonymous examples and #print axioms. It remains preserved and must not be submitted. New guard v2 8b73b58e... resolves the transport issues without changing theorem types or source bytes."
+  },
+  "api_evidence": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Dvd.html",
+      "names": [
+        "Nat.dvd_of_mul_dvd_mul_left",
+        "Nat.dvd_mul_left_of_dvd",
+        "Nat.dvd_add_iff_right",
+        "Nat.le_of_dvd"
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Basic.html",
+      "names": [
+        "Nat.Prime.not_coprime_iff_dvd"
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Defs.html",
+      "names": [
+        "Nat.isSquare_iff_even_factorization",
+        "Nat.factorization_mul_apply_of_coprime",
+        "Nat.factorization_eq_zero_of_not_dvd"
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Even.html",
+      "names": [
+        "IsSquare"
+      ]
+    }
+  ],
+  "api_evidence_limit": "Official current documentation corroborates API shapes. It is not an immutable Mathlib runtime pin; pinned CI must resolve elaboration and dependency compatibility.",
+  "edge_cases": [
+    "The theorem has no explicit N>=L hypothesis, but its own alignment and factor equations imply nonzero normalized factors; it never performs an unsupported cancellation of r c.",
+    "c is always positive, including c=1 and c=L; this is the only positivity premise required for cancellation.",
+    "No assumption that c is a unit modulo a small prime is made. The argument correctly handles p dividing c.",
+    "The function r is unrestricted outside 1<=c<=L, and the proof never uses those values.",
+    "At j=0 the excluded term is N itself; j=L-1 reaches exactly c=L.",
+    "Translation is formally stated for natural x. The ordinary note also discusses integer x; extension through absolute value is mathematically immediate but not a separate formal declaration here."
+  ],
+  "consistency_example": {
+    "L": 3,
+    "N": 35,
+    "r_on_interval": [
+      35,
+      17,
+      11
+    ],
+    "note": "These satisfy both hypotheses and illustrate that alignment is consistent. The theorem rules out square-centered endpoints, not all aligned endpoints."
+  },
+  "trust_review": {
+    "imports": [
+      "Mathlib"
+    ],
+    "new_axioms_or_sorry": false,
+    "native_decide_or_unsafe": false,
+    "custom_elaboration_or_execution": false,
+    "imported_conjecture_or_reduction": false,
+    "reused_prior_checked_source_prefix": false,
+    "actual_axiom_closure_printed": false
+  },
+  "offline_adapter_policy": {
+    "artifact": {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_WINDOW_TRANSPORT_CHECK.json",
+      "sha256": "34486ed4a8a9a05ba97afc7ebf29330534d9db365a83588c89e946f86874809a",
+      "bytes": 2910,
+      "lines": 59,
+      "git_blob_from_bytes": "0dfc5b9dc75e81b305903f48ef701daa4660320f"
+    },
+    "status": "PASS_OFFLINE_SOURCE_AND_GUARD_POLICY",
+    "verifier_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+    "verifier_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "pure_functions_called": [
+      "check_source_policy",
+      "assembled_bytes"
+    ],
+    "assembled_sha256": "0cddcfd4656fb0e8da730db2417effc27db65d176054976a52d8a7dad859693c",
+    "no_compiler_or_request_dispatch": true
+  },
+  "ordinary_source_relationship": {
+    "note": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/R4_ALIGNMENT_OBSTRUCTION.md",
+      "sha256": "b760a2d45ecd18586f6d87b81f6ff64c0d891cc2c0b5fe575aa7d0959fd8f291",
+      "bytes": 8484,
+      "lines": 240,
+      "git_blob_from_bytes": "06f2001c2c3027cc407cbcb99ae48ae98f9f8a0c"
+    },
+    "independent_math_review": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/R4_ALIGNMENT_OBSTRUCTION_REVIEW.json",
+      "sha256": "7e268ac0230d6dd29d0d8f259a95a8a9145f7c6d62f52c50e758bcc6873dabd1",
+      "bytes": 12477,
+      "lines": 218,
+      "git_blob_from_bytes": "060935505cf6c67cc624851db9ecaf3d003b4be7"
+    },
+    "exact_deep_R4_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+    "bridge_status": "The note proves that exact deep R4 alignment supplies the generic interface. This Lean file assumes that interface; it does not formalize the deep modulus-to-interface bridge."
+  },
+  "not_formalized_by_this_file": [
+    "The deep R4 modulus contains Q_L",
+    "The whole normalized window product identity",
+    "An explicit prime p=2 mod3 of odd exponent in each factor",
+    "The >=2L distinct-large-prime consequence under full divisibility",
+    "The quantitative governor exception theorem or existence of a successful endpoint",
+    "Any catalog conjecture closure"
+  ],
+  "compiler_status": {
+    "lean_run_locally": false,
+    "accepted_kernel_verdict": null,
+    "actual_axioms": null,
+    "next_gate": "Publish these exact source and v2 guard bytes, then compile and audit all four selected declarations under the existing pinned helper verifier."
+  },
+  "blocking_findings": []
+}

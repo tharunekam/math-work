@@ -1,0 +1,110 @@
+{
+  "status": "PASS_independent_exact_byte_assembly_and_guard_review_not_compiled",
+  "reviewer": "/root/exact_target",
+  "reviewed_at_utc": "2026-11-30T06:20:35.158346+00:00",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeCriterion.complete.draft.lean",
+    "sha256": "aeb6c497365f08abfc918c84c285377d339f2d18f0817959ae212530f5179fbb",
+    "bytes": 36525
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeCriterion.guard.draft.lean",
+    "sha256": "e1ced8978859a4297963d39d67fa68c19c886b8f0d205e7e84a1ee9769e1be3c",
+    "bytes": 960
+  },
+  "appendix_math_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_SEMIPRIME_CRITERION_APPENDIX_EXACT_TARGET_REVIEW.json",
+    "sha256": "e0113b0f40ac4f09ad40e74f13e0eabf43a174751b1dc532b236ed7c2d8355a3"
+  },
+  "independently_reconstructed_chunks": [
+    {
+      "label": "checked BoundaryCarry",
+      "source_path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BoundaryCarry.checked.lean",
+      "source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "slice_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "start": 0,
+      "bytes": 5514,
+      "only_initial_import_line_removed": false
+    },
+    {
+      "label": "ratio boundary",
+      "source_path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SemiprimeRatioBoundary.append.lean",
+      "source_sha256": "9fe641fb50d1193c1c6962a1d19d51de2918715981024ce59caa7335ab090b19",
+      "slice_sha256": "9fe641fb50d1193c1c6962a1d19d51de2918715981024ce59caa7335ab090b19",
+      "start": 5514,
+      "bytes": 2404,
+      "only_initial_import_line_removed": false
+    },
+    {
+      "label": "exact valuation",
+      "source_path": "/workspace/scratch/860df6b767a1/target-analysis/SemiprimeExactValuation.v1.append.lean",
+      "source_sha256": "708b14fee0d1cd52d9f8b9bbdd641ea6c29f6014ce2d59eb18b5cb3ef5cfca64",
+      "slice_sha256": "708b14fee0d1cd52d9f8b9bbdd641ea6c29f6014ce2d59eb18b5cb3ef5cfca64",
+      "start": 7918,
+      "bytes": 4550,
+      "only_initial_import_line_removed": false
+    },
+    {
+      "label": "height",
+      "source_path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeHeight.lean",
+      "source_sha256": "a748564a607527cfadc9149bff59117243c226895ebb2bb1ec4a409b60292174",
+      "slice_sha256": "321abfe8df3f65ee5a48f7ca942c9cf492045f6ff7826fbd16d5d63ecd3b8165",
+      "start": 12468,
+      "bytes": 8428,
+      "only_initial_import_line_removed": true
+    },
+    {
+      "label": "actual-modulus depth",
+      "source_path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/MersenneAlignmentDepth.lean",
+      "source_sha256": "6c78e8b2eee29cd2a6f85718177b7ea8f5ab0305e8e314168b2a6d1fb4f816c9",
+      "slice_sha256": "6ebc61799d0e70ab0833f720185522390446491748133644c9c74e28a58fd0d9",
+      "start": 20896,
+      "bytes": 5493,
+      "only_initial_import_line_removed": true
+    },
+    {
+      "label": "new composition",
+      "source_path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeCriterion.append.draft.lean",
+      "source_sha256": "5334bc9b38fc6919fd2cb7163ae67eab18fffb34346546a137a0f5838bf60737",
+      "slice_sha256": "5334bc9b38fc6919fd2cb7163ae67eab18fffb34346546a137a0f5838bf60737",
+      "start": 26389,
+      "bytes": 10136,
+      "only_initial_import_line_removed": false
+    }
+  ],
+  "reconstruction_equals_source": true,
+  "actual_modulus_depth_slice_matches_run2_kernel_checked_source": true,
+  "source_imports": [
+    "Mathlib"
+  ],
+  "boundary_prefix_count": 1,
+  "global_BigOperators_scope_available_to_guard": true,
+  "guard_review": [
+    "Exactly one separately named theorem with an explicit _root_ reference to the selected final theorem.",
+    "Every source argument, simultaneous prime factorization, binary-budget/depth/alignment premise and complete small-prime payment hypothesis is retained.",
+    "The conclusion preserves both directions and every index from 1 through L, with the exact ratio and non-strict residue thresholds.",
+    "The p,q function binders are fixed across both sides; the statement does not silently choose different factor pairs in each direction.",
+    "No extra assumptions, anonymous examples, imports or input # commands occur in the guard."
+  ],
+  "transport": {
+    "adapter_path": "/workspace/scratch/860df6b767a1/target-analysis/w08-helper-queue/deployed_verify.py",
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "source_policy": "PASS",
+    "guard_policy": "PASS",
+    "selected": [
+      {
+        "name": "Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff",
+        "guard_name": "Research.Erdos396.AlignedSemiprimeCriterion.Guards.window_dvd_iff"
+      }
+    ],
+    "assembled_sha256": "3407a17e470ecf68711c7892fe39f57528eeaea0e5adfd2ac2f761fca087396e",
+    "audit_command_sha256": "bea9447f05856ef31a93ff5b98c1f0f4e3bf7e716030c1f2d1afac990bb9821a",
+    "resource_limits": "within source, guard and selected-declaration limits"
+  },
+  "pending_dependency_checker_run": "46364736230",
+  "source_mutated": false,
+  "compiler_invoked": false,
+  "actual_axiom_verdict_claimed": false,
+  "blocking_findings": [],
+  "qualification": "Final publication must bind the successful immutable dependency versions. Any repaired dependency slice requires a new complete-source hash. The composition itself still requires pinned compilation and actual axiom reports."
+}

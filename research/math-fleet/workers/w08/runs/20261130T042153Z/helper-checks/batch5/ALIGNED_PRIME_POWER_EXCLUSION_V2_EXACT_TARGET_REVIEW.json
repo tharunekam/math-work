@@ -1,0 +1,38 @@
+{
+  "status": "PASS_independent_exact_single_delta_review_actual_recompilation_required",
+  "reviewer": "/root/exact_target",
+  "reviewed_at_utc": "2026-11-30T06:36:36.816415+00:00",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v2.lean",
+    "sha256": "212b92256988ba51b3b4cfbf78b5e9b9162ccfcd509274d3a0ca9f5054936724"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.guard.v2.lean",
+    "sha256": "b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed",
+    "byte_identical_to_v1": true
+  },
+  "prior_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_PRIME_POWER_EXCLUSION_V1_EXACT_TARGET_REVIEW.json",
+    "sha256": "2e29bf5e293967f17108f895e650c3ef89e6c7616b15a73b0b6eb15d7af31194"
+  },
+  "actual_v1_failure": {
+    "log_path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run4/evidence/erdos396-aligned-prime-power-exclusion/compile.log",
+    "sha256": "ac3e888c613eb8cc9c2417078b4ffcba28f79b7ef6b6fb40aa7e8060c2f518cf",
+    "error": "Opaque quotient nonnegativity prevented the by-contradiction omega step from proving quotient positivity; selected reports consequently contain sorryAx.",
+    "v1_remains_rejected": true
+  },
+  "exact_delta_is_only_block_replacement": true,
+  "mathematical_check": "p divides the positive numerator 2*c+1, so Nat.le_of_dvd gives p<=2*c+1. Since p>0, Nat.le_div_iff_mul_le turns this into 1<=(2*c+1)/p, definitionally the required 0< quotient. The following quotient<2 and quotient-one deductions are unchanged.",
+  "api_check": "The exact Nat.le_div_iff_mul_le hp.pos / Nat.le_of_dvd construction already compiled in the repaired actual-alignment v3 dependency; the new use has the same natural-number type shape.",
+  "statement_changed": false,
+  "guard_changed": false,
+  "resource_options_added": false,
+  "dependency_bytes_changed": false,
+  "source_policy": "PASS",
+  "guard_policy": "PASS",
+  "assembled_sha256": "33284a40a8f191d99124f472ec28573d991c28e8f74e0c7be96b97491f865c99",
+  "audit_sha256": "4e659a52ea89020266d11ec179adc4fffc0d82c4256b7c7e8997511d88adb53f",
+  "compiler_invoked_for_v2": false,
+  "blocking_findings": [],
+  "remaining_gate": "Actual pinned Lean compilation and allowed-axiom reports for these repaired source and guard bytes."
+}

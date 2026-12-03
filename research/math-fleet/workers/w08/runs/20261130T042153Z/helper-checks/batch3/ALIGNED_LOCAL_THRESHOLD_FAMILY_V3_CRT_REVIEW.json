@@ -1,0 +1,51 @@
+{
+  "status": "PASS_independent_exact_delta_review_recompilation_required",
+  "reviewer": "/root/crt_research",
+  "current_source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThresholdFamily.v3.lean",
+    "sha256": "5d002aca7725c486c4a9169d48cf6ef1b63783ce3c3fba74dfb7a3a633aa5003"
+  },
+  "unchanged_guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThresholdFamily.v3.guard.lean",
+    "sha256": "810d4689a9671d56a8637be8d470964342f12f51a70952a72b2549cc74c575f9",
+    "byte_identical_to_v2": true
+  },
+  "prior_source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThresholdFamily.v2.lean",
+    "sha256": "0a291970d2aac1b86b2ee8755cad26f14fb4de645ae89f9a481d8fb03f32d73f",
+    "byte_identical_to_actual_run2_input": true
+  },
+  "actual_diagnostic": {
+    "run_id": 46363480058,
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run2/evidence/erdos396-aligned-local-family/compile.log",
+    "sha256": "c68f6d30ccb773dca8676393fbaae6296178d9915c6e1513d9449c20a17474df",
+    "errors": [
+      "line206 maximum recursion depth in coefficient_pos omega",
+      "line295 No goals to be solved at redundant norm_num after successful rw"
+    ],
+    "accepted": false,
+    "sorryAx_in_failed_elaboration_report": true
+  },
+  "exact_changes": [
+    {
+      "before": "  unfold coefficient\n  omega\n",
+      "after": "  unfold coefficient\n  exact hmul.trans_le (Nat.le_add_right _ _)\n",
+      "review": "hmul proves0<A. Nat.le_add_right suppliesA<=A+B. Transitivity gives positive coefficient directly, without arithmetic-tactic recursion on the enormous constant."
+    },
+    {
+      "before": "    rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd (hpowdvd.mul_right q)]\n    norm_num\n",
+      "after": "    rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd (hpowdvd.mul_right q)]\n",
+      "review": "The actual diagnostic proves rw had already closed this exact goal; removing the following norm_num is the required proof-script repair."
+    }
+  ],
+  "public_theorem_statement_changed": false,
+  "mathematical_family_changed": false,
+  "checked_boundary_prefix_changed": false,
+  "prior_math_reviews_preserved": [
+    "ALIGNED_LOCAL_THRESHOLD_FAMILY_V1_CRT_REVIEW.json",
+    "ALIGNED_LOCAL_THRESHOLD_FAMILY_V2_CRT_REVIEW.json"
+  ],
+  "source_mutated_by_reviewer": false,
+  "compiler_invoked_by_reviewer": false,
+  "remaining_gate": "The new exact v3 bytes still require a successful pinned compile and axiom audit; the failed v2 report does not certify v3."
+}
