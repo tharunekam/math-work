@@ -13,7 +13,7 @@ from wastlund41 import disk_polynomial, schur
 def primitive(row):
     den = lcm(*(x.denominator for x in row))
     integers = [int(den*x) for x in row]
-    scale = reduce(gcd, integers)
+    scale = reduce(gcd, integers, 0)
     if not scale:
         raise ArithmeticError("zero Routh row needs a separate boundary test")
     return [x//scale for x in integers]

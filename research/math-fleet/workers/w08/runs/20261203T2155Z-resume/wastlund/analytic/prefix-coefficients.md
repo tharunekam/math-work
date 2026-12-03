@@ -1,6 +1,6 @@
 # What positivity of the queue prefixes would give
 
-Let $Z_i=\sum_{p=1}^i X_{p,i}$, where $X_{p,i}=\min(E_p,\sum_{r=p}^i T_r)$ as in the variance paper. Since $\delta_i>0$, nonnegativity of all joint cumulants of $(Z_1,\ldots,Z_k)$ implies nonnegativity of the scalar cumulants of the matching cost. Wästlund's Proposition 13 then gives the full zero-free disk. The same implication follows from Pringsheim's theorem applied to $\log F$: its positive-real singularities below its first positive pole are excluded by positivity and analyticity of $F$ on that interval. The mixed-cumulant property is a proposed sufficient condition.
+Let $Z_i=\sum_{p=1}^i X_{p,i}$, where $X_{p,i}=\min(E_p,\sum_{r=p}^i T_r)$ as in the variance paper. Since $\delta_i>0$, nonnegativity of all joint cumulants of $(Z_1,\ldots,Z_k)$ implies nonnegativity of the scalar cumulants of the matching cost. Wästlund's Proposition 13 then gives the full zero-free disk. The same implication follows from Pringsheim's theorem applied to $\log F$: its positive-real singularities below its first positive pole are excluded by positivity and analyticity of $F$ on that interval. A grouped counterexample below now rules out this sufficient condition.
 
 ## Proven families
 
@@ -27,7 +27,7 @@ $$
  (5-i+|S|-s\,1_X-t\,1_Y)G_{i,S}
  =(5-i)G_{\mathrm{next}}+\sum_{p\in S}G_{i,S\setminus\{p\}}.
 $$
-The indicators record whether the corresponding observation interval is still running for a live customer. Divide the coefficient series of $s^1$ by that of $s^0$ and take $7!$ times the coefficient of $t^7$. The calculation identifies three negative cumulants among the 100 ordered pairs formed from the ten possible components through stage 4. This obstruction concerns the separate labeled components; the joint cumulants of the sums may still be positive.
+The indicators record whether the corresponding observation interval is still running for a live customer. Divide the coefficient series of $s^1$ by that of $s^0$ and take $7!$ times the coefficient of $t^7$. The calculation identifies three negative cumulants among the 100 ordered pairs formed from the ten possible components through stage 4. This obstruction concerns the separate labeled components; a separate computation below treats the sums themselves.
 
 ## Prior sources
 
@@ -40,3 +40,14 @@ Gilles Mordant's August 2026 preprint establishes a Gaussian limit; the abstract
 The restored program `prefix_grid.py` directly expands the queue recursion in formal variables marking the cumulative prefixes. At stage $i$, each live customer earns $\sum_{j\ge i}x_j$ per unit time. For a multivariate MGF $f$ and $L=\log f$, extraction of Taylor coefficients uses $(\sum x_i\partial_i)f=f(\sum x_i\partial_i)L$. Hence a coefficient of $L$ has the sign of the corresponding joint cumulant. The newly executed grid in `prefix-grid-results.txt` found 17,424 strictly positive exact Taylor coefficients, with its $(k,m,\text{order})$ ranges explicitly listed. A historical recovery note recorded 22,140 positive tests in an earlier run. Its exact grid was not recovered, so the counts are separate and need not represent disjoint tests. The finite evidence does not prove the mixed-cumulant conjecture.
 
 The cubic-cutoff argument and constants were rederived and independently tested against the published ghost recurrence in `audit_reconstruction.py`. The grid recorded in `audit-results.txt` is a fresh check. These numerical checks supplement the inequalities in `rectangular-disk.md`. The sharp conjectured disk in the balanced, general-size regime remains open.
+
+## Counterexample for the sums themselves
+
+For $m=7$, mark $Z_3$ by $x$ and $Z_6$ by $y$. The exact derivative $D(y)=\partial_x\log E e^{xZ_3+y Z_6}|_{x=0}$ is
+$$
+ \frac{3}{32(3y-7)}+\frac{6}{5(2y-7)}-\frac{11}{8(y-3)}
+ -\frac{437}{32(y-5)}+\frac{87}{5(y-6)}-\frac6{y-7}.
+$$
+Its $y^{14}$ coefficient equals $-160262761971231322912755737/68122318582951682301000000000000000$. Multiplication by $14!$ gives the negative joint cumulant. The nearest pole at $y=7/3$ implies that all sufficiently high coefficients are negative as well. The original multivariate test grid did not include this combination.
+
+Two calculations give this exact value. The C++ GMP program `bivariate_stress.cpp` expands the physical event-path recursion, checks the independent $Z_1$ identity, divides by the explicit marginal transform of $Z_6$, and takes the multivariate logarithm. The Python program `grouped-counterexample.py` independently differentiates the binomial-observable recurrence as rational functions over $\mathbb Q(y)$, then divides numerator by denominator at the origin. Both outputs are saved beside the programs. The failure of the coefficientwise lift leaves positivity on the matching cost's specific harmonic-weight curve unresolved.
