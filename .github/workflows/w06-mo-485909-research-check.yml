@@ -1,0 +1,111 @@
+name: MO485909 research compilation
+on:
+  push:
+    branches: [research/math-fleet/w06]
+    paths:
+      - .github/workflows/w06-mo-485909-research-check.yml
+      - research/math-fleet/workers/w06/runs/20261203T1401Z-forward/mo-485909/lean/**
+
+permissions: {}
+concurrency:
+  group: w06-mo-485909-research-compilation
+  cancel-in-progress: false
+
+jobs:
+  compile:
+    if: github.repository == 'tharunekam/math-work' && github.event.repository.fork == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      FC_SHA: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_SHA: 0df444a360eaa60ab8c11dca51a86af692955474
+      SOURCE_DIR: research/math-fleet/workers/w06/runs/20261203T1401Z-forward/mo-485909/lean
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Restore isolated pinned compiler and dependency cache
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/w06-runtime
+          key: w06-lean4331-0df444a360eaa60ab8c11dca51a86af692955474-matrix-v1
+
+      - name: Prepare exact source and pinned dependencies
+        id: runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results" "$RUNNER_TEMP/w06-runtime"
+          cd "$GITHUB_WORKSPACE"
+          git init -q evidence
+          git -C evidence remote add origin https://github.com/tharunekam/math-work.git
+          git -C evidence fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git -C evidence sparse-checkout set --no-cone -- "/$SOURCE_DIR/"
+          git -C evidence checkout -q --detach FETCH_HEAD
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP/w06-runtime"
+          if [[ ! -x lean-4.33.1-linux/bin/lean ]]; then
+            archive=lean-4.33.1-linux.tar.zst
+            curl --fail --location --retry 3 -o "$archive" \
+              "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+            echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+            tar --zstd -xf "$archive"
+            rm "$archive"
+          fi
+          if [[ ! -d formal/.git ]]; then
+            git init -q formal
+            git -C formal remote add origin https://github.com/google-deepmind/formal-conjectures.git
+            git -C formal fetch -q --depth=1 origin "$FC_SHA"
+            git -C formal checkout -q --detach FETCH_HEAD
+          fi
+          test "$(git -C formal rev-parse HEAD)" = "$FC_SHA"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB_SHA"
+          export PATH="$RUNNER_TEMP/w06-runtime/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          mapfile -t modules < <(awk '$1=="import" && $2 ~ /^Mathlib\./ {print $2}' \
+            "$GITHUB_WORKSPACE/evidence/$SOURCE_DIR/"*.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_SHA"
+          lean --version > "$GITHUB_WORKSPACE/results/lean-version.txt"
+
+      - name: Save isolated dependency cache
+        if: steps.cache.outputs.cache-hit != 'true' && steps.runtime.outcome == 'success'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/w06-runtime
+          key: w06-lean4331-0df444a360eaa60ab8c11dca51a86af692955474-matrix-v1
+
+      - name: Compile draft modules and preserve exact diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/w06-runtime/lean-4.33.1-linux/bin:$PATH"
+          source_dir="$GITHUB_WORKSPACE/evidence/$SOURCE_DIR"
+          results="$GITHUB_WORKSPACE/results"
+          cd "$RUNNER_TEMP/w06-runtime/formal"
+          export LEAN_PATH="$source_dir:$PWD/.lake/build/lib/lean"
+          for task_dir in "$PWD"/.lake/packages/*/.lake/build/lib/lean; do
+            LEAN_PATH="$LEAN_PATH:$task_dir"
+          done
+          sha256sum "$source_dir/"*.lean > "$results/source-sha256.txt"
+          printf '%s\n' "source=$GITHUB_SHA" "fc=$FC_SHA" "mathlib=$MATHLIB_SHA" \
+            "run_id=$GITHUB_RUN_ID" "scope=research compilation; not official checker acceptance" > "$results/pins.txt"
+          overall=0
+          for name in MO485909Defs MO485909Enumeration MO485909Matrix MO485909Convergence MO485909NonAU MO485909Model; do
+            code=0
+            lean -o "$source_dir/$name.olean" "$source_dir/$name.lean" > "$results/$name.log" 2>&1 || code=$?
+            cat "$results/$name.log"
+            printf '%s %s\n' "$name" "$code" | tee -a "$results/exit-codes.txt"
+            if (( code != 0 )); then overall=1; fi
+          done
+          exit "$overall"
+
+      - name: Preserve compilation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo-485909-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
