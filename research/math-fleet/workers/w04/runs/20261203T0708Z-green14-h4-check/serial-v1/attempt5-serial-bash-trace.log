@@ -1,0 +1,992 @@
++ set -uo pipefail
++ FILE=proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean
++++ dirname tools/check.sh
+++ cd tools/..
+++ pwd
++ ROOT=/workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check
++ '[' -n /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/attempt5-serial-verdict.json ']'
++++ dirname /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/attempt5-serial-verdict.json
+++ cd /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check
+++ pwd
+++ basename /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/attempt5-serial-verdict.json
++ OUT=/workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/attempt5-serial-verdict.json
++ FC=/workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures
++ [[ '' == --batch-lint-result ]]
+++ python3 -I /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/tools/lint.py proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/data/catalog.json
++ LINT='{"file": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean", "type": "step", "problem": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4", "ok": true, "kind": "known", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1", "errors": [], "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4", "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean", "needsReduction": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1"}'
++ LINT_OK=0
++ '[' 0 -ne 0 ']'
++ [[ '' == --batch-lint-only ]]
++ '[' -n '' ']'
+++ field imports
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean", "type": "step", "problem": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4", "ok": true, "kind": "known", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1", "errors": [], "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4", "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean", "needsReduction": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1"}' imports
++ MODULE=OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1
+++ field theorem
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean", "type": "step", "problem": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4", "ok": true, "kind": "known", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1", "errors": [], "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4", "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean", "needsReduction": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1"}' theorem
++ THM=OMA.solution
+++ python3 -I -c 'import json;print(json.load(open("/workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/data/catalog.json"))["meta"]["upstreamCommit"])'
++ WANT=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+++ git -C /workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures rev-parse HEAD
++ HAVE=9097e2f90e66d2f6244209cb1c07f7120d17ec53
++ '[' 9097e2f90e66d2f6244209cb1c07f7120d17ec53 = 9097e2f90e66d2f6244209cb1c07f7120d17ec53 ']'
++ cd /workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures
++ configure_library reductions OMAReductions
++ local source=/workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/reductions library=OMAReductions
++ [[ -d /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/reductions ]]
++ mkdir -p OMAReductions
++ python3 -I -c '
+import sys
+lib = sys.argv[1]
+opts = "leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }"
+globs = "globs = [\"%s.+\"]" % lib
+text = open("lakefile.toml", encoding="utf-8").read()
+if "name = \"%s\"" % lib not in text:
+    text += "\n[[lean_lib]]\nname = \"%s\"\n%s\n%s\n" % (lib, globs, opts)
+elif globs + "\n" + opts not in text:
+    text = text.replace(globs + "\n", globs + "\n" + opts + "\n", 1)
+else:
+    sys.exit(0)
+open("lakefile.toml", "w", encoding="utf-8").write(text)
+' OMAReductions
++ configure_library statements OMAStatements
++ local source=/workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/statements library=OMAStatements
++ [[ -d /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/statements ]]
++ [[ '' == 1 ]]
++ return 0
++ [[ OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1 != Mathlib ]]
++ [[ OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1 != FormalConjectures.* ]]
++ STAGING_ARGS=()
++ [[ '' == 1 ]]
+++ timeout 60 lean --run /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/tools/oma_stage.lean /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1
++ STAGING_LOG=
+++ field type
+++ python3 -I -c 'import json,sys;print(json.loads(sys.argv[1])[sys.argv[2]])' '{"file": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean", "type": "step", "problem": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4", "ok": true, "kind": "known", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1", "errors": [], "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4", "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean", "needsReduction": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1"}' type
++ TYPE=step
++ '[' OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1 '!=' Mathlib ']'
+++ timeout 1200 lake build OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1
++ LOG='⚠ [8988/8991] Replayed OMAReductions.R_Green14_W_3_15_R1
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:36:12: please avoid '\''open (scoped) Classical'\'' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:197:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+⚠ [8989/8991] Replayed OMAReductions.R_Green14_W_3_15_R1_H1_R1
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:45:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'\''d rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+⚠ [8990/8991] Replayed OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1.lean:4:0: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+⚠ [8991/8991] Replayed OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:4:0: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+warning: OMAReductions/R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+Note: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`
+Build completed successfully (8991 jobs).'
++ SUB=OMASubmission_11.lean
+++ python3 -I -c 'import json,sys;print(" ".join(json.loads(sys.argv[1]).get("skipAxiomsOf") or []))' '{"file": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean", "type": "step", "problem": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4", "ok": true, "kind": "known", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1", "errors": [], "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4", "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean", "needsReduction": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1"}'
++ SKIP=
+++ python3 -I -c '
+import json, sys
+d = json.loads(sys.argv[1]); t = d.get("target") or ""; th = d.get("theorem") or ""; ty = d.get("type")
+if not t or not th or ty == "statement":
+    sys.exit()
+root = ("type_of% @_root_." + t[len("type_of% @"):]) if t.startswith("type_of% @") else ("_root_." + t)
+if ty == "reduction":
+    ns = th[: -len(".main")]
+    chain = "".join("_root_.%s.H%d → " % (ns, i) for i in range(1, len(d.get("hypotheses") or []) + 1))
+    print("example : %s%s := _root_.%s" % (chain, root, th))
+elif d.get("skipAxiomsOf"):
+    print("example : _root_.%s = _root_.OMA.answer → %s := _root_.%s" % (d["skipAxiomsOf"][0], root, th))
+elif th.endswith(".disproof"):
+    print("example : ¬ (%s) := _root_.%s" % (root, th))
+else:
+    print("example : %s := _root_.%s" % (root, th))
+' '{"file": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean", "type": "step", "problem": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4", "ok": true, "kind": "known", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1", "errors": [], "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4", "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean", "needsReduction": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1"}'
++ GUARD='example : _root_.OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4 := _root_.OMA.solution'
+++ head -c 16 /dev/urandom
+++ od -An -tx1
+++ tr -d ' \n'
++ NONCE=OMA_AUDIT_594a889f491ff9408959776b222d4e06
++ ROOT_SKIP=
++ '[' -n '' ']'
++ cat /workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean
++ printf '\n%s\n#print "%s"\n#print axioms _root_.%s\n' 'example : _root_.OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4 := _root_.OMA.solution' OMA_AUDIT_594a889f491ff9408959776b222d4e06 OMA.solution
++ OPTS=()
++ case "$TYPE" in
+++ wc -l
++ case "$TYPE" in
++ AUDIT_LINE=10112
+++ cat OMASubmission_11.lean.lines
+++ echo 0 0
++ INSERTED='0 0'
++ rm -f OMASubmission_11.lean.lines
++ ERR=OMASubmission_11.stderr
+++ timeout 1800 lake env lean --json OMASubmission_11.lean
++ MSGS='{"caption":"","data":"Definition `no_red_middle` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":47,"line":185},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":174},"severity":"warning"}
+{"caption":"","data":"Definition `pointBit` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":53,"line":187},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":186},"severity":"warning"}
+{"caption":"","data":"Definition `avoid_correct` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":68,"line":221},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":197},"severity":"warning"}
+{"caption":"","data":"Definition `erase_compatible` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":66,"line":229},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":223},"severity":"warning"}
+{"caption":"","data":"Definition `choose_compatible` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":26,"line":258},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":231},"severity":"warning"}
+{"caption":"","data":"Definition `base_hit` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":16,"line":263},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":260},"severity":"warning"}
+{"caption":"","data":"Definition `hits` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":37,"line":278},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":265},"severity":"warning"}
+{"caption":"","data":"Definition `raw_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":13,"line":334},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":308},"severity":"warning"}
+{"caption":"","data":"Definition `preferAction_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":29,"line":348},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":341},"severity":"warning"}
+{"caption":"","data":"Definition `actionFromRow_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":78,"line":357},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":353},"severity":"warning"}
+{"caption":"","data":"Try `simp at good` instead of `simpa using good`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`","endPos":{"column":61,"line":382},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySimpa","pos":{"column":22,"line":382},"severity":"warning"}
+{"caption":"","data":"Definition `checkWith_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter'
++ RC=137
+++ printf '%s\n' '{"caption":"","data":"Definition `no_red_middle` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":47,"line":185},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":174},"severity":"warning"}
+{"caption":"","data":"Definition `pointBit` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":53,"line":187},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":186},"severity":"warning"}
+{"caption":"","data":"Definition `avoid_correct` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":68,"line":221},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":197},"severity":"warning"}
+{"caption":"","data":"Definition `erase_compatible` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":66,"line":229},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":223},"severity":"warning"}
+{"caption":"","data":"Definition `choose_compatible` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":26,"line":258},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":231},"severity":"warning"}
+{"caption":"","data":"Definition `base_hit` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":16,"line":263},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":260},"severity":"warning"}
+{"caption":"","data":"Definition `hits` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":37,"line":278},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":265},"severity":"warning"}
+{"caption":"","data":"Definition `raw_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":13,"line":334},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":308},"severity":"warning"}
+{"caption":"","data":"Definition `preferAction_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":29,"line":348},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":341},"severity":"warning"}
+{"caption":"","data":"Definition `actionFromRow_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`","endPos":{"column":78,"line":357},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.defProp","pos":{"column":0,"line":353},"severity":"warning"}
+{"caption":"","data":"Try `simp at good` instead of `simpa using good`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`","endPos":{"column":61,"line":382},"fileName":"OMASubmission_11.lean","isSilent":false,"keepFullRange":false,"kind":"linter.unnecessarySimpa","pos":{"column":22,"line":382},"severity":"warning"}
+{"caption":"","data":"Definition `checkWith_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter'
+++ python3 -I -c '
+import json, os, sys
+sub, (after, added) = sys.argv[2], map(int, sys.argv[3].split())
+out = []
+for line in os.fsdecode(sys.stdin.buffer.read()).split("\n"):
+    try:
+        m = json.loads(line)
+        text, sev = m["data"], m["severity"]
+        if m.get("caption"):
+            text = m["caption"] + ":\n" + text
+        if sev != "information":
+            line = m["pos"]["line"]
+            if added and m["fileName"] == sub and line >= after + added:
+                line -= added
+            text = "%s:%d:%d: %s: %s" % (m["fileName"], line, m["pos"]["column"], sev, text)
+    except (ValueError, KeyError, TypeError):
+        text = line
+    out.append(text[:-1] if text.endswith("\n") else text)
+while out and not out[-1]:
+    out.pop()
+try:
+    err = open(sys.argv[1], "rb").read()
+except OSError:
+    err = b""
+if err:
+    out.append(os.fsdecode(err))
+sys.stdout.buffer.write(os.fsencode("\n".join(out)))
+' OMASubmission_11.stderr OMASubmission_11.lean '0 0'
++ LOG='OMASubmission_11.lean:174:0: warning: Definition `no_red_middle` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:186:0: warning: Definition `pointBit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:197:0: warning: Definition `avoid_correct` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:223:0: warning: Definition `erase_compatible` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:231:0: warning: Definition `choose_compatible` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:260:0: warning: Definition `base_hit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:265:0: warning: Definition `hits` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:308:0: warning: Definition `raw_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:341:0: warning: Definition `preferAction_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:353:0: warning: Definition `actionFromRow_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:382:22: warning: Try `simp at good` instead of `simpa using good`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+{"caption":"","data":"Definition `checkWith_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter'
++ rm -f OMASubmission_11.lean OMASubmission_11.stderr
++ '[' 137 -eq 124 ']'
++ '[' 137 -ne 0 ']'
++ emit rejected 'does not compile' 'OMASubmission_11.lean:174:0: warning: Definition `no_red_middle` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:186:0: warning: Definition `pointBit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:197:0: warning: Definition `avoid_correct` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:223:0: warning: Definition `erase_compatible` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:231:0: warning: Definition `choose_compatible` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:260:0: warning: Definition `base_hit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:265:0: warning: Definition `hits` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:308:0: warning: Definition `raw_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:341:0: warning: Definition `preferAction_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:353:0: warning: Definition `actionFromRow_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:382:22: warning: Try `simp at good` instead of `simpa using good`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+{"caption":"","data":"Definition `checkWith_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter'
++ local 'L=OMASubmission_11.lean:174:0: warning: Definition `no_red_middle` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:186:0: warning: Definition `pointBit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:197:0: warning: Definition `avoid_correct` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:223:0: warning: Definition `erase_compatible` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:231:0: warning: Definition `choose_compatible` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:260:0: warning: Definition `base_hit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:265:0: warning: Definition `hits` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:308:0: warning: Definition `raw_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:341:0: warning: Definition `preferAction_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:353:0: warning: Definition `actionFromRow_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:382:22: warning: Try `simp at good` instead of `simpa using good`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+{"caption":"","data":"Definition `checkWith_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter'
++ '[' 2206 -le 6000 ']'
++ python3 -I -c 'import json,sys; d=json.loads(sys.argv[1]); d.update(verdict=sys.argv[2], reason=sys.argv[3], log=sys.argv[4][-6000:]); print(json.dumps(d, ensure_ascii=False))' '{"file": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean", "type": "step", "problem": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4", "ok": true, "kind": "known", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1", "errors": [], "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4", "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean", "needsReduction": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1"}' rejected 'does not compile' 'OMASubmission_11.lean:174:0: warning: Definition `no_red_middle` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:186:0: warning: Definition `pointBit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:197:0: warning: Definition `avoid_correct` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:223:0: warning: Definition `erase_compatible` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:231:0: warning: Definition `choose_compatible` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:260:0: warning: Definition `base_hit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:265:0: warning: Definition `hits` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:308:0: warning: Definition `raw_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:341:0: warning: Definition `preferAction_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:353:0: warning: Definition `actionFromRow_sound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OMASubmission_11.lean:382:22: warning: Try `simp at good` instead of `simpa using good`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+{"caption":"","data":"Definition `checkWith_sound` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter'
++ exit 1

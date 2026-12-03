@@ -1,0 +1,141 @@
+{
+  "reviewer": "/root/publication_audit",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "status": "foundation_prefix_kernel_checked_under_j1_diagnostic",
+  "official_H4_status": "rejected, does not compile",
+  "full_H4_kernel_acceptance": false,
+  "sources": {
+    "original_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "serial_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "canonical_checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf"
+  },
+  "full_official_attempt5": {
+    "candidate_bytes": 517677,
+    "source_sha256_unchanged": true,
+    "exit_code": 1,
+    "candidate_compiler_exit_code": 137,
+    "elapsed_seconds": 349.528,
+    "waited_children_maxrss_kib": 5857180,
+    "verdict_sha256": "14af29b3aa3bda80a8db95c01a84d35f2fc50d4b11033b4c76cb773faa585e50",
+    "verdict_byte_identical_to_attempt4": true,
+    "xtrace_sha256": "97554b8aaefd07f48c150fa0fa34f865ca71cc7c6c9c6011e6a7261dcd35ae14",
+    "limitation": "The trace captures 137, consistent with SIGKILL. Neither cause nor precise declaration of termination is established."
+  },
+  "diagnostic": {
+    "command": [
+      "timeout",
+      "1800",
+      "lake",
+      "env",
+      "lean",
+      "--json",
+      "--profile",
+      "-j1",
+      "H4Diagnostic_diagnostic_foundation_j1_v1.lean"
+    ],
+    "started_at": "2026-12-03T08:52:54.236204+00:00",
+    "finished_at": "2026-12-03T08:55:58.797673+00:00",
+    "exit_code": 0,
+    "wall_seconds": 184.561,
+    "waited_children_maxrss_kib": 4251644,
+    "prefix_bytes": 46249,
+    "prefix_lines": 474,
+    "prefix_sha256": "fb855834bb1f1851c2480c423240435650eb533f26e7aaec217cdbb1ff630b8d",
+    "prefix_matches_both_candidates": true,
+    "last_definition": "conflictClosed",
+    "first_excluded_definition": "mask117",
+    "scope": "Includes the generic search, soundness and endpoint definitions, including base_hit by decide +kernel; excludes all t/c definitions, assembly roots, and OMA.solution.",
+    "diagnostic_suffix": [
+      "#check check_sound",
+      "fresh printed marker",
+      "#print axioms check_sound",
+      "#print axioms endpoint",
+      "end Green14BlueMidpoint"
+    ],
+    "staged_bytes": 46394,
+    "staged_sha256": "594f33c5b060e92901ef8cf63b3dbf5fb0489c8f48d2fd6774e399f8f560f584",
+    "audit_marker_sha256": "ad4b1d6c33c9d43b5bf1cf685d8f56877983310520f94f4902fd0a8d65a8f742",
+    "stdout_complete_json_records": {
+      "information": 6,
+      "warning": 18
+    },
+    "axiom_lists": {
+      "check_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "endpoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "profile": {
+      "import_seconds_rounded": 176,
+      "elaboration_ms": 738,
+      "type_checking_ms": 465,
+      "tactic_execution_ms": 605,
+      "cumulative_categories_can_overlap": true
+    },
+    "output_file_hashes": {
+      "stdout.jsonl": "ead420c480f621538088617a88330c9a50750f190fbc43017440d5e30e10012c",
+      "stderr.log": "feb54e365b19bd69a2f61cf757e4e1669ee55cda2488b6a15fd14ef542fd13ef",
+      "progress.jsonl": "18be7ded5e9b8398ed2b4a5fbdd6cce18bc4acf8a8c8da93186a763cbfe73c18"
+    },
+    "run_receipt_sha256": "cc45b4f783c9fab0e15513cc77ca284e744a7c588b34b53524888407876040e3",
+    "official_verdict": null
+  },
+  "state_and_wait_analysis": {
+    "state_blocks": {
+      "117": {
+        "state_definitions_before_first_leaf": 1336,
+        "first_state_line": 477,
+        "last_state_line": 1812,
+        "first_leaf_line": 1815
+      },
+      "118": {
+        "state_definitions_before_first_leaf": 1869,
+        "first_state_line": 4499,
+        "last_state_line": 6367,
+        "first_leaf_line": 6370
+      }
+    },
+    "ordinary_definition": "The body takes elabSync; final addDecl can enqueue a kernel check on env.checked. Ordinary computational defs additionally enqueue a compileDecls snapshot on that checked environment. Main elaboration may proceed before either finishes.",
+    "queue_measurement": "No observation proves that a specified number of state checks were pending, or that state queuing caused SIGKILL.",
+    "identical_True_every_64": "Unreliable as repeated checked-environment barriers. decide +kernel requests mkAuxLemma under Elab.async false, but its default branch-local cache returns an existing declaration directly on a structural type/privacy/defeq/level hit. A cache miss synchronously inserts a fresh theorem, which joins all predecessor work in the current checked-environment chain.",
+    "unique_proposition": "Distinct small closed propositions, e.g. a different explicit Nat numeral equality per block, force distinct type-cache keys. On a fresh key the synchronous addition gives a checked-environment barrier at that point; it does not join every independent reporting/linter task or bound peak memory. This is source analysis only. No barrier variant was tested.",
+    "interpretation": "The truncated checkWith_sound warnings in the two rejected full checks do not locate the kill. This prefix finished successfully at -j1. The full cases used default scheduling and included both state blocks and all residual leaves."
+  },
+  "installed_lean_source_evidence": {
+    "Lean/Elab/MutualDef.lean": {
+      "lines": "1237–1243,1263–1267",
+      "sha256": "73a278e79b6fa2a355c3076c40eec8f0cd607c8b68f21e1fa344b56d14e6c3b9"
+    },
+    "Lean/Elab/PreDefinition/Basic.lean": {
+      "lines": "134–140,198–224",
+      "sha256": "46a2876ccbe1efc4cc491dc24658fea5e972544a64da888334fe2ffcc9c1a5c7"
+    },
+    "Lean/AddDecl.lean": {
+      "lines": "153–190",
+      "sha256": "7e6e74107d8f0116dff7cde2de3e60ed556bbab3ca56309311ea90dfc931bd40"
+    },
+    "Lean/CoreM.lean": {
+      "lines": "730–750,767–769",
+      "sha256": "0e94919972c60e8f2bdc73ecc9845a745c9a3373fce4069b9e27ae52560c0a7a"
+    },
+    "Lean/Elab/Tactic/Decide.lean": {
+      "lines": "104–119",
+      "sha256": "99e84ce67778157e77d7261aa25b64ed72da16e9d1f60031cf2aa26f5ea6ee68"
+    },
+    "Lean/Meta/Tactic/AuxLemma.lean": {
+      "lines": "16–38,43–79",
+      "sha256": "a48e1a8c42503bf86f0edc9682ab95eb628f6f5608fcb3a3a80abb9b8e6c3c88"
+    },
+    "Lean/Environment.lean": {
+      "lines": "35–48,648–650,701–717,1056–1071,1122–1136",
+      "sha256": "ee364e4788ce0560c87f621eeb3c4c3dfec62e8db4e15e099fd80e6adc533b86"
+    }
+  }
+}
