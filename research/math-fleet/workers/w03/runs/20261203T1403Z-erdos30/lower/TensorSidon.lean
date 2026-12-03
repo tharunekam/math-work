@@ -1,6 +1,6 @@
 import FormalConjecturesForMathlib.Combinatorics.Basic
 import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic
+import Lean.Elab.Tactic.Omega
 
 /-!
 # A restriction on tensor constructions of Sidon sets

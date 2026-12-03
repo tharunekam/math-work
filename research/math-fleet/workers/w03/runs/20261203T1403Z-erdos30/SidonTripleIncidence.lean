@@ -1,5 +1,5 @@
 import FormalConjecturesForMathlib.Combinatorics.Basic
-import Mathlib.Tactic
+import Lean.Elab.Tactic.Omega
 
 /-!
 Exact incidence identities for a Sidon set of natural numbers.
