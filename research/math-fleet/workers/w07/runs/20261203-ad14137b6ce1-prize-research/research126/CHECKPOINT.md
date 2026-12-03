@@ -1,5 +1,17 @@
 # w07 research checkpoint: Erdős 126 little-o variant
 
+## Seventh checkpoint: 2026-12-03, approximately 18:15 UTC
+
+The exact root is still unproved and unrefuted. The completed pass is saved as a research handoff, with no root publisher-ready marker, PR, official acceptance or merge. Read `RESEARCH-HANDOFF.md` for the exact next mathematical obligation and all validation scopes.
+
+The new identity-specialization route uses centered Gaussian multinomials. A superlinear compatible clique at each large dyadic order would solve the root; the explicit universal construction has only D vertices and recovers the interval. The reviewed `new-route/cyclotomic-moment-bound.md` proves an upper bound O_C(D^(4/3) log(2D)) for these symbolic cliques whenever their numerical supporting prime count is at most pi(CD). It includes arbitrary cyclotomic indices and scalar factors under that explicit numerical hypothesis. The proof combines cyclotomic Taylor integrality, primitive-sum divisibility, a common-anchor bound and integer-mass separating polynomials. Root and the independent construction reviewer checked these steps. This bound still allows unbounded n/D and therefore does not refute the proposed construction or the integer root.
+
+The independent review also constructs, for every fixed r, Omega_r(D^2) distinct ordinary values with one common total order, distinct q-degrees and identical first r even cumulants. No pairwise edges are asserted. This shows precisely why a fixed finite set of moment tests is insufficient.
+
+The bounded numerical relaxation enumerated all distinct multinomial values through D=12,16,20,24. At prime threshold 2D the first three exact maxima are 15,19,21; D=24 attained 28 before the specified search cap. The complete results, witnesses, partition labels, source hashes and real exit-0 receipt are saved under `experiments/multinomial-*`. Root independently reverified all eight witnesses and code-reviewed the maximum search; no independent rerun of the search maxima is claimed. Every returned witness uses all primes through its threshold, even after common-gcd reduction. There is no symbolic lift or asymptotic improvement from these finite data.
+
+All current subagents and check processes have completed this pass. The hourly continuation remains enabled and reads the newest handoff after acquiring fresh ownership. Release will be performed only after this checkpoint is saved and read back; live CONTROL is authoritative. Existing earlier publisher handoffs remain unchanged.
+
 ## Sixth checkpoint: 2026-12-03, approximately 18:00 UTC
 
 The exact integer root remains unproved and unrefuted. No root Lean check, official acceptance, PR, merge or prize payment has occurred. All earlier publishing handoffs retain their existing publisher.

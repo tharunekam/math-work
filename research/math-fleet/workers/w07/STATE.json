@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T18:00:06.477Z",
-  "status": "research_in_progress",
+  "updated_at": "2026-12-03T18:15:22.015Z",
+  "status": "research_handoff_ready",
   "active_run": "w07-ad14137b6ce1-20261203-prize-research",
   "active_target": "Erdos126.erdos_126.variants.isLittleO",
   "control_branch": "math-fleet-control",
@@ -22,9 +22,9 @@
       "The root contains three quantified formula families; proving a displayed numerical case does not settle them."
     ]
   },
-  "source_checkpoint": "fd03ee558d81a3a857c6d822eb03908fd854aaec",
+  "source_checkpoint": "6df04b05586dfb890781790b5f07890084c3b7fd",
   "evidence": {
-    "classification": "research_in_progress",
+    "classification": "research_handoff_ready",
     "target": "Erdos126.erdos_126.variants.isLittleO",
     "root_proved": false,
     "root_refuted": false,
@@ -62,7 +62,11 @@
       "three_place_census": "Nonprojectively constant rational-function tuples with all pair-sum ratios supported on <=3 complex geometric places have at most four vertices positive at a common specialization. Complete written reduction plus exact Fraction census; independently rerun all 84 cycle/96 K5 orientations and confirmed every K5 has opposite-sign proportional edges. Not Lean checked.",
       "rectangle_extraction": "Reviewed relative-Sidon thinning and fixed-word-length lifting show that arbitrarily large smooth rectangles need not provide large cliques from their certified entries or bounded products/quotients.",
       "symbolic_rectangle": "A reviewed differential rank argument bounds clique size in the independent-variable rectangular multiplicative group by 15+2^(16(m+1)), independent of long-side size and formal word length. Numerical unrestricted specialization is not justified.",
-      "integer_transfer": "An elementary average specialization criterion bounds the numerical support by c+R(loglog X+O(1))+log H/log X, with exact contents/radical degree/coefficient-height hypotheses. No family meeting o(n/log n) is supplied; arbitrary integer instances can be embedded at any selected parameter."
+      "integer_transfer": "An elementary average specialization criterion bounds the numerical support by c+R(loglog X+O(1))+log H/log X, with exact contents/radical degree/coefficient-height hypotheses. No family meeting o(n/log n) is supplied; arbitrary integer instances can be embedded at any selected parameter.",
+      "cyclotomic_identity_specialization": "The exact cyclotomic-value formula at T=1 supplies a sufficient prime-support criterion, including a rigorously bounded noncyclotomic residual. A superlinear compatible q-multinomial clique for every large dyadic order would solve the root; only the linear interval baseline is constructed.",
+      "cyclotomic_moment_bound": "Independently reviewed handwritten theorem: any cyclotomic-compatible q-multinomial clique of order <=D with k<=pi(CD) numerical supporting primes has n=O_C(D^(4/3)log(2D)), including scalar factors under the explicit numerical support hypothesis. A common-anchor divisibility argument and integer boundary-moment separation prove it. It still permits n/D tending to infinity.",
+      "fixed_moment_limit": "For every fixed r, a reviewed construction gives Omega_r(D^2) distinct ordinary multinomial values at one total order <=D, with distinct q-degrees and matching first r even cumulants. No pairwise cyclotomic or numerical-smooth edges are asserted.",
+      "multinomial_numerical_scan": "One bounded exact pass: for D=12,16,20, maxima at y=2D are 15,19,21; for D=24 a clique of 28 is attained with maximum unresolved at the preassigned search budget. All eight witnesses use all primes through their threshold and have primitive pair sums <=100. Root independently reverified their arithmetic; no symbolic lift or asymptotic conclusion."
     },
     "gaussian_helper": {
       "source": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/formal/GaussianConjugation.lean",
@@ -89,20 +93,44 @@
       "reviewer": "/root/erdos126_experiments",
       "scope": "Independent written-mathematics and scope audit of affine-three, integer-transfer and symbolic-rectangle sources. No Lean or root acceptance.",
       "verdict": "pass_with_recorded_scopes"
+    },
+    "cyclotomic_moment_review": {
+      "source": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/new-route/cyclotomic-moment-bound.md",
+      "source_sha256": "14dc4dbc1dcd9a0b48e061aee50ce83485e74fbe5f31462b8d177876bf8c8e5e",
+      "independent_review": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/construction/cyclotomic-moment-review.md",
+      "review_sha256": "f04fbfd90b925ebeb7eb67a1f21f5910e62a04f5e386fb493a743ab4ddca2bf8",
+      "reviewer": "/root/erdos126_construction",
+      "verdict": "pass_with_recorded_scope",
+      "lean_checked": false,
+      "root_solved": false
+    },
+    "multinomial_computation": {
+      "source": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/experiments/multinomial-scan.py",
+      "source_sha256": "20c00bcc0ebb2a35c21764fdde492075a361761d175235b7a2ddf1c64eb63467",
+      "results": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/experiments/multinomial-results.jsonl",
+      "results_sha256": "dad7f9f591c139740fa8190bb7874f8248e48f520e8313f0db843daf57630999",
+      "receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/experiments/multinomial-receipt.json",
+      "receipt_sha256": "19258e02424bf27a5ecd397e6dd54bbecbb4286fd318a1a5335669633ae22c4b",
+      "exit_code": 0,
+      "independent_witness_replay": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/reviews/multinomial-independent-receipt.json",
+      "independent_witnesses_verified": 8,
+      "independent_maximum_rerun": false,
+      "lean_checked": false,
+      "root_solved": false
     }
   },
-  "next_action": "Continue genuinely arithmetic investigation under the existing exact claim, including exceptional cyclotomic specializations only with distinct positive numerical vertices and complete prime/cofactor control. Preserve the audited transfer criterion, hashes and new cash-prize correction. Existing polynomial, bounded-doubling and rectangle barriers do not settle the root.",
+  "next_action": "Freshly acquire w07 and the exact target after live ownership clears. Read RESEARCH-HANDOFF.md, the cyclotomic moment theorem and exact numerical results. Investigate superlinear pairwise cyclotomic-compatible q-multinomial families at growing orders, especially beyond fixed-moment tests, or a new genuinely arithmetic root route. The full root remains unsolved. Do not repeat the bounded scans or relabel supporting theorems as a root solution.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/claim-receipt.json",
   "ownership_fence": {
     "worker_generation": 18,
     "target_generation": 1,
     "run_id": "w07-ad14137b6ce1-20261203-prize-research",
     "control_claim_commit": "aff0d494cd2b15e0f9e00ee5930c10efbea9193f",
-    "control_last_heartbeat_commit": "f7fa3348587b152ed91bf34835c9bd72f9c5598e",
-    "heartbeat_at": "2026-12-03T17:54:05.266709Z",
-    "control_revision": 1435
+    "control_last_heartbeat_commit": "0dfa110f778db4683c756dddd6a0ba9836c42696",
+    "heartbeat_at": "2026-12-03T18:13:35.925485Z",
+    "control_revision": 1440
   },
-  "run_exit_plan": "Persist exact research progress and receipts on w07, preserve existing CLI publisher ownership, release own claims if stopping; record root completion only after observed upstream merge.",
+  "run_exit_plan": "After checkpoint readback, record research-only evidence through the unchanged planner, then finish only this run's leases with the original fences and verify release. The live control branch remains authoritative. Preserve prior publishers and the enabled guarded continuation.",
   "prior_official_checked_handoff": {
     "target": "oeis-a101406.R1.H1",
     "checkpoint": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
@@ -128,7 +156,7 @@
       "outcome": "Read live CONTROL and STATE; correctly deferred to foreground ownership. No claims, repository writes, checker runs or PR submissions.",
       "delivery_status": "unknown"
     },
-    "prompt_updated_at": "2026-12-03T17:58:33.348996+00:00",
+    "prompt_updated_at": "2026-12-03T18:15:49.621469+00:00",
     "update_readback_matched": true,
     "schedule_unchanged": true
   },
@@ -144,7 +172,9 @@
       "target_released": true,
       "target_generation": 2,
       "control_commit": "c3b876b7c73495f836a04c045a7f8b9edb31e6a2"
-    }
+    },
+    "release_pending": true,
+    "release_reason": "Save reviewed research and a concrete next mathematical obligation, then release this foreground run for guarded scheduled continuation. The exact root remains unresolved."
   },
   "prior_checkpoint": {
     "head": "9abed0649895eabeb3cd1d2d9848b117f92b9983",
@@ -309,5 +339,13 @@
     ],
     "audit": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/new-route/prize-selection-audit.md",
     "next_step": "A fresh all-alias collision audit and legitimate claim are required before switching. No complete proof route identified for either reserve."
+  },
+  "research_handoff": {
+    "path": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/RESEARCH-HANDOFF.md",
+    "stage": "research_only",
+    "root_publisher_ready": false,
+    "all_current_research_agents_completed": true,
+    "all_current_checker_processes_completed": true,
+    "release_planned": true
   }
 }
