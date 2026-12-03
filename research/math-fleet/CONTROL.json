@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T06:44:35Z",
-      "op": "heartbeat",
-      "revision": 884,
-      "run_id": "w10-20261203-publication-recovery",
-      "target": null,
-      "worker": "w10"
-    },
-    {
       "at": "2026-12-03T06:45:29.221304Z",
       "op": "acquire",
       "revision": 885,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203-a172125-fleet-3a0c62df",
       "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T08:09:13.993638Z",
+      "op": "record",
+      "revision": 984,
+      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
+      "target": "mo-121687",
+      "worker": "w09"
     }
   ],
-  "revision": 983,
+  "revision": 984,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2265,7 +2265,46 @@
         "worker_generation": 13
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "5b743d51137f134dfd7e298b23eb72a45a180682",
+            "kind": "helper",
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0807Z/root/CoefficientKernel.lean",
+            "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
+            "target_id": "mo-121687"
+          },
+          "helper_kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "official_oma_checker_run": false,
+            "report_ref": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0807Z/search/runtime-debug/CoefficientKernel.check.json",
+            "sorry_ax": false,
+            "theorem": "MO121687.CoefficientKernel.coefficient_correct"
+          },
+          "independent_review": {
+            "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
+            "report_ref": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0807Z/structural/coefficient-kernel-independent-review.md",
+            "reviewer_id": "/root/prize_recon",
+            "scope": "Exact generic coefficient helper source and receipt; not original conjecture",
+            "verdict": "pass"
+          },
+          "mathematical_progress": {
+            "next": "Uniform full-order contraction or joint suffix comparison",
+            "refuted_route": "Unrestricted two-chain derivative positivity is false for every n>=7",
+            "scalar_base": "All n>=4, mathematical proof and independent review; Lean formalization in progress"
+          },
+          "report_ref": "https://github.com/tharunekam/math-work/blob/5b743d51137f134dfd7e298b23eb72a45a180682/research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0807Z/root/CURRENT_STATUS.md",
+          "scope": "Full original conjecture unresolved; no exact-root proof, official checker acceptance, submission or merge."
+        },
+        "owner": "w09",
+        "stage": "research",
+        "updated_at": "2026-12-03T08:09:13.993638Z"
+      }
     },
     "mo-138313": {
       "generation": 2,
@@ -5995,7 +6034,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T08:07:10Z",
+  "updated_at": "2026-12-03T08:09:13.993638Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
