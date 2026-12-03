@@ -1,0 +1,30 @@
+{
+  "reviewer_id": "artifact_ready",
+  "prior_contribution": "Authored the signed free-pair expansion helpers and the earlier R1 cancellation used here. Dense.lean and both of its verification scripts were authored independently by another agent.",
+  "verdict": "pass",
+  "dense_sha256": "f3bd542c447581865492a143a0ae41f1d81df4899617e679975cb79db4f729b4",
+  "dense_bytes": 4623,
+  "focused_sha256": "626de98a86c20f956c643e80a04ca9bb7dd3ca7526be8519b70b7470045a8321",
+  "canonical_statement_git_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+  "accepted_R1_sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+  "general_expansion_sha256": "a2584f88d87c15c239da69cc071317822b1b9333cf667b4307e97a87763f0631",
+  "module_test_original_UTC": "2026-12-03T17:58:54.860615+00:00",
+  "focused_test_original_UTC": "2026-12-03T17:58:03.738408+00:00",
+  "checks": [
+    "Recomputed the root source, accepted R1, general helper and both focused source hashes; byte-matched all six problem definitions and the whole R1 chain-cancellation prerequisite span.",
+    "Copy-matched the GeneralExpansion and Dense module bodies in the focused diagnostic; verified exact raw log lines against both zero-exit receipts. The separate-module harness stages the same definitions and imported R1 bodies in separate modules, then compiles the verbatim GeneralExpansion.lean, Dense.lean and axiom audit.",
+    "Normalized the complete existential conclusion on original main and dense_extension and checked equality. The only added assumption is cardinality of the full missing n-element subsets of Fin m ≤ m−n.",
+    "For a fixed missing e, a blocking facet in each e∪{u} contains u and no other vertex outside e, so blocking every u would inject m−n outside vertices into |missing|−1 facets other than e. e itself is counted, so this contradicts the non-strict bound even in the equality case.",
+    "Maximize total face count among extensions on the same ambient Fin m satisfying closure, exact dimension and full Acyclic. Missing-face count does not increase under inclusion. If a ridge is missing, the free-pair expansion yields a strict larger admissible extension, contradiction. No lower-skeleton assumption is used.",
+    "When n=1 the singleton hypothesis makes X a witness. For n≥2 the stronger internal lemma does not require all singletons; the original hv plus X⊆Y preserves all vertices. Original HasDim supplies both upper bound and witness.",
+    "Acyclic uses the identical integral signed simplicial boundary on ℤ-valued chains, over every p and with empty-face augmentation, and the result preserves that exact predicate."
+  ],
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "evidence_scope": "I reviewed original strict focused and separate-module zero-exit receipts; I did not rerun Lean. The separate-module build uses exact definition and prerequisite bodies in reduced context, not a hosted checker or complete canonical module build.",
+  "scope_limit": "This applies under the explicit bound on missing n-vertex subsets. It does not establish the original without the bound, either R1 residual for all inputs, or optimality of the threshold.",
+  "reproduction_note": "The archived scripts resolve paths relative to their original dense-lean directory. The receipts name those actual executable script locations; running the copies directly from the checkpoint would require recreating that layout."
+}
