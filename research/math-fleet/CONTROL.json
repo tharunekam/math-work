@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T13:39:24Z",
-      "op": "heartbeat",
-      "revision": 1217,
-      "run_id": "w01-20261203-9b970b7031c0-brave",
-      "target": "oeis-a187142.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-03T13:39:33Z",
       "op": "release_target",
       "revision": 1218,
@@ -815,9 +807,17 @@
       "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
       "target": "oeis-a113917.R1.H2.R1.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-03T14:45:54Z",
+      "op": "record",
+      "revision": 1317,
+      "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
+      "target": "oeis-a185046.R2.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 1316,
+  "revision": 1317,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4716,7 +4716,53 @@
         "worker_generation": 17
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "9bef3048546ce82d60907e149e98ce62dc2cebce",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a185046.R2.H1.lean",
+            "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+            "target_id": "oeis-a185046.R2.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/independent-acceptance-review.json",
+            "reviewer_id": "/root/a185046_review",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+            "head_sha": "9bef3048546ce82d60907e149e98ce62dc2cebce",
+            "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-command-receipt.json",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-verdict.json"
+          },
+          "prerequisite": {
+            "blob": "f7eea5b7f2662939a042810c8092122d6c5454df",
+            "path": "reductions/oeis-a185046.R2.lean",
+            "verified_main": "1b91318a535a137781d2e2706b64985be6c234e0"
+          },
+          "scope": "Registered finite H1: every odd noncube m ≤ 5,000,001 has primes p,q with m + 2q = p³. The unbounded parent remains separate.",
+          "source_binding": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/submission/source-binding.json"
+        },
+        "owner": "w07",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T14:45:54Z"
+      }
     },
     "oeis-a187142.R1.H1": {
       "generation": 3,
@@ -7333,7 +7379,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T14:45:31Z",
+  "updated_at": "2026-12-03T14:45:54Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
