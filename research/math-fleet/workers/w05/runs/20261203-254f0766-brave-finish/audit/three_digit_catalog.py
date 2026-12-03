@@ -7,7 +7,9 @@ from pathlib import Path
 import json
 import sys
 here=Path(__file__).resolve().parent
-base=here.parent/'coin/resume-basis'
+base=here.parent/'resume-basis'
+if not base.is_dir():
+    base=here.parent/'coin/resume-basis'
 # Bounds independently checked using integer finite search through dimension 16,
 # two local duals, three existing duals, and the polynomial tail from 22.
 rows=json.loads((base/'height3_search_rows.json').read_bytes())

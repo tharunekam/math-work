@@ -5,7 +5,7 @@
     "stage",
     "width",
     "3",
-    "expected_nodes+1",
+    "node_cap",
     "1"
   ],
   "rows": [
@@ -85,6 +85,40 @@
       "feasible": 0,
       "nodes": 4664565,
       "ms": 72218
+    },
+    {
+      "s": 18,
+      "W": 160,
+      "feasible": 0,
+      "nodes": 56655890,
+      "ms": 871542
     }
-  ]
+  ],
+  "node_cap": "expected_nodes + 1 for s=7..17; 1000000000 for s=18",
+  "previous_stage_18_replay": {
+    "executable_sha256": "abca6585e14b0134b3c7ec336f886555dc43720ab29223b00dc940780059f782",
+    "s": 18,
+    "W": 160,
+    "feasible": 0,
+    "nodes": 56655890,
+    "ms": 943997
+  },
+  "checksums": {
+    "height3_positions.cpp": "9f89d7ede1780f8e29cbb0c289d2d01d6435b4341f1d37613760b3c862e84b9b",
+    "height3_search_rows.json": "54e43f9ba95a67bafa63deb3baeffa7ed91bddbcde5c5d206433cdd75b94100b",
+    "height3_dual_rows.json": "83111abb7e0409d6b006492e78fdca34ed68d1919cecde8b2552f094babeed82",
+    "replay_height3.py": "a1981b3b3bac61712f21b0f6ee4d15ca55f2d5ce96deddb7bfd04d71d3b3d0d8",
+    "verify_height3.py": "bfe318b623bcaae503cf419be1888f50f11f6009612e9dacc05a194bf0273320",
+    "HEIGHT_THREE_CORRIDOR.md": "9adcde0a8ad18429e608b1d55155180568fb2594ba5360eaa07a919bb348cbc4"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "build_flags": [
+    "-std=c++20",
+    "-O3",
+    "-march=native"
+  ],
+  "replay": "python coin/resume-basis/replay_height3.py",
+  "dual_and_budget_output": "Search cost 48191/131072, bin-dual cost 2018209378835/17592186044416, quadratic-tail cost 9445377/35184372088832, total 16972601263143/35184372088832",
+  "root_solved": false,
+  "kernel_checked": false
 }

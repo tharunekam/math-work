@@ -1,4 +1,4 @@
-// Experimental height-four generalization of the local height-three domain solver.
+// Exact height-four adaptation of the local height-three domain solver.
 // Input is the list of allowed residuals followed by the list of forbidden differences.
 // Arguments: stage, window width, arc threshold, node cap, stronger forbidden differences.
 #include <array>

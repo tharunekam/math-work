@@ -2,9 +2,9 @@
 
 Paper argument and exact finite computations for MO 489584, 3 December 2026. This is a local theorem. The finite checkers are standalone programs, not Lean certificates for the registered root.
 
-**Verification status.** All 12 exhaustive gates have now returned infeasible, including s=18, W=160 at 56,655,890 search nodes on the earlier build. The frozen readable source has independently completed s=7 through 17. This generic half-B corridor assertion awaits the separate stage-18 replay of that final source. All 28 integer dual certificates for s=19 through 46 have passed. The separately verified five first-departure families at s=7 use a different tail estimate and do not need the s=18 gate.
+**Verification status.** All 12 exhaustive gates passed on the frozen readable source, with agreeing node counts on independent replays. The largest gate, s=18 and W=160, exhausted 56,655,890 nodes in both executions. The 28 integer dual certificates for s=19 through 46 and the combined rational budget have also passed. The replay instructions and hashes are in `height3_replay_receipt.json`. This is a paper proof with executable finite verification.
 
-## Statement subject to the pending gate
+## Statement
 
 Let S be an infinite set of positive integers for which every positive total has a unique shortest multiset, with shortest length f. Suppose B=2^k, all powers of two through B belong to S, and the first different coin above B is A with B<A<2B. Thus all coins strictly below A are exactly the powers through B. Assume that gaps immediately after coins of S are unbounded. We use the resulting facts that each positive denomination difference occurs at most twice and that no arithmetic progression of positive step is everywhere of rank at most two. Their short derivations follow.
 
@@ -83,7 +83,7 @@ The strict inequality follows from sqrt(P)≥64s, since 2/4096+34 sqrt(2)/64<1. 
 
 ## End of the descent
 
-At each stage s an impossible window of W_s sites advances at most (W_s−1)Q to the first fractional witness, then at most 3Q to the start of a new ray. Thus the total advance is at most (W_s+2)B/2^s and s strictly increases. Decreasing the step by more than a factor of two skips some of the nonnegative travel allowances. Starts never decrease, so all tests are at least B. Once the finite search table is fully replayed, its s=7,…,18 contribution for widths 16,21,25,32,33,34,96,100,112,128,144,160 is 48191/131072 times B. Including all subsequent dimensions gives the upper bound
+At each stage s an impossible window of W_s sites advances at most (W_s−1)Q to the first fractional witness, then at most 3Q to the start of a new ray. Thus the total advance is at most (W_s+2)B/2^s and s strictly increases. Decreasing the step by more than a factor of two skips some of the nonnegative travel allowances. Starts never decrease, so all tests are at least B. The verified finite search table’s s=7,…,18 contribution for widths 16,21,25,32,33,34,96,100,112,128,144,160 is 48191/131072 times B. Including all subsequent dimensions gives the upper bound
 
     (16972601263143/35184372088832) B < 0.483 B < B/2.
 

@@ -11,8 +11,11 @@ import subprocess
 
 root=Path(__file__).resolve().parents[1]
 here=Path(__file__).resolve().parent
-src=root/'coin/resume-basis/height3_positions.cpp'
-rows_src=root/'coin/resume-basis/height3_search_rows.json'
+basis=root/'resume-basis'
+if not basis.is_dir():
+    basis=root/'coin/resume-basis'
+src=basis/'height3_positions.cpp'
+rows_src=basis/'height3_search_rows.json'
 rows=[row for row in json.loads(rows_src.read_bytes()) if 7<=row[0]<=16]
 assert [row[0] for row in rows]==list(range(7,17))
 records=[]

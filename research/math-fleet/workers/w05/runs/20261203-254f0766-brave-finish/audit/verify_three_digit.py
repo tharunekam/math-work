@@ -6,16 +6,19 @@ from pathlib import Path
 import sys
 import three_digit_catalog as gen
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parent/'coin/resume-basis'))
+basis=here.parent/'resume-basis'
+if not basis.is_dir():
+    basis=here.parent/'coin/resume-basis'
+sys.path.insert(0,str(basis))
 from verify_height3 import check_dual
 
 # Independently check the integer dual bounds, coverage search receipt,
 # and four-term polynomial sum used for the universal start budget.
 finite=json.loads((here/'span-seven-replay.json').read_bytes())
-assert finite['cppSHA256']==hashlib.sha256((here.parent/'coin/resume-basis/height3_positions.cpp').read_bytes()).hexdigest()
+assert finite['cppSHA256']==hashlib.sha256((basis/'height3_positions.cpp').read_bytes()).hexdigest()
 rows=finite['rows']
 assert [r['s'] for r in rows]==list(range(7,17))
-duals=json.loads((here/'span-seventeen-eighteen-duals.json').read_bytes())+json.loads((here.parent/'coin/resume-basis/height3_dual_rows.json').read_bytes())[:3]
+duals=json.loads((here/'span-seventeen-eighteen-duals.json').read_bytes())+json.loads((basis/'height3_dual_rows.json').read_bytes())[:3]
 stage={r['s']:Fraction(r['width']+2,2**r['s']) for r in rows}
 stage.update({r[0]:check_dual(r) for r in duals})
 assert set(stage)==set(range(7,22))
