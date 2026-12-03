@@ -1,0 +1,20 @@
+namespace A292570
+
+def packedGroup (k : ℕ) (ys : List ℕ) : ℕ × ℕ :=
+  (stride (k+1) ys.length, pack (k+1) (ys.map (· % 2^k)))
+
+def acceptsGroup (k p : ℕ) (g : ℕ × ℕ) : Bool :=
+  ((((p % 2^k)*g.1 &&& g.2) + (2^k-1)*g.1) &&& (2^k*g.1)) == 2^k*g.1
+
+def suffixes (m : Masks) (hi : List ℕ) (a : ℕ) : List ℕ :=
+  hi.flatMap fun f => (hiGroup m hi f).map fun h => m.edge a f &&& h
+
+def packedSplit (m : Masks) (k : ℕ) : Bool :=
+  let (lo,hi) := splitLists k
+  if lo.length != 5 || hi.length != 5 then true else
+  lo.all fun a =>
+    let g := packedGroup 1784 (suffixes m hi a)
+    (permOrders 4 (lo.erase a)).all fun init =>
+      acceptsGroup 1784 (leftInfo m (init ++ [a])).2 g
+
+end A292570

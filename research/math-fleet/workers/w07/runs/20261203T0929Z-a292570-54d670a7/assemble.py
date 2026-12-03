@@ -13,9 +13,12 @@ PARTS=[
     'coverage/Masks.part',
     'symbolic/RowData.part',
     'symbolic/RowChecks.part',
-    'coverage/Check.part',
-    'coverage/Proof.part',
-    'coverage/Blocks.part',
+    'coverage/Halves.part',
+    'coverage/Lanes.part',
+    'coverage/Packed.part',
+    'coverage/Fast.part',
+    'coverage/SplitSound.part',
+    'coverage/FastBlocks.part',
 ]
 records=[];text=[]
 for rel in PARTS:

@@ -1,0 +1,138 @@
+namespace A292570
+
+private def listBits : List ℕ → ℕ
+  | [] => 0
+  | a :: xs => 2^a ||| listBits xs
+
+private theorem listBits_test (xs : List ℕ) (a : ℕ) :
+    (listBits xs).testBit a = decide (a ∈ xs) := by
+  induction xs with
+  | nil => simp [listBits]
+  | cons x xs ih => simp [listBits, Nat.testBit_or, Nat.testBit_two_pow, ih, eq_comm]
+
+private theorem listBits_lt (xs : List ℕ) (h : ∀ a ∈ xs, a < 10) : listBits xs < 2^10 := by
+  induction xs with
+  | nil => decide
+  | cons a xs ih =>
+    apply Nat.or_lt_two_pow
+    · exact Nat.pow_lt_pow_right (by decide) (h a (by simp))
+    · exact ih (fun b hb => h b (by simp [hb]))
+
+private theorem walks_after (m : Masks) (l : List ℕ) (s a : ℕ) :
+    walk m s a l = s &&& after m a l := by
+  induction l generalizing s a with
+  | nil => rfl
+  | cons b bs ih => simp [walk, after, ih, Nat.and_assoc]
+
+private theorem walk_split (m : Masks) (left : List ℕ) (b : ℕ) (right : List ℕ) (s a : ℕ) :
+    walk m s a (left ++ b :: right) =
+      (before m s a left).2 &&& (m.edge (before m s a left).1 b &&& after m b right) := by
+  induction left generalizing s a with
+  | nil => simp [before, walk, walks_after, Nat.and_assoc]
+  | cons x xs ih => simpa only [List.cons_append, walk, before] using ih (s &&& m.edge a x) x
+
+private theorem before_ends (m : Masks) (xs : List ℕ) (a b s : ℕ) :
+    (before m s a (xs ++ [b])).1 = b := by
+  induction xs generalizing a s with
+  | nil => rfl
+  | cons x xs ih => simpa only [List.cons_append, before] using ih x (s &&& m.edge a x)
+
+private theorem accepts_split (m : Masks) (xs : List ℕ) (a f : ℕ) (t : List ℕ) :
+    accepts m ((xs ++ [a]) ++ f :: t) =
+      (leftInfo m (xs ++ [a])).2 &&& (m.edge a f &&& after m f t) := by
+  cases xs with
+  | nil => simp [leftInfo, accepts, walk, before, walks_after, Nat.and_assoc]
+  | cons z zs =>
+    simpa only [List.cons_append, accepts, leftInfo, before_ends] using
+      walk_split m (zs ++ [a]) f t (m.start z) z
+
+private theorem split_perms (xs ys : List ℕ) (p : (xs ++ ys).Perm (List.range 10)) :
+    xs.Perm (splitLists (listBits xs)).1 ∧ ys.Perm (splitLists (listBits xs)).2 := by
+  obtain ⟨hx,hy,hd⟩ := List.nodup_append.mp (p.nodup_iff.mpr List.nodup_range)
+  constructor
+  · apply (List.perm_ext_iff_of_nodup hx (List.Nodup.filter _ List.nodup_range)).mpr
+    intro a
+    simp only [splitLists, List.mem_filter, listBits_test, decide_eq_true_eq]
+    exact ⟨fun ha => ⟨p.mem_iff.mp (List.mem_append_left _ ha), ha⟩, fun h => h.2⟩
+  · apply (List.perm_ext_iff_of_nodup hy (List.Nodup.filter _ List.nodup_range)).mpr
+    intro a
+    simp only [splitLists, List.mem_filter, listBits_test, Bool.not_eq_true', decide_eq_false_iff_not]
+    constructor
+    · intro ha
+      exact ⟨p.mem_iff.mp (List.mem_append_right _ ha), fun hb => hd a hb a ha rfl⟩
+    · intro ⟨ha,hn⟩
+      have hm := List.mem_append.mp (p.mem_iff.mpr ha)
+      exact hm.resolve_left hn
+
+def bySplit (m : Masks) (check : ℕ → List ℕ → Bool) (k : ℕ) : Bool :=
+  let (lo,hi) := splitLists k
+  if lo.length != 5 || hi.length != 5 then true else
+  lo.all fun a =>
+    let ys := suffixes m hi a
+    (permOrders 4 (lo.erase a)).all fun init => check (leftInfo m (init ++ [a])).2 ys
+
+theorem bySplit_sound (m : Masks) (check : ℕ → List ℕ → Bool)
+    (sound : ∀ s ys, check s ys = true → ∀ y ∈ ys, s &&& y ≠ 0)
+    (cert : ∀ k : Fin 1024, bySplit m check k = true) :
+    Covers m := by
+  intro l hp hlast
+  let low := l.take 5
+  let high := l.drop 5
+  have halves : low ++ high = l := List.take_append_drop .. 
+  have hp' : (low ++ high).Perm (List.range 10) := by simpa only [halves] using hp
+  have hl10 : l.length = 10 := by simpa using hp.length_eq
+  have hl5 : low.length = 5 := by simp [low, hl10]
+  have hh5 : high.length = 5 := by simp [high, hl10]
+  have hlow : low ≠ [] := by intro h; simp [h] at hl5
+  let a := low.getLast hlow
+  let xs := low.dropLast
+  have lx : xs ++ [a] = low := List.dropLast_append_getLast hlow
+  have hf : ∃ f t, high = f :: t := by cases e : high with
+    | nil => simp [e] at hh5
+    | cons f t => exact ⟨f,t,rfl⟩
+  obtain ⟨f,t,fy⟩ := hf
+  let key := listBits low
+  have hk : key < 1024 := listBits_lt low (fun j hj =>
+    List.mem_range.mp (hp'.mem_iff.mp (List.mem_append_left _ hj)))
+  obtain ⟨pl,ph⟩ := split_perms low high hp'
+  have lenlo : (splitLists key).1.length = 5 := by simpa only [← pl.length_eq] using hl5
+  have lenhi : (splitLists key).2.length = 5 := by simpa only [← ph.length_eq] using hh5
+  have cin := cert ⟨key,hk⟩
+  change (if (splitLists key).1.length != 5 || (splitLists key).2.length != 5 then true else _) = true at cin
+  simp only [lenlo, lenhi, bne_self_eq_false, Bool.false_or, Bool.false_eq_true, if_false] at cin
+  have ha : a ∈ (splitLists key).1 := pl.mem_iff.mp (by rw [← lx]; simp)
+  have pin : xs.Perm ((splitLists key).1.erase a) := by
+    have pa : (a::xs).Perm (splitLists key).1 :=
+      (List.perm_append_singleton a xs).symm.trans (by simpa only [lx] using pl)
+    simpa using pa.erase a
+  have lenx : xs.length = 4 := by
+    have hx := congrArg List.length lx
+    simp [hl5] at hx
+    omega
+  have hrow := List.all_eq_true.mp (List.all_eq_true.mp cin a ha) xs
+    (by simpa only [lenx] using mem_permOrders xs _ pin)
+  have ph' : (f::t).Perm (splitLists key).2 := by simpa only [fy] using ph
+  have plen : t.length = 4 := by
+    have hx := congrArg List.length fy
+    simp [hh5] at hx
+    omega
+  have pht : t.Perm ((splitLists key).2.erase f) := by simpa using ph'.erase f
+  have hfn : f ∈ (splitLists key).2 := ph'.mem_iff.mp (List.mem_cons_self ..)
+  have htlast : t.getLast? ≠ some 0 := by
+    have hnot : t ≠ [] := by intro e; simp [e] at plen
+    have h := hlast
+    rw [← halves, fy, List.getLast?_append] at h
+    cases t with
+    | nil => simp at hnot
+    | cons z zs => simpa using h
+  have hmask : m.edge a f &&& after m f t ∈ suffixes m (splitLists key).2 a := by
+    apply List.mem_flatMap.mpr
+    refine ⟨f,hfn,List.mem_map.mpr ⟨after m f t, ?_,rfl⟩⟩
+    apply List.mem_map.mpr
+    refine ⟨t,List.mem_filter.mpr ⟨?_, by simpa using htlast⟩, rfl⟩
+    simpa only [plen] using mem_permOrders t _ pht
+  have hw := sound _ _ hrow _ hmask
+  rw [← halves, ← lx, fy, accepts_split]
+  exact hw
+
+end A292570

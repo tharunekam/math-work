@@ -102,7 +102,7 @@ private theorem path_add (r : Row) (l : List ℕ) (a : ℕ) (h : Path r a l) :
       by_cases hf : r.finalCarry = 0 <;> simp [Row.extra, hf]
     have ho := h.1
     simp only [List.map_cons, List.map_nil, List.cons_append, List.nil_append,
-      Nat.ofDigits_singleton, Nat.ofDigits_cons, Nat.ofDigits_nil, Nat.mul_zero, Nat.add_zero, he]
+      Nat.ofDigits_cons, Nat.ofDigits_nil, Nat.mul_zero, Nat.add_zero, he]
     have := col a
     omega
   | cons b l ih =>
@@ -129,7 +129,7 @@ private theorem read_digits (l : List ℕ) (hl : ∀ a ∈ l, a < 10)
     (he : l.getLast? ≠ some 0) : Nat.digits 10 (Nat.ofDigits 10 l) = l := by
   apply Nat.digits_ofDigits 10 (by decide) l hl
   intro hn hz
-  exact he (by rw [List.getLast?_eq_getLast hn, hz])
+  exact he (by rw [List.getLast?_eq_some_getLast hn, hz])
 
 theorem from_cover (m : Masks) (rows : ℕ → Row) (n : ℕ)
     (startBound : ∀ a < 10, m.start a < 2^n)

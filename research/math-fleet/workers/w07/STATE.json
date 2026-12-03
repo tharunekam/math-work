@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T09:57:00Z",
-  "status": "research_active_external_desk_unavailable",
+  "updated_at": "2026-12-03T10:24:00Z",
+  "status": "lean_semantics_checked_packed_coverage_in_progress",
   "active_run": "w07-20261203-54d670a7-a265733-finish",
   "active_target": "oeis-a292570.R1.H1",
   "control_branch": "math-fleet-control",
@@ -29,18 +29,30 @@
     "proof_complete": false,
     "kernel_checked": false,
     "official_checked": false,
-    "source_head": "6d798a4df703c0486a6d4e854c5180a4e854fa8e",
+    "source_head": "bc806a6e22327b0caded39148058c2d9a5df2920",
     "scope": "Finite pandigital-addition H1; all 3265920 inputs covered by 1784 carry templates, independently replayed by a second algorithm; Lean proof and official check still pending.",
     "certificate_sha256": "34fec173f9e1bc319d87a0088f9f3e144da048ff4998305e3cfe5b31ba5bcc36",
-    "computational_certificate_complete": true
+    "computational_certificate_complete": true,
+    "semantic_pilot": {
+      "exit_code": 0,
+      "sha256": "83d50b8e6d575678c474f993077ad71414b9bd208e9b30788f5ec818cf4c0135",
+      "elapsed_seconds": 108.094,
+      "receipt": "research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/coverage/pilot-receipt.json",
+      "scope": "Classification, generic carry reconstruction, tables, and sampled finite checks compiled; not the whole H1."
+    },
+    "prerequisite_build": {
+      "exit_code": 0,
+      "completed_at": "2026-12-03T10:17:50.650047+00:00",
+      "genuine_lake_traces": true
+    }
   },
-  "next_action": "Complete semantic and finite-coverage Lean components from the fully replayed 1784-template certificate; use genuine staged prerequisites and the shared runtime lock, independently review the assembled proof, and run unmodified official checker. Monitor separately transferred accepted A265733 H1 publication.",
+  "next_action": "Compile packed-lane correctness and full split-cover bridge against genuine imports, assemble bounded-memory complete source, independently review and run unmodified official checker. Packed pilot measured986ms per eligible split; full-run time not yet measured. Accepted A265733 handoff remains with publisher; fork object API and browser access timed out, no upstream success observed.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/progress.json",
   "ownership_fence": {
     "worker_generation": 16,
     "target_generation": 1,
-    "control_head": "29d94f3d87387851272e2a86ec3bd0cb25b16cf7",
-    "heartbeat_at": "2026-12-03T09:55:41Z"
+    "control_head": "b804e571ad81c088123a1d8281abcbb5107028c6",
+    "heartbeat_at": "2026-12-03T10:23:08Z"
   },
   "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
   "prior_official_checked_handoff": {

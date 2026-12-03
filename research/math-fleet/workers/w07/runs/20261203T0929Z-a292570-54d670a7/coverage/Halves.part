@@ -1,0 +1,45 @@
+namespace A292570
+
+def permOrders : ℕ → List ℕ → List (List ℕ)
+  | 0, _ => [[]]
+  | k+1, rem => rem.flatMap (fun a => (permOrders k (rem.erase a)).map (a :: ·))
+
+theorem mem_permOrders (l rem : List ℕ) (p : l.Perm rem) : l ∈ permOrders l.length rem := by
+  induction l generalizing rem with
+  | nil => simp [permOrders]
+  | cons a l ih =>
+    have h : a ∈ rem := p.mem_iff.mp (List.mem_cons_self ..)
+    have p' : l.Perm (rem.erase a) := by simpa using p.erase a
+    exact List.mem_flatMap.mpr ⟨a, h, List.mem_map.mpr ⟨l, ih _ p', rfl⟩⟩
+
+def before (m : Masks) : ℕ → ℕ → List ℕ → ℕ × ℕ
+  | s, a, [] => (a,s)
+  | s, a, b :: l => before m (s &&& m.edge a b) b l
+
+def after (m : Masks) : ℕ → List ℕ → ℕ
+  | a, [] => m.finish a
+  | a, b :: l => m.edge a b &&& after m b l
+
+def leftInfo (m : Masks) : List ℕ → ℕ × ℕ
+  | [] => (0,0)
+  | a :: l => before m (m.start a) a l
+
+def highMask (m : Masks) (f : ℕ) (tail : List ℕ) : ℕ := after m f tail
+
+def hiGroup (m : Masks) (hi : List ℕ) (f : ℕ) : List ℕ :=
+  ((permOrders 4 (hi.erase f)).filter fun t => t.getLast? != some 0).map (highMask m f)
+
+def splitLists (k : ℕ) : List ℕ × List ℕ :=
+  ((List.range 10).filter (fun a => k.testBit a), (List.range 10).filter (fun a => !k.testBit a))
+
+def splitBlock (m : Masks) (k : ℕ) : Bool :=
+  let (lo,hi) := splitLists k
+  if lo.length != 5 || hi.length != 5 then true else
+  let groups := hi.map fun f => (f,hiGroup m hi f)
+  (permOrders 5 lo).all fun w =>
+    let (a,s) := leftInfo m w
+    groups.all fun (f,ms) =>
+      let p := s &&& m.edge a f
+      ms.all fun h => p &&& h != 0
+
+end A292570

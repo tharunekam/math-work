@@ -1,6 +1,6 @@
 # A292570 R1 H1 — w07 research
 
-The computational certificate is complete. All 3,265,920 ten-digit pandigital inputs have an explicit ten-digit pandigital partner whose ordinary sum contains every decimal digit. A complete Lean draft has been assembled and passes the original static submission linter. Lean compilation and the official kernel verdict are still pending; this is not yet an accepted submission.
+The computational certificate is complete. All 3,265,920 ten-digit pandigital inputs have an explicit ten-digit pandigital partner whose ordinary sum contains every decimal digit. The first combined Lean diagnostic passed: input classification, the generic carry construction, actual tables, and sampled finite checks compiled. The complete packed-coverage draft still awaits its official kernel verdict; this is not yet an accepted submission.
 
 ## Exact scope
 
@@ -12,7 +12,9 @@ The statement and reduction Git blobs are respectively `e1837d2a2bb534af8a806c59
 
 Each of the 1,784 templates associates an input digit with a partner digit and an incoming carry. The partner map is a permutation. Adjacent decimal columns must have matching outgoing and incoming carries. Ten start masks, one hundred adjacency masks, and ten finish masks encode these conditions. A surviving template supplies the actual partner.
 
-The Lean proof first shows that an input below `10^10` is a permutation of the ten digits. It proves the carry identity for the value of a digit list, validates the template rows and mask meanings, and then checks all legal digit orders by recursive enumeration split into three-digit prefixes. Closed arithmetic checks use `decide +kernel`.
+The Lean proof first shows that an input below `10^10` is a permutation of the ten digits. It proves the carry identity for the value of a digit list and validates the template rows and mask meanings. The current complete checker partitions digit orders into 252 choices of five low digits and five high digits. Packed 1,785-bit lanes check many suffixes simultaneously, with a sentinel bit to witness a nonzero compatible-template intersection. A generic no-carry arithmetic argument connects this fast calculation to ordinary bit-mask intersections. Closed arithmetic checks use `decide +kernel`.
+
+The first diagnostic measured 5.01 seconds for a direct three-digit prefix, 8.2 seconds for a scalar five-digit split, and 986 milliseconds for a packed split. The direct method's projection exceeded the official 30-minute limit; it was never submitted to a full official run. The packed method's full execution time has not yet been measured. Its 1,024 possible split keys are grouped into 64 closed checks; only 252 keys have two five-element halves.
 
 `generator/` contains the deterministic search, compact raw templates and author replay. `review/` contains separately written exhaustive decimal verification and an audit of the actual emitted Lean constants. Both ordinary replay algorithms cover every input. Computational verification is not substituted for Lean acceptance.
 

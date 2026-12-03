@@ -1,0 +1,85 @@
+namespace A292570
+
+def doubleCopies : ℕ → ℕ → ℕ
+  | 0, x => x
+  | n+1, x =>
+    let t := doubleCopies n x
+    (t <<< (1785 * 2^n)) + t
+
+def copies96 (x : ℕ) := ((doubleCopies 5 x) <<< (1785*64)) + doubleCopies 6 x
+def copies120 (x : ℕ) :=
+  ((doubleCopies 3 x) <<< (1785*112)) + ((doubleCopies 4 x) <<< (1785*96)) + copies96 x
+
+def broadcast (n x : ℕ) : ℕ :=
+  if n = 96 then copies96 x else if n = 120 then copies120 x else x * stride 1785 n
+
+def fastPack : List ℕ → ℕ
+  | [] => 0
+  | h :: t => (fastPack t <<< 1785) + h % 2^1784
+
+structure GroupData where
+  count : ℕ
+  mask : ℕ
+  mark : ℕ
+  padding : ℕ
+
+def makeGroup (ys : List ℕ) : GroupData :=
+  let r := broadcast ys.length 1
+  let mark := r <<< 1784
+  ⟨ys.length, fastPack ys, mark, mark-r⟩
+
+def checkGroup (p : ℕ) (g : GroupData) : Bool :=
+  (((broadcast g.count (p % 2^1784) &&& g.mask) + g.padding) &&& g.mark) == g.mark
+
+def fastSplit (m : Masks) (k : ℕ) : Bool :=
+  let (lo,hi) := splitLists k
+  if lo.length != 5 || hi.length != 5 then true else
+  lo.all fun a =>
+    let g := makeGroup (suffixes m hi a)
+    (permOrders 4 (lo.erase a)).all fun init => checkGroup (leftInfo m (init ++ [a])).2 g
+
+private theorem doubleCopies_linear (n x : ℕ) : doubleCopies n x = x * doubleCopies n 1 := by
+  induction n with
+  | zero => simp [doubleCopies]
+  | succ n ih => simp only [doubleCopies, Nat.shiftLeft_eq, ih]; ring
+
+private theorem copies96_linear (x : ℕ) : copies96 x = x * copies96 1 := by
+  unfold copies96
+  rw [doubleCopies_linear 5 x, doubleCopies_linear 6 x]
+  simp only [Nat.shiftLeft_eq]
+  ring
+
+private theorem copies120_linear (x : ℕ) : copies120 x = x * copies120 1 := by
+  unfold copies120
+  rw [doubleCopies_linear 3 x, doubleCopies_linear 4 x, copies96_linear x]
+  simp only [Nat.shiftLeft_eq]
+  ring
+
+private theorem broadcast_eq (n x : ℕ) : broadcast n x = x * stride 1785 n := by
+  by_cases h : n = 96
+  · subst n
+    have e : copies96 1 = stride 1785 96 := by decide +kernel
+    simp only [broadcast, if_pos rfl, copies96_linear x, e]
+  · by_cases b : n = 120
+    · subst n
+      have e : copies120 1 = stride 1785 120 := by decide +kernel
+      simp only [broadcast, if_neg h, if_pos rfl, copies120_linear x, e]
+    · simp [broadcast, h, b]
+
+private theorem fastPack_eq (ys : List ℕ) :
+    fastPack ys = pack 1785 (ys.map (· % 2^1784)) := by
+  induction ys with
+  | nil => rfl
+  | cons x xs ih => simp [fastPack, pack, ih, joinLane, Nat.shiftLeft_eq, Nat.mul_comm]
+
+private theorem checkGroup_eq (p : ℕ) (ys : List ℕ) :
+    checkGroup p (makeGroup ys) = laneCheck 1784 p ys := by
+  let r := stride 1785 ys.length
+  have e : 2^1784*r - r = (2^1784-1)*r := by rw [Nat.sub_mul]; simp
+  simp only [checkGroup, makeGroup, laneCheck, broadcast_eq, one_mul, fastPack_eq, Nat.shiftLeft_eq]
+  simpa only [Nat.mul_comm (stride 1785 ys.length) (2^1784), e]
+
+private theorem fastSplit_eq (m : Masks) (k : ℕ) : fastSplit m k = packedSplit m k := by
+  simp only [fastSplit, packedSplit, checkGroup_eq, laneCheck, acceptsGroup, packedGroup]
+
+end A292570
