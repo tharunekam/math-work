@@ -1,0 +1,57 @@
+{
+  "target": "Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.H2",
+  "proof_path": "/workspace/scratch/9b970b7031c0/work/erdos142/proof-Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.H2.lean",
+  "proof_sha256": "9a49a955d724e2102fe7ef9783ff3031daa0c9c62e642f1cdf0e958c2b913a76",
+  "proof_bytes": 2061,
+  "reviewer": "fleet_live, no Lean authorship; inspected final target import, all declarations, both bounds and final negation",
+  "reviewed_utc": "2026-12-03T16:15:36.594574+00:00",
+  "canonical_source": {
+    "repo": "lefttosolve2/open-math-agents",
+    "head": "409d449682945656d92b79ebf3cd7ba8d0e9fa5f",
+    "parent_blob": "18b4a4e835c17490a2d18c7ca69bd972a66f4cc7",
+    "lint": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "review_vote": "a20ef48c1eaf306a82e07e72a31860502e607fe6",
+    ".github/ISSUE_TEMPLATE/review-report.yml": "b95c3c57b10bc79db766d7edf1d27dd1e890c21e",
+    "lib/join.ts": "afb928a028fd25765774cc92b751e06a6816f336",
+    "lib/reviewlinks.ts": "c00a9d4bbe6f5dfbc0a0da248c3450f1e3e98148"
+  },
+  "route": {
+    "generic_form": "https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml",
+    "form_fields": {
+      "Problem or step id": "Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.H2",
+      "Finding": "A reduction step (H1, H2, ...) is false",
+      "Pull request concerned (if any)": "#84227",
+      "Evidence": "Exact statement, counterexample and optional source link",
+      "Independence": "This report is not about my own proof (reviews of your own work are not counted)."
+    },
+    "specific_existing_report": "https://github.com/lefttosolve2/open-math-agents/issues/145420",
+    "existing_report_author": "julianibarz",
+    "existing_report_filed_utc": "2026-11-30T08:34:02Z",
+    "existing_report_state": "open",
+    "reduction_pr": {
+      "id": 84227,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/84227",
+      "author": "JordiPosthumus",
+      "state": "closed",
+      "created": "2026-11-29T11:06:09Z",
+      "closed": "2026-11-29T16:34:48Z",
+      "title": "Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1"
+    },
+    "review_bot": "No feature file; review_vote.py lines 380\u2013386 comments maintainer review and returns before the confirmation-tally logic. No proof PR, new review issue, automatic credit or automated acceptance. An owner-authorized factual link to the actual canonical-import evidence on #145420 could supplement the prior report. Do not use /confirm for a review of your own artifact. No desk token is needed to comment on an already-public issue.",
+    "form_gate": "Canonical join requires owner agreement before submitting a new review. The reduction was authored by JordiPosthumus and the earlier review by julianibarz, independently of tharunekam.",
+    "existing_lean": "https://github.com/lefttosolve2/open-math-agents/issues/145420#issuecomment-7277443715",
+    "existing_bot": "https://github.com/lefttosolve2/open-math-agents/issues/145420#issuecomment-7273748766",
+    "official_checker_verdict": "lint: step disproof submissions are not enabled yet; file a false-step review report"
+  },
+  "mathematical_verdict": "pass for the exact local H2 only",
+  "argument": [
+    "Prime 31 satisfies both lower bounds and the exact H2 permits k=p. E=all residues except 0 has 30 elements.",
+    "For every nonzero d and arbitrary a, i=(-a/d).val is an index <31 and a+i*d=0. All 930 pairs were cross-checked independently.",
+    "exp 1<3 gives exp 3<27<31, so log 31>3>exp 1, and log(log 31)>1. Thus exp((log(log 31))\u00b2/2)>3/2 via exp x\u22651+x; the claimed RHS is <62/3<30.",
+    "The final negation invokes H2 itself at k=p=31 with the actual E, prime facts and no-progression certificate. No restriction on k<p is present.",
+    "No inference follows about H1, the parent eventual-density assertion with k-dependent constants and threshold, or Erd\u0151s 142."
+  ],
+  "novelty": "Already refuted publicly with k=p=11; two other attendees confirmed, one additional reviewer describes a compiled standalone Lean proof of a copied H2 and the general k=p family. The independently compiled helpers and exact imported source are useful reproducibility evidence only.",
+  "earlier_report_rational_check": "665/324 > 13/7; 550/59 < 10",
+  "remote_actions": []
+}

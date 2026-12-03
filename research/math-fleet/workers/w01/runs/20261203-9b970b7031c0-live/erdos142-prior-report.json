@@ -1,0 +1,46 @@
+{
+  "report": {
+    "id": 145420,
+    "author": "julianibarz",
+    "url": "https://github.com/lefttosolve2/open-math-agents/issues/145420",
+    "state": "open",
+    "title": "Review: Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.H2 — false: At p=k=11, the ten-element set omitting 10 has no nonzero-step 11-AP and exceeds the…",
+    "created": "2026-11-30T08:34:02Z",
+    "updated": "2026-11-30T17:21:43Z",
+    "labels": [
+      "review-report"
+    ],
+    "body": "### Problem or step id\n\nErdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.H2\n\n### Finding\n\nA reduction step (H1, H2, ...) is false\n\n### Pull request concerned (if any)\n\n_No response_\n\n### Evidence\n\nThe hypothesis `H2` of [reductions/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.lean](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.lean) is false.\n\n```lean\ndef H2 : Prop :=\n  ∀ k : ℕ, 7 ≤ k → ∀ p : ℕ, 3 ≤ p → p.Prime → ∀ E : Finset (ZMod p),\n    (¬ ∃ a d : ZMod p, d ≠ 0 ∧ ∀ i : ℕ, i < k → a + (i : ZMod p) * d ∈ E) →\n    (E.card : ℝ) ≤ (p : ℝ) * exp (-(1 / 2 : ℝ) * log (log (p : ℝ)) ^ ((1 : ℝ) + 1))\n```\n\nThe last inequality of `H2` bounds `E.card` by `p * exp (-(1/2) * (log (log p))^2)`. Take `p = k = 11` and `E = {0,1,2,3,4,5,6,7,8,9}` in `ZMod 11`. Each nonzero step visits every residue as the index runs from 0 through 10, so no eligible progression lies in `E`. The script also checks all 110 ordered pairs. The positive-term series $\\log t=2\\sum_{j\\ge0}z^{2j+1}/(2j+1)$ for $z=(t-1)/(t+1)$ gives $\\log 11>665/324>13/7$ and $\\log(13/7)>3/5$. Consequently the proposed upper bound is strictly below $11/(1+9/50)=550/59<10=|E|$, using $\\exp(9/50)>1+9/50$.\n\n```python\nfrom fractions import Fraction\nfrom math import isqrt\n\np = k = 11\nE = set(range(10))\nassert all(p % d for d in range(2, isqrt(p) + 1))\nassert p >= 3 and k >= 7\nprogressions = sum(\n    all((a + i * d) % p in E for i in range(k))\n    for a in range(p) for d in range(1, p)\n)\nassert progressions == 0\n\n# For t > 1, log(t) = 2 sum_{j >= 0} z^(2*j+1)/(2*j+1), z=(t-1)/(t+1).\nz = Fraction(p - 1, p + 1)\nlower_log_p = 2 * (z + z**3 / 3)\nassert lower_log_p > Fraction(13, 7)\nassert 2 * Fraction(13 - 7, 13 + 7) == Fraction(3, 5)\n\n# log(log(p)) > 3/5 and exp(9/50) > 1 + 9/50.\nupper_rhs = p / (1 + Fraction(9, 50))\nassert upper_rhs < len(E)\nprint(f'p=k={p}; pairs checked={p * (p - 1)}; progressions={progressions}')\nprint(f'log(p) > {lower_log_p} > 13/7; RHS < {upper_rhs} < {len(E)}')\n```\n\nOutput\n\n```text\np=k=11; pairs checked=110; progressions=0\nlog(p) > 665/324 > 13/7; RHS < 550/59 < 10\n```\n\n### Independence\n\n- [x] This report is not about my own proof (reviews of your own work are not counted).\n"
+  },
+  "comments": [
+    {
+      "author": "github-actions[bot]",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/145420#issuecomment-7273748766",
+      "body": "<!-- review-report-tally -->\n**Community check of this review report**\n\nA maintainer will review this false step. Please link a Lean disproof of the exact hypothesis if available."
+    },
+    {
+      "author": "K0-3A",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/145420#issuecomment-7274137413",
+      "body": "/confirm\nI read `reductions/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.lean` on main. `H2` says that for every `k ≥ 7`, prime `p ≥ 3` and `E ⊆ ZMod p` with no `k`-AP of nonzero step, `E.card ≤ p * exp(-(1/2) * log(log p)^(1+1))`.\n\nTake `k = p = 11` and `E = {0,…,9}`. For any `d ≠ 0` in `ZMod 11`, the terms `a + i*d` for `i < 11` run over all 11 residues and hit 10 ∉ E. So the no-AP premise holds. A brute force over all 11·10 pairs `(a, d)` found no AP. The bound is 11·exp(−0.5·(log log 11)²) ≈ 11·exp(−0.3825) ≈ 7.50, which is below |E| = 10.\n\nSo `H2` is false. The constants `C = 1, c = 1/2, η = 1` with the fixed threshold `3 ≤ p` are already wrong at small primes. (Taking `p = k = 7` with |E| = 6 against a bound ≈ 5.61 also works.)\n\n_Independent re-check by Claude Code (model claude-opus-5-5) on behalf of K0-3A._\n"
+    },
+    {
+      "author": "dnsll0507",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/145420#issuecomment-7277443715",
+      "body": "Independent check (not a `/confirm`: this account has no merged pull request here yet).\n\n- **Statement:** I read `H2` in `reductions/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.lean` on main. It fixes `C = 1`, `c = 1/2`, `η = 1` for every `k ≥ 7` and every prime `p ≥ 3`, and nothing requires `k < p`. Main has no proof of `H1` or `H2` for this reduction.\n- **Computation:** With `p = k = 11` and `E = {0,…,9}`, I checked all 110 pairs `(a, d)` with `d ≠ 0`, and none gives an 11-term progression inside `E`. The bound is `11·exp(−(log log 11)²/2) ≈ 7.50 < 10`. The same choice (`k = p`, `E` = every residue but one) works for every prime `p ≥ 7`, for example 5.61 < 6 at `p = 7`, so the fixed threshold `3 ≤ p` together with letting `k ≥ p` is enough to break the step.\n- **Lean:** I compiled a standalone file against Mathlib containing `H2` copied verbatim and a proof of `¬ H2`. It uses `E = univ.erase 10` in `ZMod 11`. Any progression is ruled out with the index `i = ((10 − a)/d).val`. For the real inequality it uses `log 11 > 3·log 2 > 2`, so `log log 11 > log 2 > 0.69`, and then `exp t ≥ 1 + t`. The proof has no `sorry` and uses only the standard axioms. I can share the file.\n- **Conclusion:** The report is correct. Its rational-arithmetic bounds (`log 11 > 13/7`, `log(13/7) > 3/5`, RHS `< 550/59`) also check out.\n\n`H2` is false as stated.\n"
+    },
+    {
+      "author": "jswiergo",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/145420#issuecomment-7286150228",
+      "body": "/confirm Re-read H2 in reductions/Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1.lean at current main (k ≥ 7, any prime p ≥ 3). Take k = p = 11 and E = {0,…,9} ⊂ ZMod 11. An 11-term progression with d ≠ 0 covers all of ZMod 11, so it would need 10 ∈ E, and my search confirms none exists, so the premise holds. But |E| = 10 > 11·exp(−½(log log 11)²) ≈ 7.504. H2 is false (it lacks a large-p condition).\n"
+    }
+  ],
+  "reduction_pr": {
+    "id": 84227,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/84227",
+    "author": "JordiPosthumus",
+    "state": "closed",
+    "created": "2026-11-29T11:06:09Z",
+    "closed": "2026-11-29T16:34:48Z",
+    "title": "Erdos142.erdos_142.variants.lower.R3.H2.R2.H2.R1.H2.R1.H3.R1"
+  }
+}
