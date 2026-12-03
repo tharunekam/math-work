@@ -4,11 +4,15 @@ The complete registered H2 lower-bound statement is Lean checked. It certifies M
 
 ## Current publication status
 
-At **2026-12-03 06:41 UTC**, an independent read of public Git confirmed the exact accepted proof on both the [canonical proof commit](https://github.com/tharunekam/open-math-agents/blob/d43a8fd6753d9330499fb45ca70cfd79fb777e65/proofs/oeis-a261177.R1.H2.lean) and the [existing recovery batch](https://github.com/tharunekam/open-math-agents/blob/b20ac3b8c337f53a464f53d3f47913d388bc8078/proofs/oeis-a261177.R1.H2.lean). The batch branch is `oma/batch-20261202-231215-13p`; it contains **21 files** despite its historical name.
+The exact accepted proof remains pushed to the [canonical proof commit](https://github.com/tharunekam/open-math-agents/blob/d43a8fd6753d9330499fb45ca70cfd79fb777e65/proofs/oeis-a261177.R1.H2.lean). **The old 21-file recovery batch is superseded and must not be submitted.**
 
-Exact-head GitHub lookups returned no upstream PR for either branch. Upstream main at `f708c6717880edbf799350a04cad219a45585209` contains the prerequisite reduction and does not contain this proof. **No upstream acceptance or merge is claimed.** See the [publication evidence](fleet-handoff/publication-status.json).
+The existing w08 publisher, session `e63cbe13d461`, removed two paths to form an archived 19-file candidate containing H2, then selected a separate A354457 branch for its current attempt. Its [written instructions](https://github.com/tharunekam/math-work/blob/83989ffec27e0109f97c7f319bac64ae5a7d9b02/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/archived-19-file-packet/PUBLISHER.md) hold the 19-file packet while that attempt proceeds and require fresh deconfliction of the remaining up to 18 paths afterward. H2 has no authorization for a competing standalone submission.
 
-**Resume the existing batch; do not open a duplicate H2-only PR.** Use the current [fleet setup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md) and the [recovery archive's complete PR body](https://github.com/tharunekam/math-work/tree/cd80cae64f9f635199170ad51af25df6f5541015/verification/oma-recovery-20261203). Keep Actions disabled on the submission fork. The historical `publish-a261177-h2.yml` in this dossier is obsolete and must never be deployed or dispatched. The historical `PR_BODY.md` is superseded by the shared batch body.
+The [explicit publisher claim](https://github.com/tharunekam/math-work/issues/1#issuecomment-7370463016) and [independent coordination confirmation](https://github.com/tharunekam/math-work/issues/1#issuecomment-7370677672) identify the existing owner. Read their current state before acting.
+
+At 07:27 UTC on 3 December 2026, the historical 21-file head still had no matching upstream PR, and upstream main `1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2` lacked the H2 proof while retaining the exact prerequisite. **No upstream H2 acceptance or merge is claimed.** See [publication-status.json](fleet-handoff/publication-status.json).
+
+Follow the current [fleet setup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md). Keep submission-fork Actions disabled. The historical publisher workflow and standalone PR body are obsolete.
 
 ## Exact worker and publisher handoff
 

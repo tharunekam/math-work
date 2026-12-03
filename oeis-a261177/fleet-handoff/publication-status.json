@@ -54,7 +54,7 @@
     "ownership_claimed": false
   },
   "legacy_actions_publisher": "obsolete; never deploy; submission fork Actions must remain disabled",
-  "next_action": "The current w02 owner or CLI publisher should consume this exact packet and reconcile the existing 21-file batch. Do not open a duplicate single-target PR. Record acceptance only after the exact proof lands on upstream main.",
+  "next_action": "Defer to the existing w08 publisher. Keep the archived 19-file packet held while the dedicated A354457 attempt is handled; then freshly reconcile the remaining up to 18 paths. Never submit the old 21-file batch or create a duplicate H2-only PR.",
   "sources": [
     "https://github.com/tharunekam/open-math-agents/blob/d43a8fd6753d9330499fb45ca70cfd79fb777e65/proofs/oeis-a261177.R1.H2.lean",
     "https://github.com/tharunekam/open-math-agents/blob/b20ac3b8c337f53a464f53d3f47913d388bc8078/proofs/oeis-a261177.R1.H2.lean",
@@ -62,5 +62,36 @@
     "https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/reductions/oeis-a261177.R1.lean"
   ],
   "batch_metadata_review": "review/recovery-batch-metadata.json",
-  "batch_metadata_review_scope": "Existing 21-file archive, staged blobs, stored receipts and recorded filing order; not 21 new independent mathematical proofs or live publication eligibility"
+  "batch_metadata_review_scope": "Existing 21-file archive, staged blobs, stored receipts and recorded filing order; not 21 new independent mathematical proofs or live publication eligibility",
+  "publication_plan": {
+    "observed_at": "2026-12-03T07:37:00Z",
+    "owner_worker": "w08",
+    "owner_run": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
+    "owner_coordination": "https://github.com/tharunekam/math-work/issues/1#issuecomment-7370463016",
+    "independent_owner_confirmation": "https://github.com/tharunekam/math-work/issues/1#issuecomment-7370677672",
+    "original_21_file_batch": "superseded_do_not_submit",
+    "removed_paths": [
+      "proofs/oeis-a172125.R1.H1.lean",
+      "proofs/LatinSquare.growthRateZn.R1.H1.lean"
+    ],
+    "archived_candidate_file_count": 19,
+    "archived_candidate_commit": "3152506c920db7440af5914a2b169a746038f71b",
+    "archived_candidate_published": false,
+    "h2_in_archived_candidate": true,
+    "selected_separate_target": "oeis-a354457",
+    "selected_separate_fork_branch": "oma/batch-a354457",
+    "selected_separate_head": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1",
+    "h2_next_action": "Defer to the existing w08 publisher. Keep the archived 19-file packet held while the dedicated A354457 attempt is handled; then freshly reconcile the remaining up to 18 paths. Never submit the old 21-file batch or create a duplicate H2-only PR.",
+    "publisher_instruction": "https://github.com/tharunekam/math-work/blob/83989ffec27e0109f97c7f319bac64ae5a7d9b02/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/archived-19-file-packet/PUBLISHER.md"
+  },
+  "recovery_batch_status": "superseded_do_not_submit",
+  "archived_19_file_packet_status": "held_not_authorized_for_submission",
+  "latest_direct_reconciliation": {
+    "checked_at": "2026-12-03T07:27:00Z",
+    "upstream_main": "1eb3f4b6fe71ea12b6d5aca0559f21bda2ce54f2",
+    "proof_present": false,
+    "prerequisite_blob": "1bdcdf7933318eb4ed70d61da852b52f1f20bb65",
+    "historical_21_exact_head_pr_matches": 0,
+    "historical_21_fork_head": "b20ac3b8c337f53a464f53d3f47913d388bc8078"
+  }
 }

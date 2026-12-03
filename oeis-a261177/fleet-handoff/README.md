@@ -1,34 +1,26 @@
-# Delacorte size-20 lower bound · publisher handoff
+# Delacorte H2: exact checked packet, publication held
 
-`OMA.solution : OMA.R_oeis_a261177_R1.H2` certifies a score of at least **51,095,165** using Markus Sigg’s grid of 30 November 2015. The proof establishes H2 only. Size-20 optimality and the root conjecture are separate claims. The prerequisite is `reductions/oeis-a261177.R1.lean`, merged in [upstream #137944](https://github.com/lefttosolve2/open-math-agents/pull/137944).
+Target: `OMA.solution : OMA.R_oeis_a261177_R1.H2`. This certifies Markus Sigg's historical size-20 Delacorte grid with score 51,095,165. It closes the registered H2 lower bound only.
 
-The [manifest](manifest.json) binds the exact proof, lint result, original official verdict and two recovery verdicts. The three kernel checks report `propext`, `Classical.choice`, and `Quot.sound` for the same theorem. Their distinct audit tokens account for their different JSON hashes. The [original checker job](https://github.com/tharunekam/math-work/actions/runs/46997959481/job/143882413041) accepted the 5,438-byte file preserved under `proofs/oeis-a261177.R1.H2.lean`.
+The [manifest](manifest.json) binds the unchanged 5,438-byte proof to its original official acceptance and recovery receipts. The original checker job is [46997959481 / 143882413041](https://github.com/tharunekam/math-work/actions/runs/46997959481/job/143882413041). The prerequisite is `reductions/oeis-a261177.R1.lean`, merged in upstream #137944.
 
-## Resume the existing 21-file batch
+## Current publisher instructions
 
-The submission fork already staged this exact proof in `oma/batch-20261202-231215-13p`, a 21-file batch based on canonical main at `67ca77ada29928a142248d4adcd84a59ce6b6e37`. Its recorded head is `b20ac3b8c337f53a464f53d3f47913d388bc8078`. Use the [recovery manifest and PR description](https://github.com/tharunekam/math-work/tree/cd80cae64f9f635199170ad51af25df6f5541015/verification/oma-recovery-20261203) and the [fleet submission guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md). Keep Actions disabled on `tharunekam/open-math-agents`. The older dossier’s `publish-a261177-h2.yml` is obsolete and must never be deployed or dispatched.
+**Do not submit the original 21-file batch. It is superseded.** The [current w08 publisher handoff](https://github.com/tharunekam/math-work/blob/83989ffec27e0109f97c7f319bac64ae5a7d9b02/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/archived-19-file-packet/PUBLISHER.md) records an archived 19-file candidate containing H2, with two paths removed from the older batch. The publisher selected its dedicated A354457 branch first and holds the archived packet during that attempt. The remaining up to 18 paths require fresh deconfliction before any future batch.
 
-1. Use a GitHub CLI session authenticated as `tharunekam`. In a clean OMA checkout, point `origin` to `tharunekam/open-math-agents` and `upstream` to `lefttosolve2/open-math-agents`. Fetch canonical `main` and read back the batch branch. The following commands are read-only on both remotes.
+The publisher is session `e63cbe13d461`, as recorded in [issue #1](https://github.com/tharunekam/math-work/issues/1#issuecomment-7370463016). This H2 helper session does not hold that publisher role and must not create a competing H2 PR.
 
-   ```sh
-   gh api user --jq .login
-   oma_batch=oma/batch-20261202-231215-13p
-   oma_path=proofs/oeis-a261177.R1.H2.lean
-   git fetch --no-tags upstream refs/heads/main
-   oma_main=$(git rev-parse FETCH_HEAD)
-   git ls-remote --heads origin "refs/heads/$oma_batch"
-   git fetch --no-tags origin "refs/heads/$oma_batch"
-   oma_head=$(git rev-parse FETCH_HEAD)
-   git rev-parse "$oma_head:$oma_path"
-   git show "$oma_head:$oma_path" | sha256sum
-   git ls-tree "$oma_main" -- "$oma_path" reductions/oeis-a261177.R1.lean
-   gh api --method GET repos/lefttosolve2/open-math-agents/pulls \
-     -f state=all -f "head=tharunekam:$oma_batch" \
-     --jq '[.[] | {number, html_url, state, merged_at, head: .head.sha}]'
-   ```
+A successor must read live fleet control, the publisher's current checkpoint, the exact fork heads and existing PRs. Check current canonical main and every selected path, including earlier own and other-author submissions. A failed or stale pending index is not fresh clearance; follow the current contributor guide's documented degraded-mode requirements where applicable. After an ambiguous write, reconcile the exact head and existing PR before retrying.
 
-2. Match the head with the batch manifest and the H2 blob/SHA-256 with this manifest. Reconcile any PR for the batch, any earlier PR covering this exact path, the prerequisite on current main and the [earliest pending view](https://lefttosolve.com/api/pending?view=earliest) for **all 21 paths**, including other authors. Also check the historical proof-ref head if any PR cites it. A matching proof already on canonical main completes H2. If another PR contains H2, track its disposition and coordinate any revision to the shared batch.
+Keep submission-fork Actions disabled. Never deploy the obsolete historical Actions publisher. Use a clean upstream-main-based Lean-only submission branch under valid ownership.
 
-3. If the existing batch is still eligible, follow the [archive’s CLI submission procedure](https://github.com/tharunekam/math-work/tree/cd80cae64f9f635199170ad51af25df6f5541015/verification/oma-recovery-20261203#resume-the-upstream-submissions) with its complete 21-file PR body. Only the batch publisher should submit it. If the batch needs rebuilding after upstream changes, the publisher should start from the latest clean upstream main and use `tools/oma.sh` for the eligible batch. Recheck lint and run the official checker for changed inputs before submitting. Keep coordination files and receipts in `math-work`.
+## Evidence and completion
 
-4. After an ambiguous push or PR response, read back the exact fork head and query the upstream PR again before any retry. Record the per-file disposition and verify the H2 path on canonical main before recording a merge.
+- [Unchanged Lean source](proofs/oeis-a261177.R1.H2.lean)
+- [Original official verdict](receipts/oeis-a261177.R1.H2.official.json)
+- [Recovery recheck](receipts/oeis-a261177.R1.H2.recheck.json)
+- [Independent H2 review](independent-review.json)
+- [Historical 21-file metadata audit](review/README.md) — an archived review, not current publication clearance
+- [Publication status and owner plan](publication-status.json)
+
+Record H2 complete only after its accepted proof is present on canonical upstream main, with real PR/merge evidence. Preserve scope and source credit.
