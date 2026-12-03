@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-03T09:01:05Z",
+  "updated_at": "2026-12-03T09:06:17Z",
   "owner": "w04",
   "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-  "status": "serial_candidate_killed_foundation_verified_preparing_state_checkpoints",
+  "status": "state_checkpoint_candidate_largest_leaf_pilot_running",
   "current_work": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
     "stage": "research",
@@ -23,7 +23,7 @@
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
-    "next_action": "Test an isolated largest residual leaf with fresh kernel checks between small state-definition blocks. The shared foundation is verified; the full serialized candidate still has actual compiler exit137 and is not publishable.",
+    "next_action": "Collect the largest-leaf pilot's actual kernel result and profile, then decide full verification using the exact checkpointed source. Do not submit or mark solved before a full official accepted verdict.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
     "retry_status_checked_at": "2026-12-03T06:40:00Z",
     "independent_review": {
@@ -271,20 +271,43 @@
       "full_target_proof": false,
       "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/diagnostic-foundation-j1-v1/run.json",
       "review_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/diagnostic-foundation-j1-v1/independent-review.json"
+    },
+    "pending_candidate": {
+      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+      "proof_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
+      "proof_git_blob": "ef06d5bf5ad061cbefcb36ef73e05da52a9ca77a",
+      "proof_bytes": 523899,
+      "status": "static_lint_passed_largest_leaf_pilot_running",
+      "official_accepted": false,
+      "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/source-equivalence.json"
+    },
+    "largest_leaf_pilot": {
+      "status": "running",
+      "started_at": "2026-12-03T09:02:22.729486+00:00",
+      "pilot_sha256": "c129a67673968141eb0c165092670fc898622a487bb852509ff5829efdb293ac",
+      "full_candidate_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
+      "leaf": "c117_84",
+      "residual_search_nodes": 79298,
+      "scope": "All1336 p117 state definitions and one residual leaf only. No full H4 proof.",
+      "scheduling": "default",
+      "profile": true,
+      "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/pilot/start.json",
+      "official_verdict": null
     }
   },
   "latest_candidate": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-    "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
-    "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
-    "proof_git_blob": "0434864c5692b5a7714f6c5d5cbea7074c8e390f",
-    "proof_bytes": 517677,
+    "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+    "proof_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
+    "proof_git_blob": "ef06d5bf5ad061cbefcb36ef73e05da52a9ca77a",
+    "proof_bytes": 523899,
+    "status": "static_lint_passed_largest_leaf_pilot_running",
     "official_accepted": false,
-    "source_transition_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/source-equivalence.json",
-    "head_sha": "e7d025ae63cf2ec7569b5d99e8796ae22e57fcde"
+    "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/source-equivalence.json"
   },
   "kernel_verified": false,
   "official_accepted": false,
   "upstream_merged": false,
-  "next_action": "Test an isolated largest residual leaf with fresh kernel checks between small state-definition blocks. The shared foundation is verified; the full serialized candidate still has actual compiler exit137 and is not publishable."
+  "next_action": "Collect the largest-leaf pilot's actual kernel result and profile, then decide full verification using the exact checkpointed source. Do not submit or mark solved before a full official accepted verdict."
 }
