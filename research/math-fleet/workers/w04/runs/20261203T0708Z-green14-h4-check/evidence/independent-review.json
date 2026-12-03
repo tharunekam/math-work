@@ -1,0 +1,96 @@
+{
+  "reviewer": "/root/publication_audit",
+  "reviewed_at_utc": "2026-12-03T07:07:02Z",
+  "status": "pass_subject_to_kernel_check",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "proof": {
+    "path": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+    "git_blob": "17fb3d1b0eb42446be016e4d8a15c7d5342d22c2",
+    "sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "bytes": 524025,
+    "lines": 10108,
+    "first_import": "import OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1",
+    "theorem": "OMA.solution",
+    "conclusion": "OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4"
+  },
+  "provenance": {
+    "worker": "w04",
+    "generation": 9,
+    "target_generation": 4,
+    "control_commit": "7555c1c2251f4a54605517ef16bc843b2b7f60d8",
+    "inherited_source_head": "9b239b47d0b8c852c0d6334aed95b1e57202ba37",
+    "prior_evidence_timestamp": "2026-12-01T22:53:49Z",
+    "prior_sha256_matches": true,
+    "credit": "Inherited complete w04 candidate. The source credits canonical PR 118, the checked gap-112 endpoint, and midpoint checker d19132d916ee88e240cc7943725ae4491ee4f6f7. This review contributes no new mathematical discovery."
+  },
+  "registered_h4": {
+    "reduction_blob": "ff267fc434efa0f859a94a8fad21a4bc5b07cc99",
+    "reduction_sha256": "32beccb07c28fb65d2307c3e7fd4bea967d2a98496eccc52982dfaa89e0b2864",
+    "source": "def H4 : Prop :=\n  ∀ (r : Fin 217 → Bool) (p : Nat), 117 ≤ p → p ≤ 118 →\n    r 108 = false → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+  },
+  "endpoint_argument": [
+    "Extend every r on Fin 217 to the naturals, preserving indices 0 through 216 and assigning red to point 217. The midpoint and earlier-blue hypotheses give blue throughout [108,p).",
+    "The bounds split into exactly p=117 and p=118. Each board obstruction supplies a monochromatic 3-term red or 15-term blue progression of positive difference on the extended board.",
+    "A progression wholly below 217 violates the corresponding original assumption. A blue progression ending at 217 contradicts its red color. A red progression ending at 217 has first two entries 217−2d and 217−d. The valid differences are exactly 1 through 108, providing a witness of Fin 109 without wraparound."
+  ],
+  "certificate_review": {
+    "compatibility": "Every actually red point remains a possible candidate. Auxiliary masks describe already selected red points. Choosing red excludes the three possible ways to complete a forbidden red triple; erasing a non-red point preserves compatibility.",
+    "row_soundness": "Every admissible length-15 row has a red cell under NoBlueRuns. Empty intersections therefore conflict; singleton intersections force that cell red. The row heuristic proposes actions and rawAction checks the row bounds and intersection.",
+    "recursive_check": "Zero fuel and unknown actions return false. Forced moves preserve compatibility. A split must close both the red and non-red branch. Each residual leaf requests check_sound with fuel 218 and decide +kernel.",
+    "independent_static_checks": [
+      "Both initial four-bit-stride masks agree exactly with the complement of [108,p) on the 218-point board.",
+      "All 15 progression masks contain exactly their 15 expected entries.",
+      "Every explicit state is visited once from its root, and every nested split or forced edge names the correct choose/erase successor.",
+      "Recomputed red-triple exclusions on ordinary geometric point sets. Every explicit forced row has exactly the indicated remaining point."
+    ],
+    "by_first_red": {
+      "117": {
+        "states": 1336,
+        "split_nodes": 660,
+        "verified_forced_rows": 15,
+        "check_sound_leaves": 661
+      },
+      "118": {
+        "states": 1869,
+        "split_nodes": 923,
+        "verified_forced_rows": 22,
+        "check_sound_leaves": 924
+      }
+    }
+  },
+  "source_safety": {
+    "forbidden_tokens_found": [],
+    "local_lean_options": [
+      "maxHeartbeats 0",
+      "maxRecDepth 30000"
+    ],
+    "kernel_execution_by_reviewer": false,
+    "axiom_report": "Pending official checker."
+  },
+  "collision_evidence": {
+    "verified_git_heads": [
+      {
+        "pr": 147816,
+        "head": "552dd58bbd73a7469157ac0ea16f121aa3fb9928",
+        "changed_file_count": 1,
+        "exact_proof_at_head": false
+      },
+      {
+        "pr": 180537,
+        "head": "ffaa2b0f91946632f42399f375aa0d0c106fafbf",
+        "changed_file_count": 20,
+        "exact_proof_at_head": false
+      },
+      {
+        "pr": 183441,
+        "head": "6e8ddce1ece9025c7152d2e2db717d7fde884bd0",
+        "changed_file_count": 1,
+        "exact_proof_at_head": false
+      }
+    ],
+    "pr_147602": "Child reduction only, per coordinator preflight."
+  },
+  "limitations": [
+    "The 1,585 residual Boolean leaf evaluations await the official checker. This separate source review does not establish kernel acceptance, upstream merge, or attribution."
+  ]
+}

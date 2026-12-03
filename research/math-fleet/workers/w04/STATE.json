@@ -1,15 +1,19 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-12-03T06:58:31Z",
-  "status": "verified_handoff_saved_publication_hold",
+  "updated_at": "2026-12-03T07:11:50Z",
+  "status": "official_checker_running",
   "active_run": {
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
     "worker_generation": 9,
     "acquisition_commit": "7b7e3b47e0a3e7064536fdbbd276ad07b7db75bb",
-    "target": null
+    "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+    "worker": "w04",
+    "target_generation": 4,
+    "target_acquisition_commit": "7555c1c2251f4a54605517ef16bc843b2b7f60d8",
+    "last_heartbeat_commit": "d8b2fe6d4100fc26ce8f7ae04a056dfc131d4b45"
   },
-  "active_target": null,
+  "active_target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w04",
   "seed": {
@@ -478,7 +482,7 @@
       }
     }
   },
-  "next_action": "Hold A172125 H1 while canonical PR185742 is open. Reuse its unchanged accepted proof and receipts. Resume the existing exact Green14 H4 candidate under current ownership and refreshed availability; preserve the confirmed retry shutdown (exit143), and use the stable isolated pinned runtime rather than repeat an interrupted hosted run.",
+  "next_action": "Wait for the current official checker verdict; diagnose concrete errors if any; recheck exact eligibility and prerequisites before a clean canonical submission.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -740,7 +744,11 @@
     "research/math-fleet/workers/w04/runs/20261130T1336Z-blue-midpoint-H4/REQUEST-VALIDATION.json",
     "research/math-fleet/workers/w04/runs/20261130T1336Z-blue-midpoint-H4/independent_review/TRIAGE_BLUE_MIDPOINT_REVIEW.md",
     "research/math-fleet/workers/w04/runs/20261130T1336Z-blue-midpoint-H4/independent_review/TRIAGE_BLUE_MIDPOINT_REVIEW.json",
-    "research/math-fleet/workers/w04/runs/20261130T1336Z-blue-midpoint-H4/REPLAY-NEGATIVE-CONTROLS.json"
+    "research/math-fleet/workers/w04/runs/20261130T1336Z-blue-midpoint-H4/REPLAY-NEGATIVE-CONTROLS.json",
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/independent-review.json",
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-inputs.json",
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/CHECKPOINT.json"
   ],
   "verification_pending": {
     "schema_version": 1,
@@ -1159,7 +1167,7 @@
     ],
     "parent_closed": false
   },
-  "current_run_path": "research/math-fleet/workers/w04/runs/20261203T064623Z-a172125-handoff",
+  "current_run_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
   "helper_benchmark": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
     "source_directory": "research/math-fleet/workers/w04/runs/20261201T2200Z-h4-evaluator-bench",
@@ -1178,7 +1186,7 @@
   },
   "current_work": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-    "stage": "research",
+    "stage": "checking",
     "scope": "Exact complete Green14 H4 candidate; no full-source Lean verdict yet",
     "candidate_head": "9b239b47d0b8c852c0d6334aed95b1e57202ba37",
     "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
@@ -1195,14 +1203,27 @@
     "additional_bounded_routes": "No substantial reduction; candidate unchanged",
     "kernel_checked": false,
     "official_checked": false,
-    "evidence_path": "research/math-fleet/workers/w04/runs/20261201T2255Z-h4-interruption-and-retry",
-    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution.",
+    "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
+    "next_action": "Wait for the current official checker verdict; diagnose concrete errors if any; recheck exact eligibility and prerequisites before a clean canonical submission.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
-    "retry_status_checked_at": "2026-12-03T06:40:00Z"
+    "retry_status_checked_at": "2026-12-03T06:40:00Z",
+    "independent_review": {
+      "status": "pass_subject_to_kernel_check",
+      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/independent-review.json",
+      "sha256": "e7747fcf09dead30028a75f8979b6cc1df880bebb8d35ef7498f550ef6277f45"
+    },
+    "stable_local_check": {
+      "status": "running",
+      "started_at": "2026-12-03T07:08:36.517516+00:00",
+      "checker_main": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+      "same_source_and_standard_checker_limits": true,
+      "source_hash_verified": true,
+      "reason": "Both prior hosted runs terminated by runner shutdown (143), with no Lean verdict. Run once in isolated pinned local runtime."
+    }
   },
   "active_work": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-    "stage": "research",
+    "stage": "checking",
     "scope": "Exact complete Green14 H4 candidate; no full-source Lean verdict yet",
     "candidate_head": "9b239b47d0b8c852c0d6334aed95b1e57202ba37",
     "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
@@ -1219,14 +1240,27 @@
     "additional_bounded_routes": "No substantial reduction; candidate unchanged",
     "kernel_checked": false,
     "official_checked": false,
-    "evidence_path": "research/math-fleet/workers/w04/runs/20261201T2255Z-h4-interruption-and-retry",
-    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution.",
+    "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
+    "next_action": "Wait for the current official checker verdict; diagnose concrete errors if any; recheck exact eligibility and prerequisites before a clean canonical submission.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
-    "retry_status_checked_at": "2026-12-03T06:40:00Z"
+    "retry_status_checked_at": "2026-12-03T06:40:00Z",
+    "independent_review": {
+      "status": "pass_subject_to_kernel_check",
+      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/independent-review.json",
+      "sha256": "e7747fcf09dead30028a75f8979b6cc1df880bebb8d35ef7498f550ef6277f45"
+    },
+    "stable_local_check": {
+      "status": "running",
+      "started_at": "2026-12-03T07:08:36.517516+00:00",
+      "checker_main": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+      "same_source_and_standard_checker_limits": true,
+      "source_hash_verified": true,
+      "reason": "Both prior hosted runs terminated by runner shutdown (143), with no Lean verdict. Run once in isolated pinned local runtime."
+    }
   },
   "latest_candidate": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-    "stage": "research",
+    "stage": "checking",
     "scope": "Exact complete Green14 H4 candidate; no full-source Lean verdict yet",
     "candidate_head": "9b239b47d0b8c852c0d6334aed95b1e57202ba37",
     "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
@@ -1243,10 +1277,23 @@
     "additional_bounded_routes": "No substantial reduction; candidate unchanged",
     "kernel_checked": false,
     "official_checked": false,
-    "evidence_path": "research/math-fleet/workers/w04/runs/20261201T2255Z-h4-interruption-and-retry",
-    "next_action": "Observe the single identical-source retry. If infrastructure shutdown recurs, preserve that concrete boundary before further execution.",
+    "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
+    "next_action": "Wait for the current official checker verdict; diagnose concrete errors if any; recheck exact eligibility and prerequisites before a clean canonical submission.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
-    "retry_status_checked_at": "2026-12-03T06:40:00Z"
+    "retry_status_checked_at": "2026-12-03T06:40:00Z",
+    "independent_review": {
+      "status": "pass_subject_to_kernel_check",
+      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/independent-review.json",
+      "sha256": "e7747fcf09dead30028a75f8979b6cc1df880bebb8d35ef7498f550ef6277f45"
+    },
+    "stable_local_check": {
+      "status": "running",
+      "started_at": "2026-12-03T07:08:36.517516+00:00",
+      "checker_main": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+      "same_source_and_standard_checker_limits": true,
+      "source_hash_verified": true,
+      "reason": "Both prior hosted runs terminated by runner shutdown (143), with no Lean verdict. Run once in isolated pinned local runtime."
+    }
   },
   "frozen_h4": {
     "worker": "w04",
@@ -1298,5 +1345,10 @@
       "when_competing_accepted": "Record another contributor's actual outcome without claiming our credit or submitting a duplicate.",
       "restart_condition": "Competing submission closes without acceptance, exact accepted proof and automatic closure are absent, and fresh eligibility plus live worker/target ownership are confirmed."
     }
+  },
+  "site_claim_status": {
+    "status": "unresolved_not_found_or_solved",
+    "at": "2026-12-03T07:11:50Z",
+    "note": "No lease returned. Canonical absence and exact pending-proof reconciliation remain the authority; agent is investigating site step indexing. Do not treat this as a lease."
   }
 }
