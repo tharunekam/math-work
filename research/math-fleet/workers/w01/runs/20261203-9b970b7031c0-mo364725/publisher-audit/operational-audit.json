@@ -1,0 +1,85 @@
+{
+  "as_of": "Thu, 03 Dec 2026 17:42:22 GMT",
+  "math_work_intake_pr44": {
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-12-03T17:36:22Z",
+    "merge": "31ad67df8fa400aaa5b485ed1292c3d7859f6d5d",
+    "changed_files": 3
+  },
+  "archive_loader_test": {
+    "math_work_merge": "31ad67df8fa400aaa5b485ed1292c3d7859f6d5d",
+    "script_blob": "26f5b407e5b9fd13f3c606e3b218d821a1413896",
+    "ready_blob": "a63f018b5ec0a80bdddf9c85c4e458c5c20937b4",
+    "loader": "all rows yielded by unmodified archived_ready; exact Git source and raw accepted receipt checked per row",
+    "row_count": 31,
+    "new_row_number": 31,
+    "new_row_source_sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+    "row_bytes": 18525,
+    "new_row_digest": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+    "new_row_worker": null,
+    "new_row_receipt_commit": "31ad67df8fa400aaa5b485ed1292c3d7859f6d5d",
+    "canonical_head": "20607c34c3ff16555e6008cc6dcd650177c746cb",
+    "canonical_tree_exact_paths": {
+      "proofs/oeis-a187142.R1.H1.lean": null,
+      "reductions/mo-364725.R1.lean": null,
+      "statements/mo-364725.lean": "100644 blob 94f33fe0d27ee2528a59907c08ccc93217e8ae62\tstatements/mo-364725.lean"
+    },
+    "central_batch_hold_target": false,
+    "has_prior_file_on_main": false,
+    "gate_classifier": "new reduction is allowed by SOURCE_PATH, batch_diff permits A (M allowed only for proofs), signed site manifest path permits reductions, and central loader bypasses proof-only worker branch. Live private scheduler state and next exact check timing not exposed here."
+  },
+  "site_contract": {
+    "mode": "live",
+    "enabled": true,
+    "receipts_open": true,
+    "allowed_paths": "^(proofs|reductions|statements)\\/[A-Za-z0-9_.'-]{1,200}\\.lean$",
+    "file_size_limit": 1900000,
+    "client_size_limit": 524288,
+    "mode_status_reference": "GET /api/submissions/<id> (or /r/<seq>): the signed manifest and its signature (check them with ssh-keygen -Y verify; the SHA-256 of the signature's decoded bytes is each receipt's sig digest) and each receipt's state once live: queued, landed (with the commit on main) or rejected (with the reason)"
+  },
+  "site_receipt_log": {
+    "documented_in_git_blob": "d806e47013727c5dfbedb8618e618721fed1f9db",
+    "route": "GET /api/receipts?after=<seq>&limit=<1..1000>",
+    "taken_at": "Thu, 03 Dec 2026 17:42:22 GMT",
+    "first_seq": 11384,
+    "last_seq": 11849,
+    "last_received_at": "2026-12-03T17:41:49.454Z",
+    "rows": 466,
+    "all_entry_hashes_and_contiguous_prev_hashes_verified": true,
+    "mo_row_count": 0,
+    "a187_seq": 11384,
+    "a187_entry_hash": "76295ed2581bc92dcc1df61ac3c11f04792d294fd9910d60324847443cf73a51"
+  },
+  "public_site_total_queue": {
+    "enabled": true,
+    "live": true,
+    "counts": {
+      "queued": 5776,
+      "rejected": 4
+    }
+  },
+  "public_site_exact_path_earliest": {
+    "proofs/oeis-a187142.R1.H1.lean": {
+      "seq": 11384,
+      "handle": "tharunekam",
+      "receivedAt": "2026-12-03T15:59:14.108Z"
+    }
+  },
+  "public_pr_exact_path_earliest_by_other_authors": {},
+  "a187_last_observed": {
+    "state": "queued",
+    "submission": "c11f2080eb2749b07f8990b2",
+    "seq": 11384,
+    "sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+    "public_checked_at": "Thu, 03 Dec 2026 17:40:23 GMT"
+  },
+  "mo_last_observed": "accepted checker receipt, merged central intake from 17:36:22Z; all 31 archive records traverse real loader. No public site receipt through seq11849, no exact canonical file at checked main; private local scheduler execution unobserved.",
+  "pipeline_gates": [
+    "Private scheduled publisher fetches math-work main, canonical main, worker/control, existing state and known PR holds. Central sources are path-generic.",
+    "Exact archived row must be unoccupied on canonical main (only proofs can replace), outside other active cases, missing from private history, and pass both exact-path priority endpoints.",
+    "Up to six eligible handoffs per run are executed through real fresh_checks on then-current main. A previous send in that run defers new candidates.",
+    "Prepared diff accepts A at reductions/, rechecks current canonical inputs before send, then live site submits a signed source manifest permitting reductions/. New receipt and landing remain independently verifiable."
+  ],
+  "constraints": "Read-only public GETs, canonical/archival Git reads and unmodified archive loader only. No publisher start, signed send or remote write performed."
+}

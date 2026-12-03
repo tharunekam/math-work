@@ -1,0 +1,151 @@
+{
+  "reviewed_mathematics": "work/mo364725/computation/HIGHER-DIMENSION.md",
+  "reviewed_exact_sha256": "c678805caef6c04cc7aaf199752c03d4ee82ee9de222e1e4e005bbfe058356d9",
+  "verdict": "Both the all-u 2u threshold and the claimed stronger 3u−3 threshold for u≥3 hold under the written assumptions. The 3u−3 bound is an audited argument, not extrapolation from enumeration.",
+  "literal_scope": "n≥2, u=m−n, integral-acyclic n-complex on the fixed m vertices with complete (n−2)-skeleton and at most the stated number of missing n-subsets. Degree-zero filling is reduced at n=2.",
+  "checks": [
+    "Pair a binary cocycle supported on missing faces against s minus an integral filler for its boundary. Full-simplex contractibility forces zero pairing, contradicting the value one. This is equivalently F₂-independence of complementary u-facet boundaries.",
+    "A uniquely missing n-face of an (n+1)-simplex and that simplex form an ordinary free-face elementary expansion and preserve integral homology and dimension n.",
+    "Distinct neighbor classes give different outside pairs. For each i in the symmetric difference a second-layer face must remove i and another index; at most two mismatches per such face.",
+    "Equality at 2u forces singleton neighbor sets and one cross face deleting the two different indices. Their complementary listed facets form the complete join of two simplex boundaries, a forbidden binary cycle including the starting face.",
+    "For 3u−3, at least three classes yield ≥2u−3 unlike pairs, violating the budget. Two classes must be disjoint; if both class cardinalities are ≥2 they yield ≥2(u−2) pairs and equality forces the same forbidden cocycle.",
+    "In the singleton exceptional class case, disjoint index sets totaling ≥3 force ≥2(u−1) layer-two faces. For singleton index sets i,j without the wanted combined face, a further F deleting i,h (h≠i,j) is forced. Each regular c≠b makes F+c require a different face. Both possible second-layer alternatives avoid the relevant mandatory face, or have a distinct outside pair, and the third-layer alternative has outside set {a,b,c}. All are distinct across c. This proves the stated contradiction.",
+    "With the lower skeleton complete, relative cycles form all Z^M and r=|M|. Complete the graph in dimension three without changing the tetrahedron count."
+  ],
+  "additional_private_row_lemma": "Independently reviewed canonical_live’s separate argument communicated after the source hash above. For k≤u+1 missing (n−1)-faces, their complementary (u+1)-sets t contribute rank at least ku−C(k,2). For each new t, choose one blocker in t absent from each previous t. Rows t−{i,j} retaining all blockers occur in no old simplex, while new incidences on unblocked labels form the F₂ incidence of a complete graph with rank at least u−ℓ+1 at step ℓ. Thus for u≥4 a top-facet deficit≤3u−3 allows at most 3 missing (n−1)-faces. A missing face one size lower forces ≥u+2 missing (n−1)-faces. The at most three missing (n−1)-faces each have a private n-coface since distinct such faces share at most one possible n-coface and u+1>2. Filling by the corresponding lower elementary pairs preserves the top count and yields the lower-skeleton premise. For u≤3 the independent small-codimension argument in POSITIVE-CASES.md applies.",
+  "independent_exhaustive_test": "Binary boundaries checked without use of the neighbor-class count. Start with one standard u-face and choose a ridge currently occurring once. Every stopping-family completion must add another incident facet. All unused vertex labels are interchangeable; branch on at most one new vertex. Cut dependent choices over F₂. A state with more free ridges than u times the remaining allowance cannot succeed. Memoize facet sets exactly. A connected component of any sought stopping family is stopping and independent, so growing from one face is sufficient. No fixed prior bound on the ambient ground set is imposed.",
+  "test_command": "python stopping_audit.py 2 3 4 5 6 7 --output stopping-exhaustive.json",
+  "uniformity_results": [
+    {
+      "uniformity": 2,
+      "max_facets": 4,
+      "visited": 3,
+      "visits_by_depth": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "witness": null
+    },
+    {
+      "uniformity": 3,
+      "max_facets": 6,
+      "visited": 11,
+      "visits_by_depth": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 4,
+        "5": 3
+      },
+      "witness": null
+    },
+    {
+      "uniformity": 4,
+      "max_facets": 9,
+      "visited": 98,
+      "visits_by_depth": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 5,
+        "5": 14,
+        "6": 43,
+        "7": 29,
+        "8": 3
+      },
+      "witness": null
+    },
+    {
+      "uniformity": 5,
+      "max_facets": 12,
+      "visited": 1245,
+      "visits_by_depth": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 5,
+        "5": 15,
+        "6": 51,
+        "7": 197,
+        "8": 522,
+        "9": 350,
+        "10": 91,
+        "11": 10
+      },
+      "witness": null
+    },
+    {
+      "uniformity": 6,
+      "max_facets": 15,
+      "visited": 17076,
+      "visits_by_depth": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 5,
+        "5": 15,
+        "6": 52,
+        "7": 202,
+        "8": 870,
+        "9": 4058,
+        "10": 6587,
+        "11": 4193,
+        "12": 955,
+        "13": 120,
+        "14": 15
+      },
+      "witness": null
+    },
+    {
+      "uniformity": 7,
+      "max_facets": 18,
+      "visited": 266595,
+      "visits_by_depth": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 5,
+        "5": 15,
+        "6": 52,
+        "7": 203,
+        "8": 876,
+        "9": 4132,
+        "10": 21082,
+        "11": 87219,
+        "12": 86304,
+        "13": 56707,
+        "14": 7904,
+        "15": 2031,
+        "16": 40,
+        "17": 21
+      },
+      "witness": null
+    }
+  ],
+  "extra_fixed_vertex_results": [
+    {
+      "uniformity": 4,
+      "vertices": 8,
+      "max_facets": 13,
+      "visited": 5869,
+      "witness": null
+    },
+    {
+      "uniformity": 5,
+      "vertices": 8,
+      "max_facets": 20,
+      "visited": 406684,
+      "witness": null
+    }
+  ],
+  "method_limit": "These bounded calculations corroborate the general ordinary proof, and do not on their own prove a universal threshold. They have not been checked by Lean.",
+  "review_authorship": "The stopping proof was written by canonical_live. This is an internal mathematical check by a participant in the original research, not a public review attestation.",
+  "files": {
+    "stopping_audit.py": "f787a832dd52a384d3bc98baaee1187bfdeb442b624951a7aa02984b82c160c2",
+    "stopping-exhaustive.json": "c2f85bc010679ecd6708fe704ca35870e6280a7e0aa8ce59f7ec76d0be961249",
+    "fixed_vertex_stopping.py": "19a2ffbd63d4a5c7abf276c7f1c4657815125d4968dd2e0177eeeb27bf787c69",
+    "eight-vertex-stopping.json": "cd4b6e01721077aa47c2bd0f2c86d7140c91f778f62132a75af773f8a23235e2",
+    "SMALL-VERTEX-CASES.md": "8c36b376a2d58bb6e0f42149933b166c99409a027740ca6153e6a50b9034f408"
+  }
+}
