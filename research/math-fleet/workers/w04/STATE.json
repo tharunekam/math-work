@@ -4,8 +4,8 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T10:44:00Z",
-  "status": "a242879_original_source_official_check_running",
+  "updated_at": "2026-12-03T10:57:00Z",
+  "status": "a242879_original_source_rejected_kernel_cost_refactor_in_progress",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
@@ -56,9 +56,9 @@
     "evidence_path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery",
     "independent_source_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-prior-source-static-review.json",
     "input_manifest_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/staging-evidence/current-input-manifest.json",
-    "latest_collision_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-final-collision-at-4c4611c0.json",
-    "official_verdict": null,
-    "next_action": "Complete the unchanged official checker, archive its actual terminal receipt, and obtain independent exact-artifact review. If accepted, prepare a clean canonical-base fork commit and preserve original PR #148823 provenance in a [batch] PR using the fenced publication protocol.",
+    "latest_collision_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-priority-refresh-1051.json",
+    "official_verdict": "rejected",
+    "next_action": "Produce a kernel-cost reduction of the finite certificate, independently verify exact table/interval coverage and theorem preservation, then run a focused expensive-chunk pilot before a new full unchanged official checker. Preserve original attribution; no publication without actual accepted exact artifact.",
     "prerequisites": [
       {
         "path": "statements/oeis-a242879.lean",
@@ -70,15 +70,29 @@
       }
     ],
     "official_check_run": {
-      "status": "running",
+      "status": "finished",
       "started_at": "2026-12-03T10:36:47.242829+00:00",
       "execution_worktree_head": null,
       "execution_kind": "nongit staged canonical inputs plus original candidate",
       "canonical_checker_revision": "4c4611c0e4aa3f7a3de964f96797296adbfdd7fd",
       "source_archive_commit": "2f7eed4796a89c5285e0b2023580961d638adb36",
       "start_snapshot_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/verification/attempt1-original-start-snapshot.json",
-      "independent_preflight_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-independent-checker-preflight.json"
-    }
+      "independent_preflight_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-independent-checker-preflight.json",
+      "finished_at": "2026-12-03T10:52:10.339560+00:00",
+      "checker_exit_code": 1,
+      "candidate_compiler_exit_code": 137,
+      "verdict": "rejected",
+      "reason": "does not compile",
+      "elapsed_seconds": 923.096,
+      "source_unchanged": true,
+      "observed_axioms": null,
+      "completed_statement_guard": false,
+      "termination_cause": "undetermined;137 alone does not establish OOM",
+      "raw_verdict_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/verification/attempt1-original-verdict.json",
+      "run_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/verification/attempt1-original-run.json",
+      "independent_terminal_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-independent-terminal-review.json"
+    },
+    "collision_limit": "No named exact open PR in complete title/body searches. Public per-file feed unavailable403; generic multi-file batch overlap unverified. Recheck before publication."
   },
   "latest_candidate": {
     "target": "oeis-a242879.R1.H1",
@@ -87,7 +101,7 @@
     "proof_git_blob": "eeb5fd8964c705cc3fb24495b89f4e8c9a3b84f7",
     "proof_bytes": 78224,
     "head_sha": "2f7eed4796a89c5285e0b2023580961d638adb36",
-    "status": "static_lint_passed_official_check_running",
+    "status": "original_exact_source_rejected_no_completed_kernel_receipt",
     "kernel_checked": false,
     "official_accepted": false,
     "archive_commit_pending_readback": false
@@ -104,7 +118,7 @@
     "attribution": "Revalidation and integration of the original contribution. No new proof authorship is claimed.",
     "credit_rule": "The site records the filing GitHub account as solver of record; preserve original proof attribution explicitly."
   },
-  "verification_pending": true,
+  "verification_pending": false,
   "previous_state_ref": {
     "commit": "a9339d7bd17a1c339d174bf33d12abd86d00d5b6",
     "path": "research/math-fleet/workers/w04/STATE.json"
@@ -139,15 +153,36 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Complete the unchanged official checker, archive its actual terminal receipt, and obtain independent exact-artifact review. If accepted, prepare a clean canonical-base fork commit and preserve original PR #148823 provenance in a [batch] PR using the fenced publication protocol.",
+  "next_action": "Produce a kernel-cost reduction of the finite certificate, independently verify exact table/interval coverage and theorem preservation, then run a focused expensive-chunk pilot before a new full unchanged official checker. Preserve original attribution; no publication without actual accepted exact artifact.",
   "publication_route": {
-    "status": "conditional_on_actual_acceptance",
+    "status": "blocked_pending_accepted_source_and_GitHub_write_recovery",
     "preferred": "worker-owned clean canonical-base fork branch and custom batch PR",
     "reason": "Current stock publisher omits required Model metadata and visible source PR reference; no publisher-ready marker or target release.",
     "review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-publication-contract-review.json",
     "no_publication_intent_yet": true,
     "no_fork_branch_yet": true,
     "no_new_upstream_pr_yet": true,
-    "source_provenance": "Original exact proof from closed PR #148823, after prerequisite #140226 merged. Recovery and verification only; do not claim new proof authorship."
+    "source_provenance": "Original exact proof from closed PR #148823, after prerequisite #140226 merged. Recovery and verification only; do not claim new proof authorship.",
+    "remote_preparation": {
+      "base": "8a9deb64c6b0588e487b7aab2bd3f32ac274c8d9",
+      "expected_original_source_tree": "d16cb7dde2f5f3cd1063f9ca4fbe368438c48581",
+      "expected_original_proofs_subtree": "3e9a00074239c3019302de8532a916347f0a1941",
+      "full_tree_create_attempts": 2,
+      "full_tree_absence_readback": true,
+      "subtree_create_result": "timeout; outcome unconfirmed",
+      "commit_created": false,
+      "ref_created": false,
+      "pr_created": false,
+      "publication_intent_created": false,
+      "browser_fallback": "GitHub repository page returned504 on load and one reload",
+      "cli_fallback": "No authenticated gh identity on this host; no login attempted"
+    }
+  },
+  "refactoring": {
+    "status": "in_progress",
+    "scope": "Reduce kernel computation cost and control certificate elaboration while preserving original tables, soundness and exact finite H1 statement.",
+    "full_variant_kernel_verified": false,
+    "pilot_kernel_verified": false,
+    "planned_independent_review": true
   }
 }
