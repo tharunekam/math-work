@@ -1,0 +1,101 @@
+{
+  "reviewer": "artifact_ready",
+  "relationship": "Neither the reviewer nor the coordinating root authored the bag proof. Root supplied fixed-global-apex compatibility advice. This review separately checks the resulting exact proof and the actual complexes.",
+  "timestamp": "2026-12-03T19:57:09.442991+00:00",
+  "verdict": "pass as ordinary mathematics under the stated tree-decomposition hypotheses",
+  "input_manifest_sha256": "b67d6b130177f897a8850c6720ff1524069024eb7fff403c9cd415587cb17abf",
+  "input_source_hashes": {
+    "TETRAHEDRON-SUPPORT.md": "2e662270ab6d47f438a5066e457b79d70f46ddbb99c4e1a80cfd49e49dbe97b2",
+    "nine-vertex-bag-certificate.json": "09895585655c1de3623f156dfe7d84b89271f670590bff342b6aaeeb693b1b63",
+    "verify_bag_example.py": "b964da41f9bba802433fcfc0e94cebdb4993b54fcf118824f5e2e53c102d5801"
+  },
+  "required_corrections": [],
+  "mathematical_findings": [
+    {
+      "subject": "Integral versus binary independence",
+      "judgment": "For the original integral-acyclic three-complex, lifting an F2 top cycle gives a chain c with boundary 2b. Integral chains are torsion-free, so b is a 2-cycle, and H2=0 fills b. Then H3=0 and absence of 4-faces force c-2d=0, killing the original binary dependence. The reverse claim that arbitrary binary independence implies integral primitivity is not used. It is proved for full binary bases on a bag and recovered globally by an actual unimodular completion."
+    },
+    {
+      "subject": "Seven-vertex base",
+      "judgment": "With a fixed cone apex, the nonapex triangle coordinates give integer and binary coordinates for the full 2-cycle lattice: old cone boundaries give the units and a residual 2-cycle supported on apex faces vanishes by its boundary on nonapex edges. A full binary basis has nonzero odd integer determinant, so H3=0 and H2 is finite odd. Its ambient-seven-vertex Alexander dual contains the complete graph and has dimension at most two. Integral combinatorial Alexander duality gives H3(S)=H^1(dual) and H2(S)=H^2(dual) using the degree 7-i-3. The first group forces H1(dual) finite; integral UCT identifies torsion in the second with Ext(H1(dual),Z). The verified classification gives finite abelianization of order 1 or 2. Odd order therefore forces the original determinant magnitude one. For fewer vertices, selecting an original apex and adjoining only new-coordinate cone units pads the determinant unchanged. Ground sets of size at most three have zero 2-cycle lattice."
+    },
+    {
+      "subject": "Primary external dependency",
+      "judgment": "Checked Theorem 3.10 in the primary Govc–Marzantowicz–Michalak–Pavešić paper. Its theorem is explicitly for general simplicial complexes on at most seven vertices, with fundamental groups F_n, Z/2 * F_n, or Z^2, so the finite H1 possibilities are trivial or Z/2. The primary Björner–Tancer abstract confirms the homology-to-cohomology duality formula over any commutative coefficient ring. This is an ordinary published classification input, not a formal Lean dependency checked in this audit.",
+      "urls": [
+        "https://arxiv.org/html/2511.02586v1#S3.SS2.Thmtheorem3.10",
+        "https://arxiv.org/abs/0710.1172"
+      ]
+    },
+    {
+      "subject": "Joining through a nonempty separator",
+      "judgment": "Connected bag occurrences identify the full intersection of the subtree vertex sets with the two endpoint-bag intersection W. At each cut choose a common apex p in W. Both side cycle lattices are then literal coordinate sublattices in the same global chart. Their intersection vanishes for |W|<=3 and is exactly the primitive signed coordinate z=boundary(W) for |W|=4. If W is prescribed, keep it in both completed bases and count it once. If W is absent, z cannot be in the binary spans of both prescriptions: a nonzero binary vector with disjoint tetrahedral representations would produce a dependence of the global prescribed set. Insert W on a side where it stays independent. Removing W from that completed basis leaves an integral direct complement of Zz. The opposite basis spans z integrally, irrespective of whether W is itself selected there. Their union gives an actual basis, and the remaining global cone units extend it to the ambient lattice."
+    },
+    {
+      "subject": "Carry-over at arbitrarily many cuts",
+      "judgment": "The induction is on the number of bags, for every binary-independent prescribed F, not only actual acyclic face sets. A newly required separator is contained in the end bag and stays a legal prescription in the subtree. All ancestral required tetrahedra remain in the recursive output; only the tetrahedron temporary for the current cut is removed when absent from its current input. If a deeper separator is an inherited required tetrahedron, it enters the already-prescribed case and is retained. A completed side is a full integral basis and remains one after changing its apex; subsequent cuts do not require compatibility of independently chosen local apex coordinates."
+    },
+    {
+      "subject": "Empty separator, extra vertices and optional one-chart proof",
+      "judgment": "For disjoint sides select p on side one and q on side two. Side-one pivot rows omit p; side-two pivot rows omit q and all are global rows since side two omits p. The old-square submatrix is block diagonal on these disjoint pivot rows. New cone columns have unit entries only at nonpivot rows, so they cannot duplicate a selected local column. Extra vertices use the same coordinate extension. When an ordering introduces at most three old vertices per bag, choosing the local apex in that overlap ensures every new pivot row includes a new vertex and hence vanishes on all earlier columns, giving the separate block triangular argument."
+    },
+    {
+      "subject": "Canonical conclusion",
+      "judgment": "The final full-2-skeleton complex contains all old lower faces, including any spanning multiple bags, and retains each prescribed old tetrahedron. An integral basis of the 2-cycle lattice gives vanishing H2 and H3; the complete 2-skeleton on the original vertices gives reduced H0=H1=0. An existing old tetrahedron guarantees exact dimension three for the stated theorem. The ground-set convention in tiny induction cases needs no positive dimension there."
+    }
+  ],
+  "independent_example_check": {
+    "script": "work/mo364725/general-phase3/bag-review/check_integral_chains.py",
+    "script_sha256": "9666d62463a525ab79a83c743d2779cd54da58ccb17e2926f739b179534dd3f5",
+    "results": "work/mo364725/general-phase3/bag-review/integral-chain-results.json",
+    "results_sha256": "fdcbe48195bc1dfbb7fc2f0254ce54a5f79bddec5555172ed3f7fefb1037be75",
+    "method": "Reconstructed both complexes from certificate faces and independently rebuilt prescriptions, checked every codimension-one inclusion, containment and all 27 actual cone additions. Calculated integer Smith normal forms of all eight augmented boundary matrices. Every nonzero invariant factor is one; successive compositions vanish and ranks are complementary, proving exact integral chains independent of the original checker.",
+    "X_unit_smith_ranks": [
+      1,
+      8,
+      28,
+      29
+    ],
+    "Y_unit_smith_ranks": [
+      1,
+      8,
+      28,
+      56
+    ],
+    "chart_determinants": {
+      "X": [
+        1,
+        1
+      ],
+      "Y": [
+        1,
+        -1
+      ]
+    },
+    "separator_rank_tests": {
+      "left_before_after": [
+        10,
+        10
+      ],
+      "right_before_after": [
+        19,
+        20
+      ]
+    },
+    "f_vectors": {
+      "X": [
+        9,
+        36,
+        57,
+        29
+      ],
+      "Y": [
+        9,
+        36,
+        84,
+        56
+      ]
+    }
+  },
+  "scope": "Specific ordinary theorem in dimension three with hypotheses on tetrahedron support. The work supplies an actual old-vertex full-2-skeleton completion for this class. The general original remains open and no official or Lean verdict is asserted."
+}

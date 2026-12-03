@@ -1,0 +1,51 @@
+{
+  "source": "work/mo364725/general-phase3/theory/ARTICULATION-SURFACE.md",
+  "source_sha256": "187eb058224dbe6788c461a7e21b61e46e0e9561a6f19a774a6593e398338344",
+  "reviewed_at": "2026-12-03T19:49:27.377837+00:00",
+  "reviewer_id": "artifact_ready",
+  "relationship": "I previously independently reviewed the signed sweep. I did not author this articulation theorem and did not supply the geometric interface argument.",
+  "verdict": "pass under the stated absolute and relative hypotheses",
+  "mathematical_blockers": [],
+  "required_corrections": [],
+  "review": [
+    {
+      "topic": "Relative homology and component count",
+      "finding": "With A=X and L empty in the absolute case, or A the deletion and L the link of an existing vertex, H3(A,L) and H2(A,L) vanish over Z and F2. In the latter case (A,L) has the same simplicial relative chains as (X,star_X(v)); the closed star and X are integrally acyclic. The free, finite chain complexes give mod-two acyclicity. In the triple (A,B,L), boundary therefore identifies the regular-row kernel with Z2(B,L). Every anchored component contributes zero, every coherent unanchored component contributes one sign vector integrally, and every unanchored component contributes one over F2. Disjoint surface edge supports imply splitting of the degree-two cycle modules even when vertices coincide. Exactly s coherent components and one noncoherent component follow for s orientable surfaces and one nonorientable surface."
+    },
+    {
+      "topic": "Graph blocks and actual interfaces",
+      "finding": "The regular tetrahedral incidence graph is simple, since distinct genuine tetrahedra share at most a single face. Its unique negative-cycle block U is 2-vertex-connected with at least three vertices. A component outside U attached at two distinct U vertices would give an external ear enlarging U. Hence every outside component attaches at just one t; a cluster contains no unbalanced cycle, is connected, and admits consistent signs normalized at t. Internal degree-two triangle contributions cancel. Edge cuts between clusters are precisely U edges and their selected faces all lie on t. Anchors are absent on G, and relative L triangles vanish. A vertex of U has 2, 3 or 4 such interfaces. No purity or three-manifold assumption is needed."
+    },
+    {
+      "topic": "Tetrahedron boundary and branch surfaces",
+      "finding": "Any two selected, consistently oriented tetrahedron facets form a disk with a simple 4-edge boundary. Three form the complementary triangular disk, and all four have zero boundary. The oriented boundary has no proper nonempty edge-subchain that is a cycle. In the absolute case every nonzero edge of J must occur in the branch locus. Each surface restriction of b_t has an absolute cycle as boundary; edge-disjointness rules out cancellation across surfaces. Thus all of J belongs to a single surface, or the boundary on a given surface vanishes. The 11 possible facet subsets were independently checked."
+    },
+    {
+      "topic": "Relative rows and the link",
+      "finding": "The absolute and relative interface statements must be distinguished. A relative cluster identity holds modulo C2(L). For each S_i, no edge lies in L, and its edges occur on no other S_j. Thus on those edges the absolute boundary of b_t restricted to S_i is exactly the signed restriction of -J. This is an absolute cycle, including at shared vertices, which forces that restriction to be all of J or empty. When J lies entirely in L, N sees the latter case. The calculation does not assume all of J survives modulo L. Dropping the no-edge-in-L premise would invalidate this argument."
+    },
+    {
+      "topic": "Integral filling on N",
+      "finding": "Across every edge away from J, integer coefficients of an integral 2-chain have equal magnitude and opposite induced edge signs. Within each connected component of the surface cut along a simplicial embedded circle, the face dual through such edges is connected, since paths can avoid vertices. Nonzero coefficient therefore orients that component. When the cut is connected, both contributions at each edge of J have the same magnitude and sum to zero or twice that magnitude. They cannot give a unit boundary. When the curve separates, the two complementary components have one boundary circle each. If both were orientable their orientations could be chosen to glue, contradicting that N is nonorientable. The nonorientable side has coefficient zero, and the unit boundary forces magnitude one on the other side. If the restricted boundary is zero, H2(N;Z)=0 and absence of 3-faces on N forces the chain itself to vanish."
+    },
+    {
+      "topic": "Parity and actual row minor",
+      "finding": "Over Z, boundaries of the s coherent component sign vectors form a lattice basis of the integral branch cycles. These vanish on N and reduce to a basis of the orientable summands over F2 because the orientable fundamental cycles evaluate as signs on selected surface triangles. The indicator of G completes the mod-two basis and has nonzero coordinate on every triangle f of N. Thus the cluster coefficients on f each have magnitude at most one and have odd total. The signed sweep on U produces a connected satisfied tree and a signed sum of magnitude one. Combining that tree with the cluster trees selects actual dual-edge rows. Eliminating them and the anchored trees leaves a block triangular branch minor: a unimodular s-by-s coherent matrix on representative orientable triangles, zero beneath those columns on f, and a final entry of magnitude one. Tree elimination is integral and unimodular, so these are original rows forming a full-column unit minor."
+    },
+    {
+      "topic": "Conclusions and scope",
+      "finding": "The absolute minor implies an acyclic spanning 2-tree on the full old 1-skeleton by deleting the selected triangular rows and all tetrahedra; the relative chain complex of that deletion has only the square unit matrix and is acyclic. For the same-vertex completion conclusion, a fixed-apex relative unit minor is separately required and is proved under the explicit relative premises. Projection of ambient integral 2-cycles onto triangles avoiding the apex has the boundaries of apex cones as an integral basis. Restore old apex pivots, use the unit relative minor and adjoin apex cones for all remaining basis coordinates. With the complete 2-skeleton this gives vanishing reduced homology in every degree, retains old facets and exact dimension three, and uses no new vertex. An absolute spanning tree alone does not establish this fixed-apex conclusion."
+    }
+  ],
+  "scope_limits": [
+    "Genuine finite simplicial complexes and genuine closed connected triangulated branch surfaces are essential for this proof. There is one nonorientable surface and just one unbalanced block in its corresponding component. Negative loops and arbitrary weighted graphs are outside the signed-sweep hypotheses.",
+    "The relative theorem requires the branch triangles to form actual closed surfaces in the deletion with pairwise edge-disjoint supports and no surface edge killed in the link. A general relative mod-two cycle or an arbitrary branch locus does not supply those hypotheses.",
+    "This is an ordinary proof review, not a Lean or official root-problem verdict. No original-problem claim, public mutation or extra Lean build."
+  ],
+  "prior_sources": {
+    "work/mo364725/theory/BRANCH-LOCUS-CONE-CHART.md": "2ee468179607ee9461b6f503631c2c40eaa07534a180b57ca9b75e3d4c65e55a",
+    "work/mo364725/theory/BRANCH-LOCUS-TORSION.md": "a32fcecaddb25e22c053fffe32138b01c4a9c2e189709a83639504711cb9ec44",
+    "work/mo364725/theory/NONORIENTABLE-SWEEP.md": "e1e3162174d8cbc8affeed8c9f3253ffc6059d793fa12ec74df227fe615a36cb"
+  },
+  "tetrahedron_check_sha256": "110376c77aa99583c5a70d50ecbc898aba8122637c001e1d0e932edc3da8de3b"
+}

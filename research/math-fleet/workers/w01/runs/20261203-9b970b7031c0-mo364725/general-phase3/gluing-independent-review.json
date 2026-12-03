@@ -1,0 +1,69 @@
+{
+  "as_of_utc": "2026-12-03T19:54:40.054720+00:00",
+  "verdict": "PASS, independent source, mathematical and recorded compilation audit",
+  "reviewer": "canonical_live",
+  "author": "artifact_ready",
+  "independence": "Reviewer proposed the underlying Mayer–Vietoris application during earlier H1 planning. Reviewer did not author this module, its signed algebra, either runner, or the recorded compiler execution. No new Lean run was performed for this audit.",
+  "source": "work/mo364725/general-phase3/gluing/checkpoint-f100d646632a/Gluing.lean",
+  "source_sha256": "f100d646632a7f265e223a82df7bcb8645966262f749f1e864894513689f167a",
+  "source_bytes": 7869,
+  "frozen_manifest_sha256": "e4394f971fce5f41ca58760cfafd1ea51bf54bf7b9b8a3c54c9a6110e9dba68d",
+  "manifest_file_hashes_verified": 8,
+  "prerequisites": {
+    "canonical_statement_git_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+    "six_definition_block_is_exact_contiguous_byte_slice": [
+      "IsComplex",
+      "HasDim",
+      "sgn",
+      "bd",
+      "IsChain",
+      "Acyclic"
+    ],
+    "accepted_R1_sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+    "byte_matching_accepted_R1_theorems": [
+      "bd_add_mul",
+      "sgn_self_insert",
+      "sgn_insert_before",
+      "sgn_insert_after",
+      "sgn_square",
+      "bd_bd",
+      "bd_unit_support",
+      "bd_unit_insert",
+      "bd_at_free",
+      "acyclic_free_pair"
+    ]
+  },
+  "reduced_integral_semantics": {
+    "forward_gluing": "For a union cycle choose x+y=z with separate supports. In positive degree, bd x=−bd y is an intersection cycle by bd_bd, so fill with e there. In degree zero the weight bd x ∅ times the common singleton has exactly the correct augmentation. Fill x−e and y+e in their respective domains. The explicit shared singleton is essential in degree zero.",
+    "reverse_gluing": "For an intersection cycle z, separately fill by u,v. Fill u−v in the union, split the filling as x+y, and use u−bd x=v+bd y as a common supported filling of z. This direction works without assuming an intersection vertex.",
+    "dimension_and_closure": "The upper dimension bound is needed for both pieces and the lower dimension witness comes from A. Nonempty-subset closure follows on each piece. There is no claim that arbitrary gluing preserves acyclicity."
+  },
+  "raw_receipt_sha256": "6e4bbcd7884a4022b6043c29723f45efa05595c158d40f690ad5777bc4b6745c",
+  "raw_log_sha256": "12d01d3ab59f0f839fb40bdf02e9bab1c03eee4014dab68f28598c40412cbf9e",
+  "recorded_run_utc": "2026-12-03T19:45:11.016990+00:00",
+  "recorded_lean_exit": 0,
+  "recorded_warnings": [],
+  "axioms_on_each_export": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorems": [
+    "acyclic_union_of_inter",
+    "acyclic_inter_of_union",
+    "acyclic_union_iff_inter",
+    "isComplex_union",
+    "hasDim_union_of_card_le"
+  ],
+  "runtime_as_recorded": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "Lean_version": "4.33.1",
+    "Lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "strict_flags_found_in_runner": [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "scope": "Frozen local separate-module run with focused Mathlib imports and exact definition/helper bodies; neither hosted checker acceptance nor a solution to the original conjecture."
+}

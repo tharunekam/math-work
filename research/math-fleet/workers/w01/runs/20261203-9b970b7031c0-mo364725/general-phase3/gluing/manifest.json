@@ -1,0 +1,47 @@
+{
+  "source_sha256": "f100d646632a7f265e223a82df7bcb8645966262f749f1e864894513689f167a",
+  "source_bytes": 7869,
+  "frozen_at": "2026-12-03T19:45:51.201470+00:00",
+  "source_file": "Gluing.lean",
+  "scope": "Foundational integral reduced chain gluing. Applies in all dimensions to finite complexes on a common Fin m; no unrestricted MO364725 conclusion or hosted submission.",
+  "statement_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+  "canonical_definition_block_byte_match": true,
+  "accepted_R1_sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+  "accepted_R1_helper_bodies_byte_match": true,
+  "pinned_runtime": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "Lean_version": "4.33.1",
+    "Lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "strict_flags": [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "result": {
+    "exit": 0,
+    "warnings": [],
+    "declared_theorems": 5,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_notes": [
+    "The union-to-intersection direction needs no common vertex. Fill a common cycle on each side, fill the difference on the union, and split that last filling into chains on A and B. Subtracting its A boundary makes a filling supported on both.",
+    "In the reverse direction a union cycle is split into chains x and y. Their boundaries cancel. In positive degree their common boundary is a cycle on the intersection and fills there. In degree zero the augmentation of x is represented by the corresponding multiple of the common vertex. This gives cycles on each side, which fill independently.",
+    "Closure of the union follows from closure on each side. Its dimension stays exactly n when A has dimension n and every B face has at most n+1 vertices. All old vertices are preserved by inclusion."
+  ],
+  "reproduction": "check.py is the original strict runner. reproduce.sh uses the exact bundled prerequisites. Distribution assumes it is run from the existing pinned Lean workspace.",
+  "files": {
+    "Gluing.lean": "f100d646632a7f265e223a82df7bcb8645966262f749f1e864894513689f167a",
+    "check.py": "dba87432f86a3cc6e3fff2653c0aaacf2e42da0b1251901dd509bc70143792f4",
+    "prerequisites/OMAReductions/R_mo_364725_R1.lean": "4dc8351a7e0515f0111e63daf39a5f9b421d0a6ecc2070612fdaadf98cb38742",
+    "prerequisites/OMAStatements/S_mo_364725.lean": "95852201fc7ab78054cfbf5f0d7a24b5774d5d0d9a42c481ce2efa591ba7fbd7",
+    "receipt.json": "6e4bbcd7884a4022b6043c29723f45efa05595c158d40f690ad5777bc4b6745c",
+    "reproduce.sh": "184b956ed88b235a595cd1f28e4ffb87f1f8fc415939f1e5589f8ad0d42674b4",
+    "separate.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "separate.log": "12d01d3ab59f0f839fb40bdf02e9bab1c03eee4014dab68f28598c40412cbf9e"
+  }
+}
