@@ -3,9 +3,9 @@
   "worker_id": "w08",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w08",
-  "updated_at": "2026-12-03T10:19:56.189126+00:00",
+  "updated_at": "2026-12-03T10:27:54.975381+00:00",
   "active_target": "mo-353150",
-  "status": "proof_implementation_in_progress",
+  "status": "official_checked_pending_canonical_publication",
   "active_run": {
     "expires_at": "2026-12-03T11:47:39Z",
     "heartbeat_at": "2026-12-03T10:17:39Z",
@@ -21,10 +21,10 @@
     "scope": "All three degree-three integer polynomial identities in OMA.S_mo_353150.main for the row, hook, and column shapes."
   },
   "previous_checkpoint": {
-    "commit": "285cdc986d9d29e6363a9d521a31148c9e72fdee",
+    "commit": "007ca99b9fd138e9a2ebdf36d6d017ec0ddf078a",
     "path": "research/math-fleet/workers/w08/STATE.json",
-    "preserved_exact_blob": "56d80667c1849f67e282debc0ddf0e852bd58ff0",
-    "history": "research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/history/previous-STATE-285cdc98.json"
+    "preserved_exact_blob": "e771d35f55abb6fbdf90b7c9df75650c50f8d0fe",
+    "history": "research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/history/previous-STATE-007ca99b.json"
   },
   "completed_results": [
     {
@@ -583,12 +583,25 @@
       "lease_held": false,
       "release_record_commit": "c324ce5e3211b3bdb7c674fe67535d13c105c450",
       "released_at": "2026-12-03T10:17:32Z"
+    },
+    {
+      "target": "mo-353150",
+      "stage": "official_checked",
+      "publication_status": "pending",
+      "scope": "complete registered degree-three theorem",
+      "local_proof_head": "b6c4da031fd47a4ec8e3dde0f5e89e751882752a",
+      "proof_sha256": "440e3a8f7970d70b75c3d6d4c6fe2a6df6ab3edb7a0fea59a15047bc37a7ebe3",
+      "verdict_path": "research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/verdict.json",
+      "publisher_marker": "research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/publisher-ready.json",
+      "control_lease": "held until coordinator transition",
+      "canonical_pr": null,
+      "canonical_merged": false
     }
   ],
   "run_record": "research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150",
   "evidence": {
     "target": "mo-353150",
-    "stage": "proof_implementation_in_progress",
+    "stage": "official_checked",
     "source": "Per Alexandersson, Schur positive expression involving border-strip tableaux",
     "source_url": "https://mathoverflow.net/questions/353150/schur-positive-expression-involving-border-strip-tableaux",
     "scope": "All three degree-three integer polynomial identities in OMA.S_mo_353150.main for the row, hook, and column shapes.",
@@ -617,14 +630,26 @@
       "worker": "w08",
       "worker_generation": 11
     },
-    "proof_archived": false,
-    "official_verdict_observed": false,
+    "proof_archived": true,
+    "official_verdict_observed": true,
     "canonical_submission_pr": null,
     "canonical_merged": false,
     "run_progress": "research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/progress.json",
-    "transition_receipt": "research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/handoff-transitions-20261203T1017Z.json"
+    "transition_receipt": "research/math-fleet/workers/w08/runs/20261203T101739Z-mo353150/handoff-transitions-20261203T1017Z.json",
+    "local_check": {
+      "head": "b6c4da031fd47a4ec8e3dde0f5e89e751882752a",
+      "proof_sha256": "440e3a8f7970d70b75c3d6d4c6fe2a6df6ab3edb7a0fea59a15047bc37a7ebe3",
+      "accepted_at": "2026-12-03T10:24:00.869866+00:00",
+      "exit_code": 0,
+      "verdict_path": "verdict.json",
+      "command_execution_path": "checks/attempt-02/execution.json",
+      "independent_review_path": "independent-proof-review.json",
+      "publisher_marker": "publisher-ready.json"
+    },
+    "internal_target_status": "held; root coordinator will record and release after verifying this archive",
+    "publication_status": "pending"
   },
-  "next_action": "Implement and check the complete registered degree-three proof, obtain independent review, and reconcile A354457 with the designated CLI publisher.",
+  "next_action": "The root coordinator will verify the archived bytes, record official_checked in CONTROL, and release the held target for the CLI publisher. Canonical publication of mo-353150 and the A354457 handoff remain pending.",
   "repository": "tharunekam/math-work",
   "historical_results_note": "Pre-existing result entries are preserved as historical records. A fork merge or research merge is not canonical acceptance; this run claims no new canonical merge."
 }
