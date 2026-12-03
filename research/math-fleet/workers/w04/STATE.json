@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-12-03T09:20:59Z",
-  "status": "checkpoint32_hosted_verification_trigger_requested",
+  "updated_at": "2026-12-03T09:36:40Z",
+  "status": "largest_leaf_kernel_computation_investigation",
   "active_run": {
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
     "worker_generation": 9,
@@ -482,7 +482,7 @@
       }
     }
   },
-  "next_action": "Collect the new isolated hosted full checker result. Independently isolate the largest leaf's 11-state chain and prepare explicit noncomputable state definitions to reduce native compilation work. No submission before a genuine full accepted verdict.",
+  "next_action": "Test a kernel-checked literal state for the largest residual leaf to remove repeated symbolic state expansion. No full accepted verdict exists, and no unchecked submission or publisher-ready marker is authorized.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -752,45 +752,7 @@
     "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/publisher-batch-collision-review.json",
     "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/publisher-batch-added-paths.txt"
   ],
-  "verification_pending": {
-    "schema_version": 1,
-    "owner": "w04",
-    "artifact_kind": "helper",
-    "target_context": "Erdos1160.erdos_1160.variants.sum.R3.H1",
-    "status": "verification_pending",
-    "source": {
-      "repository": "tharunekam/open-math-agents",
-      "commit": "bf238e0d61788efe93a70c0d25fb124d569f1b10",
-      "path": "research/hourly-lean/erdos1160/DeficitFromUniformBound.lean",
-      "git_blob": "fd07ca85d08606dcb7cda545b92129b973a4c3ce",
-      "sha256": "3e30cbe98d3872f01804b6757d74fdfb37e27eccf30ecbd421d368913c37a717",
-      "bytes": 3985
-    },
-    "copy_path": "research/math-fleet/workers/w04/runs/20261130T0314Z/DeficitFromUniformBound.lean",
-    "guard_suffix": "research/math-fleet/workers/w04/runs/20261130T0314Z/GuardSuffix.lean",
-    "statements": [
-      "Hourly1160.budget",
-      "Hourly1160.prime_power_deficit",
-      "Hourly1160.largeDeficit_from_uniform"
-    ],
-    "source_unchanged": true,
-    "scope": "conditional arithmetic only; not catalog H1",
-    "checks": {
-      "lean": "not_run",
-      "official": "not_applicable_helper",
-      "independent_review": "not_obtained"
-    },
-    "executor": "w10 or another verified executor under runtime lock",
-    "deduplicate_by_sha256": true,
-    "upstream_main": "cf42552a65929b791aeb60a44916425a14b0cf60",
-    "pins": {
-      "lean": "4.33.1",
-      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-      "must_refresh": true
-    },
-    "next_action": "Check unchanged artifact and guarded suffix once if not previously verified. Do not dispatch as an official exact-target proof."
-  },
+  "verification_pending": true,
   "last_run": {
     "run_id": "w04-enum-reconcile-cdaf821bc3824f6fbf3c6c7ec0ecfd40",
     "worker_generation": 2,
@@ -1189,11 +1151,11 @@
   "current_work": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
     "stage": "research",
-    "scope": "Exact H4 candidate with identical proof bodies and search data; private residual proof declarations serialize expensive kernel calculations. Official verification is running.",
-    "candidate_head": "e7d025ae63cf2ec7569b5d99e8796ae22e57fcde",
-    "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
-    "proof_git_blob": "0434864c5692b5a7714f6c5d5cbea7074c8e390f",
-    "proof_bytes": 517677,
+    "scope": "Exact H4 candidate. Explicit noncomputable state declarations and private alpha-renaming preserve all mathematical data and proof bodies. The largest residual kernel computation remains unchecked.",
+    "candidate_head": null,
+    "proof_sha256": "e6675e6a4322af9ba3d70f816b3408c3a838c98f356e14f626a49e965e66f695",
+    "proof_git_blob": "7b5bc1e20dd2fa45dbc2ba0c7780214f044a9946",
+    "proof_bytes": 523969,
     "original_run": 46758988346,
     "original_outcome": "runner_shutdown_exit143_no_mathematical_verdict_no_artifact",
     "retry_count": 1,
@@ -1206,46 +1168,15 @@
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
-    "next_action": "Collect the new isolated hosted full checker result. Independently isolate the largest leaf's 11-state chain and prepare explicit noncomputable state definitions to reduce native compilation work. No submission before a genuine full accepted verdict.",
+    "next_action": "Test a kernel-checked literal state for the largest residual leaf to remove repeated symbolic state expansion. No full accepted verdict exists, and no unchecked submission or publisher-ready marker is authorized.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
     "retry_status_checked_at": "2026-12-03T06:40:00Z",
     "independent_review": {
       "status": "source_equivalence_pass_subject_to_kernel_check",
       "reviewer": "/root/publication_audit",
-      "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
-      "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/source-equivalence.json",
-      "transition_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/default-kill-and-serial-transition.json"
-    },
-    "stable_local_check": {
-      "status": "finished",
-      "started_at": "2026-12-03T08:43:10.013525+00:00",
-      "checker_main": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
-      "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
-      "standard_deadlines_unchanged": true,
-      "candidate_started": true,
-      "last_observed_progress": {
-        "event": "progress",
-        "at": "2026-12-03T08:48:40.108894+00:00",
-        "elapsed_seconds": 330.1,
-        "submission_started": true,
-        "compiled_reduction_count": 4,
-        "process_count": 5,
-        "rss_sum_kib": 4210976,
-        "cpu_seconds": 147.49
-      },
-      "run_receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-run.json",
-      "progress_journal": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-progress.jsonl",
-      "verdict": "rejected",
-      "exit_code": 1,
-      "external_bash_trace": true,
-      "finished_at": "2026-12-03T08:48:59.542117+00:00",
-      "candidate_compiler_exit_code": 137,
-      "reason": "does not compile",
-      "elapsed_seconds": 349.528,
-      "verdict_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-verdict.json",
-      "verdict_sha256": "14af29b3aa3bda80a8db95c01a84d35f2fc50d4b11033b4c76cb773faa585e50",
-      "trace_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-bash-trace.log",
-      "trace_sha256": "97554b8aaefd07f48c150fa0fa34f865ca71cc7c6c9c6011e6a7261dcd35ae14"
+      "proof_sha256": "e6675e6a4322af9ba3d70f816b3408c3a838c98f356e14f626a49e965e66f695",
+      "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/noncomputable-states-v1/source-equivalence.json",
+      "source_equivalence_sha256": "11bab36841a019614c012fbbb8608924205a46b108828f8101c4e0b34d64c53c"
     },
     "preparation_run": {
       "exit_code": 2,
@@ -1270,7 +1201,7 @@
       "receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt2-cached-interruption.json"
     },
     "hosted_check": {
-      "status": "trigger_requested",
+      "status": "finished_infrastructure_interruption",
       "proof_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
       "source_commit": "b3d08173145fb6d36ff9e4aac19d74f7dc9d58fa",
       "source_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1",
@@ -1282,9 +1213,20 @@
       "review_sha256": "a75699c9816f97edd1d29a0c5631711a9a23a935abcbdc99984afa1f58577041",
       "checker_commit": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
       "official_deadlines_unchanged": true,
-      "run_id": null,
+      "run_id": 47075150821,
       "accepted": false,
-      "reason": "Full original and serial candidates plus checkpointed largest-leaf local probes terminate137. Check the materially changed source in an isolated hosted runtime using unchanged official gates."
+      "reason": "Runner received shutdown signal; preservation/upload steps skipped; no artifact or proof verdict.",
+      "job_id": 144144327608,
+      "workflow_commit": "2f0978b93c0968e150bf093f0b06e99714962259",
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47075150821",
+      "exit_code": 143,
+      "finished_at": "2026-12-03T09:28:21Z",
+      "artifacts": [],
+      "official_verdict": null,
+      "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/hosted/run-47075150821/run.json",
+      "receipt_sha256": "8f52623b012aa026cf0b252819090e67ba3f63ffd849bf1156a542b9105c648c",
+      "log_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/hosted/run-47075150821/runner.log",
+      "log_sha256": "f81d811da9a73b037386d94aff4320cd5caf529eb9318ff395c1ef0919d213f6"
     },
     "runtime_preparation": {
       "kind": "canonical_runtime_prerequisite_preparation",
@@ -1436,7 +1378,7 @@
         "sha256": "e7747fcf09dead30028a75f8979b6cc1df880bebb8d35ef7498f550ef6277f45"
       }
     },
-    "candidate_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+    "candidate_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/noncomputable-states-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
     "native_replay_source_transition": {
       "original_replay_proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
       "active_proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
@@ -1465,13 +1407,17 @@
     },
     "pending_candidate": {
       "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
-      "proof_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
-      "proof_git_blob": "ef06d5bf5ad061cbefcb36ef73e05da52a9ca77a",
-      "proof_bytes": 523899,
-      "status": "static_lint_passed_largest_leaf_pilot_running",
+      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/noncomputable-states-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+      "proof_sha256": "e6675e6a4322af9ba3d70f816b3408c3a838c98f356e14f626a49e965e66f695",
+      "proof_git_blob": "7b5bc1e20dd2fa45dbc2ba0c7780214f044a9946",
+      "proof_bytes": 523969,
+      "head_sha": null,
+      "status": "static_lint_passed_largest_leaf_pilot_exit137",
       "official_accepted": false,
-      "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/source-equivalence.json"
+      "kernel_checked": false,
+      "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/noncomputable-states-v1/source-equivalence.json",
+      "source_equivalence_sha256": "11bab36841a019614c012fbbb8608924205a46b108828f8101c4e0b34d64c53c",
+      "archive_commit_pending_readback": true
     },
     "largest_leaf_pilot": {
       "status": "finished",
@@ -1566,6 +1512,240 @@
       },
       "scope": "one_largest_residual_leaf_not_full_H4",
       "official_verdict": null
+    },
+    "previous_official_check": {
+      "status": "finished",
+      "started_at": "2026-12-03T08:43:10.013525+00:00",
+      "checker_main": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+      "proof_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
+      "standard_deadlines_unchanged": true,
+      "candidate_started": true,
+      "last_observed_progress": {
+        "event": "progress",
+        "at": "2026-12-03T08:48:40.108894+00:00",
+        "elapsed_seconds": 330.1,
+        "submission_started": true,
+        "compiled_reduction_count": 4,
+        "process_count": 5,
+        "rss_sum_kib": 4210976,
+        "cpu_seconds": 147.49
+      },
+      "run_receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-run.json",
+      "progress_journal": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-progress.jsonl",
+      "verdict": "rejected",
+      "exit_code": 1,
+      "external_bash_trace": true,
+      "finished_at": "2026-12-03T08:48:59.542117+00:00",
+      "candidate_compiler_exit_code": 137,
+      "reason": "does not compile",
+      "elapsed_seconds": 349.528,
+      "verdict_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-verdict.json",
+      "verdict_sha256": "14af29b3aa3bda80a8db95c01a84d35f2fc50d4b11033b4c76cb773faa585e50",
+      "trace_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/serial-v1/attempt5-serial-bash-trace.log",
+      "trace_sha256": "97554b8aaefd07f48c150fa0fa34f865ca71cc7c6c9c6011e6a7261dcd35ae14"
+    },
+    "noncomputable_largest_leaf_pilot": {
+      "kind": "noncomputable_state_largest_residual_leaf_not_full_H4",
+      "target_context": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+      "pilot_source_sha256": "aa981c7ab6ab4cf48f1a2107f7015bc2a1103f8219035b54f2caa426903b625c",
+      "pilot_source_bytes": 125869,
+      "full_candidate_sha256": "e6675e6a4322af9ba3d70f816b3408c3a838c98f356e14f626a49e965e66f695",
+      "leaf": "c117_84",
+      "native_search_nodes": 79298,
+      "state_definitions": 1336,
+      "state_native_codegen_suppressed_by_explicit_modifiers": true,
+      "stdio_line_buffered_for_diagnostics": true,
+      "full_H4_proof_compiled": false,
+      "guarded_source_sha256": "aa981c7ab6ab4cf48f1a2107f7015bc2a1103f8219035b54f2caa426903b625c",
+      "guarded_source_bytes": 125869,
+      "root_guard": "helper-only c117_84 : Closed z84",
+      "audit_marker_sha256": "1a234d3f96e5831ff49da2e32bfd7d32c7c7d799a4faab20bd9001d60e649f4f",
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "timeout",
+        "1800",
+        "lake",
+        "env",
+        "lean",
+        "--json",
+        "--profile",
+        "H4NoncomputableStatesLeaf117_84.lean"
+      ],
+      "working_directory": "/workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures",
+      "started_at": "2026-12-03T09:28:10.576137+00:00",
+      "scheduling": "default",
+      "kernel_trust_and_proof_source_unchanged": true,
+      "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+      "script_sha256": "901dcae15c279b0ed67f9205f64d25fbd7ab2f58211fc4109c90c63b601c51f3",
+      "native_candidate_deadline_seconds": 1800,
+      "status": "finished",
+      "last_progress": {
+        "event": "progress",
+        "at": "2026-12-03T09:30:10.584018+00:00",
+        "elapsed_seconds": 120.008,
+        "processes": [
+          {
+            "pid": 11,
+            "ppid": 10,
+            "cpu_ticks": 0,
+            "rss_kib": 768,
+            "threads": 1,
+            "state": "S",
+            "command": "timeout"
+          },
+          {
+            "pid": 12,
+            "ppid": 11,
+            "cpu_ticks": 173,
+            "rss_kib": 74844,
+            "threads": 3,
+            "state": "S",
+            "command": "lake"
+          },
+          {
+            "pid": 60,
+            "ppid": 12,
+            "cpu_ticks": 8704,
+            "rss_kib": 6569112,
+            "threads": 13,
+            "state": "S",
+            "command": "lean"
+          }
+        ],
+        "rss_sum_kib": 6644724,
+        "cpu_seconds": 88.77,
+        "stdout_bytes": 22724,
+        "stderr_bytes": 18
+      },
+      "finished_at": "2026-12-03T09:30:15.268745+00:00",
+      "exit_code": 137,
+      "elapsed_seconds": 124.692,
+      "source_unchanged": true,
+      "guarded_source_unchanged": true,
+      "waited_children_maxrss_kib": 6756256,
+      "official_verdict": null,
+      "outputs": {
+        "stdout.jsonl": {
+          "bytes": 22724,
+          "sha256": "9996142d42328d61bfca49b88539438c4c85219f1da53b2a4ae8939f144f6467"
+        },
+        "stderr.log": {
+          "bytes": 18,
+          "sha256": "773a947e3ca6be5f299dc8d28eed97798ee79ede65dc21bdf154b6b8d419edf3"
+        },
+        "progress.jsonl": {
+          "bytes": 2393,
+          "sha256": "b9ce7545fa0028cba9a806e80556d4879e115e3d44ec130b13427dbc19649ba6"
+        }
+      },
+      "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/noncomputable-states-v1/pilot/diagnostic-noncomputable-largest-leaf-v1/run.json",
+      "all_state_checkpoints_emitted": true,
+      "source_review_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/noncomputable-states-v1/source-equivalence.json",
+      "full_H4_proof": false,
+      "official_accepted": false
+    },
+    "ancestry_only_pilot": {
+      "kind": "exact_ancestry_largest_residual_leaf_not_full_H4",
+      "target_context": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+      "pilot_source_sha256": "da9c1b0270f37f61984c7c241150258591b6eb3b59cb426e2f62c7fc009445ef",
+      "pilot_source_bytes": 47472,
+      "full_candidate_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
+      "leaf": "c117_84",
+      "native_search_nodes": 79298,
+      "state_definitions": 11,
+      "unrelated_state_definitions_omitted": 1325,
+      "stdio_line_buffered_for_diagnostics": true,
+      "full_H4_proof_compiled": false,
+      "guarded_source_sha256": "da9c1b0270f37f61984c7c241150258591b6eb3b59cb426e2f62c7fc009445ef",
+      "guarded_source_bytes": 47472,
+      "root_guard": "helper-only c117_84 : Closed t117_84",
+      "audit_marker_sha256": "9b435fc59bcfdc3c0a4e6cd007bf8929b7233136567fcc935a701e535013761c",
+      "command": [
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "timeout",
+        "1800",
+        "lake",
+        "env",
+        "lean",
+        "--json",
+        "--profile",
+        "-j1",
+        "H4AncestryOnlyLeaf117_84.lean"
+      ],
+      "working_directory": "/workspace/scratch/3a0c62df6bd8/lean-runtime/formal-conjectures",
+      "started_at": "2026-12-03T09:23:35.806386+00:00",
+      "scheduling": "one_thread_cli_diagnostic",
+      "kernel_trust_and_proof_source_unchanged": true,
+      "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+      "script_sha256": "f070cec9055a4e022360915e57950d8c9931e8199bd19ffe7fe4aced54538373",
+      "native_candidate_deadline_seconds": 1800,
+      "status": "finished",
+      "last_progress": {
+        "event": "progress",
+        "at": "2026-12-03T09:26:05.814551+00:00",
+        "elapsed_seconds": 150.008,
+        "processes": [
+          {
+            "pid": 11,
+            "ppid": 10,
+            "cpu_ticks": 1,
+            "rss_kib": 896,
+            "threads": 1,
+            "state": "S",
+            "command": "timeout"
+          },
+          {
+            "pid": 12,
+            "ppid": 11,
+            "cpu_ticks": 145,
+            "rss_kib": 74144,
+            "threads": 3,
+            "state": "S",
+            "command": "lake"
+          },
+          {
+            "pid": 60,
+            "ppid": 12,
+            "cpu_ticks": 9375,
+            "rss_kib": 6506492,
+            "threads": 6,
+            "state": "S",
+            "command": "lean"
+          }
+        ],
+        "rss_sum_kib": 6581532,
+        "cpu_seconds": 95.21,
+        "stdout_bytes": 7379,
+        "stderr_bytes": 18
+      },
+      "finished_at": "2026-12-03T09:26:13.458882+00:00",
+      "exit_code": 137,
+      "elapsed_seconds": 157.652,
+      "source_unchanged": true,
+      "guarded_source_unchanged": true,
+      "waited_children_maxrss_kib": 6603340,
+      "official_verdict": null,
+      "outputs": {
+        "stdout.jsonl": {
+          "bytes": 7379,
+          "sha256": "f49ccf8d20dfcb5e91f093766a3143b6f8be6216d1df5b8a5ec844678235b36e"
+        },
+        "stderr.log": {
+          "bytes": 18,
+          "sha256": "e69138a36475e1d9c48434b4aa19b30b8d7498dbea04c317e7886789e48afff2"
+        },
+        "progress.jsonl": {
+          "bytes": 2915,
+          "sha256": "4b7fa5422c3581b26f5e0458fca9843244a2e12d007cdc44fbfe6ed1e0a1c2ef"
+        }
+      },
+      "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/ancestry-v1/pilot/diagnostic-ancestry-largest-leaf-j1-v1/run.json",
+      "full_H4_proof": false,
+      "official_accepted": false
     }
   },
   "active_work": {
@@ -1952,14 +2132,17 @@
   },
   "latest_candidate": {
     "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-    "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
-    "proof_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
-    "proof_git_blob": "ef06d5bf5ad061cbefcb36ef73e05da52a9ca77a",
-    "proof_bytes": 523899,
-    "status": "static_lint_passed_largest_leaf_pilot_running",
+    "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/noncomputable-states-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+    "proof_sha256": "e6675e6a4322af9ba3d70f816b3408c3a838c98f356e14f626a49e965e66f695",
+    "proof_git_blob": "7b5bc1e20dd2fa45dbc2ba0c7780214f044a9946",
+    "proof_bytes": 523969,
+    "head_sha": null,
+    "status": "static_lint_passed_largest_leaf_pilot_exit137",
     "official_accepted": false,
-    "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/source-equivalence.json",
-    "head_sha": "b3d08173145fb6d36ff9e4aac19d74f7dc9d58fa"
+    "kernel_checked": false,
+    "source_equivalence_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/noncomputable-states-v1/source-equivalence.json",
+    "source_equivalence_sha256": "11bab36841a019614c012fbbb8608924205a46b108828f8101c4e0b34d64c53c",
+    "archive_commit_pending_readback": true
   },
   "frozen_h4": {
     "worker": "w04",
@@ -2032,7 +2215,7 @@
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
   "hosted_verification": {
-    "status": "trigger_requested",
+    "status": "finished_infrastructure_interruption",
     "proof_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
     "source_commit": "b3d08173145fb6d36ff9e4aac19d74f7dc9d58fa",
     "source_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1",
@@ -2044,9 +2227,20 @@
     "review_sha256": "a75699c9816f97edd1d29a0c5631711a9a23a935abcbdc99984afa1f58577041",
     "checker_commit": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
     "official_deadlines_unchanged": true,
-    "run_id": null,
+    "run_id": 47075150821,
     "accepted": false,
-    "reason": "Full original and serial candidates plus checkpointed largest-leaf local probes terminate137. Check the materially changed source in an isolated hosted runtime using unchanged official gates."
+    "reason": "Runner received shutdown signal; preservation/upload steps skipped; no artifact or proof verdict.",
+    "job_id": 144144327608,
+    "workflow_commit": "2f0978b93c0968e150bf093f0b06e99714962259",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47075150821",
+    "exit_code": 143,
+    "finished_at": "2026-12-03T09:28:21Z",
+    "artifacts": [],
+    "official_verdict": null,
+    "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/hosted/run-47075150821/run.json",
+    "receipt_sha256": "8f52623b012aa026cf0b252819090e67ba3f63ffd849bf1156a542b9105c648c",
+    "log_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/hosted/run-47075150821/runner.log",
+    "log_sha256": "f81d811da9a73b037386d94aff4320cd5caf529eb9318ff395c1ef0919d213f6"
   },
   "next_target_survey": {
     "status": "triage_only_no_claim_or_mathematical_work",

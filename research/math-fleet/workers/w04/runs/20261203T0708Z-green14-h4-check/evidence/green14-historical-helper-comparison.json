@@ -1,0 +1,104 @@
+{
+  "observed_at": "2026-12-03T09:16:08Z",
+  "scope": "Historical stand-alone check of one p=118 benchmark subtree. The helper reaches its initial State through s118_1025 and five extra choose operations. No Lean implementation, workflow or archived binary was executed for this review.",
+  "source_urls": {
+    "zip": "https://github.com/tharunekam/math-work/blob/3c309881c58b34ac939d521bb4b7633d93ee487e/research/math-fleet/workers/w04/runs/20261201T2227Z-h4-balanced-full-check/HELPER_BENCH_ARTIFACT.zip",
+    "binding_audit": "https://github.com/tharunekam/math-work/blob/3c309881c58b34ac939d521bb4b7633d93ee487e/research/math-fleet/workers/w04/runs/20261201T2227Z-h4-balanced-full-check/HELPER_BINDING_AUDIT.json"
+  },
+  "archive": {
+    "git_blob": "53471715009849af04090370463081195332dcce",
+    "bytes": 117720,
+    "sha256": "ade5e80899a91e218fc190113451d9c58cc13cbbc91847d5a18f7ed9734585d2",
+    "binding_audit_sha256": "4cecee9739cbbc892e356dbc43a5ab5b3439f016102bc98ee53891ca3b3af930",
+    "sha256sum_entries_verified": 35,
+    "action_run": 46756133496,
+    "workflow_commit": "ad8e52212c07196daf59915932c82867e32b6d40",
+    "artifact_id": 15546935601,
+    "overall_request_status": "rejected",
+    "official_checked": false
+  },
+  "current_sources": {
+    "original_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "serialized_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
+    "shared_prefix_before_private_def_mask117": {
+      "bytes": 46249,
+      "sha256": "fb855834bb1f1851c2480c423240435650eb533f26e7aaec217cdbb1ff630b8d"
+    },
+    "core_comparison": "The helper imports only Mathlib and has its own namespace. Current sources add the canonical reduction import, the transfer setup preceding board, and private declaration modifiers. Within board through conflictClosed, stripping leading private modifiers leaves exactly one changed declaration when comparing Kernel or Literal to the current core. The old bases declaration builds an Array by converting a List; current bases uses a direct array literal. The 15 hexadecimal elements and their spelling are identical. All other core text, including checkWith_sound, nextAction, nextAction_sound and conflictClosed, matches after that normalization.",
+    "normalized_differing_core_line_pairs": [
+      [
+        53,
+        53,
+        53,
+        53
+      ],
+      [
+        67,
+        67,
+        67,
+        67
+      ]
+    ],
+    "hex_array_length": 15
+  },
+  "variants": {
+    "kernel": {
+      "source_sha256": "d2a58bb3e5d3c99d8245fccdb04f630e6f8d8b12bdc9f130ac4ae0533f058bfe",
+      "assembled_sha256": "704d8d895bc0966d62a770f5ca685dbf32cf38a3349cfa58c53e92640debcdf7",
+      "compile_log_sha256": "3b8c069dbc36de4d8d053daf1a7736b5f7ec1728ea91acba382f8a67dfe68dd8",
+      "invocation_exit_code": 0,
+      "timed_out": false,
+      "configured_timeout_seconds": 600,
+      "audit_status": "kernel_checked",
+      "leaf": "theorem leaf : Closed benchmarkState :=\n  check_sound 218 benchmarkState 0 (by decide +kernel)",
+      "allowed_axioms_only": true
+    },
+    "cbv": {
+      "source_sha256": "16d262e8d2f21cf83777a11b9010d2b52d746d542994edd6119ad52fcda4f6b2",
+      "assembled_sha256": "dacc0612650e003343106336c6a5728cc83dda30b6279016c6fb4a08109b47f4",
+      "compile_log_sha256": "a2948f8a3a2043a238c78072af473a0b7a88683322a3024aeade1e528057d25d",
+      "invocation_exit_code": 1,
+      "timed_out": false,
+      "configured_timeout_seconds": 600,
+      "audit_status": "rejected",
+      "leaf": "theorem leaf : Closed benchmarkState :=\n  check_sound 218 benchmarkState 0 (by decide_cbv)",
+      "allowed_axioms_only": false
+    },
+    "literal": {
+      "source_sha256": "951129ef10acfa8efee8782d755f9cf3fa9a02e9bb1d81be73eabc876f044b7a",
+      "assembled_sha256": "a310e5946ee9fd5e099e5a990bede2a58bf2713dbf123d5ff67ef83dea31cda6",
+      "compile_log_sha256": "5680aac4bb4e4dd50c83ce8adc1fcdd3cf61d58c70e765c63a9703908f5dc8bb",
+      "invocation_exit_code": 0,
+      "timed_out": false,
+      "configured_timeout_seconds": 600,
+      "audit_status": "kernel_checked",
+      "leaf": "theorem leaf : Closed benchmarkState := by\n  have h : Closed snapshot := check_sound 218 snapshot 0 (by decide +kernel)\n  exact snapshot_eq ▸ h",
+      "allowed_axioms_only": true
+    },
+    "fastliteral": {
+      "source_sha256": "aeff7c52e89633329449c45ed3edfe9c67dca2ca113829c4bb4fabfef9428c7d",
+      "assembled_sha256": "12cc57f8c991278713628f1bf287eaf8b65ad95fb5b3be908b3623a765d74a45",
+      "compile_log_sha256": "d6a40bf5c6858a3eaeea47371c8197763a01f5062fc03f074c138867f0bf3fa4",
+      "invocation_exit_code": 0,
+      "timed_out": false,
+      "configured_timeout_seconds": 600,
+      "audit_status": "kernel_checked",
+      "leaf": "theorem leaf : Closed benchmarkState := by\n  have h : Closed snapshot := check_sound 218 snapshot 0 (by decide +kernel)\n  exact snapshot_eq ▸ h",
+      "allowed_axioms_only": true
+    }
+  },
+  "representation": {
+    "kernel": "Computes directly from benchmarkState = extra4, the nested choose/erase expression tree, with check_sound 218 benchmarkState 0.",
+    "literal": "Stores a concrete six-Nat hex snapshot. Kernel proves snapshot_eq : snapshot = benchmarkState, then proves Closed snapshot and transports it across snapshot_eq. It uses exactly the Kernel search function.",
+    "fastliteral": "Uses the same six literal Nat fields and the same equality/transport. Its nextAction evaluates selectedRow once, validates the row, computes remaining once, then branches directly to conflict/forced/splitAt/unknown without actionFromRow or fallback; nextAction_sound is also rewritten. All other generic core text is identical to the historical Kernel after substituting those two declarations.",
+    "snapshot_literal_sha256": "041d44c5c32ee047d703197b66458986f1dbf5730c8c73bb9060aa12687c1869",
+    "cbv": "The alternate cbv tactic failed with simp maximum number of steps exceeded. The two error-path axiom reports include sorryAx."
+  },
+  "performance_evidence": {
+    "exact_elapsed_time_recorded": false,
+    "per_variant_search_time_seconds": null,
+    "per_variant_peak_memory_bytes": null,
+    "logs": "Each passing invocation reports exit 0, timed_out false and a 600-second timeout. The compile logs give warnings and axiom reports. The separate import-build log contains only a success message. The archive provides no benchmark comparison for elapsed time or peak memory.",
+    "scope_limit": "A passing single-leaf result does not establish timing, memory, or acceptance for the current 79,298-node leaf. Current prefix check and largest-leaf diagnostic were separately run by the parent."
+  }
+}

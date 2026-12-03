@@ -1,0 +1,90 @@
+{
+  "reviewer": "/root/publication_audit",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "full_candidate_input_sha256": "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f",
+  "finding": "Section-only changes do not suppress code generation for the computational states. Conditional preparation of another full candidate/pilot was not warranted.",
+  "status": "section_hypothesis_contradicted_by_pinned_source",
+  "mechanism": {
+    "section": "Sets scope.isNoncomputable, copied into isNoncomputableSection. Existing computable definitions are still offered to compileDecl. The scope flag suppresses the compiler-error report for a failing ordinary definition, which can then be marked noncomputable.",
+    "declaration_modifier": "Individual noncomputable defs have computeKind=noncomputable. The shouldGenCodeFor predicate consults that flag and skips compileDecl. Ordinary kernel addDecl still applies.",
+    "space": "Applying the explicit modifier to 3,205 existing private State declaration headers adds 44,870 bytes, while the full candidate has 389 spare. Other edits would be needed.",
+    "proof_tactics": "All 1,727 decide +kernel sites take the kernel path (mkAuxLemma), with no +native, native_decide, #eval, evalTerm, run_tac, run_meta or bv_decide. The source uses standard proof tactics such as omega, simp, rw and ordinary decide. No source request executes a compiled local state function. This independent issue does not change the section behavior."
+  },
+  "isolated_temporary_lint": {
+    "bytes": 523925,
+    "sha256": "34152b765d3be8f5dc1719a48ffba711e4bff394837d6e14636cffb715390ee8",
+    "exit_code": 0,
+    "stdout_sha256": "7b345b99e9acb69e09e0b09fba467fe2ed23b8134e3e998db42d74fa7aa62612",
+    "full_target_registers": true
+  },
+  "observed_pilots": {
+    "diagnostic-checkpoint32-largest-leaf-j1-v1": {
+      "run_sha256": "994b0bb99c7f734d4c2d16095437486b8b9b587371608c6b41f8be8ccad500cd",
+      "raw_rc": 137,
+      "seconds": 156.81,
+      "last_complete_checkpoint_warning": "k6036",
+      "stdout_bytes": 20480,
+      "stderr": "import took 84.4s",
+      "no_leaf_marker_or_axiom_report": true
+    },
+    "diagnostic-checkpoint32-largest-leaf-v1": {
+      "run_sha256": "b4ee83daa5946b683403443eaeed3c2583308d9bacf37b7a7b0db87ef08b5c51",
+      "raw_rc": 137,
+      "seconds": 281.394,
+      "last_complete_checkpoint_warning": "k6036",
+      "stdout_bytes": 20480,
+      "stderr": "import took 206s",
+      "no_leaf_marker_or_axiom_report": true
+    }
+  },
+  "possible_followup_diagnostic": {
+    "purpose": "Distinguish the 79,298-node kernel reduction itself from accumulation across 1,336 state definitions.",
+    "minimal_state_dependency_sequence_for_c117_84": [
+      0,
+      1,
+      25,
+      47,
+      48,
+      54,
+      60,
+      66,
+      74,
+      80,
+      84
+    ],
+    "excluded_unreferenced_states": 1325,
+    "scope": "This needs only the original common foundation, mask117, the 11 exact state definitions in order and the same leaf body and helper axiom check. The two existing pilot logs end after 37 completed checkpoint warnings; neither identifies the active declaration at termination."
+  },
+  "pinned_source_files": {
+    "Lean/Elab/Command/Scope.lean": {
+      "lines": "67–72",
+      "sha256": "1e3801241c52ab88e29492c639e04ce4e178b5d3131b89b230021dd51191cf61"
+    },
+    "Lean/Elab/BuiltinCommand.lean": {
+      "lines": "108–117",
+      "sha256": "8e609af80c82dda4e676a07563096a8787f2f37e02fd834bad2394eef1399829"
+    },
+    "Lean/Elab/Command.lean": {
+      "lines": "704",
+      "sha256": "144be283be181e428cada561e868552bef3d8af17354965e4cf96916074c3140"
+    },
+    "Lean/Elab/DeclModifiers.lean": {
+      "lines": "120–135,156–157,213–221",
+      "sha256": "9665a12a50dfb92b42f87759941bad09e9f7357f6042cd660c3795859c804749"
+    },
+    "Lean/Elab/PreDefinition/Basic.lean": {
+      "lines": "134–141,214–223",
+      "sha256": "46a2876ccbe1efc4cc491dc24658fea5e972544a64da888334fe2ffcc9c1a5c7"
+    },
+    "Lean/CoreM.lean": {
+      "lines": "730–750,751–765",
+      "sha256": "0e94919972c60e8f2bdc73ecc9845a745c9a3373fce4069b9e27ae52560c0a7a"
+    },
+    "Lean/Elab/Tactic/Decide.lean": {
+      "lines": "77–98,104–119",
+      "sha256": "99e84ce67778157e77d7261aa25b64ed72da16e9d1f60031cf2aa26f5ea6ee68"
+    }
+  },
+  "execution": "No Lean, full rerun, promotion or source changes."
+}
