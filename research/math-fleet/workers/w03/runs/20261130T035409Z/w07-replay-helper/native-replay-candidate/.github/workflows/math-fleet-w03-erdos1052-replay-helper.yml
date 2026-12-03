@@ -1,0 +1,167 @@
+name: math-fleet-w03-erdos1052-replay-helper
+run-name: "w03 helper check of Erdős 1052 replay repair · ${{ github.sha }}"
+
+on:
+  push:
+    branches: [research/math-fleet/w03]
+    paths:
+      - .github/workflows/math-fleet-w03-erdos1052-replay-helper.yml
+      - research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: math-fleet-helper-w03
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  replay-helper:
+    if: github.repository == 'tharunekam/open-math-agents' && github.ref == 'refs/heads/research/math-fleet/w03'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    env:
+      ELAN_HOME: ${{ github.workspace }}/.elan
+      OMA_FC: ${{ github.workspace }}/fc
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Checkout exact w03 helper request commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ github.sha }}
+          path: request
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/math-fleet-w03-erdos1052-replay-helper.yml
+            /research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py
+
+      - name: Checkout unchanged frozen verifier and runtime lock from the same repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8
+          path: control
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            research/math-fleet/verifier
+            research/math-fleet/tools
+
+      - name: Validate one-commit request and require an actual immutable source pin
+        id: request
+        run: python3 -I request/research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py validate
+
+      - name: Checkout exact reviewed candidate at its immutable w03 source commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.request.outputs.source_commit }}
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean
+
+      - name: Checkout unchanged official checker and registered reduction chain from the same repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: e191f84ed55c2358d609a1160837cbc1397e06bd
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+
+      - name: Fetch only the pinned public compilation dependency anonymously
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN GIT_ASKPASS SSH_ASKPASS GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+          git init --quiet fc
+          git -C fc remote add origin https://github.com/google-deepmind/formal-conjectures.git
+          git -C fc -c credential.helper= -c http.extraHeader= fetch --no-tags --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C fc checkout --quiet --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+      - name: Validate exact repair, registered parent reduction, unchanged guard and official lint
+        run: python3 -I request/research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py prepare
+
+      - name: Restore the existing exact trusted w03 compiler and dependency cache
+        id: cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ${{ github.workspace }}/.elan
+            ${{ github.workspace }}/fc/.lake
+          key: math-fleet-helper-w03-v1-${{ runner.os }}-${{ runner.arch }}-lean4.33.1-fc9097e2f90e66d2f6244209cb1c07f7120d17ec53-mathlib0df444a360eaa60ab8c11dca51a86af692955474-manifestc8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+
+      - name: Bootstrap pinned compiler and public dependency cache on a miss
+        timeout-minutes: 20
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          bash control/research/math-fleet/tools/runtime_lock.sh exclusive "$OMA_FC" -- bash <<'BOOTSTRAP'
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN GIT_ASKPASS SSH_ASKPASS GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+          {
+            if [ "$CACHE_HIT" != true ]; then
+              curl -fsSL --retry 3 --retry-delay 5 --max-time 90 \
+                https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh \
+                -o evidence/elan-init.sh
+              echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  evidence/elan-init.sh' | sha256sum --check
+              sh evidence/elan-init.sh -y --no-modify-path --default-toolchain none
+              cd "$OMA_FC"
+              "$ELAN_HOME/bin/lake" exe cache get
+            else
+              echo 'Restored exact w03 cache; compiler and dependency identity checks follow.'
+            fi
+          } 2>&1 | tee "$GITHUB_WORKSPACE/evidence/setup.log"
+          BOOTSTRAP
+
+      - name: Check actual compiler and every dependency revision before proof execution
+        run: python3 -I request/research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py environment
+
+      - name: Save only trusted bootstrap and dependencies before the submitted proof executes
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ${{ github.workspace }}/.elan
+            ${{ github.workspace }}/fc/.lake
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - name: Run unchanged official checker under the exclusive runtime lock
+        timeout-minutes: 52
+        run: bash control/research/math-fleet/tools/runtime_lock.sh exclusive "$OMA_FC" -- python3 -I request/research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py check
+
+      - name: Bind official result, exact source and guard, axiom audit and helper scope
+        if: always()
+        run: python3 -I request/research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py finalize
+
+      - name: Upload only this w03 helper verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: math-fleet-w03-erdos1052-replay-helper-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Show actual diagnostics and unchanged target guard
+        if: always()
+        run: python3 -I request/research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py report
+
+      - name: Require an actual kernel-checked helper result
+        if: always()
+        run: python3 -I request/research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py gate

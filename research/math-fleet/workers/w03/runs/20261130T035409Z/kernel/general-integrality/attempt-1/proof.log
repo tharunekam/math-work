@@ -1,0 +1,158 @@
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:938:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:960:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1062:53: warning: This simp argument is unused:
+  hn1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalizedCyclotomic, Polynomial.cyclotomic_one, Polynomial.coeff_one, Polynomial.coeff_X, hn0,
+    Ne.symm hn0, Ne.symm hn1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1063:6: warning: This simp argument is unused:
+  Ne.symm hn0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalizedCyclotomic, Polynomial.cyclotomic_one, Polynomial.coeff_one, Polynomial.coeff_X, hn0, hn1,
+    Ne.symm hn1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1119:23: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1119:23: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1191:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1236:37: error: Type mismatch
+  Finset.mem_antidiagonal.mp ?m.99
+has type
+  ?m.96.1 ∈ ?m.91 ∧ ?m.96.2 ∈ ?m.92 ∧ ?m.96.1 + ?m.96.2 = ?m.95
+but is expected to have type
+  ab.1 + ab.2 = k
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1236:64: error: Application type mismatch: The argument
+  hab
+has type
+  ab ∈ Finset.HasAntidiagonal.antidiagonal k
+but is expected to have type
+  ?m.96 ∈ Finset.antidiagonal ?m.93 ?m.94 ?m.95
+in the application
+  Finset.mem_antidiagonal.mp hab
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1265:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1348:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((Polynomial.monomial ?m.671) ?m.669).coeff ?m.670
+in the target expression
+  (if k = e * ↑j then 1 else 0) = (Polynomial.lcoeff ℤ k) ((Polynomial.monomial (e * ↑j)) 1)
+
+U : (PowerSeries ℤ)ˣ
+e n k : ℕ
+he : 0 < e
+hu : ↑U = 1 - PowerSeries.X ^ e
+hk : k ≤ n
+A : PowerSeries ℤ := ↑U⁻¹
+S : PowerSeries ℤ := ∑ j ∈ Finset.range (n + 1), (PowerSeries.X ^ e) ^ j
+hUA : ↑U * A = 1
+hgeom : (1 - PowerSeries.X ^ e) * S = 1 - PowerSeries.X ^ (e * (n + 1))
+hS : S = A - PowerSeries.X ^ (e * (n + 1)) * A
+he1 : 1 ≤ e
+hlarge : n + 1 ≤ e * (n + 1)
+hshift : ¬e * (n + 1) ≤ k
+hvanish : (PowerSeries.coeff k) (PowerSeries.X ^ (e * (n + 1)) * A) = 0
+hcoeff : (PowerSeries.coeff k) S = (PowerSeries.coeff k) A
+j : Fin (n + 1)
+hj : j ∈ Finset.univ
+⊢ (if k = e * ↑j then 1 else 0) = (Polynomial.lcoeff ℤ k) ((Polynomial.monomial (e * ↑j)) 1)
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1398:4: error: unsolved goals
+case pos
+e n : ℕ
+he : 0 < e
+hk : 0 ≤ n
+⊢ ¬0 = e
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1402:6: error: unsolved goals
+case pos
+e n : ℕ
+he : 0 < e
+hk : e ≤ n
+hk0 : ¬e = 0
+⊢ e / e = 1
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1399:46: warning: This simp argument is unused:
+  Nat.ne_of_gt he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sub, PowerSeries.coeff_X_pow, _root_.OMA.Research.A086811.factorCoeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-general-integrality-8e6b971fde2d.lean:1474:43: warning: This simp argument is unused:
+  Ne.symm hk0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hdiv, Polynomial.coeff_one, hk0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'A086811Review.powerSeries_product_coefficients_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'A086811Review.finite_monomial_factor_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A086811Review.coeff_unit_inverse_eq_finite_geometric' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.oneSubPowUnit_zpow_coeff_eq_finite_factor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.normalizedCyclotomic_coeff_eq_finite_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.cyclotomic_coeff_eq_finite_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'A086811Review.cyclotomic_pair_coeff_eq_finite_products' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.cyclotomic_weighted_numerator_even_of_prime_cover' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.cyclotomic_average_is_int_of_prime_cover' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.powerSeries_product_coefficients_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.finite_monomial_factor_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetW03Guard.coeff_unit_inverse_eq_finite_geometric' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.oneSubPowUnit_zpow_coeff_eq_finite_factor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.normalizedCyclotomic_coeff_eq_finite_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.cyclotomic_coeff_eq_finite_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.cyclotomic_pair_coeff_eq_finite_products' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.cyclotomic_weighted_numerator_even_of_prime_cover' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.cyclotomic_average_is_int_of_prime_cover' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

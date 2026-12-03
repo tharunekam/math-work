@@ -1,0 +1,72 @@
+{
+  "author_checker_executed": false,
+  "bounded_consistency_check_only": true,
+  "conclusion": "Only a=6, with chains 5->3 and 13->7; the least bound within this restricted class is B=5.",
+  "exponent_or_chain_scan": false,
+  "independent_fixed_witness": {
+    "chain_ratios": [
+      "5/8",
+      "13/16"
+    ],
+    "gap": "3/64",
+    "global_ratio": "65/128",
+    "pivots": [
+      13,
+      7,
+      5,
+      3
+    ],
+    "states": [
+      65,
+      70,
+      80,
+      96,
+      128,
+      128,
+      128,
+      128
+    ]
+  },
+  "input_hashes_verified": {
+    "../r47-h3-ordinary/FOREST_CONSEQUENCES.md": "f7921962890f98dfecfe2d107330e5832f278165ba8b7e9aa51032d3cce3d5d7",
+    "../r47-h3-ordinary/FOREST_WITNESS_RESULT.json": "ef9cb614373afe79456f82bf9d933e9e33e027608ff2f3757f2ba79179efd05f",
+    "../r47-h3-ordinary/MANIFEST.json": "569789ca66548ab13b0df2cc50e1ef56d9f4e484ced1d3351f26398908433cf4",
+    "../r47-parent/REGISTERED_PARENT.lean": "33ce53c3de1c434b848edb8def0213e5f8ece9f97e6b0a810a2171c0adee0ceb"
+  },
+  "manifest_sha256": "68f23ebd84bc55e5f5a4e0784d0faa89f468d77146541e85a1451a80ca17451b",
+  "material_corrections_required": [],
+  "native_verification": false,
+  "packet_hashes_verified": {
+    "CLASSIFICATION_WITNESS_RESULT.json": {
+      "bytes": 1113,
+      "sha256": "83a2fc7dc695ea9374f501cbca293a31894462671029acfcb5e1cc7364e08b9e"
+    },
+    "TWO_ROOT_UNARY_CLASSIFICATION.md": {
+      "bytes": 6055,
+      "sha256": "31d93ae92d35b4a5ada4873bb35161ec6f13e17800b72cee5574b34e691abe7f"
+    },
+    "check_classification_witness.py": {
+      "bytes": 2393,
+      "sha256": "9aee51b6e1e2fcf930cf8a81f42089a4d0eb5882f85486b505dbfaf11804cfaa"
+    }
+  },
+  "proof_checks": [
+    "Successful valuation balance forces squarefree seed roots, no repeated child, and no prime shared between trees.",
+    "With empty odd core, each chain has leaf 2^t-1 (t>=2), recurrence p_i=2*p_(i-1)-1, budget h+t and telescoping ratio r/2^(h+t).",
+    "For even a, every root is 1 mod4; every odd Mersenne leaf is 3 mod4. Thus both heights are at least one.",
+    "Without leaf3 both ratios exceed3/4, contradicting G<=33/64<9/16. Leaf3 forces chain5->3 since next parent9 is composite.",
+    "The remaining root equation is exactly 2^(h+1)*(2^(t-1)-5)=-4. Integer divisibility and h>=1 force h1,t3,a6.",
+    "The literal a6 witness establishes attainment and sharp restricted B5; orbit3=96<128 and orbit7=128."
+  ],
+  "remote_access_or_write": false,
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "github_triage (independent noncontributor)",
+  "scope": "Exact successful registered H3 replay; c=1, even a>=5, exactly two distinct seed primes, unary trees, every nonleaf v2(p+1)=1.",
+  "source": {
+    "bytes": 6055,
+    "path": "TWO_ROOT_UNARY_CLASSIFICATION.md",
+    "sha256": "31d93ae92d35b4a5ada4873bb35161ec6f13e17800b72cee5574b34e691abe7f"
+  },
+  "status": "PASS_ORDINARY_RESTRICTED_CLASSIFICATION",
+  "unrestricted_H3_proved": false
+}

@@ -1,0 +1,11 @@
+--- power-series-factors/GeometricInverseTail.lean
++++ power-series-factors/attempt-2/GeometricInverseTail.lean
+@@ -60,6 +60,8 @@
+     rw [map_sum, map_sum]
+     apply Finset.sum_congr rfl
+     intro j hj
++    change PowerSeries.coeff k ((PowerSeries.X ^ e) ^ (j : ℕ)) =
++      (Polynomial.monomial (e * (j : ℕ)) (1 : ℤ)).coeff k
+     rw [← pow_mul, PowerSeries.coeff_X_pow, Polynomial.coeff_monomial]
+     simp only [eq_comm]
+   change PowerSeries.coeff k A = _

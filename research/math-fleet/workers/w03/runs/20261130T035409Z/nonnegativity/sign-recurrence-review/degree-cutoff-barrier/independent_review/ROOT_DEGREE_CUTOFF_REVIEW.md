@@ -1,0 +1,13 @@
+# Independent review of the exact degree cutoff
+
+**PASS, ordinary mathematics.** This review binds `DEGREE_COMPLETE_CUTOFF_BARRIER.md`, SHA256 `13ad26719bba43a6723ac39520db70121ea92ea2d30ccce9a08d8e093df0600c`, and the manifest and source identities recorded in the companion JSON.
+
+The root reviewer independently derived the extension for the inverse channel. For squarefree d and a prime p not dividing d, put F_d=C_d^(-mu(d)). Then F_(pd)=F_d/F_d(x^p), and every F_d begins 1+x. Averaging the divisor choices with their full weights therefore gives V_(pL)=(1-x^p/(p+1))*V_L modulo x^(2p). This includes p=2. Removing all primes larger than the degree proves agreement below the least omitted prime q; adjoining q gives the exact nonzero correction -1/(q+1) in degree q. No stronger agreement statement is used.
+
+The omitted-prime argument is valid and requires no estimate for the distribution of primes. If L>=3, any prime divisor of L-1 is absent from L, so q<=L-1. Thus every degree in the particular guaranteed interval [L+2,2L-1] lies beyond the degree-complete prefix. This conclusion concerns those guaranteed witnesses. It does not locate the first negative coefficient or imply that every negative coefficient is degree incomplete.
+
+The polynomial correction is exact. The mu=-1 terms are cyclotomic polynomials of degree below L. The remaining reciprocal terms all have denominator 1-x^L and numerators of degree below L, including the exceptional C_1=1-x term. Consequently the reciprocal part is periodic from degree zero, while V_L itself differs from that periodic sequence by its finite polynomial part. Equations (11)--(13) retain this correction when moving a tail residue to the prefix. The parity-weight formulas for the constant and linear coefficients follow from the sum and difference of the even/odd divisor weights, giving the stated positive first two tail residues.
+
+The finite-prefix invariance statement is also correct: adding a finite polynomial changes no radial pole limit or eventual coefficient. Its qualification is essential and is present: the modified series need not remain in the cyclotomic family. This is an information limitation of a pole-only argument, not a construction of a new cyclotomic counterexample.
+
+The report clearly separates a fixed finite V mixture, the stabilized V diagonal, the repeated-ones block, and the complete catalogue coefficient. It neither proves a sign-repair theorem for prime completion nor declares diagonal nonnegativity. Its citations credit the existing prime-extension and pole mechanisms. No mathematical correction, numerical scan, old-certificate replay, or Lean run is required for this review.

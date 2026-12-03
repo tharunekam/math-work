@@ -1,0 +1,80 @@
+{
+  "status": "PASS_INDEPENDENT_ORDINARY_MATHEMATICAL_REVIEW",
+  "reviewer": "/root/github_triage",
+  "author": "/root/integrality_review",
+  "repository_scope": "tharunekam/open-math-agents",
+  "reviewed_report": "../QUADRATIC_TAIL_AND_REFINEMENT_OBSTRUCTION.md",
+  "report_sha256": "4fd7efc3bb83dcf2b108943027a3f63c5fd93035817b886017562998deebcd97",
+  "manifest_sha256": "15572d094f1826d906427d7b4420e51c71b45175a5fa2d8df7497b63677b9110",
+  "role": "Independent review of another agent's frozen theorem and certificate; all inequalities were rederived and the finite witness identities were checked directly from c_d(k), without using the author's local-factor evaluator.",
+  "theorem_reviews": [
+    {
+      "theorem": "all-excess quadratic positivity",
+      "status": "PASS",
+      "exact_domain": "Integers delta>=1 and even r>delta with 9*(r-delta+1)>=16*delta*(delta-1).",
+      "conclusion": "Q_(r,r+delta)>=alpha_delta/(10*2^delta*delta!*(r-delta)!)>0.",
+      "proof_checks": [
+        "A one forces c_d(1)=mu(d), so nonsquarefree divisors vanish. At each squarefree prime p, the product over even r is (-1)^nu_p*(p-1)^nu_p. Normalization by S_n gives exactly J_p.",
+        "If r>delta, every partition of r+delta into r parts contains a one. All omitted prime factors equal one; each excess partition has s<=delta non-one parts and r-s ones.",
+        "nu_2 and delta have the same parity, so J_2=alpha_delta=(2+(-1)^delta)/3>0, uniformly over every excess pattern.",
+        "The per-part bound u(k)<=1/2*(4/3)^(k-2) is exact at k=2,3, direct at k=4, and follows from u(k)<=1 for every k>=5.",
+        "The composition identity sum 1/prod(t_a!)=binom(delta-1,s-1)/s! retains the required multiplicity factorials.",
+        "A negative weight requires an odd prime with odd nu_p>=3, hence deficit j=sum(k_i-2)>=3. Deficits 0,1,2 have strictly positive weights.",
+        "Dividing the absolute mass bound at deficit j by the all-twos contribution gives (8/3)^j*(delta)_j*binom(delta-1,j)/prod_(i=1..j)(R+i), with R=r-delta.",
+        "The falling factorial, binomial, and rising-factorial estimates give sum_(j=3..delta-1)y^j/j!, y=8*delta*(delta-1)/(3*(R+1)).",
+        "When y<=3/2, first term<=9/16 and subsequent ratios<=3/8, so the entire finite tail<=9/10.",
+        "The retained positive all-twos term therefore leaves at least one tenth of itself; strict positivity follows from alpha_delta>0 and positive factorial denominators."
+      ],
+      "edges": [
+        "delta=1 gives y=0 and an empty tail; Q_(r,r+1)=1/(6*(r-1)!).",
+        "All finite-tail sums with upper limit below three are empty and satisfy the same bound.",
+        "delta=0 is separate: Q_(r,r)=1/r! for even r>=2.",
+        "r=delta is not included, because the all-twos partition then has no one.",
+        "r even and r>=2*delta^2 imply r>delta and leave threshold slack at least 2*delta^2+7*delta+9>0."
+      ]
+    },
+    {
+      "theorem": "one-step refinement obstruction",
+      "status": "PASS",
+      "exact_domain": "Even r>=24; lambda=(6,6,6,5,5,1^(r-5)); n=r+23<2r.",
+      "moment": "-35/24",
+      "exhaustive_children": {
+        "(6,1)->(2,5)": "-413/72",
+        "(6,1)->(3,4)": "-35/24",
+        "(5,1)->(2,4)": "-5/72",
+        "(5,1)->(3,3)": "-29/72"
+      },
+      "scope": "These exhaust unordered replacements with new parts >=2. The conclusion only rules out assignment to a positive immediate child; it does not rule out multi-step or aggregate compensation."
+    },
+    {
+      "theorem": "two-step compensation",
+      "status": "PASS",
+      "exact_domain": "Even r>=8; both lambda and rho=(6,6,5,5,2,2,4,1^(r-7)) contain a one.",
+      "rho_moment": "49/24",
+      "denominator_constants": {
+        "lambda": 64800,
+        "rho": 115200
+      },
+      "exact_ratio": "C_rho/abs(C_lambda)=63*(r-5)*(r-6)/80",
+      "minimum_ratio": "189/40 at r=8",
+      "exact_pair_formula": "7/(311040*(r-5)!)*(63*(r-5)*(r-6)/80-1)>0",
+      "scope": "The stated r>=8 domain is correct even outside the full ones-present wedge. This pair calculation supplies no collision-free global compensator allocation."
+    }
+  ],
+  "verification": {
+    "script": "TRIAGE_verify_quadratic_tail.py",
+    "result": "TRIAGE_TARGETED_EXACT_RESULT.json",
+    "direct_divisor_evaluation": "Eight squarefree divisors of 30, using the literal Ramanujan-sum definition; unused prime factors cancel and nonsquarefree terms vanish because a one is present.",
+    "supporting_test_status": "PASS_BOUNDED_INDEPENDENT_IDENTITIES",
+    "author_files_modified": false,
+    "remote_writes": false,
+    "kernel_checked": false,
+    "range_scan": false,
+    "universal_proof_inferred_from_finite_tests": false,
+    "script_sha256": "f0fd5402194b4a17fa12ac367f5cdc83b54df43b580372e8c52b5eb8b25fa25d"
+  },
+  "remaining_scope": "The full wedge delta<r when the threshold fails, the complete sum over cycle counts, and general catalogue nonnegativity remain unproved by this report.",
+  "blocking_findings": [],
+  "required_corrections": [],
+  "reviewed_at_utc": "2026-11-30T06:24:20.098975+00:00"
+}

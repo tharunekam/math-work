@@ -1,0 +1,37 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "new_mathematical_claim": false,
+  "files": [
+    {
+      "path": "WeightedNormalization.lean",
+      "bytes": 3779,
+      "sha256": "62a40cba9f5d79e0a378d2a3d2d0832dbdd0054a9ded977d9f8a7947f2035344",
+      "git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2"
+    },
+    {
+      "path": "RationalIntegrationTail.original.lean",
+      "bytes": 2832,
+      "sha256": "4a0ccb72942339cc34bd676a05a542877cee6f2bc3734aa3605fde9b5cf7664e",
+      "git_blob": "7b89acc77a975335b1b209152543bca70325e868"
+    },
+    {
+      "path": "RationalCoefficientCast.lean",
+      "bytes": 1420,
+      "sha256": "f2d179c916743c5724d68aeaa9e5a6233c76010039e43f3f22676e4420f0e475",
+      "git_blob": "e68af2d971b6703a7eae959e894a8509c97a5a2a"
+    }
+  ],
+  "weighted_origin": {
+    "commit": "e4a884b2acd629840d40532801c87c9a497bd891",
+    "path": "research/math-fleet/workers/w07/verification/WeightedNormalization.lean",
+    "git_blob": "1b027e6c4c3b5e5211b68415592bf1b8413f1df2"
+  },
+  "rational_origin": {
+    "commit": "4b975a949271ed3f354c75fb25891e224b587d54",
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch4/RationalIntegrationTail.lean",
+    "git_blob": "7b89acc77a975335b1b209152543bca70325e868"
+  },
+  "selection": "RationalCoefficientCast.lean preserves the exact original prefix through the first two unconditional declarations; it omits the separately proved ten-condition parity theorem and adds the same namespace terminator. No mathematical proof body is changed. The full original is included for transparent comparison.",
+  "weighted_assembly_rule": "Remove only import ParityPairing when appending after the exact ParityPairing declarations already present in the combined base.",
+  "prior_actual_run": 46354642286
+}

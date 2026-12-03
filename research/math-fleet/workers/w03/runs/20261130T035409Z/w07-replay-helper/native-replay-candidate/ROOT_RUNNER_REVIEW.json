@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "repository": "tharunekam/open-math-agents",
+  "review_role": "root integration review; not counted as the separate independent runner review",
+  "verdict": "PASS_static_wrapper_review",
+  "source_commit": "449ed3ebf58eaf5707718023031939a2887cfb79",
+  "source_sha256": "ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a",
+  "workflow": {
+    "path": ".github/workflows/math-fleet-w03-erdos1052-replay-helper.yml",
+    "bytes": 7834,
+    "sha256": "bd655575f30d0c2c959faaefdff1375a76701928cd2721aba254a5ad71c7e960",
+    "git_blob": "fc58728bbb998d5e1295632d3aa6f6956ce3a444"
+  },
+  "driver": {
+    "path": "research/math-fleet/workers/w03/replay-verification/verify_erdos1052_replay_helper.py",
+    "bytes": 12725,
+    "sha256": "ce5f55ec366ad18b2d5436c97d2c66efe9624dc1dec923e97f3bbac63224fefe",
+    "git_blob": "57170ac9f947f3c04c23624148e7e7985faecd5f"
+  },
+  "frozen_verifier_commit": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
+  "frozen_verifier_sha256": "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c",
+  "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+  "checker_repository_routing": "Only the selected same-repository mirror; official checker byte hashes unchanged.",
+  "parent_reduction_blob": "39c3b79102e2499a996e5e54c6b69e6782e95088",
+  "compiled_input_sha256": "3d33d96a57f5c86ca2a533ad2a7020f30686a7064eb12e3901cd572ceb09944d",
+  "checks": {
+    "source_checkout_separate_from_request": true,
+    "source_pin_is_actual_readback_commit": true,
+    "request_single_commit_and_two_path_allowlist": true,
+    "selected_repository_and_w03_branch_only": true,
+    "parent_reduction_comes_from_pinned_checker": true,
+    "official_lint_checker_guard_unchanged": true,
+    "exact_source_guard_compiler_invocations_bound": true,
+    "standard_axiom_check_from_frozen_verifier": true,
+    "only_read_token_permissions": true,
+    "checkout_credentials_not_persisted": true,
+    "compiler_environment_allowlisted": true,
+    "cache_saved_only_before_proof": true,
+    "exclusive_runtime_lock_used": true,
+    "actual_receipt_required_by_gate": true
+  },
+  "test": {
+    "command": "python3 -I test_replay_adapter.py",
+    "test_methods": 13,
+    "exit_code": 0,
+    "result_sha256": "70b05d6e86bf30a4a5c12762664471eecde8751fc4a4838e72040e2382e8ad88",
+    "scope": "Synthetic wrapper validation only. No Lean, Git, or network operation occurs in this harness."
+  },
+  "limits": [
+    "No actual Lean invocation has yet occurred for the repaired source.",
+    "No owner branch, owner target lease, normal proof PR, or catalog acceptance is changed by this review.",
+    "Prebuilt compiler/dependency cache contents are reused, not rebuilt or independently origin-attested.",
+    "Root suggested immutable source/request separation and checked the parent location; this is integration review, not the independent noncontributor approval."
+  ]
+}

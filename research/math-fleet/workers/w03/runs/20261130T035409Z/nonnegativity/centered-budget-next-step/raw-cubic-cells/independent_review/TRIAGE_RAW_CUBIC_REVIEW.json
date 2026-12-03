@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "PASS_ORDINARY_PROOF_AND_FIXED_CELL_REVIEW",
+  "reviewer": "github_triage",
+  "role": "Independent noncontributor to this cell theorem and obstruction.",
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at_utc": "2026-11-30 12:04:09 UTC",
+  "source": {
+    "report": "RAW_CUBIC_CELL_EXTENSION.md",
+    "bytes": 11399,
+    "sha256": "ed796e18e6ec71436367846eef1f1e0ee08b716e80a8737e4cbd8d222a085da0",
+    "manifest_sha256": "2558950e8f0018cef8f8f45ed5750873b0aae7b69a01052c3b87be963cbb7bfa",
+    "author_checker_sha256": "5c818399e4dd7ab7ed5b28439216d03aeb27ce5c4b3cf263fe90fbfd94039d1a",
+    "author_result_sha256": "1e32cc307e499e129a037585efb6b511a0ade8b6d43587b289558d41b8097718"
+  },
+  "all_manifest_inputs_verified": true,
+  "findings": [
+    {
+      "claim": "Literal raw-cubic normalization.",
+      "verdict": "PASS",
+      "reason": "For each odd prime the local expectation is[p+(1-p)^t]/(p+1); t3 is the only negative incidence and requires p|n. Powers in the parts are retained. Inactive cutoff primes contribute exactly1."
+    },
+    {
+      "claim": "One-prime full cells and their boundary.",
+      "verdict": "PASS",
+      "reason": "Positive multiple centers yield full positive compositions; incidence counts are(p-1)(p-2),3(p-1),1. Opposite positive-weight offsets pair into cosh factors, yielding the lower bound p²/(p+1) times the central Laplace kernel. Unique nearest multiples partition the composition set; a boundary piece has no valid negative center."
+    },
+    {
+      "claim": "Infinite two-prime obstruction.",
+      "verdict": "PASS",
+      "reason": "For every integer t>=1, the prescribed3-cell centered at(21t,21t,21t+3) has a positive reflection-symmetric7-weight. Its combined uniform sum is-131/32. The reciprocal ratio bound gives the strict negative margin15671/[4400*(21t)^2*(21t+3)]. This statement uses only the3,7 weights."
+    },
+    {
+      "claim": "Actual complete-cutoff degree 66 witness.",
+      "verdict": "PASS",
+      "reason": "The nine fixed compositions have exactly active odd primes 3,5,7,11,13,23. Their full local moments sum to-93557683543/11232277056000. Prime-two completion multiplies by1/3 and the cubic first-row term by1/24; no common-divisor dilation is omitted for first index1."
+    },
+    {
+      "claim": "Conditional simultaneous CRT cell theorem.",
+      "verdict": "PASS",
+      "reason": "Integer idempotents and centered complete residue intervals give M² distinct points, recoverable modulo each prime from the first two coordinates. For p|n, the stated center divisibility makes the local Laplace factor reflection-symmetric with the positive uniform lower bound. For p not dividing n every local weight is positive. Finite factorization gives a product of positive factors; integrability follows from finitely many finite kernel values."
+    },
+    {
+      "claim": "Full-cutoff boundary obstruction.",
+      "verdict": "PASS",
+      "reason": "For n>=5, M=product of odd primes<=n satisfies M>n+2: otherwise an odd prime divisor of M-2 would also divide M. The first coordinate of a complete CRT cell takes M distinct residues, but positive compositions provide only n-2 values. Thus no such full-modulus cell fits."
+    }
+  ],
+  "critical_hypotheses": [
+    "Positive kernel measure and finite values at every cell point; strict positivity uses a nonzero measure. Derivative kernels must satisfy the same finiteness condition for the modified measure.",
+    "For every p in P dividing n, all three center coordinates are0 mod p.",
+    "Every one of the M² integer-indexed CRT points must be a positive composition.",
+    "For a complete-cutoff interpretation, P must include every prime active anywhere in the cell; other periodic weights cannot be silently absorbed into the kernel."
+  ],
+  "independent_check": {
+    "path": "TRIAGE_RAW_CUBIC_CHECK.py",
+    "bytes": 3678,
+    "sha256": "5899b2d0dc88b0e57f014af35171dcccaf7e19ee40ac4dbab503a94ad3c82b6b",
+    "result": "TRIAGE_RAW_CUBIC_CHECK_RESULT.json",
+    "result_bytes": 2299,
+    "result_sha256": "aeb0e45228ca47542cf1664d287e5a49df567b10c207b98c990c480ef792d913",
+    "status": "PASS",
+    "method": "Six direct full-cutoff permutation classes and four two-prime classes for the nine prescribed compositions; exact prime factorizations and reciprocal bound constants. No author checker execution."
+  },
+  "limits": [
+    "The infinite negative family concerns only the specified two-prime weights; full-cutoff negativity is established for the one declared degree 66 cell.",
+    "A negative cell is not a negative complete raw cubic moment, first-row coefficient or catalogue coefficient.",
+    "The CRT theorem does not supply a full-cutoff decomposition because its full-cell domain hypothesis fails there.",
+    "Smaller active-prime moduli, adaptive groups and boundary compensation remain possible; they are not ruled out."
+  ],
+  "corrections_required": [],
+  "author_sources_unchanged": true,
+  "author_checker_run": false,
+  "range_scan": false,
+  "whole_moment_computed": false,
+  "remote_access": false,
+  "native_execution": false,
+  "recommendation": "Accept the exact frozen ordinary proof packet, preserving all theorem hypotheses and its cell-only obstruction scope."
+}

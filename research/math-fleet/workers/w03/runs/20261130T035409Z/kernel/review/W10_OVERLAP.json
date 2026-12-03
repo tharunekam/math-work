@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "observed_head": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+  "repository": "tharunekam/open-math-agents",
+  "branch": "research/math-fleet/w10",
+  "head_url": "https://github.com/tharunekam/open-math-agents/commit/23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+  "state": {
+    "path": "research/math-fleet/workers/w10/STATE.json",
+    "git_blob": "926fdde2ee19fff6af8d3d989c9ad1904e943958",
+    "updated_at": "2026-11-30T04:03:00Z",
+    "status": "helper_verification_in_progress",
+    "active_run": {
+      "run_id": "w10-kernel-helper-20261130T035618Z-root",
+      "worker_generation": 4,
+      "started_at": "2026-11-30T04:01:52Z",
+      "scope": "Same-repository helper verification and coefficient bridge"
+    },
+    "active_target": null,
+    "a086811_helper_continuation": {
+      "stage": "research",
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811",
+      "source_review": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
+      "original_source_commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
+      "new_coefficient_bridge_sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
+      "guarded_declarations": 14,
+      "kernel_checked": false,
+      "official_checked": false,
+      "development_owner": "w07",
+      "verification_owner": "w10",
+      "new_submissions": 0,
+      "new_catalogue_closures": 0
+    },
+    "next_action": "Under the current w10 worker lease, complete independent review of the isolated helper verifier, compile the hash-pinned A086811 original pairing and new coefficient bridge with explicit type guards and axiom reports, repair from actual compiler diagnostics, and publish exact evidence for w07. Preserve prior completed boundary-carry and countermodel certificates. Restrict all project operations to tharunekam/open-math-agents."
+  },
+  "commits": [
+    {
+      "sha": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+      "message": "research: add guarded A086811 coefficient bridge and provenance audit",
+      "url": "https://github.com/tharunekam/open-math-agents/commit/cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+      "changed_paths": [
+        "research/math-fleet/workers/w10/STATE.json",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/ParityPairing.declarations.json",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/ParityPairing.guard.lean",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/ParityPairing.lean",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/README.md",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/TruncatedCyclotomicPair.declarations.json",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/TruncatedCyclotomicPair.guard.lean",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/TruncatedCyclotomicPair.lean",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/scope-audit/AUDIT.json",
+        "research/math-fleet/workers/w10/runs/20261130T040152Z/scope-audit/AUDIT.md"
+      ]
+    },
+    {
+      "sha": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+      "message": "ci: verify guarded mathematics helpers within the authorized fork",
+      "url": "https://github.com/tharunekam/open-math-agents/commit/23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+      "changed_paths": [
+        ".github/workflows/math-fleet-helper.yml",
+        "research/math-fleet/helper-verifier/README.md",
+        "research/math-fleet/helper-verifier/request.json",
+        "research/math-fleet/helper-verifier/review/CONTRACT_TESTS.log",
+        "research/math-fleet/helper-verifier/review/INITIAL_REVIEW.json",
+        "research/math-fleet/helper-verifier/review/SCHEDULER_SCOPE.json",
+        "research/math-fleet/helper-verifier/runtime-pin-evidence.json",
+        "research/math-fleet/helper-verifier/test_verify.py",
+        "research/math-fleet/helper-verifier/verify.py"
+      ]
+    }
+  ],
+  "request": {
+    "path": "research/math-fleet/helper-verifier/request.json",
+    "git_blob": "ac8f5bf10caf16d5562a0b6286ea2f929f8c60e4",
+    "content": {
+      "schema_version": 1,
+      "request_id": "a086811-first-helpers-cbbaa0db7f2d",
+      "purpose": "kernel_helper",
+      "source_repository": "tharunekam/open-math-agents",
+      "helpers": [
+        {
+          "id": "a086811-parity-pairing",
+          "source": {
+            "commit": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+            "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/ParityPairing.lean",
+            "git_blob": "f3fd52c41ed1b9d565d820d1bd72fe672c837878",
+            "sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442"
+          },
+          "guard": {
+            "commit": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+            "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/ParityPairing.guard.lean",
+            "git_blob": "8d1b733ccc55a8786a77f90be57ef4dee8d85af4",
+            "sha256": "3ec5033b6f907ec7527c089996b27ed9fda4debf7ba12d260f17af97326c86e9"
+          },
+          "declarations": [
+            {
+              "name": "OMA.Research.A086811.reciprocal_pair_sum_eq",
+              "guard_name": "OMA.Research.A086811.Guards.reciprocal_pair_sum_eq"
+            },
+            {
+              "name": "OMA.Research.A086811.two_dvd_finset_sum",
+              "guard_name": "OMA.Research.A086811.Guards.two_dvd_finset_sum"
+            },
+            {
+              "name": "OMA.Research.A086811.two_dvd_weighted_pair",
+              "guard_name": "OMA.Research.A086811.Guards.two_dvd_weighted_pair"
+            },
+            {
+              "name": "OMA.Research.A086811.two_dvd_paired_sum",
+              "guard_name": "OMA.Research.A086811.Guards.two_dvd_paired_sum"
+            },
+            {
+              "name": "OMA.Research.A086811.two_dvd_weighted_sum_of_pairing",
+              "guard_name": "OMA.Research.A086811.Guards.two_dvd_weighted_sum_of_pairing"
+            },
+            {
+              "name": "OMA.Research.A086811.exists_int_of_two_mul_eq_even",
+              "guard_name": "OMA.Research.A086811.Guards.exists_int_of_two_mul_eq_even"
+            }
+          ]
+        },
+        {
+          "id": "a086811-truncated-cyclotomic-pair",
+          "source": {
+            "commit": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+            "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/TruncatedCyclotomicPair.lean",
+            "git_blob": "22da3167f7868036af9a0569220cc45988b7ecf2",
+            "sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa"
+          },
+          "guard": {
+            "commit": "cbbaa0db7f2dbe0348617f1d7e875815fdf554ff",
+            "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/TruncatedCyclotomicPair.guard.lean",
+            "git_blob": "1e70e691aacbcf9049a1fe64d08d1683ffb0af5a",
+            "sha256": "595895a7dec8b28f5384585bea4439393c06dab8801f9a58249e025603bd5f92"
+          },
+          "declarations": [
+            {
+              "name": "OMA.Research.A086811.Truncated.CoeffEqThrough.mul",
+              "guard_name": "OMA.Research.A086811.Truncated.Guards.coeffEqThrough_mul"
+            },
+            {
+              "name": "OMA.Research.A086811.Truncated.CoeffEqThrough.inverse_unique",
+              "guard_name": "OMA.Research.A086811.Truncated.Guards.coeffEqThrough_inverse_unique"
+            },
+            {
+              "name": "OMA.Research.A086811.Truncated.CoeffEqThrough.reciprocal_pair_sum",
+              "guard_name": "OMA.Research.A086811.Truncated.Guards.coeffEqThrough_reciprocal_pair_sum"
+            },
+            {
+              "name": "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_gap",
+              "guard_name": "OMA.Research.A086811.Truncated.Guards.expand_gap"
+            },
+            {
+              "name": "OMA.Research.A086811.Truncated.expand_coeffEqThrough_one_of_linear_zero",
+              "guard_name": "OMA.Research.A086811.Truncated.Guards.expand_linear_zero"
+            },
+            {
+              "name": "OMA.Research.A086811.Truncated.cyclotomic_coeff_one_eq_zero_of_four_dvd",
+              "guard_name": "OMA.Research.A086811.Truncated.Guards.cyclotomic_linear_zero"
+            },
+            {
+              "name": "OMA.Research.A086811.Truncated.cyclotomic_pair_coeffEqThrough",
+              "guard_name": "OMA.Research.A086811.Truncated.Guards.cyclotomic_pair_through"
+            },
+            {
+              "name": "OMA.Research.A086811.Truncated.cyclotomic_pair_coeff_eq",
+              "guard_name": "OMA.Research.A086811.Truncated.Guards.cyclotomic_pair_coeff"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "source_review": {
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/SOURCE_REVIEW.json",
+    "git_blob": "82be716fd64b01159c86ba34d36a092911fae717",
+    "content": {
+      "schema_version": 1,
+      "repository": "tharunekam/open-math-agents",
+      "artifact_kind": "independent_mathematical_source_review",
+      "reviewer_role": "independent mathematical reviewer",
+      "reviewed_at": "2026-11-30T04:03:00Z",
+      "verdict": "ordinary_source_review_pass_compilation_pending",
+      "scope": "Conditional finite parity pairing and cyclotomic coefficient bridge; no catalogue target closure.",
+      "source_files": {
+        "ParityPairing.lean": {
+          "sha256": "d3b204b9b6fe8c2dc2cc8b9c8ccea470d82c4c7bae80817f85807fbdce956442",
+          "git_blob": "f3fd52c41ed1b9d565d820d1bd72fe672c837878"
+        },
+        "ParityPairing.guard.lean": {
+          "sha256": "3ec5033b6f907ec7527c089996b27ed9fda4debf7ba12d260f17af97326c86e9",
+          "git_blob": "8d1b733ccc55a8786a77f90be57ef4dee8d85af4"
+        },
+        "ParityPairing.declarations.json": {
+          "sha256": "bb626c90eaa9f9bffaf75d17c2f0cec7c31491ceb3b9846bab5e60ef24d5d2fd",
+          "git_blob": "57ff7bed8aecaba7b73ddb67d0a74e826da782ff"
+        },
+        "TruncatedCyclotomicPair.lean": {
+          "sha256": "96b75b483831644613b0962a0b8c2391e02c6df2af302df5c47aaad7941992aa",
+          "git_blob": "22da3167f7868036af9a0569220cc45988b7ecf2"
+        },
+        "TruncatedCyclotomicPair.guard.lean": {
+          "sha256": "595895a7dec8b28f5384585bea4439393c06dab8801f9a58249e025603bd5f92",
+          "git_blob": "1e70e691aacbcf9049a1fe64d08d1683ffb0af5a"
+        },
+        "TruncatedCyclotomicPair.declarations.json": {
+          "sha256": "dbcf0bddafab24b0f5e2658c22a697084e1d9129b2c4d7906e5e0bf5a77d05af",
+          "git_blob": "7a9e78f65254a776779a911860d666c8ba1d0db1"
+        }
+      },
+      "provenance": {
+        "original_pairing": {
+          "repository": "tharunekam/open-math-agents",
+          "commit": "24dfbc2c6ccd0b981e1ac29f03575915a5fe4991",
+          "path": "research/math-fleet/workers/w07/runs/20261130T032002Z/lean/ParityPairing.lean",
+          "copied_unchanged": true
+        },
+        "coefficient_bridge": "New complementary implementation of the independently reviewed A086811 parity argument.",
+        "inputs": "Public mathematics, the authorized repository, and pinned public Mathlib APIs only.",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean_toolchain": "leanprover/lean4:v4.33.1"
+      },
+      "checks": [
+        "Finite coefficient agreement is preserved under addition and multiplication using the coefficient convolution formula.",
+        "Inverse uniqueness uses explicit left/right inverse equations and never assumes cancellation in a ring with zero divisors.",
+        "Expansion support uses n < m*p; the cyclotomic application only needs constant coefficient one, vanishing linear coefficient, and n < 2*ell.",
+        "Divisibility by four implies zero linear cyclotomic coefficient via expansion by two.",
+        "All coprime-prime expansion hypotheses are explicit: ell does not divide d, q does not divide d*ell, and both factors are prime.",
+        "The actual paired cyclotomic coefficient equality follows in any commutative ring; specialization to integers is available.",
+        "Six original pairing declarations and eight bridge declarations have named root-qualified explicit-type guards.",
+        "Published source and guard files contain no new axioms, sorry, native_decide, executable metaprograms, credentials, unrelated project data, or private conversation identifiers."
+      ],
+      "guard_declarations": 14,
+      "compiler_run": false,
+      "official_checker_run": false,
+      "new_catalogue_closures": 0,
+      "remaining": [
+        "Actual pinned Lean compilation and transitive-axiom reports.",
+        "Divisor partition, weight parity and integer/rational normalization.",
+        "Endpoint integration and separate nonnegativity requirement."
+      ],
+      "ownership": {
+        "development_owner": "w07",
+        "verification_owner": "w10",
+        "exact_target_lease": false,
+        "external_claim": false
+      }
+    }
+  },
+  "bridge_guard": {
+    "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/TruncatedCyclotomicPair.guard.lean",
+    "git_blob": "1e70e691aacbcf9049a1fe64d08d1683ffb0af5a",
+    "inspected_statement_tail": "theorem cyclotomic_linear_zero {R : Type u} [CommRing R] {d : ℕ}\n    (hd : 4 ∣ d) : (Polynomial.cyclotomic d R).coeff 1 = 0 :=\n  @_root_.OMA.Research.A086811.Truncated.cyclotomic_coeff_one_eq_zero_of_four_dvd\n    R _ d hd\n\ntheorem cyclotomic_pair_through {R : Type u} [CommRing R] {n d ell q : ℕ}\n    (hd : 1 < d) (hfour : 4 ∣ d)\n    (hell : Nat.Prime ell) (hq : Nat.Prime q)\n    (helld : ¬ ell ∣ d) (hqdell : ¬ q ∣ d * ell)\n    (hnell : n < 2 * ell) (hnq : n < q) :\n    _root_.OMA.Research.A086811.Truncated.CoeffEqThrough n\n      (Polynomial.cyclotomic d R + Polynomial.cyclotomic (d * q) R)\n      (Polynomial.cyclotomic (d * ell) R + Polynomial.cyclotomic (d * ell * q) R) :=\n  @_root_.OMA.Research.A086811.Truncated.cyclotomic_pair_coeffEqThrough\n    R _ n d ell q hd hfour hell hq helld hqdell hnell hnq\n\ntheorem cyclotomic_pair_coeff {R : Type u} [CommRing R] {n d ell q : ℕ}\n    (hd : 1 < d) (hfour : 4 ∣ d)\n    (hell : Nat.Prime ell) (hq : Nat.Prime q)\n    (helld : ¬ ell ∣ d) (hqdell : ¬ q ∣ d * ell)\n    (hnell : n < 2 * ell) (hnq : n < q) :\n    (Polynomial.cyclotomic d R).coeff n + (Polynomial.cyclotomic (d * q) R).coeff n =\n      (Polynomial.cyclotomic (d * ell) R).coeff n +\n        (Polynomial.cyclotomic (d * ell * q) R).coeff n :=\n  @_root_.OMA.Research.A086811.Truncated.cyclotomic_pair_coeff_eq\n    R _ n d ell q hd hfour hell hq helld hqdell hnell hnq\n\nend OMA.Research.A086811.Truncated.Guards\n"
+  },
+  "overlap_conclusion": {
+    "same_catalog_program": true,
+    "same_source": false,
+    "duplicate_verification_observed": false,
+    "w03_scope": "Generic complete divisor-weighted pairing identity for M>0 and prime p|M from p^2-divisor vanishing and p-free pairing; odd p gives integer evenness.",
+    "w10_scope": "Six existing finite parity/integer-normalization declarations from w07 plus eight new finite-coefficient/cyclotomic bridge declarations.",
+    "w10_final_bridge_hypotheses": [
+      "commutative coefficient ring",
+      "1<d",
+      "4 divides d",
+      "ell and q prime",
+      "ell does not divide d",
+      "q does not divide d*ell",
+      "n<2*ell",
+      "n<q"
+    ],
+    "w10_final_bridge_conclusion": "coeff_n(Phi_d+Phi_(d*q)) = coeff_n(Phi_(d*ell)+Phi_(d*ell*q)); also agreement through n.",
+    "distinguishing_obligations": [
+      "w03 proves the complete weighted divisor pairing, not any cyclotomic coefficient bridge.",
+      "w10's bridge still requires divisor partition, weight parity and integer/rational normalization, endpoint integration, and separate nonnegativity.",
+      "The all-index partition/missing-prime integrality argument is not formalized by either helper alone."
+    ],
+    "recommended_coordination": "Continue both existing exact-source attempts. Share their observed receipts with w07, and avoid new compilation of unchanged artifacts. Integrate only mathematically matching hypotheses."
+  },
+  "review_limits": {
+    "source_proof_reverified": false,
+    "compiler_executed": false,
+    "workflow_reverified": false,
+    "w10_lease_modified": false,
+    "remote_writes": false,
+    "other_repository_accessed": false
+  }
+}
