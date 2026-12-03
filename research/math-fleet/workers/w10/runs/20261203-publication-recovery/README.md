@@ -14,6 +14,8 @@ The [independent review](independent-review/five-proof-supplement.review.md) pas
 
 The CLI publisher should use the supplement's exact allowlist and prerequisite instructions, reconcile current canonical and pending state, preserve any existing PR, and use a clean upstream-based branch. After an ambiguous PR response, query the exact head before retrying. Record completion only after the canonical proof is actually merged.
 
-## Active next work
+## Active verification
 
-A separate bounded official-checker job is being prepared for one archived kernel-pending Green14 proof assigned by filename to w10. Its inputs and workflow are deliberately outside this first completed checkpoint while independent review is in progress. Any resulting Lean verdict will be recorded separately from historical receipts.
+The [one-proof check packet](pending-proof-check/README.md) preserves one archived kernel-pending Green14 source assigned by filename to w10, its complete eight-reduction ancestry, and a bounded workflow using the unchanged pinned official checker. The official static linter, all nine source hashes, ten adversarial driver tests, and workflow syntax checks passed. The workflow has been reviewed for exact target binding and evidence preservation; its hashed installer still obtains the current official elan manager, an explicitly recorded bootstrap limitation.
+
+The first hosted execution is the next step. No fresh kernel verdict is claimed by this preparation checkpoint. Actual run metadata and original checker artifacts must be saved separately from the historical receipts before promoting the leaf into the publisher queue. The pending-submission lookup remains unavailable, so any successful local check still requires live eligibility reconciliation before upstream submission.

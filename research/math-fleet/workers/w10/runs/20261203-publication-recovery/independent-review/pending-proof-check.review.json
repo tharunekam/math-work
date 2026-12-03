@@ -1,0 +1,264 @@
+{
+  "kind": "independent_single_proof_verifier_review",
+  "reviewed_at_utc": "2026-12-03T06:47:06.418776+00:00",
+  "reviewer": "review_recovery",
+  "worker": "w10",
+  "generation": 12,
+  "run_id": "w10-20261203-publication-recovery",
+  "verdict": "pass_for_bounded_independent_check",
+  "blocking_findings": [],
+  "reviewed_artifact_hashes": {
+    "request.json": "0e07c2ae44e109cf3076dfc71ba915c6a95aea79067696a5563db4f1f60606a7",
+    "verify.py": "94591ce6999db7cf7f6a67bece653ef7a24b9d40950174b7ddc65432c49fe7b9",
+    ".github/workflows/w10-recovery-check.yml": "acc62736abd303d7ebe74e7a5a20fcaa6cfa88585dc40054191f27495d23cb66"
+  },
+  "packet_file_count": 26,
+  "packet_total_bytes": 245813,
+  "proof_id": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2",
+  "exact_lint_identity": {
+    "file": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2.lean",
+    "type": "step",
+    "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2",
+    "theorem": "OMA.solution",
+    "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H4_R1_H4_R1_H4_R1.H2",
+    "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H4_R1_H4_R1_H4_R1",
+    "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.lean"
+  },
+  "proof_sha256": "937326fe7c16afc999a46dd01b35ef33e5c3450a1dec8ac405d1d54113b02551",
+  "proof_bytes": 69285,
+  "archive_commit": "cd80cae64f9f635199170ad51af25df6f5541015",
+  "canonical_checker_commit": "5c70424381b568311d4737d36992f205aa83d756",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "source_readbacks": {
+    "archived_lean_files_byte_compared_to_immutable_commit": 5,
+    "canonical_lean_files_byte_compared_to_immutable_commit": 4,
+    "original_ancestor_receipts_byte_compared_to_immutable_archive": 4,
+    "checker_policy_git_blob_bindings_checked": 11,
+    "checker_policy_sha256_and_size_bindings_checked": 6
+  },
+  "dependency_closure": "Exact leaf, four unchanged archived R2 reductions, four unchanged canonical R1 reductions, then FormalConjectures.GreensOpenProblems.«14» at pinned Formal Conjectures and nine package revisions.",
+  "deterministic_lean_input_count": 9,
+  "all_lean_sources_under_524288_bytes": true,
+  "source_scan": "No sorry/native_decide/axiom/unsafe/metaprogram execution commands found in the nine selected Lean files. This inspection does not substitute for the pending kernel check.",
+  "resolved_review_findings": [
+    "Hardcoded proof ID and SHA256 are now linked to the exact staged proof row, filename-derived Lean target, theorem, prerequisite, import and complete nine-source allowlist.",
+    "All eleven consumed checker and policy inputs are required and tied to the pinned checker Git objects, with filesystem bytes checked before and after.",
+    "Actual checker rejection and checker fault remain distinguishable from infrastructure faults.",
+    "Marker parsing permits intervening diagnostics while requiring one matching axiom report; official checker remains the authority enforcing nonce and source position.",
+    "Generated Python bytecode was removed from the final source packet."
+  ],
+  "ci_security": [
+    "Only push events on the assigned worker branch and explicit relevant paths trigger the job; repository and ref are checked again at job level.",
+    "Workflow has contents:read only, no secret references, no publishing step, and persist-credentials:false for all checkouts.",
+    "Checkout and artifact actions are pinned to full commits; evidence checkout uses github.sha; checker and Formal Conjectures use full commit pins.",
+    "Serial concurrency and a private filesystem lock cover runtime acquisition/build/check; overall job and subprocess times are bounded.",
+    "All OMA_* overrides are removed before setting only OMA_FC; the unmodified official checker uses normal filesystem staging.",
+    "The official checker appends a root-qualified exact statement guard and enforces the nonce/position-based axiom audit; accepted status additionally requires original accepted verdict and successful checker exit.",
+    "Original source bytes, checker verdict/logs, invocation records, identities and before/after snapshots are preserved; artifact upload runs even on ordinary step failure."
+  ],
+  "runtime_limitations": [
+    "The SHA256-pinned installation script downloads the current official elan manager; that manager binary is not pinned. README and request disclose this, and CI preserves its actual version and logs.",
+    "Lean release is fixed to 4.33.1 and its reported compiler prefix 819816b2 is checked; this is not a checksum certification of compiler binary bytes.",
+    "The workflow has not executed as part of this review. Hosted resource availability and actual runtime success remain unobserved."
+  ],
+  "local_validation_scope": {
+    "reviewer_compiled_lean": false,
+    "reviewer_reran_driver_test_suite": false,
+    "builder_reported_adversarial_tests": 10,
+    "builder_test_log": "validation-tests.log",
+    "builder_reported_static_lint_exit": 0,
+    "static_lint_identity_reviewed": true,
+    "builder_reported_yaml_and_shell_syntax_pass": true,
+    "documented_local_policy_limitation": "large_proofs.txt was not materialized for the local static lint; current linter only reads it for type=proof, while this exact file is type=step. Hosted CI pins and checks the policy file."
+  },
+  "historical_ancestor_receipts": [
+    {
+      "path": "inputs/prior-receipts/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.verdict.json",
+      "source_path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.lean",
+      "sha256": "9551bbca8ab473648186e17f78df35facab3451e7e6be47b2d610a1bf893127c",
+      "verdict": "accepted",
+      "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H4_R1_H4_R1.H4",
+      "reported_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "path": "inputs/prior-receipts/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.verdict.json",
+      "source_path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.lean",
+      "sha256": "7452d64045c0c92f3193d5af82b37cd27833bd72f9f1e3505d811bb84fc95ad9",
+      "verdict": "accepted",
+      "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H4_R1.H4",
+      "reported_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "path": "inputs/prior-receipts/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.verdict.json",
+      "source_path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean",
+      "sha256": "66379232254641610928b0f30688d0b26634289c46279da9a70ef1101f252a46",
+      "verdict": "accepted",
+      "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H4",
+      "reported_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "path": "inputs/prior-receipts/parent.verdict.json",
+      "source_path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean",
+      "sha256": "aabe85d8ca45a804729d94b87f815e0b7472227dc57c7fa709a40e3a6b5364c5",
+      "verdict": "accepted",
+      "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+      "reported_axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "fresh_kernel_verdict": "not_run",
+  "current_submission_eligibility": "unconfirmed",
+  "upstream_pr_or_merge_established": false,
+  "publication_gates": [
+    "Inspect the actual hosted run at its exact triggering commit and retain original verdict plus evidence artifact.",
+    "A successful check establishes only this leaf against the explicitly archived chain; R2 prerequisite publication/registration remains separate.",
+    "Resolve the current canonical/pending lookup before publisher action, and reconcile existing PR after any ambiguous creation response.",
+    "Do not record upstream completion until canonical merge is observed."
+  ],
+  "private_key_or_token_pattern_hits": [],
+  "privacy_scope": "Reviewed content is public task-source metadata and explicitly selected public repository source. Supplemental token-pattern scan is not a blanket secret certification.",
+  "file_inventory": [
+    {
+      "path": "README.md",
+      "bytes": 5277,
+      "sha256": "3e1064508b581394cf42c5ce51d3d75bc026e4cda39a6c5f1637dc3be1a0e10c"
+    },
+    {
+      "path": "inputs/archive-manifest.json",
+      "bytes": 62586,
+      "sha256": "b0e65e39e028227a4bb2b53759da0a34279b77fece181d082fbad182e31df27b"
+    },
+    {
+      "path": "inputs/archive-selection.json",
+      "bytes": 6730,
+      "sha256": "d1121c63c30be0624233306141a7c343708b57517a43316a31722974eb75dda6"
+    },
+    {
+      "path": "inputs/archived/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2.lean",
+      "bytes": 69285,
+      "sha256": "937326fe7c16afc999a46dd01b35ef33e5c3450a1dec8ac405d1d54113b02551"
+    },
+    {
+      "path": "inputs/archived/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.lean",
+      "bytes": 4696,
+      "sha256": "d173e47c725de2ce7edbb433474e6e066b2febbe16459f21dd2af68516e39ac1"
+    },
+    {
+      "path": "inputs/archived/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.lean",
+      "bytes": 4336,
+      "sha256": "1153032f92b03e898e3aade343cd718da8b15962e7b4950c1d40269e5a4112cb"
+    },
+    {
+      "path": "inputs/archived/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean",
+      "bytes": 3833,
+      "sha256": "956281714816e8eec8e2c0504fe671b8634f3fb4a057eaf361a4fe3fe3451dda"
+    },
+    {
+      "path": "inputs/archived/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean",
+      "bytes": 3379,
+      "sha256": "23a907694e6d7b086ae336f366748eb8f42df5b739a3f77e91fcecabffae7cfb"
+    },
+    {
+      "path": "inputs/canonical/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+      "bytes": 2290,
+      "sha256": "78fc66ee67f18397d5fc2660dba274653280d0be12f40754b22521fb2645c97a"
+    },
+    {
+      "path": "inputs/canonical/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.lean",
+      "bytes": 3163,
+      "sha256": "d179f71c75518290b74c6e2c9c65b939458145f5c69eeda3d548344434f65fee"
+    },
+    {
+      "path": "inputs/canonical/reductions/Green14.W_3_15.R1.H1.R1.lean",
+      "bytes": 2337,
+      "sha256": "665e326d71820686afe1d3afa9e25b615f0ac819201ad44cf9064cb731ef2e0a"
+    },
+    {
+      "path": "inputs/canonical/reductions/Green14.W_3_15.R1.lean",
+      "bytes": 12092,
+      "sha256": "b58d445a638391230c61b910c2aab542dc5d9fe62d972dde2616613799c0fb68"
+    },
+    {
+      "path": "inputs/canonical-inventory.json",
+      "bytes": 3089,
+      "sha256": "67f29a4e6c176dabccc6450eed816976dfec98e68d633918e2fb6ef64d3b6c86"
+    },
+    {
+      "path": "inputs/prior-receipts/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.verdict.json",
+      "bytes": 4900,
+      "sha256": "9551bbca8ab473648186e17f78df35facab3451e7e6be47b2d610a1bf893127c"
+    },
+    {
+      "path": "inputs/prior-receipts/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.verdict.json",
+      "bytes": 4542,
+      "sha256": "7452d64045c0c92f3193d5af82b37cd27833bd72f9f1e3505d811bb84fc95ad9"
+    },
+    {
+      "path": "inputs/prior-receipts/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.verdict.json",
+      "bytes": 4033,
+      "sha256": "66379232254641610928b0f30688d0b26634289c46279da9a70ef1101f252a46"
+    },
+    {
+      "path": "inputs/prior-receipts/parent.verdict.json",
+      "bytes": 3636,
+      "sha256": "aabe85d8ca45a804729d94b87f815e0b7472227dc57c7fa709a40e3a6b5364c5"
+    },
+    {
+      "path": "inputs/runtime/elan-init.sh",
+      "bytes": 9823,
+      "sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+    },
+    {
+      "path": "inputs/runtime/lake-manifest.json",
+      "bytes": 3152,
+      "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+    },
+    {
+      "path": "local-validation.json",
+      "bytes": 962,
+      "sha256": "9ec6bc8e0088efeb20f24f4673844dc61327b6291a5d19b594aa92b8b2774a12"
+    },
+    {
+      "path": "request.json",
+      "bytes": 9531,
+      "sha256": "0e07c2ae44e109cf3076dfc71ba915c6a95aea79067696a5563db4f1f60606a7"
+    },
+    {
+      "path": "static-lint.json",
+      "bytes": 619,
+      "sha256": "f3d4e99f72dbc3c49d5dfd063e5e8be497fdc0dd009a814f90b0040e295c9307"
+    },
+    {
+      "path": "static-lint.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test_verify.py",
+      "bytes": 4284,
+      "sha256": "38961f5bb2aa94845b0bed8220d14e1acd1470215a206f79cffdc85447cdc138"
+    },
+    {
+      "path": "validation-tests.log",
+      "bytes": 1377,
+      "sha256": "09b228f2035e81fc4213cf26901be56c4e4c8efb459543ff14ffb3078b60154b"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 15861,
+      "sha256": "94591ce6999db7cf7f6a67bece653ef7a24b9d40950174b7ddc65432c49fe7b9"
+    }
+  ],
+  "workflow_inventory": {
+    "path": ".github/workflows/w10-recovery-check.yml",
+    "bytes": 4849,
+    "sha256": "acc62736abd303d7ebe74e7a5a20fcaa6cfa88585dc40054191f27495d23cb66"
+  }
+}
