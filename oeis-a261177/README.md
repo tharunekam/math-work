@@ -23,8 +23,9 @@ separate H1 upper bounds lie outside this theorem.
   also passed. Two earlier local runs exhausted memory while building the
   existing upstream reduction. [Lint result](verification/lint.json) ·
   [Arithmetic check](independent-audit.json) · [CI log](verification/check.log)
-- Public proof-branch publication is unconfirmed. The upstream proof PR and
-  merge are pending. The prerequisite R1 reduction is already upstream.
+- The canonical public proof branch and the publisher branch both exist at
+  the fork's base commit. The proof commit, upstream proof PR and merge
+  are pending. The prerequisite R1 reduction is already upstream.
   [Parent reduction PR #137944](https://github.com/lefttosolve2/open-math-agents/pull/137944)
 
 ## Exact target
@@ -77,21 +78,28 @@ root-qualified theorem.
 
 ## Coordination and publication
 
-The official desk lead lease belongs to this session. PLAN note 1026497 and
-progress notes 1027436 and 1030278 reserve the complete finite certificate. Check the
-[live board](https://lefttosolve.com/api/desk/board?problem=oeis-a261177.R1.H2)
-before any continuation; another live owner or an existing exact proof PR
-must be respected. Use only one upstream `[batch]` PR. Do not make a duplicate
-single-file PR, or touch the other sessions' fleet lanes.
+The lead lease for this session was confirmed at 00:39 UTC on 3 December
+2026. The public desk records PLAN note 1026497, progress notes 1027436 and
+1030278, and DONE note 1032129 for the kernel-accepted proof.
+[Live desk board](https://lefttosolve.com/api/desk/board?problem=oeis-a261177.R1.H2)
 
-The intended public proof branch is
+The canonical proof branch is
 `tharunekam/open-math-agents:math-fleet/proof/b3db580d835e369874fdad0f4e73950330ad23b3435163725dd5d9514a5ab2cf`.
-As of 2 December 2026, 23:54 UTC, the public branch still points to its
-starting commit `52cc6dda0abfd8b90c59dff7579b323776d1b002`. GitHub has stored the exact proof blob
-`9593b8c5c6b1d1b4224540fee83a7e6d6af2b222`, but branch publication has not yet
-been confirmed after intermittent API timeouts. Read back before retrying.
-The candidate SHA-256 is
+At 00:37 UTC, public Git, REST and browser checks found the branch absent.
+Checks also found no exact proof PR and no proof file on upstream main.
+At 00:40 UTC the branch was recreated from the fork's current main. REST
+confirmed commit `100112cd11ae6800ce6d78ec9fb8fb5e586864ac`. The separate
+publisher branch pointed to the same base.
+
+GitHub stored the exact proof blob
+`9593b8c5c6b1d1b4224540fee83a7e6d6af2b222`. Its SHA-256 is
 `b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f`.
+At about 00:41 UTC a direct file creation on the canonical branch returned
+`Internal error`. Native Git had previously failed to obtain a username,
+and the signed-in browser returned HTTP 504 on the public fork's commit page.
+The last confirmed branch tip is the base commit. Publication of the proof
+commit remains unconfirmed. Check the live tip and existing PRs before
+retrying. Coordination reserves a single upstream `[batch]` PR for this lane.
 
 [The PR draft](PR_BODY.md) includes the accepted receipt for upstream
 reviewers. The upstream change consists of the single Lean proof. The
@@ -106,12 +114,15 @@ upstream acceptance of H2. It has not been authorized to take other fleet lanes.
 
 ## Git publication fallback
 
-`publish-a261177-h2.yml` is a reviewed publisher, not a Lean verification
-job. The official receipt now confirms acceptance for its embedded proof
-hash. The publisher is intended for a separate
-`coordination/publish-a261177-54d670a7` branch in the public fork and must never
-be included in the upstream proof PR. The public publisher branch creation
-was attempted but is not yet confirmed; read its ref before retrying.
+The public fork's `coordination/publish-a261177-54d670a7` branch exists at
+`100112cd11ae6800ce6d78ec9fb8fb5e586864ac`. A fresh local Git rehearsal
+of the revised publisher produced tree
+`e78db40951863bfb2e1469c6bd8c7ebe6f47f82b`, adding only the accepted
+proof file. Repeating the rehearsal confirmed that the publisher stops after
+the branch moves. The workflow SHA-256 is
+`78b877d44625f59e282187ef9368f3ea1aa702683a78247ebe82712afa59e894`.
+Public deployment and execution remain unconfirmed. The publisher belongs on
+its separate branch, outside the upstream proof PR.
 
 The publisher uses the fork's ordinary repository-scoped Actions checkout
 credentials only for a plain Git push to the exact reserved proof branch.
