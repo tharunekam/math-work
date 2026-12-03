@@ -1,0 +1,12 @@
+{
+  "reviewer": "upstream_claim_audit",
+  "reviewed_at_utc": "2026-12-03T08:35:17Z",
+  "scope": "Static review of revised cold setup and publisher receipt compatibility",
+  "workflow_sha256": "a5e77948bef71ff65b410d135626df1e088a25dc596920fd47775ff6a74eab84",
+  "candidate_head": "1763e916a6f0d7aacf421a2910b292415802612e",
+  "proof_sha256": "19b58353865812b97aa4b06943b466c5e4b74fec00b3732b98870a60809a10f5",
+  "cold_setup": "Pass. Both the Actions cache restore and cache-hit setup bypass have been removed. The runner fetches the pinned Formal Conjectures commit, installs Lean and invokes lake exe cache get from that checkout. Before the check it validates the Lean commit and lake-manifest.json SHA-256.",
+  "receipt_compatibility": "Pass. The workflow preserves the original checker's exit, raw verdict and input manifest. publish.sh checks both exits, exact candidate head and proof, raw and manifest digests, the accepted verdict for the target, the bound prerequisite and checker inputs, and the logged axiom set.",
+  "hosted_run_started_by_reviewer": false,
+  "hosted_verdict_observed": false
+}
