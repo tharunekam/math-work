@@ -17,6 +17,9 @@ translation have been independently reviewed. A standalone Lean kernel check
 of the full proposed target and proof reports only `propext`,
 `Classical.choice`, and `Quot.sound`.
 
+The exact sources, ordinary proof, independent reviews and kernel receipts are
+available in the [immutable research packet](https://github.com/tharunekam/math-work/tree/816d8f722f5e6c597f2baff932e52a7037374f77/research/math-fleet/workers/w03/runs/20261203T1141Z-mo474969).
+
 This is an elementary application of classical convexity. We are not claiming
 a deep new general theorem or that a bounded literature search establishes
 world priority. Please assess the question's suitability for the catalog with
