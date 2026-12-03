@@ -4,8 +4,8 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T15:19:45Z",
-  "status": "research — exact Erdős H3 official checker building canonical prerequisites",
+  "updated_at": "2026-12-03T15:26:00Z",
+  "status": "research — canonical dependency warmup needed before candidate verification",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-20261203-brave-a242879-3a0c62df",
@@ -47,7 +47,25 @@
     },
     "source_author": "parker-spec",
     "source_pr": 108944,
-    "source_status": "Closed unmerged solely before prerequisite landed; reuse preserves original source bytes and attribution."
+    "source_status": "Closed unmerged solely before prerequisite landed; reuse preserves original source bytes and attribution.",
+    "last_official_attempt": {
+      "tag": "attempt1-original",
+      "started_at": "2026-12-03T15:04:09.494415Z",
+      "finished_at": "2026-12-03T15:24:13.081337Z",
+      "elapsed_seconds": 1203.587,
+      "verdict": "fault",
+      "reason": "Stock1200-second canonical import build timed out after two of six reduction modules compiled.",
+      "checker_exit_code": 2,
+      "wrapper_exit_code": 2,
+      "candidate_compiler_exit_code": null,
+      "guard_reached": false,
+      "actual_axioms": null,
+      "input_count": 109,
+      "inputs_unchanged": true,
+      "proof_unchanged": true,
+      "report_sha256": "ba0cf7dbce3b28572967840cb9192c5f988573c617351a28c7e7121c71f73583",
+      "report_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/execution/attempt1-original/terminal-review.json"
+    }
   },
   "latest_candidate": {
     "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
@@ -80,15 +98,28 @@
     "credit": "Original proof and mathematics are parker-spec's. W04 handles recovery, independent verification and current eligible submission."
   },
   "verification_pending": {
-    "official_attempt": "attempt1-original",
-    "started_at": "2026-12-03T15:04:09.494415Z",
-    "status": "running",
-    "last_observed_at": "2026-12-03T15:19:09.614057Z",
-    "submission_started": false,
-    "dependency_build": "One of six exact canonical reductions compiled; second reduction active. Stock import deadline1200s and proof deadline1800s unchanged.",
-    "exact_candidate": "b83912ab83aefeb9ba89d40977a37cfcef6e4d66",
-    "input_count": 109,
-    "receipt_path": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/execution/in-progress-151909.json"
+    "status": "candidate not yet checked; dependency prebuild preparation",
+    "candidate_head": "b83912ab83aefeb9ba89d40977a37cfcef6e4d66",
+    "exact_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
+    "checker_source_unchanged": true,
+    "last_attempt": {
+      "tag": "attempt1-original",
+      "started_at": "2026-12-03T15:04:09.494415Z",
+      "finished_at": "2026-12-03T15:24:13.081337Z",
+      "elapsed_seconds": 1203.587,
+      "verdict": "fault",
+      "reason": "Stock1200-second canonical import build timed out after two of six reduction modules compiled.",
+      "checker_exit_code": 2,
+      "wrapper_exit_code": 2,
+      "candidate_compiler_exit_code": null,
+      "guard_reached": false,
+      "actual_axioms": null,
+      "input_count": 109,
+      "inputs_unchanged": true,
+      "proof_unchanged": true,
+      "report_sha256": "ba0cf7dbce3b28572967840cb9192c5f988573c617351a28c7e7121c71f73583",
+      "report_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/execution/attempt1-original/terminal-review.json"
+    }
   },
   "previous_state_ref": {
     "commit": "af1c23735a8a738a628cb0e2eaf34d933f53c569",
@@ -293,7 +324,7 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Let unchanged official Erdős H3 check finish, independently verify terminal inputs/guard/axioms, preserve actual failures if any. After official acceptance, freshly deconflict and use clean fork publication with actual checked-head evidence. Keep A242879 and A172125 duplicate-publication holds. No completed Erdős proof or merge is claimed yet.",
+  "next_action": "Build the remaining four exact canonical prerequisite modules with ordinary pinned Lake under the exclusive runtime lock, read-only sources and config; preserve real compiler outputs/traces and failure receipt. Then run the unchanged official checker on the exact candidate with its native deadlines. No official acceptance, publication intent, submission or upstream merge has occurred.",
   "publication_route": {
     "kind": "clean single Lean file based on canonical main",
     "fork": "tharunekam/open-math-agents",
