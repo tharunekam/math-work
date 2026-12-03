@@ -1,0 +1,92 @@
+{
+  "reviewed_at_utc": "2026-12-03T22:07:56.383093+00:00",
+  "main": "90b71cf76908db2e9b3f8b889988f66c7eec8c9b",
+  "baseline_parent": "fc3b32490b13830828225e2c908b8b77b3d5c074",
+  "source_comparison": "Six native Git blobs of three changed scripts; immutable canonical workflow read by its Git blob; current join text from the site.",
+  "changed_checked_inputs": {
+    "tools/batch_lib.sh": [
+      [
+        "100644",
+        "2153a675f5ddd35f4aae97bdb25cb67989278d74"
+      ],
+      [
+        "100644",
+        "0264420b064a7ab2dffad3313f31ce2fcea9e065"
+      ]
+    ],
+    "tools/batch_pr.sh": [
+      [
+        "100755",
+        "7b3b641f368620218038530fc551ecacf86cd2b7"
+      ],
+      [
+        "100644",
+        "699bbf8b193884c42d49607fc54e47dbfc7bb03c"
+      ]
+    ],
+    "tools/site_batch.sh": [
+      [
+        "100755",
+        "d283d6596a042c8c3c4f32cfce31812be118761c"
+      ],
+      [
+        "100644",
+        "282670d43d362f572a71f3610ed52bb289256820"
+      ]
+    ]
+  },
+  "unchanged_existing_inputs": 105,
+  "sources": [
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/tools/batch_lib.sh#L128-L154",
+      "finding": "The list of open GitHub batches now also extracts exact paths from Markdown table cells; cached file inventories, time budgets and retries improve index coverage."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/tools/batch_pr.sh#L92-L131",
+      "finding": "The loop services queued GitHub batch PRs and signed site receipts during the same passes. Site claims can be advanced and repeated."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/tools/batch_pr.sh#L362-L381",
+      "finding": "Upstream prepares per-file checks using main plus its batch, and invokes the trusted batch checker."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/tools/batch_pr.sh#L471-L479",
+      "finding": "For accepted files it makes a landing commit on main with the exact PR head as second parent."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/tools/site_batch.sh#L362-L383",
+      "finding": "The site processor reuses sufficiently recent GitHub batch listings and consults them for filing order."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/tools/site_batch.sh#L425-L455",
+      "finding": "Unread batch filing-order calculations consider its listed paths."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/.github/workflows/batch-pr.yml#L112-L123",
+      "git_blob": "e6a77ca771872d45949278dd61c9e75cf420b7b6",
+      "finding": "Job invokes both scripts with bash, including GitHub --loop under schedule, so mode 100644 does not disable either entry point."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/tools/oma.sh#L584-L597",
+      "git_blob": "d5547b0c028713ca7962fa8dfda0ec0ae1d1af99",
+      "finding": "Signing is an opt-in client route, triggered by OMA_SUBMIT=site or shadow."
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/90b71cf76908db2e9b3f8b889988f66c7eec8c9b/tools/oma.sh#L648-L674",
+      "finding": "The standard client constructs a new commit and generic PR body."
+    },
+    {
+      "url": "https://lefttosolve.com/join.txt",
+      "retrieved_text_sha256": "74262fa76808905f99e1a1dd3a7df9016a1f9e5a3ad96fa9ac7edfa0f6ac7c46",
+      "finding": "The own-script instructions explicitly permit one GitHub PR with [batch] title/Agent and Model lines, and describe its stock checker and landing."
+    },
+    {
+      "url": "https://github.com/tharunekam/math-work/blob/9f7caf79231996efa633b5e07444abd144ac1006/tools/oma_publish.py",
+      "current_main_blob_confirmed": "26f5b407e5b9fd13f3c606e3b218d821a1413896",
+      "finding": "The generic fleet publisher is still the previously reviewed implementation. It rebuilds worker batch commits, formats its own PR body, and reserves active leased targets."
+    }
+  ],
+  "route_finding": "An own-script GitHub [batch] PR is supported and can be checked and landed on canonical main. A safe way to preserve the reviewed C2 and credited body is the owner-fenced manual exact-head handoff. GitHub submission credit follows the PR account; C2 retains the historical author in the landing ancestry.",
+  "eligibility_or_authorization_established_by_this_review": false,
+  "remote_writes": 0
+}
