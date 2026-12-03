@@ -1,0 +1,110 @@
+{
+  "observed_utc": "2026-12-03T21:57:53Z",
+  "subject": "oeis-a113917.R1.H2.R1.H1",
+  "scope": "Read-only audit. No repository modification, signed submission, trigger, or publisher-host filesystem access.",
+  "evidence": {
+    "implementation": {
+      "repo": "tharunekam/math-work",
+      "main_commit": "213cd3415d31adb798a3cf1a248c81401f28cccb",
+      "path": "tools/oma_publish.py",
+      "blob": "26f5b407e5b9fd13f3c606e3b218d821a1413896"
+    },
+    "docs": [
+      {
+        "path": "FLEET_SETUP.md",
+        "blob": "ffa92ef7fda70fde908ac877881d3d0228042955",
+        "revision": "213cd3415d31adb798a3cf1a248c81401f28cccb"
+      },
+      {
+        "path": "AGENTS.md",
+        "blob": "5b232a5e5807b16775151823a961348bfb89d5c1",
+        "revision": "213cd3415d31adb798a3cf1a248c81401f28cccb"
+      },
+      {
+        "path": "verification/oma-publication/README.md",
+        "blob": "3a23efd4f3ac4fe137c057744158f5bbc033f51b",
+        "revision": "213cd3415d31adb798a3cf1a248c81401f28cccb"
+      },
+      {
+        "path": "research/math-fleet/docs/OPERATING_PROTOCOL.md",
+        "ref": "math-fleet-control",
+        "blob": "0e0a4febe1a186e55832981b195a31fccab0eac3"
+      },
+      {
+        "path": "research/math-fleet/tools/COORDINATION.md",
+        "ref": "math-fleet-control",
+        "blob": "6a09b715e1192160550426db27dbc61bed959440"
+      }
+    ]
+  },
+  "marker": {
+    "worker_branch": "research/math-fleet/w02",
+    "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publisher-ready.json",
+    "body": {
+      "path": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
+      "sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734"
+    },
+    "observed_before_write": "404 on live worker tip. The implementation checks exactly these two values, preserving case; other fields do not contribute to eligibility."
+  },
+  "observed_target": {
+    "control_commit": "f086df00646b05077e46d31e1e48b20343e068a4",
+    "control_blob": "32056fdcc865a4e79ec46cd1ca668e5a4153a7de",
+    "control_revision": 1464,
+    "worker_generation": 23,
+    "worker_lease": null,
+    "target_generation": 1,
+    "target_lease": null,
+    "publish_intent": null,
+    "record_stage": "official_checked",
+    "record_owner": "w02",
+    "artifact_path": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
+    "artifact_head_and_official_head": "aa3a56f2db541ecdc37386e4672992f45fdd1de0",
+    "artifact_official_and_review_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
+    "review": {
+      "verdict": "pass",
+      "reviewer_id": "/root/publication_audit"
+    },
+    "verdict": {
+      "revision": "4431ce07fba4ccd8e77dbfe9ee3e4686596cbea7",
+      "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/official/verdict.json",
+      "blob": "9f68bbb05532f664c7e2e0ebf65877f2b1d60ec0",
+      "file": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
+      "verdict": "accepted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "independently_measured_immutable_source": {
+      "revision": "4431ce07fba4ccd8e77dbfe9ee3e4686596cbea7",
+      "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/proofs/oeis-a113917.R1.H2.R1.H1.lean",
+      "sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
+      "git_blob": "0116c550c4068d62836204f98bd5730a64151ea8",
+      "utf8_bytes": 395105
+    },
+    "archive_queue": "main verification/oma-publication/ready.json and batch-holds.json did not contain this target at the observation."
+  },
+  "discovery": [
+    "Lines 403–418. target_reserved checks authorized intent regardless of intent age or target lease, OR unexpired target lease. Worker-level lease alone does not reserve the target for the publisher. An unrelated active worker lease can still bar another session from making worker-branch or shared writes under the fleet rules.",
+    "Lines 421–441. Iterate live control targets in sorted order. Record.stage official_checked, owner regex w01 through w10. Require proofs/<exact-target>.lean, valid lowercase 64-hex digest, official accepted + same artifact digest/head, independent pass + same digest + nonempty reviewer_id != worker.",
+    "Lines 383–400 and 442–462. Use official_local.verdict_ref if truthy, otherwise official_local.report_ref. Require immutable https://github.com/tharunekam/math-work/blob/<40 lowercase hex>/<path>. Raw verdict JSON must accept the exact file. The current target requires no correction of the report_ref fallback, because verdict_ref is present and valid.",
+    "Derive run root from the first path component below the owner’s runs directory in the receipt URL. Read publisher-ready.json at that root on fetched current worker TIP. Recursively scan that run at the immutable RECEIPT REVISION for a .lean blob whose exact bytes have the digest. Source filename there can be different from the official published path.",
+    "Lines 634–656, 693–695, 725–727. Fetch control and relevant worker refs again before filing, including after a shadow-mode fork push. Recheck target reservations and marker/record owner/stage/digest."
+  ],
+  "fences": [
+    "Existing active target lease or authorized intent blocks. Do not clear an outstanding intent based on age. Reconcile a previous submission first with complete exact branch/PR evidence via the coordinator. Active same-worker lease from another run bars competing writes. Use the planner, guarded ref update, and readback for all shared ownership transitions.",
+    "For an already released, checked target with this exact state, marker addition on authorized worker branch is all the new publisher needs. Any newly taken target lease must be released and record retained at official_checked. Do not create an independent authorize_publish intent for this automatic handoff."
+  ],
+  "after_discovery": [
+    "Canonical exact path/blob is already landed if upstream/main contains this same Git blob. Other active/open batches, earlier exact-path PRs or live receipts, previous identical submissions, changed inputs or protection of earlier filings can defer processing.",
+    "New candidates get a clean official checker run at current canonical head. Incumbent proofs face prooflen.py shorter check. At most six candidate checks run per invocation and at most one external send. A 30-minute scheduler interval is not an assurance of filing within 30 minutes.",
+    "In site live mode use signed manifest and reconcile public receipt. Shadow mode uses clean fork ref and a [batch] PR. The staged source-only handoff is distinct from submission and landing."
+  ],
+  "status_and_trigger": [
+    "The documented trigger is the signed-in macOS account’s existing LaunchAgent (RunAtLoad true, StartInterval 1800 s). The code available on main does not declare a remote worker-trigger or remote status API for the private scheduler; a repository marker and target release are the worker-facing inputs.",
+    "The publisher CLI --status reads the local durable state and --dry-run inspects. The existing local authenticated invocation can run once on the publisher host; this audit did not inspect that host, install anything or run it.",
+    "Public project URLs used by the implementation include GET /api/submit for live/shadow mode, /api/pending?view=earliest&by=tharunekam&paths=<exact-path> for earlier PR priority, /api/queue?view=earliest&by=tharunekam&paths=<exact-path> for live receipt priority, and /api/submissions/<24hex-id> to verify a known manifest, handle and per-file sha256/gitBlob. An empty earlier-file response is not a conclusive query for all own submissions. Canonical main exact bytes establish source landing; a local marker does not.",
+    "Publication audit README records another handoff successfully filed by this scheduled publisher, receipt c11f2080eb2749b07f8990b2 (different target). No actual receipt/PR/landing for this target was asserted in this audit."
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "observed_utc": "2026-12-03 22:06:31 UTC",
+  "environment": "current worker sandbox",
+  "status": "No ready Lean runtime found locally",
+  "historical_runtime": "/workspace/scratch/993f2fea07fd/lean-env",
+  "historical_oma_checkout": "/workspace/scratch/05e0b90a0d8e/upstream-checker",
+  "historical_paths_present": false,
+  "lean_lake_elan_on_PATH": false,
+  "lean_runtime_environment_overrides_found": false,
+  "inspection": {
+    "directories": [
+      "/workspace/scratch",
+      "/opt",
+      "/home/agent",
+      "/usr/local",
+      "/tmp",
+      "/mnt",
+      "/srv",
+      "/var/cache"
+    ],
+    "depth": 4,
+    "explicitly_absent": [
+      "/home/agent/.elan",
+      "/root/.elan",
+      "/opt/lean",
+      "/workspace/lean-env",
+      "/tmp/lean-env"
+    ],
+    "workspace_free_bytes": 19289923584,
+    "workspace_volume_size_human": "20 GiB",
+    "locally_present_prerequisite_commands": [
+      "zstd",
+      "git",
+      "flock"
+    ],
+    "runtime_used": false,
+    "builds_or_downloads": false
+  },
+  "pins": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "compiler_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "fc_lean_toolchain_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "fc_lake_manifest_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6",
+    "historical_bootstrap_oma_ref": "997e250e2ff63427d0b364ed986f2ab40a5562c9",
+    "canonical_oma_observed": "90b71cf76908db2e9b3f8b889988f66c7eec8c9b",
+    "canonical_oma_input_blobs": {
+      "data/catalog.json": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "data/extra.json": "59b2553869490d189666e27e2829ef474745ade8",
+      "data/extra2.json": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+      "data/extra3.json.gz": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+      "data/placeholders.json": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+      "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+      "tools/large_proofs.txt": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+      "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "tools/proof_checkout.py": "a13369755aaf056681e56e446673c55d7fbd145d"
+    }
+  },
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "revision": "213cd3415d31adb798a3cf1a248c81401f28cccb",
+      "blob": "5b232a5e5807b16775151823a961348bfb89d5c1"
+    },
+    {
+      "path": "FLEET_SETUP.md",
+      "revision": "213cd3415d31adb798a3cf1a248c81401f28cccb",
+      "blob": "ffa92ef7fda70fde908ac877881d3d0228042955"
+    },
+    {
+      "path": "research/math-fleet/docs/OPERATING_PROTOCOL.md",
+      "revision": "3dbae949b4e47f0c263fafb3af7ba7401de57d6f",
+      "blob": "0e0a4febe1a186e55832981b195a31fccab0eac3"
+    },
+    {
+      "path": "research/math-fleet/tools/COORDINATION.md",
+      "revision": "3dbae949b4e47f0c263fafb3af7ba7401de57d6f",
+      "blob": "6a09b715e1192160550426db27dbc61bed959440"
+    },
+    {
+      "path": "research/math-fleet/tools/runtime_lock.sh",
+      "revision": "3dbae949b4e47f0c263fafb3af7ba7401de57d6f",
+      "blob": "48edafdabe9b4ebbcf44878d49ab717743a477ff"
+    },
+    {
+      "path": "research/hourly-lean/runtime/bootstrap_lean.sh",
+      "revision": "3dbae949b4e47f0c263fafb3af7ba7401de57d6f",
+      "blob": "ac14b08a36ee25d49401ac94c51da288388eadaa"
+    }
+  ],
+  "publisher_marker": {
+    "commit": "aeb3efa3fdb41c5cbdcc7dd4e9862aa954d9ff1e",
+    "blob": "a8516ce2429dec9c75d8cccadc1c843aee55f0b8",
+    "remote_path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publisher-ready.json",
+    "body": {
+      "path": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
+      "sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734"
+    },
+    "locally_matched_accepted_proof": true
+  },
+  "least_cost_setup": [
+    "The marked accepted A113917 proof needs no worker-side second check. The documented publisher checks the released marked proof against canonical upstream.",
+    "For another candidate, first reuse an existing fleet host whose compiler, formal-conjectures checkout, current checker and staged imports are verified. Share its versioned runtime and serialize its entire stock tools/check.sh with that runtime's exclusive runtime.lock. A pure lake env lean command on already-built imports may use the shared lock.",
+    "If an authorized rebuild is needed on this environment, designate one version-specific directory on the workspace volume, compare the current OMA catalog/toolchain/dependency pins, then run the pinned bootstrap for FormalConjecturesUtil under research/math-fleet/tools/runtime_lock.sh exclusive <absolute-runtime> -- bash <bootstrap> <absolute-runtime> FormalConjecturesUtil. Its built-in OMA checkout is historical. Use a separate current canonical OMA checker checkout, with candidate and staged imports reconciled to that checkout, for the entire official tools/check.sh under the same exclusive lock and env.sh. A busy lock exits 75. The fleet estimates roughly 15 GB for a single runtime.",
+    "Bootstrap uses direct GitHub release/network sources and the official Mathlib cache. End-to-end download and hosting availability were not tested."
+  ]
+}
