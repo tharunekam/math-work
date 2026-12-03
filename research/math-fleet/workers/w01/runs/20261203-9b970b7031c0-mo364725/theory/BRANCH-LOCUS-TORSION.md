@@ -1,0 +1,9 @@
+# Exact torsion of the relative branch locus
+
+Use A,B,L and n from BRANCH-LOCUS-CONE-CHART.md. Without any torsion-free hypothesis, Hₙ₋₂(B,L;Z) has torsion group isomorphic to (Z/2)ᵘ, where u is the number of unanchored connected regular tetrahedral or higher-dimensional dual components having inconsistent signs around a cycle.
+
+The top boundary in (A,B) contains one row per relative ridge outside B of degree zero, one or two. Each connected component of its signed incidence graph is reduced over the integers using the rows of a spanning tree. These supply |V|−1 unit pivots. In an anchored component a row at an anchor supplies the remaining unit pivot. In a coherent unanchored component all remaining entries of its last column are zero. An incoherent unanchored component has only entries 0 and ±2 after eliminating its tree, and at least one ±2: orientations from the tree satisfy an edge precisely when its remaining row is zero. Its last nonzero Smith invariant is therefore 2. Components have disjoint rows and columns; zero rows supply only free summands. This determines the torsion of the cokernel of ∂ₙ(A,B).
+
+The next relative boundary maps that cokernel to the free abelian chain group Cₙ₋₂(A,B); its kernel is Hₙ₋₁(A,B). Every torsion element belongs to the kernel. The triple of complexes L⊆B⊆A and the acyclicity of (A,L) identify Hₙ₋₁(A,B) with Hₙ₋₂(B,L). This proves the asserted torsion decomposition. The argument also applies to an absolute integral-acyclic X with empty L and its branching codimension-one subcomplex B, in positive homological degrees (and with the usual reduced conventions at the bottom).
+
+This obstruction excludes branch pairs having odd torsion or torsion of order four, irrespective of the numbers of simplices, and does not imply a unit minor when all its other hypotheses are met.

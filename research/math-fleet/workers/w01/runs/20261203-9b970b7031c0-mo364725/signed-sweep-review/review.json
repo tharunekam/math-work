@@ -1,0 +1,36 @@
+{
+  "reviewer": "artifact_ready",
+  "verdict": "pass as ordinary mathematics under stated premises",
+  "relationship": "I did not author the sweep or its mapping-cone application.",
+  "reviewed": "work/mo364725/theory/NONORIENTABLE-SWEEP.md",
+  "source_sha256": "e1e3162174d8cbc8affeed8c9f3253ffc6059d793fa12ec74df227fe615a36cb",
+  "companion_chart": {
+    "path": "work/mo364725/theory/BRANCH-LOCUS-CONE-CHART.md",
+    "sha256": "2ee468179607ee9461b6f503631c2c40eaa07534a180b57ca9b75e3d4c65e55a"
+  },
+  "checks": [
+    "The graph is finite, simple, two-vertex-connected and has a negative cycle. Removing a sole neighbor of a component outside the current ear subgraph would separate it from the remainder of the initial cycle, so the ear growth with distinct endpoints includes all vertices. Extra edges never destroy connectedness.",
+    "Starting with one unsatisfied cycle edge, the proposed consecutive vertex flips move that edge and preserve a spanning path. For a compatible ear, the break runs from x to y just after x flips. For an incompatible ear the break runs from y to x just before x flips. Every newly flipped and unflipped segment attaches to a currently connected old endpoint, including both intermediate endpoint flips.",
+    "For weights 0 or ±1 with odd support, the signed sum has odd parity throughout, endpoints opposite, and step size at most two. A visited signing therefore gives a sum of magnitude one. The signed incidence rows on a satisfied tree have an (N−1)-minor of magnitude one by leaf removal and primitive kernel generator equal to the signing. Adding the chosen weight row has determinant of magnitude one.",
+    "When there is just one unanchored two-connected unbalanced regular component and the full top boundary is injective over F2, its indicator yields an odd branch row. Ordinary tree and one anchor in all other components give unit pivots disjoint from this component. The rows in the resulting determinant belong to the original matrix. Acyclicity of the total absolute or relative complex in the application implies the needed mod-two injectivity.",
+    "A nondegenerate simplicial f between triangulated projective planes with H1(Z) isomorphism has integral-acyclic mapping cone. Naturality of UCT gives nonzero H2(F2) and the unique nonzero triangulated mod-two 2-cycle uses every triangle, so every target triangle has an odd number of source triangle preimages.",
+    "The block signed dual graph tracks orientability of the source surface. Removing the interior of one triangular face leaves a connected punctured surface. Paths can avoid the triangulation vertices, so the dual graph of the remaining triangles is connected. Nonorientability gives a negative cycle. The coherently oriented ordinary trees in the connected blocks can be contracted with integral unit pivots. Choose an actual ordinary interface row on each satisfied block-tree edge and a single actual target triangle row, with one signed contribution per nondegenerate lift. This yields a full-column unit minor. With X integral-acyclic, deleting the selected triangle rows from its 2-skeleton gives an integral spanning 2-tree by the exact sequence of the pair."
+  ],
+  "limits": [
+    "Two-vertex-connectivity, an unbalanced cycle, signed-unit graph incidences and odd row coefficients of magnitude at most one are substantive. The single-unanchored-component statement and the specific block-compatible mapping cone are different applications.",
+    "The mapping-cone argument presupposes an actual block-compatible relative collar/cone triangulation with connected coherently oriented ordinary facet graphs and at most one chosen target subtriangle lift per source-triangle block. Arbitrary triangulations and multiple remaining unanchored components are outside its conclusion.",
+    "The finite probe illustrates both endpoint patterns and validates exact small minors. The general proof is the ear induction. No Lean or hosted result is implied."
+  ],
+  "boundary_probe": {
+    "negative_triangle_signings": 4,
+    "ear_signings_per_triangle": 8,
+    "graphs": 32,
+    "compatible_ear_cases": 16,
+    "incompatible_ear_cases": 16,
+    "connected_satisfied_states": 192,
+    "odd_rows_per_graph": 122,
+    "verified_actual_unit_minors": 3904
+  },
+  "probe_source_sha256": "a5a9dc90944fc2d0e31d646b91202083b46df526d634be9518585a8f37de50d8",
+  "probe_result_sha256": "f9f3f1a21a92163538b44100ded18742bdeb436aef67b8693095d91233f6b1eb"
+}
