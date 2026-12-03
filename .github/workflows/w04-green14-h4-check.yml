@@ -41,14 +41,14 @@ jobs:
       - name: Check out the immutable W04 proof and original checker receipts
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 805feff72737dee8ab246511b2bde25ee2bf2dd3
+          ref: b3d08173145fb6d36ff9e4aac19d74f7dc9d58fa
           path: source
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean
-            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-core.json
-            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-inputs.json
+            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean
+            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/evidence/checker-core.json
+            /research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1/evidence/checker-inputs.json
 
       - name: Check out the archived Elan installer used by W10
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -127,7 +127,7 @@ jobs:
               (root / 'result.json').write_text(json.dumps({
                   'status': 'infrastructure_fault', 'reason': 'Verifier did not produce an outcome',
                   'github_sha': os.environ['GITHUB_SHA'], 'github_run_id': os.environ['GITHUB_RUN_ID'],
-                  'proof_sha256': '8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15'
+                  'proof_sha256': 'b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f'
               }, indent=2) + '\n')
           lines = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix()
                    for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS']

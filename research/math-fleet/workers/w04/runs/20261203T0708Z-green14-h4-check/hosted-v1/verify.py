@@ -22,9 +22,9 @@ BASE = Path("research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-chec
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 CHECKER_COMMIT = "007c0c6f58b7dec5780920e44b0859e555e7fb6a"
 FORMAL_COMMIT = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
-PROOF_SHA256 = "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15"
-SOURCE_COMMIT = "805feff72737dee8ab246511b2bde25ee2bf2dd3"
-SOURCE_PATH = Path("research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check")
+PROOF_SHA256 = "b2c9e384b5ccdbf4994f500b16550fbca21f959b495932c5d2f95237ed22b58f"
+SOURCE_COMMIT = "b3d08173145fb6d36ff9e4aac19d74f7dc9d58fa"
+SOURCE_PATH = Path("research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/checkpoint32-v1")
 PARENT = TARGET.rsplit(".", 1)[0]
 PARENT_MODULE = "R_" + re.sub(r"[^A-Za-z0-9]", "_", PARENT)
 EXPECTED_LINT = {"file": "proofs/" + TARGET + ".lean", "type": "step", "problem": TARGET,
@@ -99,7 +99,7 @@ def validate_request(request):
             and set(by_path) == set(CANONICAL_REDUCTIONS) | {EXPECTED_LINT["file"]},
             "request must have exactly the proof and its four canonical ancestor reductions")
     proof = by_path[EXPECTED_LINT["file"]]
-    require(proof["git_blob"] == "17fb3d1b0eb42446be016e4d8a15c7d5342d22c2" and proof["sha256"] == PROOF_SHA256,
+    require(proof["git_blob"] == "ef06d5bf5ad061cbefcb36ef73e05da52a9ca77a" and proof["sha256"] == PROOF_SHA256,
             "archived proof identity mismatch")
     require(proof["canonical_blob_at_pin"] is None, "proof is already present at the checker pin")
     for path, blob in CANONICAL_REDUCTIONS.items():
