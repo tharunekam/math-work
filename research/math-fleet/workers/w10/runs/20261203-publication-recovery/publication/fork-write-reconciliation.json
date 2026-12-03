@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_fork_write_attempt_and_reconciliation",
+  "observed_at": "2026-12-03T07:21:18Z",
+  "repository": "tharunekam/open-math-agents",
+  "branch": "math-fleet/proof/c1043e9be8a00d97fd1655a544e9322442d58aef74f658e2f326557127884bb5",
+  "prepared_base": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+  "expected_tree": "1ddbc6ae9d29e2346a0fdd182f1da6937fd68cb1",
+  "intended_change": "Add exactly one freshly checked known Green14 step proof and its four freshly checked R2 prerequisite reductions.",
+  "tree_write_attempts": [
+    {
+      "attempt": 1,
+      "operation": "github.create_tree",
+      "result": "ReadTimeout",
+      "confirmed_success": false
+    },
+    {
+      "attempt": 2,
+      "operation": "github.create_tree",
+      "result": "MCP -32603 Internal error",
+      "confirmed_success": false,
+      "retry_preceded_by_exact_branch_and_pr_reconciliation": true
+    }
+  ],
+  "tree_readback": {
+    "status": 404,
+    "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/trees/1ddbc6ae9d29e2346a0fdd182f1da6937fd68cb1"
+  },
+  "branch_readback": {
+    "status": 404,
+    "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/ref/heads/math-fleet/proof/c1043e9be8a00d97fd1655a544e9322442d58aef74f658e2f326557127884bb5"
+  },
+  "pr_readback": {
+    "matching_pr_count": 0,
+    "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls?state=all&head=tharunekam%3Amath-fleet%2Fproof%2Fc1043e9be8a00d97fd1655a544e9322442d58aef74f658e2f326557127884bb5&per_page=100",
+    "response": []
+  },
+  "fork_main_at_readback": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+  "canonical_main_at_readback": "c3308c34b32c8c0925d5e6f1b8940b8ce2cf6886",
+  "fork_commit_create_attempts": 0,
+  "fork_ref_write_attempts": 0,
+  "pr_create_attempts": 0,
+  "fallback": "Prepare a verified local clean commit and Git bundle for the authorized CLI publisher. Preserve actual source, target, prerequisites and original receipts on the worker branch.",
+  "upstream_completion": false
+}

@@ -4,7 +4,7 @@
     "worker_generation": 12,
     "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2",
     "acquisition_commit": "d5c3de00a320ca845c64af2552c0dc11d58063b1",
-    "heartbeat_commit": "6a8d51e1e10ef609d18e2ae57c43608a9dd2a4ec",
+    "heartbeat_commit": "9265f6f381438bdd27402b879d1c5c94f2688dc7",
     "target_generation": 1,
     "target_acquisition_commit": "6a8d51e1e10ef609d18e2ae57c43608a9dd2a4ec"
   },
@@ -1919,7 +1919,7 @@
     "target_generation": 1,
     "publication_checkpoint": "Research complete; release this same fence after publication is verified."
   },
-  "next_action": "Obtain current per-file official checker verdicts for four R2 prerequisites, then publish the clean five-file batch if ownership, source compatibility and duplicate reconciliation hold. Exact-head PR lookup is required after any ambiguous creation response.",
+  "next_action": "Finish independent clean-head binding, record official_checked, and release the checked target for CLI publication. The CLI publisher must reconcile current canonical/fork/PR state, authorize publication through the coordinator, push to the submission fork and open the batch PR. Record completion only on canonical merge.",
   "older_run_history": [
     {
       "completed_at": "2026-11-30T01:35:50.706Z",
@@ -2031,8 +2031,8 @@
     "worker_id": "w10"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "active_prerequisite_verification_after_fresh_leaf_acceptance",
-  "updated_at": "2026-12-03T07:07:27.174625Z",
+  "status": "checked_batch_prepared_for_cli_publication_after_connector_write_failures",
+  "updated_at": "2026-12-03T07:30:59.561440+00:00",
   "worker_id": "w10",
   "latest_e472_prefix_research": {
     "target": "Erdos472.erdos_472.R1.H2",
@@ -2248,11 +2248,29 @@
     },
     "saved_fresh_receipt_commit": "80fb0f69e8d32e518b63a78828d0d9691544db93",
     "prerequisite_check": {
-      "status": "reviewed_request_prepared",
+      "status": "four_individual_official_checks_accepted",
       "target_count": 4,
-      "fresh_checks_observed": 0,
+      "fresh_checks_observed": 4,
       "request_sha256": "0c43d01b8b819c8c9608a5dfe952adea365888078854852192209817efaf30ed",
-      "review_sha256": "48b01b65a6e0624fc3888008d69bd61f7208bf92ed70a2a1d4349ca005976970"
+      "review_sha256": "48b01b65a6e0624fc3888008d69bd61f7208bf92ed70a2a1d4349ca005976970",
+      "workflow_run_url": "https://github.com/tharunekam/math-work/actions/runs/47055388015",
+      "workflow_head": "7d9687710492182245fa5e178cdd59bc0a549fe9",
+      "artifact_zip_sha256": "141f1d9e2f77589df80c3e93132f0c957a31b85499d733f6ead15998607f9cc5",
+      "independent_review_sha256": "bef7853026859af260ca29c8597b154dd1b0557feba3b1222adac345f11e2539"
+    },
+    "fresh_prerequisite_rechecks": 4,
+    "publication": {
+      "status": "connector_fork_tree_writes_failed_cli_bundle_prepared",
+      "tree_write_attempts": 2,
+      "fork_ref_write_attempts": 0,
+      "pr_create_attempts": 0,
+      "matching_pr_count_at_last_lookup": 0,
+      "candidate_head": "0d745c75195f25ffb7575c302a19afb3e843337c",
+      "candidate_tree": "67ec518b29b315585fd0cd842c9262a576084f0e",
+      "candidate_base": "c3308c34b32c8c0925d5e6f1b8940b8ce2cf6886",
+      "branch": "math-fleet/proof/c1043e9be8a00d97fd1655a544e9322442d58aef74f658e2f326557127884bb5",
+      "bundle_sha256": "960387766cd36d0bed6fbb392b5ec94ba966b3d20def0dad38f99ac98264c6fc",
+      "upstream_merged": false
     }
   }
 }

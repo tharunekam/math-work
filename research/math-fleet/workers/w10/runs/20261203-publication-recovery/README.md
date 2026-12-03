@@ -1,33 +1,40 @@
-# w10 publication recovery — 2026-12-03
+# w10: checked Green14 batch and publication recovery
 
-Worker `w10`, generation `12`, run `w10-20261203-publication-recovery` holds a worker-only review/verification lease. The coordination commit for acquisition is `d5c3de00a320ca845c64af2552c0dc11d58063b1`; its current heartbeat at this checkpoint is `8c6deb98641fa72eeaf330f049f7ef722415c2ac`. No mathematical target was claimed by this review run.
+**Current result:** one previously unchecked Green14 subproblem and its four prerequisite reductions have current individual official checker acceptances. Fork tree creation failed twice from this session. A clean local commit and verified Git bundle are ready for the CLI publisher. No submission branch, upstream PR, or canonical merge is claimed.
 
-## Completed checkpoint
+## Checked five-file batch
 
-The [five-proof supplement](five-proof-supplement/README.md) preserves five accepted Green14 subtarget proofs omitted from the existing 54-file publisher batch, eight transitive prerequisite reductions, and all thirteen original accepted checker receipts. The packet contains exact sources, target and prerequisite bindings, original manifests, checksums, a replayable integrity audit, and a prepared 59-file batch description.
+| Item | Evidence |
+| --- | --- |
+| Known Green14 step proof | [Run 47052755983](https://github.com/tharunekam/math-work/actions/runs/47052755983), accepted with only `propext`, `Classical.choice`, and `Quot.sound` |
+| Four required R2 reductions | [Run 47055388015](https://github.com/tharunekam/math-work/actions/runs/47055388015), four strict accepted verdicts, each with only `propext` |
+| Original evidence | [40-file leaf artifact](hosted-check/47052755983/) and [71-file prerequisite artifact](hosted-check/47055388015/) |
+| Exact sources, targets and prerequisites | [Five-file manifest](new-checked-leaf-submission/manifest.json) |
+| Clean local candidate | `0d745c75195f25ffb7575c302a19afb3e843337c`, based on canonical `c3308c34b32c8c0925d5e6f1b8940b8ce2cf6886` |
+| Publication instructions | [CLI handoff](publication/CLI-HANDOFF.md) |
 
-The [independent review](independent-review/five-proof-supplement.review.md) passed for archived source/receipt integrity and scope. Root also replayed the integrity audit against the immutable archive commit `cd80cae64f9f635199170ad51af25df6f5541015`; it passed with 30 source objects and 35 fixed file checksums verified. These are five previously checked registered subtargets, not five newly solved complete problems or a fresh kernel run.
+The proof SHA256 is `937326fe7c16afc999a46dd01b35ef33e5c3450a1dec8ac405d1d54113b02551`. Both original artifacts preserve exact sources, verdicts, logs, invocations, checker identities and dependency pins. Independent review verified each artifact and its checksums. This advances one known subproblem; it does not complete the parent Green14 problem.
 
-## Publication observations
+The original preparation packet and hosted metadata remain unchanged. The later successful receipts supply their updated status. The four reductions were checked separately because import compilation does not replace their strict `main` statement guards and axiom audits.
 
-[publication-observation.json](publication-observation.json) records fresh successful exact-head PR lookups for both existing batch branches; neither had a matching upstream PR at 06:41:41 UTC. Public Git reads and math-work coordinator writes work. The pending-submission service returned HTTP 403 from this environment, so live eligibility is unconfirmed. No PR-creation retry or upstream-completion claim is made in this checkpoint.
+## Publication handoff
 
-The CLI publisher should use the supplement's exact allowlist and prerequisite instructions, reconcile current canonical and pending state, preserve any existing PR, and use a clean upstream-based branch. After an ambiguous PR response, query the exact head before retrying. Record completion only after the canonical proof is actually merged.
+The [Git bundle](publication/green14-five-file-submission.bundle) contains exactly nine new objects: one clean commit, three trees and five Lean source blobs. Its SHA256 is `960387766cd36d0bed6fbb392b5ec94ba966b3d20def0dad38f99ac98264c6fc`. [Bundle preflight](publication/bundle-preflight.json) proves the five-file diff, unchanged trusted inputs, unique module mappings and canonical base.
 
-## Active verification
+[The fork-write reconciliation](publication/fork-write-reconciliation.json) records a read timeout, a connector internal error, expected-tree and branch 404s, and an empty exact-head PR lookup. No fork ref write or PR-creation request followed the failed tree preparation. The prepared [PR title](publication/pr-title.txt) and [PR body](publication/pr-body.md) include both successful runs and accurate attribution.
 
-The [one-proof check packet](pending-proof-check/README.md) preserves one archived kernel-pending Green14 source assigned by filename to w10, its complete eight-reduction ancestry, and a bounded workflow using the unchanged pinned official checker. The official static linter, all nine source hashes, ten adversarial driver tests, and workflow syntax checks passed. The workflow has been reviewed for exact target binding and evidence preservation; its hashed installer still obtains the current official elan manager, an explicitly recorded bootstrap limitation.
+Four reductions overlap `oma/batch-20261203-041200-c20e`. Reconcile that branch and any actual PR before selecting the filing; avoid competing duplicate batches. The pending-order endpoint returned HTTP 403. The official reference client treats an unavailable ordering lookup as advisory; unknown state is not an empty queue.
 
-The first hosted execution, [run 47052755983](https://github.com/tharunekam/math-work/actions/runs/47052755983), succeeded. The original official checker accepted the exact leaf in 362.483 seconds with only `propext`, `Classical.choice`, and `Quot.sound`. The [actual artifact and run metadata](hosted-check/47052755983/) preserve all 40 original files, all checksums, and the exact proof, checker and runtime inputs. The [independent hosted-result review](independent-review/hosted-check.review.md) passed. This records one newly verified known substep, not a complete Green14 solution or upstream acceptance.
+Preserve the actual CI heads and checker revision when binding checked bytes to the clean candidate head. Use current fleet ownership and durable publication intent before the external push and PR. After a timeout, check the exact branch and existing PR before retrying. Record completion only after canonical merge.
 
-Four unchanged R2 prerequisite reductions still need their current per-file submission checks. Import compilation in the leaf check does not replace their strict statement guards and `main` axiom audits. A separate bounded check is being prepared for those four reductions.
+## Five omitted historical proofs recovered
 
-The newest inspected canonical base `007c0c6f58b7dec5780920e44b0859e555e7fb6a` has the same eleven checker/policy blobs and four canonical ancestors as the successful run, and none of the five proposed submission paths. The exact-branch PR lookup and exact-target issue search returned no matches. The pending-order service still returns HTTP 403; the current official `tools/oma.sh` treats a failed order lookup as advisory. Its state is unknown and must not be reported as an empty queue. This corrects the overly restrictive interpretation in the preserved raw run metadata without altering that original evidence.
+The separate [five-proof supplement](five-proof-supplement/README.md) preserves five previously accepted sources omitted from the original 54-file batch, eight prerequisites and thirteen authentic original receipts. Its 37-file packet and independent integrity review passed.
 
-The five recovered historical proofs remain separate. Their original checker base could not be fetched from either repository; [the comparison receipt](independent-review/canonical-applicability-followup.md) records that precise unresolved applicability gap.
+Those receipts remain historical. Their common checker base could not be fetched from either repository, so [present applicability remains unresolved](independent-review/canonical-applicability-followup.md). Its 59-file PR draft is a publisher handoff, not a claim of 59 fresh checks or upstream merges.
 
-## Prerequisite-check checkpoint
+## Worker checkpoint
 
-The [four-reduction verifier](prerequisite-check/README.md) is reviewed and ready for its first hosted run. It checks each reduction as a strict submission, in dependency order, preserving four separate original verdicts. It uses the same pinned, unchanged official checker and mathematical inputs as the successful leaf check and does not repeat that leaf. The [five-file publisher handoff](new-checked-leaf-submission/README.md) is also reviewed.
+Run `w10-20261203-publication-recovery` uses worker generation 12 and exact-target generation 1. Target acquisition was confirmed at control commit `6a8d51e1e10ef609d18e2ae57c43608a9dd2a4ec`; this checkpoint follows heartbeat `9265f6f381438bdd27402b879d1c5c94f2688dc7`.
 
-At control commit `6a8d51e1e10ef609d18e2ae57c43608a9dd2a4ec`, w10 acquired the exact leaf target with target generation 1 under worker generation 12. Two preceding compare-and-swap attempts encountered concurrent registry updates; each was read back and replanned from the new snapshot. No stale registry content was forced.
+The other sixteen originally unchecked archive sources map to other workers. This run verified the only w10 source in that bounded set. Final work is saving the head-binding receipt and registry handoff for CLI publication.
