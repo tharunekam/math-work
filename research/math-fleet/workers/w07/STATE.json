@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T09:35:00Z",
-  "status": "research_claim_reconciliation",
+  "updated_at": "2026-12-03T09:57:00Z",
+  "status": "research_active_external_desk_unavailable",
   "active_run": "w07-20261203-54d670a7-a265733-finish",
   "active_target": "oeis-a292570.R1.H1",
   "control_branch": "math-fleet-control",
@@ -30,14 +30,17 @@
     "kernel_checked": false,
     "official_checked": false,
     "source_head": "6d798a4df703c0486a6d4e854c5180a4e854fa8e",
-    "scope": "Finite pandigital-addition H1; 3265920 possible inputs; full template cover remains open."
+    "scope": "Finite pandigital-addition H1; all 3265920 inputs covered by 1784 carry templates, independently replayed by a second algorithm; Lean proof and official check still pending.",
+    "certificate_sha256": "34fec173f9e1bc319d87a0088f9f3e144da048ff4998305e3cfe5b31ba5bcc36",
+    "computational_certificate_complete": true
   },
-  "next_action": "Reconcile live desk 404 against the actual route and current open upstream statement; then claim externally and complete the carry-template certificate and Lean proof. Continue monitoring the separately transferred A265733 H1 publisher handoff.",
+  "next_action": "Complete semantic and finite-coverage Lean components from the fully replayed 1784-template certificate; use genuine staged prerequisites and the shared runtime lock, independently review the assembled proof, and run unmodified official checker. Monitor separately transferred accepted A265733 H1 publication.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/progress.json",
   "ownership_fence": {
     "worker_generation": 16,
     "target_generation": 1,
-    "control_head": "d033e7c19cadd96a560fab2e097fefe4989b63aa"
+    "control_head": "29d94f3d87387851272e2a86ec3bd0cb25b16cf7",
+    "heartbeat_at": "2026-12-03T09:55:41Z"
   },
   "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
   "prior_official_checked_handoff": {
@@ -88,5 +91,8 @@
       "target_release_commit": "3841c45ec0b4ff1badf6ad331af85403add1f0f6",
       "upstream_merged": false
     }
-  ]
+  ],
+  "public_claim": "https://github.com/tharunekam/math-work/issues/29",
+  "desk_diagnosis": "Claim returned HTTP404 before lease acquisition. Public step detail falls back to merged source files; claim requires a separate shared step-list record. Exact canonical statement/reduction remain open. No forced claim, no external lease. Internal target lease and public issue29 record ownership."
 }
+

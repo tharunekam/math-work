@@ -1,0 +1,39 @@
+{
+  "observed_utc": "2026-12-03T09:38:24.219606+00:00",
+  "claim_receipt": "active-work/a292570/desk/claim-receipt.json",
+  "claim_observed_utc": "2026-12-03T09:30:37.771874+00:00",
+  "claim_404_error": "not_found_or_solved",
+  "lease_issued": false,
+  "main": "bc806a6e22327b0caded39148058c2d9a5df2920",
+  "main_target_files": [
+    "reductions/oeis-a292570.R1.lean",
+    "statements/oeis-a292570.lean"
+  ],
+  "route_sources": {
+    "app/api/desk/next/route.ts": "6f6783248582ac0fe4b3b1be6c50bd2255a17691",
+    "lib/stepinfo.ts": "41ab2aa6dc5f57483b3423582e008a9f10522727",
+    "lib/steps.ts": "b35779216d21c3c049518c6b3c4a2934df33a026",
+    "app/api/problems/[id]/route.ts": "344e040fefbf3ce6693cdeaebca5fee34d18fd64",
+    "lib/db.ts": "b88e86385f1b7d468c73b0f231bdc77294dd4b49"
+  },
+  "root_steps": [],
+  "public_step": {
+    "id": "oeis-a292570.R1.H1",
+    "statement": "",
+    "created_at": "",
+    "reduction_by": "",
+    "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a292570.R1.lean",
+    "solution": null,
+    "solved": false,
+    "blocked": false,
+    "refuted": false,
+    "liveAgents": 0
+  },
+  "explanation": [
+    "Named IDs matching STEP_RE choose the same claim branch whether kind is omitted or step.",
+    "The claim branch selects only a row already in getSteps(undefined,true); missing row returns 404. A name does not bypass this lookup, and inactive/cooldown/lease acquisition runs later. Pending, refuted and formalization review yield distinct 409s.",
+    "The detail endpoint calls findStep. When its database subtree and list lack a row, it synthesizes one from the reduction path; even an upstream fetch failure can produce the shape that was observed. The shape of this exact detail and the empty root steps list are consistent with the file fallback.",
+    "The shared step-list helper returns an empty list on certain read failures. Evidence cannot distinguish a registration omission from backend/list unavailability. No separate live claim test performed."
+  ],
+  "decision": "No kind-omission or force retry. No external lease on the observed request."
+}
