@@ -1,0 +1,7 @@
+# Recovery batch metadata review
+
+The 21 paths in the draft PR body are exactly the 21 additions from base `67ca77a` to staged head `b20ac3b`. Every staged blob matches the archived proof’s size, SHA-256 and Git object ID. All 21 saved lint results passed, and the 42 saved kernel verdicts accepted their corresponding targets. At upstream snapshot `f708c67`, all 17 distinct recorded prerequisite paths were present and all 21 submitted proof paths were absent. The checker script, lint script, catalog and those prerequisites had unchanged Git objects since the recorded recheck base.
+
+The other-author pending index returned no matches for the 21 paths at 05:09:19 UTC on December 3. None appears in the archived changes for 76 of the publisher’s own PRs. All 69 PRs in the available open-PR search snapshot were in that archive. I confirmed unchanged heads for 68. GitHub returned no advertised head and could not generate the current file list for #121933 (HTTP 422). Its archived changes cover a Hilbert 5 target. The archive separately flags two earlier submissions, #68702 and #14157, both excluded from this batch.
+
+A CLI publisher must still reconcile the exact batch head, canonical main, open PRs, other-author batches and queue priority at publication time. This review checked existing artifacts and filing-order evidence. It performed no new Lean compilation or independent mathematical review of the 21 results. [Machine-readable review](recovery-batch-metadata.json)

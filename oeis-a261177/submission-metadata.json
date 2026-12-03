@@ -62,17 +62,11 @@
       "attempt": "single-worker prerequisite prebuild"
     }
   ],
-  "continuation_automation": {
-    "id": "Automation_c6fd8df33e4c81919ccc9758b4a4c860",
-    "cadence": "hourly",
-    "first_check": "2026-12-02T18:40:00-06:00",
-    "requires_no_competing_owner": true
-  },
   "claim_latest_progress_note": 1032896,
   "publisher_workflow": {
     "source_branch": "coordination/publish-a261177-54d670a7",
     "path": ".github/workflows/publish-a261177-h2.yml",
-    "status": "locally rehearsed against current fork base; public deployment and execution unconfirmed",
+    "status": "OBSOLETE: do not deploy or dispatch; keep submission-fork Actions disabled",
     "requires_official_kernel_acceptance": true,
     "target_branch": "math-fleet/proof/b3db580d835e369874fdad0f4e73950330ad23b3435163725dd5d9514a5ab2cf",
     "target_base": "100112cd11ae6800ce6d78ec9fb8fb5e586864ac",
@@ -82,7 +76,8 @@
     "source_branch_last_confirmed_tip": "100112cd11ae6800ce6d78ec9fb8fb5e586864ac",
     "expected_proofs_subtree": "0d0915b351ba3aca283a0eae42c07d496fb9dd5c",
     "local_workflow_sha256": "78b877d44625f59e282187ef9368f3ea1aa702683a78247ebe82712afa59e894",
-    "local_rehearsal": "passed: one added proof with the accepted blob; repeat stopped on moved base"
+    "local_rehearsal": "passed: one added proof with the accepted blob; repeat stopped on moved base",
+    "superseded_by": "Current FLEET_SETUP.md and the existing 21-file CLI recovery batch"
   },
   "official_kernel_theorem": "OMA.solution",
   "official_kernel_target": "OMA.R_oeis_a261177_R1.H2",
@@ -93,28 +88,37 @@
   ],
   "official_kernel_accepted_at": "2026-12-03T00:14:31Z",
   "ancestor_reduction_pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/137944",
-  "public_proof_branch_publication_confirmed": false,
+  "public_proof_branch_publication_confirmed": true,
   "claim_done_note": 1032129,
   "claim_last_confirmed_lead_heartbeat": "2026-12-03T00:39Z",
   "public_branch_status": {
+    "checked_at": "2026-12-03T06:41:00Z",
     "canonical_branch_ref_confirmed": true,
-    "last_confirmed_canonical_tip": "100112cd11ae6800ce6d78ec9fb8fb5e586864ac",
-    "branch_recreated_at": "2026-12-03T00:40Z",
-    "recreated_from": "tharunekam/open-math-agents main",
-    "recreation_verification": "GitHub REST",
-    "canonical_proof_commit": null,
-    "canonical_proof_commit_confirmed": false,
-    "upstream_checked_at": "2026-12-03T00:37Z",
+    "last_confirmed_canonical_tip": "d43a8fd6753d9330499fb45ca70cfd79fb777e65",
+    "canonical_proof_commit": "d43a8fd6753d9330499fb45ca70cfd79fb777e65",
+    "canonical_proof_commit_confirmed": true,
+    "proof_blob": "9593b8c5c6b1d1b4224540fee83a7e6d6af2b222",
+    "upstream_main_at_check": "f708c6717880edbf799350a04cad219a45585209",
     "upstream_proof_on_main_at_check": false,
-    "upstream_exact_proof_pr_at_check": false,
-    "canonical_branch_absent_at_0037_check": true,
-    "last_direct_write": {
-      "operation": "create_file",
-      "approximate_time": "2026-12-03T00:41Z",
-      "result": "Internal error"
-    },
-    "earlier_native_git_push": "Could not obtain a username",
-    "browser_commit_page": "Signed in, HTTP 504"
+    "exact_canonical_head_upstream_pr_count": 0,
+    "exact_recovery_head_upstream_pr_count": 0
   },
-  "publication_status_path": "publication-status.json"
+  "publication_status_path": "fleet-handoff/publication-status.json",
+  "repository_visibility": "public",
+  "assigned_worker": "w02",
+  "assigned_research_branch": "research/math-fleet/w02",
+  "fleet_handoff_path": "fleet-handoff/README.md",
+  "publication_batch": {
+    "branch": "oma/batch-20261202-231215-13p",
+    "head": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
+    "base": "67ca77ada29928a142248d4adcd84a59ce6b6e37",
+    "file_count": 21,
+    "contains_identical_proof": true,
+    "manifest": "https://github.com/tharunekam/math-work/blob/cd80cae64f9f635199170ad51af25df6f5541015/verification/oma-recovery-20261203/manifest.json",
+    "pr_body": "https://github.com/tharunekam/math-work/blob/cd80cae64f9f635199170ad51af25df6f5541015/verification/oma-recovery-20261203/upstream-pr.md"
+  },
+  "owner_integration": "Waiting for the live w02 owner; this session's guarded acquisition was not applied, and its existing source branch preserves this handoff without modifying w02",
+  "prerequisite_blob_on_upstream": "1bdcdf7933318eb4ed70d61da852b52f1f20bb65",
+  "legacy_standalone_pr_body": "Historical only. Do not open a duplicate H2 PR; resume the existing recovery batch after live reconciliation."
 }
+

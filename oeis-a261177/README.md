@@ -1,142 +1,74 @@
 # Delacorte size-20 lower bound: `oeis-a261177.R1.H2`
 
-Lean accepted the complete registered H2 lower-bound statement for the
-20-by-20 Delacorte grid. The proof certifies Markus Sigg's historical
-arrangement and its score of 51,095,165. Optimality at size 20 and the
-separate H1 upper bounds lie outside this theorem.
+The complete registered H2 lower-bound statement is Lean checked. It certifies Markus Sigg's historical 20-by-20 grid with score **51,095,165**. H1, size-20 optimality, and the whole root conjecture remain separate obligations.
 
-## Status
+## Current publication status
 
-- On 3 December 2026 at 00:14:31 UTC, the pinned official checker accepted
-  `OMA.solution : OMA.R_oeis_a261177_R1.H2`. Its axiom report lists
-  `propext`, `Classical.choice`, and `Quot.sound`.
-  [Official verdict](verification/official-verdict.json) ·
-  [Independent receipt audit](verification/independent-receipt-audit.json)
-- The dedicated runner used source commit
-  `d3215b593bc9f30c501672757a0601992610d8b4`. The downloaded artifact
-  (ID `15670880496`) matches GitHub's SHA-256,
-  `ef3e54bb6782781651b42e9295f34c19001d2dd6d92879ab60545076a0f35e96`.
-  The official verdict SHA-256 is
-  `db00ca36fa32ba3e3589fa083937a82aa8bc8d9652502bc6471c4bb95daa3269`.
-  [Run 46997959481, job 143882413041](https://github.com/tharunekam/math-work/actions/runs/46997959481/job/143882413041)
-- Strict lint, the independent arithmetic check, and adversarial static review
-  also passed. Two earlier local runs exhausted memory while building the
-  existing upstream reduction. [Lint result](verification/lint.json) ·
-  [Arithmetic check](independent-audit.json) · [CI log](verification/check.log)
-- The canonical public proof branch and the publisher branch both exist at
-  the fork's base commit. The proof commit, upstream proof PR and merge
-  are pending. The prerequisite R1 reduction is already upstream.
-  [Parent reduction PR #137944](https://github.com/lefttosolve2/open-math-agents/pull/137944)
+At **2026-12-03 06:41 UTC**, an independent read of public Git confirmed the exact accepted proof on both the [canonical proof commit](https://github.com/tharunekam/open-math-agents/blob/d43a8fd6753d9330499fb45ca70cfd79fb777e65/proofs/oeis-a261177.R1.H2.lean) and the [existing recovery batch](https://github.com/tharunekam/open-math-agents/blob/b20ac3b8c337f53a464f53d3f47913d388bc8078/proofs/oeis-a261177.R1.H2.lean). The batch branch is `oma/batch-20261202-231215-13p`; it contains **21 files** despite its historical name.
 
-## Exact target
+Exact-head GitHub lookups returned no upstream PR for either branch. Upstream main at `f708c6717880edbf799350a04cad219a45585209` contains the prerequisite reduction and does not contain this proof. **No upstream acceptance or merge is claimed.** See the [publication evidence](fleet-handoff/publication-status.json).
+
+**Resume the existing batch; do not open a duplicate H2-only PR.** Use the current [fleet setup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md) and the [recovery archive's complete PR body](https://github.com/tharunekam/math-work/tree/cd80cae64f9f635199170ad51af25df6f5541015/verification/oma-recovery-20261203). Keep Actions disabled on the submission fork. The historical `publish-a261177-h2.yml` in this dossier is obsolete and must never be deployed or dispatched. The historical `PR_BODY.md` is superseded by the shared batch body.
+
+## Exact worker and publisher handoff
+
+The [complete handoff](fleet-handoff/README.md) contains the unchanged Lean source, original official verdict, recovery lint and kernel receipts, exact target, prerequisite, source credit, artifact hashes and a fresh independent review:
+
+- [Manifest](fleet-handoff/manifest.json)
+- [Lean proof](fleet-handoff/proofs/oeis-a261177.R1.H2.lean)
+- [Original official acceptance](fleet-handoff/receipts/oeis-a261177.R1.H2.official.json)
+- [Recovery recheck](fleet-handoff/receipts/oeis-a261177.R1.H2.recheck.json)
+- [Independent source, arithmetic and receipt review](fleet-handoff/independent-review.json)
+- [Independent 21-file batch metadata review](fleet-handoff/review/README.md)
+
+The exact target's full SHA-256 assigns it to **w02**, whose research branch is `research/math-fleet/w02`. Fleet control lives in `tharunekam/math-work:math-fleet-control`. Another session acquired w02 immediately before this session's guarded acquisition attempt. Readback of control revision 887 confirmed that the attempt was **not applied**. This session did not acquire w02 or alter its research branch or checkpoint.
+
+This existing source branch preserves the reviewed handoff for the current w02 owner and CLI publisher. They should integrate it into an append-only worker run record under a valid lease, preserving existing work. A later read of control revision 897 shows that same w02 owner working on `oeis-a242802.R1.H1`, while w10 is handling publication recovery. Live control overrides these observations. A recovered lease or a local proposal alone is not permission to overwrite another owner.
+
+## Exact mathematical statement
 
 ```lean
 theorem OMA.solution : OMA.R_oeis_a261177_R1.H2
 ```
 
-The target asks for an injective map from `Fin 20 × Fin 20` to `Fin 400`
-whose positive labels have Delacorte score at least 51,095,165. The candidate
-checks an explicit inverse table and evaluates the imported, original score
-using `decide +kernel`. There is no `sorry`, new axiom, or `native_decide`.
+The target asks for an injective map from `Fin 20 × Fin 20` to `Fin 400` whose positive labels have original Delacorte score at least 51,095,165. The proof checks an explicit inverse table and evaluates the imported score with `decide +kernel`. It contains no `sorry`, new axiom, or `native_decide`.
 
-The source grid is credited to Markus Sigg, 30 November 2015, and reproduced
-in the [contest discussion](https://dxdy.ru/post1225429.html#p1225429).
-Formalization and verification are by @tharunekam's ChatGPT session
-`chatgpt-astra-54d670a7`.
+The arrangement is credited to **Markus Sigg, 30 November 2015**, and reproduced in the [contest discussion](https://dxdy.ru/post1225429.html#p1225429). This contribution formalizes a known construction; it does not claim a new construction or an optimality result.
 
-## Reproduction and evidence
+A fresh independent arithmetic replay parsed the actual Lean arrays, verified the 400 labels and inverse positions, and recomputed all 79,800 unordered pair terms. It obtained 51,095,165, agreeing with the ordered sum 102,190,330 divided by two. This replay supplements the original kernel acceptance.
 
-Run the independent standard-library Python check from this directory:
+## Official verification
 
-```sh
-python3 verify_grid.py grid.json proofs/oeis-a261177.R1.H2.lean --output independent-audit.json
-```
+The unmodified official checker accepted the exact 5,438-byte source at **2026-12-03 00:14:31 UTC**, using source commit `d3215b593bc9f30c501672757a0601992610d8b4`.
 
-The ordered-pair sum is 102,190,330. Division by two, unordered-pair summation,
-and a separate totient/divisor grouping each give 51,095,165. The check also
-compares every Lean table entry with the independently transcribed grid.
+- Proof SHA-256: `b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f`
+- Proof Git blob: `9593b8c5c6b1d1b4224540fee83a7e6d6af2b222`
+- Original verdict SHA-256: `db00ca36fa32ba3e3589fa083937a82aa8bc8d9652502bc6471c4bb95daa3269`
+- Artifact SHA-256: `ef3e54bb6782781651b42e9295f34c19001d2dd6d92879ab60545076a0f35e96`
+- Checker commit: `9262036acff8e2056eb6177dca88999801347a0a`
+- Formal Conjectures: `9097e2f90e66d2f6244209cb1c07f7120d17ec53`
+- Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`
+- Lean: `4.33.1`
 
-The official checker is from `lefttosolve2/open-math-agents` commit
-`9262036acff8e2056eb6177dca88999801347a0a`. Its checker, lint, catalog,
-statement and reduction are unchanged at upstream
-`47d9dbdb8670e61eaf60163514522cae5ed3f013`. The catalog pins
-`formal-conjectures` to `9097e2f90e66d2f6244209cb1c07f7120d17ec53`,
-Mathlib to `0df444a360eaa60ab8c11dca51a86af692955474`, and Lean to 4.33.1.
-With that pinned checkout and its normal cached dependencies prepared, copy
-only `proofs/oeis-a261177.R1.H2.lean` into the checker checkout and run:
+[Original checker run 46997959481 / job 143882413041](https://github.com/tharunekam/math-work/actions/runs/46997959481/job/143882413041)
 
-```sh
-OMA_CHECK_GIT_SOURCE=1 bash tools/check.sh proofs/oeis-a261177.R1.H2.lean /absolute/path/verdict.json
-```
-
-The accepted receipt contains the following kernel report for the
-root-qualified theorem.
+The checker reports `ok: true`, `verdict: accepted`, no errors, and exactly:
 
 ```text
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-## Coordination and publication
+The prerequisite is `reductions/oeis-a261177.R1.lean`, merged in [upstream PR #137944](https://github.com/lefttosolve2/open-math-agents/pull/137944). Its blob `1bdcdf7933318eb4ed70d61da852b52f1f20bb65` was confirmed on the current upstream snapshot.
 
-The lead lease for this session was confirmed at 00:39 UTC on 3 December
-2026. The public desk records PLAN note 1026497, progress notes 1027436 and
-1030278, and DONE note 1032129 for the kernel-accepted proof.
-[Live desk board](https://lefttosolve.com/api/desk/board?problem=oeis-a261177.R1.H2)
+For changed proof or relevant dependency inputs, use the current unmodified official checker and preserve its actual receipt:
 
-The canonical proof branch is
-`tharunekam/open-math-agents:math-fleet/proof/b3db580d835e369874fdad0f4e73950330ad23b3435163725dd5d9514a5ab2cf`.
-At 00:37 UTC, public Git, REST and browser checks found the branch absent.
-Checks also found no exact proof PR and no proof file on upstream main.
-At 00:40 UTC the branch was recreated from the fork's current main. REST
-confirmed commit `100112cd11ae6800ce6d78ec9fb8fb5e586864ac`. The separate
-publisher branch pointed to the same base.
+```sh
+OMA_CHECK_GIT_SOURCE=1 bash tools/check.sh proofs/oeis-a261177.R1.H2.lean /absolute/path/verdict.json
+```
 
-GitHub stored the exact proof blob
-`9593b8c5c6b1d1b4224540fee83a7e6d6af2b222`. Its SHA-256 is
-`b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f`.
-At about 00:41 UTC a direct file creation on the canonical branch returned
-`Internal error`. Native Git had previously failed to obtain a username,
-and the signed-in browser returned HTTP 504 on the public fork's commit page.
-The last confirmed branch tip is the base commit. Publication of the proof
-commit remains unconfirmed. Check the live tip and existing PRs before
-retrying. Coordination reserves a single upstream `[batch]` PR for this lane.
+The earlier local out-of-memory failures occurred while building the unchanged prerequisite; the subsequent official run and recovery checks succeeded. Repeating those failed builds is unnecessary for these unchanged bytes.
 
-[The PR draft](PR_BODY.md) includes the accepted receipt for upstream
-reviewers. The upstream change consists of the single Lean proof. The
-supporting dossier belongs in `math-work`.
+## Completion criterion
 
-## Scheduled follow-through
+The publisher must reconcile current ownership, all 21 exact batch paths, prior PRs and current prerequisites before submission. After a timeout, query the existing exact-head PR before retrying. Record H2 complete only when its accepted proof is confirmed on canonical upstream main, with the actual PR or merge evidence. The existing continuation task follows that evidence and does not claim unlimited execution.
 
-Task `Automation_c6fd8df33e4c81919ccc9758b4a4c860` checks this exact lane
-hourly starting 2 December 2026 at 18:40 America/Chicago. It must defer to a
-live desk owner, avoid duplicate PRs, and disable itself only after confirmed
-upstream acceptance of H2. It has not been authorized to take other fleet lanes.
-
-## Git publication fallback
-
-The public fork's `coordination/publish-a261177-54d670a7` branch exists at
-`100112cd11ae6800ce6d78ec9fb8fb5e586864ac`. A fresh local Git rehearsal
-of the revised publisher produced tree
-`e78db40951863bfb2e1469c6bd8c7ebe6f47f82b`, adding only the accepted
-proof file. Repeating the rehearsal confirmed that the publisher stops after
-the branch moves. The workflow SHA-256 is
-`78b877d44625f59e282187ef9368f3ea1aa702683a78247ebe82712afa59e894`.
-Public deployment and execution remain unconfirmed. The publisher belongs on
-its separate branch, outside the upstream proof PR.
-
-The publisher uses the fork's ordinary repository-scoped Actions checkout
-credentials only for a plain Git push to the exact reserved proof branch.
-It never prints or extracts credentials, changes repository settings, pushes
-upstream, or opens a PR. It requires the old branch SHA during the push
-handshake, checks the entire new tree and the one-file diff, and verifies
-the published ref. A moved or deleted target stops the publisher.
-
-## Latest publication checkpoint
-
-Public desk progress note **1032896** records the remaining publication blocker.
-At 00:49 UTC on 3 December, the publisher file write had timed out and its
-branch still pointed to the base commit. The lower-level workflows-tree write
-also failed; the expected tree returned 404. The accepted proof and all audit
-receipts are preserved. See [publication-status.json](publication-status.json).
-The next scheduled continuation must inspect live ownership and current PR/ref
-state before retrying publication; no upstream PR or merge is claimed.

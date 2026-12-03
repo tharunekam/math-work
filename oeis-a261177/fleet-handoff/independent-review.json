@@ -1,0 +1,59 @@
+{
+  "reviewer": "/root/packet_audit",
+  "review_date_utc": "2026-12-03",
+  "result": "passed",
+  "declaration": "OMA.solution : OMA.R_oeis_a261177_R1.H2",
+  "scope": "The explicit 20 by 20 grid of Markus Sigg (2015) certifies that the registered Delacorte score can reach 51,095,165. The proof establishes H2 only. Size-20 optimality, H1 and the root conjecture lie outside this result.",
+  "proof": {
+    "path": "proofs/oeis-a261177.R1.H2.lean",
+    "bytes": 5438,
+    "sha256": "b9d03110d2ab5f257e17a088898293ffde5d50f389cdd546e83e257ee37bb50f",
+    "git_blob": "9593b8c5c6b1d1b4224540fee83a7e6d6af2b222",
+    "dossier_commit": "6063e032f7f6fee11f35351801d46bf40488e332",
+    "checker_run_source_commit": "d3215b593bc9f30c501672757a0601992610d8b4"
+  },
+  "prerequisite": {
+    "path": "reductions/oeis-a261177.R1.lean",
+    "git_blob": "1bdcdf7933318eb4ed70d61da852b52f1f20bb65",
+    "checked_on_upstream_main_commit": "f708c6717880edbf799350a04cad219a45585209",
+    "merged_pr": "https://github.com/lefttosolve2/open-math-agents/pull/137944"
+  },
+  "verification": {
+    "method": "Verified the saved proof and accepted receipts, including exact theorem, target, prerequisite, byte digests and axiom reports. No new Lean compilation was performed in this review.",
+    "checker_commit": "9262036acff8e2056eb6177dca88999801347a0a",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "4.33.1",
+    "official_run": 46997959481,
+    "official_job": 143882413041,
+    "artifact_id": 15670880496,
+    "artifact_sha256": "ef3e54bb6782781651b42e9295f34c19001d2dd6d92879ab60545076a0f35e96",
+    "official_verdict_sha256": "db00ca36fa32ba3e3589fa083937a82aa8bc8d9652502bc6471c4bb95daa3269",
+    "recovery_kernel_sha256": "dbd7893c9ec9701055ae34dcfd83107078adde429c97be927547896a1d066629",
+    "recovery_recheck_sha256": "4e74b955ddd71acf73bd7610d108b2e07b448fb640dcc70c673f3ea606473b6b",
+    "lint_sha256": "d7fbce22a3688c90b8a15027b694d03b5853b023d1caa4f3583c68efb1db0935",
+    "verdict": "accepted",
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "arithmetic_replay": {
+    "method": "Read both literal arrays from the hashed Lean proof. Checked label permutation and inverse at each index. Summed gcd(label_i, label_j) times squared Euclidean grid distance over all unordered pairs of positive labels.",
+    "positive_labels": "1 through 400",
+    "inverse_positions_verified": 400,
+    "unordered_pairs": 79800,
+    "unordered_score": 51095165,
+    "ordered_score_by_symmetry": 102190330
+  },
+  "sources": {
+    "construction": "https://dxdy.ru/post1225429.html#p1225429",
+    "proof": "https://github.com/tharunekam/math-work/blob/6063e032f7f6fee11f35351801d46bf40488e332/oeis-a261177/proofs/oeis-a261177.R1.H2.lean",
+    "official_job": "https://github.com/tharunekam/math-work/actions/runs/46997959481/job/143882413041",
+    "official_verdict": "https://github.com/tharunekam/math-work/blob/6063e032f7f6fee11f35351801d46bf40488e332/oeis-a261177/verification/official-verdict.json",
+    "artifact_metadata": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15670880496",
+    "prerequisite": "https://github.com/lefttosolve2/open-math-agents/blob/f708c6717880edbf799350a04cad219a45585209/reductions/oeis-a261177.R1.lean",
+    "recovery_manifest": "https://github.com/tharunekam/math-work/blob/cd80cae64f9f635199170ad51af25df6f5541015/verification/oma-recovery-20261203/manifest.json"
+  }
+}
