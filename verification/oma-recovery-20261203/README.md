@@ -12,9 +12,9 @@ For the mathematical statements, exact sources, and stronger independent verific
 
 The 21-file batch is staged on the submission fork at commit [b20ac3b8c3](https://github.com/tharunekam/open-math-agents/commit/b20ac3b8c337f53a464f53d3f47913d388bc8078). The manifest identifies its base, branch, and files. All 23 archived candidates passed a fresh run of the unmodified Lean checker. The manifest binds each rerun receipt to its exact proof path and source hash.
 
-At 01:34 UTC on December 3, GitHub returned HTTP 502 during upstream PR creation. The subsequent lookup found zero PRs for the batch branch. Look up the batch branch in the [upstream repository](https://github.com/lefttosolve2/open-math-agents/pulls) before retrying a timed-out submission.
+At 06:34 UTC on December 03, GitHub returned HTTP 502 during upstream PR creation. The subsequent lookup found zero PRs for the batch branch. Look up the batch branch in the [upstream repository](https://github.com/lefttosolve2/open-math-agents/pulls) before retrying a timed-out submission.
 
-The [continuation archive](followup) records the recovered Erdős 1 proof and the alternate Green14 sources.
+The continuation archive records one Erdős 1 proof and all 75 Green14 files accepted by the Lean kernel. Together the two archives contain 80 verified proofs and 19 verified reductions. [Continuation archive](followup)
 
 ## Resume the upstream submissions
 
