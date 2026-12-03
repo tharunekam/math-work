@@ -1,0 +1,67 @@
+{
+  "reviewed_at": "2026-12-03T10:37:57.644570+00:00",
+  "target": "oeis-a242879.R1.H1",
+  "scope": "Read-only staging and launch-argument audit. Coordinator owns the running official check. Kernel verdict is separate.",
+  "canonical_main": "4c4611c0e4aa3f7a3de964f96797296adbfdd7fd",
+  "canonical_tree_verification": "Compared local canonical git ls-tree modes and blob IDs for every entry under data/ and tools/, plus the required sole statement and reduction. The submitted proof path is absent at this head.",
+  "trusted_files_verified": 104,
+  "counts": {
+    "full_tools": 80,
+    "full_data": 22,
+    "canonical_statement": 1,
+    "canonical_reduction": 1
+  },
+  "content_verification": "All 104 trusted files and the candidate were present as regular non-symlink files, within the staging directory. Bytes, size, SHA256, Git blob IDs and executable bits matched the canonical or original author tree and staging manifest. All previous frozen trusted file content digests matched. No extra source paths in the five input directories.",
+  "manifest_sha256": "fa5018b5c12b37fa24599a5e69f242cb09a8d411bf2939b94c1abed4fb290c3c",
+  "staging_receipt_sha256": "5dfc48cc8f59773fb22f167d3951097717c33f2e224695255b0fcb443374fa73",
+  "prior_manifest_sha256": "aef32243450a0e1ab0ac2b4031175c618599b28230f0e7435400903c7535c558",
+  "previous_commit": "a599efb68a72428b9bc049fd20e8f9a4010c919d",
+  "candidate": {
+    "path": "proofs/oeis-a242879.R1.H1.lean",
+    "author": "joaonevess",
+    "pr": 148823,
+    "source_commit": "6628ce9d07fc7af29714560e00f8e55a161c7da1",
+    "mode": "100644",
+    "bytes": 78224,
+    "git_blob": "eeb5fd8964c705cc3fb24495b89f4e8c9a3b84f7",
+    "sha256": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7"
+  },
+  "candidate_independent_copy_matches": true,
+  "proof_attribution": "joaonevess, canonical PR 148823, original source commit tree checked independently.",
+  "scope_of_statement": "For every natural n with 3 < n \u2264 3000, there is a k with 0 < k < n and both G k and G (n-k). The larger n branch is H2.",
+  "lint_receipt_reviewed": {
+    "file": "proofs/oeis-a242879.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a242879.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a242879_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a242879_R1.H1",
+    "prerequisite": "reductions/oeis-a242879.R1.lean",
+    "needsReduction": "oeis-a242879.R1"
+  },
+  "pins": {
+    "formal_conjectures_catalog_and_git_head": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_toolchain_file": "leanprover/lean4:v4.33.1",
+    "mathlib_manifest_and_git_head": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "stock_checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+  "traced_runner_sha256": "c54a296f6ec77f70abc25d5cc630aeaf8c7d94672906d29bff2c95067d4845a0",
+  "runner_review": "Four command-line arguments fix checker checkout, relative submission path, fresh tag and expected SHA256. The runner hashes the source before and after, runs Bash xtrace on the canonical script with a separate trace file descriptor, imposes no external timeout and records stock exit and verdict. The checker retains its import build and candidate limits, root-qualified H1 type guard, fresh audit marker and axiom allowlist. The wrapper and its observational progress samples do not replace the official verdict.",
+  "actual_launch": {
+    "started_at": "2026-12-03T10:36:47.242829+00:00",
+    "cwd": "/workspace/scratch/3a0c62df6bd8/fleet-w04/a242879-check",
+    "command": [
+      "bash",
+      "-x",
+      "tools/check.sh",
+      "proofs/oeis-a242879.R1.H1.lean",
+      "/workspace/scratch/3a0c62df6bd8/fleet-w04/a242879-check/attempt1-original-verdict.json"
+    ],
+    "proof_sha256_before": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7"
+  },
+  "kernel_was_run_by_this_reviewer": false
+}

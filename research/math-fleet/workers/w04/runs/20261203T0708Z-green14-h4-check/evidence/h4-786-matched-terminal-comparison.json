@@ -1,0 +1,93 @@
+{
+  "reviewed_at": "2026-12-03T10:34:50.320946+00:00",
+  "scope": "Kernel diagnostics of one proper subtree of c117_84, descended from t117_84. Both runs establish the same finite residual. No registered H4 or complete c117_84 verdict follows.",
+  "geometric_replay": {
+    "binding": "fleet-w04/strict-small-residual-candidate/residual-786-binding-review.json",
+    "nodes": 786,
+    "splits": 146,
+    "forced": 493,
+    "conflicts": 147,
+    "max_action_depth": 19,
+    "remaining_fuel": 213,
+    "search_index": 53
+  },
+  "runs": [
+    {
+      "variant": "strict_state",
+      "source": "fleet-w04/strict-small-residual-candidate/H4StrictResidual117_84_786.lean",
+      "source_sha256": "c518058f5930e71b76e4df1cc280d26566219cbbb56ce9dcb3f1d7435bfe8a69",
+      "receipt": "fleet-w04/green14-check/diagnostic-small-strict-786-v1/run.json",
+      "receipt_sha256": "6468a5543a4bc99d2bf327f5a42f805293fe7ed89c773ddd6489f93e43ec8219",
+      "runner_sha256": "2616011146514cfe70781a115a7497945277c841666092ab80b9ff30cf5d2a0d",
+      "all_recorded_outputs_verified": {
+        "stdout.jsonl": {
+          "bytes": 12187,
+          "sha256": "a6e4071c85cacc707430db27c91d225c707855c6bdcade2182970ff08d69becf"
+        },
+        "stderr.log": {
+          "bytes": 681,
+          "sha256": "c3addce2437746b1e8901cc332c9b0ae5ae0610cbf47e44c347d31a6672bbd94"
+        },
+        "progress.jsonl": {
+          "bytes": 2352,
+          "sha256": "a9e1be2183af039d7858852948f1056ea37ab40ca024a93feb692ca763d86c4f"
+        }
+      },
+      "marker_sha256": "c5e8c64f35cb6b78abd2dfb41d2cbb25f7ab1937760e7fccf2f718f2be5e627c",
+      "typed_guard": "residual117_84_786 : Closed residualState5",
+      "original_result_guard": "smallOriginalResult : checkWith nextAction 213 smallSnapshot 53 = true",
+      "audited_residual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-03T10:16:02.260084+00:00",
+      "finished_at": "2026-12-03T10:18:23.511873+00:00",
+      "wall_s": 141.251,
+      "import_profile_s": 125,
+      "cumulative_type_checking_s": 9.03,
+      "smallStrictResult_type_checking_s": 8.2,
+      "waited_child_peak_rss_kib": 5468640
+    },
+    {
+      "variant": "strict_state_and_staged_action",
+      "source": "fleet-w04/strict-action-786-candidate/H4StrictActionResidual117_84_786.lean",
+      "source_sha256": "d1902784617f2200b8fe44053380aacaf2509df3980d921edfe1820137477655",
+      "receipt": "fleet-w04/green14-check/diagnostic-stable-action-786-v1/run.json",
+      "receipt_sha256": "ecbb0423a1f4e66fe49750c56ed9abbbb03aeb509499b96b2b9f8a278662b65f",
+      "runner_sha256": "a00c9081acdecea074b6b77e5a9f13ecdcc046ef32cad2f558f5be8500d51240",
+      "all_recorded_outputs_verified": {
+        "stdout.jsonl": {
+          "bytes": 15003,
+          "sha256": "08ee0832bdfa4df3f93f425eae2cd2b11ab8bdb7b6a2e06ffb24c311b6c8f0b4"
+        },
+        "stderr.log": {
+          "bytes": 755,
+          "sha256": "24f5caddbecac4951cd647e4ed1329d1b4694ceb9825cdaf5a32ddd8baaee660"
+        },
+        "progress.jsonl": {
+          "bytes": 2871,
+          "sha256": "91aacccc8a63f463577fcb77aec15bedefd67b5e9df54d56a4e7ffd40dc802ed"
+        }
+      },
+      "marker_sha256": "9f60e7f37124463cd5e74ff0320b0f71a56740ba0b1126513aea8dd13a11c140",
+      "typed_guard": "residual117_84_786 : Closed residualState5",
+      "original_result_guard": "smallOriginalResult : checkWith nextAction 213 smallSnapshot 53 = true",
+      "audited_residual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exit_code": 0,
+      "started_at": "2026-12-03T10:19:33.542283+00:00",
+      "finished_at": "2026-12-03T10:22:32.832657+00:00",
+      "wall_s": 179.29,
+      "import_profile_s": 157,
+      "cumulative_type_checking_s": 14.0,
+      "smallStrictResult_type_checking_s": 13.1,
+      "waited_child_peak_rss_kib": 3915984
+    }
+  ],
+  "interpretation": "Staging action internals increased this declaration\u2019s measured type-check time from 8.2 s to 13.1 s. Peak child RSS decreased for this run, while imports and system state differed. One matched pair does not establish a general throughput or memory improvement."
+}
