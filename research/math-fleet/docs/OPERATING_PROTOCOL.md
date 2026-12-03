@@ -36,6 +36,8 @@ Use the [current worker prompts](https://github.com/tharunekam/math-work/tree/ma
 
 Use the [fleet setup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md) for CLI and connector publication. A worker with repository access can publish its verified handoff to math-work. An authenticated contributor opens the upstream batch using the submission fork.
 
+For automatic publication, follow the [publisher handoff](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md#automatic-publication). Save the proof and official verdict under the same run directory, record `official_checked`, put `publisher-ready.json` at the run directory root, and release the target. The marker transfers publication to the scheduled publisher. An active target lease, unresolved intent, or existing PR takes precedence. Owners of those submissions continue through the normal intent and reconciliation procedure.
+
 ## Concurrent work without duplicate ownership
 
 The default owner of an exact target ID is `w%02d` with index `1 + int(SHA256(id.encode('utf-8')).hexdigest(), 16) % 10`. Use the exact case-sensitive ID, including every reduction suffix. Do not use Python's randomized `hash()`, prefixes, titles, or a truncated digest. Mathematical preferences rank eligible targets inside a worker's shard; they do not override ownership. An explicit transfer must be committed through the registry before a different worker claims the target. Reviewing another worker's artifact does not transfer development ownership.
