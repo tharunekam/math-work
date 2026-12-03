@@ -1,0 +1,172 @@
+{
+  "scope": "Postmortem of the immutable one-leaf Literal attempt and source-only design for splitting the Boolean computation. No Lean run or proof/source edit occurred in this review.",
+  "reviewed_at": "2026-12-03T09:47:22+00:00",
+  "literal_attempt": {
+    "source_sha256": "8c48d7b70baa403bab5abc4d90a8808d58ef477bd0e0a135cf97b04313330fed",
+    "elapsed_seconds": 171.223,
+    "exit_code": 137,
+    "waited_children_maxrss_kib": 6736188,
+    "stderr_summary": "import took 105s",
+    "complete_stdout_messages": 21,
+    "last_message": {
+      "kind": "linter.defProp",
+      "data": "Definition `snapshot117_84_eq` is a proposition; use `theorem` instead of `def`"
+    },
+    "audit_marker_seen": false,
+    "axiom_report_seen": false,
+    "interpretation": "The equality declaration reached Lean’s defProp linter. The process stopped before emitting the typed leaf or final axiom guards. The linter warning and exit 137 do not establish a guard verdict or a specific cause for the kill.",
+    "stdout_sha256": "cb94fd38e4a18b0787278cef1ff66755eec3f78810dd132cd5eafefe43e8ba66",
+    "stderr_sha256": "057e29fe68c0c4618ef96e222df63f5dbe634dfc281e231a19626f32d4f3200f",
+    "run_receipt_sha256": "21945cf148f76e2a4b9df8dfaaf99cf9182659788915eb6553709dbaec7580ec"
+  },
+  "tree_measurement": {
+    "scope": "Replayed just c117_84 from the independently bound snapshot using ordinary 218-point geometry. At each node: visit open length-15 progressions in increasing difference/start order; take the first minimum candidate count and smallest candidate point; recurse on forced red or red/blue split. The prior 79,298-node totals and its split/force/conflict counts agree exactly. No Lean verdict.",
+    "sha256_of_temporary_measurement_script": "8e077bdf3cc0789b55725682ac49c55ee64d3276e06b25a3d0b31d110a65bea2",
+    "stats": {
+      "verified_against_prior_counts": true,
+      "nodes": 79298,
+      "splits": 16237,
+      "forced": 46823,
+      "conflicts": 16238,
+      "fixed_split_depth": [
+        {
+          "d": 0,
+          "route_count": 1,
+          "found_subtrees_at_d": 1,
+          "largest_remaining_subtree": 79298,
+          "median_nodes": 79298,
+          "settled_or_shared_prefix_nodes": 0
+        },
+        {
+          "d": 1,
+          "route_count": 2,
+          "found_subtrees_at_d": 2,
+          "largest_remaining_subtree": 58082,
+          "median_nodes": 39648.5,
+          "settled_or_shared_prefix_nodes": 1
+        },
+        {
+          "d": 2,
+          "route_count": 4,
+          "found_subtrees_at_d": 4,
+          "largest_remaining_subtree": 36747,
+          "median_nodes": 18724.5,
+          "settled_or_shared_prefix_nodes": 3
+        },
+        {
+          "d": 3,
+          "route_count": 8,
+          "found_subtrees_at_d": 8,
+          "largest_remaining_subtree": 28403,
+          "median_nodes": 7264.5,
+          "settled_or_shared_prefix_nodes": 8
+        },
+        {
+          "d": 4,
+          "route_count": 16,
+          "found_subtrees_at_d": 16,
+          "largest_remaining_subtree": 23863,
+          "median_nodes": 3672.0,
+          "settled_or_shared_prefix_nodes": 16
+        },
+        {
+          "d": 5,
+          "route_count": 32,
+          "found_subtrees_at_d": 32,
+          "largest_remaining_subtree": 17453,
+          "median_nodes": 1471.5,
+          "settled_or_shared_prefix_nodes": 32
+        },
+        {
+          "d": 6,
+          "route_count": 64,
+          "found_subtrees_at_d": 64,
+          "largest_remaining_subtree": 9206,
+          "median_nodes": 672.5,
+          "settled_or_shared_prefix_nodes": 64
+        },
+        {
+          "d": 7,
+          "route_count": 128,
+          "found_subtrees_at_d": 124,
+          "largest_remaining_subtree": 8089,
+          "median_nodes": 299.5,
+          "settled_or_shared_prefix_nodes": 138
+        },
+        {
+          "d": 8,
+          "route_count": 256,
+          "found_subtrees_at_d": 242,
+          "largest_remaining_subtree": 5297,
+          "median_nodes": 129.5,
+          "settled_or_shared_prefix_nodes": 284
+        },
+        {
+          "d": 9,
+          "route_count": 512,
+          "found_subtrees_at_d": 456,
+          "largest_remaining_subtree": 4190,
+          "median_nodes": 64.0,
+          "settled_or_shared_prefix_nodes": 600
+        },
+        {
+          "d": 10,
+          "route_count": 1024,
+          "found_subtrees_at_d": 858,
+          "largest_remaining_subtree": 3655,
+          "median_nodes": 32.0,
+          "settled_or_shared_prefix_nodes": 1246
+        }
+      ],
+      "adaptive_cap": {
+        "128": {
+          "frontier_entries": 1051,
+          "prefix_nodes": 1177
+        },
+        "256": {
+          "frontier_entries": 521,
+          "prefix_nodes": 571
+        },
+        "512": {
+          "frontier_entries": 265,
+          "prefix_nodes": 288
+        },
+        "1024": {
+          "frontier_entries": 126,
+          "prefix_nodes": 135
+        },
+        "2048": {
+          "frontier_entries": 71,
+          "prefix_nodes": 73
+        }
+      },
+      "seconds": 5.772302540000965,
+      "time": "2026-12-03T09:45:08+00:00"
+    },
+    "full_h4_original_table_sha256": "c06d393ebdc927346cc02dd3cc87923b99b227d845f84ff70756ea3c6822b85d",
+    "full_h4_residual_count": 1585,
+    "full_h4_total_replay_nodes": 69840327,
+    "minimum_original_residual_nodes": 2170,
+    "median_original_residual_nodes": 44174,
+    "maximum_original_residual_nodes": 79298
+  },
+  "design": {
+    "phase_1": "Validate a small tail in isolation (256–1,024 nodes) using exact initial-state binding and the current soundness theorem. Its proof merely supplies checkpoint sizing information.",
+    "source_compact_route": "Use a pure routeCheck bounded by search fuel and d remaining binary splits. A forced action updates the state without consuming route bits. A split chooses the next branch from a bit and updates the original i parameter exactly as checkWith does. At d = 0 compute the remaining checkWith call. False on unknown or exhausted fuel, true on conflict; terminal conflicts may short-circuit excess indices.",
+    "required_lemma": "By fuel induction and case analysis on the sound action, if every one of the 2^d routes returns true then Closed s. At a split partition indices by the branch bit, obtain both child certificates, and use splitClosed or checkWith_sound’s branch argument. Handle forced/conflict as in checkWith_sound. Prove exhaustion and zero-depth boundary consistently with the checked reader. No action-equivalence assumption.",
+    "separate_goals": "Use genuine finite case elaboration so each route has its own small kernel decide obligation. One decide over a universal finite proposition would recombine all work. The compound declaration can still retain large elaboration state. An empirical one-leaf pilot must establish memory, correctness and timing before scaling.",
+    "in_memory_byte_budget": {
+      "base_sha256": "e6675e6a4322af9ba3d70f816b3408c3a838c98f356e14f626a49e965e66f695",
+      "base_bytes": 523969,
+      "replaced_leaf_bodies": 1585,
+      "representative_body": "  K (by intro i; fin_cases i <;> decide +kernel)",
+      "new_size_before_shortening": 529810,
+      "renamed_private_closure_identifiers": 1587,
+      "renaming": "Map distinct generated c117_<n> and c118_<n> identifiers to unique unused lk plus base36 names. Pure length model, not a generated Lean source.",
+      "size_after_renaming": 516634,
+      "bytes_available_for_shared_K_and_routing_code": 7654,
+      "cap": 524288
+    },
+    "resource_limit": "For fixed split depth 8 on only this leaf, the worst residual remains 5,297 nodes; depth 10 leaves a 3,655-node maximum. More depth causes many trivial routes. Adaptive cuts reduce the number of residuals but require a separately checked complete prefix encoding. Measured numbers are not universal bounds for all other leaves. Across two boards the existing replay requires 69,840,327 nodes, about 38,800 nodes per second if fitting 30 minutes even before imports. No such Lean-throughput measurement exists."
+  }
+}

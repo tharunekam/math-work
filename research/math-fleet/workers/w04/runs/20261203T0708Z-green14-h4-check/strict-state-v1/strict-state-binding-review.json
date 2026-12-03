@@ -1,0 +1,61 @@
+{
+  "scope": "Independent structural and mathematical source review. The Lean process, proof-term conversion, memory and performance outcomes are outside this report.",
+  "observed_at": "2026-12-03T09:51:24+00:00",
+  "pilot": {
+    "name": "H4StrictLiteralAncestryLeaf117_84.lean",
+    "sha256": "89491d7a5a8b9b053a4593f36b913e108be2f0ab9222b59b70fd4c34758bf687",
+    "git_blob": "ce48504d937d685c08a22a631d88bdb7a9b8c529",
+    "bytes": 54851,
+    "audit_marker_sha256": "58526cbffa257715758402745ebc8ad269174eb65a3c51bfd1f7627f46daad23"
+  },
+  "source_binding": {
+    "literal_pilot_sha256": "8c48d7b70baa403bab5abc4d90a8808d58ef477bd0e0a135cf97b04313330fed",
+    "literal_state_review_sha256": "11f2297435477e23d7e76f9150e680f1a7176bdfcb997fc9aa38db5076cb06c1",
+    "common_prefix_sha256": "fb855834bb1f1851c2480c423240435650eb533f26e7aaec217cdbb1ff630b8d",
+    "whole_source_comparison": "Removing the added strict declarations and the small guard, restoring the default check_sound invocation, and normalizing the fresh marker restores exactly all bytes of the Literal pilot. Thus the eleven noncomputable original state definitions, the full six-Nat literal, snapshot equality and exact c117_84 target are unchanged."
+  },
+  "functional_reasoning": {
+    "strictNat_eq": "Natural-number case analysis; on zero and on succ the expression reduces to the respective continuation application.",
+    "withState_eq": "Explicitly cases on State and rewrites the six nested strictNat applications in constructor field order. Structure reconstruction returns the original s.",
+    "checkStrict": "Exactly the old zero/unknown/conflict, forced, and binary split behavior. Wraps each positive-fuel state before selecting the action. Forced red preserves i; split red/blue use 2*i+1 / 2*i+2.",
+    "checkStrict_eq": "Fuel induction, action case split, the withState identity and the induction hypotheses show equality to the original Boolean checker on all states and indices.",
+    "checkStrict_sound": "Separate structural induction on fuel. Reverting checkStrict to checkWith and removing withState_eq from its three simplifier calls recovers the complete original action-soundness proof text. Conflict contradicts Action.Sound, forced red uses choose_compatible, and a split uses choose_compatible or erase_compatible according to the coloring.",
+    "runtime_distinction": "The proofs are explicit lemmas used to reason about the Boolean, not simp attributes attached to strictNat or withState. An independent kernel-source analysis is requested. Evaluation is guaranteed only up to the constructor needed by case analysis; it does not generally imply that an arbitrary syntactic successor chain has become one Nat literal."
+  },
+  "early_guard": {
+    "name": "strictSmallGuard",
+    "state": "Six zero fields, fuel 1, original nextAction and index 0.",
+    "independent_geometric_check": {
+      "zero_candidate_count": true,
+      "selectRows": "rails",
+      "first_bit_decoded_row_index": 14,
+      "first_row_start_and_step": [
+        0,
+        1
+      ],
+      "remaining_mask": 0,
+      "action": "conflict (0,1)"
+    },
+    "typed_guard_order": [
+      "strictSmallGuard",
+      "snapshot117_84_eq",
+      "c117_84"
+    ],
+    "typed_and_printed_before_large_leaf": true
+  },
+  "full_source_budget": {
+    "limit": 524288,
+    "base": "noncomputable-state-candidate",
+    "base_source_sha256": "e6675e6a4322af9ba3d70f816b3408c3a838c98f356e14f626a49e965e66f695",
+    "base_bytes": 523969,
+    "old_checkWith_and_sound_bytes": 1405,
+    "replacement_bytes": 2153,
+    "equivalence_measurement": "Length-only in-memory replacement of checkWith and its soundness lemma by strictNat, withState, their identities, and the new checker and soundness proof retaining the old public helper names. Omits diagnostic equivalence-to-old-checker comparison, once the old checker is replaced. No full file was generated or checked.",
+    "after_replace_bytes": 524717,
+    "over_cap": 429,
+    "after_unique_generated_closure_name_shortening": 511541,
+    "headroom_after_shortening": 12747,
+    "renamed_generated_identifiers": 1587,
+    "performance": "Suitable byte counts do not establish a checking result or runtime."
+  }
+}

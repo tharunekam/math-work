@@ -1,0 +1,79 @@
+{
+  "reviewer": "/root/publication_audit",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "status": "all_state_checkpoints_observed_single_leaf_unfinished",
+  "pilot_source_sha256": "aa981c7ab6ab4cf48f1a2107f7015bc2a1103f8219035b54f2caa426903b625c",
+  "pilot_bytes": 125869,
+  "full_candidate_sha256": "e6675e6a4322af9ba3d70f816b3408c3a838c98f356e14f626a49e965e66f695",
+  "full_target_present": false,
+  "run": {
+    "started_at": "2026-12-03T09:28:10.576137+00:00",
+    "finished_at": "2026-12-03T09:30:15.268745+00:00",
+    "elapsed_seconds": 124.692,
+    "exit_code": 137,
+    "waited_children_maxrss_kib": 6756256,
+    "scheduling": "default",
+    "native_candidate_deadline_seconds": 1800,
+    "stdio_line_buffered_for_diagnostics": true,
+    "outputs": {
+      "stdout.jsonl": {
+        "bytes": 22724,
+        "sha256": "9996142d42328d61bfca49b88539438c4c85219f1da53b2a4ae8939f144f6467"
+      },
+      "stderr.log": {
+        "bytes": 18,
+        "sha256": "773a947e3ca6be5f299dc8d28eed97798ee79ede65dc21bdf154b6b8d419edf3"
+      },
+      "progress.jsonl": {
+        "bytes": 2393,
+        "sha256": "b9ce7545fa0028cba9a806e80556d4879e115e3d44ec130b13427dbc19649ba6"
+      }
+    },
+    "official_verdict": null,
+    "receipt_sha256": "7fa0e04e2f76d0f0a26d3387c8f6354c05e2bd3ee0eef9a9bc8deeda9d50759a",
+    "only_profile_entry": "import took 56.2s"
+  },
+  "messages": {
+    "complete_json": {
+      "information": 1,
+      "warning": 61
+    },
+    "checkpoints": 43,
+    "first_checkpoint": [
+      6000,
+      475
+    ],
+    "last_checkpoint": [
+      6042,
+      1855
+    ],
+    "all_sequential": true,
+    "last_state": "z1335, line 1854",
+    "next_declaration": "c117_84, line 1858",
+    "next_body_line": 1859,
+    "next_body": "check_sound 218 z84 0 (by decide +kernel)",
+    "native_nodes": 79298,
+    "typed_guard_emitted": false,
+    "marker_emitted": false,
+    "axioms_emitted": false,
+    "kernel_leaf_verdict": null
+  },
+  "post_checkpoint_window": {
+    "sample_elapsed_seconds": [
+      90.006,
+      120.008
+    ],
+    "tree_cpu_seconds_delta": 29.86,
+    "lean_cpu_ticks_delta": 2986,
+    "lean_threads": [
+      13,
+      13
+    ],
+    "lean_rss_kib": [
+      5332076,
+      6569112
+    ]
+  },
+  "interpretation": "All 43 distinct synchronous checkpoints produced their diagnostics. The final one joins earlier state checks on the current checked-environment chain. By 90.006s its warning was visible, and the only remaining proof command was the unreported leaf. The log does not identify an internal kernel instruction, prove the source of live memory, or establish what delivered the signal consistent with raw RC137.",
+  "resource_analysis": "The process accumulated near one CPU-second per second during the last observed 30 seconds. -j1 already failed on earlier computational-state pilots; -M sets a ceiling; neither is a demonstrated remedy. The mandatory parent already imports Mathlib. The full candidate has 319 bytes spare. A smaller, separately kernel-checked constituent of the large leaf with sound splitClosed/forceClosed reassembly would isolate how much of a residual branch can fit."
+}

@@ -1,0 +1,39 @@
+{
+  "prepared_at": "2026-12-03T09:41:45+00:00",
+  "scope": "Controlled second helper candidate. Source and proof binding only, no Lean run or kernel verdict on this target.",
+  "pilot": {
+    "file": "H4FastLiteralAncestryLeaf117_84.lean",
+    "bytes": 53334,
+    "sha256": "50eb0612cdc2d590f5693ae78c13374adcd7056c0549598f024bc4ab78361d94",
+    "git_blob": "f8e5719c2c844599c4d8a92dfd4de054d4026286",
+    "fresh_audit_marker_sha256": "bd17f6c1fbdc5c63f08166e933a03758de1f07bed6ed427187cd251f34d57427"
+  },
+  "sources": {
+    "literal_pilot": "8c48d7b70baa403bab5abc4d90a8808d58ef477bd0e0a135cf97b04313330fed",
+    "literal_geometric_receipt": "11f2297435477e23d7e76f9150e680f1a7176bdfcb997fc9aa38db5076cb06c1",
+    "original_frozen": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "current_foundation_prefix_sha256": "fb855834bb1f1851c2480c423240435650eb533f26e7aaec217cdbb1ff630b8d",
+    "prior_fastliteral_source": "aeff7c52e89633329449c45ed3edfe9c67dca2ca113829c4bb4fabfef9428c7d",
+    "prior_fastliteral_assembled": "12cc57f8c991278713628f1bf287eaf8b65ad95fb5b3be908b3623a765d74a45",
+    "historical_action_and_soundness_byte_span_sha256": "d6855f052f095b69f3e078c67e8dcae10d578cb6f8cf3a2f5e851775b8cd2338"
+  },
+  "static_comparison": {
+    "exact_prefix_preserved_bytes": 46249,
+    "identical_snapshot_and_dependency_chain": true,
+    "inverse_transformation_restores_exact_literal_pilot": true,
+    "changes": [
+      "Append the two prior verified FastLiteral declarations, changing only private visibility and the identifier nextAction to fastNextAction, including nextAction_sound to fastNextAction_sound. Current foundation and its default policy remain byte-identical.",
+      "For Closed snapshot117_84, replace check_sound on the default search by checkWith_sound fastNextAction fastNextAction_sound with unchanged depth 218 and index 0, requiring its own kernel-checked Boolean success witness.",
+      "Replace the diagnostic audit marker. Typed equality and target guards and both axiom requests are unchanged."
+    ],
+    "declared_actions_bytes": 1209,
+    "potential_saving": "The fast action chooses a valid row once, computes its remaining mask once, and directly branches on that mask and its first remaining point. Default nextAction passes selectedRow twice in source, and fallback re-expresses readPoint (remaining s row.1 row.2) on split witnesses. These identify syntactic opportunities for reducing repeated work; elapsed/peak memory improvement depends on kernel normalization and caching."
+  },
+  "mathematical_scope": {
+    "unchanged_leaf_type": "Closed t117_84",
+    "initial_state_transport": "Identical literal equality and geometry to the Literal pilot; the final term transports the proof of Closed snapshot117_84 across snapshot117_84_eq.",
+    "new_soundness_obligation": "fastNextAction_sound must prove that every action it returns satisfies Action.Sound c under Compatible s c and NoBlueRuns c. The archived constructive proof handles conflict with hits and handles forced points by uniqueness of the remaining point; split/unknown require only True. The imported generic checkWith_sound then covers the search.",
+    "no_extensional_equality_assumed": "On an invalid row the FastLiteral policy can return unknown while the older fallback could split; its check may succeed or fail independently. Only its own positive Boolean check plus its action-soundness proof may establish this leaf.",
+    "historical_scope": "The historical fast helper had exit code 0 on a different smaller p118 leaf; no historical runtime/RSS metrics exist."
+  }
+}
