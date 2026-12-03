@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T09:19:58Z",
-      "op": "record",
-      "revision": 1063,
-      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
-      "target": "oeis-a354457",
-      "worker": "w08"
-    },
-    {
       "at": "2026-12-03T09:21:25Z",
       "op": "release_target",
       "revision": 1064,
@@ -815,9 +807,17 @@
       "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
       "target": "arxiv-2402.00648",
       "worker": "w08"
+    },
+    {
+      "at": "2026-12-03T11:37:37Z",
+      "op": "record",
+      "revision": 1163,
+      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
+      "target": "oeis-a242879.R1.H1",
+      "worker": "w04"
     }
   ],
-  "revision": 1162,
+  "revision": 1163,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4543,37 +4543,51 @@
             "proof_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
             "target_id": "oeis-a242879.R1.H1"
           },
-          "attribution": "Original data and mathematical proof from joaonevess in PR148823; W04 split15 verification refactor. General conjecture remains open.",
-          "execution": {
-            "checker_unchanged": true,
-            "full_target_verified": false,
-            "head_sha": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
-            "input_count": 105,
-            "kind": "actual detached Git checkout",
-            "parent_sha": "39fbfc5d06b11b30d423c117e3f2e6d48a82bce6",
-            "started_at": "2026-12-03T11:19:42.295748+00:00",
-            "tree_sha": "f63a4e08accb2f5d41660777347285e64aa3041a"
+          "independent_review": {
+            "proof_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/6a30bf6bcbb4066e6b5e920d6a6847323c5c7556/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-split15-independent-terminal-review.json",
+            "reviewer_id": "/root/math_work_audit",
+            "verdict": "pass"
           },
-          "pilot": {
-            "elapsed_seconds": 647.425,
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
             "exit_code": 0,
-            "import_seconds": 629,
-            "kernel_verified": true,
-            "scope": "15 prime pairs and15 witness rows in two forms plus interval assembly; not H1",
-            "source_sha256": "d082bc9e5f8a819a4af523fc0f049fa89af0127d8d01bfb393530e6104f6775b"
+            "proof_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/6a30bf6bcbb4066e6b5e920d6a6847323c5c7556/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-split15-independent-terminal-review.json",
+            "sorry_ax": false,
+            "statement_guard": true
           },
-          "publication_ready": false,
-          "report_ref": "https://github.com/tharunekam/math-work/tree/e8c306f31e025c7d65d812e34daa0ed619c31948/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery",
+          "official_local": {
+            "actual_execution_kind": "detached Git checkout",
+            "checker_revision": "39fbfc5d06b11b30d423c117e3f2e6d48a82bce6",
+            "execution_inputs_unchanged": true,
+            "head_sha": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
+            "proof_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/6a30bf6bcbb4066e6b5e920d6a6847323c5c7556/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/verdict.json",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/6a30bf6bcbb4066e6b5e920d6a6847323c5c7556/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/verdict.json"
+          },
+          "scope": "Exact registered finite H1 for4<=n<=3000; H2 and original general conjecture remain open.",
           "source_archive": {
             "commit": "ca700b620afd94b59a276d8c43f6e4f2a7265a79",
-            "path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/split15-v1/proofs/oeis-a242879.R1.H1.lean"
+            "path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/split15-v1/proofs/oeis-a242879.R1.H1.lean",
+            "raw_commit_ref": "https://github.com/tharunekam/math-work/blob/e8c306f31e025c7d65d812e34daa0ed619c31948/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/clean-head/commit.raw"
           },
-          "status": "full_official_check_running_at_actual_clean_head",
-          "upstream_pr": null
+          "source_origin": {
+            "original_author": "joaonevess",
+            "original_pr": "https://github.com/lefttosolve2/open-math-agents/pull/148823",
+            "w04_contribution": "Certificate chunking and serial kernel checking; original data and mathematical argument preserved."
+          },
+          "upstream_merged": false,
+          "upstream_published": false
         },
         "owner": "w04",
-        "stage": "research",
-        "updated_at": "2026-12-03T11:25:19Z"
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T11:37:37Z"
       }
     },
     "oeis-a265733.R1.H1": {
@@ -6747,7 +6761,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T11:37:26Z",
+  "updated_at": "2026-12-03T11:37:37Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
