@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+runtime=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+base=/workspace/scratch/993f2fea07fd/lean-env
+case "${1:-}" in
+  fc|upstream) project=$1; shift ;;
+  *) echo "Usage: runtime/run {fc|upstream} COMMAND [ARGS...]" >&2; exit 2 ;;
+esac
+exec bwrap --die-with-parent --ro-bind / / --dev /dev --tmpfs /tmp \
+  --bind "$runtime" "$runtime" \
+  --setenv PATH "$base/lean-4.33.1-linux/bin:$PATH" \
+  --setenv OMA_FC "$runtime/fc" --setenv OMA_CHECK_GIT_SOURCE 1 \
+  --setenv MATHLIB_NO_CACHE_ON_UPDATE 1 --setenv TMPDIR /tmp \
+  --chdir "$runtime/$project" -- "$@"
