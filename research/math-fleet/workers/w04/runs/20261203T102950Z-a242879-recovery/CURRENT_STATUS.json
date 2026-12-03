@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T11:28:15Z",
+  "updated_at": "2026-12-03T11:35:49Z",
   "owner": "w04",
   "target": "oeis-a242879.R1.H1",
-  "status": "a242879_split15_full_official_check_running_at_exact_clean_head",
+  "status": "a242879_H1_official_checker_accepted_upstream_publication_pending",
   "current_work": {
     "target": "oeis-a242879.R1.H1",
-    "stage": "research",
+    "stage": "official_checked",
     "scope": "Recover and independently verify the previously filed exact finite statement for all 4 <= n <= 3000. The original general conjecture and H2 tail remain open.",
     "candidate_head": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
     "candidate_path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/split15-v1/proofs/oeis-a242879.R1.H1.lean",
     "proof_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
     "proof_git_blob": "810c6dca911db57dca983fa10250f4454f5f6912",
     "proof_bytes": 129667,
-    "kernel_checked": false,
-    "official_checked": false,
-    "full_target_kernel_verified": false,
+    "kernel_checked": true,
+    "official_checked": true,
+    "full_target_kernel_verified": true,
     "source_origin": {
       "author": "joaonevess",
       "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/148823",
@@ -38,8 +38,8 @@
     "independent_source_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-prior-source-static-review.json",
     "input_manifest_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/clean-head/verification/attempt2-split15-inputs-before.json",
     "latest_collision_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-priority-refresh-1051.json",
-    "official_verdict": null,
-    "next_action": "Finish the full stock check of exact clean commit7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163; archive real verdict, unchanged105-input snapshots and independent terminal review. Only actual acceptance permits the fenced publication or exact-commit CLI transfer.",
+    "official_verdict": "accepted",
+    "next_action": "Finalize the exact-source CLI publication packet and immutable accepted receipts, record official_checked in CONTROL, complete fresh collision checks, then publish the exact checked commit through a fenced [batch] PR. GitHub fork writes remain unavailable in this session; preserve full original attribution and do not claim upstream completion.",
     "prerequisites": [
       {
         "path": "statements/oeis-a242879.lean",
@@ -51,7 +51,7 @@
       }
     ],
     "official_check_run": {
-      "status": "running",
+      "status": "finished",
       "started_at": "2026-12-03T11:19:42.295748+00:00",
       "execution_worktree_head": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
       "execution_kind": "actual detached Git checkout",
@@ -64,7 +64,28 @@
       "independent_preflight_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-bound-runner-independent-review.json",
       "prerequisite_deadline_seconds": 1200,
       "candidate_deadline_seconds": 1800,
-      "stock_checker_unchanged": true
+      "stock_checker_unchanged": true,
+      "finished_at": "2026-12-03T11:33:05.386727+00:00",
+      "checker_exit_code": 0,
+      "candidate_compiler_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "elapsed_seconds": 803.091,
+      "observed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "statement_guard_completed": true,
+      "source_unchanged": true,
+      "execution_inputs_unchanged": true,
+      "executed_git_head_after": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
+      "input_snapshot_sha256": "50e2457935e70e4bf83808935b1cfb8433594f11ab2af1bb3874d0027c512157",
+      "verdict_sha256": "fb75e7e2a851e97b8a1db95b46526543661a64aa41b9caaa19901d2a4afe1301",
+      "raw_verdict_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/verdict.json",
+      "independent_terminal_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-split15-independent-terminal-review.json",
+      "warning_summary": "400 intentional proof-valued-def style warnings; zero errors."
     },
     "collision_limit": "No named exact open PR in complete title/body searches. Public per-file feed unavailable403; generic multi-file batch overlap unverified. Recheck before publication.",
     "previous_original_check": {
@@ -100,14 +121,14 @@
     "proof_git_blob": "810c6dca911db57dca983fa10250f4454f5f6912",
     "proof_bytes": 129667,
     "head_sha": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
-    "status": "full_official_check_running_at_exact_clean_head",
-    "kernel_checked": false,
-    "official_accepted": false,
+    "status": "full_registered_H1_official_checker_accepted",
+    "kernel_checked": true,
+    "official_accepted": true,
     "archive_commit_pending_readback": false,
     "archive_commit": "ca700b620afd94b59a276d8c43f6e4f2a7265a79"
   },
-  "kernel_verified": false,
-  "official_accepted": false,
+  "kernel_verified": true,
+  "official_accepted": true,
   "upstream_merged": false,
-  "next_action": "Finish the full stock check of exact clean commit7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163; archive real verdict, unchanged105-input snapshots and independent terminal review. Only actual acceptance permits the fenced publication or exact-commit CLI transfer."
+  "next_action": "Finalize the exact-source CLI publication packet and immutable accepted receipts, record official_checked in CONTROL, complete fresh collision checks, then publish the exact checked commit through a fenced [batch] PR. GitHub fork writes remain unavailable in this session; preserve full original attribution and do not claim upstream completion."
 }
