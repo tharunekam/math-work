@@ -1,0 +1,214 @@
+{
+  "kind": "development_compile",
+  "target": "mo-238755",
+  "full_root_accepted": false,
+  "official_tools_check_sh_run": false,
+  "kernel_compile_success": false,
+  "axioms_allowed": false,
+  "axioms": {
+    "OMA.MO238755Counterexample.exists_profile": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.contDiff_phi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.metric_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.metric_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.metric_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.harmonicMap_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.harmonicMap_harmonic": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.shear_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.boundary_agreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.shear_jacobian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.slab_jacobian_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.singular_volume_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.full_disproof": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.disproof": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "declarations": [
+    "OMA.MO238755Counterexample.exists_profile",
+    "OMA.MO238755Counterexample.contDiff_phi",
+    "OMA.MO238755Counterexample.metric_smooth",
+    "OMA.MO238755Counterexample.metric_symmetric",
+    "OMA.MO238755Counterexample.metric_posDef",
+    "OMA.MO238755Counterexample.harmonicMap_smooth",
+    "OMA.MO238755Counterexample.harmonicMap_harmonic",
+    "OMA.MO238755Counterexample.shear_smooth",
+    "OMA.MO238755Counterexample.boundary_agreement",
+    "OMA.MO238755Counterexample.shear_jacobian",
+    "OMA.MO238755Counterexample.slab_jacobian_zero",
+    "OMA.MO238755Counterexample.singular_volume_ne_zero",
+    "OMA.MO238755Counterexample.full_disproof",
+    "OMA.disproof"
+  ],
+  "source_sha256": "07738d218f8bf4bc71c5a0495c1c5a37d9525da3007067472bd3a9ccb816e306",
+  "evidence_commit": "9829a07cf520f1960cd512dcbb1e56a0e7dd56fe",
+  "canonical_checker_source_commit": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": "1",
+  "compiler_errors": [
+    {
+      "caption": "",
+      "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  rad u\nin the target expression\n  (fun u => -\u221a(rad u)) u = -\u221au\n\nrad : \u211d \u2192 \u211d := fun u => 1 / 32 + (u - 1 / 32) * (32 * u - 1).smoothTransition\nhs : ContDiff \u211d \u221e rad\nhp : \u2200 (u : \u211d), 0 < rad u\nu : \u211d\nhu : u \u2208 Set.Ioo (1 / 16) (1 / 4)\nha : 1 / 16 < u\nhr : rad u = u\n\u22a2 (fun u => -\u221a(rad u)) u = -\u221au",
+      "endPos": {
+        "column": 8,
+        "line": 75
+      },
+      "fileName": "Counterexample.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 6,
+        "line": 75
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Unknown constant `differentiable_const.add`",
+      "endPos": {
+        "column": 58,
+        "line": 260
+      },
+      "fileName": "Counterexample.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "lean.unknownIdentifier._namedError",
+      "pos": {
+        "column": 34,
+        "line": 260
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase \u00ab0\u00bb\n\u03c6 : \u211d \u2192 \u211d\nh\u03c6 : ContDiff \u211d \u221e \u03c6\np : E3\na : \u211d \u2192 \u211d := metricA \u03c6\nb : \u211d \u2192 \u211d := fun z => 1 + a z ^ 2\nha : Differentiable \u211d a\nhb : Differentiable \u211d b\nh\u03c6' : Differentiable \u211d (deriv \u03c6)\n\u22a2 ((if 2 = 0 then deriv b (p.ofLp 2) else 0) + if 2 = 1 then deriv a (p.ofLp 2) else 0) = 0",
+      "endPos": {
+        "column": 12,
+        "line": 267
+      },
+      "fileName": "Counterexample.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 2,
+        "line": 264
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase \u00ab1\u00bb\n\u03c6 : \u211d \u2192 \u211d\nh\u03c6 : ContDiff \u211d \u221e \u03c6\np : E3\na : \u211d \u2192 \u211d := metricA \u03c6\nb : \u211d \u2192 \u211d := fun z => 1 + a z ^ 2\nha : Differentiable \u211d a\nhb : Differentiable \u211d b\nh\u03c6' : Differentiable \u211d (deriv \u03c6)\n\u22a2 2 = 0 \u2192 deriv a (p.ofLp 2) = 0",
+      "endPos": {
+        "column": 12,
+        "line": 271
+      },
+      "fileName": "Counterexample.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 2,
+        "line": 268
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase \u00ab2\u00bb\n\u03c6 : \u211d \u2192 \u211d\nh\u03c6 : ContDiff \u211d \u221e \u03c6\np : E3\na : \u211d \u2192 \u211d := metricA \u03c6\nb : \u211d \u2192 \u211d := fun z => 1 + a z ^ 2\nha : Differentiable \u211d a\nhb : Differentiable \u211d b\nh\u03c6' : Differentiable \u211d (deriv \u03c6)\n\u22a2 (((if 2 = 0 then p.ofLp 1 * deriv b (p.ofLp 2) else 0) +\n        if 2 = 0 then p.ofLp 0 * deriv (metricA \u03c6) (p.ofLp 2) else 0) +\n      if 2 = 1 then p.ofLp 1 * deriv (metricA \u03c6) (p.ofLp 2) else 0) =\n    0",
+      "endPos": {
+        "column": 34,
+        "line": 281
+      },
+      "fileName": "Counterexample.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 2,
+        "line": 272
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "`simp` made no progress",
+      "endPos": {
+        "column": 68,
+        "line": 445
+      },
+      "fileName": "Counterexample.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 64,
+        "line": 445
+      },
+      "severity": "error"
+    }
+  ],
+  "json_parse_error_lines": [],
+  "limitation": "First full-root disproof candidate; real compilation required, then unchanged official checker. No root acceptance asserted by development receipt.",
+  "compiled_source_sha256": "29b362d538dca0e866e2e1dca612259aace1e37cb422cd87770a2dfc9859e5ad",
+  "source_matches_request": true
+}

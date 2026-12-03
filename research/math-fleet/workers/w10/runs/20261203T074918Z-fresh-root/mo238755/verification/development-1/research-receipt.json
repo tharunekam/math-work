@@ -1,0 +1,66 @@
+{
+  "kind": "development_compile",
+  "target": "mo-238755",
+  "full_root_accepted": false,
+  "official_tools_check_sh_run": false,
+  "kernel_compile_success": false,
+  "axioms_allowed": false,
+  "axioms": {
+    "OMA.MO238755Counterexample.exists_profile": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.contDiff_phi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.shear_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.MO238755Counterexample.boundary_agreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "declarations": [
+    "OMA.MO238755Counterexample.exists_profile",
+    "OMA.MO238755Counterexample.contDiff_phi",
+    "OMA.MO238755Counterexample.shear_smooth",
+    "OMA.MO238755Counterexample.boundary_agreement"
+  ],
+  "source_sha256": "bdf2b19f8ea32d3803f3d213e7081632c2786b121c229a6bee84623a85946695",
+  "evidence_commit": "a0c1e444c1a4eb349139b4ef32e2bc597442567f",
+  "canonical_checker_source_commit": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "exit_code": "1",
+  "compiler_errors": [
+    {
+      "caption": "",
+      "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  rad u\nin the target expression\n  (fun u => -\u221a(rad u)) u = -\u221au\n\nrad : \u211d \u2192 \u211d := fun u => 1 / 32 + (u - 1 / 32) * (32 * u - 1).smoothTransition\nhs : ContDiff \u211d \u221e rad\nhp : \u2200 (u : \u211d), 0 < rad u\nu : \u211d\nhu : u \u2208 Set.Ioo (1 / 16) (1 / 4)\nha : 1 / 16 < u\nhr : rad u = u\n\u22a2 (fun u => -\u221a(rad u)) u = -\u221au",
+      "endPos": {
+        "column": 8,
+        "line": 75
+      },
+      "fileName": "Counterexample.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 6,
+        "line": 75
+      },
+      "severity": "error"
+    }
+  ],
+  "json_parse_error_lines": [],
+  "limitation": "Profile, boundary agreement and smoothness helpers only; metric/complete geometry/full disproof pending",
+  "compiled_source_sha256": "e3e792562880100341a02a885a2870b68c06a372b4865a52e853b3d5e4317e89",
+  "source_matches_request": true
+}

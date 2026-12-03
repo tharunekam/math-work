@@ -29,6 +29,7 @@ theorem exists_profile :
     dsimp only [rad]
     rw [Real.smoothTransition.one_of_one_le (show 1 ≤ 32 * u - 1 by linarith)]
     ring
+  change -Real.sqrt (rad u) = -Real.sqrt u
   rw [hr]
 
 theorem contDiff_phi (q : ℝ → ℝ) (hq : ContDiff ℝ ∞ q) : ContDiff ℝ ∞ (phi q) := by

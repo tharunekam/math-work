@@ -15,7 +15,7 @@ theorem full_disproof : ¬ (type_of% @OMA.S_mo_238755.main) := by
   obtain ⟨q, hq, hflat⟩ := exists_profile
   have hφ : ContDiff ℝ ∞ (phi q) := contDiff_phi q hq
   have hw : ContDiff ℝ ∞ (harmonicMap (phi q)) := harmonicMap_smooth hφ
-  have hw₂ : ContDiff ℝ 2 (harmonicMap (phi q)) := hw.of_le (by simp)
+  have hw₂ : ContDiff ℝ 2 (harmonicMap (phi q)) := (contDiff_infty.mp hw) 2
   have hfdet : ∀ p ∈ closedBall (0 : E3) 1,
       0 < LinearMap.det ((fderiv ℝ (shear q) p : E3 →L[ℝ] E3) : E3 →ₗ[ℝ] E3) := by
     intro p _

@@ -72,6 +72,7 @@ theorem exists_profile :
     dsimp only [rad]
     rw [Real.smoothTransition.one_of_one_le (show 1 ≤ 32 * u - 1 by linarith)]
     ring
+  change -Real.sqrt (rad u) = -Real.sqrt u
   rw [hr]
 
 theorem contDiff_phi (q : ℝ → ℝ) (hq : ContDiff ℝ ∞ q) : ContDiff ℝ ∞ (phi q) := by
@@ -257,18 +258,20 @@ theorem harmonicMap_harmonic {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (p :
   let a := metricA φ
   let b : ℝ → ℝ := fun z => 1 + (a z)^2
   have ha : Differentiable ℝ a := (contDiff_infty_iff_deriv.mp (smoothMetricA hφ)).1
-  have hb : Differentiable ℝ b := differentiable_const.add (ha.pow 2)
+  have hb : Differentiable ℝ b := (differentiable_const (1 : ℝ)).add (ha.pow 2)
   have hφ' : Differentiable ℝ (deriv φ) :=
     (contDiff_infty_iff_deriv.mp (contDiff_infty_iff_deriv.mp hφ).2).1
+  have h₂₀ : (2 : Fin 3) ≠ 0 := by decide
+  have h₂₁ : (2 : Fin 3) ≠ 1 := by decide
   fin_cases k
   · change partialDeriv 0 (fun y : E3 => b (y 2)) p +
         partialDeriv 1 (fun y : E3 => a (y 2)) p + partialDeriv 2 (fun _ : E3 => 0) p = 0
     rw [partial_z 0 b hb, partial_z 1 a ha, partial_const]
-    norm_num
+    norm_num [h₂₀, h₂₁]
   · change partialDeriv 0 (fun y : E3 => a (y 2)) p +
         partialDeriv 1 (fun _ : E3 => 1) p + partialDeriv 2 (fun _ : E3 => 0) p = 0
     rw [partial_z 0 a ha, partial_const, partial_const]
-    norm_num
+    norm_num [h₂₀, h₂₁]
   · change partialDeriv 0 (fun y : E3 => b (y 2) * y 1 + a (y 2) * y 0) p +
         partialDeriv 1 (fun y : E3 => a (y 2) * y 1 + y 0) p +
         partialDeriv 2 (fun y : E3 => deriv φ (y 2)) p = 0
@@ -278,7 +281,7 @@ theorem harmonicMap_harmonic {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (p :
          ((z_diffAt ha p).mul (coord_diffAt 1 p)) (coord_diffAt 0 p),
        partial_weight_coord 0 1 b hb, partial_weight_coord 0 0 a ha,
        partial_weight_coord 1 1 a ha, partial_coordinate, partial_z 2 (deriv φ) hφ']
-    norm_num [a, metricA] <;> ring
+    norm_num [h₂₀, h₂₁, a, metricA] <;> ring
 
 end OMA.MO238755Counterexample
 
@@ -442,7 +445,7 @@ theorem full_disproof : ¬ (type_of% @OMA.S_mo_238755.main) := by
   obtain ⟨q, hq, hflat⟩ := exists_profile
   have hφ : ContDiff ℝ ∞ (phi q) := contDiff_phi q hq
   have hw : ContDiff ℝ ∞ (harmonicMap (phi q)) := harmonicMap_smooth hφ
-  have hw₂ : ContDiff ℝ 2 (harmonicMap (phi q)) := hw.of_le (by simp)
+  have hw₂ : ContDiff ℝ 2 (harmonicMap (phi q)) := (contDiff_infty.mp hw) 2
   have hfdet : ∀ p ∈ closedBall (0 : E3) 1,
       0 < LinearMap.det ((fderiv ℝ (shear q) p : E3 →L[ℝ] E3) : E3 →ₗ[ℝ] E3) := by
     intro p _
