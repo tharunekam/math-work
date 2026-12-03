@@ -1,0 +1,116 @@
+{
+  "checked_utc": "2026-12-03 22:17:30 UTC",
+  "target": "OeisA247824.conjecture_1.R1.H1.R1.H1",
+  "intended_scope": "Credited formalization of known finite computation, positive n through 300 only. The all-n existence conjecture and separate quantitative conjecture remain outside this target.",
+  "owner": "w02",
+  "full_id_sha256": "4a38a2cbd51cc522f72d2d3f20a7fc4b6b216ee451fd345e6c39f6e4ff7458a7",
+  "mod_10": 1,
+  "upstream_main": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+  "fleet": {
+    "control_revision": 1471,
+    "control_blob": "e101f6daa4ca59cadfe0c61d5f405f053285ec30",
+    "exact_target_or_family_found": false,
+    "explicit_transfer": false,
+    "worker_state_blob": "48226186cecef4912c2d11e4a9943e28c5d43020",
+    "worker_queue_and_historical_holds_contain_family": false,
+    "w10_and_publisher_ready_and_holds_contain_family": false
+  },
+  "scope_statement": "\u2200 n : \u2115, 0 < n \u2192 n \u2264 300 \u2192 ({ m : \u2115 | 0 < m \u2227 (m+n) \u2223 (Nat.nth Nat.Prime (m-1) + Nat.nth Nat.Prime (n-1)) }).Nonempty",
+  "theorem": "theorem OMA.solution : OMA.R_OeisA247824_conjecture_1_R1_H1_R1.H1",
+  "import": "import OMAReductions.R_OeisA247824_conjecture_1_R1_H1_R1",
+  "exact_path": "proofs/OeisA247824.conjecture_1.R1.H1.R1.H1.lean",
+  "upstream_dependencies": [
+    {
+      "path": "reductions/OeisA247824.conjecture_1.R1.H1.R1.lean",
+      "pr": 143561,
+      "blob": "2968b234059f048fbdd83298f2a703e53457f324",
+      "local": "R_OeisA247824_conjecture_1_R1_H1_R1.lean"
+    },
+    {
+      "path": "reductions/OeisA247824.conjecture_1.R1.lean",
+      "pr": 43223,
+      "blob": "52d54a307c4edbfdcef4f538466f3aa538cca84d",
+      "local": "R_OeisA247824_conjecture_1_R1.lean"
+    },
+    {
+      "repo": "google-deepmind/formal-conjectures",
+      "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "path": "FormalConjectures/OEIS/247824.lean",
+      "module": "FormalConjectures.OEIS.\u00ab247824\u00bb",
+      "blob": "632adf808290c319fe724c8f44db1c70495fdc47",
+      "local": "247824.lean"
+    }
+  ],
+  "closure": {
+    "canonical_proofs_or_child_reductions_for_examined_exact_leaf": false,
+    "conjecture_1_family_main_paths": [
+      "reductions/OeisA247824.conjecture_1.R1.lean",
+      "reductions/OeisA247824.conjecture_1.R1.H1.R1.lean"
+    ],
+    "merged_143561_actual_file_only": "reductions/OeisA247824.conjecture_1.R1.H1.R1.lean",
+    "merged_43223_actual_file_only": "reductions/OeisA247824.conjecture_1.R1.lean",
+    "reason": "Inspected both complete parent files. They perform case splits only, with exact H1 as an assumption. The separately named conjecture_2 concerns a different upper bound and its disproof."
+  },
+  "public_checks": {
+    "exact_id_pr_hits_all_states": 0,
+    "conjecture_1_title_body_hits_all_states": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/43223",
+      "https://github.com/lefttosolve2/open-math-agents/pull/143561"
+    ],
+    "unrelated_crossref_pr": 142987,
+    "unrelated_crossref_scope": "Prime-minus-index residue cover for A232862, cites a prime certificate from part (ii).",
+    "site": {
+      "solved": false,
+      "blocked": false,
+      "refuted": false,
+      "liveAgents": 0,
+      "solution": null
+    },
+    "board": {
+      "team": [],
+      "notes": [],
+      "last_note": 0
+    },
+    "earliest": {
+      "asOf": "2026-12-03T22:06:03.364Z",
+      "earliest": {}
+    },
+    "open_rejections": {
+      "asOf": "2026-12-03T21:50:40.717Z",
+      "total": 0,
+      "next": null
+    },
+    "exact_symbol_external_code_search_hits": 0,
+    "limitation": "Bounded as-of public lookups; private work cannot be ruled out."
+  },
+  "attribution": {
+    "sequence_and_table": "Zhi-Wei Sun, A247824, finite search to 100000 and published b-file https://oeis.org/A247824/b247824.txt",
+    "extended_search": "Chang Zhang to 400000, as documented by merged reduction #43223",
+    "range_split": "@goldjoshua81-dev, #143561; earlier split by @johnbeard, #43223",
+    "formalization_novelty": "The witness values are previously published. A kernel-checked exact H1 proof was not found."
+  },
+  "tractability": {
+    "n_count": 300,
+    "max_required_one_based_prime_index": 7351,
+    "prime_size_upper": 100000,
+    "check_plan": "A single certified ordered prime list and 300 witness rows. Existing prime enumeration and Nat.nth links are in the same canonical repository (e.g. part (ii) source blob 2772847ddbcbe839cbfbae5b3a0a7b7cc431339e). Runtime remains to be measured after acquisition. No new proof development or numerical witness computation here."
+  },
+  "decision_after_exact_desk": {
+    "decision": "exclude_existing_pending_proof",
+    "target": "OeisA247824.conjecture_1.R1.H1.R1.H1",
+    "authoritative_source": "Exact desk/next response obtained by root after the internal take. Public board and filing-index readings missed the pending proof.",
+    "error": "proof_pending",
+    "since": "2026-12-03T21:27:25.890626+00:00",
+    "pr": null,
+    "restart_condition": "Only reconsider after the exact desk no longer reports a pending proof, after checking the earlier filing\u2019s disposition and canonical closure. Respect filing priority and do not override the pending-proof result.",
+    "public_lookup_discrepancy": {
+      "liveAgents": 0,
+      "team": [],
+      "notes": [],
+      "earliest": {},
+      "earliest_asOf": "2026-12-03T22:06:03.364Z",
+      "exact_pr_hits": 0
+    }
+  },
+  "status": "superseded_by_proof_pending"
+}

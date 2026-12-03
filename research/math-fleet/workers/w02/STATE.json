@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-12-03T22:08:52Z",
+  "updated_at": "2026-12-03T22:25:32Z",
   "status": "active_publisher_handoff_committed",
   "active_run": {
     "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
     "worker_generation": 24,
     "target": null,
     "started_at": "2026-12-03T21:59:44Z",
-    "phase": "publisher_handoff_recorded_and_next_target_screening"
+    "phase": "screening_known_results_after_pending_filing_exclusion"
   },
   "active_target": null,
   "control_branch": "math-fleet-control",
@@ -851,7 +851,20 @@
       "new_eligible_certified": 0,
       "active_claim_lookup": "unknown; unavailable desk/agent endpoints do not establish availability"
     },
-    "selected_target": "oeis-a113917.R1.H2.R1.H1"
+    "selected_target": "oeis-a113917.R1.H2.R1.H1",
+    "signed_queue_required": true,
+    "a247824_finite_exclusion": {
+      "target": "OeisA247824.conjecture_1.R1.H1.R1.H1",
+      "status": "excluded_desk_proof_pending",
+      "pending_since": "2026-12-03T21:27:25.890626+00:00",
+      "pr": null,
+      "source": "research/math-fleet/workers/w02/runs/20261203T2219Z-a247824/admission/desk-exclusion.json",
+      "claim": "bbff3ff939b6e73aaf4bc0d9a9cebdb144687b7e",
+      "release": "c2cb3cfef55eebef6453860dc62b502e7580a6bc",
+      "lean_checked": false,
+      "submitted": false,
+      "restart_condition": "Reconcile the earlier filing and canonical closure; require clear exact desk admission and current live queue/PR/fleet checks."
+    }
   },
   "coverage_review": {
     "target": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
@@ -2121,5 +2134,19 @@
       "interpretation": "No earliest entry returned for this path; this does not establish whether publisher has started its local check."
     },
     "runtime": "Previous scratch runtime absent; archived accepted proof restored byte-for-byte. No new Lean run in this continuation."
+  },
+  "latest_candidate_screen": {
+    "oeis": "research/math-fleet/workers/w02/runs/20261203T2219Z-a247824/screen/oeis-exclusions.json",
+    "mo_graph": "research/math-fleet/workers/w02/runs/20261203T2219Z-a247824/screen/mo-graph-exclusions.json",
+    "parked_witnesses": "research/math-fleet/workers/w02/runs/20261203T2219Z-a247824/witness/receipt.json",
+    "as_of": "2026-12-03T22:25:32Z"
+  },
+  "runtime_recovery_observation": {
+    "as_of": "2026-12-03T22:24Z",
+    "path": "/workspace/scratch/993f2fea07fd/lean-env",
+    "state": "another session restoring the shared runtime under exclusive locks; not yet verified ready",
+    "new_local_install_started": false,
+    "new_hosted_workflow_installed": false,
+    "inactive_verifier_proposal": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publisher-resume-2200/inactive-verifier-proposal"
   }
 }

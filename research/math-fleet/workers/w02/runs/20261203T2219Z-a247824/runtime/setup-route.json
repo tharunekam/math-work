@@ -1,0 +1,76 @@
+{
+  "observed_utc": "2026-12-03 22:10:28 UTC",
+  "question": "Can this worker run a new Lean proof check without a new heavy installation?",
+  "conclusion": "This session has no demonstrated direct execution route. Preserve the exact next admitted candidate with its owner. Use a prepared approved verifier when available. Do not rebuild or resubmit an already accepted unchanged proof.",
+  "direct_execution": {
+    "available": false,
+    "inspection": "Reviewed enabled app tools, the local shell and the restored runtime inventory. No Lean-specific executor, remote shell on the publisher host, Actions workflow-dispatch tool, or installed local Lean executable was found. Actions read and rerun controls do not create a fresh pinned request. The macOS publisher is not a worker execution surface."
+  },
+  "hosted_verifier": {
+    "deployment_repo": "tharunekam/math-work",
+    "deployment_blob": "4d545e3c75ac0e41e4d239b32ef6f61bebb47edd",
+    "handoff_blob": "405e42de0354bf0ce9ace9a29b00317a60053bff",
+    "historical_repo": "tharunekam/open-math-agents",
+    "historical_source_commit": "2243058c75542b326cfd67bf33b2a43f4f15e32c",
+    "workflow_path": ".github/workflows/math-fleet-verify.yml",
+    "historical_workflow_blob": "3639054fe71b24ea508301bcc62acc66dd9e8406",
+    "historical_trigger": "push to research/math-fleet/w10, paths .github/workflows/math-fleet-verify.yml or research/math-fleet/verifier/**; no manual dispatch trigger in this reviewed version",
+    "known_run": "https://github.com/tharunekam/open-math-agents/actions/runs/46333145256",
+    "known_run_scope": "2026-11-30 archive; deployment validation for a different proof",
+    "live_inspection": {
+      "tharunekam/open-math-agents": "Workflow metadata says active. Exact Git ref heads/research/math-fleet/w10 returned 404; matching-refs on the same name returned an empty list.",
+      "tharunekam/math-work": "W10 ref 936c27fd78530dcb326dc58507cbcf64b511a46e exists. At this SHA both the historical workflow file and research/math-fleet/verifier/README.md returned 404. Named Actions workflow returned 404."
+    },
+    "owner_route": "After target admission and completion of a new candidate, follow VERIFIER_HANDOFF.md by recording exact source/commit/digest/statement/provenance/review in the owner checkpoint. The live w10 owner deduplicates evidence, checks the current deployment and branch, then may act under its own lease. Current reads do not establish a working replacement for the historical trigger."
+  },
+  "compiler": {
+    "bootstrap_blob": "ac14b08a36ee25d49401ac94c51da288388eadaa",
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "size_bytes": 570405234,
+    "release_metadata": "https://api.github.com/repos/leanprover/lean4/releases/tags/v4.33.1",
+    "sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "connectivity": "Single unauthenticated HEAD in the default environment, curl exit 28, HTTP 000, 4-second connection timeout. Only release metadata was obtained through the GitHub connector. The connector raw-resource read forbids binary downloads."
+  },
+  "source": {
+    "git_urls": [
+      "https://github.com/google-deepmind/formal-conjectures.git",
+      "https://github.com/lefttosolve2/open-math-agents.git"
+    ],
+    "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_git_url": "https://github.com/leanprover-community/mathlib4.git",
+    "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "probe": "Single unauthenticated HEAD to the official formal-conjectures repository timed out with curl exit 28. The environment-listed git.chatgpt-team.site Git transport responded 401 to its anonymous smart-HTTP endpoint. Its role is Git transport; it supplies no established binary release/cache route. No credentials were probed."
+  },
+  "mathlib_cache": {
+    "infra_blob": "6379923853ba72097a600eed6ddc247e692be3ad",
+    "infra_path": "Cache/Infra.lean",
+    "requests_path": "Cache/Requests.lean",
+    "flat_cache_urls": [
+      "https://lakecache.blob.core.windows.net/mathlib4-master/f/<hash>.ltar",
+      "https://lakecache.blob.core.windows.net/mathlib4/f/<hash>.ltar"
+    ],
+    "official_command": "lake exe cache get",
+    "probe": "HEAD to the official master container path returned HTTP 404. A container-root response does not attest a specific object or a complete cache restore. No object bodies fetched."
+  },
+  "environment_policy": {
+    "listed_hosts": [
+      "chatgpt.com",
+      "git.chatgpt-team.site",
+      "oaisdmntpr*.blob.core.windows.net",
+      "oaisdmntpr*aws.s3.*.amazonaws.com",
+      "oaisdsorpr*.blob.core.windows.net",
+      "sdmntpr*.oaiusercontent.com"
+    ],
+    "result": "The official release and Mathlib cache hosts are outside the environment-provided list. The locally prescribed bootstrap downloads have no demonstrated permitted route in this session. No alternate mirror, proxy, DNS override, direct-IP access, or network escalation was used."
+  },
+  "restart_options": [
+    "Use an existing approved host with the pinned compiler/dependency cache and current canonical checker, under that host's exclusive runtime.lock.",
+    "If a future run has approved direct access to the canonical inputs or a previously provisioned verified shared runtime, check all pins and restore one shared installation under the exclusive runtime lock as documented in status.json."
+  ],
+  "mutations": {
+    "remote": 0,
+    "downloads_of_compiler_or_cache": 0,
+    "builds": 0,
+    "verifier_jobs": 0
+  }
+}

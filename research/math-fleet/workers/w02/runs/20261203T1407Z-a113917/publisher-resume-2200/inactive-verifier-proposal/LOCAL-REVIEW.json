@@ -1,0 +1,49 @@
+{
+  "scope": "Local proposal for one worker-branch verification job. No remote changes, executions or proof verdicts.",
+  "repository": "tharunekam/math-work",
+  "branch": "research/math-fleet/w02",
+  "worker_branch_observed": "0366b4ab0c50aac29a908b4d976abd9d05eab9d8",
+  "remote_files_to_review": [
+    {
+      "path": ".github/workflows/w02-official-check.yml",
+      "sha256": "136d67f8a6f67ef3b8e684f543d69e4d931af6927a751d8f65fcd4660f17e611"
+    },
+    {
+      "path": "research/math-fleet/workers/w02/verifier/request.example.json",
+      "sha256": "32dc0d54b59fc5312c84ad587b3659f9ab00bab429b8370baea7853688eaf0ee"
+    },
+    {
+      "path": "research/math-fleet/workers/w02/verifier/request.py",
+      "sha256": "92ef06a6c4f22c62a6a89ed7e232afefe1f916c1cfc56740dd91476b5384d5cc"
+    },
+    {
+      "path": "research/math-fleet/workers/w02/verifier/run.sh",
+      "sha256": "c00d4d01da0df97e0ae4024c9d9d8c54ebcb5faba5c066198f2cade1dfad1911"
+    }
+  ],
+  "activation": "Install the workflow, request.py, run.sh and the inactive example on w02 without request.json. For a newly admitted exact proof, put path, source_path and matching SHA-256 into research/math-fleet/workers/w02/verifier/request.json in the commit whose source you want checked. The source must be a regular blob in that same commit, under a w02 run and ending in the canonical proofs/<exact-id>.lean path. The checker fetches canonical upstream/main once per run, detaches that commit, and records it.",
+  "upstream_reference": {
+    "main_when_reviewed": "bda041a318987dad01ab7df5277d49e25093ac27",
+    "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+    ".github/workflows/check-proof.yml": "ecfa9a71455394a4d1863a36d2a20d61f6fd97f5",
+    ".github/workflows/warm-lean-cache.yml": "c558d5992423f33a54a1654b1018f4dbe09212d9",
+    ".github/workflows/batch-check.yml": "9ae6ae58df1a3c515e8bad7f61873032d4437408",
+    "math-work existing workflow": ".github/workflows/a354457-independent-check.yml at b04a46ba46298c32cae7a3d42b34b856d6547819"
+  },
+  "permissions_and_sandbox": "contents: read only. Two GitHub-maintained actions pinned by commit, no persistent checkout credentials, no secrets, no cache writeback, schedules, default-branch or fork changes. The runner sets up commit- or digest-pinned vendor inputs before the candidate is processed by Lean. The stock checker runs unprivileged inside a read-only, network-disabled local Docker container with no Linux capabilities, no runner environment and no Docker socket. The checked source is read-only. The host copies stock stdout/stderr to the evidence directory outside the sandbox.",
+  "artifacts": "Always upload source binding, exact candidate, original request, detailed setup log and run status; if phases reach them also upload canonical upstream HEAD/tree/blob specifics, linter report, compiler and lake versions, dependency manifest/installed commits, command, numeric checker exit, raw JSON verdict and checker stderr. SHA256SUMS covers the evidence files, including setup failures. Stock check.sh internally truncates its Lean diagnostic excerpt; the runner preserves all stdout/stderr emitted by the unmodified checker. GitHub Actions run ID and attempt identify the captured push. The stock linter prerequisite, its actual materialized bytes and Git blob are bound before setup. A deliberate lint rejection now preserves the full stock rejection and numeric exit before any dependency restore. A separate no-network sandbox smoke log confirms the heads, UID/filesystem permissions and compiler/loader binaries before actual proof execution.",
+  "offline_checks": [
+    "bash -n run.sh",
+    "Python syntax via ast.parse",
+    "parsed YAML; inspected event filters, minimal permissions, lack of live request",
+    "10 request binding tests on disposable Git repositories, including true 395105-byte archived source blob 0116c550c4068d62836204f98bd5730a64151ea8, rejected wrong SHA/path/scope/checkout, traversal, symlink and schema deviations",
+    "Traced stock check.sh, lint.py, oma_stage.lean and proof_checkout.py through A247824 selected import; checked exact canonical chain blobs 2968b234059f048fbdd83298f2a703e53457f324 -> 52d54a307c4edbfdcef4f538466f3aa538cca84d -> FormalConjectures.OEIS.247824 at 632adf808290c319fe724c8f44db1c70495fdc47. All checker reads come from populated tools/data/statements/reductions plus canonical proof, or from the pinned formal tree; writes use the separate disposable formal checkout or temporary space. The directory staging mode does not call git restore into the read-only checker.",
+    "Exercised the exact stock linter with both reductions in an isolated synthetic catalog fixture. Verified imported module and exact target/parent. A deliberately invalid separate fixture yielded a genuine stock rejected JSON/exit 1 without Lean/FC; the valid-lint fixture was not compiled."
+  ],
+  "limits": [
+    "No Docker daemon is exposed in this workspace; the OCI smoke and full hosted execution remain to be exercised by the first authorized GitHub Actions run. At 22:21 UTC the documented local runtime was being rebuilt by another worker under the exclusive runtime and bootstrap locks. Both pinned repositories and compiler binaries had appeared; its cache and formal build were incomplete at this observation.",
+    "A first hosted run needs outbound access to official compiler, Git dependencies and Mathlib cache, and sufficient runner disk/time. Catalog or compiler pin changes stop before candidate execution and need review. The runner cold-starts once per new request; no shared or cross-branch runtime cache is seeded.",
+    "The publishing connection must be allowed to add a workflow file, and the receiving repository installation must permit Actions push triggers. GitHub concurrency serializes the running job; issue one request at a time since its usual pending slot may supersede an older pending request.",
+    "This worker checker produces independent local-verification evidence only. It neither publishes nor makes a claim about upstream receipt or acceptance."
+  ]
+}

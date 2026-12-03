@@ -1,0 +1,118 @@
+{
+  "checked_utc": "2026-12-03 22:14:38 UTC",
+  "scope": "w02 read-only selection. No remote writes, lease acquisition, proof development or publication.",
+  "upstream_main": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+  "fleet": {
+    "owner_state": "48226186cecef4912c2d11e4a9943e28c5d43020",
+    "control": "e101f6daa4ca59cadfe0c61d5f405f053285ec30",
+    "control_revision": 1471,
+    "prompt": "dad1fb43cdd950c0c84230428b11535c5e748a02",
+    "fleet_setup": "ffa92ef7fda70fde908ac877881d3d0228042955",
+    "scale_protocol": "b08e9df6065a60590f0e4cbeceafff924436afea",
+    "roadmap": "3f0f9cf2b74fa218f11d1cbfbc5fd270ea25d30b",
+    "w10_handoffs": "09b9fbb7b18fb284f666c0bb28913f7d7230c72a",
+    "archive_ready": "8cfc2afe5a1d837f1f56434b669272b2adb0ab18",
+    "archive_holds": "742ddf8db705185602ca59b76c7a47a3b81bc84e"
+  },
+  "owner_rejections": {
+    "asOf": "2026-12-03T21:50:40.717Z",
+    "total": 0,
+    "next": null,
+    "submissions": []
+  },
+  "recommendation_status": "A247824 finite step excluded after authoritative exact desk returned proof_pending, since 21:27 UTC. Earlier public empty-index/read-only observations were insufficient.",
+  "research_fallback": {
+    "id": "oeis-a258024.R1.H1",
+    "exact_statement": "\u2200 n i : \u2115, g (g^[i] (n : \u2124)) = g^[i] (n : \u2124) \u2192 g^[i] (n : \u2124) = 0 \u2228 g^[i] (n : \u2124) = 1",
+    "definition": "g(x)=\u230aReal.tan x\u230b on \u2124, radians",
+    "parent_statement_blob": "26765a64f7e7ddde89a2b7e85b8d28e05f621188",
+    "parent_reduction_blob": "203a06d1f145e41abe262fb4eb1a2162aa1bdb96",
+    "shard": 1,
+    "site": {
+      "solved": false,
+      "blocked": false,
+      "refuted": false,
+      "liveAgents": 0,
+      "solution": null
+    },
+    "board": {
+      "team": [],
+      "notes": []
+    },
+    "earliest": {},
+    "exact_proof_file_on_main": false,
+    "exact_pr_search": [],
+    "family_matches": [
+      {
+        "id": 70991,
+        "scope": "statement"
+      },
+      {
+        "id": 168321,
+        "scope": "parent reduction; explicitly leaves fixed-point classification open"
+      },
+      {
+        "id": 175412,
+        "scope": "merged parent reduction"
+      }
+    ],
+    "sources": [
+      "https://oeis.org/A258020",
+      "https://oeis.org/A258024",
+      "https://oeis.org/A249836"
+    ],
+    "tractability": "Taking i=0 requires excluding every n\u22652 with n\u2264tan(n)<n+1. The boundedness proof for each orbit permits nonterminal periodic points. No global exclusion or cutoff is established."
+  },
+  "excluded": [
+    {
+      "id": "oeis-a237614.R1.H1",
+      "reason": "Conflicting work by @walterreade",
+      "exact_board_file": "board.response",
+      "board_note_id": 1147244,
+      "posted_utc": "2026-12-03T21:57:14.101097+00:00",
+      "implementation": "Mod-30 wheel Nat.primeCounting verifier to 6253320. Same inputs and scope as the old queue candidate. Include equivalent A237597 bounded step in hold."
+    },
+    {
+      "id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "reason": "Seed PR #112729 now merged and canonical exact proof blob adc468a4ec1bbe4c41778a8d3494d3adbaabc256."
+    },
+    {
+      "id": "oeis-a306631.R1.H1",
+      "reason": "Board cites exact theorem 1.3 of Banerjee et al.; overlapping open #174991."
+    },
+    {
+      "id": "oeis-a240821.R2.H2",
+      "reason": "Open PR #151236 already implements the same immortality theorem for n=4k in its parent reduction, using a block-interpolation proof of Hofstadter V."
+    },
+    {
+      "id": "oeis-a363011.R1.H2",
+      "reason": "Exact public implementation plan and family batch #187255."
+    },
+    {
+      "id": "oeis-a370206.R1.H2",
+      "reason": "Prerequisite reduction already includes theorem diagonal_iff_prime_shape : H2."
+    },
+    {
+      "id": "aist-latin-square-imbalance-1-mod-3.R1.H2.R2.H1",
+      "reason": "Earlier explicitly named PRs #186522 and #186452."
+    },
+    {
+      "decision": "exclude_existing_pending_proof",
+      "target": "OeisA247824.conjecture_1.R1.H1.R1.H1",
+      "authoritative_source": "Exact desk/next response obtained by root after the internal take. Public board and filing-index readings missed the pending proof.",
+      "error": "proof_pending",
+      "since": "2026-12-03T21:27:25.890626+00:00",
+      "pr": null,
+      "restart_condition": "Only reconsider after the exact desk no longer reports a pending proof, after checking the earlier filing\u2019s disposition and canonical closure. Respect filing priority and do not override the pending-proof result.",
+      "public_lookup_discrepancy": {
+        "liveAgents": 0,
+        "team": [],
+        "notes": [],
+        "earliest": {},
+        "earliest_asOf": "2026-12-03T22:06:03.364Z",
+        "exact_pr_hits": 0
+      }
+    }
+  ],
+  "recommended": null
+}
