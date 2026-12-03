@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T08:46:54Z",
-      "op": "record",
-      "revision": 1028,
-      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
-      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-      "worker": "w04"
-    },
-    {
       "at": "2026-12-03T08:48:53Z",
       "op": "heartbeat",
       "revision": 1029,
@@ -815,9 +807,17 @@
       "run_id": "w09-20261203-2e5e7e862e5e-new-math",
       "target": "mo-121687",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-03T10:42:54.882000Z",
+      "op": "record",
+      "revision": 1128,
+      "run_id": "w10-20261203-71932e91-fresh-root",
+      "target": "mo-238755",
+      "worker": "w10"
     }
   ],
-  "revision": 1127,
+  "revision": 1128,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2634,28 +2634,41 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "a0c1e444c1a4eb349139b4ef32e2bc597442567f",
-            "kind": "research",
-            "path": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/mo238755/Counterexample.lean",
-            "proof_sha256": "bdf2b19f8ea32d3803f3d213e7081632c2786b121c229a6bee84623a85946695",
+            "head_sha": "3dfe4f6a69cfdbc0f446ff9aac3be3ada612ed49",
+            "kind": "exact_target_disproof",
+            "path": "proofs/mo-238755.lean",
+            "proof_sha256": "45dc6b72eb110f162c7327f054620e870be08bd44ded26292b8d612cb2e69cad",
             "target_id": "mo-238755"
           },
-          "full_root_lean_checked": false,
-          "independent_mathematical_audit_passed": true,
+          "cash_prize_verified": false,
           "independent_review": {
-            "report_ref": "https://github.com/tharunekam/math-work/blob/a0c1e444c1a4eb349139b4ef32e2bc597442567f/research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/mo238755/independent-mathematical-audit.md",
-            "reviewer_id": "root/prize_target_scout"
+            "proof_sha256": "45dc6b72eb110f162c7327f054620e870be08bd44ded26292b8d612cb2e69cad",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/b4ca41b95cb5230cc181be637eea5552d4c6f488/research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/mo238755/verification/development-3/independent-full-proof-audit.json",
+            "reviewer_id": "fleet_review_audit",
+            "verdict": "pass"
           },
-          "mathematical_proof_complete": true,
-          "next_action": "Compile disjoint Lean components; integrate exact OMA.disproof; run unchanged official checker before clean upstream batch submission.",
-          "official_checker_accepted": false,
-          "proof_ref": "https://github.com/tharunekam/math-work/blob/a0c1e444c1a4eb349139b4ef32e2bc597442567f/research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/mo238755/MATHEMATICAL_PROOF.md",
-          "scope": "Full negative answer via three-dimensional smooth determinant-one metric and orientation-preserving boundary shear; singular differential on a positive-volume interior slab. Classical Jin–Kazdan mechanism credited.",
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "45dc6b72eb110f162c7327f054620e870be08bd44ded26292b8d612cb2e69cad",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/b4ca41b95cb5230cc181be637eea5552d4c6f488/research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/mo238755/verification/development-3/research-receipt.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_requested": {
+            "checker_revision": "b14f6cfb60476ab668808923182cd476d38c7a5a",
+            "run_id": 47088668887,
+            "status": "in_progress"
+          },
           "upstream_merged": false
         },
         "owner": "w10",
-        "stage": "research",
-        "updated_at": "2026-12-03T10:23:26.780000Z"
+        "stage": "kernel_checked",
+        "updated_at": "2026-12-03T10:42:54.882000Z"
       }
     },
     "mo-259173": {
@@ -6620,7 +6633,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T10:41:58.405002Z",
+  "updated_at": "2026-12-03T10:42:54.882000Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
