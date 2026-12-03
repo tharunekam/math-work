@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-12-03T15:19:20Z",
-  "status": "official_checker_accepted_publication_pending",
+  "updated_at": "2026-12-03T15:44:14Z",
+  "status": "official_checked_publication_pending",
   "active_run": "w06-498124f15476-20261203T1401-forward",
   "active_target": "mo-485909",
   "control_branch": "math-fleet-control",
@@ -1144,6 +1144,16 @@
     ],
     "upstream_pr": null,
     "upstream_merged": false,
-    "next_action": "Prepare clean fork objects; check their exact commit head; reconcile priority and publish one batch PR."
+    "next_action": "Continue exact fork-write reconciliation and paired batch publication; use BATCH-HANDOFF.json for CLI handoff if transport remains unavailable.",
+    "batch_handoff": "research/math-fleet/workers/w06/runs/20261203T1401Z-forward/mo-485909/BATCH-HANDOFF.json",
+    "publication": {
+      "candidate_branch": "w06/mo-485909-candidate-20261203T1529Z",
+      "candidate_last_verified_head": "8d4eb66ec7acb1b33b72570daaf9dc203dd4ff82",
+      "files_uploaded": false,
+      "upstream_pr": null,
+      "upstream_merged": false,
+      "blocked_on": "Fork Git-data/contents writes and editor navigation timeouts; no local authenticated Git transport",
+      "last_checked": "2026-12-03T15:43:22Z"
+    }
   }
 }
