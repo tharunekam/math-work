@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.ContinuedFractions.Computation.Translations
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.Set.Card
 
 namespace A187142Stream
 
@@ -52,8 +54,7 @@ theorem range_mod (L : ℕ) (hL : 0 < L) (f : Fin L → ℝ) :
     exact ⟨⟨n % L, Nat.mod_lt n hL⟩, rfl⟩
   · rintro ⟨i, rfl⟩
     refine ⟨i.val, ?_⟩
-    congr 1
-    exact Fin.ext (Nat.mod_eq_of_lt i.isLt)
+    exact congrArg f (Fin.ext (Nat.mod_eq_of_lt i.isLt))
 
 theorem terms_ncard_of_nat_set (v : ℝ) (s : Finset ℕ)
     (h : terms v = (fun n : ℕ => (n : ℝ)) '' (s : Set ℕ)) :
@@ -78,7 +79,7 @@ theorem tail_of_cycle (v : ℝ) (L : ℕ) (hL : 0 < L)
     | succ n ih =>
       have hn := IntFractPair.stream_succ_of_some ih (hnz ⟨n % L, Nat.mod_lt _ hL⟩)
       rw [hstep] at hn
-      simpa only [Nat.add_mod, Nat.mod_mod] using hn
+      simpa only [Nat.mod_add_mod, Nat.succ_eq_add_one] using hn
   intro n
   exact get?_of_eq_some_of_succ_get?_intFractPair_stream (hs n)
 
@@ -92,9 +93,10 @@ theorem terms_ncard_of_cycle (v : ℝ) (a L : ℕ) (hL : 0 < L)
     (fun n => (q ⟨n % L, Nat.mod_lt _ hL⟩ : ℤ)) (by simpa using htail)
   rw [← GenContFract.of_h_eq_floor, hhead] at hterms
   simp only [Int.cast_natCast] at hterms
-  rw [range_mod L hL] at hterms
+  rw [range_mod L hL (fun i => (q i : ℝ))] at hterms
   rw [hterms]
   simp only [Finset.coe_insert, Set.image_insert_eq, Finset.coe_image,
-    Finset.coe_univ, Set.image_image, Set.image_univ, Function.comp_def]
+    Finset.coe_univ, Set.image_univ]
+  exact congrArg (insert (a : ℝ)) (Set.range_comp' (fun n : ℕ => (n : ℝ)) q)
 
 end A187142Stream

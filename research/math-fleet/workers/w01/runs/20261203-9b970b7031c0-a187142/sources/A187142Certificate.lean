@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.IntervalCases
+import Init.Data.Nat.Sqrt
 
 namespace A187142Cert
 

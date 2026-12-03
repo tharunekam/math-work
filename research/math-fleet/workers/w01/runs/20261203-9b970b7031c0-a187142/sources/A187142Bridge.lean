@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Algebra.ContinuedFractions.Computation.Translations
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 namespace A187142CF
 
