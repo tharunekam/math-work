@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-12-03 13:16:35 UTC",
+  "repository": "tharunekam/math-work",
+  "control": {
+    "branch": "math-fleet-control",
+    "path": "research/math-fleet/CONTROL.json",
+    "head": "07454a2e9973176c1d828976c85c96d2c9492682",
+    "blob": "ce70cab24989c7211728423cede93828abbbfb86",
+    "revision": 1197,
+    "updated_at": "2026-12-03T13:12:12Z",
+    "worker": {
+      "generation": 22,
+      "lease": {
+        "expires_at": "2026-12-03T09:30:50Z",
+        "heartbeat_at": "2026-12-03T08:00:50Z",
+        "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
+        "started_at": "2026-12-03T07:35:51Z",
+        "target": "oeis-a242802.R1.H1",
+        "worker_generation": 22
+      }
+    },
+    "target_generation": 2,
+    "target_lease": {
+      "expires_at": "2026-12-03T09:30:50Z",
+      "heartbeat_at": "2026-12-03T08:00:50Z",
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
+      "started_at": "2026-12-03T07:35:51Z",
+      "target": "oeis-a242802.R1.H1",
+      "target_generation": 2,
+      "worker": "w02",
+      "worker_generation": 22
+    },
+    "publish_intent": null,
+    "stage": "official_checked",
+    "artifact": {
+      "head_sha": "cd00e2a1a5a1444c2034649b6aa402904d5e6b62",
+      "kind": "exact_target_proof",
+      "path": "proofs/oeis-a242802.R1.H1.lean",
+      "proof_sha256": "7548cf6ea5f983b6154acf829d25ef65a119013db413dd966ccaa5bd5372c8a4",
+      "target_id": "oeis-a242802.R1.H1"
+    }
+  },
+  "worker": {
+    "branch": "research/math-fleet/w02",
+    "head": "a87fccb0bc9eb7831d03391faac07f75a8998e7d",
+    "path": "research/math-fleet/workers/w02/STATE.json",
+    "blob": "e37f5919fbae34450f90928c6aa723c32096bae6",
+    "status": "official_checked_direct_publication_auth_needed",
+    "updated_at": "2026-12-03T08:00:09Z",
+    "active_run": {
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
+      "worker_generation": 22,
+      "target_generation": 2,
+      "started_at": "2026-12-03T07:35:51Z",
+      "phase": "awaiting_user_cli_authentication_after_fork_file_write_failures"
+    },
+    "reported_hourly_task_enabled": false
+  },
+  "coordination": {
+    "current_live_worker_owner": null,
+    "current_live_target_owner": null,
+    "last_designated_publisher": "Session 05e0b90a0d8e (now expired)",
+    "exact_target_comment": "https://github.com/tharunekam/math-work/issues/1#issuecomment-7370910558",
+    "open_math_work_issues": [
+      {
+        "number": 33,
+        "title": "W04 publication handoff: accepted oeis-a242879.R1.H1"
+      },
+      {
+        "number": 32,
+        "title": "[w07 claim] A185046 R2 H1 certified prime-cube witnesses"
+      },
+      {
+        "number": 29,
+        "title": "[w07 claim] A292570 R1 H1 complete carry-certificate proof"
+      },
+      {
+        "number": 24,
+        "title": "[session 54d670a7] A265733 H1 finite-sieve helper and owner integration"
+      },
+      {
+        "number": 5,
+        "title": "[w07 publishing / 993f2fea] A101406.R1.H1 \u2014 official checker accepted all 100 cases"
+      },
+      {
+        "number": 2,
+        "title": "Active lane: oeis-a172125.R1.H1 \u2014 session 3a0c62df"
+      },
+      {
+        "number": 1,
+        "title": "[session e63cbe13d461] A354457 checkpoint verification and submission coordination"
+      }
+    ],
+    "issue1_checked_comments": 47,
+    "issue1_page2_count": 0
+  },
+  "fork": {
+    "canonical_ref": "https://api.github.com/repos/tharunekam/open-math-agents/git/ref/heads/math-fleet/proof/e0a038d5fdb1f3bf6a07476c25faf8f0df0e4960b3b24199658cf015e1696ab7",
+    "canonical_ref_result": "HTTP 404",
+    "existing_preparation_ref": "https://api.github.com/repos/tharunekam/open-math-agents/git/ref/heads/math-fleet/staging/w02-a242802-h1-20261203T0734",
+    "preparation_head": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+    "preparation_is_previous_base": true
+  },
+  "upstream": {
+    "main": "d5709df4bc50c15201ddf2692c2ad1e415608990",
+    "pr_url_query": "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls?state=all&base=main&head=tharunekam%3Amath-fleet%2Fproof%2Fe0a038d5fdb1f3bf6a07476c25faf8f0df0e4960b3b24199658cf015e1696ab7",
+    "all_state_canonical_head_matches": [],
+    "open_family_search": "repo:lefttosolve2/open-math-agents is:open \"oeis-a242802\"",
+    "open_family_matches": [],
+    "canonical_exact_file_contents_lookup": "HTTP 429; inconclusive. Use normal git/another successful check."
+  },
+  "next_op": "Read fresh CONTROL branch head and immutable blob, plan+verify acquire with worker w02, exact target oeis-a242802.R1.H1 and fresh unique run_id. CAS with expected_sha/current head and force=false. Verify ref/blob/revision, both fencing generations and target before acting; subsequent publication needs current external eligibility and a fresh durable authorize_publish intent for its exact head.",
+  "mutations": 0,
+  "desk_and_pending": {
+    "desk": {
+      "url": "https://lefttosolve.com/api/desk/board?problem=oeis-a242802.R1.H1",
+      "exit": 28,
+      "error": "curl: (28) Connection timed out after 12002 milliseconds\n"
+    },
+    "pending": {
+      "url": "https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2Foeis-a242802.R1.H1.lean%2Cproofs%2Foeis-a242802.lean&by=tharunekam",
+      "exit": 28,
+      "error": "curl: (28) Connection timed out after 12002 milliseconds\n"
+    }
+  }
+}

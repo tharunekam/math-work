@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-12-03T08:00:09Z",
-  "status": "official_checked_direct_publication_auth_needed",
+  "updated_at": "2026-12-03T13:29:02Z",
+  "status": "official_checked_foreground_publication_staging",
   "active_run": {
-    "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
-    "worker_generation": 22,
-    "target_generation": 2,
-    "started_at": "2026-12-03T07:35:51Z",
-    "phase": "awaiting_user_cli_authentication_after_fork_file_write_failures"
+    "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
+    "worker_generation": 23,
+    "target_generation": 3,
+    "started_at": "2026-12-03T13:20:18.328357Z",
+    "phase": "foreground_publication_staging"
   },
   "active_target": "oeis-a242802.R1.H1",
   "control_branch": "math-fleet-control",
@@ -30,7 +30,7 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "scope": "The complete registered finite step: all n with 3<n and n\u22643000. H2 is separate.",
+    "scope": "The complete registered finite step: all n with 3<n and n≤3000. H2 is separate.",
     "internal_claim_commit": "a379d6df70bdfe144851c451a42ebb484bcacbb1",
     "desk": {
       "exact_target": "oeis-a242802.R1.H1",
@@ -59,9 +59,10 @@
     "canonical_accepted": false,
     "fork_remote_verified": false,
     "pr_url": null,
-    "target_lease_released": false
+    "target_lease_released": false,
+    "current_internal_claim_commit": "deed9b0d0882cde09b8d764724f729a57feea0db"
   },
-  "next_action": "Complete user-approved GitHub CLI authentication in this active workspace; use ordinary authenticated Git push for the clean checked candidate after current ownership/eligibility checks and exact-head publish intent. Open one canonical [batch] PR and follow actual per-file upstream acceptance. Do not restart an hourly task or treat the empty prep branch as a proof push.",
+  "next_action": "The foreground publisher is staging the exact checked proof on the isolated fork preparation branch. Verify any resulting commit, sole clean base, proof digest, and current upstream eligibility. Bind the verified commit in fleet control, obtain and read back publication authorization, then open and follow the one canonical [batch] PR.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
@@ -334,9 +335,9 @@
     },
     {
       "target": "oeis-a242802.R1.H1",
-      "kind": "submission_fork_transport_unavailable",
-      "observed": "GitHub connector create_blob and create_tree timed out; browser GitHub 504 after one recovery; expected tree and branch subsequently 404. math-work remains writable.",
-      "report": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/publication/final-fork-objects.json",
+      "kind": "submission_fork_proof_write_unconfirmed",
+      "observed": "The GitHub web editor loaded the fork under the contributor account. The foreground publisher reported successful creation of the isolated base-only staging branch. At 13:27 UTC no proof push or upstream PR had been reported.",
+      "report": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/publication-diagnostics.json",
       "proof_gap": false
     }
   ],
@@ -1238,7 +1239,7 @@
     "validation_status": "research_only_verification_pending",
     "next_action": "Prove Rademacher/Lehmer TwoTermMajorant for Mathlib Nat.Partition and finite H1 inside Lean; check candidate in pinned runtime and original checker, obtain independent review, confirm exact target eligibility and lease before development/publication. Do not rerun H2 or unchanged finite computations."
   },
-  "previous_next_action_before_mo361229": "W22 singleton-only demand minimum is 18 versus full minimum22. Do not substitute singleton tests for full covers. General support containment criterion and explicit counterexample preserved; seek nonsingleton structural bounds, reuse w10 independently checked 23\u201326 vertex variants, and admit a new exact target only through original full coordinator and current eligibility checks.",
+  "previous_next_action_before_mo361229": "W22 singleton-only demand minimum is 18 versus full minimum22. Do not substitute singleton tests for full covers. General support containment criterion and explicit counterexample preserved; seek nonsingleton structural bounds, reuse w10 independently checked 23–26 vertex variants, and admit a new exact target only through original full coordinator and current eligibility checks.",
   "previous_current_run_path_before_mo361229": "research/math-fleet/workers/w02/runs/20261130T1348Z-host-quotient",
   "latest_mo361229_result": {
     "target_id": "mo-361229",
@@ -1431,26 +1432,28 @@
     "publication_instructions": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/submission/PUBLISH.md",
     "official_local_verdict": "accepted",
     "independent_review": "pass",
-    "candidate_head": "cd00e2a1a5a1444c2034649b6aa402904d5e6b62",
-    "candidate_parent": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+    "candidate_head": "248ef460db858b4e55a471d709f57d2bf7ae1afe",
+    "candidate_parent": "d5709df4bc50c15201ddf2692c2ad1e415608990",
     "canonical_branch": "math-fleet/proof/e0a038d5fdb1f3bf6a07476c25faf8f0df0e4960b3b24199658cf015e1696ab7",
     "fork_remote_verified": false,
     "pr_url": null,
     "upstream_merged": false,
-    "blocking_evidence": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/publication/final-fork-objects.json",
-    "next_action": "Authenticated CLI publisher restores the verified clean bundle, reconciles live ownership/eligibility and canonical PR state, pushes the fork branch, opens one [batch] PR, and follows it through actual upstream acceptance.",
+    "blocking_evidence": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/publication-diagnostics.json",
+    "next_action": "The foreground publisher is staging the exact checked proof on the isolated fork preparation branch. Verify any resulting commit, sole clean base, proof digest, and current upstream eligibility. Bind the verified commit in fleet control, obtain and read back publication authorization, then open and follow the one canonical [batch] PR.",
     "publisher_notice": "https://github.com/tharunekam/math-work/issues/1#issuecomment-7370910558",
     "official_record_control_commit": "4b6b4c4addf0db7e8d0d040e839c489ddf280f3d",
     "handoff_review": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/review/publication-handoff-review.json",
     "handoff_status": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/submission/HANDOFF_STATUS.json",
     "public_done_note": 1064932,
     "target_release_control_commit": "06ca027d5a20532e26d497e11a79b65a7bc3ce7e",
-    "candidate_binding": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/candidate-head-binding-a863.json",
-    "resumed_run_path": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734",
-    "publication_status": "Unmerged; ordinary Git authentication needed after Git data, Contents API and browser save failures.",
-    "prep_branch": "math-fleet/staging/w02-a242802-h1-20261203T0734",
-    "prep_branch_last_verified_head": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
-    "hourly_task_enabled": false
+    "candidate_binding": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/candidate-head-binding-d570.json",
+    "resumed_run_path": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314",
+    "publication_status": "The GitHub web editor loaded the fork under the contributor account. The foreground publisher reported successful creation of the isolated base-only staging branch. At 13:27 UTC no proof push or upstream PR had been reported.",
+    "prep_branch": "math-fleet/staging/w02-a242802-h1-20261203T1320",
+    "prep_branch_last_verified_head": null,
+    "hourly_task_enabled": false,
+    "prep_branch_starting_sha": "d5709df4bc50c15201ddf2692c2ad1e415608990",
+    "prep_branch_creation_reported": true
   },
   "target_continuation": {
     "title": "Finish A242802 H1 upstream",
@@ -1470,5 +1473,20 @@
     "notification": "Only meaningful progress, a new actionable blocker, or confirmed completion; no repeated empty reports.",
     "paused_by_user_instruction": true,
     "paused_at": "2026-12-03T07:35:38.767117+00:00"
+  },
+  "previous_a242802_publication_checkpoint": {
+    "worker_branch_head": "a87fccb0bc9eb7831d03391faac07f75a8998e7d",
+    "previous_run": {
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
+      "worker_generation": 22,
+      "target_generation": 2,
+      "started_at": "2026-12-03T07:35:51Z",
+      "phase": "awaiting_user_cli_authentication_after_fork_file_write_failures"
+    },
+    "updated_at": "2026-12-03T08:00:09Z",
+    "candidate_head": "cd00e2a1a5a1444c2034649b6aa402904d5e6b62",
+    "candidate_parent": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+    "prep_branch": "math-fleet/staging/w02-a242802-h1-20261203T0734",
+    "prior_candidate_binding": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-0734/candidate-head-binding-a863.json"
   }
 }
