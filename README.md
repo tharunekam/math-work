@@ -8,6 +8,6 @@ Public research archive, fleet coordination home, and reproducible verification 
 - **Archived fork backups** (`653` unique files from old `tharunekam/open-math-agents:main` and all `76` snapshotted open OMA PRs) are on **`archive/oma-fork-main-20261202`** and **`archive/open-prs-20261202`**.
 - **Recovered and verified Lean proofs** with exact source hashes and kernel verdicts are in the [December 3 recovery archive](verification/oma-recovery-20261203).
 
-Use dedicated research branches for each project. Preserve source statements, immutable proof artifacts, exact verification receipts, ownership handoffs, and publication/prize evidence. A commit or merge here is a research archival milestone, not canonical OMA upstream acceptance or prize recognition.
+Use dedicated research branches for each project. Preserve source statements, immutable proof artifacts, exact verification receipts, and publication records. The Left to Solve queue is for eligible catalog work. Track its acceptance and credit through the upstream submission.
 
 The initial dual-project branch is `research/shallit-suranyi`. Read its `HANDOFF.md`, `MISSING_ARTIFACTS.md` and recovery index before execution.

@@ -17,7 +17,7 @@ The proof also supplies a concrete commutant representation and verifies the fai
 
 ### Prior mathematics
 
-No first-discovery or cash-prize claim is made. The matrix-unit mechanism is related to Defant and Junge, *Maximal theorems of Menchoff–Rademacher type in non-commutative Lq-spaces*, JFA 206 (2004), Example 6.5, [DOI 10.1016/j.jfa.2002.07.001](https://doi.org/10.1016/j.jfa.2002.07.001). The individual row terms in that construction can already be reinterpreted to yield a p = 2 counterexample. This contribution supplies the explicit Lean formalization and an accompanying concrete analytic model. The [independent source and model review](https://github.com/tharunekam/math-work/issues/39) spells out the relationship and the interpretation boundaries.
+The matrix-unit mechanism is related to Defant and Junge, *Maximal theorems of Menchoff–Rademacher type in non-commutative Lq-spaces*, JFA 206 (2004), Example 6.5, [DOI 10.1016/j.jfa.2002.07.001](https://doi.org/10.1016/j.jfa.2002.07.001). The individual row terms in that construction can already be reinterpreted to yield a p = 2 counterexample. This contribution supplies the explicit Lean formalization and an accompanying concrete analytic model. The [independent source and model review](https://github.com/tharunekam/math-work/issues/39) spells out the relationship and the interpretation boundaries.
 
 ### Verification
 
