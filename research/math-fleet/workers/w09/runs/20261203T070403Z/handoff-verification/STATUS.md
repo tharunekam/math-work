@@ -34,13 +34,13 @@ explicitly distinguish the untracked materialized gzip, proof head and canonical
 checker revision. Every effective runtime byte matches the original check.
 
 The unchanged full checker started against that exact verification commit at
-2026-12-03T13:24:40Z. The new receipt is pending. Independent review verified the
+2026-12-03T13:24:40Z. The exact-head run accepted on its first attempt at 2026-12-03T13:40:42.849324Z after962.593s, with exit0 and only the three standard axioms. All13 before/after input hashes agree. Independent review verified the
 commit, proof, thirteen input identities, two-part reconstruction and runner
 binding. Latest canonical main d61454e96eda304c0866bf78fa53f2c8ba011321 has the
 same twelve statement/checker/catalog blobs and modes as the successful checker
 revision 44a1159e; both optional context paths remain absent.
 
-After the real exact-head receipt is accepted, save it immutably, record truthful
+Save the accepted exact-head receipt immutably and record truthful
 `official_checked` evidence with the raw `verdict_ref`, deploy the run-root
 publisher-ready marker and release the target to transfer publication. Follow
 that exact submission through upstream checks and actual landing. A local pass
