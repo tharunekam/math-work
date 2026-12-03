@@ -1,0 +1,94 @@
+{
+  "kind": "read_only_publication_base_audit",
+  "target": "mo-20135",
+  "observed_at_utc": "2026-12-03T13:32:47+00:00",
+  "upstream_revisions_in_order": [
+    "253c24f1df1a75878c9e44f0a344f1868e210bf7",
+    "d7fb276f0a3b07870a627ce88ae93239684b7de1"
+  ],
+  "snapshots": {
+    "253c24f1df1a75878c9e44f0a344f1868e210bf7": {
+      "tools": "a902ff54526a14e473956c2d0f5a91080f27b08d",
+      "data": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+      "proofs": "5d990aa26d0984be87856e2dd946b1eaeebcc12c",
+      "statements": "ebf08fb4ff2507d7e2776790986fbf198517ca3b",
+      "exact_paths": {
+        "statements/mo-20135.lean": null,
+        "proofs/mo-20135.lean": null
+      }
+    },
+    "d7fb276f0a3b07870a627ce88ae93239684b7de1": {
+      "tools": "a902ff54526a14e473956c2d0f5a91080f27b08d",
+      "data": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+      "proofs": "780e314e090788d191df41864ad797ceb8359fd3",
+      "statements": "ebf08fb4ff2507d7e2776790986fbf198517ca3b",
+      "exact_paths": {
+        "statements/mo-20135.lean": null,
+        "proofs/mo-20135.lean": null
+      }
+    }
+  },
+  "official_checker_base": "f9bb78b92c4f2e6d546ec9475d62a92d1e950f75",
+  "checked_base_tools_tree": "3e951aefba1a5adc15699d4bc3a97925da514d05",
+  "checked_base_data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+  "official_head": "ebea24dbf48917464afa43218bba1e78d5c9ae83",
+  "accepted_run": "https://github.com/tharunekam/math-work/actions/runs/47066022013",
+  "accepted_job": 144113115808,
+  "proof_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "worker_archive_commit": "00926a98fa46bd6c8c89386eefec71ddcc96eb4b",
+  "archive_and_local_source": {
+    "statements/mo-20135.lean": {
+      "bytes": 1593,
+      "sha256": "dedcf241dcbbe485a2bebc04f6212c8c3c085714d10823bcc1c9e47ff73be401",
+      "checked_head_blob": "529d6d909b077cf45590c65377c1726e94a9b700",
+      "worker_archive_blob": "529d6d909b077cf45590c65377c1726e94a9b700"
+    },
+    "proofs/mo-20135.lean": {
+      "bytes": 30860,
+      "sha256": "7f6c612a33176b61c4810fd38a45793bf5ca83ff38e5ad736b9fb1ca5438325a",
+      "checked_head_blob": "4e34364372a2305edbbf3ee029f75f55ae2a5883",
+      "worker_archive_blob": "4e34364372a2305edbbf3ee029f75f55ae2a5883"
+    }
+  },
+  "local_reconstruction": {
+    "private_git_head": "ebea24dbf48917464afa43218bba1e78d5c9ae83",
+    "intermediate_commit": "69ba80ad6e94d408f23da35d698942daf8b8caa5",
+    "raw_commit_files": {
+      "statement": "69ba80ad6e94d408f23da35d698942daf8b8caa5",
+      "proof": "ebea24dbf48917464afa43218bba1e78d5c9ae83"
+    },
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "unchanged_checker_blobs": {
+    "check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+    "lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "proof_checkout.py": "a13369755aaf056681e56e446673c55d7fbd145d",
+    "prooflen.py": "989a33b2cd9cbda33b76a0ce6d33d7b39129a264"
+  },
+  "changed_tools_relative_to_checked_base": [
+    "batch_check.sh",
+    "batch_lib.sh",
+    "batch_pr.sh",
+    "git_merge.sh",
+    "merger_loop.sh",
+    "oma.sh",
+    "site_batch.sh",
+    "site_receipt.sh",
+    "verdict_one.sh"
+  ],
+  "publication_gates": [
+    "Read official current main and both target paths immediately before publication. Both paths were absent at both examined snapshots.",
+    "Confirm live Left to Solve earliest filing priority and any prerequisite scope resolution. The earlier 164315 reservation is a separate gate from path absence on main.",
+    "Check canonical fork ref, all-state PRs, and live registry ownership or existing publication intent. Transfer to the automatic publisher by the current fleet guide only upon satisfying its readiness rules.",
+    "For a freshly assembled batch, preserve the already-accepted exact statement and proof blobs. Use then-current main and batch scripts, record its actual candidate head and the publisher-required official check at that head. Its receipt is separate from the existing evidence bound to ebea24db."
+  ],
+  "operations": "Credential-free bounded public Git reads to private temporary object storage. No compiler or GitHub writes, no branch or shared runtime changes."
+}
