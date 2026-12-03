@@ -1,0 +1,140 @@
+{
+  "base_interface_sha256": "b50f38082f5d860178be57e80ed28a19b2fdca3720ef8cace679b04afe2e56de",
+  "instances": [
+    {
+      "quadrant": 2,
+      "interface_ids": [
+        483,
+        486
+      ],
+      "global_tile_ids": [
+        2283,
+        2286
+      ],
+      "source_tiles": [
+        [
+          17,
+          9,
+          2,
+          0
+        ],
+        [
+          17,
+          10,
+          0,
+          2
+        ]
+      ],
+      "bounding_rectangle": [
+        17,
+        19,
+        9,
+        12
+      ],
+      "forced_holes": [
+        [
+          18,
+          10
+        ],
+        [
+          18,
+          11
+        ]
+      ],
+      "disjoint_from_outer9_corner": true,
+      "three_hole_catalog_can_contain_both": false,
+      "global_cut_semantics": "quadrant_holes>=4 OR first_tile_absent OR second_tile_absent"
+    },
+    {
+      "quadrant": 2,
+      "interface_ids": [
+        467,
+        470
+      ],
+      "global_tile_ids": [
+        2267,
+        2270
+      ],
+      "source_tiles": [
+        [
+          17,
+          5,
+          2,
+          0
+        ],
+        [
+          17,
+          6,
+          0,
+          2
+        ]
+      ],
+      "bounding_rectangle": [
+        17,
+        19,
+        5,
+        8
+      ],
+      "forced_holes": [
+        [
+          18,
+          6
+        ],
+        [
+          18,
+          7
+        ]
+      ],
+      "disjoint_from_outer9_corner": true,
+      "three_hole_catalog_can_contain_both": false,
+      "global_cut_semantics": "quadrant_holes>=4 OR first_tile_absent OR second_tile_absent"
+    },
+    {
+      "quadrant": 3,
+      "interface_ids": [
+        571,
+        574
+      ],
+      "global_tile_ids": [
+        2371,
+        2374
+      ],
+      "source_tiles": [
+        [
+          17,
+          31,
+          2,
+          0
+        ],
+        [
+          17,
+          32,
+          0,
+          2
+        ]
+      ],
+      "bounding_rectangle": [
+        17,
+        19,
+        31,
+        34
+      ],
+      "forced_holes": [
+        [
+          18,
+          32
+        ],
+        [
+          18,
+          33
+        ]
+      ],
+      "disjoint_from_outer9_corner": true,
+      "three_hole_catalog_can_contain_both": false,
+      "global_cut_semantics": "quadrant_holes>=4 OR first_tile_absent OR second_tile_absent"
+    }
+  ],
+  "lemma": "Two selected disjoint V-tiles forming the border of a3x4 (or4x3) rectangle force both interior cells to be holes: another connected five-cell tile cannot fit inside or cross the occupied border. If the pocket lies in a17corner but outside its outer9corner, the prior outer9>=2holes lemma implies at least4holes in that quadrant.",
+  "prior_dependency": "corner9-proof (258 retained RUP steps), independently replayed by coordination_audit.",
+  "scope": "Exact finite geometric checks plus stated mathematical argument; no Lean theorem or full problem solution."
+}

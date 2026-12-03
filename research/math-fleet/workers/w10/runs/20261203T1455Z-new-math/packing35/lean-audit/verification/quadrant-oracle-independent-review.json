@@ -1,0 +1,114 @@
+{
+  "reviewed_at_utc": "2026-12-03T16:14:15.004494+00:00",
+  "status": "PASS",
+  "scope": "Exact quadrant extension and core-to-master semantics within the C3333X3 master/catalog; no full-root result",
+  "source_and_control_sha256": {
+    "quadrant_oracle.py": "75272165c207bdb4e77f2b37658b0409b0a000236dd29efdc654f5308e9ca704",
+    "interface_model.py": "48d904c1001ac5edf2fc0b4a32c7ecdb776503f43520512741e6692e1f3a36d0",
+    "signed_model.py": "039d7952e44fb225136ddece270884f034b7dd63467c7fd2cd8d8712e6f4c20b",
+    "quadrant-oracle-controls.json": "dc14ad60e566c04802346fb3566e77fa18d800541788732df99d552fbb5b5290",
+    "interface-result.json": "a9c9833046cd02197a7ddda2d71023aae5ccfc89ed54ee0c8140725b29028f37"
+  },
+  "catalog_sha256": "b67c488c439d8b19c87dbfd61c20f4533512fc408a2c8fb250c078e1a15b23d4",
+  "master_variables": 11258,
+  "master_cnf_sha256": "b50f38082f5d860178be57e80ed28a19b2fdca3720ef8cace679b04afe2e56de",
+  "quadrants": [
+    {
+      "quadrant": 0,
+      "shared_placements": 252,
+      "internal_placements": 900,
+      "all_meeting_placements": 1152,
+      "physical_clauses_reconstructed": 51023,
+      "cnf_sha256": "f244c844477df73bad7d534519c6e992aedb6ef6e81b0c45e8b008f5f215c240"
+    },
+    {
+      "quadrant": 1,
+      "shared_placements": 252,
+      "internal_placements": 900,
+      "all_meeting_placements": 1152,
+      "physical_clauses_reconstructed": 51023,
+      "cnf_sha256": "2a7cebdbf2fae3693c7c760b21a070c287e6832af0344e074accd170ff83bafe"
+    },
+    {
+      "quadrant": 2,
+      "shared_placements": 252,
+      "internal_placements": 900,
+      "all_meeting_placements": 1152,
+      "physical_clauses_reconstructed": 51023,
+      "cnf_sha256": "79d0af1e0561dbd5e36cd4ec72a76cd9c93c28faabbafde172596f5dff75203c"
+    },
+    {
+      "quadrant": 3,
+      "shared_placements": 252,
+      "internal_placements": 900,
+      "all_meeting_placements": 1152,
+      "physical_clauses_reconstructed": 51023,
+      "cnf_sha256": "a301d13c33caeb4134be96a8f1c5a6ab026469fca0c801845914478de957c0de"
+    }
+  ],
+  "controls_reviewed": [
+    {
+      "quadrant": 0,
+      "kind": "published_local_positive",
+      "catalog_index": 0,
+      "independent_geometry_passed": true,
+      "internal_tile_count": 45
+    },
+    {
+      "quadrant": 1,
+      "kind": "published_local_positive",
+      "catalog_index": 546,
+      "independent_geometry_passed": true,
+      "internal_tile_count": 45
+    },
+    {
+      "quadrant": 2,
+      "kind": "published_local_positive",
+      "catalog_index": 63,
+      "independent_geometry_passed": true,
+      "internal_tile_count": 49
+    },
+    {
+      "quadrant": 3,
+      "kind": "published_local_positive",
+      "catalog_index": 359,
+      "independent_geometry_passed": true,
+      "internal_tile_count": 51
+    },
+    {
+      "quadrant": 0,
+      "kind": "relaxed_interface_negative",
+      "core_length": 8,
+      "sign_and_scope_checked": true,
+      "saved_other_solver_replay": "UNSAT"
+    },
+    {
+      "quadrant": 1,
+      "kind": "relaxed_interface_negative",
+      "core_length": 7,
+      "sign_and_scope_checked": true,
+      "saved_other_solver_replay": "UNSAT"
+    },
+    {
+      "quadrant": 2,
+      "kind": "relaxed_interface_negative",
+      "core_length": 25,
+      "sign_and_scope_checked": true,
+      "saved_other_solver_replay": "UNSAT"
+    },
+    {
+      "quadrant": 3,
+      "kind": "relaxed_interface_negative",
+      "core_length": 12,
+      "sign_and_scope_checked": true,
+      "saved_other_solver_replay": "UNSAT"
+    }
+  ],
+  "new_solver_instances_constructed": 0,
+  "new_sat_searches": 0,
+  "full_root_accepted": false,
+  "lean_kernel_checked": false,
+  "composition_precondition": "All four SAT interiors must use the same complete, checked master assignment. Union their private geometric tiles with the selected interface tiles once; do not merge private Boolean IDs.",
+  "certificate_limitation": "MiniSat replay is independent computational evidence, not a formal UNSAT certificate. Catalog completeness and coverage of other hole-budget cases are separate obligations.",
+  "operational_note": "independent_core_check uses unbounded solve(); wrap or budget it before invoking on arbitrary future hard cores."
+}

@@ -2,7 +2,9 @@
 
 This is a research argument and a specification for the remaining proof. The
 complete conjecture has not been proved or disproved. No search timeout is an
-impossibility certificate, and the new Lean helpers are not yet kernel checked.
+impossibility certificate. The five conditional Lean support modules now compile
+and their 47 theorem declarations pass the axiom audit; they do not supply the
+missing full-board certificate.
 
 ## Exact target and why side 35 would settle it
 
@@ -142,6 +144,89 @@ argument. The whole 35-square is not covered by this control.
 A clean central region alone also does not force four central-cross holes: a
 verified partial packing covers the tested central region except one cell, but
 leaves 95 holes elsewhere. It does not violate the target fifteen-hole budget.
+
+## Exact quadrant decomposition and current searches
+
+The central cross is row 17 together with column 17. Exactly 756 of the 4,356
+legal V placements meet this cross. Every other legal placement is wholly
+inside exactly one of the four 17 by 17 quadrants, with 900 such placements in
+each quadrant. Choosing the interface placements and the actual board holes
+therefore leaves four independent exact-cover problems. Full five-cell
+footprints are retained when checking collisions between interface placements.
+For each remaining quadrant cell, exactly one incident interface or interior
+tile, or its hole variable, must hold. Combining four solutions with a common
+interface gives a physically checkable whole-board packing.
+
+The previous geometric bounds give 207 directed hole budgets in 40 dihedral
+orbits. One orbit is C3333X3: each quadrant has three holes and the cross has
+three. A separate general model excludes that orbit explicitly and covers the
+other 39. Whole-board rotations and reflections identify existence questions;
+none of these normalizations requires a symmetric packing.
+
+Three increasingly strengthened C3333 interface searches remain inconclusive.
+The third reached 240 further interfaces and obtained 960 local UNSAT results;
+the final database contains 56,472 necessary clauses, including the earlier
+stage's clauses. Independent audits checked geometric component cuts, exact
+quadrant assumptions, explicit resolution-based blocker substitutions, and
+dihedral transports. The complete parent and clause logs are preserved in the
+saved-evidence archive. These checks do not replace a final Lean certificate.
+
+The first all-budget search, excluding C3333X3, ran for 601.89 seconds and
+returned UNKNOWN. It reached 11 interfaces; all 44 quadrant checks returned
+UNSAT and were independently replayed. Its 27,952 added clauses include
+27,168 initial transported seeds. No budget orbit was declared exhausted.
+
+The principal observed cost was finding a new interface: the exact local
+checks were much cheaper. The next C3333 input therefore puts the four complete
+quadrant CNFs directly into the main model. It has 18,642 variables and 352,737
+clauses, preserves all 4,356 placements, and uses four disjoint private-variable
+ranges. An independent rebuild matched SHA256
+83be4fa72fd7888a6969e7b51327f42ec8f9a302f2052955ad7c01e83268871a.
+Its 329 NW pattern representatives are justified by whole-board transpose,
+which preserves this budget. The bounded run is in progress at this checkpoint.
+A corresponding all-budget assembly and explicit budget partition are being
+prepared separately.
+
+## Stronger local clauses and their scope
+
+A deletion-minimization pass produced 312 tile-only assumption cores that are
+impossible under the complete three-hole corner catalogue. Each was replayed
+with two independent SAT engines. Every retained core was then checked against
+all four exact two-hole patterns in its quadrant, with every other interface
+tile left free. All 1,248 cases were UNSAT in both CaDiCaL300 and MiniSat22.
+Sixteen supplied two-hole geometric witnesses passed the positive controls.
+
+Together with the independently replayed prior bound excluding zero and one
+hole, and completeness of the two/three-hole catalogue, these produce clauses
+of the form "the quadrant has at least four holes, or the tile core fails."
+The positive at-least-four guard remains mandatory. The exact assumption sets,
+both engines' cores, prerequisite hashes, and ready clauses are saved under
+profile-enumeration/two-hole-extension-20261203T164952Z/. They are computational
+research exclusions, not newly accepted Lean statements.
+
+An enumeration also found 2,000 distinct realizable NW interface profiles. It
+stopped at its profile limit and is explicitly incomplete. Two apparent
+backbone exclusions were independently confirmed; a third empirical candidate
+was refuted by a saved SAT witness. The enumeration is not used as an exhaustive
+list of possible interfaces.
+
+## Kernel-checked conditional support
+
+GitHub Actions run 47151169345, on worker commit
+817080fdeb432d02671c627dac146354c2ecc719, compiled Geometry35, Sinz35,
+Encoding35, Rup35, and CertificateBridge35 against the pinned statement,
+formal-conjectures revision, Mathlib revision, and Lean 4.33.1 compiler. All 47
+reported theorem axiom sets are contained in {propext, Classical.choice,
+Quot.sound}. The successful artifact's SHA256 is
+cbdf9de69c461741d82c7cc12e463941659ba4fdb12ddaee793217ecc85bb9c3.
+The downloaded artifact and job-log receipt agree; all five current source
+hashes match the receipt. The evidence is under
+lean-audit/verification/hosted-817080fdeb43/ and saved-evidence/20261203T1650Z/.
+
+The support is conditional: it establishes a geometry/encoding/certificate
+framework. No complete size-35 certificate has been supplied, and the official
+full-target checker has not accepted an A214294 submission. In particular,
+helper_check_passed=true and full_root_accepted=false are both intentional.
 
 ## Remaining obligation
 

@@ -1,0 +1,147 @@
+{
+  "schema": "a214294-general-search-integration-review-v1",
+  "status": "PASS",
+  "source_sha256": {
+    "general_interface_symmetry.py": "5d19f66284c93faaab1443476b062a6dd66430bfb8907dfc7ffa72bfd3553e72",
+    "general_interface_search.py": "cdb0566c6765f0555b4f3c07552821f32cbb8689365b8e9178f8f78e3f81ca2f",
+    "blocker_lifting.py": "ce1a4b504cebfeb20bef222c45e437bd973b2f5d8730b79549e0e7e4c65cb4e6",
+    "general_interface_model.py": "6817981f66b840f51b9e019bccbbf1ca25ba592d8785c33e76ae5cee80d42535",
+    "general_quadrant_oracle.py": "4e10ce00cc75acd86dd2332799e65240f24c1d65db747b1d7012988af666e3ab"
+  },
+  "audit_script_sha256": "3dedf0f89e0b6bbf89d8d4c3b0accf2c630eb795ce804ba61fd7265db0ff1eac",
+  "unscoped_cnf_sha256": "3c2ab106f11f8b85348baca2bc6db374bfb534bf772df52841b79d5d8e9da2bb",
+  "scoped_cnf_sha256": "f5939bbbf396cab834a40300a870c49913303852ddd9c6c2d7625d6322a587e6",
+  "general_symmetry": {
+    "schema": "a214294-general-interface-d4-v1",
+    "semantic_variables": 4693,
+    "variable_kinds": {
+      "board_hole": 1225,
+      "exact_corner_pattern": 2648,
+      "interface_tile": 756,
+      "quadrant_hole_threshold": 64
+    },
+    "map_sha256": "d57f827d379f7eea292e80c17b20c6f8961bb0e97ae27397f53286b8e0e28c59",
+    "quadrant_maps": {
+      "identity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rot90": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "rot180": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "rot270": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "reflect_rows": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "reflect_columns": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "transpose": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "anti_transpose": [
+        3,
+        1,
+        2,
+        0
+      ]
+    },
+    "semantic_bijections_checked": 8,
+    "semantic_composition_checks": 300352,
+    "scope": "D4 images of necessary full-packing clauses. Exact2/3-hole flags and quadrant thresholds are transported by their physical meanings. Other auxiliaries are rejected."
+  },
+  "checks": {
+    "signed_semantic_images": 75088,
+    "exclusion_truth_assignments": 83521,
+    "guarded_seed_images": 32920,
+    "seed_resolution_steps": 10113,
+    "seed_lifting_records": 780,
+    "exact_set_cardinality_controls": 4096,
+    "new_resolution_steps": 314,
+    "new_negative_nontile_assumptions_preserved": 48,
+    "new_compressed_contexts_verified": 7
+  },
+  "budget_coverage": {
+    "directed_prior_budgets": 207,
+    "all_D4_orbits": 40,
+    "normalized_remaining_directed_budgets": 117,
+    "remaining_D4_orbits": 39,
+    "only_excluded_orbit": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "seed_inputs": [
+    {
+      "path": "/tmp/w10-180210011b6a-packing/strategy/lazy-interface/cuts.jsonl",
+      "bytes": 2342611,
+      "sha256": "8fd7735e2ca1b691ea5e74c03d829d6060c2b8d33eb11c0224f52bff593220c3"
+    },
+    {
+      "path": "/tmp/w10-180210011b6a-packing/strategy/lazy-oracle/parents.jsonl",
+      "bytes": 1779126,
+      "sha256": "d419e75807e3d1f9169e57c17161daed814c1f2cbf37a6c654000dc030e40f52"
+    },
+    {
+      "path": "/tmp/w10-180210011b6a-packing/strategy/blocker-lifting/lifted-cores.jsonl",
+      "bytes": 2119102,
+      "sha256": "87fea2d450bb28bea076e276ccdcfcba6ef0eea7e261376e5ec06f929a732874"
+    },
+    {
+      "path": "/workspace/scratch/180210011b6a/packing35/lean-audit/core-strengthening/20261203T162653Z/ready-clauses.jsonl",
+      "bytes": 252941,
+      "sha256": "40514c018872781b0e0935e23791b3f5bcdd5d4c2b6bf28b3e9f369673a5d5af"
+    }
+  ],
+  "guarded_seed_parents": 4115,
+  "guarded_distinct_D4_seed_clauses": 27168,
+  "reviewed_parent_prefix": {
+    "path": "/tmp/w10-180210011b6a-packing/strategy/general-budget/parents.jsonl",
+    "bytes": 1219989,
+    "records": 4194,
+    "sha256": "27f6486c8fd78c9f6cb7a97b43e085f1134fb3c610d3bdb804fcb40743beaf7a",
+    "kinds": {
+      "guarded-c3333-local-lemma": 4115,
+      "exact-arbitrary-hole-quadrant-core": 36,
+      "geometry-resolution-lift": 36,
+      "exact-pattern-hole-context": 7
+    },
+    "candidate_assignments_checked": 9
+  },
+  "compression_precondition": "The input clause must be false under the current checked assignment. The active caller satisfies this via BlockerLifter's explicit final assertion; the compression helper itself does not separately assert it.",
+  "blocker_hole_scope": "BlockerLifter prefers cross_holes when that alias exists. This is sufficient: every absent interface tile meets a cross cell occupied by another selected tile or a genuine cross hole. Other hole literals are preserved.",
+  "soundness_issues_found": [],
+  "no_source_or_control_edits": true,
+  "no_solver_calls": true,
+  "original_core_UNSAT_certificates_not_regenerated": true,
+  "no_Lean_kernel_check": true,
+  "proof_file": "/workspace/scratch/180210011b6a/packing35/source-audit/GENERAL_SEARCH_INTEGRATION_REVIEW.md"
+}
