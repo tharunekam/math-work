@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T13:42:24Z",
-      "op": "record",
-      "revision": 1221,
-      "run_id": "codex-w03-5e79e4361529-20261203T1316Z-brave-publication",
-      "target": "mo-474969",
-      "worker": "w03"
-    },
-    {
       "at": "2026-12-03T13:43:09Z",
       "op": "heartbeat",
       "revision": 1222,
@@ -815,9 +807,17 @@
       "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
       "target": "oeis-a185046.R2.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-12-03T14:51:11Z",
+      "op": "record",
+      "revision": 1321,
+      "run_id": "w04-20261203-brave-a242879-3a0c62df",
+      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2",
+      "worker": "w04"
     }
   ],
-  "revision": 1320,
+  "revision": 1321,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2289,6 +2289,17 @@
           },
           "canonical_base": "758745870260c8ad771ed6e84ecd581d6f545290",
           "checkpoint_commit": "af1c23735a8a738a628cb0e2eaf34d933f53c569",
+          "conditional_endpoint": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exact_type_guard": true,
+            "kernel_exit": 0,
+            "remaining_premise": "BoardObstruction",
+            "sha256": "5e0960b0a676b0824968ac5133311321ba33f5d6933a17cd3d670995335023a3"
+          },
           "external_claim": {
             "held": false,
             "report_ref": "https://github.com/tharunekam/math-work/blob/af1c23735a8a738a628cb0e2eaf34d933f53c569/research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/evidence/desk-reconciliation.json",
@@ -2301,6 +2312,13 @@
             "pr_heads": 3132,
             "proof_trees": 3048
           },
+          "latest_checkpoint": {
+            "branch": "research/math-fleet/w04",
+            "commit": "e06b3cf8f30733812a944b3ba77e1d1a32b0f251",
+            "path": "research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/kernel-stage2-20261203T1445",
+            "repository": "tharunekam/math-work",
+            "state_blob": "1da00ff25af2d7ee6cfc9c5fcb9d80bcd024b6c6"
+          },
           "native_result": {
             "exit_code": 20,
             "report_ref": "https://github.com/tharunekam/math-work/blob/af1c23735a8a738a628cb0e2eaf34d933f53c569/research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/lrat-p118-v1/native-result.json",
@@ -2312,14 +2330,26 @@
           "next_action": "Kernel-measure packed propagation and prove its semantic and branch-cover invariants before any full exact candidate.",
           "official_checked": false,
           "prerequisite_blob": "9d375ad8b32358faf3a788c937527b515892d57f",
+          "publication_allowed": false,
           "report_ref": "https://github.com/tharunekam/math-work/blob/af1c23735a8a738a628cb0e2eaf34d933f53c569/research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/progress.json",
+          "research_outcome": "Reusable helpers and native full-board RUP replay archived. Current method has no measured fit to official source/time budgets; new certificate or algorithm required. Easier W04 candidate audits running without claims.",
           "scope": "Exact Green14 p=118 H2 child. The p=117 child is outside W04 development.",
+          "single_sweep": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exact_pilot_equivalence": true,
+            "kernel_exit": 0,
+            "sha256": "d540a3aa5a0cf4d4dc945f7e1c582c2c2581d101f4ebfd66a12a6673c7015a18"
+          },
           "upstream_merged": false,
           "upstream_published": false
         },
         "owner": "w04",
         "stage": "research",
-        "updated_at": "2026-12-03T14:13:56Z"
+        "updated_at": "2026-12-03T14:51:11Z"
       }
     },
     "Rule30.centerColumn_not_eventually_periodic": {
@@ -7370,7 +7400,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T14:50:21Z",
+  "updated_at": "2026-12-03T14:51:11Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
