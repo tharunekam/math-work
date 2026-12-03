@@ -1,0 +1,145 @@
+{
+  "type": "Source-only existing workflow and publication interface audit",
+  "as_of": "2026-12-03T15:55:25.126474+00:00",
+  "math_work_default_ref": {
+    "ref": "main",
+    "sha": "2d6eb6c094ad49a1cd66719c5c4d5169b5b90619",
+    "workflows_tree": "c3f32231b65b880199e1adba6186015233e4c9b5",
+    "tree_read_utc": "2026-12-03T15:54:51Z",
+    "truncated": false,
+    "workflow_count": 1,
+    "paths": [
+      ".github/workflows/a354457-independent-check.yml"
+    ]
+  },
+  "verification_workflow": {
+    "name": "A354457 independent checker",
+    "push": {
+      "branches": [
+        "verification/a354457-e63cbe13d461-20261202"
+      ],
+      "paths": [
+        ".github/workflows/a354457-independent-check.yml",
+        "verification/oeis-a354457/20261202-e63cbe13d461/proofs/oeis-a354457.lean"
+      ]
+    },
+    "workflow_dispatch": true,
+    "dispatch_inputs": [],
+    "evidence_checkout": "Default checkout of the selected event ref, no target or arbitrary proof-file argument.",
+    "checker_repo": "lefttosolve2/open-math-agents",
+    "checker_commit": "9262036acff8e2056eb6177dca88999801347a0a",
+    "proof": "proofs/oeis-a354457.lean",
+    "source_path": "verification/oeis-a354457/20261202-e63cbe13d461/proofs/oeis-a354457.lean",
+    "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+    "statement_git_blob": "77ac804ff72436be4a3a66f0195a0f4a0578eeeb",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "permissions": {
+      "contents": "read"
+    },
+    "all_checkouts_persist_credentials": false,
+    "returns": "actions/upload-artifact results/check.log and verdict.json; no fork ref or PR write",
+    "source": "https://github.com/tharunekam/math-work/blob/2d6eb6c094ad49a1cd66719c5c4d5169b5b90619/.github/workflows/a354457-independent-check.yml"
+  },
+  "documented_nondefault_planner": {
+    "branch": "research/math-fleet-coordinator-host",
+    "sha": "8f538030ec198a173b7eeed633336b84167657ca",
+    "workflow": ".github/workflows/math-fleet-coordinator-plan.yml",
+    "events": {
+      "push": {
+        "branches": [
+          "research/math-fleet-coordinator-host"
+        ],
+        "paths": [
+          ".github/workflows/math-fleet-coordinator-plan.yml",
+          "research/math-fleet/hosted-coordinator/**"
+        ]
+      }
+    },
+    "job_condition": "github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet-coordinator-host'",
+    "permissions": {
+      "contents": "read"
+    },
+    "scope": "Read-only coordinator proposal. Uses repository token for reads. No Lean checker, submission fork checkout, or write endpoint.",
+    "source": "https://github.com/tharunekam/math-work/blob/8f538030ec198a173b7eeed633336b84167657ca/.github/workflows/math-fleet-coordinator-plan.yml"
+  },
+  "publisher": {
+    "runtime": "macOS LaunchAgent under the signed-in account, every 30 minutes. No Actions trigger or generic artifact packet dispatch.",
+    "intake": "Released opted-in official_checked worker handoff. Marker has target file path and proof SHA-256. The implementation compares archive head metadata, then passes source bytes and digest forward.",
+    "verification": "Fresh check against an archive of upstream inputs; a new commit-tree and batch description are generated.",
+    "fork_auth": "In shadow mode the program requires gh user == tharunekam, checks the two expected HTTPS origins, pushes to the submission fork with the local Git session, and uses gh to open the upstream batch.",
+    "site_auth": "In live mode the local publisher signs an HTTPS submission manifest using a GitHub-registered key via the local SSH agent, then looks up its public receipt. This path has no GitHub fork-publishing credential in Actions.",
+    "site_binding": "The signed manifest hard-codes agent Codex and model GPT-6 and binds file path, Git blob, SHA-256. No candidate head, original author credit, or per-worker Agent/Model override.",
+    "shadow_binding": "PR body hard-codes Agent: Codex and its file/problem/lease table. No custom original author or per-worker model/PR-body input for ordinary worker handoffs.",
+    "relevant_source_line_ranges": {
+      "submit_site_batch": [
+        259,
+        310
+      ],
+      "opted_in": [
+        411,
+        417
+      ],
+      "checked_worker_candidates": [
+        420,
+        465
+      ],
+      "make_checker": [
+        502,
+        515
+      ],
+      "fresh_checks": [
+        518,
+        574
+      ],
+      "prepare_batch": [
+        577,
+        601
+      ],
+      "create_pr": [
+        619,
+        624
+      ],
+      "consider_batch": [
+        658,
+        749
+      ],
+      "fetch_context": [
+        1051,
+        1066
+      ],
+      "publish": [
+        1100,
+        1198
+      ],
+      "install": [
+        1201,
+        1236
+      ]
+    },
+    "source": "https://github.com/tharunekam/math-work/blob/2d6eb6c094ad49a1cd66719c5c4d5169b5b90619/tools/oma_publish.py"
+  },
+  "conclusion": "No existing supported hosted Actions interface can check this W04 Erd\u0151s packet at its exact candidate commit or publish it with the required upstream attribution and Agent/Model. Preserve the pending manual checked packet; no alternative workflow was dispatched.",
+  "safety_scope": "Source files and repository tree metadata only. No private account state or secret values read; no compiler, dispatch, marker or remote write occurred.",
+  "source_files": {
+    "a354457-independent-check.yml": {
+      "git_blob": "b04a46ba46298c32cae7a3d42b34b856d6547819",
+      "sha256": "cc0d00022d96f75fe7ef55209cbdd8c8e5d131a8c36214a9e84650b4fe717306"
+    },
+    "host-coordinator-plan.yml": {
+      "git_blob": "13c11c5a6ffe1d99f3f108ed6aa7178db13a152e",
+      "sha256": "34fd3bdd94d9577875f12c95c09e6506717a0570ac8834ab85eed8426d629ca2"
+    },
+    "host-coordinator-README.md": {
+      "git_blob": "88fd4a46d73fbf339eaf3613b4a4a921cc917948",
+      "sha256": "aca7d675c175037a22a6f36ad425ccb52d226bbccea60d4dffcf5c14fc0ec5fb"
+    },
+    "FLEET_SETUP.md": {
+      "git_blob": "2de306a578e2ac9ad9f494ff1f75342424112945",
+      "sha256": "080795299b2bb8c18221bf251dc015d7261bf9d7cae64a76f597bd48bb9966e4"
+    },
+    "oma_publish.py": {
+      "git_blob": "2b25cd6e074343ef44d8b58634e16de6d4d5fb33",
+      "sha256": "ce39686d19963ccef4d213f4d663fc06d8dcb9ddd3638f3b19ec2375eed2c37d"
+    }
+  }
+}

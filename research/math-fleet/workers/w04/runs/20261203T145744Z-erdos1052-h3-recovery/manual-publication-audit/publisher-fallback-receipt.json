@@ -1,0 +1,105 @@
+{
+  "observed_at_utc": "2026-12-03T15:44:53.882386+00:00",
+  "scope": "Public read-only publisher fallback review; no issue, marker, dispatch, branch, PR, compiler or restoration test performed.",
+  "math_work_ref": "main",
+  "main_head": "8b956d50f9dfc0e202c0b6d1f388718eaa1fb098",
+  "prior_main": "c711d2cb557501d7a5b28d8868bd29b5d64d7255",
+  "sources": {
+    "FLEET_SETUP.md": {
+      "git_blob": "264670d69f56ec48bcc915a86ee269cadfec4570",
+      "sha256": "c7abc7fe7730f79189992e1258ee7c3cdb78fa5c278e4e1f7c08c6c037a12a44"
+    },
+    "AGENTS.md": {
+      "git_blob": "44995bd332fd4b234a7cfc47509b9982d466458a",
+      "sha256": "1eba21fcae61005623dbeb5cca53a473f5d310e178bdd874ff55995ab1a58ed0"
+    },
+    "oma_publish.py": {
+      "git_blob": "02a547372d2bec917b5e7393084e66ec3fcabd55",
+      "sha256": "7714e288387c72ab5d63a23bbc68932101258c8816ccd33d286b6a0212303f28"
+    },
+    "oma_publish-prior.py": {
+      "git_blob": "8d95e965def90f2e2b64c70fb78980755c07bd72",
+      "sha256": "815a95fc7a5bf331dfefea266cc75be74194f44c14cb92a5a3dfc914ffc9c994"
+    }
+  },
+  "live_join": {
+    "read_utc": "2026-12-03T15:42:13Z",
+    "sha256": "47db9fcfe7ababd4c607147d5669463b73c01ccdfdbba5f5c761254b01b8b882",
+    "credit_lines": [
+      102,
+      111
+    ],
+    "direct_batch_format_lines": [
+      342,
+      357
+    ]
+  },
+  "checked_routines": {
+    "accepted_receipt": [
+      250,
+      254
+    ],
+    "target_reserved": [
+      257,
+      263
+    ],
+    "opted_in": [
+      266,
+      272
+    ],
+    "checked_worker_candidates": [
+      275,
+      320
+    ],
+    "make_checker": [
+      357,
+      370
+    ],
+    "fresh_checks": [
+      373,
+      429
+    ],
+    "prepare_batch": [
+      432,
+      456
+    ],
+    "check_batch_inputs": [
+      459,
+      471
+    ],
+    "create_pr": [
+      474,
+      479
+    ],
+    "worker_batch_authorized": [
+      488,
+      510
+    ],
+    "consider_batch": [
+      513,
+      588
+    ]
+  },
+  "source_observations": [
+    "Only marker path and sha256 are tested. Worker intake compares its archived official_local.head_sha to artifact.head_sha, checks proof digest and reviewer, validates the accepted raw verdict and then yields path, source, digest, worker, folder and receipt_commit. The candidate head and a per-worker body are absent from that yielded record.",
+    "Fresh checks use a temporary archive of the chosen canonical base, copy submitted source, and run unmodified tools/check.sh. Batch preparation happens afterward, writing a new tree/index and commit-tree from base, possibly with other files, with a new oma/batch-fleet-\u2026 branch.",
+    "PR generation hard-codes Agent: Codex and a File/Problem/Lease table. It has no creator-supplied Model, original author/PR or PR-body override for worker handoffs and no raw-commit/restoration input. The worker marker does not add such fields.",
+    "Compared with the previous code, the current revision adds archive candidates for a retired batch and persisted incremental competing-batch path lookup, while the fresh-check/prepare/PR body contract remains."
+  ],
+  "result": "The automatic worker handoff cannot preserve arbitrary checked head identity and required parker-spec/ChatGPT/GPT-6 Astra Pro metadata. The signed-in manual exact-head flow is the compatible fallback.",
+  "draft_artifacts": {
+    "manual-cli.md": "9f2b4e16d2ad2eaa09cf89bfb5d13b3e032ad15c00f98e161b274b445b1f8118",
+    "math-work-issue.template.md": "2035184e83c40c12810640b90e871aac31bcfcb9030e2bb663b17b207f3b3ecc",
+    "upstream-pr.template.md": "30813a42a0d0dc8ab4f5b5a5c69cb302510d7f7d98a7990768dd51b0ed459357"
+  },
+  "validation": {
+    "command_blocks": 4,
+    "bash_syntax_verified": true,
+    "existing_b839_fault_rejected_by_terminal_gate": true,
+    "remote_mutations": 0,
+    "official_accepted_at_audit": false
+  },
+  "pending": [
+    "Initial exact checked pass, authenticated axiom list/time, final candidate head and parent/tree proved in that run, durable accepted raw verdict and terminal receipt URLs/digests, independent review for checked artifact, fresh CONTROL official_checked and publication intent, current canonical/priority/ref/PR readbacks."
+  ]
+}

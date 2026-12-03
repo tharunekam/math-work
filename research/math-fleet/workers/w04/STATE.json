@@ -4,8 +4,8 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T15:26:00Z",
-  "status": "research — canonical dependency warmup needed before candidate verification",
+  "updated_at": "2026-12-03T16:02:30Z",
+  "status": "research — exact source intact; bounded dependency resource recovery",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-20261203-brave-a242879-3a0c62df",
@@ -15,9 +15,9 @@
     "claim_commit": "8c70295363932ee853a5f3b1f2942d993afce10d",
     "claim_revision": 1330,
     "started_at": "2026-12-03T13:29:45Z",
-    "heartbeat_at": "2026-12-03T15:18:41Z",
-    "expires_at": "2026-12-03T16:48:41Z",
-    "last_heartbeat_commit": "18be6f5f19326a471b458ce6b3dfcdddba26ecb2"
+    "heartbeat_at": "2026-12-03T16:01:33Z",
+    "expires_at": "2026-12-03T17:31:33Z",
+    "last_heartbeat_commit": "99fcaf012840a7c606fd597edcf9038f961e582f"
   },
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
   "current_run_path": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery",
@@ -65,6 +65,68 @@
       "proof_unchanged": true,
       "report_sha256": "ba0cf7dbce3b28572967840cb9192c5f988573c617351a28c7e7121c71f73583",
       "report_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/execution/attempt1-original/terminal-review.json"
+    },
+    "prerequisite_prebuild_attempt": {
+      "result": "preparation_fault",
+      "started_at": "2026-12-03T15:27:10Z",
+      "finished_at": "2026-12-03T15:53:12Z",
+      "lean_exit_code": 137,
+      "lake_exit_code": 1,
+      "elapsed_seconds": 1562.8,
+      "stage_limit_seconds": 3600,
+      "deadline_reached": false,
+      "diagnosed_cause": "Unknown; consistent with SIGKILL. No evidence proves OOM.",
+      "semantic_inputs_and_completed_parent_caches_unchanged": true,
+      "completed_reductions": 2,
+      "total_reductions": 6,
+      "candidate_started": false,
+      "terminal_review_sha256": "36aac76cc4f5da1007c43db19ea210d1d373c946eb838a8cc871e5f6aa540dbd",
+      "report_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/execution/cache-prebuild/terminal-review.json"
+    },
+    "resource_recovery": {
+      "method": "Only remaining third canonical module: normal Lake with a private read-only config projection adding resource-only weakLeanArgs=[-j1]. Pinned source and semantic options unchanged; genuine Lake outputs and traces.",
+      "prebuild_deadline_seconds": 3600,
+      "launch_authorized": true,
+      "terminal_outcome": null,
+      "diagnosis_sha256": "4d4bafacabad8d64c7e36251a21bd6b587460421bcc2d5d9453d023ed5e8e662",
+      "report_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/execution/cache-recovery-v2/diagnosis.json",
+      "stock_checker_unchanged": true
+    },
+    "fork_staging": {
+      "source_identical_in_Brave_editor": true,
+      "proof_bytes": 8318,
+      "commit_created_confirmed": false,
+      "root_tree_readback": "404 after each root creation attempt",
+      "proofs_subtree_readback": "inconclusive timeout; unreferenced object existence not asserted",
+      "browser_commit_action": "One Propose changes; GitHub returned File could not be edited.",
+      "branch_snapshot": "2026-12-03T15:53:37Z",
+      "all_advertised_branches": 129,
+      "distinct_tip_trees": 127,
+      "exact_proof_paths_found": 0,
+      "unread_tip_trees": 0,
+      "automatic_patch_branch_present": false,
+      "canonical_branch_present": false,
+      "all_state_own_exact_PR_search_count": 0,
+      "upstream_pr": null,
+      "publish_intent": null,
+      "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/publication-reconciliation/brave-reconcile/receipt.json",
+      "receipt_sha256": "7b4f79e965a93bd6d01362dabe5be00c5af823c86aa243d99857a5219ef08809"
+    },
+    "next_candidate": {
+      "status": "Current-main clean local C2 preparation only",
+      "canonical_main_observed": "fc3b32490b13830828225e2c908b8b77b3d5c074",
+      "observed_at": "2026-12-03T16:01:19.464179Z",
+      "proof_sha256": "c1b93e13b996fa2ab6e5442e7478d5fcfad9d9d500759775fd67fa9137f20360",
+      "actual_C2_head": null,
+      "official_checked": false
+    },
+    "hosted_verification": {
+      "status": "Draft preparation only; not pushed or dispatched",
+      "branch": "research/math-fleet/w04",
+      "permissions": "contents:read, no secrets or publisher",
+      "runner": "standard public-repository GitHub-hosted Ubuntu runner",
+      "candidate_commit_binding_required": true,
+      "job_url": null
     }
   },
   "latest_candidate": {
@@ -87,7 +149,8 @@
     "source_status": "Closed unmerged solely before prerequisite landed; reuse preserves original source bytes and attribution.",
     "bytes": 8318,
     "git_blob": "842159e2f3c82cd74ea028bdf4c43f8f0d5d7acf",
-    "expected_target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R3_H3_R1_H2_R1.H3"
+    "expected_target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H3_R3_H3_R1_H2_R1.H3",
+    "status": "Unverified; official attempt faulted before candidate and normal dependency preparation was killed137; source unchanged."
   },
   "source_origin": {
     "author": "parker-spec",
@@ -98,28 +161,11 @@
     "credit": "Original proof and mathematics are parker-spec's. W04 handles recovery, independent verification and current eligible submission."
   },
   "verification_pending": {
-    "status": "candidate not yet checked; dependency prebuild preparation",
-    "candidate_head": "b83912ab83aefeb9ba89d40977a37cfcef6e4d66",
-    "exact_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
-    "checker_source_unchanged": true,
-    "last_attempt": {
-      "tag": "attempt1-original",
-      "started_at": "2026-12-03T15:04:09.494415Z",
-      "finished_at": "2026-12-03T15:24:13.081337Z",
-      "elapsed_seconds": 1203.587,
-      "verdict": "fault",
-      "reason": "Stock1200-second canonical import build timed out after two of six reduction modules compiled.",
-      "checker_exit_code": 2,
-      "wrapper_exit_code": 2,
-      "candidate_compiler_exit_code": null,
-      "guard_reached": false,
-      "actual_axioms": null,
-      "input_count": 109,
-      "inputs_unchanged": true,
-      "proof_unchanged": true,
-      "report_sha256": "ba0cf7dbce3b28572967840cb9192c5f988573c617351a28c7e7121c71f73583",
-      "report_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/execution/attempt1-original/terminal-review.json"
-    }
+    "status": "candidate unverified; serial prerequisite recovery authorized and isolated hosted verifier being prepared",
+    "original_candidate_head": "b83912ab83aefeb9ba89d40977a37cfcef6e4d66",
+    "candidate_compiler_started": false,
+    "official_checked": false,
+    "allowable_axioms_not_yet_observed": true
   },
   "previous_state_ref": {
     "commit": "af1c23735a8a738a628cb0e2eaf34d933f53c569",
@@ -324,16 +370,20 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Build the remaining four exact canonical prerequisite modules with ordinary pinned Lake under the exclusive runtime lock, read-only sources and config; preserve real compiler outputs/traces and failure receipt. Then run the unchanged official checker on the exact candidate with its native deadlines. No official acceptance, publication intent, submission or upstream merge has occurred.",
+  "next_action": "Continue the approved resource-only canonical prebuild and prepare exact current-main C2. Review and, if available under existing permissions, launch an isolated read-only hosted verifier for that same C2 with original stock checker. Preserve genuine terminal results and independently review exact-head success before official_checked, publication intent or upstream PR. Keep foreign A242879/A172125 duplicate holds.",
   "publication_route": {
-    "kind": "clean single Lean file based on canonical main",
+    "status": "Manual exact-head route after actual official acceptance",
+    "upstream_repository": "lefttosolve2/open-math-agents",
+    "upstream_base": "main",
     "fork": "tharunekam/open-math-agents",
-    "upstream": "lefttosolve2/open-math-agents",
-    "base": "main",
-    "branch": "math-fleet/proof/8010eff7cd55a1bb017802c62de410e6bbd6e8c55dc51cd31bf792015cabd455",
-    "pr_kind": "[batch]",
-    "publisher_ready": false,
-    "checked_head_must_be_preserved": true
+    "canonical_branch": "math-fleet/proof/8010eff7cd55a1bb017802c62de410e6bbd6e8c55dc51cd31bf792015cabd455",
+    "publisher_ready_marker": false,
+    "publish_intent_created": false,
+    "upstream_pr": null,
+    "canonical_upstream_merged": false,
+    "original_author": "parker-spec",
+    "automatic_publisher_review": "Current main2d6eb6c... local site publisher still omits exact checked head/original-author field and hard-codes agent/model. Existing hosted workflows are target-specific and do not fit this H3 packet.",
+    "fallback_audit": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/workflow-publication-audit/workflow-audit-receipt.json"
   },
   "refactoring": null,
   "alternative_candidates": [
