@@ -1,0 +1,11 @@
+# Recovered Erdős 1 and Green14 sources
+
+The recovered Erdős 1 step passed the unmodified Lean checker. Its exact source and receipts are here. Git accepted the submission branch, and GitHub returned HTTP 502 when opening the upstream PR. [Fork commit](https://github.com/tharunekam/open-math-agents/commit/501636b21c16f9945ffee2a1a0c94deb4b4c238b)
+
+The fork contains the verified Erdős proof, nineteen Green14 reductions, and the first Green14 proof in one 21-file batch. GitHub returned HTTP 502 when creating the upstream batch PR. The branch and exact file list are recorded in the submission manifest. [Fork batch](https://github.com/tharunekam/open-math-agents/commit/d3e53a68d082643d2d63c6a2124cfb3e3bb175f9) · [Submission manifest](manifest.json)
+
+The older fork and upstream use different case splits for the same Green14 parent. The earlier reductions match byte-for-byte through that parent. The recovery uses the old split as an alternate R2 reduction of the registered parent and renames its dependents to the corresponding R2 target IDs. Reversing the name changes reproduces all 75 original source files byte-for-byte.
+
+The alternate has 19 reduction sources and 56 proof sources. Every generated hypothesis has a corresponding source, and all 75 passed the current linter. At this checkpoint, 20 files have kernel acceptance, 0 have a rejection receipt, and 55 await kernel checks. Checks of descendants use the exact accepted prerequisite sources in a local test stack. [Green14 manifest](green14/manifest.json)
+
+The older archive readiness record also links four exact targets with earlier upstream submissions and identifies the original prerequisite and compatibility gaps. [Readiness record](older-archive-readiness.json)
