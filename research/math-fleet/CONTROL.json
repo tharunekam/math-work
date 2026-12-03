@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T09:17:30Z",
-      "op": "heartbeat",
-      "revision": 1057,
-      "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
-      "target": "Erdos7.erdos_7.R3.H4",
-      "worker": "w03"
-    },
-    {
       "at": "2026-12-03T09:18:38Z",
       "op": "heartbeat",
       "revision": 1058,
@@ -815,9 +807,17 @@
       "run_id": "w04-20261203-a172125-fleet-3a0c62df",
       "target": "oeis-a242879.R1.H1",
       "worker": "w04"
+    },
+    {
+      "at": "2026-12-03T11:25:19Z",
+      "op": "record",
+      "revision": 1157,
+      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
+      "target": "oeis-a242879.R1.H1",
+      "worker": "w04"
     }
   ],
-  "revision": 1156,
+  "revision": 1157,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4537,39 +4537,44 @@
       "publish_intent": null,
       "record": {
         "evidence": {
-          "actual_official_run": {
-            "candidate_compiler_exit_code": 137,
-            "checker_exit_code": 1,
-            "checker_revision": "4c4611c0e4aa3f7a3de964f96797296adbfdd7fd",
-            "completed_statement_guard": false,
-            "execution_worktree_head": null,
-            "finished_at": "2026-12-03T10:52:10.339560+00:00",
-            "observed_axioms": null,
-            "source_sha256_after": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
-            "source_sha256_before": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
-            "termination_cause": "undetermined",
-            "verdict": "rejected"
-          },
           "artifact": {
-            "head_sha": "2f7eed4796a89c5285e0b2023580961d638adb36",
+            "head_sha": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
             "kind": "exact_target_proof",
             "path": "proofs/oeis-a242879.R1.H1.lean",
-            "proof_sha256": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
+            "proof_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
             "target_id": "oeis-a242879.R1.H1"
           },
-          "next_action": "Split and serialize kernel certificate computations with independent coverage review and a focused pilot before another full stock check.",
-          "original_author": "joaonevess",
-          "original_source_pr": "https://github.com/lefttosolve2/open-math-agents/pull/148823",
+          "attribution": "Original data and mathematical proof from joaonevess in PR148823; W04 split15 verification refactor. General conjecture remains open.",
+          "execution": {
+            "checker_unchanged": true,
+            "full_target_verified": false,
+            "head_sha": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
+            "input_count": 105,
+            "kind": "actual detached Git checkout",
+            "parent_sha": "39fbfc5d06b11b30d423c117e3f2e6d48a82bce6",
+            "started_at": "2026-12-03T11:19:42.295748+00:00",
+            "tree_sha": "f63a4e08accb2f5d41660777347285e64aa3041a"
+          },
+          "pilot": {
+            "elapsed_seconds": 647.425,
+            "exit_code": 0,
+            "import_seconds": 629,
+            "kernel_verified": true,
+            "scope": "15 prime pairs and15 witness rows in two forms plus interval assembly; not H1",
+            "source_sha256": "d082bc9e5f8a819a4af523fc0f049fa89af0127d8d01bfb393530e6104f6775b"
+          },
           "publication_ready": false,
-          "report_ref": "https://github.com/tharunekam/math-work/tree/db1d54ce3df450d0ddffa05193383ccc291b6e0f/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery",
-          "source_scope": "Finite4<=n<=3000 only; general conjecture and H2 remain open",
-          "source_unchanged": true,
-          "status": "original_source_rejected_refactoring_certified_computation",
+          "report_ref": "https://github.com/tharunekam/math-work/tree/e8c306f31e025c7d65d812e34daa0ed619c31948/research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery",
+          "source_archive": {
+            "commit": "ca700b620afd94b59a276d8c43f6e4f2a7265a79",
+            "path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/split15-v1/proofs/oeis-a242879.R1.H1.lean"
+          },
+          "status": "full_official_check_running_at_actual_clean_head",
           "upstream_pr": null
         },
         "owner": "w04",
         "stage": "research",
-        "updated_at": "2026-12-03T10:56:43Z"
+        "updated_at": "2026-12-03T11:25:19Z"
       }
     },
     "oeis-a265733.R1.H1": {
@@ -6743,7 +6748,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T11:25:11Z",
+  "updated_at": "2026-12-03T11:25:19Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
