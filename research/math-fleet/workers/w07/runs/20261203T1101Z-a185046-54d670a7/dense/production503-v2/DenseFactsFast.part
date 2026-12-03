@@ -1,0 +1,226 @@
+namespace A185046
+
+private noncomputable def smallDivisors : List ℕ :=
+  [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,
+   101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199]
+
+private noncomputable def smallSurvivor (d : ℕ) : Bool :=
+  smallDivisors.all (fun k => decide (k = d ∨ d % k ≠ 0))
+
+private theorem joinTrialChunks {s m n : ℕ} {xs ys : List (List ℕ)}
+    (hxs : xs.flatten = (List.range' s m).filter smallSurvivor)
+    (hys : ys.flatten = (List.range' (s+m) n).filter smallSurvivor) :
+    (xs ++ ys).flatten = (List.range' s (m+n)).filter smallSurvivor := by
+  rw [List.flatten_append, hxs, hys, ← List.filter_append, List.range'_append_1]
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk0 :
+    [trialChunk0].flatten = (List.range' 2 311).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk1 :
+    [trialChunk1].flatten = (List.range' 313 414).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk2 :
+    [trialChunk2].flatten = (List.range' 727 444).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk3 :
+    [trialChunk3].flatten = (List.range' 1171 450).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk4 :
+    [trialChunk4].flatten = (List.range' 1621 510).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk5 :
+    [trialChunk5].flatten = (List.range' 2131 528).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk6 :
+    [trialChunk6].flatten = (List.range' 2659 510).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk7 :
+    [trialChunk7].flatten = (List.range' 3169 504).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk8 :
+    [trialChunk8].flatten = (List.range' 3673 544).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk9 :
+    [trialChunk9].flatten = (List.range' 4217 542).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk10 :
+    [trialChunk10].flatten = (List.range' 4759 564).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk11 :
+    [trialChunk11].flatten = (List.range' 5323 528).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk12 :
+    [trialChunk12].flatten = (List.range' 5851 538).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk13 :
+    [trialChunk13].flatten = (List.range' 6389 588).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk14 :
+    [trialChunk14].flatten = (List.range' 6977 596).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+private noncomputable def generatedChunk15 :
+    [trialChunk15].flatten = (List.range' 7573 404).filter smallSurvivor := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+private theorem trialDs_generated : trialDs = (List.range' 2 7975).filter smallSurvivor := by
+  have h := (joinTrialChunks (s := 2) (m := 3671) (n := 4304)
+    (joinTrialChunks (s := 2) (m := 1619) (n := 2052)
+      (joinTrialChunks (s := 2) (m := 725) (n := 894)
+        (joinTrialChunks (s := 2) (m := 311) (n := 414)
+          generatedChunk0
+          generatedChunk1)
+        (joinTrialChunks (s := 727) (m := 444) (n := 450)
+          generatedChunk2
+          generatedChunk3))
+      (joinTrialChunks (s := 1621) (m := 1038) (n := 1014)
+        (joinTrialChunks (s := 1621) (m := 510) (n := 528)
+          generatedChunk4
+          generatedChunk5)
+        (joinTrialChunks (s := 2659) (m := 510) (n := 504)
+          generatedChunk6
+          generatedChunk7)))
+    (joinTrialChunks (s := 3673) (m := 2178) (n := 2126)
+      (joinTrialChunks (s := 3673) (m := 1086) (n := 1092)
+        (joinTrialChunks (s := 3673) (m := 544) (n := 542)
+          generatedChunk8
+          generatedChunk9)
+        (joinTrialChunks (s := 4759) (m := 564) (n := 528)
+          generatedChunk10
+          generatedChunk11))
+      (joinTrialChunks (s := 5851) (m := 1126) (n := 1000)
+        (joinTrialChunks (s := 5851) (m := 538) (n := 588)
+          generatedChunk12
+          generatedChunk13)
+        (joinTrialChunks (s := 6977) (m := 596) (n := 404)
+          generatedChunk14
+          generatedChunk15))))
+  exact h
+
+theorem trialDComplete (d : ℕ) (hp : d.Prime) (hbound : d ≤ 7976) : d ∈ trialDs := by
+  rw [trialDs_generated, List.mem_filter]
+  refine ⟨List.mem_range'_1.mpr ⟨hp.two_le, by omega⟩, List.all_eq_true.mpr ?_⟩
+  intro k hk
+  have hsmall : smallDivisors.all (fun x => decide (2 ≤ x)) = true := by decide +kernel
+  have htwo : 2 ≤ k := of_decide_eq_true (List.all_eq_true.mp hsmall k hk)
+  apply decide_eq_true
+  by_cases h : d % k = 0
+  · exact Or.inl ((hp.eq_one_or_self_of_dvd k (Nat.dvd_of_mod_eq_zero h)).resolve_left (by omega))
+  · exact Or.inr h
+
+theorem trialSorted : trialDs.Pairwise (· ≤ ·) := by
+  rw [trialDs_generated]
+  exact List.Pairwise.filter _ (List.pairwise_le_range' 1)
+
+private noncomputable def densePrimeCheck (p : ℕ) : Bool :=
+  if p ≤ 38 then decide p.Prime else Nat.gcd p (Nat.factorial 38) == 1
+
+private theorem densePrimeCheck_sound (p : ℕ) (hsmall : 2 ≤ p) (hbound : p ≤ 1499)
+    (hp : densePrimeCheck p = true) : p.Prime := by
+  unfold densePrimeCheck at hp
+  split at hp
+  · exact of_decide_eq_true hp
+  · have hg : Nat.gcd p (Nat.factorial 38) = 1 := beq_iff_eq.mp hp
+    by_contra hn
+    have hd := Nat.minFac_prime (by omega : p ≠ 1)
+    have hs := Nat.minFac_sq_le_self (by omega : 0 < p) hn
+    have hl : p.minFac ≤ 38 := by
+      by_contra! h
+      have hh := Nat.mul_le_mul (show 39 ≤ p.minFac by omega) (show 39 ≤ p.minFac by omega)
+      simp only [pow_two] at hs
+      omega
+    have div := Nat.dvd_gcd (Nat.minFac_dvd p) (Nat.dvd_factorial hd.pos hl)
+    rw [hg] at div
+    exact hd.not_dvd_one div
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+noncomputable def densePSpec : ∀ p ∈ densePs, p.Prime ∧ Odd p ∧ p ≤ 503 := by
+  have hall : densePs.all (fun p => densePrimeCheck p && decide (3 ≤ p ∧ p ≤ 503)) = true := by
+    decide +kernel
+  intro p hp
+  have hh := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hall p hp)
+  have hb := of_decide_eq_true hh.2
+  have prime := densePrimeCheck_sound p (by omega) (by omega) hh.1
+  exact ⟨prime, prime.odd_iff.mpr hb.1, hb.2⟩
+
+noncomputable def cubeIndex (k : ℕ) : ℕ := k * (4*k*k + 6*k + 3)
+
+noncomputable def cubeBits (start : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k+1 =>
+    let tail := cubeBits start k
+    if start ≤ cubeIndex k ∧ cubeIndex k < start + width then
+      (1 <<< (cubeIndex k - start)) ||| tail
+    else tail
+
+noncomputable def cubeMask (start : ℕ) : ℕ := cubeBits start 85
+
+theorem cubeMask_sound {start j : ℕ} (h : (cubeMask start).testBit j = true) :
+    ∃ c : ℕ, 2 * (start+j) + 1 = c^3 := by
+  suffices hs : ∀ k, (cubeBits start k).testBit j = true → ∃ c : ℕ, 2 * (start+j) + 1 = c^3 from hs 85 h
+  intro k
+  induction k with
+  | zero => simp [cubeBits]
+  | succ k ih =>
+    simp only [cubeBits]
+    split
+    · rename_i hk
+      rw [Nat.testBit_or, Bool.or_eq_true]
+      rintro (hj | hj)
+      · rw [Nat.testBit_shiftLeft, Bool.and_eq_true] at hj
+        have hle := of_decide_eq_true hj.1
+        have hsub := Nat.testBit_one_eq_true_iff_self_eq_zero.mp hj.2
+        have heq : start+j = cubeIndex k := by omega
+        exact ⟨2*k+1, by rw [heq]; unfold cubeIndex; ring⟩
+      · exact ih hj
+    · exact ih
+
+end A185046

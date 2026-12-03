@@ -15,9 +15,10 @@ from sympy import isprime
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / "proofs/oeis-a185046.R2.H1.lean"
-SOURCE = PROOF.read_text()
 EXPECTED = "a6efbeb54e639be659b9a30ac510c48038b6364e783c4a06c2ecb9d2c2fa37e9"
+ARCHIVE = ROOT / "receipts/20261203T115355Z/source.lean"
+PROOF = ARCHIVE if ARCHIVE.is_file() else ROOT / "proofs/oeis-a185046.R2.H1.lean"
+SOURCE = PROOF.read_text()
 WIDTH = 32768
 SIZE = 2500001
 

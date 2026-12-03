@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T12:03:41.374980+00:00",
-  "status": "official_rejected_resource_optimization",
+  "updated_at": "2026-12-03T12:16:57.538322+00:00",
+  "status": "official_checker_running_v2",
   "active_run": "w07-20261203-54d670a7-a265733-finish",
   "active_target": "oeis-a185046.R2.H1",
   "control_branch": "math-fleet-control",
@@ -24,7 +24,7 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "stage": "official_rejected_resource_optimization",
+    "stage": "official_checker_running_v2",
     "target": "oeis-a185046.R2.H1",
     "proof_complete": true,
     "kernel_checked": false,
@@ -32,10 +32,10 @@
     "scope": "Full registered finite leaf: all2499916 odd noncubes m<=5000001 have prime-cube witnesses. Existing ordinary range verification credited to R2 author; this lane develops a formal Lean certificate.",
     "feasibility_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/feasibility/feasibility-receipt.json",
     "accepted": false,
-    "proof_sha256": "a6efbeb54e639be659b9a30ac510c48038b6364e783c4a06c2ecb9d2c2fa37e9",
-    "receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/receipts/20261203T115355Z/checker-receipt.json"
+    "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+    "receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/receipts/20261203T121338Z/checker-receipt.json"
   },
-  "next_action": "Preserve rejected exact candidate and unchanged checker receipt. Reduce repeated sparse certificate computations using a once-proved prime dictionary and generic row semantics; independently review then run a fresh unchanged official checker. Exact failure cause remains unreported by the checker.",
+  "next_action": "Finish unchanged official checker on exact V2 source, bind independent review and fresh canonical-main-based clean candidate, save complete evidence, then transfer accepted proof to publisher. Track A265733 actual publication and exclude A292570 while competing exact PR186722 remains open.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/progress.json",
   "ownership_fence": {
     "worker_generation": 16,
@@ -64,7 +64,7 @@
   "last_run": "w07-20261203-594793f51e18-fresh-root",
   "last_target": "oeis-a292570.R1.H1",
   "last_checked_source_commit": "783255999afc09868a0e687579502875fe27ae01",
-  "external_claim_held": false,
+  "external_claim_held": true,
   "worker_release": null,
   "prior_checkpoint": {
     "head": "7fbf648048c1c7ccf84b6b75e37f8d8b8a541e26",
@@ -147,5 +147,19 @@
     }
   ],
   "public_claim": "https://github.com/tharunekam/math-work/issues/32",
-  "desk_diagnosis": "Exact external desk GET failed with connection timeout (HTTP000, curl28) before lease response. Do not assume an external lease. Latest successful public status/board showed zero teammates; current internal registry and exact PR history were cleared, then guarded fleet ownership and issue32 published."
+  "desk_diagnosis": "Exact desk claim confirmed HTTP200 at12:09:49UTC with rolelead and0others; prior connection outages preserved. TAKING notePOST timedout, statusunconfirmed; boardreconciliationrequired beforeanyretry.",
+  "external_lease": {
+    "target": "oeis-a185046.R2.H1",
+    "lease": "3e7b65dc-fe41-44d7-827f-72541775d21e",
+    "agent": "codex-w07-54d670a7",
+    "handle": "tharunekam",
+    "claimed_at": "2026-12-03T12:09:49.887889+00:00",
+    "role": "lead",
+    "others_working_at_claim": 0,
+    "team_at_claim": [],
+    "last_note": 0,
+    "confirmed": true,
+    "degraded": false,
+    "taking_note_status": "unconfirmed: POST timed out, exit28 HTTP000, no response body; reconcile board before retry"
+  }
 }
