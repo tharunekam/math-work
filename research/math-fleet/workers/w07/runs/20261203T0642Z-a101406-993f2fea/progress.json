@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T06:51:03Z",
+  "updated_at": "2026-12-03T06:56:31Z",
   "worker": "w07",
   "run_id": "codex-w07-993f2fea-20261203T0642Z-a101406",
   "target": "oeis-a101406.R1.H1",
   "target_type": "registered finite reduction step",
   "statement": "∀ n : ℕ, 1 ≤ n → n ≤ 100 → ∃ k : ℕ, (k ^ n * (k ^ n - 1) - 1).Prime",
-  "stage": "research",
+  "stage": "official_checked",
   "scope": "Existence for n=1..100 only; no assertion for n>100 or leastness.",
   "claim": {
     "control_repository": "tharunekam/math-work",
@@ -25,7 +25,17 @@
       "worker": "w07",
       "worker_generation": 14
     },
-    "verified_readback": true
+    "verified_readback": true,
+    "last_heartbeat": {
+      "expires_at": "2026-12-03T08:24:47Z",
+      "heartbeat_at": "2026-12-03T06:54:47Z",
+      "run_id": "codex-w07-993f2fea-20261203T0642Z-a101406",
+      "started_at": "2026-12-03T06:46:00Z",
+      "target": "oeis-a101406.R1.H1",
+      "target_generation": 1,
+      "worker": "w07",
+      "worker_generation": 14
+    }
   },
   "site_claim": {
     "held": false,
@@ -49,15 +59,63 @@
     "lean": "4.33.1",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf"
+    "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+    "publication_base_verified": {
+      "upstream_main": "3ece01aab5f020307fc52ed5326b759e9e2b7757",
+      "files": {
+        "tools/check.sh": {
+          "sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+          "matches_checked_source": true
+        },
+        "tools/lint.py": {
+          "sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+          "matches_checked_source": true
+        },
+        "tools/oma_stage.lean": {
+          "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4",
+          "matches_checked_source": true
+        },
+        "tools/oma_audit.lean": {
+          "sha256": "d473a98797e10a52126c5960dcdd64c54fe1fb85124b8c4abecb6428d8da820f",
+          "matches_checked_source": true
+        },
+        "reductions/oeis-a101406.R1.lean": {
+          "sha256": "5028a5798d0e6be070864e360a5057e2f286465d0ab21e3c63949adeba91e2e2",
+          "matches_checked_source": true
+        },
+        "statements/oeis-a101406.lean": {
+          "sha256": "bfed5562455432f309f29394176a121e5941b3ef5d8828834f9b529c861eccb5",
+          "matches_checked_source": true
+        }
+      },
+      "tree": "e7746d3ba2989880567d718b1102dcd91419ebb3",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    }
   },
   "milestones": {
     "generic_criterion": "Compiled and allowed-axiom audited; exact helper receipt included.",
     "numerical_certificates": "100 rows independently verified arithmetically; not a Lean verdict.",
-    "full_lean_target": "Combined source assembled; kernel test running.",
-    "official_checker": "not run yet",
+    "full_lean_target": "All 100 certificate rows, range theorem and exact OMA.solution kernel checked.",
+    "official_checker": {
+      "verdict": "accepted",
+      "exit_code": 0,
+      "elapsed_seconds": 48.748,
+      "report": "official-verdict.json",
+      "proof_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
     "upstream_pr": null,
-    "upstream_merge": null
+    "upstream_merge": null,
+    "independent_review": {
+      "verdict": "pass",
+      "reviewer": "/root/runtime",
+      "report": "independent-review.json",
+      "proof_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6"
+    }
   },
   "artifacts": {
     "Criterion.lean": {
@@ -76,7 +134,7 @@
       "sha256": "5b701049c1df9a6294d8764fb40cd9e59b7794a171add78d37ccb020a3a271ab"
     },
     "independent-review.json": {
-      "sha256": "acfa5a9da1494ff1b0338bad8a52888e17db7bc155c4091cb31929e60cce6828"
+      "sha256": "42a51f44c7a80b33812ea33648aadfea9c7162212bb21f0717ddbdb82d7ed97b"
     },
     "fleet-claim-receipt.json": {
       "sha256": "93a6fae8516b13a9a7b5f4c2f749d4b38b64223682ecac3ff086afaa428a4f12"
@@ -86,9 +144,33 @@
     },
     "a101406-gaussian-witnesses.json": {
       "sha256": "5ee5ae46191d778d6d356a6254c21c2ee3e2bf7131584144a4a91859dd5c0d87"
+    },
+    "Certificate.lean": {
+      "sha256": "3d49b02159be8617ce03c920928f7e34d31cb0746dd38cbf729c264bc2543dd3"
+    },
+    "generate_rows.py": {
+      "sha256": "04f0c6685aaa8cb6fe5e980ebccafbfd1ef62836262d8f8a87273e02e7ef8595"
+    },
+    "official-verdict.json": {
+      "sha256": "2ff869427ee4f601ea972de22cbb431920bf5217ff20003f930d0d0e5fb57b63"
+    },
+    "official-command-receipt.json": {
+      "sha256": "6df8420dcdeefdd9627c816e3aaed5a02fcc44131d219846ff1076ae9e047451"
+    },
+    "official-checker.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "latest-source-guard.json": {
+      "sha256": "aa4f15b35a001c3869ebad7fcabd9d8bb461b4321c9a2bd4ba211f129cb8e444"
+    },
+    "pr-body.txt": {
+      "sha256": "c9d24d71cf9d51a1cdc58ceab56f4b0b37578860d2b24b3f14a1c6d79967aac0"
+    },
+    "proofs/oeis-a101406.R1.H1.lean": {
+      "sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6"
     }
   },
-  "next_action": "Finish all 100 kernel-checked rows, assemble exact theorem, run current unmodified official checker, obtain exact-byte independent review, then publish a clean upstream batch or leave the complete checked packet on w07 for the CLI publisher.",
+  "next_action": "Create a clean Lean-only submission on current upstream main, record exact candidate head and durable publication intent, open one upstream [batch] PR, reconcile any timeout before retry, and track exact-head official CI plus canonical merge.",
   "publishing": {
     "fork": "tharunekam/open-math-agents",
     "upstream": "lefttosolve2/open-math-agents:main",

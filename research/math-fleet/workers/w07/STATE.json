@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T06:51:03Z",
-  "status": "research",
+  "updated_at": "2026-12-03T06:56:31Z",
+  "status": "official_checked_pending_publication",
   "active_run": "codex-w07-993f2fea-20261203T0642Z-a101406",
   "active_target": "oeis-a101406.R1.H1",
   "control_branch": "math-fleet-control",
@@ -28,14 +28,16 @@
     "new_submissions": 0,
     "current_lane": {
       "scope": "Existence for n=1..100 only; no assertion for n>100 or leastness.",
-      "generic_criterion_sha256": "f6b0d8dbcbc168aed0d8943b30f47b5a9cc42e74f53896682948435f198fffb5",
-      "full_target_kernel_checked": false,
-      "official_checked": false,
+      "proof_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
+      "full_target_kernel_checked": true,
+      "official_checked": true,
+      "independent_review": "pass",
       "submitted": false,
-      "accepted": false
+      "accepted": false,
+      "receipt": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/official-verdict.json"
     }
   },
-  "next_action": "Finish all 100 kernel-checked rows, assemble exact theorem, run current unmodified official checker, obtain exact-byte independent review, then publish a clean upstream batch or leave the complete checked packet on w07 for the CLI publisher.",
+  "next_action": "Create a clean Lean-only submission on current upstream main, record exact candidate head and durable publication intent, open one upstream [batch] PR, reconcile any timeout before retry, and track exact-head official CI plus canonical merge.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
   "ownership_fence": {
     "worker_generation": 14,

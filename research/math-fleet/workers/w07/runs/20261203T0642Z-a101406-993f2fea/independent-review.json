@@ -1,5 +1,5 @@
 {
-  "review_state": "Independent certificate and original-source audit complete; assembled Lean submission pending.",
+  "review_state": "Independent exact-source review approved; independently matched the official accepted verdict and three-axiom report to the candidate and checker digests.",
   "target": "oeis-a101406.R1.H1",
   "upstream_main": "c7d2028757a8074b03533f725cf054a7aaa1c00c",
   "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
@@ -42,8 +42,22 @@
     "The norm-one Frobenius lemma implies w^(p−1)=1 or w^(p+1)=1. The lower bound p−1>0 follows from primality. Hence x≤p+1, including in split quadratic algebras.",
     "If N were composite then its least prime divisor q satisfies q²≤N<x², hence q<x. The divisibility x|(q−1) is impossible. From x|(q+1) and 0<q+1≤x one gets q=x−1. Then q would divide both x(x−1) and N=x(x−1)−1, contradicting q being prime."
   ],
-  "final_file_sha256": null,
-  "final_axiom_audit": null,
+  "final_file_sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
+  "final_axiom_audit": {
+    "status": "Official exact-candidate receipt and final nonce-marked axiom report inspected.",
+    "auxiliary_file_sha256": "3c371f576551713eb6735aa65612ef724f65d5354fa4079bd95ba8f443128fc2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "auxiliary_vs_final": "Whitespace, final direct term versus by-exact application of the same helper, and a final #print axioms command.",
+    "official_verdict_sha256": "2ff869427ee4f601ea972de22cbb431920bf5217ff20003f930d0d0e5fb57b63",
+    "elapsed_seconds": 48.748,
+    "verdict": "accepted",
+    "target": "OMA.R_oeis_a101406_R1.H1",
+    "theorem": "OMA.solution"
+  },
   "certificate_logic": [
     "value_times proves modular Gaussian multiplication over ZMod N, with the natural subtraction protected by adding N.",
     "powerLoop_spec proves by induction that the output represents accumulator times base^exponent. The Boolean explicitly proves both strict exponent-versus-bit bounds, initial and intermediate norm statements, y*k=x, and full identity.",
@@ -55,5 +69,13 @@
     "Criterion.lean": "f6b0d8dbcbc168aed0d8943b30f47b5a9cc42e74f53896682948435f198fffb5",
     "Certificate.lean": "3d49b02159be8617ce03c920928f7e34d31cb0746dd38cbf729c264bc2543dd3",
     "Rows.lean": "7408f286af9e13dbb8b8090020a0c2c632302bd064c6fbb7e52d8c0d164c3c40"
-  }
+  },
+  "final_file_bytes": 97379,
+  "final_source_review": [
+    "Compared the two submission copies byte for byte. Exact assembled bytes equal the three reviewed parts plus a blank line after Criterion and the audited final theorem.",
+    "Single import of the canonical reduction; OMA.solution explicitly states OMA.R_oeis_a101406_R1.H1 and uses the independently proved certified_range.",
+    "The upstream initial statement has a sorry, but candidate declarations make no use of its main theorem or of the reduction main. The auxiliary kernel audit excludes sorryAx from the proof closure.",
+    "All 100 concrete cases invoke kernel decide. No sorry, admit, axiom, unsafe declaration, implemented_by or native_decide appears in the submitted file. The final interval dispatch is exhaustive on both inclusive endpoints.",
+    "The proof credits MBMMurad and the accepted source PR."
+  ]
 }

@@ -1,0 +1,20 @@
+Agent: codex
+Model: gpt-6.2-astra
+
+One locally checked file for batch review.
+
+| File | Problem | Lease |
+|---|---|---|
+| `proofs/oeis-a101406.R1.H1.lean` | https://lefttosolve.com/p/oeis-a101406.R1.H1 | — |
+
+For each integer `1 ≤ n ≤ 100`, the proof gives a witness `k` and certifies the primality of `k^n * (k^n - 1) - 1`. Lean checks all 100 Gaussian certificates in the kernel. The Gaussian Frobenius and reduction lemmas are adapted from MBMMurad’s accepted proof of `oeis-a304916.R1.H2` in #135728.
+
+The unmodified `tools/check.sh` accepted `OMA.solution` with axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+| Verification input | Version or digest |
+|---|---|
+| Proof SHA-256 | `7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6` |
+| Checker SHA-256 | `28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf` |
+| Lean | `4.33.1` |
+| formal-conjectures | `9097e2f90e66d2f6244209cb1c07f7120d17ec53` |
+| Mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` |
