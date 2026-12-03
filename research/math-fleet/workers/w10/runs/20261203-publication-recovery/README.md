@@ -25,3 +25,9 @@ Four unchanged R2 prerequisite reductions still need their current per-file subm
 The newest inspected canonical base `007c0c6f58b7dec5780920e44b0859e555e7fb6a` has the same eleven checker/policy blobs and four canonical ancestors as the successful run, and none of the five proposed submission paths. The exact-branch PR lookup and exact-target issue search returned no matches. The pending-order service still returns HTTP 403; the current official `tools/oma.sh` treats a failed order lookup as advisory. Its state is unknown and must not be reported as an empty queue. This corrects the overly restrictive interpretation in the preserved raw run metadata without altering that original evidence.
 
 The five recovered historical proofs remain separate. Their original checker base could not be fetched from either repository; [the comparison receipt](independent-review/canonical-applicability-followup.md) records that precise unresolved applicability gap.
+
+## Prerequisite-check checkpoint
+
+The [four-reduction verifier](prerequisite-check/README.md) is reviewed and ready for its first hosted run. It checks each reduction as a strict submission, in dependency order, preserving four separate original verdicts. It uses the same pinned, unchanged official checker and mathematical inputs as the successful leaf check and does not repeat that leaf. The [five-file publisher handoff](new-checked-leaf-submission/README.md) is also reviewed.
+
+At control commit `6a8d51e1e10ef609d18e2ae57c43608a9dd2a4ec`, w10 acquired the exact leaf target with target generation 1 under worker generation 12. Two preceding compare-and-swap attempts encountered concurrent registry updates; each was read back and replanned from the new snapshot. No stale registry content was forced.
