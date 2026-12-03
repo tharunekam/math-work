@@ -5,11 +5,11 @@
     "worker_generation": 13,
     "target": "mo-121687",
     "target_generation": 1,
-    "control_head": "53406bb9c3bd7261f8b65248c95055d5388925f6",
-    "revision": 1101,
+    "control_head": "16c202421c2bb32d1d904dbe50b5493f24e576ee",
+    "revision": 1127,
     "readback_confirmed": true,
-    "heartbeat_at": "2026-12-03T10:10:24.809665Z",
-    "expires_at": "2026-12-03T11:40:24.809665Z"
+    "heartbeat_at": "2026-12-03T10:41:58.405002Z",
+    "expires_at": "2026-12-03T12:11:58.405002Z"
   },
   "active_target": "mo-121687",
   "checkpoint_history": [
@@ -146,18 +146,33 @@
       "updated_at": "2026-12-03T09:39:35.040856+00:00",
       "status": "complete_mathematical_proof_independently_reviewed_full_lean_in_progress",
       "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z"
+    },
+    {
+      "updated_at": "2026-12-03T10:11:56.993487+00:00",
+      "status": "complete_mathematical_proof_connected_lean_formalization_in_progress",
+      "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1011Z",
+      "previous_current_run_counts": {
+        "generated_triple_occurrences": 1249358,
+        "retained_distinct_at_least_four": 42,
+        "large_primitive_triples_exhaustively_scanned": 9,
+        "finite_input_bound": "1000000000000000",
+        "coefficient_mutation_cases": 705,
+        "small_independent_validation_boxes": 286,
+        "largest_count": 5,
+        "full_original_solution": false
+      }
     }
   ],
   "control_branch": "math-fleet-control",
   "current_run_counts": {
-    "generated_triple_occurrences": 1249358,
-    "retained_distinct_at_least_four": 42,
-    "large_primitive_triples_exhaustively_scanned": 9,
-    "finite_input_bound": "1000000000000000",
-    "coefficient_mutation_cases": 705,
-    "small_independent_validation_boxes": 286,
-    "largest_count": 5,
-    "full_original_solution": false
+    "full_original_solution": false,
+    "complete_mathematical_proof": true,
+    "new_root_proofs": 0,
+    "new_canonical_submissions": 0,
+    "new_canonical_acceptances": 0,
+    "endpoint_dimensions": 35,
+    "endpoint_coefficients": 40250,
+    "finite_grid_triples": 410254
   },
   "evidence": {
     "scope": "Bounded research records only. No complete answer or proof submission.",
@@ -392,17 +407,17 @@
     "new_proofs": 0,
     "new_submissions": 0,
     "new_acceptances": 0,
-    "external_claim": "lead, public note1073339; no active teammates at 09:59",
+    "external_claim": "lead; public note1073339; beat10:42 showed no teammates or new notes",
     "runtime_smoke": "Pinned Lean4.33.1; standalone helper source and axiom audit passed",
     "investigations": [
       "structural decomposition",
       "combinatorial coefficient dominance",
       "exact sparse coefficient search"
     ],
-    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1011Z/root/FORMALIZATION_STATUS.md",
-    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1011Z",
+    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/FORMALIZATION_STATUS.md",
+    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z",
     "mathematical_status": "Complete original coefficient inequality for every n>=3; all infinite-parameter arguments independently reviewed; exact finite certificates fully reproduced. Formal root check and canonical acceptance still outstanding.",
-    "lean_status": "Connected coefficient/top-averaging modules, q1 all-parameter theorem and large-g second-put theorem have matching checked receipts. First put, dense q0, finite arithmetic, H1 and exact root integration pending. No root official checker or canonical PR.",
+    "lean_status": "H1, exact original reduction, top iteration, q1 all-parameter, q0 g>=40, dense q0, dimension4 endpoint, endpoint representation and generic finite-grid/license bridges checked. Conditional exact guarded root checked. Finite endpoint arithmetic, finite reference/coverage reflection, and residual infinite references remain; no full-root official acceptance.",
     "helper": {
       "theorem": "MO121687.CoefficientKernel.coefficient_correct",
       "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
@@ -456,20 +471,30 @@
       "finite_parameter_triples": 402230,
       "independent_audit": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/finite-final-review/audit.md"
     },
-    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1011Z/root/FORMALIZATION_STATUS.md",
+    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/FORMALIZATION_STATUS.md",
     "endpoint_simplification": {
       "n_from": 5,
       "n_to": 39,
       "top_group_up_to": "n-2",
       "terminal_variables": 3,
-      "terminal_coefficients": 40278,
-      "finite_source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1011Z/root/finite_top/three_level.py",
-      "receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1011Z/root/finite_top/three-level-receipt.json",
+      "terminal_coefficients": 40250,
+      "rows": 1505,
+      "finite_source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/finite_top/three_level.py",
+      "receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/finite_top/three-level-receipt.json",
+      "generator": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root-lean/generate_three.py",
       "Lean_checked": false
     },
-    "resource_coordination": "All w09 compilers now serialized under existing private exclusive runtime.lock plus existing peer-cache shared lock; no shared-cache or peer-lock changes."
+    "resource_coordination": "All w09 compilers now serialized under existing private exclusive runtime.lock plus existing peer-cache shared lock; no shared-cache or peer-lock changes.",
+    "matching_receipts": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/current-matching-receipts.json",
+    "finite_grid_witness": {
+      "records": 499,
+      "intervals": 9609,
+      "actual_triples": 410254,
+      "Lean_checked": false,
+      "independent_review": true
+    }
   },
-  "next_action": "Finish full exact-root Lean obligations using checked top iteration and three-level finite terminal simplification. Respect serialized compile queue. Refresh exact canonical target, run original official checker and independent byte-matched review, then clean batch PR and confirm actual merge.",
+  "next_action": "Finish kernel-reflected endpoint rows, finite reference rows and interval coverage, and the moderate/infinite q0 branch. Assemble exact all-n root, inspect axiom audit, run unchanged official checker, refresh canonical main/existing PRs, create clean batch PR and follow actual merge. No helper/ordinary-math result counts as complete acceptance.",
   "previous_active_run": {
     "run_id": "interactive-w09-20261202T0438Z-mo503885",
     "worker_generation": 10,
@@ -497,8 +522,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "complete_mathematical_proof_connected_lean_formalization_in_progress",
-  "updated_at": "2026-12-03T10:11:56.993487+00:00",
+  "status": "complete_mathematical_proof_general_lean_theory_checked_finite_certificates_in_progress",
+  "updated_at": "2026-12-03T10:45:23.988614+00:00",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",
@@ -507,7 +532,7 @@
     "active_target": null,
     "next_action": "Independent reviewer must compare exact source and guard theorem types and run original unchanged Python validate_request/check_source_policy/assembled_bytes on exact bytes; use these assembly/audit hashes for comparison. Only then activate existing w09 native helper request path through guarded single-file commit and inspect actual receipts; do not rerun unchanged accepted pairs. Exact target acquisition and publication require full coordinator; w05 retains development ownership of H2. Do not claim full H2 or new catalog closure."
   },
-  "current_run_path": "research/math-fleet/workers/w09/runs/20261202T0517Z-mo511399-pell-grid",
+  "current_run_path": "research/math-fleet/workers/w09/runs/20261203T070403Z",
   "latest_mo503885_result": {
     "scope": "Every finite group, arbitrary probability law, original L1 defect<=1/10, distance to subgroup uniform law<=5*defect; stronger written factor7/2.",
     "written_proof_complete": true,
@@ -538,12 +563,12 @@
     "written_coefficient": "7/2",
     "submission_receipt": "research/math-fleet/workers/w09/runs/20261202T0506Z-mo503885-submission/submission.json",
     "last_readback": {
-      "at": "2026-12-03T08:34:00Z",
+      "at": "2026-12-03T10:45:00Z",
       "state": "open",
       "merged": false,
       "head": "f403620bf1a20a99985b45b44eb518d46e63532a",
-      "check_runs": 0,
-      "comments": 0
+      "mergeable": false,
+      "note": "Metadata only; no new check-run assertion."
     }
   },
   "previous_checkpoint": {
