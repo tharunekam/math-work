@@ -1,0 +1,14 @@
+# Remainder bounds for the exponent-nine McCranie equation
+
+These notes concern a hypothetical solution of $k\sigma(n)=(k+1)n+k-1$ for an odd integer $k\ge3$ and three distinct prime factors. The Euler prime $q$ has exponent nine. Its position among the primes changes which integer remainders appear in the argument. The remaining unbounded cases and McCranie’s original conjecture are open here.
+
+| Prime order | Reviewed result |
+| --- | --- |
+| $p<q<r$, with $n=p^4q^9r^2$ | Positive integer defects satisfy a product bound and a separation estimate near rational slopes. A second argument gives $(q-p)^2>p$ and also $(q-p-2)^2>4p$ when $4$ divides $q-p$. [Product and slope](mccranie-residual-review-20261203/middle-order-delta.md) · [Finite certificate and review](mccranie-middle-delta-independent/review.md) · [Near-diagonal exclusion](mccranie-residual-review-20261203/near-diagonal-exclusion.md) · [Independent review](mccranie-near-diagonal-independent/review.md) |
+| $q<p<r$, with $n=q^9p^4r^2$ | In the branch $r^2<3q^2p$, the two positive remainders $d,J$ in the manuscript satisfy $dJ=\lceil(kq)^2/p^3\rceil$. Additional divisibility and approximation constraints have their own hypotheses. These are necessary conditions on a solution. [Manuscript](mccranie-residual-review-20261203/smallest-coupled-remainders.md) · [Independent review and residue computations](mccranie-smallest-coupled-independent/review.md) |
+
+The largest-prime bound in the middle order gives $r/q^2>8/5$. For a sequence with $p$ tending to infinity, the lower limit is at least $α²√(1+α)$, where $α>1$ is the root of $α^{12}=1+α$. In the smallest-Euler-prime order with $r>q^2$, two further rounding rules determine the necessary integers $ℓd$ and $gℓ^2$ from $k,q,p$. Their compatibility with the Euler equation remains unresolved. [Largest-prime bound](mccranie-residual-review-20261203/middle-order-largest-prime-gap.md) · [Review](mccranie-largest-gap-independent/review.md) · [Two rounding rules](mccranie-residual-review-20261203/smallest-large-coupled-remainders.md) · [Review](mccranie-smallest-large-independent/review.md)
+
+The Lean source uses `Std` and states three finite residue lemmas. Its inputs already assume the residue conditions. The deductions from the divisor-sum equation and the remainder estimates above are written mathematical arguments. This checkpoint carries no novelty, canonical acceptance or prize claim. [Lean source](mccranie-residual-review-20261203/EulerResidues.lean) · [Verification record](mccranie-residual-review-20261203/verification.md)
+
+The independent reviews identify the manuscript bytes they examined. Citations to earlier work now point to the immutable merged archive. The manifest records the original source hashes and any link edits. [Manifest](MANIFEST.json)
