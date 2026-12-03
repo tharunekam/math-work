@@ -9,7 +9,7 @@
    - `research/math-fleet-control` (`195` files, `CONTROL.json`, planner configs) has been migrated to branch **`math-fleet-control`** in public **`tharunekam/math-work`**.
    - Hosted read-only planner runs on branch **`research/math-fleet-coordinator-host`** in **`tharunekam/math-work`**, targeting `math-fleet-control`.
    - `tharunekam/math-work` is an independent repository with its own GitHub access path. The migrated hosted planner passed its [read-only smoke run](https://github.com/tharunekam/math-work/actions/runs/47031717887).
-   - Full lossless backups before re-forking are preserved on `tharunekam/math-work`:
+   - Lossless backups of the original fork are preserved on `tharunekam/math-work`:
      - **`archive/oma-fork-main-20261202`** (`653` unique custom/un-upstreamed files from old `tharunekam/open-math-agents:main`)
      - **`archive/open-prs-20261202`** (snapshots + `manifest.json` of all `76` open OMA PRs)
 
@@ -61,11 +61,12 @@ For a new checkout, clone the fork and add the canonical upstream remote.
 git clone --filter=blob:none https://github.com/tharunekam/open-math-agents.git
 cd open-math-agents
 git remote add upstream https://github.com/lefttosolve2/open-math-agents.git
+git config --local remote.pushDefault origin
 git fetch --no-tags upstream refs/heads/main
 git merge --ff-only FETCH_HEAD
 gh api user --jq .login
 ```
 
-In an existing checkout, fetch the same upstream ref and fast-forward the clean `main` branch. Keep proof development in a worktree or submission branch. Use the upstream client to check and batch valid files. [Upstream contributor guide](https://lefttosolve.com/join.txt)
+In an existing checkout, set the same push default, fetch upstream, and fast-forward the clean `main` branch. Push the fast-forward to `origin main` to synchronize the fork. Keep proof development in a worktree or submission branch. Use the upstream client to check and batch valid files. [Upstream contributor guide](https://lefttosolve.com/join.txt)
 
-When GitHub rejects a new proof ref or times out creating a PR, first reconcile the published branch and the upstream PR lookup. The existing recovery batch has 21 verified files and remains available on the fork. Its PR creation is still returning HTTP 502. Keep the exact head and verification receipts available in `math-work` so another publisher can resume from them. [Recovery batch and receipts](verification/oma-recovery-20261203)
+When GitHub rejects a new proof ref or times out creating a PR, reconcile the remote branch and PR lookup before retrying. The recovery archive provides the fork heads, checked files, receipts, and prepared PR descriptions. [Resume the recovered batches](verification/oma-recovery-20261203#resume-the-upstream-submissions)
