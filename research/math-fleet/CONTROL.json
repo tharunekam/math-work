@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T08:29:18Z",
-      "op": "heartbeat",
-      "revision": 1008,
-      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
-      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-      "worker": "w04"
-    },
-    {
       "at": "2026-12-03T08:29:55Z",
       "op": "heartbeat",
       "revision": 1009,
@@ -815,9 +807,17 @@
       "run_id": "w07-20261203-54d670a7-a265733-finish",
       "target": "oeis-a292570.R1.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-12-03T10:17:25Z",
+      "op": "record",
+      "revision": 1108,
+      "run_id": "codex-w08-e63cbe13d461-20261203T065809Z-publish-a354457",
+      "target": "oeis-a354457",
+      "worker": "w08"
     }
   ],
-  "revision": 1107,
+  "revision": 1108,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -5962,6 +5962,7 @@
               "receipt_ref": "https://github.com/tharunekam/math-work/blob/bc45167d0bda2d9f2653aa895cf2561bf4e1f6aa/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publication-attempt-20261203T075838Z/attempt-and-reconciliation.json",
               "status": "failed_no_pr_after_reconciliation"
             },
+            "manual_attempts_retired": true,
             "nonce": "67d7b20e904b6698edbb7de1797ef7f7",
             "note": "The unmodified official checker actually accepted existing fork head a3d851ac on 2026-12-03 at 09:07:38 UTC, exit 0. All 104 inputs remained unchanged. The prior P2 accepted execution is preserved. No canonical PR or merge exists in the latest completed reconciliation. A new deterministic branch was created at dc4d24, but its one-file write timed out and the branch remained at the empty upstream base; no new proof commit is claimed. No new PR API attempt followed the unchanged integration 403. The macOS publisher still needs its merged duplicate-check correction installed and exercised before normal automated transfer.",
             "publisher_fix": {
@@ -5984,15 +5985,33 @@
               "pr": "https://github.com/tharunekam/math-work/pull/28",
               "publisher_ready_marker_written": false
             },
+            "publisher_handoff": {
+              "archive_commit": "285cdc986d9d29e6363a9d521a31148c9e72fdee",
+              "canonical_merge_observed": false,
+              "canonical_submission_observed": false,
+              "exact_canonical_head_queries": {
+                "checked_at": "2026-12-03T10:17:25Z",
+                "existing_branch_prs": [],
+                "fresh_branch_prs": []
+              },
+              "installed_copy_verified": false,
+              "marker_blob": "223f97bc2d29d6133ce30eb1b54fe9a6b49782d0",
+              "marker_ref": "https://github.com/tharunekam/math-work/blob/285cdc986d9d29e6363a9d521a31148c9e72fdee/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/publisher-ready.json",
+              "old_client_boundary": "Clients fetching migrated main stop before processing. A process already holding pre-migration main is outside that guarantee.",
+              "publisher_source_sha256": "815a95fc7a5bf331dfefea266cc75be74194f44c14cb92a5a3dfc914ffc9c994",
+              "retirement_merge": "78b83e0d31131e3d0c28477ba7f64a232088b238",
+              "retirement_pr": "https://github.com/tharunekam/math-work/pull/30",
+              "route": "tools/oma_publish.py on authenticated CLI host; fresh canonical checks and all-author occupancy required"
+            },
             "repository": "lefttosolve2/open-math-agents",
             "same_run_proof_and_verdict_commit": "96af676b3b300026a4622a3ebdcef8a3c237d757",
-            "status": "blocked_by_github_transport_and_pending_publisher_handoff",
+            "status": "publisher_handoff_ready_pending_external_execution",
             "submission_head_sha": "a3d851ac1a328e9df0c71d6fa2b1545af716beb1"
           }
         },
         "owner": "w08",
         "stage": "official_checked",
-        "updated_at": "2026-12-03T09:19:58Z"
+        "updated_at": "2026-12-03T10:17:25Z"
       }
     },
     "oeis-a374068": {
@@ -6486,7 +6505,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T10:16:23Z",
+  "updated_at": "2026-12-03T10:17:25Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
