@@ -1,0 +1,3 @@
+# Paused adapter — no registered OMA proof receipt
+
+The exact registered declarations and the main theorem's full type were compared byte-for-byte with `../statement.lean`. The adapter source translates the OMA universal midpoint condition to Jones's canonical short branches and invokes Jones's theorem. It has **not** been compiled end-to-end or accepted by the official OMA checker. The primary shared-runtime attempts timed out acquiring the lock, and retries were stopped by request after the prior verified proof was identified. An isolated helper check, if available, concerns only the C² representative and is not an exact main-theorem verification. The existing external Jones theorem and its Palomar verification should be reported as prior work.
