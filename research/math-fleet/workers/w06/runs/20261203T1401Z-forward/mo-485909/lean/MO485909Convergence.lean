@@ -35,6 +35,12 @@ theorem sequence_energy_tendsto :
       exact hJ _ hj
     · simp
 
+theorem sequence_l2Norm_tendsto :
+    Tendsto (fun n => l2Norm (sequence n)) atTop (𝓝 0) := by
+  have h : Tendsto (fun n => (energy (sequence n)).toReal) atTop (𝓝 (0 : ℝ)) := by
+    simpa using (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp sequence_energy_tendsto
+  simpa only [l2Norm, Real.sqrt_zero] using (Real.continuous_sqrt.tendsto 0).comp h
+
 noncomputable def cutoff (J : ℕ) : Algebra :=
   ⟨fun j => if j < J then 1 else 1 - Matrix.single 0 0 (1 : ℂ),
     memℓp_infty_iff.mpr ⟨1, by
@@ -115,7 +121,7 @@ theorem sequence_bilaterallyAlmostUniformlyZero :
   have hε' : (0 : ℝ≥0∞) < ENNReal.ofReal ε := ENNReal.ofReal_pos.mpr hε
   obtain ⟨J, hJ⟩ := (trace_cutoff_compl_tendsto.eventually (gt_mem_nhds hε')).exists
   refine ⟨cutoff J, cutoff_isStarProjection J, hJ, ?_⟩
-  apply tendsto_congr' ?_ |>.mpr tendsto_const_nhds
+  apply (tendsto_congr' ?_).mpr tendsto_const_nhds
   filter_upwards [cutoff_mul_sequence_eventually_zero J] with n hn
   simp [hn]
 

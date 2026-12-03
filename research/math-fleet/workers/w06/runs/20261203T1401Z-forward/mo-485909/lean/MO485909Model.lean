@@ -1,5 +1,7 @@
 import MO485909Defs
 import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.InnerProductSpace.StarOrder
 import Mathlib.Analysis.Normed.Lp.lpHolder
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.VonNeumannAlgebra.Basic
@@ -281,5 +283,135 @@ theorem trace_normal_strong {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Non
         (lp.evalCLM ℂ ModelFiber 2 j).continuous)
     have hl := hc.continuousAt.tendsto.comp (hSOT x)
     simpa [Function.comp_def, x, v, lp.single_apply_self, Matrix.mulVec_single_one] using hl
+
+theorem blockAction_one : blockAction 1 = 1 := by
+  apply ContinuousLinearMap.ext
+  intro x
+  apply lp.ext
+  funext j
+  change Matrix.toEuclideanCLM (1 : Block j) (x j) = x j
+  simp
+
+theorem blockAction_add (a b : Algebra) :
+    blockAction (a + b) = blockAction a + blockAction b := by
+  apply ContinuousLinearMap.ext
+  intro x
+  apply lp.ext
+  funext j
+  change Matrix.toEuclideanCLM (a j + b j) (x j) = _
+  rw [map_add]
+  rfl
+
+theorem blockAction_sub (a b : Algebra) :
+    blockAction (a - b) = blockAction a - blockAction b := by
+  apply ContinuousLinearMap.ext
+  intro x
+  apply lp.ext
+  funext j
+  change Matrix.toEuclideanCLM (a j - b j) (x j) = _
+  rw [map_sub]
+  rfl
+
+theorem blockAction_smul (c : ℂ) (a : Algebra) : blockAction (c • a) = c • blockAction a := by
+  apply ContinuousLinearMap.ext
+  intro x
+  apply lp.ext
+  funext j
+  change Matrix.toEuclideanCLM (c • a j) (x j) = _
+  rw [map_smul]
+  rfl
+
+theorem single_adjoint_eq_eval (j : ℕ) :
+    (lp.singleContinuousLinearMap ℂ ModelFiber 2 j).adjoint = lp.evalCLM ℂ ModelFiber 2 j := by
+  symm
+  apply (ContinuousLinearMap.eq_adjoint_iff _ _).2
+  intro x v
+  change inner ℂ (x j) v = inner ℂ x (lp.single 2 j v)
+  rw [lp.inner_single_right]
+
+open scoped MatrixOrder in
+theorem blockPositive_iff_operatorPositive (a : Algebra) :
+    BlockPositive a ↔ (blockAction a).IsPositive := by
+  constructor
+  · intro ha
+    choose y hy using fun j => CStarAlgebra.nonneg_iff_eq_star_mul_self.mp (ha j).nonneg
+    let b : Algebra := ⟨y, memℓp_infty ⟨‖a‖ + 1, by
+      rintro _ ⟨j, rfl⟩
+      have hn := lp.norm_apply_le_norm ENNReal.top_ne_zero a j
+      rw [hy j, CStarRing.norm_star_mul_self] at hn
+      nlinarith [norm_nonneg a, sq_nonneg (‖y j‖ - 1)]⟩⟩
+    have hab : a = star b * b := lp.ext (funext hy)
+    rw [hab, blockAction_mul, blockAction_star]
+    exact ContinuousLinearMap.isPositive_adjoint_comp_self _
+  · intro ha j
+    have hc := ha.adjoint_conj (lp.singleContinuousLinearMap ℂ ModelFiber 2 j)
+    rw [single_adjoint_eq_eval] at hc
+    have hcomp : (fiberCompression (blockAction a) j).IsPositive := hc
+    have haction : fiberCompression (blockAction a) j = Matrix.toEuclideanCLM (a j) := by
+      apply ContinuousLinearMap.ext
+      intro v
+      change Matrix.toEuclideanCLM (a j) ((lp.single 2 j v) j) = _
+      rw [lp.single_apply_self]
+    rw [haction] at hcomp
+    obtain ⟨y, hy⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp
+      ((ContinuousLinearMap.nonneg_iff_isPositive _).mpr hcomp)
+    have he := congrArg (fun x => Matrix.toEuclideanCLM.symm x) hy
+    rw [StarAlgEquiv.symm_apply_apply, map_mul, map_star] at he
+    rw [he]
+    exact Matrix.posSemidef_conjTranspose_mul_self _
+
+theorem trace_normal_operatorNet {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
+    (a : ι → Algebra) (b : Algebra) (hmono : Monotone (fun i => blockAction (a i)))
+    (hSOT : ∀ x : ModelHilbert, Tendsto (fun i => blockAction (a i) x) atTop
+      (𝓝 (blockAction b x))) : trace b = ⨆ i, trace (a i) := by
+  apply trace_normal_strong a b _ hSOT
+  intro i l hil
+  rw [blockPositive_iff_operatorPositive, blockAction_sub]
+  exact (ContinuousLinearMap.nonneg_iff_isPositive _).mp (sub_nonneg.mpr (hmono hil))
+
+/-- The explicit concrete von Neumann realization and the faithful normal semifinite
+trace laws for the algebra used in the counterexample. The directed-net test is in
+the Loewner order and the genuine strong operator topology of the representation. -/
+structure ModelCertificate : Prop where
+  image : Set.range blockAction = (operatorModel : Set _)
+  injective : Function.Injective blockAction
+  opNorm (a : Algebra) : ‖blockAction a‖ = ‖a‖
+  unit : blockAction 1 = 1
+  add (a b : Algebra) : blockAction (a + b) = blockAction a + blockAction b
+  smul (c : ℂ) (a : Algebra) : blockAction (c • a) = c • blockAction a
+  mul (a b : Algebra) : blockAction (a * b) = blockAction a * blockAction b
+  adjoint (a : Algebra) : blockAction (star a) = star (blockAction a)
+  positive (a : Algebra) : BlockPositive a ↔ (blockAction a).IsPositive
+  additive {a b : Algebra} : BlockPositive a → BlockPositive b → trace (a+b) = trace a + trace b
+  homogeneous (a : Algebra) (t : ℝ) : 0 ≤ t → trace ((t : ℂ) • a) = ENNReal.ofReal t * trace a
+  tracial (a : Algebra) : trace (star a * a) = trace (a * star a)
+  faithful {a : Algebra} : BlockPositive a → (trace a = 0 ↔ a = 0)
+  normal {ι : Type} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι] (a : ι → Algebra)
+    (b : Algebra) : Monotone (fun i => blockAction (a i)) →
+      (∀ x : ModelHilbert, Tendsto (fun i => blockAction (a i) x) atTop
+        (𝓝 (blockAction b x))) → trace b = ⨆ i, trace (a i)
+  semifinite (a : Algebra) : BlockPositive a →
+    (∀ F : Finset ℕ, BlockPositive (truncateBlocks F a) ∧
+      BlockPositive (a - truncateBlocks F a) ∧ trace (truncateBlocks F a) < ⊤) ∧
+      trace a = ⨆ F : Finset ℕ, trace (truncateBlocks F a)
+
+theorem modelCertificate : ModelCertificate where
+  image := blockAction_range
+  injective := Function.LeftInverse.injective compressionFamily_blockAction
+  opNorm := blockAction_norm
+  unit := blockAction_one
+  add := blockAction_add
+  smul := blockAction_smul
+  mul := blockAction_mul
+  adjoint := blockAction_star
+  positive := blockPositive_iff_operatorPositive
+  additive := trace_add_positive
+  homogeneous := trace_smul_positive
+  tracial := trace_star_mul_eq_mul_star
+  faithful := trace_zero_iff_of_positive
+  normal := trace_normal_operatorNet
+  semifinite a ha := ⟨fun F => ⟨(truncateBlocks_positive ha F).1,
+    (truncateBlocks_positive ha F).2, trace_truncateBlocks_finite F a⟩,
+    trace_eq_iSup_truncateBlocks a⟩
 
 end OMA.S_mo_485909

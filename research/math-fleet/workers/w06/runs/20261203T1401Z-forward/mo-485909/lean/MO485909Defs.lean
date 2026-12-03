@@ -18,6 +18,9 @@ noncomputable def trace (a : Algebra) : ℝ≥0∞ :=
 
 noncomputable def energy (a : Algebra) : ℝ≥0∞ := trace (star a * a)
 
+/-- The noncommutative L2 norm on the trace-finite bounded elements. -/
+noncomputable def l2Norm (a : Algebra) : ℝ := Real.sqrt (energy a).toReal
+
 def BilaterallyAlmostUniformlyZero (x : ℕ → Algebra) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ e : Algebra, IsStarProjection e ∧
     trace (1 - e) < ENNReal.ofReal ε ∧

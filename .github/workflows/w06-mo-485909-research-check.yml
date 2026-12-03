@@ -94,7 +94,7 @@ jobs:
           overall=0
           for name in MO485909Defs MO485909Enumeration MO485909Matrix MO485909Convergence MO485909NonAU MO485909Model; do
             code=0
-            lean -o "$source_dir/$name.olean" "$source_dir/$name.lean" > "$results/$name.log" 2>&1 || code=$?
+            lean --root="$source_dir" -o "$source_dir/$name.olean" "$source_dir/$name.lean" > "$results/$name.log" 2>&1 || code=$?
             cat "$results/$name.log"
             printf '%s %s\n' "$name" "$code" | tee -a "$results/exit-codes.txt"
             if (( code != 0 )); then overall=1; fi
