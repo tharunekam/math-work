@@ -1,8 +1,8 @@
 {
   "target": "oeis-a185046.R2.H1",
-  "stage": "lean_pilot_running",
-  "updated_at": "2026-12-03T11:06:18Z",
-  "proof_complete": false,
+  "stage": "official_checker_running",
+  "updated_at": "2026-12-03T11:55:19.495138+00:00",
+  "proof_complete": true,
   "official_checked": false,
   "claim": {
     "control": "bc726009f0599d3d4e3393e7aebc0527c2817660",
@@ -14,9 +14,9 @@
   "authors": {
     "dense": "/root/w07_next_proof",
     "sieve_soundness": "/root/a292570_symbolic",
-    "lucas": "/root/a185046_lucas"
+    "sparse_gcd": "/root/a185046_lucas"
   },
-  "next_action": "Build exact original R2 prerequisite with genuine Lake artifacts under canonical lock, run one representative packed-sieve kernel pilot, prove dense semantics and sparse Lucas DAG in separate author lanes, integrate and check exact source. Continue upstream merge tracking for both accepted prior targets.",
+  "next_action": "Finish unchanged official checker on exact assembled source; independent nonauthor review binds the same bytes and actual verdict; preserve clean main-based submission and transfer to existing publisher only after accepted evidence. Continue actual merge reconciliation for earlier two targets.",
   "prior_checked_handoffs": [
     {
       "target": "oeis-a265733.R1.H1",
@@ -43,11 +43,48 @@
     "source_sha256": "37f323d87b24283c240072a6b13c3af784a1a227eb760de5f745ae285a5401b9",
     "source_bytes": 308568,
     "scope": "Generic dense and sparse semantics, finite table facts, sampled Lucas rows, final sparse block, one full dense block. Not all H1 cases.",
-    "result": "pending"
+    "result": "failed; exit137, preserved, superseded by bounded checks"
   },
   "prerequisite_build": {
     "exit_code": 0,
     "completed_at": "2026-12-03T11:14:29.546569+00:00",
     "genuine_lake_traces": true
+  },
+  "source_sha256": "a6efbeb54e639be659b9a30ac510c48038b6364e783c4a06c2ecb9d2c2fa37e9",
+  "source_bytes": 488580,
+  "proof_path": "proofs/oeis-a185046.R2.H1.lean",
+  "diagnostics": {
+    "integrated_2": {
+      "exit_code": 137,
+      "receipt": "dense/integrated-2-receipt.json",
+      "accepted": false
+    },
+    "numeric503": {
+      "exit_code": 0,
+      "source_sha256": "ea5d640a50d000d172fbdc23f6d56d6cb67d96619367cd6033c1c1e6b3c7c9b4",
+      "kernel_seconds": 8.69,
+      "max_rss_kib": 1900760,
+      "receipt": "receipts/numeric503-1/resources.json",
+      "scope": "First maximal dense block only"
+    },
+    "full_sparse503": {
+      "exit_code": 0,
+      "source_sha256": "e76db5d96c475f04153697174b8df06a1cd13971dbd878350002289512930a8f",
+      "elapsed_seconds_including_lock": 173.376,
+      "max_rss_kib": 5887712,
+      "receipt": "receipts/tier-full503-1/resources.json",
+      "scope": "All 100661 sparse witnesses,1221 pieces,64 wheel sections",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "official_run": {
+    "run_id": "20261203T115355Z",
+    "state": "queued_or_running",
+    "receipt": "receipts/20261203T115355Z/checker-receipt.json",
+    "wrapper_sha256": "e5aef81b4aefca8761f6dd68780e50e5489702bf7c9731675e27eaf76e50f6bc"
   }
 }

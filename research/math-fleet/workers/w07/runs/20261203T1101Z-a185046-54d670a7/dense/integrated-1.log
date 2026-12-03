@@ -1,0 +1,12 @@
+0.005 canonical shared lock acquired 2026-12-03T11:15:10Z
+214.978 /workspace/scratch/54d670a7c259/active-work/a185046/dense/CombinedPilot.lean:4:4: error: maximum recursion depth has been reached
+214.979 use `set_option maxRecDepth <num>` to increase limit
+214.979 use `set_option diagnostics true` to get diagnostic information
+215.226 /workspace/scratch/54d670a7c259/active-work/a185046/dense/CombinedPilot.lean:108:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'trialDs', which is 'noncomputable'
+215.226 /workspace/scratch/54d670a7c259/active-work/a185046/dense/CombinedPilot.lean:110:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'trialTable', which is 'noncomputable'
+215.226 /workspace/scratch/54d670a7c259/active-work/a185046/dense/CombinedPilot.lean:112:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'denseMask', which is 'noncomputable'
+216.201 A185046.from_blocks (other : ℕ → ℕ)
+216.201   (dense : ∀ (start j : ℕ), (A185046.denseMask start).testBit j = true → A185046.Witness (start + j))
+216.201   (extra : ∀ (start j : ℕ), (other start).testBit j = true → A185046.CubeOrWitness (start + j))
+216.201   (blocks : ∀ (b : Fin 39), A185046.coveredBlock (↑b * A185046.width) (other (↑b * A185046.width)) = true) :
+216.201   OMA.R_oeis_a185046_R2.H1

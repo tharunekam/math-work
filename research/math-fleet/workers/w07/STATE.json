@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T11:06:18Z",
-  "status": "claimed_lean_certificate_development",
+  "updated_at": "2026-12-03T11:55:19.495138+00:00",
+  "status": "official_checker_running",
   "active_run": "w07-20261203-54d670a7-a265733-finish",
   "active_target": "oeis-a185046.R2.H1",
   "control_branch": "math-fleet-control",
@@ -24,22 +24,24 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "stage": "research",
+    "stage": "official_checker_running",
     "target": "oeis-a185046.R2.H1",
-    "proof_complete": false,
+    "proof_complete": true,
     "kernel_checked": false,
     "official_checked": false,
     "scope": "Full registered finite leaf: all2499916 odd noncubes m<=5000001 have prime-cube witnesses. Existing ordinary range verification credited to R2 author; this lane develops a formal Lean certificate.",
     "feasibility_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/feasibility/feasibility-receipt.json",
-    "accepted": false
+    "accepted": false,
+    "proof_sha256": "a6efbeb54e639be659b9a30ac510c48038b6364e783c4a06c2ecb9d2c2fa37e9",
+    "receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/receipts/20261203T115355Z/checker-receipt.json"
   },
-  "next_action": "Build exact original R2 prerequisite with genuine Lake artifacts under canonical lock, run one representative packed-sieve kernel pilot, prove dense semantics and sparse Lucas DAG in separate author lanes, integrate and check exact source. Continue upstream merge tracking for both accepted prior targets.",
+  "next_action": "Finish unchanged official checker on exact assembled source; independent nonauthor review binds the same bytes and actual verdict; preserve clean main-based submission and transfer to existing publisher only after accepted evidence. Continue actual merge reconciliation for earlier two targets.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/progress.json",
   "ownership_fence": {
     "worker_generation": 16,
     "target_generation": 1,
-    "control_head": "bc726009f0599d3d4e3393e7aebc0527c2817660",
-    "heartbeat_at": "2026-12-03T11:01:49Z"
+    "control_head": "60f7c02bc8e66dfbd1ae753bcb2b0d26d0bc026e",
+    "heartbeat_at": "2026-12-03T11:52:58Z"
   },
   "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
   "prior_official_checked_handoff": {
@@ -56,7 +58,8 @@
     "saved_model_configuration_verified": false,
     "research_repository": "tharunekam/math-work",
     "submission_fork": "tharunekam/open-math-agents",
-    "submission_upstream": "lefttosolve2/open-math-agents:main"
+    "submission_upstream": "lefttosolve2/open-math-agents:main",
+    "active_run_policy": "Active maximum-effort research and checking; no new automation created and no schedule substituted for current work."
   },
   "last_run": "w07-20261203-594793f51e18-fresh-root",
   "last_target": "oeis-a292570.R1.H1",

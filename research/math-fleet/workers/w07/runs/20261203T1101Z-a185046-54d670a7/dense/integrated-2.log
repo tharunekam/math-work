@@ -1,0 +1,40 @@
+3.212 canonical exclusive lock acquired 2026-12-03T11:27:17Z
+249.186 A185046.trialDs : List ℕ
+249.267 A185046.coveredBlock (start other : ℕ) : Bool
+250.230 A185046.from_blocks (other : ℕ → ℕ)
+250.231   (dense : ∀ (start j : ℕ), (A185046.denseMask start).testBit j = true → A185046.Witness (start + j))
+250.231   (extra : ∀ (start j : ℕ), (other start).testBit j = true → A185046.CubeOrWitness (start + j))
+250.231   (blocks : ∀ (b : Fin 39), A185046.coveredBlock (↑b * A185046.width) (other (↑b * A185046.width)) = true) :
+250.231   OMA.R_oeis_a185046_R2.H1
+251.649 type checking took 4.19s
+252.708 A185046.generatedChunk0 : [trialChunk0].flatten = List.filter smallSurvivor (List.range' 2 311)
+252.708 type checking took 4.87s
+252.708 type checking took 5.9s
+253.361 type checking took 6.56s
+255.018 type checking took 7.24s
+255.021 type checking took 8.19s
+256.760 type checking took 8.93s
+257.713 type checking took 9.69s
+258.406 A185046.generatedChunk7 : [trialChunk7].flatten = List.filter smallSurvivor (List.range' 3169 504)
+258.406 type checking took 10.9s
+259.577 type checking took 11.6s
+260.438 type checking took 12.7s
+261.176 type checking took 13.6s
+262.066 type checking took 14.3s
+262.770 type checking took 15.2s
+263.529 type checking took 15.9s
+264.381 type checking took 16.7s
+265.214 A185046.generatedChunk15 : [trialChunk15].flatten = List.filter smallSurvivor (List.range' 7573 594)
+265.214 type checking took 17.5s
+266.240 type checking took 18.4s
+267.139 type checking took 19.4s
+268.075 type checking took 20.3s
+268.086 type checking took 21.2s
+269.878 type checking took 22.4s
+270.700 type checking took 23s
+270.955 type checking took 23.8s
+270.961 A185046.generatedChunk23 : [trialChunk23].flatten = List.filter smallSurvivor (List.range' 12329 582)
+270.961 type checking took 24.1s
+271.078 A185046.trialDs_generated : trialDs = List.filter smallSurvivor (List.range' 2 13122)
+305.857 A185046.densePSpec (p : ℕ) : p ∈ densePs → Nat.Prime p ∧ Odd p ∧ p ≤ 701
+306.062 A185046.cubeMask_sound {start j : ℕ} (h : (A185046.cubeMask start).testBit j = true) : ∃ c, 2 * (start + j) + 1 = c ^ 3

@@ -1,0 +1,16 @@
+4.294 canonical exclusive lock acquired 2026-12-03T11:42:52Z
+7.505 A185GCD.ranged_prime {n c : ℕ} (hn : 1 < n) (hc : 0 < c) (hu : n < (15360 * c) ^ 2)
+7.505   (hg : ∀ (s : ℕ), s < c → n.Coprime (sectionProduct s)) : Nat.Prime n
+7.537 A185GCD.scan_join {f : ℕ → Bool} {s a b : ℕ} (ha : scan f s a = true) (hb : scan f (s + a) b = true) :
+7.537   scan f s (a + b) = true
+7.538 A185GCD.primeAt (n : ℕ) : ℕ
+7.584 A185GCD.pieceChunk15 : List ℕ
+7.631 A185GCD.pieceChunk31 : List ℕ
+7.661 A185GCD.pieces (k : ℕ) : List ℕ
+7.696 A185GCD.common : ℕ
+7.731 A185GCD.qList_dvd {k w : ℕ} {ws : List ℕ} (hw : w ∈ ws) : qOf k w ∣ qList (low k w) k ws
+8.100 A185GCD.sound_if (hok : ∀ (k : ℕ), k < 1221 → blockOK k = true) (hg : ∀ (s : ℕ), s < 64 → sectionOK s = true)
+8.100   {start width j : ℕ} (hm : (mask start width).testBit j = true) :
+8.100   ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ 2 * (start + j) + 1 + 2 * q = p ^ 3
+8.100 A185GCD.test_section : sectionOK 0 = true
+8.102 A185GCD.test_blocks : scan blockOK 0 16 = true
