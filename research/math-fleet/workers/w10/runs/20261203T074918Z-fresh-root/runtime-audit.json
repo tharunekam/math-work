@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_type": "runtime_capability_audit",
+  "recorded_at_utc": "2026-12-03T07:50:02+00:00",
+  "workspace": "/workspace/scratch/71932e91bba4",
+  "platform": "Linux x86_64",
+  "checker_executed": false,
+  "lean_verdict": null,
+  "status": "supported full runtime exceeds currently available disk",
+  "revisions": {
+    "math_work_main": "fb362540d3ec4e5f9f2559013801c1d26dea950c",
+    "math_fleet_control_when_read": "c3b19868a9d3a9147c0218b270a372e73481da9a",
+    "bootstrap_git_blob": "ac14b08a36ee25d49401ac94c51da288388eadaa",
+    "official_checker": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+    "checker_git_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+    "lint_git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "compiler_asset_sha256_from_audited_bootstrap": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "audited_bootstrap_old_checker": "997e250e2ff63427d0b364ed986f2ab40a5562c9"
+  },
+  "disk": {
+    "command": "df -B1 .",
+    "total_bytes": 20957446144,
+    "available_bytes": 4961259520,
+    "upstream_documentation": "VERIFY.md, section 1: about 10 GB of disk"
+  },
+  "tools": {
+    "lean": null,
+    "lake": null,
+    "elan": null,
+    "docker": null,
+    "podman": null,
+    "git": "/usr/local/bin/git",
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "curl": "/usr/bin/curl",
+    "zstd": "/usr/bin/zstd",
+    "tar": "/usr/bin/tar",
+    "gh": "/usr/bin/gh"
+  },
+  "observations": [
+    {
+      "command": "git -C upstream show HEAD:data/catalog.json; git -C lean-runtime/lean-fc show FETCH_HEAD:lean-toolchain; git -C lean-runtime/lean-fc show FETCH_HEAD:lake-manifest.json",
+      "result": "Catalog pin, formal checkout, toolchain and Mathlib package revision agree with the recorded revisions."
+    },
+    {
+      "command": "git -C lean-runtime/lean-fc show FETCH_HEAD:FormalConjecturesUtil.lean",
+      "result": "public import Mathlib; three of the four verification/upstream-inputs-20261203 statements directly import Mathlib. A selective cache request for those modules still requires the Mathlib root dependency closure."
+    },
+    {
+      "command": "command -v lean lake elan; check common /opt, /usr, /root/.elan, /home/agent/.elan runtime locations",
+      "result": "No accessible preinstalled Lean, Lake, Elan or pinned project cache was identified."
+    },
+    {
+      "command": "curl -IL --connect-timeout 5 --max-time 12 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+      "result": "Initial redirect follow-up timed out. Retry HTTP 200, 1 redirect, 7.989379 seconds. No compiler artifact was downloaded for installation. A subsequent HEAD reported Content-Length 570405234 bytes for the compressed archive."
+    },
+    {
+      "command": "curl -I --connect-timeout 5 --max-time 12 https://lakecache.blob.core.windows.net/mathlib4-master",
+      "result": "Initial contact with cache host timed out. Retry bare master container HTTP 404, 3.863908 seconds. This verifies host connectivity only, not individual cache objects."
+    },
+    {
+      "command": "git ls-tree -r --name-only <ref> -- .github/workflows (main, live control, planner, all 10 workers and 9 verification refs; publisher automation and setup branches also inspected)",
+      "result": "main and most workers contain the digest-fixed A354457 checker; control/planner and w07 contain the coordinator planner. w10 additionally contains two Green14 recovery-only workflows fixed to older checker 5c704243. No general new-candidate service identified on the inspected refs."
+    }
+  ],
+  "workflow_template": {
+    "path": "candidate-check.yml.in",
+    "local_validation": "Sample substitutions, YAML parse, Bash syntax checks for each run block, pin/trigger/permissions assertions. No hosted run, container run or Lean check."
+  },
+  "remote_mutations": []
+}
