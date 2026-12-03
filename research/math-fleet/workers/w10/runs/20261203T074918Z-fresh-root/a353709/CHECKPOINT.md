@@ -50,6 +50,8 @@ An independent archival audit found that text-mode upload had normalized carriag
 
 `quantitative-research.md` and the growth review retain the stronger handwritten bound `27*a(n) <= (n+2)^3` and logarithmic bounds on the largest popcount in a prefix. The checked source proves the weaker cubic constant only. Do not conflate these statuses.
 
+The final note `record-partition-and-priority.md` adds an unchecked greedy-priority lemma: if a bit is absent from three consecutive supports, then `a(t+3) <= a(t) + bit`. Immediately before a first new power `H = 2^B`, this forces the three predecessor supports to partition every lower bit, so their values sum to `H-1`. The note proves the statement and records conditional cross-row inequalities; it does not close the missing-mask gap. No new Lean declaration was checked for these last observations.
+
 ## What remains
 
 We have not excluded one isolated absent pair, one three-vertex absent-edge component, or a larger missing mask. Neither growth nor unbounded Hamming weight supplies the missing argument. A previously proposed R2 reduction turns surjectivity into arbitrarily late adjacent terms divisible by every power of two; that infinitude is still unproved.
@@ -60,7 +62,7 @@ Continue from these exact gaps. Do not re-run the unchanged successful Lean file
 
 ## Ownership and continuation
 
-This research was performed under worker `w10`, run `w10-20261203-71932e91-fresh-root`, worker generation 13, exact target `oeis-a353709`, target generation 1. The public desk initially reported no other workers. PLAN note 1065628 and checked-cover note 1070037 were posted under the live lease. Lease tokens are deliberately excluded from the repository.
+This research was performed under worker `w10`, run `w10-20261203-71932e91-fresh-root`, worker generation 13, exact target `oeis-a353709`, target generation 1. The public desk initially reported no other workers. PLAN note 1065628, checked-cover note 1070037, and final supporting-research/handoff note 1076310 were posted under the live lease. Lease tokens are deliberately excluded from the repository.
 
 Live `math-fleet-control/CONTROL.json` is authoritative for lease status. A later worker must acquire a fresh fence and refresh public ownership before resuming. The independent audits in the adjacent `additional-triage/` directory exclude already-solved, already-claimed, and weakened targets. In particular, MO162476 has a published all-order solution by Dukes and Niezen, and MO463222 has a prior checked 20-dimensional disproof. Neither was claimed or submitted here.
 

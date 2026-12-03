@@ -2,13 +2,13 @@
   "active_run": {
     "run_id": "w10-20261203-71932e91-fresh-root",
     "worker_generation": 13,
-    "target": "oeis-a353709",
+    "target": "mo-238755",
     "acquisition_commit": "526b64e03f4e86acd079114f3db3e841145c5b62",
-    "heartbeat_commit": "92cecb9d2e44e84527fb18ffadb00d3e0d40f657",
+    "heartbeat_commit": "37bcacb8ff50434e9b5a876642c5dabbfbeb5e7a",
     "target_generation": 1,
-    "target_acquisition_commit": "44ddb79cf5ee8da635ec9bfa28b1f76d368e8658"
+    "target_acquisition_commit": "37bcacb8ff50434e9b5a876642c5dabbfbeb5e7a"
   },
-  "active_target": "oeis-a353709",
+  "active_target": "mo-238755",
   "control_branch": "math-fleet-control",
   "current_color_cover_work": {
     "R2_H2_solved": false,
@@ -1919,7 +1919,7 @@
     "target_generation": 1,
     "publication_checkpoint": "Research complete; release this same fence after publication is verified."
   },
-  "next_action": "Continue to seek a faithful full-root proof or disproof after current ownership and prior-art checks. A353709 has four checked supporting declarations, but unconditional surjectivity is still unresolved. Preserve exact checker artifacts and do not submit supporting work as a complete root solution.",
+  "next_action": "Formalize the complete MO238755 counterexample with the determinant-one metric and boundary shear; independent full mathematical audit passed. Check each disjoint Lean component, integrate exact OMA.disproof, run the unchanged official checker, then prepare a clean upstream batch submission. No Lean acceptance or upstream merge exists for this target yet.",
   "older_run_history": [
     {
       "completed_at": "2026-11-30T01:35:50.706Z",
@@ -2031,8 +2031,8 @@
     "worker_id": "w10"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "active_full_root_research",
-  "updated_at": "2026-12-03T10:02:36.454659+00:00",
+  "status": "active_full_root_counterexample_formalization",
+  "updated_at": "2026-12-03T10:22:00.712916+00:00",
   "worker_id": "w10",
   "latest_e472_prefix_research": {
     "target": "Erdos472.erdos_472.R1.H2",
@@ -2304,7 +2304,7 @@
   },
   "latest_a353709_research": {
     "path": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709",
-    "status": "research_only",
+    "status": "archived_supporting_research_root_unresolved",
     "full_solution": false,
     "public_note": 1065628,
     "new_lemma_candidates": [
@@ -2332,13 +2332,46 @@
     "remaining_obstruction": "No proof excluding isolated absent two-bit edges, three-vertex absent-edge components, or missing masks with more bits.",
     "duplicate_audit": "Batch first filter excluded 302 of 590 canonical-unproved w10 MO roots; several additional exact submissions were found via public notes/PR history. Neither MO162476 nor MO463222 was claimed.",
     "archival_audit": {
-      "status": "repair_staged",
+      "status": "verified",
       "scope": "original byte preservation, no compiler rerun",
       "audit_path": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/verification/ARCHIVAL_AUDIT.md",
       "raw_artifact_zips_added": 4,
       "cache_logs_restored": 3,
-      "checked_source_unchanged": true
+      "checked_source_unchanged": true,
+      "repair_commit": "f51d6c46f0c42e44a66b210c1eedcd30369ceb10",
+      "readback_receipt": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/verification/post-repair-readback.json"
     },
-    "checkpoint_path": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/CHECKPOINT.md"
+    "checkpoint_path": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/CHECKPOINT.md",
+    "last_public_note": 1076310,
+    "final_handwritten_note": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/a353709/record-partition-and-priority.md",
+    "public_released": true,
+    "control_release_commit": "9ddf0655c0225443d51c10954a5bed602d4cae34"
+  },
+  "latest_mo238755_research": {
+    "path": "research/math-fleet/workers/w10/runs/20261203T074918Z-fresh-root/mo238755",
+    "target": "mo-238755",
+    "status": "full_mathematical_counterexample_formalization_in_progress",
+    "mathematical_proof_complete": true,
+    "independent_mathematical_audit_passed": true,
+    "full_root_lean_checked": false,
+    "official_checker_accepted": false,
+    "upstream_pr": null,
+    "upstream_merged": false,
+    "cash_prize_verified": false,
+    "claim_control_commit": "37bcacb8ff50434e9b5a876642c5dabbfbeb5e7a",
+    "public_role": "lead",
+    "public_others_at_claim": 0,
+    "public_plan_note": 1076899,
+    "canonical_statement_blob": "84bedaf564ebf24bd471ca6b1e8c10fd9d7759fd",
+    "canonical_statement_sha256": "203232eefcd8f0e2b8ee461ed326515146342e873e057d03efc1de82aabcd8cf",
+    "source_pin": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+    "fresh_main_same_statement": "3367b3d3987524946cdcfd8291e66268141246e6",
+    "contribution": "Boundary-compatible adaptation of classical Jin–Kazdan rank-drop construction; not a claim that rank drop itself is new",
+    "components": {
+      "profile": "fleet_review_audit",
+      "metric_and_divergence": "prize_target_scout",
+      "boundary_and_positive_measure": "lean_runtime",
+      "integration_and_checker": "root"
+    }
   }
 }
