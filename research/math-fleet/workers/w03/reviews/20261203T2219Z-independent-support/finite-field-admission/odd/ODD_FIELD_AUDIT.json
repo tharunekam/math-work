@@ -1,0 +1,146 @@
+{
+  "run_utc": "2026-12-03T22:17:18.411797+00:00",
+  "scope": "MO 230767 finite sanity check only, m=n=2, R prime, no Lean proof or claim.",
+  "exhaustiveness": "Scaling by the inverse of any nonzero vector normalizes W to contain 1 and preserves the decomposition property. Such W correspond to projective lines in K/Fp. A scalar copy of S containing 1 equals S. Each run enumerates all pivot-normalized projective lines in three dimensions.",
+  "model_checks": [
+    "For each quartic, explicit monic linear and quadratic trial division excluded all factors.",
+    "Separately, powers of a certified generator visited every nonzero residue exactly once then returned to one. Primitive exponents are precisely those coprime to p^4-1.",
+    "For every (normalized plane, primitive element), direct determinant of [1,u,theta,theta*u] and the multiplicative ratio set of W\\{0} agreed.",
+    "The quadratic subfield is the p\u00b2-element solution set of x^(p\u00b2)=x, checked using the full multiplicative cycle."
+  ],
+  "results": {
+    "3": {
+      "irreducible_quartic_low_to_high": [
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "generator": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "normalized_spaces": 13,
+      "primitive_elements": 32,
+      "all_pairs": 416,
+      "survivors": [
+        {
+          "u": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "invariant_primitive_failures": 0,
+          "is_quadratic_subfield": true,
+          "first_failing_primitive": null
+        }
+      ],
+      "per_plane_receipt_sha256": "88a0835d3e563f4b420631bb6389d63cf4395aba1944410fc38767f9e0ea7587"
+    },
+    "5": {
+      "irreducible_quartic_low_to_high": [
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "generator": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "normalized_spaces": 31,
+      "primitive_elements": 192,
+      "all_pairs": 5952,
+      "survivors": [
+        {
+          "u": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "invariant_primitive_failures": 0,
+          "is_quadratic_subfield": true,
+          "first_failing_primitive": null
+        }
+      ],
+      "per_plane_receipt_sha256": "d1d2df6ccd9ab4dcd3c5fe6553d47a623f1c98b06c769fa83d7481a64f0d14c3"
+    },
+    "7": {
+      "irreducible_quartic_low_to_high": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "generator": [
+        6,
+        1,
+        0,
+        0
+      ],
+      "normalized_spaces": 57,
+      "primitive_elements": 640,
+      "all_pairs": 36480,
+      "survivors": [
+        {
+          "u": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "invariant_primitive_failures": 0,
+          "is_quadratic_subfield": true,
+          "first_failing_primitive": null
+        }
+      ],
+      "per_plane_receipt_sha256": "ed258f6ed9154a386901cc699550e3a30975add1b7300fd534ea1a533001128e"
+    },
+    "11": {
+      "irreducible_quartic_low_to_high": [
+        4,
+        0,
+        0,
+        1,
+        1
+      ],
+      "generator": [
+        9,
+        1,
+        0,
+        0
+      ],
+      "normalized_spaces": 133,
+      "primitive_elements": 3840,
+      "all_pairs": 510720,
+      "survivors": [
+        {
+          "u": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "invariant_primitive_failures": 0,
+          "is_quadratic_subfield": true,
+          "first_failing_primitive": null
+        }
+      ],
+      "per_plane_receipt_sha256": "6aa5a07364a4f5a1147d93ab28931365f118df52b14597fc556e35dba821dde4"
+    }
+  },
+  "total_pairs": 553568,
+  "code": "check_quartic.py",
+  "code_sha256": "05c7e97b21ab8fd1956ca9b030c49985f1b44e07e086d8f808c3f6b870a722f7",
+  "reproduce": "python check_quartic.py 3 5 7 11",
+  "conclusion": "Only F_(p\u00b2) survives for these four primes. This neither proves the universal statement nor produces a counterexample."
+}
