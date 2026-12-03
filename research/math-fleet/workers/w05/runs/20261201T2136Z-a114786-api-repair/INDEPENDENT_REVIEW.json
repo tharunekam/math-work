@@ -1,0 +1,41 @@
+{
+  "status": "PASS_for_independent_ordinary_and_static_review",
+  "reviewer": "proof_recovery_review",
+  "target": "oeis-a114786.R1.H1",
+  "source_sha256": "cec0af8c473ffe697cdfeccd921b21c0efd764752a5f3aade107a8512573534a",
+  "source_bytes": 191671,
+  "source_git_blob": "18b4df4d6db0a3e415bb411df234f23d0d44d838",
+  "original_sha256": "3ee08f92b70a90178b92c3732eb649b418b752b3f5d6800d0c810e69e85ef2dd",
+  "certificate_count": 278,
+  "factor_dependency_edges": 1013,
+  "witness_rows": 97,
+  "exact_parameter_and_factor_tables_preserved": true,
+  "original_index_lemmas_and_witness_table_byte_identical": true,
+  "independent_modular_criteria": "Each factorization equals n-1, every base prime is proven earlier or by trial division below1000, a^(n-1)=1 mod n, and all a^((n-1)/q) are nonone mod n.",
+  "ordinary_bridge_review": [
+    "List induction: prime divisibility of a product selects one power; prime divisibility of that power selects its base; primality of the listed base identifies the divisor.",
+    "Full product identity p-1 converts every prime divisor of p-1 to a listed prime. Each listed nonone power then supplies the universal hypothesis of the pinned lucas_primality theorem.",
+    "No omitted or assumed primes, additional primality hypotheses, target weakening, or imported unproved mathematical lemma was introduced.",
+    "Pinned ReduceModChar uses evalNatPowMod with binary exponentiation and proof-producing arithmetic; decidability is used only after the modular power reduces, or for finite product/count/prefix computations."
+  ],
+  "pinned_api_review": {
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lucas_primality_blob": "880263d3340a62ecb12beeb93c34a73313bcc026",
+    "reduce_mod_char_blob": "115eed60892f8414f479d2c95310d2ba004cea26",
+    "Lean_List_Lemmas_blob": "519a54b75079a3acb036a212f7303f8d497ecba1",
+    "Lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "signatures_checked": [
+      "lucas_primality",
+      "Nat.prime_dvd_prime_iff_eq",
+      "Nat.Prime.dvd_mul",
+      "Nat.Prime.dvd_of_dvd_pow",
+      "List.mem_cons_self (implicit arguments)",
+      "List.mem_cons_of_mem (explicit head)",
+      "reduce_mod_char"
+    ]
+  },
+  "kernel_compiled": false,
+  "official_checked": false,
+  "remaining": "Run the unchanged real checker against the exact corrected source and original statement; repair any actual elaboration diagnostics and independently bind the final receipt before submission.",
+  "all_278_original_factor_prime_proof_blocks_byte_identical": true
+}

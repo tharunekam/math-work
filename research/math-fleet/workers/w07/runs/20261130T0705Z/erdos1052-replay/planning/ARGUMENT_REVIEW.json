@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent-mathematical-source-reviewer",
+  "result": "PASS_ORDINARY_ARGUMENT_ONLY",
+  "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+  "source_reduction_git_blob": "39c3b79102e2499a996e5e54c6b69e6782e95088",
+  "source_reduction_sha256": "33ce53c3de1c434b848edb8def0213e5f8ece9f97e6b0a810a2171c0adee0ceb",
+  "controller_argument_review_sha256": "6fd7cc684d7742680e4b2f2e706d0112804114110d559fc539a21b671e65151b",
+  "checks": [
+    {
+      "name": "exact quantifiers",
+      "finding": "Arbitrary natural D,x,L and finite S are retained, with precisely the original positivity, support and balance premises."
+    },
+    {
+      "name": "support inclusion only",
+      "finding": "A prime divisor of x not dividing D must divide a prime member of S, hence equals that member; the filtered prime support is not asserted equal to S."
+    },
+    {
+      "name": "maximum avoids successor factors",
+      "finding": "For q=max S, hypothetical q dividing p+1 combines with 2 dividing p+1 and q prime greater than 2 to give 2*q dividing p+1. Then 2*q <= p+1 <= q+1 contradicts q>2."
+    },
+    {
+      "name": "pivot identification",
+      "finding": "The largest member q divides the support product; balance and primality force q dividing x because q divides no successor factor. Membership in the filtered set and the preceding subset inclusion give sup equal to q."
+    },
+    {
+      "name": "exact natural quotient",
+      "finding": "q dividing x gives q*(x/q)=x. Splitting both products at q and cancelling nonzero q yields the balance for y=x+x/q and S.erase q. Positivity of x implies x/q>0 and x<y."
+    },
+    {
+      "name": "strict deficit from erased induction",
+      "finding": "The generalized erased-support hypothesis applied to y and threshold q gives y<=D at iteration zero: equality for card zero, strict inequality for positive card. Thus x<y<=D."
+    },
+    {
+      "name": "fixed point",
+      "finding": "Empty support gives x=D; every prime factor of D divides D, so the filtered set is empty, its supremum is zero, and advance fixes (D,L) for arbitrary L."
+    },
+    {
+      "name": "cardinal and iteration endpoints",
+      "finding": "The identity card(S.erase q)+1=card S and the unprimed successor-iterate formula shift every k>=card S to the erased terminal clause. Strict j<card S splits into j=0 and j=n+1 with n<card(S.erase q)."
+    },
+    {
+      "name": "scope",
+      "finding": "No added D positivity, primality of x or distinct-factor multiplicity condition is needed; no parent conjecture or sibling H2 is assumed. H3 remains open."
+    }
+  ],
+  "candidate_source_review": "pending actual frozen authored bytes",
+  "Lean_compilation": "not claimed",
+  "remote_mutations_performed": false
+}

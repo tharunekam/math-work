@@ -1,0 +1,64 @@
+{
+  "status": "PASS_independent_universal_mathematical_review_and_fixed_certificate_check_not_Lean",
+  "reviewer": "/root/exact_target",
+  "reviewed_note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SMALL_PRIME_LOCAL_GOVERNOR_SHARPNESS.md",
+    "sha256": "b7185c3032a59accf871abf0d6932904da092b816fd425e13260d1bce0ef3892",
+    "bytes": 9507
+  },
+  "example": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SMALL_PRIME_LOCAL_GOVERNOR_SHARPNESS_EXAMPLE.json",
+    "sha256": "9f760a747fbe7726d62ba89804abb6a19e7bfb7e25a512b4ac007ee6438c65dd",
+    "bytes": 5392
+  },
+  "frozen_dependencies": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_BOUND.md",
+      "sha256": "030e3e1fe91b521e6de77f264c6e7125b6d0b0823e3951893051f1ace570b95b",
+      "bytes": 14165
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SMALL_PRIME_GROWTH_EXACT_CERTIFICATES.json",
+      "sha256": "6a44ff7858084c6782ccbbb4d9cc1b908d2a1019098240ca90c2493cf6a0f8ac",
+      "bytes": 41596
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/EXACT_SMALL_PRIME_WINDOW_COUNT.md",
+      "sha256": "2596a9d7673e7e7f0015ead81dd80e8f06e732ca80b7c34ff6ed83e64475ba3c",
+      "bytes": 8848
+    }
+  ],
+  "mathematical_checks": {
+    "family_definition": "For H={17^e*q : e>=2, q positive 17-unit, V17(q)=e}, exponent and quotient are uniquely determined by n. Scaling by 17^e leaves the carry count unchanged, so the first term is exactly paid.",
+    "window_cost_and_all_seventeen_tests": "Only offsets0 and17 are divisible by17. Their exact valuations are e and1, so the whole cost is e+1. At offset17 the stripped quotient 17^(e-1)*q-1 ends in e-1 digits16, yielding at least e-1>=1 carries. Every other shifted denominator has17-valuation0.",
+    "explicit_infinite_local_family": "q=17^e-1 has exactly e digits16 and therefore e carries; it supplies a distinct endpoint for each e>=2. This subfamily alone is not used for the claimed power-order count.",
+    "exact_word_bijection": "At ambient height17^d, each unit word of cost d, length t and carry count k>=2 gives e=k=d-t and n=17^e*q. Conversely an H endpoint below17^d has t=d-e>=1 and a unique padded quotient of that length. The unit condition makes the exponent exact, preventing collisions between lengths.",
+    "removed_word_counts": "The excluded k=0 and k=1 words are U_d(0) and U_(d-1)(1). For each fixed carry pattern the initial unit digit has8 choices and each later transition at most9. Thus the claimed bounds8*9^(d-1) and8*(d-1)*9^(d-2) hold, including d=2.",
+    "positive_recurrence_and_interpolation": "The reviewed recurrence gives a17(d)=Theta(lambda^d), lambda=4+sqrt33>9. Removing O(d*9^d) preserves that order. H is a single globally defined set, so monotonic bounds between adjacent powers17 extend the count to Theta(X^sigma) at arbitrary heights.",
+    "other_small_primes_removed": "For each of six primes r<17 and19 fixed shifts, m=n-j is a positive injective translate bounded by X. The reviewed single-term failure bound is O(X^sigma_r); each sigma_r<.803<sigma17. A finite union removes only o(X^sigma17), with no independence assumption.",
+    "matching_upper_bound": "The surviving filtered endpoints are contained in the unrestricted17-window failure set, which has the reviewed O(X^sigma17) bound. Together with the surviving H subset this proves the stated Theta count.",
+    "unrestricted_dominance_and_union_budget": "0<=B19-F17<=sum_(r<17) F_r=O(X^tau), with tau<sigma17 and F17=Theta(X^sigma17). The union-budget cap is eventually inactive because the sum is o(X). Consequently U19~F17~B19; this is an unrestricted asymptotic, not a conditioned governor-run assertion.",
+    "scope_and_alignment": "The filter tests only primes<19. No all-prime governor-run lower bound is inferred. The displayed example fails a2153 governor test at n-1. H has n=0 mod17, while actual R4 alignment has n=-1 mod17, so this family is excluded from that progression."
+  },
+  "independent_arithmetic": {
+    "method": "Forward base-p digit carries and direct factor valuations; no author code imported.",
+    "fixed_example_prime_shift_pairs_checked": 133,
+    "example_endpoint": 43061,
+    "example_p17_window_cost": 3,
+    "example_p17_payment": 2,
+    "fixed_two_digit_words_checked": 72,
+    "words_passing_all_small_prime_local_tests": 12,
+    "large_prime2153_trial_division_passed": true,
+    "offset1_at2153_cost": 1,
+    "offset1_at2153_payment": 0,
+    "broad_endpoint_search_performed": false,
+    "earlier_large_height_count_audits_repeated": false
+  },
+  "blocking_findings": [],
+  "source_changes_requested": [],
+  "compiler_invoked": false,
+  "all_prime_governor_claim": false,
+  "actual_R4_endpoint_claim": false,
+  "catalog_closure_claimed": false,
+  "originality_claimed": false
+}

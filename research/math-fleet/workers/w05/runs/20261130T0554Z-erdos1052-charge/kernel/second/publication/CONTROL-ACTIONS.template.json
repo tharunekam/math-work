@@ -1,0 +1,100 @@
+{
+  "templates_only": true,
+  "record_official_checked": {
+    "worker": "w05",
+    "run_id": "<current-w05-run-id-from-live-control>",
+    "worker_generation": 5,
+    "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+    "target_generation": 1,
+    "now": "<fresh-UTC-timestamp-for-this-action>",
+    "op": "record",
+    "stage": "official_checked",
+    "evidence": {
+      "artifact": {
+        "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+        "kind": "exact_target_proof",
+        "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+        "head_sha": "<40-hex-clean-candidate-commit>",
+        "proof_sha256": "<64-hex-exact-proof-sha256>"
+      },
+      "kernel": {
+        "proof_sha256": "<64-hex-exact-proof-sha256>",
+        "exit_code": 0,
+        "statement_guard": true,
+        "sorry_ax": false,
+        "axioms": [
+          "<replace-with-actual-allowed-axioms-from-final-proof>"
+        ],
+        "report_ref": "<durable-exact-root-guard-and-axiom-report>"
+      },
+      "official_local": {
+        "verdict": "accepted",
+        "proof_sha256": "<64-hex-exact-proof-sha256>",
+        "head_sha": "<40-hex-clean-candidate-commit>",
+        "checker_revision": "<40-hex-revalidated-official-checker-revision>",
+        "report_ref": "<durable-verdict-and-exit-evidence>"
+      },
+      "independent_review": {
+        "reviewer_id": "<actual-independent-final-byte-reviewer>",
+        "verdict": "pass",
+        "proof_sha256": "<64-hex-exact-proof-sha256>",
+        "report_ref": "<durable-independent-final-hash-review>"
+      }
+    }
+  },
+  "authorize_publish": {
+    "worker": "w05",
+    "run_id": "<current-w05-run-id-from-live-control>",
+    "worker_generation": 5,
+    "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+    "target_generation": 1,
+    "now": "<fresh-UTC-timestamp-for-this-action>",
+    "op": "authorize_publish",
+    "publish_nonce": "<same-new-random-publication-nonce-at-least-16-characters>"
+  },
+  "record_submitted": {
+    "worker": "w05",
+    "run_id": "<current-w05-run-id-from-live-control>",
+    "worker_generation": 5,
+    "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+    "target_generation": 1,
+    "now": "<fresh-UTC-timestamp-for-this-action>",
+    "op": "record",
+    "stage": "submitted",
+    "publish_nonce": "<same-new-random-publication-nonce-at-least-16-characters>",
+    "evidence": {
+      "submission": {
+        "pr_url": "https://github.com/tharunekam/open-math-agents/pull/<verified-number>",
+        "head_sha": "<40-hex-clean-candidate-commit>",
+        "proof_sha256": "<64-hex-exact-proof-sha256>",
+        "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2.lean"
+      }
+    }
+  },
+  "observe_acceptance": {
+    "worker": "w05",
+    "run_id": "<current-w05-run-id-from-live-control>",
+    "worker_generation": 5,
+    "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+    "target_generation": 1,
+    "now": "<fresh-UTC-timestamp-for-this-action>",
+    "op": "observe_acceptance",
+    "observed_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+    "official_ci": {
+      "conclusion": "success",
+      "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/<verified-run-id>",
+      "head_sha": "<40-hex-clean-candidate-commit>",
+      "proof_sha256": "<64-hex-exact-proof-sha256>"
+    },
+    "merge": {
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/<verified-number>",
+      "head_sha": "<40-hex-clean-candidate-commit>",
+      "proof_sha256": "<64-hex-exact-proof-sha256>",
+      "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+      "merged": true,
+      "merge_commit_sha": "<actual-40-hex-merge-commit>"
+    }
+  },
+  "authorized_repository": "tharunekam/open-math-agents",
+  "application_condition": "Use the publication actions only after live CONTROL validates exact PR and CI URLs in the authorized repository, the prerequisite is present on the proof PR base, and the official evidence is complete."
+}

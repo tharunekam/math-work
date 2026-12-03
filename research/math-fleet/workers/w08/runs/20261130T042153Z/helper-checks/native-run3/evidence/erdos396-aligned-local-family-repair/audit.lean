@@ -1,0 +1,2 @@
+#print axioms _root_.Research.Erdos396.AlignedLocalThresholdFamily.arbitrary_height
+#print axioms _root_.Research.Erdos396.AlignedLocalThresholdFamily.Guards.arbitrary_height

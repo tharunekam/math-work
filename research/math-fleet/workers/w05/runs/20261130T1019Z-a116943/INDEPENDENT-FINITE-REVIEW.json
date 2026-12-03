@@ -1,0 +1,96 @@
+{
+  "result": "independent source and arithmetic review passed",
+  "target": "oeis-a116943.R1.H1",
+  "reviewer": "max_catalog_known",
+  "kernel_execution_by_reviewer": false,
+  "repository": "tharunekam/open-math-agents",
+  "dependency_reference_commit": "dc41089032e09b370103c4aabf60dfb22846629a",
+  "submitted_file": {
+    "path": "proofs/oeis-a116943.R1.H1.lean",
+    "sha256": "c65e2641f992e7dfdf8b5e913aa735e8be1b081e40f934d431e2680ef1aff144",
+    "git_blob": "bd22a3ebf071dd9573172dbe957852c5b2d7c3c7",
+    "bytes": 1624
+  },
+  "imported_git_blobs": {
+    "reductions/oeis-a116943.R1.lean": "c72e5d8d4a2333e579f0ba8f8e1192a4c51c348e",
+    "statements/oeis-a116943.lean": "e49942e16a4e3960a563febfb76da6117dc78b5d"
+  },
+  "scope": "All 40 exponents from 9 through 48 have at least one digit 4 or a nonunits digit 3 in the base-five expansion of 2^n. The registered H2 covers larger exponents.",
+  "source_audit": {
+    "lines_5_to_17": "Nat.getD_digits identifies the residue m/5^i mod 5 with the default-zero digit lookup. A missing cell would force d=0. A present cell transfers exact membership along v=d.",
+    "lines_20_to_23": "A closed decidable theorem covers j=0 through 39. A digit 4 at i=0 through 7 is admissible; the second disjunct queries m/5 at i=0 through 6, corresponding exactly to positions 1 through 7 of m.",
+    "lines_27_to_44": "The exact catalog H1 supplies n\u226448 and 9\u2264n. Then j=n-9 is below 40 and j+9=n. For a positive power of two, taking the tail of the expansion gives the digits of m/5. A present digit makes the matching count positive, and therefore the original sum positive.",
+    "source_integrity": "Single canonical reduction import and theorem OMA.solution at the registered H1. Helpers establish digit membership and a finite closed arithmetic predicate using ordinary decide +kernel. The proof does not use the parent conjecture or H2."
+  },
+  "independent_arithmetic": {
+    "method": "Initialize base-five digits to [1]. Perform schoolbook multiplication by 2 with carries 48 times. At each n reconstruct the integer from its base-five coefficients, compare the two actual source disjuncts against those coefficients, and verify the complete published count independently.",
+    "covered_exponents": [
+      9,
+      48
+    ],
+    "count": 40,
+    "positive_count_min_max": [
+      1,
+      10
+    ],
+    "qualifying_first_digit_counts": {
+      "3": 12,
+      "4": 28
+    },
+    "largest_first_qualifying_position": 7,
+    "first_qualifying_position_histogram": {
+      "0": 10,
+      "1": 12,
+      "2": 8,
+      "3": 4,
+      "4": 2,
+      "6": 2,
+      "7": 2
+    },
+    "all_40_digit_strings_and_counts_match_retained_published_values": true,
+    "negative_control": "n=7 gives base five 1003; its only 3 is the units digit and the count is zero.",
+    "samples": {
+      "9": {
+        "base5": "4022",
+        "count": 1,
+        "first_position_from_units": 3,
+        "digit": 4
+      },
+      "10": {
+        "base5": "13044",
+        "count": 3,
+        "first_position_from_units": 0,
+        "digit": 4
+      },
+      "13": {
+        "base5": "230232",
+        "count": 2,
+        "first_position_from_units": 1,
+        "digit": 3
+      },
+      "48": {
+        "base5": "243343141223014220111",
+        "count": 8,
+        "first_position_from_units": 6,
+        "digit": 4
+      }
+    },
+    "canonical_rows_fields": [
+      "n",
+      "little_endian_base5_digits",
+      "i_for_4_in_m",
+      "i_for_3_in_m_div_5",
+      "full_count"
+    ],
+    "canonical_rows_sha256": "04e92ad87a21bc3b3257c3ef77ea4772e08eef424635313ecb47b84acc541135"
+  },
+  "primary_references": {
+    "entry": "https://oeis.org/A116943",
+    "bounded_computation": "https://oeis.org/A094389",
+    "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "leanprover/lean4:v4.33.1",
+    "local_preflight_sha256": "be5487a5f7ba9a4e77e04bfd6749def5af210e55542fa2d4c03857c8201c95be"
+  },
+  "classification": "Formal verification of published finite numerical values. The Adams-Watters assertion for all exponents n\u22659 is a separate conjecture.",
+  "review_boundary": "The compiler owner records exact Lean elaboration and the unchanged official checker receipt separately."
+}

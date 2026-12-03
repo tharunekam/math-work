@@ -1,0 +1,95 @@
+{
+  "artifact_id": 15358168665,
+  "artifact_zip_sha256": "aac27e58f1e01320859613bda6a96d17eab7c6db0e763bd4757c69f50bd12618",
+  "guard_sha256": "4c4523b0dbcb9d89021fdecdf7797cbce2a9eb679877ac26f981c3c293b1395f",
+  "independent_static_review_sha256": "70e0ca079940cd49aa481ab62b806db7a5d2e115613095919ab6e3a93ba0376f",
+  "job_id": 141718355784,
+  "kernel_verified": true,
+  "objects": {
+    "A235334WideDescent.olean": {
+      "bytes": 4694968,
+      "sha256": "a9edd7411f0fd2b1dc63a74e8e819c6619f1c4ddbd55f515375b957326dbed51"
+    }
+  },
+  "official_acceptance": false,
+  "result_sha256": "4d5d5b959e7977413fa06691b047b337f3802efa5afb713f3781bbfaaafbc24d",
+  "run_head": "6656599783893b73f9d8f287264aff6bd77e4bef",
+  "run_id": 46380552886,
+  "schema": "a235334-wide-H2-verified-v1",
+  "scope": "A235334 H2 for u=D*k with D>=16 and positive odd k<=8*D, each odd prime dividing D congruent to 3 modulo 4, A prime and the original positive factor-pair square property.",
+  "source_and_actual_guard_read_by_root": true,
+  "source_sha256": "d18f6d15c6dca8ed18409ac60caeb0a62b301278a7f984c9fd09cf7ead783a62",
+  "stages": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/mnt/oma/wide-descent-result/source.time",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-M10000",
+        "-o",
+        ".lake/build/lib/lean/A235334WideDescent.olean",
+        "A235334WideDescent.lean"
+      ],
+      "elapsed_seconds": 21.422,
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T08:23:12.029+00:00",
+      "log": {
+        "bytes": 2747,
+        "sha256": "7feb4e30aeba6d515f13dbb63b13a011e7911edc729fbe6a629015c144a5bbd9"
+      },
+      "name": "source",
+      "resources": {
+        "bytes": 845,
+        "sha256": "b369b4c2d9c792f79ec1a8c8204c25f2f31dfab56fb7a82aebf9a4eaf9f5b6a2"
+      },
+      "started_utc": "2026-11-30T08:22:50.607+00:00",
+      "timeout_seconds": 300
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/mnt/oma/wide-descent-result/import-guard.time",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-M10000",
+        "A235334WideDescentGuard.lean"
+      ],
+      "elapsed_seconds": 4.374,
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T08:23:16.411+00:00",
+      "log": {
+        "bytes": 538,
+        "sha256": "b69c920092d2b919340ad7688c6f9bf1186e97d164fc1313537d3f046fd4e056"
+      },
+      "name": "import-guard",
+      "resources": {
+        "bytes": 796,
+        "sha256": "bfaf069b7448e1ffd353e272f21b336324a9a3ef831d71812f8bdff7766ad08e"
+      },
+      "started_utc": "2026-11-30T08:23:12.038+00:00",
+      "timeout_seconds": 300
+    }
+  ],
+  "unrestricted_H2_solved": false
+}

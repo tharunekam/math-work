@@ -1,0 +1,54 @@
+{
+  "reviewer": "/root/fleet_control",
+  "review_type": "independent_ordinary_mathematics",
+  "verdict": "pass_independent_ordinary_mathematics",
+  "candidate_path": "FINITE_CRT_AND_AP_OBSTRUCTION.md",
+  "candidate_sha256": "e8f5e0070b6d39904d51a7e3b8db264ff25cd16f3c1f9f6e7d4b1fe2cf391f79",
+  "statement_scope": "Every nonempty positive-modulus arithmetic progression contains an explicit unbounded geometric sequence of endpoints whose positive-width descending factorial fails to divide the central binomial coefficient, eventually with unbounded fixed-prime valuation deficit.",
+  "core_identity": "v_p(centralBinom(r*p^s)) = v_p(centralBinom(r))",
+  "identity_independently_derived_from": "Legendre factorial valuation formula; low levels cancel and high levels reindex",
+  "construction": "r=a if a>0 else M; p prime dividing M+1; T=phi(M); n_k=r*p^(T*k)",
+  "final_fresh_prime_construction": "p prime dividing M*(max(2*r,L))!*product(F)+1; then p>max(2*r,L), V_p(centralBinom(n_k))=0 and v_p(descFactorial(n_k,L))=phi(M)*k for k>=1",
+  "threshold": "K=max(v_p(centralBinom(r))+1,B,L)",
+  "edge_cases_checked": ["M=1", "a=0", "p=2", "p divides r", "L=1", "noncanonical residue a>=M"],
+  "essential_hypotheses": ["M>=1", "L>=1", "n>=L", "r>0", "p prime"],
+  "ordinary_math_pass": true,
+  "final_draft_read": true,
+  "exact_hash_review_complete": true,
+  "reviewed_statements": {
+    "lemma_1_uniform_payable_residue": "pass",
+    "theorem_2_finite_CRT_payment": "pass",
+    "theorem_3_constructive_fresh_prime_AP_obstruction": "pass",
+    "corollary_4_coexistence_of_finite_payments_and_unbounded_failures": "pass"
+  },
+  "boundary_identity_source_read": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+    "path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+    "blob": "db754515751af31d1427723b99320b97db6a4f1b",
+    "reported_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+    "declaration": "Research.Erdos396.BoundaryCarry.centralBinom_block_valuation",
+    "historical_independent_kernel_report_read": true,
+    "new_compiler_invocation": false
+  },
+  "lean_checked": false,
+  "official_checked": false,
+  "original_erdos396_solved": false,
+  "novelty_review_complete": false,
+  "independent_sanity_checks": {
+    "cases": 840,
+    "M_range": [1, 12],
+    "a_range": "0 through 2M",
+    "k_range": [0, 4],
+    "direct_binomial_bound": 3000,
+    "all_passed": true,
+    "is_proof": false
+  },
+  "limitations": [
+    "Does not exclude successful endpoints in any class.",
+    "Does not establish zero density of successful endpoints.",
+    "Does not exclude CRT searches with additional nonperiodic selection.",
+    "No Dirichlet or prime-number-theorem density claim is used."
+  ],
+  "review_document": "AP_CONSTRUCTIVE_INDEPENDENT_REVIEW.md"
+}

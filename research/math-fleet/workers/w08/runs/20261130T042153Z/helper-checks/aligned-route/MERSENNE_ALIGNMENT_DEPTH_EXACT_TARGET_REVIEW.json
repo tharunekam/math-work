@@ -1,0 +1,74 @@
+{
+  "reviewer": "/root/exact_target",
+  "verdict": "independent_mathematical_and_exact_source_review_passed",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/MersenneAlignmentDepth.lean",
+    "sha256": "6c78e8b2eee29cd2a6f85718177b7ea8f5ab0305e8e314168b2a6d1fb4f816c9",
+    "bytes": 5508
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/MersenneAlignmentDepth.guard.lean",
+    "sha256": "f3a8d20cc000cb9d7e23e91453fbbb6d0f61223063c50ad3c9e65e7a3c6611c7",
+    "bytes": 556
+  },
+  "existing_source": {
+    "repository": "tharunekam/open-math-agents",
+    "pin": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+    "path": "reductions/Erdos396.erdos_396.R1.H2.R1.H3.R4.lean",
+    "blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+    "sha256": "c9f280a97f734b0849ae5941669fcbb1a7454d8c5ef5e6259af39e0fcdcd3616"
+  },
+  "private_helper_comparison": [
+    {
+      "name": "two_rows_dvd_factorial",
+      "matches_existing_source_modulo_whitespace_and_k_to_s": true,
+      "old_fragment_sha256": "3474d6855ee9a8ee458c13f2c41626d15461aa80ffc72f87e8293a3a86900002",
+      "new_fragment_sha256": "3474d6855ee9a8ee458c13f2c41626d15461aa80ffc72f87e8293a3a86900002"
+    },
+    {
+      "name": "factorial_split",
+      "matches_existing_source_modulo_whitespace_and_k_to_s": true,
+      "old_fragment_sha256": "556d951dddfc90e3199d5100ae6a0f557c51b5c9da76400d7a2327765dedb30c",
+      "new_fragment_sha256": "ad9d2e49f57612c80f394ede28cbd5287fe12b3a684436ee994d5de40e18a444"
+    },
+    {
+      "name": "small_pow_odd",
+      "matches_existing_source_modulo_whitespace_and_k_to_s": true,
+      "old_fragment_sha256": "70049f8a3e7de7e3cfa1d9e1f9ac391422bdf4f35f0775ef80939671b0efc2f3",
+      "new_fragment_sha256": "c3b86257a2a777ef35b5baf362a96fc25cb9013afc15a3e5ff2a1e540c6c76df"
+    }
+  ],
+  "exact_statement": {
+    "parameters": "N L s : Nat",
+    "hypotheses": [
+      "s-1 <= v2(L!)",
+      "L < 2^(v2(L!)-(s-1))",
+      "(L!/2^(s-1) * product of primes in (L/2,L]) divides N+1"
+    ],
+    "conclusion": "For each prime p<=L there exists a with p^a | N+1 and L<p^a."
+  },
+  "mathematical_review": [
+    "The binary split is justified by the explicit budget and nonzero factorial. The quotient cannot vanish because the exact split equals L!.",
+    "Taking v2 of that split gives v2(quotient)=v2(L!)-(s-1). The power criterion supplies the stated divisor of the quotient; multiplication by the extra-prime product and transitivity pass it to N+1. The strict size bound is the original binary-depth hypothesis.",
+    "For odd p, the source-preserved helper gives exponent max(vp(L!), log_p(L)+1) in the modulus. The logarithmic lower bound makes that prime power strictly greater than L; alignment passes its divisibility to N+1.",
+    "The existing odd-prime proof handles both the two-distinct-factor case in the factorial and the upper-half-prime case supplied by the extra product. It cancels only powers of2 using coprimality.",
+    "The Mersenne divisor condition 2^s-1 | L! is not needed for the depth consequence; it is used in the separate binary-carry payment theorem. Its omission here is a valid strengthening, not an unproved shortcut.",
+    "No N>=L or s>=2 assumption is required for this conditional depth theorem. Natural predecessor/subtraction are controlled by the explicit budget. Small L cases retain the literal quantifier over primes<=L.",
+    "The named guard matches the source theorem parameters, every hypothesis and conclusion exactly, and uses the required root-qualified source reference. The source imports only Mathlib and does not invoke an open catalog theorem or R4.H2."
+  ],
+  "source_policy_and_assembly": {
+    "adapter_snapshot_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "status": "passed",
+    "source_name": "Research.Erdos396.MersenneAlignmentDepth.prime_power_depth",
+    "guard_name": "Research.Erdos396.MersenneAlignmentDepth.Guards.prime_power_depth",
+    "assembled_sha256": "ffd9d5f06e6dcef3cd98cba801d221e71f4eccbd4f30afd88d1e3c0245acdbd6",
+    "audit_sha256": "90e28d92b1e5db9be77ef2b318b2d1b7dd7e77c42f09ff1a757af75121865005",
+    "expected_actual_axiom_reports": 2
+  },
+  "counting_and_scope": "One public interface theorem; the three copied private helpers are reused mathematics and are not counted as new results. This is not a catalog solution.",
+  "compiler_invoked": false,
+  "actual_axiom_report": null,
+  "verification_limit": "Ordinary proof/source/API and adapter checks only; actual pinned Lean compiler and axiom evidence are still required.",
+  "author_source_modified": false
+}

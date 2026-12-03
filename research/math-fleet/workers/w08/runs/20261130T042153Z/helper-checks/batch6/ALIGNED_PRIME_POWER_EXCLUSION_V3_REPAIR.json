@@ -1,0 +1,53 @@
+{
+  "status": "single_shared_elaboration_repair_literal_one_intermediate_same_statement_guard_recompile_pending",
+  "files": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v3.lean",
+      "sha256": "05943c8e7ed0b87a380975df3a1239f84e98884536722943dcdfc63abd9d7dbe",
+      "bytes": 20177
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.append.v3.lean",
+      "sha256": "a9eddc838d0d1e31743504253fc18427a01e6895f192f7ffd7334c32e3940189",
+      "bytes": 6235
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.guard.v3.lean",
+      "sha256": "b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed",
+      "bytes": 511
+    }
+  ],
+  "supersedes_source_sha256": "212b92256988ba51b3b4cfbf78b5e9b9162ccfcd509274d3a0ca9f5054936724",
+  "guard_unchanged": true,
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power",
+      "guard_name": "Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power"
+    }
+  ],
+  "actual_v2_failure": {
+    "run_id": "46368445756",
+    "workflow_commit": "a3f8f8b46aa83315aa6316cb8f9f723bdf132f89",
+    "compile_log_path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run5/evidence/erdos396-prime-power-exclusion-repair/compile.log",
+    "compile_log_sha256": "46ef63d6c185bd4b84cf4154d9e1e710ad64ee30a399fadafe5b7b88b25c60c3",
+    "error_line": 346,
+    "error_column": 8,
+    "reason": "mpr inferred left numerator Nat.succ0 from the strict positivity goal; simp only[one_mul] did not rewrite Nat.succ0*p. The correct one_mul rule was already present.",
+    "v2_accepted": false
+  },
+  "exact_change": "Introduce hdivbound : 1 <= (2*c+1)/p explicitly before supplying it to the strict positivity goal. This pins the literal one at the division-inequality application. The arithmetic proof and all theorem/guard types remain unchanged.",
+  "source_policy_pass": true,
+  "guard_policy_pass": true,
+  "assembled_sha256": "c20c73108dc2aaac344fe038e8ec408edf29a3815937d17387d54e1e93e6af4d",
+  "audit_sha256": "4e659a52ea89020266d11ec179adc4fffc0d82c4256b7c7e8997511d88adb53f",
+  "compiler_invoked_for_v3": false,
+  "actual_v3_axiom_reports_available": false,
+  "diff_path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v2-to-v3.diff",
+  "diff_sha256": "569d0e8ef5c72c85c0d3f770a37f5e17a4bbd777baa226ecc45392c0b490629b",
+  "frozen_prior_files_modified": false,
+  "remaining_gates": [
+    "Independent exact-delta review",
+    "Identical appendix substitution into the count composition",
+    "Actual pinned compilation and source/guard axiom reports"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "cut": 82,
+  "candidate_sha256": "93ec348742c7aea489a8f4ff2717bf2ed04e10f34dec8e722bcbea95e9a1fea5",
+  "residual_source_sha256": "7d7ea871a76864d5dd02fd80b0f397ffaef8a3bb22eef9a714bad79fa737d506",
+  "residual_source_bytes": 345161,
+  "cnf_sha256": "c5e4133b76315135ee679bf297af902bf1712fcbbc248de14ddd5c52813f945b",
+  "cut_chain": [
+    [
+      58,
+      "erase",
+      74
+    ],
+    [
+      59,
+      "choose",
+      77
+    ],
+    [
+      60,
+      "choose",
+      69
+    ],
+    [
+      68,
+      "erase",
+      18
+    ],
+    [
+      72,
+      "erase",
+      22
+    ],
+    [
+      74,
+      "erase",
+      34
+    ],
+    [
+      75,
+      "choose",
+      38
+    ],
+    [
+      77,
+      "erase",
+      9
+    ],
+    [
+      79,
+      "erase",
+      35
+    ],
+    [
+      81,
+      "erase",
+      48
+    ],
+    [
+      82,
+      "choose",
+      87
+    ]
+  ],
+  "six_packed_masks_match_manifest": true,
+  "fixed_red": [
+    38,
+    69,
+    77,
+    87,
+    108,
+    112,
+    217
+  ],
+  "fixed_blue": [
+    7,
+    9,
+    18,
+    22,
+    26,
+    30,
+    34,
+    35,
+    42,
+    46,
+    48,
+    51,
+    61,
+    62,
+    66,
+    67,
+    73,
+    74,
+    75,
+    78,
+    82,
+    85,
+    97,
+    100,
+    104,
+    105,
+    109,
+    110,
+    111,
+    116,
+    129,
+    136,
+    137,
+    139,
+    143,
+    147,
+    152,
+    155,
+    178,
+    186
+  ],
+  "undetermined_sites": 171,
+  "color_polarity": "r p is red; the Bool interpretation is c p = true.",
+  "source_counts": {
+    "3": 11772,
+    "15": 1590
+  },
+  "already_satisfied_by_fixed_color": {
+    "3": 5631,
+    "15": 634
+  },
+  "distinct_residual_clauses": 7072,
+  "minimal_clauses": 6260,
+  "discarded_strict_supersets": 812,
+  "core_size": 2624,
+  "additional_size": 4448,
+  "core_is_subset_of_actual_original_residuals": true,
+  "exact_lean_formula_parsed": true,
+  "fixed_color_derivation": {
+    "positive": "For a doubled bit at stride*(2*p), Compatible.double produces a HasRed q with stride*(2*p)=stride*(2*q). Cancel stride=9 and 2, so q=p.",
+    "negative": "For p<218 and a missing candidates bit at stride*p, c p=true would supply HasRed c p, contradicting Compatible.possible."
+  },
+  "direction": "Every compatible AP-free coloring satisfies every residual clause, hence also the core. Removing a subsumed superset preserves the conjunction because a retained subclause entails it. Proving any retained subset inconsistent suffices.",
+  "scope": "The trial proves False from its residual formula if obtained by Lean. A kernel proof that arbitrary NoRedTriples, NoBlueRuns and Compatible cutState82 imply its selected clauses is an additional formalization step.",
+  "kernel_run_by_auditor": false
+}

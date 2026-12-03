@@ -1,0 +1,161 @@
+{
+  "reviewer": "/root/exact_target",
+  "reviewed_at_utc": "2026-11-30T04:45:28.896274+00:00",
+  "verdict": "PASS_SOURCE_SEMANTICS_AND_INDEPENDENT_ARITHMETIC",
+  "lean_compiled": false,
+  "axiom_audit_run": false,
+  "source_changed": false,
+  "artifacts": {
+    "CompactCounterexample.lean": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/CompactCounterexample.lean",
+      "sha256": "2c186f69c26575a25fdc1826b7b21ac087ce285c7ae58634a0e7987f82928dd9",
+      "bytes": 2450
+    },
+    "CompactCounterexample.guard.lean": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/CompactCounterexample.guard.lean",
+      "sha256": "cf21f94fdb44eee6ce2c31107acb1d46a25751b14d288c1b3dce42ff8f8f83e9",
+      "bytes": 808
+    }
+  },
+  "exact_unconditional_statements": {
+    "centralBinom_valuation_seventeen": "(9541773125 : \u2115).centralBinom.factorization 17 = 0",
+    "power_four_dvd_offset": "(17 : \u2115) ^ 4 \u2223 9541773125 - 1",
+    "power_four_dvd_window": "(17 : \u2115) ^ 4 \u2223 (9541773125 : \u2115).descFactorial 3",
+    "window_not_dvd_centralBinom": "\u00ac (9541773125 : \u2115).descFactorial 3 \u2223 (9541773125 : \u2115).centralBinom"
+  },
+  "guard_types_exact_match": true,
+  "guard_integration": "Import-free companion fragment: load after the source in the verification runner. It is not a standalone module.",
+  "forbidden_source_tokens_found": [],
+  "ambient_variables_or_assumptions": [],
+  "independent_arithmetic": {
+    "n": 9541773125,
+    "prime": 17,
+    "prime_trial_division_pass": true,
+    "base17_digits_high_to_low": [
+      1,
+      6,
+      4,
+      5,
+      4,
+      0,
+      0,
+      0,
+      1
+    ],
+    "two_n": 19083546250,
+    "cutoff_power": 2015993900449,
+    "cutoff_strict": true,
+    "carry_rows": [
+      {
+        "index": 1,
+        "power": 17,
+        "remainder": 1,
+        "doubled_remainder": 2,
+        "carry": false
+      },
+      {
+        "index": 2,
+        "power": 289,
+        "remainder": 1,
+        "doubled_remainder": 2,
+        "carry": false
+      },
+      {
+        "index": 3,
+        "power": 4913,
+        "remainder": 1,
+        "doubled_remainder": 2,
+        "carry": false
+      },
+      {
+        "index": 4,
+        "power": 83521,
+        "remainder": 1,
+        "doubled_remainder": 2,
+        "carry": false
+      },
+      {
+        "index": 5,
+        "power": 1419857,
+        "remainder": 334085,
+        "doubled_remainder": 668170,
+        "carry": false
+      },
+      {
+        "index": 6,
+        "power": 24137569,
+        "remainder": 7433370,
+        "doubled_remainder": 14866740,
+        "carry": false
+      },
+      {
+        "index": 7,
+        "power": 410338673,
+        "remainder": 103983646,
+        "doubled_remainder": 207967292,
+        "carry": false
+      },
+      {
+        "index": 8,
+        "power": 6975757441,
+        "remainder": 2566015684,
+        "doubled_remainder": 5132031368,
+        "carry": false
+      },
+      {
+        "index": 9,
+        "power": 118587876497,
+        "remainder": 9541773125,
+        "doubled_remainder": 19083546250,
+        "carry": false
+      }
+    ],
+    "offset_quotient": 114244,
+    "offset17_valuation": 4,
+    "window17_valuation": 4,
+    "central_binomial17_valuation_by_independent_Legendre_sum": 0
+  },
+  "proof_review": [
+    "The Kummer cutoff is strictly above log17(2n), so the finite filter omits no possible carry position.",
+    "Every predicate in Ico 1 10 is false; decide evaluates only nine small natural arithmetic tests, not the enormous binomial coefficient.",
+    "The explicit quotient witnesses 17^4 dividing n-1; divisibility is propagated to the full descending product in the correct direction.",
+    "Assuming the full window divides the binomial yields 17^4 dividing the binomial. Prime-power factorization gives 4<=0, contradiction.",
+    "All four guards repeat the exact source proposition without hypotheses or weakened endpoints; all source references are fully qualified.",
+    "The source imports only Mathlib and has no open-conjecture theorem references, assumptions, unsafe proof escape or native_decide."
+  ],
+  "primary_api_sources": [
+    {
+      "declaration": "Nat.factorization_choose'",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Factorization.html#Nat.factorization_choose'",
+      "review": "For prime p and log p (n+k)<b, counts carries over Ico 1 b in ((n+k).choose k).factorization p. Substitution n=k=9541773125 and b=10 matches exactly."
+    },
+    {
+      "declaration": "Nat.log_lt_of_lt_pow",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Log.html#Nat.log_lt_of_lt_pow",
+      "review": "Requires y!=0 and y<p^b; both are closed arithmetic facts for y=2n."
+    },
+    {
+      "declaration": "Nat.descFactorial_eq_prod_range",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/BigOperators.html#Nat.descFactorial_eq_prod_range",
+      "review": "The range includes index 1 since 1<3, so n-1 divides the product defining n.descFactorial 3."
+    },
+    {
+      "declaration": "Nat.Prime.pow_dvd_iff_le_factorization",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html#Nat.Prime.pow_dvd_iff_le_factorization",
+      "review": "For prime p and nonzero m, p^k divides m iff k<=m.factorization p. The proof uses .mp in the correct direction with k=4 and m=n.centralBinom."
+    },
+    {
+      "declaration": "Nat.centralBinom_eq_two_mul_choose / Nat.centralBinom_ne_zero",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Central.html",
+      "review": "Rewriting yields choose (n+n) n; nonzero is unconditional for every n and closes the factorization theorem prerequisite."
+    }
+  ],
+  "same_repository_api_pattern": {
+    "repository": "tharunekam/open-math-agents",
+    "git_blob_read_independently": "31845ce9df14ea89b6b1d3c8f93ad4651456651a",
+    "reported_path": "research/hourly-lean/erdos396/PrimePowerExclusion.lean",
+    "review": "The blob independently corroborates the identical dvd_prod_of_mem and pow_dvd_iff_le_factorization call shapes. This review does not assert that path is on current main."
+  },
+  "scope": "Certifies the nondivisibility core at one explicit endpoint. It neither proves nor refutes the existential Erdos396 conjecture, and does not formally establish extra selected-prime-payment or prime-power-size properties.",
+  "remaining_gate": "Run the exact source plus guard bytes in the pinned Lean/Mathlib environment and inspect the actual theorem axiom report. Current public documentation confirms API shapes but is not a substitute for that pinned compilation."
+}

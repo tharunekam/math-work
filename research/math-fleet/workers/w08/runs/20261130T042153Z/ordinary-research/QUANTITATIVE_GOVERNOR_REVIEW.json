@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T04:47:25.217755+00:00",
+  "reviewer": "/root/github_status",
+  "verdict": "independent_ordinary_mathematics_and_exact_integer_counting_review_passed",
+  "lean_compiled": false,
+  "catalog_closure": false,
+  "new_witness_found": false,
+  "pins": {
+    "GOVERNOR_TRANSFER.md": {
+      "bytes": 7898,
+      "sha256": "bfc3ab275889f7eaca99382868782418f8573c6dddb80c1ae25d607b14e2955d"
+    },
+    "governor_transfer.py": {
+      "bytes": 8101,
+      "sha256": "fe333a827ee5b26df38c28981f3da266a28143e9bb3a53d53eb48ee3960d77e4"
+    },
+    "finite_height_audit.json": {
+      "bytes": 19106,
+      "sha256": "3ad29b775bad3b40ee4f45369f864d5a46c9fc0ff2035b235271d929b2964f16"
+    },
+    "quantitative_governor_independent_audit.py": {
+      "bytes": 7438,
+      "sha256": "aeb1953f4aefaf5449a81bc0b65b9f5779674822eeb4cdecfd6c14e5dbed1d8c"
+    },
+    "QUANTITATIVE_GOVERNOR_INDEPENDENT_AUDIT.json": {
+      "bytes": 18807,
+      "sha256": "3d1e7b71d9e52177e81c2b9ba445d255324cef490936d4316dcf6b1a6fd559ef"
+    }
+  },
+  "scope": "Quantitative finite-height transfer and exceptional-set bound in GOVERNOR_TRANSFER.md. This is distinct from the five already source-reviewed formal large-prime helper statements, which do not formalize the digit counting or the asymptotic estimate.",
+  "definitions_review": {
+    "domain": "L>=1 and integer X>=L; all window terms n-j are positive for n in [L,X], j<L.",
+    "governor_runs": "Every one of the L consecutive terms divides its own central binomial coefficient.",
+    "successful_window": "The complete descending product divides the central binomial coefficient at the endpoint n.",
+    "c_p": "v_p((L-1)!), independent of n and X.",
+    "E_L": "Cap the interval size K=X-L+1 against the sum over primes p<L of the minimum over nonnegative integer t of high-power-event count plus low-binomial-valuation count.",
+    "empty_small_prime_set": "For L=1 or 2 there are no primes below L, so E_L(X)=0."
+  },
+  "proof_reviews": [
+    {
+      "equation": "(3), all large primes paid",
+      "verdict": "pass",
+      "argument": "At a prime p>=L, at most one window term is divisible by p. The exponent-one boundary identity shows V_p(m+j)>=V_p(m) for p dividing m and j<p. A governor run therefore pays the full window exponent at every such prime simultaneously. No averaging or finite-prime limit argument is used."
+    },
+    {
+      "equation": "(4), window cost",
+      "verdict": "pass",
+      "argument": "If M is the maximum p-valuation in a length-L window, then for each 1<=a<=M at most 1+floor((L-1)/p^a) terms are divisible by p^a. Summing these counts gives at most M plus the truncated factorial-valuation sum, which is at most M+c_p. For a>M the count is zero."
+    },
+    {
+      "equations": "(5) and (1), finite-height transfer",
+      "verdict": "pass",
+      "argument": "If no window term is divisible by p^(t+1), its maximum valuation is <=t; if V_p(n)>=t+c_p as well, the window cost is paid. Thus a failure at p is contained in the union defining H_p+A_p for every threshold. Taking the best threshold separately at each prime preserves the bound, and summing over the fixed small-prime set bounds all failures. Every governor-run endpoint outside those failures belongs to W_L. Capping by K remains valid because the entire interval has only K endpoints."
+    },
+    {
+      "equation": "(6), exact high-power count",
+      "verdict": "pass",
+      "argument": "If the period P=p^(t+1)<=L, every L-term window hits a multiple of P. If P>L, the L admissible endpoint residues are distinct: 0 through L-1. Counting them from 0 through X gives L*floor((X+1)/P)+min(L,(X+1) mod P), and exactly L of these lie below L; subtracting L yields the formula."
+    },
+    {
+      "item": "Finite minimization over t",
+      "verdict": "pass",
+      "argument": "Let D be any integer with X<p^D. From t>=D-1 onward the high-power event is empty. The low-valuation event is increasing with t. Hence no threshold beyond D can improve the minimum. The author scans t=0 through D+1 because the histogram has D+1 entries, so the global integer minimum is included."
+    },
+    {
+      "item": "Two-state weighted carry moment",
+      "verdict": "pass",
+      "argument": "For odd p=2h+1, the incoming-carry rows have h+1/h and h/h+1 choices for outgoing carry zero/one. Giving each outgoing carry weight 1/2 produces the stated matrix. Its largest row sum is (3p+1)/4<=5p/6 because p>=3. For p=2 both row sums are 3/2<=5p/6. The initial carry is zero and the terminal vector accepts both final carries; the last outgoing carry is already counted, so no extra factor is lost. Thus the total weighted count over all D-digit numbers is at most (5p/6)^D."
+    },
+    {
+      "equation": "(7), low-valuation bound",
+      "verdict": "pass",
+      "argument": "For V_p(n)<t+c_p, the weight 2^(t+c_p)*2^(-V_p(n)) is at least one. Summing over the interval and enlarging it to all 0<=n<p^D gives the asserted bound. The strict inequality in A_p makes this slightly loose but safe; threshold zero also causes no issue."
+    },
+    {
+      "equations": "(2) and (8), explicit exponent",
+      "verdict": "pass",
+      "argument": "B=max(2,L-1) gives 2<=p<=B for every relevant prime. The proposed theta is positive and below one, and satisfies (5/6)*2^theta=B^(-theta). Set t=floor(theta*D_p). Then 2^t*(5p/6)^D_p <=p^D_p*B^(-theta*D_p)<=p^((1-theta)*D_p). Minimal D_p gives p^(D_p-1)<=X, so this is at most p^(1-theta)*X^(1-theta). Also t+1>theta*D_p and X<p^D_p imply p^(t+1)>X^theta. The union over L shifts is bounded by L*floor(X/p^(t+1))<L*X^(1-theta). Summing the displayed constants proves (8)."
+    },
+    {
+      "item": "Infinite-witness conditional consequence",
+      "verdict": "pass",
+      "argument": "For fixed L, theta>0 makes E_L=o(X). Positive upper density of G_L therefore forces arbitrarily large W_L counts along a subsequence. Likewise a governor-run count growing faster than X^(1-theta) along unbounded heights suffices. No lower bound or correlation theorem for governor runs is established by the bound itself."
+    }
+  ],
+  "author_code_review": {
+    "histogram": "The high-to-low algorithm guesses the final outgoing carry and reconstructs incoming carries. For every chosen digit string, the final requirement that the least-significant incoming carry is zero leaves precisely its actual carry path. The tight flag enforces n<=X. Leading zeros and a final outgoing carry are handled correctly.",
+    "interval": "Subtracting the histogram through L-1 from the histogram through X gives exactly [L,X], with shorter arrays padded by zeros.",
+    "thresholds": "The scanned range contains an optimizer over all t>=0. The tuple minimum also reproduces the documented chosen threshold on ties.",
+    "integers": "All counts and threshold minimizations use Python integers; floating-point division appears only in the displayed approximate relative ratio."
+  },
+  "independent_integer_audit": {
+    "method": "Least-significant-digit DP with actual doubling carry and subtraction borrow for X-n; distinct-residue interval counting.",
+    "does_not_import_author_script": true,
+    "difference_from_author": "Processes least-significant digits forward with the actual addition carry and a separate subtraction borrow for X-n. Final borrow zero enforces the height bound. Counts high-power events by a sum over distinct residues, rather than the author formula.",
+    "direct_histogram_cases": 70,
+    "direct_binomial_comparisons": 4572,
+    "residue_interval_checks": 720,
+    "window_cost_checks": 8448,
+    "local_failure_union_bounds": 224,
+    "exact_scaled_moment_checks": 72,
+    "large_height_certificates_reproduced": 12,
+    "prime_local_records_reproduced": 44,
+    "all_integer_records_match": true,
+    "status": "all_independent_integer_checks_passed"
+  },
+  "theta_19_decimal": "0.050877799148036413463383520956765663874704323087676100259650505378324412461930185",
+  "width19_certificates": [
+    {
+      "height": 1000000000000,
+      "E_19": 999999999982,
+      "relative_bound_30_digits": "1.000000000000000000000000000000"
+    },
+    {
+      "height": 1000000000000000000000000,
+      "E_19": 42283117796876941587365,
+      "relative_bound_30_digits": "0.042283117796876941587365761096"
+    },
+    {
+      "height": 1000000000000000000000000000000000000000000000000,
+      "E_19": 31011329681805856038691138909344694629675942,
+      "relative_bound_30_digits": "0.000031011329681805856038691139"
+    },
+    {
+      "height": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "E_19": 47481644383679510428022462059907822799987264483241029588971794979315215735175257335151,
+      "relative_bound_30_digits": "4.7481644383679510428E-11"
+    }
+  ],
+  "remaining_mathematical_input": "A sufficiently large count of simultaneous length-L governor runs. The exact exception budget alone does not establish any run or successful endpoint.",
+  "not_claimed": [
+    "A positive density or quantitative lower bound for governor runs",
+    "An actual width-19 witness",
+    "Any unconditional Erdos396 solution",
+    "A Lean proof of E_L or the moment/exponent bounds",
+    "Mathematical novelty or exhaustive literature priority"
+  ],
+  "provenance": {
+    "checked_identity": "Research.Erdos396.BoundaryCarry.centralBinom_block_valuation",
+    "source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+    "same_repo_commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/c5d8bcb83f815fd6bb5e8e19ae830681c58f075d/research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean"
+  },
+  "blocking_findings": [],
+  "source_or_audit_modified": false
+}

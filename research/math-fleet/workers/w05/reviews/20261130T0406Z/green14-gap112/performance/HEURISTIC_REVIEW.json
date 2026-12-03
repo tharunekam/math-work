@@ -1,0 +1,205 @@
+{
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "owner": "w04",
+  "review_owner": "w05",
+  "checkpoint_utc": "2026-11-30T04:46:00Z",
+  "w04_source": "https://github.com/tharunekam/open-math-agents/blob/795db1732981ca2173b55cf19224c571efcbd369/research/math-fleet/workers/w04/runs/20261130T033818Z-green15/solve.cpp",
+  "w04_reference": "https://github.com/tharunekam/open-math-agents/blob/795db1732981ca2173b55cf19224c571efcbd369/research/math-fleet/workers/w04/runs/20261130T033818Z-green15/REPRODUCE.md",
+  "candidate": {
+    "source": "Green14W315Gap112Rank4.lean",
+    "bytes": 482239,
+    "byte_limit": 524288,
+    "frozen_input_sha256": "93ec348742c7aea489a8f4ff2717bf2ed04e10f34dec8e722bcbea95e9a1fea5",
+    "method": "Keep the original shallow hint tree at heap indices <131072. For higher indices, choose among the currently shortest row candidates using a four-bit priority computed once from the terminal root. In a tie select the earliest site.",
+    "ranking": "For each unmarked 15-progression at the cut root with n available sites, add 2^(15-n) to the score of each available member. Sort all 218 sites by increasing score, breaking equal-score ties in favor of a lower site number for selection. Quantize the sorted ordinal by floor(ordinal*16/218). Pack the four-bit score of site p at binary offset 9*p.",
+    "logic": "The generic check_sound induction takes an arbitrary priority parameter. rawAction independently validates each conflict or forced action, and splitClosed covers both colors of every selected site.",
+    "fuel": 218
+  },
+  "full_native_replay": {
+    "old": {
+      "actions": 18243082,
+      "splits": 3923525,
+      "forced": 10395817,
+      "conflicts": 3923740,
+      "cut_count": 215,
+      "maximum_actions": 235536,
+      "maximum_depth_in_actions": 47,
+      "summed_native_wall_seconds": 70.998285
+    },
+    "rank4": {
+      "actions": 12719896,
+      "splits": 2702543,
+      "forced": 7314595,
+      "conflicts": 2702758,
+      "cut_count": 215,
+      "maximum_actions": 136257,
+      "maximum_depth_in_actions": 45,
+      "summed_native_wall_seconds": 51.003006
+    },
+    "reduction_percent": 30.276,
+    "all_215_match_cut_and_heap_index": true,
+    "all_215_closed_natively": true,
+    "improved_cuts": 215,
+    "grew_cuts": 0
+  },
+  "independent_python_check": {
+    "input": "Literal data and masks from generated candidate",
+    "cut": 82,
+    "actions": 6043,
+    "matches_native": true,
+    "file": "packed-cut82.json"
+  },
+  "four_cut_comparison": {
+    "first": {
+      "actions": 243110,
+      "splits": 51789,
+      "forced": 139528,
+      "conflicts": 51793,
+      "cut_count": 4,
+      "maximum_actions": 119634,
+      "maximum_depth_in_actions": 37,
+      "summed_native_wall_seconds": 0.826556
+    },
+    "static": {
+      "actions": 243110,
+      "splits": 51789,
+      "forced": 139528,
+      "conflicts": 51793,
+      "cut_count": 4,
+      "maximum_actions": 119634,
+      "maximum_depth_in_actions": 37,
+      "summed_native_wall_seconds": 0.822169
+    },
+    "staticall": {
+      "actions": 170905,
+      "splits": 36253,
+      "forced": 98395,
+      "conflicts": 36257,
+      "cut_count": 4,
+      "maximum_actions": 82166,
+      "maximum_depth_in_actions": 35,
+      "summed_native_wall_seconds": 0.587789
+    },
+    "q1": {
+      "actions": 213818,
+      "splits": 45310,
+      "forced": 123194,
+      "conflicts": 45314,
+      "cut_count": 4,
+      "maximum_actions": 105171,
+      "maximum_depth_in_actions": 37,
+      "summed_native_wall_seconds": 0.866794
+    },
+    "q2": {
+      "actions": 184644,
+      "splits": 39062,
+      "forced": 106516,
+      "conflicts": 39066,
+      "cut_count": 4,
+      "maximum_actions": 89041,
+      "maximum_depth_in_actions": 35,
+      "summed_native_wall_seconds": 0.666529
+    },
+    "q3": {
+      "actions": 177138,
+      "splits": 37428,
+      "forced": 102278,
+      "conflicts": 37432,
+      "cut_count": 4,
+      "maximum_actions": 84891,
+      "maximum_depth_in_actions": 36,
+      "summed_native_wall_seconds": 0.606922
+    },
+    "q4": {
+      "actions": 172507,
+      "splits": 36512,
+      "forced": 99479,
+      "conflicts": 36516,
+      "cut_count": 4,
+      "maximum_actions": 83120,
+      "maximum_depth_in_actions": 36,
+      "summed_native_wall_seconds": 0.691611
+    },
+    "q6": {
+      "actions": 171176,
+      "splits": 36294,
+      "forced": 98584,
+      "conflicts": 36298,
+      "cut_count": 4,
+      "maximum_actions": 82102,
+      "maximum_depth_in_actions": 36,
+      "summed_native_wall_seconds": 0.548743
+    },
+    "dynamic": {
+      "actions": 155819,
+      "splits": 33020,
+      "forced": 89775,
+      "conflicts": 33024,
+      "cut_count": 4,
+      "maximum_actions": 73627,
+      "maximum_depth_in_actions": 34,
+      "summed_native_wall_seconds": 0.892718
+    },
+    "u2": {
+      "actions": 227480,
+      "splits": 48376,
+      "forced": 130724,
+      "conflicts": 48380,
+      "cut_count": 4,
+      "maximum_actions": 111115,
+      "maximum_depth_in_actions": 37,
+      "summed_native_wall_seconds": 0.982222
+    },
+    "u3": {
+      "actions": 203599,
+      "splits": 43174,
+      "forced": 117247,
+      "conflicts": 43178,
+      "cut_count": 4,
+      "maximum_actions": 97871,
+      "maximum_depth_in_actions": 35,
+      "summed_native_wall_seconds": 0.887832
+    },
+    "u4": {
+      "actions": 179615,
+      "splits": 37993,
+      "forced": 103625,
+      "conflicts": 37997,
+      "cut_count": 4,
+      "maximum_actions": 82790,
+      "maximum_depth_in_actions": 33,
+      "summed_native_wall_seconds": 0.824536
+    },
+    "lookahead": {
+      "actions": 174519,
+      "splits": 36685,
+      "forced": 101145,
+      "conflicts": 36689,
+      "cut_count": 4,
+      "maximum_actions": 80769,
+      "maximum_depth_in_actions": 37,
+      "summed_native_wall_seconds": 2.26591
+    }
+  },
+  "lookahead": "For each candidate literal in the shortest row, examine both children, propagate at most two forced red sites, then score residual short clauses and contradictions. Maximizing the product of the two scores reduced evaluated search nodes but increased total native runtime.",
+  "kernel_status": {
+    "changed_generic_foundation_verified": false,
+    "changed_cut82_verified": false,
+    "full_exact_target_verified": false,
+    "new_catalog_closure": 0
+  },
+  "artifact_sha256": {
+    "Green14W315Gap112Rank4.lean": "9ba91eff16809e8d23722757449a65bba4c6588b20089c675d27652dabb8ee0e",
+    "KernelTerminal82Rank4.lean": "045072027a7e5cdcea95e4bfc5bb52adcf71008127cf1d6bbfaca0fb309ca6c4",
+    "Rank4Foundation.lean": "97437c56c48a144b9a27f655f465fba94c48460b9c6fdbecf861ef47c2dbe93b",
+    "all-q4.csv": "1d284735077dd097693a2e43f9c3b7c75977d2a4618e74493b57da522c938798",
+    "all-q4-ranks.txt": "77c177f81cd036c1e6b4001c02507d279ee2e903c2f8e34b01f216fc343a5098",
+    "packed-cut82.json": "06cbf0652b717edee24eba402498442f3edaa0d97c3edffc62ce081b8fd52389",
+    "rank_candidate.py": "94008826d382c898ddea2364853a18f902fda5032cfded94ef752d1ae803544c",
+    "compare.cpp": "3ff70aa194df727d43c0acbd9b8487344de406130f4d4f74504019e35dbd9b95",
+    "build.py": "2b019a9c28041db37dadb8778cfac5f7412a1ba0e97c914737456e7385183a3b",
+    "packed_cut82.py": "0c3e535d7aae28bf0a93f8dd265aab0ecbfca6318b33bb2786c545c9f8c5e5bd",
+    "rank_fallback.lean.inc": "da4bd486546f519c57c8844a0af46eb34f42f4681feb3b4847f257c8913230c6",
+    "w04-solve.cpp": "eb2529e6cbcb54a5f02751de6702e7c316958e6f0aec6c0b72cdd8a473a22676"
+  }
+}

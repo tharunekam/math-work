@@ -1,0 +1,308 @@
+{
+  "schema": "own_repo_pr_disposition_review_v1",
+  "reviewer": "proof_recovery_review",
+  "created_at_utc": "2026-12-01T21:42:46.680919+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "checked_main": "099ae122fa4a4055418e03952e297907267d30a4",
+  "remote_mutations_performed": false,
+  "conclusion": "All four exact-head PRs are ready for authorized same-repository merge; no observed CI, allowlist, review, protection, ruleset, hold, or merge-conflict blocker.",
+  "scope_limit": "Same-repository acceptance only; no upstream merge, public leaderboard credit, discovery priority, or parent-problem closure inferred.",
+  "policy": {
+    "merger_verdict": "Pinned tools/verdict_one.sh lines 190-192 explicitly merges every Lean-accepted proof with no human gate. Open-statement source-faithfulness review remains separate from merge and site classification.",
+    "trusted_recheck": "Original merger rechecks exact head, allowed diff, trusted lint, duplicate/shorter-proof constraints and holds. Same-base existing official lint evidence is reused here without rerunning an unchanged compile.",
+    "holds_blob": "8d1d071aac2fa99704d465a7c0df51019d76b91c",
+    "active_holds": [],
+    "required_status_contexts": [],
+    "rulesets": [],
+    "files": {
+      "check-proof.yml": {
+        "git_blob": "4fae001ee37ca1939c5f26e07aab927b2a77c91f",
+        "sha256": "d54aad9353af153e01b1475f1ddc67f78912a7be6299bf2464f7ce9883fb511b"
+      },
+      "verdict_one.sh": {
+        "git_blob": "955fcd82e7a6ef8c109cf74018359859ae2caa63",
+        "sha256": "e996d1c72729201143563ed41f0ac8b9bc317536e8c1b3d3aebb6f69d952943c"
+      },
+      "backlog.yml": {
+        "git_blob": "b91ef307706baf934a02872bbece170477037015",
+        "sha256": "bd382fdd54c8cb7d3f927df48825a90bcc843cbf711eb171bd757269fad3a933"
+      },
+      "merger_loop.sh": {
+        "git_blob": "888bbf01839f457008cdadf90c31e6bbc30fb261",
+        "sha256": "8931dd48f1a6edd314b91c8ce6668362aab724793418ad8abc6cd1f683490e60"
+      },
+      "verdict.yml": {
+        "git_blob": "402e4a96417d1ca3688697eaf96755db4f15088f",
+        "sha256": "39d2f9896f3111f3607b5a942c6cfe41beda893ad74ef1824b8955f955573835"
+      }
+    }
+  },
+  "repository_settings": {
+    "full_name": "tharunekam/open-math-agents",
+    "default_branch": "main",
+    "allow_squash_merge": true,
+    "allow_merge_commit": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false,
+    "archived": false,
+    "disabled": false,
+    "permissions": {
+      "admin": true,
+      "maintain": true,
+      "push": true,
+      "triage": true,
+      "pull": true
+    }
+  },
+  "pull_requests": [
+    {
+      "pr_number": 132,
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/132",
+      "disposition": "READY_FOR_AUTHORIZED_SAME_REPOSITORY_MERGE",
+      "head_sha": "677565a29744550c4a07f0dd77aaad4c53f5d8a6",
+      "base_sha": "099ae122fa4a4055418e03952e297907267d30a4",
+      "head_repository": "tharunekam/open-math-agents",
+      "file": "proofs/oeis-a203278.lean",
+      "file_status": "added",
+      "changed_files": 1,
+      "proof_bytes": 87648,
+      "proof_sha256": "31e0087edcd20e511adddb356a25acf9b0483dfce97838d6bc168059c2ecf77a",
+      "proof_git_blob": "e1976999c0a58aa14a1696a46a711cf75dc6e1f7",
+      "source_review_reuse": "Exact current proof SHA-256 equals previously reviewed packet; mathematical source audit not repeated.",
+      "workflow": {
+        "path": ".github/workflows/check-proof.yml",
+        "event": "pull_request",
+        "run_id": 46659212027,
+        "attempt": 1,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46659212027",
+        "head_sha": "677565a29744550c4a07f0dd77aaad4c53f5d8a6",
+        "conclusion": "success",
+        "job_id": 142683853959,
+        "job_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46659212027/job/142683853959",
+        "required_steps": {
+          "Lint (before anything compiles)": "success",
+          "Compile and audit axioms": "success",
+          "Fail unless accepted": "success"
+        },
+        "actual_accepted_log_line": "2026-12-01T13:44:35.1283498Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "job_log_sha256": "961f092d32c575d7ccb6259c59b2c5f0f215e6f5622906725a8402408c429e99",
+        "verdict_artifact_id": 15492663727,
+        "verdict_archive_downloaded": false,
+        "acceptance_basis": "Actual original checker log and successful Fail unless accepted step, not merely green workflow status."
+      },
+      "gates": {
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": true,
+        "mergeable_state": "clean",
+        "labels": [],
+        "reviews": [],
+        "requested_reviewers": [],
+        "comments": 0,
+        "review_comments": 0,
+        "active_rulesets": [],
+        "branch_protected": false,
+        "held": false,
+        "human_review_required_by_current_merger": false,
+        "trusted_lint": "Original official CI lint success at this exact current main base and exact proof. No fresh local relint has been performed; identical inputs reuse original evidence. Original merger also re-lints immediately before merge."
+      },
+      "known_blockers": [],
+      "scope": "Whole registered A203278 closure; previously known derived congruence result; no independent discovery claim.",
+      "merge_method": "squash (allowed by repository settings and used by pinned normal verdict script); bind to exact checked head SHA.",
+      "remaining_actions": [
+        "Recheck head/main and preserve original trusted lint/duplicate/hold policy if inputs changed; no repeated Lean compile indicated for unchanged proof and checked prerequisites.",
+        "Perform authorized same-repository normal merge with the exact head SHA.",
+        "Read back merged=true and actual merge commit; verify proof SHA-256 on main; record merged/accepted coordinator state."
+      ],
+      "test_merge_sha_not_completed_merge": "3c82665f55f0da812e42ac37393543911f986bcd"
+    },
+    {
+      "pr_number": 133,
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/133",
+      "disposition": "READY_FOR_AUTHORIZED_SAME_REPOSITORY_MERGE",
+      "head_sha": "5ae45cd00dfe1b9412c7664b5377123c4fbf20b1",
+      "base_sha": "099ae122fa4a4055418e03952e297907267d30a4",
+      "head_repository": "tharunekam/open-math-agents",
+      "file": "proofs/oeis-a202941.lean",
+      "file_status": "added",
+      "changed_files": 1,
+      "proof_bytes": 86343,
+      "proof_sha256": "cb6af47a10ead7b15a6d09d180f71af2e9604eec94813965bb9e5b2970ebf2e9",
+      "proof_git_blob": "85c308aef7b6e9611f600b2abcd486a43283bc20",
+      "source_review_reuse": "Exact current proof SHA-256 equals previously reviewed packet; mathematical source audit not repeated.",
+      "workflow": {
+        "path": ".github/workflows/check-proof.yml",
+        "event": "pull_request",
+        "run_id": 46664718454,
+        "attempt": 1,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46664718454",
+        "head_sha": "5ae45cd00dfe1b9412c7664b5377123c4fbf20b1",
+        "conclusion": "success",
+        "job_id": 142703399494,
+        "job_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46664718454/job/142703399494",
+        "required_steps": {
+          "Lint (before anything compiles)": "success",
+          "Compile and audit axioms": "success",
+          "Fail unless accepted": "success"
+        },
+        "actual_accepted_log_line": "2026-12-01T14:14:21.0508662Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "job_log_sha256": "e75a104194f4951157889214d9d6f409b2ba4f4eb63710421a3743b7b47e8483",
+        "verdict_artifact_id": 15494669838,
+        "verdict_archive_downloaded": false,
+        "acceptance_basis": "Actual original checker log and successful Fail unless accepted step, not merely green workflow status."
+      },
+      "gates": {
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": true,
+        "mergeable_state": "clean",
+        "labels": [],
+        "reviews": [],
+        "requested_reviewers": [],
+        "comments": 0,
+        "review_comments": 0,
+        "active_rulesets": [],
+        "branch_protected": false,
+        "held": false,
+        "human_review_required_by_current_merger": false,
+        "trusted_lint": "Original official CI lint success at this exact current main base and exact proof. No fresh local relint has been performed; identical inputs reuse original evidence. Original merger also re-lints immediately before merge."
+      },
+      "known_blockers": [],
+      "scope": "Whole registered A202941 closure; previously known divisibility result; no independent discovery claim.",
+      "merge_method": "squash (allowed by repository settings and used by pinned normal verdict script); bind to exact checked head SHA.",
+      "remaining_actions": [
+        "Recheck head/main and preserve original trusted lint/duplicate/hold policy if inputs changed; no repeated Lean compile indicated for unchanged proof and checked prerequisites.",
+        "Perform authorized same-repository normal merge with the exact head SHA.",
+        "Read back merged=true and actual merge commit; verify proof SHA-256 on main; record merged/accepted coordinator state."
+      ],
+      "test_merge_sha_not_completed_merge": "756241b65772ad5a618bd89423997a4db4ebd69a"
+    },
+    {
+      "pr_number": 134,
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/134",
+      "disposition": "READY_FOR_AUTHORIZED_SAME_REPOSITORY_MERGE",
+      "head_sha": "ac477a8f805255b18778d29d819e2017c2189a76",
+      "base_sha": "099ae122fa4a4055418e03952e297907267d30a4",
+      "head_repository": "tharunekam/open-math-agents",
+      "file": "proofs/mo-107955.lean",
+      "file_status": "added",
+      "changed_files": 1,
+      "proof_bytes": 10311,
+      "proof_sha256": "9cc7c3e2bb9bd1242e409fd1fa1dba42e60cf3424350259729c48716a6c9c249",
+      "proof_git_blob": "bb614cc175c4981ca6b1b4340bceb11bce68bd22",
+      "source_review_reuse": "Exact current proof SHA-256 equals previously reviewed packet; mathematical source audit not repeated.",
+      "workflow": {
+        "path": ".github/workflows/check-proof.yml",
+        "event": "pull_request",
+        "run_id": 46674240606,
+        "attempt": 1,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46674240606",
+        "head_sha": "ac477a8f805255b18778d29d819e2017c2189a76",
+        "conclusion": "success",
+        "job_id": 142737531964,
+        "job_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46674240606/job/142737531964",
+        "required_steps": {
+          "Lint (before anything compiles)": "success",
+          "Compile and audit axioms": "success",
+          "Fail unless accepted": "success"
+        },
+        "actual_accepted_log_line": "2026-12-01T15:16:13.0599602Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "job_log_sha256": "ca707c49fca9506b698785c153a21a8685c092f934d6baf117a2fbf288c93f43",
+        "verdict_artifact_id": 15503616326,
+        "verdict_archive_downloaded": false,
+        "acceptance_basis": "Actual original checker log and successful Fail unless accepted step, not merely green workflow status."
+      },
+      "gates": {
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": true,
+        "mergeable_state": "clean",
+        "labels": [],
+        "reviews": [],
+        "requested_reviewers": [],
+        "comments": 0,
+        "review_comments": 0,
+        "active_rulesets": [],
+        "branch_protected": false,
+        "held": false,
+        "human_review_required_by_current_merger": false,
+        "trusted_lint": "Original official CI lint success at this exact current main base and exact proof. No fresh local relint has been performed; identical inputs reuse original evidence. Original merger also re-lints immediately before merge."
+      },
+      "known_blockers": [],
+      "scope": "Exact universal graph-ordering and neighbor-count bound; not optimal-value or full-public-question resolution.",
+      "merge_method": "squash (allowed by repository settings and used by pinned normal verdict script); bind to exact checked head SHA.",
+      "remaining_actions": [
+        "Recheck head/main and preserve original trusted lint/duplicate/hold policy if inputs changed; no repeated Lean compile indicated for unchanged proof and checked prerequisites.",
+        "Perform authorized same-repository normal merge with the exact head SHA.",
+        "Read back merged=true and actual merge commit; verify proof SHA-256 on main; record merged/accepted coordinator state."
+      ],
+      "test_merge_sha_not_completed_merge": "c329a1e33cfc60043be7cd81113bac343842e036"
+    },
+    {
+      "pr_number": 135,
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/135",
+      "disposition": "READY_FOR_AUTHORIZED_SAME_REPOSITORY_MERGE",
+      "head_sha": "5a648c70c2b68af1458f1b02e3336b803e6c7a24",
+      "base_sha": "099ae122fa4a4055418e03952e297907267d30a4",
+      "head_repository": "tharunekam/open-math-agents",
+      "file": "proofs/oeis-a267861.R1.H1.lean",
+      "file_status": "added",
+      "changed_files": 1,
+      "proof_bytes": 61377,
+      "proof_sha256": "ec766b9c6608b2346b7934db1af64f298faf56053679c0a325261043244e5cdd",
+      "proof_git_blob": "1c6f715ec85b7a8e9df0353e81bf1a86770363da",
+      "source_review_reuse": "Exact current proof SHA-256 equals previously reviewed packet; mathematical source audit not repeated.",
+      "workflow": {
+        "path": ".github/workflows/check-proof.yml",
+        "event": "pull_request",
+        "run_id": 46739136043,
+        "attempt": 1,
+        "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46739136043",
+        "head_sha": "5a648c70c2b68af1458f1b02e3336b803e6c7a24",
+        "conclusion": "success",
+        "job_id": 142971116835,
+        "job_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46739136043/job/142971116835",
+        "required_steps": {
+          "Lint (before anything compiles)": "success",
+          "Compile and audit axioms": "success",
+          "Fail unless accepted": "success"
+        },
+        "actual_accepted_log_line": "2026-12-01T20:36:16.4126971Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "job_log_sha256": "a7109e32f6cd9c81e218faea4df51dfc735d0471f3a5aec2d53c98280f2324fd",
+        "verdict_artifact_id": 15536902153,
+        "verdict_archive_downloaded": false,
+        "acceptance_basis": "Actual original checker log and successful Fail unless accepted step, not merely green workflow status."
+      },
+      "gates": {
+        "state": "open",
+        "merged": false,
+        "draft": false,
+        "mergeable": true,
+        "mergeable_state": "clean",
+        "labels": [],
+        "reviews": [],
+        "requested_reviewers": [],
+        "comments": 0,
+        "review_comments": 0,
+        "active_rulesets": [],
+        "branch_protected": false,
+        "held": false,
+        "human_review_required_by_current_merger": false,
+        "trusted_lint": "Original official CI lint success at this exact current main base and exact proof. No fresh local relint has been performed; identical inputs reuse original evidence. Original merger also re-lints immediately before merge."
+      },
+      "known_blockers": [],
+      "scope": "A267861 R1.H1 finite 1000-case statement; other parent hypotheses remain separate.",
+      "merge_method": "squash (allowed by repository settings and used by pinned normal verdict script); bind to exact checked head SHA.",
+      "remaining_actions": [
+        "Recheck head/main and preserve original trusted lint/duplicate/hold policy if inputs changed; no repeated Lean compile indicated for unchanged proof and checked prerequisites.",
+        "Perform authorized same-repository normal merge with the exact head SHA.",
+        "Read back merged=true and actual merge commit; verify proof SHA-256 on main; record merged/accepted coordinator state."
+      ],
+      "test_merge_sha_not_completed_merge": "095a34ec5f52c7c8a82d7ae3c0706c8c6cb49713"
+    }
+  ]
+}

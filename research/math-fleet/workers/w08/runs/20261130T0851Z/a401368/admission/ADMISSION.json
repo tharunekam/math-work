@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "finalized_at": "2026-11-30T11:54:32.282089+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a401368.R1.H1",
+  "target_sha256": "fba9ddccd28d28ff8f9194952e74364275ec1b203844f9f909d73e035833fd3b",
+  "assigned_worker": "w08",
+  "status": "no_snapshot_admission_blocker; refresh_and_fenced_take_required_before_development",
+  "main_commit": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+  "official_checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+  "source": {
+    "reduction": {
+      "path": "reductions/oeis-a401368.R1.lean",
+      "git_blob": "0d9621adf0f84ae72d91086216217e3cf0d8537c",
+      "sha256": "94e01d0befa2bef080b14def195590adca026dfb53cf61741dc971e989d7111f",
+      "bytes": 799
+    },
+    "parent": {
+      "path": "statements/oeis-a401368.lean",
+      "git_blob": "73fcdaf3b712a3ff26076813124960f2dad2ca09",
+      "sha256": "e8391563b07f4da1c5e818c504dc4cf7763c59e02b272f950ffb018106ed84bc",
+      "bytes": 1621
+    },
+    "current_and_checker_sources_identical": true,
+    "current_reduction_binding": "Cached complete inventory plus complete unchanged-family comparison chain to fresh unchanged main; exact cached bytes equal checker read.",
+    "checker_pin_change_required": false
+  },
+  "target_import": "OMAReductions.R_oeis_a401368_R1",
+  "target_guard": "_root_.OMA.R_oeis_a401368_R1.H1",
+  "proof_path": "proofs/oeis-a401368.R1.H1.lean",
+  "literal_H1": "\u2200 n : \u2115, n \u2264 300 \u2192 (2 < n \u2192 \u2203 p q : \u2115, IsTwinPrime p \u2227 IsCousinPrime q \u2227 p + q = 2 * n)",
+  "literal_predicates": {
+    "IsTwinPrime": "Nat.Prime p \u2227 (Nat.Prime (p - 2) \u2228 Nat.Prime (p + 2))",
+    "IsCousinPrime": "Nat.Prime q \u2227 (Nat.Prime (q - 4) \u2228 Nat.Prime (q + 4))"
+  },
+  "source_fidelity": {
+    "domains": "All variables natural, including truncated subtraction.",
+    "nonvacuous_range": "3 \u2264 n \u2264 300, exactly 298 cases.",
+    "vacuous_inputs": [
+      0,
+      1,
+      2
+    ],
+    "no_pair_ordering_required": true,
+    "both_neighbor_directions_allowed": true,
+    "excluded_scope": "H2 n>300 and the unbounded parent; no parent closure.",
+    "parent_placeholder": "Parent main contains its existing sorry. A later H1 proof must use the predicates without depending on that parent theorem.",
+    "reduction_credit": "@dogaozden",
+    "conjecture_credit_in_parent": "Ali Ashter, October 23, 2026",
+    "prior_finite_claims": [
+      "R1 already says H1 is a finite computation checked case by case.",
+      "Parent reports the OEIS entry has verified 2n\u22643.4*10^10. These are preserved source claims, not newly audited certificates."
+    ],
+    "novelty_claim": false
+  },
+  "inventory": {
+    "baseline_commit": "8f25765fb90e6a449159638d3082a1cd62b03583",
+    "family_paths": [
+      "reductions/oeis-a401368.R1.lean"
+    ],
+    "exact_or_ancestor_proof_present": false,
+    "descendant_reduction_present": false,
+    "compositional_closure_found": false,
+    "comparison_summary": "COMPARISON_SUMMARY.json"
+  },
+  "annotations": {
+    "data/status_overrides.json": {
+      "sha256": "02b9f9f330810bbc88cf2741d10a997134974dc126390fbd67130fa6883ddd5e",
+      "git_blob": "41be8c8dbcb8954f83ae1a36462ad249d0b4c0af",
+      "family_annotation_found": false
+    },
+    "data/settled_elsewhere.json": {
+      "sha256": "c69a64e936a41db8a3edecf6f6546054636ef9863e70924722e7341983fca3fe",
+      "git_blob": "cabf204aaebe4ec5dbc3b9f1e4932df69854ef94",
+      "family_annotation_found": false
+    },
+    "data/elsewhere_cleared.json": {
+      "sha256": "433c03ffb00d9a728b73aa23ed5ddb35d5605447fb4bc909c128854e53419b56",
+      "git_blob": "0fc9616405960659130060bbc44787c10025eef9",
+      "family_annotation_found": false
+    },
+    "data/placeholders.json": {
+      "sha256": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+      "git_blob": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+      "family_annotation_found": false
+    }
+  },
+  "control": {
+    "commit": "bfbffb85e9cf79268d62fcae08c5fea2ada654ee",
+    "path": "research/math-fleet/CONTROL.json",
+    "git_blob": "809184633d2d2f5f47c80773641eba148b69505a",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/bfbffb85e9cf79268d62fcae08c5fea2ada654ee/research/math-fleet/CONTROL.json",
+    "revision": 588,
+    "updated_at": "2026-11-30T11:50:07.268262Z",
+    "worker": {
+      "generation": 5,
+      "lease": {
+        "expires_at": "2026-11-30T13:20:07.268262Z",
+        "heartbeat_at": "2026-11-30T11:50:07.268262Z",
+        "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+        "started_at": "2026-11-30T08:52:56.132286Z",
+        "target": "oeis-a275656.R1.H1",
+        "worker_generation": 5
+      }
+    },
+    "target_record": null,
+    "override": null,
+    "family_record_keys": [],
+    "family_events": [],
+    "source": "Fresh authenticated ref followed by file read at that exact immutable commit.",
+    "sha256": "4ebc032b8fa8a0119829af33ddb150589464350b89538ee438f32978b30690cc",
+    "local_identical_original_proposal": "../next_worker_coordination/a275_heartbeat1/proposal.json",
+    "proposal_sha256": "d409d62075a1da5428a8a10883a4a9fdf40c3220ece97158d31b11537aed689e"
+  },
+  "competitors": {
+    "family_exact_canonical_head_all_state_searches_empty": true,
+    "canonical_ref_http_status": 404,
+    "main_targeting_open_prs_checked": 5,
+    "changed_filenames_checked": 373,
+    "matching_family_files": [],
+    "reused_filename_sets_only_at_unchanged_exact_heads": [
+      126,
+      120,
+      104
+    ],
+    "details": "REMOTE_OBSERVATIONS.json"
+  },
+  "policy": {
+    "scope": "Only tharunekam/open-math-agents.",
+    "references": [
+      "../a343387_verification/reference/CURRENT_USER_SCOPE.md",
+      "../a343387_verification/reference/OPERATING_PROTOCOL.md"
+    ],
+    "admission_data_unchanged": true,
+    "official_checker_and_check_proof_unchanged": true,
+    "prior_operational_policy_review": "../a343411_admission/POLICY_DELTA.patch"
+  },
+  "tractability": {
+    "route_after_claim": "For each n=3,\u2026,300, supply a pair p,q and discharge the finite prime and sum facts with trusted arithmetic proof tactics.",
+    "finite_bounds": "Any nonnegative solution has p,q \u2264 2n \u2264 600; the tested neighboring numbers are at most 604.",
+    "mathematical_scope": "A complete finite certificate for H1 is a realistic route; existence for every case has not been independently recomputed during this admission.",
+    "witness_search_performed": false,
+    "proof_or_certificate_created": false
+  },
+  "remaining_gate": "Root must preserve/resolve and release held A275656 as appropriate, refresh main/competitors/CONTROL and obtain the exact A401368 target fence before proof development.",
+  "no_claim": true,
+  "no_remote_mutation": true,
+  "no_runtime_invocation": true,
+  "rate_limit_error_observed": false
+}

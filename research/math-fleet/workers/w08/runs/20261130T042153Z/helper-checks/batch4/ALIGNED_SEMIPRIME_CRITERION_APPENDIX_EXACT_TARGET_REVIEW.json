@@ -1,0 +1,64 @@
+{
+  "status": "PASS_independent_mathematical_and_source_review_of_frozen_appendix_only_not_compiled",
+  "reviewer": "/root/exact_target",
+  "reviewed_at_utc": "2026-11-30T06:18:36.081401+00:00",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeCriterion.append.draft.lean",
+    "sha256": "5334bc9b38fc6919fd2cb7163ae67eab18fffb34346546a137a0f5838bf60737",
+    "bytes": 10136,
+    "lines": 228
+  },
+  "scope": "Preliminary independent review of the new 228-line composition appendix. The final complete dependency assembly and explicit named guard are not present in this review and require a separate exact-byte binding and compilation.",
+  "statement": {
+    "selected_final_name": "Research.Erdos396.AlignedSemiprimeCriterion.window_dvd_iff",
+    "hypotheses": [
+      "19 <= L <= N",
+      "Actual reduced-factorial modulus with binary budget and retained binary depth divides N+1",
+      "Explicit full-window small-prime payment for every prime at most L",
+      "Fixed functions p,q provide distinct prime factors above L of every normalized term N+1-c=c*p(c)*q(c) for 1<=c<=L"
+    ],
+    "conclusion": "N.descFactorial L divides N.centralBinom iff every factor pair has q(c)<2*c*p(c) and both doubled cofactor remainders reach their respective primes.",
+    "public_declarations_in_appendix": 2,
+    "new_selected_declarations_planned": 1,
+    "non_strict_residue_thresholds": "Faithful to the exact local theorem and avoid adding a parity proof; with the stated prime-size conditions they agree with the strict inequalities in the ordinary note."
+  },
+  "proof_checks": [
+    "The first two private helpers are byte-identical to the corresponding 1717-byte slice in the kernel-checked BalancedSemiprimeWindow v1 appendix. The finite-product valuation sum isolates at most one divisible term for any r>=L.",
+    "The normalization lemma uses c<=L<=N and c>=1 to remove truncated subtraction, deriving both N=c*p*q+(c-1) and N+1=c*(p*q+1).",
+    "The local iff applies the eight-prime depth theorem only after the ratio hypothesis is present. Its uniform 4*L^2<p conclusion implies 4*c^2<p by c<=L. This correctly supplies the previously explicit size premise without circular use of payment.",
+    "Necessity maps c to the valid window index c-1. Finset.dvd_prod_of_mem supplies term divisibility; explicit witnesses c*q and c*p supply the prime divisors. Transitivity and the already compiled prime-power valuation criterion yield both valuations at least one.",
+    "If the necessary ratio q<2*c*p failed, the outside-range lemma would force the q valuation to zero. The lemma gets c<p from c<=L<p, and the normalized endpoint is rewritten to N before contradiction.",
+    "Sufficiency uses the exact local equivalence to obtain both prime payments for each normalized term. The coefficient c contributes no valuation at any r>L; distinct primes p<q contribute cost one at themselves and zero elsewhere.",
+    "The large-prime finite-sum helper turns per-term payment into full-window payment. Full small-prime payment is used explicitly in the complementary case, and factorization comparison is applied only after positive-window and central-binomial nonzero proofs.",
+    "Nonprime factorization arguments contribute zero and are handled explicitly. The c=1 and c=L endpoint indices are valid; p and q outside the active index range are irrelevant.",
+    "The final wrapper obtains only prime-power depth from the actual reduced-factorial alignment theorem. It does not claim depth alone supplies small-prime payment, and it does not omit that separate hypothesis.",
+    "No simultaneous endpoint existence, prime tuple construction, full Erdos396 proof, or catalog closure is asserted by the statement."
+  ],
+  "api_evidence": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run1/evidence/erdos396-compact-counterexample/source.lean",
+      "fact": "Actual kernel-checked Finset.dvd_prod_of_mem after descFactorial expansion and pow_dvd_iff_le_factorization use exactly the shapes used in the new necessity bridge."
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/BalancedSemiprimeWindow.v1.append.lean",
+      "fact": "The copied product/valuation isolation helpers and the term-factorization comparison pattern were compiled in actual run 46363480058."
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.v3.lean",
+      "fact": "The prime_power_depth interface was compiled in actual run 46363480058."
+    }
+  ],
+  "dependency_binding_status": "Ratio boundary, inside-range exact valuation, and height candidates are independently reviewed and currently awaiting actual checker outcome. Bind the final source to the successful immutable versions, preserving these statement types.",
+  "copied_helpers_exact_bytes": true,
+  "source_mutated": false,
+  "compiler_invoked": false,
+  "guard_reviewed": false,
+  "actual_axiom_claim": false,
+  "blocking_findings": [],
+  "remaining_gates": [
+    "Successful exact dependency compilation or repair",
+    "Complete self-contained source and named guard byte binding",
+    "Adapter policy/assembly preflight",
+    "Pinned Lean kernel and actual axiom reports"
+  ]
+}

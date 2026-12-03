@@ -1,0 +1,9 @@
+# Official check of A154285 H1
+
+The unchanged fork checker accepted `OMA.solution` at commit `7a6e7f0408abb8d852ea703a2867f2d9448a4ad0`. For every natural number from 5 through 300, the proof gives an odd prime and two Lucas numbers whose sum is that number. At least one of the Lucas numbers is odd. The proof uses the registered recurrence and establishes that indices from 0 through 5 suffice for all 296 cases. H2 covers the integers above 300. [Immutable proof](https://github.com/tharunekam/open-math-agents/blob/7a6e7f0408abb8d852ea703a2867f2d9448a4ad0/proofs/oeis-a154285.R1.H1.lean) · [Registered reduction](https://github.com/tharunekam/open-math-agents/blob/0359fcdc807047ee0eda3b5c83418506e3ac8874/reductions/oeis-a154285.R1.lean)
+
+The commit adds one 919-byte proof to parent `0359fcdc807047ee0eda3b5c83418506e3ac8874`. Its Git blob is `c1f4ef4a83928be9b5562ff35bec1e817d0bdd86` and its SHA-256 is `7ff9cd41ca2c085a8f3a80b34563afe74892655de20513b885cdbf03497b1815`. The original statement credits @azmiozgen and names Zhi-Wei Sun as the conjecture’s author. The finite reduction credits @dogaozden. [Registered statement and Lucas recurrence](https://github.com/tharunekam/open-math-agents/blob/0359fcdc807047ee0eda3b5c83418506e3ac8874/statements/oeis-a154285.lean)
+
+The official invocation built both registered imports and exited zero in 104.270 seconds, with peak child RSS of 7,216,144 KiB. The checker-generated 93-byte footer requires `_root_.OMA.R_oeis_a154285_R1.H1`. Its named axiom report contains exactly `propext`, `Classical.choice` and `Quot.sound`. [Captured guard](GUARD.json) · [Raw compiler output](official-compiler-output.log) · [Official verdict](verdict.json)
+
+The original run receipt has SHA-256 `60c0fb77d8790e9e086dcf00deb1c7e4d22a50f590fb567d408dd40794392280`. The raw checker verdict has SHA-256 `710aa5314e96ae74fc152fba41c789c2189ee8975818d95d01d31fb4b0e32996`. [Run receipt and input pins](EVIDENCE.json)

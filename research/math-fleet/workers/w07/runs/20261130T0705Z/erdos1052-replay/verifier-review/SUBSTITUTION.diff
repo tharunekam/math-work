@@ -1,0 +1,119 @@
+--- research/math-fleet/workers/w07/verify_erdos1052_mod3.py
++++ research/math-fleet/workers/w07/verify_erdos1052_replay.py
+@@ -7,12 +7,12 @@
+ 
+ OWNER = "tharunekam/open-math-agents"
+ BRANCH = "refs/heads/research/math-fleet/w07"
+-TARGET = "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1"
++TARGET = "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1"
+ PROOF_PATH = f"proofs/{TARGET}.lean"
+ VERIFIER_COMMIT = "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8"
+-REDUCTION_BLOB = "eafb101422076057818db4259acd1a3785e6e857"
+-WORKFLOW_PATH = ".github/workflows/math-fleet-w07-erdos1052-mod3-verify.yml"
+-DRIVER_PATH = "research/math-fleet/workers/w07/verify_erdos1052_mod3.py"
++REDUCTION_BLOB = "39c3b79102e2499a996e5e54c6b69e6782e95088"
++WORKFLOW_PATH = ".github/workflows/math-fleet-w07-erdos1052-replay-verify.yml"
++DRIVER_PATH = "research/math-fleet/workers/w07/verify_erdos1052_replay.py"
+ 
+ 
+ def load_verifier():
+@@ -34,14 +34,14 @@
+     commit = os.environ["GITHUB_SHA"]
+     verifier.head(verifier.SOURCE, commit)
+     proof = verifier.git(verifier.SOURCE, "show", f"HEAD:{PROOF_PATH}").stdout
+-    parent_path = "reductions/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.lean"
++    parent_path = "reductions/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.lean"
+     parent = verifier.git(verifier.CHECKER, "rev-parse", f"HEAD:{parent_path}")
+     verifier.require(parent.stdout.decode().strip() == REDUCTION_BLOB, "parent reduction changed")
+     request = {
+         **verifier.PINS,
+         "schema_version": 1,
+         "purpose": "proof_verification",
+-        "request_id": "w07-erdos1052-mod3-" + commit,
++        "request_id": "w07-erdos1052-replay-" + commit,
+         "target_id": TARGET,
+         "source_repository": OWNER,
+         "source_commit": commit,
+--- .github/workflows/math-fleet-w07-erdos1052-mod3-verify.yml
++++ .github/workflows/math-fleet-w07-erdos1052-replay-verify.yml
+@@ -1,13 +1,13 @@
+-name: math-fleet-w07-erdos1052-mod3-verify
+-run-name: "Verify Erdős 1052 nested R3.H1 (mod 3) · ${{ github.sha }}"
++name: math-fleet-w07-erdos1052-replay-verify
++run-name: "Verify Erdős 1052 R47.H1 (replay) · ${{ github.sha }}"
+ 
+ on:
+   push:
+     branches: [research/math-fleet/w07]
+     paths:
+-      - .github/workflows/math-fleet-w07-erdos1052-mod3-verify.yml
+-      - research/math-fleet/workers/w07/verify_erdos1052_mod3.py
+-      - proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1.lean
++      - .github/workflows/math-fleet-w07-erdos1052-replay-verify.yml
++      - research/math-fleet/workers/w07/verify_erdos1052_replay.py
++      - proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean
+ 
+ permissions:
+   contents: read
+@@ -37,9 +37,9 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /.github/workflows/math-fleet-w07-erdos1052-mod3-verify.yml
+-            /proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1.lean
+-            /research/math-fleet/workers/w07/verify_erdos1052_mod3.py
++            /.github/workflows/math-fleet-w07-erdos1052-replay-verify.yml
++            /proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean
++            /research/math-fleet/workers/w07/verify_erdos1052_replay.py
+ 
+       - name: Check out the previously tested verifier from the owner repository
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+@@ -77,7 +77,7 @@
+           git -C fc checkout --quiet --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+ 
+       - name: Verify source hashes, toolchain pins and official lint
+-        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_mod3.py prepare
++        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_replay.py prepare
+ 
+       - name: Restore exact trusted compiler and dependency cache
+         id: cache
+@@ -113,7 +113,7 @@
+           } 2>&1 | tee "$GITHUB_WORKSPACE/evidence/setup.log"
+ 
+       - name: Record actual compiler versions and check every dependency revision
+-        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_mod3.py environment
++        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_replay.py environment
+ 
+       # Save only the trusted bootstrap/dependencies. Never save after compiling a proof.
+       - name: Save trusted cache before any submitted proof executes
+@@ -127,25 +127,25 @@
+ 
+       - name: Run unmodified official checker and capture complete evidence
+         timeout-minutes: 52
+-        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_mod3.py check
++        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_replay.py check
+ 
+       - name: Bind actual guard, full axiom report and exit code
+         if: always()
+-        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_mod3.py finalize
++        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_replay.py finalize
+ 
+       - name: Upload actual verification evidence
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+         with:
+-          name: math-fleet-w07-erdos1052-mod3-${{ github.sha }}-${{ github.run_attempt }}
++          name: math-fleet-w07-erdos1052-replay-${{ github.sha }}-${{ github.run_attempt }}
+           path: evidence/
+           if-no-files-found: error
+           retention-days: 30
+ 
+       - name: Show real proof diagnostics and statement-guard evidence
+         if: always()
+-        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_mod3.py report
++        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_replay.py report
+ 
+       - name: Require acceptance for the pushed proof
+         if: always()
+-        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_mod3.py gate
++        run: python3 -I source/research/math-fleet/workers/w07/verify_erdos1052_replay.py gate

@@ -1,0 +1,13 @@
+# Clean publication-head replay check
+
+The exact R47.H1 proof at clean one-proof commit `b91192d2a0f46937d7fd362c64c38182b3ade1ad` passed the unchanged official checker and original statement guard in [run 46409463567](https://github.com/tharunekam/open-math-agents/actions/runs/46409463567), requested by `8c4756b192fb9632ec9657a249bdf158d7caedd7`. Independent receipt review passes in `independent_review/TRIAGE_ACTUAL_W07_RECEIPT_REVIEW.json` (SHA256 `0e7e2c43c6306b560b2d44249989a02756bce51cf63a3d761244e6dc7bd4c8ef`).
+
+The source is 8176 bytes, SHA256 `ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a`, Git blob `a53f23b2a8ce70db4646e2fd8c19fbc7a2df86ea`. The 8302-byte compiler input is exactly that source plus the original guard and axiom-report command, SHA256 `3d33d96a57f5c86ca2a533ad2a7020f30686a7064eb12e3901cd572ceb09944d`. Lint, official checker, build and proof exits are integer zero. The actual axioms of `OMA.solution` are exactly `propext`, `Classical.choice`, and `Quot.sound`.
+
+All 27 original UTF-8 artifact members, including the complete 26-entry SHA256SUMS, are preserved byte-for-byte under `artifact/`. The API-bound ZIP digest is `e835960c05b9bfe43bfcbe5def1c9740b9af5c5e85f1c40bcf06e794c0f804c0` (28850 bytes); the binary ZIP is not part of this source archive. The primary binding's historical `independent_receipt_review_pending` field records the earlier primary-check timestamp and is superseded by the final independent PASS, without altering the frozen original.
+
+Lean 4.33.1 commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, Lake, all nine package revisions and installer bytes match the contract. Elan reports 4.5.0 here versus 4.4.0 in the earlier source449 receipt; the contract pins the installer and Lean toolchain, not that earlier manager release. The environment receipt is pre-proof. Existing prebuilt dependency origin-attestation and non-adversarial execution limitations remain.
+
+The verification key intentionally omits source and request commit IDs. This new head is established by its actual request, provenance, independently read commit records and actual run, not key equality. The failed earlier owner attempt and the accepted source449 receipt remain distinct immutable evidence.
+
+This closes the native gate for the named intermediate H1 only. Canonical PR submission, normal PR CI and actual merge are separate subsequent gates. The parent H3 is a conditional uniform bound on the number of large prime divisors of `2^a+1` for fixed odd powerful `c`; it is not a support-existence statement. See `../r47-parent/H3_INTERFACE.md`. Earlier loose prose is clarified here; no earlier frozen source or receipt is edited. The parent and full Erdős problem are not claimed solved.

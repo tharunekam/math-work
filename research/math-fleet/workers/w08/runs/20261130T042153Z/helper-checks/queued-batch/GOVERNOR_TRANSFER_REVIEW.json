@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T04:24:45.580590+00:00",
+  "reviewer": "/root/github_status",
+  "status": "independent_source_and_mathematical_review_passed_uncompiled",
+  "compiled": false,
+  "actual_axiom_report_obtained": false,
+  "catalog_solution": false,
+  "input_pins": {
+    "GovernorTransfer.lean": {
+      "bytes": 10303,
+      "sha256": "d1dd002eedd9e290c5a2aa94cf08695eae4cc5822eb73c5dc2a4a29fae41fd16"
+    },
+    "BoundaryCarry.checked.lean": {
+      "bytes": 5514,
+      "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b"
+    },
+    "GovernorTransfer.append.lean": {
+      "bytes": 4789,
+      "sha256": "bcc9b4457237c579d996d2090686a7efeceb2b927a7b26ba1804b911da5ef80a"
+    },
+    "GovernorTransfer.guard.lean": {
+      "bytes": 1724,
+      "sha256": "a00c49936ff4b2ed7901417c1f514c4caec39d361b992e00df3aae1343622659"
+    },
+    "ProgressionObstruction.guard.lean": {
+      "bytes": 1194,
+      "sha256": "bef9ad3d5ad664f8cb35f18bf1ad3f114ef080c84adf52b08ec580d395fbe8c3"
+    },
+    "governor_transfer_independent_audit.py": {
+      "bytes": 5782,
+      "sha256": "f38de9240879313aec7f48b08e191249ae1d7d3850b4f07038f37ec3b8f197c7"
+    },
+    "GOVERNOR_TRANSFER_FINITE_REVIEW.json": {
+      "bytes": 2906,
+      "sha256": "e40982483ce6ee74fc773a5f1eb1be07f3a59cc4dba9fa98b81600c7948a0995"
+    },
+    "../ProgressionObstruction.lean": {
+      "bytes": 6470,
+      "sha256": "3bb28ba81ef9d59092f47730996d4c3e40ea43e31227d2da151f3cd2b47dc739"
+    }
+  },
+  "prefix": {
+    "local_concatenation_matches": true,
+    "independently_fetched_same_repository_bytes_match": true,
+    "checked_source_commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+    "checked_source_path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+    "url": "https://github.com/tharunekam/open-math-agents/blob/c5d8bcb83f815fd6bb5e8e19ae830681c58f075d/research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+    "note": "The previously checked prefix is reused byte-for-byte. Its earlier verdict does not compile the new extension."
+  },
+  "proof_reviews": [
+    {
+      "name": "Research.Erdos396.GovernorTransfer.centralBinom_valuation_le_shift",
+      "verdict": "pass",
+      "argument": "Write m=p*q. The boundary formula with e=1,j=0 gives Vp(C(2m,m))=Vp(C(2q,q)). For j<p the same formula adds the nonnegative valuation of C(2j,j) and a nonnegative incoming-carry term. This proves monotonicity including m=0,p=2,j=0.",
+      "lean_review": "Divisibility witness orientation, pow_one simplification and natural-number nonnegativity are compatible with the final omega proof."
+    },
+    {
+      "name": "Research.Erdos396.GovernorTransfer.governor_shift_prime_payment",
+      "verdict": "pass",
+      "argument": "For p dividing m, positive m and nonzero central binomial justify factorization_le_iff_dvd; transfer the resulting exponent bound through the first lemma. Otherwise the exponent of m is zero.",
+      "lean_review": "The Finsupp.le_def conversion is pointwise and the nonzero side conditions are supplied."
+    },
+    {
+      "name": "Research.Erdos396.GovernorTransfer.residue_of_window_divisor",
+      "verdict": "pass",
+      "argument": "j<L<=n ensures n=(n-j)+j; j<L<=p ensures j<p. Divisibility then gives n mod p=j. No primality is required. The p=0 case admits no j and p=1 is valid.",
+      "lean_review": "Nat.sub_add_cancel, Nat.add_mod and Nat.mod_eq_zero_of_dvd have the correct directions."
+    },
+    {
+      "name": "Research.Erdos396.GovernorTransfer.governor_window_large_prime_payment",
+      "verdict": "pass",
+      "argument": "All descending-factorial terms are positive. At a prime p>=L, at most one of the L offsets is divisible by p because every such offset equals n mod p. Factorization of the product is therefore a single summand or zero, and the governor shift lemma pays the single term at n.",
+      "lean_review": "factorization_prod_apply receives the nonzero proof for every member. sum_eq_single has both off-diagonal and absent-index obligations supplied; the chosen index is in range. The empty-window branch is zero."
+    },
+    {
+      "name": "Research.Erdos396.GovernorTransfer.governor_window_dvd_of_small_prime_payment",
+      "verdict": "pass",
+      "argument": "The denominator product is nonzero. For a prime below L use the explicitly retained hsmall hypothesis; every prime at least L is covered by the preceding theorem. At nonprimes the denominator factorization is zero. Pointwise factorization comparison implies divisibility.",
+      "lean_review": "No small-prime hypothesis is erased, and L=0,n=0 is valid. Nat.factorization_eq_zero_of_not_prime takes the explicit integer argument as written."
+    }
+  ],
+  "guard_review": {
+    "governor_transfer": {
+      "status": "all_five_exact_types_faithful",
+      "namespace": "Research.Erdos396.GovernorTransfer.Guards",
+      "named_guards": [
+        "centralBinom_valuation_le_shift",
+        "governor_shift_prime_payment",
+        "residue_of_window_divisor",
+        "governor_window_large_prime_payment",
+        "governor_window_dvd_of_small_prime_payment"
+      ],
+      "root_qualified_references": true,
+      "no_imports": true,
+      "no_hash_commands": true
+    },
+    "progression_obstruction": {
+      "status": "all_four_exact_types_faithful",
+      "namespace": "Research.Erdos396.ProgressionGuards",
+      "named_guards": [
+        "bounded_positive_multiplier",
+        "progression_prime_obstruction",
+        "progression_failure_above",
+        "progression_constraints_and_failure"
+      ],
+      "root_qualified_references": true,
+      "no_imports": true,
+      "no_hash_commands": true,
+      "detail": "The explicit forall guards preserve every implicit source parameter, strict inequality, conjunction component and Q hypothesis. They refer with @ to the root-qualified source declarations. Prior ordinary source review is retained; no new compiler result is inferred."
+    },
+    "adapter_readme_commit": "23d1ce8a6dbfe829ad749cb226b05e92c54b0160",
+    "adapter_readme_url": "https://github.com/tharunekam/open-math-agents/blob/23d1ce8a6dbfe829ad749cb226b05e92c54b0160/research/math-fleet/helper-verifier/README.md",
+    "runtime_expected": {
+      "lean": "leanprover/lean4:v4.33.1",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "remaining": "The owning verifier must compile these exact immutable source/guard bytes and check actual axiom reports for every named source and guard. Root-qualified guards are reviewed type specifications, not a substitute for compilation."
+  },
+  "api_checks": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html",
+      "declarations": [
+        "Nat.factorization_prod_apply"
+      ],
+      "match": "product exponent is sum of exponents under nonzero factors"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Defs.html",
+      "declarations": [
+        "Nat.factorization_le_iff_dvd",
+        "Nat.factorization_eq_zero_of_not_dvd",
+        "Nat.factorization_eq_zero_of_not_prime"
+      ],
+      "match": "argument order and nonzero requirements match the draft"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/BigOperators.html",
+      "declarations": [
+        "Nat.descFactorial_eq_prod_range"
+      ],
+      "match": "descending product is over n-i for i in Finset.range k"
+    }
+  ],
+  "api_scope": "Official current Mathlib documentation was checked. Those pages are not immutable runtime pins; actual Lean validation against the pinned dependency remains required.",
+  "lexical_scan": {
+    "GovernorTransfer.lean": {
+      "forbidden_tokens": [],
+      "imports": [
+        "Mathlib"
+      ],
+      "theorems": [
+        "factorial_valuation_div",
+        "factorial_block_remainder",
+        "factorial_prime_power_mul",
+        "factorial_block_valuation",
+        "centralBinom_factorization_identity",
+        "factorial_small_carry",
+        "centralBinom_block_valuation",
+        "centralBinom_valuation_le_shift",
+        "governor_shift_prime_payment",
+        "residue_of_window_divisor",
+        "governor_window_large_prime_payment",
+        "governor_window_dvd_of_small_prime_payment"
+      ]
+    },
+    "GovernorTransfer.guard.lean": {
+      "forbidden_tokens": [],
+      "imports": [],
+      "theorems": [
+        "centralBinom_valuation_le_shift",
+        "governor_shift_prime_payment",
+        "residue_of_window_divisor",
+        "governor_window_large_prime_payment",
+        "governor_window_dvd_of_small_prime_payment"
+      ]
+    },
+    "ProgressionObstruction.guard.lean": {
+      "forbidden_tokens": [],
+      "imports": [],
+      "theorems": [
+        "bounded_positive_multiplier",
+        "progression_prime_obstruction",
+        "progression_failure_above",
+        "progression_constraints_and_failure"
+      ]
+    }
+  },
+  "finite_checks": {
+    "artifact": "GOVERNOR_TRANSFER_FINITE_REVIEW.json",
+    "status": "all_finite_assertions_passed",
+    "shift_checks": 32160,
+    "residue_windows": 33201,
+    "residue_divisible_terms": 16295,
+    "governor_windows": 563,
+    "relevant_large_prime_checks": 1863,
+    "empty_windows": 5001,
+    "endpoint_limit": 5000,
+    "strict_hypothesis_counterexamples": [
+      {
+        "omitted": "p divides m",
+        "p": 2,
+        "m": 3,
+        "j": 1,
+        "before": 2,
+        "after": 1
+      },
+      {
+        "omitted": "j < p",
+        "p": 3,
+        "m": 6,
+        "j": 3,
+        "before": 1,
+        "after": 0
+      }
+    ]
+  },
+  "scope": {
+    "proved_by_ordinary_argument": "A consecutive run of governors pays every prime at least the run length; full window divisibility follows if the remaining smaller primes are paid.",
+    "not_claimed": [
+      "existence of arbitrarily long governor runs",
+      "existence of suitable endpoints",
+      "density or tail estimates",
+      "Erdos396 parent conjecture",
+      "Lean compilation or actual axiom cleanliness for new declarations"
+    ]
+  },
+  "blocking_findings": [],
+  "nonblocking_notes": [
+    "The residue helper works for arbitrary natural modulus satisfying the stated inequalities, not only primes. Its documentation says larger than the window although the theorem correctly includes equality p=L.",
+    "The finite checks corroborate selected instances; they are neither a universal proof nor a kernel verdict."
+  ]
+}

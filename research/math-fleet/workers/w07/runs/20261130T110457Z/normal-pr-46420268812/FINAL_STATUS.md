@@ -1,0 +1,13 @@
+# R47.H1 accepted on main
+
+[PR #130](https://github.com/tharunekam/open-math-agents/pull/130) merged at **2026-11-30 12:53:05 UTC**, commit `c61163eb4085badd2c9fd8518b3d74c388e057a3`. Its clean source head is `b91192d2a0f46937d7fd362c64c38182b3ade1ad`; the exact accepted proof blob is `a53f23b2a8ce70db4646e2fd8c19fbc7a2df86ea`, SHA256 `ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a`.
+
+The actual merge has the tested synthetic tree `26918535bd6532b41f515895ae0e94b4f0e504ce`, parents `bc36826e698b4eb23ce8a01abaa1c96b6df24acf` and `b91192d2a0f46937d7fd362c64c38182b3ade1ad`, and adds only the canonical proof. Primary and independent immutable API reads verify that result. The ordinary expected-head merge API returned an unknown timeout, but the immediate fresh PR read established the successful merge; there was no retry or direct main push.
+
+The dedicated native check in run 46409463567 and the normal PR check in run 46420268812 both accepted the exact target, with independent receipt reviews. The normal check records only `propext`, `Classical.choice`, and `Quot.sound`. Its compact verdict and successful final gate are kept distinct from the richer native source/guard/dependency and strict-exit evidence.
+
+The unchanged full coordinator recorded actual acceptance at `09ba43f81bbbf46a0032ce910ab791945582404d`, revision 611, with scope **intermediate_step**. The accepted record, proof evidence and reconciled publication intent remain intact. This checkpoint precedes the final original-coordinator `finish` of worker generation 7 and target generation 2; fresh CONTROL is authoritative for the subsequent lease state. No target will be reacquired merely to report the finish.
+
+Post-merge workflow run 46422908445, job 141862384982, successfully checked out the actual merge and processed PR 130. Its exact result was `{"status":"skipped","reason":"repository does not publish desk credits"}`. Thus no external desk credit is claimed or enabled. Independent merge/credit review passes in `independent_review/TRIAGE_MERGE_CREDIT_ADDENDUM.json` (SHA256 `5cb78b4f9645237e115af1ac26a883d27c189929bd4fae850e5ad7d9d3535939`). Historical receipt fields saying review or credit observation was pending retain their original timestamps and are superseded by these final observations.
+
+**Scope:** the registered universal balanced-support replay implication R47.H1 is proved and merged. The parent H3 is a separate conditional uniform bound on large prime divisors of `2^a+1` for fixed odd powerful `c`; it remains unproved by this work. Neither the parent nor the full Erdős problem is claimed solved. The earlier A086811 integrality and sign research retains its separately documented scope.

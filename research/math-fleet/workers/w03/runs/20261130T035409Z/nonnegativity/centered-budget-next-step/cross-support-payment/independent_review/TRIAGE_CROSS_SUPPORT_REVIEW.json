@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "PASS_ORDINARY_PROOF_AND_TARGETED_EXACT_REVIEW",
+  "reviewer": "github_triage",
+  "role": "Independent noncontributor to this allocation theorem and derivation.",
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_at_utc": "2026-11-30 11:37:58 UTC",
+  "source": {
+    "report": "CROSS_SUPPORT_CUBIC_PAYMENT.md",
+    "sha256": "3b6dbd466e1e92d30da83fdafdd9350ac7cb1190bfef557a706ea05f51ea2c1c",
+    "bytes": 10092,
+    "manifest_sha256": "c4935cc78115c1f0b8d9dfb828fb80f2b69bc628de108f15c4d5c5acc75a97f3",
+    "author_checker_sha256": "2c4e513481fd16b509a34e5625181c8f2b0401026174678436f919def4a4a76f",
+    "author_result_sha256": "f13377870307696819b5396608dcf139b1c9f3afb0d809d97181df73739471ef"
+  },
+  "input_provenance_verified": true,
+  "findings": [
+    {
+      "claim": "General source loss for odd squarefree s>1 with mu(s)=-1.",
+      "verdict": "PASS",
+      "reason": "The exact leading pure cubic term is -B_s x^(3s), B_s=s*phi(s)*rho(s)^3/24. The product factorization of24sB_s gives0<B_s<1/(24s), including composite sources."
+    },
+    {
+      "claim": "Generic donor criterion at the same output degree.",
+      "verdict": "PASS",
+      "reason": "rho(eu)=rho(e)*rho_off,e(u) retains shared primes and powers. h1/4=1/8 gives D=f(e)*S_K(e)/(8e). KS_Kf>=1 implies D>=1/[8(3s-1)]>1/(24s)>B_s. Ordered off-diagonal pairs and the single diagonal pair are correctly counted."
+    },
+    {
+      "claim": "Certified K2 and K4 families.",
+      "verdict": "PASS",
+      "reason": "Odd donor e is coprime to3. Monotonic prime-factor bounds prove the claimed thresholds for one/two factors. The exceptional5q cases are exhausted by q7,11,13; these give s47, a noninteger, and s87 with positive Moebius sign respectively."
+    },
+    {
+      "claim": "Special source47 uses distinct supports at degree141.",
+      "verdict": "PASS",
+      "reason": "Direct F35 coefficients give175/221184; the two F7 pairs(28,112),(112,28) give7/16384. The exact cubic loss is1081/1327104 and surplus67/165888. All five labelled variance terms are distinct and have total output degree141."
+    },
+    {
+      "claim": "Certified K8 prime-donor family.",
+      "verdict": "PASS",
+      "reason": "Integrality forces e=1 mod3, so e7 or e>=13. The no-overlap sum S8=733/5040 yields lower criterion factor123877/123480>1; e7 endpoint pairs alone give7/4>1. The deterministic e1 is correctly excluded."
+    },
+    {
+      "claim": "Disjoint allocation and formal coefficientwise inequality.",
+      "verdict": "PASS",
+      "reason": "K2/K4/K8 are distinct exact2-adic valuations because e is odd, so a source has one primary family. Different sources have distinct output degrees3s. Within source47 the supports differ. Scaling selected positive terms by B_s/D_s in(0,1) funds the loss without reuse; at each coefficient only finitely many terms exist."
+    }
+  ],
+  "accepted_statement": "For the union F of the exactly specified eligible sources, Q(x)-sum_(s in F) B_s*x^(3s) is coefficientwise nonnegative, with strict surplus at every selected degree. P=A0+Q inherits the inequality.",
+  "finite_cutoff_interpretation": "For a selected source choose any N>=3s. Every used donor support, pair index and residual-one coefficient lies within this cutoff; all relevant primes and prime-power factors are included. The global claim is a coefficientwise stable formal-series allocation, not an infinite random-integer argument or an exchange of signed analytic series.",
+  "unpaid_obligation": "The sign of T+sum_(s in F)B_s*x^(3s) remains unproved. Other cubic monomials, unselected sources and mixed higher terms are not paid by this theorem.",
+  "independent_check": {
+    "script": "TRIAGE_CROSS_SUPPORT_CHECK.py",
+    "sha256": "b068db6afaacfd484a8cb4458ad46a968bd1120f056f23a23efcdade6aee8df3",
+    "bytes": 3519,
+    "result": "TRIAGE_CROSS_SUPPORT_CHECK_RESULT.json",
+    "result_sha256": "07a7462b82ac65aa62cf25aa5766f2a3f33cd39a73668d82924c03d121d324c1",
+    "result_bytes": 1756,
+    "status": "PASS",
+    "method": "Closed rational ordered-pair constants, direct F-support coefficients at the single declared source47, and its exact two-state third moment."
+  },
+  "corrections_required": [],
+  "author_sources_changed": false,
+  "author_checker_executed": false,
+  "complete_first_row_computed": false,
+  "coefficient_index_scan": false,
+  "remote_access": false,
+  "native_verification": false,
+  "exclusions": [
+    "No complete first-row or catalogue sign conclusion.",
+    "No assertion that the arithmetic families are infinite or have any density.",
+    "No reuse of the same labelled variance coefficient across source degrees.",
+    "No general positivity claim for a donor's entire resummed component.",
+    "No novelty or global historical-openness claim."
+  ],
+  "recommendation": "Accept the exact frozen constructive allocation packet with its explicit remaining signed remainder."
+}

@@ -1,0 +1,63 @@
+{
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "run_scope": "Matched isolated terminal 82, one measurement per representation, same original hints and fuel.",
+  "measurements": {
+    "baseline": {
+      "source": "green112-independent/KernelTerminal82.lean",
+      "sha256": "d628a5c5438a865b14ee5f4bf96313464db7156c92e079b2604da74423d5c931",
+      "fuel": 218,
+      "actions": 7470,
+      "wall_seconds": 35.376,
+      "cpu_seconds": 35.364586,
+      "peak_rss_kib": 7531248,
+      "full_kernel_log": "green112-independent/kernel82-process.log",
+      "log_sha256": "66a66825d906040c395211c5932f48937841f9a9e6d6e649c21870db0b34746e",
+      "measurement": "green112-independent/kernel82-process.json",
+      "measurement_sha256": "dd519efbb8bfbf0a332aca0f8f3d4736913aaa784ceebcc0f2eea0cb52da7740",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "shift126": {
+      "source": "green112-repair-review/shift126/KernelTerminal82Shift126.lean",
+      "sha256": "0740a653526b47be6a56decf3dcc1988ae5d83e573e372cfcf29c9fd14de0014",
+      "fuel": 218,
+      "actions": 7470,
+      "wall_seconds": 77.385,
+      "cpu_seconds": 57.084952,
+      "peak_rss_kib": 6284288,
+      "full_kernel_log": "green112-independent/kernel82-shift126.log",
+      "log_sha256": "66a66825d906040c395211c5932f48937841f9a9e6d6e649c21870db0b34746e",
+      "measurement": "green112-independent/kernel82-shift126.json",
+      "measurement_sha256": "0f26e66acc2466844b7cd5475f4d9453568de0c0d4bf4d92efc45e595d5d436d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    "tag118": {
+      "source": "green112-repair-review/shift126/KernelTerminal82Tag118.lean",
+      "sha256": "05e05e0c153b0f90db2f4003dc551482d4e70781dceb68200041544185024ac7",
+      "fuel": 218,
+      "actions": 7470,
+      "wall_seconds": 72.951,
+      "cpu_seconds": 61.351394,
+      "peak_rss_kib": 6794544,
+      "full_kernel_log": "green112-independent/kernel82-tag118.log",
+      "log_sha256": "66a66825d906040c395211c5932f48937841f9a9e6d6e649c21870db0b34746e",
+      "measurement": "green112-independent/kernel82-tag118.json",
+      "measurement_sha256": "b5884c4ec0474054f9e9028a5dfe0ce021c5c7401ba20d0b978313831842df8c",
+      "axioms": [
+        "propext"
+      ]
+    }
+  },
+  "native_checks": {
+    "SELECTOR-AUDIT.json": "2a7b9a67b5cde9dd8c367723a94160d763d2977bcf6dd15d46950f034b7c24c3",
+    "TAG118-AUDIT.json": "6d7608794c5a9a5ff6e865b4c3abb982734263c10a836c89a218627dbb680925"
+  },
+  "decision": "Retain the original selector. Both transformed selectors validated on this terminal and reduced observed peak RSS, but neither improved wall or CPU time.",
+  "limitations": [
+    "The shift also changes arithmetic work, so these timings do not isolate a kernel hash-table cost.",
+    "The measured peak RSS and execution time concern one terminal, and the full candidate has no whole-kernel verdict from this benchmark."
+  ]
+}

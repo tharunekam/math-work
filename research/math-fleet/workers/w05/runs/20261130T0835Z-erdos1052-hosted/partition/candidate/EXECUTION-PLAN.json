@@ -1,0 +1,1458 @@
+{
+  "status": "Static projections only. Neither Lean nor a component check was run for this plan.",
+  "calibration": {
+    "source_sha256": "ff514c517332ce0bfdd2d688be5e345c9d63fa5ae431c051340f6094b0407498",
+    "rows": 544,
+    "work_reference": {
+      "all_fast_iterations": 35220,
+      "all_divisor_queries": 22730,
+      "all_retained_subsets": 13554,
+      "decoded_fields": 4851,
+      "charge_rows": 544
+    },
+    "proof_seconds": 81.1,
+    "total_seconds": 98.384,
+    "observed_fixed_remainder_seconds": 17.284,
+    "generic_total_seconds": 22.273,
+    "generic_peak_kib": 6218064,
+    "peak_kib": 7101956,
+    "mismatch": "The 544-row timing used copied-H2 Mathlib, fused cutoff, ordinary log2 and an uncached subtree. The candidate adds fast log2, cache lookup, 55 theorem checks and actual target imports."
+  },
+  "source": {
+    "candidate_bytes": 433304,
+    "fixture_bytes": 434714,
+    "bytes_before_component_declarations": 403829,
+    "checks": 55
+  },
+  "per_metric_projections": {
+    "all_fast_iterations": {
+      "serial_proof_seconds": 3038.772,
+      "critical_chain_seconds": 495.843,
+      "two_worker_lower_bound_seconds": 1519.386,
+      "critical_tail_priority_seconds": 1562.036,
+      "source_ready_priority_seconds": 1761.452,
+      "one_worker_with_fixed_seconds": 3056.056,
+      "two_worker_with_fixed_seconds": 1579.32,
+      "critical_chain_ids": [
+        25882,
+        25212,
+        25092,
+        25091,
+        25090,
+        23976,
+        18747,
+        0
+      ]
+    },
+    "all_divisor_queries": {
+      "serial_proof_seconds": 3030.942,
+      "critical_chain_seconds": 489.28,
+      "two_worker_lower_bound_seconds": 1515.471,
+      "critical_tail_priority_seconds": 1556.299,
+      "source_ready_priority_seconds": 1753.405,
+      "one_worker_with_fixed_seconds": 3048.226,
+      "two_worker_with_fixed_seconds": 1573.583,
+      "critical_chain_ids": [
+        25882,
+        25212,
+        25092,
+        25091,
+        25090,
+        23976,
+        18747,
+        0
+      ]
+    },
+    "all_retained_subsets": {
+      "serial_proof_seconds": 3055.91,
+      "critical_chain_seconds": 505.298,
+      "two_worker_lower_bound_seconds": 1527.955,
+      "critical_tail_priority_seconds": 1565.462,
+      "source_ready_priority_seconds": 1773.143,
+      "one_worker_with_fixed_seconds": 3073.194,
+      "two_worker_with_fixed_seconds": 1582.746,
+      "critical_chain_ids": [
+        25882,
+        25212,
+        25092,
+        25091,
+        25090,
+        23976,
+        18747,
+        0
+      ]
+    },
+    "decoded_fields": {
+      "serial_proof_seconds": 2988.88,
+      "critical_chain_seconds": 461.59,
+      "two_worker_lower_bound_seconds": 1494.44,
+      "critical_tail_priority_seconds": 1527.492,
+      "source_ready_priority_seconds": 1697.466,
+      "one_worker_with_fixed_seconds": 3006.164,
+      "two_worker_with_fixed_seconds": 1544.776,
+      "critical_chain_ids": [
+        25882,
+        25212,
+        25092,
+        25091,
+        25090,
+        23976,
+        18747,
+        0
+      ]
+    },
+    "charge_rows": {
+      "serial_proof_seconds": 3124.735,
+      "critical_chain_seconds": 478.848,
+      "two_worker_lower_bound_seconds": 1562.368,
+      "critical_tail_priority_seconds": 1593.078,
+      "source_ready_priority_seconds": 1772.87,
+      "one_worker_with_fixed_seconds": 3142.019,
+      "two_worker_with_fixed_seconds": 1610.362,
+      "critical_chain_ids": [
+        25882,
+        25212,
+        25092,
+        25091,
+        25090,
+        23976,
+        18747,
+        0
+      ]
+    }
+  },
+  "primary_metric": "all_fast_iterations",
+  "memory": {
+    "host_memtotal_kib_observed": 10230276,
+    "host_gib": 9.7564,
+    "one_thread_generic_peak_kib": 6218064,
+    "one_thread_544_peak_kib": 7101956,
+    "difference_kib": 883892,
+    "two_544_tasks_shared_generic_peak_model_gib": 7.6159,
+    "two_unshared_544_peak_sum_gib": 13.5459,
+    "concurrent_544_shared_residency_needed_gib": 3.7896,
+    "shared_residency_needed_with_1gib_os_headroom": 4.7896,
+    "projected_worst_two_task_rss_gib_for_illustrative_schedule": 7.6656,
+    "ids_at_projected_peak": [
+      8079,
+      25212
+    ],
+    "qualification": "Peak RSS subtraction does not measure private kernel heaps or shared file residency. The generic peak and proof peak may occur in different phases. Exact imports, retained allocations, concurrent work and other processes can change the peak. These models do not certify a fit in 9.76 GiB or in a smaller hosted runner."
+  },
+  "idealized_schedule": {
+    "workers": 2,
+    "overlap_seconds": 1476.736,
+    "utilization": 0.9727,
+    "required_efficiency_to_finish_by_1800s_with_observed_fixed_remainder": 0.85229,
+    "source_implementation": "Lean CLI enables Elab.async by default in Lean/Elab/Frontend.lean:292. Lean/Elab/MutualDef.lean:1237 allows a theorem with an elaborated type to become an asynchronous task. Tactic/Decide.lean:116 checks each individual +kernel auxiliary lemma synchronously inside its enclosing task. Actual task scheduling, contention and import costs were not measured.",
+    "policy": "Choose ready jobs by descending remaining weighted path to the root. Each of two hypothetical workers has the one-thread baseline speed. Time begins after setup."
+  },
+  "partial_fixtures": {
+    "generic_cache": {
+      "select": [],
+      "required_order": [],
+      "bytes": 405279,
+      "source_sha256": "306b40d20d461ee1094085bb56dd01e68493533e67bb9b826c1f6c27650eb7ef",
+      "charged_rows": 0,
+      "iterations": 0,
+      "projected_one_thread_proof_seconds": 0
+    },
+    "lightest_leaf": {
+      "select": [
+        2000
+      ],
+      "required_order": [
+        2000
+      ],
+      "bytes": 405835,
+      "source_sha256": "2c29d33813194bf2dd17c965642a660c09c2ead15c31a86ff2aeb8a389ecaef4",
+      "charged_rows": 246,
+      "iterations": 11757,
+      "projected_one_thread_proof_seconds": 27.072
+    },
+    "smallest_cache_hit_with_prerequisites": {
+      "select": [
+        17615
+      ],
+      "required_order": [
+        17616,
+        17615
+      ],
+      "bytes": 406333,
+      "source_sha256": "59fc80a17dba5d2205bcea3af2a240458827b7ac8cde1546c61ecc5d1c382f53",
+      "charged_rows": 644,
+      "iterations": 35693,
+      "projected_one_thread_proof_seconds": 82.189
+    },
+    "light_independent_pair": {
+      "select": [
+        2000,
+        17298
+      ],
+      "required_order": [
+        2000,
+        17298
+      ],
+      "bytes": 406371,
+      "source_sha256": "08c9e3e9701bac680001c96008fb29048d654988315432fcd52366c692dda787",
+      "charged_rows": 487,
+      "iterations": 24809,
+      "projected_one_thread_proof_seconds": 57.127
+    },
+    "heavy_independent_pair": {
+      "select": [
+        8079,
+        14919
+      ],
+      "required_order": [
+        8079,
+        14919
+      ],
+      "bytes": 406499,
+      "source_sha256": "1fcfbd6bd6dd0c36cd6d031bf41ac8231e06396d8fdc59744bc711bd756f97fe",
+      "charged_rows": 947,
+      "iterations": 68444,
+      "projected_one_thread_proof_seconds": 157.604
+    }
+  },
+  "components": [
+    {
+      "id": 41,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 1847,
+      "own_rows": 508,
+      "own_direct": 172,
+      "iterations": 33278,
+      "divisor_queries": 21691,
+      "retained_subsets": 12582,
+      "decoded_fields": 4542,
+      "source_declaration_bytes": 473,
+      "primary_proof_seconds": 76.628,
+      "single_metric_sensitivity_seconds": [
+        75.284,
+        77.393
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1332.587,
+      "illustrative_finish": 1409.215
+    },
+    {
+      "id": 753,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 28412,
+      "own_rows": 338,
+      "own_direct": 117,
+      "iterations": 19603,
+      "divisor_queries": 13046,
+      "retained_subsets": 7211,
+      "decoded_fields": 2909,
+      "source_declaration_bytes": 491,
+      "primary_proof_seconds": 45.139,
+      "single_metric_sensitivity_seconds": [
+        43.147,
+        50.389
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1139.432,
+      "illustrative_finish": 1184.571
+    },
+    {
+      "id": 1213,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 44392,
+      "own_rows": 423,
+      "own_direct": 123,
+      "iterations": 30120,
+      "divisor_queries": 19526,
+      "retained_subsets": 11421,
+      "decoded_fields": 3851,
+      "source_declaration_bytes": 533,
+      "primary_proof_seconds": 69.356,
+      "single_metric_sensitivity_seconds": [
+        63.061,
+        69.668
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 940.935,
+      "illustrative_finish": 1010.291
+    },
+    {
+      "id": 2000,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 73185,
+      "own_rows": 246,
+      "own_direct": 76,
+      "iterations": 11757,
+      "divisor_queries": 7644,
+      "retained_subsets": 4598,
+      "decoded_fields": 1964,
+      "source_declaration_bytes": 489,
+      "primary_proof_seconds": 27.072,
+      "single_metric_sensitivity_seconds": [
+        27.072,
+        36.674
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1259.654,
+      "illustrative_finish": 1286.727
+    },
+    {
+      "id": 2454,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 87926,
+      "own_rows": 441,
+      "own_direct": 189,
+      "iterations": 29671,
+      "divisor_queries": 19541,
+      "retained_subsets": 10988,
+      "decoded_fields": 3892,
+      "source_declaration_bytes": 483,
+      "primary_proof_seconds": 68.322,
+      "single_metric_sensitivity_seconds": [
+        65.067,
+        69.722
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 986.196,
+      "illustrative_finish": 1054.519
+    },
+    {
+      "id": 738,
+      "stage": 1,
+      "dependencies": [
+        753,
+        1213,
+        2000,
+        2454
+      ],
+      "cursor": 27805,
+      "own_rows": 447,
+      "own_direct": 179,
+      "iterations": 28912,
+      "divisor_queries": 18888,
+      "retained_subsets": 10892,
+      "decoded_fields": 3669,
+      "source_declaration_bytes": 596,
+      "primary_proof_seconds": 66.575,
+      "single_metric_sensitivity_seconds": [
+        61.339,
+        67.392
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1409.215,
+      "illustrative_finish": 1475.79
+    },
+    {
+      "id": 3627,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 128055,
+      "own_rows": 429,
+      "own_direct": 146,
+      "iterations": 26231,
+      "divisor_queries": 16653,
+      "retained_subsets": 10428,
+      "decoded_fields": 3667,
+      "source_declaration_bytes": 503,
+      "primary_proof_seconds": 60.401,
+      "single_metric_sensitivity_seconds": [
+        59.417,
+        63.956
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1215.335,
+      "illustrative_finish": 1275.736
+    },
+    {
+      "id": 4651,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 163878,
+      "own_rows": 429,
+      "own_direct": 118,
+      "iterations": 26144,
+      "divisor_queries": 16910,
+      "retained_subsets": 10070,
+      "decoded_fields": 3795,
+      "source_declaration_bytes": 503,
+      "primary_proof_seconds": 60.201,
+      "single_metric_sensitivity_seconds": [
+        60.201,
+        63.956
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 842.164,
+      "illustrative_finish": 902.365
+    },
+    {
+      "id": 5450,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 192010,
+      "own_rows": 353,
+      "own_direct": 121,
+      "iterations": 20492,
+      "divisor_queries": 13614,
+      "retained_subsets": 7559,
+      "decoded_fields": 2972,
+      "source_declaration_bytes": 535,
+      "primary_proof_seconds": 47.186,
+      "single_metric_sensitivity_seconds": [
+        45.229,
+        52.626
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 430.067,
+      "illustrative_finish": 477.253
+    },
+    {
+      "id": 5449,
+      "stage": 1,
+      "dependencies": [
+        5450
+      ],
+      "cursor": 191946,
+      "own_rows": 369,
+      "own_direct": 98,
+      "iterations": 21260,
+      "divisor_queries": 13449,
+      "retained_subsets": 8519,
+      "decoded_fields": 2999,
+      "source_declaration_bytes": 565,
+      "primary_proof_seconds": 48.955,
+      "single_metric_sensitivity_seconds": [
+        47.986,
+        55.011
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 713.625,
+      "illustrative_finish": 762.579
+    },
+    {
+      "id": 5446,
+      "stage": 2,
+      "dependencies": [
+        5449
+      ],
+      "cursor": 191830,
+      "own_rows": 235,
+      "own_direct": 91,
+      "iterations": 11449,
+      "divisor_queries": 7439,
+      "retained_subsets": 4464,
+      "decoded_fields": 1700,
+      "source_declaration_bytes": 507,
+      "primary_proof_seconds": 26.363,
+      "single_metric_sensitivity_seconds": [
+        26.363,
+        35.034
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1113.069,
+      "illustrative_finish": 1139.432
+    },
+    {
+      "id": 6713,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 232852,
+      "own_rows": 413,
+      "own_direct": 132,
+      "iterations": 25920,
+      "divisor_queries": 16165,
+      "retained_subsets": 10552,
+      "decoded_fields": 3530,
+      "source_declaration_bytes": 475,
+      "primary_proof_seconds": 59.685,
+      "single_metric_sensitivity_seconds": [
+        57.676,
+        63.138
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 879.058,
+      "illustrative_finish": 938.743
+    },
+    {
+      "id": 4347,
+      "stage": 3,
+      "dependencies": [
+        4651,
+        5446,
+        6713
+      ],
+      "cursor": 152915,
+      "own_rows": 411,
+      "own_direct": 141,
+      "iterations": 19916,
+      "divisor_queries": 12749,
+      "retained_subsets": 7952,
+      "decoded_fields": 3338,
+      "source_declaration_bytes": 565,
+      "primary_proof_seconds": 45.86,
+      "single_metric_sensitivity_seconds": [
+        45.488,
+        61.272
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1286.727,
+      "illustrative_finish": 1332.587
+    },
+    {
+      "id": 7415,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 257032,
+      "own_rows": 317,
+      "own_direct": 135,
+      "iterations": 23332,
+      "divisor_queries": 15146,
+      "retained_subsets": 8792,
+      "decoded_fields": 2645,
+      "source_declaration_bytes": 473,
+      "primary_proof_seconds": 53.726,
+      "single_metric_sensitivity_seconds": [
+        44.22,
+        54.041
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 617.207,
+      "illustrative_finish": 670.933
+    },
+    {
+      "id": 8079,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 278744,
+      "own_rows": 458,
+      "own_direct": 161,
+      "iterations": 34268,
+      "divisor_queries": 22743,
+      "retained_subsets": 12415,
+      "decoded_fields": 4240,
+      "source_declaration_bytes": 551,
+      "primary_proof_seconds": 78.908,
+      "single_metric_sensitivity_seconds": [
+        68.279,
+        81.146
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 49.321,
+      "illustrative_finish": 128.229
+    },
+    {
+      "id": 7867,
+      "stage": 1,
+      "dependencies": [
+        8079
+      ],
+      "cursor": 271408,
+      "own_rows": 500,
+      "own_direct": 190,
+      "iterations": 38641,
+      "divisor_queries": 24951,
+      "retained_subsets": 14669,
+      "decoded_fields": 4627,
+      "source_declaration_bytes": 503,
+      "primary_proof_seconds": 88.977,
+      "single_metric_sensitivity_seconds": [
+        74.54,
+        89.024
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 409.548,
+      "illustrative_finish": 498.526
+    },
+    {
+      "id": 10000,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 352368,
+      "own_rows": 322,
+      "own_direct": 129,
+      "iterations": 21419,
+      "divisor_queries": 14120,
+      "retained_subsets": 7917,
+      "decoded_fields": 2702,
+      "source_declaration_bytes": 505,
+      "primary_proof_seconds": 49.321,
+      "single_metric_sensitivity_seconds": [
+        45.173,
+        50.38
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 0,
+      "illustrative_finish": 49.321
+    },
+    {
+      "id": 9584,
+      "stage": 1,
+      "dependencies": [
+        10000
+      ],
+      "cursor": 336487,
+      "own_rows": 324,
+      "own_direct": 92,
+      "iterations": 19897,
+      "divisor_queries": 13191,
+      "retained_subsets": 7323,
+      "decoded_fields": 2921,
+      "source_declaration_bytes": 532,
+      "primary_proof_seconds": 45.816,
+      "single_metric_sensitivity_seconds": [
+        43.817,
+        48.834
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 128.229,
+      "illustrative_finish": 174.045
+    },
+    {
+      "id": 9184,
+      "stage": 2,
+      "dependencies": [
+        9584
+      ],
+      "cursor": 321311,
+      "own_rows": 411,
+      "own_direct": 153,
+      "iterations": 29165,
+      "divisor_queries": 18678,
+      "retained_subsets": 11280,
+      "decoded_fields": 3684,
+      "source_declaration_bytes": 535,
+      "primary_proof_seconds": 67.157,
+      "single_metric_sensitivity_seconds": [
+        61.272,
+        67.494
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 291.092,
+      "illustrative_finish": 358.249
+    },
+    {
+      "id": 10615,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 372407,
+      "own_rows": 504,
+      "own_direct": 174,
+      "iterations": 31664,
+      "divisor_queries": 20405,
+      "retained_subsets": 12242,
+      "decoded_fields": 4456,
+      "source_declaration_bytes": 507,
+      "primary_proof_seconds": 72.912,
+      "single_metric_sensitivity_seconds": [
+        72.804,
+        75.137
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 218.18,
+      "illustrative_finish": 291.092
+    },
+    {
+      "id": 9177,
+      "stage": 3,
+      "dependencies": [
+        9184,
+        10615
+      ],
+      "cursor": 320996,
+      "own_rows": 360,
+      "own_direct": 77,
+      "iterations": 19454,
+      "divisor_queries": 12232,
+      "retained_subsets": 7909,
+      "decoded_fields": 3045,
+      "source_declaration_bytes": 556,
+      "primary_proof_seconds": 44.796,
+      "single_metric_sensitivity_seconds": [
+        43.643,
+        53.669
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 655.158,
+      "illustrative_finish": 699.954
+    },
+    {
+      "id": 11958,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 421077,
+      "own_rows": 407,
+      "own_direct": 134,
+      "iterations": 23475,
+      "divisor_queries": 14915,
+      "retained_subsets": 9347,
+      "decoded_fields": 3376,
+      "source_declaration_bytes": 475,
+      "primary_proof_seconds": 54.055,
+      "single_metric_sensitivity_seconds": [
+        53.216,
+        60.676
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 563.152,
+      "illustrative_finish": 617.207
+    },
+    {
+      "id": 7267,
+      "stage": 4,
+      "dependencies": [
+        7415,
+        7867,
+        9177,
+        11958
+      ],
+      "cursor": 252669,
+      "own_rows": 380,
+      "own_direct": 148,
+      "iterations": 19206,
+      "divisor_queries": 11856,
+      "retained_subsets": 8078,
+      "decoded_fields": 2856,
+      "source_declaration_bytes": 594,
+      "primary_proof_seconds": 44.225,
+      "single_metric_sensitivity_seconds": [
+        42.302,
+        56.651
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1010.291,
+      "illustrative_finish": 1054.516
+    },
+    {
+      "id": 13065,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 457296,
+      "own_rows": 480,
+      "own_direct": 150,
+      "iterations": 28547,
+      "divisor_queries": 18641,
+      "retained_subsets": 10839,
+      "decoded_fields": 4117,
+      "source_declaration_bytes": 465,
+      "primary_proof_seconds": 65.734,
+      "single_metric_sensitivity_seconds": [
+        64.855,
+        71.559
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 813.323,
+      "illustrative_finish": 879.058
+    },
+    {
+      "id": 7266,
+      "stage": 5,
+      "dependencies": [
+        7267,
+        13065
+      ],
+      "cursor": 252628,
+      "own_rows": 344,
+      "own_direct": 111,
+      "iterations": 18205,
+      "divisor_queries": 11411,
+      "retained_subsets": 7459,
+      "decoded_fields": 2781,
+      "source_declaration_bytes": 516,
+      "primary_proof_seconds": 41.92,
+      "single_metric_sensitivity_seconds": [
+        40.714,
+        51.284
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1305.791,
+      "illustrative_finish": 1347.711
+    },
+    {
+      "id": 3363,
+      "stage": 6,
+      "dependencies": [
+        3627,
+        4347,
+        7266
+      ],
+      "cursor": 118158,
+      "own_rows": 331,
+      "own_direct": 90,
+      "iterations": 19573,
+      "divisor_queries": 12169,
+      "retained_subsets": 8029,
+      "decoded_fields": 2749,
+      "source_declaration_bytes": 541,
+      "primary_proof_seconds": 45.07,
+      "single_metric_sensitivity_seconds": [
+        43.419,
+        49.346
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1475.79,
+      "illustrative_finish": 1520.86
+    },
+    {
+      "id": 14322,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 500480,
+      "own_rows": 248,
+      "own_direct": 89,
+      "iterations": 18540,
+      "divisor_queries": 11975,
+      "retained_subsets": 7046,
+      "decoded_fields": 2249,
+      "source_declaration_bytes": 501,
+      "primary_proof_seconds": 42.691,
+      "single_metric_sensitivity_seconds": [
+        36.972,
+        42.726
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 670.933,
+      "illustrative_finish": 713.625
+    },
+    {
+      "id": 14919,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 520808,
+      "own_rows": 489,
+      "own_direct": 171,
+      "iterations": 34176,
+      "divisor_queries": 22082,
+      "retained_subsets": 13051,
+      "decoded_fields": 4333,
+      "source_declaration_bytes": 533,
+      "primary_proof_seconds": 78.696,
+      "single_metric_sensitivity_seconds": [
+        72.44,
+        78.788
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 317.844,
+      "illustrative_finish": 396.54
+    },
+    {
+      "id": 14912,
+      "stage": 1,
+      "dependencies": [
+        14919
+      ],
+      "cursor": 520313,
+      "own_rows": 237,
+      "own_direct": 89,
+      "iterations": 14800,
+      "divisor_queries": 9279,
+      "retained_subsets": 5976,
+      "decoded_fields": 1973,
+      "source_declaration_bytes": 530,
+      "primary_proof_seconds": 34.08,
+      "single_metric_sensitivity_seconds": [
+        32.985,
+        35.757
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 762.579,
+      "illustrative_finish": 796.659
+    },
+    {
+      "id": 14304,
+      "stage": 2,
+      "dependencies": [
+        14322,
+        14912
+      ],
+      "cursor": 499455,
+      "own_rows": 508,
+      "own_direct": 188,
+      "iterations": 28229,
+      "divisor_queries": 17830,
+      "retained_subsets": 11371,
+      "decoded_fields": 4028,
+      "source_declaration_bytes": 543,
+      "primary_proof_seconds": 65.002,
+      "single_metric_sensitivity_seconds": [
+        63.617,
+        75.733
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1054.516,
+      "illustrative_finish": 1119.518
+    },
+    {
+      "id": 16502,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 574512,
+      "own_rows": 330,
+      "own_direct": 121,
+      "iterations": 23261,
+      "divisor_queries": 14865,
+      "retained_subsets": 9040,
+      "decoded_fields": 2745,
+      "source_declaration_bytes": 495,
+      "primary_proof_seconds": 53.562,
+      "single_metric_sensitivity_seconds": [
+        45.891,
+        54.091
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 759.761,
+      "illustrative_finish": 813.323
+    },
+    {
+      "id": 16328,
+      "stage": 1,
+      "dependencies": [
+        16502
+      ],
+      "cursor": 568594,
+      "own_rows": 371,
+      "own_direct": 107,
+      "iterations": 20958,
+      "divisor_queries": 13020,
+      "retained_subsets": 8655,
+      "decoded_fields": 2964,
+      "source_declaration_bytes": 510,
+      "primary_proof_seconds": 48.259,
+      "single_metric_sensitivity_seconds": [
+        46.455,
+        55.309
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1167.076,
+      "illustrative_finish": 1215.335
+    },
+    {
+      "id": 17298,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 600847,
+      "own_rows": 241,
+      "own_direct": 67,
+      "iterations": 13052,
+      "divisor_queries": 8213,
+      "retained_subsets": 5298,
+      "decoded_fields": 1982,
+      "source_declaration_bytes": 467,
+      "primary_proof_seconds": 30.054,
+      "single_metric_sensitivity_seconds": [
+        29.304,
+        35.928
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1275.736,
+      "illustrative_finish": 1305.791
+    },
+    {
+      "id": 17616,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 612298,
+      "own_rows": 338,
+      "own_direct": 93,
+      "iterations": 20608,
+      "divisor_queries": 13658,
+      "retained_subsets": 7590,
+      "decoded_fields": 2919,
+      "source_declaration_bytes": 485,
+      "primary_proof_seconds": 47.453,
+      "single_metric_sensitivity_seconds": [
+        45.415,
+        50.389
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 938.743,
+      "illustrative_finish": 986.196
+    },
+    {
+      "id": 17615,
+      "stage": 1,
+      "dependencies": [
+        17616
+      ],
+      "cursor": 612262,
+      "own_rows": 306,
+      "own_direct": 95,
+      "iterations": 15085,
+      "divisor_queries": 9723,
+      "retained_subsets": 5954,
+      "decoded_fields": 2455,
+      "source_declaration_bytes": 498,
+      "primary_proof_seconds": 34.736,
+      "single_metric_sensitivity_seconds": [
+        34.691,
+        45.619
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1224.919,
+      "illustrative_finish": 1259.654
+    },
+    {
+      "id": 13736,
+      "stage": 3,
+      "dependencies": [
+        14304,
+        16328,
+        17298,
+        17615
+      ],
+      "cursor": 481778,
+      "own_rows": 448,
+      "own_direct": 175,
+      "iterations": 26899,
+      "divisor_queries": 17344,
+      "retained_subsets": 10404,
+      "decoded_fields": 3587,
+      "source_declaration_bytes": 601,
+      "primary_proof_seconds": 61.939,
+      "single_metric_sensitivity_seconds": [
+        59.968,
+        66.788
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1414.797,
+      "illustrative_finish": 1476.736
+    },
+    {
+      "id": 19175,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 666877,
+      "own_rows": 273,
+      "own_direct": 87,
+      "iterations": 16750,
+      "divisor_queries": 10851,
+      "retained_subsets": 6428,
+      "decoded_fields": 2478,
+      "source_declaration_bytes": 493,
+      "primary_proof_seconds": 38.57,
+      "single_metric_sensitivity_seconds": [
+        38.462,
+        41.428
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 902.365,
+      "illustrative_finish": 940.935
+    },
+    {
+      "id": 19542,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 681285,
+      "own_rows": 438,
+      "own_direct": 138,
+      "iterations": 33902,
+      "divisor_queries": 21742,
+      "retained_subsets": 13007,
+      "decoded_fields": 4040,
+      "source_declaration_bytes": 575,
+      "primary_proof_seconds": 78.065,
+      "single_metric_sensitivity_seconds": [
+        65.297,
+        78.065
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 239.779,
+      "illustrative_finish": 317.844
+    },
+    {
+      "id": 19540,
+      "stage": 1,
+      "dependencies": [
+        19542
+      ],
+      "cursor": 681185,
+      "own_rows": 386,
+      "own_direct": 179,
+      "iterations": 25973,
+      "divisor_queries": 16980,
+      "retained_subsets": 9743,
+      "decoded_fields": 3263,
+      "source_declaration_bytes": 552,
+      "primary_proof_seconds": 59.807,
+      "single_metric_sensitivity_seconds": [
+        54.551,
+        60.584
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 699.954,
+      "illustrative_finish": 759.761
+    },
+    {
+      "id": 21740,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 758772,
+      "own_rows": 370,
+      "own_direct": 156,
+      "iterations": 28547,
+      "divisor_queries": 18619,
+      "retained_subsets": 10650,
+      "decoded_fields": 3282,
+      "source_declaration_bytes": 547,
+      "primary_proof_seconds": 65.734,
+      "single_metric_sensitivity_seconds": [
+        54.869,
+        66.432
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 174.045,
+      "illustrative_finish": 239.779
+    },
+    {
+      "id": 21428,
+      "stage": 1,
+      "dependencies": [
+        21740
+      ],
+      "cursor": 747398,
+      "own_rows": 242,
+      "own_direct": 70,
+      "iterations": 14560,
+      "divisor_queries": 9529,
+      "retained_subsets": 5503,
+      "decoded_fields": 2084,
+      "source_declaration_bytes": 580,
+      "primary_proof_seconds": 33.527,
+      "single_metric_sensitivity_seconds": [
+        32.927,
+        36.078
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 396.54,
+      "illustrative_finish": 430.067
+    },
+    {
+      "id": 20874,
+      "stage": 2,
+      "dependencies": [
+        21428
+      ],
+      "cursor": 727629,
+      "own_rows": 483,
+      "own_direct": 187,
+      "iterations": 34558,
+      "divisor_queries": 21797,
+      "retained_subsets": 13694,
+      "decoded_fields": 4291,
+      "source_declaration_bytes": 544,
+      "primary_proof_seconds": 79.576,
+      "single_metric_sensitivity_seconds": [
+        71.738,
+        81.938
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 516.03,
+      "illustrative_finish": 595.606
+    },
+    {
+      "id": 19114,
+      "stage": 3,
+      "dependencies": [
+        19175,
+        19540,
+        20874
+      ],
+      "cursor": 664568,
+      "own_rows": 290,
+      "own_direct": 89,
+      "iterations": 17522,
+      "divisor_queries": 11200,
+      "retained_subsets": 6865,
+      "decoded_fields": 2439,
+      "source_declaration_bytes": 584,
+      "primary_proof_seconds": 40.347,
+      "single_metric_sensitivity_seconds": [
+        39.961,
+        43.233
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1184.571,
+      "illustrative_finish": 1224.919
+    },
+    {
+      "id": 23342,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 813399,
+      "own_rows": 314,
+      "own_direct": 115,
+      "iterations": 16840,
+      "divisor_queries": 11250,
+      "retained_subsets": 6196,
+      "decoded_fields": 2660,
+      "source_declaration_bytes": 503,
+      "primary_proof_seconds": 38.777,
+      "single_metric_sensitivity_seconds": [
+        37.074,
+        46.811
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 477.253,
+      "illustrative_finish": 516.03
+    },
+    {
+      "id": 22948,
+      "stage": 1,
+      "dependencies": [
+        23342
+      ],
+      "cursor": 801230,
+      "own_rows": 434,
+      "own_direct": 143,
+      "iterations": 19762,
+      "divisor_queries": 12787,
+      "retained_subsets": 7805,
+      "decoded_fields": 3365,
+      "source_declaration_bytes": 508,
+      "primary_proof_seconds": 45.505,
+      "single_metric_sensitivity_seconds": [
+        45.505,
+        64.701
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 796.659,
+      "illustrative_finish": 842.164
+    },
+    {
+      "id": 22502,
+      "stage": 2,
+      "dependencies": [
+        22948
+      ],
+      "cursor": 784055,
+      "own_rows": 350,
+      "own_direct": 96,
+      "iterations": 20653,
+      "divisor_queries": 13496,
+      "retained_subsets": 7821,
+      "decoded_fields": 3168,
+      "source_declaration_bytes": 502,
+      "primary_proof_seconds": 47.557,
+      "single_metric_sensitivity_seconds": [
+        46.797,
+        52.963
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1119.518,
+      "illustrative_finish": 1167.076
+    },
+    {
+      "id": 24406,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 850206,
+      "own_rows": 472,
+      "own_direct": 198,
+      "iterations": 28066,
+      "divisor_queries": 18342,
+      "retained_subsets": 10644,
+      "decoded_fields": 3838,
+      "source_declaration_bytes": 497,
+      "primary_proof_seconds": 64.627,
+      "single_metric_sensitivity_seconds": [
+        63.688,
+        70.366
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 498.526,
+      "illustrative_finish": 563.152
+    },
+    {
+      "id": 25882,
+      "stage": 0,
+      "dependencies": [],
+      "cursor": 901976,
+      "own_rows": 424,
+      "own_direct": 142,
+      "iterations": 32254,
+      "divisor_queries": 19668,
+      "retained_subsets": 13416,
+      "decoded_fields": 3848,
+      "source_declaration_bytes": 575,
+      "primary_proof_seconds": 74.27,
+      "single_metric_sensitivity_seconds": [
+        63.21,
+        80.274
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 0,
+      "illustrative_finish": 74.27
+    },
+    {
+      "id": 25212,
+      "stage": 1,
+      "dependencies": [
+        25882
+      ],
+      "cursor": 876818,
+      "own_rows": 489,
+      "own_direct": 184,
+      "iterations": 38250,
+      "divisor_queries": 24893,
+      "retained_subsets": 14321,
+      "decoded_fields": 4536,
+      "source_declaration_bytes": 606,
+      "primary_proof_seconds": 88.077,
+      "single_metric_sensitivity_seconds": [
+        72.901,
+        88.818
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 74.27,
+      "illustrative_finish": 162.347
+    },
+    {
+      "id": 25092,
+      "stage": 2,
+      "dependencies": [
+        25212
+      ],
+      "cursor": 872012,
+      "own_rows": 339,
+      "own_direct": 117,
+      "iterations": 24247,
+      "divisor_queries": 15509,
+      "retained_subsets": 9397,
+      "decoded_fields": 2988,
+      "source_declaration_bytes": 594,
+      "primary_proof_seconds": 55.833,
+      "single_metric_sensitivity_seconds": [
+        49.954,
+        56.227
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 162.347,
+      "illustrative_finish": 218.18
+    },
+    {
+      "id": 25091,
+      "stage": 3,
+      "dependencies": [
+        25092
+      ],
+      "cursor": 871948,
+      "own_rows": 309,
+      "own_direct": 158,
+      "iterations": 22278,
+      "divisor_queries": 14686,
+      "retained_subsets": 8202,
+      "decoded_fields": 2518,
+      "source_declaration_bytes": 566,
+      "primary_proof_seconds": 51.299,
+      "single_metric_sensitivity_seconds": [
+        42.096,
+        52.399
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 358.249,
+      "illustrative_finish": 409.548
+    },
+    {
+      "id": 25090,
+      "stage": 4,
+      "dependencies": [
+        25091
+      ],
+      "cursor": 871890,
+      "own_rows": 436,
+      "own_direct": 178,
+      "iterations": 25862,
+      "divisor_queries": 16795,
+      "retained_subsets": 9924,
+      "decoded_fields": 3456,
+      "source_declaration_bytes": 536,
+      "primary_proof_seconds": 59.552,
+      "single_metric_sensitivity_seconds": [
+        57.778,
+        64.999
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 595.606,
+      "illustrative_finish": 655.158
+    },
+    {
+      "id": 23976,
+      "stage": 5,
+      "dependencies": [
+        24406,
+        25090
+      ],
+      "cursor": 834791,
+      "own_rows": 448,
+      "own_direct": 147,
+      "iterations": 25427,
+      "divisor_queries": 16390,
+      "retained_subsets": 9904,
+      "decoded_fields": 3753,
+      "source_declaration_bytes": 539,
+      "primary_proof_seconds": 58.55,
+      "single_metric_sensitivity_seconds": [
+        58.479,
+        66.788
+      ],
+      "illustrative_worker": 2,
+      "illustrative_start": 1054.519,
+      "illustrative_finish": 1113.069
+    },
+    {
+      "id": 18747,
+      "stage": 6,
+      "dependencies": [
+        19114,
+        22502,
+        23976
+      ],
+      "cursor": 650837,
+      "own_rows": 444,
+      "own_direct": 133,
+      "iterations": 29134,
+      "divisor_queries": 18322,
+      "retained_subsets": 11653,
+      "decoded_fields": 3900,
+      "source_declaration_bytes": 552,
+      "primary_proof_seconds": 67.086,
+      "single_metric_sensitivity_seconds": [
+        65.201,
+        69.725
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1347.711,
+      "illustrative_finish": 1414.797
+    },
+    {
+      "id": 0,
+      "stage": 7,
+      "dependencies": [
+        41,
+        738,
+        3363,
+        13736,
+        18747
+      ],
+      "cursor": 0,
+      "own_rows": 323,
+      "own_direct": 86,
+      "iterations": 17882,
+      "divisor_queries": 10868,
+      "retained_subsets": 7632,
+      "decoded_fields": 2611,
+      "source_declaration_bytes": 639,
+      "primary_proof_seconds": 41.176,
+      "single_metric_sensitivity_seconds": [
+        38.777,
+        48.153
+      ],
+      "illustrative_worker": 1,
+      "illustrative_start": 1520.86,
+      "illustrative_finish": 1562.036
+    }
+  ]
+}

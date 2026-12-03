@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "review_kind": "bounded_read_only_next_target_selection",
+  "reviewer_role": "Independent mathematical reviewer",
+  "repository": "tharunekam/open-math-agents",
+  "worker": "w01",
+  "reviewed_at": "2026-11-30T07:27:32.353Z",
+  "result": "no_ready_next_target_verified_from_three_saved_leads",
+  "source_main_pin": "56874291a02b0ae0984d9e390993087dd65f5ea4",
+  "source_pin_note": "Candidate sources were read at this main pin before the coordinator confirmed the later PR30 merge. This report is not a fresh admission or lease.",
+  "worker_checkpoint": {
+    "commit": "295f53bc7521a2ae2b8ed79938b76ecf222f1006",
+    "path": "research/math-fleet/workers/w01/STATE.json",
+    "git_blob": "69c0e7da742bc4ff624bf5543adadedfa121a071"
+  },
+  "saved_handoff": {
+    "path": "research/math-fleet/workers/w01/runs/20261130T0520Z/continuation/NEXT_TARGET.json",
+    "git_blob": "3ea9eb17b3a752c4b11c0721a14c638b830262f6",
+    "disposition": "Its Erdos386 lead is now completed through PR30 and must not be recycled."
+  },
+  "completed_targets": [
+    {
+      "pr": 21,
+      "url": "https://github.com/tharunekam/open-math-agents/pull/21",
+      "target": "oeis-a350012.R1.H1",
+      "merged": true,
+      "merge_commit": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+      "source": "independently fetched selected-repository PR metadata and worker checkpoint"
+    },
+    {
+      "pr": 23,
+      "url": "https://github.com/tharunekam/open-math-agents/pull/23",
+      "target": "oeis-a108069.R1.H1",
+      "merged": true,
+      "merge_commit": "18cc144b439b34ec6e759c08865f7287f3f1b913",
+      "source": "independently fetched selected-repository PR metadata and worker checkpoint"
+    },
+    {
+      "pr": 24,
+      "url": "https://github.com/tharunekam/open-math-agents/pull/24",
+      "target": "oeis-a338686.R1.H1",
+      "merged": true,
+      "merge_commit": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+      "source": "independently fetched selected-repository PR metadata and worker checkpoint"
+    },
+    {
+      "pr": 25,
+      "url": "https://github.com/tharunekam/open-math-agents/pull/25",
+      "target": "Erdos324.erdos_324.R1.H1",
+      "merged": true,
+      "merge_commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+      "source": "independently fetched selected-repository PR metadata and worker checkpoint"
+    },
+    {
+      "pr": 30,
+      "url": "https://github.com/tharunekam/open-math-agents/pull/30",
+      "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+      "merged": true,
+      "merge_commit": "9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+      "proof_git_blob": "3af10fba1e5bc582b3bc421d902358224bb099f2",
+      "normal_check_run": 46372486349,
+      "normal_check": "accepted",
+      "source": "coordinator's confirmed merge and normal-check readback supplied after this review's initial PR read"
+    }
+  ],
+  "default_owner_rule": "w01..w10 indexed by int(SHA256(canonical target ID),16) modulo 10",
+  "candidate_reviews": [
+    {
+      "target": "oeis-a398769.R1.H2.R1.H1",
+      "default_worker": "w01",
+      "classification": "blocked_missing_registered_prerequisite",
+      "exact_reduction_path": "reductions/oeis-a398769.R1.H2.R1.lean",
+      "source_observation": "GitHub returned404 at the pinned authorized main.",
+      "existing_parent": {
+        "path": "reductions/oeis-a398769.R1.lean",
+        "git_blob": "aebf0bf125a47956849ea017cee6302547bc9b11"
+      },
+      "blocker": "The saved rotation child cannot be taken as an existing registered exact target while its defining child reduction is absent from authorized main.",
+      "restart_condition": "The exact child reduction must first be merged into tharunekam/open-math-agents. Then read its actual H1, reconcile the previously saved rotation helper/source review, and perform current closure, open-file overlap and ownership checks before any lease or proof work.",
+      "saved_review_reference": "research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
+      "saved_reference_status": "Recorded in the existing w01 checkpoint; not independently refreshed during this bounded selection."
+    },
+    {
+      "target": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "default_worker": "w01",
+      "classification": "blocked_missing_verified_analytic_input",
+      "reduction_path": "reductions/CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.lean",
+      "reduction_git_blob": "945460178d1ff7392be9766048fe906f6a5c1b8c",
+      "exact_scope": "There exists c>0 such that eventually for natural a, with h=ceil(2*a^0.525), c*h <= sum of von Mangoldt weights on Ico(a+h-h/2,a+h+h/2).",
+      "blocker": "This exact H1 is the quantitative short-interval analytic lower bound itself. The saved source-transfer notes record no kernel-checked analytic premise. A finite check or the ordinary asymptotic prime number theorem does not supply this scale.",
+      "restart_condition": "Locate a reusable checked theorem giving the required positive central von Mangoldt mass, or a checked stronger short-interval estimate with a rigorous transfer to this exact interval. Refresh exact admission before ownership.",
+      "saved_notes": [
+        "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md",
+        "research/math-fleet/workers/w01/runs/20261130T044707Z/BHP_SOURCE_AUDIT.md"
+      ],
+      "sibling_constraint": {
+        "target": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H2",
+        "default_worker": "w05",
+        "scope": "Elementary second-difference/tent-kernel domination; not a w01 default target."
+      }
+    },
+    {
+      "target": "Erdos1081.erdos_1081.variants.blomer_granville.R1.H1",
+      "default_worker": "w01",
+      "classification": "blocked_missing_verified_analytic_input",
+      "reduction_path": "reductions/Erdos1081.erdos_1081.variants.blomer_granville.R1.lean",
+      "reduction_git_blob": "6d0eab2b27c2f075337b28ae04005ce76a4ecac9",
+      "exact_scope": "There exists C>0 such that eventually for real x, x / (log x)^alpha / (log log x)^C <= A(x), for the pinned squarefull-sum counting function.",
+      "blocker": "The source asks for the substantive Blomer–Granville lower counting estimate. The routine max-constant synthesis is already in reduction.main; it is not the remaining H1. The checkpoint records no verified reusable lower-estimate theorem.",
+      "restart_condition": "Identify a checked theorem for the actual Erdos1081.A and alpha, or a concrete feasible formal prerequisite that supplies this lower estimate. Then refresh closure, exact PR overlap and ownership.",
+      "sibling_constraint": {
+        "target": "Erdos1081.erdos_1081.variants.blomer_granville.R1.H2",
+        "default_worker": "w04",
+        "scope": "Upper analytic estimate; not a w01 default target."
+      }
+    }
+  ],
+  "admission_limits": {
+    "no_candidate_admitted": true,
+    "closure_fully_certified": false,
+    "exact_changed_file_overlap_fully_certified": false,
+    "reason": "The three saved leads were stopped at their concrete prerequisite or feasibility blockers. An attempted complete proof/reduction-tree read returned a connector transport error; no completeness claim is made and no broader scan was attempted.",
+    "observed_open_prs": [
+      {
+        "number": 32,
+        "head": "9ef06bf930109278ca5e77fd7d40ad565ab96263",
+        "base": "research/math-fleet/w10"
+      },
+      {
+        "number": 31,
+        "head": "dcbfa6d59a2f4df650e55e3c68aa34d7afa96ea7",
+        "base": "main"
+      },
+      {
+        "number": 28,
+        "head": "b21622c9daece290391ff476b244e7e18c7a6186",
+        "base": "main"
+      },
+      {
+        "number": 26,
+        "head": "95c123c171c01a23a9c2e81ce28a920187d44e58",
+        "base": "research/math-fleet/w10"
+      },
+      {
+        "number": 17,
+        "head": "1f9c4568cba8baeca7624f380063a4822137dc40",
+        "base": "research/math-fleet/w10"
+      },
+      {
+        "number": 16,
+        "head": "41ab0c418f4324d1740626dfdf4b2ed0fb49464f",
+        "base": "proof-validation/base-bd52a2fb-erdos827-h2-23485e3a"
+      },
+      {
+        "number": 3,
+        "head": "56f9ecb03a771e05ab00605a881f604ddc0e4874",
+        "base": "proof-validation/base-1802130f1dd8-0c881b18c478"
+      }
+    ],
+    "open_pr_note": "Complete seven-PR metadata page was observed, but changed-file inspection was not completed. Absence of an overlap has not been certified.",
+    "fresh_checks_required_before_future_lease": [
+      "Current main and exact registered source",
+      "Exact and ancestor/descendant proof/reduction closure, including status records",
+      "Every changed file of relevant open PRs across all bases",
+      "Current CONTROL ownership and any override",
+      "Existing saved proof/helper provenance to avoid duplicate authorship"
+    ]
+  },
+  "checkpoint_recommendation": {
+    "clear_stale_next_run_candidate": true,
+    "stale_id": "Erdos386.erdos_386.variants.forall.R1.H1",
+    "recommended_next_run_candidate": null,
+    "next_action": "Record completed PR30, settle/release current owned fences through the coordinator, and retain the three blocked leads with the exact restart conditions above. Do not claim a new target from this bounded review."
+  },
+  "scope": {
+    "candidate_count": 3,
+    "broad_catalog_tour": false,
+    "exact_proof_authored": false,
+    "lease_acquired": false,
+    "remote_mutations": false,
+    "new_finite_cutoff_proposed": false,
+    "claim_that_all_w01_targets_are_exhausted": false
+  }
+}

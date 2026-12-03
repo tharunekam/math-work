@@ -1,0 +1,268 @@
+{
+  "status": "No installed BV tactic entry point checks a SAT-produced or supplied LRAT certificate by kernel reduction without a fresh native-evaluation axiom.",
+  "installed_lean": "4.33.1",
+  "release_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "installed_version_header_sha256": "cacfa3205be656594ea8c2b97643a628417b904d29f80f150e4b3ce854050a5e",
+  "config_fields_and_defaults": {
+    "timeout": "10",
+    "trimProofs": "true",
+    "binaryProofs": "true",
+    "acNf": "false",
+    "andFlattening": "true",
+    "embeddedConstraintSubst": "true",
+    "structures": "true",
+    "fixedInt": "true",
+    "enums": "true",
+    "graphviz": "false",
+    "maxSteps": "Lean.Meta.Simp.defaultMaxSteps",
+    "shortCircuit": "false",
+    "solverMode": ".proof"
+  },
+  "solver_mode": {
+    ".proof": "CaDiCaL --unsat",
+    ".counterexample": "CaDiCaL --sat",
+    ".default": "CaDiCaL --default"
+  },
+  "other_options": {
+    "sat.solver": "Selects the external solver executable; does not select the checking method."
+  },
+  "entrypoints": {
+    "bv_decide": "Pre-normalizes; if that does not close the goal, reflects it, calls the external SAT solver, then LratCert.toReflectionProof.",
+    "bv_decide?": "Calls the same bvDecide proof path; can retain the LRAT file and suggest bv_check.",
+    "bv_check": "Can finish during pre-normalization. Otherwise it loads an LRAT file, then calls the same LratCert.toReflectionProof.",
+    "bv_normalize": "Runs the normalization procedure alone; it does not generate, read or discharge an LRAT certificate.",
+    "ordinary decide +kernel": "A separate tactic/configuration capable of discharging a Boolean computation directly. Its kernel option is absent from BVDecideConfig."
+  },
+  "critical_path": "LratCert.toReflectionProof constructs verifyBVExpr reflected certificate, calls nativeEqTrue unconditionally on that closed Bool, and uses its successful result as the premise of unsat_of_verifyBVExpr_eq_true. nativeEqTrue, after running the native evaluator, adds a fresh Declaration.axiomDecl for the equality and returns that constant.",
+  "pure_theorem": "Std.Tactic.BVDecide.LRAT.check_sound : check certificate cnf → cnf.Unsat can use an independent kernel proof of its premise and typed LRAT actions. It does not generate a certificate from the CNF or expose a builtin frontend switching the SAT reflection premise to kernel verification.",
+  "size_measurement": {
+    "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+    "small_cut": 82,
+    "canonical_complete_trimmed_bytes": 207145,
+    "hex_characters": 414290,
+    "xz_preset6_bytes": 105836,
+    "catalog_bytes_cap": 524288,
+    "current_source_bytes": 376201,
+    "direct_hex_plus_current_source_bytes_before_replacing_terminal_call": 790491,
+    "separate_reviewed_compact_source_bytes": 280225,
+    "direct_hex_plus_reviewed_compact_source_bytes_before_replacing_terminal_call": 694515,
+    "qualification": "These are measured direct-embedding sizes for one complete LRAT witness. Compaction and alternative proof families may change them. A proof-size lower bound for this cut, the other 214 cut certificates, or every possible target proof does not follow.",
+    "existing_candidates_still_need_all_215_terminals": true,
+    "compiled_lean_lrat_certificates": 0
+  },
+  "source_linter_sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+  "certificate_measurements_sha256": "52a7f0aedac364548329a06d96a9d4247141e7a1e32f30db07c35a98fb80cc2b",
+  "source_evidence": {
+    "Std/Tactic/BVDecide/Syntax.lean": {
+      "git_blob_sha1": "f24890a3e28d68cda9aede7962278db9a044299a",
+      "sha256": "122f01e2c8a75b2e3b8a5b1782f045c1bed925753b16907b6f240b4f765444fc",
+      "line_ranges": [
+        [
+          23,
+          35
+        ],
+        [
+          40,
+          97
+        ],
+        [
+          106,
+          124
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Std/Tactic/BVDecide/Syntax.lean#L23"
+    },
+    "Lean/Elab/Tactic/BVDecide/BVDecide.lean": {
+      "git_blob_sha1": "bc3b89735a1746ed9e62cda5efbe06c234db8136",
+      "sha256": "9dcf7b9ec677fb593f765781a6ee4f0d941703787a6f4cd6e27dde8d21b2d7db",
+      "line_ranges": [
+        [
+          21,
+          29
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/BVDecide/BVDecide.lean#L21"
+    },
+    "Lean/Elab/Tactic/BVDecide/BVTrace.lean": {
+      "git_blob_sha1": "f2144cc583f51a0ac14c9d0cbea066e0f59961ae",
+      "sha256": "412442b6dddab5b698cff42e19f267f57368d373e10b434dd160da1eb2d65ad5",
+      "line_ranges": [
+        [
+          35,
+          45
+        ],
+        [
+          57,
+          69
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/BVDecide/BVTrace.lean#L35"
+    },
+    "Lean/Elab/Tactic/BVDecide/BVCheck.lean": {
+      "git_blob_sha1": "5064c4367b54978f2116c85486de8963558b42bb",
+      "sha256": "41d8ce058a17588fada50cf354c87fc2f9de6994442255b1c8198eb6927134d7",
+      "line_ranges": [
+        [
+          37,
+          59
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/BVDecide/BVCheck.lean#L37"
+    },
+    "Lean/Elab/Tactic/BVDecide/Normalize.lean": {
+      "git_blob_sha1": "db4bb3a1ff148c570a6321664a59588d96b9b378",
+      "sha256": "5de9f58c7b53bf24af68f97e6dedd85efcedda4f6de2a8878100b4d098d4af6c",
+      "line_ranges": [
+        [
+          12,
+          21
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/BVDecide/Normalize.lean#L12"
+    },
+    "Lean/Meta/Tactic/BVDecide/Main.lean": {
+      "git_blob_sha1": "265bc84c8cc7b596ff4b04f35b23eb6b889e414a",
+      "sha256": "8ef41378cca0fa5436b2fbec05dbc6a87607ee3fa64bc190815fa379bd3dd07d",
+      "line_ranges": [
+        [
+          18,
+          39
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Tactic/BVDecide/Main.lean#L18"
+    },
+    "Lean/Meta/Tactic/BVDecide/Prover/Basic.lean": {
+      "git_blob_sha1": "86d9c093c0bad559109b7a4e044c378e0e5b760d",
+      "sha256": "f7f50d25bd5315af8779eb4886db266046fba5ebaa8bb852ee8efc71d6222cff",
+      "line_ranges": [
+        [
+          82,
+          98
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Tactic/BVDecide/Prover/Basic.lean#L82"
+    },
+    "Lean/Meta/Tactic/BVDecide/Prover/Bitblast.lean": {
+      "git_blob_sha1": "deb3c192d08f555c94eb4f621915c4a0212bbb57",
+      "sha256": "30b7c18485bdb819a5cb4832a6a337c650ba09d7ce15b19e07248661dec07e30",
+      "line_ranges": [
+        [
+          26,
+          45
+        ],
+        [
+          86,
+          105
+        ],
+        [
+          108,
+          116
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Tactic/BVDecide/Prover/Bitblast.lean#L26"
+    },
+    "Lean/Meta/Tactic/BVDecide/External.lean": {
+      "git_blob_sha1": "395c599742dd1b357969308a146d25cbc34605b6",
+      "sha256": "e4678ddb322c358257ae94e8889590cd9e757be751946b5010812ef966d95045",
+      "line_ranges": [
+        [
+          147,
+          165
+        ],
+        [
+          188,
+          192
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Tactic/BVDecide/External.lean#L147"
+    },
+    "Lean/Meta/Tactic/BVDecide/Attr.lean": {
+      "git_blob_sha1": "f25b26138ddc215e1820dc941c75f9cdaffbf6b9",
+      "sha256": "0eb109d94e0930fd1ae9f0e0e7815df4065ccb3eb4a48947463d78eaa129e3b0",
+      "line_ranges": [
+        [
+          26,
+          41
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Tactic/BVDecide/Attr.lean#L26"
+    },
+    "Lean/Meta/Tactic/BVDecide/TacticContext.lean": {
+      "git_blob_sha1": "578189dbe40d2d5fe2713a569ef25ca8f4f75126",
+      "sha256": "2572ab0b37eea3f16b8c4da1763c0453970fbaa53b1c590ed06713379ec9f180",
+      "line_ranges": [
+        [
+          25,
+          47
+        ],
+        [
+          49,
+          59
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Tactic/BVDecide/TacticContext.lean#L25"
+    },
+    "Lean/Meta/Native.lean": {
+      "git_blob_sha1": "890d6e446ffff269d98078b436b569134f172ae0",
+      "sha256": "e1d0c6b5be42f492810a12281fc0d8ff4c981e421397c3ec00e165a255ed09c1",
+      "line_ranges": [
+        [
+          30,
+          40
+        ],
+        [
+          65,
+          87
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Native.lean#L30"
+    },
+    "Std/Tactic/BVDecide/Reflect.lean": {
+      "git_blob_sha1": "22dc6e6fb703045003dd9f025f0aefc837bcc544",
+      "sha256": "912d52f783dde28ca43460dbd6a0bc009c0c4276b674ef0b816eba6dbba60650",
+      "line_ranges": [
+        [
+          174,
+          185
+        ],
+        [
+          190,
+          201
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Std/Tactic/BVDecide/Reflect.lean#L174"
+    },
+    "Std/Tactic/BVDecide/LRAT/Checker.lean": {
+      "git_blob_sha1": "93883d7ca4304220c8c59acbbc50e6a3b6c4bb8f",
+      "sha256": "60f639df2cef44af474e85887857fd9ececac652cbfd8eed493ce08a72e9693d",
+      "line_ranges": [
+        [
+          26,
+          47
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Std/Tactic/BVDecide/LRAT/Checker.lean#L26"
+    },
+    "Init/Tactics.lean": {
+      "git_blob_sha1": "1bafb4df56922fab687e1bea8e5a6c4d8fc5083d",
+      "sha256": "b3fd9963477ff632469620a2b83c8259a3d0545dea12e742b5779a600da8a46a",
+      "line_ranges": [
+        [
+          1891,
+          1901
+        ],
+        [
+          1904,
+          1910
+        ],
+        [
+          1913,
+          1920
+        ]
+      ],
+      "upstream": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Tactics.lean#L1891"
+    }
+  },
+  "new_runtime_runs": 0,
+  "custom_metaprogram_used": false
+}

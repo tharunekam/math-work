@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T04:40:39.213685+00:00",
+  "reviewer": "/root/github_status",
+  "target": "VizingConjecture.vizing_conjecture.R2.H1",
+  "verdict": "independent_mathematical_and_source_review_passed_uncompiled",
+  "compiled": false,
+  "actual_axiom_report_obtained": false,
+  "proof": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/VizingConjecture.vizing_conjecture.R2.H1.lean",
+    "sha256": "d6169d8bda2f91984a369c9143418c0cf838c495e4c4ec93ef440e496c0b850d",
+    "bytes": 5179,
+    "lines": 114,
+    "declared_lemmas": [
+      "VizingEdgelessCertificate.card_mul_le_card_of_fibers",
+      "VizingEdgelessCertificate.lower_bound_of_left_edgeless",
+      "VizingEdgelessCertificate.lower_bound_of_right_edgeless",
+      "OMA.solution"
+    ]
+  },
+  "sources": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "464c322f13d504bc7e7ab85e8cbb164c9b719615",
+    "reduction": {
+      "path": "reductions/VizingConjecture.vizing_conjecture.R2.lean",
+      "git_blob": "5b4d2513fd6543c1b723dc5698122333366c32ca",
+      "sha256": "619a0fefe8be84cf398b467128875d8a8d1fd444439435146e92af7f1f9696ad",
+      "url": "https://github.com/tharunekam/open-math-agents/blob/464c322f13d504bc7e7ab85e8cbb164c9b719615/reductions/VizingConjecture.vizing_conjecture.R2.lean"
+    },
+    "fc_snapshot": {
+      "container": "data/fc_files.json.gz",
+      "container_sha256": "f393a95a7350842a2e11ea5e2fb4bfb7ed19985a8ea97f0282a77ffe53aa422d",
+      "entry": "FormalConjectures/Wikipedia/VizingConjecture.lean",
+      "entry_sha256": "cff58c743808721e852e667534b580396dd99c11f5592e19a82dd44f91e731cf",
+      "note": "Recovered only from the selected same-repository snapshot."
+    }
+  },
+  "statement_fidelity": {
+    "exact_type": "OMA.R_VizingConjecture_vizing_conjecture_R2.H1",
+    "quantifiers": "All finite vertex types alpha,beta with decidable equality and arbitrary simple graphs G,H. The disjunction says G is edgeless or H is edgeless.",
+    "conclusion": "gamma(G)*gamma(H) <= gamma(G box H)",
+    "nonempty_assumption_added": false,
+    "extra_assumption_added": false,
+    "weakened_conclusion": false,
+    "scope": "Complete known special case, not the full Vizing conjecture or the H2 case where both graphs have edges."
+  },
+  "proof_review": [
+    {
+      "declaration": "card_mul_le_card_of_fibers",
+      "verdict": "pass",
+      "argument": "Sum the same lower bound m over every element of the finite codomain. The fibers partition D, so their cardinalities sum to D.card. Finset.sum_fiberwise with constant value one gives exactly this equality. No finiteness assumption on the entire domain is needed because D itself is finite.",
+      "api_detail": "The argument order is D, f, value-function. Simplifying inner and right sums of ones gives the intended cardinalities; the left constant sum gives card(kappa)*m."
+    },
+    {
+      "declaration": "lower_bound_of_left_edgeless",
+      "verdict": "pass",
+      "argument": "Take a minimum dominating product set D. At any first-coordinate a, a product neighbor cannot use a G edge; hence every vertex of H is either in the fiber projection or adjacent in H to a member of it. The image cardinality is at most the fiber cardinality. Summing the H domination-number lower bound over all a gives card(alpha)*gamma(H)<=card(D).",
+      "coordinate_checks": "In the H-edge branch boxProd_adj yields H.Adj b d and a=c; hac.symm supplies c=a for membership in the a-fiber. Product-set membership and its Set coercion are definitionally compatible with Finset membership."
+    },
+    {
+      "declaration": "lower_bound_of_right_edgeless",
+      "verdict": "pass",
+      "argument": "The same argument fixes a second coordinate. The H-edge branch is impossible; the G-edge branch stays in the second-coordinate fiber and dominates G.",
+      "coordinate_checks": "In the G-edge branch boxProd_adj yields G.Adj a c and b=d; hbd.symm supplies d=b for the fiber filter. Both image witnesses use the correct product projection."
+    },
+    {
+      "declaration": "OMA.solution",
+      "verdict": "pass",
+      "argument": "Finset.univ dominates each graph, giving gamma(G)<=card(alpha) and gamma(H)<=card(beta). Multiply the appropriate inequality by the nonnegative other domination number, then apply the relevant fiber lower bound. The right-edgeless branch explicitly commutes the product before applying its bound.",
+      "target_check": "The input disjunction and every finite-type instance match H1 exactly."
+    }
+  ],
+  "empty_type_review": {
+    "verdict": "pass",
+    "minimum_dominating_set": "The existence lemma uses the universal finset to show the set of dominating cardinalities is nonempty; this remains valid for an empty vertex type.",
+    "empty_factor": "If either factor is empty the product is empty. The relevant sum has no fibers or has lower bound zero, so the argument yields zero without selecting a vertex.",
+    "generic_fiber_lemma": "When the codomain is empty, existence of f forces its domain empty; sum_fiberwise already covers this case.",
+    "nonempty_typeclass_used": false
+  },
+  "api_review": [
+    {
+      "declaration": "Finset.sum_fiberwise",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset/Basic.html",
+      "verified": "A sum over all codomain values of filtered fiber sums equals the original finite sum. Requires decidable equality and finiteness only of the codomain."
+    },
+    {
+      "declarations": [
+        "SimpleGraph.IsDominating",
+        "SimpleGraph.IsNDominatingSet",
+        "SimpleGraph.exists_isNDominatingSet_dominationNumber",
+        "SimpleGraph.dominationNumber_le_of_isDominating"
+      ],
+      "url": "https://google-deepmind.github.io/formal-conjectures/src/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination/",
+      "verified": "The structure has dominating-set and card-equality fields in the order unpacked by obtain. The existence lemma proves attainment using Nat.sInf_mem and the universal finset. The lower-bound lemma is proved with Nat.sInf_le. The displayed complete utility bodies contain no sorry."
+    },
+    {
+      "declaration": "SimpleGraph.boxProd_adj",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Prod.html",
+      "verified": "First disjunct is a G edge with equal second coordinates; second disjunct is an H edge with equal first coordinates. All orientations in the draft match."
+    }
+  ],
+  "api_scope": "Official current documentation and same-repository existing code corroborate the interfaces. The documentation is not an immutable dependency snapshot. Actual compilation and axiom auditing against dependency host 9097e2f90e66d2f6244209cb1c07f7120d17ec53 remain decisive.",
+  "axiom_risk_review": {
+    "forbidden_tokens_after_comments_removed": [],
+    "imports": [
+      "OMAReductions.R_VizingConjecture_vizing_conjecture_R2"
+    ],
+    "inherited_root_and_variant_sorries_present_in_snapshot": true,
+    "inherited_open_or_variant_theorem_references_in_candidate": [],
+    "utility_dependencies_reviewed": true,
+    "explanation": "No proof term invokes VizingConjecture.vizing_conjecture, its Clark-Suen/Suen-Tarr variants, reduction main, or a previously accepted catalog solution. The new proof depends on the target definition, elementary domination utilities with displayed complete proofs, Mathlib finite-set lemmas and three locally proved helpers. Actual transitive axiom reports are not inferred from this source audit."
+  },
+  "lint": {
+    "observed": "pass_exit_0",
+    "artifact": "VIZING_EDGELESS_PRECHECK.json",
+    "artifact_sha256": "4210aed64a17b20eca122ea277cf4052e80d37c1598b2ddb615f9f4182f54701",
+    "run_by": "/root/exact_target",
+    "unmodified_checker_precheck": true,
+    "independently_rerun": false
+  },
+  "remaining": [
+    "Run the unchanged exact-target repository checker on these frozen bytes.",
+    "Verify its actual statement guard and transitive axiom report before recording acceptance."
+  ],
+  "blocking_findings": [],
+  "source_modified_by_reviewer": false,
+  "git_or_github_mutations": false,
+  "not_claimed": [
+    "Local compilation",
+    "Actual allowed-axiom closure",
+    "Full Vizing conjecture",
+    "Closure of H2 when both factors have edges"
+  ]
+}

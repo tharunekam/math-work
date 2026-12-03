@@ -1,0 +1,44 @@
+{
+  "attempt": "v1",
+  "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
+  "source_commit": "5e3c875119443bd1e3ba217b15247c4d7b1c6185",
+  "candidate_sha256": "e29e2a62669165159e29c5d45f6166f202debc48dece422af9b9290937bfd52b",
+  "candidate_git_blob": "f3b875ca2812db3ecba07b31d016f971e7d2857e",
+  "hosted_run_id": 46373841169,
+  "hosted_run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46373841169",
+  "result": "rejected",
+  "evidence": "Actual hosted-run compiler and axiom artifacts inspected by independent status reviewer.",
+  "compiler_errors": [
+    {
+      "file": "OMASubmission_3329.lean",
+      "line": 16,
+      "column": 6,
+      "message": "No goals to be solved"
+    },
+    {
+      "file": "OMASubmission_3329.lean",
+      "line": 22,
+      "column": 6,
+      "message": "No goals to be solved"
+    },
+    {
+      "file": "OMASubmission_3329.lean",
+      "line": 35,
+      "column": 8,
+      "message": "No goals to be solved"
+    }
+  ],
+  "reported_axioms": [
+    "propext",
+    "sorryAx",
+    "Quot.sound"
+  ],
+  "prohibited_axiom": "sorryAx",
+  "accepted": false,
+  "diagnosis": "A preceding rw already discharged each affected goal; the following standalone norm_num therefore errored.",
+  "repair": "Join rw and norm_num with <;> in all six modular calculation blocks, matching the credited sibling sequencing.",
+  "revision2_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
+  "mathematical_statement_or_argument_changed": false,
+  "exact_tactic_only_delta_verified": true,
+  "rewritten_blocks": 6
+}

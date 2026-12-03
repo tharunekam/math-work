@@ -1,0 +1,475 @@
+{
+  "target": "mo-264127.R1.H1",
+  "repository": "tharunekam/open-math-agents",
+  "status": "RECOVERED_SOURCE_ADMISSION_REVIEW_PASS_WITH_LIVE_OWNERSHIP_AND_CHECKER_GATES_REMAINING",
+  "scope": "Exact registered recursive H1: the degree-six and degree-seven comparison holds for every real time t >= 0 and every set of functions satisfying the literal ODE hypotheses.",
+  "source_path": "/workspace/scratch/42f613ad6d55/work/new_proof/w04_admission/mo-264127.R1.H1.lean",
+  "source_sha256": "030fcf9aae327e46a98344865d7e9f1573eb6b0e29af94d2f7e7658dcfff94b3",
+  "source_bytes": 37448,
+  "source_git_blob": "03813a7e57ea39e0c745d9d8083b89512ff460fb",
+  "guard": "example : _root_.OMA.R_mo_264127_R1.H1 := _root_.OMA.solution",
+  "recovered_packet": {
+    "target": "mo-264127.R1.H1",
+    "proof_sha256": "030fcf9aae327e46a98344865d7e9f1573eb6b0e29af94d2f7e7658dcfff94b3",
+    "packet_scope": "recursive_leaf",
+    "literal_guard": "example : _root_.OMA.R_mo_264127_R1.H1 := _root_.OMA.solution",
+    "candidate_commit": "66f9ea068b951f9f36e8a158ddad71399ef0bbb6",
+    "compiled_submission_sha256": "c57e66b9c7c96d673039f93dc19c330cc35cb3ee4c6ad34d5bb43b899dcb3af5",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mathematical_review_sha256": "0aa29695e6aabee2b03a04273601df2a52bf53b31269af81d1310587bd2de87a",
+    "receipt_binding_review_sha256": "612eba5dd9863d7a1174f98f017c78e03c706598091ce2e76072c01ca8794bd0",
+    "publication_disposition": "awaiting_fresh_availability_and_ownership"
+  },
+  "prerequisites": {
+    "observed_main": "b340fb077509e64a53d539b804d2b314a4ac0e1e",
+    "reduction_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
+    "reduction_byte_identical_to_credited_snapshot": true,
+    "statement_blob": "7354f43dbbe18d3dfc2a45baa5a34c9acbf251e0",
+    "reduction_sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458",
+    "statement_sha256": "3ffbd8b363433272c09db22fb5b2834118071e1bcceafe2c60f832be172160b4"
+  },
+  "availability_evidence": {
+    "exact_proof_file": "404 at main at read time",
+    "ancestor_proof_file": "404 at pinned main",
+    "H1_R1_reduction_file": "404 at pinned main",
+    "same_repository_open_prs": "Nine observed open PRs; no mo-264127 or mo-334474 reference in their titles/bodies.",
+    "status_overrides": "No mo-264127 entry at blob41be8c8dbcb8954f83ae1a36462ad249d0b4c0af",
+    "settled_elsewhere": "No mo-264127 entry at blobcabf204aaebe4ec5dbc3b9f1e4932df69854ef94",
+    "complete_proofs_tree": "Lookup transport failure; no negative completeness claim.",
+    "lease": "None acquired by this reviewer; root currently owns H4 for w04 and must coordinate any reassignment."
+  },
+  "ordinary_argument": [
+    "For each degree d=6 or7, form x from f1,...,fd, Psi1,...,Psid and all U(m,w) with1<=m and m+w<=d-2. The literal boundary identities replace every out-of-triangle U value by the appropriate Psi value. Thus x(0) is the all-ones vector and x'=Ax for the independently checked integer matrix.",
+    "For the target indexed by m, the initial row r0 represents (m-1)U(m+1,0)+U(m,1)-m f(m+1). The four d=6 and five d=7 rows match this expression exactly, including boundary substitutions.",
+    "The source supplies integer row chains r0,...,rk with rk=0, nonnegative row sums, and r(i+1)=ri A+lambda_i ri. All component identities and initial row sums have been independently checked using exact Python integers, with A independently derived from H1.",
+    "Set gi(t)=ri x(t). Then gi(0)>=0 and gi'=-lambda_i gi+g(i+1). Since gk=0, backward induction applies the integrating factor: (exp(lambda_i t) gi(t))'=exp(lambda_i t) g(i+1)(t)>=0 on t>=0. Therefore each gi(t)>=0, in particular g0(t)>=0. This is the literal desired inequality for every allowed m, t and trajectory.",
+    "The Lean source proves the integrating-factor lemma and the general chain induction, checks the fixed integer identities with ordinary decide, transports each literal original differential equation into the matrix system, and concludes the exact original H1 type."
+  ],
+  "arithmetic_review": [
+    {
+      "degree": 6,
+      "state_dimension": 22,
+      "inequalities": 4,
+      "chain_steps": 9,
+      "integer_component_identities": 792,
+      "state_order": [
+        [
+          "f",
+          1
+        ],
+        [
+          "f",
+          2
+        ],
+        [
+          "f",
+          3
+        ],
+        [
+          "f",
+          4
+        ],
+        [
+          "f",
+          5
+        ],
+        [
+          "f",
+          6
+        ],
+        [
+          "Psi",
+          1
+        ],
+        [
+          "Psi",
+          2
+        ],
+        [
+          "Psi",
+          3
+        ],
+        [
+          "Psi",
+          4
+        ],
+        [
+          "Psi",
+          5
+        ],
+        [
+          "Psi",
+          6
+        ],
+        [
+          "U",
+          1,
+          0
+        ],
+        [
+          "U",
+          1,
+          1
+        ],
+        [
+          "U",
+          1,
+          2
+        ],
+        [
+          "U",
+          1,
+          3
+        ],
+        [
+          "U",
+          2,
+          0
+        ],
+        [
+          "U",
+          2,
+          1
+        ],
+        [
+          "U",
+          2,
+          2
+        ],
+        [
+          "U",
+          3,
+          0
+        ],
+        [
+          "U",
+          3,
+          1
+        ],
+        [
+          "U",
+          4,
+          0
+        ]
+      ],
+      "rates": [
+        18,
+        18,
+        14,
+        14,
+        12,
+        12,
+        10,
+        10,
+        6
+      ],
+      "initial_row_sums": [
+        [
+          0,
+          1,
+          32,
+          596,
+          8396,
+          78352,
+          575816,
+          2545056,
+          10199520,
+          0
+        ],
+        [
+          0,
+          1,
+          28,
+          426,
+          4344,
+          26796,
+          144960,
+          537840,
+          2151360,
+          0
+        ],
+        [
+          0,
+          1,
+          25,
+          298,
+          2626,
+          15860,
+          93640,
+          371520,
+          1486080,
+          0
+        ],
+        [
+          0,
+          1,
+          22,
+          264,
+          2496,
+          16512,
+          102144,
+          414720,
+          1658880,
+          0
+        ]
+      ],
+      "matrix_from_literal_H1": "PASS",
+      "initial_target_rows": "PASS",
+      "positive_row_sums": "PASS",
+      "chain_recurrence": "PASS",
+      "last_rows_zero": "PASS"
+    },
+    {
+      "degree": 7,
+      "state_dimension": 29,
+      "inequalities": 5,
+      "chain_steps": 12,
+      "integer_component_identities": 1740,
+      "state_order": [
+        [
+          "f",
+          1
+        ],
+        [
+          "f",
+          2
+        ],
+        [
+          "f",
+          3
+        ],
+        [
+          "f",
+          4
+        ],
+        [
+          "f",
+          5
+        ],
+        [
+          "f",
+          6
+        ],
+        [
+          "f",
+          7
+        ],
+        [
+          "Psi",
+          1
+        ],
+        [
+          "Psi",
+          2
+        ],
+        [
+          "Psi",
+          3
+        ],
+        [
+          "Psi",
+          4
+        ],
+        [
+          "Psi",
+          5
+        ],
+        [
+          "Psi",
+          6
+        ],
+        [
+          "Psi",
+          7
+        ],
+        [
+          "U",
+          1,
+          0
+        ],
+        [
+          "U",
+          1,
+          1
+        ],
+        [
+          "U",
+          1,
+          2
+        ],
+        [
+          "U",
+          1,
+          3
+        ],
+        [
+          "U",
+          1,
+          4
+        ],
+        [
+          "U",
+          2,
+          0
+        ],
+        [
+          "U",
+          2,
+          1
+        ],
+        [
+          "U",
+          2,
+          2
+        ],
+        [
+          "U",
+          2,
+          3
+        ],
+        [
+          "U",
+          3,
+          0
+        ],
+        [
+          "U",
+          3,
+          1
+        ],
+        [
+          "U",
+          3,
+          2
+        ],
+        [
+          "U",
+          4,
+          0
+        ],
+        [
+          "U",
+          4,
+          1
+        ],
+        [
+          "U",
+          5,
+          0
+        ]
+      ],
+      "rates": [
+        27,
+        27,
+        22,
+        22,
+        17,
+        17,
+        16,
+        15,
+        15,
+        12,
+        12,
+        7
+      ],
+      "initial_row_sums": [
+        [
+          0,
+          1,
+          50,
+          1570,
+          40130,
+          697140,
+          10058580,
+          114354000,
+          1030276080,
+          8529310800,
+          43046640000,
+          213686968320,
+          0
+        ],
+        [
+          0,
+          1,
+          46,
+          1290,
+          28310,
+          370176,
+          3678336,
+          27479808,
+          169382016,
+          1146980736,
+          5078163456,
+          25390817280,
+          0
+        ],
+        [
+          0,
+          1,
+          43,
+          1066,
+          18876,
+          185508,
+          1476612,
+          9835488,
+          61274016,
+          433898208,
+          2000609280,
+          10003046400,
+          0
+        ],
+        [
+          0,
+          1,
+          40,
+          858,
+          14694,
+          157032,
+          1547784,
+          13591584,
+          106927200,
+          849549600,
+          4230144000,
+          21150720000,
+          0
+        ],
+        [
+          0,
+          1,
+          37,
+          830,
+          15400,
+          184500,
+          2002500,
+          18810000,
+          153630000,
+          1238490000,
+          6220800000,
+          31104000000,
+          0
+        ]
+      ],
+      "matrix_from_literal_H1": "PASS",
+      "initial_target_rows": "PASS",
+      "positive_row_sums": "PASS",
+      "chain_recurrence": "PASS",
+      "last_rows_zero": "PASS"
+    }
+  ],
+  "claim_boundary": "This re-admits a previously credited proof; it adds no new discovery and does not close H2 or the original whole graph problem. The attached accepted-source packet reports an earlier local unchanged-checker acceptance; this review neither recovers its raw logs nor asserts current hosted acceptance.",
+  "remaining_gates": [
+    "Fresh coordinator ownership and full current exclusion/readback checks by root.",
+    "Recover the exact earlier accepted receipts or run this exact source with the unchanged legitimate official checker.",
+    "Root-controlled same-repository publication only after applicable acceptance gates."
+  ],
+  "receipt_recovery_attempt": {
+    "historical_candidate_commit": "66f9ea068b951f9f36e8a158ddad71399ef0bbb6",
+    "same_repository_commit_lookup": "422 No commit found for SHA",
+    "current_w04_state": "No mo-264127 artifact locator",
+    "conclusion": "Fresh unchanged hosted verification is required unless root has an independently recovered original receipt."
+  }
+}

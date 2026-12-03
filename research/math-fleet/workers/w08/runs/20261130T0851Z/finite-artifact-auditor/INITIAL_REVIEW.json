@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "verdict": "requires_two_narrow_fixes",
+  "auditor_sha256": "40e7e70fe5a14154413f1255a5d99793b1f15a574826d5dada89537bd360c1b0",
+  "auditor_bytes": 17027,
+  "scope": "static local source review against accepted actual artifact layout and cached authenticated metadata",
+  "material_findings": [
+    {
+      "id": "zip_reopen_breaks_verified_bytes_binding",
+      "description": "The digest is computed from one ZIP read, but payload parsing reopens the path. A concurrent replacement disconnects parsed bytes from the authenticated digest.",
+      "minimal_fix": "Parse io.BytesIO(archive), and retain original expected JSON bytes for its reported hash."
+    },
+    {
+      "id": "nonexclusive_output_directory_claim",
+      "description": "Absent-or-empty check plus mkdir(exist_ok=True) permits concurrent writers to mix payloads and the success record.",
+      "minimal_fix": "Require a new directory and claim it atomically with mkdir(exist_ok=False) after validation."
+    }
+  ],
+  "other_static_checks": {
+    "exact_run_job_attempt_artifact_binding_present": true,
+    "separate_source_S_workflow_W_roles": true,
+    "exact_proof_request_guard_compiled_bytes_checks": true,
+    "strict_zero_exits_and_allowed_axiom_checks": true,
+    "fixed_checker_verifier_runtime_pins": true,
+    "cache_hit_missing_elan_init_allowed": true,
+    "optional_artifact_attempt_field_not_required": true,
+    "actual_cached_job_run_attempt_field_confirmed": true,
+    "safe_unique_paths_and_complete_checksums": true,
+    "no_payload_code_execution": true
+  },
+  "metadata_authentication_boundary": "The controller must supply authentically retrieved GitHub observations and reviewed input identities; this local script cannot authenticate arbitrary caller JSON.",
+  "auditor_executed": false,
+  "synthetic_tests_run": false,
+  "lean_run_performed": false,
+  "remote_calls_performed": false
+}

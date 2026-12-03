@@ -1,0 +1,47 @@
+{
+  "status": "PASS_independent_universal_mathematical_and_exact_source_review_not_Lean",
+  "reviewer": "/root/crt_research",
+  "author": "/root",
+  "reviewed_note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GROWING_PRIME_FILTER_LOWER_BOUND.md",
+    "sha256": "27a95dedda899e62aaba4374cd62ee5a3dc2b4053c5225fd46e4f8991c00826c",
+    "bytes": 9538
+  },
+  "frozen_dependencies": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GENERAL_FINITE_PRIME_FILTER_SHARPNESS.md",
+      "sha256": "40cb61e550efe589cd5baa9a0cfb7f56e6e38cf85898dcd39a1cabef0d23608a",
+      "bytes": 16445
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_BOUND.md",
+      "sha256": "030e3e1fe91b521e6de77f264c6e7125b6d0b0823e3951893051f1ace570b95b",
+      "bytes": 14165
+    }
+  ],
+  "mathematical_checks": {
+    "fixed_base_constants": "The global H_{L,p} cube lower bound has c_{L,p}>0 and a finite d_{L,p} depending only on the fixed width and chosen prime. These constants are not reused from an unspecified progression-dependent Theta bound.",
+    "uniform_period": "For M>=2 coprime to p, a positive period T can be chosen at most the number of invertible residues and hence at most M-1. The binary branch has M odd and at least3, so its earlier T>=2 condition is preserved.",
+    "penalty_all_cases": "For odd p, B=1+T(M-1)<=1+(M-1)^2<=M^2. For p=2, B=(T+1)(M-1)<=M(M-1)<=M^2. M=1 uses B=0. Thus no modulus case is omitted.",
+    "exact_uniform_height": "The integer d=floor(log_p(X+1))-M^2, subject to d>=d_{L,p}, satisfies p^(d+B)<=X+1. Every image is an integer strictly below this power, hence at most X. Since floor(y)>=y-1, c*lambda^d >= (c/lambda)*lambda^(-M^2)*(X+1)^sigma, uniformly in the residue class.",
+    "forcing_modulus": "For r>L, a_r=1. The chosen full constant C_L=product_{r<=L} r^a_r safely bounds all fixed exceptional powers; multiplying by the primorial deliberately overcounts the small primes and is harmless. The actual modulus excludes p and remains coprime to it.",
+    "primorial_interval": "For m>=1 and prime m<r<=2m, floor(2m/r)=1, floor(m/r)=0 and r^2>2m, so r occurs exactly once in binom(2m,m). Pairwise coprimality gives product_{m<r<=2m}r <= binom(2m,m) <= 4^m.",
+    "primorial_dyadic": "Choose Y<=2^k<2Y. Multiplying only the intervals with m=1,2,4,...,2^(k-1) yields P(Y)<=P(2^k)<=4^(2^k-1)<16^Y. The note explicitly identifies that list as the successive powers of two; no prime-distribution asymptotic is used.",
+    "growing_cutoff": "Once max{2,floor(log log X/(4 log16))} equals the floor term, 16^(2Y(X))<=sqrt(log X). Hence M_Y^2<=C_L^2*sqrt(log X)=o(log X), so the exact integer height condition holds eventually.",
+    "quantitative_lower_bound": "Substituting M_Y into the uniform estimate gives (c/lambda)*X^sigma*exp(-C_L^2*log(lambda)*sqrt(log X)). The selected-prime conditions follow from the same explicit residues at that particular height. This is a separate uniform construction, not an interchange of fixed-S limits.",
+    "no_count_monotonicity_assumption": "The common-height-filtered count R_L(X) need not itself be monotone when the cutoff increases. The proof never assumes it is: the injection supplies the lower bound separately at every sufficiently large height.",
+    "upper_bound_independent_of_filter": "Each fixed-prime constructed event remains inside the unrestricted p-window failure set, whose O_{L,p}(X^sigma_p) constant is independent of M or Y. The union event R_L remains inside the unrestricted B_L.",
+    "maximizing_prime": "A single fixed p_*<L attaining sigma_L exists because the set of primes below L is finite and nonempty. All lower-bound constants are then fixed by L and this choice; no monotonicity assertion about sigma_p is needed.",
+    "logarithmic_squeeze": "The lower logarithmic loss is C_L^2*log(lambda)/sqrt(log X)+log(lambda/c)/log X, which tends to0. The unrestricted upper bound contributes only O_L(1/log X). R_L is eventually positive by the lower bound, so its logarithm and the claimed limit are well defined.",
+    "endpoint_cutoff": "For n>=L>=3 and n<=X, Y(n)<=Y(X). Passing all height-cutoff tests implies passing every endpoint-cutoff test. Its failure count therefore lies between R_L(X) and B_L(X), and has the same logarithmic exponent.",
+    "scope": "The theorem concerns failure at some prime below L, not arbitrary-prime failure. It gives X^(sigma_L+o(1)), with an explicit lower loss, not a uniform Theta bound. Larger untested primes remain uncontrolled. H is divisible by p, so actual alignment requiring p|(n+1) remains incompatible. No all-prime governor run, Lean verification, catalog closure, original priority, or useful numerical threshold is inferred."
+  },
+  "optional_explicit_height_gate": "Writing u=sqrt(log X), it suffices to impose u>=max(16^4,2*C_L^2*log p,sqrt(2*(d_{L,p}+1)*log p)). The first term makes the cutoff maximum inactive; the other two ensure log_p X-1-C_L^2*u>=d_{L,p}. This is a sufficient gate, not an additional condition needed in the stated eventual theorem.",
+  "blocking_findings": [],
+  "source_changes_requested": [],
+  "new_numerical_scan_performed": false,
+  "compiler_invoked": false,
+  "formal_helper_count_changed": false,
+  "catalog_closure_claimed": false,
+  "source_mutated": false
+}

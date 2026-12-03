@@ -1,0 +1,143 @@
+{
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "owner": "w04",
+  "review_owner": "w05",
+  "review_utc": "2026-11-30T04:29Z",
+  "status": "Generic foundation kernel checked. Whole catalog proof awaits complete exact-source kernel and repository checks.",
+  "source": {
+    "fork_head": "56f9ecb03a771e05ab00605a881f604ddc0e4874",
+    "old_sha256": "a1c993a940d28b5bf7618d2ba599607e9d26a9bd2ff3e38eeb8965ca6b61ef89",
+    "endpoint_fixed_sha256": "c64b7e7d1e01a66975503b56cc461d6c308a4ba9eb30e31f5c341dd96f64ada4",
+    "combined_filename": "Green14W315Gap112FoundationFixed.lean",
+    "combined_sha256": "93ec348742c7aea489a8f4ff2717bf2ed04e10f34dec8e722bcbea95e9a1fea5",
+    "combined_bytes": 376201,
+    "version": "Frozen generic foundation baseline; includes previously verified one-line endpoint repair."
+  },
+  "localization": [
+    {
+      "variant": "original synchronous foundation",
+      "result": "RSS watchdog crossed 7.3 GiB at nextAction_sound, before check",
+      "base_hit_seconds": 0.078,
+      "splitHints_array_seconds": 1.189,
+      "metrics": "milestones-process.json",
+      "markers": "milestones.log"
+    },
+    {
+      "variant": "shared preferAction, original check_sound",
+      "result": "nextAction_sound elaborated in 0.040 s; process terminated at check_sound with exit 137",
+      "metrics": "factored-process.json",
+      "markers": "factored-milestones.log"
+    },
+    {
+      "variant": "new standalone matches in proof statements and byte-identical executables",
+      "result": "Concrete matcher conversion again terminated at nextAction_sound (exit 137). Shared dispatch avoids that conversion.",
+      "metrics": "generic-process.json",
+      "markers": "generic-milestones.log"
+    }
+  ],
+  "repair": {
+    "original_core_lines": [
+      1318,
+      1362
+    ],
+    "original_cert_lines": [
+      1376,
+      1383
+    ],
+    "description": "Factor action choice and Boolean branch evaluation through shared nonrecursive definitions. Prove soundness by arbitrary action cases and transport the forced and conflicting raw-action certificates by congrArg.",
+    "unchanged_data": "The original source up to nextAction, including all arithmetic masks, transition and hint data, is byte-identical. The endpoint-fixed source from cutState0 through OMA.solution is also byte-identical.",
+    "branch_equivalence": "The two reference theorems in the diagnostic use all Action values and arbitrary callbacks. Both checks pass by cases and reflexivity.",
+    "unchanged_terminal_call_count": 215
+  },
+  "accepted_kernel_axioms": {
+    "raw_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "preferAction_sound": [
+      "propext"
+    ],
+    "nextAction_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "checkedAction_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "check_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "splitClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forceClosed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "conflictClosed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "preferAction_reference": [
+      "propext"
+    ],
+    "evaluateAction_reference": []
+  },
+  "runtime": {
+    "command": [
+      "bash",
+      "../../parallel-system/tools/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/4b675341ef51/lean-runtime",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "/workspace/scratch/4b675341ef51/progress/resume-20261130T0402/green112-foundation-review/SharedFoundation.lean"
+    ],
+    "exit": 0,
+    "reason": "process completed",
+    "elapsed_seconds": 11.072,
+    "cpu_user_seconds": 8.334752,
+    "cpu_system_seconds": 2.665553,
+    "max_wait4_rss_kib": 6646080,
+    "max_sampled_group_rss_kib": 7466660,
+    "max_sampled_process_hwm_kib": 6646088,
+    "poll_seconds": 0.25,
+    "wall_limit_seconds": 100.0,
+    "rss_limit_kib": 7654400
+  },
+  "scope": {
+    "exact_registered_reduction_import_removed_from_generic_diagnostic": true,
+    "effective_generic_import": "Mathlib",
+    "registered_target_also_imports": "Mathlib",
+    "full_215_terminal_searches_executed_in_this_review": false,
+    "new_catalog_credit": 0,
+    "upstream_verdict": null
+  },
+  "independent_review": {
+    "reviewer": "max_submission_followthrough",
+    "patch_sha256": "a7f8d1e0e404cce8c36ea2bbca1daa2793f381a564a845ae7dc38b81a48e5984",
+    "verified": "All action cases, lazy fallback, branch states, heap and predecessor indices, compatible colorings, and direction of the two equality transports."
+  },
+  "sha256": {
+    "foundation.patch": "a7f8d1e0e404cce8c36ea2bbca1daa2793f381a564a845ae7dc38b81a48e5984",
+    "SharedFoundation.lean": "33ec9406e5873564ab5b24ce0d08035f1ad24ce9c07aa95aede64f7469539a3e",
+    "shared-process.json": "f52eee851057a645435b8f1e0b74d2c9c45e12bfe64b358979bff799a569d22f",
+    "shared-process.log": "11aa9b41be03d5c6316dd04dd82e7a38dd9ee23efc4bea857611061a735ff4e4",
+    "shared-milestones.log": "2e43dc057f8b54136141d659e552ce8d3f056c225a3af1aaf60b66c6c880229a",
+    "milestones.log": "f22455e8b39432f64c2a4a779ddcd2ebbd4d23de8f51c4446a7fe065a0ac7aa2",
+    "milestones-process.json": "efac2e0269d267c2bf482f5ebe2c6b4150b749e551a27d77e24f5a0faacb0da4",
+    "factored-milestones.log": "23bb322861e3201a0fb48d77aeb828a69b7957720261d0c0ef3e43499f141f91",
+    "factored-process.json": "881b3e2c01a9d5a37a0ccddb94e50fc517d9a69449c2c65b5d3b87605c9b0dc1",
+    "generic-milestones.log": "3738e7a59d1509d398cec80b749defeefca3fb889b45a986cf0e4ce8d55a3bc1",
+    "generic-process.json": "7cb066023a57cc3009465ea7c528474fb2c4a2c0c7e1dba262bf457b3d2159e8",
+    "Green14W315Gap112FoundationFixed.lean": "93ec348742c7aea489a8f4ff2717bf2ed04e10f34dec8e722bcbea95e9a1fea5"
+  }
+}

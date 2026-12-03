@@ -1,0 +1,43 @@
+{
+  "actual_failed_compiler_log": {
+    "bytes": 1520,
+    "git_blob": "706b519630bac55262eb0efce1fbf4e4ce799638",
+    "path": "lean-evidence/attempt-1/proof.log",
+    "sha256": "96233188abc8f4ae7f3cc93fe96d3be71ce097d8e7abe1496e9509682b894f8e"
+  },
+  "diff": "--- failed-helper.lean\n+++ repaired-helper.lean\n@@ -89,7 +89,8 @@\n     _ = \u2211 u \u2208 S, (((p : \u2124) + 1) * (((M / (p * u) : \u2115) : \u2124) * A u)) := by\n       apply Finset.sum_congr rfl\n       intro u hu\n-      dsimp [f]\n+      change ((M / u : \u2115) : \u2124) * A u + ((M / (p * u) : \u2115) : \u2124) * A (p * u) =\n+        ((p : \u2124) + 1) * (((M / (p * u) : \u2115) : \u2124) * A u)\n       rw [hpair u (hSmem hu).1 (hSmem hu).2, hquot hu]\n       push_cast\n       ring\n",
+  "failed_run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46351864502",
+  "guard_changed": false,
+  "kernel_verdict_for_new_source": null,
+  "mathematical_assumptions_changed": false,
+  "mathematical_conclusion_changed": false,
+  "new_full_integrality_claim": false,
+  "new_nonnegativity_claim": false,
+  "new_source": {
+    "bytes": 4761,
+    "git_blob": "84bf55b758fded8cdcc62d16b76a8e1dec6b6b0b",
+    "path": "lean-integrality/WeightedDivisorParity.lean",
+    "sha256": "0fe5d165f51f6fd95c7337b87066c4a64ee55f8ffdc1a26c81923500aa8e5e6a"
+  },
+  "new_source_compiled_by_reviewer": false,
+  "observed_failed_log_sorryAx": true,
+  "old_source": {
+    "bytes": 4630,
+    "git_blob": "516e3c91c6c0dc758cb7780d9d35eb8d71a2852c",
+    "path": "lean-evidence/attempt-1/helper.lean",
+    "sha256": "c896d2b74f358f8f9bcd7519d03038078728fc75e9de56095963e5d7c39bce41"
+  },
+  "original_attempt_accepted": false,
+  "reason": "Replace dsimp [f], which transformed natural quotient casts into integer quotients before a natural-number rewrite, by change spelling the same original cast expression. The natural quotient identity can then rewrite before push_cast and ring.",
+  "remote_mutations": false,
+  "review_kind": "independent exact-diff mathematical scope review after actual compiler rejection",
+  "schema_version": 1,
+  "source_author_review_independent": true,
+  "unchanged_guard": {
+    "bytes": 973,
+    "git_blob": "70700b51dd97bc520315944506a99c9f1d165ac3",
+    "path": "lean-integrality/WeightedDivisorParityGuard.lean",
+    "sha256": "3bf37b9a83049d5a7d43f3681a87f4fc859a03c21906252ca19d0b28d93315d1"
+  },
+  "verdict": "approve_elaboration_only_correction_for_fresh_compilation"
+}

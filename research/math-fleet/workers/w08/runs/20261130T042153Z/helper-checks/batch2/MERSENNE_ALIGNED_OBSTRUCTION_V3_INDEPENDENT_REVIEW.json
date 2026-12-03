@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T05:54:04.740883+00:00",
+  "status": "PASS_exact_proof_delta_and_offline_policy_review_v3_requires_actual_recompilation",
+  "repository": "tharunekam/open-math-agents",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.v3.lean",
+    "bytes": 15667,
+    "sha256": "331b88696f3ea31e9f6585b15598f2e6eb060ea0f0016e21f1643d22fdbd5d3b"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.v3.guard.lean",
+    "bytes": 863,
+    "sha256": "8adde16b070d9f2012c99271d72c796966db0d13c7926673aa1e4a5f55758734"
+  },
+  "original_source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.lean",
+    "bytes": 15598,
+    "sha256": "2ad0b11b846f8160f1ab1c6461555e3daa5e7225090fed87a58e49f947a8bfcd"
+  },
+  "intermediate_v2_source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MersenneAlignedWindowObstruction.v2.lean",
+    "bytes": 15602,
+    "sha256": "0020218378a9cb274c19e1ac6c285a1e341b8cae083c3b715dd2f13209ee9123"
+  },
+  "original_mathematical_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/MERSENNE_ALIGNED_OBSTRUCTION_INDEPENDENT_REVIEW.json",
+    "bytes": 9869,
+    "sha256": "2121f8dea099fcfd7f3e82c25c40999cb776a61a5ace119750cd8210c3f5bafe"
+  },
+  "actual_failed_run": {
+    "id": 46361746833,
+    "head": "b2824a4244764d73f4c62909f043194a4e56ce86",
+    "compile_log": {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run1/evidence/erdos396-mersenne-alignment/compile.log",
+      "bytes": 1854,
+      "sha256": "2b148330700058debfc8cbf1f964e02a2cb8f47a5257a3ad0dc6d0e2f29885a1"
+    },
+    "independently_verified_evidence": {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run1/INDEPENDENT_RUNTIME_REVIEW.json",
+      "bytes": 20571,
+      "sha256": "8a1536828f2d2daa42c3cea8e85cc8db9161764321cd00ab294820c3161f02c9"
+    },
+    "status": "rejected",
+    "selected_reports_contained_sorryAx": true
+  },
+  "exact_delta_checks": {
+    "only_two_proof_blocks_changed_from_v1": true,
+    "additional_changes_only_provenance_comments": true,
+    "v2_to_v3_only_header_prose": true,
+    "v2_v3_comment_stripped_tokens_identical": true,
+    "original_dependency_files_unchanged": true,
+    "selected_final_theorem_type_and_body_unchanged": true,
+    "guard_bytes_unchanged": true,
+    "no_new_or_weakened_hypothesis": true
+  },
+  "proof_deltas": [
+    {
+      "location": "AlignedWindowDepth.normalized_alignment: quotient lower bound",
+      "old_failure": "The tactic could not derive nonnegativity of a variable-divisor quotient in its contradiction normalization.",
+      "new_argument": "From 0<c and c dividing positive N+1, Nat.le_of_dvd gives c<=N+1. Nat.le_div_iff_mul_le, with x=1 and k=c, converts this to 1<=(N+1)/c. Simplifying 1*c is exactly the required right side. This directly supplies the nontruncated predecessor identity used next.",
+      "mathematical_check": "Valid for every c in 1..L; no additional size assumption is introduced.",
+      "official_api": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Div/Basic.html#Nat.le_div_iff_mul_le"
+    },
+    {
+      "location": "AlignedWindow.obstruction: square extraction from a coprime product",
+      "old_failure": "The pinned runtime could not resolve Nat.isSquare_iff_even_factorization.mpr, and the failed declaration carried sorryAx.",
+      "new_argument": "Unpack the IsSquare witness c*r=a*a. Symmetry of the already proved coprimality makes gcd(r,c)=1, hence that gcd is a unit. Rewrite r*c=a^2 and apply exists_eq_pow_of_mul_eq_pow with k=2. For naturals the unit group is subsingleton, so the theorem yields r=b^2 as an exact equality. Rewriting pow_two supplies the IsSquare witness. The existing modulo-three contradiction is unchanged.",
+      "mathematical_check": "This is the standard coprime-factor-of-a-square implication; the orientation selects r, and all premises follow from the previous proof. It does not assume the window term is positive beyond the established interface, nor introduce a new arithmetic claim.",
+      "official_api": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/Basic.html#exists_eq_pow_of_mul_eq_pow"
+    }
+  ],
+  "provenance_correction": "The v3 header now states accurately that two copied dependency proof blocks were repaired. The independently reviewed original dependency files and earlier v1/v2 artifacts remain preserved.",
+  "transport": {
+    "adapter": {
+      "path": "/workspace/scratch/860df6b767a1/open-math-agents/research/math-fleet/workers/w08/helper-verifier/verify.py",
+      "bytes": 24620,
+      "sha256": "b8bbfc9c6580f1dee4e75bf8044f1c204348c2073158ebcc2d8427670b3d8823"
+    },
+    "source_guard_policy_pass": true,
+    "named_guard_root_reference_verified": true,
+    "selected_declarations": [
+      {
+        "name": "Research.Erdos396.MersenneAlignedWindow.exact_route_obstruction",
+        "guard_name": "Research.Erdos396.MersenneAlignedWindow.Guards.exact_route_obstruction"
+      }
+    ],
+    "assembled_bytes": 16711,
+    "assembled_sha256": "a90b9aff828e845ae38396e5b3a85c6640ff821e47cc1b927aaf74d84056782a",
+    "audit_sha256": "dede2b21f295b4fa7b6adb9ed01de084f4f693f7cae99949afba8856948c29d0",
+    "required_actual_axiom_reports": 2,
+    "immutable_commit_not_invented": true
+  },
+  "scope": "The same exact reduced-factorial alignment implies rough normalized factors, modulo-three obstruction, coprimality and pairwise coprimality, no square window term, and exclusion of all translated fourth-power-centered endpoints. No existence, full-window payment, 2L-prime counting or catalog closure claim is added.",
+  "validation_limits": [
+    "Official current generated API declarations were opened directly; the pinned runtime remains authoritative.",
+    "No compiler was invoked for v3 during this review. Both selected source and named guard must compile and show only the allowed transitive axioms.",
+    "The earlier three successful helpers should not be rechecked or recounted as new in this repair batch."
+  ],
+  "compiler_invoked": false,
+  "actual_v3_axiom_outputs_available": false,
+  "unresolved_mathematical_objections": [],
+  "github_mutations_by_reviewer": false
+}

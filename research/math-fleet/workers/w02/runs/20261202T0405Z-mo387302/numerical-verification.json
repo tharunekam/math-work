@@ -1,0 +1,37 @@
+{
+  "kind": "floating-point cross-check of exact identities",
+  "toolchain": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "command": "OPENBLAS_NUM_THREADS=1 python3 verify_construction.py",
+  "exit_code": 0,
+  "checked_node_counts": [
+    1,
+    2,
+    8,
+    32,
+    128
+  ],
+  "checks": [
+    "skew symmetry and Euclidean operator norm below one",
+    "triangular equation residual below 1e-10",
+    "compression of logarithmic derivative equals (6/25)I+(87/200)TBT^-1 to operator error below 1e-10"
+  ],
+  "output": [
+    "N=  1  norm(A)=0.750000  norm(L)=0.750000  cross-block residual=1.11e-16",
+    "N=  2  norm(A)=0.766356  norm(L)=0.783168  cross-block residual=5.58e-16",
+    "N=  8  norm(A)=0.840536  norm(L)=0.926657  cross-block residual=5.62e-16",
+    "N= 32  norm(A)=0.887025  norm(L)=1.191629  cross-block residual=5.74e-16",
+    "N=128  norm(A)=0.904038  norm(L)=1.592713  cross-block residual=8.28e-16"
+  ],
+  "sha256": {
+    "counterexample.md": "eecd2e022bdefacf78f7316d050a55e1f491733b6f03e31091f3cf65297566fe",
+    "triangular-matrix-equation.tex": "50d3fceaae55d7381284c17d44f468a81503ec9360f4d5479f626272e3072675",
+    "triangular-matrix-equation.pdf": "d1e5db33f0db49a6e3f497cc00462cf8253d884bac41ea735b579cffc7d79302",
+    "verify_construction.py": "801fb4f98fceb01b22a5e44a5f93f4e7d27bed225355f35f15761774a94e1036",
+    "independent-review.md": "d4559b56883f8e58d31e9556bb74dff52cc331d2d64df2f0467576c493ac9cc7"
+  },
+  "formal_verdict": null
+}

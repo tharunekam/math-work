@@ -1,0 +1,101 @@
+{
+  "project": "tharunekam/open-math-agents",
+  "reviewer": "/root/integrality_review",
+  "status": "PASS_FINAL_LITERAL_ENDPOINT_AND_SUCCESSFUL_RECEIPT_BINDING",
+  "commit": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+  "owner_branch": "research/math-fleet/w07",
+  "run_id": 46362039687,
+  "run_api": {
+    "id": 46362039687,
+    "head_sha": "154cc07acfd97da6c42f3e215ccd9e7ce88f49b7",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46362039687",
+    "workflow_id": 435224979
+  },
+  "previously_reviewed_commit": "87fcf235792f97eece913ccd8410bf84ad600317",
+  "endpoint_bytes_identical": true,
+  "guard_bytes_identical": true,
+  "files": {
+    "RUN_API_SNAPSHOT.json": {
+      "bytes": 290,
+      "sha256": "bad62028aca12e25676bf39d6628a44be63e68b8b9003d601850f0235f6412d0",
+      "git_blob_sha1": "701b63e44415cf8b8ec31ce59141495714b8b689"
+    },
+    "CyclotomicBridge.lean": {
+      "bytes": 3755,
+      "sha256": "df01d0110329b82044d4202b6949ae3d02e185f9acda1c658559a80c27ec44a0",
+      "git_blob_sha1": "de5a088ec24ac7dbd15f1d1838d4cbee462b7506"
+    },
+    "verification_manifest.json": {
+      "bytes": 39251,
+      "sha256": "861098bcd0aae5490fafa42b93953b57bebb37c2cd7205c2ff280773c38b7635",
+      "git_blob_sha1": "571f007e4f7b4782fd22e1b20244de88012f1e9d"
+    },
+    "AllIndexGuards.lean": {
+      "bytes": 1889,
+      "sha256": "62327b8ce0c4dd08072d083d8690d81ad34a88db7d10ef3e5f24cf6fe375dcd0",
+      "git_blob_sha1": "1573519c550126d1ce8c574afcac065bbc8be658"
+    },
+    "AllIndexIntegrality.lean": {
+      "bytes": 2274,
+      "sha256": "0ce82703fee4d1b03d2a9ba91db8667514be1d87e82220a52280ecbd0bd8758f",
+      "git_blob_sha1": "5efc739ad2582584c5ecc4b82c4d77d906e6462b"
+    },
+    "CyclotomicPartitionBridge.lean": {
+      "bytes": 9619,
+      "sha256": "0d1a17f6fccfcf62f8adc33c8ef31ea7c8e7479b3e7e55888a0d7d0c716d3ab5",
+      "git_blob_sha1": "731de1b5b623a86973be440b0c0d705ea1f4e79d"
+    }
+  },
+  "receipt": {
+    "path": "/workspace/scratch/00e2c33e8678/lean-evidence/owner-all-index/46362039687/w07_evidence/verification.json",
+    "bytes": 33018,
+    "sha256": "c64cedfd8c5f09836d7d9c8b2a6df66efce77f6b3b7190b47b3d9c85b0654e57",
+    "git_blob_sha1": "818e5febf67457d885d310a05ef1ffb9140d9bda",
+    "manifest_matches": true,
+    "all_source_hashes_match": true,
+    "all_target_names_match": true,
+    "successful_checks": 29,
+    "source_modules": 28,
+    "declarations": 198,
+    "all_axioms_allowed": true,
+    "final_endpoint_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "status": "kernel_checked_helpers",
+    "exit_code": 0
+  },
+  "pins": {
+    "lean_version": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "literal_endpoint": {
+    "theorem": "OMA.Research.A086811.scaledCyclotomic_is_int",
+    "hypotheses": [
+      "n : Nat",
+      "q : Nat",
+      "2 <= n",
+      "q.Prime",
+      "n < q"
+    ],
+    "conclusion": "There exists z : Int with (n * primorial n : Rat) * sum_{d divides n*primorial n} ((cyclotomic d Rat).coeff n + (cyclotomic (d*q) Rat).coeff n)/(2*d) = z.",
+    "additional_coefficient_hypothesis": false,
+    "additional_pairing_hypothesis": false,
+    "additional_even_n_hypothesis": false,
+    "unproved_nonnegativity_claim": false
+  },
+  "adoption": "The owner result supplies the complete literal integrality conjunct for all n>=2 and all primes q>n. A duplicate sixth small-index/primorial specialization batch is unnecessary. The separate generic-M fifth batch has a distinct stronger interface and may proceed.",
+  "limits": [
+    "This is a source/statement/receipt-binding review. I did not launch a second Lean run. github_triage separately audits the artifact provenance and runner evidence.",
+    "The official catalogue checker was not run; full catalogue conjunction and general nonnegativity remain unproved by this endpoint.",
+    "The ordinary integrality result was already known; no mathematical novelty claim."
+  ],
+  "remote_writes": false,
+  "owner_source_changed": false
+}

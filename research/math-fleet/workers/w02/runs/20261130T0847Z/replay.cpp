@@ -1,0 +1,5 @@
+#include <bits/stdc++.h>
+using namespace std;
+struct Graph{int n;vector<vector<int>> a;array<int,22> m;};
+bool color(const Graph&g,vector<int>&c){int best=-1,bm=0,bc=6;for(int v=0;v<g.n;v++)if(c[v]<0){int m=31;for(int u:g.a[v])if(c[u]>=0)m&=~(1<<c[u]);int k=__builtin_popcount((unsigned)m);if(!k)return false;if(k<bc){bc=k;best=v;bm=m;}}if(best<0)return true;for(;bm;bm&=bm-1){c[best]=__builtin_ctz((unsigned)bm);if(color(g,c))return true;}c[best]=-1;return false;}
+int main(){ifstream f("/tmp/w02-review/targets.txt"),r("/tmp/w02-review/extension_results.txt");int k;f>>k;vector<Graph> gs(k);for(auto&g:gs){int m;f>>g.n>>m;g.a.resize(g.n);for(auto&x:g.m)f>>x;while(m--){int u,v;f>>u>>v;g.a[u].push_back(v);g.a[v].push_back(u);}}string s;int p,count=0;while(r>>s>>p){if(p<0||p>=k||s.size()!=22)return 2;auto&g=gs[p];vector<int>c(g.n,-1);for(int i=0;i<22;i++)c[g.m[i]]=s[i]-'0';for(int i=0;i<g.n;i++)if(c[i]>=0)for(int j:g.a[i])if(c[i]==c[j])return 3;if(color(g,c)){cerr<<"counterexample "<<s<<" "<<p<<"\n";return 4;}count++;}cout<<"replayed exact impossible fixed extensions="<<count<<"\n";}

@@ -1,0 +1,13 @@
+A235334Review.cofactorRatiosUnbounded : ∀ (M : ℕ),
+  ∃ t, 2 ≤ t ∧ (∀ (p : ℕ), Nat.Prime p → p ∣ t → p = 2 ∨ p % 4 = 3) ∧ M * (6 * t ^ 2) ^ 2 < (6 * t + 24 * t ^ 3) ^ 2 + 1
+'A235334Review.cofactorRatiosUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+A235334Review.largerPrimeOfUnboundedFamily : ∀ (t : ℕ),
+  2 ≤ t →
+    (∀ (p : ℕ), Nat.Prime p → p ∣ t → p = 2 ∨ p % 4 = 3) →
+      have D := (6 * t ^ 2) ^ 2;
+      have k := (6 * t + 24 * t ^ 3) ^ 2 + 1;
+      have u := D * k;
+      Nat.Prime (2 * u ^ 2 - 1) →
+        (∀ (a b : ℕ), 0 < a → 0 < b → a * b = (2 * u ^ 2 - 1) * (2 * u ^ 2 + 1) → IsSquare (a + b)) →
+          Nat.Prime (2 * u ^ 2 + 1)
+'A235334Review.largerPrimeOfUnboundedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]

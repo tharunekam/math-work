@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "review_type": "independent_static_review",
+  "verdict": "PASS_WITHIN_DECLARED_FIRST_ATTEMPT_SCOPE",
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_files": {
+    "finite_pr_acceptance_audit/verify_pr_artifact.py": {
+      "bytes": 11233,
+      "sha256": "3bee59d9b39c7f38f3b3a89578af16652d7a1dabde90e9f7aa64e87e7d6c2067"
+    },
+    "finite_pr_acceptance_audit/README.md": {
+      "bytes": 4372,
+      "sha256": "3458d7d92ea40b59c290f41208fd2078f1a5975e297325913ee6a46e1f6a1253"
+    },
+    "finite_pr_acceptance_audit/EXPECTED.template.json": {
+      "bytes": 1956,
+      "sha256": "c17ff39517fa982efa18b2283def3ebe8fe55c4cced03ff28afdf7f7fe536caf"
+    },
+    "finite_pr_acceptance_audit/REVIEW_FIX.diff": {
+      "bytes": 4902,
+      "sha256": "079241141740c6c0e0798fc4a6c1185dd2be6811129e1e1fd6fcc2365bf4f1f6"
+    }
+  },
+  "reverse_diff_recovered_original_sha256": "3fa4a907c62adb4a71a4b2dbbc27738d321405de78bb4d7b7666d6c6725c6c29",
+  "findings": [
+    {
+      "id": "M_ACTUAL_CHECKOUT_BINDING",
+      "status": "resolved",
+      "resolution": "Authenticated same-job/run/attempt log byte identity and unique actual fetch/checkout/immediate git-log result now bind M independently of job head S or M; commit-parent checks remain."
+    },
+    {
+      "id": "ARTIFACT_ATTEMPT_BINDING",
+      "status": "resolved_with_bounded_scope",
+      "resolution": "Only actual current first-attempt run/job metadata is supported; reruns fail. No artifact API run_attempt field is invented."
+    }
+  ],
+  "actual_format_observation": {
+    "source": "controller_authenticated_local_PR124_metadata_and_job_log",
+    "pr_number": 124,
+    "run_id": 46404131908,
+    "job_id": 141797919942,
+    "run_attempt": 1,
+    "run_name": "check-proof #124",
+    "run_and_job_head_S": "8dff49d65f710fc5142ddf2c9920fb019134f5c9",
+    "job_log_bytes": 33456,
+    "job_log_sha256": "0f05de71683d6cfc3958cfd409909361e7be674271281a78ab4ae9675da12bdc",
+    "job_log_retrieval_hash_and_count_match": true,
+    "fetch_checkout_log_result_lines": [101, 111, 236, 237],
+    "checkout_M": "c145466580d18ca8d42a86cfefa1ed50e8233537",
+    "merge_parents": [
+      "a2e84e16313577c6f3c368337a65aff55477d991",
+      "8dff49d65f710fc5142ddf2c9920fb019134f5c9"
+    ]
+  },
+  "material_findings_remaining": [],
+  "external_trust_inputs": [
+    "controller_authenticated_actual_current_metadata_and_job_log_retrieval",
+    "previously_verified_source_S_to_canonical_proof_blob_identity",
+    "separately_audited_prepublication_source_guard_runtime_checker_evidence"
+  ],
+  "helper_executed": false,
+  "synthetic_tests_performed": false,
+  "remote_reads_performed": false,
+  "remote_mutations_performed": false,
+  "lean_run_performed": false,
+  "complete_actual_pr_acceptance_audit_performed": false,
+  "merge_or_coordinator_acceptance_claimed": false,
+  "parent_conjecture_closed": false
+}

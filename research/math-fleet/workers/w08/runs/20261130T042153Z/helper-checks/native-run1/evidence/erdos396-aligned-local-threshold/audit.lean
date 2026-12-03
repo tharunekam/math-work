@@ -1,0 +1,2 @@
+#print axioms _root_.Research.Erdos396.AlignedLocalThreshold.exact_aligned_local_counterexample
+#print axioms _root_.Research.Erdos396.AlignedLocalThreshold.Guards.exact_aligned_local_counterexample

@@ -1,0 +1,129 @@
+{
+  "format": "erdos1052-hosted-diagnostic-v1",
+  "repository": "tharunekam/open-math-agents",
+  "workflow_head": "029cea07ef54ee57d186218c9d3fa8e6bcee3062",
+  "run_id": "46383663416",
+  "steps": [
+    {
+      "name": "generic",
+      "source_sha256": "26e60e886caa9e09fe7886740eec32caf1efc01462fbf016f715323c5e6c4f14",
+      "source_bytes": 405378,
+      "lean_num_threads": 1,
+      "timeout_seconds": 300,
+      "status": "kernel_passed",
+      "command": [
+        "timeout",
+        "--kill-after=10s",
+        "300",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DmaxHeartbeats=2000000",
+        "-DmaxRecDepth=100000",
+        "-Dprofiler=true",
+        "-Dprofiler.threshold=500",
+        "/mnt/oma/h2-diagnostic-result/generic.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.785,
+      "cumulative_child_maxrss_kib": 6929912,
+      "log_sha256": "2f36cf2462e59370d97bf5064e2a72d8bb51456e5ce23c615a8f77ab472b0587",
+      "named_axiom_audits_passed": true
+    },
+    {
+      "name": "calibration544",
+      "source_sha256": "479a61102b345c4be94b7d714090ac59de466221da3d2f1adfbeba39f9e6a465",
+      "source_bytes": 405416,
+      "lean_num_threads": 1,
+      "timeout_seconds": 300,
+      "status": "kernel_passed",
+      "command": [
+        "timeout",
+        "--kill-after=10s",
+        "300",
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DmaxHeartbeats=2000000",
+        "-DmaxRecDepth=100000",
+        "-Dprofiler=true",
+        "-Dprofiler.threshold=500",
+        "/mnt/oma/h2-diagnostic-result/calibration544.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 50.303,
+      "cumulative_child_maxrss_kib": 11868932,
+      "log_sha256": "63b1ee33ed83d5f486ff64f909bcfcfdc711e03a3d1b3efcd215a658f57de210",
+      "named_axiom_audits_passed": true
+    },
+    {
+      "name": "full_fixture",
+      "source_sha256": "1d92f33af1725a1bfc51b7e441d97ffcd4fb8e2a08f2c265fb3efc5ab37fd473",
+      "source_bytes": 434714,
+      "lean_num_threads": 2,
+      "timeout_seconds": 1800,
+      "status": "kernel_passed",
+      "command": [
+        "timeout",
+        "--kill-after=10s",
+        "1800",
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-DmaxHeartbeats=2000000",
+        "-DmaxRecDepth=100000",
+        "-Dprofiler=true",
+        "-Dprofiler.threshold=500",
+        "/mnt/oma/h2-diagnostic-result/full_fixture.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1534.389,
+      "cumulative_child_maxrss_kib": 14612728,
+      "log_sha256": "1973b368e077931500e76b43f98c6771fcaa382e74307c82e395444fcf9b24cd",
+      "named_axiom_audits_passed": true
+    }
+  ],
+  "official_checker_attempted": false,
+  "catalog_accepted": false,
+  "publication_or_credit": false,
+  "full_fixture_kernel_passed": true,
+  "manifest": {
+    "bytes": 2106,
+    "sha256": "cfd186f0d4158a057246a7c893de83a06fd802b2495fc1e169e232ccf53af660",
+    "git_blob": "102364f1e9d1168b88c60718402ba5b874e558e1"
+  },
+  "source_inputs": {
+    "research/math-fleet/workers/w05/runs/20261130T0835Z-erdos1052-hosted/setup_runtime.sh": {
+      "bytes": 1209,
+      "sha256": "1d944ed3d54b6ff2540d7ec820093adabbc572580e643d0f0e2366f97312a948",
+      "git_blob": "9685d274e40880fc1b30565a897cf2321871aed5"
+    },
+    "research/math-fleet/workers/w05/runs/20261130T0835Z-erdos1052-hosted/run_diagnostics.py": {
+      "bytes": 7605,
+      "sha256": "f9a2ceb4d22f04da6bc0573269809268e3d02f7422d2829543077ffcb14db49d",
+      "git_blob": "1821579115a0a9dc5435b2b4d08cad1f2a8304a6"
+    },
+    "research/math-fleet/workers/w05/runs/20261130T0835Z-erdos1052-hosted/HierarchicalFixture.lean": {
+      "bytes": 434714,
+      "sha256": "1d92f33af1725a1bfc51b7e441d97ffcd4fb8e2a08f2c265fb3efc5ab37fd473",
+      "git_blob": "bb91f1dbdc4814df72f85cd71247d439bedbbde3"
+    },
+    "research/math-fleet/workers/w05/runs/20261130T0835Z-erdos1052-hosted/ExactTarget.lean": {
+      "bytes": 433304,
+      "sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+      "git_blob": "07706c0055db00cff06035c0629bf43208ea7637"
+    },
+    ".github/workflows/erdos1052-w05-kernel.yml": {
+      "bytes": 2314,
+      "sha256": "80141d1300efd8c1bfd2c89882de47b326aeb8cbaa00d3416a09c3ab22a67952",
+      "git_blob": "4abbc60b25d425af1af6f9233deeae18722ab503"
+    }
+  },
+  "system": {
+    "cpu_count": 4,
+    "meminfo": "MemTotal:       16366632 kB\nMemFree:         3287240 kB\nMemAvailable:   15272864 kB\nBuffers:           78444 kB\nCached:         11696424 kB\nSwapCached:            4 kB\nActive:           447116 kB\nInactive:       11578536 kB\nActive(anon):     180728 kB\nInactive(anon):   123732 kB\nActive(file):     266388 kB\nInactive(file): 11454804 kB\nUnevictable:       12408 kB\nMlocked:            9336 kB\nSwapTotal:       3145724 kB\nSwapFree:        3145720 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:           1276708 kB\nWriteback:         14832 kB\nAnonPages:        263340 kB\nMapped:           316776 kB\nShmem:             46504 kB\nKReclaimable:     610356 kB\nSlab:             754616 kB\nSReclaimable:     610356 kB\nSUnreclaim:       144260 kB\nKernelStack:        4432 kB\nPageTables:         6928 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    11329040 kB\nCommitted_AS:    2019028 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       42996 kB\nVmallocChunk:          0 kB\nPercpu:             2304 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           31052 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      132224 kB\nDirectMap2M:     4057088 kB\nDirectMap1G:    14680064 kB\n"
+  }
+}

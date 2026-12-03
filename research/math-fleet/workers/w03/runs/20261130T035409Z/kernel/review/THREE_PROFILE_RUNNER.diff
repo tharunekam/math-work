@@ -1,0 +1,35 @@
+--- two-profile/helper_runner.py
++++ three-profile/helper_runner.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Offline staging/evidence adapter for two fixed w03 helpers; no remote writes."""
++"""Offline staging/evidence adapter for three fixed w03 helpers; no remote writes."""
+ import hashlib
+ import json
+ import os
+@@ -23,7 +23,7 @@
+ GUARD_GIT_BLOB = "70700b51dd97bc520315944506a99c9f1d165ac3"
+ THEOREMS = ["A086811Review.weighted_divisor_pairing", "A086811Review.weighted_divisor_sum_even"]
+ GUARD_THEOREMS = ["MathFleetW03Guard.weighted_divisor_pairing", "MathFleetW03Guard.weighted_divisor_sum_even"]
+-# These are the only two supported statement contracts. Requests cannot add a
++# These are the only three supported statement contracts. Requests cannot add a
+ # profile, select a namespace, alter a guard, or supply an executable hook.
+ PROFILES = {
+     HELPER_PATH: {
+@@ -40,6 +40,16 @@
+         "guard_theorems": ["MathFleetW03Guard.sum_odd_primes_gt", "MathFleetW03Guard.sum_distinct_prime_divisors_le",
+                            "MathFleetW03Guard.exists_odd_prime_not_dvd_parts"],
+         "policy": "w03-missing-odd-prime-helper-v1",
++    },
++    SOURCE_DIRECTORY + "/partition-contribution/PartitionContributionParity.lean": {
++        "guard_path": SOURCE_DIRECTORY + "/partition-contribution/PartitionContributionParityGuard.lean",
++        "guard_sha256": "c17c994d75a6262a13e035bd315cbbdbd9e019e205cc71285e0c164b6b6355b2",
++        "guard_git_blob": "bb93ea6fe8fd6892658f058533d93438af362b44",
++        "theorem_names": ["A086811Review.mobiusQuotient_mul_prime", "A086811Review.mobiusQuotient_eq_zero_of_sq_dvd",
++                          "A086811Review.partition_contribution_weighted_sum_even"],
++        "guard_theorems": ["MathFleetW03Guard.mobiusQuotient_mul_prime", "MathFleetW03Guard.mobiusQuotient_eq_zero_of_sq_dvd",
++                           "MathFleetW03Guard.partition_contribution_weighted_sum_even"],
++        "policy": "w03-partition-contribution-helper-v1",
+     },
+ }
+ PINS = {

@@ -1,0 +1,2 @@
+#print axioms _root_.Research.Erdos396.SemiprimeExactValuation.pair_classification
+#print axioms _root_.Research.Erdos396.SemiprimeExactValuation.Guards.pair_classification

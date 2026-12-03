@@ -1,0 +1,63 @@
+{
+  "all_guard_bytes_unchanged": true,
+  "all_theorem_statements_unchanged": true,
+  "failed_run_id": 46361946577,
+  "geometric_repair_excluded_from_independent_approval": "Reviewer authored GeometricInverseTail; its source d4522995ac70af1eb2acdd38375b249a454073c1c2d34ae153b97004bdb2847a requires root or integrality_review approval.",
+  "guards": {
+    "PowerSeriesFiniteCoefficientsGuard.lean": {
+      "bytes": 698,
+      "git_blob_sha1": "c9aedb4e5b675ff12499cccef459f39c596fba0b",
+      "sha256": "d695e2a3d19ac67ef7395d54e731ccb56324ba833f3c1818fe362c0bbed881f7"
+    },
+    "UnitFactorCoefficientsGuard.lean": {
+      "bytes": 484,
+      "git_blob_sha1": "af58eb507b63eeed609630c35f07ee25bfe448d2",
+      "sha256": "585c643f8402a845be4b704b0156b9ec58cdca66e39d1328606ecb3bb7877070"
+    }
+  },
+  "kernel_claimed": false,
+  "mathematical_assessment": "The antidiagonal coefficient support condition still yields a+b=k and hence both indices at most k. Positivity of e gives 0!=e and e/e=1, exactly the two unsolved simplifier goals. No mathematical premise, conclusion, or proof architecture changes.",
+  "new_hypotheses_or_axioms": false,
+  "no_native_rerun": true,
+  "primary_api_checks": [
+    {
+      "commit": "9ce33c73cbe0b4175331ca7e02b642dc1fcd199f",
+      "confirmed_pattern": "Finset.HasAntidiagonal.mem_antidiagonal.mp hij",
+      "git_blob_sha1": "76af280301ec21690784ea9d65f05ab3935a5345",
+      "path": "research/math-fleet/workers/w10/runs/20261130T040152Z/helper-checks/a086811/batch2/coefficient/TruncatedCyclotomicPair.lean",
+      "repository": "tharunekam/open-math-agents"
+    },
+    {
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "confirmed_signature": "protected theorem div_self (H : 0 < n) : n / n = 1",
+      "git_blob_sha1": "b1645a4d168ee2ce0e8e06775a42e13ddf3ec2e6",
+      "path": "src/Init/Data/Nat/Div/Basic.lean",
+      "repository": "leanprover/lean4"
+    }
+  ],
+  "proof_log_sha256": "c9716f71ec7c4f5b270f531de25d873b123062553c53f2b1e04e5334e7966305",
+  "repository": "tharunekam/open-math-agents",
+  "reviewed_sources": {
+    "PowerSeriesFiniteCoefficients.lean": {
+      "bytes": 2988,
+      "delta": "Exactly one namespace qualification in the antidiagonal membership theorem.",
+      "diagnostics": [
+        1236
+      ],
+      "git_blob_sha1": "d31fbc134db9fd60738509dcb153e76870fac3e5",
+      "sha256": "e0bc5c89322cb7dfb39157e522d81da9898d3019bcd3d94d2b945c019e7e7395"
+    },
+    "UnitFactorCoefficientsTail.lean": {
+      "bytes": 2789,
+      "delta": "Exactly two explicit simp facts: reversed nonzero equality for k=0, and Nat.div_self with positive denominator for k=e.",
+      "diagnostics": [
+        1398,
+        1402
+      ],
+      "git_blob_sha1": "e494fe77ea05b9f369f51c504fce8bd372d0d5d9",
+      "sha256": "c2a2faec03d7963edd030b33c81f33d16922fbf859d5ff0587310f41389fece0"
+    }
+  },
+  "reviewer": "github_triage",
+  "status": "PASS_SCOPED_REPAIRS_PENDING_NATIVE_COMPILATION"
+}

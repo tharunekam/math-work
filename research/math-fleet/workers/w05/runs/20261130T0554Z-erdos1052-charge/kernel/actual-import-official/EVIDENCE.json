@@ -1,0 +1,336 @@
+{
+  "format": "erdos1052-reference-check-v1",
+  "repository": "tharunekam/open-math-agents",
+  "run_id": "46386261416",
+  "run_attempt": "1",
+  "support_head": "f32e541c8a8eec4a2da73ff72a5a02fb9c98c17e",
+  "candidate_source_head": "029cea07ef54ee57d186218c9d3fa8e6bcee3062",
+  "dependency_reference_head": "7063d4ba1a1921940fc6edf4ea5ff3d2503629d2",
+  "candidate_head": null,
+  "scope": "Official checker on an isolated reference-input stage",
+  "clean_candidate_pr_head_check": false,
+  "publication_or_leaderboard_credit": false,
+  "official_checker_attempted": true,
+  "official_checker_accepted": true,
+  "internal_checker_limits_seconds": {
+    "lake_build": 1200,
+    "lake_env_lean": 1800
+  },
+  "thread_evidence": "Requested environment is recorded per phase. Actual Lean worker count is unmeasured.",
+  "started_at": "2026-11-30T09:00:05.827762+00:00",
+  "steps": [
+    {
+      "name": "version",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "90",
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "/mnt/oma/fc",
+      "outer_timeout_seconds": 90,
+      "requested_LEAN_NUM_THREADS": null,
+      "started_at": "2026-11-30T09:00:05.855467+00:00",
+      "status": "finished",
+      "exit_code": 0,
+      "finished_at": "2026-11-30T09:00:07.327944+00:00",
+      "elapsed_seconds": 1.472,
+      "log_bytes": 106,
+      "cumulative_child_maxrss_kib": 843756,
+      "log_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "180",
+        "/usr/bin/python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+        "data/catalog.json"
+      ],
+      "cwd": "/mnt/oma/erdos1052-isolated-project",
+      "outer_timeout_seconds": 180,
+      "requested_LEAN_NUM_THREADS": null,
+      "started_at": "2026-11-30T09:00:07.489878+00:00",
+      "status": "finished",
+      "exit_code": 0,
+      "finished_at": "2026-11-30T09:00:08.054859+00:00",
+      "elapsed_seconds": 0.565,
+      "log_bytes": 726,
+      "cumulative_child_maxrss_kib": 843756,
+      "log_sha256": "ab06ac7ba7526c356236ee9f7b8a2747ebd50e7b8a8b070808982852c6ebe9e5"
+    },
+    {
+      "name": "prepare-imports",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "7200",
+        "lake",
+        "build",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H1_R1"
+      ],
+      "cwd": "/mnt/oma/fc",
+      "outer_timeout_seconds": 7200,
+      "requested_LEAN_NUM_THREADS": "1",
+      "started_at": "2026-11-30T09:00:08.073918+00:00",
+      "status": "finished",
+      "elapsed_seconds": 447.439,
+      "visible_import_oleans": 8,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T09:07:35.521331+00:00",
+      "log_bytes": 782113,
+      "cumulative_child_maxrss_kib": 13428188,
+      "log_sha256": "a091f5649e15d49c52604a3f3f877ae5de165b6aca7f6e29b55586cac0456c3d"
+    },
+    {
+      "name": "official",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "3300",
+        "bash",
+        "tools/check.sh",
+        "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+        "/mnt/oma/erdos1052-reference-result/verdict.json"
+      ],
+      "cwd": "/mnt/oma/erdos1052-isolated-project",
+      "outer_timeout_seconds": 3300,
+      "requested_LEAN_NUM_THREADS": "2",
+      "started_at": "2026-11-30T09:07:35.619457+00:00",
+      "status": "finished",
+      "elapsed_seconds": 1460.627,
+      "exit_code": 0,
+      "finished_at": "2026-11-30T09:31:56.244002+00:00",
+      "log_bytes": 0,
+      "cumulative_child_maxrss_kib": 14049180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "support_files": {
+    "research/math-fleet/workers/w05/runs/20261130T0845Z-erdos1052-imports/run_reference_check.py": {
+      "git_blob": "fbdcc00fa6ee54aeb41553bce6b1b3b96943663e",
+      "sha256": "bc9818a6d1d7111a6c2df8caf400100dc078df665cc62668b46d595cc82d3181",
+      "bytes": 15243
+    },
+    "research/math-fleet/workers/w05/runs/20261130T0845Z-erdos1052-imports/PINS.json": {
+      "git_blob": "c40e8bae00d34696a943f560deb0587e07b36c24",
+      "sha256": "b9f7e07da86b02f93162d41673fa68cc64842df4993667e7839a4c0db03d78ba",
+      "bytes": 7735
+    },
+    ".github/workflows/erdos1052-w05-imports.yml": {
+      "git_blob": "4575afa53df4d111c817694f0b452ab3a90711f9",
+      "sha256": "6609f59540be120babb63b8a180b781feda4cc758c9d2eae567e2d2cf7679ed2",
+      "bytes": 6247
+    }
+  },
+  "immutable_source_files": {
+    "research/math-fleet/workers/w05/runs/20261130T0835Z-erdos1052-hosted/ExactTarget.lean": {
+      "git_blob": "07706c0055db00cff06035c0629bf43208ea7637",
+      "sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+      "bytes": 433304
+    },
+    "research/math-fleet/workers/w05/runs/20261130T0835Z-erdos1052-hosted/setup_runtime.sh": {
+      "git_blob": "9685d274e40880fc1b30565a897cf2321871aed5",
+      "sha256": "1d944ed3d54b6ff2540d7ec820093adabbc572580e643d0f0e2366f97312a948",
+      "bytes": 1209
+    }
+  },
+  "proof": {
+    "git_blob": "07706c0055db00cff06035c0629bf43208ea7637",
+    "sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+    "bytes": 433304
+  },
+  "checker_provenance_head": "da3218741bea753c4f0299dbcda039d780d23a24",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+  "expected_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H1_R1",
+  "expected_statement": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H1_R1.H2",
+  "runtime_files_before_preparation": {
+    "FormalConjectures/ErdosProblems/1052.lean": {
+      "git_blob": "8bf54d338ce698892379cac20cec50c8daa6f5c0",
+      "sha256": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+      "bytes": 2842
+    },
+    "lean-toolchain": {
+      "git_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "bytes": 25
+    },
+    "lakefile.toml": {
+      "git_blob": "60747447a0d682d104038a393118e7d36d334199",
+      "sha256": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+      "bytes": 2409
+    },
+    "lake-manifest.json": {
+      "git_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6",
+      "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+      "bytes": 3152
+    }
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "resources_start": {
+    "cpu_count": 4,
+    "disk_free_bytes": 85214138368,
+    "/proc/meminfo": "MemTotal:       16077528 kB\nMemFree:         3001964 kB\nMemAvailable:   15097772 kB\nBuffers:           95160 kB\nCached:         11781088 kB\nSwapCached:            0 kB\nActive:           589044 kB\nInactive:       11549540 kB\nActive(anon):     285400 kB\nInactive(anon):    32444 kB\nActive(file):     303644 kB\nInactive(file): 11517096 kB\nUnevictable:       11196 kB\nMlocked:            9320 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:           2000312 kB\nWriteback:          4292 kB\nAnonPages:        273640 kB\nMapped:           363108 kB\nShmem:             48360 kB\nKReclaimable:     611676 kB\nSlab:             753688 kB\nSReclaimable:     611676 kB\nSUnreclaim:       142012 kB\nKernelStack:        4764 kB\nPageTables:         6908 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8038764 kB\nCommitted_AS:    2315692 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       21336 kB\nVmallocChunk:          0 kB\nPercpu:             2528 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           32892 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      164272 kB\nDirectMap2M:     6877184 kB\nDirectMap1G:     9437184 kB"
+  },
+  "reference_inputs": {
+    "tools/check.sh": {
+      "git_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+      "bytes": 7453
+    },
+    "tools/lint.py": {
+      "git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+      "sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+      "bytes": 31238
+    },
+    "data/catalog.json": {
+      "git_blob": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+      "sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+      "bytes": 3584589
+    },
+    "data/extra.json": {
+      "git_blob": "59b2553869490d189666e27e2829ef474745ade8",
+      "sha256": "e48871bb7f1b00596561f85b02328f17b5991562b57fbbd0fe9cc932d7a56a0a",
+      "bytes": 444626
+    },
+    "data/extra2.json": {
+      "git_blob": "a33e4e9b343c96ce37932644722ab4da95956c77",
+      "sha256": "d85c52385b56273779f8a604937baa91146000713cdc61dbe7c27d3895c04a7b",
+      "bytes": 12249106
+    },
+    "data/extra3.json.gz": {
+      "git_blob": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+      "sha256": "4e11e7ac496237d2d45725701ddd92ea9cf95a5b8938934182d0796018724a84",
+      "bytes": 14029524
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.lean": {
+      "git_blob": "10ddafaf0e5e54fba768abc5f9d6787fda938f4c",
+      "sha256": "acfd5fa8558cdebb30574500b3b999e8cba5be4827d4ba98b3435ab6f6fd9807",
+      "bytes": 68791
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean": {
+      "git_blob": "62666a3ed6ccc583e2e93d84b810dc27d024aced",
+      "sha256": "a36894c1a52ef56a386bf637dd560058cfb6b73bf9e97bb22721ae7eea46bdc9",
+      "bytes": 24238
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean": {
+      "git_blob": "17cd7f567a2a84998b66e8868709a5097c0f68a2",
+      "sha256": "29cb555ebbdc3e966bc1da1189fe3a75f0a47d37ac5a536889b7b39fe976a28b",
+      "bytes": 35296
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean": {
+      "git_blob": "824b8807d5ec2b5304c9a3451f1229e2b79f1633",
+      "sha256": "7599268e4c8518f1fe7444c58975c0ef9f97a6ba1d10c49a3d77a671f30df402",
+      "bytes": 21635
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean": {
+      "git_blob": "5f58bb422e45b8909767518bd0ef083b318738c0",
+      "sha256": "b7099fae785f1cd6619580d1fe018cd41084c3a6a386b1ff8723fc0badf2c0b6",
+      "bytes": 70075
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean": {
+      "git_blob": "30c88a3e5e86215be40691ffd9d494b5332ac618",
+      "sha256": "1818609375f252a5148721bdb6be1f83287c55608cf6b1655c866fd2db8cd60e",
+      "bytes": 512810
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean": {
+      "git_blob": "4773c03daf4e3ee4f9685d4beee7aaaa88a02629",
+      "sha256": "db938a8f01a743c26d9bce37f2dcc9348366e2a905f53cf64882f02231c98716",
+      "bytes": 478910
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean": {
+      "git_blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+      "sha256": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+      "bytes": 237099
+    },
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean": {
+      "git_blob": "9a775dfe13dc1cb9b6a25ce9198272af8b55f882",
+      "sha256": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+      "bytes": 94922
+    },
+    "reductions/Erdos1052.erdos_1052.R1.lean": {
+      "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+      "bytes": 16852
+    }
+  },
+  "staged_path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+  "expected_theorem": "OMA.solution",
+  "staged_proof": {
+    "git_blob": "07706c0055db00cff06035c0629bf43208ea7637",
+    "sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+    "bytes": 433304
+  },
+  "cleared_dedicated_build_paths": [],
+  "prepared_lakefile": {
+    "git_blob": "386848f107a6c4cb9466588fecba03ad0aabcc3f",
+    "sha256": "ce57c8faadfb689a04b7122efbbd4f3878cf93d90e02f11a645ad8c42bfb7107",
+    "bytes": 2474
+  },
+  "compiled_oleans": {
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H1_R1": {
+      "bytes": 2081312,
+      "sha256": "bf0a7671232e869c3f41e19a82752bad9b36a37861222107789dcdb27157ab9c"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1": {
+      "bytes": 6452704,
+      "sha256": "d8a4f506df8f227cd744e2a62841d40cd2e33960a2c4d1aae61f888e48319284"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1": {
+      "bytes": 10692384,
+      "sha256": "0abc042d5ede949af73e4eb5422392d92a39d4fc65b756b12e71a29760054cc3"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1": {
+      "bytes": 6512584,
+      "sha256": "301ca92602c699ef2c462c3d25db0b175264a43293fee11a50ae14dd952d8590"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3": {
+      "bytes": 3406088,
+      "sha256": "84d5e89b819835dde92375691ae2708a9941f0ffd18443dc00dbe5b8dbc420eb"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1": {
+      "bytes": 45779104,
+      "sha256": "7be93040d3e19a20bafecb347083b101940ab5f7d90af175d62cf765e1cf93fa"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1": {
+      "bytes": 41216376,
+      "sha256": "30e64842cf1e37b8aca8c394191534bb91c31b9306c8470087e8218adaae26ee"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1": {
+      "bytes": 20254864,
+      "sha256": "4b9e968ab14c20b6bf59b50dc19329729e7c448dab619b892caac786d36ad40a"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1": {
+      "bytes": 5275568,
+      "sha256": "ebe9933ac900b1739d4a4e5267b541880f2bd9adcc03217e35d585b7a1b55a8e"
+    },
+    "OMAReductions.R_Erdos1052_erdos_1052_R1": {
+      "bytes": 550928,
+      "sha256": "73a1c126d0960b96768f7254dce76eea060e677910934d4f0a5cc3ad6b76eff8"
+    }
+  },
+  "reported_verdict": "accepted",
+  "reported_reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "verdict_sha256": "4fb1c216a5f38c701ce2a7b35b9955de07937c951afff4142289b2dfa1fedcfc",
+  "solution_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "status": "accepted_reference_check",
+  "finished_at": "2026-11-30T09:31:56.327956+00:00",
+  "resources_end": {
+    "cpu_count": 4,
+    "disk_free_bytes": 84974485504,
+    "/proc/meminfo": "MemTotal:       16077528 kB\nMemFree:        10971016 kB\nMemAvailable:   14869888 kB\nBuffers:            6084 kB\nCached:          3845944 kB\nSwapCached:            0 kB\nActive:           534180 kB\nInactive:        3609340 kB\nActive(anon):     297700 kB\nInactive(anon):    52812 kB\nActive(file):     236480 kB\nInactive(file):  3556528 kB\nUnevictable:       10496 kB\nMlocked:            8620 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:                52 kB\nWriteback:             0 kB\nAnonPages:        302144 kB\nMapped:           210428 kB\nShmem:             52432 kB\nKReclaimable:     442472 kB\nSlab:             576260 kB\nSReclaimable:     442472 kB\nSUnreclaim:       133788 kB\nKernelStack:        4624 kB\nPageTables:         7032 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8038764 kB\nCommitted_AS:    2383588 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       21192 kB\nVmallocChunk:          0 kB\nPercpu:             2528 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:     34816 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:          860388 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      164272 kB\nDirectMap2M:     6877184 kB\nDirectMap1G:     9437184 kB"
+  }
+}

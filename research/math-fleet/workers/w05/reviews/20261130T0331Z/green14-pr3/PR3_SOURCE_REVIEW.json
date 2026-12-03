@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_read_only_source_review",
+  "reviewer": "/root/fleet_w01_w05",
+  "repository": "tharunekam/open-math-agents",
+  "pull_request": {
+    "number": 3,
+    "url": "https://github.com/tharunekam/open-math-agents/pull/3",
+    "observed_state": "open",
+    "observed_draft": true,
+    "observed_merged": false,
+    "head": "48f32666a56b9f7609f1d9351ed4eb038c5e70dc",
+    "base": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+    "changed_files": 1,
+    "additions": 435,
+    "deletions": 0
+  },
+  "status": "source_review_pass",
+  "kernel_status": "kernel_verdict_pending_at_review",
+  "target_id": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "proof": {
+    "path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+    "commit": "48f32666a56b9f7609f1d9351ed4eb038c5e70dc",
+    "git_blob": "0ea17abba4c4db2675dbf2caa16bd24662016ab4",
+    "sha256": "0c881b18c478a89fb2b340fa9f36695ba3f57f49a533d0137222337e6f976599",
+    "bytes": 46008,
+    "local_copy": "PR3Proof.lean",
+    "advertised_hash_matches": true
+  },
+  "target": {
+    "declaration": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+    "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+    "commit": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+    "git_blob": "3c13ae02855a990d0a05c3d0dac4b8d1aaae58c6",
+    "sha256": "78fc66ee67f18397d5fc2660dba274653280d0be12f40754b22521fb2645c97a",
+    "bytes": 2290,
+    "local_copy": "PR3Target.lean"
+  },
+  "checker_source": {
+    "commit": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+    "check_sh_git_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+    "lint_py_git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+    "inspected_only": true,
+    "checker_rerun": false,
+    "expected_guard": "example : _root_.OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1 := _root_.OMA.solution",
+    "expected_axiom_command": "#print axioms OMA.solution",
+    "step_path_axiom_skip_exception": false,
+    "checker_modified_by_pr": false
+  },
+  "ancestors_read": [
+    {
+      "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.lean",
+      "git_blob": "3c13ae02855a990d0a05c3d0dac4b8d1aaae58c6"
+    },
+    {
+      "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.lean",
+      "git_blob": "b9169c32e794034c197ca9dca3be91a88f1ba81d"
+    },
+    {
+      "path": "reductions/Green14.W_3_15.R1.H1.R1.lean",
+      "git_blob": "2c0a6376e4d2cce51693752cfa4972e207118cfc"
+    },
+    {
+      "path": "reductions/Green14.W_3_15.R1.lean",
+      "git_blob": "0606a2112a68884673db272b1bc8ec28829c34e0"
+    }
+  ],
+  "findings": {
+    "material_source_concern_found": false,
+    "exact_imported_target_preserved": true,
+    "target_shadowing_found": false,
+    "statement_weakening_found": false,
+    "trivial_identity_proof": false,
+    "explicit_unresolved_parent_theorem_use_found": false,
+    "forbidden_source_constructs_found": [],
+    "constructs_inspected": [
+      "sorry",
+      "admit",
+      "axiom",
+      "unsafe",
+      "implemented_by",
+      "native_decide"
+    ],
+    "decoder_role": "untrusted_search_heuristic_behind_rawAction_soundness_checks",
+    "finite_obstruction": "check_sound 218 initial (by decide +kernel)",
+    "conclusion_scope": "gap-112 endpoint leaf only; not the whole W(3,15) result"
+  },
+  "freshness": {
+    "classification": "fresh_candidate_relative_to_inspected_fork_snapshots",
+    "added_relative_to_validation_base": true,
+    "same_proof_path_on_main_at_review": "404",
+    "prior_work_attribution": "Bitmask invariants adapted from prior midpoint checker, as credited in source.",
+    "exhaustive_novelty_or_duplicate_search": false,
+    "prior_midpoint_source_not_independently_verified_in_this_review": true
+  },
+  "execution": {
+    "new_lean_checks": 0,
+    "new_official_checks": 0,
+    "independent_trace_replayed": false,
+    "pr_reported_trace_or_static_checks_repeated": false,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "remote_mutations": false,
+    "branch_or_lease_changes": false,
+    "comments_posted": false,
+    "external_repository_reads": false,
+    "source_hashes_computed": true
+  },
+  "limitations": [
+    "Source review is not a kernel or transitive axiom verdict.",
+    "The large finiteObstruction computation still required actual kernel completion at the time of review.",
+    "The proof raises recursion depth and disables its heartbeat limit; runtime remains a material execution uncertainty.",
+    "PR-reported independent trace replay and prior static-check success were not rerun.",
+    "No acceptance, whole-target closure, exhaustive originality, or live external eligibility claim is made.",
+    "Status is bound to the observed exact head and is not a later CI-status refresh."
+  ],
+  "next_action": "Verifier owner should consume the actual exact-head kernel and axiom result. Keep this fork-validation draft unmerged as requested in its description; do not infer success from this source review.",
+  "markdown_report": "PR3_SOURCE_REVIEW.md"
+}

@@ -1,0 +1,32 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "input_sha256": "2847e56986c36f86cd714001d418fd760db60e472c6e9f04b678bddee306d22b",
+  "individual_w22_checkpoint_sha256": "2993d46c2eb48ffc58198800dd2937e6cc9904d9fea6bf8931e8389b16a24bc9",
+  "question": "Does a single original five-coloring of this W22 extend to all 600 compressed C5 probes?",
+  "answer": "unresolved",
+  "search": "Counterexample-guided constraints on a marked common base, beginning with the original supplied five-coloring. Neighbor color-avoidance constraints at all new states yielded 701 distinct original-vertex sets of size at least five and 155 inclusion-maximal sets. For each maximum set a fresh checker vertex required one available color.",
+  "tried_probe_indices": [
+    0,
+    4,
+    3,
+    1,
+    13,
+    23,
+    12,
+    11,
+    25,
+    14
+  ],
+  "indexing": "ascending lexicographic five-vertex subsets inducing C5, zero based",
+  "progress": "Assignments found at each of the first nine conjunctions. The tenth reached both capped solver passes. No joint certificate or incompatible subfamily established.",
+  "bounds": "Global CEGIS loop 65 seconds with a 70-second external timeout. Each graph solve capped at 1,000,000 nodes/800 ms on the first pass and 3,500,000 nodes/1,800 ms on the second. The weak-constraint prescreen was separately capped at 35 seconds and returned a survivor.",
+  "scope": "Actual work ended before the shared three-minute limit. Individual positive certificates remain valid.",
+  "replay": "Run derive.py to generate necessary.txt. Compile joint_color.cpp with g++ -O2 -std=c++17 as .color in this directory, then run cegis.py. necessary.cpp is the auxiliary non-rainbow-only prescreen. Outcomes subject to wall-clock caps.",
+  "files_sha256": {
+    "RUN.json": "2ab5e8e35003f735bf86d8084b81c15ef5c53c8c1888c4949dc04589a50adb8e",
+    "cegis.py": "7a431ebf0f676ba65d1d5a161bdd7ebec32f08cc272374af62cd22fbd9e03e4c",
+    "derive.py": "aa3e984844db1d85586f32deb5b174a62a3bbb04a35cd9d562301377404552d2",
+    "joint_color.cpp": "645e3e8a26f054abfa7aca783ea287319d2238368bd5dc498a36e862a00bc5d3",
+    "necessary.cpp": "127b59e22ede37ea3997777428800698ccb5f60196c3637639db06708effdebf"
+  }
+}

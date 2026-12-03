@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "review_date_utc": "2026-11-30",
+  "reviewer": "/root/integrality_review",
+  "review_kind": "independent mathematical statement and argument review",
+  "verdict": "approve_mathematical_scope_and_argument",
+  "source": {
+    "path": "WeightedDivisorParity.lean",
+    "sha256": "c896d2b74f358f8f9bcd7519d03038078728fc75e9de56095963e5d7c39bce41"
+  },
+  "guard": {
+    "path": "WeightedDivisorParityGuard.lean",
+    "sha256": "3bf37b9a83049d5a7d43f3681a87f4fc859a03c21906252ca19d0b28d93315d1",
+    "intent": "Instantiate the two fully qualified public theorem names at the exact intended standard natural-number divisor sum and integer parity types."
+  },
+  "public_theorems": [
+    "A086811Review.weighted_divisor_pairing",
+    "A086811Review.weighted_divisor_sum_even"
+  ],
+  "mathematical_dependencies": [
+    "M is a positive natural number",
+    "p is prime and divides M",
+    "A has integer values",
+    "A vanishes on divisors of M divisible by p squared",
+    "A(p*u)=A(u) for p-free divisors u of M",
+    "p is odd for the parity corollary"
+  ],
+  "checked_arguments": [
+    "Every p-free divisor u of M has p*u dividing M",
+    "The p-free divisors and their p-multiples form disjoint sets",
+    "The omitted divisors are exactly those with p-adic valuation at least two, whose terms vanish",
+    "Multiplication by positive p is injective on the indexing set",
+    "The natural quotients are exact and satisfy M/u=p*(M/(p*u))",
+    "Each paired weighted contribution factors by p+1",
+    "Odd p makes the factored integer sum even",
+    "Both guard statements match the mathematical types and hypotheses of the two public theorems"
+  ],
+  "scope_exclusions": [
+    "No cyclotomic coefficient expansion or normalization is proved by these two lemmas",
+    "No missing-prime existence theorem or partition hypotheses are established here",
+    "No small-index A086811 values are established here",
+    "No nonnegativity claim is established here",
+    "This does not prove the complete A086811 catalog conjunction"
+  ],
+  "compiler_executed_by_reviewer": false,
+  "kernel_verified_by_reviewer": false,
+  "lean_api_or_elaboration_correctness_claimed": false,
+  "official_catalog_acceptance_claimed": false,
+  "reference": "integrality-review/REVIEW.md, section 4; section 5 contains the separate boundary-index calculations",
+  "binding": "This verdict applies only to the two exact SHA256 digests above. Changes require renewed review or a separate compiler receipt."
+}

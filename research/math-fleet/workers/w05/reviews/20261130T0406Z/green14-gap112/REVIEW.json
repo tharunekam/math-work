@@ -1,0 +1,188 @@
+{
+  "target_id": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "candidate_owner": "w04",
+  "review_owner": "w05",
+  "status": "repaired_endpoint_verified_conditionally",
+  "whole_candidate_verified": false,
+  "original": {
+    "path": "progress/resume-20261130T0402/fleet-handoffs/Green14W315Gap112.lean",
+    "sha256": "a1c993a940d28b5bf7618d2ba599607e9d26a9bd2ff3e38eeb8965ca6b61ef89"
+  },
+  "corrected": {
+    "path": "progress/resume-20261130T0402/green112-foundation/Green14W315Gap112Fixed.lean",
+    "sha256": "c64b7e7d1e01a66975503b56cc461d6c308a4ba9eb30e31f5c341dd96f64ada4"
+  },
+  "only_full_file_change": {
+    "line": 4032,
+    "before": "    exact force112 ext e108 e112 e217 gap finiteObstruction",
+    "after": "    exact force112 ext e108 e112 e217 gap (finiteObstruction ext)"
+  },
+  "target": {
+    "path": "progress/resume-20261130T0402/fleet-handoffs/Green14W315Gap112Target.lean",
+    "sha256": "78fc66ee67f18397d5fc2660dba274653280d0be12f40754b22521fb2645c97a",
+    "guard_extracted_lines": [
+      6,
+      15
+    ],
+    "guard_bytes_sha256": "1d833260c5133d23728e50cbda80d99d446945670e71d1b8704aeffb98a3602c",
+    "conclusion_unchanged": true
+  },
+  "endpoint_diagnostic": {
+    "original_source_lines_for_state_and_compatibility": [
+      [
+        3,
+        42
+      ],
+      [
+        105,
+        203
+      ],
+      [
+        224,
+        226
+      ]
+    ],
+    "unchanged_force112_lines": [
+      3972,
+      4013
+    ],
+    "unchanged_catalog_conclusion": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1",
+    "explicit_certificate_premise": "finiteObstruction : Closed initial",
+    "original_endpoint_body_lines": [
+      4015,
+      4074
+    ],
+    "independent_guard": "ExpectedGap112 restates the complete original Fin 217 proposition. guardMatches proves its definitional equality to the copied original H1 by rfl.",
+    "independent_guard_source_lines": [
+      263,
+      279
+    ],
+    "fixed_axioms": {
+      "OMA.W315Gap112.force112": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "OMA.W315Gap112.endpointCase": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "_private._stdin.0.OMA.W315Gap112.guardMatches": [
+        "propext"
+      ],
+      "_private._stdin.0.OMA.W315Gap112.guardedEndpoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "remaining_obligation": "Kernel-check the full proof of Closed initial, including soundness and all terminal certificates."
+  },
+  "foundation": {
+    "original_source_lines": [
+      2,
+      1384
+    ],
+    "first_excluded_declaration": {
+      "line": 1385,
+      "name": "cutState0"
+    },
+    "axiom_target_names": [
+      "OMA.W315Gap112.check_sound",
+      "OMA.W315Gap112.splitClosed",
+      "OMA.W315Gap112.forceClosed",
+      "OMA.W315Gap112.conflictClosed"
+    ],
+    "actual_axiom_output": null,
+    "termination": "Process exit 137 with empty log. No individual declaration or cause was identified."
+  },
+  "runtime": {
+    "toolchain": "Lean 4.33.1",
+    "env_setup": "source /workspace/scratch/4b675341ef51/lean-runtime/env.sh",
+    "additional_environment": {
+      "LEAN_NUM_THREADS": "1"
+    },
+    "runs": {
+      "foundation": {
+        "start_utc": "2026-11-30T04:12:57.861659+00:00",
+        "finish_utc": "2026-11-30T04:14:07.638898+00:00",
+        "elapsed_seconds": 69.777,
+        "exit_code": 137,
+        "peak_rss_kib": 7675420,
+        "arguments": [
+          "bash",
+          "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+          "shared",
+          "/workspace/scratch/4b675341ef51/lean-runtime",
+          "--",
+          "timeout",
+          "480",
+          "lake",
+          "env",
+          "lean",
+          "/workspace/scratch/4b675341ef51/progress/resume-20261130T0402/green112-foundation/Gap112Foundation.lean"
+        ],
+        "threads": 1,
+        "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+        "source": "Gap112Foundation.lean",
+        "source_sha256": "1302dae1d0a91dc3f72678fa5b41235727ed560a296896d1253c4ac7c477a62f",
+        "log": "foundation.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "endpoint": {
+        "start_utc": "2026-11-30T04:15:14.864180+00:00",
+        "finish_utc": "2026-11-30T04:15:53.111217+00:00",
+        "elapsed_seconds": 38.247,
+        "exit_code": 1,
+        "peak_rss_kib": 6787444,
+        "arguments": [
+          "bash",
+          "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+          "shared",
+          "/workspace/scratch/4b675341ef51/lean-runtime",
+          "--",
+          "timeout",
+          "480",
+          "lake",
+          "env",
+          "lean",
+          "/workspace/scratch/4b675341ef51/progress/resume-20261130T0402/green112-foundation/Gap112EndpointConditional.lean"
+        ],
+        "threads": 1,
+        "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+        "source": "Gap112EndpointConditional.lean",
+        "source_sha256": "9a73531f61642dd67ba140d5d58c3953216d0ccf23f2882551f2ee36a2e61540",
+        "log": "endpoint.log",
+        "log_sha256": "9a38c7cedc94b237e63f6f8643d4de7f0bf269d6643c789471a95051cf5f45f4"
+      },
+      "endpoint-fixed": {
+        "start_utc": "2026-11-30T04:16:18.467114+00:00",
+        "finish_utc": "2026-11-30T04:16:27.950638+00:00",
+        "elapsed_seconds": 9.484,
+        "exit_code": 0,
+        "peak_rss_kib": 6820892,
+        "arguments": [
+          "bash",
+          "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+          "shared",
+          "/workspace/scratch/4b675341ef51/lean-runtime",
+          "--",
+          "timeout",
+          "480",
+          "lake",
+          "env",
+          "lean",
+          "/workspace/scratch/4b675341ef51/progress/resume-20261130T0402/green112-foundation/Gap112EndpointFixed.lean"
+        ],
+        "threads": 1,
+        "cwd": "/workspace/scratch/4b675341ef51/lean-runtime/formal-conjectures",
+        "source": "Gap112EndpointFixed.lean",
+        "source_sha256": "e8293baf668c267c9daed59398f5a356dd32bac1518ca1e5c1e40be06f2e95a9",
+        "log": "endpoint-fixed.log",
+        "log_sha256": "f0ce1675f533b5010a9597648b250e723d3728455b66cb64b1f9a30f15e2d5e2"
+      }
+    }
+  },
+  "review_file": "REVIEW.md"
+}

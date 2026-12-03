@@ -1,0 +1,8 @@
+#print axioms _root_.Research.Erdos396.CompactCounterexample.centralBinom_valuation_seventeen
+#print axioms _root_.Research.Erdos396.CompactCounterexample.Guards.centralBinom_valuation_seventeen
+#print axioms _root_.Research.Erdos396.CompactCounterexample.power_four_dvd_offset
+#print axioms _root_.Research.Erdos396.CompactCounterexample.Guards.power_four_dvd_offset
+#print axioms _root_.Research.Erdos396.CompactCounterexample.power_four_dvd_window
+#print axioms _root_.Research.Erdos396.CompactCounterexample.Guards.power_four_dvd_window
+#print axioms _root_.Research.Erdos396.CompactCounterexample.window_not_dvd_centralBinom
+#print axioms _root_.Research.Erdos396.CompactCounterexample.Guards.window_not_dvd_centralBinom

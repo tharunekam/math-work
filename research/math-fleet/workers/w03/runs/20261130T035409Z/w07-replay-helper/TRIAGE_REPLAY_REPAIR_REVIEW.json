@@ -1,0 +1,83 @@
+{
+  "verdict": "PASS_STATIC_FOUR_EXPRESSION_REPAIR",
+  "independent_noncontributor": true,
+  "contributed_to_candidate_repair": false,
+  "repository": "tharunekam/open-math-agents",
+  "source_commit": "2d4dfef81a3bc2e9c390f38cfac162f1219aac80",
+  "source_path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean",
+  "original": {
+    "bytes": 8128,
+    "sha256": "c9ce81b881fcdf93bc31b14c0e5eb9eef86ae6d61d00e907ac3f9e34c061718d",
+    "git_blob": "c167ebeab306d12d3fe88a58c8671a7fe8a79e9a"
+  },
+  "candidate": {
+    "path": "candidate/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean",
+    "bytes": 8176,
+    "sha256": "ab2bb4cb98b9e7388f2230ef9fdb80aa74775e20b1e0a88ad71319b89908991a",
+    "git_blob": "a53f23b2a8ce70db4646e2fd8c19fbc7a2df86ea"
+  },
+  "actual_failure": {
+    "run_id": 46382073872,
+    "job_id": 141723317136,
+    "artifact_id": 15359761747,
+    "zip_sha256": "d3f9710ea839260168f92285b72eed4393ab26775bf883c6a2a2169cdaf4b987",
+    "proof_log_sha256": "8664c0a47b4540000041ac24279c04437d9cbf553cc23ad81328767879e02292",
+    "native_exit_code": 1,
+    "official_verdict": "rejected",
+    "reason": "does not compile",
+    "error_lines": [
+      88,
+      155,
+      166,
+      169
+    ],
+    "tainted_axiom_report_contains_sorryAx": true
+  },
+  "exact_change_count": 4,
+  "changed_lines": [
+    88,
+    155,
+    166,
+    169
+  ],
+  "mechanical_four_substitution_equality": true,
+  "all_other_bytes_preserved": true,
+  "imports": [
+    "import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H1_R2_H1_R3_H2_R47"
+  ],
+  "definition_and_public_statement_changes": false,
+  "OMA_solution_suffix_byte_identical": true,
+  "OMA_solution_suffix_sha256": "0b9c07da1796b4803f53fd4d38eadb513f879ebebfdfc4b1b64215a94385aec5",
+  "line_count_unchanged": true,
+  "replacement_obligations": [
+    {
+      "line": 88,
+      "obligation": "q <= (x.primeFactors.filter (fun p => not p | D)).sup id",
+      "reason": "The explicit function Nat -> Nat fixes the le_sup codomain. Its value and the original id are definitionally equal; hqfilter is exactly the membership premise."
+    },
+    {
+      "line": 155,
+      "obligation": "x / q = 0 from h : not (0 < x / q)",
+      "reason": "Nat.eq_zero_of_not_pos applies directly to the natural quotient. The subsequent divisibility cancellation and contradiction with x>0 remain unchanged."
+    },
+    {
+      "line": 166,
+      "obligation": "(T.erase q).card <= 0 from hc : U.card = 0",
+      "reason": "hc.le is the exact weak inequality. U is locally defined as T.erase q, so the induction-hypothesis premise matches definitionally; iterate-zero simplification is unchanged."
+    },
+    {
+      "line": 169,
+      "obligation": "0 < (T.erase q).card from hc : U.card != 0",
+      "reason": "Nat.pos_of_ne_zero hc gives the exact strict inequality, again using only the local definition of U. It introduces no extra premise."
+    }
+  ],
+  "mathematical_obligation": "Given a positive natural x and a finite set S of odd primes, each below L and not dividing D, with x*product(p+1)=D*product(p), the deterministic maximum-prime advance reaches first coordinate D after at least card(S) steps and is strictly below D at each earlier step. No existence claim for such a balanced support, global Erdos target, or parent-reduction conclusion is added.",
+  "weakening_or_shadowing_found": false,
+  "added_axioms_or_unsafe_mechanisms": false,
+  "candidate_compiled": false,
+  "candidate_accepted": false,
+  "required_next_gate": "Native verification of the exact candidate bytes, literal imported target/guard, and allowed axioms. The original failed axiom report is not acceptance evidence.",
+  "required_corrections": [],
+  "remote_writes": false,
+  "owner_source_edited": false
+}

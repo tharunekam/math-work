@@ -1,0 +1,37 @@
+{
+  "verdict": "independent native replay and static review passed",
+  "files_sha256": {
+    "CalibrationBlock4096Nat544FastForcedStrictFusedListAssembly.lean": "4c3ce536655bd200c1c3dcd1503af6c15079a2f950f26c037d66488113b43c20",
+    "FiniteChargeSoundStrictFused.lean": "718e5fc687aa37ac86298b695affd3db0cb2e3ff397d630b6a64b1db474337eb",
+    "ChargeBudgetCrossFused.lean.inc": "6df60fd4cb3da7cc4afa7bd92d504927b70509a47dfcc308a32da697fdc3ad0f",
+    "PayCutoff.lean.inc": "b1e97d00c71fbbcaa73f8317f45b26482aad71c9fd228cafadb8956639ff7399",
+    "FiniteChargeSoundStrictFusedCutoff.lean": "bb10054e25b9d4c88b65a7b6051eeb2f51a85735a259f265401fff5367f332a4",
+    "GenericBlock4096NatFastForcedStrictFusedCutoffListAssembly.lean": "4df8d0f8118bd51268e8af65d3ba2a94cd19c27763f1fdd526a618efbbd22b51"
+  },
+  "root_end": 978910,
+  "counts": {
+    "all_visited_entries": 28205,
+    "charged_rows": 20960,
+    "field_reads": 178780,
+    "cross_page_reads": 192,
+    "payment_ordered_subsets": 311618,
+    "checked_payment_stop_decisions": 731901,
+    "payment_proper_divisor_calls": 441243,
+    "transition_ordered_subsets": 199107,
+    "direct_entries": 7245,
+    "natural_edge_tests": 65066
+  },
+  "544_row_subtree_start_end_count": [
+    724,
+    27659,
+    544
+  ],
+  "payment_stop_trace_sha256": "d13bbcc95d6ba0c3beddde8c3c099a0de728101500e5118577190cfb58693ff5",
+  "subset_verification": "Directly enumerated every mask from the explicit sorted, positive factors, recomputing the product and unit sum. Every fused output matched in increasing mask order at both H and z, preserving the recursive tape order.",
+  "generic_fused_coverage": "The omit branch is evaluated before inclusion. If f is still needed for a required subset V, the required positive product bounds the intermediate product by divisibility; inclusion uses that exact product and sum. Otherwise the omit branch supplies the result. Duplicate inputs may generate extra paths but a witnessing path selects a needed factor once.",
+  "generic_cutoff": "If N is zero, q at least 2 already pays. For positive N and zero B or amount, only H<q stops. For positive B,N,amount, the nested ceiling gives the smallest y with (y-1)*B*amount >= 2*N. Intersecting that threshold with H+1 exactly recovers the old disjunction.",
+  "integration": "The combined generic assembly contains the exact reviewed payFromProduct implementation. Its caller computes the row threshold from the decoded B and N, closes over it for each subset, forces the per-subset boundary, then scans the same exponent range with the same prefix, z-composite predicate and original modulus guard. payFromProduct_eq gives equality at this derived threshold. Source inspection preserves the child scan and targetOfSupported.",
+  "source_scope": "The frozen 544-row assembly contains the fused traversal and original multiplicative stop. The combined cutoff assembly is a separate source. The native review gives their full production-trace agreement; a timed kernel verdict is separate.",
+  "root_kernel_result": null,
+  "official_result": null
+}

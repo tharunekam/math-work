@@ -1,0 +1,85 @@
+{
+  "status": "PASS_independent_mathematical_source_guard_and_exact_byte_review_not_compiled",
+  "reviewer": "/root/exact_target",
+  "reviewed_at_utc": "2026-11-30T06:27:18.634593+00:00",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v1.lean",
+    "sha256": "2ece913aaa68d322b4989c943254e0e741a5d6951f6dddd248323088f13a7e59",
+    "bytes": 20074
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.guard.v1.lean",
+    "sha256": "b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed",
+    "bytes": 511
+  },
+  "appendix": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.append.v1.lean",
+    "sha256": "c648ffb632d03c1c8053573bdaa937fe7abb4ff4e1178b8cd3a47ee70bd702a7",
+    "bytes": 6132
+  },
+  "selected": [
+    {
+      "name": "Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power",
+      "guard_name": "Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power"
+    }
+  ],
+  "reconstructed_source_matches": true,
+  "dependency_checks": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BoundaryCarry.checked.lean",
+      "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "slice": "all bytes exactly once",
+      "status": "previously kernel checked"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeHeight.lean",
+      "sha256": "a748564a607527cfadc9149bff59117243c226895ebb2bb1ec4a409b60292174",
+      "slice": "only initial import line removed",
+      "status": "independently reviewed; actual run46364736230 pending"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/SemiprimeExactValuation.v1.append.lean",
+      "slice": "exact private low_digit_valuation declaration and proof",
+      "slice_sha256": "4e9984d37e264a76c845b51ff31157f05dff1c7a4ebddc08efd29c714184e88b",
+      "exact_copy": true
+    }
+  ],
+  "proof_checks": [
+    "From N+1-c=c*p^e and 1<=c<=L<=N, the endpoint equals c*p^e+(c-1) and N+1=c*(p^e*1+1).",
+    "The existing height theorem has no primality assumptions on its two component variables. Applying it to (p^e,1) is legitimate, and its ratio 1<2*c*p^e follows from c>=1 and p^e>=1. It yields 4*L^2<p^e without assuming a semiprime factorization.",
+    "The e=0 case contradicts the height bound explicitly and is not hidden in a positive-exponent premise.",
+    "For e>=1, p<=p^e and c<p ensure c-1<p^e, the exact block identity domain.",
+    "If p divides 2c+1, then c<p implies 0<(2c+1)/p<2. Its quotient is one, hence p=2c+1 and 2(c-1)<p<=p^e. Thus the incoming carry multiplier is zero. If p does not divide 2c+1, its factorization is zero. Both branches make the boundary correction zero.",
+    "The two remaining low-digit binomial valuations at c-1 and c are each at most one, giving V_p(N)<=2. The low-digit declaration is an exact copy from the reviewed local classification.",
+    "The term at window index c-1 contains p^e. Finset product divisibility and whole-window divisibility transfer this power to C(N); the prime-power valuation criterion gives e<=V_p(N)<=2.",
+    "If 2c<p, both remaining low-digit valuations are zero, contradicting e>=1 and payment. Therefore p<=2c<=2L.",
+    "Monotonicity gives p^e<=p^2<=4L^2, contradicting height. This avoids the invalid uniform large-prime square-size shortcut and includes primes between L and 2(L-1).",
+    "The guard has the identical quantified variables and every source premise, with a separately named theorem and explicit root-qualified reference. It asserts failure of full-window divisibility under the pure-power term assumption, not nonexistence of arbitrary aligned windows."
+  ],
+  "edge_cases": [
+    "e=0",
+    "e=1",
+    "e=2",
+    "c=1",
+    "c=L",
+    "p divides 2c+1",
+    "p does not divide 2c+1"
+  ],
+  "transport": {
+    "source_policy": "PASS",
+    "guard_policy": "PASS",
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "assembled_sha256": "f0f42de05c42b0a2ad3a059b347340f987b0c5609be0c533bd4979987672cb80",
+    "audit_command_sha256": "4e659a52ea89020266d11ec179adc4fffc0d82c4256b7c7e8997511d88adb53f"
+  },
+  "source_mutated": false,
+  "compiler_invoked": false,
+  "actual_axiom_verdict_claimed": false,
+  "blocking_findings": [],
+  "remaining_gates": [
+    "Successful immutable height dependency binding after pending run",
+    "Pinned compilation of this complete source and named guard",
+    "Actual axiom audit"
+  ],
+  "scope": "Formal candidate for the previously ordinary normalized pure-prime-power obstruction. No endpoint existence, no simultaneous-prime construction, and no catalog closure is asserted."
+}

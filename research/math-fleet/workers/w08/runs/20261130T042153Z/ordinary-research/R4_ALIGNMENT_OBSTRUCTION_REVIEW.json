@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T05:10:54.775330+00:00",
+  "reviewer": "/root/github_status",
+  "status": "PASS_INDEPENDENT_ORDINARY_MATHEMATICAL_REVIEW",
+  "reviewed_note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/R4_ALIGNMENT_OBSTRUCTION.md",
+    "sha256": "b760a2d45ecd18586f6d87b81f6ff64c0d891cc2c0b5fe575aa7d0959fd8f291",
+    "bytes": 8484
+  },
+  "exact_repository_source": {
+    "path": "reductions/Erdos396.erdos_396.R1.H2.R1.H3.R4.lean",
+    "revision": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+    "git_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+    "sha256": "c9f280a97f734b0849ae5941669fcbb1a7454d8c5ef5e6259af39e0fcdcd3616",
+    "bytes": 21825,
+    "url": "https://github.com/tharunekam/open-math-agents/blob/3b6b263ff8e2e361638a5e5ba920cb7989d174dc/reductions/Erdos396.erdos_396.R1.H2.R1.H3.R4.lean"
+  },
+  "supporting_artifacts": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BoundaryCarry.checked.lean",
+      "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "bytes": 5514,
+      "git_blob_from_bytes": "db754515751af31d1427723b99320b97db6a4f1b"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/open-math-agents/research/hourly-lean/erdos396/PrimePowerExclusion.lean",
+      "sha256": "8bb0aa7722e2546d59603209c8ff846363ed2d23f80d6ca705e7bd6c34ba6801",
+      "bytes": 2705,
+      "git_blob_from_bytes": "31845ce9df14ea89b6b1d3c8f93ad4651456651a"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SMOOTH_COUNTERFAMILY.md",
+      "sha256": "61123db16f2e24d164b0665cc8dc6415bc0add41504e24c85b8be4349f35f7f5",
+      "bytes": 8401,
+      "git_blob_from_bytes": "8116ed360e6edd7ebb7d0a103e105faa89879f61"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SMOOTH_COUNTERFAMILY_REVIEW.json",
+      "sha256": "225e8c90c99d2abaa54bb716dad116888ebdb60359a33f62e1538a0197e9eff3",
+      "bytes": 7880,
+      "git_blob_from_bytes": "f8271b7f01fc8fe0193acae30fc297be639c3313"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/r4_alignment_independent_audit.py",
+      "sha256": "1cd2a18ad3898521adeb89df1f2a821f81218867dc91ff8cc08ad51fb025fde0",
+      "bytes": 6349,
+      "git_blob_from_bytes": "b417688d9e1ac5197f6403ee219cba1f4d516761"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/R4_ALIGNMENT_INDEPENDENT_AUDIT.json",
+      "sha256": "28bb0bc8d1ce491340616211982d71b770cf6db657c254e79d4378a989ab55c5",
+      "bytes": 12196,
+      "git_blob_from_bytes": "f8e6d4e7da7f349b67446aff2f10689a595ed8bd"
+    }
+  ],
+  "source_fidelity": {
+    "selected_reduction": "Erdos396.erdos_396.R1.H2.R1.H3.R4",
+    "not_to_be_confused_with": "Erdos396.erdos_396.R4 (a separate root-level reduction)",
+    "width": "L=k+2, k>=17, hence L>=19",
+    "exact_alignment": "(L! / 2^(s-1)) * product of primes p with L/2 < p <= L divides N+1",
+    "side_conditions": [
+      "floor(log_2(L+1)) <= s",
+      "s-1 <= v_2(L!)",
+      "L < 2^(v_2(L!)-(s-1))",
+      "2^s-1 divides L!",
+      "L <= N"
+    ],
+    "remaining_H2_requirement": "All primes p>L pay the whole descending factorial valuation. H2 also has a prior-width divisibility existence antecedent; this review makes only necessary deductions from a supplied witness.",
+    "small_prime_payment": "The same source defines and proves payment : H1. The ordinary argument in Section 4 independently assumes full-window divisibility; no new compilation claim is needed for that assumption."
+  },
+  "mathematical_findings": [
+    {
+      "claim": "Q_L = primorial(L) * lcm(1,...,L) divides every exact admissible deep R4 modulus",
+      "result": "pass",
+      "reason": "For p=2, the remaining exponent v_2(L!)-(s-1) has power strictly greater than L, so it is at least floor(log_2 L)+1. For odd p, division by the binary factor preserves valuation. If 2p>L, factorial and extra prime product each contribute one copy; if 2p<=L and floor(log_p L)=1, distinct factorial entries p and 2p contribute two copies; if b=floor(log_p L)>=2, distinct entries p and p^b contribute b+1 copies. These prime-power divisibilities combine because they are pairwise coprime."
+    },
+    {
+      "claim": "Normalized factors r_c are positive L-rough integers congruent to -1 modulo the complete small-prime product",
+      "result": "pass",
+      "reason": "For 1<=c<=L, c divides lcm(1,...,L), hence c*primorial(L) divides N+1. Exact division gives r_c+1=(N+1)/c a positive multiple of primorial(L). For L>=3, primorial(L)>=6, so r_c>=5. Every p<=L is coprime to r_c, and N+1-c=c*r_c. Thus v_p(N+1-c)=v_p(c) for all p<=L, without requiring c to be a unit modulo p."
+    },
+    {
+      "claim": "The r_c are pairwise coprime and window = L! * product r_c",
+      "result": "pass",
+      "reason": "A common prime divisor of r_c and r_d is greater than L and divides both corresponding window terms, hence the nonzero difference d-c whose absolute value is at most L-1. This is impossible for c!=d. Multiplying the exact termwise identities gives the displayed product identity."
+    },
+    {
+      "claim": "Every term has a prime p>L congruent to 2 modulo 3 occurring to an odd exponent",
+      "result": "pass",
+      "reason": "For L>=3, r_c is congruent to -1 modulo 3 and is positive. Factoring r_c, primes congruent to 1 contribute no sign and primes congruent to 2 contribute the parity sign of their exponents. At least one of the latter exponents must be odd. That prime exceeds L, so multiplication by c does not change its exponent. This forbids every square, and every L-smooth multiple of a square, among the positive window terms."
+    },
+    {
+      "claim": "All translated versions N=4*x^4+j with 0<=j<L and N>=L fail exact R4 alignment",
+      "result": "pass",
+      "reason": "The term N-j=4*x^4 is the square (2*x^2)^2 and lies in the window. Full alignment forces an odd-exponent large prime in that same term, a contradiction. This is not a standalone residue calculation on an unnormalized square: the rough normalization removes every small-prime factor first. The case x=0 is already incompatible with N>=L and j<L."
+    },
+    {
+      "claim": "For L>=5, alignment implies N+1>L^3 and r_c>=L^2>1",
+      "result": "pass",
+      "reason": "The powers of 2,3,5 prescribed in Q_L each strictly exceed L, are pairwise coprime and their product divides the positive integer N+1. Therefore N+1>L^3. Since c<=L, the integer (N+1)/c exceeds L^2; subtracting one gives r_c>=L^2."
+    },
+    {
+      "claim": "Under actual full divisibility, no r_c is a prime power",
+      "result": "pass",
+      "reason": "If r_c=p^e, roughness gives p>L and e>=1. Since r_c is 2 modulo 3, p is 2 modulo 3 and e is odd. If e=1, p+1=(N+1)/c>L^2 gives p>=L^2>2L, and N=c*p+(c-1) has two base-p digits both strictly below p/2, hence V_p(N)=0. If e>=3, N=p^e*c+(c-1), where c<p and 2(c-1)<p^e. The checked block identity has zero correction and gives V_p(N)=V_p(c-1)+V_p(c)<=2<e. Both cases contradict p^e dividing the window and full divisibility."
+    },
+    {
+      "claim": "Actual full divisibility and alignment force at least 2L distinct primes greater than L in the window",
+      "result": "pass",
+      "reason": "Every positive r_c>1 has at least two distinct prime divisors because it is not a prime power. All are greater than L, and the prime sets for distinct c are disjoint by pairwise coprimality. Therefore their union has at least 2L elements. At L=19 this gives at least 38 distinct primes greater than 19; no upper bound on N or prime factors is asserted."
+    },
+    {
+      "claim": "The separately imposed uniform squared-size filter also implies the same prime-count bound",
+      "result": "pass_with_scope_kept_explicit",
+      "reason": "If r_c=p^e, p>L occurs in no other window term, so its whole-window exponent is e. Height gives r_c>=L^2>2c+1, and N=c(r_c+1)-1 then implies r_c^2>2N, violating the imposed filter. This is a separate assumption and is not inferred uniformly from divisibility."
+    }
+  ],
+  "boundary_identity_checked": {
+    "name": "Research.Erdos396.BoundaryCarry.centralBinom_block_valuation",
+    "shape": "V_p(p^e*q+j)=V_p(j)+V_p(q)+(floor(2j/p^e))*v_p(2q+1), for j<p^e",
+    "application": "q=c,j=c-1,e>=3; hence floor(2j/p^e)=0",
+    "exact_source_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b"
+  },
+  "small_prime_warning": {
+    "result": "essential_and_correctly_preserved",
+    "exact_obstruction_hypothesis": "p>2*(L-1), from hpk : 2*k < p with width k+1",
+    "source_git_blob": "31845ce9df14ea89b6b1d3c8f93ad4651456651a",
+    "source_sha256": "8bb0aa7722e2546d59603209c8ff846363ed2d23f80d6ca705e7bd6c34ba6801",
+    "independent_local_example": {
+      "L": 5,
+      "N": 984,
+      "p": 7,
+      "j": 4,
+      "e": 2,
+      "binomial_valuation": 2,
+      "window_valuation": 2,
+      "prime_power_squared": 2401,
+      "two_N": 1968,
+      "purpose": "Local prime payment can hold despite the squared-size violation when L < p <= 2(L-1). This is not a full-window divisibility witness and is not asserted to satisfy R4 alignment."
+    }
+  },
+  "independent_finite_audit": {
+    "status": "PASS_ALL_EXACT_INTEGER_ASSERTIONS",
+    "sha256": "28bb0bc8d1ce491340616211982d71b770cf6db657c254e79d4378a989ab55c5",
+    "ranges": {
+      "deep_moduli_L": [
+        19,
+        100
+      ],
+      "normalized_L": [
+        3,
+        40
+      ],
+      "normalized_multipliers": [
+        1,
+        2,
+        7
+      ],
+      "factored_normalized_L": [
+        3,
+        10
+      ],
+      "prime_block_p": [
+        7,
+        101
+      ],
+      "prime_block_c": "1 <= c < p",
+      "prime_block_e": [
+        2,
+        7
+      ]
+    },
+    "counts": {
+      "admissible_deep_R4_moduli": 488,
+      "binary_depth_checks": 488,
+      "odd_prime_depth_checks": 8274,
+      "normalized_windows": 114,
+      "normalized_factors": 2451,
+      "small_prime_residues": 22719,
+      "coprime_factor_pairs": 31977,
+      "factorized_small_normalized_factors": 156,
+      "prime_power_block_identities": 6768,
+      "independent_valuation_vs_carry_counts": 6768,
+      "zero_carry_prime_cases": 564,
+      "alignment_height_checks": 36
+    },
+    "method": "Exact Python integer divisibility, gcd and factorization for normalized examples; independent Legendre factorial quotients versus direct doubling-carry counts for the valuation steps. No imported author audit code.",
+    "limits": "Finite corroboration only. Universal conclusions rest on the reviewed ordinary derivation."
+  },
+  "scope": {
+    "alignment_alone": "Sections 2-3 require L>=3 and Q_L|N+1 with N+1 positive. They imply rough coprime factors, odd-exponent large primes, and exclusion of every square-centered translated window.",
+    "stronger_prime_count": "Section 4 additionally assumes L>=5 and actual whole-window divisibility, or separately the stronger imposed uniform squared-size filter.",
+    "applies_to_exact_deep_R4": "Yes, because its width is at least 19 and its modulus contains Q_L.",
+    "not_claimed": [
+      "An inconsistency of R4 alignment itself",
+      "Nonexistence of R4 witnesses in general",
+      "A solution or counterexample to Erdos396",
+      "Any finite-prime-to-infinite-prime tail inference",
+      "A Lean proof of the whole note",
+      "Mathematical novelty or exhaustive literature priority"
+    ]
+  },
+  "edge_cases": [
+    "c=1: exact division is harmless, low remainder j=0 and V_p(0)=0.",
+    "c=L: c*P_L still divides Q_L and the common-prime difference is strictly less than L.",
+    "p just above L: e>=3 uses the block identity and <=2 bound, not a squared-size necessity.",
+    "e=2 and all positive even exponents: excluded modulo 3 before the carry argument.",
+    "No zero window terms occur because N>=L."
+  ],
+  "resolved_source_issue": "The initial parent shorthand R4 was ambiguous. The reviewed frozen note correctly pins the deep Mersenne-reduced factorial reduction, and this review independently uses that exact file rather than the unrelated root-level R4.",
+  "blocking_findings": [],
+  "compiler_status": {
+    "run_lean": false,
+    "new_kernel_acceptance_claim": false,
+    "review_kind": "ordinary mathematics plus independent exact finite calculations; generic helper source review will be a separate artifact"
+  }
+}

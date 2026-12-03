@@ -1,0 +1,77 @@
+{
+  "status": "author_complete_source_guard_policy_pass_not_compiled",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v1.lean",
+    "sha256": "2ece913aaa68d322b4989c943254e0e741a5d6951f6dddd248323088f13a7e59",
+    "bytes": 20074
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.guard.v1.lean",
+    "sha256": "b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed",
+    "bytes": 511
+  },
+  "append": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.append.v1.lean",
+    "sha256": "c648ffb632d03c1c8053573bdaa937fe7abb4ff4e1178b8cd3a47ee70bd702a7"
+  },
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power",
+      "guard_name": "Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BoundaryCarry.checked.lean",
+      "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "slice": "all bytes, exactly once",
+      "status": "kernel_checked_dependency"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedSemiprimeHeight.lean",
+      "sha256": "a748564a607527cfadc9149bff59117243c226895ebb2bb1ec4a409b60292174",
+      "slice": "remove initial import Mathlib newline only",
+      "status": "independently_reviewed_actual_run_46364736230_pending"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/SemiprimeExactValuation.v1.append.lean",
+      "sha256": "708b14fee0d1cd52d9f8b9bbdd641ea6c29f6014ce2d59eb18b5cb3ef5cfca64",
+      "slice": "exact private low_digit_valuation proof body copied into the new namespace",
+      "slice_sha256": "4e9984d37e264a76c845b51ff31157f05dff1c7a4ebddc08efd29c714184e88b",
+      "status": "independently_reviewed_actual_run_46364736230_pending"
+    }
+  ],
+  "proof_architecture": [
+    "Apply the primality-free arithmetic height theorem to components (p^e,1), with its ratio automatic, to obtain 4*L^2<p^e.",
+    "Exclude e=0 explicitly using positive L^2.",
+    "For e>=1, c<p implies c-1<p^e. If p divides 2c+1, quotient<2 forces p=2c+1 and the incoming carry quotient vanishes; if p does not divide it, its valuation vanishes.",
+    "The block identity leaves V_p(c-1)+V_p(c), each at most one, hence V_p(N)<=2.",
+    "The power p^e divides the selected window term; full-window divisibility forces e<=V_p(N)<=2.",
+    "If 2c<p both low-block valuations vanish, contradicting e>=1; hence p<=2c<=2L.",
+    "Monotonicity in e<=2 gives p^e<=p^2<=4L^2, contradicting depth height."
+  ],
+  "scope": "No normalized pure prime power at a prime above L can occur in a fully paid aligned window. This formalizes a previously reviewed ordinary obstruction; no new original mathematics or endpoint existence is claimed.",
+  "edge_cases": [
+    "e=0",
+    "e=1",
+    "e=2",
+    "possible boundary p divides 2c+1",
+    "c=1",
+    "c=L",
+    "L<p<=2(L-1) retained without invalid uniform size inference"
+  ],
+  "compiler_invoked": false,
+  "actual_axiom_report_available": false,
+  "source_policy_pass": true,
+  "guard_policy_pass": true,
+  "boundary_prefix_count": 1,
+  "import_mathlib_count": 1,
+  "assembled_sha256": "f0f42de05c42b0a2ad3a059b347340f987b0c5609be0c533bd4979987672cb80",
+  "audit_sha256": "4e659a52ea89020266d11ec179adc4fffc0d82c4256b7c7e8997511d88adb53f",
+  "blocking_findings": [],
+  "remaining_gates": [
+    "Independent source/guard review",
+    "Actual dependency compilation outcome",
+    "Pinned Lean compilation and axiom audit"
+  ]
+}

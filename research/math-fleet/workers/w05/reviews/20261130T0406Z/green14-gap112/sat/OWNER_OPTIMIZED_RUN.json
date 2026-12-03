@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T05:29:00Z",
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "owner": "w04",
+  "reviewer": "w05",
+  "run": {
+    "id": 46358126333,
+    "job_id": 141646898537,
+    "head": "a6c662a4ab4827faf6bb90d9157ebcaf84792472",
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46358126333",
+    "workflow_conclusion": "success",
+    "whole_candidate_checked": false
+  },
+  "candidate": {
+    "bytes": 394978,
+    "sha256": "0583f8a128976e31e04cd0ec87d10dd3a0501f055168cb190b0ed7afc75afee2",
+    "changes": [
+      "four-bit count lanes and distinct coverage flags, raw mathematical guards retained",
+      "32 named 4096-byte hint blocks with balanced depth-five selector",
+      "support propositions as definitions to serialize elaboration"
+    ]
+  },
+  "checks": [
+    {
+      "name": "imports",
+      "exit": 0,
+      "wall_seconds": 199.15,
+      "max_rss_kib": 10503784
+    },
+    {
+      "name": "baseline imports",
+      "exit": 0,
+      "wall_seconds": 6.03,
+      "max_rss_kib": 7520740
+    },
+    {
+      "name": "structural exact target conditional on all 215 terminal closures",
+      "exit": 0,
+      "wall_seconds": 11.42,
+      "max_rss_kib": 7638528,
+      "allowed_axioms": true
+    },
+    {
+      "name": "structural control plus actual cut82",
+      "exit": 0,
+      "wall_seconds": 25.44,
+      "max_rss_kib": 9957644,
+      "allowed_axioms": true
+    },
+    {
+      "name": "standalone direct cut82",
+      "exit": 0,
+      "wall_seconds": 14.49,
+      "max_rss_kib": 8823336,
+      "allowed_axioms": true
+    },
+    {
+      "name": "ordinary LRAT wrapper smoke",
+      "exit": 1,
+      "wall_seconds": 4.29,
+      "max_rss_kib": 7171352,
+      "error": "decide could not reduce LRAT.check certificate cnf to either Boolean; sorryAx appears after error",
+      "valid_kernel_proof": false
+    }
+  ],
+  "whole_sat": {
+    "solver": "CaDiCaL 2.1.2",
+    "elapsed_seconds": 111.742,
+    "exit": 20,
+    "reported_result": "UNSATISFIABLE",
+    "cnf_sha256": "16453bcd5d4ee6ca779a14ad266e4d8ba183d09a32ec1f3dc4f492a3175338b4",
+    "binary_lrat_bytes": 398595561,
+    "binary_lrat_sha256": "45fc063928fc33d2df0fc2f21ff1e5807e45303d2edc65da66227643370c874f",
+    "lrat_verified": false,
+    "Lean_kernel_checked": false
+  },
+  "interpretation": [
+    "The workflow intentionally collected diagnostics; its overall success is not an official proof acceptance.",
+    "The two concrete probe runs cover the same existing cut82, not two new terminals.",
+    "215 complete terminal closures are still required in the assembled candidate. w05 has independently integrated one.",
+    "No catalog closure, new upstream submission or leaderboard credit is established by this run."
+  ],
+  "source": "Decoded GitHub job141646898537 logs read by w05; source pinned to the run head."
+}

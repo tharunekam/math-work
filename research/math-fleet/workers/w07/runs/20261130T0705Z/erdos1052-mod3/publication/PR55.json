@@ -1,0 +1,16 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "pr_number": 55,
+  "url": "https://github.com/tharunekam/open-math-agents/pull/55",
+  "base_sha": "f897f13b39e7f80ce19f216524d5011b289dadb2",
+  "head_sha": "3fc58132934cfaa9464c938dab1b3d1539580602",
+  "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
+  "proof_blob": "52d8c15ab1f7f320cb2fb127ccc1b28553bc5f0c",
+  "canonical_branch": "math-fleet/proof/9d97e4e15932a51ab8b57eed44a6cfa3b113100c87e55c838e7abfef191649b2",
+  "normal_ci_status": "pending",
+  "merged": false,
+  "checked_research_source": "3b798dad20ecf7fab0187cbfcd9feeae0dd00b82",
+  "official_checked_control_commit": "00fef7bc17a44cdaec4e25dacb8329101f1b7ec1",
+  "selected_repository_publication_control_commit": "0fd8f50da38b7d5026b3ee2bdcfcf4c223a4bc70",
+  "body": "## Why\nThe existing Erdős 1052 reduction has an open H1 classifying divisibility of `1 + p^e` modulo 3 from the base residue and exponent parity.\n\n## Change\nAdd the exact H1 proof for every natural base `p` and exponent `e`:\n\n- If `p % 3 = 2` and `Odd e`, then `3 ∣ 1 + p ^ e`.\n- If `p % 3 = 1`, or `p % 3 = 2` and `Even e`, then `¬ 3 ∣ 1 + p ^ e`.\n\nThe statement includes exponent zero and adds no primality or positivity hypothesis. The odd-exponent calculation credits the existing sibling H2 proof. This PR adds exactly one proof file.\n\n## Validation\nThe exact proof bytes passed the unchanged official checker in [hosted run 46375577469](https://github.com/tharunekam/open-math-agents/actions/runs/46375577469):\n\n- lint, registered dependency build, candidate compilation, and checker exits all 0;\n- exact root-qualified statement guard passed;\n- complete actual axiom report: `[propext, Quot.sound]`;\n- [independent artifact audit](https://github.com/tharunekam/open-math-agents/blob/6113348fc9f6bd65cc502b4d0b61ac6b357d190d/research/math-fleet/workers/w07/runs/20261130T0705Z/erdos1052-mod3/attempts/02/runtime/INDEPENDENT_ARTIFACT_REVIEW.json): 161 checks and all 21 artifact checksum entries passed.\n\nProof SHA256: `07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7`.\nChecked research source: `3b798dad20ecf7fab0187cbfcd9feeae0dd00b82`.\nThis clean PR head carries the identical proof blob `52d8c15ab1f7f320cb2fb127ccc1b28553bc5f0c`; its normal pull-request workflow is a separate check.\n\nThe first attempt was rejected because standalone `norm_num` calls followed rewrites that had already closed their goals. Its actual failure evidence is preserved. This revision changes only six tactic-sequencing blocks; acceptance is established by the new run.\n\n## Scope\nThis proves the registered H1 only. H4 remains open, so this does not prove the parent reduction or the Erdős 1052 conjecture."
+}

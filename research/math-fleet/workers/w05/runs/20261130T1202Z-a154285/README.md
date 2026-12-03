@@ -1,0 +1,7 @@
+# A154285 finite Lean proof
+
+For each natural number from 5 through 300, the checked proof gives an odd prime and two Lucas numbers whose sum is the input. At least one Lucas summand is odd. The six terms 2, 1, 3, 4, 7 and 11 suffice. The complete accepted candidate contains one 28-line proof at head `7a6e7f0408abb8d852ea703a2867f2d9448a4ad0`. The unchanged project checker accepted it in 104.270 seconds. [Proof](proofs/oeis-a154285.R1.H1.lean) · [Checker receipt](RECEIPT.md) · [Independent result review](OFFICIAL-CLEAN-HEAD-REVIEW.json)
+
+Zhi-Wei Sun states the corresponding universal conjecture in *Mixed Sums of Primes and Other Terms*, version 3 dated January 29, 2009, Conjecture 3.3(i), page 9. Remark 3.4 reports that McNeil had verified the first assertions of the relevant conjectures through 10¹². The OEIS entry separately reports a computation through 1.5 × 10⁸. This catalog proof formalizes the previously known range through 300. The reduction assigns the tail above 300 to H2. [Sun’s paper, page 9](https://arxiv.org/pdf/0901.3075#page=9) · [OEIS A154285](https://oeis.org/A154285) · [Registered reduction](reductions/oeis-a154285.R1.lean)
+
+The historical eligibility receipt records the main and coordination revisions available before acquisition. The subsequent confirmed claim at revision 589 is bound in the pinned inputs. [Preflight](PREFLIGHT.json) · [Pins](PINS.json) · [Independent arithmetic](SOURCE-AND-MATHEMATICS.json)

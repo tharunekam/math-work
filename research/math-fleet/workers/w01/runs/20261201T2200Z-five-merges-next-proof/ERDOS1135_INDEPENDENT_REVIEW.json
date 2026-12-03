@@ -1,0 +1,148 @@
+{
+  "schema": "exact_source_mathematical_review_v1",
+  "reviewer": "proof_recovery_review",
+  "created_at_utc": "2026-12-01T21:51:39.378070+00:00",
+  "target": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3",
+  "proof_sha256": "43a6934e744fda4c464939c51f24314743b45e516ece2f61c7bbf9935e1899ea",
+  "proof_bytes": 4966,
+  "decision": "MATHEMATICAL_AND_EXACT_SOURCE_REVIEW_PASS_READY_FOR_CURRENT_CHECKER",
+  "scope": "For n>2048 in the13 listed residue classes modulo256, exhibit k with Collatz shortcut iterate<T input and number of odd steps at most total descent. Exact registered H3 only; no Collatz parent closure.",
+  "argument_checks": [
+    {
+      "item": "Affine iterate identity",
+      "finding": "Uses the existing ParityDensity.lift_word theorem from the pinned registered R2 ancestor. Coefficient is3^s and hence odd; no new assumption or axiom introduced."
+    },
+    {
+      "item": "Strict block slope",
+      "finding": "The certificate gives slope\u22642^K. Descent forces k>0. If3^s\u00b72^(K-k)=2^K, positive cancellation gives3^s=2^k, contradicting odd versus even parity. Thus slope\u22642^K-1."
+    },
+    {
+      "item": "Quantitative gap",
+      "finding": "For n=2^Kq+r, the affine identity, slope gap\u22651 and representative descent\u22651 imply T^k(n)+q+1\u2264n."
+    },
+    {
+      "item": "Finite certificate",
+      "finding": "Independently checked all13 residue classes using exact integer arithmetic; each has k\u22648 and the required representative descent and slope bound. Lean source proves the same bounded statement using decide+kernel."
+    },
+    {
+      "item": "Odd-step budget",
+      "finding": "n>2048 implies q=floor(n/256)\u22658. The odd-step count\u2264k\u22648\u2264q+1\u2264n-T^k(n). Thus both target conjuncts hold for all n in the admitted residue classes."
+    },
+    {
+      "item": "Literal target binding",
+      "finding": "Exactly one OMA.solution declaration names the unmodified registered H3. The additional n mod4=3 hypothesis is harmless and not needed beyond residue membership. All proof inputs are ordinary previous registered theorems or kernel arithmetic."
+    },
+    {
+      "item": "Attribution and scope",
+      "finding": "Preserves credit to ubuwaits for lift_word and dogaozden for residue decomposition, and identifies finite certificate reuse from sibling R1. No independent literature theorem or full parent-solution claim."
+    }
+  ],
+  "finite_residue_witnesses": [
+    {
+      "r": 7,
+      "k": 7,
+      "odd_steps": 4,
+      "iterate": 5,
+      "block_affine_slope": 162,
+      "block_slope_gap": 94
+    },
+    {
+      "r": 15,
+      "k": 7,
+      "odd_steps": 4,
+      "iterate": 10,
+      "block_affine_slope": 162,
+      "block_slope_gap": 94
+    },
+    {
+      "r": 39,
+      "k": 8,
+      "odd_steps": 5,
+      "iterate": 38,
+      "block_affine_slope": 243,
+      "block_slope_gap": 13
+    },
+    {
+      "r": 59,
+      "k": 7,
+      "odd_steps": 4,
+      "iterate": 38,
+      "block_affine_slope": 162,
+      "block_slope_gap": 94
+    },
+    {
+      "r": 79,
+      "k": 8,
+      "odd_steps": 5,
+      "iterate": 76,
+      "block_affine_slope": 243,
+      "block_slope_gap": 13
+    },
+    {
+      "r": 95,
+      "k": 8,
+      "odd_steps": 5,
+      "iterate": 91,
+      "block_affine_slope": 243,
+      "block_slope_gap": 13
+    },
+    {
+      "r": 123,
+      "k": 8,
+      "odd_steps": 5,
+      "iterate": 118,
+      "block_affine_slope": 243,
+      "block_slope_gap": 13
+    },
+    {
+      "r": 135,
+      "k": 7,
+      "odd_steps": 4,
+      "iterate": 86,
+      "block_affine_slope": 162,
+      "block_slope_gap": 94
+    },
+    {
+      "r": 143,
+      "k": 7,
+      "odd_steps": 4,
+      "iterate": 91,
+      "block_affine_slope": 162,
+      "block_slope_gap": 94
+    },
+    {
+      "r": 175,
+      "k": 8,
+      "odd_steps": 5,
+      "iterate": 167,
+      "block_affine_slope": 243,
+      "block_slope_gap": 13
+    },
+    {
+      "r": 187,
+      "k": 7,
+      "odd_steps": 4,
+      "iterate": 119,
+      "block_affine_slope": 162,
+      "block_slope_gap": 94
+    },
+    {
+      "r": 199,
+      "k": 8,
+      "odd_steps": 5,
+      "iterate": 190,
+      "block_affine_slope": 243,
+      "block_slope_gap": 13
+    },
+    {
+      "r": 219,
+      "k": 8,
+      "odd_steps": 5,
+      "iterate": 209,
+      "block_affine_slope": 243,
+      "block_slope_gap": 13
+    }
+  ],
+  "compile_status": "Not compiled in this review; original frozen candidate/raw receipt unavailable. Fresh legitimate current checker still required.",
+  "dependencies_manifest": "ERDOS1135_DEPENDENCY_MANIFEST.json"
+}

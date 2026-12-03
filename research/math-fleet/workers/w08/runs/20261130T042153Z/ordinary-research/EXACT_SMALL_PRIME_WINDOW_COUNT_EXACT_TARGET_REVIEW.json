@@ -1,0 +1,93 @@
+{
+  "status": "PASS_independent_universal_mathematical_and_source_review_not_Lean",
+  "reviewer": "/root/exact_target",
+  "reviewed_note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/EXACT_SMALL_PRIME_WINDOW_COUNT.md",
+    "sha256": "2596a9d7673e7e7f0015ead81dd80e8f06e732ca80b7c34ff6ed83e64475ba3c",
+    "bytes": 8848
+  },
+  "reviewed_script": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/exact_small_prime_window_counts.py",
+    "sha256": "f0e31f9daf16a426a8634c58fce051e327275106775e06b56b5b49329298ec1f",
+    "bytes": 7941
+  },
+  "author_integer_output": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/EXACT_SMALL_PRIME_WINDOW_COUNTS.json",
+    "sha256": "07a75f4f246a421803f0e23d78f48cdc12260934d73af06bee4a9dbf584a4d87",
+    "bytes": 12469
+  },
+  "independent_root_integer_audit": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/EXACT_WINDOW_COUNTS_ROOT_REVIEW.json",
+    "sha256": "220a55860dee137989a038be0768853459a3a9c60e3bb80c0b4fd12174f9f8f5",
+    "bytes": 11708
+  },
+  "independent_root_script": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/check_exact_window_counts_root.py",
+    "sha256": "f33901cb8fdbed1bea88aefd986b75bf9ed99eafdd7be81526bf86ca616d9d5f",
+    "bytes": 6324
+  },
+  "frozen_companion_note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_BOUND.md",
+    "sha256": "030e3e1fe91b521e6de77f264c6e7125b6d0b0823e3951893051f1ace570b95b",
+    "bytes": 14165
+  },
+  "mathematical_checks": {
+    "incoming_carry_identity": "For a>=1 the outgoing carry at position a is floor((2*q+b)/p^a)-2*floor(q/p^a), in {0,1}. Changing b from 0 to 1 adds exactly the indicator p^a divides 2*q+1. Summing gives K=V_p(q)+b*v_p(2*q+1), with no extra top carry and K(0)=0.",
+    "exhaustive_residue_partition": "P=p^e0>=L. The residues r>=L have no window term divisible by P; residues j<L have exactly the term n-j divisible by P. The two classes are disjoint and exhaustive.",
+    "low_cost_exact": "For r>=L each positive r-i lies below P, so adding P*q preserves its p valuation. The full cost is v_p(r!)-v_p((r-L)!). The corrected block identity then gives exactly the threshold in formula (3), including quotient zero.",
+    "high_cost_exact": "For j<L and e=v_p(n-j)>=e0, every nonzero difference j-i has absolute value <P<=p^e. Thus all other valuations equal v_p(abs(j-i)), giving cost e+v_p(j!)+v_p((L-1-j)!).",
+    "high_quotient_bijection": "The unit condition p does not divide q makes e exact and excludes zero. n=p^e*q+j is then at least P>=L. The residue fixes j, exact valuation fixes e, and n fixes q, so formula (5) has no overlap; the inclusive upper bound is floor((X-j)/p^e).",
+    "boundary_carry_retained": "The factor floor(2*j/p^e) or floor(2*r/P) is in {0,1} and is passed to the histogram without assuming it vanishes.",
+    "bounded_digit_DP": "The code processes digits most-significant first so tightness is ordinary prefix tightness. It guesses the top outgoing carry, propagates carry constraints backwards, and finally requires the specified bottom incoming carry. A fixed digit string and bottom state determine a unique forward carry chain, so exactly one guessed chain survives. The histogram adds each outgoing carry once.",
+    "histogram_zero_and_unit_cases": "Fixed padding adds no outgoing carry. Q=0 uses one zero digit; b=1 still emits no carry. The unit flag bans only a zero lowest digit, excluding zero and all multiples of p. Thresholds<=0 give zero; thresholds above digit length count every admissible quotient.",
+    "cross_prime_scope": "Every fixed-prime summand is exact, but endpoints failing multiple primes are counted repeatedly by the cross-prime sum. Its capped sum is therefore only a union upper bound.",
+    "transfer_and_old_bound": "The checked governor inheritance covers p>=L, leaving p<L. Subtracting the small-prime union budget from G_L bounds successful windows below. Each exact local count is bounded by the prior corresponding cube estimate, so U_L<=Q_L. No governor lower bound or endpoint follows from these upper bounds alone.",
+    "edge_cases": "L=1, P=L, r or j at either endpoint, q=0 in the low class, empty high quotient ranges, nonpositive thresholds, and near-cutoff carry one are all covered by the same bijections."
+  },
+  "numeric_provenance": {
+    "all_28_author_local_records_match_independent_root_records": true,
+    "all_4_exact_sums_caps_and_printed_ratios_checked": true,
+    "all_4_new_bounds_at_most_frozen_joint_cube_bounds": true,
+    "audit_case_counts_match_code_iteration_domains": {
+      "bounded_histogram_cases": 320,
+      "direct_carry_and_corrected_Legendre_comparisons": 15082,
+      "exact_local_window_count_cases": 448,
+      "direct_whole_window_Legendre_comparisons": 311648
+    },
+    "scripts_hash_bound_to_output": true,
+    "broad_endpoint_scans_repeated_by_this_review": false,
+    "new_numerical_audit_claimed": false
+  },
+  "certificates": [
+    {
+      "height": 1000000000000,
+      "exact_local_union_bound": 778064909241,
+      "joint_cube_bound": 999999999982,
+      "relative_bound_decimal_diagnostic": "0.778064909255"
+    },
+    {
+      "height": 1000000000000000000000000,
+      "exact_local_union_bound": 2689742020246560320169,
+      "joint_cube_bound": 25254349355183441487321,
+      "relative_bound_decimal_diagnostic": "0.00268974202025"
+    },
+    {
+      "height": 1000000000000000000000000000000000000000000000000,
+      "exact_local_union_bound": 11841705474448313555548545545342515171661,
+      "joint_cube_bound": 122133941329012669158223386301334921831775,
+      "relative_bound_decimal_diagnostic": "1.18417054744e-08"
+    },
+    {
+      "height": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "exact_local_union_bound": 1162867663941457964289229806526330656548043347314142378189756394494958040857577,
+      "joint_cube_bound": 26067839991806562729231121645792693816708598522058342951213837596604794603136270,
+      "relative_bound_decimal_diagnostic": "1.16286766394e-18"
+    }
+  ],
+  "blocking_findings": [],
+  "source_changes_requested": [],
+  "compiler_invoked": false,
+  "catalog_closure_claimed": false,
+  "endpoint_existence_claimed": false,
+  "scope": "Exact ordinary fixed-prime failure counting and a cross-prime union upper bound; the simultaneous governor-run lower bound remains unsupplied."
+}

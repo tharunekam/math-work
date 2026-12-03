@@ -1,0 +1,182 @@
+{
+  "target_scope": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1, independent w05 diagnostic review for w04.",
+  "hosted_result": {
+    "repo": "tharunekam/open-math-agents",
+    "head": "a6c662a4ab4827faf6bb90d9157ebcaf84792472",
+    "workflow_run_id": 46358126333,
+    "job_id": 141646898537,
+    "job_reported_conclusion": "success",
+    "original_smoke_source": "HostedKernelLratSmoke.lean",
+    "original_source_git_blob": "8a73eb81faee5f0516c198f7b195c03e64c09415",
+    "original_source_sha256": "9fad9cae10bf2d56d83de815f526bf763a7729d2a6149fda25912fd670381274",
+    "smoke_lean_process_exit": 1,
+    "error_line": 13,
+    "error": "Decidable equality on LRAT.check certificate cnf and true reduced to a match with an unevaluated checker result. The compiler did not determine true or false. Its error-recovered theorem printed sorryAx.",
+    "control": {
+      "passes": true,
+      "wall_seconds": 11.42,
+      "rss_kib": 7638528,
+      "statement_requires_215_cut_evidence_fields": true
+    },
+    "optimized_cut82": {
+      "passes": true,
+      "wall_seconds": 25.44,
+      "rss_kib": 9957644,
+      "fuel": 218,
+      "heap_index": 3309
+    },
+    "direct_cut82": {
+      "passes": true,
+      "wall_seconds": 14.49,
+      "rss_kib": 8823336,
+      "direct_depth": 32,
+      "initial_tape_index": 0
+    },
+    "whole_formula": {
+      "solver_exit": 20,
+      "solver_elapsed_seconds": 111.742,
+      "binary_LRAT_bytes": 398595561,
+      "binary_LRAT_sha256": "45fc063928fc33d2df0fc2f21ff1e5807e45303d2edc65da66227643370c874f",
+      "kernel_verified": false,
+      "compressed_workflow_artifact_bytes": 186236198,
+      "downloaded_artifact": false
+    }
+  },
+  "diagnosis": {
+    "data": "Original input contains the opposite unit clauses on zero-based Std.Sat variable 0. CNF.convertLRAT shifts it to DIMACS 1 and prepends a dummy slot. The original input clause IDs 1,2 and empty-clause ID 3 are valid and unchanged.",
+    "first_obstruction": "CNF.relabelFin branches on existence of a variable. Its imported Decidable instance is explicitly @[no_expose] in Std/Sat/CNF/Basic.lean. The correction supplies the variable-0 occurrence as a proof and rewrites the conditional with dif_pos.",
+    "separate_hash_dependency": "DefaultClause.ofArray normalizes literals via a HashMap. Its bucket index uses USize; the platform word width comes from opaque System.Platform.getNumBits, with a proof that it is 32 or 64. The repair proves the one-entry map contents using HashMap lookup, insertion and list laws. It makes no platform-width assumption. The original log itself did not identify the later hash step as an independent failure.",
+    "checker": "After the formula conversion is established, the same ordinary Std.Tactic.BVDecide.LRAT.check_sound converts proof of the checker premise into cnf.Unsat. No custom checker or native evaluation axiom is used."
+  },
+  "local_corrected_result": {
+    "source": "KernelLratSmokeFixed.lean",
+    "sha256": "52ef0b17bc0bcba4efc7a1f1189170c17ed38096fc1bd9b9c69bfd26c10281c9",
+    "source_bytes": 3046,
+    "lean_version": "4.33.1",
+    "imports": [
+      "Std.Tactic.BVDecide.LRAT.Checker",
+      "Std.Data.HashMap.Lemmas",
+      "Lean"
+    ],
+    "exit": 0,
+    "wall_seconds": 2.017,
+    "peak_process_wait4_rss_kib": 1582640,
+    "theorem": "Green14LratProbe.contradictoryUnits",
+    "source_clause_identifiers": [
+      1,
+      2
+    ],
+    "certificate": ".addEmpty 3 #[1, 2]",
+    "axioms_for_generic_singleton_and_main_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked_on_hosted_workflow": false,
+    "resource_and_command_file": "fix-batch4.json",
+    "axiom_log": "fix-batch4.log",
+    "axiom_log_sha256": "8e94ecb81df57e3929632b1cfb3201e3aa6151add3a1343db2bb13050217b1b9"
+  },
+  "limits": [
+    "The single-literal conversion lemma is generic in the variable bound, point and polarity. The source-CNF lift proof specializes to these two clauses.",
+    "The concrete certificate uses one empty-clause addition. The local smoke does not certify multi-literal input normalization, learned nonempty addRup actions, either cut82 LRAT stream, or the whole Green14 LRAT certificate.",
+    "A separate hosted direct-replay proof already checks cut82. The hosted original LRAT smoke still fails at the pinned commit. The corrected source was checked locally only."
+  ],
+  "source_pins": {
+    "Std/Sat/CNF/Basic.lean": {
+      "line_ranges": [
+        [
+          143,
+          149
+        ],
+        [
+          174,
+          176
+        ]
+      ],
+      "git_blob_sha1": "3ec666c4346637c52df9687c505f1d60be6812f7",
+      "sha256": "3a7adef51325558e2529fdab9cacf6ddd2aa991ca501e8e945d9bd6eaeec4228"
+    },
+    "Std/Sat/CNF/RelabelFin.lean": {
+      "line_ranges": [
+        [
+          114,
+          124
+        ]
+      ],
+      "git_blob_sha1": "d0406e008a07bc19729ad13ac7fbe25e5f6670f1",
+      "sha256": "9595e9dbf121f6af79af0e5754220249527ea7e4d6323f6525708ab31a0bc70f"
+    },
+    "Std/Tactic/BVDecide/LRAT/Internal/Convert.lean": {
+      "line_ranges": [
+        [
+          25,
+          31
+        ],
+        [
+          82,
+          93
+        ]
+      ],
+      "git_blob_sha1": "11b302583ed871b6cd60bd726186bc979d8015b3",
+      "sha256": "3a97ec679871dd4d8aa9ff12f9002ba23edbcda3054433ae928be407b581364a"
+    },
+    "Std/Tactic/BVDecide/LRAT/Internal/Clause.lean": {
+      "line_ranges": [
+        [
+          141,
+          153
+        ],
+        [
+          162,
+          168
+        ]
+      ],
+      "git_blob_sha1": "9913df6b2d9ada6fad9f6f6d973595ac50b3c776",
+      "sha256": "c1693496fd1da36b340595f26f250237267e389b3c19e3450dae729e370ab385"
+    },
+    "Std/Data/DHashMap/Internal/Index.lean": {
+      "line_ranges": [
+        [
+          40,
+          53
+        ]
+      ],
+      "git_blob_sha1": "9db685587bb7539e77fdb743165153060f3ae74a",
+      "sha256": "1306a77117e7c8528cd67729147355b63537d6ece7761bd6d223d834cd999f42"
+    },
+    "Init/Prelude.lean": {
+      "line_ranges": [
+        [
+          2294,
+          2315
+        ]
+      ],
+      "git_blob_sha1": "11abbc2c3c4fe6ade835ad3ab6c241385f25f918",
+      "sha256": "56de5780adc4358372fa9cfac270a70f2d03fd4f213a373aea4365483b31a544"
+    },
+    "Std/Tactic/BVDecide/LRAT/Checker.lean": {
+      "line_ranges": [
+        [
+          30,
+          47
+        ]
+      ],
+      "git_blob_sha1": "93883d7ca4304220c8c59acbbc50e6a3b6c4bb8f",
+      "sha256": "60f639df2cef44af474e85887857fd9ececac652cbfd8eed493ce08a72e9693d"
+    },
+    "Std/Tactic/BVDecide/LRAT/Internal/CompactLRATChecker.lean": {
+      "line_ranges": [
+        [
+          27,
+          46
+        ]
+      ],
+      "git_blob_sha1": "29ed31774ba19d3fe44dcf43de3aa15017d5777f",
+      "sha256": "3cd27b63554c823066be6d9d8e2bd7fffd673916e60a6658d9382a3bdd7d5892"
+    }
+  },
+  "hosted_read_only_summary": "hosted-sources.json",
+  "hosted_summary_sha256": "3efc6005dc859111f180dd4c83815e79f94f5a7f2667c68ae7b1b17302f655a4",
+  "remote_changes": false
+}

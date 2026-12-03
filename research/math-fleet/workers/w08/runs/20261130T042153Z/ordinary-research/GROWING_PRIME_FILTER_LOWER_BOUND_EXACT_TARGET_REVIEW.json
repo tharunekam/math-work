@@ -1,0 +1,52 @@
+{
+  "status": "PASS_independent_exact_source_universal_mathematical_review_not_Lean",
+  "reviewer": "/root/exact_target",
+  "reviewed_note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GROWING_PRIME_FILTER_LOWER_BOUND.md",
+    "sha256": "27a95dedda899e62aaba4374cd62ee5a3dc2b4053c5225fd46e4f8991c00826c",
+    "bytes": 9538
+  },
+  "frozen_dependencies": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GENERAL_FINITE_PRIME_FILTER_SHARPNESS.md",
+      "sha256": "40cb61e550efe589cd5baa9a0cfb7f56e6e38cf85898dcd39a1cabef0d23608a",
+      "bytes": 16445
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_BOUND.md",
+      "sha256": "030e3e1fe91b521e6de77f264c6e7125b6d0b0823e3951893051f1ace570b95b",
+      "bytes": 14165
+    }
+  ],
+  "prior_general_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/GENERAL_FINITE_PRIME_FILTER_SHARPNESS_EXACT_TARGET_REVIEW.json",
+    "sha256": "f700ea67abcad4bab7bfb6997223dd094711aff694eb7aa80e55a349ab549500",
+    "bytes": 7155
+  },
+  "mathematical_checks": {
+    "base_constants_are_uniform_in_later_parameters": "The base family H_{L,p} depends only on L,p. Its positive cube lower bound can be fixed with c_{L,p}>0 and d_{L,p} before choosing any modulus, residue or cutoff; reducing c to at most1 is harmless.",
+    "bounded_period": "For M>=2 coprime to p, a unit has positive order at most the number of units, hence at most M-1. Equivalently two of the first M unit powers coincide. The constructions may choose this bounded period rather than an arbitrary multiple.",
+    "both_penalties_bounded_by_M_squared": "At odd p, B=1+T*(M-1)<=1+(M-1)^2<=M^2. At p=2, a nontrivial coprime modulus is odd and B=(T+1)*(M-1)<=M*(M-1)<=M^2. Modulus1 uses B=0. Thus the bound is uniform over both branches and all residues.",
+    "uniform_height_gate": "Taking d=floor(log_p(X+1))-M^2 and requiring d>=d_{L,p} guarantees that the injected integers are below p^(d+B)<=X+1 and hence at most X. The cube lower bound then yields (c/lambda)*lambda^(-M^2)*(X+1)^sigma, independently of M and the residue.",
+    "varying_modulus_consequence": "If M(X)^2=o(log X), the chosen input exponent tends to infinity and meets the fixed threshold eventually. The explicit penalty has logarithm o(log X), giving X^(sigma_p-o(1)) points uniformly over any prescribed residue a(X). This does not substitute a varying parameter into an unspecified Theta constant.",
+    "coarse_full_power_constant": "The note deliberately uses C_L as the product of the full forcing powers at all primes r<=L. It may include p in this upper constant while excluding p from the actual modulus. Every large prime r>L has forcing exponent1, so M_Y<=C_L*P(Y) is valid; the possible double-counting of small primes only enlarges the upper bound.",
+    "elementary_primorial_bound": "Every prime m<r<=2m appears exactly once in (2m)! and not in m!, so their coprime product divides binom(2m,m)<=4^m. For Y>=2 choose Y<=2^k<2Y. Multiplying over m=1,2,...,2^(k-1) along powers of two gives P(Y)<=4^(2^k-1)<16^Y. All dyadic endpoints, including the prime2, are covered.",
+    "growing_cutoff_and_maximum": "For sufficiently large X the maximum with2 in Y(X) is inactive. Then 2*Y(X)*log16<=one_half*log(log X), so 16^(2Y(X))<=sqrt(log X). The note does not incorrectly assert this inequality while the maximum is active.",
+    "modulus_size_and_height_threshold": "M_Y^2<=C_L^2*sqrt(log X)=o(log X). Consequently floor(log_p(X+1))-M_Y^2 tends to infinity, so the previously fixed height threshold holds for every sufficiently large X.",
+    "selected_test_implications": "At each height, the uniform injection is applied directly to the actual modulus M_{Y(X)} and residue-1. The resulting H endpoints pass every selected individual test and all selected non-p whole-window tests, while retaining their p-window failure. No fixed-set limiting theorem is used with a concealed changing constant.",
+    "explicit_lower_loss": "Since lambda>1, lambda^(-M_Y^2)>=exp(-C_L^2*log(lambda)*sqrt(log X)). Replacing (X+1)^sigma by X^sigma gives exactly the stated lower bound. Its logarithmic loss divided by log X tends to zero.",
+    "maximizing_prime_and_matching_upper_bound": "A single fixed prime p_*<L attaining sigma_L supplies the lower count for R_L. The unrestricted B_L upper bound is independent of the filter and gives O(X^sigma_L). The lower bound tends to infinity, so log R_L is defined eventually and the displayed logarithmic sandwich proves the limit.",
+    "endpoint_cutoff_corollary": "Y is nondecreasing on X>=3. For every L<=n<=X, passing the height cutoff Y(X) implies passing the endpoint cutoff Y(n). The latter residual count is therefore between R_L(X) and B_L(X), proving the same exponent without changing the failure-prime restriction.",
+    "scope": "The result is a logarithmic exponent and explicit stretched-exponential lower loss, not a uniform positive Theta constant. Failures remain restricted to primes below L; primes above the slowly growing cutoff remain uncontrolled. No full governor run, aligned R4 endpoint, original-priority claim, Lean verdict or catalog closure follows."
+  },
+  "blocking_findings": [],
+  "source_changes_requested": [],
+  "new_numerical_scan_performed": false,
+  "numerical_audit_needed_for_universal_proof": false,
+  "compiler_invoked": false,
+  "formal_helper_count_changed": false,
+  "all_prime_governor_claimed": false,
+  "R4_endpoint_claimed": false,
+  "catalog_closure_claimed": false,
+  "original_priority_claimed": false
+}

@@ -1,0 +1,39 @@
+A235334InertDescent.lean:20:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+A235334Review.normalize : ∀ (n : ℕ),
+  3 < n →
+    (∀ (a b : ℕ), 0 < a → 0 < b → a * b = n → IsSquare (a + b)) →
+      ∃ u, 2 ≤ u ∧ n + 1 = 4 * u ^ 4 ∧ n = (2 * u ^ 2 - 1) * (2 * u ^ 2 + 1)
+'A235334Review.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+A235334Review.squarefree : ∀ (n : ℕ), 0 < n → (∀ (a b : ℕ), 0 < a → 0 < b → a * b = n → IsSquare (a + b)) → Squarefree n
+'A235334Review.squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+A235334InertDescent.lean:274:54: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+A235334InertDescent.lean:274:84: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+A235334InertDescent.lean:274:54: warning: Unused tactic linter: `exact_mod_cast hprime.prime` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+A235334InertDescent.lean:274:84: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+A235334InertDescent.lean:297:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+A235334Review.largerPrimeOfInertPart : ∀ (D k : ℕ),
+  0 < D →
+    0 < k →
+      k ≤ D →
+        (∀ (p : ℕ), Nat.Prime p → p ∣ D → p = 2 ∨ p % 4 = 3) →
+          Nat.Prime (2 * (D * k) ^ 2 - 1) →
+            (∀ (a b : ℕ), 0 < a → 0 < b → a * b = (2 * (D * k) ^ 2 - 1) * (2 * (D * k) ^ 2 + 1) → IsSquare (a + b)) →
+              Nat.Prime (2 * (D * k) ^ 2 + 1)
+'A235334Review.largerPrimeOfInertPart' depends on axioms: [propext, Classical.choice, Quot.sound]

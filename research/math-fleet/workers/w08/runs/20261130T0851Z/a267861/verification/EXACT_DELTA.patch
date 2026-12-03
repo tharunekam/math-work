@@ -1,0 +1,48 @@
+--- w08_finite_verification/verify_request.py
++++ a267861_verification/verify_request.py
+@@ -10,6 +10,7 @@
+ TARGETS = {
+     "oeis-a352632.R1.H1": ("reductions/oeis-a352632.R1.lean", "f8a26420753fc635e55fd4b6b9b8883dc77386f6"),
+     "oeis-a343411.R1.H1": ("reductions/oeis-a343411.R1.lean", "0976990df6febd83f3b25b0c43973fa130f4d99a"),
++    "oeis-a267861.R1.H1": ("reductions/oeis-a267861.R1.lean", "4d38beda0ec0541fc844319e9b2cdffd5c7787d3"),
+ }
+ VERIFIER_COMMIT = "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8"
+ VERIFIER_SHA256 = "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c"
+--- finite_runtime_audit/verify_artifact.py
++++ a267861_verification/verify_artifact.py
+@@ -19,6 +19,7 @@
+ TARGETS = {
+     "oeis-a352632.R1.H1": ("reductions/oeis-a352632.R1.lean", "f8a26420753fc635e55fd4b6b9b8883dc77386f6", "OMA.R_oeis_a352632_R1.H1", "OMAReductions.R_oeis_a352632_R1"),
+     "oeis-a343411.R1.H1": ("reductions/oeis-a343411.R1.lean", "0976990df6febd83f3b25b0c43973fa130f4d99a", "OMA.R_oeis_a343411_R1.H1", "OMAReductions.R_oeis_a343411_R1"),
++    "oeis-a267861.R1.H1": ("reductions/oeis-a267861.R1.lean", "4d38beda0ec0541fc844319e9b2cdffd5c7787d3", "OMA.R_oeis_a267861_R1.H1", "OMAReductions.R_oeis_a267861_R1"),
+ }
+ CHECKER_HASHES = {
+     "tools/check.sh": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+@@ -96,7 +97,7 @@
+     expected_raw = args.expected.read_bytes()
+     expected = read_json(expected_raw)
+     target = expected["target_id"]
+-    require(target in TARGETS, "target is outside the two-entry allowlist")
++    require(target in TARGETS, "target is outside the target allowlist")
+     reduction, reduction_blob, lean_target, module = TARGETS[target]
+     for key, length in {
+         "source_commit_S": 40, "workflow_commit_W": 40, "proof_sha256": 64,
+--- finite_pr_acceptance_audit/verify_pr_artifact.py
++++ a267861_verification/verify_pr_artifact.py
+@@ -13,6 +13,7 @@
+ TARGETS = {
+     "oeis-a352632.R1.H1": ("OMA.R_oeis_a352632_R1.H1", "OMAReductions.R_oeis_a352632_R1", "reductions/oeis-a352632.R1.lean"),
+     "oeis-a343411.R1.H1": ("OMA.R_oeis_a343411_R1.H1", "OMAReductions.R_oeis_a343411_R1", "reductions/oeis-a343411.R1.lean"),
++    "oeis-a267861.R1.H1": ("OMA.R_oeis_a267861_R1.H1", "OMAReductions.R_oeis_a267861_R1", "reductions/oeis-a267861.R1.lean"),
+ }
+ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+ 
+@@ -58,7 +59,7 @@
+     expected_raw = args.expected.read_bytes()
+     e = js(expected_raw)
+     target = e["target_id"]
+-    need(target in TARGETS, "target outside the two-target allowlist")
++    need(target in TARGETS, "target outside the target allowlist")
+     lean_target, module, reduction = TARGETS[target]
+     for key, count in (("source_commit_S", 40), ("proof_sha256", 64), ("proof_git_blob", 40)):
+         need(isinstance(e.get(key), str) and re.fullmatch(r"[0-9a-f]{" + str(count) + "}", e[key]), "invalid " + key)

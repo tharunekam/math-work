@@ -1,0 +1,30 @@
+MathFleetW03Helper_w03-weighted-divisor-parity-714d8435802e.lean:93:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  M / u
+in the target expression
+  ↑M / ↑u * A u + ↑M / (↑p * ↑u) * A u = (↑p + 1) * (↑M / (↑p * ↑u) * A u)
+
+M p : ℕ
+A : ℕ → ℤ
+hM : 0 < M
+hp : Nat.Prime p
+hpM : p ∣ M
+hzero : ∀ d ∈ M.divisors, p ^ 2 ∣ d → A d = 0
+hpair : ∀ u ∈ M.divisors, ¬p ∣ u → A (p * u) = A u
+S : Finset ℕ := {u ∈ M.divisors | ¬p ∣ u}
+T : Finset ℕ := Finset.image (fun u => p * u) S
+f : ℕ → ℤ := fun d => ↑(M / d) * A d
+hSmem : ∀ {u : ℕ}, u ∈ S → u ∈ M.divisors ∧ ¬p ∣ u
+hmul : ∀ {u : ℕ}, u ∈ S → p * u ∣ M
+hTsub : T ⊆ M.divisors
+hdisj : Disjoint S T
+hsub : S ∪ T ⊆ M.divisors
+hcover : ∑ d ∈ S ∪ T, f d = ∑ d ∈ M.divisors, f d
+hsumT : ∑ d ∈ T, f d = ∑ u ∈ S, f (p * u)
+hquot : ∀ {u : ℕ}, u ∈ S → M / u = p * (M / (p * u))
+u : ℕ
+hu : u ∈ S
+⊢ ↑M / ↑u * A u + ↑M / (↑p * ↑u) * A u = (↑p + 1) * (↑M / (↑p * ↑u) * A u)
+'A086811Review.weighted_divisor_pairing' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'A086811Review.weighted_divisor_sum_even' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MathFleetW03Guard.weighted_divisor_pairing' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MathFleetW03Guard.weighted_divisor_sum_even' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

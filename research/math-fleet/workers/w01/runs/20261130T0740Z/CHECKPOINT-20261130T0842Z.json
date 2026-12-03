@@ -1,0 +1,215 @@
+{
+  "schema": "w01-append-only-finite-checkpoint-v1",
+  "created_at": "2026-11-30T08:43:17Z",
+  "source_state_commit": "22e9978330ffdf62d400f077648e426592d554d8",
+  "source_state_blob": "90c0f5406d1e7c64fcce4ce51404618f8987a284",
+  "changed_fields": [
+    "updated_at",
+    "status",
+    "active_target",
+    "next_action",
+    "current_work",
+    "current_run_completed_checks",
+    "current_run_summary",
+    "next_run_candidate",
+    "current_control_snapshot"
+  ],
+  "prior_state_values": {
+    "updated_at": "2026-11-30T08:01:21Z",
+    "status": "finite_h1_research_checks_accepted_clean_head_checks_pending",
+    "active_target": "oeis-a276825.R1.H1",
+    "next_action": "Observe run46377365420 and authenticate its actual clean-head checks for candidates 16df41548b5241cecba4692285280ae25ff8825b and c8e1b5557cb93e20fa0bf603a8346e275356be5f. For the leased A276825 H1, record exact-head official evidence and independent review, perform authorize_publish with fresh CAS/readback and duplicate lookup, then open one clean proof PR and monitor its exact-head normal checks. Reconcile acceptance only after merge evidence. Release A276825 before taking the separately assigned A387940 target and applying the same gates. Keep w07/Erdos1052 unchanged and preserve both unrestricted parents as unresolved.",
+    "current_work": {
+      "target": "oeis-a276825.R1.H1",
+      "worker_generation": 10,
+      "target_generation": 1,
+      "stage": "clean_head_official_check_pending",
+      "proof_sha256": "ceed66c316ecdde85c3bee7f6c17236c50c9d8da95a5d2cce80dd411cb2c9541",
+      "candidate_head": "16df41548b5241cecba4692285280ae25ff8825b",
+      "candidate_base": "7ebd31f312e008e4ab3c633acc6b36d22688cd82",
+      "checkpoint": "research/math-fleet/workers/w01/runs/20261130T0740Z/CHECKPOINT-20261130T075957Z.json",
+      "research_evidence_commit": "06cfb655be3dd58012caf40d305017e121236954",
+      "next_assigned_target": {
+        "id": "oeis-a387940.R1.H1",
+        "assignment": "w01",
+        "exact_target_lease_held": false,
+        "candidate_head": "c8e1b5557cb93e20fa0bf603a8346e275356be5f",
+        "proof_sha256": "f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed"
+      },
+      "parent_closed": false,
+      "verification_run": {
+        "run_id": 46377365420,
+        "workflow_head": "2ba6683aebd81582744e2661d31dcabba4070193",
+        "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46377365420",
+        "status_at_controller_observation": "queued",
+        "conclusion": null,
+        "scope": "Actual clean-head workflow queued; not a failed proof or an observed compiler result."
+      }
+    },
+    "current_run_completed_checks": [
+      {
+        "target": "oeis-a276825.R1.H1",
+        "proof_path": "proofs/oeis-a276825.R1.H1.lean",
+        "proof_sha256": "ceed66c316ecdde85c3bee7f6c17236c50c9d8da95a5d2cce80dd411cb2c9541",
+        "proof_git_blob": "a33eca91bb8a46d095b87cf9fac96df0cdc03cf8",
+        "research_source_commit": "29295efc39dfda3a54f5508f48629fef2c1f7b51",
+        "research_check_run": 46373481396,
+        "research_checker_exit_code": 0,
+        "research_elapsed_seconds": 22.668,
+        "research_official_checker_accepted": true,
+        "kernel_checked": true,
+        "actual_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "artifact_id": 15354894530,
+        "artifact_sha256": "bb1a770a4df6b28008ca016a6ac40dd3a0fa04270a74f813751cfbfff38bb106",
+        "independent_actual_artifact_review": "pass",
+        "evidence_url": "https://github.com/tharunekam/open-math-agents/blob/06cfb655be3dd58012caf40d305017e121236954/research/green14-cbv-review/reviews/continuation/46373481396/oeis-a276825.R1.H1/independent_audit.json",
+        "clean_candidate_head": "16df41548b5241cecba4692285280ae25ff8825b",
+        "clean_candidate_base": "7ebd31f312e008e4ab3c633acc6b36d22688cd82",
+        "clean_head_checker_accepted": false,
+        "normal_pr_accepted": false,
+        "submitted": false,
+        "merged": false,
+        "parent_closed": false,
+        "scope": "Existing H1 for n<=300: every n>1 is a positive cube x^3 plus positive P with at most two prime factors counted with multiplicity. P=1 is allowed. H2 remains separate.",
+        "clean_head_workflow_run": 46377365420
+      },
+      {
+        "target": "oeis-a387940.R1.H1",
+        "proof_path": "proofs/oeis-a387940.R1.H1.lean",
+        "proof_sha256": "f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed",
+        "proof_git_blob": "1799f2ba93a4924dd2aba1c24caeeac78bf83b70",
+        "research_source_commit": "e76a477a28e5f3180e0da953c58d078f2ee756d8",
+        "research_check_run": 46375358125,
+        "research_checker_exit_code": 0,
+        "research_elapsed_seconds": 40.456,
+        "research_official_checker_accepted": true,
+        "kernel_checked": true,
+        "actual_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "artifact_id": 15356811304,
+        "artifact_sha256": "195953becf8d0223d068be3a4a07b962f687396843303ef55aee7c3d69fc20cf",
+        "independent_actual_artifact_review": "pass",
+        "evidence_url": "https://github.com/tharunekam/open-math-agents/blob/06cfb655be3dd58012caf40d305017e121236954/research/green14-cbv-review/reviews/continuation/46375358125/INDEPENDENT_REVIEW.json",
+        "clean_candidate_head": "c8e1b5557cb93e20fa0bf603a8346e275356be5f",
+        "clean_candidate_base": "7ebd31f312e008e4ab3c633acc6b36d22688cd82",
+        "clean_head_checker_accepted": false,
+        "normal_pr_accepted": false,
+        "submitted": false,
+        "merged": false,
+        "parent_closed": false,
+        "scope": "Existing H1 for 1<=n<=300: an explicit squarefree semiprime k makes n^2+k a square. Existence only; no minimality or n>300 result.",
+        "clean_head_workflow_run": 46377365420
+      }
+    ],
+    "current_run_summary": {
+      "research_head_checker_acceptances": 2,
+      "clean_head_checker_acceptances": 0,
+      "normal_selected_repository_checks_accepted": 0,
+      "selected_repository_prs_created": 0,
+      "selected_repository_prs_merged": 0,
+      "full_parent_conjectures_solved": 0,
+      "scope_migration_applied": true,
+      "explicit_unleased_target_assignments": 2,
+      "exact_target_leases_held": 1
+    },
+    "next_run_candidate": null
+  },
+  "acceptance_receipts": {
+    "pr62": {
+      "target": "oeis-a276825.R1.H1",
+      "parent": "9292e98d33a73374f341e5b0bf94990f0f6340b8",
+      "commit": "7b32418c6ceb465ddb262e1a33cac6ed4add88df",
+      "readback_head": "7b32418c6ceb465ddb262e1a33cac6ed4add88df",
+      "expected_blob": "ec1d960ec14acababc9182e8f070ce656432cb7e",
+      "readback_blob": "ec1d960ec14acababc9182e8f070ce656432cb7e",
+      "readback_stage": "accepted",
+      "revision": 460,
+      "action": {
+        "op": "observe_acceptance",
+        "now": "2026-11-30T08:38:25Z",
+        "worker": "w01",
+        "run_id": "w01-finite-continuation-20261130T0740Z",
+        "worker_generation": 10,
+        "target": "oeis-a390799.R1.H1",
+        "target_generation": 1,
+        "observed_target": "oeis-a276825.R1.H1",
+        "official_ci": {
+          "conclusion": "success",
+          "head_sha": "16df41548b5241cecba4692285280ae25ff8825b",
+          "proof_sha256": "ceed66c316ecdde85c3bee7f6c17236c50c9d8da95a5d2cce80dd411cb2c9541",
+          "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46379313689"
+        },
+        "merge": {
+          "pr_url": "https://github.com/tharunekam/open-math-agents/pull/62",
+          "head_sha": "16df41548b5241cecba4692285280ae25ff8825b",
+          "proof_sha256": "ceed66c316ecdde85c3bee7f6c17236c50c9d8da95a5d2cce80dd411cb2c9541",
+          "path": "proofs/oeis-a276825.R1.H1.lean",
+          "merged": true,
+          "merge_commit_sha": "8a95228c01bfece5b4f3cc7b4dd32aa6aae57751"
+        }
+      },
+      "update": {
+        "success": true
+      }
+    },
+    "pr80": {
+      "target": "oeis-a387940.R1.H1",
+      "parent": "7b32418c6ceb465ddb262e1a33cac6ed4add88df",
+      "commit": "452813bc555fc962645f382f567ecea6f77285f2",
+      "readback_head": "452813bc555fc962645f382f567ecea6f77285f2",
+      "expected_blob": "4e2ed0e3a65b52a4569a7fa1691ccad21077a3ab",
+      "readback_blob": "4e2ed0e3a65b52a4569a7fa1691ccad21077a3ab",
+      "readback_stage": "accepted",
+      "revision": 461,
+      "action": {
+        "op": "observe_acceptance",
+        "now": "2026-11-30T08:38:36Z",
+        "worker": "w01",
+        "run_id": "w01-finite-continuation-20261130T0740Z",
+        "worker_generation": 10,
+        "target": "oeis-a390799.R1.H1",
+        "target_generation": 1,
+        "observed_target": "oeis-a387940.R1.H1",
+        "official_ci": {
+          "conclusion": "success",
+          "head_sha": "c8e1b5557cb93e20fa0bf603a8346e275356be5f",
+          "proof_sha256": "f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed",
+          "run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46379929892"
+        },
+        "merge": {
+          "pr_url": "https://github.com/tharunekam/open-math-agents/pull/80",
+          "head_sha": "c8e1b5557cb93e20fa0bf603a8346e275356be5f",
+          "proof_sha256": "f0f1d74bd6ecb8f352fc8962c57ef871d36dd6e95881cc6230d73f76afb60bed",
+          "path": "proofs/oeis-a387940.R1.H1.lean",
+          "merged": true,
+          "merge_commit_sha": "941546d0ff53d5016dc43a100c059b22d7c3891e"
+        }
+      },
+      "update": {
+        "success": true
+      }
+    }
+  },
+  "active_candidate": {
+    "id": "oeis-a390799.R1.H1",
+    "path": "proofs/oeis-a390799.R1.H1.lean",
+    "base": "8a95228c01bfece5b4f3cc7b4dd32aa6aae57751",
+    "base_tree": "df52161fc678cbc9d1f4d9dc2ddf1070a681b059",
+    "head": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
+    "tree": "64ffafbefc5233452f443b42eaa0c8ed88bb3df6",
+    "branch": "proof-diagnostics/finite-a390799-0658e3a7",
+    "proof_sha256": "0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e",
+    "blob": "3dfdfc9d76798c91afe333d7fe6e9fbb40cce390",
+    "bytes": 464
+  },
+  "green56_evidence_commit": "62ff5341df4866041055a49094a2dc9fdd6ab325",
+  "all_other_state_fields_preserved": true,
+  "counts_scope": "Only this active run: two finite exact H1 proofs accepted; no full parent closure."
+}

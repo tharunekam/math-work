@@ -1,0 +1,134 @@
+{
+  "status": "independent_source_and_semantic_audit",
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_evidence": [
+    {
+      "file": "src/Lean/Elab/Tactic/AsAuxLemma.lean",
+      "blob": "72f043d96f183d528e71f354dcb99c5eb478b02b",
+      "lines": [
+        18,
+        27
+      ],
+      "reason": "The standard tactic runs a sub-tactic to completion, closes the current proof with mkAuxTheorem and assigns the resulting expression to the original metavariable.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/AsAuxLemma.lean#L18"
+    },
+    {
+      "file": "src/Lean/Meta/Closure.lean",
+      "blob": "d5c6d4bf86de09eb83908509cbc19b387f8cdc38",
+      "lines": [
+        454,
+        460
+      ],
+      "reason": "mkAuxTheorem abstracts the relevant local context, calls mkAuxLemma and returns a constant applied to any needed arguments.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Closure.lean#L454"
+    },
+    {
+      "file": "src/Lean/Meta/Tactic/AuxLemma.lean",
+      "blob": "fc8a5bf2eb0b47579eb98ce755152d5fc70cc810",
+      "lines": [
+        43,
+        79
+      ],
+      "reason": "A safe proposition gets a checked theorem declaration. A cache keyed by type, scope and declaration settings can reuse an existing checked auxiliary.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Tactic/AuxLemma.lean#L43"
+    },
+    {
+      "file": "src/Lean/Elab/Tactic/Decide.lean",
+      "blob": "929dd0a01dc12e7df21860ef791f6a2cf2a038c0",
+      "lines": [
+        104,
+        118
+      ],
+      "reason": "The +kernel branch already performs synchronous mkAuxLemma and returns the checked constant.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/Decide.lean#L104"
+    },
+    {
+      "file": "src/kernel/environment.cpp",
+      "blob": "8e302240ad0a6394bad8e1b4125f63aff4b54a53",
+      "lines": [
+        192,
+        208
+      ],
+      "reason": "Adding a checked theorem creates a local kernel type checker and checks its value against its declaration type.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/kernel/environment.cpp#L192"
+    },
+    {
+      "file": "src/kernel/type_checker.cpp",
+      "blob": "0fae62c2c1a52390cabaa047a3671c77f713bd50",
+      "lines": [
+        1278,
+        1297
+      ],
+      "reason": "The environment-based checker owns a fresh checker state and deletes it on destruction.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/kernel/type_checker.cpp#L1278"
+    },
+    {
+      "file": "src/kernel/type_checker.h",
+      "blob": "0625c7cddc20df3667129c28fffd11bd76c35497",
+      "lines": [
+        27,
+        43
+      ],
+      "reason": "WHNF, inferred types, unfolding and definitional-equality caches are members of the per-checker state.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/kernel/type_checker.h#L27"
+    },
+    {
+      "file": "src/kernel/type_checker.cpp",
+      "blob": "0fae62c2c1a52390cabaa047a3671c77f713bd50",
+      "lines": [
+        101,
+        122
+      ],
+      "reason": "Checking a reference to a declared constant instantiates its stored type.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/kernel/type_checker.cpp#L101"
+    },
+    {
+      "file": "src/kernel/declaration.h",
+      "blob": "09d98501fa7a4f599c1149294c62f7662cc98512",
+      "lines": [
+        465,
+        468
+      ],
+      "reason": "The kernel distinguishes theorem from opaque declaration; a theorem has an available value even when allow_opaque is false.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/kernel/declaration.h#L465"
+    },
+    {
+      "file": "src/Lean/Util/CollectAxioms.lean",
+      "blob": "dc9897059a4463dfd143a2b3f8fbb4f4a3c3f154",
+      "lines": [
+        39,
+        62
+      ],
+      "reason": "Axiom collection traverses actually used constants, including local theorem types and proof bodies, with visited caching.",
+      "link": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/CollectAxioms.lean#L39"
+    }
+  ],
+  "fragments": {
+    "checker": {
+      "path": "progress/resume-20261130T0402/green112-independent/CheckPath.lean.inc",
+      "sha256": "769a96da05e1441b988e0467b497b9fb44c78d2961361221f8ae6dd382aea687"
+    },
+    "generic_soundness": {
+      "path": "progress/resume-20261130T0402/green112-foundation-review/paths/CoverSound.lean.inc",
+      "sha256": "5f9814eea48335f1b0cdab474750469e9b0706ad1fddaf84aa3d7fd91f8abae2"
+    }
+  },
+  "cover_review": {
+    "fuel_zero": "checkPath returns false on every index. There is an index zero in Fin (2^d).",
+    "split_depth_zero": "At nonzero fuel, checkPath returns exactly the original check with that fuel; previously proved check_sound applies.",
+    "unknown": "No successful Boolean can be returned.",
+    "conflict": "The previously proved Action.Sound returns False for a realizing compatible coloring.",
+    "forced": "Consume one unit of fuel, preserve split-depth, full path and heap index; choose_compatible passes the same coloring to the child.",
+    "split": "Every k in Fin (2^d) has a red/even preimage 2*k and a nonred/odd preimage 2*k+1 below 2^(d+1). Integer division by 2 recovers k and branch choice pairs correctly with heap indices 2*i+1 and 2*i+2.",
+    "target": "cover_sound produces the original Closed s with the same arbitrary coloring, red/blue impossibility assumptions and Compatible premise."
+  },
+  "operational_conclusions": [
+    "Each closed path equality proved by decide +kernel is already a separately checked theorem. as_aux_lemma may reuse it if the closure has the same type; otherwise it can add a lightweight wrapper.",
+    "The final parent can use checked constants by type. The ordinary axiom audit still traverses local proof terms syntactically, without running the Boolean checker solely for the axiom traversal.",
+    "Separate kernel checker states limit the scope of WHNF caches. The global environment and auxiliary type cache retain declarations. Per-goal splitting need not reduce operating-system-level RSS or wall time.",
+    "Splitting rejoins existing proof objects but can recompute common forced and branch prefixes across the path goals; fin_cases plus synchronous decide +kernel does not promise parallel execution."
+  ],
+  "lint_artifact": "LINT-CAPACITY.json",
+  "compiled_whole_candidate": false
+}

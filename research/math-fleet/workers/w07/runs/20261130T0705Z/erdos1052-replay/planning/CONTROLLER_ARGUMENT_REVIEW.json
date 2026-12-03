@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "target_id": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+  "reviewer": "controller mathematical reviewer",
+  "status": "ordinary_argument_reviewed_not_Lean_authorship",
+  "source_reduction_blob": "39c3b79102e2499a996e5e54c6b69e6782e95088",
+  "source_handoff_sha256": "2fbcaf6434b0b5e54df147ec055a42230a9091c98c502e7d057d4119ef471cc2",
+  "notation": {
+    "A": "product over S of (p+1)",
+    "B": "product over S of p",
+    "F": "prime factors of x that do not divide D",
+    "balance": "x*A=D*B"
+  },
+  "proof_steps": [
+    {
+      "name": "support inclusion",
+      "argument": "If r belongs to F, r is prime and divides x, hence divides D*B by balance. Since r does not divide D, primality gives r divides B. Some prime p in S is divisible by r, forcing r=p. Thus F is a subset of S, with no equality assertion."
+    },
+    {
+      "name": "largest prime avoids shifted product",
+      "argument": "For nonempty S choose q=max(S). Every p in S is an odd prime, so 2 divides p+1. If q divides p+1, coprimality of 2 and q gives 2*q divides p+1. Positivity then implies 2*q<=p+1<=q+1, contradicting q>2. Therefore q does not divide A."
+    },
+    {
+      "name": "pivot identification",
+      "argument": "q divides B and hence D*B=x*A. Primality and q not dividing A force q to divide x. Since x>0 and q does not divide D, q belongs to F. Combined with F subset S and maximality, sup(F)=q."
+    },
+    {
+      "name": "exact update and erased balance",
+      "argument": "Write z=x/q. Since q divides x, x=q*z. With T=S.erase q and A1,B1 the corresponding products, cancellation of positive q in q*z*(q+1)*A1=D*q*B1 gives z*(q+1)*A1=D*B1. The new numerator y=x+z=z*(q+1) therefore satisfies y*A1=D*B1. Since x>0, z>0 and x<y. Remaining primes are strictly below q, so the updated state is (y,q) and satisfies the induction hypotheses."
+    },
+    {
+      "name": "empty support and fixed point",
+      "argument": "For S empty, balance gives x=D. Every prime factor of D divides D, so F is empty and pivot is zero. The advance map fixes (D,L) for every L; all iterates have first coordinate D. There is no natural j<0."
+    },
+    {
+      "name": "strict initial deficit from induction",
+      "argument": "Induction on T gives y<=D without product comparison. If T.card=0, use eventual equality at iteration0. If T.card>0, use strict-before-completion at iteration0. Combining x<y<=D gives x<D."
+    },
+    {
+      "name": "iterate and cardinal step",
+      "argument": "S.card=T.card+1. The unprimed iterate_succ_apply identity rewrites the (n+1)st state from (x,L) as the nth state from (y,q). For k>=S.card use eventual equality on T; for j<S.card split j=0 (strict initial deficit) or j=n+1 (strict induction bound n<T.card)."
+    }
+  ],
+  "edge_cases": [
+    "Empty support and arbitrary threshold L are covered by the fixed-point argument.",
+    "D=0 needs no added exclusion: the original positivity and balance hypotheses already rule out any instance.",
+    "Natural division is used only after proving q divides x; no floor-division approximation occurs.",
+    "The filtered support can be a strict subset of S, for example x=5, D=8, S={3,5}.",
+    "Multiplicities of prime factors of x need no separate hypothesis; exact balance is preserved after removing one support member."
+  ],
+  "preferred_formal_plan": {
+    "induction": "Finset.eraseInduction, subject to the separately source-verified API map",
+    "strict_product_inequality_required": false,
+    "iterate_orientation": "Function.iterate_succ_apply: f^[n.succ] x = f^[n] (f x)"
+  },
+  "example": {
+    "D": 8,
+    "x": 5,
+    "L": 6,
+    "S": [
+      3,
+      5
+    ],
+    "balance_both_sides": 120,
+    "states": [
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "pivots": [
+      5,
+      3,
+      0
+    ],
+    "fixed_after": 2
+  },
+  "target_lease_held_at_review": false,
+  "Lean_proof_authored": false,
+  "kernel_checked": false,
+  "parent_closed": false,
+  "remaining_parent_hypothesis": "H3"
+}

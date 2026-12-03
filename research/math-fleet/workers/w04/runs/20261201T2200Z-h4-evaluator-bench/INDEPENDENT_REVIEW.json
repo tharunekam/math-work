@@ -1,0 +1,115 @@
+{
+  "schema": "green14_h4_helper_source_math_review_v1",
+  "reviewer": "proof_recovery_review",
+  "created_at_utc": "2026-12-01T21:53:52.328659+00:00",
+  "decision": "ALL_FOUR_SOURCE_MATHEMATICS_AND_SCOPE_REVIEWS_PASS_READY_FOR_LEGITIMATE_HELPER_CHECK",
+  "original_source_sha256": "701af16c1e8b11d6714bcb875174f8c555810b0ee3a4ce376eda0c18e2096046",
+  "original_target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "review_scope": "One precisely identified descendant of original state s118_1025, used only to benchmark proof-producing evaluation methods. This is not a proof of full H4.",
+  "foundation_comparison": "Original board218 computational foundation, coloring predicates, compatibility invariant, check_sound, splitClosed and forceClosed copied exactly after namespace/privacy changes and extensionally identical15-entry List.toArray syntax adaptation.",
+  "original_state_ancestry_nodes": 11,
+  "additional_transitions": [
+    {
+      "transition": "choose",
+      "point": 100,
+      "original_action": "split"
+    },
+    {
+      "transition": "choose",
+      "point": 87,
+      "original_action": "split"
+    },
+    {
+      "transition": "choose",
+      "point": 99,
+      "original_action": "split"
+    },
+    {
+      "transition": "choose",
+      "point": 121,
+      "original_action": "split"
+    },
+    {
+      "transition": "choose",
+      "point": 70,
+      "original_action": "split"
+    }
+  ],
+  "all_six_snapshot_fields": "Exactly equal to independently reconstructed original-state ancestry plus five recorded choose steps.",
+  "bounded_independent_replay": {
+    "actions": 1427,
+    "splits": 299,
+    "forced": 828,
+    "leaves": 300,
+    "maximum_relative_depth": 20
+  },
+  "full_search_replayed": false,
+  "snapshot_equality_transport": {
+    "decision": "PASS",
+    "argument": "snapshot_eq has type snapshot=benchmarkState and is independently proved with decide+kernel. Transporting Closed snapshot along this equality yields Closed benchmarkState. The external guard explicitly mentions benchmarkState."
+  },
+  "fast_literal_next_action_soundness": {
+    "decision": "PASS_PENDING_LEAN_ELABORATION",
+    "valid_row_case": "The unchanged hits lemma supplies a red q still present in the progression. An empty remaining mask contradicts that bit; a singleton remaining mask forces readPoint remaining=q by pointBit and positive stride cancellation. This establishes HasRed at the forced point.",
+    "other_cases": "Split/unknown actions have Sound=True. Invalid rows return unknown, which cannot cause a true check result and therefore cannot certify a false closure.",
+    "algorithm_equivalence_limit": "The direct action may return unknown where the old invalid-row fallback split; this does not weaken generic soundness. All1427 actions in this exact benchmark have valid selected rows, so its traversal and costs agree with the original algorithm.",
+    "lean_review": "Binder inference, conjunction projections, equality orientation, pointBit rewriting, positive cancellation and final HasRed transport reviewed. Actual compiler must still validate elaboration."
+  },
+  "syntax_adaptation": "Fifteen original Array numerals are unchanged; List literal followed by toArray expresses the same data and conforms to existing helper parser.",
+  "kernel_trust": "No source axioms, sorry, native_decide or unsafe additions. Kernel, Literal, FastLiteral use decide+kernel; Cbv changes the leaf tactic only to decide_cbv. Each still requires the existing helper guard and full axiom audit, and no check is yet claimed accepted.",
+  "variants": [
+    {
+      "name": "Kernel",
+      "source_path": "/workspace/scratch/42f613ad6d55/work/new_proof/benchmarks/Kernel.lean",
+      "proof_sha256": "d2a58bb3e5d3c99d8245fccdb04f630e6f8d8b12bdc9f130ac4ae0533f058bfe",
+      "proof_bytes": 43176,
+      "guard_path": "/workspace/scratch/42f613ad6d55/work/new_proof/benchmarks/Kernel.guard.lean",
+      "guard_sha256": "af6d3233443cbcedacd6df880b4bf99239695edaceb9f092e0084f7399f8a4d1",
+      "declaration_name": "Green14H4BenchKernel.leaf",
+      "guard_name": "Green14H4BenchKernelAudit.leaf",
+      "foundation": "Original computational and soundness foundation preserved.",
+      "exact_literal_state_match": false,
+      "scope_guard": "PASS: explicit original coloring obstruction at exactly benchmarkState; not a literal-state-only or weakened guard."
+    },
+    {
+      "name": "Cbv",
+      "source_path": "/workspace/scratch/42f613ad6d55/work/new_proof/benchmarks/Cbv.lean",
+      "proof_sha256": "16d262e8d2f21cf83777a11b9010d2b52d746d542994edd6119ad52fcda4f6b2",
+      "proof_bytes": 43166,
+      "guard_path": "/workspace/scratch/42f613ad6d55/work/new_proof/benchmarks/Cbv.guard.lean",
+      "guard_sha256": "af31909e5a88f36d155166c584aba3f3d497ad1994d806d263a9b624fde13927",
+      "declaration_name": "Green14H4BenchCbv.leaf",
+      "guard_name": "Green14H4BenchCbvAudit.leaf",
+      "foundation": "Original computational and soundness foundation preserved.",
+      "exact_literal_state_match": false,
+      "scope_guard": "PASS: explicit original coloring obstruction at exactly benchmarkState; not a literal-state-only or weakened guard."
+    },
+    {
+      "name": "Literal",
+      "source_path": "/workspace/scratch/42f613ad6d55/work/new_proof/benchmarks/Literal.lean",
+      "proof_sha256": "951129ef10acfa8efee8782d755f9cf3fa9a02e9bb1d81be73eabc876f044b7a",
+      "proof_bytes": 47616,
+      "guard_path": "/workspace/scratch/42f613ad6d55/work/new_proof/benchmarks/Literal.guard.lean",
+      "guard_sha256": "ab4b7eb21a6b7a825a3363b91a7364a206706ddc99fa1d3254c3a5971f99ea75",
+      "declaration_name": "Green14H4BenchLiteral.leaf",
+      "guard_name": "Green14H4BenchLiteralAudit.leaf",
+      "foundation": "Original computational and soundness foundation preserved.",
+      "exact_literal_state_match": true,
+      "scope_guard": "PASS: explicit original coloring obstruction at exactly benchmarkState; not a literal-state-only or weakened guard."
+    },
+    {
+      "name": "FastLiteral",
+      "source_path": "/workspace/scratch/42f613ad6d55/work/new_proof/benchmarks/FastLiteral.lean",
+      "proof_sha256": "aeff7c52e89633329449c45ed3edfe9c67dca2ca113829c4bb4fabfef9428c7d",
+      "proof_bytes": 48468,
+      "guard_path": "/workspace/scratch/42f613ad6d55/work/new_proof/benchmarks/FastLiteral.guard.lean",
+      "guard_sha256": "2caf5a33b3711073c717c56f06d762a102aaf80218da8a169e96e36724d3db9d",
+      "declaration_name": "Green14H4BenchFastLiteral.leaf",
+      "guard_name": "Green14H4BenchFastLiteralAudit.leaf",
+      "foundation": "Original computational and soundness foundation preserved except independently reviewed nextAction and nextAction_sound replacement.",
+      "exact_literal_state_match": true,
+      "scope_guard": "PASS: explicit original coloring obstruction at exactly benchmarkState; not a literal-state-only or weakened guard."
+    }
+  ],
+  "hosted_check_status": "Not run in this independent review; existing adapter policy preflight is separate work/runtime/H4_HELPER_POLICY_PREFLIGHT.json."
+}

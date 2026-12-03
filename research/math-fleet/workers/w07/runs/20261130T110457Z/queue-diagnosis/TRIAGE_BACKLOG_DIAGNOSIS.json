@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "status": "BOUNDED_READ_ONLY_DIAGNOSIS_COMPLETE",
+  "repository": "tharunekam/open-math-agents",
+  "observed_at_utc": "2026-11-30 11:49:54 UTC",
+  "reviewer": "github_triage",
+  "runs": [
+    {
+      "run_id": 46408674897,
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46408674897",
+      "event": "workflow_dispatch",
+      "head_sha": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+      "head_branch": "main",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_started_at": "2026-11-30T11:22:07Z",
+      "workflow_path": ".github/workflows/backlog.yml",
+      "jobs": [
+        {
+          "job_id": 141813558081,
+          "name": "merge",
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-11-30T11:22:22Z",
+          "completed_at": null,
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "active_steps": [
+            {
+              "number": 3,
+              "name": "Verdicts and backlog, in a loop",
+              "started_at": "2026-11-30T11:22:48Z"
+            }
+          ],
+          "setup_and_checkout_completed": true
+        }
+      ],
+      "event_head_sources": {
+        "workflow": {
+          "sha256": "bd382fdd54c8cb7d3f927df48825a90bcc843cbf711eb171bd757269fad3a933",
+          "git_blob": "b91ef307706baf934a02872bbece170477037015",
+          "bytes": 2100
+        },
+        "merger_loop": {
+          "sha256": "8931dd48f1a6edd314b91c8ce6668362aab724793418ad8abc6cd1f683490e60",
+          "git_blob": "888bbf01839f457008cdadf90c31e6bbc30fb261",
+          "bytes": 62023
+        },
+        "workflow_url": "https://github.com/tharunekam/open-math-agents/blob/0359fcdc807047ee0eda3b5c83418506e3ac8874/.github/workflows/backlog.yml",
+        "merger_loop_url": "https://github.com/tharunekam/open-math-agents/blob/0359fcdc807047ee0eda3b5c83418506e3ac8874/tools/merger_loop.sh"
+      }
+    },
+    {
+      "run_id": 46368792654,
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46368792654",
+      "event": "schedule",
+      "head_sha": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+      "head_branch": "main",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_started_at": "2026-11-30T06:46:50Z",
+      "workflow_path": ".github/workflows/backlog.yml",
+      "jobs": [
+        {
+          "job_id": 141680564195,
+          "name": "merge",
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-11-30T06:46:53Z",
+          "completed_at": null,
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "active_steps": [
+            {
+              "number": 3,
+              "name": "Verdicts and backlog, in a loop",
+              "started_at": "2026-11-30T06:47:18Z"
+            }
+          ],
+          "setup_and_checkout_completed": true
+        }
+      ],
+      "event_head_sources": {
+        "workflow": {
+          "sha256": "bd382fdd54c8cb7d3f927df48825a90bcc843cbf711eb171bd757269fad3a933",
+          "git_blob": "b91ef307706baf934a02872bbece170477037015",
+          "bytes": 2100
+        },
+        "merger_loop": {
+          "sha256": "8931dd48f1a6edd314b91c8ce6668362aab724793418ad8abc6cd1f683490e60",
+          "git_blob": "888bbf01839f457008cdadf90c31e6bbc30fb261",
+          "bytes": 62023
+        },
+        "workflow_url": "https://github.com/tharunekam/open-math-agents/blob/5f6ad4f06bff89441b747a758069a716ffaac40e/.github/workflows/backlog.yml",
+        "merger_loop_url": "https://github.com/tharunekam/open-math-agents/blob/5f6ad4f06bff89441b747a758069a716ffaac40e/tools/merger_loop.sh"
+      }
+    }
+  ],
+  "observed": [
+    "Both named runs have in-progress merge jobs with successful setup/checkout and an active merger-loop step.",
+    "Both event-head workflow definitions and merger-loop source files have identical raw hashes.",
+    "Each workflow uses ubuntu-latest, a 355-minute job timeout, and no workflow concurrency group."
+  ],
+  "source_behavior": {
+    "purpose": "Long-lived verdict/backlog merger service; active polling and bookkeeping with waits, not a dedicated Lean compilation step.",
+    "schedule": "Every 20 minutes plus workflow_dispatch.",
+    "default_loop_seconds": 20400,
+    "workflow_timeout_minutes": 355,
+    "standby_acceptance_seconds": 4500,
+    "standby_sleep_seconds": 60,
+    "default_standby_end_slack_seconds": 300,
+    "job_start_deadline_cap": true,
+    "main_refresh_interval_seconds": 120,
+    "self_reload_on_source_change": true,
+    "checkout_ref": "main"
+  },
+  "inferences": [
+    {
+      "claim": "The 11:22 successor's start fits the deliberate standby window of the 06:46 predecessor.",
+      "basis": "The older run's default 340-minute duration plus 300-second standby slack leaves about 69 minutes at the new job start, below the 75-minute threshold.",
+      "certainty": "Consistent with source and metadata; actual live branch not observed."
+    },
+    {
+      "claim": "These two jobs plausibly occupy two runner allocations while the service polls or waits.",
+      "basis": "Both jobs have actually begun and remain in_progress after setup, each with its own active step.",
+      "certainty": "Runner occupancy is supported; account quota exhaustion or causal blocking of w07 is not established."
+    }
+  ],
+  "limitations": [
+    "Workflow checkout follows moving main, and the loop can refresh/re-exec itself. Event-head source hashes therefore do not certify the exact live script revision at every instant.",
+    "No job logs were requested; the active standby/processing/API-wait branch is not directly known.",
+    "The current account/repository runner quota and scheduling cause are not exposed by these bounded reads. A comment mentioning a slot count is not treated as a verified capacity limit.",
+    "No prediction that w07 will start at a particular time is made.",
+    "No unrelated repository, account/admin API, secret value, cancellation, rerun or modification was accessed/performed."
+  ],
+  "reads": {
+    "run_metadata": 2,
+    "job_metadata": 2,
+    "exact_event_head_workflows": 2,
+    "exact_event_head_merger_scripts": 2,
+    "broad_queue_scan": false,
+    "job_log_download": false
+  },
+  "conclusion": "The lengthy in-progress status is compatible with an intentional merger/standby service. The selected evidence does not demonstrate a hung proof compiler or identify the definitive cause of the w07 queue."
+}

@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "worker_id": "w01",
+  "updated_at": "2026-12-01T22:11:15Z",
+  "status": "erdos1135_exact_clean_head_officially_checked_ready_for_submission",
+  "active_run": {
+    "run_id": "recovery-w01-20261201T124312-c71ceb04",
+    "worker_generation": 13,
+    "target_generation": 1,
+    "started_at": "2026-12-01T12:43:12.522896Z"
+  },
+  "active_target": "mo-138313",
+  "control_branch": "research/math-fleet-control",
+  "research_branch": "research/math-fleet/w01",
+  "seed": {
+    "worker_id": "w01",
+    "preference": "Analysis and weighted sums",
+    "seed_target_id": "Green65.green_65.variants.prime_minus_one.R1.H2",
+    "default_owner_verified": "w01",
+    "seed_kind": "helper_verification",
+    "live_availability_verified": false,
+    "external_claim_held": false,
+    "first_action": "Read the 20261130T0003Z reviews and exclusions, then refresh exact-file PR18378, pending reduction PR110759, live claims and source revisions. Reuse existing Abel verification and accepted H1 weight analysis; do not reconstruct them.",
+    "required_output": "A material proof/review/research artifact with exact scope, checked evidence where available, committed checkpoint, and concrete next action; status-only scans are insufficient when useful work remains.",
+    "caveats": [
+      "Full H2 was parked pending external work; no new exact-target claim is authorized merely by this seed.",
+      "Earlier Green65 artifact upload was uncertain; do not search unattached Library files.",
+      "Do not call the conditional Abel helper a proof of Green65."
+    ],
+    "eligibility": "excluded_open_exact_file_competitor_18378; live closure and claims inconclusive"
+  },
+  "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
+  "evidence": {
+    "new_exact_proofs_accepted": 0,
+    "new_submissions": 0,
+    "helper": "green65/AbelPrefix.lean",
+    "finite_cases": {
+      "identity": 39929,
+      "active_jump": 39929,
+      "capped": 194104
+    },
+    "lean_compiled": true,
+    "official_checker": false,
+    "axiom_audit": true,
+    "independent_review": true,
+    "external_claim": false,
+    "helper_scope": "three finite Abel helper theorems only; prior w10 verification of repaired exact bytes",
+    "helper_proof_sha256": "c096ed0c0bec6cf80219df3e160e1bed89f707972c9bb0b43d327cb1f2b76282",
+    "helper_blob_sha": "59468fa5ed7a7abd078874656dcc62c3b1040637",
+    "original_parser_failure_blob": "9710170d967416acf21d0c98fe6429c28d466901",
+    "review_commit": "48c9a872c6ae257ac221dc5ff87a87557dfbe67c",
+    "new_draft": "green65/ZeroSupportDraft.lean",
+    "new_draft_kernel_check": "kernel_checked_unchanged_three_helpers_by_w10",
+    "new_draft_review": "independent_source_and_kernel_review_pass_at_identical_bytes",
+    "live_availability": "seed excluded; proposed children unmerged; live claims and AGY lookup inconclusive",
+    "new_draft_sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
+    "current_run_new_kernel_checks": 0,
+    "current_run_new_official_checks": 0,
+    "current_run_reviews": [
+      "research/math-fleet/workers/w01/runs/20261130T0303Z/EVIDENCE.json",
+      "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md"
+    ],
+    "source_review_scope": "Existing real-part Fourier integration and precise source-definition correspondence; no new exact-target proof",
+    "accepted_weight_dependency": {
+      "target": "Green65.green_65.variants.prime_minus_one.R1.H1",
+      "pr": 47444,
+      "blob_sha": "d01cd2f74757c9140d34e9615e16c7c048cfc4db",
+      "fresh_kernel_check": false
+    },
+    "eliminated_subtasks": [
+      "Proving pole analyticOrderAt=0 for the exact primitive-character sum: 1 is not a zero index.",
+      "Rebuilding finite character support: Mathlib already supplies DirichletCharacter.fintype.",
+      "Rebuilding Proposition12.1 weight analysis: merged upstream H1 supplies it.",
+      "Separate real-valuedness proof of LambdaSharp solely for the H2 Fourier error bound: use the reviewed two-frequency symmetrization; formal integration still required."
+    ],
+    "realpart_integration": {
+      "result": "Frequency-uniform complex Fourier bound transfers to Re(error) with the same constant via eta and -eta; no separate reality lemma is required solely for this step.",
+      "stage": "research",
+      "review": "research/math-fleet/workers/w01/runs/20261130T0031Z/realpart-review/REVIEW.json",
+      "reviewed_pending_proof_sha256": "22a1fcdbc13ab8929e386fd2b5b248b0f773624779287c8a75fdc74d3fd36f55",
+      "formalized": false
+    },
+    "zero_support_handoff": {
+      "stage": "kernel_checked",
+      "source_sha256": "379cf71c65fb39773532395d19a22b201dab99cd561722b60d015d86caded0d2",
+      "source_blob": "73be1796ad90db08637a154c37ff6474979f8fb1",
+      "review": "https://github.com/tharunekam/open-math-agents/blob/281dbeb2099a3c1db8b582b20607402a065d7d05/research/math-fleet/workers/w10/reviews/20261130/continuations/w01-zero-support/VERIFICATION.json",
+      "scope": "three unchanged research helpers, prior independent guarded check exit 0; no exact H2 or parent closure",
+      "lean": "4.33.1",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "recompiled": false
+    },
+    "rotation_handoff": {
+      "target": "oeis-a398769.R1.H2.R1.H1",
+      "stage": "research",
+      "source_review": "https://github.com/tharunekam/open-math-agents/blob/281dbeb2099a3c1db8b582b20607402a065d7d05/research/math-fleet/workers/w10/reviews/20261130/continuations/w09-rotation/source-review.json",
+      "reviewed_source_sha256": "0b0ddd9c078d34c05132bee75d40e528eac6afc175a68d3a398ebe7a01dd882a",
+      "pr": 116397,
+      "head": "7f3844b03bc2cda33b6323db786e47c014289d02",
+      "state": "open_unmerged",
+      "restart": "prerequisite merged then reconcile prior saved Lean child, exact eligibility; no duplicate formalization"
+    },
+    "bhp_source_transfer": {
+      "id": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "stage": "research",
+      "path": "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md",
+      "ordinary_consequence": true,
+      "analytic_input_verified": false
+    },
+    "bhp_shorter_exponent_source_audit": {
+      "stage": "research",
+      "target": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "path": "research/math-fleet/workers/w01/runs/20261130T044707Z/BHP_SOURCE_AUDIT.md",
+      "sha256": "92208967a00fc5c65340b720a031155a4104e2fb4aeb144320963045533971a4",
+      "source_main": "83d0efa3378f257e3661bac0f1294fbb21569c6c",
+      "reduction_blob": "945460178d1ff7392be9766048fe906f6a5c1b8c",
+      "rendered_BHP_pages": [
+        533,
+        557,
+        562
+      ],
+      "source_sign_correction": "nonstrict >=; previous c=3/100 unaffected",
+      "alternative": "Li arXiv:2308.04458v8 Theorem 2 conditional shorter-exponent transfer c=169/24000",
+      "analytic_premise_kernel_checked": false,
+      "independent_new_review": false
+    }
+  },
+  "next_action": "Record official_checked for exact clean head7442df1680e180f6dc0bfd08cef6f9ffca916257 and proof43a6934e, refresh exact availability and main, authorize canonical publication with current fences, open the one-file PR, and follow actual normal CI/merge. Do not count the Collatz parent closed. The actual artifact and two independent reviews are preserved in this checkpoint.",
+  "last_run": {
+    "run_id": "w01-controller-review-20261130T0701Z",
+    "worker_generation": 9,
+    "target_generation": 2,
+    "status": "completed_exact_h1_closeout",
+    "completed_at": "2026-11-30T07:28:00Z",
+    "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+    "proof_sha256": "d7f0fb23af15cf3c80dc03de661054856a62d6e9caeac1b96514f9e1b8f894b2",
+    "pr": 30,
+    "merge_commit": "9b070864d45f608dd5f3a25c4c9df7e217fbebbe",
+    "normal_check_run": 46372486349,
+    "parent_closed": false,
+    "new_lean_reruns": 0,
+    "report": "research/math-fleet/workers/w01/runs/20261130T0701Z/CLOSEOUT.json"
+  },
+  "previous_run": {
+    "run_id": "w01-research-1eec2733-986e-40ff-91cd-da3a3fb8a209",
+    "worker_generation": 5,
+    "control_acquire_revision": 58,
+    "control_acquire_commit": "47d71e13fb14aff542a77a91f862227e4af5807a",
+    "exact_target_lease": null,
+    "external_claim": false,
+    "worker_lease_at_checkpoint": "held; CONTROL authoritative; coordinated finish after checkpoint",
+    "new_exact_obligations_closed": 0,
+    "new_kernel_checks": 0,
+    "new_official_checks": 0,
+    "new_submissions": 0,
+    "new_acceptances": 0,
+    "prior_helper_verifications_consumed": 3,
+    "new_source_transfer": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+    "upstream_main": "ec1f0d6ecdb67e0a9a007b84423c9202446b51bc",
+    "model_selection_verified": false,
+    "artifacts": [
+      "research/math-fleet/workers/w01/runs/20261130T0303Z/BHP_SOURCE_TRANSFER.md",
+      "research/math-fleet/workers/w01/runs/20261130T0303Z/EVIDENCE.json"
+    ],
+    "blockers": [
+      "No accessible pinned Lean runtime in this environment",
+      "No verified quantitative BHP theorem located; eligibility incomplete",
+      "Green65 seed competitor and A398769 prerequisite remain open"
+    ]
+  },
+  "exclusions": {
+    "seed": "open exact-file PR18378; not available for new submission by default",
+    "proposed_children": "unmerged PR110759; default owners w05/w08",
+    "fallback": "Green35.variants.c_inf_upper_ae25 already merged by PR1146",
+    "report": "research/math-fleet/workers/w01/runs/20261130T0003Z/lineage/EVIDENCE.json",
+    "new_exact_proof_count": 16,
+    "new_report": "research/math-fleet/workers/w01/runs/20261130T0031Z/candidates/DISCOVERY.json",
+    "new_exact_ids": [
+      "Erdos556.erdos_556.variants.odd_lower_bound",
+      "Erdos672.erdos_672.variants.oblath",
+      "Erdos617.erdos_617.variants.r2",
+      "Erdos292.erdos_292.variants.two_mul",
+      "Erdos507.erdos_507.variants.lower_erdos",
+      "Erdos507.erdos_507.variants.upper_trivial",
+      "Bugeaud53.problem_10_53.variants.uncountable",
+      "Erdos1000.erdos_1000.variants.liminf_eq_zero",
+      "Erdos1084.erdos_1084.variants.triangular_optimal_d2",
+      "Erdos1186.erdos_1186.variants.probabilistic",
+      "Erdos200.erdos_200.variants.upper",
+      "Erdos245.erdos_245.variants.two",
+      "Erdos302.erdos_302.variants.lower_five_eighths",
+      "Erdos329.erdos_329.variants.lower_bound",
+      "Erdos338.erdos_338.variants.squares",
+      "Erdos373.erdos_373.variants.of_lower_bound"
+    ]
+  },
+  "candidate_backlog": {
+    "status": "prior nine IDs reconciled: eight merged proof files, one open exact competitor; no newly certified eligible target",
+    "source": "research/math-fleet/workers/w01/runs/20261130T0303Z/EVIDENCE.json",
+    "uninspected_exact_ids": [],
+    "deep_leads": [
+      "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+      "Erdos1081.erdos_1081.variants.blomer_granville.R1.H1"
+    ],
+    "deep_lead_restart": "Require a reusable verified analytic theorem or a concrete prerequisite formalization plan; absence of a root proof file is insufficient.",
+    "previous_source": "research/math-fleet/workers/w01/runs/20261130T0031Z/candidates/DISCOVERY.json",
+    "ranked": [
+      {
+        "id": "oeis-a398769.R1.H2.R1.H1",
+        "rank": 1,
+        "status": "blocked_pending_reduction_116397",
+        "restart": "prerequisite merged then reconcile prior saved Lean child, exact eligibility; no duplicate formalization"
+      },
+      {
+        "id": "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H1",
+        "rank": 2,
+        "status": "primary rendered source confirmed, alternative shorter-exponent route recorded; analytic input and admission not verified",
+        "restart": "Find checked quantitative short-interval lower bound for alpha<=0.525; use exact source bridge or shorter exponent tiling, then complete exact eligibility and target lease"
+      },
+      {
+        "id": "Erdos1081.erdos_1081.variants.blomer_granville.R1.H1",
+        "rank": 3,
+        "status": "deep analytic lower estimate; no verified reusable theorem",
+        "restart": "locate verified source theorem or concrete feasible prerequisite"
+      }
+    ],
+    "new_exclusions": [
+      {
+        "id": "Erdos145.erdos_145.variants.le_two",
+        "blob": "5b82c53ba6a2640457920154d37e790ef9b6b318",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos145.erdos_145.variants.le_two.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos210.erdos_210.variants.csima_sawyer",
+        "blob": "a9ab8570954d56283788c14e46da28e08d21b18d",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos210.erdos_210.variants.csima_sawyer.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos214.erdos_214.variants.csizmadia_toth",
+        "blob": "50ce74aa7d2d386f3beced3fbda39728abf97e28",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos214.erdos_214.variants.csizmadia_toth.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos299.erdos_299.variants.density",
+        "blob": "752d3b8d455ed3d9bce0796102a4ed2e629a4db6",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos299.erdos_299.variants.density.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos1182.erdos_1182.variants.nikiforov_rousseau",
+        "blob": "befbcfc7dbaedefd6ed251f4e24650278fbc511d",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos1182.erdos_1182.variants.nikiforov_rousseau.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos22.erdos_22.variants.bollobas_erdos_lower",
+        "blob": "068a1512f2dcdd155c0bffe4880a40cc07124f56",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos22.erdos_22.variants.bollobas_erdos_lower.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos399.erdos_399.variants.erdos_oblath",
+        "blob": "853d7b41a438aa6a22a5c7269bd54f4b4fe98bbd",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos399.erdos_399.variants.erdos_oblath.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      },
+      {
+        "id": "Erdos436.erdos_436.variants.seven_two",
+        "blob": "856dbd09ceba22cc62c4a18a7d991cb3a498cce1",
+        "upstream_main": "a9038b441db700c1169749fcd56e6fb797b45d97",
+        "path": "proofs/Erdos436.erdos_436.variants.seven_two.lean",
+        "disposition": "merged proof file present; exclude duplicate development"
+      }
+    ],
+    "occupied": {
+      "id": "Erdos325.erdos_325.variants.wooley",
+      "pr": 20265,
+      "head": "e202e2a9a9379a47a40c11ddcfa0f3c87ae9f9bd"
+    },
+    "next_after_current": {
+      "id": "oeis-a290342.R1.H1",
+      "status": "read_only_eligibility_snapshot",
+      "source": "research/math-fleet/workers/w01/runs/20261130T1311Z/a290342/READ_ONLY_INTAKE.json",
+      "condition": "Fresh jurisdiction, worker and duplicate checks required before claiming; current A072341 H1 takes priority."
+    }
+  },
+  "continuation_policy": {
+    "title": "Math 01 Analysis",
+    "enabled_readback_confirmed": true,
+    "timezone": "America/Chicago",
+    "cadence": "hourly at :45",
+    "policy_path": "research/math-fleet/workers/w01/runs/20261130T0031Z/continuation-policy.txt",
+    "policy_sha256": "3d3c00b9ff774685254fb10b901d835c3664af215d5a81db0b06a6610ca90126",
+    "schedule_evidence": "research/math-fleet/workers/w01/runs/20261130T0031Z/schedule-evidence.json",
+    "private_ids_committed": false,
+    "other_tasks_changed": false
+  },
+  "current_run_path": "research/math-fleet/workers/w01/runs/20261201T2210Z-erdos1135-checked",
+  "current_work": {
+    "target": "Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3",
+    "stage": "official_checked",
+    "candidate_head": "7442df1680e180f6dc0bfd08cef6f9ffca916257",
+    "candidate_base": "b340fb077509e64a53d539b804d2b314a4ac0e1e",
+    "candidate_branch": "research/math-fleet/w01-candidate-erdos1135-h3-43a6934e",
+    "proof_path": "proofs/Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3.lean",
+    "proof_sha256": "43a6934e744fda4c464939c51f24314743b45e516ece2f61c7bbf9935e1899ea",
+    "proof_git_blob": "e994017c8ffdfc7b1709df0896b5a3fc037f106f",
+    "proof_bytes": 4966,
+    "scope": "Exact H3: for n>2048 in thirteen residue classes modulo256, a shortcut Collatz iterate descends by at least its number of odd steps. The Collatz parent remains unresolved.",
+    "source_recovered_from_existing_packet": true,
+    "previous_raw_receipt_recovered": false,
+    "independent_source_review": "research/math-fleet/workers/w01/runs/20261201T2200Z-five-merges-next-proof/ERDOS1135_INDEPENDENT_REVIEW.json",
+    "verifier_request_commit": "71ca81c43337b2f9ddb1aa551dee22779ecf74e8",
+    "verifier_run": 46754361787,
+    "kernel_checked": true,
+    "official_checked": true,
+    "submitted": false,
+    "accepted": false,
+    "new_independent_discovery_count": 0,
+    "actual_receipt_path": "research/math-fleet/workers/w01/runs/20261201T2210Z-erdos1135-checked/result.json",
+    "independent_receipt_review": "research/math-fleet/workers/w01/runs/20261201T2210Z-erdos1135-checked/INDEPENDENT_RECEIPT_REVIEW.json",
+    "official_checker_revision": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "proof_seconds": 6.130568
+  },
+  "current_run_completed_checks": [
+    {
+      "target": "mo-138313",
+      "actual_head": "7f6741f452cc34e350178b613a4a5fa8179dbafd",
+      "local_original_checker": "accepted",
+      "seconds": 100.068,
+      "exact_original_statement_guard": true,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipt": "research/math-fleet/workers/w01/runs/20261201-mo138313-current-head/current-head/evidence/receipt.json",
+      "independent_binding": "research/math-fleet/workers/w01/runs/20261201-mo138313-current-head/current-head/reviews/receipt-binding.json"
+    }
+  ],
+  "current_run_summary": {
+    "new_proof_pull_requests": 1,
+    "completed_proof_merges": 5,
+    "merged_prs": [
+      132,
+      133,
+      134,
+      135,
+      136
+    ],
+    "new_independent_mathematical_discoveries": 0,
+    "leaderboard_credit_observed": false
+  },
+  "legacy_fields_scope": "Unrelated seed, evidence, exclusions, backlog, prior publication fields and historical records retain their original meaning. The entire previous STATE is preserved byte-for-byte at research/math-fleet/workers/w01/runs/20261201-mo138313-current-head/prior-state.json. Active/current fields describe MO138313; separate publication observations retain A203278/A202941 and add the observed MO107955 submission status.",
+  "next_run_candidate": {
+    "id": "oeis-a290342.R1.H1",
+    "stage": "read_only_intake",
+    "integer_cases": 198,
+    "path": "research/math-fleet/workers/w01/runs/20261130T1311Z/a290342/POST_MERGE_INTAKE.json"
+  },
+  "registry_scope_note": "CONTROL.upstream_repository was corrected to tharunekam/open-math-agents by the independently audited 403-to-404 migration at 43b6722751a3acf4acb461f0f877ce061b1681a7. The original planner, validators and immutable deployment manifest are unchanged. Future submitted/accepted records must use real selected-repository proof, PR and run evidence. The preserved selected_repository_publication field concerns the completed prior Erdos386 run.",
+  "historical_run_records": [
+    {
+      "run_id": "w01-analysis-20261130T044707Z",
+      "worker_generation": 6,
+      "control_acquire_commit": "07480aa5cfece9f98fd890c48d5db526b3a34609",
+      "control_acquire_revision": 173,
+      "exact_target_lease": null,
+      "worker_lease_at_checkpoint": "held; coordinated finish follows checkpoint",
+      "new_exact_obligations_closed": 0,
+      "new_kernel_checks": 0,
+      "new_official_checks": 0,
+      "new_submissions": 0,
+      "new_acceptances": 0,
+      "new_research_artifacts": [
+        "research/math-fleet/workers/w01/runs/20261130T044707Z/BHP_SOURCE_AUDIT.md"
+      ],
+      "model_selection_verified": false,
+      "blockers": [
+        "No local pinned Lean runtime; local git DNS failed; connector-only planner supports worker operations only",
+        "No verified quantitative analytical premise; exact-target admission incomplete",
+        "A398769 prerequisite absent from authorized main"
+      ]
+    },
+    {
+      "run_id": "w01-exact-finite-20261130T0520Z",
+      "worker_generation": 7,
+      "status": "completed",
+      "completed_at": "2026-11-30T06:29:56Z",
+      "exact_proofs_authored": 4,
+      "research_heads_officially_checked": 4,
+      "selected_repository_normal_checks_accepted": 4,
+      "selected_repository_prs_merged": 4,
+      "full_parent_conjectures_solved": 0,
+      "legacy_upstream_submission_claimed": false,
+      "targets": [
+        {
+          "id": "oeis-a350012.R1.H1",
+          "pr": 21,
+          "merge_commit": "580adddf5fb8cea937b85b3b4bbec1b20b29b218",
+          "proof_sha256": "90002f795d0a2740d3466c0b792f568350a00d061a20c5b6b7d8fa6d0846dca0"
+        },
+        {
+          "id": "oeis-a108069.R1.H1",
+          "pr": 23,
+          "merge_commit": "18cc144b439b34ec6e759c08865f7287f3f1b913",
+          "proof_sha256": "b355b5905abe4b964c77ad3869023e70fffa835ec2c1bbe5fba10bd7ded9a615"
+        },
+        {
+          "id": "oeis-a338686.R1.H1",
+          "pr": 24,
+          "merge_commit": "04ed0fa875d29820eba49c1a95f8ff835764b2af",
+          "proof_sha256": "499b8cd61355648de1c2c0dca6cfd56294cecdba5aa6ba1481cf7655f0d9d613"
+        },
+        {
+          "id": "Erdos324.erdos_324.R1.H1",
+          "pr": 25,
+          "merge_commit": "5f6ad4f06bff89441b747a758069a716ffaac40e",
+          "proof_sha256": "ac8eddae3dbe0885e0a71ffdb2909472d2433ed4b24a0434b7ea39a5b7aa4120"
+        }
+      ],
+      "evidence_commit": "a3fa76bbcb57fa667d3151e8e47f3633ff26fa65",
+      "target_release_control_commit": "b5d9dec1bfe312428e9c60649e1cec1da8c99410"
+    },
+    {
+      "run_id": "w01-controller-review-20261130T0701Z",
+      "worker_generation": 9,
+      "source_state_commit": "2ff7c188199905d69274ea00cebbedbe15b3e9db",
+      "source_state_git_blob": "e6f70542e863603687a6c3344a7f6b193a726b47",
+      "preserved_prior_current_fields": "research/math-fleet/workers/w01/runs/20261130T0740Z/CHECKPOINT-20261130T075957Z.json#prior_state_values",
+      "scope": "Prior completed Erdos386 closeout and its original counts are retained; this is an archival reference, not a new acceptance."
+    }
+  ],
+  "last_completed_work": {
+    "target": "mo-138313",
+    "pr_url": "https://github.com/tharunekam/open-math-agents/pull/136",
+    "head_sha": "7f6741f452cc34e350178b613a4a5fa8179dbafd",
+    "proof_sha256": "d428ae6b18b9cd484de955f8057ec0cce81075834fa56adf13909c4624671eee",
+    "proof_git_blob": "a2e3d59ef94825d67dd2e8d6969af6ca4e75cc2a",
+    "hosted_run": 46750379674,
+    "hosted_conclusion": "success",
+    "merge_commit": "b340fb077509e64a53d539b804d2b314a4ac0e1e",
+    "merged_at": "2026-12-01T21:48:13Z",
+    "recorded_stage": "accepted",
+    "leaderboard_credit_observed": false
+  },
+  "lease_completion": {
+    "checkpoint_complete": true,
+    "worker": "w01",
+    "run_id": "w01-controller-review-20261130T0701Z",
+    "worker_generation": 9,
+    "target_generation": 2,
+    "authoritative_registry": "research/math-fleet-control:research/math-fleet/CONTROL.json",
+    "finish_transition": "The original coordinator finish follows this checkpoint and must be read back; this file does not assert the release before that transaction."
+  },
+  "selected_repository_publication": {
+    "repository": "tharunekam/open-math-agents",
+    "pr": 104,
+    "target": "oeis-a390799.R1.H1",
+    "phase": "merged",
+    "merge_commit": "7f73d65f2b8183d5586bd69a1c5c0791d4520ab4",
+    "head_sha": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
+    "normal_run": 46385105671,
+    "scope": "Intermediate H1 for positive n at most 40"
+  },
+  "next_target_review": {
+    "path": "research/math-fleet/workers/w01/runs/20261130T0701Z/NEXT_TARGET_REVIEW.json",
+    "status": "no_ready_target_verified_among_three_saved_leads",
+    "whole_shard_exhausted": false,
+    "stale_erdos386_candidate_cleared": true
+  },
+  "current_control_snapshot": {
+    "head": "f8d8227db8c331c6d2efc481e5f24f8a6c673461",
+    "revision": 703,
+    "worker_generation": 13,
+    "target": "mo-138313",
+    "target_generation": 1,
+    "scope": "Confirmed ownership snapshot. CONTROL is authoritative and must be refreshed before mutations."
+  },
+  "publication_observations": [
+    {
+      "target": "oeis-a203278",
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/132",
+      "head_sha": "677565a29744550c4a07f0dd77aaad4c53f5d8a6",
+      "proof_sha256": "31e0087edcd20e511adddb356a25acf9b0483dfce97838d6bc168059c2ecf77a",
+      "proof_git_blob": "e1976999c0a58aa14a1696a46a711cf75dc6e1f7",
+      "hosted_run": 46659212027,
+      "hosted_conclusion": "success",
+      "merge_commit": "f1ad1bac82c3d2a9402de926fe0a2c9a9c24dd21",
+      "merged_at": "2026-12-01T21:43:53Z",
+      "recorded_stage": "accepted",
+      "leaderboard_credit_observed": false
+    },
+    {
+      "target": "oeis-a202941",
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/133",
+      "head_sha": "5ae45cd00dfe1b9412c7664b5377123c4fbf20b1",
+      "proof_sha256": "cb6af47a10ead7b15a6d09d180f71af2e9604eec94813965bb9e5b2970ebf2e9",
+      "proof_git_blob": "85c308aef7b6e9611f600b2abcd486a43283bc20",
+      "hosted_run": 46664718454,
+      "hosted_conclusion": "success",
+      "merge_commit": "9ea09eedbb347eeb41c18de4b479de3b485eb845",
+      "merged_at": "2026-12-01T21:44:12Z",
+      "recorded_stage": "accepted",
+      "leaderboard_credit_observed": false
+    },
+    {
+      "target": "mo-107955",
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/134",
+      "head_sha": "ac477a8f805255b18778d29d819e2017c2189a76",
+      "proof_sha256": "9cc7c3e2bb9bd1242e409fd1fa1dba42e60cf3424350259729c48716a6c9c249",
+      "proof_git_blob": "bb614cc175c4981ca6b1b4340bceb11bce68bd22",
+      "hosted_run": 46674240606,
+      "hosted_conclusion": "success",
+      "merge_commit": "8b561c9edaa30236cefc636158ff1cb53e2a65e2",
+      "merged_at": "2026-12-01T21:44:32Z",
+      "recorded_stage": "accepted",
+      "leaderboard_credit_observed": false
+    },
+    {
+      "target": "oeis-a267861.R1.H1",
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/135",
+      "head_sha": "5a648c70c2b68af1458f1b02e3336b803e6c7a24",
+      "proof_sha256": "ec766b9c6608b2346b7934db1af64f298faf56053679c0a325261043244e5cdd",
+      "proof_git_blob": "1c6f715ec85b7a8e9df0353e81bf1a86770363da",
+      "hosted_run": 46739136043,
+      "hosted_conclusion": "success",
+      "merge_commit": "2d934effa0891cae22fc969fc31318fceec0db1e",
+      "merged_at": "2026-12-01T21:44:42Z",
+      "recorded_stage": "accepted",
+      "leaderboard_credit_observed": false
+    },
+    {
+      "target": "mo-138313",
+      "pr_url": "https://github.com/tharunekam/open-math-agents/pull/136",
+      "head_sha": "7f6741f452cc34e350178b613a4a5fa8179dbafd",
+      "proof_sha256": "d428ae6b18b9cd484de955f8057ec0cce81075834fa56adf13909c4624671eee",
+      "proof_git_blob": "a2e3d59ef94825d67dd2e8d6969af6ca4e75cc2a",
+      "hosted_run": 46750379674,
+      "hosted_conclusion": "success",
+      "merge_commit": "b340fb077509e64a53d539b804d2b314a4ac0e1e",
+      "merged_at": "2026-12-01T21:48:13Z",
+      "recorded_stage": "accepted",
+      "leaderboard_credit_observed": false
+    }
+  ]
+}

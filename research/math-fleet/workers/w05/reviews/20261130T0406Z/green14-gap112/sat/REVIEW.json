@@ -1,0 +1,63 @@
+{
+  "status": "no_complete_LRAT_certificate_within_bound",
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "target_sha256": "78fc66ee67f18397d5fc2660dba274653280d0be12f40754b22521fb2645c97a",
+  "formula": {
+    "variables": 218,
+    "red_means": true,
+    "var_for_board_position": "i+1",
+    "fixed_dimacs": [
+      109,
+      113,
+      218,
+      -110,
+      -111,
+      -112
+    ],
+    "red_three_progressions": 11772,
+    "blue_fifteen_progressions": 1590,
+    "clauses": 13368,
+    "cnf_bytes": 271583,
+    "sha256": "16453bcd5d4ee6ca779a14ad266e4d8ba183d09a32ec1f3dc4f492a3175338b4",
+    "clause_order": "Fixed units, then red triples, then blue fifteens. For each progression length, step first and start second."
+  },
+  "solver_version": "CaDiCaL 2.1.2",
+  "solver": {
+    "solver": "lean-runtime/lean-4.33.1-linux/bin/cadical",
+    "binary_sha256": "8e92f427cfb72072fc605ec6d5f641443c35921b29c39ab2f027776cd533afce",
+    "args": [
+      "-q",
+      "-t",
+      "110",
+      "--lrat=true",
+      "--binary=true",
+      "-f",
+      "gap112.cnf",
+      "<binary LRAT stream>"
+    ],
+    "wall_seconds": 110.038,
+    "exit_code": 0,
+    "complete_unsat": false,
+    "raw_bytes": 283545821,
+    "raw_sha256": "a124cd8f7c3202ce4f19025309988f8e25ad11a697bb9e35b8f6a86fd18c14c0",
+    "xz_preset1_bytes": 122924652,
+    "first_bytes_hex": "61f2d001d701d9010002e2010064e201e401e601e801ea01ec"
+  },
+  "complete_checked_proof": false,
+  "source_cap_bytes": 524288,
+  "prefix_binary_mib": 270.41,
+  "prefix_xz_mib": 117.23,
+  "binary_prefix_as_multiple_of_source_cap": 540.82,
+  "xz_prefix_as_multiple_of_source_cap": 234.46,
+  "toolchain_facts": [
+    "Std.Tactic.BVDecide.LRAT.check_sound converts successful checker execution into CNF.Unsat; a catalog-safe implementation must discharge that computation in the kernel.",
+    "The bundled bv_decide implementation calls nativeEqTrue; the built-in LRAT parsers contain partial definitions, so a pure-kernel representation would need direct action data or a total decoder.",
+    "Mathlib.lean publicly imports Std, whose Std.Tactic to BVDecide to LRAT import chain exposes the checker."
+  ],
+  "retention": "LRAT went to an OS pipe; oversized prefix was counted, hashed, compressed for measurement, and discarded. No certificate file was persisted.",
+  "limits": [
+    "UNKNOWN means this run derived no final contradiction before its time limit.",
+    "These sizes describe a prefix of one untrimmed proof stream; they give no lower bound for an alternate encoding or a trimmed proof.",
+    "No full gap LRAT proof or Lean LRAT smoke was run."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "reviewed_source": "number/A235334-prime-smaller-factor-descent.md",
+  "source_sha256": "d13c522dc631488451e95fe38d2fc8823978c50d6716f7903e673fca35ee7261",
+  "source_bytes": 5432,
+  "judgment": "The ordinary proof and both restricted H2 domains are valid. Lean verification of the descent itself has not been performed.",
+  "verified": [
+    "The squarefree complementary factorization gives odd 3 <= B < C and excludes the equality pair B=C=3.",
+    "For every prime power dividing D the inert sum-of-squares valuation is valid without coprimality of D and k. The valuation at two supplies the extra 2 in 2D | x,y.",
+    "2D^2 | C-B and 4D^2 | B^2-1 imply z=(C-B)/(2D^2) is a positive integer and B>2D.",
+    "Both rewritings of the product identity are exact. The upper comparison is equivalent to (B-1)(C-1)>4, with strict lower and upper bounds 2u < xy < 2u(A-1).",
+    "The prime A forces a global sign in xy=2Aw+epsilon*2u. The oddness of A and evenness of both terms supplies factor 2. The same sign survives in w congruent epsilon*u modulo 2D^2, and in v=epsilon*k+2D*j.",
+    "Expanding gives Delta^2+(w-epsilon*u)^2=u^2(2w^2-u^2); strict positivity yields k/sqrt(2)<v<k, j nonzero, and the integer circle z^2+4j^2=k^2*g.",
+    "Squaring v=epsilon*k+2D*j gives g=k^2+8D*j*(epsilon*k+D*j), proving the claimed modulus 8D with both signs.",
+    "Delta<u^2/B and |j|<k/D imply 0<g<(k^2+16)/(4D^2). The inequality is strict before both threshold comparisons, including D^2=2k and k^2+16=68D^2.",
+    "When k is odd and g<17, the only possibilities are 1 and 9. The nonzero even difference 4j^2 <=2k-2 <2kt-1 forces z^2 strictly between consecutive squares for t=1 or 3. For D>=16 and odd k<=8D both numeric hypotheses follow."
+  ],
+  "scope": "P(AQ) and primality of A are required. The result proves H2 when k<=D, or in the stated odd-k domain. It does not establish unrestricted H2.",
+  "residual_example": "With k=89 and v=63, 2v^2-k^2=17 and k/sqrt(2)<v<k even though k is a prime congruent to 1 modulo 4. For D=1 the signed congruence permits this pair. This example only shows that the Pell-type condition admits the first additional g; it is not asserted to satisfy the original factor-pair predicate or the full descent system."
+}

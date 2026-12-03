@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_exact_source_review",
+  "repository": "tharunekam/open-math-agents",
+  "target": "Erdos386.erdos_386.variants.forall.R1.H1",
+  "reviewed_at": "2026-11-30T07:04:33.203Z",
+  "verdict": "pass_source_review",
+  "source": {
+    "commit": "6241d16736a11fba205175f4c8fc59e253c7c576",
+    "path": "proofs/Erdos386.erdos_386.variants.forall.R1.H1.lean",
+    "git_blob": "3af10fba1e5bc582b3bc421d902358224bb099f2",
+    "sha256": "d7f0fb23af15cf3c80dc03de661054856a62d6e9caeac1b96514f9e1b8f894b2",
+    "bytes": 2438,
+    "hashes_independently_recomputed": true
+  },
+  "reviewer_independence": {
+    "authored_candidate": false,
+    "prior_activity": "Read-only review of the mathematical strategy and pinned Mathlib APIs; no exact proof authored.",
+    "remote_mutations": false,
+    "lean_runs": 0
+  },
+  "target_fidelity": {
+    "declaration": "theorem OMA.solution : OMA.R_Erdos386_erdos_386_variants_forall_R1.H1",
+    "reduction_path": "reductions/Erdos386.erdos_386.variants.forall.R1.lean",
+    "reduction_git_blob": "f2d927ee05b287659bb3b02ce45a606f44dba3e2",
+    "reduction_sha256": "4053f1b06af04b74d184c8c605ef30bb745ee2aa619f00b6e0b90a45adfd1d2a",
+    "reduction_source_commits": [
+      "5f6ad4f06bff89441b747a758069a716ffaac40e",
+      "e191f84ed55c2358d609a1160837cbc1397e06bd"
+    ],
+    "same_reduction_blob_at_both_commits": true,
+    "expected_guard": "example : _root_.OMA.R_Erdos386_erdos_386_variants_forall_R1.H1 := _root_.OMA.solution",
+    "scope": "Conditional reconstruction H1 only. H2 and the parent conjecture are not proved by this candidate.",
+    "quantifiers_preserved": true
+  },
+  "mathematical_checks": [
+    {
+      "item": "Fixed k and unbounded witnesses",
+      "result": "pass",
+      "reason": "The proof introduces h, k, hk in the original order and invokes h k hk (B+1), so infinitely many witnesses are obtained separately for every k >= 2."
+    },
+    {
+      "item": "Binomial nonzero and final index bound",
+      "result": "pass",
+      "reason": "n >= max(B+1,k+2) supplies k <= n for Nat.choose_pos and k <= n-2 for the conclusion."
+    },
+    {
+      "item": "Prime factor image, forward direction",
+      "result": "pass",
+      "reason": "For a prime divisor r, support gives a <= r <= b. The chosen index count Prime r satisfies both Ico endpoints and nth Prime (count Prime r)=r."
+    },
+    {
+      "item": "Prime factor image, reverse direction",
+      "result": "pass",
+      "reason": "Every indexed nth prime is prime; count/nth equivalences give a <= nth Prime i < b+1; support yields divisibility and hm supplies the nonzero condition."
+    },
+    {
+      "item": "Empty and reversed intervals",
+      "result": "pass",
+      "reason": "No a <= b, p < q, or nonempty-image hypothesis is introduced. Finset extensionality and count endpoint equivalences cover these cases."
+    },
+    {
+      "item": "Squarefree product transport",
+      "result": "pass",
+      "reason": "Nat.prod_primeFactors_of_squarefree reconstructs n.choose k, and nth-prime injectivity justifies Finset.prod_image."
+    },
+    {
+      "item": "Frequently atTop",
+      "result": "pass",
+      "reason": "Nat.frequently_atTop_iff_infinite and Set.infinite_of_not_bddAbove reduce the claim to a contradiction between n >= B+1 and the assumed upper bound B."
+    }
+  ],
+  "proof_integrity": {
+    "result": "pass_source_inspection",
+    "only_import": "OMAReductions.R_Erdos386_erdos_386_variants_forall_R1",
+    "single_declared_theorem": "OMA.solution",
+    "observations": [
+      "No sorry, admit, axiom, unsafe code, native_decide, run-time command, custom tactic, namespace shadow, or changed global option appears in the candidate.",
+      "The source does not invoke the unresolved upstream Erdos386 declaration or H2 as a proved fact.",
+      "All mathematical support is from the explicit H1 premise and ordinary Mathlib lemmas. Actual transitive axioms still require the hosted evidence audit."
+    ]
+  },
+  "verification_source_review": {
+    "result": "pass",
+    "wrapper": {
+      "path": "research/math-fleet/workers/w01/verify_erdos386_forall.py",
+      "git_blob": "4f12e37dbc5a83b1a4793abaa25b438b68435dd1",
+      "sha256": "77fccaab0360f17a31f19daee1d33bbd5c98b7e20fc6c04283c837aac7d81565",
+      "template_git_blob": "c0526cf532b615baf5343d02c1c26dd263a6a2bc"
+    },
+    "workflow": {
+      "path": ".github/workflows/math-fleet-w01-erdos386-forall-verify.yml",
+      "git_blob": "b821a97b4120a08134e366aa9fc22f6b422bb931",
+      "sha256": "6015f689f6d76195021c237646d4bd6b3d4edda3cb34e55fe3f226af32e7d645",
+      "template_git_blob": "5c5a0bf71599ad8b0c17c3498024a571f7a98a47"
+    },
+    "template_diff": "Only target identifiers, target-specific paths, request/display/artifact labels, and the parent reduction blob differ from the pinned Erdos324 templates; verification logic is unchanged.",
+    "pins": {
+      "verifier_commit": "e7ef1b98250fda5d75b8dfbcb111e063e2d31bf8",
+      "verifier_git_blob": "8a703ca39450efd0b7bb4664e7f733bd28329b31",
+      "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+      "checker_script_git_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "lint_git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lean_toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "observations": [
+      "Driver validates repository, branch, push event, exact source head and parent reduction blob; its request derives source hashes from the committed Git proof.",
+      "All project checkouts use the authorized owner repository. The driver resets checker_repository to that owner before manifest validation.",
+      "Workflow has contents:read, disabled persisted checkout credentials, pinned actions and dependencies, and saves only the trusted setup cache before submitted proof compilation.",
+      "The frozen verifier checks source bytes, checker hashes, environment pins, actual compiled source plus root-qualified guard, successful build/proof/checker exits and a unique complete theorem axiom report.",
+      "Allowed axioms are exactly propext, Classical.choice and Quot.sound; no skipAxiomsOf exception is needed for this step."
+    ]
+  },
+  "handoff": {
+    "commit": "d6ef13e3efcbc8785207f355f0d6be6e46fc13ca",
+    "path": "research/math-fleet/workers/w01/runs/20261130T0645Z/REVIEW_HANDOFF.md",
+    "git_blob": "928298d94bb9fa48c4ce68fa53fb7b9bd17e9a91",
+    "note": "Handoff is later than the candidate commit; candidate source is reviewed at its exact earlier commit."
+  },
+  "workflow_observation": {
+    "run_id": 46369437107,
+    "run_attempt": 1,
+    "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46369437107",
+    "head_sha": "6241d16736a11fba205175f4c8fc59e253c7c576",
+    "status": "completed",
+    "conclusion": "success",
+    "inference_limit": "Workflow status is observed metadata, not a substitute for inspecting the bound result, compiled source, guard, full logs and axiom evidence."
+  },
+  "remaining_evidence_gate": {
+    "artifact_audited_by_this_reviewer": false,
+    "kernel_checked_by_this_reviewer": false,
+    "required_before_official_acceptance": "Audit the existing exact run artifact against the above hashes, expected guard, allowed-axiom set and exit codes; do not rerun unchanged source merely for this source review."
+  },
+  "blocking_findings": [],
+  "requested_source_changes": [],
+  "local_supporting_files": [
+    "candidate.lean",
+    "reduction.lean",
+    "verify_erdos386_forall.py",
+    "verify_erdos324_template.py",
+    "math-fleet-w01-erdos386-forall-verify.yml",
+    "math-fleet-w01-erdos324-template.yml",
+    "frozen_verify.py",
+    "REVIEW_HANDOFF.md",
+    "ARGUMENT.md",
+    "METADATA.json",
+    "SOURCE_HASHES.json"
+  ]
+}

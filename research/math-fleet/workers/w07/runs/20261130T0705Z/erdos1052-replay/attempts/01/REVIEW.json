@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent-mathematical-source-reviewer",
+  "result": "PASS_SOURCE_MATHEMATICS_AND_SCOPE_PENDING_RUNTIME",
+  "repository": "tharunekam/open-math-agents",
+  "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+  "proof": {
+    "path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1.lean",
+    "sha256": "c9ce81b881fcdf93bc31b14c0e5eb9eef86ae6d61d00e907ac3f9e34c061718d",
+    "git_blob": "c167ebeab306d12d3fe88a58c8671a7fe8a79e9a",
+    "bytes": 8128
+  },
+  "registered_source": {
+    "path": "reductions/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.lean",
+    "git_blob": "39c3b79102e2499a996e5e54c6b69e6782e95088",
+    "sha256": "33ce53c3de1c434b848edb8def0213e5f8ece9f97e6b0a810a2171c0adee0ceb",
+    "bytes": 3189,
+    "directly_fetched_at_frozen_checker": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "latest_main_admission": "9bd5362d2209b85a33059824a7fcdfd1e1b5a178",
+    "unchanged_source_verified_by_complete_main_deltas": true
+  },
+  "checks": [
+    {
+      "name": "exact_source",
+      "source": "candidate.lean:1-196",
+      "pass": true,
+      "finding": "Actual frozen bytes, SHA256, Git blob and length match the author handoff."
+    },
+    {
+      "name": "exact_import",
+      "source": "candidate.lean:1",
+      "pass": true,
+      "finding": "The sole import is the exact registered R47 reduction module."
+    },
+    {
+      "name": "exact_root_target",
+      "source": "candidate.lean:188-196",
+      "pass": true,
+      "finding": "OMA.solution targets the exact registered R47.H1; no weaker surrogate theorem is substituted."
+    },
+    {
+      "name": "explicit_goal_fidelity",
+      "source": "candidate.lean:190-194",
+      "pass": true,
+      "finding": "The explicit change retains all original natural-number quantifiers, support hypotheses, strict threshold and both iteration clauses. Helper advance is definitionally identical to the two original local definitions."
+    },
+    {
+      "name": "pivot_definition",
+      "source": "candidate.lean:14-15",
+      "pass": true,
+      "finding": "The pivot is exactly the supremum of prime factors of x that do not divide D."
+    },
+    {
+      "name": "advance_definition",
+      "source": "candidate.lean:17-19",
+      "pass": true,
+      "finding": "The update guard is exactly 2<p and p<st.2; the updated state is exactly (st.1+st.1/p,p), otherwise the state is unchanged."
+    },
+    {
+      "name": "support_membership",
+      "source": "candidate.lean:21-33",
+      "pass": true,
+      "finding": "A prime dividing the finite product of prime members belongs to the support: assuming absence gives coprimality with every factor and then the whole product, contradicting divisibility."
+    },
+    {
+      "name": "max_successor_coprimality",
+      "source": "candidate.lean:35-51",
+      "pass": true,
+      "finding": "For every p in the support, p is an odd prime. If q divides p+1, then 2*q divides p+1; positivity and p<=q contradict q>2. Coprime-product equivalence transfers this to the complete successor product."
+    },
+    {
+      "name": "dependent_max",
+      "source": "candidate.lean:58-63",
+      "pass": true,
+      "finding": "q is max of the actual nonempty support. max membership and upper bounds use pinned Finset APIs; different nonemptiness proofs are propositionally irrelevant."
+    },
+    {
+      "name": "max_divides_support_product",
+      "source": "candidate.lean:64-69",
+      "pass": true,
+      "finding": "The natural divisibility witness is the product of the erased support, with the exact mul_prod_erase identity in the required equality orientation."
+    },
+    {
+      "name": "max_divides_numerator",
+      "source": "candidate.lean:70-75",
+      "pass": true,
+      "finding": "Primality and the balance identity force q dividing x because q does not divide the successor product. Positivity of x supplies the nonzero premise for primeFactors membership."
+    },
+    {
+      "name": "filtered_subset_and_supremum",
+      "source": "candidate.lean:76-88",
+      "pass": true,
+      "finding": "Every filtered prime divides the support product and hence belongs to S; this gives the supremum upper bound. Membership of q gives the lower bound. Full filtered-support equality is never assumed."
+    },
+    {
+      "name": "exact_quotient",
+      "source": "candidate.lean:90-105",
+      "pass": true,
+      "finding": "Natural division is used after q divides x. The identity q*(x/q)=x is explicit, and both products are split using mul_prod_erase."
+    },
+    {
+      "name": "balance_cancellation",
+      "source": "candidate.lean:97-105",
+      "pass": true,
+      "finding": "The calc proves q times the desired erased balance; q is nonzero, so mul_left_cancel_zero yields the exact new balance. Ring rearrangements preserve all factors."
+    },
+    {
+      "name": "fixed_point",
+      "source": "candidate.lean:107-112",
+      "pass": true,
+      "finding": "Every prime factor of D divides D, making the filtered set empty. Its supremum is zero, so the guard fails and advance fixes (D,L) for arbitrary L, including zero."
+    },
+    {
+      "name": "induction_generality",
+      "source": "candidate.lean:114-124",
+      "pass": true,
+      "finding": "Replay keeps x and L quantified inside the support induction predicate. Finset.eraseInduction therefore permits the induction hypothesis at the changed numerator y and threshold q."
+    },
+    {
+      "name": "empty_support",
+      "source": "candidate.lean:125-132",
+      "pass": true,
+      "finding": "The empty-support balance gives x=D. iterate_fixed proves every terminal iterate; j<0 is impossible."
+    },
+    {
+      "name": "actual_first_step",
+      "source": "candidate.lean:133-145",
+      "pass": true,
+      "finding": "The proved pivot equality plus original bounds 2<q and q<L activates exactly the intended update to (y,q)."
+    },
+    {
+      "name": "erased_threshold",
+      "source": "candidate.lean:146-152",
+      "pass": true,
+      "finding": "Every erased member retains primality, p>2 and nondivisibility by D, while max-erasure gives p<q. The exact erased balance is supplied without any extra assumption."
+    },
+    {
+      "name": "quotient_positivity",
+      "source": "candidate.lean:153-160",
+      "pass": true,
+      "finding": "If x/q were zero, q*(x/q)=x would contradict x>0. Hence x<y and y>0."
+    },
+    {
+      "name": "erased_IH",
+      "source": "candidate.lean:161-162",
+      "pass": true,
+      "finding": "The induction hypothesis is applied only to T.erase q with q actually in T, at the valid new state. The card identity is card(U)+1=card(T)."
+    },
+    {
+      "name": "strict_initial_deficit",
+      "source": "candidate.lean:163-171",
+      "pass": true,
+      "finding": "At iteration zero the erased IH yields y=D when card(U)=0 and y<D otherwise. Thus y<=D, and x<y gives the required x<D."
+    },
+    {
+      "name": "terminal_endpoint",
+      "source": "candidate.lean:172-178",
+      "pass": true,
+      "finding": "For every k>=card(T), k=0 is impossible in the nonempty case. The successor rewrite uses f^[n+1](a)=f^[n](f(a)), giving the erased terminal clause at n>=card(U)."
+    },
+    {
+      "name": "strict_endpoint",
+      "source": "candidate.lean:179-184",
+      "pass": true,
+      "finding": "For j<card(T), j=0 uses x<D. The successor case gives j-1<card(U), then the same input-oriented iterate identity applies the erased strict clause."
+    },
+    {
+      "name": "no_added_assumptions",
+      "source": "candidate.lean:114-196",
+      "pass": true,
+      "finding": "No positivity of D, primality of x, squarefreeness or multiplicity assumption is added. D=0 is not silently excluded by an extra premise."
+    },
+    {
+      "name": "no_parent_placeholder_use",
+      "source": "candidate.lean:1-196",
+      "pass": true,
+      "finding": "No parent main theorem, sibling H2/H3 proof, original conjecture or placeholder is invoked. The only registered-hypothesis occurrence in executable code is the final exact H1 target."
+    },
+    {
+      "name": "ordinary_Lean_proof",
+      "source": "candidate.lean:1-196",
+      "pass": true,
+      "finding": "All helpers have proofs. No new axioms, sorry/admit, unsafe/native-decision primitive, evaluator, syntax extension, environment mutation or option change occurs."
+    },
+    {
+      "name": "scope_preserved",
+      "source": "registered_reduction.lean:10-21",
+      "pass": true,
+      "finding": "This is the unbounded conditional finite-support replay H1. Existing H2 is separate, H3 remains open, and no ancestor or full Erdos1052 conjecture closure is claimed."
+    }
+  ],
+  "check_count": 28,
+  "issues": [],
+  "prepublication_revision": {
+    "previous_sha256": "d5fe9c5fa33bc8c93f53dfe3d20c6ec5c9fa4c819ae5314aed983119f64dd290",
+    "change": "Only an explicit definitionally identical final quantified goal was inserted before the original introductions, to avoid ambiguity around the registered leading local let bindings.",
+    "mathematical_statement_changed": false,
+    "previous_version_runtime_attempted": false
+  },
+  "pinned_API_review": {
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "reviewed_declarations": [
+      "Nat.mem_primeFactors",
+      "Nat.prime_of_mem_primeFactors",
+      "Nat.dvd_of_mem_primeFactors",
+      "Nat.prime_dvd_prime_iff_eq",
+      "Nat.Prime.coprime_iff_not_dvd",
+      "Nat.Prime.dvd_mul",
+      "Nat.coprime_prod_right_iff",
+      "Nat.Prime.odd_of_ne_two",
+      "Odd.add_one",
+      "even_iff_two_dvd",
+      "Nat.Prime.dvd_mul_of_dvd_ne",
+      "Finset.max'_mem",
+      "Finset.le_max'",
+      "Finset.lt_max'_of_mem_erase_max'",
+      "Finset.sup_le",
+      "Finset.le_sup",
+      "Finset.mul_prod_erase",
+      "Finset.filter_false_of_mem",
+      "Finset.eraseInduction",
+      "Finset.card_erase_add_one",
+      "Function.iterate_fixed",
+      "Function.iterate_zero_apply",
+      "Function.iterate_succ_apply",
+      "mul_left_cancel\u2080"
+    ],
+    "additional_parity_source_git_blob": "8672c229f5f79c68409a19d56dec0553366582b3",
+    "additional_parity_source_sha256": "c710e4b51d5ffc9df4e2cc16bad357ab152b1ae5ff05e8fb68a1e3812e6a3b68",
+    "typed_usage_not_defining_source": [
+      "Nat.mul_div_cancel'",
+      "Nat.le_of_dvd",
+      "Finset.eq_empty_or_nonempty"
+    ],
+    "runtime_elaboration_still_required": true
+  },
+  "compiler_or_kernel_execution_performed_by_this_review": false,
+  "actual_axiom_report": "pending actual hosted compilation",
+  "official_runtime_acceptance": "pending",
+  "normal_PR_acceptance_or_merge": "not claimed",
+  "parent_conjecture_closed": false,
+  "remaining_parent_hypothesis": "H3",
+  "remote_mutations_performed": false
+}

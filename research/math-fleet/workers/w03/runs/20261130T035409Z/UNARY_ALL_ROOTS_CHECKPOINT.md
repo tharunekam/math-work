@@ -1,0 +1,9 @@
+# H3 unary classification without a bound on the number of roots
+
+The independently reviewed theorem in [UNARY_FOREST_CLASSIFICATION.md](w07-replay-helper/parent-interface/r47-h3-unary-all-roots/UNARY_FOREST_CLASSIFICATION.md) removes the preceding exactly-two-seed-primes assumption. Under c=1, even a>=5, the literal successful replay, unary pivot trees and unit nonleaf 2-adic labels, the complete forest must be 5→3 and 13→7 and a=6. Neither the number of roots nor chain heights is bounded in advance. The sharp bound for this restricted class is B=5.
+
+The proof uses distinct Mersenne leaf exponents and the finite-product bound product(1-x_i) >= 1-sum(x_i). The geometric tails 1/3 and 1/12 force leaves 3 and 7. Their unit-labelled chains are forced by the composite next nodes 9 and 25. A leaf 31 would make the entire ratio smaller than 1/2, and a leaf 127 would require the composite parent 253. The remaining odd exponents have tail 1/192; any remaining chain gives the exact contradiction gap 79/24576. This is an all-height, all-root-count ordinary argument, not an exponent scan.
+
+Source SHA256: `7603f0bb0928cc654df0212312474d28ca5e35e21551802696e8ddc140111e5a`. Independent noncontributor review SHA256: `f3ddfe8af3c043fd204418c189db450a984e484d30ba105d2519a1b59018bcba`. All six frozen predecessor inputs and the four exact rational gaps were independently checked. The author packet retains its historical pending-review language; the attached independent review records the later PASS.
+
+The unrestricted H3 still requires the branching and nonunit-label cases and general cores. No Lean acceptance or catalog closure is claimed. All 813 previous run files are preserved, including the earlier two-root result and its original review. This checkpoint adds seven research files and does not change a native-verification trigger.

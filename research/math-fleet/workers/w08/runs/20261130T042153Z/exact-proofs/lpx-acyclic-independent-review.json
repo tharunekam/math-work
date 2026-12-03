@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T05:02:30.506856+00:00",
+  "reviewer": "/root/github_status",
+  "status": "PASS_INDEPENDENT_MATHEMATICAL_AND_STATIC_SOURCE_REVIEW",
+  "target": "opg-stable-set-meeting-all-longest-directed-paths.R2.H1",
+  "proof": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/opg-stable-set-meeting-all-longest-directed-paths.R2.H1.lean",
+    "sha256": "a07a04595ad7d90baffa7452efcdd4e9b4d965e63b66cae4f2d2d12d8b822ff5",
+    "bytes": 1542,
+    "lines": 39,
+    "declaration": "OMA.solution",
+    "exact_target_type": "OMA.R_opg_stable_set_meeting_all_longest_directed_paths_R2.H1"
+  },
+  "source_files": [
+    {
+      "path": "reductions/opg-stable-set-meeting-all-longest-directed-paths.R2.lean",
+      "revision": "db230c690cf156e619ea19c172a35d978480b80e",
+      "git_blob": "cb108b7146b569d4b379e3fd145c62f183a9e24b",
+      "sha256": "95ccb88122898a51a0e618a8dad960bf2c3793d172fbe3f2d0adfebe6b2b7ec9",
+      "bytes": 2770,
+      "url": "https://github.com/tharunekam/open-math-agents/blob/db230c690cf156e619ea19c172a35d978480b80e/reductions/opg-stable-set-meeting-all-longest-directed-paths.R2.lean"
+    },
+    {
+      "path": "statements/opg-stable-set-meeting-all-longest-directed-paths.lean",
+      "revision": "db230c690cf156e619ea19c172a35d978480b80e",
+      "git_blob": "22a5a224e91ce7d78d2ad8d8778c12e436687733",
+      "sha256": "b117349cc0e05875ac280757f15df5412f3f25c1efb4800fac6eb75652e3e837",
+      "bytes": 1333,
+      "url": "https://github.com/tharunekam/open-math-agents/blob/db230c690cf156e619ea19c172a35d978480b80e/statements/opg-stable-set-meeting-all-longest-directed-paths.lean"
+    }
+  ],
+  "supporting_artifacts": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/LPX_ACYCLIC_RESEARCH.json",
+      "sha256": "dac34eef1f66e5ca9d99999632320e8a7c1a49a315187ae223c4f7fab169e555",
+      "bytes": 4271
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/LPX_ACYCLIC_RESEARCH.md",
+      "sha256": "3466bb657b60dfb482a9b2f315196512282470a922cdeb0396f24446b00cd9ec",
+      "bytes": 3351
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/LPX_ACYCLIC_PRECHECK.json",
+      "sha256": "b68b4799fa352743ae49e20564e4ce56ca34e5bc53fc2ddf5637014896294a66",
+      "bytes": 1254
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/LPX_ACYCLIC_LINT.json",
+      "sha256": "915c0dbe35cffcc52bcda689286594b983882da10fb152c806843c0fa7664aa6",
+      "bytes": 576
+    }
+  ],
+  "statement_fidelity": {
+    "result": "pass",
+    "N_unrestricted": true,
+    "arbitrary_Digraph_on_Fin_N": true,
+    "only_graph_hypothesis": "forall v, not Relation.TransGen D.Adj v v",
+    "single_set_S_for_all_longest_paths": true,
+    "all_path_lengths_and_injective_paths_preserved": true,
+    "global_maximal_length_premise_preserved": true,
+    "stable_relation_direction_preserved": true,
+    "no_added_nonempty_or_decidability_hypotheses": true
+  },
+  "proof_review": [
+    {
+      "step": "source set and stability",
+      "result": "pass",
+      "reason": "S consists of vertices with no incoming edge. For u,v in S, the source premise at v gives not D.Adj u v. The distinctness premise is unused because the stronger statement also holds on the diagonal."
+    },
+    {
+      "step": "positive reachability induction",
+      "result": "pass",
+      "reason": "An assumed predecessor edge u to p 0 supplies TransGen.single. Fin.induction has predecessor index i.castSucc and successor i.succ, exactly the indices of hp.2 i. TransGen.tail extends reachability by that directed edge."
+    },
+    {
+      "step": "predecessor outside the existing path",
+      "result": "pass",
+      "reason": "A range witness gives p i = u. Rewriting the positive transitive path u to p i yields TransGen D.Adj u u, directly contradicting hacyclic u. This also covers a predecessor equal to the first vertex."
+    },
+    {
+      "step": "injectivity after prepending",
+      "result": "pass",
+      "reason": "Fin.cons_injective_of_injective takes precisely u outside Set.range p and Function.Injective p. It proves injectivity of q = Fin.cons u p."
+    },
+    {
+      "step": "adjacency after prepending",
+      "result": "pass",
+      "reason": "Fin.cases separates the new first edge from shifted original edges. At zero, cons_zero and cons_succ recover the predecessor edge. At successor j, j.succ.castSucc and j.castSucc.succ have the same Fin value and proof-irrelevant bound fields, and cons_succ recovers hp.2 j. The domains Fin (n+2) and Fin ((n+1)+1) are definitionally equal."
+    },
+    {
+      "step": "maximality contradiction",
+      "result": "pass",
+      "reason": "q has n+1 arcs. hmax (n+1) q hq gives n+1 <= n, which omega contradicts. Thus p 0 belongs to the fixed set S and index 0 witnesses intersection."
+    }
+  ],
+  "edge_cases": {
+    "N_zero": "No inhabitant of Fin N is chosen globally; the path premise supplies any vertex used. The existential source set is still well-defined.",
+    "n_zero": "A predecessor of the sole vertex extends to a one-edge path, contradicting maximality. Fin 0 successor branches are vacuous.",
+    "loops": "Acyclicity forbids loops through TransGen.single; no separate loopless assumption is needed."
+  },
+  "api_evidence": [
+    {
+      "names": [
+        "Fin.induction",
+        "Fin.cases",
+        "Fin.castSucc_succ"
+      ],
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Fin/Lemmas.html",
+      "kind": "official current documentation, not an immutable runtime pin"
+    },
+    {
+      "names": [
+        "Fin.cons_injective_of_injective",
+        "Fin.cons_zero",
+        "Fin.cons_succ"
+      ],
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Basic.html",
+      "kind": "official current documentation, not an immutable runtime pin"
+    },
+    {
+      "names": [
+        "Relation.TransGen.single",
+        "Relation.TransGen.tail"
+      ],
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#Relation.TransGen",
+      "kind": "official current documentation, not an immutable runtime pin"
+    }
+  ],
+  "trust_review": {
+    "new_sorry_or_admit": false,
+    "new_axioms": false,
+    "unsafe_or_native_decide": false,
+    "custom_elaboration_or_external_execution": false,
+    "imported_original_main_contains_sorry": true,
+    "original_main_or_reduction_main_invoked": false,
+    "alternate_R1_imported": false,
+    "target_and_path_definitions_ordinary": true,
+    "axiom_dependencies_actually_printed": false,
+    "comment": "Importing the source statement makes its original main available, but this proof refers only to H1 and IsDirectedPath definitions and proved core/Mathlib APIs. Actual #print axioms must still confirm the compiled declaration dependency closure."
+  },
+  "lint": {
+    "reported_by_author": true,
+    "independently_read_precheck_and_output": true,
+    "reported_unmodified_lint_exit_code": 0,
+    "source_main": "db230c690cf156e619ea19c172a35d978480b80e",
+    "source_hashes_independently_rechecked_at_that_revision": true,
+    "repeated_lint_during_this_review": false
+  },
+  "scope": {
+    "completes": "Known acyclic case in the exact R2.H1 catalog obligation, conditional on actual checker acceptance.",
+    "does_not_complete": [
+      "remaining cyclic R2.H2",
+      "full Laborde-Payan-Xuong conjecture"
+    ],
+    "mathematical_novelty_claim": false,
+    "existing_coverage_note": "The same-repo research packet records broader private kernel mathematics in alternate R1; parent explicitly approved registering this unclosed exact leaf without a novelty claim."
+  },
+  "compiler_status": {
+    "local_lean_run": false,
+    "kernel_acceptance_claimed": false,
+    "actual_axiom_set": null,
+    "remaining_gate": "Run the unmodified repository checker against these exact proof bytes under the pinned Lean and dependency runtime, including actual axiom validation."
+  },
+  "blocking_findings": []
+}

@@ -1,0 +1,68 @@
+{
+  "status": "complete_source_candidate; independent_review_and_pinned_Lean_check_pending",
+  "source_path": "target-analysis/AlignedWindowDepth.lean",
+  "source_sha256": "9021c54f27fd02bf5b79035f21c25dce648bafb3927e6b9314dfc35f51b1c4a4",
+  "source_bytes": 2813,
+  "guard_path": "target-analysis/AlignedWindowDepth.guard.lean",
+  "guard_sha256": "90f68f871ea94e1af10fbffcc5d9b6c86c8f8191aaad3690faeb568af9e5f04f",
+  "guard_bytes": 519,
+  "hypothesis": "For every prime p <= L there exists a natural a with p^a | N+1 and L < p^a; L >= 3.",
+  "conclusion": "For each 1 <= c <= L, N+1=c*((N+1)/c-1+1), and p*c | N+1 for every prime p <= L.",
+  "argument": [
+    "For every prime q <= L, use the depth exponent a. If v_q(c) >= a, q^a | c <= L contradicts q^a > L. Hence v_q(c) < a.",
+    "Because p is prime, v_q(p) <= 1. Therefore v_q(p*c) <= a <= v_q(N+1).",
+    "For q > L, q divides neither p nor c, so its exponent in p*c is zero. The prime-factorization divisibility criterion yields p*c | N+1.",
+    "Use p=2 to obtain c | N+1. Since N+1 is nonzero, the quotient is at least one. Division cancellation and predecessor cancellation supply the explicit normalized equation."
+  ],
+  "primary_API_sources": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html",
+      "declarations": [
+        "Nat.factorization_prime_le_iff_dvd",
+        "Nat.Prime.pow_dvd_iff_le_factorization"
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Defs.html",
+      "declarations": [
+        "Nat.factorization_mul",
+        "Nat.Prime.factorization",
+        "Nat.factorization_eq_zero_of_not_dvd"
+      ]
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Dvd.html",
+      "declarations": [
+        "Nat.dvd_mul_left",
+        "Nat.mul_div_cancel'",
+        "Nat.le_of_dvd"
+      ]
+    }
+  ],
+  "scope_limits": [
+    "No central-binomial divisibility premise or conclusion.",
+    "The separate deep Mersenne modulus-to-depth derivation remains ordinary mathematics, not part of this formal helper.",
+    "This supporting bridge composes with the frozen generic obstruction; it is not a catalog leaf or a new mathematical novelty claim."
+  ],
+  "pure_adapter_preflight": {
+    "adapter_snapshot_commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+    "adapter_sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "functions_called": [
+      "check_source_policy",
+      "assembled_bytes"
+    ],
+    "status": "passed",
+    "declarations": [
+      {
+        "name": "Research.Erdos396.AlignedWindowDepth.normalized_alignment",
+        "guard_name": "Research.Erdos396.AlignedWindowDepth.Guards.normalized_alignment"
+      }
+    ],
+    "assembled_sha256": "4d1e6ec2a3b0eae05b7445b81db20d2b687904e0c85d6ec514cea9b792a725f5",
+    "assembled_bytes": 3501,
+    "audit_sha256": "b83664213837e8db4e51dd5b7abc4287787e83130b83b3fc276a7bd001c588c3",
+    "expected_axiom_reports": 2,
+    "compiler_invoked": false,
+    "request_or_remote_provenance_validated": false
+  }
+}

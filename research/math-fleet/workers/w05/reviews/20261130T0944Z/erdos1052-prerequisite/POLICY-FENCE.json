@@ -1,0 +1,48 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "pin": "76df98d912da07e9b0683f36f991eb3711ada5d1",
+  "policy_path": "research/math-fleet/docs/CURRENT_USER_SCOPE.md",
+  "policy_lines": [
+    5,
+    7,
+    15,
+    17,
+    23,
+    25
+  ],
+  "policy_blob": "36eb6f4b2fd37c4338bcb342da639b9cbe18ba67",
+  "coordinator_path": "research/math-fleet/tools/coordination.py",
+  "coordinator_blob": "065eb9ba371c29a2939d478e430c22b78ea36a1b",
+  "coordinator_sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+  "tested_function": "artifact(evidence, tid, exact=True)",
+  "dry_run": "Pure validation on deliberately modeled artifacts, without constructing a publication intent or editing any control state. Original commit is only a syntactically valid SHA fixture.",
+  "cases": [
+    {
+      "artifact_kind_supplied": "exact_target_reduction",
+      "target_id_supplied": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1",
+      "actual_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.lean",
+      "result": "rejected",
+      "reason": "invalid artifact kind"
+    },
+    {
+      "artifact_kind_supplied": "exact_target_proof",
+      "target_id_supplied": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1",
+      "actual_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.lean",
+      "result": "rejected",
+      "reason": "exact target filename mismatch"
+    },
+    {
+      "artifact_kind_supplied": "exact_target_proof",
+      "target_id_supplied": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.H2",
+      "actual_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.lean",
+      "result": "rejected",
+      "reason": "exact target filename mismatch"
+    }
+  ],
+  "scope_interpretation": {
+    "direct_user_authorization_recorded": "Project GitHub operations are confined to tharunekam/open-math-agents.",
+    "fleet_publishing": "The checked-in scope document explicitly requires the original full coordinator for all publication operations in the fleet protocol, and describes the portable worker adapter as lease-only.",
+    "code_enforcement": "The exact-stage artifact predicate accepts proof/disproof kinds and a proofs/<target>.lean path. No current full-coordinator action authorizes this existing reductions/ artifact.",
+    "limits": "The records establish a fleet publication fence. They do not establish a general GitHub branch rule forbidding the repository owner or original author from separately importing a properly credited dependency. This run has no distinct maintainer publication grant or procedure overriding the fleet instruction."
+  }
+}

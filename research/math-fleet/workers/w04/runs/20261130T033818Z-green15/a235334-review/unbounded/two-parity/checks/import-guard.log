@@ -1,0 +1,22 @@
+A235334Review.oddCofactorRatiosUnbounded : ∀ (M : ℕ),
+  ∃ d e,
+    3 ≤ d ∧
+      Odd d ∧
+        0 < e ∧
+          Odd e ∧
+            e ^ 4 < 2 * d ^ 2 ∧ (∀ (p : ℕ), Nat.Prime p → p ∣ d → p = 2 ∨ p % 4 = 3) ∧ M * d ^ 2 < (2 * d * e) ^ 2 + 1
+'A235334Review.oddCofactorRatiosUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+A235334Review.largerPrimeOfOddUnboundedFamily : ∀ (d e : ℕ),
+  3 ≤ d →
+    Odd d →
+      0 < e →
+        Odd e →
+          e ^ 4 < 2 * d ^ 2 →
+            (∀ (p : ℕ), Nat.Prime p → p ∣ d → p = 2 ∨ p % 4 = 3) →
+              have D := d ^ 2;
+              have k := (2 * d * e) ^ 2 + 1;
+              have u := D * k;
+              Nat.Prime (2 * u ^ 2 - 1) →
+                (∀ (a b : ℕ), 0 < a → 0 < b → a * b = (2 * u ^ 2 - 1) * (2 * u ^ 2 + 1) → IsSquare (a + b)) →
+                  Nat.Prime (2 * u ^ 2 + 1)
+'A235334Review.largerPrimeOfOddUnboundedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]

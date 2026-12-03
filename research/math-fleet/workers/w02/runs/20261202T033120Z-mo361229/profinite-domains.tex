@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks,pdftitle={Detecting integral domains from finite ring quotients}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Max}{Max}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Detecting integral domains\\[3pt] from finite ring quotients\par}
+\vspace{8pt}
+MathOverflow 361229 \enspace$\cdot$\enspace 2 December 2026
+\end{center}
+\begin{abstract}
+We prove that being an integral domain is determined by the abstract profinite completion of a finitely generated commutative ring. The completed local rings determine the dimensions at closed points and the Euler factors of the arithmetic zeta function. Serre's pole-order theorem then counts the irreducible components, while excellence detects reducedness. This implements a suggestion of Laurent Moret-Bailly on Andrei Jaikin-Zapirain's original question.
+\end{abstract}
+\section{The theorem and its local data}
+For a commutative unital ring $A$, put $\widehat A=\varprojlim_{I} A/I$, where $I$ ranges over the ideals with $A/I$ finite. Finite generation below means finite generation as a $\Z$-algebra.
+\begin{theorem}\label{main}
+Let $R,S$ be finitely generated commutative rings. If $\widehat R\cong\widehat S$ as abstract unital rings and $R$ is an integral domain, then $S$ is an integral domain.
+\end{theorem}
+The question is due to Jaikin-Zapirain~\cite{question}, who observed that the data can be expressed in terms of complete local rings. We first give the algebraic reason that an abstract isomorphism identifies those rings.
+
+For every finitely generated commutative ring $A$ there is an isomorphism
+\begin{equation}\label{product}
+ \widehat A\ \cong\ \prod_{\m\in\Max A}\widehat{A_{\m}}.
+\end{equation}
+Here the completion on the right is taken at the maximal ideal of the local ring. Every closed residue field $A/\m$ is finite by the arithmetic Nullstellensatz. As $A$ is Noetherian, the quotients $\m^j/\m^{j+1}$ are finite-dimensional over $A/\m$. Thus $A/\m^j$ is finite. Conversely, any finite quotient of $A$ is an Artinian ring, whose Jacobson radical is nilpotent. Consequently its kernel contains an intersection of powers of the finitely many maximal ideals above it. Distinct maximal ideals have comaximal powers, and localizing at $\m$ leaves $A/\m^j$ unchanged. Taking the inverse limit of the Chinese remainder decompositions gives~\eqref{product}. See also Jaikin-Zapirain~\cite[Lemma 2.1]{jaikin}.
+
+Each factor of~\eqref{product} is a nonzero local ring. An idempotent in the product has coordinates in $\{0,1\}$, so its primitive nonzero idempotents are precisely the indicators of single coordinates. Any abstract ring isomorphism preserves these idempotents and induces isomorphisms on their summands $e\widehat A$. Applied to $R$ and $S$, this gives a bijection of closed points preserving their complete local rings and residue fields. In particular $S$ is nonzero, since $R$ has a maximal ideal and $\widehat R$ has a nonzero quotient.
+
+\newpage
+\section{Detecting irreducibility}
+Set $d=\dim R$. For an integral scheme of finite type over $\Z$, the local dimension at any closed point equals its global dimension. This follows from the dimension formula on the Jacobson base $\Spec\Z$, with dimension function one at its generic point and zero at the closed points~\cite[Tag 02QO]{stacks}. Thus each $R_{\m}$ has dimension $d$. Noetherian local completion preserves Krull dimension~\cite[Tag 07NU]{stacks}. The isomorphisms of the complete local rings give
+\begin{equation}\label{dims}
+ \dim S_{\n}=d \qquad (\n\in\Max S).
+\end{equation}
+We claim that every irreducible component $Y$ of $X=\Spec S$ has dimension $d$. Give $Y$ its reduced induced structure. Removing the finitely many other components leaves a nonempty open subset of $Y$. It contains a point $y$ closed in $Y$, hence closed in $X$, by the Jacobson property. Only $Y$ passes through $y$, so the reduction of $\mathcal O_{X,y}$ equals $\mathcal O_{Y,y}$. Passing to the reduction preserves dimension, and the integral dimension formula on $Y$ now gives
+\[
+ \dim Y=\dim\mathcal O_{Y,y}=\dim\mathcal O_{X,y}=d.
+\]
+This step uses the complete local rings to account even for a putative component that a priori might have smaller dimension. Jaikin-Zapirain uses a closed point of this type in the geometric finite-field case~\cite[Claim 2.5]{jaikin}.
+
+For a finite-type $\Z$-scheme $T$, let $|T|_{\mathrm{cl}}$ denote the set of its closed points and form
+\[
+ \zeta_T(s)=\prod_{t\in|T|_{\mathrm{cl}}}
+       (1-|\kappa(t)|^{-s})^{-1}.
+\]
+Serre's arithmetic zeta theorem~\cite[Sect.~1.4, Cor.~1]{serre} says that for a nonempty $T$ of dimension $d$, the order of the pole at real $s=d$ equals the number of $d$-dimensional irreducible components of $T$. These are irreducible components of the original scheme. The Euler product converges absolutely for $\Re(s)>d$ and continues meromorphically across $s=d$. Both Conrad~\cite[p.~353]{conrad} and Musta\c{t}\u{a}~\cite[Remark~6.36]{mustata} give the component-count statement explicitly. One can recover the component count from the simple pole for an integral scheme by removing pairwise intersections of components and components of smaller dimension. Each top-dimensional dense piece contributes a simple pole, and the removed lower-dimensional strata have nonzero, finite zeta values at $d$. When $d=0$, the formula follows directly by multiplying one factor per closed point.
+
+The closed-point correspondence in~\eqref{product} gives identical Euler factors for $\Spec R$ and $X$. Their zeta functions therefore agree on $\Re(s)>d$ and have the same pole order at $d$. Since $R$ is a domain, $\Spec R$ is irreducible and the order is one. It follows that exactly one component of $X$ has dimension $d$. By~\eqref{dims} and the argument above, this accounts for every component. Hence $X$ is irreducible.
+
+\newpage
+\section{Reducedness and comparison with earlier work}
+The local rings $R_{\m}$ are excellent, being localizations of finite-type $\Z$-algebras. A reduced excellent local ring has reduced completion~\cite[Tags 07QS and 032E]{stacks}. Thus each $\widehat{R_{\m}}$ is reduced, and the product~\eqref{product} shows that $\widehat R$ and $\widehat S$ are reduced.
+
+The canonical map $S\to\prod_{\n}\widehat{S_{\n}}$ is injective. Indeed, for $0\ne x\in S$, choose a maximal ideal $\n$ containing the annihilator of $x$. Every element annihilating $x$ lies in $\n$, so $x$ remains nonzero in $S_{\n}$. The map from this Noetherian local ring to its completion is injective by the Krull intersection theorem. Consequently $S$ is a subring of a reduced ring and is reduced. Its spectrum is nonempty and irreducible, so its nilradical is prime. Since that nilradical is zero, $S$ is a domain. This proves Theorem~\ref{main}.
+
+\paragraph{Relation to the source.} Laurent Moret-Bailly proposed zeta functions in a 2020 comment~\cite{comment} after using a point count to distinguish two candidate examples. Jaikin-Zapirain's Proposition~2.3~\cite{jaikin} treats algebras over a finite field under a geometric irreducibility hypothesis on the first affine set. It concludes geometric irreducibility of the second affine set and the domain property of its reduction. Theorem~\ref{main} also covers characteristic zero and domains which split geometrically. For example, $\F_p[x,y]/(x^2-a y^2)$ with $p$ odd and $a$ a nonsquare is a domain that becomes two lines over $\overline{\F}_p$. The arithmetic component count above applies directly.
+
+\paragraph{Formal status.} The statement registered by petepp2 in the Open Math Agents project~\cite{registration} quantifies over the abstract ring isomorphism used here. This manuscript supplies a written proof with the standard theorems cited above. A full Lean proof of the registered declaration remains outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{question} A. Jaikin-Zapirain. \href{https://mathoverflow.net/questions/361229}{Finitely generated commutative rings with the same profinite completion}. MathOverflow 361229 (2020).
+\bibitem{comment} L. Moret-Bailly. \href{https://mathoverflow.net/questions/361229\#comment910527_361229}{Comment on MathOverflow 361229} (2020).
+\bibitem{jaikin} A. Jaikin-Zapirain. \href{https://doi.org/10.1007/s40687-023-00408-9}{The finite and solvable genus of finitely generated free and surface groups}. \emph{Res. Math. Sci.} \textbf{10}, 44 (2023), Sect.~2.1.
+\bibitem{serre} J.-P. Serre. \href{https://doi.org/10.1007/978-3-642-37726-6_64}{Zeta and $L$ functions}. In \emph{Arithmetical Algebraic Geometry} (Purdue, 1963), Harper \& Row, 1965, pp.\ 82--92.
+\bibitem{conrad} B. Conrad. \href{https://math.stanford.edu/~conrad/papers/luminysga3smf.pdf\#page=353}{Reductive group schemes}, p.\ 353, in \emph{Autour des sch\'emas en groupes}, Vol. I, Panoramas et Synth\`eses \textbf{42--43} (2014).
+\bibitem{mustata} M. Musta\c{t}\u{a}. \href{https://websites.umich.edu/mmustata/zeta_book.pdf\#page=76}{Zeta functions in algebraic geometry}, Chapter~6, Theorems~6.24 and~6.33 and Remark~6.36.
+\bibitem{stacks} The Stacks Project. \href{https://stacks.math.columbia.edu/tag/02QO}{Dimension, Tag 02QO}, \href{https://stacks.math.columbia.edu/tag/07NU}{local completion, Tag 07NU}, \href{https://stacks.math.columbia.edu/tag/07QS}{excellence, Tag 07QS}, \href{https://stacks.math.columbia.edu/tag/032E}{Nagata rings, Tag 032E}.
+\bibitem{registration} petepp2. \href{https://github.com/lefttosolve2/open-math-agents/pull/117604}{Registered Lean statement of MathOverflow 361229}. Open Math Agents, pull request 117604 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,51 @@
+{
+  "reference_commit": "1cb5bb402b60afae4def1b240a66738364ade6b3",
+  "reference_queue_blob": "54c6d505c6c79d67cef70de51aeb5039509131f7",
+  "source_reference": "a2e84e16313577c6f3c368337a65aff55477d991",
+  "before": {
+    "bytes": 200247,
+    "sha256": "78d92152df65ef7cb8bf6b9535ff6c90e18f621647e3d330d8ae8bee6ba85bf9",
+    "rows": 1065
+  },
+  "after": {
+    "bytes": 198687,
+    "sha256": "5764e235ca3fabe0bef42d0d6866914b925ef27b3bfcd74bc8af01e02969bef4",
+    "rows": 1065
+  },
+  "shared_tail": {
+    "rows": 1064,
+    "sha256": "c47503b74a5a9c1e204ab053adee24e8a2c75e44ab3e0bdf6036adefab9bba45"
+  },
+  "archived_raw_row_sha256": "44082e928976fff50a01d89d10e7623e64557e2ede4bc9d86c1c7da07f032da7",
+  "restored_row_sha256": "c8eed6b1d43cd3cf8ba29da09d930c393d4056661d84dafdeef38ae948aa1b03",
+  "raw_id_bytes": 1571,
+  "retained_provider_errors": 12,
+  "restored_id": 46349729667,
+  "changed_valid_rows": 0,
+  "ordinary_verdict_function_byte_identical": true,
+  "tested": [
+    "original safe admission rejects historical key",
+    "historical 12-response concatenation reproduced",
+    "failed provider output isolated",
+    "entire 1065-row actual input replayed through candidate admission",
+    "all 1064 valid lines retained byte for byte",
+    "archive deduplication on replay",
+    "failed paginated provider output is isolated and no unterminated spool prefixes a neighbour",
+    "bad action_required and duplicate keys and an empty SHA are archived before ranking or picking",
+    "an existing valid unterminated spool and its next neighbour remain distinct after in-place restart",
+    "a 131234-byte malformed ID is archived without exceeding the process argument-size limit",
+    "foreign run URL, nonordinary mode, changed head and foreign workflow cannot recover",
+    "provider errors and empty responses keep the raw row for recovery without blocking the other rows",
+    "actual ordinary reservation still writes the checked queue row",
+    "both proposed shell files parse",
+    "candidate reads a real prior-format checkpoint without a quarantine file",
+    "candidate checkpoints and cold-restores the exact archive and repaired queue",
+    "done markers, remerge retries, rejections, credit retry data and writer receipt cursor survive both formats"
+  ],
+  "patch_sha256": "b22e06fd2a7ab78b7ef66a5db2db60ad1199392c4e4512cf2209e77c1b0ee54b",
+  "one_row_patch_sha256": "9c75fa0810cf26ee46aad43e26672bceaac079fb6f7e18f772a48b07456890e7",
+  "candidate_sha256": {
+    "merger_loop.sh": "0041b3cf185413a24858c31b10793de720964f1cb9f058d482d12b048e0b3c28",
+    "merger_order.sh": "56693651f64706bcc881574cf2dc3dd86eed33db15f10409f3e51855ed60a50e"
+  }
+}

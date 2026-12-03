@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS_EXACT_FINITE_SOURCE_PRIMALITY_GUARD_AND_STATIC_LINT_EVIDENCE",
+  "repository": "tharunekam/open-math-agents",
+  "target_id": "oeis-a401368.R1.H1",
+  "scope": "existing_finite_intermediate_step",
+  "proof": {
+    "path": "proofs/oeis-a401368.R1.H1.lean",
+    "bytes": 14848,
+    "sha256": "c09a4265ff4ed9dc39c45f1d6574b30f527818a9354386fbe85b26e86a9fba49",
+    "git_blob": "65842044b6b04ae5b98dfe4f039916416050104d",
+    "proof_source_commit_S": null,
+    "source_commit_status": "Exact proof bytes frozen; any later S is bound separately."
+  },
+  "source_pins": {
+    "statement_source_commit": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+    "reduction_source_commit": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+    "frozen_checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "reduction": {
+      "path": "reductions/oeis-a401368.R1.lean",
+      "git_blob": "0d9621adf0f84ae72d91086216217e3cf0d8537c",
+      "sha256": "94e01d0befa2bef080b14def195590adca026dfb53cf61741dc971e989d7111f",
+      "bytes": 799
+    },
+    "parent": {
+      "path": "statements/oeis-a401368.lean",
+      "git_blob": "73fcdaf3b712a3ff26076813124960f2dad2ca09",
+      "sha256": "e8391563b07f4da1c5e818c504dc4cf7763c59e02b272f950ffb018106ed84bc",
+      "bytes": 1621
+    },
+    "controller_authenticated_same_sources_at_main_and_checker": true
+  },
+  "frozen_artifacts": {
+    "witnesses.json": "1df730736f818539c1de850dcaef40f746f0656c13143b01e83195caec38cdfa",
+    "literal_guard.lean.txt": "68ae1ec0dccd62d34b81edbe0b770e24a85910839ba5c55b2656f5a1cdd0ccc1",
+    "generate.py": "a5f1078520de88972ef3a6e67a95e944b1043a65a1d3d6b4f539ec4aeff9079f",
+    "LINT.json": "b80461d362c4549cc135b41e8901f530237e05d53c83efe21851a0006385fb0c",
+    "LINT_BINDING.json": "5fb35532a66dde2518e1dbeb1048c5689ac98d775a03dfe80483d475de41a191",
+    "run_static_lint.py": "039ceaf1cfd266217acbf0323cf195257bfe5c9bb00f5ec3cd546e019e10483b"
+  },
+  "mathematical_checks": {
+    "required_n_inclusive": [
+      3,
+      300
+    ],
+    "vacuous_inputs": [
+      0,
+      1,
+      2
+    ],
+    "variables": "n,p,q are natural numbers",
+    "twin_predicate": "Nat.Prime p and (Nat.Prime (p-2) or Nat.Prime (p+2))",
+    "cousin_predicate": "Nat.Prime q and (Nat.Prime (q-4) or Nat.Prime (q+4))",
+    "subtraction": "Natural truncated subtraction, explicitly implemented and retained in guard",
+    "exact_sum": "p+q=2*n",
+    "no_pair_ordering_added": true,
+    "checked_pairs": 298,
+    "all_prime_neighbor_certificates_and_sum_identities_pass": true,
+    "independent_method": "Eratosthenes sieve, distinct twin/cousin indicator convolution, descending-p reconstruction",
+    "complete_prime_limit": 604,
+    "independent_witness_difference_count": 293,
+    "representation_counts_minimum": 1,
+    "representation_counts_maximum": 20,
+    "direction_counts": {
+      "minus/minus": 76,
+      "minus/plus": 98,
+      "plus/minus": 82,
+      "plus/plus": 42
+    },
+    "p_greater_than_q_inputs": [
+      4,
+      139,
+      217,
+      218
+    ],
+    "cousin_q_below_four_inputs": [
+      3,
+      4
+    ],
+    "complete_source_reconstruction_equal": true,
+    "literal_guard_equals_expanded_H1": true,
+    "guard_normalization": "Literal predicate expansion, whitespace, and redundant outer right-associative implication parentheses only",
+    "resource_options": {},
+    "parent_or_reduction_main_invoked": false
+  },
+  "review_evidence": {
+    "independent_enumeration.py": "38de87c7752405ff4d4e97aca1f31751ce2796f25d0e5142680443857c31a020",
+    "INDEPENDENT_ENUMERATION.json": "cba6d4c79f037582a6a993d775c3c24e8ab69d21a6a78c6ca77484ba054fd94c",
+    "verify_candidate.py": "febd64224c216310250f0e1df3024e46a9e475a16fa1176a0e64c6a2c7314c75",
+    "CANDIDATE_CHECK.json": "ddac6c286b2458e92a22669e86707c90e9be9f2219a32c79d26c568b5c2ae82d"
+  },
+  "static_lint": {
+    "author_supplied_original_exit_code": 0,
+    "ok": true,
+    "errors": [],
+    "exact_target_and_source_hash_bound": true,
+    "original_checker_git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823",
+    "original_checker_sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+    "complete_staging_runner_delta_inspected": true,
+    "reviewer_reran_lint": false
+  },
+  "credits": {
+    "reduction_and_recorded_prior_finite_assertion": "@dogaozden",
+    "conjecture_attribution_in_supplied_statement": "Ali Ashter"
+  },
+  "remaining_gate": "Actual hosted unmodified official checker, exact source/guard and pinned environment, successful exits and permitted transitive axioms.",
+  "material_findings": [],
+  "lean_run_performed": false,
+  "kernel_success_claimed": false,
+  "remote_calls_performed": false,
+  "control_or_remote_mutations": false,
+  "source_edited": false,
+  "novelty_claim": false,
+  "H2_proved": false,
+  "parent_conjecture_closed": false
+}

@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "finalized_at": "2026-11-30T11:38:26.974323+00:00",
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a275656.R1.H1",
+  "target_sha256": "a74972637298f47370bf1525d986b71ac4e2abfce0151090791d246401c89db3",
+  "assigned_worker": "w08",
+  "status": "no_snapshot_admission_blocker; fresh_fenced_take_required_after_current_target_release",
+  "main_commit": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+  "official_checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+  "sources": {
+    "REDUCTION.lean": {
+      "path": "reductions/oeis-a275656.R1.lean",
+      "current_main": {
+        "git_blob": "09b71544e25514078575e140b5f17aac66acd2fd",
+        "url": "https://github.com/tharunekam/open-math-agents/blob/0359fcdc807047ee0eda3b5c83418506e3ac8874/reductions/oeis-a275656.R1.lean"
+      },
+      "frozen_checker": {
+        "git_blob": "09b71544e25514078575e140b5f17aac66acd2fd",
+        "url": "https://github.com/tharunekam/open-math-agents/blob/e191f84ed55c2358d609a1160837cbc1397e06bd/reductions/oeis-a275656.R1.lean"
+      },
+      "bytes_equal": true,
+      "bytes": 839,
+      "sha256": "aa728e0cac2aa08c9b96611a0c7d547af5e23df3eb12f0a6f02d8582508381c1"
+    },
+    "STATEMENT.lean": {
+      "path": "statements/oeis-a275656.lean",
+      "current_main": {
+        "git_blob": "442aa152831527e61c04486d538399adb43536d7",
+        "url": "https://github.com/tharunekam/open-math-agents/blob/0359fcdc807047ee0eda3b5c83418506e3ac8874/statements/oeis-a275656.lean"
+      },
+      "frozen_checker": {
+        "git_blob": "442aa152831527e61c04486d538399adb43536d7",
+        "url": "https://github.com/tharunekam/open-math-agents/blob/e191f84ed55c2358d609a1160837cbc1397e06bd/statements/oeis-a275656.lean"
+      },
+      "bytes_equal": true,
+      "bytes": 1210,
+      "sha256": "146728d0c0647478db5504c2edd53196700b90708fb706e6a86b6372b32fcc95"
+    }
+  },
+  "literal_statement": "\u2200 n : \u2115, n \u2264 200 \u2192 (0 < n \u2192 \u2203 k x y z : \u2115, x \u2264 y \u2227 y \u2264 z \u2227 4 ^ k * (1 + x ^ 2 + y ^ 2) + z ^ 2 = n)",
+  "target_import": "OMAReductions.R_oeis_a275656_R1",
+  "target_guard": "_root_.OMA.R_oeis_a275656_R1.H1",
+  "proof_path": "proofs/oeis-a275656.R1.H1.lean",
+  "source_fidelity": {
+    "domain": "All variables natural; zero witnesses permitted; n=0 is vacuous.",
+    "ordering": "Both x\u2264y and y\u2264z are genuine requirements.",
+    "excluded_scope": "H2 (n>200) and the unrestricted parent theorem.",
+    "prior_credit": "Reduction credits @dogaozden. Parent attributes the conjecture to Zhi-Wei Sun (2016-08-04).",
+    "prior_finite_assertion": "Original reduction already describes H1 as a finite computation checked case by case. Preserve this existing source claim; no prior certificate was recovered or independently kernel-audited here.",
+    "novelty_claim": false,
+    "parent_placeholder": "Parent main ends in its existing sorry; a later independent H1 proof must not depend on that theorem."
+  },
+  "inventory": {
+    "baseline_commit": "8f25765fb90e6a449159638d3082a1cd62b03583",
+    "family_paths": [
+      "reductions/oeis-a275656.R1.lean"
+    ],
+    "complete_comparison_chain": "COMPARISON_FILES.json",
+    "file_counts": [
+      142,
+      245,
+      130
+    ],
+    "exact_or_ancestor_proof_present": false,
+    "descendant_reduction_present": false,
+    "compositional_closure_found": false,
+    "method": "Complete cached registered proof/reduction tree carried through three complete bounded comparisons with no family changes."
+  },
+  "admission_annotations": {
+    "data/catalog.json": {
+      "sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+      "git_blob": "dfdf3b5d704e110e83e6559721093cfcd7b338d3",
+      "exact_parent_id_present": false
+    },
+    "data/extra2.json": {
+      "sha256": "d85c52385b56273779f8a604937baa91146000713cdc61dbe7c27d3895c04a7b",
+      "git_blob": "a33e4e9b343c96ce37932644722ab4da95956c77",
+      "exact_parent_id_present": true
+    },
+    "data/status_overrides.json": {
+      "sha256": "02b9f9f330810bbc88cf2741d10a997134974dc126390fbd67130fa6883ddd5e",
+      "git_blob": "41be8c8dbcb8954f83ae1a36462ad249d0b4c0af",
+      "exact_parent_id_present": false
+    },
+    "data/settled_elsewhere.json": {
+      "sha256": "c69a64e936a41db8a3edecf6f6546054636ef9863e70924722e7341983fca3fe",
+      "git_blob": "cabf204aaebe4ec5dbc3b9f1e4932df69854ef94",
+      "exact_parent_id_present": false
+    },
+    "data/elsewhere_cleared.json": {
+      "sha256": "433c03ffb00d9a728b73aa23ed5ddb35d5605447fb4bc909c128854e53419b56",
+      "git_blob": "0fc9616405960659130060bbc44787c10025eef9",
+      "exact_parent_id_present": false
+    },
+    "data/placeholders.json": {
+      "sha256": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+      "git_blob": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+      "exact_parent_id_present": false
+    }
+  },
+  "registration": "Exact OEIS parent row in data/extra2.json, with current R1 defining H1/H2. This OEIS row is not in the separate data/catalog.json collection.",
+  "pr_checks": {
+    "family_pr_search": {
+      "query": "\"A275656\"",
+      "state": "all",
+      "result": {
+        "issues": []
+      }
+    },
+    "exact_pr_search": {
+      "query": "\"oeis-a275656.R1.H1\"",
+      "state": "all",
+      "result": {
+        "issues": []
+      }
+    },
+    "canonical_head_pr_search": {
+      "query": "head:math-fleet/proof/a74972637298f47370bf1525d986b71ac4e2abfce0151090791d246401c89db3",
+      "state": "all",
+      "result": {
+        "issues": []
+      }
+    },
+    "canonical_ref": {
+      "ref": "refs/heads/math-fleet/proof/a74972637298f47370bf1525d986b71ac4e2abfce0151090791d246401c89db3",
+      "result": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+          "status": "404"
+        }
+      }
+    },
+    "all_open_main_prs": [
+      {
+        "number": 126,
+        "title": "Proof: oeis-a303363.R1.H1",
+        "head": "c820fd0ac5fa3f7510c8fadf815681bc9673e090",
+        "head_ref": "math-fleet/proof/202738e31b5c9d75a81fddea5d46a6caa6c3faef32f626800cdc9df3a99654c8",
+        "head_repository": "tharunekam/open-math-agents",
+        "base": "main",
+        "url": "https://github.com/tharunekam/open-math-agents/pull/126",
+        "changed_file_count": 1,
+        "candidate_family_changes": [],
+        "catalog_paths": [
+          "proofs/oeis-a303363.R1.H1.lean"
+        ]
+      },
+      {
+        "number": 120,
+        "title": "Kernel check the W08 conic-to-incidence chain and audit K=61 refinement",
+        "head": "6d73128b5fa7816500d5b7cfc18a23fa02eff4d4",
+        "head_ref": "review/w08-conic-incidence-20261130",
+        "head_repository": "tharunekam/open-math-agents",
+        "base": "main",
+        "url": "https://github.com/tharunekam/open-math-agents/pull/120",
+        "changed_file_count": 368,
+        "candidate_family_changes": [],
+        "catalog_paths": []
+      },
+      {
+        "number": 104,
+        "title": "Prove the finite A390799 representation-count range",
+        "head": "b8bc4b8970bd097be0985092c68c3f4b818f2958",
+        "head_ref": "math-fleet/proof/ef5c8c5942727a18aa590d17bb48a47a706332a11739ee2e08f86da6d33495d2",
+        "head_repository": "tharunekam/open-math-agents",
+        "base": "main",
+        "url": "https://github.com/tharunekam/open-math-agents/pull/104",
+        "changed_file_count": 1,
+        "candidate_family_changes": [],
+        "catalog_paths": [
+          "proofs/oeis-a390799.R1.H1.lean"
+        ]
+      }
+    ]
+  },
+  "control": {
+    "commit": "5b9ef6d4f7115746833c9194dd0823f9de0a102b",
+    "revision": 568,
+    "updated_at": "2026-11-30T11:20:30.858821Z",
+    "git_blob": "fd67d06897c8ae7d47b8497178db390d0509a297",
+    "sha256": "402ef433a4f32c3c37ce826f85a28b3db4774a2e3d07cd292545ae3195ce402c",
+    "controller_exact_readback_confirmed": true,
+    "source_path": "next_worker_coordination/a267_heartbeat1_retry1/proposal.json",
+    "worker_record": {
+      "generation": 5,
+      "lease": {
+        "expires_at": "2026-11-30T12:50:30.858821Z",
+        "heartbeat_at": "2026-11-30T11:20:30.858821Z",
+        "run_id": "w08-controller-graph-continuation-20261130T0851Z",
+        "started_at": "2026-11-30T08:52:56.132286Z",
+        "target": "oeis-a267861.R1.H1",
+        "worker_generation": 5
+      }
+    },
+    "target_record": null,
+    "assignment_override": null,
+    "freshness_limit": "Snapshot only; root must refresh CONTROL/main/competitors at the claim boundary."
+  },
+  "policy": {
+    "current_user_scope": "a343387_verification/reference/CURRENT_USER_SCOPE.md",
+    "operating_protocol": "a343387_verification/reference/OPERATING_PROTOCOL.md",
+    "principles": [
+      "Same owner repository only.",
+      "Exact target and side conditions; preserve source credits.",
+      "Exclude exact/ancestor accepted proof, compositional closure, pending exact proof and occupied target.",
+      "Obtain live worker and exact-target fences before proof development.",
+      "Unmodified official checker, exact target guard and allowed-axiom audit before publishing."
+    ],
+    "admission_data_unchanged": true,
+    "official_checker_and_check_proof_unchanged": true,
+    "prior_operational_delta_review": "a343411_admission/POLICY_DELTA.patch",
+    "new_non_checker_operational_changes": [
+      "tests/test_group_commits.py",
+      "tools/git_merge.sh"
+    ]
+  },
+  "tractability": {
+    "route": "After a proper claim, choose explicit witnesses for each n=1,\u2026,200 and discharge natural equalities and ordering with trusted arithmetic proof tactics.",
+    "complete_search_bounds": {
+      "k_max": 3,
+      "z_max": 14,
+      "x_y_z_ordered": true,
+      "tuple_box_size": 2720
+    },
+    "ordinary_justification": "The left side is at least 4^k and at least z\u00b2, so n\u2264200 implies k\u22643 and z\u226414; x\u2264y\u2264z bounds x and y.",
+    "prior_diagnostic": "Earlier bounded triage observed coverage of all 200 positive inputs using exact integer arithmetic; no witness table or proof was saved. This audit creates no new certificate and makes no kernel claim."
+  },
+  "no_claim": true,
+  "no_proof_or_witness_certificate_created": true,
+  "no_remote_mutation": true,
+  "runtime_invoked": false,
+  "remaining_gate": "Root must preserve/resolve and release the held A267861 target under the original coordinator, refresh exact availability and live fences, and perform a guarded take before assigning A275656 proof development."
+}

@@ -1,0 +1,94 @@
+{
+  "status": "generic source-to-proposition and source-to-Std.Sat.CNF bridges verified by Lean 4.33.1",
+  "state_assumptions": [
+    "NoRedTriples c",
+    "NoBlueRuns c",
+    "Compatible s c"
+  ],
+  "fixed_red": "Compatible.double locates a red q with stride*(2*p)=stride*(2*q), forcing q=p.",
+  "fixed_blue": "Compatible.possible makes every red p available. Absence of its candidate bit refutes red.",
+  "cut82": {
+    "fixed_red": [
+      38,
+      69,
+      77,
+      87,
+      108,
+      112,
+      217
+    ],
+    "fixed_blue": 40,
+    "undetermined": 171,
+    "canonical_input_clauses": 6260,
+    "native_cnf_reconstruction": "byte-identical to original canonical and core DIMACS across all rows",
+    "actual_cut_82_lrat_kernel": "unverified",
+    "earlier_cut82_result": "already closed by the original kernel search, separately from these generic lemmas"
+  },
+  "standalone_tests": {
+    "propositional": {
+      "elapsed_seconds": 9.319,
+      "peak_child_KiB": 1698076,
+      "axiom_reports": [
+        "'_private._stdin.0.OMA.W315Gap112.sourceAtom_iff' depends on axioms: [propext, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.sourceTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.closedOfSourceUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.cnfSmoke' depends on axioms: [propext]",
+        "'_private._stdin.0.OMA.W315Gap112.cnfSmokeClosed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "typed_Std_Sat_CNF": {
+      "elapsed_seconds": 4.779,
+      "peak_child_KiB": 1703472,
+      "axiom_reports": [
+        "'_private._stdin.0.OMA.W315Gap112.sourceAtom_iff' depends on axioms: [propext, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.sourceTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.closedOfSourceUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.cnfSmoke' depends on axioms: [propext]",
+        "'_private._stdin.0.OMA.W315Gap112.cnfSmokeClosed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.sourceStdCnf_sat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.closedOfStdCnfUnsat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.typedSmokeRows' depends on axioms: [propext, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.typedSmokeUnsat' depends on axioms: [propext, Quot.sound]",
+        "'_private._stdin.0.OMA.W315Gap112.typedSmokeClosed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "files": {
+    "SourceCnf.lean.inc": {
+      "size": 5957,
+      "sha256": "0e3c96a3e3dc1fda082ba6d63177bfa18f740bbcf4b9f04f4b8a987ddc0b3555"
+    },
+    "SourceStdCnf.lean.inc": {
+      "size": 4120,
+      "sha256": "cb2ff4569d96ac32478fb3689ed6b32856c23753e5a0a6b90d51cef49f764164"
+    },
+    "SourceCnfSmoke.lean": {
+      "size": 7869,
+      "sha256": "92e6805304698bdf5a96f970eceeeba3ec05a657a14e2d97d059653710c72c20"
+    },
+    "SourceStdCnfSmoke.lean": {
+      "size": 12602,
+      "sha256": "6b4ed8373d1dead51064be35f6f430e9fb17bc2c71b7a2daad16938228ff4316"
+    },
+    "encode_cnf_origins.py": {
+      "size": 2342,
+      "sha256": "be373406976072fe1591ba5b575fd0d411b6a7593373ec71dd94166abac44ef6"
+    },
+    "cut82-literal-state.json": {
+      "size": 4221,
+      "sha256": "997915acd545258730e61198f374723530a049d4a135f3ab730c74501e696fed"
+    },
+    "CUT82-STD-ORIGINS.json": {
+      "size": 733,
+      "sha256": "179b78aff7aa14b9789d0dc33c4db63e3aae93e22dde086c490b53ff6cf3a994"
+    },
+    "cut82-canonical-origins.le16": {
+      "size": 12520,
+      "sha256": "a18b1a4e153b22c0322fa0915009a47ca260458195242570eb80047b82ca2450"
+    },
+    "cut82-core-origins.le16": {
+      "size": 5248,
+      "sha256": "22a717bc3734ba4b42d8d4f9956b1a71f6b616bed5118d4295e1f2478e78b1a5"
+    }
+  }
+}

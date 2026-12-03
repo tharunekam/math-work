@@ -1,0 +1,44 @@
+{
+  "status": "PASS_independent_ordinary_semantics_exact_assembly_and_guard_scope_review_not_compiled",
+  "reviewer": "/root/crt_research",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v1.lean",
+    "sha256": "4cc891470d46fbbde57098f6ca2dcc0f0a6852f4d47f82bcb384baa2191202d7"
+  },
+  "append": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v1.append.lean",
+    "sha256": "d5c70a149117c0167e85766c99a004c97aaeb8114a36d57f9d7cfc634a3f9cc8"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v1.guard.lean",
+    "sha256": "0f8743b0199eee613a983de242c61ad29e68749f090add9ed021a3d58e366e86"
+  },
+  "proof_checks": [
+    "The actual reduced-factorial alignment is used only through the checked depth theorem, then the checked normalized alignment and roughness/coprimality theorem. Full whole-window payment is retained explicitly.",
+    "For every c in1..L, normalization gives N+1-c=c*r(c). Every prime divisor of r(c) exceeds L by roughness.",
+    "The checked congruence r(c)%3=2 implies r(c)>=2, so its prime factor set is nonempty; this excludes both0 and1 before the singleton argument.",
+    "If the prime factor set had cardinality<2, nonemptiness makes it a singleton{p}. All prime divisors then equal p, so the standard natural factor reconstruction yields r(c)=p^primeFactorsList.length. The v2 no-prime-power theorem applies, with no assumption that the exponent is positive needed.",
+    "The contradiction uses p>L from roughness and full payment; it never imports an invalid uniform p^(2e)<=2N obstruction.",
+    "Pairwise coprimality of distinct normalized factors makes their finite prime-divisor sets pairwise disjoint. The indices j=0..L-1 correctly correspond to c=j+1.",
+    "The disjoint biUnion has cardinality equal to the sum of factor-set cardinalities, hence at least2L. This counts distinct primes, not multiplicities.",
+    "Every such prime divides r(j+1), then N-j, then the descending product. The product is nonzero because L<=N. Prime-factor membership is therefore valid and every counted prime survives the filter L<p.",
+    "The subset cardinality comparison proves exactly the guard conclusion. No assumption that all normalized factors are semiprime is made.",
+    "No endpoint existence or new original mathematical result is asserted; the statement formalizes the previously reviewed structural necessity."
+  ],
+  "edge_cases": [
+    "c=1",
+    "c=L",
+    "zero or unit normalized factors excluded via mod3",
+    "primeFactorsList exponent0 harmless because exclusion covers it",
+    "p just above L is retained with valid block-valuation argument"
+  ],
+  "assembly_reconstructed_exactly": true,
+  "dependency_v2_append_sha256": "8d2eb14d54fa98fb161845cf08dbecfbb40885ef435724390346fc792bf5f494",
+  "guard_type_faithful": true,
+  "source_mutated": false,
+  "compiler_invoked": false,
+  "actual_new_axiom_report_available": false,
+  "API_review_scope": "The mathematical use of the listed standard prime-factor and finite-cardinality APIs is sound. github_status separately owns the exact API/source audit; this report does not manufacture a compiler verdict.",
+  "blocking_findings": [],
+  "remaining_gate": "Actual pinned compilation of the v2 exclusion dependency and this selected composed statement plus named guard."
+}

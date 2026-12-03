@@ -1,0 +1,53 @@
+{
+  "verdict": "pass",
+  "reviewer": "max_catalog_leaf",
+  "patch_sha256": "b22e06fd2a7ab78b7ef66a5db2db60ad1199392c4e4512cf2209e77c1b0ee54b",
+  "verified_commit": {
+    "sha": "6f32bbef384232d86ad5c9c05c4948ec5c81270d",
+    "tree": "15aa0db2d0ac897bf2964b0686563cf9ce66a8de",
+    "parents": [
+      "0359fcdc807047ee0eda3b5c83418506e3ac8874"
+    ],
+    "files": [
+      {
+        "path": "tools/merger_loop.sh",
+        "blob": "5b13cd3864a50870887c08635f6dcc7d0ad61eae",
+        "status": "modified"
+      },
+      {
+        "path": "tools/merger_order.sh",
+        "blob": "904d70a3679b464e8a18d956d0c2ff940b778ffc",
+        "status": "modified"
+      }
+    ]
+  },
+  "candidate_source_files": {
+    "tools/merger_loop.sh": {
+      "bytes": 65287,
+      "git_blob": "5b13cd3864a50870887c08635f6dcc7d0ad61eae",
+      "sha256": "0041b3cf185413a24858c31b10793de720964f1cb9f058d482d12b048e0b3c28"
+    },
+    "tools/merger_order.sh": {
+      "bytes": 3228,
+      "git_blob": "904d70a3679b464e8a18d956d0c2ff940b778ffc",
+      "sha256": "56693651f64706bcc881574cf2dc3dd86eed33db15f10409f3e51855ed60a50e"
+    }
+  },
+  "file_pins_from": "GET https://api.github.com/repos/tharunekam/open-math-agents/commits/6f32bbef384232d86ad5c9c05c4948ec5c81270d",
+  "packet_manifest_sha256": "9265f246ae66911a2519a171d4fe202006c161665d058c8af1f261c7deb32d17",
+  "packet_listed_files": 20,
+  "packet_reference_blobs": 6,
+  "verified": [
+    "portable input verifier passed, including six archived Git blob identities",
+    "clean final patch applied under whitespace=error-all and regenerated both exact candidate files",
+    "reversing precisely the two reviewed statements regenerates the previous fully tested merger-loop hash; order script is byte-identical",
+    "actual collector preserved both records when the legacy first spool lacked LF",
+    "131,234-byte dirty input was archived exactly once through two retries; its adjacent legal record remained intact",
+    "original verdict body is byte-identical"
+  ],
+  "prior_full_queue_receipt_sha256": "0fc8d63b9be3622a61bc75884c9a6e6d248d7a47f625d537afdb01327984619f",
+  "original_queue_rows": 1065,
+  "original_queue_tail_sha256": "c47503b74a5a9c1e204ab053adee24e8a2c75e44ab3e0bdf6036adefab9bba45",
+  "final_full_replay_sha256": "40b1795868dca8e5aa4dd2c5d5cce1f0f3edb927675e7150c4dd739c1c06765c",
+  "operational_scope": "Local tests plus immutable clean-head readback. A deployed runtime requires the ordinary self-reload or fresh-owner restore. A provider mismatch or unreadable historical run stays in persistent quarantine for subsequent review."
+}

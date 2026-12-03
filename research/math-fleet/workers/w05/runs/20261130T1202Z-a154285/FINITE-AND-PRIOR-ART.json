@@ -1,0 +1,116 @@
+{
+  "phase": "Native feasibility only. No new Lean proof, compiler run, lease or write to GitHub.",
+  "registered_source_files": [
+    {
+      "path": "statements/oeis-a154285.lean",
+      "bytes": 1223,
+      "sha256": "44f439b97216820b371625036dfb46ffa7984738f6e18e93caadccf6fe14d184",
+      "git_blob": "25e01131e7e6eb18f5cd2f9936a6332838f6f600"
+    },
+    {
+      "path": "reductions/oeis-a154285.R1.lean",
+      "bytes": 883,
+      "sha256": "6bf3454985f67fc891cc8e1ecbf04fff8184ae1106168da4b7d41ea0b871abfb",
+      "git_blob": "2913a1f83aa46b45a7f72400a348fcb0d955a437"
+    },
+    {
+      "path": "statements/oeis-a285786.lean",
+      "bytes": 958,
+      "sha256": "e36f01495cf144c962e0c554bc0ab32f2653e286f5530ce77d266b616a7cb728",
+      "git_blob": "2399f8f251897701831ba0d4fd037effd33c3c2d"
+    },
+    {
+      "path": "reductions/oeis-a285786.R1.lean",
+      "bytes": 807,
+      "sha256": "e11ac1723c3df089e0f52325346fc0bf27996e7c391397ed446b026db68d1b1d",
+      "git_blob": "fb17611815eaf2e3e901e1dec52521502d323881"
+    }
+  ],
+  "A154285": {
+    "target": "oeis-a154285.R1.H1",
+    "range": [
+      5,
+      300
+    ],
+    "case_count": 296,
+    "s_t_bound_exclusive": 6,
+    "Lucas_values": [
+      2,
+      1,
+      3,
+      4,
+      7,
+      11
+    ],
+    "row_major_first_success_attempts": 2034,
+    "max_chosen_prime": 293,
+    "witness_encoding": "Byte j encodes 6*s+t for n=j+5. Set p=n\u2212L_s\u2212L_t. Each p is an odd prime and at least one Lucas summand is odd. A bounded search can also produce each witness without embedding these bytes.",
+    "witnesses_base64": "BwEHAQcBCAIHAQcBCAIHAQcBCAIHAQgCCwUHAQcBCAIKBAcBCAIHAQcBCAIHAQgCCwUHAQgCCwUHAQcBCAIKBAcBCAIHAQcBCAIKBAcBCAIHAQgCDg8HAQgCCwUKBAcBCAIHAQcBCAIHAQcBCAIHAQgCCwUKBBAWCwURFwcBCAIHAQgCDg8HAQcBCAIKBAoECwUHAQcBCAIKBAcBCAILBQcBCAIHAQgCDg8HAQgCCwUHAQcBCAIKBAoECwUHAQcBCAIHAQcBCAIKBAoECwULBQcBCAIODwoEEBYLBQcBCAIHAQcBCAIHAQgCCwUHAQcBCAIKBAoECwUHAQgCDg8HAQgCCwUHAQgCCwUHAQcBCAIKBAcBCAIHAQcBCAIKBAoECwUHAQgCDg8=",
+    "witnesses_sha256": "88b68894eea773b109b93835c8549107e93d9e33c99b2bf0326ea024c94239de",
+    "all_representation_count": 5748,
+    "all_count_min_max": [
+      1,
+      32
+    ],
+    "all_count_digest": "929b62ed1ffad1aed1d5689b3061524bc90db7ffd694ad33a5da286d450a5b16",
+    "published_indexed_prefix_matched": "n=5\u202650",
+    "first_case": [
+      5,
+      3,
+      1,
+      1
+    ],
+    "last_case": [
+      300,
+      293,
+      2,
+      3
+    ],
+    "source_notes": "The registered theorem states existence; s,t are ordered natural index variables and neither must precede the other."
+  },
+  "A285786": {
+    "target": "oeis-a285786.R1.H1",
+    "range": [
+      1,
+      150
+    ],
+    "case_count": 150,
+    "prime_filter": "2(n\u22121)^2<p\u22642n\u00b2",
+    "witness_encoding": "Byte j is the positive offset from the strict lower endpoint for n=j+1; adding the offset yields the least prime in the interval.",
+    "witnesses_base64": "AgEDAQUDAQMDAQsJBQkFBwkJBQUJAQMDAQkJAQMLAQkFARUJAQMJBwMJAQMFAQkDDQsDBwUFBwMFFwUFBwkDCxELARUJCwMJAQUFARsFHQUJBQMDHwsFAQUREQUDAQkJARUDAQsFAQMPAQkDBQUDEQkDBQkJEwMbBwUVAQUDEQMDBQkFAQMLAQUJGQkJBw8FBwsJBS0P",
+    "witnesses_sha256": "14ea88494b356cf7432077937d06dc5141ecbe33709e0cc8604af865d1eab25e",
+    "largest_offset": 45,
+    "largest_least_prime": 44417,
+    "ascending_offset_tests": 1127,
+    "full_prime_count": 4675,
+    "all_count_digest": "8b8fd70ecc374f5fd2ae61fda44204dfaafed7cd70c0533037d0b12c3233234c",
+    "indexed_OEIS_count_prefix_matched": 70,
+    "first_case": [
+      1,
+      0,
+      2,
+      2
+    ],
+    "last_case": [
+      150,
+      44402,
+      44417,
+      45000
+    ]
+  },
+  "prior_art": {
+    "A154285": {
+      "primary": "https://oeis.org/A154285",
+      "classification": "Zhi-Wei Sun states his universal conjecture and reports verifying it up to 1.5\u00d710^8. His linked table covers 1 through 50,000. The proposed H1 is a known positive finite range."
+    },
+    "A285786": {
+      "primary": "https://oeis.org/A285786",
+      "classification": "Ralf Steiner\u2019s full assertion is labeled conjectural in a note by Antti Karttunen. Robert Israel\u2019s linked count table covers the integers from 1 through 10,000, including this H1."
+    }
+  },
+  "pinned_mathlib": {
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "Nat.decidablePrime": "Mathlib/Data/Nat/Prime/Defs.lean:162, obtained from prime_def_lt' at line114. The direct kernel instance tests candidate divisors below p, whereas the compiler has a separate faster replacement.",
+    "Odd": "Mathlib/Algebra/Ring/Parity.lean:262, DecidablePred Odd computes via Nat.odd_iff and remainder modulo 2."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T07:01:50.700764+00:00",
+  "status": "PASS_independent_exact_shared_elaboration_repair_guard_and_transport_review_actual_compilation_required",
+  "repository": "tharunekam/open-math-agents",
+  "sources": [
+    {
+      "id": "prime_power_exclusion",
+      "source": {
+        "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v3.lean",
+        "bytes": 20177,
+        "sha256": "05943c8e7ed0b87a380975df3a1239f84e98884536722943dcdfc63abd9d7dbe"
+      },
+      "guard": {
+        "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.guard.v3.lean",
+        "bytes": 511,
+        "sha256": "b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed"
+      },
+      "prior_source": {
+        "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v2.lean",
+        "bytes": 20107,
+        "sha256": "212b92256988ba51b3b4cfbf78b5e9b9162ccfcd509274d3a0ca9f5054936724"
+      },
+      "declarations": [
+        {
+          "name": "Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power",
+          "guard_name": "Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power"
+        }
+      ],
+      "guard_byte_identical": true,
+      "prior_bytes_match_actual_failed_run5_input": true,
+      "exact_single_block_replacement": true,
+      "delta": "--- AlignedPrimePowerExclusion.v2.lean\n+++ AlignedPrimePowerExclusion.v3.lean\n@@ -342,9 +342,11 @@\n       (Nat.div_lt_iff_lt_mul hp.pos).mpr (by omega)\n     have hmul : (2 * c + 1) / p * p = 2 * c + 1 := Nat.div_mul_cancel hd\n     have hquotpos : 0 < (2 * c + 1) / p := by\n-      exact (Nat.le_div_iff_mul_le hp.pos).mpr (by\n-        simpa only [one_mul] using\n-          (Nat.le_of_dvd (by omega : 0 < 2 * c + 1) hd))\n+      have hdivbound : 1 \u2264 (2 * c + 1) / p :=\n+        (Nat.le_div_iff_mul_le hp.pos).mpr (by\n+          simpa only [one_mul] using\n+            (Nat.le_of_dvd (by omega : 0 < 2 * c + 1) hd))\n+      exact hdivbound\n     have hquotone : (2 * c + 1) / p = 1 := by omega\n     have hpeq : p = 2 * c + 1 := by\n       simpa only [hquotone, one_mul] using hmul\n",
+      "assembled_sha256": "c20c73108dc2aaac344fe038e8ec408edf29a3815937d17387d54e1e93e6af4d",
+      "audit_sha256": "4e659a52ea89020266d11ec179adc4fffc0d82c4256b7c7e8997511d88adb53f",
+      "actual_failed_log": {
+        "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run5/evidence/erdos396-prime-power-exclusion-repair/compile.log",
+        "bytes": 1082,
+        "sha256": "46ef63d6c185bd4b84cf4154d9e1e710ad64ee30a399fadafe5b7b88b25c60c3"
+      }
+    },
+    {
+      "id": "large_prime_count",
+      "source": {
+        "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v2.lean",
+        "bytes": 41431,
+        "sha256": "5910f31f31fa5edacb39d3ee9065edf6d43b4c6d423c997367cbfdddbc098fcb"
+      },
+      "guard": {
+        "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v2.guard.lean",
+        "bytes": 633,
+        "sha256": "0f8743b0199eee613a983de242c61ad29e68749f090add9ed021a3d58e366e86"
+      },
+      "prior_source": {
+        "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v1.lean",
+        "bytes": 41361,
+        "sha256": "4cc891470d46fbbde57098f6ca2dcc0f0a6852f4d47f82bcb384baa2191202d7"
+      },
+      "declarations": [
+        {
+          "name": "Research.Erdos396.AlignedLargePrimeCount.many_large_prime_divisors",
+          "guard_name": "Research.Erdos396.AlignedLargePrimeCount.Guards.many_large_prime_divisors"
+        }
+      ],
+      "guard_byte_identical": true,
+      "prior_bytes_match_actual_failed_run5_input": true,
+      "exact_single_block_replacement": true,
+      "delta": "--- AlignedLargePrimeCount.v1.lean\n+++ AlignedLargePrimeCount.v2.lean\n@@ -688,9 +688,11 @@\n       (Nat.div_lt_iff_lt_mul hp.pos).mpr (by omega)\n     have hmul : (2 * c + 1) / p * p = 2 * c + 1 := Nat.div_mul_cancel hd\n     have hquotpos : 0 < (2 * c + 1) / p := by\n-      exact (Nat.le_div_iff_mul_le hp.pos).mpr (by\n-        simpa only [one_mul] using\n-          (Nat.le_of_dvd (by omega : 0 < 2 * c + 1) hd))\n+      have hdivbound : 1 \u2264 (2 * c + 1) / p :=\n+        (Nat.le_div_iff_mul_le hp.pos).mpr (by\n+          simpa only [one_mul] using\n+            (Nat.le_of_dvd (by omega : 0 < 2 * c + 1) hd))\n+      exact hdivbound\n     have hquotone : (2 * c + 1) / p = 1 := by omega\n     have hpeq : p = 2 * c + 1 := by\n       simpa only [hquotone, one_mul] using hmul\n",
+      "assembled_sha256": "f16d20fe51148c37a9ce2e6391cc9be974a0f716d1fb3df8fc0344f8719d09a5",
+      "audit_sha256": "b7253cab6ed324b3f15747cbe74071285207e3fd3b287c79bc34c5195aee0bbd",
+      "actual_failed_log": {
+        "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run5/evidence/erdos396-many-large-prime-divisors/compile.log",
+        "bytes": 1968,
+        "sha256": "f09ec6192cd9703443b1b4115db7f2251d1f09a5bfaf651383639250a3fbf4ae"
+      }
+    }
+  ],
+  "shared_appendix": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.append.v3.lean",
+    "bytes": 6235,
+    "sha256": "a9eddc838d0d1e31743504253fc18427a01e6895f192f7ffd7334c32e3940189"
+  },
+  "unchanged_count_appendix": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLargePrimeCount.v1.append.lean",
+    "bytes": 5602,
+    "sha256": "d5c70a149117c0167e85766c99a004c97aaeb8114a36d57f9d7cfc634a3f9cc8"
+  },
+  "adapter": {
+    "path": "/workspace/scratch/860df6b767a1/open-math-agents/research/math-fleet/workers/w08/helper-verifier/verify.py",
+    "bytes": 24620,
+    "sha256": "b8bbfc9c6580f1dee4e75bf8044f1c204348c2073158ebcc2d8427670b3d8823"
+  },
+  "prior_reviews": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_LARGE_PRIME_COUNT_V1_INDEPENDENT_REVIEW.json",
+      "bytes": 11457,
+      "sha256": "1d9fb43fa0c4037bd11bb76c2f4c11b0486fc7bfa7a352c2ec7c2221d1f58cbf"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_PRIME_POWER_EXCLUSION_V2_EXACT_TARGET_REVIEW.json",
+      "bytes": 2399,
+      "sha256": "e992b4528a1079b0d54eb51c17fe7144208d1c6cdbbfbefad34f2af1f7020c76"
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run5/INDEPENDENT_RUNTIME_REVIEW.json",
+      "bytes": 27470,
+      "sha256": "ceda45eac1eab448a5c4c77fb9ff24027ab813b51657dc3e71ece8857e0622cb"
+    }
+  ],
+  "proof_review": [
+    "The prior failure is type-directed elaboration of strict positivity as Nat.succ 0 <= q. It leaves a syntactic Nat.succ 0 multiplier that simp only [one_mul] does not rewrite.",
+    "The new intermediate explicitly has type 1 <= (2*c+1)/p, fixing the left argument of Nat.le_div_iff_mul_le to literal 1 before the multiplication inequality is elaborated.",
+    "Nat.le_of_dvd still proves p <= 2*c+1 from primal positivity and hd; one_mul now has the expected literal-one multiplication form.",
+    "The final exact hdivbound closes strict positivity by definitional equality of natural-number 0 < q and 1 <= q.",
+    "The count source contains precisely the repaired canonical appendix; its own counting appendix and every statement, hypothesis, and guard are byte-identical to the reviewed prior version."
+  ],
+  "mathematics_or_quantifiers_changed": false,
+  "count_specific_proof_changes": false,
+  "guard_types_unchanged": true,
+  "resource_options_added": false,
+  "policy_weakened": false,
+  "compiler_invoked": false,
+  "actual_repaired_compiler_evidence_available": false,
+  "negative_run5_evidence_preserved": true,
+  "successful_statement_count_before_recompilation": 17,
+  "successful_axiom_report_count_before_recompilation": 34,
+  "github_mutations_by_reviewer": false
+}

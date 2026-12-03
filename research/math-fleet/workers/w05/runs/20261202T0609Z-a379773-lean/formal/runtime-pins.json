@@ -1,0 +1,44 @@
+{
+  "at_utc": "2026-12-02T06:00:28.891405+00:00",
+  "runtime_checks": [
+    {
+      "command": [
+        "math-runtime/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "open-math-agents/.oma/formal-conjectures",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "output": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "open-math-agents/.oma/formal-conjectures/.lake/packages/mathlib",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "output": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "stderr": ""
+    }
+  ],
+  "original_statement_sha256": "cd7d5b66e835eb18048dbd443affdfe8f41e70794789177cc2497fde2dae9715",
+  "current_canonical_statement_identical": true,
+  "coordinator_sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+  "strict_command": "bash check.sh Full.lean; bash check.sh FullSourceAudit.lean",
+  "official_catalog_checker_run": false,
+  "reason": "New corrected theorem has no separately registered exact target; original literal main is already false and another contributor owns its disproof."
+}

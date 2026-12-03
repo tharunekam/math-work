@@ -1,0 +1,51 @@
+{
+  "status": "PASS_independent_universal_mathematical_and_exact_source_review_not_Lean",
+  "reviewer": "/root/crt_research",
+  "author": "/root/exact_target",
+  "reviewed_note": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/LINEAR_MODULUS_PRIME_FILTER_LOWER_BOUND.md",
+    "sha256": "a7792788c503fa1681cd936067682c56cd0001bf9534a43deea59ad0a3f30370",
+    "bytes": 8194
+  },
+  "frozen_dependencies": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GENERAL_FINITE_PRIME_FILTER_SHARPNESS.md",
+      "sha256": "40cb61e550efe589cd5baa9a0cfb7f56e6e38cf85898dcd39a1cabef0d23608a",
+      "bytes": 16445
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GROWING_PRIME_FILTER_LOWER_BOUND.md",
+      "sha256": "27a95dedda899e62aaba4374cd62ee5a3dc2b4053c5225fd46e4f8991c00826c",
+      "bytes": 9538
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_BOUND.md",
+      "sha256": "030e3e1fe91b521e6de77f264c6e7125b6d0b0823e3951893051f1ace570b95b",
+      "bytes": 14165
+    }
+  ],
+  "mathematical_checks": {
+    "cyclic_subset_sum_lemma": "Starting from A={0}, every unit u makes A union (A+u) grow whenever A is proper. Failure to grow would give A+u=A by equal finite cardinality; any element then has its entire additive orbit under u in A. Since gcd(u,M)=1 that orbit is all M residues. After M-1 steps every residue is covered, including for composite M and repeated units.",
+    "odd_prime_weights_and_height": "The M-1 weights p^(i+1), 0<=i<M-1, are units modulo M. Their subset sums have only0/1 digits in positions1 through M-1 and therefore lie below p^M. The zero units digit ensures v_p(2b+1)=0 even at p=3; the zero-or-one digits give V_p(b)=0 for odd p.",
+    "odd_prime_deterministic_selection": "Every residue has a finite nonempty set of eligible blocks; fixing the least makes the chosen block a deterministic function. The residue target (a-n)*(p^d)^(-1) is correct for nprime=n+p^d*b.",
+    "odd_prime_carry_preservation": "For n=p^e*q<p^d, t=d-e>=1, the quotient q+p^t*b remains a p-unit. Both added terms in the checked block identity vanish. This preserves V_p(q)=e even when the low block emits a carry. Reduction modulo p^d recovers n and proves injectivity.",
+    "binary_finite_indices": "The sums explicitly range over 0<=i<Delta and its complement within that finite set. Each pair of positions2i,2i+1 contributes exactly one bit; no cross-pair overlap is possible.",
+    "binary_residue_coverage": "Switching a pair from its lower bit to its upper bit changes the block by4^i. These Delta=M-1 units have all residues as subset sums modulo odd M. Adding the fixed base block translates this full residue set. Every eligible block still has exactly Delta one-bits and lies below2^(2*Delta).",
+    "binary_exact_compensation": "The quotient q+2^(d-e)*b is odd and has disjoint low/high bit positions, so its popcount is e+Delta. The scale2^Delta raises the endpoint valuation by that same amount. Thus the new endpoint remains in H_{L,2}, with exponent at least E.",
+    "binary_recovery_and_bound": "Exact division by2^Delta followed by reduction modulo2^d recovers the original n. Since n<2^d and b+1<=2^(2*Delta), the image is strictly below2^(d+3*Delta). Hence B=3*(M-1).",
+    "modulus_one_and_uniform_bound": "M=1 uses the identity map with B=0. For every admissible positive modulus and either prime branch, B<=3M. No multiplicative order or unproved size bound is needed.",
+    "uniform_count_and_height": "With d=floor(log_p(X+1))-3M>=d_{L,p}, images are integers below p^(d+B)<=X+1. The base count c*lambda^d is at least (c/lambda)*(X+1)^sigma*lambda^(-3M), with constants independent of modulus and residue.",
+    "forcing_modulus_scope": "The actual modulus excludes the chosen failing prime p, while the coarse constant C_L includes all fixed small-prime powers. The previously reviewed primorial argument yields M_Y<=C_L*16^Y; all selected local and full-window payments outside p follow from the same deep residues.",
+    "doubled_cutoff_and_loss": "For Ytilde=max(2,floor(log log X/(2 log16))), eventually16^Ytilde<=sqrt(log X). Thus3*M_Y<=3*C_L*sqrt(log X)=o(log X), the exact height gate holds eventually, and the lower loss is exp(-3*C_L*log(lambda)*sqrt(log X)). The coefficient is linear in C_L, not C_L squared.",
+    "logarithmic_exponent": "Choose a single prime p<L attaining sigma_L. The explicit lower count has logarithmic exponent sigma_L and lies in the stated residual-error set. The unrestricted small-prime failure bound gives its O_L(X^sigma_L) upper bound. No monotonicity of the common-height count is assumed.",
+    "pointwise_cutoff": "For n<=X with n>=L>=3, Ytilde(n)<=Ytilde(X). The endpoint-filtered count is between the common-height-filtered count and the unrestricted count, yielding the same limit.",
+    "precise_scope": "The statement preserves the small-prime failure restriction p<L and claims X^(sigma_L+o(1)), not a uniform Theta constant for growing filters. Larger primes, full governor runs and actual R4 alignment remain unproved; the family remains divisible by the chosen p. No Lean verdict, priority, catalog closure or further optimization is claimed."
+  },
+  "blocking_findings": [],
+  "source_changes_requested": [],
+  "new_numerical_scan_performed": false,
+  "compiler_invoked": false,
+  "formal_helper_count_changed": false,
+  "catalog_closure_claimed": false,
+  "source_mutated": false
+}

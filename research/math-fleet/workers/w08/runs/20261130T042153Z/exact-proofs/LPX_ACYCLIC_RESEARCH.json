@@ -1,0 +1,78 @@
+{
+  "target": "opg-stable-set-meeting-all-longest-directed-paths.R2.H1",
+  "source_main": "3b6b263ff8e2e361638a5e5ba920cb7989d174dc",
+  "shard": "w08",
+  "sha256_mod10": 7,
+  "source_files": [
+    {
+      "path": "reductions/opg-stable-set-meeting-all-longest-directed-paths.R2.lean",
+      "git_blob": "cb108b7146b569d4b379e3fd145c62f183a9e24b",
+      "sha256": "95ccb88122898a51a0e618a8dad960bf2c3793d172fbe3f2d0adfebe6b2b7ec9",
+      "bytes": 2770
+    },
+    {
+      "path": "statements/opg-stable-set-meeting-all-longest-directed-paths.lean",
+      "git_blob": "22a5a224e91ce7d78d2ad8d8778c12e436687733",
+      "sha256": "b117349cc0e05875ac280757f15df5412f3f25c1efb4800fac6eb75652e3e837",
+      "bytes": 1333
+    },
+    {
+      "path": "reductions/opg-stable-set-meeting-all-longest-directed-paths.R1.lean",
+      "git_blob": "8c501c56ba06cc49adaa04c1233490c573cc86f8",
+      "sha256": "c0492b41208bfa2456a7a098d3bf73033f8f6d739a5a640a67de9a39ce2f10da",
+      "bytes": 43916
+    }
+  ],
+  "exact_IsDirectedPath": "Function.Injective p \u2227 \u2200 i : Fin n, D.Adj (p i.castSucc) (p i.succ)",
+  "exact_H1": "\u2200 (N : \u2115) (D : Digraph (Fin N)), (\u2200 v, \u00ac Relation.TransGen D.Adj v v) \u2192 \u2203 S : Set (Fin N), S.Pairwise (fun u v => \u00ac D.Adj u v) \u2227 \u2200 (n : \u2115) (p : Fin (n + 1) \u2192 Fin N), IsDirectedPath D p \u2192 (\u2200 (m : \u2115) (q : Fin (m + 1) \u2192 Fin N), IsDirectedPath D q \u2192 m \u2264 n) \u2192 \u2203 i, p i \u2208 S",
+  "local_registered_closure": {
+    "exact_proof": false,
+    "ancestor_proof": false,
+    "child_reductions": false,
+    "root_reductions": [
+      "R1",
+      "R2"
+    ],
+    "any_proof_under_root": false,
+    "R1_public_declarations": [
+      "H1",
+      "H2",
+      "main"
+    ],
+    "R1_private_helper_count": 12
+  },
+  "existing_mathematics_qualification": "Alternate R1 privately proves Richardson/no-odd-cycle kernels and kernel absorption; these mathematically cover the acyclic case. The proposed exact R2.H1 completion carries no novelty claim and does not duplicate a recorded proof file. Parent explicitly approved this distinction.",
+  "proof_plan": [
+    "Take S = {v | \u2200u, \u00acD.Adj u v}. Stability follows immediately from the source condition at the second vertex.",
+    "Given a longest directed path p, prove p 0 is a source. Suppose D.Adj u (p 0).",
+    "By Fin.induction, construct TransGen D.Adj u (p i) for every i, starting with single and extending with tail and the path adjacency premise.",
+    "If u is in the range of p, specialize the preceding transitive path to get TransGen D.Adj u u, contradicting acyclicity.",
+    "Prepend u using Fin.cons u p. Fin.cons_injective_of_injective applies to range exclusion and hp.1. A Fin.cases split verifies the first arc and the shifted original arcs.",
+    "The new path has n+1 arcs; longest-path maximality forces n+1\u2264n. Contradiction. Choose index0 as the required intersection."
+  ],
+  "edge_cases": [
+    "N=0 adds no nonempty hypothesis: any assumed path would itself give a vertex.",
+    "n=0 is valid: a predecessor would give a one-arc path and violate maximality.",
+    "No decidable adjacency or additional graph property is required.",
+    "The proof never invokes the sorry-backed original main theorem."
+  ],
+  "verified_primary_apis": [
+    {
+      "name": "Fin.induction",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Fin/Lemmas.html#Fin.induction",
+      "shape": "zero:motive0; succ:\u2200i:Fin n,motive i.castSucc\u2192motive i.succ"
+    },
+    {
+      "name": "Fin.cons_injective_of_injective",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Basic.html#Fin.cons_injective_of_injective",
+      "shape": "u\u2209Set.range p\u2192Injective p\u2192Injective(Fin.cons u p)"
+    },
+    {
+      "name": "Relation.TransGen.single/tail",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#Relation.TransGen",
+      "shape": "single:r a b\u2192TransGen r a b; tail:TransGen r a b\u2192r b c\u2192TransGen r a c"
+    }
+  ],
+  "lean_status": "not_written_or_compiled_pending_lease",
+  "live_eligibility": "separate reviewer pending; root must refresh CONTROL and PR evidence before claim"
+}

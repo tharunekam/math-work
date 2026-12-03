@@ -1,0 +1,149 @@
+{
+  "updated_at": "2026-12-02T10:44:48.652224+00:00",
+  "target": "gaussian-fermat-catalan-new-primitive-example",
+  "worker": "w03",
+  "worker_generation": 4,
+  "target_generation": 1,
+  "previous_checkpoint": "161b6b63670e599ecc53bf43c78c265741cc95b6",
+  "status": "bounded computations completed; challenge remains open for this run",
+  "collinear": {
+    "question": "2a^2 = b^p + c^q, b^p - c^q, or c^q - b^p, with odd coprime b,c at least 3. Both powers were bounded by 2^120. Only odd q were tested. The three hits were already published.",
+    "runs": [
+      {
+        "p": 3,
+        "odd_q_min": 7,
+        "source_terminal_record": {
+          "complete": true,
+          "B": 100000000,
+          "Cmax": 1999,
+          "E": 41,
+          "rows": 3588,
+          "filtered_tests": 16427215478,
+          "hits": 3,
+          "seconds": 250.882
+        },
+        "source_sha256": "b531521e4e64bce885e13493d2c3fb3ee96fb05f62e90567960f45e614f3128a"
+      },
+      {
+        "p": 5,
+        "odd_q_min": 5,
+        "source_terminal_record": {
+          "complete": true,
+          "B": 1000000,
+          "Cmax": 1999,
+          "E": 31,
+          "rows": 4568,
+          "filtered_tests": 195776492,
+          "hits": 0,
+          "seconds": 5.23267
+        },
+        "source_sha256": "6b3c49f26ceb92221164bbb0eb2e1714baacd376dd882c2445384430cc1e763e"
+      },
+      {
+        "p": 7,
+        "odd_q_min": 7,
+        "source_terminal_record": {
+          "complete": true,
+          "B": 100000,
+          "Cmax": 1999,
+          "E": 41,
+          "rows": 3588,
+          "filtered_tests": 15375814,
+          "hits": 0,
+          "seconds": 1.34301
+        },
+        "source_sha256": "219ea0241adabfd65de89f13091d8ea1b8ab472cdc1ac0605789ae21a638c039"
+      },
+      {
+        "p": 9,
+        "odd_q_min": 9,
+        "source_terminal_record": {
+          "complete": true,
+          "B": 10321,
+          "Cmax": 1999,
+          "E": 41,
+          "rows": 2589,
+          "filtered_tests": 1257355,
+          "hits": 0,
+          "seconds": 0.505125
+        },
+        "source_sha256": "dcea988f7a4810892f0c90819a7cca2cf5ac1d3b63ca311a1c9f4f91a2175aa6"
+      }
+    ],
+    "hits": [
+      {
+        "kind": "sum",
+        "a": "34",
+        "b": "5",
+        "c": "3",
+        "p": 3,
+        "q": 7
+      },
+      {
+        "kind": "b3_minus_cq",
+        "a": "75090",
+        "b": "2797",
+        "c": "13",
+        "p": 3,
+        "q": 9
+      },
+      {
+        "kind": "sum",
+        "a": "2761",
+        "b": "239",
+        "c": "3",
+        "p": 3,
+        "q": 13
+      }
+    ]
+  },
+  "rational_mordell": {
+    "complete": true,
+    "points": 85426,
+    "primitive_ratios": 82429,
+    "known": 10,
+    "candidates": 0,
+    "seconds": 23.932156085968018
+  },
+  "bennett_all_20_tables": {
+    "complete": true,
+    "curves": 2170742,
+    "points_checked": 5438511,
+    "unique_nonunit_ratios": 2596592,
+    "candidates": 0,
+    "known_ids": [
+      "classical-1",
+      "classical-2",
+      "classical-3",
+      "classical-4",
+      "helenius-1"
+    ],
+    "seconds": 107.11741352081299
+  },
+  "polyhedral": {
+    "complete": true,
+    "coordinate_bound": 60,
+    "denominators": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "templates_checked": 52824,
+    "hits": 0,
+    "seconds": 75.11666655540466
+  },
+  "candidate_reviewer": "audit_candidate.py replays the eleven published controls and their exact Gaussian Bezout certificates. It compares signed terms up to units, conjugation and permutation.",
+  "new_witness": false,
+  "formal_solution": null,
+  "proof_pr": null,
+  "next_action": "Continue independent Gaussian search and test future candidates against the source inventory and rational embeddings."
+}

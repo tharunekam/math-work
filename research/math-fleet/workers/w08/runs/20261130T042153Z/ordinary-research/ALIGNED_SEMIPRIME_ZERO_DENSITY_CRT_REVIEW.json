@@ -1,0 +1,28 @@
+{
+  "status": "PASS_independent_ordinary_mathematical_review_no_compiler_claim",
+  "reviewer": "/root/crt_research",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_SEMIPRIME_ZERO_DENSITY.md",
+    "sha256": "1046d834e06442fe46f1e391bfd3366e88be3d6d26a7e831fdf0325493ad27d3"
+  },
+  "proof_checks": [
+    "At c=1, N=pq with p<q primes. Full window divisibility implies q divides C(N) because N is a window term.",
+    "If q>=2p, equality would make q composite and strict inequality gives 2N<q^2. Legendre has only first-power contributions, so V_q(C(N))=2p-2p=0. Thus q<2p is necessary.",
+    "The necessary ratio gives q^2<2N<=2X, so both primes lie below sqrt(2X). Distinct endpoints inject into unordered distinct prime pairs, proving the binomial upper bound for every X>=1.",
+    "For each fixed integer K>=2, counting complete primorial blocks gives pi(y)<=K+rho_K*y+P_K. The error is a fixed constant in the limit y->infinity.",
+    "The finite product of nonnegative convergent geometric series includes every reciprocal 1/n for n<=K, giving rho_K<=1/H_K without exchanging an infinite prime product and a limit.",
+    "First let y or X tend to infinity with K fixed; only afterwards let K tend to infinity. The harmonic lower bound then proves pi(y)=o(y) and B_L(X)=o(X).",
+    "The finite-height inequality expands correctly as X/H_K^2 + C_K*sqrt(2X)/H_K + C_K^2/2.",
+    "For each fixed M and residue class, the denominator is asymptotic to X/M. Its numerator is bounded by o(X), so the relative density is zero. This is not asserted uniformly for changing moduli."
+  ],
+  "scope_checks": [
+    "The bound applies only to the specified paid semiprime branch and its subsets, not to all successful windows.",
+    "No simultaneous-prime existence claim is made, and zero density is correctly stated to be compatible with infinitely many endpoints.",
+    "The proof uses only c=1 and remains valid for L>=1; stronger exact alignment/depth assumptions are unnecessary for this counting conclusion.",
+    "The note correctly rules out a positive constant density input from this branch, not all quantitative domination of a smaller exceptional set."
+  ],
+  "nonblocking_clarification": "If the earlier transfer error has a fixed power saving E_L(X)=O(X^theta) with theta<1, a zero-density count such as X/(log X)^A could still dominate E_L(X). Therefore this zero-density result alone does not refute the sufficient condition G_L(X)>>E_L(X); it only rules out a positive-density claim for the semiprime branch. The frozen note does not assert the stronger false conclusion.",
+  "source_mutated": false,
+  "compiler_invoked": false,
+  "blocking_findings": []
+}

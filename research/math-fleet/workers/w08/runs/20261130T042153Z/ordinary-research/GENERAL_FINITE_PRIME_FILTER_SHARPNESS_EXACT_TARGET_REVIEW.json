@@ -1,0 +1,76 @@
+{
+  "status": "PASS_independent_universal_mathematical_and_provenance_review_not_Lean",
+  "reviewer": "/root/exact_target",
+  "reviewed_note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GENERAL_FINITE_PRIME_FILTER_SHARPNESS.md",
+    "sha256": "40cb61e550efe589cd5baa9a0cfb7f56e6e38cf85898dcd39a1cabef0d23608a",
+    "bytes": 16445
+  },
+  "frozen_dependencies": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/JOINT_CARRY_VALUATION_BOUND.md",
+      "sha256": "030e3e1fe91b521e6de77f264c6e7125b6d0b0823e3951893051f1ace570b95b",
+      "bytes": 14165
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/FIXED_FINITE_PRIME_FILTER_SHARPNESS.md",
+      "sha256": "b29c1d84a6021b37fa35a9d4a02935d8498e25de342ca5d3271cdce8e0011eb5",
+      "bytes": 9225
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BoundaryCarry.checked.lean",
+      "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+      "bytes": 5514
+    }
+  ],
+  "separate_binary_review": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/BINARY_FIXED_PROGRESSION_INDEPENDENT_REVIEW.json",
+    "sha256": "7c737233db1c31ae1b73157321a59c859610927c8fbfd292d8b3f2dfd6e0c3e0",
+    "bytes": 4929
+  },
+  "mathematical_checks": {
+    "nonempty_maximization_domain": "L>=3 ensures at least the prime2 lies below L. The maximum sigma_L therefore exists, and no unproved monotonicity of sigma_p in p is used.",
+    "general_equality_family": "For ell=floor(log_p(L-1)), k=ell+1 and E=2*ell+1, p<L implies ell>=1. Every n=p^e*q with e>=E and a positive p-unit quotient satisfying V_p(q)=e lies above L-1. Exact valuations of nonzero shifts equal v_p(j), so the window cost is e+v_p((L-1)!)>e.",
+    "all_local_tests_at_target_prime": "For 1<=j<L, the remainder p^e-j has its positions k through e-1 all equal to p-1. Each emits a carry even at p=2, giving at least e-k>=ell carries. Nonnegative higher-block terms preserve this lower bound, which pays v_p(j)<=ell. The zero shift is exactly paid.",
+    "exact_ambient_word_subtraction": "At height p^d, a unit word of length t and cost d has e=d-t=V_p(q). Its exact unit valuation recovers n=p^e*q uniquely. Thus removing the finitely many carry counts e<E gives precisely sum U_p(d-e,e), with the stated zero convention for invalid lengths.",
+    "fixed_carry_tail_is_lower_order": "For odd p=2h+1, prescribing e outgoing carries leaves at most binom(t,e) patterns and at most (h+1)^t digit choices. The finite removed sum is O(d^(E-1)*(h+1)^d)=o(lambda_p^d). For binary units, the first bit is1, so U_2(t,e)=binom(t-1,e-1); the finite tail is polynomial and therefore o(lambda_2^d).",
+    "global_family_growth": "The reviewed positive coefficient recurrence gives a_p(d)=Theta(lambda_p^d). Removing the lower-order tail preserves that order. Since H_{p,E} is globally defined, interpolation between successive powers gives Theta(X^sigma_p) at arbitrary heights.",
+    "odd_prime_progression_representatives": "The additional factor p makes b_rho have only0/1 digits and a zero units digit. Hence V_p(b_rho)=0 and v_p(2*b_rho+1)=0, including p=3. Its residue is p*rho modulo M, so the inverse p^(d+1) gives the desired progression. Its occupied positions lie below B=1+T*(M-1).",
+    "odd_injection": "Appending the high block preserves the unit quotient and its exact carry count even when the low block emits an outgoing carry. The original endpoint is recovered modulo p^d. Integrality gives nprime<p^(d+B), with no omitted height factor.",
+    "binary_distinct_bits_and_residues": "For odd M>=3, every positive period T has T>=2. The positions Ti and Ti+1 from different cells are disjoint, so each b_u contains exactly Delta=M-1 one-bits. Its residue Delta+u runs over all M classes, and b_u<2^(T*Delta).",
+    "binary_exact_compensation": "The quotient q+2^(d-e)*b_u is odd and has disjoint low/high bits. Its carry count rises from e to e+Delta. Multiplying the endpoint by2^Delta raises its exact binary valuation by the same amount, preserving H_{2,E}; the new exponent still exceeds E.",
+    "binary_recovery_and_height": "Exact division by2^Delta followed by reduction modulo2^d recovers n. The inequalities n<2^d and b_u+1<=2^(T*Delta) give nprime<2^(d+(T+1)*Delta). M=1 uses the identity map and does not invoke a nontrivial order.",
+    "arbitrary_progression_height": "For either branch, d=floor(log_p(X+1))-B produces integer images at most X. The cube count loses only a fixed factor comparable to lambda_p^(-B). No images from different heights are summed, and no equidistribution proportion is inferred.",
+    "other_prime_forcing": "For ell_r=floor(log_r L), k_r=ell_r+1 and a_r=max(2*ell_r+1,v_r(L!)), r^a_r>L. The residue n=-1 modulo r^a_r fixes every term valuation to v_r(j+1)<=ell_r. Its low block has a_r-k_r>=ell_r high digits r-1, paying each local test. The endpoint itself has a_r terminal digits r-1, paying the complete cost v_r(L!). This includes r=2 and r>L.",
+    "fixed_prime_lower_and_upper_bounds": "The forcing modulus excludes p and is therefore coprime to p. The progression theorem gives the required Theta(X^sigma_p) subset satisfying local and full-window conditions at all other selected primes. The entire stated set lies in the unrestricted p-window failure set, so the reviewed upper bound matches.",
+    "residual_union_corollary": "Choosing any p attaining sigma_L gives a subset of the defined residual-error set of order X^sigma_L. Its explicit failure-prime restriction p<L permits the upper bound by B_L(X). The note does not claim the same exponent for all possible failures at arbitrarily large primes.",
+    "scope": "L, p and S are fixed in this theorem. Empty S, S={p}, modulus1, binary width3 and odd prime3 are covered. No growing-filter uniformity, all-prime governor run, R4 endpoint, Lean verification, original priority or catalog closure is claimed."
+  },
+  "supplemental_audit": {
+    "script": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/general_finite_prime_filter_audit.py",
+      "sha256": "3ad4f0547b3ebb89fb643de9f8070e39118fe0224a2e2699371b214761bb225f",
+      "bytes": 6795
+    },
+    "output": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/GENERAL_FINITE_PRIME_FILTER_FOCUSED_AUDIT.json",
+      "sha256": "cde47c67ef096ec7b3c88832470584b9d4b9f53640bfa4a8f0323fe2eb693053",
+      "bytes": 11701
+    },
+    "note_and_script_hash_bindings_match": true,
+    "record_counts_match_source_domains": true,
+    "reported_progression_maps": 46,
+    "reported_deep_residue_endpoints": 24,
+    "reported_assembled_finite_sets": 2,
+    "author_audit_rerun_by_this_review": false,
+    "binary_example_arithmetic_checked_directly": true,
+    "universal_proof_depends_on_finite_audit": false
+  },
+  "blocking_findings": [],
+  "source_changes_requested": [],
+  "new_numerical_scan_performed": false,
+  "compiler_invoked": false,
+  "formal_helper_count_changed": false,
+  "catalog_closure_claimed": false,
+  "original_priority_claimed": false
+}

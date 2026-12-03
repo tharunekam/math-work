@@ -1,0 +1,155 @@
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:691:8: error(lean.unknownIdentifier): Unknown constant `Polynomial.coeff_monomial_apply`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:938:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:955:2: error: unsolved goals
+case neg
+e : ℕ
+he : ¬e = 0
+⊢ ¬0 = e
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:960:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:990:36: error: unsolved goals
+d : ℕ
+hd : 0 < d
+hmem : 1 ∈ d.divisors
+R : Polynomial ℤ := ∏ e ∈ d.divisors.erase 1, Polynomial.cyclotomic e ℤ
+hrest : ∏ e ∈ d.divisors.erase 1, normalizedCyclotomic e = R
+⊢ (if True then 1 - Polynomial.X else Polynomial.cyclotomic 1 ℤ) * R = (1 - Polynomial.X) * R
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:999:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:967:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:992:41: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalizedCyclotomic]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1016:40: warning: This simp argument is unused:
+  Units.val_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_insert he, normalizedCyclotomicUnit_coe, Polynomial.coe_mul, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1017:38: warning: This simp argument is unused:
+  Polynomial.coe_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_insert he, Units.val_mul, normalizedCyclotomicUnit_coe, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1017:58: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_insert he, Units.val_mul, normalizedCyclotomicUnit_coe, Polynomial.coe_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1023:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ e ∈ ?s, ↑(normalizedCyclotomicUnit e)
+in the target expression
+  ↑(∏ e ∈ d.divisors, normalizedCyclotomicUnit e) = ↑(oneSubPowUnit d)
+
+d : ℕ
+hd : 0 < d
+⊢ ↑(∏ e ∈ d.divisors, normalizedCyclotomicUnit e) = ↑(oneSubPowUnit d)
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1047:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow (PowerSeries ℤ) ℤ ?m.17
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1060:2: error: unsolved goals
+case pos
+n : ℕ
+hn : 2 ≤ n
+hn0 : n ≠ 0
+hn1 : n ≠ 1
+⊢ Polynomial.coeff 1 n - Polynomial.X.coeff n = Polynomial.X.coeff n - Polynomial.coeff 1 n
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1063:59: warning: This simp argument is unused:
+  hn0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalizedCyclotomic, Polynomial.cyclotomic_one, hn1, Ne.symm hn0, Ne.symm hn1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1063:64: warning: This simp argument is unused:
+  hn1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalizedCyclotomic, Polynomial.cyclotomic_one, hn0, Ne.symm hn0, Ne.symm hn1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1064:6: warning: This simp argument is unused:
+  Ne.symm hn0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalizedCyclotomic, Polynomial.cyclotomic_one, hn0, hn1, Ne.symm hn1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1064:19: warning: This simp argument is unused:
+  Ne.symm hn1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalizedCyclotomic, Polynomial.cyclotomic_one, hn0, hn1, Ne.symm hn0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1146:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow (PowerSeries ℤ) ℤ ?m.17
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+MathFleetW03Helper_w03-finite-product-cyclotomic-e19fbbf78230.lean:1230:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow (PowerSeries ℤ) ℤ ?m.17
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'A086811Review.coeff_prod_finite_monomial_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'A086811Review.coeff_symmetrized_finite_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'A086811Review.symmetrizedContribution_filter_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A086811Review.indexed_partition_contribution_weighted_sum_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.finite_product_coefficient_weighted_sum_even' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.normalizedCyclotomicUnit_eq_moebius_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.normalizedCyclotomic_series_eq_moebius_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'A086811Review.normalizedCyclotomicUnit_coeff_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'A086811Review.oneSubPowUnit_coe_of_pos' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MathFleetW03Guard.coeff_prod_finite_monomial_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MathFleetW03Guard.coeff_symmetrized_finite_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MathFleetW03Guard.symmetrizedContribution_filter_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathFleetW03Guard.indexed_partition_contribution_weighted_sum_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.finite_product_coefficient_weighted_sum_even' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.normalizedCyclotomicUnit_eq_moebius_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.normalizedCyclotomic_series_eq_moebius_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.normalizedCyclotomicUnit_coeff_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'MathFleetW03Guard.oneSubPowUnit_coe_of_pos' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,127 @@
+{
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "verified_utc": "2026-11-30T05:09Z",
+  "status": "generic_cover_kernel_checked",
+  "verified_type": "For any natural n and d, if checkPath n d k.val s i is true for every k : Fin (2^d), then Closed s.",
+  "procedure": "If the search fuel is 0 then no path succeeds. Positive fuel and depth 0 delegate to the baseline check. At forced actions decrement only the fuel. At red and blue splits consume even and odd path indices respectively, divide by 2, decrement depth, and use the corresponding compatible child.",
+  "source_sha256": "54c3d5c50d5c42712c15b97cc30baa59bd9642faeb8c0d344ef4d44901a85832",
+  "generic_fragment_sha256": "5f9814eea48335f1b0cdab474750469e9b0706ad1fddaf84aa3d7fd91f8abae2",
+  "executable_fragment_sha256": "769a96da05e1441b988e0467b497b9fb44c78d2961361221f8ae6dd382aea687",
+  "generic_kernel_result": {
+    "command": [
+      "bash",
+      "../../parallel-system/tools/runtime_lock.sh",
+      "shared",
+      "/workspace/scratch/4b675341ef51/lean-runtime",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "/workspace/scratch/4b675341ef51/progress/resume-20261130T0402/green112-foundation-review/paths/PathCoverFoundation.lean"
+    ],
+    "exit": 0,
+    "reason": "process completed",
+    "elapsed_seconds": 74.189,
+    "cpu_user_seconds": 21.748903,
+    "cpu_system_seconds": 18.407392,
+    "max_wait4_rss_kib": 5669616,
+    "max_sampled_group_rss_kib": 6083752,
+    "max_sampled_process_hwm_kib": 5669616,
+    "poll_seconds": 0.25,
+    "wall_limit_seconds": 95.0,
+    "rss_limit_kib": 7654400
+  },
+  "axioms": {
+    "coveredAction_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cover_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "log_sha256": "6254ce5eccde8eccae1cc3945e2d43bad09adb1d5ca006e1cb34720efb0b2704",
+  "independent_review": "Followthrough verified completeness of 2k and 2k+1, quotient/parity, heap index propagation, and forced depth retention.",
+  "separate_boolean_benchmark": {
+    "partition": {
+      "command": [
+        "bash",
+        "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+        "shared",
+        "/workspace/scratch/4b675341ef51/lean-runtime",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "/workspace/scratch/4b675341ef51/progress/resume-20261130T0402/green112-independent/KernelTerminal82Partition.lean"
+      ],
+      "exit": 0,
+      "reason": "process completed",
+      "elapsed_seconds": 54.898,
+      "cpu_user_seconds": 31.938491,
+      "cpu_system_seconds": 8.317095,
+      "max_wait4_rss_kib": 6319212,
+      "max_sampled_group_rss_kib": 7072728,
+      "max_sampled_process_hwm_kib": 6319212,
+      "poll_seconds": 0.25,
+      "wall_limit_seconds": 170.0,
+      "rss_limit_kib": 7618560
+    },
+    "single_baseline": {
+      "command": [
+        "bash",
+        "/workspace/scratch/4b675341ef51/parallel-system/tools/runtime_lock.sh",
+        "shared",
+        "/workspace/scratch/4b675341ef51/lean-runtime",
+        "--",
+        "lake",
+        "env",
+        "lean",
+        "/workspace/scratch/4b675341ef51/progress/resume-20261130T0402/green112-independent/KernelTerminal82.lean"
+      ],
+      "exit": 0,
+      "reason": "process completed",
+      "elapsed_seconds": 35.376,
+      "cpu_user_seconds": 29.361037,
+      "cpu_system_seconds": 6.003549,
+      "max_wait4_rss_kib": 7531248,
+      "max_sampled_group_rss_kib": 8137676,
+      "max_sampled_process_hwm_kib": 7531248,
+      "poll_seconds": 0.25,
+      "wall_limit_seconds": 180.0,
+      "rss_limit_kib": 7569408
+    },
+    "sizes": {
+      "cut": 82,
+      "original_actions": 7470,
+      "lower_split_depth": 4,
+      "path_little_endian": true,
+      "actions_by_path_0_to_15": [
+        15,
+        284,
+        66,
+        402,
+        104,
+        533,
+        525,
+        479,
+        24,
+        278,
+        49,
+        198,
+        160,
+        1492,
+        2079,
+        831
+      ],
+      "sum_with_repeated_prefixes": 7519,
+      "minimum": 15,
+      "maximum": 2079
+    },
+    "axioms_log": "'OMA.W315Gap112.kernelTerminal82Partition' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "scope": "Generic soundness used the frozen refactored checker. The independent 16-path Boolean benchmark used the original computational spelling, with the same pathAction/checkPath source and action semantics. They were compiled in separate diagnostics. The actual-import one-cut proof already certifies cut82 independently. No new complete catalog proof."
+}

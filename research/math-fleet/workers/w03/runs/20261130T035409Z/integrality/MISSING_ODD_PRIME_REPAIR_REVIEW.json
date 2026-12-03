@@ -1,0 +1,44 @@
+{
+  "actual_failed_log": {
+    "bytes": 1206,
+    "git_blob": "2ca33afe963ebf8f9b02e7731181d123a675c341",
+    "path": "lean-evidence/missing-prime/attempt-1/proof.log",
+    "sha256": "bcfae207bf18559bbeac1401af507f3b06255215b9e3c52320b8b865f901b4a1"
+  },
+  "changes_exactly": [
+    "Finset.single_le_sum now receives fun p _ => Nat.zero_le p",
+    "Finset.single_le_sum now receives fun j _ => Nat.zero_le (if p divides a j then p else 0)"
+  ],
+  "diff": "--- failed-helper.lean\n+++ repaired-helper.lean\n@@ -61,7 +61,7 @@\n     \u00b7 obtain \u27e8b, hb\u27e9 := Finset.nonempty_iff_ne_empty.mpr hempty\n       have hb2 := hS b hb\n       have hbsum : b \u2264 \u2211 p \u2208 S, p :=\n-        Finset.single_le_sum (by intros; omega) hb\n+        Finset.single_le_sum (fun p _ => Nat.zero_le p) hb\n       have hsum2 : 2 \u2264 \u2211 p \u2208 S, p := le_trans hb2 hbsum\n       have ha1 : 1 \u2264 a := by omega\n       have ha_mul_sum : a \u2264 (a - 1) * (\u2211 p \u2208 S, p) := by\n@@ -124,7 +124,7 @@\n       obtain \u27e8i, hi, hpi\u27e9 := hcovered p hp\n       have hle : (if p \u2223 a i then p else 0) \u2264\n           \u2211 j \u2208 s, if p \u2223 a j then p else 0 :=\n-        Finset.single_le_sum (by intros; omega) hi\n+        Finset.single_le_sum (fun j _ => Nat.zero_le (if p \u2223 a j then p else 0)) hi\n       simpa [hpi] using hle\n     have hrow : \u2200 i \u2208 s, (\u2211 p \u2208 P, if p \u2223 a i then p else 0) \u2264 a i := by\n       intro i hi\n",
+  "failed_original_source_accepted": false,
+  "failed_run_url": "https://github.com/tharunekam/open-math-agents/actions/runs/46353940798",
+  "guard_changed": false,
+  "mathematical_argument_changed": false,
+  "mathematical_statements_changed": false,
+  "new_source": {
+    "bytes": 6269,
+    "git_blob": "9959f43e50f602b9ba60e98e1dab60edb100d11e",
+    "path": "lean-integrality/MissingOddPrime.lean",
+    "sha256": "b39957107c4d88ba5770ae3aad7b55709c2027ffd94d60c73c34d297c491cb37"
+  },
+  "new_source_compiled_by_reviewer": false,
+  "new_source_kernel_verdict": null,
+  "old_source": {
+    "bytes": 6226,
+    "git_blob": "a539a2ea4c2ce9d32bfc05934cc7f0c09898a7af",
+    "path": "lean-evidence/missing-prime/attempt-1/helper.lean",
+    "sha256": "f637f16ae16510fc1335eb55c958a6e0c0bc40c86940adeceeccd97e08c83512"
+  },
+  "ordinary_mathematical_approval_transfers": true,
+  "remote_mutations": false,
+  "review_kind": "independent exact-diff review after actual compiler diagnostics",
+  "runtime_changed": false,
+  "schema_version": 1,
+  "unchanged_guard": {
+    "bytes": 712,
+    "git_blob": "2ed2dc5a8d25d3976956c0af8426615505a3bd0d",
+    "path": "lean-integrality/MissingOddPrimeGuard.lean",
+    "sha256": "605bd1ec50263ebb579f1a6866cb128e01690dc0caa3e9840e73e30977ea7c38"
+  },
+  "verdict": "approve_two_nonnegativity_side_goal_elaboration_repairs"
+}

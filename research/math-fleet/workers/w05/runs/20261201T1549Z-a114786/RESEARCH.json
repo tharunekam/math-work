@@ -1,0 +1,35 @@
+{
+  "target": "oeis-a114786.R1.H1",
+  "scope": "exact H1 finite 4..100, 97 cases, not tail or least-prefix",
+  "proof_sha256": "3ee08f92b70a90178b92c3732eb649b418b752b3f5d6800d0c810e69e85ef2dd",
+  "proof_utf8_bytes": 141362,
+  "source_path": "research/math-fleet/workers/w05/runs/20261201T1549Z-a114786/proofs/oeis-a114786.R1.H1.lean",
+  "source_pins": {
+    "repository": "tharunekam/open-math-agents",
+    "main": "099ae122fa4a4055418e03952e297907267d30a4",
+    "statement_blob": "e10b92b96128f793c2cccfce85b63235ecf8cecd",
+    "reduction_blob": "83a7af892ee7868479da8bd91c3f9dc1281ce1b0",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "leanprover/lean4:v4.33.1"
+  },
+  "ordinary_proof": "Induct through increasing certified primes. Below 1024 trial division suffices. For each larger p the complete prime factorization of p-1 uses already certified factors; modular power conditions imply a unit of exact order p-1, hence phi(p)=p-1 and p prime. For the 97 original indices, trial division enumerates the nth prime and the exact decimal prefix is prime by the certificates. Nat.count binds nth in Lean. Existence only.",
+  "arithmetic_replay": {
+    "rows": 97,
+    "certificates": 278,
+    "factor_edges": 1013,
+    "status": "passed on parsed actual Lean bytes using Python integer arithmetic; not an independent agent or Lean check",
+    "max_k": 50,
+    "max_digits": 53
+  },
+  "validation_status": "uncompiled candidate; original checker, guard, axiom audit and independent review pending; exact pinned Mathlib API not retrieved",
+  "remaining_gap": "Compile pinned exact bytes, resolve API if needed, independent review; run unchanged official checker at current base. No publication.",
+  "compressed_sha256": "ace5b599a4b00f9fe4b109669f887a9b0d74c6ac10cd0c3f9b6988e8a1e7ddc4",
+  "compressed_bytes": 8201,
+  "assignment": {
+    "worker_generation": 6,
+    "target_generation": 1,
+    "acquisition_control_commit": "b78c29f4a2c1321586a5c440e3a9664af808b244"
+  },
+  "prior_credit": "Original statement @niclorusso; standard Lucas primality criterion."
+}

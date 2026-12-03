@@ -1,0 +1,816 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "target": "oeis-a203278",
+  "review_scope": "whole_target_exact_statement",
+  "review_kind": "Complete independent final-source, mathematical, exact-reuse, scope and API review",
+  "created_at_utc": "2026-12-01T11:57:59.798206+00:00",
+  "reviewer": "/root/independent-review",
+  "repository_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
+  "proof_sha256": "31e0087edcd20e511adddb356a25acf9b0483dfce97838d6bc168059c2ecf77a",
+  "source": {
+    "path": "independent-review/proofs/oeis-a203278.lean",
+    "sha256": "31e0087edcd20e511adddb356a25acf9b0483dfce97838d6bc168059c2ecf77a",
+    "bytes": 87648
+  },
+  "reviewed_source_snapshot": {
+    "path": "independent-review/peer-review/square-row-sums/final-31e0087e/SOURCE.lean",
+    "sha256": "31e0087edcd20e511adddb356a25acf9b0483dfce97838d6bc168059c2ecf77a",
+    "bytes": 87648
+  },
+  "registered_statement": {
+    "path": "statements/oeis-a203278.lean",
+    "blob": "aba84c30b527e424177e473b5adac18a7941578b",
+    "sha256": "ea5c8930ff5e213f5877bdcf344266dc12508ec0b5048cf8e7745da049f721cc",
+    "bytes": 1279
+  },
+  "literal_original_main_contract": {
+    "quantifiers": "Exists q : Nat -> Polynomial Rat with the literal IsFamily square-summation recurrence; for every odd prime p, Congruent (rowSum q ((p-1)/2)) p.",
+    "congruence_orientation": "Exists z : Int, rowSum = 2 + (p : Rat) * z.",
+    "coefficient_denominator": "The exact original range(natDegree+1).lcm of rational coefficient denominators.",
+    "no_new_assumptions": true,
+    "no_range_restriction": true,
+    "independent_original_specification": {
+      "path": "independent-review/peer-review/square-row-sums/ORIGINAL_SPECIFICATION_AND_DERIVATION.json",
+      "sha256": "824e2d40568223cb20f606a355aa0dee5ab3664a5ea399ff9b877099f41cc3bd",
+      "bytes": 2220
+    }
+  },
+  "verified_main_source_pins": [
+    {
+      "path": "proofs/Green82.green_82_upper_bound.lean",
+      "blob": "b947950340f5041a0e7ec213a7b95a99032c4028",
+      "sha256": "5f8630bccd573c8cc330fd95ba092f7e5c8d673b3790468f407da223118e0dc8",
+      "bytes": 57564
+    },
+    {
+      "path": "proofs/oeis-a202367.lean",
+      "blob": "3e19f44e0e284f35c89980bff166fe3a68fa49ff",
+      "sha256": "fecd1e58f526ae526f01d6231e1ce30a5c07398cc74cd4df66a546a444d054f2",
+      "bytes": 82326
+    },
+    {
+      "path": "proofs/oeis-a365029.lean",
+      "blob": "13ebc1ebdbc025ec973f7fa1fca7868bcaa65784",
+      "sha256": "b6cd887d8479f31d1b49bbf373d809a3ba83925e05e1586a68d19bcf8e7efb4c",
+      "bytes": 56625
+    },
+    {
+      "path": "proofs/oeis-a384318.lean",
+      "blob": "4274e53e64479728d3fd27b15c973174eb7b3cf0",
+      "sha256": "dfd56e2ddc69726236bc22c716f855c617c60a05471babe1a406ee9798e764e0",
+      "bytes": 4513
+    },
+    {
+      "path": "proofs/oeis-a384350.lean",
+      "blob": "cb9890abbaedba5843ce95498d9904ff01bf9e7c",
+      "sha256": "46627a66ec64ecb42cce3a442b73dfa0c3e3fb63aa6c979887986a2f63f12f0a",
+      "bytes": 4005
+    },
+    {
+      "path": "reductions/oeis-a203484.R1.lean",
+      "blob": "9c2379e7ac6320eb2afad950e0e123f12ad79e07",
+      "sha256": "e44e559a089b55ad1c91e4a272ebf4022474e663c6c6aa04b74a46046e8f9cb0",
+      "bytes": 3348
+    },
+    {
+      "path": "statements/oeis-a202367.lean",
+      "blob": "4aeb9e05607e85490c9b198392267d1899845cd8",
+      "sha256": "7c1fb1efce7e9811cceedbbbae53ac2b81eacb1a95dc57fb421e979dbde53f83",
+      "bytes": 1822
+    },
+    {
+      "path": "statements/oeis-a202941.lean",
+      "blob": "332b63fc1cb572201453d46ea7cc0694a439fe0a",
+      "sha256": "252a3d515442f17ec3542b024a10ad82e76880a8295eb0f2f6391f377be14032",
+      "bytes": 1129
+    },
+    {
+      "path": "statements/oeis-a203278.lean",
+      "blob": "aba84c30b527e424177e473b5adac18a7941578b",
+      "sha256": "ea5c8930ff5e213f5877bdcf344266dc12508ec0b5048cf8e7745da049f721cc",
+      "bytes": 1279
+    },
+    {
+      "path": "statements/oeis-a203498.lean",
+      "blob": "a6059c708d812d39e4b3978fc033af06585e96c9",
+      "sha256": "0025e1b5ceac702b37ea7971ea2a8e278fc9653c64ee85729c43ed040e7f91b0",
+      "bytes": 2397
+    },
+    {
+      "path": "statements/oeis-a384318.lean",
+      "blob": "75cba5bbd1aac961a03cfa5b894d9bb841c8a754",
+      "sha256": "62390b91c1ca5c216016ea1c878ad60a7d4f754fa86f8e8ce61172b3a035df20",
+      "bytes": 2319
+    },
+    {
+      "path": "statements/oeis-a384350.lean",
+      "blob": "1ad4ae3811911582a90519927dbccccb54475a92",
+      "sha256": "657dd7b0f46c98f6f61517bf30c682eb4fb7565e667876370732629282cdc331",
+      "bytes": 2016
+    }
+  ],
+  "verified_library_api_pins": [
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Defs.lean",
+      "sha256": "313a70752c2f3500c51f407c55e1aca328b6df381702da6c0fcf03585eb08298",
+      "bytes": 15171,
+      "repository_relative_path": "Mathlib/Data/Nat/Factorization/Defs.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "123b50a5cf37474f6be7778196cbfe313e0caf6b"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/NumberTheory/Padics/PadicVal/Defs.lean",
+      "sha256": "b5f291a07b438990d3572a453453e2d3f7dd16b400e7d0a6bac2c42be601d0ed",
+      "bytes": 3698,
+      "repository_relative_path": "Mathlib/NumberTheory/Padics/PadicVal/Defs.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "da7b7dc0fe1c824313c34080749493ab640074e7"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/BigOperators/Intervals.lean",
+      "sha256": "c969bea5adca8855d8dd38d6cc80523edb8ee2fd41dcda77a7b47b09fa710570",
+      "bytes": 11763,
+      "repository_relative_path": "Mathlib/Algebra/BigOperators/Intervals.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "ca21305873a8e03b03b93fa0627dec85ea827906"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      "sha256": "1305c143ee5528281992dc083faa3c881c2e7c0f3d09b127de4f58987182d1f2",
+      "bytes": 51600,
+      "repository_relative_path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "b7faa997208659115d93cbefa5faca923d861a09"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/GCDMonoid/Finset.lean",
+      "sha256": "e0e320bd1f4a5a9e79da9fde6e2e3691ebbbccea8a4fba5765bda3b56e715568",
+      "bytes": 10524,
+      "repository_relative_path": "Mathlib/Algebra/GCDMonoid/Finset.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "2307eea5f10e0757f205b29aece1869f0c25a8de"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Finset/Insert.lean",
+      "sha256": "4147880e51cd8f4998c5e6c7d6d2345949a76752288486946ee716bfc32a5bbe",
+      "bytes": 24536,
+      "repository_relative_path": "Mathlib/Data/Finset/Insert.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "5b7fe9bc395c8d9bf973834dd1a883bbc730f55f"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Int/Cast/Basic.lean",
+      "sha256": "f844c670a3e5f09565d6d3648e740f64aba02d5cf308aa0d81770ffd7499a9a2",
+      "bytes": 4073,
+      "repository_relative_path": "Mathlib/Data/Int/Cast/Basic.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "6598b95f61102f109dee2ef7b5697d7d59a09f9e"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/Polynomial/Degree/Defs.lean",
+      "sha256": "ff616e11c821c0baac9f9f4adb43b28eb1b442ef5e4752a9f8d3469350af7ffc",
+      "bytes": 20582,
+      "repository_relative_path": "Mathlib/Algebra/Polynomial/Degree/Defs.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "f98f77c66b30851b65a50c7f1667ae8f3b550179"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/Polynomial/Basic.lean",
+      "sha256": "9c53d094b3e3beacac81c52bcd48fe1723b51ecfda1c234c67cbbe15f61f19bb",
+      "bytes": 44238,
+      "repository_relative_path": "Mathlib/Algebra/Polynomial/Basic.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "60c0b97c08c1ba14cdfabdc1677733fbfa380f66"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Rat/Defs.lean",
+      "sha256": "e644776b8813e3764493563b13beac92092a98854d017081f496c329078d2c1f",
+      "bytes": 10159,
+      "repository_relative_path": "Mathlib/Data/Rat/Defs.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "c252257fc8dd95665ee891f3740fbd7503f05111"
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Basic.lean",
+      "sha256": "f55d16777a1c7e9b48769ec98f75238b81fb2bb9d4fd79215d76885509aa9059",
+      "bytes": 26681,
+      "repository_relative_path": "Mathlib/Data/Nat/Factorization/Basic.lean",
+      "repository_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "blob": "754d9c2792659f68a624086c9ce9af3ce90e0737",
+      "independent_review_addition": "Actual location of factorization_prime_le_iff_dvd"
+    }
+  ],
+  "complete_mathematical_and_source_review": [
+    {
+      "part": "Complete existing denominator core",
+      "finding": "Read all final 1952 lines. The Newton series, Bernoulli/local-coefficient, partition pole-budget, dyadic, ternary and large-prime noncancellation arguments through square_denom_at_prime are credited existing A202367 work. Their entire 77331-byte core is byte-identical to the actual pinned main proof; no lemma premise or conclusion is changed."
+    },
+    {
+      "part": "Existential family",
+      "finding": "The original Bernoulli powSumPoly, translated powSumPoly1, sumOp and recursive qpoly definitions are copied exactly, as are eval_powSumPoly1 and qpoly_eval. Only the enclosing namespace is relocated. qpoly 0 = 1 is definitional and qpoly_eval supplies the literal original IsFamily recurrence. The existential q is constructed, not assumed."
+    },
+    {
+      "part": "All-prime integrality",
+      "finding": "For every prime p, square_denom_at_prime gives E_p(n) = floor(n/(p/2)) + v_p(floor(n/(p/2))!). The existing poleBudget_add inequality proves E_p(a)+E_p(b)<=E_p(a+b), including p=2 and p=3. Nonzero coefficient-denominator lcms satisfy the actual Nat.factorization_prime_le_iff_dvd hypotheses, so the product divides the later denominator as a natural number."
+    },
+    {
+      "part": "First prime appearance",
+      "finding": "For every prime p, d=p/2 is positive. Its exponent is1 because d/d=1 and v_p(1!)=0; every k<d has exponent0. The nonzero lcm excludes the exceptional zero branch in factorization_eq_zero_iff. This gives p|g(d) and p not dividing any earlier g(k). Nat.div_self receives a positive proof, as its actual API requires."
+    },
+    {
+      "part": "Interior quotient",
+      "finding": "For 0<m<d, divisibility gives g(d)=g(m)*g(d-m)*t. Both smaller factors are p-units, so prime cancellation gives p|t. The code converts the natural witness to an integer/rational equality and cancels nonzero rational denominators. The natural subtraction identity m+(d-m)=d and the strict bound d-m<d are justified by the original interior hypotheses."
+    },
+    {
+      "part": "Endpoints and finite sum",
+      "finding": "g(0)=1 and all g(n) are nonzero, so both endpoint entries equal1. The finite induction lemma closes integer multiples under sums. range(d+1) is split into entry0, Ico1d and entryd; the exact original equation is rowSum=2+p*z. At p=3,d=1, Ico1d is empty and the result is2; no interior witness is assumed."
+    },
+    {
+      "part": "Original odd-prime index",
+      "finding": "For odd p the original (p-1)/2 equals p/2, obtained from the actual Odd witness and natural arithmetic. The helper proves the stronger p/2 row statement for all primes, but the final theorem retains the exact original existential/odd-prime target."
+    },
+    {
+      "part": "Namespace/API risk from cubic failure",
+      "finding": "The new closure defines its own local entry and all three endpoint/interior rewrite sites use that declaration. There is no rw[C] in the new closure and the original S_oeis_a203278 statement has no conflicting C. The inherited PowerSeries/Polynomial C uses are unchanged main proof bytes. This checks the concrete ambiguity behind A203498's first failure without asserting compilation."
+    }
+  ],
+  "strongest_source_comparisons": [
+    {
+      "source": "proofs/oeis-a202367.lean",
+      "finding": "Supplies stronger general square-denominator valuations, budget superadditivity and the explicit family evaluation. The new result is their credited derived row-sum closure; the copied denominator mathematics is not new."
+    },
+    {
+      "source": "statements/oeis-a202941.lean",
+      "finding": "This adjacent unproved original statement gives the square triangle's endpoint/interior contract and would imply the row sum after finite summation. At the pinned tree it has only a statement, with no corresponding proof or reduction; it is not available as an accepted theorem."
+    },
+    {
+      "source": "reductions/oeis-a203484.R1.lean",
+      "finding": "The registered cubic reduction contains the same prime quotient-cancellation method from first-denominator and integrality data. It is explicitly credited and adapted to the square definitions rather than claimed as independent mathematics."
+    },
+    {
+      "source": "proofs/oeis-a365029.lean",
+      "finding": "Read prime_boundary and its endpoint/divisible-interior assembly. It concerns a different generalized binomial sequence and higher prime divisibility; its finite-sum method is credited, while the square coefficient-denominator inputs come from A202367."
+    },
+    {
+      "sources": [
+        "proofs/Green82.green_82_upper_bound.lean",
+        "proofs/oeis-a384318.lean",
+        "proofs/oeis-a384350.lean"
+      ],
+      "finding": "The extra qpoly hit is a real Chebyshev trigonometric polynomial; the two IsFamily hits describe finite disjoint families of strict integer partitions. Their actual definitions and final theorem bodies do not supply a rational coefficient-denominator row theorem."
+    },
+    {
+      "source": "independent-review/cubic-row-sums/ROW_SUM_CLOSURE_FRAGMENT.lean",
+      "finding": "The ordinary 536-byte sum_integer_multiples lemma is copied exactly and credited. Its reuse is disclosed; neither the square closure nor this elementary finite-sum bridge is counted as an independent mathematical discovery."
+    }
+  ],
+  "source_scope_review": {
+    "exact_source_and_pin_verification": {
+      "path": "independent-review/peer-review/square-row-sums/final-31e0087e/EXACT_SOURCE_AND_PIN_VERIFICATION.json",
+      "sha256": "743b9d8d63f77bdc61734b37118c98052bf2a1296df5473b75c0aabba3279761",
+      "bytes": 8972
+    },
+    "main_query_boundary": "The author completed the bounded all-tracked-Lean query at the fixed main pin. This review freshly verifies all927 selected actual blobs, their actual tree bindings and all1065 new/reused contexts; it does not claim a new all-source semantic theorem search.",
+    "accepted_local_registry": {
+      "path": "independent-review/peer-review/square-row-sums/final-31e0087e/CURRENT_ACCEPTED_PACKET_REGISTRY.json",
+      "sha256": "1da9f5ef635c2fbbb63f53b063a9db87510aebb89bf2b456d0b09a9633b19754",
+      "bytes": 18622
+    },
+    "no_exact_local_accepted_whole_target_at_review": true,
+    "current_remote_availability_checked_by_this_reviewer": false
+  },
+  "exact_source_transformation": {
+    "path": "independent-review/square-row-sums-scout/final/EXACT_SOURCE_TRANSFORMATION.json",
+    "sha256": "7566c0b4e957aa7c856f5f30c60d3b749142c37bd8fbbf4b326249dcf8909e2c",
+    "bytes": 4570
+  },
+  "author_source_receipt": {
+    "path": "independent-review/square-row-sums-scout/final/SOURCE_RECEIPT.json",
+    "sha256": "a4ef65a73da0811dc7ccac3b3d8ed015d59e2856d353d51d509eca70a8f7e81c",
+    "bytes": 4102
+  },
+  "author_scope": {
+    "path": "independent-review/square-row-sums-scout/final/GLOBAL_OVERLAP_REVIEW.json",
+    "sha256": "a2b681fe17b9bab218897a31b8c739e8f59801bf6d451d48de23194a83ac54aa",
+    "bytes": 4954
+  },
+  "pre_draft_source_provenance": {
+    "path": "independent-review/square-row-sums-scout/PRE_DRAFT_SOURCE_PROVENANCE.json",
+    "sha256": "b38e1dbaff5eb5687080b8155daca65c1968b21a5420254849d90b0929b2bae5",
+    "bytes": 5325
+  },
+  "original_static_lint": {
+    "path": "independent-review/square-row-sums-scout/final/LINT.json",
+    "sha256": "d59cbda1f3124819961ec3de1f007d2b532d59900705056503f9ce0a3441acbb",
+    "bytes": 344
+  },
+  "original_lint_invocation": {
+    "path": "independent-review/square-row-sums-scout/final/LINT_INVOCATION.json",
+    "sha256": "54fe9225cb3db082ddf540e92a9b42eaae0a8fa78aab59ff9540f9284dfc8c04",
+    "bytes": 635
+  },
+  "verified_workspace_artifact_bindings": [
+    {
+      "path": "independent-review/peer-review/cubic-row-sums/final-e33a4449/A203498_WHOLE_FINAL_COMPLETE_SOURCE_REVIEW.json",
+      "sha256": "10a7ff040b7b727dffec785176d037fde2b7050e99b01f86a60800ef58016303",
+      "bytes": 53791
+    },
+    {
+      "path": "independent-review/proofs/oeis-a203278.lean",
+      "sha256": "31e0087edcd20e511adddb356a25acf9b0483dfce97838d6bc168059c2ecf77a",
+      "bytes": 87648
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos101.erdos_101.R1.H1.R3.H2.R3.H4.R1.H2.R2.H1/1fbe6db674684051/manifest.json",
+      "sha256": "7761e3a5ce62a9c4e7a4a82f496667d9f1acd6042369e891fdab4f2f7d4875cb",
+      "bytes": 9328
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos101.erdos_101.R1.H2.R4.H2.R2.H2.R1.H3/c6348fff1dd23059/manifest.json",
+      "sha256": "1f48c1a2e921280c070df6deb9d15fe4002582fcd4d3ff1bdd927b9c0c5a25d9",
+      "bytes": 9277
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos101.erdos_101.R2.H1.R4.H2.R1.H2.R3.H2/c0432a19a22bbb77/manifest.json",
+      "sha256": "4bac866175a0ad94dec43e2369bf46e52836ffeb9b7527b38c3e17e503974d93",
+      "bytes": 9280
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos101.erdos_101.R5.H2.R6.H1/d89d3ed098b0f2c7/manifest.json",
+      "sha256": "c1dbf3e9ce4122e2595e299855821b958c04cb9766f7a900ece81d3150cb011c",
+      "bytes": 9188
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos1052.erdos_1052.R2.H1.R1.H1.R4.H2.R2.H1/bb95b5d14393c7c5/manifest.json",
+      "sha256": "a8b15bbf5889a63adca0232d3425bdd88133e9829e8c83cb668274625949f07c",
+      "bytes": 9298
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3/43a6934e744fda4c/manifest.json",
+      "sha256": "e073806cac57d390a044c7340e5de2434b3f919ace3e1d005221f27b65f2b100",
+      "bytes": 9471
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos1209.erdos_1209.parts.iii.c.R1.H1/7b3198b358bc769d/manifest.json",
+      "sha256": "cc97cfccadbadf15dd342fd4c5df2d519b917f3eb8e937cfbc23ddc1f7183f91",
+      "bytes": 9246
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos142.erdos_142.variants.lower.R41.H1.R3.H1/74f0247fdec45537/manifest.json",
+      "sha256": "d41918a171826e6d6e48f8d30f7e76d5e3b246eaf3e0b111dcf20dbdba990074",
+      "bytes": 9307
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos273.erdos_273.R1.H1/95fca5c94f5e7449/manifest.json",
+      "sha256": "e128c75801e0aa32853689bef11cffd8fbd077bd3cc230a801b4add27619b289",
+      "bytes": 9210
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos409.erdos_409.parts.ii.R1.H1/4f92cf644ca5af16/manifest.json",
+      "sha256": "4ce235c30906c212f9a6789091ed813dc4df9d61776b17f1907879d98e1621a3",
+      "bytes": 9206
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos472.erdos_472.R1.H1/3d721944c1b073e8/manifest.json",
+      "sha256": "d4752bbb18b5e640e07969b43a109d65c6b72f993be45a39835717618fcbdf1d",
+      "bytes": 9372
+    },
+    {
+      "path": "independent-review/publication-packets/Erdos782.erdos_782.parts.ii.R2.H1/e281e5ba87e1fbae/manifest.json",
+      "sha256": "bf5ee1fceeacd45b077f5c62b27157050ca96fc2b0c972a5c027f8d372b2c10f",
+      "bytes": 9252
+    },
+    {
+      "path": "independent-review/publication-packets/mo-214595.R1.H2.R1.H1/82ab313beb9fee89/manifest.json",
+      "sha256": "4a80f2282404e4f1cf4a5f02c39f652562e09a7dc5530f05bd08c76d89b7e9e0",
+      "bytes": 9958
+    },
+    {
+      "path": "independent-review/publication-packets/mo-264127.R1.H1/030fcf9aae327e46/manifest.json",
+      "sha256": "6bb27741b79220dbccb515f2f94fe389cfc7f41888c6e5306aeed51011be91e4",
+      "bytes": 9283
+    },
+    {
+      "path": "independent-review/publication-packets/mo-300832.R1.H1/8e4e35818d8a9954/manifest.json",
+      "sha256": "bd8e64bdac77c1c7c21873521df6b9645c5712acf67fead815f61c3dea025a83",
+      "bytes": 9887
+    },
+    {
+      "path": "independent-review/publication-packets/mo-334474.R1.H1/feab1ca3811f6fc4/manifest.json",
+      "sha256": "dc6b3f27825d3ff856d8b2c075d12ba939be7116c8d08439cd08022d970645d2",
+      "bytes": 9883
+    },
+    {
+      "path": "independent-review/publication-packets/mo-490051.R1.H1/ccdee189fb1fa768/manifest.json",
+      "sha256": "a8487cc74b29931d7b9ed8073f3d2b6a250ca87a6cc894320a56a57e1d13a9af",
+      "bytes": 9104
+    },
+    {
+      "path": "independent-review/publication-packets/mse-5049175.R1.H2.R1.H1/5fc2bc19dce2912a/manifest.json",
+      "sha256": "5540d35ca8ba69719c0c80c1fc8677ca02f3cd18958ee7da8898888cc7cdb8f3",
+      "bytes": 9127
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a023887.R1.H2.R1.H1/68750e40ccaeb8b9/manifest.json",
+      "sha256": "61c210f8fac5101a3d80ed7d46b25d7755feb0f54034725a1668a8e6b7ff1025",
+      "bytes": 9922
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a064537.R1.H1/e486aa91dedd5b9c/manifest.json",
+      "sha256": "eb774e973d981492bf876468a5110e27887c0e5b42aed18b16821d9eac535006",
+      "bytes": 9313
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a084673.R1.H1/4b01f31111c273e6/manifest.json",
+      "sha256": "9d9586377d3b7d770a6e71780362f0b513356f947b82fd834147eab7357266f4",
+      "bytes": 9262
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a085135.R1.H1/4ee1fc2493e239c1/manifest.json",
+      "sha256": "309f90fe8244f6b50c216e2f15d8d8a83b23ecc837f2d1b6bd0551bea8daa9d8",
+      "bytes": 9082
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a122537.R1.H1/2773b7df009c5501/manifest.json",
+      "sha256": "bb17710482c5caed09aed2559d6f37067598bfeb6fd6c595053f7175fa20e243",
+      "bytes": 9183
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a154940.R1.H1/f65e967f7d6e5713/manifest.json",
+      "sha256": "c002184b5398c75a403237e6eede12a3cf94c33a65aa9ba6f798c166f4f92c53",
+      "bytes": 9082
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a160325.R1.H1/f2977cdb4c5e7108/manifest.json",
+      "sha256": "73c5ca8ee4d38c15fe9488523bd5ed899d03dcab1af6780dba3bf90743af668b",
+      "bytes": 9058
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a179892.R1.H1/5fb9eebc999e169b/manifest.json",
+      "sha256": "6b13ed30ffe179ae5a5563e653f97b562d31b8e914999fcb6cb25587c3afd31c",
+      "bytes": 9082
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a185023.R1.H2.R1.H3/a4d8d05adf382fdc/manifest.json",
+      "sha256": "dc90f94568cf875d5a909f1b0c9fe3c39c9828fcddfd2ed263ac47b507a423b5",
+      "bytes": 9310
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a199331.R1.H1/e63e8495ac797fdd/manifest.json",
+      "sha256": "0a4e19eebefe599a33546457806b4488481a63edb4a0d7eedf39eaeeefd7b1fd",
+      "bytes": 9082
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a203484.R1.H1/c7fe1bb62ba87029/manifest.json",
+      "sha256": "48184cbce5b01fd129e153ab2eee4462f9d29d75a9d417d4caac78eb79b0cdd2",
+      "bytes": 9200
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a203484.R1.H2/1978b67dbe7c4def/manifest.json",
+      "sha256": "7668760039ce40cbc3bde36eff038c75d619c6b57e49a436086f68d16ca019cb",
+      "bytes": 10013
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a203484.R1.H3/49777d3cdae853d6/manifest.json",
+      "sha256": "9e3d349c17c48bac3cdaaa790f3a316656ec6cab26bb8acc9e5a1dd8d44770bb",
+      "bytes": 9913
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a203484/90afff66560502e3/manifest.json",
+      "sha256": "bf2afc841a34f68c0c2fb9d1c4bb5104933f7991217bdb46c670c36ccc140d56",
+      "bytes": 9903
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a216266.R1.H1/175ef4f7207c6f12/manifest.json",
+      "sha256": "8a2bb78523e607fd8aee1dd3f7077fef45e0894942d795881d215560fec69866",
+      "bytes": 9183
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a224363.R1.H1/9bfe373cccf2e141/manifest.json",
+      "sha256": "b845dbbaa01ac882bf0bda1277ac2a86c5e0d9b4c1820f206b78138b944c0bbd",
+      "bytes": 9133
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a227899.R1.H2.R1.H1/23b75f07ae5262ea/manifest.json",
+      "sha256": "b2f253a326df2db2210db730e2b27463e3c76cf503ef836a5b93181cde1d756b",
+      "bytes": 9957
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a246827.R1.H1.R1.H1/6ac3df3cf7652418/manifest.json",
+      "sha256": "cd251e0045e32aa90a541764ed9796c5eae2f040f5c3fe56cb4e13ff316455ba",
+      "bytes": 9952
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a246827.R1.H1.R1.H1/e2d65451c09f6c47/manifest.json",
+      "sha256": "3367cdad67e125cd927b8c586c414cb9449f76cfb457f2a33c6133f979d44fb2",
+      "bytes": 9178
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a249112.R1.H1/ccf437f131016de6/manifest.json",
+      "sha256": "d0aa7dc34e648e864ae87623c4ea2303b306c1a934685062a6e305ad2f335d12",
+      "bytes": 9183
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a254688.R1.H1/b1fa8c15d2f485cc/manifest.json",
+      "sha256": "56a7808f1c2a221d017e6ab589bbe677466988bcaa7f342e67f77e12f58e7955",
+      "bytes": 9082
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a262941.R1.H1/085de1700e67d0c0/manifest.json",
+      "sha256": "02b48118f8fd94dda99fd167c933b515b820fc6070be96548333a159a45b2ea4",
+      "bytes": 9104
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a282318.R1.H1/b1f50881daf2eb07/manifest.json",
+      "sha256": "7ff2fb1790e1613da43f71d6133aec9775828aa03b4afd567c46aeb6a1081573",
+      "bytes": 9082
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a303399.R1.H1/828a2bcc8b71bc91/manifest.json",
+      "sha256": "b6e5154a9fb680736dd0169c0095e6deb5ba47ca1b914afcda945bd6a4dff729",
+      "bytes": 9109
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a306631.R1.H2/d98d2b0ca76a39be/manifest.json",
+      "sha256": "8905070251b264869389fa67b6d15b179ce04e4588cacb0ebd05095028a47eec",
+      "bytes": 9363
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a306790.R1.H1/9fe6ebc2120a6292/manifest.json",
+      "sha256": "592d9c9681dd1e0fdbdb585a11c49fa125c5e981d0f50de35b6cea717e550809",
+      "bytes": 9058
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a349246.R1.H1/97bfc3ba6e0eb641/manifest.json",
+      "sha256": "f41d57732b8b527165289ae6aafa04630a524347053b51bb1622f0ec13b66009",
+      "bytes": 9058
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a351927.R1.H1/b6f7572d1f942253/manifest.json",
+      "sha256": "44bb327bda1ccaa6b3d025a515bbb39481626b8b5f5301029d58a6af2484e5a6",
+      "bytes": 9077
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a352628.R1.H1/bc8f146d3117035d/manifest.json",
+      "sha256": "b0781a5be1485f764a333336378c7acc6f68812a390b18159a4c714343e3d0dc",
+      "bytes": 9058
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a352629.R1.H1/76b7504b65fa0017/manifest.json",
+      "sha256": "6826f8a751d30c8ca9b23cd6f8aadb2c119f31df45504171559c56858b085f65",
+      "bytes": 9104
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a354246.R1.H1/317d95a33d026d20/manifest.json",
+      "sha256": "9282e6ce0338e61dfc6983c94e2c089bc0908a3710b6e3149a0160d2371ca52f",
+      "bytes": 9908
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a373611.R1.H2/c7b67f072c520ed7/manifest.json",
+      "sha256": "0cb4d9c4c7f9b009d70a1d567cf6ece9dcb6681102674780026645efdc7ece40",
+      "bytes": 9297
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a373615.R1.H3/81abe27ba31dec35/manifest.json",
+      "sha256": "193ff424447068ef997763891658d5f25e1a9f141c4e7429b0669c3905d40f91",
+      "bytes": 9226
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a373633.R1.H2/cf5dab0070845b98/manifest.json",
+      "sha256": "d01f9f618ad5c72b6eddc4d15e843820c023761ffeed0413079bebb51905ec65",
+      "bytes": 9326
+    },
+    {
+      "path": "independent-review/publication-packets/oeis-a401368.R1.H1/b14a62b6b557c695/manifest.json",
+      "sha256": "a06e6d4db9658bc0b562e74038b669ab813557e8d6b7f758bd5c0c4c3e5b7ece",
+      "bytes": 9089
+    },
+    {
+      "path": "independent-review/publication-packets/opg-arc-disjoint-directed-cycles-in-regular-directed-graphs.R1.H1/7f02915703a211e8/manifest.json",
+      "sha256": "dbfcaf79b8c7e38ba8c2a183654253968f66566436a4eade98d8f88c3ba429a1",
+      "bytes": 9698
+    },
+    {
+      "path": "independent-review/publication-packets/opg-domination-in-cubic-graphs.R1.H1/33555cc021602252/manifest.json",
+      "sha256": "449ecd50195bbfe817adc7b3b3176438b18ff1711a6bb8051b3df6eafb1d77a7",
+      "bytes": 9365
+    },
+    {
+      "path": "independent-review/publication-packets/wp-banach-s-problem-is-there-an-ergodic-system-with-simple-lebesgue-spectrum.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2/e0c84fc33ca6537c/manifest.json",
+      "sha256": "9e2a1f1211b5b8b06e5968daac2431fdc2b1d10107f4e7e7b5e304db7bc25b31",
+      "bytes": 10058
+    },
+    {
+      "path": "independent-review/publication-packets/wp-frankl-conjecture.R1.H2.R1.H1/d42ffcce2039c510/manifest.json",
+      "sha256": "f9aa70aecef3910bc2ee1b7718d1c700f565d325f97c04050494833bf82ac034",
+      "bytes": 9434
+    },
+    {
+      "path": "independent-review/publication-packets/wp-strongly-regular.R1.H2/f91091d4a4660ef4/manifest.json",
+      "sha256": "17e052e53378b261b7b9161e948bd8d14722a03ec718d7e05c4f481145fb1684",
+      "bytes": 9252
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/ACCEPTED_REGISTRY_SNAPSHOT.json",
+      "sha256": "51c810c6b2e0a39b6ff2da47296d11b6bf41c5242bb2c5e15f1935fe0bde6790",
+      "bytes": 19496
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/ACTUAL_SOURCE_PINS.json",
+      "sha256": "31431f0a0590735a2e1933ce32d13bd44458c1e66077726a8fce763d426032db",
+      "bytes": 267620
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/GLOBAL_OVERLAP_REVIEW.json",
+      "sha256": "1babb9879b6b4371ab9fd4074f158ed5d9582499503fb529723d65460bee8262",
+      "bytes": 2843
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/PRE_DRAFT_SOURCE_PROVENANCE.json",
+      "sha256": "b38e1dbaff5eb5687080b8155daca65c1968b21a5420254849d90b0929b2bae5",
+      "bytes": 5325
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/ROW_CLOSURE.lean",
+      "sha256": "f82305a9ed995ec723a60f632614f13c1e7b01df0d7a73553e34336c17ee0a6b",
+      "bytes": 6298
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/TARGETED_CONTEXTS.json",
+      "sha256": "7253d18152b84a70c61578c8892a1f666e09c9edb059d5e8a957821134d92826",
+      "bytes": 11281
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/assemble_source.py",
+      "sha256": "0a84609fe5c81e999eef841f9ae8da41567c6ee479d2510aacb605ab7292678b",
+      "bytes": 9357
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/final/EXACT_SOURCE_TRANSFORMATION.json",
+      "sha256": "7566c0b4e957aa7c856f5f30c60d3b749142c37bd8fbbf4b326249dcf8909e2c",
+      "bytes": 4570
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/final/GLOBAL_OVERLAP_REVIEW.json",
+      "sha256": "a2b681fe17b9bab218897a31b8c739e8f59801bf6d451d48de23194a83ac54aa",
+      "bytes": 4954
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/final/LIBRARY_API_PINS.json",
+      "sha256": "7be65c8e6bef8eb231b94e8d400e7386f426d9a5d133b5b281bc18d4b4328597",
+      "bytes": 4115
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/final/LINT.json",
+      "sha256": "d59cbda1f3124819961ec3de1f007d2b532d59900705056503f9ce0a3441acbb",
+      "bytes": 344
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/final/LINT_INVOCATION.json",
+      "sha256": "54fe9225cb3db082ddf540e92a9b42eaae0a8fa78aab59ff9540f9284dfc8c04",
+      "bytes": 635
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/freeze_preflight.py",
+      "sha256": "a8abad2332280a4f864ce9e1bde13e32c790f6fe58e3f4726be78c8d1bce6af3",
+      "bytes": 7606
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/original/proofs/oeis-a202367.lean",
+      "sha256": "fecd1e58f526ae526f01d6231e1ce30a5c07398cc74cd4df66a546a444d054f2",
+      "bytes": 82326
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/original/proofs/oeis-a365029.lean",
+      "sha256": "b6cd887d8479f31d1b49bbf373d809a3ba83925e05e1586a68d19bcf8e7efb4c",
+      "bytes": 56625
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/original/reductions/oeis-a203484.R1.lean",
+      "sha256": "e44e559a089b55ad1c91e4a272ebf4022474e663c6c6aa04b74a46046e8f9cb0",
+      "bytes": 3348
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/original/statements/oeis-a202367.lean",
+      "sha256": "7c1fb1efce7e9811cceedbbbae53ac2b81eacb1a95dc57fb421e979dbde53f83",
+      "bytes": 1822
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/original/statements/oeis-a203278.lean",
+      "sha256": "ea5c8930ff5e213f5877bdcf344266dc12508ec0b5048cf8e7745da049f721cc",
+      "bytes": 1279
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/original/statements/oeis-a203498.lean",
+      "sha256": "0025e1b5ceac702b37ea7971ea2a8e278fc9653c64ee85729c43ed040e7f91b0",
+      "bytes": 2397
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/registry/DISPOSITIONS.json",
+      "sha256": "a29bda7d7a2c5329d43cc72c2a8c95e015e6748fbf3d3a443abb1512053b9aa2",
+      "bytes": 43472
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/registry/RESULT-COUNTS.json",
+      "sha256": "77d1599e0cd150c8fc300f47dd5abf10ceaceb8a1ca2190253b5e6d663fa103d",
+      "bytes": 33692
+    },
+    {
+      "path": "independent-review/square-row-sums-scout/registry/SCOUT-DISPOSITIONS.json",
+      "sha256": "1c40c217c1a3fafd8de17d69effdb71d14605512d784f2377a3ab3fdffb8210a",
+      "bytes": 56233
+    },
+    {
+      "path": "independent-review/cubic-row-sums/ACTUAL_SOURCE_PINS.json",
+      "sha256": "bfb33046268b941287ffff8666195e3c018f497f2fa7dd7f3e77c47e34915310",
+      "bytes": 270524
+    },
+    {
+      "path": "independent-review/cubic-row-sums/ROW_SUM_CLOSURE_FRAGMENT.lean",
+      "sha256": "7ae1e00ab3c4344f64b158e58b3dda611a176644689973def595f7318f6e075f",
+      "bytes": 5419
+    },
+    {
+      "path": "open-math-agents/tools/lint.py",
+      "sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+      "bytes": 31238
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      "sha256": "1305c143ee5528281992dc083faa3c881c2e7c0f3d09b127de4f58987182d1f2",
+      "bytes": 51600
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/BigOperators/Intervals.lean",
+      "sha256": "c969bea5adca8855d8dd38d6cc80523edb8ee2fd41dcda77a7b47b09fa710570",
+      "bytes": 11763
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/GCDMonoid/Finset.lean",
+      "sha256": "e0e320bd1f4a5a9e79da9fde6e2e3691ebbbccea8a4fba5765bda3b56e715568",
+      "bytes": 10524
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/Polynomial/Basic.lean",
+      "sha256": "9c53d094b3e3beacac81c52bcd48fe1723b51ecfda1c234c67cbbe15f61f19bb",
+      "bytes": 44238
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Algebra/Polynomial/Degree/Defs.lean",
+      "sha256": "ff616e11c821c0baac9f9f4adb43b28eb1b442ef5e4752a9f8d3469350af7ffc",
+      "bytes": 20582
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Finset/Insert.lean",
+      "sha256": "4147880e51cd8f4998c5e6c7d6d2345949a76752288486946ee716bfc32a5bbe",
+      "bytes": 24536
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Int/Cast/Basic.lean",
+      "sha256": "f844c670a3e5f09565d6d3648e740f64aba02d5cf308aa0d81770ffd7499a9a2",
+      "bytes": 4073
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Basic.lean",
+      "sha256": "f55d16777a1c7e9b48769ec98f75238b81fb2bb9d4fd79215d76885509aa9059",
+      "bytes": 26681
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Nat/Factorization/Defs.lean",
+      "sha256": "313a70752c2f3500c51f407c55e1aca328b6df381702da6c0fcf03585eb08298",
+      "bytes": 15171
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/Data/Rat/Defs.lean",
+      "sha256": "e644776b8813e3764493563b13beac92092a98854d017081f496c329078d2c1f",
+      "bytes": 10159
+    },
+    {
+      "path": "runtime/formal-conjectures/.lake/packages/mathlib/Mathlib/NumberTheory/Padics/PadicVal/Defs.lean",
+      "sha256": "b5f291a07b438990d3572a453453e2d3f7dd16b400e7d0a6bac2c42be601d0ed",
+      "bytes": 3698
+    }
+  ],
+  "independence": {
+    "candidate_author": "/root/independent-review",
+    "whole_candidate_reviewed_by_different_agent": true,
+    "original_specification_derived_before_author_body_read": true,
+    "reviewer_authored_shared_prior_finite_sum_pattern": true,
+    "boundary": "The reviewer authored the prior cubic closure pattern including the reused finite-sum lemma, but did not author or edit this square candidate. The entire square integration, original target, copied-source equality and mathematical implications were independently checked. Root owns any subsequent official kernel acceptance."
+  },
+  "independent_mathematical_result_increment": 0,
+  "result_classification": "derived_whole_target_closure",
+  "new_assumptions": [],
+  "unmerged_proof_imports": [],
+  "scope_limit": "Exact pinned-source and local packet scope; no remote novelty, first-solve, publication or kernel-acceptance claim.",
+  "compiler_invoked": false,
+  "checker_rules_unchanged": true,
+  "official_checker_acceptance_claimed": false,
+  "review_driver": {
+    "path": "independent-review/peer-review/square-row-sums/review_final_source.py",
+    "sha256": "abaf36536370b502ff4aae9042709b23930020a0d61140d0d6a772c5ec8a407f",
+    "bytes": 24427
+  },
+  "handoff": "PASS for root intake and the unchanged original whole-target checker; final source31e0087 remains immutable."
+}

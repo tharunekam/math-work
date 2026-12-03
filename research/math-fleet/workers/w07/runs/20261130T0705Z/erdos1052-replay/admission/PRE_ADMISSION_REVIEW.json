@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent-source-and-admission-reviewer",
+  "repository": "tharunekam/open-math-agents",
+  "result": "SOURCE_AND_NONCLOSURE_PASS_FRESH_LIVE_ADMISSION_PENDING",
+  "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+  "default_worker": "w07",
+  "source_commit": "56874291a02b0ae0984d9e390993087dd65f5ea4",
+  "source_path": "reductions/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.lean",
+  "source_git_blob": "39c3b79102e2499a996e5e54c6b69e6782e95088",
+  "source_sha256": "33ce53c3de1c434b848edb8def0213e5f8ece9f97e6b0a810a2171c0adee0ceb",
+  "actual_reduction_arity": 3,
+  "scope": "Uniform finite-support replay and stabilization for a deterministic largest-prime transition. This is an existing unbounded conditional lemma, not the remaining unitary-perfect-number core.",
+  "closure_certificate_sha256": "ebaf3111b1592f580bac2932fc331942da5bf95d2c7472360db672ed7d084960",
+  "closure_script_sha256": "123e1f0d8fc19b0627b79f353d839b2cf0e18e68ce55b37aee9610cf6d87b4e9",
+  "additional_source_manifest_sha256": "575c498394c49bc645fb9e76fe123d4a4be9081b3826438d0c79ff93761af928",
+  "closure_source_count": 78,
+  "prior_independently_reviewed_sources": 61,
+  "new_source_bodies_independently_verified_against_baseline_git_blobs": 17,
+  "closure_reproduced_byte_for_byte": true,
+  "closure_result": {
+    "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+    "default_worker": "w07",
+    "direct_proof_present": false,
+    "descendant_reductions": [],
+    "exact_arity": 3,
+    "sibling_states": {
+      "H1": "open",
+      "H2": "direct proof",
+      "H3": "open"
+    },
+    "ancestors": {
+      "Erdos1052.erdos_1052": {
+        "direct_proof": false,
+        "closed_in_overapproximation": false,
+        "via": null
+      },
+      "Erdos1052.erdos_1052.R2.H2": {
+        "direct_proof": false,
+        "closed_in_overapproximation": false,
+        "via": null
+      },
+      "Erdos1052.erdos_1052.R2.H2.R2.H1": {
+        "direct_proof": false,
+        "closed_in_overapproximation": false,
+        "via": null
+      },
+      "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1": {
+        "direct_proof": false,
+        "closed_in_overapproximation": false,
+        "via": null
+      },
+      "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2": {
+        "direct_proof": false,
+        "closed_in_overapproximation": false,
+        "via": null
+      },
+      "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1": {
+        "direct_proof": false,
+        "closed_in_overapproximation": false,
+        "via": null
+      }
+    },
+    "nonclosure_certified": true,
+    "additional_source_frontier": []
+  },
+  "conservative_extra_assumption": "The current mod3 H1 is provisionally included as solved solely to enlarge the closure set; this is not a claim that it has been accepted.",
+  "source_findings": [
+    {
+      "id": "quantifiers",
+      "finding": "All D,x,L are natural numbers and S is an arbitrary finite set; x>0, primality, p>2, p not dividing D and p<L are exactly the supplied assumptions."
+    },
+    {
+      "id": "empty_support",
+      "finding": "Balance gives x=D. The pivot filters out every prime factor of D, so it is 0; advance is the identity and every nonnegative iteration has first coordinate D."
+    },
+    {
+      "id": "zero_D_or_small_L",
+      "finding": "D=0 is incompatible with balance and x>0 because the product of p+1 is positive. A nonempty S is incompatible with too-small L; no separate D or L positivity hypothesis is needed."
+    },
+    {
+      "id": "filtered_support_subset",
+      "finding": "A prime of x not dividing D divides the right balanced product and hence belongs to S. Equality with all of S is not justified."
+    },
+    {
+      "id": "maximum_pivot",
+      "finding": "The largest p in nonempty S divides x: it cannot divide any q+1 for q in S. For q=p this is consecutive-number coprimality; for q<p, odd primes greater than 2 give 0<q+1<p. Together with filtered-support containment this identifies the pivot exactly."
+    },
+    {
+      "id": "exact_quotient_balance",
+      "finding": "Since p divides x, replace x by x+x/p and erase p from S. Product factorization and cancellation of positive p give the same balance equation for the remaining support. All remaining primes are below the new threshold p."
+    },
+    {
+      "id": "strict_before_termination",
+      "finding": "A nonempty balanced support has product(p+1)>product(p), so x<D. Iterating the invariant decreases the support cardinality once per step; before S.card steps the support is nonempty."
+    },
+    {
+      "id": "stabilization",
+      "finding": "After exactly S.card steps the support is empty and the numerator equals D. The empty-support fixed-point argument gives the stated equality for all later k."
+    },
+    {
+      "id": "parent_scope",
+      "finding": "H2 already has a proof file, but H3 remains open. Proving H1 alone does not close this reduction or an earlier ancestor."
+    }
+  ],
+  "fresh_main_control_and_open_pr_checks": "PENDING; intentionally deferred to controller notification before next claim/publication.",
+  "proof_authored": false,
+  "target_claimed_by_reviewer": false,
+  "compiler_invocations": 0,
+  "remote_mutations_performed": false
+}

@@ -1,0 +1,41 @@
+{
+  "result": "independent exact source and arithmetic review passed",
+  "reviewer": "max_catalog_known",
+  "target": "oeis-a394500.R1.H1",
+  "repository": "tharunekam/open-math-agents",
+  "source": {
+    "path": "proofs/oeis-a394500.R1.H1.lean",
+    "bytes": 1245,
+    "sha256": "2bb3743bc29a77277391da215424409dd64ea6f9b20c081b3aa7bbbca853c439",
+    "git_blob": "894662daf8c03042d4cdcaa650d6901705b631a4"
+  },
+  "claim": {
+    "head": "d45e9c0552de5b0c5c1ea1a75e030f1f8b756fa1",
+    "revision": 565,
+    "worker_generation": 5,
+    "target_generation": 1
+  },
+  "registered_imports": {
+    "statements/oeis-a394500.lean": "c5a7ef8e61c66fc79dbd2914ea3f280d9799caad",
+    "reductions/oeis-a394500.R1.lean": "7df95ee61b02aee5bc312eb03bb3742aefd05965"
+  },
+  "semantic_review": {
+    "lines_5_to_15": "The actual two lists have lengths 11 and 7, equal to their Fin index types. Thus getD always returns the listed value. Every first-list element is prime and every second-list element exceeds one. The two closed statements use ordinary kernel decide.",
+    "lines_17_to_22": "The three finite quantifiers are j\u2208[0,275], i\u2208[0,10] and t\u2208[0,6]. For n=j+25 the selected prime is strictly smaller than n and the selected square divides the natural difference. The locally scoped increase in elaborator recursion depth adds no logical assumption.",
+    "lines_26_to_36": "The exact H1 bounds supply 25\u2264n\u2264300, so j=n\u221225 is in Fin 276 and j+25=n. Taking k=n\u2212p gives a positive k and k+p=n. Squarefree k would make the selected square root q a unit from q*q\u2223k. Nat.isUnit_iff gives q=1, contradicting 1<q. This uses the original definition and supplies both existential witnesses."
+  },
+  "independent_arithmetic": {
+    "method": "Extract the two literal tables from the frozen Lean source, sieve the primes up to 71, and generate the forward sums n=p+q*q*m for positive m. The union covers the 276 target inputs. The lexicographically first pair reconstructed from these sums matched every previously sealed witness byte.",
+    "inputs": [
+      25,
+      300
+    ],
+    "covered_n": 276,
+    "valid_prime_and_square_pairs": 1245,
+    "least_pairs_sha256": "5ff958941ec112dd852ef30760304b6c7e8e73a5cd094a3a5053839d8b5c6019",
+    "preflight_sha256": "02ec38615c1cd87db07d0b47287e59acc1b80b04095cc95ca3041489f6add993"
+  },
+  "prior_art": "Lee and O\u2019Clarey, Lemma 2.1, computationally establish every n in (24,8\u00d710^9]. This bounded, unconditional formalization uses no GRH assumption.",
+  "primary_reference": "https://arxiv.org/pdf/2605.02426",
+  "execution_scope": "Static source and independent mathematical audit. The compiler owner records the exact clean-head official result separately."
+}

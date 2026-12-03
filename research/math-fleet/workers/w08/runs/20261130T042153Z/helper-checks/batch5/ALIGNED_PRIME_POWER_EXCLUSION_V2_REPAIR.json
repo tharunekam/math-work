@@ -1,0 +1,52 @@
+{
+  "status": "complete_single_proof_step_repair_same_theorem_guard_recompile_pending",
+  "files": [
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v2.lean",
+      "sha256": "212b92256988ba51b3b4cfbf78b5e9b9162ccfcd509274d3a0ca9f5054936724",
+      "bytes": 20107
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.append.v2.lean",
+      "sha256": "8d2eb14d54fa98fb161845cf08dbecfbb40885ef435724390346fc792bf5f494",
+      "bytes": 6165
+    },
+    {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.guard.v2.lean",
+      "sha256": "b378f2ec2d86f8c5e53b18286926605aa92e3b5909374f336b04119b1132b5ed",
+      "bytes": 511
+    }
+  ],
+  "supersedes_source_sha256": "2ece913aaa68d322b4989c943254e0e741a5d6951f6dddd248323088f13a7e59",
+  "guard_unchanged": true,
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.AlignedPrimePowerExclusion.no_normalized_prime_power",
+      "guard_name": "Research.Erdos396.AlignedPrimePowerExclusion.Guards.no_normalized_prime_power"
+    }
+  ],
+  "actual_v1_failure": {
+    "run_id": "run4",
+    "compile_log_path": "/workspace/scratch/860df6b767a1/target-analysis/w08-native-run4/evidence/erdos396-aligned-prime-power-exclusion/compile.log",
+    "compile_log_sha256": "ac3e888c613eb8cc9c2417078b4ffcba28f79b7ef6b6fb40aa7e8060c2f518cf",
+    "error_line": 346,
+    "error_column": 42,
+    "reason": "omega did not establish nonnegativity of an opaque quotient after negating positivity; actual failed audit reports sorryAx",
+    "v1_accepted": false
+  },
+  "exact_change": "Replace only the by-contradiction/omega derivation of quotient positivity with Nat.le_div_iff_mul_le hp.pos and Nat.le_of_dvd for the positive divisible numerator. All declarations and both conclusion/guard types remain unchanged.",
+  "mathematics": "Since p divides positive 2*c+1, p<=2*c+1. For p>0 this gives 1<=(2*c+1)/p. Combined with the unchanged quotient<2 proof, the quotient is exactly1.",
+  "source_policy_pass": true,
+  "guard_policy_pass": true,
+  "assembled_sha256": "33284a40a8f191d99124f472ec28573d991c28e8f74e0c7be96b97491f865c99",
+  "audit_sha256": "4e659a52ea89020266d11ec179adc4fffc0d82c4256b7c7e8997511d88adb53f",
+  "compiler_invoked_for_v2": false,
+  "actual_v2_axiom_reports_available": false,
+  "diff_path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/AlignedPrimePowerExclusion.v1-to-v2.diff",
+  "diff_sha256": "9e3c6286b6272a60c4a11aaa1e081f83fc4212e72108c18d790708ec3bb12b7b",
+  "frozen_v1_files_modified": false,
+  "remaining_gates": [
+    "Independent exact-delta review",
+    "Actual pinned Lean compilation and source/guard axiom reports"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_triage",
+  "repository": "tharunekam/open-math-agents",
+  "disposition": "no_observed_secret_or_unrelated_proprietary_payload_in_bounded_artifacts",
+  "selected_commits": [
+    "0a3466d4448923284b8f5b098284a66a3a8963fd",
+    "95e0cd5dde9320d65cb3f833b3f76531f3d1c4ff",
+    "c070ce9f8c0226f29e773d4df98767737c1993ad",
+    "24a85a5416c5ab34cdaa67583aa78110d6c1fbd5",
+    "a761af07d21728f84a8e1387eb6e7969ad7db078"
+  ],
+  "changed_blob_versions": 37,
+  "archive_members_scanned": 3,
+  "bytes_scanned": 1423321,
+  "credential_pattern_candidates": 0,
+  "private_identifier_field_candidates": 0,
+  "observed_unrelated_proprietary_payloads": 0,
+  "observed_external_executable_destinations": 0,
+  "declared_manifest_files_checked": 23,
+  "declared_hash_or_size_mismatches": 0,
+  "current_workspace_provenance_references": 6,
+  "other_workspace_references": 0,
+  "corrections": [
+    {
+      "id": "manifest_coverage",
+      "severity": "integrity_completeness",
+      "manifest": "research/math-fleet/workers/w03/runs/20261130T032216Z/MANIFEST.json",
+      "entry_path": "coordinator/review/fixtures/MANIFEST.json",
+      "bytes": 825,
+      "sha256": "eb06a4ba2e024fc49324e04182c76a45b90271cd8774ea4a42188cefabb7235b",
+      "git_blob": "22cdbbc4c8cb5fdee67238cee785588fba7764b6",
+      "leak_observed": false
+    },
+    {
+      "id": "pre_eval_blob_metadata_check",
+      "severity": "loader_hardening",
+      "path": "research/math-fleet/tools/COORDINATOR_WORKER.md",
+      "before_sha256": "210b621c70da9538587fb5119af9565cb1c1f7a4d84065b0f0624d619ec19f81",
+      "change": "Compare connector-reported source Git blob with fixed expected identity before eval; retain subsequent computed hash checks.",
+      "adapter_source_changed": false,
+      "leak_observed": false
+    }
+  ],
+  "reference_classification": {
+    "authorized_repository_url_occurrences": 111,
+    "historical_other_repository_url_occurrences": 17,
+    "historical_other_repository_url": "public PR112729 retained only in immutable CONTROL/test provenance",
+    "mathematical_citations": ["arxiv.org", "doi.org", "oeis.org", "pure.mpg.de", "www.sciencedirect.com"],
+    "offline_reference_code_is_not_transport": true,
+    "current_scope_overrides_historical_upstream_instructions": true
+  },
+  "remote_mutations": false,
+  "public_report_published": false,
+  "unrelated_repository_reads": false,
+  "credential_directory_reads": false,
+  "other_conversation_reads": false,
+  "live_scheduler_prompt_audit_included": false,
+  "environment_wide_guarantee": false,
+  "evidence": [
+    "RAW_FINDINGS_REDACTED.json",
+    "COMMIT_FILE_ALLOWLIST.json",
+    "REPOSITORY_REFERENCE_CLASSIFICATION.json",
+    "LOCAL_REMOTE_BINDING.json",
+    "audit_publication.py"
+  ]
+}

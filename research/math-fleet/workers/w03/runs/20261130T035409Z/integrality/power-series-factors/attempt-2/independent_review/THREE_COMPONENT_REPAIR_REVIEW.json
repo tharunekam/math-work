@@ -1,0 +1,171 @@
+{
+  "project": "tharunekam/open-math-agents",
+  "reviewer": "/root/integrality_review",
+  "status": "PASS_SCOPED_ORDINARY_MATHEMATICS_LITERAL_STATEMENTS_AND_PINNED_API_REPAIR_REVIEW",
+  "compiler_claim": false,
+  "self_review": false,
+  "scope": "Three exact component repairs only, four theorem declarations and unchanged literal guards; exact staged assembly delta also checked.",
+  "failed_run_id": 46361946577,
+  "failed_artifact_id": 15351380534,
+  "failed_source_commit": "8e6b971fde2d3825175cf55e0a48ad4f263394b6",
+  "actual_proof_log": {
+    "path": "/workspace/scratch/00e2c33e8678/lean-evidence/general-integrality/attempt-1/proof.log",
+    "bytes": 6759,
+    "sha256": "c9716f71ec7c4f5b270f531de25d873b123062553c53f2b1e04e5334e7966305",
+    "git_blob_sha1": "1ee0db36292503c3e80e990373d42951831c8a60"
+  },
+  "components": [
+    {
+      "name": "PowerSeriesFiniteCoefficients.lean",
+      "source_path": "/workspace/scratch/00e2c33e8678/lean-integrality/power-series-factors/attempt-2/PowerSeriesFiniteCoefficients.lean",
+      "old": {
+        "bytes": 2972,
+        "sha256": "eabfb3c14e26e31ad00d396683fe172b5b1cc841dead4bc772e077810d332ae8",
+        "git_blob_sha1": "fc8f1bbb7d33bdf84cce1baa48ceb7a00011d556"
+      },
+      "new": {
+        "bytes": 2988,
+        "sha256": "e0bc5c89322cb7dfb39157e522d81da9898d3019bcd3d94d2b945c019e7e7395",
+        "git_blob_sha1": "d31fbc134db9fd60738509dcb153e76870fac3e5"
+      },
+      "guard_path": "/workspace/scratch/00e2c33e8678/lean-integrality/power-series-factors/attempt-2/PowerSeriesFiniteCoefficientsGuard.lean",
+      "guard": {
+        "bytes": 698,
+        "sha256": "d695e2a3d19ac67ef7395d54e731ccb56324ba833f3c1818fe362c0bbed881f7",
+        "git_blob_sha1": "c9aedb4e5b675ff12499cccef459f39c596fba0b"
+      },
+      "theorem_headers_identical": true,
+      "guard_bytes_identical": true,
+      "theorem_count": 2
+    },
+    {
+      "name": "GeometricInverseTail.lean",
+      "source_path": "/workspace/scratch/00e2c33e8678/lean-integrality/power-series-factors/attempt-2/GeometricInverseTail.lean",
+      "old": {
+        "bytes": 2878,
+        "sha256": "2bb772447ca1f33042d6a4b5bdfe08ad1a0e22e39db24f6b83ca1945c2849acc",
+        "git_blob_sha1": "182198225240e5a4b63820c36065e34e41f73bc0"
+      },
+      "new": {
+        "bytes": 3007,
+        "sha256": "d4522995ac70af1eb2acdd38375b249a454073c1c2d34ae153b97004bdb2847a",
+        "git_blob_sha1": "8d5eb9a288cd3abaebac0354231f906c447e5ac9"
+      },
+      "guard_path": "/workspace/scratch/00e2c33e8678/lean-integrality/power-series-factors/attempt-2/GeometricInverseGuard.lean",
+      "guard": {
+        "bytes": 457,
+        "sha256": "f519ed70393eb293f807e271c3a6e79150d645faaacc46a20629f101bbe3f9cb",
+        "git_blob_sha1": "ddc7563a16dc5da1cdb424af08240613d30bb88b"
+      },
+      "theorem_headers_identical": true,
+      "guard_bytes_identical": true,
+      "theorem_count": 1
+    },
+    {
+      "name": "UnitFactorCoefficientsTail.lean",
+      "source_path": "/workspace/scratch/00e2c33e8678/lean-integrality/power-series-factors/attempt-2/UnitFactorCoefficientsTail.lean",
+      "old": {
+        "bytes": 2745,
+        "sha256": "9ac08fc6f2037dfa66b96fb8897a272800f0d7408c7b8132c1892ded8cc31746",
+        "git_blob_sha1": "e71e2ea9bb023f1ef4b402e00a97d597dbb1b5bb"
+      },
+      "new": {
+        "bytes": 2789,
+        "sha256": "c2a2faec03d7963edd030b33c81f33d16922fbf859d5ff0587310f41389fece0",
+        "git_blob_sha1": "e494fe77ea05b9f369f51c504fce8bd372d0d5d9"
+      },
+      "guard_path": "/workspace/scratch/00e2c33e8678/lean-integrality/power-series-factors/attempt-2/UnitFactorCoefficientsGuard.lean",
+      "guard": {
+        "bytes": 484,
+        "sha256": "585c643f8402a845be4b704b0156b9ec58cdca66e39d1328606ecb3bb7877070",
+        "git_blob_sha1": "af58eb507b63eeed609630c35f07ee25bfe448d2"
+      },
+      "theorem_headers_identical": true,
+      "guard_bytes_identical": true,
+      "theorem_count": 1
+    }
+  ],
+  "diagnostics": [
+    {
+      "compiled_line": 1236,
+      "repair": "Qualify Finset.HasAntidiagonal.mem_antidiagonal, the exact class field whose membership gives the pair-sum equality."
+    },
+    {
+      "compiled_line": 1348,
+      "repair": "An explicit definitional change exposes Polynomial.coeff so coeff_monomial matches. No equality premise or other mathematical assumption is added."
+    },
+    {
+      "compiled_lines": [
+        1398,
+        1402
+      ],
+      "repair": "Provide the reversed nonzero equality in the k=0 branch and the positive-argument Nat.div_self he lemma in the k=e branch."
+    }
+  ],
+  "primary_api_reads": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Algebra/Order/Antidiag/Prod.lean",
+      "git_blob_sha1": "20680f96467c522c8a3d839900bd371e5c81d884",
+      "relevant": "HasAntidiagonal.mem_antidiagonal {n} {a} : a \u2208 antidiagonal n \u2194 a.fst + a.snd = n"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Data/Finset/NatAntidiagonal.lean",
+      "git_blob_sha1": "aaca416e0d4605b5a205bbe71d438ac7c002d43d",
+      "relevant": "Finset.Nat.instHasAntidiagonal supplies the natural-number antidiagonal"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Algebra/Polynomial/Coeff.lean",
+      "git_blob_sha1": "084d9feb1abc0a552d6e04240c47d50ea78dd9c3",
+      "relevant": "lcoeff.toFun p := coeff p n; lcoeff_apply is rfl"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/Algebra/Polynomial/Basic.lean",
+      "git_blob_sha1": "60c0b97c08c1ba14cdfabdc1677733fbfa380f66",
+      "relevant": "coeff_monomial : coeff (monomial n a) m = if n = m then a else 0"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "Mathlib/RingTheory/PowerSeries/Basic.lean",
+      "git_blob_sha1": "6363eb10d7665b1bec3a79acc3f2b9cfb52e4463",
+      "relevant": "coeff_X_pow, coeff_X_pow_mul', coeff_mul"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/Init/Data/Nat/Div/Basic.lean",
+      "git_blob_sha1": "b1645a4d168ee2ce0e8e06775a42e13ddf3ec2e6",
+      "relevant": "@[simp] protected theorem div_self (H : 0 < n) : n / n = 1"
+    }
+  ],
+  "staged_assembly": {
+    "source": {
+      "bytes": 74176,
+      "sha256": "516f1545f4b0a98b4b864b74b851f948c226f319d2d8005fa944b08e54ecbf7c",
+      "git_blob_sha1": "53fd6956efe0337441fd0a4ef1a27486ea2e0b13"
+    },
+    "guard": {
+      "bytes": 4204,
+      "sha256": "5c9d4c8df62039f01a6dbee07cbfb2f3ee20d25772cff5a3bcb39b17d83c80ed",
+      "git_blob_sha1": "f7cb1ba9c049c22ed6bb4d5ff63f722afdccd49e"
+    },
+    "exactly_three_component_replacements": true,
+    "all_other_source_bytes_preserved": true,
+    "whole_guard_identical": true,
+    "publication_pin_checked": false
+  },
+  "scope_limits": [
+    "This review is not a Lean run or axiom receipt. The repaired source must pass the fixed native runner.",
+    "The failed run has sorryAx in affected downstream reports and is not accepted evidence.",
+    "No all-index catalog or nonnegativity proof is asserted by this repair review."
+  ],
+  "independence_disclosure": "Reviewer authored the separately reviewed cyclotomic coefficient bridge dependency, but did not author or edit any of these three repaired components. Geometric repair author is github_triage; transport repair author is coordinator_adapter; unit-factor repair author is root."
+}

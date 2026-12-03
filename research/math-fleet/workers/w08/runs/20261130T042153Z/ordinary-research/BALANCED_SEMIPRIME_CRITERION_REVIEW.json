@@ -1,0 +1,101 @@
+{
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T05:47:34.298264+00:00",
+  "status": "PASS_independent_ordinary_mathematical_review",
+  "repository_scope": "tharunekam/open-math-agents",
+  "compiler_invoked": false,
+  "audit": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/SEED_AND_SEMIPRIME_INDEPENDENT_AUDIT.json",
+    "bytes": 6161,
+    "sha256": "5bd07c7df97dc951305cb8b755d5ab783f59684ae7436648645ca4771d951983"
+  },
+  "audit_script": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/seed_and_semiprime_independent_audit.py",
+    "bytes": 5344,
+    "sha256": "199217db9f9c2600281c07bcf0b1a2dcf0e6fd9beb0134c5275639050c5f975f"
+  },
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BALANCED_SEMIPRIME_CRITERION.md",
+    "bytes": 9377,
+    "sha256": "abe3d261bbead970d3081008db30961c1e158d4e28ed192cff1a53c0e52c0373"
+  },
+  "preserved_prior_source": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/BALANCED_SEMIPRIME_CRITERION.v1.md",
+    "bytes": 9206,
+    "sha256": "4a63379b6f53464695fbab1815710e92dd4c042b065c505f849ad13ea7bc8d4f"
+  },
+  "quantifiers": "For the same N>=L>=1, assume all p<=L are paid and for every 1<=c<=L, N+1-c=c*p_c*q_c with distinct primes L<p_c<q_c and (2c-1)*(q_c-p_c)<p_c<2c*(q_c-p_c). Then the whole descending window divides the central binomial coefficient.",
+  "proof_checks": [
+    {
+      "claim": "Smaller-prime carry",
+      "reason": "t=q-p>0 and the strict corridor give p/2<c*t<p. The units digit of c*q in base p is c*t, creating a carry. With j=c-1<p, the checked boundary identity transfers this carry to N; all additional terms are nonnegative."
+    },
+    {
+      "claim": "Larger-prime carry",
+      "reason": "c*p=(c-1)*q+R with R=p-(c-1)*t. The corridor gives 2R-q=p-(2c-1)*t>0 and R<=p<q. Thus q/2<R<q and doubling c*p creates a carry, transferred to N by the same identity."
+    },
+    {
+      "claim": "All large-prime costs exactly covered",
+      "reason": "Multiplying the L exact factorizations gives W=L!*product(p_c*q_c). Primes above L cannot divide L! and cannot divide two distinct window terms, whose positive difference is less than L. Within each pair they are distinct, so all 2L are distinct and each costs one. All receive a carry; the assumed small-prime payments finish the divisibility proof."
+    },
+    {
+      "claim": "No unjustified large-prime threshold",
+      "reason": "The proof only requires j<p and positivity of the boundary correction. It does not invoke the squared-size necessity restricted to p>2(L-1)."
+    },
+    {
+      "claim": "Corridor arithmetic",
+      "reason": "The inequalities are exactly 1+1/(2c)<q/p<1+1/(2c-1). The width is 1/(2c*(2c-1)); listed c=1,2,3,19 endpoints match. Strict inequalities and c=1 are handled correctly."
+    },
+    {
+      "claim": "Exact R4 specialization",
+      "reason": "The note correctly retains the Mersenne divisibility, logarithmic bound, binary budget and depth plus exact modulus alignment to discharge small-prime payment. Roughness depth alone is not asserted to suffice."
+    },
+    {
+      "claim": "Joint existence remains open",
+      "reason": "Writing N+1=M*u yields L simultaneous linear semiprime values (M/c)*u-1 with c-dependent prime-ratio intervals. Independent local examples or densities give no common u. Fixed smaller factors along a CRT progression leave a bounded ratio corridor eventually."
+    },
+    {
+      "claim": "Quadratic affine-factor obstruction",
+      "reason": "Splitting F-c for c=1..4 forces discriminants D+4A*c to be rational squares. Their nonzero common difference and common-denominator scaling yield four distinct integer squares in arithmetic progression, contrary to the classical theorem. The conclusion is restricted to common quadratic polynomial identities; it does not preclude irreducible semiprime values, higher degrees or isolated endpoints."
+    }
+  ],
+  "primary_source_checks": [
+    {
+      "url": "https://math.dartmouth.edu/~carlp/amm2015.pdf",
+      "location": "printed p.642, PDF page 7, lines 617-630 in retrieved text",
+      "finding": "Pomerance explicitly gives n=p*q+k with k<p and 3p/2<q<2p. The c=1 attribution is supported; no novelty is claimed for that case."
+    },
+    {
+      "url": "https://dms.umontreal.ca/~andrew/PDF/MonthlyNotePrimesVanDerW.pdf",
+      "location": "page 1, Fermat theorem statement",
+      "finding": "States that no four distinct integer squares form an arithmetic progression, the classical input used for the elementary discriminant deduction."
+    },
+    {
+      "url": "https://kconrad.math.uconn.edu/blurbs/ugradnumthy/4squarearithprog.pdf",
+      "location": "Theorem 3.4, PDF page 8",
+      "finding": "The presented elliptic-curve proof explicitly qualifies its approximate numerical L-value step. The canonical note now describes this accurately and relies on the classical theorem, not an uncertified numerical computation."
+    }
+  ],
+  "bibliography_amendment": {
+    "old_sha256": "4a63379b6f53464695fbab1815710e92dd4c042b065c505f849ad13ea7bc8d4f",
+    "new_sha256": "abe3d261bbead970d3081008db30961c1e158d4e28ed192cff1a53c0e52c0373",
+    "diff_review": "Only the Conrad bibliography paragraph changed; all mathematical statements and proofs are unchanged. The previously overstated full-proof description is corrected."
+  },
+  "independent_arithmetic": {
+    "local_pairs": 25072,
+    "c_range": [
+      1,
+      50
+    ],
+    "p_max": 2000,
+    "q_max": 4000,
+    "method": "Exact Legendre factorial valuations independently agree with digit-carry counts; both cofactor units digits exceed half their bases and each corresponding denominator cost is exactly one.",
+    "limitations": "These local checks do not find or claim one joint endpoint for multiple c."
+  },
+  "scope_limits": [
+    "Complete conditional sufficient criterion for full divisibility, with simultaneous factorization premise still unproved.",
+    "Minimum 2L statement is inherited only in the previously reviewed full aligned setting.",
+    "No width-19 witness, positive joint density, infinitude, parent conjecture solution or Lean compilation is claimed."
+  ],
+  "unresolved_objections": []
+}

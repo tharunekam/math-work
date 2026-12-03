@@ -1,0 +1,66 @@
+{
+  "project": "tharunekam/open-math-agents",
+  "author": "/root/integrality_review",
+  "status": "frozen_ordinary_mathematical_proof_pending_independent_peer_review",
+  "files": {
+    "QUADRATIC_TAIL_AND_REFINEMENT_OBSTRUCTION.md": {
+      "bytes": 13836,
+      "sha256": "4fd7efc3bb83dcf2b108943027a3f63c5fd93035817b886017562998deebcd97",
+      "git_blob_sha1": "d6febb19d4380ab0da79021ce8dd75395c6b1871"
+    },
+    "verify_targeted_identities.py": {
+      "bytes": 5673,
+      "sha256": "1bc114d7350b32e673fc61c1e15a2ccf3d9f7a68c13eb857155b1da22990a268",
+      "git_blob_sha1": "cc366725c72e105df285ac04cb2582002cf7ec8c"
+    },
+    "TARGETED_EXACT_RESULT.json": {
+      "bytes": 3161,
+      "sha256": "8e6081a8bb145353b13a58533a04a8cef18a243c906d9278a476e3bee2f33266",
+      "git_blob_sha1": "a068bad662574b8e42e37f7843fc74bc0bce355b"
+    }
+  },
+  "input_sha256": {
+    "LOG_MOMENT_REDUCTION.md": "6fbc2791fe7355a791dbd7a049ad5f3facd587e774e6f16c4ae7950a03b0e17f",
+    "FIXED_EXCESS_DIAGONALS.md": "e10a4f2b2d88488177c1d18ca89c7f683f7279f8fd847a294f989aa8c5330d9e"
+  },
+  "theorems": [
+    {
+      "name": "all_excess_quadratic_positivity",
+      "hypotheses": [
+        "delta integer >=1",
+        "r even integer",
+        "r>delta",
+        "9*(r-delta+1)>=16*delta*(delta-1)"
+      ],
+      "conclusion": "Q_(r,r+delta)>=alpha_delta/(10*2^delta*delta!*(r-delta)!)>0",
+      "simple_sufficient_condition": "r even and r>=2*delta^2",
+      "alpha_delta": "(2+(-1)^delta)/3"
+    },
+    {
+      "name": "single_refinement_obstruction",
+      "hypotheses": [
+        "r even integer >=24"
+      ],
+      "partition": "(6,6,6,5,5,1^(r-5))",
+      "conclusion": "Excess23, negative moment, and all nontrivial elementary refinements (k,1)->(a,b),a,b>=2,a+b=k+1 have negative moments."
+    },
+    {
+      "name": "two_step_pair_compensation",
+      "hypotheses": [
+        "r even integer >=8"
+      ],
+      "partitions": [
+        "(6,6,6,5,5,1^(r-5))",
+        "(6,6,5,5,2,2,4,1^(r-7))"
+      ],
+      "conclusion": "Their two complete individual partition contributions have strictly positive sum."
+    }
+  ],
+  "kernel_checked": false,
+  "full_ones_present_wedge_proved": false,
+  "all_index_catalog_nonnegativity_proved": false,
+  "novelty_claimed": false,
+  "range_scan_performed": false,
+  "frozen_prior_reports_modified": false,
+  "remote_writes": false
+}

@@ -1,0 +1,61 @@
+{
+  "result": "independent static source and arithmetic review passed",
+  "target": "oeis-a303363.R1.H1",
+  "repository": "tharunekam/open-math-agents",
+  "reviewer": "max_catalog_known",
+  "source": {
+    "path": "proofs/oeis-a303363.R1.H1.lean",
+    "sha256": "c7afcb6ec928471f344a5506276c4307156e8809774fcb3a314c4a7212fcd63d",
+    "git_blob": "ca0b9063b460d0c9afbf21142ef6223b28dc3490",
+    "bytes": 2564
+  },
+  "pinned_imports": {
+    "statements/oeis-a303363.lean": "6aa0757cd906fc1d238e46cb6f2895f8850ac2f3",
+    "reductions/oeis-a303363.R1.lean": "c9de315360c2f2f94c39f1bcf100a4c59e22d637"
+  },
+  "review": {
+    "canonical_target": "Single registered reduction import and theorem OMA.solution at OMA.R_oeis_a303363_R1.H1. The parent conjecture and H2 are not used.",
+    "lines_8_to_49": "The table contains exactly one explicit natural-number tuple for each n=2\u202641. All match the lexicographically first elements from the independent odd-square reconstruction. The fallback cannot appear in the closed Fin 40 calculation.",
+    "lines_51_to_62": "Valid checks x\u2264y, c\u2264d, the evenness of c, the two-triangular-plus-two-powers sum, y\u00b2\u22642n, and 2^d\u2264n. All six assertions and all four original range memberships were checked for each stored tuple. The closed theorem uses ordinary decide +kernel.",
+    "lines_64_to_76": "Nat.le_sqrt.mpr gives the y bound and Nat.le_log_of_pow_le with base 2 gives the d bound. The ordering hypotheses give the x and c bounds. Three nested Finset.mk_mem_product applications, Finset.mem_filter and Finset.card_pos establish positivity of the imported count.",
+    "lines_80_to_86": "The exact H1 bounds imply that n\u22122 is in Fin 40 and n\u22122+2=n. Substitution specializes the verified table to the original n."
+  },
+  "numeric_check": {
+    "source_witnesses": 40,
+    "bounds": [
+      2,
+      41
+    ],
+    "witness_rows_fields": [
+      "n",
+      "x",
+      "y",
+      "c",
+      "d"
+    ],
+    "witness_rows_sha256": "3fd63a4ade17825f9c7e3a307df31bf561aa93d96862c9ce3b7264d09354e5b7",
+    "ordinary_full_solution_count": 249,
+    "full_solution_sha256": "f6aa1710fd2cdacda5fec85f5046105adf371875d492ac41f90c8f0e6776d7c8",
+    "endpoints": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        41,
+        0,
+        6,
+        2,
+        4
+      ]
+    ]
+  },
+  "ordinary_review_sha256": "dd561199ea74b76e847904a7526139826ca276e22d7bb8c0f21f645a9322d6b6",
+  "prior_art_and_eligibility_sha256": "0e0400936e12b906acd69e09b9f409385749db9a1ee0a2608d9b73502f1b1ecd",
+  "primary_reference": "https://oeis.org/A303363",
+  "classification": "Formalization of the known finite range 2 through 41. Sun reported verifying positivity through 10^9; his primary entry labels the general statement conjectural.",
+  "execution": "The independent reviewer did not invoke Lean. The runtime owner records exact compilation and the official axiom report separately."
+}

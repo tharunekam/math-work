@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T05:35:36.638654+00:00",
+  "reviewer": "/root/github_status",
+  "status": "PASS_INDEPENDENT_ORDINARY_QUANTIFIED_PROOF_REVIEW",
+  "note": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/R4_LOCAL_THRESHOLD_SHARPNESS.md",
+    "sha256": "bb91ea5dbfe634cd52cf3535f8d9741eaf3458e7d72c267da47ec569b734fc78",
+    "bytes": 5800
+  },
+  "exact_numeric_section": {
+    "result": "pass",
+    "source_json": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/aligned_local_threshold_example.json",
+      "sha256": "c95c8fa695d0d02bc47a7400c8d9409d6d31db3809d385e1c62107e15408a8e9",
+      "bytes": 2206
+    },
+    "independent_exact_audit": {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_LOCAL_THRESHOLD_INDEPENDENT_AUDIT.json",
+      "sha256": "8063f2b13f0344661d9ab5dce9be121d1ed6a96148c48d272a0ddb2385acc4b0",
+      "bytes": 3884
+    },
+    "independent_Lean_source_review": {
+      "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_LOCAL_THRESHOLD_INDEPENDENT_REVIEW.json",
+      "sha256": "8344cfeb5e0fc915bf8e0d0aaf63d4d01daa1d1fcc8373529e85f841b1fa595c",
+      "bytes": 10730
+    },
+    "findings": "The exact modulus, all Mersenne side conditions, endpoint identity, quotient digits, prime-23 valuation, strict size inequality and all nine local payment rows were independently reproduced. The finite search count is only reported provenance and was not re-run or used in the proof."
+  },
+  "universal_theorem": {
+    "prime": "p=2h+1>=5",
+    "offset": "h+1<=j<p",
+    "modulus": "M>=1 and gcd(M,p)=1",
+    "residue": "Any residue a modulo M",
+    "threshold": "Every threshold B",
+    "conclusion": "There exist e>=2, q>=1 and n>B with n=p^e*q+j, n congruent to a modulo M, v_p(n-j)=V_p(n)=e, and p^(2e)>2n."
+  },
+  "proof_review": [
+    {
+      "step": "Existence of a finite period",
+      "result": "pass",
+      "reason": "For M>1, p is a unit in the finite multiplicative group modulo M, so some positive T satisfies p^T=1 modulo M. For M=1, T=1 works with the trivial congruence."
+    },
+    {
+      "step": "Unbounded adjustment capacity",
+      "result": "pass",
+      "reason": "Take arbitrarily large multiples e=t*T, with e>=2. The allowed digit positions are multiples of T in 0,...,e-2. For T=1 there are e-1 positions; for T>=2 there are t positions. Thus their number tends to infinity. Since p>=5, h-1>=1 and their total capacity eventually exceeds M-1."
+    },
+    {
+      "step": "Represent every residue by digit increments",
+      "result": "pass",
+      "reason": "Choose the least nonnegative z congruent to a-j-q0 modulo M; this is a congruence-class choice, not truncated natural subtraction. Every integer z between 0 and M-1 is a sum of increments in [0,h-1] once the total capacity is at least M-1. All increment positions have p^i=1 modulo M. Hence q becomes a-j modulo M, while e being a multiple of T makes n congruent to a."
+    },
+    {
+      "step": "No digit overflow and exact quotient valuation",
+      "result": "pass",
+      "reason": "The baseline digits are h+1 and increments are at most h-1, so every final digit lies in [h+1,2h]=[h+1,p-1]. There are exactly d=e-1 digits, including a positive leading digit, and the units digit is nonzero. Thus q>=1 and p does not divide q."
+    },
+    {
+      "step": "Exactly e carries at the endpoint",
+      "result": "pass",
+      "reason": "Every quotient digit produces one outgoing carry when doubled, including the least digit with no incoming carry; the final outgoing carry is absorbed by a new leading 1 and does not generate an additional one. Thus V_p(q)=d=e-1. The low offset j has exactly one carry because p<=2j<2p. For e>=2, 2j<p^e, so the checked block identity has zero block correction and gives V_p(p^e*q+j)=V_p(q)+V_p(j)=e. Equivalently, the initial units carry stops in the following zero digit before the quotient block starts."
+    },
+    {
+      "step": "Exact denominator exponent",
+      "result": "pass",
+      "reason": "n-j=p^e*q and p does not divide q, so its p-valuation is exactly e, rather than merely at least e."
+    },
+    {
+      "step": "Strict squared-size violation",
+      "result": "pass",
+      "reason": "q<=p^(e-1)-1 and j<=p-1 give n<=p^(2e-1)-p^e+p-1<p^(2e-1). Since p>2, this implies 2n<p^(2e). All inequalities are strict in the needed direction, including e=2."
+    },
+    {
+      "step": "Arbitrary threshold",
+      "result": "pass",
+      "reason": "The leading quotient digit gives q>=(h+1)*p^(e-2), hence n>=(h+1)*p^(2e-2). This lower bound tends to infinity along the multiples of T and is unaffected by the chosen residue correction. One can therefore satisfy capacity, e>=2 and n>B simultaneously. No assumption that the corrected q itself varies monotonically is needed."
+    },
+    {
+      "step": "Whole-window local cost",
+      "result": "pass",
+      "reason": "If j<L<p, the selected offset is in the positive window. Because p exceeds its width, it cannot divide a second window term: otherwise it would divide a nonzero difference of magnitude less than p. Thus the full window p-cost is exactly e. If j=p-1, no such L exists; this conditional extension is then vacuous, as it should be."
+    },
+    {
+      "step": "Specialization to deep R4 alignment",
+      "result": "pass",
+      "reason": "For the fixed width-19 modulus M, all prime divisors of M are at most 19, so it is coprime to 23. Choosing p=23, j=12 and a=-1 modulo M yields unbounded aligned endpoints. The fixed admissible Mersenne parameters independently provide the already-established small-prime payments. Other large-prime payments are not supplied."
+    }
+  ],
+  "independent_constructor_audit": {
+    "artifact": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/LOCAL_THRESHOLD_SHARPNESS_INDEPENDENT_AUDIT.json",
+      "sha256": "f1afe2d2fd3217db42e5247b175c99403f77ac7d38a18c0e6930564c5a36a24b",
+      "bytes": 5599
+    },
+    "script": {
+      "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/local_threshold_sharpness_independent_audit.py",
+      "sha256": "a49a60d995f5162c7a615d6e1981b019b67eeaae0d9d203580a1614814d63179",
+      "bytes": 5085
+    },
+    "status": "PASS_INDEPENDENT_CONSTRUCTOR_AND_CARRY_CHECKS",
+    "scope": {
+      "primes": [
+        5,
+        7,
+        11,
+        13,
+        23
+      ],
+      "moduli": [
+        1,
+        18
+      ],
+      "all_coprime_moduli": true,
+      "all_allowed_j": true,
+      "all_residues_a": true,
+      "baseline_threshold_B": 0,
+      "baseline_cases": 4361,
+      "largest_e": 272,
+      "largest_endpoint_digits": 380
+    },
+    "large_threshold_cases": 10,
+    "thresholds": [
+      "10^100",
+      "10^1000"
+    ],
+    "independence": "New constructor implementation and exact checks; no author construction script imported. Legendre floor sums and direct digit carries independently agree for every generated endpoint.",
+    "limits": "Finite checks corroborate the ordinary universal proof; they do not prove the quantifiers by themselves."
+  },
+  "scope": {
+    "local_implication_refuted": "Exact alignment plus payment at a selected prime p>L does not by itself imply p^(2e)<=2N for that prime.",
+    "global_implications_not_refuted": [
+      "Full-window divisibility implies a proposed global size restriction",
+      "The original Erdos396 existential conjecture",
+      "Deep R4 witness existence"
+    ],
+    "not_claimed": [
+      "All large primes are paid",
+      "Full-window divisibility",
+      "Minimality of the numerical seed",
+      "Novelty of the prior initial-carry threshold observation",
+      "Lean formalization of the arbitrary-height theorem"
+    ]
+  },
+  "edge_cases": [
+    "M=1 has trivial residue and needs no increment capacity.",
+    "T=1 counts e-1 adjustable positions, not e; the large-e argument and audit use the correct count.",
+    "p=5 gives minimal positive increment capacity h-1=1.",
+    "e=2 still has a zero digit separating the units carry from the quotient block.",
+    "Both boundary offsets j=h+1 and j=p-1 have exactly one local carry.",
+    "A negative representative a is harmless because z is chosen modulo M."
+  ],
+  "source_provenance": {
+    "deep_R4_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+    "checked_boundary_identity_sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b"
+  },
+  "blocking_findings": [],
+  "compiler_status": {
+    "ordinary_theorem_compiled": false,
+    "local_finite_certificate": "Separately reviewed frozen candidate 3f961037...; no compilation status inferred here."
+  },
+  "separate_addenda": "Any later seed-lift or semiprime criterion is outside this exact-hash review and requires its own review record."
+}

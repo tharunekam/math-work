@@ -1,0 +1,225 @@
+{
+  "schema": "independent_exact_source_finite_proof_admission_v1",
+  "reviewer_id": "proof_recovery_review",
+  "created_at_utc": "2026-12-01T22:31:50.771912+00:00",
+  "verdict": "PASS_FOR_FRESH_EXACT_HEAD_CHECK",
+  "target_id": "oeis-a154285.R1.H1",
+  "source_path": "/workspace/scratch/42f613ad6d55/work/proof_review/a154285/A154285_H1.lean",
+  "source_commit": "ab5c1172498ea77e04b03ef2232b0527bc505ff5",
+  "proof_path": "proofs/oeis-a154285.R1.H1.lean",
+  "proof_sha256": "7ff9cd41ca2c085a8f3a80b34563afe74892655de20513b885cdbf03497b1815",
+  "proof_git_blob": "c1f4ef4a83928be9b5562ff35bec1e817d0bdd86",
+  "proof_bytes": 919,
+  "literal_guard": "example : _root_.OMA.R_oeis_a154285_R1.H1 := _root_.OMA.solution",
+  "scope": "Every integer5<=n<=300 is an odd prime plus two Lucas numbers, with at least one of the two Lucas numbers odd. Both Lucas indices lie in0..5 in this proof. No n>300 or full parent-conjecture result is claimed.",
+  "mathematical_review": [
+    "The imported registered Lucas recurrence has initial values2,1 and successor sum, giving exactly2,1,3,4,7,11 for indices0..5.",
+    "Represents defines p by iterated natural subtraction but explicitly requires p+u+v=n, so subtraction truncation cannot create a false representation. Its constraints require p prime, p odd and at least one odd Lucas summand.",
+    "covers quantifies all296 values j+5 and searches finite pairs s,t:Fin6 with decide +kernel. No native_decide, axiom or admission occurs.",
+    "The final theorem takes exactly the original upper and lower bounds, builds j=n-5:Fin296, and proves j+5=n by omega. Destructuring covers yields the exact original natural-number witnesses and the four required properties in the original order.",
+    "For n<5 the original H1 implication is vacuous. The source proves every nonvacuous case5..300; it does not replace the target by a weaker sample."
+  ],
+  "finite_certificate": {
+    "cases": 296,
+    "range_inclusive": [
+      5,
+      300
+    ],
+    "lucas_values": [
+      2,
+      1,
+      3,
+      4,
+      7,
+      11
+    ],
+    "ordered_pairs_per_n": 36,
+    "all_cases_have_exact_witnesses": true,
+    "primality_method": "Exact trial division through isqrt(p), with p>=2.",
+    "minimum_representations": 1,
+    "maximum_representations": 12,
+    "smallest_chosen_prime": 3,
+    "largest_chosen_prime": 293,
+    "endpoint_witnesses": [
+      {
+        "n": 5,
+        "p": 3,
+        "s": 1,
+        "t": 1,
+        "lucas_s": 1,
+        "lucas_t": 1
+      },
+      {
+        "n": 300,
+        "p": 293,
+        "s": 2,
+        "t": 3,
+        "lucas_s": 3,
+        "lucas_t": 4
+      }
+    ],
+    "witness_file": "/workspace/scratch/42f613ad6d55/work/proof_review/a154285/FINITE_WITNESSES.json",
+    "witness_file_sha256": "df758b73825b331828ed5585ab32bbc9192a844596fc3058612ee5a23360f122"
+  },
+  "prerequisites": {
+    "current_main": "b340fb077509e64a53d539b804d2b314a4ac0e1e",
+    "checker_commit": "e191f84ed55c2358d609a1160837cbc1397e06bd",
+    "files": [
+      {
+        "path": "reductions/oeis-a154285.R1.lean",
+        "local_source": "/workspace/scratch/42f613ad6d55/work/proof_review/a154285/reduction_current.lean",
+        "git_blob": "2913a1f83aa46b45a7f72400a348fcb0d955a437",
+        "sha256": "6bf3454985f67fc891cc8e1ecbf04fff8184ae1106168da4b7d41ea0b871abfb",
+        "bytes": 883,
+        "current_and_e191_bytes_identical": true,
+        "imports": [
+          "OMAStatements.S_oeis_a154285"
+        ]
+      },
+      {
+        "path": "statements/oeis-a154285.lean",
+        "local_source": "/workspace/scratch/42f613ad6d55/work/proof_review/a154285/statement_current.lean",
+        "git_blob": "25e01131e7e6eb18f5cd2f9936a6332838f6f600",
+        "sha256": "44f439b97216820b371625036dfb46ffa7984738f6e18e93caadccf6fe14d184",
+        "bytes": 1223,
+        "current_and_e191_bytes_identical": true,
+        "imports": [
+          "Mathlib"
+        ]
+      }
+    ],
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "admission": {
+    "exact_proof_absent": true,
+    "root_proof_absent": true,
+    "canonical_branch_absent": true,
+    "all_state_canonical_PR_count": 0,
+    "canonical_branch": "math-fleet/proof/f043e0e53358a6993332a7918b365cfa287a35df6f1992ee70427fcda71480c8",
+    "same_root_reductions": [
+      {
+        "path": "oeis-a154285.R1.lean",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2913a1f83aa46b45a7f72400a348fcb0d955a437",
+        "size": 883,
+        "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/blobs/2913a1f83aa46b45a7f72400a348fcb0d955a437"
+      }
+    ],
+    "exact_target_descendants": [],
+    "reduction_inventory_entries": 12678,
+    "reduction_inventory_truncated": false,
+    "open_pr_count": 11,
+    "all_open_pr_changed_file_audits_reused_at_identical_heads_and_bases": [
+      {
+        "number": 138,
+        "head_sha": "6a42706c167b2b8b0db5415259461fc46e9a4e30",
+        "base_sha": "b340fb077509e64a53d539b804d2b314a4ac0e1e",
+        "changed_files_count": 1,
+        "competition": false
+      },
+      {
+        "number": 137,
+        "head_sha": "7442df1680e180f6dc0bfd08cef6f9ffca916257",
+        "base_sha": "b340fb077509e64a53d539b804d2b314a4ac0e1e",
+        "changed_files_count": 1,
+        "competition": false
+      },
+      {
+        "number": 128,
+        "head_sha": "6f32bbef384232d86ad5c9c05c4948ec5c81270d",
+        "base_sha": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+        "changed_files_count": 2,
+        "competition": false
+      },
+      {
+        "number": 127,
+        "head_sha": "8c2f17114f6bd39fbc73f31b601c8d8f6c852eb0",
+        "base_sha": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+        "changed_files_count": 1,
+        "competition": false
+      },
+      {
+        "number": 120,
+        "head_sha": "6d73128b5fa7816500d5b7cfc18a23fa02eff4d4",
+        "base_sha": "a2e84e16313577c6f3c368337a65aff55477d991",
+        "changed_files_count": 368,
+        "competition": false
+      },
+      {
+        "number": 54,
+        "head_sha": "7df750fb8c9406f028bb0208ce02aa54b1b08b56",
+        "base_sha": "4635d037df286d82b9c4e3da75d0e770c8c4b706",
+        "changed_files_count": 22,
+        "competition": false
+      },
+      {
+        "number": 40,
+        "head_sha": "78c1916a151c96db5e54f3954896a4605dd146d6",
+        "base_sha": "0aedf775b4b488679dab41de947c4cbde49a0e80",
+        "changed_files_count": 18,
+        "competition": false
+      },
+      {
+        "number": 34,
+        "head_sha": "be6bf22c1928e6ee38ea1a96fd20374093605674",
+        "base_sha": "5e3c875119443bd1e3ba217b15247c4d7b1c6185",
+        "changed_files_count": 22,
+        "competition": false
+      },
+      {
+        "number": 32,
+        "head_sha": "9ef06bf930109278ca5e77fd7d40ad565ab96263",
+        "base_sha": "8166366fcea068f0c62b2865dc90bd7c0be95e35",
+        "changed_files_count": 8,
+        "competition": false
+      },
+      {
+        "number": 16,
+        "head_sha": "41ab0c418f4324d1740626dfdf4b2ed0fb49464f",
+        "base_sha": "bd52a2fbaba43da1b990159816cfa1637ca36f15",
+        "changed_files_count": 1,
+        "competition": false
+      },
+      {
+        "number": 3,
+        "head_sha": "56f9ecb03a771e05ab00605a881f604ddc0e4874",
+        "base_sha": "1802130f1dd8e2b387fb77e9475d80218d2ddf04",
+        "changed_files_count": 1,
+        "competition": false
+      }
+    ],
+    "candidate_compare": {
+      "ahead_by": 1,
+      "behind_by": 5,
+      "status": "diverged",
+      "merge_base": "099ae122fa4a4055418e03952e297907267d30a4",
+      "changed_files": [
+        {
+          "path": "proofs/oeis-a154285.R1.H1.lean",
+          "status": "added",
+          "blob": "c1f4ef4a83928be9b5562ff35bec1e817d0bdd86"
+        }
+      ]
+    },
+    "candidate_base_note": "Clean single-proof candidate predates five unrelated proof additions on main; not based on newest main. No prerequisite or source change is implied by this divergence."
+  },
+  "provenance": {
+    "recorded_old_checked_head": "7a6e7f0408abb8d852ea703a2867f2d9448a4ad0",
+    "recorded_old_stage": "official_checked",
+    "old_checker_revision": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+    "historical_evidence_ref": "https://github.com/tharunekam/open-math-agents/blob/24b065432579c37547722e5273c1eace7fee73b5/research/math-fleet/workers/w05/runs/20261130T1202Z-a154285/EVIDENCE.json",
+    "old_acceptance_cannot_be_relabelled_to_rebased_head": true,
+    "current_raw_acceptance_not_audited_here": true,
+    "registered_reduction_credit": "@dogaozden, as recorded in the imported reduction",
+    "registered_statement_credit": "@azmiozgen, as recorded in the imported statement",
+    "independent_discovery_claim": false,
+    "finite_known_catalog_formalization": true
+  },
+  "remaining_gate": "Root fixes the intended immutable clean source commit, then obtains and independently binds one actual original-checker result at that exact head before publication.",
+  "lean_invoked": false,
+  "current_kernel_acceptance_claimed": false,
+  "remote_mutations_performed": false
+}

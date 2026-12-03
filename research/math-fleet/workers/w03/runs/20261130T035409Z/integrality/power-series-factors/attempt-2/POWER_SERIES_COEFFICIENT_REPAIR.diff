@@ -1,0 +1,11 @@
+--- attempt-1/PowerSeriesFiniteCoefficients.lean
++++ attempt-2/PowerSeriesFiniteCoefficients.lean
+@@ -27,7 +27,7 @@
+       simp only [Finset.prod_insert hi, PowerSeries.coeff_mul, Polynomial.coeff_mul]
+       apply Finset.sum_congr rfl
+       intro ab hab
+-      have hab' : ab.1 + ab.2 = k := Finset.mem_antidiagonal.mp hab
++      have hab' : ab.1 + ab.2 = k := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
+       have hs : ∀ j ∈ s, ∀ t ≤ n,
+           PowerSeries.coeff t (f j) = (g j).coeff t := by
+         intro j hj t ht

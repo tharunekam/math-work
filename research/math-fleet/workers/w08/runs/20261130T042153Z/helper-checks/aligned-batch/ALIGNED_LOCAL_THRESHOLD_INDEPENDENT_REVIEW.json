@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T05:29:30.750045+00:00",
+  "reviewer": "/root/github_status",
+  "status": "PASS_INDEPENDENT_EXACT_ARITHMETIC_STATIC_SOURCE_AND_GUARD_REVIEW",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThreshold.lean",
+    "sha256": "3f961037d897e3ee442518a12adc56503b25f992c3a56695e846811250290216",
+    "bytes": 3400,
+    "lines": 74,
+    "git_blob_from_bytes": "1affde36306aac02dc7186b9c579161ac707471e"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/AlignedLocalThreshold.guard.lean",
+    "sha256": "14534cab3ce2f620c62e5fd8c80ecf9d8ae860a1a28cb3b913e36bbecf425cab",
+    "bytes": 634,
+    "lines": 11,
+    "git_blob_from_bytes": "292e9627fcc2e72b9c505de4e72958b019a6c745"
+  },
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.AlignedLocalThreshold.exact_aligned_local_counterexample",
+      "guard_name": "Research.Erdos396.AlignedLocalThreshold.Guards.exact_aligned_local_counterexample"
+    }
+  ],
+  "exact_public_statement": {
+    "alignment": "2743489034562276000 divides N+1",
+    "endpoint": "134331613814595916924579668740094717436029261599999",
+    "window_valuation": "v_23(N.descFactorial 19)=19",
+    "binomial_valuation": "v_23(N.centralBinom)=19",
+    "size": "2*N<23^38"
+  },
+  "independently_recomputed_arithmetic": {
+    "N": "134331613814595916924579668740094717436029261599999",
+    "M": "2743489034562276000",
+    "q": "1800318514976012164504501",
+    "alignment_quotient": "48963787397104921106123547246600",
+    "window_decimal_digits": 953,
+    "window_mod_23_pow_20": "746154709275907105619084870",
+    "twice_N": "268663227629191833849159337480189434872058523199998",
+    "23_pow_38": "5567468501746134532846058029734065138452687762629169"
+  },
+  "deep_R4_modulus_context": {
+    "width": 19,
+    "s": 12,
+    "v2_19_factorial": 16,
+    "remaining_binary_power": 32,
+    "mersenne_4095_divides_19_factorial": true,
+    "floor_log2_20": 4,
+    "M_coprime_23": true
+  },
+  "window_offset_valuations": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    19,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "carry_indices": [
+    1,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "binomial_valuation_legendre": 19,
+  "window_valuation_direct": 19,
+  "separate_small_prime_table": [
+    {
+      "prime": 2,
+      "window_cost": 16,
+      "binomial_payment": 95
+    },
+    {
+      "prime": 3,
+      "window_cost": 8,
+      "binomial_payment": 56
+    },
+    {
+      "prime": 5,
+      "window_cost": 3,
+      "binomial_payment": 41
+    },
+    {
+      "prime": 7,
+      "window_cost": 2,
+      "binomial_payment": 27
+    },
+    {
+      "prime": 11,
+      "window_cost": 1,
+      "binomial_payment": 22
+    },
+    {
+      "prime": 13,
+      "window_cost": 1,
+      "binomial_payment": 17
+    },
+    {
+      "prime": 17,
+      "window_cost": 1,
+      "binomial_payment": 19
+    },
+    {
+      "prime": 19,
+      "window_cost": 1,
+      "binomial_payment": 20
+    },
+    {
+      "prime": 23,
+      "window_cost": 19,
+      "binomial_payment": 19
+    }
+  ],
+  "source_review": [
+    {
+      "part": "private endpoint abbreviation",
+      "result": "pass",
+      "reason": "The literal agrees byte-for-byte with the public theorem, named guard and source JSON. It introduces no mathematical premise."
+    },
+    {
+      "part": "window remainder",
+      "result": "pass",
+      "reason": "Independent direct 19-term multiplication and rolling modular multiplication both give 10*23^19 modulo 23^20. The fixed product has 953 decimal digits. The source uses norm_num on the finite product, without factoring it."
+    },
+    {
+      "part": "exact window valuation",
+      "result": "pass",
+      "reason": "The product is nonzero because the endpoint exceeds 19. Nat.mod_mod_of_dvd is used in the correct direction, since 23^19 divides 23^20. The remainder proves divisibility by 23^19 and nondivisibility by 23^20. The standard prime-power/factorization equivalence therefore bounds the valuation below by 19 and strictly above by 20."
+    },
+    {
+      "part": "finite Kummer valuation",
+      "result": "pass",
+      "reason": "The source proves log_23(2*N)<38 from the positive endpoint and 2*N<23^38. After rewriting centralBinom to choose(N+N,N), Nat.factorization_choose' gives exactly the cardinal of the finite carry filter on Ico 1 38. Independent direct digit addition, independent Legendre differences and the residue-filter test all give {1,20,...,37}, containing 19 indices. Ordinary decide certifies only this finite equality and cardinality; native_decide is not used."
+    },
+    {
+      "part": "combined public result",
+      "result": "pass",
+      "reason": "The explicit alignment quotient 48963787397104921106123547246600 multiplies the modulus to N+1. The final strict size comparison is exact. The public conjunction contains only the declared local arithmetic facts."
+    },
+    {
+      "part": "named guard",
+      "result": "pass",
+      "reason": "The full public type and guard type are identical after whitespace normalization. The guard is separately named, references the source with _root_, and has no imports or # commands."
+    }
+  ],
+  "methods_of_independent_arithmetic": [
+    "Direct window multiplication and separate per-term valuations",
+    "Rolling modular multiplication modulo 23^20",
+    "Legendre factorial quotient differences without evaluating endpoint factorials or the binomial coefficient",
+    "Direct base-p digit addition and outgoing-carry indices",
+    "Independent reconstruction of the modulus and all Mersenne side conditions"
+  ],
+  "primary_api_sources": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Factorization.html#Nat.factorization_choose'",
+      "statement_shape": "choose(n+k,k).factorization p = card {i in Ico 1 b | p^i <= k%p^i+n%p^i}, given prime p and log p (n+k)<b"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Log.html#Nat.log_lt_of_lt_pow",
+      "statement_shape": "y != 0 -> y < b^x -> log b y < x"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html#Nat.Prime.pow_dvd_iff_le_factorization",
+      "statement_shape": "prime p and n != 0 imply p^k divides n iff k <= n.factorization p"
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Dvd.html#Nat.mod_mod_of_dvd",
+      "statement_shape": "c divides b -> a%b%c=a%c"
+    }
+  ],
+  "api_limit": "Current official documentation confirms API shapes; exact pinned runtime compatibility remains a compiler question.",
+  "trust_review": {
+    "imports": [
+      "Mathlib"
+    ],
+    "public_declarations_selected": 1,
+    "private_theorems": 3,
+    "private_abbreviations": 1,
+    "new_sorry_or_axiom": false,
+    "unsafe_or_native_decide": false,
+    "custom_elaboration_or_external_execution": false,
+    "conjecture_or_reduction_imported": false,
+    "actual_dependency_axioms_observed": false,
+    "private_dependencies": "The one public theorem depends on all three private proofs; the actual public axiom report must audit their transitive dependency closure."
+  },
+  "adapter_policy": {
+    "commit": "07f9d72997d451b8e1d0f7c9b3d721968a642eca",
+    "sha256": "e56a51a15f49fe7b4b234144450a0b0733100d151a8c20820f0b756f2af2afcf",
+    "functions_called": [
+      "check_source_policy",
+      "assembled_bytes"
+    ],
+    "declarations": [
+      {
+        "name": "Research.Erdos396.AlignedLocalThreshold.exact_aligned_local_counterexample",
+        "guard_name": "Research.Erdos396.AlignedLocalThreshold.Guards.exact_aligned_local_counterexample"
+      }
+    ],
+    "assembled_sha256": "7fe35badccf08bc41caf999e5a5aee26d099909a15372ad4e3b6d9c1201bd313",
+    "assembled_bytes": 4237,
+    "audit_sha256": "a11a9f38c401b53a2151abff18b39e8271abc4c2778db4955736a4a56bda8dc9",
+    "actual_axiom_reports_required": 2
+  },
+  "independent_audit": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_LOCAL_THRESHOLD_INDEPENDENT_AUDIT.json",
+    "sha256": "8063f2b13f0344661d9ab5dce9be121d1ed6a96148c48d272a0ddb2385acc4b0",
+    "bytes": 3884,
+    "lines": 182,
+    "git_blob_from_bytes": "cbaa625443234bf3c8bc5da87568e4ceab7e345f"
+  },
+  "independent_audit_script": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/aligned_local_threshold_independent_audit.py",
+    "sha256": "c06faad66c29ef00cbf3e68631321c7a0b9df8a0661c154ca13e4d57eb5041a6",
+    "bytes": 6883,
+    "lines": 138,
+    "git_blob_from_bytes": "9a7a37eab0ef980a60a76abe16d0800b56ce0fac"
+  },
+  "source_example_json": {
+    "path": "/workspace/scratch/860df6b767a1/crt-analysis/continuation-0407/aligned_local_threshold_example.json",
+    "sha256": "c95c8fa695d0d02bc47a7400c8d9409d6d31db3809d385e1c62107e15408a8e9",
+    "bytes": 2206,
+    "lines": 130,
+    "git_blob_from_bytes": "42a85735030d091fc881eeb2af12c30867fc6ba0"
+  },
+  "author_precheck_read": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/ALIGNED_LOCAL_THRESHOLD_PRECHECK.json",
+    "sha256": "809923f4ab8f6545118fe07f348092923e68877583df1d45f57a90a3b80a6180",
+    "bytes": 3863,
+    "lines": 91,
+    "git_blob_from_bytes": "ede541907e9b00217bdacaedd1536b681072b846"
+  },
+  "precise_scope": {
+    "formal_conclusion": "A single exactly aligned numerical endpoint has local prime-23 payment despite violating the uniform squared-size test.",
+    "separate_ordinary_context": [
+      "The numerical modulus is the admissible deep R4 width-19, s=12 modulus.",
+      "Every prime <=19 is paid at this endpoint, as independently checked in the JSON table."
+    ],
+    "not_formalized_in_public_statement": [
+      "Mersenne modulus side conditions",
+      "All small-prime payments",
+      "Any other large-prime payment",
+      "Full-window divisibility",
+      "The arbitrary-height construction in the separate note"
+    ],
+    "not_claimed": [
+      "A failure of an established global necessary condition",
+      "A counterexample to Erdos396 or deep R4 existence",
+      "Mathematical novelty",
+      "Kernel acceptance before actual CI"
+    ]
+  },
+  "compiler_status": {
+    "local_lean_run": false,
+    "actual_axiom_set": null,
+    "kernel_verdict": null,
+    "remaining_gate": "Compile the exact immutable source and guard under the deployed pinned helper verifier and require both actual axiom reports. The fixed product and finite decide computation have not yet been measured in Lean."
+  },
+  "blocking_findings": []
+}

@@ -1,0 +1,83 @@
+{
+  "outcome": "The live full coordinator uses the user-authorized fork for publication. Preserve the existing control state and use its normal fenced publication transition after the exact proof passes.",
+  "scope": {
+    "path": "research/math-fleet/docs/CURRENT_USER_SCOPE.md",
+    "git_blob": "36eb6f4b2fd37c4338bcb342da639b9cbe18ba67",
+    "policy_commit": "8c30cbdbe379c4b5d13be35836f705185a7cbe2b",
+    "authorized_project_repository": "tharunekam/open-math-agents",
+    "earlier_external_references": "Historical provenance only."
+  },
+  "observed_migration": {
+    "commit": "43b6722751a3acf4acb461f0f877ce061b1681a7",
+    "sole_parent": "70748aa86f12a61665d26e50b24e7d1d7b0395e4",
+    "commit_created_at": "2026-11-30T07:46:39Z",
+    "changed_files": [
+      "research/math-fleet/CONTROL.json"
+    ],
+    "previous_control_blob": "5c02f11ea20c57f33ec6a0d201b565ebeda7e259",
+    "new_control_blob": "6809d41ee4eb3d09fbff6bc0b2c23461afeec819",
+    "from_revision": 403,
+    "to_revision": 404,
+    "event": "migrate_repository_scope",
+    "worker": "w01",
+    "worker_generation": 10,
+    "prior_destination": "lefttosolve2/open-math-agents",
+    "current_destination": "tharunekam/open-math-agents",
+    "changed_top_level_fields": [
+      "events",
+      "revision",
+      "updated_at",
+      "upstream_repository"
+    ],
+    "unchanged_top_level_fields": [
+      "assignments",
+      "config",
+      "deployment",
+      "schema_version",
+      "targets",
+      "workers"
+    ],
+    "event_retention": "Last 99 prior events plus the new event. Git parent preserves the previous 100-event window.",
+    "preserved_workers": 10,
+    "live_worker_leases_at_migration": 9,
+    "preserved_targets": 23,
+    "prior_authorized_intents": 0,
+    "prior_nonempty_publish_intents": 0,
+    "prior_submitted_or_accepted_records": 0,
+    "unmodified_deployment_manifest_sha256": "e4ab07a94360b73cd628c17029ceec3c47305835f628d2db19e0340de15edd37",
+    "git_parentage_verified": true,
+    "client_side_expected_sha_receipt": "No authenticated historical API receipt was checked; immutable parent/child contents and subsequent readback are verified."
+  },
+  "later_control_readback": {
+    "head": "6bdcd36767714933a42c219c548b5014ed362ed7",
+    "control_blob": "34825c052f7d73c9ef30e5421315b6bbf2e4552d",
+    "revision": 453,
+    "updated_at": "2026-11-30T08:30:14Z",
+    "schema_version": 1,
+    "upstream_repository": "tharunekam/open-math-agents",
+    "pending_authorized_intents": 0,
+    "submitted_fork_records": [
+      {
+        "pr": "62",
+        "repository": "tharunekam/open-math-agents",
+        "intent_state": "reconciled_existing"
+      },
+      {
+        "pr": "80",
+        "repository": "tharunekam/open-math-agents",
+        "intent_state": "reconciled_existing"
+      }
+    ]
+  },
+  "coordinator_source": {
+    "path": "research/math-fleet/tools/coordination.py",
+    "original_and_live_git_blob": "065eb9ba371c29a2939d478e430c22b78ea36a1b",
+    "sha256": "d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+    "guide_blob": "6a09b715e1192160550426db27dbc61bed959440",
+    "semantics": "The original schema-v1 planner accepts no migrate_repository_scope transition. Its initialization hardcodes the historical default. Its normal validators for submitted PRs and official CI read the live upstream_repository field, so the existing migrated field suffices. The later update was administrative Git state, with no planner or manifest change. The target-null worker adapter has no publication or migration operation.",
+    "replay": "Original unmodified Python validator accepted immutable revision 450 and both real in-scope submission/artifact matches; its PR validator rejected a different test repository. Performed entirely in memory."
+  },
+  "safe_next_step": "Refresh the authorized fork head and CONTROL immediately before each normal planner transition. Require upstream_repository to equal the authorized fork, the exact current proof bytes and head, official evidence and current fences, then use the documented plan/verify-proposal/CAS/readback path. No new migration, broad reset, historical record changes or user decision are needed for the already aligned destination.",
+  "compatibility": "Existing schema, active leases, generations, assignments and target records are unchanged. The old deployment manifest remains immutable. Freshly running init would recreate the old hardcoded default. Legacy cross-repository evidence, if present in future inputs, stays inert. Unresolved intents must retain their original destination provenance; a fork-only search cannot establish a different repository was empty. There were no such intents or records in the actual before-state.",
+  "current_mathematical_stage": "Independent destination/configuration audit only. This does not change the proof, PR or acceptance state of the H2 target."
+}

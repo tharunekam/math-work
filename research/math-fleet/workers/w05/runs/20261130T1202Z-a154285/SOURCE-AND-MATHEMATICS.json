@@ -1,0 +1,124 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "target": "oeis-a154285.R1.H1",
+  "reviewer": "max_catalog_known",
+  "scope": "Independent frozen-source, input-pin and arithmetic review. The official verdict is separately bound to the clean candidate head.",
+  "candidate_path": "proofs/oeis-a154285.R1.H1.lean",
+  "candidate_source": {
+    "bytes": 919,
+    "sha256": "7ff9cd41ca2c085a8f3a80b34563afe74892655de20513b885cdbf03497b1815",
+    "git_blob": "c1f4ef4a83928be9b5562ff35bec1e817d0bdd86"
+  },
+  "base_pin": "0359fcdc807047ee0eda3b5c83418506e3ac8874",
+  "input_identities_recomputed": {
+    "tools/check.sh": {
+      "bytes": 7453,
+      "sha256": "566f63c7c34f4541181ffa8a3a7bd2705dd59641b08555f93875abc3300124a6",
+      "git_blob": "0863c4994bab16c572c45e96c10ce850144e9a47"
+    },
+    "tools/lint.py": {
+      "bytes": 31238,
+      "sha256": "6dcf3edf50353063d982d6f9b54bdfa86bb8ef4772e8df2d0a86ec09302348ee",
+      "git_blob": "914bb07844255fbc60d56444be5cb9542ddf0823"
+    },
+    "data/catalog.json": {
+      "bytes": 3584589,
+      "sha256": "ecb4877fc0a9c2e52f39d7cc76260a4a6370ce9fb2335839422d1422086a357f",
+      "git_blob": "dfdf3b5d704e110e83e6559721093cfcd7b338d3"
+    },
+    "data/extra.json": {
+      "bytes": 444626,
+      "sha256": "e48871bb7f1b00596561f85b02328f17b5991562b57fbbd0fe9cc932d7a56a0a",
+      "git_blob": "59b2553869490d189666e27e2829ef474745ade8"
+    },
+    "data/extra2.json": {
+      "bytes": 12249106,
+      "sha256": "d85c52385b56273779f8a604937baa91146000713cdc61dbe7c27d3895c04a7b",
+      "git_blob": "a33e4e9b343c96ce37932644722ab4da95956c77"
+    },
+    "data/extra3.json.gz": {
+      "bytes": 14029524,
+      "sha256": "4e11e7ac496237d2d45725701ddd92ea9cf95a5b8938934182d0796018724a84",
+      "git_blob": "7668ef6da2e272c866a4a99fba4a81da7de9c635"
+    },
+    "statements/oeis-a154285.lean": {
+      "bytes": 1223,
+      "sha256": "44f439b97216820b371625036dfb46ffa7984738f6e18e93caadccf6fe14d184",
+      "git_blob": "25e01131e7e6eb18f5cd2f9936a6332838f6f600"
+    },
+    "reductions/oeis-a154285.R1.lean": {
+      "bytes": 883,
+      "sha256": "6bf3454985f67fc891cc8e1ecbf04fff8184ae1106168da4b7d41ea0b871abfb",
+      "git_blob": "2913a1f83aa46b45a7f72400a348fcb0d955a437"
+    }
+  },
+  "controlled_lease": {
+    "head": "5467f9bdd5641a44b60be4a63f7272d73df9ad47",
+    "revision": 589,
+    "worker": "w05",
+    "target_generation": 1
+  },
+  "formal_argument": [
+    "The imported Lucas recurrence yields L₀=2, L₁=1, Lₙ₊₂=Lₙ₊₁+Lₙ.",
+    "For each j : Fin 296 the private lemma searches s,t : Fin 6, sets p=(j+5)−L_s−L_t, and tests Lucas parity, oddness and primality of p, and the exact equality p+L_s+L_t=j+5. This equality excludes spurious truncated subtraction.",
+    "From n≤300 and n≥5 the endpoint constructs j=n−5 : Fin 296 and uses j+5=n. It supplies the same natural witnesses in H1 order: primality, prime oddness, disjunction of Lucas oddness, sum equality.",
+    "The only import is the registered reduction, and the proof refers only to its H1 and the source recurrence. Its finite theorem uses decide +kernel."
+  ],
+  "independent_native_check": {
+    "algorithm": "Sieve of Eratosthenes up to 300 plus complete independent ordered 6×6 search using recurrence-generated terms; matched the previously archived witness byte for every input.",
+    "range_inclusive": [
+      5,
+      300
+    ],
+    "cases": 296,
+    "Lucas_values": [
+      2,
+      1,
+      3,
+      4,
+      7,
+      11
+    ],
+    "minimum_successful_pairs": 1,
+    "maximum_successful_pairs": 12,
+    "total_successful_pairs": 1928,
+    "witnesses_sha256": "88b68894eea773b109b93835c8549107e93d9e33c99b2bf0326ea024c94239de",
+    "first_and_last": [
+      {
+        "n": 5,
+        "p": 3,
+        "s": 1,
+        "t": 1,
+        "L_s": 1,
+        "L_t": 1
+      },
+      {
+        "n": 300,
+        "p": 293,
+        "s": 2,
+        "t": 3,
+        "L_s": 3,
+        "L_t": 4
+      }
+    ]
+  },
+  "lint_source_match": {
+    "file": "proofs/oeis-a154285.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a154285.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a154285_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a154285_R1.H1",
+    "prerequisite": "reductions/oeis-a154285.R1.lean",
+    "needsReduction": "oeis-a154285.R1"
+  },
+  "prior_art": {
+    "primary": "https://oeis.org/A154285",
+    "classification": "Known finite verification of Zhi-Wei Sun’s conjecture. OEIS reports computational verification beyond this range. The registered H1 covers only 5 through 300; the H2 tail and the universal conjecture remain separate."
+  },
+  "source_review_passed": true
+}

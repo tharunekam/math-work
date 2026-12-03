@@ -1,0 +1,93 @@
+{
+  "repository": "tharunekam/open-math-agents",
+  "target": "Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.H1",
+  "default_worker": "w07",
+  "source_main_commit": "56874291a02b0ae0984d9e390993087dd65f5ea4",
+  "source_path": "reductions/Erdos1052.erdos_1052.R2.H2.R2.H1.R2.H1.R3.H2.R47.lean",
+  "source_git_blob": "39c3b79102e2499a996e5e54c6b69e6782e95088",
+  "source_sha256": "33ce53c3de1c434b848edb8def0213e5f8ece9f97e6b0a810a2171c0adee0ceb",
+  "source_bytes": 3189,
+  "exact_statement": "let pivot (D x : ℕ) := (x.primeFactors.filter fun p => ¬ p ∣ D).sup id\n  let advance (D : ℕ) (st : ℕ × ℕ) :=\n    let p := pivot D st.1\n    if 2 < p ∧ p < st.2 then (st.1 + st.1 / p, p) else st\n  ∀ (D x L : ℕ) (S : Finset ℕ), 0 < x →\n    (∀ p ∈ S, p.Prime ∧ 2 < p ∧ ¬ p ∣ D ∧ p < L) →\n    x * (∏ p ∈ S, (p+1)) = D * ∏ p ∈ S, p →\n    ((∀ k, S.card ≤ k → ((advance D)^[k] (x,L)).1 = D) ∧\n      ∀ j < S.card, ((advance D)^[j] (x,L)).1 < D)",
+  "scope": "Unbounded arithmetic replay/termination theorem for balanced finite prime products.",
+  "ordinary_proof_plan": [
+    "Positive balance and strict deficit for nonempty support",
+    "Filtered prime factors of x are a subset of S",
+    "The maximum q of S divides x because q cannot divide any p+1 for p in S",
+    "Subset plus maximum membership identifies pivot=q",
+    "Exact natural division by q preserves balance on S.erase q and threshold q",
+    "Simultaneous cardinal induction proves terminal equality and strict pre-terminal inequality"
+  ],
+  "quantifier_and_boundary_notes": [
+    "No prime-power or squarefreeness assumption on x",
+    "D=0 is excluded by balance and x>0, not by a new hypothesis",
+    "S empty yields x=D and a fixed state for every L",
+    "All support primes exceed two exactly as in the target",
+    "Do not replace subset plus maximum membership with equality of all filtered prime factors and S"
+  ],
+  "sanity_example": {
+    "D": 8,
+    "x": 5,
+    "L": 6,
+    "S": [
+      3,
+      5
+    ],
+    "balance": 120,
+    "states": [
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "pivots": [
+      5,
+      3,
+      0
+    ],
+    "fixed_after": 2
+  },
+  "closure": {
+    "proof_count": 2104,
+    "reduction_count": 3719,
+    "actual_arity_sources": 78,
+    "nonclosure_certified": true,
+    "all_six_ancestors_not_closed": true,
+    "exact_proof_absent": true,
+    "exact_descendant_reductions": [],
+    "file": "CLOSURE.json"
+  },
+  "immediate_parent": {
+    "actual_arity": 3,
+    "H2": "exact direct proof exists, blob cd2a64bef0ab5b5e96c89b95a0ef4f3847aa2023",
+    "H3": "open uniform binary-seed prime-factor bound",
+    "closed_if_H1_proved": false
+  },
+  "admission_status": "Structural nonclosure certified; independent fresh main/PR/control audit and a new target lease pending.",
+  "proof_authored": false,
+  "target_claimed": false,
+  "compiler_checked": false,
+  "remote_mutations": false,
+  "first_implementation_action_after_lease": "Prove the pivot identity from subset inclusion and maximum membership, then the exact erase/update balance, before assembling the cardinal induction.",
+  "artifacts": {
+    "R47_HANDOFF.md": {
+      "bytes": 11781,
+      "sha256": "2fbcaf6434b0b5e54df147ec055a42230a9091c98c502e7d057d4119ef471cc2"
+    },
+    "closure_scout.py": {
+      "bytes": 5152,
+      "sha256": "123e1f0d8fc19b0627b79f353d839b2cf0e18e68ce55b37aee9610cf6d87b4e9"
+    },
+    "CLOSURE.json": {
+      "bytes": 31416,
+      "sha256": "ebaf3111b1592f580bac2932fc331942da5bf95d2c7472360db672ed7d084960"
+    }
+  }
+}

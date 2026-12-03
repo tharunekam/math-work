@@ -1,0 +1,42 @@
+{
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+  "status": "independent_static_review",
+  "original_sha256": "a1c993a940d28b5bf7618d2ba599607e9d26a9bd2ff3e38eeb8965ca6b61ef89",
+  "endpoint_repair_sha256": "c64b7e7d1e01a66975503b56cc461d6c308a4ba9eb30e31f5c341dd96f64ada4",
+  "foundation_patch_sha256": "a7f8d1e0e404cce8c36ea2bbca1daa2793f381a564a845ae7dc38b81a48e5984",
+  "endpoint_and_foundation_combined_sha256": "93ec348742c7aea489a8f4ff2717bf2ed04e10f34dec8e722bcbea95e9a1fea5",
+  "cutState0_through_end_sha256": "6af8da081992b9484c1d097f8c3ea2b33910c919ebe0e2fadd1b959a8dca178e",
+  "cutState0_through_end_identical_to_endpoint_repair": true,
+  "states": 431,
+  "cut_proofs": 431,
+  "terminal_checks": 215,
+  "selector": "preferAction returns the same first rawAction except on unknown, which calls the same fallback.",
+  "continuations": {
+    "unknown": "false",
+    "conflict": "true",
+    "forced": "check n (choose s p) i",
+    "split": "check n (choose s p) (2*i+1) && check n (erase s p) (2*i+2)"
+  },
+  "soundness": "Fuel induction preserves the arbitrary coloring and both progression premises. The red branches use choose_compatible and the nonred branch uses erase_compatible. Both Eq.mp expressions transport the original raw_sound along congrArg (Action.Sound c) cert in the correct direction.",
+  "bounds_guard": {
+    "before_sha256": "d628a5c5438a865b14ee5f4bf96313464db7156c92e079b2604da74423d5c931",
+    "after_sha256": "c3e4db7accc8a6562a3726fe51352adc63cad7dad2a53d755fed648e3153d459",
+    "literal_sha256": "57f6fecf3ac9e7811dd2a50d3a45590255814c18fa1002799bc1e30e37207434",
+    "word_count": 1024,
+    "bits_per_word": 1024,
+    "byte_table_sha256": "e3856d58d8ae16caa447470792ecc66aa34087db1e68d1653a4ac690f0857513",
+    "exact_text_delta": [
+      "+   if 131072 ≤ i then 0 else",
+      "-   ((splitHints[i/128]?.getD 0) >>> (8*(i%128))) % 256",
+      "+     ((splitHints[i/128]?.getD 0) >>> (8*(i%128))) % 256"
+    ],
+    "global_equality": "Below 131072 the expression is unchanged. Otherwise floor(i/128)>=1024, so getD returns zero. Right shift and remainder of zero evaluate to zero for every Nat."
+  },
+  "bounded_tape": {
+    "source_sha256": "87476b81e4505a10c627d7df71fc44d56539a4817fe66023d0b613f8d830a001",
+    "split": "Both red and nonred child decodings must return some, under smaller fuel. Case analysis on HasRed preserves one compatible branch.",
+    "conflict": "A checked valid row gives a possible red bit by hits. The empty mask contradicts that bit.",
+    "forced": "With a singleton mask point p, the red witness q from hits satisfies q=p by pointBit and positive stride. choose_compatible applies.",
+    "pending": "The bounded tape theorem checks its final pointer, not a general successful tapeCheck-to-Closed proof."
+  }
+}

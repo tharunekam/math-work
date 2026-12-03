@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/github_status",
+  "reviewed_at_utc": "2026-11-30T06:10:59.656034+00:00",
+  "status": "PASS_ordinary_mathematics_exact_source_and_guard_review_compilation_required",
+  "source": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/SemiprimeExactValuation.v1.lean",
+    "bytes": 10064,
+    "sha256": "8b9c55cf2e3ccdd78c54f080453e5be96be88cdfbe24bb16da009fcf75ebc80b",
+    "git_blob_if_committed": "dac158033f1a882a94d63c0855bc2c85508d0c75"
+  },
+  "guard": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/SemiprimeExactValuation.v1.guard.lean",
+    "bytes": 705,
+    "sha256": "6f72ca88b80ca5417d1deac95fc21b0f3b8134a2b252bac44e4ce6eea6f29ecd",
+    "git_blob_if_committed": "d2d70f676c01f4857c24250d7300c9cd7a57ff3c"
+  },
+  "append": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/SemiprimeExactValuation.v1.append.lean",
+    "bytes": 4550,
+    "sha256": "708b14fee0d1cd52d9f8b9bbdd641ea6c29f6014ce2d59eb18b5cb3ef5cfca64",
+    "git_blob_if_committed": "90ca77db1f3cc338ebc2a16bca230c9729e62c9a"
+  },
+  "checked_prefix": {
+    "bytes": 5514,
+    "sha256": "19b10e83768b00b391f2f7b4a6ec038dc829bb91abc9cdf25edb7a3ae60f5a1b",
+    "commit": "c5d8bcb83f815fd6bb5e8e19ae830681c58f075d",
+    "repository": "tharunekam/open-math-agents",
+    "path": "research/math-fleet/workers/w10/reviews/20261130T0226/w06-boundary-carry/BoundaryCarry.lean",
+    "exact_byte_reuse": true
+  },
+  "selected_declarations": [
+    {
+      "name": "Research.Erdos396.SemiprimeExactValuation.pair_classification",
+      "guard_name": "Research.Erdos396.SemiprimeExactValuation.Guards.pair_classification"
+    }
+  ],
+  "selected_source_statements": 1,
+  "new_private_lemmas": 2,
+  "public_statement": "For c>=1 and primes 4*c^2<p<q<2*c*p, the p and q valuations of C(cpq+c-1) equal floor(2*(cq mod p)/p) and floor(2*(cp mod q)/q). Both primes are paid iff their doubled cofactor remainders reach their respective primes.",
+  "proof_review": [
+    "For b<p, the one-digit factorial recurrence gives v_p((2b)!)=floor(2b/p), because that quotient is <2<=p. Subtracting twice the zero valuation of b! yields the exact low-digit central-binomial valuation.",
+    "The private shifted-cofactor lemma applies the checked block identity twice. The outer low digit has 2*j<p, so its valuation and incoming-carry coefficient vanish. For the inner split of Q, 2*floor(Q/p)+1<p kills both the high-block valuation and the factorization of the correction integer. Thus only floor(2*(Q mod p)/p) remains.",
+    "For the p-side Q=cq, q<2cp gives floor(cq/p)<2*c^2. Hence 2*floor(cq/p)+1<4*c^2<p. This strict inequality is sufficient to exclude every additional high carry, including correction-factor carries.",
+    "For the q-side Q=cp, p<q and c>0 imply floor(cp/q)<c. The assumption 4*c^2<p<q and c<=c^2 yields 2*floor(cp/q)+1<q. The same size hypothesis gives 2*(c-1)<p<q.",
+    "The final equivalence is exactly the positive-divisor division comparison 1<=A/p iff p<=A, applied to the two proved valuation formulas. Prime positivity discharges each divisor condition.",
+    "The guard reproduces every hypothesis, both valuation equalities, and the conjunction/payment equivalence. Its root-qualified theorem reference cannot silently choose a weaker independently authored statement.",
+    "The sufficiently-large-prime assumption is material: c=2,p=5,q=11,n=111 has actual p-valuation 1 but the low cofactor remainder predicts 0, so omitting it would be false."
+  ],
+  "guard_fidelity": "Manual binder, premise and conclusion comparison passes; named guard body is the exact root-qualified source theorem.",
+  "primary_api_sources": [
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html#Nat.factorization_eq_zero_of_lt",
+      "verified_statement": "n<p implies n.factorization p=0."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Div/Basic.html#Nat.div_add_mod",
+      "verified_statement": "n*(m/n)+m%n=m."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Div/Basic.html#Nat.div_lt_iff_lt_mul",
+      "verified_statement": "For positive k, x/k<y iff x<y*k."
+    },
+    {
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Div/Basic.html#Nat.le_div_iff_mul_le",
+      "verified_statement": "For positive k, x<=y/k iff x*k<=y."
+    }
+  ],
+  "api_source_limitation": "Official current documentation corroborates API shapes but is not an immutable runtime pin; actual pinned compilation remains decisive.",
+  "adapter": {
+    "path": "/workspace/scratch/860df6b767a1/open-math-agents/research/math-fleet/workers/w08/helper-verifier/verify.py",
+    "bytes": 24620,
+    "sha256": "b8bbfc9c6580f1dee4e75bf8044f1c204348c2073158ebcc2d8427670b3d8823",
+    "git_blob_if_committed": "4fac4af5169832ba1e20aacc5fd95c9985d71b0d"
+  },
+  "adapter_policy_and_root_reference_check": "pass_unchanged_deployed_adapter",
+  "assembled_sha256": "ca7084680ce97b97a3fd6a5197624bf7125140995e1fed84f8a1e0756feb7e86",
+  "assembled_bytes": 10946,
+  "audit_sha256": "35b633bf7a22f3892225fe13c739e635b8687924c5eb0f87588b53424388f40f",
+  "required_actual_axiom_reports": 2,
+  "arithmetic_audit": {
+    "path": "/workspace/scratch/860df6b767a1/target-analysis/SEMIPRIME_LOCAL_HELPERS_INDEPENDENT_ARITHMETIC.json",
+    "bytes": 45895,
+    "sha256": "ae29d0fc8ad63f94d0d06a5f4a1d3daa201940129112578a8b71f765e98e34d9",
+    "git_blob_if_committed": "9718b1098936b1f6019799aaea813564b94ee4b0"
+  },
+  "arithmetic_summary": {
+    "private_block_cases": 998,
+    "ratio_boundary_cases": 165,
+    "classification_cases": 216
+  },
+  "scope": "Exact local valuation and payment classification inside the strict ratio range and 4*c^2<p. The separate ratio-boundary theorem handles q>=2cp. Neither supplies simultaneous prime-pair endpoints or full-window divisibility.",
+  "no_inherited_conjecture_lemma_used": true,
+  "copied_prefix_statements_counted_as_new": false,
+  "new_source_kernel_checked": false,
+  "compiler_invoked": false,
+  "future_immutable_source_commit": null,
+  "github_mutations": false
+}

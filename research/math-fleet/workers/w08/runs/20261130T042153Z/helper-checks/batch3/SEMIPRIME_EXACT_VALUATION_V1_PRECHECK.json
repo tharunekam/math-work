@@ -1,0 +1,168 @@
+{
+  "status": "PASS: author mathematical/static/transport precheck; not compiled",
+  "source_sha256": "8b9c55cf2e3ccdd78c54f080453e5be96be88cdfbe24bb16da009fcf75ebc80b",
+  "guard_sha256": "6f72ca88b80ca5417d1deac95fc21b0f3b8134a2b252bac44e4ce6eea6f29ecd",
+  "proof_audit": {
+    "low_digit": "For b<p, floor(2b/p)<2<=p, so the factorial recurrence reduces valuation((2b)!) to floor(2b/p). Since b! has zero valuation, the central-binomial identity gives the exact floor.",
+    "two_blocks": "The shift has 2j<p, so it contributes no carry or correction. For cofactor Q=p*a+b, 2a+1<p makes both the top-binomial valuation and the correction valuation zero; only the middle digit b contributes.",
+    "large_prime_bound": "4c^2<p and c>=1 imply the units shift c-1 is below p/2. The ratio q<2cp gives floor(cq/p)<2c^2, hence2a+1<p.",
+    "larger_prime": "p<q gives floor(cp/q)<c, while q>4c^2 forces2d+1<q.",
+    "equivalence": "Each positive-valuation condition reduces exactly via Nat.le_div_iff_mul_le at a positive prime denominator. Non-strict residue thresholds avoid any parity assumption.",
+    "scope": "The explicit prime-size hypothesis is essential to this theorem; no alignment-height hypothesis is imported implicitly."
+  },
+  "sample_cases": [
+    {
+      "c": 1,
+      "p": 5,
+      "q": 7,
+      "N": 35,
+      "Vp": 0,
+      "Vq": 1,
+      "residue_formula_p": 0,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 1,
+      "p": 7,
+      "q": 11,
+      "N": 77,
+      "Vp": 1,
+      "Vq": 1,
+      "residue_formula_p": 1,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 2,
+      "p": 17,
+      "q": 19,
+      "N": 647,
+      "Vp": 0,
+      "Vq": 1,
+      "residue_formula_p": 0,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 2,
+      "p": 17,
+      "q": 23,
+      "N": 783,
+      "Vp": 1,
+      "Vq": 0,
+      "residue_formula_p": 1,
+      "residue_formula_q": 0
+    },
+    {
+      "c": 2,
+      "p": 17,
+      "q": 31,
+      "N": 1055,
+      "Vp": 1,
+      "Vq": 0,
+      "residue_formula_p": 1,
+      "residue_formula_q": 0
+    },
+    {
+      "c": 2,
+      "p": 17,
+      "q": 43,
+      "N": 1463,
+      "Vp": 0,
+      "Vq": 1,
+      "residue_formula_p": 0,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 2,
+      "p": 17,
+      "q": 61,
+      "N": 2075,
+      "Vp": 0,
+      "Vq": 1,
+      "residue_formula_p": 0,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 3,
+      "p": 37,
+      "q": 41,
+      "N": 4553,
+      "Vp": 0,
+      "Vq": 1,
+      "residue_formula_p": 0,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 3,
+      "p": 37,
+      "q": 53,
+      "N": 5885,
+      "Vp": 0,
+      "Vq": 0,
+      "residue_formula_p": 0,
+      "residue_formula_q": 0
+    },
+    {
+      "c": 3,
+      "p": 37,
+      "q": 71,
+      "N": 7883,
+      "Vp": 1,
+      "Vq": 1,
+      "residue_formula_p": 1,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 3,
+      "p": 37,
+      "q": 137,
+      "N": 15209,
+      "Vp": 0,
+      "Vq": 1,
+      "residue_formula_p": 0,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 5,
+      "p": 101,
+      "q": 127,
+      "N": 64139,
+      "Vp": 0,
+      "Vq": 1,
+      "residue_formula_p": 0,
+      "residue_formula_q": 1
+    },
+    {
+      "c": 5,
+      "p": 101,
+      "q": 149,
+      "N": 75249,
+      "Vp": 0,
+      "Vq": 0,
+      "residue_formula_p": 0,
+      "residue_formula_q": 0
+    },
+    {
+      "c": 5,
+      "p": 101,
+      "q": 197,
+      "N": 99489,
+      "Vp": 1,
+      "Vq": 1,
+      "residue_formula_p": 1,
+      "residue_formula_q": 1
+    }
+  ],
+  "negative_control": {
+    "c": 2,
+    "p": 5,
+    "q": 7,
+    "N": 71,
+    "violated_hypothesis": "4*c^2<p",
+    "actual_Vp": 2,
+    "truncated_residue_formula": 1
+  },
+  "selected_public_statements": 1,
+  "dependency_prefix_unchanged": true,
+  "compiler_invoked": false,
+  "actual_axiom_outputs_available": false
+}

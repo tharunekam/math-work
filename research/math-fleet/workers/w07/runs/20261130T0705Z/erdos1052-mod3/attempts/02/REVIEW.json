@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent-source-mathematics-reviewer",
+  "result": "PASS_SOURCE_MATHEMATICS_AND_SCOPE",
+  "repository": "tharunekam/open-math-agents",
+  "target": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1",
+  "proof": {
+    "file": "candidate.lean",
+    "bytes": 1345,
+    "sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
+    "git_blob": "52d8c15ab1f7f320cb2fb127ccc1b28553bc5f0c",
+    "theorem": "OMA.solution",
+    "type": "OMA.R_Erdos1052_erdos_1052_R2_H1_R3_H2_R2_H1_R1_H2_R3.H1",
+    "imports": [
+      "OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R3_H2_R2_H1_R1_H2_R3"
+    ]
+  },
+  "source": {
+    "commit": "8f25765fb90e6a449159638d3082a1cd62b03583",
+    "parent_path": "reductions/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.lean",
+    "parent_blob": "eafb101422076057818db4259acd1a3785e6e857",
+    "parent_local_copy": "sources/reduction.lean",
+    "statement": "∀ p e : ℕ, (p % 3 = 2 ∧ Odd e → 3 ∣ 1 + p ^ e) ∧ ((p % 3 = 1 ∨ (p % 3 = 2 ∧ Even e)) → ¬ 3 ∣ 1 + p ^ e)",
+    "latest_admitted_main": "56874291a02b0ae0984d9e390993087dd65f5ea4",
+    "unchanged_at_latest_main": true,
+    "parent_sha256": "1b4ba82a5fa3756a64fa03f7c796456609b8d5bdf388b84b7fff2804a71409f6"
+  },
+  "credit": {
+    "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H2.lean",
+    "git_blob": "ab8cabd9ac8480fdfa3430b654f4e2c8ba1a3811",
+    "source_credit": "@dogaozden",
+    "independently_fetched": true,
+    "local_copy": "sources/credited_H2.lean",
+    "scope": "The odd-exponent modular calculation is explicitly credited and reproduced from the existing sibling. No H2 theorem is imported or invoked; the candidate constructs the required H1 proof directly.",
+    "sha256": "cbe4b2d7a7b89e6b8157c7ed3d8bd333bd032850f1a9670c5439e3a9bc7017ce"
+  },
+  "checks": [
+    {
+      "id": "actual_candidate_bytes",
+      "pass": true,
+      "evidence": "Read the frozen actual file; SHA256, byte count and Git blob match the author handoff."
+    },
+    {
+      "id": "exact_parent_bytes",
+      "pass": true,
+      "evidence": "Parent source was independently fetched by immutable repository ref and its actual Git blob recomputed."
+    },
+    {
+      "id": "exact_type",
+      "pass": true,
+      "evidence": "Single theorem OMA.solution has the precise registered namespace/H1 type; no statement restatement or weakening."
+    },
+    {
+      "id": "exact_import",
+      "pass": true,
+      "evidence": "Single import is the exact registered reduction module."
+    },
+    {
+      "id": "all_natural_bases_and_exponents",
+      "pass": true,
+      "evidence": "intro p e introduces arbitrary naturals; no primality, positivity or nonzero premise is added."
+    },
+    {
+      "id": "full_conjunction",
+      "pass": true,
+      "evidence": "constructor proves both the odd-exponent divisibility implication and the disjunctive nondivisibility implication."
+    },
+    {
+      "id": "odd_square_residue",
+      "pass": true,
+      "evidence": "Nat.pow_mod with p mod 3 = 2 yields p^2 mod 3 = 1."
+    },
+    {
+      "id": "odd_even_power_residue",
+      "pass": true,
+      "evidence": "pow_mul rewrites p^(2*k) as (p^2)^k, giving residue 1 for all k including zero."
+    },
+    {
+      "id": "odd_successor_residue",
+      "pass": true,
+      "evidence": "pow_succ and Nat.mul_mod give p^(2*k+1) mod 3 = 2; after the Odd witness rewrite, omega gives residue zero for 1+p^e and Nat.dvd_of_mod_eq_zero concludes divisibility."
+    },
+    {
+      "id": "residue_one_case",
+      "pass": true,
+      "evidence": "For p mod 3 = 1, Nat.pow_mod and one_pow give p^e mod 3 = 1 for arbitrary e; this contradicts the residue-zero consequence of assumed divisibility."
+    },
+    {
+      "id": "even_witness",
+      "pass": true,
+      "evidence": "The Even witness supplies e=k+k. omega derives exactly e=2*k; no positivity assumption is needed."
+    },
+    {
+      "id": "even_case",
+      "pass": true,
+      "evidence": "For p mod 3 = 2 and even e, the same square/power calculation yields p^e mod 3 = 1; rewriting e in hzero exposes the contradiction."
+    },
+    {
+      "id": "exponent_zero",
+      "pass": true,
+      "evidence": "e=0 is covered by both applicable nondivisibility branches: p^0=1, so 1+p^0=2. The odd branch cannot be entered."
+    },
+    {
+      "id": "base_zero",
+      "pass": true,
+      "evidence": "For p=0, neither p mod 3 = 1 nor p mod 3 = 2 holds, so the required implications are vacuous without adding a restriction."
+    },
+    {
+      "id": "trusted_proof_style",
+      "pass": true,
+      "evidence": "Only ordinary theorem tactics/rules appear: intro, constructor, rintro, rcases, have, rw, norm_num, omega, exact and standard arithmetic lemmas."
+    },
+    {
+      "id": "no_new_axioms_or_bypasses",
+      "pass": true,
+      "evidence": "The candidate adds no axiom, sorry, admit, native_decide, custom elaborator, unsafe declaration, or shadowed target."
+    },
+    {
+      "id": "no_parent_or_sibling_theorem_call",
+      "pass": true,
+      "evidence": "No reduction main, parent conjecture, H2 theorem or H4 assumption is used. H1 itself is plain natural arithmetic."
+    },
+    {
+      "id": "honest_credit",
+      "pass": true,
+      "evidence": "The credited sibling was read independently; its modular chain and credit match the candidate comment."
+    },
+    {
+      "id": "closure_scope",
+      "pass": true,
+      "evidence": "The registered reduction still requires H4 after H1 is supplied. This is an exact reduction-step formalization, not a solution of the unitary-perfect-number conjecture."
+    },
+    {
+      "id": "exact_six_block_delta",
+      "pass": true,
+      "evidence": "The entire v2 file equals the deterministic replacement of the six rw/newline/norm_num pairs in frozen v1; there are no other byte changes."
+    },
+    {
+      "id": "no_standalone_normalization_after_closed_rewrite",
+      "pass": true,
+      "evidence": "All six pairs use the same <;> composition present in the independently read accepted H2 sibling."
+    },
+    {
+      "id": "failed_attempt_explicitly_separate",
+      "pass": true,
+      "evidence": "The actual rejected run and its sorryAx-containing report are preserved in prior_attempt; no v1 acceptance is inherited."
+    }
+  ],
+  "runtime": {
+    "status": "PENDING_NEW_V2_HOSTED_RUN",
+    "compiled_in_this_review": false,
+    "allowed_axiom_audit": "PENDING",
+    "official_checker": "PENDING",
+    "note": "The v1 run failed. The revised source must pass its own new full hosted check, exact root-qualified target guard and actual axiom audit."
+  },
+  "admission_report": "../../erdos1052_fallback/ADMISSION.json",
+  "remote_mutations_performed": false,
+  "admission_sha256": "e16694d3a4ef2b53c65b6e9113ea80f86b415f9dfb71b7d6d97b095679ef7a31",
+  "check_count": 22,
+  "revision": 2,
+  "prior_attempt": {
+    "source_commit": "5e3c875119443bd1e3ba217b15247c4d7b1c6185",
+    "proof_sha256": "e29e2a62669165159e29c5d45f6166f202debc48dece422af9b9290937bfd52b",
+    "run_id": 46373841169,
+    "result": "rejected",
+    "actual_checker_exit": 1,
+    "actual_proof_exit": 1,
+    "actual_axiom_report": "'OMA.solution' depends on axioms: [propext, sorryAx, Quot.sound]",
+    "actual_compiler_errors": [
+      {
+        "column": 6,
+        "line": 16,
+        "message": "No goals to be solved"
+      },
+      {
+        "column": 6,
+        "line": 22,
+        "message": "No goals to be solved"
+      },
+      {
+        "column": 8,
+        "line": 35,
+        "message": "No goals to be solved"
+      }
+    ],
+    "independent_artifact_review_sha256": "91d0d3ebb985892bcd3e98dacb1aee6d38610173d870f8076dcc2816a4a69907",
+    "artifact_sha256": "8eaec169bfe9fb3f6702e2afa452008056c3f1dd2d455ee50fca33e2078bfe1c"
+  },
+  "delta": {
+    "only_change": "All six consecutive rw / norm_num calculation blocks use rw [...] <;> norm_num.",
+    "exact_expected_text_transformation_verified": true,
+    "six_calculation_blocks": 6,
+    "statement_import_credit_and_other_tactics_unchanged": true,
+    "new_standalone_norm_num_count": 0,
+    "why_it_addresses_observed_failure": "The combinator applies norm_num only to goals remaining after rw; if rw already closes a goal, no follow-on tactic is attempted.",
+    "earlier_review_limit": "The v1 source/math review did not detect the separate-tactic sequencing issue. Actual hosted compilation rejected v1, which is not accepted or reused as an accepted artifact."
+  }
+}

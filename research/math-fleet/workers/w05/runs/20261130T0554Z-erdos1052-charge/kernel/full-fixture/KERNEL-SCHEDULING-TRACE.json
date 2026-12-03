@@ -1,0 +1,169 @@
+{
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "candidate_sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+  "examined_source_pattern": "55 private theorem proofs using decide +kernel, linked to proof-carrying anchor structures",
+  "ordinary_constant_reference": "The theorem signature is published before its proof body. A bare proof constant is atomic for nested-proof abstraction. Type inference reads the constant signature. The numeric lookup projects data fields and never evaluates the stored proof.",
+  "kernel_order": "A fresh decide +kernel proof executes an auxiliary theorem check synchronously within its elaboration task. The native environment add forces the predecessor checked environment. The order therefore serializes these expensive additions in one file, including consecutive dependency-free, proof-free propositions. Additional Lean workers may overlap import, elaboration or bookkeeping.",
+  "consequence": "Moving cache data definitions before the 55 mathematical proofs gives no source-supported path to simultaneous kernel reduction for the 55 unchanged propositions. Changing order may change smaller elaboration and locality costs. No candidate source was changed.",
+  "pinned_source": {
+    "Lean/Elab/MutualDef.lean": {
+      "sha256": "73a278e79b6fa2a355c3076c40eec8f0cd607c8b68f21e1fa344b56d14e6c3b9",
+      "lines": [
+        [
+          1236,
+          1243
+        ],
+        [
+          1298,
+          1298
+        ],
+        [
+          1313,
+          1334
+        ]
+      ],
+      "source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/MutualDef.lean"
+    },
+    "Lean/Elab/Term/TermElabM.lean": {
+      "sha256": "e5ecc7a278fc1aeeb574ca844de6dd6e40a2b379bea487ac2117c0778d4758ff",
+      "lines": [
+        [
+          2127,
+          2136
+        ]
+      ],
+      "source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Term/TermElabM.lean"
+    },
+    "Lean/Meta/InferType.lean": {
+      "sha256": "ed92098c36a75443312d2d474b4ad7a5c12434cd78bf1a7453e91c876880859e",
+      "lines": [
+        [
+          121,
+          125
+        ]
+      ],
+      "source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/InferType.lean"
+    },
+    "Lean/Meta/AbstractNestedProofs.lean": {
+      "sha256": "0c15c160c399770e90c209bfd23944855dd888811ab7cf4aa0a3e81ec7bf92df",
+      "lines": [
+        [
+          72,
+          77
+        ]
+      ],
+      "source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/AbstractNestedProofs.lean"
+    },
+    "Lean/Elab/Tactic/Decide.lean": {
+      "sha256": "99e84ce67778157e77d7261aa25b64ed72da16e9d1f60031cf2aa26f5ea6ee68",
+      "lines": [
+        [
+          89,
+          103
+        ],
+        [
+          105,
+          118
+        ]
+      ],
+      "source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/Tactic/Decide.lean"
+    },
+    "Lean/Meta/Tactic/AuxLemma.lean": {
+      "sha256": "a48e1a8c42503bf86f0edc9682ab95eb628f6f5608fcb3a3a80abb9b8e6c3c88",
+      "lines": [
+        [
+          33,
+          43
+        ],
+        [
+          47,
+          70
+        ]
+      ],
+      "source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Meta/Tactic/AuxLemma.lean"
+    },
+    "Lean/AddDecl.lean": {
+      "sha256": "7e6e74107d8f0116dff7cde2de3e60ed556bbab3ca56309311ea90dfc931bd40",
+      "lines": [
+        [
+          151,
+          188
+        ]
+      ],
+      "source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/AddDecl.lean"
+    },
+    "Lean/Environment.lean": {
+      "sha256": "ee364e4788ce0560c87f621eeb3c4c3dfec62e8db4e15e099fd80e6adc533b86",
+      "lines": [
+        [
+          34,
+          73
+        ],
+        [
+          649,
+          650
+        ],
+        [
+          687,
+          710
+        ],
+        [
+          829,
+          842
+        ],
+        [
+          915,
+          919
+        ],
+        [
+          1017,
+          1069
+        ],
+        [
+          1122,
+          1136
+        ],
+        [
+          2593,
+          2615
+        ]
+      ],
+      "source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Environment.lean"
+    }
+  },
+  "cpp_bridge": {
+    "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/library/elab_environment.cpp",
+    "git_blob": "7d2814eed315f628f4f4dd6858662b7954fecde0",
+    "lines": [
+      [
+        22,
+        34
+      ],
+      [
+        43,
+        45
+      ]
+    ]
+  },
+  "kernel_projection": {
+    "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/kernel/type_checker.cpp",
+    "lines": [
+      [
+        420,
+        453
+      ]
+    ]
+  },
+  "one_sample_projection": {
+    "legacy_calibration_seconds": 81.1,
+    "new_fastlog_calibration_kernel_seconds": 79.4,
+    "rescaled_serial_kernel_seconds_range": [
+      2926.2,
+      3059.2
+    ],
+    "actual_import_observed_seconds": 100,
+    "full_outcome": "pending; calibration projection is not a full-run measurement"
+  },
+  "official_import_constraint": "Unmodified lint.py lines350\u2013359 requires the prescribed first import and allows only Mathlib modules as extra imports.",
+  "diagnostic_actions": "Read-only source inspection. No Lean command executed and no publication or claim."
+}

@@ -1,0 +1,48 @@
+{
+  "actual_A343411_artifact_audited": false,
+  "actual_A352632_artifact_audited": false,
+  "auditor_bytes": 17004,
+  "auditor_executed": false,
+  "auditor_sha256": "fab8f2b5f78180c4a677bb427ed5df8ac62522b96af8d0e26cedf89f57619857",
+  "cached_actual_api_compatibility": {
+    "artifact_workflow_run_run_attempt_not_required": true,
+    "job_run_attempt_present_in_original_authenticated_A343387_response": true
+  },
+  "initial_auditor_sha256": "40e7e70fe5a14154413f1255a5d99793b1f15a574826d5dada89537bd360c1b0",
+  "lean_run_performed": false,
+  "material_findings_remaining": [],
+  "metadata_authentication_boundary": "Expected metadata must be authentically retrieved by the controller through its GitHub connector; the local audit binds supplied trusted observations and does not authenticate arbitrary JSON by itself.",
+  "preserved_checks": [
+    "fixed two-target scope",
+    "separate source S and workflow W",
+    "completed successful run and job with matching run attempt",
+    "artifact id/name/run/head/size/digest binding",
+    "all exact source/request SHA256 and Git blobs",
+    "mapped reduction and original target lint",
+    "exact root-qualified guard and compiled submission",
+    "actual zero exits and complete allowed-axiom report",
+    "frozen checker/verifier/logger/catalog/manifest/compiler/dependency pins",
+    "safe unique ZIP member paths and complete checksums",
+    "no untrusted payload code execution",
+    "cache-hit omission of elan-init.sh allowed; exact hash required if present"
+  ],
+  "readme_sha256": "1165cc11976b2b51b94451fba849f152e229cf407aa4809c6d3975234cbe866d",
+  "remote_calls_performed": false,
+  "repair_diff_sha256": "c7f618e751d3eb95bc4fdba104763b8dd5b9ae741845514ae6e9c98e38ecebf1",
+  "resolved_findings": [
+    {
+      "id": "zip_reopen_breaks_verified_bytes_binding",
+      "resolution": "ZIP parsing consumes io.BytesIO(archive), where archive is the same immutable byte string whose size and authenticated digest were checked. Expected JSON is parsed and hashed from one retained expected_raw value."
+    },
+    {
+      "id": "nonexclusive_output_directory_claim",
+      "resolution": "After validation, mkdir(parents=True, exist_ok=False) atomically claims a new output directory. Any existing output is rejected before payload writes."
+    }
+  ],
+  "reverse_repair_reproduces_original_exact_hash": true,
+  "schema_version": 1,
+  "scope": "Static review of the exact original source plus its narrow repair diff; no execution of auditor or synthetic artifacts.",
+  "synthetic_tests_run": false,
+  "template_sha256": "e46188f41bcb3ed3a67cf8889e15b8dcb62b2ca0b3a2b9d211cef330350d166e",
+  "verdict": "pass_static_review"
+}

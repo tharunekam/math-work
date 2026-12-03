@@ -1,0 +1,68 @@
+{
+  "outcome": "Preflight passed for the staged read-only hosted diagnostic. No job or local Lean process was launched by this review.",
+  "workflow_sha256": "80141d1300efd8c1bfd2c89882de47b326aeb8cbaa00d3416a09c3ab22a67952",
+  "runner_sha256": "f9a2ceb4d22f04da6bc0573269809268e3d02f7422d2829543077ffcb14db49d",
+  "manifest_sha256": "cfd186f0d4158a057246a7c893de83a06fd802b2495fc1e169e232ccf53af660",
+  "setup_sha256": "1d944ed3d54b6ff2540d7ec820093adabbc572580e643d0f0e2366f97312a948",
+  "setup_prior_fork_commit": "2ba6683aebd81582744e2661d31dcabba4070193",
+  "original_setup_sha256": "d3d13049562831e9ce1cb8836c291a82e94c2266c33ba97c6439e519ff152b4d",
+  "exact_source_sha256": "f69d741959ba4cb9386af0314f1d31f924ff803773443a79f3c00b0115e7812b",
+  "fixture_sha256": "1d92f33af1725a1bfc51b7e441d97ffcd4fb8e2a08f2c265fb3efc5ab37fd473",
+  "job": {
+    "repository": "tharunekam/open-math-agents",
+    "push_branch": "research/math-fleet/w05",
+    "permissions": {
+      "contents": "read"
+    },
+    "job_timeout_minutes": 60,
+    "persist_checkout_credentials": false,
+    "setup_scope": "Only the destination/branch checks differ from the established pinned setup script. The runtime receives formal-conjectures and Mathlib commit checks and the Lean version/commit check."
+  },
+  "stages": [
+    {
+      "name": "generic",
+      "source_sha256": "26e60e886caa9e09fe7886740eec32caf1efc01462fbf016f715323c5e6c4f14",
+      "bytes": 405378,
+      "threads": 1,
+      "timeout_seconds": 300,
+      "printed_axiom_names": [
+        "chargeFastLog2_eq",
+        "checkFoldedGroups_sound",
+        "scanChildren_sound",
+        "checkLocalNat_to_pruned",
+        "replayChargeListForced_sound",
+        "lookupChargeAnchor_entry",
+        "lookupChargeAnchor_sound",
+        "replayChargeListContinuation_sound",
+        "replayCachedChargeStep_direct",
+        "replayWithCache_empty",
+        "replayWithCache_sound",
+        "targetOfSupported"
+      ]
+    },
+    {
+      "name": "calibration544",
+      "source_sha256": "479a61102b345c4be94b7d714090ac59de466221da3d2f1adfbeba39f9e6a465",
+      "bytes": 405416,
+      "threads": 1,
+      "timeout_seconds": 300,
+      "printed_axiom_names": [
+        "calibration544_supported"
+      ]
+    },
+    {
+      "name": "full_fixture",
+      "source_sha256": "1d92f33af1725a1bfc51b7e441d97ffcd4fb8e2a08f2c265fb3efc5ab37fd473",
+      "bytes": 434714,
+      "threads": 2,
+      "timeout_seconds": 1800,
+      "printed_axiom_names": [
+        "OMA.solution"
+      ]
+    }
+  ],
+  "source_and_evidence": "All five manifest input triples matched the actual staged bytes. The generic source matches every non-audit declaration in the pinned generic cache fixture. The calibration preserves exact state and both cursors. The full fixture is the previously independently reviewed copied H2 source. The parser matched the real multiline private-name Lean output and rejects missing names, duplicate names and a disallowed axiom.",
+  "exact_import_compiled": false,
+  "official_checker_attempted": false,
+  "hosted_run_result": null
+}
