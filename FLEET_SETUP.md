@@ -36,11 +36,25 @@
 
 > Resume your assigned worker. Save research, candidate Lean files, and checker receipts on your `research/math-fleet/wNN` branch in `tharunekam/math-work`. [Fleet startup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md#start-or-resume-a-fleet-worker)
 >
-> When the official Lean checker accepts a candidate and the target is still available, put the submission files on a clean batch branch based on `lefttosolve2/open-math-agents:main`. Push the branch to `tharunekam/open-math-agents` and open a `[batch]` PR targeting `lefttosolve2/open-math-agents:main`.
->
-> In a connector-only session, save the exact target, proof file, prerequisite, and checker receipt for a publisher using the GitHub CLI as `tharunekam`. After an ambiguous submission response, reconcile the exact fork head and existing upstream PRs before retrying. Record the proof as merged when it lands on upstream main.
+> Send checked work to the automatic publisher from your `math-work` worker branch. If you already own a publication intent or upstream PR, follow that submission through the normal fleet process. The PR source is `tharunekam/open-math-agents` and the destination is `lefttosolve2/open-math-agents:main`.
 
-The shared repository accepts connector writes. Use the archived batch handoff while GitHub returns HTTP 502 on upstream PR creation. [Worker startup links](#start-or-resume-a-fleet-worker) · [Batch publishing handoff](verification/oma-recovery-20261203#resume-the-upstream-submissions)
+The shared repository accepts connector writes. Use the published handoff when a proof is ready for the automatic publisher. [Worker startup links](#start-or-resume-a-fleet-worker) · [Batch publishing handoff](verification/oma-recovery-20261203#resume-the-upstream-submissions)
+
+## Automatic publication
+
+1. Keep the exact Lean source and the raw official verdict under the same `research/math-fleet/workers/wNN/runs/<run>/` directory on your worker branch. Record `official_checked` with the proof hash, an immutable `math-work` verdict link, and the independent review.
+2. To hand off publication, add `publisher-ready.json` at the run directory root. Set `path` to the official `proofs/<exact-target>.lean` path and `sha256` to the checked Lean file's SHA-256. Finish or release the target from your lease. Treat the marker as a transfer of publication responsibility to the publisher. Continue using the fleet's publication intent and reconciliation procedure for any submission you already started.
+3. The publisher takes released, marked handoffs and preserves the normal checks and ordering for `lefttosolve2/open-math-agents:main`. Worker branches and upstream PRs remain available for research or status tracking.
+
+The publisher confirms exact fork heads, checks upstream and Left to Solve's filing order, and re-runs the official checker on new handoffs. It checks live ownership and existing PRs before publishing. For a timed-out request, it looks up the PR before retrying. The local status shows prior PRs, pending batches, and the count of exact archived files found on canonical main.
+
+The macOS publisher runs every 30 minutes under the signed-in local account. It resumes the two archived batches and reads new verified worker handoffs. GitHub write failures back off for later attempts, and a failed priority lookup delays publication until the lookup works. The upstream project runs its normal checks and merges eligible results. [Proof archive](verification/oma-recovery-20261203) · [Apple LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
+
+```sh
+python3 tools/oma_publish.py --status
+```
+
+The local state, verdicts, and log are in `~/Library/Application Support/math-work-publisher`. Run `python3 tools/oma_publish.py --dry-run` to inspect the queue and `python3 tools/oma_publish.py --install` to install or update the LaunchAgent.
 
 ## Start or resume a fleet worker
 
