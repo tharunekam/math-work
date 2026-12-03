@@ -17,22 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T16:23:17.137223Z",
-      "op": "heartbeat",
-      "revision": 1398,
-      "run_id": "w10-180210011b6a-20261203T1455Z-new-math",
-      "target": "oeis-a214294",
-      "worker": "w10"
-    },
-    {
-      "at": "2026-12-03T16:24:36Z",
-      "op": "heartbeat",
-      "revision": 1399,
-      "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
-      "target": "oeis-a113917.R1.H2.R1.H1",
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-03T16:24:55Z",
       "op": "heartbeat",
       "revision": 1400,
@@ -815,9 +799,25 @@
       "run_id": "w06-20261203T2204Z-publication-resume",
       "target": "mo-485909",
       "worker": "w06"
+    },
+    {
+      "at": "2026-12-03T22:27:15.484176Z",
+      "op": "acquire",
+      "revision": 1498,
+      "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
+      "target": "mo-341854",
+      "worker": "w10"
+    },
+    {
+      "at": "2026-12-03T22:27:15.487053Z",
+      "op": "authorize_publish",
+      "revision": 1499,
+      "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
+      "target": "mo-341854",
+      "worker": "w10"
     }
   ],
-  "revision": 1497,
+  "revision": 1499,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3366,37 +3366,30 @@
       }
     },
     "mo-341854": {
-      "generation": 3,
-      "lease": null,
+      "generation": 4,
+      "lease": {
+        "expires_at": "2026-12-03T23:57:15.484176Z",
+        "heartbeat_at": "2026-12-03T22:27:15.484176Z",
+        "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
+        "started_at": "2026-12-03T22:27:15.484176Z",
+        "target": "mo-341854",
+        "target_generation": 4,
+        "worker": "w10",
+        "worker_generation": 17
+      },
       "publish_intent": {
         "branch": "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
-        "expires_at": "2026-12-02T03:03:04.928509Z",
-        "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
-        "nonce": "mo341854-full-proof-20261202T0253Z-e1a6d5dc",
+        "expires_at": "2026-12-03T22:37:15.487053Z",
+        "head_sha": "67a0d8a2ad041598284671e9e815b16821185c24",
+        "nonce": "08dc224cf283102437d4802514f96781",
         "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
-        "reconciliation": {
-          "branch": "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
-          "checked_at": "2026-12-03T13:51:42Z",
-          "complete": true,
-          "matching_pr_count": 1,
-          "source_urls": [
-            "https://api.github.com/repos/tharunekam/open-math-agents/git/ref/heads/math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
-            "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls?state=all&head=tharunekam%3Amath-fleet%2Fproof%2F275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b&per_page=100"
-          ],
-          "submission": {
-            "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
-            "path": "proofs/mo-341854.lean",
-            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
-            "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
-          }
-        },
-        "repair_pr_url": null,
-        "run_id": "interactive-w10-20261202T023959Z-mo341854",
-        "state": "reconciled_existing",
+        "repair_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+        "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
+        "state": "authorized",
         "target": "mo-341854",
-        "target_generation": 1,
+        "target_generation": 4,
         "worker": "w10",
-        "worker_generation": 10
+        "worker_generation": 17
       },
       "record": {
         "evidence": {
@@ -5505,16 +5498,7 @@
     },
     "oeis-a214294": {
       "generation": 1,
-      "lease": {
-        "expires_at": "2026-12-03T18:28:58.282650Z",
-        "heartbeat_at": "2026-12-03T16:58:58.282650Z",
-        "run_id": "w10-180210011b6a-20261203T1455Z-new-math",
-        "started_at": "2026-12-03T14:56:12.501238Z",
-        "target": "oeis-a214294",
-        "target_generation": 1,
-        "worker": "w10",
-        "worker_generation": 16
-      },
+      "lease": null,
       "publish_intent": null,
       "record": null
     },
@@ -7872,7 +7856,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T22:27:09.281162Z",
+  "updated_at": "2026-12-03T22:27:15.487053Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -7975,14 +7959,14 @@
       }
     },
     "w10": {
-      "generation": 16,
+      "generation": 17,
       "lease": {
-        "expires_at": "2026-12-03T18:28:58.282650Z",
-        "heartbeat_at": "2026-12-03T16:58:58.282650Z",
-        "run_id": "w10-180210011b6a-20261203T1455Z-new-math",
-        "started_at": "2026-12-03T14:56:12.501238Z",
-        "target": "oeis-a214294",
-        "worker_generation": 16
+        "expires_at": "2026-12-03T23:57:15.484176Z",
+        "heartbeat_at": "2026-12-03T22:27:15.484176Z",
+        "run_id": "w10-20261203-pr177886-approved-repair-a9997eb668",
+        "started_at": "2026-12-03T22:27:15.484176Z",
+        "target": "mo-341854",
+        "worker_generation": 17
       }
     }
   }
