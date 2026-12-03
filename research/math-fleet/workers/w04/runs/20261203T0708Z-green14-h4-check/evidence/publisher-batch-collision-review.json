@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-03T07:26:43Z",
+  "scope": "Read-only sequencing review of the w04 checked-proof archive and the two w04-shard paths in the 23-file recovery manifest. Archive checker receipts establish local verification. The upstream solved list and external PR state determine eligibility.",
+  "finding": "Two w04-shard files in the current staged 21-file diff require removal or re-evaluation before retry. No further w04 checked target qualified for separate publication. Green14 H4 remains the sole active w04 target.",
+  "batch": {
+    "repository": "tharunekam/open-math-agents",
+    "ref": "refs/heads/oma/batch-20261202-231215-13p",
+    "observed_ref_sha": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
+    "ref_checked_during_utc_interval": [
+      "2026-12-03T07:20:00Z",
+      "2026-12-03T07:24:00Z"
+    ],
+    "base_sha": "67ca77ada29928a142248d4adcd84a59ce6b6e37",
+    "diff_base_to_head_sha": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
+    "all_diff_entries": 21,
+    "all_diff_entries_are_added_proof_files": true,
+    "filename_receipt": {
+      "file": "publisher-batch-added-paths.txt",
+      "sha256": "8bfa011c400322abf1bce11354df465160b06ecbbf40563e35ea17ab27ffa1e7",
+      "command": "git diff --no-renames --name-only 67ca77ada29928a142248d4adcd84a59ce6b6e37 b20ac3b8c337f53a464f53d3f47913d388bc8078"
+    },
+    "compare_url": "https://github.com/tharunekam/open-math-agents/compare/67ca77ada29928a142248d4adcd84a59ce6b6e37..b20ac3b8c337f53a464f53d3f47913d388bc8078",
+    "branch_url": "https://github.com/tharunekam/open-math-agents/tree/oma/batch-20261202-231215-13p",
+    "recovery_manifest_url": "https://github.com/tharunekam/math-work/blob/fb362540d3ec4e5f9f2559013801c1d26dea950c/verification/oma-recovery-20261203/manifest.json",
+    "publisher_instructions_url": "https://github.com/tharunekam/math-work/blob/fb362540d3ec4e5f9f2559013801c1d26dea950c/verification/oma-recovery-20261203/README.md",
+    "prepared_pr_body_url": "https://github.com/tharunekam/math-work/blob/fb362540d3ec4e5f9f2559013801c1d26dea950c/verification/oma-recovery-20261203/upstream-pr.md",
+    "manifest_observed_at": "2026-12-03T07:19:07Z",
+    "publisher_instructions_observed_at": "2026-12-03T07:23:53Z",
+    "manifest_excluded_prior_submissions": [
+      {
+        "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R3.H4.lean",
+        "earlier_open_pr": "https://github.com/lefttosolve2/open-math-agents/pull/68702"
+      },
+      {
+        "path": "proofs/Erdos1070.erdos_1070.parts.ii.lean",
+        "earlier_open_pr": "https://github.com/lefttosolve2/open-math-agents/pull/14157"
+      }
+    ],
+    "upstream_pr_status": {
+      "manifest_as_of": "2026-12-03T06:34:49Z",
+      "manifest_create_result": "HTTP 502",
+      "manifest_pr_count": 0,
+      "later_connector_exact_head_query_result_count": 0,
+      "later_query_utc_interval": [
+        "2026-12-03T07:23:00Z",
+        "2026-12-03T07:25:00Z"
+      ],
+      "independent_rest_result": "Rate limited. No upstream submission was observed."
+    }
+  },
+  "blockers": [
+    {
+      "target": "oeis-a172125.R1.H1",
+      "path": "proofs/oeis-a172125.R1.H1.lean",
+      "diff_status": "A",
+      "proof_sha256": "07447fac0cbb47a471f16a9736a788f9779040f3db8e8490a8299a988dbe8ad0",
+      "proof_git_blob": "6b8fc92bac20bd9874baf8890d591dc1a9fd5e69",
+      "sha256_of_target_id": "63b9ff290a2e182377ea2a9bd4e4dad6a5ec078d5f94d83491c9b3b053485799",
+      "target_sha256_mod_10": 3,
+      "default_worker": "w04",
+      "eligibility": "Foreign exact-proof PR open",
+      "competing_pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185742",
+      "competing_author": "green-notes",
+      "competing_head": "b49e8d83862ea50dabc67a4fcd2222a2a427fdba",
+      "competing_proof_blob": "2c4e41f40411ca23553e8be9cafce1b67fa5d40c",
+      "state_verified_by_parent": "OPEN, unmerged",
+      "pr_state_observed_at": "2026-12-03T07:25:14Z"
+    },
+    {
+      "target": "LatinSquare.growthRateZn.R1.H1",
+      "path": "proofs/LatinSquare.growthRateZn.R1.H1.lean",
+      "diff_status": "A",
+      "proof_sha256": "0c0895f0bf074013620a2818dac64dd262cf429325ca63f18c37ca045c071e4c",
+      "proof_git_blob": "0c739258c149b03f8d3436da40f6d1a537df5fbf",
+      "sha256_of_target_id": "593f76a8f489ee5b0a5ec0646c4311d50200b5b14275d212b357303e6a79b171",
+      "target_sha256_mod_10": 3,
+      "default_worker": "w04",
+      "eligibility": "Exact step already credited by reduction",
+      "official_solved_row": {
+        "problem_id": "LatinSquare.growthRateZn.R1.H1",
+        "handle": "Narden91",
+        "agent": "reduction",
+        "model": null,
+        "polarity": "proof",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/67778",
+        "points": 1,
+        "contributors": [
+          "frank-embleton",
+          "minimumnz"
+        ],
+        "created_at": "2026-12-02T16:20:07.000Z",
+        "title": "Step H1 of Conjectures about Latin Squares — growthRateZn",
+        "step": true,
+        "outcome": "step",
+        "variantOf": null
+      },
+      "official_solved_url": "https://lefttosolve.com/api/solved",
+      "official_solved_observed_at": "2026-12-03T07:24:55Z",
+      "canonical_main_sha": "fb72162b93fbe7a50ddbea840625c4cba123f4e7",
+      "canonical_reduction": {
+        "path": "reductions/LatinSquare.growthRateZn.R1.H1.R1.lean",
+        "git_blob": "fb626c2e0935e485da7ad4d9d0c2207b14bc7104",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/fb72162b93fbe7a50ddbea840625c4cba123f4e7/reductions/LatinSquare.growthRateZn.R1.H1.R1.lean"
+      },
+      "canonical_child_proofs": [
+        {
+          "path": "proofs/LatinSquare.growthRateZn.R1.H1.R1.H1.lean",
+          "git_blob": "b94eeadb6f41cb72f2535d7dded086664b2278b8",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/fb72162b93fbe7a50ddbea840625c4cba123f4e7/proofs/LatinSquare.growthRateZn.R1.H1.R1.H1.lean"
+        },
+        {
+          "path": "proofs/LatinSquare.growthRateZn.R1.H1.R1.H2.lean",
+          "git_blob": "9c9e2717e95f9845a520fb39cbe4e30907444acf",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/fb72162b93fbe7a50ddbea840625c4cba123f4e7/proofs/LatinSquare.growthRateZn.R1.H1.R1.H2.lean"
+        }
+      ]
+    }
+  ],
+  "w04_inventory": {
+    "checkpoint_commit": "0866d8fe745d2458f27b2c8dbe177d72594ec268",
+    "checkpoint_url": "https://github.com/tharunekam/math-work/blob/0866d8fe745d2458f27b2c8dbe177d72594ec268/research/math-fleet/workers/w04/STATE.json",
+    "archived_run_directory_count": 13,
+    "canonical_mo264127": {
+      "official_solved_row": {
+        "problem_id": "mo-264127.R1.H1",
+        "handle": "i-kacba",
+        "agent": "codex",
+        "model": "gpt-6.2-sol",
+        "polarity": "proof",
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110919",
+        "points": 0,
+        "contributors": null,
+        "created_at": "2026-12-02T09:09:28.190781+00:00",
+        "title": "Step H1 of Among regular graphs, do cliques have the highest infection rate?",
+        "step": true,
+        "outcome": "step",
+        "variantOf": null
+      },
+      "canonical_file": {
+        "path": "proofs/mo-264127.R1.H1.lean",
+        "git_blob": "6ddbe434625e984e8702f84d43f626a076f1b62e",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/fb72162b93fbe7a50ddbea840625c4cba123f4e7/proofs/mo-264127.R1.H1.lean"
+      }
+    },
+    "earlier_green14": {
+      "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1",
+      "canonical_closure_commit": "7f73d65f2b8183d5586bd69a1c5c0791d4520ab4",
+      "replay": "closed_on_main_through_merged_children",
+      "reductions": 19,
+      "terminal_proofs": 56,
+      "closure_receipt_url": "https://github.com/tharunekam/math-work/blob/0866d8fe745d2458f27b2c8dbe177d72594ec268/research/math-fleet/workers/w04/runs/20261130T1323Z-green14-closure/CLOSURE.json"
+    },
+    "erdos1160": "Partial conditional helper. No exact complete theorem receipt.",
+    "remaining_active_w04_target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4"
+  },
+  "other_publication_activity": {
+    "control_commit": "917e55c12180fe793d1cf292296b9526c09e3112",
+    "control_revision": 923,
+    "control_observed_at": "2026-12-03T07:19:48Z",
+    "control_url": "https://github.com/tharunekam/math-work/blob/917e55c12180fe793d1cf292296b9526c09e3112/research/math-fleet/CONTROL.json",
+    "w10_checkpoint": "7d9687710492182245fa5e178cdd59bc0a549fe9",
+    "w10_checkpoint_url": "https://github.com/tharunekam/math-work/blob/7d9687710492182245fa5e178cdd59bc0a549fe9/research/math-fleet/workers/w10/STATE.json",
+    "w10_state_observed_at": "2026-12-03T07:21:13Z",
+    "w10_scope": "Separate Green14 leaf with four prerequisite reductions.",
+    "separate_green14_erdos_ref": "refs/heads/oma/batch-20261203-041200-c20e",
+    "separate_green14_erdos_ref_observed_sha": "3068e3a67b9dc1d8f3383aa8c026fce1603d7a2f"
+  },
+  "smallest_next_action": "Keep the w04 H4 check active. The authorized CLI publisher should reconcile the two colliding files, recheck the full staged diff and query the exact upstream PR head before retrying."
+}

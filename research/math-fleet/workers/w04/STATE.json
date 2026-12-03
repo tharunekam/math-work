@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-12-03T07:11:50Z",
+  "updated_at": "2026-12-03T07:27:52Z",
   "status": "official_checker_running",
   "active_run": {
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
@@ -11,7 +11,7 @@
     "worker": "w04",
     "target_generation": 4,
     "target_acquisition_commit": "7555c1c2251f4a54605517ef16bc843b2b7f60d8",
-    "last_heartbeat_commit": "d8b2fe6d4100fc26ce8f7ae04a056dfc131d4b45"
+    "last_heartbeat_commit": "460afc3fa549390e98306f16d6eb31fb09bad9fe"
   },
   "active_target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
   "control_branch": "math-fleet-control",
@@ -748,7 +748,9 @@
     "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
     "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/independent-review.json",
     "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-inputs.json",
-    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/CHECKPOINT.json"
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/CHECKPOINT.json",
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/publisher-batch-collision-review.json",
+    "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/publisher-batch-added-paths.txt"
   ],
   "verification_pending": {
     "schema_version": 1,
@@ -1347,8 +1349,22 @@
     }
   },
   "site_claim_status": {
-    "status": "unresolved_not_found_or_solved",
-    "at": "2026-12-03T07:11:50Z",
-    "note": "No lease returned. Canonical absence and exact pending-proof reconciliation remain the authority; agent is investigating site step indexing. Do not treat this as a lease."
+    "held": false,
+    "status": "queue_state_unavailable",
+    "http_status": 503,
+    "checked_at": "2026-12-03T07:16:52Z",
+    "retry_after_respected": true,
+    "guide_permits_checked_submission_during_outage": true
+  },
+  "publisher_handoff_warning": {
+    "review": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/publisher-batch-collision-review.json",
+    "added_paths": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/publisher-batch-added-paths.txt",
+    "coordination_url": "https://github.com/tharunekam/math-work/issues/2#issuecomment-7370994279",
+    "affected_batch_head": "b20ac3b8c337f53a464f53d3f47913d388bc8078",
+    "blocked_exact_paths": [
+      "proofs/oeis-a172125.R1.H1.lean",
+      "proofs/LatinSquare.growthRateZn.R1.H1.lean"
+    ],
+    "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   }
 }
