@@ -29,6 +29,16 @@ The active search now uses the exact connector and strut geometry to constrain a
 
 The shape data is the maintainer's exact 2018 export, independently compared with 2014 source and the historical model's named directions. A byte-identical 2011 rev842 mesh archive has not been found. `source-review/RULES.md` documents the source interpretation and remaining version/length evidence requirements.
 
+## Complete geometric witness, 2026-12-03T23:40Z
+
+`reconstruct/witness-compatible.json` repairs all incident defects. Its uniform phi^4 realization is `witness-solid-phi4-native.vZome` (SHA-256 `8fc70a9913ac5fe33533242a69489542e4841371f09ca79ff7c3c20ef3689bcc`). Reopening through the official stock core preserves all 57 points and all 171 graph edges. The renderer's actual world-space vertex sets independently match the published shape reconstruction for all 171 struts and all 57 connectors.
+
+All 855 incident pairs have exact Q(phi) supporting planes, strict outside their socket caps. All 24,681 nonincident pairs of physical pieces are separated. Independent capsule checks cover all but two pairs at phi^4; both exceptional pairs have direct strict mesh-plane certificates, independently replayed from the original mesh export. A further direct certificate covers every pair using only 112 short integer projection directions, so the Lean proof can avoid reliance on the capsule abstraction. Exact independent receipts and reproducible scripts are under `independent/`.
+
+The incidence, stock directions, golden-power lengths, all nonincident clearances, and local socket geometry have been checked independently. The earlier phi^3 realization has an actual crossing and is not the submitted witness. The phi^4 model is the final geometric candidate.
+
+Lean development now contains kernel-checked exact Z[phi] arithmetic, convex support lemmas, and the finite-polytope certificate interface. Complete finite data and the full theorem are still being assembled; this is not yet a successful official Lean submission. Public TAKING note 1158968 records the verified construction and ongoing formalization.
+
 ## Separate earlier signed submission
 
 The completed MO 485909 Lean pair remains filed as signed submission `894855b6e2254353064293dc`, proof receipt https://lefttosolve.com/r/13884 and statement receipt https://lefttosolve.com/r/13885. It is being monitored for canonical landing. Its prior target lease remains released so this work does not interfere with the publisher. Intake acceptance and the merged math-work archival PR are not mathematical acceptance upstream.
