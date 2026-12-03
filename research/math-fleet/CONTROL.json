@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T07:04:44Z",
-      "op": "heartbeat",
-      "revision": 905,
-      "run_id": "codex-w07-993f2fea-20261203T0642Z-a101406",
-      "target": "oeis-a101406.R1.H1",
-      "worker": "w07"
-    },
-    {
       "at": "2026-12-03T07:05:21Z",
       "op": "take",
       "revision": 906,
@@ -815,9 +807,17 @@
       "run_id": "w05-20261203-254f0766-fresh-full",
       "target": "mo-489584",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-03T08:27:39Z",
+      "op": "record",
+      "revision": 1005,
+      "run_id": "w01-20261203-9b970b7031c0-finish",
+      "target": "oeis-a187142.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 1004,
+  "revision": 1005,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3815,7 +3815,64 @@
         "worker_generation": 17
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "archive_commit": "20d5767835e385ccebc3058a6dff796a5099135d",
+            "archive_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean",
+            "archive_ref": "https://github.com/tharunekam/math-work/blob/20d5767835e385ccebc3058a6dff796a5099135d/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean",
+            "bytes": 143373,
+            "git_blob_sha": "00b446fc0e65399c8ab9ae11630b60a35da1c85f",
+            "head_repository": "tharunekam/math-work",
+            "head_sha": "20d5767835e385ccebc3058a6dff796a5099135d",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a187142.R1.H1.lean",
+            "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+            "receipt_archive_commit": "4f2e37951661707f02162df43ba415a8ec5ebcdc",
+            "target_id": "oeis-a187142.R1.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/4f2e37951661707f02162df43ba415a8ec5ebcdc/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/review.json",
+            "reviewer_id": "independent-mathematical-source-reviewer",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/4f2e37951661707f02162df43ba415a8ec5ebcdc/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "f708c6717880edbf799350a04cad219a45585209",
+            "evidence_run": "https://github.com/tharunekam/math-work/actions/runs/47065378361",
+            "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "head_sha": "20d5767835e385ccebc3058a6dff796a5099135d",
+            "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+            "receipt_sha256": "883ce1ecce8fd251eae95ff23d7cc4c496638e52556f61170c663ec92ef44b86",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/4f2e37951661707f02162df43ba415a8ec5ebcdc/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/verdict.json",
+            "source_head_role": "Actual immutable math-work archive commit checked by workflow; not a fork submission head",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/4f2e37951661707f02162df43ba415a8ec5ebcdc/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/verdict.json"
+          },
+          "publication": {
+            "canonical_pr": null,
+            "publisher_ready": false,
+            "reason": "Current automatic publisher may miss other-author open batch files; w08 owns correction. Preserve accepted proof while coordinating safe isolated or fixed publisher route.",
+            "status": "held_for_safe_publisher"
+          },
+          "scope": "Finite registered reduction step OMA.R_oeis_a187142_R1.H1, covering indices 2 through 13."
+        },
+        "owner": "w01",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T08:27:39Z"
+      }
     },
     "oeis-a202941": {
       "generation": 1,
@@ -6066,7 +6123,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T08:27:10.204057Z",
+  "updated_at": "2026-12-03T08:27:39Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
