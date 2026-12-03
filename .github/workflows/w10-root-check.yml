@@ -1,0 +1,108 @@
+name: W10 root proof check
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - research/math-fleet/workers/w10/checker/request.json
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w10-recovery-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CHECK: research/math-fleet/workers/w10/checker
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Check out the exact request and archived installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/checker/
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Check out the pinned official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a863f1f4d19cd28d108a7c9d19934c556da2caff
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            statements
+            reductions
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage and lint the exact root proof
+        run: |
+          set -euo pipefail
+          test "$(git -C checker rev-parse HEAD)" = a863f1f4d19cd28d108a7c9d19934c556da2caff
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          jq -e --arg pin "$(git -C formal rev-parse HEAD)" '.meta.upstreamCommit == $pin' checker/data/catalog.json
+          proof=$(python3 -I "evidence/$CHECK/stage.py" evidence checker results "$GITHUB_SHA")
+          (cd checker && python3 -I tools/lint.py "$proof" data/catalog.json) > results/lint.json
+          jq -e --arg file "$proof" '.ok == true and .type == "proof" and .file == $file' results/lint.json
+      - name: Restore the same pinned toolchain used by the w10 recovery job
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan --version > results/elan-version.txt
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
+          cp formal/lake-manifest.json results/
+      - name: Compile with the official checker offline
+        run: |
+          set -euo pipefail
+          proof=$(jq -er '.file' results/inputs.json)
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w10-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,work,out} "$RUNNER_TEMP/w10-out"
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$base/$name"; done
+          tar -C "$base" -cf - . | docker import - w10-rootfs:local > /dev/null
+          checker_rc=0
+          timeout -k 20 3300 docker run --rm --init --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/checker:/work:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/formal/.git:$PWD/formal/.git:ro" \
+            -v "$PWD/formal/.lake/packages:$PWD/formal/.lake/packages:ro" -v "$RUNNER_TEMP/w10-out:/out:rw" \
+            -e HOME=/tmp -e LANG=C.UTF-8 \
+            -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /work w10-rootfs:local bash tools/check.sh "$proof" /out/verdict.json \
+            > results/check.log 2>&1 || checker_rc=$?
+          printf '%s\n' "$checker_rc" > results/check.exit
+          verdict="$RUNNER_TEMP/w10-out/verdict.json"
+          if [[ -f "$verdict" && ! -L "$verdict" ]]; then cp -- "$verdict" results/verdict.json; fi
+          test "$checker_rc" = 0
+          jq -e --arg file "$proof" '.ok == true and .type == "proof" and .file == $file and .verdict == "accepted" and .reason == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"' results/verdict.json
+      - name: Preserve checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-root-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
