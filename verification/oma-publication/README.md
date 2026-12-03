@@ -6,7 +6,7 @@ The official local checker accepted 23 exact proofs in this audit. Four new proo
 
 ## Live receipts issued December 3
 
-Left to Solve received 102 checked files with zero intake rejections. Each receipt lists exact file hashes and shows the current upstream processing status.
+Left to Solve received 104 checked files in these submissions with zero intake rejections. Each receipt lists exact file hashes and shows the current upstream processing status.
 
 | Files | Source | Receipt |
 | --- | --- | --- |
@@ -14,9 +14,15 @@ Left to Solve received 102 checked files with zero intake rejections. Each recei
 | 17 | Eligible archive and fleet proofs | [Live receipt](https://lefttosolve.com/api/submissions/8d42ea1d95742e0194133d5a) |
 | 8 | Eligible archive and fleet proofs | [Live receipt](https://lefttosolve.com/api/submissions/5d8552b46dfc9f5a11686e8b) |
 | 1 | A187142 H1 worker handoff, checked and submitted by the scheduled publisher | [Live receipt](https://lefttosolve.com/api/submissions/c11f2080eb2749b07f8990b2) |
+| 1 | MathOverflow 364725 reduction R1 | [Live receipt](https://lefttosolve.com/r/12098) |
+| 1 | MathOverflow 364725 reduction R2 | [Live receipt](https://lefttosolve.com/r/12304) |
+
+The receipts bind these submissions to `@tharunekam`. Left to Solve checks the queue and lands accepted files on official `main` before applying credit. Reduction step points may be held until the full reduction tree closes. [Contributor guide](https://lefttosolve.com/join.txt) · [Contributor profile](https://lefttosolve.com/a/tharunekam)
 
 The publisher checks earlier filings and worker ownership before taking additional handoffs. Seven of the 76 previously archived PRs had their exact files on upstream main at the audit snapshot. The other 69 were open at that snapshot. [Earlier recovery](../oma-recovery-20261203)
 
-The A242802 H1 worker has an accepted official verdict and an existing publication task. Its exact proof remains on the worker branch. W03 has an official check in progress for its arXiv 1810.06660 step, and W06 is assembling its MO 20135 proof from checked components. The audit also encountered an unregistered statement draft, a disabled step disproof, and proof variants that failed the checker or were shorter by less than the upstream threshold. Those artifacts remain in their original branches. [A242802 handoff](https://github.com/tharunekam/math-work/blob/c6485d63825dccee0f3c15b66a6516fe4e8a8e0c/research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/submission/PUBLISH.md)
+The follow-up recovered seven checked proofs and two reviewed statements from released worker branches. The MathOverflow 20135 proof depends on the statement in an earlier open PR. Earlier batches contain the arXiv 1810.06660, A242802 H1, and A242879 H1 proofs. The MathOverflow 485909 proof travels with its statement in one signed submission. [Publisher queue](ready.json) · [Earlier batch paths](batch-holds.json)
+
+The audit also encountered an unregistered statement draft, a disabled step disproof, and proof variants that failed the checker or were shorter by less than the upstream threshold. Those artifacts remain in their original branches.
 
 See the [fleet setup guide](../../FLEET_SETUP.md#automatic-publication) for scheduled status and the worker handoff format.

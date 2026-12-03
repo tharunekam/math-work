@@ -115,6 +115,19 @@ build_open_paths() {{
             self.assertEqual(batch["status"], "ready")
             self.assertEqual(publisher.git_blob(root, batch["head"], A354457), raw)
 
+    def test_check_budget_keeps_a_new_statement_with_its_proof(self):
+        statement = "statements/mo-485909.lean"
+        proof = "proofs/mo-485909.lean"
+        pair = [statement, proof]
+        available = [{"path": path, "paired_paths": pair} for path in reversed(pair)]
+        older = [{"path": f"proofs/mo-{n}.lean"} for n in range(publisher.CHECKS_PER_RUN - 1)]
+        def selected(requested, upstream=None):
+            return [row["path"] for row in publisher.check_inputs(requested, upstream or {})]
+        self.assertEqual(selected(available), pair)
+        self.assertEqual(selected(available[:1]), [])
+        self.assertEqual(selected(available[:1], {statement: "a" * 40}), [proof])
+        self.assertEqual(selected(older + available), [row["path"] for row in older])
+
     def test_live_receipt_keeps_proof_out_of_the_pr_queue(self):
         submission = "1" * 24
         binding = {"gitBlob": "b" * 40, "sha256": "d" * 64}
