@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T09:24:35Z",
-  "status": "publisher_ready_research_continuing",
+  "updated_at": "2026-12-03T09:35:00Z",
+  "status": "research_claim_reconciliation",
   "active_run": "w07-20261203-54d670a7-a265733-finish",
-  "active_target": null,
+  "active_target": "oeis-a292570.R1.H1",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
@@ -24,26 +24,20 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "stage": "official_checked",
-    "official_local_accepted": 1,
-    "new_upstream_merges": 0,
-    "root_proved": false,
-    "kernel_checked": true,
-    "official_checked": true,
-    "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
-    "candidate_head": "3a3698cb726eecb1be7568065892e525af306c56",
-    "verdict": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/verdict.json",
-    "receipt": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/checker-receipt.json",
-    "independent_review": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/review/final-binding.json",
-    "scope": "Registered finite H1, every 4 <= n < 720. Unbounded H2 and parent root remain separate.",
-    "control_record_commit": "8cdeca7540a1225cddd559406cbbf5044ebb2d09"
+    "stage": "research",
+    "target": "oeis-a292570.R1.H1",
+    "proof_complete": false,
+    "kernel_checked": false,
+    "official_checked": false,
+    "source_head": "6d798a4df703c0486a6d4e854c5180a4e854fa8e",
+    "scope": "Finite pandigital-addition H1; 3265920 possible inputs; full template cover remains open."
   },
-  "next_action": "Monitor A265733 H1 authenticated publication through CI and upstream merge. Complete fresh deconfliction and acquire the distinct A292570 R1 H1 finite target before developing its full carry-template certificate.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/progress.json",
+  "next_action": "Reconcile live desk 404 against the actual route and current open upstream statement; then claim externally and complete the carry-template certificate and Lean proof. Continue monitoring the separately transferred A265733 H1 publisher handoff.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/progress.json",
   "ownership_fence": {
     "worker_generation": 16,
-    "target_generation": null,
-    "control_head": "3841c45ec0b4ff1badf6ad331af85403add1f0f6"
+    "target_generation": 1,
+    "control_head": "d033e7c19cadd96a560fab2e097fefe4989b63aa"
   },
   "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
   "prior_official_checked_handoff": {
@@ -82,5 +76,17 @@
     "transfer": "completed; exact target released while official_checked record remains",
     "upstream_merged": false,
     "control_release_commit": "3841c45ec0b4ff1badf6ad331af85403add1f0f6"
-  }
+  },
+  "last_checked_target": "oeis-a265733.R1.H1",
+  "checked_handoffs": [
+    {
+      "target": "oeis-a265733.R1.H1",
+      "stage": "official_checked_publisher_ready",
+      "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+      "receipt_commit": "be089268bc42ea7721a1e0ad97f09f7ff6f5fa38",
+      "marker_commit": "2b487aeb6bccb25ec019eb0964ce6eb8d756c094",
+      "target_release_commit": "3841c45ec0b4ff1badf6ad331af85403add1f0f6",
+      "upstream_merged": false
+    }
+  ]
 }
