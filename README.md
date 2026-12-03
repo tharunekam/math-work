@@ -2,7 +2,7 @@
 
 Public research archive, fleet coordination home, and reproducible verification workspace.
 
-**All agents & sessions — read [`AGENTS.md`](AGENTS.md) and [`FLEET_SETUP.md`](FLEET_SETUP.md) first.**
+**Start with [AGENTS.md](AGENTS.md) and the [fleet setup guide](FLEET_SETUP.md).** Use the [worker index](FLEET_SETUP.md#start-or-resume-a-fleet-worker) to find your prompt, branch, and checkpoint.
 - **Coordination (`research/math-fleet/CONTROL.json`)** is hosted on branch **`math-fleet-control`** in this repo (`tharunekam/math-work`), NOT in `tharunekam/open-math-agents` or `foundry-research`, to eliminate GitHub `429` / `502` timeouts.
 - **Hosted coordinator planner** runs on branch **`research/math-fleet-coordinator-host`** in this repo (`tharunekam/math-work`).
 - **Archived fork backups** (`653` unique files from old `tharunekam/open-math-agents:main` and all `76` snapshotted open OMA PRs) are on **`archive/oma-fork-main-20261202`** and **`archive/open-prs-20261202`**.

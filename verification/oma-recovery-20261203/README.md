@@ -10,6 +10,6 @@ For the mathematical statements, exact sources, and stronger independent verific
 
 ## Upstream batch
 
-The 21-file batch is staged on the submission fork at commit [b20ac3b8c3](https://github.com/tharunekam/open-math-agents/commit/b20ac3b8c337f53a464f53d3f47913d388bc8078). The manifest identifies its base, branch, and files. This batch includes A354457, A172125 H1, and A261177 H2, each of which passed a fresh local kernel check during this recovery.
+The 21-file batch is staged on the submission fork at commit [b20ac3b8c3](https://github.com/tharunekam/open-math-agents/commit/b20ac3b8c337f53a464f53d3f47913d388bc8078). The manifest identifies its base, branch, and files. All 23 archived candidates passed a fresh run of the unmodified Lean checker. The manifest binds each rerun receipt to its exact proof path and source hash.
 
 At 01:34 UTC on December 3, GitHub returned HTTP 502 during upstream PR creation. The subsequent lookup found zero PRs for the batch branch. Look up the batch branch in the [upstream repository](https://github.com/lefttosolve2/open-math-agents/pulls) before retrying a timed-out submission.
