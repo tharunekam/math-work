@@ -1,0 +1,124 @@
+{
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "reviewer": "/root/publication_audit",
+  "observed_utc": "2026-12-03T09:59:24.995337+00:00",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "official_H4_acceptance": false,
+  "scope": "Source and recorded coordinator/native diagnostics. This reviewer did not run Lean.",
+  "public_smoke": {
+    "path": "lrat-candidate/H4LratSmoke.lean",
+    "bytes": 476,
+    "sha256": "7f350fb87b0fdcf68ed3e056d9974702c22753b7ed3df1b957e5ec02c6ab73d9",
+    "git_blob": "b56778d26329ec279e480769e5997aa73e40aa30",
+    "run": {
+      "path": "green14-check/diagnostic-lrat-smoke-v1/run.json",
+      "bytes": 1058,
+      "sha256": "08a73eeb95dbdc2f4ce381bc060b9bf4f60d463441cede55718be59f13452d06",
+      "git_blob": "69d2d82c858f6818938e2f1924db260a9374c711"
+    },
+    "stdout": {
+      "path": "green14-check/diagnostic-lrat-smoke-v1/stdout.jsonl",
+      "bytes": 1458,
+      "sha256": "8a3ded6c0ad43072694a627c4d86b9c5c3f2b0a8bedd9db7689b9993f509ea30",
+      "git_blob": "b39825514dfd2bb99c0cdb8a1adf776356ef559a"
+    },
+    "actual_exit": 1,
+    "elapsed_s": 1.721,
+    "error": "The closed equality LRAT.check certificate formula = true did not reduce to a Boolean constructor. Failed theorem printed sorryAx and cannot serve as a proof. No parser is used by this smoke."
+  },
+  "pinned_implementation": [
+    [
+      "Std/Tactic/BVDecide/LRAT/Checker.lean:30",
+      "Public check builds CNF.convertLRAT then runs compactLratChecker. check_sound is conditional on success."
+    ],
+    [
+      "Std/Tactic/BVDecide/LRAT/Internal/Convert.lean:48-55,81-93",
+      "Lifts to positive indices; maps each input clause through DefaultClause.ofArray before constructing DefaultFormula.ofArray with an initial none."
+    ],
+    [
+      "Std/Tactic/BVDecide/LRAT/Internal/Clause.lean:141-167",
+      "Clause conversion folds HashMap.getThenInsertIfNew? over literals and extracts map.toList. Both nonempty units in this smoke use the hash table."
+    ],
+    [
+      "Std/Data/DHashMap/Internal/Defs.lean:541-551; Std/Data/DHashMap/Internal/Index.lean:51-54",
+      "Lookup computes mkIdx using UInt64.toUSize, USize.ofNat and a machine-width mask."
+    ],
+    [
+      "Init/Data/UInt/Basic.lean:928; Init/Prelude.lean:2302-2315,2769-2773,2791-2799",
+      "The logical USize width is System.Platform.numBits, determined by opaque getNumBits. Raw kernel reduction cannot select 32 versus 64 without a separate mathematical proof. The generic error does not identify the first blocked constant, and this is not a trace proving all earlier definitions unfolded."
+    ],
+    [
+      "Std/Tactic/BVDecide/LRAT/Parser.lean:132,161,201,213",
+      "Text/binary parsing introduces separate partial definitions and is absent in both typed smoke sources."
+    ],
+    [
+      "Lean/Meta/Tactic/BVDecide/Prover/Bitblast.lean:39; Lean/Meta/Native.lean:75",
+      "The standard tactic path uses nativeEqTrue, creating a fresh axiom and falling outside the checker axiom allowlist. No such path is used in either smoke."
+    ]
+  ],
+  "typed_smoke": {
+    "path": "lrat-candidate/H4LratTypedSmoke.lean",
+    "bytes": 1181,
+    "sha256": "44395d9c2b509471dcb4f093cc55e7ba1be03ca659ad7406f6ff0d2ca871d495",
+    "git_blob": "dbf49dc89786d3a71bc93628763fb07f8811c7d5",
+    "status": "source ready, no recorded Lean result at review",
+    "design": "Build two typed unit DefaultClauses on variable 1 : PosFin 2 and call list-structural Internal.lratCheckerSound on .addEmpty 3 #[1,2]. Both high-level conversions and external parsing are absent. Uses readyForRupAdd_ofArray, readyForRatAdd_ofArray and WellFormedAction proof.",
+    "refs": [
+      "Internal/LRATChecker.lean:31-52",
+      "Internal/LRATCheckerSound.lean:71",
+      "Internal/Formula/Implementation.lean:92,176-230"
+    ]
+  },
+  "board_bridge": {
+    "path": "lrat-candidate/H4LratBoardBridge.lean",
+    "bytes": 7728,
+    "sha256": "2697940bf98523c35289bc2a97e3ebbcdf20deab61baf861c1b862f31d61b951",
+    "git_blob": "d67c25a866253537562b95363e653876eba57dd8",
+    "status": "conditional theorem draft, no Lean receipt at review",
+    "variables": "board point i corresponds to DIMACS i + 1, i=0..217",
+    "input_clause_id": "1 plus its zero-based array index; typed checker reserves index 0",
+    "order": "11772 red-prohibiting length-3 APs then 1590 blue-prohibiting length-15 APs; increasing difference then start; unit red at 217 and p, then blue 108 through p-1",
+    "formula_bridge": "Any coloring with the units and no monochromatic progression satisfies each AP clause and each unit; combine all via Array.all, contradict the assumed CNF.Unsat. Endpoint is conditional on CNF.Unsat for both p values. The typed formula/Std.Sat.CNF entailment bridge would still require proof if bypassing public conversion.",
+    "cnf_native_matches": [
+      {
+        "path": "sat-diagnostic/h4-p117.cnf",
+        "bytes": 271619,
+        "sha256": "d9fba664593fa327fb4b4fdc0cbd9446a705ef3d3ccfd518545ab496a09e4d04",
+        "git_blob": "396c806c5919351ca70df05700466410021a22c0",
+        "clauses": 13373
+      },
+      {
+        "path": "sat-diagnostic/h4-p118.cnf",
+        "bytes": 271626,
+        "sha256": "8478f4826afe9f81c6665175915df57d71f9083169b6fb418a7458d485f60ead",
+        "git_blob": "5d76f2bd10a84256e741245de2a1892f5c9f2405",
+        "clauses": 13374
+      }
+    ]
+  },
+  "actual_certificate": {
+    "scope": "single residual c117_84, no full board certificate",
+    "native_receipt": {
+      "path": "sat-diagnostic/h4-c117_84.core.json",
+      "bytes": 1498,
+      "sha256": "355b53d3106c5cbc27f6fc6228af28e758130d3b39833bc897bec0980fb2947e",
+      "git_blob": "83e11b2fb7dec2969ccdee3ca12665b4c43b9c33"
+    },
+    "raw_rup": 28139,
+    "raw_rat": 0,
+    "trimmed": {
+      "rup_additions_including_empty": 23124,
+      "original_clauses_used": 6295,
+      "hints": 619379,
+      "rat_additions": 0,
+      "deletions": 0,
+      "final_empty_id": 36515,
+      "text_bytes": 4773427,
+      "binary_bytes": 2344689,
+      "text_sha256": "9c6d13ee28cfbf7b5fc58db4f02677bdd350b0addfbb3ca938fdea0d6a5cfec1",
+      "binary_sha256": "fb81dd3ee473a77636c91db435c7b675a3be06d619550c7987fccc2ecb558e93"
+    },
+    "comparison": "The single measured trimmed binary core exceeds the 524288-byte source cap. This excludes direct embedding of this core. It does not exclude other certificates, stronger preprocessing or mathematically justified compression."
+  },
+  "kernel_chunking": "RUP additions preserve logical equivalence under the Ready assumptions. For RUP-only chunks derive satisfiability transport over each group, carry readiness to the realized post-state and force separate distinct closed kernel obligations for block checks; connect the last block to empty contradiction. RAT groups need equisatisfiability, and deletions need the one-way satisfiability implication. Chunking alone does not reduce source certificate bytes and the typed/public representation bridge remains necessary."
+}

@@ -1,0 +1,62 @@
+{
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "reviewer": "/root/publication_audit",
+  "observed_utc": "2026-12-03T09:59:24.995337+00:00",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "official_H4_acceptance": false,
+  "source": {
+    "path": "strict-state-candidate/H4StrictLiteralAncestryLeaf117_84.lean",
+    "bytes": 54851,
+    "sha256": "89491d7a5a8b9b053a4593f36b913e108be2f0ab9222b59b70fd4c34758bf687",
+    "git_blob": "ce48504d937d685c08a22a631d88bdb7a9b8c529"
+  },
+  "source_author_review": {
+    "path": "strict-state-candidate/strict-state-binding-review.json",
+    "bytes": 4223,
+    "sha256": "95b6392b2d4edc7adc2740dde00e2f110bced9297c74617241f8c93a51e8982a",
+    "git_blob": "95ff2c7362552dc8cd17873e22d8a145918161fa"
+  },
+  "scope": "Independent source review of strictNat, withState and checkStrict. Coordinator owns all executions.",
+  "pin_bindings": {
+    "src/kernel/type_checker.cpp": "0fae62c2c1a52390cabaa047a3671c77f713bd50",
+    "src/kernel/type_checker.h": "0625c7cddc20df3667129c28fffd11bd76c35497",
+    "src/kernel/environment.cpp": "8e302240ad0a6394bad8e1b4125f63aff4b54a53",
+    "src/kernel/inductive.cpp": "438f92d3f6df654dbd6bb1a131fd5a15997620e6",
+    "src/kernel/inductive.h": "2be0f9c87a0754c422d2a65bf1ff29ebded1cc08"
+  },
+  "findings": [
+    [
+      "pilot:489-507",
+      "strictNat cases on the Nat, passes zero or m+1 to the continuation. Six continuations force candidates, marked, reflected, doubled, evenHalf and oddHalf in constructor order. Identity proofs use case analysis; no global simplifier attribute makes kernel evaluation erase them."
+    ],
+    [
+      "pilot:509-549",
+      "Positive-fuel actions take the rebuilt state, both child recursions use that state, and action/hypothesis proofs transport via withState_eq. The branch index and selected colors agree with the original checker."
+    ],
+    [
+      "Lean/Elab/Match.lean:1153-1167",
+      "For these Nat alternatives the matcher is built from the alternative left sides, then applied to the separate original RHS expressions. No recognition of strictNat_eq is required."
+    ],
+    [
+      "src/kernel/type_checker.cpp:393-404; src/kernel/inductive.h:89-114; src/kernel/inductive.cpp:1359-1365",
+      "Iota for the recursor reduces the major to weak-head normal form, converts positive numeric literals N to Nat.succ of literal N-1, and substitutes the actual extracted field. The continuation receives that predecessor for compact reconstruction, rather than a repeated original arithmetic computation. An arbitrary symbolic succ can still contain an unevaluated predecessor."
+    ],
+    [
+      "src/kernel/type_checker.cpp:702-773; src/kernel/type_checker.h:25-43",
+      "Closed supported Nat arithmetic/bitmasks can reduce to literals. Nontrivial normalizations often enter kernel expression caches. Constructor forcing reduces a source of extensionally equivalent long expressions; six new projections/continuations and earlier cached expressions can remain live. No universal space bound or solver complexity improvement follows."
+    ],
+    [
+      "src/kernel/environment.cpp:192-208; src/kernel/type_checker.cpp:1278-1296; Lean/Elab/Tactic/Decide.lean:104-119",
+      "Each fresh checked auxiliary theorem uses its own type-checker state. Distinct closed indexed goals via fin_cases j followed by decide +kernel make real cache boundaries. One universal proposition checked by one invocation does not. Each frontier group still needs binding to the original state, coverage by action soundness and affordable total time."
+    ]
+  ],
+  "live_observation": {
+    "state": "running at this observation",
+    "sample_at": "2026-12-03T09:59:16.526506+00:00",
+    "elapsed_s": 510.054,
+    "rss_sum_kib": 4137428,
+    "cpu_seconds": 456.25,
+    "observed_small_guard": "The six-zero, one-step strictSmallGuard printed type and exactly propext, Classical.choice, Quot.sound. Snapshot equality linter warning appeared. No full H4 test or largest-leaf verdict by this observation."
+  },
+  "performance_limit": "Memory-reduction details are source-supported mechanisms, not process-memory attribution. The strict variant computes the same 79,298-node single residual. The native replay and small guard cannot establish a H4 kernel verdict."
+}

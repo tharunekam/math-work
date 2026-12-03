@@ -1,0 +1,126 @@
+{
+  "scope": "Source preparation and independent exact-geometric replay of one proper subtree. Historical kernel guard results, if any, are recorded separately. No Lean run, c117_84 proof or H4 acceptance in this report.",
+  "prepared_at": "2026-12-03T09:53:23+00:00",
+  "source": {
+    "file": "H4StrictResidual117_84_786.lean",
+    "sha256": "c518058f5930e71b76e4df1cc280d26566219cbbb56ce9dcb3f1d7435bfe8a69",
+    "bytes": 60311,
+    "git_blob": "fb5260f75375f587286b7b95006816a5af08578f",
+    "marker_sha256": "c5e8c64f35cb6b78abd2dfb41d2cbb25f7ab1937760e7fccf2f718f2be5e627c",
+    "parent_strict_pilot_sha256": "89491d7a5a8b9b053a4593f36b913e108be2f0ab9222b59b70fd4c34758bf687",
+    "unchanged_parent_prefix_bytes": 54372,
+    "unchanged_parent_prefix_sha256": "acf41e1a86678a97c88a0233eb6245ff639e9828ae84da6aed169723dbf49503",
+    "foundation_bytes": 46249
+  },
+  "selection": "Choose the shallowest cut node from this 79,298-node replay with between 700 and 1,000 nodes and whose parent exceeds 1,000 nodes; tie-break by larger subtree.",
+  "root": {
+    "name": "t117_84",
+    "nodes": 79298,
+    "initial_fuel": 218,
+    "initial_index": 0
+  },
+  "geometric_path": [
+    {
+      "parent_nodes": 79298,
+      "action": "split",
+      "row_start": 77,
+      "row_difference": 3,
+      "available_in_row": 3,
+      "point": 98,
+      "branch": "erase",
+      "input_search_index": 0,
+      "child_nodes": 58082,
+      "output_search_index": 2
+    },
+    {
+      "parent_nodes": 58082,
+      "action": "split",
+      "row_start": 77,
+      "row_difference": 3,
+      "available_in_row": 2,
+      "point": 101,
+      "branch": "choose",
+      "input_search_index": 2,
+      "child_nodes": 21334,
+      "output_search_index": 5
+    },
+    {
+      "parent_nodes": 21334,
+      "action": "split",
+      "row_start": 76,
+      "row_difference": 4,
+      "available_in_row": 6,
+      "point": 76,
+      "branch": "erase",
+      "input_search_index": 5,
+      "child_nodes": 15840,
+      "output_search_index": 12
+    },
+    {
+      "parent_nodes": 15840,
+      "action": "split",
+      "row_start": 76,
+      "row_difference": 4,
+      "available_in_row": 5,
+      "point": 88,
+      "branch": "erase",
+      "input_search_index": 12,
+      "child_nodes": 7178,
+      "output_search_index": 26
+    },
+    {
+      "parent_nodes": 7178,
+      "action": "split",
+      "row_start": 76,
+      "row_difference": 4,
+      "available_in_row": 4,
+      "point": 96,
+      "branch": "choose",
+      "input_search_index": 26,
+      "child_nodes": 786,
+      "output_search_index": 53
+    }
+  ],
+  "intended_original_actions": [
+    "nextAction t117_84 0 = .splitAt 98",
+    "nextAction residualState1 2 = .splitAt 101",
+    "nextAction residualState2 5 = .splitAt 76",
+    "nextAction residualState3 12 = .splitAt 88",
+    "nextAction residualState4 26 = .splitAt 96"
+  ],
+  "target": {
+    "name": "residualState5",
+    "fuel": 213,
+    "index": 53,
+    "nodes": 786,
+    "max_action_depth": 19,
+    "splits": 146,
+    "forced": 493,
+    "conflicts": 147,
+    "red_points": [
+      96,
+      101,
+      102,
+      117,
+      118,
+      217
+    ],
+    "candidate_count": 175,
+    "marked_row_count": 573
+  },
+  "static_checks": {
+    "snapshot": "Packed-state bit operations parsed from the frozen kernel/rails constants and the previously bound parent snapshot agree in all six fields with an independent ordinary-point-and-progression replay.",
+    "snapshot_hex_field_sha256": [
+      "eb84018d5c35ebfd5c3a5e5ad1058b56facd1a18ae93fd3d94680efb40290e49",
+      "b0c47f0df98b70c195c4098891217dccd9fe9dc8a543ad98833288d834c76fe9",
+      "a91091047e05a126c656c93da3ffb2b49107b511ac9be51c4df2ac7b81692d03",
+      "4cb50a9d14977ae3267d8c12b7192d44ef0735e2e84543e40ce82feacae352f3",
+      "6033e63efccb89674096b1ef748576ca08d268b0026ee3c67529af3e2bce4ef5",
+      "3f34bf3d108ab2f18a8e689db574d860e8b0794856410ed0e99a1a74ad0bc4c6"
+    ],
+    "observed_path_propositions": "The five action statements are observed by independent geometric replay, not separately formalized as extra Lean obligations in this timing pilot. Each retained child state is explicitly defined by the selected choose/erase action.",
+    "strict_original_equivalence": "A typed smallEvaluatorEq instantiates the general Boolean equality. Exactly one strict Bool equality is requested by decide +kernel. The original Boolean success is derived via that equality; it is not an independent timing run of the original evaluator.",
+    "output_guard": "The final closure theorem has the exact type Closed residualState5 and is guarded along with original Boolean success and the strict/original evaluator equality. The source includes no parent c117_84 closure declaration.",
+    "timing_limit": "Whole-process elapsed time includes imports, theorem elaboration and snapshot binding. Diagnostic timing or a matched baseline is required to isolate search throughput."
+  }
+}

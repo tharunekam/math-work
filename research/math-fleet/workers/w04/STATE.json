@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w04",
-  "updated_at": "2026-12-03T09:52:56Z",
+  "updated_at": "2026-12-03T10:09:05Z",
   "status": "strict_state_evaluator_pilot_running",
   "active_run": {
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
@@ -482,7 +482,7 @@
       }
     }
   },
-  "next_action": "Collect the strict-state largest-leaf pilot. Its state normalization, evaluator equivalence, and soundness require actual kernel checking. Investigate compact proof splitting or certificate only using genuine verification evidence; no full accepted H4 verdict exists.",
+  "next_action": "Wait for the existing exclusive strict-state run, then measure the prepared786-node baseline and equal staged-action evaluator sequentially. Keep all full-target acceptance flags false. Any alternative target remains read-only until a formal ownership transition.",
   "external_claim_held": false,
   "artifacts": [
     "research/math-fleet/workers/w04/runs/20261129T2356Z/SOURCE_AUDIT.md",
@@ -1168,7 +1168,7 @@
     "kernel_checked": false,
     "official_checked": false,
     "evidence_path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check",
-    "next_action": "Collect the strict-state largest-leaf pilot. Its state normalization, evaluator equivalence, and soundness require actual kernel checking. Investigate compact proof splitting or certificate only using genuine verification evidence; no full accepted H4 verdict exists.",
+    "next_action": "Wait for the existing exclusive strict-state run, then measure the prepared786-node baseline and equal staged-action evaluator sequentially. Keep all full-target acceptance flags false. Any alternative target remains read-only until a formal ownership transition.",
     "retry_outcome": "runner shutdown, exit143 after approximately594 seconds; no mathematical verdict",
     "retry_status_checked_at": "2026-12-03T06:40:00Z",
     "independent_review": {
@@ -2078,6 +2078,40 @@
       "scope": "w04 continuation; defer to any live foreground owner; preserve A172125 collision hold",
       "schedule": "hourly",
       "private_task_identifier_omitted": true
+    },
+    "strict_small_pilot": {
+      "status": "prepared_not_started",
+      "source_sha256": "c518058f5930e71b76e4df1cc280d26566219cbbb56ce9dcb3f1d7435bfe8a69",
+      "source_git_blob": "fb5260f75375f587286b7b95006816a5af08578f",
+      "source_bytes": 60311,
+      "source_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/strict-small-v1/H4StrictResidual117_84_786.lean",
+      "scope": "one786-node internal residual, Closed residualState5; not registered H4",
+      "full_H4_proof": false,
+      "official_verdict": null
+    },
+    "stable_action_pilot": {
+      "status": "prepared_not_started",
+      "source_sha256": "d1902784617f2200b8fe44053380aacaf2509df3980d921edfe1820137477655",
+      "source_git_blob": "bf4f38fd9a363eb1987453c2c3a8f1b0dae08fe9",
+      "source_bytes": 63737,
+      "source_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/strict-action-v1/H4StrictActionResidual117_84_786.lean",
+      "scope": "matched786-node internal residual and all-state action equality; not registered H4",
+      "full_H4_proof": false,
+      "official_verdict": null
+    },
+    "strict_small_queue_attempt": {
+      "observed_at": "2026-12-03T10:08:07Z",
+      "process_exit_code": 75,
+      "reason": "Runtime lock remained held by the existing large strict pilot; exclusive acquisition ended at its configured30-second wait. The pilot script and Lean did not start.",
+      "candidate_started": false,
+      "run_receipt_created": false
+    },
+    "typed_lrat_smoke": {
+      "status": "prepared_not_started",
+      "source_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/lrat-v1/H4LratTypedSmoke.lean",
+      "source_sha256": "44395d9c2b509471dcb4f093cc55e7ba1be03ca659ad7406f6ff0d2ca871d495",
+      "scope": "trivial contradiction only; not H4",
+      "official_verdict": null
     }
   },
   "active_work": {

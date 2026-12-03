@@ -1,0 +1,72 @@
+{
+  "reviewer": "/root/publication_audit",
+  "scope": "Source-only review for one 786-node proper subtree of c117_84. No Lean execution or proof acceptance.",
+  "observed_utc": "2026-12-03T10:01:26.982120+00:00",
+  "status": "source_equivalence_pass_subject_to_kernel_check",
+  "baseline": {
+    "path": "strict-small-residual-candidate/H4StrictResidual117_84_786.lean",
+    "bytes": 60311,
+    "sha256": "c518058f5930e71b76e4df1cc280d26566219cbbb56ce9dcb3f1d7435bfe8a69",
+    "git_blob": "fb5260f75375f587286b7b95006816a5af08578f"
+  },
+  "candidate": {
+    "path": "strict-action-786-candidate/H4StrictActionResidual117_84_786.lean",
+    "bytes": 63737,
+    "sha256": "d1902784617f2200b8fe44053380aacaf2509df3980d921edfe1820137477655",
+    "git_blob": "bf4f38fd9a363eb1987453c2c3a8f1b0dae08fe9"
+  },
+  "baseline_replay": {
+    "path": "strict-small-residual-candidate/residual-786-binding-review.json",
+    "bytes": 4924,
+    "sha256": "cb6a9cc903e322fdfd51b386c95ef0d73d42d9daa423a2301be2f2d69f863dc7",
+    "git_blob": "29ef6b24c8758324f1efc2a6c1c3da1a938beca9"
+  },
+  "source_observations": {
+    "prefix_bytes_identical_including_snapshot_and_guard": 59186,
+    "prefix_sha256": "83dd3d4a2313e6312bd7460a9e0ae17e4ea1a5ee21d51aeb50ca0269d4a3f662",
+    "six_fields_in_build_and_projection_order": [
+      "candidates",
+      "marked",
+      "reflected",
+      "doubled",
+      "evenHalf",
+      "oddHalf"
+    ],
+    "thresholds": {
+      "count": 15,
+      "verifications": [
+        "Each of the 15 threshold expressions (0..14) in stableRows is byte-equal to the original corresponding expression, in the same priority order.",
+        "Independently parsed each bitwise expression and exhausted all 16 candidate count nibbles. For live rows the resulting good mask selects counts <= k at threshold k. Both functions return first nonzero mask and otherwise live."
+      ]
+    },
+    "staging": "stageNat n k = k n is fieldwise by cases on n. keepNonzero also agrees by those two cases with the original nonzero priority test; the zero case evaluates the delayed branch. Their equality lemmas recover the original selector.",
+    "decode": "Both compute j=findIndex(firstBit mask), positive candidate difference j / board + 1, natural subtraction start j % board - 14*d and fallback point readPoint(remaining s a d). The original index parameter is unused by fallback, consistent with the new unused index.",
+    "row_action": "If valid and empty, select conflict. If valid with a singleton in range, select forced. For both non-singleton/undecoded and invalid rows, preferAction sees unknown then calls original rawAction s none p true (split if p<board, else unknown). All branches and the out-of-range case are preserved.",
+    "downstream": "Pointwise equality and funext preserve checkStrict step choices and checkWith nextAction for any state and index. The binding of smallSnapshot to residualState5, choose/erase bodies, inherited equality/soundness, 213 fuel, 53 index and target Closed residualState5 are preserved.",
+    "trust": "New declarations use ordinary Nat matches, pure definitions, case analysis, rewriting and funext. No new axiom, unsafe/opaque/extern, sorry/admit, or native_decide appears. Actual axiom closure and elaboration require the compiler; final source includes explicit queries."
+  },
+  "transfer": {
+    "native_reference": {
+      "name": "residualState5",
+      "fuel": 213,
+      "index": 53,
+      "nodes": 786,
+      "max_action_depth": 19,
+      "splits": 146,
+      "forced": 493,
+      "conflicts": 147,
+      "red_points": [
+        96,
+        101,
+        102,
+        117,
+        118,
+        217
+      ],
+      "candidate_count": 175,
+      "marked_row_count": 573
+    },
+    "justification": "By pointwise equality the same original states, chosen actions and two recursive branch indices are visited, so original native geometric count transfers mathematically to this logical action policy. It is not a count of measured kernel operations. Shared prefix includes both identical six-field snapshots, the five child choices and action soundness. No claim for 79298-node parent or complete H4."
+  },
+  "cost_limit": "Nat matching forces constructors and can reuse smaller arithmetic terms. It also eagerly computes readPoint left on conflict or invalid rows, and forces all three planes before selecting a threshold. The net CPU and memory effects require matched diagnostics."
+}

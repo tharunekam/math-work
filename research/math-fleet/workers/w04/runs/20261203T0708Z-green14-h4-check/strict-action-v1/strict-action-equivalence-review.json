@@ -1,0 +1,41 @@
+{
+  "reviewed_at": "2026-12-03T09:59:58+00:00",
+  "scope": "Fixed-policy, source-only diagnostic of one 786-node subtree. No compiler run or memory/time verdict was taken.",
+  "candidate": {
+    "file": "H4StrictActionResidual117_84_786.lean",
+    "bytes": 63737,
+    "sha256": "d1902784617f2200b8fe44053380aacaf2509df3980d921edfe1820137477655",
+    "git_blob": "bf4f38fd9a363eb1987453c2c3a8f1b0dae08fe9",
+    "audit_marker_sha256": "9f60e7f37124463cd5e74ff0320b0f71a56740ba0b1126513aea8dd13a11c140"
+  },
+  "control": {
+    "prior_786_source_sha256": "c518058f5930e71b76e4df1cc280d26566219cbbb56ce9dcb3f1d7435bfe8a69",
+    "prior_786_binding_sha256": "cb6a9cc903e322fdfd51b386c95ef0d73d42d9daa423a2301be2f2d69f863dc7",
+    "full_inverse_source_comparison": "Removing the new action and its lemmas, restoring four action uses and the baseline evaluator equality, and normalizing the fresh diagnostic marker recovers the complete prior 786 pilot. Fuel 213, seed index 53, both six-field snapshots/ancestries, and the exact target type remain unchanged."
+  },
+  "source_reasoning": {
+    "selector": "Stage the product of the candidate mask and fixed kernel, each of its shifts by one/two/three bits, and the live row mask. Each of the 15 original threshold expressions occurs once, in the original order. keepNonzero matches the mask and returns the same reconstructed positive value or calls its delayed next threshold.",
+    "row": "Stage the chosen mask, decoded row number, difference, start, remaining-candidate mask, and decoded point. Both the preferred and original fallback clause use those same numbers. The fallback is retained on invalid rows as well as on ordinary splits.",
+    "equivalence": "stageNat_eq and keepNonzero_eq are natural-number cases. Rewriting these identities and unfolding the definition yields stableRows_eq, stableRowAction_eq and stableNextAction_eq. Pointwise equality supplies function equality and existing nextAction_sound; the final checkStrict result is equated with the original checkWith nextAction. Forward declarations are proof obligations to be checked by Lean.",
+    "kernel_limit": "Nat-major case analysis forces weak-head constructor evaluation. A forced closed arithmetic primitive can produce a literal predecessor; the barrier does not guarantee deep normalization of an arbitrary successor expression or clear per-declaration caches.",
+    "tradeoff": "Original conflicts need not evaluate readPoint left; this staging eagerly computes readPoint 0 on conflicts. It also computes all three planes. Source-level elimination of repeated expressions is established; savings in kernel time or RSS must be measured on a matching baseline."
+  },
+  "independent_replay": {
+    "nodes": 786,
+    "forced": 493,
+    "split": 146,
+    "conflict": 147,
+    "threshold_test_success_histogram": {
+      "0": 147,
+      "1": 493,
+      "2": 138,
+      "3": 6,
+      "4": 2
+    },
+    "method": "For each of the 786 states, independently enumerate all open 15-term progressions using ordinary 218-point sets; choose minimal count then first difference/start and least remaining point. Compare the entire minimum-row mask, decoded (start,difference), selected point and action to the staged packed-mask operations using the pinned constants and all 15 parsed masks. All matched at every state. This native mathematical replay supplies no Lean proof.",
+    "unneeded_conflict_point_evaluations": 147,
+    "split_nodes_with_reused_fallback_inputs": 146
+  },
+  "new_declarations_bytes": 3319,
+  "run_decision": "Benchmark this against the unchanged baseline 786 source with the same environment before any large-pilot change or full-source expansion."
+}
