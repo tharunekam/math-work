@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T10:24:00Z",
-  "status": "lean_semantics_checked_packed_coverage_in_progress",
+  "updated_at": "2026-12-03T10:53:33Z",
+  "status": "official_checked_publication_handoff",
   "active_run": "w07-20261203-54d670a7-a265733-finish",
   "active_target": "oeis-a292570.R1.H1",
   "control_branch": "math-fleet-control",
@@ -24,35 +24,23 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "stage": "research",
+    "stage": "official_checked",
     "target": "oeis-a292570.R1.H1",
-    "proof_complete": false,
-    "kernel_checked": false,
-    "official_checked": false,
-    "source_head": "bc806a6e22327b0caded39148058c2d9a5df2920",
-    "scope": "Finite pandigital-addition H1; all 3265920 inputs covered by 1784 carry templates, independently replayed by a second algorithm; Lean proof and official check still pending.",
-    "certificate_sha256": "34fec173f9e1bc319d87a0088f9f3e144da048ff4998305e3cfe5b31ba5bcc36",
-    "computational_certificate_complete": true,
-    "semantic_pilot": {
-      "exit_code": 0,
-      "sha256": "83d50b8e6d575678c474f993077ad71414b9bd208e9b30788f5ec818cf4c0135",
-      "elapsed_seconds": 108.094,
-      "receipt": "research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/coverage/pilot-receipt.json",
-      "scope": "Classification, generic carry reconstruction, tables, and sampled finite checks compiled; not the whole H1."
-    },
-    "prerequisite_build": {
-      "exit_code": 0,
-      "completed_at": "2026-12-03T10:17:50.650047+00:00",
-      "genuine_lake_traces": true
-    }
+    "proof_complete": true,
+    "kernel_checked": true,
+    "official_checked": true,
+    "scope": "Exact finite A292570 R1 H1: every pandigital N < 10^10 has a pandigital partner M < 10^10 with pandigital sum. The sum may have eleven digits. All 3265920 inputs covered. H2 and the unbounded root are outside this result.",
+    "proof_sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+    "official_control_record": "bdf655886e5aded7b7e5aa81d6499b057beed4bf",
+    "accepted_packet_commit": "09ad24c2a2e7372ff3b162ff2c4625cea46542ee"
   },
-  "next_action": "Compile packed-lane correctness and full split-cover bridge against genuine imports, assemble bounded-memory complete source, independently review and run unmodified official checker. Packed pilot measured986ms per eligible split; full-run time not yet measured. Accepted A265733 handoff remains with publisher; fork object API and browser access timed out, no upstream success observed.",
+  "next_action": "Commit the accepted A292570 publisher marker, release only its exact target to the existing publisher, independently verify discovery, then claim the next deconflicted target. Track actual upstream landing for both A265733 and A292570.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/progress.json",
   "ownership_fence": {
     "worker_generation": 16,
     "target_generation": 1,
-    "control_head": "b804e571ad81c088123a1d8281abcbb5107028c6",
-    "heartbeat_at": "2026-12-03T10:23:08Z"
+    "control_head": "bdf655886e5aded7b7e5aa81d6499b057beed4bf",
+    "heartbeat_at": "2026-12-03T10:47:28Z"
   },
   "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
   "prior_official_checked_handoff": {
@@ -84,15 +72,50 @@
     "snapshot": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/prior-worker-state.json"
   },
   "publisher_handoff": {
-    "target": "oeis-a265733.R1.H1",
-    "marker": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/publisher-ready.json",
-    "receipt_commit": "be089268bc42ea7721a1e0ad97f09f7ff6f5fa38",
-    "official_record_commit": "8cdeca7540a1225cddd559406cbbf5044ebb2d09",
-    "transfer": "completed; exact target released while official_checked record remains",
-    "upstream_merged": false,
-    "control_release_commit": "3841c45ec0b4ff1badf6ad331af85403add1f0f6"
+    "schema_version": 1,
+    "target": "oeis-a292570.R1.H1",
+    "stage": "official_checked_publisher_ready",
+    "created_at": "2026-12-03T10:53:33Z",
+    "worker": "w07",
+    "proof": {
+      "path": "proofs/oeis-a292570.R1.H1.lean",
+      "sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+      "receipt_commit": "09ad24c2a2e7372ff3b162ff2c4625cea46542ee",
+      "verdict_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/verdict.json",
+      "independent_review_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/review/final-verdict.json",
+      "candidate_head": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
+      "scope": "Exact finite A292570 R1 H1: every pandigital N < 10^10 has a pandigital partner M < 10^10 with pandigital sum. The sum may have eleven digits. All 3265920 inputs covered. H2 and the unbounded root are outside this result."
+    },
+    "checker": {
+      "verdict": "accepted",
+      "proof_sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+      "head_sha": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
+      "checker_revision": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+      "report_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/checker-receipt.json",
+      "verdict_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/verdict.json"
+    },
+    "accepted_packet_commit": "09ad24c2a2e7372ff3b162ff2c4625cea46542ee",
+    "official_control_record": "bdf655886e5aded7b7e5aa81d6499b057beed4bf",
+    "clean_candidate": {
+      "commit": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
+      "base": "046b32a820cf98ee1e2fcd91ce8d3ca2dfc50d3e",
+      "sole_delta": "proofs/oeis-a292570.R1.H1.lean",
+      "patch_path": "research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/publication/candidate.patch"
+    },
+    "publication": {
+      "repository": "tharunekam/open-math-agents",
+      "upstream": "lefttosolve2/open-math-agents",
+      "base": "main",
+      "title_prefix": "[batch]",
+      "owner": "existing authenticated CLI publisher",
+      "target_transfer": "marker committed before guarded release; release receipt to follow",
+      "fork_write_confirmed": false,
+      "upstream_pr": null,
+      "upstream_merged": false
+    },
+    "next_action": "Existing publisher must perform current all-author exact-file deconfliction, claim publication, rerun the unchanged official checker on its fresh main-based branch, push only the Lean submission, then open or reconcile the [batch] PR. Check after timeout before retrying. Record completion only upon actual canonical merge."
   },
-  "last_checked_target": "oeis-a265733.R1.H1",
+  "last_checked_target": "oeis-a292570.R1.H1",
   "checked_handoffs": [
     {
       "target": "oeis-a265733.R1.H1",
@@ -102,9 +125,17 @@
       "marker_commit": "2b487aeb6bccb25ec019eb0964ce6eb8d756c094",
       "target_release_commit": "3841c45ec0b4ff1badf6ad331af85403add1f0f6",
       "upstream_merged": false
+    },
+    {
+      "target": "oeis-a292570.R1.H1",
+      "stage": "official_checked_publisher_ready",
+      "proof_sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+      "receipt_commit": "09ad24c2a2e7372ff3b162ff2c4625cea46542ee",
+      "official_record_commit": "bdf655886e5aded7b7e5aa81d6499b057beed4bf",
+      "target_release_commit": null,
+      "upstream_merged": false
     }
   ],
   "public_claim": "https://github.com/tharunekam/math-work/issues/29",
   "desk_diagnosis": "Claim returned HTTP404 before lease acquisition. Public step detail falls back to merged source files; claim requires a separate shared step-list record. Exact canonical statement/reduction remain open. No forced claim, no external lease. Internal target lease and public issue29 record ownership."
 }
-
