@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T14:45:14Z",
-  "status": "official_kernel_accepted",
+  "updated_at": "2026-12-03T14:48:56Z",
+  "status": "official_checked_publisher_ready",
   "active_run": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
   "active_target": "oeis-a185046.R2.H1",
   "control_branch": "math-fleet-control",
@@ -41,7 +41,7 @@
     "independent_acceptance_review": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/independent-acceptance-review.json",
     "candidate_commit": "9bef3048546ce82d60907e149e98ce62dc2cebce"
   },
-  "next_action": "Record exact official evidence in control, publish the checked proof through one canonical batch, and follow exact-head CI and canonical merge.",
+  "next_action": "Existing publisher should intake the exact checked file, recheck current prerequisite/collisions, publish one batch, and retain actual PR head and canonical merge evidence.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/progress.json",
   "ownership_fence": {
     "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
@@ -87,53 +87,51 @@
   },
   "publisher_handoff": {
     "schema_version": 1,
-    "target": "oeis-a292570.R1.H1",
-    "stage": "official_checked_withheld_competing_pr",
-    "created_at": "2026-12-03T10:53:33Z",
+    "target": "oeis-a185046.R2.H1",
+    "stage": "official_checked_publisher_ready",
+    "created_at": "2026-12-03T14:48:56Z",
     "worker": "w07",
+    "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
+    "scope": "Exact finite H1, all odd noncubes m ≤ 5000001; unbounded parent remains separate.",
     "proof": {
-      "path": "proofs/oeis-a292570.R1.H1.lean",
-      "sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
-      "receipt_commit": "09ad24c2a2e7372ff3b162ff2c4625cea46542ee",
-      "verdict_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/verdict.json",
-      "independent_review_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/review/final-verdict.json",
-      "candidate_head": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
-      "scope": "Exact finite A292570 R1 H1: every pandigital N < 10^10 has a pandigital partner M < 10^10 with pandigital sum. The sum may have eleven digits. All 3265920 inputs covered. H2 and the unbounded root are outside this result."
+      "path": "proofs/oeis-a185046.R2.H1.lean",
+      "sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+      "bytes": 517401,
+      "git_blob": "1b38b01d1888fc1733aa96ac107c50ce98898b15",
+      "receipt_commit": "31d150abcfdb9d3c250e41d3cc21bf67cadc8375",
+      "verdict_ref": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-verdict.json",
+      "independent_review_ref": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/independent-acceptance-review.json",
+      "candidate_head": "9bef3048546ce82d60907e149e98ce62dc2cebce"
     },
     "checker": {
       "verdict": "accepted",
-      "proof_sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
-      "head_sha": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
-      "checker_revision": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
-      "report_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/checker-receipt.json",
-      "verdict_ref": "https://github.com/tharunekam/math-work/blob/09ad24c2a2e7372ff3b162ff2c4625cea46542ee/research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/receipts/20261203T103609Z/verdict.json"
+      "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+      "head_sha": "9bef3048546ce82d60907e149e98ce62dc2cebce",
+      "checker_revision": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+      "report_ref": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-command-receipt.json",
+      "verdict_ref": "https://github.com/tharunekam/math-work/blob/31d150abcfdb9d3c250e41d3cc21bf67cadc8375/research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-verdict.json"
     },
-    "accepted_packet_commit": "09ad24c2a2e7372ff3b162ff2c4625cea46542ee",
-    "official_control_record": "bdf655886e5aded7b7e5aa81d6499b057beed4bf",
-    "clean_candidate": {
-      "commit": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
-      "base": "046b32a820cf98ee1e2fcd91ce8d3ca2dfc50d3e",
-      "sole_delta": "proofs/oeis-a292570.R1.H1.lean",
-      "patch_path": "research/math-fleet/workers/w07/runs/20261203T0929Z-a292570-54d670a7/publication/candidate.patch"
-    },
+    "official_control_record": "0fdc5aa1825875130dd197f52097be3a26a70d9a",
     "publication": {
       "repository": "tharunekam/open-math-agents",
       "upstream": "lefttosolve2/open-math-agents",
       "base": "main",
-      "title_prefix": "[batch]",
+      "title": "[batch] Formalize finite A185046 H1",
+      "canonical_branch": "math-fleet/proof/288ece17b9aef21546bccf4fc7c696add97e58b23cde04ec6f570c49a3807af2",
       "owner": "existing authenticated CLI publisher",
-      "target_transfer": "completed; target lease released through official coordinator, worker lease retained",
-      "fork_write_confirmed": false,
+      "fork_ref_mutation_attempted": false,
+      "pr_creation_attempted": false,
       "upstream_pr": null,
       "upstream_merged": false,
-      "control_release_commit": "d7edbf369e285e55e091cd8eaaa175d62333dfc7",
-      "marker_commit": "41aa9e05f7e17ee6bdd1c9ec9c2782d1b71412db",
-      "status": "withheld_competing_pr",
-      "competing_pr": "https://github.com/lefttosolve2/open-math-agents/pull/186722",
-      "ready_marker_removed": true
+      "target_transfer": "release follows verified marker commit"
     },
-    "next_action": "Keep our exact accepted proof and receipt immutable. Existing publisher must exclude it while the competing exact-target PR remains open or lands. Do not close or interfere with that PR. Reconsider only after actual closure without acceptance and a fresh global collision audit.",
-    "updated_at": "2026-12-03T10:54:33Z"
+    "routing": {
+      "direct_fork_blob_write": "ReadTimeout; expected blob404 on readback",
+      "direct_fork_tree_write": "ReadTimeout; expected tree404 on readback",
+      "brave_context": "originating browser context unavailable",
+      "fallback": "User-authorized math-work publisher-ready handoff"
+    },
+    "next_action": "Existing publisher should intake the exact checked file, recheck current prerequisite/collisions, publish one batch, and retain actual PR head and canonical merge evidence."
   },
   "last_checked_target": "oeis-a292570.R1.H1",
   "checked_handoffs": [
