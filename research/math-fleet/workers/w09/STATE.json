@@ -172,6 +172,12 @@
       "at": "2026-12-03T12:06:27.619903+00:00",
       "status": "complete_lean_candidate_second_full_rejection_repairing_simp",
       "full_root_lean_checked": false
+    },
+    {
+      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z",
+      "at": "2026-12-03T12:24:17.600154+00:00",
+      "status": "complete_exact_lean_source_v4_serial_reflection_official_check_running",
+      "full_root_lean_checked": false
     }
   ],
   "control_branch": "math-fleet-control",
@@ -421,17 +427,17 @@
     "new_proofs": 0,
     "new_submissions": 0,
     "new_acceptances": 0,
-    "external_claim": "Lead desk claim preserved; public note1082789; beat12:04Z showed no teammates or new notes.",
+    "external_claim": "Lead desk claim preserved; public note1082789; beat12:23Z showed no teammates or new notes.",
     "runtime_smoke": "Pinned Lean4.33.1; standalone helper source and axiom audit passed",
     "investigations": [
       "structural decomposition",
       "combinatorial coefficient dominance",
       "exact sparse coefficient search"
     ],
-    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/root/FORMALIZATION_STATUS.md",
-    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z",
+    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/root/FORMALIZATION_STATUS.md",
+    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z",
     "mathematical_status": "Complete original coefficient inequality for every n>=3; all infinite-parameter arguments independently reviewed; exact finite certificates fully reproduced. Formal root check and canonical acceptance still outstanding.",
-    "lean_status": "Revision2 passes static lint and resolves lexical errors, but whole-file Lean rejected after205.452s with three polynomial-evaluation simp goals. Revision3 will keep theorem statements unchanged and use explicit homomorphism rewrites. Full root acceptance/PR/merge still absent.",
+    "lean_status": "V3 repairs the actual substitution goals but whole check rejected with empty log, coincident host OOM increment. V4 preserves all proof bodies and types, changing382 numerical theorem declarations to ordinary Prop-valued defs to elaborate reflection sequentially. Static lint passes; unmodified official full check with passive RSS monitor is running. No accepted full root, canonical PR or merge.",
     "helper": {
       "theorem": "MO121687.CoefficientKernel.coefficient_correct",
       "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
@@ -485,7 +491,7 @@
       "finite_parameter_triples": 402230,
       "independent_audit": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/finite-final-review/audit.md"
     },
-    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/root/FORMALIZATION_STATUS.md",
+    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/root/FORMALIZATION_STATUS.md",
     "endpoint_simplification": {
       "n_from": 5,
       "n_to": 39,
@@ -530,6 +536,33 @@
       "all_dimensions_checked": false
     },
     "release_candidate": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/full-lean/registered-v4/proofs/mo-121687.lean",
+      "sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+      "bytes": 512763,
+      "registered_target": "OMA.S_mo_121687.main",
+      "statement_blob": "02d87847b946ca29d76e209a5e2dbc47a0b9c3a7",
+      "official_static_lint": true,
+      "official_full_status": "running",
+      "only_change_from_v3": "382 theorem to def declaration keywords; all proof bodies/types and final guarded theorem unchanged",
+      "delta_manifest": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/full-lean/registered-v4/numerical-scheduling-edits.json",
+      "base_research_snapshot": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/complete-research-snapshot.zip",
+      "base_source_files": 1233,
+      "delta_packet": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z",
+      "monitor": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/official-full/monitor.py"
+    },
+    "failed_full_check": {
+      "source_sha256": "4de829421862bd3c0d6cf6a70f9eae265c160ba507f52aa377bbb31c583a6fe3",
+      "verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt1-4de82942-parsing/verdict.json",
+      "elapsed_s": 402.582,
+      "reason": "does not compile: broad-import relation tokens collide with unspaced comparisons"
+    },
+    "next_prize_review": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/next-prize-recon/REVIEW.md",
+      "read_only": true,
+      "claimed": false,
+      "priority": "Rule30.centerColumn_not_eventually_periodic: fixed US$10000 sponsor prize, no complete route yet"
+    },
+    "previous_release_candidate": {
       "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/full-lean/registered-v2/proofs/mo-121687.lean",
       "sha256": "62fbaa9dace0c627589baea672890b55f2d4de2733541bfd7b3601471d66b587",
       "bytes": 514082,
@@ -545,20 +578,23 @@
       "official_verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt2-62fbaa9d-simp/verdict.json",
       "verdict_sha256": "b4d1c2647c3b8468862f80af54604d2375f4c1583f1a0681ba1ac53ff62db5c4"
     },
-    "failed_full_check": {
-      "source_sha256": "4de829421862bd3c0d6cf6a70f9eae265c160ba507f52aa377bbb31c583a6fe3",
-      "verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt1-4de82942-parsing/verdict.json",
-      "elapsed_s": 402.582,
-      "reason": "does not compile: broad-import relation tokens collide with unspaced comparisons"
+    "failed_v3_full_check": {
+      "source_sha256": "c609e2eddac28990619edb45cc2cba6c61668f19c201990f09c0d3cef89b7600",
+      "verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/official-full/attempt3-c609e2ed-emptylog/verdict.json",
+      "elapsed_s": 293.557,
+      "gate_wait_s": 60,
+      "reason": "does not compile; empty log",
+      "hypothesis": "OOM; host-global counter27to28 atfinish, not process-attributed"
     },
-    "next_prize_review": {
-      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/next-prize-recon/REVIEW.md",
-      "read_only": true,
-      "claimed": false,
-      "priority": "Rule30.centerColumn_not_eventually_periodic: fixed US$10000 sponsor prize, no complete route yet"
+    "human_proof": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/paper/PROOF.md",
+      "scalar_verifier": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/paper/verify.py",
+      "full_argument": true,
+      "root_kernel_acceptance": false,
+      "strict_monotonicity": "separate written corollary, not registered Lean guard"
     }
   },
-  "next_action": "Repair two H2Assembly substitution lemmas under full Mathlib using explicit rewrites, validate that concrete integration risk, assemble immutablev3 and rerun unchanged official full checker. On acceptance, refresh canonical main/claims/pending paths and create clean sole-file [batch] submission, then follow actual upstream landing. Keep prior failed versions. Do not duplicate MO503885 PR179759.",
+  "next_action": "Inspect v4 actual official full checker plus passive process memory trace. Preserve any failure. On exact acceptance, finalize independent hash-bound review and current-base clean sole-file [batch] submission; refresh ownership/public pending paths, record publish intent and reconcile timeout/502 before retry. Keep tracking actual canonical merge. If resource failure persists, use measured per-process evidence to reduce legitimate proof elaboration memory, keeping checker and target unchanged.",
   "previous_active_run": {
     "run_id": "interactive-w09-20261202T0438Z-mo503885",
     "worker_generation": 10,
@@ -586,8 +622,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "complete_lean_candidate_second_full_rejection_repairing_simp",
-  "updated_at": "2026-12-03T12:09:00.383725+00:00",
+  "status": "complete_exact_lean_source_v4_serial_reflection_official_check_running",
+  "updated_at": "2026-12-03T12:24:17.600154+00:00",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",

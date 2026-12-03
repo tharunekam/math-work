@@ -1,0 +1,9 @@
+# Numerical certificate scheduling in Lean 4.33.1
+
+Revision 4 preserves all proposition types, proof bodies, arithmetic data and the final theorem. It declares 382 certificate proofs with the ordinary Lean command `def`. The exact changes occupy one keyword on each of 382 lines, recorded in `numerical-scheduling-edits.json`. This includes all 465 occurrences of `decide +kernel` and the two additional bounded arithmetic tables for the dense and moderate ranges.
+
+The pinned frontend enables asynchronous elaboration by default in `Lean/Elab/Frontend.lean` at line 292. In `Lean/Elab/MutualDef.lean` at lines 1237–1243, its single-declaration dispatcher chooses asynchronous proof elaboration for a theorem with a complete header. An ordinary definition follows the synchronous elaboration branch. For kernel-mode `decide`, `Lean/Elab/Tactic/Decide.lean` at line 116 synchronously checks the auxiliary proof. The revision therefore makes each selected numerical proof elaborate before the frontend advances to the next declaration. The normal checker and axiom audit still apply. Lean's `linter.defProp` may report stylistic warnings.
+
+The pinned shell defaults to the hardware concurrency in `Lean/Shell.lean` at lines 219–223. The local runtime's implementation obtains the number of online processors from `sysconf`, which returned nine on this host. The command in the official checker passes no explicit thread count. Its checker, executable, arguments, options, and exact registered target are unchanged.
+
+Revision 3 exited without a Lean diagnostic at 12:17:17 UTC. The host-wide out-of-memory kill counter increased from 27 to 28 during that run. This is evidence of a contemporaneous host memory event. The separate monitored official check on revision 4 measures the effect of the scheduling change and determines the proof verdict.
