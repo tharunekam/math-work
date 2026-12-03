@@ -1,0 +1,141 @@
+{
+  "state": "official_checked",
+  "reviewed_utc": "2026-12-03T10:42:50.167401+00:00",
+  "reviewer": "a292570_final_review; independent of all proof, certificate, numerical and checker authors",
+  "proof": "proofs/oeis-a292570.R1.H1.lean",
+  "theorem": "OMA.solution",
+  "target": "OMA.R_oeis_a292570_R1.H1",
+  "bytes": 129403,
+  "sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69",
+  "git_blob": "dd325afe455044e5a88226cf02bad1c91607fb3c",
+  "parts": {
+    "symbolic/Interface.lean": "d966738f9f6543537c0146aca91c05e03dac52dac1a2fe441a23d2b0cf5c8782",
+    "classification/Classification.lean": "4c194de10c490c6f19ad4fb7b6c16d7c8ee693023ce2672c172f8cb589831358",
+    "symbolic/Bridge.part": "d3209779474042ea8395d0d54d8f0a5f05a088c364126b0648587690792c456f",
+    "coverage/Masks.part": "7d2b09f6c50813f09c5bf636a4161c787876e59a14a978d4553122ed7b352b65",
+    "symbolic/RowData.part": "a7c078b4143118bd93d1eda0423d36cbcb90c02130f628b319dc941425ac9cbe",
+    "symbolic/RowChecks.part": "a238857c17d341c26612d6c8f6159a7a716396900d0ed1dba725671ae64fc4ba",
+    "coverage/Halves.part": "aa096aba11a5c274ef6d97bbd831ad6afb4e33cd16192e9ff16e20f719364646",
+    "coverage/Lanes.part": "663a445761238081107c35d17886c1ce25175921e66a7bb7572c6a4c3ecc1441",
+    "coverage/Packed.part": "70433fdfbd1be8e9792fbf43791f99d772e099824f999dd73e2e9891fdeef914",
+    "coverage/Fast.part": "917569b5f5c0c163c7595534b769079def0b68c7830cbe1339d90e502a3cd23b",
+    "coverage/SplitSound.part": "d02f0b95dcb965a6a5e36cad0b26a606d594a700cd497668de581f7bd536044a",
+    "coverage/FastBlocks.part": "3489ac754434f78cb376aac25446e2ff9594043bd42a15c43e1258076022e2ec"
+  },
+  "parts_exactly_reassemble_source": true,
+  "delta_from_rejected_candidate": {
+    "commit": "719684b317235cb3c9446ea2b70ac64fecbea459",
+    "changed_lines": 126,
+    "change": "Every changed line removes exactly two initial spaces before a branch bullet; the root bullet column and child columns now follow Lean tactic layout. Other bytes and all declarations are identical."
+  },
+  "checker_revision": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+  "fresh_base": "046b32a820cf98ee1e2fcd91ce8d3ca2dfc50d3e",
+  "trusted_same_at_checker_and_base": {
+    "tools/check.sh": {
+      "git_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+      "sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf"
+    },
+    "tools/lint.py": {
+      "git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f"
+    },
+    "tools/oma_audit.lean": {
+      "git_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "sha256": "d473a98797e10a52126c5960dcdd64c54fe1fb85124b8c4abecb6428d8da820f"
+    },
+    "tools/oma_stage.lean": {
+      "git_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4"
+    },
+    "tools/proof_checkout.py": {
+      "git_blob": "a13369755aaf056681e56e446673c55d7fbd145d",
+      "sha256": "369fd772f51cea7e16f76337da8f37641182d68771ecfa0f3be0841afb855b0f"
+    },
+    "data/catalog.json": {
+      "git_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "sha256": "3aca811ce338ddba582cd46aef321c3e9fe165220c77207201d3c25a21e9970e"
+    },
+    "statements/oeis-a292570.lean": {
+      "git_blob": "e1837d2a2bb534af8a806c5914de81e70b91823f",
+      "sha256": "62c7bfddcc89f76fc6ff485300e41b39a5f06bc1bc50145784a0b251f3871232"
+    },
+    "reductions/oeis-a292570.R1.lean": {
+      "git_blob": "5d225c5b30b11e79ee6a1dfec9b54d2ed47b0177",
+      "sha256": "7b57a04b05ed70e223f0c0b9a87e9026949a46eb5bb31c6aa72e9e560fd8d2b4"
+    }
+  },
+  "source_review": {
+    "original_statement": "The imported IsPandigital uses membership in Nat.digits 10 n, including all digits 0 through 9. R1.H1 quantifies over pandigital N < 10^10 and requires a pandigital M < 10^10 with N + M pandigital. It permits an eleventh digit in the sum. H2 and the unbounded OEIS conjecture are outside this result.",
+    "classification": "The ten-element nodup range occurs in the input's digits, and Nat.digits_length_le_iff bounds their length by ten. Subpermutation and length equality yield a permutation. Pandigitality excludes N = 0 and the original leading-digit lemma excludes zero as the last, most-significant entry.",
+    "row_certificate": "A nonzero accepted mask supplies a surviving bit. Intersection forces it also to belong to the initial mask, whose strictly-below-2^1784 bound places the index in the checked table. rowOK validates partner bounds and surjectivity, result-digit coverage accounting for the possible final carry, zero incoming carry, carry consistency across each selected edge, and correct terminal carry and nonzero leading digits. rowsRange_get selects every row including the final partial block of 24.",
+    "decimal_addition": "path_add uses the base-ten division algorithm and induction along the units-first input columns. Edge conditions identify consecutive carries, the initial incoming carry vanishes, and the terminal condition appends exactly the computed final carry when nonzero. The leading-digit checks make Nat.digits_ofDigits applicable to both partner and result. Ten partner digits below ten bound M strictly by 10^10, and surjectivity gives all required digits in both numbers.",
+    "finite_completeness": "For any eligible digits the first five form a subset of range 10. listBits identifies that subset exactly by testBit and yields a key below 1024. Nodup/disjointness of the two halves proves the high half permutes its complement. The low half is split into four ordered entries plus its last digit a; the high half starts with f and has four remaining entries. mem_permOrders includes the actual order on each side. The high filter tests the final, most-significant digit only. The crossing edge from a to f is retained. All 1024 keys are dispatched, of which exactly 252 have two five-element halves.",
+    "packed_nonzero_check": "Each low 1784-bit intersection c satisfies 0 <= c <= 2^1784 - 1. Adding 2^1784 - 1 sets the next bit precisely for nonzero c, with maximum sum 2^1785 - 2 below the 1785-bit lane modulus. laneCheck_sound projects the first lane with Nat arithmetic and reduces to the tail; AND with masks after truncation cannot fabricate an intersection. The optimized 96- and 120-lane broadcasts are proved equal to multiplication by stride, with a generic case for all other counts.",
+    "circularity_and_trust": "The single import is the exact R1 prerequisite. All helper declarations are inside A292570. The entry point is exactly OMA.solution of the explicitly qualified H1. Neither upstream main occurs in the proof. The source contains no declared axiom, sorry, native_decide, metaprogramming, custom syntax, unsafe definition, or audit-output injection. The concrete predicates are verified by ordinary decide +kernel, and the only local options increase depth and heartbeat allowances inside the unchanged outer checker time limit.",
+    "independent_numerical_evidence": "Reviewed the raw generator and emitted Lean data bindings, the actual independent row/mask parser, decimal-addition C++ audit, and matching stdout and receipts. All 3,265,920 inputs have an ordinary decimal witness. The chosen witnesses included 55,121 ten-digit sums and 3,210,799 eleven-digit sums. These audits supply corroborating evidence; the candidate itself directly checks emitted constants in Lean.",
+    "checker_environment": "Compared five trusted checker files plus data/catalog.json, statement and reduction at the original checker revision and fresh upstream base. Checked both original prerequisite files in the compiler working tree against actual Git objects and the scout copies. The formal project retains the upstream checker's standard library registrations in lakefile.toml. The command stages Git-sourced prerequisites, compiles under the original timeout, appends a root-qualified type guard and obtains the reported dependency axioms using an unpredictable checker marker."
+  },
+  "finite_dispatch": {
+    "row_checks": 1784,
+    "row_packets": 56,
+    "key_checks": 1024,
+    "key_packets": 64,
+    "five_plus_five_keys": 252,
+    "low_permutations_per_valid_key": 120,
+    "high_orders_per_key_frequency": {
+      "96": 126,
+      "120": 126
+    },
+    "all_admissible_inputs": 3265920
+  },
+  "certificate_audit_sha256": {
+    "decimal-audit.json": "e20be00818bbf8b05f34f10a72234822169ceb57309b9137bcaae8351795837f",
+    "lean-data-audit.json": "8be7763900ae151ab0082c527b532c12aeb43a55a65cfa97c0334aa21344121a",
+    "decimal-emitted-audit.json": "0b3d28574d04d30cbbaf29ccdc7eac505d8b4b238cb394644623b8c03a13c566"
+  },
+  "pilot_bindings": {
+    "pilot": {
+      "receipt_sha256": "5084c8366daca3a688ed24bf9080cdce8d5901574a78b62626eb6c4cb9e04cc2",
+      "source_sha256": "83d50b8e6d575678c474f993077ad71414b9bd208e9b30788f5ec818cf4c0135",
+      "exit_code": 0
+    },
+    "generic-32": {
+      "receipt_sha256": "3fc2d1ea3958fd9980289c5f86236bc812af64211a606c5626ac8e3af0b499a6",
+      "source_sha256": "b115e923bcbea060a6675aadaa7812b312f4b702ea98a00db09f77dd4b9b5a60",
+      "exit_code": 1
+    },
+    "packet": {
+      "receipt_sha256": "836c865f2a9b8ab74ba7ab3037d2b3627330afc6d4b6ba624d6b1438c3d929be",
+      "source_sha256": "da783041df02f0fa7aeee965ad7e2e53fa4b00b9e5768b68a02c661782878777",
+      "exit_code": 0
+    }
+  },
+  "prior_failed_generic_pilot_is_separate": true,
+  "original_lint_sha256": "eeff354782c508137c36efb329927e874179252a85b6e87d8c3c23da6f7b3909",
+  "official_run_id": "20261203T103609Z",
+  "git_candidate": {
+    "commit": "ef25850d294d489f8b86d4dac47ac1ca8b1a6c1f",
+    "tree": "33837c116fee441e189d682a83518f8063b314c5",
+    "parent": "046b32a820cf98ee1e2fcd91ce8d3ca2dfc50d3e",
+    "delta": "One ordinary file added",
+    "added": "proofs/oeis-a292570.R1.H1.lean",
+    "patch_sha256": "777fc392d50d3bc35a09678dd5620bd33ad61de709f727bf0275adcab2c7fbc4",
+    "local_ref": "refs/heads/research-a292570-h1-54d670a7-v2"
+  },
+  "official_result": {
+    "verdict": "accepted",
+    "run_id": "20261203T103609Z",
+    "receipt_sha256": "d0e4074396c12e14e67a80ac7a91f37fd77c98967aee14570a381edc05f7e621",
+    "verdict_sha256": "336eb66776c237c4704beffd2c0a2b3b8d9f2bce56d2345c2e49e5bedaec1b8a",
+    "actual_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "submitted_source_hash_unchanged": true,
+    "checker_inputs_unchanged": true,
+    "wall_seconds": 371.965
+  },
+  "review_code_sha256": "2f6d69f9a99bdde47827e97ae3807c2e5af160c9356a182116bd41bd1205f71a"
+}
