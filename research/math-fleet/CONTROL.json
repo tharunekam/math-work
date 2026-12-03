@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T17:37:39Z",
-      "op": "record",
-      "revision": 1431,
-      "run_id": "w01-20261203-9b970b7031c0-brave",
-      "target": "mo-364725",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-03T17:38:03Z",
       "op": "release_target",
       "revision": 1432,
@@ -815,9 +807,17 @@
       "run_id": "w03-764add3cd876-20261203T2157-foreground",
       "target": "mo-393297",
       "worker": "w03"
+    },
+    {
+      "at": "2026-12-03T23:06:09Z",
+      "op": "record",
+      "revision": 1531,
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
+      "target": "Green14.W_3_17.R1.H1.R1.H4",
+      "worker": "w02"
     }
   ],
-  "revision": 1530,
+  "revision": 1531,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -2622,7 +2622,48 @@
         "worker_generation": 24
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "c1274c38d26f96e6ab7e7bcde99976707b7d5d17",
+            "kind": "helper",
+            "path": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/formal/KernelBridge.lean",
+            "proof_sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+            "target_id": "Green14.W_3_17.R1.H1.R1.H4"
+          },
+          "canonical_accepted": false,
+          "complete_certificate": false,
+          "conditional_lemma_checks": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "report_ref": "https://github.com/tharunekam/math-work/blob/c1274c38d26f96e6ab7e7bcde99976707b7d5d17/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/formal/KernelAudit-receipt.json"
+          },
+          "full_target_proved": false,
+          "independent_review": {
+            "proof_sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/c1274c38d26f96e6ab7e7bcde99976707b7d5d17/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/root-review.json",
+            "reviewer_id": "root-independent-of-formal-bridge-author",
+            "verdict": "pass_conditional_helper_only"
+          },
+          "next_action": "A new search/decomposition or reusable complete certificate is required. Preserve tested encodings and checked bridge; do not repeat unchanged short searches or publish an incomplete trace.",
+          "official_checked": false,
+          "scope": "Kernel-checked conditional H4-to-CNF implication and soundness of a pure RUP verifier; complete contradiction certificate remains missing. Not an H4 proof or reduction submission.",
+          "solver_observation": {
+            "conflicts": 6657149,
+            "report_ref": "https://github.com/tharunekam/math-work/blob/c1274c38d26f96e6ab7e7bcde99976707b7d5d17/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/certificate/manifest.json",
+            "result": "UNKNOWN",
+            "seconds": 300
+          },
+          "source_parent_sha256": "724f26a689303613886fd859be9a1555d74c1d49d33bac39f34623edb129bce2"
+        },
+        "owner": "w02",
+        "stage": "research",
+        "updated_at": "2026-12-03T23:06:09Z"
+      }
     },
     "OeisA247824.conjecture_1.R1.H1.R1.H1": {
       "generation": 1,
@@ -7959,7 +8000,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T23:03:35Z",
+  "updated_at": "2026-12-03T23:06:09Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
