@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T14:07:45Z",
+  "updated_at": "2026-12-03T14:30:27Z",
   "status": "official_checker_running",
   "active_run": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
   "active_target": "oeis-a185046.R2.H1",
@@ -33,7 +33,7 @@
     "feasibility_receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/feasibility/feasibility-receipt.json",
     "accepted": false,
     "proof_sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
-    "receipt": "research/math-fleet/workers/w07/runs/20261203T1101Z-a185046-54d670a7/receipts/20261203T121338Z/checker-receipt.json",
+    "receipt": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea/official-command-receipt.json",
     "recovery_run": "research/math-fleet/workers/w07/runs/20261203T1355Z-a185046-993f2fea",
     "official_verdict": "pending"
   },
@@ -45,10 +45,10 @@
     "worker_generation": 17,
     "target": "oeis-a185046.R2.H1",
     "target_generation": 2,
-    "head": "00f500c20ce4b25bdc3244d2072fa0459f10b58b",
-    "revision": 1256,
-    "last_heartbeat": "2026-12-03T14:04:41Z",
-    "expires_at": "2026-12-03T15:34:41Z"
+    "head": "24828cc24770f4551d6c34da6838d6af6fce6cd2",
+    "revision": 1290,
+    "last_heartbeat": "2026-12-03T14:28:54Z",
+    "expires_at": "2026-12-03T15:58:54Z"
   },
   "run_exit_plan": "Checkpoint actual source, receipts and publication state; release only this run's current fences.",
   "prior_official_checked_handoff": {
@@ -71,7 +71,7 @@
   "last_run": "w07-20261203-594793f51e18-fresh-root",
   "last_target": "oeis-a292570.R1.H1",
   "last_checked_source_commit": "783255999afc09868a0e687579502875fe27ae01",
-  "external_claim_held": true,
+  "external_claim_held": false,
   "worker_release": {
     "released": false,
     "worker_generation": 17,
@@ -155,10 +155,11 @@
     }
   ],
   "public_claim": "https://github.com/tharunekam/math-work/issues/32",
-  "desk_diagnosis": "Exact desk claim confirmed HTTP200 at12:09:49UTC with rolelead and0others; prior connection outages preserved. TAKING notePOST timedout, statusunconfirmed; boardreconciliationrequired beforeanyretry.",
+  "desk_diagnosis": "Recovery exact desk claim returned HTTP200 with lead role and zero others. The later heartbeat POST returned HTTP403; current desk lease is unconfirmed. Internal worker/target ownership is renewed and verified.",
   "external_site_claim": {
-    "role": "lead",
+    "role_at_successful_claim": "lead",
     "others_working_at_claim": 0,
-    "credentials_stored_privately": true
+    "last_heartbeat_http_status": 403,
+    "current_lease_confirmed": false
   }
 }
