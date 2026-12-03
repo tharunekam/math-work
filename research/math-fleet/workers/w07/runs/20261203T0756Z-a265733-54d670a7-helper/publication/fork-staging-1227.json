@@ -1,0 +1,86 @@
+{
+  "created_at": "2026-12-03 12:29:46 UTC",
+  "operations": [
+    {
+      "key": "a265_fork_blob_readback_1222",
+      "evidence": {
+        "observed_at": "2026-12-03 12:21:06 UTC",
+        "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/blobs/0021c5f02293ab3615a4fb18fe1ff93492c21642",
+        "isError": true,
+        "raw": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "Not Found",
+              "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "key": "a265_fork_blob_stage_1222",
+      "evidence": {
+        "started": "2026-12-03 12:22:02 UTC",
+        "finished": "2026-12-03 12:22:12 UTC",
+        "target": "oeis-a265733.R1.H1",
+        "source_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+        "expected_git_blob": "0021c5f02293ab3615a4fb18fe1ff93492c21642",
+        "scope": "Unreferenced checked-source blob only; no tree, commit, ref or PR mutation",
+        "isError": true,
+        "result": {
+          "error": "ReadTimeout: ",
+          "error_code": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "key": "a265_fork_blob_stage_readback_1222",
+      "evidence": {
+        "observed_at": "2026-12-03 12:24:08 UTC",
+        "isError": true
+      }
+    },
+    {
+      "key": "a265_fork_tree_stage_1227",
+      "evidence": {
+        "started": "2026-12-03 12:26:45 UTC",
+        "finished": "2026-12-03 12:26:53 UTC",
+        "scope": "Unreferenced exact checked A265733 staging tree; no commit, branch, ref or PR mutation",
+        "expected_tree": "91ab4f790baa2bd8ca347d5ec5865190b88fcc4f",
+        "isError": true,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "tool call error: tool call failed for `codex_apps/github.create_tree`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "key": "a265_fork_tree_stage_readback_1227",
+      "evidence": {
+        "observed_at": "2026-12-03 12:27:22 UTC",
+        "url": "https://api.github.com/repos/tharunekam/open-math-agents/git/trees/91ab4f790baa2bd8ca347d5ec5865190b88fcc4f",
+        "isError": true,
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#get-a-tree\",\"status\":\"404\"}",
+        "content_excerpt": [
+          "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#get-a-tree\",\"status\":\"404\"}"
+        ]
+      }
+    }
+  ],
+  "publication_state": "No commit, ref, branch or PR mutations attempted. Fork object staging remains unconfirmed; expected tree readback returned404. Existing publisher marker retained."
+}

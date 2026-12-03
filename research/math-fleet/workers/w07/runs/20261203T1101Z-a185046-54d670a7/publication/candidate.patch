@@ -1,19 +1,19 @@
-From 0b2e8399eb6f5ff6924680428d69a723c5c045af Mon Sep 17 00:00:00 2001
+From c51104042989a8c503996052b5a475df063d759d Mon Sep 17 00:00:00 2001
 From: Codex <codex@openai.com>
-Date: Thu, 3 Dec 2026 06:57:23 -0500
+Date: Thu, 3 Dec 2026 07:24:12 -0500
 Subject: [PATCH] Prove finite prime-cube witnesses for A185046 R2 H1
 
 ---
- proofs/oeis-a185046.R2.H1.lean | 1657 ++++++++++++++++++++++++++++++++
- 1 file changed, 1657 insertions(+)
+ proofs/oeis-a185046.R2.H1.lean | 2225 ++++++++++++++++++++++++++++++++
+ 1 file changed, 2225 insertions(+)
  create mode 100644 proofs/oeis-a185046.R2.H1.lean
 
 diff --git a/proofs/oeis-a185046.R2.H1.lean b/proofs/oeis-a185046.R2.H1.lean
 new file mode 100644
-index 000000000..9ba1bc8c2
+index 000000000..1b38b01d1
 --- /dev/null
 +++ b/proofs/oeis-a185046.R2.H1.lean
-@@ -0,0 +1,1657 @@
+@@ -0,0 +1,2225 @@
 +import OMAReductions.R_oeis_a185046_R2
 +
 +namespace A185046
@@ -308,97 +308,97 @@ index 000000000..9ba1bc8c2
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk0 :
++private noncomputable def generatedChunk0 :
 +    [trialChunk0].flatten = (List.range' 2 311).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk1 :
++private noncomputable def generatedChunk1 :
 +    [trialChunk1].flatten = (List.range' 313 414).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk2 :
++private noncomputable def generatedChunk2 :
 +    [trialChunk2].flatten = (List.range' 727 444).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk3 :
++private noncomputable def generatedChunk3 :
 +    [trialChunk3].flatten = (List.range' 1171 450).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk4 :
++private noncomputable def generatedChunk4 :
 +    [trialChunk4].flatten = (List.range' 1621 510).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk5 :
++private noncomputable def generatedChunk5 :
 +    [trialChunk5].flatten = (List.range' 2131 528).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk6 :
++private noncomputable def generatedChunk6 :
 +    [trialChunk6].flatten = (List.range' 2659 510).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk7 :
++private noncomputable def generatedChunk7 :
 +    [trialChunk7].flatten = (List.range' 3169 504).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk8 :
++private noncomputable def generatedChunk8 :
 +    [trialChunk8].flatten = (List.range' 3673 544).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk9 :
++private noncomputable def generatedChunk9 :
 +    [trialChunk9].flatten = (List.range' 4217 542).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk10 :
++private noncomputable def generatedChunk10 :
 +    [trialChunk10].flatten = (List.range' 4759 564).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk11 :
++private noncomputable def generatedChunk11 :
 +    [trialChunk11].flatten = (List.range' 5323 528).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk12 :
++private noncomputable def generatedChunk12 :
 +    [trialChunk12].flatten = (List.range' 5851 538).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk13 :
++private noncomputable def generatedChunk13 :
 +    [trialChunk13].flatten = (List.range' 6389 588).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk14 :
++private noncomputable def generatedChunk14 :
 +    [trialChunk14].flatten = (List.range' 6977 596).filter smallSurvivor := by
 +  decide +kernel
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+private theorem generatedChunk15 :
++private noncomputable def generatedChunk15 :
 +    [trialChunk15].flatten = (List.range' 7573 404).filter smallSurvivor := by
 +  decide +kernel
 +
@@ -475,7 +475,7 @@ index 000000000..9ba1bc8c2
 +
 +set_option maxRecDepth 8192 in
 +set_option maxHeartbeats 0 in
-+theorem densePSpec : ∀ p ∈ densePs, p.Prime ∧ Odd p ∧ p ≤ 503 := by
++noncomputable def densePSpec : ∀ p ∈ densePs, p.Prime ∧ Odd p ∧ p ≤ 503 := by
 +  have hall : densePs.all (fun p => densePrimeCheck p && decide (3 ≤ p ∧ p ≤ 503)) = true := by
 +    decide +kernel
 +  intro p hp
@@ -790,13 +790,31 @@ index 000000000..9ba1bc8c2
 +private noncomputable def entries (k : Nat) : List Nat :=
 +  if k < 1221 then unpack maxEntries (piece k) 0 else []
 +
-+private noncomputable def pOf (w : Nat) : Nat := primeAt (w / 2048 - 1)
++private noncomputable def rankCount : Nat := 409
++private theorem rankCount_pos : 0 < rankCount := by decide
++private noncomputable def pOf (w : Nat) : Nat := primeAt ((w / 2048 - 1) % rankCount)
 +private noncomputable def iOf (k w : Nat) : Nat := k*2048 + w%2048
 +private noncomputable def qOf (k w : Nat) : Nat := ((pOf w)^3 - (2*iOf k w+1))/2
 +
-+private noncomputable def entryOK (k w : Nat) : Bool :=
-+  pOK (pOf w) && decide (1 < qOf k w ∧ qOf k w < 966367641600 ∧
-+    2*iOf k w+1 + 2*qOf k w = (pOf w)^3)
++private noncomputable def dictionaryOK (r : Nat) : Bool :=
++  let p := primeAt r
++  pOK p && decide (509 ≤ p ∧ p ≤ 12097 ∧ p%2 = 1)
++
++private theorem uniform_entry
++    {k w : Nat} (hk : k < 1221)
++    (hps : ∀ r < rankCount, dictionaryOK r = true) :
++    (pOf w).Prime ∧ 1 < qOf k w ∧ qOf k w < 966367641600 ∧
++      2*iOf k w + 1 + 2*qOf k w = (pOf w)^3 := by
++  have h := hps ((w/2048-1)%rankCount) (Nat.mod_lt _ rankCount_pos)
++  change (pOK (pOf w) && decide (509 ≤ pOf w ∧ pOf w ≤ 12097 ∧ pOf w%2 = 1)) = true at h
++  simp only [Bool.and_eq_true_iff,decide_eq_true_eq] at h
++  have hlo : 131872229 ≤ (pOf w)^3 := Nat.pow_le_pow_left h.2.1 3
++  have hhi : (pOf w)^3 ≤ 1770243636673 := Nat.pow_le_pow_left h.2.2.1 3
++  have hpar : (pOf w)^3 % 2 = 1 := by
++    rw [Nat.pow_mod, h.2.2.2]
++  refine ⟨pOK_sound h.1,?_⟩
++  unfold qOf iOf
++  exact ⟨by omega, by omega, by omega⟩
 +
 +private noncomputable def low (k w : Nat) : Bool := decide (qOf k w < 3774873600)
 +
@@ -806,7 +824,7 @@ index 000000000..9ba1bc8c2
 +
 +private noncomputable def blockOK (k : Nat) : Bool :=
 +  let xs := entries k
-+  xs.all (entryOK k) && decide (Nat.gcd (qList true k xs) middle = 1) &&
++  decide (Nat.gcd (qList true k xs) middle = 1) &&
 +    decide (common % qList false k xs = 0)
 +
 +private noncomputable def sectionOK (s : Nat) : Bool :=
@@ -870,7 +888,8 @@ index 000000000..9ba1bc8c2
 +noncomputable def mask (start width : Nat) : Nat :=
 +  if start%2048 = 0 then bitBlocks (start/2048) width 32 else 0
 +
-+private theorem sound_if (hok : ∀ k < 1221, blockOK k = true)
++private theorem sound_if (hps : ∀ r < rankCount, dictionaryOK r = true)
++    (hok : ∀ k < 1221, blockOK k = true)
 +    (hg : ∀ s < 64, sectionOK s = true) {start width j : Nat} (hm : (mask start width).testBit j = true) :
 +    ∃ p q : Nat, p.Prime ∧ q.Prime ∧ (2*(start+j)+1)+2*q = p^3 := by
 +  unfold mask at hm
@@ -880,8 +899,7 @@ index 000000000..9ba1bc8c2
 +    have hkey := entry_key hw
 +    have hb := hok k hkey
 +    simp only [blockOK,Bool.and_eq_true_iff,decide_eq_true_eq] at hb
-+    have hent := List.all_eq_true.mp hb.1.1 w hw
-+    simp only [entryOK,Bool.and_eq_true_iff,decide_eq_true_eq] at hent
++    have hent := uniform_entry (w := w) hkey hps
 +    have hd := qList_dvd (k := k) hw
 +    have hq : (qOf k w).Prime := by
 +      by_cases hlow : qOf k w < 3774873600
@@ -890,7 +908,7 @@ index 000000000..9ba1bc8c2
 +        apply ranged_prime (c := 4) hent.2.1 (by decide) hlow
 +        intro s hs
 +        have hsec := of_decide_eq_true (show decide _ = true from hg s (by omega))
-+        exact Nat.Coprime.of_dvd hd (Nat.dvd_of_mod_eq_zero (hsec.2 hs)) hb.1.2
++        exact Nat.Coprime.of_dvd hd (Nat.dvd_of_mod_eq_zero (hsec.2 hs)) hb.1
 +      · have hbool : low k w = false := by simp [low,hlow]
 +        rw [hbool] at hd
 +        apply ranged_prime (c := 64) hent.2.1 (by decide) hent.2.2.1
@@ -898,441 +916,682 @@ index 000000000..9ba1bc8c2
 +        have hsec := of_decide_eq_true (show decide _ = true from hg s hs)
 +        exact Nat.Coprime.coprime_dvd_left (hd.trans (Nat.dvd_of_mod_eq_zero hb.2)) hsec.1
 +    have hi : iOf k w = start+j := by unfold iOf; omega
-+    exact ⟨pOf w,qOf k w,pOK_sound hent.1,hq,by simpa only [hi] using hent.2.2.2⟩
++    exact ⟨pOf w,qOf k w,hent.1,hq,by simpa only [hi] using hent.2.2.2⟩
 +  · simp at hm
 +
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b0 : scan blockOK 0 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b16 : scan blockOK 16 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b32 : scan blockOK 32 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b48 : scan blockOK 48 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b64 : scan blockOK 64 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b80 : scan blockOK 80 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b96 : scan blockOK 96 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b112 : scan blockOK 112 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b128 : scan blockOK 128 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b144 : scan blockOK 144 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b160 : scan blockOK 160 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b176 : scan blockOK 176 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b192 : scan blockOK 192 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b208 : scan blockOK 208 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b224 : scan blockOK 224 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b240 : scan blockOK 240 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b256 : scan blockOK 256 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b272 : scan blockOK 272 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b288 : scan blockOK 288 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b304 : scan blockOK 304 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b320 : scan blockOK 320 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b336 : scan blockOK 336 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b352 : scan blockOK 352 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b368 : scan blockOK 368 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b384 : scan blockOK 384 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b400 : scan blockOK 400 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b416 : scan blockOK 416 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b432 : scan blockOK 432 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b448 : scan blockOK 448 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b464 : scan blockOK 464 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b480 : scan blockOK 480 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b496 : scan blockOK 496 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b512 : scan blockOK 512 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b528 : scan blockOK 528 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b544 : scan blockOK 544 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b560 : scan blockOK 560 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b576 : scan blockOK 576 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b592 : scan blockOK 592 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b608 : scan blockOK 608 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b624 : scan blockOK 624 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b640 : scan blockOK 640 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b656 : scan blockOK 656 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b672 : scan blockOK 672 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b688 : scan blockOK 688 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b704 : scan blockOK 704 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b720 : scan blockOK 720 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b736 : scan blockOK 736 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b752 : scan blockOK 752 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b768 : scan blockOK 768 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b784 : scan blockOK 784 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b800 : scan blockOK 800 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b816 : scan blockOK 816 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b832 : scan blockOK 832 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b848 : scan blockOK 848 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b864 : scan blockOK 864 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b880 : scan blockOK 880 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b896 : scan blockOK 896 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b912 : scan blockOK 912 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b928 : scan blockOK 928 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b944 : scan blockOK 944 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b960 : scan blockOK 960 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b976 : scan blockOK 976 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b992 : scan blockOK 992 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1008 : scan blockOK 1008 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1024 : scan blockOK 1024 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1040 : scan blockOK 1040 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1056 : scan blockOK 1056 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1072 : scan blockOK 1072 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1088 : scan blockOK 1088 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1104 : scan blockOK 1104 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1120 : scan blockOK 1120 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1136 : scan blockOK 1136 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1152 : scan blockOK 1152 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1168 : scan blockOK 1168 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1184 : scan blockOK 1184 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1200 : scan blockOK 1200 16 = true := by decide +kernel
-+set_option maxHeartbeats 0 in
-+set_option maxRecDepth 8192 in
-+private theorem b1216 : scan blockOK 1216 5 = true := by decide +kernel
-+private theorem allBlocks : scan blockOK 0 1221 = true :=
-+  (scan_join (s := 0) (a := 608) (b := 613) (scan_join (s := 0) (a := 304) (b := 304) (scan_join (s := 0) (a := 144) (b := 160) (scan_join (s := 0) (a := 64) (b := 80) (scan_join (s := 0) (a := 32) (b := 32) (scan_join (s := 0) (a := 16) (b := 16) b0 b16) (scan_join (s := 32) (a := 16) (b := 16) b32 b48)) (scan_join (s := 64) (a := 32) (b := 48) (scan_join (s := 64) (a := 16) (b := 16) b64 b80) (scan_join (s := 96) (a := 16) (b := 32) b96 (scan_join (s := 112) (a := 16) (b := 16) b112 b128)))) (scan_join (s := 144) (a := 80) (b := 80) (scan_join (s := 144) (a := 32) (b := 48) (scan_join (s := 144) (a := 16) (b := 16) b144 b160) (scan_join (s := 176) (a := 16) (b := 32) b176 (scan_join (s := 192) (a := 16) (b := 16) b192 b208))) (scan_join (s := 224) (a := 32) (b := 48) (scan_join (s := 224) (a := 16) (b := 16) b224 b240) (scan_join (s := 256) (a := 16) (b := 32) b256 (scan_join (s := 272) (a := 16) (b := 16) b272 b288))))) (scan_join (s := 304) (a := 144) (b := 160) (scan_join (s := 304) (a := 64) (b := 80) (scan_join (s := 304) (a := 32) (b := 32) (scan_join (s := 304) (a := 16) (b := 16) b304 b320) (scan_join (s := 336) (a := 16) (b := 16) b336 b352)) (scan_join (s := 368) (a := 32) (b := 48) (scan_join (s := 368) (a := 16) (b := 16) b368 b384) (scan_join (s := 400) (a := 16) (b := 32) b400 (scan_join (s := 416) (a := 16) (b := 16) b416 b432)))) (scan_join (s := 448) (a := 80) (b := 80) (scan_join (s := 448) (a := 32) (b := 48) (scan_join (s := 448) (a := 16) (b := 16) b448 b464) (scan_join (s := 480) (a := 16) (b := 32) b480 (scan_join (s := 496) (a := 16) (b := 16) b496 b512))) (scan_join (s := 528) (a := 32) (b := 48) (scan_join (s := 528) (a := 16) (b := 16) b528 b544) (scan_join (s := 560) (a := 16) (b := 32) b560 (scan_join (s := 576) (a := 16) (b := 16) b576 b592)))))) (scan_join (s := 608) (a := 304) (b := 309) (scan_join (s := 608) (a := 144) (b := 160) (scan_join (s := 608) (a := 64) (b := 80) (scan_join (s := 608) (a := 32) (b := 32) (scan_join (s := 608) (a := 16) (b := 16) b608 b624) (scan_join (s := 640) (a := 16) (b := 16) b640 b656)) (scan_join (s := 672) (a := 32) (b := 48) (scan_join (s := 672) (a := 16) (b := 16) b672 b688) (scan_join (s := 704) (a := 16) (b := 32) b704 (scan_join (s := 720) (a := 16) (b := 16) b720 b736)))) (scan_join (s := 752) (a := 80) (b := 80) (scan_join (s := 752) (a := 32) (b := 48) (scan_join (s := 752) (a := 16) (b := 16) b752 b768) (scan_join (s := 784) (a := 16) (b := 32) b784 (scan_join (s := 800) (a := 16) (b := 16) b800 b816))) (scan_join (s := 832) (a := 32) (b := 48) (scan_join (s := 832) (a := 16) (b := 16) b832 b848) (scan_join (s := 864) (a := 16) (b := 32) b864 (scan_join (s := 880) (a := 16) (b := 16) b880 b896))))) (scan_join (s := 912) (a := 160) (b := 149) (scan_join (s := 912) (a := 80) (b := 80) (scan_join (s := 912) (a := 32) (b := 48) (scan_join (s := 912) (a := 16) (b := 16) b912 b928) (scan_join (s := 944) (a := 16) (b := 32) b944 (scan_join (s := 960) (a := 16) (b := 16) b960 b976))) (scan_join (s := 992) (a := 32) (b := 48) (scan_join (s := 992) (a := 16) (b := 16) b992 b1008) (scan_join (s := 1024) (a := 16) (b := 32) b1024 (scan_join (s := 1040) (a := 16) (b := 16) b1040 b1056)))) (scan_join (s := 1072) (a := 80) (b := 69) (scan_join (s := 1072) (a := 32) (b := 48) (scan_join (s := 1072) (a := 16) (b := 16) b1072 b1088) (scan_join (s := 1104) (a := 16) (b := 32) b1104 (scan_join (s := 1120) (a := 16) (b := 16) b1120 b1136))) (scan_join (s := 1152) (a := 32) (b := 37) (scan_join (s := 1152) (a := 16) (b := 16) b1152 b1168) (scan_join (s := 1184) (a := 16) (b := 21) b1184 (scan_join (s := 1200) (a := 16) (b := 5) b1200 b1216)))))))
++-- Each finite check is a value with a kernel-checked equality.
++private structure Checked (b : Bool) : Type where
++  ok : b = true
 +
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g0 : scan sectionOK 0 1 = true := by decide +kernel
++private noncomputable def smallPrimes : Checked (scan dictionaryOK 0 rankCount) := ⟨by decide +kernel⟩
++
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g1 : scan sectionOK 1 1 = true := by decide +kernel
++private noncomputable def b0 : Checked (scan blockOK 0 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g2 : scan sectionOK 2 1 = true := by decide +kernel
++private noncomputable def b8 : Checked (scan blockOK 8 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g3 : scan sectionOK 3 1 = true := by decide +kernel
++private noncomputable def b16 : Checked (scan blockOK 16 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g4 : scan sectionOK 4 1 = true := by decide +kernel
++private noncomputable def b24 : Checked (scan blockOK 24 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g5 : scan sectionOK 5 1 = true := by decide +kernel
++private noncomputable def b32 : Checked (scan blockOK 32 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g6 : scan sectionOK 6 1 = true := by decide +kernel
++private noncomputable def b40 : Checked (scan blockOK 40 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g7 : scan sectionOK 7 1 = true := by decide +kernel
++private noncomputable def b48 : Checked (scan blockOK 48 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g8 : scan sectionOK 8 1 = true := by decide +kernel
++private noncomputable def b56 : Checked (scan blockOK 56 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g9 : scan sectionOK 9 1 = true := by decide +kernel
++private noncomputable def b64 : Checked (scan blockOK 64 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g10 : scan sectionOK 10 1 = true := by decide +kernel
++private noncomputable def b72 : Checked (scan blockOK 72 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g11 : scan sectionOK 11 1 = true := by decide +kernel
++private noncomputable def b80 : Checked (scan blockOK 80 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g12 : scan sectionOK 12 1 = true := by decide +kernel
++private noncomputable def b88 : Checked (scan blockOK 88 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g13 : scan sectionOK 13 1 = true := by decide +kernel
++private noncomputable def b96 : Checked (scan blockOK 96 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g14 : scan sectionOK 14 1 = true := by decide +kernel
++private noncomputable def b104 : Checked (scan blockOK 104 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g15 : scan sectionOK 15 1 = true := by decide +kernel
++private noncomputable def b112 : Checked (scan blockOK 112 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g16 : scan sectionOK 16 1 = true := by decide +kernel
++private noncomputable def b120 : Checked (scan blockOK 120 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g17 : scan sectionOK 17 1 = true := by decide +kernel
++private noncomputable def b128 : Checked (scan blockOK 128 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g18 : scan sectionOK 18 1 = true := by decide +kernel
++private noncomputable def b136 : Checked (scan blockOK 136 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g19 : scan sectionOK 19 1 = true := by decide +kernel
++private noncomputable def b144 : Checked (scan blockOK 144 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g20 : scan sectionOK 20 1 = true := by decide +kernel
++private noncomputable def b152 : Checked (scan blockOK 152 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g21 : scan sectionOK 21 1 = true := by decide +kernel
++private noncomputable def b160 : Checked (scan blockOK 160 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g22 : scan sectionOK 22 1 = true := by decide +kernel
++private noncomputable def b168 : Checked (scan blockOK 168 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g23 : scan sectionOK 23 1 = true := by decide +kernel
++private noncomputable def b176 : Checked (scan blockOK 176 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g24 : scan sectionOK 24 1 = true := by decide +kernel
++private noncomputable def b184 : Checked (scan blockOK 184 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g25 : scan sectionOK 25 1 = true := by decide +kernel
++private noncomputable def b192 : Checked (scan blockOK 192 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g26 : scan sectionOK 26 1 = true := by decide +kernel
++private noncomputable def b200 : Checked (scan blockOK 200 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g27 : scan sectionOK 27 1 = true := by decide +kernel
++private noncomputable def b208 : Checked (scan blockOK 208 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g28 : scan sectionOK 28 1 = true := by decide +kernel
++private noncomputable def b216 : Checked (scan blockOK 216 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g29 : scan sectionOK 29 1 = true := by decide +kernel
++private noncomputable def b224 : Checked (scan blockOK 224 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g30 : scan sectionOK 30 1 = true := by decide +kernel
++private noncomputable def b232 : Checked (scan blockOK 232 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g31 : scan sectionOK 31 1 = true := by decide +kernel
++private noncomputable def b240 : Checked (scan blockOK 240 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g32 : scan sectionOK 32 1 = true := by decide +kernel
++private noncomputable def b248 : Checked (scan blockOK 248 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g33 : scan sectionOK 33 1 = true := by decide +kernel
++private noncomputable def b256 : Checked (scan blockOK 256 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g34 : scan sectionOK 34 1 = true := by decide +kernel
++private noncomputable def b264 : Checked (scan blockOK 264 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g35 : scan sectionOK 35 1 = true := by decide +kernel
++private noncomputable def b272 : Checked (scan blockOK 272 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g36 : scan sectionOK 36 1 = true := by decide +kernel
++private noncomputable def b280 : Checked (scan blockOK 280 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g37 : scan sectionOK 37 1 = true := by decide +kernel
++private noncomputable def b288 : Checked (scan blockOK 288 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g38 : scan sectionOK 38 1 = true := by decide +kernel
++private noncomputable def b296 : Checked (scan blockOK 296 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g39 : scan sectionOK 39 1 = true := by decide +kernel
++private noncomputable def b304 : Checked (scan blockOK 304 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g40 : scan sectionOK 40 1 = true := by decide +kernel
++private noncomputable def b312 : Checked (scan blockOK 312 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g41 : scan sectionOK 41 1 = true := by decide +kernel
++private noncomputable def b320 : Checked (scan blockOK 320 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g42 : scan sectionOK 42 1 = true := by decide +kernel
++private noncomputable def b328 : Checked (scan blockOK 328 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g43 : scan sectionOK 43 1 = true := by decide +kernel
++private noncomputable def b336 : Checked (scan blockOK 336 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g44 : scan sectionOK 44 1 = true := by decide +kernel
++private noncomputable def b344 : Checked (scan blockOK 344 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g45 : scan sectionOK 45 1 = true := by decide +kernel
++private noncomputable def b352 : Checked (scan blockOK 352 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g46 : scan sectionOK 46 1 = true := by decide +kernel
++private noncomputable def b360 : Checked (scan blockOK 360 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g47 : scan sectionOK 47 1 = true := by decide +kernel
++private noncomputable def b368 : Checked (scan blockOK 368 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g48 : scan sectionOK 48 1 = true := by decide +kernel
++private noncomputable def b376 : Checked (scan blockOK 376 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g49 : scan sectionOK 49 1 = true := by decide +kernel
++private noncomputable def b384 : Checked (scan blockOK 384 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g50 : scan sectionOK 50 1 = true := by decide +kernel
++private noncomputable def b392 : Checked (scan blockOK 392 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g51 : scan sectionOK 51 1 = true := by decide +kernel
++private noncomputable def b400 : Checked (scan blockOK 400 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g52 : scan sectionOK 52 1 = true := by decide +kernel
++private noncomputable def b408 : Checked (scan blockOK 408 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g53 : scan sectionOK 53 1 = true := by decide +kernel
++private noncomputable def b416 : Checked (scan blockOK 416 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g54 : scan sectionOK 54 1 = true := by decide +kernel
++private noncomputable def b424 : Checked (scan blockOK 424 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g55 : scan sectionOK 55 1 = true := by decide +kernel
++private noncomputable def b432 : Checked (scan blockOK 432 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g56 : scan sectionOK 56 1 = true := by decide +kernel
++private noncomputable def b440 : Checked (scan blockOK 440 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g57 : scan sectionOK 57 1 = true := by decide +kernel
++private noncomputable def b448 : Checked (scan blockOK 448 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g58 : scan sectionOK 58 1 = true := by decide +kernel
++private noncomputable def b456 : Checked (scan blockOK 456 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g59 : scan sectionOK 59 1 = true := by decide +kernel
++private noncomputable def b464 : Checked (scan blockOK 464 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g60 : scan sectionOK 60 1 = true := by decide +kernel
++private noncomputable def b472 : Checked (scan blockOK 472 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g61 : scan sectionOK 61 1 = true := by decide +kernel
++private noncomputable def b480 : Checked (scan blockOK 480 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g62 : scan sectionOK 62 1 = true := by decide +kernel
++private noncomputable def b488 : Checked (scan blockOK 488 8) := ⟨by decide +kernel⟩
 +set_option maxHeartbeats 0 in
 +set_option maxRecDepth 8192 in
-+private theorem g63 : scan sectionOK 63 1 = true := by decide +kernel
++private noncomputable def b496 : Checked (scan blockOK 496 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b504 : Checked (scan blockOK 504 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b512 : Checked (scan blockOK 512 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b520 : Checked (scan blockOK 520 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b528 : Checked (scan blockOK 528 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b536 : Checked (scan blockOK 536 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b544 : Checked (scan blockOK 544 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b552 : Checked (scan blockOK 552 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b560 : Checked (scan blockOK 560 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b568 : Checked (scan blockOK 568 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b576 : Checked (scan blockOK 576 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b584 : Checked (scan blockOK 584 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b592 : Checked (scan blockOK 592 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b600 : Checked (scan blockOK 600 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b608 : Checked (scan blockOK 608 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b616 : Checked (scan blockOK 616 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b624 : Checked (scan blockOK 624 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b632 : Checked (scan blockOK 632 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b640 : Checked (scan blockOK 640 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b648 : Checked (scan blockOK 648 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b656 : Checked (scan blockOK 656 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b664 : Checked (scan blockOK 664 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b672 : Checked (scan blockOK 672 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b680 : Checked (scan blockOK 680 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b688 : Checked (scan blockOK 688 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b696 : Checked (scan blockOK 696 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b704 : Checked (scan blockOK 704 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b712 : Checked (scan blockOK 712 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b720 : Checked (scan blockOK 720 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b728 : Checked (scan blockOK 728 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b736 : Checked (scan blockOK 736 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b744 : Checked (scan blockOK 744 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b752 : Checked (scan blockOK 752 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b760 : Checked (scan blockOK 760 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b768 : Checked (scan blockOK 768 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b776 : Checked (scan blockOK 776 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b784 : Checked (scan blockOK 784 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b792 : Checked (scan blockOK 792 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b800 : Checked (scan blockOK 800 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b808 : Checked (scan blockOK 808 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b816 : Checked (scan blockOK 816 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b824 : Checked (scan blockOK 824 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b832 : Checked (scan blockOK 832 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b840 : Checked (scan blockOK 840 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b848 : Checked (scan blockOK 848 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b856 : Checked (scan blockOK 856 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b864 : Checked (scan blockOK 864 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b872 : Checked (scan blockOK 872 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b880 : Checked (scan blockOK 880 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b888 : Checked (scan blockOK 888 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b896 : Checked (scan blockOK 896 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b904 : Checked (scan blockOK 904 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b912 : Checked (scan blockOK 912 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b920 : Checked (scan blockOK 920 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b928 : Checked (scan blockOK 928 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b936 : Checked (scan blockOK 936 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b944 : Checked (scan blockOK 944 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b952 : Checked (scan blockOK 952 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b960 : Checked (scan blockOK 960 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b968 : Checked (scan blockOK 968 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b976 : Checked (scan blockOK 976 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b984 : Checked (scan blockOK 984 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b992 : Checked (scan blockOK 992 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1000 : Checked (scan blockOK 1000 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1008 : Checked (scan blockOK 1008 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1016 : Checked (scan blockOK 1016 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1024 : Checked (scan blockOK 1024 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1032 : Checked (scan blockOK 1032 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1040 : Checked (scan blockOK 1040 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1048 : Checked (scan blockOK 1048 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1056 : Checked (scan blockOK 1056 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1064 : Checked (scan blockOK 1064 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1072 : Checked (scan blockOK 1072 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1080 : Checked (scan blockOK 1080 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1088 : Checked (scan blockOK 1088 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1096 : Checked (scan blockOK 1096 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1104 : Checked (scan blockOK 1104 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1112 : Checked (scan blockOK 1112 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1120 : Checked (scan blockOK 1120 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1128 : Checked (scan blockOK 1128 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1136 : Checked (scan blockOK 1136 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1144 : Checked (scan blockOK 1144 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1152 : Checked (scan blockOK 1152 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1160 : Checked (scan blockOK 1160 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1168 : Checked (scan blockOK 1168 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1176 : Checked (scan blockOK 1176 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1184 : Checked (scan blockOK 1184 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1192 : Checked (scan blockOK 1192 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1200 : Checked (scan blockOK 1200 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1208 : Checked (scan blockOK 1208 8) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def b1216 : Checked (scan blockOK 1216 5) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private theorem allBlocks : scan blockOK 0 1221 = true :=
++  (@scan_join blockOK 0 608 613 (@scan_join blockOK 0 304 304 (@scan_join blockOK 0 152 152 (@scan_join blockOK 0 72 80 (@scan_join blockOK 0 32 40 (@scan_join blockOK 0 16 16 (@scan_join blockOK 0 8 8 b0.ok b8.ok) (@scan_join blockOK 16 8 8 b16.ok b24.ok)) (@scan_join blockOK 32 16 24 (@scan_join blockOK 32 8 8 b32.ok b40.ok) (@scan_join blockOK 48 8 16 b48.ok (@scan_join blockOK 56 8 8 b56.ok b64.ok)))) (@scan_join blockOK 72 40 40 (@scan_join blockOK 72 16 24 (@scan_join blockOK 72 8 8 b72.ok b80.ok) (@scan_join blockOK 88 8 16 b88.ok (@scan_join blockOK 96 8 8 b96.ok b104.ok))) (@scan_join blockOK 112 16 24 (@scan_join blockOK 112 8 8 b112.ok b120.ok) (@scan_join blockOK 128 8 16 b128.ok (@scan_join blockOK 136 8 8 b136.ok b144.ok))))) (@scan_join blockOK 152 72 80 (@scan_join blockOK 152 32 40 (@scan_join blockOK 152 16 16 (@scan_join blockOK 152 8 8 b152.ok b160.ok) (@scan_join blockOK 168 8 8 b168.ok b176.ok)) (@scan_join blockOK 184 16 24 (@scan_join blockOK 184 8 8 b184.ok b192.ok) (@scan_join blockOK 200 8 16 b200.ok (@scan_join blockOK 208 8 8 b208.ok b216.ok)))) (@scan_join blockOK 224 40 40 (@scan_join blockOK 224 16 24 (@scan_join blockOK 224 8 8 b224.ok b232.ok) (@scan_join blockOK 240 8 16 b240.ok (@scan_join blockOK 248 8 8 b248.ok b256.ok))) (@scan_join blockOK 264 16 24 (@scan_join blockOK 264 8 8 b264.ok b272.ok) (@scan_join blockOK 280 8 16 b280.ok (@scan_join blockOK 288 8 8 b288.ok b296.ok)))))) (@scan_join blockOK 304 152 152 (@scan_join blockOK 304 72 80 (@scan_join blockOK 304 32 40 (@scan_join blockOK 304 16 16 (@scan_join blockOK 304 8 8 b304.ok b312.ok) (@scan_join blockOK 320 8 8 b320.ok b328.ok)) (@scan_join blockOK 336 16 24 (@scan_join blockOK 336 8 8 b336.ok b344.ok) (@scan_join blockOK 352 8 16 b352.ok (@scan_join blockOK 360 8 8 b360.ok b368.ok)))) (@scan_join blockOK 376 40 40 (@scan_join blockOK 376 16 24 (@scan_join blockOK 376 8 8 b376.ok b384.ok) (@scan_join blockOK 392 8 16 b392.ok (@scan_join blockOK 400 8 8 b400.ok b408.ok))) (@scan_join blockOK 416 16 24 (@scan_join blockOK 416 8 8 b416.ok b424.ok) (@scan_join blockOK 432 8 16 b432.ok (@scan_join blockOK 440 8 8 b440.ok b448.ok))))) (@scan_join blockOK 456 72 80 (@scan_join blockOK 456 32 40 (@scan_join blockOK 456 16 16 (@scan_join blockOK 456 8 8 b456.ok b464.ok) (@scan_join blockOK 472 8 8 b472.ok b480.ok)) (@scan_join blockOK 488 16 24 (@scan_join blockOK 488 8 8 b488.ok b496.ok) (@scan_join blockOK 504 8 16 b504.ok (@scan_join blockOK 512 8 8 b512.ok b520.ok)))) (@scan_join blockOK 528 40 40 (@scan_join blockOK 528 16 24 (@scan_join blockOK 528 8 8 b528.ok b536.ok) (@scan_join blockOK 544 8 16 b544.ok (@scan_join blockOK 552 8 8 b552.ok b560.ok))) (@scan_join blockOK 568 16 24 (@scan_join blockOK 568 8 8 b568.ok b576.ok) (@scan_join blockOK 584 8 16 b584.ok (@scan_join blockOK 592 8 8 b592.ok b600.ok))))))) (@scan_join blockOK 608 304 309 (@scan_join blockOK 608 152 152 (@scan_join blockOK 608 72 80 (@scan_join blockOK 608 32 40 (@scan_join blockOK 608 16 16 (@scan_join blockOK 608 8 8 b608.ok b616.ok) (@scan_join blockOK 624 8 8 b624.ok b632.ok)) (@scan_join blockOK 640 16 24 (@scan_join blockOK 640 8 8 b640.ok b648.ok) (@scan_join blockOK 656 8 16 b656.ok (@scan_join blockOK 664 8 8 b664.ok b672.ok)))) (@scan_join blockOK 680 40 40 (@scan_join blockOK 680 16 24 (@scan_join blockOK 680 8 8 b680.ok b688.ok) (@scan_join blockOK 696 8 16 b696.ok (@scan_join blockOK 704 8 8 b704.ok b712.ok))) (@scan_join blockOK 720 16 24 (@scan_join blockOK 720 8 8 b720.ok b728.ok) (@scan_join blockOK 736 8 16 b736.ok (@scan_join blockOK 744 8 8 b744.ok b752.ok))))) (@scan_join blockOK 760 72 80 (@scan_join blockOK 760 32 40 (@scan_join blockOK 760 16 16 (@scan_join blockOK 760 8 8 b760.ok b768.ok) (@scan_join blockOK 776 8 8 b776.ok b784.ok)) (@scan_join blockOK 792 16 24 (@scan_join blockOK 792 8 8 b792.ok b800.ok) (@scan_join blockOK 808 8 16 b808.ok (@scan_join blockOK 816 8 8 b816.ok b824.ok)))) (@scan_join blockOK 832 40 40 (@scan_join blockOK 832 16 24 (@scan_join blockOK 832 8 8 b832.ok b840.ok) (@scan_join blockOK 848 8 16 b848.ok (@scan_join blockOK 856 8 8 b856.ok b864.ok))) (@scan_join blockOK 872 16 24 (@scan_join blockOK 872 8 8 b872.ok b880.ok) (@scan_join blockOK 888 8 16 b888.ok (@scan_join blockOK 896 8 8 b896.ok b904.ok)))))) (@scan_join blockOK 912 152 157 (@scan_join blockOK 912 72 80 (@scan_join blockOK 912 32 40 (@scan_join blockOK 912 16 16 (@scan_join blockOK 912 8 8 b912.ok b920.ok) (@scan_join blockOK 928 8 8 b928.ok b936.ok)) (@scan_join blockOK 944 16 24 (@scan_join blockOK 944 8 8 b944.ok b952.ok) (@scan_join blockOK 960 8 16 b960.ok (@scan_join blockOK 968 8 8 b968.ok b976.ok)))) (@scan_join blockOK 984 40 40 (@scan_join blockOK 984 16 24 (@scan_join blockOK 984 8 8 b984.ok b992.ok) (@scan_join blockOK 1000 8 16 b1000.ok (@scan_join blockOK 1008 8 8 b1008.ok b1016.ok))) (@scan_join blockOK 1024 16 24 (@scan_join blockOK 1024 8 8 b1024.ok b1032.ok) (@scan_join blockOK 1040 8 16 b1040.ok (@scan_join blockOK 1048 8 8 b1048.ok b1056.ok))))) (@scan_join blockOK 1064 80 77 (@scan_join blockOK 1064 40 40 (@scan_join blockOK 1064 16 24 (@scan_join blockOK 1064 8 8 b1064.ok b1072.ok) (@scan_join blockOK 1080 8 16 b1080.ok (@scan_join blockOK 1088 8 8 b1088.ok b1096.ok))) (@scan_join blockOK 1104 16 24 (@scan_join blockOK 1104 8 8 b1104.ok b1112.ok) (@scan_join blockOK 1120 8 16 b1120.ok (@scan_join blockOK 1128 8 8 b1128.ok b1136.ok)))) (@scan_join blockOK 1144 40 37 (@scan_join blockOK 1144 16 24 (@scan_join blockOK 1144 8 8 b1144.ok b1152.ok) (@scan_join blockOK 1160 8 16 b1160.ok (@scan_join blockOK 1168 8 8 b1168.ok b1176.ok))) (@scan_join blockOK 1184 16 21 (@scan_join blockOK 1184 8 8 b1184.ok b1192.ok) (@scan_join blockOK 1200 8 13 b1200.ok (@scan_join blockOK 1208 8 5 b1208.ok b1216.ok))))))))
++
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g0 : Checked (scan sectionOK 0 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g1 : Checked (scan sectionOK 1 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g2 : Checked (scan sectionOK 2 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g3 : Checked (scan sectionOK 3 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g4 : Checked (scan sectionOK 4 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g5 : Checked (scan sectionOK 5 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g6 : Checked (scan sectionOK 6 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g7 : Checked (scan sectionOK 7 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g8 : Checked (scan sectionOK 8 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g9 : Checked (scan sectionOK 9 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g10 : Checked (scan sectionOK 10 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g11 : Checked (scan sectionOK 11 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g12 : Checked (scan sectionOK 12 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g13 : Checked (scan sectionOK 13 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g14 : Checked (scan sectionOK 14 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g15 : Checked (scan sectionOK 15 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g16 : Checked (scan sectionOK 16 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g17 : Checked (scan sectionOK 17 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g18 : Checked (scan sectionOK 18 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g19 : Checked (scan sectionOK 19 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g20 : Checked (scan sectionOK 20 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g21 : Checked (scan sectionOK 21 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g22 : Checked (scan sectionOK 22 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g23 : Checked (scan sectionOK 23 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g24 : Checked (scan sectionOK 24 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g25 : Checked (scan sectionOK 25 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g26 : Checked (scan sectionOK 26 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g27 : Checked (scan sectionOK 27 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g28 : Checked (scan sectionOK 28 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g29 : Checked (scan sectionOK 29 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g30 : Checked (scan sectionOK 30 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g31 : Checked (scan sectionOK 31 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g32 : Checked (scan sectionOK 32 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g33 : Checked (scan sectionOK 33 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g34 : Checked (scan sectionOK 34 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g35 : Checked (scan sectionOK 35 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g36 : Checked (scan sectionOK 36 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g37 : Checked (scan sectionOK 37 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g38 : Checked (scan sectionOK 38 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g39 : Checked (scan sectionOK 39 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g40 : Checked (scan sectionOK 40 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g41 : Checked (scan sectionOK 41 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g42 : Checked (scan sectionOK 42 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g43 : Checked (scan sectionOK 43 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g44 : Checked (scan sectionOK 44 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g45 : Checked (scan sectionOK 45 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g46 : Checked (scan sectionOK 46 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g47 : Checked (scan sectionOK 47 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g48 : Checked (scan sectionOK 48 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g49 : Checked (scan sectionOK 49 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g50 : Checked (scan sectionOK 50 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g51 : Checked (scan sectionOK 51 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g52 : Checked (scan sectionOK 52 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g53 : Checked (scan sectionOK 53 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g54 : Checked (scan sectionOK 54 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g55 : Checked (scan sectionOK 55 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g56 : Checked (scan sectionOK 56 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g57 : Checked (scan sectionOK 57 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g58 : Checked (scan sectionOK 58 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g59 : Checked (scan sectionOK 59 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g60 : Checked (scan sectionOK 60 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g61 : Checked (scan sectionOK 61 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g62 : Checked (scan sectionOK 62 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
++private noncomputable def g63 : Checked (scan sectionOK 63 1) := ⟨by decide +kernel⟩
++set_option maxHeartbeats 0 in
++set_option maxRecDepth 8192 in
 +private theorem allSections : scan sectionOK 0 64 = true :=
-+  (scan_join (s := 0) (a := 32) (b := 32) (scan_join (s := 0) (a := 16) (b := 16) (scan_join (s := 0) (a := 8) (b := 8) (scan_join (s := 0) (a := 4) (b := 4) (scan_join (s := 0) (a := 2) (b := 2) (scan_join (s := 0) (a := 1) (b := 1) g0 g1) (scan_join (s := 2) (a := 1) (b := 1) g2 g3)) (scan_join (s := 4) (a := 2) (b := 2) (scan_join (s := 4) (a := 1) (b := 1) g4 g5) (scan_join (s := 6) (a := 1) (b := 1) g6 g7))) (scan_join (s := 8) (a := 4) (b := 4) (scan_join (s := 8) (a := 2) (b := 2) (scan_join (s := 8) (a := 1) (b := 1) g8 g9) (scan_join (s := 10) (a := 1) (b := 1) g10 g11)) (scan_join (s := 12) (a := 2) (b := 2) (scan_join (s := 12) (a := 1) (b := 1) g12 g13) (scan_join (s := 14) (a := 1) (b := 1) g14 g15)))) (scan_join (s := 16) (a := 8) (b := 8) (scan_join (s := 16) (a := 4) (b := 4) (scan_join (s := 16) (a := 2) (b := 2) (scan_join (s := 16) (a := 1) (b := 1) g16 g17) (scan_join (s := 18) (a := 1) (b := 1) g18 g19)) (scan_join (s := 20) (a := 2) (b := 2) (scan_join (s := 20) (a := 1) (b := 1) g20 g21) (scan_join (s := 22) (a := 1) (b := 1) g22 g23))) (scan_join (s := 24) (a := 4) (b := 4) (scan_join (s := 24) (a := 2) (b := 2) (scan_join (s := 24) (a := 1) (b := 1) g24 g25) (scan_join (s := 26) (a := 1) (b := 1) g26 g27)) (scan_join (s := 28) (a := 2) (b := 2) (scan_join (s := 28) (a := 1) (b := 1) g28 g29) (scan_join (s := 30) (a := 1) (b := 1) g30 g31))))) (scan_join (s := 32) (a := 16) (b := 16) (scan_join (s := 32) (a := 8) (b := 8) (scan_join (s := 32) (a := 4) (b := 4) (scan_join (s := 32) (a := 2) (b := 2) (scan_join (s := 32) (a := 1) (b := 1) g32 g33) (scan_join (s := 34) (a := 1) (b := 1) g34 g35)) (scan_join (s := 36) (a := 2) (b := 2) (scan_join (s := 36) (a := 1) (b := 1) g36 g37) (scan_join (s := 38) (a := 1) (b := 1) g38 g39))) (scan_join (s := 40) (a := 4) (b := 4) (scan_join (s := 40) (a := 2) (b := 2) (scan_join (s := 40) (a := 1) (b := 1) g40 g41) (scan_join (s := 42) (a := 1) (b := 1) g42 g43)) (scan_join (s := 44) (a := 2) (b := 2) (scan_join (s := 44) (a := 1) (b := 1) g44 g45) (scan_join (s := 46) (a := 1) (b := 1) g46 g47)))) (scan_join (s := 48) (a := 8) (b := 8) (scan_join (s := 48) (a := 4) (b := 4) (scan_join (s := 48) (a := 2) (b := 2) (scan_join (s := 48) (a := 1) (b := 1) g48 g49) (scan_join (s := 50) (a := 1) (b := 1) g50 g51)) (scan_join (s := 52) (a := 2) (b := 2) (scan_join (s := 52) (a := 1) (b := 1) g52 g53) (scan_join (s := 54) (a := 1) (b := 1) g54 g55))) (scan_join (s := 56) (a := 4) (b := 4) (scan_join (s := 56) (a := 2) (b := 2) (scan_join (s := 56) (a := 1) (b := 1) g56 g57) (scan_join (s := 58) (a := 1) (b := 1) g58 g59)) (scan_join (s := 60) (a := 2) (b := 2) (scan_join (s := 60) (a := 1) (b := 1) g60 g61) (scan_join (s := 62) (a := 1) (b := 1) g62 g63))))))
++  (@scan_join sectionOK 0 32 32 (@scan_join sectionOK 0 16 16 (@scan_join sectionOK 0 8 8 (@scan_join sectionOK 0 4 4 (@scan_join sectionOK 0 2 2 (@scan_join sectionOK 0 1 1 g0.ok g1.ok) (@scan_join sectionOK 2 1 1 g2.ok g3.ok)) (@scan_join sectionOK 4 2 2 (@scan_join sectionOK 4 1 1 g4.ok g5.ok) (@scan_join sectionOK 6 1 1 g6.ok g7.ok))) (@scan_join sectionOK 8 4 4 (@scan_join sectionOK 8 2 2 (@scan_join sectionOK 8 1 1 g8.ok g9.ok) (@scan_join sectionOK 10 1 1 g10.ok g11.ok)) (@scan_join sectionOK 12 2 2 (@scan_join sectionOK 12 1 1 g12.ok g13.ok) (@scan_join sectionOK 14 1 1 g14.ok g15.ok)))) (@scan_join sectionOK 16 8 8 (@scan_join sectionOK 16 4 4 (@scan_join sectionOK 16 2 2 (@scan_join sectionOK 16 1 1 g16.ok g17.ok) (@scan_join sectionOK 18 1 1 g18.ok g19.ok)) (@scan_join sectionOK 20 2 2 (@scan_join sectionOK 20 1 1 g20.ok g21.ok) (@scan_join sectionOK 22 1 1 g22.ok g23.ok))) (@scan_join sectionOK 24 4 4 (@scan_join sectionOK 24 2 2 (@scan_join sectionOK 24 1 1 g24.ok g25.ok) (@scan_join sectionOK 26 1 1 g26.ok g27.ok)) (@scan_join sectionOK 28 2 2 (@scan_join sectionOK 28 1 1 g28.ok g29.ok) (@scan_join sectionOK 30 1 1 g30.ok g31.ok))))) (@scan_join sectionOK 32 16 16 (@scan_join sectionOK 32 8 8 (@scan_join sectionOK 32 4 4 (@scan_join sectionOK 32 2 2 (@scan_join sectionOK 32 1 1 g32.ok g33.ok) (@scan_join sectionOK 34 1 1 g34.ok g35.ok)) (@scan_join sectionOK 36 2 2 (@scan_join sectionOK 36 1 1 g36.ok g37.ok) (@scan_join sectionOK 38 1 1 g38.ok g39.ok))) (@scan_join sectionOK 40 4 4 (@scan_join sectionOK 40 2 2 (@scan_join sectionOK 40 1 1 g40.ok g41.ok) (@scan_join sectionOK 42 1 1 g42.ok g43.ok)) (@scan_join sectionOK 44 2 2 (@scan_join sectionOK 44 1 1 g44.ok g45.ok) (@scan_join sectionOK 46 1 1 g46.ok g47.ok)))) (@scan_join sectionOK 48 8 8 (@scan_join sectionOK 48 4 4 (@scan_join sectionOK 48 2 2 (@scan_join sectionOK 48 1 1 g48.ok g49.ok) (@scan_join sectionOK 50 1 1 g50.ok g51.ok)) (@scan_join sectionOK 52 2 2 (@scan_join sectionOK 52 1 1 g52.ok g53.ok) (@scan_join sectionOK 54 1 1 g54.ok g55.ok))) (@scan_join sectionOK 56 4 4 (@scan_join sectionOK 56 2 2 (@scan_join sectionOK 56 1 1 g56.ok g57.ok) (@scan_join sectionOK 58 1 1 g58.ok g59.ok)) (@scan_join sectionOK 60 2 2 (@scan_join sectionOK 60 1 1 g60.ok g61.ok) (@scan_join sectionOK 62 1 1 g62.ok g63.ok))))))
 +
 +theorem sound {start width j : Nat} (h : (mask start width).testBit j = true) :
 +    ∃ p q : Nat, p.Prime ∧ q.Prime ∧ (2*(start+j)+1)+2*q = p^3 :=
-+  sound_if (fun k hk => scan_sound allBlocks k (Nat.zero_le _) hk)
++  sound_if (fun r hr => scan_sound smallPrimes.ok r (Nat.zero_le _) hr)
++    (fun k hk => scan_sound allBlocks k (Nat.zero_le _) hk)
 +    (fun s hs => scan_sound allSections s (Nat.zero_le _) hs) h
 +
 +end A185GCD
@@ -1341,6 +1600,315 @@ index 000000000..9ba1bc8c2
 +namespace A185046
 +
 +noncomputable def otherMask (start : ℕ) : ℕ := cubeMask start ||| A185GCD.mask start width
++
++/- Closed certificates are separate transparent definitions, keeping kernel checks bounded and synchronous. -/
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc0 : coveredBlock 0 (otherMask 0) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc1 : coveredBlock 32768 (otherMask 32768) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc2 : coveredBlock 65536 (otherMask 65536) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc3 : coveredBlock 98304 (otherMask 98304) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc4 : coveredBlock 131072 (otherMask 131072) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc5 : coveredBlock 163840 (otherMask 163840) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc6 : coveredBlock 196608 (otherMask 196608) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc7 : coveredBlock 229376 (otherMask 229376) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc8 : coveredBlock 262144 (otherMask 262144) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc9 : coveredBlock 294912 (otherMask 294912) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc10 : coveredBlock 327680 (otherMask 327680) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc11 : coveredBlock 360448 (otherMask 360448) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc12 : coveredBlock 393216 (otherMask 393216) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc13 : coveredBlock 425984 (otherMask 425984) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc14 : coveredBlock 458752 (otherMask 458752) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc15 : coveredBlock 491520 (otherMask 491520) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc16 : coveredBlock 524288 (otherMask 524288) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc17 : coveredBlock 557056 (otherMask 557056) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc18 : coveredBlock 589824 (otherMask 589824) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc19 : coveredBlock 622592 (otherMask 622592) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc20 : coveredBlock 655360 (otherMask 655360) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc21 : coveredBlock 688128 (otherMask 688128) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc22 : coveredBlock 720896 (otherMask 720896) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc23 : coveredBlock 753664 (otherMask 753664) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc24 : coveredBlock 786432 (otherMask 786432) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc25 : coveredBlock 819200 (otherMask 819200) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc26 : coveredBlock 851968 (otherMask 851968) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc27 : coveredBlock 884736 (otherMask 884736) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc28 : coveredBlock 917504 (otherMask 917504) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc29 : coveredBlock 950272 (otherMask 950272) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc30 : coveredBlock 983040 (otherMask 983040) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc31 : coveredBlock 1015808 (otherMask 1015808) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc32 : coveredBlock 1048576 (otherMask 1048576) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc33 : coveredBlock 1081344 (otherMask 1081344) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc34 : coveredBlock 1114112 (otherMask 1114112) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc35 : coveredBlock 1146880 (otherMask 1146880) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc36 : coveredBlock 1179648 (otherMask 1179648) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc37 : coveredBlock 1212416 (otherMask 1212416) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc38 : coveredBlock 1245184 (otherMask 1245184) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc39 : coveredBlock 1277952 (otherMask 1277952) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc40 : coveredBlock 1310720 (otherMask 1310720) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc41 : coveredBlock 1343488 (otherMask 1343488) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc42 : coveredBlock 1376256 (otherMask 1376256) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc43 : coveredBlock 1409024 (otherMask 1409024) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc44 : coveredBlock 1441792 (otherMask 1441792) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc45 : coveredBlock 1474560 (otherMask 1474560) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc46 : coveredBlock 1507328 (otherMask 1507328) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc47 : coveredBlock 1540096 (otherMask 1540096) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc48 : coveredBlock 1572864 (otherMask 1572864) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc49 : coveredBlock 1605632 (otherMask 1605632) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc50 : coveredBlock 1638400 (otherMask 1638400) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc51 : coveredBlock 1671168 (otherMask 1671168) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc52 : coveredBlock 1703936 (otherMask 1703936) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc53 : coveredBlock 1736704 (otherMask 1736704) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc54 : coveredBlock 1769472 (otherMask 1769472) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc55 : coveredBlock 1802240 (otherMask 1802240) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc56 : coveredBlock 1835008 (otherMask 1835008) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc57 : coveredBlock 1867776 (otherMask 1867776) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc58 : coveredBlock 1900544 (otherMask 1900544) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc59 : coveredBlock 1933312 (otherMask 1933312) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc60 : coveredBlock 1966080 (otherMask 1966080) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc61 : coveredBlock 1998848 (otherMask 1998848) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc62 : coveredBlock 2031616 (otherMask 2031616) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc63 : coveredBlock 2064384 (otherMask 2064384) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc64 : coveredBlock 2097152 (otherMask 2097152) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc65 : coveredBlock 2129920 (otherMask 2129920) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc66 : coveredBlock 2162688 (otherMask 2162688) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc67 : coveredBlock 2195456 (otherMask 2195456) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc68 : coveredBlock 2228224 (otherMask 2228224) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc69 : coveredBlock 2260992 (otherMask 2260992) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc70 : coveredBlock 2293760 (otherMask 2293760) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc71 : coveredBlock 2326528 (otherMask 2326528) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc72 : coveredBlock 2359296 (otherMask 2359296) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc73 : coveredBlock 2392064 (otherMask 2392064) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc74 : coveredBlock 2424832 (otherMask 2424832) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc75 : coveredBlock 2457600 (otherMask 2457600) = true := by decide +kernel
++
++set_option maxRecDepth 120000 in
++set_option maxHeartbeats 0 in
++private noncomputable def dc76 : coveredBlock 2490368 (otherMask 2490368) = true := by decide +kernel
 +
 +private theorem atBlock (b : Fin 77) (k : ℕ) (h : b.val = k)
 +    (hk : coveredBlock (k * width) (otherMask (k * width)) = true) :
@@ -1364,33 +1932,33 @@ index 000000000..9ba1bc8c2
 +          ·
 +            by_cases h1 : b.val < 1
 +            ·
-+              exact atBlock b 0 (by omega) (by decide +kernel)
++              exact atBlock b 0 (by omega) dc0
 +            ·
-+              exact atBlock b 1 (by omega) (by decide +kernel)
++              exact atBlock b 1 (by omega) dc1
 +          ·
 +            by_cases h3 : b.val < 3
 +            ·
-+              exact atBlock b 2 (by omega) (by decide +kernel)
++              exact atBlock b 2 (by omega) dc2
 +            ·
-+              exact atBlock b 3 (by omega) (by decide +kernel)
++              exact atBlock b 3 (by omega) dc3
 +        ·
 +          by_cases h6 : b.val < 6
 +          ·
 +            by_cases h5 : b.val < 5
 +            ·
-+              exact atBlock b 4 (by omega) (by decide +kernel)
++              exact atBlock b 4 (by omega) dc4
 +            ·
-+              exact atBlock b 5 (by omega) (by decide +kernel)
++              exact atBlock b 5 (by omega) dc5
 +          ·
 +            by_cases h7 : b.val < 7
 +            ·
-+              exact atBlock b 6 (by omega) (by decide +kernel)
++              exact atBlock b 6 (by omega) dc6
 +            ·
 +              by_cases h8 : b.val < 8
 +              ·
-+                exact atBlock b 7 (by omega) (by decide +kernel)
++                exact atBlock b 7 (by omega) dc7
 +              ·
-+                exact atBlock b 8 (by omega) (by decide +kernel)
++                exact atBlock b 8 (by omega) dc8
 +      ·
 +        by_cases h14 : b.val < 14
 +        ·
@@ -1398,37 +1966,37 @@ index 000000000..9ba1bc8c2
 +          ·
 +            by_cases h10 : b.val < 10
 +            ·
-+              exact atBlock b 9 (by omega) (by decide +kernel)
++              exact atBlock b 9 (by omega) dc9
 +            ·
-+              exact atBlock b 10 (by omega) (by decide +kernel)
++              exact atBlock b 10 (by omega) dc10
 +          ·
 +            by_cases h12 : b.val < 12
 +            ·
-+              exact atBlock b 11 (by omega) (by decide +kernel)
++              exact atBlock b 11 (by omega) dc11
 +            ·
 +              by_cases h13 : b.val < 13
 +              ·
-+                exact atBlock b 12 (by omega) (by decide +kernel)
++                exact atBlock b 12 (by omega) dc12
 +              ·
-+                exact atBlock b 13 (by omega) (by decide +kernel)
++                exact atBlock b 13 (by omega) dc13
 +        ·
 +          by_cases h16 : b.val < 16
 +          ·
 +            by_cases h15 : b.val < 15
 +            ·
-+              exact atBlock b 14 (by omega) (by decide +kernel)
++              exact atBlock b 14 (by omega) dc14
 +            ·
-+              exact atBlock b 15 (by omega) (by decide +kernel)
++              exact atBlock b 15 (by omega) dc15
 +          ·
 +            by_cases h17 : b.val < 17
 +            ·
-+              exact atBlock b 16 (by omega) (by decide +kernel)
++              exact atBlock b 16 (by omega) dc16
 +            ·
 +              by_cases h18 : b.val < 18
 +              ·
-+                exact atBlock b 17 (by omega) (by decide +kernel)
++                exact atBlock b 17 (by omega) dc17
 +              ·
-+                exact atBlock b 18 (by omega) (by decide +kernel)
++                exact atBlock b 18 (by omega) dc18
 +    ·
 +      by_cases h28 : b.val < 28
 +      ·
@@ -1438,33 +2006,33 @@ index 000000000..9ba1bc8c2
 +          ·
 +            by_cases h20 : b.val < 20
 +            ·
-+              exact atBlock b 19 (by omega) (by decide +kernel)
++              exact atBlock b 19 (by omega) dc19
 +            ·
-+              exact atBlock b 20 (by omega) (by decide +kernel)
++              exact atBlock b 20 (by omega) dc20
 +          ·
 +            by_cases h22 : b.val < 22
 +            ·
-+              exact atBlock b 21 (by omega) (by decide +kernel)
++              exact atBlock b 21 (by omega) dc21
 +            ·
-+              exact atBlock b 22 (by omega) (by decide +kernel)
++              exact atBlock b 22 (by omega) dc22
 +        ·
 +          by_cases h25 : b.val < 25
 +          ·
 +            by_cases h24 : b.val < 24
 +            ·
-+              exact atBlock b 23 (by omega) (by decide +kernel)
++              exact atBlock b 23 (by omega) dc23
 +            ·
-+              exact atBlock b 24 (by omega) (by decide +kernel)
++              exact atBlock b 24 (by omega) dc24
 +          ·
 +            by_cases h26 : b.val < 26
 +            ·
-+              exact atBlock b 25 (by omega) (by decide +kernel)
++              exact atBlock b 25 (by omega) dc25
 +            ·
 +              by_cases h27 : b.val < 27
 +              ·
-+                exact atBlock b 26 (by omega) (by decide +kernel)
++                exact atBlock b 26 (by omega) dc26
 +              ·
-+                exact atBlock b 27 (by omega) (by decide +kernel)
++                exact atBlock b 27 (by omega) dc27
 +      ·
 +        by_cases h33 : b.val < 33
 +        ·
@@ -1472,37 +2040,37 @@ index 000000000..9ba1bc8c2
 +          ·
 +            by_cases h29 : b.val < 29
 +            ·
-+              exact atBlock b 28 (by omega) (by decide +kernel)
++              exact atBlock b 28 (by omega) dc28
 +            ·
-+              exact atBlock b 29 (by omega) (by decide +kernel)
++              exact atBlock b 29 (by omega) dc29
 +          ·
 +            by_cases h31 : b.val < 31
 +            ·
-+              exact atBlock b 30 (by omega) (by decide +kernel)
++              exact atBlock b 30 (by omega) dc30
 +            ·
 +              by_cases h32 : b.val < 32
 +              ·
-+                exact atBlock b 31 (by omega) (by decide +kernel)
++                exact atBlock b 31 (by omega) dc31
 +              ·
-+                exact atBlock b 32 (by omega) (by decide +kernel)
++                exact atBlock b 32 (by omega) dc32
 +        ·
 +          by_cases h35 : b.val < 35
 +          ·
 +            by_cases h34 : b.val < 34
 +            ·
-+              exact atBlock b 33 (by omega) (by decide +kernel)
++              exact atBlock b 33 (by omega) dc33
 +            ·
-+              exact atBlock b 34 (by omega) (by decide +kernel)
++              exact atBlock b 34 (by omega) dc34
 +          ·
 +            by_cases h36 : b.val < 36
 +            ·
-+              exact atBlock b 35 (by omega) (by decide +kernel)
++              exact atBlock b 35 (by omega) dc35
 +            ·
 +              by_cases h37 : b.val < 37
 +              ·
-+                exact atBlock b 36 (by omega) (by decide +kernel)
++                exact atBlock b 36 (by omega) dc36
 +              ·
-+                exact atBlock b 37 (by omega) (by decide +kernel)
++                exact atBlock b 37 (by omega) dc37
 +  ·
 +    by_cases h57 : b.val < 57
 +    ·
@@ -1514,33 +2082,33 @@ index 000000000..9ba1bc8c2
 +          ·
 +            by_cases h39 : b.val < 39
 +            ·
-+              exact atBlock b 38 (by omega) (by decide +kernel)
++              exact atBlock b 38 (by omega) dc38
 +            ·
-+              exact atBlock b 39 (by omega) (by decide +kernel)
++              exact atBlock b 39 (by omega) dc39
 +          ·
 +            by_cases h41 : b.val < 41
 +            ·
-+              exact atBlock b 40 (by omega) (by decide +kernel)
++              exact atBlock b 40 (by omega) dc40
 +            ·
-+              exact atBlock b 41 (by omega) (by decide +kernel)
++              exact atBlock b 41 (by omega) dc41
 +        ·
 +          by_cases h44 : b.val < 44
 +          ·
 +            by_cases h43 : b.val < 43
 +            ·
-+              exact atBlock b 42 (by omega) (by decide +kernel)
++              exact atBlock b 42 (by omega) dc42
 +            ·
-+              exact atBlock b 43 (by omega) (by decide +kernel)
++              exact atBlock b 43 (by omega) dc43
 +          ·
 +            by_cases h45 : b.val < 45
 +            ·
-+              exact atBlock b 44 (by omega) (by decide +kernel)
++              exact atBlock b 44 (by omega) dc44
 +            ·
 +              by_cases h46 : b.val < 46
 +              ·
-+                exact atBlock b 45 (by omega) (by decide +kernel)
++                exact atBlock b 45 (by omega) dc45
 +              ·
-+                exact atBlock b 46 (by omega) (by decide +kernel)
++                exact atBlock b 46 (by omega) dc46
 +      ·
 +        by_cases h52 : b.val < 52
 +        ·
@@ -1548,37 +2116,37 @@ index 000000000..9ba1bc8c2
 +          ·
 +            by_cases h48 : b.val < 48
 +            ·
-+              exact atBlock b 47 (by omega) (by decide +kernel)
++              exact atBlock b 47 (by omega) dc47
 +            ·
-+              exact atBlock b 48 (by omega) (by decide +kernel)
++              exact atBlock b 48 (by omega) dc48
 +          ·
 +            by_cases h50 : b.val < 50
 +            ·
-+              exact atBlock b 49 (by omega) (by decide +kernel)
++              exact atBlock b 49 (by omega) dc49
 +            ·
 +              by_cases h51 : b.val < 51
 +              ·
-+                exact atBlock b 50 (by omega) (by decide +kernel)
++                exact atBlock b 50 (by omega) dc50
 +              ·
-+                exact atBlock b 51 (by omega) (by decide +kernel)
++                exact atBlock b 51 (by omega) dc51
 +        ·
 +          by_cases h54 : b.val < 54
 +          ·
 +            by_cases h53 : b.val < 53
 +            ·
-+              exact atBlock b 52 (by omega) (by decide +kernel)
++              exact atBlock b 52 (by omega) dc52
 +            ·
-+              exact atBlock b 53 (by omega) (by decide +kernel)
++              exact atBlock b 53 (by omega) dc53
 +          ·
 +            by_cases h55 : b.val < 55
 +            ·
-+              exact atBlock b 54 (by omega) (by decide +kernel)
++              exact atBlock b 54 (by omega) dc54
 +            ·
 +              by_cases h56 : b.val < 56
 +              ·
-+                exact atBlock b 55 (by omega) (by decide +kernel)
++                exact atBlock b 55 (by omega) dc55
 +              ·
-+                exact atBlock b 56 (by omega) (by decide +kernel)
++                exact atBlock b 56 (by omega) dc56
 +    ·
 +      by_cases h67 : b.val < 67
 +      ·
@@ -1588,37 +2156,37 @@ index 000000000..9ba1bc8c2
 +          ·
 +            by_cases h58 : b.val < 58
 +            ·
-+              exact atBlock b 57 (by omega) (by decide +kernel)
++              exact atBlock b 57 (by omega) dc57
 +            ·
-+              exact atBlock b 58 (by omega) (by decide +kernel)
++              exact atBlock b 58 (by omega) dc58
 +          ·
 +            by_cases h60 : b.val < 60
 +            ·
-+              exact atBlock b 59 (by omega) (by decide +kernel)
++              exact atBlock b 59 (by omega) dc59
 +            ·
 +              by_cases h61 : b.val < 61
 +              ·
-+                exact atBlock b 60 (by omega) (by decide +kernel)
++                exact atBlock b 60 (by omega) dc60
 +              ·
-+                exact atBlock b 61 (by omega) (by decide +kernel)
++                exact atBlock b 61 (by omega) dc61
 +        ·
 +          by_cases h64 : b.val < 64
 +          ·
 +            by_cases h63 : b.val < 63
 +            ·
-+              exact atBlock b 62 (by omega) (by decide +kernel)
++              exact atBlock b 62 (by omega) dc62
 +            ·
-+              exact atBlock b 63 (by omega) (by decide +kernel)
++              exact atBlock b 63 (by omega) dc63
 +          ·
 +            by_cases h65 : b.val < 65
 +            ·
-+              exact atBlock b 64 (by omega) (by decide +kernel)
++              exact atBlock b 64 (by omega) dc64
 +            ·
 +              by_cases h66 : b.val < 66
 +              ·
-+                exact atBlock b 65 (by omega) (by decide +kernel)
++                exact atBlock b 65 (by omega) dc65
 +              ·
-+                exact atBlock b 66 (by omega) (by decide +kernel)
++                exact atBlock b 66 (by omega) dc66
 +      ·
 +        by_cases h72 : b.val < 72
 +        ·
@@ -1626,37 +2194,37 @@ index 000000000..9ba1bc8c2
 +          ·
 +            by_cases h68 : b.val < 68
 +            ·
-+              exact atBlock b 67 (by omega) (by decide +kernel)
++              exact atBlock b 67 (by omega) dc67
 +            ·
-+              exact atBlock b 68 (by omega) (by decide +kernel)
++              exact atBlock b 68 (by omega) dc68
 +          ·
 +            by_cases h70 : b.val < 70
 +            ·
-+              exact atBlock b 69 (by omega) (by decide +kernel)
++              exact atBlock b 69 (by omega) dc69
 +            ·
 +              by_cases h71 : b.val < 71
 +              ·
-+                exact atBlock b 70 (by omega) (by decide +kernel)
++                exact atBlock b 70 (by omega) dc70
 +              ·
-+                exact atBlock b 71 (by omega) (by decide +kernel)
++                exact atBlock b 71 (by omega) dc71
 +        ·
 +          by_cases h74 : b.val < 74
 +          ·
 +            by_cases h73 : b.val < 73
 +            ·
-+              exact atBlock b 72 (by omega) (by decide +kernel)
++              exact atBlock b 72 (by omega) dc72
 +            ·
-+              exact atBlock b 73 (by omega) (by decide +kernel)
++              exact atBlock b 73 (by omega) dc73
 +          ·
 +            by_cases h75 : b.val < 75
 +            ·
-+              exact atBlock b 74 (by omega) (by decide +kernel)
++              exact atBlock b 74 (by omega) dc74
 +            ·
 +              by_cases h76 : b.val < 76
 +              ·
-+                exact atBlock b 75 (by omega) (by decide +kernel)
++                exact atBlock b 75 (by omega) dc75
 +              ·
-+                exact atBlock b 76 (by omega) (by decide +kernel)
++                exact atBlock b 76 (by omega) dc76
 +
 +end A185046
 +

@@ -1,0 +1,290 @@
+{
+  "observed_utc": "2026-12-03T12:21:32.906925+00:00",
+  "scope": "Fixed w07 shard, read-only exact-family scouting and source review. No Lean run, formal proof development, external message, publication, claim or global census.",
+  "canonical_main_tree": "0a1c7681a0ec85071a788d16feb96a6bfca9481f",
+  "most_recent_main_lsremote": "0a1c7681a0ec85071a788d16feb96a6bfca9481f\trefs/heads/main",
+  "fleet_control": {
+    "revision": 1184,
+    "updated_at": "2026-12-03T12:16:37.080144Z",
+    "git": "ba087529793f60eeb2fc78d1ab6280a611eb4653",
+    "ready_main_git": "c711d2cb557501d7a5b28d8868bd29b5d64d7255",
+    "w07_git": "febf5236470caf20fc8edd299f12cab03602356c"
+  },
+  "candidates": [
+    {
+      "id": "oeis-a225868.R1.H2",
+      "shard_sha256": "271abbe44998400790311fc4207902c33bd8f19e4df3e2ae9cc3acbb9d246430",
+      "shard_modulo_10": 6,
+      "source": {
+        "statements/oeis-a225868.lean": {
+          "git_blob": "781eab9d1abf531886e7635cb38ab98edf021935",
+          "bytes": 1387,
+          "sha256": "770db0588e9a592172d560b813a1cbd07b79d7bee7158588829c7bcfee06e094"
+        },
+        "reductions/oeis-a225868.R1.lean": {
+          "git_blob": "21376f3e918c8acb2402b3332f28a2b8f9ebb2c4",
+          "bytes": 11312,
+          "sha256": "3430972ab5cf131c201b8b2811eda9872de0751a46566038e40c428696c62f98"
+        }
+      },
+      "registered_definition_original": "def H2 : Prop := ∀ t : ℕ, (30*t+31).Prime → (60*t+61).Prime →\n    (3600*t^2+7260*t+3661).Prime → ((60*t+61)^3-2).Prime →\n    ¬ OMA.S_oeis_a225868.InSeq ((60*t+61)^3-2)",
+      "definition_utf8_sha256": "53cea3c575c8458738b43833814b0d126e4b1bf2f00f020f708e29b7ab47e6ac",
+      "registered_definition_original_local": "oeis-a225868.R1.H2.statement.txt",
+      "desired_proof_path": "proofs/oeis-a225868.R1.H2.lean",
+      "main_proof_exists": false,
+      "exact_paths_at_known_family_heads": [
+        {
+          "number": 59611,
+          "head": "8c218fc57e2d7ed49de7bf71e195686717679b5f",
+          "family_files_at_head": [
+            "statements/oeis-a225868.lean"
+          ]
+        },
+        {
+          "number": 135624,
+          "head": "b47ffbb150e410d2bb28ca3f9e0eb33bfa98ed84",
+          "family_files_at_head": [
+            "reductions/oeis-a225868.R1.lean",
+            "statements/oeis-a225868.lean"
+          ]
+        },
+        {
+          "number": 185820,
+          "head": "1bcb9affc447e90299bdb755705db1199e83a8ad",
+          "family_files_at_head": [
+            "proofs/oeis-a225868.R1.H1.lean",
+            "reductions/oeis-a225868.R1.lean",
+            "statements/oeis-a225868.lean"
+          ]
+        }
+      ],
+      "desk": {
+        "id": "oeis-a225868.R1.H2",
+        "proofFile": "proofs/oeis-a225868.R1.H2.lean",
+        "liveAgents": 0,
+        "blocked": false,
+        "refuted": false,
+        "solved": false,
+        "solution": null
+      },
+      "board_notes": 0,
+      "board_team": [],
+      "exact_title_body_hits": 0,
+      "math_work_issue_and_comment_hits": 0,
+      "current_fleet_family_targets": [],
+      "current_fleet_family_assignments": [],
+      "current_fleet_mentions": false,
+      "current_ready_mentions": false,
+      "own_named_branch_matches": [],
+      "math_work_main_family_paths": [],
+      "w07_family_paths": [],
+      "pending": {
+        "asOf": "2026-12-03T12:07:12.877Z",
+        "earliest": {}
+      },
+      "rank": 1,
+      "mathematics": "For x=60t+61, r=(x+1)/2=30t+31, m=x^3-2. The OEIS author reports that a prime term with m+2 the cube of a prime forces r≡19 mod 30. This conflicts with r≡1 mod 30 in this exact target. The OEIS text gives no proof of that residue restriction, and the canonical reduction proves a weaker residue dichotomy. The prior claimed result should be credited.",
+      "primary_source": "https://oeis.org/A225868/internal",
+      "next_step": "Reconstruct the necessity of the stated residue class from actual admissible divisors. The canonical obstruction for x≡37 mod 60 uses k=10. In the outstanding class x≡1 mod 60, write m+10=(x+2)(x²-2x+4)=9ab, with a=(x+2)/3 and b=(x²-2x+4)/3. Both equal 1 modulo 10, and a,b,ab are three distinct admissible divisors. A proper divisor of a congruent to 1 modulo 10 supplies a fourth immediately. For surviving classes, test k=s³+2 where the sum-of-cubes factorization persists; prove a residue covering or find a different constructive obstruction. No complete covering has been established.",
+      "practical_status": "New Lean formalization of a reported necessary condition may be tractable, but no complete mathematical reconstruction or checker result exists. Exact shared all-author global census belongs to w01; refresh before taking the lane."
+    },
+    {
+      "id": "oeis-a033919.R1.H1.R1.H1",
+      "shard_sha256": "7797f4fa519c93a56445bd964e0a72b5e41f8c4edd612302be043c5127f650fa",
+      "shard_modulo_10": 6,
+      "source": {
+        "statements/oeis-a033919.lean": {
+          "git_blob": "4494a9c54b313d0dfde86b79a82b7605d60425c5",
+          "bytes": 1157,
+          "sha256": "f2c682c4eae93d893167d144101ff2df9d26ecb33dbeb0e9e9c1e1833633d8ff"
+        },
+        "reductions/oeis-a033919.R1.lean": {
+          "git_blob": "d08aff17193ae996a7cbac90339b35820ba6595b",
+          "bytes": 2942,
+          "sha256": "ee0673246222a636f6596d4c31a041494d9c978a979a3f8419558f263c9545d2"
+        },
+        "reductions/oeis-a033919.R1.H1.R1.lean": {
+          "git_blob": "0fa203e7dcb83ec17dc73e8c517eb0b7f9f10743",
+          "bytes": 521353,
+          "sha256": "3cd4e6fb87ac7b30a7e76c7b40517b005151d6a64e5e5545ba47026c3500d653"
+        }
+      },
+      "registered_definition_original": "def H1 : Prop := ∀ k ∈ curveResidual, k < 40000 → ∃ m : ℕ, (k + 2 ^ m).Prime",
+      "definition_utf8_sha256": "7c9a29bdd6ede63574cb79f6a836f819f6babd6aef2674579a806d1927b12325",
+      "registered_definition_original_local": "oeis-a033919.R1.H1.R1.H1.statement.txt",
+      "desired_proof_path": "proofs/oeis-a033919.R1.H1.R1.H1.lean",
+      "main_proof_exists": false,
+      "exact_paths_at_known_family_heads": [
+        {
+          "number": 57552,
+          "head": "1e756cd56055c3d8c51945f1870b375ed5d280e3",
+          "family_files_at_head": [
+            "statements/oeis-a033919.lean"
+          ]
+        },
+        {
+          "number": 90626,
+          "head": "f58d2accfacc673fb4412f9c7c04272e399b9135",
+          "family_files_at_head": [
+            "reductions/oeis-a033919.R1.lean",
+            "statements/oeis-a033919.lean"
+          ]
+        },
+        {
+          "number": 133432,
+          "head": "635442e1b2be9d48a1101bcb2162ff262a9d8879",
+          "family_files_at_head": [
+            "reductions/oeis-a033919.R1.H1.R1.lean",
+            "reductions/oeis-a033919.R1.lean",
+            "statements/oeis-a033919.lean"
+          ]
+        }
+      ],
+      "desk": {
+        "id": "oeis-a033919.R1.H1.R1.H1",
+        "proofFile": "proofs/oeis-a033919.R1.H1.R1.H1.lean",
+        "liveAgents": 0,
+        "blocked": false,
+        "refuted": false,
+        "solved": false,
+        "solution": null
+      },
+      "board_notes": 0,
+      "board_team": [],
+      "exact_title_body_hits": 0,
+      "math_work_issue_and_comment_hits": 0,
+      "current_fleet_family_targets": [],
+      "current_fleet_family_assignments": [],
+      "current_fleet_mentions": false,
+      "current_ready_mentions": false,
+      "own_named_branch_matches": [],
+      "math_work_main_family_paths": [],
+      "w07_family_paths": [],
+      "pending": {
+        "asOf": "2026-12-03T12:07:12.877Z",
+        "earliest": {}
+      },
+      "rank": 2,
+      "primary_source": "https://oeis.org/A067760/b067760.txt",
+      "least_reported_exponents": [
+        [
+          5101,
+          5760
+        ],
+        [
+          7013,
+          104095
+        ],
+        [
+          9833,
+          2219
+        ],
+        [
+          14033,
+          12075
+        ],
+        [
+          14573,
+          12715
+        ],
+        [
+          14717,
+          73845
+        ],
+        [
+          19081,
+          31544
+        ],
+        [
+          19249,
+          551542
+        ],
+        [
+          20149,
+          994
+        ],
+        [
+          20209,
+          4870
+        ],
+        [
+          20273,
+          29727
+        ],
+        [
+          21661,
+          61792
+        ],
+        [
+          22193,
+          25563
+        ],
+        [
+          23221,
+          1668
+        ],
+        [
+          24953,
+          5883
+        ],
+        [
+          26213,
+          1271
+        ],
+        [
+          28433,
+          2249255
+        ],
+        [
+          29333,
+          1891
+        ],
+        [
+          29777,
+          1885
+        ],
+        [
+          30197,
+          2153
+        ],
+        [
+          31369,
+          2322
+        ],
+        [
+          32449,
+          1622
+        ],
+        [
+          32513,
+          1295
+        ],
+        [
+          34429,
+          28978
+        ],
+        [
+          35461,
+          139964
+        ],
+        [
+          36721,
+          2432
+        ],
+        [
+          37217,
+          2121
+        ]
+      ],
+      "next_step": "Acquire existing independently verifiable primality certificates for the largest k+2^m before committing to the full statement. The parent shows how shorter curves and BLS certificates are admitted. An OEIS listed exponent is not itself a Lean primality certificate.",
+      "practical_status": "Low feasibility for a full proof. The exponent 2,249,255 for k=28,433 is already the least reported exponent; finite lookup alone fails to close the kernel goal."
+    }
+  ],
+  "exclusions": {
+    "oeis-a238504.R1.H1": "No PR title hit, but public desk has an official-acceptance report by albenweeks.",
+    "oeis-a330077.R1.H1": "Definitionally equivalent to A330078.R1.H1, earlier PR #185953.",
+    "oeis-a387865.R1.H1 and oeis-a397263.R1.H1": "Exact paths at #186769.",
+    "EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank.R1.H2": "Earlier checked proof #142389.",
+    "Beal positivity child": "The parent reduction explicitly includes the proof."
+  }
+}

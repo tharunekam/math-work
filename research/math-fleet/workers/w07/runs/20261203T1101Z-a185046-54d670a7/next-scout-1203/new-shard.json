@@ -1,0 +1,110 @@
+[
+  [
+    "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+    "∀ x y z : ℤ, IsCoprime x y → IsCoprime x z → IsCoprime y z → x ^ 3 + y ^ 3 = z ^ 5 → 0 < x + y → 0 < z",
+    "reductions/BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+    "3a363b093e76dc9d787ba9667f359f4fef68a5c3"
+  ],
+  [
+    "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H2.R1.H2",
+    "∀ k : ℕ, 3 ≤ k → Odd k → ∀ g : Fin k → ℕ, StrictMono g → (∀ i : Fin k, 0 < g i) → ∀ ε : ℝ, 0 < ε → ∃ H : ℕ, 0 < H ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → (∑ n ∈ Finset.Icc 1 N, |∑ h ∈ Finset.range H, (ArithmeticFunction.liouville (n + h) : ℝ) * ∏ i : Fin k, (ArithmeticFunction.liouville (n + h + g i) : ℝ)|) ≤ ε * (H : ℝ) * (N : ℝ)",
+    "reductions/ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R1.H2.R1.lean",
+    "7ea9ddf6a740d23dbca0894bc9dca5e2ae5b1be0"
+  ],
+  [
+    "Constant14.c14_ge_5.R1.H3.R1.H1.R1.H4",
+    "∀ P : Machine (Fin 2) (Fin 4), P 0 0 = some (some 1, ⟨1, .right⟩) → (∃ d : Dir, P 1 0 = some (some 2, ⟨1, d⟩)) → (∃ q T, P.multiStep (Machine.init []) 107 = some ⟨some q, T⟩) → (∀ q a out, P q a = some out → out.1 ≠ none ∧ ∃ j < 107, ∃ T : Tape (Fin 2), P.multiStep (Machine.init []) j = some ⟨some q, T⟩ ∧ T.head = a) → (∀ j ≤ 107, ∀ q (T : Tape (Fin 2)), P.multiStep (Machine.init []) j = some ⟨some q, T⟩ → ∀ r < q, ∃ i < j, ∃ U : Tape (Fin 2), P.multiStep (Machine.init []) i = some ⟨some r, U⟩) → (¬ ∀ q a, P q a = let l : List ℕ := [6,4,11,6,16,13,2,15] let v := l.getD (2 * q.val + a.val) 16 if v = 16 then none else some (some ⟨v / 4 % 4, Nat.mod_lt _ (by decide)⟩, ⟨⟨v / 2 % 2, Nat.mod_lt _ (by decide)⟩, if v % 2 = 0 then .right else .left⟩)) → (∀ q a, (P q a).isSome) ∨ (∃ (i p : ℕ) (q : Fin 4) (a : Fin 2) (s : Bool) (u : List (Fin 2)) (f : ListBlank (Fin 2)), 0 < p ∧ let c := fun t : ListBlank (Fin 2) => (⟨some q, if s then ⟨a, u.foldr ListBlank.cons t, f⟩ else ⟨a, f, u.foldr ListBlank.cons t⟩⟩ : Cfg (Fin 2) (Fin 4)) (∃ t, P.multiStep (Machine.init []) i = some (c t)) ∧ ∀ t, ∃ t', P.multiStep (c t) p = some (c t')) ∨ ∃ (m : Bool) (k : ℕ) (nx : Fin 2 → Fin (k + 1) → Fin (k + 1)) (ed : Option (Fin 4 × Fin (k + 1)) → Fin 2 → Option (Fin 4 × Fin (k + 1)) → Bool) (bk : Option (Fin 4 × Fin (k + 1)) → Bool), nx 0 0 = 0 ∧ (∀ a r, ed none a r = r.isNone) ∧ bk (some (0, 0)) = true ∧ bk none = false ∧ (∀ p r, bk p = true → ed p 0 r = true → bk r = true) ∧ ∀ q a l, ed (some (q, l)) a none = true ∨ ∃ q' z, P q a = some (some q', z) ∧ if (match z.dir with | .left => !m | .right => m) then ∀ l' a', nx a' l' = l → ∀ s t, ed (some (q', l')) a' s = true → ed s z.symbol t = true → ed (some (q, l)) a t = true else ed (some (q, l)) a (some (q', nx z.symbol l)) = true",
+    "reductions/Constant14.c14_ge_5.R1.H3.R1.H1.R1.lean",
+    "c9b2ba183bca540cecb5aceed66eff818f9ac612"
+  ],
+  [
+    "EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank.R1.H2",
+    "∀ H : ℕ, (RatEllipticCurve.heightLE H).Finite",
+    "reductions/EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank.R1.lean",
+    "b553c4b1a4cc3dfeb57d58901a13ff0830a79710"
+  ],
+  [
+    "Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H2.R1.H4.R1.H1",
+    "∀ (L : Finset (Finset (Fin 13))), (∀ a ∈ L, 2 ≤ a.card) → (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) → (∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) → (∃ M ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ M) ∧ (∀ a ∈ M, 13 ≤ ((M.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧ ¬ ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k) (N : Fin k → Finset (Finset (Fin 13))), (∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → c3 A ≠ c3 B) ∧ (∀ c, ∀ e₁ ∈ N c, ∀ e₂ ∈ N c, e₁ ≠ e₂ → Disjoint e₁ e₂) ∧ (∀ (A : ↑(L.filter fun b => 3 ≤ b.card)) (e : Finset (Fin 13)), e ∈ N (c3 A) → Disjoint A.1 e) ∧ (∀ v : Fin 13, k + ((M.filter fun e => e.card = 2 ∧ v ∈ e) \\ Finset.univ.biUnion N).card ≤ 13) ∧ ∀ B : Finset (Fin 13), B ⊆ Finset.univ.filter (fun v => k + ((M.filter fun e => e.card = 2 ∧ v ∈ e) \\ Finset.univ.biUnion N).card = 13) → B.Nonempty → ∃ x ∈ B, (((M.filter fun e => e.card = 2) \\ Finset.univ.biUnion N).filter fun e => x ∈ e ∧ e ⊆ B).card ≤ 1) → 14 ≤ L.card → 4 ≤ (L.filter fun b => 3 ≤ b.card).card → (∀ b ∈ L, b.card ≤ 5) → (∃ b ∈ L, b.card = 5) → ((L.filter fun b => 3 ≤ b.card).biUnion id).card = 11 → ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B",
+    "reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean",
+    "498a1e5e9d8ca83cc0b872ba783ec0f08277e97c"
+  ],
+  [
+    "Erdos699.erdos_szekeres_strengthening.R1.H2.R1.H2",
+    "∃ height start : ℕ, 2 ≤ height ∧ 1 ≤ start ∧ ∀ n i j : ℕ, start ≤ i → start * i < j → i < j → j ≤ n / 2 → i ^ 3 < n ^ 2 → n ^ height ≤ j ^ (height + 1) → n ^ i ≤ n ^ (Nat.primeCounting i) * j ^ i → Nat.primesLE n = Nat.primesLE (n - i) → (∀ multiplier stride : ℕ, multiplier ≤ height → stride ≤ height → 2 ≤ stride → Nat.Coprime multiplier stride → stride * j + height * i < multiplier * n ∨ multiplier * n + height * i < stride * j) → ¬ (Nat.gcd (n.descFactorial i) (n.choose j)).primeFactors ⊆ Nat.primesLE i",
+    "reductions/Erdos699.erdos_szekeres_strengthening.R1.H2.R1.lean",
+    "e547a5dd230f5079590573453ab5dfe3b3d7c5b3"
+  ],
+  [
+    "WeakTiling.problem_4_2.R1.H2.R2.H2",
+    "∀ (A : Finset ℤ) (m : ℕ), A.Nonempty → 0 < m → (∃ v : ZMod m → ℝ≥0∞, v 0 = 1 ∧ ∀ j, ∑ a ∈ A, v (j - (a : ZMod m)) = 1) → ∃ q : ℕ, 0 < q ∧ ∃ C : Finset (ZMod q), 0 ∈ C ∧ ∀ j : ZMod q, ∃! a : A, j - (a.val : ZMod q) ∈ C",
+    "reductions/WeakTiling.problem_4_2.R1.H2.R2.lean",
+    "11c1a153ba3036463ac41d258f89c811b24811d4"
+  ],
+  [
+    "oeis-a175424.R1.H2.R2.H1",
+    "∀ e : ℕ, (∃ i j k l : ℕ, e = 2^i * 3^j * 5^k * 7^l) → 100000000 < e → ¬ 2500 ∣ e → (∀ i < 160, 2^e / 10^i % 10 ≠ 0) → (∃ t : ℕ, step^[t] (2^e) < 10) → ∃ t ≤ 3, step^[t] (2^e) < 10",
+    "reductions/oeis-a175424.R1.H2.R2.lean",
+    "2b289d831c4046b254662d8431ca0ecffdcad4f1"
+  ],
+  [
+    "oeis-a282542.R1.H2.R1.H2",
+    "∀ k : ℕ, 16384 < 16*k+8 → (∀ d : ℕ, 1 < d → ¬ d^4 ∣ 16*k+8) → ∃ a b c d : ℕ, a^2+b^2+c^2+d^2 = 4*k+2 ∧ (∃ s : ℕ, a+3*b+5*c = 2*s^2) ∧ ((∃ s : ℕ, b = 2*s^2) ∨ (∃ s : ℕ, c = 2*s^2) ∨ (∃ s : ℕ, d = 2*s^2)) ∧ 2 ∣ d",
+    "reductions/oeis-a282542.R1.H2.R1.lean",
+    "452bf6967216482b4476c954f48b147596285749"
+  ],
+  [
+    "oeis-a330077.R1.H1",
+    "∀ n : ℕ, 5040 < n → n ≤ 20000 → H n < (n.divisors.card : ℚ)",
+    "reductions/oeis-a330077.R1.lean",
+    "9c6c68566a06e4958160bc29438816000194684d"
+  ],
+  [
+    "oeis-a337648.R1.H2.R1.H2",
+    "∀ p i : ℕ, p.Prime → 3 ≤ i → p ∣ A336957 i → (∀ j, 1 ≤ j → j < i → ¬ p ∣ A336957 j) → ∃ b : ℕ, b.Prime ∧ A336957 i = b * p ∧ ∀ r : ℕ, r.Prime → r ∣ A336957 (i - 1) → ¬ r ∣ A336957 (i - 2) → b ≤ r",
+    "reductions/oeis-a337648.R1.H2.R1.lean",
+    "462fd8685b913f5dc857506e7d91882d220f65d0"
+  ],
+  [
+    "oeis-a349791.R1.H2",
+    "∀ ε : ℝ, 0 < ε → ε < 1 → ∃ c : ℝ, c < 1 / 2 ∧ ∀ᶠ n : ℕ in atTop, let x : ℝ := n let L := primesBetween n let lo := x ^ 2 + (1 - ε) * x let hi := x ^ 2 + (1 + ε) * x ((L.filter fun p : ℕ => (p : ℝ) ≤ lo).length : ℝ) ≤ c * (x / Real.log x) ∧ ((L.filter fun p : ℕ => hi ≤ (p : ℝ)).length : ℝ) ≤ c * (x / Real.log x)",
+    "reductions/oeis-a349791.R1.lean",
+    "0fb86218bd200e30583f15eeffb3df3785f927b9"
+  ],
+  [
+    "oeis-a387865.R1.H1",
+    "∀ n : ℕ, 4 < n → n ≤ 10000 → ∃ p p' q : ℕ, IsNextPrime p p' ∧ IsPractical q ∧ p + p' + q = 2 * n",
+    "reductions/oeis-a387865.R1.lean",
+    "1475a480565a7f2580d4d4aaf8b74ede25085984"
+  ],
+  [
+    "oeis-a395746.R1.H2.R1.H1",
+    "∀ n : ℕ, Odd n → 3 ≤ n.primeFactors.card → IsPrimePow (2 * n - 1) → ¬ 3 ∣ n → (∀ p ∈ n.primeFactors, ∃ r : ℕ, 1 ≤ r ∧ p ^ n.factorization p * (p ^ r + 1) = 2 * n) → (∀ q ∈ n.primeFactors, q % 4 = 1) → False",
+    "reductions/oeis-a395746.R1.H2.R1.lean",
+    "f4e4ebc56924606fabe78ef8ca4a10c5a47a4a46"
+  ],
+  [
+    "oeis-a397263.R1.H1",
+    "∀ n : ℕ, 0 < n → n ≤ 10000 → min (nextprime (n * n) - n * n) ((n + 1) * (n + 1) - prevprime ((n + 1) * (n + 1))) ≤ n",
+    "reductions/oeis-a397263.R1.lean",
+    "7826a97878b92f27fd53d995d284b01b777d0d1e"
+  ],
+  [
+    "arxiv-2405.19506",
+    ": ∀ (p : ℕ) [Fact p.Prime] (W : Type) [Finite W] [Nonempty W] (G : Subgroup (Equiv.Perm W)), ((∃ H : Subgroup G, IsPGroup p H ∧ MulAction.IsPretransitive H W) ↔ (∃ n : ℕ, Nat.card W = p ^ n) ∧ MulAction.IsPretransitive G W) ∧ ((∃ n : ℕ, Nat.card W = p ^ n) → MulAction.IsPretransitive G W → ∀ P : Sylow p G, MulAction.IsPretransitive (P : Subgroup G) W)",
+    "statements/arxiv-2405.19506.lean",
+    "81517b9fc76f5eba333e3842db620778a62aab8b"
+  ],
+  [
+    "mo-101589",
+    ": (∀ (R : ℝ) (f : ℝ × ℝ → ℝ), Integrable f → (∀ q, 0 ≤ f q ∧ f q ≤ 1) → (∀ q : ℝ × ℝ, R ≤ q.1 ^ 2 + q.2 ^ 2 → f q = 0) → ∃ c : ℝ × ℝ → ℝ, IsConvexBinary c ∧ ∀ t : ℝ × ℝ → ℝ, IsConvexBinary t → objective R f c ≤ objective R f t) ∧ (∀ (N : ℕ) (p : Fin N → ℝ × ℝ) (v : Fin N → ℝ), Function.Injective p → (∀ i, 0 ≤ v i ∧ v i ≤ 1) → ∃ S : Finset (ℝ × ℝ), ∀ T : Finset (ℝ × ℝ), discreteCost p v (convexHull ℝ (S : Set (ℝ × ℝ))) ≤ discreteCost p v (convexHull ℝ (T : Set (ℝ × ℝ))))",
+    "statements/mo-101589.lean",
+    "cc3c410721d2121ef677e784572bbc6cce5a819a"
+  ],
+  [
+    "mo-486023",
+    ": ∀ (T : CategoryTheory.Monad (Type*)) [HasPushouts (CategoryTheory.Monad.Algebra T)], Balanced (CategoryTheory.Monad.Algebra T) ↔ ∀ {A B : CategoryTheory.Monad.Algebra T} (f : A ⟶ B), Function.Injective f.f → ¬ Function.Surjective f.f → ∃ b : B.A, (pushout.inl f f).f b ≠ (pushout.inr f f).f b",
+    "statements/mo-486023.lean",
+    "9679990b2116be52013e26c8c4a487c5b4940da1"
+  ]
+]

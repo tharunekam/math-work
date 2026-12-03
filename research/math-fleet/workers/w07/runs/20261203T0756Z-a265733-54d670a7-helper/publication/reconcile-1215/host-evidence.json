@@ -1,0 +1,84 @@
+{
+  "main": "c711d2cb557501d7a5b28d8868bd29b5d64d7255",
+  "sources": {
+    "README.md": {
+      "blob": "6043e0ba72279a25f3ea6969fe7d0e0da7fd8dee",
+      "sha256": "1de68d8446736a62dcf5aa75ce17673c44692643c21fb125bdbf0057ca11167d",
+      "lines": []
+    },
+    "verification/oma-recovery-20261203/README.md": {
+      "blob": "012887e13f85eedab3ff64f9205097958d1f66ac",
+      "sha256": "f669b04f84032678bb7a5ba157bc0818268ddbb08a22c80397a9b168a6085421",
+      "lines": [
+        [
+          28,
+          "Use a GitHub CLI session authenticated as `tharunekam`. From the `math-work` checkout, check the current fork head and query upstream for an existing PR using the batch branch from the table."
+        ]
+      ]
+    },
+    "verification/oma-recovery-20261203/followup/README.md": {
+      "blob": "29a2686b80c09d4ce1a8cb7f0fa2f6e02757fdcb",
+      "sha256": "5ac4f51c98ab89764867c86bbda003b429f757734196e219f37f1c7631fc9830",
+      "lines": []
+    },
+    "tools/oma_publish.py": {
+      "blob": "8d95e965def90f2e2b64c70fb78980755c07bd72",
+      "sha256": "815a95fc7a5bf331dfefea266cc75be74194f44c14cb92a5a3dfc914ffc9c994",
+      "lines": [
+        [
+          901,
+          "# Keep the executable and status under the owner's account. The LaunchAgent"
+        ],
+        [
+          902,
+          "# uses the already authenticated gh session and stores no GitHub token."
+        ],
+        [
+          906,
+          "path = Path.home() / \"Library/LaunchAgents\" / f\"{LABEL}.plist\""
+        ],
+        [
+          919,
+          "\"StandardOutPath\": str(state / \"publisher.log\"), \"StandardErrorPath\": str(state / \"publisher.log\"),"
+        ],
+        [
+          925,
+          "raise Unavailable(\"an existing LaunchAgent uses this label with a different script\")"
+        ],
+        [
+          929,
+          "if run(\"launchctl\", \"print\", f\"{domain}/{LABEL}\", required=False).returncode == 0:"
+        ],
+        [
+          930,
+          "run(\"launchctl\", \"bootout\", f\"{domain}/{LABEL}\")"
+        ],
+        [
+          934,
+          "run(\"launchctl\", \"bootstrap\", domain, str(path))"
+        ],
+        [
+          946,
+          "mode.add_argument(\"--install\", action=\"store_true\", help=\"install the periodic macOS LaunchAgent\")"
+        ],
+        [
+          947,
+          "mode.add_argument(\"--status\", action=\"store_true\", help=\"print the last durable publisher status\")"
+        ],
+        [
+          948,
+          "mode.add_argument(\"--dry-run\", action=\"store_true\", help=\"read and reconcile without posting or pushing\")"
+        ]
+      ]
+    }
+  },
+  "current_environment": {
+    "state_present": false,
+    "log_present": false,
+    "installed_copy_present": false,
+    "agent_plist_present": false,
+    "default_dir": "~/Library/Application Support/math-work-publisher",
+    "os": "Linux"
+  },
+  "observed_utc": "2026-12-03T12:18:51.631319+00:00"
+}
