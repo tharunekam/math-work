@@ -4,11 +4,11 @@
     "worker_generation": 5,
     "target": "mo-515077",
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "741d592916351bf7325bae924f3741529dec9715",
+    "heartbeat_commit": "395d2fe85a59acda9dc2db4527802406b5f86fa5",
     "target_generation": 1,
     "target_claim_commit": "c852541b6ff118964a875721f6f65d5fea463d89",
-    "last_coordinator_operation_commit": "741d592916351bf7325bae924f3741529dec9715",
-    "heartbeat_at": "2026-12-03T10:36:29Z"
+    "last_coordinator_operation_commit": "395d2fe85a59acda9dc2db4527802406b5f86fa5",
+    "heartbeat_at": "2026-12-03T11:15:34Z"
   },
   "active_target": "mo-515077",
   "control_branch": "math-fleet-control",
@@ -871,7 +871,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Continue owned MO515077 research and heartbeats; monitor H4 competing PR186650 and graph competing PR186452. Neither accepted own artifact is currently eligible for a duplicate upstream submission.",
+  "next_action": "Complete public MO515077 blocker note and fenced exact-target release after this durable checkpoint, then admit a distinct substantive w03 obligation. Keep H4 and graph artifacts held for competitors and do not call them tharunekam submissions or merges.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -891,8 +891,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "owned_mo515077_research_h4_competing_pr_hold",
-  "updated_at": "2026-12-03T10:57:55Z",
+  "status": "mo515077_mathematical_boundary_saved_preparing_next_admission",
+  "updated_at": "2026-12-03T11:17:43Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -1148,12 +1148,14 @@
       "lease": "40e60b6b-49f2-4ba9-949d-d2459fb8c3f2",
       "role": "lead",
       "others_working_at_claim": 0,
-      "status": "active",
+      "status": "released_other_due_to_competing_pr",
       "plan_note": 1069813,
       "last_beat_receipt": "desk-beat-0953.json",
-      "last_note": 1073895,
+      "last_note": 1081399,
       "last_observed_team": [],
-      "accepted_handoff_note": "desk-accepted-handoff-response.json"
+      "accepted_handoff_note": "desk-accepted-handoff-response.json",
+      "release_receipt": "desk-competing-hold-release.json",
+      "hold_note_receipt": "desk-competing-hold-response.json"
     },
     "verification": {
       "official_verdict": "accepted",
@@ -1226,7 +1228,9 @@
       "competing_blob": "1af4bdfa06b13d8250d90e6e6ff0a51c170d3b2c",
       "own_upstream_pr": null,
       "current_marker_status": "withdrawn_due_to_exact_competing_path",
-      "previous_ready_marker_blob": "45a2d2c24cc9c0746c74efdc1d7e917e64340b13"
+      "previous_ready_marker_blob": "45a2d2c24cc9c0746c74efdc1d7e917e64340b13",
+      "competitor_source_comparison": "upstream-186650-full-source-comparison.json",
+      "competitor_source_scope": "Different proof with independent provenance; no claim of copied work."
     },
     "next_action": "Track competing PR186650 through real upstream verdict and canonical integration. Do not publish a duplicate. Reconsider the unchanged accepted own artifact only after this competitor closes without integration and a fresh complete admission/coordination check succeeds.",
     "official_checked_control_commit": "9b490a58e74d14a47c1f63a2ae5431b8e7e92fd1",
@@ -1284,6 +1288,25 @@
       "public_release_reason": "other",
       "public_release_response": "desk-release-response.json",
       "proof_development_started": false
+    },
+    {
+      "id": "mo-249889",
+      "reason": "Three open exact-file proofs despite empty cached earliest desk; no claim or proof development.",
+      "prs": [
+        133901,
+        177403,
+        185066
+      ],
+      "source_credit": "astrobiopunk original Nov29 cutoff/Pascal/dyadic strategy; no novelty claimed by this worker."
+    },
+    {
+      "id": "Andrica.andrica_conjecture.ferreira_large_n.R3.H2",
+      "reason": "Three open exact-target PRs despite missing canonical file and empty cached earliest desk; no claim or proof development.",
+      "prs": [
+        185325,
+        185791,
+        186581
+      ]
     }
   ],
   "continuation_rule": "H4 is independently checked but its central-publisher opt-in is withdrawn because third-party PR186650 contains the exact target path. Preserve both accepted proof packets; do not claim third-party publication as tharunekam work. Graph target remains held for PR186452. New owned research is mo-515077, still unsolved.",
@@ -1367,7 +1390,7 @@
     "official_verdict": null,
     "upstream_pr": null,
     "merged": false,
-    "next": "Use the reviewed exact formulas to examine the missing intermediate comparison. A motivated diagnostic is tail-component homology near the broad peak at n=40 and the long tail at n=194, and horizontal face S-pairs at odd n=5 and n=193. Finite checks and conditional descent are not a solution to the registered universal theorem.",
+    "next": "Leave the complete precise blocker and artifacts on the public desk, release this exact target after the checkpoint is durable, and select another fully admitted w03 target. Do not repeat completed BFS or present these partial results as universal unimodality.",
     "ordinary_result_sources": [
       "theory/STRUCTURE.md",
       "deep-theory/layers.md",
@@ -1381,6 +1404,49 @@
     "reviewed_source_sha256": {
       "deep-theory/layers.md": "f248b6ae2e8d5d0eefbb1518f0610bb2317cc54951e80746265ada59f511a198",
       "deep-theory/terminal.md": "78f608c395c1b2a24230373bbbf58f0ff6fd58540d9b9c70491352c45ff11eea"
-    }
+    },
+    "status": "blocked_global_incidence_comparison",
+    "boundary": "deep-theory/bridge-obstruction.md",
+    "boundary_sha256": "a1adcbf503fad10e4acaff66260dbfcb31b39cfbf9c5d71717c5750ca5331707",
+    "diagnostic": "tail-diagnostic/README.md",
+    "diagnostic_receipt": "tail-diagnostic/results/receipt.json",
+    "independent_diagnostic": "independent-review/tail-diagnostic.md",
+    "independent_diagnostic_receipt": "independent-review/tail-review-receipt.json",
+    "independent_label_certification": true,
+    "diagnostic_moduli": [
+      5,
+      40,
+      193,
+      194
+    ],
+    "diagnostic_nonempty_radii": 123,
+    "independently_reconstructed_component_radii": 21,
+    "disproved_proof_strategies": [
+      "Residual rank threshold locates the peak: actual even congruence graphs decline while high-rank components remain.",
+      "Every tail component decreases at the global peak: false at n40,d17 and n193,d28; only the total decreases.",
+      "The isolated odd pair of horizontal hexagons can itself be an entire rooted sphere: inverse symmetry excludes this exact configuration for every odd n>2."
+    ],
+    "counterexamples_to_registered_target": [],
+    "unreviewed_restart_note": "deep-theory/diagonal-restart.md",
+    "unreviewed_restart_scope": "Proposed lower bounds for individual diagonal distances; no sphere increase, Lean proof or reviewed universal conclusion.",
+    "restart_condition": "A new aggregate incidence comparison across the intermediate tail components, or an explicit modulus where the adjusted full-group layer differences reverse after a decrease. The saved topology criterion alone cannot locate or bridge the peak."
+  },
+  "session_totals": {
+    "complete_registered_targets_official_checked": 2,
+    "own_new_upstream_prs": 0,
+    "own_new_upstream_merges": 0,
+    "checked_targets": [
+      "arxiv-1810.06660.R2.H1.R1.H2.R2.H1",
+      "Erdos7.erdos_7.R3.H4"
+    ],
+    "scope": "Two complete registered conditional/family obligations; not their full parent conjectures. Both currently held because different contributors have earlier open exact-path PRs."
+  },
+  "publication_access": {
+    "github_connector_math_work_writes": "working",
+    "github_cli_authentication": "not_established",
+    "latest_cli_device_result": "expired_token; no authorization granted",
+    "git_push_dry_run": "failed: no GitHub username available with terminal prompts disabled",
+    "browser": "manual authentication handoff is pending user return; do not control this browser until the user returns control",
+    "secrets_saved": false
   }
 }
