@@ -1,0 +1,21 @@
+# A basis of quadratic products of complex involutions
+
+For every pair of nonnegative integers $n,k$ satisfying $1+k(k+1)/2=n^2$, there are $k$ complex $n\times n$ involutions such that the identity, the $k$ involutions, and one ordered product for each unordered pair form a basis of $M_n(\mathbb C)$. The orientation of each pair is chosen as part of the construction. This is the general question posed by Alex Meiburg in 2019. [Original question and discussion](https://mathoverflow.net/questions/341854/matrices-whose-pairwise-products-form-a-basis)
+
+Introduce two separately variable lists of column vectors $v_i,w_i\in\mathbb C^n$ and an $n\times n$ matrix $Q$. For the identity slot offer $Q$. For singleton $i$ offer $v_iw_i^\top$. For the unordered pair $\{i,j\}$ offer a choice of $v_iw_j^\top$ or $v_jw_i^\top$. We will arrange that every subfamily of $d$ slots collectively offers $d$ independent matrices. This suffices for independent representatives by the linear form of Hall’s theorem. [Rado, *A theorem on independence relations*](https://doi.org/10.1093/qmath/os-13.1.83)
+
+Consider any one subfamily containing $e$ pair slots and $L$ other slots. The case $n=0$ is impossible, and $(1,0)$ has the identity as its basis. For $n\ge2$, the size identity forces $k\ge n$: if $k<n$, then $1+k(k+1)/2\le1+(n-1)n/2<n^2$. A uniformly random $n$-element subset $J$ of the $k$ indices contains both endpoints of each pair with probability at least $1/2$, since
+$$
+2n(n-1)-k(k-1)=2(k+1-n)\ge0.
+$$
+Choose a $J$ containing at least half the selected pairs. Assign the $v_i$ and $w_i$ indexed by $J$ to the same coordinate basis. Both orientations of the selected internal pairs yield distinct off-diagonal matrix units, so we can retain $e$ of these units. All singleton slots indexed inside $J$ yield distinct diagonal units. Assign every remaining selected singleton $i$ an unused cell $(a,b)$ and take $v_i$ and $w_i$ to be the $a$th and $b$th coordinate vectors. If the identity slot is selected, assign $Q$ a remaining unit. There are enough cells because $e+L\le n^2$. The retained matrices now have an $(e+L)$-square coordinate minor equal to the identity. A local minor can use both orientations of one internal pair, since its purpose is to certify the rank of the union of all options in the chosen subfamily. The independent-representative theorem will later select exactly one option from each pair.
+
+For each subfamily, retain the columns and coordinates of that minor. Its determinant is a nonzero polynomial in the entries of all vectors and $Q$, as witnessed by the specialization just constructed. The determinant of $Q$ and every contraction $w_i^\top\operatorname{adj}(Q)v_j$ are also nonzero polynomials. For example, $Q=I$ and all vectors equal to the first coordinate vector makes every contraction one. All these conditions can hold **at once** because their finite product is nonzero over the infinite field $\mathbb C$. At such a point each subfamily meets the dimension bound, and Rado gives independent representatives for all $n^2$ slots.
+
+Define the oblique projections
+$$
+P_i=\frac{v_iw_i^\top Q^{-1}}{w_i^\top Q^{-1}v_i}.
+$$
+Their denominators are nonzero and $P_i^2=P_i$. Right multiplication by $Q$ sends $I$ to $Q$, each $P_i$ to a nonzero multiple of $v_i w_i^\top$, and $P_iP_j$ to a nonzero multiple of $v_iw_j^\top$. Thus $I$, the $P_i$, and the chosen oriented products form a basis. Replacing $P_i$ by $M_i=I-2P_i$ gives $M_i^2=I$. The identity $M_iM_j=I-2P_i-2P_j+4P_iP_j$ shows that this replacement is an invertible triangular change of basis.
+
+This argument uses arbitrary complex involutions, exactly as in the registered theorem. It certifies dimensions such as $(11,15)$ and $(23,32)$ along with every other solution of the size identity. The separate [symmetric-reflection proof](proof.md) gives the stronger ordinary mathematical result that one can choose rational real-symmetric reflections. An earlier submission gave a numerical construction for $(11,15)$. [Registered formulation](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-341854.lean) · [Earlier fixed-size construction](https://github.com/lefttosolve2/open-math-agents/pull/158419)

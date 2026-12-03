@@ -1,0 +1,127 @@
+{
+  "schema": "math-fleet-manual-same-pr-repair-v1",
+  "purpose": "Repair the existing PR branch only; this is a manual CLI handoff, not an automatic publisher manifest.",
+  "automatic_publisher_compatible": false,
+  "create_new_pr": false,
+  "status": "prepared_same_pr_repair_not_confirmed_published",
+  "upstream_acceptance": "not_established",
+  "target": "mo-341854",
+  "research_repository": "tharunekam/math-work",
+  "research_branch": "research/math-fleet/w10",
+  "run_path": "research/math-fleet/workers/w10/runs/20261203T1333Z-prize-root",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_base_branch": "main",
+  "submission_repository": "tharunekam/open-math-agents",
+  "repair_pr": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+  "repair_pr_number": 177886,
+  "existing_submission_branch": "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
+  "expected_old_head": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+  "canonical_base": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+  "candidate_head": "4a1c1b5c582dce66f18c8c6f893e2bdbe57a9cb9",
+  "candidate_tree": "6dd520319da428f68c69deab5cfee50a7ec941ee",
+  "expected_diff": [
+    {
+      "status": "A",
+      "path": "proofs/mo-341854.lean",
+      "mode": "100644"
+    }
+  ],
+  "proof": {
+    "run_relative_path": "proofs/mo-341854.lean",
+    "submission_path": "proofs/mo-341854.lean",
+    "sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+    "git_blob": "27be221169753ea9af86f3c5033851d19e3ec38a"
+  },
+  "bundle": {
+    "run_relative_path": "submission/clean-repair.bundle.b64",
+    "encoding": "base64",
+    "decoded_sha256": "8a33e9dee89f47005abe6a1ff578963da33869b16e2e529d33550185c730fd92",
+    "advertised_ref": "refs/heads/mo341854-clean-repair",
+    "advertised_head": "4a1c1b5c582dce66f18c8c6f893e2bdbe57a9cb9",
+    "prerequisite_commit": "6e07f57fbfe2379da50759c5fb09b7f07f95d020"
+  },
+  "official_verdict": {
+    "run_relative_path": "verification/official-verdict.json",
+    "required_file": "proofs/mo-341854.lean",
+    "required_verdict": "accepted",
+    "required_proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+    "binding_requirement": "Read the actual raw fresh receipt and companion invocation/input evidence. Record an immutable math-work receipt URL; this request is not a checker receipt."
+  },
+  "independent_review": {
+    "required_verdict": "pass",
+    "required_proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+    "requirement": "Use the saved independent review, with reviewer_id different from the publishing worker and an immutable report URL. This request is not that review."
+  },
+  "prerequisite": {
+    "path": "statements/mo-341854.lean",
+    "git_blob": "1535df1f7261d69c9f6aa95c9b30aa5aacb8f33f",
+    "sha256": "fcc6235da321b489f1117aba299fcc55d77acaaaf9ab5c3cc411078eb4879a46",
+    "required_on_current_canonical_main": true
+  },
+  "checked_input_git_blobs": {
+    "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "tools/proof_checkout.py": "a13369755aaf056681e56e446673c55d7fbd145d",
+    "data/catalog.json": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+    "data/extra.json": "59b2553869490d189666e27e2829ef474745ade8",
+    "data/extra2.json": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+    "data/extra3.json.gz": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+    "data/placeholders.json": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+    "statements/mo-341854.lean": "1535df1f7261d69c9f6aa95c9b30aa5aacb8f33f"
+  },
+  "coordination": {
+    "repository": "tharunekam/math-work",
+    "branch": "math-fleet-control",
+    "path": "research/math-fleet/CONTROL.json",
+    "source_worker": "w10",
+    "source_worker_generation_snapshot": 14,
+    "source_target_generation_snapshot": 2,
+    "source_run_id": "w10-180210011b6a-20261203-prize-root",
+    "old_intent_state_reported_by_owner": "reconciled_existing",
+    "lease_rule": "Snapshot generations are not authority for the CLI. After release, acquire a fresh live worker/target fence through the current coordinator and CAS/readback; never take an active session's lease.",
+    "required_sequence": [
+      "Read current fleet guide, control, exact branch and existing PR; reconcile any unresolved publication intent.",
+      "Acquire fresh live worker and target ownership after the prior owner releases; preserve current fencing generations.",
+      "Record official_checked for the exact candidate head and proof hash with actual fresh verdict and independent review.",
+      "When replacing a submitted record, include repair_pr_url and expected_submitted_head matching that live record; retain the original PR.",
+      "Commit authorize_publish with a unique nonce for the exact candidate, read back the durable intent, and recheck the live fence immediately before the push.",
+      "Use exact expected-old-head force-with-lease on the existing PR branch only.",
+      "Read back exact fork head and PR head after any result, including timeout; reconcile before any retry.",
+      "Record submitted only for verified PR177886 at the prepared head; record acceptance only with actual exact-head checker and canonical merge evidence."
+    ]
+  },
+  "publish": {
+    "operation": "force_with_lease_update_existing_ref",
+    "expected_old_ref": "refs/heads/math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
+    "expected_old_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+    "new_sha": "4a1c1b5c582dce66f18c8c6f893e2bdbe57a9cb9",
+    "permitted_pr_number": 177886,
+    "create_pr": false,
+    "timeout_rule": "Unknown result remains unknown until exact ref and existing PR readback succeeds. Never treat timeout as absence or create a replacement PR."
+  },
+  "temporary_fork_ref_observation": {
+    "branch": "math-fleet/repair/177886-20261203-w10-180210011b6a",
+    "observed_head": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+    "contains_prepared_proof_commit": false,
+    "meaning": "Temporary empty branch at canonical base, not a proof submission and not a replacement destination.",
+    "cleanup_authorized_by_this_request": false
+  },
+  "observed_transport_obstacles": [
+    "Fork tree/contents API operations timed out; an uncertain response is not proof of either mutation or non-mutation.",
+    "Brave navigation attempts failed.",
+    "The temporary repair branch was observed at the canonical base; no repaired proof publication or upstream merge is claimed."
+  ],
+  "automatic_publisher_audit": {
+    "math_work_main": "c711d2cb557501d7a5b28d8868bd29b5d64d7255",
+    "script": "tools/oma_publish.py",
+    "marker_recognized_fields": [
+      "path",
+      "sha256"
+    ],
+    "same_pr_repair_supported": false,
+    "force_with_lease_supported": false,
+    "instruction": "Do not create publisher-ready.json for this repair. Extra repair fields in that marker are ignored."
+  }
+}

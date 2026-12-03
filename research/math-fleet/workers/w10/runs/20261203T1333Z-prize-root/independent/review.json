@@ -1,0 +1,98 @@
+{
+  "schema": "independent-exact-artifact-review-v1",
+  "recorded_utc": "2026-12-03T13:54:57.719075+00:00",
+  "reviewer": "/root/prize_scout",
+  "target": "mo-341854",
+  "result": "pass_static_mathematical_and_source_review",
+  "blocking_findings": [],
+  "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+  "proof_bytes": 41359,
+  "proof_lines": 901,
+  "statement_sha256": "fcc6235da321b489f1117aba299fcc55d77acaaaf9ab5c3cc411078eb4879a46",
+  "canonical_statement_commit": "d61454e96eda304c0866bf78fa53f2c8ba011321",
+  "canonical_statement_byte_match": true,
+  "root_declaration": "OMA.solution",
+  "exact_root_guard": "theorem OMA.solution : type_of% @OMA.S_mo_341854.main := by",
+  "exact_root_guard_count": 1,
+  "whole_registered_theorem": true,
+  "quantifiers": "For all natural n,k with n^2=1+k(k+1)/2, there exist k complex n-by-n involutions and one orientation for every unordered pair, whose identity/singleton/pair product family is linearly independent and spans the full matrix space.",
+  "imports": [
+    "import OMAStatements.S_mo_341854"
+  ],
+  "syntactic_escape_scan_matches": [],
+  "source_target_references": [
+    {
+      "line": 728,
+      "text": "    type_of% @OMA.S_mo_341854.main := by"
+    },
+    {
+      "line": 898,
+      "text": "theorem OMA.solution : type_of% @OMA.S_mo_341854.main := by"
+    }
+  ],
+  "logical_stages_reviewed": [
+    "Count exactly 1+k+choose(k,2)=n^2 slots; handle n=0 impossible and n=1,k=0 explicitly.",
+    "Average over n-subsets: the dimension identity gives k>=n and each selected edge is internal with probability at least one half.",
+    "Assign selected internal edge orientations to distinct off-diagonal units, internal singleton slots to diagonal units, remaining singleton/identity slots to unused cells. Sources may repeat only to witness union rank, which is legitimate for Rado.",
+    "Prove linear Hall/Rado by tight-set union closure and successively shrinking each option set to one representative while preserving every subfamily rank inequality.",
+    "Choose one local minor for every subfamily, prove each polynomial nonzero by specialization, and simultaneously avoid all minor zeros, det(Q)=0, and every adjugate pairing zero over the infinite field C.",
+    "Normalize rank-one matrices using nonzero adjugate pairings, prove idempotence, and transfer the chosen representative basis using right multiplication by adj(Q).",
+    "Replace each idempotent P by I-2P, prove involution equations, recover the original span by invertible scalar operations, and infer independence from the exact ambient dimension."
+  ],
+  "axiom_evidence": {
+    "fresh_kernel_replay_performed_by_this_reviewer": false,
+    "reason": "Parent is running the current official checker; this reviewer was instructed not to use its runtime lock.",
+    "previous_official_verdict": {
+      "file": "proofs/mo-341854.lean",
+      "type": "proof",
+      "problem": "mo-341854",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAStatements.S_mo_341854",
+      "errors": [],
+      "target": "type_of% @OMA.S_mo_341854.main",
+      "decl": "OMA.S_mo_341854.main",
+      "prerequisite": "statements/mo-341854.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMA_AUDIT_ae232a55ec1249d819f48ec8c65ddd8c\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "previous_independent_receipt_matches_proof_hash": true,
+    "previous_independent_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "previous_independent_contains_sorryAx": false,
+    "interpretation": "The exact saved bytes have prior official and independent kernel receipts with only propext, Classical.choice, Quot.sound. This review adds independent manual/static scrutiny, not a new execution receipt."
+  },
+  "source_review": {
+    "primary_url": "https://mathoverflow.net/questions/341854/matrices-whose-pairwise-products-form-a-basis",
+    "fresh_primary_question_body_read": true,
+    "fresh_primary_question_ref": "turn504349307view0",
+    "visible_source_match": "The original asks both the n=11,k=15 case and existence in every admissible dimension; the registered theorem proves the full general affirmative existence question.",
+    "orientation_scope": "The proof existentially chooses one order per unordered pair. It does not prove the stronger assertion for every prescribed orientation or a commutator variant.",
+    "author_comment_provenance": "The registered statement and prior independent/source-review.md cite author comment854528_341854 allowing an ordering choice. The current web extraction hid the final comment behind Show 1 more comment; its exact wording was not independently re-fetched in this review.",
+    "nonformalized_scope": "The descriptive request for a nice construction is not a separate Lean proposition; no assertion of exhaustive historical priority or prize eligibility is made."
+  },
+  "written_proof_scope": {
+    "proof_two_family": "Matches the formal complex oblique-projection proof.",
+    "proof_md": "Separate ordinary argument for rational real-symmetric reflections reviewed for its symmetric/skew rank split, simultaneous genericity, and rational approximation. This stronger refinement is not the proposition certified by OMA.solution."
+  },
+  "artifacts_read_sha256": {
+    "proofs/mo-341854.lean": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+    "statements/mo-341854.lean": "fcc6235da321b489f1117aba299fcc55d77acaaaf9ab5c3cc411078eb4879a46",
+    "proof.md": "0a3fdbcc5111c2a6d38f3e4840af2fe629122dcf043d998d54397d10ea226d63",
+    "proof-two-family.md": "1368e44bed501f43e850a509b99ce8eabd0cf6635217641ae263c1c79c002920",
+    "independent/source-review.md": "6eb41dea202c1aecbe2f4420f5e6ae74592ced2cf654257c98c400bd36ae2bc5",
+    "independent/Audit.lean": "6caa75ccaf3bea522e6f18ace94215af30e7643307cf23a8f3e4fafd45006aca",
+    "independent/receipt.json": "0300182d32cb3fe118e7e7820dccce1e830c185a72b2967ccb7b698678d29f44",
+    "independent/verification.log": "8b8c522c2b00826236b7611b7dc9e9bc10463c4c0608a68668af949882265720",
+    "verification/official-receipt.json": "9984ed6fcd940738d1227bffb048386ac0e533154f2982166f831048c13e16ba",
+    "verification/official-verdict.json": "dfaf6ad89340d45b619ca1c7719fdc59dede0baa31d9498920c67e157161f3a6"
+  },
+  "mutations": "Only review.json and review.md in /workspace/scratch/180210011b6a/review-mo341854/; original sources unchanged.",
+  "publishing_recommendation": "Proceed with the same existing PR clean-base repair using exactly this proof hash once the parent current official checker succeeds. Record merge only after observing upstream landing."
+}
