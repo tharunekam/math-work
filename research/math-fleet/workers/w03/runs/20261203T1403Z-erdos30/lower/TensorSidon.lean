@@ -1,6 +1,5 @@
 import FormalConjecturesForMathlib.Combinatorics.Basic
 import Mathlib.Data.Fintype.Card
-import Lean.Elab.Tactic.Omega
 
 /-!
 # A restriction on tensor constructions of Sidon sets
@@ -134,8 +133,8 @@ theorem finite_grid_max_card_le_tags [Fintype H]
     (hS : IsSidon (taggedSet ((A : Set G) ×ˢ (B : Set K)) tag))
     (hA : 2 ≤ A.card) (hB : 2 ≤ B.card) :
     max A.card B.card ≤ Fintype.card H := by
-  obtain ⟨x, hx, x', hx', hxx'⟩ := Finset.one_lt_card.mp (show 1 < A.card by omega)
-  obtain ⟨y, hy, y', hy', hyy'⟩ := Finset.one_lt_card.mp (show 1 < B.card by omega)
+  obtain ⟨x, hx, x', hx', hxx'⟩ := Finset.one_lt_card.mp (Nat.lt_of_succ_le hA)
+  obtain ⟨y, hy, y', hy', hyy'⟩ := Finset.one_lt_card.mp (Nat.lt_of_succ_le hB)
   exact max_le (finite_grid_rows_le_tags A B hS hy hy' hyy')
     (finite_grid_columns_le_tags A B hS hx hx' hxx')
 

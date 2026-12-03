@@ -1,5 +1,4 @@
 import FormalConjecturesForMathlib.Combinatorics.Basic
-import Lean.Elab.Tactic.Omega
 
 /-!
 Exact incidence identities for a Sidon set of natural numbers.
@@ -22,9 +21,10 @@ theorem equal_start_of_equal_positive_difference {A : Set ℕ}
     (hA : IsSidon A) {x y d : ℕ} (hd : 0 < d)
     (hx : x ∈ A) (hxd : x + d ∈ A)
     (hy : y ∈ A) (hyd : y + d ∈ A) : x = y := by
-  rcases hA x hx y hy (y + d) hyd (x + d) hxd (by omega) with h | h
+  rcases hA x hx y hy (y + d) hyd (x + d) hxd
+    (by simp only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]) with h | h
   · exact h.1
-  · omega
+  · exact (ne_of_lt (Nat.lt_add_of_pos_right hd) h.1).elim
 
 theorem left_gluing {A : Set ℕ} (hA : IsSidon A)
     {u v w : ℕ} (huv : 0 < u + v) :

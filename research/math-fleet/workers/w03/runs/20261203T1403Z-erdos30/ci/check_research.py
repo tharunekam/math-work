@@ -53,7 +53,7 @@ def save():
 def compile_source(source, package_root, module):
     dest = out.joinpath(*module.split('.')).with_suffix('.olean')
     dest.parent.mkdir(parents=True, exist_ok=True)
-    command = [str(lean), '-j1', '-M2048', '--root=' + str(package_root),
+    command = [str(lean), '-j1', '-M6144', '--root=' + str(package_root),
                '-o', str(dest), str(source)]
     started = time.monotonic()
     try:
