@@ -1,18 +1,17 @@
 {
   "active_run": {
-    "expires_at": "2026-12-02T06:46:54.517215Z",
-    "heartbeat_at": "2026-12-02T05:16:54.517215Z",
-    "run_id": "interactive-w09-20261202T0521Z-mo511399",
-    "started_at": "2026-12-02T05:16:54.517215Z",
-    "target": "mo-511399",
-    "target_generation": 1,
     "worker": "w09",
-    "worker_generation": 11,
-    "control_head": "4cd559215dc7cf021da18830a84fdc80ccf645b4",
-    "revision": 830,
-    "readback_confirmed": true
+    "run_id": "w09-20261203-2e5e7e862e5e-new-math",
+    "worker_generation": 13,
+    "target": "mo-121687",
+    "target_generation": 1,
+    "control_head": "61f3b12631fbe174d85dfa05a7fc3be6f46ebec6",
+    "revision": 929,
+    "readback_confirmed": true,
+    "heartbeat_at": "2026-12-03T07:21:53.907137Z",
+    "expires_at": "2026-12-03T08:51:53.907137Z"
   },
-  "active_target": "mo-511399",
+  "active_target": "mo-121687",
   "checkpoint_history": [
     {
       "active_run": {
@@ -116,6 +115,25 @@
       },
       "status": "d10_all_time_ordinary_integer_certificate",
       "updated_at": "2026-12-01T19:40:10Z"
+    },
+    {
+      "saved_by_run": "w09-20261203-2e5e7e862e5e-new-math",
+      "previous_active_run": {
+        "expires_at": "2026-12-02T06:46:54.517215Z",
+        "heartbeat_at": "2026-12-02T05:16:54.517215Z",
+        "run_id": "interactive-w09-20261202T0521Z-mo511399",
+        "started_at": "2026-12-02T05:16:54.517215Z",
+        "target": "mo-511399",
+        "target_generation": 1,
+        "worker": "w09",
+        "worker_generation": 11,
+        "control_head": "4cd559215dc7cf021da18830a84fdc80ccf645b4",
+        "revision": 830,
+        "readback_confirmed": true
+      },
+      "previous_active_target": "mo-511399",
+      "previous_status": "bounded_search_no_sixth_square_input",
+      "previous_next_action": "Commit and verify this exact bounded search; record research and finish the run. Original six-square-input existence problem remains open, no answer submission. Do not repeat the archived ranges or prior board work. Full MO503885 canonical submission179759 remains pending hosted verdict; its complete exact packet and submission receipt are preserved in latest_mo503885_result and previous checkpoint."
     }
   ],
   "control_branch": "math-fleet-control",
@@ -356,19 +374,21 @@
     "worker_generation": 9
   },
   "latest_run": {
-    "acquisition_commit": "2b5dd76ee2b7c651d905743ffa97b1aebea513b7",
-    "checkpoint_completed_at": "2026-11-30T13:42:41Z",
-    "coordination_authority": "CONTROL.json",
-    "exact_target_lease_held": false,
-    "new_acceptances": 0,
-    "new_catalog_closures": 0,
+    "run_id": "w09-20261203-2e5e7e862e5e-new-math",
+    "report": "research/math-fleet/workers/w09/runs/20261203T070403Z/INTAKE.md",
+    "scope": "full_original_conjecture",
+    "new_proofs": 0,
     "new_submissions": 0,
-    "release_planned_after_checkpoint": true,
-    "run_id": "w09-scheduled-20261130T133800Z",
-    "scope": "Owner-side static byte binding and assembly intake for unchanged prepared 64-pair request; not independent review, not Python preflight, not Lean verification",
-    "worker_generation": 5
+    "new_acceptances": 0,
+    "external_claim": "queue_state_unavailable",
+    "runtime_smoke": "Mathlib import only; no theorem checked",
+    "investigations": [
+      "structural decomposition",
+      "combinatorial coefficient dominance",
+      "exact sparse coefficient search"
+    ]
   },
-  "next_action": "Commit and verify this exact bounded search; record research and finish the run. Original six-square-input existence problem remains open, no answer submission. Do not repeat the archived ranges or prior board work. Full MO503885 canonical submission179759 remains pending hosted verdict; its complete exact packet and submission receipt are preserved in latest_mo503885_result and previous checkpoint.",
+  "next_action": "Develop full coefficient-positivity argument or exact counterexample; retry desk claim only after queue service recovers; preserve exact ownership; no root proof or official-check receipt yet.",
   "previous_active_run": {
     "run_id": "interactive-w09-20261202T0438Z-mo503885",
     "worker_generation": 10,
@@ -396,8 +416,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "bounded_search_no_sixth_square_input",
-  "updated_at": "2026-12-02T05:23:34.209Z",
+  "status": "full_conjecture_research_parallel_no_proof",
+  "updated_at": "2026-12-03T07:26:00Z",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",
