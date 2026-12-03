@@ -1,0 +1,125 @@
+{
+  "reviewed_at_utc": "2026-12-03T09:25:34.365677+00:00",
+  "review_mode": "read_only",
+  "disposition": "Connector supports a branch plus two serial Contents additions, subject to live publication ownership, complete path-occupancy reconciliation and successful responses from the fork.",
+  "fork": {
+    "name": "tharunekam/open-math-agents",
+    "owner_collaborator_permission": "admin",
+    "authenticated_repository_permissions": {
+      "admin": true,
+      "maintain": true,
+      "pull": true,
+      "push": true,
+      "triage": true
+    },
+    "archived": false,
+    "fork_main_observed": "068f6cc97354aa6f59fcd6ca04fe2455c6b3b317",
+    "packet_branch_ref_observed": "404; ls-remote returned no matching ref",
+    "credential_inspection": false,
+    "write_test": false
+  },
+  "canonical_snapshot": {
+    "main": "6d798a4df703c0486a6d4e854c5180a4e854fa8e",
+    "root_tree": "076e4570d78801c31adf2cd96eab8cad4c2b2868",
+    "fork_git_commits_get": "matched the same SHA and root tree",
+    "packet_base": "23b319aa7cb0fa9f941803bea6081166e41a0c57",
+    "packet_base_visible_in_fork_git_commits": true,
+    "tools_and_data_subtree_ids_match_packet": true,
+    "reductions_and_statements_subtree_ids_changed": true,
+    "target_prerequisite_and_exact_path_check": "Unauthenticated Contents GETs at this base returned 429. Refresh exact paths, individual inputs and the complete occupancy inventory before staging.",
+    "source": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/ref/heads/main"
+  },
+  "fork_actions": {
+    "fleet_guide": "Parent coordinator reports the 2026-12-03 fleet guide records fork-wide Actions disabled.",
+    "public_page": "No usable response body.",
+    "admin_setting": "Not independently confirmed. Unauthenticated GET /actions/permissions returned 401; the narrow GitHub connector rejected this endpoint.",
+    "public_workflows": {
+      "count": 46,
+      "check-proof": "disabled_manually",
+      "batch-check": "disabled_manually",
+      "audit-solved": "disabled_manually",
+      "backlog": "disabled_manually",
+      "other_examples_marked_active": [
+        "batch-pr",
+        "test",
+        "verdict"
+      ]
+    },
+    "public_run_count": 966,
+    "most_recent_returned_run": {
+      "url": "https://github.com/tharunekam/open-math-agents/actions/runs/46994408519",
+      "created_at": "2026-12-02T23:25:03Z",
+      "event": "schedule"
+    },
+    "interpretation": "Individual workflow records and historical runs do not establish the current repository-wide setting. This branch transport requires no fork workflow run or settings change."
+  },
+  "operations": [
+    {
+      "tool": "mcp__codex_apps__github_create_branch",
+      "args": {
+        "repository_full_name": "tharunekam/open-math-agents",
+        "branch_name": "<reserved unique fork branch>",
+        "sha": "<freshly verified canonical base>"
+      },
+      "check": "Use exact canonical SHA, omitting base_ref. Read back ref, require it to equal base before adding files."
+    },
+    {
+      "source_tool": "mcp__codex_apps__github_fetch_file",
+      "source_args": {
+        "repository_full_name": "tharunekam/math-work",
+        "ref": "<immutable manifest source_commit>",
+        "path": "<nested manifest source_path>",
+        "encoding": "utf-8"
+      },
+      "tool": "mcp__codex_apps__github_create_file",
+      "args": {
+        "repository_full_name": "tharunekam/open-math-agents",
+        "branch": "<same fork branch>",
+        "path": "<manifest changed_files[i].path>",
+        "message": "<single proof addition>",
+        "content": "<unchanged source readback structuredContent.content>"
+      },
+      "check": "Call sequentially, small file first. Source GET returns complete UTF-8 text; connector base64-encodes it. Compare source Git blob, byte count and bytes before writing. Read each branch head/commit, parent and added path/blob after the response. On transport timeout reconcile ref and exact path before retry. An empty or conflicting existing path outcome requires investigation. No push_files tool is exposed."
+    },
+    {
+      "tool": "mcp__codex_apps__github_compare_commits",
+      "args": {
+        "repo_full_name": "tharunekam/open-math-agents",
+        "base": "<staged canonical base>",
+        "head": "<second returned and independently verified commit SHA>"
+      },
+      "check": "Expect two new commits in order, base -> first -> second; exact two path additions and no other changes. Verify root tree against a newly assembled expected tree at the same base, file modes 100644, exact Git blobs, SHA-256 and byte counts."
+    }
+  ],
+  "source_delivery_test": [
+    {
+      "path": "proofs/oeis-a162657.R1.H1.R1.H2.lean",
+      "source_commit": "eb8791b11a73fd7e37911c1b324acb2b9ce4cdb3",
+      "source_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657/proofs/oeis-a162657.R1.H1.R1.H2.lean",
+      "source_get_sha": "b5c8883a3d9b909c8ebbefec4a805f7479c0379e",
+      "bytes": 287,
+      "sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
+      "connector_text_equal_to_previously_accepted_local_file": true
+    },
+    {
+      "path": "proofs/oeis-a187142.R1.H1.lean",
+      "source_commit": "20d5767835e385ccebc3058a6dff796a5099135d",
+      "source_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/proofs/oeis-a187142.R1.H1.lean",
+      "source_get_sha": "00b446fc0e65399c8ab9ae11630b60a35da1c85f",
+      "bytes": 143373,
+      "sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+      "connector_text_equal_to_previously_accepted_local_file": true
+    }
+  ],
+  "checker_binding": {
+    "source_receipts": "Both previously accepted source verifications retain their immutable per-file identity. Bind them to this submission using exact proof bytes and verified equality of all 107 checker, catalog, statement and reduction files. Re-evaluate the comparison at the actual base/head.",
+    "final_head": "Contents additions create distinct Git commits. Their final SHA and parent topology differ from the single-commit packet. If the base is unchanged and the exact two files are added, the final tree must equal the packet tree; on a changed base rebuild the expected tree locally.",
+    "exact_head_run": "The actual new final commit can receive an exact-head acceptance record only after its own official checker execution. Byte and input equivalence support source-receipt transfer, not a claim of execution on that head."
+  },
+  "outcome": {
+    "branch_created": false,
+    "proof_write_attempted": false,
+    "workflow_triggered": false,
+    "pr_created": false
+  }
+}

@@ -1,0 +1,127 @@
+name: W01 small PR file-read probe
+on:
+  push:
+    branches: [research/math-fleet/w01]
+    paths: [.github/workflows/w01-small-pr-read.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read two fixed PR nodes and one small roster sample
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import sys
+          import time
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib import error, parse, request
+
+          out = Path('results')
+          out.mkdir()
+          ids = {'p0': (108609, 'PR_kwDOV7yKIM8AAAABSvocpw'), 'p1': (121785, 'PR_kwDOV7yKIM8AAAABSyP0VQ')}
+          repo = 'lefttosolve2/open-math-agents'
+          args = {'q': f'repo:{repo} is:pr is:open base:main in:title "[batch]"',
+                  'sort': 'created', 'order': 'asc', 'per_page': 1}
+          graphql = '''query($p0: ID!, $p1: ID!) {
+            p0: node(id: $p0) { ...Fields }
+            p1: node(id: $p1) { ...Fields }
+          }
+          fragment Fields on PullRequest {
+            number state baseRefName headRefOid
+            files(first: 1) { totalCount nodes { path } pageInfo { hasNextPage endCursor } }
+          }'''
+          payload = json.dumps({'query': graphql, 'variables': {k: v[1] for k, v in ids.items()}}).encode()
+          (out / 'graphql-request.json').write_bytes(payload)
+          rest_url = 'https://api.github.com/search/issues?' + parse.urlencode(args)
+          (out / 'rest-request.txt').write_text(rest_url + '\n')
+          receipt = {'commit': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'], 'operations': {},
+                     'scope': 'Two fixed PR node IDs, one file per node, plus one REST search result. Capability probe only.'}
+
+          def utc():
+              return datetime.now(timezone.utc).isoformat()
+
+          def persist():
+              (out / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+
+          class NoRedirect(request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          def read(name, url, data=None):
+              meta = {'started_at': utc()}
+              receipt['operations'][name] = meta
+              persist()
+              headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json',
+                         'Content-Type': 'application/json', 'User-Agent': 'w01-pr-file-read-probe'}
+              req = request.Request(url, headers=headers, data=data)
+              start = time.monotonic()
+              try:
+                  try:
+                      res = request.build_opener(NoRedirect).open(req, timeout=45)
+                  except error.HTTPError as exc:
+                      res = exc
+                  with res:
+                      body = res.read()
+                      meta['http_status'] = res.status
+                      meta['headers'] = {k: res.headers[k] for k in ('Date', 'Content-Type', 'X-GitHub-Request-Id',
+                          'X-RateLimit-Resource', 'X-RateLimit-Remaining', 'X-RateLimit-Reset') if k in res.headers}
+                  (out / f'{name}-response.bin').write_bytes(body)
+                  meta.update(bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
+                  if meta['http_status'] == 200:
+                      return json.loads(body)
+              except (OSError, ValueError) as exc:
+                  meta['transport_or_decode_error'] = type(exc).__name__
+              finally:
+                  meta['ended_at'] = utc()
+                  meta['elapsed_ms'] = round((time.monotonic() - start) * 1000)
+                  persist()
+              return None
+
+          def valid_node(row, number):
+              if not isinstance(row, dict) or row.get('number') != number or row.get('state') not in ('OPEN', 'CLOSED', 'MERGED'):
+                  return False
+              if not row.get('baseRefName') or not re.fullmatch(r'[0-9a-f]{40}', row.get('headRefOid') or ''):
+                  return False
+              files = row.get('files') or {}
+              total, nodes, page = files.get('totalCount'), files.get('nodes'), files.get('pageInfo') or {}
+              return (type(total) is int and total >= 0 and isinstance(nodes, list) and len(nodes) == min(1, total)
+                      and all(isinstance(n, dict) and isinstance(n.get('path'), str) and n['path'] for n in nodes)
+                      and page.get('hasNextPage') is (total > 1) and (not total or bool(page.get('endCursor'))))
+
+          g = read('graphql', 'https://api.github.com/graphql', payload)
+          data = g.get('data') if isinstance(g, dict) else None
+          receipt['graphql_nodes'] = {k: bool(isinstance(data, dict) and valid_node(data.get(k), v[0])) for k, v in ids.items()}
+          receipt['graphql_valid'] = bool(isinstance(g, dict) and not g.get('errors') and all(receipt['graphql_nodes'].values()))
+          if receipt['operations']['graphql'].get('http_status') in (401, 403):
+              receipt['rest_skipped'] = 'authorization refusal'
+              r = None
+          else:
+              r = read('rest', rest_url)
+          count = r.get('total_count') if isinstance(r, dict) else None
+          rows = r.get('items') if isinstance(r, dict) else None
+          receipt['rest_valid'] = bool(type(count) is int and count >= 0 and r.get('incomplete_results') is False
+                                       and isinstance(rows, list) and len(rows) == min(1, count)
+                                       and all(isinstance(x.get('node_id'), str) and x['node_id'].startswith('PR_') for x in rows))
+          receipt['outcome'] = 'capability_confirmed' if receipt['graphql_valid'] and receipt['rest_valid'] else 'inconclusive'
+          persist()
+          print(json.dumps({k: receipt[k] for k in ('graphql_nodes', 'graphql_valid', 'rest_valid', 'outcome')}))
+          sys.exit(0 if receipt['outcome'] == 'capability_confirmed' else 1)
+          PY
+      - name: Preserve exact response bytes and timing
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w01-small-pr-read-probe
+          path: results/
+          if-no-files-found: error
