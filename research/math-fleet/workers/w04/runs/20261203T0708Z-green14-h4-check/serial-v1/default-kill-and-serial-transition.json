@@ -1,0 +1,105 @@
+{
+  "reviewer": "/root/publication_audit",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "decision": "Raw original-source diagnostic corroborates abrupt termination. Reviewed source-transition gate passes for attempting the serialized variant. No acceptance is inferred for either source.",
+  "raw_diagnostic": {
+    "receipt": {
+      "bytes": 2605,
+      "sha256": "b82e3ab22827eb3bf71cfcef6f000380b3aa5045973d19b846a099e93f60c891",
+      "git_blob": "8cb20294f2d2ff960ed56f6e5f72d2bf1ed55f22"
+    },
+    "started_at": "2026-12-03T08:34:35.842439+00:00",
+    "finished_at": "2026-12-03T08:42:32.062366+00:00",
+    "command": [
+      "timeout",
+      "1800",
+      "lake",
+      "env",
+      "lean",
+      "--json",
+      "H4Diagnostic_diagnostic_default_v1.lean"
+    ],
+    "return_code": 137,
+    "linux_signal_interpretation": "137 is the Linux child-wait encoding for SIGKILL (128+9) in the pinned Lake/Lean runtime. The recorded exit is compatible with a signal-9 kill; it does not identify who sent it.",
+    "elapsed_seconds": 476.219,
+    "native_candidate_deadline_seconds": 1800,
+    "returned_before_deadline": true,
+    "last_sample_elapsed_seconds": 450.054,
+    "lean_threads_at_last_sample": 672,
+    "lean_rss_kib_at_last_sample": 2498388,
+    "process_tree_rss_kib_at_last_sample": 2567812,
+    "waited_children_maxrss_kib": 4523860,
+    "stdout": {
+      "bytes": 4096,
+      "sha256": "ab1e22633a9775e805535ff5896a4e90f99ad58a6e159a13649d69c18b852c2e",
+      "git_blob": "48ef40be74c3d0db1553e557766c1022c85436c5"
+    },
+    "complete_stdout_json_messages": 10,
+    "severity_of_complete_messages": "warning",
+    "last_incomplete_message_bytes": 331,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "official_verdict": null,
+    "guarded_source": {
+      "bytes": 524197,
+      "sha256": "98173b8c37296432abee4146ac2c4ee2a3dc931520437e36a4a97b0fb7c01df1",
+      "guard": "example : _root_.OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4 := _root_.OMA.solution",
+      "audit_marker_sha256": "3cb810138fcdc9fcdf3e0c702fcc72f6e64e200a7117175e379b561099e6e1ef"
+    },
+    "interpretation_limit": "No OOM counter or other kill attribution was recorded. A large thread count does not establish that every thread simultaneously consumed CPU or that OOM caused the kill. This independent run cannot recover the numeric child status of official attempt 4."
+  },
+  "progress_hash_correction": {
+    "receipt_hash_is_correct_for": "Every progress line up to and including the final 450.054-second sample. The wrapper hashes outputs before appending a terminal finished event.",
+    "recorded_prefix_bytes": 7868,
+    "recorded_prefix_sha256": "f0914ff2ef36e2c717602a04d4072d8be5c0003aecfe78b051ae03ee4a0ed7a4",
+    "prefix_lines": 16,
+    "appended_event": {
+      "event": "finished",
+      "at": "2026-12-03T08:42:32.062366+00:00",
+      "exit_code": 137,
+      "elapsed_seconds": 476.219,
+      "scope": "raw_compiler_diagnostic_not_official_verdict"
+    },
+    "final_journal_bytes": 8035,
+    "final_journal_sha256": "a63dfd050908646fb8aaf2609816e4c580bdd5293e0ea42d12a2919a940d9e49",
+    "final_journal_git_blob": "7c5f9dd398d6c98d13df038c124a4b7c9d33e251",
+    "final_journal_lines": 17,
+    "original_receipt_edited": false
+  },
+  "source_transition": {
+    "original_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "original_git_blob": "17fb3d1b0eb42446be016e4d8a15c7d5342d22c2",
+    "original_bytes": 524025,
+    "original_official_attempt4_verdict_sha256": "14af29b3aa3bda80a8db95c01a84d35f2fc50d4b11033b4c76cb773faa585e50",
+    "original_official_attempt4_result": "rejected / does not compile",
+    "new_sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
+    "new_git_blob": "0434864c5692b5a7714f6c5d5cbea7074c8e390f",
+    "new_bytes": 517677,
+    "private_declarations_retyped": 1587,
+    "reverse_reconstruction_matches_original": true,
+    "source_equivalence_audit_sha256": "8407220200ccb6ccbb73472b49a6f37e7e8b52bf2b1c3cecf98a687714c6a9cb",
+    "variant_pinned_lint_sha256": "7b345b99e9acb69e09e0b09fba467fe2ed23b8134e3e998db42d74fa7aa62612",
+    "full_original_geometric_replay_sha256": "58f3df63b9d94b0656435e6522b083c8ba35c532f9c31e776d48fbcce7a33eca",
+    "all_leaf_records_sha256": "c06d393ebdc927346cc02dd3cc87923b99b227d845f84ff70756ea3c6822b85d",
+    "residual_leaves_closed_on_original": 1585,
+    "relationship": "The two sources use byte-identical search-state declarations, residual Boolean computations, and assembly bodies. The only differences are 1,587 private theorem→def header keywords. The complete 69,840,327-node native replay concerns those unchanged finite subproblems. It was run on the original SHA only; it is not a Lean verdict for the new declaration scheduling or transparency."
+  },
+  "attempt5_in_flight_readback": {
+    "source": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
+    "guarded_source": {
+      "bytes": 517849,
+      "sha256": "fc16c2ad50512c259b5c77be1976b792d2b448213df28bcd49436ea46a284dbb",
+      "guard": "example : _root_.OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4 := _root_.OMA.solution",
+      "audit_marker_sha256": "f0224fef6e64066a010c06c246575cec2bdd937a905fe3e4633dba0720118792"
+    },
+    "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+    "trace_wrapper_sha256": "c54a296f6ec77f70abc25d5cc630aeaf8c7d94672906d29bff2c95067d4845a0",
+    "native_checker_limits_unchanged": true,
+    "pinned_85_files_rehashed": 85,
+    "status_at_review": "running",
+    "official_verdict_at_review": null
+  }
+}

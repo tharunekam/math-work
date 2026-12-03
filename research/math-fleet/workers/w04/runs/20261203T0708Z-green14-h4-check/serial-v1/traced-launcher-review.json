@@ -1,0 +1,48 @@
+{
+  "kind": "independent_launcher_review",
+  "review": "No blocker found for a diagnostic run of the unchanged candidate checker.",
+  "original_launcher_sha256": "5f51c1655bb5b0c52795da1f8f6b9458d99bd65eb171156f5c6e0481b6f3f4cb",
+  "traced_launcher_sha256": "c54a296f6ec77f70abc25d5cc630aeaf8c7d94672906d29bff2c95067d4845a0",
+  "official_checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+  "official_checker_git_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+  "shell": "Both launch Bash. The traced launcher enables -x, exports BASH_XTRACEFD and a fixed PS4, and passes that separate descriptor through Popen. A surrogate launch verified exit, identical stdout/stderr, and identical verdict bytes.",
+  "checked_limits_seconds": {
+    "module_staging": 60,
+    "lake_build": 1200,
+    "candidate_timeout": 1800,
+    "added_outer_timeout": null
+  },
+  "remaining_guards": "All arguments after the script path match the original. Source hashing, current directory, timing wrapper and filesystem/process monitoring stay in place. Statement and axiom guards remain in the exact official checker.",
+  "status_scope": "Line 201 records the command-substitution status of timeout 1800 lake env lean, not a raw child wait status. A code of 137 alone cannot identify the cause. The official verdict remains primary.",
+  "limitation": "Bash xtrace may repeat expanded diagnostics. Reading the whole trace at exit adds memory proportional to its size. No trace is produced after a force-killed session, beyond bytes the shell already wrote.",
+  "surrogate_cases": [
+    {
+      "surrogate_exit": "0",
+      "captured_rc": 0,
+      "launcher_exit": 0
+    },
+    {
+      "surrogate_exit": "1",
+      "captured_rc": 1,
+      "launcher_exit": 1
+    },
+    {
+      "surrogate_exit": "124",
+      "captured_rc": 124,
+      "launcher_exit": 1
+    },
+    {
+      "surrogate_exit": "137",
+      "captured_rc": 137,
+      "launcher_exit": 1
+    },
+    {
+      "surrogate_exit": "before",
+      "captured_rc": null,
+      "launcher_exit": 2
+    }
+  ],
+  "real_lean_runs": 0,
+  "candidate_files_modified": 0,
+  "launchers_modified": 0
+}

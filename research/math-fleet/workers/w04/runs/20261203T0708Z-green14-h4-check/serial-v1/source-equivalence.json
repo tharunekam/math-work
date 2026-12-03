@@ -1,0 +1,66 @@
+{
+  "reviewer": "/root/publication_audit",
+  "status": "diagnostic_variant_prepared_static_lint_passed_no_lean_verdict",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "original": {
+    "bytes": 524025,
+    "sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "git_blob": "17fb3d1b0eb42446be016e4d8a15c7d5342d22c2"
+  },
+  "variant": {
+    "path": "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+    "bytes": 517677,
+    "sha256": "3dda79b3ebd09befe78a3aa4e5b42ba9425431cbe21ccf1a06c58871c1e435bd",
+    "git_blob": "0434864c5692b5a7714f6c5d5cbea7074c8e390f"
+  },
+  "patch": {
+    "path": "residual-theorem-to-def.diff",
+    "context_lines": 0,
+    "hunks": 1587,
+    "sha256": "1c62dd118faadf7623f97f88c1f400ad63080d31214ad9eb77d370cb2963e001",
+    "git_blob": "0980c81cdbb8941686f3a6c3ba263f5685217a00",
+    "bytes": 173524
+  },
+  "static_lint": {
+    "path": "static-lint.json",
+    "exit_code": 0,
+    "sha256": "7b345b99e9acb69e09e0b09fba467fe2ed23b8134e3e998db42d74fa7aa62612",
+    "official_linter_git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "catalog_sha256": "3aca811ce338ddba582cd46aef321c3e9fe165220c77207201d3c25a21e9970e"
+  },
+  "equivalence": {
+    "changed_header_count": 1587,
+    "identical_unmodified_lines": 8521,
+    "identical_line_count": 10108,
+    "reverse_header_substitution_restores_entire_original_byte_for_byte": true,
+    "restored_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "root_guard_conclusion_and_OMA_solution_unchanged": true,
+    "by_case": {
+      "117": {
+        "leaf_headers_retyped": 661,
+        "root_assembly_header_retyped": 1,
+        "identical_root_body_sha256": "72fa4badf548b49a08886886871952dc24527e1fcc69577670f14fb43d412581",
+        "identical_leaf_body_inventory_sha256": "30a9c7b42c9acda1af9d2dacb4eb4abeb1b011743e89db1eb50d2918972df79d",
+        "identical_state_definitions": 1336,
+        "state_definitions_sha256": "e88aeac5a7f404d0aa74a21c3bd6f9d19c09c962fb0d4b101716f59634377fae"
+      },
+      "118": {
+        "leaf_headers_retyped": 924,
+        "root_assembly_header_retyped": 1,
+        "identical_root_body_sha256": "009c817a443964234631af26e4fef52f2c257bb8f5eeee05632a0dfdc7084afa",
+        "identical_leaf_body_inventory_sha256": "971bac606871d00d1d9a56a5e3262c756812f95f9dad3f05f840f0ec9c13d3c5",
+        "identical_state_definitions": 1869,
+        "state_definitions_sha256": "da12ee1625919dac6eaadbc4e44b4057a6b10c80ca45264c07ffd85b08b5cda0"
+      }
+    },
+    "semantic_scope": "Private proof declarations now have definition rather than theorem reducibility. Names, types, complete bodies, initial states, checked Boolean propositions, numeric options, root assemblies, endpoint proof and OMA.solution are byte-identical outside the changed keywords."
+  },
+  "scheduling_evidence": {
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "body": "Lean/Elab/MutualDef.lean:1237\u20131243 selects async proof-body elaboration only for theorem-kind declarations. These private defs take the synchronous body path.",
+    "expensive_check": "Lean/Elab/Tactic/Decide.lean:104\u2013119 invokes mkAuxLemma with Elab.async disabled internally for decide +kernel; each of the 1,585 checks can therefore block its own synchronous def-body elaboration.",
+    "remaining_tasks": "Lean/AddDecl.lean:101\u2013176 also handles defnDecl and schedules ordinary final declaration checks against the checked environment if Elab.async is enabled. Other declarations, compilation, and linters can still create tasks. The defProp linter may emit 1,587 additional warnings.",
+    "limitations": "No peak memory reduction, timing, change in proof correctness, or official acceptance has been established by this static change."
+  },
+  "execution": "No Lean run or native replay. The original active candidate and canonical checker were not modified."
+}

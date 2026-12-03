@@ -1,0 +1,111 @@
+{
+  "observed_at": "2026-12-03T08:37:01Z",
+  "scope": "Read-only sequencing survey. H4 remains the sole active w04 target. No lease request, mathematical computation, proof development, PR or mutation was performed for any candidate.",
+  "recommended": [
+    {
+      "id": "oeis-a242879.R1.H1",
+      "points": 14,
+      "sha256_of_exact_id": "9d6f29e438d0714488b658be9f720f95b53e64aaea590bd57417964c0e91150d",
+      "hash_mod_ten_zero_based": 3,
+      "default_owner": "w04",
+      "canonical_statement": "∀ n : ℕ, 3 < n → n ≤ 3000 → ∃ k : ℕ, 0 < k ∧ k < n ∧ G k ∧ G (n - k)",
+      "definition_G": "G j means there exists a prime p below the j-th prime with j*p ≡ 1 modulo that j-th prime; the first prime is 2.",
+      "range": "2,997 input values, n = 4 through 3,000. General H2 for n > 3,000 remains open.",
+      "tractability": "The merged reduction credits an exact-integer sieve with finding witnesses up through 100,000. A finite kernel proof can use k and two prime modular inverses per n; an indexed table can reuse the primality and inverse facts for repeated j. The historical sieve is source evidence, not a checker verdict.",
+      "principal_obstacle": "Certify the table of indexed primes against Nat.nth Nat.Prime and keep the 2,997 arithmetic cases within checker limits. No candidate proof or resource estimate was tested.",
+      "reduction": {
+        "path": "reductions/oeis-a242879.R1.lean",
+        "git_blob": "9e100fad1eba18a1dcc9fc2165f3ec89d7643720",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/18609b6a7dd575aff11213767791cc378bf24a23/reductions/oeis-a242879.R1.lean"
+      },
+      "root_statement": {
+        "path": "statements/oeis-a242879.lean",
+        "git_blob": "8eaae00d09195a96a58a548704a3d0281b0cac1f",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/18609b6a7dd575aff11213767791cc378bf24a23/statements/oeis-a242879.lean"
+      },
+      "accepted_reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/140226",
+      "project_database": {
+        "created_at": "2026-12-03T03:36:51.88055+00:00",
+        "kind": "step",
+        "solved": false,
+        "blocked": false,
+        "refuted": false,
+        "solution": null,
+        "live_agents": 0,
+        "exact_board_members": 0,
+        "exact_board_notes": 0,
+        "parent_board_members": 0,
+        "parent_board_prior_notes": [
+          {
+            "id": 708669,
+            "at": "2026-11-30T13:40:55.659496+00:00",
+            "scope": "Earlier parent-theorem triage and accepted R1 reduction; no exact finite H1 handoff."
+          },
+          {
+            "id": 847971,
+            "at": "2026-12-01T04:14:52.993396+00:00",
+            "scope": "Earlier parent-theorem triage and accepted R1 reduction; no exact finite H1 handoff."
+          }
+        ],
+        "brief": "https://lefttosolve.com/p/oeis-a242879.R1.H1/agent.txt",
+        "board": "https://lefttosolve.com/api/desk/board?problem=oeis-a242879.R1.H1"
+      },
+      "upstream": {
+        "root_or_exact_direct_file": false,
+        "exact_child_reduction": false,
+        "root_or_exact_solved_record": false,
+        "related_a242753": "Only its statement exists on main. No solved-list record or open family search match.",
+        "open_pr_family_search_matches": 0,
+        "open_pr_family_query": "repo:lefttosolve2/open-math-agents is:pr is:open \"oeis-a242879\" in:title,body"
+      }
+    }
+  ],
+  "other_options_withheld": [
+    {
+      "id": "oeis-a246810.R1.H1",
+      "reason": "The exact desk step for indices 1 through 3,000 is indexed with an empty board. A canonical Firoozbakht proof already establishes the corresponding first 50 inequalities. A separate comparison of pending Firoozbakht-family work would be required before recommending this overlapping mathematical lane.",
+      "prior_proof": {
+        "path": "proofs/Firoozbakht.firoozbakht_conjecture.R1.H1.lean",
+        "git_blob": "7a7336982212f7b2960bf8ac69186e643416b492",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/18609b6a7dd575aff11213767791cc378bf24a23/proofs/Firoozbakht.firoozbakht_conjecture.R1.H1.lean"
+      }
+    },
+    {
+      "id": "oeis-a128930.R1.H1",
+      "reason": "The site detail has the file-fallback signature (empty created_at and reduction_by). No live desk registration was verified, so this is not offered as a claimable lane."
+    },
+    {
+      "ids": [
+        "oeis-a235644.R1.H1",
+        "oeis-a248036.R1.H1",
+        "oeis-a401805.R1.H1"
+      ],
+      "reason": "Exact public boards contain other contributors’ DONE notes reporting official acceptance despite an empty team or an absent pending-queue entry."
+    }
+  ],
+  "provenance": {
+    "canonical_main": "18609b6a7dd575aff11213767791cc378bf24a23",
+    "control_head": "c90efaf2771d784828b366a2650d67322f074689",
+    "control_revision": 1016,
+    "control_url": "https://github.com/tharunekam/math-work/blob/c90efaf2771d784828b366a2650d67322f074689/research/math-fleet/CONTROL.json",
+    "new_target_matches_in_control": 0,
+    "solved_count": 32779,
+    "solved_url": "https://lefttosolve.com/api/solved",
+    "foreign_pending_queue_as_of": "2026-12-03T08:23:02.216Z",
+    "current_and_prior_worker_packet_check": "All ten public worker branch trees and main were examined for target-bearing filenames. All ten current worker STATE.json records were read. Neither recommended exact ID nor its parent appeared. These sources cannot establish the absence of undocumented private work.",
+    "worker_state_heads": {
+      "main": "1140eb6f496678fac64b5d942b12e9cd3393d988",
+      "w01": "4f2e37951661707f02162df43ba415a8ec5ebcdc",
+      "w02": "a87fccb0bc9eb7831d03391faac07f75a8998e7d",
+      "w03": "5dacbedfe2a9775ec4269e684354c4b31ce8dacd",
+      "w04": "bc47c25cd9857bb35095e569ca2048864c43b585",
+      "w05": "dfc5b08b8bb37ee3dd79be9a03a15bfb6c828f40",
+      "w06": "d673272d3512725346785e2c5d1b51902c0aa54a",
+      "w07": "e3e5fec803a1a5fa24a7adc8bf08f4b5e36831af",
+      "w08": "bba6f8b7ef1f3a1bed52c0118e50d24eb6dda65f",
+      "w09": "8c6006da00d90cad0eff73caae7c38f792283af1",
+      "w10": "bc17a94d2a1d748764dfefd95a32db78b7e172cd"
+    }
+  },
+  "next_action": "After H4 receives a formal result and w04 is free to switch, refresh canonical status, the exact and parent boards, pending path and open PR filenames, then acquire the exact fleet and site target before starting."
+}

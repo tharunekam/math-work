@@ -1,0 +1,51 @@
+{
+  "reviewer": "/root/publication_audit",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+  "attempt": "attempt4-prepared",
+  "conclusion": "The unchanged official checker rejected this invocation. A cut-off JSON message supports possible abrupt compiler termination. The discarded child exit status prevents diagnosis of a Unix signal or mathematical source error. OOM remains unconfirmed.",
+  "evidence": {
+    "official_exit": 1,
+    "official_verdict": "rejected",
+    "reason": "does not compile",
+    "verdict_sha256": "14af29b3aa3bda80a8db95c01a84d35f2fc50d4b11033b4c76cb773faa585e50",
+    "wrapper_receipt_sha256": "7555b8a64b5f4ccacacdad181886553770696b42273d59d03d3c13385da45904",
+    "progress_sha256": "3327129b02e17855b6cf0bea375b957a3aac438605f3b22f39de93bc9cf8a021",
+    "wall_seconds": 463.189,
+    "max_child_rss_kib": 5373768,
+    "late_samples": [
+      {
+        "elapsed_seconds": 390.1,
+        "process_count": 5,
+        "rss_sum_kib": 1008572,
+        "cpu_seconds": 139.97
+      },
+      {
+        "elapsed_seconds": 420.1,
+        "process_count": 5,
+        "rss_sum_kib": 2971212,
+        "cpu_seconds": 210.62
+      },
+      {
+        "elapsed_seconds": 450.1,
+        "process_count": 5,
+        "rss_sum_kib": 5364184,
+        "cpu_seconds": 277.19
+      }
+    ],
+    "log_characters": 2206,
+    "rendered_warning_count": 11,
+    "trailing_unparsed_json_characters": 160,
+    "rendered_compiler_errors": 0,
+    "audit_marker_present": false
+  },
+  "checker_behavior": "tools/check.sh at 007c0c6f58b7dec5780920e44b0859e555e7fb6a preserves malformed JSON output as text, appends stderr if present, then unlinks the guarded file and stderr. Early output is removed only when the final rendered log exceeds 6,000 characters. The original code 124 gets a separate timeout reason; all other nonzero child exits produce “does not compile” and checkout exit 1.",
+  "next_diagnostic": "A faithful default-concurrency rerun should preserve raw JSON stdout/stderr, program return code, elapsed time, and process/thread memory samples. Pinned Lake CLI passes through child.wait; on Linux Lean returns 128+signal. A code 137 supports SIGKILL, 139 SIGSEGV, 134 SIGABRT; SIGKILL alone does not identify the killer. No exposed cgroup mount was present in this reviewer’s sandbox. A completed structured compiler error would support a source diagnosis.",
+  "thread_control": {
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "generic_runtime": "src/runtime/object.cpp:1111–1126 reads LEAN_NUM_THREADS for lean_init_task_manager().",
+    "frontend": "src/Lean/Shell.lean:219–223 uses hardware concurrency by default. src/util/shell.cpp:353 constructs scoped_task_manager with shell options instead of the generic initializer. src/Lean/Shell.lean:300–307 honors -j1/--threads=1. CPU affinity alone is not a guaranteed worker-count switch (src/runtime/thread.h:53).",
+    "interpretation": "The environment variable by itself cannot establish single-thread frontend operation. A -j1 invocation would be a separate scheduling diagnostic; it does not retroactively alter the recorded official result. Core task-pool behavior also allows temporary workers when a worker blocks."
+  },
+  "conditional_source_variant": "Changing private theorem declarations for the residual proofs to private def selects synchronous proof-body elaboration in MutualDef.lean:1237–1243. decide +kernel performs its expensive auxiliary lemma check synchronously even when called by an asynchronous body (Elab/Tactic/Decide.lean:104–119). Ordinary top-level kernel certification can remain asynchronous (AddDecl.lean:169–176). A separate tested proof is still required."
+}
