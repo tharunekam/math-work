@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T16:07:53Z",
-      "op": "heartbeat",
-      "revision": 1388,
-      "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
-      "target": "oeis-a113917.R1.H2.R1.H1",
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-03T16:09:18.358951Z",
       "op": "heartbeat",
       "revision": 1389,
@@ -815,9 +807,17 @@
       "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
       "target": "OeisA247824.conjecture_1.R1.H1.R1.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-03T22:19:38Z",
+      "op": "record",
+      "revision": 1488,
+      "run_id": "w03-764add3cd876-20261203T2157-foreground",
+      "target": "mo-474969",
+      "worker": "w03"
     }
   ],
-  "revision": 1487,
+  "revision": 1488,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3835,9 +3835,9 @@
       "record": {
         "evidence": {
           "artifact": {
-            "head_sha": "2871acf53544b5a8deac1c21bb2a7f594f24d762",
+            "head_sha": "f8c48f00f8a2bf987d57770f508fb36366f513ee",
             "kind": "proposed_source_proof",
-            "path": "research/math-fleet/workers/w03/runs/20261203T1523Z-mo474969-publication/submission/proofs/mo-474969.lean",
+            "path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/proof/proofs/mo-474969.lean",
             "proof_sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
             "target_id": "mo-474969"
           },
@@ -3861,28 +3861,30 @@
             "public_note": 1103798,
             "target": "Erdos30.erdos_30"
           },
-          "next_action": "Fenced authenticated CLI publisher: use complete current packet PUBLISHING.md to publish the exact single-file proposal from fresh canonical main. Do not bypass independent proposal admission, statement review/merge or official checker. Existing hourly continuation updated to this exact packet; skip if any live w03 lease.",
+          "next_action": "Continue foreground completion work. MO474969 needs a working authenticated GitHub proposal route, then independent proposal admission and faithful statement review before the official proof checker. Reconcile the indeterminate small leaf and exact branch/PR before any dependent write. The current live signed API cannot accept the proposal JSON. Already admitted whole-target eligibility assessment is continuing.",
           "proposal": {
             "catalog_admitted": false,
-            "checked_base": "1a446866ad793b8be99a95eea6187c67a2e288d8",
+            "checked_base": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
             "checker_exit_code": 0,
+            "checkpoint_sha256": "b0ea11b6d9b42f3ecb7aa9ca1e01f3f03e3f0031b24793dbf385ed8d9bd5133f",
             "fork": "tharunekam/open-math-agents",
+            "live_site_api": "Verified live at22:05UTC; accepts only Lean files and cannot transport proposal JSON or bypass catalog admission.",
             "official_oma_verdict": null,
             "path": "content/proposals/mo-474969.json",
             "prepared_head_branch": "math-fleet/proposal/mo-474969-924dd6484693",
-            "publication_result": "Fresh preflight has no proposal branch/PR. Signed-in Brave confirms exact statement/proof paths404 on pinned canonical. UI branch creation unconfirmed twice; connector create_branch and create_blob ReadTimeout; subsequent exact ref/blob404 and exact-head all-state PR[]; no PR-create attempted.",
-            "receipt_path": "research/math-fleet/workers/w03/runs/20261203T1523Z-mo474969-publication/PUBLICATION_ATTEMPT.json",
+            "publication_result": "Fresh full original validator and author check PASS. Exact fork branch404 and all-state PR0 before new object-only attempts. Brave branch form failed HTML-for-JSON22:01:24.334Z; file editor timeout; connector base-tree422; incremental two-entry leaf Internal error. Exact leaf API and independent empty git readback timed out. No dependent commit/ref/PR write followed. No successful publication observed.",
+            "receipt_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/publication/OBSERVATIONS.json",
             "sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
             "upstream": "lefttosolve2/open-math-agents:main",
             "upstream_pr": null,
-            "worker_packet_commit": "2871acf53544b5a8deac1c21bb2a7f594f24d762"
+            "worker_packet_commit": "f8c48f00f8a2bf987d57770f508fb36366f513ee"
           },
           "scope": "Complete ordinary and standalone Lean proof of the full MathOverflow 474969 factorial inequality. The target is not admitted to the catalog; this record is research, not an official accepted theorem or upstream submission.",
           "source": "https://mathoverflow.net/questions/474969/inequality-involving-factorials"
         },
         "owner": "w03",
         "stage": "research",
-        "updated_at": "2026-12-03T15:32:37Z"
+        "updated_at": "2026-12-03T22:19:38Z"
       }
     },
     "mo-485909": {
@@ -7850,7 +7852,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T22:19:02Z",
+  "updated_at": "2026-12-03T22:19:38Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
