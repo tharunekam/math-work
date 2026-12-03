@@ -1,0 +1,105 @@
+{
+  "status": "PASS_INDEPENDENT_MINIMAL_HOSTED_CODEC_DELTA",
+  "repository": "tharunekam/math-work",
+  "reviewer": "github_triage; independent of the proposed hosted patch",
+  "base_commit": "5a0348fdd0cd991fcb8d39422594fd9aace34319",
+  "manifest": {
+    "path": "MANIFEST.json",
+    "bytes": 2423,
+    "sha256": "b84c97626b7180615f7d2b0c2aef76bf1f12ac3cc2f929f966eb08e662b37373"
+  },
+  "reviewed_deployment_files": [
+    {
+      "path": "proposed/math-fleet-coordinator-plan.yml",
+      "bytes": 8483,
+      "sha256": "10678568f8297b7fb1e0c6a212296e7dc391b46a94caef50673462a13229060a",
+      "git_blob": "ca9052c67303cf0ca3f1c1e4ccb675646e4a3efc",
+      "destination": ".github/workflows/math-fleet-coordinator-plan.yml"
+    },
+    {
+      "path": "proposed/request.json",
+      "bytes": 159,
+      "sha256": "48456f3a03543c2182818980bfd9d132c1381c115b5b633486397dbad00dec46",
+      "git_blob": "142f15644ae431fe8d180a00d099c257a458d40b",
+      "destination": "research/math-fleet/hosted-coordinator/request.json"
+    },
+    {
+      "path": "proposed/test_read_receipt.js",
+      "bytes": 13480,
+      "sha256": "f3f820a0ca2aadf1ba2acfb6ef38fbdc8349406deed681727cdd08bfe519187b",
+      "git_blob": "84de6f073b8e7d8cc6c723db24a7fae652bcb8c4",
+      "destination": "research/math-fleet/hosted-coordinator/test_read_receipt.js"
+    }
+  ],
+  "codec": {
+    "commit": "67ae198647636cb96013e3aeea4addfb8be1157d",
+    "path": "research/math-fleet/tools/coordinator_worker_finite_floats.js",
+    "git_blob": "1a8dcde361b644acee921aaf57a7452836305a1c",
+    "sha256": "1334b773fc69be7cfd9ac8fa644df7a36a5b90f7f307c4eaf4db4ad72af76358"
+  },
+  "unchanged_components": [
+    "original coordination.py SHA256 d21d46667e89f98fc6fae5f2087e22f2c9a054f23297db30f096148efe0a1af0",
+    "plan.py",
+    "read_receipt.js",
+    "test_plan.py",
+    "all 68 historical reader checks",
+    "workflow trigger, branch and repository gates",
+    "contents:read permissions and GET-only/no-redirect access",
+    "original plan and verify-proposal invocations and exit checks",
+    "provenance, hashes, request/action equality, snapshot fence and completion-head recheck",
+    "60-second freshness limit and external CAS/readback requirement",
+    "all original schema, domain, worker generation and lease rules"
+  ],
+  "mechanical_delta_findings": [
+    "All nine manifest entries have exact SHA256, Git blob and byte size.",
+    "Workflow is exactly the old bytes after the four codec identity substitutions and the added immutable codec_commit assignment.",
+    "Removing the single four-case numeric insertion reproduces the entire old test source byte-for-byte.",
+    "The only other change is a generation-2 w03 target-null heartbeat request, with no caller-supplied timestamp. It is a read-only plan and is not adopted by this workflow."
+  ],
+  "numeric_domain": {
+    "supported": "Finite non-integral binary64 numbers, including subnormals, using the already reviewed Python-compatible canonical encoder.",
+    "retained_rejections": "Integral-valued float tokens, signed/unsigned zero float tokens, underflow to zero, nonfinite values and unsafe integer values remain rejected.",
+    "new_tests": [
+      "valid finite fractional evidence",
+      "fractional evidence and canonical proposed bytes preserved",
+      "integral-valued float token remains rejected",
+      "reframed fractional proposal tampering rejected"
+    ],
+    "independently_executed_tests": 72,
+    "passed": 72,
+    "historical_tests_preserved": 68
+  },
+  "pre_evaluation_trust": "The immutable same-repository codec is fetched, its metadata Git blob recomputed from raw bytes and its fixed blob/SHA256 checked before Node evaluates it. No moving control ref chooses codec bytes.",
+  "credential_scope": "Only the fixed GitHub reader receives the contents-read token. Tests and original Python coordinator subprocesses use narrow environments without it. No write endpoint or new repository is introduced.",
+  "evidence": [
+    {
+      "path": "independent_review/TRIAGE_CHECK_HOSTED_CODEC.cjs",
+      "bytes": 2093,
+      "sha256": "02b335ad660e051f4c62f078e515181907090f2be0f86b0f7cdb8e070c151fb0"
+    },
+    {
+      "path": "independent_review/TRIAGE_HOSTED_CODEC_CHECK_RESULT.json",
+      "bytes": 900,
+      "sha256": "9f024efd844dbaf491294f0141d5aac8424b134e3396cd360000921404d64ffc"
+    },
+    {
+      "path": "run_reader_checks.cjs",
+      "bytes": 2591,
+      "sha256": "9da83fde1d54a69e6fcb7bd136a196234f3bcbc003479b1e66593d3dc18357b3"
+    },
+    {
+      "path": "READER_CHECK_RESULT.json",
+      "bytes": 6369,
+      "sha256": "ae5d187f11ac23e0c2e14e42aab697e6023e489302e7d0bcab9a11ef68550f20"
+    }
+  ],
+  "limitations": [
+    "Local tests are synthetic receipt checks; this review does not claim actual hosted execution.",
+    "The unchanged original Python suite was reported passing by the author and was not reexecuted here. The unchanged oracle is hash-bound.",
+    "No live CONTROL was read or copied and no assumption is made that the request will still match a live lease at execution. Original validation must decide that.",
+    "An authenticated fresh hosted receipt remains a read-only proposal. Any subsequent adoption still needs a current head/blob fence, external nonforced compare-and-swap and exact readback."
+  ],
+  "deployment_recommendation": "Approve exactly the three pinned proposed files after the owner performs a fresh host-head compare-and-swap check. Require actual hosted interoperability success before treating the patched host as demonstrated; never treat workflow success alone as a lease mutation.",
+  "remote_mutations": false,
+  "author_files_modified": false
+}

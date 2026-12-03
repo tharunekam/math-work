@@ -133,6 +133,31 @@
     crossMutated("rehashed confirmation blob differs", value => { value.proposal.confirmation.control_blob_sha = "c".repeat(40); });
     crossMutated("rehashed confirmation digest differs", value => { value.proposal.confirmation.state_sha256 = "c".repeat(64); });
     crossMutated("rehashed confirmation revision differs", value => { value.proposal.confirmation.state_revision++; });
+    // The original Python coordinator can preserve non-integral finite evidence.
+    // Keep the historical 68 reader checks and exercise the deployed numeric domain.
+    const fractional = copy(fixture);
+    const fractionalState = copy(state);
+    fractionalState.numeric_evidence = { positive: 1.5, negative: -0.125, small: 1.25e-7 };
+    fractional.control.text = raw(fractionalState);
+    fractional.control.sha256 = c.sha256(fractional.control.text);
+    fractional.control.blob_sha = c.gitBlobSHA(fractional.control.text);
+    fractional.proposal = c.plan(fractional.control.text, action, fractional.control.blob_sha, head);
+    fractional.verification = c.verifyProposal(fractional.proposal, fractional.control.text,
+      fractional.control.blob_sha, head);
+    const fractionalFrames = frames(raw(fractional));
+    check("valid finite fractional evidence", fractionalFrames, options, true);
+    execute("fractional evidence and canonical proposed bytes preserved", true, () => {
+      const result = decode(fractionalFrames.join("\n"), options, c);
+      const actual = result.receipt.proposal;
+      if (c.content(actual.proposed_state.numeric_evidence) !== c.content(fractionalState.numeric_evidence) ||
+          actual.proposed_content !== c.content(actual.proposed_state))
+        throw Error("Fractional evidence or canonical bytes changed");
+      return result;
+    });
+    execute("integral-valued float token remains rejected", false, () => c.parseJSON('{"evidence":1.0}'));
+    const tamperedFraction = copy(fractional);
+    tamperedFraction.proposal.proposed_state.numeric_evidence.positive = 1.75;
+    check("reframed fractional proposal tampering rejected", frames(raw(tamperedFraction)));
     const output = decode(base.join("\n"), {}, c);
     if (output.freshness_verified !== false || output.raw !== raw(fixture)) errors.push("historical audit mislabeled or bytes changed");
     return { tests: passed.length + errors.length, passed: passed.length, failures: errors,

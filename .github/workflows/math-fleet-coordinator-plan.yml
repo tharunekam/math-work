@@ -87,9 +87,10 @@ jobs:
                   raise RuntimeError("Original coordinator pin mismatch")
               coordinator = directory / "coordination.py"
               coordinator.write_bytes(original)
-              codec_path = "research/math-fleet/tools/coordinator_worker.js"
-              codec_raw, codec_blob = get_file(codec_path, SOURCE_COMMIT)
-              if codec_blob != "e5d4552f876ef8ea58dec4075c5d2ba22e54e0bb" or hashlib.sha256(codec_raw).hexdigest() != "8092f0bc5a5ed29cf083120fa4d876b712c3f1d60ac9facb5a5d7f1b43f9f622":
+              codec_commit = "67ae198647636cb96013e3aeea4addfb8be1157d"
+              codec_path = "research/math-fleet/tools/coordinator_worker_finite_floats.js"
+              codec_raw, codec_blob = get_file(codec_path, codec_commit)
+              if codec_blob != "1a8dcde361b644acee921aaf57a7452836305a1c" or hashlib.sha256(codec_raw).hexdigest() != "1334b773fc69be7cfd9ac8fa644df7a36a5b90f7f307c4eaf4db4ad72af76358":
                   raise RuntimeError("Pinned receipt codec mismatch")
               (directory / "coordinator_worker.js").write_bytes(codec_raw)
               print("HOSTED_COORDINATOR_SOURCES " + json.dumps(identities, sort_keys=True), flush=True)
