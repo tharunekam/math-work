@@ -1,0 +1,41 @@
+# Independent review of the phase moments and the balance obstruction
+
+**Assessment.** I found no defect in the seventeen-moment equivalence, including the self-reciprocal cases, or in the common matrix and graph consequences. The abstract skew-array construction also satisfies all the conditions it claims and demonstrably violates every required geometric four-point determinant. The precise scope is important: the ordinary arguments constrain a hypothetical configuration, and the abstract example demonstrates the insufficiency of a specified relaxation. Neither establishes the nonexistence of a 37-point no-rainbow configuration.
+
+| Reviewed manuscript | SHA-256 |
+|---|---|
+| PHASE_MOMENTS.md | c70171f4dcbf0d4c231be51fc139852c1ce1d3b593061b19dfa44b7a12e35845 |
+| BALANCE_OBSTRUCTION.md | 87d6153ca4107ab58c194940c438fe61028231ab1b45f10495dc59c1add4eb70 |
+
+## The converse, multiplicities and middle coefficient
+
+Let \(L\) be the multiset obtained from the 35 distinct completion phases \(Q\) by adjoining the reciprocal of their product \(\zeta\). Its product is one. On the unit circle conjugation equals inversion. Therefore the assumed moment residuals are precisely the imaginary parts of the first seventeen power sums of \(L\). For example, writing \(s_j=\sum_{\lambda\in L}\lambda^j\), Newton's identity \(k e_k=\sum_{j=1}^k(-1)^{j-1}e_{k-j}s_j\) proves by induction that \(e_k\) is real for \(1\le k\le17\).
+
+Label the 36 entries, so any coincident roots still occupy separate positions. The product over the complement of a \(k\)-subset is the conjugate of its product. Summation gives \(e_{36-k}=\overline{e_k}\), in particular \(e_{18}=\overline{e_{18}}\). Thus the monic degree-36 polynomial has real coefficients and its root multiset is conjugation-invariant with multiplicity.
+
+* If \(\zeta\) is nonreal, its added conjugate forces \(\zeta\) to appear in the original \(Q\). It appears once because \(Q\) is a set and the added root differs. Consequently the conjugate also occurs just once in \(L\), so it was absent from \(Q\) before the addition. Removing the pair leaves 34 distinct roots closed under conjugation. No \(+1\) is possible by noncollinearity. A lone \(-1\) would leave an odd number of nonreal roots, so there is none. All 34 roots pair off.
+* If \(\zeta=-1\), removing the added real root preserves conjugation invariance of \(Q\), despite the possible doubled root of \(L\). The odd cardinality of \(Q\) forces exactly one real root, which must be \(-1\). The others are 17 reciprocal pairs.
+* If \(\zeta=+1\), removing the added real root again gives conjugation-invariant \(Q\). Its only real root would have to be \(-1\), yielding product \(-1\), a contradiction. Thus this case cannot satisfy all moment conditions.
+
+Conversely each doubleton contributes a real sum at every positive order and the singleton equals \(\zeta\). General position supplies exactly the phase assumptions used here: distinctness rules out repeated completion phases, and noncollinearity excludes \(+1\). A right-angle completion, with phase \(-1\), was retained throughout. For the previously verified rational 37-point example, direct computation with the four residual directions gives imaginary parts \(1,4/5,12/13,33/65\), summing to \(42/13\) as claimed.
+
+## Matrices and common saturated subsets
+
+The zero diagonal convention \(w_{aa}=0\) deletes both endpoints from the Gram sum defining \(S^{(j)}_{ab}\). For other \(x\), the summand is \(q_{ab}(x)^j\). If \(u_a^j=x_a+i y_a\), the equal array on saturated edges has entries \(y_a x_b-x_a y_b\), a difference of two real outer products. Its rank is at most two. With six saturated edges all entries on a four-set coincide with this skew array. The Pfaffian sign pattern \(+,-,+\) follows from the \(2\times2\) determinant identity. The same four-set satisfies it at every positive order, since the forward cancellation holds at every order. Similarly every matrix restricted to a common saturated clique has rank at most two, without asserting a rank bound for the full matrix.
+
+At the no-rainbow \(K=58\) retained endpoint there are at most 23 unsaturated chords. Each lies in \(\binom{35}{2}=595\) four-sets. The published common-quartet count \(66045-23\cdot595=52360\) is therefore valid. Selecting locally earliest vertices of a random ordering of the unsaturated-edge graph produces an independent set of expected size at least \(37^2/(37+46)=1369/83>16\). Some ordering yields at least 17 vertices. This conclusion is common to all moment orders. The 17 bound is sharp if only the edge count of this auxiliary graph is used: fourteen disjoint edges and three disjoint triangles have 37 vertices, 23 edges, and independence number 17. This graph observation makes no claim of geometric realization.
+
+### A stronger four-set count from unavoidable overlaps
+
+The same hypotheses already force at least **52,544** common four-sets. If there are at most 22 unsaturated edges the original union bound gives \(66045-22\cdot595=52955\). For exactly 23, let \(k_Y\) count unsaturated edges in the four-set \(Y\). The excess in summing the bad four-sets once for each of their edges is \(\sum_{k_Y>0}(k_Y-1)\). For \(1\le k_Y\le6\), \(k_Y-1\ge\binom{k_Y}{2}/3\).
+
+Every pair of disjoint unsaturated edges occurs together in one four-set, and every pair sharing a vertex occurs in 34. There are at least nine sharing pairs, since \(\sum_v d_v=46\) and \(\binom d2\ge d-1\) at every vertex. Hence \(\sum_Y\binom{k_Y}{2}\ge\binom{23}{2}+33\cdot9=550\). The integral excess is at least 184, giving \(52360+184=52544\). This strengthens the bound using only the number of missing edges; it leaves the geometric endpoint open.
+
+## Independent check of the balance obstruction
+
+1. The six sets of cyclic distances in the displayed triples partition 1 through 18. Each translating orbit for a fixed distance covers all 37 pairs once. Thus each unordered pair belongs to exactly one of the translated triples. There are \(6\cdot37=222\) triples. Orienting its three edges cyclically gives opposite incident vectors at each vertex of a given triple, cancelling each row sum.
+2. The index has range \(0,\ldots,221\). Reduction of \(e_i+e_j\) modulo 443 recovers \(i+j\) without wraparound. The integer quotient then recovers \(i^2+j^2\), hence \(ij\) and the unordered multiset \(\{i,j\}\). Distinct matchings of a quartet cannot carry the same multiset of triple labels: matching each edge label across the two matchings would force two different Steiner triples to share a pair. Therefore the three product exponents are pairwise different. Their phase ratios, up to signs, are integer nonzero powers of \(\exp(\pi i\sqrt2)\), so none is real and none is a root of unity.
+3. Each triangle in the abstract construction gives exactly one equal-direction incident pair at a vertex. The unique Steiner triple through an unordered pair identifies its only center, proving full coverage of 666 pairs. Nevertheless each geometric four-point determinant fails: its three signed terms have modulus one, a zero sum would force relative phase of \(120^\circ\), and no such root-of-unity ratio can occur. This distinguishes four-point nonparallelism from the stronger determinant identity of actual complex coordinates.
+4. For distinct labels, interpolation of \(z^j\) for \(0\le j\le35\) gives a vanishing degree-36 coefficient and hence the displayed reciprocal-derivative sums. The 35 rows of the degree-0-through-34 Vandermonde matrix are independent. The vectors \(b_a\) and \(z_a b_a\) are independent and span its two-dimensional kernel. Zero diagonal and skew symmetry then force each row coefficient \(B_c/b_c\) to be a common scalar. This proves the stated uniqueness up to a global scalar. A sign inversion arising from the index convention is absorbed into that scalar.
+
+I reran the author's finite check for the row cancellations, all 666 unique centers, all 66,045 matching-product exclusions, and \(42/13\). The supplementary sharpness manuscript gives individual-chord examples, with actual general-position realizations, that attain the cutoff of 17 unconditionally and 16 after requiring the singleton prediction. Those are separate ordinary results, with a separate author and review.

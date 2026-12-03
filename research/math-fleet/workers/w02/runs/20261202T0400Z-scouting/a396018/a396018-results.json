@@ -1,0 +1,222 @@
+{
+  "created_at_utc": "2026-12-02T03:37:26+00:00",
+  "target": "oeis-a396018",
+  "primary_source": "https://oeis.org/A396018",
+  "primary_table": "https://oeis.org/A396018/b396018.txt",
+  "table_constraints": {
+    "21": 46024744,
+    "22": 49481506,
+    "27": "at least 5000000000"
+  },
+  "inclusive_positive_starts_checked": [
+    1,
+    12000000000
+  ],
+  "method": "Segmented count of distinct prime divisors of each integer. Sum the five counts, then subtract the repeated contributions of 2 and 3. Only these primes can occur in two of five consecutive integers.",
+  "independent_sieve_agreement_through": 75000000,
+  "first_occurrences": {
+    "3": 1,
+    "4": 3,
+    "5": 7,
+    "6": 10,
+    "7": 19,
+    "8": 55,
+    "9": 91,
+    "10": 217,
+    "11": 493,
+    "12": 985,
+    "13": 1767,
+    "14": 7564,
+    "15": 24307,
+    "16": 44251,
+    "17": 99382,
+    "18": 357643,
+    "19": 1076215,
+    "20": 2330887,
+    "21": 14086369,
+    "22": 30004741,
+    "23": 84441507,
+    "24": 452419978,
+    "25": 1572429415,
+    "26": 2608566411,
+    "27": 7319328937
+  },
+  "independently_factored_witnesses": [
+    {
+      "number_of_distinct_primes": 21,
+      "start": 14086369,
+      "factorizations": [
+        {
+          "integer": 14086369,
+          "prime_powers": {
+            "11": 1,
+            "31": 1,
+            "101": 1,
+            "409": 1
+          }
+        },
+        {
+          "integer": 14086370,
+          "prime_powers": {
+            "2": 1,
+            "5": 1,
+            "17": 1,
+            "41": 1,
+            "43": 1,
+            "47": 1
+          }
+        },
+        {
+          "integer": 14086371,
+          "prime_powers": {
+            "3": 1,
+            "13": 1,
+            "251": 1,
+            "1439": 1
+          }
+        },
+        {
+          "integer": 14086372,
+          "prime_powers": {
+            "2": 2,
+            "19": 1,
+            "73": 1,
+            "2539": 1
+          }
+        },
+        {
+          "integer": 14086373,
+          "prime_powers": {
+            "7": 2,
+            "23": 1,
+            "29": 1,
+            "431": 1
+          }
+        }
+      ]
+    },
+    {
+      "number_of_distinct_primes": 22,
+      "start": 30004741,
+      "factorizations": [
+        {
+          "integer": 30004741,
+          "prime_powers": {
+            "13": 1,
+            "61": 1,
+            "157": 1,
+            "241": 1
+          }
+        },
+        {
+          "integer": 30004742,
+          "prime_powers": {
+            "2": 1,
+            "23": 1,
+            "71": 1,
+            "9187": 1
+          }
+        },
+        {
+          "integer": 30004743,
+          "prime_powers": {
+            "3": 1,
+            "19": 1,
+            "37": 1,
+            "41": 1,
+            "347": 1
+          }
+        },
+        {
+          "integer": 30004744,
+          "prime_powers": {
+            "2": 3,
+            "7": 1,
+            "11": 1,
+            "67": 1,
+            "727": 1
+          }
+        },
+        {
+          "integer": 30004745,
+          "prime_powers": {
+            "5": 1,
+            "17": 1,
+            "31": 1,
+            "59": 1,
+            "193": 1
+          }
+        }
+      ]
+    },
+    {
+      "number_of_distinct_primes": 27,
+      "start": 7319328937,
+      "factorizations": [
+        {
+          "integer": 7319328937,
+          "prime_powers": {
+            "17": 1,
+            "29": 1,
+            "37": 1,
+            "149": 1,
+            "2693": 1
+          }
+        },
+        {
+          "integer": 7319328938,
+          "prime_powers": {
+            "2": 1,
+            "41": 1,
+            "53": 1,
+            "83": 1,
+            "103": 1,
+            "197": 1
+          }
+        },
+        {
+          "integer": 7319328939,
+          "prime_powers": {
+            "3": 3,
+            "13": 1,
+            "23": 1,
+            "61": 1,
+            "89": 1,
+            "167": 1
+          }
+        },
+        {
+          "integer": 7319328940,
+          "prime_powers": {
+            "2": 2,
+            "5": 1,
+            "7": 2,
+            "11": 1,
+            "71": 1,
+            "73": 1,
+            "131": 1
+          }
+        },
+        {
+          "integer": 7319328941,
+          "prime_powers": {
+            "19": 1,
+            "47": 1,
+            "997": 1,
+            "8221": 1
+          }
+        }
+      ]
+    }
+  ],
+  "result": "Two tabulated minima have smaller certified witnesses. The previously bounded term a(27) was found computationally. All observed first occurrences increase. This is a computational result and gives no disproof or proof of the monotonicity conjecture.",
+  "verification_commands": [
+    "g++ -std=c++17 -O3 a396018-sieve.cpp -o sieve",
+    "./sieve 5000000000",
+    "./sieve 12000000000 5000000001",
+    "g++ -std=c++17 -O3 a396018-crosscheck.cpp -o crosscheck",
+    "./crosscheck 75000000"
+  ],
+  "segmented_source_sha256": "a6a883a7a64ba5ed885ffbd6cd2d160b85d1e1bfa758ab48e2dbbf7aa65ff1a4",
+  "crosscheck_source_sha256": "fa0d7e9e9f2b5f8d682f0d238dbe53c95811ba3bd4dcc59929f2acd552468d6d"
+}

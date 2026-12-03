@@ -1,0 +1,74 @@
+{
+  "verdict": "PASS_SOURCE_REVIEW",
+  "kernel_checked": false,
+  "catalog_closure_claimed": false,
+  "delivery": "private_handoff_only",
+  "repository": "tharunekam/open-math-agents",
+  "candidate_files": {
+    ".github/workflows/math-fleet-w02-normalized-closed.yml": {
+      "sha256": "77d06efc32c147436e7088e327ce9bbacc47cc3614778aba547259f050484660",
+      "git_blob": "bab22b06a1b43fad198f833fdac44a2be199e23f",
+      "size_bytes": 6644
+    },
+    "research/math-fleet/workers/w02/normalized-closed/AcceptedBounds.append.lean": {
+      "sha256": "419731a87f71252f635b1cd27e80fe3d4df570c55e49d97ec0ecb3e03196573e",
+      "git_blob": "4b910aca8c2da3fcf2f6cfab2670f0e2fcdb70ea",
+      "size_bytes": 395
+    },
+    "research/math-fleet/workers/w02/normalized-closed/Erdos1013NormalizedClosed.lean": {
+      "sha256": "a816b019104bd8b843708fe0627641440c1cbe696abec32d8d660cd7e864a663",
+      "git_blob": "bffa26c34332041b35510f35bf0c877cdf7b2623",
+      "size_bytes": 12615
+    },
+    "research/math-fleet/workers/w02/normalized-closed/IndependentGuards.lean": {
+      "sha256": "c961e4ad309086e31abb3fdfcd581d78a98904e2adfdff1ca3da3181ad0aed6d",
+      "git_blob": "d91506141d6094f34d11c5a81a81997e1e79a81d",
+      "size_bytes": 3739
+    },
+    "research/math-fleet/workers/w02/normalized-closed/verify.py": {
+      "sha256": "4f79f0f0c0afac04b44250c6ebc8c0166ae446e47d4d751ba551ee8e9f0d4a2d",
+      "git_blob": "7f3e0748f6885719ce59e1a0fd2e3708235fe019",
+      "size_bytes": 11052
+    }
+  },
+  "preflight_sha256": "5a112a25eb0ff4d83f305ca25724ba791089e7af125729974e809ba80822fafc",
+  "assembled_replay_sha256": {
+    "AcceptedBounds.lean": "1d6c4890d5a499dd99c20f3d369f9dd5eb12aad0d0105b9d1fcc51e7a7dc8f88",
+    "GuardedHelper.lean": "7235828350cdc423c52b2f032b33f1b36b86188832de6769955616c45b8ac565",
+    "ReducedParent.lean": "5668fb652e7ddaa6f699bd64ab759d12019a032a5f566cd1ec5d8b2defa9adf0"
+  },
+  "accepted_h1_sha256": "c0262de13ca69107971524225a685e22ae26ee4e72c307e6767b8fb458acb5a3",
+  "frozen_adapter_sha256": "dc5fc0993d8c14ca58102f4202ea66a728d58436cc58730fa5a1b44be3d5772c",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "declarations_reviewed": [
+    "h3_le_card_of_le_chromaticNumber",
+    "independent_delete_lower",
+    "h3_independent_set_bound",
+    "h3_normalized_step",
+    "closed_neighborhood_delete_lower",
+    "h3_closed_neighborhood_bound",
+    "proper_induced_colorable",
+    "h3_normalized_step_add"
+  ],
+  "independent_statement_guards": 8,
+  "required_distinct_axiom_reports": 16,
+  "axiom_allowlist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checks": {
+    "mathematics_and_endpoints": "pass",
+    "statement_fidelity": "pass",
+    "source_api_review": "pass",
+    "replay_identity_and_provenance": "pass",
+    "owner_and_lease_isolation": "pass"
+  },
+  "remaining_compiler_risks": [
+    "Lake must build the exact H1 and its same-file private aliases under Lean 4.33.1.",
+    "Lean must elaborate the induced Set/Finset subtype casts, dependent if branches, chosen neighbor-set Fintype, and the fiber sums and inequality tactics.",
+    "The real owner job must complete both timed Lean processes, emit all sixteen admissible reports and pass its gate with matching run ID, attempt, commit and reviewed bytes."
+  ],
+  "fixture_evidence": "Preflight attributes 30 synthetic rejection cases to the preceding driver and six identity-only rejections to the reviewed driver. This review used source inspection and real input hashes. No fixtures, finite graph tests, CI or Lean were run."
+}

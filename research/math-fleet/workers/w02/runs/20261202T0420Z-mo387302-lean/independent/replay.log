@@ -1,0 +1,15 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+OMAStatements/S_mo_387302.lean:28:8: warning: declaration uses `sorry`
+OMA.disproof : ¬∃ C,
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∀ (A L U : Matrix (Fin n) (Fin n) ℝ),
+          A.transpose = -A →
+            OMA.S_mo_387302.specNorm A < 1 →
+              (∀ (i j : Fin n), i ≤ j → L i j = 0) →
+                (∀ (i j : Fin n), j < i → U i j = 0) →
+                  L * (1 + A) + (1 + A) * U = 1 →
+                    OMA.S_mo_387302.specNorm L + OMA.S_mo_387302.specNorm U ≤ C * Real.log ↑n
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13  Frozen.lean
+70519a54c107ab71ef738644650995b3ef3ea69ec6b2ee895488001b4523f76f  OMAStatements/S_mo_387302.lean

@@ -1,0 +1,78 @@
+{
+  "project": "tharunekam/open-math-agents / Erdős 1013 part (ii), R2.H2",
+  "status": "Ordinary mathematical proofs and replayed finite computations. No new Lean kernel claims. R2.H2 remains open.",
+  "notes": [
+    {
+      "file": "SEPARATORS_AND_GLUING.md",
+      "sha256": "5eee456f8cf81c63b435c67a2b6eacf937adbd4e04b4fd7df75294087624ecb1",
+      "scope": "All order-minimum triangle-free q-chromatic graphs; arbitrary two-terminal gluings of k-colorable pieces.",
+      "reviewer": "uniform_extension_research",
+      "review_coverage": "Greedy boundary extension, q−1 connectivity, independence at the equality threshold, cross-component identifications, quantitative two-terminal bound."
+    },
+    {
+      "file": "SINGLE_CYCLE_CHROMATIC_CHANGE.md",
+      "sha256": "ff770f663aa71feebc23c077cbcd2bbd03ee6e11c2801d4798446fc7c6385ce8",
+      "scope": "18-vertex critical four-chromatic source, 22-vertex minimum five-chromatic source with one specified cycle, and general single-cycle tests.",
+      "reviewer": "uniform_extension_research",
+      "review_coverage": "Three-color characterization and pair repair reviewed. Separate implementation verified criticality, all 18 deletion colorings, the 46-vertex five-coloring, and the induced double Mycielski embedding. The W22 target has a directly replayed 90-vertex five-coloring."
+    },
+    {
+      "file": "LOCAL_FOUR_CYCLES.md",
+      "sha256": "c7713c31913b5ed0c0d193e9c23fbcdeeb6cfd4d4d29cb3195bf4a5372878312",
+      "scope": "Single moving low-degree cycle in an order minimum; degree/codegree criterion on general vertex-critical sources.",
+      "reviewer": "uniform_extension_research",
+      "review_coverage": "Four-cycle-free local degree bound, five nonadjacent terminal pairs, and degree/codegree edge estimate."
+    },
+    {
+      "file": "TWO_CYCLE_COMPATIBILITY.md",
+      "sha256": "0909778e15166e12a5362038960632b743cca12a5344c6588397bf270c7d9129",
+      "scope": "Explicit unrestricted 12-vertex three-colorable example, arbitrary full wreath action on at least two anticomplete five-cycles, and sufficient palette condition.",
+      "reviewer": "uniform_extension_research",
+      "review_coverage": "Independent reconstruction of both single and double actions; exact three-color structural classification, larger-palette repair and positive list condition."
+    },
+    {
+      "file": "MULTICYCLE_CODEGREE.md",
+      "sha256": "59226f90f02d12c97078f873a15a28d46fe1e735099ccc34e43b9a7904fc1605",
+      "scope": "Vertex-critical sources for the finite bounds; minimum-order low-degree cycles for the asymptotic bound.",
+      "reviewer": "uniform_extension_research",
+      "review_coverage": "Terminal pair counting, edges between single-contact hosts, excluded-color-pair counting, and asymptotic case split."
+    },
+    {
+      "file": "ALL_PALETTE_TWO_CYCLE.md",
+      "sha256": "ceb52b1d3cb715531fb720a293e82c11343a625f0f11935cddda256f6761eb9b",
+      "scope": "Every k≥3 on unrestricted triangle-free sources; for k≥4 the source already contains h(k+1) vertices in an equality gadget.",
+      "reviewer": "uniform_extension_research",
+      "review_coverage": "Fixed palette colors, both separately extendible marked colorings, both simultaneous targets needing k+1 colors, and base order."
+    },
+    {
+      "file": "SUCCESSIVE_CYCLE_COMPRESSION.md",
+      "sha256": "55178f325ee23e2b935f746f4a560df29d28a32ceef41d900a23e8d34585b96a",
+      "scope": "Anticomplete induced cycles under independent motions; arbitrary fixed action on the same marked set for the retraction.",
+      "reviewer": "uniform_extension_research",
+      "review_coverage": "Coordinate definitions, commutation preserving identity copies, first positive intermediate step, and repeat-action retraction."
+    }
+  ],
+  "finite_evidence": [
+    {
+      "file": "critical_witness_planted.json",
+      "sha256": "89f20ae1ce57f536280bc99ba1d5b23811e8e3800df6840490cd0c073c0dc8c5"
+    },
+    {
+      "file": "verify_single_cycle.py",
+      "sha256": "46035ab4bb3004b7e6c9ad94069cc073c83acd97828058e46d145885722a6818"
+    },
+    {
+      "file": "SINGLE_CYCLE_REPLAY.json",
+      "sha256": "2e665801b7032325856875f0226aa14fdc25957bb06a2e3f37b6ce3b2d5f9ade"
+    },
+    {
+      "file": "verify_two_cycle_separation.py",
+      "sha256": "2182c27650a68b449eba05ad92e3603daebe0c054424977e066c77a1e75bcac7"
+    },
+    {
+      "file": "TWO_CYCLE_REPLAY.json",
+      "sha256": "dad9432e1ff880f03a4d4a7e72e5630c037b7ac955d3719ac730c588a39f4bf6"
+    }
+  ],
+  "remaining_obligation": "For every sufficiently large k, exhibit a triangle-free k-chromatic source and economical extension of total order h(k)+o(h(k)) that is not k-colorable. For the compressed-cycle route this means ruling out a coherent k-coloring of at least one target in the established order budget at each index. The finite critical example and all-index unrestricted examples do not satisfy the minimum-order requirement."
+}

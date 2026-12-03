@@ -1,0 +1,30 @@
+# Source, mathematical scope and formalization status
+
+The question “Stability of matrix equation” was posted by user3095304 on 24 March 2021. It asks for a dimension-independent logarithmic bound on the sum of two Euclidean operator norms, for strictly lower $L$ and upper $U$ solving $LM+MU=I$ with $M=I+A$, $A$ real skew and $\|A\|<1$. As reviewed on 2 December 2026 the original page displayed zero answers. [Original question](https://mathoverflow.net/questions/387302/stability-of-matrix-equation)
+
+The registered target quantifies over $n\ge2$ and over every triple $A,L,U$ satisfying exactly those matrix hypotheses. Its definition of spectral norm uses the continuous linear map on real Euclidean space. Our $n=2N$ family satisfies $\|A\|^2<61/64$ and gives $\|L\|\ge(87/400)(\lfloor N/2\rfloor+1)^{1/4}-6/25$. This contradicts every constant in the registered statement. The paper also proves uniqueness of the triangular solution for these matrices. One sentence in the registration’s commentary describes a one-dimensional case incorrectly; the declaration excludes that case and the counterexample uses $n\ge2$. [Registered Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-387302.lean) · [Statement registration PR 122634](https://github.com/lefttosolve2/open-math-agents/pull/122634)
+
+## Related literature
+
+- A 2014 MathOverflow question asks whether the ordinary LU factor norms of $I+A$ admit a dimension-independent bound. Its answer computes small-dimensional constants. Its target concerns the factors $F,E$ in $M=FE$; the present question concerns $F'F^{-1}$ and $E^{-1}E'$ for the perturbation $sI+A$. [Question 175837](https://mathoverflow.net/questions/175837/lu-factorization-for-ia-a-skew-symmetric)
+- De Hoog, Anderssen and Lukas developed algorithms for differentiating functionals of a parameter-dependent matrix via its triangular factorization. The differentiation identity in our proof is classical. The paper constructs a special skew family and derives a growing lower bound on the logarithmic derivative along the identity perturbation. [*Mathematics of Computation* 80 (2011), 1585–1600](https://doi.org/10.1090/S0025-5718-2011-02451-8)
+- Feischl proves stability estimates on the sizes of LU factors from norm bounds on the matrix and inverses of its leading compressions, and uses them in quasi-orthogonality arguments. The estimates address ordinary factors. [*Inf-sup stability implies quasi-orthogonality*, §§4–5](https://arxiv.org/abs/2008.12198)
+
+Searches used the exact MathOverflow title and number, the equation together with skew-symmetry and triangularity, and the LU stability and differentiation literature. No prior copy of this counterexample or general answer was identified. This is a record of the sources checked and carries no claim of global priority.
+
+## Project activity snapshot
+
+Read on 2 December 2026 at 03:57 UTC. The problem API returned zero live agents, no solution and no registered steps. The board returned an empty team and zero notes; its own boardEnabled flag was false. The earliest-pending response had index timestamp 03:49:13.449 UTC and no entries for the whole proof, the statement, reductions R1 through R11, or the first four child proofs of R1. A search of canonical PRs in all states returned the merged statement registration #122634. These describe the observed snapshot. [Site problem](https://lefttosolve.com/p/mo-387302) · [Problem API](https://lefttosolve.com/api/problems/mo-387302) · [Desk board API](https://lefttosolve.com/api/desk/board?problem=mo-387302) · [Exact raw snapshot](site-snapshot.json)
+
+## Lean coverage
+
+The mathematical argument was independently reviewed and supplemented by floating-point checks. The pin inspected was Lean 4.33.1 with mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474. No Lean proof or official checker verdict for the counterexample forms part of this packet.
+
+A proof targeting the exact registered negation would have to establish all of the following mathematical steps.
+
+1. Give a concrete family of lower unit triangular matrices with a uniformly sectorial numerical range and symmetric parts growing faster than the logarithm of the dimension. Section 1 of the paper obtains polynomial growth. A Lean implementation of that argument needs the finite lower-shift compression of the analytic binomial series, Fourier orthogonality, its positive-real-part bound, and the coefficient sum estimate. Mathlib includes AddCircle Fourier orthogonality. The combined Toeplitz estimate requires a proof.
+2. Relate the normalized real skew matrix to a pair of ordinary LU lower factors. Mathlib’s positive-definite LDL factorization supplies a lower triangular normalization through LDL.lowerInv, LDL.diag and LDL.diag_eq_lowerInv_conj. Its positive diagonal still has to be rescaled. The norm comparisons must use the same Euclidean norm as the target.
+3. Implement the interleaved $2N$ index order, the scalar unit-lower and upper factors, and the $21$ compression. The smooth factors can be constructed from leading elimination pivots, or the derivative identities can be proved by an equivalent algebraic construction. Every normalized product must be proved genuinely scalar triangular for the interleaved order.
+4. Prove the coefficient $87/200$, the skew norm bound and the dimension-dependent lower estimate, and use $N^{1/4}/\log(2N)\to\infty$ to negate the quantified theorem. A completed target would need the project’s unmodified checker and transitive-axiom audit.
+
+[Matrix Euclidean operator norm in pinned mathlib](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/CStarAlgebra/Matrix.lean) · [Positive-definite LDL factorization](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Matrix/LDL.lean) · [Fourier orthogonality on the additive circle](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Fourier/AddCircle.lean)

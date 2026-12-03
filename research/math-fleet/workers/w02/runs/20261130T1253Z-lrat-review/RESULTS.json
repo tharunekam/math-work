@@ -1,0 +1,53 @@
+{
+  "scope": "Complementary finite W22 certificate research; no target lease, no Lean or catalog closure",
+  "target_context": "Erdos1013.erdos_1013.parts.ii.R2.H2",
+  "source_commit": "9d41154b282f8c71854a6e3b8eb1d600c94e940d",
+  "witness_git_blob": "fd32c37c435b28f8ea52cbf240649e74e5f2f4bc",
+  "acquisition_commit": "3008e1bcf029654c0445e6237125727a9598cc5d",
+  "worker_generation": 12,
+  "archive": {
+    "filename": "w02_W22_LRAT_core_checkpoint.zip",
+    "sha256": "c901d8835ea02a163238b7a705527e55b3e7a171e185953b699d8b5568e919bc",
+    "manifest_sha256": "b21f5b6e1d698475a13a2b238a84f78775a56c6b7661c56a2aa995c56e339feb",
+    "location": "continuation conversation artifact, not transferred to GitHub"
+  },
+  "source_archive_sha256": "4b195a0f10833658978dcf4fee43a0d24a3a1a8f10b8a8d983b597bedb68f6e2",
+  "hashes": {
+    "full_graph.cnf": "4e394bf6bf5de76f42a20965664f2a1e83596595802b2e32a5a733d42a15859b",
+    "full_graph.rup": "0c59204493d195df43e555fa8859be7477f2493046d0e5f406c17d7bd68b5dad",
+    "full_graph.lrat": "74ff779f0fc4dd405656fd8662af269f81feb9c1ddfde1677ecaa59aeb7eef6a",
+    "core.cnf": "1d3aa0ce3295ed14b26a47eb2b402c9d20d22f0aed3b30eb68194bc2bcdc69af",
+    "core.lrat": "0c7e6f70c2dcc71a074dc9d2d13b3b867cb42d5b4573a84b5f93b52985695678",
+    "core.map.json": "75983a882ad84b619d27e6ba45f1c9be067bed2e1435c1b54b21e90062da90dd",
+    "edge_subgraph.json": "7da49300f4370d1d09228e9c3a424ecf9f3254b9408014c016315d25a0c4b27c",
+    "convert_hints.cpp": "f5f510b3a5e13d7afe3cffb773570ce011b004c84c770f79650d4667e9a27550",
+    "replay_hints.py": "84cddde04d26d8871f9b0ff43bef0eafc43c25de4ea962f6ffc2b64acb3bf320",
+    "verify_core_binding.py": "1af45b66f4da5eee8c5be42b7ff8763950194117bd7c45da4120549e05dc7333"
+  },
+  "results": {
+    "variables": 2710,
+    "original_clauses": 32395,
+    "full_additions": 24173,
+    "full_hints": 544897,
+    "core_clauses": 18509,
+    "core_additions": 19972,
+    "core_hints": 501437,
+    "vertices": 542,
+    "original_edges": 5269,
+    "core_edges": 5100,
+    "removed_nonbase_edges": 169,
+    "all_70_base_edges_retained": true,
+    "positive_certificates_checked": 81,
+    "negative_controls_rejected": 2
+  },
+  "checks": [
+    "Original archive manifest and graph binding passed",
+    "C++17 positive LRAT hint conversion exit 0",
+    "Direct-clause Python replay of full and trimmed traces exit 0",
+    "Exact core clause and hint renumbering verified exit 0",
+    "Wrong final conflict and missing empty clause both exit 1"
+  ],
+  "argument": "Every nonfinal hint is unit under negated goal and preceding consequences; last hint is conflict. Induction proves every derived clause including empty. Dependency closure and renumbering preserve proof. Edge subgraph retains every edge referenced in core and all 70 marked base edges. Any normalized proper five-coloring would satisfy core CNF; impossible. The original six-color and deletion certificates restrict, and triangle-freeness is preserved. Not edge-minimal and not a uniform asymptotic estimate.",
+  "limitations": "Separate implementations by this run, not separate-agent certification. No Lean or full-target coordinator in shell; no exact submission or acceptance.",
+  "next": "Adopt archive by exact hash and test pinned Lean LRAT compatibility/replay in authorized executor. Do not repeat original coloring search. Uniform order estimate still open; exact target lease and eligibility required for development."
+}

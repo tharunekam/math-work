@@ -1,0 +1,36 @@
+{
+  "kind": "Independent isolated Lean kernel compilation and exact-type replay",
+  "target": "OMA.disproof",
+  "source": "https://mathoverflow.net/questions/387302/stability-of-matrix-equation",
+  "canonical_statement": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/991d2fd66b0caef1b6b15f7a1b999abd31bd7412/statements/mo-387302.lean",
+  "canonical_checker_commit": "991d2fd66b0caef1b6b15f7a1b999abd31bd7412",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "4.33.1",
+  "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "inputs": {
+    "statement_sha256": "70519a54c107ab71ef738644650995b3ef3ea69ec6b2ee895488001b4523f76f",
+    "statement_git_blob_sha1": "249eb8342befa0abd40c8dda885e03a842af5fcb",
+    "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13",
+    "proof_git_blob_sha1": "b484307e75f0333c0fa455b5521ba1c58a18b105",
+    "explicit_guard_sha256": "59263badd49fcd0a201ed7e1b3a37a73ef303cf1ed3cb13ae4b61f7610b313f6"
+  },
+  "process": [
+    "Compile the registered statement as OMAStatements.S_mo_387302.",
+    "Compile a byte-identical standalone proof under module name Frozen, with warnings promoted to errors.",
+    "Compile Audit.lean with warnings promoted to errors. The first guard consumes the root-qualified imported negation. The second spells out every quantifier and all three Euclidean operator norms.",
+    "Inspect the transitive axioms of OMA.disproof."
+  ],
+  "exit_code": 0,
+  "candidate_warnings": 0,
+  "statement_placeholder_warning": true,
+  "transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "replay_log_sha256": "17fc4bcc52105e43f43f3ab491f3d7d137e700f6fe5db10d443e329810c74b75",
+  "review_copy_note": "Only the relative proof link in independent-full-review.md was adjusted for the published directory.",
+  "original_review_sha256": "8105e206fdc84ac5bd69272c47c86af57ade6de569296fa8cc50b3df2f60db3e",
+  "packaged_review_sha256": "ff8c53287536861334543db3cecfab85729814e7f3a96b09158a1346ec48544c"
+}
