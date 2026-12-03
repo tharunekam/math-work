@@ -1,0 +1,142 @@
+{
+  "created_at": "2026-12-03T14:08:14+00:00",
+  "scope": "Read-only screening. No target claim, candidate proof, or Lean run.",
+  "upstream_main": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
+  "fleet_control": {
+    "head": "2f9b2c3d79772b8283ca3b0552b9b0046a2eda42",
+    "revision": 1257,
+    "updated_at": "2026-12-03T14:05:26Z",
+    "both_families_and_equivalents_absent_from_control": true
+  },
+  "github_screen": {
+    "selection": "All PR states. Searched exact titles and bodies, then short family IDs; verified matching PR head trees. No exact target file found in any matched candidate or in current main. GitHub search and the desk snapshot can omit unindexed batch PRs.",
+    "families": {
+      "A113917": [
+        79541,
+        78642,
+        173525,
+        172570,
+        169805
+      ],
+      "A113918": [
+        80252,
+        79547,
+        183893
+      ],
+      "A237614": [
+        44526,
+        144459,
+        139438
+      ],
+      "A237597": [
+        20773,
+        139398
+      ]
+    },
+    "all_file_lists": "pr-path-evidence.json",
+    "proof_body_search": "title-and-body-hits.json"
+  },
+  "settled_elsewhere": "None of four sequence IDs found in all six settled_elsewhere catalogs at upstream_main. No exact code results in specified formal-conjectures, openai/math, trureturing, and thatnealpatel/proofs searches. Public known computational results are itemized below. Not a claim of exhaustive worldwide proof search.",
+  "targets": {
+    "oeis-a113917.R1.H2.R1.H1": {
+      "target_sha256": "4d3a2ae2ff40b7ee2006c435e80af738ba647b7f22e53f46f85f2cc3f55c6ddd",
+      "shard": 1,
+      "current_tree": {
+        "proofs/oeis-a113917.R1.H1.lean": "b75ffd5bb40d7848f8bd8a89065532753e32b88a",
+        "reductions/oeis-a113917.R1.H2.R1.lean": "41a2c584e61ec3d87ca2e96477f653449429fa0f",
+        "reductions/oeis-a113917.R1.lean": "dce800d3311076be037c9b04550858ea1cca39bd",
+        "statements/oeis-a113917.lean": "33dfcdae0bce3d7980df35f77f62d0231f50fbfe"
+      },
+      "desk_earliest": {
+        "asOf": "2026-12-03T13:30:59.072Z",
+        "earliest": {}
+      },
+      "recommendation": "First choice for a credited finite formalization. Known computational result; no new mathematical conjecture claimed.",
+      "exact_lean": "∃ m : ℕ, IsGreatest {x | Relation.ReflTransGen (ZeroSplit 6) 2 x} m",
+      "desk": {
+        "id": "oeis-a113917.R1.H2.R1.H1",
+        "solved": false,
+        "blocked": false,
+        "refuted": false,
+        "liveAgents": 0,
+        "solution": null,
+        "proofFile": "proofs/oeis-a113917.R1.H2.R1.H1.lean"
+      },
+      "board": {
+        "team": 0,
+        "notes": 0,
+        "last_note": 0
+      },
+      "desk_snapshots": [
+        "113917-exact.json",
+        "113917-current-board.json",
+        "113917-brief.txt"
+      ],
+      "desk_update_limitation": "The exact record at 13:59 succeeded. At 14:06 the board refresh succeeded while a repeat of the exact-record request timed out.",
+      "known_results": {
+        "public_computation_author": "Hugo van der Sanden, extending David W. Wilson’s suggestion",
+        "primary_sources": [
+          "https://oeis.org/A113917",
+          "https://oeis.org/A113918",
+          "https://github.com/hvds/seq/tree/master/zerofree"
+        ],
+        "base6_states": 34762,
+        "base6_maximum": "3100840870711697060720215047",
+        "source_files": [
+          "113917-bfile.txt",
+          "113918-bfile.txt"
+        ]
+      },
+      "verifier": "Original 142681-byte sibling reduction checks 3050 base-5 states in 64 chunks. Private successors/mem_successors, LookupTree.all/contains/le_bound and orbit_bounded give a greatest element from a finite closed superset containing 2. Base 6 scales the known finite enumeration by 11.4x. A compact representation plus chunk-local kernel checks are plausible. The 1900000-byte submission limit and 1800-second checker timeout require measurement after claiming.",
+      "alternative_closure": "At current main only R1.H1 has a proof in the A113917 family. R1.H2.R1 leaves base 6, base 7 and infinite tail as genuinely separate hypotheses. A113918 on main is a statement only. In PR 183893, reduction 9f08dc32f396b5c6eca0feeaa638bfa94d8f7b1d proves a Mersenne-base helper and leaves generic reachability and boundedness obligations; no certified base-6 closure."
+    },
+    "oeis-a237614.R1.H1": {
+      "target_sha256": "290a75499d161e190e217096bd228ae47b0155727d894041f20706011692ec13",
+      "shard": 1,
+      "current_tree": {
+        "reductions/oeis-a237614.R1.lean": "b4c3738085dd4562e929c6f9a8cfc3c42082b9ec",
+        "statements/oeis-a237614.lean": "637052d36615e87f9f2f303840cbe09774a273b7"
+      },
+      "desk_earliest": {
+        "asOf": "2026-12-03T13:30:59.072Z",
+        "earliest": {}
+      },
+      "recommendation": "Fallback requiring a verified fast prime-counting implementation; no short kernel runtime supported by current evidence.",
+      "exact_lean": "∀ n : ℕ, 0 < n → n ≤ 1000 → ∃ k : ℕ, 0 < k ∧ k < pr n ∧ n ∣ Nat.primeCounting (k * n)",
+      "primary_source": "https://oeis.org/A237614",
+      "sibling": "A237597 finite positivity expresses the same existence in cardinality form. Both accepted reductions explicitly report computational search through 2000.",
+      "table_author": "Zhi-Wei Sun",
+      "n_values": 1000,
+      "distinct_k": 653,
+      "distinct_kn": 814,
+      "largest_kn_n_k": [
+        6253320,
+        984,
+        6355
+      ],
+      "distinct_endpoints_le": {
+        "10000": 101,
+        "100000": 311,
+        "1000000": 717,
+        "3000000": 804,
+        "6000000": 813
+      },
+      "source_files": [
+        "237614-site.json",
+        "237614-board.json",
+        "237614-bfile.txt",
+        "237614-reduction.lean",
+        "237614-statement.lean"
+      ]
+    }
+  },
+  "excluded_by_verified_pr_path": {
+    "oeis-a223088.R1.H1": 183134,
+    "oeis-a280683.R1.H1": 185820,
+    "oeis-a248044.R1.H1": 186788,
+    "oeis-a087202.R1.H1": 137108,
+    "oeis-a103674.R1.H1": 185820,
+    "oeis-a186188.R1.H1": 185701,
+    "mo-499750.R1.H2.R1.H1": 174984
+  }
+}
