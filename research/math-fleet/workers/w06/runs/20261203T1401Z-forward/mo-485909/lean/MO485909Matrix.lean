@@ -1,7 +1,7 @@
 import MO485909Defs
 
 open WithLp
-open scoped Matrix.Norms.L2Operator
+open scoped Matrix.Norms.L2Operator ENNReal
 
 namespace OMA.S_mo_485909
 
@@ -12,7 +12,7 @@ theorem block_entry_norm_le (j : ℕ) (A : Block j) (i k : Fin (2 ^ j)) :
   have hcol : T v = toLp 2 (A.col k) := by
     simp only [T, v, Matrix.toEuclideanCLM_toLp, Matrix.mulVec_single_one]
   calc
-    ‖A i k‖ = ‖T v i‖ := by rw [hcol]; rfl
+    ‖A i k‖ = ‖T v i‖ := by rw [hcol] <;> rfl
     _ ≤ ‖T v‖ := PiLp.norm_apply_le _ _
     _ ≤ ‖T‖ * ‖v‖ := T.le_opNorm v
     _ = ‖A‖ := by simp [T, v, Matrix.l2_opNorm_toEuclideanCLM]

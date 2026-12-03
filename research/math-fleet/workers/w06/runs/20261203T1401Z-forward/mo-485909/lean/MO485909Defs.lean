@@ -5,13 +5,13 @@ import Mathlib.Topology.Instances.ENNReal.Lemmas
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Tactic
 
-open scoped Matrix.Norms.L2Operator Topology
+open scoped Matrix.Norms.L2Operator Topology ENNReal
 open Filter
 
 namespace OMA.S_mo_485909
 
 abbrev Block (j : ℕ) := Matrix (Fin (2 ^ j)) (Fin (2 ^ j)) ℂ
-abbrev Algebra := lp Block ∞
+noncomputable abbrev Algebra := lp Block ∞
 
 noncomputable def trace (a : Algebra) : ℝ≥0∞ :=
   ∑' j : ℕ, (2 ^ j : ℝ≥0∞)⁻¹ * ENNReal.ofReal (Matrix.trace (a j)).re

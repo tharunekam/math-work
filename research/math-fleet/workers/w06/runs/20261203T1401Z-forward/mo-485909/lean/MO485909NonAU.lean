@@ -1,6 +1,6 @@
 import MO485909Matrix
 
-open scoped Matrix.Norms.L2Operator Topology
+open scoped Matrix.Norms.L2Operator Topology ENNReal
 open Filter
 
 namespace OMA.S_mo_485909

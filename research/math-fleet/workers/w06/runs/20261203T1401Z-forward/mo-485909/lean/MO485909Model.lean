@@ -7,7 +7,7 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.VonNeumannAlgebra.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
-open scoped Matrix.Norms.L2Operator Topology ComplexOrder
+open scoped Matrix.Norms.L2Operator Topology ComplexOrder ENNReal
 open Filter
 
 namespace OMA.S_mo_485909
@@ -121,8 +121,8 @@ theorem trace_normal_blockNet {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [N
     intro j
     exact mul_le_mul_left' (ENNReal.ofReal_le_ofReal ((hmono j).ge_of_tendsto (htr j) i)) _
 
-abbrev ModelFiber (j : ℕ) := EuclideanSpace ℂ (Fin (2 ^ j))
-abbrev ModelHilbert := lp ModelFiber 2
+noncomputable abbrev ModelFiber (j : ℕ) := EuclideanSpace ℂ (Fin (2 ^ j))
+noncomputable abbrev ModelHilbert := lp ModelFiber 2
 
 noncomputable def blockAction (a : Algebra) : ModelHilbert →L[ℂ] ModelHilbert :=
   lp.mapCLM 2 (fun j => Matrix.toEuclideanCLM (a j)) (norm_nonneg a)

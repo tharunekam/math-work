@@ -2,7 +2,7 @@ import MO485909Enumeration
 import MO485909Matrix
 import Mathlib.Analysis.SpecificLimits.Basic
 
-open scoped Matrix.Norms.L2Operator Topology
+open scoped Matrix.Norms.L2Operator Topology ENNReal
 open Filter
 
 namespace OMA.S_mo_485909
