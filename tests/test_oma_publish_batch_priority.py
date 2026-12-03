@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from pathlib import Path
 from unittest import TestCase, main, mock
+from urllib.parse import parse_qs, urlsplit
 
 module_path = Path(__file__).resolve().parents[1] / "tools" / "oma_publish.py"
 spec = importlib.util.spec_from_file_location("oma_publish", module_path)
@@ -73,6 +74,81 @@ class BatchPriority(TestCase):
         self.latin = batch(183710, LATIN_BATCH, "IvanWest33", "bb55b7fcdfad713a2d1be13dddc6571d4efd3686",
                            "  [BATCH] 9 files: 5 MO direct proofs + 4 closing step proofs")
         self.oeis = batch(185742, OEIS_BATCH, "green-notes", "b49e8d83862ea50dabc67a4fcd2222a2a427fdba")
+
+    def test_live_receipt_priority_includes_another_session_on_this_account(self):
+        receipt = {"seq": 10, "handle": publisher.OWNER, "receivedAt": "2026-12-03T20:00:00Z"}
+        with mock.patch.object(publisher, "site_request", return_value=(200, {
+            "live": True, "earliest": {A354457: receipt},
+        })) as request:
+            self.assertEqual(publisher.site_earliest([A354457]), {A354457})
+        self.assertEqual(parse_qs(urlsplit(request.call_args.args[0]).query), {
+            "view": ["earliest"], "paths": [A354457],
+        })
+
+    def test_metadata_snapshot_reconciles_current_proofs_and_changed_inputs(self):
+        cached, canonical = "a" * 40, "b" * 40
+        old_proofs, new_proofs, old_tools, new_tools = [char * 40 for char in "cdef"]
+        old_tree = f"040000 tree {old_proofs}\tproofs\n040000 tree {old_tools}\ttools"
+        root_id = "1" * 40
+        new_proof = {"type": "blob", "mode": "100644", "sha": "2" * 40}
+        for tools in (old_tools, new_tools):
+            root = {"proofs": {"type": "tree", "sha": new_proofs}, "tools": {"type": "tree", "sha": tools}}
+            with self.subTest(tools=tools), ExitStack() as stack:
+                def patch(name, **kwargs):
+                    return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+                patch("checkout_commit", return_value=cached)
+                patch("git_text", return_value=old_tree)
+                patch("tree", return_value={LATIN: "3" * 40})
+                patch("gh_json", return_value={"sha": canonical, "tree": {"sha": root_id}})
+                lookup = patch("github_tree", side_effect=[root, {Path(A354457).name: new_proof}])
+                snapshot = publisher.upstream_tree_snapshot(None, canonical)
+                self.assertEqual(snapshot["head"], cached)
+                self.assertEqual(snapshot["canonical"], canonical)
+                self.assertEqual(snapshot["files"], {A354457: new_proof["sha"]})
+                self.assertEqual(snapshot["changed_files"], {LATIN, A354457})
+                self.assertEqual(snapshot["checker_changes"], [] if tools == old_tools else ["tools"])
+                self.assertEqual(lookup.call_args_list, [mock.call(root_id), mock.call(new_proofs)])
+
+    def test_stale_checker_waits_even_when_live_handoff_has_no_earlier_filing(self):
+        batch = {"branch": "oma/batch-old", "files": {LATIN: "1" * 40}, "status": "ready"}
+        state = {"batches": {batch["branch"]: batch}, "receipts": {}}
+        args = SimpleNamespace(math_work=None, oma=None, formal_conjectures=None, state_dir=None,
+                               site_key=Path("registered-key.pub"), dry_run=False)
+        upstream = {"head": "a" * 40, "canonical": "b" * 40, "files": {}, "checker_changes": ["statements"]}
+        candidate = {"path": A354457, "source": b"checked proof", "digest": "e" * 64}
+        with ExitStack() as stack:
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            patch("site_submissions", return_value=(set(), set()))
+            patch("write_json")
+            patch("site_request", return_value=(200, {"mode": "live", "enabled": True, "limits": {},
+                                                     "receipts": {"open": True}}))
+            patch("fetch_context", return_value=("main", {"targets": {}}, upstream))
+            patch("load_starter_batches")
+            sync = patch("sync_fork_main")
+            patch("own_open_paths", return_value=set())
+            patch("known_open_batch_paths", return_value=set())
+            consider = patch("consider_batch", return_value=False)
+            patch("checked_worker_candidates", return_value=[candidate])
+            patch("archived_ready", return_value=[])
+            patch("retired_ready", return_value=[])
+            patch("recheck_candidates", return_value=[])
+            patch("earlier_paths", return_value={})
+            patch("site_earliest", return_value=set())
+            check = patch("fresh_checks", return_value={})
+            publisher.publish(args, None, state)
+        sync.assert_not_called()
+        self.assertFalse(consider.call_args.args[6])
+        self.assertEqual(check.call_args.args[4], [])
+        self.assertEqual(state["handoff_status"]["awaiting_git_checkout"], 1)
+
+    def test_unavailable_current_proof_tree_does_not_look_like_an_empty_tree(self):
+        entry = {"branch": "oma/batch-test", "files": {A354457: "b" * 40}, "status": "ready"}
+        snapshot = {"head": "a" * 40, "files": {}, "unavailable_directories": {"proofs": "HTTP 502"}}
+        with mock.patch.object(publisher, "existing_pr") as check:
+            self.assertFalse(publisher.consider_batch(None, None, snapshot, entry, None, {}, True))
+        check.assert_not_called()
+        self.assertEqual(entry["status"], "ready")
 
     def test_git_index_reads_changed_batches_and_rejects_partial_map(self):
         library = f"""

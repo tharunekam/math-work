@@ -39,6 +39,7 @@ BATCH_REF = re.compile(r"oma/batch-[A-Za-z0-9-]{1,80}")
 LABEL = "com.tharunekam.math-work-publisher"
 INTERVAL = 1800
 CHECKS_PER_RUN = 6
+SOURCE_DIRECTORIES = ("proofs", "reductions", "statements")
 SITE_CONSENT = ("I publish these files under the Apache License 2.0, as when opening a pull request to "
                 "lefttosolve2/open-math-agents (consent v1)")
 
@@ -191,7 +192,8 @@ def site_earliest(paths):
     files = sorted(paths)
     for offset in range(0, len(files), 22):
         group = files[offset:offset + 22]
-        query = urlencode({"view": "earliest", "by": OWNER, "paths": ",".join(group)})
+        # A worker can sign using the same GitHub handle outside this journal.
+        query = urlencode({"view": "earliest", "paths": ",".join(group)})
         code, response = site_request("/api/queue?" + query)
         rows = response.get("earliest")
         if code != 200 or response.get("live") is not True or not isinstance(rows, dict) or set(rows) - set(group):
@@ -631,8 +633,7 @@ def prepare_batch(oma, base, accepted, state_dir):
 
 
 def check_batch_inputs(oma, upstream, batch):
-    # Source files are checked against an exact upstream snapshot. Preserve
-    # imported reduction definitions and the checker inputs while retrying.
+    # Preserve the checked definitions and tool inputs while retrying a batch.
     proof_inputs = {"tools/check.sh", "tools/lint.py", "tools/oma_stage.lean",
                     "tools/oma_audit.lean", "tools/step-disproofs-enabled", "data/catalog.json"}
     for path in batch["files"]:
@@ -640,7 +641,8 @@ def check_batch_inputs(oma, upstream, batch):
         pieces = target.split(".")
         proof_inputs.update(f"reductions/{'.'.join(pieces[:i])}.lean"
                             for i in range(2, len(pieces) + 1) if re.fullmatch(r"R[0-9]+", pieces[i - 1]))
-        proof_inputs.add(f"statements/{target.split('.R')[0]}.lean")
+        root = re.split(r"\.R[0-9]+(?=\.|$)", target, maxsplit=1)[0]
+        proof_inputs.add(f"statements/{root}.lean")
     changed = git_text(oma, "diff", "--name-only", batch["base"], upstream, "--", *sorted(proof_inputs))
     return not changed
 
@@ -684,8 +686,15 @@ def worker_batch_authorized(math_work, entry):
     return True
 
 
+def upstream_paths_known(upstream, paths):
+    unavailable = upstream.get("unavailable_directories", {})
+    return all(path.split("/", 1)[0] not in unavailable for path in paths)
+
+
 def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_submit, open_paths=(),
                    priority_paths=None, site=None):
+    if not upstream_paths_known(upstream, entry["files"]):
+        return False
     branch, head = entry["branch"], entry["head"]
     pr = existing_pr(branch)
     if not record_status(entry, upstream["files"], pr):
@@ -1083,7 +1092,60 @@ def known_open_batch_paths(math_work, main):
     return {path for path, prs in files.items() if opened.intersection(prs)}
 
 
-def fetch_upstream(oma):
+def github_tree(oid):
+    if not isinstance(oid, str) or not GIT_SHA.fullmatch(oid):
+        raise Unavailable("GitHub returned an invalid tree identity")
+    result = gh_json(f"repos/{UPSTREAM}/git/trees/{oid}")
+    if result.get("sha") != oid or result.get("truncated") is not False:
+        raise Unavailable("GitHub did not return a complete canonical tree")
+    entries = {entry["path"]: entry for entry in result["tree"]}
+    if len(entries) != len(result["tree"]) or any(not GIT_SHA.fullmatch(row["sha"]) for row in entries.values()):
+        raise Unavailable("GitHub returned ambiguous canonical tree entries")
+    return entries
+
+
+def upstream_tree_snapshot(oma, canonical):
+    # A signed submission sends only Lean files. An immutable remote tree can
+    # establish their current occupancy without a new local Git commit.
+    checked = checkout_commit(oma, f"{STATE_REF}/upstream")
+    commit = gh_json(f"repos/{UPSTREAM}/git/commits/{canonical}")
+    if commit.get("sha") != canonical:
+        raise Unavailable("GitHub returned a different canonical commit")
+    root = github_tree(commit["tree"]["sha"])
+    cached_dirs = {}
+    for line in git_text(oma, "ls-tree", checked).splitlines():
+        meta, path = line.split("\t", 1)
+        cached_dirs[path] = meta.split()[2]
+    current_dirs = {path: entry["sha"] for path, entry in root.items() if entry["type"] == "tree"}
+    cached = tree(oma, checked, SOURCE_DIRECTORIES)
+    files = dict(cached)
+    unavailable_dirs = {}
+    for directory in SOURCE_DIRECTORIES:
+        oid = current_dirs.get(directory)
+        if oid == cached_dirs.get(directory):
+            continue
+        prefix = f"{directory}/"
+        files = {path: blob for path, blob in files.items() if not path.startswith(prefix)}
+        try:
+            entries = github_tree(oid)
+        except (Unavailable, ValueError, KeyError) as error:
+            unavailable_dirs[directory] = str(error)
+            continue
+        for name, entry in entries.items():
+            path = prefix + name
+            if SOURCE_PATH.fullmatch(path) and entry["type"] == "blob" and entry["mode"] in {"100644", "100755"}:
+                files[path] = entry["sha"]
+    # Lean can load definitions transitively. Reuse the local checker only
+    # when every trusted input tree is identical.
+    checker_changes = [name for name in ("tools", "data", "content", "reductions", "statements")
+                       if cached_dirs.get(name) != current_dirs.get(name)]
+    changed_files = {path for path in cached.keys() | files.keys() if cached.get(path) != files.get(path)}
+    return {"head": checked, "canonical": canonical, "files": files,
+            "checker_changes": checker_changes, "changed_files": changed_files,
+            "unavailable_directories": unavailable_dirs}
+
+
+def fetch_upstream(oma, allow_tree_snapshot=False):
     head = gh_json(f"repos/{UPSTREAM}/git/ref/heads/main")["object"]["sha"]
     if not GIT_SHA.fullmatch(head):
         raise Unavailable("GitHub did not return the official main commit")
@@ -1097,13 +1159,19 @@ def fetch_upstream(oma):
         try:
             git(oma, "fetch", *options, f"https://github.com/{UPSTREAM}.git", head, timeout=55)
         except Unavailable:
-            env = dict(os.environ, GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10")
-            git(oma, "fetch", *options, f"git@github.com:{UPSTREAM}.git", head, timeout=85, env=env)
+            env = dict(os.environ, GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10 "
+                                                  "-o ServerAliveInterval=10 -o ServerAliveCountMax=3")
+            try:
+                git(oma, "fetch", *options, f"git@github.com:{UPSTREAM}.git", head, timeout=85, env=env)
+            except Unavailable:
+                if not allow_tree_snapshot or known.returncode != 0:
+                    raise
+                return upstream_tree_snapshot(oma, head)
     git(oma, "update-ref", f"{STATE_REF}/upstream", head)
-    return {"head": head, "files": tree(oma, head, ["proofs", "reductions", "statements"])}
+    return {"head": head, "files": tree(oma, head, SOURCE_DIRECTORIES)}
 
 
-def fetch_context(args):
+def fetch_context(args, allow_tree_snapshot=False):
     math = args.math_work
     oma = args.oma
     for checkout, expected in ((math, MATH_WORK), (oma, FORK)):
@@ -1118,15 +1186,17 @@ def fetch_context(args):
         f"+refs/heads/archive/open-prs-20261202:{STATE_REF}/archived-prs", timeout=80)
     main = checkout_commit(math, f"{STATE_REF}/main")
     control = repo_json(math, f"{STATE_REF}/control", CONTROL)
-    return main, control, fetch_upstream(oma)
+    return main, control, fetch_upstream(oma, allow_tree_snapshot)
 
 
 def summarize(state):
     return {
         "last_run": state.get("last_run"), "error": state.get("error"),
+        "upstream_snapshot": state.get("upstream_snapshot"),
         "open_pr_count": state.get("open_pr_count"),
         "fork_main": state.get("fork_main"),
         "available_handoffs": state.get("candidate_count"), "earlier_pr_files": state.get("earlier_pr_files"),
+        "handoff_status": state.get("handoff_status"),
         "batches": [
             {key: batch[key] for key in ("branch", "head", "status", "landed", "pr", "error", "next_attempt") if key in batch}
             | {"files": len(batch["files"])}
@@ -1137,8 +1207,18 @@ def summarize(state):
     }
 
 
+def fork_main_tip(oma):
+    try:
+        ref = gh_json(f"repos/{FORK}/git/ref/heads/main")
+        if ref["ref"] == "refs/heads/main" and GIT_SHA.fullmatch(ref["object"]["sha"]):
+            return ref["object"]["sha"]
+    except (Unavailable, ValueError, KeyError):
+        pass
+    return fork_tip(oma, "main")
+
+
 def sync_fork_main(oma, canonical, dry_run):
-    before = fork_tip(oma, "main")
+    before = fork_main_tip(oma)
     if before == canonical:
         return {"status": "current", "head": canonical}
     if not before or run("git", "-C", str(oma), "merge-base", "--is-ancestor", before, canonical,
@@ -1146,9 +1226,12 @@ def sync_fork_main(oma, canonical, dry_run):
         return {"status": "manual reconciliation", "head": before, "upstream": canonical}
     if dry_run:
         return {"status": "fast-forward available", "head": before, "upstream": canonical}
-    run("git", "-C", str(oma), "push", "origin", f"{canonical}:refs/heads/main",
-        timeout=55, required=False)
-    after = fork_tip(oma, "main")
+    try:
+        run("git", "-C", str(oma), "push", "origin", f"{canonical}:refs/heads/main",
+            timeout=55, required=False)
+    except Unavailable:
+        pass  # Reconcile a timed-out push by reading the actual remote ref.
+    after = fork_main_tip(oma)
     return {"status": "current" if after == canonical else "retry", "head": after, "upstream": canonical}
 
 
@@ -1158,17 +1241,6 @@ def publish(args, state_file, state, priority_paths=None):
         site_active, site_history = site_submissions(args.state_dir, state, args.dry_run)
         if not args.dry_run:
             write_json(state_file, state)
-    main, control, upstream = fetch_context(args)
-    load_starter_batches(args.math_work, args.oma, main, state["batches"])
-    state.pop("error", None)
-    try:
-        state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
-    except Unavailable as error:
-        state["fork_main"] = {"status": "retry", "error": str(error)}
-    for batch in state["batches"].values():
-        batch.setdefault("status", "ready")
-    batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
-    if getattr(args, "site_key", None) is not None:
         code, settings = site_request("/api/submit")
         if code != 200 or settings.get("mode") not in {"live", "shadow"}:
             raise Unavailable(f"Left to Solve did not confirm its submission mode (HTTP {code})")
@@ -1176,6 +1248,25 @@ def publish(args, state_file, state, priority_paths=None):
             if not settings.get("enabled") or not settings.get("receipts", {}).get("open"):
                 raise Unavailable("Left to Solve's live submission queue is closed")
             site = {"key": args.site_key, "limits": settings["limits"], "directory": args.state_dir}
+    main, control, upstream = fetch_context(args, site is not None)
+    load_starter_batches(args.math_work, args.oma, main, state["batches"])
+    state.pop("error", None)
+    canonical = upstream.get("canonical", upstream["head"])
+    checker_changes = upstream.get("checker_changes", [])
+    unavailable_dirs = upstream.get("unavailable_directories", {})
+    state["upstream_snapshot"] = {"canonical": canonical, "checkout": upstream["head"],
+                                  "checker_changes": checker_changes,
+                                  "unavailable_directories": unavailable_dirs}
+    if canonical != upstream["head"]:
+        state["fork_main"] = {"status": "waiting for Git fetch", "upstream": canonical}
+    else:
+        try:
+            state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
+        except Unavailable as error:
+            state["fork_main"] = {"status": "retry", "error": str(error)}
+    for batch in state["batches"].values():
+        batch.setdefault("status", "ready")
+    batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
     if not priority_paths:
         if site is None:
             priority_paths = GitBatchPriority(args.oma, upstream["head"], args.state_dir).open_paths
@@ -1188,6 +1279,8 @@ def publish(args, state_file, state, priority_paths=None):
         open_paths.update(priority_paths(state))
     except Unavailable:
         for batch in batches:
+            if not upstream_paths_known(upstream, batch["files"]):
+                continue
             try:
                 record_status(batch, upstream["files"], existing_pr(batch["branch"]))
             except (Unavailable, ValueError, KeyError):
@@ -1198,7 +1291,8 @@ def publish(args, state_file, state, priority_paths=None):
         files = set(batch["files"].items())
         if files <= site_history:
             batch["status"] = "site_tracked"
-            record_status(batch, upstream["files"], None)
+            if upstream_paths_known(upstream, batch["files"]):
+                record_status(batch, upstream["files"], None)
             batch.pop("error", None)
             continue
         if files & site_history or site_active.intersection(batch["files"]):
@@ -1206,7 +1300,8 @@ def publish(args, state_file, state, priority_paths=None):
             continue
         try:
             sent = consider_batch(args.math_work, args.oma, upstream, batch, state_file, state,
-                                  not args.dry_run and not sent, open_paths, priority_paths, site) or sent
+                                  not args.dry_run and not sent and not checker_changes,
+                                  open_paths, priority_paths, site) or sent
         except (Unavailable, ValueError, KeyError) as error:
             if time.time() >= batch["next_attempt"]:
                 failure(batch, error)
@@ -1238,24 +1333,36 @@ def publish(args, state_file, state, priority_paths=None):
             row = dict(row, paired_paths=paired[path])
         candidates.setdefault(path, row)
     state["candidate_count"] = len(candidates)
-    if args.dry_run or sent or not candidates:
+    state["handoff_status"] = {"as_of": timestamp(), "candidates": len(candidates)}
+    if sent or not candidates:
         return
     # When a recent batch is waiting for the provider, preserve a newly
     # discovered handoff and collect it on a later run after the lookup works.
-    competitors = earlier_paths(candidates)
-    state["earlier_pr_files"] = competitors
-    if site is not None:
-        competitors = set(competitors) | site_earliest(candidates)
+    earlier_prs = earlier_paths(candidates)
+    state["earlier_pr_files"] = earlier_prs
+    earlier_receipts = site_earliest(candidates) if site is not None else set()
+    competitors = set(earlier_prs) | earlier_receipts
     eligible = [row for path, row in candidates.items() if path not in competitors and
                 (path not in upstream["files"] or path.startswith("proofs/"))]
-    accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, eligible, state["receipts"])
+    changed_files = upstream.get("changed_files", ())
+    checkable = [] if checker_changes else [row for row in eligible if row["path"] not in changed_files
+                                           and upstream_paths_known(upstream, [row["path"]])]
+    state["handoff_status"].update(earlier_pull_request_files=len(earlier_prs),
+                                   earlier_receipt_files=len(earlier_receipts),
+                                   held_for_filing_order=len(competitors),
+                                   awaiting_git_checkout=len(eligible) - len(checkable),
+                                   ready_for_checker=len(checkable))
+    if args.dry_run:
+        return
+    accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, checkable, state["receipts"])
     if accepted:
         batch = prepare_batch(args.oma, upstream["head"], accepted, args.state_dir)
         state["batches"][batch["branch"]] = batch
         write_json(state_file, state)
         try:
-            consider_batch(args.math_work, args.oma, fetch_upstream(args.oma), batch, state_file, state,
-                           True, open_paths, priority_paths, site)
+            current = fetch_upstream(args.oma, site is not None)
+            consider_batch(args.math_work, args.oma, current, batch, state_file, state,
+                           not current.get("checker_changes"), open_paths, priority_paths, site)
         except (Unavailable, ValueError, KeyError) as error:
             failure(batch, error)
 
