@@ -20,7 +20,7 @@ claim['root_proof_status'] = 'not_proved_or_refuted'
 claim_path.write_text(json.dumps(claim, indent=2) + '\n')
 paths = sorted(p for directory in ['research126', 'review552']
                for p in (root / directory).rglob('*')
-               if p.is_file() and p.suffix in {'.md', '.json', '.lean', '.py', '.cpp', '.txt'})
+               if p.is_file() and p.suffix in {'.md', '.json', '.jsonl', '.lean', '.py', '.cpp', '.txt'})
 paths += [root / 'coordination/prepare-heartbeat.py', Path(__file__).resolve()]
 entries, manifest = [], []
 for path in paths:

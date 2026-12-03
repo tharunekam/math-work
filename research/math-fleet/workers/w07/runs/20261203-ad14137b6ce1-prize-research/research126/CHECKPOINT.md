@@ -1,5 +1,25 @@
 # w07 research checkpoint: Erdős 126 little-o variant
 
+## Fourth checkpoint: 2026-12-03, approximately 17:25 UTC
+
+The full root remains unproved and unrefuted. No root submission, official root acceptance, merge, or prize payment has occurred. The unchanged Gaussian helper remains locally Lean-checked at the exact hash and receipt recorded below; the new arguments in this section are written mathematics or bounded exact computations.
+
+The squarefree divisor-complement family A(M)={u+M/u:u divides M} has 2^(d-1) vertices. Its exact pair factorization gives the support identity
+
+    union over q|M prime of P(D(M/q)) = P(A(M)) union {p:p|M}.
+
+Every deletion cube has the same cardinality as the trace family and at most d-1 additional supporting primes. Four prescribed prime sequences through d=10 were checked; at 512 trace vertices their supports had 7,304, 7,888, 14,370, and 11,394 primes. Code, all 32 receipts, factorization checks, and limited independent direct-factorization comparisons are saved in experiments/divisor-complement.*. This does not exclude all divisor cubes. The lower bound on a gcd-reduced pair sum is distinct from a lower bound on its largest individual prime-power divisor.
+
+construction/divisor-residue-analysis.md proves a quantitative second-moment estimate for random independent residue generators. Almost all primes up to lambda^d occur with high probability for fixed 2<lambda<3 in the specified CRT/double-limit model. It does not constrain deliberately chosen generators uniformly. Root and experiments independently reviewed both this argument and the exact support identity.
+
+new-route/power-families.md proves that sufficiently large common powers of each fixed finite positive rational base set expose at least one distinct prime per distinct ratio direction. It uses the primary Corvaja-Zannier gcd estimate and cyclotomic resultants. The threshold depends on the base set; extrapolating this to arbitrary growing sets at exponent 1 is invalid. Root reviewed the proof and cited hypothesis.
+
+new-route/random-anchors.md proves a uniform degree estimate and common-neighbor failure bound for random logarithmically many anchors in a full high-height interval. It also gives the exact useful converse: a smooth rectangle X+Y with a large translate intersection X intersect (Y+d) yields a true clique via 2z-d. Exceptional, correlated, or weighted constructions remain open. Root reviewed the elementary smooth-number moment bound and translation identity. Further rectangle-compatibility and rational-function approaches are being investigated.
+
+The upstream open-PR search was refreshed in the user's verified local Brave at approximately 17:17 UTC. It displayed the same five supporting submissions, with no exact-root submission title. This is a fresh UI search, not a fresh recheck of all five git tips; exact tip files and all-state collisions must be rechecked before publication. The external Left to Solve board remains last observed degraded; no current zero-competitor guarantee is made.
+
+The checkpoint packer now includes .jsonl files, preserving the complete new computation receipts. Prior publisher ownership and checked handoffs remain unchanged.
+
 Run: `w07-ad14137b6ce1-20261203-prize-research`. Worker fence 18; exact-target fence 1.
 
 ## Status
