@@ -2,13 +2,15 @@
   "active_run": {
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "worker_generation": 5,
-    "target": "Erdos7.erdos_7.R3.H4",
+    "target": null,
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "cc0c6aa5f006c08424245b432382584eca626a53",
-    "target_generation": 1,
-    "target_claim_commit": "f010276520874b9e8aaa205d0eab284cc9fff40b"
+    "heartbeat_commit": "a52fdba968e92a0ccb034ff0bbf8fde14e391723",
+    "target_generation": null,
+    "target_claim_commit": null,
+    "last_coordinator_operation_commit": "c204959e9ece04d6c0da3355ce175b99908db214",
+    "heartbeat_at": "2026-12-03T09:53:57Z"
   },
-  "active_target": "Erdos7.erdos_7.R3.H4",
+  "active_target": null,
   "control_branch": "math-fleet-control",
   "evidence": {
     "controller_recovery": {
@@ -869,7 +871,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Release only H4 target through original coordinator, verify actual marker discovery with unmodified publisher, monitor real upstream publication and merge, and claim a new independently cleared w03 research target in a separate run folder so this marker remains intact.",
+  "next_action": "Select one unoccupied exact w03 target. Obtain a live public lease with zero other workers, then acquire its internal target fence before proof development. Use a new run directory. The existing hourly continuation leaves the live worker lease with this foreground run and keeps H4 with the central publisher.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -889,8 +891,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "official_checked_cli_marker_ready_target_release_pending",
-  "updated_at": "2026-12-03T09:48:01Z",
+  "status": "worker_retained_no_active_target_after_971_and_979_overlap_checks",
+  "updated_at": "2026-12-03T09:59:32Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -967,7 +969,7 @@
     "next_action": "Look for an explicit identity beyond the dated prior-art inventory and review the source and arithmetic of every candidate.",
     "latest_gaussian_fc_checkpoint": "research/math-fleet/workers/w03/runs/20261202T1013Z-gaussian-fc/CHECKPOINT.json"
   },
-  "current_run_path": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target",
+  "current_run_path": null,
   "latest_publication_support": {
     "path": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/publication-support",
     "scope": "Independent source/receipt/input and declared-base three-way-merge review of the already prepared 21-file batch; no proof authored or submitted by this run.",
@@ -1112,13 +1114,13 @@
     "internal_target_lease": "released"
   },
   "latest_covering_proof": {
-    "updated_at": "2026-12-03T09:48:01Z",
+    "updated_at": "2026-12-03T09:59:32Z",
     "worker": "w03",
     "worker_generation": 5,
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "target": "Erdos7.erdos_7.R3.H4",
     "target_generation": 1,
-    "status": "official_checked_cli_marker_ready_target_release_pending",
+    "status": "official_checked_released_central_publisher_discovery_confirmed",
     "scope": "Complete registered conditional construction H4, based on Theorem3.2 of Harrington-Sun-Wong. Does not prove the whole open odd covering existence problem and does not claim mathematical novelty for the known construction.",
     "canonical_parent_path": "reductions/Erdos7.erdos_7.R3.lean",
     "canonical_parent_blob": "dc03f0480aa1bfac9a8960019434a95abd909105",
@@ -1148,8 +1150,10 @@
       "others_working_at_claim": 0,
       "status": "active",
       "plan_note": 1069813,
-      "last_beat_receipt": "desk-beat-0924.json",
-      "last_note": 1070944
+      "last_beat_receipt": "desk-beat-0953.json",
+      "last_note": 1073895,
+      "last_observed_team": [],
+      "accepted_handoff_note": "desk-accepted-handoff-response.json"
     },
     "verification": {
       "official_verdict": "accepted",
@@ -1189,7 +1193,7 @@
       "fork": "tharunekam/open-math-agents",
       "upstream": "lefttosolve2/open-math-agents",
       "base": "main",
-      "status": "central_cli_publisher_opt_in_target_release_pending",
+      "status": "transferred_to_central_publisher_discovered_exactly_once",
       "upstream_pr": null,
       "merged": false,
       "proof_commit_on_fork_confirmed": false,
@@ -1201,12 +1205,75 @@
       "publisher_marker": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/publisher-ready.json",
       "publication_owner": "existing central CLI batch publisher after target release",
       "publisher_source_revision": "353f0ad71e3594f3a9806bb2c31fe49398880d32",
-      "actual_discovery_confirmed": false,
+      "actual_discovery_confirmed": true,
       "checked_head": "73948af05ef0dbf4b1210f001020347b1e52b738",
       "exact_accepted_packet": "84c4aec7a7d3f602868f3d1569232d1c3784ed84",
-      "manual_publish_script": "historical guarded fallback; do not run concurrently with central publisher"
+      "manual_publish_script": "historical guarded fallback; do not run concurrently with central publisher",
+      "actual_discovery": "publication/publisher-discovery-actual.json",
+      "actual_discovery_sha256": "d0f836b5db5a75d3654c8a5cc71164103133efa3df1d057d4e30d85068177901",
+      "owner": "authenticated central CLI batch publisher",
+      "worker_marker_commit": "c1960aa92bec01b2a3a660f604f5fc94db5f906a",
+      "run_root_marker": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/publisher-ready.json",
+      "marker_blob": "45a2d2c24cc9c0746c74efdc1d7e917e64340b13",
+      "internal_release_commit": "649e1cabf065aea2591546e6ce5f6bccefe5a392",
+      "publisher_source_git_blob": "dc7a278d5791118e5d026b7110586f0e12798734",
+      "publisher_discovered_files": 1,
+      "publisher_host_run_observed": false
     },
-    "next_action": "Release only H4 target through original coordinator, verify actual marker discovery with unmodified publisher, monitor real upstream publication and merge, and claim a new independently cleared w03 research target in a separate run folder so this marker remains intact.",
-    "official_checked_control_commit": "9b490a58e74d14a47c1f63a2ae5431b8e7e92fd1"
-  }
+    "next_action": "Leave H4 publication with the central publisher. Monitor canonical status by exact file and PR head. Preserve the run-root marker and keep subsequent research in a separate directory.",
+    "official_checked_control_commit": "9b490a58e74d14a47c1f63a2ae5431b8e7e92fd1",
+    "internal_target_release": "649e1cabf065aea2591546e6ce5f6bccefe5a392"
+  },
+  "latest_skipped_admission": {
+    "target": "Erdos979.erdos_979.R1.H3.R1.H1",
+    "scope": "admission_only",
+    "public_role": "checker",
+    "other_workers": 1,
+    "existing_lead": "bdolan02",
+    "lead_active_since": "2026-12-03T09:45:59.672485+00:00",
+    "internal_claim": null,
+    "public_lease_released": true,
+    "public_release_reason": "other",
+    "public_release_response": "desk-release-response.json",
+    "proof_development_started": false
+  },
+  "h4_publication_owner": {
+    "target": "Erdos7.erdos_7.R3.H4",
+    "owner": "central CLI publisher",
+    "marker": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/publisher-ready.json",
+    "receipt": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target/covering/publication/publisher-discovery-actual.json",
+    "reclaim": false,
+    "manual_duplicate_publication": false
+  },
+  "last_handoff_run_path": "research/math-fleet/workers/w03/runs/20261203T0703Z-complete-target",
+  "recent_skipped_admissions": [
+    {
+      "target": "Erdos971.erdos_971.R1.H2.R1.H1",
+      "scope": "admission_only",
+      "internal_claim": "a52fdba968e92a0ccb034ff0bbf8fde14e391723",
+      "acquired_at": "2026-12-03T09:53:57Z",
+      "internal_release": "c204959e9ece04d6c0da3355ce175b99908db214",
+      "released_at": "2026-12-03T09:55:35Z",
+      "public_desk_http": 409,
+      "public_desk_error": "proof_pending",
+      "pending_since": "2026-12-03T09:12:13.094495+00:00",
+      "external_pr": null,
+      "proof_development_started": false,
+      "override_used": false
+    },
+    {
+      "target": "Erdos979.erdos_979.R1.H3.R1.H1",
+      "scope": "admission_only",
+      "public_role": "checker",
+      "other_workers": 1,
+      "existing_lead": "bdolan02",
+      "lead_active_since": "2026-12-03T09:45:59.672485+00:00",
+      "internal_claim": null,
+      "public_lease_released": true,
+      "public_release_reason": "other",
+      "public_release_response": "desk-release-response.json",
+      "proof_development_started": false
+    }
+  ],
+  "continuation_rule": "H4 publication belongs to the central publisher. Preserve its run-root publisher-ready.json and leave the existing handoff active. Keep its upstream PR and merge under read-only observation. A new target requires an independently clear public desk claim and an internal fenced acquisition before proof development."
 }
