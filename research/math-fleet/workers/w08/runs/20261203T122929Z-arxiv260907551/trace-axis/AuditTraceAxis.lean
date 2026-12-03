@@ -1,0 +1,10 @@
+import TraceAxisQuartic
+
+#print axioms MidpointRigidity.TraceAxis.obstruction_expansion
+#print axioms MidpointRigidity.TraceAxis.annihilates_axis_and_skew
+#print axioms MidpointRigidity.TraceAxis.killing_hessian_eq_zero
+#print axioms MidpointRigidity.TraceAxis.killing_hessian_at
+#print axioms MidpointRigidity.TraceAxis.axis_field_const_of_vanishing
+#print axioms MidpointRigidity.TraceAxis.fderiv_axis_entry
+#print axioms MidpointRigidity.TraceAxis.fieldQuartic_axis
+#print axioms MidpointRigidity.TraceAxis.axis_tensor_const_of_fieldQuartic

@@ -1,0 +1,7 @@
+# Independent Gram proof for the Euclidean Codazzi subclass
+
+Assume DK is fully symmetric, and K satisfies the quartic obstruction on a connected open domain. At any point set T=DK. For a vector h define self-adjoint operators A=K(h,·), B=T(h,h,·,·)♯ and vectors k=Ah and b=Bh. Under the symmetry of all four T slots the obstruction is 2Ab+Bk=0. Pairing it with h gives 3〈k,b〉=0. Differentiating this scalar identity with respect to h, using dk=2A and db=3B, gives 2Ab+3Bk=0. Therefore Ab=Bk=0 for all h.
+
+Differentiation of Ab=0 in an arbitrary direction yields the operator identity K(b,·)=−3AB. The left side is self-adjoint, hence AB=BA. Consequently K(b,b)=−3AB²h=−3BAb=0. Differentiate K(b,b)=0 in h to obtain K(b,·)B=0. Substitution gives AB²=0, which implies AB=0 since B and B² have the same image. Hence K(b,·)=0 for every h. Polarization of b=T(h,h,h,·)♯ and full symmetry of T show that T is supported entirely on the radical R=ker(v↦K(v,·)).
+
+In fixed orthonormal coordinates form G_ij=Σ_{a,b}K_{iab}K_{jab}. Its directional derivative vanishes: both terms contract K, supported on R⊥ in every slot, and the derivative of K, supported on R in every slot, in the indices a,b. Therefore G is constant on the connected domain, and so is its kernel R. The whole field K is supported on the fixed complement R⊥, so every derivative is also supported there. The support conclusion for T then gives DK=0. This verifies the Codazzi subclass independently of the spectral proof in the support directory.

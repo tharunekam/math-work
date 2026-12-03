@@ -1,0 +1,112 @@
+{
+  "checkedAt": "2026-12-03T12:40:46.073812+00:00",
+  "scope": "Independent trace-axis subclass helper for arXiv:2609.07551, contingent on equation (9.2) vanishing. The general midpoint-invariance target remains open.",
+  "runtime": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lock": "shared via original runtime_lock.sh"
+  },
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "run.sh",
+        "-o",
+        "TraceAxisAlgebra.olean",
+        "TraceAxisAlgebra.lean"
+      ],
+      "log": "algebra.log",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "bash",
+        "run.sh",
+        "-o",
+        "TraceAxisField.olean",
+        "TraceAxisField.lean"
+      ],
+      "log": "field.log",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "bash",
+        "run.sh",
+        "-o",
+        "TraceAxisQuartic.olean",
+        "TraceAxisQuartic.lean"
+      ],
+      "log": "quartic.log",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "bash",
+        "run.sh",
+        "AuditTraceAxis.lean"
+      ],
+      "log": "axioms.log",
+      "exit": 0
+    }
+  ],
+  "localAxiomAudit": {
+    "MidpointRigidity.TraceAxis.obstruction_expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MidpointRigidity.TraceAxis.annihilates_axis_and_skew": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MidpointRigidity.TraceAxis.killing_hessian_eq_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MidpointRigidity.TraceAxis.killing_hessian_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MidpointRigidity.TraceAxis.axis_field_const_of_vanishing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MidpointRigidity.TraceAxis.fderiv_axis_entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MidpointRigidity.TraceAxis.fieldQuartic_axis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MidpointRigidity.TraceAxis.axis_tensor_const_of_fieldQuartic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "files": {
+    "TraceAxisAlgebra.lean": "ff025e1fc95efd75f9f83e065de8e5f46cc0c812701083d1fa173270df3bfcec",
+    "TraceAxisField.lean": "86832b3b7050790fa5bc0f0c88023046407029f20507cbefd0da9db3d538fced",
+    "TraceAxisQuartic.lean": "aa9a9db5a4cc36ba8bf725dfd7d875ea61d0111b16ed8c06f1585dab92e50f89",
+    "AuditTraceAxis.lean": "5353489732b475b80b05d40d25a265ae6400d6cd1fdd5b6a0d4f4a485134782b",
+    "algebra.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "field.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "quartic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "axioms.log": "fb692ea030c4097b1913b87dd65a9ca584c14ac3442e0831bc409e120d44637a",
+    "run.sh": "b1008947613443f4a26236d0b531fe8108110c4c763e54a6097556e9f5540aa4"
+  },
+  "canonicalStatement": {
+    "previouslyPinnedBlob": "e7ce661d79053557b2c5fc5dfc5137a9b8785100",
+    "path": "../statement.lean",
+    "sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a"
+  }
+}
