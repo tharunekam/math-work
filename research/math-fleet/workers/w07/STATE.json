@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T17:22:00.624Z",
+  "updated_at": "2026-12-03T17:41:14.938Z",
   "status": "research_in_progress",
   "active_run": "w07-ad14137b6ce1-20261203-prize-research",
   "active_target": "Erdos126.erdos_126.variants.isLittleO",
@@ -22,7 +22,7 @@
       "The root contains three quantified formula families; proving a displayed numerical case does not settle them."
     ]
   },
-  "source_checkpoint": "74fd12a3df454c01c671e240821ca5cb7b328fbf",
+  "source_checkpoint": "0c6238bcc5d070c59e795ac8f6298611e3ebed24",
   "evidence": {
     "classification": "research_in_progress",
     "target": "Erdos126.erdos_126.variants.isLittleO",
@@ -58,7 +58,10 @@
       "fixed_base_powers": "For each fixed finite positive rational base set, sufficiently large common powers have at least one distinct supporting prime per distinct ratio direction, using Corvaja-Zannier gcd estimates. Threshold depends on the base set; does not apply to arbitrary growing sets at exponent 1.",
       "random_anchors": "Uniform common-neighbor sampling in a full integer interval has vanishing success for logarithmically many anchors in the necessary superpolynomial-height regime. Exceptional or weighted anchors remain open.",
       "divisor_residue_model": "Random independent CRT residue generators almost surely expose many small supporting primes; deliberately selected generators can avoid every preassigned finite set. The random model is not a uniform lower bound.",
-      "function_field_status": "Investigating rational-function identities and higher-dimensional families; no root construction or lower bound established."
+      "function_field_status": "Reviewed written linear supporting-factor lower bounds for affine dimension <=2 at arbitrary polynomial degrees, and every fixed affine dimension when all roots lie on a bounded number of generalized circles. Fixed-family integer specialization is nonuniform and does not control tuned exceptional integer instances.",
+      "three_place_census": "Nonprojectively constant rational-function tuples with all pair-sum ratios supported on <=3 complex geometric places have at most four vertices positive at a common specialization. Complete written reduction plus exact Fraction census; independently rerun all 84 cycle/96 K5 orientations and confirmed every K5 has opposite-sign proportional edges. Not Lean checked.",
+      "rectangle_extraction": "Reviewed relative-Sidon thinning and fixed-word-length lifting show that arbitrarily large smooth rectangles need not provide large cliques from their certified entries or bounded products/quotients.",
+      "symbolic_rectangle": "A reviewed differential rank argument bounds clique size in the independent-variable rectangular multiplicative group by 15+2^(16(m+1)), independent of long-side size and formal word length. Numerical unrestricted specialization is not justified."
     },
     "gaussian_helper": {
       "source": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/formal/GaussianConjugation.lean",
@@ -69,18 +72,27 @@
       "independent_review": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/formal/independent-review.json",
       "independent_review_sha256": "29877b1560b8ebfbbab275399cf677e37cad105807864db193981199abd179b5",
       "scope": "Finite Gaussian Boolean product factorization and prime support only; no prime-count bound, root theorem, official root check or upstream acceptance."
+    },
+    "three_place_census_receipt": {
+      "source": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/experiments/function-field-three.py",
+      "source_sha256": "c5e8942f1a09b83f567e684f812cf4bc5dfa2bc9ce862852f4f440a99b0f3c04",
+      "independent_receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/reviews/function-field-independent-receipt.json",
+      "exit_code": 0,
+      "stdout_sha256": "17b88676946c80dfc3db4baf0a954c54de91c605603545ba4496a0637a795a5e",
+      "lean_checked": false,
+      "root_solved": false
     }
   },
-  "next_action": "Continue genuinely global arithmetic/function-field approaches. Review exceptional smooth-rectangle compatibility barrier. Avoid repeating periodic, bounded-doubling, fixed-base-power, Gaussian code-only, or generic random-anchor routes. Keep exact root unresolved unless a complete proof is obtained; preserve existing CLI publisher handoffs.",
+  "next_action": "Seek a genuinely arithmetic full-root construction or lower bound outside saved obstructions. Preserve the exact three-place census, independent reviews and local Lean helper. Read-only scouting may identify a more tractable complete prize root but requires fresh collision clearance and a proper fenced claim before any proof work. No alternative target is claimed.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203-ad14137b6ce1-prize-research/research126/claim-receipt.json",
   "ownership_fence": {
     "worker_generation": 18,
     "target_generation": 1,
     "run_id": "w07-ad14137b6ce1-20261203-prize-research",
     "control_claim_commit": "aff0d494cd2b15e0f9e00ee5930c10efbea9193f",
-    "control_last_heartbeat_commit": "c625216f5da3609108f58f6240c9b0c15c8cf7ca",
-    "heartbeat_at": "2026-12-03T17:20:47.870700Z",
-    "control_revision": 1425
+    "control_last_heartbeat_commit": "2fdd74707b771a1f4efb9a179a52eb0115d3465f",
+    "heartbeat_at": "2026-12-03T17:40:36.454644Z",
+    "control_revision": 1433
   },
   "run_exit_plan": "Persist exact research progress and receipts on w07, preserve existing CLI publisher ownership, release own claims if stopping; record root completion only after observed upstream merge.",
   "prior_official_checked_handoff": {
@@ -97,9 +109,17 @@
     "production_publisher_execution_verified": false,
     "live_owner_deferral": true,
     "scheduler_model_configuration": "not_reported",
-    "actual_scheduled_execution_verified": false,
+    "actual_scheduled_execution_verified": true,
     "latest_research_routing_updated": true,
-    "next_scheduled_check_at_observation": "2026-12-03T11:22:31-06:00"
+    "next_scheduled_check_at_observation": "2026-12-03T12:22:31-06:00",
+    "latest_observed_run": {
+      "scheduled_for": "2026-12-03T17:22:31Z",
+      "started_at": "2026-12-03T17:39:31.543502Z",
+      "completed_at": "2026-12-03T17:39:51.428551Z",
+      "status": "completed",
+      "outcome": "Read live CONTROL and STATE; correctly deferred to foreground ownership. No claims, repository writes, checker runs or PR submissions.",
+      "delivery_status": "unknown"
+    }
   },
   "last_run": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
   "last_target": "oeis-a185046.R2.H1",

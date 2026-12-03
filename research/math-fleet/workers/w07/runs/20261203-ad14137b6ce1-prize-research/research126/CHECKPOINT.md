@@ -1,5 +1,21 @@
 # w07 research checkpoint: Erdős 126 little-o variant
 
+## Fifth checkpoint: 2026-12-03, approximately 17:41 UTC
+
+The full prize target remains unresolved. The following are supporting mathematical results with explicit scope, not a root proof, an official root checker acceptance, an upstream submission or a merge. The original Gaussian helper and separate numerical audit retain their exact local Lean receipts.
+
+1. `experiments/function-field-census.md` proves that a nonprojectively constant rational-function tuple whose pair-sum ratios are supported on at most three complex geometric places has at most four vertices positive at a common specialization. A Wronskian/Riemann-Hurwitz reduction bounds normalized edge height by 3(|S|-2). The exact census has 37 shapes, 84 rank-three cycle orientations and 96 algebraic K5 orientations; all 96 contain two edge functions in a negative constant ratio. Root inspected the completeness reduction and code, then independently reran the frozen source at 17:35:11 UTC with exit 0 and identical output hash. The receipt is in `reviews/function-field-independent-receipt.json`. This is exact rational computation plus written proof, not Lean verification. Geometric places and rational irreducible factors are different quantities.
+
+2. `construction/function-field-pencils.md` gives at least n-2 factors for a genuine two-dimensional pencil, and at least c*n for fixed affine dimension two, with arbitrary polynomial degrees. Its weighted valuation-layer argument uses the Szemeredi-Trotter rich-line estimate. It also proves that a fixed primitive polynomial family with k supporting irreducibles has at least k-1 supporting rational primes at all but finitely many integer specializations. The exception set depends on the entire family; this cannot be applied uniformly to deliberately tuned integer examples. Root and new-route reviewed the arguments.
+
+3. `construction/function-field-real-roots.md` extends the linear factor lower bound to every fixed affine dimension when all pair-sum roots lie on a uniformly bounded number of circles or lines. A Chebyshev-system partition and the Pach-Sharir estimate control ordinary intersections; a Wronskian controls excess multiplicity. Root reviewed the argument and the primary incidence statement; experiments independently reviewed it in `experiments/function-field-circle-review.md`. General complex root configurations remain outside this result.
+
+4. `new-route/rectangle-extraction.md` proves that smooth rectangles can be thinned while retaining a huge long side so that neither their entries nor their products/quotients of a fixed word length support large cliques. `new-route/symbolic-rectangle.md` proves a uniform 15+2^(16(m+1)) bound for the full independent-variable multiplicative group with m short-side labels, via a rank-four differential form and the Beukers-Schlickewei theorem. Construction independently reviewed both and root checked the algebra. The unrestricted numerical specialization step is not available.
+
+5. The enabled hourly continuation's first recorded run, scheduled for 17:22:31 UTC, actually ran at 17:39:31-17:39:51 UTC. It read live CONTROL and STATE and correctly deferred to this foreground owner's leases, making no claim, repository mutation, checker run or PR submission. This verifies the nonduplication guard, not additional mathematical progress. Its next configured check at that observation was 12:22:31 America/Chicago.
+
+The saved claims remain worker w07 generation 18 and target generation 1. A bounded read-only alternative-prize audit is permitted, but no new target has been claimed and no proof work on another root has begun. Existing publisher handoffs remain assigned to their existing publisher.
+
 ## Fourth checkpoint: 2026-12-03, approximately 17:25 UTC
 
 The full root remains unproved and unrefuted. No root submission, official root acceptance, merge, or prize payment has occurred. The unchanged Gaussian helper remains locally Lean-checked at the exact hash and receipt recorded below; the new arguments in this section are written mathematics or bounded exact computations.
