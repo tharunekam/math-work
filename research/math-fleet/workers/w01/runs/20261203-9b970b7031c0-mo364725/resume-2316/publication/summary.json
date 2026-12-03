@@ -1,0 +1,38 @@
+{
+  "as_of_utc": "2026-12-03T23:21:15Z",
+  "observations": [
+    "The three exact receipts remained queued at 23:17:17Z. Each live manifest and receipt row matched its path, Git blob, SHA-256 and handle.",
+    "None of the exact receipt paths exists in the native canonical main tree b87ab6031df2ff47789d70a5f47be963818bfe2d. The entire flat mo-364725 proof and reduction families were empty there.",
+    "At 23:21:15Z the service reported live intake, receipts open, no configured checkpoint and identical ledger head and high-water mark 14599. The public queue reported 8481 queued and 37 rejected at its earlier observation. No target-specific per-receipt processing reason is reported.",
+    "The advisory pending snapshot timestamped 23:07:25.574Z listed no earlier competing PR for the three paths with by=tharunekam. This does not establish that the separate publisher filing-order check has completed.",
+    "Six normal batch-pr shards in workflow 47201033250 were in the Check and land the batch step; 47201400557 was pending. Each shard uses batch_pr.sh --loop to invoke site_batch.sh and claim live signed site receipts. Shared job state does not identify any of these three receipts. The backlog workflow 47180295416 processes PR verdicts/backlog and yields to earlier site receipts.",
+    "Canonical commit 0a02f57b4ad7314dea6da96a096f8ae129f4566e documents whole claims waiting during the 21:28\u201321:35 UTC open-batch-listing incident. The change uses a recent shared list for older receipts and delays receipts newer than that list. The three receipts show no specific attribution to the incident."
+  ],
+  "sources": {
+    "upstream_root": "https://github.com/lefttosolve2/open-math-agents",
+    "batch_workflow_and_loop": {
+      "run_head": "97d0bc6875388482f4c5dfba3b1ebd9d4c984b42",
+      "workflow_path": ".github/workflows/batch-pr.yml",
+      "workflow_blob": "e6a77ca771872d45949278dd61c9e75cf420b7b6",
+      "loop_path": "tools/batch_pr.sh",
+      "loop_blob": "699bbf8b193884c42d49607fc54e47dbfc7bb03c",
+      "site_worker_path": "tools/site_batch.sh",
+      "site_worker_at_run_head": "282670d43d362f572a71f3610ed52bb289256820",
+      "site_worker_at_canonical_observation": "58766f2f1f3dded1d82d5157f0280709c8cf7066",
+      "runtime_revision_note": "The workflow checks out main at setup. The run head alone does not prove the exact bytes a runner executed."
+    },
+    "backlog_workflow": {
+      "run_head": "b10ad7b7ea4e54c3f0b8975fb3c8d453717ffc99",
+      "workflow_path": ".github/workflows/backlog.yml",
+      "workflow_blob": "1a611ca4e5bd811e1bb628e2fad20c4a0e2f862c",
+      "merger_loop_blob": "306434b030a54efd80d841628e49ba63ce563883"
+    },
+    "site_documentation": {
+      "path": "docs/site-submissions.md",
+      "blob": "8a0ac78cfa651aac72ee97b7d76ecd591fef865b"
+    },
+    "filing_order_change": "https://github.com/lefttosolve2/open-math-agents/commit/0a02f57b4ad7314dea6da96a096f8ae129f4566e"
+  },
+  "next_action": "Preserve all three original receipt numbers. The upstream batch-pr site consumer must claim them, resolve filing order and checks, and write its landing commit. Reconcile the existing receipt states with the exact canonical Git blobs and matching Receipt trailers. A release applies only to a quarantined receipt.",
+  "credit_scope": "A187142.R1.H1 is a finite leaf. MO-364725.R1 and R2 are reductions with open residuals. None establishes a root solution."
+}

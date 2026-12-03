@@ -1,0 +1,24 @@
++ findmnt -T /workspace/scratch/993f2fea07fd/lean-env/formal-conjectures -n -o OPTIONS
+ro,nosuid,nodev,relatime
++ findmnt -T /workspace/scratch/9b970b7031c0/work/mo364725/resume-2316/lean-project -n -o OPTIONS
+rw,nosuid,nodev,relatime
++ git -C /workspace/scratch/993f2fea07fd/lean-env/formal-conjectures rev-parse HEAD
+9097e2f90e66d2f6244209cb1c07f7120d17ec53
++ git init -q .
++ git checkout -q --detach 9097e2f90e66d2f6244209cb1c07f7120d17ec53
++ git rev-parse HEAD
+9097e2f90e66d2f6244209cb1c07f7120d17ec53
++ git status --porcelain --untracked-files=no
++ lean --githash
+819816b2e0a3bf405af45ae5c7af2491d8f5bee6
++ git -C /workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/mathlib rev-parse HEAD
+0df444a360eaa60ab8c11dca51a86af692955474
++ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o OMAStatements/S_mo_364725.olean OMAStatements/S_mo_364725.lean
++ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o OMAReductions/R_mo_364725_R1.olean OMAReductions/R_mo_364725_R1.lean
++ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o Gluing.olean Gluing.lean
++ lean -DautoImplicit=false -DrelaxedAutoImplicit=false Audit.lean
+'W01MO364725.Gluing.acyclic_inter_of_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W01MO364725.Gluing.acyclic_union_of_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W01MO364725.Gluing.acyclic_union_iff_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W01MO364725.Gluing.isComplex_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W01MO364725.Gluing.hasDim_union_of_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]

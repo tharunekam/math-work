@@ -1,0 +1,34 @@
+{
+  "reviewer": "root independent of dense_geometry author",
+  "reviewed_source": "dense-geometry/THREE-EXCEPTIONS.md",
+  "source_sha256": "2d43d3018d9fcdf7bee188d9607c887b79f62b080c088709933f5d06f428dc4f",
+  "verdict": "accepted as an ordinary conditional theorem",
+  "scope": "The existing noncoherent-component elimination theorem extends from at most two to at most three exceptional branch triangles per stage, with arbitrary original link projection and unbounded numbers of components and vertices.",
+  "independent_computation": {
+    "script": "verify.py",
+    "result": "verification.json",
+    "triangle_triples": 6545,
+    "irreducible_minors": 168,
+    "absolute_determinant_histogram": {"0": 108, "1": 48, "2": 12},
+    "max_absolute_determinant": 2,
+    "bad_port_unique_tetrahedron": true,
+    "method": "Independent enumeration fixes the port 0123 and relabels up to three additional vertices, using fraction-free Bareiss determinants. It does not import or execute the author classification code."
+  },
+  "logical_checks": [
+    "The seven-vertex enumeration is complete: irreducibility forces every outside vertex to occur in at least two triangles, and at least three port vertices occur among nine triangle-vertex incidences.",
+    "Arbitrary edge deletion cannot introduce a new minor or an exceptional tetrahedron not already found in the original rows.",
+    "All non-special ports have field-stable ranks over Q, F2 and F3. Special ports retain Q/F3 rank stability because every nonzero minor is 1 or 2 up to sign.",
+    "All special ports share the tetrahedron determined by the exceptional triangles and therefore meet one balanced cluster. Rooting the incidence tree there allows all other ports to lift using the existing cluster/block equations.",
+    "Two special ports use complementary pairs of the same four oriented faces and cancel integrally. A single special port lifts from the root equation in characteristic three.",
+    "Rational injectivity of the original branch edge map forces every private triple coefficient to vanish, contradicting the prior signed-sweep concentration. This uses the original complex, not an unsupported acyclicity claim after deleting components.",
+    "Selected rows still give distinct private pivot blocks with zero entries in later components, so the full selected minor is block triangular with determinant plus or minus one."
+  ],
+  "prerequisites": [
+    "Archived and independently reviewed triple-incidence arbitrary-link theorem",
+    "Archived signed block/cluster sweep and cone-chart connecting isomorphism",
+    "All unanchored components are noncoherent and a qualifying elimination order exists"
+  ],
+  "lean_checked": false,
+  "official_checked": false,
+  "original_problem_solved": false
+}
