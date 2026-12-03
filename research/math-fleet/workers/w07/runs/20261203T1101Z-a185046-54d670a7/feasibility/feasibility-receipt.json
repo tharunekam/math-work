@@ -1,0 +1,127 @@
+{
+  "observed_utc": "2026-12-03T10:59:54.952453+00:00",
+  "target": "oeis-a185046.R2.H1",
+  "provenance": "The author of landed R2, PR132550, explicitly verified the complete ordinary finite bound previously by segmented sieve and trial division. This analysis measures an implementation strategy. No Lean process, claim or remote write was made.",
+  "domain": {
+    "max_m": 5000001,
+    "max_i": 2500000,
+    "odd_noncubes": 2499916,
+    "excluded_odd_cubes": 85
+  },
+  "mathematics": {
+    "identity": "m=2i+1 and q=(p³−1)/2−i imply m+2q=p³. Since m is odd, p=2 cannot be a witness.",
+    "local_sieve": "For start I and bit j (0 ≤ j < W), set T=(p³−1)/2−I, q=T−j. If T<2, contributes zero. For each prime d≤floor(sqrt(T)), strike j≡T mod d only when j≤T−d². These are exactly the composites q≥2; d itself is retained. Finally discard q<2, high padding, and OR all masks for p.",
+    "period_formula": "At fixed W and prime d, choose h=ceil(W/d). M_d=(2^(d*h)−1)/(2^d−1) has bits at 0,d,…,(h−1)d. strikes=(M_d << (T mod d)) AND ((1 << (min(W−1,T−d²)+1))−1) when T≥d², otherwise 0. The final valid bits are (2^W−1) XOR the W-bit union of strikes, intersected with the q≥2 bit range. Finite completeness follows from Nat.minFac_prime, Nat.minFac_dvd, Nat.minFac_sq_le_self. Keep T signed or gate before natural subtraction.",
+    "sparse_prime_criterion": "For every q>1000 the table reconstructs q=1+product(r^e) from earlier certified primes, then checks the Lucas witness a by modular exponentiation for each prime factor. Mathlib.NumberTheory.LucasPrimality.lucas_primality is the mathematical criterion. Tables below 1000 comprise exactly 168 primes in increasing order."
+  },
+  "coverage": {
+    "minimal_first_p_by_input": true,
+    "distinct_first_primes": 504,
+    "largest_first_p": 12097,
+    "max_q": 885119542231,
+    "max_q_at_m": 4552211,
+    "unique_q": 907133,
+    "unresolved": 0,
+    "cpu_process_seconds_reported": 1.71096
+  },
+  "hybrid": {
+    "nominal_dense_cutoff": 1501,
+    "actual_dense_primes": 238,
+    "first_dense_p": 3,
+    "last_dense_p": 1499,
+    "max_dense_q": 1684127249,
+    "max_trial_prime_bound": 41038,
+    "distinct_divisor_primes": 4294,
+    "requested_chunk_width": 65536,
+    "index_chunks": 39,
+    "last_chunk_start": 2490368,
+    "last_chunk_length": 9633,
+    "tail_exceptions": 3192,
+    "tail_nodes_above_1000": 7397,
+    "tail_links": 28916,
+    "tail_canonical_raw_bytes": 97247,
+    "tail_ascii_hex_data_bytes": 194494,
+    "bytes_remaining_in_524288_before_code": 329794,
+    "remaining_unknown": "Kernel timing for the dense block or Lucas checks has not been measured. The source budget excludes decoder, correctness lemmas, bindings, punctuation and small-prime list."
+  },
+  "encoding": {
+    "integer_format": "ULEB128, low 7 bits per byte, high bit set iff another byte follows. Both tables concatenate complete records without internal record count prefix, the manifest supplies their counts.",
+    "lucas_rows": "7397 rows in increasing q. Each row: primitive base a, factor count f, then f pairs (prior_prime_table_index,exponent) sorted by prime. Values with table indices 0..167 are ascending primes 2..997. Subsequent rows are appended to that table. The prime q follows from its listed factorization of q−1.",
+    "exceptions": "3192 rows sorted by m. Each row: delta_i, p, q_index. Start previous i=0, recover i by addition. All m have form 2i+1. The actual q is read from the same combined prime table.",
+    "hex_stream": "Concatenate rows binary and exceptions binary, lowercase hexadecimal text. The split occurs after 78,592 binary bytes; the final newline is outside the encoded stream."
+  },
+  "files": {
+    "measure.cpp": {
+      "bytes": 3210,
+      "sha256": "8591d11a48ceab55938e3157751318cff416f2e1e7a3eca91529f5b2da351c2e"
+    },
+    "pratt_budget.py": {
+      "bytes": 2034,
+      "sha256": "f021e9d0014907ed427c43d5a4c14ac72b7030d339a677a418d3ecf0d3f05dfe"
+    },
+    "packed_sample.py": {
+      "bytes": 2081,
+      "sha256": "1e3926c4dd098faa88c29fe6c5cfef1e30a881e3cb65f138c56d9dfa38e2d838"
+    },
+    "by-prime.tsv": {
+      "bytes": 41854,
+      "sha256": "6657cc98bddc0b01ae2834079ea4f9cc951baddfb4b0696624bb6736538e99b9"
+    },
+    "results.txt": {
+      "bytes": 781,
+      "sha256": "67e423f4bd079a26d629ce73b468963242fcfa71cc3f84e82ef1ea16177d5721"
+    },
+    "sparse-tail.tsv": {
+      "bytes": 2193300,
+      "sha256": "eb3e3738882de3693046c8af2a4af22437f861ce7d1908480bc04b7f410de863"
+    },
+    "packed-sample.json": {
+      "bytes": 1537,
+      "sha256": "0db82bc35012c9d3ccf71d77003c7c31df19c93c13388633ae1e6b2a16bc0945"
+    },
+    "sparse-lucas-budget.json": {
+      "bytes": 1909,
+      "sha256": "de25aacf919ded2dd2c0dc6b1cc1582c8c24276d140040ba5a603ec343d035dc"
+    },
+    "dense-ps.json": {
+      "bytes": 998,
+      "sha256": "1d2dfc40dcb564e961c76480f7db6008a2fa33c288986439b2968ea6fbc485b4"
+    },
+    "all-first-witness-ps.json": {
+      "bytes": 2329,
+      "sha256": "e9f2877db8b282e53a7add12e81065c6dc707ebb1b2b2556de0a131a52821f13"
+    },
+    "tail-lucas-rows.bin": {
+      "bytes": 78592,
+      "sha256": "bc7ab6fc282795a377d4b25b256e7ebe06c188280ccbaaeb0ef1c959f4b2f2ee"
+    },
+    "tail-exceptions.bin": {
+      "bytes": 18655,
+      "sha256": "9a09c4b3c2e354450b3b1140cd275627cc8f89fa190680d6ffee6648bbc7d0c3"
+    },
+    "tail-source.hex": {
+      "bytes": 194495,
+      "sha256": "c52d4384163cb204f71b3eea43577db7b5e9f543d271c2a4f39aa14a9f13e1d1"
+    },
+    "sieve-traffic.json": {
+      "bytes": 1329,
+      "sha256": "ff3ce6e6f13f1510852c56fc0ecf02ab87f578778a24f5f186af3ffb6e739318"
+    },
+    "replay_tail.py": {
+      "bytes": 1625,
+      "sha256": "b82044e71beec44e40173bbce7cc2c98ceeee86091cbb5f96efc8a885cef94ce"
+    },
+    "tail-replay.json": {
+      "bytes": 250,
+      "sha256": "4bf677ac01d21c78c100cbf6e21b34f2dcdd7a02fbbf2da8493cfebf2d66bc91"
+    }
+  },
+  "tail_transport_replay": {
+    "lucas_rows": 7397,
+    "exceptions": 3192,
+    "verified_all_modular_identities": true,
+    "exact_witness_triplets_match": true,
+    "ordered_prime_table_size": 7565,
+    "hex_sha256": "c52d4384163cb204f71b3eea43577db7b5e9f543d271c2a4f39aa14a9f13e1d1"
+  }
+}
