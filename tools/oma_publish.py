@@ -9,13 +9,14 @@ import json
 import os
 import plistlib
 import re
+import secrets
 import subprocess
 import sys
 import tarfile
 import tempfile
 import time
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlencode, urlsplit
 
 
 OWNER = "tharunekam"
@@ -28,7 +29,7 @@ RECOVERY = "verification/oma-recovery-20261203"
 READY = "verification/oma-publication/ready.json"
 STATE_REF = "refs/remotes/oma-publisher"
 RECHECK = {"partially_landed", "earlier_pr", "upstream_inputs_changed", "upstream_target_changed",
-           "overlapping_pr", "worker_handoff_changed"}
+           "overlapping_pr", "worker_handoff_changed", "site_overlap"}
 SOURCE_PATH = re.compile(r"(?:proofs|reductions|statements)/[A-Za-z0-9_.'-]{1,200}\.lean")
 WORKER = re.compile(r"w(?:0[1-9]|10)")
 GIT_SHA = re.compile(r"[0-9a-f]{40}")
@@ -37,6 +38,8 @@ BATCH_REF = re.compile(r"oma/batch-[A-Za-z0-9-]{1,80}")
 LABEL = "com.tharunekam.math-work-publisher"
 INTERVAL = 1800
 CHECKS_PER_RUN = 6
+SITE_CONSENT = ("I publish these files under the Apache License 2.0, as when opening a pull request to "
+                "lefttosolve2/open-math-agents (consent v1)")
 
 
 class Unavailable(Exception):
@@ -163,6 +166,148 @@ def earlier_paths(paths):
             if row["by"].lower() != OWNER:
                 occupied.update({entry: row["pr"] for entry in matches})
     return occupied
+
+
+def site_request(path, data=None):
+    # Use the same public HTTPS client as upstream tools/oma.sh.
+    with tempfile.TemporaryDirectory(prefix="oma-site-") as tmp:
+        output = Path(tmp) / "response.json"
+        args = ["curl", "--silent", "--show-error", "--max-time", "120" if data else "18",
+                "--output", str(output), "--write-out", "%{http_code}"]
+        if data:
+            args.extend(["--header", "Content-Type: application/json", "--data-binary", "@-"])
+        result = run(*args, SITE + path, data=data, timeout=125 if data else 23, required=False)
+        code = int(result.stdout.decode() or "0")
+        try:
+            body = json.loads(output.read_bytes())
+        except (OSError, ValueError):
+            body = {}
+        return code, body if isinstance(body, dict) else {}
+
+
+def site_earliest(paths):
+    occupied = set()
+    files = sorted(paths)
+    for offset in range(0, len(files), 22):
+        group = files[offset:offset + 22]
+        query = urlencode({"view": "earliest", "by": OWNER, "paths": ",".join(group)})
+        code, response = site_request("/api/queue?" + query)
+        rows = response.get("earliest")
+        if code != 200 or response.get("live") is not True or not isinstance(rows, dict) or set(rows) - set(group):
+            raise Unavailable(f"Left to Solve receipt priority lookup failed (HTTP {code})")
+        occupied.update(rows)
+    return occupied
+
+
+def read_site_submission(directory, entry):
+    submission = entry["submission"]
+    if not re.fullmatch(r"[0-9a-f]{24}", submission) or submission != directory.name:
+        raise ValueError("invalid local Left to Solve submission id")
+    code, record = site_request(f"/api/submissions/{submission}")
+    if code != 200:
+        return code, None
+    if (record.get("id") != submission or record.get("handle") != OWNER
+            or record.get("manifest") != (directory / "manifest").read_text()):
+        raise Unavailable("the public site receipt differs from the signed manifest")
+    for row in record["receipts"]:
+        binding = entry["files"].get(row["path"], {})
+        if any(row.get(key) != binding.get(key) for key in ("sha256", "gitBlob")) or not binding:
+            raise Unavailable("the site receipt does not match the checked source")
+    return code, record
+
+
+def site_submissions(state_dir, state, dry_run):
+    active, historical = set(), set()
+    observations = {}
+    for path in sorted((state_dir / "site-submissions").glob("*/index.json")):
+        entry = json.loads(path.read_bytes())
+        submission = entry["submission"]
+        receipt_path = path.parent / "receipt.json"
+        try:
+            code, record = read_site_submission(path.parent, entry)
+        except (Unavailable, ValueError, KeyError):
+            code, record = 0, None
+        if record and not dry_run:
+            write_json(receipt_path, record)
+        if record is None and receipt_path.is_file():
+            record = json.loads(receipt_path.read_bytes())
+        if record is None:
+            # Only retire an unconfirmed send after a public 404 and after
+            # the signed request can no longer arrive within its time limit.
+            if code != 404 or time.time() - (path.parent / "manifest").stat().st_mtime < 16 * 60:
+                active.update(entry["files"])
+                observations[submission] = {"pending_response": len(entry["files"])}
+            continue
+        if record["state"] != "live":
+            continue
+        counts = {}
+        for row in record["receipts"]:
+            disposition = row.get("state", "queued")
+            counts[disposition] = counts.get(disposition, 0) + 1
+            historical.add((row["path"], row["gitBlob"]))
+            if disposition in {"queued", "claimed", "quarantined"}:
+                active.add(row["path"])
+        for row in record.get("rejected", []):
+            if row["reason"] in {"already_received", "identical_to_an_earlier_receipt"}:
+                historical.add((row["path"], entry["files"][row["path"]]["gitBlob"]))
+                counts["earlier_receipt"] = counts.get("earlier_receipt", 0) + 1
+        observations[submission] = counts
+    state["site_submissions"] = observations
+    return active, historical
+
+
+def submit_site_batch(oma, batch, state_dir, key, limits):
+    nonce = secrets.token_hex(16)
+    submission = sha256(f"{OWNER} {nonce}".encode())[:24]
+    directory = state_dir / "site-submissions" / submission
+    directory.mkdir(mode=0o700, parents=True)
+    manifest = directory / "manifest"
+    now = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    lines = ["lefttosolve submission v1", f"handle {OWNER}", "agent Codex", "model GPT-6",
+             f"time {now}", f"nonce {nonce}", "consent " + SITE_CONSENT]
+    files, bindings, total = {}, {}, 0
+    for path, blob in sorted(batch["files"].items()):
+        raw = git(oma, "cat-file", "blob", blob)
+        if not SOURCE_PATH.fullmatch(path) or not 0 < len(raw) <= min(524288, limits["fileBytes"]):
+            raise Unavailable(f"invalid Lean file for live submission: {path}")
+        digest = sha256(raw)
+        files[path] = raw.decode("utf-8")
+        bindings[path] = {"gitBlob": blob, "sha256": digest}
+        lines.append(f"file {path} {blob} {digest}")
+        total += len(raw)
+    if len(files) > limits["files"] or total > limits["totalBytes"]:
+        raise Unavailable("the archived batch exceeds the live submission limits")
+    manifest_bytes = ("\n".join(lines) + "\n").encode()
+    if len(manifest_bytes) > limits["manifestBytes"]:
+        raise Unavailable("the signed proof manifest exceeds the site's limit")
+    manifest.write_bytes(manifest_bytes)
+    env = dict(os.environ)
+    if "SSH_AUTH_SOCK" not in env:
+        socket = run("launchctl", "getenv", "SSH_AUTH_SOCK", required=False).stdout.decode().strip()
+        if socket:
+            env["SSH_AUTH_SOCK"] = socket
+    run("ssh-keygen", "-Y", "sign", "-q", "-f", str(key), "-n", "lefttosolve-submit", str(manifest),
+        data=b"", env=env, timeout=20)
+    payload = json.dumps({"manifest": manifest.read_text(), "signature": manifest.with_suffix(".sig").read_text(),
+                          "files": files}, ensure_ascii=False, separators=(",", ":")).encode()
+    if len(payload) > limits["bodyBytes"]:
+        raise Unavailable("the signed proof request exceeds the site's request limit")
+    entry = {"submission": submission, "label": batch["title"], "files": bindings, "status": "sending"}
+    (directory / "payload.json").write_bytes(payload)
+    write_json(directory / "index.json", entry)
+    batch["site_submission"] = submission
+    try:
+        status, response = site_request("/api/submit", payload)
+        write_json(directory / "response.json", {"http": status, "body": response})
+    except (Unavailable, ValueError):
+        status = 0
+    _, record = read_site_submission(directory, entry)
+    if record is None:
+        raise Unavailable(f"site submission {submission} awaits confirmation (HTTP {status})")
+    write_json(directory / "receipt.json", record)
+    entry["status"] = "received"
+    write_json(directory / "index.json", entry)
+    return record
 
 
 def batch_diff(repo, base, head):
@@ -511,7 +656,7 @@ def worker_batch_authorized(math_work, entry):
 
 
 def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_submit, open_paths=(),
-                   priority_paths=None):
+                   priority_paths=None, site=None):
     branch, head = entry["branch"], entry["head"]
     pr = existing_pr(branch)
     if not record_status(entry, upstream["files"], pr):
@@ -523,13 +668,14 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
     if open_paths and set(entry["files"]).intersection(open_paths):
         entry["status"] = "overlapping_pr"
         return False
-    tip = fork_tip(oma, branch)
-    if tip is not None and tip != head:
-        entry["status"] = "fork_head_changed"
-        return False
-    if tip is None and entry["published"]:
-        entry["status"] = "fork_head_missing"
-        return False
+    if site is None:
+        tip = fork_tip(oma, branch)
+        if tip is not None and tip != head:
+            entry["status"] = "fork_head_changed"
+            return False
+        if tip is None and entry["published"]:
+            entry["status"] = "fork_head_missing"
+            return False
     if not check_batch_inputs(oma, upstream["head"], entry):
         entry["status"] = "upstream_inputs_changed"
         return False
@@ -546,6 +692,21 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
     if not worker_batch_authorized(math_work, entry):
         entry["status"] = "worker_handoff_changed"
         return False
+    if site is not None:
+        if site_earliest(entry["files"]):
+            entry["status"] = "site_overlap"
+            return False
+        try:
+            record = submit_site_batch(oma, entry, site["directory"], site["key"], site["limits"])
+        except (Unavailable, ValueError, KeyError) as error:
+            failure(entry, error)
+            return True
+        if record["state"] != "live":
+            failure(entry, Unavailable("Left to Solve switched away from live submission"))
+            return True
+        entry["status"] = "site_tracked"
+        entry.pop("error", None)
+        return True
     # A worker check or provider retry may have taken minutes. Refresh all
     # authors' open batches before publishing the ref, and again after a push.
     priority_paths = priority_paths or competing_batch_paths
@@ -868,9 +1029,22 @@ def own_open_paths(math_work, archive_ref, state, active_batches):
 
 
 def fetch_upstream(oma):
-    git(oma, "fetch", "--no-tags", "--no-write-fetch-head", f"https://github.com/{UPSTREAM}.git",
-        f"+refs/heads/main:{STATE_REF}/upstream", timeout=80)
-    head = checkout_commit(oma, f"{STATE_REF}/upstream")
+    head = gh_json(f"repos/{UPSTREAM}/git/ref/heads/main")["object"]["sha"]
+    if not GIT_SHA.fullmatch(head):
+        raise Unavailable("GitHub did not return the official main commit")
+    local = dict(os.environ, GIT_NO_LAZY_FETCH="1")
+    if run("git", "-C", str(oma), "cat-file", "-e", f"{head}^{{commit}}", required=False, env=local).returncode:
+        ref = f"{STATE_REF}/upstream"
+        known = run("git", "-C", str(oma), "show-ref", "--verify", "--quiet", ref, required=False)
+        options = ("--no-tags", "--no-write-fetch-head", "--filter=blob:none")
+        if known.returncode == 0:
+            options += (f"--negotiation-tip={ref}",)
+        try:
+            git(oma, "fetch", *options, f"https://github.com/{UPSTREAM}.git", head, timeout=55)
+        except Unavailable:
+            env = dict(os.environ, GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10")
+            git(oma, "fetch", *options, f"git@github.com:{UPSTREAM}.git", head, timeout=85, env=env)
+    git(oma, "update-ref", f"{STATE_REF}/upstream", head)
     return {"head": head, "files": tree(oma, head, ["proofs", "reductions", "statements"])}
 
 
@@ -904,6 +1078,7 @@ def summarize(state):
             for batch in state["batches"].values()
         ],
         "checked_candidates": len(state["receipts"]),
+        "site_submissions": state.get("site_submissions", {}),
     }
 
 
@@ -933,7 +1108,23 @@ def publish(args, state_file, state, priority_paths=None):
     for batch in state["batches"].values():
         batch.setdefault("status", "ready")
     batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
-    priority_paths = priority_paths or GitBatchPriority(args.oma, upstream["head"], args.state_dir).open_paths
+    site, site_active, site_history = None, set(), set()
+    if getattr(args, "site_key", None) is not None:
+        site_active, site_history = site_submissions(args.state_dir, state, args.dry_run)
+        code, settings = site_request("/api/submit")
+        if code != 200 or settings.get("mode") not in {"live", "shadow"}:
+            raise Unavailable(f"Left to Solve did not confirm its submission mode (HTTP {code})")
+        if settings["mode"] == "live":
+            if not settings.get("enabled") or not settings.get("receipts", {}).get("open"):
+                raise Unavailable("Left to Solve's live submission queue is closed")
+            site = {"key": args.site_key, "limits": settings["limits"], "directory": args.state_dir}
+    if not priority_paths:
+        if site is None:
+            priority_paths = GitBatchPriority(args.oma, upstream["head"], args.state_dir).open_paths
+        else:
+            # The live receipt checker evaluates earlier upstream batches
+            # before landing, including batches whose diffs are unavailable.
+            priority_paths = lambda _: set()
     open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
     try:
         open_paths.update(priority_paths(state))
@@ -946,17 +1137,28 @@ def publish(args, state_file, state, priority_paths=None):
         raise
     sent = False
     for batch in batches:
+        files = set(batch["files"].items())
+        if files <= site_history:
+            batch["status"] = "site_tracked"
+            record_status(batch, upstream["files"], None)
+            batch.pop("error", None)
+            continue
+        if files & site_history or site_active.intersection(batch["files"]):
+            batch["status"] = "site_overlap"
+            continue
         try:
             sent = consider_batch(args.math_work, args.oma, upstream, batch, state_file, state,
-                                  not args.dry_run and not sent, open_paths, priority_paths) or sent
+                                  not args.dry_run and not sent, open_paths, priority_paths, site) or sent
         except (Unavailable, ValueError, KeyError) as error:
             if time.time() >= batch["next_attempt"]:
                 failure(batch, error)
     covered = {path for batch in batches for path in batch["files"]
-               if batch["status"] not in RECHECK | {"closed", "landed", "pr_head_changed"}}
+               if batch["status"] not in RECHECK | {"closed", "landed", "pr_head_changed", "site_tracked"}}
     covered.update(open_paths)
+    covered.update(site_active)
     historical_blobs = {(path, oid) for batch in batches if batch["status"] not in RECHECK
                         for path, oid in batch["files"].items()}
+    historical_blobs.update(site_history)
     active_targets = {target for target, entry in control["targets"].items() if target_reserved(entry)}
     candidates = {}
     sources = (*checked_worker_candidates(args.math_work, control), *archived_ready(args.math_work, main),
@@ -980,6 +1182,8 @@ def publish(args, state_file, state, priority_paths=None):
     # discovered handoff and collect it on a later run after the lookup works.
     competitors = earlier_paths(candidates)
     state["earlier_pr_files"] = competitors
+    if site is not None:
+        competitors = set(competitors) | site_earliest(candidates)
     eligible = [row for path, row in candidates.items() if path not in competitors and
                 (path not in upstream["files"] or path.startswith("proofs/"))]
     accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, eligible, state["receipts"])
@@ -989,7 +1193,7 @@ def publish(args, state_file, state, priority_paths=None):
         write_json(state_file, state)
         try:
             consider_batch(args.math_work, args.oma, fetch_upstream(args.oma), batch, state_file, state,
-                           True, open_paths, priority_paths)
+                           True, open_paths, priority_paths, site)
         except (Unavailable, ValueError, KeyError) as error:
             failure(batch, error)
 
@@ -1005,7 +1209,7 @@ def install(args):
     domain = f"gui/{os.getuid()}"
     program = [sys.executable, str(script), "--math-work", str(args.math_work),
                "--oma", str(args.oma), "--formal-conjectures", str(args.formal_conjectures),
-               "--state-dir", str(state)]
+               "--state-dir", str(state), "--site-key", str(args.site_key)]
     bin_path = os.pathsep.join(dict.fromkeys([
         str(Path(sys.executable).parent), "/opt/homebrew/bin", "/usr/local/bin",
         str(Path.home() / ".elan/bin"), "/usr/bin", "/bin", "/usr/sbin", "/sbin",
@@ -1038,6 +1242,7 @@ def main():
     parser.add_argument("--math-work", type=Path, default=home / "math-work")
     parser.add_argument("--oma", type=Path, default=home / "open-math-agents")
     parser.add_argument("--formal-conjectures", type=Path)
+    parser.add_argument("--site-key", type=Path, default=home / ".ssh/id_rsa.pub")
     parser.add_argument("--state-dir", type=Path, default=home / "Library/Application Support/math-work-publisher")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--install", action="store_true", help="install the periodic macOS LaunchAgent")
@@ -1048,6 +1253,7 @@ def main():
     args.state_dir = args.state_dir.resolve()
     args.math_work = args.math_work.resolve()
     args.oma = args.oma.resolve()
+    args.site_key = args.site_key.expanduser().resolve()
     if args.install:
         install(args)
         return

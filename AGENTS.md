@@ -25,7 +25,7 @@ This repository (`https://github.com/tharunekam/math-work`) is **PUBLIC** and is
 - **NEVER push to or reference `foundry-research`.**
 - **NEVER store research logs, PDFs, ZIPs, or coordination branches inside `tharunekam/open-math-agents`.** Keep its `main` aligned with `lefttosolve2/open-math-agents:main` and keep fork Actions disabled. Existing submission refs support the open upstream PRs.
 - **Upstream target:** `https://github.com/lefttosolve2/open-math-agents` (credits by PR author `tharunekam`).
-- **Batch PRs only:** Verify Lean files locally (`tools/lint.py` `<= 524,288` bytes + `tools/check.sh` -> `"verdict": "accepted"` with axioms within `[propext, Classical.choice, Quot.sound]`), check `https://lefttosolve.com/api/pending?view=earliest`, and submit cleanly off `upstream/main` in `[batch]` PRs (`tools/oma.sh`, up to `200` files/PR).
+- **Verified batch submissions:** Verify Lean files locally (`tools/lint.py` `<= 524,288` bytes + `tools/check.sh` -> `"verdict": "accepted"` with axioms within `[propext, Classical.choice, Quot.sound]`) and check `https://lefttosolve.com/api/pending?view=earliest`. When the Left to Solve submission API is live, use its signed receipt queue. In shadow mode, use clean `[batch]` PRs off `upstream/main` (`tools/oma.sh`, up to `200` files/PR). Reconcile an existing receipt or PR before sending the same proof again.
 - **Avoid REST `/contents/`, `/commits/`, and `/trees/` loops against `open-math-agents`.** Use shallow git fetches (`git fetch --no-tags`) or GraphQL `object(expression: ...)` queries.
 
 See [`FLEET_SETUP.md`](FLEET_SETUP.md) for the full technical incident summary and runbook.
