@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-03 14:06:21 UTC",
+  "worker": "w10",
+  "target": "mo-341854",
+  "scope": "Read-only supporting audit; no lease, worker STATE, control, PR, or submission mutation",
+  "source_worker_commit": "a0f6c1a91dc27e7e7888e11acb5b2195504392a8",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "canonical_snapshot": "758745870260c8ad771ed6e84ecd581d6f545290",
+  "canonical_proof_present": false,
+  "submission": {
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+    "branch": "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
+    "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+    "parent_sha": "5a687ee8957964c75e9cfa15f7cb806b75f10a30",
+    "state": "open",
+    "merged": false,
+    "proof_path": "proofs/mo-341854.lean",
+    "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+    "proof_git_blob": "27be221169753ea9af86f3c5033851d19e3ec38a",
+    "proof_bytes": 41359,
+    "verified_parent_diff": {
+      "changed_files": 1,
+      "additions": 901,
+      "deletions": 0,
+      "files": [
+        "proofs/mo-341854.lean"
+      ]
+    },
+    "api_discrepancy": {
+      "changed_files": 0,
+      "additions": 0,
+      "mergeable": null,
+      "mergeable_state": "unknown",
+      "files_tool": "internal_error",
+      "conclusion": "The API reports zero changed files with unknown mergeability; the original parent-to-submission Git diff adds one file. These use different comparison bases. Current-main merge-base ancestry and the three-dot PR diff were not established from the shallow snapshot, so the API count is not diagnosed as erroneous and the old oversized-diff concern remains unresolved."
+    },
+    "current_main_diff_boundary": {
+      "canonical_snapshot": "758745870260c8ad771ed6e84ecd581d6f545290",
+      "original_parent": "5a687ee8957964c75e9cfa15f7cb806b75f10a30",
+      "local_repository_is_shallow": true,
+      "reachable_main_commits": 1,
+      "merge_base_result": "No merge base returned in available shallow graph; inconclusive, not evidence of unrelated histories.",
+      "remote_comparison_attempt": {
+        "repository": "lefttosolve2/open-math-agents",
+        "base": "5a687ee8957964c75e9cfa15f7cb806b75f10a30",
+        "head": "758745870260c8ad771ed6e84ecd581d6f545290",
+        "result": "ReadTimeout"
+      },
+      "current_main_three_dot_diff_verified": false,
+      "source_branch_repair_justified": false,
+      "oversized_diff_note_source": "https://github.com/tharunekam/math-work/blob/a0f6c1a91dc27e7e7888e11acb5b2195504392a8/research/math-fleet/workers/w10/STATE.json",
+      "oversized_diff_note_field": "latest_20261203T1333Z_audit.existing_pr_audit.next"
+    }
+  },
+  "original_verification": {
+    "verdict": "accepted",
+    "checker_revision": "5a687ee8957964c75e9cfa15f7cb806b75f10a30",
+    "proof_hash_matches_receipt": true,
+    "raw_verdict_hash_matches_receipt": true,
+    "raw_verdict_sha256": "dfaf6ad89340d45b619ca1c7719fdc59dede0baa31d9498920c67e157161f3a6",
+    "independent_review_hash_matches_proof": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "current_check_needed": {
+    "registered_statement_unchanged": true,
+    "changed_checker_inputs": [
+      "tools/check.sh",
+      "tools/lint.py",
+      "tools/oma_audit.lean"
+    ],
+    "current_official_recheck_performed": false,
+    "scope": "This support audit did not execute Lean or the official checker; a separately tasked verifier may add a new receipt."
+  },
+  "hosted_status": {
+    "exact_head_check_proof_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46798692079",
+    "conclusion": "skipped",
+    "reason_source": "https://github.com/lefttosolve2/open-math-agents/blob/758745870260c8ad771ed6e84ecd581d6f545290/.github/workflows/check-proof.yml",
+    "explanation": "[batch] titles are deliberately excluded from the single-file check-proof job; batch-pr performs file-by-file checks and records an eventual PR comment.",
+    "commit_statuses": [],
+    "pr_comments": [],
+    "submitted_reviews": [],
+    "latest_observed_batch_loop": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47100791345",
+    "latest_observed_batch_loop_status": "in_progress",
+    "previous_completed_shard_log": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47061717558/job/144099543786",
+    "exact_target_occurrences_in_previous_completed_shard_log": 0,
+    "canonical_acceptance_confirmed": false
+  },
+  "priority_lookup": {
+    "url": "https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2Fmo-341854.lean&by=tharunekam",
+    "response": {
+      "asOf": "2026-12-03T13:30:59.072Z",
+      "earliest": {}
+    },
+    "limitation": "The empty site index is not evidence that the already-existing own PR is absent or that unpublished/uncached competition does not exist."
+  },
+  "current_control_observed_by_parent": {
+    "revision": 1247,
+    "stage": "submitted",
+    "publish_intent_state": "reconciled_existing",
+    "active_worker_run": "w10-180210011b6a-20261203-prize-root",
+    "worker_generation": 14,
+    "target_generation": 2
+  },
+  "next_actions": [
+    "Keep tracking existing PR177886 and its unchanged head; no duplicate PR or independent publisher handoff.",
+    "Complete a fresh official checker run against current canonical inputs and attach that new receipt separately from the original.",
+    "Preserve the current active worker and target leases; this support audit did not acquire or release them.",
+    "Observe accepted only after an official batch verdict for these exact bytes and upstream merge evidence."
+  ]
+}
