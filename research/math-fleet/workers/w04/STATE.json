@@ -4,7 +4,7 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T11:39:52Z",
+  "updated_at": "2026-12-03T11:48:32Z",
   "status": "a242879_H1_official_checker_accepted_upstream_publication_pending",
   "active_run": {
     "worker": "w04",
@@ -198,11 +198,11 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Finalize the exact-source CLI publication packet and immutable accepted receipts, record official_checked in CONTROL, complete fresh collision checks, then publish the exact checked commit through a fenced [batch] PR. GitHub fork writes remain unavailable in this session; preserve full original attribution and do not claim upstream completion.",
+  "next_action": "Transfer the archived exact checked commit through the authenticated CLI publisher using the custom PR body and a fresh fenced publication intent, reconcile refs/PRs after timeouts, and record actual upstream per-file acceptance and canonical landing. Local official verification is complete; upstream submission and merge remain outstanding.",
   "publication_route": {
-    "status": "checked_solution_pending_exact_head_transfer_and_upstream_PR",
+    "status": "exact_checked_CLI_packet_complete_pending_authenticated_publication",
     "preferred": "worker-owned clean canonical-base fork branch and custom batch PR",
-    "reason": "Current stock publisher omits required Model metadata and visible source PR reference; no publisher-ready marker or target release.",
+    "reason": "This session has not successfully written the fork and its CLI is unauthenticated. The current generic central publisher omits required Model metadata. The complete manual packet preserves original PR provenance, exact checked commit, and the custom PR body.",
     "review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-publication-contract-review.json",
     "no_publication_intent_yet": true,
     "no_fork_branch_yet": true,
@@ -248,6 +248,30 @@
       "canonical_file_absent": true,
       "report_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-open-batch-path-review-1133.json",
       "ledger_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-open-batch-path-ledger-1133.json.gz"
+    },
+    "cli_handoff": {
+      "path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/cli-handoff",
+      "manifest_sha256": "ed1b593bf3c7babb9ca79d9b9fa8881d8f0ddd63fe07c56ff60c093ff14154ca",
+      "file_count": 12,
+      "source_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
+      "checked_commit": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
+      "canonical_parent": "39fbfc5d06b11b30d423c117e3f2e6d48a82bce6",
+      "restore_helper_sha256": "161beec09f82f90b86e0772ed3843a5946a1d142d06341f64a8cc56883d8fccb",
+      "custom_pr_body": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/cli-handoff/PR_BODY.md",
+      "automatic_publisher_ready_marker": false,
+      "publication_intent_created": false,
+      "upstream_pr": null,
+      "canonical_upstream_merged": false
+    },
+    "current_route_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-publication-route-1140.json",
+    "exact_branch_pr_lookup": {
+      "observed_at": "2026-12-03 11:43:09 UTC",
+      "repository": "lefttosolve2/open-math-agents",
+      "base": "main",
+      "head": "tharunekam:math-fleet/proof/9d6f29e438d0714488b658be9f720f95b53e64aaea590bd57417964c0e91150d",
+      "state": "all",
+      "matching_prs": 0,
+      "source": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-publication-route-1140.json"
     }
   },
   "refactoring": {
@@ -277,7 +301,7 @@
       "direct_witness_leaf_typecheck_seconds": 0.834,
       "independent_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-matched-pilot-independent-terminal-review.json"
     },
-    "alternative": "A proven factorial/gcd primality criterion is being reviewed as a fallback; no Lean acceptance yet."
+    "alternative": "Archived factorial/gcd alternative passed mathematical and static review only; not selected because the direct split15 proof passed full official verification."
   },
   "alternative_candidates": [
     {
@@ -291,7 +315,7 @@
       "kernel_checked": false,
       "official_checked": false,
       "selected_for_current_full_check": false,
-      "reason_reserved": "The simpler direct split candidate passed its pilot and is already undergoing full official verification."
+      "reason_reserved": "The direct split15 candidate passed full official verification; no further alternative compilation is needed for this target."
     }
   ],
   "control_official_checked_commit": "9a90b8053a5053f8b22e399e4c47c2b0593b8af7"
