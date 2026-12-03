@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T10:24:58Z",
-      "op": "take",
-      "revision": 1114,
-      "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
-      "target": "mo-515077",
-      "worker": "w03"
-    },
-    {
       "at": "2026-12-03T10:26:01.415417Z",
       "op": "heartbeat",
       "revision": 1115,
@@ -815,9 +807,17 @@
       "run_id": "w05-20261203-254f0766-brave-finish",
       "target": "mo-489584",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-03T13:37:17Z",
+      "op": "record",
+      "revision": 1214,
+      "run_id": "w01-20261203-9b970b7031c0-brave",
+      "target": "oeis-a187142.R1.H1",
+      "worker": "w01"
     }
   ],
-  "revision": 1213,
+  "revision": 1214,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4428,15 +4428,18 @@
           },
           "publication": {
             "canonical_pr": null,
-            "publisher_ready": false,
-            "reason": "Current automatic publisher may miss other-author open batch files; w08 owns correction. Preserve accepted proof while coordinating safe isolated or fixed publisher route.",
-            "status": "held_for_safe_publisher"
+            "marker_commit": "306aced90652e638a070908ebe7e1c0469c1182a",
+            "marker_ref": "https://github.com/tharunekam/math-work/blob/306aced90652e638a070908ebe7e1c0469c1182a/research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142/publisher-ready.json",
+            "publisher_ready": true,
+            "reason": "Current PR30 manifest migration rejects both older unsafe publishers before publication; independent replay passed. Existing coordinated publisher owns intake after target release. A162657 remains in its existing archive intake.",
+            "source_checker_execution": "47065378361 at research source20d5767835e385ccebc3058a6dff796a5099135d",
+            "status": "publisher_handoff_marked"
           },
           "scope": "Finite registered reduction step OMA.R_oeis_a187142_R1.H1, covering indices 2 through 13."
         },
         "owner": "w01",
         "stage": "official_checked",
-        "updated_at": "2026-12-03T08:27:39Z"
+        "updated_at": "2026-12-03T13:37:17Z"
       }
     },
     "oeis-a202941": {
@@ -6958,7 +6961,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T13:36:51.899407Z",
+  "updated_at": "2026-12-03T13:37:17Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
