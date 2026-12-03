@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T09:14:00Z",
-  "status": "official_checked_publication_handoff_preparing",
+  "updated_at": "2026-12-03T09:20:00Z",
+  "status": "official_checked_publisher_handoff_prepared",
   "active_run": "w07-20261203-54d670a7-a265733-finish",
   "active_target": "oeis-a265733.R1.H1",
   "control_branch": "math-fleet-control",
@@ -35,14 +35,15 @@
     "verdict": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/verdict.json",
     "receipt": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/checker-receipt.json",
     "independent_review": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/review/final-binding.json",
-    "scope": "Registered finite H1, every 4 <= n < 720. Unbounded H2 and parent root remain separate."
+    "scope": "Registered finite H1, every 4 <= n < 720. Unbounded H2 and parent root remain separate.",
+    "control_record_commit": "8cdeca7540a1225cddd559406cbbf5044ebb2d09"
   },
   "next_action": "Record official_checked with immutable accepted receipt and independent review; create publisher-ready marker and release exact target under current fences. Monitor the authenticated publisher through upstream PR and merge while continuing the next disjoint exact target.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/progress.json",
   "ownership_fence": {
     "worker_generation": 16,
     "target_generation": 1,
-    "control_head": "f5c595fe882c6a7cfa350f5f7e863102fa2bab5c"
+    "control_head": "8cdeca7540a1225cddd559406cbbf5044ebb2d09"
   },
   "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
   "prior_official_checked_handoff": {
@@ -72,5 +73,13 @@
     "target": "oeis-a087597",
     "progress": "research/math-fleet/workers/w07/runs/20261203T0739Z-a087597-594793f51e18/progress.json",
     "snapshot": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/prior-worker-state.json"
+  },
+  "publisher_handoff": {
+    "target": "oeis-a265733.R1.H1",
+    "marker": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/publisher-ready.json",
+    "receipt_commit": "be089268bc42ea7721a1e0ad97f09f7ff6f5fa38",
+    "official_record_commit": "8cdeca7540a1225cddd559406cbbf5044ebb2d09",
+    "transfer": "marker written; guarded target release is next",
+    "upstream_merged": false
   }
 }
