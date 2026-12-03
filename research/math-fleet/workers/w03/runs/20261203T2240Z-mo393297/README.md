@@ -1,4 +1,6 @@
-# MO393297: complete checked smooth counterexample
+# MO393297: checked alternative proof; prior solution discovered
+
+**Publication status: withdrawn as a duplicate whole-problem solution.** The final PR-timeline audit found an earlier complete counterexample in [AndrewG179’s batchPR173392](https://github.com/lefttosolve2/open-math-agents/pull/173392). See [prior-work correction](PRIOR_WORK_CORRECTION.json) and the [independent overlap review](earlier-batch-audit/review/REVIEW.md). The statement has not landed, but a prior unmerged solution still counts as prior work. Our independently written implementation remains valid and available as supporting evidence. No new solution, proof PR, merge or prize is claimed.
 
 The entire proposed counterexample statement has been proved in Lean 4.33.1.
 The unmodified project checker returned **accepted**, and an independent review
@@ -56,7 +58,9 @@ The proposed statement and the scalar counterexample direction are due to
 complete formal proof, and the verification packet. The proposed statement is
 included here as an immutable research dependency with its original credit.
 
-Publication is proof-only, after the original author's statement is admitted.
+The prior publication plan below is superseded by the duplicate-work correction. It must not be acted on automatically. A separate, explicitly coordinated maintenance contribution would need to be agreed first.
+
+The former plan was proof-only publication after the original author's statement was admitted.
 The publisher must read the admitted statement from current canonical `main`,
 check its exact type and bytes, recheck this proof, and respect any earlier
 filing. Then it can create a clean branch from `lefttosolve2/open-math-agents:main`,

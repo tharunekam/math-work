@@ -1,0 +1,142 @@
+{
+  "decision": "No candidate recommended; no claim or publication.",
+  "completed": "2026-12-03T23:14:51.199001+00:00",
+  "scope": "Read-only bounded w03 discrete scout. The baseline filter is an index, not a certificate of open status.",
+  "baseline": {
+    "canonical": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+    "statement_basenames": 35312,
+    "proof_basenames": 37923,
+    "reduction_basenames": 20702,
+    "exact_name_filter": "statement basename without same-name proof or reduction; SHA256(UTF8(full root id)) modulo 10 = 2",
+    "result_count": 1541,
+    "by_id_prefix": {
+      "aist": 1,
+      "arxiv": 156,
+      "burdzy": 2,
+      "erdos": 9,
+      "mo": 634,
+      "mse": 21,
+      "oeis": 668,
+      "opg": 19,
+      "wp": 25,
+      "wpc": 6
+    },
+    "inventory_ids_sha256": "d941879c40f085770d5cff524c141c406093022ea9328c12b9c2c6aba96878d8",
+    "explicit_inherited_exclusions": [
+      "next-root-scout/EXCLUSION_RECEIPT.json",
+      "finite-root-scout/SCOUT_RECEIPT.json",
+      "matrix-root-scout/SCOUT_RECEIPT.json",
+      "three-unformalized-scout/SELECTION_RECEIPT.json",
+      "cash-prize-scout/CASH_SCOUT_RECEIPT.json"
+    ],
+    "prior_scout_receipts": [
+      {
+        "file": "next-root-scout/EXCLUSION_RECEIPT.json",
+        "sha256": "3632a48e61a39e147fcc76ef9adb5df7b36d067e37ac30cda60a001b16a0d4c8"
+      },
+      {
+        "file": "finite-root-scout/SCOUT_RECEIPT.json",
+        "sha256": "a0c0f04377959c16fefc0875bb43371a9f8480579503174f8a4049362e236fdc"
+      },
+      {
+        "file": "matrix-root-scout/SCOUT_RECEIPT.json",
+        "sha256": "d4c389e297619b23d3244827dd3ac3fc42de46cba65e595c093f01e3abfee6e3"
+      },
+      {
+        "file": "three-unformalized-scout/SELECTION_RECEIPT.json",
+        "sha256": "a0e80748ef390962b563b2010427df671a9c7b168b68cf1d137e2b96b47bdec8"
+      },
+      {
+        "file": "cash-prize-scout/CASH_SCOUT_RECEIPT.json",
+        "sha256": "132eb7cc4d02d9289aed8ff5c0b2e82034766c537e7531951a6f188137db2561"
+      }
+    ]
+  },
+  "discrete_mo_prefilter_count": 145,
+  "live_evidence": "LIVE_EVIDENCE.json",
+  "scope_qualifications": [
+    "An observed full-proof filing suffices for this bounded scout to discard a root even when independent file pagination is unavailable. Separate PRs with explicit paths corroborate all three.",
+    "Bulk public pending returned HTTP 403; signed receipt and public owner absence are not asserted. GitHub contents reads for the three MathOverflow examples returned 429. No rate-limited or refused request was retried.",
+    "A local canonical snapshot can establish the historical root path only. No present-day filing eligibility or proof closure follows from absence in that snapshot."
+  ],
+  "new_mathoverflow_rejections": [
+    {
+      "id": "mo-389251",
+      "source": "https://mathoverflow.net/questions/389251/find-a-collection-of-values-of-polynomial",
+      "ordinary_observation": "For z=e^{i}, rewrite z^(jk) using (j²+k²−(j−k)²)/2. A single padded convolution evaluates all n geometric-progression points in O(n log n) arithmetic operations.",
+      "existing_proof_prs": [
+        185475,
+        185856
+      ]
+    },
+    {
+      "id": "mo-477522",
+      "source": "https://mathoverflow.net/questions/477522/polynomial-fx-has-positive-coefficients-and-only-real-roots-how-many-polyno",
+      "ordinary_observation": "Counts depend on coefficients even in degree three. The cubic (x+1)^3 has both consecutive three-term truncations with negative discriminant. For (x+1)^2(x+16), the upper truncation has positive discriminant and the lower one has negative discriminant. Every nonzero real-rooted positive-coefficient truncation has contiguous support, so this changes the count. The primary page already discusses this support restriction.",
+      "existing_proof_prs": [
+        176050,
+        185575
+      ]
+    },
+    {
+      "id": "mo-504530",
+      "source": "https://mathoverflow.net/questions/504530/an-explicit-easily-computable-and-invertible-mapping-between-permutations",
+      "ordinary_observation": "The source explicitly seeks efficient decoding with the selected order preserved. Plain existence of a matching is insufficient. Earlier full proof PRs identify the exact proof path.",
+      "existing_proof_prs": [
+        186761,
+        185621
+      ]
+    }
+  ],
+  "oeis_mathematical_exclusions": [
+    {
+      "id": "oeis-a099617",
+      "canonical_statement_git_blob": "a3c804376548d5b74c153d07bf5b1e8b2413622b",
+      "sha256": "374e52166fbe908efb3d8ba3b362acb278cd2487d2dda00b56ab148cc60167bb",
+      "canonical_theorem_text": "∀ n : ℕ,\n      ∃ q₁ q₂ : ℚ,\n        (q₁ : ℝ) = iteratedDeriv (n + 1) secPlusTan 0 / ((n + 1).factorial : ℝ) ∧\n        (q₂ : ℝ) = iteratedDeriv n invOnePlusSin 0 / (n.factorial : ℝ) ∧\n        q₁.den = (n + 1) * q₂.den",
+      "reason": "The derivative identity gives q₂ = (−1)^n (n+1) q₁. Equality of the registered positive denominators further requires n+1 to divide q₁.den. The analytic identity alone leaves that arithmetic obligation. The full target uses the sign-corrected positive-denominator convention, and reduction #155711 already eliminates the analytic part.",
+      "source": "https://oeis.org/A099617"
+    },
+    {
+      "id": "oeis-a096369",
+      "canonical_statement_git_blob": "6e6d9641ecba92ebb84eba1828d77383a512cab4",
+      "sha256": "bbfa97a662285e430c8f1f07f0646183842cf2e9f5695602bdce793e69ef473b",
+      "canonical_theorem_text": "∀ n k : ℕ, 1 < n → k < n → 0 < T n k",
+      "reason": "Bertrand gives some prime in the dyadic range, proving the leading-bit case; primality gives the low-bit case. Neither controls every intermediate bit. The preexisting reduction batch is #183432. No general proof for the interior positions was established.",
+      "source": "https://oeis.org/A096369"
+    },
+    {
+      "id": "oeis-a192993",
+      "canonical_statement_git_blob": "9f33406280d36fb705ff2e4cb78ef41a5d3cae38",
+      "sha256": "db539bf8dcfaa04eb97db9d65572535327b211d72c555aa1ea0bfe29e2d4f457",
+      "canonical_theorem_text": "∀ n : ℕ, 1 ≤ n →\n    Nat.nth (fun N => 1 < ways N) (n - 1) = Nat.nth (fun N => ways N = 2) (n - 1)",
+      "reason": "Equality of the ordered enumerations requires ruling out a third valid split or producing a genuine triple-split witness and showing the sequences differ. Two-split examples and bounded searches cannot do this. Reductions #80481 and #151665 already address the root.",
+      "source": "https://oeis.org/A192993"
+    },
+    {
+      "id": "oeis-a048670",
+      "canonical_statement_git_blob": "5b0636f01fc672e85ba34e1eb18301d622eed260",
+      "sha256": "09359ec3f6e2dffa41925b825269046384eb34a62cf8ff8969d47c49651a3e3c",
+      "canonical_theorem_text": "∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℝ in atTop,\n      Real.log x * Real.log (Real.log x) ^ (2 - ε) ≤ (M x : ℝ) ∧\n      (M x : ℝ) ≤ Real.log x * Real.log (Real.log x) ^ (2 + ε)",
+      "reason": "The source records both an old Jacobsthal conjecture and the Maier–Pomerance asymptotic conjecture. The published counterexample with 24 prime factors concerns the former, whereas the admitted main explicitly states the latter. The counterexample does not solve the admitted problem.",
+      "source": "https://oeis.org/A048670"
+    }
+  ],
+  "auxiliary_mse_rejections": [
+    {
+      "id": "mse-4848183",
+      "reason": "Published 12-segment construction leaves the lower bound; proof PR #80187 and revised statement #170460."
+    },
+    {
+      "id": "mse-4941096",
+      "reason": "Source response acknowledges counting a different second neighborhood. Existing reductions #57604 and #77796 do not give a full proof for arbitrary bandwidth."
+    },
+    {
+      "id": "mse-2689843",
+      "reason": "Nonzero denominators in the iteration x↦x−1/x from 2 do not imply unboundedness. Reduction #116456 and helper PRs #116744/#171865."
+    }
+  ],
+  "recommended_candidates": [],
+  "remote_writes": 0,
+  "claims": 0
+}
