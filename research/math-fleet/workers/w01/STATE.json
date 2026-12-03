@@ -4,23 +4,23 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w01",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T08:25:43Z",
-  "status": "a187142_official_checker_accepted_publication_preflight",
+  "updated_at": "2026-12-03T08:32:36Z",
+  "status": "two_exact_proofs_accepted_preparing_safe_publication",
   "active_run": {
     "run_id": "w01-20261203-9b970b7031c0-finish",
     "worker_generation": 17,
-    "target_generation": 1
+    "target_generation": 2
   },
-  "active_target": "oeis-a187142.R1.H1",
-  "current_run_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142",
-  "scope": "Known finite range 2 <= n <= 13 for A187142; full conjecture for n > 13 remains open.",
-  "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+  "active_target": "oeis-a162657.R1.H1.R1.H2",
+  "current_run_path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657",
+  "scope": "A162657 standard divisor-sum H2 identity; previous A187142 finite H1 n2..13 also officially accepted. Both parent conjectures remain open.",
+  "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
   "independent_source_review": "pass",
   "official_checked": true,
   "submitted": false,
   "canonical_acceptance": false,
   "previous_checkpoint": "archive/fleet-worker-checkpoints-20261203:research/math-fleet/workers/w01/STATE.json",
-  "next_action": "Record exact official_checked evidence through CAS. Hold publisher-ready marker until w08's all-author batch occupancy guard is deployed or an isolated coordinated publication route is verified. No canonical PR yet.",
+  "next_action": "Record A162657 official_checked with independently verified immutable source binding. Coordinate w08 publisher fix or isolated authorized CLI route; hold automatic markers until safe. Preserve actual upstream PR/merge when observed.",
   "exclusions": [
     "oeis-a261177.R1.H2: active other-session automation/publisher",
     "oeis-a172125.R1.H1: active other-session automation plus competitor185742",
@@ -34,28 +34,39 @@
     "oeis-a240545.R1.H1: hidden batch competitor185820",
     "oeis-a178916.R1.H1: existing desk DONE by manolosake"
   ],
-  "control_stage": "research",
-  "desk_claim": "confirmed lead; public PLAN note1066135; no teammates",
+  "control_stage": "kernel_checked",
+  "desk_claim": "A187142 lead claim remains maintained for publication tracking; DONE note1066499. Earlier A162657 desk lease was released and is not reused.",
   "completed_local": [
+    {
+      "target": "oeis-a187142.R1.H1",
+      "checker": "accepted",
+      "control_stage": "official_checked",
+      "archive_commit": "4f2e37951661707f02162df43ba415a8ec5ebcdc",
+      "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a187142",
+      "proof_sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+      "canonical_acceptance": false,
+      "publisher_ready": false,
+      "fleet_target_released": true
+    },
     {
       "target": "oeis-a162657.R1.H1.R1.H2",
       "checker": "accepted",
       "archive_commit": "41000a9c2701551d3ab88d98bcd2fc94eed293c5",
-      "path": "research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-a162657",
+      "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
       "canonical_acceptance": false,
-      "publisher_handoff": "CLI-PUBLISHER.md",
-      "status": "blocked before clean submission head"
+      "publisher_ready": false
     }
   ],
   "official_check": {
-    "source_head": "20d5767835e385ccebc3058a6dff796a5099135d",
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47065378361",
+    "source_head": "eb8791b11a73fd7e37911c1b324acb2b9ce4cdb3",
     "verdict": "accepted",
+    "receipt_archive": "41000a9c2701551d3ab88d98bcd2fc94eed293c5",
     "axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
-    ]
+    ],
+    "source_binding_review": "source-binding-review.json"
   },
   "publication": {
     "status": "accepted_source_handoff_preparation",
