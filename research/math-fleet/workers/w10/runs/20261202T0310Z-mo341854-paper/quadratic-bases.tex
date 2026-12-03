@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks,pdfauthor={Open Math Agents contributor tharunekam},pdftitle={Quadratic bases of matrix algebras from involutions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\M}{\mathrm M}
+\newcommand{\trn}{\mathsf T}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Span}{span}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Quadratic bases of matrix algebras\\[4pt] from involutions\par}
+\vspace{9pt}
+{\normalsize MathOverflow 341854 \enspace$\cdot$\enspace 2 December 2026\par}
+\end{center}
+\begin{abstract}
+For every pair of nonnegative integers satisfying $n^2=1+k(k+1)/2$, we construct $k$ complex involutions such that the identity, the involutions and one ordered product for each pair form a basis of $\M_n(\C)$. Each involution differs from the identity by a rank-one matrix. The proof reduces the product choices to Rado's independent transversal theorem, with the requisite rank bounds certified by coordinate matrix units. For $n=11$ we also give fifteen explicit rational symmetric involutions and verify the basis determinant modulo $65521$.
+\end{abstract}
+\section{The basis problem}
+The Pauli matrices give a basis of $\M_2(\C)$ from two involutions and their product, together with the identity. Five gamma matrices give the analogous construction in dimension four. Inspired by these examples, Alex Meiburg asked for fifteen such generators in dimension eleven and for a construction in all admissible dimensions~\cite{meiburg}. We write $[k]=\{1,\ldots,k\}$ and let an orientation of its pairs select either $(i,j)$ or $(j,i)$ for each unordered pair $\{i,j\}$.
+\begin{theorem}\label{thm:main}
+Suppose $n,k\ge 0$ are integers such that
+\begin{equation}\label{eq:count}
+ n^2=1+k+\binom{k}{2}=1+\frac{k(k+1)}{2}.
+\end{equation}
+There are matrices $M_1,\ldots,M_k\in\M_n(\C)$ with $M_i^2=I$ and an orientation $D$ such that the indexed family
+\begin{equation}\label{eq:basis}
+ I,\qquad (M_i)_{i\in[k]},\qquad (M_iM_j)_{(i,j)\in D}
+\end{equation}
+is a basis of $\M_n(\C)$.
+\end{theorem}
+Counting the elements of~\eqref{eq:basis} gives the necessary condition~\eqref{eq:count}. To prove sufficiency, we shall construct rank-one idempotents with the analogous basis property and then replace each idempotent $P_i$ by the reflection $I-2P_i$. The construction gives the orientations as part of the basis.
+
+For comparison, Rosenthal constructed $n$ matrices over any field whose $n^2$ ordered products span the full matrix algebra~\cite{rosenthal}. Longstaff gave families of zero-one matrices exhibiting related product bases~\cite{longstaff}. Here repeated letters contribute only the identity, since $M_i^2=I$, and each unordered pair contributes just one word. These constraints determine the count in~\eqref{eq:count}.
+
+\newpage
+\section{Independent representatives and an averaging lemma}
+We first recall the linear form of Rado's theorem~\cite{rado}, including its proof. For a collection of sets $C_i$ in a vector space and a subset $S$ of the index set, write $U(S)=\Span(\bigcup_{i\in S}C_i)$.
+\begin{lemma}\label{lem:rado}
+For a finite family of finite sets $C_i$ in a vector space, there are linearly independent representatives $c_i\in C_i$ if and only if $\dim U(S)\ge |S|$ for every subset $S$ of indices.
+\end{lemma}
+\begin{proof}
+Independent representatives give the dimension bounds. Conversely, induct on the number of sets. For zero sets the claim is immediate. For one set its span has positive dimension, so we may choose a nonzero member.
+
+Suppose that some nonempty proper subset $T$ is tight, meaning $\dim U(T)=|T|$. Induction gives independent representatives for $T$ which form a basis of $W=U(T)$. Pass the remaining sets to the quotient by $W$. For any set $S$ of remaining indices, the span of their images has dimension
+\[
+ \dim U(S\cup T)-\dim W\ \ge\ |S\cup T|-|T|=|S|.
+\]
+Induction in the quotient supplies representatives whose images are independent. In any relation among lifts and the representatives for $T$, passage to the quotient annihilates the coefficients of the lifts, and independence in $W$ annihilates the others.
+
+If no such tight $T$ exists, choose a nonzero $c_i\in C_i$ at one index $i$. Every nonempty subset $S$ of the other indices has $\dim U(S)\ge |S|+1$. Quotienting by the line spanned by $c_i$ costs at most one dimension. Apply induction to the remaining sets in that quotient and lift as before.
+\end{proof}
+
+The count~\eqref{eq:count} rules out $n=0$. For $n=1$ it gives $k=0$ and the identity is a basis. Henceforth $n\ge2$. Then $k\ge n$, since $k\le n-1$ would imply $n^2\le1+n(n-1)/2<n^2$.
+\begin{lemma}\label{lem:edges}
+For any collection $E$ of unordered pairs in $[k]$, some $n$-element subset $J\subseteq[k]$ contains both endpoints of at least $|E|/2$ pairs in $E$.
+\end{lemma}
+\begin{proof}
+A uniformly chosen $n$-subset contains a given pair with probability $n(n-1)/(k(k-1))$. Indeed its first endpoint is included with probability $n/k$ and then its second with probability $(n-1)/(k-1)$. From~\eqref{eq:count},
+\[
+ 2n(n-1)-k(k-1)=2(k+1-n)\ge0.
+\]
+The expected number of included pairs is therefore at least $|E|/2$. One of the subsets attains at least this expectation.
+\end{proof}
+
+\newpage
+\section{Local minors give one simultaneous choice of parameters}
+Introduce two lists of column vectors $v_i,w_i\in\C^n$ and a matrix $Q\in\M_n(\C)$, whose entries are free parameters. All transposes in the argument are ordinary transposes. At each index in~\eqref{eq:basis} we use the associated set of candidate matrices
+\begin{equation}\label{eq:options}
+ C_*=\{Q\},\quad C_i=\{v_iw_i^{\trn}\},\quad
+ C_{\{i,j\}}=\{v_iw_j^{\trn},\ v_jw_i^{\trn}\}.
+\end{equation}
+We will satisfy the dimension bounds of Lemma~\ref{lem:rado} for all subfamilies at one point of parameter space. First fix just one subfamily $S$. Write $e$ for its number of pair indices and $L$ for its other indices, so that $d=|S|=e+L\le n^2$.
+
+Apply Lemma~\ref{lem:edges} to its $e$ pairs, and let $J$ be the resulting $n$-subset. Index the standard coordinate vectors by the elements of $J$, and for $i\in J$ set $v_i=w_i$ equal to the corresponding coordinate vector. Each pair internal to $J$ now offers two distinct off-diagonal matrix units. Units belonging to different ordered pairs are distinct, so at least $e$ off-diagonal units are available. Retain any $e$ of them. Every selected singleton $i\in J$ contributes its own diagonal unit, different from all these units.
+
+For each selected singleton $i\notin J$, choose an unused cell $(a,b)$ and set $v_i$ and $w_i$ to the $a$th and $b$th coordinate vectors. This gives $v_iw_i^{\trn}=E_{ab}$. If $C_*$ is in $S$, take $Q$ to be a matrix unit at one further unused cell. We have selected $d$ distinct cells, which is possible since $d\le n^2$. Assign any values to the remaining parameters. The retained candidates are now $d$ distinct matrix units. The local rank argument may retain both orientations from the same pair. Lemma~\ref{lem:rado} asks for a rank bound on the \emph{union} within each subfamily, which permits this choice.
+
+Order these $d$ candidates and take their coordinate columns at the corresponding $d$ cells in the same order. The resulting square minor is the identity at this specialization. Keep its row and candidate indices fixed and denote its determinant polynomial by $f_S$. Thus $f_S$ is nonzero, including the empty subfamily for which $f_S=1$. Each $S$ may have its own coordinate specialization.
+
+To combine them, consider the polynomial
+\begin{equation}\label{eq:poly}
+ \left(\prod_S f_S\right)\det(Q)
+ \prod_{i,j\in[k]} w_i^{\trn}\adj(Q)v_j .
+\end{equation}
+Each contraction factor is nonzero as a polynomial, since it equals $1$ when $Q=I$ and all vectors equal the first coordinate vector. The determinant factor is also nonzero. There are finitely many factors, and the polynomial ring over $\C$ is an integral domain. Thus~\eqref{eq:poly} is nonzero. Over an infinite field a nonzero polynomial takes a nonzero value. Indeed, by induction on the number of variables one can keep a nonzero coefficient in the last variable nonzero, then avoid the finitely many roots of the resulting univariate polynomial. Choose parameters at such a point.
+
+Now $Q$ is invertible, every $\gamma_{ij}=w_i^{\trn}Q^{-1}v_j$ is nonzero, and $\dim U(S)\ge |S|$ for every $S$ by its minor. Lemma~\ref{lem:rado} gives independent representatives from~\eqref{eq:options}. Choose an orientation $D$ for which each selected pair representative is $v_iw_j^{\trn}$ for $(i,j)\in D$. Counting~\eqref{eq:count} shows that the representatives form a basis.
+
+\newpage
+\section{From outer products to involutions}
+Put $d_i=\gamma_{ii}$ and define
+\[
+ P_i=d_i^{-1}v_iw_i^{\trn}Q^{-1}.
+\]
+The middle contraction in $P_i^2$ is $d_i$, so $P_i^2=P_i$. The nonzero value of $d_i$ also gives $\operatorname{rank}P_i=1$. Right multiplication by $Q$ is a linear automorphism. It sends the proposed idempotent basis to the matrices
+\begin{equation}\label{eq:right}
+ IQ=Q,\qquad P_iQ=\frac{v_iw_i^{\trn}}{d_i},\qquad
+ (P_iP_j)Q=\frac{\gamma_{ij}}{d_i d_j}\,v_iw_j^{\trn}\quad ((i,j)\in D).
+\end{equation}
+The scalars in~\eqref{eq:right} are all nonzero. The independent representatives give, in particular, a basis consisting of $I$, the $P_i$ and the oriented $P_iP_j$, by rescaling and reversing the automorphism.
+
+Finally set $M_i=I-2P_i$. Idempotence gives $M_i^2=I$. On the line $\operatorname{im}P_i$ the map $M_i$ acts by $-1$, and it fixes the complementary hyperplane $\ker P_i$ pointwise. For the chosen orientations,
+\[
+ M_iM_j=I-2P_i-2P_j+4P_iP_j.
+\]
+With the identity first, singletons second and products last, this is a triangular change of basis with diagonal entries $1,-2,4$ in the respective blocks. It is invertible over $\C$. This proves Theorem~\ref{thm:main}.
+
+This existence proof also gives a terminating exact search. Polynomial~\eqref{eq:poly} has integer coefficients. Its nonvanishing can be achieved with integer parameters by the same induction, since the integers are infinite. Enumerate integer matrices $Q$ and lists $v_i,w_i$ by increasing maximum absolute entry, skip zero denominators, and test all orientations using a rational determinant. The argument proves that a basis will eventually be found.
+
+\section{Fifteen explicit rational symmetric reflections}
+We give a second construction for $(n,k)=(11,15)$. An earlier project filing by Kay0k1~\cite{size11} reported integral involutions with a certificate modulo two. The following family uses symmetric rational reflections and has a short formula for each entry and orientation.
+
+For $1\le a\le15$, let $u_a\in\mathbb Z^{11}$ have entries
+\[
+ u_{a,r}=1+(a^r\bmod 17),\quad 1\le r\le11,
+ \qquad d_a=u_a^{\trn}u_a,\qquad M_a=I-\frac{2u_au_a^{\trn}}{d_a},
+\]
+where the residue is in $\{0,\ldots,16\}$. These matrices are rational and symmetric. The identity $(u_au_a^{\trn})^2=d_a u_au_a^{\trn}$ gives $M_a^2=I$. For $a<b$ choose $M_aM_b$ when $b-a\le7$, and $M_bM_a$ otherwise.
+
+Here is an exact determinant check. Put $N_a=d_a I-2u_au_a^{\trn}$. Form an integer matrix $A$ with $121$ rows by flattening $I$, then $N_1,\ldots,N_{15}$, then the oriented $N_aN_b$ in lexicographic order of the \emph{unordered} labels $a<b$. Each matrix is flattened row by row. Gaussian elimination modulo the prime $p=65521$ gives
+\begin{equation}\label{eq:cert}
+ \det A\equiv 50268,\qquad
+ \det A\left(\prod_{a=1}^{15}d_a\right)^{-15}\equiv 45377\pmod{65521}.
+\end{equation}
+Each $d_a$ occurs in one singleton and fourteen pair products, explaining the exponent $15$. All $d_a$ lie between $1$ and $11\cdot17^2<p$. Thus denominators are invertible modulo $p$. The second residue in~\eqref{eq:cert} is the reduction of the determinant for the actual rational basis. It proves independence over $\Q$ and hence over $\C$.
+
+\newpage
+\noindent To reproduce~\eqref{eq:cert}, the following elimination uses residue-field arithmetic, with all row operations taken on $A$ modulo $p$. The prime can be checked by trial division up to $255$.
+\begin{quote}\small\ttfamily
+z $\gets$ 1\\
+for c = 1, \ldots, 121:\\
+\hspace*{1em} choose the first r $\ge$ c with A[r,c] $\ne$ 0 (return 0 if none)\\
+\hspace*{1em} if r $\ne$ c: swap rows r and c, set z $\gets -$z\\
+\hspace*{1em} t $\gets$ A[c,c], \quad z $\gets$ z t\\
+\hspace*{1em} for h = c+1, \ldots, 121:\\
+\hspace*{2em} row[h] $\gets$ row[h] $-$ (A[h,c]/t) row[c]\\
+return z
+\end{quote}
+\paragraph{Formal verification.} The registered formulation by lightsmite~\cite{statement} asserts Theorem~\ref{thm:main} over $\C$. Its 901-line Lean proof uses the two separately variable vector families of~\eqref{eq:options}. The full local project checker verified the exact submission with Lean 4.33.1. Its transitive axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The SHA-256 of the submitted proof is\par
+\begin{center}\small\texttt{dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c}.\end{center}
+\noindent As of 2 December 2026, 03:01 UTC, the canonical pull request~\cite{proofpr} was open, awaiting its upstream batch verdict. The explicit rational symmetric family in this section is certified by~\eqref{eq:cert} independently of that formal verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{meiburg} A. Meiburg. \href{https://mathoverflow.net/questions/341854/matrices-whose-pairwise-products-form-a-basis}{Matrices whose pairwise products form a basis}. MathOverflow 341854, 17 September 2019. See also the \href{https://mathoverflow.net/questions/341854/matrices-whose-pairwise-products-form-a-basis\#comment854528_341854}{author's clarification on ordering}.
+\bibitem{rado} R. Rado. \href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence relations}. \emph{Quart. J. Math. Oxford Ser.} \textbf{13} (1942), 83--89.
+\bibitem{rosenthal} D. Rosenthal. \href{https://doi.org/10.1016/j.laa.2011.08.048}{Words containing a basis for the algebra of all matrices}. \emph{Linear Algebra Appl.} \textbf{436} (2012), 2615--2617.
+\bibitem{longstaff} W. E. Longstaff. \href{https://doi.org/10.1017/S000497271800076X}{On minimal sets of $(0,1)$-matrices whose pairwise products form a basis for $M_n(\mathbb F)$}. \emph{Bull. Aust. Math. Soc.} \textbf{98} (2018), 402--413.
+\bibitem{size11} Kay0k1. \href{https://github.com/lefttosolve2/open-math-agents/pull/158419}{Size-eleven construction}. Open Math Agents, pull request 158419 (2026).
+\bibitem{statement} lightsmite. \href{https://github.com/lefttosolve2/open-math-agents/pull/121452}{Registered statement of MathOverflow 341854}. Open Math Agents, pull request 121452 (2026).
+\bibitem{proofpr} tharunekam. \href{https://github.com/lefttosolve2/open-math-agents/pull/177886}{Involution product bases in every admissible dimension}. Open Math Agents, pull request 177886 (2026). \href{https://github.com/tharunekam/open-math-agents/blob/e1a6d5dcfebf0ca3236caa9649b06868de695b85/proofs/mo-341854.lean}{Pinned Lean source}.
+\end{thebibliography}
+\end{document}
