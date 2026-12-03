@@ -1,0 +1,18 @@
+# Compatibility with the scheduled math-work publisher
+
+This review covers the publisher at math-work main `9f7caf79231996efa633b5e07444abd144ac1006`, Git blob `26f5b407e5b9fd13f3c606e3b218d821a1413896`. The guide blob is `ffa92ef7fda70fde908ac877881d3d0228042955` and AGENTS.md is `5b232a5e5807b16775151823a961348bfb89d5c1`. The source was read at this exact revision. [Publisher source](https://github.com/tharunekam/math-work/blob/9f7caf79231996efa633b5e07444abd144ac1006/tools/oma_publish.py)
+
+| Requirement | Current behavior |
+|---|---|
+| Original Git author and raw checked commit | Lines 412–418 match the opt-in marker only by path and SHA-256. Lines 431–461 compare check evidence and find matching source, then yield source bytes, digest, worker, run folder and receipt revision. Lines 578–595 rebuild the tree on a selected base, call `git commit-tree` without preserving historical author metadata and choose an `oma/batch-fleet-…` branch. The checked C2 commit is lost. |
+| Attribution and PR body | Lines 596–602 create `Agent: Codex` and a generic table for worker candidates. Lines 620–625 post that body. Fixed starter-archive entries have pre-authored bodies from prescribed main paths, which are a separate intake mechanism. Worker handoffs have no custom body or original-source field. |
+| Batch route override | Lines 1127–1157 select signed site filing when a configured site key and live site are present. The installed command supplies the key; the CLI default also supplies a path. Lines 1269–1286 offer no per-entry or CLI route override. Lines 696–710 take the site branch before the GitHub push logic. |
+| Active W04 authority | Lines 403–409 and 634–656 exclude targets with an active lease or unresolved authorized intent from the scheduled general handoff. Direct manual publication by the active fenced W04 owner follows the existing coordinator route. The generic publisher expects a released opted-in target. |
+
+## Optional compatible change if the scheduled service must deliver this class of handoff
+
+Introduce one explicit optional versioned exact-commit transport record for a single file alongside the existing general handoff. Pin its immutable packet revision/path, raw commit digest and Git ID, parent/tree, source path/blob/digest, accepted terminal and verdict digests, and reviewed UTF-8 PR body path/digest containing original author and historical PR. Permit only enumerated `github_batch` for this mode and require explicit operator route authority. Independently parse the raw Git commit, compare its author and source metadata to the credited historical source, validate the one-file diff against the pinned parent, and confirm the stock evidence names that exact head. The C2 variant must never flow through `prepare_batch` or batch coalescing.
+
+Choose per-entry transport before the existing site branch and use the canonical deterministic proof branch. Require current canonical eligibility, priority, correct owner handoff/intent, create-only push, head and credited PR readback. Preserve existing scheduled-publisher ownership rules unless the coordinator explicitly delegates this new record. Keep existing general worker and archive behavior as the default. An accepted exact C2 with a changed author, changed PR body, existing conflicting tip, or live-site mode without the requested batch route should have covered regression tests.
+
+The packaged manual operator path already carries out the requested fork push and batch PR with the original author and reviewed text once authentic acceptance and live eligibility are available. This change is a proposal for a future scheduled service implementation.
