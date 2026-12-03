@@ -1,0 +1,88 @@
+{
+  "schema": "a214294-corner-catalog-replay-v1",
+  "scope": "Computational replay of the prior unrestricted 17x17 corner <=3-hole catalog-exhaustiveness lemma only. No full-board search or root proof.",
+  "source_revision": "495a5e2f373c278093b098f5fce14fea72b1bca0",
+  "source_url": "https://gist.github.com/lania980/856178980c492ca971b36582403e0028/495a5e2f373c278093b098f5fce14fea72b1bca0",
+  "source_sha256": {
+    "prior_model.py": "2cb74b952b001e58b5a0bdc4ff22fe4d324cbac80eede9f14c92e20bdb8f7643",
+    "endpoint.py": "9b6ce5ebdd40410f1a1d6fa000804056bdaf9db47175f23c1991180d309ddb22",
+    "system_geometry.py": "6bf8715a14e411598f8395dc8d7fe7b5c784edcaaa2c0d4d5761bbee2fe07e45",
+    "audit.py": "7029c1b20d54ccbe325778a9212ae41b3913eb013c90482c355d46781d2b3ce9",
+    "trim.py": "60f8cec8d5918a2fac6527ed1df71d7c224eaa8796006e909840ef9af33d330d",
+    "check_lrat.mjs": "fb33a5c3d8b98f5feca0f57d531d069aad219d7f045bb187bd7ca71324541508",
+    "fixed-hashes.json": "b473864683bd3e59688452424b26d405bb951df424973d74722521c091937b5d",
+    "local-controls.json": "b67c488c439d8b19c87dbfd61c20f4533512fc408a2c8fb250c078e1a15b23d4"
+  },
+  "solver": "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+  "solver_version": "2.1.2",
+  "solver_sha256": "8e92f427cfb72072fc605ec6d5f641443c35921b29c39ab2f027776cd533afce",
+  "positive_controls_passed": 662,
+  "two_hole_patterns": 4,
+  "three_hole_patterns": 658,
+  "catalog_patterns_sha256": "cdbf623e1a51a443b6cd7748872453d7c71ce8bd5762ee70a074bbee445ca845",
+  "variables": 2308,
+  "input_clauses": 56519,
+  "legal_placements": 1152,
+  "required_cells": 289,
+  "cnf_path": "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.cnf",
+  "cnf_sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839",
+  "cnf_matches_published_hash": true,
+  "geometry_clause_audit_passed": true,
+  "solver_result": {
+    "command": [
+      "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+      "-c",
+      "350000",
+      "--seed=0",
+      "--quiet",
+      "--lrat",
+      "--no-binary",
+      "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.cnf",
+      "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.raw.lrat"
+    ],
+    "exit_code": 20,
+    "seconds": 1.3573774069991487
+  },
+  "raw_proof_path": "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.raw.lrat",
+  "raw_proof_sha256": "0b2084c279fb32e35846796203416785e3acbec16f5a53eabe709d2f0a9e9746",
+  "trim_result": {
+    "original_steps": 34551,
+    "retained": 21705,
+    "original_bytes": 13269847,
+    "retained_bytes": 8971303,
+    "xz_bytes": 1646704,
+    "cnf_sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839",
+    "proof_sha256": "be90842516c26b7946084643895ff26427685c0893793cff6431826ff01eefd2"
+  },
+  "published_reference": {
+    "original_steps": 34551,
+    "retained": 21705,
+    "original_bytes": 13269847,
+    "retained_bytes": 8971303,
+    "xz_bytes": 1646704,
+    "cnf_sha256": "7d5c1d906c5c7a182821534c47fc328ffa2ba27d4eaa4f2d187df9b41cf47839",
+    "proof_sha256": "be90842516c26b7946084643895ff26427685c0893793cff6431826ff01eefd2"
+  },
+  "compressed_proof_path": "/tmp/w10-180210011b6a-packing/catalog-replay/proofs/catalog-proof.lrat.xz",
+  "compressed_proof_sha256": "9dc40c8f6594909cec4d42b2e41f60f56011fe33d695b39180a6a485ce541519",
+  "trimmed_proof_path": "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.trimmed.lrat",
+  "trimmed_proof_sha256": "be90842516c26b7946084643895ff26427685c0893793cff6431826ff01eefd2",
+  "trimmed_proof_matches_published_hash": true,
+  "checker_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/scratch/180210011b6a/packing35/source-audit/release-0937/check_lrat.mjs",
+    "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.cnf",
+    "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.trimmed.lrat"
+  ],
+  "checker_exit_code": 0,
+  "checker_result": {
+    "cnf": "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.cnf",
+    "proof": "/tmp/w10-180210011b6a-packing/catalog-replay/catalog-proof.trimmed.lrat",
+    "inputClauses": 56519,
+    "derived": 21705,
+    "empty": true
+  },
+  "empty_clause_verified": true,
+  "lean_kernel_checked": false,
+  "conclusion": "The independently checked RUP contradiction establishes computational completeness of the 4 two-hole and658 three-hole corner patterns for the audited physical encoding. A Lean semantic bridge and kernel replay remain separate obligations."
+}
