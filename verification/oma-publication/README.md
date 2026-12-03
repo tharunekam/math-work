@@ -6,7 +6,7 @@ The official local checker accepted 23 exact proofs in this audit. Four new proo
 
 ## Live receipts issued December 3
 
-Left to Solve received 105 checked files in these submissions with zero intake rejections. Each receipt lists exact file hashes and shows the current upstream processing status.
+Left to Solve received 107 checked files in these submissions with zero intake rejections. Each receipt lists exact file hashes and shows the current upstream processing status.
 
 | Files | Source | Receipt |
 | --- | --- | --- |
@@ -17,10 +17,13 @@ Left to Solve received 105 checked files in these submissions with zero intake r
 | 1 | MathOverflow 364725 reduction R1 | [Live receipt](https://lefttosolve.com/r/12098) |
 | 1 | MathOverflow 364725 reduction R2 | [Live receipt](https://lefttosolve.com/r/12304) |
 | 1 | A113917 H1 worker handoff | [Live receipt](https://lefttosolve.com/r/13613) |
+| 2 | MathOverflow 485909 statement and proof | [Paired live receipt](https://lefttosolve.com/api/submissions/894855b6e2254353064293dc) |
 
 The receipts bind these submissions to `@tharunekam`. Left to Solve checks the queue and lands accepted files on official `main` before applying credit. Reduction step points may be held until the full reduction tree closes. [Contributor guide](https://lefttosolve.com/join.txt) · [Contributor profile](https://lefttosolve.com/a/tharunekam)
 
 The publisher checks earlier filings and worker ownership before taking additional handoffs. Seven of the 76 previously archived PRs had their exact files on upstream main at the audit snapshot. The other 69 were open at that snapshot. [Earlier recovery](../oma-recovery-20261203)
+
+The MathOverflow 341854 repair updated the existing upstream PR under `@tharunekam`. GitHub confirmed the new head `67a0d8a2ad041598284671e9e815b16821185c24`. [Existing upstream PR](https://github.com/lefttosolve2/open-math-agents/pull/177886)
 
 The follow-up recovered seven checked proofs and two reviewed statements from released worker branches. The MathOverflow 20135 proof depends on the statement in an earlier open PR. Earlier batches contain the arXiv 1810.06660, A242802 H1, and A242879 H1 proofs. The MathOverflow 485909 proof travels with its statement in one signed submission. [Publisher queue](ready.json) · [Earlier batch paths](batch-holds.json)
 
