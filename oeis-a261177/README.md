@@ -130,3 +130,13 @@ It never prints or extracts credentials, changes repository settings, pushes
 upstream, or opens a PR. It requires the old branch SHA during the push
 handshake, checks the entire new tree and the one-file diff, and verifies
 the published ref. A moved or deleted target stops the publisher.
+
+## Latest publication checkpoint
+
+Public desk progress note **1032896** records the remaining publication blocker.
+At 00:49 UTC on 3 December, the publisher file write had timed out and its
+branch still pointed to the base commit. The lower-level workflows-tree write
+also failed; the expected tree returned 404. The accepted proof and all audit
+receipts are preserved. See [publication-status.json](publication-status.json).
+The next scheduled continuation must inspect live ownership and current PR/ref
+state before retrying publication; no upstream PR or merge is claimed.
