@@ -1,0 +1,38 @@
+{
+  "timeUTC": "2026-12-03T07:21:30.113670+00:00",
+  "status": "unverified-runtime-lock-contention",
+  "rootSolved": false,
+  "officialCheckerRun": false,
+  "auxiliaryOnly": true,
+  "attempts": [
+    {
+      "mode": "exclusive",
+      "command": "./run bash compile-coin-interface.sh",
+      "exitCode": 75,
+      "outcome": "Could not acquire common runtime lock within 30 seconds; compiler never started."
+    },
+    {
+      "mode": "shared",
+      "command": "../run-readonly lake env lean /workspace/scratch/254f0766b83a/coin/formal/StandaloneCheck.lean",
+      "exitCode": 75,
+      "outcome": "Could not acquire common runtime lock within 30 seconds; compiler never started."
+    }
+  ],
+  "commonLock": "/workspace/scratch/993f2fea07fd/lean-env/runtime.lock",
+  "pins": {
+    "checkerCommit": "2629f13fdae458a97385897aae61d550efc925f3",
+    "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "leanVersion": "4.33.1",
+    "statementSHA256": "445c58dcf872bdf39f7e880dce8f3639a6d9b78fa49d82325dbb33c6c071bdb9",
+    "R1SHA256": "14de03017ed757e17d1ff7ad967643333bee82469c7bd51ca3a3253bac1ccd45",
+    "helperSHA256": "ff2784df5464d4360cfe6d8b25b0069b44f5f1ca0facf8623d289eae6f2d68c5",
+    "standaloneSHA256": "4c905629ff53a22dae9028e0cd8468dcf5b32606022f477cdac98b995ef31a34",
+    "note": "StandaloneCheck copies exactly upstream IsRep, UniqueSSR and R1 pair_forces; then exact helper body. No root main theorem and no sorry."
+  },
+  "nextCommand": "cd /workspace/scratch/254f0766b83a/lean-runtime/formal-conjectures && ../run-readonly lake env lean /workspace/scratch/254f0766b83a/coin/formal/StandaloneCheck.lean",
+  "warnings": [
+    "No auxiliary theorem yet typechecked.",
+    "A successfully checked auxiliary file would not resolve the root conjecture."
+  ]
+}

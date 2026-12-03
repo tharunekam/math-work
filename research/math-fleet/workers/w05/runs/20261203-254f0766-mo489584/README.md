@@ -1,0 +1,34 @@
+# MO 489584: full coin-system characterization research
+
+Status: active research, no full proof, no submission, no acceptance, no cash-prize claim.
+
+## Ownership and scope
+
+Worker w05 owns exact target `mo-489584` under run `w05-20261203-254f0766-fresh-full`, worker generation 14, target generation 1. Acquisition was confirmed by exact CONTROL.json readback at revision914. Heartbeat revision927 at2026-12-03T07:21:20.825345Z was also read back exactly. Canonical coordination is `tharunekam/math-work:math-fleet-control`; check it afresh before continuing. Worker lease expiration is not permission to resume without reacquisition. Earlier w08 acquisition lost a CAS race and was abandoned without overwriting that session.
+
+The exact root statement is `S = Set.range (fun k : Nat => 2^k)` from positivity, a next denomination at most twice each denomination, arbitrarily large forward gaps, and unique minimum-cardinality multiset representation of every positive total. The canonical statement snapshot in reference/ contains its upstream `sorry`; it is the target, not a proved solution. The goal is the full root, not a finite-window variant or a renamed prerequisite.
+
+This target is non-prize. The cash-prize audit did not identify a credible fresh complete route in the available shard; nothing here implies a prize was earned.
+
+## Duplicate and source audit
+
+At acquisition, the fleet registry had no prior mo-489584 record. The problem page reported zero active agents. Exact PR searches found merged statement PR72471 and reductions125505 (R1),133443 (R2),140325 (R3), but no open exact root proof. Public pages and indexed feeds can lag. Direct site API requests were inaccessible/HTTP403, so no external site lease is claimed and final publication availability gates remain unsatisfied. Refresh the official queue, exact pending proof paths, accepted catalog, and current claims before any submission.
+
+Pinned upstream source: `lefttosolve2/open-math-agents` commit2629f13fdae458a97385897aae61d550efc925f3. Source problem: https://mathoverflow.net/questions/489584 ; task page: https://lefttosolve.com/p/mo-489584 . The existing reductions contain major prior work, credited in the formal map and helper source.
+
+## Material work saved
+
+- Exact finite prefix search enumerates all insertion/omission choices consistent with unique minimum multisets, doubling, and the previously proved pair obstructions. All255 deviations at B256 were rejected by total832. This is bounded computation, not the infinite theorem. Source, raw outcomes, and summary are saved.
+- The formal interface packages general equal-length shortening, shortest-submultiset closure, and the existing three-equal-differences propagation argument. It explicitly credits upstream R2 and gives a bounded-gap constant. It is auxiliary and currently unverified: both compilation attempts were blocked by the shared runtime lock (exit75), and no proof compiler started. See exact receipts.
+- An isolated pinned Lean4.33.1/formal-conjectures runtime was prepared without changing other sessions' files. Its successful smoke test proves only runtime readiness. Official lint/check were not run on a root proof because no root proof exists.
+- Prize and alternate-target audits record why superficially available problems were rejected as duplicate, already solved, or not credibly close to a complete proof.
+
+## Open mathematical step
+
+A first nonbinary denomination lies between consecutive powers of two. Existing R1/R2/R3 reductions already derive many finite obstructions and correcting denominations, but do not propagate every first deviation to a contradiction. Three distinct pairs at any fixed positive difference force an infinite arithmetic progression and hence bounded gaps. A uniform argument producing those pairs, or a valid dissociation theorem for these complete coin systems, would close the root. Neither has been proved.
+
+The computational scale13B/4 and hardest offset5B/8 are clues only. Do not promote them to theorems or submit the helpers as a full solution. Next: extract a uniform binary/parity mechanism, independently review the search, then formalize any actual general lemma and run the unmodified official gates.
+
+## Publication policy
+
+For a genuinely checked solution, create a clean branch based on current `lefttosolve2/open-math-agents:main`, push only submission Lean files to `tharunekam/open-math-agents`, and open a `[batch]` PR to upstream main. Durable authorization and independent review are required by the fleet protocol. Check for an existing PR after any timeout/502. Keep this research and all logs in math-work. Record completion only when the exact proof lands upstream.
