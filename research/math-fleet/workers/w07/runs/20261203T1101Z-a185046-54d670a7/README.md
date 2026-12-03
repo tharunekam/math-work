@@ -16,10 +16,10 @@ The first maximal dense block kernel-checked in8.69 seconds, peakRSS1,900,760KiB
 
 ## Official check and independent review
 
-The unmodified official checker is running on the exact full candidate in receipts/20261203T115355Z. No acceptance or upstream merge is claimed at this checkpoint. A nonauthor reviewer is auditing the full source and replaying its embedded certificate data. The current progress.json records exact evidence and next actions.
+The unmodified official checker rejected the exact full candidate in receipts/20261203T115355Z with reason does not compile and an empty compiler log. Source/checker bindings stayed unchanged. This is not acceptance. A lower-memory sparse proof is being developed without changing the target or checker rules. A nonauthor reviewer is auditing the full source and replaying its embedded certificate data. The current progress.json records exact evidence and next actions.
 
 ## Ownership and publication
 
 The preclaim audit examined all seven related family PRs: four existing proof submissions concern R1.H1, not this R2.H1. Canonical main2ffd6533beae76a78aff3fd1f639e14a638ab2cb contained the exact statement and reduction but no R2.H1 proof. The internal fleet was clear before the guarded claim. Fresh external desk requests timed out before any lease response; no external lease is asserted.
 
-Earlier official checker-accepted A265733 R1 H1 and A292570 R1 H1 packets remain marked and released to the existing authenticated CLI publisher. Those targets are not reclaimed or resubmitted by this lane. Actual upstream publication and merge are tracked separately.
+The earlier accepted A265733 R1 H1 packet remains publisher-ready. A292570 R1 H1 was withdrawn from publication after a different contributor opened exact-target PR186722; its accepted proof remains preserved. Those targets are not reclaimed or resubmitted by this lane. Actual upstream publication and merge are tracked separately.
