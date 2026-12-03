@@ -1,17 +1,18 @@
 {
   "active_run": {
     "worker": "w09",
+    "expires_at": "2026-12-03T15:25:11.715371Z",
+    "heartbeat_at": "2026-12-03T13:55:11.715371Z",
     "run_id": "w09-20261203-2e5e7e862e5e-new-math",
+    "started_at": "2026-12-03T07:04:03.011331Z",
+    "target": "Rule30.centerColumn_not_eventually_periodic",
     "worker_generation": 13,
-    "target": "mo-121687",
     "target_generation": 1,
-    "control_head": "0fa2677a831decd7c5a288e9fbe307accbab935f",
-    "revision": 1153,
-    "readback_confirmed": true,
-    "heartbeat_at": "2026-12-03T11:18:44.728613Z",
-    "expires_at": "2026-12-03T12:48:44.728613Z"
+    "control_head": "88c032643359f4baf2c603dd4b1b50d4fbab42a4",
+    "revision": 1244,
+    "readback_confirmed": true
   },
-  "active_target": "mo-121687",
+  "active_target": "Rule30.centerColumn_not_eventually_periodic",
   "checkpoint_history": [
     {
       "active_run": {
@@ -207,7 +208,12 @@
     "finite_active_intervals": 5618,
     "finite_active_triples": 165993,
     "full_original_lean_solution": true,
-    "upstream_complete": false
+    "upstream_complete": false,
+    "completed_formal_roots": [
+      "mo-121687"
+    ],
+    "canonical_landed_roots": [],
+    "active_target_complete": false
   },
   "evidence": {
     "scope": "Bounded research records only. No complete answer or proof submission.",
@@ -343,299 +349,57 @@
     "worker_generation": 2
   },
   "latest_readonly_research": {
-    "artifacts": {
-      "ARGUMENT.txt": {
-        "blob": "25629850598606b65c9a323a3ec103c6170658c5",
-        "bytes": 6566,
-        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/ARGUMENT.txt",
-        "sha256": "f41ac966fd472a78ce12c80e4a78b72041db3adee3690010553973019f874e27"
-      },
-      "cert_vector.cpp": {
-        "blob": "bd1d8e0e8da3f5066fac61407a41710cf9c19dea",
-        "bytes": 5603,
-        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/cert_vector.cpp",
-        "sha256": "69e0162a6bc0ee45822c80f74dd1b760c3208d8ceb49e071b53b07130ae713c4"
-      },
-      "d10.0-35.clean.log": {
-        "blob": "7e3327beaf2162dd849a19216c7177da92089a60",
-        "bytes": 346,
-        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.0-35.clean.log",
-        "sha256": "ddebc8d5241abc51f826e758e321f818fac8f4c98ad1c7d71301c312e304b81b"
-      },
-      "d10.35-65.vector.log": {
-        "blob": "abc2dabd1679700a7aee1afc3a0a7f71204ddfdb",
-        "bytes": 365,
-        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.35-65.vector.log",
-        "sha256": "a8449556acc530e53636999bdea91da89bf388e02d801f3c1b90f56b653ed660"
-      },
-      "d10.65-100.vector.log": {
-        "blob": "5d2e047f11bd94d2ff74234acf4ddd41697ca46f",
-        "bytes": 375,
-        "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/d10.65-100.vector.log",
-        "sha256": "a5913c1ba39b8525df84c4148c67f937418c55b1d39676dfd27526c8ad954964"
-      }
-    },
-    "build": {
-      "command": "g++ -DDEG=10 -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra -Werror cert_vector.cpp -o /tmp/w09d10vec",
-      "exit": 0
-    },
-    "clean_prefix_exact_match": true,
-    "control_acquisition_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
-    "control_observed_head": "e21f3e57a12ca5f3902fc0100c179d7332384355",
-    "degree": 10,
-    "exact_target_lease": false,
-    "failed_route": "scalar n14 to n26 timed out after n20, no n26 checkpoint; vectorized identical recurrence completed n94",
-    "independent_review": false,
-    "interior_states": 510678,
-    "kernel_checked": false,
-    "last_n": 94,
-    "minimum_gap": 1111135849870,
-    "minimum_successor_sum": 120080358165206,
-    "new_acceptances": 0,
-    "new_registered_closures": 0,
-    "new_submissions": 0,
-    "official_checker_run": false,
-    "ordinary_result": "all real t>=0 for d=10, conditional on earlier controlled-process and zero-reserve construction; d=8,9 prior ordinary slices not rechecked",
-    "positive_reserve_cases": 765,
-    "prior_source_sha256": "90bc66daa2c3c7674f1dd22e74a9a08c63a1f9f4bda23f3713ebe92b20321a34",
-    "registered_finite_certificate": false,
-    "release_planned_after_checkpoint": true,
-    "remaining_gap": "universal positive-reserve initial comparison d>=11, independent review and Lean formalization of all prerequisites, exact statement and official checker; exact availability unverified",
-    "report": {
-      "blob": "1bc72fdf3fff8cca12debd6c55ab56db01a43802",
-      "bytes": 4107,
-      "path": "research/math-fleet/workers/w09/runs/20261201T193850Z/d10-uniformization/RUN.json",
-      "sha256": "f388b469d33afc490ed8800d6115fdbaaae3136a2c9069a72a9fc8ffd410c4be"
-    },
-    "run_id": "w09-d10-certificate-20261201T193850Z",
-    "runs": [
-      {
-        "checkpoint_sha256": "cd13b3680692bc92540fc217105b356a2a2147c367f52cfba65e18e762ca05df",
-        "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 0 35 - d10.35.clean.bin",
-        "exit": 4
-      },
-      {
-        "checkpoint_sha256": "f8afac15a174266b887aadb4be32a94f09409586d97f6195079964be69e434e0",
-        "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 35 65 d10.35.vector.bin d10.65.vector.bin",
-        "exit": 4
-      },
-      {
-        "command": "OMP_NUM_THREADS=5 /tmp/w09d10vec 65 100 d10.65.vector.bin d10.100.vector.bin",
-        "exit": 0
-      }
-    ],
-    "scalar_vector_checkpoint_n15_sha256": "5bd0b9a167d40891dcca387d622765ec568294c6e5e81d4a7d32d6caf408c3b1",
-    "scale": 1481544000000,
-    "scope": "ordinary_research_restricted_degree_10_all_time_not_registered_closure",
-    "statement_blob": "308e5590ce6dd34c19bad8cfb5a92ca265cc7271",
-    "statement_pin": "972e6293d9f0bbfcbc8930a91220e0a2021f8958",
-    "statement_sha256": "fe56f14843835fcbfb13a369adc31a77be468dd88a1c71a4968f31ab02171458",
-    "target": "mo-264127.R1.H2",
-    "threshold": 120005064000000,
-    "updated_at": "2026-12-01T19:40:10Z",
-    "worker_generation": 9
+    "path": "research/math-fleet/workers/w09/runs/20261203T135522Z-rule30/intake",
+    "read_only_stage_completed": true,
+    "subsequent_fleet_claim": "88c032643359f4baf2c603dd4b1b50d4fbab42a4",
+    "subsequent_public_note": 1095680
   },
   "latest_run": {
     "run_id": "w09-20261203-2e5e7e862e5e-new-math",
-    "report": "research/math-fleet/workers/w09/runs/20261203T070403Z/INTAKE.md",
-    "scope": "full_original_conjecture",
-    "new_proofs": 1,
+    "target": "Rule30.centerColumn_not_eventually_periodic",
+    "scope": "full_original_prize_problem",
+    "started_at": "2026-12-03T13:55:22.907838Z",
+    "new_proofs": 0,
+    "new_root_proofs": 0,
     "new_submissions": 0,
     "new_acceptances": 0,
-    "external_claim": "Active desk lead; public note1088303; beat12:39Z showed no teammates or new notes.",
-    "runtime_smoke": "Pinned Lean4.33.1; standalone helper source and axiom audit passed",
-    "investigations": [
-      "structural decomposition",
-      "combinatorial coefficient dominance",
-      "exact sparse coefficient search"
+    "full_original_math_proved": false,
+    "full_root_lean_checked": false,
+    "claimed": true,
+    "public_role": "lead",
+    "public_plan_note": 1095680,
+    "team": [],
+    "prize": {
+      "sponsor": "Wolfram Foundation",
+      "usd": 10000,
+      "requires": "complete correct solution accepted by sponsor committee; verified human submission; separate from OMA merge",
+      "source": "https://www.rule30prize.org/"
+    },
+    "exact_goal": "For every P>0 and T>=0 there exists t>=T with centerColumn(t+P) != centerColumn(t), from the single black seed.",
+    "strategies": [
+      "actual-seed dyadic scale relations",
+      "exact falsification of proposed finite-state closures",
+      "full-period structural/algebraic obstruction"
     ],
-    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/README.md",
-    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z",
-    "mathematical_status": "Complete original coefficient inequality for every n>=3; all infinite-parameter arguments independently reviewed; exact finite certificates fully reproduced. Formal root check and canonical acceptance still outstanding.",
-    "lean_status": "The unchanged official checker accepted the exact original all-n>=3 root on2026-12-03T12:44:17.743782Z, exit0, with exactly propext,Classical.choice,Quot.sound. Clean current-main publication is in progress; canonical PR/acceptance/merge remain pending.",
-    "helper": {
-      "theorem": "MO121687.CoefficientKernel.coefficient_correct",
-      "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
-      "source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/root/CoefficientKernel.lean",
-      "receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/search/runtime-debug/CoefficientKernel.check.json",
-      "review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/structural/coefficient-kernel-independent-review.md",
-      "official_checker": false
+    "mathematical_status": "Research started. No complete route or new unbounded theorem established. Initial two/four-bit dyadic closure has an exact candidate counterexample awaiting independent literal-step confirmation.",
+    "agents": [
+      "rule30_dyadic_symbolic_ultra",
+      "rule30_exact_compute_ultra",
+      "rule30_all_periods_ultra"
+    ],
+    "agent_model": "gpt-6.2-astra",
+    "agent_reasoning_effort": "ultra",
+    "coordination": "research/math-fleet/workers/w09/runs/20261203T135522Z-rule30/COORDINATION.md",
+    "ownership_receipts": "research/math-fleet/workers/w09/runs/20261203T135522Z-rule30/intake/final-intake",
+    "prior_work": "research/math-fleet/workers/w09/runs/20261203T135522Z-rule30/intake/RESEARCH_MAP.md",
+    "source_pins": {
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lean": "4.33.1"
     },
-    "new_root_proofs": 1,
-    "continuation": "Scoped private continuation configured; live leases take precedence",
-    "scalar_faces": {
-      "source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/scalar-lean/HomogeneousFaces.lean",
-      "source_sha256": "80cedc78ee1a1a97938be4487f1535ab7feced463a17231884acc496b31fc399",
-      "prerequisite_source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/scalar-lean/ScalarBase.lean",
-      "prerequisite_sha256": "ef36f839d7dd92260b4c1bfb30a3ea7c53fa18b79a19462af91e2c79be51119a",
-      "receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/scalar-lean/HomogeneousFaces.check.json",
-      "axioms": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/scalar-lean/axiom-audit.json",
-      "review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/scalar-review/independent-review.md",
-      "declaration": "MO121687.Scalar.indexed_face_coeff_nonneg",
-      "official_checker": false,
-      "full_original_theorem": false
-    },
-    "large_dimensions": {
-      "n_at_least": 40,
-      "all_coefficients": true,
-      "mathematical_review": true,
-      "Lean_checked": false,
-      "official_checker": false,
-      "proof": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/uniform/UNIFIED_PROOF_MAP.md"
-    },
-    "finite_dimensions": {
-      "n_from": 3,
-      "n_to": 39,
-      "paired_flow_dimensions": 33,
-      "positive_edges": 74295,
-      "low_dimension_receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/uniform/low-dimensions-receipt.json",
-      "flow_review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/root/paired-certificates-independent-review.md",
-      "compressed_in": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/exact-computation-records.zip",
-      "independent_review": true,
-      "Lean_checked": false
-    },
-    "mathematical_proof_complete": true,
-    "mathematical_proof_reviewed": true,
-    "mathematical_proof_map": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/uniform/UNIFIED_PROOF_MAP.md",
-    "full_root_lean_checked": true,
-    "root_official_checker": true,
-    "top_group_evidence": {
-      "analytic_review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/contraction/review-top-averaging.md",
-      "reference_grids": 2299,
-      "finite_boxes": 6961,
-      "finite_parameter_triples": 402230,
-      "independent_audit": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/finite-final-review/audit.md"
-    },
-    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/README.md",
-    "endpoint_simplification": {
-      "n_from": 5,
-      "n_to": 39,
-      "top_group_up_to": "n-2",
-      "terminal_variables": 3,
-      "terminal_coefficients": 40250,
-      "rows": 1505,
-      "finite_source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/finite_top/three_level.py",
-      "receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root/finite_top/three-level-receipt.json",
-      "generator": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/root-lean/generate_three.py",
-      "Lean_checked": false
-    },
-    "resource_coordination": "All w09 compilers now serialized under existing private exclusive runtime.lock plus existing peer-cache shared lock; no shared-cache or peer-lock changes.",
-    "matching_receipts": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/root/current-matching-receipts.json",
-    "finite_grid_witness": {
-      "original_records": 499,
-      "active_records": 439,
-      "active_intervals": 5618,
-      "active_triples": 165993,
-      "Lean_checked": false,
-      "independent_review": true
-    },
-    "root_review": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/contraction-lean/root-split-review.md",
-    "endpoint_fast_route": {
-      "source": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/contraction-lean/ThreeFalling.lean",
-      "numbers": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/contraction-lean/ThreeFallingNumbers.lean",
-      "source_sha256": "444bcf9b67dc1674fd2dc488a0647fa7609b9cc0607ba86185b759f6f089fc20",
-      "standard_axioms_only": true,
-      "all_n_ge5_conversion_checked": true,
-      "dimension39_active_seconds": 7.56,
-      "matching_endpoint_dimensions_at_snapshot": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        39
-      ],
-      "all_dimensions_checked": false
-    },
-    "release_candidate": {
-      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/proofs/mo-121687.lean",
-      "sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
-      "bytes": 512763,
-      "registered_target": "OMA.S_mo_121687.main",
-      "statement_blob": "02d87847b946ca29d76e209a5e2dbc47a0b9c3a7",
-      "official_static_lint": true,
-      "official_full_status": "accepted",
-      "only_change_from_v3": "382 theorem to def declaration keywords; all proof bodies/types and final guarded theorem unchanged",
-      "delta_manifest": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/full-lean/registered-v4/numerical-scheduling-edits.json",
-      "base_research_snapshot": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/complete-research-snapshot.zip",
-      "base_source_files": 1233,
-      "delta_packet": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z",
-      "monitor": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/official-full/monitor.py",
-      "independent_review": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/review/RELEASE.md",
-      "official_compilation_started": "2026-12-03T12:29:33Z",
-      "passive_progress": "research/math-fleet/workers/w09/runs/20261203T070403Z/progress-1240Z/official-full/progress-1240Z.json",
-      "official_receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/official/receipt.json",
-      "official_verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/official/verdict.json",
-      "verdict_sha256": "6a7b09b99ee42d321370ec76556dc8a7640e8882effeb1181318042639865a37",
-      "receipt_sha256": "89659ce24afea47e3fbcb132f6f42b387bab1e9cb63ca10b7d982356060527cb",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "successful_check_s": 883.865,
-      "final_accepted_at": "2026-12-03T12:44:17.743782+00:00"
-    },
-    "failed_full_check": {
-      "source_sha256": "4de829421862bd3c0d6cf6a70f9eae265c160ba507f52aa377bbb31c583a6fe3",
-      "verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt1-4de82942-parsing/verdict.json",
-      "elapsed_s": 402.582,
-      "reason": "does not compile: broad-import relation tokens collide with unspaced comparisons"
-    },
-    "next_prize_review": {
-      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/next-prize-recon/REVIEW.md",
-      "read_only": true,
-      "claimed": false,
-      "priority": "Rule30.centerColumn_not_eventually_periodic: fixed US$10000 sponsor prize, no complete route yet"
-    },
-    "previous_release_candidate": {
-      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/full-lean/registered-v2/proofs/mo-121687.lean",
-      "sha256": "62fbaa9dace0c627589baea672890b55f2d4de2733541bfd7b3601471d66b587",
-      "bytes": 514082,
-      "registered_target": "OMA.S_mo_121687.main",
-      "statement_blob": "02d87847b946ca29d76e209a5e2dbc47a0b9c3a7",
-      "official_static_lint": true,
-      "official_full_status": "rejected",
-      "source_snapshot": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/complete-research-snapshot.zip",
-      "source_manifest": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/snapshot-manifest.json",
-      "snapshot_sha256": "7924b0d267bea6d49cd5439f1c8275921d9215f0aa55dabe753152756052d112",
-      "source_files": 1233,
-      "official_receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt2-62fbaa9d-simp/receipt.json",
-      "official_verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt2-62fbaa9d-simp/verdict.json",
-      "verdict_sha256": "b4d1c2647c3b8468862f80af54604d2375f4c1583f1a0681ba1ac53ff62db5c4"
-    },
-    "failed_v3_full_check": {
-      "source_sha256": "c609e2eddac28990619edb45cc2cba6c61668f19c201990f09c0d3cef89b7600",
-      "verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1224Z/official-full/attempt3-c609e2ed-emptylog/verdict.json",
-      "elapsed_s": 293.557,
-      "gate_wait_s": 60,
-      "reason": "does not compile; empty log",
-      "hypothesis": "OOM; host-global counter27to28 atfinish, not process-attributed"
-    },
-    "human_proof": {
-      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/paper/PROOF.md",
-      "sha256": "1912adbde7fd460593a0479cf40977fc0f12dde0452293882835f0f492277735",
-      "scalar_verifier": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/paper/verify.py",
-      "independent_review": "research/math-fleet/workers/w09/runs/20261203T070403Z/accepted-1244Z/review/PAPER.md",
-      "independent_review_pass": true,
-      "root_kernel_acceptance": true,
-      "strict_monotonicity": "separate independently reviewed written corollary"
-    },
-    "latest_progress_packet": "research/math-fleet/workers/w09/runs/20261203T070403Z/progress-1240Z",
-    "publication": {
-      "status": "preparing_clean_commit",
-      "base": "d79de61aeeb4e5b4f8d37a41087321d7207866ab",
-      "branch": "math-fleet/proof/0a60cb8046aa80f881200cd03157edf183974864f758405391b020c3c5577726",
-      "proof_blob": "6bb7af4318c4aa56e67250c4e80486bcceb6f5c4",
-      "expected_tree": "7de4dc6f40eb53ed90c1a2f123a5858af98a9f7a",
-      "tree_api_response": "ReadTimeout; deterministic expected object computed locally; reconciling before retry",
-      "canonical_pr": null
-    }
+    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T135522Z-rule30"
   },
-  "next_action": "Release mo-121687 through the guarded fleet coordinator to transfer the deployed exact proof marker to the automatic CLI publisher. Preserve and monitor the full proof until actual upstream landing. After release, make no competing manual fork/PR writes; check and claim the next eligible cash-prize target.",
+  "next_action": "Continue the three disjoint Rule30 research tracks toward the full all-period/all-onset theorem. Validate the first dyadic closure counterexample independently; abandon false closures and pursue stronger rigorously stated mechanisms. Renew actual fleet/public leases, check messages for overlap, and preserve sources/receipts. No partial result closes the root or earns the prize. Separately watch the automatic publisher for MO121687 and canonical PR179759 for MO503885; record actual upstream landing only from exact source/head/merge evidence. Do not reclaim handed-off MO121687 or race its publisher.",
   "previous_active_run": {
     "run_id": "interactive-w09-20261202T0438Z-mo503885",
     "worker_generation": 10,
@@ -643,7 +407,7 @@
     "started_at": "2026-12-02T04:39:08.731421Z"
   },
   "previous_next_action": "Check existing PR121408 only for changed exact-head CI/disposition; both reduction hypotheses already merged. Share review of pending PR116397 H1 with w01, without exact claim or competing submission. Check live catalog and current proof files before choosing a distinct eligible w09-owned sequence obligation. Restore pinned Lean under runtime lock when network/runtime becomes available. Do not repeat finite audit or Shiu reduction.",
-  "repository_scope": "tharunekam/open-math-agents",
+  "repository_scope": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w09",
   "schema_version": 1,
   "seed": {
@@ -663,8 +427,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "full_lean_proof_official_checked_publisher_marker_pending_release",
-  "updated_at": "2026-12-03 13:49:15 UTC",
+  "status": "researching_full_rule30_prize1_tracking_mo121687_publisher",
+  "updated_at": "2026-12-03 14:00:55 UTC",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",
@@ -673,7 +437,7 @@
     "active_target": null,
     "next_action": "Independent reviewer must compare exact source and guard theorem types and run original unchanged Python validate_request/check_source_policy/assembled_bytes on exact bytes; use these assembly/audit hashes for comparison. Only then activate existing w09 native helper request path through guarded single-file commit and inspect actual receipts; do not rerun unchanged accepted pairs. Exact target acquisition and publication require full coordinator; w05 retains development ownership of H2. Do not claim full H2 or new catalog closure."
   },
-  "current_run_path": "research/math-fleet/workers/w09/runs/20261203T070403Z",
+  "current_run_path": "research/math-fleet/workers/w09/runs/20261203T135522Z-rule30",
   "latest_mo503885_result": {
     "scope": "Every finite group, arbitrary probability law, original L1 defect<=1/10, distance to subgroup uniform law<=5*defect; stronger written factor7/2.",
     "written_proof_complete": true,
@@ -714,7 +478,13 @@
       "statuses": [],
       "comments": [],
       "note": "Metadata, exact branch and current-head checks only. Canonical acceptance still absent."
-    }
+    },
+    "canonical_pr": "https://github.com/lefttosolve2/open-math-agents/pull/179759",
+    "canonical_status": "open, unmerged",
+    "raw_mergeability": "unknown",
+    "status_checked_at": "2026-12-03T13:30:04Z",
+    "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+    "next_action": "Track existing PR; no requested changes, comments, reviews, commit statuses or workflow runs. Do not duplicate or rebase without concrete reason."
   },
   "previous_checkpoint": {
     "commit": "d3070920a3f4342a14a2f327b2515f752c2dee04",
@@ -723,7 +493,7 @@
   },
   "repository": "tharunekam/math-work",
   "publication": {
-    "status": "publisher_marker_deployed_pending_target_release",
+    "status": "transferred_to_automatic_publisher_awaiting_canonical_pr",
     "source_repository": "tharunekam/open-math-agents",
     "target_repository": "lefttosolve2/open-math-agents",
     "base_sha": "d79de61aeeb4e5b4f8d37a41087321d7207866ab",
@@ -734,14 +504,14 @@
     "atomic_file_write_attempts": 2,
     "atomic_write_result": "ReadTimeout; reconciled branch still at unchanged base and exact-head PR collections empty",
     "verification_head_status": "accepted",
-    "handoff_transferred": false,
+    "handoff_transferred": true,
     "verification_head": "e52182a778c99a4419f0a40fe568cee0e38751f5",
     "current_canonical_main": "d61454e96eda304c0866bf78fa53f2c8ba011321",
     "current_inputs_match": true,
     "public_accepted_note": 1092830,
-    "official_control_commit": "48182b660f5f6a68778a15bbd64f0fa35936872f",
-    "receipt_commit": "ca862beb58e88f91121e728878e0805a2330c81a",
-    "marker_path": "research/math-fleet/workers/w09/runs/20261203T070403Z/publisher-ready.json"
+    "target": "mo-121687",
+    "transfer_control_commit": "3b522917ef8a7a9b8e71ba45f55383d2b7e12634",
+    "public_transfer_note": 1095035
   },
   "handoff_verification": {
     "head_sha": "e52182a778c99a4419f0a40fe568cee0e38751f5",
@@ -765,6 +535,78 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
-    ]
+    ],
+    "target": "mo-121687"
+  },
+  "latest_mo121687_result": {
+    "target": "mo-121687",
+    "full_original_math_proved": true,
+    "full_original_lean_checked": true,
+    "scope": "all n>=3 coefficient nonnegativity; strict monotonicity separately proved in reviewed manuscript",
+    "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+    "proof_bytes": 512763,
+    "proof_head": "e52182a778c99a4419f0a40fe568cee0e38751f5",
+    "original_packet_commit": "890e5b864c4acdd36bc80bf728b24b4a76eba81d",
+    "head_receipt_commit": "ca862beb58e88f91121e728878e0805a2330c81a",
+    "official_local_acceptances": [
+      "2026-12-03T12:44:17.743782Z",
+      "2026-12-03T13:40:42.849324Z"
+    ],
+    "official_evidence": {
+      "artifact": {
+        "target_id": "mo-121687",
+        "kind": "exact_target_proof",
+        "path": "proofs/mo-121687.lean",
+        "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+        "head_sha": "e52182a778c99a4419f0a40fe568cee0e38751f5",
+        "source_repository": "tharunekam/math-work",
+        "source_ref": "https://github.com/tharunekam/math-work/blob/e52182a778c99a4419f0a40fe568cee0e38751f5/proofs/mo-121687.lean"
+      },
+      "kernel": {
+        "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+        "exit_code": 0,
+        "statement_guard": true,
+        "sorry_ax": false,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "report_ref": "https://github.com/tharunekam/math-work/blob/ca862beb58e88f91121e728878e0805a2330c81a/research/math-fleet/workers/w09/runs/20261203T070403Z/handoff-verification/official/verdict.json"
+      },
+      "official_local": {
+        "verdict": "accepted",
+        "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+        "head_sha": "e52182a778c99a4419f0a40fe568cee0e38751f5",
+        "checker_revision": "44a1159e8f69cbc6cfe55a29d78b653311f39c25",
+        "report_ref": "https://github.com/tharunekam/math-work/blob/ca862beb58e88f91121e728878e0805a2330c81a/research/math-fleet/workers/w09/runs/20261203T070403Z/handoff-verification/official/receipt.json",
+        "verdict_ref": "https://github.com/tharunekam/math-work/blob/ca862beb58e88f91121e728878e0805a2330c81a/research/math-fleet/workers/w09/runs/20261203T070403Z/handoff-verification/official/verdict.json",
+        "accepted_at": "2026-12-03T13:40:42.849324Z"
+      },
+      "independent_review": {
+        "verdict": "pass",
+        "proof_sha256": "f49fe489b9d03635db75f8e98af5fe661223df603a1762b13f830b0b28a9b4be",
+        "reviewer_id": "release_review_v2_ultra",
+        "report_ref": "https://github.com/tharunekam/math-work/blob/ca862beb58e88f91121e728878e0805a2330c81a/research/math-fleet/workers/w09/runs/20261203T070403Z/handoff-verification/review/HANDOFF-ACCEPTED-e52182a.md"
+      },
+      "scope": "complete_original_all_n_ge_3",
+      "handoff": {
+        "status": "ready_for_marker_and_release",
+        "publisher": "automatic CLI publisher described by math-work FLEET_SETUP.md",
+        "source_worker_branch": "research/math-fleet/w09",
+        "run_root": "research/math-fleet/workers/w09/runs/20261203T070403Z",
+        "publication_complete": false
+      }
+    },
+    "official_control_commit": "48182b660f5f6a68778a15bbd64f0fa35936872f",
+    "publisher_marker_commit": "8d6705636d3648ee730a52d79a9ea01013cd090b",
+    "publisher_marker_path": "research/math-fleet/workers/w09/runs/20261203T070403Z/publisher-ready.json",
+    "transfer_control_commit": "3b522917ef8a7a9b8e71ba45f55383d2b7e12634",
+    "transfer_confirmed": true,
+    "publication_owner": "automatic CLI publisher",
+    "public_transfer_note": 1095035,
+    "canonical_pr": null,
+    "canonical_merged": false,
+    "prior_research_state": "https://github.com/tharunekam/math-work/blob/ca862beb58e88f91121e728878e0805a2330c81a/research/math-fleet/workers/w09/STATE.json"
   }
 }
