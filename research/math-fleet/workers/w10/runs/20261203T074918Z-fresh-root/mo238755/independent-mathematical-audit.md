@@ -1,6 +1,6 @@
 # Independent audit of the proposed counterexample to MO 238755
 
-Fix a globally smooth real function q that agrees with minus square root on the interval (1/16,1/4). Its compact support inside the positive half-line permits this choice without a square-root singularity at zero. Write φ(z)=z+q(z²) and a(z)=−φ″(z)/2. The compact support is needed only in choosing a smooth profile; the positive definiteness calculation below works for every real value of a.
+Let T be the smooth transition function with T(t)=0 for t≤0, T(t)=1 for t≥1, and values in [0,1]. Put r(u)=1/32+(u−1/32)T(32u−1) and q(u)=−√r(u). For u≤1/32 the radicand is 1/32. For u≥1/32 the second term is nonnegative. Thus q is globally smooth and agrees with minus square root on u≥1/16. Write φ(z)=z+q(z²) and a(z)=−φ″(z)/2.
 
 Let the metric g have rows (1,−a,0), (−a,1+a²,0), (0,0,1). For all vectors v the quadratic form equals (v₁−av₂)²+v₂²+v₃². It is strictly positive for nonzero v. Its determinant is 1. Direct multiplication shows g⁻¹ has rows (1+a²,a,0), (a,1,0), (0,0,1), so the conductivity σ=√det(g)g⁻¹ is exactly this inverse everywhere.
 
