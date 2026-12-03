@@ -166,6 +166,12 @@
       "updated_at": "2026-12-03T10:45:23.988614+00:00",
       "status": "complete_mathematical_proof_general_lean_theory_checked_finite_certificates_in_progress",
       "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z"
+    },
+    {
+      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z",
+      "at": "2026-12-03T12:06:27.619903+00:00",
+      "status": "complete_lean_candidate_second_full_rejection_repairing_simp",
+      "full_root_lean_checked": false
     }
   ],
   "control_branch": "math-fleet-control",
@@ -415,17 +421,17 @@
     "new_proofs": 0,
     "new_submissions": 0,
     "new_acceptances": 0,
-    "external_claim": "lead; new public progress note1082789; beat11:18 showed no teammates or new notes",
+    "external_claim": "Lead desk claim preserved; public note1082789; beat12:04Z showed no teammates or new notes.",
     "runtime_smoke": "Pinned Lean4.33.1; standalone helper source and axiom audit passed",
     "investigations": [
       "structural decomposition",
       "combinatorial coefficient dominance",
       "exact sparse coefficient search"
     ],
-    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/root/FORMALIZATION_STATUS.md",
-    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z",
+    "progress_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/root/FORMALIZATION_STATUS.md",
+    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z",
     "mathematical_status": "Complete original coefficient inequality for every n>=3; all infinite-parameter arguments independently reviewed; exact finite certificates fully reproduced. Formal root check and canonical acceptance still outstanding.",
-    "lean_status": "Exact RootTwo guarded-family reduction checked, conditional on ThreeEndpoints and FiniteMiddleGrids. All infinite branches, n4, general endpoint representation/positivity bridge and fast falling-factorial normalization checked. Full endpoint rollout active, finite packed verifier soundness/numerics/coverage still pending. No exact full-root official verdict or canonical submission.",
+    "lean_status": "Revision2 passes static lint and resolves lexical errors, but whole-file Lean rejected after205.452s with three polynomial-evaluation simp goals. Revision3 will keep theorem statements unchanged and use explicit homomorphism rewrites. Full root acceptance/PR/merge still absent.",
     "helper": {
       "theorem": "MO121687.CoefficientKernel.coefficient_correct",
       "proof_sha256": "836c70fd460874d4f4188b73300ebb29876b9b6defbd9b05900018f9354f94d8",
@@ -479,7 +485,7 @@
       "finite_parameter_triples": 402230,
       "independent_audit": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/finite-final-review/audit.md"
     },
-    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/root/FORMALIZATION_STATUS.md",
+    "formalization_report": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/root/FORMALIZATION_STATUS.md",
     "endpoint_simplification": {
       "n_from": 5,
       "n_to": 39,
@@ -522,9 +528,37 @@
         39
       ],
       "all_dimensions_checked": false
+    },
+    "release_candidate": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/full-lean/registered-v2/proofs/mo-121687.lean",
+      "sha256": "62fbaa9dace0c627589baea672890b55f2d4de2733541bfd7b3601471d66b587",
+      "bytes": 514082,
+      "registered_target": "OMA.S_mo_121687.main",
+      "statement_blob": "02d87847b946ca29d76e209a5e2dbc47a0b9c3a7",
+      "official_static_lint": true,
+      "official_full_status": "rejected",
+      "source_snapshot": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/complete-research-snapshot.zip",
+      "source_manifest": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/snapshot-manifest.json",
+      "snapshot_sha256": "7924b0d267bea6d49cd5439f1c8275921d9215f0aa55dabe753152756052d112",
+      "source_files": 1233,
+      "official_receipt": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt2-62fbaa9d-simp/receipt.json",
+      "official_verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt2-62fbaa9d-simp/verdict.json",
+      "verdict_sha256": "b4d1c2647c3b8468862f80af54604d2375f4c1583f1a0681ba1ac53ff62db5c4"
+    },
+    "failed_full_check": {
+      "source_sha256": "4de829421862bd3c0d6cf6a70f9eae265c160ba507f52aa377bbb31c583a6fe3",
+      "verdict": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/official-full/attempt1-4de82942-parsing/verdict.json",
+      "elapsed_s": 402.582,
+      "reason": "does not compile: broad-import relation tokens collide with unspaced comparisons"
+    },
+    "next_prize_review": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/release-1206Z/next-prize-recon/REVIEW.md",
+      "read_only": true,
+      "claimed": false,
+      "priority": "Rule30.centerColumn_not_eventually_periodic: fixed US$10000 sponsor prize, no complete route yet"
     }
   },
-  "next_action": "Finish actual n5..39 endpoint rollout/aggregate; prove packed all-degree finite-grid verifier soundness and run every active record plus coverage; integrate compact source to exact guarded root; byte-matched review and unchanged official checker; refresh upstream and create complete clean batch submission, then follow actual merge. Keep source <=512KiB and proof runtime<=30min without weakening the theorem or unsafe evaluator.",
+  "next_action": "Repair two H2Assembly substitution lemmas under full Mathlib using explicit rewrites, validate that concrete integration risk, assemble immutablev3 and rerun unchanged official full checker. On acceptance, refresh canonical main/claims/pending paths and create clean sole-file [batch] submission, then follow actual upstream landing. Keep prior failed versions. Do not duplicate MO503885 PR179759.",
   "previous_active_run": {
     "run_id": "interactive-w09-20261202T0438Z-mo503885",
     "worker_generation": 10,
@@ -552,8 +586,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "all_infinite_branches_lean_checked_two_finite_root_obligations_in_progress",
-  "updated_at": "2026-12-03T11:21:08.709006+00:00",
+  "status": "complete_lean_candidate_second_full_rejection_repairing_simp",
+  "updated_at": "2026-12-03T12:09:00.383725+00:00",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",
@@ -593,7 +627,7 @@
     "written_coefficient": "7/2",
     "submission_receipt": "research/math-fleet/workers/w09/runs/20261202T0506Z-mo503885-submission/submission.json",
     "last_readback": {
-      "at": "2026-12-03T10:45:00Z",
+      "at": "2026-12-03T12:05:00Z",
       "state": "open",
       "merged": false,
       "head": "f403620bf1a20a99985b45b44eb518d46e63532a",
