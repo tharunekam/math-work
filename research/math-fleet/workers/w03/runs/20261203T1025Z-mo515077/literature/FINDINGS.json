@@ -1,0 +1,54 @@
+{
+  "observed_utc": "2026-12-03T10:28:51.697532+00:00",
+  "target": "mo-515077",
+  "canonical_statement_blob": "242d4ada5709aeac9bfcfc53abe6c90b648caca4",
+  "scope": "The full registered declaration is one explicitly asked part of MathOverflow question 2: weak unimodality of exact word-length sphere sizes on SL(2,Z/n) for every n≥2, using S, S inverse, T, T inverse.",
+  "origin": {
+    "author": "Alexander Chervov",
+    "question": "https://mathoverflow.net/q/515077",
+    "posted_utc": "2026-09-09T10:28:16+00:00",
+    "answer_count": 0,
+    "actual_API_answers": 0,
+    "actual_API_comments": 4,
+    "comments": "Stadnicki and Chervov discuss the Sanov generators and even moduli; Saunders cites related cubic PSL and triangle-group work. No comment gives the registered result.",
+    "additional_questions": "The post also asks about diameters, last-layer representatives, zeros of the growth polynomial, and other generator sets."
+  },
+  "paper": {
+    "primary_url": "https://arxiv.org/pdf/1705.02993#page=16",
+    "authors": [
+      "Igor Rivin",
+      "Naser T. Sardari"
+    ],
+    "section": "3.1 and 4.1",
+    "results": "Spectral results and numerical diameter comparisons for prime moduli. Their fixed four matrices in section 4.1 are the two shear matrices with off-diagonal ±2 and their inverses. They compare LPS and random families. The paper supplies no adjacent-sphere inequalities for standard S,T over all moduli."
+  },
+  "notebook": {
+    "primary_url": "https://www.kaggle.com/code/alexandervc/cayleypy-sl2-diameter-growth-by-bfs-v1-tutorial/",
+    "observed": "Chervov links it as empirical evidence. Direct notebook content and its exact range could not be verified: primary Kaggle raw endpoints returned HTTP 403. Do not infer a numerical cutoff from the link."
+  },
+  "verified_public_dataset": {
+    "project_commit": "d4e42c1a998ed6e11369f3209fdc74157d8d8923",
+    "data": "https://github.com/cayleypy/cayleypy/blob/d4e42c1a998ed6e11369f3209fdc74157d8d8923/cayleypy/data/sl_2_root_weyl_growth.csv",
+    "definition": "https://github.com/cayleypy/cayleypy/blob/d4e42c1a998ed6e11369f3209fdc74157d8d8923/cayleypy/graphs_lib.py#L1137",
+    "dataset_generator": "https://github.com/cayleypy/cayleypy/blob/d4e42c1a998ed6e11369f3209fdc74157d8d8923/cayleypy/datasets.py#L268",
+    "generator_identity": "At rank 2 e=[[1,1],[0,1]]=T and w=[[0,1],[-1,0]]=S inverse. Both inverses are included, so the generating set is exactly the registered symmetric set.",
+    "coefficient_comparison": "All nine published vectors for n=2 through 10 match mo515077-bounded-results.jsonl exactly. Different fundamental-roots CSV is not evidence for S,T beyond incidental agreement.",
+    "example_n5": [
+      1,
+      4,
+      11,
+      18,
+      22,
+      20,
+      20,
+      16,
+      6,
+      2
+    ],
+    "range": [
+      2,
+      10
+    ]
+  },
+  "prior_art_status": "No proof or counterexample of the exact registered all-n assertion located in the checked primary sources. No worldwide priority assertion. Finite computations provide bounded evidence only."
+}

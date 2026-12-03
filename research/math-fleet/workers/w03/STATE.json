@@ -2,15 +2,15 @@
   "active_run": {
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
     "worker_generation": 5,
-    "target": null,
+    "target": "mo-515077",
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "4eec0a1a1b623618e40e1e0919e8e802e3ab297e",
-    "target_generation": null,
-    "target_claim_commit": null,
-    "last_coordinator_operation_commit": "4eec0a1a1b623618e40e1e0919e8e802e3ab297e",
-    "heartbeat_at": "2026-12-03T10:12:38Z"
+    "heartbeat_commit": "741d592916351bf7325bae924f3741529dec9715",
+    "target_generation": 1,
+    "target_claim_commit": "c852541b6ff118964a875721f6f65d5fea463d89",
+    "last_coordinator_operation_commit": "741d592916351bf7325bae924f3741529dec9715",
+    "heartbeat_at": "2026-12-03T10:36:29Z"
   },
-  "active_target": null,
+  "active_target": "mo-515077",
   "control_branch": "math-fleet-control",
   "evidence": {
     "controller_recovery": {
@@ -871,7 +871,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Select one unoccupied exact w03 target. Obtain a live public lease with zero other workers, then acquire its internal target fence before proof development. Use a new run directory. The existing hourly continuation leaves the live worker lease with this foreground run and keeps H4 with the central publisher.",
+  "next_action": "Continue owned MO515077 research and public/internal heartbeats; keep accepted H4 with the central CLI publisher and monitor actual canonical arrival. Preserve both accepted proof packets and H4 readiness marker.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -891,8 +891,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "checked_covering_with_central_publisher_fresh_target_scouting",
-  "updated_at": "2026-12-03T10:17:32Z",
+  "status": "owned_mo515077_complete_unimodality_research",
+  "updated_at": "2026-12-03T10:37:04Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -1292,5 +1292,56 @@
     "entries_without_exact_proof_file": 24,
     "scope": "Absence of an exact proof file is only a candidate filter, not a closure or ownership clearance.",
     "erdos92_weak": "Not ready: canonical Erd\u0151s90 proof exports growth exceeding every fixed n^(1+C/loglog n), not a fixed polynomial exponent. It does not by itself contradict n^o(1) equidistant degree. Do not claim it on this implication."
+  },
+  "current_research": {
+    "id": "mo-515077",
+    "artifact_run_path": "research/math-fleet/workers/w03/runs/20261203T1025Z-mo515077",
+    "registered_scope": "Unimodality for every n>=2 of exact shortest-word layers in SL(2,Z/n) with S,T and inverses. This is the named unimodality subquestion, not all diameter or polynomial-root questions in the source.",
+    "source": "https://mathoverflow.net/questions/515077",
+    "statement_path": "statements/mo-515077.lean",
+    "statement_blob": "242d4ada5709aeac9bfcfc53abe6c90b648caca4",
+    "statement_sha256": "4f0551a6347516f295d8280dac1c3c329287e4e12dcd3c95804f72c68e55cd97",
+    "admission_canonical_main": "4c4611c0e4aa3f7a3de964f96797296adbfdd7fd",
+    "public_lease": "8f035c63-1cd0-46e0-9e47-83925661cbdf",
+    "public_role": "lead",
+    "other_workers_at_claim": 0,
+    "public_plan_note": 1078390,
+    "internal_claim": {
+      "read_head": "e9c5dab7d469d34cd0520b5ed4bbac3c618697ad",
+      "claim_commit": "c852541b6ff118964a875721f6f65d5fea463d89",
+      "lease": {
+        "expires_at": "2026-12-03T11:54:58Z",
+        "heartbeat_at": "2026-12-03T10:24:58Z",
+        "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
+        "started_at": "2026-12-03T07:04:32Z",
+        "target": "mo-515077",
+        "target_generation": 1,
+        "worker": "w03",
+        "worker_generation": 5
+      }
+    },
+    "independent_admission": "independent-admission.json",
+    "finite_exploration": {
+      "first": 2,
+      "last": 200,
+      "cases": 199,
+      "counterexamples": [],
+      "exact_independent_crosscheck_cases": 42,
+      "primary_published_table_crosscheck_cases": 9,
+      "kernel_verified": false,
+      "receipt": "exploration-receipt.json"
+    },
+    "ordinary_results": [
+      "Exact central-sign quotient reconstruction of every sphere for n>2.",
+      "Strictly increasing integral initial spheres and explicit modulus-dependent injection bounds."
+    ],
+    "ordinary_result_source": "theory/STRUCTURE.md",
+    "independent_ordinary_review": "theory/independent-review.md",
+    "unresolved": "Shape of the finite spheres after congruence identifications. No universal peak and no finite counterexample established.",
+    "lean_proof": null,
+    "official_verdict": null,
+    "upstream_pr": null,
+    "merged": false,
+    "next": "Extend exact computation with the reviewed quotient formula using compact indexing; independently attack late-layer monotonicity. A found counterexample requires independent replay and a genuine exact-target Lean certificate."
   }
 }

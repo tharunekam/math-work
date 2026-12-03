@@ -1,0 +1,150 @@
+{
+  "review": "Independent admission and shortest-word semantics review for the full registered target",
+  "reviewer": "math_work_audit",
+  "reviewed_at_utc": "2026-12-03T10:28:05+00:00",
+  "role": "Read-only source and finite-search reviewer. Authored neither the BFS code nor a candidate Lean proof.",
+  "target": {
+    "id": "mo-515077",
+    "declaration": "OMA.S_mo_515077.main",
+    "scope": "Weak unimodality of exact distance layers for the symmetric standard modular S,T generating set for every integer modulus n >= 2. The source post also asks about diameters, extreme elements, other generating sets and complex roots. The registration selects the layer-size observation from Question 2.",
+    "source": "https://mathoverflow.net/questions/515077",
+    "site_brief": "https://lefttosolve.com/p/mo-515077/agent.txt",
+    "canonical_snapshot": "6b7897d9e133a04c2c907fda5b45a4c598e2a7f2",
+    "registered_path": "statements/mo-515077.lean",
+    "registered_blob": "242d4ada5709aeac9bfcfc53abe6c90b648caca4",
+    "registered_sha256": "4f0551a6347516f295d8280dac1c3c329287e4e12dcd3c95804f72c68e55cd97",
+    "canonical_proof_present_in_snapshot": false,
+    "canonical_child_reduction_present_in_snapshot": false
+  },
+  "admission": {
+    "statement_pr": "https://github.com/lefttosolve2/open-math-agents/pull/139950",
+    "earliest_desk_snapshot": {
+      "asOf": "2026-12-03T10:10:53.410Z",
+      "earliest": {}
+    },
+    "worker": "w03",
+    "worker_generation": 5,
+    "target_generation": 1,
+    "control_commit_reported_by_coordinator": "c852541b6ff118964a875721f6f65d5fea463d89",
+    "public_claim": {
+      "lease": "8f035c63-1cd0-46e0-9e47-83925661cbdf",
+      "role": "lead",
+      "othersWorking": 0,
+      "team": []
+    },
+    "scope": "The saved all-state PR search returned one hit, the merged statement registration. The pending query was timestamped before the live claim."
+  },
+  "source_readback": {
+    "post": "literature/stackexchange-post.json",
+    "comments": "literature/stackexchange-comments.json",
+    "answers": "literature/stackexchange-answers.json",
+    "observation": "The author calls the layer counts experimental, names S,T among several generator choices, and links computations. The Sanov subgroup qualification in the comments concerns a different generating set. The retrieved source returned zero posted answers.",
+    "stackexchange-post.json_sha256": "39e68b497ec3502c183eb24b3927d05c728591f07e0097c5aef905b9c5b2b451",
+    "stackexchange-comments.json_sha256": "1a66fb499ebe8ecd5e38808546315dd8dead107b56e28eeafe2306369f5576a9",
+    "stackexchange-answers.json_sha256": "0856db92352477ebc2681a6f252dc5a2c473e060b853791d0ff8350d88b898d9"
+  },
+  "mathlib": {
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "file": "Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.lean",
+    "declarations": [
+      "ModularGroup.S",
+      "ModularGroup.T",
+      "ModularGroup.S_inv",
+      "ModularGroup.coe_T_inv"
+    ],
+    "formulae": {
+      "S": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "S_inv": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "T": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "T_inv": [
+        [
+          1,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "bfs_semantics": {
+    "vertex": "A determinant-one matrix over ZMod n. Each entry has its canonical residue in [0,n). The identity is (1,0,0,1). Matrices differing by a central minus sign are distinct whenever their entries distinguish them.",
+    "multiplication": "The source uses a List.prod of generators; appending a letter multiplies on the right. Ordered tuple (a,b,c,d) is row-major.",
+    "right_neighbors_mod_n": {
+      "S": [
+        "b",
+        "-a",
+        "d",
+        "-c"
+      ],
+      "S_inv": [
+        "-b",
+        "a",
+        "-d",
+        "c"
+      ],
+      "T": [
+        "a",
+        "a+b",
+        "c",
+        "c+d"
+      ],
+      "T_inv": [
+        "a",
+        "b-a",
+        "c",
+        "d-c"
+      ]
+    },
+    "frontier": "At depth zero the frontier is the singleton identity. The next frontier is the union of four translates of the current frontier minus every vertex reached at earlier or current depth. Induction using the last letter proves equality with the registered shortest-word layer. Equivalent generator images at n=2 and alternative words are deduplicated. Unreachable vertices contribute to no layer.",
+    "cpp_source": "cayley_layers.cpp",
+    "cpp_source_sha256": "cf827323a39b98bfd00ef80a0e0106648c073096df52635331fa2eeca7a50cd4",
+    "cpp_review": "All four transformations match the displayed right products. The queue processes fixed [begin,end) ranges. Seen.insert compares full keys, and the zero-matrix sentinel is excluded by determinant one. Four eight-bit fields encode all residues injectively for 2 <= n <= 256. The independent total cardinality check is supplementary.",
+    "python_source_sha256": "59992a4a48d9651be4b021f6c1ded315e8f274dfad27556c303da348cb229feb",
+    "provided_python_data_sha256": "c31fa64af2eb0f5c02fdb58b88b1fcff2609ca02bf6d32a626b1f542ba5c60a9",
+    "provided_python_range": [
+      2,
+      43
+    ],
+    "provided_python_observation": "42 consecutive moduli, row totals consistent and no reported strict decline followed by an increase. These are search observations."
+  },
+  "conditional_certificate": {
+    "status": "Design only. No witness, Lean derivation or official checker result reported by this review.",
+    "witness": "Record n >= 2 and indices i < j with layerSize(n,i) > layerSize(n,i+1) and layerSize(n,j) < layerSize(n,j+1). A weak peak greater than i contradicts the first inequality. Every remaining peak is at most i and contradicts the second inequality at j. Plateaus alone do not refute the claim.",
+    "verification": [
+      "Retain positively identified source bytes, n, both indices and all four counts. Independently reproduce a prospective witness with a second representation.",
+      "Give a checked equivalence between canonical residue tuples of determinant one and SL(2,ZMod n), including correctness of identity, all four moves and equality of the encoded matrices.",
+      "Certify the frontier recurrence through j+1. Sorted, duplicate-free finite sets of packed vertices or a verified finite-set representation permit extensional equality of the next frontier with the four translates minus the cumulative visited set. Rechecking the recurrence supplies the required completeness as well as reachability.",
+      "Transport the four exact frontier cardinalities through the equivalence to Nat.card of the registered subtypes. Use kernel-checked closed arithmetic plus the peak contradiction to derive OMA.disproof. The target needs neither every vertex beyond j+1 nor an analytic diameter or order formula.",
+      "Whole-group enumeration at large n may exceed kernel or submission budgets. Runtime logs, hashes, group-order totals and the reported counts alone do not certify the necessary equalities. The site excludes native_decide and untrusted computation axioms."
+    ]
+  }
+}
