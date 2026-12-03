@@ -1,0 +1,145 @@
+{
+  "completed_at": "2026-12-03T23:54:13.916431+00:00",
+  "scope": "Exact algebraic obstruction for the displayed 16-by-32 integral array. Full integer splitting, 16 minimal generating signed circuits, all circuit-subset bounds, no unit minor, and the four-row overlap. The array cannot literally be a relative simplicial boundary on these labels. The unrestricted MO 364725 question stays open.",
+  "source_packet": {
+    "TENSOR-OBSTRUCTION.md": "539c98b19d6f199d120f454ea9cb9a3b6d6ad105be783b8e044585b299b67e1c",
+    "verify_tensor.py": "b8d8e1a314f1f528eb9c479237acea34ce869cb00bc7ee3a5f570adea56c0a5b",
+    "tensor-check.json": "66e2ab801c9eeaecb7ff537c33f984cdbafe48f253d156a451eab5c6af7502cf"
+  },
+  "independent_python": {
+    "verifier_sha256": "bbe58e49664abb3b035fb8dbfdce3652b120de8e84ee99eae8d43616d9d0b60e",
+    "result_sha256": "1d9bbd8cc25356811e3edf1d299800b3178e01a130fb842b55d4190e16407749",
+    "explanatory_review_sha256": "20e500a1f52a87f29a37cae8352d104e5938d953ab319d9960a854c9d5923f6c"
+  },
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "strict": [
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "lock": "shared on common lean-env/runtime.lock, with read-only shared dependencies and a private write directory",
+    "module_results": {
+      "Tensor": {
+        "command": "bash run-lean.sh -o Tensor.olean Tensor.lean",
+        "exit": 0,
+        "source_sha256": "a15f981c38f5dcdaf6c182b1640b91d6a9e49f2fb65ef077a63a39fa4a1cb25f",
+        "log_sha256": "39f2597f70a89a368cff28d207b587ef06bf4032d30bb58a3abd527103e25d74",
+        "audited_declarations": {
+          "W01Tensor.no_unit_minor": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "Split": {
+        "command": "bash run-lean.sh -o Split.olean Split.lean",
+        "exit": 0,
+        "source_sha256": "78db677708dff627e40e67ca6979dee8af664b42494d9e45f5f7471cdc74300a",
+        "log_sha256": "9d3d9dc901bb5a27d87de651839383f054e81397b909728795fa9337d0b3555c",
+        "audited_declarations": {
+          "W01Tensor.integral_kernel": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.integral_surjection": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.integral_injection": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.red_columns_agree": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.blue_columns_agree": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "Circuits": {
+        "command": "bash run-lean.sh -o Circuits.olean Circuits.lean",
+        "exit": 0,
+        "source_sha256": "1c5ab5db8455e4010fd4eaa640c718ac40269b9026b2baac4354534a79683141",
+        "log_sha256": "2f1fe0a9060e88534b97303011554f7fa00e8b87553ee8eb9e89fab2aa75f887",
+        "audited_declarations": {
+          "W01Tensor.circuit_minimal": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.size_seven": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.signed_entries": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W01Tensor.repeated_rows": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W01Tensor.circuit_coordinates": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.supported_dependence": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.subset_bound": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "Support": {
+        "command": "bash run-lean.sh -o Support.olean Support.lean",
+        "exit": 0,
+        "source_sha256": "3c49623de05b16951c38bbcd571105382aae1f949508335d10a5c9aa98b1f490",
+        "log_sha256": "a74b0c49800e0d451f5135e617f41d7e95c50e9d3590b664c72dccccd5f57b2c",
+        "audited_declarations": {
+          "W01Tensor.rational_support_rank_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W01Tensor.support_rank_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "RationalSupport": {
+        "command": "bash run-lean.sh -o RationalSupport.olean RationalSupport.lean",
+        "exit": 0,
+        "source_sha256": "afc99c19032b3b248b35b17c839589548ba0122856d1cbf3ef4f03183cdb4830",
+        "log_sha256": "eead7c3eff34935427b39a44897a975ce629af402ff7a539d7863d6e78ea858b",
+        "audited_declarations": {
+          "W01Tensor.rational_full_support": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  },
+  "interpretation": "rational_full_support takes arbitrary pairs of 4-by-4 rational coefficient matrices, assumes their full tensor image is zero and both supports lie inside the displayed generator, and concludes that the two entire coefficient matrices equal the same rational scalar times its red and blue coordinates. Every generator has seven signed nonzero entries. This rules out dependence on every proper subset."
+}

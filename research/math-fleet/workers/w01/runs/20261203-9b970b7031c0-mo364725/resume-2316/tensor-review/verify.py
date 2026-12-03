@@ -22,7 +22,6 @@ I=mat(16,16,unit)
 assert mul(A,S)==mul(T,C)==I
 assert mul(A,C)==mul(T,S)==mat(16,16,lambda i,j:0)
 assert add(mul(C,T),mul(S,A))==mat(32,32,unit)
-maxsupport=0
 for z in tr(C):
  support=[j for j,x in enumerate(z) if x]
  assert len(support)==7 and {z[j] for j in support} <= {-1,1}
