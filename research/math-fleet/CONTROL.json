@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T07:52:45Z",
-      "op": "record",
-      "revision": 966,
-      "run_id": "w04-20261203-a172125-fleet-3a0c62df",
-      "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-      "worker": "w04"
-    },
-    {
       "at": "2026-12-03T07:53:27Z",
       "op": "heartbeat",
       "revision": 967,
@@ -815,9 +807,17 @@
       "run_id": "w09-20261203-2e5e7e862e5e-new-math",
       "target": "mo-121687",
       "worker": "w09"
+    },
+    {
+      "at": "2026-12-03T09:22:20.083870Z",
+      "op": "record",
+      "revision": 1066,
+      "run_id": "w05-20261203-254f0766-fresh-full",
+      "target": "mo-489584",
+      "worker": "w05"
     }
   ],
-  "revision": 1065,
+  "revision": 1066,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2909,22 +2909,33 @@
       "publish_intent": null,
       "record": {
         "evidence": {
+          "auxiliary_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "auxiliary_exit_code": 0,
+          "auxiliary_receipt": "formal/conditional-classification.receipt.json",
+          "auxiliary_sha256": "48aca40c55e2462bba55abd8f5d5af833c264d1ce1ab7e5572e637899b81801e",
           "cash_prize": false,
+          "checked_auxiliary": "formal/ConditionalClassification.lean",
           "checkpoint": "research/math-fleet/workers/w05/runs/20261203-254f0766-mo489584/CURRENT_STATUS.json",
+          "exact_frontier": "research/math-fleet/workers/w05/runs/20261203-254f0766-mo489584/EXACT_FRONTIER.md",
           "external_site_lease": false,
-          "global_bound_receipt": "formal/global-length-bound.receipt.json",
-          "global_bound_sha256": "31389ff813c95dbf69ac15602cb8f6f1666af449f399dc2b4b0cd9242b977712",
-          "maximum_principle_sha256": "ed15b98062bef682f98ed89620af32be8c4991e80f2f112c0375ab2bca325c21",
-          "next_action": "Check exact binary application, pending after shared-runtime lock timeout75. Resolve bounded-length/gap bridge, especially period-one eventual rank>=3. New all-ranks localization and negative models are under review.",
+          "next_action": "Same target resume after fresh lease acquisition. Use EXACT_FRONTIER.md and checked ConditionalClassification; close bounded shortest length => uniformly bounded denomination gaps. Reuse reviewed rank localization/partner augmentation. Do not restart old geometry seed, rescout prior rejected targets, or submit an R4/conditional proof as root.",
+          "official_root_checker_accepted": false,
+          "pending_compiler_processes": 0,
           "publication_ready": false,
           "research_branch": "research/math-fleet/w05",
-          "research_commit": "4f8129910b03c8589e7856a067177eeaed117c2f",
+          "research_commit": "eef71f31569778531e322914e88000f6c3d105b1",
           "root_proof_exists": false,
-          "scope": "Root remains unproved. Two substantive auxiliary files passed pinned Lean with only permitted axioms. Explicit-shortening theorem supplies a global bound under exact witness/prefix hypotheses."
+          "scope": "Full root unresolved. Complete standalone auxiliary proves binary OR globally bounded shortest length under positivity/growth/UniqueSSR; unbounded-gap implication is still missing. No R1 import. Four nested standalone versions passed Lean; no root acceptance is inferred.",
+          "upstream_merged": false,
+          "upstream_pr": null
         },
         "owner": "w05",
         "stage": "research",
-        "updated_at": "2026-12-03T08:56:15.318123Z"
+        "updated_at": "2026-12-03T09:22:20.083870Z"
       }
     },
     "mo-503885": {
@@ -6360,7 +6371,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:21:57.205942Z",
+  "updated_at": "2026-12-03T09:22:20.083870Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
