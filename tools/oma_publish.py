@@ -795,10 +795,15 @@ class GitBatchPriority:
         with tempfile.TemporaryDirectory(dir=self.state_dir, prefix="batch-paths-") as tmp:
             scratch = Path(tmp)
             queue = scratch / "queue.tsv"
-            if previous:
-                changed = open_competing_batches(updated_since=previous)
+            try:
+                listed = open_competing_batches(updated_since=previous or "1970-01-01T00:00:00Z")
+            except (Unavailable, KeyError, ValueError):
+                if previous:
+                    raise
+                # The upstream helper can also produce the full listing via REST.
+            else:
                 queue.write_text("".join(f"{n} {(pr.get('author') or {}).get('login', '-')} {pr['createdAt']}\n"
-                                         for n, pr in sorted(changed.items())))
+                                         for n, pr in sorted(listed.items())))
             library = scratch / "batch_lib.sh"
             library.write_bytes(git_blob(self.oma, self.canonical, "tools/batch_lib.sh"))
             script = """
@@ -814,8 +819,14 @@ build_open_paths "$queue" "$output" || exit
             if coreutils.is_dir():
                 env["PATH"] = str(coreutils) + os.pathsep + env["PATH"]
             out = scratch / "paths.tsv"
-            run("bash", "-uo", "pipefail", "-c", script, "oma-batch-paths", str(library), str(self.repo),
-                UPSTREAM, str(queue), str(out), timeout=1600, env=env)
+            try:
+                run("bash", "-uo", "pipefail", "-c", script, "oma-batch-paths", str(library), str(self.repo),
+                    UPSTREAM, str(queue), str(out), timeout=1600, env=env)
+            except Unavailable as error:
+                missing = scratch / "paths.tsv.missing"
+                if missing.is_file() and missing.stat().st_size:
+                    raise Unavailable(f"GitHub batch index is missing {len(missing.read_text().splitlines())} PR heads") from error
+                raise
             self.paths.update(path for line in out.read_text().splitlines()
                               if SOURCE_PATH.fullmatch(path := line.partition("\t")[0]))
         self.since = since
@@ -924,7 +935,15 @@ def publish(args, state_file, state, priority_paths=None):
     batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
     priority_paths = priority_paths or GitBatchPriority(args.oma, upstream["head"], args.state_dir).open_paths
     open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
-    open_paths.update(priority_paths(state))
+    try:
+        open_paths.update(priority_paths(state))
+    except Unavailable:
+        for batch in batches:
+            try:
+                record_status(batch, upstream["files"], existing_pr(batch["branch"]))
+            except (Unavailable, ValueError, KeyError):
+                continue
+        raise
     sent = False
     for batch in batches:
         try:

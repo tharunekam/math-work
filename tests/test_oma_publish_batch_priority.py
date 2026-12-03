@@ -90,8 +90,11 @@ build_open_paths() {{
             index = publisher.GitBatchPriority(root, "a" * 40, root)
             with mock.patch.object(publisher, "git_text", return_value=f"https://github.com/{publisher.UPSTREAM}.git"), \
                     mock.patch.object(publisher, "git_blob", return_value=library), \
-                    mock.patch.object(publisher, "open_competing_batches", side_effect=[{185742: self.oeis}, {1: self.oeis}]):
+                    mock.patch.object(publisher, "open_competing_batches", side_effect=[
+                        publisher.Unavailable("initial query unavailable"), {185742: self.oeis}, {1: self.oeis},
+                    ]) as listing:
                 self.assertEqual(index.open_paths({}), {LATIN})
+                listing.assert_called_once_with(updated_since="1970-01-01T00:00:00Z")
                 self.assertEqual(index.open_paths({}), {LATIN, A172125})
                 with self.assertRaises(publisher.Unavailable):
                     index.open_paths({})
