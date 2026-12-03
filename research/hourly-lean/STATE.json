@@ -1,0 +1,1251 @@
+{
+  "schema_version": 2,
+  "project": "Left to Solve hourly research and Lean proof development",
+  "updated_at": "2026-11-29T22:21:13Z",
+  "owner_github_login": "tharunekam",
+  "owner_repository": "tharunekam/open-math-agents",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "research_branch": "research/lean-hourly-20261129",
+  "state_path": "research/hourly-lean/STATE.json",
+  "task_instructions_path": "research/hourly-lean/TASK.txt",
+  "user_timezone": "America/Chicago",
+  "automation": {
+    "id": null,
+    "status": "enabled",
+    "requested_interval_seconds": 3600,
+    "requested_first_run_local": "2026-11-29T05:41:00-06:00",
+    "requested_model_label": "6 Pro",
+    "actual_model_verified": false,
+    "title": "Advance Lean math research",
+    "next_run_time": "2026-11-29T16:41:00-06:00",
+    "timezone": "America/Chicago",
+    "timing_mode": "exact_schedule",
+    "no_scheduled_end": true,
+    "environment_selection": "inherited",
+    "selected_environment_details_available": false
+  },
+  "handoff": {
+    "leader": "ChatGPT",
+    "agy_expected_to_finish_before_first_run": true,
+    "agy_connection_required_for_research": false,
+    "supersedes_previous_15_minute_agy_activation_gate": true,
+    "agy_activity_observed_through": "2026-11-29T22:10:27Z",
+    "latest_observation": "New AGY/Gemini-labelled PRs continued to arrive during the interactive run; do not assume that the earlier finish estimate means AGY stopped."
+  },
+  "coordination": {
+    "state": "idle",
+    "owner_run_id": null,
+    "heartbeat_at": null,
+    "lease_expires_at": null,
+    "lease_duration_seconds": 5400,
+    "checkpoint_interval_seconds": 900,
+    "service_lease_tokens_must_remain_private": true,
+    "last_released_by": "interactive-20261129T2150Z",
+    "last_released_at": "2026-11-29T22:21:13Z"
+  },
+  "research_policy": {
+    "use_primary_sources": true,
+    "novelty_audit_before_work_and_submission": true,
+    "independent_review_when_available": true,
+    "parallel_subagents_within_platform_limits": true,
+    "artificial_one_hour_deadline": false,
+    "check_statement_fidelity_separately": true,
+    "require_official_check_before_submission": true,
+    "require_official_verdict_and_merge_for_acceptance": true
+  },
+  "verification_baseline": {
+    "lean_version": "4.33.1",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "checker_commit": "997e250e2ff63427d0b364ed986f2ab40a5562c9",
+    "status": "interactive_pinned_lean_ready_kernel_checks_passed",
+    "last_blocker": "Runtime restored; exact Erdos142 refutation and two Erdos396 positive helpers kernel-verified. Step-disproof submission rejected by unmodified official policy, not by Lean. Future automation tool/runtime availability must be checked, not assumed.",
+    "github_connector_authenticated_at_setup": true,
+    "shell_gh_authenticated_at_setup": false,
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checker_blob": "321fb7631c85086e832f78b9c58a6f35fd3ed45a",
+    "bootstrap": "research/hourly-lean/runtime/bootstrap_lean.sh",
+    "last_checked_at": "2026-11-29T22:21:13Z",
+    "exact_target_guard_verified": true,
+    "standard_axioms_only": true
+  },
+  "active_attempts": [
+    {
+      "problem_id": "Erdos396.erdos_396.R1.H2.R1.H3",
+      "status": "positive_prime_power_helpers_kernel_verified_no_claim",
+      "kind": "open_problem_intermediate_research",
+      "notes": "research/hourly-lean/erdos396/NOTES.md",
+      "candidate": "research/hourly-lean/erdos396/LargePrimeExclusion.lean",
+      "audit_script": "research/hourly-lean/erdos396/audit.py",
+      "audit_sha256": "a78e872f790417248ba2bc4d81b487df440fdc1d1f88720251ff549fccb41cb3",
+      "result": "Independently certified existing k=16 and k=17 witnesses; excluded 38 consecutive endpoints near k=17 witness for k=18 using known large-prime obstruction. No novel global solution or Lean check.",
+      "existing_k17_proof": "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos396.erdos_396.R1.H2.R1.H2.lean",
+      "next_action": "Inspect current remaining reduction target and constructive routes using the verified obstruction. Helper does not prove the global existence conjecture; avoid repeating prior exhausted scans without a new argument.",
+      "followup": {
+        "date": "2026-11-29T12:55:00Z",
+        "notes": "research/hourly-lean/erdos396/ALIGNMENT_NOTES.md",
+        "candidate": "research/hourly-lean/erdos396/HalfWindowPayment.lean",
+        "scripts": [
+          "research/hourly-lean/erdos396/erdos396_sieve.py",
+          "research/hourly-lean/erdos396/erdos396_aligned.py"
+        ],
+        "exact_target": "Erdos396.erdos_396.R1.H2.R1.H3; new R4 H2 remains open-core, proposed alignment does not establish exact H2",
+        "result": "Replace extra prime factors p in (L/2,L] with excluded residue t=(M/p)^(-1) mod p; rigorous small-prime payment argument. Width 19 M=59397021684000; 34560 times as many eligible endpoints as strict R4 progression. Partial window sieve rejects 31336 of 100001; aligned scan 74825 of 100001 meet sufficient alignment and 24443 of those have deficient prime <=200000; 50382 remain. No witness found, no Lean compilation.",
+        "source_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+        "script_sha256": [
+          "db6c8240b9ae927f1b99105c3116c894c72beb0644bb4f6e31b654df6ef7c5f2",
+          "15f931758e996d2dbccab67ead9ba689de03a37111ebeb9c810310f04395cc75"
+        ]
+      },
+      "upstream_r4_h1": "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos396.erdos_396.R1.H2.R1.H3.R4.H1.lean",
+      "full_sieve": {
+        "date": "2026-11-29T14:49:00Z",
+        "notes": "research/hourly-lean/erdos396/FULL_SIEVE_NOTES.md",
+        "candidate": "research/hourly-lean/erdos396/PrimePowerExclusion.lean",
+        "scripts": [
+          "research/hourly-lean/erdos396/full_sieve.py",
+          "research/hourly-lean/erdos396/verify.py"
+        ],
+        "range": {
+          "t_min": 1,
+          "t_max": 100001,
+          "M": 59397021684000,
+          "k": 18
+        },
+        "result": "All 100001 endpoints n=M*t-1 excluded by independently rechecked prime valuation certificates; 74823 satisfy relaxed alignment, 25178 outside also excluded. 99982 selected witnesses p>19, 19 p<=19. 82477 witnesses meet old and strengthened obstruction; remaining 17524 exact valuation exclusions. No witness, no infinite conjecture proof, no Lean check.",
+        "certificate_csv_sha256": "296f914986afaf2532dc07133308696c5be0f6ea4f2c5f27a1de8eec63ecd595",
+        "script_sha256": [
+          "4e2babf3ad722862d7673b7102fa88a5e034159974731aa22e52c5ce5e9ce40c",
+          "300da7b6d13d45a7090ac14971e87ec463f19bd6b713e372f64a86373078fc79"
+        ],
+        "lean_sha256": "8d7392b8f127579b3628afdc65ef1f0be3dd428c995e651b1f7f4086ac84cc81",
+        "mathematical_lemma": "For k<n, p prime >2k, e>=1 and p^e | n-j for 0<=j<=k, divisibility forces p^(2e)<=2n. For odd p, stronger 2(n-j)>=p^e(p^e+1). Kummer: no first e carries, high positions bounded. Generalizes e=1 public obstruction; no novelty claim.",
+        "prior_art": [
+          "https://www.erdosproblems.com/forum/thread/396",
+          "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Choose/Factorization.lean"
+        ],
+        "source_blob": "dc5d6dd8b3463f8d5600dea352d6ee35bd440c63",
+        "next_action": "Park numeric search; resume only with new construction or genuinely informative search. Compile helper when Lean available. R4.H2 not found as proof file; exact live brief unavailable, no desk claim.",
+        "lean_verification": {
+          "date": "2026-11-29T22:21:13Z",
+          "candidate": "research/hourly-lean/erdos396/PrimePowerExclusion.lean",
+          "sha256": "8bb0aa7722e2546d59603209c8ff846363ed2d23f80d6ca705e7bd6c34ba6801",
+          "theorems": [
+            "Research.Erdos396.valuation_lt_of_offset",
+            "Research.Erdos396.no_dvd_of_prime_power_offset"
+          ],
+          "verification": "research/hourly-lean/erdos396/PrimePowerExclusion.verification.json",
+          "independent_review": "research/hourly-lean/erdos396/prime-power-independent-review.json",
+          "result": "Under n=p^e q+j, 2j<p and 2n<p^(2e), central-binomial p-valuation is below e; thus suitable p^e divisor of a descending-factorial term obstructs divisibility. Both original statements kernel-checked; no weakening, standard axioms only.",
+          "full_problem_solved": false,
+          "submitted": false
+        }
+      },
+      "verified_helper": {
+        "date": "2026-11-29T22:21:13Z",
+        "candidate": "research/hourly-lean/erdos396/PrimePowerExclusion.lean",
+        "sha256": "8bb0aa7722e2546d59603209c8ff846363ed2d23f80d6ca705e7bd6c34ba6801",
+        "theorems": [
+          "Research.Erdos396.valuation_lt_of_offset",
+          "Research.Erdos396.no_dvd_of_prime_power_offset"
+        ],
+        "verification": "research/hourly-lean/erdos396/PrimePowerExclusion.verification.json",
+        "independent_review": "research/hourly-lean/erdos396/prime-power-independent-review.json",
+        "result": "Under n=p^e q+j, 2j<p and 2n<p^(2e), central-binomial p-valuation is below e; thus suitable p^e divisor of a descending-factorial term obstructs divisibility. Both original statements kernel-checked; no weakening, standard axioms only.",
+        "full_problem_solved": false,
+        "submitted": false
+      }
+    },
+    {
+      "problem_id": "oeis-a000009.R10.H1.R1.H1",
+      "status": "mathematically_refuted_not_lean_checked_no_claim",
+      "kind": "auxiliary_reduction_hypothesis_research",
+      "statement": "Uniform supply of more than floor(log2(x)/32) distinct strict-partition values a in [x,3x/2] avoiding strict-partition divisors s>=1000 with s²<=x, equivalently the event condition in R1 by supply_at_events_iff. This is not Sun's original conjecture.",
+      "notes": "research/hourly-lean/a000009/NOTES.md",
+      "candidate": "research/hourly-lean/a000009/DensityObstruction.lean",
+      "audit_script": "research/hourly-lean/a000009/window_audit.py",
+      "audit_sha256": "1e058eb25c00c428d2f16374988bca133749c85911caf7bd58216ed709f5e180",
+      "source_statement_blob": "3322d46033a175938693060fb39187ee2808f304",
+      "source_reduction_blob": "dcb6fbdfc602d077721f8e436f0fcee8e21b6c7b",
+      "alternative_reduction_blob": "19139a266d812d53a492acf6390d468898c716dc",
+      "literature": [
+        "https://doi.org/10.1023/A:1009711020492",
+        "https://oeis.org/A000009"
+      ],
+      "result": "Gordon–Ono Theorem 1 gives density zero of indices with 2048 not dividing q(n). Elementary distinct partition injection gives q(n)>=2^m when n>m²+m. Uniform supply at x_j=2^(32j), j=t,...,2t-1 forces at least t² distinct exceptional indices i<(64t+1)^2 for arbitrarily large t, contradicting density zero. R2 already anticipates density obstacle; novelty not asserted. Exact finite scan through q(20000), no finite supply counterexample, min R1 margin 18 and R2 pair supply 24; does not test all R2 conditions. No official check or submission.",
+      "next_action": "Do not attempt to prove false R1.H1. Compile finite counting helper, investigate formalizing Gordon–Ono or certified explicit counterexample if meaningful and eligible. Do not conflate with original Sun conjectures or R2 fixed pair condition."
+    },
+    {
+      "problem_id": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H1",
+      "status": "partial_mathematical_research_no_claim",
+      "kind": "open_problem_intermediate_research",
+      "notes": "research/hourly-lean/erdos101/OVERLAP_NOTES.md",
+      "audit_script": "research/hourly-lean/erdos101/overlap_audit.py",
+      "audit_sha256": "4e37080aac8455f8eaa8774dee9366f5e7aa29c363a518c240dbccedeafeea01",
+      "source_reduction_blob": "b2be563e833e0ab1756ce8efc9a33f92f3b3a287",
+      "literature": [
+        "https://doi.org/10.1007/s00454-023-00556-3",
+        "https://arxiv.org/abs/1107.0327",
+        "https://www.erdosproblems.com/101"
+      ],
+      "result": "For shared-coordinate pairs (a,b),(a,c), b≠c, common quadruple neighbors ≤6 P4(a)+4 I4(b,c), proved by splitting equal and distinct witness cases. 3299 exact integer comparisons passed. Novelty incomplete, not full H1, not Lean-checked. Bounded-degree component transfer is known and already substantially formalized in R1.H2.R1, so parked redundant classification draft.",
+      "next_action": "Audit remaining H1 descendants and pending PRs before formalizing; use existing upstream geometry lemmas. Prefer tractable eligible known results once event redirect ends."
+    },
+    {
+      "problem_id": "Erdos1160.erdos_1160.variants.sum.R3.H1",
+      "status": "prior_claimed_solution_for_parent_conditional_arithmetic_only_no_claim",
+      "kind": "known_result_formalization_research",
+      "date": "2026-11-29T19:46:30Z",
+      "notes": "research/hourly-lean/erdos1160/LITERATURE_AND_DEFICIT.md",
+      "candidate": "research/hourly-lean/erdos1160/DeficitFromUniformBound.lean",
+      "audit_script": "research/hourly-lean/erdos1160/audit.py",
+      "source_statement_blob": "3074b7cc2013e5f060174eb00dc815282f6b3ee5",
+      "source_reduction_blob": "5c5b01c2fb4ca7e0d247b76fcaff21e8b8bfb737",
+      "literature": [
+        "https://arxiv.org/abs/2610.14509",
+        "https://arxiv.org/abs/2610.11092",
+        "https://doi.org/10.2307/2946623"
+      ],
+      "result": "Li–Qiao Corollary 1.5 and §16.7 explicitly claim eventual sum inequality, matching exact target (not all-m conjecture). Upstream R3 already recognizes Su–Xia result. Alternate conditional proof of R3.H1 from uniform upper count f(n)^27≤n^(2d²+C(d+1)) for prime-power exponents ≤d and Higman lower. R=C+20, k≥2R, 8≤9 bounds odd prime exponents. Exact arithmetic audited: 100701 budgets, 50100 gap identities, 41344 prime-power divisor checks. No formalization of enumeration bounds or Lean check; no novelty claim.",
+      "next_action": "Park parent first-discovery search; read exact downstream brief and check existing claims before compiling any useful helper. Actual proof of enumeration inputs still needed. Do not report exact solved elsewhere without validating protocol and evidence."
+    },
+    {
+      "problem_id": "Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H2",
+      "status": "complementary_research_parked_pending_external_pr_no_claim",
+      "kind": "known_result_formalization_helper",
+      "date": "2026-11-29T20:51:48Z",
+      "notes": "research/hourly-lean/erdos743/REGULAR_FACTOR_NOTES.md",
+      "candidate": "research/hourly-lean/erdos743/FactorCutArithmetic.lean",
+      "audit_script": "research/hourly-lean/erdos743/audit.py",
+      "audit_sha256": "0a0fc446a314924ba9702f4dbfb4df5719b1dcd2b099cac84f215c213f1c5825",
+      "source_reduction_blob": "66668b714da69477fcc672afcba8906d04f32be6",
+      "research_blobs": [
+        {
+          "name": "REGULAR_FACTOR_NOTES.md",
+          "sha": "d4618f9312b07ec09d7212ffae060ccaa4912269",
+          "bytes": 7660
+        },
+        {
+          "name": "FactorCutArithmetic.lean",
+          "sha": "8d1fd8aa44e173cd67bf18adeb277f98c94abdbe",
+          "bytes": 1669
+        },
+        {
+          "name": "audit.py",
+          "sha": "fe33ba36bb7468a2e371aa41e2cc3d42d22bc641",
+          "bytes": 4330
+        }
+      ],
+      "external_pr": {
+        "number": 112729,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/112729",
+        "head_sha": "f61f3dec97c2307f0ec233eb6776d079c390b475",
+        "state": "open",
+        "merged": false,
+        "verdict": "not confirmed; commit check-runs returned none"
+      },
+      "literature": [
+        "https://arxiv.org/abs/2106.11720",
+        "https://arxiv.org/pdf/1906.11558",
+        "https://doi.org/10.1016/j.jctb.2026.04.004"
+      ],
+      "result": "Regular factor alternative to marginal bound in Allen et al. Lemma 20, not uniform matching on all matchings. Balanced side N, min degree >=(mu-eps)N, good ordered codegrees <=(mu²+eps)N except eps N² pairs, eps<=mu^5/32768, N>=4096/mu^4 imply spanning floor(3muN/4)-regular subgraph by variance and Ore cuts. Reduce Ore criterion to ordinary Hall via private edge nodes and r slots per vertex, then decompose factor into r edge-disjoint matchings. Explicit constants also yield required 2/(mu*m) edge marginal with nominal m. All 66066 labeled balanced bipartite graphs of sizes 1–4 compared to independent regular-subgraph DP oracle; 329780 graph/degree decisions, 7205 gadget decisions, 2545 decompositions, 1129634 arithmetic checks. H2 cross-round bounds remain; not a full H2 proof, no novelty claim or Lean check.",
+      "next_action": "Park H2 while exact external PR 112729 pending; if needed, prove the general finite Hall gadget theorem using pinned Mathlib Hall/Finite.lean; verify exact cross-round constants before any submission."
+    },
+    {
+      "problem_id": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "status": "complementary_research_parked_pending_external_pr_no_claim",
+      "kind": "known_result_formalization_helper",
+      "date": "2026-11-29T21:49:20Z",
+      "source_revision": "ebdfeaa03811094088cc2ecc11e693fb3de06513",
+      "checker_blob": "0863c4994bab16c572c45e96c10ce850144e9a47",
+      "literature": [
+        "https://arxiv.org/abs/2206.08001",
+        "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+      ],
+      "external_prs": [
+        {
+          "number": 18378,
+          "head_sha": "5754e3f864117a029003f4bc72ef4f33f9ecf2b2",
+          "state": "open",
+          "observation": "Exact filename but older finite Fourier-kernel H2 proof, mismatched current analytic target; reconcile server revision before interpreting."
+        },
+        {
+          "number": 110759,
+          "head_sha": "c15056ab4aeb960e8d1c92321cf4e34958d09781",
+          "state": "open",
+          "observation": "Pending R1.H2.R1 splitting Green Prop15.3 and Lemma15.2."
+        }
+      ],
+      "result": "Conditional stronger uniform weighted cosine error O_eps(A N^(1+eps) T^(-1/6)) for 1<=T<=N^(1/120), A=sum |b_alpha|. From Prop4.6 unweighted prefix estimate and Cor6.4/Prop5.1 crude pointwise E_T(m)=O_delta(N^delta T^(1/6)), split at M=ceil sqrt(N). T <= (M+1)^(1/48) allows same approximant in all late prefix sums. Expand f*cos into two shifted exponentials; tail prefix bound Bm with B=O(A N^delta T^(-1/6)). Discrete Abel identity gives weighted bound B sum w; sum w <= 2 sqrt(YN)=O(N). Early portion <= O(A N^(3/4+delta) T^(1/6)), absorbed by T^(1/3)<=N^(1/360). No good-scale or integral decomposition required for this conditional step; remaining analytic estimates and exact Lean statement correspondence not formalized. No novelty claim.",
+      "audit": {
+        "exact_abel_comparisons": 1170165,
+        "cutoff_checks": 9999,
+        "rational_exponent_checks": 3,
+        "exit_code": 0
+      },
+      "local_artifacts": [
+        {
+          "name": "ABEL_NOTES.md",
+          "sha256": "9a32ae1eed3da1a1b07369cc65b8827b67b4de134fe8fd2ff512c3d2ffdb416f"
+        },
+        {
+          "name": "AbelPrefix.lean",
+          "sha256": "fc8785d1fb6a90b053bf33bac83a7b5feef2f99891bf092cbbd10e38fc1ee180"
+        },
+        {
+          "name": "audit.py",
+          "sha256": "73b3962145f0ca61751fae45cacc49d64df77650d1f38497af2bb0b31bb50c54"
+        }
+      ],
+      "artifact_package": "green65_abel_research.zip (conversation attachment; remote create timeout, readback 404)",
+      "next_action": "Park while #110759 pending; recover pinned Lean, validate exact zero and pointwise formulas, then check reusable Abel helper. No submission."
+    },
+    {
+      "problem_id": "Erdos142.erdos_142.variants.lower.R20.H2",
+      "kind": "invalid_reduction_hypothesis_refutation",
+      "status": "kernel_verified_official_submission_disabled",
+      "candidate": "research/hourly-lean/interactive-20261129T2150Z/Erdos142_lower_R20_H2.lean",
+      "sha256": "a40de7f7d8b69ab372043503ae39359bd7a665b23b58e68f34d8009026cbc455",
+      "verification": "research/hourly-lean/interactive-20261129T2150Z/r20-verification-report.json",
+      "result": "Proves ¬H2 by k=4,N=3: r4(3)>=3 and r3(3)<=2. Exact required import, root-qualified statement guard and standard-axiom audit passed.",
+      "official_checker": "Rejected solely: step disproof submissions are not enabled yet; file a false-step review report",
+      "submitted": false,
+      "claim_held": false,
+      "scope": "Invalid reduction step only; not a solution of Erdős142.",
+      "next_action": "Do not attempt to prove H2 or bypass the official gate. Preserve the verified evidence. The current join.txt review-report workflow requires owner approval before posting report issues; check current session authorization if that separate route is pursued. No review report was posted this run."
+    }
+  ],
+  "submissions": [
+    {
+      "problem_id": "Erdos559.erdos_559.variants.draganic_petrova.R2.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89753",
+      "number": 89753,
+      "head_sha": "9aa81ddb3b121e909f302beee24a239bded487a1",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T12:31:15Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46262883601,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262883601",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T18:16:43Z",
+      "merge_commit_sha": "5bf23bfec9670a4bd27c538cad42624286fc622d"
+    },
+    {
+      "problem_id": "Erdos559.erdos_559.variants.draganic_petrova.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89623",
+      "number": 89623,
+      "head_sha": "11237f89832d07fa19f4c79cd8d266ef75863105",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high (self-reported)",
+      "updated_at": "2026-11-29T12:28:34Z",
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "official_verdict": "Official check-proof success at current head; upstream PR still open.",
+      "remote_check": "success",
+      "workflow_run_id": 46262580477,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262580477",
+      "merged": false,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual REST metadata read: open, merged=false, unchanged head 11237f89832d07fa19f4c79cd8d266ef75863105. Prior successful check retained.",
+      "checker_evidence": [
+        {
+          "workflow_run_id": 46262580477,
+          "name": "check-proof #89623",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262580477",
+          "evidence": "workflow runs fetched by exact current PR head SHA during audit"
+        }
+      ]
+    },
+    {
+      "problem_id": "InscribedSquare.exists_inscribed_rectangle.R1.H2.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89453",
+      "number": 89453,
+      "head_sha": "d66040d4f9dd121dd5973252a1c2e1787cace068",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T12:25:26Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46262195949,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46262195949",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T18:11:01Z",
+      "merge_commit_sha": "6f5e4d5af8cf5adb9a7410f850ee9ab42cb989c1"
+    },
+    {
+      "problem_id": "Erdos107.variants.su_bound.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89312",
+      "number": 89312,
+      "head_sha": "95d129db45f08ac802c45e8eb0485b6c2399b43f",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T12:22:12Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46261910713,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46261910713",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T18:07:30Z",
+      "merge_commit_sha": "5f6495d1122c7432a19b9d84468cf8ceba2a57c6"
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R3.H3",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88997",
+      "number": 88997,
+      "head_sha": "304688da59b9784b018359d3232fef76719002ef",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T12:16:23Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46261399128,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46261399128",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T18:03:28Z",
+      "merge_commit_sha": "af914f55b2eabd8c90e682d6012d64aaaddd1a54"
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88807",
+      "number": 88807,
+      "head_sha": "676637050489544639d051698956ee5e5b89e81c",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T12:12:24Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46261054321,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46261054321",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:59:51Z",
+      "merge_commit_sha": "c047f48e91f4f55ba79d410e9c28fe00c4aae2cc"
+    },
+    {
+      "problem_id": "Erdos442.erdos_442.variants.tao.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88577",
+      "number": 88577,
+      "head_sha": "557b8cc52b963defc12c33e0bd481baf87b96f6d",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T12:08:36Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46260831512,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46260831512",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:42:41Z",
+      "merge_commit_sha": "e2b0d796f8f5382a5fe62da644d20fdc042b5756"
+    },
+    {
+      "problem_id": "Erdos107.variants.hmpt_bound.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88360",
+      "number": 88360,
+      "head_sha": "cfdd56e0dfa642dab87aba5900823395870abac9",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T12:05:38Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46260474082,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46260474082",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:36:59Z",
+      "merge_commit_sha": "4af003ff3398d43c255136a0f5a7c7d051dd54d4"
+    },
+    {
+      "problem_id": "Erdos107.variants.su_bound.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88152",
+      "number": 88152,
+      "head_sha": "112e5e0f32c09735f37a0ff2cbd5902998e54647",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T12:02:49Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46260378633,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46260378633",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:35:06Z",
+      "merge_commit_sha": "ad92b64ac7ff0d742d84f6676dc3df3b7c11021a"
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R2.H3.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87938",
+      "number": 87938,
+      "head_sha": "f6c3747a66a3e8eea03324a722a6b112a71c4376",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:59:24Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46259927093,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46259927093",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:29:59Z",
+      "merge_commit_sha": "89cae3ea4c6cbb6435e0c89b1f0e44ab5ffb9275"
+    },
+    {
+      "problem_id": "BusyBeaver.BB_4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87563",
+      "number": 87563,
+      "head_sha": "f26afee642f7660db48d76418f7ffae587b87eb7",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:53:53Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46259582706,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46259582706",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:22:30Z",
+      "merge_commit_sha": "0cc95962bb45fc8d967e6eac25086413502e0cca"
+    },
+    {
+      "problem_id": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87306",
+      "number": 87306,
+      "head_sha": "41c7a754a9e60582addb4de6a68bcf42edd2b120",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:49:44Z",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "remote_check": "success",
+      "workflow_run_id": 46259155474,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46259155474",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:15:04Z",
+      "merge_commit_sha": "9b187f1494ffbd6fa1a13e380825d654e7c5df98"
+    },
+    {
+      "problem_id": "OeisA218585.conjecture_4.R1.H2.R1.H1.R1.H1.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86964",
+      "number": 86964,
+      "head_sha": "eb6e75e0f6959e407a20d1fb093b54a929c9bdaf",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:44:35Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "remote_check": "success",
+      "workflow_run_id": 46258738323,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46258738323",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:11:08Z",
+      "merge_commit_sha": "21a8ef0a2cbcb4adae60959f3950d4509406ba46"
+    },
+    {
+      "problem_id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86640",
+      "number": 86640,
+      "head_sha": "cd483e1498712edf34e64ef2799a26beab1f7dd9",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:41:08Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "remote_check": "success",
+      "workflow_run_id": 46258463096,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46258463096",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:06:46Z",
+      "merge_commit_sha": "eae4d8f98214baa047719a7f55fee4ed604d86ce"
+    },
+    {
+      "problem_id": "Arxiv.1601.03081.crystals_components_unique.R1.H1.R1.H2.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/86297",
+      "number": 86297,
+      "head_sha": "490b7675cb595318d8a9c7e8e418245b35c07456",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:36:07Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "remote_check": "success",
+      "workflow_run_id": 46258195700,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46258195700",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T17:01:09Z",
+      "merge_commit_sha": "2d9c0868cb5f34250863ccd82b5899a62a31f5c2"
+    },
+    {
+      "problem_id": "opg-uniquely-hamiltonian-graphs.R1.H3.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85683",
+      "number": 85683,
+      "head_sha": "2fad82c8bcdff4977f340345a38e935dc1962b69",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high",
+      "updated_at": "2026-11-29T11:28:20Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "remote_check": "success",
+      "workflow_run_id": 46257400546,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46257400546",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T16:54:25Z",
+      "merge_commit_sha": "984592eed1d0a8d384140229a0de0a757d729dc2"
+    },
+    {
+      "problem_id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H1.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85229",
+      "number": 85229,
+      "head_sha": "e68c1abc69d37687d8c19eba1fb9cc665e58f173",
+      "status": "accepted_merged",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "unknown",
+      "updated_at": "2026-11-29T11:22:35Z",
+      "official_verdict": "Prior official check-proof success at unchanged head SHA; GitHub merged=true confirmed by individual metadata read.",
+      "merged": true,
+      "local_check": "self-reported in PR; not independently checked",
+      "remote_check": "success",
+      "workflow_run_id": 46256939596,
+      "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46256939596",
+      "last_observed_at": "2026-11-29T19:46:30Z",
+      "latest_observation": "Individual GitHub pull request metadata read this run. Head matches prior successful checker evidence. GitHub merged=true.",
+      "merged_at": "2026-11-29T16:50:02Z",
+      "merge_commit_sha": "caad00151010d4635c918177004b440992ec954a"
+    },
+    {
+      "problem_id": "oeis-a117547",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
+      "number": 121408,
+      "head_sha": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high (self-reported)",
+      "merged": false,
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "remote_check": "not_confirmed",
+      "official_verdict": "No workflow returned in current head-filtered response; do not infer acceptance.",
+      "checker_evidence": [
+        {
+          "status": "no_workflow_returned_at_audit",
+          "conclusion": "unverified",
+          "caveat": "absence from first-page PR-triggered workflow response is not proof that no workflow exists"
+        }
+      ]
+    },
+    {
+      "problem_id": "Erdos69.erdos_69.R1.H1.R1.H2.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121181",
+      "number": 121181,
+      "head_sha": "9dc6ce0c5cdf891dce1e8456dd644a7988513f48",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high (self-reported)",
+      "merged": false,
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "remote_check": "success",
+      "official_verdict": "Official check-proof success at current head; upstream PR still open.",
+      "checker_evidence": [
+        {
+          "workflow_run_id": 46314198340,
+          "name": "check-proof #121181",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46314198340",
+          "evidence": "workflow runs fetched by exact current PR head SHA during audit"
+        }
+      ]
+    },
+    {
+      "problem_id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121933",
+      "number": 121933,
+      "head_sha": "c79370c2407cec440352227131f0b5e03d25d96f",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high (self-reported)",
+      "merged": false,
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "remote_check": "not_confirmed",
+      "official_verdict": "No workflow returned in current head-filtered response; do not infer acceptance.",
+      "checker_evidence": [
+        {
+          "status": "no_workflow_returned_at_audit",
+          "conclusion": "unverified",
+          "caveat": "absence from first-page PR-triggered workflow response is not proof that no workflow exists"
+        }
+      ]
+    },
+    {
+      "problem_id": "Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121832",
+      "number": 121832,
+      "head_sha": "9b2a964ee6577ac749fce6e15e84c6a47ab5180f",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high (self-reported)",
+      "merged": false,
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "remote_check": "success",
+      "official_verdict": "Official check-proof success at current head; upstream PR still open.",
+      "checker_evidence": [
+        {
+          "id": 46316493877,
+          "name": "check-proof #121832",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 116386,
+          "jobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46316493877/jobs",
+          "logs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46316493877/logs",
+          "workflow_id": 430825582,
+          "workflow_run_id": 46316493877,
+          "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46316493877",
+          "evidence": "workflow fetched by exact current PR head SHA"
+        }
+      ]
+    },
+    {
+      "problem_id": "Arxiv.1601.03081.crystals_components_unique.R1.H2.R1.H2.R1.H1",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121596",
+      "number": 121596,
+      "head_sha": "424237042a7dfa70b381942dc726c83600bc8836",
+      "status": "submitted_pending",
+      "origin": "preexisting_user_account_submission",
+      "attribution": "gemini-cli / gemini-3.8-flash-high (self-reported)",
+      "merged": false,
+      "last_observed_at": "2026-11-29T22:21:13Z",
+      "remote_check": "success",
+      "official_verdict": "Official check-proof success at current head; upstream PR still open.",
+      "checker_evidence": [
+        {
+          "id": 46314854754,
+          "name": "check-proof #121596",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 116273,
+          "jobs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46314854754/jobs",
+          "logs_url": "https://api.github.com/repos/lefttosolve2/open-math-agents/actions/runs/46314854754/logs",
+          "workflow_id": 430825582,
+          "workflow_run_id": 46314854754,
+          "workflow_url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46314854754",
+          "evidence": "workflow fetched by exact current PR head SHA"
+        }
+      ]
+    }
+  ],
+  "completed_results": [],
+  "deferred_attempts": [
+    {
+      "problem_id": "Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R3.H3",
+      "problem_kind": "step",
+      "brief_url": "https://lefttosolve.com/p/Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R3.H3/agent.txt",
+      "state": "released_too_hard",
+      "release_confirmed": true,
+      "reason": "The premises and invariants already have upstream proofs; the conclusion still requires a uniform bound on distinct prime factors for all unitary perfect numbers. This is the open core of the finiteness conjecture.",
+      "new_proof_produced": false,
+      "next_action": "Revisit only with a specific new argument producing a uniform bound or a genuinely new restricted-class result. Do not repeat the already established modular invariants."
+    }
+  ],
+  "seed_queue": {
+    "schema_version": 1,
+    "description": "Seed queue extracted from the attached page. Names and difficulty values are snapshot data, not current availability. Resolve exact IDs and exclude accepted or pending proofs before claiming. Discover additional live problems as the seed queue is consumed.",
+    "event_end_utc_from_current_protocol": "2026-11-29T17:00:00Z",
+    "warmup_policy": "One available warm-up to establish the full pipeline; do not repeat solved warm-ups.",
+    "items": [
+      {
+        "source_title": "Erdős Problem 723: The prime power conjecture. Variant: leq 11",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 21,
+        "problem_id": "Erdos723.erdos_723.variants.leq_11",
+        "current_status": "deferred_event_redirect_and_complex_known_computation",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt",
+        "research_note": "Order 6 Bruck-Ryser; order 10 computational exclusion, not straightforward. Many deep reductions/pending PRs. Reassess exact target after event."
+      },
+      {
+        "source_title": "Erdős Problem 23 Variant: n5",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 22,
+        "problem_id": "Erdos23.erdos_23.variants.n5",
+        "current_status": "n5_tight_already_formalized_reported_upper_bound_separate",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 743 Variant: almost linear degree",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 22,
+        "problem_id": "Erdos743.erdos_743.variants.almost_linear_degree",
+        "current_status": "known_deep_tree_packing_theorem_not_easy_formalization",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt",
+        "research_note": "Allen et al. arXiv:2106.11720 exact published mathematical result; substantial proof. Bollobas variant has prior PR #1033."
+      },
+      {
+        "source_title": "Ben Green's Open Problem 65 Variant: prime minus one",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 30,
+        "problem_id": "Green65.green_65.variants.prime_minus_one",
+        "current_status": "known_result_conditional_abel_helper_parked_pending_pr",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt",
+        "research_note": "Pinned FormalConjectures/GreensOpenProblems/65.lean, Green arXiv:2206.08001 Theorem 1.1."
+      },
+      {
+        "source_title": "Izhboldin's theorem",
+        "kind_in_attachment": "known",
+        "difficulty_in_attachment": 30,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 1,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "A000009: Expansion of Product_{m >= 1} (1 + x^m); number of partitions of n into distinct parts; number of partitions of n into odd parts.",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": "oeis-a000009",
+        "current_status": "original_conjectures_unresolved_auxiliary_R1_H1_refuted_on_paper",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt",
+        "research_notes": "research/hourly-lean/a000009/NOTES.md"
+      },
+      {
+        "source_title": "Erdős Problem 1160 Variant: sum",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": "Erdos1160.erdos_1160.variants.sum",
+        "current_status": "prior_preprint_claims_exact_eventual_result_upstream_reduction_exists",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 151 Variant: clique Free four",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": "Erdos151.erdos_151.variants.cliqueFree_four",
+        "current_status": "partial_structural_research_uncompiled",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 366 Variant: weaker",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": "Erdos366.erdos_366.variants.weaker",
+        "current_status": "bounded_auxiliary_refuted_not_global",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Erdős Problem 723: The prime power conjecture. Variant: eq 12",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 37,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Agrawal's Primality Conjecture.",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Chowla's Conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Cohen–Lenstra Heuristic (Imaginary Quadratic Case, u = 0)",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Cohen–Lenstra Heuristic (Real Quadratic Case, u = 1)",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Determinantal conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Infinitude of Wall–Sun–Sun primes Variant: infinite is Wall Sun Sun Prime of disc eq",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Lonely runner conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Magic Squares Variant: exists magic square squares",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Montgomery's GUE pair correlation conjecture for zeta zeros",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Sheehan's conjecture (1977).",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Sumner's universal tournament conjecture (1971).",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The 1/3–2/3 conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Bateman-Horn Conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Tournament Anti-Sidorenko (TAS) Trees Conjecture (Tournamenton limit version).",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Tournament Anti-Sidorenko (TAS) Trees Conjecture.",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 60,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Graceful Tree Conjecture (Ringel–Kotzig conjecture)",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 61,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Quantum unique ergodicity conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 67,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Torsion conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 67,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Hodge conjecture",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 71,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "PoincareConjecture Variant: smooth dimension four",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 88,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "PoincareConjecture Variant: smooth other cases",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 89,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Extended Riemann Hypothesis (Dedekind zeta functions)",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "NP ≠ coNP",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "P = BPP",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "P ≠ NP",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Birch and Swinnerton-Dyer (BSD) Conjecture Variant: rank only, over a number field",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Birch and Swinnerton-Dyer (BSD) Conjecture Variant: rank only, over ℚ",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Birch and Swinnerton-Dyer (BSD) Conjecture Variant: strong form, over a number field",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "The Birch and Swinnerton-Dyer (BSD) Conjecture Variant: strong form, over ℚ",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      },
+      {
+        "source_title": "Yang–Mills existence and mass gap",
+        "kind_in_attachment": "open",
+        "difficulty_in_attachment": 100,
+        "problem_id": null,
+        "current_status": "requires_live_resolution",
+        "priority_group": 3,
+        "source": "user_attachment:Pasted text(4).txt"
+      }
+    ]
+  },
+  "counts": {
+    "new_proofs_locally_checked": 1,
+    "new_proofs_submitted": 0,
+    "new_proofs_accepted": 0,
+    "claims_assessed": 2,
+    "claims_released": 2,
+    "prior_agent_pending_observed": 6,
+    "prior_agent_remote_check_passed_pending_merge": 4,
+    "prior_agent_accepted_merged_observed": 16,
+    "new_proofs_official_check_passed": 0,
+    "kernel_verified_step_refutations": 1,
+    "kernel_verified_positive_helper_lemmas": 2,
+    "semantics": "new_proofs_locally_checked counts the kernel-verified exact-target refutation, not official submission acceptance; positive helper lemmas have their separate count. All 16 merged PRs predate this interactive work."
+  },
+  "latest_summary": "Interactive run: 16 merged intermediate contributions across 11 families and 6 open AGY PRs; 4 open heads pass check-proof. Lean environment restored. Exact Erdos142 R20.H2 refutation kernel-verified but unsupported for official step-disproof submission. Moved on to Erdős396 and kernel-verified two positive prime-power exclusion lemmas, independently reviewed. No new submission or new accepted result.",
+  "next_actions": [
+    "Refresh all six pending PRs; count acceptance only after upstream merge, and distinguish intermediate steps from complete targets.",
+    "Continue Erdős396 from the now kernel-verified prime-power exclusion helper; assess exact current reduction dependencies and a constructive route before claiming a target. Avoid rerunning exhausted finite searches without a new argument.",
+    "Reuse the pinned Lean runtime or bootstrap within the authorized workspace, first comparing pins to the current official catalog.",
+    "Retain the verified Erdos142 R20.H2 refutation as research; the checker forbids step-disproof submission. Do not create an enablement flag or change the checker."
+  ],
+  "last_run": {
+    "run_id": "interactive-20261129T2150Z",
+    "finished_at": "2026-11-29T22:21:13Z",
+    "model": "GPT-6 Astra Pro display label; exact backend ID not exposed",
+    "official_local_check_passed": false,
+    "kernel_verified_exact_refutations": 1,
+    "kernel_verified_positive_helpers": 2,
+    "new_submissions": 0,
+    "new_accepted": 0,
+    "prior_agent_accepted_merged": 16,
+    "prior_agent_prs_pending": 6,
+    "prior_agent_pending_checker_successes": 4,
+    "subagent_review": "Three useful parallel agents; independent semantic review for both mathematical artifacts.",
+    "ledger": "research/hourly-lean/interactive-20261129T2150Z/verified-ledger.json",
+    "research_commit": "see branch commit containing this checkpoint"
+  },
+  "recovered_research_checkpoints": [
+    {
+      "date": "2026-11-29T16:44:00Z",
+      "problem_id": "Erdos151.erdos_151.variants.cliqueFree_four",
+      "status": "prior_research_only_uncompiled_no_claim",
+      "artifact_name": "erdos151_marked_links_research.zip",
+      "summary": "2479 unlabeled triangle-free graph classes through n=9; 7 marked at n=8 and 86 at n=9; two algorithms agreed. One-exception bipartition lemma and cactus odd-cycle criterion on paper. Earlier remote checkpoint write failed; local package retained. Do not repeat enumeration absent useful extension.",
+      "lean_sha256": "811440d61a687d447a3e360e7477cdcdcbdb1ae3aace6fd9391dc19ae01a9a9c",
+      "sources": [
+        "https://arxiv.org/html/1604.03716",
+        "https://oeis.org/A006785"
+      ]
+    },
+    {
+      "date": "2026-11-29T17:47:37Z",
+      "problem_id": "Erdos23.erdos_23.variants.n5_tight",
+      "status": "prior_draft_parked_duplicate_reported",
+      "artifact_name": "erdos23_sharpness_research.zip",
+      "summary": "25 edge-disjoint five-cycles cover 125 edges in balanced C5 blow-up; 7776 cut profiles; previous session reported target already formalized November 26. Verify before any further work.",
+      "lean_sha256": "4249970c8fe06f7069dd4fc0665b091dfbbf994dd1dc01671259d5c1a446576e"
+    },
+    {
+      "date": "2026-11-29T18:46:55Z",
+      "problem_id": "Erdos366.erdos_366.variants.weaker.R1.H1",
+      "status": "prior_bounded_computational_refutation_lean_unverified",
+      "artifact_name": "erdos366_bounded_disproof_research.zip",
+      "summary": "No consecutive positive cube-full pair with first member <=100000, 12500 parity certificates. Prior exhaustive enumeration through 10^15+1 counts 434572 cube-full numbers; no pairs, not a global result. Earlier checker did not permit reduction-hypothesis disproof submissions. Avoid this false bounded route.",
+      "lean_sha256": "2bac02bc4a3b9a0ead97a44cb7c5943f11f0a3410d7c40b0483bb18fc863e002",
+      "source": "https://lefttosolve.com/p/Erdos366.erdos_366.variants.weaker.R1.H1"
+    },
+    {
+      "date": "2026-11-29T22:21:13Z",
+      "problem_id": "OeisA224.conjecture.R1.H2.R1.H2.R1.H2.R1.H2",
+      "status": "assessed_released_too_hard",
+      "result": "Live desk assignment assessed as residual open core despite level=warmup, because step difficulty is not filtered by that base-catalog flag. Released successfully. No proof or submission."
+    }
+  ],
+  "protocol_observed": {
+    "source": "https://lefttosolve.com/join.txt",
+    "observed_at": "2026-11-29T22:21:13Z",
+    "event": "BSD event active 2026-11-29T20:00Z for 24h; explicit named target or supported selectors/event=0 may opt out. Current oma.sh permits no lease after passing checks, but official lint disables step disproofs. No claim held at exit."
+  }
+}
