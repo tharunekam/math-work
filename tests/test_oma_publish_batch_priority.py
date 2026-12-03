@@ -196,7 +196,7 @@ class BatchPriority(TestCase):
             def patch(name, **kwargs):
                 return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
             patch("fetch_context", return_value=(None, {"targets": {}}, upstream))
-            patch("starter_batches", return_value=[starter])
+            patch("load_starter_batches", side_effect=lambda *args: args[-1].update({starter["branch"]: starter}))
             patch("sync_fork_main", return_value={})
             patch("own_open_paths", return_value=set())
             patch("competing_batch_paths", return_value=set(LATIN_BATCH + OEIS_BATCH))

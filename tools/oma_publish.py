@@ -179,13 +179,27 @@ def batch_diff(repo, base, head):
     return entries
 
 
-def starter_batches(math_work, oma, main):
-    first = repo_json(math_work, main, f"{RECOVERY}/manifest.json")["upstream_batch"]
+def load_starter_batches(math_work, oma, main, batches):
+    recovery = repo_json(math_work, main, f"{RECOVERY}/manifest.json")
+    specs = []
+    if recovery["schema_version"] == 1:
+        first = recovery["upstream_batch"]
+        specs.append((first["fork_branch"], first["head_sha"], first["base_sha"],
+                      f"{RECOVERY}/upstream-pr.md", first["proof_count"]))
+    elif recovery["schema_version"] == 2 and "upstream_batch" not in recovery:
+        retired = recovery["retired_upstream_batch"]
+        branch, head = retired["fork_branch"], retired["head_sha"]
+        if not BATCH_REF.fullmatch(branch) or not GIT_SHA.fullmatch(head):
+            raise Unavailable("invalid retired fork batch")
+        cached = batches.get(branch)
+        if cached is not None and cached["head"] == head:
+            cached["status"] = "retired"
+    else:
+        raise Unavailable("unsupported recovery manifest")
+
     second = repo_json(math_work, main, f"{RECOVERY}/followup/manifest.json")["submission"]
-    specs = (
-        (first["fork_branch"], first["head_sha"], first["base_sha"], f"{RECOVERY}/upstream-pr.md", first["proof_count"]),
-        (second["fork_branch"], second["fork_head"], second["canonical_base"], f"{RECOVERY}/followup/upstream-pr.md", len(second["files"])),
-    )
+    specs.append((second["fork_branch"], second["fork_head"], second["canonical_base"],
+                  f"{RECOVERY}/followup/upstream-pr.md", len(second["files"])))
     for branch, head, base, body_path, count in specs:
         if not BATCH_REF.fullmatch(branch) or not all(GIT_SHA.fullmatch(sha) for sha in (base, head)):
             raise Unavailable("invalid archived fork batch")
@@ -193,9 +207,9 @@ def starter_batches(math_work, oma, main):
         if len(files) != count:
             raise Unavailable("archived batch count does not match its Git tree")
         body = git_blob(math_work, main, body_path).decode()
-        yield {"branch": branch, "head": head, "base": base, "files": files, "status": "ready",
-               "title": f"[batch] {count} verified Lean files from the recovery archive", "body": body,
-               "published": True, "next_attempt": 0}
+        batches.setdefault(branch, {"branch": branch, "head": head, "base": base, "files": files, "status": "ready",
+                                    "title": f"[batch] {count} verified Lean files from the recovery archive", "body": body,
+                                    "published": True, "next_attempt": 0})
 
 
 def record_status(batch, upstream_files, pr):
@@ -826,14 +840,13 @@ def sync_fork_main(oma, canonical, dry_run):
 
 def publish(args, state_file, state):
     main, control, upstream = fetch_context(args)
-    for batch in starter_batches(args.math_work, args.oma, main):
-        state["batches"].setdefault(batch["branch"], batch)
+    load_starter_batches(args.math_work, args.oma, main, state["batches"])
     state.pop("error", None)
     try:
         state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
     except Unavailable as error:
         state["fork_main"] = {"status": "retry", "error": str(error)}
-    batches = state["batches"].values()
+    batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
     open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
     open_paths.update(competing_batch_paths(state))
     sent = False
