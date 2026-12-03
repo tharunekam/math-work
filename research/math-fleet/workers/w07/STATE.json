@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T09:20:00Z",
-  "status": "official_checked_publisher_handoff_prepared",
+  "updated_at": "2026-12-03T09:24:35Z",
+  "status": "publisher_ready_research_continuing",
   "active_run": "w07-20261203-54d670a7-a265733-finish",
-  "active_target": "oeis-a265733.R1.H1",
+  "active_target": null,
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
@@ -38,12 +38,12 @@
     "scope": "Registered finite H1, every 4 <= n < 720. Unbounded H2 and parent root remain separate.",
     "control_record_commit": "8cdeca7540a1225cddd559406cbbf5044ebb2d09"
   },
-  "next_action": "Record official_checked with immutable accepted receipt and independent review; create publisher-ready marker and release exact target under current fences. Monitor the authenticated publisher through upstream PR and merge while continuing the next disjoint exact target.",
+  "next_action": "Monitor A265733 H1 authenticated publication through CI and upstream merge. Complete fresh deconfliction and acquire the distinct A292570 R1 H1 finite target before developing its full carry-template certificate.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/progress.json",
   "ownership_fence": {
     "worker_generation": 16,
-    "target_generation": 1,
-    "control_head": "8cdeca7540a1225cddd559406cbbf5044ebb2d09"
+    "target_generation": null,
+    "control_head": "3841c45ec0b4ff1badf6ad331af85403add1f0f6"
   },
   "run_exit_plan": "Checkpoint and release owned worker and target through guarded coordinator on a real session boundary.",
   "prior_official_checked_handoff": {
@@ -79,7 +79,8 @@
     "marker": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/publisher-ready.json",
     "receipt_commit": "be089268bc42ea7721a1e0ad97f09f7ff6f5fa38",
     "official_record_commit": "8cdeca7540a1225cddd559406cbbf5044ebb2d09",
-    "transfer": "marker written; guarded target release is next",
-    "upstream_merged": false
+    "transfer": "completed; exact target released while official_checked record remains",
+    "upstream_merged": false,
+    "control_release_commit": "3841c45ec0b4ff1badf6ad331af85403add1f0f6"
   }
 }
