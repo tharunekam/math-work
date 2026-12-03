@@ -1,0 +1,28 @@
+{
+  "schema": "w01-changed-file-audit-review-v1",
+  "source_sha256": "8aa7ba7f896a49fef88b3bf69cd8e90ef29b028c8814bf32538fc164308e20e6",
+  "reviewer": "independent fleet_audit agent",
+  "verdict": "pass",
+  "reviewed_at": "2026-12-03T09:24:00Z",
+  "correction": "Read canonical main after final complete census to catch proofs merged during scan.",
+  "guarantees": [
+    "Read-only API and anonymous public Git fetch",
+    "All-author batch inventory through pinned merged PR28 collector",
+    "Exact changed-file paths include rename previous names",
+    "SHA-bound identities refreshed with complete end census",
+    "Partial or failed lookups remain inconclusive",
+    "Two w01 paths and one auxiliary w08 path keep separate ownership"
+  ],
+  "producer_behavioral_tests": {
+    "result": "pass",
+    "cases": [
+      "Both owned paths and auxiliary path classified; unrelated filenames excluded",
+      "Cached rows reused across changing end census",
+      "Duplicate or partial changed-file count rejected",
+      "HTTP422 preserves twenty completed rows and failing PR group",
+      "Six transient-backoff/auth cases follow policy",
+      "One anonymous main fetch and five pinned prerequisite object IDs verified"
+    ]
+  },
+  "official_proof_verdicts_unchanged": "accepted"
+}
