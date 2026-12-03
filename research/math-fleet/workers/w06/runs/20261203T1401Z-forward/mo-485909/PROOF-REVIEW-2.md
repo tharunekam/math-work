@@ -1,0 +1,36 @@
+# Second source-level review of the MO 485909 proof
+
+**Finding.** The assembled proof constructs a bounded, finite-energy sequence at \(p=2\) that answers the universal question in the negative. I found no mathematical defect in the enumeration, convergence or obstruction, or in the concrete realization and trace arguments. This finding applies to the exact files below. [Original question](https://mathoverflow.net/questions/485909)
+
+| File | SHA-256 |
+| --- | --- |
+| mo-485909-statement.lean | 1892f3db049a26fce19a8ad73629a66e8f765e40f0faa23653a98b4b96e6d9cd |
+| mo-485909-proof.lean | bd1919e844db344c72c4aa83a86deedcd66d4cee4c2c206b7392c433757a16eb |
+
+**Independence and verification.** I authored the matrix component at lines 65–136 and contributed to the original mathematical construction. I reviewed the other agents’ implementation of the enumeration, both convergence claims, the operator model, the trace laws, and the final assembly. This constitutes an implementation review of those components and an internal consistency check of my matrix lemmas. It is not an external independent discovery or a second independent implementation. I checked both file hashes and examined the assembled proof text. I did not run a compiler or the canonical checker for this review and make no claim about their verdicts.
+
+## From the sequence to the failure at \(p=2\)
+
+The pairing function enumerates each permitted pair \((j,k)\), with \(k<2^j\), and assigns zero to invalid pairs. For each bound \(J\), every sufficiently late nonzero term has block index at least \(J\). This finite-escape argument at lines 33–53 is necessary because the first coordinate of \(\operatorname{unpair}(n)\) need not tend to infinity along the entire sequence. The proof explicitly allows the intervening zeros.
+
+A row unit in block \(j\) has energy \(2^{-j}\). Lines 145–182 prove finiteness separately for every term and convergence of the energies to zero. Passing through the real value and the square root gives the actual \(L_2\) norm on these bounded finite-energy elements. The finite-energy conjunct excludes any use of the extended-real real-value convention at infinity. Both convergence hypotheses and the failed conclusion refer to the same limit \(0\).
+
+The cutoff retains every early block and deletes only the first coordinate in each later block. Its norm is bounded by one and it is self-adjoint and idempotent. The exact trace deficit is the tail \(\sum_{j\ge J}2^{-j}\), which tends to zero. Left multiplication by the cutoff annihilates every sufficiently late term, so the bilateral compressions eventually vanish. This supplies one fixed admissible projection per positive error tolerance at lines 184–272.
+
+For failure of right convergence, lines 283–335 start with any putative cut with trace deficit strictly below \(1/2\). Each nonnegative block contribution obeys the same strict upper bound. Hence the real part of the trace of the \(j\)-th block of the cut exceeds \(2^j/2\), so some diagonal entry has real part strictly above \(1/2\). This step works for nondiagonal projections. The chosen row’s right compression has operator norm at least that diagonal entry’s real part. If norms were eventually below \(1/2\) from time \(N\), the witness in block \(N\) occurs at \(\operatorname{pair}(N,k)\ge N\), a contradiction. The proof never restricts the possible right cut to the form of the constructed bilateral cutoff.
+
+## The concrete operator model
+
+The block matrices act on the Hilbert \(\ell_2\) direct sum of their Euclidean spaces. Lines 463–503 place the image in the commutant of all coordinate cuts, a genuine mathlib von Neumann algebra carrying a bicommutant certificate. Lines 505–557 compress an operator back to each coordinate and bound the resulting family. Compression is a left inverse on the product and a right inverse on the commutant. This checks surjectivity onto the entire von Neumann algebra, including all its projections. The upper and lower norm bounds give an isometry. Unit, complex scalar multiplication, addition, products and adjoints are preserved.
+
+Lines 668–711 verify positivity in both directions. A coordinatewise positive bounded family has factorizations \(a_j=b_j^*b_j\) with \(\lVert b_j\rVert^2=\lVert a_j\rVert\), making the chosen \(b_j\) uniformly bounded. Conversely, compression of a positive operator by a coordinate inclusion is positive in that coordinate. Transport through the finite-dimensional star-algebra equivalence gives positive semidefinite matrices. Thus the traced positive elements and the order used for increasing nets are the operator algebra’s own.
+
+## Trace and directed-net normality
+
+The summands are normalized finite-dimensional traces with weights \(2^{-j}\). For positive blocks the real part is nonnegative and the imaginary part vanishes. Lines 348–387 prove additivity on the positive cone, traciality via \(\tau(a^*a)=\tau(aa^*)\), and faithfulness. Lines 592–601 prove positive homogeneity. Every finite coordinate truncation of a positive family lies between zero and that family and has finite trace. The supremum of the finite truncations’ trace values is the full nonnegative series, including when it diverges. This is the standard semifiniteness test. In particular, the trace has no finite-total-mass assumption.
+
+For normality, consider a directed increasing net with a strong-operator limit in this concrete algebra. The proofs at lines 605–629 and 713–723 use Loewner positivity of differences to obtain monotonicity of each block’s ordinary real trace. Strong convergence tested on each coordinate basis vector gives convergence of each diagonal entry. A finite matrix trace thus converges, and so does the sum of normalized masses over any finite family of blocks. The latter sum is bounded by the supremum of the traces along the net. Taking the supremum over all finite block sets proves one direction. For the other, each block trace along the net is bounded above by the corresponding limit block trace, and monotonicity of nonnegative series gives the result. This argument permits an infinite limit trace. The theorem is polymorphic in the type of the directed preorder and makes no countability or sequentiality assumption. The certificate records the small-index version. The connection with preservation of order suprema is the standard increasing-net strong convergence theorem for positive bounded operators in a von Neumann algebra.
+
+## Final proof dependency
+
+Lines 725–764 fill a concrete ModelCertificate with the model and trace theorems. Lines 778–792 construct the conjunction of that certificate and the explicit counterexample, then take its second projection. This means the certificate is supplied as part of the constructed theorem. The final proposition has no trace-law or model-verification assumption. The imported statement’s main constant appears only under the type-extraction macro in the declaration of OMA.solution. The body invokes full_counterexample, which uses the independently constructed conjunction. A direct text scan found no sorry, admit, new axiom, unsafe declaration, or native_decide in the proof file. Only a successful check of these exact bytes can certify its elaboration and final axiom set.

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w06",
-  "updated_at": "2026-12-03T14:58:52Z",
-  "status": "formalizing_full_counterexample",
+  "updated_at": "2026-12-03T15:09:18Z",
+  "status": "whole_counterexample_kernel_checked_official_pending",
   "active_run": "w06-498124f15476-20261203T1401-forward",
   "active_target": "mo-485909",
   "control_branch": "math-fleet-control",
@@ -52,7 +52,7 @@
       "finite_crt_not_global_witness": true
     }
   },
-  "next_action": "Complete and verify the full MO485909 operator counterexample, including all projection quantifiers and a faithful model/trace identification. MO20135 remains officially checked but priority blocked; follow the existing coordination comment without duplicating it.",
+  "next_action": "Run the unchanged official checker on the exact archived statement/proof pair, then publish one clean upstream batch if both pass and exact-target priority is still clear.",
   "last_run": {
     "run_id": "w06-review-221cf78b-b4dc-4810-8f88-155ef6185a83",
     "worker_generation": 2,
@@ -1121,6 +1121,23 @@
       "previous_result": "Dependencies prepared; all source files rejected before elaboration because of missing --root. Compiler invocation corrected.",
       "model_certificate": "Full concrete von Neumann model and trace certificate drafted; uncompiled.",
       "progress_note": "Run 5 compiled the entire concrete von Neumann model certificate, Defs, Enumeration, Matrix and NonAU. One remaining Convergence energy-positivity tactic supplied. Integrated theorem and axiom audit are next."
-    }
+    },
+    "kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47133018297",
+    "kernel_source_commit": "74b6c6405ddb73980e84b61cd8ad8b17c3fc5805",
+    "kernel_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_sha256": "1892f3db049a26fce19a8ad73629a66e8f765e40f0faa23653a98b4b96e6d9cd",
+    "proof_sha256": "bd1919e844db344c72c4aa83a86deedcd66d4cee4c2c206b7392c433757a16eb",
+    "candidate_head": "aacd1ac8f0a87ef369fa527108115eda8dbc9dea",
+    "official_check": "queued by this checkpoint; not yet accepted",
+    "independent_reviews": [
+      "PROOF-REVIEW.md",
+      "PROOF-REVIEW-2.md"
+    ],
+    "upstream_pr": null,
+    "upstream_merged": false
   }
 }
