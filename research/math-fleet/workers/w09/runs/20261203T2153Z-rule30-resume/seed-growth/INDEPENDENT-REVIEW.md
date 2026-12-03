@@ -1,0 +1,39 @@
+# Independent audit of recurrent western Rule 30 windows
+
+**Verdict.** All three stated lower bounds pass as ordinary mathematical arguments. The unconditional result concerns words recurring arbitrarily late in the actual singleton orbit. The two one-sided results assume eventual periodicity of the center and count words within specified temporal phases. The bounds are linear in the spatial radius and leave the prize theorem open.
+
+Reviewed `seed-growth/RECURRENT-WEST.md`, SHA-256 `1f0da912ed3a33b7a711a6af1f7f7b82b93f43abf64ec52fd287c580ea46c6eb`. No Lean compiler or prize checker was run for this review.
+
+## Recurrent words and the two-sided extension
+
+For any fixed finite interval $I$, there are finitely many possible words. Each transient word occurs at only finitely many ages. The union of those finite occurrence sets is finite, so every sufficiently late word on $I$ recurs infinitely often. The cutoff depends on $I$ and may grow with width.
+
+For $J=[a,b]$ and $I=[a-1,b+1]$, restriction maps the recurrent $I$-words onto the recurrent $J$-words. Indeed, infinitely many occurrences of any one recurrent $J$-word are partitioned among at most four extensions. At least one of those extensions recurs. Counts are finite, so equal cardinalities would imply exactly one recurrent extension for each recurrent $J$-word.
+
+Beyond the cutoff for $I$, the map taking a $J$-word to this unique extension agrees with the actual row at every age. Applying the radius-one rule to that extension computes every cell in $J$ at the next age. Both exterior neighbors are present, including those required at the endpoints. The composed map sends recurrent words to recurrent words, since it applies to infinitely many occurrences after the cutoff. A trajectory of a deterministic self-map on a finite set is eventually periodic. Projecting the synchronized period of the whole $J$-trace gives eventual periodicity of the adjacent pair at $a,a+1$ when $|J|\ge2$.
+
+Jen's width-two theorem rules this out at **every integer spatial position**, including negative positions. The singleton has a leftmost nonzero cell. Rule 30 is permutive in the left input. The local identities $f(0,0,0)=0$ and $f(0,0,1)=1$ move the leftmost black cell of any left-bounded nonzero row one step left at each tick, meeting the left-spreading hypothesis. Thus $r(I)\ge r(J)+1$. A window of at least two sites has $r(J)\ge2$, since one recurrent word would make its adjacent-pair trace eventually constant. [Published Corollary 3.7 and Definition 3.3](https://doi.org/10.1016/j.tcs.2022.12.018) · [Prize kit's Rule30Jen.not_adjacent](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a3cb8cac34ceb391a6a1e7fa99f845898c2913b3/lean/Ruliology/CellularAutomata/Rule30Jen.lean)
+
+In $[-m,0]$, remove both endpoints $k=\lfloor(m-1)/2\rfloor$ times. The remaining $m+1-2k$ sites number 2 for odd $m$ and 3 for even $m$. The $k$ strict inclusions give $r([-m,0])\ge2+k$, including $m=1,2$. Reversing the reading order changes no cardinality. Across the early ages $0,\ldots,m$ the leftmost black site occurs at the distinct locations $0,-1,\ldots,-m$ inside the window. This separately proves $m+1$ distinct all-age words. The recurrent bound counts a different set with a different guarantee, and there is no argument allowing these lower bounds to be added.
+
+The plateau argument already occurs in Kopra's published Theorem 4.7 proof. The prize kit attributes its version to Theorem 4.6 under the arXiv numbering and includes the ingredients `exists_extension`, `ncard_W_mono`, and `eventually_mem_W`. The quantitative application here is correctly attributed. [Published paper](https://doi.org/10.1016/j.tcs.2022.12.018) · [Kit proof of exists_periodic_window](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a3cb8cac34ceb391a6a1e7fa99f845898c2913b3/equivalents/Rule30Equivalents/LimitPoints.lean)
+
+## The sum over period phases
+
+Assume $c(t+P)=c(t)$ at all $t\ge T$ with $P\ge1$. At each phase $\phi$, restriction deletes site $-m-1$ and maps recurrent $W_{m+1}$ onto recurrent $W_m$. Since each cardinality difference is nonnegative, equality of their sums implies equality separately at every phase. Taking the maximum of the finitely many transient cutoffs gives a common time after which every phase-tagged $W_m$ has its unique actual extension.
+
+To take one step, the $m$ negative sites $-m,\ldots,-1$ use only $[-m-1,0]$. The center at the next tick comes from the known phase of the periodic driver, including wraparound from $P-1$ to zero. These facts define the deterministic next phase and the next $W_m$. For $m\ge1$ its eventual periodicity includes both columns $-1$ and 0, contradicting Jen. Consequently $S_{m+1}\ge S_m+1$. If $S_1=P$, every phase would have one recurrent adjacent-pair word. After the last transient this pair would itself have period $P$. Hence $S_1\ge P+1$ and $S_m\ge P+m$. Repeating the same word at different phases contributes separately to $S_m$. The proof does not give that lower bound for the untagged union.
+
+## The lower bound for each phase
+
+Under the same assumption, the trace at $-1$ is not eventually periodic. If it had eventual period $Q>0$, both traces at $-1,0$ would share positive period $PQ$ beyond the maximum of their two onsets.
+
+For a fixed starting phase, the center drive agrees throughout all windows. At time offset $0\le h<m$, the bit at $-1$ equals its initial extremal predecessor at $-1-h$ XOR a function of the nearer initial western bits and the known center history. The dependence follows from the left input's permutivity along the unique fastest path. It includes $h=0$ and reaches precisely site $-m$ at $h=m-1$. Thus the $m$ successive $-1$ bits and the $m$ initial negative-site bits are in a triangular bijection. The center entry of $W_m$ is fixed within that phase, giving the claimed correspondence and preserving infinite occurrence.
+
+Partition the $-1$ trace from any particular phase into consecutive $P$-bit blocks. Eventual periodicity of the resulting block sequence would give eventual periodicity of its bit sequence. For every $k\ge1$, if at most $k$ length-$k$ factors were recurrent, discarding the finitely many transient factors would produce a tail with at most $k$ distinct length-$k$ factors. One-sided Morse–Hedlund would make the block sequence eventually periodic. Thus at least $k+1$ recurrent length-$k$ factors occur. Each starts in the specified phase, unpacking gives $kP$ bits, and a recurrent extension to any length $m\ge kP$ exists by finite pigeonhole. For $k=\lfloor m/P\rfloor$ this proves $r_m(\phi)\ge1+\lfloor m/P\rfloor$. When $m<P$, each phase has at least one recurrent word directly. [One-sided Morse–Hedlund in published Theorem 4.1](https://doi.org/10.1016/j.tcs.2022.12.018)
+
+An independent check yields the same per-phase rounding directly from the preceding paragraph on $S_m$. For $m\ge P$, put $k=m-P+1$. Some phase $\psi$ has $r_k(\psi)\ge1+\lceil k/P\rceil$. Let $d\le P-1$ be the forward distance from the chosen phase $\phi$ to $\psi$. A radius-$(k+d)$ word at $\phi$ determines the radius-$k$ word $d$ ticks later under the prescribed center. Every recurrent target has a recurrent predecessor in that phase, by taking infinitely many occurrences and selecting a recurrent predecessor by pigeonhole. Thus $r_m(\phi)\ge r_{k+d}(\phi)\ge r_k(\psi)$. The identity $\lceil(m-P+1)/P\rceil=\lfloor m/P\rfloor$ finishes this check.
+
+## Remaining gap
+
+The strict increments force at least one branch somewhere at successive widths. They give neither an exponential number of branches nor the unbounded ratio $D(m)/(13/11)^m$ that would activate the existing seven-cell criterion. The per-phase conclusions hold under the hypothesized center period, so they may be consistent with that period at every width. [Open sponsor PR #533](https://github.com/WolframInstitute/Rule30PrizeKit/pull/533)
