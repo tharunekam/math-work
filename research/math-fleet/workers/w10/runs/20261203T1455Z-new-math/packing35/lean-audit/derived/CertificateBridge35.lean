@@ -48,7 +48,7 @@ theorem disproof_of_checked_trace (tags : Nat → Primitive) (inputCount count :
   · intro q hq
     obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hq
     exact inputs i (List.mem_range.mp hi)
-  · apply unsatMapped tags
+  · apply unsatMapped tags (db := database tags inputCount derived)
     · intro i hi
       simp [database,hi]
     · exact impossible steps last positive
