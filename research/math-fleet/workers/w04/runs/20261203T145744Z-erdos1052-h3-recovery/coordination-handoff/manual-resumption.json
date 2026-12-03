@@ -1,0 +1,74 @@
+{
+  "purpose": "Resume manual publication of the existing exact checked commit when an authorized Git CLI is available.",
+  "coordination_issue": "https://github.com/tharunekam/math-work/issues/43",
+  "exact_c2": "c70e934a2b4605746b8c467079ff16b3a13d48e2",
+  "official_checked": true,
+  "canonical_parent": "fc3b32490b13830828225e2c908b8b77b3d5c074",
+  "original_author": "parker-spec",
+  "source_pr": 108944,
+  "manual_cli_archive": "f61414bb61fcbc8640abba916f51e53e22942243",
+  "manual_cli_sha256": "6a63c32fca8cc8988becac8b8dd3461e480c4f9943e19bcb1125a3068113393d",
+  "manual_cli_manifest": "https://github.com/tharunekam/math-work/blob/f61414bb61fcbc8640abba916f51e53e22942243/research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/local-candidate-v2/cli-handoff/MANIFEST.json",
+  "coordinator_snapshot": "46162c38c4c736a22bc7d342079fbcb585e2a67b",
+  "coordinator_revision": 1417,
+  "worker_generation_at_observation": 10,
+  "target_generation_at_observation": 1,
+  "live_publish_intent": null,
+  "foreground_finish_executed_in_this_checkpoint": false,
+  "finish_after_durable_checkpoint": {
+    "op": "finish",
+    "worker": "w04",
+    "run_id": "w04-20261203-brave-a242879-3a0c62df",
+    "worker_generation": 10,
+    "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
+    "target_generation": 1,
+    "reason": "Exact C2 is official_checked. Issue 43 documents the transport blocker and immutable manual CLI handoff for the next W04 owner.",
+    "execution": "Use the actual current timestamp, fresh CONTROL/ref and guarded expected-head CAS. Verify the new CONTROL blob and both empty leases by readback. This record is a recommendation, not an action submission."
+  },
+  "release_semantics": "finish drops the matching target lease and the worker lease; it preserves the official_checked evidence. release_target leaves the worker lease alive. No publisher-ready marker or reassignment is appropriate here.",
+  "successor": "Read current CONTROL, STATE and issue 43. If still owned, skip overlap. Otherwise acquire W04 plus this exact target using a fresh unique run ID, and read back both new fences. Bind only the archived CLI ownership checks to the actual run and generations. Preserve all proof, author, stock-verdict, parent and tree pins. Reconcile branch, PR and both filing queues. With functioning owner-authorized transport, obtain a fresh live publish intent and run the normal create-only push, followed by a fresh audit and single credited upstream [batch] PR. Record the real PR/head after readback.",
+  "transport_observations": {
+    "staging_head_last_observed": "fc3b32490b13830828225e2c908b8b77b3d5c074",
+    "proof_ref_confirmed": false,
+    "upstream_pr": null,
+    "canonical_merge": false,
+    "base_free_first_post": "ReadTimeout",
+    "first_exact_tree_readback": "HTTP 404",
+    "delayed_exact_tree_readback": {
+      "expected_sha": "bd2d3a1277b5c9645d36135f75f3f96eca3bd243",
+      "time_utc_approx": "2026-12-03T17:02Z",
+      "result": "HTTP 404 Not Found",
+      "source": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/coordination-handoff/delayed-proofs-tree-readback.json"
+    },
+    "codespaces_ui": "Something unexpected went wrong. Please try again and contact support if the problem persists.",
+    "codespace_created": false,
+    "mutation_retried": false,
+    "final_readback_at": "2026-12-03T17:05:00Z",
+    "exact_proof_ref_http": 404,
+    "all_state_own_branch_pr_count": 0,
+    "canonical_exact_proof_http": 429,
+    "canonical_readback_caveat": "The latest canonical path lookup returned a HAProxy queue timeout. It establishes no fresh eligibility; previous proof absence is historical.",
+    "final_readback_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/coordination-handoff/final-transport-readback.json"
+  },
+  "issue_browser_visibility": {
+    "time_utc_approx": "2026-12-03T17:03Z",
+    "url": "https://github.com/tharunekam/math-work/issues/43",
+    "source": "Foreground owner observed issue 43 in local Brave and marked it for review alongside the hosted run."
+  },
+  "held_work": {
+    "canonical_main": "ba0b12581cb4975aa7d592d161cd9ae2cef7b99e",
+    "receipt": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/held-status-1701/held-reconciliation.json",
+    "sha256": "8f883d637829b138e3383bf20f71a0952ed0b3b0d5b23a69170f7ece09ba3f8e",
+    "unchanged_foreign_holds": [
+      185742,
+      186884
+    ]
+  },
+  "basis": [
+    "https://github.com/tharunekam/math-work/blob/9f7caf79231996efa633b5e07444abd144ac1006/FLEET_SETUP.md",
+    "https://github.com/tharunekam/math-work/blob/46162c38c4c736a22bc7d342079fbcb585e2a67b/research/math-fleet/tools/COORDINATION.md",
+    "https://github.com/tharunekam/math-work/blob/46162c38c4c736a22bc7d342079fbcb585e2a67b/research/math-fleet/tools/coordination.py",
+    "https://github.com/tharunekam/math-work/blob/46162c38c4c736a22bc7d342079fbcb585e2a67b/research/math-fleet/docs/OPERATING_PROTOCOL.md",
+    "https://github.com/tharunekam/math-work/blob/46162c38c4c736a22bc7d342079fbcb585e2a67b/research/math-fleet/prompts-v3/w04.txt"
+  ]
+}

@@ -4,8 +4,8 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T16:48:49.174690Z",
-  "status": "official_checked — C2 accepted; clean-base staging branch exists; proofs-tree readback returned 404",
+  "updated_at": "2026-12-03T17:05:00Z",
+  "status": "official_checked — manual CLI handoff filed in math-work issue 43; proof-bearing fork ref and upstream submission remain unconfirmed",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-20261203-brave-a242879-3a0c62df",
@@ -17,7 +17,15 @@
     "started_at": "2026-12-03T13:29:45Z",
     "heartbeat_at": "2026-12-03T16:47:07Z",
     "expires_at": "2026-12-03T18:17:07Z",
-    "last_heartbeat_commit": "493d89a1e6fb9bacd5a0780d11b9dec7f76ddfe2"
+    "last_heartbeat_commit": "493d89a1e6fb9bacd5a0780d11b9dec7f76ddfe2",
+    "current_lease_readback": {
+      "control_commit": "46162c38c4c736a22bc7d342079fbcb585e2a67b",
+      "revision": 1417,
+      "heartbeat_at": "2026-12-03T16:55:28Z",
+      "expires_at": "2026-12-03T18:25:28Z",
+      "worker_generation": 10,
+      "target_generation": 1
+    }
   },
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
   "current_run_path": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery",
@@ -138,7 +146,17 @@
       "base_free_tree_sha_expected": "bd2d3a1277b5c9645d36135f75f3f96eca3bd243",
       "base_free_proofs_tree_confirmed": false,
       "base_free_root_request": false,
-      "base_free_attempt_retried": false
+      "base_free_attempt_retried": false,
+      "delayed_base_free_readback": "Foreground owner observed HTTP 404 for the expected proofs-tree SHA at approximately 17:02 UTC.",
+      "codespaces_result": "Local Brave showed Codespace creation is disabled. No instance or proof commit was created.",
+      "codespaces_receipt": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/coordination-handoff/brave-codespaces-result.json",
+      "proof_ref_confirmed": false,
+      "latest_transport_readback": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/coordination-handoff/final-transport-readback.json",
+      "deterministic_fork_proof_ref_http": 404,
+      "all_state_own_branch_pr_count": 0,
+      "staging_head_at_final_readback": "fc3b32490b13830828225e2c908b8b77b3d5c074",
+      "canonical_path_readback": "HTTP 429 HAProxy queue timeout at 17:05 UTC. Earlier observations of absence cover only their original timestamps.",
+      "fresh_canonical_eligibility_established": false
     },
     "next_candidate": {
       "status": "C2 clean detached commit restored and stock lint passed; candidate compilation pending",
@@ -262,7 +280,7 @@
     "candidate_compiler_started": true,
     "official_checked": true
   },
-  "previous_state_ref": "https://github.com/tharunekam/math-work/blob/f61414bb61fcbc8640abba916f51e53e22942243/research/math-fleet/workers/w04/STATE.json",
+  "previous_state_ref": "https://github.com/tharunekam/math-work/blob/745514c07494cead8e61ed6b258d2305570d2020/research/math-fleet/workers/w04/STATE.json",
   "prior_work": [
     {
       "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
@@ -462,9 +480,9 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "The base-free attempt is closed with no retry. The active W04 owner can use the existing exact-C2 create-only CLI handoff after refreshing filing priority and live coordinator authorization. Preserve parker-spec’s authorship and reconcile the exact branch and upstream [batch] PR before recording submission or landing.",
+  "next_action": "Archive this handoff first. If the foreground remains transport-blocked, the current W04 owner can issue a fenced finish and verify both leases cleared. The successor should follow issue 43, acquire this exact target, rebind the CLI ownership guard, and reconcile filing priority and existing refs/PRs. Use a fresh publish intent for the unchanged exact C2 create-only push and credited upstream [batch] PR. Record the actual PR and head only after readback. Preserve both foreign holds.",
   "publication_route": {
-    "status": "Accepted exact-C2 CLI handoff reviewed. The staging branch remains at its clean parent; the base-free object attempt ended after HTTP 404.",
+    "status": "Manual exact-C2 CLI handoff recorded in math-work issue 43; owner-authorized transport pending.",
     "upstream_repository": "lefttosolve2/open-math-agents",
     "upstream_base": "main",
     "fork": "tharunekam/open-math-agents",
@@ -487,7 +505,12 @@
     "cli_review_sha256": "a81957471bf601c51ec975ed13a40495654dc9da1b5f5109f203c169f6c1e30b",
     "proof_ref_confirmed": false,
     "terminal_staging_receipt": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/publication-reconciliation/clean-base-and-tree-outcome.json",
-    "last_base_free_tree_attempt_utc": "2026-12-03T16:48:49.174690Z"
+    "last_base_free_tree_attempt_utc": "2026-12-03T16:48:49.174690Z",
+    "coordination_issue_url": "https://github.com/tharunekam/math-work/issues/43",
+    "coordination_issue_number": 43,
+    "issue_readback_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/coordination-handoff/issue-created.json",
+    "receipt_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/coordination-handoff/manual-resumption.json",
+    "foreground_finish_recorded": false
   },
   "refactoring": null,
   "alternative_candidates": [
@@ -502,21 +525,22 @@
   ],
   "control_official_checked_commit": "018e70b36d6321cfbee3e46e236b3595ece13d4f",
   "continuation": {
-    "updated_at": "2026-12-03T16:19:00Z",
+    "updated_at": "2026-12-03T17:00:00Z",
     "next_run_time": "2026-12-03T11:17:40-06:00",
     "enabled": true,
     "schedule_unchanged": true,
-    "prompt_status": "Actual exact-C2 hosted run47148912164; foreground lease respected; foreign holds retained",
+    "prompt_status": "Accepted C2, archived CLI, issue 43, current fences and both foreign holds recorded; exact prompt readback confirmed.",
     "task_title": "Advance w04 math proofs",
     "scope": "Follow exact checked head through real upstream acceptance; preserve source authorship and foreign holds.",
-    "current_run_override": "Foreground W04 generation10/target generation1 owns this exact Erdős1052 H3. Defer while its lease and compiler are live. Read authoritative CONTROL and STATE before any successor work.",
+    "current_run_override": "Check live CONTROL first. Skip while the foreground owns W04. After release or valid expiration recovery, acquire under a fresh run and use only the generations actually read back.",
     "preferred_standby": {
       "target": "oeis-a233793.R1.H1",
       "status": "read-only eligibility audit only; unclaimed; no proof development",
       "receipt_path": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/evidence/oeis-a233793-eligibility.json",
       "last_delta": "2026-12-03T15:00:16Z",
       "requires": "Fresh full priority, canonical/ancestor, live site and fleet overlap audit and target claim before development."
-    }
+    },
+    "automation_receipt": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/coordination-handoff/continuation-update.json"
   },
   "held_official_results": {
     "oeis-a242879.R1.H1": {
@@ -827,7 +851,7 @@
     }
   ],
   "prior_a242_control_official_checked_commit": "9a90b8053a5053f8b22e399e4c47c2b0593b8af7",
-  "latest_held_target_status": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/held-status-1618/held-reconciliation.json",
+  "latest_held_target_status": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/held-status-1701/held-reconciliation.json",
   "latest_foreign_a242_review": {
     "author": "AlexZander-666",
     "head": "f82de0cdeadff3745ab750c400192dcad3193eb4",

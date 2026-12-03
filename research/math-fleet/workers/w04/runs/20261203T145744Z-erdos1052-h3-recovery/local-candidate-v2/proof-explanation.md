@@ -39,7 +39,7 @@ Each summand is at least one. When a_p=1 and p is 3 modulo 4, it is at least two
 +|\{p\in S:a_p=1,\ p\equiv7\pmod8\}|\le v+1.
 \]
 
-The Lean file uses ordinary Mathlib reasoning for these identities, divisibility facts and valuation bounds. It has no finite-search certificate, `native_decide`, new axiom or admitted proof. This description is a mathematical source review, not a substitute for the stock checker receipt. At the time this explanatory file was written, the candidate's official kernel result was still pending.
+The Lean file uses ordinary Mathlib reasoning for these identities, divisibility facts and valuation bounds. It has no finite-search certificate, `native_decide`, new axiom or admitted proof. The official kernel result was pending when this source review was first written. In hosted run 47148912164, the unchanged stock checker accepted the exact C2 commit in 8.44 seconds. The compiler and checker both exited 0, all 109 inputs matched before and after, and the authenticated axiom report listed `propext`, `Classical.choice` and `Quot.sound`. The independent review confirmed the registered H3 lemma on this commit. [Hosted run](https://github.com/tharunekam/math-work/actions/runs/47148912164/attempts/1) · [Archived independent review](https://github.com/tharunekam/math-work/blob/50e8d31cb57c8ad514c6210d381e5a6ddae3e028/research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/hosted-result/independent-terminal-review.json)
 
 ## Exact source identity
 
