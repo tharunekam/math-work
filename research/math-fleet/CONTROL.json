@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T07:47:54Z",
-      "op": "heartbeat",
-      "revision": 961,
-      "run_id": "manual-w02-05e0b90a0d8e-20261203T0734-publish",
-      "target": "oeis-a242802.R1.H1",
-      "worker": "w02"
-    },
-    {
       "at": "2026-12-03T07:49:18.554901Z",
       "op": "acquire",
       "revision": 962,
@@ -815,9 +807,17 @@
       "run_id": "w05-20261203-254f0766-fresh-full",
       "target": "mo-489584",
       "worker": "w05"
+    },
+    {
+      "at": "2026-12-03T09:19:34Z",
+      "op": "record",
+      "revision": 1061,
+      "run_id": "w07-20261203-54d670a7-a265733-finish",
+      "target": "oeis-a265733.R1.H1",
+      "worker": "w07"
     }
   ],
-  "revision": 1060,
+  "revision": 1061,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4290,7 +4290,52 @@
         "worker_generation": 16
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "3a3698cb726eecb1be7568065892e525af306c56",
+            "kind": "exact_target_proof",
+            "path": "proofs/oeis-a265733.R1.H1.lean",
+            "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+            "target_id": "oeis-a265733.R1.H1"
+          },
+          "independent_review": {
+            "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/be089268bc42ea7721a1e0ad97f09f7ff6f5fa38/research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/review/final-binding.json",
+            "reviewer_id": "codex-independent-a265733-receipt-audit-54d670a7",
+            "verdict": "pass"
+          },
+          "kernel": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/be089268bc42ea7721a1e0ad97f09f7ff6f5fa38/research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/verdict.json",
+            "sorry_ax": false,
+            "statement_guard": true
+          },
+          "official_local": {
+            "checker_revision": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+            "head_sha": "3a3698cb726eecb1be7568065892e525af306c56",
+            "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/be089268bc42ea7721a1e0ad97f09f7ff6f5fa38/research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/checker-receipt.json",
+            "verdict": "accepted",
+            "verdict_ref": "https://github.com/tharunekam/math-work/blob/be089268bc42ea7721a1e0ad97f09f7ff6f5fa38/research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper/receipts/20261203T083427Z/verdict.json"
+          },
+          "prerequisite": {
+            "blob": "98999fa5c80049f5c64c68126e25370ff4d65bf1",
+            "path": "reductions/oeis-a265733.R1.lean",
+            "verified_main": "068f6cc97354aa6f59fcd6ca04fe2455c6b3b317"
+          },
+          "scope": "Registered finite H1 only: every 4 <= n < 720. The unbounded H2 and root are not established by this artifact."
+        },
+        "owner": "w07",
+        "stage": "official_checked",
+        "updated_at": "2026-12-03T09:19:34Z"
+      }
     },
     "oeis-a267861.R1.H1": {
       "generation": 4,
@@ -6305,7 +6350,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T09:19:26.223888Z",
+  "updated_at": "2026-12-03T09:19:34Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
