@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-12-03 15:24:57 UTC",
+  "recommendations": [],
+  "current_main": "917b23722282f44ff8938f46ac1ee63c88923263",
+  "fleet": {
+    "commit": "4669a433428be0aa17c413840dfe8baff3eb673b",
+    "blob": "81998cf3577dc3a805926809f3e93998d9b78b67",
+    "rev": 1352,
+    "picked": [],
+    "active": [
+      [
+        "w01",
+        null
+      ],
+      [
+        "w02",
+        "oeis-a113917.R1.H2.R1.H1"
+      ],
+      [
+        "w03",
+        "Erdos30.erdos_30"
+      ],
+      [
+        "w04",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3"
+      ],
+      [
+        "w05",
+        "mo-489584"
+      ],
+      [
+        "w06",
+        "mo-485909"
+      ],
+      [
+        "w07",
+        null
+      ],
+      [
+        "w08",
+        "arxiv-2602.07563"
+      ],
+      [
+        "w09",
+        "Rule30.centerColumn_not_eventually_periodic"
+      ],
+      [
+        "w10",
+        "oeis-a214294"
+      ]
+    ]
+  },
+  "bounded_scope": "Read the 341-item cached catalog of unsolved known complete entries, filter exact SHA256 integer mod 10 = 1, check settled or previously screened work, and inspect two whole theorems in detail. The cached catalog is not an exhaustive inventory of current known targets. Stopped after the two source/availability checks.",
+  "prior_math_work": "The existing w02 finite A303429/A303543 proof paths already have independently accepted upstream copies. A306631.R1.H1 is a step; the saved MO361229 manuscript still needs unformalized arithmetic-geometric machinery.",
+  "targets": [
+    {
+      "id": "oeis-a275885",
+      "shard": 1,
+      "statement": "∀ n : ℕ, 1 ≤ n → a n = 1 ∨ a n = 2 ∨ a n = 3, for the n-th maximal run of successive lower greedy queen indices.",
+      "statement_blob": "9fe8d44fa5e33adce949e757072662b5b0b0bcf5",
+      "canonical_proof": null,
+      "canonical_child_reductions": [],
+      "source_paper": "https://arxiv.org/abs/2609.31336",
+      "source_lean": "https://github.com/boonsuan/queens/blob/main/formalization/README.md",
+      "source_scope": "Ho's formalization of Corollary 20 gives the exact range {1,2,3} of lower-column run lengths. OEIS entry refers to Corollary 19 in its earlier numbering.",
+      "open_exact_pr": {
+        "number": 115061,
+        "author": "bdolan02",
+        "head": "3af26bacd0b7aacce14fd583af59969cbf88c575",
+        "path": "proofs/oeis-a275885.lean",
+        "proof_blob": "f92d29848e15981d421cbaa28c2de19b9878e869"
+      },
+      "decision": "Exclude occupied exact proof path."
+    },
+    {
+      "id": "oeis-a030063",
+      "shard": 1,
+      "statement": "¬ ∃ s : Finset ℕ, IsDiophantineFiveTuple s. Such a set consists of five positive integers for which x*y+1 is a square for any two distinct elements.",
+      "statement_blob": "766d6cb9408673ff64824c75b9051ed452492d9a",
+      "canonical_proof": null,
+      "reduction_blob": "a08ae24e8a6bdc49816f5618796f5b203de48aa1",
+      "canonical_subproofs": [],
+      "source_paper": "https://arxiv.org/abs/1610.04020",
+      "source_authors": "Bo He, Alain Togbè, Volker Ziegler",
+      "open_pr_tree_checks": [
+        {
+          "pr": 171275,
+          "head": "c0eeda87910a385d7937c46116f643b34063c2d3"
+        },
+        {
+          "pr": 118620,
+          "head": "835309a6ac4a076de31970f2e51ee5f8b316c0bf"
+        },
+        {
+          "pr": 176722,
+          "head": "dd2dbfcbcbe7cac679a778df88f5f147f6c40b3c"
+        }
+      ],
+      "exact_path_in_all_open_search_matches": false,
+      "decision": "No tractable registered route was established. Existing reduction requires regularity among the ordered quintuple and the unrestricted obstruction to a fifth member. Neither hypothesis has a canonical proof. The theorem is much stronger than checking Fermat’s single example."
+    }
+  ]
+}
