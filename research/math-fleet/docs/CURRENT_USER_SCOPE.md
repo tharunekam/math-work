@@ -1,10 +1,10 @@
 # Current user scope and execution standard
 
-Effective direction: December 1, 2026, America/Chicago.
+Updated December 3, 2026 UTC.
 
-The user explicitly authorized continuing the mathematical campaign and submitting the prepared review and solution to the canonical project. The authorized GitHub destinations for this campaign are **tharunekam/open-math-agents** (the working fork and coordination repository) and **lefttosolve2/open-math-agents** (canonical review and acceptance). This updates the earlier fork-only restriction; it does not authorize unrelated repositories or private workspaces.
+The user authorized continuing the mathematical campaign, moving fleet coordination, and submitting checked work to the canonical project. Use **tharunekam/math-work** for shared control, worker checkpoints, and verification artifacts. Use **tharunekam/open-math-agents** for Git submission branches for **lefttosolve2/open-math-agents**, which handles upstream review and acceptance. [Fleet setup](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md)
 
-Read current canonical statements, proofs, pull requests, review reports, and contribution instructions to avoid duplicate work and obtain actual review. Submit source-faithful, independently checked mathematical work through the normal project process. Mathematical primary sources and explicitly pinned public Lean dependencies remain permitted. Keep the fleet coordinator and worker checkpoints in the working fork. Do not confuse a fork merge, local kernel check, or an AI review with independent canonical acceptance.
+Read current canonical statements, proofs, pull requests, review reports, and contribution instructions to avoid duplicate work and obtain actual review. Submit source-faithful, independently checked mathematical work through the normal project process. Mathematical primary sources and explicitly pinned public Lean dependencies remain permitted. The live coordinator reads the `math-fleet-control` branch in `math-work`. Each worker saves checkpoints on its own branch in that repository. Record local kernel verification and upstream merge evidence for their respective milestones.
 
 Use the highest supported reasoning effort when an actual agent/model selector is exposed. The controller successfully requested `ultra` for new mathematical and implementation subagents. The automation API currently provides no model/effort setter, and the inspected saved task responses omit these settings. Prompt text is not a verified model configuration. Report the observable configuration honestly.
 
@@ -20,7 +20,7 @@ Independent evidence: [182-case review](https://github.com/tharunekam/open-math-
 
 ## Repository and data boundary confirmed by the user
 
-The continuation request continues to forbid co-mingling unrelated repositories or publishing proprietary material. Before every GitHub operation, verify that its destination is one of the two authorized repositories above and that the operation belongs to this mathematical campaign. Canonical reads, review reports, target-registration requests, and proof submissions are now authorized. Other external project references remain provenance only unless they are public mathematical or pinned dependency sources.
+The continuation request continues to forbid co-mingling unrelated repositories or publishing proprietary material. Before every GitHub operation, verify that its destination is one of the three project repositories listed above and that the operation belongs to this mathematical campaign. Canonical reads, review reports, target-registration requests, and proof submissions are now authorized. Other external project references remain provenance only unless they are public mathematical or pinned dependency sources.
 
 Use only the current project's files and context. Do not access, copy, or publish other workspaces, private task/conversation/account IDs, credentials, or unrelated project code. Review an explicit changed-file allowlist before publication. Public primary mathematical sources and explicitly pinned public Lean/compiler/library dependencies may support this repository's research and verification as references or build inputs; they are not destinations for project edits or submissions.
 
