@@ -1,0 +1,17 @@
+# Signed binary coding
+
+## An elementary quarter-density bound
+
+For an odd k-bit value x, let O be its number of ones, Z=k−O and h=ceil(k/4). If O≤h, use the ordinary positive digits. Otherwise put t=O−h. Arrange the k positions on a circle. Each interval from a one through the t-th successive one contains t ones. Across the O possible starts, each zero in a gap between successive ones occurs in t−1 intervals. The average number of enclosed zeros is (t−1)Z/O≤h, since OZ≤k²/4≤hk. Choose an interval with at most h zeros.
+
+Keep the h unselected ones positive. Express the ones of each selected ordinary segment [l,r] as 2^(r+1)−2^l minus its zero bits. A circular interval has at most two ordinary segments. There are at most h+2 terms per sign. The negative terms are all distinct: the left endpoint of an unwrapped selected segment is a one, and at the break of a wrapped segment bit zero is also a one because x is odd. Zeros lie at other positions. The negative mask is therefore below 2^k, so the total positive mass x+negative is less than 2^(k+1). Binary carry equal positive terms and cancel common positive and negative digits. The result has maximum exponent k, and at most h+2 distinct digits per sign. Even targets follow by shifting the coding for their odd part. This bound alone does not prove the sharper finite-threshold pattern of the root DP.
+
+If the top position k is positive, position k−1 is not positive. Otherwise even all remaining possible negative digits below k−1 cannot bring the positive difference below 2^k. In the initial rank-step application, put the top digit on the virtual base 2B with shortest multiset {2B} or {B,B}. The missing B/2 gives room for one additional grid power in the second case. With anchor length 2 and a q-element mask D of terms ≤B/4, one has 2^(q+1) min(D)≤B. A comparison of A+V against 2B+U forces a failed mask on one side. If U is empty the 2B base is already optimal; some nonempty V must fail.
+
+## Eleven-bit modular coding with an explicit carry
+
+The supplied 2,048-row certificate represents every residue r modulo 2048 by disjoint positive and negative masks p,n<2048, each with at most three set digits. It gives r+n=p+2048c, c∈{0,1}. For an incoming carry, encode the word plus that carry; at the only overflow 2048, encode two zero masks and send a carry of one.
+
+To align the full blocks at the high end, let the low block have length a=k mod 11 if this remainder is nonzero. Multiply its input by 2^(11−a) before the table lookup. The signed sum below the shift is zero modulo 2^(11−a) and has magnitude strictly less than that modulus because its positive and negative parts are individually smaller than the modulus. Its signed sum is therefore zero, and disjoint binary masks with equal value have no bits. Divide both masks by the shift to obtain a length-a word and the same terminal carry. The subsequent full blocks occupy disjoint positions, so there are no cross-word cancellations or repeated digits. The final carry is represented by one optional positive top power B.
+
+Every suffix of s ordinary positions from the high end therefore contains at most 3 ceil(s/11) positive and 3 ceil(s/11) negative digits. The possible +B lies above those s ordinary positions and is counted separately. This is a bound on every suffix of one coherent coding of x. The partial-low-word alignment is a paper argument unless explicitly included among the declarations in the separate kernel receipt.
