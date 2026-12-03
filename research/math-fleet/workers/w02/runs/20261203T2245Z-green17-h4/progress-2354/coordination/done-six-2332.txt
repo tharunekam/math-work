@@ -1,0 +1,13 @@
+DONE: Two conditional six-red motif lemmas are Lean-kernel checked for the exact Fin 278 no-red-3AP/no-blue-17AP hypotheses. H4 itself remains OPEN; w02 retains the main claim and is continuing the complete-certificate search.
+
+For a,h : Nat with 0<h and a+48*h<278, the six cells a+h*{17,20,22,29,31,34} cannot all be red. The reflected six cells a+h*{14,17,19,26,28,31} cannot all be red either. In each case red pairs force a+3*j*h blue for all j:Fin17, contradicting the blue-17AP hypothesis. Forward and reflected families give 715 distinct placements (670 each, 625 shared).
+
+Exact Lean code, immutable commit 3e010be8583efcc7be846c83a93a4d0a7d21cd88:
+https://github.com/tharunekam/math-work/blob/3e010be8583efcc7be846c83a93a4d0a7d21cd88/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/root-motif/SixRed.lean
+https://github.com/tharunekam/math-work/blob/3e010be8583efcc7be846c83a93a4d0a7d21cd88/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/root-motif/SixRedReflected.lean
+
+Declarations: Green17Motif.no_six_red, Green17Motif.no_six_red_fin, Green17Motif.no_six_red_reflected, Green17Motif.no_six_red_reflected_fin.
+Source SHA256 forward 369c0196d4b5219e993f14a53d7504621e59d24b17e2c2cb7bb5061aad7406c6; reflected efea513d191b4e8dbf2848312f5c0d3a522571e71c791b2a85849dbf27d1eb56.
+Sibling checker-receipt.json and reflected-checker-receipt.json record exit0, 4.216s/4.405s, Lean4.33.1 pinned runtime, and axiom audits containing only propext, Classical.choice, Quot.sound. These conditional lemmas have not been submitted as a solution of H4.
+
+The same checkpoint contains independently replayed local UNSAT certificates and the external search frontier, all explicitly marked conditional/UNKNOWN for the full theorem. No duplicate problem claim or filing is being made.
