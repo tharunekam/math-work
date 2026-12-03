@@ -8,7 +8,7 @@ GitHub accepted the fast-forward that added the newly verified proofs to the pub
 
 The older fork and upstream use different case splits for the same Green14 parent. The earlier reductions match byte-for-byte through that parent. The recovery uses the old split as an alternate R2 reduction of the registered parent and renames its dependents to the corresponding R2 target IDs. Reversing the name changes reproduces all 75 original source files byte-for-byte.
 
-The alternate has 19 reduction sources and 56 proof sources. Every generated hypothesis has a corresponding source, and all 75 passed the current linter. At this checkpoint, 44 files passed the Lean kernel and 31 await kernel checks. Checks of descendants use the exact accepted prerequisite sources in a local test stack. [Green14 manifest](green14/manifest.json)
+The alternate has 19 reduction sources and 56 proof sources. Every generated hypothesis has a corresponding source, and all 75 passed the current linter. At this checkpoint, 55 files passed the Lean kernel and 20 await kernel checks. Checks of descendants use the exact accepted prerequisite sources in a local test stack. [Green14 manifest](green14/manifest.json)
 
 The older archive readiness record also links four exact targets with earlier upstream submissions and identifies the original prerequisite and compatibility gaps. [Readiness record](older-archive-readiness.json)
 
