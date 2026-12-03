@@ -1,0 +1,79 @@
+{
+  "reviewer": "artifact_ready",
+  "recorded_at": "2026-12-03T19:23:48.395173+00:00",
+  "source_commit": "b10ad7b7ea4e54c3f0b8975fb3c8d453717ffc99",
+  "upstream_source_link": "https://github.com/lefttosolve2/open-math-agents/tree/b10ad7b7ea4e54c3f0b8975fb3c8d453717ffc99",
+  "source_git_blobs": {
+    "docs/site-submissions.md": "4431da1e3c6e1e97ffeb10078f24b4a79d91a35e",
+    "app/r/[seq]/route.ts": "1573c06b247a9464f79361d1e5978489399ea904",
+    "app/api/submissions/[id]/route.ts": "44f40dc58a861b7ee825c7663bc2d2e6b3023f94",
+    "app/api/receipts/route.ts": "d806e47013727c5dfbedb8618e618721fed1f9db",
+    "app/api/queue/route.ts": "7357dbf37c7b1d535c82ae19bd813b562a3bf51c",
+    "lib/submitstore.ts": "77e65c485f1506b1e84eec2ce76f9e66af2aa427",
+    "tools/site_batch.sh": "ba5ecc447ca78401ab1384b73c07289b30d963c0",
+    "tools/batch_pr.sh": "699bbf8b193884c42d49607fc54e47dbfc7bb03c",
+    ".github/workflows/batch-pr.yml": "e6a77ca771872d45949278dd61c9e75cf420b7b6"
+  },
+  "source_zip_sha256": "cc16d29cc9ca88126d25ef1cd57ce96672f5ff9eadc76b0231b9374c74656917",
+  "source_excerpts_sha256": "d709fe617375530b2c3078e160d9506a6717cf1efaf65c8d7cb1ffe768d7be95",
+  "receipts": {
+    "11384": {
+      "submission_id": "c11f2080eb2749b07f8990b2",
+      "receipt_url": "https://lefttosolve.com/r/11384",
+      "signed_submission_url": "https://lefttosolve.com/api/submissions/c11f2080eb2749b07f8990b2",
+      "path": "proofs/oeis-a187142.R1.H1.lean",
+      "expected_git_blob": "00b446fc0e65399c8ab9ae11630b60a35da1c85f",
+      "sha256": "9adf7b52faac80e1b48948b401ae8c663f86d53e3e1b0db9078b1e3f8c773c3e",
+      "entry_hash": "76295ed2581bc92dcc1df61ac3c11f04792d294fd9910d60324847443cf73a51",
+      "received_at": "2026-12-03T15:59:14.108Z",
+      "archived_state": "queued",
+      "local_signed_submission": "work/mo364725/publisher-audit/a187-live-receipt.json",
+      "exact_path_absent_from_canonical_snapshot": true
+    },
+    "12098": {
+      "submission_id": "2d5aa66fd9d57d79fc058b5e",
+      "receipt_url": "https://lefttosolve.com/r/12098",
+      "signed_submission_url": "https://lefttosolve.com/api/submissions/2d5aa66fd9d57d79fc058b5e",
+      "path": "reductions/mo-364725.R1.lean",
+      "expected_git_blob": "074c63f3c7409567196a06b1968484a8595fd208",
+      "sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+      "entry_hash": "8978d6db2297a863839d12ad4f95908f0bc8255024e6d5d8f07b718a2ebf8a1e",
+      "received_at": "2026-12-03T18:09:23.899Z",
+      "archived_state": "queued",
+      "local_signed_submission": "work/mo364725/publication-live/submission.json",
+      "exact_path_absent_from_canonical_snapshot": true
+    }
+  },
+  "observations": {
+    "last_individual_read": "Parent reported both exact receipt states queued at ~19:04Z. No later individual state verified.",
+    "workflow": {
+      "name": "batch-pr.yml",
+      "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47154465612",
+      "id": 47154465612,
+      "github_jobs_server_date": "Thu, 03 Dec 2026 19:09:48 GMT",
+      "actual_progress": "All 6 batch shards had the shared Check and land the batch step in_progress. No observed exact-file-to-shard association.",
+      "previous_two_runs": "cancelled",
+      "evidence": [
+        "batch-runs-summary.json",
+        "batch-job-summary.json"
+      ]
+    },
+    "canonical_snapshot": "Both exact outcome files absent at b10ad7b7ea4e54c3f0b8975fb3c8d453717ffc99, with both canonical prerequisites present: reductions/oeis-a187142.R1.lean blob 73e9bccd0ffaddc0ebbf26d0bf2025a11c71e5a8 and statements/mo-364725.lean blob 94f33fe0d27ee2528a59907c08ccc93217e8ae62.",
+    "older_aggregate": "17:42:22Z public aggregate returned enabled/live true, 5,776 queued and four rejected. This predates the 19:04 receipt readback and is not a current backlog or rank.",
+    "current_site_access": "An optional direct aggregate GET received HTTP 403. No newer receipt state was inferred."
+  },
+  "public_contract": {
+    "per_receipt": "GET /r/<seq> yields state, and adds landed with the full canonical commit SHA, or reason for rejected/quarantined. Receipt page has 30-second cache.",
+    "per_submission": "GET /api/submissions/<id> returns signed manifest/signature and receipts[] with each exact seq, path, hashes and same state/landed/reason. Top-level live and accepted count are admission metadata.",
+    "checking": "No documented per-receipt checking state, run_id, job URL, numerical queue position or ETA. Claimed deliberately maps to queued in the individual response and aggregate. Outcome reasons for temporarily deferred receipts are hidden. A named path and receipt on an actual workflow log check-result line is the application’s positive checking evidence. The current live run page supplies only shared progress unless that exact line is found. Receipt-range logs alone do not prove a member was checked.",
+    "public_indexes": "GET /api/queue is aggregate; GET /api/queue?view=earliest&paths=<file> is earliest outstanding same-path priority. The author-excluding form suppresses the querying author. GET /api/receipts?after=<N>&limit=<K> is the immutable receipt chain, with seq, line and entryHash. The site PR pending view tracks GitHub pull requests. None of these provides a receipt-specific check or landing verdict.",
+    "final_canonical_evidence": "state=landed plus landed=<commit>, with the Git commit on canonical main and exact tree blob and checked path. A trusted [site] commit includes Receipt: <seq> <path> <handle> <entryHash>. Git corroboration can precede public report on a reporting failure. Check the actual blob even when a competing entry later occupies the same path. No upstream PR is required for this signed route.",
+    "credit": "Post-landing author credit uses the receipt URL; prerequisite-age/review holds and credit sweeps are separate from the canonical commit.",
+    "rejection": "state=rejected plus reason is a final site rejection for this receipt. Quarantined plus reason is parked awaiting maintainer review. Neither state is present in the supplied exact readbacks."
+  },
+  "gate_analysis": {
+    "known": "Site claims require live/open restore guards, an available PR listing, and a filing-order cutoff. The cutoff is the start of the PR scan if present, otherwise the listing timestamp minus 30 minutes. Whole submissions, earlier same-path receipts, per-author fairness, retries and deadlines affect selection. Different paths have no single global receipt rank. An older site batch may defer for an earlier competing path or failed push.",
+    "local_pending_asof": "2026-12-03T18:50:51.385Z",
+    "limits": "No public per-receipt output establishes which, if any, guard or check held these two files. Active workflow checks out main explicitly; its run head alone does not pin the shell revision used by the six runners. No outage, live job attribution, actual site acceptance, current credit or exact waiting cause can be concluded from the available observations."
+  }
+}

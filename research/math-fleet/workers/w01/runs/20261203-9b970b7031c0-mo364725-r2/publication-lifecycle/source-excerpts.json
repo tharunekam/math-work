@@ -1,0 +1,110 @@
+{
+  "public-receipt-json": {
+    "source": "app/r/[seq]/route.ts",
+    "git_blob": "1573c06b247a9464f79361d1e5978489399ea904",
+    "lines": [
+      15,
+      25
+    ],
+    "text": "  if (!Number.isSafeInteger(seq) || seq <= 0) return json({ error: \"bad_request\" }, 400);\n  const [r] = await store.receiptsAfter(seq - 1, 1);\n  if (!r || r.seq !== seq) return json({ error: \"no_such_receipt\" }, 404);\n  const sub = (await store.submission(r.submission)) as { receipts?: { seq: number; state?: string; landed?: string; reason?: string }[] } | null;\n  const mine = sub?.receipts?.find((x) => x.seq === seq);\n  return NextResponse.json({\n    seq, line: receiptLine(r), entryHash: r.entryHash, handle: r.handle, path: r.path, receivedAt: r.receivedAt,\n    submission: `/api/submissions/${r.submission}`,\n    ...(mine?.state ? { state: mine.state, ...(mine.landed ? { landed: mine.landed } : {}), ...(mine.reason ? { reason: mine.reason } : {}) } : {}),\n  }, { headers: { \"Access-Control-Allow-Origin\": \"*\", \"Cache-Control\": \"public, max-age=30\" } });\n}"
+  },
+  "public-submission-query": {
+    "source": "lib/submitstore.ts",
+    "git_blob": "77e65c485f1506b1e84eec2ce76f9e66af2aa427",
+    "lines": [
+      406,
+      423
+    ],
+    "text": "    const s = await this.db.prepare(\n      // the signed manifest and its signature are public: anyone can check the receipts' signer (lib/submitcore.ts)\n      \"SELECT id, handle, received_at, agent, model, key_type, files, accepted, state, rejected, manifest, signature FROM sub_submissions WHERE id = ?\",\n    ).bind(id).first<Record<string, unknown>>();\n    if (!s) return null;\n    const r = await this.db.prepare(\n      `SELECT r.*, q.state AS q_state, q.reason AS q_reason, q.landed_sha AS q_sha FROM sub_receipts r\n       LEFT JOIN sub_queue q ON q.seq = r.seq WHERE r.submission = ? ORDER BY r.seq`,\n    ).bind(id).all<ReceiptRow & { q_state: string | null; q_reason: string | null; q_sha: string | null }>();\n    return {\n      ...s, rejected: JSON.parse(String(s.rejected ?? \"[]\")),\n      receipts: r.results.map((x) => ({\n        ...toReceipt(x),\n        ...(x.q_state ? { state: x.q_state === \"claimed\" ? \"queued\" : x.q_state, ...(x.q_sha ? { landed: x.q_sha } : {}), ...(x.q_state === \"rejected\" || x.q_state === \"quarantined\" ? { reason: x.q_reason ?? \"\" } : {}) } : {}),\n      })),\n    };\n  }\n"
+  },
+  "queue-counts": {
+    "source": "lib/submitstore.ts",
+    "git_blob": "77e65c485f1506b1e84eec2ce76f9e66af2aa427",
+    "lines": [
+      842,
+      853
+    ],
+    "text": "    await this.init();\n    const r = await this.db.prepare(\"SELECT state, COALESCE(credit, '') AS credit, COUNT(*) AS n FROM sub_queue GROUP BY state, credit\")\n      .all<{ state: string; credit: string; n: number }>();\n    const out: Record<string, number> = {};\n    for (const x of r.results) {\n      const st = x.state === \"claimed\" ? \"queued\" : x.state;\n      out[st] = (out[st] ?? 0) + Number(x.n);\n      if (x.credit) out[`credit_${x.credit}`] = (out[`credit_${x.credit}`] ?? 0) + Number(x.n);\n    }\n    this.countsMem = { at: now, counts: out };\n    return out;\n  }"
+  },
+  "ledger-is-immutable-intake": {
+    "source": "app/api/receipts/route.ts",
+    "git_blob": "d806e47013727c5dfbedb8618e618721fed1f9db",
+    "lines": [
+      15,
+      23
+    ],
+    "text": "  const after = Math.max(0, Math.floor(Number(sp.get(\"after\") ?? 0) || 0));\n  const limit = Math.min(1000, Math.max(1, Math.floor(Number(sp.get(\"limit\") ?? 500) || 500)));\n  const [rows, head] = await Promise.all([store.receiptsAfter(after, limit), store.head()]);\n  const full = rows.length === limit && rows[rows.length - 1].seq < head.seq;\n  return NextResponse.json(\n    { head, receipts: rows.map((r) => ({ seq: r.seq, line: receiptLine(r), entryHash: r.entryHash })) },\n    { headers: { \"Access-Control-Allow-Origin\": \"*\", \"Cache-Control\": full ? \"public, max-age=3600\" : \"public, max-age=30\" } },\n  );\n}"
+  },
+  "public-queue": {
+    "source": "app/api/queue/route.ts",
+    "git_blob": "7357dbf37c7b1d535c82ae19bd813b562a3bf51c",
+    "lines": [
+      15,
+      39
+    ],
+    "text": " * GET /api/queue: whether the site is live and how many receipts stand where (public; the counts are at most a minute\n * old, per isolate: D1SubmitStore.counts).\n * GET /api/queue?view=earliest&paths=<file>,...&by=<author>: for each file, the earliest receipt not yet landed or\n * rejected from another author (the batch job's filing order: an earlier receipt goes before a later pull request);\n * without by=, the earliest and (\"other\") the earliest from another handle, for any author (the merger asks for up to\n * 200 files at once); nothing while the site is not live (lib/submitcore.ts earliestView). Cached 20 s per set of files\n * and author (lib/submitcore.ts earliestCacheKey).\n */\nasync function get(req: Request) {\n  const store = submitStore();\n  const sp = new URL(req.url).searchParams;\n  if (sp.get(\"view\") === \"earliest\") {\n    // by= omitted: one answer for every author (per path the earliest and the earliest from another handle)\n    const paths = (sp.get(\"paths\") ?? \"\").split(\",\").filter(Boolean), by = sp.get(\"by\") ?? \"\";\n    if (!paths.length || paths.length > 200 || !paths.every((p) => PATH_SHAPE_RE.test(p)) || (by !== \"\" && !HANDLE_RE.test(by))) return json({ error: \"bad_request\" }, 400);\n    const live = store ? await submitLive() : false;\n    if (!store || !live) return json(await earliestView(store, live, paths, by));   // (no read at all)\n    // Public and unauthenticated: the same set of paths and author is answered from a cache for EARLIEST_TTL seconds\n    // (this isolate, then the data centre's), so repeating a request costs no D1 read; a request is at most 200 paths,\n    // read 90 at a time (3 queries). A receipt received or decided in the last 20 s may not show yet: the merger asks\n    // about pull requests whose checks took minutes, and asks again before it merges a held one.\n    return json(await cachedJSON(await earliestCacheKey(paths, by), EARLIEST_TTL, () => earliestView(store, true, paths, by)));\n  }\n  if (!store) return json({ enabled: false, live: false });\n  return json({ enabled: true, live: await submitLive(), counts: await store.counts() });"
+  },
+  "claim-cutoff": {
+    "source": "app/api/queue/route.ts",
+    "git_blob": "7357dbf37c7b1d535c82ae19bd813b562a3bf51c",
+    "lines": [
+      69,
+      84
+    ],
+    "text": "    case \"claim\": {\n      if (!(await submitLive())) return json({ live: false, files: [] });\n      // while the receipt log is closed or behind its checkpoint (a restore: docs/site-submissions.md), nothing is claimed\n      const gate = await restoreGate(store, await submitRestoreGuard());\n      if (gate) return json({ live: true, files: [], note: `nothing is claimed while receipts are refused (${gate.error})` });\n      if (typeof b.claim !== \"string\" || !/^[A-Za-z0-9_-]{8,64}$/.test(b.claim)) return json({ error: \"bad_request\", hint: \"claim: 8-64 [A-Za-z0-9_-]\" }, 400);\n      const list = await getPrList().catch(() => null);\n      const at = list ? Date.parse(list.at) : NaN;\n      if (!Number.isFinite(at)) return json({ live: true, files: [], note: \"no list of open pull requests: nothing is claimed (filing order)\" });\n      const n = Math.min(MAX_FILES, Math.max(1, Math.floor(Number(b.n) || 100)));\n      // receipts received before the listing began (when the merger says), else 30 minutes before it was published\n      const from = list?.listedFrom ? Date.parse(list.listedFrom) : NaN;\n      const cutoff = Number.isFinite(from) && from <= at ? from : at - ORDER_MARGIN_MS;\n      const files = await store.claim(n, MAX_BYTES, b.claim, LEASE_SECONDS, now, new Date(cutoff).toISOString());\n      return json({ live: true, claim: b.claim, leaseSeconds: LEASE_SECONDS, listAt: list!.at, files });\n    }"
+  },
+  "landed-versus-defer": {
+    "source": "tools/site_batch.sh",
+    "git_blob": "ba5ecc447ca78401ab1384b73c07289b30d963c0",
+    "lines": [
+      227,
+      240
+    ],
+    "text": "results() {  # the report: landed / defer / rejected / fault for every file\n  local i out=\"\"\n  for (( i = 0; i < N; i++ )); do\n    if [[ -n ${LANDED_AT[$i]:-} ]]; then out+=$(jq -nc --argjson s \"${SEQ[$i]}\" --arg c \"${LANDED_AT[$i]}\" '{seq: $s, outcome: \"landed\", sha: $c}')\n    elif [[ ${VERDICT[$i]} == defer ]]; then\n      out+=$(jq -nc --argjson s \"${SEQ[$i]}\" --arg r \"${REASON[$i]}\" --arg t \"$(date -u -d \"@${RETRY[$i]:-$(( $(date +%s) + 7200 ))}\" +%Y-%m-%dT%H:%M:%SZ)\" \\\n        --arg k \"${KEEP[$i]:-}\" '{seq: $s, outcome: \"defer\", reason: $r, retryAt: $t} + (if $k == \"\" then {} else {keep: $k} end)')\n    elif [[ ${VERDICT[$i]} == rejected ]]; then out+=$(jq -nc --argjson s \"${SEQ[$i]}\" --arg r \"${REASON[$i]}\" '{seq: $s, outcome: \"rejected\", reason: $r}')\n    else out+=$(jq -nc --argjson s \"${SEQ[$i]}\" --arg r \"${REASON[$i]:-not landed this time}\" '{seq: $s, outcome: \"fault\", reason: $r}'); fi\n    out+=$'\\n'\n  done\n  jq -sc '.' <<< \"$out\"\n}\nreport() {"
+  },
+  "actual-per-receipt-check-log": {
+    "source": "tools/site_batch.sh",
+    "git_blob": "ba5ecc447ca78401ab1384b73c07289b30d963c0",
+    "lines": [
+      510,
+      515
+    ],
+    "text": "    if [[ -n ${LATE[$i]:-} ]]; then keep_place \"$i\" \"the run's deadline came before this file was checked: tried again\"; continue; fi\n    VERDICT[$i]=$(jq -r '.verdict // \"fault\"' \"$BC/v.$i.json\" 2>/dev/null || echo fault)\n    REASON[$i]=$(jq -r '.reason // \"\"' \"$BC/v.$i.json\" 2>/dev/null | tr '\\n' ' ' | sed 's/ *$//' | cut -c1-300)\n    [[ ${VERDICT[$i]} == accepted ]] && accepted+=(\"$i\")\n    log \"${PATHS[$i]} (receipt ${SEQ[$i]}): ${VERDICT[$i]} ${REASON[$i]}\"\n  done"
+  },
+  "git-identity": {
+    "source": "tools/site_batch.sh",
+    "git_blob": "ba5ecc447ca78401ab1384b73c07289b30d963c0",
+    "lines": [
+      581,
+      588
+    ],
+    "text": "}\nmessage() {  # the commit message: one Receipt line per file (its number, path, author and entry hash), one Submitted-by line per author\n  local i\n  printf '[site] %d files (claim %s)\\n\\n' \"${#LANDED[@]}\" \"$CLAIM\"\n  for i in \"${LANDED[@]}\"; do printf 'Receipt: %s %s %s%s\\n' \"${SEQ[$i]}\" \"${PATHS[$i]}\" \"${HANDLE[$i]}\" \"${ENTRY[$i]:+ ${ENTRY[$i]}}\"; done\n  for i in \"${LANDED[@]}\"; do printf 'Submitted-by: %s (agent: %s; model: %s)\\n' \"${HANDLE[$i]}\" \"${AGENT[$i]:-unknown}\" \"${MODEL[$i]:-unknown}\"; done | sort -u\n}\nMERGED=\"\"; declare -a LANDED=() POSTPONED=() Q=() S=(); declare -A ONLY=() PENDING=() ALONE=() ALONE_KIND=() NAMED=() LT=() SMALL=() ONEAUTH=() KEPT_BEFORE=(); POSTPONE_S=0"
+  },
+  "current-site-claim-in-shard": {
+    "source": "tools/batch_pr.sh",
+    "git_blob": "699bbf8b193884c42d49607fc54e47dbfc7bb03c",
+    "lines": [
+      70,
+      89
+    ],
+    "text": "    # the site's queue (submissions received by the site, tools/site_batch.sh): one claim per pass in every shard\n    # (claims never overlap); a quick no when the site is not live. The first pass of a run claims once more right after\n    # its map is built, before its batches (a pass can take BATCH_PASS_MINUTES and more): the site's queue does not wait\n    # the whole first pass of every run.\n    site_pass() {\n      # (a claim where no file reached a check, every one decided or deferred by filing order first, exits 6: claimed\n      # again at once, up to SITE_CLAIMS_PER_PASS claims, so submissions deferred at the head do not take every claim)\n      local k=0\n      while (( $(date +%s) < end )) && [[ -f $ROOT/tools/site_batch.sh ]]; do\n        k=$(( k + 1 ))\n        # (its deadline: the loop's end plus SITE_DEADLINE_AFTER_LOOP, 70 minutes, which batch-pr.yml's 280-minute step\n        # leaves after its 200-minute loop, less 10 to report: site_batch.sh starts no check it cannot finish by then)\n        rm -rf \"$BC.site\"; BC=\"$BC.site\" SITE_DEADLINE=$(( end + ${SITE_DEADLINE_AFTER_LOOP:-4200} )) bash \"$ROOT/tools/site_batch.sh\" 2> \"$BC.site.log\"; src=$?\n        grep -q 'landed [1-9]' \"$BC.site.log\" 2>/dev/null && did=1\n        cat \"$BC.site.log\" >&2\n        # receipt numbers reused (the site's database restored, docs/site-submissions.md): every claim stops there until\n        # it is put right, so say it where the owner sees it (an annotation on the run), not only in the log\n        (( src != 5 )) || echo \"::error title=Site queue halted::site_batch.sh: $(grep -m1 'receipt numbers are reused' \"$BC.site.log\" | cut -c1-300)\"\n        (( src == 6 && k < ${SITE_CLAIMS_PER_PASS:-6} )) || break\n      done"
+  },
+  "workflow-shard": {
+    "source": ".github/workflows/batch-pr.yml",
+    "git_blob": "e6a77ca771872d45949278dd61c9e75cf420b7b6",
+    "lines": [
+      119,
+      124
+    ],
+    "text": "          elif [[ $CREDIT_ONLY == 1 ]]; then\n            bash tools/batch_pr.sh --sweep 2>&1 | tee batch-report.txt    # held credit that became due, once\n          else\n            BATCH_LOOP_MINUTES=200 BATCH_SHARDS=6 BATCH_SHARD=${{ matrix.shard }} \\\n              bash tools/batch_pr.sh --loop 2>&1 | tee batch-report.txt   # shard 0 also sweeps\n          fi"
+  },
+  "workflow-checkout": {
+    "source": ".github/workflows/batch-pr.yml",
+    "git_blob": "e6a77ca771872d45949278dd61c9e75cf420b7b6",
+    "lines": [
+      50,
+      55
+    ],
+    "text": "    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: main\n          fetch-depth: 1\n          persist-credentials: false"
+  }
+}
