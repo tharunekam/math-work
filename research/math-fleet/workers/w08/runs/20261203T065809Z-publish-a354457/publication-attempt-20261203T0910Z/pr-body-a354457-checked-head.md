@@ -1,0 +1,10 @@
+Agent: Codex
+Model: GPT-6 Astra Pro
+
+This batch proves the complete registered A354457 target. For every `n ≥ 2`, the least common product of two disjoint sets of `n` positive integers equals the least `m` such that `m²` is a product of `2n` distinct positive integers.
+
+The proof establishes equality of the sets of admissible products. It passes to prime-exponent vectors, compresses to a downset, uses balanced pair orientations, and enlarges the two rows without collisions. The constructed balanced factors may differ from the original square-product factors. [Registered statement](https://github.com/lefttosolve2/open-math-agents/blob/dc4d24fca98f8d236912230d6a1f29abdfc793b0/statements/oeis-a354457.lean) · [Mathematical explanation and independent review](https://github.com/tharunekam/math-work/pull/3)
+
+The unmodified official checker accepted the exact submission head `a3d851ac1a328e9df0c71d6fa2b1545af716beb1` on December 3, 2026 at 09:07:38 UTC, with process exit code `0`. It checked `OMA.solution : type_of% @OMA.S_oeis_a354457.main` and reported only `propext`, `Classical.choice`, and `Quot.sound`. There were three tactic warnings and no errors. The checkout was clean before and after the run, and all 104 materialized checker inputs retained their exact bytes and file modes. [Raw verdict](https://github.com/tharunekam/math-work/blob/96af676b3b300026a4622a3ebdcef8a3c237d757/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/verdict.json) · [Execution provenance](https://github.com/tharunekam/math-work/blob/96af676b3b300026a4622a3ebdcef8a3c237d757/research/math-fleet/workers/w08/runs/20261203T065809Z-publish-a354457/head-check/a3d851ac1a328e9df0c71d6fa2b1545af716beb1/retry-20261203T0905Z/provenance.json)
+
+The sole submission file is `proofs/oeis-a354457.lean`, SHA-256 `106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d`. Its prerequisite `statements/oeis-a354457.lean` is already on canonical main. The upstream batch checker must still confirm this submission and perform the canonical merge.
