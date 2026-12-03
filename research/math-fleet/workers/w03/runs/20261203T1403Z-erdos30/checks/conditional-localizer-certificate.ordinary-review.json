@@ -1,0 +1,29 @@
+{
+  "reviewed_utc": "2026-12-03T14:41:54.344520+00:00",
+  "review_kind": "ordinary mathematical proof and scope review, independent of author LP diagnostics",
+  "source": "/workspace/scratch/764add3cd876/erdos30-research/upper/conditional-localizer-certificate.md",
+  "source_sha256": "d6138129e635ebfe9f5e5e70064095eb1145050f85d3a1cc2df684f8091a1f61",
+  "source_bytes": 9054,
+  "verdict": "The complete displayed exact argument is correct; no Lean/kernel claim.",
+  "reviewed_steps": {
+    "weighted_expansion": "Each Boolean product has either two endpoints or three distinct positions; the displayed P and C coefficients account for every term once.",
+    "load_identity": "span(z,i,i+d)=(abs(i-z)+abs(i+d-z)+d)/2; the omitted boundary tails give exactly the displayed formula for 2(F_full-S_z).",
+    "load_bound": "Each tail pair is at least abs(D-2j), hence at least D-2j. This remains valid when j>D/2.",
+    "weighted_dual": "The same endpoint/triple split produces identity (7); beta>=0 and row caps permit F_full<=S_z to be summed.",
+    "totals": "Sum S_z=D(D+1)(D+2)/3, weighted pairs half this, weighted triples D(D-1)(D+1)(D+2)/12.",
+    "coupled_bound": "Coefficient floors imply B>=(D-1)/4+q/2 for all ambient triples.",
+    "AP_allowance": "Strict Sidon kills exactly the 3-term-AP triples among distinct triples. Their diameter sum and even/odd ratio are correct, yielding B>=(D-2)/4+q/2 plus the positive odd-D correction.",
+    "pair_floor": "Each beta appears in at most two endpoint-pair coefficients, proving q<=4B/D. A tighter 4B/(D+1) follows by treating z=0,D separately but is not needed.",
+    "finite_limitation": "For D>=3, k>=2, q/B<=4/D and 1/B<=4/(D-2) give (17); nonnegativity of (k-1)(k-2) is correctly ensured.",
+    "asymptotic_scope": "For k/sqrt(D)->c<sqrt(3/2), the RHS of (17) tends to 2c^2/3<1, so every scalar certificate in this precisely specified class remains satisfied."
+  },
+  "limitations": [
+    "No general degree-3 or degree-6 moment-relaxation barrier is established.",
+    "No feasible pseudomoment construction or actual Sidon construction at the quarter-power scale is established.",
+    "The proof excludes only the method that independently replaces triple and pair coefficients by uniform floors and row sums by a uniform cap.",
+    "The bounded LP table and apparent (D-1)/3 optimum are not used in the proof and remain numerical diagnostics.",
+    "No upper/lower solution of Erdos30 or exponent improvement follows."
+  ],
+  "compilation_performed": false,
+  "experiments_used_as_proof": false
+}

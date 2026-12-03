@@ -54,6 +54,8 @@ has distinct positive differences `{1,3,4,6,8,9,10,14,17,18}`. Restricting inste
 
 It has rank two and squared singular values `(3+sqrt(5))/2` and `(3-sqrt(5))/2`. Thus the rank-one rectangular formula cannot be transferred unchanged to a total-span cutoff or to a sliding-window weight `(H-u-v)_+`.
 
+The full span-cutoff matrix in this example has rank four, exceeding `k-2=3`. Its squared Frobenius norm is `7` and its Gram-square trace is `15`. Consequently the tempting inequality `F_3(H)^2 <= (k-2) tr[(M_H M_H^T)^2]` is false: here it would read `49<=45`.
+
 This is a counterexample to that transfer, not a counterexample to the correctly stated rectangular identity.
 
 ## Exact trace identity preserving the span cutoff

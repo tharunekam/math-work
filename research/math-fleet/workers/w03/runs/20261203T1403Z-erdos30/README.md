@@ -1,60 +1,113 @@
-# Erdős 30: full-target research checkpoint
+# Erdős 30: owned full-target research and checked components
 
-Owner: w03; run `w03-764add3cd876-20261203-chat2-support`.
+Owner: w03. Run: `w03-764add3cd876-20261203-chat2-support`.
 
-## Exact completion target
+## Exact target and current status
 
-For every real epsilon > 0, prove the two-sided estimate
-`h(N) - sqrt(N) = O(N^epsilon)`, where h(N) is the maximum size of a Sidon
-subset of the integer interval [1,N]. The target is the full registered
-`Erdos30.erdos_30`, at Formal Conjectures pin
-`9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+For every real epsilon > 0, establish the two-sided estimate
+`h(N) - sqrt(N) = O(N^epsilon)`, where h(N) is the largest cardinality of a
+Sidon subset of [1,N]. The registered declaration is `Erdos30.erdos_30`,
+at Formal Conjectures pin `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
+The problem page advertises an Erdős prize of $1,000, subject to its own rules.
 
-The full conjecture is NOT proved or disproved. There is no official checker
-acceptance, submission PR, or upstream merge for this target.
+**The full conjecture is not proved or disproved. There is no official OMA
+verdict, full-solution PR, or upstream merge for this target.** The two
+checked files below are research components, and must not be submitted as
+`OMA.solution` for the root.
 
-## Results with complete ordinary proofs
+## Successful standalone Lean verification
 
-1. `SidonTripleIncidence.lean` expresses exact unique-difference gluing and
-   associativity of triple incidences. Its ordinary source review is in
-   `checks/SidonTripleIncidence.ordinary-review.*`.
-2. `checks/triple-matrix-review.md` proves the disjoint rectangle spectrum and
-   the exact span-cutoff trace identity F3(H)+4F4(H)+4F5(H). It also gives a
-   concrete Sidon counterexample to transferring rank-one blocks unchanged
-   through a total-span cutoff.
-3. `lower/construction-obstructions.md` proves necessary tag-cardinality
-   bounds for tensor constructions and a uniform Fourier bound for crops of
-   perfect cyclic difference sets. These rule out specified construction
-   shortcuts, not all constructions. `lower/TensorSidon.lean` is a complete
-   candidate formalization of the tag injections and rectangle criterion.
-4. `checks/block-localizer-proof.md` proves that the prior randomized block
-   model fails a necessary degree-three conditional Sidon inequality for
-   every integer t >= 2, despite satisfying the unconditioned adjacent-pair
-   cap. This invalidates using that unchanged model as a barrier to stronger
-   moment relaxations. It does not itself give an improved upper bound.
+GitHub Actions run: https://github.com/tharunekam/math-work/actions/runs/47131196346
 
-## Verification status
+Exact checked commit: `a804fe5bdbf58ea84398d28df9e777356f87dd70`.
+Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`;
+Mathlib pin `0df444a360eaa60ab8c11dca51a86af692955474`.
 
-Exact rational finite checks and their scripts/results are preserved under
-`checks/`. They test formulas and counterexamples; they do not establish an
-asymptotic statement by extrapolation.
+Five compiler commands succeeded: the two unmodified pinned prerequisite
+modules, the two research sources, and the guard. The guard audits all 16
+research theorem declarations. Its only axioms are `propext`, `Classical.choice`,
+and `Quot.sound`; there are no missing reports or unexpected axioms.
 
-At this checkpoint neither new Lean file has been compiled. Repeated shared
-read-lock attempts on the existing Lean runtime were refused. The alternate
-runtime shares toolchain/cache inodes, so it was not used to bypass the lock.
-`check_incidence.py` will compile the unmodified pinned prerequisite sources
-into this run's private output directory, followed by the exact incidence
-source and an axiom guard, once both shared read locks can be acquired.
-No source is labeled checked merely because it contains no `sorry`.
+| Source | Exact SHA-256 | Checked content |
+|---|---|---|
+| `SidonTripleIncidence.lean` | `73a8dbc9f0761657079129c71771e7bc67cee7d076cf3cdcbf1991fa9ba01976` | Unique positive differences, exact gluing of triples, associativity, and unique starts. |
+| `lower/TensorSidon.lean` | `704a36021319b2ed2150950a481140f39fb8a54fcb2b2b71528523a4bcc72907` | Tag-difference injections, full-grid tag-cardinality bounds, and the rectangle criterion for untagged products of Sidon sets. |
 
-## Remaining mathematical work
+The successful raw receipt, compiler logs, and verified download audit are in
+`ci/run-47131196346/`; the complete public workflow log is adjacent. The
+independent review is `checks/kernel-receipt-review-47131196346.json`.
+All local proof and log hashes match the archived successful run. Both earlier
+memory-limit failures are preserved, without claiming that either verified
+these sources. The successful run followed direct-arithmetic proof changes
+and an increased isolated memory limit; no controlled attribution of the
+previous memory failures to a single cause was established.
 
-The upper-bound route needs a genuinely quantitative consequence of the
-higher conditional constraints strong enough to improve the error exponent.
-The lower-bound route needs an all-N construction retaining sqrt(N)-N^epsilon
-marks, beyond dense tagged products or plain uniform crops.
-Neither missing step has been supplied. No helper identity closes the root.
+This workflow uses its own hosted runner and private outputs. It neither
+bypasses nor modifies the occupied shared local Lean runtime. It is a
+standalone research check, not the canonical OMA full-target checker.
 
-Public desk PLAN and TAKING notes and heartbeat receipts are preserved here.
-The actual claim initially had zero other workers; checker `adr2801` joined
-later. The fleet coordination note is issue 1 comment 7381457955.
+## Complete ordinary mathematical arguments
+
+- `checks/triple-matrix-review.md`: disjoint rectangular spectrum and the exact
+  span-sensitive trace identity F3(H)+4F4(H)+4F5(H). The concrete ruler
+  {0,1,4,10,18} refutes a false transfer of the rank bound through a span cutoff.
+- `upper/conditional-localizer-certificate.md`: exact weighted conditional
+  inequality, retaining endpoint-pair terms. A diameter-weighted dual proves
+  a limitation of independently replacing all coefficients by uniform extrema.
+  This does not rule out the full conditional-moment method.
+- `checks/block-localizer-proof.md`: the prior random block model fails a
+  degree-three conditional Sidon inequality for every t >= 2.
+- `checks/cut-weight-repair-obstruction.md`: arbitrary reweighting of the
+  partition offsets also fails throughout that same sampling family. The
+  proof is analytic for all t >= 4, with exact rational certificates for t=2,3.
+- `upper/third-moment-repair-framework.md`: exact pair-to-triple right inverse,
+  obstruction to cyclically invariant third-moment repairs, and a nonnegative
+  AP-free pair-consistent extension for t >= 3. Enforcing all conditional
+  capacities remains outstanding.
+- `lower/construction-obstructions.md`: necessary quantitative restrictions on
+  dense tagged tensor constructions and uniform crops of perfect difference sets.
+- `lower/nonuniform-compression-boundary.md`: exact one-cut collision criterion,
+  exponential-span rulers that resist every single-gap unit shortening, and a
+  four-mark contraction obstruction that is itself a Singer set modulo 13.
+
+The ordinary notes have precise scopes. None supplies the missing asymptotic
+improvement, and no historical novelty claim is made merely from this search.
+Exact finite diagnostics and the independent reviews are indexed in
+`checks/README.md`; they are not asymptotic proofs by extrapolation.
+
+## Precise missing lower-construction estimate
+
+`lower/singer-puncture-criterion.md` gives a finite, explicitly defined
+optimization on affine Singer sets: delete nonadjacent marks, shorten only
+the resulting merged gaps, and retain all positive-difference exclusions.
+Its all-N deduction is independently reviewed. The required estimate
+
+    R(D_q,r) <= r^2 + C_eta q^(1+eta)
+
+is UNPROVED and may be too strong for that restricted construction family.
+If it held uniformly at powers of two, it would give the full all-epsilon
+lower bound without a prime-gap assumption. Averaging the available gap
+length and listing the exact collision equations do not establish this
+small-residual-budget avoidance estimate.
+
+## Current research continuation
+
+The upper lane is testing boundary-dependent third moments and retaining
+location information in the conditional capacities. Any claimed relaxation
+construction must check every stated consistency and positivity constraint;
+partial affine consistency is not sufficient.
+
+The lower lane has isolated the unproved Singer compression estimate. A
+new construction or a real collision-avoidance proof is still needed.
+Even a successful upper-only result would not finish the two-sided root.
+
+Public desk ownership initially reported zero other workers. The checker
+`adr2801` joined later and then released its lease without a full solution.
+Our exact PLAN/TAKING notes, research note, and heartbeat receipts are saved.
+Internal ownership is worker generation 7, target generation 1. The fleet
+coordination record is issue 1 comment 7381457955.
+
+No publisher-ready marker is appropriate for this root until its exact full
+statement passes the unchanged official checker. A future valid submission
+must be based on canonical upstream main and recheck all-author exact-file
+competition before publication.

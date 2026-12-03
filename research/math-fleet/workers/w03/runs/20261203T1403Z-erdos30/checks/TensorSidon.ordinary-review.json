@@ -1,0 +1,46 @@
+{
+  "reviewed_utc": "2026-12-03T14:53:16.047337+00:00",
+  "review_kind": "ordinary mathematical and source review; no compiler invocation",
+  "source": "/workspace/scratch/764add3cd876/erdos30-research/lower/TensorSidon.lean",
+  "source_sha256": "704a36021319b2ed2150950a481140f39fb8a54fcb2b2b71528523a4bcc72907",
+  "source_bytes": 10013,
+  "verdict": "Ordinary mathematical review passed for the exact displayed statements; kernel verification remains separate.",
+  "definition": "Pinned IsSidon uses i1+i2=j1+j2 with four arguments i1,j1,i2,j2. Product addition is coordinatewise.",
+  "reviewed_claims": [
+    "Equal tag differences on common columns produce an equality between cross-paired tagged points. The first Sidon alternative contradicts distinct rows; the second forces the columns equal.",
+    "The transposed argument is valid for common rows of two distinct columns.",
+    "G and K need only additive commutative monoids: no cancellation or subtraction in either is used. H is an additive commutative group for tag subtraction.",
+    "The finite common-column and full-grid bounds follow from the explicit injections into H. Nontrivial row/column assumptions are supplied exactly where needed.",
+    "RectangleFree is necessary for a Sidon subset of a product, without assumptions on its coordinate projections.",
+    "For a subset of A times B with both factors Sidon, coordinate Sidon gives four cases. The aligned pairings are directly Sidon; either mixed pairing gives a complete rectangle, whose permitted degeneracy restores one aligned pairing.",
+    "The four mixed-case coordinate equality chains in the supplied source have the correct direction."
+  ],
+  "scope": [
+    "taggedSet has exactly one prescribed tag over each occupied cell. The argument does not cover arbitrary multi-tag fibers without additional work.",
+    "No Sidon assumptions on the coordinate sets are required for the tagged injection/cardinality lemmas.",
+    "The exact untagged iff does require both coordinate-factor Sidon assumptions.",
+    "The source proves injections, finite/full-grid cardinality bounds, and the untagged rectangle criterion; it does not yet state or prove the separate dense-edge double-counting inequality m^2/b-m<=r*a*(a-1).",
+    "This is a construction restriction only. It does not prove either asymptotic half of Erdos30 or rule out arbitrary Sidon constructions or all embeddings into integer intervals."
+  ],
+  "compilation_performed": false,
+  "axiom_closure_checked": false,
+  "previous_review_source_sha256": "217b29b557ff999dc80a9dc39fde859f348d3a5be387120a51fbedc73928e8d6",
+  "import_delta_review": {
+    "old": "import Mathlib.Tactic",
+    "new": "import Lean.Elab.Tactic.Omega",
+    "exactly_this_single_line_changed": true,
+    "proof_bodies_unchanged": true,
+    "ordinary_mathematics_verdict_unchanged": true,
+    "compilation_performed_by_reviewer": false
+  },
+  "explicit_arithmetic_delta_review": {
+    "changes": [
+      "Removed explicit Lean.Elab.Tactic.Omega import.",
+      "Replaced two omega proofs of 1<card from 2<=card by Nat.lt_of_succ_le."
+    ],
+    "exact_reversal_recovers_previous_reviewed_hash": true,
+    "definitions_and_theorem_statements_unchanged": true,
+    "new_arithmetic_proofs_mathematically_correct": true,
+    "compilation_performed_by_reviewer": false
+  }
+}
