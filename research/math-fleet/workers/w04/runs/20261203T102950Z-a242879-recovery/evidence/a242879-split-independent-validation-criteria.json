@@ -1,0 +1,85 @@
+{
+  "prepared_at": "2026-12-03T10:57:02.578599+00:00",
+  "scope": "Independent numeric identity, coverage and trust checks for potential source refactoring and isolated pilot. No candidate or pilot execution is claimed.",
+  "original_source": {
+    "path": "fleet-w04/a242879-check/proofs/oeis-a242879.R1.H1.lean",
+    "sha256": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
+    "author": "joaonevess",
+    "source_commit": "6628ce9d07fc7af29714560e00f8e55a161c7da1",
+    "original_pr": 148823
+  },
+  "golden_data": {
+    "digest_encoding": "UTF-8 compact JSON arrays of integers, separators comma and colon, no final newline. Pair/triple arrays use nested arrays.",
+    "zero_based_prime_indices": [
+      0,
+      3000
+    ],
+    "prime_count": 3001,
+    "smallest_and_largest_prime": [
+      2,
+      27457
+    ],
+    "ordered_prime_list_sha256": "d759993168fa775c4e2e1d84b3266a1e93797d5bfa1d12b1d252ae88948432cf",
+    "edge_indices_inclusive": [
+      0,
+      2999
+    ],
+    "prime_pairs": 3000,
+    "ordered_prime_pair_list_sha256": "55c32db54d4fdf220dceb43767b9e8e08f893b9ccb2c3a7221cb1f8c54b67563",
+    "first_and_last_edges": [
+      [
+        2,
+        3
+      ],
+      [
+        27449,
+        27457
+      ]
+    ],
+    "target_n_inclusive": [
+      4,
+      3000
+    ],
+    "witness_count": 2997,
+    "ordered_witness_triple_list_sha256": "c0b6b4e16a55ad3f22f801aa525eb8db77abbbf9cf6c0120f432011e359ccb89",
+    "first_and_last_witness_triples": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        4,
+        2,
+        5297
+      ]
+    ],
+    "recomputed_modular_inverse_conditions": 5994,
+    "check": "Sieve of Eratosthenes reproduced the exact ordered prime table. Every n has the original triple (k,p,q), 0<k<n, both p and q prime, each less than the indexed modulus, k*p and (n-k)*q each congruent to 1 in its modulus."
+  },
+  "failed_execution_parallelism_evidence": {
+    "original_receipt_sha256": "d4acfd48272e76da6316233efd44cf46ae4311225f41690c389cd7e287dd9882",
+    "candidate_phase_progress_samples": 12,
+    "process_counts": [
+      5
+    ],
+    "sampling_interval_seconds": 30,
+    "per_process_threads_captured": false,
+    "thread_limit_arguments_in_candidate_command": false,
+    "declaration_progress_captured": false,
+    "oom_event_source_captured": false,
+    "interpretation": "The shell trace records compiler return 137 and no diagnostics. Process counts and aggregate sampled RSS cannot determine Lean thread counts, concurrent declaration evaluations, the specific failed declaration or the cause of termination."
+  },
+  "static_candidate_checks": [
+    "Parse both certificate tables from original and candidate. Match all ordered values or exhibit an explicit data-equivalence mapping with exact cardinalities. Bind default/out-of-range and indexing conventions where the aggregate proofs depend on them.",
+    "Enumerate leaf ranges independently. Their multiset union must contain each prime edge index 0..2999 and each witness n=4..3000 exactly once per respective certificate family. Verify first, last, every split seam, original lookup offsets, both endpoints on each prime edge and both witness halves.",
+    "Inspect all general combination lemmas and root type. Preserve the prerequisite import and OMA.solution : OMA.R_oeis_a242879_R1.H1, prove complete aggregate checks, exclude new axioms, placeholders, native_decide or non-kernel computations used as evidence. Check physical file size and stock lint.",
+    "Credit the original proof data, mathematical argument and original PR to joaonevess. Distinguish serialization changes, split proof generation, local diagnostics and clean-head official execution."
+  ],
+  "pilot_checks": [
+    "Bind the tested file to a SHA256 and the corresponding declarations of the full candidate. Identify each prime edge and witness n exactly. Include a boundary crossing or final partial chunk when representative.",
+    "Require successful Lean process exit, explicit typed pilot guard, source-position-bound fresh marker and exact named post-marker axiom reports within propext, Classical.choice, Quot.sound. An individual pilot certifies only its listed finite rows.",
+    "For timing claims report imports separately from elapsed and per-declaration type checking when available. If concurrency or memory causes are claimed, record per-PID process/thread metrics and any actual kernel/cgroup diagnostics."
+  ],
+  "full_acceptance": "Require the stock canonical checker on the exact candidate source, source hash before and after, expected targeted import/guard, raw compiler exit zero and official accepted verdict with a valid post-marker axiom audit. Bind any subsequent clean-head, upstream CI or merged status to its actual commit."
+}

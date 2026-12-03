@@ -1,0 +1,104 @@
+{
+  "reviewed_at": "2026-12-03T10:59:51.167618+00:00",
+  "scope": "Static source and coverage review of split-certificate candidate and exact two-leaf pilot, independent of generator logic. No Lean run or accepted H1 result.",
+  "original_author": "joaonevess",
+  "original_source_pr": 148823,
+  "original_sha256": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
+  "refactor_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
+  "refactor_bytes": 129667,
+  "pilot_sha256": "92abf8c2aefbad171b5d68d4aa9ddaa05788455eccc4d2228fd72292d8add9c8",
+  "pilot_bytes": 67324,
+  "source_comparison": {
+    "original_declarations_or_headers": 107,
+    "old_blocks_identical_except_separating_whitespace": 67,
+    "old_declarations_with_changed_proof_and_exact_same_signature": 40,
+    "deleted_declarations": 0,
+    "added_proof_valued_kernel_decide_defs": 400,
+    "added_general_theorems": [
+      "A9F242879.joinChunks"
+    ],
+    "kept_original_declaration_order": true,
+    "original_table_lookups_and_defaults_unchanged": true,
+    "canonical_import_and_entire_root_theorem_body_unchanged": true
+  },
+  "data": {
+    "ordered_prime_list_sha256": "d759993168fa775c4e2e1d84b3266a1e93797d5bfa1d12b1d252ae88948432cf",
+    "ordered_prime_pair_list_sha256": "55c32db54d4fdf220dceb43767b9e8e08f893b9ccb2c3a7221cb1f8c54b67563",
+    "ordered_witness_triple_list_sha256": "c0b6b4e16a55ad3f22f801aa525eb8db77abbbf9cf6c0120f432011e359ccb89",
+    "each_table_matches_original_and_pilot": true,
+    "golden_validation_report": "a242879-split-independent-validation-criteria.json"
+  },
+  "coverage": {
+    "leaf_defs_per_family": {
+      "okIdx": 200,
+      "okN": 200
+    },
+    "leaf_widths": {
+      "15": 399,
+      "12": 1
+    },
+    "partial_leaf": {
+      "tk19_from2989": [
+        "okN",
+        2989,
+        12
+      ]
+    },
+    "original_aggregate_signatures_preserved": 40,
+    "parsed_binary_join_applications": 360,
+    "tree_review": "Parsed all 40 nested Lean term trees independently, verified child predicate, starting index and exact left/right range arithmetic at every node and verified each declared leaf is referenced once in its own aggregate.",
+    "ordered_okIdx_domain": [
+      0,
+      2999
+    ],
+    "ordered_okN_domain": [
+      4,
+      3000
+    ],
+    "missing_or_repeated_indices": 0,
+    "join_proof": "If i<l, use the left subproof. Otherwise use the right subproof at i-l; omega proves both its upper bound and the identity a+l+(i-l)=a+i. Numeric boundaries match the original sum lengths."
+  },
+  "trust": {
+    "new_lemma_proof_uses": [
+      "by_cases",
+      "omega",
+      "rwa"
+    ],
+    "all_new_computational_proofs_end_exactly_in": "by decide +kernel",
+    "stock_lint": {
+      "file": "proofs/oeis-a242879.R1.H1.lean",
+      "type": "step",
+      "problem": "oeis-a242879.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_oeis_a242879_R1",
+      "errors": [],
+      "target": "OMA.R_oeis_a242879_R1.H1",
+      "prerequisite": "reductions/oeis-a242879.R1.lean",
+      "needsReduction": "oeis-a242879.R1"
+    },
+    "source_cap_bytes": 524288,
+    "preflight_static_only": true
+  },
+  "pilot": {
+    "full_source_declarations_shared_exactly": 56,
+    "computational_leaves": {
+      "okc18_from2715": [
+        "okIdx",
+        2715,
+        15
+      ],
+      "tk19_from2929": [
+        "okN",
+        2929,
+        15
+      ]
+    },
+    "does_not_contain_join_or_root_assembly": true,
+    "printed_type_guards_or_axiom_reports_in_unaugmented_pilot": false,
+    "interpretation": "For an auditable pilot, bind a distinct guarded diagnostic copy with typed guards, fresh marker and both named axiom reports. Its two 15-case computations do not establish complete H1 or bulk throughput. A pilot of a generic join or a mixed actual subtree would additionally exercise the new assembly declaration."
+  },
+  "provenance": "The full source comment cites PR 148823. Its manifest explicitly names original author joaonevess. The split changes certificate declarations and their assembly; the supplied data, semantics and root theorem are the original author’s."
+}
