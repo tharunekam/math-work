@@ -1,0 +1,65 @@
+{
+  "reviewer": "/root/publication_audit",
+  "review_kind": "Read-only prerequisite diagnosis, active source guard readback and checklist for the eventual official verdict",
+  "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
+  "prerequisite_diagnosis": {
+    "reference_log_sha256": "dec9af57dc02ff28bfa45e17cf007db885e8c81279aadfca105f399bfd051cde",
+    "setup_receipt_sha256": "3aed2e47f2b46880ad09b9dc53fde26b84306fee812b6e0e0747a3b82bed2b8a",
+    "setup_exit": 0,
+    "first_three_module_jobs": "replayed",
+    "fourth_module_job": 8991,
+    "lake_reported_fourth_seconds": 1108,
+    "official_prerequisite_limit_seconds": 1200,
+    "all_four_pinned_sources_and_olean_hashes_reverified": true,
+    "fourth_olean": {
+      "source_name": "R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean",
+      "source_sha256": "32beccb07c28fb65d2307c3e7fd4bea967d2a98496eccc52982dfaa89e0b2864",
+      "source_git_blob": "ff267fc434efa0f859a94a8fad21a4bc5b07cc99",
+      "olean_sha256": "c0f0484d72130d32dd180a974107c14884cb6c64be97877a2f41c660d1be210c",
+      "olean_bytes": 70776,
+      "olean_mtime": "2026-12-03T08:22:08.473656+00:00"
+    },
+    "conclusion": "The pinned fourth module built normally. Its 3,174 bytes define four cases and dispatch among them using omega; the two finite decide +kernel checks are in the already replayed first module. A 1,108-second final job alone leaves 92 seconds in the official prerequisite allowance. Previous fault receipts do not isolate a specific declaration or establish a source or cache defect. The new run reached the submitted H4 source."
+  },
+  "anchored_while_attempt4_was_running": {
+    "source_git_blob": "17fb3d1b0eb42446be016e4d8a15c7d5342d22c2",
+    "source_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "source_bytes": 524025,
+    "archive_inputs_manifest": {
+      "repository": "tharunekam/math-work",
+      "commit": "805feff72737dee8ab246511b2bde25ee2bf2dd3",
+      "path": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/checker-inputs.json",
+      "git_blob": "dc6c0a005854d8b7cb286f9e9f76d0ca6aa7684e",
+      "sha256": "b0083d0776c9b167e37dc2001d93b3d464ec6187a0bebdaf2c6c53cca90aaf0d",
+      "files_verified": 85
+    },
+    "checker_pin": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+    "guarded_source": {
+      "file": "OMASubmission_11.lean",
+      "bytes": 524197,
+      "sha256": "bf5ae9add705995fd54c2bacebea70686c58bf565adbcc7aeedbb9de7a2710c6",
+      "exact_proof_prefix_and_three_official_suffix_lines_verified": true,
+      "root_guard": "example : _root_.OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4 := _root_.OMA.solution",
+      "axiom_query": "#print axioms _root_.OMA.solution",
+      "audit_marker_sha256": "244cebf63cc35f0a9d90083ffee37d23cabba6e3bed14378631e379e422caa65"
+    },
+    "actual_command": [
+      "tools/check.sh",
+      "proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean",
+      "/workspace/scratch/3a0c62df6bd8/fleet-w04/green14-check/attempt4-prepared-verdict.json"
+    ],
+    "full_source_verdict": "pending at review"
+  },
+  "after_exit_checklist": [
+    "Read the finished attempt4-prepared-run.json, progress end event and actual process exit; acceptance requires exit 0. Distinguish timeout, exit 1 rejection, exit 2 prerequisite or infrastructure fault, and runner loss.",
+    "Hash attempt4-prepared-verdict.json without rewriting it. Its SHA-256 must equal the wrapper verdict_sha256. Recompute both source hashes and size, and compare all 85 canonical files to the immutable checker-inputs manifest. Compare the actual source-before/source-after and source_unchanged fields.",
+    "Verify official verdict JSON: ok=true; errors=[]; file=proofs/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean; type=step; problem=Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4; theorem=OMA.solution; target=OMA.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.H4; prerequisite=reductions/Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.lean; imports=OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1. Require verdict=accepted with the official kernel acceptance reason.",
+    "Find the official audit nonce line in the untouched verdict log, hash the marker text and match the active guarded-source marker hash. Require the following axiom report to name OMA.solution unambiguously and report only propext, Classical.choice, Quot.sound (a subset is sufficient). The pinned official checker independently enforces diagnostic file and line locations and the root-qualified statement guard.",
+    "Retain raw verdict and timing/progress receipts, guarded source hash, 85-file comparison and prerequisite setup separately. A local accepted verdict establishes official-checker acceptance for these bytes; upstream PR, merge and credit each require separate platform evidence."
+  ],
+  "overview_review": {
+    "path": "green14-proof-overview.md",
+    "sha256": "25f95f4f30083b09c8110c2cf2edfa2d671b9ccc9161160d16987b7efcba0895",
+    "result": "Scope, endpoint transfer, compatibility invariant, propagation, totals and 08:26 UTC pending status agree with registered H4, the exact source and independent replay. No factual edits required."
+  }
+}

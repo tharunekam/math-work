@@ -1,9 +1,48 @@
 {
-  "updated_at": "2026-12-03T08:23:30Z",
+  "updated_at": "2026-12-03T08:35:11Z",
   "owner": "w04",
   "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
-  "status": "official_h4_candidate_check_running",
+  "status": "official_candidate_rejected_diagnosing_raw_compiler_exit",
   "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+  "official_check": {
+    "status": "finished",
+    "started_at": "2026-12-03T08:22:41.048479+00:00",
+    "checker_main": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
+    "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "standard_deadlines_unchanged": true,
+    "compiled_canonical_prerequisites_before_start": 4,
+    "candidate_started": true,
+    "last_observed_progress": {
+      "event": "progress",
+      "at": "2026-12-03T08:30:11.153018+00:00",
+      "elapsed_seconds": 450.1,
+      "submission_started": true,
+      "compiled_reduction_count": 4,
+      "process_count": 5,
+      "rss_sum_kib": 5364184,
+      "cpu_seconds": 277.19
+    },
+    "run_receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt4-prepared-run.json",
+    "progress_journal": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt4-prepared-progress.jsonl",
+    "verdict": "rejected",
+    "exit_code": 1,
+    "finished_at": "2026-12-03T08:30:24.238266+00:00",
+    "reason": "does not compile",
+    "elapsed_seconds": 463.189,
+    "verdict_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt4-prepared-verdict.json",
+    "verdict_sha256": "14af29b3aa3bda80a8db95c01a84d35f2fc50d4b11033b4c76cb773faa585e50"
+  },
+  "compiler_diagnostic": {
+    "status": "running",
+    "started_at": "2026-12-03T08:34:35.842439+00:00",
+    "scheduling": "default",
+    "kind": "raw_compiler_diagnostic_not_official_verdict",
+    "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
+    "guarded_source_sha256": "98173b8c37296432abee4146ac2c4ee2a3dc931520437e36a4a97b0fb7c01df1",
+    "run_ref": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/diagnostic-default-v1/start.json",
+    "reason": "The official verdict log ends mid-JSON without a diagnostic. Capture uncensored stdout/stderr and numeric compiler exit under the same standard options and deadline before changing the proof.",
+    "official_verdict": null
+  },
   "native_full_replay": {
     "status": "all_residual_leaves_closed",
     "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
@@ -37,89 +76,7 @@
     "kernel_verdict": null,
     "official_acceptance": false
   },
-  "runtime_preparation": {
-    "kind": "canonical_runtime_prerequisite_preparation",
-    "started_at": "2026-12-03T08:03:01.880604+00:00",
-    "command": [
-      "lake",
-      "build",
-      "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1"
-    ],
-    "purpose": "Complete the unchanged canonical prerequisite outside a submission invocation, then re-use its checked build cache in the unchanged official checker. Candidate check is not running in this preparation step.",
-    "trusted_source_unchanged": true,
-    "candidate_proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
-    "status": "completed",
-    "exit_code": 0,
-    "completed_observed_at": "2026-12-03T08:22:40.654702+00:00",
-    "log_file": "prerequisite-setup.log",
-    "log_sha256": "dec9af57dc02ff28bfa45e17cf007db885e8c81279aadfca105f399bfd051cde",
-    "log_last_modified": "2026-12-03T08:22:09.317675+00:00",
-    "candidate_started": false,
-    "official_verdict": null,
-    "compiled_canonical_prerequisites": [
-      {
-        "source_name": "R_Green14_W_3_15_R1.lean",
-        "source_sha256": "b58d445a638391230c61b910c2aab542dc5d9fe62d972dde2616613799c0fb68",
-        "source_git_blob": "0606a2112a68884673db272b1bc8ec28829c34e0",
-        "olean_sha256": "811152a73ad66f7495ea604ede15c354f03f1d73c9fcfc67f2934f7f9573c273",
-        "olean_bytes": 767632,
-        "olean_mtime": "2026-12-03T07:13:06.175375+00:00"
-      },
-      {
-        "source_name": "R_Green14_W_3_15_R1_H1_R1.lean",
-        "source_sha256": "665e326d71820686afe1d3afa9e25b615f0ac819201ad44cf9064cb731ef2e0a",
-        "source_git_blob": "2c0a6376e4d2cce51693752cfa4972e207118cfc",
-        "olean_sha256": "f13e3bc40256e527f5bb45eeb2dfd5679223cc3085bcb9a86e602912ba3d452c",
-        "olean_bytes": 40144,
-        "olean_mtime": "2026-12-03T07:17:19.172791+00:00"
-      },
-      {
-        "source_name": "R_Green14_W_3_15_R1_H1_R1_H3_R1.lean",
-        "source_sha256": "e8fcadc754b35fd17a1a072bf85f0e9609fee41e1cc692afcf5e8255eb2177fa",
-        "source_git_blob": "f895eefd72c5b21ac416307cc46073971da5eb63",
-        "olean_sha256": "d505ef56733c92ebf93594bd5ca3f6869975ef940b7fc706df5a3dd51a54c13e",
-        "olean_bytes": 148960,
-        "olean_mtime": "2026-12-03T07:24:26.782017+00:00"
-      },
-      {
-        "source_name": "R_Green14_W_3_15_R1_H1_R1_H3_R1_H3_R1.lean",
-        "source_sha256": "32beccb07c28fb65d2307c3e7fd4bea967d2a98496eccc52982dfaa89e0b2864",
-        "source_git_blob": "ff267fc434efa0f859a94a8fad21a4bc5b07cc99",
-        "olean_sha256": "c0f0484d72130d32dd180a974107c14884cb6c64be97877a2f41c660d1be210c",
-        "olean_bytes": 70776,
-        "olean_mtime": "2026-12-03T08:22:08.473656+00:00"
-      }
-    ],
-    "candidate_proof_sha256_after": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
-    "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
-    "receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/prerequisite-setup-completed.json",
-    "log": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/prerequisite-setup.log"
-  },
-  "stable_local_check": {
-    "status": "running",
-    "started_at": "2026-12-03T08:22:41.048479+00:00",
-    "checker_main": "007c0c6f58b7dec5780920e44b0859e555e7fb6a",
-    "proof_sha256": "8fd743d6b97aa4e1c9a85f3a17219b579a653c91c74b922bcc36afcb34d6ff15",
-    "standard_deadlines_unchanged": true,
-    "compiled_canonical_prerequisites_before_start": 4,
-    "candidate_started": true,
-    "last_observed_progress": {
-      "event": "progress",
-      "at": "2026-12-03T08:23:11.049641+00:00",
-      "elapsed_seconds": 30,
-      "submission_started": true,
-      "compiled_reduction_count": 4,
-      "process_count": 5,
-      "rss_sum_kib": 1200124,
-      "cpu_seconds": 5.63
-    },
-    "run_receipt": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt4-prepared-run.json",
-    "progress_journal": "research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/evidence/attempt4-prepared-progress.jsonl",
-    "verdict": null,
-    "exit_code": null
-  },
-  "kernel_checked": false,
-  "official_checked": false,
+  "kernel_verified": false,
   "upstream_merged": false,
-  "next_action": "Wait for the unchanged official checker verdict on the exact H4 candidate; all four canonical prerequisites are successfully built and the candidate has started. Preserve actual receipt, then independently review and publish only if accepted and still eligible."
+  "next_action": "Diagnose the actual compiler exit using the exact candidate and fresh root guard; apply a targeted correction only after the cause is known, then re-run the unchanged official checker. No submission before acceptance."
 }
