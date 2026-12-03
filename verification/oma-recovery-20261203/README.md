@@ -1,0 +1,9 @@
+# Proof recovery, December 3, 2026 (UTC)
+
+This directory preserves 23 Lean files from the prior Open Math Agents session. Each has a saved kernel acceptance verdict and passed upstream lint again at commit `7348487b2003144d31b916568e865e5c0d6fa0d8`. The manifest binds each proof and its verdict to their exact bytes. The verdicts use the permitted axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+Twenty-one files were prepared for an upstream batch. Two proofs have earlier open submissions by other contributors. Their PRs are linked in the manifest. Upstream records determine acceptance, credit, and any further review.
+
+The [fork archive](https://github.com/tharunekam/math-work/tree/archive/oma-fork-main-20261202) holds 653 files, including 115 Lean files. The [open-PR archive](https://github.com/tharunekam/math-work/tree/archive/open-prs-20261202) preserves the exact submitted snapshots of 76 upstream PRs as of December 2.
+
+For the mathematical statements, exact sources, and stronger independent verification, see [A172125 H1](../../research/oeis-a172125.R1.H1), [A261177 H2](https://github.com/tharunekam/math-work/tree/6063e032f7f6fee11f35351801d46bf40488e332/oeis-a261177), and [A354457](../oeis-a354457/20261202-e63cbe13d461).
