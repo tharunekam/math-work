@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T09:02:27.261699Z",
-      "op": "record",
-      "revision": 1048,
-      "run_id": "w09-20261203-2e5e7e862e5e-new-math",
-      "target": "mo-121687",
-      "worker": "w09"
-    },
-    {
       "at": "2026-12-03T09:05:33Z",
       "op": "take",
       "revision": 1049,
@@ -815,9 +807,17 @@
       "run_id": "w07-20261203-54d670a7-a265733-finish",
       "target": "oeis-a185046.R2.H1",
       "worker": "w07"
+    },
+    {
+      "at": "2026-12-03T11:05:17.297000Z",
+      "op": "record",
+      "revision": 1148,
+      "run_id": "w10-20261203-71932e91-fresh-root",
+      "target": "mo-238755",
+      "worker": "w10"
     }
   ],
-  "revision": 1147,
+  "revision": 1148,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2684,16 +2684,33 @@
             "verdict": "accepted"
           },
           "publication": {
+            "continuation": {
+              "enabled": true,
+              "first_run_respected_live_lease": true,
+              "schedule": "hourly",
+              "title": "Publish verified harmonic proof"
+            },
+            "expected_tree": "a100062cea413968ad6985c4faaa41fd24afa0ff",
+            "fork_write_failures": "tree/blob ReadTimeout; commit/branch internal errors",
+            "handoff_branch": "research/math-fleet/w10",
+            "handoff_commit": "98d6fe6b7be2cbfe4e5fd2cb9eb3d9a5770829cc",
+            "handoff_repository": "tharunekam/math-work",
             "intended_base": "8a9deb64c6b0588e487b7aab2bd3f32ac274c8d9",
-            "intended_tree": "a100062cea413968ad6985c4faaa41fd24afa0ff",
-            "status": "preparing_clean_submission_fork_writes_timed_out",
+            "intended_branch": "math-fleet/proof/0855f33ef33623a79b13fe37b5877215d1dccbf87ab647190b515a69c33fbc2d",
+            "intended_fork": "tharunekam/open-math-agents",
+            "last_exact_all_state_head_prs": [],
+            "last_exact_branch_observation": "404",
+            "public_completion_note": 1080988,
+            "public_lease_released": true,
+            "status": "complete_checked_solution_handoff_pending_fork_publication",
+            "upstream_merged": false,
             "upstream_pr": null
           },
           "upstream_merged": false
         },
         "owner": "w10",
         "stage": "official_checked",
-        "updated_at": "2026-12-03T10:51:16.485000Z"
+        "updated_at": "2026-12-03T11:05:17.297000Z"
       }
     },
     "mo-259173": {
@@ -6744,7 +6761,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T11:01:49Z",
+  "updated_at": "2026-12-03T11:05:17.297000Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
