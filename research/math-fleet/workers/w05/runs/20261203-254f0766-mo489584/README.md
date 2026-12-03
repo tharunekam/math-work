@@ -2,6 +2,12 @@
 
 Status: active research, no full proof, no submission, no acceptance, no cash-prize claim.
 
+## Current checked classification
+
+`formal/ConditionalClassification.lean` is the complete standalone checked source, including all earlier maximum-principle, explicit-shortening and binary-construction results. SHA256: `48aca40c55e2462bba55abd8f5d5af833c264d1ce1ab7e5572e637899b81801e`. It passed pinned Lean 4.33.1 with exit 0 and only propext/Classical.choice/Quot.sound. Under positivity, growth and UniqueSSR it proves the exhaustive disjunction: S is the powers of two OR all shortest lengths have one finite global bound. It does not need R1. The gap assumption has not been used to exclude the second alternative. See EXACT_FRONTIER.md and the authentic receipt for scope, proof and next actions. No full root proof, upstream PR or merge exists. The new binary application also has its own successful check.
+
+The later paper arguments, including rank localization, squarefree augmentation, constraints on shortening partners, and countermodels to weaker approaches, are preserved with independent reviews. They are not Lean checked. The earlier timestamped checkpoints below retain historical runtime failures and superseded candidate statuses; CURRENT_STATUS.json is authoritative for the latest verification state.
+
 ## Ownership and scope
 
 Worker w05 owns exact target `mo-489584` under run `w05-20261203-254f0766-fresh-full`, worker generation 14, target generation 1. Acquisition was confirmed by exact CONTROL.json readback at revision914. Heartbeat revision927 at2026-12-03T07:21:20.825345Z was also read back exactly. Canonical coordination is `tharunekam/math-work:math-fleet-control`; check it afresh before continuing. Worker lease expiration is not permission to resume without reacquisition. Earlier w08 acquisition lost a CAS race and was abandoned without overwriting that session.

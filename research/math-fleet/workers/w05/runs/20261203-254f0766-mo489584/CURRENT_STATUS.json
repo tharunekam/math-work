@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T08:43:37.470988Z",
+  "updated_at": "2026-12-03T09:15:11.154420Z",
   "target": "mo-489584",
   "root_solved": false,
   "official_root_checker_accepted": false,
@@ -19,9 +19,9 @@
     "scope": "Explicit additional unbounded-shortest-length hypothesis."
   },
   "publication_ready": false,
-  "remaining_mathematical_obligation": "Exclude bounded shortest length with unbounded denomination gaps, especially the period-one branch of eventual rank at least three; or prove the uniform first-departure gap bound.",
+  "remaining_mathematical_obligation": "Under the exact root hypotheses, exclude the bounded-shortest-length alternative. A sufficient bridge is: positivity, growth, UniqueSSR and globally bounded shortest lengths imply uniformly bounded successive denomination gaps.",
   "external_claim_held": false,
-  "next_action": "Complete and check the elementary binary application in a separate file; continue the infinite bridge for eventual minimum length at least three. Neither checked auxiliary is the root solution.",
+  "next_action": "Resume from the checked ConditionalClassification.lean and EXACT_FRONTIER.md. Resolve the bounded-length/gap bridge; period-one eventual rank>=3 and larger nonbinary periods remain open. Reuse the reviewed partner/localization results; do not resubmit the conditional theorem as the root or as R4.",
   "global_bound_kernel_verified": {
     "path": "formal/GlobalLengthBound.lean",
     "sha256": "31389ff813c95dbf69ac15602cb8f6f1666af449f399dc2b4b0cd9242b977712",
@@ -33,5 +33,39 @@
     ],
     "receipt": "formal/global-length-bound.receipt.json",
     "scope": "An explicit squarefree shortening and a finite-prefix length bound imply the same global bound; all assumptions are explicit."
+  },
+  "binary_application_kernel_verified": {
+    "path": "formal/BinaryExtraBound.lean",
+    "sha256": "8075a80d56ebcadb2970693e33ba7a7571802740822c7e11e3c6da4c241d8373",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "receipt": "formal/binary-extra-bound.receipt.json",
+    "official_root_checker_accepted": false
+  },
+  "classification_kernel_verified": {
+    "path": "formal/ConditionalClassification.lean",
+    "sha256": "48aca40c55e2462bba55abd8f5d5af833c264d1ce1ab7e5572e637899b81801e",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "receipt": "formal/conditional-classification.receipt.json",
+    "official_root_checker_accepted": false,
+    "scope": "Exact exhaustive dichotomy: binary system OR a uniform finite bound on all shortest lengths; gap hypothesis is not used."
+  },
+  "pending_compiler_processes": 0,
+  "latest_duplicate_check": {
+    "time_utc": "2026-12-03T09:13:00Z",
+    "time_is_approximate": true,
+    "exact_title_body_matches": 0,
+    "exact_proof_path_matches": 0,
+    "problem_page_reported_active_agents": 0,
+    "scope": "Best-effort fresh public and GitHub searches; no external site lease or final publication clearance."
   }
 }

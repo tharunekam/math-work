@@ -1,6 +1,6 @@
 {
-  "timeUTC": "2026-12-03T08:42:59.018395+00:00",
-  "status": "candidate-awaiting-kernel-check",
+  "timeUTC": "2026-12-03T09:06:28.835184+00:00",
+  "status": "kernel-checked-auxiliary",
   "source": "BinaryExtraBound.lean",
   "sourceSHA256": "8075a80d56ebcadb2970693e33ba7a7571802740822c7e11e3c6da4c241d8373",
   "verifiedBase": "GlobalLengthBound.lean",
@@ -10,6 +10,114 @@
   "officialCheckerRun": false,
   "rootSolved": false,
   "upstreamAccepted": false,
-  "attempts": [],
-  "compilerAndPackagePins": "../../lean-runtime/manual-lean-path.json"
+  "attempts": [
+    {
+      "waitStartedUTC": "2026-12-03T08:43:18Z",
+      "waitEndedUTC": "2026-12-03T08:53:18Z",
+      "command": "bash coin/formal/check-binary-extra-bound.sh",
+      "sourceSHA256": "8075a80d56ebcadb2970693e33ba7a7571802740822c7e11e3c6da4c241d8373",
+      "exitCode": 75,
+      "log": "binary-extra-bound.check.log",
+      "logSHA256": "7641f462877a0a00591dfb8f024e4b5d8f3d52bf12adb888085c7ab6a4a23f20",
+      "outcome": "The 600-second common shared-lock wait expired; Lean never started. No compiler invocation or kernel acceptance is claimed."
+    },
+    {
+      "waitStartedUTC": "2026-12-03T08:55:31Z",
+      "compilerStartedUTC": "2026-12-03T09:05:27Z",
+      "logLastWrittenUTC": "2026-12-03T09:05:34.430320+00:00",
+      "sourceSHA256": "8075a80d56ebcadb2970693e33ba7a7571802740822c7e11e3c6da4c241d8373",
+      "command": "bash coin/formal/check-binary-extra-bound.sh (600-second shared-lock wait; then timeout --signal=TERM --kill-after=10s 180s lean-runtime/run-lean-readonly -Dprofiler=true /workspace/scratch/254f0766b83a/coin/formal/BinaryExtraBound.lean)",
+      "exitCode": 0,
+      "log": "binary-extra-bound.retry.log",
+      "logSHA256": "052b1d6f3aebba33189f0d8de0dc4259e718c03dedbc414d563cbec7e06efcfa",
+      "importSecondsReported": 5.63,
+      "axiomsByTheorem": {
+        "OMA.CoinMaximum489584.exists_binary_finset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.CoinMaximum489584.coin_set_unbounded_of_successor": [
+          "propext",
+          "Quot.sound"
+        ],
+        "OMA.CoinMaximum489584.global_length_bound_of_binary_extra": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.CoinMaximum489584.global_length_bound_at_least_departure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "outcome": "First actual compiler invocation passed without source fixes. Earlier invocation never passed lock acquisition.",
+      "officialCheckerRun": false
+    }
+  ],
+  "compilerAndPackagePins": "../../lean-runtime/manual-lean-path.json",
+  "lockAudit": "runtime-lock-audit.json",
+  "exitCode": 0,
+  "log": "binary-extra-bound.retry.log",
+  "logSHA256": "052b1d6f3aebba33189f0d8de0dc4259e718c03dedbc414d563cbec7e06efcfa",
+  "trustedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiomsByTheorem": {
+    "OMA.CoinMaximum489584.exists_binary_finset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.CoinMaximum489584.coin_set_unbounded_of_successor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.CoinMaximum489584.global_length_bound_of_binary_extra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.CoinMaximum489584.global_length_bound_at_least_departure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "auditedTheorems": [
+    "OMA.CoinMaximum489584.exists_binary_finset",
+    "OMA.CoinMaximum489584.coin_set_unbounded_of_successor",
+    "OMA.CoinMaximum489584.global_length_bound_of_binary_extra",
+    "OMA.CoinMaximum489584.global_length_bound_at_least_departure"
+  ],
+  "independentlyPreservedSources": [
+    {
+      "source": "MaximumPrincipleMinimal.lean",
+      "SHA256": "ed15b98062bef682f98ed89620af32be8c4991e80f2f112c0375ab2bca325c21",
+      "unchanged": true
+    },
+    {
+      "source": "GlobalLengthBound.lean",
+      "SHA256": "31389ff813c95dbf69ac15602cb8f6f1666af449f399dc2b4b0cd9242b977712",
+      "unchanged": true
+    }
+  ],
+  "runtimeIsolation": "Whole-process common shared flock retained by bwrap --sync-fd 8, with filesystem read-only except private /tmp; outer shared lock waits at most 600 seconds before a 180-second compiler limit.",
+  "compiler": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "assumptions": [
+    "S consists of positive natural numbers and satisfies UniqueSSR",
+    "chosen shortest representations R for every nonnegative total",
+    "root strict-successor growth condition, which proves S unbounded",
+    "all powers 2^i for i<=k belong to S",
+    "C belongs to S and 2^k<C<2^(k+1)"
+  ],
+  "conclusion": "For every n, (R n).card <= k.",
+  "scopeNote": "The final wrapper accepts the exact root conjunction. Its gap hypothesis and the other least_departure outputs are not needed for this auxiliary consequence. No bounded-gap bridge or root solution is proved."
 }
