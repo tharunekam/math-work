@@ -1,0 +1,64 @@
+{
+  "reviewed_at": "2026-12-03T11:05:15.676486+00:00",
+  "checker_source": "fleet-w04/a242-kernel-analysis/factorial-checker.lean",
+  "checker_sha256": "74b950312881bbfe057a2f1c7caeed80cf2ae919c00a0b5f10cc831fd16fc191",
+  "scope": "Independent source and finite arithmetic review of the proposed gcd/factorial reflection lemma. Kernel elaboration and full H1 remain separate.",
+  "cases": [
+    {
+      "p": "0..3",
+      "test": "decide Nat.Prime",
+      "soundness": "direct small primality decision"
+    },
+    {
+      "p": "4..15",
+      "b": 3,
+      "required_factorial": "3!",
+      "p_above_b": true,
+      "upper_bound_exclusive": 16,
+      "square_of_b_plus_1": 16
+    },
+    {
+      "p": "16..168",
+      "b": 12,
+      "required_factorial": "12!",
+      "p_above_b": true,
+      "upper_bound_exclusive": 169,
+      "square_of_b_plus_1": 169
+    },
+    {
+      "p": "169..27555",
+      "b": 165,
+      "required_factorial": "165!",
+      "p_above_b": true,
+      "upper_bound_exclusive": 27556,
+      "square_of_b_plus_1": 27556
+    }
+  ],
+  "factorial165_exact": true,
+  "factorial165_digits": 296,
+  "factorial165_bits": 983,
+  "lemma_proof": "Coprimality to b! gives b < minFac p by pinned coprime_factorial_iff (p ≠ 1). If p ≥ 2 were composite, (b+1)² ≤ (minFac p)² ≤ p contradicts p < (b+1)². A prime p>b is coprime to b! by prime.coprime_factorial_of_lt. Nat.Coprime m n is definitionally Nat.gcd m n = 1.",
+  "pB_sound": "A true pB provides the strict cap and true primeCore; primeCore_iff yields p.Prime.",
+  "cB_sound": "A true cB provides the strict cap and Boolean negation of primeCore. If m were prime, primeCore_iff would make primeCore m true and the negation premise impossible. The simp proof uses exactly this contradiction.",
+  "finite_independent_comparison": {
+    "domain_inclusive": [
+      0,
+      27555
+    ],
+    "values_checked": 27556,
+    "classifications_equal_independent_sieve": true,
+    "original_pB_values_equal_new": true,
+    "original_cB_differences_within_cap": [
+      0,
+      1
+    ],
+    "notes": "The new cB accepts 0 and 1, which are nonprime, and rejects every value at or above the cap. The original cB can accept composites above the cap. Only cB_sound is consumed by gap_sound; all actual prime-table gaps have m≥3 and m<27457."
+  },
+  "pinned_lemmas": [
+    "Mathlib/Data/Nat/Prime/Factorial.lean:31",
+    "Mathlib/Data/Nat/Prime/Defs.lean:368",
+    "Init/Data/Nat/Coprime.lean:25",
+    "Init/Data/Nat/Basic.lean:804"
+  ],
+  "operational_limits": "A valid paper argument and exhaustive finite checks do not establish Lean acceptance or timing. The original 150-row/checkpoint shape and altered predicate need their own kernel run."
+}

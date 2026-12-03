@@ -4,8 +4,8 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T11:05:07Z",
-  "status": "a242879_split15_matched_kernel_pilot_running",
+  "updated_at": "2026-12-03T11:22:31Z",
+  "status": "a242879_split15_full_official_check_running_at_exact_clean_head",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-20261203-a172125-fleet-3a0c62df",
@@ -28,7 +28,7 @@
     "target": "oeis-a242879.R1.H1",
     "stage": "research",
     "scope": "Recover and independently verify the previously filed exact finite statement for all 4 <= n <= 3000. The original general conjecture and H2 tail remain open.",
-    "candidate_head": null,
+    "candidate_head": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
     "candidate_path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/split15-v1/proofs/oeis-a242879.R1.H1.lean",
     "proof_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
     "proof_git_blob": "810c6dca911db57dca983fa10250f4454f5f6912",
@@ -50,17 +50,17 @@
       "original_source_sha256": "02f40cccea7b3a9c4ba90966267c9e48437c5882356ae8c77550e65ca11901b7",
       "original_tables_soundness_and_target_preserved": true
     },
-    "canonical_context": "4c4611c0e4aa3f7a3de964f96797296adbfdd7fd",
+    "canonical_context": "39fbfc5d06b11b30d423c117e3f2e6d48a82bce6",
     "trusted_input_count": 104,
     "proof_separately_bound": true,
     "stock_static_lint": "passed_for_split15_candidate",
     "runtime": "Pinned own Lean4.33.1 / formal-conjectures9097e2f90e66; exclusive compiler lock and read-only shared backing",
     "evidence_path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery",
     "independent_source_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-prior-source-static-review.json",
-    "input_manifest_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/staging-evidence/current-input-manifest.json",
+    "input_manifest_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/clean-head/verification/attempt2-split15-inputs-before.json",
     "latest_collision_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-priority-refresh-1051.json",
     "official_verdict": null,
-    "next_action": "Read the actual matched pilot verdict, typed guards, axiom audits and timings. Select a viable exact full candidate, prepare an honest clean commit binding, and run the unchanged official checker. Preserve prior failures and original proof attribution.",
+    "next_action": "Finish the full stock check of exact clean commit7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163; archive real verdict, unchanged105-input snapshots and independent terminal review. Only actual acceptance permits the fenced publication or exact-commit CLI transfer.",
     "prerequisites": [
       {
         "path": "statements/oeis-a242879.lean",
@@ -71,7 +71,22 @@
         "sha256": "0e4c6de02d27272bc0b507172e152dc467a3d438cb7e510148d5714ae980b08d"
       }
     ],
-    "official_check_run": null,
+    "official_check_run": {
+      "status": "running",
+      "started_at": "2026-12-03T11:19:42.295748+00:00",
+      "execution_worktree_head": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
+      "execution_kind": "actual detached Git checkout",
+      "canonical_checker_revision": "39fbfc5d06b11b30d423c117e3f2e6d48a82bce6",
+      "source_archive_commit": "ca700b620afd94b59a276d8c43f6e4f2a7265a79",
+      "exact_input_count": 105,
+      "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+      "bound_wrapper_sha256": "63d210242fe52d41a9c8350ed0635549a7677eee849c1edb36d7b2a080e6041a",
+      "start_snapshot_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/clean-head/verification/attempt2-split15-start-snapshot.json",
+      "independent_preflight_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-bound-runner-independent-review.json",
+      "prerequisite_deadline_seconds": 1200,
+      "candidate_deadline_seconds": 1800,
+      "stock_checker_unchanged": true
+    },
     "collision_limit": "No named exact open PR in complete title/body searches. Public per-file feed unavailable403; generic multi-file batch overlap unverified. Recheck before publication.",
     "previous_original_check": {
       "status": "finished",
@@ -95,7 +110,9 @@
       "raw_verdict_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/verification/attempt1-original-verdict.json",
       "run_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/verification/attempt1-original-run.json",
       "independent_terminal_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-independent-terminal-review.json"
-    }
+    },
+    "candidate_archive_commit": "ca700b620afd94b59a276d8c43f6e4f2a7265a79",
+    "execution_source_path": "proofs/oeis-a242879.R1.H1.lean"
   },
   "latest_candidate": {
     "target": "oeis-a242879.R1.H1",
@@ -103,11 +120,12 @@
     "proof_sha256": "b8b9f5f662b4d1d7b26062b6cf62fc02776a04fc02da3ba5e9fea1ca506e7c80",
     "proof_git_blob": "810c6dca911db57dca983fa10250f4454f5f6912",
     "proof_bytes": 129667,
-    "head_sha": null,
-    "status": "split15_static_review_passed_full_kernel_check_not_run",
+    "head_sha": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
+    "status": "full_official_check_running_at_exact_clean_head",
     "kernel_checked": false,
     "official_accepted": false,
-    "archive_commit_pending_readback": true
+    "archive_commit_pending_readback": false,
+    "archive_commit": "ca700b620afd94b59a276d8c43f6e4f2a7265a79"
   },
   "source_origin": {
     "author": "joaonevess",
@@ -158,9 +176,9 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Read the actual matched pilot verdict, typed guards, axiom audits and timings. Select a viable exact full candidate, prepare an honest clean commit binding, and run the unchanged official checker. Preserve prior failures and original proof attribution.",
+  "next_action": "Finish the full stock check of exact clean commit7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163; archive real verdict, unchanged105-input snapshots and independent terminal review. Only actual acceptance permits the fenced publication or exact-commit CLI transfer.",
   "publication_route": {
-    "status": "blocked_pending_accepted_source_and_GitHub_write_recovery",
+    "status": "waiting_for_actual_full_verdict_and_cli_transfer_or_fork_service_recovery",
     "preferred": "worker-owned clean canonical-base fork branch and custom batch PR",
     "reason": "Current stock publisher omits required Model metadata and visible source PR reference; no publisher-ready marker or target release.",
     "review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-publication-contract-review.json",
@@ -181,10 +199,22 @@
       "publication_intent_created": false,
       "browser_fallback": "GitHub repository page returned504 on load and one reload",
       "cli_fallback": "No authenticated gh identity on this host; no login attempted"
+    },
+    "checked_commit_transfer": {
+      "head_sha": "7a5f9d1422de195477abd7d1c0c5bb8d5dc2c163",
+      "parent_sha": "39fbfc5d06b11b30d423c117e3f2e6d48a82bce6",
+      "tree_sha": "f63a4e08accb2f5d41660777347285e64aa3041a",
+      "raw_commit_path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/clean-head/commit.raw",
+      "raw_commit_sha256": "8bd71a4b9aeafd55964df31c7f4bde248a515b006add9ec97b9aa8b872baae95",
+      "remote_commit_created": false,
+      "remote_ref_created": false,
+      "pr_created": false,
+      "latest_fork_write": "split15 proof blob creation timed out; subsequent exact Git blob GET returned404",
+      "only_change_from_canonical_parent": "proofs/oeis-a242879.R1.H1.lean"
     }
   },
   "refactoring": {
-    "status": "matched_pilot_running",
+    "status": "selected_direct_split15_full_check_running",
     "leaf_width": 15,
     "leaf_count": 400,
     "prime_pair_coverage": "exact ordered0..2999",
@@ -192,7 +222,7 @@
     "aggregate_groups": 40,
     "join_applications": 360,
     "full_variant_kernel_verified": false,
-    "pilot_kernel_verified": false,
+    "pilot_kernel_verified": true,
     "static_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-split-independent-static-review.json",
     "pilot": {
       "source_sha256": "d082bc9e5f8a819a4af523fc0f049fa89af0127d8d01bfb393530e6104f6775b",
@@ -200,7 +230,15 @@
       "started_at": "2026-12-03T11:00:00.523263+00:00",
       "scope": "Two15-case computational leaves, bounded-Proposition vs certified Boolean-loop forms, plus join lemma; not registered H1.",
       "path": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/matched-pilot-v1/A242MatchedLeafPilot.lean",
-      "kernel_checked": false
+      "kernel_checked": true,
+      "finished_at": "2026-12-03T11:10:47.948288+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 647.425,
+      "import_profile_seconds": 629,
+      "proof_scope_only": "Two15-case leaves in two formulations plus assembly; no full H1 in pilot.",
+      "direct_prime_leaf_typecheck_seconds": 1.26,
+      "direct_witness_leaf_typecheck_seconds": 0.834,
+      "independent_review_ref": "research/math-fleet/workers/w04/runs/20261203T102950Z-a242879-recovery/evidence/a242879-matched-pilot-independent-terminal-review.json"
     },
     "alternative": "A proven factorial/gcd primality criterion is being reviewed as a fallback; no Lean acceptance yet."
   }

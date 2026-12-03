@@ -1,0 +1,83 @@
+{
+  "reviewed_at": "2026-12-03T11:11:58.906228+00:00",
+  "scope": "Matched kernel diagnostic of 15 prime edges and 15 witness rows, plus generic interval assembly. Full H1 computation and official H1 checker were not exercised.",
+  "source": {
+    "path": "fleet-w04/a242-matched-pilot-v1/A242MatchedLeafPilot.lean",
+    "bytes": 69075,
+    "sha256": "d082bc9e5f8a819a4af523fc0f049fa89af0127d8d01bfb393530e6104f6775b",
+    "source_and_execution_stage_match_before_after": true,
+    "common_original_prefix_bytes": 67155,
+    "split_source_generic_join_body_identical": true,
+    "two_original_predicates_unchanged": true
+  },
+  "runner_sha256": "dfc0ff1f31ca7593794cca69aada12a47058546c548e5a5938d1bcb1c3e714e2",
+  "run_receipt_sha256": "8d66a9cbcc39b56be4aa0686bb4f0b2c7932fc87bdf437caaa88b8c95a770490",
+  "outputs_verified": {
+    "stdout.jsonl": {
+      "bytes": 10046,
+      "sha256": "13650f6bdc456260dd15170123528e27edc509d7fa1d956100e53f57625d83cb"
+    },
+    "stderr.log": {
+      "bytes": 669,
+      "sha256": "0ca728670b66371de9d45263494d0773bd430ddb83144c4ee2d8f6d2fc4d0df8"
+    },
+    "progress.jsonl": {
+      "bytes": 11110,
+      "sha256": "4f812c7bc66763b7f93299310796ea9a01a1abc6d388784615201d213f464ded"
+    }
+  },
+  "terminal": {
+    "exit_code": 0,
+    "started_at": "2026-12-03T11:00:00.523263+00:00",
+    "finished_at": "2026-12-03T11:10:47.948288+00:00",
+    "elapsed_s": 647.425,
+    "compiler_error_messages": 0,
+    "type_checking_profile_s": 4.44,
+    "import_profile_s": 629.0,
+    "waited_child_peak_rss_kib": 2398852,
+    "sample_interval_s": 30,
+    "progress_samples": 21,
+    "observed_lean_thread_counts": [
+      4
+    ],
+    "max_sampled_lean_rss_kib": 2106316
+  },
+  "actual_type_guards": [
+    "A9F242879.okc18_from2715_bool (i : ℕ) : i < 15 → A9F242879.okIdx (2715 + i) = true",
+    "A9F242879.okc18_from2715 (i : ℕ) : i < 15 → A9F242879.okIdx (2715 + i) = true",
+    "A9F242879.tk19_from2929_bool (i : ℕ) : i < 15 → A9F242879.okN (2929 + i) = true",
+    "A9F242879.tk19_from2929 (i : ℕ) : i < 15 → A9F242879.okN (2929 + i) = true"
+  ],
+  "marker": {
+    "line": 155,
+    "sha256": "68bd515b422328d34a84eefda44ae4f874c77da7db0053a0d5ba95d8b1e5dee9",
+    "matched_count": 1
+  },
+  "post_marker_axiom_reports": {
+    "A9F242879.okc18_from2715_bool": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A9F242879.okc18_from2715": [
+      "propext"
+    ],
+    "A9F242879.tk19_from2929_bool": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A9F242879.tk19_from2929": [
+      "propext"
+    ],
+    "A9F242879.pilotJoin": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "declaration_type_checking_s": {
+    "okc18_from2715_bool": 1.46,
+    "tk19_from2929_bool": 0.805,
+    "okc18_from2715": 1.26,
+    "tk19_from2929": 0.834
+  },
+  "interpretation": "Boolean-loop and original bounded-proposition forms both passed on the same original predicates. The Boolean form took 1.46 s versus 1.26 s on selected prime edges, and 0.805 s versus 0.834 s on selected witnesses. The fixed execution order and shared process permit cache and order effects; this sample does not establish a general speedup. pilotJoin type-checked a 7+8 reassembly using the already established 15-edge bound. The factorial/gcd predicate was not used."
+}
