@@ -13,7 +13,7 @@ The finite computation found no counterexample. Over the binary base field, exac
 | 10 | 2 | 5 | 600 | 511 | 1 |
 | 12 | 2 | 6 | 1728 | 2047 | 1 |
 
-Scaling by any nonzero member of W makes 1 a member without changing the splitting hypothesis. If a scalar multiple of the intermediate field contains 1, the scalar belongs to that field, so the normalized subspace equals the field itself. RREF bases list each such normalized subspace once. The independent Gaussian-binomial count checks enumeration completeness.
+For any nonzero w in W, multiplication by w⁻¹ makes 1 a member without changing the splitting hypothesis. If a scalar multiple of the intermediate field contains 1, the scalar belongs to that field, so the normalized subspace equals the field itself. RREF bases list each such normalized subspace once. The independent Gaussian-binomial count checks enumeration completeness.
 
 For each primitive element θ the code forms the d basis columns of W, θW, …, θ^(m−1)W. Full binary rank is equivalent to the required bijection. A single failing primitive element rejects a space. Every surviving space is tested against all primitive elements. The power table for T is a full multiplicative cycle, which also verifies that the chosen quotient is a field.
 

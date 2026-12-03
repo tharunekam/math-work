@@ -1,0 +1,95 @@
+{
+  "reviewer": "late_publication_reconcile (independent of characteristic_two.py author)",
+  "observed_utc": "2026-12-03T22:30:24.228662+00:00",
+  "checked_commit": "4de487950095343f4dec8a74dcae8c3210aab0ae",
+  "immutable_files": {
+    "characteristic_two.py": {
+      "sha256": "3b029bddcde5920b80cb0db40f5e1eda6a0b8e757b876cab6bcdd9a13a77d215",
+      "git_blob": "431424c9a13d45123c35c46f31fa68a12896b639"
+    },
+    "characteristic_two_results.json": {
+      "sha256": "9cb211f7602c35d56a48940c8529e6cd8e462c488bf40aef572088d1893bb43e",
+      "git_blob": "1f22c507dcfbe06fa8561126ee199258948483b8"
+    },
+    "CHARACTERISTIC_TWO.md": {
+      "sha256": "dfe47cbb6075eb07492ca7a325735bb709258c68bd18c817ed93ae86950fa08b",
+      "git_blob": "db06f89e23c144d7155d8d2e7a7f2e5884beeb18"
+    }
+  },
+  "disposition": "Finite census result passes. One explanatory wording correction.",
+  "cases": [
+    {
+      "d": 4,
+      "n": 2,
+      "m": 2,
+      "primitive_count": 8,
+      "normalized_planes": 7,
+      "rank_tests": 17
+    },
+    {
+      "d": 6,
+      "n": 2,
+      "m": 3,
+      "primitive_count": 36,
+      "normalized_planes": 31,
+      "rank_tests": 108
+    },
+    {
+      "d": 6,
+      "n": 3,
+      "m": 2,
+      "primitive_count": 36,
+      "normalized_planes": 155,
+      "rank_tests": 288
+    },
+    {
+      "d": 8,
+      "n": 2,
+      "m": 4,
+      "primitive_count": 128,
+      "normalized_planes": 127,
+      "rank_tests": 362
+    },
+    {
+      "d": 8,
+      "n": 4,
+      "m": 2,
+      "primitive_count": 128,
+      "normalized_planes": 11811,
+      "rank_tests": 18028
+    },
+    {
+      "d": 9,
+      "n": 3,
+      "m": 3,
+      "primitive_count": 432,
+      "normalized_planes": 10795,
+      "rank_tests": 18226
+    },
+    {
+      "d": 10,
+      "n": 2,
+      "m": 5,
+      "primitive_count": 600,
+      "normalized_planes": 511,
+      "rank_tests": 1608
+    },
+    {
+      "d": 12,
+      "n": 2,
+      "m": 6,
+      "primitive_count": 1728,
+      "normalized_planes": 2047,
+      "rank_tests": 5844
+    }
+  ],
+  "review": [
+    "Static inspection: binary polynomial multiplication by T is left shift and XOR reduction by a monic degree-d modulus. A single cycle exhausting all nonzero residues certifies a field and a primitive generator. Coprime exponents enumerate every primitive exactly once.",
+    "RREF uses row 1 and distinct leading pivot positions in K/<1>. All free entries are to the right of their own pivot, none is another pivot; this is a bijective enumeration. Independently recovered all Gaussian counts through the recurrence G(d,k)=G(d-1,k)+2^(d-k)G(d-1,k-1).",
+    "Each tested map is binary-linear on W^m of dimension n*m=d. The elimination uses all basis vectors times theta^i for i=0,...,m-1; full rank is precisely bijectivity. Early exits after the first failed primitive are valid, while each survivor exhausts the primitive loop.",
+    "Independently verified every modulus by binary polynomial trial division through half its degree, every T-cycle with carryless multiplication, each primitive count via Euler factors, and every reported survivor via the Frobenius fixed-point set x^(2^n)=x. Independently reconstructed total rank tests from the first-failure histograms. These secondary checks did not execute the census script.",
+    "Numerical claim is confined to the eight listed (d,n,m) for R=GF(2). It establishes no general proof. The separate direct-sumset cross-check reported in the markdown is not needed for this review and its source is not among the three reviewed artifacts."
+  ],
+  "wording_correction": "CHARACTERISTIC_TWO.md says to scale by any nonzero member w of W. The generally correct multiplier is the inverse w^(-1), so 1 belongs to w^(-1) W. This affects the explanatory text only; the enumerated normalized spaces and all eight results stand.",
+  "external_writes": false
+}

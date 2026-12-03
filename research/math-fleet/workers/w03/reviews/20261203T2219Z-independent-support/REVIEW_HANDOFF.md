@@ -35,6 +35,12 @@ The characteristic-two census covers 25,484 normalized subspaces across eight ca
 
 These are exhaustive computations for the recorded finite cases, not a general proof and not Lean verification. No claim was made for MO230767. Any further proof development requires fresh live ownership and eligibility checks.
 
+Both codes and their exact committed receipts subsequently passed review by the other reviewer. The characteristic-two review independently rechecked irreducibility, primitive cycles, Gaussian counts, survivor fields and rank-test totals. The odd-characteristic review independently verified a primitive failure witness for each of the 230 rejected planes and the field structure of the four survivors. The normalization explanation in the characteristic-two note was corrected to multiplication by the inverse of a nonzero member; neither code nor its results changed. Both independent review records are included.
+
+## Retiring previously identified redundant submissions
+
+The existing retirement handoff remains valid evidence of earlier mathematical closure. A fresh read of own PR150826 confirmed the original author/head, no new review activity and open state. The cached canonical comparison reproduced the reduction and all four child proof blobs. The attempted state-only close was rejected by GitHub with `403 Resource not accessible by integration`; the following readback confirmed that no closure or merge occurred. No other retirement mutation followed. The current browser tool exposed no originating browser context, and the CLI reported no authentication. `retirement/ACCESS_RECEIPT.json` records these observations without credentials. The newer canonical ref resolved, but its diff and minimal Git fetch could not be retrieved; no claim of latest-canonical content verification is made for that ref.
+
 ## Adoption
 
 The active owner may incorporate this review packet into its next normal checkpoint. The packet adds review files only: it does not replace STATE.json, CONTROL.json, any existing proof, or a publication marker. Its MANIFEST binds each included artifact to its SHA-256. Current live ownership and external submission status always take precedence over these timestamped observations.
