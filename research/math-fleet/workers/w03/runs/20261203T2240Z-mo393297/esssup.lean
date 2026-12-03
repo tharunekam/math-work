@@ -16,8 +16,9 @@ theorem eLpNormEssSup_eq_of_plateau (f : ℝ → ℝ) (C : ℝ) (hC : 0 ≤ C)
     eLpNormEssSup f (volume.restrict (Ioo (0 : ℝ) 4)) = ENNReal.ofReal C := by
   apply le_antisymm
   · apply eLpNormEssSup_le_of_ae_bound
-    exact Filter.Eventually.of_forall (fun t => by simpa [Real.norm_eq_abs,
-      abs_of_nonneg (hf0 t)] using hfC t)
+    refine Filter.Eventually.of_forall ?_
+    intro t
+    simpa only [Real.norm_eq_abs, abs_of_nonneg (hf0 t)] using hfC t
   · have hsmall : volume.restrict (Ioo (2 : ℝ) 3) ≠ (0 : Measure ℝ) := by
       rw [Ne, Measure.restrict_eq_zero, Real.volume_Ioo]
       norm_num

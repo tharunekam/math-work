@@ -1,0 +1,64 @@
+{
+  "checked_at_utc": "2026-12-03T22:58:15.334424+00:00",
+  "python_source_sha256": "cd650f3836ef7cad8fc31ed22da4cd3bbc63ecdd905d07bda4709e4413aff0e4",
+  "python_syntax": "PASS",
+  "guard_cases": [
+    "single added proposal accepted",
+    "modified proposal rejected",
+    "extra changed file rejected",
+    "exact branch accepted",
+    "different branch rejected",
+    "complete zero-result search accepted",
+    "incomplete search rejected",
+    "existing PR rejected",
+    "existing clean canonical base accepted",
+    "existing exact proposal accepted without rewrite",
+    "moved branch rejected",
+    "different branch bytes rejected",
+    "wrong existing branch diff rejected",
+    "exact PR metadata accepted",
+    "wrong PR head rejected",
+    "extra PR file rejected",
+    "draft PR rejected"
+  ],
+  "guard_case_count": 17,
+  "static_checks": [
+    "No force option",
+    "Immutable expected commit pushed",
+    "Committed blob checked before push",
+    "Explicit github.com PR host",
+    "Pinned body snapshot used",
+    "PR body readback compared"
+  ],
+  "independent_review": {
+    "reviewer": "/root/recover_w02",
+    "scope": "Existing clean-base branch, normal fast-forward, existing-PR and mismatch stops, bounded write reconciliation",
+    "verdict": "No concrete flaw found in scoped guards",
+    "suggestion": "Compare final PR body to prepared text",
+    "suggestion_addressed": true
+  },
+  "remote_commands_executed": false,
+  "external_processes_allowed_in_guard_tests": false,
+  "limits": "Guard tests ran in process. The separate ancestry test spawned local Git only. No live CLI publisher, authentication, network transport, or GitHub write was exercised.",
+  "bash_syntax": "PASS",
+  "offline_guard_result": "PASS on the current source",
+  "static_check_result": "PASS on the current source",
+  "local_git_ancestry_test": {
+    "source": "test_git_ancestry.py",
+    "source_sha256": "ebd3d68b14a487fd4d1c149f490a40ab417e7ae3c3686283213af45da1fb5435",
+    "command": "python -B test_git_ancestry.py -v",
+    "git_version": "2.56.1",
+    "exit_code": 0,
+    "canonical_commits": 7,
+    "fork_head_commits_behind": 5,
+    "old_clone": "Depth-one clone: local merge-base check returned 1, normal push rejected as non-fast-forward, fork head retained the original SHA.",
+    "repaired_clone": "Production canonical clone and fork fetch: local merge-base check returned 0, normal push accepted, exact new fork SHA and pinned proposal blob verified.",
+    "transport": "Disposable file:// repositories only; all other Git protocols disabled and the GitHub comparison mocked."
+  },
+  "ancestry_fix_review": {
+    "reviewer": "/root/full_proof_review",
+    "finding": "Depth-one canonical clone could hide ancestry of an older canonical fork head.",
+    "correction": "Fetch full canonical main history, retaining blob filtering and sparse checkout. The fork fetch remains bounded to depth two.",
+    "result": "PASS. Independently re-ran both local Git cases and inspected production clone, normal push refspec, blob assertion, old-head retention and repaired exact ref readback."
+  }
+}
