@@ -9,5 +9,12 @@ the old ray proof is an ordinary binary carry, and that preserves every
 such multiplicity. A changed large-coin count therefore yields the whole
 bounded-rank ray, in either direction of the count change.
 
-This suffix is a candidate until its own exact kernel receipt succeeds.
-The original MO 489584 root is still unresolved.
+The full source passed Lean 4.33.1 in GitHub Actions run 47141322575, exiting
+0 on 2026-12-03 at 15:42:09 UTC, with only propext, Classical.choice and
+Quot.sound. Source SHA-256:
+`5a9c64b3fdc815f281c9946fea2e6191f251797228ebec34a2fd1e906925d375`.
+Its exact compiler log and receipt are saved beside the source as
+`hosted-kernel.log` and `hosted-verification.json`.
+
+The original MO 489584 root is still unresolved; the receipt verifies this
+auxiliary theorem and does not assert official root acceptance or a merge.
