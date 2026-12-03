@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T06:56:31Z",
-  "status": "official_checked_pending_publication",
+  "updated_at": "2026-12-03T07:17:10Z",
+  "status": "official_checked_ready_for_authenticated_publisher",
   "active_run": "codex-w07-993f2fea-20261203T0642Z-a101406",
   "active_target": "oeis-a101406.R1.H1",
   "control_branch": "math-fleet-control",
@@ -37,11 +37,13 @@
       "receipt": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/official-verdict.json"
     }
   },
-  "next_action": "Create a clean Lean-only submission on current upstream main, record exact candidate head and durable publication intent, open one upstream [batch] PR, reconcile any timeout before retry, and track exact-head official CI plus canonical merge.",
+  "next_action": "The authenticated CLI publisher should reacquire the exact w07 lane and publish this complete official-checked packet, reconciling any existing branch/PR first. Acceptance remains pending canonical upstream merge.",
   "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
   "ownership_fence": {
     "worker_generation": 14,
     "target_generation": 1,
     "control_head": "4be2db72e9c57ef568408df8d95cd4640f197b1d"
-  }
+  },
+  "handoff": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/publisher-handoff.json",
+  "run_exit_plan": "Release this worker and target after this checkpoint; live CONTROL is authoritative."
 }

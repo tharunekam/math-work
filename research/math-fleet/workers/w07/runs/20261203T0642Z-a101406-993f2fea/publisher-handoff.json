@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03T07:17:10Z",
+  "status": "official_checked_ready_for_authenticated_publisher",
+  "target": "oeis-a101406.R1.H1",
+  "scope": "Every natural n satisfying 1≤n≤100 has a witness k with (k^n*(k^n-1)-1).Prime. No claim for n>100.",
+  "proof": {
+    "relative_packet_path": "proofs/oeis-a101406.R1.H1.lean",
+    "upstream_path": "proofs/oeis-a101406.R1.H1.lean",
+    "sha256": "7773d0a32f1391807067fec475e2681325e7f59860ea6ede2eddb8d506f1d7f6",
+    "bytes": 97379
+  },
+  "prerequisite": {
+    "path": "reductions/oeis-a101406.R1.lean",
+    "upstream_main": "3ece01aab5f020307fc52ed5326b759e9e2b7757",
+    "sha256": "5028a5798d0e6be070864e360a5057e2f286465d0ab21e3c63949adeba91e2e2"
+  },
+  "checks": {
+    "official_verdict": "accepted",
+    "official_report": "official-verdict.json",
+    "command_receipt": "official-command-receipt.json",
+    "independent_review": "independent-review.json",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_head_binding": "candidate-head-receipt.json",
+    "fresh_upstream_source_guard": "latest-source-guard.json"
+  },
+  "publication": {
+    "fork": "tharunekam/open-math-agents",
+    "upstream": "lefttosolve2/open-math-agents",
+    "base": "main",
+    "canonical_branch": "math-fleet/proof/b8da20fc724331ac61191b198af1160b8c8d4bceb98d9f244f831ed4dc18ab2a",
+    "candidate_head": "49c23adec1b126afd43d001811669cef352c8722",
+    "candidate_tree": "3d1043e647b1ffe1966b5dd01657fcb2e5087a3c",
+    "parent": "3ece01aab5f020307fc52ed5326b759e9e2b7757",
+    "raw_commit": "submission-commit.raw",
+    "proof_blob": "e325c48aaefb2f513d7eee6f8de005dd3ee15527",
+    "pr_title": "[batch] 1 proof: oeis-a101406.R1.H1",
+    "pr_body": "pr-body.txt",
+    "site_lease": "none",
+    "no_lease_route_evidence": "final-collision-audit.json",
+    "pushed_ref_confirmed": false,
+    "pr_created": false,
+    "merged": false
+  },
+  "blocker": {
+    "fork_git_data_create_tree": "ReadTimeout; unreferenced object outcome unknown",
+    "fork_expected_tree_read": "ReadTimeout",
+    "fork_git_data_create_commit": "internal tool error; unreferenced commit outcome unknown",
+    "cli_authentication": "device authorization expired; a fresh flow will be requested",
+    "remote_branch_or_pr_write_attempted": false
+  },
+  "coordination": {
+    "worker": "w07",
+    "previous_run": "codex-w07-993f2fea-20261203T0642Z-a101406",
+    "previous_worker_generation": 14,
+    "previous_target_generation": 1,
+    "recorded_stage": "official_checked",
+    "official_record_control_commit": "ac0739acf7535258d39bc710d4fd83a6c6e24071",
+    "release_plan": "Finish this run after checkpoint; consult live CONTROL and acquire fresh fences before external writes."
+  },
+  "publisher_steps": [
+    "Read fleet guide and live CONTROL, then acquire the w07 worker and exact target with fresh original-protocol CAS/readback. Reuse this complete proof; do not restart it.",
+    "Confirm the GitHub CLI account is tharunekam; keep credentials private.",
+    "Refresh exact-file/parent proof and PR availability and the merged prerequisite. Reconcile the canonical branch and any existing exact-file PR before retrying any uncertain write.",
+    "Prepare the single Lean-file commit on current canonical main. The saved raw commit and tree metadata preserve the already checked candidate. If changing parent/head, bind the same proof bytes to the actual new head and update official evidence under the planner.",
+    "Verify exact proof digest and source/toolchain/checker guards. If relevant source/toolchain/checker bytes changed, rerun the unmodified official checker and independent review as needed.",
+    "Record official_checked evidence for the actual candidate head, commit/read back authorize_publish with a unique nonce, and recheck live fences.",
+    "Push the canonical clean branch to tharunekam/open-math-agents. Open ONE [batch] PR targeting lefttosolve2/open-math-agents:main. After any timeout or HTTP 502, perform a complete exact-branch/PR lookup before retrying.",
+    "Record the confirmed upstream PR URL and head, follow exact-head official CI, and record completion only after canonical upstream merge."
+  ]
+}
