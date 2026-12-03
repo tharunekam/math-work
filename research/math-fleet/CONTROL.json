@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T13:24:26.694760Z",
-      "op": "acquire",
-      "revision": 1202,
-      "run_id": "w05-20261203-254f0766-brave-finish",
-      "target": "mo-489584",
-      "worker": "w05"
-    },
-    {
       "at": "2026-12-03T13:28:00Z",
       "op": "heartbeat",
       "revision": 1203,
@@ -815,9 +807,17 @@
       "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
       "target": "oeis-a113917.R1.H2.R1.H1",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-03T14:34:08Z",
+      "op": "acquire",
+      "revision": 1302,
+      "run_id": "w10-20261203-53e3f53c6189-pr177886-repair",
+      "target": "mo-341854",
+      "worker": "w10"
     }
   ],
-  "revision": 1301,
+  "revision": 1302,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -3102,8 +3102,17 @@
       }
     },
     "mo-341854": {
-      "generation": 2,
-      "lease": null,
+      "generation": 3,
+      "lease": {
+        "expires_at": "2026-12-03T16:04:08Z",
+        "heartbeat_at": "2026-12-03T14:34:08Z",
+        "run_id": "w10-20261203-53e3f53c6189-pr177886-repair",
+        "started_at": "2026-12-03T14:34:08Z",
+        "target": "mo-341854",
+        "target_generation": 3,
+        "worker": "w10",
+        "worker_generation": 15
+      },
       "publish_intent": {
         "branch": "math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b",
         "expires_at": "2026-12-02T03:03:04.928509Z",
@@ -7271,7 +7280,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T14:33:20Z",
+  "updated_at": "2026-12-03T14:34:08Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
@@ -7374,8 +7383,15 @@
       }
     },
     "w10": {
-      "generation": 14,
-      "lease": null
+      "generation": 15,
+      "lease": {
+        "expires_at": "2026-12-03T16:04:08Z",
+        "heartbeat_at": "2026-12-03T14:34:08Z",
+        "run_id": "w10-20261203-53e3f53c6189-pr177886-repair",
+        "started_at": "2026-12-03T14:34:08Z",
+        "target": "mo-341854",
+        "worker_generation": 15
+      }
     }
   }
 }
