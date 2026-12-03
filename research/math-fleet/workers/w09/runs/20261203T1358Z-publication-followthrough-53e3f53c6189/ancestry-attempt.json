@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-03T14:17:53.145747+00:00",
+  "finished_at": "2026-12-03T14:18:11.630819+00:00",
+  "canonical_main": "758745870260c8ad771ed6e84ecd581d6f545290",
+  "repository": "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+  "validation_ref": "refs/heads/validation-canonical-20261203-75874587",
+  "fetch": {
+    "command": [
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=3s",
+      "175s",
+      "git",
+      "-C",
+      "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+      "fetch",
+      "--no-tags",
+      "--filter=blob:none",
+      "--shallow-since=2026-12-02T00:00:00Z",
+      "https://github.com/lefttosolve2/open-math-agents.git",
+      "758745870260c8ad771ed6e84ecd581d6f545290:refs/heads/validation-canonical-20261203-75874587"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "From https://github.com/lefttosolve2/open-math-agents\n * [new ref]             758745870260c8ad771ed6e84ecd581d6f545290 -> validation-canonical-20261203-75874587\n",
+    "elapsed_seconds": 18.485,
+    "maximum_seconds": 178,
+    "attempts": 1
+  },
+  "existing_refs_before": "refs/heads/main 758745870260c8ad771ed6e84ecd581d6f545290\nrefs/heads/submission e1a6d5dcfebf0ca3236caa9649b06868de695b85\n",
+  "existing_refs_after": "refs/heads/main 758745870260c8ad771ed6e84ecd581d6f545290\nrefs/heads/submission e1a6d5dcfebf0ca3236caa9649b06868de695b85\nrefs/heads/validation-canonical-20261203-75874587 758745870260c8ad771ed6e84ecd581d6f545290\n",
+  "comparisons": [
+    {
+      "worker": "w09",
+      "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "expected_sole_added_path": "proofs/mo-503885.lean",
+      "merge_base": {
+        "command": [
+          "git",
+          "-C",
+          "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+          "merge-base",
+          "758745870260c8ad771ed6e84ecd581d6f545290",
+          "f403620bf1a20a99985b45b44eb518d46e63532a"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": ""
+      },
+      "current_three_dot_diff_verified": false
+    },
+    {
+      "worker": "w10",
+      "head_sha": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+      "expected_sole_added_path": "proofs/mo-341854.lean",
+      "merge_base": {
+        "command": [
+          "git",
+          "-C",
+          "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+          "merge-base",
+          "758745870260c8ad771ed6e84ecd581d6f545290",
+          "e1a6d5dcfebf0ca3236caa9649b06868de695b85"
+        ],
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": ""
+      },
+      "current_three_dot_diff_verified": false
+    }
+  ],
+  "remote_mutations": false,
+  "existing_refs_preserved": true,
+  "conclusion": "The single bounded fetch exited 0 in 18.485 seconds and preserved existing refs. Canonical traversal still contains only its tip; raw commit parent headers are hidden by the shallow boundary. Both merge-base commands returned 1. Current-main three-dot cleanliness remains unverified. No repeated deepen was performed.",
+  "local_ancestry_diagnostics": [
+    {
+      "ref": "758745870260c8ad771ed6e84ecd581d6f545290",
+      "results": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "show",
+            "-s",
+            "--format=%H %cI %P",
+            "758745870260c8ad771ed6e84ecd581d6f545290"
+          ],
+          "exit_code": 0,
+          "stdout": "758745870260c8ad771ed6e84ecd581d6f545290 2026-12-03T13:55:13Z \n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "rev-list",
+            "--count",
+            "758745870260c8ad771ed6e84ecd581d6f545290"
+          ],
+          "exit_code": 0,
+          "stdout": "1\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "ref": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "results": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "show",
+            "-s",
+            "--format=%H %cI %P",
+            "f403620bf1a20a99985b45b44eb518d46e63532a"
+          ],
+          "exit_code": 0,
+          "stdout": "f403620bf1a20a99985b45b44eb518d46e63532a 2026-12-01T22:53:18-06:00 93bea3b5313bc7f0cbd9bcf4f015e49684bc937f\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "rev-list",
+            "--count",
+            "f403620bf1a20a99985b45b44eb518d46e63532a"
+          ],
+          "exit_code": 0,
+          "stdout": "2\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "ref": "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f",
+      "results": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "show",
+            "-s",
+            "--format=%H %cI %P",
+            "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f"
+          ],
+          "exit_code": 0,
+          "stdout": "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f 2026-12-02T04:48:56Z \n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "rev-list",
+            "--count",
+            "93bea3b5313bc7f0cbd9bcf4f015e49684bc937f"
+          ],
+          "exit_code": 0,
+          "stdout": "1\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "ref": "e1a6d5dcfebf0ca3236caa9649b06868de695b85",
+      "results": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "show",
+            "-s",
+            "--format=%H %cI %P",
+            "e1a6d5dcfebf0ca3236caa9649b06868de695b85"
+          ],
+          "exit_code": 0,
+          "stdout": "e1a6d5dcfebf0ca3236caa9649b06868de695b85 2026-12-01T20:46:45-06:00 5a687ee8957964c75e9cfa15f7cb806b75f10a30\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "rev-list",
+            "--count",
+            "e1a6d5dcfebf0ca3236caa9649b06868de695b85"
+          ],
+          "exit_code": 0,
+          "stdout": "2\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "ref": "5a687ee8957964c75e9cfa15f7cb806b75f10a30",
+      "results": [
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "show",
+            "-s",
+            "--format=%H %cI %P",
+            "5a687ee8957964c75e9cfa15f7cb806b75f10a30"
+          ],
+          "exit_code": 0,
+          "stdout": "5a687ee8957964c75e9cfa15f7cb806b75f10a30 2026-12-02T02:42:05Z \n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "git",
+            "-C",
+            "/workspace/scratch/53e3f53c6189/audit-w10/oma.git",
+            "rev-list",
+            "--count",
+            "5a687ee8957964c75e9cfa15f7cb806b75f10a30"
+          ],
+          "exit_code": 0,
+          "stdout": "1\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "canonical_raw_commit_headers": "tree fcb9df6801dd7b9e9c36baa4530277d193331a6f\nparent 502d4ce681c4df016e5e84500ac95e8125d34e91\nparent e6f4d1c6f3d56198f7e0086e72d931d95745d6af\nauthor github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1796306113 +0000\ncommitter github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> 1796306113 +0000",
+  "canonical_shallow_traversal_commit_count": 1
+}

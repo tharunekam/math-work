@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "w10_submission-independent-support-packet-review-53e3f53c6189",
+  "reviewed_at": "2026-12-03T14:17:20.557869+00:00",
+  "verdict": "pass",
+  "scope": "Independent integrity and write-scope review of append-only support packets; not a new source-fidelity proof review, lease acquisition, publication intent, or upstream acceptance.",
+  "canonical_checker_revision": "758745870260c8ad771ed6e84ecd581d6f545290",
+  "packets": {
+    "w09": {
+      "target": "mo-503885",
+      "files_reviewed": 30,
+      "manifest_sha256": "a6acd0bbeb7e11bc9d3013ec38684087df37534b200d0277b11c834581ccf62d",
+      "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+      "raw_verdict_sha256": "356bfd55758b8743d57b0b7bb9f6a810e4dd2e1e2b4562ab11ba566b3c6e467a",
+      "original_artifacts_verified": 6,
+      "legacy_link_replacements_verified": 11,
+      "pr_body_exact_bytes_except_mapped_urls": true,
+      "pr_body_text_preserved": true,
+      "allowed_write_prefix": "research/math-fleet/workers/w09/runs/20261203T1358Z-publication-followthrough-53e3f53c6189/"
+    },
+    "w10": {
+      "target": "mo-341854",
+      "files_reviewed": 28,
+      "manifest_sha256": "e36c8d676e449dd7c17d205e56eacbf5b0572a476360017400bb3a1e1892472a",
+      "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+      "raw_verdict_sha256": "cd927d001d472a8abeef7cba932d8a6eb79db55449bde7da0b0cc72c553084cb",
+      "original_artifacts_verified": 4,
+      "legacy_link_replacements_verified": 6,
+      "pr_body_exact_bytes_except_mapped_urls": true,
+      "pr_body_text_preserved": true,
+      "allowed_write_prefix": "research/math-fleet/workers/w10/runs/20261203T1358Z-publication-followthrough-53e3f53c6189/"
+    }
+  },
+  "checks": [
+    "Complete packet and checker-run manifest integrity",
+    "Exact proof/raw-verdict/receipt target and digest binding",
+    "Actual staged canonical checker/input bytes agree with recorded SHA-256 and Git blobs",
+    "Original reviews and receipts byte-for-byte equal immutable worker snapshots",
+    "Only mapped legacy research URLs change in prepared PR body text; migration destinations exist",
+    "Official local acceptance distinguished from upstream pending",
+    "No publisher-ready marker or STATE/CONTROL file in either proposed new prefix",
+    "Live formal-conjectures HEAD, Lean toolchain declaration, lake manifest hash and all nine dependency HEADs agree with packet pins"
+  ],
+  "write_preconditions": [
+    "Parent must create only new files under the two reviewed prefixes",
+    "Use fresh parent heads and non-force expected-head CAS; on race reapply only these additions",
+    "Preserve existing STATE, CONTROL, worker/target leases, source PR branches and PR ownership"
+  ],
+  "errors": [],
+  "notes": []
+}
