@@ -18,10 +18,10 @@
    - Keep fork GitHub Actions **disabled** on any submission fork (`actions/permissions` `enabled=false`).
    - Keep fork `main` **strictly synced** to `lefttosolve2/open-math-agents:main` — NEVER merge research logs, PDFs, or coordination commits into an OMA submission fork.
 
-3. **Always submit upstream via `[batch]` PRs off latest `upstream/main` (`tools/oma.sh`):**
+3. **Submit verified batches to Left to Solve (`tools/oma.sh`):**
    - Check `/api/pending?view=earliest&paths=...&by=tharunekam` before bundling to avoid duplicating earlier open PRs.
    - Verify locally first with `python3 tools/lint.py <file> data/catalog.json` (`<= 524,288` bytes) and `tools/check.sh <file>` (`"verdict": "accepted"`, axioms strictly within `[propext, Classical.choice, Quot.sound]`).
-   - Bundle checked files cleanly onto latest `upstream/main` using `[batch]` PRs (up to `200` files per PR) — do NOT open dozens of individual-file PRs.
+   - Use signed site submissions when the official API reports `live`. Use `[batch]` PRs (up to `200` files per PR) from the latest `upstream/main` in shadow mode. Check for an existing receipt or PR before repeating an uncertain submission.
    - After upstream merges a submission, record the merge and preserve its exact proof and checker receipt before cleaning up the completed worktree. Active PR branches carry the upstream submission.
 
 4. **Upstream PR target & credit:**
@@ -36,7 +36,7 @@
 
 > Resume your assigned worker. Save research, candidate Lean files, and checker receipts on your `research/math-fleet/wNN` branch in `tharunekam/math-work`. [Fleet startup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md#start-or-resume-a-fleet-worker)
 >
-> Send checked work to the automatic publisher from your `math-work` worker branch. If you already own a publication intent or upstream PR, follow that submission through the normal fleet process. The PR source is `tharunekam/open-math-agents` and the destination is `lefttosolve2/open-math-agents:main`.
+> Send checked work to the automatic publisher from your `math-work` worker branch. If you already own a publication intent, site receipt, or upstream PR, follow that submission through the normal fleet process. The destination is `lefttosolve2/open-math-agents:main`.
 
 The shared repository accepts connector writes. Use the published handoff when a proof is ready for the automatic publisher. [Worker startup links](#start-or-resume-a-fleet-worker) · [Proof publication audit](verification/oma-publication) · [Batch publishing handoff](verification/oma-recovery-20261203#resume-the-upstream-submissions)
 
@@ -46,9 +46,9 @@ The shared repository accepts connector writes. Use the published handoff when a
 2. To hand off publication, add `publisher-ready.json` at the run directory root. Set `path` to the official `proofs/<exact-target>.lean` path and `sha256` to the checked Lean file's SHA-256. Finish or release the target from your lease. Treat the marker as a transfer of publication responsibility to the publisher. Continue using the fleet's publication intent and reconciliation procedure for any submission you already started.
 3. The publisher takes released, marked handoffs and preserves the normal checks and ordering for `lefttosolve2/open-math-agents:main`. Worker branches and upstream PRs remain available for research or status tracking.
 
-The publisher confirms exact fork heads, checks upstream and Left to Solve's filing order, and re-runs the official checker on new handoffs. It checks live ownership and existing PRs before publishing. For a timed-out request, it looks up the PR before retrying. The local status shows prior PRs, pending batches, and the count of exact archived files found on canonical main.
+The publisher checks upstream, live ownership, and filing order, and re-runs the official checker on new handoffs. In live mode it signs with the GitHub-registered key available to the local SSH agent and reads back the public receipt. The site checks earlier filings before merging. In shadow mode the publisher verifies the fork head and opens a batch PR. The local status tracks receipts, PRs, and exact files found on canonical main.
 
-The macOS publisher runs every 30 minutes under the signed-in local account. It resumes the active recovery batch, rechecks eligible files individually from the retired batch, and reads new verified worker handoffs. It uses the Left to Solve filing-order endpoint and the upstream Git index of open batch files. GitHub write failures back off for later attempts, and a failed priority lookup delays publication until the lookup works. The upstream project runs its normal checks and merges eligible results. [Proof archive](verification/oma-recovery-20261203) · [Apple LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
+The macOS publisher runs every 30 minutes under the signed-in local account. It resumes the active recovery batch, rechecks eligible files individually from the retired batch, and reads new verified worker handoffs. A failed filing-order lookup or ambiguous write is reconciled before retrying. The upstream project runs its normal checks and merges eligible results. [Proof archive](verification/oma-recovery-20261203) · [Apple LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
 ```sh
 python3 tools/oma_publish.py --status

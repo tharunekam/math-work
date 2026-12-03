@@ -3,6 +3,7 @@
 from contextlib import ExitStack
 import hashlib
 import importlib.util
+import json
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from pathlib import Path
@@ -113,6 +114,49 @@ build_open_paths() {{
             }}, root)
             self.assertEqual(batch["status"], "ready")
             self.assertEqual(publisher.git_blob(root, batch["head"], A354457), raw)
+
+    def test_live_receipt_keeps_proof_out_of_the_pr_queue(self):
+        submission = "1" * 24
+        binding = {"gitBlob": "b" * 40, "sha256": "d" * 64}
+        entry = {"submission": submission, "files": {A354457: binding}}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "site-submissions" / submission
+            folder.mkdir(parents=True)
+            (folder / "manifest").write_text("checked fixture\n")
+            (folder / "index.json").write_text(json.dumps(entry))
+            receipt = {"id": submission, "handle": publisher.OWNER, "manifest": "checked fixture\n", "state": "live",
+                       "receipts": [{"path": A354457, "state": "queued", **binding}]}
+            state = {}
+            with mock.patch.object(publisher, "site_request", return_value=(200, receipt)):
+                active, historical = publisher.site_submissions(root, state, False)
+            self.assertEqual(active, {A354457})
+            self.assertEqual(historical, {(A354457, binding["gitBlob"])})
+            self.assertEqual(state["site_submissions"][submission], {"queued": 1})
+            self.assertEqual(json.loads((folder / "receipt.json").read_text()), receipt)
+
+    def test_live_submission_uses_the_signed_route(self):
+        entry = {"branch": "oma/batch-test", "head": "b" * 40, "base": "c" * 40,
+                 "files": {A354457: "a" * 40}, "published": False, "status": "ready", "next_attempt": 0}
+        site = {"directory": Path("."), "key": Path("fixture.pub"), "limits": {}}
+        with ExitStack() as stack:
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            patch("existing_pr", return_value=None)
+            patch("check_batch_inputs", return_value=True)
+            patch("tree", return_value={})
+            patch("earlier_paths", return_value={})
+            patch("site_earliest", return_value=set())
+            patch("worker_batch_authorized", return_value=True)
+            fork = patch("fork_tip")
+            pull = patch("create_pr")
+            signed = patch("submit_site_batch", return_value={"state": "live"})
+            self.assertTrue(publisher.consider_batch(None, None, {"head": entry["base"], "files": {}},
+                                                     entry, None, {}, True, site=site))
+        self.assertEqual(entry["status"], "site_tracked")
+        signed.assert_called_once()
+        fork.assert_not_called()
+        pull.assert_not_called()
 
     def test_opaque_titles_both_batches_and_cache(self):
         self.assertEqual((len(LATIN_BATCH), len(OEIS_BATCH)), (9, 20))
