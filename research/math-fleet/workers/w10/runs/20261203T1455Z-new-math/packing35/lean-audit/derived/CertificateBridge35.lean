@@ -9,11 +9,11 @@ open Std.Sat
 namespace Packing35.Rup
 
 def database (tags : Nat → Primitive) (inputCount : Nat) (derived : Table) : Nat → Clause :=
-  fun i => if i<inputCount then ((tags i).clause).relabel varCode
+  fun i => if i < inputCount then ((tags i).clause).relabel varCode
     else clauseAt derived (i-inputCount)
 
 theorem unsatMapped (tags : Nat → Primitive) {db : Nat → Clause} {m : Nat}
-    (agree : ∀ i<m, ((tags i).clause).relabel varCode = db i)
+    (agree : ∀ i < m, ((tags i).clause).relabel varCode = db i)
     (bad : Impossible db m) :
     ((formula ((List.range m).map tags)).relabel varCode).Unsat := by
   intro v
@@ -39,10 +39,10 @@ theorem unsatMapped (tags : Nat → Primitive) {db : Nat → Clause} {m : Nat}
 This theorem neither supplies nor assumes an unverified proof by an axiom. -/
 theorem disproof_of_checked_trace (tags : Nat → Primitive) (inputCount count : Nat)
     (derived trace : Table)
-    (inputs : ∀ i<inputCount, (tags i).valid)
+    (inputs : ∀ i < inputCount, (tags i).valid)
     (steps : scan (validStep (database tags inputCount derived) trace) inputCount count=true)
     (last : database tags inputCount derived (inputCount+count-1)=[])
-    (positive : 0<count) :
+    (positive : 0 < count) :
     ¬ (type_of% @OMA.S_oeis_a214294.main) := by
   apply disproof_of_unsat ((List.range inputCount).map tags)
   · intro q hq

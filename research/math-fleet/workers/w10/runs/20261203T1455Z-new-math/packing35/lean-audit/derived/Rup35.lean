@@ -141,7 +141,7 @@ theorem scan_append {p : Nat→Bool} {a k l : Nat} (h : scan p a k=true)
 def Impossible (d : Nat → Clause) (m : Nat) := ∀ v : Nat→Bool, (∀ i < m,(d i).eval v=true) → False
 
 theorem impossible {db : Nat → Clause} {trace : Table} {m count : Nat} (ran : scan (validStep db trace) m count=true)
-    (last : db (m+count-1)=[]) (nonzero : 0<count) : Impossible db m := by
+    (last : db (m+count-1)=[]) (nonzero : 0 < count) : Impossible db m := by
   intro v init
   have loop : ∀ i, i < m+count → (db i).eval v=true := by
     intro i; induction i using Nat.strong_induction_on with

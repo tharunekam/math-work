@@ -23,7 +23,7 @@ def varCode : Variable → ℕ
   | .hole p => 4357+p.val
   | .counter p j => 5582+p.val*15+j.val
 
-theorem slotCode_lt (t : Slot) : slotCode t<4356 := by
+theorem slotCode_lt (t : Slot) : slotCode t < 4356 := by
   rcases t with ⟨r,c,a,b⟩
   dsimp [slotCode]
   omega
@@ -50,10 +50,10 @@ theorem varCode_inj : Function.Injective varCode := by
 def valuation (x : Slot → Bool) : Variable → Bool
   | .place t => x t
   | .hole p => decide (pointOf p∈selectedHoles x)
-  | .counter p j => decide (j.val<prefixCount (encodedHoles x) (p.val+1))
+  | .counter p j => decide (j.val < prefixCount (encodedHoles x) (p.val+1))
 
 def axisCandidates (n u : ℕ) : List (Fin n) :=
-  (List.finRange n).filter (fun a => decide (a.val≤u ∧ u<a.val+3))
+  (List.finRange n).filter (fun a => decide (a.val ≤ u ∧ u < a.val+3))
 
 def slotsAt (p : CellId) : List Slot :=
   let u := (pointOf p).1
@@ -101,9 +101,9 @@ def Primitive.clause : Primitive → CNF.Clause Variable
   | .overflow p => [(.hole p.succ,false),(.counter p.castSucc 14,false)]
 
 theorem Primitive.physical (q : Primitive) (good : q.valid) {x : Slot → Bool}
-    (comp : compatible x) (small : (selectedHoles x).card≤15) :
+    (comp : compatible x) (small : (selectedHoles x).card ≤ 15) :
     q.clause.eval (valuation x)=true := by
-  have cap : (encodedHoles x).card≤15 := by rwa [encodedHoles_card]
+  have cap : (encodedHoles x).card ≤ 15 := by rwa [encodedHoles_card]
   cases q with
   | cover p =>
     by_cases hp : pointOf p∈selectedHoles x
@@ -137,13 +137,13 @@ theorem Primitive.physical (q : Primitive) (good : q.valid) {x : Slot → Bool}
       simpa [Primitive.clause,valuation,hp] using h
     · simp [Primitive.clause,valuation,hp]
   | carry p j =>
-    by_cases h : j.val<prefixCount (encodedHoles x) (p.val+1)
+    by_cases h : j.val < prefixCount (encodedHoles x) (p.val+1)
     · have next := counter_carry (encodedHoles x) (p.val+1) j.val h
       simp [Primitive.clause,valuation,h,next]
     · simp [Primitive.clause,valuation,h]
   | step p j =>
     by_cases hp : pointOf p.succ∈selectedHoles x
-    · by_cases h : j.val<prefixCount (encodedHoles x) (p.val+1)
+    · by_cases h : j.val < prefixCount (encodedHoles x) (p.val+1)
       · have yes : p.val+1 ∈ encodedHoles x := (mem_encodedHoles x p.succ).mpr hp
         have next := counter_step (encodedHoles x) (p.val+1) j.val yes h
         simp [Primitive.clause,valuation,hp,h,next]
@@ -159,7 +159,7 @@ theorem Primitive.physical (q : Primitive) (good : q.valid) {x : Slot → Bool}
 def formula (qs : List Primitive) : CNF Variable := ⟨(qs.map Primitive.clause).toArray⟩
 
 theorem formula_physical (qs : List Primitive) (good : ∀ q∈qs,q.valid)
-    {x : Slot → Bool} (comp : compatible x) (small : (selectedHoles x).card≤15) :
+    {x : Slot → Bool} (comp : compatible x) (small : (selectedHoles x).card ≤ 15) :
     (formula qs).eval (valuation x)=true := by
   simp only [formula,CNF.eval,List.all_toArray,List.all_eq_true,List.mem_map]
   rintro c ⟨q,hq,rfl⟩

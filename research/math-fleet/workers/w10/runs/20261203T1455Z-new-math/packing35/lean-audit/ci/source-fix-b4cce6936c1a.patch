@@ -1,0 +1,149 @@
+--- before/Sinz35.lean
++++ after/Sinz35.lean
+@@ -6,12 +6,12 @@
+ 
+ namespace Packing35
+ 
+-def prefixCount (H : Finset ℕ) (i : ℕ) : ℕ := (H.filter (fun a => a<i)).card
++def prefixCount (H : Finset ℕ) (i : ℕ) : ℕ := (H.filter (fun a => a < i)).card
+ 
+ theorem prefix_succ (H : Finset ℕ) (i : ℕ) :
+     prefixCount H (i+1) = prefixCount H i + if i∈H then 1 else 0 := by
+   by_cases hi : i∈H
+-  · have eq : H.filter (fun a => a<i+1) = insert i (H.filter (fun a => a<i)) := by
++  · have eq : H.filter (fun a => a < i+1) = insert i (H.filter (fun a => a < i)) := by
+       ext a
+       simp only [Finset.mem_filter, Finset.mem_insert]
+       constructor
+@@ -22,9 +22,9 @@
+       · rintro (rfl | ⟨ha,hlt⟩)
+         · exact ⟨hi,by omega⟩
+         · exact ⟨ha,by omega⟩
+-    have outside : i∉H.filter (fun a => a<i) := by simp
++    have outside : i∉H.filter (fun a => a < i) := by simp
+     simp only [prefixCount,eq,Finset.card_insert_of_notMem outside,if_pos hi]
+-  · have eq : H.filter (fun a => a<i+1) = H.filter (fun a => a<i) := by
++  · have eq : H.filter (fun a => a < i+1) = H.filter (fun a => a < i) := by
+       ext a
+       simp only [Finset.mem_filter]
+       constructor
+@@ -48,15 +48,15 @@
+   rw [prefix_succ,if_pos hi]
+   omega
+ 
+-theorem counter_carry (H : Finset ℕ) (i j : ℕ) (h : j<prefixCount H i) :
++theorem counter_carry (H : Finset ℕ) (i j : ℕ) (h : j < prefixCount H i) :
+     j < prefixCount H (i+1) := lt_of_lt_of_le h (prefix_mono_succ H i)
+ 
+ theorem counter_step (H : Finset ℕ) (i j : ℕ) (hi : i∈H)
+-    (h : j<prefixCount H i) : j+1 < prefixCount H (i+1) := by
++    (h : j < prefixCount H i) : j+1 < prefixCount H (i+1) := by
+   rw [prefix_succ,if_pos hi]
+   omega
+ 
+-theorem counter_overflow (H : Finset ℕ) (hc : H.card≤15) (i : ℕ) (hi : i∈H) :
++theorem counter_overflow (H : Finset ℕ) (hc : H.card ≤ 15) (i : ℕ) (hi : i∈H) :
+     ¬ 14 < prefixCount H i := by
+   have h := prefix_le_total H (i+1)
+   rw [prefix_succ,if_pos hi] at h
+--- before/Encoding35.lean
++++ after/Encoding35.lean
+@@ -23,7 +23,7 @@
+   | .hole p => 4357+p.val
+   | .counter p j => 5582+p.val*15+j.val
+ 
+-theorem slotCode_lt (t : Slot) : slotCode t<4356 := by
++theorem slotCode_lt (t : Slot) : slotCode t < 4356 := by
+   rcases t with ⟨r,c,a,b⟩
+   dsimp [slotCode]
+   omega
+@@ -50,10 +50,10 @@
+ def valuation (x : Slot → Bool) : Variable → Bool
+   | .place t => x t
+   | .hole p => decide (pointOf p∈selectedHoles x)
+-  | .counter p j => decide (j.val<prefixCount (encodedHoles x) (p.val+1))
++  | .counter p j => decide (j.val < prefixCount (encodedHoles x) (p.val+1))
+ 
+ def axisCandidates (n u : ℕ) : List (Fin n) :=
+-  (List.finRange n).filter (fun a => decide (a.val≤u ∧ u<a.val+3))
++  (List.finRange n).filter (fun a => decide (a.val ≤ u ∧ u < a.val+3))
+ 
+ def slotsAt (p : CellId) : List Slot :=
+   let u := (pointOf p).1
+@@ -101,9 +101,9 @@
+   | .overflow p => [(.hole p.succ,false),(.counter p.castSucc 14,false)]
+ 
+ theorem Primitive.physical (q : Primitive) (good : q.valid) {x : Slot → Bool}
+-    (comp : compatible x) (small : (selectedHoles x).card≤15) :
++    (comp : compatible x) (small : (selectedHoles x).card ≤ 15) :
+     q.clause.eval (valuation x)=true := by
+-  have cap : (encodedHoles x).card≤15 := by rwa [encodedHoles_card]
++  have cap : (encodedHoles x).card ≤ 15 := by rwa [encodedHoles_card]
+   cases q with
+   | cover p =>
+     by_cases hp : pointOf p∈selectedHoles x
+@@ -137,13 +137,13 @@
+       simpa [Primitive.clause,valuation,hp] using h
+     · simp [Primitive.clause,valuation,hp]
+   | carry p j =>
+-    by_cases h : j.val<prefixCount (encodedHoles x) (p.val+1)
++    by_cases h : j.val < prefixCount (encodedHoles x) (p.val+1)
+     · have next := counter_carry (encodedHoles x) (p.val+1) j.val h
+       simp [Primitive.clause,valuation,h,next]
+     · simp [Primitive.clause,valuation,h]
+   | step p j =>
+     by_cases hp : pointOf p.succ∈selectedHoles x
+-    · by_cases h : j.val<prefixCount (encodedHoles x) (p.val+1)
++    · by_cases h : j.val < prefixCount (encodedHoles x) (p.val+1)
+       · have yes : p.val+1 ∈ encodedHoles x := (mem_encodedHoles x p.succ).mpr hp
+         have next := counter_step (encodedHoles x) (p.val+1) j.val yes h
+         simp [Primitive.clause,valuation,hp,h,next]
+@@ -159,7 +159,7 @@
+ def formula (qs : List Primitive) : CNF Variable := ⟨(qs.map Primitive.clause).toArray⟩
+ 
+ theorem formula_physical (qs : List Primitive) (good : ∀ q∈qs,q.valid)
+-    {x : Slot → Bool} (comp : compatible x) (small : (selectedHoles x).card≤15) :
++    {x : Slot → Bool} (comp : compatible x) (small : (selectedHoles x).card ≤ 15) :
+     (formula qs).eval (valuation x)=true := by
+   simp only [formula,CNF.eval,List.all_toArray,List.all_eq_true,List.mem_map]
+   rintro c ⟨q,hq,rfl⟩
+--- before/Rup35.lean
++++ after/Rup35.lean
+@@ -141,7 +141,7 @@
+ def Impossible (d : Nat → Clause) (m : Nat) := ∀ v : Nat→Bool, (∀ i < m,(d i).eval v=true) → False
+ 
+ theorem impossible {db : Nat → Clause} {trace : Table} {m count : Nat} (ran : scan (validStep db trace) m count=true)
+-    (last : db (m+count-1)=[]) (nonzero : 0<count) : Impossible db m := by
++    (last : db (m+count-1)=[]) (nonzero : 0 < count) : Impossible db m := by
+   intro v init
+   have loop : ∀ i, i < m+count → (db i).eval v=true := by
+     intro i; induction i using Nat.strong_induction_on with
+--- before/CertificateBridge35.lean
++++ after/CertificateBridge35.lean
+@@ -9,11 +9,11 @@
+ namespace Packing35.Rup
+ 
+ def database (tags : Nat → Primitive) (inputCount : Nat) (derived : Table) : Nat → Clause :=
+-  fun i => if i<inputCount then ((tags i).clause).relabel varCode
++  fun i => if i < inputCount then ((tags i).clause).relabel varCode
+     else clauseAt derived (i-inputCount)
+ 
+ theorem unsatMapped (tags : Nat → Primitive) {db : Nat → Clause} {m : Nat}
+-    (agree : ∀ i<m, ((tags i).clause).relabel varCode = db i)
++    (agree : ∀ i < m, ((tags i).clause).relabel varCode = db i)
+     (bad : Impossible db m) :
+     ((formula ((List.range m).map tags)).relabel varCode).Unsat := by
+   intro v
+@@ -39,10 +39,10 @@
+ This theorem neither supplies nor assumes an unverified proof by an axiom. -/
+ theorem disproof_of_checked_trace (tags : Nat → Primitive) (inputCount count : Nat)
+     (derived trace : Table)
+-    (inputs : ∀ i<inputCount, (tags i).valid)
++    (inputs : ∀ i < inputCount, (tags i).valid)
+     (steps : scan (validStep (database tags inputCount derived) trace) inputCount count=true)
+     (last : database tags inputCount derived (inputCount+count-1)=[])
+-    (positive : 0<count) :
++    (positive : 0 < count) :
+     ¬ (type_of% @OMA.S_oeis_a214294.main) := by
+   apply disproof_of_unsat ((List.range inputCount).map tags)
+   · intro q hq
