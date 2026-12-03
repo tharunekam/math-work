@@ -32,3 +32,11 @@ The computational scale13B/4 and hardest offset5B/8 are clues only. Do not promo
 ## Publication policy
 
 For a genuinely checked solution, create a clean branch based on current `lefttosolve2/open-math-agents:main`, push only submission Lean files to `tharunekam/open-math-agents`, and open a `[batch]` PR to upstream main. Durable authorization and independent review are required by the fleet protocol. Check for an existing PR after any timeout/502. Keep this research and all logs in math-work. Record completion only when the exact proof lands upstream.
+
+## Structural checkpoint (2026-12-03, approximately 07:44 UTC)
+
+Theoretical work now includes two independently reviewed paper arguments: (1) every finite UniqueSSR system is dissociated, using unique factorization of maximum Apéry deficits; (2) for an unbounded denomination set, unbounded shortest length implies dissociation, using global maximizers of L*f(n)-n. Neither argument is Lean checked, and neither closes the infinite root by itself. `theory/STRUCTURAL_BRIDGES.md` gives precise hypotheses and the open step.
+
+The finite search received an independent review of every pruning rule and cross-checks of1,141 dynamic-programming queries plus three full small trees. `exhausted` alone does not establish exclusion; empty survivors are also required. The saved B256 summary checks both. New uniform-gap searches suggest the stronger binary-prefix gap bound r after firstextra B+r; this remains conjectural and all finite search must be distinguished from a general proof.
+
+A third shared-runtime lock attempt also exited75 before the compiler started. Auxiliary Lean files remain unchecked; the smoke-test receipt remains only an environment test.
