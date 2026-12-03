@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-01T22:59:16Z",
-      "op": "heartbeat",
-      "revision": 789,
-      "run_id": "interactive-w01-20261201T2130Z-8eeb505d",
-      "target": "oeis-a290342.R1.H1",
-      "worker": "w01"
-    },
-    {
       "at": "2026-12-01T22:59:26Z",
       "op": "heartbeat",
       "revision": 790,
@@ -815,9 +807,17 @@
       "run_id": "manual-w02-05e0b90a0d8e-20261203",
       "target": "mo-387302",
       "worker": "w02"
+    },
+    {
+      "at": "2026-12-03T06:47:08Z",
+      "op": "reconcile_publish",
+      "revision": 889,
+      "run_id": "manual-w02-05e0b90a0d8e-20261203",
+      "target": "mo-387302",
+      "worker": "w02"
     }
   ],
-  "revision": 888,
+  "revision": 889,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -2379,9 +2379,26 @@
         "head_sha": "093ea227def3252497f8b434ccbda53c6dfd5006",
         "nonce": "mo387302-full-disproof-20261202T0423Z-093ea227",
         "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13",
+        "reconciliation": {
+          "branch": "math-fleet/proof/709558ad9d4d0e999d1a7852883290099bef16f827e14b3f90051ff7c6b362dd",
+          "checked_at": "2026-12-03T06:43:58Z",
+          "complete": true,
+          "source_urls": [
+            "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/179310",
+            "https://api.github.com/repos/tharunekam/open-math-agents/git/refs/heads/math-fleet/proof/709558ad9d4d0e999d1a7852883290099bef16f827e14b3f90051ff7c6b362dd",
+            "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls?base=main&state=all&head=tharunekam%3Amath-fleet%2Fproof%2F709558ad9d4d0e999d1a7852883290099bef16f827e14b3f90051ff7c6b362dd",
+            "https://github.com/tharunekam/math-work/blob/a8eac84c8c82fe22fe01b7e6666436916f6fb02b/research/math-fleet/workers/w02/runs/20261202T0435Z-mo387302-submission/submission.json"
+          ],
+          "submission": {
+            "head_sha": "093ea227def3252497f8b434ccbda53c6dfd5006",
+            "path": "proofs/mo-387302.lean",
+            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
+            "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13"
+          }
+        },
         "repair_pr_url": null,
         "run_id": "interactive-w02-20261202T0402Z-mo387302",
-        "state": "authorized",
+        "state": "reconciled_existing",
         "target": "mo-387302",
         "target_generation": 1,
         "worker": "w02",
@@ -2427,10 +2444,16 @@
             "report_ref": "https://github.com/tharunekam/open-math-agents/blob/c4720b645b334cf8c2a980a2584d3027b67050cc/research/math-fleet/workers/w02/runs/20261202T0420Z-mo387302-lean/official-check/receipt.json",
             "verdict": "accepted"
           },
-          "scope": "Exact full negation of the registered universal logarithmic spectral-norm bound; all dimensions, real skew matrix, strict-lower/upper scalar order and equation."
+          "scope": "Exact full negation of the registered universal logarithmic spectral-norm bound; all dimensions, real skew matrix, strict-lower/upper scalar order and equation.",
+          "submission": {
+            "head_sha": "093ea227def3252497f8b434ccbda53c6dfd5006",
+            "path": "proofs/mo-387302.lean",
+            "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
+            "proof_sha256": "14558c3f5e7ced4b6ee433680b1bd3ec22c8abc713543089ced8b73314f80a13"
+          }
         },
         "owner": "w02",
-        "stage": "official_checked",
+        "stage": "submitted",
         "updated_at": "2026-12-02T04:27:44.639686Z"
       }
     },
@@ -5434,7 +5457,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T06:46:49Z",
+  "updated_at": "2026-12-03T06:47:08Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
