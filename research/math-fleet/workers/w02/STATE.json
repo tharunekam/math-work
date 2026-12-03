@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
   "worker_id": "w02",
-  "updated_at": "2026-12-03T22:34:54Z",
-  "status": "active_signed_submission_queued",
+  "updated_at": "2026-12-03T23:05:21Z",
+  "status": "active_research_pending_certificate_and_upstream_acceptance",
   "active_run": {
     "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
     "worker_generation": 24,
-    "target": null,
+    "target": "Green14.W_3_17.R1.H1.R1.H4",
     "started_at": "2026-12-03T21:59:44Z",
-    "phase": "tracking_exact_signed_receipt_and_screening_next_target"
+    "phase": "checked_H4_to_CNF_bridge_missing_complete_certificate",
+    "target_generation": 1
   },
-  "active_target": null,
+  "active_target": "Green14.W_3_17.R1.H1.R1.H4",
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w02",
   "seed": {
@@ -30,348 +31,20 @@
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
   "evidence": {
-    "scope": "Existence of a greatest value in the full base-six zero-split orbit beginning at 2.",
-    "exact_lean": "∃ m : ℕ, IsGreatest {x | Relation.ReflTransGen (ZeroSplit 6) 2 x} m",
-    "source_revision": "3be3bd66a6d532b66304868d18abbb23755bef4f",
-    "prerequisite": {
-      "path": "reductions/oeis-a113917.R1.H2.R1.lean",
-      "blob": "41a2c584e61ec3d87ca2e96477f653449429fa0f"
-    },
-    "internal_claim_commit": "47c851bfc33fde0a61db5cc74aea17f4750cd565",
-    "internal_claim_control_blob": "d2c48f9f2e2aa1ab0be57d25300047a35deae0d8",
-    "internal_claim_revision": 1262,
-    "claim_receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/coordination/claim-receipt.json",
-    "eligibility": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/coordination/eligibility.json",
-    "desk_snapshot": {
-      "as_of": "at selection",
-      "snapshot": {
-        "id": "oeis-a113917.R1.H2.R1.H1",
-        "solved": false,
-        "blocked": false,
-        "refuted": false,
-        "liveAgents": 0,
-        "solution": null,
-        "proofFile": "proofs/oeis-a113917.R1.H2.R1.H1.lean"
-      },
-      "board": {
-        "team": 0,
-        "notes": 0,
-        "last_note": 0
-      },
-      "subsequent_public_lease": "Exact browser desk/next returned not_found_or_solved; no public lease issued. Separate exact problem API reports solved:false, blocked:false, refuted:false, liveAgents:0."
-    },
-    "proof_status": "official_checked_publication_blocked_cli_handoff_ready",
-    "official_verdict": "accepted",
-    "pr_url": null,
+    "scope": "Conditional reduction of the exact Green14 H4 to 278-variable CNF unsatisfiability and kernel-checked soundness of a pure RUP verifier; no H4 proof.",
+    "target_id": "Green14.W_3_17.R1.H1.R1.H4",
+    "artifact": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/formal/KernelBridge.lean",
+    "sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+    "formal_audit": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/formal/KernelAudit-receipt.json",
+    "independent_review": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/root-review.json",
+    "official_checked": false,
     "canonical_accepted": false,
-    "publish_intent": null,
-    "selection_source_revision": "6e07f57fbfe2379da50759c5fb09b7f07f95d020",
-    "public_desk_lease": false,
-    "availability_recheck": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/availability/eligibility.json",
-    "candidate_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
-    "candidate_git_blob": "0116c550c4068d62836204f98bd5730a64151ea8",
-    "candidate_bytes": 395105,
-    "candidate_checkpoint_path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/candidate/oeis-a113917.R1.H2.R1.H1.lean",
-    "local_lint": {
-      "file": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
-      "type": "step",
-      "problem": "oeis-a113917.R1.H2.R1.H1",
-      "ok": true,
-      "kind": "open",
-      "polarity": "proof",
-      "theorem": "OMA.solution",
-      "imports": "OMAReductions.R_oeis_a113917_R1_H2_R1",
-      "errors": [],
-      "target": "OMA.R_oeis_a113917_R1_H2_R1.H1",
-      "prerequisite": "reductions/oeis-a113917.R1.H2.R1.lean",
-      "needsReduction": "oeis-a113917.R1.H2.R1"
-    },
-    "static_certificate_audit": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/independent/grouped-audit.json",
-    "independent_orbit_computation": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/orbit-results.json",
-    "lean_check": {
-      "status": "kernel_accepted",
-      "axioms": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ]
-    },
-    "public_taking_comment": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
-    "canonical_prerequisites": {
-      "compiled": true,
-      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/stage.log",
-      "input_hashes": [
-        {
-          "module": "OMAStatements/S_oeis_a113917",
-          "git_blob": "33dfcdae0bce3d7980df35f77f62d0231f50fbfe",
-          "sha256": "1f7d7015ee3bd7f70f6f0873d6e16e4a8ef7e883f1f9a86baad6548173254ff9",
-          "already_built_in_shared_runtime": true
-        },
-        {
-          "module": "OMAReductions/R_oeis_a113917_R1",
-          "git_blob": "dce800d3311076be037c9b04550858ea1cca39bd",
-          "sha256": "116dc6b348fd84f0b8d542fcba76dbe74652e0ef03a6e6df96b5a50e5f03cd3f",
-          "already_built_in_shared_runtime": true
-        },
-        {
-          "module": "OMAReductions/R_oeis_a113917_R1_H2_R1",
-          "git_blob": "41a2c584e61ec3d87ca2e96477f653449429fa0f",
-          "sha256": "f1e166eef71b4cb6e6fd887f737c7a201f3870ff4575b04bad46e39770b5b6c6",
-          "already_built_in_shared_runtime": true
-        }
-      ]
-    },
-    "standby_candidate": {
-      "sha256": "b2e1c0dd4f5af9b083850f8087953750636f216daca95e277826d0d8a05a65bc",
-      "bytes": 420698,
-      "status": "standby; symbolic soundness lemma compiled, closure and exact theorem unverified",
-      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/fallback-receipt.json",
-      "review": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/standby/fallback-audit.json"
-    },
-    "submission_draft": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/git/PR_BODY-bound.md",
-    "previous_active_candidate": {
-      "candidate_sha256": "6addeb999c0c499d358d05351c50c06c9c27c7ad3d8e2c8f6a7af628fd357464",
-      "candidate_git_blob": "c7ee67830a1260008cd04ed95e1b7f5b2b2ab8db",
-      "candidate_bytes": 421277,
-      "candidate_checkpoint_path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/candidate/oeis-a113917.R1.H2.R1.H1.lean",
-      "local_lint": {
-        "file": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
-        "type": "step",
-        "problem": "oeis-a113917.R1.H2.R1.H1",
-        "ok": true,
-        "kind": "open",
-        "polarity": "proof",
-        "theorem": "OMA.solution",
-        "imports": "OMAReductions.R_oeis_a113917_R1_H2_R1",
-        "errors": [],
-        "target": "OMA.R_oeis_a113917_R1_H2_R1.H1",
-        "prerequisite": "reductions/oeis-a113917.R1.H2.R1.lean",
-        "needsReduction": "oeis-a113917.R1.H2.R1"
-      },
-      "static_certificate_audit": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/candidate-audit.json",
-      "first_full_attempt": {
-        "status": "terminated_by_SIGKILL_without_theorem_verdict",
-        "exit": -9,
-        "seconds": 386.112,
-        "peak_rss_kib": 5044936,
-        "log_bytes": 0,
-        "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1515/compiler/canonical-full-receipt.json"
-      },
-      "second_full_attempt": {
-        "status": "SIGKILL_without_verdict",
-        "lean_exit": -9,
-        "seconds": 679.133,
-        "sampled_peak_rss_kib": 2732556,
-        "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/progress-1526/original-attempt/canonical-j2-receipt.json"
-      }
-    },
-    "stock_checker": {
-      "status": "completed",
-      "exit": 0,
-      "verdict": "accepted",
-      "exclusive_acquisition_confirmed": true,
-      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/official/command-receipt.json"
-    },
-    "official_verdict_path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/official/verdict.json",
-    "official_verdict_sha256": "dc4b432f9e358ad34ad24f397ea39edf00c35bcb8e1389d4c7f85e657bded6d8",
-    "independent_official_review": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/official-1556/independent/official-review.json",
-    "clean_submission_head": "aa3a56f2db541ecdc37386e4672992f45fdd1de0",
-    "clean_submission_parent": "ac076b127c02829afe6a2a68c83e51a0d71b34bf",
-    "candidate_head_binding": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/git/candidate-head-binding.json",
-    "fork_ref_verified": false,
-    "upstream_submitted": true,
-    "publication_attempts": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/publication-attempts.json",
-    "staging_ref_status": "Staging branch exists at the clean starting base ac076b12, last verified 16:32:59 UTC. No committed proof observed on the fork.",
-    "prior_publication_attempts": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/publication-attempts.json",
-    "staging_observation": {
-      "observation_through_utc": "2026-12-03T16:19:52Z",
-      "provenance": "Reported exact-ref observations and create_file result from root publisher. The research checkpoint writer made no fork write.",
-      "previous_attempts_immutable_commit": "eba0310f2392644f9995bfde4cd3cf7ae7c9b818",
-      "previous_attempts_sha256": "94176af151929dd233e0fd256269108fe998c8aac33d298524d00c6c0f3f874f",
-      "target": "oeis-a113917.R1.H2.R1.H1",
-      "known_local_head": "aa3a56f2db541ecdc37386e4672992f45fdd1de0",
-      "fork": "tharunekam/open-math-agents",
-      "branch": "math-fleet/staging/w02-a113917-h1-20261203T1609",
-      "initial_verified_branch_head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf",
-      "staging_branch_creation_reconciled": true,
-      "accepted_source_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
-      "proof_path": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
-      "create_file": {
-        "at_utc": "2026-12-03T16:17:46Z",
-        "result": "ReadTimeout",
-        "readback_evidence": [
-          {
-            "at_minute_utc": "2026-12-03T16:18Z",
-            "ref_head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
-          },
-          {
-            "at_utc": "2026-12-03T16:19:52Z",
-            "ref_head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
-          }
-        ],
-        "conclusion": "The last recorded exact ref still points to its starting commit. A staging proof write was not confirmed."
-      },
-      "canonical_fork_head_verified": false,
-      "upstream_pr": null,
-      "upstream_merged": false
-    },
-    "official_record_control_commit": "8e33ca7162ace87cd0e35d16e2e2dbf6b7ccc1ab",
-    "staging_observation_1629": {
-      "observation_through_utc_minute": "2026-12-03T16:29Z",
-      "source": "Root publisher’s signed-in editor observations and exact fork-ref readbacks. Times lacking seconds are reported at minute resolution.",
-      "prior_update_sha256": "fb3c839930250597cc9e429e6a5a500ba829ec7942ade91fc405d56acd6deda5",
-      "target": "oeis-a113917.R1.H2.R1.H1",
-      "staging_branch": "math-fleet/staging/w02-a113917-h1-20261203T1609",
-      "exact_ref_readback": [
-        {
-          "at_minute_utc": "2026-12-03T16:24Z",
-          "head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
-        },
-        {
-          "at_minute_utc": "2026-12-03T16:29Z",
-          "head": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
-        }
-      ],
-      "browser": {
-        "branch_verified": true,
-        "file_added": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
-        "accepted_source_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
-        "full_editor_clipboard_comparison_equal": true,
-        "characters_read_back": 394981,
-        "saved_text_encoding": "UTF-8",
-        "saved_line_endings": "LF",
-        "pending_file_count": 1,
-        "stage_requested": true,
-        "commit_and_push_requests": 1,
-        "commit_and_push_approx_utc": "2026-12-03T16:28Z",
-        "observed_after_request": "One pending change remained, editor head still base; no new notification or error.",
-        "editor_tab_preserved": true
-      },
-      "staging_proof_commit_verified": false,
-      "canonical_branch_write_attempted": false,
-      "publish_intent_authorized": false,
-      "upstream_pr": null
-    },
-    "staging_observation_1632": {
-      "observed_through_utc": "2026-12-03T16:32:59Z",
-      "prior_append_sha256": "1d4076ced66bfb86426a665241665802439d0581fbd95e19c077c27d624c58e5",
-      "source": "Root publisher reported browser state, attempts and exact fork ref/API object reads.",
-      "target": "oeis-a113917.R1.H2.R1.H1",
-      "staging_branch": "math-fleet/staging/w02-a113917-h1-20261203T1609",
-      "git_api_inline_tree": {
-        "attempt_minute_utc": "2026-12-03T16:29Z",
-        "base_commit": "ac076b127c02829afe6a2a68c83e51a0d71b34bf",
-        "expected_tree": "7548e8185574b4082ac2ccf2dcc5ca86f8d83c07",
-        "response": "ReadTimeout",
-        "expected_tree_readback": "HTTP 404"
-      },
-      "github_dev": {
-        "minute_utc": "2026-12-03T16:32Z",
-        "refreshed_source_control": true,
-        "staged_files": 1,
-        "unstaged_files": 0,
-        "staged_commit_and_push_requests": 1,
-        "result": "Error: Unable to commit.",
-        "reporting_ui": "Remote Repositories",
-        "tab_retained": true
-      },
-      "exact_fork_staging_ref_readback": {
-        "utc": "2026-12-03T16:32:59Z",
-        "sha": "ac076b127c02829afe6a2a68c83e51a0d71b34bf"
-      },
-      "staging_proof_commit_confirmed": false,
-      "canonical_fork_write_attempted": false,
-      "publish_intent": false,
-      "upstream_pr": null
-    },
-    "publication_blocked": false,
-    "blocking_observations": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publication-1625/staging-update-1639.json",
-    "cli_handoff": "https://github.com/tharunekam/math-work/blob/eba0310f2392644f9995bfde4cd3cf7ae7c9b818/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/handoff-1610/git/PUBLISH.md",
-    "public_claim_update": {
-      "comment_id": 7381476801,
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
-      "updated_at": "2026-12-03T22:06:46Z",
-      "comment_updated": true,
-      "body_normalized_exact": true,
-      "receipt": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publisher-resume-2200/public-claim-receipt.json"
-    },
-    "local_official_record_control_commit": "3a21d3f3f913292119f14507e9dfcbef0cd0f821",
-    "coordination_finish_control_commit": "43e3df4694d3b6ed55cdfd7727806f255fd9ea7e",
-    "coordination_finish_revision": 1409,
-    "target_lease_released": true,
-    "worker_lease_released": true,
-    "canonical_fork_ref_exists_as_of_last_read": false,
-    "latest_exact_remote_readback": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/release-1643/final-publication-readback.json",
-    "publisher_handoff": {
-      "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
-      "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publisher-resume-2200",
-      "marker_commit": "aeb3efa3fdb41c5cbdcc7dd4e9862aa954d9ff1e",
-      "marker_path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publisher-ready.json",
-      "marker_blob": "a8516ce2429dec9c75d8cccadc1c843aee55f0b8",
-      "exact_source_sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
-      "target_lease_released": true,
-      "publication_responsibility": "existing automatic publisher",
-      "submission_confirmed": true,
-      "merge_confirmed": false,
-      "public_claim": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
-      "public_claim_updated_at": "2026-12-03T22:06:46Z",
-      "queue_observation": {
-        "as_of": "2026-12-03T22:05Z",
-        "url": "https://lefttosolve.com/api/queue?view=earliest&paths=proofs%2Foeis-a113917.R1.H2.R1.H1.lean",
-        "response": {
-          "enabled": true,
-          "live": true,
-          "earliest": {}
-        },
-        "interpretation": "No earliest entry returned for this path; this does not establish whether publisher has started its local check."
-      },
-      "runtime": "Previous scratch runtime absent; archived accepted proof restored byte-for-byte. No new Lean run in this continuation.",
-      "signed_submission": {
-        "id": "1a6c7eb47f050707c6683e37",
-        "seq": 13613,
-        "url": "https://lefttosolve.com/r/13613",
-        "api": "https://lefttosolve.com/api/submissions/1a6c7eb47f050707c6683e37",
-        "received_at": "2026-12-03T22:22:43.687Z",
-        "handle": "tharunekam",
-        "path": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
-        "sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
-        "git_blob": "0116c550c4068d62836204f98bd5730a64151ea8",
-        "entry_hash": "7ac858c9a8ca38e36dbb78a52658e303b6a8ac6002e21349d587f2d384161403",
-        "state": "queued",
-        "status_observed_at": "2026-12-03T22:31Z",
-        "signature_verified": true,
-        "signature_review": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/signature-verification.json",
-        "upstream_pr": null,
-        "canonical_accepted": false,
-        "upstream_landed": false,
-        "source": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/submission-2231.json"
-      }
-    },
-    "previous_fork_publication_blocked": true,
-    "publication_route": "signed site queue",
-    "signed_submission": {
-      "id": "1a6c7eb47f050707c6683e37",
-      "seq": 13613,
-      "url": "https://lefttosolve.com/r/13613",
-      "api": "https://lefttosolve.com/api/submissions/1a6c7eb47f050707c6683e37",
-      "received_at": "2026-12-03T22:22:43.687Z",
-      "handle": "tharunekam",
-      "path": "proofs/oeis-a113917.R1.H2.R1.H1.lean",
-      "sha256": "44759b08468ac94ac87dba2484e7fd0ddbff66b2cb50ec10e39909def28e0734",
-      "git_blob": "0116c550c4068d62836204f98bd5730a64151ea8",
-      "entry_hash": "7ac858c9a8ca38e36dbb78a52658e303b6a8ac6002e21349d587f2d384161403",
-      "state": "queued",
-      "status_observed_at": "2026-12-03T22:31Z",
-      "signature_verified": true,
-      "signature_review": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/signature-verification.json",
-      "upstream_pr": null,
-      "canonical_accepted": false,
-      "upstream_landed": false,
-      "source": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/submission-2231.json"
-    }
+    "public_desk_role": "lead",
+    "public_team_count": 0,
+    "public_plan_note": 1153849
   },
-  "next_action": "Track signed receipt13613 for exact accepted SHA25644759b... through the official verdict and canonical-main source landing. No new filing. Preserve honest queued/accepted/landed distinction. Screen next w02 target against live signed queue, legacyPRs, board and final exact desk admission.",
-  "external_claim_held": false,
+  "next_action": "Preserve the kernel-checked Green17 CNF/RUP bridge and pursue only a materially stronger complete-certificate route; the tested direct searches remain unfinished. Track exact A113917 signed receipt13613 and existing MO387302 PR179310 through upstream verdict and canonical source landing without duplicate filings. Reconcile older checked w02 results before any new handoff.",
+  "external_claim_held": true,
   "artifacts": [
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeCheck.lean",
     "research/math-fleet/workers/w02/runs/20261130T002805Z/verification/FactorRelationBridgeAudit.lean",
@@ -756,7 +429,7 @@
     "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/release-1643/previous-checkpoint-receipt.json",
     "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/release-1643/MANIFEST.json"
   ],
-  "current_run_path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917",
+  "current_run_path": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4",
   "last_run": {
     "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
     "worker_generation": 23,
@@ -779,21 +452,9 @@
     "report": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/release-1643/READ_ME_FIRST.md"
   },
   "blockers": [
-    {
-      "target": "Erdos1013.erdos_1013.parts.ii.R2.H2",
-      "kind": "uniform_asymptotic_gap_unproved",
-      "evidence": "research/math-fleet/workers/w02/runs/20261130T035641Z/REPORT.md",
-      "needed": "For every m>=1 show eventual stabilization of exceptional counts, or construct near-minimum bases with o(h3(k)) clone count for every sufficiently large k."
-    },
-    {
-      "target": "oeis-a242802.R1.H1",
-      "kind": "competing_open_exact_file",
-      "observed": "Held for a different contributor’s open exact-file PR #186884. Our proof remains officially checked locally, unsubmitted, and unmerged.",
-      "proof_gap": false,
-      "source": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/publication-audit-latest.json",
-      "prior_diagnostics": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/publication-diagnostics.json",
-      "resume_condition": "Reconsider publication only if PR #186884 closes without a merged copy of this proof path or its exact file receives a definitive rejection and the pending filing is no longer eligible. First recheck canonical main, alternative reduction closure, pending exact-file submissions, desk status and family PRs. Reacquire valid ownership before writing. If another proof lands, reconcile that upstream outcome without claiming credit for our local proof."
-    }
+    "Green14 H4 lacks a complete UNSAT certificate; completed 60-second and 300-second SAT trials returned UNKNOWN.",
+    "A113917 receipt13613 has no visible terminal verdict or landing. Public queued status can include claimed work.",
+    "MO387302 existing upstream batch PR179310 remains open; no filing-format repair identified."
   ],
   "runtime": {
     "path": "${HISTORICAL_RUNTIME_DIR}",
@@ -1328,11 +989,13 @@
     "ordinary_geometry_manuscripts_reviewed": true
   },
   "current_work": {
-    "active": false,
-    "latest_target": "oeis-a113917.R1.H2.R1.H1",
-    "stage": "official_checked_publication_blocked",
-    "owner_run_finished": true,
-    "handoff": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/release-1643/READ_ME_FIRST.md"
+    "active": true,
+    "target": "Green14.W_3_17.R1.H1.R1.H4",
+    "stage": "research",
+    "exact_target_proved": false,
+    "has_complete_unsat_certificate": false,
+    "conditional_bridge_checked": true,
+    "run_path": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4"
   },
   "integration_summary": {
     "existing_proofs_merged": [
@@ -1923,14 +1586,14 @@
         "merged": false
       },
       "latest_queue_observation": {
-        "as_of": "2026-12-03 13:56:54 UTC",
+        "as_of": "2026-12-03T23:02Z",
         "pr": "https://github.com/lefttosolve2/open-math-agents/pull/179310",
         "head": "093ea227def3252497f8b434ccbda53c6dfd5006",
         "status": "open, unmerged",
-        "earlier_search_results_count": 1152,
-        "default_queue_window": 1000,
-        "reason": "At this snapshot 1,152 earlier open batch search results precede this PR; default selection scans the oldest 1,000 before sharding. No proof repair identified.",
-        "report": "research/math-fleet/workers/w02/runs/20261203T0650Z-a242802/resume-1314/mo387302-queue-selection.json"
+        "title_and_body_batch_eligible": true,
+        "shard": 0,
+        "no_format_repair_identified": true,
+        "public_queue_cannot_show_in_progress_exact_file": true
       }
     }
   },
@@ -2139,13 +1802,14 @@
         "git_blob": "0116c550c4068d62836204f98bd5730a64151ea8",
         "entry_hash": "7ac858c9a8ca38e36dbb78a52658e303b6a8ac6002e21349d587f2d384161403",
         "state": "queued",
-        "status_observed_at": "2026-12-03T22:31Z",
+        "status_observed_at": "2026-12-03T23:01Z",
         "signature_verified": true,
         "signature_review": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/signature-verification.json",
         "upstream_pr": null,
         "canonical_accepted": false,
         "upstream_landed": false,
-        "source": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/submission-2231.json"
+        "source": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/submission-2231.json",
+        "public_queued_also_covers_claimed": true
       }
     },
     "prior_public_claim_update": {
@@ -2169,13 +1833,14 @@
       "git_blob": "0116c550c4068d62836204f98bd5730a64151ea8",
       "entry_hash": "7ac858c9a8ca38e36dbb78a52658e303b6a8ac6002e21349d587f2d384161403",
       "state": "queued",
-      "status_observed_at": "2026-12-03T22:31Z",
+      "status_observed_at": "2026-12-03T23:01Z",
       "signature_verified": true,
       "signature_review": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/signature-verification.json",
       "upstream_pr": null,
       "canonical_accepted": false,
       "upstream_landed": false,
-      "source": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/submission-2231.json"
+      "source": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/submission-2231.json",
+      "public_queued_also_covers_claimed": true
     }
   },
   "prior_historical_last_run_before_a113917": {
@@ -2227,13 +1892,14 @@
       "git_blob": "0116c550c4068d62836204f98bd5730a64151ea8",
       "entry_hash": "7ac858c9a8ca38e36dbb78a52658e303b6a8ac6002e21349d587f2d384161403",
       "state": "queued",
-      "status_observed_at": "2026-12-03T22:31Z",
+      "status_observed_at": "2026-12-03T23:01Z",
       "signature_verified": true,
       "signature_review": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/signature-verification.json",
       "upstream_pr": null,
       "canonical_accepted": false,
       "upstream_landed": false,
-      "source": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/submission-2231.json"
+      "source": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/signed-submission-2230/submission-2231.json",
+      "public_queued_also_covers_claimed": true
     }
   },
   "latest_candidate_screen": {
@@ -2243,15 +1909,39 @@
     "as_of": "2026-12-03T22:25:32Z"
   },
   "runtime_recovery_observation": {
-    "as_of": "2026-12-03T22:24Z",
+    "as_of": "2026-12-03T23:05:21Z",
     "path": "/workspace/scratch/993f2fea07fd/lean-env",
-    "state": "another session restoring the shared runtime under exclusive locks; not yet verified ready",
+    "state": "shared pinned runtime successfully used for lightweight Green17 conditional proofs and kernel certificate smoke tests",
     "new_local_install_started": false,
     "new_hosted_workflow_installed": false,
-    "inactive_verifier_proposal": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/publisher-resume-2200/inactive-verifier-proposal"
+    "lock_mode": "shared for direct Lean; full stock checks require exclusive runtime.lock",
+    "source": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/formal/MANIFEST.json"
   },
   "coordinator_site_status_compatibility": {
     "coordinator_blob": "065eb9ba371c29a2939d478e430c22b78ea36a1b",
     "observation": "Current coordinator submitted/observe_acceptance schema requires a GitHub PR URL; this live-mode site receipt has no PR. Keep official_checked registry and represent the actual signed receipt/status in this worker checkpoint. Do not invent a PR or weaken the coordinator. Canonical exact source and per-file verdict must establish eventual completion."
+  },
+  "latest_green17_result": {
+    "target": "Green14.W_3_17.R1.H1.R1.H4",
+    "phase": "research_missing_complete_certificate",
+    "path": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4",
+    "internal_claim_commit": "0aeda007e54700f7fa192611618f7d8fef14882a",
+    "worker_generation": 24,
+    "target_generation": 1,
+    "public_admitted_at": "2026-12-03T22:47:43Z",
+    "public_role": "lead",
+    "others_working_at_admission": 0,
+    "plan_note_id": 1153849,
+    "latest_heartbeat": "d39413037684c2727f88fd57a46065e572ed4465",
+    "source_sha256": "724f26a689303613886fd859be9a1555d74c1d49d33bac39f34623edb129bce2",
+    "bridge_sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+    "audit_sha256": "de36b92bfa50549bdaa0968bbc34cb9628ceb74a4a8585fad70f6e408859a094",
+    "kernel_verifier_sound": true,
+    "exact_cnf_binding": true,
+    "complete_certificate": false,
+    "official_checked": false,
+    "canonical_accepted": false,
+    "submissions": 0,
+    "solver_last_result": "UNKNOWN after 300.00s, 6657149 conflicts, 50.74MB RSS"
   }
 }

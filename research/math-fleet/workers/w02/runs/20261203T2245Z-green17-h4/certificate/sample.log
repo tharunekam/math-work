@@ -1,0 +1,104 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2
+c clang++-Clang 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)
+c Jan  1 1980 00:00:00
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 15 seconds real time (due to '-t 15')
+c setting conflict limit to 1000 conflicts (due to '1000')
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'sample.lrat'
+c writing non-binary proof trace to 'sample.lrat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'h4.cnf'
+c opening file to read 'h4.cnf'
+c found 'p cnf 278 21602' header
+c parsed 21602 clauses in 0.01 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c   --lrat=true                    (different from default 'false')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail     variables
+c          level   conflicts       glue      remaining
+c 
+c *  0.01  5  0 0   0    0    0  0% 0 21600 276 99%
+c {  0.01  5  0 0   0    0    0  0% 0 21600 276 99%
+c -  0.02  6 15 1   0  301  254 68% 11 21322 276 99%
+c -  0.04  7 15 2  60  902  485 67% 12 21322 276 99%
+c }  0.04  7 14 2  60 1001  550 67% 12 21322 276 99%
+c ?  0.04  7 14 2  60 1001  550 67% 12 21322 276 99%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file 'sample.lrat' closed
+c LRAT 1015 added clauses 57.74%
+c LRAT 743 deleted clauses 42.26%
+c LRAT 332002 bytes (0.32 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+c UNKNOWN
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.03   99.77% search
+c         0.03   97.15% unstable
+c         0.01   21.05% parse
+c         0.00    2.52% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.03   82.14% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:               165        16.48 %  of conflicts
+c conflicts:                  1001     32363.40    per second
+c decisions:                  1424     46039.44    per second
+c fixed:                         2         0.72 %  of all variables
+c learned:                     980        97.90 %  per conflict
+c learned_lits:              49910       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  18146        36.36 %  learned literals
+c minishrunken:               4708         9.43 %  learned literals
+c otfs:                          1         0.10 %  of conflict
+c propagations:              32697         1.06 M  per second
+c reduced:                     161        16.08 %  per conflict
+c restarts:                     60        16.68    interval
+c subsumed:                    269         1.19 %  of all clauses
+c strengthened:                  1         0.00 %  of all clauses
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.04    seconds
+c total real time since initialization:            0.04    seconds
+c maximum resident set size of process:            6.76    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 0

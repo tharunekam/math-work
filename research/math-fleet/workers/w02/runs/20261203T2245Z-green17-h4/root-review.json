@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root, independent of /root/green_formal_bridge source author",
+  "artifact": "formal/KernelBridge.lean",
+  "sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+  "reviewed_at": "2026-12-03T22:59:16Z",
+  "scope": "Conditional H4-to-CNF bridge and generic RUP checker soundness; not an exact target proof",
+  "source_review": "pass",
+  "checks": [
+    "Red AP clauses use false literal polarity; blue AP clauses use true polarity. Start ranges cover each in-bounds arithmetic progression once in generator order.",
+    "Negating the desired endpoint pair gives the 139 two-negative-literal clauses for d=1..139. The proof checks both t values and the Fin bounds.",
+    "The two blue endpoint units and the 15-cell existential red witness are obtained directly from the exact H4 hypotheses.",
+    "The cardinality assumptions are deliberately unused: UNSAT of the smaller hypothesis set would be a stronger sufficient assertion, not an unproved extra assumption.",
+    "RUP propagation assumes candidate-clause literals false, filters only known-false literals, and extends false assumptions by the complement of a forced unit. The allSat/allFalse invariant proves every accepted propagation reaches contradiction.",
+    "Replay checks each derived clause before appending it, and accepts only upon a derived empty clause. Empty, zero-index, absent-index, and nonunit hint paths fail conservatively.",
+    "All declarations are isolated under Green17Bridge; no target, original statement or imported theorem is shadowed. No sorry, added axiom, native_decide or native equality shortcut is used."
+  ],
+  "compilation_evidence": "formal/KernelBridge-receipt.json and formal/KernelAudit-receipt.json, observed and read by reviewer; executed by separate formal bridge agent",
+  "remaining_obligation": "A complete RUP derivation of the empty clause for counterexampleCNF, plus exact official-file integration and full stock checker acceptance within the published limits.",
+  "canonical_target_solved": false,
+  "official_checker_run": false
+}

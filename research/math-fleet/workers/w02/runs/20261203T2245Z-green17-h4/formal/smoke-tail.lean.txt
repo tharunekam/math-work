@@ -1,0 +1,32 @@
+
+namespace Green17Bridge
+
+private def square : CNF Nat :=
+  ⟨#[[(0,true),(1,true)], [(0,false),(1,true)],
+     [(0,true),(1,false)], [(0,false),(1,false)]]⟩
+
+private def squareProof : List RUP.Step :=
+  [([(1,true)], [1,2]), ([(1,false)], [3,4]), ([], [5,6])]
+
+theorem square_unsat : square.Unsat :=
+  RUP.sound square squareProof (by decide +kernel)
+
+example : RUP.replay square.clauses (squareProof.take 2) = false := by decide +kernel
+example : RUP.replay square.clauses [([], [0])] = false := by decide +kernel
+example : RUP.replay square.clauses [([], [9])] = false := by decide +kernel
+example : RUP.replay square.clauses [([], [1,2,3,4])] = false := by decide +kernel
+
+#print axioms square_unsat
+#print axioms h4_of_unsat
+#print axioms RUP.sound
+
+private def dimacsRow (c : CNF.Clause Nat) : String :=
+  String.join (c.map fun (i, b) => (if b then "" else "-") ++ toString (i+1) ++ " ") ++ "0\n"
+
+#eval do
+  let cs := counterexampleCNF.clauses
+  let head := "p cnf 278 " ++ toString cs.size ++ "\n"
+  let rows := String.join (cs.toList.map dimacsRow)
+  IO.FS.writeFile "/workspace/scratch/05e0b90a0d8e/resume/green/formal/tmp/lean-h4.cnf" (head ++ rows)
+
+end Green17Bridge

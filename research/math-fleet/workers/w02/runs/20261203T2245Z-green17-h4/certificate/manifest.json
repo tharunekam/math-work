@@ -1,0 +1,320 @@
+{
+  "target": "Green14.W_3_17.R1.H1.R1.H4",
+  "status": "No completed SAT result or refutation, no Lean proof.",
+  "target_parent_file": "resume/next-target-analysis/green-red-parent.lean",
+  "target_parent": {
+    "bytes": 14203,
+    "sha256": "724f26a689303613886fd859be9a1555d74c1d49d33bac39f34623edb129bce2"
+  },
+  "solver": {
+    "path": "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+    "version": "2.1.2",
+    "bytes": 1111624,
+    "sha256": "8e92f427cfb72072fc605ec6d5f641443c35921b29c39ab2f027776cd533afce"
+  },
+  "common_cnf": {
+    "clauses": 21602,
+    "parts": {
+      "no_red_3": 19182,
+      "no_blue_17": 2278,
+      "negated_endpoint": 139,
+      "blue_tail": 2,
+      "red_witness": 1
+    },
+    "bytes": 455437,
+    "sha256": "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729"
+  },
+  "exact_cardinality_cnf": {
+    "variables": 1378,
+    "clauses": 29045,
+    "auxiliaries": 1100,
+    "additional_clauses": 7443,
+    "audit": {
+      "check": "Unit-propagated the appended CNF for four orders at each total count, checked all forbidden totals.",
+      "assignments": 1116,
+      "output_bits": [
+        1361,
+        1363,
+        1365,
+        1367,
+        1369,
+        1371,
+        1373,
+        1375,
+        1377,
+        1378
+      ],
+      "min": 16,
+      "max": 140
+    }
+  },
+  "bounded_trials": [
+    {
+      "argv": [
+        "cadical",
+        "-t",
+        "60",
+        "h4.cnf"
+      ],
+      "result": "UNKNOWN",
+      "exit": 0,
+      "conflicts": 1596109,
+      "elapsed_sec": 60.0,
+      "cpu_sec": 59.66,
+      "max_rss_mb": 27.99,
+      "log": "trial.log"
+    },
+    {
+      "argv": [
+        "cadical",
+        "--lrat",
+        "--no-binary",
+        "-c",
+        "1000",
+        "-t",
+        "15",
+        "h4.cnf",
+        "sample.lrat"
+      ],
+      "result": "UNKNOWN",
+      "exit": 0,
+      "conflicts": 1001,
+      "elapsed_sec": 0.04,
+      "cpu_sec": 0.04,
+      "max_rss_mb": 6.76,
+      "log": "sample.log"
+    },
+    {
+      "argv": [
+        "cadical",
+        "-t",
+        "6",
+        "last-261.cnf"
+      ],
+      "result": "UNKNOWN",
+      "exit": 0,
+      "conflicts": 193845,
+      "elapsed_sec": 6.0,
+      "cpu_sec": 5.92,
+      "max_rss_mb": 14.38,
+      "log": "last-261.log"
+    },
+    {
+      "argv": [
+        "cadical",
+        "-t",
+        "6",
+        "last-262.cnf"
+      ],
+      "result": "UNKNOWN",
+      "exit": 0,
+      "conflicts": 199343,
+      "elapsed_sec": 6.0,
+      "cpu_sec": 5.99,
+      "max_rss_mb": 16.34,
+      "log": "last-262.log"
+    },
+    {
+      "argv": [
+        "cadical",
+        "-t",
+        "6",
+        "last-267.cnf"
+      ],
+      "result": "UNKNOWN",
+      "exit": 0,
+      "conflicts": 200019,
+      "elapsed_sec": 6.0,
+      "cpu_sec": 5.97,
+      "max_rss_mb": 14.97,
+      "log": "last-267.log"
+    },
+    {
+      "argv": [
+        "cadical",
+        "-t",
+        "6",
+        "last-275.cnf"
+      ],
+      "result": "UNKNOWN",
+      "exit": 0,
+      "conflicts": 204182,
+      "elapsed_sec": 6.01,
+      "cpu_sec": 5.97,
+      "max_rss_mb": 16.87,
+      "log": "last-275.log"
+    },
+    {
+      "argv": [
+        "cadical",
+        "--unsat",
+        "--phase=false",
+        "-t",
+        "300",
+        "with-cardinality.cnf"
+      ],
+      "result": "UNKNOWN",
+      "exit": 0,
+      "conflicts": 6657149,
+      "elapsed_sec": 300.0,
+      "cpu_sec": 298.83,
+      "max_rss_mb": 50.74,
+      "log": "cardinality-300.log"
+    }
+  ],
+  "kernel_proof": false,
+  "sat_model_for_exact_target": false,
+  "incomplete_trace": {
+    "verified_RUP_additions": 1015,
+    "checked_nonnegative_hints": 37013,
+    "derived_empty_clause": 0,
+    "deletion_lines": 205,
+    "deleted_clauses": 743,
+    "bytes": 332002,
+    "sha256": "bf55c62e8934672ad63aa54ab4e792e0acef0558eecd68178752faf52b514f25",
+    "gzip_bytes_mtime_0": 80163
+  },
+  "witness_audit": {
+    "source": "https://math.colgate.edu/~integers/k32/k32.pdf",
+    "red_count": 40,
+    "admissible_prefix_witness_steps": [
+      55,
+      69,
+      76,
+      137
+    ],
+    "near_counterexample_missing_17aps": [
+      [
+        3,
+        9
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        4,
+        17
+      ]
+    ],
+    "local_suffix_length_including_red_endpoint": 274
+  },
+  "files": {
+    "README.md": {
+      "bytes": 4640,
+      "sha256": "f695fa45b546d3bd2c7a8a88760142b35bdf99fbcbd8e5b7b23c792c58acb708"
+    },
+    "audit_prefix.py": {
+      "bytes": 1558,
+      "sha256": "8f9ad6d1b717bffee640d8464af080b4bb609bf2dbb2fc6152d783b62faa7f94"
+    },
+    "cardinality-300.log": {
+      "bytes": 36309,
+      "sha256": "1edd4c083078f732b9ee98c082bcb222440883ad87dab09679d41e2eae697bd9"
+    },
+    "cardinality-audit.json": {
+      "bytes": 234,
+      "sha256": "3b1e087e74eb4a3c97398dcd43ee50b6a25f363f0a03b1f600aa4c632ca31a2c"
+    },
+    "check_cardinality.py": {
+      "bytes": 2094,
+      "sha256": "e8e7b23716344c0e6a5f0c53d5db7b7aaa56942792eb23ec4aa897b45c2b734d"
+    },
+    "counts.json": {
+      "bytes": 257,
+      "sha256": "20d272e23d6dcf854a24f73764c0b825ff9660e769747024d9fdfba930c55701"
+    },
+    "derived.log": {
+      "bytes": 118,
+      "sha256": "631a482e7fc9526c18b5df627752ac76d3e3a4093a61ca588dcae31e9ff3e65f"
+    },
+    "derived.py": {
+      "bytes": 1681,
+      "sha256": "bdaaf8d49b5d225f26521a5e0b8d3d5cfac6d4f2fe0e1dee30704cf6a72686ad"
+    },
+    "encode.py": {
+      "bytes": 1864,
+      "sha256": "1e880a59a499cba493a74853a53ced8275427a526b986ea1ef4fa251dab65f8d"
+    },
+    "h4.cnf": {
+      "bytes": 455437,
+      "sha256": "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729"
+    },
+    "last-261.cnf": {
+      "bytes": 455541,
+      "sha256": "9a9584c43880da86417209d5d5a6b55d82d323e6837ff40446edb9925d5ff516"
+    },
+    "last-261.log": {
+      "bytes": 9434,
+      "sha256": "fc82a2af5e359f5ff07aad536618d95f370994772771eefeb5c14647da103936"
+    },
+    "last-262.cnf": {
+      "bytes": 455534,
+      "sha256": "b8df74183f56382fdf5581f3f277b5b5018a3f464b4674286f87bf614d3e3332"
+    },
+    "last-262.log": {
+      "bytes": 9430,
+      "sha256": "d3313efb1176142444850990ff3dacb591a29aea82b22bcf58784d7b679aa1e7"
+    },
+    "last-267.cnf": {
+      "bytes": 455499,
+      "sha256": "fd4076eaa59ca1c495f1745edd8aa721d47b8a3cbbe134f88ac081e737713f04"
+    },
+    "last-267.log": {
+      "bytes": 9487,
+      "sha256": "e9170010c00575f885e769c70d143b46db22e8a7b1d8a281c4e61ecfcafc3c3d"
+    },
+    "last-275.cnf": {
+      "bytes": 455443,
+      "sha256": "0364aa447874fc9d8d568a3c7f4338a52706b09dc91be32ae61f2601419627a2"
+    },
+    "last-275.log": {
+      "bytes": 9489,
+      "sha256": "fcd8b19f1e6447c674c9d723b613945b9eb40401f72e88e4690f82eddb3bd7f5"
+    },
+    "prefix-audit.json": {
+      "bytes": 155,
+      "sha256": "4ec6d6e70e6493045e136fb1e8231b474c1b9ee0cc79bc3ffbeb197b79d25674"
+    },
+    "sample.log": {
+      "bytes": 4152,
+      "sha256": "df6ef5d274170dc86c6206d8d7353379ddab75981262d8d54914251504dd3c57"
+    },
+    "sample.lrat": {
+      "bytes": 332002,
+      "sha256": "bf55c62e8934672ad63aa54ab4e792e0acef0558eecd68178752faf52b514f25"
+    },
+    "sample.time": {
+      "bytes": 42,
+      "sha256": "a33df173435783989461069715796dd6e0058c3d7f51f941b713dedb8e4a5960"
+    },
+    "trial.log": {
+      "bytes": 17956,
+      "sha256": "38964adbbd124bd4f7ef2741239c7be568e7a57b96c0466df9c658acab46dfd4"
+    },
+    "trial.time": {
+      "bytes": 43,
+      "sha256": "7362578ce3533c655adaa0a6a7ee8912b635ebd96076e687e235a5aa74da5c41"
+    },
+    "with-cardinality.cnf": {
+      "bytes": 635177,
+      "sha256": "f5801df56ccc2a48d1021e4c2eaa06350d9aab50bfb1c1b1af8be00ea31893e2"
+    },
+    "witness.json": {
+      "bytes": 2346,
+      "sha256": "801d45857f59e7bfd0fe0a6e0cdc3b08a7d34b1d135fa9bb328f4fdd72ecd258"
+    },
+    "witness.py": {
+      "bytes": 2323,
+      "sha256": "3dc3b0bc846a670f2470df41242308063827a87185ccb71f51abeb88dcdd3980"
+    }
+  }
+}
