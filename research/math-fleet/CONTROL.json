@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T13:29:52Z",
-      "op": "heartbeat",
-      "revision": 1207,
-      "run_id": "codex-w03-5e79e4361529-20261203T1316Z-brave-publication",
-      "target": null,
-      "worker": "w03"
-    },
-    {
       "at": "2026-12-03T13:30:34Z",
       "op": "acquire",
       "revision": 1208,
@@ -815,9 +807,17 @@
       "run_id": "w01-20261203-9b970b7031c0-brave",
       "target": "oeis-a187142.R1.H1",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-03T14:40:04Z",
+      "op": "record",
+      "revision": 1307,
+      "run_id": "manual-w02-05e0b90a0d8e-20261203T1320-publish",
+      "target": "oeis-a113917.R1.H2.R1.H1",
+      "worker": "w02"
     }
   ],
-  "revision": 1306,
+  "revision": 1307,
   "schema_version": 1,
   "targets": {
     "Erdos1013.erdos_1013.parts.ii.R2.H1": {
@@ -4289,7 +4289,38 @@
         "worker_generation": 23
       },
       "publish_intent": null,
-      "record": null
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "45a9e70e114d5c7da70ccb5b128200e50be6def4",
+            "kind": "research",
+            "path": "research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/candidate/oeis-a113917.R1.H2.R1.H1.lean",
+            "proof_sha256": "6addeb999c0c499d358d05351c50c06c9c27c7ad3d8e2c8f6a7af628fd357464",
+            "target_id": "oeis-a113917.R1.H2.R1.H1"
+          },
+          "candidate_bytes": 421277,
+          "canonical_accepted": false,
+          "desk_status": "Assignment endpoint returned not_found_or_solved; canonical proof absent and exact live step unsolved in independently saved receipt.",
+          "external_lease": null,
+          "independent_source_review": {
+            "kernel_acceptance": false,
+            "report_ref": "https://github.com/tharunekam/math-work/blob/45a9e70e114d5c7da70ccb5b128200e50be6def4/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/independent/candidate-audit.json",
+            "verdict": "pass"
+          },
+          "pr_url": null,
+          "public_claim": "https://github.com/lefttosolve2/open-math-agents/pull/173525#issuecomment-7381476801",
+          "remaining": "Compile exact canonical target, run unmodified official checker and independent statement/axiom audit, then fresh eligibility and one clean batch PR.",
+          "scope": "Exact base-six all-orbit greatest-value hypothesis; no claim for base seven or higher bases.",
+          "static_lint": {
+            "ok": true,
+            "report_ref": "https://github.com/tharunekam/math-work/blob/45a9e70e114d5c7da70ccb5b128200e50be6def4/research/math-fleet/workers/w02/runs/20261203T1407Z-a113917/candidate/lint.json"
+          },
+          "status": "candidate_static_review_pass_kernel_compilation_pending"
+        },
+        "owner": "w02",
+        "stage": "research",
+        "updated_at": "2026-12-03T14:40:04Z"
+      }
     },
     "oeis-a114786.R1.H1": {
       "generation": 2,
@@ -7280,7 +7311,7 @@
       }
     }
   },
-  "updated_at": "2026-12-03T14:38:16Z",
+  "updated_at": "2026-12-03T14:40:04Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
