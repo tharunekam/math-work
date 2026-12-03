@@ -1,0 +1,123 @@
+{
+  "recorded_at": "2026-12-03T22:49:19.573313+00:00",
+  "worker": "w07",
+  "worker_generation": 19,
+  "target_generation": 1,
+  "target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
+  "control_claim": "8714a05f5898601f88e67405991e3be13cca7c92",
+  "source_canonical": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_module_checks": [
+    {
+      "module": "SpineDetours",
+      "exit_code": 0,
+      "source": {
+        "filename": "SpineDetours.lean",
+        "bytes": 6749,
+        "sha256": "313fee9fc8d6c61e7b41502fe8f0ee7a22b0ac4467141b061ea1f2fff1451f14"
+      },
+      "output": {
+        "filename": "SpineDetours.olean",
+        "bytes": 456672,
+        "sha256": "4ee532955858d5c2f21ec0294c6b31ce92109a0efc481c158894c97327696712"
+      }
+    },
+    {
+      "module": "ContactArithmetic",
+      "exit_code": 0,
+      "source": {
+        "filename": "ContactArithmetic.lean",
+        "bytes": 12201,
+        "sha256": "a6e04afc2deece7de6b7a926ba935e3a75983908280c42929326d36d2c3ffc08"
+      },
+      "output": {
+        "filename": "ContactArithmetic.olean",
+        "bytes": 721888,
+        "sha256": "0cbc5c66ff0a8c9ea0425431235541668cacf3f503131c0acb0c16e1a6dca2e9"
+      }
+    },
+    {
+      "module": "IncidenceBalance",
+      "exit_code": 0,
+      "source": {
+        "filename": "IncidenceBalance.lean",
+        "bytes": 1164,
+        "sha256": "d37466a29439e8b8947748ca90700c2b4ef9b96faa3ca379c6a897b412715708"
+      },
+      "output": {
+        "filename": "IncidenceBalance.olean",
+        "bytes": 59240,
+        "sha256": "b28bee54d7537fa85b537309ad7188faccff7d97bd5478357164c09cfc07a385"
+      }
+    }
+  ],
+  "source_reference": "Zh. G. Nikoghosyan, On Longest Cycle C of a Graph G via Structures of G−C, arXiv:0905.1394v1, Theorem 1 (2009). https://arxiv.org/abs/0905.1394",
+  "proof_plan": {
+    "filename": "proof-plan.md",
+    "bytes": 8568,
+    "sha256": "567f9f42d7cf61797db509c292ce637db49c8e4e94a95a84e2250e800bd16b69"
+  },
+  "additional_sanity_checks": [
+    {
+      "script": {
+        "filename": "check_spreading.py",
+        "bytes": 2247,
+        "sha256": "8dd6d54adda5e84b2ee583d9c3a478195b57cd87872efde09e5ecd0ff7376591"
+      },
+      "output": {
+        "filename": "small-graph-sanity.json",
+        "bytes": 100,
+        "sha256": "13fd5c685169c783566abe545d9c5c65daaf035005e78b9d97326a6e35fd4afe"
+      },
+      "counts": {
+        "graphs": 1099,
+        "unoriented_longest_paths": 4979,
+        "optimal_families": 5009,
+        "unit": 372
+      }
+    },
+    {
+      "script": {
+        "filename": "check_targeted.py",
+        "bytes": 2336,
+        "sha256": "a8cd22ebffd1901b5be59d16ac1edf89bdd34d20c05147a1bada3c4ae1385c17"
+      },
+      "output": {
+        "filename": "small-graph-targeted.json",
+        "bytes": 3040,
+        "sha256": "e768ead2c184d2d26644dfb9c8128e12e16340e24fde4220882fbdde8834edd4"
+      },
+      "counts": {
+        "graphs": 401,
+        "longest_paths_sampled": 1083,
+        "optimal_families": 1788,
+        "unit": 2782,
+        "long_sole": 359,
+        "long_mixed": 4
+      }
+    },
+    {
+      "script": {
+        "filename": "check_small_theorem.py",
+        "bytes": 2585,
+        "sha256": "0335af90c20252d7076239d6350602c8d26a2ebf798c926ddab5a7dc163b829d"
+      },
+      "output": {
+        "filename": "small-theorem.json",
+        "bytes": 332,
+        "sha256": "deb9fad7e8d59631cdc86bbaedf635cbbd9147289a08159ddcc2874404d3a951"
+      },
+      "counts": {
+        "graphs": 33867,
+        "graphs_with_cycles": 30596,
+        "hamiltonian_graphs": 10307,
+        "nonempty_complement_distinct_longest_cycle_supports": 23834,
+        "sharp": 270,
+        "positive_rhs": 14612
+      }
+    }
+  ],
+  "scope": "Individual Lean module compilation and finite computational sanity checks. Root separately owns complete proof integration and official checking."
+}

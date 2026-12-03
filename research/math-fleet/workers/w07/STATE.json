@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T22:46:45Z",
-  "status": "proof_integration_in_progress",
+  "updated_at": "2026-12-03T23:00:08.447735+00:00",
+  "status": "official_checked_publisher_handoff_preparing",
   "active_run": "w07-993f2fea-20261203T2156Z-finish-publish",
   "active_target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
   "control_branch": "math-fleet-control",
@@ -119,15 +119,16 @@
       "root_solved": false
     }
   },
-  "next_action": "Respect live w07 generation19 and target generation1. Resume exact Nikoghosyan integration from current_proof_work. Existing A185046 signed receipt11277 remains queued and must not be resubmitted. Preserve all prior research and checked handoffs.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/snapshot-manifest.json",
+  "next_action": "The exact Nikoghosyan child is fully Lean proved, official-checker accepted and independently reviewed. Complete registry evidence and target release, then let the existing CLI publisher intake the run-root publisher-ready marker. Preserve and follow existing A185046 signed receipt11277; do not resubmit it. Maintain all prior research and handoffs.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/accepted-manifest.json",
   "ownership_fence": {
     "worker_generation": 19,
     "target_generation": 1,
     "run_id": "w07-993f2fea-20261203T2156Z-finish-publish",
     "control_claim_commit": "8714a05f5898601f88e67405991e3be13cca7c92",
-    "control_last_heartbeat_commit": "6b85613f312363a0843d5301673f0fdf59949fc5",
-    "heartbeat_at": "2026-12-03T22:38:47.090014Z"
+    "control_last_heartbeat_commit": "452f7bcf354edfd1563a8ce5011ba84f8be61f59",
+    "heartbeat_at": "2026-12-03T22:58:00.273412Z",
+    "control_revision": 1525
   },
   "run_exit_plan": "Own worker and target leases released through the unchanged planner and verified by readback. The guarded continuation must freshly acquire ownership. Full root remains unresolved; all prior publisher handoffs preserved.",
   "prior_official_checked_handoff": {
@@ -193,7 +194,7 @@
     "created_at": "2026-12-03T14:48:56Z",
     "worker": "w07",
     "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
-    "scope": "Exact finite H1, all odd noncubes m ≤ 5000001; unbounded parent remains separate.",
+    "scope": "Exact finite H1, all odd noncubes m \u2264 5000001; unbounded parent remains separate.",
     "proof": {
       "path": "proofs/oeis-a185046.R2.H1.lean",
       "sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
@@ -272,8 +273,8 @@
     }
   ],
   "public_claim": {
-    "url": "https://github.com/tharunekam/math-work/issues/37#issuecomment-7384158931",
-    "target": "Erdos126.erdos_126.variants.isLittleO"
+    "url": "https://github.com/tharunekam/math-work/issues/50",
+    "target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1"
   },
   "desk_diagnosis": "Initial exact claim returned lead and zero others at approximately 16:01 UTC; plan POST was 403. At 16:38 UTC the board explicitly reported database down. At 17:56:37 UTC a fresh Brave board view returned four notes, boardEnabled=false and an empty team with no degraded field; this does not establish current external inactivity. Current internal ownership remains verified.",
   "external_site_claim": {
@@ -382,7 +383,7 @@
     "receipt_url": "https://lefttosolve.com/r/11277",
     "submission_id": "5d8552b46dfc9f5a11686e8b",
     "received_at": "2026-12-03T15:42:50.699Z",
-    "last_observed_at": "2026-12-03T22:06:42Z",
+    "last_observed_at": "2026-12-03T22:52:29Z",
     "site_mode": "live",
     "server_final_verdict": null,
     "merge_commit": null,
@@ -395,16 +396,33 @@
   "current_proof_work": {
     "target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
     "scope": "Known Nikoghosyan longest-cycle theorem, not full Bondy conjecture",
-    "stage": "helper_integration",
+    "stage": "official_checked_independently_reviewed",
     "primary_source": "https://arxiv.org/abs/0905.1394",
     "claim_issue": "https://github.com/tharunekam/math-work/issues/50",
     "artifact_root": "research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan",
-    "exact_target_kernel_checked": false,
-    "official_checked": false,
+    "exact_target_kernel_checked": true,
+    "official_checked": true,
     "submitted": false,
     "merged": false,
     "site_lease_received": false,
     "site_claim_error": "404 not_found_or_solved; independent current problem API remains unsolved/unblocked and queue/team empty",
-    "next_action": "Finish active-terminal degree cases; assemble exact proof; run original statement/axiom audit and unmodified official checker; obtain nonauthor independent review and reconcile live publication."
+    "next_action": "Record exact immutable official evidence in CONTROL, release this target to the CLI publisher, and follow the signed receipt to observed upstream landing.",
+    "independent_review": "pass",
+    "proof_sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4",
+    "source_bytes": 86808,
+    "candidate_head": "a38596dbf8be980d8fd6599bf611e9c8e8fe828a",
+    "candidate_parent": "8e7c7ab12b4000afbb3ef2ad95b55d396d937bfd",
+    "official_verdict": "accepted",
+    "official_exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "official_completed_at": "2026-12-03T22:54:39.585229Z"
+  },
+  "prior_public_claim": {
+    "url": "https://github.com/tharunekam/math-work/issues/37#issuecomment-7384158931",
+    "target": "Erdos126.erdos_126.variants.isLittleO"
   }
 }

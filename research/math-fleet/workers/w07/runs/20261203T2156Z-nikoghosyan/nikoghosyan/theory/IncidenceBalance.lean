@@ -23,6 +23,6 @@ theorem incidence_balance [Fintype I] [DecidableEq I] (S : Spreading G base)
     ext i
     simp [mem_incidentLegs, Finset.bipartiteBelow, ha, R]
   simp_rw [rows, columns]
-  exact Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow R _ _
+  exact Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow R
 
 end W07Niko.Spreading

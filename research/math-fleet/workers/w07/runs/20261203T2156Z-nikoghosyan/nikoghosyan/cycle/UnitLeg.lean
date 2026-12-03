@@ -32,8 +32,8 @@ theorem unit_leg_degree_bound {P : G.Walk u v} (hP : P.IsPath)
     · obtain ⟨hne, hnon⟩ := S.mem_foreignBases.mp hj
       obtain ⟨J, hJ⟩ := S.exists_A_spoke hne hnon
       exact ⟨true, J, hJ⟩
-  apply Nikoghosyan.Contacts.unit_leg_contact_bound B i Fin.val wt P.length _ _
-      (Finset.mem_insert_self _ _) own (fun _ _ h => h) _ _ (S.unit_B_card hl)
+  refine Nikoghosyan.Contacts.unit_leg_contact_bound B i Fin.val wt P.length _ _
+      (Finset.mem_insert_self _ _) own (fun _ _ h => h) ?_ ?_ (S.unit_B_card hl) ?_
   · have := pivot_twice_length_le hP hmax S i
     omega
   · rw [show B = insert i A from rfl, Finset.sum_insert hi]

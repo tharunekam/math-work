@@ -1,0 +1,98 @@
+{
+  "recorded_at": "2026-12-03T22:57:26.726011+00:00",
+  "canonical": {
+    "commit": "8e7c7ab12b4000afbb3ef2ad95b55d396d937bfd",
+    "tree": "9a07fc5009c9874c76ecbe23036cea0066c85b4d",
+    "proofs_tree": "cdfd6815b8e2e685e44b1a559be164a5824dae08",
+    "evidence": "upstream-canonical-tree.tsv",
+    "checker_inputs": {
+      "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+      "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "tools/proof_checkout.py": "a13369755aaf056681e56e446673c55d7fbd145d",
+      "data/catalog.json": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "reductions/Arxiv.2606.03696.bondy_conjecture.R1.lean": "87166aa9f1c5c4696a4d9a0c4098cfa8907474ac",
+      "reductions/Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.lean": "a862bd889da7193315c785b4f04a869597b6c3bc"
+    },
+    "all_eight_equal_to_official_staging": true
+  },
+  "source_comparison": {
+    "checked_release": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+    "client_blob": "d5547b0c028713ca7962fa8dfda0ec0ae1d1af99",
+    "both_exact_proof_paths_absent": true
+  },
+  "route": {
+    "observed_at": "2026-12-03T22:52:31Z",
+    "enabled": true,
+    "mode": "live",
+    "receipts_open": true,
+    "ledger_head": {
+      "seq": 14504,
+      "hash": "e59f74204e1fbe3a9b959fdcdc040bb1404636848afc43440168094ca5d2e8bd",
+      "receivedAt": "2026-12-03T22:52:25.291Z"
+    },
+    "public_api": "https://lefttosolve.com/api/submit"
+  },
+  "existing_a185046": {
+    "observed_at": "2026-12-03T22:52:29Z",
+    "receipt": {
+      "seq": 11277,
+      "receivedAt": "2026-12-03T15:42:50.699Z",
+      "handle": "tharunekam",
+      "path": "proofs/oeis-a185046.R2.H1.lean",
+      "gitBlob": "1b38b01d1888fc1733aa96ac107c50ce98898b15",
+      "sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
+      "submission": "5d8552b46dfc9f5a11686e8b",
+      "sigDigest": "0da74d33b7677bfba77bf3d313fc7310b1d74119c994ab9a391a67331ab24dd5",
+      "prevHash": "633af45bfc48b6df9038cb30dbadb045333e2103915fa85b768b7282654c6bf0",
+      "entryHash": "a04d2a01a7ca34a7c82123dc429d6d3559ef482c4bf53ffd95b0f4ac63c98a68",
+      "state": "queued"
+    },
+    "signed_batch_bytes_unchanged_from_cryptographically_verified_observation": true,
+    "queue_first": {
+      "seq": 11277,
+      "handle": "tharunekam",
+      "receivedAt": "2026-12-03T15:42:50.699Z"
+    },
+    "kernel_acceptance_on_site": null,
+    "landed_commit": null,
+    "on_canonical_main": false,
+    "action": "Follow existing receipt 11277."
+  },
+  "graph": {
+    "observed_at": "2026-12-03T22:52:29Z",
+    "global_earliest": null,
+    "queue_query_excludes_no_author": true,
+    "query": "https://lefttosolve.com/api/queue?view=earliest&paths=proofs%2Foeis-a185046.R2.H1.lean%2Cproofs%2FArxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1.lean",
+    "marker_schema": "run-root JSON object",
+    "proposed_marker": {
+      "path": "proofs/Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1.lean",
+      "sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4"
+    },
+    "raw_api_evidence": [
+      "earliest.json",
+      "mode.json",
+      "receipt11277.json",
+      "batch.json"
+    ]
+  },
+  "handoff": {
+    "implementation": "https://github.com/tharunekam/math-work/blob/f749108caaaa0c983ac94eee098608ee606a811e/tools/oma_publish.py#L403-L461",
+    "guide": "https://github.com/tharunekam/math-work/blob/f749108caaaa0c983ac94eee098608ee606a811e/FLEET_SETUP.md#L43-L53",
+    "worker_branch": "research/math-fleet/w07",
+    "target_stage": "official_checked",
+    "marker_relative_to_run": "publisher-ready.json",
+    "publication_owner_after_release": "scheduled publisher",
+    "source_and_verdict": "Same worker run folder. Immutable official verdict URL names the commit containing both the matching source bytes and the raw verdict with file equal to official path and verdict=accepted.",
+    "record_requirements": {
+      "artifact": "exact_target_proof, exact target_id/path, SHA-256 and candidate head",
+      "kernel": "matching proof digest, exit_code=0, statement_guard=true, sorry_ax=false, allowed axioms and evidence URL",
+      "official_local": "accepted, same head and digest, 40-hex checker_revision, report_ref and immutable verdict_ref (or use report_ref as raw verdict URL)",
+      "independent_review": "pass, same digest, reviewer_id nonempty and distinct from w07, report_ref"
+    },
+    "visibility": "Mark the worker run root, then release the target. An active target lease or authorized publication intent makes the handoff ineligible.",
+    "receipt_meaning": "A public live receipt identifies an uploaded file. A landed per-file state names the upstream commit. The publisher rechecks new handoffs in its own environment."
+  },
+  "writes_performed": "local audit evidence only"
+}
