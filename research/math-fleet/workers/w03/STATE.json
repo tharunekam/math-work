@@ -4,11 +4,11 @@
     "worker_generation": 5,
     "target": null,
     "acquisition_commit": "e8b511244a122a7069f257e10ffd0a1ca7d37566",
-    "heartbeat_commit": "a52fdba968e92a0ccb034ff0bbf8fde14e391723",
+    "heartbeat_commit": "4eec0a1a1b623618e40e1e0919e8e802e3ab297e",
     "target_generation": null,
     "target_claim_commit": null,
-    "last_coordinator_operation_commit": "c204959e9ece04d6c0da3355ce175b99908db214",
-    "heartbeat_at": "2026-12-03T09:53:57Z"
+    "last_coordinator_operation_commit": "4eec0a1a1b623618e40e1e0919e8e802e3ab297e",
+    "heartbeat_at": "2026-12-03T10:12:38Z"
   },
   "active_target": null,
   "control_branch": "math-fleet-control",
@@ -891,8 +891,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "worker_retained_no_active_target_after_971_and_979_overlap_checks",
-  "updated_at": "2026-12-03T09:59:32Z",
+  "status": "checked_covering_with_central_publisher_fresh_target_scouting",
+  "updated_at": "2026-12-03T10:17:32Z",
   "worker_id": "w03",
   "last_run": {
     "completed_at": "2026-11-30T03:38:37.728Z",
@@ -1275,5 +1275,22 @@
       "proof_development_started": false
     }
   ],
-  "continuation_rule": "H4 publication belongs to the central publisher. Preserve its run-root publisher-ready.json and leave the existing handoff active. Keep its upstream PR and merge under read-only observation. A new target requires an independently clear public desk claim and an internal fenced acquisition before proof development."
+  "continuation_rule": "H4 publication belongs to the central publisher. Preserve its run-root publisher-ready.json and leave the existing handoff active. Keep its upstream PR and merge under read-only observation. A new target requires an independently clear public desk claim and an internal fenced acquisition before proof development.",
+  "literature_screen_a261593": {
+    "result": "already_reported_solved_elsewhere",
+    "claim_http": 409,
+    "public_note_posted_by_this_run": false,
+    "new_lease_acquired": false,
+    "new_mathematical_solution": false,
+    "primary_source": "https://arxiv.org/abs/2203.05451v2",
+    "exact_comparison": "Theorem 1 proves finiteness for k=9,10,11; registered target asks k=9,10.",
+    "evidence_directory": "research/math-fleet/workers/w03/runs/20261203T1017Z-scout/a261593"
+  },
+  "known_catalog_screen": {
+    "canonical_main": "a599efb68a72428b9bc049fd20e8f9a4010c919d",
+    "known_w03_catalog_entries": 178,
+    "entries_without_exact_proof_file": 24,
+    "scope": "Absence of an exact proof file is only a candidate filter, not a closure or ownership clearance.",
+    "erdos92_weak": "Not ready: canonical Erd\u0151s90 proof exports growth exceeding every fixed n^(1+C/loglog n), not a fixed polynomial exponent. It does not by itself contradict n^o(1) equidistant degree. Do not claim it on this implication."
+  }
 }
