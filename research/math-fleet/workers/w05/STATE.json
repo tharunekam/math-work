@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w05",
-  "updated_at": "2026-12-03T14:49:30.562825Z",
+  "updated_at": "2026-12-03T14:57:10.417143Z",
   "status": "active_research",
   "active_run": "w05-20261203-254f0766-brave-finish",
   "active_target": "mo-489584",
@@ -115,6 +115,18 @@
         "OMA.CoinPredecessor489584.tail_le_predecessor_of_binary_extra"
       ],
       "scope": "Every high coin bounds the entire following tail by its predecessor rank; predecessor ranks are antitone. This does not solve the root."
+    },
+    "checked_signed_block_auxiliary": {
+      "source": "audit/signed-block/SignedBlocks.lean",
+      "sha256": "dc8e562e4966b347e2fceb0f76de945edb9c2613dae0c3ef42707aed8d03fe87",
+      "receipt": "audit/signed-block/hosted-verification.json",
+      "exit_code": 0,
+      "theorems": [
+        "OMA.CoinSignedBlocks489584.encode_below",
+        "OMA.CoinSignedBlocks489584.encode_block"
+      ],
+      "github_run": "https://github.com/tharunekam/math-work/actions/runs/47131234040",
+      "scope": "All 2048 signed three-bit-per-side residues and arbitrary finite block concatenation. The root remains unresolved."
     }
   },
   "next_action": "Continue the full bounded-length/gap bridge using fresh public notes; audit new complementary-grid and protected-mask arguments. No partial-root publication.",

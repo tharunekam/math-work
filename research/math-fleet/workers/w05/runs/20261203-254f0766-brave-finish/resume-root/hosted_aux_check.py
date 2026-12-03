@@ -19,6 +19,33 @@ def digest(data):
 def command(args, cwd):
     return subprocess.check_output(args, cwd=cwd, text=True).strip()
 
+def without_lean_comments(source):
+    """Mask nested Lean comments before the supplementary keyword scan."""
+    result, index, depth = [], 0, 0
+    while index < len(source):
+        if source.startswith('/-', index):
+            depth += 1
+            result.append('  ')
+            index += 2
+        elif depth and source.startswith('-/', index):
+            depth -= 1
+            result.append('  ')
+            index += 2
+        elif depth:
+            result.append('\n' if source[index] == '\n' else ' ')
+            index += 1
+        elif source.startswith('--', index):
+            end = source.find('\n', index)
+            if end < 0:
+                end = len(source)
+            result.append(' ' * (end-index))
+            index = end
+        else:
+            result.append(source[index])
+            index += 1
+    assert depth == 0, 'unclosed Lean block comment'
+    return ''.join(result)
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--run-root', type=Path, required=True)
@@ -52,7 +79,7 @@ def main():
         assert path.is_relative_to(root), path
         data = path.read_bytes()
         assert digest(data) == source['sha256'], source
-        text = data.decode()
+        text = without_lean_comments(data.decode())
         assert not re.search(r'\b(?:sorry|admit|native_decide|unsafe|implemented_by|extern)\b', text), path
         assert not re.search(r'^\s*axiom\b', text, re.M), path
         started = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -84,6 +111,8 @@ def main():
             'checked': valid,
         }
         report['sources'].append(entry)
+        # Save each successful or failed result before moving to another source.
+        (results/'verification.json').write_text(json.dumps(report, indent=2)+'\n')
         print(decoded, flush=True)
         print('AUXILIARY_RESULT '+json.dumps(entry, sort_keys=True), flush=True)
     report['allAuxiliariesChecked'] = all(entry['checked'] for entry in report['sources'])
