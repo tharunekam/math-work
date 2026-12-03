@@ -20,17 +20,21 @@ A helper is an artifact kind within `research` or `kernel_checked`, not a regist
 
 ## Locations and ownership
 
-Owner repository: `tharunekam/open-math-agents`.
+Fleet coordination and worker checkpoints live in `tharunekam/math-work`. The submission fork is `tharunekam/open-math-agents`.
 
 Upstream proof repository: `lefttosolve2/open-math-agents`.
 
-Shared control branch: `research/math-fleet-control`.
+The shared control branch is `math-fleet-control` on `tharunekam/math-work`.
 
 Shared registry: `research/math-fleet/CONTROL.json` on the control branch. Immutable `MANIFEST.json` defines configuration and its hash gates activation; mutable `DEPLOYMENT.json` records public worker titles, schedules, capability observations, and launch status. Actual automation IDs belong only in the controller's private mapping, never in public manifests or commits. Service lease tokens also remain private. A prepared prompt, created task, running session, and completed run are separate states; inspect recorded tool receipts and run evidence before describing one as another.
 
 Workers are `w01` through `w10`. Each owns `research/math-fleet/wNN`, its research artifacts, and `research/math-fleet/workers/wNN/STATE.json` on that branch. Read the common protocol and registry through the authenticated GitHub connector when available; an unavailable browser does not imply unavailable GitHub access. Never infer access or extract credentials from another session.
 
-The earlier checkpoint remains available on `research/lean-hourly-20261129` under `research/hourly-lean/STATE.json`. Its single-run coordination field is historical after the fleet is activated. Fleet runs use the new per-worker and per-target leases, not a global lease that serializes all mathematical work. The verified configuration hash and registry activation state control which system is active; do not start two coordinators from old and new prompts.
+The earlier hourly checkpoint is available at `research/hourly-lean/STATE.json` on `math-fleet-control`. Its single-run coordination field is historical after the fleet is activated. Fleet runs use the new per-worker and per-target leases, not a global lease that serializes all mathematical work. The verified configuration hash and registry activation state control which system is active; do not start two coordinators from old and new prompts.
+
+Use the [current worker prompts](https://github.com/tharunekam/math-work/tree/math-fleet-control/research/math-fleet/prompts-v3) for new runs. The [worker checkpoint archive](https://github.com/tharunekam/math-work/tree/archive/fleet-worker-checkpoints-20261203/research/math-fleet/workers) preserves all ten previous worker folders. Read your live branch and newest run receipts before resuming historical work.
+
+Use the [fleet setup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md) for CLI and connector publication. A worker with repository access can publish its verified handoff to math-work. An authenticated contributor opens the upstream batch using the submission fork.
 
 ## Concurrent work without duplicate ownership
 
@@ -60,7 +64,7 @@ The internal lease does not replace the site's own claim protocol. Check current
 
 ## Runtime, files, and Git discipline
 
-The previously restored bootstrap is `research/hourly-lean/runtime/bootstrap_lean.sh` on `research/lean-hourly-20261129`. It reproduces Lean 4.33.1, formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, and checker `997e250e2ff63427d0b364ed986f2ab40a5562c9`. Compare these to the current catalog before a new submission. Reuse a ready runtime first. The old workspace path may not survive into another session.
+The previously restored bootstrap is `research/hourly-lean/runtime/bootstrap_lean.sh` on `math-fleet-control`. It reproduces Lean 4.33.1, formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, and checker `997e250e2ff63427d0b364ed986f2ab40a5562c9`. Compare these to the current catalog before a new submission. Reuse a ready runtime first. The old workspace path may not survive into another session.
 
 The launch workspace has approximately 20 GB total, and the restored runtime consumes roughly 15 GB. Inspect actual free space in every environment. Share one versioned immutable compiler and Mathlib cache per environment, with separate writable proof directories or suitable worktrees. Do not create ten full toolchain/cache copies. The official `check.sh` copies modules and edits the formal-conjectures lakefile. All setup, cache updates, `lake build`, and the entire official `check.sh` must hold the same exclusive runtime lock, using `tools/runtime_lock.sh exclusive /absolute/runtime -- command` (the file is `runtime.lock`); the bootstrap script's separate internal lock is insufficient. A pure `lake env lean` invocation against already-built imports may use `tools/runtime_lock.sh shared /absolute/runtime -- command` on that same lock. Never mutate a common checkout while another worker compiles from it. Mathematical research and isolated proof editing continue concurrently while checks queue. Isolated web environments may not share a filesystem: inspect actual paths and capacity before assuming a common runtime. Prepare a new versioned runtime for changed pins; never upgrade a shared runtime in place while another worker uses it. Preserve user changes and other workers' branches. Never reset or force-push a branch to resolve a routine race.
 
