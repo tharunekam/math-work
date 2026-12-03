@@ -4,8 +4,8 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-03T16:48:12.267970Z",
-  "status": "official_checked — exact-C2 CLI handoff reviewed; fork proof-content write remains unconfirmed",
+  "updated_at": "2026-12-03T16:48:49.174690Z",
+  "status": "official_checked — C2 accepted; clean-base staging branch exists; proofs-tree readback returned 404",
   "active_run": {
     "worker": "w04",
     "run_id": "w04-20261203-brave-a242879-3a0c62df",
@@ -111,7 +111,7 @@
       "proof_bytes": 8318,
       "commit_created_confirmed": false,
       "root_tree_readback": "404 after each root creation attempt",
-      "proofs_subtree_readback": "inconclusive timeout; unreferenced object existence not asserted",
+      "proofs_subtree_readback": "The single base-free POST timed out. The one readback of its exact expected SHA returned HTTP 404.",
       "browser_commit_action": "One Propose changes; GitHub returned File could not be edited.",
       "branch_snapshot": "2026-12-03T15:53:37Z",
       "all_advertised_branches": 129,
@@ -131,7 +131,14 @@
       "staging_contains_target": false,
       "contents_write_result": "One timeout; immediate and delayed branch readbacks unchanged, no matching PR",
       "C2_root_commit_probe": "422 Tree SHA does not exist; no commit created",
-      "latest_receipt": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/publication-reconciliation/staging-attempt-1639.json"
+      "latest_receipt": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/publication-reconciliation/clean-base-and-tree-outcome.json",
+      "staging_receipt_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/publication-reconciliation/staging-attempt-1639.json",
+      "base_free_attempt_receipt": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/local-candidate-v2/base-free-trees/proofs-object-attempt/receipt.json",
+      "base_free_attempt_receipt_sha256": "016952d4aca29898dd776b07f284df1ae5bf958e58c7513001c4fa44fba9d6b4",
+      "base_free_tree_sha_expected": "bd2d3a1277b5c9645d36135f75f3f96eca3bd243",
+      "base_free_proofs_tree_confirmed": false,
+      "base_free_root_request": false,
+      "base_free_attempt_retried": false
     },
     "next_candidate": {
       "status": "C2 clean detached commit restored and stock lint passed; candidate compilation pending",
@@ -255,7 +262,7 @@
     "candidate_compiler_started": true,
     "official_checked": true
   },
-  "previous_state_ref": "https://github.com/tharunekam/math-work/blob/50e8d31cb57c8ad514c6210d381e5a6ddae3e028/research/math-fleet/workers/w04/STATE.json",
+  "previous_state_ref": "https://github.com/tharunekam/math-work/blob/f61414bb61fcbc8640abba916f51e53e22942243/research/math-fleet/workers/w04/STATE.json",
   "prior_work": [
     {
       "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
@@ -455,9 +462,9 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Complete the single authorized base-free object attempt and reconcile its outcome without repeated mutations. If a new fork commit can be staged, bind/check that actual head before PR. The already accepted exact C2 can instead be restored and create-only pushed through the independently reviewed CLI handoff. Refresh live filing/ownership gates at mutation time, preserve parker-spec credit, and record only authenticated upstream acceptance.",
+  "next_action": "The base-free attempt is closed with no retry. The active W04 owner can use the existing exact-C2 create-only CLI handoff after refreshing filing priority and live coordinator authorization. Preserve parker-spec’s authorship and reconcile the exact branch and upstream [batch] PR before recording submission or landing.",
   "publication_route": {
-    "status": "Manual exact-head CLI handoff ready; one distinct base-free tree attempt authorized as an object-only staging alternative",
+    "status": "Accepted exact-C2 CLI handoff reviewed. The staging branch remains at its clean parent; the base-free object attempt ended after HTTP 404.",
     "upstream_repository": "lefttosolve2/open-math-agents",
     "upstream_base": "main",
     "fork": "tharunekam/open-math-agents",
@@ -477,7 +484,10 @@
     "cli_handoff": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/local-candidate-v2/cli-handoff",
     "cli_manifest_sha256": "6a63c32fca8cc8988becac8b8dd3461e480c4f9943e19bcb1125a3068113393d",
     "cli_review_ref": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/local-candidate-v2/cli-handoff-independent-review.json",
-    "cli_review_sha256": "a81957471bf601c51ec975ed13a40495654dc9da1b5f5109f203c169f6c1e30b"
+    "cli_review_sha256": "a81957471bf601c51ec975ed13a40495654dc9da1b5f5109f203c169f6c1e30b",
+    "proof_ref_confirmed": false,
+    "terminal_staging_receipt": "research/math-fleet/workers/w04/runs/20261203T145744Z-erdos1052-h3-recovery/publication-reconciliation/clean-base-and-tree-outcome.json",
+    "last_base_free_tree_attempt_utc": "2026-12-03T16:48:49.174690Z"
   },
   "refactoring": null,
   "alternative_candidates": [
