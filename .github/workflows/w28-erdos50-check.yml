@@ -47,9 +47,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          printf '%s  %s\n' 8200693b4ac45f63f50bc49d48c1e09cc9712f71162682db28731ed76e9b44d4 "$DRIVER" | sha256sum -c -
+          printf '%s  %s\n' 6360c9506724afe873fe8221d47a7043f555e66216a7d8112d8fa3fdf7788077 "$DRIVER" | sha256sum -c -
           python3 -I "$DRIVER" prepare
-      - name: Restore the pinned compiler and cache on the disposable runner
+      - name: Install the pinned compiler on the disposable runner
         shell: bash
         run: |
           set -euo pipefail
@@ -71,6 +71,14 @@ jobs:
           lean --version | tee results/compiler.txt
           grep -F 'version 4.33.1,' results/compiler.txt
           grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/compiler.txt
+      - name: Test the isolated compiler and candidate mounts before cache restore
+        shell: bash
+        run: python3 -I "$DRIVER" preflight
+      - name: Restore Mathlib and build the registered module
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
           (cd formal && lake exe cache get) >results/cache.log 2>&1
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           # Compile only the official module and its dependencies, before processing submitted Lean.

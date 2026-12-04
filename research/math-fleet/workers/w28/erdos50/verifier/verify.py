@@ -163,19 +163,46 @@ def root_identity(verdict, lint):
             and not verdict.get('errors') and verdict.get('reason') == 'kernel accepted; axioms within propext, Classical.choice, Quot.sound', 'official checker rejected root')
 
 
+def sandbox_path(compiler, path):
+    # The host checkout and toolchain remain outside the namespace. Flat destinations
+    # avoid re-creating private, root-owned ancestors of /home/runner/work/….
+    path = Path(path)
+    for source, destination in [(compiler, '/tc'), (FC, '/fc'), (CHECKER, '/checker'), (INPUTS, '/src'),
+                                (RESULTS, '/results'), (BASE / 'goal-build', '/goal'),
+                                (BASE / 'probe-output', '/probe-output')]:
+        if path.is_relative_to(source):
+            return str(Path(destination) / path.relative_to(source))
+    raise ValueError('unmapped runner path: ' + str(path))
+
+
 def sandbox(compiler, mounts, cwd, command, env=None):
     result = ['sudo', '-n', 'bwrap', '--unshare-net', '--unshare-pid', '--unshare-ipc', '--unshare-uts',
               '--die-with-parent', '--new-session', '--clearenv', '--cap-add', 'CAP_SETUID', '--cap-add', 'CAP_SETGID', '--cap-add', 'CAP_SETPCAP']
+    bindings = [(False, compiler, '/tc')]
+    bindings.extend((writable, path, sandbox_path(compiler, path)) for writable, path in mounts)
+    # Make only empty namespace ancestors here, before binding anything from the host.
+    # File-only mounts such as /goal/W28Goal.olean need an explicitly traversable parent.
+    parents = {Path('/etc')}
+    for _, _, destination in bindings:
+        parents.update(p for p in Path(destination).parents if str(p) != '/')
+    for parent in sorted(parents, key=lambda p: (len(p.parts), str(p))):
+        result += ['--dir', str(parent), '--chmod', '0755', str(parent)]
     for path in ['/usr', '/bin', '/lib', '/lib64', '/etc/alternatives']:
         result += ['--ro-bind', path, path]
-    result += ['--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp', '--chmod', '1777', '/tmp', '--ro-bind', str(compiler), str(compiler)]
-    for writable, path in mounts:
-        result += ['--bind' if writable else '--ro-bind', str(path), str(path)]
-    for key, value in {'PATH': f'{compiler}/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', **(env or {})}.items():
+    result += ['--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp', '--chmod', '1777', '/tmp']
+    for writable, source, destination in bindings:
+        result += ['--bind' if writable else '--ro-bind', str(source), destination]
+    for key, value in {'PATH': '/tc/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', **(env or {})}.items():
+        if key == 'LEAN_PATH':
+            value = ':'.join(sandbox_path(compiler, p) for p in value.split(':') if p)
+        elif key == 'OMA_FC':
+            value = sandbox_path(compiler, value)
         result += ['--setenv', key, value]
-    return result + ['--chdir', str(cwd), '--', 'setpriv', '--reuid', str(os.getuid()), '--regid', str(os.getgid()),
+    args = [sandbox_path(compiler, a) if str(a).startswith(str(BASE) + '/') or str(a).startswith(str(compiler) + '/')
+            else str(a) for a in command]
+    return result + ['--chdir', sandbox_path(compiler, cwd), '--', 'setpriv', '--reuid', str(os.getuid()), '--regid', str(os.getgid()),
                      '--clear-groups', '--no-new-privs', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all',
-                     '--', '/usr/bin/env', f'LD_LIBRARY_PATH={compiler}/lib/lean:{compiler}/lib', f'LEAN_SYSROOT={compiler}', *command]
+                     '--', '/usr/bin/env', 'LD_LIBRARY_PATH=/tc/lib/lean:/tc/lib', 'LEAN_SYSROOT=/tc', *args]
 
 
 def run_logged(command, name, seconds):
@@ -276,6 +303,38 @@ def lemma(compiler, receipt):
     record(status='standalone_lemma_checked', completed=now(), axioms=axioms, official_root_verdict=None)
 
 
+def preflight():
+    receipt = json.loads(RECEIPT.read_bytes())
+    compiler = Path(os.environ['RUNNER_TEMP']) / 'lean-4.33.1-linux'
+    output = BASE / 'probe-output'
+    output.mkdir()
+    probe_src = INPUTS / 'W28LoaderProbe.lean'
+    probe_src.write_text('import Std\ntheorem w28LoaderCheck (n : Nat) : n + 0 = n := Nat.add_zero n\n')
+    source = CHECKER / PROOF if receipt['mode'] == 'root' else INPUTS / 'W28Candidate.lean'
+    mounts = [(False, INPUTS), (False, CHECKER), (True, output)]
+    # This trusted probe runs only after validation of a real request. It does not execute
+    # the candidate and cannot produce a mathematical result for that candidate.
+    script = """set -eu
+id
+namei -l /tc/bin/lean "$1" /probe-output
+findmnt -n -o TARGET,OPTIONS -T /tc/bin/lean
+stat -c '%a %u:%g %n' /tc /tc/bin /tc/bin/lean /tc/lib/lean/libInit_shared.so
+printf '%s  %s\\n' "$2" "$1" | sha256sum -c -
+test ! -w "$1"
+test ! -w /src
+test ! -w /tc/bin/lean
+[ ! -e /results/receipt.json ]
+/tc/bin/lean --version
+/tc/bin/lean --root=. -o /probe-output/W28LoaderProbe.olean W28LoaderProbe.lean
+test -s /probe-output/W28LoaderProbe.olean
+"""
+    cmd = sandbox(compiler, mounts, INPUTS, ['/bin/sh', '-c', script, 'w28-preflight', str(source), receipt['source']['sha256']])
+    require(run_logged(cmd, 'sandbox_preflight', 120) == 0, 'isolated compiler, mounts or Std probe failed before cache restore')
+    require(COMPILER in (RESULTS / 'sandbox_preflight.log').read_text(), 'isolated compiler version mismatch')
+    record(sandbox_preflight_probe_sha256=digest(probe_src.read_bytes()),
+           sandbox_probe_olean_sha256=digest((output / 'W28LoaderProbe.olean').read_bytes()))
+
+
 def check():
     receipt = json.loads(RECEIPT.read_bytes())
     compiler = Path(os.environ['RUNNER_TEMP']) / 'lean-4.33.1-linux'
@@ -284,18 +343,14 @@ def check():
     require(digest(manifest) == receipt['manifest_sha256'] and digest((FC / receipt['target_file']).read_bytes()) == receipt['target_sha256'], 'pinned sources changed during setup')
     for p in json.loads(manifest)['packages']:
         require(git(FC / '.lake/packages' / p['name'], 'rev-parse', 'HEAD') == p['rev'], 'package revision mismatch: ' + p['name'])
-    # Resolve the toolchain DSOs after dropping privileges and clearing the runner environment.
-    # The version probe runs inside the same namespace and with the same loader paths as the proof.
-    probe = sandbox(compiler, [(False, FC)], FC, [str(compiler / 'bin/lean'), '--version'])
-    require(run_logged(probe, 'sandbox_compiler', 30) == 0, 'isolated compiler loader failed')
-    require(COMPILER in (RESULTS / 'sandbox_compiler.log').read_text(), 'isolated compiler version mismatch')
+    require(receipt.get('sandbox_preflight_exit') == 0, 'missing early sandbox acceptance')
     (official if receipt['mode'] == 'root' else lemma)(compiler, receipt)
 
 
 if __name__ == '__main__':
     operation = sys.argv[1]
     try:
-        {'prepare': prepare, 'check': check}[operation]()
+        {'prepare': prepare, 'preflight': preflight, 'check': check}[operation]()
     except Exception as exc:
         record(status='verification_failed', failed_operation=operation, error=str(exc), finished=now())
         raise
