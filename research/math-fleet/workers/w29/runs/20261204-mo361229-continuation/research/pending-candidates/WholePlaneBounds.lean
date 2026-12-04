@@ -81,7 +81,7 @@ theorem exists_card_le_of_monic (m : ℕ) :
   letI : Fact p.Prime := ⟨hp⟩
   let alg := algebraMap F (AlgebraicClosure F)
   letI : CharP (AlgebraicClosure F) p := charP_of_injective_algebraMap alg.injective p
-  let f : (AlgebraicClosure F)[X][Y] := g.map (mapRingHom alg)
+  let f : Polynomial (Polynomial (AlgebraicClosure F)) := g.map (mapRingHom alg)
   have hf : f.Monic := hg.map _
   have hinjX : Function.Injective (mapRingHom alg) := Polynomial.map_injective _ alg.injective
   have hfm : f.natDegree = m := by
@@ -147,7 +147,7 @@ theorem exists_card_zeroSet_le_of_absolutelyIrreducible (d : ℕ) :
   have hsq : 0 ≤ √(Fintype.card F : ℝ) := Real.sqrt_nonneg _
   have hsq1 : (1 : ℝ) ≤ √(Fintype.card F : ℝ) := by
     rw [Real.one_le_sqrt]
-    exact_mod_cast Fintype.card_pos
+    exact_mod_cast (Nat.succ_le_of_lt (Fintype.card_pos (α := F)))
   rcases le_or_gt (Fintype.card F) (d + 1) with hq | hq
   · have hn : {p : Fin 2 → F | MvPolynomial.eval p f = 0}.ncard ≤ (Fintype.card F) ^ 2 := by
       simpa only [Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_fin] using

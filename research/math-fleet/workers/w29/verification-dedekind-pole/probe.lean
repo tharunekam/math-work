@@ -790,7 +790,7 @@ theorem dedekind_log_order_one (K : Type*) [Field K] [NumberField K] :
     apply hp.congr'
     filter_upwards [self_mem_nhdsWithin, hpos] with t ht hprod
     have ht' : 0 < t := ht
-    have hz : 0 < shiftedDedekindReal K t := pos_of_mul_pos_left hprod ht'.le
+    have hz : 0 < shiftedDedekindReal K t := pos_of_mul_pos_left (by simpa only [mul_comm] using hprod) ht'.le
     simp only [pow_one, Real.exp_log hz]
   simpa only [Nat.cast_one] using
     (ProfiniteDomain.LogEulerTail.normalized_log_of_real_pole

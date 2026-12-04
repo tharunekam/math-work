@@ -1,0 +1,43 @@
+{
+  "run": 47405870383,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47405870383",
+  "source_commit": "f5f0fa5542b6b91ba2851c9cbe24dca5e2b94a59",
+  "source_sha256": "909ff3b9d4b881afe990b39246e01ab169b166f0e5109c9279301f1e470e00ca",
+  "verified_manifest_entries": 36,
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_exit": 1,
+  "compiler_seconds": 17.607,
+  "complete_research_check": false,
+  "warning_count": 4,
+  "error_count": 1,
+  "declared_scope": "Derive the positive real-axis residue and logarithmic pole order one of each number-field Dedekind zeta function from the pinned Mathlib class number formula.",
+  "accepted_requested": [],
+  "axiom_dependencies": {},
+  "archive_sha256": "c6315883fae1db3997d4fca257b8b618b38d1f95908dae17e145b65abe52ae0a",
+  "archive_bytes": 37448,
+  "errors": [
+    {
+      "caption": "",
+      "data": "Application type mismatch: The argument\n  hprod\nhas type\n  0 < t * shiftedDedekindReal K t\nbut is expected to have type\n  0 < shiftedDedekindReal K t * t\nin the application\n  pos_of_mul_pos_left hprod",
+      "endPos": {
+        "column": 70,
+        "line": 793
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 65,
+        "line": 793
+      },
+      "severity": "error"
+    }
+  ],
+  "error_context": [
+    {
+      "line": 793,
+      "source": "    apply hp.congr'\n    filter_upwards [self_mem_nhdsWithin, hpos] with t ht hprod\n    have ht' : 0 < t := ht\n    have hz : 0 < shiftedDedekindReal K t := pos_of_mul_pos_left hprod ht'.le\n    simp only [pow_one, Real.exp_log hz]\n  simpa only [Nat.cast_one] using\n    (ProfiniteDomain.LogEulerTail.normalized_log_of_real_pole"
+    }
+  ]
+}
