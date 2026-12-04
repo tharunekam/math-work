@@ -28,7 +28,8 @@ def upperSum : ℕ → ℚ
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 2000000 in
-theorem rational_certificate : upperSum 64 < 978 / 1000 := by decide
+theorem rational_certificate : upperSum 64 < 978 / 1000 := by
+  norm_num [upperSum, rationalCell]
 
 /-- Each rational rectangle bounds the entire integrand on its cell. -/
 theorem density_le_box (l t r : ℝ) (hl : 0 ≤ l) (hlt : l ≤ t)
@@ -84,13 +85,16 @@ private theorem integral_prefix (n : ℕ) (hn : n ≤ 64) :
     rw [← hadd]
     unfold upperSum
     push_cast
-    rw [hstep] at hI
+    have width : edge (n+1) - edge n = 1/64 := by rw [hstep]; ring
+    rw [width] at hI
     linarith [ih hn']
 
 /-- The full worst-case Fisher integral for dimensions at least six fifths of rank. -/
 theorem six_fifths_integral : (∫ t in (0 : ℝ)..1, density t) < 978 / 1000 := by
   have hu := integral_prefix 64 (le_refl 64)
-  have hv : (upperSum 64 : ℝ) < 978 / 1000 := by exact_mod_cast rational_certificate
+  have hv : (upperSum 64 : ℝ) < ((978 / 1000 : ℚ) : ℝ) := by
+    exact_mod_cast rational_certificate
+  push_cast at hv
   norm_num [edge] at hu
   exact lt_of_le_of_lt hu hv
 
