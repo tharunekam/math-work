@@ -14,5 +14,10 @@ jobs:
       matrix:
         k: [5,7,9,11]
     steps:
-      - uses: actions/checkout@v4
-      - run: bash research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-odd12/replay.sh ${{ matrix.k }}
+      - run: |
+          git init work
+          cd work
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          bash research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-odd12/replay.sh ${{ matrix.k }}
