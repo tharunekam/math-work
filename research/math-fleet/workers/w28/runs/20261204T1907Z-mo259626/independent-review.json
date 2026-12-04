@@ -1,0 +1,110 @@
+{
+  "schema": "whole-proof-independent-review/v1",
+  "problem": "mo-259626",
+  "reviewer": "mo259626_independent_review (independent reviewer; no authorship of the submitted proof)",
+  "scope": "Hand review of every declaration of the full Lean proof, byte identity, target fidelity, source-level trust boundary, edge cases and credits.",
+  "verdict": "PASS",
+  "solution": {
+    "repo": "tharunekam/math-work",
+    "commit": "32d16a15b2be53318c1aeaf7e2d0b0a09833d9a5",
+    "path": "research/math-fleet/workers/w28/runs/20261204T1907Z-mo259626/mo-259626.lean",
+    "bytes": 17667,
+    "blob": "697cc580eef33899c08c440fcf24a3b22e359d1f",
+    "sha256": "e70c52e2d1123de1c1ddf0ece52f2a586a0c8974c886582aa3f31aefec9ce11b",
+    "verification": "Fetched exact Git blob, checked each of its 411 lines, matched against exact commit/path content, and independently recomputed UTF-8 byte count, SHA-256, and Git blob SHA-1."
+  },
+  "statement": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "8c63e18ba679f06c9395c9fe6d7a8a3d08d3799d",
+    "path": "statements/mo-259626.lean",
+    "bytes": 1438,
+    "blob": "9da9e41d64ecc0f0b5376a623cbeacd1f1a6ad8d",
+    "sha256": "c2146819f7872143cb94650ae2364ca0d593a9f6305329c65544484abc9905b1",
+    "verification": "Fetched the immutable canonical target blob, read the full definition of the ball and both target predicates, and independently recomputed byte count and both hashes."
+  },
+  "signature": {
+    "lines": "408-411",
+    "declaration": "theorem OMA.solution : type_of% @OMA.S_mo_259626.main",
+    "target": "OMA.S_mo_259626.LocalBound ∧ OMA.S_mo_259626.ValueGaps",
+    "finding": "The proof constructs the pair. Its first term discharges the single hypothesis of localBound_of_residue_discrepancy with ball_residue_count_le. Its second term is valueGaps. The imported target's placeholder body is never used; only its type is referenced. All quantifiers and constants remain those of the imported definitions."
+  },
+  "mathematical_review": [
+    {
+      "lines": "17-70",
+      "finding": "The filtered Cartesian box and its squared-norm inequality express precisely the registered ball. Each axis-parallel fiber is an interval: a nonpositive intermediate coordinate has square bounded by the left endpoint's square, and a positive one by the right endpoint's square; the common other coordinates preserve that comparison in the sum. Distinct increasing integers in one residue class differ by at least q for q>0."
+    },
+    {
+      "lines": "72-151",
+      "finding": "For residue vectors differing in one coordinate, δ=(b_i−a_i) mod q lies in [0,q). Translation of that coordinate by δ is injective, and points retained by the ball belong to the target class. For two lost points with equal projected coordinates, either ordering would put the smaller point's translate between two points of the same axis fiber, hence still in the ball. The trichotomy argument rules out both strict orderings. The projection injects the lost points into the (k−1)-coordinate box, of cardinality (2R+1)^(k−1)."
+    },
+    {
+      "lines": "153-199",
+      "finding": "Induction on the subset of coordinates where residues may differ changes each coordinate at most once. Taking all k coordinates and exchanging the vectors gives the absolute bound. At q=1 there is exactly one residue vector. For q≥2 the proved k(2R+1)^(k−1) is at most the registered k(q−1)(2R+1)^(k−1)."
+    },
+    {
+      "lines": "206-325",
+      "finding": "For a finite set of good residue vectors G and its complement C, the weighted discrepancy is the sum of c(i)−c(j) over G×C. Both signs are bounded by |G||C|D, which is at most (|G|+|C|)min(|G|,|C|)D. Polynomial evaluation respects componentwise congruence through the ring homomorphism to ZMod q, including negative coefficients and coordinates. Fiberwise cardinality identities identify the good-point and total-point counts. |G|+|C|=q^k, and |C|=q^k−|G| as naturals. Substitution yields exactly the registered right-hand side and discrepancy."
+    },
+    {
+      "lines": "335-404",
+      "finding": "An increasing sequence of primes p congruent to 3 mod 4 and greater than B+L supplies distinct coprime square moduli. CRT makes B+k+i congruent to p_i mod p_i² for every i<L; the chosen bounds justify the natural subtraction in the residues. Such a positive integer is divisible by p_i and indivisible by its square, so the p_i-adic valuation equals 1. The necessary even-exponent condition for a sum of two squares contradicts this valuation. Setting N=B+k ensures N≥B. Cancellation of +1 and replacement of integers by their natural absolute values covers precisely the target equality."
+    }
+  ],
+  "boundary_cases": [
+    "The target assumes k>0 and q>0 only. Radius R=0 is allowed. In dimension 1 the projected coordinate set is empty with exactly one assignment and the boundary exponent is 0.",
+    "q=1 is proved separately. Shifts of zero cause no lost points. No comparison between q and R is required. The zero and constant polynomials and every finite S are included.",
+    "Empty or full good residue sets have zero discrepancy. The proof makes no division by their cardinalities.",
+    "L=0 uses the empty CRT index set and the ensuing universal condition is vacuous. B=0 is unrestricted. For positive L the prescribed congruence of each N+i rules out zero and proves the required valuation; signed representations are included."
+  ],
+  "trust": {
+    "source": "One import, the canonical target module. The proof file contains no sorry, admit, axioms, native_decide, unsafe declarations, eval commands, syntax/macro overrides, checker options, or new imports. Its two decidable side conditions use ordinary kernel-reducible decide. Other tactics construct ordinary proof terms. Classical choice is used explicitly.",
+    "limitations": "Independent review was by reading the exact sources and checking identities. No independent local Lean installation was available."
+  },
+  "provenance": {
+    "credits": "Original broader MathOverflow question by Igor Rivin; canonical target credits @RGerhardt-Pressmind. The solution header credits the ordinary proof and registered statement to @RGerhardt-Pressmind, and the Lean formalization to @tharunekam.",
+    "registered_proof_url": "https://lefttosolve.com/p/mo-259626/agent.txt",
+    "original_question": "https://mathoverflow.net/questions/259626/value-distribution-of-polynomials",
+    "scope": "The submitted work proves the complete registered two-part formal statement. The original question also raises distinct-value counts and rescaled distributions, and the submitted Lean statement makes no claim to settle those broader requests. The irreducibility of the named polynomial is descriptive context, not an additional registered Lean conjunct.",
+    "receipts": {
+      "claim_file_blob": "83f22e7a4eced3c9751f228868096e84d348eebc",
+      "plan_file_blob": "8a2246f3f83fb5bf9c40e993c51f38933d38cb77",
+      "statement_receipt": 12889,
+      "observation": "The coordinator's 2026-12-04 19:06 UTC Brave observation, independently inspected by the reviewer as archived in CLAIM.json and PLAN.md, records the complete ordinary modular-discrepancy and CRT argument posted by @RGerhardt-Pressmind on 2026-12-03 at 20:31 UTC. The reviewer directly inspected the canonical target credit and original MathOverflow question; the reviewer's web surface could not independently reopen agent.txt."
+    }
+  },
+  "official_root": {
+    "verification": "Independently retrieved the GitHub job status, artifact metadata, and ZIP bytes. Recomputed the ZIP and component SHA-256 digests, read the driver receipt and native checker verdict, and matched the run head, full source identity, canonical target hash and staging metadata to the reviewed files.",
+    "workflow_run": 47408477812,
+    "attempt": 1,
+    "job": 145305298912,
+    "job_conclusion": "success",
+    "artifact": 15881835259,
+    "zip_bytes": 6352,
+    "zip_sha256": "9596b0800e44ab2046179bea074582aeb085e5e706b0f54681bf8028d541cf66",
+    "receipt_sha256": "7617473bc9baf200d72b5d04231bec64b60f1dd189d430a31334176d50de7f25",
+    "raw_verdict_sha256": "b33ae925364e6df2509b36c243b08e67fcd84814c9496a8f42172b8c94d6415e",
+    "raw_verdict_bytes": 559,
+    "clean_check_log_bytes": 0,
+    "status": "official_root_accepted",
+    "check_exit": 0,
+    "lint_exit": 0,
+    "native_verdict": "accepted",
+    "native_errors": [],
+    "audit_nonce": "OMA_AUDIT_2f85c602191a5f9128fcd2584375022b",
+    "actual_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "staged_head": "048cd4d48da61a59cd574c73edafc95d9972a374",
+    "staged_parent": "8c63e18ba679f06c9395c9fe6d7a8a3d08d3799d",
+    "changed_paths": [
+      "proofs/mo-259626.lean"
+    ],
+    "compiler": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "conclusion": "The exact reviewed source passed the full official root check against the canonical pinned prerequisite. This review makes no claim about filing or merge status."
+  },
+  "finished_utc": "2026-12-04 19:32:15 UTC"
+}
