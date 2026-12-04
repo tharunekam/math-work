@@ -1,4 +1,5 @@
 import W18Counting
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Regularity and degree-excess budgets for C₄-free graphs

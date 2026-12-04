@@ -4,15 +4,15 @@
   "root_proved": false,
   "official_checker_accepted": false,
   "compiler_verified": false,
-  "reason": "Independent pinned-runtime CI reproduced the verified Counting module and its exact olean hash. Other modules failed their first check and remain unverified; the next snapshot fixes those diagnostics and adds Regularity/AllOrders. Root theorem unproved.",
+  "reason": "CI2 verified 38 declarations across Counting, Extension, Bridge, and the prior Defect snapshot. Regularity/Sidon/AllOrders fixes and the new nonregular commutator identity await CI3. Full Erd\u0151s552(ii) remains unproved.",
   "helper_files": {
     "W18Counting.lean": "6c5276fe3bf584e8e946e8f1040426219fe0fe7047cc68c92e540614ea4d257d",
-    "W18Regularity.lean": "79a6a1e10d124d22781e142614e58dc08c1207291d7f36e2b14553850b2e8ec6",
+    "W18Regularity.lean": "4fd722fb248c1bcbfa4016f228a37dca80bd9701f1bf33f41bb90550678c52c0",
     "W18Extension.lean": "4697f0bced0515bb7ef87e68356060083bfac89201374f0783214b025dcaeafa",
     "W18Bridge.lean": "7beed18ab122760e1749e94649287f8f5065152090dabf8922cffcd2ab7d1c29",
-    "W18Defect.lean": "0691f4ff6050bf008f393905a9917a46f86002db40f6516db080796272b74ef1",
-    "W18Sidon.lean": "84f528acd77eaf5b6eba8d2931a996f9905ad08dce929878c7f4121bcdae2e04",
-    "W18AllOrders.lean": "470f2feb5eaec89c05d07e7a3be29f3a006018de7794917a18480c861cb300a9"
+    "W18Defect.lean": "999ac0f72ff2e221d58f4607c89bd25b1264f6be84782b7c037387ba54400f70",
+    "W18Sidon.lean": "165c111bd565bd6d50941fff5181f8c2e7457b5854486b1e7441bd35678bc119",
+    "W18AllOrders.lean": "213d66700bfeb4662305325470c9cc1536a7bc0985ee1e4b89ea54deb6891667"
   },
   "raw_audit_sha256": "856304395a26bba9ee79c228201853b8587f78a8a91466777cfed3c97c1343ac",
   "verified_helpers": {
@@ -20,21 +20,61 @@
       "source_sha256": "6c5276fe3bf584e8e946e8f1040426219fe0fe7047cc68c92e540614ea4d257d",
       "declarations": 9,
       "exit_code": 0,
-      "receipt": "verification/counting-compile-06-receipt.json",
+      "receipt": "verification/ci-run2-helper-receipt.json",
       "allowed_axioms": [
-        "propext",
         "Classical.choice",
-        "Quot.sound"
+        "Quot.sound",
+        "propext"
       ],
-      "independent_ci_receipt": "verification/ci-run1-helper-receipt.json"
+      "source_commit": "9b0090db6273f81e21e8007d4bd7bfcd85387cdb",
+      "matches_current_source": true
+    },
+    "W18Extension.lean": {
+      "source_sha256": "4697f0bced0515bb7ef87e68356060083bfac89201374f0783214b025dcaeafa",
+      "declarations": 9,
+      "exit_code": 0,
+      "receipt": "verification/ci-run2-helper-receipt.json",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_commit": "9b0090db6273f81e21e8007d4bd7bfcd85387cdb",
+      "matches_current_source": true
+    },
+    "W18Bridge.lean": {
+      "source_sha256": "7beed18ab122760e1749e94649287f8f5065152090dabf8922cffcd2ab7d1c29",
+      "declarations": 12,
+      "exit_code": 0,
+      "receipt": "verification/ci-run2-helper-receipt.json",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_commit": "9b0090db6273f81e21e8007d4bd7bfcd85387cdb",
+      "matches_current_source": true
+    },
+    "W18Defect.lean": {
+      "source_sha256": "0691f4ff6050bf008f393905a9917a46f86002db40f6516db080796272b74ef1",
+      "declarations": 8,
+      "exit_code": 0,
+      "receipt": "verification/ci-run2-helper-receipt.json",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_commit": "9b0090db6273f81e21e8007d4bd7bfcd85387cdb",
+      "matches_current_source": false
     }
   },
-  "updated_at_utc": "2026-12-04T06:44:31.826133+00:00",
+  "updated_at_utc": "2026-12-04T06:49:47.082034+00:00",
   "remote_verification": {
     "workflow": ".github/workflows/w18-erdos552-helper-check.yml",
-    "latest_completed_run": "https://github.com/tharunekam/math-work/actions/runs/47282905359",
-    "status": "FAILED_WITH_PARTIAL_VERIFICATION",
-    "next_snapshot": "compiler fixes and two new supporting modules",
+    "latest_completed_run": "https://github.com/tharunekam/math-work/actions/runs/47283732431",
+    "status": "FAILED_WITH_FOUR_VERIFIED_MODULES",
+    "next_snapshot": "remaining API fixes and nonregular commutator",
     "root_proved": false
   }
 }

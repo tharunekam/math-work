@@ -113,6 +113,38 @@ theorem local_excess_identity
 #print axioms local_defect_degree
 #print axioms local_excess_identity
 
+/-- The failure of the adjacency and defect matrices to commute is controlled
+exactly by degree differences at nonadjacent vertex pairs. -/
+theorem commutator_entry
+    (hcodeg : ∀ v w : V, v ≠ w → Fintype.card (G.commonNeighbors v w) ≤ 1)
+    (v w : V) :
+    (G.adjMatrix ℤ * (defectGraph G).adjMatrix ℤ -
+      (defectGraph G).adjMatrix ℤ * G.adjMatrix ℤ) v w =
+        ((G.degree v : ℤ) - G.degree w) * (1 - G.adjMatrix ℤ v w) := by
+  let A := G.adjMatrix ℤ
+  let E := (defectGraph G).adjMatrix ℤ
+  let D : Matrix V V ℤ := Matrix.diagonal (fun u => (G.degree u : ℤ) - 1)
+  let J : Matrix V V ℤ := Matrix.of (fun _ _ => 1)
+  have he : E = D + J - A * A := by
+    have hi := square_add_defect G hcodeg
+    change A * A + E = D + J at hi
+    exact eq_sub_of_add_eq' hi
+  have had : (A * D) v w = A v w * ((G.degree w : ℤ) - 1) := by
+    simp [D, Matrix.mul_diagonal]
+  have hda : (D * A) v w = ((G.degree v : ℤ) - 1) * A v w := by
+    simp [D, Matrix.diagonal_mul]
+  have haj : (A * J) v w = (G.degree v : ℤ) := by simp [A, J]
+  have hja : (J * A) v w = (G.degree w : ℤ) := by simp [A, J]
+  change (A * E - E * A) v w =
+    ((G.degree v : ℤ) - G.degree w) * (1 - A v w)
+  rw [he]
+  simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul,
+    Matrix.mul_assoc, Matrix.sub_apply, Matrix.add_apply]
+  rw [had, hda, haj, hja]
+  ring
+
+#print axioms commutator_entry
+
 /-- The row degree of the defect graph, for a regular input graph. -/
 theorem regular_defect_degree
     (hcodeg : ∀ v w : V, v ≠ w → Fintype.card (G.commonNeighbors v w) ≤ 1)

@@ -41,7 +41,7 @@ theorem sumGraph_common_neighbor_unique (A : Finset Γ) (hA : IsSidon (A : Set �
     (hax : (sumGraph A).Adj a x) (hbx : (sumGraph A).Adj b x)
     (hay : (sumGraph A).Adj a y) (hby : (sumGraph A).Adj b y) : x = y := by
   have hsum : (a + x) + (b + y) = (a + y) + (b + x) := by
-    simp only [add_assoc, add_left_comm, add_comm]
+    simp only [add_left_comm, add_comm]
   rcases hA (a + x) hax.2 (a + y) hay.2
       (b + y) hby.2 (b + x) hbx.2 hsum with h | h
   · exact add_left_cancel h.1
@@ -74,12 +74,12 @@ theorem neighborFinset_sumGraph (A : Finset Γ) (x : Γ) :
   constructor
   · rintro ⟨hxy, hsum⟩
     refine ⟨hxy.symm, x + y, hsum, ?_⟩
-    simp [add_comm]
+    simp
   · rintro ⟨hyx, a, ha, heq⟩
     refine ⟨hyx.symm, ?_⟩
     have hsum : x + y = a := by
       rw [← heq]
-      simp [add_comm]
+      simp
     rwa [hsum]
 
 /-- The degree is exact: one edge is removed precisely when the doubled
@@ -104,7 +104,8 @@ theorem degree_sumGraph (A : Finset Γ) (x : Γ) :
     · intro hx
       exact Finset.mem_image.mpr ⟨x + x, hx, by simp⟩
   rw [← card_neighborFinset_eq_degree, neighborFinset_sumGraph,
-    Finset.card_erase_eq_ite, hmem, Finset.card_image_of_injective _ hinj]
+    Finset.card_erase_eq_ite]
+  simp only [hmem, Finset.card_image_of_injective _ hinj]
 
 /-- Removing loops loses at most one of the `|A|` possible neighbors. -/
 theorem card_pred_le_degree (A : Finset Γ) (x : Γ) :
@@ -153,8 +154,7 @@ theorem uniform_sidon_nat_lower (n : ℕ) (hn : N₀ ≤ n)
   have hd : d ≤ (A N).card - 1 := by dsimp [d]; omega
   have hbound : Fintype.card (Δ N) ≤ n + ((A N).card - 1) := by
     rw [hcard N hN]
-    dsimp [N]
-    omega
+    exact Nat.add_le_add_left hd n
   have hRamsey := lt_c4_star_ramsey_of_sidon (A N) (hSidon N hN) n hbound
   rw [hcard N hN] at hRamsey
   exact hRamsey

@@ -25,3 +25,11 @@ Source: https://arxiv.org/abs/1912.00986 .
 ## Relation to the original target
 
 The desired saving c corresponds to degrees near sqrt(n)-c on N=n+d vertices; r is then on the order of (2c+2)d. Classifying a fixed small defect degree, or proving a one-unit Ramsey improvement at infinitely many n, does not establish the unbounded saving demanded in Erdos552(ii).
+
+## Exact nonregular commutation identity
+
+Writing D=diag(deg(v)-1), the identity E=D+J-A² gives
+
+(AE-EA)(v,w)=(deg(v)-deg(w))(1-A(v,w)).
+
+Indeed, (AJ-JA)(v,w)=deg(v)-deg(w), and (AD-DA)(v,w)=A(v,w)(deg(w)-deg(v)); the cubic terms cancel. Consequently adjacency and defect commute entrywise at every adjacent vertex pair, even without regularity. For nonadjacent pairs, their failure to commute is exactly the degree difference. This preserves a structural constraint lost by replacing all degrees with the minimum. Candidate declaration: `W18Defect.commutator_entry`; the added declaration remains unverified until the next CI pass. The preceding eight Defect declarations passed CI2.

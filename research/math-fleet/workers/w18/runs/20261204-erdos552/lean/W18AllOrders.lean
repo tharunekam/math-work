@@ -15,7 +15,7 @@ namespace W18AllOrders
 
 open SimpleGraph Finset
 
-abbrev c4StarRamsey (n : ℕ) : ℕ :=
+noncomputable abbrev c4StarRamsey (n : ℕ) : ℕ :=
   graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 1) (Fin n))
 
 /-- A graph of exactly the specified order, with a fixed natural-number loss
@@ -40,7 +40,7 @@ theorem uniform_graph_nat_lower (c N₀ : ℕ)
   let N := n + d
   have hnN : n ≤ N := by dsimp [N]; omega
   obtain ⟨G, hdec, hC4, hdeg⟩ := hfamily N (hn.trans hnN)
-  letI : DecidableRel G.Adj := hdec
+  let _ : DecidableRel G.Adj := hdec
   apply W18Bridge.lt_c4_star_ramsey_of_min_degree G hC4
   intro v
   have hm : Nat.sqrt n - c ≤ Nat.sqrt N - c :=
@@ -128,7 +128,8 @@ theorem uniform_graphs_of_eventual_lower (C : ℝ) (M : ℕ)
     omega
   have hrootR : (m : ℝ) ≤ Real.sqrt n + 1 := by
     have hp : (m : ℝ) ≤ (Nat.sqrt n : ℝ) + 1 := by exact_mod_cast hroot
-    exact hp.trans (add_le_add_right Real.nat_sqrt_le_real_sqrt 1)
+    have hs := Real.nat_sqrt_le_real_sqrt (a := n)
+    linarith
   have hn_eq : n + m = N + K + 2 := by dsimp [n]; omega
   have hn_eqR : (n : ℝ) + (m : ℝ) = (N : ℝ) + (K : ℝ) + 2 := by
     exact_mod_cast hn_eq
@@ -139,7 +140,7 @@ theorem uniform_graphs_of_eventual_lower (C : ℝ) (M : ℕ)
   have hR : N < c4StarRamsey n := by exact_mod_cast hRreal
   obtain ⟨G, hdec, hC4, hdeg⟩ :=
     (W18Bridge.lt_c4_star_ramsey_iff_witness n N).mp hR
-  letI : DecidableRel G.Adj := hdec
+  let _ : DecidableRel G.Adj := hdec
   refine ⟨G, hdec, hC4, ?_⟩
   intro v
   have hv := hdeg v
