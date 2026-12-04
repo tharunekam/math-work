@@ -657,7 +657,6 @@ theorem ray_profile_fits (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
   rcases hr with ⟨h11,hhi,h4,h7,h8,h9,h13⟩
   have hpj : profile (Sum.inr 3) = 187 := rfl
   rw [hpj]
-  norm_num
   intro v hv
   have hwv := hw v
   rcases v with i | i
