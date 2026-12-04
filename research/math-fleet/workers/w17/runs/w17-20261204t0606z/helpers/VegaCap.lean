@@ -30,6 +30,75 @@ theorem univ_eq : (Finset.univ : Finset V) =
      Sum.inr 4, Sum.inr 5, Sum.inr 6, Sum.inr 7} := by
   decide
 
+theorem sum_V (f : V → ℝ) :
+    (∑ z, f z) =
+      f (Sum.inl 0) +
+      f (Sum.inl 1) +
+      f (Sum.inl 2) +
+      f (Sum.inl 3) +
+      f (Sum.inl 4) +
+      f (Sum.inl 5) +
+      f (Sum.inl 6) +
+      f (Sum.inl 7) +
+      f (Sum.inr 0) +
+      f (Sum.inr 1) +
+      f (Sum.inr 2) +
+      f (Sum.inr 3) +
+      f (Sum.inr 4) +
+      f (Sum.inr 5) +
+      f (Sum.inr 6) +
+      f (Sum.inr 7) := by
+  norm_num [univ_eq, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem Q_expansion (f : V → ℝ) :
+    Q f = 2 * (
+      f (Sum.inl 0) * f (Sum.inl 3) +
+      f (Sum.inl 0) * f (Sum.inl 4) +
+      f (Sum.inl 0) * f (Sum.inl 5) +
+      f (Sum.inl 0) * f (Sum.inr 0) +
+      f (Sum.inl 0) * f (Sum.inr 3) +
+      f (Sum.inl 1) * f (Sum.inl 4) +
+      f (Sum.inl 1) * f (Sum.inl 5) +
+      f (Sum.inl 1) * f (Sum.inl 6) +
+      f (Sum.inl 1) * f (Sum.inr 0) +
+      f (Sum.inl 1) * f (Sum.inr 3) +
+      f (Sum.inl 2) * f (Sum.inl 5) +
+      f (Sum.inl 2) * f (Sum.inl 6) +
+      f (Sum.inl 2) * f (Sum.inl 7) +
+      f (Sum.inl 2) * f (Sum.inr 0) +
+      f (Sum.inl 2) * f (Sum.inr 3) +
+      f (Sum.inl 3) * f (Sum.inl 6) +
+      f (Sum.inl 3) * f (Sum.inl 7) +
+      f (Sum.inl 3) * f (Sum.inr 1) +
+      f (Sum.inl 3) * f (Sum.inr 4) +
+      f (Sum.inl 4) * f (Sum.inl 7) +
+      f (Sum.inl 4) * f (Sum.inr 1) +
+      f (Sum.inl 4) * f (Sum.inr 4) +
+      f (Sum.inl 5) * f (Sum.inr 1) +
+      f (Sum.inl 5) * f (Sum.inr 4) +
+      f (Sum.inl 6) * f (Sum.inr 2) +
+      f (Sum.inl 6) * f (Sum.inr 5) +
+      f (Sum.inl 7) * f (Sum.inr 2) +
+      f (Sum.inl 7) * f (Sum.inr 5) +
+      f (Sum.inr 0) * f (Sum.inr 1) +
+      f (Sum.inr 0) * f (Sum.inr 5) +
+      f (Sum.inr 0) * f (Sum.inr 6) +
+      f (Sum.inr 1) * f (Sum.inr 2) +
+      f (Sum.inr 1) * f (Sum.inr 7) +
+      f (Sum.inr 2) * f (Sum.inr 3) +
+      f (Sum.inr 2) * f (Sum.inr 6) +
+      f (Sum.inr 3) * f (Sum.inr 4) +
+      f (Sum.inr 3) * f (Sum.inr 7) +
+      f (Sum.inr 4) * f (Sum.inr 5) +
+      f (Sum.inr 4) * f (Sum.inr 6) +
+      f (Sum.inr 5) * f (Sum.inr 7) +
+      f (Sum.inr 6) * f (Sum.inr 7)) := by
+  classical
+  simp only [Q, sum_V]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
 def maskI : Finset V :=
   {Sum.inl 3, Sum.inl 4, Sum.inl 5, Sum.inl 6, Sum.inl 7,
    Sum.inr 0, Sum.inr 3, Sum.inr 6}
@@ -114,7 +183,8 @@ theorem upper_I_5 (M r : ℝ) :
     Q (upper maskI (Sum.inr 5) M r) +
       Q (upperComplement maskI (Sum.inr 5) M r) =
         16 * M ^ 2 + 2 * M * r := by
-  norm_num [Q, univ_eq, upper, upperComplement, maskI, adj,
+  simp only [Q_expansion]
+  norm_num [upper, upperComplement, maskI,
     Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 set_option maxRecDepth 10000 in
@@ -123,7 +193,8 @@ theorem upper_I_7 (M r : ℝ) :
     Q (upper maskI (Sum.inr 7) M r) +
       Q (upperComplement maskI (Sum.inr 7) M r) =
         16 * M ^ 2 := by
-  norm_num [Q, univ_eq, upper, upperComplement, maskI, adj,
+  simp only [Q_expansion]
+  norm_num [upper, upperComplement, maskI,
     Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 set_option maxRecDepth 10000 in
@@ -132,7 +203,8 @@ theorem upper_J_3 (M r : ℝ) :
     Q (upper maskJ (Sum.inl 3) M r) +
       Q (upperComplement maskJ (Sum.inl 3) M r) =
         16 * M ^ 2 + 2 * M * r := by
-  norm_num [Q, univ_eq, upper, upperComplement, maskJ, adj,
+  simp only [Q_expansion]
+  norm_num [upper, upperComplement, maskJ,
     Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 set_option maxRecDepth 10000 in
@@ -141,7 +213,8 @@ theorem upper_J_7 (M r : ℝ) :
     Q (upper maskJ (Sum.inl 7) M r) +
       Q (upperComplement maskJ (Sum.inl 7) M r) =
         16 * M ^ 2 + 2 * M * r := by
-  norm_num [Q, univ_eq, upper, upperComplement, maskJ, adj,
+  simp only [Q_expansion]
+  norm_num [upper, upperComplement, maskJ,
     Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 theorem small_cap_pair (w : V → ℝ)
@@ -238,8 +311,10 @@ namespace MathFleetVegaCap
 
 def regularNat (z : V) : ℕ :=
   match z with
-  | Sum.inl p => ![1, 3, 3, 3, 3, 1, 3, 3] p
-  | Sum.inr p => ![7, 7, 6, 7, 7, 6, 1, 1] p
+  | Sum.inl p => if p.val = 0 ∨ p.val = 5 then 1 else 3
+  | Sum.inr t =>
+    if t.val = 6 ∨ t.val = 7 then 1
+    else if t.val = 2 ∨ t.val = 5 then 6 else 7
 
 noncomputable def regularCap (z : V) : ℝ :=
   (regularNat z : ℝ) / 61
@@ -293,7 +368,8 @@ theorem regular_upper (r : ℝ) :
     Q (fill regularCap regularMask (Sum.inr 5) r) +
       Q (fun z => regularCap z - fill regularCap regularMask (Sum.inr 5) r z) =
         336 / 61 ^ 2 - (14 / 61) * r := by
-  norm_num [Q, fill, regularCap, regularNat, regularMask, adj, univ_eq,
+  simp only [Q_expansion]
+  norm_num [fill, regularCap, regularNat, regularMask,
     Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 theorem regular_cap_pair (w : V → ℝ)
@@ -305,13 +381,18 @@ theorem regular_cap_pair (w : V → ℝ)
       25 * (Q (choose w S j) + Q (fun z => w z - choose w S j z)) < 2 := by
   have hj : (Sum.inr 5 : V) ∉ regularMask := by decide
   have hbase : (∑ z ∈ regularMask, regularCap z) = 27 / 61 := by
-    norm_num [regularMask, regularCap, regularNat,
-      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff]
+    have hn : (∑ z ∈ regularMask, regularNat z) = 27 := by decide
+    have hr : (∑ z ∈ regularMask, (regularNat z : ℝ)) = 27 := by exact_mod_cast hn
+    change (∑ z ∈ regularMask, (regularNat z : ℝ) / 61) = 27 / 61
+    rw [← Finset.sum_div, hr]
   have htotalcap : (∑ z, regularCap z) = 62 / 61 := by
-    norm_num [regularCap, regularNat, univ_eq,
-      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff]
+    have hn : (∑ z, regularNat z) = 62 := by decide
+    have hr : (∑ z, (regularNat z : ℝ)) = 62 := by exact_mod_cast hn
+    change (∑ z, (regularNat z : ℝ) / 61) = 62 / 61
+    rw [← Finset.sum_div, hr]
   have hpivotcap : regularCap (Sum.inr 5) = 6 / 61 := by
-    norm_num [regularCap, regularNat]
+    have hn : regularNat (Sum.inr 5) = 6 := by decide
+    simp [regularCap, hn]
   have hrestcap :
       (∑ z ∈ (insert (Sum.inr 5) regularMask)ᶜ, regularCap z) = 29 / 61 := by
     have h := Finset.sum_compl_add_sum (insert (Sum.inr 5) regularMask) regularCap

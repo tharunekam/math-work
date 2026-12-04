@@ -109,3 +109,220 @@ theorem exists_independent_ge
   · simpa only [Finset.sum_filter] using hv
 
 end MathFleetVegaStructure
+
+namespace MathFleetVegaStructure
+
+abbrev L (i : Fin 8) : V := Sum.inl i
+abbrev R (i : Fin 8) : V := Sum.inr i
+
+theorem univ_eq : (Finset.univ : Finset V) =
+    {L 0, L 1, L 2, L 3, L 4, L 5, L 6, L 7,
+     R 0, R 1, R 2, R 3, R 4, R 5, R 6, R 7} := by decide
+
+noncomputable def degree (w : V → ℝ) (v : V) : ℝ :=
+  ∑ z : V, if adj v z then w z else 0
+noncomputable def mass (w : V → ℝ) (I : Finset V) : ℝ := ∑ z ∈ I, w z
+
+def base0 : Finset V := {L 3, L 4, L 5, R 0, R 3}
+def base5 : Finset V := {L 0, L 1, L 2, R 1, R 4}
+
+set_option maxHeartbeats 2000000 in
+theorem degree_cell_bounds
+    (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1)
+    (hd : ∀ v : V, degree w v ≤ 61 / 180) :
+    (1 / 3 ≤ mass w base0 ∨ 1 / 3 ≤ mass w base5) ∧
+    mass w base0 ≤ 61 / 180 ∧ mass w base5 ≤ 61 / 180 ∧
+    w (R 0) ≤ 7 / 60 ∧ w (R 1) ≤ 7 / 60 ∧
+    w (R 3) ≤ 7 / 60 ∧ w (R 4) ≤ 7 / 60 ∧
+    4 / 45 ≤ w (R 2) ∧ 4 / 45 ≤ w (R 5) := by
+  have h0 := hd (L 0)
+  have h1 := hd (L 1)
+  have h2 := hd (L 2)
+  have h3 := hd (L 3)
+  have h4 := hd (L 4)
+  have h5 := hd (L 5)
+  have h6 := hd (L 6)
+  have h7 := hd (L 7)
+  have h8 := hd (R 0)
+  have h9 := hd (R 1)
+  have h10 := hd (R 2)
+  have h11 := hd (R 3)
+  have h12 := hd (R 4)
+  have h13 := hd (R 5)
+  have h14 := hd (R 6)
+  have h15 := hd (R 7)
+  norm_num [degree, L, R, adj, univ_eq,
+    Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at
+    h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  norm_num [univ_eq, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at hw_sum
+  have hsum05 : 2 / 3 ≤ mass w base0 + mass w base5 := by
+    norm_num [mass, base0, base5, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+    linarith only [hw_sum, h1, h2, h3, h4, h6, h7,
+      h8, h9, h10, h11, h12, h13, h14, h15]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · by_cases h : 1 / 3 ≤ mass w base0
+    · exact Or.inl h
+    · exact Or.inr (by linarith)
+  · norm_num [mass, base0, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+    linarith only [h0]
+  · norm_num [mass, base5, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+    linarith only [h5]
+  · dsimp [R]
+    linarith only [hw_sum, h0, h1, h2, h3, h4, h6, h7,
+      h8, h9, h10, h11, h12, h13, h14]
+  · dsimp [R]
+    linarith only [hw_sum, h1, h2, h3, h4, h5, h6, h7,
+      h8, h9, h10, h11, h12, h13, h15]
+  · dsimp [R]
+    linarith only [hw_sum, h0, h1, h2, h3, h4, h6, h7,
+      h8, h9, h10, h11, h12, h13, h15]
+  · dsimp [R]
+    linarith only [hw_sum, h1, h2, h3, h4, h5, h6, h7,
+      h8, h9, h10, h11, h12, h13, h14]
+  · dsimp [R]
+    linarith only [hw_sum, h0, h1, h2, h3, h4, h5, h6, h7,
+      h8, h9, h10, h11, h12, h13, h15]
+  · dsimp [R]
+    linarith only [hw_sum, h0, h1, h2, h3, h4, h5, h6, h7,
+      h8, h9, h10, h11, h12, h13, h14]
+
+noncomputable def Q (f : V → ℝ) : ℝ :=
+  ∑ x : V, ∑ y : V, if adj x y then f x * f y else 0
+
+theorem sum_V (f : V → ℝ) :
+    (∑ z, f z) =
+      f (Sum.inl 0) +
+      f (Sum.inl 1) +
+      f (Sum.inl 2) +
+      f (Sum.inl 3) +
+      f (Sum.inl 4) +
+      f (Sum.inl 5) +
+      f (Sum.inl 6) +
+      f (Sum.inl 7) +
+      f (Sum.inr 0) +
+      f (Sum.inr 1) +
+      f (Sum.inr 2) +
+      f (Sum.inr 3) +
+      f (Sum.inr 4) +
+      f (Sum.inr 5) +
+      f (Sum.inr 6) +
+      f (Sum.inr 7) := by
+  norm_num [univ_eq, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem Q_expansion (f : V → ℝ) :
+    Q f = 2 * (
+      f (Sum.inl 0) * f (Sum.inl 3) +
+      f (Sum.inl 0) * f (Sum.inl 4) +
+      f (Sum.inl 0) * f (Sum.inl 5) +
+      f (Sum.inl 0) * f (Sum.inr 0) +
+      f (Sum.inl 0) * f (Sum.inr 3) +
+      f (Sum.inl 1) * f (Sum.inl 4) +
+      f (Sum.inl 1) * f (Sum.inl 5) +
+      f (Sum.inl 1) * f (Sum.inl 6) +
+      f (Sum.inl 1) * f (Sum.inr 0) +
+      f (Sum.inl 1) * f (Sum.inr 3) +
+      f (Sum.inl 2) * f (Sum.inl 5) +
+      f (Sum.inl 2) * f (Sum.inl 6) +
+      f (Sum.inl 2) * f (Sum.inl 7) +
+      f (Sum.inl 2) * f (Sum.inr 0) +
+      f (Sum.inl 2) * f (Sum.inr 3) +
+      f (Sum.inl 3) * f (Sum.inl 6) +
+      f (Sum.inl 3) * f (Sum.inl 7) +
+      f (Sum.inl 3) * f (Sum.inr 1) +
+      f (Sum.inl 3) * f (Sum.inr 4) +
+      f (Sum.inl 4) * f (Sum.inl 7) +
+      f (Sum.inl 4) * f (Sum.inr 1) +
+      f (Sum.inl 4) * f (Sum.inr 4) +
+      f (Sum.inl 5) * f (Sum.inr 1) +
+      f (Sum.inl 5) * f (Sum.inr 4) +
+      f (Sum.inl 6) * f (Sum.inr 2) +
+      f (Sum.inl 6) * f (Sum.inr 5) +
+      f (Sum.inl 7) * f (Sum.inr 2) +
+      f (Sum.inl 7) * f (Sum.inr 5) +
+      f (Sum.inr 0) * f (Sum.inr 1) +
+      f (Sum.inr 0) * f (Sum.inr 5) +
+      f (Sum.inr 0) * f (Sum.inr 6) +
+      f (Sum.inr 1) * f (Sum.inr 2) +
+      f (Sum.inr 1) * f (Sum.inr 7) +
+      f (Sum.inr 2) * f (Sum.inr 3) +
+      f (Sum.inr 2) * f (Sum.inr 6) +
+      f (Sum.inr 3) * f (Sum.inr 4) +
+      f (Sum.inr 3) * f (Sum.inr 7) +
+      f (Sum.inr 4) * f (Sum.inr 5) +
+      f (Sum.inr 4) * f (Sum.inr 6) +
+      f (Sum.inr 5) * f (Sum.inr 7) +
+      f (Sum.inr 6) * f (Sum.inr 7)) := by
+  classical
+  simp only [Q, sum_V]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+noncomputable def choose (w : V → ℝ) (I : Finset V) (j : V) : V → ℝ :=
+  fun z => if z ∈ I then w z else if z = j then 1 / 2 - mass w I else 0
+
+theorem two_slot_sparse
+    (w : V → ℝ) (I : Finset V) (u v : V) (p q : ℝ)
+    (hu : u ∉ I) (hv : v ∉ I) (hvu : v ≠ u)
+    (hmlo : 1 / 3 ≤ mass w I) (hmhi : mass w I ≤ 61 / 180)
+    (hcu : 4 / 45 ≤ w u) (hcv : 4 / 45 ≤ w v)
+    (hp : p ≤ 7 / 60) (hq : q ≤ 7 / 60)
+    (hE1 : Q (choose w I u) = 2 * (1 / 2 - mass w I) * p)
+    (hE2 : Q (choose w (insert u I) v) =
+      2 * (w u * p + (1 / 2 - mass w I - w u) * q)) :
+    ∃ (J : Finset V) (j : V), j ∉ J ∧
+      mass w J ≤ 1 / 2 ∧ 1 / 2 - mass w J ≤ w j ∧
+      25 * Q (choose w J j) ≤ 1 := by
+  have hd0 : 0 ≤ 1 / 2 - mass w I := by linarith only [hmhi]
+  have hdmax : 1 / 2 - mass w I ≤ 1 / 6 := by linarith only [hmlo]
+  by_cases h : 1 / 2 - mass w I ≤ w u
+  · refine ⟨I, u, hu, ?_, h, ?_⟩
+    · linarith only [hmhi]
+    · rw [hE1]
+      have ht := mul_le_mul_of_nonneg_left hp hd0
+      nlinarith only [ht, hdmax]
+  · have hlt : w u < 1 / 2 - mass w I := lt_of_not_ge h
+    have hres : 0 ≤ 1 / 2 - mass w I - w u := sub_nonneg.mpr (le_of_lt hlt)
+    have hmass : mass w (insert u I) = w u + mass w I := by
+      simp [mass, hu]
+    have hv' : v ∉ insert u I := by simp [hvu, hv]
+    refine ⟨insert u I, v, hv', ?_, ?_, ?_⟩
+    · rw [hmass]
+      linarith only [hres]
+    · rw [hmass]
+      linarith only [hdmax, hcu, hcv]
+    · rw [hE2]
+      have hwu : 0 ≤ w u := by linarith only [hcu]
+      have ht1 := mul_le_mul_of_nonneg_left hp hwu
+      have ht2 := mul_le_mul_of_nonneg_left hq hres
+      nlinarith only [ht1, ht2, hdmax]
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 4000000 in
+theorem degree_cell_sparse_mask
+    (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1)
+    (hd : ∀ v : V, degree w v ≤ 61 / 180) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      mass w I ≤ 1 / 2 ∧ 1 / 2 - mass w I ≤ w j ∧
+      25 * Q (choose w I j) ≤ 1 := by
+  rcases degree_cell_bounds w hw_sum hd with
+    ⟨hc, hm0, hm5, hp0, hp1, hp3, hp4, hcap2, hcap5⟩
+  rcases hc with h0 | h5
+  · apply two_slot_sparse w base0 (R 2) (R 5) (w (R 3)) (w (R 0))
+      (by decide) (by decide) (by decide) h0 hm0 hcap2 hcap5 hp3 hp0
+    · simp only [Q_expansion]
+      norm_num [choose, mass, base0, L, R,
+        Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+    · simp only [Q_expansion]
+      norm_num [choose, mass, base0, L, R,
+        Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+  · apply two_slot_sparse w base5 (R 2) (R 5) (w (R 1)) (w (R 4))
+      (by decide) (by decide) (by decide) h5 hm5 hcap2 hcap5 hp1 hp4
+    · simp only [Q_expansion]
+      norm_num [choose, mass, base5, L, R,
+        Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+    · simp only [Q_expansion]
+      norm_num [choose, mass, base5, L, R,
+        Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+end MathFleetVegaStructure
