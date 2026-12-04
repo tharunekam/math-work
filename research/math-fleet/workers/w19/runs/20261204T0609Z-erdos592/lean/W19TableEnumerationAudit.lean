@@ -1,0 +1,6 @@
+import W19TableEnumeration
+#print axioms W19TableEnumeration.compositions_sound
+#print axioms W19TableEnumeration.compositions_complete
+#print axioms W19TableEnumeration.group_lengths
+#print axioms W19TableEnumeration.complete
+#print axioms W19TableEnumeration.counts_through_four

@@ -1,0 +1,3593 @@
+{
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47318763436",
+  "run_id": 47318763436,
+  "job_id": 144992513579,
+  "result": "success",
+  "artifact": {
+    "id": 15832551309,
+    "name": "erdos592-worker-0886e1aa155f40388baff9305060e9645a1e235a-1",
+    "size_in_bytes": 50412,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15832551309",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15832551309/zip",
+    "expired": false,
+    "created_at": "2026-12-04T10:47:37Z",
+    "expires_at": "2027-01-03T10:47:35Z",
+    "updated_at": "2026-12-04T10:47:37Z",
+    "digest": "sha256:d47dfd35f96615547cc146004a7c4fdd484a25a3bb3d0ae093bbb488014a7452",
+    "workflow_run": {
+      "id": 47318763436,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w19",
+      "head_sha": "0886e1aa155f40388baff9305060e9645a1e235a"
+    }
+  },
+  "native_receipt": {
+    "status": "PASS",
+    "scope": "worker helper roots",
+    "official_target_check": false,
+    "started_at": "2026-12-04T10:46:12.946543+00:00",
+    "pins": {
+      "lean_toolchain": "leanprover/lean4:v4.33.1",
+      "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "commands": [
+      {
+        "label": "lake-prefix",
+        "command": [
+          "/home/runner/.elan/bin/lake",
+          "env",
+          "lean",
+          "--print-prefix"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "started_at": "2026-12-04T10:46:12.949234+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:13.592904+00:00",
+        "stdout": {
+          "path": "logs/000-lake-prefix.stdout",
+          "sha256": "a5ef6a5b6239a92a876978fe2be6b2730670e5f629122d14381a699fda807a18",
+          "bytes": 58
+        },
+        "stderr": {
+          "path": "logs/000-lake-prefix.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "lean-version",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "--version"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "started_at": "2026-12-04T10:46:13.593396+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:13.621088+00:00",
+        "stdout": {
+          "path": "logs/001-lean-version.stdout",
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+          "bytes": 106
+        },
+        "stderr": {
+          "path": "logs/001-lean-version.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "lake-prerequisites",
+        "command": [
+          "/home/runner/.elan/bin/lake",
+          "build",
+          "+FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph:olean",
+          "+Mathlib.Algebra.BigOperators.Group.Finset.Basic:olean",
+          "+Mathlib.Algebra.BigOperators.Intervals:olean",
+          "+Mathlib.Algebra.Order.BigOperators.Group.Finset:olean",
+          "+Mathlib.Data.Fin.Basic:olean",
+          "+Mathlib.Data.Finite.Prod:olean",
+          "+Mathlib.Data.Finset.Interval:olean",
+          "+Mathlib.Data.Fintype.Pigeonhole:olean",
+          "+Mathlib.Data.List.Sort:olean",
+          "+Mathlib.Data.Nat.Find:olean",
+          "+Mathlib.Data.Nat.Nth:olean",
+          "+Mathlib.Data.Nat.Pairing:olean",
+          "+Mathlib.Data.Prod.Lex:olean",
+          "+Mathlib.Data.Set.Finite.Lattice:olean",
+          "+Mathlib.Data.Sigma.Order:olean",
+          "+Mathlib.Logic.Equiv.List:olean",
+          "+Mathlib.Order.Filter.AtTopBot.Basic:olean",
+          "+Mathlib.Order.Filter.Finite:olean",
+          "+Mathlib.Order.Filter.Ultrafilter.Basic:olean",
+          "+Mathlib.Order.Hom.Set:olean",
+          "+Mathlib.Order.ULift:olean",
+          "+Mathlib.SetTheory.Cardinal.Ordinal:olean",
+          "+Mathlib.SetTheory.Cardinal.ToNat:olean",
+          "+Mathlib.SetTheory.Ordinal.Arithmetic:olean",
+          "+Mathlib.SetTheory.Ordinal.CantorNormalForm:olean",
+          "+Mathlib.SetTheory.Ordinal.Principal:olean",
+          "+Mathlib.SetTheory.Ordinal.Rank:olean",
+          "+Mathlib.Tactic.Choose:olean",
+          "+Mathlib.Tactic.Contrapose:olean",
+          "+Mathlib.Tactic.NormNum:olean",
+          "+Mathlib.Tactic.Push:olean",
+          "+Mathlib.Tactic.SimpRw:olean",
+          "+Mathlib.Tactic.SplitIfs:olean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "started_at": "2026-12-04T10:46:13.737807+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:15.159096+00:00",
+        "stdout": {
+          "path": "logs/002-lake-prerequisites.stdout",
+          "sha256": "d4151da96e1d16bc220c3f39befd3b2ee638f0b6fe3ed548c40464d9eb2d7bd0",
+          "bytes": 131
+        },
+        "stderr": {
+          "path": "logs/002-lake-prerequisites.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "lake-path",
+        "command": [
+          "/home/runner/.elan/bin/lake",
+          "env",
+          "/usr/bin/python3",
+          "-I",
+          "-c",
+          "import os; print(os.environ['LEAN_PATH'])"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "started_at": "2026-12-04T10:46:15.160608+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:15.778782+00:00",
+        "stdout": {
+          "path": "logs/003-lake-path.stdout",
+          "sha256": "24005f31b85ec9517d184628b17b52c31e1b14f3deae825f8c9a3e38ff5b01a5",
+          "bytes": 945
+        },
+        "stderr": {
+          "path": "logs/003-lake-path.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19GamePrediction",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19GamePrediction.olean",
+          "W19GamePrediction.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:15.788684+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:16.973502+00:00",
+        "stdout": {
+          "path": "logs/004-W19GamePrediction.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/004-W19GamePrediction.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PlainFinish",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PlainFinish.olean",
+          "W19PlainFinish.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:16.976859+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:17.909092+00:00",
+        "stdout": {
+          "path": "logs/005-W19PlainFinish.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/005-W19PlainFinish.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FinishTransfer",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FinishTransfer.olean",
+          "W19FinishTransfer.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:17.913092+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:18.789374+00:00",
+        "stdout": {
+          "path": "logs/006-W19FinishTransfer.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/006-W19FinishTransfer.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19CursorTransfer",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19CursorTransfer.olean",
+          "W19CursorTransfer.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:18.796544+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:19.952706+00:00",
+        "stdout": {
+          "path": "logs/007-W19CursorTransfer.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/007-W19CursorTransfer.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19MarkedCuts",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19MarkedCuts.olean",
+          "W19MarkedCuts.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:19.957648+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:21.173681+00:00",
+        "stdout": {
+          "path": "logs/008-W19MarkedCuts.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/008-W19MarkedCuts.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ControlShape",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ControlShape.olean",
+          "W19ControlShape.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:21.178192+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:22.385392+00:00",
+        "stdout": {
+          "path": "logs/009-W19ControlShape.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/009-W19ControlShape.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ShapeCodec",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ShapeCodec.olean",
+          "W19ShapeCodec.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:22.388940+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:23.323141+00:00",
+        "stdout": {
+          "path": "logs/010-W19ShapeCodec.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/010-W19ShapeCodec.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19LateControlDigits",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19LateControlDigits.olean",
+          "W19LateControlDigits.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:23.333258+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:24.288289+00:00",
+        "stdout": {
+          "path": "logs/011-W19LateControlDigits.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/011-W19LateControlDigits.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PhysicalTrace",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PhysicalTrace.olean",
+          "W19PhysicalTrace.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:24.289846+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:25.765776+00:00",
+        "stdout": {
+          "path": "logs/012-W19PhysicalTrace.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/012-W19PhysicalTrace.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19WeaveTokens",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19WeaveTokens.olean",
+          "W19WeaveTokens.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:25.768122+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:27.029606+00:00",
+        "stdout": {
+          "path": "logs/013-W19WeaveTokens.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/013-W19WeaveTokens.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19RecordedChoice",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19RecordedChoice.olean",
+          "W19RecordedChoice.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:27.031735+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:27.870579+00:00",
+        "stdout": {
+          "path": "logs/014-W19RecordedChoice.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/014-W19RecordedChoice.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PredictedHeader",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PredictedHeader.olean",
+          "W19PredictedHeader.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:27.872187+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:28.778066+00:00",
+        "stdout": {
+          "path": "logs/015-W19PredictedHeader.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/015-W19PredictedHeader.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ScriptHeader",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ScriptHeader.olean",
+          "W19ScriptHeader.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:28.779742+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:29.568189+00:00",
+        "stdout": {
+          "path": "logs/016-W19ScriptHeader.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/016-W19ScriptHeader.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19MarkedTape",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19MarkedTape.olean",
+          "W19MarkedTape.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:29.569715+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:30.366196+00:00",
+        "stdout": {
+          "path": "logs/017-W19MarkedTape.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/017-W19MarkedTape.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ClockTraps",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ClockTraps.olean",
+          "W19ClockTraps.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:30.367697+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:31.202766+00:00",
+        "stdout": {
+          "path": "logs/018-W19ClockTraps.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/018-W19ClockTraps.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19LateTailReplay",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19LateTailReplay.olean",
+          "W19LateTailReplay.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:31.204431+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:32.179024+00:00",
+        "stdout": {
+          "path": "logs/019-W19LateTailReplay.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/019-W19LateTailReplay.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19RealRowTape",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19RealRowTape.olean",
+          "W19RealRowTape.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:32.180673+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:33.008337+00:00",
+        "stdout": {
+          "path": "logs/020-W19RealRowTape.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/020-W19RealRowTape.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19HeaderReadback",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19HeaderReadback.olean",
+          "W19HeaderReadback.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:33.009967+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:33.892607+00:00",
+        "stdout": {
+          "path": "logs/021-W19HeaderReadback.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/021-W19HeaderReadback.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19DormantTransfer",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19DormantTransfer.olean",
+          "W19DormantTransfer.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:33.894173+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:34.820038+00:00",
+        "stdout": {
+          "path": "logs/022-W19DormantTransfer.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/022-W19DormantTransfer.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19RememberedPlay",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19RememberedPlay.olean",
+          "W19RememberedPlay.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:34.821656+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:35.675142+00:00",
+        "stdout": {
+          "path": "logs/023-W19RememberedPlay.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/023-W19RememberedPlay.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19LiveCursorTail",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19LiveCursorTail.olean",
+          "W19LiveCursorTail.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:35.676802+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:36.515309+00:00",
+        "stdout": {
+          "path": "logs/024-W19LiveCursorTail.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/024-W19LiveCursorTail.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19LateBranchRules",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19LateBranchRules.olean",
+          "W19LateBranchRules.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:36.516857+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:37.405494+00:00",
+        "stdout": {
+          "path": "logs/025-W19LateBranchRules.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/025-W19LateBranchRules.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19LocalChoice",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19LocalChoice.olean",
+          "W19LocalChoice.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:37.407138+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:38.214184+00:00",
+        "stdout": {
+          "path": "logs/026-W19LocalChoice.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/026-W19LocalChoice.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19CausalCursor",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19CausalCursor.olean",
+          "W19CausalCursor.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:38.215842+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:39.746187+00:00",
+        "stdout": {
+          "path": "logs/027-W19CausalCursor.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/027-W19CausalCursor.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19LateCursorStack",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19LateCursorStack.olean",
+          "W19LateCursorStack.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:39.748590+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:40.748514+00:00",
+        "stdout": {
+          "path": "logs/028-W19LateCursorStack.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/028-W19LateCursorStack.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19RecordedOpening",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19RecordedOpening.olean",
+          "W19RecordedOpening.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:40.750248+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:41.507572+00:00",
+        "stdout": {
+          "path": "logs/029-W19RecordedOpening.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/029-W19RecordedOpening.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19RecordedRoute",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19RecordedRoute.olean",
+          "W19RecordedRoute.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:41.509250+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:42.361770+00:00",
+        "stdout": {
+          "path": "logs/030-W19RecordedRoute.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/030-W19RecordedRoute.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PrefixLive",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PrefixLive.olean",
+          "W19PrefixLive.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:42.363540+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:43.147002+00:00",
+        "stdout": {
+          "path": "logs/031-W19PrefixLive.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/031-W19PrefixLive.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FixedOpenings",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FixedOpenings.olean",
+          "W19FixedOpenings.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:43.148739+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:43.966170+00:00",
+        "stdout": {
+          "path": "logs/032-W19FixedOpenings.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/032-W19FixedOpenings.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19GlobalTurns",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19GlobalTurns.olean",
+          "W19GlobalTurns.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:43.967715+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:44.911331+00:00",
+        "stdout": {
+          "path": "logs/033-W19GlobalTurns.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/033-W19GlobalTurns.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FirstEight",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FirstEight.olean",
+          "W19FirstEight.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:44.913166+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:45.662789+00:00",
+        "stdout": {
+          "path": "logs/034-W19FirstEight.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/034-W19FirstEight.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19LateHeaderPlayback",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19LateHeaderPlayback.olean",
+          "W19LateHeaderPlayback.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:45.664457+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:48.108332+00:00",
+        "stdout": {
+          "path": "logs/035-W19LateHeaderPlayback.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/035-W19LateHeaderPlayback.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FinalGate",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FinalGate.olean",
+          "W19FinalGate.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:48.110198+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:48.866338+00:00",
+        "stdout": {
+          "path": "logs/036-W19FinalGate.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/036-W19FinalGate.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19CDiscloses",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19CDiscloses.olean",
+          "W19CDiscloses.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:48.868168+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:49.630867+00:00",
+        "stdout": {
+          "path": "logs/037-W19CDiscloses.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/037-W19CDiscloses.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19MixedOpenings",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19MixedOpenings.olean",
+          "W19MixedOpenings.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:49.632519+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:50.397233+00:00",
+        "stdout": {
+          "path": "logs/038-W19MixedOpenings.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/038-W19MixedOpenings.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19BDiscloses",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19BDiscloses.olean",
+          "W19BDiscloses.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:50.398847+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:51.114448+00:00",
+        "stdout": {
+          "path": "logs/039-W19BDiscloses.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/039-W19BDiscloses.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19CompletePrefix",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19CompletePrefix.olean",
+          "W19CompletePrefix.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:51.116120+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:51.958055+00:00",
+        "stdout": {
+          "path": "logs/040-W19CompletePrefix.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/040-W19CompletePrefix.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19StackSeam",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19StackSeam.olean",
+          "W19StackSeam.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:51.959828+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:52.749989+00:00",
+        "stdout": {
+          "path": "logs/041-W19StackSeam.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/041-W19StackSeam.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19IndependentLateReplay",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19IndependentLateReplay.olean",
+          "W19IndependentLateReplay.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:52.751730+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:53.507170+00:00",
+        "stdout": {
+          "path": "logs/042-W19IndependentLateReplay.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/042-W19IndependentLateReplay.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FamilyReduction",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FamilyReduction.olean",
+          "W19FamilyReduction.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:53.508885+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:54.364897+00:00",
+        "stdout": {
+          "path": "logs/043-W19FamilyReduction.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/043-W19FamilyReduction.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ExactChoices",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ExactChoices.olean",
+          "W19ExactChoices.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:54.366669+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:55.164148+00:00",
+        "stdout": {
+          "path": "logs/044-W19ExactChoices.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/044-W19ExactChoices.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FixedPairTurns",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FixedPairTurns.olean",
+          "W19FixedPairTurns.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:55.165906+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:56.177319+00:00",
+        "stdout": {
+          "path": "logs/045-W19FixedPairTurns.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/045-W19FixedPairTurns.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19EarlyFamilyFinish",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19EarlyFamilyFinish.olean",
+          "W19EarlyFamilyFinish.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:56.179161+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:56.961150+00:00",
+        "stdout": {
+          "path": "logs/046-W19EarlyFamilyFinish.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/046-W19EarlyFamilyFinish.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ExactFinish",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ExactFinish.olean",
+          "W19ExactFinish.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:56.963653+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:57.730305+00:00",
+        "stdout": {
+          "path": "logs/047-W19ExactFinish.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/047-W19ExactFinish.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ExactFinishAudit",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ExactFinishAudit.olean",
+          "W19ExactFinishAudit.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:57.732112+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:58.378769+00:00",
+        "stdout": {
+          "path": "logs/048-W19ExactFinishAudit.stdout",
+          "sha256": "be1ed6a3f4ed661d9b01d52677fafe2aa58951605d709eb7c5e78db7b91ce47e",
+          "bytes": 171
+        },
+        "stderr": {
+          "path": "logs/048-W19ExactFinishAudit.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19OrdinalCoreNarrow",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19OrdinalCoreNarrow.olean",
+          "W19OrdinalCoreNarrow.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:58.380562+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:46:59.367110+00:00",
+        "stdout": {
+          "path": "logs/049-W19OrdinalCoreNarrow.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/049-W19OrdinalCoreNarrow.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19OrdinalFrontier",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19OrdinalFrontier.olean",
+          "W19OrdinalFrontier.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:46:59.369029+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:00.690785+00:00",
+        "stdout": {
+          "path": "logs/050-W19OrdinalFrontier.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/050-W19OrdinalFrontier.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19SmallRamsey",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19SmallRamsey.olean",
+          "W19SmallRamsey.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:00.692662+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:01.569018+00:00",
+        "stdout": {
+          "path": "logs/051-W19SmallRamsey.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/051-W19SmallRamsey.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PrincipalPartition",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PrincipalPartition.olean",
+          "W19PrincipalPartition.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:01.570851+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:02.624864+00:00",
+        "stdout": {
+          "path": "logs/052-W19PrincipalPartition.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/052-W19PrincipalPartition.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19NeighborhoodPruning",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19NeighborhoodPruning.olean",
+          "W19NeighborhoodPruning.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:02.626811+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:03.610922+00:00",
+        "stdout": {
+          "path": "logs/053-W19NeighborhoodPruning.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/053-W19NeighborhoodPruning.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19NeighborhoodFusion",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19NeighborhoodFusion.olean",
+          "W19NeighborhoodFusion.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:03.612780+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:04.662809+00:00",
+        "stdout": {
+          "path": "logs/054-W19NeighborhoodFusion.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/054-W19NeighborhoodFusion.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19DiagonalSuborders",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19DiagonalSuborders.olean",
+          "W19DiagonalSuborders.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:04.664830+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:05.607357+00:00",
+        "stdout": {
+          "path": "logs/055-W19DiagonalSuborders.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/055-W19DiagonalSuborders.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PinningTransfer",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PinningTransfer.olean",
+          "W19PinningTransfer.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:05.609354+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:06.466863+00:00",
+        "stdout": {
+          "path": "logs/056-W19PinningTransfer.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/056-W19PinningTransfer.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PinningSquare",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PinningSquare.olean",
+          "W19PinningSquare.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:06.468875+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:07.741818+00:00",
+        "stdout": {
+          "path": "logs/057-W19PinningSquare.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/057-W19PinningSquare.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19SpeckerNegative",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19SpeckerNegative.olean",
+          "W19SpeckerNegative.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:07.743857+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:10.328988+00:00",
+        "stdout": {
+          "path": "logs/058-W19SpeckerNegative.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/058-W19SpeckerNegative.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PinningLimit",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PinningLimit.olean",
+          "W19PinningLimit.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:10.332646+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:11.909454+00:00",
+        "stdout": {
+          "path": "logs/059-W19PinningLimit.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/059-W19PinningLimit.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PinningSuccessor",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PinningSuccessor.olean",
+          "W19PinningSuccessor.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:11.911550+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:13.493390+00:00",
+        "stdout": {
+          "path": "logs/060-W19PinningSuccessor.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/060-W19PinningSuccessor.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FreedomBounds",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FreedomBounds.olean",
+          "W19FreedomBounds.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:13.495614+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:14.633369+00:00",
+        "stdout": {
+          "path": "logs/061-W19FreedomBounds.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/061-W19FreedomBounds.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FilterShadows",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FilterShadows.olean",
+          "W19FilterShadows.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:14.635379+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:15.478841+00:00",
+        "stdout": {
+          "path": "logs/062-W19FilterShadows.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/062-W19FilterShadows.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FilterTriangles",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FilterTriangles.olean",
+          "W19FilterTriangles.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:15.480943+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:16.261966+00:00",
+        "stdout": {
+          "path": "logs/063-W19FilterTriangles.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/063-W19FilterTriangles.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19OrdinalUltrafilter",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19OrdinalUltrafilter.olean",
+          "W19OrdinalUltrafilter.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:16.263908+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:17.190032+00:00",
+        "stdout": {
+          "path": "logs/064-W19OrdinalUltrafilter.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/064-W19OrdinalUltrafilter.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FilterThinning",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FilterThinning.olean",
+          "W19FilterThinning.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:17.191929+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:18.043223+00:00",
+        "stdout": {
+          "path": "logs/065-W19FilterThinning.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/065-W19FilterThinning.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19BlockAvoidance",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19BlockAvoidance.olean",
+          "W19BlockAvoidance.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:18.045265+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:19.047202+00:00",
+        "stdout": {
+          "path": "logs/066-W19BlockAvoidance.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/066-W19BlockAvoidance.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19UltrafilterDecisions",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19UltrafilterDecisions.olean",
+          "W19UltrafilterDecisions.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:19.049486+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:19.866253+00:00",
+        "stdout": {
+          "path": "logs/067-W19UltrafilterDecisions.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/067-W19UltrafilterDecisions.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19EventuallyBoundedRows",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19EventuallyBoundedRows.olean",
+          "W19EventuallyBoundedRows.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:19.868346+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:20.704087+00:00",
+        "stdout": {
+          "path": "logs/068-W19EventuallyBoundedRows.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/068-W19EventuallyBoundedRows.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19TwoPart1",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19TwoPart1.olean",
+          "W19TwoPart1.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:20.706131+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:23.069925+00:00",
+        "stdout": {
+          "path": "logs/069-W19TwoPart1.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/069-W19TwoPart1.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19PrefixTree",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19PrefixTree.olean",
+          "W19PrefixTree.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:23.072806+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:23.961109+00:00",
+        "stdout": {
+          "path": "logs/070-W19PrefixTree.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/070-W19PrefixTree.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19LimitAlphabetSum",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19LimitAlphabetSum.olean",
+          "W19LimitAlphabetSum.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:23.963297+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:24.871010+00:00",
+        "stdout": {
+          "path": "logs/071-W19LimitAlphabetSum.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/071-W19LimitAlphabetSum.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19OmegaRows",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19OmegaRows.olean",
+          "W19OmegaRows.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:24.873159+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:26.151305+00:00",
+        "stdout": {
+          "path": "logs/072-W19OmegaRows.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/072-W19OmegaRows.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19OmegaRowNormal",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19OmegaRowNormal.olean",
+          "W19OmegaRowNormal.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:26.154014+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:27.061944+00:00",
+        "stdout": {
+          "path": "logs/073-W19OmegaRowNormal.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/073-W19OmegaRowNormal.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19OmegaTrace",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19OmegaTrace.olean",
+          "W19OmegaTrace.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:27.063992+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:28.375450+00:00",
+        "stdout": {
+          "path": "logs/074-W19OmegaTrace.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/074-W19OmegaTrace.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19OmegaSparse",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19OmegaSparse.olean",
+          "W19OmegaSparse.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:28.377809+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:29.391583+00:00",
+        "stdout": {
+          "path": "logs/075-W19OmegaSparse.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/075-W19OmegaSparse.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19JointOmegaRows",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19JointOmegaRows.olean",
+          "W19JointOmegaRows.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:29.393777+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:30.281875+00:00",
+        "stdout": {
+          "path": "logs/076-W19JointOmegaRows.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/076-W19JointOmegaRows.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19CofinalRowBlocks",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19CofinalRowBlocks.olean",
+          "W19CofinalRowBlocks.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:30.284696+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:31.236376+00:00",
+        "stdout": {
+          "path": "logs/077-W19CofinalRowBlocks.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/077-W19CofinalRowBlocks.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19BoundedDiagonal",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19BoundedDiagonal.olean",
+          "W19BoundedDiagonal.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:31.238551+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:32.192058+00:00",
+        "stdout": {
+          "path": "logs/078-W19BoundedDiagonal.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/078-W19BoundedDiagonal.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ObstructionChain",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ObstructionChain.olean",
+          "W19ObstructionChain.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:32.194397+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:33.206399+00:00",
+        "stdout": {
+          "path": "logs/079-W19ObstructionChain.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/079-W19ObstructionChain.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19FiniteObstructions",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19FiniteObstructions.olean",
+          "W19FiniteObstructions.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:33.208644+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:34.092366+00:00",
+        "stdout": {
+          "path": "logs/080-W19FiniteObstructions.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/080-W19FiniteObstructions.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ObstructionRanks",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ObstructionRanks.olean",
+          "W19ObstructionRanks.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:34.094470+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:34.945453+00:00",
+        "stdout": {
+          "path": "logs/081-W19ObstructionRanks.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "stderr": {
+          "path": "logs/081-W19ObstructionRanks.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      {
+        "label": "W19ObstructionRanksAudit",
+        "command": [
+          "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "/tmp/w19-remote-check-_lj_9yq8/objects/W19ObstructionRanksAudit.olean",
+          "W19ObstructionRanksAudit.lean"
+        ],
+        "cwd": "/tmp/w19-remote-check-_lj_9yq8/source",
+        "started_at": "2026-12-04T10:47:34.947664+00:00",
+        "exit_status": 0,
+        "finished_at": "2026-12-04T10:47:35.659252+00:00",
+        "stdout": {
+          "path": "logs/082-W19ObstructionRanksAudit.stdout",
+          "sha256": "5470dce60da6e9182916a9c9aadc17544a07bc3ab60412978099a52dfa1fd491",
+          "bytes": 182
+        },
+        "stderr": {
+          "path": "logs/082-W19ObstructionRanksAudit.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    ],
+    "inputs": {
+      "W19ExactFinish": {
+        "paths": [
+          "lean/W19ExactFinish.lean"
+        ],
+        "sha256": "5049cef582787d1868384aab6aec7ae3a97fb0f1729e7780686c477d7648ba90",
+        "bytes": 3190,
+        "imports": [
+          "W19ExactChoices",
+          "W19EarlyFamilyFinish"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "c50996b85ff1fe4d430b8c755570dca7e0173536",
+        "olean_sha256": "ce752a7d9b29649a486149a0eba0ae0144ce84651373768180b02dd153ff0517"
+      },
+      "W19ExactChoices": {
+        "paths": [
+          "lean/W19ExactChoices.lean"
+        ],
+        "sha256": "ca51197c806cf8fbe725b816aae8a1677a2458291648b70edcac18737b9d0b0d",
+        "bytes": 2575,
+        "imports": [
+          "W19FamilyReduction"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "4970dbae7299de8f1e99a8d667250972dd16e2c7",
+        "olean_sha256": "370ccf50c3b2d9b5bb72b3d07fa41d092ed1d84d5a372da438b887a3cb005934"
+      },
+      "W19FamilyReduction": {
+        "paths": [
+          "lean/W19FamilyReduction.lean"
+        ],
+        "sha256": "847168dd03c0a6eec53834d299c748084cf3931a33e356628d00dd52cf7954a7",
+        "bytes": 3720,
+        "imports": [
+          "W19IndependentLateReplay"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "d25842a336ffd0b78310dd4d470b450be2c2d933",
+        "olean_sha256": "2dafceed666d14e6a26eb68faed8a4589b818cb0971bc12a02a2d810eb3c3e12"
+      },
+      "W19IndependentLateReplay": {
+        "paths": [
+          "lean/W19IndependentLateReplay.lean"
+        ],
+        "sha256": "7cacdb394f537e8497e65edcd8e26683e3fe4f68c8b0cdc85aff060905ce9db7",
+        "bytes": 2464,
+        "imports": [
+          "W19CompletePrefix",
+          "W19StackSeam"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "eb54ecba2dbc4935580cd4e01b7f7b793ad8de69",
+        "olean_sha256": "8be2b48bc023710fb39b55f674ec7825609686405919bf31b07a9c78478b3884"
+      },
+      "W19CompletePrefix": {
+        "paths": [
+          "lean/W19CompletePrefix.lean"
+        ],
+        "sha256": "34cefe94c762e57d1ee3953bd5be2944547d425dafa1ac6273b6732542ef42b0",
+        "bytes": 3875,
+        "imports": [
+          "W19BDiscloses"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "a35cd00e3cc3f00c3d65b872e3d4b776462b1b06",
+        "olean_sha256": "2bbbe1f078c454b3e5bb06b009e63d25cfafb51fd168ce166f460e96756e7418"
+      },
+      "W19BDiscloses": {
+        "paths": [
+          "lean/W19BDiscloses.lean"
+        ],
+        "sha256": "64a99bb841faa970fce75faa879e916601fe4a84ca0056785405a8f036201560",
+        "bytes": 1634,
+        "imports": [
+          "W19MixedOpenings"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "f08759766c725d149cce3da8c92b7b7cad80ebc6",
+        "olean_sha256": "4ba681245e261db76175783bc6682bba43a359089d4c56669555b8a5a21b03e1"
+      },
+      "W19MixedOpenings": {
+        "paths": [
+          "lean/W19MixedOpenings.lean"
+        ],
+        "sha256": "6fe3cd8afb64394f85e6174720ca7c9be4857bf75ca5d90d0e8bdc5dfe689365",
+        "bytes": 2468,
+        "imports": [
+          "W19CDiscloses"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "356934bf0873a9356da8fe8d92140c39fde4cab5",
+        "olean_sha256": "ab9a9cfc203be8ee372c1d507f02f1187fb2207607574099934fc369dcbf749e"
+      },
+      "W19CDiscloses": {
+        "paths": [
+          "lean/W19CDiscloses.lean"
+        ],
+        "sha256": "e149b070fa9426c0904c962640ce85f49749d99e1113cb803dc486affe4fa77a",
+        "bytes": 2005,
+        "imports": [
+          "W19FinalGate"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "b99100f2089fdc185143712d1a1bfcd932cff7af",
+        "olean_sha256": "a9ab528479b1bd81e46dce0032ae5edbf27e403a4e51e2e280f639bcc4f1ce3e"
+      },
+      "W19FinalGate": {
+        "paths": [
+          "lean/W19FinalGate.lean"
+        ],
+        "sha256": "e9b316f70d85bbb3a5bdb5814cfcd845cb9502c73043fb305288d68ef315b184",
+        "bytes": 2580,
+        "imports": [
+          "W19FirstEight",
+          "W19LateHeaderPlayback"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "3734005777bcf066382cf5c95f5a87c867f05d23",
+        "olean_sha256": "bdf6bac300eec3c59f79467e4f61fbc713745b112daf68db228609a95cc842de"
+      },
+      "W19FirstEight": {
+        "paths": [
+          "lean/W19FirstEight.lean"
+        ],
+        "sha256": "464b1e201f9c3efee6435fecda7e0de5e74ecdeda5426b67c93f9234b933f848",
+        "bytes": 2530,
+        "imports": [
+          "W19GlobalTurns"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "52842f838e3e7488e942ad0b807c51947d910638",
+        "olean_sha256": "56b9f421d865be7fed38d71d848ab16d82d30e2ba27d07579caa5e2f3b0109d9"
+      },
+      "W19GlobalTurns": {
+        "paths": [
+          "lean/W19GlobalTurns.lean"
+        ],
+        "sha256": "e62f68ed8d38b1f2d963544e605074cefd9af8b7a9716b4a7f00c840df733fcd",
+        "bytes": 4486,
+        "imports": [
+          "W19FixedOpenings"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "56f4deae4875893b0cb8461cf69e4cd4e2039b53",
+        "olean_sha256": "9bd2a0fbd666988624579744d3347b10290e7b886a40b5791654a409ec69975f"
+      },
+      "W19FixedOpenings": {
+        "paths": [
+          "lean/W19FixedOpenings.lean"
+        ],
+        "sha256": "616e80cf22fc25ac223287674c9a102d1c8f024a4fb4b720423c72d6189d111f",
+        "bytes": 2653,
+        "imports": [
+          "W19PrefixLive"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "e039ce98ce56d0ff5747c4a4555c027456bf07b8",
+        "olean_sha256": "b653107bc79bf7a233b8cc60ce2f62eb3e7871ca17db2cc2ae907b402e6542b1"
+      },
+      "W19PrefixLive": {
+        "paths": [
+          "lean/W19PrefixLive.lean"
+        ],
+        "sha256": "be271fcf2b0c9e28d32185aa9ddd656b999ae30dac9be2a0efcad6cd528c5dea",
+        "bytes": 3985,
+        "imports": [
+          "W19RecordedRoute"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "f1e0d00db7e9ba99044cee0838e51d22d18cd662",
+        "olean_sha256": "1ea36a6052ce455ee8501aac7fc6c7654e5ae8811e93302ea40bf7a9e7857dbc"
+      },
+      "W19RecordedRoute": {
+        "paths": [
+          "lean/W19RecordedRoute.lean"
+        ],
+        "sha256": "e4c8edef80223d24cebae67df323b8bcc62662ebf562953bd107ad5c8b886258",
+        "bytes": 4080,
+        "imports": [
+          "W19RecordedOpening"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "8004b64590ec799d46aaa5895283181af65a7104",
+        "olean_sha256": "83a5b04c6a70b0874d4656db891c50484d2a758de684999dfa81ed18477c674f"
+      },
+      "W19RecordedOpening": {
+        "paths": [
+          "lean/W19RecordedOpening.lean"
+        ],
+        "sha256": "3d2e8fc0d6fe0648dd5a6a10d92030b2c3f2752f6d1f1d8fdd5682dcde94a716",
+        "bytes": 4281,
+        "imports": [
+          "W19LocalChoice",
+          "W19LateCursorStack"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "04ec58f62b0cc0dca04ee1f2da228ca66a8fea60",
+        "olean_sha256": "47cda4877aa160c64389cef93ae22e70eda73855307a97a97be5d24240453c26"
+      },
+      "W19LocalChoice": {
+        "paths": [
+          "lean/W19LocalChoice.lean"
+        ],
+        "sha256": "edceca632b7419f1b448b1dd991a2d517b5e7c3b952993b38e1131b70b01996c",
+        "bytes": 3903,
+        "imports": [
+          "W19LateBranchRules"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "e15c327125a625e663de76512124d62be8310793",
+        "olean_sha256": "c9493ecf5537898b6c9269bbabf993c3bd0eba48dac09d1a45b4c8e42f14f4a5"
+      },
+      "W19LateBranchRules": {
+        "paths": [
+          "lean/W19LateBranchRules.lean"
+        ],
+        "sha256": "9603921aaf0f6979326f485b3827ad7e8ed559eab6edc89862df92b557b30ec1",
+        "bytes": 4910,
+        "imports": [
+          "W19LateControlDigits",
+          "W19RecordedChoice",
+          "W19LiveCursorTail"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "8794971204aa1f9a232600b30cec82f06df31e8e",
+        "olean_sha256": "ed3240ce13226842fd829a3c9701e9de3f5ff63af2a4b282b9d600f9bdd58668"
+      },
+      "W19LateControlDigits": {
+        "paths": [
+          "lean/W19LateControlDigits.lean"
+        ],
+        "sha256": "6224b9e8ed31209a191baeb82a2ef5f49ca0e5efb8516510859cd1c7f1d60f37",
+        "bytes": 4465,
+        "imports": [
+          "W19ShapeCodec"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "cf1a70060a2f10a8700f2932cf6e81e7c5bfff12",
+        "olean_sha256": "076074bd8c40a491641efdd5123cf23263b9f42e4a3275d69d62f332f174bb01"
+      },
+      "W19ShapeCodec": {
+        "paths": [
+          "finite-model/W19ShapeCodec.lean"
+        ],
+        "sha256": "9d679a4939dfdf0592cc2fb4b3d913ce529f8f59fa36d9c61eb0b97369a25cc7",
+        "bytes": 5007,
+        "imports": [
+          "W19ControlShape"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "e27890c7de35d54ff0a0a27501ceb5fc4ffc22d5",
+        "olean_sha256": "88ef43f46ac3d2ddc5ea220694d01bbea1d89e938fee19f77666344a1f5ea9a4"
+      },
+      "W19ControlShape": {
+        "paths": [
+          "finite-model/W19ControlShape.lean"
+        ],
+        "sha256": "9f92188cf8348af1083c5d46e5fc6b4879526e90d92d80c07a0f2bf82a42bb7a",
+        "bytes": 8222,
+        "imports": [
+          "W19MarkedCuts"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "5d8a2ffa4ff4e66c18fc6a056a57d804b229ee42",
+        "olean_sha256": "034f7dfe3d9a340b68b32274cfe2793c2c7b54d6150184913265709e09681844"
+      },
+      "W19MarkedCuts": {
+        "paths": [
+          "finite-model/W19MarkedCuts.lean"
+        ],
+        "sha256": "c87076c1951c499537942c80cce825bfd7256144804a85066c0d09906f9a355b",
+        "bytes": 6876,
+        "imports": [
+          "W19CursorTransfer"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "e47c2063586301798e32f3f1c89b39d1d74bf0bf",
+        "olean_sha256": "70231a2c3febb6d7aea25b93e4952168342c1fce1ee405c31d13e585e768062a"
+      },
+      "W19CursorTransfer": {
+        "paths": [
+          "finite-model/W19CursorTransfer.lean"
+        ],
+        "sha256": "fd94a89fb31665aee780a9199ec6c1f0eab5bf43c6fcda790778ce5539018dcb",
+        "bytes": 9142,
+        "imports": [
+          "W19FinishTransfer",
+          "Mathlib.Data.Prod.Lex"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "b2134ed48d51dc47b191c4d97b81c4ed5159ac43",
+        "olean_sha256": "0dac75838a9d0f39e18a97742bd4a203b4da77582fe021159338c5a21976e2b5"
+      },
+      "W19FinishTransfer": {
+        "paths": [
+          "finite-model/W19FinishTransfer.lean"
+        ],
+        "sha256": "1ac51a1204aca2b09f204fecf67de2a6a245d0154f228ca3a322525a1f72e97e",
+        "bytes": 6235,
+        "imports": [
+          "W19PlainFinish"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "df511194b76aa44449dd3e255314d6a11254e191",
+        "olean_sha256": "4f0172006db65adc2471d46c5431494192c1f5a4425139bd934e1ce989729f51"
+      },
+      "W19PlainFinish": {
+        "paths": [
+          "finite-model/W19PlainFinish.lean"
+        ],
+        "sha256": "ea40cd25f6d147239c56c296544dbb30a76fa99c98422c6256594b76e1dc3c47",
+        "bytes": 7831,
+        "imports": [
+          "W19GamePrediction"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "201fd2a1c4a996783cca4952f549a176e52f278f",
+        "olean_sha256": "e72e9c9ae8d4ce42b30f4fd4b2ab0298dcec748e8a44cd0ac1899b6160d68fd9"
+      },
+      "W19GamePrediction": {
+        "paths": [
+          "lean/W19GamePrediction.lean"
+        ],
+        "sha256": "9dde0bce3f72480f151b1134469c9295869feff4a575da74dca13f5224b5cf1f",
+        "bytes": 13623,
+        "imports": [
+          "Mathlib.Order.Filter.Ultrafilter.Basic",
+          "Mathlib.Logic.Equiv.List",
+          "Mathlib.Data.Finite.Prod",
+          "Mathlib.Tactic.Choose",
+          "Mathlib.Tactic.SimpRw"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "b6cb171e8ee6cac24b1f11cd7a1627da9f908e4f",
+        "olean_sha256": "b3bc351d3da4c5bdf4f8e7ab914cd81a9b0abb7e05666af71c8b66bef335e896"
+      },
+      "W19RecordedChoice": {
+        "paths": [
+          "finite-model/W19RecordedChoice.lean"
+        ],
+        "sha256": "3f2d8627e243f326da53359a00f5a1250c0873aed91624b0e2b152ddd919341b",
+        "bytes": 4519,
+        "imports": [
+          "W19ShapeCodec",
+          "W19WeaveTokens"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "78f5a108275f95cb1d49d9443f93e4da050c7301",
+        "olean_sha256": "f98d7cec131b815c82cfd713e7f7423f03f437e81101ceeb3e6c42b152f45da2"
+      },
+      "W19WeaveTokens": {
+        "paths": [
+          "finite-model/W19WeaveTokens.lean"
+        ],
+        "sha256": "07e695945293871fcf103840b8757595d13d1c824ec93c0e160411127a2fb1a9",
+        "bytes": 10470,
+        "imports": [
+          "W19PhysicalTrace"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "293b38692537731149d355129b51a4db104b6ed9",
+        "olean_sha256": "2fbef7f256015f28df93e4d5c8a205ee7525c21350ac9ffcaf6059df517a8515"
+      },
+      "W19PhysicalTrace": {
+        "paths": [
+          "finite-model/W19PhysicalTrace.lean"
+        ],
+        "sha256": "729ff4ec45059bcb0373f4742d5f4c5fb5fa9dfbb58e9edc6cfa364ca7b6eab8",
+        "bytes": 8857,
+        "imports": [
+          "W19ControlShape"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "c743c72083b003cffed9a32902d7292cc153b790",
+        "olean_sha256": "d60edf0568f6966f4bee0f9d82094dd21aacc6f648cf5ecf2dd4d225d67bfc96"
+      },
+      "W19LiveCursorTail": {
+        "paths": [
+          "lean/W19LiveCursorTail.lean"
+        ],
+        "sha256": "1d3989155b3478efc80c5cc198cd46d63094160579b6c74c8ec088857f5e0de4",
+        "bytes": 4880,
+        "imports": [
+          "W19LateTailReplay",
+          "W19HeaderReadback",
+          "W19RememberedPlay"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "484e4064c6cb111b7cff86c511d970ef9841eb2f",
+        "olean_sha256": "57a82149ebd193d39eb0d8e4638ed72bdf50f11f6d25b11441cbca05cc2aa6bd"
+      },
+      "W19LateTailReplay": {
+        "paths": [
+          "lean/W19LateTailReplay.lean"
+        ],
+        "sha256": "570f37001154fa1ee6deee12393cc6b7f3ae743d827577a9fbee3d21903a8949",
+        "bytes": 6360,
+        "imports": [
+          "W19MarkedTape",
+          "W19ClockTraps"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "12544d02cdd19cd2fc00ce9b6899f216405071d4",
+        "olean_sha256": "998f507290b2b06efa86752ff21334b2359a9fa0dd9861dda31ba6cf9b28ee41"
+      },
+      "W19MarkedTape": {
+        "paths": [
+          "lean/W19MarkedTape.lean"
+        ],
+        "sha256": "8b701973193bc42a6089b83f3731415abefe704348dc298e1c12c242eed003e4",
+        "bytes": 3907,
+        "imports": [
+          "W19ScriptHeader"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "325b95be6a8f47bf8ba096dac00ec5e71b438b28",
+        "olean_sha256": "f7477299cc4e70ee395b0261a1c683653d93e95e6e622b2ddc31e41b75f90c95"
+      },
+      "W19ScriptHeader": {
+        "paths": [
+          "finite-model/W19ScriptHeader.lean"
+        ],
+        "sha256": "8583d58fe49368c6588ee3cc98ef3e9f92e4fa41ac3c8fc9c7b0ae952477d640",
+        "bytes": 4998,
+        "imports": [
+          "W19CursorTransfer",
+          "W19PredictedHeader"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "c94942fa11c7ca47cf6d70529cd857f1b27c9cfb",
+        "olean_sha256": "0ce5dab4d20f32b3854362d2ed15c948ff0f3101a4e77e63542804dee80ab8f7"
+      },
+      "W19PredictedHeader": {
+        "paths": [
+          "finite-model/W19PredictedHeader.lean"
+        ],
+        "sha256": "25db378af4b1e3c47d4d6cb17fe715ee4c9eb967ed3a5c15e34a0d0aa2c6e60b",
+        "bytes": 8358,
+        "imports": [
+          "W19GamePrediction"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "96dbd7d1c275802e5083ee91f82272ea0870ce0a",
+        "olean_sha256": "9b210cadd124da55f141fb0e522355d4572c78d3d95ee0fb3f2ae3114586733d"
+      },
+      "W19ClockTraps": {
+        "paths": [
+          "lean/W19ClockTraps.lean"
+        ],
+        "sha256": "d9e09723b5acbd9e582f7fc3f8159e51bb5cecaf01e14f5a9af2d0b096e0d592",
+        "bytes": 5603,
+        "imports": [
+          "Mathlib.Data.Fin.Basic"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "9f045dc50049518d3997655cb33f269d4495290c",
+        "olean_sha256": "e33a5a686d3aefa7e5f73af3120eaab17938e41949c25dcbb0287e7cee13b0ed"
+      },
+      "W19HeaderReadback": {
+        "paths": [
+          "lean/W19HeaderReadback.lean"
+        ],
+        "sha256": "814a2800ed8185bb274dec9b0f72df37c391f250fcbf6fa5e56484f148662911",
+        "bytes": 4670,
+        "imports": [
+          "W19RealRowTape"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "d9795e4f8209e4252098290c0334133321d3ae20",
+        "olean_sha256": "222bce601cadf8c270d0ea51c7abf160c7c5aaec2c0ac1d930840cf3b66b88fc"
+      },
+      "W19RealRowTape": {
+        "paths": [
+          "lean/W19RealRowTape.lean"
+        ],
+        "sha256": "71c2b1140c6ce36dcb9231a5917353d1c5f7b729e028ee42195c946ef0ddee34",
+        "bytes": 3859,
+        "imports": [
+          "W19MarkedTape"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "2d33ba63e7eb05eca0c7ddcaa53c6464aad6f425",
+        "olean_sha256": "979103970d5761ba116772ce4eb4d81686838c5ef3df6ae69fc67b1952a2e019"
+      },
+      "W19RememberedPlay": {
+        "paths": [
+          "finite-model/W19RememberedPlay.lean"
+        ],
+        "sha256": "47d9357e6716f22366be2a92897682dd719a437db10719124e3aa4221e643a06",
+        "bytes": 5545,
+        "imports": [
+          "W19DormantTransfer"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "e8206d5db67e515d4d95bfd763a3fd30db49fbc9",
+        "olean_sha256": "4b6d4ff210137216e6d8b1fe2920cb4de12ca29da8481b52e97d21832b4687e1"
+      },
+      "W19DormantTransfer": {
+        "paths": [
+          "finite-model/W19DormantTransfer.lean"
+        ],
+        "sha256": "4a89b81c2aeb5d3a251794c6f736adb55800c795fa3bfc00e09c6bf9fd329e85",
+        "bytes": 9780,
+        "imports": [
+          "W19MarkedCuts",
+          "W19ScriptHeader"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "1b1704cb24f68ed55ecb4fbd9e74ca847a9a8f4d",
+        "olean_sha256": "7b257316bcf0d10c9eeb0b77c7453b51a97601225eb29e39017726d42180d13b"
+      },
+      "W19LateCursorStack": {
+        "paths": [
+          "lean/W19LateCursorStack.lean"
+        ],
+        "sha256": "24ab94985ccea630375c431992b023a42788bf634b11b507f6b9c05d9a836159",
+        "bytes": 9296,
+        "imports": [
+          "W19CausalCursor",
+          "W19MarkedCuts"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "89d5a9ca62eb39ed40a6745a2e35a2db3575b936",
+        "olean_sha256": "544f12493294606c00ad6a528bae2ba05e9c1d2519c85d77b81494a0eab6f601"
+      },
+      "W19CausalCursor": {
+        "paths": [
+          "finite-model/W19CausalCursor.lean"
+        ],
+        "sha256": "7a6cf1e6794f02c529dfe7928b217c87957a9bdbfaeaa79d352747054dee6e6b",
+        "bytes": 20286,
+        "imports": [
+          "W19ScriptHeader",
+          "W19MarkedCuts"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "64315472827db10bfadb30cde46728c15c2ee987",
+        "olean_sha256": "e28a0899389f401709c227b9e7d5a924d0eb3eea6e51c3d5344b1d33c35972bc"
+      },
+      "W19LateHeaderPlayback": {
+        "paths": [
+          "lean/W19LateHeaderPlayback.lean"
+        ],
+        "sha256": "a067c8ca8d84aa928b66c9c5b9b3b9a2667ae4b91517f0b346466f39b9cd02ea",
+        "bytes": 5830,
+        "imports": [
+          "W19CausalCursor"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "8a6434e32c09a024e679cfb94cf013de76b7762c",
+        "olean_sha256": "bb393fa4a3c24cdbce74c3c137f496f8af206582c2033f6cf7f37f645f0193ae"
+      },
+      "W19StackSeam": {
+        "paths": [
+          "lean/W19StackSeam.lean"
+        ],
+        "sha256": "c297ac71cdf7061fa2abaca5551e7d1083f5e554af70b84935df4e6213b9d946",
+        "bytes": 3562,
+        "imports": [
+          "W19LateCursorStack",
+          "W19LiveCursorTail"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "66f4660e2e6e5579ce765b47d23062ab48b99c64",
+        "olean_sha256": "5be0cecac2bdb2ee57efc666eb0577462c163332e6fe3dcd4fc92d1c3256dc66"
+      },
+      "W19EarlyFamilyFinish": {
+        "paths": [
+          "lean/W19EarlyFamilyFinish.lean"
+        ],
+        "sha256": "8eff8361cbe88d3e99415e025eed25390a3a6b5620ba6e91f95f4afb7f0c07ad",
+        "bytes": 3004,
+        "imports": [
+          "W19FixedPairTurns"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "27f0163221ed05bed51b57cc61a3aecdd9ddcaa6",
+        "olean_sha256": "3e414a41ba140379ceb74a2c882bce7789fb3b13d367f48e11d947312c7e5e11"
+      },
+      "W19FixedPairTurns": {
+        "paths": [
+          "lean/W19FixedPairTurns.lean"
+        ],
+        "sha256": "d3a860fadc3116cff188a2e19b0a90cdd54d79eca7dde92047917b0d42cb99f1",
+        "bytes": 5346,
+        "imports": [
+          "W19FamilyReduction"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "b4c5fc10a01c3052a2b4061f1512f647e6d11ea5",
+        "olean_sha256": "d22f4ed20b284198a4c8799e7ebbf67558eb1e1bb616d76593762a79d6f5bf68"
+      },
+      "W19ExactFinishAudit": {
+        "paths": [
+          "lean/W19ExactFinishAudit.lean"
+        ],
+        "sha256": "eaf7864c30d5d823bbaff519eede4127631d9dc01d2055e104144f9f445a6622",
+        "bytes": 99,
+        "imports": [
+          "W19ExactFinish"
+        ],
+        "declarations": [
+          "W19ExactFinish.finish",
+          "W19ExactFinish.finishExact"
+        ],
+        "draft": false,
+        "git_blob": "2d8631988f7115062a66a83b5efc4c70b5261d5f",
+        "olean_sha256": "173d762bc1a2cd2b728c5f6fd895b7d6940ec795368f0dab0db92ce15fa66b6d"
+      },
+      "W19ObstructionRanks": {
+        "paths": [
+          "lean/W19ObstructionRanks.lean"
+        ],
+        "sha256": "e5183b122efaef651195d317e9011fb2991b989b4e539fc7eeff31b9fa0160a5",
+        "bytes": 1914,
+        "imports": [
+          "W19FiniteObstructions",
+          "Mathlib.SetTheory.Ordinal.Rank"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "d05910af60ba1c915320c3296c4b14307d694c79",
+        "olean_sha256": "a45880fcce759891570921105263b5ee4a83fbfadc219664862bdf954a2f159b"
+      },
+      "W19FiniteObstructions": {
+        "paths": [
+          "lean/W19FiniteObstructions.lean"
+        ],
+        "sha256": "a9a2f8c00400b9148a2baceca554bd92a1fcd56729513b12442b21e93ea3cda1",
+        "bytes": 2640,
+        "imports": [
+          "W19ObstructionChain"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "2b77f1e2580c2f60677f371b04b6574579094859",
+        "olean_sha256": "0d274967b91e80673d3501457a1162a6e82e0edc45b290cc3f6d96cf661096ca"
+      },
+      "W19ObstructionChain": {
+        "paths": [
+          "lean/W19ObstructionChain.lean"
+        ],
+        "sha256": "e6bc9490e6908dc618f423ab0c3e0f2f9ca526705c31d497743c805019ea5afe",
+        "bytes": 3762,
+        "imports": [
+          "W19BoundedDiagonal"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "eb380d1a974c401a4024fbbcfce66898fd093c50",
+        "olean_sha256": "6c43e228b3a8f9d58cfb0b8b4e874aed31bd59c1933a9913d25684ed3eeb941e"
+      },
+      "W19BoundedDiagonal": {
+        "paths": [
+          "lean/W19BoundedDiagonal.lean"
+        ],
+        "sha256": "e331afd89c7255d49b21a269ff19d798415b9b2f99737ec026370d8d9c4d48e3",
+        "bytes": 2986,
+        "imports": [
+          "W19CofinalRowBlocks"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "1b99cf28563a63531b50896f8ad271b34e494a09",
+        "olean_sha256": "0e67e987fb37740d2aff1a8ddc6d7a724afaf85581e58578389a6a88cc5af661"
+      },
+      "W19CofinalRowBlocks": {
+        "paths": [
+          "lean/W19CofinalRowBlocks.lean"
+        ],
+        "sha256": "ee05968244130f30696b8763110d1115162d3e8e8eb69995037f85003b37fe60",
+        "bytes": 2765,
+        "imports": [
+          "W19JointOmegaRows"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "318c2148c2eb4ab26e065838ab8b56b1f1edb6fb",
+        "olean_sha256": "403f384b2e18062e4c54b177dcc4b5695becbf9ad89eab72b4a6745e4e2629ec"
+      },
+      "W19JointOmegaRows": {
+        "paths": [
+          "lean/W19JointOmegaRows.lean"
+        ],
+        "sha256": "c767c07d0aa28a6a891bb017c6c5e795914082b314117214d3faced183387ee0",
+        "bytes": 2722,
+        "imports": [
+          "W19OmegaRowNormal",
+          "W19OmegaSparse"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "88b190ab94f293ced9717129298528d1223c7320",
+        "olean_sha256": "e815ae3a7e2e20a26f1bee41b9fb4b55679f394d5f2677d144a8c719d74e6d45"
+      },
+      "W19OmegaRowNormal": {
+        "paths": [
+          "lean/W19OmegaRowNormal.lean"
+        ],
+        "sha256": "d01bf877a35650fa8c72f77249aaed50e8da603d88c4e3359c85676eb4624b2d",
+        "bytes": 2558,
+        "imports": [
+          "W19EventuallyBoundedRows",
+          "W19OmegaRows"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "5f7c7014ce6c304bd537ca5f6ed7919873321696",
+        "olean_sha256": "e486a243b9f8520e41e35e412a7cb5e2a739ac83183b596cdfb85e039ca9e5f5"
+      },
+      "W19EventuallyBoundedRows": {
+        "paths": [
+          "lean/W19EventuallyBoundedRows.lean"
+        ],
+        "sha256": "88b9440b2daec2a8f1b7dac4adc3a6a4fcb9dbda99d53b19ce067163d64a4d31",
+        "bytes": 2545,
+        "imports": [
+          "W19UltrafilterDecisions"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "7801d9476ae65a77fc474f48ed68371bc68aff29",
+        "olean_sha256": "047f5fa51c70b77e3a43024c847b96c90a55892e4e16118de70f909d4b237539"
+      },
+      "W19UltrafilterDecisions": {
+        "paths": [
+          "lean/W19UltrafilterDecisions.lean"
+        ],
+        "sha256": "264b0643d5fa82a3c17953f450aa53f3b50f1c3c92589e7e21d564c436fdeb26",
+        "bytes": 1699,
+        "imports": [
+          "W19BlockAvoidance"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "f6304883f0dc9e30e89127f30e07d84db4672d35",
+        "olean_sha256": "b96722a92a1a16898e0021e6c8e31a1a28efd0c60d976ddb6f8a25bd3130aee0"
+      },
+      "W19BlockAvoidance": {
+        "paths": [
+          "lean/W19BlockAvoidance.lean"
+        ],
+        "sha256": "627c5d0d8ead4d33d725f5c7bdbedd002a00e006abcccfc84c93bd964500c849",
+        "bytes": 4715,
+        "imports": [
+          "W19DiagonalSuborders",
+          "W19FilterThinning",
+          "Mathlib.Order.Filter.Finite"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "70338cc16f227026c3d5d45965f0060c10bc026f",
+        "olean_sha256": "a9b81e050110e95e24b43d3d39d6e8b601e3cf1dd2bc1fcde8d1110ae628cad8"
+      },
+      "W19DiagonalSuborders": {
+        "paths": [
+          "lean/W19DiagonalSuborders.lean"
+        ],
+        "sha256": "858c59ff994ad836caa22c059cbc9aa802547f8e5d126b344098c443320c9daa",
+        "bytes": 3022,
+        "imports": [
+          "W19NeighborhoodFusion"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "7bf63d6083f6974c5a21b3b33356fdce594b9df5",
+        "olean_sha256": "792a51eba29b3c9f50e9e0c28fa9c56550926a81ebd23154111f27b233c08921"
+      },
+      "W19NeighborhoodFusion": {
+        "paths": [
+          "lean/W19NeighborhoodFusion.lean"
+        ],
+        "sha256": "aabe9468748f531f605aa77414d752f53e0275c707de8a0eaa37df9fdd5a622f",
+        "bytes": 3876,
+        "imports": [
+          "W19NeighborhoodPruning"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "c204d65e88fc080b7f01b5808ce9ee97dee9fc86",
+        "olean_sha256": "1ba2d167f8d7c6a20fb22e65c7e3ee6fab9f98b2204739db47e2c79407ba7679"
+      },
+      "W19NeighborhoodPruning": {
+        "paths": [
+          "lean/W19NeighborhoodPruning.lean"
+        ],
+        "sha256": "13df093c186bdf09a424a937871324d837a3fb7b95943606a759de01cb699bb6",
+        "bytes": 3147,
+        "imports": [
+          "W19SmallRamsey",
+          "W19PrincipalPartition"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "0d755cfa5560e81d370ae141b0eeeb9c8ed46941",
+        "olean_sha256": "b1d3b532e6da2daaaf95be58f0584208281b68c76953597c7cf12a73c20c9628"
+      },
+      "W19SmallRamsey": {
+        "paths": [
+          "lean/W19SmallRamsey.lean"
+        ],
+        "sha256": "231db185cbf22825ff22a629e96f965383662fd9d45dc743b9bbb33c4c84567d",
+        "bytes": 5341,
+        "imports": [
+          "W19OrdinalCoreNarrow",
+          "W19OrdinalFrontier",
+          "Mathlib.Data.Set.Finite.Lattice",
+          "Mathlib.Tactic.Choose"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "1d738874791641dd6acde36c0ac522a21d90c778",
+        "olean_sha256": "6cd12ba22b9ff50c800bdbb3f5f0ffc6f865ba68f61b12f0a5aa23f5242c2729"
+      },
+      "W19OrdinalCoreNarrow": {
+        "paths": [
+          "lean/W19OrdinalCoreNarrow.lean"
+        ],
+        "sha256": "d54ef242453070f3858df21e8a07e12b84149bd1e1ac8dcf5f6b74f869005d28",
+        "bytes": 6396,
+        "imports": [
+          "FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph",
+          "Mathlib.Order.Hom.Set"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "3d24bd841476cec7ead271dd691a2b609d63db44",
+        "olean_sha256": "44f4c33a4f87e4a858fa4d7e38207b8836165966a3f37fb09ca5c0391f225799"
+      },
+      "W19OrdinalFrontier": {
+        "paths": [
+          "lean/W19OrdinalFrontier.lean"
+        ],
+        "sha256": "f778e42a2ad9fdb3771959a1cc888b192446aa54f5002a67727eca4ac7091b28",
+        "bytes": 17082,
+        "imports": [
+          "FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph",
+          "Mathlib.SetTheory.Ordinal.CantorNormalForm",
+          "Mathlib.SetTheory.Ordinal.Principal",
+          "Mathlib.SetTheory.Cardinal.ToNat",
+          "Mathlib.SetTheory.Cardinal.Ordinal",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Push"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "05488cf2f8c317150409500163350bdf93f14e9f",
+        "olean_sha256": "dfcf37e9f3af30af2034defbf6c91cf8e03a3bd63220f962d9ec43c465b01c00"
+      },
+      "W19PrincipalPartition": {
+        "paths": [
+          "lean/W19PrincipalPartition.lean"
+        ],
+        "sha256": "61dca4439cbe25bd16fc7a95c1c36717fb226b57862a8718a635ed685ad813c4",
+        "bytes": 5869,
+        "imports": [
+          "W19OrdinalCoreNarrow",
+          "Mathlib.Data.Nat.Nth",
+          "Mathlib.Data.Prod.Lex",
+          "Mathlib.Order.ULift",
+          "Mathlib.Tactic.Choose",
+          "Mathlib.Tactic.Contrapose"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "68592b97173cda8139c595094de34df17db93ba9",
+        "olean_sha256": "f65acf3499f26c78a19aba7632d244dfc056c1d5082d9ffa8e16fb44b05e23a4"
+      },
+      "W19FilterThinning": {
+        "paths": [
+          "lean/W19FilterThinning.lean"
+        ],
+        "sha256": "6bc4c14883aec2890370390ff2c14ee42a05f6eb0c27e1c7d034ebbde2546663",
+        "bytes": 2899,
+        "imports": [
+          "W19OrdinalUltrafilter",
+          "Mathlib.Data.Nat.Nth"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "4396b7b8203807e757f558c9d899273ff2299d46",
+        "olean_sha256": "07885826ba29e0d86dfa289690f9b9a58b98e93bd99ad057b4d88f69dc692ebd"
+      },
+      "W19OrdinalUltrafilter": {
+        "paths": [
+          "lean/W19OrdinalUltrafilter.lean"
+        ],
+        "sha256": "66263119c41c50cd5dc7aeb767f76ac34daa19af2ae3f3fd9734e9aa65dd1897",
+        "bytes": 2466,
+        "imports": [
+          "W19FreedomBounds",
+          "W19FilterTriangles"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "c0311a0961691c5ecafac6932bb927fe5f2f9039",
+        "olean_sha256": "f4f81c00ba7feaf29489655f9bef6a4edc16f151e31002c78e0d8cc64a34f82b"
+      },
+      "W19FreedomBounds": {
+        "paths": [
+          "lean/W19FreedomBounds.lean"
+        ],
+        "sha256": "c2c7febdc33a978c9ae5342cf3e5dfa7eff8151211513aa2d4df66d734cdfe32",
+        "bytes": 4961,
+        "imports": [
+          "W19PinningLimit",
+          "W19PinningSuccessor"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "743ff5cc0ad7366e6c40e84db8d1db2a4740b969",
+        "olean_sha256": "c9e232c70bbdf9667ab03690c26cca2cdaf03c573e921eda59ec66c5016d295f"
+      },
+      "W19PinningLimit": {
+        "paths": [
+          "lean/W19PinningLimit.lean"
+        ],
+        "sha256": "4af322370b206845d2e215c030a29ec679dc9b89414528b41df130ee5270a4e5",
+        "bytes": 11625,
+        "imports": [
+          "W19PinningSquare",
+          "W19PrincipalPartition",
+          "W19SpeckerNegative"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "d4e04752a02793a3b41657a37ee6cf66297547d0",
+        "olean_sha256": "bc90b00de0a24d93dfb546b98b1e9c3e1045070493976ff7c72536cd6425d91f"
+      },
+      "W19PinningSquare": {
+        "paths": [
+          "lean/W19PinningSquare.lean"
+        ],
+        "sha256": "cffdf4bdd5c46b6a5a8b8eaaa3e8540633338cff723b5330e94a963bd852904a",
+        "bytes": 11446,
+        "imports": [
+          "W19PinningTransfer",
+          "W19OrdinalFrontier",
+          "Mathlib.Data.Nat.Nth",
+          "Mathlib.Data.Nat.Find",
+          "Mathlib.Data.Set.Finite.Lattice",
+          "Mathlib.Data.Prod.Lex",
+          "Mathlib.Order.ULift",
+          "Mathlib.Tactic.SplitIfs"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "e75fa694241e9b271dfedcefbbc64500e50b6d81",
+        "olean_sha256": "1edd3646fa9db7303f4d9b6e59e45d437bacfdc3b6b86ec8e96e2a73677f6a5a"
+      },
+      "W19PinningTransfer": {
+        "paths": [
+          "lean/W19PinningTransfer.lean"
+        ],
+        "sha256": "cb04d699901ddcae0bfb89a9f899bc3d9cb1b197991b6c40d3e0f4cb7c95575f",
+        "bytes": 4054,
+        "imports": [
+          "W19OrdinalCoreNarrow"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "368939b4374fd4dd56fb7500086cd59729d4290b",
+        "olean_sha256": "06591b3c72c3596703384a0de93627bf63a4149e0f29626f80aafa4e2f5a1f6c"
+      },
+      "W19SpeckerNegative": {
+        "paths": [
+          "lean/W19SpeckerNegative.lean"
+        ],
+        "sha256": "fb5b01fae908bf4079836e2ccca27a6cb8c99d8c951ce00eab46f7ae837bca67",
+        "bytes": 21643,
+        "imports": [
+          "W19OrdinalCoreNarrow",
+          "W19OrdinalFrontier",
+          "Mathlib.Data.Prod.Lex",
+          "Mathlib.Order.ULift",
+          "Mathlib.Algebra.BigOperators.Intervals",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Tactic.SplitIfs",
+          "Mathlib.Data.Finset.Interval",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "b98d2b62e99bcd00d1ff89c81ec80f909c13d836",
+        "olean_sha256": "307c075a5149f9a7caf1cf9f524f6f375c0c14a3316c0e92e9a5b236f71adcdb"
+      },
+      "W19PinningSuccessor": {
+        "paths": [
+          "lean/W19PinningSuccessor.lean"
+        ],
+        "sha256": "4382eab4cecde7d646e9c2bb2077de4e20927500e09727430e53d44273155eee",
+        "bytes": 12165,
+        "imports": [
+          "W19PinningSquare",
+          "W19SpeckerNegative"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "acd920da6ee29eee73e648f8a459ae231599efe9",
+        "olean_sha256": "ed33c6f25037e2092db3b8bfe8b60008d7ed2e3784be8f6390024ce404075427"
+      },
+      "W19FilterTriangles": {
+        "paths": [
+          "lean/W19FilterTriangles.lean"
+        ],
+        "sha256": "519090c03b571251b34cdc15b1ce1c63be6f21522336395d41f811e5c86b766b",
+        "bytes": 1816,
+        "imports": [
+          "W19FilterShadows"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "aac06c8792322038a5c6559ce4367c867a65ebca",
+        "olean_sha256": "bc22afd9c566fcd6aa1d79ece1dd13d87a6a1707df41c26b77feb603e3c095ff"
+      },
+      "W19FilterShadows": {
+        "paths": [
+          "lean/W19FilterShadows.lean"
+        ],
+        "sha256": "6fbdb0abe5f094bc81f5f3cee3ef1e2d70ee7c0812a68458da14683379f1d0de",
+        "bytes": 2176,
+        "imports": [
+          "W19NeighborhoodPruning",
+          "Mathlib.Order.Filter.Ultrafilter.Basic"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "d5723da211418890867ec5baca5fd89fb48252bc",
+        "olean_sha256": "6d578824f33c51e7a97192867705eb86e1a6779f2af1631a734ffdae9f884bef"
+      },
+      "W19OmegaRows": {
+        "paths": [
+          "lean/W19OmegaRows.lean"
+        ],
+        "sha256": "8fd61f5e0085eebc76d25d0ba92723ebe44373839f7e7096a2d5b7225ad37727",
+        "bytes": 6216,
+        "imports": [
+          "W19TwoPart1",
+          "W19LimitAlphabetSum"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "0c94d00a1f1d72d18a9b9e2a2ef2d5a50f68049c",
+        "olean_sha256": "bf836a36eb2c3b68905f2810c72c10dd2e40d9cf2cb387301e1eec23ab32d2c1"
+      },
+      "W19TwoPart1": {
+        "paths": [
+          "lean/W19TwoPart1.lean"
+        ],
+        "sha256": "98a7d41b30983ae5aa0e6d6d87231224e5e35138a4df87e8fd25561f41bff69f",
+        "bytes": 24644,
+        "imports": [
+          "W19PrincipalPartition",
+          "Mathlib.Order.Filter.Ultrafilter.Basic",
+          "Mathlib.Order.Filter.AtTopBot.Basic",
+          "Mathlib.Data.Fintype.Pigeonhole",
+          "Mathlib.SetTheory.Ordinal.Principal",
+          "Mathlib.Data.Set.Finite.Lattice",
+          "Mathlib.Data.List.Sort",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Push"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "4de4602fc68afd8ec7bc163f4658c37378690ed3",
+        "olean_sha256": "007a67335b0fdf0d1b5667a5832593c0b7ab99dee7dc18500861efbefcbc4150"
+      },
+      "W19LimitAlphabetSum": {
+        "paths": [
+          "lean/W19LimitAlphabetSum.lean"
+        ],
+        "sha256": "ed296a3bc0e3696661c42b6fe97b855b14c07c9cd4d4c958d68d83a12662c46d",
+        "bytes": 2862,
+        "imports": [
+          "W19PrefixTree",
+          "W19PinningSuccessor"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "42cef580e056541cdb297697218edeebbb4594be",
+        "olean_sha256": "1cccfeee34e382935884d289c98fb8b18a86b882a58a739ded1979ef35dd52eb"
+      },
+      "W19PrefixTree": {
+        "paths": [
+          "lean/W19PrefixTree.lean"
+        ],
+        "sha256": "812c19b1837a7e654d20a0f4b3516441e76f8f938455d7b9a441a5a59ffcfc46",
+        "bytes": 2462,
+        "imports": [
+          "Mathlib.Data.Sigma.Order",
+          "Mathlib.SetTheory.Ordinal.Arithmetic"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "568ad23985c9e4e42f06217b04b3697cbaec544a",
+        "olean_sha256": "b41dfbe79079d911761a6ca5666f8c453e371d7e420b219a056eeb8ff774950a"
+      },
+      "W19OmegaSparse": {
+        "paths": [
+          "lean/W19OmegaSparse.lean"
+        ],
+        "sha256": "565b7febdf2c6f57bc12a2b30b5448c6857ab0e57f9af21da2bf1eb77b0b6514",
+        "bytes": 4698,
+        "imports": [
+          "W19OmegaTrace"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "c020f0b3f1618d6f91bc9461b3f48fef427f36a5",
+        "olean_sha256": "39a316c21aad8a0524ce679b86f48c964303baa5d8c31d3cb63c70a078f3be6f"
+      },
+      "W19OmegaTrace": {
+        "paths": [
+          "lean/W19OmegaTrace.lean"
+        ],
+        "sha256": "4d2624a00a279113d134a68451d88668c5c01269acbed3a5a4d1617b47c5f254",
+        "bytes": 6941,
+        "imports": [
+          "W19OmegaRows",
+          "Mathlib.Data.Nat.Pairing"
+        ],
+        "declarations": [],
+        "draft": false,
+        "git_blob": "ef8d8ca0ef406d58467a0121df61b7ac7279f3be",
+        "olean_sha256": "8c9d1dd51959a0e6d88106a895ed20aad7cf62a2a8ef98d56cf846fc374c3d5b"
+      },
+      "W19ObstructionRanksAudit": {
+        "paths": [
+          "lean/W19ObstructionRanksAudit.lean"
+        ],
+        "sha256": "aca763942ac4f3f740a38ec660511afe263d0b74a96a1e863e44a25f1cefff3e",
+        "bytes": 115,
+        "imports": [
+          "W19ObstructionRanks"
+        ],
+        "declarations": [
+          "W19ObstructionRanks.decreases",
+          "W19ObstructionRanks.late_high"
+        ],
+        "draft": false,
+        "git_blob": "d05fc1d2bd5c3cc38ecf4aa5c57e62059642e867",
+        "olean_sha256": "241f775bb4d5b8fe8280a1c76d7cf7eee830052c130920f835a452d713ae508a"
+      }
+    },
+    "audits": {
+      "W19ExactFinishAudit": {
+        "W19ExactFinish.finish": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W19ExactFinish.finishExact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "W19ObstructionRanksAudit": {
+        "W19ObstructionRanks.decreases": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W19ObstructionRanks.late_high": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "run_dir": "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592",
+    "formal": "/home/runner/work/math-work/math-work/formal",
+    "request": {
+      "roots": [
+        "W19ExactFinish",
+        "W19ObstructionRanks"
+      ],
+      "draft_modules": []
+    },
+    "request_sha256": "bd1664fa9b21d2479a6656acff286bf2d9147bb30b69c7ca958a0b7b216a5746",
+    "driver_sha256": "e7194589391dc85eb286914afef72b92dfbce4d876ac6b7eff38a247a92746ab",
+    "formal_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "read_only_prebuilt_mode": false,
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "worker_git": {
+      "head": "0886e1aa155f40388baff9305060e9645a1e235a",
+      "sources_bound": true,
+      "run_path": "research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592"
+    },
+    "worker_compile_order": [
+      "W19GamePrediction",
+      "W19PlainFinish",
+      "W19FinishTransfer",
+      "W19CursorTransfer",
+      "W19MarkedCuts",
+      "W19ControlShape",
+      "W19ShapeCodec",
+      "W19LateControlDigits",
+      "W19PhysicalTrace",
+      "W19WeaveTokens",
+      "W19RecordedChoice",
+      "W19PredictedHeader",
+      "W19ScriptHeader",
+      "W19MarkedTape",
+      "W19ClockTraps",
+      "W19LateTailReplay",
+      "W19RealRowTape",
+      "W19HeaderReadback",
+      "W19DormantTransfer",
+      "W19RememberedPlay",
+      "W19LiveCursorTail",
+      "W19LateBranchRules",
+      "W19LocalChoice",
+      "W19CausalCursor",
+      "W19LateCursorStack",
+      "W19RecordedOpening",
+      "W19RecordedRoute",
+      "W19PrefixLive",
+      "W19FixedOpenings",
+      "W19GlobalTurns",
+      "W19FirstEight",
+      "W19LateHeaderPlayback",
+      "W19FinalGate",
+      "W19CDiscloses",
+      "W19MixedOpenings",
+      "W19BDiscloses",
+      "W19CompletePrefix",
+      "W19StackSeam",
+      "W19IndependentLateReplay",
+      "W19FamilyReduction",
+      "W19ExactChoices",
+      "W19FixedPairTurns",
+      "W19EarlyFamilyFinish",
+      "W19ExactFinish",
+      "W19ExactFinishAudit",
+      "W19OrdinalCoreNarrow",
+      "W19OrdinalFrontier",
+      "W19SmallRamsey",
+      "W19PrincipalPartition",
+      "W19NeighborhoodPruning",
+      "W19NeighborhoodFusion",
+      "W19DiagonalSuborders",
+      "W19PinningTransfer",
+      "W19PinningSquare",
+      "W19SpeckerNegative",
+      "W19PinningLimit",
+      "W19PinningSuccessor",
+      "W19FreedomBounds",
+      "W19FilterShadows",
+      "W19FilterTriangles",
+      "W19OrdinalUltrafilter",
+      "W19FilterThinning",
+      "W19BlockAvoidance",
+      "W19UltrafilterDecisions",
+      "W19EventuallyBoundedRows",
+      "W19TwoPart1",
+      "W19PrefixTree",
+      "W19LimitAlphabetSum",
+      "W19OmegaRows",
+      "W19OmegaRowNormal",
+      "W19OmegaTrace",
+      "W19OmegaSparse",
+      "W19JointOmegaRows",
+      "W19CofinalRowBlocks",
+      "W19BoundedDiagonal",
+      "W19ObstructionChain",
+      "W19FiniteObstructions",
+      "W19ObstructionRanks",
+      "W19ObstructionRanksAudit"
+    ],
+    "external_imports": [
+      "FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Data.Finite.Prod",
+      "Mathlib.Data.Finset.Interval",
+      "Mathlib.Data.Fintype.Pigeonhole",
+      "Mathlib.Data.List.Sort",
+      "Mathlib.Data.Nat.Find",
+      "Mathlib.Data.Nat.Nth",
+      "Mathlib.Data.Nat.Pairing",
+      "Mathlib.Data.Prod.Lex",
+      "Mathlib.Data.Set.Finite.Lattice",
+      "Mathlib.Data.Sigma.Order",
+      "Mathlib.Logic.Equiv.List",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.Filter.Finite",
+      "Mathlib.Order.Filter.Ultrafilter.Basic",
+      "Mathlib.Order.Hom.Set",
+      "Mathlib.Order.ULift",
+      "Mathlib.SetTheory.Cardinal.Ordinal",
+      "Mathlib.SetTheory.Cardinal.ToNat",
+      "Mathlib.SetTheory.Ordinal.Arithmetic",
+      "Mathlib.SetTheory.Ordinal.CantorNormalForm",
+      "Mathlib.SetTheory.Ordinal.Principal",
+      "Mathlib.SetTheory.Ordinal.Rank",
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Contrapose",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Push",
+      "Mathlib.Tactic.SimpRw",
+      "Mathlib.Tactic.SplitIfs"
+    ],
+    "dependency_object_paths": [
+      "/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean",
+      "/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean",
+      "/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean",
+      "/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean",
+      "/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean",
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean"
+    ],
+    "verified_roots": [
+      "W19ExactFinish",
+      "W19ObstructionRanks"
+    ],
+    "exit_status": 0,
+    "finished_at": "2026-12-04T10:47:35.664014+00:00"
+  },
+  "nonempty_streams": {
+    "logs/000-lake-prefix.stdout": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1\n",
+    "logs/001-lean-version.stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "logs/002-lake-prerequisites.stdout": "\u2714 [1174/1174] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (546ms)\nBuild completed successfully (1174 jobs).\n",
+    "logs/003-lake-path.stdout": "/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean\n",
+    "logs/048-W19ExactFinishAudit.stdout": "'W19ExactFinish.finish' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W19ExactFinish.finishExact' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "logs/082-W19ObstructionRanksAudit.stdout": "'W19ObstructionRanks.decreases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W19ObstructionRanks.late_high' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "stream_note": "Every compiler invocation records the length and SHA-256 of stdout and stderr. All nonempty command streams are reproduced verbatim."
+}

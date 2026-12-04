@@ -13,9 +13,11 @@ the exact statements and completed cases.
 
 Start at FIXED_SHAPE_CONTINUATION.md. W19ExactInstruction.sound verifies
 a single shared physical leaf operation with both live wins preserved for
-arbitrary fixed records. The next obligation is to compose operations
-under the three original pair clocks, then use W19ExactFinish.finishExact. It closes the C endpoint for arbitrary
-fixed records and permits an unfinished AB continuation. The
+arbitrary fixed records. W19ExactWord.certificate composes all accepted steps under the three original
+pair clocks, using W19ExactFinish.finishExact for terminal closure. The
+five-event executable fixture passed, including four rejected variants.
+The remaining task is to construct accepted words for broader record families
+and synchronize choices when the history is adaptive. The
 handoff gives a five-event fixture and a second early-finish fixture.
 COMMON_LATE_TRIANGLE.md covers the complete delayed family for every
 natural parameter. Its proof already includes all four exceptional small
@@ -44,3 +46,8 @@ Preserve the exact registered predicate and its countability condition.
 Resolve the answer with an explicit mathematical classification. Reuse the pinned toolchain recorded in the
 verification receipts. Before a whole-theorem submission, check the clean
 submission branch against the current upstream main with its actual checker.
+
+The read-only GitHub-hosted worker verifier completed on a fresh runner at
+commit 0886e1aa155f40388baff9305060e9645a1e235a. Its 79-source replay
+checks both requested roots and all four named declarations. Use
+remote-check/README.md for draft testing when a local toolchain is absent.

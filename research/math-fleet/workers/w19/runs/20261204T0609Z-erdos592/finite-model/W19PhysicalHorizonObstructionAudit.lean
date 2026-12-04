@@ -1,0 +1,5 @@
+import W19PhysicalHorizonObstruction
+#print axioms W19PhysicalHorizonObstruction.flatLength
+#print axioms W19PhysicalHorizonObstruction.realized
+#print axioms W19PhysicalHorizonObstruction.exposedWins
+#print axioms W19PhysicalHorizonObstruction.impossible
