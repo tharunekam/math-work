@@ -1,0 +1,326 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "CatalogRupCore",
+    "CatalogRup35Review",
+    "CounterCap3Review",
+    "CornerFiniteBlockerReview",
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "Component35Review",
+    "Projection35Review",
+    "RegionEncoding35Review",
+    "ConcreteCatalog35Review",
+    "PhysicalSymmetry35Review",
+    "PatternCatalogIndex35Review",
+    "PatternRepresentatives35Review",
+    "PatternBounds35Review",
+    "CornerBlockerReview"
+  ],
+  "module_failures": [
+    {
+      "module": "CounterCap3SavedReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47405204447-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CounterCap3SavedReview.olean",
+        "/packet/derived/CounterCap3SavedReview.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 180.73410671800002,
+      "exit_code": -15,
+      "stopped_for": "module_timeout",
+      "kernel_compile_success": false,
+      "source_sha256": "1caedadf39395af24377071291dfdbf7016d2a86fb950d9bd7d5267e1cbf04eb",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 5724\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CounterCap3Review"
+      ]
+    },
+    {
+      "module": "CornerSlotDecodeReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47405204447-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CornerSlotDecodeReview.olean",
+        "/packet/derived/CornerSlotDecodeReview.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 2.8131810900000005,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "b177f89a339a2dd3084c77840eb377b1f3b04946f62af9b23c4fddadd68d1228",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g \u2265 0\n  0 \u2264 g - 66*i \u2264 59\n  0 \u2264 g - 66*i - 4*j \u2264 3\n  0 \u2264 f \u2264 1\n  0 \u2264 e \u2264 1\n  0 \u2264 d \u2264 14\n  d - j \u2265 1\n  -1 \u2264 4*d + 2*e + 66*f - g \u2264 0\n  7*d + 4*e + 132*f - 2*g \u2265 -16\nwhere\n d := \u2191c\n e := \u2191a\n f := \u2191(r - 15)\n g := \u2191(1020 + 66 * (r - 15) + (4 * c + 2 * a + b) - 1020)\n i := \u2191(1020 + 66 * (r - 15) + (4 * c + 2 * a + b) - 1020) / 66\n j := \u2191((1020 + 66 * (r - 15) + (4 * c + 2 * a + b) - 1020) % 66) / 4",
+          "endPos": {
+            "column": 39,
+            "line": 41
+          },
+          "fileName": "/packet/derived/CornerSlotDecodeReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 34,
+            "line": 41
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 j \u2264 5\n  -2 \u2264 3*i - j \u2264 0\n  66*g + j \u2265 -60\n  0 \u2264 f \u2264 1\n  0 \u2264 e \u2264 1\n  2*e + f \u2264 1\n  0 \u2264 d \u2264 14\n  d - i \u2264 14\n  59 \u2264 4*d + 2*e + 66*f - 66*g - j \u2264 60\nwhere\n d := \u2191c\n e := \u2191a\n f := \u2191(r - 15)\n g := \u2191(1020 + 66 * (r - 15) + (4 * c + 2 * a + b) - 1020) / 66\n i := \u2191((1020 + 66 * (r - 15) + (4 * c + 2 * a + b) - 1020) % 66 - 60) / 3\n j := \u2191((1020 + 66 * (r - 15) + (4 * c + 2 * a + b) - 1020) % 66 - 60)",
+          "endPos": {
+            "column": 39,
+            "line": 41
+          },
+          "fileName": "/packet/derived/CornerSlotDecodeReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 34,
+            "line": 41
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g \u2265 0\n  0 \u2264 g - 66*i \u2264 59\n  0 \u2264 g - 66*i - 4*j \u2264 3\n  0 \u2264 f \u2264 1\n  f - j \u2265 -14\n  0 \u2264 e \u2264 1\n  0 \u2264 d \u2264 1\n  2*d + e \u2264 1\n  -61 \u2264 2*d + 66*e + 3*f - g \u2264 -60\nwhere\n d := \u2191a\n e := \u2191(r - 15)\n f := \u2191(c - 15)\n g := \u2191(1020 + 66 * (r - 15) + (60 + 3 * (c - 15) + 2 * a + b) - 1020)\n i := \u2191(1020 + 66 * (r - 15) + (60 + 3 * (c - 15) + 2 * a + b) - 1020) / 66\n j := \u2191((1020 + 66 * (r - 15) + (60 + 3 * (c - 15) + 2 * a + b) - 1020) % 66) / 4",
+          "endPos": {
+            "column": 39,
+            "line": 41
+          },
+          "fileName": "/packet/derived/CornerSlotDecodeReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 34,
+            "line": 41
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 j \u2264 5\n  -2 \u2264 3*i - j \u2264 0\n  66*g + j \u2265 -60\n  0 \u2264 f \u2264 1\n  f - i \u2265 1\n  0 \u2264 e \u2264 1\n  0 \u2264 d \u2264 1\n  2*d + e \u2264 1\n  -1 \u2264 2*d + 66*e + 3*f - 66*g - j \u2264 0\nwhere\n d := \u2191a\n e := \u2191(r - 15)\n f := \u2191(c - 15)\n g := \u2191(1020 + 66 * (r - 15) + (60 + 3 * (c - 15) + 2 * a + b) - 1020) / 66\n i := \u2191((1020 + 66 * (r - 15) + (60 + 3 * (c - 15) + 2 * a + b) - 1020) % 66 - 60) / 3\n j := \u2191((1020 + 66 * (r - 15) + (60 + 3 * (c - 15) + 2 * a + b) - 1020) % 66 - 60)",
+          "endPos": {
+            "column": 39,
+            "line": 41
+          },
+          "fileName": "/packet/derived/CornerSlotDecodeReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 34,
+            "line": 41
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "3e8ac4627dbb59b7fd824e0b41a9dd1aeec535caa7941a4f068a599b4552d947",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 5724\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 5724\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": []
+    },
+    {
+      "module": "CornerSavedBlockerReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47405204447-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CornerSavedBlockerReview.olean",
+        "/packet/derived/CornerSavedBlockerReview.lean"
+      ],
+      "timeout_seconds": 240,
+      "elapsed_seconds": 240.678814225,
+      "exit_code": -15,
+      "stopped_for": "module_timeout",
+      "kernel_compile_success": false,
+      "source_sha256": "417580c290f674b7cd4f0397559a80575ca7d7d44a3be8511629e62d1e0cc20c",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 5724\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 13765\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CornerBlockerReview"
+      ]
+    },
+    {
+      "module": "CornerIncidenceReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47405204447-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CornerIncidenceReview.olean",
+        "/packet/derived/CornerIncidenceReview.lean"
+      ],
+      "timeout_seconds": 240,
+      "elapsed_seconds": 15.626724108999952,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "25a482e01c73c70966baedd1e988bf6ee7cd4c0cb22cee4df1cd1e3fc0d6682d",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Type mismatch\n  selected_iff (i, j, a, b)\nhas type\n  selected (i, j, a, b) \u2194 Finset.Nonempty (slotShape (i, j, a, b) \u2229 nw)\nbut is expected to have type\n  (i, j, a, b) \u2208 (List.finRange 33).product ((List.finRange 33).product ((List.finRange 2).product (List.finRange 2))) \u2227\n      selected (i, j, a, b) \u2194\n    Finset.Nonempty (slotShape (i, j, a, b) \u2229 nw)",
+          "endPos": {
+            "column": 30,
+            "line": 81
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 2,
+            "line": 81
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "3d6d7cce6a588475b5a41125bffe034210df366cd59be89c42a525e3d13a9976",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 13765\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 13765\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ]
+    },
+    {
+      "module": "CornerBlockerNumericReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerIncidenceReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "79a5c5a62ddf28a6456eaf94a03ecc96025a53300a008825b927aed8ea26fc32",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "215064016b3944f7495f5d269deda258da0572af62bd11781df8bba7d66b2bb5",
+      "local_imports": [
+        "CornerIncidenceReview",
+        "CornerBlockerReview",
+        "CounterCap3Review"
+      ]
+    }
+  ],
+  "axiom_reports": 147,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "11d05b8c7337e60e56504abecbd3c007f1759811",
+  "run_id": 47405204447,
+  "job_id": 145293816002,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47405204447",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47405204447/job/145293816002",
+  "receipt_bytes": 71362,
+  "receipt_sha256": "6dbf5234db2dd17b9c9088c9fa3da761691363688333918550e094f2eff3d691",
+  "input_sha256": {
+    "logs": "4d9ad9242f53c2c6630663e0ff4e028236e645310f4413b17d34d7ddacf1a74b",
+    "request": "2e8a7878ff8aec74a041fbd559b28fe0318e1d5f4d1cb572a4115770035b3a6a",
+    "run": "25970c6f74a072cf0ed889048a20f449f33e81796907755bd3fda7cb2ee1a30f",
+    "job": "48aeb496b563166adad333f1137fd1760d15d5968e8592a275fc20c704a7b836",
+    "identity": "e06278887ae874d5e01368874197b97cf29c0a51f7fbda89e18fb4bfe357b12c"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-catalog-semantics.yml",
+    "workflow_name": "C3333 northwest catalog semantics",
+    "job_name": "helpers",
+    "audit_module": "A214294IndependentHelperAudit",
+    "run_id": 47405204447,
+    "job_id": 145293816002,
+    "run_attempt": 1
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}
