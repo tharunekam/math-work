@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T09:51:00Z",
+  "updated_at": "2026-12-04 10:02:30 UTC",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -178,7 +178,7 @@
     "details": "Hosted Lean 4.33.1 compiled all listed research declarations at their evidence commits; toolchain and mathlib revisions were audited. Helper counts do not constitute strategy coverage. Scratch has too little free disk for a second pinned Lean install, but small local Python, C++, and exact solver replays work.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Read back the bounded maximum-degree branch searches, archive genuine exclusions or unresolved models and continue work on RemainingMixed. Do not publish or advance to another target until H1 is independently and unconditionally verified.",
+  "next_action": "Verify Mantel helper, then use it or the two-shore paired obstruction to address the remaining global interior. Do not submit or change targets before unconditional verification.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
@@ -1162,8 +1162,8 @@
     "target_verified": false
   },
   "pending_helpers": [
-    "None for the assembled conditional proof. The current exact upstream import and all audited helpers have passed.",
-    "Unconditional RemainingMixed is open. The worker proof contains exactly one placeholder."
+    "WeightedMantel.lean: 3 new declarations submitted for pinned kernel check; no changes to the assembled target.",
+    "Unconditional RemainingMixed is open."
   ],
   "target_verified": false,
   "upstream_pr": null,
@@ -2112,6 +2112,52 @@
     "scope": "Sixteen finite maximum-degree cases, read-only Actions workflow, at most four in parallel; no case coverage presumed.",
     "per_case_search_budget_seconds": 225,
     "per_case_witness_attempts": 2500,
-    "unconditional_target_verified": false
+    "unconditional_target_verified": false,
+    "status": "finished",
+    "partitions": 16,
+    "partitions_proved": 0,
+    "learned_steps": 38406,
+    "distinct_profiles": 62014,
+    "aggregate": "SAT",
+    "escaping_point_replay": {
+      "weights": [
+        188383,
+        0,
+        288578,
+        297887,
+        0,
+        252342,
+        1153316,
+        0,
+        1092157,
+        1356910,
+        848323,
+        1125389,
+        305992,
+        1227788,
+        0,
+        1171935
+      ],
+      "denominator": 9309000,
+      "profiles": 62014,
+      "templates_hit": 0,
+      "eligible": 77632,
+      "sparse_witnesses": 4752,
+      "paired_obstruction_violations": 3328,
+      "minimum_single": {
+        "ordered_energy": "107504636849/5416092562500",
+        "saturated_mask": 37216,
+        "pivot": 10
+      },
+      "minimum_paired": {
+        "ordered_energy": "733368276623/14442913500000",
+        "saturated_mask": 10757,
+        "pivot": 6
+      },
+      "max_independent_mass": "18617/46545",
+      "maximum_degree": "18617/46545",
+      "scope": "true weights; template-bank escape only, not an H1 counterexample"
+    },
+    "files": "experiments/decision/degree_cover/union/"
   }
 }
