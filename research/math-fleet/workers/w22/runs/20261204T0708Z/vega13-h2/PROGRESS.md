@@ -69,3 +69,7 @@ The reference compact checker passed eight nonidentical certificate fixtures wit
 Complement cells 18 and 19 each close with one structural pattern and exact Farkas implications. Their full exact trees and independent receipts are recorded. For cell 19, the isolated vertices are {p3,t0,t3}, and the only edge in the remaining two color classes joins p2 to p4. Exact inequalities give half capacity and isolated mass at least 11/50. Direct Lean instantiations are being checked separately.
 
 `support/PackedRadix.lean` proves the signed-integer packing and no-carry theorem for fast coefficient checks. Every dictionary value is tied to its actual coefficient vector, and an explicit bound rules out carry or borrow before radix digits are used to infer nonnegativity. The generic soundness proof compiled with the standard axioms; this is not yet a kernel verification of a complete data tree.
+
+### Normalized half candidates and packed quadratic checks
+
+Lean 4.33.1 checked NormalizedTemplateCore, SidonPacking and FastPacked, with unchanged sources and exit zero. The first supplies a half-weight witness whenever its two inequalities hold. The packed modules prove generic arithmetic implications; no concrete case or full H2 is asserted by these checks. The quiet hourly recovery watch is enabled.
