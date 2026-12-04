@@ -30,6 +30,12 @@ def build(k,m):
     A=(s.eye(N)-K).inv()*T
     q=(s.eye(N)-K).inv()*b
     C=(A-q*ell).applyfunc(s.factor)
+    for row,(a,h) in enumerate(states):
+        expected=m/(a*(a+1))*sum(s.Rational(r)/(m-r) for r in range(1,a+1)) if h==1 else 0
+        assert s.cancel(q[row]-expected)==0
+        if h==1:
+            diagonal=(1-sum(s.Rational(r)/(m-r) for r in range(1,a)))/(a+1)
+            assert s.cancel(C[row,row]-diagonal)==0
     return {'states':states,'K':K,'T':T,'input':b,'output':ell,'A':A,'q':q,'C':C}
 
 
