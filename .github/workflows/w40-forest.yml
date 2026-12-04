@@ -1,0 +1,52 @@
+name: W40 Erdős 107 certificate forest
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-forest.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/compile_leaf.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/replay_forest.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/rup/check_shard.py
+permissions:
+  contents: read
+jobs:
+  refute:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -eu
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $PACKET/checker/inputs/runtime/elan-init.sh" | sha256sum -c
+          sh "$PACKET/checker/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Reconstruct and kernel-check each assigned leaf
+        run: |
+          set -eu
+          echo "918544936a3ccff5bcd608a64afc7400215789974a40584b8710b625a996ed0a  $PACKET/sat-certified-tree.tar.xz" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/w40"
+          tar -xf "$PACKET/sat-certified-tree.tar.xz" -C "$RUNNER_TEMP/w40"
+          lean="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+          "$lean" --version | tee lean-version.txt
+          grep -F '819816b2' lean-version.txt
+          python3 "$PACKET/resume-g2/rup/check_shard.py" "$RUNNER_TEMP/w40/$PACKET/sat/split-tree" "$lean" receipts "$SHARD" 12
+      - name: Archive exact receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-forest-${{ github.sha }}-${{ matrix.shard }}
+          path: |
+            receipts/
+            lean-version.txt
