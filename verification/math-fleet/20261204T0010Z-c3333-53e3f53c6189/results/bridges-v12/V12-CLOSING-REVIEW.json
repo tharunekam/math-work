@@ -1,0 +1,105 @@
+{
+  "kind": "independent_prelaunch_closing_review",
+  "closing_review_passed": true,
+  "packet": "hosted-lean-bridges-v12",
+  "packet_manifest_sha256": "711d6cc9e710f3e6d95acb84672e18b3908b10d525ed326bda608fb2936965fb",
+  "files_including_manifest": 34,
+  "bytes_including_manifest": 377084,
+  "source_manifest_sha256": "69ca3fd1e5546b542ffe5849c90d23e5946f0545904120497966221845940846",
+  "v11_failure_receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69",
+  "launch_builder": {
+    "path": "prepare_bridge_launch_v12.py",
+    "bytes": 6946,
+    "sha256": "723ba1cdc09879c8661d922c3c3d8c3f33fcc66343d909be4a265138d96c9011",
+    "source_review_passed": true,
+    "executed_during_review": false
+  },
+  "result_builder": {
+    "path": "prepare_repaired_modular_v12_completed_results.py",
+    "bytes": 22711,
+    "sha256": "0f4c659dba03d72eb2e780f6d9f2cf523731471e8cd5a66c1490ce5ca24fc70d",
+    "source_review_passed": true,
+    "archival_execution_during_review": false
+  },
+  "request": {
+    "path": "hosted-lean-bridges-v12/helper-request.json",
+    "bytes": 38627,
+    "sha256": "c3943ae03f265def0a407e07fe18ca8243eb25a6ce020b0a5e13a24203bb624b"
+  },
+  "driver": {
+    "path": "hosted-lean-bridges-v12/run_hosted.py",
+    "bytes": 35366,
+    "sha256": "781d10d54dd772db54237411ace25bdafed203dabcb11ca74cdbb59e0ea0b92b"
+  },
+  "workflow": {
+    "path": "hosted-lean-bridges-v12/replay.yml",
+    "bytes": 12309,
+    "sha256": "2aaf1e6db04829e68dd8e4f1d39fd4bde548e3312de9ee9d2ae424df14065662"
+  },
+  "actual_predecessor": {
+    "run_id": 47307224294,
+    "job_id": 144953199047,
+    "evidence_commit": "29087565e5cb657ac32f3ab6f10c68aea21af597",
+    "receipt_sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69",
+    "recovery_sha256": "ffdb25df9a4a4842b14da7eb3a28abbf10e08683d44a1a901899280910df0d2e",
+    "artifact_integrity_sha256": "d69ee636c1558759b8b10e973a45d24655f89c2c6044443b95d6016739afbcc3",
+    "artifact_sha256": "23b7c6421f9331cfc19c5b34912bcfbb36f37a74f26a420ae20afbe0b66b4296",
+    "artifact_id": 15827981106,
+    "artifact_bytes": 4229881,
+    "observed_reports": 183,
+    "required_reports": 191,
+    "accepted_modules": 17,
+    "required_modules": 18,
+    "audit_scope": "successful_modules_only",
+    "helper_check_passed": false,
+    "only_failed_module": "PatternNormalization35Review",
+    "failed_module_exit_code": 1,
+    "failed_module_elapsed_seconds": 3.8034964679999916,
+    "oom_kill_increment": 0
+  },
+  "source_review": {
+    "path": "PATTERN-FINAL-V12-SOURCE-REVIEW.json",
+    "bytes": 2563,
+    "sha256": "de289b7e9b105288d4a07ae60b0d1692347f04e7bdb6ee8c480c30d6ac69b57d"
+  },
+  "changed_source": {
+    "path": "hosted-lean-bridges-v12/derived/PatternNormalization35Review.lean",
+    "bytes": 5614,
+    "sha256": "93baef25b12e1a6394864564018dc7a781a7f710bd9488738538f468bfc3161b"
+  },
+  "checks": {
+    "single_invocation": "python -B hosted-lean-bridges-v12/review/static_check.py --check-manifest",
+    "exit_code": 0,
+    "groups": [
+      "predecessor_and_source_manifest",
+      "genuine_V11_17_of_18_and_183_of_191",
+      "verified_artifact_and_eight_compiler_errors",
+      "seventeen_accepted_source_files_identical",
+      "one_proof_branch_and_alpha_rename_only",
+      "all_191_names_and_audit_source_identical",
+      "three_metadata_only_runtime_edits",
+      "owned_workflow_24_exact_paths_prefix_only_and_unchanged_resources",
+      "strict_result_profile_and_syntax"
+    ],
+    "full_inventory_verified": true
+  },
+  "review_findings": [
+    "The V11 artifact and partial audit bind the 17 retained source bytes to 183 individually observed allowed-axiom reports. Strict V11 acceptance remained false.",
+    "The new driver differs in the final source hash, revision and one validation message. The workflow differs only in its packet prefix. Its 24 exact trigger paths, receipt finalizer, authentication set, shell and strict all-module audit are preserved.",
+    "The result profile requires the real V11 evidence and all 18 modules and 191 original declaration names. It checks the completed run, job, receipt and actual artifact before writing a result.",
+    "The launch builder checks both manifests, both builders, the sealed checker, the failed predecessor receipt and final source bytes before staging. Fresh remote parent and path checks belong to publication."
+  ],
+  "resources": {
+    "combined_seven_pattern_seconds": 900,
+    "source_seconds": 1320,
+    "audit_seconds": 180,
+    "memory": "6g",
+    "cpus": 2
+  },
+  "pending_final_module_reports": 8,
+  "full_191_observed": false,
+  "lean_executed_by_reviewer": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
