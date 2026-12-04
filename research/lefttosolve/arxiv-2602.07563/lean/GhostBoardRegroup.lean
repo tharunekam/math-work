@@ -25,8 +25,13 @@ def regroup (m n : ℕ) : Raw m n ≃ᵐ Columns m n where
   invFun v := (fun r c => (v c).2 r, fun c => (v c).1)
   left_inv _ := rfl
   right_inv _ := rfl
-  measurable_toFun := by fun_prop
-  measurable_invFun := by fun_prop
+  measurable_toFun := by
+    change Measurable (fun p : Raw m n => fun c : Fin n => (p.2 c,fun r : Fin m => p.1 r c))
+    fun_prop
+  measurable_invFun := by
+    change Measurable (fun v : Columns m n => ((fun r : Fin m => fun c : Fin n => (v c).2 r),
+      fun c : Fin n => (v c).1))
+    fun_prop
 
 def columnFlat (m n : ℕ) : Columns m n ≃ᵐ Flat m n where
   toFun := WastlundGhostPhysicalLaw.flatten
@@ -34,7 +39,10 @@ def columnFlat (m n : ℕ) : Columns m n ≃ᵐ Flat m n where
   left_inv _ := rfl
   right_inv f := by funext e; rcases e with ⟨o,c⟩; cases o <;> rfl
   measurable_toFun := WastlundGhostPhysicalLaw.measurableFlatten
-  measurable_invFun := by fun_prop
+  measurable_invFun := by
+    change Measurable (fun f : Flat m n => fun c : Fin n =>
+      (f (none,c),fun r : Fin m => f (some r,c)))
+    fun_prop
 
 theorem rawFlatLaw (m n : ℕ) {h : ℝ} (hh : 0 < h) :
     MeasurePreserving (@rawFlat m n) (rawLaw m n h)

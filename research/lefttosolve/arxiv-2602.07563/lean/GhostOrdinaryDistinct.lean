@@ -92,10 +92,10 @@ theorem ordinaryDistinct (m n : ℕ) :
         apply False.elim (ha _)
         calc
           linearCost s a = amount a x s :=
-            samePrice ∅ a _ x (fun _ h => h.elim) s hs
+            samePrice ∅ a (fun _ => (0:ℝ)) x (fun _ h => h.elim) s hs
           _ = amount a x t := h
           _ = linearCost t a :=
-            samePrice ∅ a x _ (fun _ h => h.elim) t ht
+            samePrice ∅ a x (fun _ => (0:ℝ)) (fun _ h => h.elim) t ht
     · exact Filter.Eventually.of_forall fun _ _ h => (ht h).elim
   · exact Filter.Eventually.of_forall fun _ h => (hs h).elim
 

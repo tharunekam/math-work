@@ -98,7 +98,8 @@ theorem averageError (d : ℕ) {t h : ℝ} (ht : t < 1) (hh : 0 < h)
     hi.mono' ((measurableCurrent d Y hY hh).sub (measurableCubeSum d V hV)).aestronglyMeasurable he
   have hL := integrableCubeSum d ht V hV hb
   have hA : Integrable (current d Y h) (boardLaw m n) := by
-    simpa only [Pi.add_apply, sub_add_cancel] using hD.add hL
+    apply (hD.add hL).congr
+    exact Filter.Eventually.of_forall fun a => sub_add_cancel (current d Y h a) (cubeSum d V a)
   rw [← integral_sub hA hL]
   calc
     _ ≤ ∫ a, (h * errorConstant ι d) *

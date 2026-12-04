@@ -80,11 +80,10 @@ theorem jointFill [DecidableEq C] {B : Ω → ℝ} (hB : Measurable B) (S : Fins
     Measurable (fun p : Ω × (S → ℝ) => fill S (B p.1) p.2 c) := by
   classical
   by_cases hc : c ∈ S
-  · simpa only [fill, dif_pos hc] using
-      ((measurable_pi_apply (⟨c,hc⟩ : S)).comp (measurable_snd : Measurable (Prod.snd : Ω × (S → ℝ) → S → ℝ)))
-  · simpa only [fill, dif_neg hc] using
-      ((hB.comp (measurable_fst : Measurable (Prod.fst : Ω × (S → ℝ) → Ω))).add measurable_const :
-        Measurable (fun p : Ω × (S → ℝ) => B p.1 + 1))
+  · simp only [fill, dif_pos hc]
+    fun_prop
+  · simp only [fill, dif_neg hc]
+    fun_prop
 
 theorem fill_nonnegative [DecidableEq C] {B : ℝ} (hB : 0 ≤ B) (S : Finset C)
     {v : S → ℝ} (hv : v ∈ cube (↥S) B) (c : C) : 0 ≤ fill S B v c := by

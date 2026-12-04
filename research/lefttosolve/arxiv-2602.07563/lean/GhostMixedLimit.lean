@@ -77,7 +77,12 @@ theorem exactMixed (small large : Set (Finset (Edge R C))) (w : R → C → ℝ)
     · intro h c
       by_cases hc : c ∈ S
       · rw [hy c hc]; exact h c
-      · have hlarge : B < x c := lt_of_not_ge (fun h => hc (eqS ▸ (show c ∈ {j | x j ≤ B} from h)))
+      · have hlarge : B < x c := by
+          apply lt_of_not_ge
+          intro h
+          apply hc
+          rw [← hS]
+          exact (mem_cheap B x c).mpr h
         exact hB.trans hlarge.le
     · intro h c
       by_cases hc : c ∈ S
