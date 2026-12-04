@@ -54,10 +54,9 @@ theorem chart {u : ℂ} (hu : ‖u‖ ≤ (26/25 : ℝ)) (a b : ℝ) (ha : 0 < a
     linarith [mul_nonneg hb2 hv2]
   refine ⟨w,hw,?_⟩
   have huv : 25*u = 26*v := by dsimp [v]; ring
+  have hwd : w*((b:ℂ)-a*v) = (b:ℂ)*v-a := (eq_div_iff hd).mp rfl
   have hinv : v*((b:ℂ)+a*w) = a+b*w := by
-    dsimp [w]
-    field_simp [hd]
-    ring
+    linear_combination -hwd
   calc
     _ = 25*u*((b:ℂ)+a*w) := by ring
     _ = 26*(v*((b:ℂ)+a*w)) := by rw [huv]; ring
