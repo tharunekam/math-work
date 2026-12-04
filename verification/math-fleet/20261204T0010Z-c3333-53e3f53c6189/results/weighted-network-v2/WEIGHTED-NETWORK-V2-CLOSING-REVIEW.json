@@ -1,0 +1,286 @@
+{
+  "status": "FOCUSED_CLOSING_STATIC_PASS_REPAIRED_SOURCE_UNCOMPILED",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_at": "2026-12-04T06:01:58.316123+00:00",
+  "packet": "hosted-lean-weighted-network-v2",
+  "scope": "Read-only closing review of sealed manifest, exact source alpha-renaming, complete actual driver/workflow diffs and genuine prior failure evidence. This is not Lean or whole-request acceptance.",
+  "packet_inventory": {
+    "total_files_including_manifest": 39,
+    "total_bytes_including_manifest": 500922,
+    "bound_files_excluding_manifest": 38,
+    "bound_bytes_excluding_manifest": 493868
+  },
+  "exact_files": {
+    "hosted-lean-weighted-network-v2/MANIFEST.json": {
+      "bytes": 7054,
+      "sha256": "00eab986b7b7dba5133b5cd07b1ef2d71eda32fbc82448268d07c34910c75f04"
+    },
+    "hosted-lean-weighted-network-v2/helper-request.json": {
+      "bytes": 13197,
+      "sha256": "7277e34bf3322c280d4c05b68756587f5bb1750a7adfc94efe7ba3e3b2be660c"
+    },
+    "hosted-lean-weighted-network-v2/run_hosted.py": {
+      "bytes": 32262,
+      "sha256": "2ef2c0358ba5f8c1310826aad77f0e04e4e46c672898445e31b8b360af7a4428"
+    },
+    "hosted-lean-weighted-network-v2/replay.yml": {
+      "bytes": 10866,
+      "sha256": "b1dfceacfeef27535b1a4c819b9425fcf4ef1c60a579ee5523b210b110b3d8a4"
+    },
+    "hosted-lean-weighted-network-v2/run_hosted.sh": {
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    "c3333-weighted-network-review-v2/MANIFEST.json": {
+      "bytes": 5572,
+      "sha256": "534ad23412b23dd96f76262e378d319f5ebdaafa72da524ad41b01319c8cda6b"
+    },
+    "c3333-weighted-network-review-v2/WeightedNetwork35Review.lean": {
+      "bytes": 84239,
+      "sha256": "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730"
+    },
+    "CROSS-EXTENSION-PREPARATION-V1-SOURCE-REVIEW-CORRECTION.json": {
+      "bytes": 4833,
+      "sha256": "edc2b9ae3105dc6493271b71a7c35ef63e9b3ab79a8651d0a7643b37134b2fc4"
+    }
+  },
+  "module_inventory": [
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "theorem_count": 23
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "name": "CounterGates35Review",
+      "source": "derived/CounterGates35Review.lean",
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+      "imports": [
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Encoding35"
+      ],
+      "theorem_count": 6
+    },
+    {
+      "name": "SignedGateAssembly35Review",
+      "source": "derived/SignedGateAssembly35Review.lean",
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+      "imports": [
+        "CounterGates35Review"
+      ],
+      "local_imports": [
+        "CounterGates35Review"
+      ],
+      "theorem_count": 11
+    },
+    {
+      "name": "WeightedNetwork35Review",
+      "source": "derived/WeightedNetwork35Review.lean",
+      "bytes": 84239,
+      "sha256": "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730",
+      "imports": [
+        "SignedGateAssembly35Review"
+      ],
+      "local_imports": [
+        "SignedGateAssembly35Review"
+      ],
+      "theorem_count": 11
+    }
+  ],
+  "source_repair": {
+    "old_source_sha256": "1a982713e93bfbea1cc9c3f2bbd619759c762cef4119a81439dffbd8512736bd",
+    "new_source_sha256": "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730",
+    "exact_change": "Only the binder (variable : Nat) and its bound reference (variable, true) in bitValue are renamed to idx.",
+    "code_tokens_changed": 2,
+    "known_reserved_binder_removed": true,
+    "all_other_source_bytes_identical": true,
+    "all_eleven_theorem_statements_and_bodies_unchanged": true,
+    "all_gate_clause_and_frontier_data_unchanged": true,
+    "first_five_dependency_sources_byte_identical": true,
+    "source_compiled": false,
+    "proof_bodies_after_the_prior_parse_error_validated": false
+  },
+  "genuine_failure": {
+    "run_id": 47276293475,
+    "evidence_commit": "f1880e92b3cf549c1e68fd2dd20cb25f9625646b",
+    "helper_check_passed": false,
+    "observed_axiom_report_count": 54,
+    "module": "WeightedNetwork35Review",
+    "exit_code": 1,
+    "elapsed_seconds": 19.016932408999992,
+    "source_sha256": "1a982713e93bfbea1cc9c3f2bbd619759c762cef4119a81439dffbd8512736bd",
+    "error_count": 101,
+    "first_three_errors": [
+      {
+        "line": 19,
+        "column": 34,
+        "data": "unexpected token 'variable'; expected '_' or identifier"
+      },
+      {
+        "line": 19,
+        "column": 42,
+        "data": "unexpected token ':'; expected '(', '[', '{' or '⦃'"
+      },
+      {
+        "line": 20,
+        "column": 55,
+        "data": "unexpected token ','; expected '(', '[', '{' or '⦃'"
+      }
+    ],
+    "unknown_bitValue_errors": 97,
+    "last_message": "maximum number of errors (100; from option `maxErrors`) reached, exiting"
+  },
+  "failure_interpretation": "Weighted V1 failed at the reserved binder with three initial parse errors, 97 unknown-bitValue cascade entries and a final maximum-errors message. The 54 allowed reports concern only the five retained dependencies. The eleven weighted proofs remain unvalidated, and fixing the primary syntax error is not proof acceptance.",
+  "exact_delta_review": {
+    "complete_driver_diff_read": true,
+    "driver_changes": [
+      "WeightedNetwork source hash",
+      "packet revision 1 to 2",
+      "corresponding request error label"
+    ],
+    "scheduler_source_policy_commands_pins_audit_and_strict_acceptance_unchanged": true,
+    "complete_workflow_diff_read": true,
+    "workflow_changes": "Only hosted-lean-weighted-network-v1 to hosted-lean-weighted-network-v2 packet prefix substitution.",
+    "shell_byte_identical": true,
+    "finalizer_byte_identical": true,
+    "original_authentication_modules": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35"
+    ],
+    "required_modules": 6,
+    "required_unique_reports": 65,
+    "dependency_reports": 54,
+    "weighted_reports": 11,
+    "global_source_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "total_absolute_seconds": 1500,
+    "weighted_module_cap_seconds": 300,
+    "memory_limit_gib": 6,
+    "acceptance": "All six exact module rows must succeed; all-module audit scope and the complete 65-name inventory must match; every report must use only allowed axioms. Failed/skipped rows and partial diagnostics cannot become whole-request success.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "publication_identity": {
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "remote_packet": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v2",
+    "workflow_path": ".github/workflows/c3333-weighted-network.yml",
+    "workflow_name": "C3333 weighted counter network",
+    "concurrency_group": "c3333-weighted-network-53e3f53c6189"
+  },
+  "closing_command": "python3 -B hosted-lean-weighted-network-v2/review/static_check.py --packet hosted-lean-weighted-network-v2 --check-manifest",
+  "closing_command_invocations_by_this_review": 1,
+  "closing_exit_code": 0,
+  "static_group_count": 8,
+  "static_result": {
+    "status": "WEIGHTED_V2_FOCUSED_STATIC_PASS_REPAIR_UNCOMPILED",
+    "packet_revision": 2,
+    "module_count": 6,
+    "theorem_count": 65,
+    "dependency_theorem_count": 54,
+    "new_theorem_count": 11,
+    "request_sha256": "7277e34bf3322c280d4c05b68756587f5bb1750a7adfc94efe7ba3e3b2be660c",
+    "driver_sha256": "2ef2c0358ba5f8c1310826aad77f0e04e4e46c672898445e31b8b360af7a4428",
+    "workflow_sha256": "b1dfceacfeef27535b1a4c819b9425fcf4ef1c60a579ee5523b210b110b3d8a4",
+    "checks": {
+      "python_json_shell_syntax": "PASS",
+      "same_six_modules_65_statements_imports_pins_and_audit": "PASS",
+      "exact_two_token_alpha_rename_and_five_dependency_sources_unchanged": "PASS",
+      "genuine_false_receipt_primary_parse_error_cascade_and_54_allowed_reports": "PASS",
+      "genuine_signed_v2_success_and_weighted_v1_artifact_integrity": "PASS",
+      "whole_driver_only_three_metadata_changes_same_strict_gates_and_caps": "PASS",
+      "workflow_prefix_only_twelve_exact_paths_same_finalizer_and_group": "PASS",
+      "frozen_source_provenance_and_protected_manifests": "PASS"
+    },
+    "manifest_checked": {
+      "sha256": "00eab986b7b7dba5133b5cd07b1ef2d71eda32fbc82448268d07c34910c75f04",
+      "bound_files": 38,
+      "bound_bytes": 493868
+    },
+    "lean_executed": false,
+    "kernel_checked": false,
+    "controls_rerun": false,
+    "network_requests": 0,
+    "git_writes": 0,
+    "hosted_jobs_started": 0,
+    "official_checked": false,
+    "full_root_accepted": false,
+    "publication_ready": false
+  },
+  "prior_review_correction": {
+    "path": "CROSS-EXTENSION-PREPARATION-V1-SOURCE-REVIEW-CORRECTION.json",
+    "sha256": "edc2b9ae3105dc6493271b71a7c35ef63e9b3ab79a8651d0a7643b37134b2fc4",
+    "original_report_preserved": true,
+    "statement": "My earlier static source reviews missed the reserved variable binder. The separate superseding correction retracts the Extension V1 no-blocker conclusion and requires V1 not launch unchanged. That miss is not represented as a successful Lean check."
+  },
+  "builder_read_only_followthrough": {
+    "prepare_weighted_network_launch.py": {
+      "bytes": 10004,
+      "sha256": "293a4fd69018cc5acdf1fff15f04d9178915115bc7ded964e46578809f6a9183",
+      "review": "Version 2 pins the exact genuine failed raw receipt before parsing, retains five genuinely checked sources and all 65 names, requires the exact two-token source repair, confines existing-path replacement to the dedicated weighted workflow, and requires root remote absence preflight for all new nonworkflow paths. Text-only assembly and false new-result/official/full-target flags remain. No concrete blocker found."
+    },
+    "prepare_completed_results.py": {
+      "bytes": 17815,
+      "sha256": "39edb9180a04ea9957946785d50e66dee6484662d4b7d8135564727bda9a4a96",
+      "review": "Weighted V2 uses the same exact 6/65 profile and conditional 13/97 union with 37 overlap. Prefix V3 separately uses F8/G13/H17 plus 60 dependencies = 98, explicitly retains diagnostic-only/no-new-progress flags and full 26-report Pattern wording. No actual new result is asserted by this profile addition."
+    },
+    "builders_executed_by_this_review": false,
+    "remote_parent_preflight_performed_by_this_review": false
+  },
+  "concrete_remaining_launch_blockers_identified": [],
+  "actions": {
+    "frozen_packet_or_source_edits": false,
+    "own_new_root_review_artifact_only": true,
+    "lean_executed": false,
+    "historical_controls_rerun": false,
+    "generators_rerun": false,
+    "network_accessed": false,
+    "zip_copies": 0,
+    "hosted_jobs_started": 0,
+    "state_control_or_target_lease_changed": false
+  },
+  "new_hosted_result_observed": false,
+  "new_source_kernel_checked": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

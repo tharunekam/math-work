@@ -1,0 +1,113 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "CounterGates35Review",
+    "SignedGateAssembly35Review"
+  ],
+  "module_failures": [
+    {
+      "module": "WeightedNetwork35Review",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47278861761-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/WeightedNetwork35Review.olean",
+        "/packet/derived/WeightedNetwork35Review.lean"
+      ],
+      "timeout_seconds": 300,
+      "elapsed_seconds": 214.57228691699999,
+      "exit_code": -9,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 7572\noom 34\noom_kill 1\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "SignedGateAssembly35Review"
+      ]
+    }
+  ],
+  "axiom_reports": 54,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "59aef16cf812f8cc2c9683643b30ae83f4a2c7fe",
+  "run_id": 47278861761,
+  "job_id": 144859231114,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47278861761",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47278861761/job/144859231114",
+  "receipt_bytes": 23772,
+  "receipt_sha256": "d2fa6a3c7d1eac358769735961eafaa38e14350ce306a7ec28f9d460d09f32aa",
+  "input_sha256": {
+    "logs": "2090894005dd90c45e9c9666e997e679f5851e00e895c9cc7a71a0bb49a781d8",
+    "request": "7277e34bf3322c280d4c05b68756587f5bb1750a7adfc94efe7ba3e3b2be660c",
+    "run": "fe8dacc1fe807d95a75a1b24f289f97c732681ec2d32d0ad3985e68cf4d3e539",
+    "job": "8b23bc67f915ff42198e83fbcc5361c04657a40052a0de5adff9e92858c22110",
+    "identity": "3584af8608bd03959dc9fe80f41c6c800ad8e3e86da8927cfb7e48a298814be9"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-weighted-network.yml",
+    "workflow_name": "C3333 weighted counter network",
+    "job_name": "helpers",
+    "run_id": 47278861761,
+    "job_id": 144859231114,
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}

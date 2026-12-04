@@ -1,0 +1,293 @@
+{
+  "status": "FOCUSED_CLOSING_STATIC_PASS_NINE_NEW_LEMMAS_UNCOMPILED",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_at": "2026-12-04T06:16:34.360971+00:00",
+  "packet": "hosted-lean-cross-extension-v1",
+  "scope": "Independent read-only sealed-packet review: exact dependency/source/review bindings, complete actual runtime and workflow deltas, source-policy/import/report closure, manifest, and one focused closing check. No Lean execution.",
+  "packet_inventory": {
+    "total_files_including_manifest": 37,
+    "total_bytes_including_manifest": 275254,
+    "bound_files_excluding_manifest": 36,
+    "bound_bytes_excluding_manifest": 268309
+  },
+  "exact_files": {
+    "hosted-lean-cross-extension-v1/MANIFEST.json": {
+      "bytes": 6945,
+      "sha256": "68f3d617e04c4ce1b550f61be7b78c319c95e2202d827d17d551df8599561af9"
+    },
+    "hosted-lean-cross-extension-v1/helper-request.json": {
+      "bytes": 12197,
+      "sha256": "2e5e437da24b9ea785f360c3a5f3453f9735a9c8d67ea310fc61fc21496cd0de"
+    },
+    "hosted-lean-cross-extension-v1/run_hosted.py": {
+      "bytes": 32338,
+      "sha256": "f30c63d6c4e52ae9a903efec125c4e198f6eda2d263eeed8468a777f3388d520"
+    },
+    "hosted-lean-cross-extension-v1/replay.yml": {
+      "bytes": 10840,
+      "sha256": "5f14c4a1631aefe38547357a2ae3697e91d0e1f6ba15c96333782ff3861fc15c"
+    },
+    "hosted-lean-cross-extension-v1/run_hosted.sh": {
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    "c3333-cross-extension-preparation-v2/MANIFEST.json": {
+      "bytes": 2616,
+      "sha256": "62701b5064947a12dfdd1e80630733fd7f8f377a455e69e40fdf27987a9513b9"
+    },
+    "c3333-cross-extension-preparation-v2/CrossExtension35Review.lean": {
+      "bytes": 6588,
+      "sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc"
+    },
+    "CROSS-EXTENSION-PREPARATION-V2-SOURCE-REVIEW.json": {
+      "bytes": 6111,
+      "sha256": "d508aa57e66bfbe2e31d566a9907f1336d523b3ce1008508c1021868746329cf"
+    },
+    "CROSS-EXTENSION-PREPARATION-V1-SOURCE-REVIEW-CORRECTION.json": {
+      "bytes": 4833,
+      "sha256": "edc2b9ae3105dc6493271b71a7c35ef63e9b3ab79a8651d0a7643b37134b2fc4"
+    },
+    "CROSS-EXTENSION-PREPARATION-V1-SOURCE-REVIEW.json": {
+      "bytes": 9634,
+      "sha256": "24715e88e221f59780f196fce64446037da5c495d4e48908c82b4a615bace2e3"
+    }
+  },
+  "module_inventory": [
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "theorem_count": 23
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "name": "CounterGates35Review",
+      "source": "derived/CounterGates35Review.lean",
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+      "imports": [
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Encoding35"
+      ],
+      "theorem_count": 6
+    },
+    {
+      "name": "SignedGateAssembly35Review",
+      "source": "derived/SignedGateAssembly35Review.lean",
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+      "imports": [
+        "CounterGates35Review"
+      ],
+      "local_imports": [
+        "CounterGates35Review"
+      ],
+      "theorem_count": 11
+    },
+    {
+      "name": "CrossExtension35Review",
+      "source": "derived/CrossExtension35Review.lean",
+      "bytes": 6588,
+      "sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc",
+      "imports": [
+        "SignedGateAssembly35Review"
+      ],
+      "local_imports": [
+        "SignedGateAssembly35Review"
+      ],
+      "theorem_count": 9
+    }
+  ],
+  "new_declarations": [
+    "Packing35.CrossExtensionReview.positive_literal",
+    "Packing35.CrossExtensionReview.writeFresh_sum",
+    "Packing35.CrossExtensionReview.writeFresh_carry",
+    "Packing35.CrossExtensionReview.writeFresh_old",
+    "Packing35.CrossExtensionReview.writeFresh_literal",
+    "Packing35.CrossExtensionReview.writeFresh_formula",
+    "Packing35.CrossExtensionReview.half_fresh_extension",
+    "Packing35.CrossExtensionReview.full_fresh_extension",
+    "Packing35.CrossExtensionReview.seven_bits_three_iff"
+  ],
+  "source_and_review_history": {
+    "source_revision": 2,
+    "source_bytes": 6588,
+    "source_sha256": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc",
+    "source_manifest_sha256": "62701b5064947a12dfdd1e80630733fd7f8f377a455e69e40fdf27987a9513b9",
+    "exact_42_code_token_variable_to_idx_repair_reconstructed": true,
+    "all_comments_and_other_source_bytes_unchanged": true,
+    "source_import": "SignedGateAssembly35Review",
+    "no_local_option_override": true,
+    "original_v1_review_preserved_byte_exact": true,
+    "superseding_correction_preserved_byte_exact": true,
+    "subsequent_v2_source_review_preserved_byte_exact": true,
+    "honest_correction": "The V1 static review missed the reserved variable binder and its no-blocker conclusion was retracted. The separate Weighted compiler error is not represented as a compiler run of Extension V1 or V2. Source V2 removes that known syntax blocker but remains uncompiled.",
+    "frozen_source_manifest_historical_review_status_explained": true
+  },
+  "genuine_dependency_evidence": {
+    "run_id": 47267141299,
+    "checked_commit": "a78be2d1a88df4fb667b658f2b2dcf30b2e5360e",
+    "receipt_bytes": 21307,
+    "receipt_sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8",
+    "artifact_integrity_sha256": "f286a2c9dffbd248451e51afafbb0b31d8986b1f1d51de5c415e6977a8164212",
+    "exact_retained_modules": 5,
+    "exact_retained_allowed_reports": 54,
+    "source_bytes_and_report_inventories_retained": true,
+    "original_source_authentication_modules": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35"
+    ],
+    "prior_success_accepts_new_request": false
+  },
+  "actual_driver_and_workflow_delta": {
+    "baseline": "hosted-lean-signed-gates-v2",
+    "complete_driver_diff_read": true,
+    "driver_delta": "Added CrossExtension35Review source/import/cap entry; changed kind, revision and report counts; changed matching validation labels and descriptive limitations. All process commands, source policy, scheduler, cgroup diagnostics, pins, audit generation, postcheck and strict acceptance predicates remain unchanged.",
+    "complete_workflow_diff_read": true,
+    "workflow_delta": "Dedicated cross-extension workflow/name/group/artifact identity and packet prefix, plus the exact sixth-source trigger. Existing own-branch restriction and read-only permission are preserved.",
+    "shell_byte_identical": true,
+    "finalizer_run_block_byte_identical": true,
+    "source_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "total_absolute_seconds": 1500,
+    "new_module_cap_seconds": 180,
+    "memory_limit_gib": 6,
+    "cpus": 2,
+    "resource_increase": false,
+    "required_modules": 6,
+    "required_unique_reports": 63,
+    "dependency_reports": 54,
+    "new_reports": 9,
+    "acceptance": "All six exact source modules must succeed, the audit must cover the complete module inventory, and all 63 distinct declaration reports must use only the allowed axioms. Partial audits and failed/skipped module rows remain false.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "publication_identity": {
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "remote_packet": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-extension-v1",
+    "workflow_path": ".github/workflows/c3333-cross-extension.yml",
+    "workflow_name": "C3333 cross extension",
+    "concurrency_group": "c3333-cross-extension-53e3f53c6189"
+  },
+  "scope_limits": {
+    "no_weighted_module_import": true,
+    "no_weighted_result_assumption": true,
+    "no_concrete_fold_in_this_request": true,
+    "allocation_reference_is_data_evidence_only": true,
+    "proposed_new_theorems": "Generic two-fresh-ID assignment and preservation for bounded variables, signed literals and CNF formulas; half/full gate extension for bounded signed inputs; seven-bit representation of three.",
+    "excluded_claims": [
+      "concrete 66-step fold",
+      "kernel allocation/support invariant",
+      "exact 903-clause extension",
+      "physical boundary meanings",
+      "other counter networks",
+      "full strengthened CNF",
+      "kernel refutation",
+      "official target acceptance"
+    ]
+  },
+  "closing_check": {
+    "command": "python3 -B review/static_check.py --packet . --check-manifest",
+    "workdir": "/workspace/scratch/53e3f53c6189/hosted-lean-cross-extension-v1",
+    "invocations_by_this_review": 1,
+    "exit_code": 0,
+    "static_group_count": 14,
+    "result": {
+      "status": "CROSS_EXTENSION_HOSTED_PACKET_STATIC_PASS_NEW_SOURCE_UNCOMPILED",
+      "packet_kind": "hosted_cross_extension",
+      "packet_revision": 1,
+      "module_count": 6,
+      "theorem_count": 63,
+      "dependency_theorem_count": 54,
+      "new_theorem_count": 9,
+      "request_sha256": "2e5e437da24b9ea785f360c3a5f3453f9735a9c8d67ea310fc61fc21496cd0de",
+      "driver_sha256": "f30c63d6c4e52ae9a903efec125c4e198f6eda2d263eeed8468a777f3388d520",
+      "workflow_sha256": "5f14c4a1631aefe38547357a2ae3697e91d0e1f6ba15c96333782ff3861fc15c",
+      "checks": {
+        "python_json_shell_syntax": "PASS",
+        "exact_six_module_63_report_closure_54_checked_plus_9_new": "PASS",
+        "frozen_sources_pins_policy_imports_and_exact_axiom_print_inventory": "PASS",
+        "generated_exact_audit_source": "PASS",
+        "frozen_generic_extension_repair_and_superseding_review_correction_bound": "PASS",
+        "no_weighted_dependency_or_concrete_fold_acceptance_assumption": "PASS",
+        "genuine_signed_v2_all_five_sources_and_54_allowed_reports": "PASS",
+        "whole_driver_diff_limited_to_inventory_identity_and_descriptive_limits": "PASS",
+        "compiler_scheduler_diagnostics_pin_checks_and_acceptance_logic_unchanged": "PASS",
+        "same_1320_source_180_audit_bounds_and_original_three_authentication": "PASS",
+        "dedicated_workflow_name_path_group_and_twelve_exact_triggers": "PASS",
+        "shell_finalizer_permissions_actions_and_upload_unchanged": "PASS",
+        "previously_executed_runtime_preserved_without_repeating_controls": "PASS",
+        "provenance_manifests_protected_packets_and_privacy_guard": "PASS"
+      },
+      "manifest_checked": {
+        "sha256": "68f3d617e04c4ce1b550f61be7b78c319c95e2202d827d17d551df8599561af9",
+        "bound_files": 36,
+        "bound_bytes": 268309
+      },
+      "new_source_kernel_checked": false,
+      "lean_executed": false,
+      "controls_rerun": false,
+      "network_requests": 0,
+      "git_writes": 0,
+      "hosted_jobs_started": 0,
+      "official_checked": false,
+      "full_root_accepted": false,
+      "publication_ready": false
+    }
+  },
+  "concrete_remaining_launch_blockers_identified": [],
+  "actions": {
+    "frozen_sources_or_packet_modified": false,
+    "own_new_root_review_artifact_only": true,
+    "lean_executed": false,
+    "allocation_checker_rerun": false,
+    "historical_controls_rerun": false,
+    "generators_rerun": false,
+    "network_accessed": false,
+    "zip_copies": 0,
+    "hosted_jobs_started": 0,
+    "state_control_or_target_lease_changed": false
+  },
+  "new_hosted_result_observed": false,
+  "new_source_kernel_checked": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
