@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "problem": "mo-361229",
+  "lane": "monic-line-fiber-bound",
+  "status": "CANDIDATE_UNVERIFIED",
+  "parent_problem_solved": false,
+  "exact_target_acceptance": false,
+  "source": {
+    "bytes": 236819,
+    "sha256": "04e4084711f13ea50d2f7c5f2d7fa67590d61a905b29da7e683f2fe55fa3aecc",
+    "git_blob": "7616f22b48c99f94f0d9d6f5c5dcedf7db70ca44"
+  },
+  "request": {
+    "bytes": 1425,
+    "sha256": "4dae95511da6f902ca083f1ce9a9833200e7d07b119f98dd89a55c59cb79bdd6",
+    "git_blob": "0a60ce5290bb4426c52e77dae37820226eca55fa"
+  },
+  "module_fragment": {
+    "bytes": 1826,
+    "sha256": "43c97e9272f42269c11adcf6c25558b65209915ccaa5c471a433ad3f7d4549bc",
+    "git_blob": "0dd4d5be0ee8de3e6e5bb4affd454ede56d56868"
+  },
+  "new_theorem": "ProfiniteDomain.PointBounds.card_monic_scaledLineFiber_le",
+  "accepted_prerequisite": {
+    "source_blob": "ce35d685756fc908d55f8405a9489a10efdfd84d",
+    "sha256": "5cc312d442bf0606fd7b9f555cd3e938288d65026f034e34a223f78b4199f64c",
+    "run_id": 47410887200,
+    "receipt_blob": "1f6e4dc2491cf34966e1b1245847f91a28191839",
+    "preserved_exact_prefix": true,
+    "used_theorem": "Polynomial.Bivariate.card_le_card_mul_of_fibres"
+  },
+  "scaled_coordinates": {
+    "source_ref": "815eeb2022f12de848d41e814bf44de3ca4988bc",
+    "source_blob": "dae363112221012a16ea7742e26e32458079a50c",
+    "definition": "ProfiniteDomain.PointBounds.scaledLineCoordinates",
+    "definition_body_reused": true,
+    "no_dependency_on_unverified_scaled_sum": true
+  },
+  "integration": "The complete probe contains the accepted curve-core prefix, a standalone copy of scaledLineCoordinates, and the new theorem. The 1826-byte module fragment contains only the new theorem in its namespace; append it where the accepted curve-core and existing scaledLineCoordinates are already available, avoiding duplicate coordinate definitions.",
+  "proof": "For each first coordinate t, map P's coefficient ring by evaluation on the chosen scaled line. Monicity persists under this map and implies the specialized polynomial is nonzero; its natDegree is at most P.natDegree. Apply the accepted finite polynomial-fiber estimate over Finset.univ F, then identify the finite root-set cardinal with Nat.card of its subtype.",
+  "assumptions": "Monic P over k[t₀,…,tₙ][Y], finite field F with a k-algebra structure, arbitrary nonzero denominator coordinates c and arbitrary intercepts/slopes a,b. No irreducibility or generic-parameter assumption.",
+  "verification": {
+    "compiled": false,
+    "placeholder_or_custom_axiom_tokens": 0,
+    "requested_reports": [
+      "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
+      "Polynomial.Bivariate.exists_card_ge_of_monic",
+      "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
+      "MvPolynomial.exists_monic_normalization",
+      "Polynomial.Bivariate.exists_card_all_frobenius_le_add_mul_sqrt",
+      "Polynomial.Bivariate.exists_card_le_of_monic",
+      "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
+      "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible",
+      "ProfiniteDomain.PointBounds.card_monic_scaledLineFiber_le"
+    ]
+  }
+}

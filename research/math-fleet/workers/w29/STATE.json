@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T19:57:04Z",
+  "updated_at": "2026-12-04T19:57:40Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -783,14 +783,20 @@
         "diagnosis": "Prove finite type for the normalization map with RingHom.FiniteType.of_comp_finiteType and uniqueness of maps from integers."
       },
       "scaled-line-counting": {
-        "status": "REQUESTED",
+        "status": "VERIFIED",
         "sha256": "0d43a3601f69022b8148a7bddc085a471921f7e85889768f68d323a9c168d0dd",
         "requested_helpers": [
           "ProfiniteDomain.PointBounds.sum_card_scaledLineFibers",
           "ProfiniteDomain.PointBounds.relative_error_of_general_incidence",
           "ProfiniteDomain.PointBounds.schwartzZippel_of_card_lower_bound"
         ],
-        "previous_failed_run": 47410887551
+        "previous_failed_run": 47410887551,
+        "run": 47412653883,
+        "source_commit": "b5d768567713b36153c6b3547b66a3268af7c76e",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 2,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/scaled-line-counting/47412653883/summary.json"
       },
       "fraction-embedding-open": {
         "status": "VERIFIED",
@@ -860,6 +866,21 @@
           "ProfiniteDomain.ArithmeticSpecialization.exists_integer_preserving_finite_nonzero",
           "ProfiniteDomain.ArithmeticSpecialization.exists_integer_preserving_polynomial_nonzero",
           "ProfiniteDomain.ArithmeticSpecialization.exists_integer_irreducible_specializations_of_away"
+        ]
+      },
+      "monic-line-fiber": {
+        "status": "REQUESTED",
+        "sha256": "04e4084711f13ea50d2f7c5f2d7fa67590d61a905b29da7e683f2fe55fa3aecc",
+        "requested_helpers": [
+          "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
+          "Polynomial.Bivariate.exists_card_ge_of_monic",
+          "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
+          "MvPolynomial.exists_monic_normalization",
+          "Polynomial.Bivariate.exists_card_all_frobenius_le_add_mul_sqrt",
+          "Polynomial.Bivariate.exists_card_le_of_monic",
+          "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
+          "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible",
+          "ProfiniteDomain.PointBounds.card_monic_scaledLineFiber_le"
         ]
       }
     }
