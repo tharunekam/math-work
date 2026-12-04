@@ -14,8 +14,10 @@ theorem positive (a : ℝ) (ha : 0 < a) :
       (∀ c,0 < (v c).1) ∧ ∀ r c,0 < (v c).2 r := by
   classical
   let rates (e : Option R × C) := e.1.elim a (fun _ => (1:ℝ))
-  have hr (e) : 0 < rates e := by cases h : e.1 <;> simp [rates,h,ha]
-  letI (e) : IsProbabilityMeasure (expMeasure (rates e)) := isProbabilityMeasure_expMeasure (hr e)
+  have hr (e : Option R × C) : 0 < rates e := by
+    rcases e with ⟨o,c⟩
+    cases o <;> simp [rates,ha]
+  letI (e : Option R × C) : IsProbabilityMeasure (expMeasure (rates e)) := isProbabilityMeasure_expMeasure (hr e)
   let μ := Measure.pi (fun e => expMeasure (rates e))
   let A := {x : (Option R × C) → ℝ | ∀ e, 0 < x e}
   have hA : MeasurableSet A := by
@@ -38,10 +40,10 @@ theorem differentClocks (a : ℝ) (ha : 0 < a) :
   intro c r eq
   have e : (∑ j ∈ ({(none,c)} : Finset (Option R × C)),flatten v j)=
       ∑ j ∈ ({(some r,c)} : Finset (Option R × C)),flatten v j := by
-    simpa only [Finset.sum_singleton] using eq
+    simpa only [Finset.sum_singleton,flatten,Option.elim_none,Option.elim_some] using eq
   have hs := hv _ _ e
   have e' : ((none,c) : Option R × C)=(some r,c) := Finset.singleton_inj.mp hs
-  exact Option.noConfusion (congrArg Prod.fst e')
+  cases e'
 
 /-- Simultaneous positivity, pairwise physical distinctness, and existence of
 a unique winner for every nonempty permitted family on the actual clock law. -/
