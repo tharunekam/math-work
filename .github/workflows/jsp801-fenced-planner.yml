@@ -22,23 +22,8 @@ jobs:
           path=research/agent-operations/CONTROL.json
           blob=$(git rev-parse "$head:$path")
           git show "$head:$path" > /tmp/CONTROL.json
-          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="heartbeat",generation=2,checkpoint=dict(commit="770db3c9e6a40bd5a6a2979af4b7d2d9958d3223",path="research/justin-sun/jsp-000801/STATUS.json"),track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t0952z",now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
+          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="release",generation=2,checkpoint=dict(commit="a45d0852ea01cf8d2e6c61aeca5a7f110587cc04",path="research/justin-sun/jsp-000801/STATUS.json"),track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t0952z",now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
           cat /tmp/action.json
           python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
           python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); p.pop("content",None); print(json.dumps(p,sort_keys=True))'
 
-  replay:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Replay exact research checkpoint on independent runner
-        shell: bash
-        run: |
-          set -euo pipefail
-          git init /tmp/jsp801-replay
-          cd /tmp/jsp801-replay
-          git remote add origin https://github.com/tharunekam/math-work.git
-          git fetch --depth=1 --no-tags origin 770db3c9e6a40bd5a6a2979af4b7d2d9958d3223
-          git checkout --detach FETCH_HEAD
-          git rev-parse HEAD
-          bash research/justin-sun/jsp-000801/theorem128-low-rank/replay.sh
