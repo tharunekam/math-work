@@ -1,4 +1,4 @@
-name: Check W24 reverse barrier and rectangular saddle lemmas
+name: Check W24 queue, saddle and negative-strip certificates
 
 'on':
   push:
@@ -23,7 +23,7 @@ jobs:
       MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
       SOURCE_DIR: research/lefttosolve/arxiv-2602.07563/lean
       MODULES_JSON: |
-        [{"name":"QueueReverseBarrier","sha256":"96b8773c28b50535704b53977649c57db11b83f9605b0353341e9a2302d15e29","declarations":["WastlundReverseBarrier.complex_step","WastlundReverseBarrier.triangular","WastlundReverseBarrier.uniform_deletion","WastlundReverseBarrier.independent_deletion","WastlundReverseBarrier.extinction_bound","WastlundReverseBarrier.drift_identity","WastlundReverseBarrier.drift_bound","WastlundReverseBarrier.intercept_formula","WastlundReverseBarrier.intercept_nonnegative","WastlundReverseBarrier.numerical_margin"]},{"name":"DenseSaddleStationarity","sha256":"5c323470ea993e22dc387692e8de31a5fd7beeca6cb8b5c2bb1bf4a20841c891","declarations":["WastlundDenseSaddle.quantile_slope","WastlundDenseSaddle.flow_of_potentials","WastlundDenseSaddle.gap_derivatives","WastlundDenseSaddle.first_integral_derivative","WastlundDenseSaddle.age_quotient_derivative","WastlundDenseSaddle.spatial_stationarity","WastlundDenseSaddle.cutoff_stationarity"]}]
+        [{"name":"QueueReverseBarrier","sha256":"96b8773c28b50535704b53977649c57db11b83f9605b0353341e9a2302d15e29","declarations":["WastlundReverseBarrier.complex_step","WastlundReverseBarrier.triangular","WastlundReverseBarrier.uniform_deletion","WastlundReverseBarrier.independent_deletion","WastlundReverseBarrier.extinction_bound","WastlundReverseBarrier.drift_identity","WastlundReverseBarrier.drift_bound","WastlundReverseBarrier.intercept_formula","WastlundReverseBarrier.intercept_nonnegative","WastlundReverseBarrier.numerical_margin"]},{"name":"DenseSaddleStationarity","sha256":"5c323470ea993e22dc387692e8de31a5fd7beeca6cb8b5c2bb1bf4a20841c891","declarations":["WastlundDenseSaddle.quantile_slope","WastlundDenseSaddle.flow_of_potentials","WastlundDenseSaddle.gap_derivatives","WastlundDenseSaddle.first_integral_derivative","WastlundDenseSaddle.age_quotient_derivative","WastlundDenseSaddle.spatial_stationarity","WastlundDenseSaddle.cutoff_stationarity"]},{"name":"NegativeStripCertificate","sha256":"e18a64e7f21c9ad093938a128c0dbcf27fb9a6eadfc6f36a126a53d6c0408808","declarations":["WastlundNegativeStrip.binary_envelope","WastlundNegativeStrip.rational_certificate","WastlundNegativeStrip.density_le_box","WastlundNegativeStrip.six_fifths_integral"]}]
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
