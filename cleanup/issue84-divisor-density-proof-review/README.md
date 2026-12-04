@@ -1,8 +1,13 @@
-# Complete A071324 median proof and divisor-density research
+# Two Lean proofs on alternating divisor sums
 
-**The complete A071324 median theorem passed Lean 4.33.1 in [run 47268400476](https://github.com/tharunekam/math-work/actions/runs/47268400476).** All 20 source modules and the final audit compiled successfully. A second agent verified the exact artifact and reproduced its receipt byte for byte. The public integration claim is [issue 84](https://github.com/tharunekam/math-work/issues/84); the research delivery is [PR 85](https://github.com/tharunekam/math-work/pull/85).
+**Two source questions have complete, unconditional Lean proofs.** For A071324, some strict upper level set of the normalized alternating divisor sum has natural density exactly one half. For A382837, the integers satisfying the alternating-divisor and totient inequality have strictly positive natural density. Both proofs passed Lean 4.33.1 as modular developments and as standalone files. All four research PRs merged into `tharunekam/math-work`. The separate upstream registration and acceptance process remains pending. [A071324 source](https://oeis.org/A071324) · [A382837 source](https://oeis.org/A382837/internal) · [Publication status](PUBLICATION.md)
 
-## Exact theorem
+| Source question | Merged modular proof | Merged standalone proof |
+|---|---|---|
+| A071324 median | `e8986d23bbe99848c639b1ad8b0d05a3f550700c` · [PR 85](https://github.com/tharunekam/math-work/pull/85) | `6f3dc6f82a32da73baa4b91c13c838d64cd73002` · [PR 90](https://github.com/tharunekam/math-work/pull/90) |
+| A382837 positive natural density | `c9334874d956662757ae2501ca9ce6a6ec620234` · [PR 93](https://github.com/tharunekam/math-work/pull/93) | `257d72d88cffb0284fb79d722fcf86bd7e2c0e8d` · [PR 103](https://github.com/tharunekam/math-work/pull/103) |
+
+## A071324 median theorem
 
 For a positive integer n, let χ(n) be the alternating sum of its positive divisors in decreasing order, starting with +n. There exists a real c such that
 
@@ -10,10 +15,10 @@ For a positive integer n, let χ(n) be the alternating sum of its positive divis
 lim N→∞  #{n ∈ {1,…,N} : χ(n)/n > c} / N = 1/2.
 ```
 
-The theorem uses every positive integer, a strict inequality, and ordinary natural density. The final Lean declaration is:
+The theorem uses every positive integer, a strict inequality, and ordinary natural density. Its complete Lean type is
 
 ```lean
-theorem A071324.median : A071324.MedianConjecture
+A071324.median : A071324.MedianConjecture
 ```
 
 It has no additional hypotheses. The original 1,048-byte statement is frozen as SHA-256 `ff3bd03c574cdebd29d672194cf938ddbfe02a645af61c44eb1f7aa4eb69b0ff`. An independently generated audit also checks `example : A071324.MedianConjecture := A071324.median`.
@@ -52,16 +57,12 @@ Earlier runs 47265033065, 47265830911, 47267066879 and 47267870516 failed with g
 
 The separate [standalone run 47270149793](https://github.com/tharunekam/math-work/actions/runs/47270149793) compiled that exact file and passed the full 41-declaration axiom audit. [Its evidence and independent review](verification/run-47270149793) verify the original ZIP, all 22 members, exact reconstruction and a byte-identical receipt replay. Official catalogue status remains separate.
 
-## Companion density result
+## A382837 positive density theorem
 
-`PAPER.md` also gives a complete handwritten proof that the integers satisfying n − χ(n) > φ(n) have a natural density δ ≥ 1/210. That second assertion has internal mathematical review, but no complete Lean verification in this packet.
+The same alternating divisor sum $\chi(n)$ defines the inequality $n-\chi(n)>\varphi(n)$. The Lean declaration `A382837Density.positive_density_exists` proves that a strictly positive real number is the limit of the fraction of positive integers through $N$ satisfying this inequality. The formal lower bound is $1/40320$, obtained from multiples of $8!$. Ivan N. Ianakiev recorded the stronger progression of multiples of $210$ on April 13, 2025, which gives a lower bound of $1/210$ once convergence is known. The numerical estimate near $0.08$ remains empirical. [Original question and attribution](https://oeis.org/A382837/internal) · [Density proof and exact theorem](density/README.md)
 
-The multiples-of-210 inclusion is a prior observation of Ivan N. Ianakiev recorded in [OEIS A382837](https://oeis.org/A382837) on April 13, 2025. It is credited explicitly. The approximate numerical density 0.08 is not certified. `REVIEW.json` binds the manuscript and finite appendix to the reviewed bytes.
+The modular compiler run checked 36 source modules and audited 147 declarations. A second run compiled the 168,375-byte standalone proof and audited the same declarations. The final theorem has only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. [Modular verification](verification/run-47277324819/) · [Standalone verification](verification/run-47279576129/) · [Single-file proof](density/standalone-checker/A382837DensityProof.lean)
 
-## Publication and coordination
+## Canonical publication
 
-The existing Left to Solve A382837 entry concerns the distinct even-gap conjecture, already solved in [canonical PR 20036](https://github.com/lefttosolve2/open-math-agents/pull/20036). This work does not replace that theorem. The A071324 brief returned HTTP 404, and bounded searches found no matching median proposal or canonical proof; a catalogue API search was unavailable, so this is not a comprehensive absence claim.
-
-[PUBLICATION.md](PUBLICATION.md) records the documented proposal → reviewed statement → proof prerequisites and the unresolved catalogue classification. Any proposal must disclose this already public, kernel-verified proof. No external statement approval, canonical solution, prize or exhaustive novelty decision is asserted.
-
-The scoped OPS task remains `cleanup:issue84-divisor-density-proof-review`, run `divisor-density-review-c9e7-20261204`, generation 1. Fresh control records govern ownership. Other sessions' proofs, claims and publication routes are preserved.
+Each source question has a proposal-only branch on the contributor fork. The official format and snapshot-duplicate validator passed for each proposal. The latest exact-head checks found no upstream PR for either branch. Both proposals disclose the public proofs and request catalogue classification. The existing catalogue root `oeis-a382837` credits @KoaOkano’s proof of the separate even-gap conjecture. [Publication status, branch heads and next steps](PUBLICATION.md) · [Existing even-gap proof](https://github.com/lefttosolve2/open-math-agents/pull/20036)
