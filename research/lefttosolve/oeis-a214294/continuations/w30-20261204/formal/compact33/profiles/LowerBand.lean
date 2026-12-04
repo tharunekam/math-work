@@ -87,7 +87,7 @@ theorem start_live {t w ss q f} (h : RowsRun t w ss q f) (live : f.source ≠ 0)
   induction h with
   | stop => exact live
   | @step s ss q finish a valid tail ih =>
-    have next : (move t q a).source ≠ 0 := by apply ih <;> assumption
+    have next : (move t q a).source ≠ 0 := by apply ih; assumption
     intro dead
     apply next
     simp [move,edge,dead]

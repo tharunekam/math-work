@@ -56,7 +56,7 @@ theorem ledger {F : Family} (valid : IsPacking 33 F) :
     costFrom F false 16 0 + costFrom F true 15 0 +
       vacancies 16 (finish valid false) (finish valid true)=(topHoles F).card := by
   rw [seam_card,top_count]
-  exact CapDP.LowerPhysical.account (fun c => (localHoles F false c).card)
+  exact CapDP.LowerPhysical.account _
 
 def Inclusion (child : Children) (src dst charge : Nat) : Prop :=
   ∀ (ins outs : List PairDigit) (gs : List Digit),
@@ -119,40 +119,39 @@ theorem end_readable {F : Family} (valid : IsPacking 33 F) (cert : Envelope) (re
   have input : Reads cert.child (cert.root 0 0) (stateWord 16 (state valid rev 0)) := by
     rw [start_state]
     exact cert.initial
-  have result := follow valid cert rev (width rev) 0 0 (by simp only [Nat.zero_add,le_refl])
-    (by simpa only [Nat.zero_add] using bound) input
+  have result := follow valid cert rev (width rev) 0 0 (by omega) (by omega) input
   simpa only [Nat.zero_add] using result
 
 theorem two_per_half {F : Family} (valid : IsPacking 33 F) (cert : Envelope) (rev : Bool) :
     2≤costFrom F rev (width rev) 0 := by
   by_contra! small
-  have read := end_readable valid cert rev (Nat.le_of_lt small)
+  have read := end_readable valid cert rev (by omega)
   rw [cert.low rev _ small] at read
   exact dead_rejects cert.child cert.dead _ read
 
-private theorem four_hole_split (w e seam : Nat) (west : 2≤w) (east : 2≤e)
-    (small : w+e+seam<5) : w=2 ∧ e=2 ∧ seam=0 := by omega
-
-/-- The actual packing is arbitrary and may place tiles across either measured seam column. -/
+/-- The certificate concerns only the three open transfers, the actual
+packing is arbitrary and may place tiles across either measured seam column. -/
 theorem top_at_least_five (cert : Envelope) {F : Family} (valid : IsPacking 33 F) :
     5≤((holes 33 F).filter (fun p => p.1<16)).card := by
   change 5≤(topHoles F).card
+  have account := ledger valid
+  have west := two_per_half valid cert false
+  have east := two_per_half valid cert true
+  change 2≤costFrom F false 16 0 at west
+  change 2≤costFrom F true 15 0 at east
   by_contra! small
-  have budget : costFrom F false 16 0+costFrom F true 15 0+
-      vacancies 16 (finish valid false) (finish valid true)<5 := calc
-    _ = (topHoles F).card := ledger valid
-    _ < 5 := small
-  obtain ⟨westEq,eastEq,seamEq⟩ := four_hole_split (costFrom F false 16 0) (costFrom F true 15 0)
-    (vacancies 16 (finish valid false) (finish valid true))
-    (two_per_half valid cert false) (two_per_half valid cert true) budget
-  have wr := end_readable valid cert false westEq.le
-  have er := end_readable valid cert true eastEq.le
+  have westEq : costFrom F false 16 0=2 := by omega
+  have eastEq : costFrom F true 15 0=2 := by omega
+  have seamEq : vacancies 16 (finish valid false) (finish valid true)=0 := by omega
+  have wr := end_readable valid cert false (by change costFrom F false 16 0≤2; omega)
+  have er := end_readable valid cert true (by change costFrom F true 15 0≤2; omega)
   change Reads cert.child (cert.root 16 (costFrom F false 16 0)) _ at wr
   change Reads cert.child (cert.root 15 (costFrom F true 15 0)) _ at er
   rw [westEq] at wr
   rw [eastEq] at er
-  apply actual_excludes 16 _ _ (physical_clear valid).1 (physical_clear valid).2 cert.child cert.dead _ _ wr er
-  rw [seamEq]
-  exact cert.seam
+  have ok := cert.seam
+  rw [←seamEq] at ok
+  exact actual_excludes 16 _ _ (physical_clear valid).1 (physical_clear valid).2
+    cert.child cert.dead _ _ wr er ok
 
 end CapDP.UpperChart

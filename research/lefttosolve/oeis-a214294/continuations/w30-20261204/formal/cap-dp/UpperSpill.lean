@@ -28,8 +28,15 @@ theorem chart_upper_image {F : Family} {rev : Bool} {r c : Nat}
   have pt : world 0 rev (r,c)∈(vCells i j a b).image (world 0 rev) :=
     Finset.mem_image.mpr ⟨_,cell,rfl⟩
   rw [eq] at original pt
-  have col : absAnchor rev j<31 := by cases rev <;> simp [absAnchor] <;> omega
-  have arm : absArm rev b≤1 := by cases rev <;> simp [absArm] <;> omega
+  have col : absAnchor rev j<31 := by
+    cases rev
+    · exact hj
+    · change 30-j<31
+      omega
+  have arm : absArm rev b≤1 := by
+    cases rev
+    · exact hb
+    · exact Nat.sub_le 1 b
   apply (upper_witness ..).mpr
   refine ⟨i,absAnchor rev j,a,absArm rev b,hi,col,ha,arm,?_,?_⟩
   · simpa only [Nat.zero_add] using original
@@ -50,7 +57,7 @@ theorem split_upper (F : Family) (r c : Nat) (hc : c<33) :
     · right
       have arm : 1-b≤1 := by omega
       have mapped : vCells i (30-j) a (1-b)∈family F true := by
-        apply CapDP.LowerPhysical.chart_tile (by omega) (by omega) (by omega) ha arm
+        apply CapDP.LowerPhysical.chart_tile (by omega) (by omega) (by change 30-j<15; omega) ha arm
         simpa only [Nat.zero_add,absAnchor,absArm,↓reduceIte,show 30-(30-j)=j by omega,
           show 1-(1-b)=b by omega] using chosen
       apply CapDP.LowerPhysical.shape_in_upper hi (by omega) ha arm mapped
