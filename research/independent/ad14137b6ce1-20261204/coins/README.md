@@ -101,11 +101,19 @@ and an independently implemented replay agree in both terminal-carry cases.
 Only the longer competing payment needs protected prefixes.
 
 `joins/DUAL_INDUCTION.md` is an independently audited all-height induction
-conditional on a finite base through height 21,999. Its signed-digit pressure
-and entropy estimates have exact integer verifiers. That finite base is not
-proved here. Later attempts to sharpen it remain separately labeled research.
-Thus the remaining main obligation is the finite startup of the corridor
-argument, followed by complete Lean formalization and the official root check.
+initially conditional on a finite base through height 21,999. The independently
+audited refinement in `joins/FINITE_STARTUP.md` reduces this to height 1,999
+with a common room at most 0.98B. Its signed-digit pressure, finite carry,
+and room estimates have exact integer checks. The finite base remains open.
+
+The complete height-seven corridor now covers all dimensions s≥22 with
+room at most 2582506491/2684354560 B, approximately 0.962059B. All 42 finite
+stages, their prefix counts, and the inherited inputs were independently
+replayed; see `joins/HEIGHT_SEVEN.md` and its exact receipt and integration
+audit. `lower-tail/` provides further checked arithmetic improvements to
+the lower-height inputs. The remaining main obligation is the finite
+startup at heights eight and above, followed by complete Lean formalization
+and the official root check.
 
 ## New checked finite-mask helper
 
