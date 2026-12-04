@@ -121,9 +121,8 @@ theorem fiber_ae_eq_split [DecidableEq ι] {h : ℝ} (hh : 0 < h) (B : ℝ) (S :
     · intro i
       apply lt_of_not_ge
       intro hle
-      apply i.property
-      rw [← he]
-      exact (mem_cheap B x (i : ι)).mpr hle
+      have hsub : cheap B x ⊆ S := he.le
+      exact i.property (hsub ((mem_cheap B x (i : ι)).mpr hle))
   · rintro ⟨⟨_, hin⟩, hout⟩
     apply Finset.ext
     intro i
