@@ -5,7 +5,7 @@ on:
       - verification/math-fleet/20261204-c3333-53e3f53c6189
     paths:
       - .github/workflows/c3333-catalog-semantics.yml
-      - verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-semantics-v1/**
+      - verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-semantics-v2/**
 permissions:
   contents: read
 concurrency:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     env:
-      PACKET: verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-semantics-v1
+      PACKET: verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-semantics-v2
       GIT_OPTIONAL_LOCKS: '0'
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
@@ -37,7 +37,7 @@ jobs:
           path: evidence
           fetch-depth: 1
           persist-credentials: false
-          sparse-checkout: verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-semantics-v1
+          sparse-checkout: verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-semantics-v2
       - name: Read the original three dependencies at the frozen source commit
         timeout-minutes: 3
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

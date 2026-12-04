@@ -44,6 +44,9 @@ instance (t : Slot) : Decidable (selected t) := inferInstanceAs (Decidable
 
 theorem selected_iff (t : Slot) : selected t ↔ (slotShape t ∩ nw).Nonempty := by
   rcases t with ⟨i,j,a,b⟩
+  change (i.val < 17 ∧ j.val < 17 ∧
+    (i.val+2*a.val < 17 ∨ j.val+2*b.val < 17)) ↔
+    (vCells i.val j.val a.val b.val ∩ nw).Nonempty
   have ha : a.val ≤ 1 := by omega
   have hb : b.val ≤ 1 := by omega
   constructor
@@ -72,9 +75,10 @@ theorem slots_nodup : slots.Nodup := by
 theorem catalog_nodup : catalog.Nodup := slots_nodup.filter _
 
 theorem mem_catalog (t : Slot) : t ∈ catalog ↔ (slotShape t ∩ nw).Nonempty := by
+  rcases t with ⟨i,j,a,b⟩
   simp only [catalog,List.mem_filter,slots,List.mem_product,List.mem_finRange,
     true_and,decide_eq_true_eq]
-  exact selected_iff t
+  exact selected_iff ⟨i,j,a,b⟩
 
 theorem catalog_length : catalog.length = 1152 := by decide
 
@@ -175,6 +179,7 @@ theorem Primitive.physical {F : Family} (packing : IsPacking 35 F)
         by_contra hc
         exact hp (Finset.mem_sdiff.mpr ⟨nw_inside (point_mem p),hc⟩)
       obtain ⟨tile,ht,hpTile⟩ := Finset.mem_biUnion.mp covered
+      change point p ∈ tile at hpTile
       obtain ⟨i,hi⟩ := catalog_complete (packing.1 tile ht)
         ⟨point p,Finset.mem_inter.mpr ⟨hpTile,point_mem p⟩⟩
       have selected : shapeAt i ∈ F := by simpa only [hi] using ht
@@ -214,12 +219,12 @@ theorem Primitive.ids_bounded (q : Primitive) (lit : ℕ × Bool) (mem : lit ∈
       subst lit
       exact holeCode_lt p
   | conflict i j =>
-    simp only [Primitive.clause,List.mem_cons,List.mem_singleton] at mem
+    simp only [Primitive.clause,List.mem_cons,List.not_mem_nil,or_false] at mem
     rcases mem with rfl | rfl
     · exact Nat.lt_trans (tileCode_lt i) (by decide)
     · exact Nat.lt_trans (tileCode_lt j) (by decide)
   | tileHole i p =>
-    simp only [Primitive.clause,List.mem_cons,List.mem_singleton] at mem
+    simp only [Primitive.clause,List.mem_cons,List.not_mem_nil,or_false] at mem
     rcases mem with rfl | rfl
     · exact Nat.lt_trans (tileCode_lt i) (by decide)
     · exact holeCode_lt p
@@ -227,7 +232,7 @@ theorem Primitive.ids_bounded (q : Primitive) (lit : ℕ × Bool) (mem : lit ∈
 /-- Assigning later auxiliary variables preserves every incidence clause. -/
 theorem Primitive.physical_extension {F : Family} (packing : IsPacking 35 F)
     (q : Primitive) (good : q.valid) (b : ℕ → Bool)
-    (same : ∀ v, v < 1442 → b v = physical F v) : q.clause.eval b = true := by
+    (same : ∀ v, v < 1442 → b v = CornerIncidenceReview.physical F v) : q.clause.eval b = true := by
   obtain ⟨lit,mem,yes⟩ := List.any_eq_true.mp (q.physical packing good)
   apply List.any_eq_true.mpr
   refine ⟨lit,mem,?_⟩

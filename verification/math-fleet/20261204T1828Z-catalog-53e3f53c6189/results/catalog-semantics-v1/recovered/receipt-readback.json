@@ -1,0 +1,447 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "CatalogRupCore",
+    "CatalogRup35Review",
+    "CounterCap3Review",
+    "CornerFiniteBlockerReview",
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "Component35Review",
+    "Projection35Review",
+    "RegionEncoding35Review",
+    "ConcreteCatalog35Review",
+    "PhysicalSymmetry35Review",
+    "PatternCatalogIndex35Review",
+    "PatternRepresentatives35Review",
+    "PatternBounds35Review",
+    "CornerBlockerReview"
+  ],
+  "module_failures": [
+    {
+      "module": "CounterCap3SavedReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47402853204-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CounterCap3SavedReview.olean",
+        "/packet/derived/CounterCap3SavedReview.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 9.008304729000002,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "250346d830bb8a0b83183b6bc429c1c62cb93c4a27dce75a06cad8ddb0fefa86",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Tactic `decide` failed for proposition\n  savedCounterClauses.toArray = (CNF.relabel varCode (formula orderedPrimitives)).clauses\nbecause its `Decidable` instance\n  savedCounterClauses.toArray.instDecidableEq (CNF.relabel varCode (formula orderedPrimitives)).clauses\ndid not reduce to `isTrue` or `isFalse`.\n\nAfter unfolding the instance `Array.instDecidableEq`, reduction got stuck at the `Decidable` instance\n  match (CNF.relabel varCode (formula orderedPrimitives)).clauses with\n  | \u22ef => isFalse \u22ef\n  | \u22ef =>\n    {\n          toList :=\n            [(1153, false), (1442, true)] ::\n              [(1154, false), (1445, true)] ::\n                [(1442, false), (1445, true)] ::\n                  [(1443, false), (1446, true)] ::\n                    [(1444, false), (1447, true)] ::\n                      [(1154, false), (1442, false), (1446, true)] ::\n                        [(1154, false), (1443, false), (1447, true)] ::\n                          have y :=\n                            [(1447, false), (1450, true)] ::\n                              [(1155, false), (1445, false), (1449, true)] ::\n                                [(1155, false), (1446, false), (1450, true)] ::\n                                  [(1155, false), (1447, false)] ::\n                                    have y :=\n                                      have y :=\n                                        [(1157, false), (1452, false), (1456, true)] ::\n                                          [(1157, false), (1453, false)] ::\n                                            [(1158, false), (1457, true)] ::\n                                              [(1454, false), (1457, true)] ::\n                                                have y :=\n                                                  have y :=\n                                                    have y :=\n                                                      [(1467, false), (1470, true)] ::\n                                                        [(1468, false), (1471, true)] ::\n                                                          [(1162, false), (1466, false), (1470, true)] ::\n                                                            [(1162, false), (1467, false), (1471, true)] ::\n                                                              have y :=\n                                                                have y :=\n                                                                  have y :=\n                                                                    have y :=\n                                                                      [(1494, false), (1497, true)] ::\n                                                                        [(1495, false), (1498, true)] ::\n                                                                          [(1171, false), (1493, false),\n                                                                              (1497, true)] ::\n                                                                            [(1171, false), (1494, false),\n                                                                                (1498, true)] ::\n                                                                              have y :=\n                                                                                have y :=\n                                                                                  have y :=\n                                                                                    have y :=\n                                                                                      have y :=\n                                                                                        [(1548, false), (1551, true)] ::\n                                                                                          [(1549, false),\n                                                                                              (1552, true)] ::\n                                                                                            [(1189, false),\n                                                                                                (1547, false),\n                                                                                                (1551, true)] ::\n                                                                                              [(1189, false),\n                                                                                                  (1548, false),\n                                                                                                  (1552, true)] ::\n                                                                                                have y :=\n                                                                                                  have y :=\n                                                                                                    have y :=\n                                                                                                      have y :=\n                                                                                                        have y :=\n                                                                                                          have y := \u22ef;\n                                                                                                          \u22ef;\n                                                                                                        have y := \u22ef;\n                                                                                                        \u22ef;\n                                                                                                      have y :=\n                                                                                                        have y := \u22ef;\n                                                                                                        \u22ef;\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y :=\n                                                                                                      have y :=\n                                                                                                        have y := \u22ef;\n                                                                                                        \u22ef;\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y :=\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    [[(1216, false),\n                                                                                                        (1630, false)],\n                                                                                                      \u22ef];\n                                                                                                  have y :=\n                                                                                                    have y :=\n                                                                                                      have y :=\n                                                                                                        have y := \u22ef;\n                                                                                                        \u22ef;\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y :=\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  have y :=\n                                                                                                    have y :=\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  have y :=\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  [[(1207, false),\n                                                                                                      (1603, false)],\n                                                                                                    \u22ef];\n                                                                                                have y :=\n                                                                                                  have y :=\n                                                                                                    have y :=\n                                                                                                      have y :=\n                                                                                                        have y := \u22ef;\n                                                                                                        \u22ef;\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y :=\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  have y :=\n                                                                                                    have y :=\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  have y :=\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  [[(1198, false),\n                                                                                                      (1576, false)],\n                                                                                                    \u22ef];\n                                                                                                have y :=\n                                                                                                  have y :=\n                                                                                                    have y :=\n                                                                                                      have y := \u22ef;\n                                                                                                      \u22ef;\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  have y :=\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  have y := \u22ef;\n                                                                                                  \u22ef;\n                                                                                                have y :=\n                                                                                                  have y :=\n                                                                                                    have y := \u22ef;\n                                                                                                    \u22ef;\n                                                                                                  have y := \u22ef;\n                                                                                                  \u22ef;\n                                                                                                have y :=\n                                                                                                  have y := \u22ef;\n                                                                                                  \u22ef;\n                                                                                                [[(1189, false),\n                                                                                                    (1549, false)],\n                                                                                                  \u22ef];\n                                                                                      [(1188, false), (1545, false),\n                                                                                          (1549, true)] ::\n                                                                                        [(1188, false),\n                                                                                            (1546, false)] ::\n                                                                                          [(1189, false),\n                                                                                              (1550, true)] ::\n                                                                                            [(1547, false),\n                                                                                                (1550, true)] ::\n                                                                                              y;\n                                                                                    have y :=\n                                                                                      [(1544, false), (1547, true)] ::\n                                                                                        [(1545, false), (1548, true)] ::\n                                                                                          [(1546, false),\n                                                                                              (1549, true)] ::\n                                                                                            [(1188, false),\n                                                                                                (1544, false),\n                                                                                                (1548, true)] ::\n                                                                                              y;\n                                                                                    [(1187, false), (1541, false),\n                                                                                        (1545, true)] ::\n                                                                                      [(1187, false), (1542, false),\n                                                                                          (1546, true)] ::\n                                                                                        [(1187, false),\n                                                                                            (1543, false)] ::\n                                                                                          [(1188, false),\n                                                                                              (1547, true)] ::\n                                                                                            y;\n                                                                                  have y :=\n                                                                                    have y :=\n                                                                                      [(1187, false), (1544, true)] ::\n                                                                                        [(1541, false), (1544, true)] ::\n                                                                                          [(1542, false),\n                                                                                              (1545, true)] ::\n                                                                                            [(1543, false),\n                                                                                                (1546, true)] ::\n                                                                                              y;\n                                                                                    [(1540, false), (1543, true)] ::\n                                                                                      [(1186, false), (1538, false),\n                                                                                          (1542, true)] ::\n                                                                                        [(1186, false), (1539, false),\n                                                                                            (1543, true)] ::\n                                                                                          [(1186, false),\n                                                                                              (1540, false)] ::\n                                                                                            y;\n                                                                                  have y :=\n                                                                                    [(1185, false), (1537, false)] ::\n                                                                                      [(1186, false), (1541, true)] ::\n                                                                                        [(1538, false), (1541, true)] ::\n                                                                                          [(1539, false),\n                                                                                              (1542, true)] ::\n                                                                                            y;\n                                                                                  [(1536, false), (1539, true)] ::\n                                                                                    [(1537, false), (1540, true)] ::\n                                                                                      [(1185, false), (1535, false),\n                                                                                          (1539, true)] ::\n                                                                                        [(1185, false), (1536, false),\n                                                                                            (1540, true)] ::\n                                                                                          y;\n                                                                                have y :=\n                                                                                  have y :=\n                                                                                    have y :=\n                                                                                      [(1184, false), (1533, false),\n                                                                                          (1537, true)] ::\n                                                                                        [(1184, false),\n                                                                                            (1534, false)] ::\n                                                                                          [(1185, false),\n                                                                                              (1538, true)] ::\n                                                                                            [(1535, false),\n                                                                                                (1538, true)] ::\n                                                                                              y;\n                                                                                    [(1532, false), (1535, true)] ::\n                                                                                      [(1533, false), (1536, true)] ::\n                                                                                        [(1534, false), (1537, true)] ::\n                                                                                          [(1184, false), (1532, false),\n                                                                                              (1536, true)] ::\n                                                                                            y;\n                                                                                  have y :=\n                                                                                    [(1183, false), (1529, false),\n                                                                                        (1533, true)] ::\n                                                                                      [(1183, false), (1530, false),\n                                                                                          (1534, true)] ::\n                                                                                        [(1183, false),\n                                                                                            (1531, false)] ::\n                                                                                          [(1184, false),\n                                                                                              (1535, true)] ::\n                                                                                            y;\n                                                                                  [(1183, false), (1532, true)] ::\n                                                                                    [(1529, false), (1532, true)] ::\n                                                                                      [(1530, false), (1533, true)] ::\n                                                                                        [(1531, false), (1534, true)] ::\n                                                                                          y;\n                                                                                have y :=\n                                                                                  have y :=\n                                                                                    [(1528, false), (1531, true)] ::\n                                                                                      [(1182, false), (1526, false),\n                                                                                          (1530, true)] ::\n                                                                                        [(1182, false), (1527, false),\n                                                                                            (1531, true)] ::\n                                                                                          [(1182, false),\n                                                                                              (1528, false)] ::\n                                                                                            y;\n                                                                                  [(1181, false), (1525, false)] ::\n                                                                                    [(1182, false), (1529, true)] ::\n                                                                                      [(1526, false), (1529, true)] ::\n                                                                                        [(1527, false), (1530, true)] ::\n                                                                                          y;\n                                                                                [(1180, false), (1522, false)] ::\n                                                                                  [(1181, false), (1526, true)] ::\n                                                                                    [(1523, false), (1526, true)] ::\n                                                                                      [(1524, false), (1527, true)] ::\n                                                                                        [(1525, false), (1528, true)] ::\n                                                                                          [(1181, false), (1523, false),\n                                                                                              (1527, true)] ::\n                                                                                            [(1181, false),\n                                                                                                (1524, false),\n                                                                                                (1528, true)] ::\n                                                                                              y;\n                                                                              have y :=\n                                                                                have y :=\n                                                                                  have y :=\n                                                                                    have y :=\n                                                                                      [(1521, false), (1524, true)] ::\n                                                                                        [(1522, false), (1525, true)] ::\n                                                                                          [(1180, false), (1520, false),\n                                                                                              (1524, true)] ::\n                                                                                            [(1180, false),\n                                                                                                (1521, false),\n                                                                                                (1525, true)] ::\n                                                                                              y;\n                                                                                    [(1179, false), (1518, false),\n                                                                                        (1522, true)] ::\n                                                                                      [(1179, false), (1519, false)] ::\n                                                                                        [(1180, false), (1523, true)] ::\n                                                                                          [(1520, false),\n                                                                                              (1523, true)] ::\n                                                                                            y;\n                                                                                  have y :=\n                                                                                    [(1517, false), (1520, true)] ::\n                                                                                      [(1518, false), (1521, true)] ::\n                                                                                        [(1519, false), (1522, true)] ::\n                                                                                          [(1179, false), (1517, false),\n                                                                                              (1521, true)] ::\n                                                                                            y;\n                                                                                  [(1178, false), (1514, false),\n                                                                                      (1518, true)] ::\n                                                                                    [(1178, false), (1515, false),\n                                                                                        (1519, true)] ::\n                                                                                      [(1178, false), (1516, false)] ::\n                                                                                        [(1179, false), (1520, true)] ::\n                                                                                          y;\n                                                                                have y :=\n                                                                                  have y :=\n                                                                                    [(1178, false), (1517, true)] ::\n                                                                                      [(1514, false), (1517, true)] ::\n                                                                                        [(1515, false), (1518, true)] ::\n                                                                                          [(1516, false),\n                                                                                              (1519, true)] ::\n                                                                                            y;\n                                                                                  [(1513, false), (1516, true)] ::\n                                                                                    [(1177, false), (1511, false),\n                                                                                        (1515, true)] ::\n                                                                                      [(1177, false), (1512, false),\n                                                                                          (1516, true)] ::\n                                                                                        [(1177, false),\n                                                                                            (1513, false)] ::\n                                                                                          y;\n                                                                                have y :=\n                                                                                  [(1176, false), (1510, false)] ::\n                                                                                    [(1177, false), (1514, true)] ::\n                                                                                      [(1511, false), (1514, true)] ::\n                                                                                        [(1512, false), (1515, true)] ::\n                                                                                          y;\n                                                                                [(1509, false), (1512, true)] ::\n                                                                                  [(1510, false), (1513, true)] ::\n                                                                                    [(1176, false), (1508, false),\n                                                                                        (1512, true)] ::\n                                                                                      [(1176, false), (1509, false),\n                                                                                          (1513, true)] ::\n                                                                                        y;\n                                                                              have y :=\n                                                                                have y :=\n                                                                                  have y :=\n                                                                                    [(1175, false), (1506, false),\n                                                                                        (1510, true)] ::\n                                                                                      [(1175, false), (1507, false)] ::\n                                                                                        [(1176, false), (1511, true)] ::\n                                                                                          [(1508, false),\n                                                                                              (1511, true)] ::\n                                                                                            y;\n                                                                                  [(1505, false), (1508, true)] ::\n                                                                                    [(1506, false), (1509, true)] ::\n                                                                                      [(1507, false), (1510, true)] ::\n                                                                                        [(1175, false), (1505, false),\n                                                                                            (1509, true)] ::\n                                                                                          y;\n                                                                                have y :=\n                                                                                  [(1174, false), (1502, false),\n                                                                                      (1506, true)] ::\n                                                                                    [(1174, false), (1503, false),\n                                                                                        (1507, true)] ::\n                                                                                      [(1174, false), (1504, false)] ::\n                                                                                        [(1175, false), (1508, true)] ::\n                                                                                          y;\n                                                                                [(1174, false), (1505, true)] ::\n                                                                                  [(1502, false), (1505, true)] ::\n                                                                                    [(1503, false), (1506, true)] ::\n                                                                                      [(1504, false), (1507, true)] ::\n                                                                                        y;\n                                                                              have y :=\n                                                                                have y :=\n                                                                                  [(1501, false), (1504, true)] ::\n                                                                                    [(1173, false), (1499, false),\n                                                                                        (1503, true)] ::\n                                                                                      [(1173, false), (1500, false),\n                                                                                          (1504, true)] ::\n                                                                                        [(1173, false),\n                                                                                            (1501, false)] ::\n                                                                                          y;\n                                                                                [(1172, false), (1498, false)] ::\n                                                                                  [(1173, false), (1502, true)] ::\n                                                                                    [(1499, false), (1502, true)] ::\n                                                                                      [(1500, false), (1503, true)] ::\n                                                                                        y;\n                                                                              [(1171, false), (1495, false)] ::\n                                                                                [(1172, false), (1499, true)] ::\n                                                                                  [(1496, false), (1499, true)] ::\n                                                                                    [(1497, false), (1500, true)] ::\n                                                                                      [(1498, false), (1501, true)] ::\n                                                                                        [(1172, false), (1496, false),\n                                                                                            (1500, true)] ::\n                                                                                          [(1172, false), (1497, false),\n                                                                                              (1501, true)] ::\n                                                                                            y;\n                                                                    [(1170, false), (1491, false), (1495, true)] ::\n                                                                      [(1170, false), (1492, false)] ::\n                                                                        [(1171, false), (1496, true)] ::\n                                                                          [(1493, false), (1496, true)] :: y;\n                                                                  have y :=\n                                                                    [(1490, false), (1493, true)] ::\n                                                                      [(1491, false), (1494, true)] ::\n                                                                        [(1492, false), (1495, true)] ::\n                                                                          [(1170, false), (1490, false),\n                                                                              (1494, true)] ::\n                                                                            y;\n                                                                  [[(1169, false), (1487, false), (1491, true)],\n                                                                    [(1169, false), (1488, false), (1492, true)],\n                                                                    [(1169, false), (1489, false)],\n                                                                    [(1170, false), (1493, true), \u22ef], \u22ef];\n                                                                \u22ef;\n                                                              \u22ef;\n                                                    \u22ef;\n                                                  \u22ef;\n                                                \u22ef;\n                                      \u22ef;\n                                    \u22ef;\n                          \u22ef }.instDecidableEqImpl\n      \u22ef",
+          "endPos": {
+            "column": 8,
+            "line": 2038
+          },
+          "fileName": "/packet/derived/CounterCap3SavedReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 2,
+            "line": 2038
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "989e0049e71521491bf96591a98d7884eb10cea4fd397893744983a06e626820",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CounterCap3Review"
+      ]
+    },
+    {
+      "module": "CornerIncidenceReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47402853204-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CornerIncidenceReview.olean",
+        "/packet/derived/CornerIncidenceReview.lean"
+      ],
+      "timeout_seconds": 240,
+      "elapsed_seconds": 7.806794630000013,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "2a4904bd0a9553df5fb735c3925f53256590c0be62ccdaffac41aa3c64211bbc",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 h \u2264 32\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 16\n  0 \u2264 e \u2264 16\n  e + 2*g \u2264 16\n  0 \u2264 d \u2264 1\n  0 \u2264 c \u2264 1\n  2*c - e + h \u2264 -1\nwhere\n c := \u2191\u2191a\n d := \u2191\u2191b\n e := \u2191\u2191(i, j, a, b).1\n f := \u2191\u2191(i, j, a, b).2.1\n g := \u2191\u2191(i, j, a, b).2.2.1\n h := \u2191\u2191i",
+          "endPos": {
+            "column": 45,
+            "line": 53
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 40,
+            "line": 53
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 h \u2264 32\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 16\n  0 \u2264 e \u2264 16\n  e + 2*g \u2264 16\n  0 \u2264 d \u2264 1\n  0 \u2264 c \u2264 1\n  2*c - e + h \u2265 3\nwhere\n c := \u2191\u2191a\n d := \u2191\u2191b\n e := \u2191\u2191(i, j, a, b).1\n f := \u2191\u2191(i, j, a, b).2.1\n g := \u2191\u2191(i, j, a, b).2.2.1\n h := \u2191\u2191i",
+          "endPos": {
+            "column": 54,
+            "line": 53
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 49,
+            "line": 53
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 h \u2264 32\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 16\n  f - h \u2265 1\n  0 \u2264 e \u2264 16\n  e + 2*g \u2264 16\n  0 \u2264 d \u2264 1\n  0 \u2264 c \u2264 1\nwhere\n c := \u2191\u2191a\n d := \u2191\u2191b\n e := \u2191\u2191(i, j, a, b).1\n f := \u2191\u2191(i, j, a, b).2.1\n g := \u2191\u2191(i, j, a, b).2.2.1\n h := \u2191\u2191j",
+          "endPos": {
+            "column": 63,
+            "line": 53
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 58,
+            "line": 53
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 h \u2264 32\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 16\n  f - h \u2264 -3\n  0 \u2264 e \u2264 16\n  e + 2*g \u2264 16\n  0 \u2264 d \u2264 1\n  0 \u2264 c \u2264 1\nwhere\n c := \u2191\u2191a\n d := \u2191\u2191b\n e := \u2191\u2191(i, j, a, b).1\n f := \u2191\u2191(i, j, a, b).2.1\n g := \u2191\u2191(i, j, a, b).2.2.1\n h := \u2191\u2191j",
+          "endPos": {
+            "column": 72,
+            "line": 53
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 67,
+            "line": 53
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 h \u2264 32\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 16\n  f + 2*g \u2264 16\n  0 \u2264 e \u2264 16\n  e - h \u2265 1\n  0 \u2264 d \u2264 1\n  0 \u2264 c \u2264 1\nwhere\n c := \u2191\u2191a\n d := \u2191\u2191b\n e := \u2191\u2191(i, j, a, b).1\n f := \u2191\u2191(i, j, a, b).2.1\n g := \u2191\u2191(i, j, a, b).2.2.2\n h := \u2191\u2191i",
+          "endPos": {
+            "column": 45,
+            "line": 56
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 40,
+            "line": 56
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 h \u2264 32\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 16\n  f + 2*g \u2264 16\n  0 \u2264 e \u2264 16\n  e - h \u2264 -3\n  0 \u2264 d \u2264 1\n  0 \u2264 c \u2264 1\nwhere\n c := \u2191\u2191a\n d := \u2191\u2191b\n e := \u2191\u2191(i, j, a, b).1\n f := \u2191\u2191(i, j, a, b).2.1\n g := \u2191\u2191(i, j, a, b).2.2.2\n h := \u2191\u2191i",
+          "endPos": {
+            "column": 54,
+            "line": 56
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 49,
+            "line": 56
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 h \u2264 32\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 16\n  f + 2*g \u2264 16\n  0 \u2264 e \u2264 16\n  0 \u2264 d \u2264 1\n  2*d - f + h \u2264 -1\n  0 \u2264 c \u2264 1\nwhere\n c := \u2191\u2191a\n d := \u2191\u2191b\n e := \u2191\u2191(i, j, a, b).1\n f := \u2191\u2191(i, j, a, b).2.1\n g := \u2191\u2191(i, j, a, b).2.2.2\n h := \u2191\u2191j",
+          "endPos": {
+            "column": 63,
+            "line": 56
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 58,
+            "line": 56
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 h \u2264 32\n  0 \u2264 g \u2264 1\n  0 \u2264 f \u2264 16\n  f + 2*g \u2264 16\n  0 \u2264 e \u2264 16\n  0 \u2264 d \u2264 1\n  2*d - f + h \u2265 3\n  0 \u2264 c \u2264 1\nwhere\n c := \u2191\u2191a\n d := \u2191\u2191b\n e := \u2191\u2191(i, j, a, b).1\n f := \u2191\u2191(i, j, a, b).2.1\n g := \u2191\u2191(i, j, a, b).2.2.2\n h := \u2191\u2191j",
+          "endPos": {
+            "column": 72,
+            "line": 56
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 67,
+            "line": 56
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  17 \u2264 l \u2264 32\n  0 \u2264 k \u2264 32\n  0 \u2264 g \u2264 16\n  0 \u2264 g - k \u2264 2\n  0 \u2264 f \u2264 32\n  0 \u2264 e \u2264 1\n  0 \u2264 d \u2264 1\n  0 \u2264 d \u2264 1\n  0 \u2264 2*d + f \u2264 16\nwhere\n d := \u2191\u2191a\n e := \u2191\u2191b\n f := \u2191\u2191(i, j, a, b).1\n g := \u2191c\n k := \u2191\u2191(i, j, a, b).2.1\n l := \u2191\u2191i",
+          "endPos": {
+            "column": 46,
+            "line": 64
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 41,
+            "line": 64
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  17 \u2264 k \u2264 32\n  0 \u2264 g \u2264 32\n  0 \u2264 f \u2264 32\n  0 \u2264 e \u2264 1\n  0 \u2264 e \u2264 1\n  0 \u2264 2*e + g \u2264 16\n  0 \u2264 d \u2264 1\n  0 \u2264 d \u2264 1\n  0 \u2264 2*d + f \u2264 16\nwhere\n d := \u2191\u2191a\n e := \u2191\u2191b\n f := \u2191\u2191(i, j, a, b).1\n g := \u2191\u2191(i, j, a, b).2.1\n k := \u2191\u2191i",
+          "endPos": {
+            "column": 46,
+            "line": 64
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 41,
+            "line": 64
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Type mismatch\n  selected_iff t\nhas type\n  selected t \u2194 Finset.Nonempty (slotShape t \u2229 nw)\nbut is expected to have type\n  t \u2208 (List.finRange 33).product ((List.finRange 33).product ((List.finRange 2).product (List.finRange 2))) \u2227\n      selected t \u2194\n    Finset.Nonempty (slotShape t \u2229 nw)",
+          "endPos": {
+            "column": 22,
+            "line": 77
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 2,
+            "line": 77
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Type mismatch: After simplification, term\n  hpTile\n has type\n  @Membership.mem Cell (Finset Cell) SetLike.instMembership (id tile) (point p)\nbut is expected to have type\n  @Membership.mem Cell Tile SetLike.instMembership tile (point p)",
+          "endPos": {
+            "column": 71,
+            "line": 181
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 43,
+            "line": 181
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  lit = (tileCode j, false) \u2228 lit \u2208 []\n\ncase conflict.inr\nlit : \u2115 \u00d7 Bool\ni j : Index\nh\u271d : lit = (tileCode j, false) \u2228 lit \u2208 []\n\u22a2 lit.1 < 1442",
+          "endPos": {
+            "column": 29,
+            "line": 218
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 26,
+            "line": 218
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  lit = (holeCode p, false) \u2228 lit \u2208 []\n\ncase tileHole.inr\nlit : \u2115 \u00d7 Bool\ni : Index\np : Position\nh\u271d : lit = (holeCode p, false) \u2228 lit \u2208 []\n\u22a2 lit.1 < 1442",
+          "endPos": {
+            "column": 29,
+            "line": 223
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 26,
+            "line": 223
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Application type mismatch: The argument\n  F\nhas type\n  Family\nof sort `Type` but is expected to have type\n  IsPacking 35 ?m.9\nof sort `Prop` in the application\n  physical F",
+          "endPos": {
+            "column": 44,
+            "line": 230
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 43,
+            "line": 230
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Type mismatch: After simplification, term\n  yes\n has type\n  (CornerIncidenceReview.physical F lit.1 == lit.2) = true\nbut is expected to have type\n  (b lit.1 == lit.2) = true",
+          "endPos": {
+            "column": 59,
+            "line": 234
+          },
+          "fileName": "/packet/derived/CornerIncidenceReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 2,
+            "line": 234
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "99acda28e8c5bb092f49532941784097624f56cfa2cfba52aa8cdde961f35cb5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ]
+    }
+  ],
+  "axiom_reports": 147,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "c3436040ca519a107fef839bda2f3f3a09ec1f87",
+  "run_id": 47402853204,
+  "job_id": 145285582963,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47402853204",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47402853204/job/145285582963",
+  "receipt_bytes": 117547,
+  "receipt_sha256": "4d97b2904cc3bef6820c9b4ebc48a1622f17ba3852bc58d46177025866ef1f4e",
+  "input_sha256": {
+    "logs": "63a1e529465bf2150d02232eb22d1b566a69c786433ac01cc3bc5030c4eab019",
+    "request": "15a421f9dfb54ec54f6ebbb61668d170ba02086c16e9a44a8d8d3ab4649e6d68",
+    "run": "ed842de7003be15861771c7eaabe60784e15267cb9372ec13bc07ed1abcfc08f",
+    "job": "c30813ae17253102e8508b173de74a0ef0af2343f43b5c63aaf53982dad74723",
+    "identity": "2b1e0db5e6eb5020f6e880960a98fc60d875a485e493b0cf1d7b4ef630a52c2d"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-catalog-semantics.yml",
+    "workflow_name": "C3333 northwest catalog semantics",
+    "job_name": "helpers",
+    "audit_module": "A214294IndependentHelperAudit",
+    "run_id": 47402853204,
+    "job_id": 145285582963,
+    "run_attempt": 1
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}

@@ -2035,7 +2035,7 @@ theorem saved_counter_length : savedCounterClauses.length = 2017 := by decide
 /-- Kernel reduction compares every literal of every original numbered row. -/
 theorem saved_counter_clauses :
     savedCounterClauses.toArray = ((formula orderedPrimitives).relabel varCode).clauses := by
-  decide
+  decide +kernel
 
 theorem saved_counter_formula :
     savedCounterFormula = (formula orderedPrimitives).relabel varCode := by
