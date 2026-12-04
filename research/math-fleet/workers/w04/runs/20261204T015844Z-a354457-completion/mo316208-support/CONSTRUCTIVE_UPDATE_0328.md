@@ -30,8 +30,16 @@ The first monolithic Lean replay of all250 sizes8..257 was killed with exit-9
 after74.9 seconds and peak RSS7,188,536KiB; it produced no acceptance or diagnostic.
 The exact failed source/generator and receipt are preserved under prefix/kernel-v1.
 A materially smaller version checks independent eight-case blocks, with the
-same authenticated old paths and new exact paths. Its terminal receipt, when
-available, determines acceptance; the existence of Lean source alone does not.
+same authenticated old paths and new exact paths. That version completed at
+03:32:48Z: Lean4.33.1 exited0 in345.208 seconds, peak RSS6,863,264KiB, and
+`finite_8_257` depends only on propext, Classical.choice and Quot.sound.
+The source SHA256 is
+`c481fead4c0456f2860e1f51eb4fbbcf2b6e43ee4047e93da7f42493b6d9c1b7`;
+the actual terminal receipt is `prefix/prefix258-kernel-receipt.json`, SHA256
+`92252919d5ab4ad8b54eff6abf5a66243b003615cbc951cab2738fd2eb0f1d09`.
+This is a checked finite-prefix theorem, not an official all-n solution.
+The definition matches the owner and registered objectives; elaborating the
+combined owner import guard remains an integration gate.
 
 ## Exact paired cap progress
 
