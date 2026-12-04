@@ -9,7 +9,7 @@ namespace WastlundGhostCompetitor
 open WastlundGhostDeletion WastlundGhostPhysical WastlundGhostSwitch
 
 /- The cyclic counting identity below is the private sum_translates proof
-of W08, CostBounds.lean, commit 79d546b, with the Costs abbreviation expanded.
+of W08, CostBounds.lean, commit 79d546b, with the Costs abbreviation expanded and Equiv.sum_comp disambiguated.
 Here it selects an actual physical-support competitor in both matching families. -/
 private theorem sum_translates {k m n : ℕ} [NeZero m] [NeZero n]
     (row : Fin k → Fin m) (col : Fin k → Fin n) (a : Fin m → Fin n → ℝ) :
@@ -29,9 +29,9 @@ private theorem sum_translates {k m n : ℕ} [NeZero m] [NeZero n]
         _ = ∑ r, ∑ s, a (row i + r) s := by
           apply Finset.sum_congr rfl
           intro r _
-          exact (Equiv.addLeft (col i)).sum_comp (a (row i + r))
+          exact Equiv.sum_comp (Equiv.addLeft (col i)) (a (row i + r))
         _ = ∑ r, ∑ s, a r s :=
-          (Equiv.addLeft (row i)).sum_comp (fun r => ∑ s, a r s)
+          Equiv.sum_comp (Equiv.addLeft (row i)) (fun r => ∑ s, a r s)
     _ = _ := by simp [nsmul_eq_mul]
 
 theorem ordinaryTemplate {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n)
@@ -44,8 +44,8 @@ theorem ordinaryTemplate {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n)
   by_cases hk : k=0
   · subst k
     exact ⟨row,col,by simp⟩
-  have hm : 0<m := by omega
-  have hn : 0<n := by omega
+  have hm : 0 < m := by omega
+  have hn : 0 < n := by omega
   letI : NeZero m := ⟨hm.ne'⟩
   letI : NeZero n := ⟨hn.ne'⟩
   let T := (Fin k ↪ Fin m) × (Fin k ↪ Fin n)
@@ -84,7 +84,7 @@ theorem supportTemplate {k m n : ℕ} (r : Fin k ↪ Fin m) (c : Fin k ↪ Fin n
     cases ho
   exact ⟨⟨edges_legal lift c hr,by simp [allOrdinary,edgesCard],hg⟩,price lift c w x⟩
 
-theorem fullBase {k m n : ℕ} (hkm : k≤m) (hkn : k≤n) (w : Fin m → Fin n → ℝ) :
+theorem fullBase {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n) (w : Fin m → Fin n → ℝ) :
     ∃ s ∈ family (R:=Fin m) k (∅ : Set (Fin n)), ∀ x,
       amount w x s ≤ ((k:ℝ)/((m:ℝ)*n))*(∑ i, ∑ j, w i j) := by
   obtain ⟨r,c,h⟩ := ordinaryTemplate hkm hkn w
@@ -92,13 +92,13 @@ theorem fullBase {k m n : ℕ} (hkm : k≤m) (hkn : k≤n) (w : Fin m → Fin n 
   rw [(supportTemplate r c w x).2]
   exact h
 
-theorem deletedBase {k m n : ℕ} (hkm : k+1≤m) (hkn : k≤n) (b : Fin (n+1))
+theorem deletedBase {k m n : ℕ} (hkm : k+1 ≤ m) (hkn : k ≤ n) (b : Fin (n+1))
     (w : Fin m → Fin (n+1) → ℝ) (hw : ∀ r c, 0 ≤ w r c) :
     ∃ s ∈ small (R:=Fin m) k (∅ : Set (Fin (n+1))) b, ∀ x,
       amount w x s ≤ (((k:ℝ)+1)/((m:ℝ)*(n+1)))*(∑ i, ∑ j, w i j) := by
   classical
   let reduced (r : Fin m) (j : Fin n) := w r (b.succAbove j)
-  obtain ⟨r,c,h⟩ := ordinaryTemplate (show k≤m by omega) hkn reduced
+  obtain ⟨r,c,h⟩ := ordinaryTemplate (show k ≤ m by omega) hkn reduced
   let c' := c.trans b.succAboveEmb
   have hav (e) (he : e ∈ allOrdinary r c') : e.2 ≠ b := by
     obtain ⟨i,_,hi⟩ := Finset.mem_map.mp he
@@ -116,8 +116,8 @@ theorem deletedBase {k m n : ℕ} (hkm : k+1≤m) (hkn : k≤n) (b : Fin (n+1))
     by_cases hn : n=0
     · have hk : k=0 := by omega
       simp [hn,hk]; positivity
-    · have hm : 0 < (m:ℝ) := by exact_mod_cast (show 0<m by omega)
-      have hn' : 0 < (n:ℝ) := by exact_mod_cast (show 0<n by omega)
+    · have hm : 0 < (m:ℝ) := by exact_mod_cast (show 0 < m by omega)
+      have hn' : 0 < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
       have hmineq := mul_le_mul_of_nonneg_left (show (k:ℝ) ≤ n by exact_mod_cast hkn) hm.le
       nlinarith

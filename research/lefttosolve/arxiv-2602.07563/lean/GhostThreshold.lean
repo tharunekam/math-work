@@ -43,7 +43,7 @@ theorem updateUnique (F : Set (Finset (Edge R C))) (S : Set C) (b : C) (hb : b�
     uniqueBest F w (Function.update x b y) v := by
   classical
   have priceEq (s) (hs : s∈F) : amount w (Function.update x b y) s=amount w x s :=
-    samePrice S w _ x (fun c hc => Function.update_of_ne (fun h => hb (h ▸ hc)) _ _) s (hF s hs)
+    samePrice S w _ x (fun c hc => Function.update_of_ne (show c ≠ b from fun h => hb (h ▸ hc)) _ _) s (hF s hs)
   have he (s) : best F w (Function.update x b y) s ↔ best F w x s := by
     constructor
     · rintro ⟨hs,hm⟩

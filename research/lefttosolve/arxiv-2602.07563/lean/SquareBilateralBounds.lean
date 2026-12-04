@@ -23,7 +23,7 @@ theorem pivot {k i d : ℝ} (w : ℂ) (hd : 1 ≤ d) (hdi : d ≤ i) (hik : i+1 
     nlinarith [mul_nonneg hk.le (by linarith : 0 ≤ k-1-i)]
   have hb' := mul_le_mul_of_nonneg_left hb h₃
   have he : d*(k-i)/(i*k)*((14/5:ℝ)*(i*k))=(14/5:ℝ)*d*(k-i) := by
-    field_simp; ring
+    field_simp <;> ring
   rw [he] at hb'
   let a : ℝ := 1-d/i
   let b : ℝ := d*(k-i)/(i*k)
@@ -59,7 +59,7 @@ theorem ratios (l d : ℕ) (hl : 1 ≤ l) (hd : 1 ≤ d) :
     by_cases hl1 : l=1
     · subst l; norm_num
     · have hl2 : (2:ℝ) ≤ l := by exact_mod_cast (show 2 ≤ l by omega)
-      simp only [if_pos rfl, Nat.cast_one, one_mul, mul_one, pow_one]
+      simp only [if_pos rfl, if_true, Nat.cast_one, one_mul, mul_one, pow_one]
       linarith
   · simp only [if_neg hd1]
     by_cases hl1 : l=1

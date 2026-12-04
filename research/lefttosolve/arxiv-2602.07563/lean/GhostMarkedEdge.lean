@@ -43,7 +43,7 @@ theorem integrand (k : ℕ) (S : Set C) (b : C) (hb : b∉S) (w : R → C → �
   classical
   let y := Function.update x b t
   have he (s : Finset (Edge R C)) (hs : enabled S s) : amount w y s=amount w x s :=
-    samePrice S w y x (fun c hc => Function.update_of_ne (fun h => hb (h ▸ hc)) _ _) s hs
+    samePrice S w y x (fun c hc => Function.update_of_ne (show c ≠ b from fun h => hb (h ▸ hc)) _ _) s hs
   have ps := he p hp.1.1.1.2.2
   have vs := he v hv.1.1.2.2
   have hp' := updateUnique (small k S b) S b hb (fun s hs => hs.1.2.2) w x t p hp
