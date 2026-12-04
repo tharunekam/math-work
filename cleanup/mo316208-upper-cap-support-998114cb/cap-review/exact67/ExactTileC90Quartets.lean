@@ -41,9 +41,12 @@ structure Eligible (S a b c d : Int) : Prop where
 private theorem vertex_mem {S u : Int} (_hem : u % 2 = 0)
     (hf : free [] true u = true ∧ free [] false (S-u) = true) : u ∈ vertices S := by
   have hw := free_window hf.1
+  have hc : Int.ofNat (u / 2).toNat = u / 2 := Int.toNat_of_nonneg (by omega)
   refine List.mem_filter.mpr ⟨List.mem_map.mpr ⟨(u/2).toNat, List.mem_range.mpr ?_, ?_⟩, ?_⟩
   · omega
-  · omega
+  · change 2 * Int.ofNat (u / 2).toNat = u
+    rw [hc]
+    omega
   · simp [hf.1, hf.2]
 
 private theorem after_mem {xs : List Int} {a b : Int} (hb : b ∈ xs) (hab : a < b) :
@@ -56,8 +59,13 @@ theorem quartet_complete {S a b c d : Int} (h : Eligible S a b c d) :
   have hw₁ := free_window hi.1
   have hw₂ := free_window hi.2
   have hodd := h.odd
+  have hc : Int.ofNat (S / 2).toNat = S / 2 := Int.toNat_of_nonneg (by omega)
   constructor
-  · refine List.mem_map.mpr ⟨(S/2).toNat, List.mem_range.mpr ?_, ?_⟩ <;> omega
+  · refine List.mem_map.mpr ⟨(S/2).toNat, List.mem_range.mpr ?_, ?_⟩
+    · omega
+    · change 2 * Int.ofNat (S / 2).toNat + 1 = S
+      rw [hc]
+      omega
   · have hv : ∀ x, x ∈ [a,b,c,d] → x ∈ vertices S :=
       fun x hx => vertex_mem (h.parity x hx) (h.openSlots x hx)
     have hb := after_mem (hv b (by simp)) h.ordered.1
