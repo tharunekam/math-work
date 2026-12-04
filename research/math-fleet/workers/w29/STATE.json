@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T15:18:53Z",
+  "updated_at": "2026-12-04T15:20:41Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -472,12 +472,27 @@
         "audit_receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-audit-47362973794.json"
       },
       "rational-leading": {
-        "status": "COMPILER_SUCCESS_AUDIT_PENDING",
+        "status": "KERNEL_VERIFIED_HELPERS",
         "sha256": "8be3c2da38fb95acbf14d2afb3270d2bf6ef06cdb810ce05f20e95d8fca3b929",
+        "theorems": [
+          "ProfiniteDomain.PointBounds.affineSpacePoints",
+          "ProfiniteDomain.PointBounds.affine_chart_half_error",
+          "ProfiniteDomain.PointBounds.common_principal_open_point_bound",
+          "ProfiniteDomain.PointBounds.finite_type_point_bound",
+          "ProfiniteDomain.PointBounds.half_error_of_power_bounds",
+          "ProfiniteDomain.PointBounds.independent_restrictions",
+          "ProfiniteDomain.PointBounds.intrinsic_point_bound",
+          "ProfiniteDomain.PointBounds.point_count_open_add_closed",
+          "ProfiniteDomain.PointBounds.principalBoundary_bound",
+          "ProfiniteDomain.PointBounds.ringKrullDim_eq_of_injective_integral"
+        ],
         "run": 47362973753,
         "compiler_exit_code": 0,
+        "errors": 0,
+        "warnings": 5,
         "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-20261204/rational-leading-47362973753.zip",
-        "prior_failed_run": 47332206309
+        "audit_receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-audit-47363757258.json",
+        "scope": "Derive the half-unit form of the finite-field leading coefficient for a regular principal chart isomorphic to one in affine space. Uses elementary algebra and uniform finite-fiber estimates."
       },
       "normalization-cover": {
         "status": "COMPILER_DIAGNOSTICS",
@@ -494,14 +509,15 @@
     "recovered_completed_jobs": {
       "receipt_inventory": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-20261204/INDEX.json",
       "status": "FULL_MANIFEST_AND_AXIOM_AUDIT_PASSED",
-      "audit_receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-audit-47362973794.json",
-      "audit_run": 47362973794,
-      "unique_requested_helpers": 13,
+      "audit_receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-audit-47363757258.json",
+      "audit_run": 47363757258,
+      "unique_requested_helpers": 23,
       "successful_compiler_runs": [
         47331706424,
         47331970074,
         47332077273,
-        47332173439
+        47332173439,
+        47362973753
       ],
       "failed_compiler_runs": [
         47331993225,
@@ -511,5 +527,5 @@
       ]
     }
   },
-  "next_action": "Audit the successful revised rational-leading receipt, then finish normalization-cover and integer-open-height diagnostics and missing general finite-field leading estimate. Full registered solution is not verified."
+  "next_action": "Rational affine principal-chart half-error is kernel verified. Extend the leading estimate to general finite-field components (not just rational charts); finish integer-open-height and normalization-cover diagnostics, then mixed-characteristic component count. Exact registered solution remains unverified and unsubmitted."
 }
