@@ -195,7 +195,7 @@ lemma pathValid_sound (v : Cube) (order : List (Fin 6))
   | nil => exact ⟨.nil, rfl, rfl⟩
   | cons i order ih =>
     change (decide (witnessGraph.Adj v (flip v i)) && pathValid (flip v i) order) = true at h
-    obtain ⟨he, hr⟩ := Bool.and_eq_true.mp h
+    obtain ⟨he, hr⟩ := Bool.and_eq_true_iff.mp h
     obtain ⟨p, hlen, hsupp⟩ := ih (flip v i) hr
     refine ⟨.cons (of_decide_eq_true he) p, ?_, ?_⟩
     · simpa only [SimpleGraph.Walk.length_cons, List.length_cons] using

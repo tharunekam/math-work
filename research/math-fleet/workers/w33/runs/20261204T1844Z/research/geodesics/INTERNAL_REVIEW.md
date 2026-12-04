@@ -30,3 +30,23 @@ counting and asymptotic derivation have not been fully formalized in Lean.
 This does not prove the requested density1/2 theorem and does not improve
 the published edge-density upper bound. No priority or novelty claim is
 made.
+
+## Dominant-source extension
+
+The root agent also reviewed `SOURCE_FOUR_SET_EXTENSION.md`, including
+both lower-root tournament types, uniqueness of a dominating source,
+the discrete-convexity lower bound J(d), and the combined earlier-defect
+coefficients before normalization. The balanced-sequence cube expansion
+in the J estimate and the finite error11/(64m) were checked independently.
+The root reran the exact finite classifier and arithmetic checker: all
+7168 tag/top configurations,187 charging examples, and5150 rational
+scalar values passed. These finite checks support the written argument;
+they do not replace its arbitrary-size proof obligations.
+
+The scalar recurrence constants were checked by exact algebra: the lower
+bound55/6372, three-step loss55/9558, finite error109/[288(m-3)],
+threshold60519/880, and contraction constant3721/12744. Fixed-cutoff
+iteration uses the same monotone suffix argument as before. The resulting
+ordinary rate is approximately0.6634140054. The new scalar identities
+were written as separate Lean obligations for the next checker run.
+The full combinatorial and limiting argument is still not formalized.

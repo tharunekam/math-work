@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T19:28:11.006664+00:00",
+  "recorded_at_utc": "2026-12-04T19:36:34.338082+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -19,8 +19,8 @@
     },
     {
       "kind": "disproved_route",
-      "result": "Positive square defect survives both all single-star moves (124edge witness) and all adjacent-two-star moves (126edge witness); neither witness is globally optimal.",
-      "verification": "Independent Python enumeration of4096 single-star and393216 adjacent-pair replacements. Both witnesses have D=1; Lean graph-level local optimality certificate pending."
+      "result": "Positive square defect survives all single-star moves (124-edge witness) and changes at any two vertices (126-edge witness); neither witness is globally optimal.",
+      "verification": "Independent Python enumeration: 4096 single-star replacements; all 2016 pairs and 988116 higher-edge candidates. Both witnesses have D=1. Lean graph-level single-star certificate is prepared, not yet checked."
     },
     {
       "kind": "lean_helpers",
@@ -30,17 +30,22 @@
     {
       "kind": "mixed_four_set_loss",
       "result": "Exact finite charging inequality for three open and one closed root directions, with explicit earlier-defect multiplicities.",
-      "verification": "Written proof;384local cases independently enumerated. Finite Boolean table Lean source prepared; general counting theorem not formalized."
+      "verification": "Written counting proof; 384 local cases independently enumerated. Both finite Boolean classifications compiled in Lean run47408711342, each with no axioms. General counting theorem remains unformalized."
     },
     {
       "kind": "geodesic_rate_derivation",
-      "result": "limsup (M(n)/n!)^(1/n) \u2264 (6841/23328)^(1/3), approximately0.6643761413. M(n) counts maximal increasing antipodal path families in square-free cubes.",
-      "verification": "Ordinary finite counting and uniform-cutoff proof independently audited within this run; scalar SOS identity independently expanded. Full graph-counting and asymptotic Lean formalization incomplete. No literature-novelty or improved edge-density claim."
+      "result": "The combined mixed/dominant-source derivation gives limsup (M(n)/n!)^(1/n) <= (3721/12744)^(1/3), approximately0.6634140054. M(n) counts maximal increasing antipodal path families in square-free cubes.",
+      "verification": "Ordinary finite counting and uniform-cutoff proof independently reviewed in this run; 7168 dominant-source tag/top configurations and187 additional charging graphs checked. New scalar Lean source prepared. Full graph-counting and asymptotic Lean formalization incomplete. No literature-novelty or improved edge-density claim."
     },
     {
       "kind": "verified_scalar_and_bridge",
       "result": "The general coordinate-square iff C4-free criterion and exact71/11664 scalar lower bound are now kernel checked.",
       "verification": "Run47407146074: CubeFaceBridge.lean and MixedScalar.lean both exit0 with only permitted axioms. This does not verify the full graph-counting/asymptotic argument."
+    },
+    {
+      "kind": "restricted_product_obstruction",
+      "result": "Exact square-defect identity for parity-layer products of two disjoint horizontal graphs and a vertical graph, with a rigorous obstruction to positive defect at large vertical bias.",
+      "verification": "Ordinary derivation independently reviewed; no Lean certificate and no arbitrary-graph upper-bound claim."
     }
   ],
   "verifier": {
@@ -48,7 +53,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "four research sources checked; corrected graph/table and star interface prepared",
+    "status": "Five research sources checked in run4; corrected graph and extended star certificate plus source-loss scalar certificate prepared for run5.",
     "official_checked": false,
     "attempts": [
       {
@@ -90,13 +95,30 @@
         "allowed_axiom_audits": 16,
         "artifact_sha256": "e7bf14559505d86d3872cdccf0bcbe016c2551487cfbf2d51b9d5ebf0bb91f79",
         "receipt": "receipts/run-47407146074/result.json"
+      },
+      {
+        "run_id": 47408711342,
+        "commit": "72a84794e8826faa6847cc9e0e746b043c69586f",
+        "status": "exploratory_compile_failed",
+        "compile_exit_codes": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "allowed_axiom_audits": 18,
+        "artifact_sha256": "e64bbcba5b117a5538011eb0bbcc3698f3bb61bc473ad948aab6e0c8663644fe",
+        "receipt": "receipts/run-47408711342/result.json"
       }
     ],
     "active_run": null
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {
-    "operations_lease_last_write": "4ea270787447fd86d4d9b65f0e7686762abd3beb",
+    "operations_lease_last_write": "d7d860c48deb1d1c6c3759e0374bf5eca1ca8191",
     "site_exact_registration": true,
     "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active."
   }
