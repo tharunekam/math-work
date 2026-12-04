@@ -1,0 +1,9 @@
+# All thirteen (2,3,8) diameter forests excluded
+
+For eighteen real planar points, no three collinear, eight positive distances, and thirteen diameter endpoints, the graph formed by the diameter segments cannot have nonisolated component sizes two, three, and eight. Thus 106 of the 327 thirteen-endpoint forest patterns remain: 59 with three components, 38 with four, eight with five, and one with six. The [previous checkpoint](TWO-TWO-NINE-FORESTS.md) records the other excluded partitions.
+
+The [mathematical proof](resume_20261204/global_forcing/two_three_eight.md) covers all 94 rank-consistent words. Eight yield a forbidden eight-site path; 73 are excluded by rank equations, six by counting available ranks, and the remaining seven by a complete split of rank choices followed by four-point determinant tests. The split has 50 branches: 35 fail the fixed-rank tests and 15 the mixed determinant tests. Geometry in different component frames is coupled only by constraints on observable distances, never by assuming a relative pose.
+
+The [independent reviewer](resume_20261204/matching_rigidity/two_three_eight_independent_audit.md) regenerated all 13 graph keys and 1,664 initial rank assignments, reproduced every surviving rank interval and rebuilt all 3,008 internal squared-length expressions from directed paths. A separate determinant implementation, broader root-test intervals and independent rank branching also left zero words on each of the thirteen graphs. [Author output](resume_20261204/global_forcing/two_three_eight.txt) · [Independent graph-level output](resume_20261204/matching_rigidity/audit_238_final.txt) · [Root rerun receipts](resume_20261204/review/frontier27_replay.json).
+
+The unrestricted 18-site assertion and original all-n target are still open. No original-target Lean proof or publication claim.

@@ -109,3 +109,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 26
 
 [TWO-TWO-NINE-FORESTS.md](TWO-TWO-NINE-FORESTS.md) All twelve (2,2,9) patterns and 84 rank-consistent words are excluded; 119 thirteen-endpoint patterns remain.
+
+## Resumed checkpoint 27
+
+[TWO-THREE-EIGHT-FORESTS.md](TWO-THREE-EIGHT-FORESTS.md) All 13 (2,3,8) graphs excluded. There are 106 unresolved thirteen-endpoint forest patterns.

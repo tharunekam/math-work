@@ -100,3 +100,5 @@ Checkpoint 24: [TWO-GRAPHS-AND-THIRTEEN-GON-PINS.md](TWO-GRAPHS-AND-THIRTEEN-GON
 Checkpoint 25: [ALL-TWO-COMPONENT-FORESTS.md](ALL-TWO-COMPONENT-FORESTS.md). All 120 two-component diameter forests are excluded for the 18-site, 13-diameter-endpoint, eight-distance case. The 131 patterns in this checkpoint have at least three components.
 
 Checkpoint 26: [TWO-TWO-NINE-FORESTS.md](TWO-TWO-NINE-FORESTS.md). All twelve (2,2,9) patterns and 84 rank-consistent words are excluded; 119 thirteen-endpoint patterns remain.
+
+Checkpoint 27: [TWO-THREE-EIGHT-FORESTS.md](TWO-THREE-EIGHT-FORESTS.md). All 13 (2,3,8) graphs excluded. There are 106 unresolved thirteen-endpoint forest patterns.
