@@ -1,0 +1,3 @@
+import W19ExcludedOrderedBiclique
+#print axioms W19ExcludedOrderedBiclique.independent
+#print axioms W19ExcludedOrderedBiclique.height_three

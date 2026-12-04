@@ -366,6 +366,12 @@ At the first limit, `W19MixedACClosure` closes the physical game under a one-sid
 
 All three proof groups have frozen their checked modules. The permanent branch remains IN_PROGRESS; read the live operations record for temporary ownership. The six-root hosted replay request covers the newly proved biclique theorem for all nonzero countable γ, the first-limit induced results, the strict leaf split exclusion, and the cross-host and maximal-run fixed-profile results. Read the full immutable native receipts under verification/ before promotion. The leaf-split source manifest and exact remaining crossed-frame obstruction are in research-notes/MIXED_LEAF_SPLIT_EXCLUSION.md. The combined worker state now indexes 465 distinct verified partial modules. Neither a global Ramsey classification nor an upstream-ready proof has been established.
 
+## First generation-six mathematical checkpoint
+
+Run w19-20261204-1237 obtained operations generation six using expected-parent update 23731b249920cdce4f3f763134aa87187bd50a80 after the prior generation released its scientific checkpoint; the Left to Solve desk returned lead with zero teammates. Upstream main advanced to 1cd7f8d48c120ef66c9864f6368add4e71c9c299. All eleven canonical blobs matched, and searches for the exact registered problem found no open or merged overlap. The independent file-by-file record is retained.
+
+`W19SixCutReservoir.failure_iff` strengthens earlier statements: every numerical Builder label on the 6/5-cut witness belongs to the range of the **same** strictly increasing winning sequence, and therefore to the prescribed infinite reservoir H. The earlier theorem only stated containment of the sequence and floor-sorting of the trace separately. The independent physical key inventory found exactly 2,460 explicit entries and one zero-right case handled by its own proof. `W19ExcludedOrderedBiclique.independent` proves a full-order independent subset in a prescribed full suborder if even one finite-side ordered induced biclique is absent; `.height_three` instantiates the first open carrier.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
