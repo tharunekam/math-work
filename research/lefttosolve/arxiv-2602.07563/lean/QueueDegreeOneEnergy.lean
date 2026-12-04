@@ -38,7 +38,7 @@ theorem layer_nonneg (k j : ℕ) : 0≤layer k j :=
 
 theorem layer_mono {k j : ℕ} (hj : j<k) : layer k j≤layer k (j+1) := by
   rw [layer_step hj]
-  positivity
+  exact le_add_of_nonneg_right (by positivity)
 
 theorem energy_from_steps {k : ℕ} (hk : 0<k) (r : ℕ→ℂ) (h0 : r 0=0)
     (hs : ∀ j<k, ‖r (j+1)-r j‖≤layer k (j+1)) :
