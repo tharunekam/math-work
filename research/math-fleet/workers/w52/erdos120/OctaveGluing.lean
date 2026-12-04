@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
 public import Mathlib.Data.Int.Log
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Tactic.NormNum
@@ -10,7 +12,7 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 open Set MeasureTheory
-open scoped ENNReal
+open scoped NNReal ENNReal
 
 namespace Erdos120.OctaveGluing
 
@@ -84,7 +86,91 @@ theorem exists_compact_witness {A : Set ℝ} (H : ℤ → Set ℝ) (hopen : ∀ 
   obtain ⟨x, hx, hU⟩ := hits_all_scales hit hs b
   exact (hsub ⟨x, hx, rfl⟩).2 hU
 
+
+/-- Unit periodicity expressed by invariance under integer translations. -/
+def UnitPeriodic (H : Set ℝ) : Prop :=
+  ∀ x ∈ H, ∀ k : ℤ, x + (k : ℝ) ∈ H
+
+private theorem volume_affine_preimage {a : ℝ} (ha : a ≠ 0) (b : ℝ) (T : Set ℝ) :
+    volume ((fun x : ℝ => a * x + b) ⁻¹' T) = ENNReal.ofReal |a⁻¹| * volume T := by
+  change volume ((a * ·) ⁻¹' ((· + b) ⁻¹' T)) = _
+  rw [Real.volume_preimage_mul_left ha, measure_preimage_add_right]
+
+/-- Each dyadic dilation costs at most a finite multiple of the one-period mass of any
+periodic mask. The multiplier depends only on the octave. -/
+theorem exists_octave_weight (j : ℤ) :
+    ∃ w : ℝ≥0∞, w ≠ ⊤ ∧ ∀ H : Set ℝ, UnitPeriodic H →
+      volume (Icc 0 1 ∩ signedHoles H j) ≤ w * volume (Icc 0 1 ∩ H) := by
+  classical
+  let d : ℝ := (2 : ℝ) ^ j
+  have hd : 0 < d := zpow_pos (by norm_num) _
+  let N : ℕ := ⌊1 / d⌋₊ + 1
+  let c := ENNReal.ofReal d
+  refine ⟨(N : ℝ≥0∞) * (c + c), ENNReal.mul_ne_top (by simp) (by simp [c]), ?_⟩
+  intro H hp
+  let T : Set ℝ := Icc 0 1 ∩ H
+  let P (k : ℕ) : Set ℝ := (fun x : ℝ => d⁻¹ * x + -(k : ℝ)) ⁻¹' T
+  let M (k : ℕ) : Set ℝ := (fun x : ℝ => -d⁻¹ * x + ((k : ℝ) + 1)) ⁻¹' T
+  have hcover : Icc 0 1 ∩ signedHoles H j ⊆ ⋃ k ∈ Finset.range N, P k ∪ M k := by
+    rintro x ⟨⟨hx0, hx1⟩, hit⟩
+    let u := x / d
+    let k : ℕ := ⌊u⌋₊
+    have hu : 0 ≤ u := div_nonneg hx0 hd.le
+    have hk : k < N := Nat.lt_succ_of_le (Nat.floor_mono (div_le_div_of_nonneg_right hx1 hd.le))
+    have hlo : (k : ℝ) ≤ u := Nat.floor_le hu
+    have hhi : u < k + 1 := Nat.lt_floor_add_one _
+    apply mem_iUnion₂.mpr
+    refine ⟨k, Finset.mem_range.mpr hk, ?_⟩
+    change u ∈ H ∨ -u ∈ H at hit
+    rcases hit with h | h
+    · left
+      have heq : d⁻¹ * x + -(k : ℝ) = u - k := by dsimp [u]; ring
+      change d⁻¹ * x + -(k : ℝ) ∈ T
+      rw [heq]
+      exact ⟨⟨sub_nonneg.mpr hlo, (sub_lt_iff_lt_add'.mpr hhi).le⟩,
+        by simpa [sub_eq_add_neg] using hp u h (-(k : ℤ))⟩
+    · right
+      have heq : -d⁻¹ * x + ((k : ℝ) + 1) = -u + ((k : ℝ) + 1) := by dsimp [u]; ring
+      change -d⁻¹ * x + ((k : ℝ) + 1) ∈ T
+      rw [heq]
+      exact ⟨⟨by linarith, by linarith⟩, by simpa using hp (-u) h ((k : ℤ) + 1)⟩
+  have hP (k : ℕ) : volume (P k) = c * volume T := by
+    simpa [P, c, abs_of_pos hd] using volume_affine_preimage (inv_ne_zero hd.ne') (-(k : ℝ)) T
+  have hM (k : ℕ) : volume (M k) = c * volume T := by
+    simpa [M, c, abs_of_pos hd] using
+      volume_affine_preimage (neg_ne_zero.mpr (inv_ne_zero hd.ne')) ((k : ℝ) + 1) T
+  calc
+    _ ≤ volume (⋃ k ∈ Finset.range N, P k ∪ M k) := measure_mono hcover
+    _ ≤ ∑ k ∈ Finset.range N, volume (P k ∪ M k) := measure_biUnion_finset_le _ _
+    _ ≤ ∑ _k ∈ Finset.range N, (c + c) * volume T := by
+      apply Finset.sum_le_sum
+      intro k _
+      exact (measure_union_le _ _).trans (by rw [hP, hM, add_mul])
+    _ = _ := by simp [T, nsmul_eq_mul, mul_assoc]
+
+/-- Arbitrarily small unit-period octave blockers yield an avoiding compact set in the
+unit interval with an arbitrarily small prescribed measure deficit. -/
+theorem compact_witness_of_arbitrarily_cheap_periodic_octaves {A : Set ℝ}
+    (h : ∀ η : ℝ≥0, 0 < η → ∃ H : Set ℝ, IsOpen H ∧ UnitPeriodic H ∧
+      volume (Icc 0 1 ∩ H) ≤ η ∧
+      ∀ s ∈ Icc (1 : ℝ) 2, ∀ b : ℝ, ∃ x ∈ A, s * x + b ∈ H)
+    {ε : ℝ≥0∞} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ E ⊆ Icc (0 : ℝ) 1, IsCompact E ∧ 1 - ε ≤ volume E ∧ 0 < volume E ∧
+      ∀ s b : ℝ, s ≠ 0 → ¬ (fun x => s * x + b) '' A ⊆ E := by
+  choose w hfin hw using exists_octave_weight
+  obtain ⟨δ, hδ, hsum⟩ := ENNReal.exists_pos_tsum_mul_lt_of_countable hε.ne' w hfin
+  choose H ho hp hc hit using fun j => h (δ j) (hδ j)
+  have hcost : restrictedCost H < ε :=
+    (ENNReal.tsum_le_tsum fun j =>
+      (hw j (H j) (hp j)).trans (by gcongr; exact hc j)).trans_lt hsum
+  obtain ⟨E, hE, hcompact, hvolume, hpos, hav⟩ :=
+    exists_compact_witness H ho hit (hcost.trans_le hε1)
+  exact ⟨E, hE, hcompact, (tsub_le_tsub_left hcost.le 1).trans hvolume, hpos, hav⟩
+
 end Erdos120.OctaveGluing
 
 #print axioms Erdos120.OctaveGluing.hits_all_scales
 #print axioms Erdos120.OctaveGluing.exists_compact_witness
+
+#print axioms Erdos120.OctaveGluing.exists_octave_weight
+#print axioms Erdos120.OctaveGluing.compact_witness_of_arbitrarily_cheap_periodic_octaves
