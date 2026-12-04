@@ -1,0 +1,115 @@
+{
+  "base_source_sha256": "cd45b005755ffb61a1978202db826100503360cd41fc8adb7ab871d017c13265",
+  "modules": [
+    {
+      "module": "PatternCatalogIndex35Review",
+      "imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "body_sha256": "85ee36ff85d88169721e6fe8bd2270d7019b9c064d78d3c70a32f806a39a174e",
+      "sha256": "402a893766edc2c38d5913590eb4f4a043bed870df75a8b96367f10f80ff95c2",
+      "bytes": 23217,
+      "reports": [
+        "catalogRows_size",
+        "transposeRows_size",
+        "catalogIndex_bounded",
+        "transposeRows_parity",
+        "transposeRaw_parity",
+        "transposeRaw_bounded",
+        "transposeIndex_involutive",
+        "transposeIndex_no_fixed"
+      ]
+    },
+    {
+      "module": "PatternRepresentatives35Review",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "body_sha256": "472ef736fec8e75292364a350c5e7cece8e724ba6aaf2bf494720c92c11c2797",
+      "sha256": "547f26b0dd2aa56e1d2d8c324ddf22888707cc78eb1a4874c7f0a911a963633d",
+      "bytes": 5090,
+      "reports": [
+        "representatives_card",
+        "representatives_lower",
+        "normalizeIndex_mem",
+        "pattern_card"
+      ]
+    },
+    {
+      "module": "PatternBounds35Review",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "body_sha256": "5a927f648505ead0d1b578910194ac128b4649433c4d40ba493fef0bebb28074",
+      "sha256": "0c8582d9dd98751f51b59c585c5fff91a14d058559a44df4558201289b295bda",
+      "bytes": 692,
+      "reports": [
+        "pattern_bounds",
+        "pattern_inside"
+      ]
+    },
+    {
+      "module": "PatternTranspose35Review",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "body_sha256": "82194a60fbe3d16d99a61b6d712d3dff115bc66d411093c0a43792f52a3694f4",
+      "sha256": "28746178eea81c27bccbac7e09deb2f13f582b60520c4df8f8b30b9c8c75dee8",
+      "bytes": 464,
+      "reports": [
+        "pattern_transpose"
+      ]
+    },
+    {
+      "module": "PatternDistinct35Review",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "body_sha256": "11d09f53e398387f96e5feb66295654cd974a3415a6c291112037a5231b7a964",
+      "sha256": "a8fa255356b62019a7c82887799678723438bf33b93e2e763cf5529530d45021",
+      "bytes": 521,
+      "reports": [
+        "pattern_no_fixed"
+      ]
+    },
+    {
+      "module": "PatternFlags35Review",
+      "imports": [
+        "PatternRepresentatives35Review"
+      ],
+      "body_sha256": "fba19d25c83077cf932aa6c9318dc479124e66015453b78485ada4a314aba67c",
+      "sha256": "34b903d9aef59f99281a82d4bb26543d6520806cf230161ed88f143a6e2870ed",
+      "bytes": 3020,
+      "reports": [
+        "representativeFlags_eq",
+        "representativeFlag_mem"
+      ]
+    },
+    {
+      "module": "PatternNormalization35Review",
+      "imports": [
+        "PatternFlags35Review",
+        "PatternBounds35Review",
+        "PatternTranspose35Review",
+        "PatternDistinct35Review"
+      ],
+      "body_sha256": "44b00790ceeefa142f35e0fb054ed6834dc6805d7e6be6302a41d11cc6d9e2bc",
+      "sha256": "c34642267daa882a9d264d26de251a93a220d82d6046ceb4b0ae0bc021691d9f",
+      "bytes": 5550,
+      "reports": [
+        "nwHoles_transpose",
+        "transpose_c3333",
+        "normalizeFamily_choice",
+        "normalizeFamily_preserves",
+        "normalizeFamily_c3333",
+        "normalizeFamily_pattern",
+        "physical_pattern_normalization",
+        "physical_normalization_clause"
+      ]
+    }
+  ],
+  "source_body_roundtrip_identical": true,
+  "unchanged_public_reports": 26,
+  "scope": "Every original declaration and definition, including its proof body and literals, is retained in its original namespace. Only module imports, headers and placement of axiom print commands differ. Separate processes permit per-component resource accounting. No kernel execution asserted.",
+  "kernel_checked": false
+}
