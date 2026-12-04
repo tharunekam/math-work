@@ -1,0 +1,160 @@
+{
+  "as_of_utc": "2026-12-04T20:02:50Z",
+  "task": "Read-only full-root screen of Open Problem Garden and Wikipedia combinatorics entries",
+  "disposition": "No claim-ready target from this bounded screen.",
+  "actions": {
+    "new_proof_or_disproof_work": false,
+    "finite_search_or_dp_executed": false,
+    "target_claim": false,
+    "remote_write": false
+  },
+  "canonical": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "dd3cf696f673c65efade2c38da5d4525817537ea",
+    "inspection": "Ordinary local partial Git tree and statement blobs."
+  },
+  "controls": {
+    "modern": {
+      "commit": "f2fdc1692d119943a43a3553ba32f444b4ec9efb",
+      "revision": 890,
+      "root_or_family_present": false
+    },
+    "legacy": {
+      "commit": "7e4e89f7cb09e163b7629c3468335ead0e5eba16",
+      "revision": 1715,
+      "root_or_family_present": false
+    },
+    "scope": "Pinned control bodies were inspected for the roller-coaster ID/family across tasks, claims, intents, assignments and worker records. An external filing independently disqualifies the target."
+  },
+  "roller_coaster": {
+    "id": "opg-roller-coaster-permutations",
+    "decl": "OMA.S_opg_roller_coaster_permutations.main",
+    "exact_lean_statement": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    (Even n → (RC n).card = 4) ∧\n    (∀ k : ℕ, n = 2 * k + 1 → ∃ j : ℕ, j ≤ k + 1 ∧ (RC n).card = 2 ^ j)",
+    "root_statement_git_blob": "c04e51882a42c5e64d827e05b3dd4f61a00b143d",
+    "canonical_statement": "https://github.com/lefttosolve2/open-math-agents/blob/dd3cf696f673c65efade2c38da5d4525817537ea/statements/opg-roller-coaster-permutations.lean",
+    "author_source": "https://www.openproblemgarden.org/op/roller_coaster_permutations",
+    "problem_authors": [
+      "Tanbir Ahmed",
+      "Hunter Snevily"
+    ],
+    "published_paper": "https://tanbir.github.io/files/preprints/ahmed_snevily_roller_coaster_permutations.pdf",
+    "parameter_conventions": "All permutations of positions [n]; score sums one plus number of interior turns over index subsequences of length ≥3. Endpoints, multiplicities of positions, both parities and the odd exponent bound agree between the canonical statement and the source.",
+    "cash_prize": "The source page and pinned catalog list no monetary prize.",
+    "canonical_matching_proofs_or_reductions": [],
+    "filings": [
+      {
+        "pr": 4297,
+        "state": "closed",
+        "path": "statements/opg-roller-coaster-permutations.lean",
+        "blob": "c04e51882a42c5e64d827e05b3dd4f61a00b143d"
+      },
+      {
+        "pr": 39039,
+        "state": "closed",
+        "path": "reductions/opg-roller-coaster-permutations.R1.lean",
+        "blob": "c4d86952e110053e82efd48171e49daa93eaf1b4"
+      },
+      {
+        "pr": 192319,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/192319",
+        "state": "open",
+        "created_at": "2026-12-04T14:10:48Z",
+        "author": "rantech-za",
+        "head": "cedf77568415519649f28949dadd3f8b5fdfcbd6",
+        "path": "reductions/opg-roller-coaster-permutations.R1.lean",
+        "blob": "e33ab396090b1fce23546c1adc4b3be8da10eb5a",
+        "scope": "H1 says all maximizers are alternating and rank-separated. H2 gives the exact counts among separated maxima. The file describes weighted-turn factorization and says the contributor’s notes have subset recurrences on the separated class."
+      }
+    ],
+    "pending_exact_proof_path": {
+      "source": "https://lefttosolve.com/api/pending",
+      "asOf": "2026-12-04T19:49:06.357Z",
+      "earliest": {}
+    },
+    "mathematical_attribution": {
+      "weighted_turning_triples": "Botler and Netto (2021), Theorem 1. For 1-based i<j<k each turn centered at j contributes 2^(n-(k-i+1)), with a permutation-independent additive constant 2^n−1−n−choose(n,2).",
+      "paper": "https://brunin.me/files/artigo_2021.pdf",
+      "netto_thesis": "https://brunin.me/files/dissertacao_final.pdf",
+      "earlier_exact_and_conditional_ranges": "Netto reports unrestricted objective maxima through n=17; the thesis reports candidate values at n=18,…,24 using additional structural conjectures. A numerical objective bound alone does not determine its multiplicity.",
+      "prior_lean_result": "Sellitto’s verified n=17 Odd Sum counterexample concerns endpoint-pair parity. The reported 128 maximizing permutations at that order satisfy the root’s power-of-two cardinality bound. The 128-count list is computational and separate from the formal optimum guard.",
+      "prior_lean_source": "https://isitsolved.com/journal/2611.00255/the-odd-sum-conjecture-for-roller-coaster-permutations",
+      "subset_dynamic_program": "Parent described a potential unrestricted increasing-rank subset recurrence. The 2021 attribution is to the turning-triple identity. This screen does not establish originality or a published full-cardinality theorem for the unrestricted recurrence."
+    },
+    "resolution": "Excluded by active root-family reduction and explicit overlap with subset-counting work. No counterexample search or proof generation."
+  },
+  "other_filing_evidence": [
+    {
+      "id": "opg-limiting-subsequence-sums-in-z-n-x-z-n",
+      "open_prs": [
+        192928
+      ],
+      "titles_indicate": [
+        "R1 reduction"
+      ]
+    },
+    {
+      "id": "opg-weak-saturation-of-the-cube-in-the-clique",
+      "open_prs": [
+        111491,
+        112693
+      ],
+      "titles_indicate": [
+        "R1 reduction",
+        "R1.H1 descendant"
+      ]
+    },
+    {
+      "id": "opg-cores-of-cayley-graphs",
+      "open_prs": [
+        15661
+      ],
+      "titles_indicate": [
+        "exact root"
+      ]
+    }
+  ],
+  "remaining_samples": [
+    {
+      "id": "opg-textbf-convex-fair-partitions-of-convex-polygons",
+      "evidence": "Akopyan, Avvakumov and Karasev give a complete ordinary theorem on convex fair partitions for any integer number of parts. A compact, source-faithful Lean route and comprehensive scoped priority were not established.",
+      "primary": "https://arxiv.org/abs/1804.03057",
+      "exact_title_query_closed_prs": [
+        11814
+      ]
+    },
+    {
+      "id": "opg-minimum-number-of-transitive-subtournaments-of-order-3-in-a-tournament",
+      "evidence": "Yuster’s unconditional lower bound is asymptotic. Recent computational work resolves n≤10; a larger witnessed counterexample remains speculative.",
+      "primary": "https://arxiv.org/abs/math/0304180",
+      "finite_results": "https://github.com/05oz/certify",
+      "exact_title_query_closed_prs": [
+        3933,
+        5904,
+        128655
+      ]
+    },
+    {
+      "id": "opg-weak-pentagon-problem",
+      "exact_title_query_closed_prs": [
+        4191
+      ],
+      "evidence": "No concrete full proof or counterexample located."
+    },
+    {
+      "id": "opg-star-chromatic-index-of-cubic-graphs",
+      "exact_title_query_closed_prs": [
+        4015,
+        28580
+      ],
+      "evidence": "The literature establishes seven colors for subcubic multigraphs; the registered six-color statement remains stronger."
+    },
+    {
+      "id": "opg-3-colourability-of-arrangements-of-great-circles",
+      "exact_title_query_closed_prs": [
+        7640
+      ],
+      "evidence": "A counterexample for great pseudocircles under an antipodal constraint does not settle simple arrangements of actual great circles."
+    }
+  ],
+  "coverage_limit": "Exact titles searched in all PR states for named cases. The first three-path pending query succeeded; a subsequent grouped pending request returned HTTP 403 and was not retried. A guessed submissions/desk URL returned 404 and supplied no signed-queue or lease evidence. No finding of exclusive availability is inferred from these limits."
+}
