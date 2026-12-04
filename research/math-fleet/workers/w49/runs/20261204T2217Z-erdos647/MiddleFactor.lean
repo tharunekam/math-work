@@ -22,11 +22,9 @@ private theorem cover_count (D m : ℕ) (hm : 0 < m) :
     · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨ha, low⟩))
     by_cases coLow : m/a ≤ D
     · have mult := Nat.div_mul_cancel dvd
-      have coPos : 0 < m/a := by
-        by_contra! hle
-        have hz : m/a = 0 := by omega
-        rw [hz, Nat.zero_mul] at mult
-        omega
+      have coMemDiv : m/a ∈ m.divisors :=
+        Nat.mem_divisors.mpr ⟨Nat.div_dvd_of_dvd dvd, hm.ne'⟩
+      have coPos := Nat.pos_of_mem_divisors coMemDiv
       have back : m/(m/a) = a := by
         have h := Nat.mul_div_cancel_left a coPos
         rwa [mult] at h

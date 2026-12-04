@@ -10,11 +10,9 @@ open W49.MiddleFactor (middleDivisors)
 
 private theorem complement_twice {m a : ℕ} (hm : 0 < m) (dvd : a ∣ m) : m/(m/a) = a := by
   have mult := Nat.div_mul_cancel dvd
-  have pos : 0 < m/a := by
-    by_contra! hle
-    have hz : m/a = 0 := by omega
-    rw [hz, Nat.zero_mul] at mult
-    omega
+  have mem : m/a ∈ m.divisors :=
+    Nat.mem_divisors.mpr ⟨Nat.div_dvd_of_dvd dvd, hm.ne'⟩
+  have pos := Nat.pos_of_mem_divisors mem
   have h := Nat.mul_div_cancel_left a pos
   rwa [mult] at h
 

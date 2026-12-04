@@ -42,6 +42,7 @@ theorem le_twenty_four {n D : ℕ} (hn : 0 < n)
   have bound := Nat.le_of_dvd (by decide : 0 < 2) impossible
   omega
 
+/-- The largest endpoint admitted by the cutoff test is attained with cutoff four. -/
 theorem attained : (∀ d : ℕ, 0 < d → d ≤ 4 → d ∣ 24) ∧ 24 ≤ (4+1 : ℕ)^2 := by
   constructor
   · intro d hd hlo
