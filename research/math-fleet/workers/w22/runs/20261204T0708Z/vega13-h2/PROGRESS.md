@@ -222,3 +222,7 @@ The last external case, cell 12, passed independent exact rational replay and bi
 ### Immutable all-region replay and modular Lean generation
 
 The independent isolated replay passed all 32 cells (105 leaves and 1582 selectors on the uniform route). The recommended mix uses eight structural regions and 97 affine leaves with 1560 selectors. The archive SHA256 is 9478432ddfab0d1d8d708779ff1a00265edb10a08a9e113559c40215cbd08278. Generated 97 modular leaf proofs and 24 context and composition pairs; these generated sources are not yet verified as a whole. CompactAffineLeaf and AffineWireTree are kernel-verified. The four-child submission fallback uses adjacent pair thresholds with four disjoint strata, since 927769 bytes of numerical proof modules exceed the single-file limit.
+
+### Four submission strata and diagonal row specialization
+
+A lint-clean four-way reduction preserves the exact original statement; proposed child routing uses the actual decisions so equality is assigned consistently. The largest generated numerical child body is 342051 bytes before its shared lemmas. The new checked row rule handles 15963 of 20280 row shapes with one scalar comparison. The remaining 4317 general rows keep complete integer certificates. Official reduction and concrete numerical-leaf checks are tracked separately.
