@@ -1,0 +1,7 @@
+# Exact witnesses in selected classes above 10⁵⁰
+
+The 24 previously ranked even classes modulo 200560490130 and the companion odd class at offset half this modulus give 48 distinct classes. For each, take the first integer at least 10⁵⁰. All 48 have witnesses. The choice reuses classes ranked at 10¹⁶, where the ranking was computed for even inputs. There is no claim that their odd companions or their values near 10⁵⁰ minimize the number of representations.
+
+Run `python3 search.py 50` in this directory to regenerate witnesses using SymPy for candidate screening and factor discovery. `python3 verify.py` uses only Python's standard library and reads the adjoining crt-search/classes.json. It recovers exactly 48 designated inputs, checks the indices, parities and the sum, and proves all residuals prime from a shared graph of 448 prime certificates. There are 316 nontrivial Pocklington certificates. Small leaves are verified by exhaustive trial division. Both programs exited zero. A screening decision has no role in accepting a prime.
+
+For a non-leaf candidate p, the verifier checks a factored divisor F of p−1 with F²>p. For each prime q dividing F it verifies a root-of-unity witness modulo p and a gcd test. For any prime divisor ℓ of p these tests force the q-part of p−1 to divide ℓ−1, by the order of the witness modulo ℓ. Thus F divides ℓ−1, making every such ℓ larger than the square root of p. This proves primality. Only the 48 designated integers were tested.
