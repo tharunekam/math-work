@@ -1,0 +1,3 @@
+# Exact endpoint for two cubic exponent families
+
+Throughout the range of the conjecture (n=2m≥12), the first norm exponent 2^m+9 is admissible exactly when m=6. Its one surviving value is 73 in degree twelve, the Bracken–Leander exponent with k=3. The companion 4·2^m+5 is never admissible: at m=6 it shares the divisor 9 with 4095, and for m≥7 the geometric fiber argument gives at least eight inputs for both families. Complete ordinary Lean candidate stage 107 (210 guards). Separately packet 106 packages the three quantitative root-count certificates beyond the ordinary group-size bound. Actual kernel status is maintained separately from these candidates.
