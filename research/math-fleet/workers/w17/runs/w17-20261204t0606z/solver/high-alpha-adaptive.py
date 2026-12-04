@@ -652,18 +652,25 @@ if __name__=="__main__":
    resume=json.loads(gzip.decompress(base64.b64decode("".join(parts))))
   else:
    resume=json.loads(gzip.decompress(base64.b64decode(sys.argv[1])))
- run(resume=resume)
- raw=json.dumps(LAST_RESULT,separators=(",",":")).encode()
- data=gzip.compress(raw,mtime=0)
- b64=base64.b64encode(data).decode()
- chunks=[b64[i:i+8000] for i in range(0,len(b64),8000)]
- print("HIGH_ARCHIVE="+json.dumps({"raw_bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"gzip_bytes":len(data),"gzip_sha256":hashlib.sha256(data).hexdigest(),"chunks":len(chunks)}),flush=True)
+ def artifact_chunks():
+  raw=json.dumps(LAST_RESULT,separators=(",",":")).encode();data=gzip.compress(raw,mtime=0);b64=base64.b64encode(data).decode()
+  chunks=[b64[i:i+8000] for i in range(0,len(b64),8000)]
+  print("HIGH_ARCHIVE="+json.dumps({"raw_bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"gzip_bytes":len(data),"gzip_sha256":hashlib.sha256(data).hexdigest(),"chunks":len(chunks)}),flush=True)
+  r=LAST_RESULT;indices=sorted({c['source_index'] for c in r['cells'] if c['kind']=='adaptive_mantel_diagonal'})
+  compact={k:r[k] for k in ['target_verified','scope','terminal','closed','elapsed_seconds','unresolved','events']}
+  compact.update(nodes=len(r['tree']),pending=len(r['pending']),selected_cells=[{'kind':c['kind'],'source_index':c['source_index'],'guard_count':len(c['rows'])} for c in r['cells']],selected_adaptive_codes=[{'source_index':i,**r['adaptive_codes'][i]} for i in indices],adaptive_code_count=len(r['adaptive_codes']),fallback_count=len(r['fallback_events']),latest_fallback=r['fallback_events'][-1] if r['fallback_events'] else None,full_receipt_raw_sha256=hashlib.sha256(raw).hexdigest())
+  cb=json.dumps(compact,separators=(",",":")).encode();c64=base64.b64encode(cb).decode();cc=[c64[i:i+8000] for i in range(0,len(c64),8000)]
+  print("HIGH_COMPACT_ARCHIVE="+json.dumps({"raw_bytes":len(cb),"sha256":hashlib.sha256(cb).hexdigest(),"chunks":len(cc),"encoding":"base64 of raw UTF8 JSON, not gzip"}),flush=True)
+  return chunks,cc
+ run(resume=resume);chunks,compact_chunks=artifact_chunks()
  while True:
   cmd=input()
   if cmd=="quit":break
-  if cmd.startswith("get "):
-   i=int(cmd[4:])
-   print("HIGH_CHUNK="+json.dumps({"index":i,"data":chunks[i]}),flush=True)
+  if cmd=="continue":
+   run(resume=LAST_RESULT);chunks,compact_chunks=artifact_chunks()
+  elif cmd.startswith("getcompact "):
+   i=int(cmd[11:]);print("HIGH_COMPACT_CHUNK="+json.dumps({"index":i,"data":compact_chunks[i]}),flush=True)
+  elif cmd.startswith("get "):
+   i=int(cmd[4:]);print("HIGH_CHUNK="+json.dumps({"index":i,"data":chunks[i]}),flush=True)
   elif cmd=="summary":
    print("HIGH_INFO="+json.dumps({k:LAST_RESULT[k] for k in ["terminal","closed","elapsed_seconds","events"]}),flush=True)
-
