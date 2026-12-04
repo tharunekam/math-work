@@ -1,0 +1,9 @@
+# Exact LP recovery for node 1720
+
+The high-alpha frontier at43d762bec83c92c14348ceddd6fc97e1e5ec11b9 contained one unresolved numerical leaf among1754 nodes. Its original source is1c5ee35716c5749880816e270d8232c42ff64700/solver/high-alpha-coverage.py within the w17 run packet. The source gzip blob49e17487a1b953b5fbe898f6f2f5129227902778 decompresses to SHA256260b9cc4daf010af3a7136714fb5334bb563abc35610b73be2bd3bdfa2b4ec6c. Both compressed and raw hashes were verified before reconstructing the exact ordered path.
+
+The reusable function exact_lp_recovery(selected,eq) accepts the original17-variable row format and returns(model,info,certificate). It uses ctypes and libz3 QF_LRA to propose exact rational models or dual multipliers. Every returned object is independently replayed with Python Fraction. The bounds and certificate dictionary remain selected rows followed by upper_i,lower_i fori=0..16, with equalities separate. No file or network access is performed inside the recovery function.
+
+Node1720 is exactly feasible with epsilon716638/11996888119>0. The model satisfies all91 selected rows, both coordinate bounds and sum1, and belongs to10 previously chosen cells. This resolves the numerical reconstruction failure; it is not a closure contradiction or a completed cover. The parent should requeue that node and use the fallback. The full target remains unverified.
+
+Run python recover_node.py with libz3 available. The source SHA256 is5f62814668a21c88b91283ae96375560f724fe6b39da825ac1a313f8ed140eb1. The saved input is the exact compact JSON whose SHA256ab6961f26bfece919f84fbcd4d982e021a4d70685cc103856318d2a46e7895ef appears in the receipt. Three diagnostic cases additionally exercised exact feasibility, a zero-margin dual, and a closure-infeasibility dual. They are engineering checks, not Lean proof acceptance.

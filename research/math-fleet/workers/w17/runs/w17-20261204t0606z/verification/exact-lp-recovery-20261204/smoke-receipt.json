@@ -1,0 +1,186 @@
+[
+  {
+    "case": "feasible",
+    "info": {
+      "lp_status": 0,
+      "message": "exact rational feasible model; no optimality claim",
+      "objective": -0.05,
+      "recovery_backend": "ctypes libz3 QF_LRA",
+      "queries": [
+        {
+          "status": "sat",
+          "elapsed_seconds": 0.017035,
+          "query_sha256": "4e0c5dde74fb59eb20ac957ca72fc89a720f82b43fd605061f17f7632822c6d5",
+          "timeout_ms": 15000,
+          "purpose": "strict_primal"
+        }
+      ],
+      "z3_version": "4.13.3.0",
+      "exact_margin": "1/20",
+      "verified_exact": true,
+      "elapsed_seconds": 0.092474
+    },
+    "model": [
+      "1/5",
+      "0",
+      "0",
+      "0",
+      "1/5",
+      "0",
+      "0",
+      "0",
+      "1/5",
+      "1/5",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/5",
+      "0",
+      "1/20"
+    ],
+    "certificate": null
+  },
+  {
+    "case": "zero_margin",
+    "info": {
+      "lp_status": 0,
+      "message": "exact rational Farkas certificate independently replayed",
+      "objective": 0,
+      "recovery_backend": "ctypes libz3 QF_LRA",
+      "queries": [
+        {
+          "status": "unsat",
+          "elapsed_seconds": 0.022898,
+          "query_sha256": "61e409ce2de7cae5724766f63aa8bae276088e68346d0069b837ad26d6764db1",
+          "timeout_ms": 15000,
+          "purpose": "strict_primal"
+        },
+        {
+          "status": "sat",
+          "elapsed_seconds": 0.011785,
+          "query_sha256": "66d818bc179c521be065e7bea78283a3e42b8c774897036d8c84e073041bd182",
+          "timeout_ms": 15000,
+          "purpose": "closed_primal"
+        },
+        {
+          "status": "sat",
+          "elapsed_seconds": 0.009654,
+          "query_sha256": "9e349495c9e58180e735684f9fe7c583fb1155b91dbd04d363cb0002087016c4",
+          "timeout_ms": 15000,
+          "purpose": "dual_strict_margin_nonpositive"
+        }
+      ],
+      "z3_version": "4.13.3.0",
+      "exact_certificate_kind": "strict_margin_nonpositive",
+      "verified_exact": true,
+      "elapsed_seconds": 0.103076
+    },
+    "model": null,
+    "certificate": {
+      "kind": "strict_margin_nonpositive",
+      "inequality_multipliers": [
+        [
+          0,
+          "1"
+        ]
+      ],
+      "equality_multipliers": [],
+      "result_coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      "result_bound": "0",
+      "row_layout": "selected rows, then upper_i, lower_i for i=0..16; equalities separately",
+      "verified_exact": true
+    }
+  },
+  {
+    "case": "infeasible",
+    "info": {
+      "lp_status": 2,
+      "message": "exact rational Farkas certificate independently replayed",
+      "objective": null,
+      "recovery_backend": "ctypes libz3 QF_LRA",
+      "queries": [
+        {
+          "status": "unsat",
+          "elapsed_seconds": 0.008671,
+          "query_sha256": "27ec84ad797a3d13ace71558ee2d98a96fd0ee2b5fa739c55acdad8ec0b6a2ea",
+          "timeout_ms": 15000,
+          "purpose": "strict_primal"
+        },
+        {
+          "status": "unsat",
+          "elapsed_seconds": 0.007868,
+          "query_sha256": "cf37ea595543229f668fbb341d7d3705cd15c2dce05348eb0d047a9a4c39af36",
+          "timeout_ms": 15000,
+          "purpose": "closed_primal"
+        },
+        {
+          "status": "sat",
+          "elapsed_seconds": 0.00636,
+          "query_sha256": "8b60bedcf391ff681c9df563bad3d4040e931e6ba8eba8183529c5cbc88f21db",
+          "timeout_ms": 15000,
+          "purpose": "dual_closure_contradiction"
+        }
+      ],
+      "z3_version": "4.13.3.0",
+      "exact_certificate_kind": "closure_contradiction",
+      "verified_exact": true,
+      "elapsed_seconds": 0.043728
+    },
+    "model": null,
+    "certificate": {
+      "kind": "closure_contradiction",
+      "inequality_multipliers": [
+        [
+          0,
+          "10"
+        ],
+        [
+          2,
+          "10"
+        ]
+      ],
+      "equality_multipliers": [],
+      "result_coefficients": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "result_bound": "-1",
+      "row_layout": "selected rows, then upper_i, lower_i for i=0..16; equalities separately",
+      "verified_exact": true
+    }
+  }
+]
