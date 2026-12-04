@@ -5,8 +5,9 @@
 Every **14 positive reals** and every **28 arbitrary distinct reals** contain
 five dissociated elements. The matching 13-positive and 27-real examples show
 both thresholds are sharp. The [standalone Lean sources](verified-real-bounds/README.md)
-include the full positive-real specialization and sign-count reduction; their
-independent clean compiler replay is ongoing at this checkpoint.
+include the full positive-real specialization and sign-count reduction. All
+twenty-nine local modules passed independent verification; the receipt and logs
+are in `review/real-bounds-checked`.
 
 The [unique thirteen-positive classification and graph proof](theorem26/README.md)
 also improve the dimension-five upper bound: **27 positive reals** or **54
