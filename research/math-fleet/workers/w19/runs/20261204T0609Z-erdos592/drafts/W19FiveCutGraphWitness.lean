@@ -3,6 +3,7 @@ A triangle-free graph with an original winning inside root payoff has a
 further winning subpayoff and an actual successful trace with at least
 five left cuts and four right cuts.
 -/
+import Mathlib.Combinatorics.SimpleGraph.Clique
 import W19InsideFiveCuts
 namespace W19FiveCutGraphWitness
 open W19LateBranchRules W19GlobalTurns W19CursorTransfer W19ActualTraceCover

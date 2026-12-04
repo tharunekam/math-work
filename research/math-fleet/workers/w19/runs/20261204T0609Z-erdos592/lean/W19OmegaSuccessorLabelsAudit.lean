@@ -1,0 +1,10 @@
+import W19OmegaSuccessorLabels
+#print axioms W19OmegaSuccessorLabels.cut_between_next
+#print axioms W19OmegaSuccessorLabels.cut_indices
+#print axioms W19OmegaSuccessorLabels.row_support
+#print axioms W19OmegaSuccessorLabels.retained_eq
+#print axioms W19OmegaSuccessorLabels.delta_eq
+#print axioms W19OmegaSuccessorLabels.slot_mono
+#print axioms W19OmegaSuccessorLabels.point_mono
+#print axioms W19OmegaSuccessorLabels.point_between
+#print axioms W19OmegaSuccessorLabels.shared_node
