@@ -30,27 +30,31 @@ private theorem verified_table : table.all admissible = true := by decide
 private def smallPrimes : List ℕ :=
   [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]
 
-private theorem smallPrimes_complete :
-    ∀ q : Fin 101, q.val.Prime → q.val ∈ smallPrimes := by decide
+private def primorial : ℕ := 2305567963945518424753102147331756070
+
+private theorem small_factor_dvd :
+    ∀ q : Fin 101, q.val.Prime → q.val ∣ primorial := by decide +kernel
+
+private theorem primes_verified : smallPrimes.all (fun q => decide q.Prime) = true := by
+  decide +kernel
 
 private def trial (p : ℕ) : Bool :=
-  decide (2 ≤ p ∧ p < 10201) &&
-    smallPrimes.all (fun q => decide (p = q ∨ p % q ≠ 0))
+  decide (2 ≤ p ∧ p < 10201 ∧ (p.gcd primorial = 1 ∨ p ≤ 100 ∧ p ∈ smallPrimes))
 
 private theorem trial_sound {p : ℕ} (hc : trial p = true) : p.Prime := by
-  have hc' := Bool.and_eq_true_iff.mp hc
-  obtain ⟨hlo, hhi⟩ := of_decide_eq_true hc'.1
-  by_contra hnp
-  have hf := Nat.minFac_sq_le_self (by omega : 0 < p) hnp
-  have hb : p.minFac < 101 := by
-    by_contra! hb
-    have hlarge := Nat.pow_le_pow_left hb 2
-    omega
-  have hm := smallPrimes_complete ⟨p.minFac, hb⟩ (Nat.minFac_prime (by omega))
-  have he := of_decide_eq_true (List.all_eq_true.mp hc'.2 p.minFac hm)
-  have hlt := (Nat.not_prime_iff_minFac_lt hlo).mp hnp
-  exact he.elim (fun h => (Nat.ne_of_lt hlt) h.symm)
-    (fun h => h (Nat.mod_eq_zero_of_dvd (Nat.minFac_dvd p)))
+  obtain ⟨hlo,hhi,hg | ⟨_,hm⟩⟩ := of_decide_eq_true hc
+  · by_contra hnp
+    have hf := Nat.minFac_sq_le_self (by omega : 0 < p) hnp
+    have hb : p.minFac < 101 := by
+      by_contra! hb
+      have hlarge := Nat.pow_le_pow_left hb 2
+      omega
+    have hprime := Nat.minFac_prime (n := p) (by omega)
+    have hd := small_factor_dvd ⟨p.minFac,hb⟩ hprime
+    have hboth := Nat.dvd_gcd (Nat.minFac_dvd p) hd
+    rw [hg] at hboth
+    exact hprime.ne_one (Nat.dvd_one.mp hboth)
+  · exact of_decide_eq_true (List.all_eq_true.mp primes_verified p hm)
 
 private def usable (n u : ℕ) : Bool :=
   decide (u ≤ n ∧ (n-u) % 2 = 1) && trial (n-u)
@@ -89,14 +93,14 @@ private theorem witness_of_hit (n : ℕ) (h : hit n = true) :
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
 
-private theorem checked_blocks (i : Fin 32) : sweep (5 + 32 * i.val) 32 = true := by
+private theorem checked_blocks (i : Fin 94) : sweep (5 + 32 * i.val) 32 = true := by
   fin_cases i <;> decide +kernel
 
 /-- Every n in the stated interval has a witness satisfying all of Sun's conditions. -/
-theorem finite_prefix (n : ℕ) (hlo : 5 ≤ n) (hhi : n ≤ 1028) :
+theorem finite_prefix (n : ℕ) (hlo : 5 ≤ n) (hhi : n ≤ 3012) :
     ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧
       (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p + Nat.fib s + Nat.fib t^2 = n := by
-  let i : Fin 32 := ⟨(n-5)/32, by omega⟩
+  let i : Fin 94 := ⟨(n-5)/32, by omega⟩
   apply witness_of_hit n
   exact hit_of_sweep (5 + 32 * i.val) n 32 (checked_blocks i)
     (by dsimp [i]; omega) (by dsimp [i]; omega)
