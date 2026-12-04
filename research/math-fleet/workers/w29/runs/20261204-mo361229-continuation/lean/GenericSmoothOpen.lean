@@ -15,8 +15,8 @@ theorem fraction_formallySmooth_int (R : Type) [CommRing R] [IsDomain R]
     Algebra.EssFiniteType.of_isLocalization _ (nonZeroDivisors R)
   let : Algebra.EssFiniteType ℤ (FractionRing R) :=
     Algebra.EssFiniteType.comp ℤ R _
-  let : IsScalarTower ℤ ℚ (FractionRing R) :=
-    ⟨fun z q x => by simp [zsmul_eq_mul, Algebra.smul_def, mul_assoc]⟩
+  letI := IsScalarTower.of_algebraMap_eq' (show algebraMap ℤ (FractionRing R) =
+      (algebraMap ℚ (FractionRing R)).comp (algebraMap ℤ ℚ) from Subsingleton.elim _ _)
   let : Algebra.EssFiniteType ℚ (FractionRing R) :=
     Algebra.EssFiniteType.of_comp ℤ ℚ _
   let : Algebra.FormallySmooth ℤ ℚ :=
