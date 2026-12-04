@@ -4,7 +4,7 @@ This command creates local files. It does not push, open, merge or retry a PR.
 Usage: python3 -I prepare_publish.py RESULTS PROOF.lean OUTPUT_DIR
 """
 from pathlib import Path
-import argparse, hashlib, json, re
+import argparse, base64, hashlib, json, re
 
 def check(test,msg):
     if not test:raise ValueError(msg)
@@ -13,7 +13,7 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 
 def readj(d,p):return json.loads((d/p).read_text())
 
-def build(d,src):
+def build(d,src,provenance=None):
     result=readj(d,'result.json'); verdict=readj(d,'verdict.json'); req=readj(d,'request.json')
     check(result.get('official_checked') is True and result.get('status')=='official_checked','missing accepted official result')
     check(result.get('official_checker_exit_code')==0 and result.get('official_verdict')==verdict.get('verdict')=='accepted','checker did not accept')
@@ -54,13 +54,22 @@ This closes the stated reduction step of Erdős 1052; it does not claim the pare
     pre=next(p for p in req['prerequisites'] if p['path']==lint['prerequisite'])
     manifest={'target_id':target,'relative_path':rel,'source_sha256':digest,'official_run':urls,'official_evidence_commit':result['evidence_commit'],'checker_base':result['checker_commit'],'formal_commit':result['formal_commit'],'immediate_prerequisite':pre,'target_type':lint['target'],'axioms':result['axioms'],'pr_target':'lefttosolve2/open-math-agents:main','pr_title':title,'publication_state':'VERIFIED_PACKET_NOT_SUBMITTED'}
     if tree is not None:
+        check(provenance is not None,'a fresh clean tree requires the prepared commit provenance receipt')
+        prov=json.loads(provenance.read_text()); gitcheck=prov['verification']; obj=base64.b64decode(prov['commit_object_base64'],validate=True)
+        commit=hashlib.sha1(b'commit '+str(len(obj)).encode()+b'\0'+obj).hexdigest()
+        header=obj.split(b'\n\n',1)[0].splitlines()
+        check(prov['status']=='PREPARED_COMMIT_PROVENANCE_VERIFIED' and commit==gitcheck['head'],'fork commit identity')
+        check(header[0]==('tree '+tree['tree']).encode() and [v.decode()[7:] for v in header if v.startswith(b'parent ')]==[tree['parent']],'fork parent or tree mismatch')
+        check(gitcheck['changed_paths']==1 and gitcheck['mode']=='100644' and gitcheck['path']==rel and gitcheck['git_blob']==tree['only_change']['blob'],'fork patch differs from checked proof')
+        check(gitcheck['bytes']==len(src.read_bytes()) and gitcheck['sha256']==digest,'fork content differs from checked source')
+        manifest['verified_fork_commit']=commit
         manifest['checked_submission_tree']=tree
         body+=f"\nThe clean submission branch was verified at parent `{tree['parent']}` with tree `{tree['tree']}`; its only change is the proof file above.\n"
     return title,body,manifest
 
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('receipt',type=Path);a.add_argument('proof',type=Path);a.add_argument('output',type=Path);args=a.parse_args()
-    title,body,manifest=build(args.receipt,args.proof)
+    a=argparse.ArgumentParser();a.add_argument('receipt',type=Path);a.add_argument('proof',type=Path);a.add_argument('output',type=Path);a.add_argument('--commit-provenance',type=Path);args=a.parse_args()
+    title,body,manifest=build(args.receipt,args.proof,args.commit_provenance)
     args.output.mkdir(parents=True,exist_ok=True)
     for name,data in [('pr-title.txt',title+'\n'),('pr-body.md',body),('publication-manifest.json',json.dumps(manifest,indent=2)+'\n')]:
         (args.output/name).write_text(data)
