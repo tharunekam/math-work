@@ -194,3 +194,7 @@ Reran wire decoding and the independent arithmetic verifier for every listed cel
 ### A thirtieth rational region and a full packed arithmetic leaf
 
 Cell 4 now has an exhaustive eleven-leaf rational certificate. The remaining external cases are 8 and 12. Cell17PackedFull passed the pinned Lean kernel on standard axioms; it uses the packed residual with the actual capacities and guard, with no expanded energy tables. The canonical production build for regions 18 and 19 separately exited zero.
+
+### The kernel has checked the top-level reduction
+
+CanonicalRegions proves the exact upstream H2 from all strengthened complementary cells, plus the canonical evaluation of each outer row. Its only diagnostic is a module documentation style warning. AffineClosure proves that both encoded contradiction tags are valid and that a signed split preserves the context, including the strictness of reused rows.
