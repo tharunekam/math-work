@@ -9,3 +9,5 @@ There are 1041 normalized line patterns. A complementary short relation exists e
 
 ## Reproduction
 Run bash replay.sh. Both implementations compare the exact case keys, classifications, graph sizes and triple counts, ignoring search node counts. Expected: 41 degenerate, 88 complementary, 25 earlier coverage, 865 graph exclusions, 22 hypergraph exclusions, zero surviving. This is a partial all-height theorem, not the complete rank-three case, complete n=128 result, universal conjecture or Lean certification.
+
+The hosted compiler replay completed successfully and reproduced both locally observed output hashes. The third, inverse-lift inventory check was executed locally against the producer output; it reconstructed all 1041 keys and verified complementary-row classification for all 1000 nondegenerate cases. To rerun this audit after replay: `python3 check_inventory.py producer.tsv`. See RECEIPT.json for exact hashes and the distinction between the local and hosted source text.
