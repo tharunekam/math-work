@@ -91,9 +91,11 @@ theorem agrees {k m n : ℕ} (hk : 0 < k) (hm : k ≤ m) (hn : k ≤ n)
       | zero =>
         intro _
         rw [row,hprev 0 (Nat.zero_le _)]
-        apply (div_eq_iff (rec_denom_ne_zero hk hm hn hi (Nat.zero_lt_succ _) hz)).mpr
+        have hp : pivot m n k (i+1) 0 z ≠ 0 := rec_denom_ne_zero hk hm hn hi (Nat.zero_lt_succ _) hz
+        apply (div_eq_iff hp).mpr
+        rw [mul_comm (L (i+1) 0) (pivot m n k (i+1) 0 z)]
         have h := ho (i+1) (by omega) hi 0 (by omega)
-        simpa only [if_pos rfl,add_zero,Nat.add_sub_cancel,mul_comm] using h.symm
+        simpa using h.symm
       | succ t curr =>
         intro ht
         have low := curr (by omega : t ≤ i+1)
@@ -109,10 +111,11 @@ theorem agrees {k m n : ℕ} (hk : 0 < k) (hm : k ≤ m) (hn : k ≤ n)
           simpa only [Nat.add_sub_cancel] using h.symm
         · have lt : t+1 < i+1 := by omega
           rw [row,if_neg (show t+1 ≠ i+1 by omega),low,hprev (t+1) (by omega),hprev t (by omega)]
-          apply (div_eq_iff (rec_denom_ne_zero hk hm hn hi lt hz)).mpr
+          have hp : pivot m n k (i+1) (t+1) z ≠ 0 := rec_denom_ne_zero hk hm hn hi lt hz
+          apply (div_eq_iff hp).mpr
           rw [mul_comm (L _ _) (pivot m n k (i+1) (t+1) z)]
           have h := ho (i+1) (by omega) hi (t+1) lt
-          simpa only [if_neg (Nat.succ_ne_zero _),Nat.add_sub_cancel] using h.symm
+          simpa using h.symm
     exact step j
 
 end WastlundTriangleEvaluator
