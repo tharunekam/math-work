@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T17:46:23Z",
+  "updated_at": "2026-12-04T19:53:40Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -186,8 +186,8 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "Classify residual algebraic exceptional parameters/steps in flex and nonflex families, or derive an all-pair stress identity; pursue unrestricted density extraction and controlled metric scale.",
-    "Formalize arbitrary-grid projective closure and stress, preserving the unchanged full target."
+    "Classify remaining flex exceptional steps; compute higher-order constant-sign nonflex tangent stress or find a different witness; pursue unrestricted density extraction and controlled metric scale.",
+    "Formalize arbitrary-grid projective closure and stress, preserving exact original target."
   ],
   "prose_results": [
     {
@@ -279,6 +279,15 @@
         "check-flex-exceptional-sample.py",
         "receipts/flex-exceptional-sample.stdout.txt"
       ]
+    },
+    {
+      "file": "exceptional-flex-all-parameters.md",
+      "result": "Eliminates excluded flex parameters by universal cusp limit; finite witness exception bound 11368860 for every real parameter. Nonflex conic-plus-line tangent limit leaves exactly two constant sign words per family.",
+      "scope": "Ordinary mathematics only, exact Q finite checks, no unrestricted geometric theorem.",
+      "verification": [
+        "check-exceptional-cusp-limits.py",
+        "receipts/exceptional-cusp-limits.stdout.txt"
+      ]
     }
   ],
   "hosted_verification": {
@@ -310,8 +319,8 @@
     "archive_independently_unpacked": false,
     "artifact_id": 15860395221
   },
-  "local_runtime_note": "Unchanged current operations planner executed in read-only workflow; generation 7 acquired with CAS. Exact local Python flex sample passed. No local Lean or Brave access, no new Lean declarations verified; previous 104 helper baseline preserved.",
-  "next_research_note": "exceptional-flex-generic-step-rigidity.md",
+  "local_runtime_note": "Exact Q cusp and tangent-degeneration script passed (SymPy 1.14.0). Unchanged current operations planner executed in isolated read-only workflow and generation 8 acquired by CAS readback after a concurrent head change. Local Lean and Brave unavailable; prior 104 verified helpers preserved.",
+  "next_research_note": "exceptional-flex-all-parameters.md",
   "site_coordination": "site-prior-work-update-1210502.json",
   "metric_exceptional_locus": {
     "note": "grid-metric-exceptional-locus.md",
@@ -367,5 +376,17 @@
     "minimum_m": 65372165,
     "explicit_step_exception_bound": 44070300,
     "scope": "all but finitely many normalized flex parameters and finite exceptional steps per qualifying fiber; no unrestricted extraction"
+  },
+  "exceptional_flex_all_parameters": {
+    "note": "exceptional-flex-all-parameters.md",
+    "certificate": "check-exceptional-cusp-limits.py",
+    "stdout": "receipts/exceptional-cusp-limits.stdout.txt",
+    "source_sha256": "71cc2489bff44932de6f7463b980be5f9d090f0dcd6c9f74222f61ae70f7ea6c",
+    "stdout_sha256": "c6289e9698402976929ac4f9d723e71955a9d5f820a8f6e9c1166d047fbe2186",
+    "exact_script_exit_status": 0,
+    "minimum_m": 65372165,
+    "step_exception_bound": 11368860,
+    "scope": "Every normalized real exceptional flex parameter; all but finitely many steps in each fiber; no unrestricted extraction. Nonflex tangent degeneration leaves constant-sign words unresolved.",
+    "status": "ordinary mathematics, exact rational certificate; independent review and formalization pending"
   }
 }
