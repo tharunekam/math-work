@@ -1,0 +1,62 @@
+{
+  "scope": "Common near-full compact witness avoiding every translation at every slope of a dense open set containing any prescribed countable set of nonzero real slopes, for every positive null input sequence",
+  "lean_version": "4.33.1",
+  "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/tmp/w48-lean-libraries",
+    "LEAN_PATH": "$(realpath checker/phase-nesting):/tmp/w52-measure-public:$(cat /tmp/fleet-toolchain-root/work/leanpath)"
+  },
+  "steps": [
+    {
+      "source": "PhaseStrips.lean",
+      "source_sha256": "696c499a00225883f1930fa58f7c3f966e7008a55f1cc99ca9e5e285e4884ac9",
+      "command": "checker/lean/bin/lean -j1 -DwarningAsError=true -R w52work -o checker/phase-nesting/PhaseStrips.olean w52work/PhaseStrips.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos120Research.contains_phase_strip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "PhaseNesting.lean",
+      "source_sha256": "fdc01d33d94c60016a7225b0461af02153fc7b980c4cf8a3e5f6413424963a6f",
+      "command": "checker/lean/bin/lean -j1 -DwarningAsError=true -R w52work -o checker/phase-nesting/PhaseNesting.olean w52work/PhaseNesting.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos120Research.finite_phase_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos120Research.positive_integer_interpolates_phases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "SampledPhaseNesting.lean",
+      "source_sha256": "e6f8864cfe980d7d205b5d50dcd296b67358b72d7b91fe56b44e8488b1fa3b1a",
+      "command": "checker/lean/bin/lean -j1 -DwarningAsError=true -R w52work -o checker/phase-nesting/SampledPhaseNesting.olean w52work/SampledPhaseNesting.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos120Research.sample_interpolating_indices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos120Research.finite_signed_phase_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "FiniteSlopeTranslations.lean",
+      "source_sha256": "000aa65de17b4dc6338ed8403b291561030c8858574ce827ca49e1a34129a620",
+      "command": "checker/lean/bin/lean -j1 -DwarningAsError=true -R w52work -o checker/phase-nesting/FiniteSlopeTranslations.olean w52work/FiniteSlopeTranslations.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos120Research.finite_grid_phase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos120Research.finite_slopes_all_translations' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "SlopeNeighborhoods.lean",
+      "source_sha256": "a5fed1e70678624712cd4815b468326e65686a3416cb9ffd917b300525cfbf00",
+      "command": "checker/lean/bin/lean -j1 -DwarningAsError=true -R w52work -o checker/phase-nesting/SlopeNeighborhoods.olean w52work/SlopeNeighborhoods.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos120Research.open_set_of_blocked_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos120Research.finite_slopes_nearby_all_translations' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "CountableSlopes.lean",
+      "source_sha256": "6a4c5ed18f33be546981176f6e3166dea734c50ed82e82e934bd6246d71ab913",
+      "command": "checker/lean/bin/lean -j1 -DwarningAsError=true w52work/CountableSlopes.lean",
+      "environment": {
+        "LEAN_NUM_THREADS": "1",
+        "LD_LIBRARY_PATH": "/tmp/w48-lean-libraries",
+        "LEAN_PATH": "/workspace/scratch/a82b39611983/checker/phase-nesting:/tmp/w52-measure-public:/tmp/w48-public-oleans:/workspace/scratch/a82b39611983/checker/fc/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/a82b39611983/checker/fc/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/a82b39611983/checker/fc/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/a82b39611983/checker/fc/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/a82b39611983/checker/fc/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/a82b39611983/checker/fc/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/a82b39611983/checker/fc/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/a82b39611983/checker/fc/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/a82b39611983/checker/fc/.lake/build/lib/lean"
+      },
+      "exit_code": 0,
+      "stdout": "'Erdos120Research.unitArcWindows_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos120Research.compact_avoids_countable_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos120Research.compact_avoids_countable_set_of_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos120Research.compact_avoids_dense_open_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
