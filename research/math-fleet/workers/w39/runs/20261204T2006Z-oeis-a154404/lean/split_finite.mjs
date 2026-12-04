@@ -36,7 +36,7 @@ function witnessModules(stem, counts, add, importsFor) {
 }
 
 function splitFinite(stem, source) {
-    if (!/^(Four|Three|SecondThree)Exact$/.test(stem)) throw new Error(`Unknown finite module ${stem}`);
+    if (!/^(Four|Three|SecondThree|ThirdThree)Exact$/.test(stem)) throw new Error(`Unknown finite module ${stem}`);
     const seedStart = source.search(/^private theorem prime\d+ :/m);
     const primeStarts = [...source.matchAll(/^private theorem power(\d+)_1 :/gm)];
     const countStart = source.search(/^theorem count_ge :/m);

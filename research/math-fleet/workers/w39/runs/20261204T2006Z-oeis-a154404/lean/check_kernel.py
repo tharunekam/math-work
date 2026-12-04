@@ -108,11 +108,19 @@ def check(formal, results, commands, group="all", phase="all", split_exact=False
             require(generated == (packet / filename).read_text(), f"generated proof differs in {filename}")
         upper = f"HouZengUpperN{n}"
         exact = f"HouZengExactN{n}"
+        reps = json.loads(wit.read_text())["representations"]
+        checks = [f"example : {count} {n} ≤ 3 := {upper}.count_le",
+                  f"example : 3 ≤ {count} {n} := {exact}.count_ge",
+                  f"example : {count} {n} = 3 := {exact}.count_eq"]
+        if split_exact:
+            for row in reps:
+                p, s, t = row["p"], row["s"], row["t"]
+                checks.append(f"example : HouZengCertificate.WitnessAt {n} ({p}, {s}, {t}) := {exact}.witness{p}")
         cases[prefix.lower()] = {
             "sources": (prefix + "Upper.lean", prefix + "Exact.lean"),
             "names": [upper + ".count_le", exact + ".count_ge", exact + ".count_eq"] +
-                     [exact + ".prime" + str(w["p"]) for w in json.loads(wit.read_text())["representations"]],
-            "checks": [f"example : {count} {n} = 3 := {exact}.count_eq"],
+                     [exact + ".prime" + str(w["p"]) for w in reps],
+            "checks": checks,
             "counts": {str(n): 3},
         }
     selected = list(cases) if group == "all" else [group]
@@ -240,7 +248,7 @@ def check(formal, results, commands, group="all", phase="all", split_exact=False
     if "fermat" in selected:
         record.update(fermat_residual=str(sample), fermat_base=2)
     if group == "all":
-        record.update(scope="three exact finite counts and Fermat rejection",
+        record.update(scope="four exact finite counts and Fermat rejection",
                       checked_statement=f"{count} {first_n} = 4",
                       additional_checked_counts={str(n): 3 for n, *_ in CASES},
                       certificate_sha256=hashlib.sha256(certificate.read_bytes()).hexdigest())
@@ -251,7 +259,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--formal", required=True, type=Path)
     parser.add_argument("--results", required=True, type=Path)
-    parser.add_argument("--group", choices=("all", "four", "three", "secondthree", "fermat"), default="all")
+    parser.add_argument("--group", choices=("all", "four", "three", "secondthree", "thirdthree", "fermat"), default="all")
     parser.add_argument("--split-exact", action="store_true",
                         help="compile finite Lucas certificates and witness counts in separate modules")
     parser.add_argument("--phase", default="all",

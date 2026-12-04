@@ -1,4 +1,4 @@
-"""Specialize the already used counting and Lucas proof generators to the two three-count inputs."""
+"""Specialize the already used counting and Lucas proof generators to the three-count inputs."""
 
 from pathlib import Path
 import json
@@ -12,6 +12,8 @@ CASES = (
      "5a32423833698b0fed0b0af393079e178bc094eb3c9a393776878106cdacbefc"),
     (923076444540835, "SecondThree", "cbeea2da48803748dcdf5dd3315cc120e635d0fb344c425e75d4c32b5f2e174b",
      "9017d912d644136b91a2d17d29e64709c836d6da6571b28e92f47bcea29aa3c6"),
+    (436077899932483, "ThirdThree", "b661a3c3e1a44941b7fab2230edee58c089db0ab85a1be9a2e4211e7ce2ab186",
+     "361e266d3919d38ba2b8c3dbc0be785334d319402632fad538278be66343f5e8"),
 )
 
 
