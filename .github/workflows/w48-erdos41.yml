@@ -1,0 +1,70 @@
+name: Erdős 41 research lemmas
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - research/lefttosolve/Erdos41.erdos_41/*.lean
+      - .github/workflows/w48-erdos41.yml
+permissions:
+  contents: read
+concurrency:
+  group: w48-erdos41-research
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+          path: formal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 11978ba2c65c65b87f0594127d407432ffb7174a
+          persist-credentials: false
+          path: registry
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos41.erdos_41.R2.lean
+      - name: Prepare pinned Lean and Mathlib
+        run: |
+          set -eu
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lean --version
+          lake exe cache get
+          lake build 'FormalConjectures.ErdosProblems.«41»'
+      - name: Compile research files and show axiom dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$GITHUB_WORKSPACE/work/research/lefttosolve/Erdos41.erdos_41"
+          stage="$RUNNER_TEMP/w48"
+          mkdir -p "$stage/OMAReductions"
+          cp "$src"/*.lean "$stage/"
+          cp "$GITHUB_WORKSPACE/registry/reductions/Erdos41.erdos_41.R2.lean" "$stage/OMAReductions/R_Erdos41_erdos_41_R2.lean"
+          export LEAN_PATH="$stage:$(lake env printenv LEAN_PATH)"
+          leanbin=$(elan which lean)
+          cd "$stage"
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness CubicObstruction SignedPacking IntervalPacking Multiscale; do
+            echo "Compiling $module"
+            sha256sum "$module.lean"
+            "$leanbin" -o "$module.olean" "$module.lean"
+          done
+          echo 'import CubicObstruction' > Audit.lean
+          echo '#print axioms Erdos41.PrefixSearch.root_iff_finite_deadline_obstruction' >> Audit.lean
+          "$leanbin" Audit.lean | tee audit.log
+          if grep -q 'sorryAx' audit.log; then exit 1; fi
