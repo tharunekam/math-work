@@ -1,0 +1,156 @@
+import LowerLedger
+
+/-! Regional constraints of the q3443 lower geometry and their raw physical
+clear-row transfer. All charges here count actual holes of the packing. -/
+namespace CapDP.LowerPhysical
+open OMA.S_oeis_a214294 Packing33Pilot
+open CapDP.GeometryTransfer CapDP.LowerTransfer
+
+theorem registered_cap_remainder {F : Family} (valid : IsPacking 33 F) (m : Nat)
+    (all : (holes 33 F).card = 14) (cap : ((holes 33 F).filter (fun p => p.1 < 16)).card=m) :
+    Accepts (Finset.range 17) (base F) (14-m)
+      (run true (steps F false 16 0) (seed F false))
+      (run true (steps F true 15 0) (seed F true)) := by
+  apply registered_lower_budget valid
+  have eq := top_lower_partition F
+  omega
+
+theorem selected_columns (F : Family) (P : Nat → Prop) [DecidablePred P] :
+    ((lowerHoles F).filter (fun p => P p.2)).card =
+      ∑ c ∈ Finset.range 33, if P c then (holeRows F false c).card else 0 := by
+  let A : Nat → Tile := fun c => if P c then columnPoints F c else ∅
+  have sub (c : Nat) : A c ⊆ columnPoints F c := by by_cases h : P c <;> simp [A,h]
+  have all : (Finset.range 33).biUnion A = (lowerHoles F).filter (fun p => P p.2) := by
+    ext p
+    obtain ⟨r,j⟩ := p
+    constructor
+    · intro h
+      obtain ⟨c,_,hc⟩ := Finset.mem_biUnion.mp h
+      obtain ⟨hh,eq⟩ := (mem_columnPoints F r c j).mp (sub c hc)
+      have yes : P c := by by_contra no; simp [A,no] at hc
+      exact Finset.mem_filter.mpr ⟨hh,eq ▸ yes⟩
+    · intro h
+      obtain ⟨hh,yes⟩ := Finset.mem_filter.mp h
+      have h33 := (mem_board.mp (Finset.mem_sdiff.mp (Finset.mem_filter.mp hh).1).1).2
+      apply Finset.mem_biUnion.mpr
+      refine ⟨j,Finset.mem_range.mpr h33,?_⟩
+      simpa only [A,if_pos yes] using (mem_columnPoints F r j j).mpr ⟨hh,rfl⟩
+  have dj : ((Finset.range 33 : Finset Nat) : Set Nat).PairwiseDisjoint A := by
+    intro c _ j _ ne
+    apply Finset.disjoint_left.mpr
+    rintro ⟨r,v⟩ x y
+    exact ne (((mem_columnPoints F r c v).mp (sub c x)).2.trans
+      ((mem_columnPoints F r j v).mp (sub j y)).2.symm)
+  rw [←all,Finset.card_biUnion dj]
+  apply Finset.sum_congr rfl
+  intro c hc
+  by_cases yes : P c
+  · simp only [A,if_pos yes,columnPoints]
+    apply Finset.card_image_of_injective
+    intro r u eq
+    have e : 16+r=16+u := congrArg Prod.fst eq
+    omega
+  · simp [A,yes]
+
+theorem cut_ledger (F : Family) :
+    coreCost F false 16 0 = ((lowerHoles F).filter (fun p => p.2 < 16)).card ∧
+    coreCost F true 15 0 + (holeRows F false 17).card =
+      ((lowerHoles F).filter (fun p => 16 < p.2)).card := by
+  have left (f : Nat → Nat) : countFrom f false 16 0 =
+      ∑ c ∈ Finset.range 33, if c < 16 then f c else 0 := by
+    norm_num [countFrom,absCol,Finset.sum_range_succ] <;> omega
+  have right (f : Nat → Nat) : countFrom f true 15 0 + f 17 =
+      ∑ c ∈ Finset.range 33, if 16 < c then f c else 0 := by
+    norm_num [countFrom,absCol,Finset.sum_range_succ] <;> omega
+  constructor
+  · rw [cost_absolute,selected_columns]
+    exact left _
+  · rw [cost_absolute,selected_columns]
+    exact right _
+
+theorem strict_lower (F : Family) (clearRow : ∀ p ∈ holes 33 F, p.1 ≠ 16) :
+    lowerHoles F = (holes 33 F).filter (fun p => 16 < p.1) := by
+  ext p
+  simp only [lowerHoles,Finset.mem_filter]
+  constructor
+  · rintro ⟨h,ge⟩
+    have ne := clearRow _ h
+    exact ⟨h,by omega⟩
+  · rintro ⟨h,gt⟩
+    exact ⟨h,by omega⟩
+
+def clearEdges (pool : List GeometryTransfer.Group) (after : Finset Nat) (s : Seam) : Layer Seam :=
+  ((groups pool).filter fun g => LowerBits.allowed s after g ∧ 0 ∈ s.first ∪ g.first).image
+    fun g => (LowerBits.newState s after g,LowerBits.charge s g)
+
+theorem registered_clear_edge {F : Family} (valid : IsPacking 33 F) (rev : Bool) (c : Nat)
+    (hc : c < width rev) (clear : ∀ p ∈ holes 33 F, p.1 ≠ 16) :
+    (state valid rev (c+1),(holeRows F rev c).card) ∈
+      clearEdges (tilesAt 15) (pre F rev (c+2)) (state valid rev c) := by
+  have must : 0 ∈ (state valid rev c).first ∪ (grp valid rev c).first := by
+    by_contra no
+    have h := no_row_zero F rev c clear
+    rw [←registered_charge_rows valid rev c hc] at h
+    exact h (Finset.mem_sdiff.mpr ⟨Finset.mem_range.mpr (by decide),no⟩)
+  apply Finset.mem_image.mpr
+  exact ⟨_,Finset.mem_filter.mpr ⟨grp_in valid rev c hc,registered_allowed valid rev c,must⟩,
+    Prod.ext (registered_next valid rev c) (congrArg Finset.card (registered_charge_rows valid rev c hc))⟩
+
+def clearSteps (F : Family) (rev : Bool) : Nat → Nat → List (Seam → Layer Seam)
+  | 0,_ => []
+  | n+1,c => clearEdges (tilesAt 15) (pre F rev (c+2)) :: clearSteps F rev n (c+1)
+
+theorem clear_follow {F : Family} (valid : IsPacking 33 F) (rev : Bool) (n c : Nat)
+    (bound : c+n ≤ width rev) (start : Layer Seam) (paid : Nat)
+    (clear : ∀ p ∈ holes 33 F, p.1 ≠ 16) (hstart : (state valid rev c,paid) ∈ start) :
+    (state valid rev (c+n),paid+coreCost F rev n c) ∈
+      run false (clearSteps F rev n c) start := by
+  induction n generalizing c start paid with
+  | zero => simpa [run,clearSteps,coreCost] using hstart
+  | succ n ih =>
+    have edge := registered_clear_edge valid rev c (by omega) clear
+    have next : (state valid rev (c+1),paid+(holeRows F rev c).card) ∈
+        extend start (clearEdges (tilesAt 15) (pre F rev (c+2))) :=
+      Finset.mem_biUnion.mpr ⟨_,hstart,Finset.mem_image.mpr ⟨_,edge,rfl⟩⟩
+    have finish := ih (c+1) (by omega) _ _ next
+    simpa only [clearSteps,run,Bool.false_eq_true,↓reduceIte,coreCost,Nat.add_assoc,
+      show c+1+n=c+(n+1) by omega] using finish
+
+theorem registered_clear_half {F : Family} (valid : IsPacking 33 F) (rev : Bool)
+    (clear : ∀ p ∈ holes 33 F, p.1 ≠ 16) :
+    (endpoint valid rev,coreCost F rev (width rev) 0) ∈
+      run false (clearSteps F rev (width rev) 0) (seed F rev) := by
+  have initial : (state valid rev 0,0) ∈ seed F rev := by simp [state,seed,lag,PhysicalProjection.aged,emptyGroup]
+  simpa using clear_follow valid rev (width rev) 0 (by omega) (seed F rev) 0 clear initial
+
+theorem q3443_lower_pair {F : Family} (valid : IsPacking 33 F)
+    (clearRow : ∀ p ∈ holes 33 F, p.1 ≠ 16) (clearCol : ∀ p ∈ holes 33 F, p.2 ≠ 16)
+    (west : (((holes 33 F).filter (fun p => 16 < p.1)).filter (fun p => p.2 < 16)).card = 4)
+    (east : (((holes 33 F).filter (fun p => 16 < p.1)).filter (fun p => 16 < p.2)).card = 3) :
+    ∃ l ∈ run true (clearSteps F false 16 0) (seed F false),
+      ∃ r ∈ run true (clearSteps F true 15 0) (seed F true),
+        Joinable (base F) l.1 r.1 ∧ l.2 ≤ 4 ∧
+        r.2 + (Finset.range 17 \ (l.1.second ∪ r.1.first)).card ≤ 3 ∧
+        Finset.range 17 \ (l.1.first ∪ r.1.second) = ∅ ∧
+        0 ∉ Finset.range 17 \ (l.1.second ∪ r.1.first) := by
+  have cheaper (rev : Bool) := run_covers (clearSteps F rev (width rev) 0)
+    (show Covers (seed F rev) (seed F rev) from fun p hp => ⟨p,hp,rfl,le_rfl⟩)
+  obtain ⟨l,hl,lk,lc⟩ := cheaper false _ (registered_clear_half valid false clearRow)
+  obtain ⟨r,hr,rk,rc⟩ := cheaper true _ (registered_clear_half valid true clearRow)
+  change l.1 = endpoint valid false at lk
+  change r.1 = endpoint valid true at rk
+  change l.2 ≤ coreCost F false 16 0 at lc
+  change r.2 ≤ coreCost F true 15 0 at rc
+  obtain ⟨w,e⟩ := cut_ledger F
+  rw [strict_lower F clearRow,west] at w
+  rw [strict_lower F clearRow,east] at e
+  obtain ⟨no16,no0,_⟩ := q3443_axis_restrictions valid clearRow clearCol
+  refine ⟨l,hl,r,hr,?_,by omega,?_,?_,?_⟩
+  · rw [lk,rk]
+    exact seam_join valid
+  · rw [lk,rk,(seam_missing valid).2]
+    omega
+  · simpa only [lk,rk] using no16
+  · simpa only [lk,rk] using no0
+
+end CapDP.LowerPhysical
