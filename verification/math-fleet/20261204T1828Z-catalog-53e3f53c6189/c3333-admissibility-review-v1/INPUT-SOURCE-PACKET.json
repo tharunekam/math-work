@@ -1,0 +1,320 @@
+{
+  "sources": {
+    "system_geometry.py": "\"\"\"Augmented original-geometry encodings and explicit SAT witness extraction.\"\"\"\r\nfrom pathlib import Path\r\nimport json\r\nimport subprocess\r\nfrom endpoint import QUADS,CROSS,P,fixed,cells,rectangle\r\nfrom prior_model import exact_cover\r\n\r\nROOT=Path(__file__).resolve().parent\r\nRUNS=ROOT/'models'\r\nRUNS.mkdir(exist_ok=True)\r\n\r\ndef patterns():\r\n    return json.loads((ROOT/'projections-17.json').read_bytes())\r\n\r\ndef local(q,point):\r\n    r,c=divmod(point,64)\r\n    return (34-r if q>=2 else r,34-c if q%2 else c)\r\n\r\ndef problem(region='A',kind='free',catalog=True,cert_pattern=False):\r\n    if cert_pattern:\r\n        groups=[QUADS[0]];caps=[3]\r\n        tiles,hv,num,cls=exact_cover(groups,caps)\r\n        for s in patterns():\r\n            pos={local(0,x) for x in s}\r\n            row=[-hv[p] for p in sorted(pos)]\r\n            if len(s)<3:\r\n                row.extend(hv[p] for p in sorted(QUADS[0]-pos))\r\n            cls.append(row)\r\n        return tiles,hv,num,cls,groups,caps\r\n    caps=list({'A':(2,3,3,3),'B':(2,3,4,2),'C':(3,3,3,3),'F':(2,3,3,4),\r\n               'G':(2,4,3,3),'J':(2,3,5,2),'K':(2,4,4,2)}[region[0]])\r\n    groups=list(QUADS)\r\n    if kind!='free':\r\n        groups.append(CROSS)\r\n        caps.append(15-sum(caps))\r\n    emp=set();occ=set()\r\n    if len(region)>1:\r\n        i=int(region[1]);j=int(region[2]) if len(region)>2 else None\r\n        emp,occ=fixed(i,j)\r\n    tiles,hv,num,cls=exact_cover(groups,caps,fixed_empty=sorted(emp),fixed_occupied=sorted(occ))\r\n    if catalog:\r\n        ps=patterns()\r\n        for index,cap in enumerate(caps[:4]):\r\n            if cap not in (2,3):\r\n                continue\r\n            if len(region)>1 and (index==0 or (len(region)>2 and index==3)):\r\n                continue\r\n            flags=[]\r\n            by={pt:[] for pt in QUADS[index]}\r\n            for pp in ps:\r\n                if len(pp)!=cap:\r\n                    continue\r\n                points=tuple(local(index,x) for x in pp)\r\n                num+=1;flags.append(num)\r\n                for pt in points:\r\n                    cls.append([-num,hv[pt]])\r\n                    by[pt].append(num)\r\n            cls.append(flags)\r\n            for pt in sorted(by):\r\n                cls.append([-hv[pt]]+by[pt])\r\n    if kind=='parity':\r\n        for axis in (0,1):\r\n            for residue in range(3):\r\n                ids=[hv[p] for p in sorted(hv) if p[axis]%3==residue]\r\n                current=ids[0]\r\n                for new in ids[1:]:\r\n                    num+=1;y=num;x=current\r\n                    cls.extend([[-x,-new,-y],[x,new,-y],[x,-new,y],[-x,new,y]])\r\n                    current=y\r\n                cls.append([current if residue==2 else -current])\r\n    return tiles,hv,num,cls,groups,caps\r\n\r\ndef prepare(name,data):\r\n    tiles,hv,n,cs,groups,caps=data\r\n    cnf=RUNS/(name+'.cnf')\r\n    with cnf.open('w',encoding='ascii',newline='\\n') as out:\r\n        out.write(f'p cnf {n} {len(cs)}\\n')\r\n        for cl in cs:\r\n            out.write(' '.join(map(str,cl))+' 0\\n')\r\n    return cnf\r\n\r\ndef solve(name,data,solver,budget=120000,cert=False):\r\n    cnf=prepare(name,data)\r\n    tiles,hv,n,cs,groups,caps=data\r\n    cmd=[solver,'-c',str(budget),'--seed=0']\r\n    if cert:\r\n        cmd+=['--lrat','--no-binary',str(cnf),str(RUNS/(name+'.lrat'))]\r\n    else:\r\n        cmd.append(str(cnf))\r\n    ret=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding='ascii',errors='replace')\r\n    status={0:'UNKNOWN',10:'SAT',20:'UNSAT'}[ret.returncode]\r\n    lines=ret.stdout.splitlines()\r\n    stats={k:next((z.split()[2] for z in lines if z.startswith('c '+k+':')),None) for k in ['conflicts','decisions']}\r\n    answer=dict(name=name,status=status,vars=n,clauses=len(cs),limit=budget,**stats)\r\n    if status=='SAT':\r\n        selected={int(t) for line in lines if line.startswith('v ') for t in line[2:].split() if int(t)>0}\r\n        placed=[t for k,t in enumerate(tiles,1) if k in selected];grid=set()\r\n        for t in placed:\r\n            shape=cells(t)\r\n            assert shape.isdisjoint(grid)\r\n            grid.update(shape)\r\n        for p,var in hv.items():\r\n            assert (p not in grid)==(var in selected)\r\n        cost=[len(g-grid) for g in groups]\r\n        assert all(i<=j for i,j in zip(cost,caps))\r\n        answer.update(tiles=placed,holes=1225-len(grid),local=cost,cross=len(CROSS-grid))\r\n    (RUNS/(name+'.json')).write_text(json.dumps(answer),encoding='ascii')\r\n    print(name,status,n,len(cs),stats,answer.get('holes'),flush=True)\r\n    return answer\r\n",
+    "prior_model.py": "\"\"\"Exact-cover projections of the uncut 35 by 35 board. All indices are zero-based.\"\"\"\nfrom collections import defaultdict\nfrom itertools import combinations\nfrom pathlib import Path\nimport json\nimport os\nimport subprocess\nimport sys\n\nBASE = Path(__file__).resolve().parent\nN = 35\nPYRAMIDS = [(r,c,i,j) for r in range(N-2) for c in range(N-2)\n            for i in (0,2) for j in (0,2)]\n\ndef cells(tile):\n    r,c,i,j = tile\n    return {(r+i,c+k) for k in range(3)} | {(r+k,c+j) for k in range(3)}\n\ndef rectangle(rlo,rhi,clo,chi):\n    return {(r,c) for r in range(rlo,rhi) for c in range(clo,chi)}\n\ndef corner(t):\n    q=rectangle(0,t,0,t)\n    return [q], [2]\n\ndef pair(t, cap):\n    left=rectangle(0,t,0,17)\n    right=rectangle(0,t,18,35)\n    spine=rectangle(0,t,17,18)\n    return [left,right,spine],[2,2,cap]\n\ndef exact_cover(groups, caps, denied=(), fixed_empty=(), fixed_occupied=()):\n    forced=set.union(*groups)\n    cells_to_items=defaultdict(list)\n    tiles=[]\n    for shape in PYRAMIDS:\n        pts=cells(shape)\n        if forced.isdisjoint(pts):\n            continue\n        tiles.append(shape)\n        for pt in pts:\n            cells_to_items[pt].append(len(tiles))\n    hole_vars={point: len(tiles)+i+1 for i,point in enumerate(sorted(forced))}\n    for point,index in hole_vars.items():\n        cells_to_items[point].append(index)\n    clauses=[]\n    for pt, choices in sorted(cells_to_items.items()):\n        if pt in forced:\n            clauses.append(list(choices))\n        clauses.extend([-a,-b] for a,b in combinations(choices,2))\n    for pos in fixed_empty:\n        clauses.append([hole_vars[pos]])\n    for pos in fixed_occupied:\n        clauses.append([-hole_vars[pos]])\n    for invalid in denied:\n        clauses.append([-hole_vars[pos] for pos in invalid])\n    count=len(tiles)+len(hole_vars)\n    for region,cap in zip(groups,caps):\n        if cap>=len(region):\n            continue\n        ids=[hole_vars[p] for p in sorted(region)]\n        if cap==0:\n            clauses.extend([-var] for var in ids)\n            continue\n        previous=[]\n        for var in ids:\n            row=list(range(count+1,count+cap+1))\n            count+=cap\n            clauses.append([-var,row[0]])\n            if previous:\n                clauses.extend([-a,b] for a,b in zip(previous,row))\n                clauses.extend([-var,-a,b] for a,b in zip(previous,row[1:]))\n                clauses.append([-var,-previous[-1]])\n            previous=row\n    return tiles,hole_vars,count,clauses\n\ndef model_run(name, groups, caps, solver=None, cert=False, denied=(), fixed_empty=(), fixed_occupied=(), limit=150000):\n    repo=BASE/'runs'\n    repo.mkdir(exist_ok=True)\n    tiles, hv, variables, clauses=exact_cover(groups,caps,denied,fixed_empty,fixed_occupied)\n    case=dict(name=name,variables=variables,clauses=len(clauses),full_tiles=len(tiles),\n              regions=[len(group) for group in groups],caps=caps)\n    cnf=repo/(name+'.cnf')\n    with cnf.open('w',encoding='ascii',newline='\\n') as f:\n        f.write(f'p cnf {variables} {len(clauses)}\\n')\n        for clause in clauses:\n            f.write(' '.join(map(str,clause))+' 0\\n')\n    if solver is None:\n        return case\n    command=[solver,'-c',str(limit),'--seed=0','--quiet']\n    if cert:\n        command+=['--lrat','--no-binary',str(cnf),str(repo/(name+'.lrat'))]\n    else:\n        command+=[str(cnf)]\n    answer=subprocess.run(command,cwd=repo,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,\n                          encoding='ascii',errors='replace')\n    case['status']={10:'SAT',20:'UNSAT',0:'UNKNOWN'}.get(answer.returncode,'ERROR')\n    if answer.returncode==10:\n        true={int(k) for line in answer.stdout.splitlines() if line.startswith('v ')\n              for k in line[2:].split() if int(k)>0}\n        chosen=[tile for i,tile in enumerate(tiles,1) if i in true]\n        used=set()\n        for tile in chosen:\n            s=cells(tile)\n            assert s.isdisjoint(used)\n            used|=s\n        holes=set(hv)-used\n        assert all((var in true)==(pt in holes) for pt,var in hv.items())\n        assert set(fixed_empty)<=holes and not(set(fixed_occupied)&holes)\n        assert not any(set(d)<=holes for d in denied)\n        assert all(len(region&holes)<=cap for region,cap in zip(groups,caps))\n        case['holes_by_group']=[sorted(group&holes) for group in groups]\n        case['tiles']=chosen\n    elif answer.returncode not in (0,20):\n        raise RuntimeError(answer.stdout[-2000:])\n    (repo/(name+'.json')).write_text(json.dumps(case),encoding='ascii')\n    print(name,case['status'],variables,len(clauses),[len(h) for h in case.get('holes_by_group',[])],flush=True)\n    return case\r\n",
+    "endpoint.py": "\"\"\"Twelve D4 corner cases at total eleven; ordinary 35 x 35 geometry.\"\"\"\nfrom itertools import product\nimport sys\nfrom prior_model import model_run,rectangle,cells\n\nP=(((2,3),(3,0)),((0,3),(3,2)),((0,0),(0,2)),((0,0),(2,0)))\nT=(1,0,3,2)\nS=35\nQUADS=(rectangle(0,17,0,17),rectangle(0,17,18,35),\n       rectangle(18,35,0,17),rectangle(18,35,18,35))\nCROSS=rectangle(0,35,17,18)|rectangle(17,18,0,35)\nALL=[('A'+str(i),(2,3,3,3),i,None) for i in (0,2)]\nALL += [('B'+str(i)+str(j),(2,3,4,2),i,j)\n        for i,j in product(range(4),repeat=2) if (i,j)<=(T[j],T[i])]\n\ndef fixed(i,j):\n    empty=set(P[i])\n    occupied=QUADS[0]-empty\n    if j is not None:\n        more={(34-r,34-c) for r,c in P[j]}\n        empty|=more\n        occupied|=QUADS[3]-more\n    return empty,occupied\n\ndef run(name,caps,i,j,mode,solver,limit,cert=False):\n    empty,occupied=fixed(i,j)\n    groups=list(QUADS);costs=list(caps)\n    if mode=='cross4':\n        groups.append(CROSS);costs.append(4)\n    if mode=='bound':\n        # An external 9 x 9 corner of each quarter costs at least 2.\n        for index,cap in enumerate(caps):\n            if cap<=2:\n                continue\n            top=0 if index<2 else 26;left=0 if index%2==0 else 26\n            first=rectangle(top,top+9,left,left+9)\n            groups.append(QUADS[index]-first);costs.append(cap-2)\n    result=model_run(name+'-'+mode,groups,costs,solver,cert=cert,limit=limit,\n                     fixed_empty=sorted(empty),fixed_occupied=sorted(occupied))\n    if result.get('status')=='SAT':\n        used=set().union(*(cells(t) for t in result['tiles']))\n        print('PHYSICAL',name,1225-len(used),len(result['tiles']),len(CROSS-used),flush=True)\n    return result\n\nif __name__=='__main__':\n    solver=sys.argv[1];mode=sys.argv[2];limit=int(sys.argv[3])\n    wanted=set(sys.argv[4:])\n    assert len(ALL)==12\n    for case in ALL:\n        if not wanted or case[0] in wanted:\n            run(*case,mode,solver,limit)\r\n",
+    "projections-17.json": "[[3,8,13],[192,512,832],[3,8,11],[192,512,704],[3,8,199],[192,451,512],[3,5,7],[192,320,448],[3,5,133],[192,320,322],[3,6,13],[192,384,832],[3,6,11],[192,384,704],[3,6,450],[135,192,384],[3,69,450],[135,192,321],[3,136,197],[192,323,514],[3,68,257],[68,192,257],[3,131,192],[3,192,194],[3,131,257],[68,192,194],[3,194],[131,192],[3,79,194],[131,192,961],[3,80,194],[131,192,1025],[3,143,194],[131,192,962],[3,144,194],[131,192,1026],[3,194,208],[131,192,1027],[3,194,271],[131,192,964],[3,194,335],[131,192,965],[3,194,336],[131,192,1029],[3,194,399],[131,192,966],[3,194,463],[131,192,967],[3,194,464],[131,192,1031],[3,194,528],[131,192,1032],[3,194,592],[131,192,1033],[3,194,655],[131,192,970],[3,194,656],[131,192,1034],[3,194,719],[131,192,971],[3,194,720],[131,192,1035],[3,194,783],[131,192,972],[3,194,784],[131,192,1036],[3,194,847],[131,192,973],[3,194,848],[131,192,1037],[3,194,911],[131,192,974],[3,194,912],[131,192,1038],[3,194,960],[15,131,192],[3,194,962],[131,143,192],[3,194,965],[131,192,335],[3,194,966],[131,192,399],[3,194,968],[131,192,527],[3,194,969],[131,192,591],[3,194,970],[131,192,655],[3,194,971],[131,192,719],[3,194,972],[131,192,783],[3,194,973],[131,192,847],[3,194,974],[131,192,911],[3,194,975],[131,192,975],[3,194,976],[131,192,1039],[3,194,1025],[80,131,192],[3,194,1029],[131,192,336],[3,194,1030],[131,192,400],[3,194,1031],[131,192,464],[3,194,1033],[131,192,592],[3,194,1034],[131,192,656],[3,194,1035],[131,192,720],[3,194,1036],[131,192,784],[3,194,1037],[131,192,848],[3,194,1038],[131,192,912],[3,194,1039],[131,192,976],[3,194,1040],[131,192,1040],[3,194,270],[131,192,900],[3,194,334],[131,192,901],[3,194,397],[131,192,838],[3,194,461],[131,192,839],[3,194,462],[131,192,903],[3,194,525],[131,192,840],[3,194,653],[131,192,842],[3,194,654],[131,192,906],[3,194,717],[131,192,843],[3,194,718],[131,192,907],[3,194,782],[131,192,908],[3,194,842],[131,192,653],[3,194,843],[131,192,717],[3,194,844],[131,192,781],[3,194,845],[131,192,845],[3,194,846],[131,192,909],[3,194,898],[131,142,192],[3,194,904],[131,192,526],[3,194,905],[131,192,590],[3,194,906],[131,192,654],[3,194,907],[131,192,718],[3,194,908],[131,192,782],[3,194,909],[131,192,846],[3,194,910],[131,192,910],[3,11,194],[131,192,704],[3,76,194],[131,192,769],[3,194,332],[131,192,773],[3,194,396],[131,192,774],[3,194,460],[131,192,775],[3,194,588],[131,192,777],[3,194,652],[131,192,778],[3,194,711],[131,192,459],[3,194,714],[131,192,651],[3,194,715],[131,192,715],[3,194,773],[131,192,332],[3,194,774],[131,192,396],[3,194,775],[131,192,460],[3,194,778],[131,192,652],[3,194,779],[131,192,716],[3,194,780],[131,192,780],[3,138,194],[131,192,642],[3,194,457],[131,192,583],[3,194,522],[131,192,648],[3,194,647],[131,192,458],[3,194,327],[131,192,453],[3,194,328],[131,192,517],[3,194,391],[131,192,454],[3,194,448],[7,131,192],[3,194,450],[131,135,192],[3,70,194],[131,192,385],[68,194,195],[131,195,257],[0,1,2],[0,64,128],[0,1,128],[0,2,64],[0,2],[0,128],[0,2,15],[0,128,960],[0,2,16],[0,128,1024],[0,2,80],[0,128,1025],[0,2,143],[0,128,962],[0,2,144],[0,128,1026],[0,2,335],[0,128,965],[0,2,336],[0,128,1029],[0,2,399],[0,128,966],[0,2,400],[0,128,1030],[0,2,463],[0,128,967],[0,2,464],[0,128,1031],[0,2,527],[0,128,968],[0,2,528],[0,128,1032],[0,2,591],[0,128,969],[0,2,592],[0,128,1033],[0,2,655],[0,128,970],[0,2,656],[0,128,1034],[0,2,719],[0,128,971],[0,2,720],[0,128,1035],[0,2,783],[0,128,972],[0,2,784],[0,128,1036],[0,2,847],[0,128,973],[0,2,848],[0,128,1037],[0,2,911],[0,128,974],[0,2,912],[0,128,1038],[0,2,963],[0,128,207],[0,2,965],[0,128,335],[0,2,966],[0,128,399],[0,2,967],[0,128,463],[0,2,968],[0,128,527],[0,2,969],[0,128,591],[0,2,970],[0,128,655],[0,2,971],[0,128,719],[0,2,972],[0,128,783],[0,2,973],[0,128,847],[0,2,974],[0,128,911],[0,2,975],[0,128,975],[0,2,976],[0,128,1039],[0,2,1028],[0,128,272],[0,2,1029],[0,128,336],[0,2,1030],[0,128,400],[0,2,1031],[0,128,464],[0,2,1032],[0,128,528],[0,2,1033],[0,128,592],[0,2,1034],[0,128,656],[0,2,1035],[0,128,720],[0,2,1036],[0,128,784],[0,2,1037],[0,128,848],[0,2,1038],[0,128,912],[0,2,1039],[0,128,976],[0,2,1040],[0,128,1040],[0,2,13],[0,128,832],[0,2,77],[0,128,833],[0,2,78],[0,128,897],[0,2,141],[0,128,834],[0,2,142],[0,128,898],[0,2,333],[0,128,837],[0,2,397],[0,128,838],[0,2,398],[0,128,902],[0,2,461],[0,128,839],[0,2,462],[0,128,903],[0,2,525],[0,128,840],[0,2,526],[0,128,904],[0,2,589],[0,128,841],[0,2,590],[0,128,905],[0,2,653],[0,128,842],[0,2,654],[0,128,906],[0,2,717],[0,128,843],[0,2,718],[0,128,907],[0,2,781],[0,128,844],[0,2,782],[0,128,908],[0,2,832],[0,13,128],[0,2,837],[0,128,333],[0,2,838],[0,128,397],[0,2,839],[0,128,461],[0,2,841],[0,128,589],[0,2,842],[0,128,653],[0,2,843],[0,128,717],[0,2,844],[0,128,781],[0,2,845],[0,128,845],[0,2,846],[0,128,909],[0,2,896],[0,14,128],[0,2,897],[0,78,128],[0,2,898],[0,128,142],[0,2,901],[0,128,334],[0,2,902],[0,128,398],[0,2,903],[0,128,462],[0,2,904],[0,128,526],[0,2,905],[0,128,590],[0,2,906],[0,128,654],[0,2,907],[0,128,718],[0,2,908],[0,128,782],[0,2,909],[0,128,846],[0,2,910],[0,128,910],[0,2,268],[0,128,772],[0,2,332],[0,128,773],[0,2,459],[0,128,711],[0,2,460],[0,128,775],[0,2,523],[0,128,712],[0,2,524],[0,128,776],[0,2,587],[0,128,713],[0,2,651],[0,128,714],[0,2,652],[0,128,778],[0,2,704],[0,11,128],[0,2,705],[0,75,128],[0,2,706],[0,128,139],[0,2,710],[0,128,395],[0,2,712],[0,128,523],[0,2,713],[0,128,587],[0,2,714],[0,128,651],[0,2,715],[0,128,715],[0,2,716],[0,128,779],[0,2,770],[0,128,140],[0,2,773],[0,128,332],[0,2,774],[0,128,396],[0,2,775],[0,128,460],[0,2,776],[0,128,524],[0,2,777],[0,128,588],[0,2,778],[0,128,652],[0,2,779],[0,128,716],[0,2,780],[0,128,780],[0,2,9],[0,128,576],[0,2,329],[0,128,581],[0,2,393],[0,128,582],[0,2,394],[0,128,646],[0,2,458],[0,128,647],[0,2,584],[0,128,521],[0,2,585],[0,128,585],[0,2,586],[0,128,649],[0,2,644],[0,128,266],[0,2,647],[0,128,458],[0,2,648],[0,128,522],[0,2,649],[0,128,586],[0,2,650],[0,128,650],[0,2,135],[0,128,450],[0,2,136],[0,128,514],[0,2,327],[0,128,453],[0,2,448],[0,7,128],[0,2,450],[0,128,135],[0,2,517],[0,128,328],[0,2,518],[0,128,392],[0,2,519],[0,128,456],[0,2,70],[0,128,385],[0,2,198],[0,128,387],[0,2,261],[0,128,324],[0,2,262],[0,128,388],[0,2,3],[0,128,192],[0,2,260],[0,128,260],[0,66,327],[0,129,453],[0,66,453],[0,129,327],[0,66,261],[0,129,324],[0,66,262],[0,129,388],[0,66,67],[0,129,193],[0,66,130],[0,129,130],[0,7,130],[0,130,448],[0,130,133],[0,130,322],[0,130,131],[0,130,194],[1,8,13],[64,512,832],[1,8,11],[64,512,704],[1,8,199],[64,451,512],[1,5,7],[64,320,448],[1,5,133],[64,320,322],[1,6,13],[64,384,832],[1,6,11],[64,384,704],[1,136,197],[64,323,514],[1,322,323],[64,133,197],[1,322,386],[64,133,134],[1,323,384],[6,64,197],[1,137,384],[6,64,578],[1,384,576],[6,9,64],[1,384,577],[6,64,73],[1,135,384],[6,64,450],[1,384,513],[6,64,72],[1,384,515],[6,64,200],[1,192,194],[3,64,131],[1,257,450],[64,68,135],[1,257,387],[64,68,198],[1,137,258],[64,132,578],[1,135,258],[64,132,450],[1,258,327],[64,132,453],[1,258,453],[64,132,327],[1,134,258],[64,132,386],[1,260,449],[64,71,260],[1,260,322],[64,133,260],[1,2,68],[64,128,257],[1,2,65],[64,65,128],[65,68,132],[65,257,258],[65,131,195],[65,194,195],[65,132,450],[65,135,258],[65,132,453],[65,258,327],[65,132,514],[65,136,258],[65,132,260],[65,258,260],[65,66,449],[65,71,129],[65,66,322],[65,129,133],[65,66,67],[65,129,193],[3,65,129],[65,66,192],[65,66,130],[65,129,130],[3,11,66],[129,192,704],[3,66,75],[129,192,705],[3,66,139],[129,192,706],[3,66,137],[129,192,578],[3,66,136],[129,192,514],[3,66,327],[129,192,453],[3,66,453],[129,192,327],[3,66,261],[129,192,324],[3,66,262],[129,192,388],[66,67,68],[129,193,257],[66,130,257],[68,129,130],[68,130,194],[130,131,257],[130,131,135],[130,194,450],[130,131,136],[130,194,514],[130,131,327],[130,194,453],[130,131,391],[130,194,454],[130,131,450],[130,135,194],[130,131,260],[130,194,260]]"
+  },
+  "expected": [
+    {
+      "label": "depth12-proof",
+      "variables": 2820,
+      "input_clauses": 76496,
+      "legal_placements": 1584,
+      "required_cells": 420,
+      "group_sizes": [
+        204,
+        204,
+        12
+      ],
+      "caps": [
+        2,
+        2,
+        12
+      ],
+      "cnf_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.cnf",
+      "cnf_sha256": "cc2e25bf794f4d8e0b624483c6e805cc22e52864a20f1872cb834d8c6fa7cd12",
+      "cnf_matches_published_hash": true,
+      "geometry_clause_audit_passed": true,
+      "verified": true,
+      "solver_exit_code": 20,
+      "solver_seconds": 0.5158086099982029,
+      "command": [
+        "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+        "-c",
+        "350000",
+        "--seed=0",
+        "--quiet",
+        "--lrat",
+        "--no-binary",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.cnf",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.raw.lrat"
+      ],
+      "raw_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.raw.lrat",
+      "raw_proof_sha256": "fbe3947aed1d8e0a1f904793efcbf147728d2c7cd3fca3c9149b27ea34357b3a",
+      "status": "verified",
+      "trim_result": {
+        "original_steps": 19421,
+        "retained": 10415,
+        "original_bytes": 4823198,
+        "retained_bytes": 2529055,
+        "xz_bytes": 532928,
+        "cnf_sha256": "cc2e25bf794f4d8e0b624483c6e805cc22e52864a20f1872cb834d8c6fa7cd12",
+        "proof_sha256": "132a90334656bcdac94878c0759da29c796e680577e5d3dc2debcd06a4187cf3"
+      },
+      "published_reference": {
+        "original_steps": 19421,
+        "retained": 10415,
+        "original_bytes": 4823198,
+        "retained_bytes": 2529055,
+        "xz_bytes": 532928,
+        "cnf_sha256": "cc2e25bf794f4d8e0b624483c6e805cc22e52864a20f1872cb834d8c6fa7cd12",
+        "proof_sha256": "132a90334656bcdac94878c0759da29c796e680577e5d3dc2debcd06a4187cf3"
+      },
+      "compressed_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.lrat.xz",
+      "compressed_proof_sha256": "65ba3cd657177c570a040bb0fedee0516cac75319a3bb3b20f77cd221ffc0c45",
+      "trimmed_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.trimmed.lrat",
+      "trimmed_proof_sha256": "132a90334656bcdac94878c0759da29c796e680577e5d3dc2debcd06a4187cf3",
+      "trimmed_proof_matches_published_hash": true,
+      "checker_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/180210011b6a/packing35/source-audit/release-0937/check_lrat.mjs",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.cnf",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.trimmed.lrat"
+      ],
+      "checker_exit_code": 0,
+      "checker_result": {
+        "cnf": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.cnf",
+        "proof": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/depth12-proof/depth12-proof.trimmed.lrat",
+        "inputClauses": 76496,
+        "derived": 10415,
+        "empty": true
+      },
+      "empty_clause_verified": true
+    },
+    {
+      "label": "A0-proof",
+      "variables": 10661,
+      "input_clauses": 230265,
+      "legal_placements": 4352,
+      "required_cells": 1156,
+      "group_sizes": [
+        289,
+        289,
+        289,
+        289
+      ],
+      "caps": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "cnf_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.cnf",
+      "cnf_sha256": "79070027d4ee75be9095f5ec171c2cb3b8ae11974131c35aac43c68954f7f3d7",
+      "cnf_matches_published_hash": true,
+      "geometry_clause_audit_passed": true,
+      "verified": true,
+      "solver_exit_code": 20,
+      "solver_seconds": 7.209932108002249,
+      "command": [
+        "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+        "-c",
+        "350000",
+        "--seed=0",
+        "--quiet",
+        "--lrat",
+        "--no-binary",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.cnf",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.raw.lrat"
+      ],
+      "raw_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.raw.lrat",
+      "raw_proof_sha256": "5722ff9e94aa23171a1e73430f62e53705eec93c21ec56457ad94b39e408c9d1",
+      "status": "verified",
+      "trim_result": {
+        "original_steps": 471607,
+        "retained": 138536,
+        "original_bytes": 160186088,
+        "retained_bytes": 37215092,
+        "xz_bytes": 6513512,
+        "cnf_sha256": "79070027d4ee75be9095f5ec171c2cb3b8ae11974131c35aac43c68954f7f3d7",
+        "proof_sha256": "0a59769c27560f3393c0c81d610dca810b3d6d1e40d55fa4ee95132de869b69d"
+      },
+      "published_reference": {
+        "original_steps": 471607,
+        "retained": 138536,
+        "original_bytes": 160186088,
+        "retained_bytes": 37215092,
+        "xz_bytes": 6513512,
+        "cnf_sha256": "79070027d4ee75be9095f5ec171c2cb3b8ae11974131c35aac43c68954f7f3d7",
+        "proof_sha256": "0a59769c27560f3393c0c81d610dca810b3d6d1e40d55fa4ee95132de869b69d"
+      },
+      "compressed_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.lrat.xz",
+      "compressed_proof_sha256": "b205cacf15f3f71cb803229e4b13ec1ceb5b1f4598f16ab65a5955f968fe5a5d",
+      "trimmed_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.trimmed.lrat",
+      "trimmed_proof_sha256": "0a59769c27560f3393c0c81d610dca810b3d6d1e40d55fa4ee95132de869b69d",
+      "trimmed_proof_matches_published_hash": true,
+      "checker_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/180210011b6a/packing35/source-audit/release-0937/check_lrat.mjs",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.cnf",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.trimmed.lrat"
+      ],
+      "checker_exit_code": 0,
+      "checker_result": {
+        "cnf": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.cnf",
+        "proof": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A0-proof/A0-proof.trimmed.lrat",
+        "inputClauses": 230265,
+        "derived": 138536,
+        "empty": true
+      },
+      "empty_clause_verified": true
+    },
+    {
+      "label": "A2-proof",
+      "variables": 10661,
+      "input_clauses": 230265,
+      "legal_placements": 4352,
+      "required_cells": 1156,
+      "group_sizes": [
+        289,
+        289,
+        289,
+        289
+      ],
+      "caps": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "cnf_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.cnf",
+      "cnf_sha256": "667cd2a79cadca5881341eaad0a1bb30165fcd1bf2c46d69caf8a89f1e689e12",
+      "cnf_matches_published_hash": true,
+      "geometry_clause_audit_passed": true,
+      "verified": true,
+      "solver_exit_code": 20,
+      "solver_seconds": 9.683154086000286,
+      "command": [
+        "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+        "-c",
+        "350000",
+        "--seed=0",
+        "--quiet",
+        "--lrat",
+        "--no-binary",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.cnf",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.raw.lrat"
+      ],
+      "raw_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.raw.lrat",
+      "raw_proof_sha256": "52881980998555513bda1cff7fea5431d9c6529bb2b5fe4973e10f0cb495f310",
+      "status": "verified",
+      "trim_result": {
+        "original_steps": 583543,
+        "retained": 174171,
+        "original_bytes": 203222386,
+        "retained_bytes": 47553828,
+        "xz_bytes": 8077136,
+        "cnf_sha256": "667cd2a79cadca5881341eaad0a1bb30165fcd1bf2c46d69caf8a89f1e689e12",
+        "proof_sha256": "6c2cef0d3755d2718b5a626bf6f87153d5d725547ec2573c9532d84914895e1d"
+      },
+      "published_reference": {
+        "original_steps": 583543,
+        "retained": 174171,
+        "original_bytes": 203222386,
+        "retained_bytes": 47553828,
+        "xz_bytes": 8077136,
+        "cnf_sha256": "667cd2a79cadca5881341eaad0a1bb30165fcd1bf2c46d69caf8a89f1e689e12",
+        "proof_sha256": "6c2cef0d3755d2718b5a626bf6f87153d5d725547ec2573c9532d84914895e1d"
+      },
+      "compressed_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.lrat.xz",
+      "compressed_proof_sha256": "a70aaa4e535d55a9994358c23b6da782cf86ebcbe55ddd8a407da9f75652688d",
+      "trimmed_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.trimmed.lrat",
+      "trimmed_proof_sha256": "6c2cef0d3755d2718b5a626bf6f87153d5d725547ec2573c9532d84914895e1d",
+      "trimmed_proof_matches_published_hash": true,
+      "checker_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/180210011b6a/packing35/source-audit/release-0937/check_lrat.mjs",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.cnf",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.trimmed.lrat"
+      ],
+      "checker_exit_code": 0,
+      "checker_result": {
+        "cnf": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.cnf",
+        "proof": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/A2-proof/A2-proof.trimmed.lrat",
+        "inputClauses": 230265,
+        "derived": 174171,
+        "empty": true
+      },
+      "empty_clause_verified": true
+    },
+    {
+      "label": "B-proof",
+      "variables": 9353,
+      "input_clauses": 226044,
+      "legal_placements": 4352,
+      "required_cells": 1156,
+      "group_sizes": [
+        289,
+        289,
+        289,
+        289
+      ],
+      "caps": [
+        2,
+        3,
+        4,
+        2
+      ],
+      "cnf_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.cnf",
+      "cnf_sha256": "184d53a033ff65ba59134bacaa898d1bb941236f5fbfb856a240c97653dd8db6",
+      "cnf_matches_published_hash": true,
+      "geometry_clause_audit_passed": true,
+      "verified": true,
+      "solver_exit_code": 20,
+      "solver_seconds": 9.002114112998242,
+      "command": [
+        "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/cadical",
+        "-c",
+        "350000",
+        "--seed=0",
+        "--quiet",
+        "--lrat",
+        "--no-binary",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.cnf",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.raw.lrat"
+      ],
+      "raw_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.raw.lrat",
+      "raw_proof_sha256": "0adc1e0927d8ae634bb514908390923eaec00053f3aac91506b30b148e86331b",
+      "status": "verified",
+      "trim_result": {
+        "original_steps": 478749,
+        "retained": 156369,
+        "original_bytes": 162204863,
+        "retained_bytes": 45536715,
+        "xz_bytes": 9009896,
+        "cnf_sha256": "184d53a033ff65ba59134bacaa898d1bb941236f5fbfb856a240c97653dd8db6",
+        "proof_sha256": "b7ce002de7d811ade6bdbf6997bb96a0027e88b6d84044346391351e00cd9d95"
+      },
+      "published_reference": {
+        "original_steps": 478749,
+        "retained": 156369,
+        "original_bytes": 162204863,
+        "retained_bytes": 45536715,
+        "xz_bytes": 9009896,
+        "cnf_sha256": "184d53a033ff65ba59134bacaa898d1bb941236f5fbfb856a240c97653dd8db6",
+        "proof_sha256": "b7ce002de7d811ade6bdbf6997bb96a0027e88b6d84044346391351e00cd9d95"
+      },
+      "compressed_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.lrat.xz",
+      "compressed_proof_sha256": "10644501f5a4e93fd8c2209585ea191b4b3d02ac1c6024a75887630f16e058f2",
+      "trimmed_proof_path": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.trimmed.lrat",
+      "trimmed_proof_sha256": "b7ce002de7d811ade6bdbf6997bb96a0027e88b6d84044346391351e00cd9d95",
+      "trimmed_proof_matches_published_hash": true,
+      "checker_command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/scratch/180210011b6a/packing35/source-audit/release-0937/check_lrat.mjs",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.cnf",
+        "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.trimmed.lrat"
+      ],
+      "checker_exit_code": 0,
+      "checker_result": {
+        "cnf": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.cnf",
+        "proof": "/tmp/w10-180210011b6a-packing/remaining-0937-replay/B-proof/B-proof.trimmed.lrat",
+        "inputClauses": 226044,
+        "derived": 156369,
+        "empty": true
+      },
+      "empty_clause_verified": true
+    }
+  ]
+}

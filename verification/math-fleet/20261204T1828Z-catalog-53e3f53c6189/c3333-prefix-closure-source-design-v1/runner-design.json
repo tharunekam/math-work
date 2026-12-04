@@ -1,0 +1,79 @@
+{
+  "kind": "complete_prefix_runner_design",
+  "status": "prepared_only_waiting_for_actual_pilot",
+  "full_scan_execution_enabled": false,
+  "pilot_ready_manifest_blob": "1feb0c402ced208e97ed9fe31bd85531c0fd4200",
+  "required_prerequisites": [
+    "all_three_actual_pilot_scans_pass",
+    "complete_pilot_artifact_independently_verified",
+    "charged_memory_validation_and_all_required_measurements_pass",
+    "all_19_fresh_modules_and_116_distinct_axiom_reports_pass"
+  ],
+  "resource_policy": {
+    "parallel_compiles": 1,
+    "hard_memory": "6g",
+    "cpus": 2,
+    "lean_threads": 1,
+    "memory_guard_mode": "cgroup_v2_memory_current_bytes",
+    "charged_memory_abort_bytes": 6041600000,
+    "expected_memory_max_bytes": 6442450944,
+    "sample_interval_seconds": 0.2,
+    "leaf_cap_seconds": 180,
+    "batch_size": null,
+    "full_job_count": null,
+    "full_duration_estimate": null
+  },
+  "dependency_policy": {
+    "default": "fresh_source",
+    "binary_reuse_authorized_by_this_design": false,
+    "future_reuse_requires": [
+      "exact_source_and_dependency_pins",
+      "whole_accepted_parent_artifact",
+      "complete_artifact_manifest_and_integrity",
+      "matching_object_hash_and_size",
+      "all_named_axiom_reports",
+      "separate_reviewed_reuse_inventory"
+    ]
+  },
+  "source_inventory": {
+    "leaf_blocks": 215,
+    "leaf_rows_max": 256,
+    "leaf_covers_max": 3,
+    "assembly_modules": 32,
+    "assembly_fan_in_max": 8,
+    "assembly_levels": [
+      27,
+      4,
+      1
+    ],
+    "symbolic_append_applications": 214,
+    "generated_modules": 248,
+    "generated_reports": 252,
+    "shared_dependency_modules": 16,
+    "shared_dependency_reports": 110,
+    "combined_modules": 264,
+    "combined_unique_reports": 362
+  },
+  "scheduling": [
+    "choose a finite batch only from accepted pilot measurements",
+    "run each chosen batch serially under absolute source and reserved audit deadlines",
+    "preserve exact outcomes and sources for failed or stopped leaves",
+    "skip every assembly node with an unaccepted child",
+    "require all 215 contiguous original intervals before final closure acceptance"
+  ],
+  "semantic_contract": {
+    "prefix_checked": "Packing35.CornerPrefixClosureReview.prefix_checked",
+    "prefix_physical": "Packing35.CornerPrefixClosureReview.prefix_physical",
+    "valuation_contract": "Arbitrary b agreeing with physical F below1442",
+    "input_satisfaction_hypothesis": false
+  },
+  "input_module_sha256": "e0a2c8e838c5dbe0f8969b43fcfbacda72c4aee4f8b974ab11912599461e3b6f",
+  "interval_plan_sha256": "760e0fc0ff0cff1466228d30da23cdadb1a053d6711be77002c78f556e062fd7",
+  "source_bundle_sha256": "b799129df424c381aa48d0979a8dc418758016d74944e9f98b0215c2c11b35c2",
+  "whole_prefix_boolean_reduction": false,
+  "source_preflight_is_lean_acceptance": false,
+  "kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

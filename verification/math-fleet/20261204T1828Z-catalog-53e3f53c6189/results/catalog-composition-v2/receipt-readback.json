@@ -1,0 +1,213 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "CatalogRupCore",
+    "CatalogRup35Review",
+    "CounterCap3Review",
+    "CornerFiniteBlockerReview",
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "Component35Review",
+    "Projection35Review",
+    "RegionEncoding35Review",
+    "ConcreteCatalog35Review",
+    "CornerIncidenceReview",
+    "PhysicalSymmetry35Review",
+    "PatternCatalogIndex35Review",
+    "PatternRepresentatives35Review",
+    "PatternBounds35Review",
+    "CornerBlockerReview",
+    "CornerBlockerNumericReview",
+    "CounterCap3SavedReview",
+    "CornerSavedBlockerDataReview",
+    "CornerSavedBlockerGroup0Review",
+    "CornerSavedBlockerGroup1Review",
+    "CornerSavedBlockerGroup2Review",
+    "CornerSavedBlockerGroup3Review",
+    "CornerDenseDoubleReview",
+    "CornerSavedBlockerDouble0Review",
+    "CornerSavedBlockerDouble1Review",
+    "CornerSavedBlockerDouble2Review",
+    "CornerSavedBlockerDouble3Review",
+    "CornerSavedBlockerReview",
+    "CatalogInput35",
+    "CornerSuffixInputBindingReview",
+    "CatalogDerived35",
+    "CatalogHints35",
+    "CatalogDatabase35"
+  ],
+  "module_failures": [
+    {
+      "module": "CornerCatalogCompositionReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47423424763-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CornerCatalogCompositionReview.olean",
+        "/packet/derived/CornerCatalogCompositionReview.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 2.8032357140000386,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "502be51eeedc5c2177166a03aad309a8158c158d2f7373f79caeba4093e2c1e3",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "unexpected token 'prefix'; expected term",
+          "endPos": {
+            "column": 17,
+            "line": 53
+          },
+          "fileName": "/packet/derived/CornerCatalogCompositionReview.lean",
+          "isSilent": false,
+          "keepFullRange": true,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 10,
+            "line": 53
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "unsolved goals\ncase pos\nprefix_physical : PrefixPhysical\nF : Family\npacking : IsPacking 35 F\nthree : Finset.card (CornerBlockerReview.nwHoles F) = 3\nmissing : \u2200 (i : PatternIndex), CornerBlockerReview.nwHoles F \u2260 pattern i\ni : \u2115\nlimit : i < 56519\nh\u271d : sorry\n\u22a2 Std.Sat.CNF.Clause.eval (CornerBlockerNumericReview.extendedPhysical F) (CornerSuffixInputBindingReview.inputRow i) =\n    true\n\ncase neg\nprefix_physical : PrefixPhysical\nF : Family\npacking : IsPacking 35 F\nthree : Finset.card (CornerBlockerReview.nwHoles F) = 3\nmissing : \u2200 (i : PatternIndex), CornerBlockerReview.nwHoles F \u2260 pattern i\ni : \u2115\nlimit : i < 56519\nh\u271d : \u00acsorry\n\u22a2 Std.Sat.CNF.Clause.eval (CornerBlockerNumericReview.extendedPhysical F) (CornerSuffixInputBindingReview.inputRow i) =\n    true",
+          "endPos": {
+            "column": 10,
+            "line": 53
+          },
+          "fileName": "/packet/derived/CornerCatalogCompositionReview.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "Tactic.unsolvedGoals",
+          "pos": {
+            "column": 66,
+            "line": 50
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "unexpected identifier; expected prec",
+          "endPos": {
+            "column": 21,
+            "line": 53
+          },
+          "fileName": "/packet/derived/CornerCatalogCompositionReview.lean",
+          "isSilent": false,
+          "keepFullRange": true,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 19,
+            "line": 53
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "unexpected token '\u00b7'; expected ':'",
+          "endPos": {
+            "column": 3,
+            "line": 55
+          },
+          "fileName": "/packet/derived/CornerCatalogCompositionReview.lean",
+          "isSilent": false,
+          "keepFullRange": true,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 44,
+            "line": 54
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "54c5c2b4d619eb580a2f90aa66b63bf5dd318707f083bd963f51cf6fb05ab8b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CatalogDatabase35",
+        "CornerSuffixInputBindingReview"
+      ]
+    }
+  ],
+  "axiom_reports": 224,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "0abae5c0e919acb64f3946cdce8134ca482939f7",
+  "run_id": 47423424763,
+  "job_id": 145357612681,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47423424763",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47423424763/job/145357612681",
+  "receipt_bytes": 106047,
+  "receipt_sha256": "9453813478f1e1eaa56c0d9f905ccfdb9ef9aed56c78dace84e4d71ecfcfc0a6",
+  "input_sha256": {
+    "logs": "6b0e9c80b15034f3dc61c60ec546de7f13426fc538a04fc4bd006fd499bb9f58",
+    "request": "13c9e437b7d7713746cb7e75ee875f4d54d7ae58d4a39993aefe2337b076e0cf",
+    "run": "60b1abfe7d32dcfa371e4244032df553636cfd0a985d24786c0f00a4753d1aaa",
+    "job": "001ca7e970299485262f2eb5cad32d464c37974b2f8d76dc97efb538326d58c7",
+    "identity": "ce09a8a6b3af19afc7cc75a2c5ed33965ce6f94aa36eff3637e1f67c7643d5ab"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "run_id": 47423424763,
+    "job_id": 145357612681,
+    "workflow_path": ".github/workflows/c3333-catalog-composition.yml",
+    "workflow_name": "C3333 conditional northwest catalog composition",
+    "job_name": "helpers",
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}

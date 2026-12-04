@@ -1,0 +1,465 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "CatalogRupCore",
+    "CatalogRup35Review",
+    "CatalogInput35",
+    "CornerSlotDecodeReview"
+  ],
+  "module_failures": [
+    {
+      "module": "Geometry35",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47425535031-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/Geometry35.olean",
+        "/packet/derived/Geometry35.lean"
+      ],
+      "timeout_seconds": 180,
+      "configured_cap_seconds": 180,
+      "started_utc": "2026-12-04T21:10:04.246710+00:00",
+      "deadline_utc": "2026-12-04T21:13:04.246726+00:00",
+      "elapsed_seconds": 2.2178383130000157,
+      "exit_code": -15,
+      "stopped_for": "process_rss_limit",
+      "kernel_compile_success": false,
+      "fresh_kernel_compilation_performed": true,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": true,
+      "scheduler_action": "compile",
+      "source_sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "process_id": 29,
+      "peak_rss_kib": 6342984,
+      "process_rss_abort_kib": 6000000,
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "blocked_by": [],
+      "local_imports": []
+    },
+    {
+      "module": "Sinz35",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "Geometry35"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "03e132eccbd8e18475fbcca230698b6f006a0d8acf61ad3b8f20570b6c7845b7",
+      "local_imports": [
+        "Geometry35"
+      ]
+    },
+    {
+      "module": "Encoding35",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "Sinz35"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7058759f32ae48ab8681503bfe91e3d607b2da471bdf3b452adbb05eba03d30d",
+      "local_imports": [
+        "Sinz35"
+      ]
+    },
+    {
+      "module": "Component35Review",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47425535031-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/Component35Review.olean",
+        "/packet/derived/Component35Review.lean"
+      ],
+      "timeout_seconds": 180,
+      "configured_cap_seconds": 180,
+      "started_utc": "2026-12-04T21:10:06.466712+00:00",
+      "deadline_utc": "2026-12-04T21:13:06.466729+00:00",
+      "elapsed_seconds": 2.2178018619999875,
+      "exit_code": -15,
+      "stopped_for": "process_rss_limit",
+      "kernel_compile_success": false,
+      "fresh_kernel_compilation_performed": true,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": true,
+      "scheduler_action": "compile",
+      "source_sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "process_id": 33,
+      "peak_rss_kib": 6605784,
+      "process_rss_abort_kib": 6000000,
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "blocked_by": [],
+      "local_imports": []
+    },
+    {
+      "module": "Projection35Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d3ac192c823554af5cf321d7156468969fac0c8141e8d095d622798c8ef3206b",
+      "local_imports": [
+        "Geometry35",
+        "Component35Review"
+      ]
+    },
+    {
+      "module": "RegionEncoding35Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e64184db674d4c0f6ea6fa8bf1b7e696f482cdfb8b92ae8a408c964740ef4833",
+      "local_imports": [
+        "Projection35Review",
+        "Encoding35"
+      ]
+    },
+    {
+      "module": "ConcreteCatalog35Review",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "RegionEncoding35Review"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cdb6c807b4e23231df960c28b93d66585cb6e947d4ad476d27b62544d749ceb0",
+      "local_imports": [
+        "RegionEncoding35Review"
+      ]
+    },
+    {
+      "module": "CornerIncidenceReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "7e0c58444267951f685d6ef0c58946078cb9296bfec4874a487254b293c2c7b4",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "79f1ac96c7db02ac7c1881f85c73bcd1be9a895b232a44cb115b70734096a824",
+      "local_imports": [
+        "RegionEncoding35Review",
+        "ConcreteCatalog35Review"
+      ]
+    },
+    {
+      "module": "CornerPrefixRowReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerIncidenceReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "cc163a0718c202966f9d5f83f8c1072db8bae14c71effcda3eb16ad9e8bb70b1",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "215064016b3944f7495f5d269deda258da0572af62bd11781df8bba7d66b2bb5",
+      "local_imports": [
+        "CornerIncidenceReview",
+        "CatalogRup35Review"
+      ]
+    },
+    {
+      "module": "CornerFastIncidenceReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerPrefixRowReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "06f54624c175dee8e86efa8714bbe6a756293fcd1cdb1058c88f6a5aac958616",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ba3d33106ac283c3759fd2c31bc02810ca2198760db0ed1556ab565fc64b5734",
+      "local_imports": [
+        "CornerPrefixRowReview",
+        "CornerSlotDecodeReview"
+      ]
+    },
+    {
+      "module": "CornerClauseWitnessReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerFastIncidenceReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "86ed09a995f4aa3f32485e074da8326288dcfa586c9188d59395d64d97547b97",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0f48c7fc65367494f9c6ed806c911b89d9279d069256ddb77b7a5ab30cb0c963",
+      "local_imports": [
+        "CornerFastIncidenceReview"
+      ]
+    },
+    {
+      "module": "CornerDerivedPrefixReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerClauseWitnessReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "258190c1df277d7bc5d64815f91cbfc8b8969c454d5c67dc3118bec0ad989787",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c5d4d84a5b49c24aec9f96f719e50a4c52c8191ffcd76aefdb1dbcb9b2e6f35b",
+      "local_imports": [
+        "CornerClauseWitnessReview",
+        "CatalogInput35"
+      ]
+    },
+    {
+      "module": "CornerDerivedPrefixCoverProbeReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerDerivedPrefixReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "17697992bc92f80e64ebf423f6d1ffbef785cc7faa64262c819c5fecab34e561",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6c833b8f5653bb4844b17aef2fd746c39123549a86acf0cf6e5e1bf17ce73dc1",
+      "local_imports": [
+        "CornerDerivedPrefixReview"
+      ]
+    },
+    {
+      "module": "CornerDerivedPrefixInteriorProbeReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerDerivedPrefixReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "498167caa81ac2a15bbe1933441daac164f01f4feb52248b3dd7b8fed0bd218d",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6c833b8f5653bb4844b17aef2fd746c39123549a86acf0cf6e5e1bf17ce73dc1",
+      "local_imports": [
+        "CornerDerivedPrefixReview"
+      ]
+    },
+    {
+      "module": "CornerDerivedPrefixExteriorProbeReview",
+      "command": [],
+      "timeout_seconds": 0,
+      "compilation_mode": "fresh_source",
+      "fresh_compile_invoked": false,
+      "elapsed_seconds": 0,
+      "exit_code": 125,
+      "stopped_for": "failed_local_dependencies",
+      "scheduler_action": "skip",
+      "blocked_by": [
+        "CornerDerivedPrefixReview"
+      ],
+      "kernel_compile_success": false,
+      "source_sha256": "86885fd260d109941e35b1903b59f4122d4e5099488f6dccd9c06c26a7140379",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6c833b8f5653bb4844b17aef2fd746c39123549a86acf0cf6e5e1bf17ce73dc1",
+      "local_imports": [
+        "CornerDerivedPrefixReview"
+      ]
+    }
+  ],
+  "axiom_reports": 16,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "824688d59f4a8339063f9dc4a50ff5de07f0908c",
+  "run_id": 47425535031,
+  "job_id": 145364932576,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47425535031",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47425535031/job/145364932576",
+  "receipt_bytes": 38258,
+  "receipt_sha256": "ce5860cf2dfc5e89318211c2ea0ff39638c66e3a9d3c239c0168779e635f4f59",
+  "input_sha256": {
+    "logs": "47f4130f0147a400552abd31aeca4573261f1319948d5f9a81e7f19245edd194",
+    "request": "d4b5c9b3862eb23d200f8a653a472d83a394a89ad14c734f197d361c1b1fa2d8",
+    "run": "c94e5a321936d99897fca2bab6e5caca09e7498f61eee36be867905930c66293",
+    "job": "6297400a51ea98c4bb1400f9eac976b381ae740482e94f1408321a96eecadc3f",
+    "identity": "d0e78036f09848bc49e15d8257bd53609397b0a69cf4e06fbb01867eaf91a0dc"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "run_id": 47425535031,
+    "job_id": 145364932576,
+    "workflow_path": ".github/workflows/c3333-catalog-derived-prefix-probes.yml",
+    "workflow_name": "C3333 clause-derived northwest prefix probes",
+    "job_name": "helpers",
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}

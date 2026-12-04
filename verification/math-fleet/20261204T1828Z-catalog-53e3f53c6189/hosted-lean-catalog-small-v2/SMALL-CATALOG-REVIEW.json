@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "small_corner_catalog_semantic_review",
+  "reviewed_at_utc": "2026-12-04T21:01:20Z",
+  "source": {
+    "name": "CornerSmallCatalogReview",
+    "source": "derived/CornerSmallCatalogReview.lean",
+    "bytes": 12473,
+    "sha256": "d745341d8abbda6ce3eb5dbd3c25a6bb5c75db9747c6b87baef8f68e08a6e7cd",
+    "git_blob": "ebd408ec990be674f5dcabd4f74ef940c9dcfecf",
+    "source_blob": "ebd408ec990be674f5dcabd4f74ef940c9dcfecf",
+    "imports": [
+      "CornerCatalogCompositionReview"
+    ],
+    "local_imports": [
+      "CornerCatalogCompositionReview"
+    ],
+    "declarations": [
+      "Packing35.CornerSmallCatalogReview.row_physical_small",
+      "Packing35.CornerSmallCatalogReview.saved_blockers_small",
+      "Packing35.CornerSmallCatalogReview.counter_row_small",
+      "Packing35.CornerSmallCatalogReview.blocker_formula_small",
+      "Packing35.CornerSmallCatalogReview.blocker_row_small",
+      "Packing35.CornerSmallCatalogReview.suffix_small",
+      "Packing35.CornerSmallCatalogReview.all_input_small",
+      "Packing35.CornerSmallCatalogReview.nw_catalog_of_at_most_three",
+      "Packing35.CornerSmallCatalogReview.nw_at_least_two",
+      "Packing35.CornerSmallCatalogReview.every_corner_at_least_two"
+    ]
+  },
+  "conditional_only": true,
+  "explicit_missing_obligations": [
+    "Packing35.CornerCatalogCompositionReview.PrefixPhysical",
+    "Packing35.CatalogRupCore.Impossible Packing35.CatalogRupReview.catalogDB 56519"
+  ],
+  "proof_steps": [
+    "Under H.card <= 3, a missing triple contains a point not in H; its negative literal is true.",
+    "For a missing exact double pattern, either its negative literals or one of the complete positive complement literals witnesses H != pattern.",
+    "Reuse saved_rows_match for all 662 original blocker rows; no new finite table computation.",
+    "Reuse the accepted cap-3 counter proof and exact counter/blocker input bindings on Numeric.extendedPhysical.",
+    "With the same explicit prefix and catalog-refutation premises, derive the complete 4+658 pattern classification.",
+    "Each returned pattern has cardinality at least two, ruling out zero/one northwest holes.",
+    "Transport the northwest lower bound through actual packing-preserving transpose/reflection maps to all four corners."
+  ],
+  "unchanged_input_partition": {
+    "prefix_zero_based": [
+      0,
+      53840
+    ],
+    "counter_zero_based": [
+      53840,
+      55857
+    ],
+    "blockers_zero_based": [
+      55857,
+      56519
+    ],
+    "upper_bounds_exclusive": true
+  },
+  "new_finite_tables": false,
+  "new_refutation_assumptions": false,
+  "admissible_premises_addressed": "The first four lower bounds 2 <= NW, NE, SW, SE; the adjacent-pair and total-corner lower bounds remain separate.",
+  "full_target_remaining": [
+    "Adjacent corner sums >= 5 and total corner sum >= 12, with physical interpretation of their certificates.",
+    "Full physical interpretation and kernel proof of the strengthened 352,737-clause C3333 formula, including all retained prerequisites.",
+    "Exclusion of the other 39 admissible budget orbits and complete exact-fifteen-hole refutation.",
+    "Unchanged official full-target checker acceptance and upstream publication."
+  ],
+  "source_policy_preflight": {
+    "source_sha256": "d745341d8abbda6ce3eb5dbd3c25a6bb5c75db9747c6b87baef8f68e08a6e7cd",
+    "source_bytes": 12473,
+    "source_git_blob": "ebd408ec990be674f5dcabd4f74ef940c9dcfecf",
+    "imports": [
+      "CornerCatalogCompositionReview"
+    ],
+    "policy": {
+      "prohibited_tokens_absent": true,
+      "declared_theorems": [
+        "Packing35.CornerSmallCatalogReview.row_physical_small",
+        "Packing35.CornerSmallCatalogReview.saved_blockers_small",
+        "Packing35.CornerSmallCatalogReview.counter_row_small",
+        "Packing35.CornerSmallCatalogReview.blocker_formula_small",
+        "Packing35.CornerSmallCatalogReview.blocker_row_small",
+        "Packing35.CornerSmallCatalogReview.suffix_small",
+        "Packing35.CornerSmallCatalogReview.all_input_small",
+        "Packing35.CornerSmallCatalogReview.nw_catalog_of_at_most_three",
+        "Packing35.CornerSmallCatalogReview.nw_at_least_two",
+        "Packing35.CornerSmallCatalogReview.every_corner_at_least_two"
+      ]
+    },
+    "report_inventory_matches": true,
+    "public_theorems": 10,
+    "compiled": false,
+    "official_checked": false,
+    "full_target_solved": false
+  },
+  "lean_compilation_performed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "full_target": false,
+  "publication_ready": false,
+  "previous_composition_failure": 47423424763,
+  "local_identifier_only_repairs": true,
+  "identifier_audit_blob": "a6654d1451e8a3d7d58d471681eeccaade9d4a5d",
+  "independent_static_review_of_previous_proof_blob": "d228ed07cdc8ad4fe1276281067f47ae88a1f3b8",
+  "proof_body_unchanged_except_local_binder_name": true
+}

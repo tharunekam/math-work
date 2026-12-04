@@ -1,0 +1,88 @@
+import CatalogAtomicGroup000
+import CatalogAtomicGroup001
+import CatalogAtomicGroup002
+import CatalogAtomicGroup003
+import CatalogAtomicGroup004
+import CatalogAtomicGroup005
+import CatalogAtomicGroup006
+import CatalogAtomicGroup007
+import CatalogAtomicGroup008
+import CatalogAtomicGroup009
+import CatalogAtomicGroup010
+import CatalogAtomicGroup011
+import CatalogAtomicGroup012
+import CatalogAtomicGroup013
+import CatalogAtomicGroup014
+import CatalogAtomicGroup015
+import CatalogAtomicGroup016
+import CatalogAtomicGroup017
+import CatalogAtomicGroup018
+import CatalogAtomicGroup019
+import CatalogAtomicGroup020
+import CatalogAtomicGroup021
+import CatalogAtomicGroup022
+import CatalogAtomicGroup023
+import CatalogAtomicGroup024
+import CatalogAtomicGroup025
+import CatalogAtomicGroup026
+import CatalogAtomicGroup027
+import CatalogAtomicGroup028
+import CatalogAtomicGroup029
+import CatalogAtomicGroup030
+import CatalogAtomicGroup031
+import CatalogAtomicGroup032
+import CatalogAtomicGroup033
+import CatalogAtomicGroup034
+import CatalogAtomicGroup035
+import CatalogAtomicGroup036
+import CatalogAtomicGroup037
+import CatalogAtomicGroup038
+import CatalogAtomicGroup039
+import CatalogAtomicGroup040
+import CatalogAtomicGroup041
+import CatalogAtomicGroup042
+import CatalogAtomicGroup043
+import CatalogAtomicGroup044
+import CatalogAtomicGroup045
+import CatalogAtomicGroup046
+import CatalogAtomicGroup047
+import CatalogAtomicGroup048
+import CatalogAtomicGroup049
+import CatalogAtomicGroup050
+import CatalogAtomicGroup051
+import CatalogAtomicGroup052
+import CatalogAtomicGroup053
+import CatalogAtomicGroup054
+import CatalogAtomicGroup055
+import CatalogAtomicGroup056
+import CatalogAtomicGroup057
+import CatalogAtomicGroup058
+import CatalogAtomicGroup059
+import CatalogAtomicGroup060
+import CatalogAtomicGroup061
+import CatalogAtomicGroup062
+import CatalogAtomicGroup063
+import CatalogAtomicGroup064
+import CatalogAtomicGroup065
+import CatalogAtomicGroup066
+import CatalogAtomicGroup067
+import CatalogAtomicGroup068
+import CatalogAtomicGroup069
+import CatalogAtomicGroup070
+import CatalogAtomicGroup071
+import CatalogAtomicGroup072
+import CatalogAtomicGroup073
+import CatalogAtomicGroup074
+import CatalogAtomicGroup075
+import CatalogAtomicGroup076
+import CatalogAtomicGroup077
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 1000000000
+namespace Packing35.CatalogRupReview
+theorem catalog_refutation : Packing35.CatalogRupCore.Impossible catalogDB 56519 := by
+  apply impossible (hints := catalogHints) (count := 19836)
+  · exact (Packing35.CatalogRupCore.scan_append (a := 56519) (k := 9984) (l := 9852) (Packing35.CatalogRupCore.scan_append (a := 56519) (k := 4864) (l := 5120) (Packing35.CatalogRupCore.scan_append (a := 56519) (k := 2304) (l := 2560) (Packing35.CatalogRupCore.scan_append (a := 56519) (k := 1024) (l := 1280) (Packing35.CatalogRupCore.scan_append (a := 56519) (k := 512) (l := 512) (Packing35.CatalogRupCore.scan_append (a := 56519) (k := 256) (l := 256) atomic_group_000 atomic_group_001) (Packing35.CatalogRupCore.scan_append (a := 57031) (k := 256) (l := 256) atomic_group_002 atomic_group_003)) (Packing35.CatalogRupCore.scan_append (a := 57543) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 57543) (k := 256) (l := 256) atomic_group_004 atomic_group_005) (Packing35.CatalogRupCore.scan_append (a := 58055) (k := 256) (l := 512) atomic_group_006 (Packing35.CatalogRupCore.scan_append (a := 58311) (k := 256) (l := 256) atomic_group_007 atomic_group_008)))) (Packing35.CatalogRupCore.scan_append (a := 58823) (k := 1280) (l := 1280) (Packing35.CatalogRupCore.scan_append (a := 58823) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 58823) (k := 256) (l := 256) atomic_group_009 atomic_group_010) (Packing35.CatalogRupCore.scan_append (a := 59335) (k := 256) (l := 512) atomic_group_011 (Packing35.CatalogRupCore.scan_append (a := 59591) (k := 256) (l := 256) atomic_group_012 atomic_group_013))) (Packing35.CatalogRupCore.scan_append (a := 60103) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 60103) (k := 256) (l := 256) atomic_group_014 atomic_group_015) (Packing35.CatalogRupCore.scan_append (a := 60615) (k := 256) (l := 512) atomic_group_016 (Packing35.CatalogRupCore.scan_append (a := 60871) (k := 256) (l := 256) atomic_group_017 atomic_group_018))))) (Packing35.CatalogRupCore.scan_append (a := 61383) (k := 2560) (l := 2560) (Packing35.CatalogRupCore.scan_append (a := 61383) (k := 1280) (l := 1280) (Packing35.CatalogRupCore.scan_append (a := 61383) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 61383) (k := 256) (l := 256) atomic_group_019 atomic_group_020) (Packing35.CatalogRupCore.scan_append (a := 61895) (k := 256) (l := 512) atomic_group_021 (Packing35.CatalogRupCore.scan_append (a := 62151) (k := 256) (l := 256) atomic_group_022 atomic_group_023))) (Packing35.CatalogRupCore.scan_append (a := 62663) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 62663) (k := 256) (l := 256) atomic_group_024 atomic_group_025) (Packing35.CatalogRupCore.scan_append (a := 63175) (k := 256) (l := 512) atomic_group_026 (Packing35.CatalogRupCore.scan_append (a := 63431) (k := 256) (l := 256) atomic_group_027 atomic_group_028)))) (Packing35.CatalogRupCore.scan_append (a := 63943) (k := 1280) (l := 1280) (Packing35.CatalogRupCore.scan_append (a := 63943) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 63943) (k := 256) (l := 256) atomic_group_029 atomic_group_030) (Packing35.CatalogRupCore.scan_append (a := 64455) (k := 256) (l := 512) atomic_group_031 (Packing35.CatalogRupCore.scan_append (a := 64711) (k := 256) (l := 256) atomic_group_032 atomic_group_033))) (Packing35.CatalogRupCore.scan_append (a := 65223) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 65223) (k := 256) (l := 256) atomic_group_034 atomic_group_035) (Packing35.CatalogRupCore.scan_append (a := 65735) (k := 256) (l := 512) atomic_group_036 (Packing35.CatalogRupCore.scan_append (a := 65991) (k := 256) (l := 256) atomic_group_037 atomic_group_038)))))) (Packing35.CatalogRupCore.scan_append (a := 66503) (k := 4864) (l := 4988) (Packing35.CatalogRupCore.scan_append (a := 66503) (k := 2304) (l := 2560) (Packing35.CatalogRupCore.scan_append (a := 66503) (k := 1024) (l := 1280) (Packing35.CatalogRupCore.scan_append (a := 66503) (k := 512) (l := 512) (Packing35.CatalogRupCore.scan_append (a := 66503) (k := 256) (l := 256) atomic_group_039 atomic_group_040) (Packing35.CatalogRupCore.scan_append (a := 67015) (k := 256) (l := 256) atomic_group_041 atomic_group_042)) (Packing35.CatalogRupCore.scan_append (a := 67527) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 67527) (k := 256) (l := 256) atomic_group_043 atomic_group_044) (Packing35.CatalogRupCore.scan_append (a := 68039) (k := 256) (l := 512) atomic_group_045 (Packing35.CatalogRupCore.scan_append (a := 68295) (k := 256) (l := 256) atomic_group_046 atomic_group_047)))) (Packing35.CatalogRupCore.scan_append (a := 68807) (k := 1280) (l := 1280) (Packing35.CatalogRupCore.scan_append (a := 68807) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 68807) (k := 256) (l := 256) atomic_group_048 atomic_group_049) (Packing35.CatalogRupCore.scan_append (a := 69319) (k := 256) (l := 512) atomic_group_050 (Packing35.CatalogRupCore.scan_append (a := 69575) (k := 256) (l := 256) atomic_group_051 atomic_group_052))) (Packing35.CatalogRupCore.scan_append (a := 70087) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 70087) (k := 256) (l := 256) atomic_group_053 atomic_group_054) (Packing35.CatalogRupCore.scan_append (a := 70599) (k := 256) (l := 512) atomic_group_055 (Packing35.CatalogRupCore.scan_append (a := 70855) (k := 256) (l := 256) atomic_group_056 atomic_group_057))))) (Packing35.CatalogRupCore.scan_append (a := 71367) (k := 2560) (l := 2428) (Packing35.CatalogRupCore.scan_append (a := 71367) (k := 1280) (l := 1280) (Packing35.CatalogRupCore.scan_append (a := 71367) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 71367) (k := 256) (l := 256) atomic_group_058 atomic_group_059) (Packing35.CatalogRupCore.scan_append (a := 71879) (k := 256) (l := 512) atomic_group_060 (Packing35.CatalogRupCore.scan_append (a := 72135) (k := 256) (l := 256) atomic_group_061 atomic_group_062))) (Packing35.CatalogRupCore.scan_append (a := 72647) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 72647) (k := 256) (l := 256) atomic_group_063 atomic_group_064) (Packing35.CatalogRupCore.scan_append (a := 73159) (k := 256) (l := 512) atomic_group_065 (Packing35.CatalogRupCore.scan_append (a := 73415) (k := 256) (l := 256) atomic_group_066 atomic_group_067)))) (Packing35.CatalogRupCore.scan_append (a := 73927) (k := 1280) (l := 1148) (Packing35.CatalogRupCore.scan_append (a := 73927) (k := 512) (l := 768) (Packing35.CatalogRupCore.scan_append (a := 73927) (k := 256) (l := 256) atomic_group_068 atomic_group_069) (Packing35.CatalogRupCore.scan_append (a := 74439) (k := 256) (l := 512) atomic_group_070 (Packing35.CatalogRupCore.scan_append (a := 74695) (k := 256) (l := 256) atomic_group_071 atomic_group_072))) (Packing35.CatalogRupCore.scan_append (a := 75207) (k := 512) (l := 636) (Packing35.CatalogRupCore.scan_append (a := 75207) (k := 256) (l := 256) atomic_group_073 atomic_group_074) (Packing35.CatalogRupCore.scan_append (a := 75719) (k := 256) (l := 380) atomic_group_075 (Packing35.CatalogRupCore.scan_append (a := 75975) (k := 256) (l := 124) atomic_group_076 atomic_group_077)))))))
+  · decide +kernel
+  · decide
+#print axioms catalog_refutation
+end Packing35.CatalogRupReview
