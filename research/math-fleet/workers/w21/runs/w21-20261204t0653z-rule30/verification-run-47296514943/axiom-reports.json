@@ -1,0 +1,337 @@
+[
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u2200 (a b : Bool) (xs : List Bool), _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs \u2264 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (a :: b :: xs)",
+    "marker_line": 15,
+    "name": "MathFleetW21Rule30.BoundaryResearch.energy_prepend_two",
+    "nonce": "W21_RULE30_AUDIT_6905a2657492f55dd1bb6ef594cd58ca",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.energy_prepend_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 16,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [],
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true] = [false, true, true]",
+    "marker_line": 20,
+    "name": "MathFleetW21Rule30.BoundaryResearch.step_three",
+    "nonce": "W21_RULE30_AUDIT_ed22ded6233aaf5c8f32be76404c52e6",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.step_three' does not depend on any axioms",
+    "report_line": 21,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [],
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step [false, true, true] = [true, false, true, true]",
+    "marker_line": 25,
+    "name": "MathFleetW21Rule30.BoundaryResearch.step_six",
+    "nonce": "W21_RULE30_AUDIT_d59b66b246eff83e2c890885e51f3590",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.step_six' does not depend on any axioms",
+    "report_line": 26,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [],
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step [true, true]) = [true, false] ++ [true, true]",
+    "marker_line": 30,
+    "name": "MathFleetW21Rule30.BoundaryResearch.two_step_prefix_extension",
+    "nonce": "W21_RULE30_AUDIT_50de8b39bb93747018e2cbf6d99165ec",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.two_step_prefix_extension' does not depend on any axioms",
+    "report_line": 31,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, xs.headD false = true \u2192 (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)).headD false = true \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+    "marker_line": 35,
+    "name": "MathFleetW21Rule30.BoundaryResearch.no_uniform_strict_descent",
+    "nonce": "W21_RULE30_AUDIT_2ee87eb24ee67bef391270a210a40e8c",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.no_uniform_strict_descent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "report_line": 36,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x a b : \u2115), (x >>> a) >>> b = x >>> (a + b)",
+    "marker_line": 40,
+    "name": "MathFleetW21Rule30.BoundaryResearch.shift_right_add",
+    "nonce": "W21_RULE30_AUDIT_926cb39219c1347a101602b02656ae9e",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.shift_right_add' depends on axioms: [propext, Quot.sound]",
+    "report_line": 41,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x k : \u2115), (x <<< 1) >>> (k + 1) = x >>> k",
+    "marker_line": 45,
+    "name": "MathFleetW21Rule30.BoundaryResearch.shift_left_one_cancel",
+    "nonce": "W21_RULE30_AUDIT_06d81274e5fbb4ce6b3e5afe15035438",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.shift_left_one_cancel' depends on axioms: [propext, Quot.sound]",
+    "report_line": 46,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x k : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.zeroStep x >>> (k + 1) = (x >>> (k + 2)) ^^^ ((x >>> (k + 1)) ||| (x >>> k))",
+    "marker_line": 50,
+    "name": "MathFleetW21Rule30.BoundaryResearch.zeroStep_shift_succ",
+    "nonce": "W21_RULE30_AUDIT_34cac566f6ac81907a86a2ad0f347f0a",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.zeroStep_shift_succ' depends on axioms: [propext, Quot.sound]",
+    "report_line": 51,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2",
+    "marker_line": 55,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_eq",
+    "nonce": "W21_RULE30_AUDIT_21b693ad81cec58bc1691708b3f44caa",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefixMap_eq' depends on axioms: [propext, Quot.sound]",
+    "report_line": 56,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x >>> 1) = _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x >>> 1",
+    "marker_line": 60,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right",
+    "nonce": "W21_RULE30_AUDIT_a1a5099a8aa65eb9afdf3749353121a1",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right' depends on axioms: [propext, Quot.sound]",
+    "report_line": 61,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x / 2) = x / 2",
+    "marker_line": 65,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_half",
+    "nonce": "W21_RULE30_AUDIT_11b4ac41378b1a55fb8b2b379ccd6e0e",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_half' depends on axioms: [propext, Quot.sound]",
+    "report_line": 66,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x : \u2115), x / 2 \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2192 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+    "marker_line": 70,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixFixedSet_extension",
+    "nonce": "W21_RULE30_AUDIT_e14fb828428012debfdd8b6a200b080b",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefixFixedSet_extension' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "report_line": 71,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x = x \u2194 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+    "marker_line": 75,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_iff",
+    "nonce": "W21_RULE30_AUDIT_334c81ef00b02c0d2ec3fbe196d843e4",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefixMap_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 76,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2194 x \u2208 _root_.MathFleetW21Rule30.BoundaryResearch.prefixFixedSet",
+    "marker_line": 80,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefix_extension_iff",
+    "nonce": "W21_RULE30_AUDIT_3299a657f1e2dac2c3934ae84ba7411b",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefix_extension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 81,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2192 x % 2 = 1 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x % 2 = 1 \u2192 x = 3 \u2228 x = 13 \u2228 x = 27",
+    "marker_line": 85,
+    "name": "MathFleetW21Rule30.BoundaryResearch.odd_prefix_extensions",
+    "nonce": "W21_RULE30_AUDIT_17d20a95cea05828f0739ea6c4458b75",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.odd_prefix_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "report_line": 86,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x >>> 2 = x \u2192 x % 2 = 1 \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep x % 2 = 0 \u2228 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep x) % 2 = 0 \u2228 _root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep (_root_.MathFleetW21Rule30.BoundaryResearch.returnStep x)) % 2 = 0",
+    "marker_line": 90,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefix_extension_fails_by_six",
+    "nonce": "W21_RULE30_AUDIT_6f41dc6ecd2de6322e92f8cddcecfa1d",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefix_extension_fails_by_six' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "report_line": 91,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (k x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap (x >>> k) = _root_.MathFleetW21Rule30.BoundaryResearch.prefixMap x >>> k",
+    "marker_line": 95,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right_all",
+    "nonce": "W21_RULE30_AUDIT_7a94bfd2eeac2ca60c5e93448d9b7e3a",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right_all' depends on axioms: [propext, Quot.sound]",
+    "report_line": 96,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (n x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixIter n x = _root_.MathFleetW21Rule30.BoundaryResearch.returnIter n x >>> (2 * n)",
+    "marker_line": 100,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixIter_eq_returnIter_shift",
+    "nonce": "W21_RULE30_AUDIT_504d6142df2d76adbd9d2ac892b6267e",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefixIter_eq_returnIter_shift' depends on axioms: [propext, Quot.sound]",
+    "report_line": 101,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (n x : \u2115), _root_.MathFleetW21Rule30.BoundaryResearch.prefixIter n x = x \u2194 _root_.MathFleetW21Rule30.BoundaryResearch.returnIter n x >>> (2 * n) = x",
+    "marker_line": 105,
+    "name": "MathFleetW21Rule30.BoundaryResearch.prefixIter_fixed_iff",
+    "nonce": "W21_RULE30_AUDIT_a1630a2a9e413575542b2f4eb714561a",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.prefixIter_fixed_iff' depends on axioms: [propext, Quot.sound]",
+    "report_line": 106,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.readLowFirst _root_.MathFleetW21Rule30.BoundaryResearch.longWitness = _root_.MathFleetW21Rule30.BoundaryResearch.longWitnessNat",
+    "marker_line": 110,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_encoding",
+    "nonce": "W21_RULE30_AUDIT_459c8cec3aaf14e4b81229dde5bd4d33",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.longWitness_encoding' depends on axioms: [propext]",
+    "report_line": 111,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (a b : \u2115) (xs : List Bool), _root_.MathFleetW21Rule30.BoundaryResearch.returnRows a (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows b xs) = _root_.MathFleetW21Rule30.BoundaryResearch.returnRows (a + b) xs",
+    "marker_line": 115,
+    "name": "MathFleetW21Rule30.BoundaryResearch.returnRows_add",
+    "nonce": "W21_RULE30_AUDIT_7e7186e637bb411190bc51f44780530f",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.returnRows_add' depends on axioms: [propext, Quot.sound]",
+    "report_line": 116,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "expected_type": "\u2200 j : Fin 10, (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows j.val _root_.MathFleetW21Rule30.BoundaryResearch.longWitness).headD false = true",
+    "marker_line": 120,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_first_ten_black",
+    "nonce": "W21_RULE30_AUDIT_6d0efa5e4a15a9e2926f126e81fe08e9",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.longWitness_first_ten_black' depends on axioms: [propext]",
+    "report_line": 121,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 j : Fin 4, _root_.MathFleetW21Rule30.BoundaryResearch.sixAdmissible (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows j.val _root_.MathFleetW21Rule30.BoundaryResearch.longWitness)",
+    "marker_line": 125,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_six_windows",
+    "nonce": "W21_RULE30_AUDIT_4acc2c63ac70b2572e9c92ef2dae3ed9",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.longWitness_six_windows' depends on axioms: [propext, Quot.sound]",
+    "report_line": 126,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "propext"
+    ],
+    "expected_type": "_root_.MathFleetW21Rule30.BoundaryResearch.returnRows 4 _root_.MathFleetW21Rule30.BoundaryResearch.longWitness = [true, true, false, false, false, false, true, true] ++ _root_.MathFleetW21Rule30.BoundaryResearch.longWitness",
+    "marker_line": 130,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_prefix_extension",
+    "nonce": "W21_RULE30_AUDIT_7a721934438b05e74b3ded364916a5bf",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.longWitness_prefix_extension' depends on axioms: [propext]",
+    "report_line": 131,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo _root_.MathFleetW21Rule30.BoundaryResearch.longWitness \u2264 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.returnRows 4 _root_.MathFleetW21Rule30.BoundaryResearch.longWitness)",
+    "marker_line": 135,
+    "name": "MathFleetW21Rule30.BoundaryResearch.longWitness_energy_nondecrease",
+    "nonce": "W21_RULE30_AUDIT_6facb42e66966ecc13c416fd431faf34",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.longWitness_energy_nondecrease' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "report_line": 136,
+    "type_guard_compiled": true
+  },
+  {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_type": "\u2200 (r : \u2115) (we wo : List Bool \u2192 \u211d), (\u2200 v, 0 \u2264 we v) \u2192 (\u2200 v, 0 \u2264 wo v) \u2192 \u00ac \u2200 xs : List Bool, _root_.MathFleetW21Rule30.BoundaryResearch.sixAdmissible xs \u2192 _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo (_root_.MathFleetW21Rule30.BoundaryResearch.step (_root_.MathFleetW21Rule30.BoundaryResearch.step xs)) < _root_.MathFleetW21Rule30.BoundaryResearch.energy r we wo xs",
+    "marker_line": 140,
+    "name": "MathFleetW21Rule30.BoundaryResearch.no_six_admissible_strict_descent",
+    "nonce": "W21_RULE30_AUDIT_664acdf3b25f101e12f7f0b3c1565095",
+    "raw_report": "'MathFleetW21Rule30.BoundaryResearch.no_six_admissible_strict_descent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "report_line": 141,
+    "type_guard_compiled": true
+  }
+]

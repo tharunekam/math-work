@@ -4,10 +4,10 @@
   "run_id": "w21-20261204t0607z",
   "status": "IN_PROGRESS",
   "problem_id": "Rule30.centerColumn_not_eventually_periodic",
-  "updated_at": "2026-12-04T08:18:43Z",
+  "updated_at": "2026-12-04T08:29:46Z",
   "base_commit": "1491852f67150a3f84452dc89c6ef22d8de46cb0",
   "active_problem_claim": true,
-  "next_action": "Check the ten new finite-boundary helpers and continue seeking an unbounded construction for the actual canonical singleton orbit.",
+  "next_action": "Verify the canonical high-bit transport and controlled witness extensions. Seek an actual-orbit contradiction, especially where periodic boundary hypotheses constrain both neighboring cells.",
   "phase1_checkpoint": "research/math-fleet/workers/w21/runs/w21-20261204t0607z/PHASE1.md",
   "completion_record": "research/math-fleet/workers/w21/runs/w21-20261204t0607z/completed-upstream.json",
   "upstream_base_observed": "93e15ed7d4ecd8dba1e2b07622e4ed98346e7969",
@@ -55,10 +55,10 @@
   "operations": {
     "claim_commit": "078391feebd4b0dc8f705024c6412bb3e33996ca",
     "generation": 1,
-    "expires_at": "2026-12-04T09:40:04Z",
+    "expires_at": "2026-12-04T09:56:13Z",
     "legacy_head": "0f242c99be27fb5e1f7955389dccc784dec6a433",
     "readback_verified": true,
-    "heartbeat_commit": "8688111309f34d1e4c4133fc7f4752bc3b23d3e4"
+    "heartbeat_commit": "b0e0caaf294b46838d6ceb93ebc1126bb6b3b5a3"
   },
   "public_desk": {
     "claimed_exact_target": true,
@@ -75,12 +75,9 @@
   },
   "research_helper": {
     "status": "RESEARCH_KERNEL_CHECKED",
-    "scope": "39 helper declarations; no root proof",
-    "run_id": 47293537206,
-    "job_id": 144907449390,
-    "evidence_commit": "5d9aba62d843af5fe58a33ea8b530e21b7aa97dc",
+    "scope": "49 distinct helper declarations over two passing canonical runs; no root proof",
     "canonical_root_type_guard": true,
-    "compiled_modules": 7,
+    "compiled_modules": 9,
     "audited_theorems": [
       "MathFleetW21Rule30.evolve_state",
       "MathFleetW21Rule30.xor_left_ne",
@@ -120,7 +117,17 @@
       "MathFleetW21Rule30.three_snapshots_latest_age_bound_int",
       "MathFleetW21Rule30.state_eq_false_of_lt_neg_time",
       "MathFleetW21Rule30.lagProbe_left_support",
-      "MathFleetW21Rule30.actual_front_certificate_age_bound"
+      "MathFleetW21Rule30.actual_front_certificate_age_bound",
+      "MathFleetW21Rule30.BoundaryResearch.prefixMap_shift_right_all",
+      "MathFleetW21Rule30.BoundaryResearch.prefixIter_eq_returnIter_shift",
+      "MathFleetW21Rule30.BoundaryResearch.prefixIter_fixed_iff",
+      "MathFleetW21Rule30.BoundaryResearch.longWitness_encoding",
+      "MathFleetW21Rule30.BoundaryResearch.returnRows_add",
+      "MathFleetW21Rule30.BoundaryResearch.longWitness_first_ten_black",
+      "MathFleetW21Rule30.BoundaryResearch.longWitness_six_windows",
+      "MathFleetW21Rule30.BoundaryResearch.longWitness_prefix_extension",
+      "MathFleetW21Rule30.BoundaryResearch.longWitness_energy_nondecrease",
+      "MathFleetW21Rule30.BoundaryResearch.no_six_admissible_strict_descent"
     ],
     "allowed_axiom_union": [
       "Classical.choice",
@@ -129,22 +136,38 @@
     ],
     "full_target_proved": false,
     "official_oma_verdict": null,
-    "last_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47293537206/ROOT-REVIEW.json",
-    "missing_obligation": "Construct SpatialWitness at unbounded depths for the actual nonnegative-time single-cell orbit."
+    "last_receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47296514943/ROOT-REVIEW.json",
+    "missing_obligation": "Construct SpatialWitness at unbounded depths for the actual nonnegative-time single-cell orbit.",
+    "passing_receipts": [
+      "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47293537206/ROOT-REVIEW.json",
+      "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47296514943/ROOT-REVIEW.json"
+    ],
+    "cumulative_distinct_count": 49,
+    "latest_run": {
+      "id": 47296514943,
+      "job": 144917294477,
+      "commit": "05827964edc5b0ea53979d3f1e8dead1774fcbb0",
+      "modules": 4,
+      "type_and_axiom_audits": 26,
+      "new_theorems": 10
+    },
+    "first_run": {
+      "id": 47293537206,
+      "job": 144907449390,
+      "modules": 7,
+      "type_and_axiom_audits": 39,
+      "commit": "5d9aba62d843af5fe58a33ea8b530e21b7aa97dc"
+    }
   },
   "unverified_extensions": [
     {
-      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/unverified/PrefixIteration.lean",
-      "sha256": "ecc9686b7925eef3629f7931672a68d0b7a79bc10bf5202294971a58dfff83c0",
+      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/boundary/OriginReachabilityWitness.lean",
       "status": "SOURCE_WRITTEN_UNVERIFIED",
-      "syntactic_sorry_count": 0,
       "full_target_proved": false
     },
     {
-      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/boundary/SixReturnEnergyObstruction.lean",
-      "sha256": "5f90f3b96791470c1b35f0f3855dd487efabfcb71d5e1a1d6774d836093ece8f",
+      "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/boundary/ControlledHighPrefix.lean",
       "status": "SOURCE_WRITTEN_UNVERIFIED",
-      "syntactic_sorry_count": 0,
       "full_target_proved": false
     }
   ],
@@ -163,16 +186,8 @@
   "new_method_obstruction": {
     "record": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/LONG-PREFIX-MILESTONE.md",
     "exact_integer_checks": true,
-    "lean_checked": false,
-    "full_target_proved": false
-  },
-  "pending_boundary_request": {
-    "path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs/request.json",
-    "modules": 4,
-    "type_guards": 26,
-    "previously_checked": 16,
-    "new_declarations": 10,
-    "status": "CHECK_REQUESTED",
-    "full_target_proved": false
+    "lean_checked": true,
+    "full_target_proved": false,
+    "receipt": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-run-47296514943/ROOT-REVIEW.json"
   }
 }
