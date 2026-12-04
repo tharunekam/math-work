@@ -61,6 +61,24 @@ def scope_module_options(text):
     return text
 
 
+def serialize_incident_leaves(text):
+    """Keep the checked leaf terms while elaborating their tactics in order.
+
+    A proof-valued definition has the identical proposition and proof body.
+    This avoids queuing all expensive finite tactics at once in the assembled
+    file. Every resulting declaration still receives normal kernel checking.
+    """
+    pattern = re.compile(r"^private theorem ((attachment|incident|coverage)_[0-9]+)(?=\s*:)", re.M)
+    matches = list(pattern.finditer(text))
+    counts = {kind: sum(m.group(2) == kind for m in matches)
+              for kind in ("attachment", "incident", "coverage")}
+    if counts != {"attachment": 43, "incident": 107, "coverage": 43}:
+        raise ValueError(f"incident finite leaf boundaries changed: {counts}")
+    if len({m.group(1) for m in matches}) != 193:
+        raise ValueError("incident finite leaf names are not unique")
+    return pattern.sub(lambda m: "private def " + m.group(1), text)
+
+
 gold = sources["GoldenCertificate"]
 gold_base = between(gold, "structure Golden where", "@[simp] theorem eval_zero")
 gold_sign = between(gold, "def Positive (x : Golden)", "def Nonnegative (x : Golden)")
@@ -149,7 +167,8 @@ statement = ("\n".join(external_imports) + "\n\n" + header +
              "    PerkelCertificate.SolidSafe m := by sorry\n\nend OMA.S_mse_69180\n")
 parts = dict(sources)
 parts.update(GoldenCertificate=proof_gold, PolytopeCertificate=proof_poly,
-             RawData=proof_data, ModelCertificate=proof_model, FinalCertificate=proof_final)
+             RawData=proof_data, ModelCertificate=proof_model, FinalCertificate=proof_final,
+             IncidentChecks=serialize_incident_leaves(sources["IncidentChecks"]))
 proof = ("import OMAStatements.S_mse_69180\n" + "\n".join(external_imports) +
          "\n\n/-! Complete finite construction from the W06 checkpoint.\n" +
          "Every certificate comparison is reduced by Lean's kernel.\n" +
@@ -166,6 +185,7 @@ assert not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b", proof)
 manifest = {"publication_status": "held_for_earlier_signed_submission", "modules": {}, "artifacts": {},
             "packaging_transforms": ["fixed catalogue strings encoded as equal String.ofList character lists",
                 "module resource options scoped to each original declaration",
+                "exactly 193 closed incident certificate leaves emitted as proof-valued private definitions, preserving names, types and proof bodies",
                 "definitions separated from witness data and all theorem proofs",
                 "all declarations nested in OMA.S_mse_69180"]}
 for name, contents in sources.items():

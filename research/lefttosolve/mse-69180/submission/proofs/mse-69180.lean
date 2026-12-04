@@ -3002,402 +3002,402 @@ private theorem joinRanges {P : Nat → Prop} {s m n : Nat}
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_0_24 :
+private def cacheBlock_0_24 :
     ∀ i ∈ List.range' 0 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_24_24 :
+private def cacheBlock_24_24 :
     ∀ i ∈ List.range' 24 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_48_24 :
+private def cacheBlock_48_24 :
     ∀ i ∈ List.range' 48 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_72_24 :
+private def cacheBlock_72_24 :
     ∀ i ∈ List.range' 72 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_96_24 :
+private def cacheBlock_96_24 :
     ∀ i ∈ List.range' 96 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_120_24 :
+private def cacheBlock_120_24 :
     ∀ i ∈ List.range' 120 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_144_24 :
+private def cacheBlock_144_24 :
     ∀ i ∈ List.range' 144 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_168_24 :
+private def cacheBlock_168_24 :
     ∀ i ∈ List.range' 168 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_192_24 :
+private def cacheBlock_192_24 :
     ∀ i ∈ List.range' 192 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_216_24 :
+private def cacheBlock_216_24 :
     ∀ i ∈ List.range' 216 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_240_24 :
+private def cacheBlock_240_24 :
     ∀ i ∈ List.range' 240 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_264_24 :
+private def cacheBlock_264_24 :
     ∀ i ∈ List.range' 264 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_288_24 :
+private def cacheBlock_288_24 :
     ∀ i ∈ List.range' 288 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_312_24 :
+private def cacheBlock_312_24 :
     ∀ i ∈ List.range' 312 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_336_24 :
+private def cacheBlock_336_24 :
     ∀ i ∈ List.range' 336 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_360_24 :
+private def cacheBlock_360_24 :
     ∀ i ∈ List.range' 360 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_384_24 :
+private def cacheBlock_384_24 :
     ∀ i ∈ List.range' 384 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_408_24 :
+private def cacheBlock_408_24 :
     ∀ i ∈ List.range' 408 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_432_24 :
+private def cacheBlock_432_24 :
     ∀ i ∈ List.range' 432 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_456_24 :
+private def cacheBlock_456_24 :
     ∀ i ∈ List.range' 456 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_480_24 :
+private def cacheBlock_480_24 :
     ∀ i ∈ List.range' 480 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_504_24 :
+private def cacheBlock_504_24 :
     ∀ i ∈ List.range' 504 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_528_24 :
+private def cacheBlock_528_24 :
     ∀ i ∈ List.range' 528 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_552_24 :
+private def cacheBlock_552_24 :
     ∀ i ∈ List.range' 552 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_576_24 :
+private def cacheBlock_576_24 :
     ∀ i ∈ List.range' 576 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_600_24 :
+private def cacheBlock_600_24 :
     ∀ i ∈ List.range' 600 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_624_24 :
+private def cacheBlock_624_24 :
     ∀ i ∈ List.range' 624 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_648_24 :
+private def cacheBlock_648_24 :
     ∀ i ∈ List.range' 648 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_672_24 :
+private def cacheBlock_672_24 :
     ∀ i ∈ List.range' 672 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_696_24 :
+private def cacheBlock_696_24 :
     ∀ i ∈ List.range' 696 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_720_24 :
+private def cacheBlock_720_24 :
     ∀ i ∈ List.range' 720 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_744_24 :
+private def cacheBlock_744_24 :
     ∀ i ∈ List.range' 744 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_768_24 :
+private def cacheBlock_768_24 :
     ∀ i ∈ List.range' 768 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_792_24 :
+private def cacheBlock_792_24 :
     ∀ i ∈ List.range' 792 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_816_24 :
+private def cacheBlock_816_24 :
     ∀ i ∈ List.range' 816 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_840_24 :
+private def cacheBlock_840_24 :
     ∀ i ∈ List.range' 840 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_864_24 :
+private def cacheBlock_864_24 :
     ∀ i ∈ List.range' 864 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_888_24 :
+private def cacheBlock_888_24 :
     ∀ i ∈ List.range' 888 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_912_24 :
+private def cacheBlock_912_24 :
     ∀ i ∈ List.range' 912 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_936_24 :
+private def cacheBlock_936_24 :
     ∀ i ∈ List.range' 936 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_960_24 :
+private def cacheBlock_960_24 :
     ∀ i ∈ List.range' 960 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_984_24 :
+private def cacheBlock_984_24 :
     ∀ i ∈ List.range' 984 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1008_24 :
+private def cacheBlock_1008_24 :
     ∀ i ∈ List.range' 1008 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1032_24 :
+private def cacheBlock_1032_24 :
     ∀ i ∈ List.range' 1032 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1056_24 :
+private def cacheBlock_1056_24 :
     ∀ i ∈ List.range' 1056 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1080_24 :
+private def cacheBlock_1080_24 :
     ∀ i ∈ List.range' 1080 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1104_24 :
+private def cacheBlock_1104_24 :
     ∀ i ∈ List.range' 1104 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1128_24 :
+private def cacheBlock_1128_24 :
     ∀ i ∈ List.range' 1128 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1152_24 :
+private def cacheBlock_1152_24 :
     ∀ i ∈ List.range' 1152 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1176_24 :
+private def cacheBlock_1176_24 :
     ∀ i ∈ List.range' 1176 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1200_24 :
+private def cacheBlock_1200_24 :
     ∀ i ∈ List.range' 1200 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1224_24 :
+private def cacheBlock_1224_24 :
     ∀ i ∈ List.range' 1224 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1248_24 :
+private def cacheBlock_1248_24 :
     ∀ i ∈ List.range' 1248 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1272_24 :
+private def cacheBlock_1272_24 :
     ∀ i ∈ List.range' 1272 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1296_24 :
+private def cacheBlock_1296_24 :
     ∀ i ∈ List.range' 1296 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1320_24 :
+private def cacheBlock_1320_24 :
     ∀ i ∈ List.range' 1320 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1344_24 :
+private def cacheBlock_1344_24 :
     ∀ i ∈ List.range' 1344 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1368_24 :
+private def cacheBlock_1368_24 :
     ∀ i ∈ List.range' 1368 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1392_24 :
+private def cacheBlock_1392_24 :
     ∀ i ∈ List.range' 1392 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1416_24 :
+private def cacheBlock_1416_24 :
     ∀ i ∈ List.range' 1416 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1440_24 :
+private def cacheBlock_1440_24 :
     ∀ i ∈ List.range' 1440 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1464_24 :
+private def cacheBlock_1464_24 :
     ∀ i ∈ List.range' 1464 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1488_24 :
+private def cacheBlock_1488_24 :
     ∀ i ∈ List.range' 1488 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1512_24 :
+private def cacheBlock_1512_24 :
     ∀ i ∈ List.range' 1512 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1536_24 :
+private def cacheBlock_1536_24 :
     ∀ i ∈ List.range' 1536 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1560_24 :
+private def cacheBlock_1560_24 :
     ∀ i ∈ List.range' 1560 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1584_24 :
+private def cacheBlock_1584_24 :
     ∀ i ∈ List.range' 1584 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1608_24 :
+private def cacheBlock_1608_24 :
     ∀ i ∈ List.range' 1608 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1632_24 :
+private def cacheBlock_1632_24 :
     ∀ i ∈ List.range' 1632 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1656_24 :
+private def cacheBlock_1656_24 :
     ∀ i ∈ List.range' 1656 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1680_24 :
+private def cacheBlock_1680_24 :
     ∀ i ∈ List.range' 1680 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1704_24 :
+private def cacheBlock_1704_24 :
     ∀ i ∈ List.range' 1704 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1728_24 :
+private def cacheBlock_1728_24 :
     ∀ i ∈ List.range' 1728 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1752_24 :
+private def cacheBlock_1752_24 :
     ∀ i ∈ List.range' 1752 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1776_24 :
+private def cacheBlock_1776_24 :
     ∀ i ∈ List.range' 1776 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1800_24 :
+private def cacheBlock_1800_24 :
     ∀ i ∈ List.range' 1800 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1824_24 :
+private def cacheBlock_1824_24 :
     ∀ i ∈ List.range' 1824 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1848_24 :
+private def cacheBlock_1848_24 :
     ∀ i ∈ List.range' 1848 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1872_24 :
+private def cacheBlock_1872_24 :
     ∀ i ∈ List.range' 1872 24, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem cacheBlock_1896_13 :
+private def cacheBlock_1896_13 :
     ∀ i ∈ List.range' 1896 13, RangeValid (Data.rangeAt i) := by decide +kernel
 
 set_option maxRecDepth 100000 in
@@ -3898,471 +3898,473 @@ private theorem rowsThree {P : Nat → Prop} {s : Nat}
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
 private theorem coverByChunks (i : Nat)
-    (h0 : ∀ j ∈ List.range' 0 32, i < j → ¬related witness i j → PairCheck i j)
-    (h32 : ∀ j ∈ List.range' 32 32, i < j → ¬related witness i j → PairCheck i j)
-    (h64 : ∀ j ∈ List.range' 64 32, i < j → ¬related witness i j → PairCheck i j)
-    (h96 : ∀ j ∈ List.range' 96 32, i < j → ¬related witness i j → PairCheck i j)
-    (h128 : ∀ j ∈ List.range' 128 32, i < j → ¬related witness i j → PairCheck i j)
-    (h160 : ∀ j ∈ List.range' 160 32, i < j → ¬related witness i j → PairCheck i j)
-    (h192 : ∀ j ∈ List.range' 192 32, i < j → ¬related witness i j → PairCheck i j)
-    (h224 : ∀ j ∈ List.range' 224 4, i < j → ¬related witness i j → PairCheck i j) : CoverageRow i := by
+    (h0 : ∀ j ∈ List.range' 0 32, i < j → PairCheck i j ∨ related witness i j)
+    (h32 : ∀ j ∈ List.range' 32 32, i < j → PairCheck i j ∨ related witness i j)
+    (h64 : ∀ j ∈ List.range' 64 32, i < j → PairCheck i j ∨ related witness i j)
+    (h96 : ∀ j ∈ List.range' 96 32, i < j → PairCheck i j ∨ related witness i j)
+    (h128 : ∀ j ∈ List.range' 128 32, i < j → PairCheck i j ∨ related witness i j)
+    (h160 : ∀ j ∈ List.range' 160 32, i < j → PairCheck i j ∨ related witness i j)
+    (h192 : ∀ j ∈ List.range' 192 32, i < j → PairCheck i j ∨ related witness i j)
+    (h224 : ∀ j ∈ List.range' 224 4, i < j → PairCheck i j ∨ related witness i j) : CoverageRow i := by
   unfold CoverageRow
   rw [List.range_eq_range']
-  exact joinRanges (s := 0) (m := 32) (n := 196) h0 (joinRanges (s := 32) (m := 32) (n := 164) h32 (joinRanges (s := 64) (m := 32) (n := 132) h64 (joinRanges (s := 96) (m := 32) (n := 100) h96 (joinRanges (s := 128) (m := 32) (n := 68) h128 (joinRanges (s := 160) (m := 32) (n := 36) h160 (joinRanges (s := 192) (m := 32) (n := 4) h192 (h224)))))))
+  have complete := joinRanges (s := 0) (m := 32) (n := 196) h0 (joinRanges (s := 32) (m := 32) (n := 164) h32 (joinRanges (s := 64) (m := 32) (n := 132) h64 (joinRanges (s := 96) (m := 32) (n := 100) h96 (joinRanges (s := 128) (m := 32) (n := 68) h128 (joinRanges (s := 160) (m := 32) (n := 36) h160 (joinRanges (s := 192) (m := 32) (n := 4) h192 (h224)))))))
+  intro j hj hij unrelated
+  exact (complete j hj hij).resolve_right unrelated
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_0_3 :
+private def rowBlock_0_3 :
     ∀ i ∈ List.range' 0 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_3_3 :
+private def rowBlock_3_3 :
     ∀ i ∈ List.range' 3 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_6_3 :
+private def rowBlock_6_3 :
     ∀ i ∈ List.range' 6 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_9_3 :
+private def rowBlock_9_3 :
     ∀ i ∈ List.range' 9 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_12_3 :
+private def rowBlock_12_3 :
     ∀ i ∈ List.range' 12 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_15_3 :
+private def rowBlock_15_3 :
     ∀ i ∈ List.range' 15 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_18_3 :
+private def rowBlock_18_3 :
     ∀ i ∈ List.range' 18 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_21_3 :
+private def rowBlock_21_3 :
     ∀ i ∈ List.range' 21 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_24_3 :
+private def rowBlock_24_3 :
     ∀ i ∈ List.range' 24 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_27_3 :
+private def rowBlock_27_3 :
     ∀ i ∈ List.range' 27 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_30_3 :
+private def rowBlock_30_3 :
     ∀ i ∈ List.range' 30 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_33_3 :
+private def rowBlock_33_3 :
     ∀ i ∈ List.range' 33 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_36_3 :
+private def rowBlock_36_3 :
     ∀ i ∈ List.range' 36 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_39_3 :
+private def rowBlock_39_3 :
     ∀ i ∈ List.range' 39 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_42_3 :
+private def rowBlock_42_3 :
     ∀ i ∈ List.range' 42 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_45_3 :
+private def rowBlock_45_3 :
     ∀ i ∈ List.range' 45 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_48_3 :
+private def rowBlock_48_3 :
     ∀ i ∈ List.range' 48 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_51_3 :
+private def rowBlock_51_3 :
     ∀ i ∈ List.range' 51 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_54_3 :
+private def rowBlock_54_3 :
     ∀ i ∈ List.range' 54 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_57_3 :
+private def rowBlock_57_3 :
     ∀ i ∈ List.range' 57 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_60_3 :
+private def rowBlock_60_3 :
     ∀ i ∈ List.range' 60 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_63_3 :
+private def rowBlock_63_3 :
     ∀ i ∈ List.range' 63 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_66_3 :
+private def rowBlock_66_3 :
     ∀ i ∈ List.range' 66 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_69_3 :
+private def rowBlock_69_3 :
     ∀ i ∈ List.range' 69 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_72_3 :
+private def rowBlock_72_3 :
     ∀ i ∈ List.range' 72 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_75_3 :
+private def rowBlock_75_3 :
     ∀ i ∈ List.range' 75 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_78_3 :
+private def rowBlock_78_3 :
     ∀ i ∈ List.range' 78 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_81_3 :
+private def rowBlock_81_3 :
     ∀ i ∈ List.range' 81 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_84_3 :
+private def rowBlock_84_3 :
     ∀ i ∈ List.range' 84 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_87_3 :
+private def rowBlock_87_3 :
     ∀ i ∈ List.range' 87 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_90_3 :
+private def rowBlock_90_3 :
     ∀ i ∈ List.range' 90 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_93_3 :
+private def rowBlock_93_3 :
     ∀ i ∈ List.range' 93 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_96_3 :
+private def rowBlock_96_3 :
     ∀ i ∈ List.range' 96 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_99_3 :
+private def rowBlock_99_3 :
     ∀ i ∈ List.range' 99 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_102_3 :
+private def rowBlock_102_3 :
     ∀ i ∈ List.range' 102 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_105_3 :
+private def rowBlock_105_3 :
     ∀ i ∈ List.range' 105 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_108_3 :
+private def rowBlock_108_3 :
     ∀ i ∈ List.range' 108 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_111_3 :
+private def rowBlock_111_3 :
     ∀ i ∈ List.range' 111 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_114_3 :
+private def rowBlock_114_3 :
     ∀ i ∈ List.range' 114 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_117_3 :
+private def rowBlock_117_3 :
     ∀ i ∈ List.range' 117 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_120_3 :
+private def rowBlock_120_3 :
     ∀ i ∈ List.range' 120 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_123_3 :
+private def rowBlock_123_3 :
     ∀ i ∈ List.range' 123 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_126_3 :
+private def rowBlock_126_3 :
     ∀ i ∈ List.range' 126 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_129_3 :
+private def rowBlock_129_3 :
     ∀ i ∈ List.range' 129 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_132_3 :
+private def rowBlock_132_3 :
     ∀ i ∈ List.range' 132 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_135_3 :
+private def rowBlock_135_3 :
     ∀ i ∈ List.range' 135 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_138_3 :
+private def rowBlock_138_3 :
     ∀ i ∈ List.range' 138 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_141_3 :
+private def rowBlock_141_3 :
     ∀ i ∈ List.range' 141 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_144_3 :
+private def rowBlock_144_3 :
     ∀ i ∈ List.range' 144 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_147_3 :
+private def rowBlock_147_3 :
     ∀ i ∈ List.range' 147 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_150_3 :
+private def rowBlock_150_3 :
     ∀ i ∈ List.range' 150 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_153_3 :
+private def rowBlock_153_3 :
     ∀ i ∈ List.range' 153 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_156_3 :
+private def rowBlock_156_3 :
     ∀ i ∈ List.range' 156 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_159_3 :
+private def rowBlock_159_3 :
     ∀ i ∈ List.range' 159 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_162_3 :
+private def rowBlock_162_3 :
     ∀ i ∈ List.range' 162 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_165_3 :
+private def rowBlock_165_3 :
     ∀ i ∈ List.range' 165 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_168_3 :
+private def rowBlock_168_3 :
     ∀ i ∈ List.range' 168 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_171_3 :
+private def rowBlock_171_3 :
     ∀ i ∈ List.range' 171 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_174_3 :
+private def rowBlock_174_3 :
     ∀ i ∈ List.range' 174 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_177_3 :
+private def rowBlock_177_3 :
     ∀ i ∈ List.range' 177 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_180_3 :
+private def rowBlock_180_3 :
     ∀ i ∈ List.range' 180 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_183_3 :
+private def rowBlock_183_3 :
     ∀ i ∈ List.range' 183 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_186_3 :
+private def rowBlock_186_3 :
     ∀ i ∈ List.range' 186 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_189_3 :
+private def rowBlock_189_3 :
     ∀ i ∈ List.range' 189 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_192_3 :
+private def rowBlock_192_3 :
     ∀ i ∈ List.range' 192 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_195_3 :
+private def rowBlock_195_3 :
     ∀ i ∈ List.range' 195 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_198_3 :
+private def rowBlock_198_3 :
     ∀ i ∈ List.range' 198 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_201_3 :
+private def rowBlock_201_3 :
     ∀ i ∈ List.range' 201 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_204_3 :
+private def rowBlock_204_3 :
     ∀ i ∈ List.range' 204 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_207_3 :
+private def rowBlock_207_3 :
     ∀ i ∈ List.range' 207 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_210_3 :
+private def rowBlock_210_3 :
     ∀ i ∈ List.range' 210 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_213_3 :
+private def rowBlock_213_3 :
     ∀ i ∈ List.range' 213 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_216_3 :
+private def rowBlock_216_3 :
     ∀ i ∈ List.range' 216 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_219_3 :
+private def rowBlock_219_3 :
     ∀ i ∈ List.range' 219 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_222_3 :
+private def rowBlock_222_3 :
     ∀ i ∈ List.range' 222 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
-private theorem rowBlock_225_3 :
+private def rowBlock_225_3 :
     ∀ i ∈ List.range' 225 3, CoverageRow i := by
   apply rowsThree <;> apply coverByChunks <;> decide +kernel
 
@@ -4984,175 +4986,175 @@ private theorem localCoverage_sound (i : Nat) (h : LocalCoverage i) : IncidentCo
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_0 : Block AttachmentCheck 0 4 := by decide +kernel
+private def attachment_0 : Block AttachmentCheck 0 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_4 : Block AttachmentCheck 4 4 := by decide +kernel
+private def attachment_4 : Block AttachmentCheck 4 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_8 : Block AttachmentCheck 8 4 := by decide +kernel
+private def attachment_8 : Block AttachmentCheck 8 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_12 : Block AttachmentCheck 12 4 := by decide +kernel
+private def attachment_12 : Block AttachmentCheck 12 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_16 : Block AttachmentCheck 16 4 := by decide +kernel
+private def attachment_16 : Block AttachmentCheck 16 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_20 : Block AttachmentCheck 20 4 := by decide +kernel
+private def attachment_20 : Block AttachmentCheck 20 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_24 : Block AttachmentCheck 24 4 := by decide +kernel
+private def attachment_24 : Block AttachmentCheck 24 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_28 : Block AttachmentCheck 28 4 := by decide +kernel
+private def attachment_28 : Block AttachmentCheck 28 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_32 : Block AttachmentCheck 32 4 := by decide +kernel
+private def attachment_32 : Block AttachmentCheck 32 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_36 : Block AttachmentCheck 36 4 := by decide +kernel
+private def attachment_36 : Block AttachmentCheck 36 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_40 : Block AttachmentCheck 40 4 := by decide +kernel
+private def attachment_40 : Block AttachmentCheck 40 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_44 : Block AttachmentCheck 44 4 := by decide +kernel
+private def attachment_44 : Block AttachmentCheck 44 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_48 : Block AttachmentCheck 48 4 := by decide +kernel
+private def attachment_48 : Block AttachmentCheck 48 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_52 : Block AttachmentCheck 52 4 := by decide +kernel
+private def attachment_52 : Block AttachmentCheck 52 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_56 : Block AttachmentCheck 56 4 := by decide +kernel
+private def attachment_56 : Block AttachmentCheck 56 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_60 : Block AttachmentCheck 60 4 := by decide +kernel
+private def attachment_60 : Block AttachmentCheck 60 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_64 : Block AttachmentCheck 64 4 := by decide +kernel
+private def attachment_64 : Block AttachmentCheck 64 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_68 : Block AttachmentCheck 68 4 := by decide +kernel
+private def attachment_68 : Block AttachmentCheck 68 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_72 : Block AttachmentCheck 72 4 := by decide +kernel
+private def attachment_72 : Block AttachmentCheck 72 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_76 : Block AttachmentCheck 76 4 := by decide +kernel
+private def attachment_76 : Block AttachmentCheck 76 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_80 : Block AttachmentCheck 80 4 := by decide +kernel
+private def attachment_80 : Block AttachmentCheck 80 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_84 : Block AttachmentCheck 84 4 := by decide +kernel
+private def attachment_84 : Block AttachmentCheck 84 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_88 : Block AttachmentCheck 88 4 := by decide +kernel
+private def attachment_88 : Block AttachmentCheck 88 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_92 : Block AttachmentCheck 92 4 := by decide +kernel
+private def attachment_92 : Block AttachmentCheck 92 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_96 : Block AttachmentCheck 96 4 := by decide +kernel
+private def attachment_96 : Block AttachmentCheck 96 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_100 : Block AttachmentCheck 100 4 := by decide +kernel
+private def attachment_100 : Block AttachmentCheck 100 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_104 : Block AttachmentCheck 104 4 := by decide +kernel
+private def attachment_104 : Block AttachmentCheck 104 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_108 : Block AttachmentCheck 108 4 := by decide +kernel
+private def attachment_108 : Block AttachmentCheck 108 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_112 : Block AttachmentCheck 112 4 := by decide +kernel
+private def attachment_112 : Block AttachmentCheck 112 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_116 : Block AttachmentCheck 116 4 := by decide +kernel
+private def attachment_116 : Block AttachmentCheck 116 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_120 : Block AttachmentCheck 120 4 := by decide +kernel
+private def attachment_120 : Block AttachmentCheck 120 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_124 : Block AttachmentCheck 124 4 := by decide +kernel
+private def attachment_124 : Block AttachmentCheck 124 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_128 : Block AttachmentCheck 128 4 := by decide +kernel
+private def attachment_128 : Block AttachmentCheck 128 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_132 : Block AttachmentCheck 132 4 := by decide +kernel
+private def attachment_132 : Block AttachmentCheck 132 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_136 : Block AttachmentCheck 136 4 := by decide +kernel
+private def attachment_136 : Block AttachmentCheck 136 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_140 : Block AttachmentCheck 140 4 := by decide +kernel
+private def attachment_140 : Block AttachmentCheck 140 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_144 : Block AttachmentCheck 144 4 := by decide +kernel
+private def attachment_144 : Block AttachmentCheck 144 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_148 : Block AttachmentCheck 148 4 := by decide +kernel
+private def attachment_148 : Block AttachmentCheck 148 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_152 : Block AttachmentCheck 152 4 := by decide +kernel
+private def attachment_152 : Block AttachmentCheck 152 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_156 : Block AttachmentCheck 156 4 := by decide +kernel
+private def attachment_156 : Block AttachmentCheck 156 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_160 : Block AttachmentCheck 160 4 := by decide +kernel
+private def attachment_160 : Block AttachmentCheck 160 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_164 : Block AttachmentCheck 164 4 := by decide +kernel
+private def attachment_164 : Block AttachmentCheck 164 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem attachment_168 : Block AttachmentCheck 168 3 := by decide +kernel
+private def attachment_168 : Block AttachmentCheck 168 3 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
@@ -5373,431 +5375,431 @@ theorem attachments_checked : ∀ i ∈ List.range 171, AttachmentCheck i := by
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_0 : Block IncidentIndex 0 8 := by decide +kernel
+private def incident_0 : Block IncidentIndex 0 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_8 : Block IncidentIndex 8 8 := by decide +kernel
+private def incident_8 : Block IncidentIndex 8 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_16 : Block IncidentIndex 16 8 := by decide +kernel
+private def incident_16 : Block IncidentIndex 16 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_24 : Block IncidentIndex 24 8 := by decide +kernel
+private def incident_24 : Block IncidentIndex 24 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_32 : Block IncidentIndex 32 8 := by decide +kernel
+private def incident_32 : Block IncidentIndex 32 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_40 : Block IncidentIndex 40 8 := by decide +kernel
+private def incident_40 : Block IncidentIndex 40 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_48 : Block IncidentIndex 48 8 := by decide +kernel
+private def incident_48 : Block IncidentIndex 48 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_56 : Block IncidentIndex 56 8 := by decide +kernel
+private def incident_56 : Block IncidentIndex 56 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_64 : Block IncidentIndex 64 8 := by decide +kernel
+private def incident_64 : Block IncidentIndex 64 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_72 : Block IncidentIndex 72 8 := by decide +kernel
+private def incident_72 : Block IncidentIndex 72 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_80 : Block IncidentIndex 80 8 := by decide +kernel
+private def incident_80 : Block IncidentIndex 80 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_88 : Block IncidentIndex 88 8 := by decide +kernel
+private def incident_88 : Block IncidentIndex 88 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_96 : Block IncidentIndex 96 8 := by decide +kernel
+private def incident_96 : Block IncidentIndex 96 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_104 : Block IncidentIndex 104 8 := by decide +kernel
+private def incident_104 : Block IncidentIndex 104 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_112 : Block IncidentIndex 112 8 := by decide +kernel
+private def incident_112 : Block IncidentIndex 112 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_120 : Block IncidentIndex 120 8 := by decide +kernel
+private def incident_120 : Block IncidentIndex 120 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_128 : Block IncidentIndex 128 8 := by decide +kernel
+private def incident_128 : Block IncidentIndex 128 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_136 : Block IncidentIndex 136 8 := by decide +kernel
+private def incident_136 : Block IncidentIndex 136 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_144 : Block IncidentIndex 144 8 := by decide +kernel
+private def incident_144 : Block IncidentIndex 144 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_152 : Block IncidentIndex 152 8 := by decide +kernel
+private def incident_152 : Block IncidentIndex 152 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_160 : Block IncidentIndex 160 8 := by decide +kernel
+private def incident_160 : Block IncidentIndex 160 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_168 : Block IncidentIndex 168 8 := by decide +kernel
+private def incident_168 : Block IncidentIndex 168 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_176 : Block IncidentIndex 176 8 := by decide +kernel
+private def incident_176 : Block IncidentIndex 176 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_184 : Block IncidentIndex 184 8 := by decide +kernel
+private def incident_184 : Block IncidentIndex 184 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_192 : Block IncidentIndex 192 8 := by decide +kernel
+private def incident_192 : Block IncidentIndex 192 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_200 : Block IncidentIndex 200 8 := by decide +kernel
+private def incident_200 : Block IncidentIndex 200 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_208 : Block IncidentIndex 208 8 := by decide +kernel
+private def incident_208 : Block IncidentIndex 208 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_216 : Block IncidentIndex 216 8 := by decide +kernel
+private def incident_216 : Block IncidentIndex 216 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_224 : Block IncidentIndex 224 8 := by decide +kernel
+private def incident_224 : Block IncidentIndex 224 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_232 : Block IncidentIndex 232 8 := by decide +kernel
+private def incident_232 : Block IncidentIndex 232 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_240 : Block IncidentIndex 240 8 := by decide +kernel
+private def incident_240 : Block IncidentIndex 240 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_248 : Block IncidentIndex 248 8 := by decide +kernel
+private def incident_248 : Block IncidentIndex 248 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_256 : Block IncidentIndex 256 8 := by decide +kernel
+private def incident_256 : Block IncidentIndex 256 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_264 : Block IncidentIndex 264 8 := by decide +kernel
+private def incident_264 : Block IncidentIndex 264 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_272 : Block IncidentIndex 272 8 := by decide +kernel
+private def incident_272 : Block IncidentIndex 272 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_280 : Block IncidentIndex 280 8 := by decide +kernel
+private def incident_280 : Block IncidentIndex 280 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_288 : Block IncidentIndex 288 8 := by decide +kernel
+private def incident_288 : Block IncidentIndex 288 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_296 : Block IncidentIndex 296 8 := by decide +kernel
+private def incident_296 : Block IncidentIndex 296 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_304 : Block IncidentIndex 304 8 := by decide +kernel
+private def incident_304 : Block IncidentIndex 304 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_312 : Block IncidentIndex 312 8 := by decide +kernel
+private def incident_312 : Block IncidentIndex 312 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_320 : Block IncidentIndex 320 8 := by decide +kernel
+private def incident_320 : Block IncidentIndex 320 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_328 : Block IncidentIndex 328 8 := by decide +kernel
+private def incident_328 : Block IncidentIndex 328 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_336 : Block IncidentIndex 336 8 := by decide +kernel
+private def incident_336 : Block IncidentIndex 336 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_344 : Block IncidentIndex 344 8 := by decide +kernel
+private def incident_344 : Block IncidentIndex 344 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_352 : Block IncidentIndex 352 8 := by decide +kernel
+private def incident_352 : Block IncidentIndex 352 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_360 : Block IncidentIndex 360 8 := by decide +kernel
+private def incident_360 : Block IncidentIndex 360 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_368 : Block IncidentIndex 368 8 := by decide +kernel
+private def incident_368 : Block IncidentIndex 368 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_376 : Block IncidentIndex 376 8 := by decide +kernel
+private def incident_376 : Block IncidentIndex 376 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_384 : Block IncidentIndex 384 8 := by decide +kernel
+private def incident_384 : Block IncidentIndex 384 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_392 : Block IncidentIndex 392 8 := by decide +kernel
+private def incident_392 : Block IncidentIndex 392 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_400 : Block IncidentIndex 400 8 := by decide +kernel
+private def incident_400 : Block IncidentIndex 400 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_408 : Block IncidentIndex 408 8 := by decide +kernel
+private def incident_408 : Block IncidentIndex 408 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_416 : Block IncidentIndex 416 8 := by decide +kernel
+private def incident_416 : Block IncidentIndex 416 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_424 : Block IncidentIndex 424 8 := by decide +kernel
+private def incident_424 : Block IncidentIndex 424 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_432 : Block IncidentIndex 432 8 := by decide +kernel
+private def incident_432 : Block IncidentIndex 432 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_440 : Block IncidentIndex 440 8 := by decide +kernel
+private def incident_440 : Block IncidentIndex 440 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_448 : Block IncidentIndex 448 8 := by decide +kernel
+private def incident_448 : Block IncidentIndex 448 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_456 : Block IncidentIndex 456 8 := by decide +kernel
+private def incident_456 : Block IncidentIndex 456 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_464 : Block IncidentIndex 464 8 := by decide +kernel
+private def incident_464 : Block IncidentIndex 464 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_472 : Block IncidentIndex 472 8 := by decide +kernel
+private def incident_472 : Block IncidentIndex 472 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_480 : Block IncidentIndex 480 8 := by decide +kernel
+private def incident_480 : Block IncidentIndex 480 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_488 : Block IncidentIndex 488 8 := by decide +kernel
+private def incident_488 : Block IncidentIndex 488 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_496 : Block IncidentIndex 496 8 := by decide +kernel
+private def incident_496 : Block IncidentIndex 496 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_504 : Block IncidentIndex 504 8 := by decide +kernel
+private def incident_504 : Block IncidentIndex 504 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_512 : Block IncidentIndex 512 8 := by decide +kernel
+private def incident_512 : Block IncidentIndex 512 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_520 : Block IncidentIndex 520 8 := by decide +kernel
+private def incident_520 : Block IncidentIndex 520 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_528 : Block IncidentIndex 528 8 := by decide +kernel
+private def incident_528 : Block IncidentIndex 528 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_536 : Block IncidentIndex 536 8 := by decide +kernel
+private def incident_536 : Block IncidentIndex 536 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_544 : Block IncidentIndex 544 8 := by decide +kernel
+private def incident_544 : Block IncidentIndex 544 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_552 : Block IncidentIndex 552 8 := by decide +kernel
+private def incident_552 : Block IncidentIndex 552 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_560 : Block IncidentIndex 560 8 := by decide +kernel
+private def incident_560 : Block IncidentIndex 560 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_568 : Block IncidentIndex 568 8 := by decide +kernel
+private def incident_568 : Block IncidentIndex 568 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_576 : Block IncidentIndex 576 8 := by decide +kernel
+private def incident_576 : Block IncidentIndex 576 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_584 : Block IncidentIndex 584 8 := by decide +kernel
+private def incident_584 : Block IncidentIndex 584 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_592 : Block IncidentIndex 592 8 := by decide +kernel
+private def incident_592 : Block IncidentIndex 592 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_600 : Block IncidentIndex 600 8 := by decide +kernel
+private def incident_600 : Block IncidentIndex 600 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_608 : Block IncidentIndex 608 8 := by decide +kernel
+private def incident_608 : Block IncidentIndex 608 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_616 : Block IncidentIndex 616 8 := by decide +kernel
+private def incident_616 : Block IncidentIndex 616 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_624 : Block IncidentIndex 624 8 := by decide +kernel
+private def incident_624 : Block IncidentIndex 624 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_632 : Block IncidentIndex 632 8 := by decide +kernel
+private def incident_632 : Block IncidentIndex 632 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_640 : Block IncidentIndex 640 8 := by decide +kernel
+private def incident_640 : Block IncidentIndex 640 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_648 : Block IncidentIndex 648 8 := by decide +kernel
+private def incident_648 : Block IncidentIndex 648 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_656 : Block IncidentIndex 656 8 := by decide +kernel
+private def incident_656 : Block IncidentIndex 656 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_664 : Block IncidentIndex 664 8 := by decide +kernel
+private def incident_664 : Block IncidentIndex 664 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_672 : Block IncidentIndex 672 8 := by decide +kernel
+private def incident_672 : Block IncidentIndex 672 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_680 : Block IncidentIndex 680 8 := by decide +kernel
+private def incident_680 : Block IncidentIndex 680 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_688 : Block IncidentIndex 688 8 := by decide +kernel
+private def incident_688 : Block IncidentIndex 688 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_696 : Block IncidentIndex 696 8 := by decide +kernel
+private def incident_696 : Block IncidentIndex 696 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_704 : Block IncidentIndex 704 8 := by decide +kernel
+private def incident_704 : Block IncidentIndex 704 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_712 : Block IncidentIndex 712 8 := by decide +kernel
+private def incident_712 : Block IncidentIndex 712 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_720 : Block IncidentIndex 720 8 := by decide +kernel
+private def incident_720 : Block IncidentIndex 720 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_728 : Block IncidentIndex 728 8 := by decide +kernel
+private def incident_728 : Block IncidentIndex 728 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_736 : Block IncidentIndex 736 8 := by decide +kernel
+private def incident_736 : Block IncidentIndex 736 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_744 : Block IncidentIndex 744 8 := by decide +kernel
+private def incident_744 : Block IncidentIndex 744 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_752 : Block IncidentIndex 752 8 := by decide +kernel
+private def incident_752 : Block IncidentIndex 752 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_760 : Block IncidentIndex 760 8 := by decide +kernel
+private def incident_760 : Block IncidentIndex 760 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_768 : Block IncidentIndex 768 8 := by decide +kernel
+private def incident_768 : Block IncidentIndex 768 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_776 : Block IncidentIndex 776 8 := by decide +kernel
+private def incident_776 : Block IncidentIndex 776 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_784 : Block IncidentIndex 784 8 := by decide +kernel
+private def incident_784 : Block IncidentIndex 784 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_792 : Block IncidentIndex 792 8 := by decide +kernel
+private def incident_792 : Block IncidentIndex 792 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_800 : Block IncidentIndex 800 8 := by decide +kernel
+private def incident_800 : Block IncidentIndex 800 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_808 : Block IncidentIndex 808 8 := by decide +kernel
+private def incident_808 : Block IncidentIndex 808 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_816 : Block IncidentIndex 816 8 := by decide +kernel
+private def incident_816 : Block IncidentIndex 816 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_824 : Block IncidentIndex 824 8 := by decide +kernel
+private def incident_824 : Block IncidentIndex 824 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_832 : Block IncidentIndex 832 8 := by decide +kernel
+private def incident_832 : Block IncidentIndex 832 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_840 : Block IncidentIndex 840 8 := by decide +kernel
+private def incident_840 : Block IncidentIndex 840 8 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem incident_848 : Block IncidentIndex 848 7 := by decide +kernel
+private def incident_848 : Block IncidentIndex 848 7 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
@@ -6338,175 +6340,175 @@ theorem incident_indices_checked : ∀ i ∈ List.range 855, IncidentIndex i := 
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_0 : Block LocalCoverage 0 4 := by decide +kernel
+private def coverage_0 : Block LocalCoverage 0 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_4 : Block LocalCoverage 4 4 := by decide +kernel
+private def coverage_4 : Block LocalCoverage 4 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_8 : Block LocalCoverage 8 4 := by decide +kernel
+private def coverage_8 : Block LocalCoverage 8 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_12 : Block LocalCoverage 12 4 := by decide +kernel
+private def coverage_12 : Block LocalCoverage 12 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_16 : Block LocalCoverage 16 4 := by decide +kernel
+private def coverage_16 : Block LocalCoverage 16 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_20 : Block LocalCoverage 20 4 := by decide +kernel
+private def coverage_20 : Block LocalCoverage 20 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_24 : Block LocalCoverage 24 4 := by decide +kernel
+private def coverage_24 : Block LocalCoverage 24 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_28 : Block LocalCoverage 28 4 := by decide +kernel
+private def coverage_28 : Block LocalCoverage 28 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_32 : Block LocalCoverage 32 4 := by decide +kernel
+private def coverage_32 : Block LocalCoverage 32 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_36 : Block LocalCoverage 36 4 := by decide +kernel
+private def coverage_36 : Block LocalCoverage 36 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_40 : Block LocalCoverage 40 4 := by decide +kernel
+private def coverage_40 : Block LocalCoverage 40 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_44 : Block LocalCoverage 44 4 := by decide +kernel
+private def coverage_44 : Block LocalCoverage 44 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_48 : Block LocalCoverage 48 4 := by decide +kernel
+private def coverage_48 : Block LocalCoverage 48 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_52 : Block LocalCoverage 52 4 := by decide +kernel
+private def coverage_52 : Block LocalCoverage 52 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_56 : Block LocalCoverage 56 4 := by decide +kernel
+private def coverage_56 : Block LocalCoverage 56 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_60 : Block LocalCoverage 60 4 := by decide +kernel
+private def coverage_60 : Block LocalCoverage 60 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_64 : Block LocalCoverage 64 4 := by decide +kernel
+private def coverage_64 : Block LocalCoverage 64 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_68 : Block LocalCoverage 68 4 := by decide +kernel
+private def coverage_68 : Block LocalCoverage 68 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_72 : Block LocalCoverage 72 4 := by decide +kernel
+private def coverage_72 : Block LocalCoverage 72 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_76 : Block LocalCoverage 76 4 := by decide +kernel
+private def coverage_76 : Block LocalCoverage 76 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_80 : Block LocalCoverage 80 4 := by decide +kernel
+private def coverage_80 : Block LocalCoverage 80 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_84 : Block LocalCoverage 84 4 := by decide +kernel
+private def coverage_84 : Block LocalCoverage 84 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_88 : Block LocalCoverage 88 4 := by decide +kernel
+private def coverage_88 : Block LocalCoverage 88 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_92 : Block LocalCoverage 92 4 := by decide +kernel
+private def coverage_92 : Block LocalCoverage 92 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_96 : Block LocalCoverage 96 4 := by decide +kernel
+private def coverage_96 : Block LocalCoverage 96 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_100 : Block LocalCoverage 100 4 := by decide +kernel
+private def coverage_100 : Block LocalCoverage 100 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_104 : Block LocalCoverage 104 4 := by decide +kernel
+private def coverage_104 : Block LocalCoverage 104 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_108 : Block LocalCoverage 108 4 := by decide +kernel
+private def coverage_108 : Block LocalCoverage 108 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_112 : Block LocalCoverage 112 4 := by decide +kernel
+private def coverage_112 : Block LocalCoverage 112 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_116 : Block LocalCoverage 116 4 := by decide +kernel
+private def coverage_116 : Block LocalCoverage 116 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_120 : Block LocalCoverage 120 4 := by decide +kernel
+private def coverage_120 : Block LocalCoverage 120 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_124 : Block LocalCoverage 124 4 := by decide +kernel
+private def coverage_124 : Block LocalCoverage 124 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_128 : Block LocalCoverage 128 4 := by decide +kernel
+private def coverage_128 : Block LocalCoverage 128 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_132 : Block LocalCoverage 132 4 := by decide +kernel
+private def coverage_132 : Block LocalCoverage 132 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_136 : Block LocalCoverage 136 4 := by decide +kernel
+private def coverage_136 : Block LocalCoverage 136 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_140 : Block LocalCoverage 140 4 := by decide +kernel
+private def coverage_140 : Block LocalCoverage 140 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_144 : Block LocalCoverage 144 4 := by decide +kernel
+private def coverage_144 : Block LocalCoverage 144 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_148 : Block LocalCoverage 148 4 := by decide +kernel
+private def coverage_148 : Block LocalCoverage 148 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_152 : Block LocalCoverage 152 4 := by decide +kernel
+private def coverage_152 : Block LocalCoverage 152 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_156 : Block LocalCoverage 156 4 := by decide +kernel
+private def coverage_156 : Block LocalCoverage 156 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_160 : Block LocalCoverage 160 4 := by decide +kernel
+private def coverage_160 : Block LocalCoverage 160 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_164 : Block LocalCoverage 164 4 := by decide +kernel
+private def coverage_164 : Block LocalCoverage 164 4 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-private theorem coverage_168 : Block LocalCoverage 168 3 := by decide +kernel
+private def coverage_168 : Block LocalCoverage 168 3 := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in

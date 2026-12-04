@@ -5,17 +5,27 @@
 | Reviewed item | Bytes | SHA-256 |
 | --- | ---: | --- |
 | [Statement](../submission/statements/mse-69180.lean) | 40,797 | `a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21` |
-| [Proof](../submission/proofs/mse-69180.lean) | 503,453 | `4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a` |
-| [Assembly manifest](../submission/assembly-manifest.json) | | `17e0d0be9a4d89e0633aeb0906bc340b8090f61ff757c5a2f997eb00c47c41b1` |
-| [Assembler](../packaging/assemble_submission.py) | | `dfd69988e52b05b2db78e8d9fa715a748cbae85295936b10fa48d8972f992103` |
+| [Proof](../submission/proofs/mse-69180.lean) | 502,131 | `882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224` |
+| [Assembly manifest](../submission/assembly-manifest.json) | | `a4261bb13a1fe66d13af2f0bf94da9b45b9cecefef94365a1a0353415bfedf9d` |
+| [Assembler](../packaging/assemble_submission.py) | | `c92ce1b2441955cbeaec56fe06f083be99528d85352c84ca07cda69d88d0dcf7` |
 
 ## Statement and proof partition
 
 Reversing the catalogue’s 19 `String.ofList` character-list encodings reproduces the previously reviewed 40,235-byte statement exactly, with SHA-256 `14a0cff59bf9e7e9bca94db7b7634c329c78bfdc02c20b25006355648aba39c0`. The public goal requires the same witness to satisfy `GoldenLattice`, `Combinatorial`, `GeometryValid` and `SolidSafe`. The statement contains the source’s fixed families, rotations, connector and faces. Its sole theorem is the registered existential goal with the expected statement placeholder.
 
-An independent comparison accounted for 978 source declarations and variable commands across all 12 modules. It compared namespace-qualified declaration bodies after removing comments and resource-option lines, normalizing whitespace, and reversing the one string encoding. The output adds exactly two theorem declarations, the public `main` and `OMA.solution`. The latter imports the registered statement and proves its exact type with `exists_perkel_model`. Witness coordinates, labels, rods, world-space meshes, finite certificate tables and all source theorem proofs occur on the proof side. No source declaration was dropped. The proof introduces no `sorry`, `admit`, `axiom`, `unsafe` or `native_decide`. The assembler scopes `maxRecDepth` and `maxHeartbeats` to declarations in the affected proof components. The public statement has no resource-option setting.
+The byte-level reversal below recovers the baseline on which an independent comparison accounted for 978 source declarations and variable commands across all 12 modules. It compared namespace-qualified declaration bodies after removing comments and resource-option lines, normalizing whitespace, and reversing the one string encoding. The output adds exactly two theorem declarations, the public `main` and `OMA.solution`. The latter imports the registered statement and proves its exact type with `exists_perkel_model`. Witness coordinates, labels, rods, world-space meshes, finite certificate tables and all source theorem proofs occur on the proof side. No source declaration was dropped. The proof introduces no `sorry`, `admit`, `axiom`, `unsafe` or `native_decide`. The assembler scopes `maxRecDepth` and `maxHeartbeats` to declarations in the affected proof components. The public statement has no resource-option setting.
 
-The earlier 501,877-byte proof `406ca69da8f4d258afc424a969df42df39c97388a5d233aafe35856b7043400c` was also recovered byte-for-byte from the reviewed proof. Reverting 193 incident leaves from `decide +kernel` to `decide` and restoring the inferred arguments in two `getElem!_pos` rewrites gives the earlier digest. These edits change proof elaboration and leave all propositions intact.
+The final proof’s Git blob is `90b7bcaf38fe9eeec6c9d439ce88fcd8ea2561b9`. The independent reversal reproduced all 503,453 bytes of the previous proof (SHA-256 `4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a`) with three changes.
+
+1. In the incident component, restore `private theorem` for 43 attachment leaves, 107 incident-row leaves and 43 coverage leaves. All 193 names, proposition types and proof bodies are identical.
+2. In the projection component, restore `private theorem` for 80 cache leaves and 76 coverage-row leaves. The 156 closed proofs keep the same types, proof bodies and indices. Both forms are private, proof-valued Lean declarations.
+3. Restore the former eight hypotheses of `coverByChunks` and the former final step. The new hypotheses prove `PairCheck i j ∨ related witness i j` in each column interval. With `¬related witness i j` supplied by `CoverageRow`, Lean’s `resolve_right` yields the required `PairCheck i j`. This proves the original implication on the original 228 columns. The packed selectors, `PairCheck`, `CoverageRow`, range bounds, general soundness statements and public goal retain their previous bytes.
+
+The same projection reversal independently reproduced the previous raw `ProjectionChecks.lean` source, SHA-256 `7f818de2f63be1343779f8152309be76a8dd87715d57aba361b31a2abce7a176`. The current raw source is `3375f145f88cc718aba1424b1e23d6440982e98ed2a597ae8510b93ac6bfbb35`. The previous proof also reverses exactly to the older 501,877-byte `406ca69d…` proof by removing `+kernel` on 193 incident proofs and restoring inferred array/index arguments in two rewrites.
+
+## Checker evidence
+
+The local official checker accepted compilation of the unchanged 40,797-byte statement. Its receipt explicitly calls for human review of the translation. The audit lists `sorryAx` for the prescribed statement placeholder. The separate incident-component run exited 0 on the original source `3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477`, taking 381.32 seconds and peaking at 3,274,912 KiB. It checks all 342 attachments and 855 shared-connector rod pairs. The assembled proof checker input digest equals the proof digest above. Its whole-proof verdict and axiom audit remain pending. [Statement verdict](../verification/official/statements.verdict.json) · [Incident compiler receipt](../verification/incident-checks-compiler.json) · [Frozen proof input](../verification/official/proofs.sha256)
 
 ## Evidence for each solid-contact condition
 

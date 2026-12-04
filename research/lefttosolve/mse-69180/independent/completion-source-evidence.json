@@ -12,7 +12,7 @@
     "all_family_length_menu_values_in_2011": "unverified",
     "prior_submission_content": "unavailable to this reviewer",
     "publication": "hold for earlier submission",
-    "lean_or_upstream_acceptance": "outside this review"
+    "lean_or_upstream_acceptance": "Local official checker accepted compilation of the statement. The frozen incident component compiled. The full proof checker was started on the recorded hash. Canonical acceptance is unverified."
   },
   "queue_priority": {
     "source": "Coordinator reported a direct LeftToSolve submission lookup. No earlier source bytes were inspected in this review.",
@@ -274,10 +274,10 @@
   },
   "packaging_review": {
     "statement_sha": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
-    "proof_sha": "4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a",
-    "proof_bytes": 503453,
-    "assembler_sha": "dfd69988e52b05b2db78e8d9fa715a748cbae85295936b10fa48d8972f992103",
-    "manifest_sha": "17e0d0be9a4d89e0633aeb0906bc340b8090f61ff757c5a2f997eb00c47c41b1",
+    "proof_sha": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+    "proof_bytes": 502131,
+    "assembler_sha": "c92ce1b2441955cbeaec56fe06f083be99528d85352c84ca07cda69d88d0dcf7",
+    "manifest_sha": "a4261bb13a1fe66d13af2f0bf94da9b45b9cecefef94365a1a0353415bfedf9d",
     "reviewed_modules": {
       "GoldenCertificate": "981afba71bb1651f36590b387f13d692881833b7c3357ac17425cceb24032834",
       "ConvexCertificate": "9437ebd275661aaf068184c5d4ca72b12fea0c650a50c58ec818d213df95bd21",
@@ -286,7 +286,7 @@
       "ModelCertificate": "eb8a4e383047ec3df5566585dad781499cf8502060ad617170d75c0d11a9fc6d",
       "ProjectionsData": "04aebb68823a49eba33fde82ad413d6a67a39745d8cd5ad8c49092de83798044",
       "ProjectionCertificate": "14d071c5635e7b210a49c15500a001e313e38104c8b5a86c7d9a20384971f9d6",
-      "ProjectionChecks": "7f818de2f63be1343779f8152309be76a8dd87715d57aba361b31a2abce7a176",
+      "ProjectionChecks": "3375f145f88cc718aba1424b1e23d6440982e98ed2a597ae8510b93ac6bfbb35",
       "IncidentCertificate": "6d408804739e339e9602cf6d434b41119b5b1f5ebdc07c7367e24fbd2bef3533",
       "IncidentChecks": "3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477",
       "SourceChecks": "8ca4664898375305bf7b710249100170f468f35065b7d835fa698d508721d355",
@@ -365,7 +365,73 @@
     "previous_proof_equivalence": {
       "bytes": 501877,
       "sha256": "406ca69da8f4d258afc424a969df42df39c97388a5d233aafe35856b7043400c",
-      "trace": "Recovered exact earlier bytes by removing +kernel from 193 IncidentChecks decision proofs and restoring the two inferred array/index arguments to getElem!_pos."
+      "trace": "Recovered exact earlier bytes by removing +kernel from 193 IncidentChecks decision proofs and restoring the two inferred array/index arguments to getElem!_pos.",
+      "applies_after_recovering": "4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a"
+    },
+    "proof_git_blob": "90b7bcaf38fe9eeec6c9d439ce88fcd8ea2561b9",
+    "final_candidate_roundtrip": {
+      "sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+      "bytes": 502131,
+      "old_assembly_exactly_recovered": "4106ddabf87e290796ab789ac0720ec34cd26a461663c842567c389ea141e14a",
+      "old_projection_source_recovered": "7f818de2f63be1343779f8152309be76a8dd87715d57aba361b31a2abce7a176",
+      "current_projection_source": "3375f145f88cc718aba1424b1e23d6440982e98ed2a597ae8510b93ac6bfbb35",
+      "incident_checked_source": "3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477",
+      "assembler_sha": "c92ce1b2441955cbeaec56fe06f083be99528d85352c84ca07cda69d88d0dcf7",
+      "manifest_sha": "a4261bb13a1fe66d13af2f0bf94da9b45b9cecefef94365a1a0353415bfedf9d",
+      "incident_leaf_counts": [
+        43,
+        107,
+        43
+      ],
+      "projection_checked_cache_leaves": 80,
+      "projection_checked_row_leaves": 76,
+      "disjunction_integer_column_counts": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        4
+      ],
+      "incident_receipt_sha": "76b846f6642e66885985a390a0a6167eb7a90cbf2858876b8d72f3f8b1673715",
+      "statement_receipt_sha": "c25d66df599d1a84784df88a7ad07ed6f100129f13baafe3a4ab96f46dd0f47d",
+      "baseline_commit": "77587c9095f427342deab3c7b647438a75ab7ada",
+      "result": "Reversing the 193 incident-leaf declaration kinds, 80 cache- and 76 row-leaf declaration kinds, and the coverByChunks disjunction bridge reproduced the full prior assembled file byte-for-byte. No other changes were needed. The declaration counts in this review are for the normalized baseline after this reversal.",
+      "logic": "For each i < j in each of eight column intervals, verify PairCheck i j ∨ related witness i j. Given ¬related witness i j, the right disjunct is impossible, so resolve_right returns PairCheck i j."
+    }
+  },
+  "compiler_evidence": {
+    "statement": {
+      "bytes": 40797,
+      "sha256": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
+      "verdict_path": "verification/official/statements.verdict.json",
+      "verdict_sha256": "c25d66df599d1a84784df88a7ad07ed6f100129f13baafe3a4ab96f46dd0f47d",
+      "outcome": "accepted for compilation; human source-translation review remains",
+      "expected_placeholder_axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "incident_component": {
+      "module": "IncidentChecks",
+      "source_sha256": "3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477",
+      "receipt_path": "verification/incident-checks-compiler.json",
+      "receipt_sha256": "76b846f6642e66885985a390a0a6167eb7a90cbf2858876b8d72f3f8b1673715",
+      "exit": 0,
+      "wall_seconds": 381.32,
+      "max_rss_kib": 3274912,
+      "coverage": "171 rods × 2 endpoint attachments and 855 shared-connector rod pairs"
+    },
+    "assembled_proof": {
+      "sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+      "bytes": 502131,
+      "git_blob": "90b7bcaf38fe9eeec6c9d439ce88fcd8ea2561b9",
+      "outcome": "pending full official checker verdict",
+      "official_checker_input_digest_record": "verification/official/proofs.sha256"
     }
   }
 }

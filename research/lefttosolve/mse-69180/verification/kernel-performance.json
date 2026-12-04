@@ -10,6 +10,50 @@
   },
   "measurements": [
     {
+      "label": "IncidentChecks-sync",
+      "input": "math-mse69180/research/lefttosolve/mse-69180/lean/IncidentChecks.lean",
+      "input_sha256": "3b465b92f2240c9314efd586d1ad16065a51c647a07a482b01c6a62f32b6f477",
+      "args": [
+        "-j1",
+        "-M",
+        "4000",
+        "-M",
+        "5500",
+        "-DElab.async=false",
+        "-o",
+        "/workspace/scratch/e88d2515ba6c/environment-audit/mse69180-build/IncidentChecks.olean",
+        "IncidentChecks.lean"
+      ],
+      "exit": 0,
+      "budget_stop": false,
+      "limit_seconds": 720,
+      "wall_seconds": 381.32,
+      "max_rss_kib": 3274912,
+      "output": ""
+    },
+    {
+      "label": "ProjectionChecks-sync",
+      "input": "math-mse69180/research/lefttosolve/mse-69180/lean/ProjectionChecks.lean",
+      "input_sha256": "7f818de2f63be1343779f8152309be76a8dd87715d57aba361b31a2abce7a176",
+      "args": [
+        "-j1",
+        "-M",
+        "4000",
+        "-M",
+        "5500",
+        "-DElab.async=false",
+        "-o",
+        "/workspace/scratch/e88d2515ba6c/environment-audit/mse69180-build/ProjectionChecks.olean",
+        "ProjectionChecks.lean"
+      ],
+      "exit": -15,
+      "budget_stop": true,
+      "limit_seconds": 900,
+      "wall_seconds": 900.24,
+      "max_rss_kib": 3026288,
+      "output": ""
+    },
+    {
       "label": "ProjectionChecks",
       "input": "math-mse69180/research/lefttosolve/mse-69180/lean/ProjectionChecks.lean",
       "input_sha256": "7f818de2f63be1343779f8152309be76a8dd87715d57aba361b31a2abce7a176",
@@ -152,6 +196,42 @@
       "output": "<stdin>:5:30: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\n\n  (kernel) excessive memory consumption detected"
     },
     {
+      "label": "default-private-def-14",
+      "input": "environment-audit/projection-sync-leaves/probe14.lean",
+      "input_sha256": "872522a3f5b54cafafde714ba65e5a4551ffd111afe60ca6df737dbbd11a749c",
+      "args": [
+        "-M",
+        "4000",
+        "-M",
+        "5500",
+        "--stdin"
+      ],
+      "exit": 0,
+      "budget_stop": false,
+      "limit_seconds": 90,
+      "wall_seconds": 53.12,
+      "max_rss_kib": 3072048,
+      "output": "<stdin>:18:0: warning: Definition `cacheBlock_0_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:21:0: warning: Definition `cacheBlock_24_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:24:0: warning: Definition `cacheBlock_48_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:27:0: warning: Definition `cacheBlock_72_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:30:0: warning: Definition `cacheBlock_96_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:33:0: warning: Definition `cacheBlock_120_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:36:0: warning: Definition `cacheBlock_144_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:39:0: warning: Definition `cacheBlock_168_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:42:0: warning: Definition `cacheBlock_192_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:45:0: warning: Definition `cacheBlock_216_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:48:0: warning: Definition `cacheBlock_240_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:51:0: warning: Definition `cacheBlock_264_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:54:0: warning: Definition `cacheBlock_288_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n<stdin>:57:0: warning: Definition `cacheBlock_312_24` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`"
+    },
+    {
+      "label": "final-independent",
+      "input": "/workspace/scratch/e88d2515ba6c/environment-audit/mse69180-build/final-independent.lean",
+      "input_sha256": "f6ec8963889a43b4f6a0c4b6fa715dae0c5c9623715f39ac276f4b0452da8f1a",
+      "args": [
+        "-j1",
+        "-M",
+        "4000",
+        "-DElab.async=false",
+        "--stdin"
+      ],
+      "exit": 0,
+      "budget_stop": false,
+      "limit_seconds": 60,
+      "wall_seconds": 6.27,
+      "max_rss_kib": 2746480,
+      "output": "'PerkelCertificate.goldenLattice_witness' depends on axioms: [propext]\n'PerkelCertificate.factorCertificates_witness' does not depend on any axioms"
+    },
+    {
       "label": "import-only",
       "input": "environment-audit/mse69180-build/import-only.lean",
       "input_sha256": "d3201bda93b3769453bf961e2fbb96863978186133de70d2cca9afea19ec53c1",
@@ -240,6 +320,23 @@
       "output": ""
     },
     {
+      "label": "packed-row-100-classify",
+      "input": "/workspace/scratch/e88d2515ba6c/environment-audit/mse69180-build/packed-row-100-classify.lean",
+      "input_sha256": "741bbb5790a3f1246cb3ac82101103c8215be6bfbc5a81860bf6476ac47a8311",
+      "args": [
+        "-j1",
+        "-M",
+        "4000",
+        "--stdin"
+      ],
+      "exit": 0,
+      "budget_stop": false,
+      "limit_seconds": 45,
+      "wall_seconds": 4.62,
+      "max_rss_kib": 2597880,
+      "output": ""
+    },
+    {
       "label": "packed-row-200-chunked-range",
       "input": "environment-audit/mse69180-build/packed-row-200.lean",
       "input_sha256": "894d1f00629e1b30df244f02902f75852a7d87304bf83a3e130a92bfe8b41f52",
@@ -305,6 +402,23 @@
       "limit_seconds": 90,
       "wall_seconds": 20.27,
       "max_rss_kib": 3517172,
+      "output": ""
+    },
+    {
+      "label": "packed-three-rows-classify",
+      "input": "/workspace/scratch/e88d2515ba6c/environment-audit/mse69180-build/packed-three-rows-classify.lean",
+      "input_sha256": "f2b92c4cb24fd9154370c6a46e40f325a00e67325bb5d86986f4df332baa3c8d",
+      "args": [
+        "-j1",
+        "-M",
+        "4000",
+        "--stdin"
+      ],
+      "exit": 0,
+      "budget_stop": false,
+      "limit_seconds": 65,
+      "wall_seconds": 11.67,
+      "max_rss_kib": 2573452,
       "output": ""
     },
     {
