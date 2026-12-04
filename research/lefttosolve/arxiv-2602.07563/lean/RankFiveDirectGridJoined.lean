@@ -32,7 +32,10 @@ theorem checked : ∀ (i : Fin 16) (j : Fin 21) (k : Fin 16),
 
 theorem grid_zero (i : Fin 16) (j : Fin 21) (k : Fin 16) :
     difference (i.val : ℤ) (j.val : ℤ) (k.val : ℤ) = 0 := by
-  unfold difference
+  have cast_id : (fun a : ℤ => (Int.cast a : ℤ)) = (fun a : ℤ => a) := by
+    funext a
+    simp
+  simp only [difference, cast_id]
   rw [grid_value, checked i j k, sub_self]
 
 end WastlundRankFiveDirect
