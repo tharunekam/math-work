@@ -4,15 +4,19 @@ on:
     branches: [research/math-fleet/w11]
     paths:
       - .github/workflows/w11-a164735-development.yml
-      - research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01/**
+      - research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02/**
 permissions:
   contents: read
 concurrency:
-  group: math-fleet-w11-a164735-development
+  group: math-fleet-w11-a164735-development-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w11'
+    strategy:
+      fail-fast: false
+      matrix:
+        helper: [KnownFamily, ThresholdAdapter, ConditionalNoNineAdapter, ConditionalClassifyAdapter, NoNineArithmetic, ClassifyEightArithmetic]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -25,7 +29,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/w11-a164735-development.yml
-            /research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01/
+            /research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02/
       - name: Check out the pinned Formal Conjectures runtime
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -37,7 +41,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02"
           bootstrap="$RUNNER_TEMP/w11-development-bootstrap"
           mkdir -p "$bootstrap"
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check | tee "$bootstrap/installer-check.log"
@@ -45,14 +49,15 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$bootstrap/toolchain-install.log"
           "$HOME/.elan/bin/elan" --version | tee "$bootstrap/elan-version.log"
-      - name: Compile exact research helpers with 180 second caps
+      - name: Compile one exact research helper with its recorded cap
         shell: bash
         run: |
-          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01/run_development.py" \
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02/run_development.py" \
             --evidence "$GITHUB_WORKSPACE/evidence" \
             --formal "$GITHUB_WORKSPACE/formal" \
             --results "$GITHUB_WORKSPACE/results" \
-            --packet research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01
+            --packet research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02 \
+            --only-helper "${{ matrix.helper }}"
       - name: Preserve bootstrap logs and checksum all receipt files
         if: always()
         shell: bash
@@ -73,7 +78,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w11-a164735-development-${{ github.sha }}-${{ github.run_attempt }}
+          name: w11-a164735-development-${{ github.sha }}-${{ github.run_attempt }}-${{ matrix.helper }}
           path: results/
           if-no-files-found: error
           retention-days: 30

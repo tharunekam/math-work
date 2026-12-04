@@ -5,8 +5,8 @@
   "research_branch": "research/math-fleet/w11",
   "run_id": "w11-cbfd38c57a6f-20261204-complete-proofs",
   "started_at": "2026-12-04T00:11:50Z",
-  "updated_at": "2026-12-04T01:52:46Z",
-  "status": "accepted_proofs_in_publisher_intake_next_classification_active",
+  "updated_at": "2026-12-04T02:10:55Z",
+  "status": "accepted_submissions_tracked_six_parallel_classification_checks_requested",
   "current_run_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs",
   "targets": [
     {
@@ -22,7 +22,11 @@
       "earlier_submission": {
         "receipt_sequence": 10877,
         "handle": "irreg",
-        "received_at": "2026-12-03T14:58:59.933Z"
+        "received_at": "2026-12-03T14:58:59.933Z",
+        "pr": 188847,
+        "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188847",
+        "pr_head": "a1489c4c6f9b745413493049d7628681cae938e7",
+        "pr_state": "open"
       },
       "publication_status": "held_earlier_signed_receipt",
       "official_checked": true,
@@ -51,13 +55,28 @@
       ],
       "receipt_path": "research/math-fleet/workers/w11/runs/20261204-delacorte-official-checked",
       "publisher_ready": true,
-      "publication_status": "publisher_intake_merged",
+      "publication_status": "signed_receipts_queued",
       "original_H2_solved": false,
       "root_solved": false,
       "upstream_merged": false,
       "lease_release_reason": "reduced",
       "publisher_intake_commit": "abf554100c145c6e69417969cb4b1f154bc95832",
-      "handoff_commit": "fa0e1e8d228f7d6487920bb590b6b5913e8f2ae3"
+      "handoff_commit": "fa0e1e8d228f7d6487920bb590b6b5913e8f2ae3",
+      "signed_submission": "https://lefttosolve.com/api/submissions/ddd55d9a8ff2a32943ddf1eb",
+      "signed_receipts": [
+        {
+          "seq": 15117,
+          "path": "proofs/oeis-a261176.R1.H2.R1.H2.lean",
+          "url": "https://lefttosolve.com/r/15117",
+          "state": "queued"
+        },
+        {
+          "seq": 15118,
+          "path": "reductions/oeis-a261176.R1.H2.R1.lean",
+          "url": "https://lefttosolve.com/r/15118",
+          "state": "queued"
+        }
+      ]
     },
     {
       "target_id": "oeis-a164735.R1.H2.R1.H2",
@@ -123,7 +142,7 @@
     },
     {
       "target_id": "oeis-a164735.R1.H2.R1.H1",
-      "status": "unbounded_arithmetic_Lean_development_check_requested",
+      "status": "compact_arithmetic_and_adapters_development02_requested",
       "role": "lead",
       "public_lease_held": true,
       "others_working_at_claim": 0,
@@ -131,7 +150,7 @@
       "official_checked": false,
       "coverage_complete": false,
       "root_solved": false,
-      "development_packet_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01",
+      "development_packet_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02",
       "prior_checked_bridge": {
         "author": "billylubanski",
         "repository": "billylubanski/open-math-agents",
@@ -143,7 +162,20 @@
           1105616
         ]
       },
-      "next_action": "Replay ordinary Lean arithmetic helpers; recover and credit existing bridge; solve exact remaining arithmetic leaves; run unchanged official checker for exact registered target."
+      "next_action": "Replay ordinary Lean arithmetic helpers; recover and credit existing bridge; solve exact remaining arithmetic leaves; run unchanged official checker for exact registered target.",
+      "development_attempt": 2,
+      "parallel_helper_jobs": 6,
+      "arithmetic_timeout_seconds": 600,
+      "adapter_timeout_seconds": 180,
+      "prior_development_run": "https://github.com/tharunekam/math-work/actions/runs/47247216367",
+      "prior_development_outcome": {
+        "arithmetic": "180-second feasibility timeout",
+        "known_family": "explicit beta/cast-normalization repair prepared"
+      },
+      "exact_smt_constraints": {
+        "no_nine": 175,
+        "classify_eight": 178
+      }
     }
   ],
   "coordination": {
@@ -159,7 +191,7 @@
     "official checker execution"
   ],
   "completion_rule": "Complete exact statement, accepted unmodified official checker, independent review, durable source and receipts, publisher handoff or actual publication, and canonical completion tracking.",
-  "next_action": "Continue Kaprekar coverage Lean work and monitor publisher intake through signed receipt or PR and canonical landing; do not duplicate existing publication intents.",
+  "next_action": "Review six bounded Lean diagnostics, close exact arithmetic proofs and adapters, submit the full registered H1 through the unchanged checker, and reconcile existing signed submissions through canonical landing.",
   "submissions": [
     {
       "target_id": "mo-341854",
@@ -177,7 +209,7 @@
   ],
   "research_candidate": {
     "target_id": "oeis-a164735.R1.H2.R1.H1",
-    "status": "unbounded_arithmetic_Lean_development_check_requested",
+    "status": "compact_arithmetic_and_adapters_development02_requested",
     "role": "lead",
     "public_lease_held": true,
     "others_working_at_claim": 0,
@@ -185,7 +217,7 @@
     "official_checked": false,
     "coverage_complete": false,
     "root_solved": false,
-    "development_packet_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt01",
+    "development_packet_path": "research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02",
     "prior_checked_bridge": {
       "author": "billylubanski",
       "repository": "billylubanski/open-math-agents",
@@ -197,7 +229,20 @@
         1105616
       ]
     },
-    "next_action": "Replay ordinary Lean arithmetic helpers; recover and credit existing bridge; solve exact remaining arithmetic leaves; run unchanged official checker for exact registered target."
+    "next_action": "Replay ordinary Lean arithmetic helpers; recover and credit existing bridge; solve exact remaining arithmetic leaves; run unchanged official checker for exact registered target.",
+    "development_attempt": 2,
+    "parallel_helper_jobs": 6,
+    "arithmetic_timeout_seconds": 600,
+    "adapter_timeout_seconds": 180,
+    "prior_development_run": "https://github.com/tharunekam/math-work/actions/runs/47247216367",
+    "prior_development_outcome": {
+      "arithmetic": "180-second feasibility timeout",
+      "known_family": "explicit beta/cast-normalization repair prepared"
+    },
+    "exact_smt_constraints": {
+      "no_nine": 175,
+      "classify_eight": 178
+    }
   },
   "held_candidates": [
     {
@@ -223,5 +268,10 @@
       "new_root_closure": false,
       "lease_release_reason": "statement_seems_false"
     }
-  ]
+  ],
+  "canonical_snapshot": {
+    "commit": "2f153825f82db7e1b865ffa8e03248b01d91f8fd",
+    "new_intake_files_landed": 0,
+    "kaprekar_no_canonical_proof_paths": true
+  }
 }
