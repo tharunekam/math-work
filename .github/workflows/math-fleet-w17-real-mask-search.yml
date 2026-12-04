@@ -1,0 +1,65 @@
+name: Math fleet w17 exact real-product mask search
+on:
+  push:
+    branches: [research/math-fleet/w17]
+    paths:
+      - .github/workflows/math-fleet-w17-real-mask-search.yml
+      - research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/partition_real_masks.py
+      - research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/seeds.json
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w17-real-mask-search
+  cancel-in-progress: false
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w17'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lead: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - name: Read immutable graph and oracle
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/
+      - name: Load exact real solver
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python3 -c 'import ctypes; ctypes.CDLL("libz3.so.4")'; then
+            sudo apt-get -qq update
+            sudo apt-get -y -qq install libz3-4
+          fi
+      - name: Learn genuine canonical mask implications
+        working-directory: research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/
+        env:
+          LEAD: ${{ matrix.lead }}
+        run: |
+          set -euo pipefail
+          outdir="$GITHUB_WORKSPACE/receipt"
+          mkdir -p "$outdir"
+          timeout -k 5s 110s python3 -u -B partition_real_masks.py --maximum-degree-vertex "$LEAD" --seed-masks seeds.json --solver nlsat --timeout 25000 --total-seconds 95 --rounds 128 --query "$outdir/base.smt2" --event-log "$outdir/base.json"
+      - name: Check remaining kernel-excluded subcase
+        working-directory: research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/
+        env:
+          LEAD: ${{ matrix.lead }}
+        run: |
+          set -euo pipefail
+          outdir="$GITHUB_WORKSPACE/receipt"
+          timeout -k 5s 395s python3 -u -B partition_real_masks.py --maximum-degree-vertex "$LEAD" --seed-masks "$outdir/base.json" --kernel-interior --shore-guards --solver nlsat --timeout 240000 --total-seconds 375 --rounds 128 --query "$outdir/interior.smt2" --event-log "$outdir/interior.json"
+      - name: Preserve exact queries, cuts and results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w17-real-masks-${{ matrix.lead }}-${{ github.sha }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 30
