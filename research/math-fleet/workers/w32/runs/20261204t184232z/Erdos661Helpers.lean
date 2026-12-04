@@ -2,6 +2,7 @@ import FormalConjectures.ErdosProblems.«661»
 import Mathlib.Combinatorics.Additive.CauchyDavenport
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.Data.Nat.Sqrt
+import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -4718,5 +4719,104 @@ theorem minimalCrossDistances_le_oddGaussianNorms (n : ℕ) :
   have h1 : n ≤ (rotatedGrid m 1).card := (rotatedGrid_card m 1).symm ▸ hn
   exact (minimalCrossDistances_le_integerCrossPalette n _ _ h0 h1
     (rotatedGrid_disjoint m)).trans (Finset.card_le_card (rotatedGrid_palette_subset m))
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Dividing a sum of two squares by a positive sum of two squares preserves
+representability whenever the quotient is an integer. -/
+theorem nat_sum_two_squares_cancel_left {M s : ℕ} (hM : 0 < M)
+    (hRepM : ∃ x y : ℕ, M = x ^ 2 + y ^ 2)
+    (hRepMs : ∃ x y : ℕ, M * s = x ^ 2 + y ^ 2) :
+    ∃ x y : ℕ, s = x ^ 2 + y ^ 2 := by
+  rcases eq_or_ne s 0 with rfl | hs
+  · exact ⟨0, 0, by norm_num⟩
+  apply Nat.eq_sq_add_sq_iff.mpr
+  intro q hq h4
+  have hp := Nat.prime_of_mem_primeFactors hq
+  let : Fact q.Prime := ⟨hp⟩
+  have hd : q ∣ M * s := dvd_mul_of_dvd_right (Nat.dvd_of_mem_primeFactors hq) M
+  have hprod := Nat.eq_sq_add_sq_iff.mp hRepMs q
+    (hp.mem_primeFactors hd (mul_ne_zero hM.ne' hs)) h4
+  have hleft : Even (padicValNat q M) := by
+    by_cases hdM : q ∣ M
+    · exact Nat.eq_sq_add_sq_iff.mp hRepM q (hp.mem_primeFactors hdM hM.ne') h4
+    · rw [padicValNat.eq_zero_of_not_dvd hdM]
+      exact ⟨0, rfl⟩
+  rw [padicValNat.mul hM.ne' hs] at hprod
+  obtain ⟨a, ha⟩ := hleft
+  obtain ⟨b, hb⟩ := hprod
+  exact ⟨b - a, by omega⟩
+
+/-- The represented naturals up to and including the cutoff, including zero. -/
+def representedNatUpTo (X : ℕ) : Finset ℕ :=
+  (Finset.range (X + 1)).filter fun s => ∃ x y : ℕ, s = x ^ 2 + y ^ 2
+
+@[simp] lemma mem_representedNatUpTo {s X : ℕ} :
+    s ∈ representedNatUpTo X ↔ s ≤ X ∧ ∃ x y : ℕ, s = x ^ 2 + y ^ 2 := by
+  simp [representedNatUpTo, Nat.lt_succ_iff]
+
+lemma dvd_integerSquaredDelta_of_dvd_origin_and_coords (M : ℤ) (a b : ℤ × ℤ)
+    (ha : M ∣ a.1 ^ 2 + a.2 ^ 2) (hbx : M ∣ b.1) (hby : M ∣ b.2) :
+    M ∣ integerSquaredDelta a b := by
+  obtain ⟨k, hk⟩ := ha
+  obtain ⟨u, hu⟩ := hbx
+  obtain ⟨v, hv⟩ := hby
+  refine ⟨k - 2 * a.1 * u - 2 * a.2 * v + M * (u ^ 2 + v ^ 2), ?_⟩
+  rw [integerSquaredDelta, hu, hv]
+  calc
+    _ = (a.1 ^ 2 + a.2 ^ 2) +
+        M * (-2 * a.1 * u - 2 * a.2 * v + M * (u ^ 2 + v ^ 2)) := by ring
+    _ = _ := by rw [hk]; ring
+
+/-- Every cross distance in the two lattice colors comes from a represented
+quotient of its squared distance by the common modulus. -/
+theorem integer_crossDistanceSet_card_le_represented_quotients
+    (A B : Finset (ℤ × ℤ)) (M X : ℕ) (hM : 0 < M)
+    (hRepM : ∃ x y : ℕ, M = x ^ 2 + y ^ 2)
+    (hA : ∀ a ∈ A, (M : ℤ) ∣ a.1 ^ 2 + a.2 ^ 2)
+    (hB : ∀ b ∈ B, (M : ℤ) ∣ b.1 ∧ (M : ℤ) ∣ b.2)
+    (hX : ∀ a ∈ A, ∀ b ∈ B, integerSquaredDelta a b ≤ (M : ℤ) * (X : ℤ)) :
+    (Erdos661.crossDistanceSet (A.image integerPlanePoint) (B.image integerPlanePoint)).card ≤
+      (representedNatUpTo X).card := by
+  classical
+  rw [integer_crossDistanceSet_card]
+  let f : ℕ → ℤ := fun t => (M : ℤ) * (t : ℤ)
+  calc
+    (integerCrossPalette A B).card ≤ ((representedNatUpTo X).image f).card := by
+      apply Finset.card_le_card
+      intro z hz
+      obtain ⟨⟨a, b⟩, hab, rfl⟩ := Finset.mem_image.mp hz
+      obtain ⟨ha, hb⟩ := Finset.mem_product.mp hab
+      obtain ⟨hu, hv⟩ := hB b hb
+      obtain ⟨k, hk⟩ := dvd_integerSquaredDelta_of_dvd_origin_and_coords (M : ℤ) a b
+        (hA a ha) hu hv
+      have hMpos : (0 : ℤ) < (M : ℤ) := by exact_mod_cast hM
+      have hz0 : 0 ≤ integerSquaredDelta a b := by
+        unfold integerSquaredDelta
+        positivity
+      have hk0 : 0 ≤ k := by
+        by_contra! hneg
+        have hbad := mul_neg_of_pos_of_neg hMpos hneg
+        omega
+      have hkX : k ≤ (X : ℤ) := by
+        by_contra! hgt
+        have hbad := mul_lt_mul_of_pos_left hgt hMpos
+        have hzX := hX a ha b hb
+        omega
+      have hkcast : (k.toNat : ℤ) = k := Int.toNat_of_nonneg hk0
+      have hRep : ∃ x y : ℕ, M * k.toNat = x ^ 2 + y ^ 2 := by
+        refine ⟨(a.1 - b.1).natAbs, (a.2 - b.2).natAbs, ?_⟩
+        have hInt : (M : ℤ) * (k.toNat : ℤ) =
+            ((a.1 - b.1).natAbs : ℤ) ^ 2 + ((a.2 - b.2).natAbs : ℤ) ^ 2 := by
+          rw [hkcast, ← hk]
+          simp only [integerSquaredDelta, Int.natCast_natAbs, sq_abs]
+        exact_mod_cast hInt
+      refine Finset.mem_image.mpr ⟨k.toNat, mem_representedNatUpTo.mpr
+        ⟨by omega, nat_sum_two_squares_cancel_left hM hRepM hRep⟩, ?_⟩
+      change (M : ℤ) * (k.toNat : ℤ) = integerSquaredDelta a b
+      rw [hkcast, hk]
+    _ ≤ _ := Finset.card_image_le
 
 end Fleet661

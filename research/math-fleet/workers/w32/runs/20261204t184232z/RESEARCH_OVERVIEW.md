@@ -157,6 +157,10 @@ For every prescribed divergence h(n)→∞ there are disjoint subsets of the Gau
 
 The dense large-color construction reaches the sharp residue-saving exponent log(2)−1/2. A second construction gives an explicit upper for *each prescribed pair* 1≤m≤n with h=n/m→∞: the larger-size classical benchmark times exp(−(log 2+o(1)) log h/log log h). For this construction, every difference norm is M times another represented integer; a Gaussian factor allocation and lattice rounding give the matching count when both radii contain many modulus cells. Its gain cannot be transferred to the balanced scale by trimming.
 
+## Formal divisibility engine (kernel check pending)
+
+The proposed five-declaration extension proves that an integral quotient of two represented sums of squares is again represented. It applies that fact to the complete actual Euclidean distance set when the larger-color norms and smaller-color coordinates satisfy the indicated divisibility, bounding the palette by one ordinary represented-integer counting function. No analytic theorem or asymptotic is assumed by that finite lemma.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
