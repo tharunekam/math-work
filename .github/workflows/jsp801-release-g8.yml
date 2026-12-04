@@ -23,7 +23,7 @@ jobs:
           path=research/agent-operations/CONTROL.json
           blob=$(git rev-parse "$head:$path")
           git show "$head:$path" > /tmp/CONTROL.json
-          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="release",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t1649z",generation=8,now=d.datetime.now(d.UTC).isoformat(),checkpoint=dict(commit="512e2826bbee0e216519500378b140cffacbbbfd",path="research/justin-sun/jsp-000801/STATUS.json")))))' > /tmp/action.json
+          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="release",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t1649z",generation=8,now=d.datetime.now(d.UTC).isoformat(),checkpoint=dict(commit="512e2826bbee0e216519500378b140cffacbbbfd",path="research/justin-sun/jsp-000801/STATUS.json"))))' > /tmp/action.json
           python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
           python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); p.pop("content",None); print(json.dumps(p,sort_keys=True))'
           python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); assert p["changed"] and p["status"]=="release" and p["generation"]==8 and p["checkpoint"]["commit"]=="512e2826bbee0e216519500378b140cffacbbbfd"; open("/tmp/next.json","w").write(p["content"])'
