@@ -1,0 +1,3 @@
+# Strong subgroup agreement for quadratic extensions
+
+73's first three modules passed all 57 guard declarations; the cubic independent module compiled but emitted three warnings, so none of its 16 guards are credited. The verified theorem `circle_agreement_square_bound_of_congruence` states: put q=2^m, and let positive g divide q−1. If a positive exponent d agrees with a Frobenius exponent 2^i modulo g(q+1), then g² < diffUnif(2m,d). The positive and negative circle-slope corollaries and saturated-subfield proofs are included. This excludes any such agreement with g≥2 from the four-uniform powers when the lower bound is strong enough (g≥2 already makes it strictly greater than four).
