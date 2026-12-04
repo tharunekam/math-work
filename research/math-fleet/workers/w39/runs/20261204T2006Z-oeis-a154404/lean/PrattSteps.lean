@@ -34,9 +34,11 @@ theorem chain_sound (p g e r : ℕ) (steps : List (Bool × ℕ))
   | nil => exact h
   | cons head rest ih =>
     rcases head with ⟨b, v⟩
-    have hp := Bool.and_eq_true.mp hc
-    have hv : (v : ZMod p) = stepValue (g : ZMod p) (r : ZMod p) b := of_decide_eq_true hp.1
-    apply ih (stepExponent e b) v ?_ hp.2
+    have hv : (v : ZMod p) = stepValue (g : ZMod p) (r : ZMod p) b := by
+      by_contra hnot
+      simp [chainOK, hnot] at hc
+    have htail : chainOK p g v rest = true := by simpa [chainOK, hv] using hc
+    apply ih (stepExponent e b) v ?_ htail
     rw [pow_step, h, ← hv]
 
 end HouZengPratt
