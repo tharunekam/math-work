@@ -117,3 +117,7 @@ The factored run finished in 180 seconds on the pinned toolchain, exit zero, wit
 ### Complete concrete cell 17 witness and verified decoder fixture
 
 Cell17Flat now combines the independently checked energy and capacities into a sparse-half existence theorem without policy or energy premises: its inputs are only the indexed weights, their unit mass, nonnegativity, and the 43 listed region forms. The canonical graph/form interface is separate. The independent 25-byte fixture also passes the Lean reader and row checker.
+
+### Canonical graph indexing and eight shared-crown regions
+
+All indexed endpoint, indicator, neighbor and edge sums are now proved exact for the canonical graph, including the endpoint-margin theorem. Eight strengthened regions (2, 3, 10, 16, 17, 18, 19, 26) have separate externally checked short proofs using a single common graph support; their nine unique sparse linear certificates fit in 182 binary bytes. The portable archive contains the full independent arithmetic and graph replay.
