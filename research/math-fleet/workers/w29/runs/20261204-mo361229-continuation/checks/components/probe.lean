@@ -744,6 +744,7 @@ def quotientPoint (I : Ideal A) (q : PrimeSpectrum A) (hIq : I ≤ q.asIdeal) :
     PrimeSpectrum (A ⧸ I) :=
   ⟨q.asIdeal.map (Ideal.Quotient.mk I), Ideal.isPrime_map_quotientMk_of_isPrime hIq⟩
 
+set_option maxHeartbeats 1200000 in
 /-- If every prime below a point contains I, quotienting by I preserves its
 entire interval of generalizations, including its specialization order. -/
 def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
@@ -756,9 +757,16 @@ def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
     have hle : q.1.asIdeal.comap mk ≤ (m.asIdeal.map mk).comap mk :=
       Ideal.comap_mono q.2
     exact hle.trans_eq (Ideal.comap_map_mk (h m le_rfl))
-  left_inv q := Subtype.ext (PrimeSpectrum.ext_iff.mpr (Ideal.comap_map_mk (h q.1 q.2)))
-  right_inv q := Subtype.ext (PrimeSpectrum.ext_iff.mpr
-    (Ideal.map_comap_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective q.1.asIdeal))
+  left_inv q := by
+    apply Subtype.ext
+    apply PrimeSpectrum.ext_iff.mpr
+    change (q.1.asIdeal.map (Ideal.Quotient.mk I)).comap (Ideal.Quotient.mk I) = q.1.asIdeal
+    exact Ideal.comap_map_mk (h q.1 q.2)
+  right_inv q := by
+    apply Subtype.ext
+    apply PrimeSpectrum.ext_iff.mpr
+    change (q.1.asIdeal.comap (Ideal.Quotient.mk I)).map (Ideal.Quotient.mk I) = q.1.asIdeal
+    exact Ideal.map_comap_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective q.1.asIdeal
   map_rel_iff' := by
     intro q r
     change q.1.asIdeal.map (Ideal.Quotient.mk I) ≤ r.1.asIdeal.map (Ideal.Quotient.mk I) ↔
