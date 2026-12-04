@@ -20,14 +20,14 @@ theorem power_count_le_ledger (X : List ℕ) {k : ℕ}
   by_contra hlt
   apply hnot
   split_ifs at hlt with h1 h2 h3 h4 h5 h6 h7
-  · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h1))
-  · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h2))
-  · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h3))
-  · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h4))
-  · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h5))
-  · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h6))
-  · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h7))
-  · exact pow_mul_dvd (by omega : 8 ≤ _) (Dvd.intro _ rfl)
+  · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h1))
+  · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h2))
+  · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h3))
+  · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h4))
+  · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h5))
+  · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h6))
+  · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h7))
+  · exact pow_mul_dvd (by clear * - hlt; omega : 8 ≤ _) (Dvd.intro _ rfl)
 
 theorem selected_threes_dvd {P B : Finset ℕ} {X Y : List ℕ} {N : ℕ}
     (state : St P X Y N) (hBP : B ⊆ P) (hBX : ∀ q ∈ B, q ∉ X)
@@ -61,6 +61,18 @@ theorem three_card_succ_le_ledger {P B : Finset ℕ} {X Y : List ℕ} {N : ℕ}
     Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 3) hd'
   exact hnot (hcancel.trans (selected_threes_dvd state hBP hBX hthree))
 
+private theorem residue_one_forces_large {r M : ℕ}
+    (hr : 2 ≤ r) (hmod : r % M = 1) : M + 1 ≤ r := by
+  have hlt : M < r := by
+    by_contra hn
+    have hle : r ≤ M := Nat.le_of_not_gt hn
+    rcases lt_or_eq_of_le hle with hsmall | heq
+    · have hr1 : r = 1 := by simpa only [Nat.mod_eq_of_lt hsmall] using hmod
+      exact (by decide : ¬ (2 : ℕ) ≤ 1) (hr1 ▸ hr)
+    · have h01 : (0 : ℕ) = 1 := by simpa only [heq, Nat.mod_self] using hmod
+      exact Nat.zero_ne_one h01
+  exact Nat.succ_le_of_lt hlt
+
 /-- A missing prefix seed reserves one capacity slot, or yields a distinguished large member. -/
 theorem reserved_three_budget {P B : Finset ℕ} {m : ℕ} {X Y : List ℕ} {N : ℕ}
     (C : Ctx P m) (state : St P X Y N)
@@ -74,13 +86,16 @@ theorem reserved_three_budget {P B : Finset ℕ} {m : ℕ} {X Y : List ℕ} {N :
   · have hrX : r ∉ X := by
       intro hin
       have htrue : (X.any fun p => p % 3 == 2 && p % 2097152 == 1) = true :=
-        List.any_eq_true.mpr ⟨r, hin, by simp [hr3, hrmod]⟩
-      simp [hnoSeed] at htrue
-    have hrdvd : 3 ∣ r + 1 := by omega
+        List.any_eq_true.mpr ⟨r, hin, by rw [hr3, hrmod]; decide⟩
+      rw [hnoSeed] at htrue
+      cases htrue
+    have hrdvd : 3 ∣ r + 1 := by
+      apply Nat.dvd_of_mod_eq_zero
+      rw [Nat.add_mod, hr3]
     by_cases hrB : r ∈ B
     · right
       have htwo := (C.hP r hrP).1.two_le
-      exact ⟨r, hrB, hr3, hrmod, by omega,
+      exact ⟨r, hrB, hr3, hrmod, residue_one_forces_large htwo hrmod,
         three_card_le_ledger C state hBP hBX hthree⟩
     · left
       have hsub : insert r B ⊆ P := by
@@ -121,3 +136,4 @@ theorem reserved_path_product {P B : Finset ℕ} {m w3 : ℕ}
 
 end SevenReservedTail
 
+#print axioms SevenReservedTail.reserved_path_product

@@ -1,0 +1,32 @@
+[Elab.async] [3.553285] ✅️ elaborating proof of SevenReservedTail.power_count_le_ledger
+  [Elab.definition.value] [3.544636] ✅️ SevenReservedTail.power_count_le_ledger
+    [Elab.step] [3.538838] ✅️ 
+          unfold ledgerLeft ledgerLeftA
+          by_contra hlt
+          apply hnot
+          split_ifs at hlt with h1 h2 h3 h4 h5 h6 h7
+          · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h1))
+          · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h2))
+          · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h3))
+          · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h4))
+          · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h5))
+          · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h6))
+          · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h7))
+          · exact pow_mul_dvd (by clear * - hlt; omega : 8 ≤ _) (Dvd.intro _ rfl)
+      [Elab.step] [3.521788] ✅️ 
+            unfold ledgerLeft ledgerLeftA
+            by_contra hlt
+            apply hnot
+            split_ifs at hlt with h1 h2 h3 h4 h5 h6 h7
+            · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h1))
+            · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h2))
+            · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h3))
+            · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h4))
+            · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h5))
+            · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h6))
+            · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h7))
+            · exact pow_mul_dvd (by clear * - hlt; omega : 8 ≤ _) (Dvd.intro _ rfl)
+        [Elab.step] [3.257983] ✅️ split_ifs at hlt with h1 h2 h3 h4 h5 h6 h7
+/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/bridge/SevenReservedTail.lean:95:6: error: No goals to be solved
+'SevenReservedTail.reserved_path_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[Elab.command] [4.706010] ✅️ #print axioms SevenReservedTail.reserved_path_product
