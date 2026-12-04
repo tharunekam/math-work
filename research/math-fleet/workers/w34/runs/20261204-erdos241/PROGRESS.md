@@ -4,9 +4,23 @@
 
 The full asymptotic target is still unproved. `ProofSkeleton.lean` contains one explicit `sorry` and is excluded from development checker requests. The worker remains `IN_PROGRESS`; `official_checked=false`. There is no submission PR, no upstream merge, and no `READY_FOR_PUBLISH` claim.
 
-## Verified development milestone
+## Latest clean development result: 55 modules, 380 declarations
 
-Latest passing source commit: `fac77e3b29c9f8c4c8a709d546b297b212020981`.
+[Run 47445704265](https://github.com/tharunekam/math-work/actions/runs/47445704265) completed successfully on 2026-12-04T23:27:58Z for exact source `ff236c248e8346265e4d7c42cffc19a2024584fd`. All 55 requested modules compiled with empty logs, all 380 named declarations passed the standard-axiom audit, and all 111 recorded commands exited zero: 55 compiles, 55 axiom checks, and the pinned definition-only upstream build. Every archived source hash matches the request and receipt; an independent source-token scan found zero `sorry`, `admit`, custom `axiom`, `unsafe` or `partial` tokens outside comments and strings in those 55 modules. The root skeleton is not one of them.
+
+The [original receipt](checks/run-47445704265/artifact/development-receipt.json), [339 original artifact text files](checks/run-47445704265/artifact/), and [GitHub artifact provenance](checks/run-47445704265/provenance.json) are preserved unchanged. Receipt SHA256: `bced171c3333c373630bc35334b96b09cef5e27589364d1fc231ea01d6f8daef`. ZIP SHA256: `78ab40f1dcae059bde9d05d71934bf1116185b936e15f69c856d4682cdc341bf`. Toolchain: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release); FormalConjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The allowed transitive axioms were only `propext`, `Classical.choice` and `Quot.sound`.
+
+Notable exact finite conclusions:
+
+- For an integer B3 set of size m≥6 and nonzero shift t, the ordered shifted sixth-energy satisfies E6(A,t) < (2−1/5000)m³ + 67m². The signed triple image S=A+A−A also satisfies |S \\ (S+t)| > m³/20000 − 73m²/4 + m.
+- In an odd-order finite abelian group, any B3 subset of cardinality at least two misses some group element in A+A−A. In any finite abelian group, the number of characters of order dividing two (including the principal character), times |A|, is at most the group order.
+- With A in a real interval [L,U] of positive length, the balanced nonzero sixth-energy and the four-positive/two-negative count have the respective explicit pair-kernel upper bounds with quadratic remainders 18m² and 28m². Their exact definitions and hypotheses are in W34DenseEnergy and W34FourTwoInterval.
+
+These are helper results, not the coefficient-one asymptotic for f(N,3). The worker remains IN_PROGRESS, official_checked=false, with one excluded placeholder and no upstream PR. The previous fully clean 114-declaration source and all intermediate partial/failed receipts remain preserved. The checkpoint descriptions following this section are historical; this section and STATE.latest_development_check give the current verified scope.
+
+## Earlier clean 114-declaration baseline
+
+Source commit for this earlier baseline: `fac77e3b29c9f8c4c8a709d546b297b212020981`.
 
 [Run 47418474784](https://github.com/tharunekam/math-work/actions/runs/47418474784) completed successfully on 2026-12-04 at 20:29:10 UTC. Its exact original [development receipt](checks/run-47418474784/artifact/development-receipt.json), [invocation records and logs](checks/run-47418474784/artifact/), and [artifact provenance](checks/run-47418474784/provenance.json) are preserved alongside this packet. The original [GitHub artifact](https://github.com/tharunekam/math-work/actions/runs/47418474784/artifacts/15884254421) contains the same 102 text members.
 
@@ -230,3 +244,12 @@ The following independently reviewed written results are outside the Lean checke
 - [RESEARCH_RECIPROCAL_MASK_ROOTS.md](RESEARCH_RECIPROCAL_MASK_ROOTS.md): Analytic bounds on reciprocal versus non-reciprocal roots of actual integer B3 mask polynomials. An exact gcd estimate does not control near-reflected microscopic roots or exclude the limiting process. Git blob `4c6d54f91d2ce8e1af3b4bb02f101157a1756f2a`; SHA256 `fe8a36602355b1acacf1fc84fd8235180482f77b1272849f692021e621a36dfd`.
 - [RESEARCH_PROJECTIVE_SIXTH_ESCAPE.md](RESEARCH_PROJECTIVE_SIXTH_ESCAPE.md): At the scalar threshold, the conditional stationary process obeys a phase-alignment identity for escaping sixth moments and a constraint on its pure cubic spectrum. This is a necessary limiting identity, not a strict density improvement. Git blob `06a1ea1f30134403c17bb213a715016d3aba8eaa`; SHA256 `6e6b8d275ee94aa550734bfe0a6f339f2c9bf2f1fd7eddbf40cde4d51f8d40d0`.
 - [RESEARCH_DENSE_SIX_SUM_BOUNDS.md](RESEARCH_DENSE_SIX_SUM_BOUNDS.md): Finite pair identities and interval-kernel bounds for ordered four-positive/two-negative and related dense six-sums. The note establishes a written inequality; the new Lean module targets bounded finite pieces and does not prove the root asymptotic. Git blob `a92050e4db9299d1c62ac2281359e6f951d15cd2`; SHA256 `ac248e30e99a1f07193d974539f65ea5d6fd5ea4b58bcdfe24fc2a3557170fd9`.
+
+## Clean 380-declaration receipt and four separate written results
+
+The complete 55-module request passed with no compiler or linter output in any compile log. All 380 declarations were audited on the same source commit. The exact finite theorems and original receipt are summarized above. The following independently reviewed written results remain outside that Lean receipt:
+
+- [RESEARCH_PRINCIPAL_SIXTH_EXHAUSTION.md](RESEARCH_PRINCIPAL_SIXTH_EXHAUSTION.md): Under the o(N) signed-core-hole hypothesis, the written proof gives a conditional sixth-moment exhaustion statement for the limiting process. It does not establish that hypothesis for all integer B3 sets. Git blob `7470b2a8d3f4e1823b1c0a76d95e25684de2d9a7`; SHA256 `b5648b961afef3c775e53be5bff7b1c8ade625a75f5dd63e2f2f2f32d8bb405e`.
+- [RESEARCH_CORE_HOLE_CONVERSE.md](RESEARCH_CORE_HOLE_CONVERSE.md): A lower bound on the core hole fraction β quantifies loss from scalar saturation, including a stronger exponent from interval mass of the scalar minimizer. No universally positive β is asserted. Git blob `05b4f2f91ce988f23f558ef76201eb798f1eba73`; SHA256 `34d3eeac95bfdb7f2ae97794afb0e56baea89fa69189ee94f8d5dbd1f5918d55`.
+- [RESEARCH_PAIR_COMPLEMENT_BALANCED_GAP.md](RESEARCH_PAIR_COMPLEMENT_BALANCED_GAP.md): A separate written pair-complement argument gives the density-free balanced ordered-six leading coefficient (6/7)(√53−5)<1.955. It is stronger than, and not part of, the Lean bound with coefficient 2−1/5000. Git blob `0e003a77a6d277d6eafae14c5b32c7beed0d89ac`; SHA256 `bdb864b307dfa18d92f456ed55907b6a821e6d8001c4226a3f613b46f233e1f0`.
+- [RESEARCH_UNCONDITIONAL_FOUR_TWO_GAP.md](RESEARCH_UNCONDITIONAL_FOUR_TWO_GAP.md): The written unconditional four-positive/two-negative estimate has leading coefficient 72/37 with an O(m²) correction. The Lean receipt verifies the separate finite interval-kernel inequality, not this leading-coefficient result. Git blob `b6b0f987bdd521c7d6b49cead8e1e64e81127652`; SHA256 `3c4a74ac35f7a0c4e773b6a3bd29a23827ff61adb1bf713d8181875cecc359b6`.
