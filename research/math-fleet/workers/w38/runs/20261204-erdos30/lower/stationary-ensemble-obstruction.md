@@ -36,6 +36,20 @@ The mean equals $(q+1)L/v=(3r/2)(1-1/v)\ge r$. Empty windows alone therefore con
 
 The order of points matters to higher moments even when every window is an actual consecutive interval in a stationary binary configuration. An argument for Singer windows that only uses the complete two-point law, stationarity, and fixed cardinality also applies to this construction and cannot establish the required eighth-moment bound. The remaining distinction is samplewise rigidity of every nonzero difference, or stronger algebraic properties of the Singer orbit. Erdős 30 and the uniform Singer moment estimate remain open here.
 
+## A fourth-order statistic separates the two models
+
+For a sampled set $D$, let $C_d$ count ordered pairs of marks with difference $d$, and set
+
+$$\Delta(D)=\sum_{d\ne0}(C_d-1)^2.$$
+
+Every sample has $q+1$ marks, so $\sum_{d\ne0}C_d=q(q+1)=v-1$. Expanding the squares gives $\Delta(D)=\sum_{d\ne0}C_d(C_d-1)$. This counts ordered pairs of distinct mark-pairs with the same nonzero displacement. It vanishes precisely when the sample has perfect differences. The common pair correlation fixes $\mathbb E[C_d]=1$ but leaves $\mathbb E[\Delta]$ free.
+
+For the line at infinity, all $q+1$ marks occupy one contiguous block. Both signs of each difference $1\le d\le q$ occur $q+1-d$ times. Its defect is therefore $2\sum_{j=1}^q j(j-1)=2q(q+1)(q-1)/3$. Rotating the block preserves this count. Since the line at infinity is chosen with probability $1/v$ and every other defect is nonnegative,
+
+$$\mathbb E[\Delta]\ge\frac{2q(q+1)(q-1)}{3v}.$$
+
+A uniform proof for actual Singer windows can use the samplewise equation $\Delta=0$ and its nonnegative summands. An ensemble covariance calculation alone cannot supply that equation.
+
 ## Exact diagnostics
 
 The accompanying Python program constructs the finite fields of orders 4, 16 and 64 by binary polynomial arithmetic, enumerates all projective lines, and checks every cyclic lag. It computes the entire line/window occupancy histogram for each case. The general proof above applies to the infinite family, independently of these finite checks. In the three diagnostic labelings no individual line was a perfect cyclic difference set, while every nonzero lag had its required ensemble count. This illustrates exactly where the transfer to individual Singer sets fails.

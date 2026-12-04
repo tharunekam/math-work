@@ -53,6 +53,8 @@ def enumerate_model(s, m, polynomial):
     all_lags = np.zeros(v, dtype=np.int64)
     window_hist = np.zeros(q+2, dtype=np.int64)
     samplewise_perfect = 0
+    total_defect = 0
+    infinity_defect = None
     for row in lines:
         coordinates = np.array(row, dtype=np.int64)
         block_hits = np.bincount(coordinates[coordinates<q*q]//H, minlength=q//m)
@@ -60,7 +62,12 @@ def enumerate_model(s, m, polynomial):
             empty_in_block[b] += n == 0
         lags = np.bincount(((coordinates[:,None]-coordinates[None,:])%v).ravel(), minlength=v)
         all_lags += lags
-        samplewise_perfect += bool(np.all(lags[1:]==1))
+        defect = int(np.sum((lags[1:] - 1)**2))
+        assert defect == int(np.sum(lags[1:] * (lags[1:] - 1)))
+        total_defect += defect
+        if row is lines[-1]:
+            infinity_defect = defect
+        samplewise_perfect += defect == 0
         marks = np.zeros(v, dtype=np.int64)
         marks[coordinates] = 1
         prefix = np.concatenate(([0], np.cumsum(np.concatenate((marks, marks[:L-1])))))
@@ -71,11 +78,14 @@ def enumerate_model(s, m, polynomial):
     assert int(window_hist[0]) >= (q//m)*(H-L+1)*q*(s-m)
     assert 16*s*int(window_hist[0]) >= v*v
     assert samplewise_perfect < v
+    assert infinity_defect == 2*q*(q+1)*(q-1)//3 and total_defect >= infinity_defect
     mu = Fraction((q+1)*L, v)
     moment = sum(int(n)*max(Fraction(0), mu-i)**8 for i,n in enumerate(window_hist))/(v*v)
     return {'s':s, 'q':q, 'v':v, 'm':m, 'block_length':H, 'window_length':L,
             'all_pair_lags_verified':v, 'samplewise_perfect_lines':samplewise_perfect,
             'minimum_empty_lines_per_grid':int(min(empty_in_block)),
+            'infinity_line_difference_defect':infinity_defect,
+            'mean_difference_defect':str(Fraction(total_defect,v)),
             'empty_line_window_pairs':int(window_hist[0]), 'total_line_window_pairs':v*v,
             'empty_probability':str(Fraction(int(window_hist[0]),v*v)),
             'negative_eighth_moment':str(moment)}
