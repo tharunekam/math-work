@@ -42,7 +42,11 @@ private theorem split (s : State) {xs : List State} (h : Every xs)
 '''
 def emit(trees,limit):
     lines=[HEADER,''];stats=[]; option='set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in'
-    for tree,tag in zip(trees,['a','b']):
+    root_tags = {'no281': 'a', 'with281': 'b'}
+    if len({tree.label for tree in trees}) != len(trees):
+        raise ValueError('Each root may occur only once')
+    for tree in trees:
+        tag = root_tags[tree.label]
         names={};decls=[];body=[];groups=[];branches=[]
         def sn(i):
             if i not in names:
