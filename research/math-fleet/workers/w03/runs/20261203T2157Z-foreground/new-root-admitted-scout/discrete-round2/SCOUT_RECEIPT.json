@@ -1,0 +1,60 @@
+{
+  "completed_at_utc": "2026-12-03T23:53:39.184420+00:00",
+  "decision": "No new target recommended.",
+  "deep_candidates": {
+    "mo-316985": {
+      "sha256_id": "102509c6f31a95d81f2cc6bdd721e0d3955aca1d54677ced9e559dca49ed5332",
+      "shard": 2,
+      "source_git_blob": "223cd962b244840165ddfd35e9311a562c0eaa44",
+      "source_sha256": "36a66f808830b301ff9330037abfef77b53a1c6b67f52514d98fe6442d0fbf64",
+      "exact_declaration": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      ∃ U : Fin ((n + 1).choose 2) → SquareMatrix n,\n        (∀ i, U i ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧\n        LinearIndependent ℂ U ∧\n        (∀ A : SquareMatrix n,\n          A.IsSymm ↔ A ∈ Submodule.span ℂ (Set.range U)) ∧\n        ∀ i j, i ≠ j → Matrix.trace (U i * (U j).conjTranspose) = 0",
+      "primary": "https://mathoverflow.net/questions/316985/existence-of-orthogonal-basis-of-symmetric-n-times-n-matrices-where-each-matr",
+      "decision": "Already occupied by full proofs.",
+      "argument": "For even n, one-factorize K_n and take Fourier phases on each perfect matching of n/2 pairs. Add a separate Fourier basis on the diagonal. The n+(n−1)n/2 symmetric unitary matrices are trace-orthogonal and span the required space. Odd n mixes one diagonal coordinate of norm one with paired coordinates of norm two; simply repeating those Fourier phases does not give an orthogonal basis. Existing root submission #161178 describes complete odd-dimensional constructions and records the contributors. Its actual head and batch #186869 both add proofs/mo-316985.lean.",
+      "earlier_root_proofs": [
+        161178,
+        186869
+      ]
+    },
+    "oeis-a350714": {
+      "sha256_id": "8f9c8384ddcee8fa44e05a1f8465e61b989d54c398f070aa712649f605e13468",
+      "shard": 2,
+      "source_git_blob": "2c36b5b66b4e58cbfd7569616f6e781e94e4a4c9",
+      "source_sha256": "2a41f74076c1bcf60fbd4c25a9e832eca06ec95c30ced73e7a505c6f20dc7bae",
+      "exact_declaration": "theorem main :\n    ∀ n : ℕ, ∃ m x y z : ℕ, 0 < m ∧ m ^ 12 * n = x ^ 4 + y ^ 3 + z ^ 2",
+      "primary": "https://oeis.org/A350714",
+      "decision": "No new complete argument established for general n.",
+      "argument": "Dividing by m^12 turns the request into a rational representation n=(x/m³)^4+(y/m⁴)^3+(z/m⁶)^2, with nonnegative summands. Conversely, take a common denominator divisible by all three rational denominators and scale by m³,m⁴,m⁶. Thus denominator clearing is exact. Setting x=0 leaves an elliptic-curve rational-point condition depending on n: z²=n−y³. It does not establish representations for all n. The original admitted statement demands every n; previous reduction #121089 splits n≤200 from n>200, and #123334 proves only the former. The source table for n≤10000 is also finite.",
+      "earlier_filing_paths": [
+        "reductions/oeis-a350714.R1.lean",
+        "proofs/oeis-a350714.R1.H1.lean"
+      ]
+    },
+    "OeisA109905.conjecture": {
+      "sha256_id": "31898ef291946c2c831de98e21190ee5000926361a5ad8f4e9e589c41937225a",
+      "shard": 2,
+      "source_git_blob": "ba96af04a89bd22baf89586a9ee897be832433f0",
+      "source_sha256": "6e1df45183e465625c06a44a614fc297dd467d523d4cb75e1c48964470de93d2",
+      "exact_declaration": "theorem conjecture :\n    ∃ n : ℕ, n > 0 ∧ a n = 0 ∧ n ∉ ({1, 6, 30, 54} : Finset ℕ)",
+      "primary": "https://oeis.org/A109905",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "decision": "No witness beyond known search bound and no proof of universal negation.",
+      "argument": "The target asks for a positive n outside {1,6,30,54} for which k(n−k)+1 fails to be prime at every 1≤k≤⌊n/2⌋. A single n with a finite verified certificate would settle the existential statement. The primary source reports no such further example through 10^9. The only exact search result was reduction #170534; a reduction does not supply that witness. No ownership or filing clearance was inferred.",
+      "earlier_filing_paths": [
+        "reductions/OeisA109905.conjecture.R1.lean"
+      ]
+    }
+  },
+  "recommended_candidates": [],
+  "live_canonical_snapshot": "f3272e95281e49acd9e41eb80d38ffab3575f33c",
+  "qualification": "No direct proof path was present for the three on the pinned canonical tree. Known root filings in MO316985 preclude reassignment. Public signed/pending site endpoints each returned HTTP 403; neither an empty queue nor public desk exclusivity was established.",
+  "evidence_files": {
+    "canonical-read.json": "6305b75f9dcafca1a6881899d42cb5034b598daa629af91e4502f9e2181765c7",
+    "file-evidence.json": "86f23d9b1750344c8f6f00d607f67c55fcc72c963e2527751aee1a78771a3560",
+    "fleet-and-search.json": "67318ba46b227fec87b3383955a0d7b60ae52b3008b029af46a7da90df7ef190",
+    "screen-counts.json": "0e2cc7938aed1328c1bfbb237103dffbdf0bfe8482708a02a20a7f4c16021395",
+    "site-filing-checks.json": "c5230e0020e6c430bfb5a0dcb4eb4f88b3678cc9fd3eea1efb4b032293de9267"
+  },
+  "claims": 0,
+  "remote_writes": 0
+}

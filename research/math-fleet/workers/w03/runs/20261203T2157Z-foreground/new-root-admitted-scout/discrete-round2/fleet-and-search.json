@@ -1,0 +1,118 @@
+{
+  "at_utc": "2026-12-03 23:53:11 UTC",
+  "guide": {
+    "repository": "tharunekam/math-work",
+    "ref": "main",
+    "path": "FLEET_SETUP.md",
+    "git_blob": "da9f68426f473db28d62a726780430e194762dc5"
+  },
+  "control": {
+    "repository": "tharunekam/math-work",
+    "branch": "math-fleet-control",
+    "git_blob": "3ee4cbc324549681cf9649d67c2d36161eb1aea4",
+    "revision": 1555,
+    "updated_at": "2026-12-03T23:43:33Z",
+    "by_id": {
+      "mo-316985": {
+        "assignment": null,
+        "target_record": null
+      },
+      "oeis-a350714": {
+        "assignment": null,
+        "target_record": null
+      },
+      "OeisA109905.conjecture": {
+        "assignment": null,
+        "target_record": null
+      }
+    }
+  },
+  "disposition": "No claim or publication. A missing fleet record by itself does not establish eligibility.",
+  "search": {
+    "all_custom": [
+      [
+        161178,
+        "mo-316985"
+      ],
+      [
+        121089,
+        "oeis-a350714.R1"
+      ],
+      [
+        106247,
+        "mo-316985.R1"
+      ],
+      [
+        123334,
+        "oeis-a350714.R1.H1"
+      ],
+      [
+        106277,
+        "mo-316985.R1.H1"
+      ],
+      [
+        186869,
+        "[batch] 2 files: mo-316985, mo-396186"
+      ],
+      [
+        33826,
+        "oeis-a350714"
+      ],
+      [
+        20165,
+        "mo-316985"
+      ]
+    ],
+    "all_formalconjectures": [
+      [
+        170534,
+        "OeisA109905.conjecture.R1"
+      ]
+    ],
+    "closed_all_three": [
+      [
+        33826,
+        "oeis-a350714"
+      ],
+      [
+        20165,
+        "mo-316985"
+      ]
+    ],
+    "open_all_three": [
+      [
+        170534,
+        "OeisA109905.conjecture.R1"
+      ],
+      [
+        161178,
+        "mo-316985"
+      ],
+      [
+        121089,
+        "oeis-a350714.R1"
+      ],
+      [
+        106247,
+        "mo-316985.R1"
+      ],
+      [
+        123334,
+        "oeis-a350714.R1.H1"
+      ],
+      [
+        106277,
+        "mo-316985.R1.H1"
+      ],
+      [
+        186869,
+        "[batch] 2 files: mo-316985, mo-396186"
+      ]
+    ],
+    "partially_merged_handling": "All-state and separately closed searches included batch bodies. The closed query returned only the two statement PRs. Original PR commits were separately checked by Git trees, including both paths in batch #186869. Search indexing may miss PRs; no eligibility inference from empty results."
+  },
+  "reduction_patch": {
+    "filename": "reductions/oeis-a350714.R1.lean",
+    "patch": "@@ -0,0 +1,22 @@\n+import OMAStatements.S_oeis_a350714\n+\n+-- Reduction oeis-a350714.R1 of A350714: 4-3-2 conjecture split at n = 200.\n+-- Credit: @gblacher2\n+\n+namespace OMA.R_oeis_a350714_R1\n+\n+/-- Finite range: every natural number n <= 200 satisfies m^12 * n = x^4 + y^3 + z^2 for some m > 0. -/\n+def H1 : Prop :=\n+  ∀ n : ℕ, n ≤ 200 → ∃ m x y z : ℕ, 0 < m ∧ m ^ 12 * n = x ^ 4 + y ^ 3 + z ^ 2\n+\n+/-- Open tail: every natural number n > 200 satisfies m^12 * n = x^4 + y^3 + z^2 for some m > 0. -/\n+def H2 : Prop :=\n+  ∀ n : ℕ, 200 < n → ∃ m x y z : ℕ, 0 < m ∧ m ^ 12 * n = x ^ 4 + y ^ 3 + z ^ 2\n+\n+theorem main : H1 → H2 → type_of% @OMA.S_oeis_a350714.main := by\n+  intro h1 h2 n\n+  rcases Nat.lt_or_ge 200 n with h | h\n+  · exact h2 n h\n+  · exact h1 n h\n+\n+end OMA.R_oeis_a350714_R1"
+  }
+}
