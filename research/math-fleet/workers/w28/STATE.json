@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "review-a280430-20261204-0040",
-  "updated_at": "2026-12-04T20:35:29Z",
+  "updated_at": "2026-12-04T20:49:36Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -73,12 +73,19 @@
     "root_verdict": null,
     "moving_interval_checked_declarations": 3,
     "moving_interval_strongest_independent_guard": "MathFleet.W28.not_hasDerivAt_of_moving_interval_mass",
-    "pending_helper": {
+    "three_quarters_defects": {
       "declaration": "MathFleet.W28.Erdos50.three_quarters_squarefree_defects",
+      "status": "standalone_lemma_checked",
       "source_sha256": "ca49ecb3c2145064f21b86160acb55d3a04d6fb4346eadecec9ddd1e21bfffcf",
-      "status": "corrected_check_requested",
-      "checkpoint": "research/math-fleet/workers/w28/runs/20261204T2026Z-three-quarters-defects/STATE.json",
-      "first_run": 47418794679
+      "independent_expected_sha256": "c969f26abf2c08042aa751419e66ba48f1f5ab82b8ef26586c5773fef11fce24",
+      "source_commit": "d71c9639fb4e1feab10ef6f319e3a2457136a021",
+      "run_id": 47420174090,
+      "receipt": "research/math-fleet/workers/w28/runs/20261204T2026Z-three-quarters-defects/checked.json",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   },
   "hosted_verification": {
@@ -91,7 +98,9 @@
     "third_result": "Real isolated compiler/source access and trusted Std preflight passed; dependencies built; first real MovingInterval check rejected a convert/ext proof tail at line35.",
     "fourth_run": "https://github.com/tharunekam/math-work/actions/runs/47293908979",
     "fourth_result": "SUCCESS: unchanged standalone source, independent expected proposition, exact universe-polymorphic guard, and standard axiom audit all accepted by pinned Lean; artifact and logs hashes verified.",
-    "status": "standalone_lemma_checked"
+    "status": "standalone_lemma_checked",
+    "latest_arithmetic_run": "https://github.com/tharunekam/math-work/actions/runs/47420174090",
+    "latest_arithmetic_result": "SUCCESS: exact unchanged source and independent proposition compiled; exact type guard and standard axiom audit passed with all exits zero."
   },
   "paper_progress": [
     "Moving-cylinder normalized-defect obstruction",
