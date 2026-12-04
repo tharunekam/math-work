@@ -1,6 +1,8 @@
 import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 import Mathlib.Combinatorics.SimpleGraph.Copy
 import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
@@ -44,22 +46,14 @@ theorem cycle_four_of_two_common {a b x y : V}
     fin_cases i <;> fin_cases j <;>
       first
       | exact absurd hij (by decide)
-      | simpa only [f, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] using hax
-      | simpa only [f, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] using hax.symm
-      | simpa only [f, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] using hbx
-      | simpa only [f, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] using hbx.symm
-      | simpa only [f, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] using hay
-      | simpa only [f, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] using hay.symm
-      | simpa only [f, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] using hby
-      | simpa only [f, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-          Matrix.cons_val_three, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] using hby.symm
+      | simpa [f] using hax
+      | simpa [f] using hax.symm
+      | simpa [f] using hbx
+      | simpa [f] using hbx.symm
+      | simpa [f] using hay
+      | simpa [f] using hay.symm
+      | simpa [f] using hby
+      | simpa [f] using hby.symm
   exact ⟨⟨⟨f, fun {i j} hij => hmap i j hij⟩, hinj⟩⟩
 
 /-- In a C₄-free graph a pair of distinct vertices has at most one common neighbor. -/
@@ -75,14 +69,16 @@ theorem commonNeighbors_subsingleton (hC4 : ¬ (cycleGraph 4).IsContained G)
   intro x hx y hy
   exact common_neighbor_unique G hC4 hab hx.1 hx.2 hy.1 hy.2
 
-variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
+variable [Fintype V] [DecidableRel G.Adj]
 
 /-- The finite codegree of distinct vertices is at most one. -/
 theorem card_commonNeighbors_le_one (hC4 : ¬ (cycleGraph 4).IsContained G)
     {a b : V} (hab : a ≠ b) : Fintype.card (G.commonNeighbors a b) ≤ 1 := by
-  letI : Subsingleton (G.commonNeighbors a b) :=
+  let : Subsingleton (G.commonNeighbors a b) :=
     ⟨fun x y => Subtype.ext (commonNeighbors_subsingleton G hC4 hab x.property y.property)⟩
   exact Fintype.card_le_one_iff_subsingleton.mpr inferInstance
+
+variable [DecidableEq V]
 
 /-- The two-step neighborhoods based at distinct neighbors of a fixed vertex,
 with the original vertex deleted, are pairwise disjoint. -/
@@ -96,8 +92,8 @@ theorem deleted_neighbor_sets_disjoint (hC4 : ¬ (cycleGraph 4).IsContained G)
   have hax' := (Finset.mem_erase.mp hax).2
   have hbx' := (Finset.mem_erase.mp hbx).2
   have heq : v = x := common_neighbor_unique G hC4 hab
-    (G.symm (G.mem_neighborFinset.mp ha)) (G.symm (G.mem_neighborFinset.mp hb))
-    (G.mem_neighborFinset.mp hax') (G.mem_neighborFinset.mp hbx')
+    ((G.mem_neighborFinset v a).mp ha).symm ((G.mem_neighborFinset v b).mp hb).symm
+    ((G.mem_neighborFinset a x).mp hax') ((G.mem_neighborFinset b x).mp hbx')
   exact (Finset.mem_erase.mp hax).1 heq.symm
 
 /-- At most `N-1` distinct nonreturning walks of length two start at a fixed
@@ -110,8 +106,8 @@ theorem neighbor_degree_capacity (hC4 : ¬ (cycleGraph 4).IsContained G) (v : V)
     rw [Finset.card_biUnion (deleted_neighbor_sets_disjoint G hC4 v)]
     apply Finset.sum_congr rfl
     intro u hu
-    rw [Finset.card_erase_of_mem (G.mem_neighborFinset.mpr
-      (G.symm (G.mem_neighborFinset.mp hu))), G.card_neighborFinset_eq_degree]
+    rw [Finset.card_erase_of_mem ((G.mem_neighborFinset u v).mpr
+      ((G.mem_neighborFinset v u).mp hu).symm), G.card_neighborFinset_eq_degree]
   rw [← hcard]
   calc
     _ ≤ (Finset.univ.erase v).card := by
@@ -120,6 +116,23 @@ theorem neighbor_degree_capacity (hC4 : ¬ (cycleGraph 4).IsContained G) (v : V)
       obtain ⟨u, hu, hxu⟩ := Finset.mem_biUnion.mp hx
       exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hxu).1, Finset.mem_univ x⟩
     _ = Fintype.card V - 1 := by simp
+
+/-- A minimum-degree lower bound leaves an explicit local budget for the
+degrees above that lower bound. -/
+theorem neighbor_degree_excess_capacity (hC4 : ¬ (cycleGraph 4).IsContained G)
+    (d : ℕ) (hd : 1 ≤ d) (hdeg : ∀ u, d ≤ G.degree u) (v : V) :
+    G.degree v * (d - 1) +
+      (∑ u ∈ G.neighborFinset v, (G.degree u - d)) ≤ Fintype.card V - 1 := by
+  calc
+    _ = ∑ u ∈ G.neighborFinset v, ((d - 1) + (G.degree u - d)) := by
+      rw [Finset.sum_add_distrib]
+      simp
+    _ = ∑ u ∈ G.neighborFinset v, (G.degree u - 1) := by
+      apply Finset.sum_congr rfl
+      intro u hu
+      have := hdeg u
+      omega
+    _ ≤ Fintype.card V - 1 := neighbor_degree_capacity G hC4 v
 
 /-- The degree-weighted global form of the two-path capacity bound. -/
 theorem sum_degree_pred_le (hC4 : ¬ (cycleGraph 4).IsContained G) :
@@ -157,3 +170,13 @@ theorem min_degree_moore_bound [Nonempty V]
   omega
 
 end W18Counting
+
+#print axioms W18Counting.cycle_four_of_two_common
+#print axioms W18Counting.common_neighbor_unique
+#print axioms W18Counting.commonNeighbors_subsingleton
+#print axioms W18Counting.card_commonNeighbors_le_one
+#print axioms W18Counting.deleted_neighbor_sets_disjoint
+#print axioms W18Counting.neighbor_degree_capacity
+#print axioms W18Counting.neighbor_degree_excess_capacity
+#print axioms W18Counting.sum_degree_pred_le
+#print axioms W18Counting.min_degree_moore_bound
