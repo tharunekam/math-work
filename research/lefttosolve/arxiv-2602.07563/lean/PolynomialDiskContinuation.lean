@@ -98,6 +98,7 @@ theorem unit_interval {a b : ℝ} (hab : a ≤ b) (P : Icc a b → Polynomial �
     (hb : ∀ t w, ‖w‖ = 1 → (P t).eval w ≠ 0)
     (h₀ : ∀ z, ‖z‖ ≤ 1 → (P ⟨a,le_rfl,hab⟩).eval z ≠ 0) :
     ∀ t z, ‖z‖ ≤ 1 → (P t).eval z ≠ 0 := by
+  letI : PreconnectedSpace (Icc a b) := Subtype.preconnectedSpace isPreconnected_Icc
   have h := polynomial (c:=0) (R:=1) zero_lt_one P hc
     (fun t w hw => hb t w (by simpa [Metric.mem_sphere] using hw))
     ⟨a,le_rfl,hab⟩ (fun z hz => h₀ z (by simpa [Metric.mem_closedBall] using hz))
