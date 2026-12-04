@@ -17,14 +17,6 @@
   },
   "events": [
     {
-      "at": "2026-12-03T22:06:08.188666Z",
-      "op": "acquire",
-      "revision": 1473,
-      "run_id": "w07-993f2fea-20261203T2156Z-finish-publish",
-      "target": null,
-      "worker": "w07"
-    },
-    {
       "at": "2026-12-03T22:08:45Z",
       "op": "take",
       "revision": 1474,
@@ -815,9 +807,17 @@
       "run_id": "w01-20261203-2316-resume",
       "target": "mo-364725",
       "worker": "w01"
+    },
+    {
+      "at": "2026-12-04T00:05:23Z",
+      "op": "record",
+      "revision": 1573,
+      "run_id": "w03-764add3cd876-20261203T2157-foreground",
+      "target": "mo-474969",
+      "worker": "w03"
     }
   ],
-  "revision": 1572,
+  "revision": 1573,
   "schema_version": 1,
   "targets": {
     "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1": {
@@ -4086,22 +4086,29 @@
             "sorry_ax": false,
             "statement_guard": true
           },
-          "latest_research_handoff": {
-            "commit": "97fd1b808d68a5af97688e37bbe4b7c8a34f45d6",
-            "full_problem_solved": false,
-            "public_lease_released": true,
-            "public_note": 1103798,
-            "target": "Erdos30.erdos_30"
-          },
-          "next_action": "Reconcile and fast-forward the existing clean-base proposal branch through working authenticated Git transport, then normal independent proposal and statement admission. The complete proof is preserved. Root is continuing another otherwise-unowned whole proof while publication is blocked.",
+          "latest_research_handoff": "https://github.com/tharunekam/math-work/tree/d77715bd20c6b5e1c01c9419833882c50a0213e3/research/math-fleet/workers/w03/runs/20261203T2157Z-foreground",
+          "next_action": "Complete same-branch community proposal PR after reconciling the failed browser attempt; retain three-review/48-hour admission gates and exact proof/statement checker sequence. Do not treat this proposed-source standalone proof as an accepted catalog result.",
           "proposal": {
+            "blob_sha": "9bfd340fae10eb604d805fb451a63544a02d019d",
+            "branch": "math-fleet/proposal/mo-474969-924dd6484693",
             "branch_exists": true,
             "branch_head": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+            "browser_submission": {
+              "editor_refreshed_to_verified_fork_head": true,
+              "interface": "Brave VS Code GitHub Pull Requests",
+              "local_stale_draft_cleared": true,
+              "result": "Network error: Network request failed"
+            },
             "catalog_admitted": false,
             "checked_base": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
             "checker_exit_code": 0,
             "checkpoint_sha256": "b0ea11b6d9b42f3ecb7aa9ca1e01f3f03e3f0031b24793dbf385ed8d9bd5133f",
             "fork": "tharunekam/open-math-agents",
+            "head_sha": "2ea73a535e788be127010bbda053f92f0182dd10",
+            "last_all_state_pr_lookup": {
+              "at": "2026-12-03T23:58:27Z",
+              "results": []
+            },
             "latest_publication_update_commit": "3c4869d4a50ca2619be459228654d343caf806fe",
             "latest_publication_update_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/PUBLICATION_UPDATE_2239.json",
             "live_site_api": "Verified live at22:05UTC; accepts only Lean files and cannot transport proposal JSON or bypass catalog admission.",
@@ -4110,8 +4117,12 @@
             "prepared_head_branch": "math-fleet/proposal/mo-474969-924dd6484693",
             "publication_result": "GitHub.dev created the prescribed proposal branch from pinned canonical37eb905; exact remote ref confirmed. Editor text matches validated1669bytes. Commit and Push reported Unable to commit at22:32:02.198Z; one new create_file request on existing branch timed out. Exact remote head remains clean base and all-state PR count0. No proposal commit or PR exists.",
             "receipt_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/publication/OBSERVATIONS.json",
+            "ref_readback_verified": true,
+            "repository": "tharunekam/open-math-agents",
+            "scope": "Community problem admission proposal, not a proof submission",
             "sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
             "upstream": "lefttosolve2/open-math-agents:main",
+            "upstream_merge": null,
             "upstream_pr": null,
             "worker_packet_commit": "f8c48f00f8a2bf987d57770f508fb36366f513ee"
           },
@@ -4120,7 +4131,7 @@
         },
         "owner": "w03",
         "stage": "research",
-        "updated_at": "2026-12-03T22:40:06Z"
+        "updated_at": "2026-12-04T00:05:23Z"
       }
     },
     "mo-485909": {
@@ -8104,7 +8115,7 @@
       }
     }
   },
-  "updated_at": "2026-12-04T00:05:00Z",
+  "updated_at": "2026-12-04T00:05:23Z",
   "upstream_repository": "lefttosolve2/open-math-agents",
   "workers": {
     "w01": {
