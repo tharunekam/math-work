@@ -68,7 +68,7 @@ theorem newScan (b : Bool) (h : Height) {t : Tree} (ne : t ≠ []) :
   | nil => contradiction
   | cons g gs =>
     obtain ⟨⟨r,rs⟩,bs⟩ := g
-    cases h <;> simp [insert,openingRest,physicalTree,physicalGroup,physicalBlock,branch,Kids.items,
+    cases h <;> simp [W19SharedHeightGraft.insert,openingRest,physicalTree,physicalGroup,physicalBlock,branch,Kids.items,
       scan,HeaderReader.reads,val,List.append_assoc]
 
 theorem projectedWithin (h : Height) (b : Bool) {t : Tree} {X : List ℕ}

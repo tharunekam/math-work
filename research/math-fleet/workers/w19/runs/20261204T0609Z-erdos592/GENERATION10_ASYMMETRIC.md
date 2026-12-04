@@ -1,0 +1,7 @@
+# Generation 10: asymmetric opening graft candidate
+
+The generation-9 hosted check 47369451797 genuinely failed: ambiguous `insert` in the simp list of newScan. The downloaded artifact 15857194144 contains exactly these diagnostics. The new draft qualifies the constant. No claim of a passed check yet.
+
+New mathematical construction: the common first physical round can insert at different heights at the three owners. The subsequent chronology only sees the three additional .both leaf masks, so the checked common-round and rebase lemmas apply verbatim. The first old mark's peak is the maximum of the insertion height and all later boundary heights before that mark. The new scan_peak and projectedPeak formalize that fact. The original flat 12321/1111 seed begins B's true reader in the first group and its false reader in the second group. Inserting at h in A and B, but at 3 in C, gives h::12321 / 3::1111 for h=1,2,3. The new shared opening then admits ANY common prefix. This is an unbounded family, including residual row 1039 (11232131111), rather than a count of generic proof completion. Native verification is pending. The exact target remains unresolved.
+
+Next: inspect the hosted result, repair if necessary, count distinct newly covered residual rows from the current inventory, and seek additional asymmetric openings on other certified seeds. Do not count the candidate until a successful compiler receipt.
