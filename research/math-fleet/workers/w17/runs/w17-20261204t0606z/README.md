@@ -8,13 +8,17 @@ Worker branch: `research/math-fleet/w17`.
 Status: **IN_PROGRESS; full target unproved, one sorry, NOT_READY for publication.**
 This leaf concerns a 16-vertex weighted Vega graph. It is not the full Erdős 128 prize problem.
 
-No upstream PR was created for this target. The exact proof path was absent on upstream main, and exact-ID PR search returned no results in the latest read-only audit on 2026-12-04T07:09:44Z. These observations do not replace a fresh pre-publication audit.
+No upstream PR was created for this target. The exact proof path was absent on upstream main, and exact-ID PR search returned no results in the latest read-only audit on 2026-12-04T08:31Z. These observations do not replace a fresh pre-publication audit.
 
-## Latest verified milestone: 268 distinct declarations across two runs
+## Latest verified milestone: 270 distinct declarations across three runs
+
+[Run 47301668607](https://github.com/tharunekam/math-work/actions/runs/47301668607) / job 144934463353 verified the two declarations `shift_mask_energy` and `H1_of_residual` at commit `2825e63ef45d805ee2e691d0d99355be1fa0aa2f`. One `lake env lean` command exited zero with empty stderr, no timeout, and only the three permitted axioms. This proves `Residual → H1` for a definition copied byte-for-byte from upstream, not `Residual`. The worker proof at `proofs/` now imports the actual canonical reduction and confines its single remaining placeholder to the residual case: some weighted degree exceeds 13601/40000, all weights are below 17/80, and every induced cycle violates the verified concentration bound. There is no official full-target receipt or submission. Source and exact logs are in `verification/receipts/47301668607/` (checked source: `helpers/CanonicalResidual.lean`).
+
+## Verified five-cycle theorem
 
 [Run 47300029257](https://github.com/tharunekam/math-work/actions/runs/47300029257), job 144930426280, verified all 78 declarations of the self-contained five-cycle file at commit `11eac847182df63690db231054ef3df7daa78fd2`. Source SHA-256: `d05fc54116abb91bbe950c7bc888898cc26dd0e9c98196cfb3c44f5731337086`. The command exited zero, stderr empty, no timeout; all reported axioms are approved. The theorem `MathFleetC5Incidence.near_cycle_sparse_mask` covers a finite triangle-free graph with an induced C5, independent-set mass at most 2/5, and 13e+6tau<=2/5 (e is bad mass, tau is twin mass outside the literal cycle). It returns a feasible mask and one pivot with ordered energy at most 1/25. The complete proof, including mass clipping, ten-witness averaging, energy estimates and graph integration, passed. These 78 names are distinct from the prior 190. This is not official acceptance of the unrestricted target.
 
-The research checker now tests the conditional statement that the exact upstream H1 follows from the residual domain. That check does not prove the residual premise. The target remains IN_PROGRESS, one sorry, no PR.
+The subsequent conditional check above passed. The residual premise is still unproved. The target remains IN_PROGRESS, one sorry, no PR.
 
 ## Verified 190-declaration scope
 
