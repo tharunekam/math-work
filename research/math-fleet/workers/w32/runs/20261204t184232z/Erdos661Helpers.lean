@@ -4755,7 +4755,7 @@ def representedNatUpTo (X : ℕ) : Finset ℕ :=
 
 @[simp] lemma mem_representedNatUpTo {s X : ℕ} :
     s ∈ representedNatUpTo X ↔ s ≤ X ∧ ∃ x y : ℕ, s = x ^ 2 + y ^ 2 := by
-  simp [representedNatUpTo, Nat.lt_succ_iff]
+  simp [representedNatUpTo]
 
 lemma dvd_integerSquaredDelta_of_dvd_origin_and_coords (M : ℤ) (a b : ℤ × ℤ)
     (ha : M ∣ a.1 ^ 2 + a.2 ^ 2) (hbx : M ∣ b.1) (hby : M ∣ b.2) :

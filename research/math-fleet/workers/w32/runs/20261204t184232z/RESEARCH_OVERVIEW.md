@@ -161,6 +161,10 @@ The dense large-color construction reaches the sharp residue-saving exponent log
 
 The proposed five-declaration extension proves that an integral quotient of two represented sums of squares is again represented. It applies that fact to the complete actual Euclidean distance set when the larger-color norms and smaller-color coordinates satisfy the indicated divisibility, bounding the palette by one ordinary represented-integer counting function. No analytic theorem or asymptotic is assumed by that finite lemma.
 
+## Dense balanced Gaussian masks: a uniform lower bound
+
+For two arbitrary positive-density masks in a square Gaussian lattice, a two-color sieve gives an actual classical-order distance lower bound, with constants depending only on the density. Unlike the fixed-period results, neither mask needs to be periodic or have bounded complexity. Independently translating the two parallel meshes is also covered. The construction for unequal sizes avoids this hypothesis by letting the smaller density vanish. A separate zero-palette inverse result identifies common Gaussian ideal cosets for near-extremal split-modulus masks. Run 22 kernel-checked the finite divisibility proof but reported one unused simplifier argument; its successor removes exactly that argument.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.

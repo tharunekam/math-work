@@ -1,0 +1,1 @@
+The Lean kernel compiled all 273 declarations at c195b396965feef8584cac6085184d6afd663045 with allowed axioms and exit zero; the source failed the worker's zero-warning requirement because Nat.lt_succ_iff was unused in mem_representedNatUpTo. One argument has been removed in the successor. The full planar conjecture was not checked.
