@@ -68,7 +68,11 @@ theorem measurableUnique (F : Set (Finset (Edge R C))) (w : R → C → ℝ) (s 
   have h (t : Finset (Edge R C)) : MeasurableSet {x | best F w x t → t=s} := by
     by_cases e : t=s
     · simp [e]
-    · simpa [e] using (measurableBest F w t).compl
+    · have he : {x | best F w x t → t=s} = {x | best F w x t}ᶜ := by
+        ext x
+        simp [e]
+      rw [he]
+      exact (measurableBest F w t).compl
   change MeasurableSet ({x | best F w x s} ∩ {x | ∀ t, best F w x t → t=s})
   exact (measurableBest F w s).inter (by simp_rw [Set.setOf_forall]; exact MeasurableSet.iInter h)
 

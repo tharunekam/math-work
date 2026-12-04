@@ -90,4 +90,42 @@ theorem exactRead (F : Set (Finset (Edge R C))) (w : R → C → ℝ) (hw : ∀ 
     change readValue F w z d D x = readValue _ w z d D y
     simp [readValue,hx,hy₀]
 
+/-- The quantitative ghost expansion applied to the physical matching
+statistic, after division by its fixed ordinary-board exponential bound. -/
+theorem matchingExpansion (F : Set (Finset (Edge R C))) (w : R → C → ℝ)
+    (hw : ∀ r c, 0 ≤ w r c) (base : Finset (Edge R C)) (hbase : base ∈ F)
+    (hn : enabled (∅ : Set C) base) (q B : ℝ) (hq : 0 ≤ q) (hq₁ : q ≤ 1) (hB : 0 ≤ B)
+    (hp : amount w (fun _ => 0) base ≤ q*B) (h : ℝ) (hh : 0 < h) (z : ℂ) (d : ℕ) :
+    let D := Real.exp ((max z.re 0*q)*B)
+    let Y := readValue F w z d D
+    let V := fun (S : Finset C) (v : S → ℝ) =>
+      readValue (F ∩ {s | enabled (S : Set C) s}) w z d D (fill S B v)
+    ‖(h^d)⁻¹ • (∫ x, Y x ∂law C h) -
+       ∑ S ∈ (Finset.univ : Finset C).powersetCard d, ∫ v in cube (↥S) B, V S v‖ ≤
+      h* B^(d+1) * ((Fintype.card C : ℝ) * ((Fintype.card C).choose d : ℝ) +
+        ((Fintype.card C).choose (d+1) : ℝ)) := by
+  classical
+  let D := Real.exp ((max z.re 0*q)*B)
+  have every (S : Set C) (x : C → ℝ) :=
+    feasibleEvery F w base hbase hn (q*B) hp S x
+  have feasible (x : C → ℝ) : ∃ t ∈ F, amount w x t ≤ q*B := by
+    obtain ⟨t,ht,hp'⟩ := every univ x
+    exact ⟨t,ht.1,hp'⟩
+  have feasibleB (x : C → ℝ) : ∃ t ∈ F, amount w x t ≤ B := by
+    obtain ⟨t,ht,hp'⟩ := feasible x
+    exact ⟨t,ht,hp'.trans (by nlinarith)⟩
+  apply WastlundGhostLimit.expansion hh hB d (readValue F w z d D)
+    (measurableRead F w z d D) (readBound F w hw q B hq hB feasible z d)
+  · intro S
+    exact (measurableRead _ w z d D).comp (measurableFill S B)
+  · intro S v _
+    exact readBound _ w hw q B hq hB (every (S : Set C)) z d _
+  · intro x hsmall
+    by_cases hx : ∀ c, 0 ≤ x c
+    · simp only [readValue,if_pos hx]
+      rw [noCheap hw hx B (feasibleB x) z d hsmall,smul_zero]
+    · simp [readValue,hx]
+  · intro S _ x hS
+    exact exactRead F w hw B hB feasibleB z d D S x hS
+
 end WastlundGhostStatisticLimit

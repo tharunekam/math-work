@@ -45,21 +45,26 @@ theorem nestedTemplate [Fintype K] [Fintype L] (hcard : Fintype.card L = Fintype
 def splitUsed (old : K ↪ R ⊕ C) :
     K ≃ {r : R // Sum.inl r ∈ range old} ⊕ {c : C // Sum.inr c ∈ range old} := by
   classical
-  let f (i : K) : {r : R // Sum.inl r ∈ range old} ⊕ {c : C // Sum.inr c ∈ range old} :=
-    match h : old i with
-    | Sum.inl r => .inl ⟨r,⟨i,h⟩⟩
-    | Sum.inr c => .inr ⟨c,⟨i,h⟩⟩
-  let g : ({r : R // Sum.inl r ∈ range old} ⊕ {c : C // Sum.inr c ∈ range old}) → R ⊕ C :=
-    Sum.elim (fun r => Sum.inl r.val) (fun c => Sum.inr c.val)
-  have gf (i : K) : g (f i) = old i := by
-    cases h : old i <;> simp [f,g,h]
-  apply Equiv.ofBijective f
-  constructor
-  · intro i j h
-    exact old.injective ((gf i).symm.trans ((congrArg g h).trans (gf j)))
-  · rintro (⟨r,⟨i,hi⟩⟩ | ⟨c,⟨i,hi⟩⟩)
-    · exact ⟨i,by simp [f,hi]⟩
-    · exact ⟨i,by simp [f,hi]⟩
+  let G : ({r : R // Sum.inl r ∈ range old} ⊕ {c : C // Sum.inr c ∈ range old}) → range old :=
+    Sum.elim (fun r => ⟨Sum.inl r.val,r.property⟩) (fun c => ⟨Sum.inr c.val,c.property⟩)
+  have hG : Function.Bijective G := by
+    constructor
+    · intro x y h
+      have hv := congrArg Subtype.val h
+      cases x with
+      | inl r =>
+        cases y with
+        | inl s => exact congrArg Sum.inl (Subtype.ext (Sum.inl.inj hv))
+        | inr c => cases hv
+      | inr c =>
+        cases y with
+        | inl s => cases hv
+        | inr d => exact congrArg Sum.inr (Subtype.ext (Sum.inr.inj hv))
+    · rintro ⟨v,hv⟩
+      cases v with
+      | inl r => exact ⟨Sum.inl ⟨r,hv⟩,rfl⟩
+      | inr c => exact ⟨Sum.inr ⟨c,hv⟩,rfl⟩
+  exact (Equiv.ofInjective old old.injective).trans (Equiv.ofBijective G hG).symm
 
 theorem outsideCount [Fintype K] [Fintype R] [Fintype C] (old : K ↪ R ⊕ C)
     (hfit : Fintype.card K ≤ Fintype.card R) :
