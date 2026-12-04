@@ -3,7 +3,7 @@
   "worker": "w42",
   "worker_branch": "research/math-fleet/w42",
   "run_id": "math04-review-20261204",
-  "updated_at": "2026-12-04T21:12:46Z",
+  "updated_at": "2026-12-04T21:18:26Z",
   "status": "IN_PROGRESS",
   "scope": "Complete and publish the three outstanding Green14 gap-112 cases; preserve the checked reduction route and immutable official verification evidence.",
   "exact_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
@@ -166,8 +166,8 @@
     "wave1": {
       "id": 47422259524,
       "name": "Recheck six Green14 subcase proofs on the reduction phase",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "run_number": 1,
       "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47422259524/jobs",
       "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47422259524/logs",
@@ -186,8 +186,8 @@
     "reductions_current": {
       "id": 47424781624,
       "name": "Recheck Green14 reductions on the current canonical base",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "run_number": 1,
       "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47424781624/jobs",
       "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47424781624/logs",
@@ -244,7 +244,8 @@
       "base": "2f1e33cebcccfdc79bbf35b8d2027ca6b16aaaf6",
       "tree": "0af77394ea4d67c46c1cb5c2f69548521c128946"
     },
-    "current_base_verification": "requested with unchanged sources, all 16 official input blobs identical"
+    "current_base_verification": "official_checked",
+    "current_base_receipt_dir": "research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-current-recheck/official-results/47424781624"
   },
   "h2_optimized_candidate": {
     "stage": "fresh official checker requested",
@@ -271,7 +272,10 @@
     "manifest": "research/math-fleet/workers/w42/runs/green14-publication-20261204/performance/h3-h4/summary.json",
     "h3": {
       "sha256": "eef06202c6cb6e70509f0969daee37bfbf9e51c9d9e6972c33b6f2d704fd358b",
-      "bytes": 452417
+      "bytes": 452417,
+      "stage": "fresh official checker requested",
+      "head": "8dc595d182297d87a7df06d58dfd3827eef749a4",
+      "branch": "batch/w42-green14-h3-optimized-20261204"
     },
     "h4": {
       "sha256": "15acac84771bb75407ad883b31999075590e5cc3ea917e860bbb382d9c87e3c2",
@@ -298,8 +302,8 @@
     "deployment_note": "Repository merged; a separately installed publisher copy must be refreshed by its host. Direct publication work continues here."
   },
   "wave1_fallback": {
-    "stage": "fresh kernel verification requested",
-    "official_checked": false,
+    "stage": "all six proofs and three reductions official_checked",
+    "official_checked": true,
     "repository": "tharunekam/open-math-agents",
     "branch": "batch/w42-green14-recovery-wave1-20261204",
     "head": "3f64df3f05e41fac24296862595699c33f71c54b",
@@ -368,6 +372,7 @@
       11177,
       11178,
       11179,
+      11180,
       11181,
       11186
     ],
@@ -375,6 +380,7 @@
       "11177": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave1-recheck/official-results/47422259524/11177",
       "11178": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave1-recheck/official-results/47422259524/11178",
       "11179": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave1-recheck/official-results/47422259524/11179",
+      "11180": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave1-recheck/official-results/47422259524/11180",
       "11181": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave1-recheck/official-results/47422259524/11181",
       "11186": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave1-recheck/official-results/47422259524/11186"
     },
@@ -385,7 +391,8 @@
       11181,
       11186
     ],
-    "publication_route": "Existing specialized 73-file dependency-retry manifest; nested markers preserve evidence and are not generic worker discovery."
+    "publication_route": "Existing specialized 73-file dependency-retry manifest; nested markers preserve evidence and are not generic worker discovery.",
+    "aggregate_review": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave1-recheck/audit/index.json"
   },
   "wave2_plan": {
     "stage": "prepared and exact lint checked; fresh kernel run pending",
@@ -397,5 +404,19 @@
       "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean"
     ],
     "upstream_filing": false
+  },
+  "checked_H2_reduction_chain": {
+    "stage": "official_checked as one reduction plus all four exact child proofs",
+    "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
+    "reduction": 11232,
+    "child_proofs": [
+      11177,
+      11178,
+      11179,
+      11180
+    ],
+    "positive_complete_proof_chain": true,
+    "upstream_landed": false,
+    "monolithic_candidate_accepted": false
   }
 }
