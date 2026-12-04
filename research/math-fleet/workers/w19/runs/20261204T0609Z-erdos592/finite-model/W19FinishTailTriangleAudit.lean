@@ -1,0 +1,3 @@
+import W19FinishTailTriangle
+#print axioms W19FinishTailTriangle.certificate
+#print axioms W19FinishTailTriangle.triangle

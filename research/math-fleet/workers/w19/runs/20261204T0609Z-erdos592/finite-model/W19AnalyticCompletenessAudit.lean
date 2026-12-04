@@ -1,0 +1,5 @@
+import W19AnalyticCompleteness
+#print axioms W19AnalyticCompleteness.adjacent
+#print axioms W19AnalyticCompleteness.dominating
+#print axioms W19AnalyticCompleteness.flatThree
+#print axioms W19AnalyticCompleteness.flatThreeEntry
