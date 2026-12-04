@@ -52,3 +52,161 @@ end Erdos1052.W36
 
 #print axioms Erdos1052.W36.sum_unitaryDivisors_eq_sum_proper_add_self
 #print axioms Erdos1052.W36.isUnitaryPerfect_iff_sum_unitaryDivisors
+
+namespace Erdos1052.W36
+
+theorem div_div_of_mem_unitaryDivisors {n d : ℕ} (hd : d ∈ unitaryDivisors n) :
+    n / (n / d) = d := by
+  obtain ⟨hdvd, hn0, _⟩ := mem_unitaryDivisors.mp hd
+  exact Nat.div_div_self hdvd hn0
+
+theorem div_mem_unitaryDivisors {n d : ℕ} (hd : d ∈ unitaryDivisors n) :
+    n / d ∈ unitaryDivisors n := by
+  obtain ⟨hdvd, hn0, hcop⟩ := mem_unitaryDivisors.mp hd
+  refine mem_unitaryDivisors.mpr ⟨Nat.div_dvd_of_dvd hdvd, hn0, ?_⟩
+  simpa [Nat.div_div_self hdvd hn0] using hcop.symm
+
+theorem image_div_unitaryDivisors (n : ℕ) :
+    (unitaryDivisors n).image (fun d => n / d) = unitaryDivisors n := by
+  ext d
+  constructor
+  · rintro hd
+    obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hd
+    exact div_mem_unitaryDivisors he
+  · intro hd
+    exact Finset.mem_image.mpr
+      ⟨n / d, div_mem_unitaryDivisors hd, div_div_of_mem_unitaryDivisors hd⟩
+
+theorem sum_div_unitaryDivisors (n : ℕ) :
+    ∑ d ∈ unitaryDivisors n, n / d = ∑ d ∈ unitaryDivisors n, d := by
+  have hinj : Set.InjOn (fun d => n / d) (unitaryDivisors n) := by
+    intro d hd e he hde
+    have h := congrArg (fun x => n / x) hde
+    simpa [div_div_of_mem_unitaryDivisors hd, div_div_of_mem_unitaryDivisors he] using h
+  have h := Finset.sum_image (f := fun d : ℕ => d) hinj
+  rw [image_div_unitaryDivisors] at h
+  exact h.symm
+
+theorem coprime_mul_div_mul_iff {a b d e : ℕ} (hab : a.Coprime b)
+    (hd : d ∣ a) (he : e ∣ b) :
+    (d * e).Coprime ((a * b) / (d * e)) ↔
+      d.Coprime (a / d) ∧ e.Coprime (b / e) := by
+  have hcross₁ : d.Coprime (b / e) :=
+    (hab.coprime_dvd_left hd).coprime_dvd_right (Nat.div_dvd_of_dvd he)
+  have hcross₂ : e.Coprime (a / d) :=
+    (hab.symm.coprime_dvd_left he).coprime_dvd_right (Nat.div_dvd_of_dvd hd)
+  rw [← Nat.div_mul_div_comm hd he]
+  rw [Nat.coprime_mul_iff_left, Nat.coprime_mul_iff_right, Nat.coprime_mul_iff_right]
+  constructor
+  · intro h
+    exact ⟨h.1.1, h.2.2⟩
+  · intro h
+    exact ⟨⟨h.1, hcross₁⟩, ⟨hcross₂, h.2⟩⟩
+
+open scoped Pointwise in
+theorem unitaryDivisors_mul {a b : ℕ} (hab : a.Coprime b) :
+    unitaryDivisors (a * b) =
+      (unitaryDivisors a ×ˢ unitaryDivisors b).image (fun p => p.1 * p.2) := by
+  ext k
+  constructor
+  · intro hk
+    have hkmem : k ∈ (a.divisors ×ˢ b.divisors).image (fun p => p.1 * p.2) := by
+      rw [← Finset.mul_def, ← Nat.divisors_mul]
+      exact (Finset.mem_filter.mp hk).1
+    obtain ⟨⟨d, e⟩, hde, rfl⟩ := Finset.mem_image.mp hkmem
+    obtain ⟨hd, he⟩ := Finset.mem_product.mp hde
+    have hc := (coprime_mul_div_mul_iff hab (Nat.mem_divisors.mp hd).1
+      (Nat.mem_divisors.mp he).1).mp (Finset.mem_filter.mp hk).2
+    exact Finset.mem_image.mpr ⟨(d, e), Finset.mem_product.mpr
+      ⟨Finset.mem_filter.mpr ⟨hd, hc.1⟩, Finset.mem_filter.mpr ⟨he, hc.2⟩⟩, rfl⟩
+  · intro hk
+    obtain ⟨⟨d, e⟩, hde, rfl⟩ := Finset.mem_image.mp hk
+    obtain ⟨hd, he⟩ := Finset.mem_product.mp hde
+    obtain ⟨hdvd, ha0, hdcop⟩ := mem_unitaryDivisors.mp hd
+    obtain ⟨hevd, hb0, hecop⟩ := mem_unitaryDivisors.mp he
+    exact mem_unitaryDivisors.mpr ⟨Nat.mul_dvd_mul hdvd hevd,
+      mul_ne_zero ha0 hb0, (coprime_mul_div_mul_iff hab hdvd hevd).mpr ⟨hdcop, hecop⟩⟩
+
+theorem sum_unitaryDivisors_mul {a b : ℕ} (hab : a.Coprime b) :
+    ∑ d ∈ unitaryDivisors (a * b), d =
+      (∑ d ∈ unitaryDivisors a, d) * ∑ e ∈ unitaryDivisors b, e := by
+  rw [unitaryDivisors_mul hab, Finset.sum_image]
+  · simp only [Finset.sum_product, Finset.sum_mul_sum]
+  · intro p hp q hq hpq
+    apply hab.mul_injOn_divisors ?_ ?_ hpq
+    · exact Finset.mem_product.mpr
+        ⟨(Finset.mem_filter.mp (Finset.mem_product.mp hp).1).1,
+         (Finset.mem_filter.mp (Finset.mem_product.mp hp).2).1⟩
+    · exact Finset.mem_product.mpr
+        ⟨(Finset.mem_filter.mp (Finset.mem_product.mp hq).1).1,
+         (Finset.mem_filter.mp (Finset.mem_product.mp hq).2).1⟩
+
+end Erdos1052.W36
+
+#print axioms Erdos1052.W36.sum_div_unitaryDivisors
+#print axioms Erdos1052.W36.sum_unitaryDivisors_mul
+
+namespace Erdos1052.W36
+
+theorem mem_unitaryDivisors_prime_pow {p k d : ℕ} (hp : p.Prime) :
+    d ∈ unitaryDivisors (p ^ k) ↔ d = 1 ∨ d = p ^ k := by
+  constructor
+  · intro hd
+    obtain ⟨hdvd, _, hcop⟩ := mem_unitaryDivisors.mp hd
+    obtain ⟨i, hik, rfl⟩ := (Nat.dvd_prime_pow hp).mp hdvd
+    by_cases hi0 : i = 0
+    · left
+      simp [hi0]
+    · have hik' : i = k := by
+        by_contra hikne
+        have hilt : i < k := lt_of_le_of_ne hik hikne
+        rw [Nat.pow_div hik hp.pos,
+          Nat.coprime_pow_left_iff (Nat.pos_of_ne_zero hi0),
+          Nat.coprime_pow_right_iff (Nat.sub_pos_of_lt hilt)] at hcop
+        exact hp.ne_one ((Nat.coprime_self p).mp hcop)
+      right
+      rw [hik']
+  · rintro (rfl | rfl)
+    · exact mem_unitaryDivisors.mpr
+        ⟨one_dvd _, pow_ne_zero _ hp.ne_zero, Nat.coprime_one_left _⟩
+    · exact self_mem_unitaryDivisors (pow_pos hp.pos k)
+
+theorem unitaryDivisors_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
+    unitaryDivisors (p ^ k) = {1, p ^ k} := by
+  ext d
+  simp [mem_unitaryDivisors_prime_pow hp]
+
+theorem sum_unitaryDivisors_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 0 < k) :
+    ∑ d ∈ unitaryDivisors (p ^ k), d = p ^ k + 1 := by
+  have hpw : (1 : ℕ) ≠ p ^ k := ne_of_lt (Nat.one_lt_pow hk.ne' hp.one_lt)
+  simp [unitaryDivisors_prime_pow hp k, hpw, Nat.add_comm]
+
+theorem sum_unitaryDivisors_eq_prod_primeFactors {n : ℕ} (hn : 0 < n) :
+    ∑ d ∈ unitaryDivisors n, d = ∏ p ∈ n.primeFactors, (p ^ n.factorization p + 1) := by
+  have hone : (∑ d ∈ unitaryDivisors 1, d) = 1 := by
+    decide
+  have h := Nat.multiplicative_factorization (fun m => ∑ d ∈ unitaryDivisors m, d)
+    (fun a b hab => sum_unitaryDivisors_mul hab) hone hn.ne'
+  rw [Nat.prod_factorization_eq_prod_primeFactors] at h
+  rw [h]
+  apply Finset.prod_congr rfl
+  intro p hp
+  have hprime := Nat.prime_of_mem_primeFactors hp
+  exact sum_unitaryDivisors_prime_pow hprime
+    (hprime.factorization_pos_of_dvd hn.ne' (Nat.dvd_of_mem_primeFactors hp))
+
+theorem isUnitaryPerfect_iff_prod_primeFactors {n : ℕ} :
+    IsUnitaryPerfect n ↔
+      0 < n ∧ ∏ p ∈ n.primeFactors, (p ^ n.factorization p + 1) = 2 * n := by
+  rw [isUnitaryPerfect_iff_sum_unitaryDivisors]
+  constructor
+  · rintro ⟨hn, hsum⟩
+    exact ⟨hn, (sum_unitaryDivisors_eq_prod_primeFactors hn).symm.trans hsum⟩
+  · rintro ⟨hn, hprod⟩
+    exact ⟨hn, (sum_unitaryDivisors_eq_prod_primeFactors hn).trans hprod⟩
+
+end Erdos1052.W36
+
+#print axioms Erdos1052.W36.sum_unitaryDivisors_prime_pow
+#print axioms Erdos1052.W36.sum_unitaryDivisors_eq_prod_primeFactors
+#print axioms Erdos1052.W36.isUnitaryPerfect_iff_prod_primeFactors

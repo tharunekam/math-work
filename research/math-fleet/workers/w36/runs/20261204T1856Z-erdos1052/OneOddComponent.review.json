@@ -1,0 +1,37 @@
+{
+  "kind": "independent-mathematical-source-review",
+  "timestamp_utc": "2026-12-04T19:09:12.019191+00:00",
+  "reviewer": "upstream_audit subagent",
+  "source": "OneOddComponent.lean",
+  "source_sha256": "00b250331175d3b881418f353189b311db9aeebbb530de4923a3edf8552d0086",
+  "receipt": "OneOddComponent.check.json",
+  "receipt_sha256": "1b85df66e5469a9487160114098fe6d65b86b7bf34bcdaafce4cc0375bc3aba2",
+  "source_matches_checked_sha": true,
+  "status": "PASS",
+  "verified_mathematical_statement": "For positive natural a and odd natural q, (2^a+1)(q+1)=2^(a+1)q implies a=1 and q=3.",
+  "argument": [
+    "Write q=2k+1 using oddness and b=2^a.",
+    "The balance equation expands to bk=k+1.",
+    "Since a>0, b is positive and divisible by2, so b>=2. Then bk=k+1 implies k<=1.",
+    "k=0 contradicts bk=k+1, hence k=1 and b=2.",
+    "Injectivity of powers of the base2 gives a=1; substitution gives q=3."
+  ],
+  "scope_checks": [
+    "The theorem treats one odd component, not arbitrary numbers of components.",
+    "No primality or prime-power assumption is needed for this stronger balance-equation lemma.",
+    "The theorem does not assert any upper bound for a in the multicomponent case.",
+    "No root completion is implied."
+  ],
+  "source_checks": {
+    "imports_are_mathlib_only": true,
+    "forbidden_tokens_found": []
+  },
+  "existing_checker_evidence": {
+    "exit_status": 0,
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "axiom_report": "'UnitaryPerfectResearch.one_odd_component_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "new_compiler_run_performed": false,
+  "review_method": "Independent algebraic reasoning and exact source/receipt hash comparison; existing clean compiler evidence is quoted, not represented as a fresh run."
+}
