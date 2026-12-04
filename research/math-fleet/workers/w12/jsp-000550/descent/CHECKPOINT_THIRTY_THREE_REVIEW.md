@@ -1,0 +1,5 @@
+# Checkpoint 33 — shifted-square directions and a gap theorem
+
+Parent: 77debea36d9c123aef6fd4c98eda3a143472fd58. The exact original problem remains open. See [the proof](../seven-term/SHIFTED_SQUARE.md), [replay](../seven-term/shifted-square-check.py), [output](../seven-term/shifted-square-controls.json), and [pinned prerequisites](../seven-term/shifted-square-dependencies.json).
+
+Python standard-library arithmetic returned 157 product identity controls, 12,717 gcd divisibility controls, 12,717 exact power-comparison and monotonicity tests, and seven Pell controls. The finite controls illustrate the separately written proofs; they do not establish the full theorem by enumeration. The worker checked the symbolic inequalities and constants; no independent research agent, Lean kernel or CAS global rank calculation ran. The existing proper-power classification and all previous fixed-length results remain intact. No source claim, research-PR acceptance, Justin submission, organizer acceptance or award is asserted.
