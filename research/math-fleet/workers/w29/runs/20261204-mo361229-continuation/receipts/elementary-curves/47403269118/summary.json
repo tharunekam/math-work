@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "status": "REPAIR_PREPARED_NOT_YET_CHECKED",
+  "run": "47403269118",
+  "job": 145287073775,
+  "evidence_commit": "921e4f34f6e51a63c71116d5862491410d624272",
+  "tested_source_sha256": "0aad0ccdb3f8c27383392746aabcc256df4900fdd70a6f727053c894d454d5c1",
+  "tested_source_git_blob": "8b629937469852742d071040a623870c902223fe",
+  "artifact": {
+    "id": 15878132408,
+    "sha256": "cb5b88d81148acbf3342aa63983bc9a6e536615947a21da0fdc7e65aacdcffaa"
+  },
+  "raw_receipt": {
+    "git_blob": "6cb48cf6b4b82cf3c8a208f47a0c0b41a19c71c0",
+    "sha256": "026ad6c53266cf30ad8c4b4bea7f5c7191d356962ca59d2617616173eb47fa87",
+    "bytes": 88419,
+    "verified_manifest_entries": 36
+  },
+  "compiler": {
+    "exit": 1,
+    "seconds": 61.593,
+    "errors": 21,
+    "warnings": 25,
+    "timeout": false
+  },
+  "root_axiom_reports_before_repair": [
+    "'MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound,\n Polynomial.Bivariate.card_mul_le_of_stepanov]",
+    "'Polynomial.Bivariate.exists_card_ge_of_monic' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound,\n Polynomial.Bivariate.card_mul_le_of_stepanov]",
+    "'Polynomial.Bivariate.exists_card_le_add_mul_sqrt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n Polynomial.Bivariate.card_mul_le_of_stepanov]",
+    "'MvPolynomial.exists_monic_normalization' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  ],
+  "primary_repairs": [
+    {
+      "label": "Use 4.33 HasAntidiagonal projection",
+      "occurrences": 1,
+      "before": "Finset.antidiagonal j",
+      "after": "Finset.HasAntidiagonal.antidiagonal j"
+    },
+    {
+      "label": "Disambiguate function extensionality in MvPolynomial namespace",
+      "occurrences": 1,
+      "before": "(funext fun i => ?_)",
+      "after": "(_root_.funext fun i => ?_)"
+    },
+    {
+      "label": "Use old PowerSeries unit-order theorem name",
+      "occurrences": 1,
+      "before": "PowerSeries.order_zero_of_isUnit",
+      "after": "PowerSeries.order_zero_of_unit"
+    },
+    {
+      "label": "Expand scalar action before taking power to avoid Polynomial.smul_pow shadowing",
+      "occurrences": 1,
+      "before": "rw [smul_pow, hfr, PowerSeries.smul_eq_C_mul, mul_comm]",
+      "after": "rw [PowerSeries.smul_eq_C_mul, mul_pow, ← map_pow, hfr, mul_comm]"
+    },
+    {
+      "label": "Supply the older finrank_pi_fintype family instances explicitly",
+      "occurrences": 1,
+      "before": "  have hfin : Module.finrank K (Fin k → M) <",
+      "after": "  letI : ∀ i : Fin k, Module.Free K M := fun _ => Module.Free.of_divisionRing K M\n  letI : ∀ i : Fin k, Module.Finite K M := fun _ => Module.Finite.span_finset K _\n  have hfin : Module.finrank K (Fin k → M) <"
+    },
+    {
+      "label": "Raise resource limit for the auxiliary construction only",
+      "occurrences": 1,
+      "before": "/-- **The auxiliary polynomial.**",
+      "after": "set_option maxHeartbeats 2000000 in\n/-- **The auxiliary polynomial.**"
+    },
+    {
+      "label": "Avoid old Ω indexed-notation parser conflict",
+      "occurrences": 6,
+      "before": "Ω[X][Y]",
+      "after": "Polynomial (Polynomial Ω)"
+    },
+    {
+      "label": "Avoid old Ω indexed-notation parser conflict",
+      "occurrences": 2,
+      "before": "Ω[X]",
+      "after": "Polynomial Ω"
+    },
+    {
+      "label": "Update port provenance note",
+      "occurrences": 1,
+      "before": "No mathematical declaration or proof is altered. This is an unverified Lean 4.33.1 port candidate.",
+      "after": "Mathematical statements are unchanged. Revision 1 applies the API and scoped-resource repairs\nlisted in its manifest. This remains an unverified Lean 4.33.1 port candidate."
+    }
+  ],
+  "unmodified_theorem_statements": true,
+  "source_custom_axioms": 0,
+  "source_placeholders": 0,
+  "revised_source": {
+    "git_blob": "726ff377600cad120231028b91160ef197da53c2",
+    "sha256": "01c6fc7bbdf525399e9ace188a11cd9b6f28717f9baff7f76bee88d36e88952c",
+    "bytes": 224524
+  },
+  "errors": [
+    {
+      "line": 122,
+      "column": 39,
+      "data": "Application type mismatch: The argument\n  j\nhas type\n  ℕ\nof sort `Type` but is expected to have type\n  Set.IsPWO ?m.47\nof sort `Prop` in the application\n  Finset.antidiagonal j"
+    },
+    {
+      "line": 122,
+      "column": 13,
+      "data": "failed to synthesize instance of type class\n  Membership ?m.39 (Set.IsPWO ?m.48 → ?m.43 → Finset (?m.43 × ?m.43))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    },
+    {
+      "line": 122,
+      "column": 50,
+      "data": "Invalid projection: Type of\n  x\nis not known; cannot resolve projection `1`"
+    },
+    {
+      "line": 122,
+      "column": 64,
+      "data": "Invalid projection: Type of\n  x\nis not known; cannot resolve projection `2`"
+    },
+    {
+      "line": 123,
+      "column": 15,
+      "data": "Invalid projection: Type of\n  x\nis not known; cannot resolve projection `1`"
+    },
+    {
+      "line": 123,
+      "column": 29,
+      "data": "Invalid projection: Type of\n  x\nis not known; cannot resolve projection `2`"
+    },
+    {
+      "line": 119,
+      "column": 43,
+      "data": "unsolved goals\nR : Type u_1\ninst✝ : CommRing R\nw n n' : ℕ\ng h : R[X][Y]\nhg : WeightedDegreeLE w n g\nhh : WeightedDegreeLE w n' h\nj : ℕ\nhj : ∑ x ∈ Finset.HasAntidiagonal.antidiagonal j, g.coeff x.1 * h.coeff x.2 ≠ 0\n⊢ (∑ x ∈ Finset.HasAntidiagonal.antidiagonal j, g.coeff x.1 * h.coeff x.2).natDegree + w * j ≤ n + n'"
+    },
+    {
+      "line": 664,
+      "column": 47,
+      "data": "Application type mismatch: The argument\n  funext fun i => ?m.88\nhas type\n  ?m.85 = ?m.86\nbut is expected to have type\n  (fun i => (map φ) (![X 0 + C a * X 1, X 1] i)) = ![X 0 + C (φ a) * X 1, X 1]\nin the application\n  congrArg (fun s => (bind₁ s) ((map φ) f)) (funext fun i => ?m.88)"
+    },
+    {
+      "line": 2431,
+      "column": 29,
+      "data": "Unknown constant `PowerSeries.order_zero_of_isUnit`"
+    },
+    {
+      "line": 2424,
+      "column": 30,
+      "data": "unsolved goals\nK : Type u_1\ninst✝ : Field K\nr : K[X]\nhr : r ≠ 0\na : K\nq : K[X]\nhq : r = (X - C a) ^ rootMultiplicity a r * q\nhdvd : ¬X - C a ∣ q\nhq0 : eval a q ≠ 0\n⊢ ↑(rootMultiplicity a r) + ((aeval (PowerSeries.C a + PowerSeries.X)) q).order = ↑(rootMultiplicity a r)"
+    },
+    {
+      "line": 2953,
+      "column": 8,
+      "data": "Failed to rewrite using equation theorems for `smul_pow`"
+    },
+    {
+      "line": 3176,
+      "column": 8,
+      "data": "failed to synthesize\n  ∀ (i : Fin k), Module.Free K ↥M\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+    },
+    {
+      "line": 3127,
+      "column": 0,
+      "data": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+    },
+    {
+      "line": 3288,
+      "column": 8,
+      "data": "(kernel) unknown constant 'Polynomial.Bivariate.exists_auxiliary'"
+    },
+    {
+      "line": 3753,
+      "column": 63,
+      "data": "unexpected token ']'; expected '⁄'"
+    },
+    {
+      "line": 3793,
+      "column": 46,
+      "data": "unexpected token ']'; expected '⁄'"
+    },
+    {
+      "line": 3830,
+      "column": 59,
+      "data": "unexpected token ']'; expected '⁄'"
+    },
+    {
+      "line": 4026,
+      "column": 6,
+      "data": "Unknown identifier `exists_fibre_labelling`"
+    },
+    {
+      "line": 4025,
+      "column": 11,
+      "data": "Tactic `rcases` failed: `x✝ : ?m.1487` is not an inductive datatype"
+    },
+    {
+      "line": 4106,
+      "column": 11,
+      "data": "Unknown identifier `card_le_of_twisted_points`"
+    },
+    {
+      "line": 4110,
+      "column": 4,
+      "data": "No goals to be solved"
+    }
+  ]
+}

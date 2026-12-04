@@ -6,7 +6,8 @@ import OMAStatements.S_mo_361229
 Sources: AxiomMath/Stacks @ 012108f61d7f92a6ffc35ec3f263b6da5d438125.
 License: Apache-2.0; the complete original license and source hashes accompany the manifest.
 Only imports/module visibility headers are removed; each original file is scoped by a section.
-No mathematical declaration or proof is altered. This is an unverified Lean 4.33.1 port candidate.
+Mathematical statements are unchanged. Revision 1 applies the API and scoped-resource repairs
+listed in its manifest. This remains an unverified Lean 4.33.1 port candidate.
 -/
 
 -- Source: StacksFrontier/RingTheory/Polynomial/BivariateWeightedDegree.lean
@@ -119,7 +120,7 @@ theorem mul (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n' h) :
     WeightedDegreeLE w (n + n') (g * h) := by
   intro j hj
   rw [coeff_mul] at hj ⊢
-  have key : ∀ x ∈ Finset.antidiagonal j, g.coeff x.1 * h.coeff x.2 ≠ 0 →
+  have key : ∀ x ∈ Finset.HasAntidiagonal.antidiagonal j, g.coeff x.1 * h.coeff x.2 ≠ 0 →
       (g.coeff x.1 * h.coeff x.2).natDegree + w * j ≤ n + n' := by
     intro x hx hne
     have hx' := Finset.mem_antidiagonal.mp hx
@@ -661,7 +662,7 @@ theorem eval_shear (a : R) (f : MvPolynomial (Fin 2) R) (x : Fin 2 → R) :
 theorem map_shear {S : Type*} [CommRing S] (φ : R →+* S) (a : R) (f : MvPolynomial (Fin 2) R) :
     map φ (shear a f) = shear (φ a) (map φ f) := by
   rw [shear_apply, shear_apply, aeval_eq_bind₁, aeval_eq_bind₁, map_bind₁]
-  refine congrArg (fun s => bind₁ s (map φ f)) (funext fun i => ?_)
+  refine congrArg (fun s => bind₁ s (map φ f)) (_root_.funext fun i => ?_)
   fin_cases i <;> simp
 
 /-- The chain rule for the shear: `∂/∂y (f (x + a y, y)) = (a ∂f/∂x + ∂f/∂y) (x + a y, y)`. -/
@@ -2428,7 +2429,7 @@ theorem order_aeval_C_add_X {r : K[X]} (hr : r ≠ 0) (a : K) :
   rw [map_mul, map_pow, PowerSeries.order_mul, map_sub, aeval_X, aeval_C,
     show (PowerSeries.C a + PowerSeries.X : PowerSeries K) -
       algebraMap K (PowerSeries K) a = PowerSeries.X by simp,
-    PowerSeries.order_X_pow, PowerSeries.order_zero_of_isUnit, add_zero]
+    PowerSeries.order_X_pow, PowerSeries.order_zero_of_unit, add_zero]
   rw [PowerSeries.isUnit_iff_constantCoeff]
   have h : PowerSeries.constantCoeff (aeval (R := K)
       (PowerSeries.C a + PowerSeries.X : PowerSeries K) q) = q.eval a :=
@@ -2950,7 +2951,7 @@ theorem le_order_branchEval_sum_mul_pow {Ψ : K[X][Y]} {a₀ b₀ : K} {β : Pow
   have h3 : G ^ ρ = ∑ i, ι₀ (v i) ^ ρ * PowerSeries.C (c i) := by
     rw [sum_pow_char_pow]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [smul_pow, hfr, PowerSeries.smul_eq_C_mul, mul_comm]
+    rw [PowerSeries.smul_eq_C_mul, mul_pow, ← map_pow, hfr, mul_comm]
   -- the difference has order at least `q`
   have hdiff : (q : ℕ∞) ≤ ((ι₀ (∑ i, v i * W i ^ p ^ b)) ^ ρ - G ^ ρ).order := by
     rw [h1, h3, ← Finset.sum_sub_distrib]
@@ -3124,6 +3125,7 @@ theorem WeightedDegreeLE.frobModel {R D : K[X][Y]} {w r m : ℕ} (hR : WeightedD
 
 variable (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p]
 
+set_option maxHeartbeats 2000000 in
 /-- **The auxiliary polynomial.** If the number of unknowns exceeds the number of linear
 conditions, there are `v ι` in the span of the monomials `Xⁱ Yʲ` (`i ≤ aV`, `j < m`), not all
 zero, such that `Ψ` divides `∑ (δ_Ψ ^ j v ι) ^ ρ · Xⁱ Rʲ D^{m-1-j}` for every `j < k`. -/
@@ -3171,6 +3173,8 @@ theorem exists_auxiliary {Ψ R D : K[X][Y]} (hΨ : Ψ.Monic) {m w r : ℕ} (hm :
     exact (natDegree_modByMonic_lt _ hΨ hΨ1).trans_eq hm
   let L : ((Fin (aW + 1) × Fin m) × (Fin (aV + 1) × Fin m) → K) →ₗ[K] (Fin k → M) :=
     LinearMap.pi fun j => (Lj j).codRestrict M (hmem j j.2)
+  letI : ∀ i : Fin k, Module.Free K M := fun _ => Module.Free.of_divisionRing K M
+  letI : ∀ i : Fin k, Module.Finite K M := fun _ => Module.Finite.span_finset K _
   have hfin : Module.finrank K (Fin k → M) <
       Module.finrank K ((Fin (aW + 1) × Fin m) × (Fin (aV + 1) × Fin m) → K) := by
     rw [Module.finrank_pi_fintype, Module.finrank_fintype_fun_eq_card]
@@ -3622,7 +3626,7 @@ Let `g ∈ 𝔽_q[X][Y]` be monic of `Y`-degree `m` and total degree `m`, with `
 absolutely irreducible. Over `Ω = 𝔽̄_q`, label the roots `b₁, …, b_m` of `g(a, Y)` at a good
 `a ∈ 𝔽_q`; Frobenius permutes them by some `π_a`, and the number of `𝔽_q`-points of `g` over `a`
 is the number of fixed points of `π_a`. The Galois resolvent `Φ(a, T) = ∏_π (T - Σ cᵢ b_{π i})`
-factors over `Ω[X]` into absolutely irreducible `Ψ`, and for each `τ ∈ S_m` the points
+factors over `Polynomial Ω` into absolutely irreducible `Ψ`, and for each `τ ∈ S_m` the points
 `(a, t)` of `Ψ` with `Δ(a) t^q = R_τ(a, t)` are counted by Stepanov's upper bound when the twisted
 Frobenius preserves `Ψ`, and by Bézout otherwise. The twisted orbit counts of the Galois group
 turn these upper bounds into the lower bound.
@@ -3746,11 +3750,11 @@ theorem exists_eq_prod_X_sub_C {K : Type*} [Field K] [IsAlgClosed K] :
 
 variable {Ω : Type*} [Field Ω]
 
-/-- **The fibre of the resolvent at a good point.** Let `f ∈ Ω[X][Y]` be monic of `Y`-degree `m`,
+/-- **The fibre of the resolvent at a good point.** Let `f ∈ Polynomial (Polynomial Ω)` be monic of `Y`-degree `m`,
 `c : Fin m → Ω`, and let `α ∈ Ω` with `Δ(α) ≠ 0`. Then the roots `b` of `f(α, Y)` are distinct,
 the values `t_π = ∑ cᵢ b_{π i}` are distinct and are the roots of `Φ(α, T)`, and
 `R_τ(α, t_π) = Δ(α) t_{π τ}`. -/
-theorem exists_fibre_labelling [IsAlgClosed Ω] {m : ℕ} {f : Ω[X][Y]} (hf : f.Monic)
+theorem exists_fibre_labelling [IsAlgClosed Ω] {m : ℕ} {f : Polynomial (Polynomial Ω)} (hf : f.Monic)
     (hm : f.natDegree = m) (c : Fin m → Ω) {α : Ω}
     (hα : (resolventDisc f fun i => C (c i)).eval α ≠ 0) :
     ∃ b : Fin m → Ω, f.map (evalRingHom α) = ∏ i, (X - C (b i)) ∧ Function.Injective b ∧
@@ -3790,7 +3794,7 @@ theorem exists_fibre_labelling [IsAlgClosed Ω] {m : ℕ} {f : Ω[X][Y]} (hf : f
 /-- **Frobenius permutes the roots of a fibre.** If a ring automorphism `fr` of `Ω` fixes `f`,
 the point `α` and the `cᵢ`, it permutes the roots `b` of `f(α, Y)` by some `π_α`, and then
 `fr (t_π) = t_{π_α π}`. -/
-theorem exists_frobenius_perm {m : ℕ} {f : Ω[X][Y]} (fr : Ω ≃+* Ω)
+theorem exists_frobenius_perm {m : ℕ} {f : Polynomial (Polynomial Ω)} (fr : Ω ≃+* Ω)
     (hfr : f.map (mapRingHom (fr : Ω →+* Ω)) = f) {α : Ω} (hα : fr α = α) {b : Fin m → Ω}
     (hb : f.map (evalRingHom α) = ∏ i, (X - C (b i))) (hbinj : Function.Injective b)
     (c : Fin m → Ω) (hc : ∀ i, fr (c i) = c i) :
@@ -3827,12 +3831,12 @@ are fixed by the twisted Frobenius `(a, t) ↦ (a, R(a, t) / Δ(a))`: if `Ψ` di
 composite `G`, Stepanov's bound gives `#S ≤ q + C √q`; otherwise `S` lies on `Ψ = G = 0` and
 Bézout gives `#S ≤ 2 D³`. -/
 theorem card_le_of_twisted_points [IsAlgClosed Ω] (p : ℕ) [Fact p.Prime] [CharP Ω p] {e : ℕ}
-    (fr : Ω ≃+* Ω) (hfr : ∀ x, fr x = x ^ p ^ e) {Ψ R : Ω[X][Y]} {Δ : Ω[X]}
+    (fr : Ω ≃+* Ω) (hfr : ∀ x, fr x = x ^ p ^ e) {Ψ R : Polynomial (Polynomial Ω)} {Δ : Polynomial Ω}
     (hirr : Irreducible Ψ) {Dz : ℕ} {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ S : Finset (Ω × Ω), (∀ P ∈ S, Ψ.evalEval P.1 P.2 = 0 ∧
         (derivative Ψ).evalEval P.1 P.2 ≠ 0 ∧ P.1 ^ p ^ e = P.1 ∧
-        (Polynomial.C Δ : Ω[X][Y]).evalEval P.1 P.2 ≠ 0 ∧
-        (Polynomial.C Δ : Ω[X][Y]).evalEval P.1 P.2 * P.2 ^ p ^ e = R.evalEval P.1 P.2) →
+        (Polynomial.C Δ : Polynomial (Polynomial Ω)).evalEval P.1 P.2 ≠ 0 ∧
+        (Polynomial.C Δ : Polynomial (Polynomial Ω)).evalEval P.1 P.2 * P.2 ^ p ^ e = R.evalEval P.1 P.2) →
       (S.card : ℝ) ≤ (p : ℝ) ^ e + C * √((p : ℝ) ^ e))
     (hΨD : ∀ j, (Ψ.coeff j).natDegree ≤ Dz) (hΨn : Ψ.natDegree ≤ Dz)
     (hGD : ∀ j, ((twistedComp (fr : Ω →+* Ω) Ψ R Δ).coeff j).natDegree ≤ Dz)

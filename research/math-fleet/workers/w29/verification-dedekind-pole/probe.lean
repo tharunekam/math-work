@@ -784,13 +784,17 @@ theorem dedekind_log_order_one (K : Type*) [Field K] [NumberField K] :
   have hp := dedekind_real_residue K
   have hc := NumberField.dedekindZeta_residue_pos K
   have hpos := (tendsto_order.1 hp).1 0 hc
-  apply ProfiniteDomain.LogEulerTail.normalized_log_of_real_pole
-    (fun t => Real.log (shiftedDedekindReal K t)) 1 hc
-  apply hp.congr'
-  filter_upwards [self_mem_nhdsWithin, hpos] with t ht hprod
-  have ht' : 0 < t := ht
-  have hz : 0 < shiftedDedekindReal K t := pos_of_mul_pos_left hprod ht'.le
-  simp only [pow_one, Real.exp_log hz]
+  have hpole : Tendsto
+      (fun t : ℝ => t ^ (1 : ℕ) * Real.exp (Real.log (shiftedDedekindReal K t)))
+      (𝓝[>] 0) (𝓝 (NumberField.dedekindZeta_residue K)) := by
+    apply hp.congr'
+    filter_upwards [self_mem_nhdsWithin, hpos] with t ht hprod
+    have ht' : 0 < t := ht
+    have hz : 0 < shiftedDedekindReal K t := pos_of_mul_pos_left hprod ht'.le
+    simp only [pow_one, Real.exp_log hz]
+  simpa only [Nat.cast_one] using
+    (ProfiniteDomain.LogEulerTail.normalized_log_of_real_pole
+      (fun t => Real.log (shiftedDedekindReal K t)) 1 hc hpole)
 
 end ProfiniteDomain.ArithmeticPole
 

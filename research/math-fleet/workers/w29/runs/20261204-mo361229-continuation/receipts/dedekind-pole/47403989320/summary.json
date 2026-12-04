@@ -1,0 +1,43 @@
+{
+  "run": 47403989320,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47403989320",
+  "source_commit": "90287c5781b767b0a0f5ae210df7728473f1218d",
+  "source_sha256": "b4f71c671b231f8baf7141fa6a87b041371bc2ebc80e3de77b672b61c45c0411",
+  "verified_manifest_entries": 36,
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_exit": 1,
+  "compiler_seconds": 17.247,
+  "complete_research_check": false,
+  "warning_count": 4,
+  "error_count": 1,
+  "declared_scope": "Derive the positive real-axis residue and logarithmic pole order one of each number-field Dedekind zeta function from the pinned Mathlib class number formula.",
+  "accepted_requested": [],
+  "axiom_dependencies": {},
+  "archive_sha256": "57b89b77bb77a29bd89c32712868e92d02c992ef12abee5aeeb3014aeb9b94cd",
+  "archive_bytes": 37288,
+  "errors": [
+    {
+      "caption": "",
+      "data": "Tactic `apply` failed: could not unify the conclusion of `LogEulerTail.normalized_log_of_real_pole\n  (fun t => Real.log (shiftedDedekindReal K t)) 1 hc`\n  Tendsto (fun t => Real.log (shiftedDedekindReal K t) / Real.log (1 / t)) (\ud835\udcdd[>] 0) (\ud835\udcdd \u21911)\nwith the goal\n  Tendsto (fun t => Real.log (shiftedDedekindReal K t) / Real.log (1 / t)) (\ud835\udcdd[>] 0) (\ud835\udcdd 1)\n\nNote: The full type of `LogEulerTail.normalized_log_of_real_pole (fun t => Real.log (shiftedDedekindReal K t)) 1 hc` is\n  Tendsto (fun t => t ^ 1 * Real.exp (Real.log (shiftedDedekindReal K t))) (\ud835\udcdd[>] 0)\n      (\ud835\udcdd (NumberField.dedekindZeta_residue K)) \u2192\n    Tendsto (fun t => Real.log (shiftedDedekindReal K t) / Real.log (1 / t)) (\ud835\udcdd[>] 0) (\ud835\udcdd \u21911)\n\nK : Type u_1\ninst\u271d\u00b9 : Field K\ninst\u271d : NumberField K\nhp : Tendsto (fun t => t * shiftedDedekindReal K t) (\ud835\udcdd[>] 0) (\ud835\udcdd (NumberField.dedekindZeta_residue K))\nhc : 0 < NumberField.dedekindZeta_residue K\nhpos : \u2200\u1da0 (b : \u211d) in \ud835\udcdd[>] 0, 0 < b * shiftedDedekindReal K b\n\u22a2 Tendsto (fun t => Real.log (shiftedDedekindReal K t) / Real.log (1 / t)) (\ud835\udcdd[>] 0) (\ud835\udcdd 1)",
+      "endPos": {
+        "column": 54,
+        "line": 788
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 2,
+        "line": 787
+      },
+      "severity": "error"
+    }
+  ],
+  "error_context": [
+    {
+      "line": 787,
+      "source": "  have hp := dedekind_real_residue K\n  have hc := NumberField.dedekindZeta_residue_pos K\n  have hpos := (tendsto_order.1 hp).1 0 hc\n  apply ProfiniteDomain.LogEulerTail.normalized_log_of_real_pole\n    (fun t => Real.log (shiftedDedekindReal K t)) 1 hc\n  apply hp.congr'\n  filter_upwards [self_mem_nhdsWithin, hpos] with t ht hprod"
+    }
+  ]
+}

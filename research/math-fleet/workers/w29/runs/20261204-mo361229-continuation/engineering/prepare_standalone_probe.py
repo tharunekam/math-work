@@ -17,7 +17,7 @@ def prepare(repo,lane,source,theorems,purpose,timeout=900):
         shutil.copytree(worker/'verification-normalization-cover',packet)
     checks.mkdir(parents=True,exist_ok=True)
     body=source.read_text()
-    assert body.startswith('import Mathlib\n')
+    assert body.startswith(('import Mathlib\n','import OMAStatements.S_mo_361229\n'))
     assert not re.search(r'\b(?:sorry|sorryAx|admit|axiom|native_decide|unsafe)\b',body)
     body=body.replace('import Mathlib\n','import OMAStatements.S_mo_361229\n',1)
     for name in theorems:

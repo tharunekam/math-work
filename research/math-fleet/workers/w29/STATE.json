@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T19:06:12Z",
+  "updated_at": "2026-12-04T19:12:27Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -632,14 +632,16 @@
         "diagnosis": "Explicit source and target parameters fix RingHom.IsIntegral metavariable inference; unchanged mathematical statement."
       },
       "elementary-curves": {
-        "status": "REQUESTED",
-        "sha256": "0aad0ccdb3f8c27383392746aabcc256df4900fdd70a6f727053c894d454d5c1",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "01c6fc7bbdf525399e9ace188a11cd9b6f28717f9baff7f76bee88d36e88952c",
         "requested_helpers": [
           "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
           "Polynomial.Bivariate.exists_card_ge_of_monic",
           "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
           "MvPolynomial.exists_monic_normalization"
-        ]
+        ],
+        "previous_failed_run": 47403269118,
+        "diagnosis": "Repair seven Lean/Mathlib version differences in the imported Stepanov proof; theorem statements unchanged."
       },
       "generic-line-counting": {
         "status": "REQUESTED_REPAIR",
@@ -653,12 +655,35 @@
         "diagnosis": "Prove the recovered line intercept function explicitly before dependent-pair simplification; use explicit ordered-addition and positive-factor cancellation."
       },
       "dedekind-pole": {
-        "status": "REQUESTED",
-        "sha256": "b4f71c671b231f8baf7141fa6a87b041371bc2ebc80e3de77b672b61c45c0411",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "909ff3b9d4b881afe990b39246e01ab169b166f0e5109c9279301f1e470e00ca",
         "requested_helpers": [
           "ProfiniteDomain.LogEulerTail.normalized_log_of_real_pole",
           "ProfiniteDomain.ArithmeticPole.dedekind_real_residue",
           "ProfiniteDomain.ArithmeticPole.dedekind_log_order_one"
+        ],
+        "previous_failed_run": 47403989320,
+        "diagnosis": "Normalize Nat.cast_one at the final logarithmic-pole theorem application."
+      },
+      "bertini": {
+        "status": "REQUESTED",
+        "sha256": "c7aa20fd5ce6dbdf73e992aeaba5a09f9c469a3e6bf652e956311f7a0672ffdf",
+        "requested_helpers": [
+          "Algebra.exists_isGeometricallyIrreducible_genericLine",
+          "Field.exists_primitive_hypersurface_model",
+          "Field.exists_nonempty_algHom_of_hypersurface_model",
+          "MvPolynomial.exists_away_irreducible_map"
+        ]
+      },
+      "minpoly-geometric": {
+        "status": "REQUESTED",
+        "sha256": "4abb393f87cb53ef12d1d1e91d02714943b30a2a85f42de86955ae7a6e055b4c",
+        "requested_helpers": [
+          "Stacks.GeometricallyReduced.SeparableBaseChange.isReduced_tensorProduct_of_isSeparable",
+          "Stacks.GeometricallyReduced.TestFields.isReduced_tensorProduct_fractionRing_mvPolynomial",
+          "Polynomial.aeval_equivMvPolynomial_eq_zero_iff",
+          "Polynomial.irreducible_map_equivMvPolynomial_minpoly",
+          "Polynomial.isDomain_tensorProduct_algebraicClosure_of_separable_root"
         ]
       }
     }
