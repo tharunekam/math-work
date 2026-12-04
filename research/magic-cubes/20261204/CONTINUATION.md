@@ -26,7 +26,7 @@ workflow overrides old lane/PR caps. Do not modify a planner or fabricate
 registry ownership. The legacy migration evidence is saved in
 `root/operations-reconciliation.json` and `root/w14-claim-publication.json`.
 
-Checkpoint8's README lists the closed families. In particular, do not repeat
+Checkpoint9's README lists the closed families and the exact bounds of the two new full-group searches. In particular, do not repeat
 the full cubic-cover census, the arbitrary-degree descended-cube-value
 case, the six retained-pair radical lists, the three canonical elliptic seed
 families, or the translated multiplier progression already excluded in their
@@ -71,3 +71,26 @@ receipt is in this archive and result is null. Do not retry that disclosure
 through another agent, tool, browser, or by first publishing the code.
 Continue with local PARI/eclib and the explicitly authorized repository work.
 Private desk lease tokens stay outside source control and output.
+
+## Checkpoint9 continuation additions
+
+The fourth generators of shared weighted fibers 0 and 3 are now known and
+their full groups independently certified. Do not repeat the missing-point
+searches or any of the recorded fixed/variable boxes. These bounds do not
+exclude all rational points. Current local directions are a new Picard
+rank-two source, rational shifts, and weighted constructions with variable
+offsets. Audit the completed all-height fixed-offset cube-class work before
+using it; it is not part of this checkpoint's claimed results.
+
+The visible-plane quartic construction and the 2r1+r2>=9 mixed-axis theorem
+are also completed within their stated hypotheses. The stronger primitive
+cyclic-source and Picard-classification deductions are later working files,
+not assumed by the checkpoint9 branch-signature review.
+
+At 06:35 UTC automatic approval review also rejected a detailed research
+note to the public Left to Solve desk, including the private lease in its
+request URL. No note was sent. Read `root/desk-checkpoint8-blocked.json`.
+Do not retry this disclosure through another agent, browser, tool, or by
+first publishing the payload. `root/desk-checkpoint8-note.txt` is an unposted
+proposal, not a public coordination record. Existing permitted lease
+heartbeats and authorized repository checkpoints can continue.

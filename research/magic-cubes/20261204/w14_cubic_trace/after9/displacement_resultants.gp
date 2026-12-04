@@ -1,0 +1,9 @@
+default(parisize,100000000);
+f(w,z)={my(d=1-x^3,n=3*x*(1-x^3+x^6),h=1-6*x^3+3*x^6+x^9,k=1+3*x^3-6*x^6+x^9);(n*w)^3-3*n*k^2*w^2+3*d*n^2*k*w+h^3*z-d*k^3}
+zz(w)=(592704*w^3-1417500*w^2+1528800*w-406250)/148877;
+det_at(w)={my(g=148877*f(w,zz(w)));-polresultant(g,deriv(g),x)/pollead(g,x)}
+{my(arg=vector(175,i,i-88),vals=vector(175,i,det_at(arg[i])),del=polinterpolate(arg,vals,'w));
+ for(q=100,101,if(subst(del,'w,q)!=det_at(q),error("interpolation")));
+ my(sq=del/gcd(del,deriv(del,'w)));if(subst(sq,'w,1)!=0,error("endpoint"));sq=sq/('w-1);
+ print(Vec(sq/content(sq)));}
+quit
