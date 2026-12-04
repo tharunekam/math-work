@@ -12,6 +12,6 @@ The support packet contains the full statement-equivalence review, the independe
 
 ## Delivery and remaining gates
 
-The reviewed packet is under `research/math-fleet/workers/w03/reviews/20261204T0042Z-support-3dc47d81/`. Its final merge uses the exact reviewed PR head after fresh ownership and branch checks. The observed merge and completion are recorded in the operations task and PR timeline.
+The reviewed packet is under `research/math-fleet/workers/w03/reviews/20261204T0042Z-support-3dc47d81/`. Its final merge uses the exact reviewed PR head after fresh ownership and branch checks. The operations task and PR timeline provide the authoritative merge and completion status; this report does not itself assert that the merge has occurred.
 
 The mathematical task's existing owner continues community admission, statement admission, current official checking and eventual canonical proof landing. The completed proposal-create request is not retried. This cleanup neither submits a duplicate proof nor bypasses the proposal's independent review requirements.
