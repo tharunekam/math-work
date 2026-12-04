@@ -1,14 +1,16 @@
 # Zero-free matching integrals on long rectangular boards
 
-For every integer rank $k\ge2$ and board dimensions $m,n\ge k$, the moment generating function of the minimum $k$-matching cost is nonzero on the entire open disk $|z|<mn/k$ whenever
+For every integer rank $k\ge2$ and board dimensions $m,n\ge k$, on a board of independent rate-one exponential costs the moment generating function of the minimum $k$-matching cost is nonzero on the entire open disk $|z|<mn/k$ whenever
 
 $$
 \max(m,n)\ge 18000\,k\sqrt{k}.
 $$
 
-The shorter dimension may equal $k$. The equivalent integer test is $324000000\,k^3\le\max(m,n)^2$. At each fixed rank, the unrestricted conjecture therefore reduces to the finite set of sorted pairs $k\le n\le m$ with $m^2<324000000\,k^3$. Each of those remaining pairs still requires a proof over its complex disk. [Mathematical proof](uniform-three-halves-rectangle.md) · [Explicit constant](three-halves-constant.md)
+The shorter dimension may equal $k$. The equivalent integer test is $324000000\,k^3\le\max(m,n)^2$. At each fixed rank, the unrestricted conjecture therefore reduces to the finite set of sorted pairs $k\le n\le m$ with $m^2<324000000\,k^3$. For each of these dimension pairs, the reduced condition still quantifies over its entire complex disk. [Mathematical proof](uniform-three-halves-rectangle.md) · [Explicit constant](three-halves-constant.md)
 
 The pinned two-file build compiled the authenticated 389,365-byte H1 file and the 148,957-byte continuation generated from the remaining 47 modules. It checked seven declarations, including the literal integral, the dimension-reduction equivalence and the original division-free array conclusion. All seven use only `propext`, `Classical.choice` and `Quot.sound`. The raw receipt has SHA-256 `d26e5dbae0e9465b153ef6e6d9f7d108ddf786185dd8530d815dd229e6fa2b14`. [Pinned run](https://github.com/tharunekam/math-work/actions/runs/47353345117/job/145111270364) · [Raw receipt](long-dimension-bundled-lean-receipt.json) · [Independent source and kernel review](independent-review/LONG_DIMENSION_BUNDLED_KERNEL_REVIEW.json)
+
+An independent modular build compiled the original 144 source files and checked all 575 named declarations. The 144 sources reconcile exactly with the 97 authenticated H1 modules and the 47 modules in the generated continuation. The raw modular receipt has SHA-256 `2c2d4f06c365d7891f162e744bd1de7d3082b9e730784df69360885486ddeef1`. [Full modular run](https://github.com/tharunekam/math-work/actions/runs/47353404130/job/145111470257) · [Modular receipt](long-dimension-full-lean-receipt.json)
 
 ## Physical integral and moment estimates
 
