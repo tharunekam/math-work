@@ -32,38 +32,35 @@ set_option maxHeartbeats 0 in
 /-- Transport the existential recognition test to cardinalities without
 counting either markings or embeddings. -/
 theorem count_by_recognition {N : ℕ} (good : Equiv.Perm (Fin N) → Prop)
+    {hosts : Finset (Equiv.Perm (Fin N))} {words : Finset (Fin N → Letter)}
+    (host_spec : ∀ π, π ∈ hosts ↔ good π)
+    (word_spec : ∀ f, f ∈ words ↔ Recognized (List.ofFn f))
     (hwidth : ∀ π, good π → WidthFour π)
     (hclosed : ∀ w : List Letter, Recognized w → ∃ edges, Complete w edges)
     (hagrees : ∀ (π : Equiv.Perm (Fin N)) (w : List Letter),
       Encodes π w → (good π ↔ Recognized w)) :
-    (letI := Classical.propDecidable
-     (Finset.univ.filter good).card) = countWords N := by
+    hosts.card = words.card := by
   classical
-  let hosts := Finset.univ.filter good
-  let words := (Finset.univ : Finset (Fin N → Letter)).filter fun f => Recognized (List.ofFn f)
   let R (a : ↥hosts) (b : ↥words) := Encodes a.val (List.ofFn b.val)
   have forward (a : ↥hosts) : ∃! b : ↥words, R a b := by
-    have ha : good a.val := (Finset.mem_filter.mp a.property).2
+    have ha : good a.val := (host_spec a.val).mp a.property
     obtain ⟨w,hw⟩ := exists_encoding (hwidth a.val ha)
     let f := getWord w hw.1
     have hf : List.ofFn f=w := ofFn_getWord w hw.1
     have hrec := (hagrees a.val w hw).mp ha
-    have hfm : f ∈ words := Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
-      change Recognized (List.ofFn f)
-      rwa [hf]⟩
+    have hfm : f ∈ words := (word_spec f).mpr (by rwa [hf])
     let b : ↥words := ⟨f,hfm⟩
     have hb : R a b := by change Encodes a.val (List.ofFn f); rw [hf]; exact hw
     refine ⟨b,hb,?_⟩
     intro b' hb'
     exact Subtype.ext (function_eq_of_word_eq (encoding_word_unique hb' hb))
   have backward (b : ↥words) : ∃! a : ↥hosts, R a b := by
-    have hb : Recognized (List.ofFn b.val) := (Finset.mem_filter.mp b.property).2
+    have hb : Recognized (List.ofFn b.val) := (word_spec b.val).mp b.property
     obtain ⟨edges,he⟩ := hclosed _ hb
     obtain ⟨π,hπ,hu⟩ := complete_unique_permutation (show (List.ofFn b.val).length = N by simp) he
-    have hm : π∈hosts := Finset.mem_filter.mpr ⟨Finset.mem_univ _,(hagrees π _ hπ).mpr hb⟩
+    have hm : π∈hosts := (host_spec π).mpr ((hagrees π _ hπ).mpr hb)
     exact ⟨⟨π,hm⟩,hπ,fun a ha => Subtype.ext (hu a.val ha)⟩
   have result := Fintype.card_congr (uniqueEquiv R forward backward)
-  change hosts.card = words.card
   exact (Fintype.card_coe hosts).symm.trans (result.trans (Fintype.card_coe words))
 
 set_option maxHeartbeats 0 in
@@ -73,6 +70,11 @@ theorem countHosts_eq_countWords (n : ℕ)
     (hagrees : ∀ (π : Equiv.Perm (Fin (2*n+3))) (w : List Letter),
       Encodes π w → (ContainsPairs n π ↔ Recognized w)) :
     countHosts n = countWords (2*n+3) := by
-  exact count_by_recognition (N := 2*n+3) (ContainsPairs n) hwidth hclosed hagrees
+  unfold countHosts countWords
+  apply count_by_recognition (ContainsPairs n) (hwidth := hwidth) (hclosed := hclosed) (hagrees := hagrees)
+  · intro π
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  · intro f
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
 end OeisA271648.Coding
