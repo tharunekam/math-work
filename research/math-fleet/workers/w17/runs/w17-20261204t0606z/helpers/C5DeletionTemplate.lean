@@ -1,6 +1,7 @@
 import Mathlib
 
 set_option maxHeartbeats 2000000
+set_option maxRecDepth 10000
 
 namespace MathFleetC5Deletion
 noncomputable section

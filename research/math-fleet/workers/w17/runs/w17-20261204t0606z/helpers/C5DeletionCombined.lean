@@ -1,6 +1,7 @@
 import Mathlib
 
 set_option maxHeartbeats 2000000
+set_option maxRecDepth 10000
 
 namespace MathFleetC5Deletion
 noncomputable section
@@ -611,8 +612,16 @@ theorem ordered_illegal_le_missing_ninth
     · exact mul_nonneg (hw u) (hw v)
     · exact le_rfl
   have hFs (u v : V) : F u v = F v u := by
-    dsimp [F]
-    rw [cycleAdj_symm (g u) (g v), hsym u v, mul_comm (w u) (w v)]
+    by_cases ha : cycleAdj (g u) (g v)
+    · have ha' : cycleAdj (g v) (g u) := (cycleAdj_symm (g u) (g v)).mp ha
+      by_cases hr : R u v
+      · have hr' : R v u := (hsym u v).mp hr
+        simp [F, ha, ha', hr, hr']
+      · have hr' : ¬ R v u := fun h => hr ((hsym u v).mpr h)
+        simp [F, ha, ha', hr, hr', mul_comm]
+    · have ha' : ¬ cycleAdj (g v) (g u) :=
+        fun h => ha ((cycleAdj_symm (g u) (g v)).mpr h)
+      simp [F, ha, ha']
   have hL :
       L = ∑ u : V, ∑ v : V, if bad u ∧ ¬ bad v then F u v else 0 := by
     change (∑ u : V, wB u * l u) = _
@@ -1023,7 +1032,20 @@ theorem exists_half_of_deleted_c5_coloring
   have henergy := classEnergy_bounds R g w hw
   have hdefect : illegal E ≤ missing X E / 9 := by
     have h := class_illegal_le_missing_ninth R g w bad hw hsym htri hlegal hgood he
-    simpa only [illegal, missing, E, X, cycAdj, cycleAdj, ite_not] using h
+    change (∑ i : Fin 5, ∑ j : Fin 5,
+        if ¬ cycleAdj i j then E i j else 0) ≤
+      (∑ i : Fin 5, ∑ j : Fin 5, if cycleAdj i j then
+        X i * X j - E i j else 0) / 9 at h
+    have hie (i j : Fin 5) :
+        (if ¬ cycleAdj i j then E i j else 0) =
+          (if cycAdj i j then 0 else E i j) := by
+      by_cases ha : cycleAdj i j
+      · have ha' : cycAdj i j := ha
+        simp [ha, ha']
+      · have ha' : ¬ cycAdj i j := ha
+        simp [ha, ha']
+    simp_rw [hie] at h
+    simpa only [illegal, missing, cycAdj, cycleAdj] using h
   obtain ⟨a, ha, hamass, hacost⟩ := exists_class_half X E hsumX hX hpair
     (fun i j => (henergy i j).1)
     (fun i j hij => (henergy i j).2) hdefect

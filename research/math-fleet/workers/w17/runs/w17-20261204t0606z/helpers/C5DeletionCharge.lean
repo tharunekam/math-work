@@ -283,8 +283,16 @@ theorem ordered_illegal_le_missing_ninth
     · exact mul_nonneg (hw u) (hw v)
     · exact le_rfl
   have hFs (u v : V) : F u v = F v u := by
-    dsimp [F]
-    rw [cycleAdj_symm (g u) (g v), hsym u v, mul_comm (w u) (w v)]
+    by_cases ha : cycleAdj (g u) (g v)
+    · have ha' : cycleAdj (g v) (g u) := (cycleAdj_symm (g u) (g v)).mp ha
+      by_cases hr : R u v
+      · have hr' : R v u := (hsym u v).mp hr
+        simp [F, ha, ha', hr, hr']
+      · have hr' : ¬ R v u := fun h => hr ((hsym u v).mpr h)
+        simp [F, ha, ha', hr, hr', mul_comm]
+    · have ha' : ¬ cycleAdj (g v) (g u) :=
+        fun h => ha ((cycleAdj_symm (g u) (g v)).mpr h)
+      simp [F, ha, ha']
   have hL :
       L = ∑ u : V, ∑ v : V, if bad u ∧ ¬ bad v then F u v else 0 := by
     change (∑ u : V, wB u * l u) = _
