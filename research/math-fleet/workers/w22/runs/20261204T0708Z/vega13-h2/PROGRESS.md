@@ -226,3 +226,7 @@ The independent isolated replay passed all 32 cells (105 leaves and 1582 selecto
 ### Four submission strata and diagonal row specialization
 
 A lint-clean four-way reduction preserves the exact original statement; proposed child routing uses the actual decisions so equality is assigned consistently. The largest generated numerical child body is 342051 bytes before its shared lemmas. The new checked row rule handles 15963 of 20280 row shapes with one scalar comparison. The remaining 4317 general rows keep complete integer certificates. Official reduction and concrete numerical-leaf checks are tracked separately.
+
+### Five concrete submission files pass official lint
+
+The revised independent all-cell exact replay reduced the mixed plan from 1560 to 1225 selectors. All four complete generated Lean proof candidate files now pass unmodified official lint: 389388, 333637, 259579, 418915 bytes. The parent reduction also passes lint. Store these five sources for reproducibility, not publication: full official kernel verdicts are pending. Region 11 now has a concrete compressed flat theorem without placeholders.
