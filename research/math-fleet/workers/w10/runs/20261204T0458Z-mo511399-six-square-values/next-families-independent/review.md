@@ -1,0 +1,15 @@
+# Independent review of two new finite searches
+
+The Sadowski and Andrašek formulas supplied 197 distinct models over the stated parameter intervals. The supplied previous-family receipts account for 83 exclusions. The remaining 114 triples are disjoint from that roster and each has four distinct positive source inputs. The independent replay verified all 456 exact ordinates and inclusion of the upper endpoint \(10^{120}\). A separate direct scan through \(x=5000\) on every curve checked 570,000 products and recovered 77 inputs, exactly the archived values in that smaller interval.
+
+The complete prime factorizations of the relevant coefficient differences were checked by multiplication with recursive primality proofs. Each recorded local Kummer coordinate was reconstructed, including torsion exceptions and the original bit encodings. Independent linear algebra on the 3,610 exhibited local points across 1,748 local places gave the same 1,096 projected classes from 209,408 quantitative candidates. The further fixed-modulus tests left 860 classes. The analytic number of continued-fraction streams matched each class and totaled 23,092. Records from the completed run sum to 5,092,857 convergents and 16,613 Pell solutions. Those long streams were not re-executed in this review.
+
+The first-coordinate squareclass comparison ordered 55 curves ahead of 59. It supplies a necessary restriction and ranking statistic. It establishes no new rational point or Mordell–Weil rank. All 114 models were evaluated through the given positive-input bound.
+
+The original six Jurašić parameter keys and the new 38 keys are disjoint and exhaust the 44-key roster from the earlier independent normalization proof. For each new row, binomial recomputation of the quadratic-unit powers gave the original and primitive triples, the designated three positive inputs and their 114 square roots. Exact chord arithmetic checked all 114 signed coefficient labels and all 38 reported half-point doublings. Each archived search reports 627 distinct finite abscissas at radius 12 and exactly three positive values. This review directly rechecked its positive labels. The total 627 and absence of further positives in those balls rely on the archived group enumeration. Neither calculation determines all rational or integral points.
+
+## A distinct proposed construction
+
+The degree-two isogeny with kernel \((0,0)\) on \(Y^2=u(u^2+A u+B)\) sends \(u\) to \(u'=u+A+B/u=(Y/u)^2\) and \(Y\) to \(Y'=Y(1-B/u^2)\). Its target has roots \(0,A-2\sqrt B,A+2\sqrt B\) when \(B\) is a rational square. The image points therefore already have square abscissas on a rationally split target. The two seed models and their exact initial images are in isogeny-seeds.json.
+
+A construction can combine independent source points, transport the resulting points and their target torsion translates, and test whether six distinct abscissas admit a single positive-integer normalization. The attached data establish the algebraic map and seed feasibility. They do not certify any normalized six-input example.
