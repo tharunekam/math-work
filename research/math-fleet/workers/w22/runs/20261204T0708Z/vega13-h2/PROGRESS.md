@@ -166,3 +166,21 @@ Cells 5 and 24 each passed fresh decoding and exact replay. Together with the pr
 ### Two full canonical regions checked
 
 The broad regions 18 and 19 now have a kernel-checked sparse-half proof using one support and only their four shared inequalities. The exact source of this worker diagnostic has six progress markers; a separate marker-free canonical assembly is under verification for production. CanonicalForms independently checks all 494 coefficients and the 38 strictness flags against upstream admissibility. The cell 17 one-mask arithmetic took 84.151 seconds here, versus 180 seconds for the factored pilot. This does not establish the full submission runtime.
+
+### Exact affine case completion: 13, 20, 29
+
+Cell 13: 3 exhaustive splits, 4 quadratic leaves, 75 positive selectors, and 1950 checked row implications. Binary packet size 19042 bytes.
+Cell 20: 2 exhaustive splits, 3 quadratic leaves, 31 positive selectors, and 806 checked row implications. Binary packet size 9365 bytes.
+Cell 29: 1 exhaustive splits, 2 quadratic leaves, 37 positive selectors, and 962 checked row implications. Binary packet size 16142 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 28 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### Exact affine case completion: 28
+
+Cell 28: 13 exhaustive splits, 14 quadratic leaves, 309 positive selectors, and 8034 checked row implications. Binary packet size 71271 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 29 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### Exact coverage 29/32 and two Lean adapter receipts
+
+Exact replay closed cell 13 with four leaves and cell 28 with fourteen. Cells 20 and 29 have smaller verified replacement certificates. Remaining outer cells: 4, 8 and 12. The full upstream proof is not yet complete. The packed affine energy adapter and the endpoint graph adapter passed the pinned kernel on the standard axiom set.
