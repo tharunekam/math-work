@@ -12,7 +12,7 @@ Three first-level children were freshly accepted by the unmodified official chec
 
 The shared prerequisite is `reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean`, Git blob `e54a83220f9c5802e87c2fc0f06f801618cce7df`. It landed in canonical commit `93b0799e1349ac590553ead7944d54a4080461fc`. Each checked file is a conditional reduction with four child obligations, whose archived proof tree remains in the 73-file recovery manifest. These checks do not by themselves establish the full Green14 root conjecture.
 
-The [original artifact and its raw contents](official-results/47403552628/) preserve all 40 artifact members and the original ZIP, SHA-256 `69384c94c8d0782e1708556911d67f769ff82428b399d807d4d0ded2926beb7c`. The raw verdict bytes have not been edited. Sources match their original signed hashes exactly. The [request and checker driver](official-check/) are preserved with their immutable workflow source at `fd77c9ea60b9ce8235f937d2b7acde6bb46a552a`.
+The [original artifact and its raw contents](official-results/47403552628/) preserve all 40 artifact members and the original ZIP, SHA-256 `69384c94c8d0782e1708556911d67f769ff82428b399d807d4d0ded2926beb7c`. An [independent artifact review](official-review.json) verified all source, prerequisite, verdict, invocation, and ZIP hashes. The raw verdict bytes have not been edited. Sources match their original signed hashes exactly. The [request and checker driver](official-check/) are preserved with their immutable workflow source at `fd77c9ea60b9ce8235f937d2b7acde6bb46a552a`.
 
 ## Next publisher action
 
