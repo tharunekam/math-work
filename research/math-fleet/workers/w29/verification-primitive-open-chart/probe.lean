@@ -460,7 +460,9 @@ theorem exists_common_principal_open_of_hypersurface_model {k K : Type u}
   haveI : Algebra.IsStandardOpenImmersion T U := inferInstance
   haveI : Algebra.IsStandardOpenImmersion Q U :=
     Algebra.IsStandardOpenImmersion.trans Q T U
-  obtain ⟨b, hb⟩ := Algebra.IsStandardOpenImmersion.exists_away Q U
+  obtain ⟨b, hb⟩ := @Algebra.IsStandardOpenImmersion.exists_away Q U
+    (inferInstance : CommSemiring Q) (inferInstance : CommSemiring U)
+    (inferInstance : Algebra Q U) (inferInstance : Algebra.IsStandardOpenImmersion Q U)
   letI : IsLocalization.Away b U := hb
   have hb0 : b ≠ 0 := by
     intro h

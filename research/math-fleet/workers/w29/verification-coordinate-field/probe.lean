@@ -40,7 +40,7 @@ theorem coordinate_field_eq
     intro h
     have hX : (MvPolynomial.X (i, (0 : Fin 3)) : MvPolynomial (Fin n × Fin 3) k) = 0 :=
       hpind (by simp [h])
-    exact MvPolynomial.X_ne_zero hX
+    exact MvPolynomial.X_ne_zero (i, (0 : Fin 3)) hX
   have hpD (q : Fin n × Fin 3) : algebraMap E L (p q.1 q.2) ∈ D := by
     rcases q with ⟨i, j⟩
     fin_cases j
@@ -52,6 +52,7 @@ theorem coordinate_field_eq
         rw [hrel]
         dsimp only [τ]
         ring
+      change algebraMap E L (p i 2) ∈ D
       rw [heq]
       exact D.sub_mem (D.mul_mem (htD i.succ) (hrD (i, 0)))
         (D.mul_mem (hrD (i, 1)) (htD 0))
@@ -87,7 +88,7 @@ theorem coordinate_field_eq
   change N.restrictScalars k = D
   refine le_antisymm ?_ ?_
   · have hND : N.toSubfield ≤ D.toSubfield :=
-      IntermediateField.adjoin_le_subfield
+      IntermediateField.adjoin_le_subfield E {τ}
         (by rintro _ ⟨e, rfl⟩; exact hE e)
         (Set.singleton_subset_iff.mpr (htD 0))
     exact fun z hz => hND hz

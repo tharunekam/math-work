@@ -77,14 +77,15 @@ theorem base_point_surjective (k A : Type*) [Field k] [CommRing A] [Algebra k A]
 theorem base_point_kernel_injective (k A : Type*) [Field k] [CommRing A] [Algebra k A] :
     Function.Injective (fun f : A →ₐ[k] k => RingHom.ker f.toRingHom) := by
   intro f g he
+  change RingHom.ker f.toRingHom = RingHom.ker g.toRingHom at he
   apply AlgHom.ext
   intro a
   have hm : a - algebraMap k A (f a) ∈ RingHom.ker f.toRingHom := by
     change f (a - algebraMap k A (f a)) = 0
-    rw [map_sub, f.commutes, sub_self]
+    simp only [map_sub, f.commutes, Algebra.algebraMap_self_apply, sub_self]
   rw [he] at hm
   change g (a - algebraMap k A (f a)) = 0 at hm
-  rw [map_sub, g.commutes] at hm
+  simp only [map_sub, g.commutes, Algebra.algebraMap_self_apply] at hm
   exact (sub_eq_zero.mp hm).symm
 
 /-- Degree-one closed points are exactly rational points, with multiplicity one. -/
@@ -96,8 +97,10 @@ noncomputable def degreeOneEquiv (k A : Type*) [Field k] [Finite k] [CommRing A]
     ⟨RingHom.ker f.toRingHom,
       RingHom.ker_isMaximal_of_surjective f.toRingHom (base_point_surjective k A f)⟩
   have hk (f : A →ₐ[k] k) : degree k A (kernelPoint f) = 1 := by
-    have h := (Ideal.quotientKerAlgEquivOfSurjective (base_point_surjective k A f)).toLinearEquiv.finrank_eq
-    simpa only [Module.finrank_self] using h
+    change Module.finrank k (A ⧸ RingHom.ker f.toRingHom) = 1
+    let e : (A ⧸ RingHom.ker f.toRingHom) ≃ₐ[k] k :=
+      Ideal.quotientKerAlgEquivOfSurjective (base_point_surjective k A f)
+    simpa only [Module.finrank_self] using e.toLinearEquiv.finrank_eq
   let toPoint (f : A →ₐ[k] k) := (⟨kernelPoint f, hk f⟩ :
     {m : MaximalSpectrum A // degree k A m = 1})
   apply Equiv.ofBijective toPoint
