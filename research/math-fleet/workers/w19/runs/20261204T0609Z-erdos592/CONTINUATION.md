@@ -530,6 +530,10 @@ The necessary half-graph condition is realized by actual graphs for the full kno
 
 The latest immutable upstream audit at a1f8bb19faf044c6e2152b76c5a431646fd6ace0 found the same eleven checker, catalog and staging blobs, zero search hits for the exact problem ID in upstream PRs, and a 404 for the exact proof path. The target remains in progress.
 
+## The order type of the unavoidable induced graph is exactly ω+ω
+
+`W19HereditaryOrderedLadder.ordered_iff` proves in every universe, for each countable exponent δ, that the registered Ramsey relation at α=ω^δ fails if and only if there is a triangle-free graph on α in which every full suborder contains an induced half-graph with both independent sides strictly increasing and one entire side before the other. The image in that same carrier has order type exactly ω+ω, computed by an explicit order isomorphism, with either orientation allowed. There is no extra no-independent-set premise on the right. The local form requires triangle-freeness only inside the chosen S and applies for type(S)≥α.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

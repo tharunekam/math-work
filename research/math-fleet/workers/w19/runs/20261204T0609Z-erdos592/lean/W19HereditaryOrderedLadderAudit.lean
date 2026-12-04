@@ -1,0 +1,4 @@
+import W19HereditaryOrderedLadder
+#print axioms W19HereditaryOrderedLadder.alternative
+#print axioms W19HereditaryOrderedLadder.failure_iff
+#print axioms W19HereditaryOrderedLadder.ordered_iff
