@@ -1,0 +1,3 @@
+# All 25 archived negative degree-10 representatives verified
+
+Packet 100 / run 47329621727 (job 145037866127) passed the field, family and packed arithmetic modules (154 of 166 guarded declarations). All 25 selected negative degree-10 representatives and their numerical checks are certified. Only the final module failed: unnecessary assumption search in seven positive-case transports caused recursion errors. Packet 111 replaces exactly seven instances with explicit equality transport to the named uniformity proof; it retains all source data and statements. Degree 24's first 274 of 360 numerical rows now have guards. Its final three 29/29/28 row blocks are redistributed in 109, with the same proof bodies and time limit.
