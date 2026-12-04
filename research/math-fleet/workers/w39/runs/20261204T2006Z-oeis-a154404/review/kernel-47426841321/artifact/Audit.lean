@@ -1,0 +1,37 @@
+import Rough73
+example : ∀ n : ℕ, 49807516614308 ≤ n → HouZengRough.HasThree n := HouZengRough.three_rough_residuals
+#print axioms HouZengRough.weighted_union_bound
+#print axioms HouZengRough.weighted_survivor_count
+#print axioms HouZengRough.bucket_sound
+#print axioms HouZengRough.family_sound
+#print axioms HouZengRough.three_rough_residuals
+#print axioms HouZengRough.RoughClass00.bound
+#print axioms HouZengRough.RoughClass01.bound
+#print axioms HouZengRough.RoughClass02.bound
+#print axioms HouZengRough.RoughClass03.bound
+#print axioms HouZengRough.RoughClass04.bound
+#print axioms HouZengRough.RoughClass05.bound
+#print axioms HouZengRough.RoughClass06.bound
+#print axioms HouZengRough.RoughClass07.bound
+#print axioms HouZengRough.RoughClass08.bound
+#print axioms HouZengRough.RoughClass09.bound
+#print axioms HouZengRough.RoughClass10.bound
+#print axioms HouZengRough.RoughClass11.bound
+#print axioms HouZengRough.RoughClass12.bound
+#print axioms HouZengRough.RoughClass13.bound
+#print axioms HouZengRough.RoughClass14.bound
+#print axioms HouZengRough.RoughClass15.bound
+#print axioms HouZengRough.RoughClass16.bound
+#print axioms HouZengRough.RoughClass17.bound
+#print axioms HouZengRough.RoughClass18.bound
+#print axioms HouZengRough.RoughClass19.bound
+#print axioms HouZengRough.RoughClass20.bound
+#print axioms HouZengRough.RoughClass21.bound
+#print axioms HouZengRough.RoughClass22.bound
+#print axioms HouZengRough.RoughClass23.bound
+#print axioms HouZengRough.RoughClass24.bound
+#print axioms HouZengRough.RoughClass25.bound
+#print axioms HouZengRough.RoughClass26.bound
+#print axioms HouZengRough.RoughClass27.bound
+#print axioms HouZengRough.RoughClass28.bound
+#print axioms HouZengRough.RoughClass29.bound

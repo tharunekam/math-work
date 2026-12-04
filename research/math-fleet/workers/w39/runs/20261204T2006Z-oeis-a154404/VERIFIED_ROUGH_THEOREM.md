@@ -1,0 +1,11 @@
+# Verified universal rough-residual theorem
+
+For every natural number n≥49,807,516,614,308, there are at least three distinct shifts x=F_s+C_t with2≤s≤n+1 and1≤t≤n such that n−x≥3 and no prime q≤73 divides n−x. In particular the residuals are odd. This is a complete theorem about rough residuals. It does not assert that any residual is prime and does not settle Hou–Zeng.
+
+The generated proof partitions n into30residue classes. Each class supplies distinct shifts with positive integer weights. Every prime can intercept only the corresponding single residue bucket. A general weighted-union theorem bounds the total intercepted weight; the remaining mass exceeds the largest possible mass of two shifts. The retained shifts therefore form a list with no duplicates and length at least three. Every index, sum, bucket bound and mass inequality is checked by ordinary kernel reduction. No numerical optimizer is trusted by Lean.
+
+The pinned Lean4.33.1/Mathlib runtime accepted the complete theorem in run47426841321, job145369462826, on execution commit b669d93bf63743b50626b1f1ce2f8da37c7c3e94. There were37successful compiler commands and35actual axiom reports; every reported axiom is among propext,Classical.choice,Quot.sound. The unchanged registered statement contains its original unproved main, but no audited theorem depends on sorryAx.
+
+The original121,873-byte artifact ZIP is preserved alongside all76members, the full original job log, raw result.json and a separate root audit. ZIP SHA256: fb5ec0bd18a9cacc770e085490bdede60b48d23d193f31a37638636b5e036863. Root verified every recorded source/log hash, exact helper source identity, all37exit codes and every one of the35axiom lists. Run `python verify_receipt.py` inside review/kernel-47426841321 to repeat that archive audit. This is receipt verification, not a second compiler execution.
+
+The stronger prime97 assertion remains an independently audited integer certificate; it is not covered by this Lean verdict. The full original-target checker has not accepted a solution or disproof for W39, and no upstream proof PR has been opened for it. The supported upstream submission path requires the exact full theorem or an existing reduction step; the verified partial theorem is retained as research rather than mislabeled as a full solution.
