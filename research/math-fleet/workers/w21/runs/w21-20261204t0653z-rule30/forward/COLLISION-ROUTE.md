@@ -51,7 +51,9 @@ and the fact that alternating rows are fixed by Rule30. This permits
 arbitrarily many repeated short windows for other finite seeds. The
 singleton's actual orbit must supply the missing restriction.
 
-The helper's mathematical derivation is complete. Lean checking and
-independent source-binding review were pending when this file was
-written. No full-target proof, acceptance, or upstream merge is claimed.
+The independent claims_audit agent checked the arithmetic and its exact
+source binding. In particular, c>a ensures that the source natural
+subtraction c-a is the integer difference used in the helper. Lean
+checking remains pending. No full-target proof, acceptance, or upstream
+merge is claimed.
 
