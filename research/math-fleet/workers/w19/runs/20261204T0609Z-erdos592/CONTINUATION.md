@@ -394,6 +394,12 @@ For genuine winning height-three inside games with fixed positive records, `W19F
 
 For the next six/five-cut layer the independent executable classification lists 19,683 physical profile pairs. In first-match order S covers 13,714, U a further 2,837, the adjacent-host criteria a further 2,473, leaving 659 residual pairs with proposed explicit physical certificates. `W19SixGapTables` verifies the link from actual physical table digits to gap profiles. `W19SevenCutCover` builds a single checked cover from pointwise certificate existence at six/five. The gap classifier, finite-row checks and exact residual word lookup still have to connect before any unconditional seven/six-cut conclusion.
 
+## The analytical recognizer produces actual checked words
+
+`W19AnalyticCover.entry` proves that every S, U, or adjacent maximal-gap case recognized by the executable classifier yields a physical entry whose word passes the checker and whose two recorded digit lists exactly match the requested profiles. This theorem applies to arbitrary finite lengths. The six/five catalogue combines this general proof with only 659 explicit residual words. The first native table pieces and residual batches are included with exact receipts. The independent Python candidate audit reproduces all 659 published words (lengths 18–27) and their exact order.
+
+An exploratory search then checked the next seven/six-cut layer of 177,147 static profile pairs. First-match totals were 117884 S, 25295 U, 26310 adjacent-host, and 7658 residual searches. Every residual returned a replayable three-owner schedule. The Python experiment neither completes a new Lean lower bound nor resolves arbitrary lengths.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

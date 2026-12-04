@@ -1,0 +1,11 @@
+# Conditional seven/six physical-cut obstruction
+
+The only premise to W19SevenCutLift.failure_iff is W19SevenCutCover.Certificates. For every positive physical table l with six leaves and every positive table r with five leaves, it asks for a word accepted by the actual kernel checker on the exact ordered digital record pair (digits l, digits r). The premise is existential per pair and supplies no single list. Its truth is a separate mathematical or finite-certificate obligation.
+
+W19SevenCutCover.entries constructs the single finite list by choosing a supplied valid word for each eligible pair in the cross-product of the complete six-leaf and five-leaf enumerations, then appending those words to the earlier W19FiveCutLookup.entries. The functions checked and found establish total validity and exact physical coverage. The zero-right case is already excluded by the previous winning payoff W19InsideSixCuts.Large.
+
+W19SevenCutLift.thin applies the verified finite-avoidance theorem to this combined list on the original pair game. The resulting winning payoff is W19SevenCutLift.Large and does not mention any chosen certificates. It excludes every six/five record pair as well as the earlier smaller cases. W19SevenCutLift.large_cuts uses actual physical reads and the inside cut-balance equality to obtain at least seven left and six right cuts.
+
+W19SevenCutLift.refine starts from the actual six/five reservoir obstruction for a triangle-free countergraph. It invokes W19SixCutReservoir.witness on the stronger payoff and the final subsequence. The edge, both physical reads, the inside direction, the cut-count bounds and membership of every chronological numerical Builder value in the range of that same winning subsequence are witnessed by one trace. Its range remains inside the originally prescribed infinite reservoir, and its numerical chronology is strictly increasing above the originally prescribed floor.
+
+Conditional failure_iff gives this strengthened obstruction on a single normalized countergraph, at every infinite reservoir and every floor, assuming failure of the Ramsey predicate at ω^(ω³). Its reverse direction uses triangle-freeness and absence of a full independent set. It does not assert the per-record premise, existence of a countergraph, or the full Erdős 592 classification.
