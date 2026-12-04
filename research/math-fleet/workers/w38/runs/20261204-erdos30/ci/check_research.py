@@ -33,7 +33,7 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean']
+source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean']
 source_text = '\n'.join((root / path).read_text() for path in source_paths)
 if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
     raise SystemExit('Forbidden source token')
@@ -42,7 +42,7 @@ env['LEAN_PATH'] = ':'.join([str(out), str(fc / '.lake/build/lib/lean')] + [str(
     for p in sorted((fc / '.lake/packages').iterdir()) if p.is_dir()])
 env['LEAN_NUM_THREADS'] = '1'
 receipt = {
-    'scope': 'Finite quadratic perturbation, affine normalization, five-mark checks, and the finite Singer73 compression/window certificate, an elementary involution/cubic-orbit lemma, a general displacement plateau theorem, the finite two-uniform edge disjoint-pair identity, the four-phase pair-frame algebra identity, weighted cross-window correlations for perfect difference sets, a modular Sidon lift to the closed period and a lower bound for the upstream extremal function, a finite-field proof of the q+1 lower bound on prime-power squares and the all-N nearest-prime-power lower deficit, and the missing-difference polynomial localizer with its degree-six extension obstruction; not the complete cubic countermodel, not a uniform compression criterion, and not Erdos30.erdos_30.',
+    'scope': 'Finite quadratic perturbation, affine normalization, five-mark checks, and the finite Singer73 compression/window certificate, an elementary involution/cubic-orbit lemma, a general displacement plateau theorem, the finite two-uniform edge disjoint-pair identity, the four-phase pair-frame algebra identity, weighted cross-window correlations for perfect difference sets, a modular Sidon lift to the closed period and a lower bound for the upstream extremal function, a finite-field proof of the q+1 lower bound on prime-power squares and the all-N nearest-prime-power lower deficit and the endpoint-strip gain inside a prime-power gap, and the missing-difference polynomial localizer with its degree-six extension obstruction; not the complete cubic countermodel, not a uniform compression criterion, and not Erdos30.erdos_30.',
     'official_oma_verdict': None,
     'full_target_proved': False,
     'formal_conjectures_pin': actual_pin,
@@ -106,6 +106,8 @@ modules = [
     (root / 'lower/BoseChowlaField.lean', root / 'lower', 'BoseChowlaField'),
     (root / 'lower/CyclicWindowLower.lean', root / 'lower', 'CyclicWindowLower'),
     (root / 'lower/PrimePowerIntervals.lean', root / 'lower', 'PrimePowerIntervals'),
+    (root / 'lower/CyclicWindowSurplus.lean', root / 'lower', 'CyclicWindowSurplus'),
+    (root / 'lower/PrimePowerSurplus.lean', root / 'lower', 'PrimePowerSurplus'),
     (root / 'ci/ResearchGuard.lean', root / 'ci', 'ResearchGuard'),
 ]
 

@@ -8,6 +8,8 @@ import WindowCorrelation
 import MissingDifferenceLocalizer
 import SingerBoundary
 import PrimePowerIntervals
+import PrimePowerSurplus
+import CyclicWindowSurplus
 import CyclicWindowLower
 import BoseChowlaField
 import CyclicBoundary
@@ -103,3 +105,10 @@ import CyclicBoundary
 #print axioms W38.PrimePowerIntervals.finite_field_window
 #print axioms W38.PrimePowerIntervals.prime_power_window
 #print axioms W38.PrimePowerIntervals.lower_deficit_le_prime_power_distance
+
+#print axioms W38.SingerWindows.cyclic_window_strip_lower
+#print axioms W38.SingerWindows.cyclic_window_surplus
+
+#print axioms W38.PrimePowerIntervals.field_strip_lower
+#print axioms W38.PrimePowerIntervals.prime_power_strip_lower
+#print axioms W38.PrimePowerIntervals.extra_mark_inside_gap

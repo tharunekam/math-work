@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T23:07:42.920Z",
+  "updated_at": "2026-12-04T23:15:07.042Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -170,7 +170,7 @@
       "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47443368136/RESEARCH_KERNEL_RECEIPT.json"
     },
     "passed_theorem_count": 78,
-    "pending_theorem_count": 0,
+    "pending_theorem_count": 5,
     "latest_failed_run": {
       "run": 47442675002,
       "job": 145424165683,
@@ -220,7 +220,10 @@
       "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47440080186/RESEARCH_KERNEL_RECEIPT.json",
       "checked_theorems": 64
     },
-    "pending_modules": [],
+    "pending_modules": [
+      "lower/CyclicWindowSurplus.lean",
+      "lower/PrimePowerSurplus.lean"
+    ],
     "intermediate_diagnostics": {
       "run": 47442921438,
       "job": 145425610823,
@@ -286,6 +289,12 @@
     "consecutive_gaps": {
       "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-consecutive-gap-lower.md",
       "scope": "Ordinary proof for actual cyclic perfect difference sets. The largest rank-k spacing saves an extra order sqrt(q) beyond the distinctness bound for k=o(q); the savings are insufficient to interpolate arbitrary prime-power gaps."
+    },
+    "strip_gain": {
+      "status": "SOURCE_PUSHED_CHECK_PENDING",
+      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/PrimePowerSurplus.lean",
+      "result": "For a prime power b and 1≤a≤b−2, the true maximum at N=(a+1)b−1 is at least a+2. The previous all-prime-power averaging guarantee there was exactly a+1 when a,b are consecutive prime powers.",
+      "general": "For a modular Sidon set with b marks in a cyclic group of order M, subtracting two endpoint strips gives b(L+r) ≤ M h(L)+r² whenever r≤L and L+r≤M."
     }
   },
   "latest_upper_result": {
