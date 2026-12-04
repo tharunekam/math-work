@@ -157,9 +157,9 @@ For every prescribed divergence h(n)→∞ there are disjoint subsets of the Gau
 
 The dense large-color construction reaches the sharp residue-saving exponent log(2)−1/2. A second construction gives an explicit upper for *each prescribed pair* 1≤m≤n with h=n/m→∞: the larger-size classical benchmark times exp(−(log 2+o(1)) log h/log log h). For this construction, every difference norm is M times another represented integer; a Gaussian factor allocation and lattice rounding give the matching count when both radii contain many modulus cells. Its gain cannot be transferred to the balanced scale by trimming.
 
-## Formal divisibility engine (kernel check pending)
+## Formal divisibility engine (kernel verified in run 47444678048)
 
-The proposed five-declaration extension proves that an integral quotient of two represented sums of squares is again represented. It applies that fact to the complete actual Euclidean distance set when the larger-color norms and smaller-color coordinates satisfy the indicated divisibility, bounding the palette by one ordinary represented-integer counting function. No analytic theorem or asymptotic is assumed by that finite lemma.
+The kernel-verified five-declaration extension proves that an integral quotient of two represented sums of squares is again represented. It applies that fact to the complete actual Euclidean distance set when the larger-color norms and smaller-color coordinates satisfy the indicated divisibility, bounding the palette by one ordinary represented-integer counting function. No analytic theorem or asymptotic is assumed by that finite lemma.
 
 ## Dense balanced Gaussian masks: a uniform lower bound
 
@@ -169,11 +169,15 @@ For two arbitrary positive-density masks in a square Gaussian lattice, a two-col
 
 For arbitrary square Gaussian masks with at least one fixed positive density, the two-cutoff sieve gives the matching loss exponent log(2)−1/2 on log log of the reciprocal smaller density, down to geometric-mean density C/log T. Its proof normalizes a finite product of middle-prime measures, uses bounded differences to control the distribution across all pins, and estimates the high-prime modes by the two-dimensional large sieve. This matches the dense-large-color construction in exponent rather than leading constant. The exact equal-cardinality unrestricted assertion remains open.
 
+## Arbitrary lattice shapes and the all-field regular-window coefficient
+
+The pinned collision bound for any primitive integral Gram matrix G has absolute constants and is uniform over arbitrary real pins, even when the lattice varies: E≪T²(1+τ(det G) log(T)/√det G). The separate two-color method handles dense masks in any fixed pair of planar lattices and gives a divisor-rate loss bound for equal moderately sparse Gaussian masks. For all fixed quadratic norm field data, the ordinary coefficient calculation now gives a positive uniform infimum, with no generalized Brauer–Siegel equality assumed; this is a statement about leading coefficients and does not bound the onset under changing fields. The full exact root is not proved.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
-3. The authoritative verified count is 268 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
+3. The authoritative verified count is 273 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
