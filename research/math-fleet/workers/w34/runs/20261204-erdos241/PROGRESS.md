@@ -36,7 +36,7 @@ The new ModularAlgebra declaration is a conditional real-algebra implication. It
 
 The runtime is Lean 4.33.1, FormalConjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Receipt SHA256: `14b64616652b9d96d840e911bf9358918d421a05b35f3729da439573cf1619c2`. ZIP SHA256: `320cad29b189cb50d98830909796783c9fa280437a6dab2746ff80b23dc8b620`.
 
-The separate clean 113-declaration milestone at source `2472a3fee92da4b7940c5c5b6bb548fa47eb4d22` remains preserved in [run 47417105044's receipt](checks/run-47417105044/artifact/development-receipt.json) and STATE's `previous_clean_development_check`. Earlier complete and failed receipts remain in their original run directories. No development rerun is pending at this checkpoint. The full official upstream checker has not been run.
+The separate clean 113-declaration milestone at source `2472a3fee92da4b7940c5c5b6bb548fa47eb4d22` remains preserved in [run 47417105044's receipt](checks/run-47417105044/artifact/development-receipt.json) and STATE's `previous_clean_development_check`. Earlier complete and failed receipts remain in their original run directories. A new 119-declaration development request is pending, as detailed below; the verified scope in this section remains the clean 114-declaration milestone. The full official upstream checker has not been run.
 
 ## Mathematical scope and remaining gap
 
@@ -84,6 +84,16 @@ A bounded upstream PR refresh is preserved in [the audit record](audits/upstream
 
 The [final independent modular-energy review](audits/modular-energy-review-final.md) found no remaining substantive gap in the corrected written argument. Its two minor kernel qualifications are now explicit in the research note. The accompanying exact BigInt replay and receipt preserve 19,200 smoothing cases, 4,800 occupancy cases, 8,280 modular-Sidon cases, and 5,440 rational periodization samples, with zero failures. The numerical tensor lower check uses only the universal constant 1/2; it does not certify the unknown optimal c_*. This remains a written analysis result, outside the Lean receipt.
 
-[RESEARCH_SHIFTED_ENERGY.md](RESEARCH_SHIFTED_ENERGY.md) derives the finite bound E6(d)+17m≤2m³+6m²+10 for nonzero d∈A−A from the checked component lemmas. Its assembly into a new Lean theorem is in preparation. An exact replay of fourteen sparse-family examples is preserved in validation/energy6-on-difference-probe.py and the adjacent receipt. Those examples do not settle the stronger leading-coefficient-one question.
+[RESEARCH_SHIFTED_ENERGY.md](RESEARCH_SHIFTED_ENERGY.md) derives the finite bound E6(d)+17m≤2m³+6m²+10 for nonzero d∈A−A from the checked component lemmas. Its assembly is now a proof-complete candidate in W34EnergyDifference, pending hosted verification. An exact replay of fourteen sparse-family examples is preserved in validation/energy6-on-difference-probe.py and the adjacent receipt. Those examples do not settle the stronger leading-coefficient-one question.
 
 The root theorem remains open with one explicit placeholder in its excluded skeleton. The latest passing Lean scope is still the 16 modules and 114 declarations recorded above.
+
+## Pending upstream-definition and shifted-energy check
+
+Request prepared at 2026-12-04T20:52:54Z. The requested scope is 18 modules and 119 declarations: the clean 114-declaration baseline plus three W34EnergyDifference declarations and two W34UpstreamBridge declarations. Neither new module is claimed as checked until its exact hosted run passes.
+
+W34EnergyDifference assembles the retained-difference count and the finite bound E6(d)+17m≤2m³+6m²+10 for nonzero d∈A−A with m≥2. W34UpstreamBridge imports the actual pinned Erdos241.f definition, identifies it definitionally with W34Maximum.maxCard, and transfers the checked elementary support bound to that upstream definition. It does not use any admitted upstream theorem.
+
+The driver now performs the fixed prerequisite command `lake --wfail build 'FormalConjectures.ErdosProblems.«241»'` when W34UpstreamBridge is requested. The prerequisite's exact source, build log, invocation and compiled-module hash are included in the development receipt. The pinned upstream statement library contains existing conjecture stubs; building it supplies definitions and is not a verification of those conjectures. Both new bridge theorems must still pass the unchanged transitive axiom audit, which permits only propext, Classical.choice and Quot.sound and rejects sorryAx. Workflow permissions, runtime pins and all research-module checks are unchanged.
+
+The root remains IN_PROGRESS with one explicit placeholder in its excluded skeleton, official_checked=false and no submission PR. The analytic premise and the coefficient-one asymptotic remain unresolved.

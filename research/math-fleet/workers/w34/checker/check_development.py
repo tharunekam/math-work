@@ -125,6 +125,26 @@ def main():
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(("OMA_", "GH_", "GITHUB_", "ACTIONS_"))
                and k not in {"GIT_ASKPASS", "SSH_ASKPASS"}}
+        if any(spec.get("module") == "W34UpstreamBridge" for spec in specs):
+            prerequisite = out / "prerequisite-erdos241"
+            prerequisite.mkdir()
+            source_rel = Path("FormalConjectures/ErdosProblems/241.lean")
+            upstream_source = (formal / source_rel).read_bytes()
+            (prerequisite / "241.lean").write_bytes(upstream_source)
+            entry = {"module": "FormalConjectures.ErdosProblems.«241»",
+                     "purpose": "definition-only bridge; upstream conjecture proofs are not used",
+                     "source": source_rel.as_posix(), "source_sha256": sha(upstream_source),
+                     "formal_commit": FORMAL, "status": "failed"}
+            receipt["prerequisites"] = [entry]
+            save(out / "development-receipt.json", receipt)
+            invoke(["lake", "--wfail", "build", "FormalConjectures.ErdosProblems.«241»"],
+                   formal, env, prerequisite, "build", 1800)
+            olean = formal / ".lake/build/lib/lean/FormalConjectures/ErdosProblems/241.olean"
+            require(olean.is_file(), "missing compiled upstream definition module")
+            entry["olean_sha256"] = sha(olean.read_bytes())
+            entry["status"] = "built"
+            require(snapshot(formal) == before, "runtime changed during prerequisite build")
+            save(out / "development-receipt.json", receipt)
         with tempfile.TemporaryDirectory(prefix="w34-lean-", dir=os.environ["RUNNER_TEMP"]) as tmp:
             work = Path(tmp)
             env["LEAN_PATH"] = str(work) + os.pathsep + env.get("LEAN_PATH", "")
