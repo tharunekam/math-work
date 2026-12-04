@@ -7,6 +7,8 @@ These lemmas do not by themselves assert the physical matching conjecture.
 
 namespace WastlundReverseBarrier
 
+noncomputable section
+
 theorem complex_step
     (D a b c h z z₁ z₂ z₃ : ℂ) (V V₁ V₂ V₃ : ℝ)
     (hD : 0 < D.re)
@@ -23,7 +25,9 @@ theorem complex_step
       _ ≤ (‖a * z₁ + b * z₂‖ + ‖c * z₃‖) + ‖h‖ :=
         add_le_add_right (norm_add_le _ _) _
       _ ≤ ((‖a * z₁‖ + ‖b * z₂‖) + ‖c * z₃‖) + ‖h‖ :=
-        add_le_add_right (add_le_add_right (norm_add_le _ _) _) _
+        by
+          have htri := norm_add_le (a * z₁) (b * z₂)
+          linarith
       _ = ‖a‖ * ‖z₁‖ + ‖b‖ * ‖z₂‖ + ‖c‖ * ‖z₃‖ + ‖h‖ := by
         simp only [norm_mul]
   have hp : D.re * ‖z‖ ≤ D.re * V := by
@@ -89,7 +93,7 @@ theorem uniform_deletion
   have ht0 : s - 1 ≠ 0 := by linarith
   dsimp [potential]
   field_simp
-  <;> ring
+  ring
 
 theorem independent_deletion (k s d α β : ℝ) :
     d * (potential k s (d - 1) α β - potential k s d α β) =
@@ -116,7 +120,7 @@ theorem drift_identity (a κ B q ρ e l : ℝ)
       (slope κ B q ρ + q) * (a + B * e - l) := by
   dsimp [slope, intercept]
   field_simp
-  <;> ring
+  ring
 
 theorem drift_bound (a κ B q ρ e l : ℝ)
     (hκ : 0 ≤ κ) (hB : 0 ≤ B) (hq : 0 ≤ q)
@@ -139,7 +143,7 @@ theorem intercept_formula (a κ B q ρ : ℝ)
       a * (κ / (ρ * (ρ + B)) + q / ρ) := by
   dsimp [intercept, slope]
   field_simp
-  <;> ring
+  ring
 
 theorem intercept_nonnegative (a κ B q ρ : ℝ)
     (ha : 0 ≤ a) (hκ : 0 ≤ κ) (hB : 0 ≤ B)
@@ -151,7 +155,7 @@ theorem intercept_nonnegative (a κ B q ρ : ℝ)
     (add_nonneg hρ.le hB)
 
 theorem numerical_margin (a η ρ : ℝ)
-    (ha : 0 ≤ a) (hη : 0 < η) (hη1 : η ≤ 1)
+    (_ha : 0 ≤ a) (hη : 0 < η) (hη1 : η ≤ 1)
     (haη : a ≤ η ^ 2 / 20) (hρη : 3 * η / 4 ≤ ρ) :
     a / ρ ^ 2 + 2 * a / ρ ≤ (2 : ℝ) / 9 := by
   have hρ : 0 < ρ := by linarith
