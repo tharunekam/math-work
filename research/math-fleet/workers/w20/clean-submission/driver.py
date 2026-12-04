@@ -9,6 +9,7 @@ import argparse
 import base64
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -190,6 +191,7 @@ def invoke(argv, cwd, results, label, env, timeout):
     started = utc()
     with (results / (label + ".stdout.log")).open("wb") as out, (results / (label + ".stderr.log")).open("wb") as err:
         invoked = list(argv)
+        scope_unit = None
         if label == "official-check":
             # Upstream tools/batch_check.sh applies this system-manager scope
             # when available. Keep the exact checker, defaults, and time limits.
@@ -199,6 +201,8 @@ def invoke(argv, cwd, results, label, env, timeout):
                                    timeout=20) if shutil.which("systemd-run") and shutil.which("sudo") else None
             used = probe is not None and probe.returncode == 0
             if used:
+                scope_unit = "w20-proof-" + str(os.getpid()) + ".scope"
+                cap = cap[:3] + ["--unit=" + scope_unit] + cap[3:]
                 # sudo's scrubbed PATH and HOME are not suitable for the non-root Lean installation.
                 # Forward only the named compiler/checkout environment, no credentials or thread settings.
                 names = ("PATH", "HOME", "LANG", "LC_ALL", "ELAN_HOME", "OMA_FC", "OMA_CHECK_GIT_SOURCE")
@@ -211,7 +215,21 @@ def invoke(argv, cwd, results, label, env, timeout):
         process = subprocess.Popen(invoked, cwd=cwd, env=env, stdout=out, stderr=err, start_new_session=True)
         timed_out = False
         try:
-            rc = process.wait(timeout=timeout)
+            if label == "official-check":
+                spec = importlib.util.spec_from_file_location("w20_resource_observer", Path(__file__).with_name("resource_scope.py"))
+                observer = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(observer)
+                rc = observer.wait_check(process, timeout, results, label, scope_unit, start)
+                if scope_unit:
+                    try:
+                        journal = subprocess.run(["journalctl", "--no-pager", "-o", "cat", "-n", "40", "-u", scope_unit],
+                                                 text=True, capture_output=True, timeout=10)
+                        lines = [line[:500] for line in journal.stdout.splitlines() if re.search("memory|killed|timeout|signal|result|fail|tasks", line, re.I)]
+                        write_json(results / "official-scope-end.json", {"unit":scope_unit,"journal_exit":journal.returncode,"messages":lines})
+                    except (OSError, subprocess.TimeoutExpired) as journal_error:
+                        write_json(results / "official-scope-end.json", {"unit":scope_unit,"unavailable":str(journal_error)})
+            else:
+                rc = process.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             timed_out = True
             os.killpg(process.pid, signal.SIGKILL)
@@ -300,7 +318,7 @@ def run(args):
         evidence_head = git(packet, "rev-parse", "HEAD")
         require(evidence_head == os.environ.get("GITHUB_SHA", evidence_head), "wrong evidence checkout")
         outcome["evidence_commit"] = evidence_head
-        for name in ("request.json", "driver.py"):
+        for name in ("request.json", "driver.py", "resource_scope.py"):
             shutil.copyfile(packet / name, results / name)
         require(not git(formal, "diff", "--name-only", "HEAD", "--"), "Formal Conjectures starts modified")
         require(git(formal, "rev-parse", "HEAD") == FORMAL_COMMIT, "wrong runtime checkout")
