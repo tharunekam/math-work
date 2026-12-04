@@ -1,0 +1,119 @@
+{
+  "task": "Bounded positive exact-target triage; no claims or proofs",
+  "observed_at_utc": "2026-12-04 06:42:56 UTC",
+  "canonical_tree_baseline": "b454b84e83c4c4183c6059668dc21700a18ffe0e",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "eligibility_limit": "No desk/next calls were made. Proof absence was checked against the stated local canonical tree baseline. Current open PRs were checked by full quoted ID in title/body and changed-file API.",
+  "conclusion": "No unclaimed, submission-eligible candidate with a credible complete proof plan was established among the candidates audited here. This is a bounded search result, not a claim that other unsolved targets are impossible.",
+  "catalog_screen": {
+    "known_roots_without_canonical_file": 259,
+    "warmup_roots_without_canonical_file": 6,
+    "main_limitation": "Most remaining known roots are deep published results; warmup labels include BB4 and Poincare cases."
+  },
+  "candidates": [
+    {
+      "id": "Erdos3.erdos_3.variants.gowers.R2.H1",
+      "proof_path": "proofs/Erdos3.erdos_3.variants.gowers.R2.H1.lean",
+      "canonical_file_absent_at_baseline": true,
+      "prerequisite": "reductions/Erdos3.erdos_3.variants.gowers.R2.lean",
+      "prerequisite_blob": "6ae8a09da439c40c64c5beb3622e473830fa6084",
+      "import": "OMAReductions.R_Erdos3_erdos_3_variants_gowers_R2",
+      "type_summary": "Discrete iterated Nat.log bound for r(k,N) implies real-log Gowers big-O bound.",
+      "feasibility": "Plausible Nat.log/Real.log and real-power bridge; not attempted.",
+      "excluded_by_open_pr": 177552,
+      "changed_path_confirmed": true,
+      "other_exact_open_prs": [
+        169004,
+        116077
+      ]
+    },
+    {
+      "id": "Erdos1191.erdos_1191.parts.i.R1.H2.R3.H2",
+      "proof_path": "proofs/Erdos1191.erdos_1191.parts.i.R1.H2.R3.H2.lean",
+      "canonical_file_absent_at_baseline": true,
+      "prerequisite": "reductions/Erdos1191.erdos_1191.parts.i.R1.H2.R3.lean",
+      "prerequisite_blob": "90b8f0b52079d9200e98841c69b0c58412f0c8d6",
+      "import": "OMAReductions.R_Erdos1191_erdos_1191_parts_i_R1_H2_R3",
+      "exact_type": "∀ (S : Finset ℕ) (p : ℕ → Prop) [DecidablePred p], (S.filter p).card = ((↑S : Set ℕ) ∩ {a : ℕ | p a}).ncard",
+      "feasibility": "Already a proved bridge in prerequisite; trivial reuse, not attempted.",
+      "excluded_by_open_pr": 127309,
+      "changed_path_confirmed": true,
+      "other_exact_open_prs": [
+        178850,
+        188761,
+        187157
+      ]
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R2.H1",
+      "proof_path": "proofs/Erdos687.erdos_687.parts.iii.R3.H2.R2.H1.lean",
+      "canonical_file_absent_at_baseline": true,
+      "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H2.R2.lean",
+      "prerequisite_blob": "4583f55536ab4544b579acf0df1abcab48b922f6",
+      "import": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H2_R2",
+      "type_summary": "Uniform linear coprime point near a center divisible by all sufficiently small primes.",
+      "feasibility": "Already proved by prerequisite theorem near_center; not attempted.",
+      "excluded_by_open_pr": 177661,
+      "changed_path_confirmed": true,
+      "other_exact_open_prs": [
+        188761
+      ]
+    },
+    {
+      "id": "Erdos402.erdos_402.R2.H2.R1.H1.R1.H1",
+      "proof_path": "proofs/Erdos402.erdos_402.R2.H2.R1.H1.R1.H1.lean",
+      "canonical_file_absent_at_baseline": true,
+      "prerequisite": "reductions/Erdos402.erdos_402.R2.H2.R1.H1.R1.lean",
+      "prerequisite_blob": "53cb0b10afc25584f6f1fba29d0c52826051775c",
+      "import": "OMAReductions.R_Erdos402_erdos_402_R2_H2_R1_H1_R1",
+      "exact_type": "∀ N : ℕ, 7001 ≤ N → N ≤ 1000000 → ¬ N.Prime → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N < p ∧ p < 2 * N ∧ 3 * N ≤ 2 * p ∧ 3 < p - N ∧ q ∈ Finset.Icc (p - N) N ∧ (2 * N - p) ^ 2 < p - N",
+      "feasibility": "Plausible finite interval prime certificates; file-size/compilation budget would need validation. Not attempted.",
+      "excluded_by_open_pr": 186687,
+      "changed_path_confirmed": true,
+      "other_exact_open_prs": [
+        156861
+      ]
+    },
+    {
+      "id": "Erdos697.erdos_697.variants.delta_lt",
+      "proof_path": "proofs/Erdos697.erdos_697.variants.delta_lt.lean",
+      "canonical_file_absent_at_baseline": true,
+      "source": "FormalConjectures/ErdosProblems/697.lean",
+      "exact_type": "∀ (m : ℕ) (α : ℝ), 0 < m → Erdos697.δ m α < (m ^ α + 1) / m",
+      "feasibility": "Finite reciprocal density bound is mathematically plausible; definition δ uses a choice from pinned sorry theorem density_exists. Separate existing checker issue #72809 documents this dependency. No proof attempted.",
+      "excluded_by_open_pr": 185593,
+      "changed_path_confirmed": true,
+      "other_exact_open_prs": [
+        186397,
+        72968,
+        14467
+      ]
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
+      "proof_path": "proofs/ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.lean",
+      "canonical_file_absent_at_baseline": true,
+      "feasibility": "Nontrivial solvable finite group classification; no short complete strategy established.",
+      "excluded_by_open_pr": 137164,
+      "changed_path_confirmed": true
+    }
+  ],
+  "other_screened": {
+    "Constant14_c14_ge_4": "Root proof file absent but all R1.H1-H4 canonical proofs exist; not safe to infer unsolved eligibility.",
+    "Constant14_c14_ge_5": "Remaining deepest children are four-state Busy Beaver decider completeness certificates; not a short reuse step.",
+    "Erdos402_large_interval": "H2 runs from 10^6 to 2.22e12; no feasible bounded full certificate plan established.",
+    "Erdos30": "Read R1 and R3 exact types. Children retain subpolynomial prime-power/Sidon diameter or doubling bounds, genuine hard cores.",
+    "recent_oeis_a232891_R1": "Children retain residue covering conjecture and exclusion of odd prime powers; no complete plan established.",
+    "recent_oeis_a389852_R1_H2_R1_H1_R1": "Children retain positive four-cube local-to-global cases in even residue classes; no complete plan established."
+  },
+  "side_effects": {
+    "leases_created": false,
+    "claims_created": false,
+    "proof_files_changed": false,
+    "shared_branches_mutated": false,
+    "checker_changed": false,
+    "kernel_proofs_run": false
+  },
+  "environment_status": "Lean 4.33.1 / pinned Mathlib usable; FC32 and FormalConjecturesUtil built. See setup-receipt.json. Stopped w22 disproof remains stopped; see w22-proof/blocker-receipt.json."
+}
+

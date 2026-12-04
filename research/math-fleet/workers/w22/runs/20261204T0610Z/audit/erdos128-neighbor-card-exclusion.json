@@ -1,0 +1,19 @@
+{
+  "target": "Erdos128.erdos_128.R1.H2.R1.H2.R1.H3.R2.H2",
+  "head": "b454b84e83c4c4183c6059668dc21700a18ffe0e",
+  "prerequisite_path": "reductions/Erdos128.erdos_128.R1.H2.R1.H2.R1.H3.R2.lean",
+  "prerequisite_blob": "6d166f81599f056c7db1b527d76ffc52893cf7cd",
+  "proof_tree": "",
+  "pending_exit": 0,
+  "pending": {
+    "asOf": "2026-12-04T06:34:08.127Z",
+    "earliest": {
+      "proofs/Erdos128.erdos_128.R1.H2.R1.H2.R1.H3.R2.H2.lean": {
+        "pr": 183895,
+        "by": "AlexZander-666",
+        "since": "2026-12-02T13:09:18Z"
+      }
+    }
+  },
+  "text": "import OMAReductions.R_Erdos128_erdos_128_R1_H2_R1_H2_R1\nimport Mathlib\n\n-- Reduction Erdos128.erdos_128.R1.H2.R1.H2.R1.H3.R2 of step Erdos128.erdos_128.R1.H2.R1.H2.R1.H3\n-- Credit: @PetrouilFan\n\n/-!\n# Filter-cardinality form of the open upper-middle step\n\nThe target hypothesis `H3` of the parent is the open core of the upper-middle\nrange: a triangle-free graph in the density window with a vertex of degree below\n`5 n / 14` and independence number below `2 n / 5` has a sparse half. Its small-degree\nhypothesis is written with the set cardinality `(G.neighborSet v).ncard`.\nThat count can be written with the finset filter cardinality\n`((Finset.univ : Finset V).filter (G.Adj v)).card`; the transfer is proved outright\nby the upstream-proved `ncard_neighborSet_eq_card_filter` of the merged parent\nreduction (R1.lean:81).\n\n`H1` below states the step with that small-degree hypothesis written in\nfilter-cardinality form; it is the genuine separable open core and asks for no\nanswer. `H2` is the upstream-proved transfer lemma. The glue converts the\nset-cardinality premise of the target into filter form with `H2` before applying\n`H1`. Neither hypothesis restates the target and neither depends on an answer.\n-/\n\nnamespace OMA.R_Erdos128_erdos_128_R1_H2_R1_H2_R1_H3_R2\n\nopen Finset SimpleGraph Set\nopen Classical\n\n/-- Open core: the upper-middle step written with the filter-cardinality form of\nthe small-degree hypothesis. -/\ndef H1 : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.CliqueFree 3 →\n    3 * Fintype.card V ^ 2 < 20 * G.edgeSet.ncard →\n    5 * G.edgeSet.ncard < Fintype.card V ^ 2 →\n    (∃ v, 14 * ((Finset.univ : Finset V).filter (G.Adj v)).card < 5 * Fintype.card V) →\n    (∀ I : Set V, G.IsIndepSet I → 5 * I.ncard < 2 * Fintype.card V) →\n      ∃ V' : Set V, 2 * V'.ncard + 1 ≥ Fintype.card V ∧\n        50 * (G.induce V').edgeSet.ncard ≤ Fintype.card V ^ 2\n\n/-- Upstream-proved bridge (R1.lean:81 `ncard_neighborSet_eq_card_filter`): the\nneighbor-set ncard equals the filter cardinality over univ. -/\ndef H2 : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (v : V),\n    (G.neighborSet v).ncard = ((Finset.univ : Finset V).filter (G.Adj v)).card\n\ntheorem main : H1 → H2 → OMA.R_Erdos128_erdos_128_R1_H2_R1_H2_R1.H3 := by\n  intro hFilter hBridge V _ G hcf hlow hhigh hdeg halpha\n  apply hFilter V G hcf hlow hhigh\n  · obtain ⟨v, hv⟩ := hdeg\n    refine ⟨v, ?_⟩\n    rw [← hBridge V G v]\n    exact hv\n  · exact halpha\n\nend OMA.R_Erdos128_erdos_128_R1_H2_R1_H2_R1_H3_R2\n"
+}
