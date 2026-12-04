@@ -488,7 +488,9 @@ theorem two_slot_weighted_sparse
       have hc : (25 * (2 * (1 / 2 - mass w I) * p)) * (w u + w v) ≤
           1 * (w u + w v) := by
         nlinarith only [havg, hdiff]
-      exact (mul_le_mul_right hr).mp hc
+      by_contra hn
+      have hpos := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) hr
+      nlinarith only [hc, hpos]
     · have hlt : w u < 1 / 2 - mass w I := lt_of_not_ge h
       have hmass : mass w (insert u I) = w u + mass w I := by
         simp [mass, hu]
@@ -504,7 +506,9 @@ theorem two_slot_weighted_sparse
         have hc : (25 * (2 * (w u * p + (1 / 2 - mass w I - w u) * q))) *
             (w u + w v) ≤ 1 * (w u + w v) := by
           nlinarith only [havg, hdiff]
-        exact (mul_le_mul_right hr).mp hc
+        by_contra hn
+        have hpos := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) hr
+        nlinarith only [hc, hpos]
   by_cases hpq : p ≤ q
   · exact aux u v p q hu hv hvu hwu hwv hr hcap havg hpq hE1 hE2
   · have hqp : q ≤ p := le_of_lt (lt_of_not_ge hpq)

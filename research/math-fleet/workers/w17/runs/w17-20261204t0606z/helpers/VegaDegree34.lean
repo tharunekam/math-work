@@ -488,7 +488,9 @@ theorem two_slot_weighted_sparse
       have hc : (25 * (2 * (1 / 2 - mass w I) * p)) * (w u + w v) ≤
           1 * (w u + w v) := by
         nlinarith only [havg, hdiff]
-      exact (mul_le_mul_right hr).mp hc
+      by_contra hn
+      have hpos := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) hr
+      nlinarith only [hc, hpos]
     · have hlt : w u < 1 / 2 - mass w I := lt_of_not_ge h
       have hmass : mass w (insert u I) = w u + mass w I := by
         simp [mass, hu]
@@ -504,7 +506,9 @@ theorem two_slot_weighted_sparse
         have hc : (25 * (2 * (w u * p + (1 / 2 - mass w I - w u) * q))) *
             (w u + w v) ≤ 1 * (w u + w v) := by
           nlinarith only [havg, hdiff]
-        exact (mul_le_mul_right hr).mp hc
+        by_contra hn
+        have hpos := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) hr
+        nlinarith only [hc, hpos]
   by_cases hpq : p ≤ q
   · exact aux u v p q hu hv hvu hwu hwv hr hcap havg hpq hE1 hE2
   · have hqp : q ≤ p := le_of_lt (lt_of_not_ge hpq)
@@ -846,6 +850,109 @@ theorem tensor_cubic_nonneg (p : V → ℝ) (hp : ∀ i, 0 ≤ p i) :
 
 end MathFleetVegaDegree34
 
+namespace MathFleetVegaDegree34
+
+noncomputable def linear (p : V → ℝ) (c : V → ℤ) : ℝ :=
+  ∑ i, (c i : ℝ) * p i
+
+theorem linear_R (p : V → ℝ) :
+    linear p R = linear p W10 + linear p W13 := by
+  simp only [linear, R, Int.cast_add, add_mul, Finset.sum_add_distrib]
+
+theorem linear_A (p : V → ℝ) :
+    linear p A = 336 * (∑ i, p i) + 168 * p 0 := by
+  calc
+    linear p A = ∑ i, ((336 : ℝ) + (if i = 0 then 168 else 0)) * p i := by
+      unfold linear
+      apply Finset.sum_congr rfl
+      intro i hi
+      by_cases h : i = 0 <;> norm_num [A, h]
+    _ = 336 * (∑ i, p i) + 168 * p 0 := by
+      simp only [add_mul, Finset.sum_add_distrib]
+      rw [← Finset.mul_sum]
+      simp [ite_mul]
+
+theorem linear_B (p : V → ℝ) :
+    linear p B = 336 * (∑ i, p i) + 168 * p 5 := by
+  calc
+    linear p B = ∑ i, ((336 : ℝ) + (if i = 5 then 168 else 0)) * p i := by
+      unfold linear
+      apply Finset.sum_congr rfl
+      intro i hi
+      by_cases h : i = 5 <;> norm_num [B, h]
+    _ = 336 * (∑ i, p i) + 168 * p 5 := by
+      simp only [add_mul, Finset.sum_add_distrib]
+      rw [← Finset.mul_sum]
+      simp [ite_mul]
+
+theorem tensor_expansion (p : V → ℝ) :
+    cubic (fun i j k => (tensor i j k : ℝ)) p =
+      88200 * linear p R * (∑ i, p i) ^ 2 -
+      linear p A * (linear p W10 * linear p W11 + linear p W13 * linear p W8) -
+      linear p B * (linear p W10 * linear p W9 + linear p W13 * linear p W12) := by
+  have heq : (fun i j k => (tensor i j k : ℝ)) =
+      fun i j k =>
+        ((88200 : ℝ) * (R i : ℝ)) * 1 * 1 -
+        (A i : ℝ) * (W10 j : ℝ) * (W11 k : ℝ) -
+        (A i : ℝ) * (W13 j : ℝ) * (W8 k : ℝ) -
+        (B i : ℝ) * (W10 j : ℝ) * (W9 k : ℝ) -
+        (B i : ℝ) * (W13 j : ℝ) * (W12 k : ℝ) := by
+    funext i j k
+    simp only [tensor]
+    push_cast
+    ring
+  unfold linear
+  rw [heq]
+  simp only [cubic_sub, cubic_separable, one_mul]
+  have hscale : (∑ i, ((88200 : ℝ) * (R i : ℝ)) * p i) =
+      88200 * (∑ i, (R i : ℝ) * p i) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  rw [hscale]
+  ring
+
+theorem tensor_weight_identity (p : V → ℝ) (hsum : (∑ i, p i) = 1) :
+    cubic (fun i j k => (tensor i j k : ℝ)) p =
+      1050 ^ 3 * (
+        (2 / 25) * (weight p 10 + weight p 13) -
+        (1 - 2 * degree0 p) * (weight p 10 * weight p 11 + weight p 13 * weight p 8) -
+        (1 - 2 * degree5 p) * (weight p 10 * weight p 9 + weight p 13 * weight p 12)) := by
+  have h8 : linear p W8 = 1050 * weight p 8 := by
+    change (∑ j, (W8 j : ℝ) * p j) = 1050 * ((∑ j, (W8 j : ℝ) * p j) / 1050)
+    ring
+  have h9 : linear p W9 = 1050 * weight p 9 := by
+    change (∑ j, (W9 j : ℝ) * p j) = 1050 * ((∑ j, (W9 j : ℝ) * p j) / 1050)
+    ring
+  have h10 : linear p W10 = 1050 * weight p 10 := by
+    change (∑ j, (W10 j : ℝ) * p j) = 1050 * ((∑ j, (W10 j : ℝ) * p j) / 1050)
+    ring
+  have h11 : linear p W11 = 1050 * weight p 11 := by
+    change (∑ j, (W11 j : ℝ) * p j) = 1050 * ((∑ j, (W11 j : ℝ) * p j) / 1050)
+    ring
+  have h12 : linear p W12 = 1050 * weight p 12 := by
+    change (∑ j, (W12 j : ℝ) * p j) = 1050 * ((∑ j, (W12 j : ℝ) * p j) / 1050)
+    ring
+  have h13 : linear p W13 = 1050 * weight p 13 := by
+    change (∑ j, (W13 j : ℝ) * p j) = 1050 * ((∑ j, (W13 j : ℝ) * p j) / 1050)
+    ring
+  rw [tensor_expansion, linear_R, linear_A, linear_B]
+  simp only [hsum, h8, h9, h10, h11, h12, h13]
+  unfold degree0 degree5
+  ring
+
+theorem degree34_polynomial (p : V → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hsum : (∑ i, p i) = 1) :
+    (1 - 2 * degree0 p) * (weight p 10 * weight p 11 + weight p 13 * weight p 8) +
+      (1 - 2 * degree5 p) * (weight p 10 * weight p 9 + weight p 13 * weight p 12) ≤
+      (2 / 25) * (weight p 10 + weight p 13) := by
+  have h := tensor_cubic_nonneg p hp
+  rw [tensor_weight_identity p hsum] at h
+  nlinarith
+
+end MathFleetVegaDegree34
+
 namespace MathFleetVegaStructure
 
 set_option maxRecDepth 20000 in
@@ -932,5 +1039,46 @@ theorem deficit34_degree0 (w : V → ℝ) :
 theorem deficit34_degree5 (w : V → ℝ) :
     MathFleetVegaDegree34.degree5 (deficit34 w) = degree w (L 5) := by
   norm_num [MathFleetVegaDegree34.degree5, deficit34] <;> ring
+
+end MathFleetVegaStructure
+
+namespace MathFleetVegaStructure
+
+theorem degree34_graph_polynomial (w : V → ℝ)
+    (hw_sum : (∑ z : V, w z) = 1)
+    (hd : ∀ v : V, degree w v ≤ 17 / 50) :
+    (1 - 2 * mass w base0) * (w (R 2) * w (R 3) + w (R 5) * w (R 0)) +
+      (1 - 2 * mass w base5) * (w (R 2) * w (R 1) + w (R 5) * w (R 4)) ≤
+      (2 / 25) * (w (R 2) + w (R 5)) := by
+  have h := MathFleetVegaDegree34.degree34_polynomial (deficit34 w)
+    (deficit34_nonneg w hd) (deficit34_sum w hw_sum)
+  rw [deficit34_degree0, deficit34_degree5,
+    deficit34_weight8 w hw_sum, deficit34_weight9 w hw_sum,
+    deficit34_weight10 w hw_sum, deficit34_weight11 w hw_sum,
+    deficit34_weight12 w hw_sum, deficit34_weight13 w hw_sum] at h
+  simpa only [mass_base0_degree, mass_base5_degree] using h
+
+theorem degree34_sparse_mask (w : V → ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hw_sum : (∑ z : V, w z) = 1)
+    (hd : ∀ v : V, degree w v ≤ 17 / 50) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      mass w I ≤ 1 / 2 ∧ 1 / 2 - mass w I ≤ w j ∧
+      25 * Q (choose w I j) ≤ 1 := by
+  have hp := degree34_graph_polynomial w hw_sum hd
+  rcases degree34_capacity w hw_sum hd with ⟨hm0, hm5, hc0, hc5, hr⟩
+  have hrpos : 0 < w (R 2) + w (R 5) := by linarith only [hr]
+  by_cases h0 : 50 * (1 / 2 - mass w base0) *
+      (w (R 2) * w (R 3) + w (R 5) * w (R 0)) ≤ w (R 2) + w (R 5)
+  · rcases base0_weighted_energies w with ⟨hE1, hE2, hE3, hE4⟩
+    exact two_slot_weighted_sparse w base0 (R 2) (R 5) (w (R 3)) (w (R 0))
+      (by decide) (by decide) (by decide) hm0 (hw _) (hw _) hrpos
+      (by linarith only [hc0]) h0 hE1 hE2 hE3 hE4
+  · have h5 : 50 * (1 / 2 - mass w base5) *
+        (w (R 2) * w (R 1) + w (R 5) * w (R 4)) ≤ w (R 2) + w (R 5) := by
+      nlinarith only [hp, lt_of_not_ge h0]
+    rcases base5_weighted_energies w with ⟨hE1, hE2, hE3, hE4⟩
+    exact two_slot_weighted_sparse w base5 (R 2) (R 5) (w (R 1)) (w (R 4))
+      (by decide) (by decide) (by decide) hm5 (hw _) (hw _) hrpos
+      (by linarith only [hc5]) h5 hE1 hE2 hE3 hE4
 
 end MathFleetVegaStructure
