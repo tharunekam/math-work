@@ -1,7 +1,7 @@
 name: JSP-000801 fenced planner receipt
 on:
   push:
-    branches: [research/justin-sun/jsp-000801-planner-20261204t1050z]
+    branches: [research/justin-sun/jsp-000801-planner-20261204t1151z]
 permissions:
   contents: read
 jobs:
@@ -22,7 +22,7 @@ jobs:
           path=research/agent-operations/CONTROL.json
           blob=$(git rev-parse "$head:$path")
           git show "$head:$path" > /tmp/CONTROL.json
-          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="claim",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t1050z",now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
+          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="claim",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t1151z",now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
           cat /tmp/action.json
           python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
           python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); p.pop("content",None); print(json.dumps(p,sort_keys=True))'
