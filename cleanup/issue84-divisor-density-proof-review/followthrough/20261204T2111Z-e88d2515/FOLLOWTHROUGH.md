@@ -1,0 +1,11 @@
+# Divisor-density publication connection checkpoint
+
+The existing generation3 claim was resumed at control commit `2b5a308a45ab273e795078d8e453823f06111deb` and announced in [issue84 comment7424128868](https://github.com/tharunekam/math-work/issues/84#issuecomment-7424128868). This checkpoint continues that same run and preserves the original publication coordinator.
+
+Both exact open-and-closed upstream head queries were refreshed and returned no PR. The fork proposal heads remain `aae62f406e28dab3b3ce04a0cc63e6d58716156d` (A071324 median) and `cdf8f8fd264c53cae7934276090bed623e50c849` (A382837 positive density). Both complete Lean proofs and the original proposal bytes remain preserved in the merged packet at `7b7a0232fe68d68dc53166f8ac94ce889a483e2d`.
+
+The attempted reconnection to the user's explicitly requested Brave returned that the originating browser context was unavailable. No comparison page opened, no PR-creation form was submitted, and no signed proof submission was sent. This is distinct from the earlier rendered GitHub comparison timeout and the integration's prior403. None of those earlier outcomes is represented as repaired. The user was asked asynchronously to reopen this chat in Brave while other authorized proof work continued.
+
+The exact existing proposal and PR-body disclosures remain binding: the complete proofs were public before catalogue classification; these drafts ask for human eligibility or known-result review and do not claim the results are still unproved. Independent approvals, age requirements and separately reviewed statements remain outstanding. Catalogue registration is unconfirmed. The existing acceptance coordinator is paused; no duplicate watch or replacement proof branch was created.
+
+Resume with fresh exact-head reconciliation after the authorized Brave context returns. If a matching PR is then present, continue it. Record an actual filed URL and later verified merge before claiming publication or acceptance. The original [publication packet](https://github.com/tharunekam/math-work/blob/7b7a0232fe68d68dc53166f8ac94ce889a483e2d/cleanup/issue84-divisor-density-proof-review/PUBLICATION.md) contains both proof files, exact statements, prerequisite route and original checker receipts.
