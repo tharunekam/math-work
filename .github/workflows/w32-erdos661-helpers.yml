@@ -82,7 +82,7 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          (cd formal && lake build FormalConjectures.ErdosProblems.661) > results/statement-build.log 2>&1
+          (cd formal && lake -v build FormalConjectures/ErdosProblems/661.lean) > results/statement-build.log 2>&1
           test -s formal/.lake/build/lib/lean/FormalConjectures/ErdosProblems/661.olean
           sha256sum formal/.lake/build/lib/lean/FormalConjectures/ErdosProblems/661.olean > results/statement-olean.sha256
       - name: Compile and audit research lemmas offline

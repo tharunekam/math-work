@@ -208,3 +208,118 @@ theorem prime_palette_card_bound
 end PrimePalette
 
 end Fleet661
+
+/-
+Append this snippet after the Fleet661 prime-palette development.
+It depends on Fleet661.crossProducts and Fleet661.prime_palette_card_bound.
+This file is a candidate pending Lean compilation.
+-/
+
+namespace Fleet661
+
+open scoped BigOperators Pointwise
+
+section SplitCoordinates
+
+variable {p : ℕ} [Fact p.Prime]
+
+def splitCoordinates (r : ZMod p) (a : ZMod p × ZMod p) :
+    ZMod p × ZMod p :=
+  (a.1 + r * a.2, a.1 - r * a.2)
+
+def squaredDistancePalette (A B : Finset (ZMod p × ZMod p)) : Finset (ZMod p) :=
+  (A ×ˢ B).image (fun ab =>
+    (ab.1.1 - ab.2.1) ^ 2 + (ab.1.2 - ab.2.2) ^ 2)
+
+lemma two_ne_zero_of_prime_ne_two (hp2 : p ≠ 2) : (2 : ZMod p) ≠ 0 := by
+  intro hzero
+  have hdiv : p ∣ 2 :=
+    (ZMod.natCast_eq_zero_iff 2 p).mp (by simpa using hzero)
+  have hle : p ≤ 2 := Nat.le_of_dvd (by decide) hdiv
+  have hp : p.Prime := Fact.out
+  exact hp2 (le_antisymm hle hp.two_le)
+
+lemma splitCoordinates_injective (hp2 : p ≠ 2)
+    (r : ZMod p) (hr : r ^ 2 = -1) :
+    Function.Injective (splitCoordinates r) := by
+  have htwo : (2 : ZMod p) ≠ 0 := two_ne_zero_of_prime_ne_two hp2
+  have hr0 : r ≠ 0 := by
+    intro hzero
+    have hneg : (-1 : ZMod p) = 0 := by
+      simpa [hzero] using hr.symm
+    exact (neg_ne_zero.mpr (one_ne_zero : (1 : ZMod p) ≠ 0)) hneg
+  intro a b hab
+  have hplus : a.1 + r * a.2 = b.1 + r * b.2 :=
+    congrArg Prod.fst hab
+  have hminus : a.1 - r * a.2 = b.1 - r * b.2 :=
+    congrArg Prod.snd hab
+  have hfst : (2 : ZMod p) * a.1 = 2 * b.1 := by
+    linear_combination hplus + hminus
+  have hsnd : (2 * r) * a.2 = (2 * r) * b.2 := by
+    linear_combination hplus - hminus
+  exact Prod.ext (mul_left_cancel₀ htwo hfst)
+    (mul_left_cancel₀ (mul_ne_zero htwo hr0) hsnd)
+
+lemma splitCoordinates_cross_product
+    (r : ZMod p) (hr : r ^ 2 = -1) (a b : ZMod p × ZMod p) :
+    ((splitCoordinates r a).1 - (splitCoordinates r b).1) *
+        ((splitCoordinates r a).2 - (splitCoordinates r b).2) =
+      (a.1 - b.1) ^ 2 + (a.2 - b.2) ^ 2 := by
+  dsimp only [splitCoordinates]
+  calc
+    (a.1 + r * a.2 - (b.1 + r * b.2)) *
+        (a.1 - r * a.2 - (b.1 - r * b.2)) =
+      (a.1 - b.1) ^ 2 - r ^ 2 * (a.2 - b.2) ^ 2 := by ring
+    _ = (a.1 - b.1) ^ 2 + (a.2 - b.2) ^ 2 := by
+      rw [hr]
+      ring
+
+lemma crossProducts_image_splitCoordinates
+    (r : ZMod p) (hr : r ^ 2 = -1)
+    (A B : Finset (ZMod p × ZMod p)) :
+    crossProducts (A.image (splitCoordinates r)) (B.image (splitCoordinates r)) =
+      squaredDistancePalette A B := by
+  classical
+  ext d
+  constructor
+  · intro hd
+    obtain ⟨⟨a', b'⟩, hab, hval⟩ := Finset.mem_image.mp hd
+    obtain ⟨ha', hb'⟩ := Finset.mem_product.mp hab
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ha'
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hb'
+    exact Finset.mem_image.mpr
+      ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩,
+        (splitCoordinates_cross_product r hr a b).symm.trans hval⟩
+  · intro hd
+    obtain ⟨⟨a, b⟩, hab, hval⟩ := Finset.mem_image.mp hd
+    obtain ⟨ha, hb⟩ := Finset.mem_product.mp hab
+    exact Finset.mem_image.mpr
+      ⟨(splitCoordinates r a, splitCoordinates r b),
+        Finset.mem_product.mpr
+          ⟨Finset.mem_image_of_mem (splitCoordinates r) ha,
+            Finset.mem_image_of_mem (splitCoordinates r) hb⟩,
+        (splitCoordinates_cross_product r hr a b).trans hval⟩
+
+theorem prime_squaredDistancePalette_card_bound
+    (hp2 : p ≠ 2) (r : ZMod p) (hr : r ^ 2 = -1)
+    (A B : Finset (ZMod p × ZMod p))
+    (hA : p < A.card) (hB : p < B.card)
+    (hD : (squaredDistancePalette A B).card < p) :
+    A.card + B.card ≤ p * ((squaredDistancePalette A B).card + 1) := by
+  classical
+  have hinj := splitCoordinates_injective hp2 r hr
+  have hcardA : (A.image (splitCoordinates r)).card = A.card :=
+    Finset.card_image_of_injective A hinj
+  have hcardB : (B.image (splitCoordinates r)).card = B.card :=
+    Finset.card_image_of_injective B hinj
+  have hpalette := crossProducts_image_splitCoordinates r hr A B
+  have hbound := prime_palette_card_bound
+    (A.image (splitCoordinates r)) (B.image (splitCoordinates r))
+    (by simpa only [hcardA] using hA)
+    (by simpa only [hcardB] using hB)
+    (by simpa only [hpalette] using hD)
+  simpa only [hcardA, hcardB, hpalette] using hbound
+
+end SplitCoordinates
+
+end Fleet661
