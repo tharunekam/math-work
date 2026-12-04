@@ -782,22 +782,36 @@ theorem cubic_sym {ι : Type*} [Fintype ι]
     (cubic_swap23 (fun i j k => c j i k) p).trans h12
   have h321 : cubic (fun i j k => c k j i) p = cubic c p :=
     (cubic_swap12 (fun i j k => c k i j) p).trans h312
-  simp only [symReal, cubic_add]
-  rw [h23, h12, h231, h312, h321]
+  have hsplit : cubic (symReal c) p =
+      cubic c p + cubic (fun i j k => c i k j) p +
+      cubic (fun i j k => c j i k) p + cubic (fun i j k => c j k i) p +
+      cubic (fun i j k => c k i j) p + cubic (fun i j k => c k j i) p := by
+    unfold cubic symReal
+    simp only [add_mul, Finset.sum_add_distrib]
+  rw [hsplit, h23, h12, h231, h312, h321]
   ring
 
 theorem cubic_separable {ι : Type*} [Fintype ι]
     (f g h p : ι → ℝ) :
     cubic (fun i j k => f i * g j * h k) p =
       (∑ i, f i * p i) * (∑ j, g j * p j) * (∑ k, h k * p k) := by
-  simp only [cubic, Finset.sum_mul, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro i hi
-  apply Finset.sum_congr rfl
-  intro j hj
-  apply Finset.sum_congr rfl
-  intro k hk
-  ring
+  unfold cubic
+  calc
+    _ = ∑ i, ∑ j, (f i * p i) * (g j * p j) * (∑ k, h k * p k) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k hk
+      ring
+    _ = ∑ i, (f i * p i) * (∑ j, g j * p j) * (∑ k, h k * p k) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [← Finset.sum_mul, ← Finset.mul_sum]
+    _ = _ := by
+      rw [← Finset.sum_mul, ← Finset.sum_mul]
 
 theorem cubic_nonneg {ι : Type*} [Fintype ι]
     (c : ι → ι → ι → ℝ) (p : ι → ℝ)
