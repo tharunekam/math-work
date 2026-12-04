@@ -1,0 +1,21 @@
+name: JSP801 mixed 312 replay
+on:
+  push:
+    branches: [research/jsp801-host-g11-20261204t1950z]
+    paths: [.github/workflows/jsp801-g11-replay.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - run: |
+          set -euo pipefail
+          git init /tmp/jsp801
+          cd /tmp/jsp801
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin 86f13f718f58c53e2bc5bfd1b5277707137ee3d7
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-312
+          bash replay.sh
