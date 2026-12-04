@@ -1,0 +1,70 @@
+{
+  "kind": "read_only_remaining_pattern_certificate_map",
+  "source": "c3333-pattern-normalization-review-v5/PatternNormalization35Review.lean",
+  "source_sha256": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8",
+  "already_checked_prefix_reports": 4,
+  "remaining_closed_decide_kernel_sites": [
+    {
+      "theorem": "representatives_card",
+      "line": 903,
+      "source_line": "representativeIndices = (List.finRange 329).map evenIndex := by decide +kernel"
+    },
+    {
+      "theorem": "representatives_lower",
+      "line": 922,
+      "source_line": "representativeIndices = (List.finRange 329).map evenIndex := by decide +kernel"
+    },
+    {
+      "theorem": "pattern_card",
+      "line": 970,
+      "source_line": "theorem pattern_card : \u2200 i : PatternIndex, (pattern i).card = 3 := by decide +kernel"
+    },
+    {
+      "theorem": "pattern_bounds",
+      "line": 975,
+      "source_line": "p.1 < 17 \u2227 p.2 < 17 := by decide +kernel"
+    },
+    {
+      "theorem": "pattern_transpose",
+      "line": 989,
+      "source_line": "pattern (transposeIndex i) := by decide +kernel"
+    },
+    {
+      "theorem": "pattern_no_fixed",
+      "line": 996,
+      "source_line": "pattern i := by decide +kernel"
+    },
+    {
+      "theorem": "representativeFlags_eq",
+      "line": 1029,
+      "source_line": "representativeFlags = representativeIndices.map flag := by decide +kernel"
+    }
+  ],
+  "proposed_diagnostic_boundaries_if_actual_full_result_requires_them": [
+    {
+      "reports": 11,
+      "last_theorem": "normalizeIndex_mem"
+    },
+    {
+      "reports": 13,
+      "last_theorem": "pattern_bounds"
+    },
+    {
+      "reports": 17,
+      "last_theorem": "representativeFlags_eq"
+    }
+  ],
+  "conditional_options": [
+    "Per-row catalogRows.toList Boolean scan with symbolic indexed extraction for cardinality and bounds.",
+    "Adjacent-row-pair scan using the accepted parity relation for transpose correspondence.",
+    "A direct per-row no-fixed certificate; index-level no-fixed alone does not establish pattern inequality without injectivity.",
+    "The two representative enumeration certificates duplicate the same329-entry list equality; sharing a public lemma would require explicit inventory changes."
+  ],
+  "performance_bottleneck_identified": false,
+  "new_diagnostic_or_repair_launched": false,
+  "sources_changed": false,
+  "interpretation": "This is a source-level contingency map only. Full V7 was still running when the review was requested. Its actual completed receipt must decide whether any diagnostic or repair is needed. No location or failure is inferred from elapsed run duration.",
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}
