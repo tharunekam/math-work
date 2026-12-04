@@ -15,13 +15,15 @@ namespace GridMetricSecondDifference
 theorem affine_fraction_difference (a b d e : ℝ)
     (hd : d ≠ 0) (hd1 : d + e ≠ 0) :
     (a + b) / (d + e) - a / d = (b * d - a * e) / (d * (d + e)) := by
-  field_simp [hd, hd1] <;> ring
+  field_simp [hd, hd1]
+  ring
 
 theorem three_cell_second_difference (a b d e : ℝ)
     (hd : d ≠ 0) (hd1 : d + e ≠ 0) (hd2 : d + 2 * e ≠ 0) :
     a ^ 2 / d - 2 * (a + b) ^ 2 / (d + e) + (a + 2 * b) ^ 2 / (d + 2 * e) =
       2 * (b * d - a * e) ^ 2 / (d * (d + e) * (d + 2 * e)) := by
-  field_simp [hd, hd1, hd2] <;> ring
+  field_simp [hd, hd1, hd2]
+  ring
 
 theorem three_cell_second_difference_ne (a b d e : ℝ)
     (hd : d ≠ 0) (hd1 : d + e ≠ 0) (hd2 : d + 2 * e ≠ 0)
