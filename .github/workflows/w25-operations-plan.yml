@@ -1,0 +1,60 @@
+name: W25 isolated guarded operations planner
+on:
+  push:
+    branches: ['research/agent-claims-host-w25-20261204t0824z']
+    paths: ['.github/workflows/w25-operations-plan.yml']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run immutable original planner on exact live snapshots
+        env:
+          READ_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, urllib.request
+          repo = "tharunekam/math-work"
+          def get(path):
+              url = "https://api.github.com/repos/" + repo + "/" + path
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["READ_TOKEN"], "Accept": "application/vnd.github+json", "User-Agent": "w25-read-only-planner"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.load(resp)
+          def read(path, head, dest, expected=None):
+              doc = get("contents/" + path + "?ref=" + head)
+              raw = base64.b64decode(doc["content"])
+              blob = hashlib.sha1(("blob %d\0" % len(raw)).encode()+raw).hexdigest()
+              assert blob == doc["sha"] and (expected is None or blob == expected)
+              pathlib.Path(dest).write_bytes(raw)
+              return blob
+          ops = get("git/ref/heads/agent-operations")["object"]["sha"]
+          legacy = get("git/ref/heads/math-fleet-control")["object"]["sha"]
+          a = read("research/agent-operations/CONTROL.json", ops, "ops.json")
+          b = read("research/math-fleet/CONTROL.json", legacy, "legacy.json")
+          read("tools/agent_claims.py", "430eab7a12a2aff2a0fff9b552bbcca52d2b6f1e", "agent_claims.py", "bc94b4cc547344a32edce26139b294e8ee709b96")
+          action = {"op":"claim","track":"lefttosolve","task":"OeisA308734.conjecture","run_id":"w25-continuation-20261204t0824z","now":dt.datetime.now(dt.UTC).isoformat()}
+          pathlib.Path("action.json").write_text(json.dumps(action))
+          env = dict(os.environ)
+          env.pop("READ_TOKEN", None)
+          result = subprocess.check_output([sys.executable,"agent_claims.py","--state","ops.json","--action","action.json","--head",ops,"--blob",a,"--legacy-state","legacy.json","--legacy-head",legacy,"--legacy-blob",b], env=env)
+          print("PROPOSAL_SHA256="+hashlib.sha256(result).hexdigest())
+          encoded = base64.b64encode(result).decode()
+          for i in range(0,len(encoded),2400):
+              print("PROPOSAL_CHUNK_%04d="% (i//2400) + encoded[i:i+2400])
+          print("PROPOSAL_CHUNK_COUNT="+str((len(encoded)+2399)//2400))
+          pathlib.Path("proposal.json").write_bytes(result)
+          PY
+      - name: Preserve exact planner inputs and result
+        uses: actions/upload-artifact@v4
+        with:
+          name: w25-guarded-claim-proposal
+          path: |
+            ops.json
+            legacy.json
+            agent_claims.py
+            action.json
+            proposal.json
+          retention-days: 7
