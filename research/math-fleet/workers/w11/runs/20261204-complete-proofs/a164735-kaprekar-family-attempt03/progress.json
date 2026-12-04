@@ -1,0 +1,33 @@
+{
+  "problem": "oeis-a164735.R1.H2.R1.H2",
+  "worker": "w11",
+  "status": "complete_draft_retry03_lint_passed_awaiting_official_check",
+  "official_checked": false,
+  "compiler_checked": false,
+  "proof_sha256": "dfcbeca3451a7af6ea4482d0224162e53a5bbd1fbb413cd75f081a237178e939",
+  "prior_work": {
+    "author": "billylubanski",
+    "note_id": 1054417,
+    "at": "2026-12-03T04:39:16.269783+00:00",
+    "reported_status": "official checker accepted; fork source pushed; upstream PR creation timed out",
+    "source": "https://github.com/billylubanski/open-math-agents/blob/6048b68c62c888b811f718050fdeba1df310b74e/proofs/oeis-a164735.R1.H2.R1.H2.lean"
+  },
+  "mathematical_scope": "All three parameterized exceptional Kaprekar histogram families form exact three-cycles, for every a,b,c >= 0; no source root closure claimed",
+  "coordination": "Parent handles exact lease/publication reconciliation; do not publish a duplicate without reconciliation",
+  "previous_official_check": {
+    "attempt": 2,
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "source_sha256": "0aee08b2c07fb93fb6294f34d4eb53ebe4a73feba82fc99d3f2b8b8bdb9bdaba",
+    "receipt_directory": "new-work/a164735-receipts/attempt-02/artifact/"
+  },
+  "retry02_changes": [
+    "Explicit List.count_replicate simplification in six digit-count proofs",
+    "Use True.intro after simp reduces reflexive periodicity equalities to True"
+  ],
+  "retry03_changes": [
+    "Inductive replicate-tail lemma exposes the first reversed high column",
+    "Normalize left-associated membership disjunctions with or_assoc",
+    "Use explicit forall_mem_replicate and norm_num for sortedness obligations"
+  ]
+}
