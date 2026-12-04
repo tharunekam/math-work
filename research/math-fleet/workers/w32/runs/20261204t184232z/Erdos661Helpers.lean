@@ -5,6 +5,8 @@ import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Logic.Equiv.Fin.Basic
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Nat.Factorization.Induction
 
 /-!
 # Finite-field constraints for Erdős 661 research
@@ -3701,5 +3703,661 @@ theorem prime_power_ringProductPalette_card_mul_bound
           (zmodProductReductionLeft_primePower_isUnit hp e)
           hstrip A B
       simpa only [ZMod.card] using h
+
+end Fleet661
+
+namespace Fleet661
+
+/-- The strictly positive support of a real weight on a finite type. -/
+noncomputable def positiveWeightSupport {X : Type*} [Fintype X]
+    (w : X → ℝ) : Finset X := by
+  classical
+  exact Finset.univ.filter (fun x => 0 < w x)
+
+@[simp]
+lemma mem_positiveWeightSupport_iff {X : Type*} [Fintype X]
+    {w : X → ℝ} {x : X} :
+    x ∈ positiveWeightSupport w ↔ 0 < w x := by
+  classical
+  simp [positiveWeightSupport]
+
+/-- Subtract the same amount at every point of the original positive support. -/
+noncomputable def peelWeight {X : Type*}
+    (w : X → ℝ) (s : ℝ) (x : X) : ℝ := by
+  classical
+  exact if 0 < w x then w x - s else 0
+
+lemma peelWeight_of_pos {X : Type*}
+    (w : X → ℝ) (s : ℝ) (x : X) (hx : 0 < w x) :
+    peelWeight w s x = w x - s := by
+  simp [peelWeight, hx]
+
+lemma peelWeight_of_nonpos {X : Type*}
+    (w : X → ℝ) (s : ℝ) (x : X) (hx : w x ≤ 0) :
+    peelWeight w s x = 0 := by
+  simp [peelWeight, not_lt.mpr hx]
+
+lemma peelWeight_nonneg {X : Type*}
+    (w : X → ℝ) (s : ℝ)
+    (hstep : ∀ x, 0 < w x → s ≤ w x) :
+    ∀ x, 0 ≤ peelWeight w s x := by
+  intro x
+  by_cases hx : 0 < w x
+  · rw [peelWeight_of_pos w s x hx]
+    exact sub_nonneg.mpr (hstep x hx)
+  · simp [peelWeight, hx]
+
+lemma sum_peelWeight {X : Type*} [Fintype X]
+    (w : X → ℝ) (s : ℝ) (hw : ∀ x, 0 ≤ w x) :
+    (∑ x, peelWeight w s x) =
+      (∑ x, w x) - ((positiveWeightSupport w).card : ℝ) * s := by
+  classical
+  have hpoint (x : X) :
+      peelWeight w s x = w x - (if 0 < w x then s else 0) := by
+    by_cases hx : 0 < w x
+    · simp [peelWeight, hx]
+    · have hz : w x = 0 := le_antisymm (not_lt.mp hx) (hw x)
+      simp [peelWeight, hx, hz]
+  have hcost :
+      (∑ x, if 0 < w x then s else 0) =
+        ((positiveWeightSupport w).card : ℝ) * s := by
+    rw [← Finset.sum_filter]
+    simp [positiveWeightSupport, nsmul_eq_mul]
+  calc
+    (∑ x, peelWeight w s x) =
+        ∑ x, (w x - (if 0 < w x then s else 0)) :=
+      Finset.sum_congr rfl (fun x _ => hpoint x)
+    _ = (∑ x, w x) - ((positiveWeightSupport w).card : ℝ) * s := by
+      rw [Finset.sum_sub_distrib, hcost]
+
+lemma positiveWeightSupport_peelWeight_subset {X : Type*} [Fintype X]
+    (w : X → ℝ) (s : ℝ) :
+    positiveWeightSupport (peelWeight w s) ⊆ positiveWeightSupport w := by
+  intro x hx
+  rw [mem_positiveWeightSupport_iff] at hx ⊢
+  by_contra hnot
+  simp [peelWeight, hnot] at hx
+
+lemma positiveWeightSupport_peelWeight_card_lt {X : Type*} [Fintype X]
+    (w : X → ℝ) (s : ℝ) (x0 : X)
+    (hx : 0 < w x0) (heq : w x0 = s) :
+    (positiveWeightSupport (peelWeight w s)).card <
+      (positiveWeightSupport w).card := by
+  apply Finset.card_lt_card
+  apply (Finset.ssubset_iff_of_subset
+    (positiveWeightSupport_peelWeight_subset w s)).2
+  refine ⟨x0, mem_positiveWeightSupport_iff.mpr hx, ?_⟩
+  simp [peelWeight, hx, heq]
+
+/-- Two-term Cauchy--Schwarz in the form needed to remove equal support layers. -/
+lemma sqrt_peel_add_le {a b s r : ℝ}
+    (hs : 0 ≤ s) (hr : 0 ≤ r) (hsa : s ≤ a) (hrb : r ≤ b) :
+    Real.sqrt ((a - s) * (b - r)) + Real.sqrt (s * r) ≤
+      Real.sqrt (a * b) := by
+  have hsq :
+      (Real.sqrt (a - s) * Real.sqrt (b - r) +
+        Real.sqrt s * Real.sqrt r) ^ 2 ≤ a * b := by
+    calc
+      _ ≤ ((Real.sqrt (a - s)) ^ 2 + (Real.sqrt s) ^ 2) *
+          ((Real.sqrt (b - r)) ^ 2 + (Real.sqrt r) ^ 2) := by
+        nlinarith [sq_nonneg
+          (Real.sqrt (a - s) * Real.sqrt r -
+            Real.sqrt s * Real.sqrt (b - r))]
+      _ = a * b := by
+        rw [Real.sq_sqrt (sub_nonneg.mpr hsa), Real.sq_sqrt hs,
+          Real.sq_sqrt (sub_nonneg.mpr hrb), Real.sq_sqrt hr]
+        ring
+  simpa only [Real.sqrt_mul (sub_nonneg.mpr hsa) (b - r),
+    Real.sqrt_mul hs r] using (Real.le_sqrt_of_sq_le hsq)
+
+end Fleet661
+
+namespace Fleet661
+
+lemma exists_positive_weight_minimum {X : Type*} [Fintype X]
+    (w : X → ℝ) (hpos : 0 < ∑ x, w x) :
+    ∃ x₀, 0 < w x₀ ∧ ∀ x, 0 < w x → w x₀ ≤ w x := by
+  classical
+  let S : Finset X := Finset.univ.filter (fun x => 0 < w x)
+  have hS : S.Nonempty := by
+    by_contra hS
+    have hw : ∀ x, w x ≤ 0 := by
+      intro x
+      by_contra hx
+      exact hS ⟨x, Finset.mem_filter.mpr
+        ⟨Finset.mem_univ x, lt_of_not_ge hx⟩⟩
+    have hsum : (∑ x, w x) ≤ 0 :=
+      Finset.sum_nonpos (fun x _ => hw x)
+    exact (not_le_of_gt hpos) hsum
+  obtain ⟨x₀, hx₀, hmin⟩ := Finset.exists_min_image S w hS
+  refine ⟨x₀, (Finset.mem_filter.mp hx₀).2, ?_⟩
+  intro x hx
+  exact hmin x (Finset.mem_filter.mpr ⟨Finset.mem_univ x, hx⟩)
+
+lemma exists_equal_mass_peel {n m a b : ℝ}
+    (hn : 0 < n) (hm : 0 < m) (ha : 0 < a) (hb : 0 < b) :
+    ∃ d s r : ℝ,
+      0 < d ∧ 0 < s ∧ 0 < r ∧
+      n * s = d ∧ m * r = d ∧
+      s ≤ a ∧ r ≤ b ∧ (s = a ∨ r = b) := by
+  rcases le_total (n * a) (m * b) with h | h
+  · refine ⟨n * a, a, (n * a) / m,
+      mul_pos hn ha, ha, div_pos (mul_pos hn ha) hm,
+      rfl, ?_, le_rfl, ?_, Or.inl rfl⟩
+    · field_simp [ne_of_gt hm]
+    · exact (div_le_iff₀ hm).2 (by simpa only [mul_comm] using h)
+  · refine ⟨m * b, (m * b) / n, b,
+      mul_pos hm hb, div_pos (mul_pos hm hb) hn, hb,
+      ?_, rfl, ?_, le_rfl, Or.inr rfl⟩
+    · field_simp [ne_of_gt hn]
+    · exact (div_le_iff₀ hn).2 (by simpa only [mul_comm] using h)
+
+end Fleet661
+
+namespace Fleet661
+
+lemma equal_mass_peel_palette_cost {n m M k d s r : ℝ}
+    (hM : 0 ≤ M) (hk : 0 ≤ k) (hd : 0 ≤ d)
+    (hs : 0 ≤ s) (hr : 0 ≤ r)
+    (hns : n * s = d) (hmr : m * r = d)
+    (hcard : n * m ≤ M ^ 2 * k ^ 2) :
+    d ≤ M * k * Real.sqrt (s * r) := by
+  have hsr : 0 ≤ s * r := mul_nonneg hs hr
+  have hleft : d ^ 2 = n * m * (s * r) := by
+    calc
+      d ^ 2 = (n * s) * (m * r) := by rw [hns, hmr]; ring
+      _ = n * m * (s * r) := by ring
+  have hright :
+      (M * k * Real.sqrt (s * r)) ^ 2 = M ^ 2 * k ^ 2 * (s * r) := by
+    rw [mul_pow, mul_pow, Real.sq_sqrt hsr]
+  have hsq : d ^ 2 ≤ (M * k * Real.sqrt (s * r)) ^ 2 := by
+    rw [hleft, hright]
+    exact mul_le_mul_of_nonneg_right hcard hsr
+  have hnonneg : 0 ≤ M * k * Real.sqrt (s * r) :=
+    mul_nonneg (mul_nonneg hM hk) (Real.sqrt_nonneg _)
+  exact (sq_le_sq₀ hd hnonneg).mp hsq
+
+end Fleet661
+
+namespace Fleet661
+
+theorem finite_weighted_cap_bound_of_card_bound_equal_mass
+    {X Y C : Type*} [Fintype X] [Fintype Y] [Fintype C]
+    (Φ : X → Y → C) (M : ℝ) (hM : 0 ≤ M)
+    (hsets : ∀ (A : Finset X) (B : Finset Y) (D : Finset C),
+      (∀ x ∈ A, ∀ y ∈ B, Φ x y ∈ D) →
+      (A.card : ℝ) * (B.card : ℝ) ≤ M ^ 2 * (D.card : ℝ) ^ 2)
+    (w : X → ℝ) (v : Y → ℝ) (h : C → ℝ)
+    (hw : ∀ x, 0 ≤ w x) (hv : ∀ y, 0 ≤ v y)
+    (hh : ∀ c, 0 ≤ h c)
+    (hmass : (∑ x, w x) = ∑ y, v y)
+    (hcap : ∀ x y, Real.sqrt (w x * v y) ≤ h (Φ x y)) :
+    (∑ x, w x) ≤ M * ∑ c, h c := by
+  classical
+  have H : ∀ N : ℕ, ∀ (w : X → ℝ) (v : Y → ℝ) (h : C → ℝ),
+      (positiveWeightSupport w).card + (positiveWeightSupport v).card = N →
+      (∀ x, 0 ≤ w x) → (∀ y, 0 ≤ v y) → (∀ c, 0 ≤ h c) →
+      (∑ x, w x) = (∑ y, v y) →
+      (∀ x y, Real.sqrt (w x * v y) ≤ h (Φ x y)) →
+      (∑ x, w x) ≤ M * ∑ c, h c := by
+    intro N
+    induction N using Nat.strong_induction_on with
+    | h N ih =>
+        intro w v h hN hw hv hh hmass hcap
+        by_cases hpos : 0 < ∑ x, w x
+        · have hposv : 0 < ∑ y, v y := by rwa [← hmass]
+          obtain ⟨x₀, hx₀, hminw⟩ := exists_positive_weight_minimum w hpos
+          obtain ⟨y₀, hy₀, hminv⟩ := exists_positive_weight_minimum v hposv
+          have hn : 0 < ((positiveWeightSupport w).card : ℝ) := by
+            exact_mod_cast (Finset.card_pos.mpr
+              ⟨x₀, mem_positiveWeightSupport_iff.mpr hx₀⟩)
+          have hm : 0 < ((positiveWeightSupport v).card : ℝ) := by
+            exact_mod_cast (Finset.card_pos.mpr
+              ⟨y₀, mem_positiveWeightSupport_iff.mpr hy₀⟩)
+          obtain ⟨d, s, r, hd, hs, hr, hns, hmr, hsa, hrb, hend⟩ :=
+            exists_equal_mass_peel hn hm hx₀ hy₀
+          have hsw : ∀ x, 0 < w x → s ≤ w x :=
+            fun x hx => hsa.trans (hminw x hx)
+          have hrv : ∀ y, 0 < v y → r ≤ v y :=
+            fun y hy => hrb.trans (hminv y hy)
+          let w' : X → ℝ := peelWeight w s
+          let v' : Y → ℝ := peelWeight v r
+          let δ : ℝ := Real.sqrt (s * r)
+          let P : Finset C :=
+            ((positiveWeightSupport w) ×ˢ (positiveWeightSupport v)).image
+              (fun xy => Φ xy.1 xy.2)
+          let h' : C → ℝ := fun c => h c - if c ∈ P then δ else 0
+          have hmemP : ∀ x, 0 < w x → ∀ y, 0 < v y → Φ x y ∈ P := by
+            intro x hx y hy
+            exact Finset.mem_image.mpr ⟨(x, y),
+              Finset.mem_product.mpr
+                ⟨mem_positiveWeightSupport_iff.mpr hx,
+                  mem_positiveWeightSupport_iff.mpr hy⟩, rfl⟩
+          have hδh : ∀ c ∈ P, δ ≤ h c := by
+            intro c hc
+            obtain ⟨⟨x, y⟩, hxy, rfl⟩ := Finset.mem_image.mp hc
+            have hx : 0 < w x :=
+              mem_positiveWeightSupport_iff.mp (Finset.mem_product.mp hxy).1
+            have hy : 0 < v y :=
+              mem_positiveWeightSupport_iff.mp (Finset.mem_product.mp hxy).2
+            exact (Real.sqrt_le_sqrt
+              (mul_le_mul (hsw x hx) (hrv y hy) hr.le (hw x))).trans
+                (hcap x y)
+          have hw' : ∀ x, 0 ≤ w' x :=
+            peelWeight_nonneg w s hsw
+          have hv' : ∀ y, 0 ≤ v' y :=
+            peelWeight_nonneg v r hrv
+          have hh' : ∀ c, 0 ≤ h' c := by
+            intro c
+            by_cases hc : c ∈ P
+            · simpa only [h', if_pos hc] using sub_nonneg.mpr (hδh c hc)
+            · simpa only [h', if_neg hc, sub_zero] using hh c
+          have hcap' : ∀ x y, Real.sqrt (w' x * v' y) ≤ h' (Φ x y) := by
+            intro x y
+            by_cases hx : 0 < w x
+            · by_cases hy : 0 < v y
+              · have hrev := sqrt_peel_add_le
+                  hs.le hr.le (hsw x hx) (hrv y hy)
+                have hpin := hcap x y
+                have hPc := hmemP x hx y hy
+                change Real.sqrt
+                    (peelWeight w s x * peelWeight v r y) ≤
+                  h (Φ x y) - if Φ x y ∈ P then δ else 0
+                simp only [peelWeight, if_pos hx, if_pos hy, if_pos hPc]
+                dsimp only [δ]
+                linarith
+              · have hz : v' y = 0 := by simp only [v', peelWeight, if_neg hy]
+                rw [hz, mul_zero, Real.sqrt_zero]
+                exact hh' (Φ x y)
+            · have hz : w' x = 0 := by simp only [w', peelWeight, if_neg hx]
+              rw [hz, zero_mul, Real.sqrt_zero]
+              exact hh' (Φ x y)
+          have hsumw : (∑ x, w' x) = (∑ x, w x) - d := by
+            rw [show (∑ x, w' x) =
+              (∑ x, w x) - ((positiveWeightSupport w).card : ℝ) * s from
+                sum_peelWeight w s hw, hns]
+          have hsumv : (∑ y, v' y) = (∑ y, v y) - d := by
+            rw [show (∑ y, v' y) =
+              (∑ y, v y) - ((positiveWeightSupport v).card : ℝ) * r from
+                sum_peelWeight v r hv, hmr]
+          have hmass' : (∑ x, w' x) = ∑ y, v' y := by
+            rw [hsumw, hsumv, hmass]
+          have hsumh : (∑ c, h' c) = (∑ c, h c) - (P.card : ℝ) * δ := by
+            simp [h', Finset.sum_sub_distrib, nsmul_eq_mul]
+          have hcw : (positiveWeightSupport w').card ≤
+              (positiveWeightSupport w).card :=
+            Finset.card_le_card (positiveWeightSupport_peelWeight_subset w s)
+          have hcv : (positiveWeightSupport v').card ≤
+              (positiveWeightSupport v).card :=
+            Finset.card_le_card (positiveWeightSupport_peelWeight_subset v r)
+          have hlt : (positiveWeightSupport w').card +
+              (positiveWeightSupport v').card < N := by
+            rw [← hN]
+            rcases hend with hsmin | hrmin
+            · have hltw : (positiveWeightSupport w').card <
+                  (positiveWeightSupport w).card :=
+                positiveWeightSupport_peelWeight_card_lt w s x₀ hx₀ hsmin.symm
+              omega
+            · have hltv : (positiveWeightSupport v').card <
+                  (positiveWeightSupport v).card :=
+                positiveWeightSupport_peelWeight_card_lt v r y₀ hy₀ hrmin.symm
+              omega
+          have hPcard :
+              ((positiveWeightSupport w).card : ℝ) *
+                  ((positiveWeightSupport v).card : ℝ) ≤
+                M ^ 2 * (P.card : ℝ) ^ 2 :=
+            hsets (positiveWeightSupport w) (positiveWeightSupport v) P
+              (fun x hx y hy => hmemP x
+                (mem_positiveWeightSupport_iff.mp hx) y
+                (mem_positiveWeightSupport_iff.mp hy))
+          have hcost : d ≤ M * (P.card : ℝ) * δ :=
+            equal_mass_peel_palette_cost hM (Nat.cast_nonneg _) hd.le hs.le hr.le
+              hns hmr hPcard
+          have hres := ih
+            ((positiveWeightSupport w').card + (positiveWeightSupport v').card)
+            hlt w' v' h' rfl hw' hv' hh' hmass' hcap'
+          rw [hsumw, hsumh] at hres
+          calc
+            (∑ x, w x) = ((∑ x, w x) - d) + d := by ring
+            _ ≤ M * ((∑ c, h c) - (P.card : ℝ) * δ) +
+                M * (P.card : ℝ) * δ := add_le_add hres hcost
+            _ = M * ∑ c, h c := by ring
+        · exact (le_of_not_gt hpos).trans
+            (mul_nonneg hM (Finset.sum_nonneg (fun c _ => hh c)))
+  exact H
+    ((positiveWeightSupport w).card + (positiveWeightSupport v).card)
+    w v h rfl hw hv hh hmass hcap
+
+end Fleet661
+
+namespace Fleet661
+
+theorem finite_weighted_cap_bound_of_card_bound
+    {X Y C : Type*} [Fintype X] [Fintype Y] [Fintype C]
+    (Φ : X → Y → C) (M : ℝ) (hM : 0 ≤ M)
+    (hsets : ∀ (A : Finset X) (B : Finset Y) (D : Finset C),
+      (∀ x ∈ A, ∀ y ∈ B, Φ x y ∈ D) →
+      (A.card : ℝ) * (B.card : ℝ) ≤ M ^ 2 * (D.card : ℝ) ^ 2)
+    (w : X → ℝ) (v : Y → ℝ) (h : C → ℝ)
+    (hw : ∀ x, 0 ≤ w x) (hv : ∀ y, 0 ≤ v y)
+    (hh : ∀ c, 0 ≤ h c)
+    (hcap : ∀ x y, Real.sqrt (w x * v y) ≤ h (Φ x y)) :
+    (∑ x, w x) * (∑ y, v y) ≤ M ^ 2 * (∑ c, h c) ^ 2 := by
+  classical
+  let W : ℝ := ∑ x, w x
+  let V : ℝ := ∑ y, v y
+  let T : ℝ := Real.sqrt (W * V)
+  have hW : 0 ≤ W := Finset.sum_nonneg (fun x _ => hw x)
+  have hV : 0 ≤ V := Finset.sum_nonneg (fun y _ => hv y)
+  have hH : 0 ≤ ∑ c, h c := Finset.sum_nonneg (fun c _ => hh c)
+  have hWV : 0 ≤ W * V := mul_nonneg hW hV
+  have hT : 0 ≤ T := Real.sqrt_nonneg _
+  have hTsq : T * T = W * V := by
+    simpa only [pow_two] using Real.sq_sqrt hWV
+  change W * V ≤ M ^ 2 * (∑ c, h c) ^ 2
+  by_cases hzero : W * V = 0
+  · rw [hzero]
+    exact mul_nonneg (sq_nonneg M) (sq_nonneg _)
+  have hprodpos : 0 < W * V := by
+    rcases eq_or_lt_of_le hWV with hz | hz
+    · exact False.elim (hzero hz.symm)
+    · exact hz
+  have hTpos : 0 < T := Real.sqrt_pos.mpr hprodpos
+  have hscaledmass :
+      (∑ x, V * w x) = ∑ y, W * v y := by
+    rw [← Finset.mul_sum, ← Finset.mul_sum]
+    change V * W = W * V
+    ring
+  have hscaledcap : ∀ x y,
+      Real.sqrt ((V * w x) * (W * v y)) ≤ T * h (Φ x y) := by
+    intro x y
+    calc
+      Real.sqrt ((V * w x) * (W * v y)) =
+          Real.sqrt ((W * V) * (w x * v y)) := by
+            congr 1
+            ring
+      _ = T * Real.sqrt (w x * v y) := Real.sqrt_mul hWV _
+      _ ≤ T * h (Φ x y) := mul_le_mul_of_nonneg_left (hcap x y) hT
+  have hscaled := finite_weighted_cap_bound_of_card_bound_equal_mass
+    Φ M hM hsets (fun x => V * w x) (fun y => W * v y)
+    (fun c => T * h c)
+    (fun x => mul_nonneg hV (hw x))
+    (fun y => mul_nonneg hW (hv y))
+    (fun c => mul_nonneg hT (hh c))
+    hscaledmass hscaledcap
+  rw [← Finset.mul_sum, ← Finset.mul_sum] at hscaled
+  change V * W ≤ M * (T * ∑ c, h c) at hscaled
+  have hscaled' : T * T ≤ T * (M * ∑ c, h c) := by
+    calc
+      T * T = W * V := hTsq
+      _ = V * W := mul_comm _ _
+      _ ≤ M * (T * ∑ c, h c) := hscaled
+      _ = T * (M * ∑ c, h c) := by ring
+  have hbound : T ≤ M * ∑ c, h c :=
+    (mul_le_mul_left hTpos).mp hscaled'
+  calc
+    W * V = T * T := hTsq.symm
+    _ ≤ (M * ∑ c, h c) * (M * ∑ c, h c) :=
+      mul_le_mul hbound hbound hT (mul_nonneg hM hH)
+    _ = M ^ 2 * (∑ c, h c) ^ 2 := by ring
+
+theorem finite_l2_cap_bound_of_card_bound
+    {X Y C : Type*} [Fintype X] [Fintype Y] [Fintype C]
+    (Φ : X → Y → C) (M : ℝ) (hM : 0 ≤ M)
+    (hsets : ∀ (A : Finset X) (B : Finset Y) (D : Finset C),
+      (∀ x ∈ A, ∀ y ∈ B, Φ x y ∈ D) →
+      (A.card : ℝ) * (B.card : ℝ) ≤ M ^ 2 * (D.card : ℝ) ^ 2)
+    (f : X → ℝ) (g : Y → ℝ) (h : C → ℝ)
+    (hf : ∀ x, 0 ≤ f x) (hg : ∀ y, 0 ≤ g y)
+    (hh : ∀ c, 0 ≤ h c)
+    (hcap : ∀ x y, f x * g y ≤ h (Φ x y)) :
+    (∑ x, (f x) ^ 2) * (∑ y, (g y) ^ 2) ≤
+      M ^ 2 * (∑ c, h c) ^ 2 := by
+  apply finite_weighted_cap_bound_of_card_bound Φ M hM hsets
+    (fun x => (f x) ^ 2) (fun y => (g y) ^ 2) h
+    (fun x => sq_nonneg _) (fun y => sq_nonneg _) hh
+  intro x y
+  rw [← mul_pow, Real.sqrt_sq (mul_nonneg (hf x) (hg y))]
+  exact hcap x y
+
+end Fleet661
+
+namespace Fleet661
+
+lemma sum_card_product_fibers {X Y : Type*} [Fintype X] [Fintype Y]
+    [DecidableEq X] [DecidableEq Y] (A : Finset (X × Y)) :
+    (∑ x, (Finset.univ.filter (fun y => (x, y) ∈ A)).card) = A.card := by
+  classical
+  calc
+    (∑ x, (Finset.univ.filter (fun y => (x, y) ∈ A)).card) =
+        ∑ x, ∑ y, if (x, y) ∈ A then (1 : ℕ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro x _
+      rw [Finset.card_eq_sum_ones, Finset.sum_filter]
+    _ = ∑ z : X × Y, if z ∈ A then (1 : ℕ) else 0 :=
+      (Fintype.sum_prod_type'
+        (fun x y => if (x, y) ∈ A then (1 : ℕ) else 0)).symm
+    _ = A.card := by simp
+
+theorem finite_product_map_card_bound
+    {X₁ X₂ Y₁ Y₂ C₁ C₂ : Type*}
+    [Fintype X₁] [Fintype X₂] [Fintype Y₁] [Fintype Y₂]
+    [Fintype C₁] [Fintype C₂]
+    (Φ : X₁ → Y₁ → C₁) (Ψ : X₂ → Y₂ → C₂)
+    (M N : ℝ) (hM : 0 ≤ M) (hN : 0 ≤ N)
+    (hsets₁ : ∀ (A : Finset X₁) (B : Finset Y₁) (D : Finset C₁),
+      (∀ x ∈ A, ∀ y ∈ B, Φ x y ∈ D) →
+      (A.card : ℝ) * (B.card : ℝ) ≤ M ^ 2 * (D.card : ℝ) ^ 2)
+    (hsets₂ : ∀ (A : Finset X₂) (B : Finset Y₂) (D : Finset C₂),
+      (∀ x ∈ A, ∀ y ∈ B, Ψ x y ∈ D) →
+      (A.card : ℝ) * (B.card : ℝ) ≤ N ^ 2 * (D.card : ℝ) ^ 2)
+    (A : Finset (X₁ × X₂)) (B : Finset (Y₁ × Y₂))
+    (D : Finset (C₁ × C₂))
+    (hcover : ∀ x ∈ A, ∀ y ∈ B,
+      (Φ x.1 y.1, Ψ x.2 y.2) ∈ D) :
+    (A.card : ℝ) * (B.card : ℝ) ≤
+      (M * N) ^ 2 * (D.card : ℝ) ^ 2 := by
+  classical
+  let Af : X₁ → Finset X₂ :=
+    fun x => Finset.univ.filter (fun u => (x, u) ∈ A)
+  let Bf : Y₁ → Finset Y₂ :=
+    fun y => Finset.univ.filter (fun v => (y, v) ∈ B)
+  let Df : C₁ → Finset C₂ :=
+    fun c => Finset.univ.filter (fun d => (c, d) ∈ D)
+  have hcap : ∀ x y,
+      Real.sqrt (((Af x).card : ℝ) * ((Bf y).card : ℝ)) ≤
+        N * ((Df (Φ x y)).card : ℝ) := by
+    intro x y
+    apply (Real.sqrt_le_left (mul_nonneg hN (Nat.cast_nonneg _))).2
+    have hf := hsets₂ (Af x) (Bf y) (Df (Φ x y)) (by
+      intro u hu v hv
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        hcover (x, u) (Finset.mem_filter.mp hu).2
+          (y, v) (Finset.mem_filter.mp hv).2⟩)
+    simpa only [mul_pow] using hf
+  have hweighted := finite_weighted_cap_bound_of_card_bound
+    Φ M hM hsets₁
+    (fun x => ((Af x).card : ℝ))
+    (fun y => ((Bf y).card : ℝ))
+    (fun c => N * ((Df c).card : ℝ))
+    (fun _ => Nat.cast_nonneg _) (fun _ => Nat.cast_nonneg _)
+    (fun _ => mul_nonneg hN (Nat.cast_nonneg _)) hcap
+  have hsumA : (∑ x, ((Af x).card : ℝ)) = (A.card : ℝ) := by
+    exact_mod_cast sum_card_product_fibers A
+  have hsumB : (∑ y, ((Bf y).card : ℝ)) = (B.card : ℝ) := by
+    exact_mod_cast sum_card_product_fibers B
+  have hsumD : (∑ c, ((Df c).card : ℝ)) = (D.card : ℝ) := by
+    exact_mod_cast sum_card_product_fibers D
+  rw [hsumA, hsumB, ← Finset.mul_sum, hsumD] at hweighted
+  calc
+    (A.card : ℝ) * (B.card : ℝ) ≤
+        M ^ 2 * (N * (D.card : ℝ)) ^ 2 := hweighted
+    _ = (M * N) ^ 2 * (D.card : ℝ) ^ 2 := by ring
+
+end Fleet661
+
+namespace Fleet661
+
+/-- A natural-number palette bound also bounds every finite covering palette. -/
+lemma ringProductPalette_nat_bound_real_cover
+    {R : Type*} [CommRing R] (M : ℕ)
+    (hbound : ∀ A B : Finset (R × R),
+      A.card * B.card ≤ M ^ 2 * (ringProductPalette A B).card ^ 2)
+    (A B : Finset (R × R)) (D : Finset R)
+    (hcover : ∀ a ∈ A, ∀ b ∈ B, ringProductDistance a b ∈ D) :
+    (A.card : ℝ) * (B.card : ℝ) ≤ (M : ℝ) ^ 2 * (D.card : ℝ) ^ 2 := by
+  have hsub : ringProductPalette A B ⊆ D := by
+    intro d hd
+    obtain ⟨a, ha, b, hb, rfl⟩ := mem_ringProductPalette_iff.mp hd
+    exact hcover a ha b hb
+  have hnat : A.card * B.card ≤ M ^ 2 * D.card ^ 2 :=
+    (hbound A B).trans (Nat.mul_le_mul_left (M ^ 2)
+      (Nat.pow_le_pow_left (Finset.card_le_card hsub) 2))
+  exact_mod_cast hnat
+
+lemma ringProductDistance_map
+    {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (a b : R × R) :
+    ringProductDistance (f a.1, f a.2) (f b.1, f b.2) =
+      f (ringProductDistance a b) := by
+  simp [ringProductDistance]
+
+lemma ringProductPalette_map
+    {R S : Type*} [CommRing R] [CommRing S] [DecidableEq S]
+    (f : R →+* S) (A B : Finset (R × R)) :
+    ringProductPalette
+        (A.image (fun a : R × R => (f a.1, f a.2)))
+        (B.image (fun b : R × R => (f b.1, f b.2))) =
+      (ringProductPalette A B).image f := by
+  classical
+  ext d
+  constructor
+  · intro hd
+    obtain ⟨a', ha', b', hb', hval⟩ := mem_ringProductPalette_iff.mp hd
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ha'
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hb'
+    exact Finset.mem_image.mpr
+      ⟨ringProductDistance a b,
+        mem_ringProductPalette_iff.mpr ⟨a, ha, b, hb, rfl⟩,
+        (ringProductDistance_map f a b).symm.trans hval⟩
+  · intro hd
+    obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hd
+    obtain ⟨a, ha, b, hb, hval⟩ := mem_ringProductPalette_iff.mp hc
+    exact mem_ringProductPalette_iff.mpr
+      ⟨(f a.1, f a.2),
+        Finset.mem_image_of_mem (fun a : R × R => (f a.1, f a.2)) ha,
+        (f b.1, f b.2),
+        Finset.mem_image_of_mem (fun b : R × R => (f b.1, f b.2)) hb,
+        (ringProductDistance_map f a b).trans (congrArg f hval)⟩
+
+/-- Pull the palette inequality back along a ring equivalence. -/
+theorem ringProductPalette_card_bound_of_ringEquiv
+    {R S : Type*} [CommRing R] [CommRing S]
+    (e : R ≃+* S) (M : ℕ)
+    (hbound : ∀ A B : Finset (S × S),
+      A.card * B.card ≤ M ^ 2 * (ringProductPalette A B).card ^ 2)
+    (A B : Finset (R × R)) :
+    A.card * B.card ≤ M ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  classical
+  let f : R × R → S × S := fun a => (e a.1, e a.2)
+  have hf : Function.Injective f := by
+    intro a b hab
+    apply Prod.ext
+    · exact e.injective (congrArg Prod.fst hab)
+    · exact e.injective (congrArg Prod.snd hab)
+  have hA : (A.image f).card = A.card :=
+    Finset.card_image_of_injective A hf
+  have hB : (B.image f).card = B.card :=
+    Finset.card_image_of_injective B hf
+  have hpalette :
+      (ringProductPalette (A.image f) (B.image f)).card =
+        (ringProductPalette A B).card := by
+    simpa only [f, Finset.card_image_of_injective _ e.injective] using
+      congrArg Finset.card (ringProductPalette_map e.toRingHom A B)
+  have h := hbound (A.image f) (B.image f)
+  simpa only [hA, hB, hpalette] using h
+
+/-- Regroup the two coordinates of a point in a product ring. -/
+def ringPointProductEquiv (R S : Type*) :
+    ((R × S) × (R × S)) ≃ ((R × R) × (S × S)) where
+  toFun a := ((a.1.1, a.2.1), (a.1.2, a.2.2))
+  invFun a := ((a.1.1, a.2.1), (a.1.2, a.2.2))
+  left_inv := by
+    rintro ⟨⟨a, b⟩, ⟨c, d⟩⟩
+    rfl
+  right_inv := by
+    rintro ⟨⟨a, b⟩, ⟨c, d⟩⟩
+    rfl
+
+/-- Tensorization for arbitrary subsets of the two-dimensional product ring. -/
+theorem ringProductPalette_card_bound_prod
+    {R S : Type*} [CommRing R] [CommRing S] [Fintype R] [Fintype S]
+    (M N : ℕ)
+    (hR : ∀ A B : Finset (R × R),
+      A.card * B.card ≤ M ^ 2 * (ringProductPalette A B).card ^ 2)
+    (hS : ∀ A B : Finset (S × S),
+      A.card * B.card ≤ N ^ 2 * (ringProductPalette A B).card ^ 2)
+    (A B : Finset ((R × S) × (R × S))) :
+    A.card * B.card ≤ (M * N) ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  classical
+  let e := ringPointProductEquiv R S
+  let A' := A.image e
+  let B' := B.image e
+  have hcover : ∀ a ∈ A', ∀ b ∈ B',
+      (ringProductDistance a.1 b.1, ringProductDistance a.2 b.2) ∈
+        ringProductPalette A B := by
+    intro a ha b hb
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hb
+    exact mem_ringProductPalette_iff.mpr ⟨a, ha, b, hb, rfl⟩
+  have h := finite_product_map_card_bound
+    (fun a b : R × R => ringProductDistance a b)
+    (fun a b : S × S => ringProductDistance a b)
+    (M : ℝ) (N : ℝ) (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+    (ringProductPalette_nat_bound_real_cover M hR)
+    (ringProductPalette_nat_bound_real_cover N hS)
+    A' B' (ringProductPalette A B) hcover
+  have hA : A'.card = A.card := Finset.card_image_of_injective A e.injective
+  have hB : B'.card = B.card := Finset.card_image_of_injective B e.injective
+  rw [hA, hB] at h
+  exact_mod_cast h
+
+/-- Coprime-modulus closure of the sharp product-palette inequality. -/
+theorem zmod_ringProductPalette_card_bound_coprime
+    (m n : ℕ) (hm0 : m ≠ 0) (hn0 : n ≠ 0) (hcop : m.Coprime n)
+    (hm : ∀ A B : Finset (ZMod m × ZMod m),
+      A.card * B.card ≤ m ^ 2 * (ringProductPalette A B).card ^ 2)
+    (hn : ∀ A B : Finset (ZMod n × ZMod n),
+      A.card * B.card ≤ n ^ 2 * (ringProductPalette A B).card ^ 2)
+    (A B : Finset (ZMod (m * n) × ZMod (m * n))) :
+    A.card * B.card ≤ (m * n) ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  let : NeZero m := ⟨hm0⟩
+  let : NeZero n := ⟨hn0⟩
+  exact ringProductPalette_card_bound_of_ringEquiv
+    (ZMod.chineseRemainder hcop) (m * n)
+    (ringProductPalette_card_bound_prod m n hm hn) A B
+
+end Fleet661
+
+namespace Fleet661
+
+theorem positive_modulus_ringProductPalette_card_mul_bound
+    (M : ℕ) (hM : M ≠ 0)
+    (A B : Finset (ZMod M × ZMod M)) :
+    A.card * B.card ≤ M ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  have H : ∀ n : ℕ, n ≠ 0 →
+      ∀ A B : Finset (ZMod n × ZMod n),
+        A.card * B.card ≤ n ^ 2 * (ringProductPalette A B).card ^ 2 := by
+    apply Nat.recOnPrimeCoprime
+    · intro hzero
+      exact False.elim (hzero rfl)
+    · intro p e hp _ X Y
+      exact prime_power_ringProductPalette_card_mul_bound p hp e X Y
+    · intro m n hm hn hcop ihm ihn _ X Y
+      have hm0 : m ≠ 0 := by omega
+      have hn0 : n ≠ 0 := by omega
+      exact zmod_ringProductPalette_card_bound_coprime m n hm0 hn0 hcop
+        (ihm hm0) (ihn hn0) X Y
+  exact H M hM A B
 
 end Fleet661
