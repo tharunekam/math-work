@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T22:33:53Z.
+Updated: 2026-12-04T22:38:29Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -11,9 +11,9 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt covers 243 declarations at source commit 776235f39a0e1f73c5b2db32692bd008530c8a6d, source SHA256 9d1af5c1c225ab1f7ce1eebc76d1074a058fd496764a86c1b6f777e2809a0385.
+The authoritative clean receipt covers 259 declarations at source commit e9ffbe5ee03e54d5b65ba953a22e3b713bebd6a7, source SHA256 f3bd4a216c83462a1cfaa0dab267aa32b9c457c573a34916fa92ca26e56dfca8.
 
-- Receipt and complete logs: [checks/run-47437038845](checks/run-47437038845/README.md). Earlier 238-declaration receipt: [run 47429591052](checks/run-47429591052/README.md).
+- Receipt and complete logs: [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
 - Zero errors, zero warnings, empty stderr. Only propext,Classical.choice,Quot.sound.
 - Prime-field product-palette inequalities and split-coordinate squared-norm transfer.
@@ -126,11 +126,14 @@ The active construction search now targets difference-dependent residue agreemen
 
 [Mixed-signature norm windows](audit/mixed-signature-norm-boost-tails.md) and [the sharp nonconvex image inequality](audit/nonconvex-mixed-window-inequality.md) treat quadratic extensions with both complex and real split archimedean places. [The positive all-cardinality construction](audit/mixed-signature-diamond-construction.md) uses disks and diamonds, with sufficient coefficient 2 E_mix; no sequence making that coefficient vanish is known here. [Cyclotomic closures at fixed house](audit/bounded-house-cyclotomic-closures-palette.md) and [finite-rank phase sums](audit/finite-rank-phase-sums-palette.md) give actual linear or rank-dependent lower bounds under their stated hypotheses. [Matrix and radical-grid rigidity](research/radical-grid-and-rational-matrix-rigidity.md) handles an arbitrary real opposing color for the complete Elekes configuration. [Review](audit/mixed-signature-and-phase-sums-review.md).
 
+
+[Actual integer-to-Euclidean transfer](audit/integer-plane-witness-transfer.md) and explicit witnesses now prove in Lean that the canonical planar minimum at 16 is at most 7, and at 18 at most 8. The exact balanced coordinates, disjointness and complete squared spectra passed ordinary kernel reduction. [Run 47438727944](checks/run-47438727944/README.md) is authoritative for all 259 declarations. [Gaussian seed scaling](research/gaussian-seed-scale-recurrence.md) gives a genuine all-cardinality construction of the classical O(n/sqrt(log n)) order, and an exact disjoint level with 2,934 points per color and 1,109 distances. It does not give the required little-o. [Quartic-field growing norm budgets](audit/quartic-growing-norm-budget.md) quantify the actual discrete cost of two tails and the bounded middle in mixed quartic fields.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
-3. The authoritative verified count is 243 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
+3. The authoritative verified count is 259 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
