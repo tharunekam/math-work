@@ -10,7 +10,18 @@ open scoped Topology
 
 private theorem cutoff_eight : cutoff 8 (Nat.factorial 8) = (533 : ℝ)/840 := by
   have he : ((Icc 1 8).filter (fun d => d ∣ Nat.factorial 8)).sort =
-      ([1,2,3,4,5,6,7,8] : List ℕ) := by decide
+      ([1,2,3,4,5,6,7,8] : List ℕ) := by
+    apply (Finset.sortedLT_sort _).eq_of_mem_iff
+    · apply List.Pairwise.sortedLT
+      decide
+    · intro d
+      simp only [mem_sort, mem_filter, mem_Icc, List.mem_cons, List.not_mem_nil, or_false]
+      constructor
+      · intro h
+        omega
+      · intro h
+        have hi : 1 ≤ d ∧ d ≤ 8 := by omega
+        exact ⟨hi, Nat.dvd_factorial hi.1 hi.2⟩
   unfold cutoff
   rw [he]
   norm_num [alternatingReciprocals]

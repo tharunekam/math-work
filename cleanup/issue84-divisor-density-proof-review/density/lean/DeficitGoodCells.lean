@@ -58,7 +58,8 @@ theorem sum_deficitGoodMeans_ge {t ε : ℝ} {i C R₁ R : ℕ} (hY : 2 ≤ squa
     (deficitGood_disjoint t i C R) (fun S _ => tendsto_freq_valuationCell Y S)
     (squareBand_tendsto t i)
   · filter_upwards [hblocks,eventually_gt_atTop (0 : ℕ)] with N hb hn
-    have hl : freq large N ≤ 4/(C:ℝ) := smoothPart_bad_fraction_le Y C N hY hC hn
+    have hl : freq large N ≤ 4/(C:ℝ) := by
+      simpa only [freq,tally,large] using smoothPart_bad_fraction_le Y C N hY hC hn
     have hu := freq_cover bad large avoid N (fun _ _ h => h)
     change freq avoid N < ε/4 at hb
     linarith
