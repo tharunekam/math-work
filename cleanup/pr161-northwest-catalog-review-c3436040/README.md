@@ -1,6 +1,6 @@
 # Independent review of the northwest-catalog helpers
 
-This review concerns [math-work PR #161](https://github.com/tharunekam/math-work/pull/161), frozen at `c3436040ca519a107fef839bda2f3f3a09ec1f87`. The existing coordinator retains the proof branch and publication responsibility. The independent reviewers found no defect in the helper claims made by that exact source. The hosted compiler run was still in progress at the stated observation time; this checkpoint records no terminal verdict.
+This review concerns [math-work PR #161](https://github.com/tharunekam/math-work/pull/161), frozen at `c3436040ca519a107fef839bda2f3f3a09ec1f87`. The existing coordinator retains the proof branch and publication responsibility. The original source review found no mathematical defect in the generic helper claims. The actual compiler subsequently rejected two modules. The terminal result and its complete raw receipt are now preserved below; source review is not a substitute for compilation.
 
 ## Physical geometry and saved rows
 
@@ -27,3 +27,17 @@ The independent input review recomputed SHA-256 and Git blob IDs for all 18 Lean
 One physical hole assignment must link the row-major northwest bits to the corner used for the budget and satisfy every concrete incidence, counter and blocker row. The full concrete RUP trace must then check to the empty clause. These conditions are not supplied by this request. The all-board case split and the original A214294 statement remain further work. This review is a conditional-helper review and casts no community approval vote.
 
 [Exact source packet](https://github.com/tharunekam/math-work/tree/c3436040ca519a107fef839bda2f3f3a09ec1f87/verification/math-fleet/20261204T1828Z-catalog-53e3f53c6189/hosted-lean-catalog-semantics-v1) · [Machine-readable evidence](audit.json)
+
+## Terminal result for the frozen predecessor
+
+Run 47402853204 completed with failure. Sixteen of eighteen modules compiled, and all 147 returned axiom reports used only permitted axioms. The other 26 requested reports were absent because `CounterCap3SavedReview` and `CornerIncidenceReview` did not compile. No module was skipped, neither failure timed out, and the recorded OOM counts were zero. The full request therefore failed. Both pre- and post-compilation input checks passed.
+
+[Failure audit](failure-audit-47402853204.json) binds the exact archive, source, receipt and diagnostic hashes. [Original raw terminal receipt](raw-receipt-47402853204.json) is the unmodified 117,547-byte payload independently recovered from the original job log and matched to the artifact. Its SHA-256 is `4d97b2904cc3bef6820c9b4ebc48a1622f17ba3852bc58d46177025866ef1f4e`.
+
+The saved counter failed when `decide` attempted to reduce an array map, not on a reported unequal row. The independent list reconstruction matched all 2,017 rows and 4,610 signed literals. The incidence module reported tuple-projection arithmetic, list membership and name-resolution errors. The exact diagnostics remain in the raw receipt.
+
+## Coordinated repair continuation
+
+The reviewers prepared source-level repairs, but before creating a competing source branch reconciled the live PR and found that its owner had already advanced to `11d05b8c7337e60e56504abecbd3c007f1759811`. No competing repair branch, source mutation or compiler launch was made by this reviewer. The existing owner's `hosted-lean-catalog-semantics-v2` expands the request to 21 modules and 206 declarations, including the numeric physical-assignment bridge, saved blockers and tile decoder. [Fresh semantics run](https://github.com/tharunekam/math-work/actions/runs/47405204447) and [bounded RUP-probe run](https://github.com/tharunekam/math-work/actions/runs/47405204675) were in progress at 19:10 UTC on 4 December 2026. Their results are separate evidence and are not inferred from the predecessor.
+
+The independent cleanup claim continues with review of those exact new sources and their returned receipts. The source and publication coordinator retains ownership. W30's separate side-33 full-target continuation also remains untouched.
