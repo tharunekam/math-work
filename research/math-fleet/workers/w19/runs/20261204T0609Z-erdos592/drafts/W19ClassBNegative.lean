@@ -18,7 +18,7 @@ open Cardinal Ordinal Order W19OrdinalFrontier W19PinningTransfer
 universe u
 
 /-- Every countable ClassB exponent has a genuine pinning map from its
-omega power onto omega cubed. -/
+omega power to omega cubed (full-type images, without a surjectivity assertion). -/
 theorem countable_ClassB_pins_cube (β : Ordinal.{u})
     (hβ : β.card ≤ ℵ₀) (hB : ClassB β) :
     Pins (ω ^ β) ((ω : Ordinal.{u}) ^ 3) := by

@@ -1,0 +1,3 @@
+import W19FinishTransfer
+
+#print axioms W19FinishTransfer.closeAfterRightPlain

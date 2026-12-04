@@ -1,0 +1,4 @@
+import W19PatternAutomaton
+#print axioms W19PatternAutomaton.invariant_step
+#print axioms W19PatternAutomaton.invariant_excludes
+#print axioms W19PatternAutomaton.drive_safe

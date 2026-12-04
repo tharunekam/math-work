@@ -1,0 +1,10 @@
+import W19PinningLimit
+
+#print axioms W19PinningLimit.type_lexProduct
+#print axioms W19PinningLimit.type_subtype_filter
+#print axioms W19PinningLimit.type_subset_product_le
+#print axioms W19PinningLimit.type_subset_index_product_le
+#print axioms W19PinningLimit.infinite_indices_full_type
+#print axioms W19PinningLimit.isPinning_index_code
+#print axioms W19PinningLimit.omega_decomposed_pins_cube
+#print axioms W19PinningLimit.not_Ramsey_decomposed

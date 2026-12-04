@@ -88,6 +88,14 @@ The native proofs W19Specker and W19SpeckerNegative now establish the exact clas
 
 W19CertificateSoundness proves that one clock-legal event certificate yields the six required gap profiles on actual shared owner trees. W19AlignedRounds supplies an explicit complete clock path with owner traces for X = Y followed by one gap, for arbitrary variable-height Y; W19AlignedGeometry is its distinct geometry build. W19PredictedHeader, independently kernel checked, makes two finite-range predictions and plays one exact-quota common header in the actual game semantics. Its code, audit and recipe live in finite-model/. The ordinary hard-case causal header comparison does not give arbitrary three-level Script playback, winning strategy extraction or the root classification. The unchanged official checker is reserved for a complete exact root proof.
 
+## Transfinite pinning maps, six exact physical profiles, actual Script transfers
+
+W19PinningSuccessor explicitly pins ω^(δ+1) to ω³ for countable δ ≥ 2. W19PinningLimit pins ω^(ρ+σ) to ω³ for countable ρ ≥ σ ≥ ω. Each gives a negative result by the verified graph pullback and the finite Specker obstruction. These results and W19DecomposableLimit supply the branches for the final, separately checked Class B assembly (pending at this checkpoint).
+
+W19AlignedGeometry proves all six interval maxima on the same owner trees for X=Y++[t] and arbitrary bounded positive Y. W19NestFirstGeometry proves the general interval-maximum law for concatenated finite gap lists, including the seam. In finite-model/, W19PlainFinish, W19FinishTransfer and W19CursorTransfer certify actual game finish and endpoint-objective transfer; W19ScriptHeader identifies the clocked header with both orientations of the 591 Script node. They require the indicated shared residuals/headers; they do not construct a universal winning height-three play.
+
+For the published four-level 21-run pattern, the finite search distinguishes two translations. With prescribed maximum of every run, the entire closure has 1,780 states and 5,476 labeled transitions; the accepting triple is absent. Requiring only the final point in each interior run admits a concrete 36-letter triple. The Python recipe contains both and checks positive witnesses by direct projection. W19PatternAutomaton and W19FourRunCertificate are explicit independent Lean verification drafts. Neither model alone proves the pattern unavoidable in a full ordinal copy.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
