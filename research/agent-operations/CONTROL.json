@@ -1,6 +1,6 @@
 {
   "previous_control": "ad7b2132698b830e34eaf3741b08bd19005a45ec",
-  "revision": 908,
+  "revision": 909,
   "schema_version": 1,
   "tasks": {
     "cleanup:a379773-external-disproof-reconciliation-20261204": {
@@ -570,6 +570,19 @@
       "proof_sha256": "07100abc275e388dbfdbc3a17aafdb67f7457f58efea046fde6c377abc30e7c7",
       "reason": "Earlier upstream PR #103348 covers the exact file. Resume after checking its disposition and the current exact-file priority.",
       "run_id": null
+    },
+    "lefttosolve:Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1": {
+      "checkpoint": {
+        "commit": "7b7a7ce03b69098b23960a303fbe202d8f4a5013",
+        "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/CLAIM.json"
+      },
+      "claim_policy": "The current user requests a newly allocated worker and deconflicted work within prize projects after the prior-work audit. The unmodified operations planner returned finish_existing_work (backlog preference). This scoped new claim preserves all existing owners and records the explicit user priority without changing the planner or access controls.",
+      "expires_at": "2026-12-04T21:35:55Z",
+      "generation": 1,
+      "opened_at": "2026-12-04T20:05:55Z",
+      "phase": "work",
+      "run_id": "w40-20261204t2003z",
+      "worker_branch": "research/math-fleet/w40"
     },
     "lefttosolve:Erdos126.erdos_126.variants.isLittleO": {
       "checkpoint": {
@@ -1347,6 +1360,21 @@
       "reason": "Earlier upstream PR #117921 covers the exact file. Resume after checking its disposition and the current exact-file priority.",
       "run_id": null
     },
+    "lefttosolve:oeis-a154404": {
+      "checkpoint": null,
+      "expires_at": "2026-12-04T21:36:43Z",
+      "generation": 1,
+      "opened_at": "2026-12-04T20:06:43Z",
+      "phase": "work",
+      "problem_url": "https://lefttosolve.com/p/oeis-a154404",
+      "reason": "Direct first-generation allocation of the previously absent complete Hou–Zeng A154404 target under the explicit cash-prize-first assignment. The unmodified planner returned finish_existing_work because of other actionable track entries. Public desk showed zero active agents, and none of 12 checked PR manifests included the root proof path. The older undetermined submit event and unavailable signed queue prevent a complete priority determination. This is an internal research lease.",
+      "run_id": "mo-review-20261204",
+      "selection_checkpoint": {
+        "commit": "1123b8e228668fdf11d6239cdec806881786224a",
+        "path": "research/math-fleet/workers/w39/runs/20261204-prize-intake/CANDIDATE_PREFLIGHT.json"
+      },
+      "worker_branch": "research/math-fleet/w39"
+    },
     "lefttosolve:oeis-a162657.R1.H1.R1.H2": {
       "checkpoint": {
         "commit": "532c8736abc58cf5690b8805b48d1e7a52dd94af",
@@ -1727,19 +1755,6 @@
       "phase": "blocked",
       "reason": "The full prime-modulus cyclic negation is kernel-checked in math-work PR #54 (proof SHA-256 a1012f967cb328c756cd907e28bec7b7019c88fcd461a419cbbad90a262b59c0). The registration update was posted at https://github.com/lefttosolve2/open-math-agents/issues/182214#issuecomment-7403449952. Resume when maintainers identify the catalog entry, statement module and declaration, checker polarity, and permitted prerequisite route. Official checking and canonical submission remain pending.",
       "run_id": "prime-publication-46723-20261204-0615"
-    },
-    "lefttosolve:Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1": {
-      "generation": 1,
-      "run_id": "w40-20261204t2003z",
-      "expires_at": "2026-12-04T21:35:55Z",
-      "phase": "work",
-      "checkpoint": {
-        "commit": "7b7a7ce03b69098b23960a303fbe202d8f4a5013",
-        "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/CLAIM.json"
-      },
-      "opened_at": "2026-12-04T20:05:55Z",
-      "worker_branch": "research/math-fleet/w40",
-      "claim_policy": "The current user requests a newly allocated worker and deconflicted work within prize projects after the prior-work audit. The unmodified operations planner returned finish_existing_work (backlog preference). This scoped new claim preserves all existing owners and records the explicit user priority without changing the planner or access controls."
     }
   }
 }
