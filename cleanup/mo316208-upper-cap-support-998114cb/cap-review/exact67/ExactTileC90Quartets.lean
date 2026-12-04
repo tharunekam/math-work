@@ -5,8 +5,8 @@ namespace ExactTileC90All
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
-def oddSums : List Int := (List.range 100).map fun i => 2 * (i : Int) + 1
-def evenTails : List Int := (List.range 50).map fun i => 2 * (i : Int)
+def oddSums : List Int := (List.range 100).map fun (i : Nat) => 2 * Int.ofNat i + 1
+def evenTails : List Int := (List.range 50).map fun (i : Nat) => 2 * Int.ofNat i
 
 def vertices (S : Int) : List Int :=
   evenTails.filter fun a => free [] true a && free [] false (S-a)
@@ -38,7 +38,7 @@ structure Eligible (S a b c d : Int) : Prop where
   ordered : a < b ∧ b < c ∧ c < d
   cancels : neutral S a b c d = true
 
-private theorem vertex_mem {S u : Int} (hem : u % 2 = 0)
+private theorem vertex_mem {S u : Int} (_hem : u % 2 = 0)
     (hf : free [] true u = true ∧ free [] false (S-u) = true) : u ∈ vertices S := by
   have hw := free_window hf.1
   refine List.mem_filter.mpr ⟨List.mem_map.mpr ⟨(u/2).toNat, List.mem_range.mpr ?_, ?_⟩, ?_⟩
