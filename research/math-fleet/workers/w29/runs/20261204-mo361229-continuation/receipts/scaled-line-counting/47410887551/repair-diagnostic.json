@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "record_type": "research_diagnostic_and_revision",
+  "lane": "scaled-line-counting",
+  "problem": "mo-361229",
+  "status": "CLASSICAL_SCOPE_REPAIR_PREPARED_UNVERIFIED",
+  "parent_problem_solved": false,
+  "exact_target_acceptance": false,
+  "run": {
+    "id": 47410887551,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47410887551",
+    "job_id": 145313760930,
+    "head_commit": "815eeb2022f12de848d41e814bf44de3ca4988bc",
+    "artifact_id": 15881547827,
+    "outer_artifact_sha256": "e35c6776564fae9db21d818316cf213fcfd208082f018df4c19528e1421a15a2"
+  },
+  "failed_source": {
+    "git_blob": "dae363112221012a16ea7742e26e32458079a50c",
+    "sha256": "8c58dbd079dae828186d4a838950487df509f2d830ee05ecc5d91a5f20b8456d",
+    "bytes": 5196
+  },
+  "receipt": {
+    "git_blob": "bd5c317f9c4f7899eda3403f2a13a8280f95a226",
+    "sha256": "0d89537e07ed5736ac6ff4a81bad68709855db85e40f10fac3b347b96a1ff2a6",
+    "bytes": 30012,
+    "checksum_entries_verified": 36,
+    "mismatches": [],
+    "log_end_sha256_matches": true
+  },
+  "compiler": {
+    "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "invocation": {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "512",
+      "--memory",
+      "6g",
+      "--user",
+      "1001:1001",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+      "-v",
+      "/usr:/usr:ro",
+      "-v",
+      "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+      "-v",
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-scaled-line-counting:/probe:ro",
+      "-v",
+      "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+      "-e",
+      "LANG=C.UTF-8",
+      "-e",
+      "HOME=/tmp",
+      "-e",
+      "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+      "-w",
+      "/home/runner/work/math-work/math-work/formal",
+      "w29-lean-probe-rootfs:local",
+      "lake",
+      "env",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lean",
+      "-j1",
+      "--json",
+      "/probe/probe.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "elapsed_seconds": 7.478,
+    "exit_code": 1,
+    "finished_at": "2026-12-04T19:45:32.929719+00:00",
+    "started_at": "2026-12-04T19:45:25.451708+00:00",
+    "timed_out": false
+  },
+  "errors": [
+    {
+      "line": 55,
+      "column": 7,
+      "text": "failed to synthesize instance of type class\n  Fintype ((Fin n → Kˣ) × (Fin n → K) × (Fin n → K))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    }
+  ],
+  "axiom_reports": [
+    "'ProfiniteDomain.PointBounds.sum_card_scaledLineFibers' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.PointBounds.relative_error_of_general_incidence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.PointBounds.schwartzZippel_of_card_lower_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  ],
+  "change": {
+    "before": "theorem sum_card_scaledLineFibers",
+    "after": "open scoped Classical in\ntheorem sum_card_scaledLineFibers",
+    "reason": "The finite sum is elaborated before entering the proof. At the pinned Mathlib version, Fintype Kˣ requires both Fintype K and DecidableEq K. Classical decidable equality must therefore be available when elaborating the theorem statement. Scoped Classical supplies it without adding a theorem hypothesis or altering the counting identity.",
+    "pinned_api_source": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Algebra/GroupWithZero/Units/Fintype.lean",
+    "same_pattern": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/RingTheory/Fintype.lean"
+  },
+  "candidate": {
+    "bytes": 5221,
+    "sha256": "0d43a3601f69022b8148a7bddc085a471921f7e85889768f68d323a9c168d0dd",
+    "git_blob": "cfdca72709cc58cefb087947abc34449c28a9a28"
+  },
+  "request": {
+    "bytes": 970,
+    "sha256": "58c3f8ac7c340e0967e028fae8b7fe1809bc2396df96edf13ba118d0a0da2929",
+    "git_blob": "2dc97b977ba66ba091cd14ff0f5e0bd8be474763"
+  },
+  "verification": {
+    "compiled": false,
+    "placeholder_or_custom_axiom_tokens": 0,
+    "required_root_reports": [
+      "ProfiniteDomain.PointBounds.sum_card_scaledLineFibers",
+      "ProfiniteDomain.PointBounds.relative_error_of_general_incidence",
+      "ProfiniteDomain.PointBounds.schwartzZippel_of_card_lower_bound"
+    ],
+    "existing_clean_roots": [
+      "ProfiniteDomain.PointBounds.relative_error_of_general_incidence",
+      "ProfiniteDomain.PointBounds.schwartzZippel_of_card_lower_bound"
+    ],
+    "not_accepted_root": "ProfiniteDomain.PointBounds.sum_card_scaledLineFibers currently has sorryAx from its failed statement elaboration."
+  }
+}

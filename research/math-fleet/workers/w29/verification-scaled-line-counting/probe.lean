@@ -50,6 +50,7 @@ noncomputable def scaledLineIncidenceEquiv {K : Type*} [Field K] {n : ℕ}
     rcases v with ⟨⟨⟨x, y⟩, h⟩, c, b⟩
     simp only [scaledLineCoordinates_recover]
 
+open scoped Classical in
 theorem sum_card_scaledLineFibers {K : Type*} [Field K] [Fintype K] {n : ℕ}
     (P : (Fin (n + 1) → K) × K → Prop) :
     (∑ v : (Fin n → Kˣ) × ((Fin n → K) × (Fin n → K)),
