@@ -26,7 +26,7 @@ All sources below have independent fresh Lean checks with source hashes and comp
 
   `N*(N-1)^q ≤ 2^(q-1)*(2*(R(s,k)-1)*N^q + choose(N,s)*(R(k-s,k)-1)^q)`.
 
-- `MixedPins.Checkpoint1.lean`: opposite-color pinning reduces both Ramsey targets, proving the exact off-diagonal bound and its smaller-diagonal specialization. Overlapping pins have empty mixed common neighborhood. Higher moment identities remain in development; consult later checkpoints.
+- `MixedPins.Checkpoint2.lean`: opposite-color pinning reduces both Ramsey targets, and exact q=1 arbitrary-family/clique-family incidence identities give a closed smaller-diagonal upper bound. Overlapping pins have empty mixed common neighborhood. Higher-q identities remain in development; consult later checkpoints.
 - `RamseyCertificate.Checkpoint1.lean`: a reusable finite numerical certificate derived from the closed moment inequality, together with the explicit test instance `R(3) ≤ 6`. It has a fresh successful receipt.
 - `CriticalCover.Checkpoint1.lean`, SHA256 `ed00db805f69117cf2c2d425ec4a3443cf77912f125f152a3e5b8895324d96c1`: actual critical-graph coverage, `2N ≤ n*(red n-cliques + blue n-cliques)`, and the stronger `2*ceil(N/n)` count when n>0, where N=R(n+1)-1.
 
