@@ -1,0 +1,420 @@
+{
+  "selmer-linear-algebra": {
+    "cwd": "search2/ratio2-steinberg-arithmetic/selmer-local",
+    "target": "local_result.json",
+    "command": [
+      "@PYTHON",
+      "verify_local.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ]
+  },
+  "selmer-bits": {
+    "cwd": "search2/ratio2-steinberg-arithmetic/selmer-local",
+    "target": "../../../root/expected-selmer-bits.txt",
+    "command": [
+      "@PYTHON",
+      "../../../root/verify_selmer_execution.py",
+      "bits",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ],
+    "extra": [
+      "root/verify_selmer_execution.py",
+      "root/expected-selmer-bits.txt"
+    ]
+  },
+  "selmer-elliptic": {
+    "cwd": "search2/ratio2-steinberg-arithmetic/selmer-local",
+    "target": "../../../root/expected-selmer-elliptic.txt",
+    "command": [
+      "@PYTHON",
+      "../../../root/verify_selmer_execution.py",
+      "elliptic",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ],
+    "extra": [
+      "root/verify_selmer_execution.py",
+      "root/expected-selmer-elliptic.txt"
+    ]
+  },
+  "selmer-norms": {
+    "cwd": "search2/ratio2-steinberg-arithmetic/selmer-local",
+    "target": "../../../root/expected-selmer-norms.txt",
+    "command": [
+      "@PYTHON",
+      "../../../root/verify_selmer_execution.py",
+      "norms",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ],
+    "extra": [
+      "root/verify_selmer_execution.py",
+      "root/expected-selmer-norms.txt"
+    ]
+  },
+  "sieve-input": {
+    "cwd": "root/root7-direction",
+    "target": "input.log",
+    "command": [
+      "@PYTHON",
+      "verify_input.py"
+    ],
+    "manifests": [
+      [
+        "root/root7-direction/DIRECTION_SHA256SUMS",
+        "root/root7-direction"
+      ],
+      [
+        "root/good-prime-transfer/GOOD_PRIME_SHA256SUMS",
+        "root/good-prime-transfer"
+      ],
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ]
+  },
+  "direction-export": {
+    "cwd": "root/root7-direction",
+    "target": "places.jsonl",
+    "command": [
+      "@PYTHON",
+      "run_export.py"
+    ],
+    "manifests": [
+      [
+        "root/root7-direction/DIRECTION_SHA256SUMS",
+        "root/root7-direction"
+      ],
+      [
+        "root/good-prime-transfer/GOOD_PRIME_SHA256SUMS",
+        "root/good-prime-transfer"
+      ],
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ]
+  },
+  "direction-higher-export": {
+    "cwd": "root/root7-direction",
+    "target": "higher-places.jsonl",
+    "command": [
+      "@PYTHON",
+      "run_higher.py"
+    ],
+    "manifests": [
+      [
+        "root/root7-direction/DIRECTION_SHA256SUMS",
+        "root/root7-direction"
+      ],
+      [
+        "root/good-prime-transfer/GOOD_PRIME_SHA256SUMS",
+        "root/good-prime-transfer"
+      ],
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ]
+  },
+  "direction-first": {
+    "cwd": "root/root7-direction",
+    "target": "result.json",
+    "command": [
+      "@PYTHON",
+      "sieve.py"
+    ],
+    "manifests": [
+      [
+        "root/root7-direction/DIRECTION_SHA256SUMS",
+        "root/root7-direction"
+      ],
+      [
+        "root/good-prime-transfer/GOOD_PRIME_SHA256SUMS",
+        "root/good-prime-transfer"
+      ],
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ]
+  },
+  "direction-higher": {
+    "cwd": "root/root7-direction",
+    "target": "higher-result.json",
+    "command": [
+      "@PYTHON",
+      "higher_sieve.py"
+    ],
+    "manifests": [
+      [
+        "root/root7-direction/DIRECTION_SHA256SUMS",
+        "root/root7-direction"
+      ],
+      [
+        "root/good-prime-transfer/GOOD_PRIME_SHA256SUMS",
+        "root/good-prime-transfer"
+      ],
+      [
+        "search2/ratio2-steinberg-arithmetic/selmer-local/LOCAL_SHA256SUMS",
+        "search2/ratio2-steinberg-arithmetic/selmer-local"
+      ]
+    ]
+  },
+  "six-coordinate-free": {
+    "cwd": "c/ratio6/ct-conics",
+    "target": "type-method/receipt.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "525M",
+      "../../next-ratio/fields.gp",
+      "../pair.gp",
+      "../mask3/anchor_basis.gp",
+      "../mask3/mask3sel.gp",
+      "../extra-symbols/sources.gp",
+      "first.gp",
+      "second_reduction.gp",
+      "finite_support.gp",
+      "type-method/verify.gp"
+    ],
+    "manifests": [],
+    "extra": [
+      "c/next-ratio/fields.gp",
+      "c/next-ratio/local.gp",
+      "c/ratio6/ct-conics/CLASS304_QUARTIC.md",
+      "c/ratio6/ct-conics/FIRST_SHA256SUMS",
+      "c/ratio6/ct-conics/SECOND_REDUCTION.md",
+      "c/ratio6/ct-conics/SECOND_REDUCTION_SHA256SUMS",
+      "c/ratio6/ct-conics/class304_norm.m",
+      "c/ratio6/ct-conics/class308_norm.m",
+      "c/ratio6/ct-conics/finite_support.gp",
+      "c/ratio6/ct-conics/first.gp",
+      "c/ratio6/ct-conics/first_data.gp",
+      "c/ratio6/ct-conics/first_receipt.txt",
+      "c/ratio6/ct-conics/oriented/ORIENTED_NORM.md",
+      "c/ratio6/ct-conics/oriented/ORIENTED_SHA256SUMS",
+      "c/ratio6/ct-conics/oriented/cofactor.gp",
+      "c/ratio6/ct-conics/oriented/cofactor_data.gp",
+      "c/ratio6/ct-conics/oriented/cofactor_receipt.txt",
+      "c/ratio6/ct-conics/oriented/factor_data.gp",
+      "c/ratio6/ct-conics/oriented/legendre.gp",
+      "c/ratio6/ct-conics/oriented/legendre_data.gp",
+      "c/ratio6/ct-conics/oriented/legendre_receipt.txt",
+      "c/ratio6/ct-conics/oriented/primitive/PRIMITIVE_SHA256SUMS",
+      "c/ratio6/ct-conics/oriented/primitive/UNIT_DISCRIMINANT.md",
+      "c/ratio6/ct-conics/oriented/primitive/check_input.py",
+      "c/ratio6/ct-conics/oriented/primitive/data.gp",
+      "c/ratio6/ct-conics/oriented/primitive/discriminant_one.m",
+      "c/ratio6/ct-conics/oriented/primitive/receipt.txt",
+      "c/ratio6/ct-conics/oriented/primitive/verify.gp",
+      "c/ratio6/ct-conics/oriented/reciprocal576.m",
+      "c/ratio6/ct-conics/oriented/reciprocal_factors.gp",
+      "c/ratio6/ct-conics/oriented/reciprocal_receipt.txt",
+      "c/ratio6/ct-conics/oriented/reversed/REVERSED_SHA256SUMS",
+      "c/ratio6/ct-conics/oriented/reversed/TWO_FIELDS.md",
+      "c/ratio6/ct-conics/oriented/reversed/absolute.gp",
+      "c/ratio6/ct-conics/oriented/reversed/data.gp",
+      "c/ratio6/ct-conics/oriented/reversed/oriented_principal.m",
+      "c/ratio6/ct-conics/oriented/reversed/receipt.txt",
+      "c/ratio6/ct-conics/oriented/reversed/verify.gp",
+      "c/ratio6/ct-conics/second_data.gp",
+      "c/ratio6/ct-conics/second_reduction.gp",
+      "c/ratio6/ct-conics/second_reduction_receipt.txt",
+      "c/ratio6/ct-conics/type-method/COORDINATE_FREE_PAIRING.md",
+      "c/ratio6/ct-conics/type-method/TYPE_SHA256SUMS",
+      "c/ratio6/ct-conics/type-method/data.gp",
+      "c/ratio6/ct-conics/type-method/receipt.txt",
+      "c/ratio6/ct-conics/type-method/verify.gp",
+      "c/ratio6/extra-symbols/EXTENDED_SELMER.md",
+      "c/ratio6/extra-symbols/MANIFEST.sha256",
+      "c/ratio6/extra-symbols/intersect.py",
+      "c/ratio6/extra-symbols/intersection.json",
+      "c/ratio6/extra-symbols/local_cubic.gp",
+      "c/ratio6/extra-symbols/receipt.txt",
+      "c/ratio6/extra-symbols/reciprocity.gp",
+      "c/ratio6/extra-symbols/sources.gp",
+      "c/ratio6/mask3/CLASS3_UNRAMIFIED.md",
+      "c/ratio6/mask3/MANIFEST.sha256",
+      "c/ratio6/mask3/TRANSFER_INTERSECTIONS.md",
+      "c/ratio6/mask3/TRANSFER_SHA256SUMS",
+      "c/ratio6/mask3/anchor_basis.gp",
+      "c/ratio6/mask3/branch_subfields.gp",
+      "c/ratio6/mask3/diagonal.gp",
+      "c/ratio6/mask3/mask3sel.gp",
+      "c/ratio6/mask3/receipt.txt",
+      "c/ratio6/mask3/root7.gp",
+      "c/ratio6/mask3/transfer7.gp",
+      "c/ratio6/mask3/transfer7.txt",
+      "c/ratio6/mask40/cells7.gp",
+      "c/ratio6/pair.gp"
+    ]
+  },
+  "six-independent-audit": {
+    "cwd": "c/ratio6/ct-conics",
+    "target": "../../../search2/ratio6-type-review/receipt.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "525M",
+      "../../next-ratio/fields.gp",
+      "../pair.gp",
+      "../mask3/anchor_basis.gp",
+      "../mask3/mask3sel.gp",
+      "../extra-symbols/sources.gp",
+      "first.gp",
+      "second_reduction.gp",
+      "finite_support.gp",
+      "type-method/verify.gp",
+      "../../../search2/ratio6-type-review/local_audit.gp"
+    ],
+    "manifests": [],
+    "extra": [
+      "c/next-ratio/fields.gp",
+      "c/next-ratio/local.gp",
+      "c/ratio6/ct-conics/CLASS304_QUARTIC.md",
+      "c/ratio6/ct-conics/FIRST_SHA256SUMS",
+      "c/ratio6/ct-conics/SECOND_REDUCTION.md",
+      "c/ratio6/ct-conics/SECOND_REDUCTION_SHA256SUMS",
+      "c/ratio6/ct-conics/class304_norm.m",
+      "c/ratio6/ct-conics/class308_norm.m",
+      "c/ratio6/ct-conics/finite_support.gp",
+      "c/ratio6/ct-conics/first.gp",
+      "c/ratio6/ct-conics/first_data.gp",
+      "c/ratio6/ct-conics/first_receipt.txt",
+      "c/ratio6/ct-conics/oriented/ORIENTED_NORM.md",
+      "c/ratio6/ct-conics/oriented/ORIENTED_SHA256SUMS",
+      "c/ratio6/ct-conics/oriented/cofactor.gp",
+      "c/ratio6/ct-conics/oriented/cofactor_data.gp",
+      "c/ratio6/ct-conics/oriented/cofactor_receipt.txt",
+      "c/ratio6/ct-conics/oriented/factor_data.gp",
+      "c/ratio6/ct-conics/oriented/legendre.gp",
+      "c/ratio6/ct-conics/oriented/legendre_data.gp",
+      "c/ratio6/ct-conics/oriented/legendre_receipt.txt",
+      "c/ratio6/ct-conics/oriented/primitive/PRIMITIVE_SHA256SUMS",
+      "c/ratio6/ct-conics/oriented/primitive/UNIT_DISCRIMINANT.md",
+      "c/ratio6/ct-conics/oriented/primitive/check_input.py",
+      "c/ratio6/ct-conics/oriented/primitive/data.gp",
+      "c/ratio6/ct-conics/oriented/primitive/discriminant_one.m",
+      "c/ratio6/ct-conics/oriented/primitive/receipt.txt",
+      "c/ratio6/ct-conics/oriented/primitive/verify.gp",
+      "c/ratio6/ct-conics/oriented/reciprocal576.m",
+      "c/ratio6/ct-conics/oriented/reciprocal_factors.gp",
+      "c/ratio6/ct-conics/oriented/reciprocal_receipt.txt",
+      "c/ratio6/ct-conics/oriented/reversed/REVERSED_SHA256SUMS",
+      "c/ratio6/ct-conics/oriented/reversed/TWO_FIELDS.md",
+      "c/ratio6/ct-conics/oriented/reversed/absolute.gp",
+      "c/ratio6/ct-conics/oriented/reversed/data.gp",
+      "c/ratio6/ct-conics/oriented/reversed/oriented_principal.m",
+      "c/ratio6/ct-conics/oriented/reversed/receipt.txt",
+      "c/ratio6/ct-conics/oriented/reversed/verify.gp",
+      "c/ratio6/ct-conics/second_data.gp",
+      "c/ratio6/ct-conics/second_reduction.gp",
+      "c/ratio6/ct-conics/second_reduction_receipt.txt",
+      "c/ratio6/ct-conics/type-method/COORDINATE_FREE_PAIRING.md",
+      "c/ratio6/ct-conics/type-method/TYPE_SHA256SUMS",
+      "c/ratio6/ct-conics/type-method/data.gp",
+      "c/ratio6/ct-conics/type-method/receipt.txt",
+      "c/ratio6/ct-conics/type-method/verify.gp",
+      "c/ratio6/extra-symbols/EXTENDED_SELMER.md",
+      "c/ratio6/extra-symbols/MANIFEST.sha256",
+      "c/ratio6/extra-symbols/intersect.py",
+      "c/ratio6/extra-symbols/intersection.json",
+      "c/ratio6/extra-symbols/local_cubic.gp",
+      "c/ratio6/extra-symbols/receipt.txt",
+      "c/ratio6/extra-symbols/reciprocity.gp",
+      "c/ratio6/extra-symbols/sources.gp",
+      "c/ratio6/mask3/CLASS3_UNRAMIFIED.md",
+      "c/ratio6/mask3/MANIFEST.sha256",
+      "c/ratio6/mask3/TRANSFER_INTERSECTIONS.md",
+      "c/ratio6/mask3/TRANSFER_SHA256SUMS",
+      "c/ratio6/mask3/anchor_basis.gp",
+      "c/ratio6/mask3/branch_subfields.gp",
+      "c/ratio6/mask3/diagonal.gp",
+      "c/ratio6/mask3/mask3sel.gp",
+      "c/ratio6/mask3/receipt.txt",
+      "c/ratio6/mask3/root7.gp",
+      "c/ratio6/mask3/transfer7.gp",
+      "c/ratio6/mask3/transfer7.txt",
+      "c/ratio6/mask40/cells7.gp",
+      "c/ratio6/pair.gp",
+      "search2/ratio6-type-review/FISHER_CONTENT_REVIEW.md",
+      "search2/ratio6-type-review/local_audit.gp",
+      "search2/ratio6-type-review/replay.sh",
+      "search2/ratio6-type-review/REVIEW_SHA256SUMS",
+      "search2/ratio6-type-review/PRODUCER.sha256",
+      "search2/ratio6-type-review/receipt.txt",
+      "general/review6/type-method/REVIEW_SHA256SUMS",
+      "general/review6/type-method/REVIEW.md"
+    ]
+  },
+  "single-field-representative": {
+    "cwd": "general/ratio2/nonmatching",
+    "target": "compact_replay.json",
+    "command": [
+      "@PYTHON",
+      "verify_compact.py",
+      "--gp",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "general/ratio2/nonmatching/COMPACT_SHA256SUMS",
+        "general/ratio2/nonmatching"
+      ]
+    ],
+    "extra": [
+      "search2/ratio2-steinberg-arithmetic/field.gp",
+      "search2/ratio2-steinberg-arithmetic/selmer-local/twist7_extra.json",
+      "search2/ratio2-steinberg-arithmetic/projected-units/principals.jsonl",
+      "general/ratio2/classes.gp",
+      "general/ratio2/pair.gp",
+      "general/ratio2/shared45.gp"
+    ]
+  },
+  "lean-direction-data-binding": {
+    "cwd": "c",
+    "target": "MeasuredDirections.dependencies.json",
+    "command": [
+      "@PYTHON",
+      "verify_measured_direction_inputs.py"
+    ],
+    "manifests": [
+      [
+        "c/MEASURED_DIRECTION_SHA256SUMS",
+        "c"
+      ]
+    ],
+    "extra": [
+      "root/root7-direction/higher-details.json",
+      "root/root7-direction/sieve-data.json",
+      "root/root7-direction/result.json",
+      "root/root7-direction/input.gp",
+      "root/root7-direction/higher-result.json"
+    ]
+  }
+}

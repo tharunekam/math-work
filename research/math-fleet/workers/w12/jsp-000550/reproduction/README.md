@@ -182,3 +182,7 @@ Extract the fourteenth archive, trace-ideal-relations-and-compatible-projections
 ## Checkpoint seventeen
 
 The fifteenth archive, units-transfer-and-conics.tar.gz, contains the signed S-unit products, checked ideal matrix, norm images and exact conic models. See CHECKPOINT_SEVENTEEN_MANIFEST.json.
+
+## Checkpoint eighteen
+
+The sixteenth archive, selmer-directions-and-pairing.tar.gz, contains the full finite Selmer computations, signed-direction sieve, compact representative, and the coordinate-free pairing proof and independent reviews. See CHECKPOINT_EIGHTEEN_MANIFEST.json.

@@ -1,0 +1,25 @@
+# Checkpoint eighteen — exact finite Selmer dimensions and an unconditional pairing entry
+
+**The Justin prize problem JSP-000550 / Erdős 677 is still open.** The results below concern two of the unresolved length-five ratios. Neither an original solution nor a Justin submission, upstream acceptance or merge is claimed. Full coefficient cases 3 and 4/3 remain proved in the earlier mathematical certificates.
+
+## Coefficient two: both full Selmer dimensions reduced to one ordinary class group
+
+Let c be the binary dimension of the projected ordinary S-class group of the degree-36 field F, equivalently of the strict character component in the marked-matching field. For both elliptic twists the full two-Selmer dimension is exactly **8+c**. The integer c is unknown. For this reason 8 is not an upper bound on the rank. The same strict component occurs on both curves.
+
+The previous commit produced 19 explicit S-unit classes. Their joint strict-localization matrix has rank 19. The rest of the projected squareclass space is the strict component; it is locally trivial at the bad and real places and passes the unramified good-place tests. On the resulting 24 matching plus 19 unit columns we impose all elliptic local conditions at 19 completions over 2,3,5,509 and the three real completions. The matrix has rank 35 on both twists. Twist four has five matching and three mixed basis directions, twist seven has seven matching and one mixed direction. The latter is [13860996,512171] in the published matching/unit coordinates. Independent replays reconstructed the 589 relative norm-square roots, squareclass symbols at all 44 marked finite places and the actual elliptic local images. See ratio-two/SEL2_DIMENSIONS.md.
+
+The 281-factor nonmatching part of the new twist-seven class now has an explicit short square-equivalent representative in F: its largest integral-basis coefficient in absolute value is 211. An exact square identity and an actual degree-16 relative norm, with absolute norm cross-check, identify a single equivalent marked-field representative with at most 43 decimal digits per coordinate. No unproved class-group computation enters this step.
+
+## Coefficient two: an independent three-prime recovery of the sign constraint
+
+The unknown strict characters are split above the 34 primes certified previously. On the resulting 256 measured classes, rational-direction and integral-center conditions leave only 0 and 80. Primes 53,59,17 suffice. Mask 80 decodes to the opposite-branch class, 3654144 in the ambient matching coordinates. All five rational controls pass the rational-direction checks. This independently recovers a condition already implied for true lifted directions by an earlier, stronger geometric divisibility result; it does not eliminate the genuine overlap at 7,8. The 33rd separate Lean research file checks the final finite intersection, decoding, and abstract sign argument. The finite-field and global-number-field steps are CAS/mathematical certificates. See ratio-two/ROOT7_STRICT_DIRECTIONS.md.
+
+## Coefficient six: the actual E43 pairing of c304 with h40 is zero
+
+The computed Cassels–Tate pairing is +1 in multiplicative signs, or **0 in additive binary notation**. Having the third quartic locally soluble alone did not determine this bit. The proof forms Fisher's bilinear evaluation on its smooth conic, computes the global coefficient-content ideal from 27 generators, and evaluates the four exceptional inert places over 47. The four correction exponents are zero. Comparing Hilbert reciprocity in two quadratic fields removes the unknown global norm coordinates. At odd good places the residual symbols vanish; the two dyadic symbols are −1,+1 and the three relevant real signs are negative. The resulting product is +1. Thus the four already known independent directions form a totally isotropic subspace for this pairing. This is a statement about a restricted pairing, not the rank of the elliptic curve, the radical of the full Selmer pairing, or the insolubility of the root class.
+
+The producer verification, two independent mathematical reviews and the root replay are included. The separate computational review reconstructs the adjugate discriminant polynomial, all 27 coefficient generators, the local first-cover squares and an explicit transverse residue point at each exceptional place. See ratio-six/COORDINATE_FREE_PAIRING.md and ratio-six/FISHER_CONTENT_REVIEW.md. The proof establishes an entry without producing coordinates of a rational point on the class-308 conic.
+
+## Remaining obstruction
+
+The original target forbids any disjoint equal LCM blocks of the same positive length. Coefficients 3/2,2,4,6,12 at length five remain open, together with arbitrary length. In particular the overlap belongs to the surviving coefficient-two cover; checking more local primes is not on its own a proof that all its rational points have been found. A verified unrestricted rank or global direction classification is still needed for the proposed elliptic Chabauty route. No original-solution PR has been prepared.
