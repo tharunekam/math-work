@@ -1,0 +1,50 @@
+{
+  "scope": "finite certificate implication and out-of-domain regression; no in-domain counterexample",
+  "upstream_base": "11978ba2c65c65b87f0594127d407432ffb7174a",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "file_sha256": {
+    "candidate.py": "ff7cda4b60dd29caf8e1aa160a0a43bd7b3fad5da0528db37d322dfe50ddfdcc",
+    "FiniteCertificate.lean": "49c5c20affb1f47d15cf837bcdfa08b8dd67ffd81db67dc42812d8a9969da3bb"
+  },
+  "checks": [
+    {
+      "command": [
+        "/tmp/w47-lean",
+        "-DautoImplicit=false",
+        "w47/finite-certificate/FiniteCertificate.lean"
+      ],
+      "stdout": "'A154258.FiniteCertificate.excludes_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.FiniteCertificate.refutes_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "w47/finite-certificate/candidate.py",
+        "--self-test"
+      ],
+      "stdout": "4 is outside the universal claim, which begins at 5\n5 is represented: p=3, s=2, t=2\n33068 is represented: p=12329, s=4, t=12\n5368510 is represented: p=5368483, s=3, t=5\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "purpose": "apply the generic lemma to the exact text of theorem main extracted verbatim from upstream; hypotheses hn, hS, hT and the table validity remain explicit",
+      "command": [
+        "/tmp/w47-lean",
+        "-DautoImplicit=false",
+        "/tmp/W47FiniteSignature.lean"
+      ],
+      "input_sha256": "d0e71603c86cbd4e97dee9c00a4e688ee5ffab49f2276d5b96da3467b55e6719",
+      "stdout": "'A154258.FiniteCertificate.excludes_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.FiniteCertificate.refutes_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "reject_test": "For n=4, 5, 33068, and 5368510, CLI exited 1 and emitted zero bytes to stdout.",
+  "upstream_statement": {
+    "path": "statements/oeis-a154258.lean",
+    "sha256": "5bf5fa4dd69bea6719ca818c4df2dd943658cf1492dbd9e2b0d664fbb81a9f7d",
+    "exact_goal": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2203 p s t : \u2115, p.Prime \u2227 Odd p \u2227 1 < s \u2227 1 < t \u2227\n      (Odd (Nat.fib s) \u2228 Odd (Nat.fib t)) \u2227 p + Nat.fib s + Nat.fib t ^ 2 = n"
+  }
+}
