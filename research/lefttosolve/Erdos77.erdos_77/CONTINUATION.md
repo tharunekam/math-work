@@ -40,6 +40,10 @@ The checked helpers use only `propext`, `Classical.choice`, and `Quot.sound`, wi
 
 The numerical certificate and its R(3)≤6 instance are complete. Parallel work continues on (1) mixed-pin bounds and exact higher-moment incidence identities, (2) the finite mixed-moment deletion recurrence, and (3) analysis of weighted pin censuses and the limits of local saturation. Read later commits and STATE before duplicating these assignments.
 
+`MixedPinsAnalysis.md`, independently reviewed in `MixedPins.analysis-review.md`, gives stronger counterexamples to candidate entropy and clique-extension estimates. The large random examples have full both-color vertex coverage, balanced degrees, and a small near-maximum clique census, but are proved one-vertex extendable. The grid example is locally extension-saturated, but not at maximum possible Ramsey order. These distinctions are essential: neither example disproves an estimate specifically about exact maximum-order critical graphs. This note is a written mathematical argument, not a Lean theorem.
+
+Current development also targets the exact extension-assignment covering bound: local one-vertex saturation forces at least `2^(k-1)` total monochromatic `(k-1)`-cliques. `drafts/` contains explicitly unaccepted snapshots of current finite work, preserved while fresh compiler checks are pending. Do not use a draft as a publication candidate or infer acceptance from an older successful receipt.
+
 The decisive unresolved work remains an unconditional relation across separated diagonal scales that forces cluster-point uniqueness, and an explicit independent value for the limit. Adjacent-ratio control, compactness, an improved limsup bound, or conditional recurrence lemmas do not supply the missing result. The review also records the exact boundary-uniformity gap in a published convergence claim; do not rely on it.
 
 ## Toolchain and verification
