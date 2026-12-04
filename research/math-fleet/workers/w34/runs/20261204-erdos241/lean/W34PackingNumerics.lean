@@ -35,11 +35,10 @@ theorem bad_card_bound
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
           (fun i hi _ => hnonneg i hi)
       _ = _ := htotal
-  apply (mul_le_mul_right (show 0 < m ^ 2 / 10 by positivity)).mp
-  calc
-    _ ≤ 3 * Δ := hsum
-    _ ≤ 3 * (m ^ 3 / 10000) := by linarith
-    _ = (3 * m / 1000) * (m ^ 2 / 10) := by ring
+  by_contra htoo
+  have hpos : 0 < ((B.card : ℝ) - 3 * m / 1000) * (m ^ 2 / 10) :=
+    mul_pos (by linarith) (by positivity)
+  nlinarith
 
 theorem pruned_card_ge_six
     (m b n : ℕ) (hm : 6 ≤ m)

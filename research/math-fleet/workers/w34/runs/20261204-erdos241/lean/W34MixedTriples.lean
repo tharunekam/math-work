@@ -20,7 +20,7 @@ def strictPairs (A : Finset ℕ) : Finset (ℕ × ℕ) :=
 
 theorem card_strictPairs (A : Finset ℕ) :
     (strictPairs A).card = A.card.choose 2 := by
-  exact Finset.card_product_filter_lt A
+  exact Finset.card_product_filter_lt
 
 def properDomain (A : Finset ℕ) : Finset Triple :=
   A.sigma (fun c => strictPairs (A.erase c))

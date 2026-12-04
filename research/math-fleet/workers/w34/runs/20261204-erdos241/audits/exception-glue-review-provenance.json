@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "immutable_source_review_with_followup",
+  "review_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/audits/exception-glue-review.md",
+  "original_review_git_blob": "aab1ca21bbd47e705caa9df2813d52a22a0842c8",
+  "original_review_sha256": "cf82c388433c609c7afda49bfa9310dbccc1a6c9e5772081329ecd2820c1283b",
+  "original_review_bytes": 3871,
+  "original_review_bytes_preserved": true,
+  "recorded_at_utc": "2026-12-04T21:58:46Z",
+  "review_scope": "Mathematical and source review of candidate finite sixth-energy assembly; not a Lean compilation receipt.",
+  "triple_orderings_correction": {
+    "old_blob": "1da9c2c1056c22af93b75989c0ec19a965ae7bc4",
+    "old_sha256": "e4d9a7841262bd0814e2a1ae2a53fc8d9db162e0927b777742be19e46e9b0de0",
+    "new_blob": "c23012b25837d7dd5580feeb4d7a014adb4b09db",
+    "new_sha256": "692e0139a2bd29461b246cc8ae3c02284b99754d5cff52b0d6e5a46137e079ef",
+    "exact_diff": "--- reviewed\n+++ queued\n@@ -87,6 +87,7 @@\n   rcases p with ⟨⟨d, e⟩, f⟩\n   rcases mem_sumTripleFiber.mp habc with ⟨ha, hb, hc, hs⟩\n   rcases mem_sumTripleFiber.mp hp with ⟨hd, he, hf, hs'⟩\n+  dsimp only at hs hs'\n   have hsum : a + b + c = d + e + f := by omega\n   have hmult :\n       (a ::ₘ b ::ₘ c ::ₘ (0 : Multiset ℕ)) =\n",
+    "reason": "The original review flagged literal tuple-projection normalization before omega. The queued source adds exactly dsimp only at hs hs'; all theorem statements and the ten-declaration inventory are unchanged."
+  },
+  "queued_request_sha256": "ab7bd619f678e3d1f6183d80a1f6b759a0af831fc4add4b131978fa8e45d4106",
+  "compiler_status": "unverified_candidate",
+  "official_checked": false,
+  "root_status": "IN_PROGRESS"
+}
