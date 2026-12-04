@@ -534,6 +534,10 @@ The latest immutable upstream audit at a1f8bb19faf044c6e2152b76c5a431646fd6ace0 
 
 `W19HereditaryOrderedLadder.ordered_iff` proves in every universe, for each countable exponent δ, that the registered Ramsey relation at α=ω^δ fails if and only if there is a triangle-free graph on α in which every full suborder contains an induced half-graph with both independent sides strictly increasing and one entire side before the other. The image in that same carrier has order type exactly ω+ω, computed by an explicit order isomorphism, with either orientation allowed. There is no extra no-independent-set premise on the right. The local form requires triangle-freeness only inside the chosen S and applies for type(S)≥α.
 
+## Arbitrary common ternary prefixes on a genuine mixed residual
+
+`W19SharedHeightGraft.certificate` grafts an arbitrary common ternary prefix before an existing physical certificate with a shared opening, preserving legal turn order for all three clocks. A height-three winning fixed-record trace cannot have profiles X=P++[1,2,3,2,1], Y=P++[3,1,1,1] together, for any ternary P. The witness uses the actual original sequence, seven left cuts, six right cuts, and the existing dichotomy. Every binary prefix over heights one and two produces a profile pair missed by all four earlier analytic recognizers. This eliminates 2^n such distinct mixed pairs at each common-prefix length n. The global eight/seven threshold is still open.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
