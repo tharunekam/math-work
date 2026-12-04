@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a401119",
+  "worker": "w23",
+  "scope": "Finite-field research witness receipt, not a Lean checker receipt.",
+  "actual_execution": "Bounded JavaScript V8 execution in this session. The complete assembled script was rerun with its final console.log replaced by return, then matched the archived JSON byte for byte.",
+  "reproduction_command": "node norm30-research.cjs > norm30-results.json",
+  "source": {
+    "path": "norm30-research.cjs",
+    "blob": "5426a544605b56b998134e5d6efab3aa5cfc2f78",
+    "ascii_bytes": 20752
+  },
+  "result": {
+    "path": "norm30-results.json",
+    "blob": "28587e234b12622edff5da90e6ce1c1318fcc050",
+    "ascii_bytes": 4946225
+  },
+  "exact_complete_script_reproduction": true,
+  "exact_blob_readback": true,
+  "field": {
+    "subfield": "GF(2^15)",
+    "subfield_polynomial": 32771,
+    "subfield_polynomial_text": "X^15+X+1",
+    "extension": "u^2+u+1",
+    "encoding": "A | (B<<15)"
+  },
+  "coverage": {
+    "dimension": 30,
+    "unit_norm_indices": 27000,
+    "known_standard_indices": [
+      1,
+      10922,
+      32766
+    ],
+    "explicit_six_point_witnesses": 26997,
+    "stage_counts": {
+      "subfield": 26685,
+      "trace_zero_or_one": 0,
+      "sampled_orbits": 54,
+      "proper_even_subfield": 204,
+      "inverse_transformed": 54
+    }
+  },
+  "search": {
+    "input_orbits_limit": 524288,
+    "multiplier": 10368889,
+    "first_ordinal": 0,
+    "raw_pairs_generated": 531855,
+    "remaining_inverse_pairs": 54,
+    "maximum_orbits_needed": 331675,
+    "partial_survivors": 0
+  },
+  "independent_verification": {
+    "verified": true,
+    "verification_method": "Independent carryless polynomial multiplication in GF(2^15), generic quadratic-extension multiplication, ordinary binary exponentiation by each full exponent d; no discrete-log tables, no norm-exponent shortcut.",
+    "subfield_irreducibility": "Rabin checks passed",
+    "subfield_generator": "full-order checks passed",
+    "extension": "u^2+u+1; absolute trace(1)=1; u^q=u+1 checked",
+    "eligible_norm_exponents": 27000,
+    "distinct_rejected_exponents": 26997,
+    "distinct_inputs_per_witness": 6,
+    "full_exponent_power_evaluations": 161982,
+    "known_standard_norm_indices": [
+      1,
+      10922,
+      32766
+    ],
+    "known_standard_uniformity_was_computationally_verified": false,
+    "lean_verified": false
+  },
+  "limitations": [
+    "Only d=i*(2^15+1)+1, 0<=i<=32766, with gcd(d,2^30-1)=1, is covered.",
+    "This does not classify arbitrary exponents at n=30 or establish the A401119 formula for any general n.",
+    "The three retained known-family exponents are not DU4-certified by this computation.",
+    "No Lean or official upstream checker was executed for these research artifacts."
+  ],
+  "reproducibility_note": "Every excluded index has its own explicit six-input witness, including the 54 inverse-transformed partners. Full ordinary exponentiation independently checks all witnesses without relying on the norm shortcut, discrete-log arithmetic, or preservation of differential uniformity under inversion."
+}

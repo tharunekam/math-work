@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "mode": "helper_diagnostic",
+  "target_id": "oeis-a401119",
+  "packet_path": "research/math-fleet/workers/w23/runs/20261204-a401119-helper-06",
+  "workflow_path": ".github/workflows/math-fleet-w23-research.yml",
+  "checker_repository": "lefttosolve2/open-math-agents",
+  "checker_commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
+  "formal_repository": "google-deepmind/formal-conjectures",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "statement": {
+    "path": "statements/oeis-a401119.lean",
+    "module": "OMAStatements.S_oeis_a401119",
+    "input_path": "inputs/statements/oeis-a401119.lean",
+    "bytes": 1603,
+    "sha256": "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737",
+    "git_blob": "31bd532a378d07d1900cf213d0fac125832db78f"
+  },
+  "sources": [
+    {
+      "module": "FleetResearch.W23.A401119.Orbit",
+      "input_path": "inputs/FleetResearch/W23/A401119/Orbit.lean",
+      "bytes": 6269,
+      "sha256": "f606102128c38b7167cfb9bbcadf476c2e14396f4ddbd010331f1fc4c1188526",
+      "git_blob": "6386d38f478add8383490bb64be1e6a3600e69ee",
+      "guard_declarations": [
+        "MathFleet.W23.A401119.power_lt_modulus",
+        "MathFleet.W23.A401119.power_period",
+        "MathFleet.W23.A401119.power_index_remainder",
+        "MathFleet.W23.A401119.shift_comp",
+        "MathFleet.W23.A401119.orbit_mod_base",
+        "MathFleet.W23.A401119.orbit_subset_of_mem",
+        "MathFleet.W23.A401119.orbit_eq_of_mem",
+        "MathFleet.W23.A401119.orbit_eq_or_disjoint",
+        "MathFleet.W23.A401119.orbit_card",
+        "MathFleet.W23.A401119.two_coprime_mersenne",
+        "MathFleet.W23.A401119.orbit_member_coprime",
+        "MathFleet.W23.A401119.orbit_member_Icc",
+        "MathFleet.W23.A401119.inverse_exponent_gcd"
+      ]
+    },
+    {
+      "module": "FleetResearch.W23.A401119.GoldOrbit",
+      "input_path": "inputs/FleetResearch/W23/A401119/GoldOrbit.lean",
+      "bytes": 5838,
+      "sha256": "c4e8d3c4af59a63673d1e6753f746992878636317711586b069f3c9f07bb6e5a",
+      "git_blob": "6ec57000dde09a05897c6fb33a1d2cc86a62876d",
+      "guard_declarations": [
+        "MathFleet.W23.A401119.two_powers_lt_modulus_of_lt",
+        "MathFleet.W23.A401119.two_powers_lt_modulus",
+        "MathFleet.W23.A401119.gold_exponent_lt_modulus",
+        "MathFleet.W23.A401119.gold_shifted_indices_ne",
+        "MathFleet.W23.A401119.gold_rotation_residue",
+        "MathFleet.W23.A401119.gold_rotation_cases",
+        "MathFleet.W23.A401119.gold_orbit_eq_iff"
+      ]
+    }
+  ],
+  "runtime": {
+    "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    }
+  },
+  "limits": {
+    "cache_seconds": 1200,
+    "prerequisite_seconds": 300,
+    "helper_seconds": 300,
+    "guard_seconds": 90
+  },
+  "publication": {
+    "new_pull_request": false,
+    "publish_proof": false
+  },
+  "receipt_scope": {
+    "is_official_checker": false,
+    "root_theorem_proved": false,
+    "canonical_statement_contains_sorry": true,
+    "helper_guard_policy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "Compile zero-hole helper modules and inspect their complete axiom dependencies; no OMA.solution and no root-acceptance claim."
+  },
+  "provenance": {
+    "unchanged_verifier_helper_blob": "19033486cf2d715770470fe9f608583333422ede",
+    "preflight_scan_patterns_from_lint_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "preflight_is_official_lint": false,
+    "previous_diagnostic_run": 47292948318,
+    "changes_from_previous": "Independent targeted validation of new GoldOrbit arithmetic using the exact previously verified Orbit source. Seven new complete ordinary proof bodies derive equality of two-bit Gold Frobenius orbits iff the index gap is equal or reversed. No differential-uniformity classification assertion, checker, runtime, workflow, or harness change."
+  }
+}
