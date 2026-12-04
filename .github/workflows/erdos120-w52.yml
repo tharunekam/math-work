@@ -41,9 +41,14 @@ jobs:
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           lean --version
           lake exe cache get
-          lake build FormalConjectures.ErdosProblems.120
+          lake build FormalConjecturesUtil
+          module_dir=.lake/build/lib/lean/FormalConjectures/ErdosProblems
+          mkdir -p "$module_dir"
+          lake env lean -o "$module_dir/120.olean" FormalConjectures/ErdosProblems/120.lean
+          failed=0
           for source in ../evidence/research/math-fleet/workers/w52/erdos120/*.lean; do
             echo "$source"
             sha256sum "$source"
-            lake env lean -DwarningAsError=true "$source"
+            lake env lean -DwarningAsError=true "$source" || failed=1
           done
+          exit "$failed"

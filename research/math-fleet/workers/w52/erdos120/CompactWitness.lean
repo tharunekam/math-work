@@ -1,4 +1,8 @@
-import FormalConjectures.ErdosProblems.«120»
+module
+
+public import FormalConjectures.ErdosProblems.«120»
+
+@[expose] public section
 
 open MeasureTheory Set
 
@@ -30,3 +34,6 @@ theorem erdos120For_iff_closure (A : Set ℝ) : Erdos120For A ↔ Erdos120For (c
       ((hK.isClosed.preimage hcont).closure_subset_iff.mpr (image_subset_iff.mp hsub))
 
 end Erdos120
+
+#print axioms Erdos120.compact_subset_of_witness
+#print axioms Erdos120.erdos120For_iff_closure

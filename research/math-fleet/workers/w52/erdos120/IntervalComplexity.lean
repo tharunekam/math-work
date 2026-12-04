@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-! A finite interval obstruction for the translation slice of Erdős 120.
 The intervals may overlap. Their total widths are counted with multiplicity. -/
+
+public section
 
 open MeasureTheory Set
 open scoped BigOperators

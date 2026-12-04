@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Algebra.Ring.Real
 
 /-! Finite certificates for excluding affine copies on a compact set of parameters. -/
+
+@[expose] public section
 
 open Set
 
