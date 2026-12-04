@@ -109,6 +109,7 @@ theorem remainder_eq (d : ℕ) (s : ℂ) (f : Seq) :
   apply Finset.sum_congr rfl
   intro h hh
   rw [hc (h+2) (by dsimp [D]; simp only [Finset.mem_range] at hh; omega)]
+  dsimp only [D]
   push_cast
   ring
 
