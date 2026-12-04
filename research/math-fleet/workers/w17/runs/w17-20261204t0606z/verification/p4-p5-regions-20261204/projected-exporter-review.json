@@ -1,0 +1,20 @@
+{
+  "source_blob": "8a77c464d24fbe995e806c0655e92ce79cc9291b",
+  "review_type": "INDEPENDENT_STATIC_ARITHMETIC_AND_SCOPE_REVIEW",
+  "arithmetic_conclusion": "No defect found in epsilon erasure, positive normalization, strict duplicate lookup, denominator clearing, integer replay, or strict-witness selection.",
+  "details": [
+    "Every source17D combination is replayed before projection.",
+    "Removing the epsilon upper row subtracts its nonnegative constant from the resulting bound; the lower row erases to zero.",
+    "The normalized affine form is a positive multiple of bound minus dot product; corresponding certificate multipliers correctly divide by that positive factor.",
+    "A strict source row is resolved only to a strict context occurrence. Non-strict rows may use either because strict implies weak.",
+    "All integer slopes must vanish. Positive constants are rejected; zero constants require a positive multiplier on a strict context entry.",
+    "Frontier cells are weak closures and have no sparse-half endpoint. The generic tree theorem does not certify the graph endpoints of original source cells."
+  ],
+  "input_contract_findings": [
+    "Historical root JSON uses unresolved integer node IDs, e.g.[1720], while this version expects path-bearing entries.",
+    "Uncovered event nodes also need explicit frontier registration. Unknown kinds correctly fail without it."
+  ],
+  "proof_agent_notified": true,
+  "full_forest_replay_by_this_reviewer": false,
+  "target_verified": false
+}
