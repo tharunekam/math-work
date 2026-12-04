@@ -1,10 +1,9 @@
 """Replay a rational escape from a finite capacity bank; no external solver."""
 import argparse, gzip, json
 from fractions import Fraction
-def audit(path):
+def audit(path,w=None,d=9309000):
     N=[2360,2416,2528,4801,4739,4615,9230,9244,25095,34104,19136,37895,26680,37312,38144,27136]
-    w=[188383,0,288578,297887,0,252342,1153316,0,1092157,1356910,848323,1125389,305992,1227788,0,1171935]
-    d=9309000
+    if w is None: w=[188383,0,288578,297887,0,252342,1153316,0,1092157,1356910,848323,1125389,305992,1227788,0,1171935]
     assert sum(w)==d
     mass=[0]*65536; e=[0]*65536; ind=[True]*65536
     for s in range(1,65536):
@@ -33,4 +32,4 @@ def audit(path):
     I=[s for s in range(65536) if ind[s]]
     return dict(weights=w,denominator=d,profiles=len(bank),templates_hit=hit,eligible=eligible,sparse_witnesses=sparse,paired_obstruction_violations=paired,minimum_single=fmt(best),minimum_paired=fmt(pair),max_independent_mass=str(Fraction(max(mass[s] for s in I),d)),maximum_degree=str(Fraction(max(mass[s] for s in N),d)),scope='true weights; template-bank escape only, not an H1 counterexample')
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('profiles');print(json.dumps(audit(p.parse_args().profiles),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('profiles');p.add_argument('--weights',type=json.loads);p.add_argument('--denominator',type=int,default=9309000);x=p.parse_args();print(json.dumps(audit(x.profiles,x.weights,x.denominator),indent=2))

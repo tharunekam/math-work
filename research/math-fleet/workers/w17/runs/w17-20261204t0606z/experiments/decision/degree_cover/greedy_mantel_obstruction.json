@@ -1,0 +1,13 @@
+# Limitation of a weighted-greedy cross-cost plus Mantel bound
+
+For each independent base I take its full mass a. The missing r=1/2-a can be filled from the cheapest remaining capacities ordered by d_I(v). Write Cmin for the resulting unordered cross-edge cost. Weighted Mantel bounds the ordered internal fill energy by r*r/2. The resulting sufficient upper bound is 2*Cmin+r*r/2.
+
+The integer search in mantel_obstruction_outside.py yields the following positive example in the remaining degree range. It uses the 175 maximal C5-homomorphic subsets and the exact graph in equality_face.py.
+
+w = [45,5777,135,135,135,45,135,135,5957,5957,5912,5957,315,270,45,45]/31000.
+
+The maximum independent mass is 12229/31000. The smallest mass deleted to obtain a C5-homomorphic support is 540/31000. For every one of the 158 induced five-cycles the quantity 13e+6*tau exceeds 2/5. The maximum product t(a-1/10) over the 443 independent A is 4723901/120125000, below 1/25. The core and outer-shore linear assumptions hold, and every coordinate is below 1/5.
+
+For every independent I the script sorts at most sixteen integral prices, greedily takes exactly r mass with one possible partial endpoint, and evaluates the bound. The best upper bound over all 443 choices is 77639769/1922000000, greater than 1/25, attained at I=25090. Hence even optimal weighted cross-cost with the general Mantel bound on internal energy does not give a universal certificate.
+
+The actual bounded half [45,5777,135,0,0,0,0,135,0,5957,2821,0,315,270,45,0]/31000 has ordered energy 34932754/961000000, strictly below 1/25. The counterexample concerns this certificate family, not H1 or sparse halves.

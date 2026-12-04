@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04 10:02:30 UTC",
+  "updated_at": "2026-12-04 10:08:48 UTC",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -178,7 +178,7 @@
     "details": "Hosted Lean 4.33.1 compiled all listed research declarations at their evidence commits; toolchain and mathlib revisions were audited. Helper counts do not constitute strategy coverage. Scratch has too little free disk for a second pinned Lean install, but small local Python, C++, and exact solver replays work.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Verify Mantel helper, then use it or the two-shore paired obstruction to address the remaining global interior. Do not submit or change targets before unconditional verification.",
+  "next_action": "Pursue a proof of the actual mixed interior using feasible ordinary or paired halves and their interactions; do not infer acceptance from a regional helper or submit this one-placeholder source.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
@@ -1162,8 +1162,7 @@
     "target_verified": false
   },
   "pending_helpers": [
-    "WeightedMantel.lean: 3 new declarations submitted for pinned kernel check; no changes to the assembled target.",
-    "Unconditional RemainingMixed is open."
+    "No pending checks for the current assembled conditional proof or weighted Mantel helper. The unconditional RemainingMixed theorem is open."
   ],
   "target_verified": false,
   "upstream_pr": null,
@@ -1221,7 +1220,7 @@
     "official_checker_run": false
   },
   "helper_verification_aggregate": {
-    "distinct_declarations": 306,
+    "distinct_declarations": 309,
     "separate_scopes": true,
     "run_ids": [
       47297294457,
@@ -1232,7 +1231,8 @@
       47304806498,
       47305031505,
       47306961143,
-      47308540716
+      47308540716,
+      47312158940
     ],
     "target_verified": false
   },
@@ -2159,5 +2159,95 @@
       "scope": "true weights; template-bank escape only, not an H1 counterexample"
     },
     "files": "experiments/decision/degree_cover/union/"
+  },
+  "weighted_mantel_verification": {
+    "evidence_commit": "aa3fa1791e8af51ce65110a5813cfd75d8207931",
+    "files": [
+      {
+        "axioms": {
+          "MathFleetWeightedMantel.anticomplete_fractional": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetWeightedMantel.anticomplete_mask": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetWeightedMantel.weighted_mantel": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "file": "WeightedMantel.lean",
+        "helper_kernel_checked": true,
+        "kernel_exit_code": 0,
+        "source_bytes": 33596,
+        "source_sha256": "551264d8836b8f4a6f8472f2244f129dcbdd3964acd7f6172d324fce197cf2d0"
+      }
+    ],
+    "helper_kernel_checked": true,
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "scope": "Only the research helpers listed in the immutable helper manifest",
+    "target_verified": false,
+    "run_id": 47312158940,
+    "job_id": 144969961497
+  },
+  "whole_union_probe": {
+    "status": "SAT",
+    "scope": "Projected linear domain, including degree and C5 external exclusions, three cap profiles and independent Mantel; no full H1 counterexample.",
+    "query_sha256": "bc2373853c6347bb6fc5b90577f919cfa29a9bb53d91e5485e1b4a80fa1d2d28",
+    "point_audit": {
+      "weights": [
+        2564940,
+        777800,
+        2997,
+        4273069,
+        0,
+        0,
+        2322506,
+        1949060,
+        3045434,
+        2803000,
+        1070600,
+        1412200,
+        119894,
+        3467797,
+        0,
+        590703
+      ],
+      "denominator": 24400000,
+      "profiles": 62014,
+      "templates_hit": 0,
+      "eligible": 78160,
+      "sparse_witnesses": 4048,
+      "paired_obstruction_violations": 3088,
+      "minimum_single": {
+        "ordered_energy": "3846947084189/148840000000000",
+        "saturated_mask": 11278,
+        "pivot": 8
+      },
+      "minimum_paired": {
+        "ordered_energy": "176183927419/2976800000000",
+        "saturated_mask": 3336,
+        "pivot": 13
+      },
+      "max_independent_mass": "48797/122000",
+      "maximum_degree": "48797/122000",
+      "scope": "true weights; template-bank escape only, not an H1 counterexample"
+    }
   }
 }
