@@ -100,11 +100,15 @@ def rawChoicesBounded (s : State) : List Choice :=
     (fun d => choiceRange d s.lower U exponentLimit 1)
 
 theorem rawChoicesBounded_eq (s : State) : rawChoicesBounded s = rawChoices s := by
-  unfold rawChoicesBounded rawChoices
-  rw [bounded_eraseDups_filter]
-  exact bounded_flatMap_filter (boundedDivisorFit (cutoff s))
-    (fun d => choiceRange d s.lower (cutoff s) exponentLimit 1)
-    (fun d missed => choiceRange_fails_first d s.lower (cutoff s) missed) _
+  let U := cutoff s
+  let ds := divisorList s.tokens
+  let keep := boundedDivisorFit U
+  let generate := fun d => choiceRange d s.lower U exponentLimit 1
+  change ((ds.filter keep).eraseDups).flatMap generate = ds.eraseDups.flatMap generate
+  exact (congrArg (fun zs : List ℕ => zs.flatMap generate)
+    (bounded_eraseDups_filter keep ds)).trans
+      (bounded_flatMap_filter keep generate
+        (fun d missed => choiceRange_fails_first d s.lower U missed) ds.eraseDups)
 
 def childrenFusedBounded (composite : ℕ → Bool) (s : State) : Option (List State) :=
   if stepGate s then
