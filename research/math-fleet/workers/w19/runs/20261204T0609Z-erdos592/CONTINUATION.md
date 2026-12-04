@@ -220,6 +220,10 @@ The 81-source clean replay of `W19GlobalNecessary` passed from the published Cla
 
 `W19CommonLateTriangle.edges` constructs an actual triangle from a winning common payoff whose histories lie in the delayed family X(k),Y(k), allowing every natural k. The unrestricted-shape game still needs analysis. For all finite heights, `W19DirectedCycle.fromRoots` forces an actual cyclic turn board with a uniquely oriented final handoff under the triangle-free assumptions. `W19FilterCycleExample.cycle` exhibits an actual triangle-free graph with cyclic iterated neighborhood decisions, ruling out a contradiction from the bare directed filter pattern. For the first limit case, `W19JointOmegaRows.normalize` supplies physical label separation and row-neighborhood bounds in one full copy. `W19OmegaBands` separates its ladder root and leaf labels. The upstream checker and catalog retain all eleven tracked blobs at the refreshed upstream head in `verification/PIN_REFRESH_1012Z.json`.
 
+## Bounded blocks suffice in the first transfinite positive case
+
+`W19CofinalRowBlocks.bounded_iff` gives a necessary and sufficient order-type test on arbitrarily late physical rows for any subset of the limit carrier. `W19BoundedDiagonal.ramsey_iff` reduces the entire γ=ω positive goal to an independent union of bounded increasing blocks of rank ω^(ω^n) in distinct increasing rows. Every full solution contains such a family. A uniform construction of a countable mutually independent family is still missing.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

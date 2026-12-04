@@ -67,6 +67,25 @@ over winning adaptive strategies.
    a graph with all neighborhoods bounded, or an example with small
    independent sets does not suffice separately.
 
+## Further reductions on the positive cases
+
+For γ=ω, [W19BoundedDiagonal.ramsey_iff](lean/W19BoundedDiagonal.lean)
+reduces the goal to an independent union of prescribed bounded blocks
+on strictly increasing physical rows. [W19JointOmegaRows.normalize](lean/W19JointOmegaRows.lean)
+produces separated physical supports and eventual bounds on individual
+vertices' neighborhoods in a single full-type copy. The proof still needs
+simultaneous independence across the sequence of blocks.
+
+For the first three-summand case, [the common late-family replay](COMMON_LATE_TRIANGLE.md)
+proves that a winning common payoff supported on the specified infinite
+family with any natural k yields actual physical triangle edges. The
+[directed cycle theorem](finite-model/DIRECTED_CYCLE.md) forces cyclic
+turns at a finite stage for unrestricted finite-height plays under the
+triangle-free hypotheses. [W19FilterCycleExample.cycle](lean/W19FilterCycleExample.lean)
+realizes a cyclic orientation of iterated adjacency in a triangle-free
+graph. Further information on the underlying scripts is needed to rule
+out an unrestricted winning payoff.
+
 ## Verification and replay
 
 The run's lean/ directory contains verified helper sources and accompanying

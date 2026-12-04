@@ -40,3 +40,24 @@ well-order I, stabilization of all pairs of indexed ultrafilters on all
 triangle-free graphs on I is equivalent to the ordinary triangle partition
 relation for the order type of I. In the reverse direction, use point
 ultrafilters.
+
+## Bounded independent blocks characterize the first limit
+
+For S in the first limit carrier, W19CofinalRowBlocks.bounded_iff proves that
+S has order type ω^(ω^ω) exactly when, for every n and every lower bound k
+on the row, some row i≥k contains a point z of S such that the points of S
+earlier than z in this row have order type exactly ω^(ω^n). For the forward
+direction, a common upper bound on all fiber ranks gives an upper bound on
+the entire lexicographic sum by indecomposability under addition. Raising
+the tested rank forces the physical row index past k. Enumerating the
+slice supplies the exact ordinal cut.
+
+W19BoundedDiagonal.ramsey_iff reformulates the entire γ=ω case. It suffices
+and is necessary that every triangle-free graph on the specified carrier
+with independent individual rows admit the following family. The n-th
+block is an increasing copy of ω^(ω^n) inside a single row, bounded above
+by a point in that row. The row indices increase strictly and the union
+of the physical blocks is independent. Each full independent set contains
+such a family and the union of any such family always has full order type.
+The outstanding step is constructing a countable mutually independent
+family; the bounded cuts and single-row witnesses alone do not construct it.
