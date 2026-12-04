@@ -1,7 +1,11 @@
-import Mathlib.Data.Nat.Fib.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Data.Nat.Fib.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Push
+
+public section
 
 namespace A154258.Lifting
 
@@ -92,3 +96,57 @@ end A154258.Lifting
 #print axioms A154258.Lifting.three_way_escape
 #print axioms A154258.Lifting.lift_preserving
 #print axioms A154258.Lifting.successor_alternatives
+
+namespace A154258.Lifting
+
+/-- A complete fixed-parity orbit with distinct states hits one first
+coordinate at most twice, independently of the orbit length. -/
+theorem fiber_card_le_two {R ι : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
+    (S : Finset ι) (s : ι → ℕ) (bad : R)
+    (hpar : ∀ i ∈ S, ∀ j ∈ S, s i % 2 = s j % 2)
+    (hinj : Set.InjOn (fun i => ((Nat.fib (s i) : R), (Nat.fib (s i+1) : R))) S) :
+    (S.filter (fun i => (Nat.fib (s i) : R) = bad)).card ≤ 2 := by
+  classical
+  let A := S.filter (fun i => (Nat.fib (s i) : R) = bad)
+  change A.card ≤ 2
+  by_cases h : A.Nonempty
+  · obtain ⟨j, hj⟩ := h
+    have hj' := Finset.mem_filter.mp hj
+    let succVal := fun i => (Nat.fib (s i+1) : R)
+    let B : Finset R := {succVal j, bad - succVal j}
+    have bound : A.card ≤ B.card := by
+      apply Finset.card_le_card_of_injOn succVal
+      · intro i hi
+        have hi' := Finset.mem_filter.mp hi
+        have hv := successor_alternatives (R := R) (s i) (s j)
+          (hpar i hi'.1 j hj'.1) (hi'.2.trans hj'.2.symm)
+        change succVal i ∈ ({succVal j, bad - succVal j} : Finset R)
+        rcases hv with he | he
+        · exact Finset.mem_insert.mpr (Or.inl he)
+        · apply Finset.mem_insert_of_mem
+          apply Finset.mem_singleton.mpr
+          exact eq_sub_iff_add_eq.mpr (he.trans hi'.2)
+      · intro i hi k hk hnext
+        have hi' := Finset.mem_filter.mp hi
+        have hk' := Finset.mem_filter.mp hk
+        exact hinj hi'.1 hk'.1 (Prod.ext (hi'.2.trans hk'.2.symm) hnext)
+    exact bound.trans Finset.card_le_two
+  · rw [Finset.not_nonempty_iff_eq_empty.mp h]
+    simp
+
+/-- An explicit union-bound lift: if the sum of the cardinalities of the
+forbidden index sets is smaller than the candidate set, one index survives
+all prime tests. Repetition in the forbidden sets is allowed. -/
+theorem simultaneous_escape {ι κ : Type*} [DecidableEq ι]
+    (I : Finset ι) (Q : Finset κ) (bad : κ → Finset ι)
+    (h : ∑ q ∈ Q, (bad q).card < I.card) :
+    ∃ i ∈ I, ∀ q ∈ Q, i ∉ bad q := by
+  classical
+  obtain ⟨i, hi, hmiss⟩ :=
+    Finset.exists_mem_notMem_of_card_lt_card (Finset.card_biUnion_le.trans_lt h)
+  exact ⟨i, hi, fun q hq hmem => hmiss (Finset.mem_biUnion.mpr ⟨q, hq, hmem⟩)⟩
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.fiber_card_le_two
+#print axioms A154258.Lifting.simultaneous_escape
