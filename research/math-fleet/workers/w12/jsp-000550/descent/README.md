@@ -81,3 +81,7 @@ The original remains open; earlier headings retain their historical scope.
 ## Checkpoint twenty
 
 [Checkpoint twenty](CHECKPOINT_TWENTY_REVIEW.md).
+
+## Checkpoint 21
+
+[Checkpoint 21](CHECKPOINT_TWENTY_ONE_REVIEW.md).

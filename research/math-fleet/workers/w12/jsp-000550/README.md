@@ -22,11 +22,11 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint twenty](descent/CHECKPOINT_TWENTY_REVIEW.md) bounds the common strict dimension c by 130 unconditionally and shows that any nonzero strict character forces a nonreal off-critical zero in a finite rectangle. Under the Riemann hypothesis for those characters both coefficient-two Selmer dimensions are eight. The coefficient-six measured matching dimensions have risen to seven and six. There are 35 checked Lean research sources. The original conjecture and five full coefficient cases remain open; no original-solution submission or acceptance.
+[Checkpoint 21](descent/CHECKPOINT_TWENTY_ONE_REVIEW.md) proves that in the coefficient-two case 7m−8n−3 must be a nonzero multiple of 3,238,490,244,439,584. It gives the unique signed Jacobian class modulo 216 and a nonzero elliptic pairing, and constructs a locally soluble coefficient-six four-cover. There are 37 checked Lean research files. The original conjecture and five full coefficient cases remain open; no original-solution submission or acceptance.
 
 ## Checked results retained
 
-The packet retains 35 kernel-checked Lean sources. In particular,
+The packet retains 37 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -51,7 +51,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The eighteen archives in [reproduction](reproduction/) preserve the successive
+The nineteen archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact

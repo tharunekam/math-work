@@ -1,0 +1,24 @@
+betaCover=repsNext[4];
+chiCover=pushRoot(3);
+Hcover=minpoly(thetaNext);
+facCover=nffactor(pairnf,Hcover);
+Qcover=facCover[1,1];Vcover=facCover[2,1];
+if(poldegree(Qcover)!=2||poldegree(Vcover)!=4||Qcover*Vcover!=Hcover,error("complementary quartic"));
+if(Hcover!=x^6+32*x^5-900*x^3+2592*x+26244,error("wrong monic model"));
+betaAtTheta=subst(lift(betaCover),x,modreverse(thetaNext));
+if(subst(lift(betaAtTheta),x,thetaNext)!=betaCover,error("inverse root conversion"));
+Bcover=Mod(lift(betaAtTheta),Vcover);thCover=Mod(x,Vcover);
+if(norm(Bcover)*chiCover!=9||nfeltnorm(bnNext,betaCover)!=9,error("relative norm or rational norm"));
+if(nfeltissquare(pairnf,chiCover),error("trivial class 3"));
+if(Vec(factor(abs(poldisc(Hcover)))[,1])!=sNext,error("bad support"));
+betaFactors=idealfactor(bnNext,betaCover);
+if(!vecprod(vector(matsize(betaFactors)[1],i,setsearch(sNext,betaFactors[i,1][1])>0)),error("nonunit outside S"));
+formsCover=vector(4,k,matrix(4,4,i,j,polcoef(lift(Bcover*thCover^(i+j-2)),k-1)));
+pvarCover=varhigher("penCov",x);pencilCover=matdet(formsCover[3]+pvarCover*formsCover[4]);
+if(poldegree(pencilCover,pvarCover)!=4||!poldisc(pencilCover,pvarCover),error("singular intersection"));
+print("MASK THREE QUARTIC AND TERNARY-FREE NORM ",[Hcover,lift(betaCover),nfeltnorm(bnNext,betaCover),nfeltnorm(pairnf,chiCover),poldegree(pencilCover,pvarCover),matsize(formsCover[3])]);
+realCover=nfeltsign(bnNext,betaCover);if(#realCover!=2||realCover[1]!=realCover[2],error("archimedean quadratic lifting"));
+print("SEXTIC REAL SIGNS ",realCover);
+vecLocCover=[5,3,1,1,1,1];
+{for(ii=1,#sNext,my(p=sNext[ii],c=vecLocCover[ii],primes=idealprimedec(bnNext,p),rows=vector(#primes,j,my(P=primes[j],z=c/betaCover,sq=nfislocalpower(bnNext,P,z,2),v=nfeltval(bnNext,z,P));if(!sq||v%2,error("missing local lift"));[P[3],P[4],v,sq]));print("SQUARE IN THE FULL SEXTIC ALGEBRA ",[p,c,rows]));}
+print("EVERYWHERE LOCALLY SOLUBLE FOUR-COVER OF E3, IMAGE ROOT CLASS 3");

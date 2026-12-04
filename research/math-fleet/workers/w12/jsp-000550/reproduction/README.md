@@ -194,3 +194,7 @@ The seventeenth archive, overlap-mod72-and-pairings.tar.gz, contains the signed 
 ## Checkpoint twenty
 
 The eighteenth archive, strict-characters-and-matching-covers.tar.gz, contains the strict-character explicit formula, unconditional bounds, Artin conductor and full finite matching calculations with their receipts. See CHECKPOINT_TWENTY_MANIFEST.json.
+
+## Checkpoint 21
+
+The nineteenth archive, mod216-and-nonzero-pairings.tar.gz, contains the signed modulo-216 and original-center computations, three independent nonzero pairing presentations, the joint norm calculation and the coefficient-six four-cover with their receipts. See CHECKPOINT_TWENTY_ONE_MANIFEST.json.
