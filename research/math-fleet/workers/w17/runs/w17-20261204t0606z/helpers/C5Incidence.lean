@@ -520,3 +520,582 @@ theorem pivot_literal_mass
 
 end
 end MathFleetC5Incidence
+
+
+namespace MathFleetC5Clip
+
+abbrev V := Fin 5
+
+theorem sum_fin5 (f : V → ℝ) :
+    (∑ i, f i) = f 0 + f 1 + f 2 + f 3 + f 4 := by
+  have hu : (Finset.univ : Finset V) = {0, 1, 2, 3, 4} := by decide
+  norm_num [hu, Fin.ext_iff] <;> ring
+
+noncomputable def pairSlack (y : V → ℝ) (i : V) : ℝ :=
+  2 / 5 - y i - y (i + 2)
+
+theorem pair_slack_nonneg (y : V → ℝ)
+    (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5) (i : V) :
+    0 ≤ pairSlack y i := by
+  unfold pairSlack
+  linarith only [hind i]
+
+theorem pair_slack_sum (y : V → ℝ) (e : ℝ) (hsum : (∑ i, y i) = 1 - e) :
+    (∑ i, pairSlack y i) = 2 * e := by
+  rw [sum_fin5] at hsum ⊢
+  change (2 / 5 - y 0 - y 2) + (2 / 5 - y 1 - y 3) +
+    (2 / 5 - y 2 - y 4) + (2 / 5 - y 3 - y 0) +
+    (2 / 5 - y 4 - y 1) = 2 * e
+  linarith only [hsum]
+
+theorem class_mass_shift (y : V → ℝ) (e : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) (i : V) :
+    y i - 1 / 5 = pairSlack y (i + 1) + pairSlack y (i + 2) - e := by
+  rw [sum_fin5] at hsum
+  fin_cases i
+  · change y 0 - 1 / 5 = (2 / 5 - y 1 - y 3) + (2 / 5 - y 2 - y 4) - e
+    linarith only [hsum]
+  · change y 1 - 1 / 5 = (2 / 5 - y 2 - y 4) + (2 / 5 - y 3 - y 0) - e
+    linarith only [hsum]
+  · change y 2 - 1 / 5 = (2 / 5 - y 3 - y 0) + (2 / 5 - y 4 - y 1) - e
+    linarith only [hsum]
+  · change y 3 - 1 / 5 = (2 / 5 - y 4 - y 1) + (2 / 5 - y 0 - y 2) - e
+    linarith only [hsum]
+  · change y 4 - 1 / 5 = (2 / 5 - y 0 - y 2) + (2 / 5 - y 1 - y 3) - e
+    linarith only [hsum]
+
+theorem class_mass_clip (y : V → ℝ) (e : ℝ)
+    (hsum : (∑ i, y i) = 1 - e)
+    (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5) (i : V) :
+    |y i - 1 / 5| ≤ e := by
+  have h0 : y 0 + y 2 ≤ 2 / 5 := hind 0
+  have h1 : y 1 + y 3 ≤ 2 / 5 := hind 1
+  have h2 : y 2 + y 4 ≤ 2 / 5 := hind 2
+  have h3 : y 3 + y 0 ≤ 2 / 5 := hind 3
+  have h4 : y 4 + y 1 ≤ 2 / 5 := hind 4
+  rw [sum_fin5] at hsum
+  fin_cases i <;> apply abs_le.mpr <;> constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
+
+theorem product_remainder (x y a b u v : ℝ)
+    (hx : |x - a| ≤ u) (hy : |y - b| ≤ v) :
+    |x * y - a * b - a * (y - b) - b * (x - a)| ≤ u * v := by
+  have h : x * y - a * b - a * (y - b) - b * (x - a) = (x - a) * (y - b) := by ring
+  rw [h, abs_mul]
+  exact mul_le_mul hx hy (abs_nonneg _) (le_trans (abs_nonneg _) hx)
+
+theorem class_pair_remainder (y : V → ℝ) (e : ℝ)
+    (hsum : (∑ i, y i) = 1 - e)
+    (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5) (i j : V) :
+    |y i * y j - 1 / 25 - ((y i - 1 / 5) + (y j - 1 / 5)) / 5| ≤ e ^ 2 := by
+  have hb := product_remainder (y i) (y j) (1 / 5) (1 / 5) e e
+    (class_mass_clip y e hsum hind i) (class_mass_clip y e hsum hind j)
+  convert hb using 1 <;> ring_nf
+
+theorem bad_class_remainder (y : V → ℝ) (e b : ℝ)
+    (hsum : (∑ i, y i) = 1 - e)
+    (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5) (hb : 0 ≤ b) (i : V) :
+    |b * y i - b / 5| ≤ b * e := by
+  have h : b * y i - b / 5 = b * (y i - 1 / 5) := by ring
+  rw [h, abs_mul, abs_of_nonneg hb]
+  exact mul_le_mul_of_nonneg_left (class_mass_clip y e hsum hind i) hb
+
+theorem sum_bad_class_remainder {ι : Type*} [Fintype ι]
+    (b : ι → ℝ) (hb : ∀ j, 0 ≤ b j) (e : ℝ) (hsumBad : (∑ j, b j) = e)
+    (y : V → ℝ) (hsum : (∑ i, y i) = 1 - e)
+    (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5) (f : ι → V) :
+    (∑ j, |b j * y (f j) - b j / 5|) ≤ e ^ 2 := by
+  calc
+    _ ≤ ∑ j, b j * e :=
+      Finset.sum_le_sum (fun j _ => bad_class_remainder y e (b j) hsum hind (hb j) (f j))
+    _ = e ^ 2 := by rw [← Finset.sum_mul, hsumBad]; ring
+
+end MathFleetC5Clip
+
+
+namespace MathFleetC5Clip
+
+noncomputable def pairMass (y : V → ℝ) (i : V) : ℝ := y i + y (i + 2)
+
+noncomputable def endpointMass (y : V → ℝ) (i : V) (b : Bool) : ℝ :=
+  match b with
+  | false => y (i + 2)
+  | true => y i
+
+noncomputable def mean10 (f : V → Bool → ℝ) : ℝ :=
+  (∑ i, (f i false + f i true)) / 10
+
+theorem mean10_mono (f g : V → Bool → ℝ) (hle : ∀ i b, f i b ≤ g i b) :
+    mean10 f ≤ mean10 g := by
+  unfold mean10
+  apply div_le_div_of_nonneg_right _ (by norm_num)
+  exact Finset.sum_le_sum (fun i _ => add_le_add (hle i false) (hle i true))
+
+theorem mean10_affine (base z zp : V → Bool → ℝ) (a b c : ℝ) :
+    mean10 (fun i k => base i k - a * z i k + b * zp i k + c) =
+      mean10 base - a * mean10 z + b * mean10 zp + c := by
+  unfold mean10
+  simp only [sum_fin5]
+  ring
+
+theorem ten_base_mean (y : V → ℝ) (e : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) :
+    mean10 (fun i b => 2 * (1 / 2 - pairMass y i) * endpointMass y i b) =
+      1 / 25 + 3 * e / 25 - (∑ i, (pairSlack y i) ^ 2) / 5 := by
+  have hsl := pair_slack_sum y e hsum
+  have hterm (i : V) :
+      2 * (1 / 2 - pairMass y i) * endpointMass y i false +
+        2 * (1 / 2 - pairMass y i) * endpointMass y i true =
+          2 * (1 / 25 + (3 / 10) * pairSlack y i - (pairSlack y i) ^ 2) := by
+    unfold pairMass endpointMass pairSlack
+    ring
+  unfold mean10
+  simp only [hterm, sum_fin5] at hsl ⊢
+  nlinarith only [hsl]
+
+theorem ten_witness_feasible (y : V → ℝ) (e tau : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5)
+    (he : 0 ≤ e) (htau : 0 ≤ tau) (hsmall : 3 * e + 2 * tau ≤ 2 / 25)
+    (i j : V) (z pivot : ℝ) (hz0 : 0 ≤ z) (hze : z ≤ e)
+    (hpivot : y j - tau ≤ pivot) :
+    0 ≤ 1 / 2 - pairMass y i - z ∧ 1 / 2 - pairMass y i - z ≤ pivot := by
+  have hi := (abs_le.mp (class_mass_clip y e hsum hind i)).1
+  have h2 := (abs_le.mp (class_mass_clip y e hsum hind (i + 2))).1
+  have hj := (abs_le.mp (class_mass_clip y e hsum hind j)).1
+  unfold pairMass
+  constructor
+  · linarith only [hind i, hze, he, htau, hsmall]
+  · linarith only [hi, h2, hj, hpivot, hz0, he, htau, hsmall]
+
+theorem ten_cost_mean_upper (y : V → ℝ) (e tau : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5)
+    (he : 0 ≤ e) (htau : 0 ≤ tau) (hemax : e ≤ 1 / 5)
+    (z zp cost : V → Bool → ℝ)
+    (hz0 : ∀ i b, 0 ≤ z i b) (hze : ∀ i b, z i b ≤ e)
+    (hmeanZ : 3 * e / 5 ≤ mean10 z) (hmeanP : mean10 zp ≤ e / 5)
+    (hcost : ∀ i b, cost i b ≤
+      2 * (1 / 2 - pairMass y i) * endpointMass y i b -
+        2 * z i b * endpointMass y i b + 2 * tau * z i b +
+        2 * (1 / 10 + 2 * e) * zp i b + (z i b) ^ 2) :
+    mean10 cost ≤ 1 / 25 + e * (3 * e + 2 * tau - 2 / 25) := by
+  let base : V → Bool → ℝ := fun i b =>
+    2 * (1 / 2 - pairMass y i) * endpointMass y i b
+  have hpoint (i : V) (b : Bool) : cost i b ≤
+      base i b - (2 / 5 - 2 * e) * z i b +
+        (2 * (1 / 10 + 2 * e)) * zp i b + (2 * tau * e + e ^ 2) := by
+    have hlo : 1 / 5 - e ≤ endpointMass y i b := by
+      cases b with
+      | false =>
+        change 1 / 5 - e ≤ y (i + 2)
+        linarith only [(abs_le.mp (class_mass_clip y e hsum hind (i + 2))).1]
+      | true =>
+        change 1 / 5 - e ≤ y i
+        linarith only [(abs_le.mp (class_mass_clip y e hsum hind i)).1]
+    have hzy := mul_nonneg (hz0 i b) (sub_nonneg.mpr hlo)
+    have htz := mul_nonneg htau (sub_nonneg.mpr (hze i b))
+    have hsquare := mul_nonneg (sub_nonneg.mpr (hze i b)) (add_nonneg he (hz0 i b))
+    dsimp [base]
+    nlinarith only [hcost i b, hzy, htz, hsquare]
+  have havg := mean10_mono cost _ hpoint
+  rw [mean10_affine] at havg
+  have hbase : mean10 base =
+      1 / 25 + 3 * e / 25 - (∑ i, (pairSlack y i) ^ 2) / 5 :=
+    ten_base_mean y e hsum
+  rw [hbase] at havg
+  have hslack : 0 ≤ ∑ i, (pairSlack y i) ^ 2 :=
+    Finset.sum_nonneg (fun i _ => sq_nonneg _)
+  have ha : 0 ≤ (2 : ℝ) / 5 - 2 * e := by linarith only [hemax]
+  have hb : 0 ≤ 2 * ((1 : ℝ) / 10 + 2 * e) := by linarith only [he]
+  have hmz := mul_le_mul_of_nonneg_left hmeanZ ha
+  have hmp := mul_le_mul_of_nonneg_left hmeanP hb
+  nlinarith only [havg, hslack, hmz, hmp]
+
+theorem exists_ten_cost_le (cost : V → Bool → ℝ) (t : ℝ)
+    (hmean : mean10 cost ≤ t) : ∃ i b, cost i b ≤ t := by
+  by_contra h
+  push_neg at h
+  unfold mean10 at hmean
+  rw [sum_fin5] at hmean
+  linarith only [hmean, h 0 false, h 0 true, h 1 false, h 1 true,
+    h 2 false, h 2 true, h 3 false, h 3 true, h 4 false, h 4 true]
+
+theorem ten_witness_sparse (y : V → ℝ) (e tau : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5)
+    (he : 0 ≤ e) (htau : 0 ≤ tau) (hsmall : 3 * e + 2 * tau ≤ 2 / 25)
+    (z zp cost : V → Bool → ℝ)
+    (hz0 : ∀ i b, 0 ≤ z i b) (hze : ∀ i b, z i b ≤ e)
+    (hmeanZ : 3 * e / 5 ≤ mean10 z) (hmeanP : mean10 zp ≤ e / 5)
+    (hcost : ∀ i b, cost i b ≤
+      2 * (1 / 2 - pairMass y i) * endpointMass y i b -
+        2 * z i b * endpointMass y i b + 2 * tau * z i b +
+        2 * (1 / 10 + 2 * e) * zp i b + (z i b) ^ 2) :
+    ∃ i b, cost i b ≤ 1 / 25 := by
+  have hemax : e ≤ 1 / 5 := by linarith only [hsmall, htau]
+  have h := ten_cost_mean_upper y e tau hsum hind he htau hemax
+    z zp cost hz0 hze hmeanZ hmeanP hcost
+  have hprod := mul_nonpos_of_nonneg_of_nonpos he (sub_nonpos.mpr hsmall)
+  apply exists_ten_cost_le cost
+  nlinarith only [h, hprod]
+
+end MathFleetC5Clip
+
+
+namespace MathFleetC5Clip
+
+theorem ten_witness_feasible_sharp (y : V → ℝ) (e tau : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5)
+    (he : 0 ≤ e) (htau : 0 ≤ tau) (hsmall : 13 * e + 6 * tau ≤ 2 / 5)
+    (i j : V) (z pivot : ℝ) (hz0 : 0 ≤ z) (hze : z ≤ e)
+    (hpivot : y j - tau ≤ pivot) :
+    0 ≤ 1 / 2 - pairMass y i - z ∧ 1 / 2 - pairMass y i - z ≤ pivot := by
+  have hi := (abs_le.mp (class_mass_clip y e hsum hind i)).1
+  have h2 := (abs_le.mp (class_mass_clip y e hsum hind (i + 2))).1
+  have hj := (abs_le.mp (class_mass_clip y e hsum hind j)).1
+  unfold pairMass
+  constructor
+  · linarith only [hind i, hze, he, htau, hsmall]
+  · linarith only [hi, h2, hj, hpivot, hz0, he, htau, hsmall]
+
+theorem ten_cost_mean_upper_sharp (y : V → ℝ) (e tau : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5)
+    (he : 0 ≤ e) (hprice : 0 ≤ (2 : ℝ) / 5 - 3 * e - 2 * tau)
+    (z zp cost : V → Bool → ℝ)
+    (hz0 : ∀ i b, 0 ≤ z i b) (hze : ∀ i b, z i b ≤ e)
+    (hmeanZ : 3 * e / 5 ≤ mean10 z) (hmeanP : mean10 zp ≤ e / 5)
+    (hcost : ∀ i b, cost i b ≤
+      2 * (1 / 2 - pairMass y i) * endpointMass y i b -
+        2 * z i b * endpointMass y i b + 2 * tau * z i b +
+        2 * (1 / 10 + 2 * e) * zp i b + (z i b) ^ 2) :
+    mean10 cost ≤ 1 / 25 + e * (13 * e / 5 + 6 * tau / 5 - 2 / 25) := by
+  let base : V → Bool → ℝ := fun i b =>
+    2 * (1 / 2 - pairMass y i) * endpointMass y i b
+  have hpoint (i : V) (b : Bool) : cost i b ≤
+      base i b - (2 / 5 - 3 * e - 2 * tau) * z i b +
+        (2 * (1 / 10 + 2 * e)) * zp i b + 0 := by
+    have hlo : 1 / 5 - e ≤ endpointMass y i b := by
+      cases b with
+      | false =>
+        change 1 / 5 - e ≤ y (i + 2)
+        linarith only [(abs_le.mp (class_mass_clip y e hsum hind (i + 2))).1]
+      | true =>
+        change 1 / 5 - e ≤ y i
+        linarith only [(abs_le.mp (class_mass_clip y e hsum hind i)).1]
+    have hzy := mul_nonneg (hz0 i b) (sub_nonneg.mpr hlo)
+    have hsquare := mul_nonneg (sub_nonneg.mpr (hze i b)) (hz0 i b)
+    dsimp [base]
+    nlinarith only [hcost i b, hzy, hsquare]
+  have havg := mean10_mono cost _ hpoint
+  rw [mean10_affine] at havg
+  have hbase : mean10 base =
+      1 / 25 + 3 * e / 25 - (∑ i, (pairSlack y i) ^ 2) / 5 :=
+    ten_base_mean y e hsum
+  rw [hbase] at havg
+  have hslack : 0 ≤ ∑ i, (pairSlack y i) ^ 2 :=
+    Finset.sum_nonneg (fun i _ => sq_nonneg _)
+  have hb : 0 ≤ 2 * ((1 : ℝ) / 10 + 2 * e) := by linarith only [he]
+  have hmz := mul_le_mul_of_nonneg_left hmeanZ hprice
+  have hmp := mul_le_mul_of_nonneg_left hmeanP hb
+  nlinarith only [havg, hslack, hmz, hmp]
+
+theorem ten_witness_sparse_sharp (y : V → ℝ) (e tau : ℝ)
+    (hsum : (∑ i, y i) = 1 - e) (hind : ∀ i, y i + y (i + 2) ≤ 2 / 5)
+    (he : 0 ≤ e) (htau : 0 ≤ tau) (hsmall : 13 * e + 6 * tau ≤ 2 / 5)
+    (z zp cost : V → Bool → ℝ)
+    (hz0 : ∀ i b, 0 ≤ z i b) (hze : ∀ i b, z i b ≤ e)
+    (hmeanZ : 3 * e / 5 ≤ mean10 z) (hmeanP : mean10 zp ≤ e / 5)
+    (hcost : ∀ i b, cost i b ≤
+      2 * (1 / 2 - pairMass y i) * endpointMass y i b -
+        2 * z i b * endpointMass y i b + 2 * tau * z i b +
+        2 * (1 / 10 + 2 * e) * zp i b + (z i b) ^ 2) :
+    ∃ i b, cost i b ≤ 1 / 25 := by
+  have hprice : 0 ≤ (2 : ℝ) / 5 - 3 * e - 2 * tau := by linarith only [hsmall, he, htau]
+  have h := ten_cost_mean_upper_sharp y e tau hsum hind he hprice
+    z zp cost hz0 hze hmeanZ hmeanP hcost
+  have hsmall' : 13 * e / 5 + 6 * tau / 5 - 2 / 25 ≤ 0 := by linarith only [hsmall]
+  have hprod := mul_nonpos_of_nonneg_of_nonpos he hsmall'
+  apply exists_ten_cost_le cost
+  nlinarith only [h, hprod]
+
+end MathFleetC5Clip
+
+
+namespace MathFleetC5Energy
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 2000000
+
+noncomputable def cross {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (f g : V → ℝ) : ℝ :=
+  ∑ x, ∑ y, if G.Adj x y then f x * g y else 0
+
+noncomputable def onSet {V : Type} [DecidableEq V]
+    (w : V → ℝ) (S : Finset V) : V → ℝ :=
+  fun x => if x ∈ S then w x else 0
+
+theorem cross_add_left {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (f g h : V → ℝ) :
+    cross G (fun x => f x + g x) h = cross G f h + cross G g h := by
+  have ht : ∀ x y : V,
+      (if G.Adj x y then (f x + g x) * h y else 0) =
+      (if G.Adj x y then f x * h y else 0) +
+        (if G.Adj x y then g x * h y else 0) := by
+    intro x y
+    split_ifs <;> ring
+  simp only [cross, ht, Finset.sum_add_distrib]
+
+theorem cross_add_right {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (f g h : V → ℝ) :
+    cross G f (fun x => g x + h x) = cross G f g + cross G f h := by
+  have ht : ∀ x y : V,
+      (if G.Adj x y then f x * (g y + h y) else 0) =
+      (if G.Adj x y then f x * g y else 0) +
+        (if G.Adj x y then f x * h y else 0) := by
+    intro x y
+    split_ifs <;> ring
+  simp only [cross, ht, Finset.sum_add_distrib]
+
+theorem cross_swap {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (f g : V → ℝ) : cross G f g = cross G g f := by
+  unfold cross
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro y hy
+  apply Finset.sum_congr rfl
+  intro x hx
+  by_cases hxy : G.Adj x y
+  · rw [if_pos hxy, if_pos hxy.symm, mul_comm]
+  · rw [if_neg hxy, if_neg (fun h => hxy h.symm)]
+
+theorem cross_onSet {V : Type} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (f g : V → ℝ) (S T : Finset V) :
+    cross G (onSet f S) (onSet g T) =
+      ∑ x ∈ S, f x * (∑ y ∈ T, if G.Adj x y then g y else 0) := by
+  classical
+  have hout : cross G (onSet f S) (onSet g T) =
+      ∑ x ∈ S, ∑ y : V,
+        if G.Adj x y then onSet f S x * onSet g T y else 0 := by
+    symm
+    refine Finset.sum_subset (Finset.subset_univ _) ?_
+    intro x hx hxs
+    apply Finset.sum_eq_zero
+    intro y hy
+    simp only [onSet, if_neg hxs, zero_mul, ite_self]
+  rw [hout]
+  apply Finset.sum_congr rfl
+  intro x hx
+  have hin : (∑ y : V, if G.Adj x y then onSet f S x * onSet g T y else 0) =
+      ∑ y ∈ T, if G.Adj x y then onSet f S x * onSet g T y else 0 := by
+    symm
+    refine Finset.sum_subset (Finset.subset_univ _) ?_
+    intro y hy hyt
+    simp only [onSet, if_neg hyt, mul_zero, ite_self]
+  rw [hin, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro y hy
+  by_cases hxy : G.Adj x y <;> simp [onSet, hx, hy, hxy]
+
+theorem restricted_energy_bound {V : Type} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (w : V → ℝ) (F B : Finset V) (p : V) (r y τ z z_p : ℝ)
+    (hw : ∀ x, 0 ≤ w x) (hr : 0 ≤ r)
+    (hdis : ∀ x ∈ F, x ∉ B) (hpF : p ∉ F) (hpB : p ∉ B)
+    (hind : ∀ x ∈ F, ∀ u ∈ F, ¬ G.Adj x u)
+    (hmB : (∑ b ∈ B, w b) = z)
+    (hBF : ∀ b ∈ B, (∑ x ∈ F, if G.Adj b x then w x else 0) ≤ τ)
+    (hpFrow : (∑ x ∈ F, if G.Adj p x then w x else 0) ≤ y)
+    (hpBrow : (∑ b ∈ B, if G.Adj p b then w b else 0) ≤ z_p) :
+    (∑ x : V, ∑ u : V, if G.Adj x u then
+      (if x ∈ F ∪ B then w x else if x = p then r else 0) *
+      (if u ∈ F ∪ B then w u else if u = p then r else 0) else 0) ≤
+      2 * r * y + 2 * τ * z + 2 * r * z_p + z ^ 2 := by
+  classical
+  let f := onSet w F
+  let b := onSet w B
+  let c := onSet (fun _ : V => r) ({p} : Finset V)
+  have hsplit : (fun x => if x ∈ F ∪ B then w x else if x = p then r else 0) =
+      (fun x => (f x + b x) + c x) := by
+    funext x
+    by_cases hxF : x ∈ F
+    · have hxB := hdis x hxF
+      have hxp : x ≠ p := fun he => hpF (he ▸ hxF)
+      simp [f, b, c, onSet, hxF, hxB, hxp]
+    · by_cases hxB : x ∈ B
+      · have hxp : x ≠ p := fun he => hpB (he ▸ hxB)
+        simp [f, b, c, onSet, hxF, hxB, hxp]
+      · by_cases hxp : x = p
+        · subst x
+          simp [f, b, c, onSet, hpF, hpB]
+        · simp [f, b, c, onSet, hxF, hxB, hxp]
+  have hff : cross G f f = 0 := by
+    have he := cross_onSet G w w F F
+    change cross G f f = _ at he
+    rw [he]
+    apply Finset.sum_eq_zero
+    intro x hx
+    have hi : (∑ u ∈ F, if G.Adj x u then w u else 0) = 0 := by
+      apply Finset.sum_eq_zero
+      intro u hu
+      simp only [if_neg (hind x hx u hu)]
+    rw [hi, mul_zero]
+  have hbf : cross G b f ≤ z * τ := by
+    have he := cross_onSet G w w B F
+    change cross G b f = _ at he
+    rw [he]
+    calc
+      _ ≤ ∑ i ∈ B, w i * τ := Finset.sum_le_sum (fun i hi =>
+        mul_le_mul_of_nonneg_left (hBF i hi) (hw i))
+      _ = z * τ := by rw [← Finset.sum_mul, hmB]
+  have hbb : cross G b b ≤ z ^ 2 := by
+    have he := cross_onSet G w w B B
+    change cross G b b = _ at he
+    rw [he]
+    have hrow : ∀ i : V, (∑ u ∈ B, if G.Adj i u then w u else 0) ≤ z := by
+      intro i
+      rw [← hmB]
+      apply Finset.sum_le_sum
+      intro u hu
+      by_cases h : G.Adj i u
+      · simp [h]
+      · simp [h, hw u]
+    calc
+      _ ≤ ∑ i ∈ B, w i * z := Finset.sum_le_sum (fun i _ =>
+        mul_le_mul_of_nonneg_left (hrow i) (hw i))
+      _ = z ^ 2 := by rw [← Finset.sum_mul, hmB]; ring
+  have hcf : cross G c f ≤ r * y := by
+    have he := cross_onSet G (fun _ : V => r) w ({p} : Finset V) F
+    change cross G c f = _ at he
+    rw [he, Finset.sum_singleton]
+    exact mul_le_mul_of_nonneg_left hpFrow hr
+  have hcb : cross G c b ≤ r * z_p := by
+    have he := cross_onSet G (fun _ : V => r) w ({p} : Finset V) B
+    change cross G c b = _ at he
+    rw [he, Finset.sum_singleton]
+    exact mul_le_mul_of_nonneg_left hpBrow hr
+  have hcc : cross G c c = 0 := by
+    have he := cross_onSet G (fun _ : V => r) (fun _ : V => r)
+      ({p} : Finset V) ({p} : Finset V)
+    change cross G c c = _ at he
+    rw [he]
+    simp [G.loopless.irrefl]
+  have hfb := cross_swap G f b
+  have hfc := cross_swap G f c
+  have hbc := cross_swap G b c
+  change cross G
+    (fun x => if x ∈ F ∪ B then w x else if x = p then r else 0)
+    (fun x => if x ∈ F ∪ B then w x else if x = p then r else 0) ≤ _
+  rw [hsplit]
+  simp only [cross_add_left, cross_add_right]
+  nlinarith only [hff, hbf, hbb, hcf, hcb, hcc, hfb, hfc, hbc]
+
+end MathFleetC5Energy
+
+
+namespace MathFleetC5Incidence
+
+noncomputable section
+open scoped BigOperators
+
+theorem near_cycle_sparse_mask {W : Type} [Fintype W] [DecidableEq W]
+    (G : SimpleGraph W) [DecidableRel G.Adj] (c : C → W)
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (hcycle : ∀ i j : C, G.Adj (c i) (c j) ↔ cycAdj i j)
+    (w : W → ℝ) (hw : ∀ v, 0 ≤ w v) (hsum : (∑ v, w v) = 1)
+    (hind : ∀ T : Finset W, (∀ x ∈ T, ∀ y ∈ T, ¬ G.Adj x y) →
+      (∑ v ∈ T, w v) ≤ 2 / 5)
+    (hregion : 13 * (∑ v ∈ bad G.Adj c, w v) +
+      6 * (∑ v ∈ extraTwins G.Adj c, w v) ≤ 2 / 5) :
+    ∃ (I : Finset W) (j : W), j ∉ I ∧
+      (∑ v ∈ I, w v) ≤ 1 / 2 ∧ 1 / 2 - (∑ v ∈ I, w v) ≤ w j ∧
+      let f := fun v => if v ∈ I then w v else if v = j then
+        1 / 2 - (∑ u ∈ I, w u) else 0
+      25 * (∑ x : W, ∑ u : W, if G.Adj x u then f x * f u else 0) ≤ 1 := by
+  let y : C → ℝ := fun i => ∑ v ∈ twin G.Adj c i, w v
+  let e : ℝ := ∑ v ∈ bad G.Adj c, w v
+  let tau : ℝ := ∑ v ∈ extraTwins G.Adj c, w v
+  let F : K → Finset W := fullClass G.Adj c
+  let B : K → Finset W := badChosen G.Adj c
+  let Mask : K → Finset W := fun k => F k ∪ B k
+  let p : K → W := fun k => c (pivot k)
+  let z : C → Bool → ℝ := fun i b => ∑ v ∈ B (i,b), w v
+  let zp : C → Bool → ℝ := fun i b => ∑ v ∈ badChosenPivot G.Adj c (i,b), w v
+  let r : C → Bool → ℝ := fun i b => 1 / 2 - MathFleetC5Clip.pairMass y i - z i b
+  let f : C → Bool → W → ℝ := fun i b v =>
+    if v ∈ Mask (i,b) then w v else if v = p (i,b) then r i b else 0
+  let cost : C → Bool → ℝ := fun i b =>
+    ∑ x : W, ∑ v : W, if G.Adj x v then f i b x * f i b v else 0
+  have hsym : ∀ x y, G.Adj x y → G.Adj y x := fun _ _ h => G.symm h
+  have he : 0 ≤ e := Finset.sum_nonneg (fun v _ => hw v)
+  have ht : 0 ≤ tau := Finset.sum_nonneg (fun v _ => hw v)
+  have hy : (∑ i, y i) = 1 - e := class_partition_mass G.Adj c w hsum
+  have hpair : ∀ i : C, y i + y (i + 2) ≤ 2 / 5 := by
+    intro i
+    have h := hind (F (i,false)) (fullClass_independent G.Adj c hsym hTF (i,false))
+    change (∑ v ∈ fullClass G.Adj c (i,false), w v) ≤ 2 / 5 at h
+    rw [full_mass] at h
+    exact h
+  have hdis (k : K) : Disjoint (F k) (B k) := full_chosen_disjoint G.Adj c k
+  have hm (i : C) (b : Bool) :
+      (∑ v ∈ Mask (i,b), w v) = MathFleetC5Clip.pairMass y i + z i b := by
+    change (∑ v ∈ F (i,b) ∪ B (i,b), w v) = _
+    rw [Finset.sum_union (hdis (i,b))]
+    change (∑ v ∈ fullClass G.Adj c (i,b), w v) + z i b = _
+    rw [full_mass] <;> rfl
+  have hz0 (i : C) (b : Bool) : 0 ≤ z i b := Finset.sum_nonneg (fun v _ => hw v)
+  have hzle (i : C) (b : Bool) : z i b ≤ e := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      (fun v _ _ => hw v)
+  have hzp0 (i : C) (b : Bool) : 0 ≤ zp i b := Finset.sum_nonneg (fun v _ => hw v)
+  have hfeas (i : C) (b : Bool) : 0 ≤ r i b ∧ r i b ≤ w (p (i,b)) :=
+    MathFleetC5Clip.ten_witness_feasible_sharp y e tau hy hpair he ht hregion i
+      (pivot (i,b)) (z i b) (w (p (i,b))) (hz0 i b) (hzle i b)
+      (pivot_literal_mass G.Adj c hcycle w hw (pivot (i,b)))
+  have hmeanZ : 3 * e / 5 ≤ MathFleetC5Clip.mean10 z :=
+    bad_chosen_mass_mean G.Adj c hsym hTF hcycle w hw
+  have hmeanP : MathFleetC5Clip.mean10 zp ≤ e / 5 :=
+    bad_chosen_pivot_mass_mean G.Adj c hsym hTF hcycle w hw
+  have hcost (i : C) (b : Bool) : cost i b ≤
+      2 * (1 / 2 - MathFleetC5Clip.pairMass y i) * MathFleetC5Clip.endpointMass y i b -
+        2 * z i b * MathFleetC5Clip.endpointMass y i b + 2 * tau * z i b +
+        2 * (1 / 10 + 2 * e) * zp i b + (z i b) ^ 2 := by
+    have hyend : y (endpoint (i,b)) = MathFleetC5Clip.endpointMass y i b := by
+      cases b <;> rfl
+    have hE := MathFleetC5Energy.restricted_energy_bound G w (F (i,b)) (B (i,b))
+      (p (i,b)) (r i b) (y (endpoint (i,b))) tau (z i b) (zp i b)
+      hw (hfeas i b).1 (fun _ hx => Finset.disjoint_left.mp (hdis (i,b)) hx)
+      (pivot_not_fullClass G.Adj c hcycle (i,b)) (pivot_not_badChosen G.Adj c hcycle (i,b))
+      (fullClass_independent G.Adj c hsym hTF (i,b)) rfl
+      (fun _ hb => bad_to_full_mass_le G.Adj c hcycle w hw hb)
+      (pivot_to_full_mass_le G.Adj c hsym w hw (i,b))
+      (le_of_eq (pivot_to_bad_mass_eq G.Adj c hsym w (i,b)))
+    change cost i b ≤ 2 * r i b * y (endpoint (i,b)) +
+      2 * tau * z i b + 2 * r i b * zp i b + (z i b)^2 at hE
+    rw [hyend] at hE
+    have hrmax : r i b ≤ 1 / 10 + 2 * e := by
+      have h1 := (abs_le.mp (MathFleetC5Clip.class_mass_clip y e hy hpair i)).1
+      have h2 := (abs_le.mp (MathFleetC5Clip.class_mass_clip y e hy hpair (i+2))).1
+      dsimp only [r, MathFleetC5Clip.pairMass]
+      linarith only [h1, h2, hz0 i b]
+    have hbnd := mul_le_mul_of_nonneg_right hrmax (hzp0 i b)
+    dsimp only [r] at hE hbnd
+    nlinarith only [hE, hbnd]
+  obtain ⟨i,b,hcost'⟩ := MathFleetC5Clip.ten_witness_sparse_sharp y e tau hy hpair he ht
+    hregion z zp cost hz0 hzle hmeanZ hmeanP hcost
+  have hnot : p (i,b) ∉ Mask (i,b) := by
+    exact fun hx => (Finset.mem_union.mp hx).elim
+      (pivot_not_fullClass G.Adj c hcycle (i,b)) (pivot_not_badChosen G.Adj c hcycle (i,b))
+  have hrid : 1 / 2 - (∑ v ∈ Mask (i,b), w v) = r i b := by
+    rw [hm]
+    dsimp only [r]
+    ring
+  refine ⟨Mask (i,b), p (i,b), hnot, ?_, ?_, ?_⟩
+  · have hn := (hfeas i b).1
+    linarith only [hrid, hn]
+  · rw [hrid]
+    exact (hfeas i b).2
+  · dsimp only
+    rw [hrid]
+    change 25 * cost i b ≤ 1
+    linarith only [hcost']
+
+end
+end MathFleetC5Incidence

@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T08:31:05Z",
+  "updated_at": "2026-12-04T08:33:02Z",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -63,19 +63,19 @@
     "lean": "leanprover/lean4:v4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "local_status": "BLOCKED_ENOSPC",
-    "details": "Pinned hosted checks accepted79 declarations, including degree17/50, generic rounding, heavy-vertex17/80, and boundary cap. Local execution remains ENOSPC. Full H1 unproved.",
+    "details": "Pinned hosted run 47297294457 accepted 190 distinct declarations, including the full degree13601/40000 cell, heavy vertex >=17/80, paired rounding, and independent fills. Full H1 is unproved. Local shell ENOSPC.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Read back complete degree13601/40000 kernel run; validate high-degree near-C5 ten-mask certificate; find full coverage for remaining mixed-support weights.",
+  "next_action": "Read back C5 kernel errors and verify full near-cycle argument; find and verify a certificate covering the remaining mixed-support region before upstream submission.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
   "helper_verification": {
-    "run_id": 47293050088,
-    "job_id": 144905830363,
-    "evidence_commit": "f2450efa1387b7e7b82d7f78f3f53d5f56b8f793",
+    "run_id": 47297294457,
+    "job_id": 144921325608,
+    "evidence_commit": "27a2c5463b2541d34dd77bb205e6725352c6b7b7",
     "helper_kernel_checked": true,
-    "helper_count": 79,
+    "helper_count": 190,
     "files": [
       {
         "axioms": {
@@ -148,12 +148,27 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaStructure.deficit340025_nonneg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaStructure.deficit34_nonneg": [
             "propext",
             "Classical.choice",
             "Quot.sound"
           ],
           "MathFleetVegaStructure.deficit34_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.degree340025_slot_bound": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -227,8 +242,8 @@
         "file": "VegaStructure.lean",
         "helper_kernel_checked": true,
         "kernel_exit_code": 0,
-        "source_bytes": 21536,
-        "source_sha256": "c1b514d349ed3fe8070bd9b31e588dc5dc8ad485115ce086c409578b2fb8573b"
+        "source_bytes": 25043,
+        "source_sha256": "b5be0c908c60ab354752ff8810014645ce0c0ffdabb201e726d7d597ca048c22"
       },
       {
         "axioms": {
@@ -247,12 +262,52 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaCap.boundary_sum_I": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.boundary_sum_J": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaCap.boundary_upper_I": [
             "propext",
             "Classical.choice",
             "Quot.sound"
           ],
           "MathFleetVegaCap.boundary_upper_J": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.capacity_profile0_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.capacity_profile5_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.capacity_profile_pair_aux": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.core_profile_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.core_profile_upper_I": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.core_profile_upper_J": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -331,11 +386,61 @@
         "file": "VegaCap.lean",
         "helper_kernel_checked": true,
         "kernel_exit_code": 0,
-        "source_bytes": 22760,
-        "source_sha256": "9b1acf4f748781b8ef5315132a3cf4263442475854463294138960d67b37c2f2"
+        "source_bytes": 37141,
+        "source_sha256": "1567bf6b9be5a85343cb1b19f20ee97b9b3ce4fbc88a3d1c7e68ff12f4d643f5"
       },
       {
         "axioms": {
+          "MathFleetVegaCap.capacity_fin0_inl": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.capacity_fin0_inr": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.capacity_fin5_inl": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.capacity_fin5_inr": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.core_fin_cap_inl": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaCap.core_fin_cap_inr": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.capacity0_coefficient": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.capacity5_coefficient": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.capacity_failure0_region": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.capacity_failure5_region": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.core_dev_nonneg": [],
+          "MathFleetVegaDegree34.core_offset_bound": [
+            "propext"
+          ],
           "MathFleetVegaDegree34.corrected_cubic_nonneg": [
             "propext",
             "Classical.choice",
@@ -346,7 +451,22 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaDegree34.cubic_constant": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_int_nonneg_of_sym": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaDegree34.cubic_nonneg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_scale": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -384,6 +504,127 @@
           "MathFleetVegaDegree34.ell_nonneg": [
             "propext"
           ],
+          "MathFleetVegaDegree34.ell_points_lower": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.face0_dev_nonneg": [],
+          "MathFleetVegaDegree34.face0_offset_bound": [],
+          "MathFleetVegaDegree34.face5_dev_nonneg": [],
+          "MathFleetVegaDegree34.face5_offset_bound": [],
+          "MathFleetVegaDegree34.full_core_coefficient": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.full_face0_coefficient": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.full_face5_coefficient": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.full_weight_10": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_11": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_12": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_13": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_8": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_9": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_capacity0_cap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_capacity0_upper": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_capacity5_cap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_capacity5_upper": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_core_cap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_core_upper": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.full_weight_numerator": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.gap34_stability": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.gap_new_lower": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.gap_new_negative_region": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linInt_add": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linInt_const": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linInt_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linInt_scale": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linInt_sub": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaDegree34.linear_A": [
             "propext",
             "Classical.choice",
@@ -399,10 +640,104 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaDegree34.linear_diff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_ell_lower": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_hubDiff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_newA": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_newA_degree": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_newB": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_newB_degree": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_newR": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_newR_weight": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_outside": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_outsideFace0": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_outsideFace5": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_point": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.new_tensor_expansion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.new_tensor_weight_identity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.outside_nonneg": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.perturb_sym_nonneg": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.perturbed_tensor_lower": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.stability_sym_nonneg": [
+            "propext"
+          ],
           "MathFleetVegaDegree34.symmetrized_nonneg": [
             "propext"
           ],
           "MathFleetVegaDegree34.tensor_cubic_nonneg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.tensor_cubic_stability": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -413,6 +748,121 @@
             "Quot.sound"
           ],
           "MathFleetVegaDegree34.tensor_weight_identity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_capacity0_cap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_capacity5_cap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_core_cap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_degree0": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_degree5": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_full_inl": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_full_inr": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight0": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight1": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight10": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight11": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight12": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight13": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight14": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight15": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight2": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight3": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight4": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight5": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight6": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight7": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight8": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit340025_weight9": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -457,6 +907,16 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaStructure.degree340025_graph_gap": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.degree340025_sparse_mask": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaStructure.degree34_graph_polynomial": [
             "propext",
             "Classical.choice",
@@ -466,13 +926,18 @@
             "propext",
             "Classical.choice",
             "Quot.sound"
+          ],
+          "MathFleetVegaStructure.sparse_mask_of_cap_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
           ]
         },
         "file": "VegaDegree34.lean",
         "helper_kernel_checked": true,
         "kernel_exit_code": 0,
-        "source_bytes": 38858,
-        "source_sha256": "a3f4e52a76554b716ea35025b2b2004f2212728e567235e60888436d5ce69097"
+        "source_bytes": 136366,
+        "source_sha256": "092a13258e4627f31064493e2c0abfebed71b85917c8dae664d51ba3e50540b8"
       },
       {
         "axioms": {
@@ -495,7 +960,22 @@
       },
       {
         "axioms": {
+          "MathFleetFractionalRounding.Q_pair_identity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetFractionalRounding.bounded_pair_round": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetFractionalRounding.bounded_round": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetFractionalRounding.fractional_pair_obstruction": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -505,7 +985,22 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetFractionalRounding.half_to_mask_pair": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetFractionalRounding.one_partial_to_mask": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetFractionalRounding.pair_line_identity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetFractionalRounding.pair_shift_le": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -514,22 +1009,50 @@
             "propext",
             "Classical.choice",
             "Quot.sound"
+          ],
+          "MathFleetFractionalRounding.zero_energy_direction_obstruction": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
           ]
         },
         "file": "FractionalRounding.lean",
         "helper_kernel_checked": true,
         "kernel_exit_code": 0,
-        "source_bytes": 12925,
-        "source_sha256": "278e1931bee86ee3e51bbb86e1524090e985ac455ef0601920cb4bf6312ed66b"
+        "source_bytes": 26509,
+        "source_sha256": "9bdd79a139c0ecb027f5084c175970cf9f89e7ab8cd19e1f1932dfbc64608cab"
+      },
+      {
+        "axioms": {
+          "MathFleetIndependentFill.independent_mixture_energy": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetIndependentFill.independent_proportional_half": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetIndependentFill.independent_proportional_sparse_half": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "file": "IndependentFill.lean",
+        "helper_kernel_checked": true,
+        "kernel_exit_code": 0,
+        "source_bytes": 6661,
+        "source_sha256": "ac28a05446cdfcb511d98e678a45202b746942fd4fc59294a71ef65fcbaf770d"
       }
     ],
     "target_verified": false
   },
   "pending_helpers": [
-    "degree13601/40000 joint kernel check of all190 declarations in progress at27a2c5463b2541d34dd77bb205e6725352c6b7b7",
-    "C5 graph, energy and averaging modules queued at570cab1578327ed8acb6563443fff5068e1e7ebf",
-    "full C5 case assembled as candidate; requires clean CI",
-    "full H1 remains one sorry; remaining mixed-support coverage absent"
+    "near-literal-C5 generic theorem under 13e+6tau<=2/5: all component modules and final proof submitted to research checker, no acceptance yet",
+    "approximate general-weight proof search; no global certificate",
+    "candidates/CapEndpoints.lean.inc (uncompiled)"
   ],
   "target_verified": false,
   "upstream_pr": null,

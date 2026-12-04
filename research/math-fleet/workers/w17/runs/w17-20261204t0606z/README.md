@@ -10,7 +10,15 @@ This leaf concerns a 16-vertex weighted Vega graph. It is not the full Erdős 12
 
 No upstream PR was created for this target. The exact proof path was absent on upstream main, and exact-ID PR search returned no results in the latest read-only audit on 2026-12-04T07:09:44Z. These observations do not replace a fresh pre-publication audit.
 
-## Verified milestone
+## Latest verified milestone: 190 declarations
+
+[Run 47297294457](https://github.com/tharunekam/math-work/actions/runs/47297294457) / job 144921325608 checked commit `27a2c5463b2541d34dd77bb205e6725352c6b7b7`. All seven `lake env lean` commands exited zero, with empty stderr and no timeouts. The kernel reported only propext, Classical.choice, and Quot.sound. The 190 declarations are distinct; compiler warnings, command output, source digests, and individual axiom reports are in `verification/receipts/47297294457/`.
+
+**Proved degree region.** For any nonnegative weighting of the exact 16-vertex graph with total mass one, if all weighted degrees are at most 13601/40000, `MathFleetVegaStructure.degree340025_sparse_mask` constructs the required feasible mask and pivot with ordered energy at most 1/25. Its four branches handle either shortage of the two filler vertices, a negative polynomial gap near the core equality face, or a nonnegative gap with both filler capacities sufficient. This improves the previous 17/50 cell. Independently, the 17/80 heavy-vertex result, all three cap profiles, all 16 coordinate identities, the generic paired rounding theorem and the independent-fill identity are checked. None is a proof of the unconstrained H1 target.
+
+**Next region.** A distinct ten-mask averaging construction near any literal induced five-cycle is in the research checker. Exact finite replay covers 158 cycles/1,580 profiles. The stronger scalar threshold 13e+6tau<=2/5 uses bad mass e and twin mass tau outside the five literal vertices. The full generic statement and construction are checked separately from the 190-declaration milestone. Some near-blowups with substantial split twin mass lie outside this criterion. No full-domain certificate, official H1 receipt, or upstream PR exists.
+
+## Previous verified milestone
 
 [Run 47293050088](https://github.com/tharunekam/math-work/actions/runs/47293050088) accepted all **79 research helper declarations** at evidence commit `f2450efa1387b7e7b82d7f78f3f53d5f56b8f793`.
 
