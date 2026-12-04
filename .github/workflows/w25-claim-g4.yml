@@ -1,14 +1,14 @@
-name: W25 guarded generation 4 claim
+name: W25 guarded generation 4 release
 on:
   push:
     branches: [research/w25-claim-20261204t1037z]
 permissions:
   contents: write
 jobs:
-  claim:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - name: Claim exact generation 4 from immutable research checkpoint via original pinned planner
+      - name: Release exact generation 4 with immutable research checkpoint via original pinned planner
         env:
           GH_AUTH_TOKEN: ${{ github.token }}
         run: |
@@ -17,7 +17,7 @@ jobs:
           repo = "tharunekam/math-work"
           key = "lefttosolve:OeisA308734.conjecture"
           run = "w25-continuation-20261204t1037z"
-          checkpoint = "a04bfcde890d2904e234a41c3299b83a310b73a5"
+          checkpoint = "6080ddda898340786d73c3c0ca2ed0f2227a08fe"
           planner_pin = "430eab7a12a2aff2a0fff9b552bbcca52d2b6f1e"
           path = "research/agent-operations/CONTROL.json"
           root = pathlib.Path.cwd()
@@ -63,13 +63,13 @@ jobs:
               b=read("research/math-fleet/CONTROL.json",legacy,"legacy.json")
               before=json.loads((root/"ops.json").read_bytes())
               old=before["tasks"][key]
-              if old["generation"]!=3 or old["expires_at"] is not None or old["checkpoint"]["commit"]!=checkpoint or old["phase"]!="work":
-                  raise SystemExit("Generation 3 released fence no longer matches; no write")
-              action={"op":"claim","track":"lefttosolve","task":"OeisA308734.conjecture","run_id":run,"now":dt.datetime.now(dt.UTC).isoformat()}
+              if old["generation"]!=4 or old["run_id"]!=run or old["expires_at"] is None or dt.datetime.fromisoformat(old["expires_at"])<=dt.datetime.now(dt.UTC) or old["checkpoint"]["commit"]!="a04bfcde890d2904e234a41c3299b83a310b73a5" or old["phase"]!="work":
+                  raise SystemExit("Generation 4 owner or checkpoint fence no longer matches; no write")
+              action={"op":"release","track":"lefttosolve","task":"OeisA308734.conjecture","run_id":run,"generation":4,"now":dt.datetime.now(dt.UTC).isoformat(),"checkpoint":{"commit":checkpoint,"path":"research/math-fleet/workers/w25/CONTINUATION.md"}}
               (root/"action.json").write_text(json.dumps(action))
               output=subprocess.check_output([sys.executable,str(root/"agent_claims.py"),"--state",str(root/"ops.json"),"--action",str(root/"action.json"),"--head",ops,"--blob",a,"--legacy-state",str(root/"legacy.json"),"--legacy-head",legacy,"--legacy-blob",b],env=env)
               p=json.loads(output)
-              if not p["changed"] or p["status"]!="claim":
+              if not p["changed"] or p["status"]!="release":
                   raise SystemExit("Planner declined: "+p["status"])
               assert p["task"]==key and p["generation"]==4 and p["run_id"]==run and p["expected_head"]==ops and p["expected_blob"]==a and p["legacy_head"]==legacy
               raw=p["content"].encode()
@@ -77,7 +77,7 @@ jobs:
               after=json.loads(raw)
               assert after["revision"]==before["revision"]+1
               new=after["tasks"][key]
-              assert new["generation"]==4 and new["run_id"]==run and new["expires_at"]==p["expires_at"] and new["checkpoint"]==old["checkpoint"]
+              assert new["generation"]==4 and new["run_id"]==run and new["expires_at"] is None and new["checkpoint"]==action["checkpoint"]
               before.pop("revision"); after.pop("revision")
               before["tasks"].pop(key); after["tasks"].pop(key)
               assert before==after
@@ -89,7 +89,7 @@ jobs:
               assert (root/"checkout"/path).read_bytes()==(root/"ops.json").read_bytes()
               (root/"checkout"/path).write_bytes(raw)
               git("add","--",path)
-              git("commit","-q","-m","Claim exact Sun four-square continuation generation 4 via original planner")
+              git("commit","-q","-m","Release exact Sun four-square continuation generation 4 via original planner")
               commit=git("rev-parse","HEAD").stdout.strip()
               assert git("rev-parse","HEAD^").stdout.strip()==ops
               if head("math-fleet-control")!=legacy or head("agent-operations")!=ops or head("research/math-fleet/w25")!=checkpoint:
@@ -102,13 +102,13 @@ jobs:
               observed_record=json.loads((root/"observed.json").read_bytes())["tasks"][key]
               if observed_record==new:
                   assert get("git/commits/"+commit)["parents"][0]["sha"]==ops
-                  print("CLAIM_COMMIT="+commit)
-                  print("CLAIM_OBSERVED_HEAD="+observed)
-                  print("CLAIM_BLOB="+p["new_blob"])
-                  print("CLAIM_PREVIOUS_HEAD="+ops)
-                  print("CLAIM_LEGACY_HEAD="+legacy)
-                  print("CLAIM_PLAN_SHA256="+hashlib.sha256(output).hexdigest())
-                  print("CLAIM_RECORD="+json.dumps(new,sort_keys=True))
+                  print("RELEASE_COMMIT="+commit)
+                  print("RELEASE_OBSERVED_HEAD="+observed)
+                  print("RELEASE_BLOB="+p["new_blob"])
+                  print("RELEASE_PREVIOUS_HEAD="+ops)
+                  print("RELEASE_LEGACY_HEAD="+legacy)
+                  print("RELEASE_PLAN_SHA256="+hashlib.sha256(output).hexdigest())
+                  print("RELEASE_RECORD="+json.dumps(new,sort_keys=True))
                   break
               if pushed.returncode==0:
                   raise SystemExit("Push reported success but release readback differed; stop")
