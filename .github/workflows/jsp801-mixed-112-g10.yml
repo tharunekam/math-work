@@ -1,0 +1,20 @@
+name: JSP801 mixed 112 exact replay
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-verify-g10-1855]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch immutable sources and replay
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801
+          cd /tmp/jsp801
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin 97c661ffdfbb75982f0d250e64cf94f38bb50440
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-112
+          bash replay.sh
