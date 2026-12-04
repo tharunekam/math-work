@@ -1,0 +1,9 @@
+# Checkpoint 19 — corrected full H1 candidate and complete five-stage workbench receipts
+
+The exact zero-hole H1 candidate in final-forest-v2/proofs/ is 175013 bytes with SHA256 552563c2a5f9d3b62f95531c38c10bb7cb08e8f88d8d56d24052f52dc6bbf8e0, Git blob 8051d57f78017acee440ffdb93f5b04b6ac73cf2. All eleven cases still give the single existential bound A=15682. The actual upstream static gate exited zero and returned the expected open H1 step. This is not an official checker acceptance.
+
+V2 changes 12 lines added and 11 removed. The scalar argument now preserves the two multiplied equalities and uses exact linear combinations. The two residual identities were checked separately in core Lean 4.33.1. In the tail and bridge, an explicit lower bound for 1+1/k fixes the nested semicolon tactic scope observed in the tail diagnostic; the source search found exactly two such instances. No other mathematical components were changed. V1 remains frozen as diagnostic provenance.
+
+Hosted workbench run 47437625840 accepted the calibrated control, full three-seed partition and conditional gap interface; Scalar and Tail failed, solely with the reported V1 tactic errors. Two of the three individual tail lemmas printed only standard axioms, but the tail file as a whole failed and is not credited. Independent unconditional gap run 47439836400 is separate from the official H1 gate. A clean-check adapter will use the immutable bytes committed here. No upstream submission exists from this worker.
+
+The accompanying archive retains all seven workbench artifact ZIPs, including raw positive and negative Lean receipts, and the first twelve secondary ECM artifacts (192 distinct curves completed with no factor). Every ZIP is pinned by digest and comes with its integrity audit. See checkpoint19-hosted-receipts.json for the exact inventory; no global primality or completion claim follows from these bounded searches.

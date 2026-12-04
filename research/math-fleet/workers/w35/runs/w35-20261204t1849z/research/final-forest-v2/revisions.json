@@ -1,0 +1,27 @@
+{
+  "v1_sha256": "d992807c97a233e023c9082a3fdc56b0d91643df754c5373cbdad7dbd6e24eae",
+  "v1_inputs_sha256": "08df2793b00bdda5028d72dbc0cf8409f2484907bedb74150b805b1c14748b22",
+  "components": {
+    "scalar": {
+      "path": "final-forest-v2/parts/ForestScalarV2.lean",
+      "before": "2f3934f40ee0c5eac4d471f67520eeb0032c1ef8c455bd3fee0cf0f1f96dd2b4",
+      "after": "3936718c6d121c26303db85550c91808849731ee318974545415c32db6a23e40",
+      "bytes": 3267,
+      "reason": "Actual Lean errors 53,59: norm_num simplified the multiplied equality into a disjunction. Rebuild the equality after numeric normalization and use exact linear combinations."
+    },
+    "tail": {
+      "path": "final-forest-v2/parts/ForestTailV2.lean",
+      "before": "02e0a6def5f38780d0bb51aead103ede49b4c093d5b20f78faf0119392b93f4d",
+      "after": "ed8958d1c389d54ba615ba71645bfc15567de3c97b81e3942294a216ced7a501",
+      "bytes": 6228,
+      "reason": "Actual Lean line 121: nested semicolon attached linarith to positivity, leaving 1 \u2264 1+1/k unsolved. Use le_add_of_nonneg_right directly."
+    },
+    "bridge": {
+      "path": "final-forest-v2/parts/ForestBridgeV2.fragment.lean",
+      "before": "6c8aeafd76c6871dd9e35ef740b04a1d727983aca5d3729c0746d00eed0e1e95",
+      "after": "a97d4a2b5c0f6daf080cd3c330b1f5e56b0393aed52cd1054cc3df9c51e28597",
+      "bytes": 4392,
+      "reason": "Exactly the same incorrectly nested semicolon/positivity pattern in w35_rho_one_le; replace with the identical direct order lemma. No Bridge compiler result yet."
+    }
+  }
+}
