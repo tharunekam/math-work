@@ -1,0 +1,4 @@
+import W19Erdos592HalfGraph
+#print axioms W19Erdos592HalfGraph.alternative
+#print axioms W19Erdos592HalfGraph.localCountergraph
+#print axioms W19Erdos592HalfGraph.failure_iff

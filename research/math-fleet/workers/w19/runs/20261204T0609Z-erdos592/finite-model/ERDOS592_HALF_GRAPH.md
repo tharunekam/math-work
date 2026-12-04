@@ -1,0 +1,9 @@
+# An induced half-graph in every full suborder of an Erdős 592 countergraph
+
+For every countable ordinal exponent δ, put α = ω^δ. In any well-ordered graph carrier V and any set S of order type at least α, assume that the graph induced on S is triangle-free. W19Erdos592HalfGraph.alternative gives either an independent subset of S of order type exactly α, or an embedding of the induced infinite half-graph into S. Both rows are indexed by the natural numbers, there are no edges inside either row, and a left-row vertex i is adjacent to a right-row vertex j exactly for i≤j. The statement applies in every universe, including δ=0. It requires no countability assumption on the ambient order or on S.
+
+W19Erdos592HalfGraph.localCountergraph characterizes the absence of an independent α inside S. It is equivalent to the presence of an induced half-graph in every T⊆S of order type at least α. The forward proof uses the local dichotomy on each T. Conversely, an independent T of type α cannot contain the edge joining the two index-zero vertices of the half-graph.
+
+W19Erdos592HalfGraph.failure_iff specializes this to the registered problem's exact OrdinalCardinalRamsey α α 3 relation. Its failure is equivalent to the existence of a triangle-free graph on α.ToType with an induced infinite half-graph in every subset of order type α. The base stable ordinal theorem is instantiated and kernel-checked in this module. This reformulation identifies what each counterexample would have to contain; determining all exponents that support such counterexamples remains open.
+
+The three declarations were audited for transitive logical assumptions. The accompanying receipt includes the compiler version, project pins, hash of each direct source dependency, exact commands, exit codes and checker output.

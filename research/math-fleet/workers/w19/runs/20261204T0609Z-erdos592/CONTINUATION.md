@@ -502,6 +502,12 @@ Every countable ω^δ has a tree presentation in which recursion through infinit
 
 The first-limit Schipperus scheduler comparison proves that each finite branch of the original separated-root allocation obeys exactly the phased AC/AB ordering. A complete three-leaf play with a shared split is legal in the unrestricted mixed script and is excluded by every separated-root allocation. It remains to reconstruct the original scheduler and its payoffs across branches.
 
+## A single theorem for every countable exponent
+
+For every countable δ, any triangle-free graph on ω^δ without an infinite half-graph has an independent subset of order type exactly ω^δ. A no-empty ordinal tree represents ω^δ, free ultrafilters label its nodes, and finite compatible pruning grows infinitely many retained children at each chosen branch. The retained leaves are independent and preserve the full ordinal rank. The ordinal Ramsey helper compiles without output and all four axiom audits pass.
+
+`W19Erdos592HalfGraph.alternative` applies to arbitrary well-ordered hosts, with triangle-freeness required only inside the prescribed suborder. `failure_iff` is an exact characterization at the registered, universe-polymorphic Ramsey predicate: failure at ω^δ is equivalent to a triangle-free graph on ω^δ in which every full-type subset contains an induced infinite half-graph. The two sides of that induced graph are independent and its cross edges have exactly the incidence i≤j. This is one genuine infinite pattern, not merely a family of finite witnesses. Universality of that pattern in a particular graph is still undecided for the first open exponent. The separate well-order extraction allows both sides to increase with arbitrary filter-large stage sets under any asymmetric ultrafilter pair.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

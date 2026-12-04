@@ -1,0 +1,4 @@
+import W19WellOrderedHalfGraph
+#print axioms W19WellOrderedHalfGraph.pure_commutes
+#print axioms W19WellOrderedHalfGraph.good_mem
+#print axioms W19WellOrderedHalfGraph.on_regions
