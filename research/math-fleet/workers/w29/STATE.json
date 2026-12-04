@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T20:05:51Z",
+  "updated_at": "2026-12-04T20:10:47Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -865,7 +865,7 @@
         "previous_failed_run": 47413802352
       },
       "arithmetic-specialization": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "72cdc1a87d9b106e67fff2e30888f2da34798da7cdf66f94e37ae0c17c1214ff",
         "requested_helpers": [
           "ProfiniteDomain.ArithmeticSpecialization.exists_nonzero_integer_multiple",
@@ -875,7 +875,13 @@
           "ProfiniteDomain.ArithmeticSpecialization.exists_integer_irreducible_specializations_of_away"
         ],
         "previous_failed_run": 47413580055,
-        "diagnosis": "Prove nonvanishing explicitly, use the pinned polynomial extensionality signature, and align the universe of the two field quantifiers."
+        "diagnosis": "Prove nonvanishing explicitly, use the pinned polynomial extensionality signature, and align the universe of the two field quantifiers.",
+        "run": 47414684443,
+        "source_commit": "f37378b7fb6b0d50c82972580fc1a01af7e7ecc6",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 1,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/arithmetic-specialization/47414684443/summary.json"
       },
       "monic-line-fiber": {
         "status": "VERIFIED",
@@ -899,8 +905,8 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/monic-line-fiber/47413688600/summary.json"
       },
       "number-field-closed-mass": {
-        "status": "REQUESTED",
-        "sha256": "fec4a94b7defa1bb73c9ce5e1830770addc8d17ec07a329d1ea2584266b01670",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "d0cd158fa7fa169ddac2edb5968d2c468fba48ab565d8f2055177a21f0dbec17",
         "requested_helpers": [
           "RiemannJensen.EulerProductBridge.P6B.ZetaNeZero.dedekindZeta_eq_exp_tsum_neg_log",
           "ProfiniteDomain.ArithmeticPole.dedekind_real_residue",
@@ -917,10 +923,11 @@
           "ProfiniteDomain.NumberFieldClosedPointMass.finite_residue_mass_tendsto_zero",
           "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finset",
           "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finite"
-        ]
+        ],
+        "previous_failed_run": 47414684533
       },
       "arithmetic-open-data": {
-        "status": "REQUESTED",
+        "status": "VERIFIED",
         "sha256": "26f493df5ef0e2826b52d7b24949262ae3084c0878d6dc7b1fe57aff4dc802de",
         "requested_helpers": [
           "ProfiniteDomain.Components.exists_common_integral_multiple",
@@ -959,11 +966,17 @@
           "ProfiniteDomain.Decomposition.target_integer_open_int_mul_injective",
           "ProfiniteDomain.Decomposition.target_integer_open_component_charZero",
           "ProfiniteDomain.Decomposition.exists_arithmetic_open_data"
-        ]
+        ],
+        "run": 47414684715,
+        "source_commit": "f37378b7fb6b0d50c82972580fc1a01af7e7ecc6",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 0,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/arithmetic-open-data/47414684715/summary.json"
       },
       "mass-estimates": {
-        "status": "REQUESTED",
-        "sha256": "ac01666c0848e6f9e8a515a362ab83594af20efb5ade767cc5c7ac0385f35dac",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "9b0a24a6361a2de219b723ef71286873a2fb79d284bc0872bc55e3344449e9e0",
         "requested_helpers": [
           "ProfiniteDomain.PrimeIdealMass.primeIdeal_mass_order_one",
           "ProfiniteDomain.MassEstimates.tendsto_normalized_tsum_of_summable_error",
@@ -972,9 +985,38 @@
           "ProfiniteDomain.MassEstimates.bounded_higher_prime_powers",
           "ProfiniteDomain.MassEstimates.summable_arithmetic_error",
           "ProfiniteDomain.MassEstimates.arithmetic_mass_order_one_of_error"
+        ],
+        "previous_failed_run": 47415078319
+      },
+      "pure-transcendental-minpoly": {
+        "status": "REQUESTED",
+        "sha256": "052fb6bb91400a72acdb9f75d8b2c7852d7835e5e65a64655627ce4bce350611",
+        "requested_helpers": [
+          "Polynomial.irreducible_map_fractionRing_mvPolynomial",
+          "Polynomial.irreducible_map_adjoin_of_algebraicIndependent",
+          "Polynomial.minpoly_eq_map_adjoin_of_algebraicIndependent"
+        ]
+      },
+      "coordinate-field": {
+        "status": "REQUESTED",
+        "sha256": "daa9adf6966c5e62bd701733e44b84ae1ee129aa7fcfae81935d159d14e0e212",
+        "requested_helpers": [
+          "ProfiniteDomain.GenericLine.coordinate_field_eq"
+        ]
+      },
+      "integer-spreading": {
+        "status": "REQUESTED",
+        "sha256": "6f77d7f821e6b3892aedacdf8f6a3e9ec03324fbb456ebcac4bebec66400fb29",
+        "requested_helpers": [
+          "ProfiniteDomain.Spreading.integer_generic_image_isUnit",
+          "ProfiniteDomain.Spreading.integerOpenToGeneric",
+          "ProfiniteDomain.Spreading.integerOpenToGeneric_algebraMap",
+          "ProfiniteDomain.Spreading.integerOpenToGeneric_injective",
+          "ProfiniteDomain.Spreading.exists_integer_open_contains_fg_subalgebra",
+          "ProfiniteDomain.Spreading.exists_integer_open_lift_fg_subalgebra"
         ]
       }
     }
   },
-  "next_action": "Verify whole-plane curve bounds and arithmetic component/point bounds; finish the actual principal-open point correspondence, generic-line specialization, and Dedekind prime-ideal Euler connection."
+  "next_action": "Complete the whole-polynomial generic-line bridge and quantitative hypersurface count; verify integer model spreading and assemble uniform arithmetic closed-point mass estimates."
 }

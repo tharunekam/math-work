@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "record_type": "research_diagnostic_and_revision",
+  "problem": "mo-361229",
+  "lane": "number-field-closed-mass",
+  "status": "FINITE_SET_COERCION_REPAIR_PREPARED_UNVERIFIED",
+  "parent_problem_solved": false,
+  "exact_target_acceptance": false,
+  "run": {
+    "id": 47414684533,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47414684533",
+    "job_id": 145327142099,
+    "head_commit": "f37378b7fb6b0d50c82972580fc1a01af7e7ecc6",
+    "artifact_id": 15883621867,
+    "outer_artifact_sha256": "bed644f449a878b760fd73e499b9565339578a65c6582bb2091a8495e9156c68"
+  },
+  "receipt": {
+    "git_blob": "f26ab3d53f3140e81e6c3545f9b7768852ecf300",
+    "sha256": "fac4643672f21aed3600d461bd13a9cb63949f06a3984f43c879fe23704fb2f4",
+    "bytes": 39585,
+    "checksum_entries_verified": 36,
+    "mismatches": [],
+    "log_end_sha256_matches": true
+  },
+  "invocation": {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "512",
+      "--memory",
+      "6g",
+      "--user",
+      "1001:1001",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+      "-v",
+      "/usr:/usr:ro",
+      "-v",
+      "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+      "-v",
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-number-field-closed-mass:/probe:ro",
+      "-v",
+      "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+      "-e",
+      "LANG=C.UTF-8",
+      "-e",
+      "HOME=/tmp",
+      "-e",
+      "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+      "-w",
+      "/home/runner/work/math-work/math-work/formal",
+      "w29-lean-probe-rootfs:local",
+      "lake",
+      "env",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lean",
+      "-j1",
+      "--json",
+      "/probe/probe.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "elapsed_seconds": 15.249,
+    "exit_code": 1,
+    "finished_at": "2026-12-04T20:06:01.799576+00:00",
+    "started_at": "2026-12-04T20:05:46.550138+00:00",
+    "timed_out": false
+  },
+  "errors": [
+    {
+      "line": 823,
+      "column": 2,
+      "text": "Type mismatch: After simplification, term\n  maximal_mass_remove_finset K hS.toFinset\n has type\n  Tendsto (fun t => (tsum fun (p : { p // p ∉ hS.toFinset }) => residueWeight K t ↑p) / Real.log (1 / t)) (𝓝[>] 0) (𝓝 1)\nbut is expected to have type\n  Tendsto (fun t => (tsum fun (p : { p // p ∉ S }) => residueWeight K t ↑p) / Real.log (1 / t)) (𝓝[>] 0) (𝓝 1)"
+    }
+  ],
+  "axiom_reports": [
+    "'RiemannJensen.EulerProductBridge.P6B.ZetaNeZero.dedekindZeta_eq_exp_tsum_neg_log' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.ArithmeticPole.dedekind_real_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.PrimeIdealMass.primeWeight_small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.PrimeIdealMass.primeWeight_square_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.PrimeIdealMass.primeWeight_summable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.PrimeIdealMass.primeSquareMajorant_summable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.PrimeIdealMass.dedekind_real_euler' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.PrimeIdealMass.primeIdeal_mass_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ProfiniteDomain.NumberFieldClosedPointMass.residueWeight_small' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.NumberFieldClosedPointMass.residueWeight_summable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.NumberFieldClosedPointMass.tsum_residueWeight_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_order_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.NumberFieldClosedPointMass.finite_residue_mass_tendsto_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finset' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finite' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+  ],
+  "change": {
+    "before": "  simpa only [Set.Finite.mem_toFinset] using\n    maximal_mass_remove_finset K hS.toFinset",
+    "after": "  rw [← hS.coe_toFinset]\n  exact maximal_mass_remove_finset K hS.toFinset"
+  },
+  "rationale": "All substantive arithmetic statements, including maximal_mass_order_one and maximal_mass_remove_finset, compiled with standard axioms. Only the final Set.Finite wrapper failed: simp does not rewrite the bound subtype's domain through mem_toFinset. Rewrite the set equality (hS.toFinset : Set _) = S explicitly using hS.coe_toFinset, then apply the already checked Finset version. No hypotheses, conclusions, weights or arithmetic argument change.",
+  "pinned_api": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Set/Finite/Basic.lean",
+  "module": {
+    "bytes": 5539,
+    "sha256": "dad9fdcf10c45d423bcb00a3628f52af0a61b7c02ad111b9ce3dda9555607ee2",
+    "git_blob": "8ea5c051db7c18c164af378e0a83482300a9d723"
+  },
+  "probe": {
+    "bytes": 42692,
+    "sha256": "d0cd158fa7fa169ddac2edb5968d2c468fba48ab565d8f2055177a21f0dbec17",
+    "git_blob": "808daa72995fc4ff92a6461ae9847dba23a75691"
+  },
+  "request": {
+    "bytes": 1886,
+    "sha256": "8a43023a474789bb9bcd7f814287b227e3dc0a285bc24dd4094f29751d1dc535",
+    "git_blob": "8c1ca87ccd3b3901082e2ff5993cab6e19a9cdc8"
+  },
+  "verified_dependency": {
+    "probe_blob": "9d9386b63dac69e1bcfe5aa1b3ab598b7d6079b0",
+    "sha256": "2cc5ef50dfec1a3d299b2073a3b87def818b635414d443c9707d0a05f1688253",
+    "run_id": 47412267538,
+    "exact_prefix_preserved": true
+  },
+  "verification": {
+    "compiled": false,
+    "placeholder_or_custom_axiom_tokens": 0,
+    "required_reports": 15,
+    "prior_clean_reports": 14,
+    "not_yet_clean": "ProfiniteDomain.NumberFieldClosedPointMass.maximal_mass_remove_finite"
+  }
+}

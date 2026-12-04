@@ -58,7 +58,6 @@ theorem tendsto_normalized_tsum_of_summable_error {ι : Type*}
   rw [zero_add] at h
   apply h.congr
   intro t
-  dsimp only
   ring
 
 theorem higher_prime_powers_summable (K : Type) [Field K] [NumberField K]

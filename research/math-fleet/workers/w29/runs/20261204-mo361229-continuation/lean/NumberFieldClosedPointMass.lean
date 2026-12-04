@@ -101,7 +101,7 @@ theorem maximal_mass_remove_finite (K : Type) [Field K] [NumberField K]
         residueWeight K t p.1) / Real.log (1 / t))
       (𝓝[>] 0) (𝓝 (1 : ℝ)) := by
   classical
-  simpa only [Set.Finite.mem_toFinset] using
-    maximal_mass_remove_finset K hS.toFinset
+  rw [← hS.coe_toFinset]
+  exact maximal_mass_remove_finset K hS.toFinset
 
 end ProfiniteDomain.NumberFieldClosedPointMass
