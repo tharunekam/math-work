@@ -1,0 +1,33 @@
+function replay(){
+const pc=s=>{let n=0;while(s){s&=s-1;n++}return n},bits=s=>Array.from({length:16},(_,i)=>i).filter(i=>s&(1<<i)),subs=s=>{let a=[];for(let t=s;;t=(t-1)&s){a.push(t);if(!t)return a}},assert=(p,m)=>{if(!p)throw Error(m)},gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;
+class Q{constructor(a,b=1){a=BigInt(a);b=BigInt(b);let g=gcd(a,b);this.a=a/g;this.b=b/g}add(q){return new Q(this.a*q.b+q.a*this.b,this.b*q.b)}sub(q){return new Q(this.a*q.b-q.a*this.b,this.b*q.b)}mul(q){return new Q(this.a*q.a,this.b*q.b)}div(q){return new Q(this.a*q.b,this.b*q.a)}le(q){return this.a*q.b<=q.a*this.b}eq(q){return this.a===q.a&&this.b===q.b}}
+const q=n=>new Q(n),one=q(1),zero=q(0),sum=xs=>xs.reduce((a,b)=>a.add(b),zero),prod=xs=>xs.reduce((a,b)=>a.mul(b),one);
+function integral(qs){let p=[one];for(const t of qs){let a=Array(p.length+1).fill(zero);p.forEach((x,i)=>{a[i]=a[i].add(x);a[i+1]=a[i+1].sub(x.mul(t))});p=a}return sum(p.map((x,i)=>x.div(q(i+1))))}
+let S={graphs:0,primary_maxima:0,thinning_families:0,outcomes:0,strict_gain:0,shared_anchor_edges:0,tight_lifts:0,primary_score_checks:0,critical_witnesses:0,positive_surplus:0,locally_noncritical:0,far_families:0};
+function check(n,edges,forcedI,forcedJ){let N=Array(n).fill(0),all=(1<<n)-1;for(const [u,v] of edges){N[u]|=1<<v;N[v]|=1<<u}
+for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)if(pc(N[u]&N[v])>1)return;
+S.graphs++;const nb=s=>bits(s).reduce((a,v)=>a|N[v],0),ind=s=>!(s&nb(s)),A=Array(1<<n).fill(0);for(let s=1;s<=all;s++){let l=s&-s,v=31-Math.clz32(l),r=s^l;A[s]=Math.max(A[r],1+A[r&~N[v]])}
+const a=A[all],max=subs(all).filter(s=>ind(s)&&pc(s)===a),pos=(I,V=all)=>bits(V&~I).reduce((P,v)=>pc(N[v]&I)===1?P|(N[v]&I):P,0),rho=Math.max(...max.map(I=>pc(pos(I))));
+const witnesses=subs(all).filter(s=>pc(s)===a+1).map(s=>[s,edges.filter(([u,v])=>(s&(1<<u))&&(s&(1<<v)))]).filter(([s,e])=>e.length===1);
+for(const I of forcedI===undefined?max.filter(I=>pc(pos(I))===rho):[forcedI]){assert(max.includes(I),"maximum");let J=forcedJ??pos(I),Z=I^J,j=pc(J),z=pc(Z),U=all&~(J|nb(J)),W=all&~(U|J),primary=J===pos(I)&&j===rho;S.primary_maxima+=primary?1:0;assert(A[U]===z,"residual");
+const roots=bits(J),reps=roots.map(v=>bits(all&~I).find(b=>(N[b]&I)===(1<<v))),rm=reps.reduce((a,v)=>a|(1<<v),0),H=roots.map((v,i)=>roots.filter((u,k)=>N[reps[i]]&(1<<reps[k])));
+let B0=all&~(I|rm),farTest=b=>(N[b]&J)&&(N[b]&Z)&&roots.every((v,i)=>!(N[b]&(1<<v))||!(N[b]&(1<<reps[i])));
+let B1=bits(B0).filter(farTest).reduce((a,b)=>a|(1<<b),0);
+for(const B of new Set([B0,B1])){if(!B)continue;let bs=bits(B),t=Array.from({length:n},(_,i)=>i%2?new Q(2,3):new Q(1,2)),hs=Object.fromEntries(bs.map(b=>[b,prod(bits(N[b]&I).map(v=>t[v]))])),r=bs.map(b=>hs[b]).reduce((a,b)=>a.le(b)?a:b,one).div(q(2));
+let pp=bs.map(b=>{let qs=bits(N[b]&B).map(c=>r.div(prod(bits(N[b]&N[c]&I).map(v=>t[v]))));return r.mul(integral(qs))}),P=sum(pp);
+let gs=roots.map((v,i)=>t[v].mul(prod(bits(N[reps[i]]&B).map(b=>one.sub(N[b]&(1<<v)?r.div(t[v]):r))))),Qv=sum(roots.map((v,i)=>gs[i].mul(integral(H[i].map(u=>t[u])))));
+let ap=zero,aq=zero,ag=roots.map(()=>zero);for(const T of subs(I)){let pt=prod(bits(I).map(v=>T&(1<<v)?t[v]:one.sub(t[v]))),eligible=bs.filter(b=>!(N[b]&I&~T)).reduce((a,b)=>a|(1<<b),0);for(const X of subs(eligible)){let p=pt.mul(prod(bits(eligible).map(b=>X&(1<<b)?r.div(hs[b]):one.sub(r.div(hs[b])))));S.outcomes++;ap=ap.add(p.mul(sum(bits(X).map(b=>new Q(1,1+pc(N[b]&X))))));roots.forEach((v,i)=>{if((T&(1<<v))&&!(N[reps[i]]&X)){ag[i]=ag[i].add(p);aq=aq.add(p.div(q(1+H[i].filter(u=>T&(1<<u)).length)))}})}}
+assert(ap.eq(P)&&aq.eq(Qv)&&ag.every((g,i)=>g.eq(gs[i])),"exact probabilities");let budget=sum(bits(I).map(v=>t[v]));assert(P.add(Qv).le(budget),"joint max");for(const L of subs(J)){if(roots.some((v,i)=>(L&(1<<v))&&H[i].some(u=>L&(1<<u))))continue;assert(P.add(sum(roots.map((v,i)=>L&(1<<v)?gs[i]:zero))).le(budget),"fixed L")}
+roots.forEach((v,i)=>{let union=t[v].mul(one.sub(sum(bits(N[reps[i]]&B).map(b=>N[b]&(1<<v)?r.div(t[v]):r))));assert(union.le(gs[i]),"union");if(!union.eq(gs[i])&&zero.le(union))S.strict_gain++});S.thinning_families++;
+let eB=bs.reduce((a,b)=>a+pc(N[b]&B),0)/2,eta=sum(bs.flatMap(b=>bits(N[b]&B).flatMap(c=>bits(N[b]&N[c]&I).map(v=>r.mul(one.div(t[v]).sub(one)))))).div(q(bs.length));assert(eta.le(one.sub(r)),"eta");assert(q(bs.length).mul(r).div(one.add(r.mul(q(2*eB)).div(q(bs.length))).add(eta)).le(P),"Jensen");S.shared_anchor_edges+=bs.reduce((a,b)=>a+bits(N[b]&B).filter(c=>N[b]&N[c]&I).length,0)/2;
+if(bs.every(farTest)){S.far_families++;let m=bs.length,x=Math.min(...bs.map(b=>pc(N[b]&J))),y=Math.min(...bs.map(b=>pc(N[b]&Z))),d=reps.map(v=>pc(N[v]&B)),D=d.reduce((a,b)=>a+b,0),xj=bs.reduce((a,b)=>a+pc(N[b]&J),0),xz=bs.reduce((a,b)=>a+pc(N[b]&Z),0),tj=bs.reduce((a,b)=>a+pc(N[b]&J&nb(N[b]&B)),0),tz=bs.reduce((a,b)=>a+pc(N[b]&Z&nb(N[b]&B)),0);assert(2*x*eB+D+xj-tj<=m*j&&2*y*eB+xz-tz<=m*z,"density");assert(d.every((v,i)=>x*v+H[i].length<=j-1&&y*v<=z),"rep traces")}
+}
+for(const B of subs(W)){if(!ind(B))continue;let R=nb(B)&J,h=pc(B)-pc(R),V=U&~nb(B);assert(A[V]<=z-h,"surplus");if(A[V]!==z-h)continue;S.tight_lifts++;for(const K of subs(V)){if(!ind(K)||pc(K)!==A[V])continue;let M=(J&~R)|B|K;assert(ind(M)&&pc(M)===a,"lift");if(primary){let L=bits(R).reduce((l,v)=>pc(N[v]&B)===1?l|(N[v]&B):l,0),ell=roots.filter((v,i)=>!(R&(1<<v))&&(N[reps[i]]&(B|K))).length;assert(pc(pos(K,V))+pc(L)<=pc(R)+ell,"primary score");S.primary_score_checks++}}}
+const critical=(V,u,v)=>A[V&~((1<<u)|(1<<v)|N[u]|N[v])]===A[V]-1;for(const [u,v] of edges){let ev=(1<<u)|(1<<v);if((U&ev)!==ev)continue;let ws=witnesses.filter(([F,E])=>E[0][0]===u&&E[0][1]===v);if(!ws.length)continue;let zs=false;for(const [F] of ws){let B=F&W,R=nb(B)&J,h=pc(B)-pc(R),V=U&~nb(B);S.critical_witnesses++;if(h>0)S.positive_surplus++;else zs=true;assert(h>=0&&(F&J)===(J&~R)&&pc(F&U)===z+1-h&&!(F&U&~V)&&A[V]===z-h&&critical(V,u,v),"localization");for(const K of subs(U)){if(!ind(K)||pc(K)!==z)continue;assert(pc(K&nb(B))>=h,"hits");for(const L of subs(B))assert(pc(nb(L)&(R|K))>=pc(L),"Hall")}}assert(zs===critical(U,u,v),"iff");if(!zs)S.locally_noncritical++}
+}}
+for(let n=1;n<=5;n++){let e=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)e.push([i,j]);for(let s=0;s<(1<<e.length);s++)check(n,e.filter((_,i)=>s&(1<<i)))}
+check(6,[[0,1],[1,2],[2,3],[3,4],[4,5]],42,2);
+check(10,[[0,5],[1,6],[2,7],[1,8],[3,8],[2,9],[4,9],[5,8],[5,9],[8,9]],31,7);
+assert(S.positive_surplus>0&&S.strict_gain>0&&S.shared_anchor_edges>0,"coverage");return {status:"PASS",arithmetic:"BigInt rational",scope:"all labeled C4-free graphs of order 1-5 (all primary maxima); two explicit forced examples (not necessarily primary); heterogeneous probabilities",stats:S};
+}
+console.log(JSON.stringify(replay(),null,2));
