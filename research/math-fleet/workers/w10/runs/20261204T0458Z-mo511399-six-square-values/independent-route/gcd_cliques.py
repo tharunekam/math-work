@@ -7,10 +7,10 @@ from pathlib import Path
 def gcd(a,b):
     return F(math.gcd(a.numerator,b.numerator),math.lcm(a.denominator,b.denominator))
 
-def compute(coeffs,points,interval_cap=1000000):
-    roots0=[F(-1,a) for a in coeffs]
+def compute(coeffs,points,interval_cap=1000000,roots=None,minimum=6,affine_only=False):
+    roots0=[F(-1,a) for a in coeffs] if roots is None else list(map(F,roots))
     ans=[]
-    for pole in [None,*roots0]:
+    for pole in ([None] if affine_only else [None,*roots0]):
         if pole is None:
             rs=roots0;xs=points
         else:
@@ -20,13 +20,19 @@ def compute(coeffs,points,interval_cap=1000000):
             roots=[sign*r for r in rs]; spread=max(roots)-min(roots); small=min(roots)
             vals=sorted(sign*x-small for x in xs if sign*x>max(roots))
             neighbors=[set() for _ in vals]
-            for i,u in enumerate(vals):
+            parts=[(v.numerator,v.denominator) for v in vals]
+            for i,(n,d) in enumerate(parts):
                 for j in range(i):
-                    if gcd(u,vals[j])>spread:neighbors[j].add(i)
-            nodecounts=[0]*7;scanned=set();large=[];found={}
+                    m,e=parts[j]
+                    # gcd(n/d,m/e)=gcd(n,m)*gcd(d,e)/(d*e).
+                    # The integer comparison avoids constructing a Fraction per edge.
+                    threshold=d*e*spread.numerator
+                    if math.gcd(n,m)*math.gcd(d,e)*spread.denominator>threshold:
+                        neighbors[j].add(i)
+            nodecounts=[0]*(minimum+1);scanned=set();large=[];found={}
             def walk(choice,front,g):
                 nodecounts[len(choice)]+=1
-                if len(choice)==6:
+                if len(choice)==minimum:
                     if g in scanned:return
                     scanned.add(g)
                     lim=(g/spread).numerator//(g/spread).denominator
@@ -45,9 +51,9 @@ def compute(coeffs,points,interval_cap=1000000):
                             if h>0 and h.denominator==1:
                                 x=h.numerator; value=math.prod(k*x+1 for k in a)
                                 if math.isqrt(value)**2==value:witnesses.append(x)
-                        if len(witnesses)>=6:found[a]=witnesses
+                        if len(witnesses)>=minimum:found[a]=witnesses
                     return
-                if len(front)<6-len(choice):return
+                if len(front)<minimum-len(choice):return
                 for i in front:
                     ng=vals[i] if not choice else gcd(g,vals[i])
                     if ng>spread:walk(choice+[i],{j for j in front if j in neighbors[i]},ng)
