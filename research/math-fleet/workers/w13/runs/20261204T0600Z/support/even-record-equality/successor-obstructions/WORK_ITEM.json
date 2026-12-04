@@ -50,5 +50,16 @@
     "source": "PowerSuccessor.lean",
     "tests": "REPLAY.json",
     "next": "Compile both outstanding successor modules in pinned environment; do not repeat primitive-prime exclusion. Investigate linear-cofactor patterns and arbitrary record coverage."
+  },
+  "linear_gap_eight": {
+    "status": "ACTIVE_WITH_NEW_MATHEMATICAL_RESULT",
+    "support_run_id": "w13-support-gap8-20261204t1212z",
+    "expires_at": "2026-12-04T12:42:00Z",
+    "parent_commit": "08e0a1d26a284581e9c42f1e3134aa9aa99a2f7b",
+    "owner_unchanged": true,
+    "root_solved": false,
+    "claim_release": false,
+    "proof_summary": "For n>36888 with W|n, ShiftPass(n), and n≡8 mod16, the paired divisor bound at shifts 8 and 24 rules out n≡8 mod32 (32|n-8, 2τ(32)=12>10) and n≡24 mod64 (192|n-24, 2τ(192)=28>26). Thus n≡56 mod64. In fact for n>82968, n-8=16p, n-24=96q with p,q coprime to their known factors and prime, p=6q+1, using coprimality/repeated factor bounds: τ(32)=6, τ(192)=14, τ(288)=18; 3τ(16)=15>10 and 3τ(96)=36>26. All squared divisor thresholds fit. These hold without assuming gap 8 is the first attaining record. The local gap-8 branch remains admissible: for j positive let d_j=2^v2(j+8)*oddpart(j). For every j, 2τ(d_j)≤j+2, strict if j>8. Proof: if j not 8 times an odd integer, d_j|j and use 2τ(j)≤j+2 (strict j>6). If j=8u, u odd, write h=v2(u+1), then τ(d_j)=(h+4)τ(u). u=1 gives 10 at j=8; u=3 gives 24 at j=24; u≥5,h≤4 use τ(u)≤(u−1)/2, giving 2τ(d_j)≤8(u−1); h≥5 use τ(u)≤2√u and (h+4)^2≤4(2^h−1)≤4u to give 2τ(d_j)≤8u. The inequality on h follows at h=5 and induction. For any fixed modulus L, enlarge it to include W and 2^5, choose n≡−8 mod its 2-part and n≡0 mod odd part. Dirichlet on p=(n−8)/16 gives infinitely many exact equality indices n−8=16p with τ=10 and no paired-sieve earlier tie or violation at any shift, since gcd(n−j,L)|d_j. For fixed J≥8, choose higher modulus exponents so vℓ(n−j) exactly matches d_j for every ℓ in the modulus, and include all primes ≤J and divisors of d_j. The J integer linear cofactor forms (n−j)/d_j are admissible (none vanish mod primes dividing modulus; at most J roots for other primes >J). Under Dickson, simultaneous prime values give actual finite prefix budgets and strict earlier score comparisons for 8<j≤J, not a full root or global strict record.",
+    "next": "Save detailed proof, exact arithmetic replay and standalone Lean draft for necessary mod64 and prime-cofactor constraints."
   }
 }
