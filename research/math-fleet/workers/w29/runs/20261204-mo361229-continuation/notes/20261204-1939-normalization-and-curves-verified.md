@@ -1,0 +1,5 @@
+# Integer normalization and elementary curve inputs verified
+
+Three sealed research runs have now passed the independent complete-manifest audit and pinned Lean 4.33.1 compilation. Integer normalization: 47409659973, 14 requested reports, zero warnings. Primitive minimal-polynomial geometric integrality: 47409560943, five requested reports, zero warnings. Elementary plane-curve estimates: 47409560930, four requested reports, 27 style/deprecation warnings. Every report uses only propext, Classical.choice, and Quot.sound; each compiler exits zero with empty stderr.
+
+The normalization proof constructs one actual nonzero integer open and proves the unconditional uniform local dimension result. The geometric integrality proof and curve estimates supply genuine inputs to the generic-line count. The whole-plane estimate, actual principal-open point correspondence, component mass asymptotics, and arithmetic Euler-product connection remain in progress. No proof of the full registered MO-361229 statement has yet been claimed or submitted.

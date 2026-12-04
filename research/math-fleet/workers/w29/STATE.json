@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T19:34:10Z",
+  "updated_at": "2026-12-04T19:39:45Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -609,39 +609,51 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/integer-open-height/47396743319/summary.json"
       },
       "integer-normalization": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "825711cac156914ecc260d4ef015cba010ec2b0a8f19ae123a233bd6e42f93ec",
         "requested_helpers": [
+          "ProfiniteDomain.Components.dilateCoordinates",
           "ProfiniteDomain.Components.exists_common_integral_multiple",
+          "ProfiniteDomain.Components.exists_integer_open_normalization",
+          "ProfiniteDomain.Components.exists_integer_open_normalization_of_generic",
           "ProfiniteDomain.Components.exists_integral_multiple_generators",
+          "ProfiniteDomain.Components.exists_lifted_generic_normalization",
+          "ProfiniteDomain.Components.exists_one_integral_open",
+          "ProfiniteDomain.Components.exists_uniform_integer_open_dimension",
+          "ProfiniteDomain.Components.exists_uniform_integer_open_dimension_of_generic",
+          "ProfiniteDomain.Components.height_maximal_integer_away",
+          "ProfiniteDomain.Components.height_maximal_mvPolynomial_of_base",
           "ProfiniteDomain.Components.integral_image_of_unit_multiple",
           "ProfiniteDomain.Components.integral_on_one_open_of_generator_multiples",
-          "ProfiniteDomain.Components.exists_one_integral_open",
-          "ProfiniteDomain.Components.dilateCoordinates",
-          "ProfiniteDomain.Components.exists_lifted_generic_normalization",
-          "ProfiniteDomain.Components.height_maximal_mvPolynomial_of_base",
-          "ProfiniteDomain.Components.height_maximal_integer_away",
-          "ProfiniteDomain.Components.localDimension_eq_global_of_integer_open_normalization",
-          "ProfiniteDomain.Components.exists_integer_open_normalization_of_generic",
-          "ProfiniteDomain.Components.exists_uniform_integer_open_dimension_of_generic",
-          "ProfiniteDomain.Components.exists_integer_open_normalization",
-          "ProfiniteDomain.Components.exists_uniform_integer_open_dimension"
+          "ProfiniteDomain.Components.localDimension_eq_global_of_integer_open_normalization"
         ],
         "source_file": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/lean/IntegerOpenNormalization.lean",
         "previous_failed_run": 47407500983,
-        "diagnosis": "Use the exact away-localization unit theorem with an explicit base-ring element; clean compiler-reported Prop-context instance warnings."
+        "diagnosis": "Use the exact away-localization unit theorem with an explicit base-ring element; clean compiler-reported Prop-context instance warnings.",
+        "run": 47409659973,
+        "source_commit": "9999242d07128b9496e675b7ac1418eafe768c3c",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 0,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/integer-normalization/47409659973/summary.json"
       },
       "elementary-curves": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "83a863b5bcfaf5fd49129b763f690156afe17c222f3ab6090753cc31db24c0fa",
         "requested_helpers": [
           "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
+          "MvPolynomial.exists_monic_normalization",
           "Polynomial.Bivariate.exists_card_ge_of_monic",
-          "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
-          "MvPolynomial.exists_monic_normalization"
+          "Polynomial.Bivariate.exists_card_le_add_mul_sqrt"
         ],
         "previous_failed_run": 47407501200,
-        "diagnosis": "Fix finite-rank kernel inference with explicit scalar, domain, and codomain; qualify the scalar-power lemma."
+        "diagnosis": "Fix finite-rank kernel inference with explicit scalar, domain, and codomain; qualify the scalar-power lemma.",
+        "run": 47409560930,
+        "source_commit": "26f29960e8b442b6e590b23cab21d839960b11f6",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 27,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/elementary-curves/47409560930/summary.json"
       },
       "generic-line-counting": {
         "status": "VERIFIED",
@@ -690,19 +702,25 @@
         "diagnosis": "Repair pinned-toolchain tactic indices, parser attributes, explicit linear-map types, and bounded elaboration limits."
       },
       "minpoly-geometric": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "6e1af4d49774853767267c96f103158f15975d259d8159a31775a114f36b3cc4",
         "requested_helpers": [
-          "Stacks.GeometricallyReduced.SeparableBaseChange.isReduced_tensorProduct_of_isSeparable",
-          "Stacks.GeometricallyReduced.TestFields.isReduced_tensorProduct_fractionRing_mvPolynomial",
           "Polynomial.aeval_equivMvPolynomial_eq_zero_iff",
           "Polynomial.irreducible_map_equivMvPolynomial_minpoly",
-          "Polynomial.isDomain_tensorProduct_algebraicClosure_of_separable_root"
+          "Polynomial.isDomain_tensorProduct_algebraicClosure_of_separable_root",
+          "Stacks.GeometricallyReduced.SeparableBaseChange.isReduced_tensorProduct_of_isSeparable",
+          "Stacks.GeometricallyReduced.TestFields.isReduced_tensorProduct_fractionRing_mvPolynomial"
         ],
         "previous_failed_run": 47405870660,
-        "diagnosis": "Use the explicit multiplicative equivalence and prove domain from prime nilradical plus reducedness."
+        "diagnosis": "Use the explicit multiplicative equivalence and prove domain from prime nilradical plus reducedness.",
+        "run": 47409560943,
+        "source_commit": "26f29960e8b442b6e590b23cab21d839960b11f6",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 0,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/minpoly-geometric/47409560943/summary.json"
       }
     }
   },
-  "next_action": "Finish integer normalization and the checked elementary-curve/geometric inputs; connect the exact incidence and Dedekind logarithmic pole helpers to actual finite-field and arithmetic component counts."
+  "next_action": "Verify whole-plane curve bounds and arithmetic component/point bounds; finish the actual principal-open point correspondence, generic-line specialization, and Dedekind prime-ideal Euler connection."
 }
