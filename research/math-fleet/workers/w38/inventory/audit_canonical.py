@@ -81,6 +81,16 @@ try:
             records = data
         elif isinstance(data, dict) and isinstance(data.get("problems"), list):
             records = data["problems"]
+        elif isinstance(data, dict) and isinstance(data.get("rows"), list):
+            sources = data.get("sources", [])
+            records = []
+            for row in data["rows"]:
+                if not isinstance(row, list) or len(row) < 6 or not isinstance(row[0], str):
+                    raise RuntimeError("Unexpected packed catalog row: " + catalog_path)
+                source_label = sources[row[2]] if isinstance(row[2], int) and 0 <= row[2] < len(sources) else None
+                records.append({"id": row[0], "title": row[1], "source": source_label,
+                                "fields": row[3], "statement": row[4], "ref": row[5],
+                                "packed_row": row, "catalog_path": catalog_path})
         elif isinstance(data, dict):
             records = [dict(value, id=key) if isinstance(value, dict)
                        else {"id": key, "value": value} for key, value in data.items()]
@@ -102,8 +112,24 @@ try:
     hashes["noncanonical_catalog.json"] = write("noncanonical_catalog.json", noncanonical_catalog)
     hashes["noncanonical_uncontributed_catalog.json"] = write(
         "noncanonical_uncontributed_catalog.json", uncontributed_catalog)
-    # Batch materialize only statement blobs; proofs remain unmaterialized.
-    run(["git", "-c", "core.hooksPath=/dev/null", "checkout", "HEAD", "--", "statements"], SOURCE)
+    write("CATALOG_RECEIPT.json", {
+        "status": "CATALOG_COMPLETE", "recorded_at": datetime.now(timezone.utc).isoformat(),
+        "source_workflow_commit": os.environ["GITHUB_SHA"], "upstream_commit": commit,
+        "upstream_proofs_tree": proof_tree, "catalog_blobs": catalog_blobs,
+        "canonical_proof_count": len(ids), "catalog_records": len(by_id),
+        "noncanonical_uncontributed": len(uncontributed_catalog), "output_sha256": dict(hashes),
+        "scope": "Candidate filter only. Live status, claims and PR overlap still require review."})
+    # Materialize exact candidate statement files, not the much larger reduction tree.
+    patterns = []
+    for value in missing.values():
+        relative = Path(value["file"])
+        if relative.is_absolute() or ".." in relative.parts or relative.parts[0] != "statements":
+            raise RuntimeError("Unsafe statement path in metadata")
+        patterns.append("/" + relative.as_posix())
+    run(["git", "sparse-checkout", "init", "--no-cone"], SOURCE)
+    sparse = SOURCE / ".git" / "info" / "sparse-checkout"
+    sparse.write_text("\n".join(sorted(set(patterns))) + "\n")
+    run(["git", "-c", "core.hooksPath=/dev/null", "checkout", "--detach", "--force", "HEAD"], SOURCE)
     statement_sources = {}
     for key, value in missing.items():
         relative = Path(value["file"])
