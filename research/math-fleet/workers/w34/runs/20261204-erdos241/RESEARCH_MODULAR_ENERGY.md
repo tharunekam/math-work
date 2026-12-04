@@ -30,7 +30,7 @@ Equality is attained by taking every f_r=ρ_rγ_L for a scalar minimizing probab
 
 First take L=1. With Fourier transform γ̂(ξ)=∫exp(−2πiξx)dγ(x), scalar energy is ∫|γ̂|⁴. Probability measures on [0,1] are weakly compact. Their Fourier transforms converge pointwise under weak convergence, so Fatou makes the energy lower semicontinuous. Since the uniform measure has finite energy, a finite-energy minimizer γ exists with energy c_*.
 
-For any nonnegative measure ν of mass b and finite scalar energy, differentiating the energy of (1−t)γ+tν/b at t=0+ gives
+For any nonnegative measure ν supported on [0,1], of mass b and finite scalar energy, differentiating the energy of (1−t)γ+tν/b at t=0+ gives
 
 T_γ(ν):=Re∫|γ̂|² γ̂ overline(ν̂) ≥ b c_*.
 
@@ -120,7 +120,7 @@ Thus Q may vary with N and A as long as Qm/N→0. No assumption that m³/N is bo
 
 ## 5. Fixed profiles and occupancy consequence
 
-For fixed Q, suppose m_j³/N_j→Λ>0 and residue proportions converge to ρ along a sequence of B3 sets. Then (G) gives
+For fixed Q, suppose N_j→∞, m_j³/N_j→Λ>0, and residue proportions converge to ρ along a sequence of B3 sets. These hypotheses imply m_j→∞ and Qm_j/N_j→0. Then (G) gives
 
 Λ Q E₄(ρ)≤2/c_*.
 
