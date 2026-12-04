@@ -14,26 +14,46 @@ def witness(cap):
     visits[0] = 1
     # Subtracting the first entry preserves all equalities and only lowers entries.
     # Thus fixing the first entry to zero preserves feasibility.
-    def extend(prefix, singles, pairs, triples):
+    def extend(prefix, pair_values, triples):
         depth = len(prefix)
         visits[depth] += 1
         if depth == len(cap):
             return prefix
-        for x in range(prefix[-1] + 1, cap[depth] + 1):
-            with_one = pairs << x
-            with_two = singles << (2 * x)
-            if triples & (with_one | with_two) or with_one & with_two:
+        # For x > max(prefix), collisions involving one new x versus zero
+        # forbid differences 3A - 2A. Collisions involving two versus zero
+        # forbid x when 2x belongs to 3A - A. A collision between one and
+        # two copies is covered by the first test after padding with 0 in A.
+        # Three copies exceed every other sum.
+        forbidden = 0
+        for pair in pair_values:
+            forbidden |= triples >> pair
+        stop = cap[depth] + 1
+        if stop <= prefix[-1] + 1:
+            return None
+        candidates = ((1 << stop) - (1 << (prefix[-1] + 1))) & ~forbidden
+        if candidates <= 0:
+            return None
+        twice_forbidden = 0
+        for a in prefix:
+            twice_forbidden |= triples >> a
+        while candidates:
+            bit = candidates & -candidates
+            candidates ^= bit
+            x = bit.bit_length() - 1
+            if (twice_forbidden >> (2 * x)) & 1:
                 continue
-            # 3*x strictly exceeds the three other layers. Inside a layer,
-            # collisions have already been excluded by the old B3 property.
-            found = extend(prefix + (x,), singles | (1 << x),
-                           pairs | (singles << x) | (1 << (2 * x)),
-                           triples | with_one | with_two | (1 << (3 * x)))
+            new_pairs = tuple(x + a for a in prefix) + (2 * x,)
+            new_triples = triples | (1 << (3 * x))
+            for pair in pair_values:
+                new_triples |= 1 << (pair + x)
+            for a in prefix:
+                new_triples |= 1 << (2 * x + a)
+            found = extend(prefix + (x,), pair_values + new_pairs, new_triples)
             if found is not None:
                 return found
         return None
 
-    return extend((0,), 1, 1, 1), visits
+    return extend((0,), (0,), 1), visits
 
 
 def certify(depth):

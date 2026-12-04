@@ -21,13 +21,18 @@ Integer positive_integer(std::string_view text) {
 
 struct Enumerator {
     std::vector<int> budget, prefix;
-    std::vector<bool> occupied;
+    std::vector<unsigned char> occupied;
     std::vector<Integer> counts;
+    bool first_witness = false;
+    std::vector<int> answer;
 
     void visit() {
         const std::size_t depth = prefix.size();
         ++counts[depth];
-        if (depth == budget.size()) return;
+        if (depth == budget.size()) {
+            if (first_witness) answer = prefix;
+            return;
+        }
         const int first = prefix.empty() ? 0 : prefix.back() + 1;
         const int last = prefix.empty() ? 0 : budget[depth];
         std::vector<int> fresh;
@@ -48,6 +53,7 @@ struct Enumerator {
                 }
             }
             if (!collision) visit();
+            if (!answer.empty()) return;
             for (int sum : fresh) occupied[sum] = false;
             prefix.pop_back();
         }
@@ -56,21 +62,30 @@ struct Enumerator {
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 4) throw std::invalid_argument("usage: verify_deadlines depth numerator denominator");
+        if (argc != 4 && (argc != 5 || std::string_view(argv[4]) != "--witness"))
+            throw std::invalid_argument("usage: verify_deadlines depth numerator denominator [--witness]");
         const auto n = positive_integer(argv[1]);
         const auto num = positive_integer(argv[2]);
         const auto den = positive_integer(argv[3]);
         Enumerator search;
+        search.first_witness = argc == 5;
         for (Integer j = 1; j <= n; ++j) {
             // Use wide arithmetic and reject budgets outside the native index range.
-            const auto value = (static_cast<__uint128_t>(num) * j * j * j - 1) / den;
-            if (value > 715827881 || j > 100000)
-                throw std::out_of_range("budget or recursion depth exceeds index range");
+            const auto value = (static_cast<__uint128_t>(num) * j * j * j - (search.first_witness ? 0 : 1)) / den;
+            if (value > 715827881)
+                throw std::out_of_range("triple sums exceed the supported index range");
             search.budget.push_back(static_cast<int>(value));
         }
         search.occupied.resize(3*search.budget.back()+1);
         search.counts.resize(n+1);
         search.visit();
+        if (search.first_witness) {
+            if (search.answer.empty()) std::cout << "none";
+            for (std::size_t i = 0; i < search.answer.size(); ++i)
+                std::cout << (i ? " " : "") << search.answer[i];
+            std::cout << '\n';
+            return 0;
+        }
         for (std::size_t i = 0; i < search.counts.size(); ++i)
             std::cout << (i ? " " : "") << search.counts[i];
         std::cout << '\n';
