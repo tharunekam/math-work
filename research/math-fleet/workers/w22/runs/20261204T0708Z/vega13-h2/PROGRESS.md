@@ -55,3 +55,11 @@ The exact region tree for complement case0 is still incomplete. Hundreds of rati
 The lossless archive `search-checkpoints/cell00-partial-audited-564-leaves.tar.xz` includes an immutable independently audited tree, all 564 original exact rational leaf certificates, 105 exact linear closures, eight explicit pending regions, and the search/verifier code. The archive and manifest digests are recorded. This is a partial search checkpoint, not a completed case or H2 proof. Later running search may have additional leaves beyond this immutable snapshot.
 
 The 32-cell outer partition was also independently checked against all 28 exact graph edges. Its pair ordering differs from the crown-template indexing; the recorded mapping is [0,4,1,2,3].
+
+## Completed exact rational complement case 0
+
+For all five core-pair weights at most 11/50, the exact tree has 1,883 exhaustive linear splits, 1,612 mixed polynomial certificate leaves, 272 linear contradiction leaves, and no pending branches. The independent verifier expands the endpoint energy from the actual 28 graph edges and checks every rational identity, strict implication, and path context. Final tree SHA256: `f4e72b66e75c05f080fb7dddae8167b6f9ecd2a1a8c6f822f507aa20f8e73380`. The complete evidence archive, including all original exact leaf data and verification scripts, is split losslessly into the seven files recorded in the manifest.
+
+`support/CertificateTree.lean` independently establishes soundness of the generic binary tree, weak/strict linear contexts, exact Farkas closure, and leaf-checker composition. This generic Lean theorem has not yet been instantiated on the whole case0 tree. The full H2 still has one unresolved solver, and no submission is asserted.
+
+The reference compact checker passed eight nonidentical certificate fixtures with only `propext`; the batch took 84.61 seconds. A faster sound evaluator and smaller structural covers are being developed so the final proof meets both the checker timeout and source size cap.
