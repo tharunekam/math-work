@@ -1,6 +1,6 @@
 {
-  "recorded_at": "2026-12-04T08:07:08.287099+00:00",
-  "checkpoint_commit": "63b8a9c466d9c29ec134a9d571e08f5a999dd440",
+  "recorded_at": "2026-12-04T08:09:30.335951+00:00",
+  "checkpoint_commit": "2c6f99224f765f95c2954a3a777cc2ab6e46f163",
   "root_problem": "Erdos647.erdos_647",
   "full_root_proved": false,
   "official_root_checker_acceptance": false,
@@ -259,7 +259,22 @@
       ],
       "checked_source_commit": null,
       "notes": "Necessary prime cofactor for each nonzero surviving residue; prior wheel explicit and residue zero left open. Independently source-reviewed."
+    },
+    {
+      "source": "analysis/Mod29BranchLimit.lean",
+      "source_sha256": "2c11b15b35a0fa81a3210503f8e1e2270edfbca0c5400dfbf90f7dceca3d6206",
+      "receipt": "analysis/Mod29BranchLimit.receipt.json",
+      "receipt_sha256": "df57b71c3706eaf57b0d62a5c05ce933724207fd10636d5c040f34b79ea893cb",
+      "exit_status": 0,
+      "audited_declarations": [
+        "W13Mod29Limit.card_divisors_le_twice_cutoff",
+        "W13Mod29Limit.eight_card_le_self_of_large",
+        "W13Mod29Limit.eight_card_le_budget_of_mod29",
+        "W13Mod29Limit.four_card_adjoined_le_budget"
+      ],
+      "checked_source_commit": null,
+      "notes": "A limit on the specified adjoining-prime margin, not an exclusion of an endpoint or the root. The independently reviewed receipt binds the checked source hash."
     }
   ],
-  "checkpoint_note": "Previous durable checkpoint contains the first 14 modules. This commit adds the fifteenth verified module."
+  "checkpoint_note": "Previous durable checkpoint contains the first 15 modules. This commit adds the modulo-29 margin limitation."
 }
