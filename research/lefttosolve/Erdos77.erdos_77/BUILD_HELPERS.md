@@ -17,10 +17,11 @@ For the combined research stack, use these module names and source files:
 | `MixedMoments` | `MixedMoments.Checkpoint1.lean` | `MixedPins` |
 | `ExtensionPatterns` | `ExtensionPatterns.lean` | `Support` |
 | `PatternCover` | `PatternCover.lean` | None |
+| `SaturationCensus` | `SaturationCensus.lean` | `ExtensionPatterns`, `PatternCover` |
 
 `CriticalCoverIntegrated` preserves the complete proof body from `CriticalCover.Checkpoint1`; only the local imports change. It permits later consumers to combine critical-graph coverage with mixed-pin results without duplicate declarations. The original standalone checkpoint remains independently valid.
 
-MixedMoments, ExtensionPatterns, and PatternCover now have fresh successful receipts. SaturationCensus, which imports ExtensionPatterns and PatternCover, is still awaiting its integration gate. Consult current STATE before using a later artifact. A clean development diagnostic log alone is not a final verification receipt.
+MixedMoments, ExtensionPatterns, and PatternCover now have fresh successful receipts. The SaturationCensus integration gate passed as well; its receipt records both exact dependencies. Consult current STATE before using a later artifact. A clean development diagnostic log alone is not a final verification receipt.
 
 ## Rebuild procedure
 
@@ -36,6 +37,7 @@ lean -j1 -DwarningAsError=true --json -o MixedPins.olean MixedPins.lean
 lean -j1 -DwarningAsError=true --json -o MixedMoments.olean MixedMoments.lean
 lean -j1 -DwarningAsError=true --json -o ExtensionPatterns.olean ExtensionPatterns.lean
 lean -j1 -DwarningAsError=true --json -o PatternCover.olean PatternCover.lean
+lean -j1 -DwarningAsError=true --json -o SaturationCensus.olean SaturationCensus.lean
 ```
 
 Use the pinned compiler path explicitly if `lean` on PATH is not that compiler. Preserve the complete stdout, stderr, command, working directory, source hashes, dependency source/olean hashes, actual repository revisions, and exit code. Each source contains axiom audits. Successful current artifacts use only `propext`, `Classical.choice`, and `Quot.sound`.
