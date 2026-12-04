@@ -99,7 +99,9 @@ theorem representation (a : ℝ) (ha : 0 < a) (z : ℂ) (large : (family (k+1) (
   have ih := oldIff U G r₀ k b p hp hr v hw hx
   by_cases h : best (small k univ b) (fun r j => (v j).2 r) (fun j => (v j).1) p
   · obtain ⟨q,hq⟩ := uniq (small k univ b) ⟨p,hp⟩
-    have hs : uniqueBest (small k univ b) (fun r j => (v j).2 r) (fun j => (v j).1) p := hq.2 p h ▸ hq
+    have hs : uniqueBest (small k univ b) (fun r j => (v j).2 r) (fun j => (v j).1) p := by
+      rw [hq.2 p h]
+      exact hq
     obtain ⟨s,ht⟩ := uniq (family (k+1) univ) large
     have pe := (WastlundGhostPhysicalSelector.physical U G r₀ k b p hp hr v hw hx hs s ht).1
     have ca := changeCount U G r₀ k b p hp hr v hw hx (fun c i => ties c i.val) hs s ht

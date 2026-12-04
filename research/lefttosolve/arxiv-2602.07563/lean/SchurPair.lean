@@ -33,9 +33,9 @@ theorem lift {a b : ℝ} (hsep : |b| < |a|) {u v w : ℂ}
   have ha : 0 < ‖u‖ := norm_pos_iff.mpr h.1
   have hb : ‖(b:ℂ)*(w*v)‖ < ‖(a:ℂ)*u‖ := by
     calc
-      _ = |b|*‖w*v‖ := by rw [norm_mul,Complex.norm_real,Real.norm_eq_abs]
-      _ ≤ |b|*‖u‖ := mul_le_mul_of_nonneg_left hv (abs_nonneg b)
-      _ < |a|*‖u‖ := mul_lt_mul_of_pos_right hsep ha
+      _ = |b| * ‖w*v‖ := by rw [norm_mul,Complex.norm_real,Real.norm_eq_abs]
+      _ ≤ |b| * ‖u‖ := mul_le_mul_of_nonneg_left hv (abs_nonneg b)
+      _ < |a| * ‖u‖ := mul_lt_mul_of_pos_right hsep ha
       _ = _ := by rw [norm_mul,Complex.norm_real,Real.norm_eq_abs]
   have hn : 0 ≤ Complex.normSq u - Complex.normSq (w*v) := by
     rw [← Complex.sq_norm,← Complex.sq_norm]
