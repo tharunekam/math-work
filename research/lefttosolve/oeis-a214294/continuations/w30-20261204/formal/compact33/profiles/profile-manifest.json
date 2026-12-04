@@ -981,6 +981,20 @@
       "control": "BandDecode",
       "audit": "AuditBandDecode",
       "diagnostic_heartbeats": 150000
+    },
+    "lower-band-control": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerBand"
+      ],
+      "control": "LowerBandControl",
+      "audit": "AuditLowerBand",
+      "physical_rows": 17,
+      "real_width": 1,
+      "positive_output_count": 48,
+      "negative_removed_word": true
     }
   },
   "files": {
@@ -1579,6 +1593,18 @@
     "AuditBandDecode.lean": {
       "bytes": 169,
       "sha256": "5181fd52f0b3fdc733ab944a50f447b3f05734b62c844626fa2e23d8e181dae8"
+    },
+    "LowerBand.lean": {
+      "bytes": 5398,
+      "sha256": "269fbc8c07b4fd57dbddb31ccf3d1f847563c669853645bad71269a5503e0e85"
+    },
+    "LowerBandControl.lean": {
+      "bytes": 1770,
+      "sha256": "16147b99960967aa7e67f203f50675639e65b7435af0c9f9fb4ab3977bc40613"
+    },
+    "AuditLowerBand.lean": {
+      "bytes": 293,
+      "sha256": "d9f5a7efd2ac54b660a66e5ebf4f5caf1a15e19e808463c76da351511aa5280b"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"

@@ -9,14 +9,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: a214294-isolated-modules-w30
+  group: a214294-isolated-lower-band-w30
   cancel-in-progress: false
 jobs:
   profile:
     strategy:
       fail-fast: false
       matrix:
-        profile: [diagonal-local, upper-chart, upper-seam, upper-envelope, upper-spill, upper-history, upper-stage, upper-band-chart, upper-band-run, upper-band-product, upper-band-decode]
+        profile: [lower-band-control]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:
