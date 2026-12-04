@@ -4,21 +4,20 @@
   "repository": "tharunekam/math-work",
   "research_branch": "research/math-fleet/w04",
   "control_branch": "math-fleet-control",
-  "updated_at": "2026-12-04T04:13:40Z",
-  "status": "active_complete_target_acceptance_followthrough",
+  "updated_at": "2026-12-04T09:02:48.299Z",
+  "status": "canonical_acceptance_evidence_reconciled_registry_pending",
   "active_run": {
     "worker": "w04",
-    "expires_at": "2026-12-04T04:58:58Z",
-    "heartbeat_at": "2026-12-04T03:28:58Z",
-    "run_id": "w04-824b47c30bbe-20261204-existing-support",
-    "started_at": "2026-12-04T01:58:44.392000Z",
+    "expires_at": "2026-12-04T10:28:47.231000Z",
+    "heartbeat_at": "2026-12-04T08:58:47.231000Z",
+    "run_id": "w04-20261204T0858Z-acceptance-reconciliation",
+    "started_at": "2026-12-04T08:58:47.231000Z",
     "target": null,
-    "worker_generation": 13,
-    "claim_commit": "9335e5551f7c044cca2c40a1821e7775618fce8b",
-    "heartbeat_commit": "cd753ac9adfaf9d850290b8d67d83e8d2074525e"
+    "worker_generation": 14,
+    "claim_commit": "8dfce4cb20efa6599214435b1da5ad45e3bbf678"
   },
   "active_target": "oeis-a354457",
-  "current_run_path": "research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion",
+  "current_run_path": "research/math-fleet/workers/w04/runs/20261204T0858Z-acceptance-reconciliation",
   "external_claim_held": false,
   "site_claim_status": {
     "lease": null,
@@ -34,15 +33,15 @@
     "operations_claim_commit": "66352c945fc40122b5ae20e8442e1c6dc057feab",
     "full_root_proof_official_checked": true,
     "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
-    "upstream_acceptance_confirmed": false,
+    "upstream_acceptance_confirmed": true,
     "receipt": "https://lefttosolve.com/r/11279",
-    "current_workflow": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47201400557",
-    "note": "Continue exact existing submission. Prior run deferred proof phase at its safe-start deadline; foreign PR160638 missing-head diagnostic is nonblocking.",
+    "current_workflow": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47265590548",
+    "note": "Complete root theorem has authenticated upstream per-file acceptance plus exact canonical source hash and landing. Do not resubmit. Registry completion remains pending guarded original planner.",
     "last_canonical_observation": {
-      "head": "e71a538816b5f576445138973219135e8f292812",
-      "observed_at": "2026-12-04T03:23:23Z",
-      "proof_path_present": false,
-      "all_six_jobs_active": true
+      "head": "8126da9271f0e6aa5089621a7f04cd63d39fe755",
+      "proof_path_present": true,
+      "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+      "observed_at": "2026-12-04T09:02:48.299Z"
     },
     "complementary_support": {
       "owner": "w09",
@@ -80,7 +79,16 @@
         "live_ownership_guard": true,
         "full_root_solved": false
       }
-    }
+    },
+    "canonical_landing": "8126da9271f0e6aa5089621a7f04cd63d39fe755",
+    "canonical_blob": "80a4d90af59ad8d9528c8d3a8bbd742e8f89d6d3",
+    "upstream_checker_job": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47265590548/job/144821117763",
+    "upstream_per_file_verdict": {
+      "line": 458,
+      "text": "2026-12-04T06:08:23.4774108Z 06:07:07 proofs/oeis-a354457.lean (receipt 11279): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+    },
+    "acceptance_evidence_path": "research/math-fleet/workers/w04/runs/20261204T0858Z-acceptance-reconciliation/ACCEPTANCE_EVIDENCE.json",
+    "operations_registry_phase": "submitted_at_revision_491"
   },
   "latest_candidate": {
     "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H2.R1.H3",
@@ -131,7 +139,7 @@
     "candidate_compiler_started": true,
     "official_checked": true
   },
-  "previous_state_ref": "https://github.com/tharunekam/math-work/blob/745514c07494cead8e61ed6b258d2305570d2020/research/math-fleet/workers/w04/STATE.json",
+  "previous_state_ref": "https://github.com/tharunekam/math-work/blob/5306a3172d560364108050eb303eb961c36b486b/research/math-fleet/workers/w04/STATE.json",
   "prior_work": [
     {
       "target": "Green14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4",
@@ -331,7 +339,7 @@
     ],
     "note": "The publisher should re-filter before any retry. No other worker's branch was changed."
   },
-  "next_action": "Retrieve the guarded C181 sweep; independently check any complete cap, assemble48real bases and the exact original Lean theorem, then use the unmodified official checker. Continue original A354457 receipt through canonical acceptance.",
+  "next_action": "Record A354457 and MO264127 H1 completion using original operations planner and valid target claim; canonical acceptance already established, do not resubmit. Follow existing Erdős1052 H3 receipt14866 without duplicate submission; preserve parker-spec attribution and foreign holds. MO316208 remains partial.",
   "publication_route": {
     "status": "existing_signed_submission_queued",
     "receipt": {
@@ -1178,5 +1186,130 @@
       "assembler": "independent static-gate corrections pending",
       "original_theorem_solved": false
     }
+  },
+  "acceptance_reconciliation_0858": {
+    "evidence_path": "research/math-fleet/workers/w04/runs/20261204T0858Z-acceptance-reconciliation/ACCEPTANCE_EVIDENCE.json",
+    "entries": [
+      {
+        "target": "oeis-a354457",
+        "scope": "complete registered root theorem",
+        "receipt": 11279,
+        "receipt_url": "https://lefttosolve.com/r/11279",
+        "receipt_entry_hash": "1f9986769cd537924aeb090367993c1200dbd991eb9ffb148a0c90c7021e0ed3",
+        "canonical_path": "proofs/oeis-a354457.lean",
+        "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+        "git_blob": "80a4d90af59ad8d9528c8d3a8bbd742e8f89d6d3",
+        "canonical_landing": "8126da9271f0e6aa5089621a7f04cd63d39fe755",
+        "landing_receipt_line": "Receipt: 11279 proofs/oeis-a354457.lean tharunekam 1f9986769cd537924aeb090367993c1200dbd991eb9ffb148a0c90c7021e0ed3",
+        "authenticated_upstream_per_file_verdict": {
+          "line": 458,
+          "text": "2026-12-04T06:08:23.4774108Z 06:07:07 proofs/oeis-a354457.lean (receipt 11279): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+        },
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_archive": "research/math-fleet/workers/w04/runs/20261204T0858Z-acceptance-reconciliation/sources/oeis-a354457.lean",
+        "legacy_stage": "official_checked",
+        "canonical_acceptance_confirmed": true
+      },
+      {
+        "target": "mo-264127.R1.H1",
+        "scope": "registered intermediate H1 theorem",
+        "receipt": 11275,
+        "receipt_url": "https://lefttosolve.com/r/11275",
+        "receipt_entry_hash": "eff5fbc5008e92dafe30917a7605e0193f7f1d987b1d3a92c893ba740f239a12",
+        "canonical_path": "proofs/mo-264127.R1.H1.lean",
+        "proof_sha256": "030fcf9aae327e46a98344865d7e9f1573eb6b0e29af94d2f7e7658dcfff94b3",
+        "git_blob": "03813a7e57ea39e0c745d9d8083b89512ff460fb",
+        "canonical_landing": "8126da9271f0e6aa5089621a7f04cd63d39fe755",
+        "landing_receipt_line": "Receipt: 11275 proofs/mo-264127.R1.H1.lean tharunekam eff5fbc5008e92dafe30917a7605e0193f7f1d987b1d3a92c893ba740f239a12",
+        "authenticated_upstream_per_file_verdict": {
+          "line": 454,
+          "text": "2026-12-04T06:08:23.4766715Z 06:07:07 proofs/mo-264127.R1.H1.lean (receipt 11275): accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+        },
+        "allowed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_archive": "research/math-fleet/workers/w04/runs/20261204T0858Z-acceptance-reconciliation/sources/mo-264127.R1.H1.lean",
+        "legacy_stage": "accepted",
+        "canonical_acceptance_confirmed": true
+      }
+    ],
+    "prior_state": {
+      "status": "active_complete_target_acceptance_followthrough",
+      "active_run": {
+        "worker": "w04",
+        "expires_at": "2026-12-04T04:58:58Z",
+        "heartbeat_at": "2026-12-04T03:28:58Z",
+        "run_id": "w04-824b47c30bbe-20261204-existing-support",
+        "started_at": "2026-12-04T01:58:44.392000Z",
+        "target": null,
+        "worker_generation": 13,
+        "claim_commit": "9335e5551f7c044cca2c40a1821e7775618fce8b",
+        "heartbeat_commit": "cd753ac9adfaf9d850290b8d67d83e8d2074525e"
+      },
+      "active_target": "oeis-a354457",
+      "current_run_path": "research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion",
+      "current_work": {
+        "exact_target": "oeis-a354457",
+        "operations_generation": 1,
+        "operations_claim_commit": "66352c945fc40122b5ae20e8442e1c6dc057feab",
+        "full_root_proof_official_checked": true,
+        "proof_sha256": "106cf757b7eff9a44d105d68a708219547b0e5067b909ae761a8c7e5d4a6866d",
+        "upstream_acceptance_confirmed": false,
+        "receipt": "https://lefttosolve.com/r/11279",
+        "current_workflow": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47201400557",
+        "note": "Continue exact existing submission. Prior run deferred proof phase at its safe-start deadline; foreign PR160638 missing-head diagnostic is nonblocking.",
+        "last_canonical_observation": {
+          "head": "e71a538816b5f576445138973219135e8f292812",
+          "observed_at": "2026-12-04T03:23:23Z",
+          "proof_path_present": false,
+          "all_six_jobs_active": true
+        },
+        "complementary_support": {
+          "owner": "w09",
+          "target": "mo316208",
+          "issue": "https://github.com/tharunekam/math-work/issues/70",
+          "path": "research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/CONSTRUCTIVE_UPDATE_0328.md",
+          "scope": "C181 translated-P cap with separate/joint neutral groups and floating high sink; actual full cap pending",
+          "full_target_closed": false,
+          "finite_prefix": {
+            "interval": [
+              8,
+              257
+            ],
+            "new_arithmetic_verified_interval": [
+              129,
+              257
+            ],
+            "independent_replay": true,
+            "kernel_status": "accepted by pinned Lean4.33.1",
+            "root_complete": false,
+            "source_sha256": "c481fead4c0456f2860e1f51eb4fbbcf2b6e43ee4047e93da7f42493b6d9c1b7",
+            "receipt_sha256": "92252919d5ab4ad8b54eff6abf5a66243b003615cbc951cab2738fd2eb0f1d09",
+            "independent_accepted_review_sha256": "2ea48609ce58444c10bcc887afc109f8bc388b0508fda52bd6ae3d35b9ec597f",
+            "combined_owner_guard_pending": true
+          },
+          "native_search": {
+            "scope": "C181/P source143 mobile-sink full-cap feasibility",
+            "status": "request_prepared",
+            "center_groups": 8,
+            "total_centers": 40,
+            "seconds_each": 900,
+            "source_sha256": "b8ec10ea3a0d7a9e15a2af8bd3214adf3f9190a6352557262aabc7d81bcdd1c5",
+            "automata_sha256": "8b8cf3a7b02d77c86842b00fa78762c6f1c86b54e08dc67962803a09864068b6",
+            "queue_path": "research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/native-center-sweep-0354/SEARCH_QUEUE.json",
+            "live_ownership_guard": true,
+            "full_root_solved": false
+          }
+        }
+      }
+    },
+    "official_target_registry_updated": false,
+    "operations_registry_updated": false
   }
 }
