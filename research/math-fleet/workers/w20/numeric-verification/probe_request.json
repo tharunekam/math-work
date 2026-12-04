@@ -12,46 +12,40 @@
     "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36"
   },
   "exact_target_import_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
-  "source_sha256": "a3deb79b4f0d1d40f083b9031b3f696ccdaaf79e7dfc3846331d09312344409d",
+  "source_sha256": "f8b87b0c4517103a2bb08d43b776109a645ea6186855eb9008ca9841e739fe0f",
   "inspect_target_inventory": false,
-  "purpose": "Research-only kernel benchmark: first the 512-divisor leaf, then full no281/no383 search with fuel30. Uses the unchanged checked DP; not exact upstream target acceptance.",
+  "purpose": "Kernel benchmarks: compile fast and separable definitions, check 512-divisor separable leaf, and check an intrinsic separable exception through fast DP; research only.",
   "helper_sources": [
     {
-      "file": "certificate/CertificateCore.lean",
+      "path": "certificate/CertificateCore.lean",
       "bytes": 2617,
       "sha256": "506619af661a30832036e41d74438ce93beaa27ddb156a235390564ee1065cd9"
     },
     {
-      "file": "certificate/CertificateEngine.lean",
+      "path": "certificate/CertificateEngine.lean",
       "bytes": 11574,
       "sha256": "1a558ac10f2fd73a6c0fa718cf0d644a6cee5ac64fabde93b0c0dc935554e2a9"
     },
     {
-      "file": "certificate/CertificateBounds.lean",
+      "path": "certificate/CertificateBounds.lean",
       "bytes": 6665,
       "sha256": "501c952ef8c78a152913951ef223b4ec1683c0368cc586c7f814d238c00c36f4"
     },
     {
-      "file": "mathematics/LeanCompositeOracle.lean",
+      "path": "certificate/CertificateBoundsFast.lean",
+      "bytes": 5972,
+      "sha256": "a0b796bf638d8e227cb1d7f645160809b8b04101d9e176f1a2f389274c5468e7"
+    },
+    {
+      "path": "certificate/CertificateSeparable.lean",
+      "bytes": 6606,
+      "sha256": "07d48cf62b774bd2eca92d469cfafbb91090f3c397c61dd85a7e6492387bd263"
+    },
+    {
+      "path": "mathematics/LeanCompositeOracle.lean",
       "bytes": 3987,
       "sha256": "effdd7e2fa2759bc8fbd33f67e95d4f49cebd4447d268fac9ebf149b553b330b"
-    },
-    {
-      "file": "certificate/CertificateBenchWorst.lean",
-      "bytes": 563,
-      "sha256": "55f168a5470a047e726336b267b821d59a1e7293919e85725665d7de713cd162"
-    },
-    {
-      "file": "certificate/CertificateBenchNo383.lean",
-      "bytes": 432,
-      "sha256": "a49189c4a620497dc8d54f0a742f98978dcf65ccbd9ac86351d32c6f1c7dde5c"
     }
   ],
-  "requested_helper_axiom_reports": [
-    "FleetCertificate.close_sound",
-    "FleetCertificate.potentialChecks_sound",
-    "W20CompositeOracle.isComposite_sound",
-    "FleetCertificate.benchmark_leaf512",
-    "FleetCertificate.benchmark_no383_search"
-  ]
+  "requested_helper_axiom_reports": []
 }

@@ -1,5 +1,10 @@
 import Mathlib
 
+/- Numeric4: isolated separable and fast-DP per-leaf kernel checks.
+This is an arithmetic benchmark, not the target theorem. -/
+
+/- Component: certificate/CertificateCore.lean -/
+
 namespace FleetCertificate
 
 /-- Numeric state carried by the finite certificate.  The semantic predicate
@@ -70,6 +75,9 @@ theorem close_sound
 
 end FleetCertificate
 
+#print axioms FleetCertificate.close_sound
+
+/- Component: certificate/CertificateEngine.lean -/
 
 /- Requires CertificateCore.lean earlier in the combined research/submission
    source. Every evaluator below is ordinary Lean code; no native proof axiom,
@@ -340,6 +348,11 @@ theorem choice_valid_facts (s : State) (c : Choice) (h : choiceValid s c = true)
 
 end FleetCertificate
 
+#print axioms FleetCertificate.divisorList_complete
+
+#print axioms FleetCertificate.choice_valid_facts
+
+/- Component: certificate/CertificateBounds.lean -/
 
 /- Requires CertificateCore and CertificateEngine earlier in the combined
    source. The arithmetic checks below are executable, but their mathematical
@@ -496,6 +509,300 @@ def with281Initial : State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
 
 end FleetCertificate
 
+#print axioms FleetCertificate.potentialChecks_sound
+
+/- Component: certificate/CertificateBoundsFast.lean -/
+
+/- UNCOMPILED ALTERNATIVE. Requires CertificateCore, CertificateEngine and
+CertificateBounds earlier in the compilation unit. Existing sources are unchanged.
+All code is ordinary functional Lean. The fast validator implies the original
+potentialChecks predicate, so its mathematical soundness interface is preserved. -/
+
+namespace FleetCertificate
+
+/-- Proposed prime tokens consumed by d. Correctness of their product is checked
+by the validator; membership in the original token list is proved once below. -/
+def costTokens : ℕ → List ℕ → List ℕ
+  | _, [] => []
+  | d, p :: ps =>
+      if 1 < p ∧ d % p = 0 then p :: costTokens (d / p) ps
+      else costTokens d ps
+
+theorem costTokens_mem (d : ℕ) (ps : List ℕ) {q : ℕ}
+    (member : q ∈ costTokens d ps) : q ∈ ps := by
+  induction ps generalizing d with
+  | nil => simpa only [costTokens] using member
+  | cons p ps ih =>
+      by_cases hit : 1 < p ∧ d % p = 0
+      · have cases : q = p ∨ q ∈ costTokens (d / p) ps := by
+          simpa only [costTokens, if_pos hit, List.mem_cons] using member
+        rcases cases with rfl | tail
+        · exact List.mem_cons_self
+        · exact List.mem_cons_of_mem p (ih (d / p) tail)
+      · have tail : q ∈ costTokens d ps := by
+          simpa only [costTokens, if_neg hit] using member
+        exact List.mem_cons_of_mem p (ih d tail)
+
+/-- Repeated subproducts are harmless and avoid a quadratic deduplication pass. -/
+def subdivisorList (ps : List ℕ) (e : ℕ) : List ℕ := divisorList (costTokens e ps)
+
+theorem subdivisorList_complete (ps : List ℕ) (e : ℕ)
+    (primes : ∀ p ∈ ps, p.Prime)
+    (product : (costTokens e ps).prod = e) {d : ℕ} (divisor : d ∣ e) :
+    d ∈ subdivisorList ps e := by
+  have selected_prime : ∀ p ∈ costTokens e ps, p.Prime := by
+    intro p hp
+    exact primes p (costTokens_mem e ps hp)
+  have selected_divisor : d ∣ (costTokens e ps).prod := by
+    simpa only [product] using divisor
+  exact divisorList_complete (costTokens e ps) selected_prime selected_divisor
+
+private theorem list_all_true_of_forall {α : Type*} (f : α → Bool) (xs : List α)
+    (h : ∀ x ∈ xs, f x = true) : xs.all f = true := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+      have head : f x = true := h x List.mem_cons_self
+      have tail : xs.all f = true :=
+        ih (fun y hy => h y (List.mem_cons_of_mem x hy))
+      simpa only [List.all_cons, head, tail]
+
+/-- Validate only genuine sub-divisor transitions. A wrong extraction product
+causes rejection before any shorter transition list can be trusted. -/
+def potentialChecksFast (ps ds : List ℕ) (C B : ℕ → ℕ) : Bool :=
+  ds.all (fun e =>
+    decide ((costTokens e ps).prod = e) &&
+      (decide (scale ≤ B e) &&
+        (subdivisorList ps e).all (fun d =>
+          decide (1 < d → C d * B (e / d) ≤ scale * B e))))
+
+theorem potentialChecksFast_implies (ps ds : List ℕ) (C B : ℕ → ℕ)
+    (primes : ∀ p ∈ ps, p.Prime)
+    (h : potentialChecksFast ps ds C B = true) : potentialChecks ds C B = true := by
+  unfold potentialChecks
+  apply list_all_true_of_forall
+  intro e he
+  have row := all_true_of_mem _ _ h he
+  have parts : decide ((costTokens e ps).prod = e) = true ∧
+      (decide (scale ≤ B e) = true ∧
+        (subdivisorList ps e).all (fun d =>
+          decide (1 < d → C d * B (e / d) ≤ scale * B e)) = true) := by
+    simpa only [Bool.and_eq_true] using row
+  have product : (costTokens e ps).prod = e := of_decide_eq_true parts.1
+  have transitions : ds.all (fun d =>
+      decide (1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e)) = true := by
+    apply list_all_true_of_forall
+    intro d _
+    apply decide_eq_true
+    intro hd
+    have member := subdivisorList_complete ps e primes product hd.2
+    have entry := all_true_of_mem _ _ parts.2.2 member
+    have implication : 1 < d → C d * B (e / d) ≤ scale * B e :=
+      of_decide_eq_true entry
+    exact implication hd.1
+  simpa only [parts.2.1, transitions]
+
+theorem potentialChecksFast_sound (D : ℕ) (ps ds : List ℕ) (C B : ℕ → ℕ)
+    (primes : ∀ p ∈ ps, p.Prime)
+    (complete : ∀ e : ℕ, e ∣ D → e ∈ ds)
+    (h : potentialChecksFast ps ds C B = true) :
+    (∀ e : ℕ, e ∣ D → scale ≤ B e) ∧
+    (∀ e : ℕ, e ∣ D → ∀ d : ℕ, 1 < d → d ∣ e →
+      C d * B (e / d) ≤ scale * B e) :=
+  potentialChecks_sound D ds C B complete
+    (potentialChecksFast_implies ps ds C B primes h)
+
+/-- A producer over only sub-divisors; duplicate entries do not change maxima. -/
+def nextPotentialFast (ps : List ℕ) (C : ℕ → ℕ)
+    (prior : List (ℕ × ℕ)) (e : ℕ) : ℕ :=
+  (subdivisorList ps e).foldl (fun B d => if 1 < d then
+    max B (ceilDiv (C d * lookup (e / d) prior) scale) else B) scale
+
+def makePotentialsFast (ps ds : List ℕ) (C : ℕ → ℕ) : List (ℕ × ℕ) :=
+  ds.foldl (fun prior e => (e, nextPotentialFast ps C prior e) :: prior) []
+
+def makeBoundsFast (composite : ℕ → Bool) (s : State) : BoundsPacket :=
+  let ds := sortedDivisors s
+  let prices := makePrices composite s ds
+  let potentials := makePotentialsFast s.tokens ds (fun d => lookup d prices)
+  let pure := roundedPure composite s.lower
+  { divisors := ds
+    prices := prices
+    potentials := potentials
+    pure := pure
+    combined := ceilDiv (lookup s.budget potentials * pure) scale }
+
+def leafOKFast (composite : ℕ → Bool) (s : State) : Bool :=
+  let p := makeBoundsFast composite s
+  smallPureCheck composite &&
+    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
+    potentialChecksFast s.tokens p.divisors
+      (fun d => lookup d p.prices) (fun e => lookup e p.potentials) &&
+    purePriceChecks composite s.lower &&
+    decide (p.combined * s.needDen < scale * s.needNum)
+
+def searchFast (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
+  close (leafOKFast composite) (children composite) fuel s
+
+end FleetCertificate
+
+#print axioms FleetCertificate.costTokens_mem
+
+#print axioms FleetCertificate.potentialChecksFast_implies
+
+#print axioms FleetCertificate.potentialChecksFast_sound
+
+/- Component: certificate/CertificateSeparable.lean -/
+
+/- UNCOMPILED EXECUTABLE ALTERNATIVE.
+Requires CertificateCore, CertificateEngine, CertificateBounds and the costTokens
+utility from CertificateBoundsFast. All proposal code is ordinary structural
+recursion over lists and integer arithmetic. A separate cover checker validates
+all divisor rows before the resulting cap can accept a leaf. This file does not
+claim mathematical leaf soundness until SeparableTokenBound is connected. -/
+
+namespace FleetCertificate
+
+/-- Structural insertion and sorting are used only to propose weights. No
+    property of the ordering is trusted by the independent cover checker. -/
+def proposalInsert {α : Type} (before : α → α → Bool) (x : α) : List α → List α
+  | [] => [x]
+  | y :: ys => if before x y then x :: y :: ys else y :: proposalInsert before x ys
+
+def proposalSort {α : Type} (before : α → α → Bool) : List α → List α
+  | [] => []
+  | x :: xs => proposalInsert before x (proposalSort before xs)
+
+structure SeparableRow where
+  divisor : ℕ
+  factors : List ℕ
+  price : ℕ
+  deriving Repr
+
+/-- Each row caches the consumed token list and its existing rounded price. -/
+def separableRows (ps ds : List ℕ) (prices : List (ℕ × ℕ)) : List SeparableRow :=
+  (ds.filter (fun d => decide (1 < d))).map
+    (fun d => ⟨d, costTokens d ps, lookup d prices⟩)
+
+/-- Smaller total-token-count / consumed-count is preferred. Ties prefer a
+    larger current increment and then the smaller prime, matching the integer
+    audit's ascending prime-index rule. All comparisons are cross-multiplied. -/
+def preferSeparableToken (ps rs : List ℕ) (weights : List (ℕ × ℕ))
+    (candidate incumbent : ℕ) : Bool :=
+  let left := ps.count candidate * rs.count incumbent
+  let right := ps.count incumbent * rs.count candidate
+  decide (left < right ∨ (left = right ∧
+    (lookup incumbent weights < lookup candidate weights ∨
+      (lookup incumbent weights = lookup candidate weights ∧ candidate < incumbent))))
+
+def chooseSeparableToken (ps rs : List ℕ) (weights : List (ℕ × ℕ)) : ℕ :=
+  rs.foldl (fun incumbent candidate =>
+    if preferSeparableToken ps rs weights candidate incumbent then candidate else incumbent)
+    (rs.headD 0)
+
+def increaseSeparableWeight (q increment : ℕ) (weights : List (ℕ × ℕ)) :
+    List (ℕ × ℕ) :=
+  weights.map (fun entry =>
+    if entry.1 = q then (entry.1, entry.2 + increment) else entry)
+
+def greedySeparableStep (ps : List ℕ) (weights : List (ℕ × ℕ))
+    (row : SeparableRow) : List (ℕ × ℕ) :=
+  let covered := (row.factors.map (fun q => lookup q weights)).sum
+  let deficit := row.price - scale - covered
+  if deficit = 0 then weights else
+    let q := chooseSeparableToken ps row.factors weights
+    let increment := ceilDiv deficit (row.factors.count q)
+    increaseSeparableWeight q increment weights
+
+/-- The initial singleton weights and each subsequent increment are proposals.
+    A malformed proposal merely fails separableChecks; it cannot weaken them. -/
+def greedySeparableWeights (ps ds : List ℕ) (prices : List (ℕ × ℕ)) :
+    List (ℕ × ℕ) :=
+  let keys := proposalSort (fun a b : ℕ => decide (a ≤ b)) ps.eraseDups
+  let initial := keys.map (fun q => (q, lookup q prices - scale))
+  let rows := proposalSort (fun a b : SeparableRow => decide (a.divisor ≤ b.divisor))
+    (separableRows ps ds prices)
+  rows.foldl (greedySeparableStep ps) initial
+
+/-- Check each consumed token product and additive coverage. Multiplicative
+    coverage follows from the generic nonnegative product-versus-sum lemma. -/
+def separableChecks (ps ds : List ℕ) (C W : ℕ → ℕ) : Bool :=
+  ds.all (fun d => if 1 < d then
+    decide ((costTokens d ps).prod = d ∧
+      C d ≤ scale + ((costTokens d ps).map W).sum)
+    else true)
+
+theorem separableChecks_sound (ps ds : List ℕ) (C W : ℕ → ℕ)
+    (checked : separableChecks ps ds C W = true)
+    (d : ℕ) (member : d ∈ ds) (large : 1 < d) :
+    (costTokens d ps).prod = d ∧
+      C d ≤ scale + ((costTokens d ps).map W).sum := by
+  have entry := all_true_of_mem _ _ checked member
+  have decision : decide ((costTokens d ps).prod = d ∧
+      C d ≤ scale + ((costTokens d ps).map W).sum) = true := by
+    simpa only [if_pos large] using entry
+  exact of_decide_eq_true decision
+
+/-- Rounded product of the token weights, counting repeated prime tokens. -/
+def roundedSeparable (ps : List ℕ) (W : ℕ → ℕ) : ℕ :=
+  ps.foldl (fun B q => ceilDiv (B * (scale + W q)) scale) scale
+
+structure SeparablePacket where
+  divisors : List ℕ
+  prices : List (ℕ × ℕ)
+  weights : List (ℕ × ℕ)
+  nonpure : ℕ
+  pure : ℕ
+  combined : ℕ
+  deriving Repr
+
+def makeSeparableBounds (composite : ℕ → Bool) (s : State) : SeparablePacket :=
+  let ds := sortedDivisors s
+  let prices := makePrices composite s ds
+  let weights := greedySeparableWeights s.tokens ds prices
+  let nonpure := roundedSeparable s.tokens (fun q => lookup q weights)
+  let pure := roundedPure composite s.lower
+  { divisors := ds
+    prices := prices
+    weights := weights
+    nonpure := nonpure
+    pure := pure
+    combined := ceilDiv (nonpure * pure) scale }
+
+def leafOKSeparable (composite : ℕ → Bool) (s : State) : Bool :=
+  let p := makeSeparableBounds composite s
+  smallPureCheck composite &&
+    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
+    separableChecks s.tokens p.divisors
+      (fun d => lookup d p.prices) (fun q => lookup q p.weights) &&
+    purePriceChecks composite s.lower &&
+    decide (p.combined * s.needDen < scale * s.needNum)
+
+/-- Attempt the cheap token bound first; retain the original checked DP as the
+    fallback for states where separable weights are intrinsically too coarse. -/
+def leafOKTiered (composite : ℕ → Bool) (s : State) : Bool :=
+  leafOKSeparable composite s || leafOK composite s
+
+def searchTiered (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
+  close (leafOKTiered composite) (children composite) fuel s
+
+theorem leafOKTiered_sound_of (Bad : State → Prop) (composite : ℕ → Bool)
+    (separable_sound : ∀ s, leafOKSeparable composite s = true → ¬ Bad s)
+    (ordinary_sound : ∀ s, leafOK composite s = true → ¬ Bad s)
+    (s : State) (accepted : leafOKTiered composite s = true) : ¬ Bad s := by
+  have cases : leafOKSeparable composite s = true ∨ leafOK composite s = true := by
+    simpa only [leafOKTiered, Bool.or_eq_true] using accepted
+  rcases cases with hit | fallback
+  · exact separable_sound s hit
+  · exact ordinary_sound s fallback
+
+end FleetCertificate
+
+#print axioms FleetCertificate.separableChecks_sound
+
+#print axioms FleetCertificate.leafOKTiered_sound_of
+
+/- Component: mathematics/LeanCompositeOracle.lean -/
 
 /-! UNCOMPILED DRAFT. Sound composite screening for the force383 certificate.
 The bounded binary exponentiation uses structural recursion on64, so kernel
@@ -594,43 +901,46 @@ theorem isComposite_sound {n : ℕ} (h : isComposite n = true) : ¬ n.Prime := b
 
 end W20CompositeOracle
 
-
-#print axioms FleetCertificate.close_sound
-#print axioms FleetCertificate.potentialChecks_sound
 #print axioms W20CompositeOracle.isComposite_sound
-
-/- Separate heavy kernel benchmark: a nine-token leaf with 512 divisor states.
-   Append after the oracle and all three certificate files. -/
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
 
 namespace FleetCertificate
 
-def benchmarkLeaf512 : State :=
+def numeric4Leaf512 : State :=
   ⟨[127, 8191, 786431, 2031103, 536866807, 588775423, 2147477503,
     2147483647, 77294501887], 220, 77294501888⟩
 
-theorem benchmark_leaf512 : leafOK W20CompositeOracle.isComposite benchmarkLeaf512 = true := by
-  decide +kernel
+/-- Actual no383 path [431,751,991,6143,8191,16381,131071].
+    This leaf has a certified intrinsic separable obstruction in the research
+    audit, so it exercises the checked DP fallback rather than only the easy tier. -/
+def numeric4Exception128 : State :=
+  ⟨[131071, 16381, 6143, 991, 751, 431, 127], 82, 131072⟩
 
-#print axioms benchmark_leaf512
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numeric4_separable_leaf512 :
+    leafOKSeparable W20CompositeOracle.isComposite numeric4Leaf512 = true := by
+  decide +kernel
+#print axioms numeric4_separable_leaf512
+
+/-- Reuse the kernel-checked first tier; no second expensive evaluation is needed. -/
+theorem numeric4_tiered_leaf512 :
+    leafOKTiered W20CompositeOracle.isComposite numeric4Leaf512 = true := by
+  rw [leafOKTiered, numeric4_separable_leaf512]
+  rfl
+#print axioms numeric4_tiered_leaf512
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numeric4_separable_exception :
+    leafOKSeparable W20CompositeOracle.isComposite numeric4Exception128 = false := by
+  decide +kernel
+#print axioms numeric4_separable_exception
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem numeric4_fast_exception :
+    leafOKFast W20CompositeOracle.isComposite numeric4Exception128 = true := by
+  decide +kernel
+#print axioms numeric4_fast_exception
 
 end FleetCertificate
-
-
-/- Research kernel benchmark for the complete recorded no281/no383 branch.
-   This is numeric search acceptance, not the upstream target theorem. -/
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-
-namespace FleetCertificate
-
-theorem benchmark_no383_search :
-    search W20CompositeOracle.isComposite 30 no383Initial = true := by
-  decide +kernel
-
-#print axioms benchmark_no383_search
-
-end FleetCertificate
-
-
