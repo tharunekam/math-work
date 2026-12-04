@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.FiniteStability
 
 namespace ProfiniteDomain.Components
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 /-- Rational normalization with lifted coordinates descends to one integer open. -/
 theorem exists_integer_open_normalization_of_generic (A B : Type)
     [CommRing A] [CommRing B] [Algebra.FiniteType ℤ A]
@@ -28,9 +31,10 @@ theorem exists_integer_open_normalization_of_generic (A B : Type)
   letI : Algebra C C' := MvPolynomial.algebraMvPolynomial
   have hcomm : (algebraMap A B).comp h.toRingHom =
       g.toRingHom.comp (algebraMap C C') := by
-    ext i
-    · simp
-    · simpa only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
+    apply MvPolynomial.ringHom_ext'
+    · exact Subsingleton.elim _ _
+    · intro i
+      simpa only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
         h, MvPolynomial.aeval_X, MvPolynomial.algebraMap_def, MvPolynomial.map_X] using hx i
   have hh : Function.Injective h := by
     intro p q hpq
