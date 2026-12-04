@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:23:04Z",
+  "updated_at": "2026-12-04T08:27:10Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -154,8 +154,8 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "Unrestricted geometric sparsity: investigate configuration forcing, counterexamples, and stability under removing exceptional points",
-    "Assess the exact applicability and limitations of Cartesian-product incidence estimates in the perpendicular-lines model"
+    "Kernel-check the finite stress and exact projective closure underlying the local theorem",
+    "Unrestricted geometry: test whether witness reuse enforces a robust local incidence pattern, using existing finite-field, private-witness and dual-count obstructions"
   ],
   "prose_results": [
     {
@@ -201,6 +201,17 @@
       "independent_checks": [
         "cubic-radial-second-order.md",
         "convex-order-and-linearization.md"
+      ]
+    },
+    {
+      "file": "cubic-local-rigidity.md",
+      "result": "For every fixed k≥5 there is a neighborhood of the ordered unit arc u_j=(1,j/k)/sqrt(1+(j/k)^2) in which every realization of all increasing sum-zero triples by unit circles uses one common center. This is an exact nearby-configuration theorem with no differentiability assumption on paths.",
+      "basis": "An irreducible split would yield normalized auxiliary collinearity residuals; twelve constraints locally force the thirteenth, and the thirteen-row stress has strictly positive residual for all grid spacings by a fifth divided difference.",
+      "scope": "Ordinary mathematical proof, not a complete Lean proof of local rigidity. Does not imply this pattern occurs in an arbitrary dense configuration or yield a uniform-in-k neighborhood.",
+      "verification": [
+        "check-cubic-jet-stress.py",
+        "check-cubic-projective-circuit.py",
+        "cubic-projective-circuit-check.json"
       ]
     }
   ],

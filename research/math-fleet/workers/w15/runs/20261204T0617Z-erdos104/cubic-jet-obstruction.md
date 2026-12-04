@@ -52,3 +52,5 @@ There is also an all-sufficiently-large-k version. Use the central eleven consec
 with nonzero leading coefficient. This finite Taylor expansion proves the same nonvanishing for all sufficiently large k. It does not impose a uniform lower bound on the unscaled residual.
 
 Neither conclusion implies local rigidity to every order. Angular motion on other scales, paths whose center splitting starts at later order, different contact patterns, or configurations not close to this common circle are not controlled. The full unrestricted little-o theorem remains open.
+
+**Subsequent result.** The jet obstruction alone did not control later-order splitting. The additional exact projective incidence dependency and sequence normalization in cubic-local-rigidity.md now exclude *all* nearby distinct-center configurations of this specific labeled pattern for each fixed k≥5. This still does not imply unrestricted sparsity.
