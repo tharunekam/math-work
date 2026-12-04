@@ -91,7 +91,7 @@ theorem cut_mass {P : Finset ℕ} {m L V : ℕ} {X : List ℕ}
     · intro hsmall
       apply List.mem_filter.mpr
       refine ⟨root_mem C st hq hx hsrc hsmall, ?_⟩
-      simp only [O, closed_filter C st h3, Nat.mod_eq_zero_of_dvd hd, beq_self_eq_true, Bool.and_self]
+      simp [O, closed_filter C st h3, Nat.mod_eq_zero_of_dvd hd]
     · intro hlarge
       have hb : β q ≤ SevenModThreePotential.weight q := min_le_right _ _
       rw [SevenModThreePotential.weight_eq_three_of_dvd hd] at hb
@@ -126,6 +126,105 @@ theorem cut_mass {P : Finset ℕ} {m L V : ℕ} {X : List ℕ}
       have hs := (List.mem_filter.mp (List.mem_toFinset.mp hq)).1
       exact one_le ((by decide : 2 ≤ 5).trans (hxs q hs))
 
+
+/-- Conservative upper abundance at a checked cutoff. -/
+def upperMass (X : List ℕ) (L V : ℕ) : ℚ :=
+  (1 + 1/(2 : ℚ)^256) * (2188/2187) * ((succProd X : ℚ)/X.prod) * remaining X L V
+
+def sharpOk (X : List ℕ) (L V : ℕ) : Bool :=
+  decide (5 ≤ L ∧ L ≤ V ∧ upperMass X L V < 2)
+
+theorem sharp_kill {m L V : ℕ} {P : Finset ℕ} {X : List ℕ} (C : Ctx P m)
+    (st : St P X [3] L) (h : sharpOk X L V = true) : False := by
+  classical
+  obtain ⟨hL, hV, hlt⟩ := of_decide_eq_true h
+  have hmass := cut_mass C st hL hV
+  have hXP : ∀ x ∈ X, 0 < x := fun x hx => (C.hP x (st.1 x hx)).1.pos
+  have hfil : P.filter (fun p => p ∈ X) = X.toFinset := by
+    ext p
+    rw [Finset.mem_filter,List.mem_toFinset]
+    exact ⟨fun hh => hh.2, fun hh => ⟨st.1 p hh,hh⟩⟩
+  have hprod := Finset.prod_filter_mul_prod_filter_not P (fun p => p ∈ X) (fun p => 1+1/(p:ℚ))
+  rw [hfil, List.prod_toFinset _ st.2.1, weight_list X hXP] at hprod
+  have hbal := balance_q C
+  rw [← hprod] at hbal
+  have hm : 1+1/(2:ℚ)^m ≤ 1+1/(2:ℚ)^256 := add_le_add_right
+    (one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ (by norm_num) C.hm)) _
+  have hbound : (1 + 1/(2:ℚ)^m) * (2188/2187) *
+      (((succProd X : ℚ)/X.prod) * ∏ p ∈ P.filter (fun p => p ∉ X), (1+1/(p:ℚ))) ≤
+      upperMass X L V := by
+    calc
+      _ ≤ (1 + 1/(2:ℚ)^256) * (2188/2187) *
+          (((succProd X : ℚ)/X.prod) * remaining X L V) := by
+        apply mul_le_mul (mul_le_mul_of_nonneg_right hm (by norm_num))
+          (mul_le_mul_of_nonneg_left hmass (by positivity)) _ (by positivity)
+        apply mul_nonneg (by positivity)
+        exact Finset.prod_nonneg fun p _ => by positivity
+      _ = _ := by unfold upperMass; ring
+  exact (not_lt_of_ge (hbal ▸ hbound)) hlt
+
+def sharpCheck (holes : List (List ℕ × ℕ)) :
+    ℕ → List ℕ → ℕ → SharpCert → Bool
+  | 0, _, _, _ => false
+  | _ + 1, X, N, .cut => holes.any (fun h => h.1 == X && h.2 == N)
+  | f + 1, X, N, .node U V branches =>
+    let O := (opens) X
+    let S := succProd X
+    let Z := X.prod
+    (sharpOk) X U V && (N == U ||
+      ((rangeCandidates (X.any seedResidues) O S N U).all (fun p => fastSkip (X.filter (fun q => decide (N ≤ q))) S Z p || branches.any (fun b => b.1 == p)) &&
+        branches.all (fun b => (sharpCheck) holes f (b.1 :: X) (b.1 + 1) b.2)))
+
+theorem sharpSound {m : ℕ} {P : Finset ℕ} (C : (Ctx) P m)
+    (holes : List (List ℕ × ℕ)) (hh : ∀ X N, (X,N) ∈ holes → St P X [3] N → False) :
+    ∀ f X N cert, (sharpCheck) holes f X N cert = true → St P X [3] N → False := by
+  classical
+  intro f
+  induction f with
+  | zero => intro X N cert hv; simp [sharpCheck] at hv
+  | succ f ih =>
+    intro X N cert hv hs
+    cases cert with
+    | cut =>
+      obtain ⟨⟨A,B⟩, hb, eq⟩ := List.any_eq_true.mp hv
+      simp only [Bool.and_eq_true, beq_iff_eq] at eq
+      obtain ⟨rfl,rfl⟩ := eq
+      exact hh _ _ hb hs
+    | node U V branches =>
+      unfold sharpCheck at hv
+      simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hv
+      obtain ⟨hlow, he | ⟨hcover,hchild⟩⟩ := hv
+      · subst U
+        exact (sharp_kill) C hs hlow
+      by_cases existsMissing : ∃ p, p ∈ P ∧ p ∉ X ∧ p < U
+      · let p := Nat.find existsMissing
+        obtain ⟨hpP, hpX, hpU⟩ := Nat.find_spec existsMissing
+        have hpN : N ≤ p := by
+          by_contra! h
+          exact hpX (hs.2.2.2 p hpP h)
+        have prior : ∀ q ∈ P, q < p → q ∈ X := by
+          intro q hq hlt
+          by_contra hqx
+          exact Nat.find_min existsMissing hlt ⟨hq, hqx, by omega⟩
+        have stp : St P X [3] p := ⟨hs.1, hs.2.1, hs.2.2.1, prior⟩
+        have hlist := (leastCandidate) C stp hpP hpX hpN hpU
+        have hcovered := List.all_eq_true.mp hcover _ hlist
+        rw [(skip_false) C hs hpP hpX (fun q hq => (List.mem_filter.mp hq).1), Bool.false_or] at hcovered
+        obtain ⟨⟨q,t⟩, hb, hq⟩ := List.any_eq_true.mp hcovered
+        simp only [beq_iff_eq] at hq
+        subst q
+        have hnext := incl stp hpP hpX
+        refine ih _ _ _ (List.all_eq_true.mp hchild _ hb) ⟨hnext.1, hnext.2.1, hnext.2.2.1, ?_⟩
+        intro q hq hlt
+        by_cases he : q = p
+        · simp [he]
+        · exact List.mem_cons_of_mem _ (prior q hq (by omega))
+      · apply sharp_kill (X := X) (L := U) C _ hlow
+        refine ⟨hs.1, hs.2.1, hs.2.2.1, ?_⟩
+        intro q hq hlt
+        by_contra hqx
+        exact existsMissing ⟨q,hq,hqx,hlt⟩
+
 end SevenHighGlobal
 
-#print axioms SevenHighGlobal.cut_mass
+#print axioms SevenHighGlobal.sharpSound

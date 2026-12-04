@@ -1,0 +1,67 @@
+{
+  "scope": "Exhaustive replay of every closed row in the frozen 100000-node checkpoint. This checks generator outputs against the archived U, V and ordered children. Full search frontier remains open.",
+  "lean_verified": false,
+  "manifest_sha256": "adebc64833881183919e8becd257cac7faeb0eb7d1f7acef00b8310c7cfbfdce",
+  "archive_sha256": "0e97482fa69d9e7b4c84d983eff597f198e5b01773441b9a6f0600c7b163097a",
+  "config": {
+    "mode": "high",
+    "seed_modulus": 2097152,
+    "global_three_budget": 7,
+    "fermat_bases": [
+      2,
+      3,
+      5
+    ],
+    "window_multiplier": 16,
+    "cutoff_mantissa_bits": 8,
+    "reserved_slot_tail": true,
+    "three_path_mod3": true,
+    "zero_ledger_mod5": false,
+    "mersenne_odd_exponent_tail": true,
+    "mersenne_finite_window": true,
+    "terminal_resource_packing": false,
+    "reserved_seed_singleton": false,
+    "reserved_seed_outside_three_bottoms": true,
+    "global_residue_modulus": 1155,
+    "fixed257_preforced_chain": true,
+    "source": {
+      "driver": "e95315e3f08cd3d5a9ccb9a284892d5e2b601b48edb4d35b684004fec7d9012f",
+      "model": "4dae422916931f1799a274e513c531050232d1b18abebaeaaf708bf164d482d5",
+      "arith": "903c29a0f3047e1295ccec8a77cdf97b0ff11210d577a925085e5d60d76d0adf",
+      "residue_tables": "6c4380fb1158ba397d7a7fab52eed0f29eadea6b9b19de2fab61b4003b610714"
+    }
+  },
+  "source_sha256": {
+    "durable_sharp_v9_residue.py": "e95315e3f08cd3d5a9ccb9a284892d5e2b601b48edb4d35b684004fec7d9012f",
+    "quantized_cutoff_exact.py": "bd6b21b67d7fe7e16bb18d4e65228c60fc298f6b5e6d84f95605f7326e81c6ab",
+    "validate_exact_grid.py": "8eeac8e397d59ea78d54fe17700328c91c8ad6fd0584d24d2696cccc7d8ab726",
+    "sharp_model_base.py": "4dae422916931f1799a274e513c531050232d1b18abebaeaaf708bf164d482d5",
+    "SevenArith.snapshot.lean": "903c29a0f3047e1295ccec8a77cdf97b0ff11210d577a925085e5d60d76d0adf",
+    "residue_potentials.json": "6c4380fb1158ba397d7a7fab52eed0f29eadea6b9b19de2fab61b4003b610714"
+  },
+  "sample_size": 99977,
+  "input_sha256": "a2e667c83bb0618bcbff5ea085f89e3e18ebdf60ddbd5deb2c8e714f26577547",
+  "expected_outputs_sha256": "24f79423f03633bdfef21b12872a245968a6f7b3ea6a45986a5367cf77d0c7a4",
+  "sample_profile": {
+    "branching_nodes": 54481,
+    "zero_delta_nodes": 28829,
+    "smallest_cutoff_bits": 6,
+    "largest_cutoff_bits": 55,
+    "largest_branching": 29,
+    "smallest_depth": 5,
+    "largest_depth": 38
+  },
+  "runs": {
+    "indexed_window": {
+      "seconds": 41.129555200999675,
+      "sharp_calls": 2031213,
+      "range_candidates": 11391298,
+      "outputs_sha256": "24f79423f03633bdfef21b12872a245968a6f7b3ea6a45986a5367cf77d0c7a4",
+      "mismatch_count": 0,
+      "first_ten_mismatches": []
+    }
+  },
+  "pass": true,
+  "validation_driver_sha256": "2493ace5acf304b02d46fbd257f062c129d72c9997d8cc75c5b72ceacc67e317",
+  "indexed_source_sha256": "ef611095d0451bed37d8c93c4060512c2ccabb228a171dfd230d3dade195c366"
+}
