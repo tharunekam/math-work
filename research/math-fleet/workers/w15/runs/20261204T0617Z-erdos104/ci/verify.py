@@ -197,6 +197,13 @@ DECLARATIONS["CubicProjectiveClosure.lean"] = [
 ]
 
 
+DECLARATIONS["GridMetricSecondDifference.lean"] = [
+    "GridMetricSecondDifference.affine_fraction_difference",
+    "GridMetricSecondDifference.three_cell_second_difference",
+    "GridMetricSecondDifference.three_cell_second_difference_ne",
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
