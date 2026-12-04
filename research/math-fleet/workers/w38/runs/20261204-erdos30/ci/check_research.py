@@ -33,7 +33,7 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean']
+source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean']
 source_text = '\n'.join((root / path).read_text() for path in source_paths)
 if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
     raise SystemExit('Forbidden source token')
@@ -116,6 +116,7 @@ modules = [
     (root / 'lower/PrimePowerFourierWindows.lean', root / 'lower', 'PrimePowerFourierWindows'),
     (root / 'lower/BoseSevenCompression.lean', root / 'lower', 'BoseSevenCompression'),
     (root / 'lower/CyclicCropVariance.lean', root / 'lower', 'CyclicCropVariance'),
+    (root / 'lower/CyclicCropBound.lean', root / 'lower', 'CyclicCropBound'),
     (root / 'ci/ResearchGuard.lean', root / 'ci', 'ResearchGuard'),
 ]
 

@@ -1,3 +1,4 @@
+import CyclicCropBound
 import CyclicCropVariance
 import BoseSevenCompression
 import PrimePowerFourierWindows
@@ -155,3 +156,4 @@ import CyclicBoundary
 #print axioms W38.BoseSevenCompression.minimum_span_in_order
 #print axioms W38.CyclicCropVariance.sidon_translate_second_moment
 #print axioms W38.CyclicCropVariance.cyclic_window_second_moment
+#print axioms W38.CyclicCropVariance.all_parent_crop_bound
