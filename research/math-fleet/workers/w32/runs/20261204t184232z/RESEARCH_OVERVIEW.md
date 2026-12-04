@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T21:33:44Z.
+Updated: 2026-12-04T21:38:47Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -11,30 +11,30 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt covers 212 declarations at source commit 48949886b216dbcc1ee291fecb0373436bd6fe1c, source SHA256 e6e031cd535520f697c76052e2d7364f87ad441999ddd8c54f6bfd3ae1caac65.
+The authoritative clean receipt covers 238 declarations at source commit 4103a95e7c7a284d7b6f5dfdbeab1af1a16858dd, source SHA256 678502e3acb648556e9f5553b4e4ccd62c55d8cabd8102307059b23e1b646943.
 
-- Receipt and complete logs:[checks/run-47426114045](checks/run-47426114045/README.md).
+- Receipt and complete logs:[checks/run-47429591052](checks/run-47429591052/README.md).
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
 - Zero errors, zero warnings, empty stderr. Only propext,Classical.choice,Quot.sound.
 - Prime-field product-palette inequalities and split-coordinate squared-norm transfer.
 - Literal Elekes blocks: exact cardinalities m*s^2 and a linear-in-m*n cross-distance obstruction against their translates.
 - Positive rational crossed grids at an irrational scale: exact sizes, disjointness, and at least max(|X|^2,|Y|^2)>=|X||Y| cross distances.
 
-The four-point theorem for nonzero levels of nonarithmetic rational binary forms and its canonical Euclidean Gram-cloud bridge are kernel-verified. In particular, disjoint nonempty rational-coordinate clouds in a common nonarithmetic Euclidean lattice satisfy max(|A|,|B|)<=4*|crossDistanceSet A B|. Runs 10 and 11 remain archived as rejected candidates. Run 12 first verified the Gram-cloud result; run 16 verifies it again together with the full prime-power extension.
+The four-point theorem for nonzero levels of nonarithmetic rational binary forms and its canonical Euclidean Gram-cloud bridge are kernel-verified. In particular, disjoint nonempty rational-coordinate clouds in a common nonarithmetic Euclidean lattice satisfy max(|A|,|B|)<=4*|crossDistanceSet A B|. Runs 10 and 11 remain archived as rejected candidates. Run 12 first verified the Gram-cloud result; run 16 verified the full prime-power extension, and run 18 adds weighted transfer, arbitrary correlated products and the complete composite-modulus CRT theorem.
 
-## Complete ordinary mathematical proofs, not Lean receipts
+## Mathematical results and their verification status
 
 ### Arithmetic palette results
 
-The prime-power case is now kernel-verified by `Fleet661.prime_power_ringProductPalette_card_mul_bound`: for every prime p, every exponent e, and arbitrary finite A,B in (ZMod (p^e))^2, |A||B| <= (p^e)^2 |D|^2. The complete source has zero proof holes, zero compiler warnings, and only the permitted axioms. The general composite-modulus extension remains an ordinary proof pending the weighted and CRT Lean checks.
+The complete theorem is now kernel-verified by `Fleet661.positive_modulus_ringProductPalette_card_mul_bound`: for every M != 0 and arbitrary finite A,B in (ZMod M)^2, |A||B| <= M^2 |D|^2. The prime-power induction, finite weighted transfer and arbitrary correlated product-map tensorization are also verified. The complete source has zero proof holes, zero compiler errors or warnings, and only the permitted axioms.
 
-[universal-residue-palette-theorem.md](audit/universal-residue-palette-theorem.md) is the main current local result. For EVERY positive integer M, arbitrary A,B in(Z/M)^2 satisfy
+[universal-residue-palette-theorem.md](audit/universal-residue-palette-theorem.md) contains the ordinary proof of the now kernel-verified local result. For EVERY positive integer M, arbitrary A,B in(Z/M)^2 satisfy
   |A||B| <= M^2 |{(a.x-b.x)(a.y-b.y)}|^2.
 Independent review:[universal-dvr-palette-independent-review.md](audit/universal-dvr-palette-independent-review.md).
 
 The prime-power proof is elementary: coordinate projections reduce to one point-fiber mask; separate internal and outside contributions handle unit-valued palettes, while two opposite-axis pins or a common strip handle nonunit-only palettes. Every exponent is covered. There is no remaining higher-prime-power or correlated-CRT gap.
 
-[finite-weighted-peeling-proof.md](audit/finite-weighted-peeling-proof.md) now proves exact set-to-weight transfer by finite support induction, with no calculus. Two independent reviews accept the cap decrement, strict support reduction, and unequal-total scaling. It is the current Lean route. [weighted-palette-transport-crt.md](audit/weighted-palette-transport-crt.md) retains the earlier valid continuous proof and the same arbitrary-correlated CRT deduction. The same local proof applies to finite chain rings and DVR quotients, and CRT extends it to finite-index Dedekind quotients. A recorded square-zero non-chain local ring counterexample shows why that ring hypothesis is necessary.
+[finite-weighted-peeling-proof.md](audit/finite-weighted-peeling-proof.md) now proves exact set-to-weight transfer by finite support induction, with no calculus. Two independent reviews accepted the cap decrement, strict support reduction, and unequal-total scaling. All these steps, the general weighted theorem and the correlated product theorem are now kernel-verified in run 18. [weighted-palette-transport-crt.md](audit/weighted-palette-transport-crt.md) retains the earlier valid continuous proof and the same arbitrary-correlated CRT deduction. The same local proof applies to finite chain rings and DVR quotients, and CRT extends it to finite-index Dedekind quotients. A recorded square-zero non-chain local ring counterexample shows why that ring hypothesis is necessary.
 
 [universal-mixed-residue-envelope.md](audit/universal-mixed-residue-envelope.md) combines the now-unrestricted split component with all inert and2-adic norm weights. For every FIXED integer modulus M and actual squared-norm paletteD,
   sqrt(|A||B|) <= M^2 Omega_M(D).
@@ -85,8 +85,8 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
-2. The prime-power theorem is now kernel-verified. Integrate and check finite weighted peeling, correlated tensorization, and the CRT adapter. Kernel verification of the complete modular theorem remains in progress.
-3. The authoritative verified count is 212 declarations. A 238-declaration candidate now adds complete proof bodies for finite weighted peeling, unequal-mass scaling, arbitrary correlated product maps, ring-equivalence/CRT transport, and the final positive-modulus theorem. Its first pass is archived with five errors and two warnings; the scaling cancellation and CRT elaboration repairs are now under recheck. Maintain the distinction between verified helper statements and the unresolved root.
+2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
+3. The authoritative verified count is 238 declarations. Research priority is now the exact planar root: audit actual CM norm-element counts and their class/unit factors, and investigate configurations beyond the excluded families. The verified helpers are not a root solution.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
