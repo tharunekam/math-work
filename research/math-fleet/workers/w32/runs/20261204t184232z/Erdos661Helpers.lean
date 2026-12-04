@@ -1820,8 +1820,7 @@ lemma crossDistanceSet_ne_zero_of_disjoint
   obtain ⟨hp, hq⟩ := Finset.mem_product.mp hpq
   apply dist_ne_zero.mpr
   intro heq
-  subst q
-  exact Finset.disjoint_left.mp hAB hp hq
+  exact Finset.disjoint_left.mp hAB (heq ▸ hp) hq
 
 lemma canonical_crossDistanceSet_comm
     {X : Type*} [MetricSpace X] (A B : Finset X) :
