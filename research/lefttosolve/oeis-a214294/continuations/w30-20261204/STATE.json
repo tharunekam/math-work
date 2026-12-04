@@ -5,9 +5,9 @@
   "worker": "w30",
   "branch": "research/math-fleet/w30",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T21:23:43Z",
+  "updated_at": "2026-12-04T21:30:22Z",
   "generation": 2,
-  "operations_claim_commit": "75181d4bbc0ea6529fba515ed3dc2608f69fca8d",
+  "operations_claim_commit": "10964c1b5a2e433cfa6adba77591d0114454ff21",
   "scope": "Disprove the full registered universal formula by proving no 215-tile packing exists on the unrestricted 33 by 33 board.",
   "prior_checkpoint": "cca9aa9d375a525ff328352cd354278e44b1c695",
   "source_checkpoint": "baff14066af3401d231f9ac785a589d1e6b4abf1",
@@ -39,7 +39,7 @@
     "selector_independent_review": "Geometric row language, packed lower refinement and sound symbolic/indexed checker",
     "publication_audit_resume": "Compact native witness serialization and real finite kernel profile"
   },
-  "next_action": "Compile all corrected generic/physical stacks and real exact-packet1285-call controls/19158-call column09; complete whole cap certificate, then full m5/m6/m7 lower rejection, unchanged official root checker and upstream submission.",
+  "next_action": "Integrate publication-compatible lower/physical repairs; check all sixteen sparse cap columns and geometric stage/history bridge; finish m5/m6/m7 exact exclusions and official root submission.",
   "audit": {
     "status": "Eight archived cap/seam terminal traces replayed; full-board gaps independently identified.",
     "receipt": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/audit/side33-coverage-replay.json",
@@ -179,7 +179,7 @@
   },
   "physical_budget_draft": {
     "path": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/compact33/PhysicalBudget.lean",
-    "status": "AWAITING_FIRST_KERNEL_CHECK",
+    "status": "KERNEL_CHECKED",
     "sorry_count": 0
   },
   "semantic_pilot": {
@@ -269,12 +269,12 @@
   "bitmask_refinement": {
     "source": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/cap-dp/BitTransfer.lean",
     "proposal": "bd680cbfd19c3e4667c17fa0c16ee14beac571a6",
-    "kernel_checked": false,
+    "kernel_checked": true,
     "scope": "One-column exact matching and full-footprint transition refinement"
   },
   "physical_symmetries": {
     "source": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/compact33/Symmetry.lean",
-    "kernel_checked": false,
+    "kernel_checked": true,
     "scope": "Full-tile transformations, hole-cardinality preservation, transpose and row reflection; no quotienting of placements"
   },
   "row_machine": {
@@ -284,12 +284,12 @@
     "run": 47424402279,
     "module_wall_seconds": 8.883667452,
     "strict_warnings": true,
-    "transitive_axiom_audit_pending": true
+    "transitive_axiom_audit_pending": false
   },
   "symbolic_image": {
     "source": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/cap-dp/SymbolicImage.lean",
     "proposal": "36cfc8eb38abe6e5fbbc7325c68923431d5a3efb",
-    "kernel_checked": false,
+    "kernel_checked": true,
     "scope": "Universal inclusion soundness for finite source/destination/NFA obligations"
   },
   "symbolic_m5": {
@@ -359,7 +359,7 @@
     "source": "audit/row-mdd/budget_six.py"
   },
   "whole_board_case_bridge": {
-    "status": "DRAFT_PENDING_KERNEL",
+    "status": "KERNEL_CHECKED_CONDITIONAL_ON_FINITE_EXCLUSIONS",
     "source": "formal/compact33/PhysicalCases.lean",
     "claims_no_finite_certificate_exists": false,
     "conditional_obligations": [
@@ -367,7 +367,8 @@
       "five_cap_14hole_exclusion",
       "six_cap_14hole_exclusion",
       "canonical_seven_2552_or_3443_exclusion"
-    ]
+    ],
+    "receipt": "verification/round8-47428206526/physical-cases/isolated-profile-receipt.json"
   },
   "actual_upper_certificate": {
     "status": "SOURCE_COMPLETE_PENDING_KERNEL",
@@ -389,37 +390,73 @@
     "receipt": "audit/lower-row-mdd/unrestricted-log.txt"
   },
   "latest_diagnostics": {
-    "commit": "64dd8199971e6b9f90838bb8ab1e97d579fe6907",
-    "run": 47425931058,
-    "lower": {
-      "artifact": 15889499561,
-      "seconds": 61.112896419,
-      "passed": false,
-      "log": "verification/lower-stack-47425931058/LowerStack.jsonl"
-    },
-    "symbolic": {
-      "passed": false,
-      "remaining": "Three Array getElem bound lemma uses"
-    },
-    "physical_cases": {
-      "passed": false,
-      "remaining": "Boolean simplification after reflecting the four quadrant patterns"
-    },
-    "row_geometry_compiles": true,
-    "symmetry_counts_compile": true,
-    "repairs_integrated": true,
-    "lower_repair_proposal": "9595bb82b612f444f191ccab88b398d97035a696",
-    "indexed_repair_proposal": "796c5bae2ca3189fdf97741cef3cc709dccd1d7e",
-    "literal_data_dependency_split": "985252eeebe821260c57a1bbffd4f88928c11bb9"
+    "commit": "039f444b4f7e66369c86a8dd2d9e6d1b55cd2488",
+    "run": 47428206526,
+    "profiles": [
+      {
+        "profile": "physical-cases",
+        "passed": true
+      },
+      {
+        "profile": "lower-stack",
+        "passed": false
+      },
+      {
+        "profile": "direct56",
+        "passed": true
+      },
+      {
+        "profile": "symbolic-stack",
+        "passed": true
+      },
+      {
+        "profile": "wcf-direct",
+        "passed": true
+      },
+      {
+        "profile": "symbolic-control",
+        "passed": true
+      },
+      {
+        "profile": "weighted-first",
+        "passed": true
+      },
+      {
+        "profile": "weighted-physical",
+        "passed": false
+      },
+      {
+        "profile": "wcf-column09",
+        "passed": true
+      },
+      {
+        "profile": "wcf-sparse",
+        "passed": true
+      },
+      {
+        "profile": "indexed56",
+        "passed": true
+      }
+    ],
+    "remaining_lower_diagnostics": 5,
+    "remaining_physical_image_diagnostics": 4
   },
   "kernel_benchmarks": {
-    "status": "QUEUED_BY_THIS_PUSH",
+    "status": "ALL_REAL_BENCHMARKS_PASSED",
     "real_direct_and_sparse_shared_calls": 1285,
     "real_complete_column09_calls": 19158,
     "real_closed_column09_obligations": 6,
     "source_data_bytes": 144189,
     "source_data_sha256": "977eaa1840383f3620aa0399a9660daac47366b6c6e3bede489f1f00d5518f82",
-    "generic_dependencies_separated": true
+    "generic_dependencies_separated": true,
+    "run_id": 47428206526,
+    "source_commit": "039f444b4f7e66369c86a8dd2d9e6d1b55cd2488",
+    "direct1285_seconds": 7.883992563,
+    "sparse1285_seconds": 4.87595083,
+    "complete_column09_seconds": 112.11988585,
+    "allowed_axioms_only": true,
+    "full_root_accepted": false,
+    "receipt": "verification/round8-47428206526"
   },
   "compact_five_staged": {
     "status": "NATIVE_INDEPENDENTLY_VERIFIED_NOT_KERNEL",
@@ -428,5 +465,14 @@
     "overhang_masks": 598,
     "sha256": "a25c43caf144d567d027177ab2f3e614f39558ed8f27bac8fd5657cea4348283",
     "source": "audit/row-mdd/compact_cap.py"
+  },
+  "compact_six_staged": {
+    "status": "NATIVE_INDEPENDENTLY_VERIFIED_NOT_KERNEL",
+    "proposal": "13e41671e75923e2270de5b064f48b53c8f70dbc",
+    "five_masks": 598,
+    "six_masks": 68770,
+    "direct_compressed_bytes": 177557,
+    "two_stage_compressed_bytes": 237335,
+    "source": "audit/row-mdd/SIX.md"
   }
 }
