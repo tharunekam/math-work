@@ -16,8 +16,11 @@ variable (A : Type) [CommRing A] [Algebra.FiniteType ℤ A] (x : A)
 private theorem localized_maximal_under (M : MaximalSpectrum (Localization.Away x)) :
     (M.1.under A).IsMaximal := by
   let C := Localization.Away x
-  let : Algebra.FiniteType ℤ C := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
-  let : Finite (C ⧸ M.1) := Arithmetic.finite_closed_residue C M
+  let alg : Algebra ℤ C := inferInstance
+  have fg : @Algebra.FiniteType ℤ C _ _ alg := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
+  have forAlg (a : Algebra ℤ C) : @Algebra.FiniteType ℤ C _ _ a := by
+    exact (Subsingleton.elim alg a) ▸ fg
+  let : Finite (C ⧸ M.1) := @Arithmetic.finite_closed_residue C _ (forAlg _) M
   let : Finite (A ⧸ M.1.under A) :=
     Finite.of_injective (Ideal.quotientMap M.1 (algebraMap A C) le_rfl) Ideal.quotientMap_injective
   exact Ideal.Quotient.maximal_of_isField _ (Finite.isField_of_domain _)

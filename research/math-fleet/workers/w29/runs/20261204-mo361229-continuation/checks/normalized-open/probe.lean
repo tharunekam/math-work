@@ -966,8 +966,11 @@ variable (A : Type) [CommRing A] [Algebra.FiniteType ℤ A] (x : A)
 private theorem localized_maximal_under (M : MaximalSpectrum (Localization.Away x)) :
     (M.1.under A).IsMaximal := by
   let C := Localization.Away x
-  let : Algebra.FiniteType ℤ C := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
-  let : Finite (C ⧸ M.1) := Arithmetic.finite_closed_residue C M
+  let alg : Algebra ℤ C := inferInstance
+  have fg : @Algebra.FiniteType ℤ C _ _ alg := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
+  have forAlg (a : Algebra ℤ C) : @Algebra.FiniteType ℤ C _ _ a := by
+    exact (Subsingleton.elim alg a) ▸ fg
+  let : Finite (C ⧸ M.1) := @Arithmetic.finite_closed_residue C _ (forAlg _) M
   let : Finite (A ⧸ M.1.under A) :=
     Finite.of_injective (Ideal.quotientMap M.1 (algebraMap A C) le_rfl) Ideal.quotientMap_injective
   exact Ideal.Quotient.maximal_of_isField _ (Finite.isField_of_domain _)
@@ -1126,6 +1129,7 @@ open OMA.S_mo_361229
 
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
 
+set_option maxHeartbeats 1200000 in
 /-- Local dimensions match at all closed points of the two actual principal opens. -/
 theorem exists_localized_matching_dimensions (e : profCompl R ≃+* profCompl S) (z : ℤ) :
     ∃ σ : MaximalSpectrum (Localization.Away (z : R)) ≃ MaximalSpectrum (Localization.Away (z : S)),
@@ -1141,9 +1145,14 @@ theorem exists_localized_matching_dimensions (e : profCompl R ≃+* profCompl S)
   have hpoint : b (τ r) = σ (a r) := b.apply_symm_apply _
   calc
     ringKrullDim (Stalk r) = ringKrullDim (Stalk (a r).1) := localizedClosedDimension _ _ _
-    _ = ringKrullDim (Stalk (σ (a r)).1) := Components.localDimension_eq_of_completionEquiv _ _ g
-    _ = ringKrullDim (Stalk (b (τ r)).1) := congrArg (fun s => ringKrullDim (Stalk s.1)) hpoint.symm
+    _ = ringKrullDim (Stalk (σ (a r)).1) := Components.localDimension_eq_of_completionEquiv (Stalk (a r).1) (Stalk (σ (a r)).1) g
+    _ = ringKrullDim (Stalk (b (τ r)).1) := congrArg (fun s : {v : MaximalSpectrum S // (z : S) ∉ v.1} => ringKrullDim (Stalk s.1)) hpoint.symm
     _ = ringKrullDim (Stalk (τ r)) := (localizedClosedDimension _ _ _).symm
+
+private theorem pointDimension_le_global {T : Type*} [CommRing T] (q : PrimeSpectrum T) :
+    ringKrullDim (Localization.AtPrime q.asIdeal) ≤ ringKrullDim T :=
+  (IsLocalization.AtPrime.ringKrullDim_eq_height q.asIdeal (Localization.AtPrime q.asIdeal)).le.trans
+    (Ideal.height_le_ringKrullDim_of_ne_top q.isPrime.ne_top)
 
 /-- On a normalized source open it suffices to know the source's uniform
 closed dimensions. No dimension assertion about points over the excluded primes is used. -/
@@ -1175,8 +1184,7 @@ theorem localized_componentDimension_eq (e : profCompl R ≃+* profCompl S) (z :
   calc
     ringKrullDim A = ringKrullDim (Stalk s) := (hu s).symm
     _ = ringKrullDim (Localization.AtPrime q.asIdeal) := heq
-    _ = q.asIdeal.height := IsLocalization.AtPrime.ringKrullDim_eq_height _ _
-    _ ≤ ringKrullDim (B ⧸ P.1) := Ideal.height_le_ringKrullDim_of_ne_top q.isPrime.ne_top
+    _ ≤ ringKrullDim (B ⧸ P.1) := pointDimension_le_global q
 
 /-- The target injects into its principal localization whenever the chosen
 integer is nonzero in the source domain. -/
