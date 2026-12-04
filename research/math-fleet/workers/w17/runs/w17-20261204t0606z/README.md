@@ -10,11 +10,15 @@ This leaf concerns a 16-vertex weighted Vega graph. It is not the full Erdős 12
 
 No upstream PR was created for this target. The exact proof path was absent on upstream main, and exact-ID PR search returned no results in the latest read-only audit on 2026-12-04T08:31Z. These observations do not replace a fresh pre-publication audit.
 
-## Latest verified milestone: 276 distinct declarations across four runs
+## Latest verified milestone: 289 distinct declarations across five runs
+
+[Run 47304145345](https://github.com/tharunekam/math-work/actions/runs/47304145345) / job 144942763722 accepted all 13 declarations of `ThreeMaskLift.lean` at `85c5da4585c53ba89a23b654a34843286d47cf0c`. Its `three_mask_sparse` theorem gives a feasible mask with *strict* ordered energy below 1/25 anywhere in the stated normalized 16-coordinate box; the prior cycle, degree, and P4 polygon criteria do not cover that box. It proves the feasibility of three explicit choices, the literal graph-energy expansions, and the homogeneous moment identity. Source SHA-256 `5232dcb4285608b9c9aa74e5297d3e270f04020121f1ce6e89b5138b74050305`. All names reported only approved axioms; zero exit, empty stderr. The eight-plane projection in `experiments/mask_cells/THREE_MASK_PROJECTION.md` is an independently replayed algebraic extension, not another kernel verdict.
+
+## Verified literal-cycle theorem
 
 [Run 47303153755](https://github.com/tharunekam/math-work/actions/runs/47303153755) / job 144939462225 verified six new declarations at `5cedf1bab9c58ad194a04e0a89e22f1725751ea5`, including `MathFleetC5Incidence.literal_cycle_sparse_mask`. If all five vertices of an induced pentagon have weight at least 9/50 and their complement has total mass at most 1/20, ten explicit masks supply a valid half of ordered energy at most 1/25. Only the standard approved axioms were reported; the command exited zero with empty stderr. This separate result does not prove the mixed-weight case. Exact stdout and source digest are in `verification/receipts/47303153755/`.
 
-An exact integer certificate in `experiments/mask_cells/THREE_MASK_LIFT.md` proves that on a particular normalized box outside the previous cycle and P4 criteria, one of three masks always gives strict energy below 1/25. The independent replay checks all 136 coefficients; this is not a global cover or Lean acceptance.
+An exact integer certificate in `experiments/mask_cells/THREE_MASK_LIFT.md` proves that on a particular normalized box outside the previous cycle and P4 criteria, one of three masks always gives strict energy below 1/25. The independent replay checks all 136 coefficients; the box itself subsequently passed the Lean check above; it is not a global cover.
 
 ## Conditional reduction to the mixed-weight case
 
