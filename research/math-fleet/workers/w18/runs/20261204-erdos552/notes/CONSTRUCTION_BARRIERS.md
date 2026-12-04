@@ -88,6 +88,158 @@ Verification:
 
 Therefore, along any deleted-vertex family with t/q unbounded but t/q²→0, even the **maximum possible** remaining minimum degree falls an unbounded amount below √r. This is a genuine no-go statement for induced-subgraph interpolation, not evidence that the conjecture itself is true.
 
+At the corresponding Ramsey parameter n=r−δ(G'), this also loses an unbounded amount relative to n+√n. For √r≥2, the bound δ(G')≤√r+1 implies √(r−δ(G'))≥√r−1. Therefore the graph's certificate r+1 for f(n) has
+
+\[
+(r+1)-(n+\sqrt n)
+=\delta(G')+1-\sqrt{r-\delta(G')}
+\le3-\frac{t}{5q}.
+\]
+
+Thus the deficit in the degree estimate is directly relevant to the exact Ramsey target.
+
+## B2. A budget for deleting and replacing vertices
+
+Let P be a C4-free graph, with original vertex set split into deleted S and surviving R. Let H be C4-free on R together with a new set U, with H[R]=P[R]. Write k(u)=|N_H(u)∩R| for u∈U. Let Z_P(R) be the number of unordered pairs in R having no common neighbor anywhere in P. Comparing counts of old pairs with a common neighbor gives the exact inequality
+
+\[
+\boxed{\sum_{u\in U}\binom{k(u)}2
+\le\sum_{z\in S}\binom{|N_P(z)\cap R|}2+Z_P(R).}
+\]
+
+Indeed, the old centers in R contribute identically in P and H; each unordered old pair can be covered at most once; any new coverage must replace a removed center's coverage or use a pair originally uncovered. This is valid without regularity or a projective-plane assumption.
+
+For a classical orthogonal polarity graph of order q, P has maximum degree q+1 and q+1 absolute vertices. An originally uncovered pair is adjacent with an absolute endpoint. Bounding each absolute point's degree by q gives Z_P(R)≤q(q+1). If |S|=t and |U|=s, then
+
+\[
+\sum_{u\in U}k(u)(k(u)-1)\le(t+2)q(q+1).
+\]
+
+If H has minimum degree d, C4-freeness of H[U] gives average k≥d−√s−1/2. When this lower bound is at least one, convexity yields
+
+\[
+\boxed{s(d-\sqrt s-1/2)(d-\sqrt s-3/2)
+\le(t+2)q(q+1).}
+\]
+
+For d=q−O(1) and s=o(q²), this forces s≤(t+2)(1+O(√s/q)). Any scheme changing the order substantially while preserving surviving old edges must therefore replace many vertices; arbitrary small local additions cannot repair the degree loss from deletion. This again is a restriction on a construction family, not on all C4-free graphs.
+
+### Quantitative rebuilding cost for a positive order increment
+
+The same inequality gives a sharper statement when the new graph has order
+larger than the original graph. Suppose d≥q−C with C≥0, let k=s−t>0, and
+assume q−C−√s−1/2≥1 so the preceding convexity estimate applies. Set
+a=C+√s+1. Since a²≥1/4,
+
+\[
+(q-C-\sqrt s-1/2)(q-C-\sqrt s-3/2)
+=(q-a)^2-1/4\ge q^2-2qa.
+\]
+
+Consequently
+
+\[
+s(q^2-2qa)\le(t+2)q(q+1),
+\]
+
+and division by q², followed by t≤s, gives the explicit budget
+
+\[
+\boxed{k\le 2+\frac{2s\sqrt s+(2C+3)s+2}{q}.}
+\]
+
+In particular, if k≥6 and s≥(2C+3)², then 2C+3≤√s, and q≥1 gives
+
+\[
+k/3\le k-4\le3s^{3/2}/q,
+\qquad
+\boxed{s\ge(qk/9)^{2/3},\quad
+t\ge(qk/9)^{2/3}-k.}
+\]
+
+For increments k=o(q²) tending to infinity, a surgery of this restricted
+kind must therefore introduce and delete many more vertices than the net
+increment k (with C fixed and the stated range applying). For example,
+an increment k=qL with L=o(q) requires s on the scale of at least
+q^(4/3)L^(2/3), whereas the order change itself is only qL. This remains a
+barrier only to preserving the induced graph on the surviving old points;
+arbitrary edge rewiring is outside its scope.
+
+### A stronger barrier for a small positive increment in odd characteristic
+
+For an orthogonal polarity graph of **odd** prime-power order q, the conic of
+absolute points permits an additional rigidity argument. If t old vertices
+are deleted, s new vertices are introduced, s>t, the surviving induced graph
+is preserved, and the resulting C4-free graph has minimum degree at least
+q−C with C≥0, then
+
+\[
+\boxed{s\ge\frac{q-1}{2}-C-\sqrt q.}
+\]
+
+Thus even an increase of one vertex in the order requires replacing a number
+of vertices proportional to q. This improves the preceding pair budget in
+the small-increment range; the pair budget is stronger for larger increments.
+
+Here is a complete proof. The classical orthogonal polarity graph in odd
+characteristic has three properties used below: maximum degree q+1; every
+pair of distinct nonabsolute points has exactly one genuine common neighbor;
+and every point has at most two absolute neighbors. The last property follows
+because the absolute points form a nonsingular conic and each polar line
+meets it in at most two points. Pairs of distinct absolute points also have
+exactly one genuine common neighbor.
+
+Suppose for contradiction that
+s<(q−1)/2−C−√q. In particular t<s<q/2. Fix a new vertex u. It has at most
+s−1 neighbors among the new vertices, so it has at least q−C−s+1 old
+neighbors. Write a for the number of absolute old neighbors of u. Every pair
+of these absolute points has its old common neighbor in the deleted set:
+if that center survived, it and u would form a four-cycle. Each deleted point
+is adjacent to at most two absolute points, and therefore can cover at most
+one such pair. Hence
+
+\[
+\binom a2\le t,\qquad a\le\sqrt{2t}+1.
+\]
+
+Let B be the nonabsolute old neighbors of u, and b=|B|. We obtain
+
+\[
+b\ge q-C-s-\sqrt{2t}\ge q-C-s-\sqrt q
+>\frac{q+1}{2}>t.
+\]
+
+For each deleted old point z, make the block B∩N_P(z). Every pair of B occurs
+in exactly one block: its unique old common neighbor must have been deleted.
+The following elementary linear-space fact now shows that one of these
+t blocks contains all b points, since b>t.
+
+**Linear-space fact.** If every pair of distinct points in a b-point set
+(b≥2) lies in exactly one of t blocks, and no block contains every point,
+then t≥b. To prove this, let M be the b-by-t incidence matrix over the reals.
+Each point occurs in r_i≥2 blocks: zero blocks would leave its pairs
+uncovered, while one block would have to contain every point. Consequently
+
+\[
+MM^T=J+\operatorname{diag}(r_i-1).
+\]
+
+For every nonzero real vector x, the associated quadratic form is
+(∑x_i)²+∑(r_i−1)x_i²>0. Thus MM^T has full rank b, forcing t≥b.
+
+Choose a deleted center z(u) containing all of B. Distinct new vertices
+cannot choose the same center. Indeed, their two subsets of its at most
+q+1 old neighbors both have integer cardinality greater than (q+1)/2.
+Because q is odd, each has at least (q+3)/2 points, so their intersection
+has at least two points. Those two old points and the two new vertices
+would form a four-cycle. Hence u↦z(u) is an injection from the s new
+vertices into the t deleted points. This contradicts s>t and proves the bound.
+
+The argument uses the conic structure in odd characteristic. In even
+characteristic, the absolute points lie on a line and the nucleus is adjacent
+to all of them, so the estimate binom(a,2)≤t is not valid. No even-q analogue
+is asserted here.
+
 ## C. Modular-ring interpolation fails in its simplest form
 
 For a finite commutative ring R and a subset X whose distinct differences are units, define a graph on X×R by
@@ -108,6 +260,51 @@ This barrier applies to the unit-difference restriction, not all graphs over rin
 Let A be a Sidon subset of a finite abelian group Γ, in the unordered-sum sense. Define G on Γ by x~y iff x≠y and x+y∈A. Then δ(G)≥|A|−1. A four-cycle would yield a+c=b+d with distinct alternating edge labels; the Sidon condition forces either opposite vertices equal, a contradiction. Thus G is C4-free.
 
 It follows that a uniform construction, for every sufficiently large integer N, of an N-element abelian group with a Sidon set of size at least √N−C would yield the required uniform Ramsey lower bound (adjusting C by a fixed integer to absorb the missing loop and floors). This is a precise remaining constructive lemma, not established here. Existing finite-field Sidon examples only supply sparse families of N, so they reproduce the same interpolation obstruction.
+
+More explicitly, take k=⌊√n⌋−⌈C⌉−2 and N=n+k for large enough n that k≥0. Then the sum graph has minimum degree at least k, so f(n)>N≥n+√n−⌈C⌉−3. Taking a slightly larger fixed constant gives a direct negation of part (ii).
+
+Prime powers themselves have arbitrarily long gaps: for a proposed length L, choose distinct primes p_i,r_i for 1≤i≤L and use the Chinese remainder theorem to arrange x+i≡0 mod p_i r_i. Every x+i then has at least two distinct prime factors. Consequently finite-field anchors with a fixed-width q-window cannot cover all sufficiently large orders merely by selecting a different prime power.
+
+## E. An all-orders graph formulation, with explicit constant losses
+
+The Sidon condition above is sufficient, but the unrestricted graph analogue
+is essentially equivalent to a disproof of552(ii). The equivalence does not
+assume a particular algebraic construction.
+
+Suppose first that some natural c has the property that every sufficiently
+large order N admits a C4-free graph with minimum degree at least
+floor(√N)−c. For a sufficiently large n, set m=floor(√n), k=m−c and
+N=n+k. These are nonnegative, and floor(√N)≥m, so the graph has minimum
+degree at least k=N−n. It follows that
+
+\[
+f(n)>N=n+\lfloor\sqrt n\rfloor-c>n+\sqrt n-(c+1).
+\]
+
+Conversely, suppose f(n)>n+√n−C for every sufficiently large n, with C>0.
+Put K=ceil(C). For sufficiently large N, let m=floor(√N) and
+n=N−m+K+2. Since N≥m²,
+
+\[
+n\ge m^2-m+K+2\ge(m-1)^2,
+\]
+
+and hence, when m≥1,
+
+\[
+n+\sqrt n-C\ge N-m+K+2+(m-1)-C
+=N+K+1-C\ge N+1.
+\]
+
+Thus f(n)>N. The Ramsey threshold characterization supplies a C4-free
+graph on exactly N vertices whose minimum degree is at least
+N−n=m−K−2. We have therefore obtained high-minimum-degree graphs at
+**every** sufficiently large order, with only a fixed additional loss.
+
+In particular, a construction at only a sparse sequence of orders cannot
+alone disprove552(ii): some mechanism must fill all sufficiently large
+orders up to a bounded error. This paragraph is an exact reduction, not a
+construction of those missing graphs.
 
 ## Scope of achieved work
 

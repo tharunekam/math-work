@@ -152,6 +152,26 @@ theorem lt_c4_star_ramsey_of_min_degree {n d : ℕ}
     n + d < graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 1) (Fin n)) :=
   lt_c4_star_ramsey_of_witness G hC4 (fun v => by have := hdeg v; omega)
 
+/-- The obstruction criterion is independent of the presentation of the finite
+vertex type. This form is useful for algebraically constructed graphs. -/
+theorem lt_c4_star_ramsey_of_finite_witness {V : Type*} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] {n : ℕ}
+    (hC4 : ¬ (cycleGraph 4).IsContained G)
+    (hdeg : ∀ v, Fintype.card V ≤ G.degree v + n) :
+    Fintype.card V <
+      graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 1) (Fin n)) := by
+  classical
+  let H : SimpleGraph (Fin (Fintype.card V)) := G.overFin rfl
+  let e : G ≃g H := G.overFinIso rfl
+  apply lt_c4_star_ramsey_of_witness H
+  · intro h
+    exact hC4 (h.trans ⟨e.symm.toCopy⟩)
+  · intro v
+    have h := hdeg (e.symm v)
+    have heq : H.degree v = G.degree (e.symm v) := by
+      simpa using e.degree_eq (e.symm v)
+    simpa only [heq] using h
+
 /-- Every proposed strict lower bound has such a graph witness as well. -/
 theorem lt_c4_star_ramsey_iff_witness (n N : ℕ) :
     N < graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 1) (Fin n)) ↔
@@ -181,4 +201,5 @@ end W18Bridge
 #print axioms W18Bridge.c4_star_ramseyAt
 #print axioms W18Bridge.c4_star_ramsey_le_iff
 #print axioms W18Bridge.lt_c4_star_ramsey_of_min_degree
+#print axioms W18Bridge.lt_c4_star_ramsey_of_finite_witness
 #print axioms W18Bridge.lt_c4_star_ramsey_iff_witness

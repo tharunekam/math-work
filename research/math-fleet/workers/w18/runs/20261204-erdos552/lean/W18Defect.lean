@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import W18Counting
 
 /-!
 Structural identities for the zero-codegree defect graph.
@@ -66,6 +67,53 @@ theorem square_add_defect
 #print axioms square_entry
 #print axioms square_add_defect
 
+/-- Exact local budget, without a regularity hypothesis. -/
+theorem local_defect_degree
+    (hcodeg : ∀ v w : V, v ≠ w → Fintype.card (G.commonNeighbors v w) ≤ 1)
+    (v : V) :
+    ((defectGraph G).degree v : ℤ) =
+      (Fintype.card V : ℤ) + G.degree v - 1 -
+        ∑ u ∈ G.neighborFinset v, (G.degree u : ℤ) := by
+  let A := G.adjMatrix ℤ
+  let J : Matrix V V ℤ := Matrix.of (fun _ _ => 1)
+  let ones : V → ℤ := fun _ => 1
+  have ha : A *ᵥ ones = fun u => (G.degree u : ℤ) := by
+    funext u
+    simp [A, ones]
+  have haa : ((A * A) *ᵥ ones) v =
+      ∑ u ∈ G.neighborFinset v, (G.degree u : ℤ) := by
+    rw [← Matrix.mulVec_mulVec, ha]
+    simp [A]
+  have hj : (J *ᵥ ones) v = (Fintype.card V : ℤ) := by
+    simp [J, ones, Matrix.mulVec, dotProduct]
+  have he : ((defectGraph G).adjMatrix ℤ *ᵥ ones) v =
+      ((defectGraph G).degree v : ℤ) := by simp [ones]
+  have hdiag :
+      (Matrix.diagonal (fun u => (G.degree u : ℤ) - 1) *ᵥ ones) v =
+        (G.degree v : ℤ) - 1 := by simp [Matrix.mulVec_diagonal, ones]
+  have hi := congrArg (fun M : Matrix V V ℤ => (M *ᵥ ones) v)
+    (square_add_defect G hcodeg)
+  change ((A * A + (defectGraph G).adjMatrix ℤ) *ᵥ ones) v =
+    ((Matrix.diagonal (fun u => (G.degree u : ℤ) - 1) + J) *ᵥ ones) v at hi
+  rw [Matrix.add_mulVec, Matrix.add_mulVec, Pi.add_apply, Pi.add_apply,
+    haa, he, hdiag, hj] at hi
+  linarith
+
+/-- The exact excess budget around any chosen reference degree. -/
+theorem local_excess_identity
+    (hcodeg : ∀ v w : V, v ≠ w → Fintype.card (G.commonNeighbors v w) ≤ 1)
+    (d : ℕ) (v : V) :
+    ((defectGraph G).degree v : ℤ) +
+      ((d : ℤ) - 1) * ((G.degree v : ℤ) - d) +
+      ∑ u ∈ G.neighborFinset v, ((G.degree u : ℤ) - d) =
+        (Fintype.card V : ℤ) - d * (d - 1) - 1 := by
+  rw [local_defect_degree G hcodeg, Finset.sum_sub_distrib]
+  simp only [Finset.sum_const, nsmul_eq_mul, SimpleGraph.card_neighborFinset_eq_degree]
+  ring
+
+#print axioms local_defect_degree
+#print axioms local_excess_identity
+
 /-- The row degree of the defect graph, for a regular input graph. -/
 theorem regular_defect_degree
     (hcodeg : ∀ v w : V, v ≠ w → Fintype.card (G.commonNeighbors v w) ≤ 1)
@@ -125,5 +173,23 @@ theorem regular_commute
 
 #print axioms regular_defect_degree
 #print axioms regular_commute
+
+/-- The matrix identity specialized to the actual non-induced four-cycle condition. -/
+theorem square_add_defect_of_c4free (hC4 : ¬ (SimpleGraph.cycleGraph 4).IsContained G) :
+    G.adjMatrix ℤ * G.adjMatrix ℤ + (defectGraph G).adjMatrix ℤ =
+      Matrix.diagonal (fun v => (G.degree v : ℤ) - 1) +
+        Matrix.of (fun _ _ : V => (1 : ℤ)) :=
+  square_add_defect G (fun _ _ h => W18Counting.card_commonNeighbors_le_one G hC4 h)
+
+theorem regular_defect_degree_of_c4free
+    (hC4 : ¬ (SimpleGraph.cycleGraph 4).IsContained G)
+    {d : ℕ} (hregular : G.IsRegularOfDegree d) (v : V) :
+    ((defectGraph G).degree v : ℤ) =
+      (Fintype.card V : ℤ) + d - 1 - d * d :=
+  regular_defect_degree G
+    (fun _ _ h => W18Counting.card_commonNeighbors_le_one G hC4 h) hregular v
+
+#print axioms square_add_defect_of_c4free
+#print axioms regular_defect_degree_of_c4free
 
 end W18Defect

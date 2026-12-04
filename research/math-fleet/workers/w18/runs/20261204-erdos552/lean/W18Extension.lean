@@ -54,7 +54,7 @@ theorem old_neighbors_adj (S : Finset V)
     hva.symm hvb.symm haw hbw
   exact hv (hvw.symm ▸ hw)
 
-variable [DecidableEq V] [DecidableRel G.Adj]
+variable [DecidableRel G.Adj]
 
 /-- The extension bound uses only the triangle-free zero-codegree condition. -/
 theorem old_neighbors_card_le_two_of_zeroCodegree (S : Finset V)
@@ -89,11 +89,11 @@ theorem old_neighbors_card_le_two (S : Finset V)
   exact old_neighbors_card_le_two_of_zeroCodegree G S hC4
     (OldDiameterTwo.zeroCodegreeTriangleFree G S hdiam) hv
 
-variable [Fintype V]
+variable [Fintype V] [DecidableEq V]
 
 /-- The two contributions to the degree of a new vertex are its old neighbors
 and its degree in the graph induced by the new vertices. -/
-theorem degree_partition (S : Finset V) (v : (↑S : Set V)ᶜ) :
+theorem degree_partition (S : Finset V) (v : {w : V // w ∉ S}) :
     G.degree v = (S.filter (G.Adj v)).card +
       (G.induce (↑S : Set V)ᶜ).degree v := by
   classical
@@ -103,44 +103,44 @@ theorem degree_partition (S : Finset V) (v : (↑S : Set V)ᶜ) :
     simp [and_comm]
   have hnew : (G.induce (↑S : Set V)ᶜ).degree v =
       ((G.neighborFinset v).filter (fun w => w ∉ S)).card := by
-    rw [← card_neighborFinset_eq_degree,
-      ← Finset.card_map (Embedding.subtype (· ∈ (↑S : Set V)ᶜ)),
-      G.map_neighborFinset_induce]
+    have hm := congrArg Finset.card (G.map_neighborFinset_induce v)
+    simp only [Finset.card_map, card_neighborFinset_eq_degree] at hm
+    rw [hm]
     congr 1
     ext w
     simp
   rw [hnew, ← hold, ← card_neighborFinset_eq_degree]
-  exact (Finset.filter_card_add_filter_neg_card_eq_card
-    (fun w => w ∈ S) (G.neighborFinset v)).symm
+  exact (Finset.card_filter_add_card_filter_not
+    (s := G.neighborFinset v) (fun w => w ∈ S)).symm
 
-/-- Removing the old diameter-two part costs every new vertex at most two
-neighbors, irrespective of the number of old vertices. -/
-theorem new_degree_lower (S : Finset V)
-    (hC4 : ¬ (cycleGraph 4).IsContained G) (hdiam : OldDiameterTwo G S)
-    (d : ℕ) (hdeg : ∀ v : V, d ≤ G.degree v) (v : (↑S : Set V)ᶜ) :
+/-- Removing the old part costs every new vertex at most two neighbors under
+the zero-codegree hypothesis, irrespective of the number of old vertices. -/
+theorem new_degree_lower_of_zeroCodegree (S : Finset V)
+    (hC4 : ¬ (cycleGraph 4).IsContained G) (hzero : ZeroCodegreeTriangleFree G S)
+    (d : ℕ) (hdeg : ∀ v : V, d ≤ G.degree v) (v : {w : V // w ∉ S}) :
     d - 2 ≤ (G.induce (↑S : Set V)ᶜ).degree v := by
   have hv : (v : V) ∉ S := v.property
-  have hb := old_neighbors_card_le_two G S hC4 hdiam hv
+  have hb := old_neighbors_card_le_two_of_zeroCodegree G S hC4 hzero hv
   have hp := degree_partition G S v
   have hd := hdeg v
   omega
 
-/-- A C₄-free extension preserving an old diameter-two graph must add at least
+/-- A C₄-free extension with the old zero-codegree hypothesis must add at least
 `(d-2)(d-3)+1` vertices if its minimum degree is `d`. Natural subtraction makes
 the statement include the small-degree cases without extra side conditions. -/
-theorem new_vertices_lower (S : Finset V)
-    (hC4 : ¬ (cycleGraph 4).IsContained G) (hdiam : OldDiameterTwo G S)
+theorem new_vertices_lower_of_zeroCodegree (S : Finset V)
+    (hC4 : ¬ (cycleGraph 4).IsContained G) (hzero : ZeroCodegreeTriangleFree G S)
     (d : ℕ) (hdeg : ∀ v : V, d ≤ G.degree v) (hnew : ∃ v : V, v ∉ S) :
     (d - 2) * (d - 3) + 1 ≤ (Finset.univ \ S).card := by
   classical
   obtain ⟨v, hv⟩ := hnew
-  letI : Nonempty ((↑S : Set V)ᶜ) := ⟨⟨v, hv⟩⟩
+  haveI : Nonempty {w : V // w ∉ S} := ⟨⟨v, hv⟩⟩
   have hC4new : ¬ (cycleGraph 4).IsContained (G.induce (↑S : Set V)ᶜ) := by
     intro h
     exact hC4 (h.trans ⟨SimpleGraph.Copy.induce G (↑S : Set V)ᶜ⟩)
   have hm := W18Counting.min_degree_moore_bound (G.induce (↑S : Set V)ᶜ)
-    hC4new (d - 2) (new_degree_lower G S hC4 hdiam d hdeg)
-  have hcard : Fintype.card ((↑S : Set V)ᶜ) = (Finset.univ \ S).card := by
+    hC4new (d - 2) (new_degree_lower_of_zeroCodegree G S hC4 hzero d hdeg)
+  have hcard : Fintype.card {w : V // w ∉ S} = (Finset.univ \ S).card := by
     rw [← Set.toFinset_card]
     congr 1
     ext w
@@ -148,4 +148,26 @@ theorem new_vertices_lower (S : Finset V)
   have hsub : d - 2 - 1 = d - 3 := by omega
   simpa only [hsub, hcard] using hm
 
+/-- The minimum-degree consequence for an old diameter-two graph. -/
+theorem new_degree_lower (S : Finset V)
+    (hC4 : ¬ (cycleGraph 4).IsContained G) (hdiam : OldDiameterTwo G S)
+    (d : ℕ) (hdeg : ∀ v : V, d ≤ G.degree v) (v : {w : V // w ∉ S}) :
+    d - 2 ≤ (G.induce (↑S : Set V)ᶜ).degree v :=
+  new_degree_lower_of_zeroCodegree G S hC4
+    (OldDiameterTwo.zeroCodegreeTriangleFree G S hdiam) d hdeg v
+
+/-- The extension-size consequence for an old diameter-two graph. -/
+theorem new_vertices_lower (S : Finset V)
+    (hC4 : ¬ (cycleGraph 4).IsContained G) (hdiam : OldDiameterTwo G S)
+    (d : ℕ) (hdeg : ∀ v : V, d ≤ G.degree v) (hnew : ∃ v : V, v ∉ S) :
+    (d - 2) * (d - 3) + 1 ≤ (Finset.univ \ S).card :=
+  new_vertices_lower_of_zeroCodegree G S hC4
+    (OldDiameterTwo.zeroCodegreeTriangleFree G S hdiam) d hdeg hnew
+
 end W18Extension
+
+#print axioms W18Extension.old_neighbors_card_le_two_of_zeroCodegree
+#print axioms W18Extension.degree_partition
+#print axioms W18Extension.new_degree_lower_of_zeroCodegree
+#print axioms W18Extension.new_vertices_lower_of_zeroCodegree
+#print axioms W18Extension.new_vertices_lower

@@ -1,0 +1,74 @@
+name: w18 Erdős552 supporting lemma checks
+on:
+  push:
+    branches: [research/math-fleet/w18]
+    paths:
+      - research/math-fleet/workers/w18/runs/20261204-erdos552/lean/**
+      - research/math-fleet/workers/w18/runs/20261204-erdos552/checker/**
+      - .github/workflows/w18-erdos552-helper-check.yml
+permissions:
+  contents: read
+concurrency:
+  group: w18-erdos552-helper-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w18'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PACKET: research/math-fleet/workers/w18/runs/20261204-erdos552
+    steps:
+      - name: Check out exact helper snapshot
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w18/runs/20261204-erdos552
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned toolchain and cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$PACKET/checker/elan-init.sh" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$PACKET/checker/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          (cd formal && lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Basic) > results/imports.log 2>&1
+          cp formal/lake-manifest.json results/
+      - name: Compile the exact supporting lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          cd formal
+          lake env python3 "$GITHUB_WORKSPACE/evidence/$PACKET/checker/verify_helpers.py" \
+            --packet "$GITHUB_WORKSPACE/evidence/$PACKET" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --results "$GITHUB_WORKSPACE/results" \
+            --lean "$lean_bin"
+      - name: Preserve compiler receipts and exact checked sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w18-erdos552-helpers-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.json
+            results/*.log
+            results/*.txt
+            results/sources/*.lean
+          if-no-files-found: warn
+          retention-days: 30
