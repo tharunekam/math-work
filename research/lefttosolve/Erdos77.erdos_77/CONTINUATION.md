@@ -213,3 +213,7 @@ Read [AlternatingDefectCycles.md](AlternatingDefectCycles.md). Exact short satis
 ## Successor run: verified union capacity and forest gluing upper gate
 
 Pinned run 47445101852 passed MixedCoreCapacity (29 verified helper records), archived unchanged. Read [ForestShort.md](ForestShort.md) for exact forest-star messages, flexible local gluing, and the upper bound gamma_short(L)<=|Z|+|B|+|F| (77), bad-star/feedback cost. New ForestShort draft pending. No parent proof.
+
+## Successor run: exact forest endpoint deletion
+
+Read [ForestEndpointDP.md](ForestEndpointDP.md). Four-state rooted tree DP computes exact minimum extra endpoint-deletion cost on a short forest core, giving feedback correction (78). 5000 actual noncopy Paley17 residual tests; every forest DP matched exhaustive endpoint optimization and unpeeled SCC at cost zero. Parent remains open; ForestShort draft awaits its pinned receipt.
