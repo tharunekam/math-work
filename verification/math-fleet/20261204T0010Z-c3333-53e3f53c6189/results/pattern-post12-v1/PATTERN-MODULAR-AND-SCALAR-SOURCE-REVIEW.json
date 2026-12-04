@@ -1,0 +1,144 @@
+{
+  "kind": "independent_read_only_pattern_split_and_scalar_candidate_review",
+  "original_full_source": {
+    "path": "hosted-lean-bridges-v8/derived/PatternNormalization35Review.lean",
+    "bytes": 38944,
+    "sha256": "cd45b005755ffb61a1978202db826100503360cd41fc8adb7ab871d017c13265"
+  },
+  "modular_inventory": {
+    "path": "c3333-pattern-modular-v1/inventory.json",
+    "bytes": 3851,
+    "sha256": "8a98f6cfa7a67e4effc19ef81e571a3c66bb62a75cc93d1461cafa3f6bd7ead2"
+  },
+  "split_file_hashes_verified": true,
+  "body_bytes": 36055,
+  "all_44_declarations_unique": true,
+  "all_26_ordered_reports_preserved": true,
+  "verbatim_chunks_concatenate_to_original": true,
+  "scope_open_options_preserved": true,
+  "previous_source_identifier_references_resolve_transitively": true,
+  "final_module_reaches_all_pattern_predecessors": true,
+  "modules": [
+    {
+      "module": "PatternCatalogIndex35Review",
+      "sha256": "402a893766edc2c38d5913590eb4f4a043bed870df75a8b96367f10f80ff95c2",
+      "imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "previous_module_references": [],
+      "theorem_reports": 8,
+      "body_bytes": 22724
+    },
+    {
+      "module": "PatternRepresentatives35Review",
+      "sha256": "547f26b0dd2aa56e1d2d8c324ddf22888707cc78eb1a4874c7f0a911a963633d",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "previous_module_references": [
+        "PatternCatalogIndex35Review"
+      ],
+      "theorem_reports": 4,
+      "body_bytes": 4744
+    },
+    {
+      "module": "PatternBounds35Review",
+      "sha256": "0c8582d9dd98751f51b59c585c5fff91a14d058559a44df4558201289b295bda",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "previous_module_references": [
+        "PatternCatalogIndex35Review"
+      ],
+      "theorem_reports": 2,
+      "body_bytes": 419
+    },
+    {
+      "module": "PatternTranspose35Review",
+      "sha256": "28746178eea81c27bccbac7e09deb2f13f582b60520c4df8f8b30b9c8c75dee8",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "previous_module_references": [
+        "PatternCatalogIndex35Review"
+      ],
+      "theorem_reports": 1,
+      "body_bytes": 217
+    },
+    {
+      "module": "PatternDistinct35Review",
+      "sha256": "a8fa255356b62019a7c82887799678723438bf33b93e2e763cf5529530d45021",
+      "imports": [
+        "PatternCatalogIndex35Review"
+      ],
+      "previous_module_references": [
+        "PatternCatalogIndex35Review"
+      ],
+      "theorem_reports": 1,
+      "body_bytes": 275
+    },
+    {
+      "module": "PatternFlags35Review",
+      "sha256": "34b903d9aef59f99281a82d4bb26543d6520806cf230161ed88f143a6e2870ed",
+      "imports": [
+        "PatternRepresentatives35Review"
+      ],
+      "previous_module_references": [
+        "PatternCatalogIndex35Review",
+        "PatternRepresentatives35Review"
+      ],
+      "theorem_reports": 2,
+      "body_bytes": 2728
+    },
+    {
+      "module": "PatternNormalization35Review",
+      "sha256": "c34642267daa882a9d264d26de251a93a220d82d6046ceb4b0ae0bc021691d9f",
+      "imports": [
+        "PatternFlags35Review",
+        "PatternBounds35Review",
+        "PatternTranspose35Review",
+        "PatternDistinct35Review"
+      ],
+      "previous_module_references": [
+        "PatternCatalogIndex35Review",
+        "PatternFlags35Review",
+        "PatternRepresentatives35Review",
+        "PatternTranspose35Review"
+      ],
+      "theorem_reports": 8,
+      "body_bytes": 4948
+    }
+  ],
+  "scalar_fragment": {
+    "path": "c3333-pattern-scalar-bounds-v1/bounds.lean.fragment",
+    "bytes": 1207,
+    "sha256": "c23ba9eaba57dc1bd6275a80ce93005087e75fea6b82b1f9a0bbe7736c0ae87e"
+  },
+  "candidate_full_source_sha256": "2082718086ec014a4890c854b600f8f379d2cc2a8fab2e25776546e0f3a1846a",
+  "candidate_change": "Only the proof body of pattern_bounds; the complete theorem header, all literal data and 25 other theorem bodies remain byte-identical.",
+  "pinned_array_api": {
+    "path": "c3333-counter-gates-review-v2/reference/Init-Data-Array-Lemmas.lean",
+    "bytes": 191046,
+    "sha256": "d3d343ae6aec3ee4de41c7008e4391a923befa309428a5aea8681e6c47f32721"
+  },
+  "candidate_api_review": [
+    "Array.all_toList rewrites the list scan to the array scan in the required direction.",
+    "Array.all_eq_true.mp consumes the selected index and proof that it is below catalogRows.size.",
+    "The getElem!_pos rewrite supplies catalogRows, i.val and hi explicitly, matching the accepted symbolic lookup repair shape.",
+    "The four-part fact projects the first two coordinate bounds separately and the next two coordinate pairs as conjunctions. The three insert/singleton membership branches use the matching encoded pair.",
+    "All three codes per imported row use exactly the saved decode (Nat division and remainder by 64)."
+  ],
+  "rows": 658,
+  "coordinate_pairs": 1974,
+  "maximum_coordinate": 16,
+  "static_blocker_found": false,
+  "modular_source_compiled": false,
+  "scalar_proof_compiled": false,
+  "resource_improvement_measured": false,
+  "full_pattern_kernel_checked": false,
+  "full_191_accepted": false,
+  "full_retry_launched": false,
+  "condition": "Use the faithful modular full layout only following the four isolated checks. If a slice fails, address its actual error or resource result before any new full request.",
+  "official_checked": false,
+  "full_root_accepted": false
+}

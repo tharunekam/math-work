@@ -1,0 +1,63 @@
+{
+  "scope": "Isolated exact-body post-12 diagnostics only",
+  "run_id": 47302215644,
+  "job_id": 144936314632,
+  "checked_commit": "321e000a60b88542c8bc4ea23539cc860f6d9756",
+  "strict_pass": false,
+  "raw_receipt_sha256": "e16ecfd16baf971ff6be564b061090f28a96af1d1d3b64d1ea0cd2ce00b20bf4",
+  "artifact_id": 15824841394,
+  "artifact_sha256": "44d3f4aa6bdb093dc24f62a44d5ede6bda1b3717c4d6147cd035dbff64cfa820",
+  "artifact_bytes": 2148122,
+  "actual_reports": 72,
+  "requested_reports": 73,
+  "module_rows": [
+    {
+      "module": "PatternBoundsSliceReview",
+      "passed": true,
+      "elapsed_seconds": 17.414087798999958,
+      "exit_code": 0,
+      "timeout_seconds": 180,
+      "new_oom_kills": 0,
+      "new_oom_events": 0,
+      "compiler_errors": [],
+      "source_sha256": "2bb50f2dfdc9450197e2878316be2f18dcea328007c0995db2742d6cbc6ba898"
+    },
+    {
+      "module": "PatternTransposeSliceReview",
+      "passed": false,
+      "elapsed_seconds": 21.017402024000035,
+      "exit_code": -9,
+      "timeout_seconds": 180,
+      "new_oom_kills": 1,
+      "new_oom_events": 1,
+      "compiler_errors": [],
+      "source_sha256": "c1fcf43bfa5de58d359f69226133fa6f34b3b4238549093d189ae49d9b05676a"
+    },
+    {
+      "module": "PatternNoFixedSliceReview",
+      "passed": true,
+      "elapsed_seconds": 17.215670467999985,
+      "exit_code": 0,
+      "timeout_seconds": 180,
+      "new_oom_kills": 0,
+      "new_oom_events": 0,
+      "compiler_errors": [],
+      "source_sha256": "6e62bd64e8a8ea991b5a12fded56e037caa3e848e96d6b7440a460d58ad593e5"
+    },
+    {
+      "module": "PatternFlagsSliceReview",
+      "passed": true,
+      "elapsed_seconds": 3.2031521470000257,
+      "exit_code": 0,
+      "timeout_seconds": 180,
+      "new_oom_kills": 0,
+      "new_oom_events": 0,
+      "compiler_errors": [],
+      "source_sha256": "54343b5e17d7eb1f771c1ada2dbf73d1f3d385fff5cac8d689bdac79d3b26d7a"
+    }
+  ],
+  "interpretation": "Only the isolated transpose theorem exhausted memory. The original bounds and its corollary, no-fixed theorem, and flag list all passed under their original isolated caps. This justifies targeting the transpose proof; it does not establish the full 26-theorem module. The unchanged full-split launch remains gated.",
+  "full_pattern_accepted": false,
+  "official_checked": false,
+  "publication_ready": false
+}
