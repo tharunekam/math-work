@@ -10,6 +10,7 @@ import os
 import plistlib
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -269,7 +270,7 @@ def site_submissions(state_dir, state, dry_run):
     return active, historical
 
 
-def submit_site_batch(oma, batch, state_dir, key, limits):
+def submit_site_batch(oma, batch, state_dir, key, limits, before_post=None):
     nonce = secrets.token_hex(16)
     submission = sha256(f"{OWNER} {nonce}".encode())[:24]
     directory = state_dir / "site-submissions" / submission
@@ -307,6 +308,16 @@ def submit_site_batch(oma, batch, state_dir, key, limits):
         raise Unavailable("the signed proof request exceeds the site's request limit")
     entry = {"submission": submission, "label": batch["title"], "files": bindings, "status": "sending"}
     (directory / "payload.json").write_bytes(payload)
+    if before_post is not None:
+        ready = False
+        try:
+            ready = before_post()
+        finally:
+            if not ready:
+                # No POST or send journal exists. Discard only this newly signed request.
+                shutil.rmtree(directory)
+        if not ready:
+            return None
     write_json(directory / "index.json", entry)
     batch["site_submission"] = submission
     try:
@@ -745,10 +756,14 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
             entry["status"] = "site_overlap"
             return False
         try:
-            record = submit_site_batch(oma, entry, site["directory"], site["key"], site["limits"])
+            record = submit_site_batch(oma, entry, site["directory"], site["key"], site["limits"],
+                                       before_post=site.get("before_post"))
         except (Unavailable, ValueError, KeyError) as error:
             failure(entry, error)
             return True
+        if record is None:
+            entry["status"] = "dependency_recovery_hold"
+            return False
         if record["state"] != "live":
             failure(entry, Unavailable("Left to Solve switched away from live submission"))
             return True
@@ -1354,15 +1369,25 @@ def dependency_receipt_matches(record, row, plan):
     return type(matches[0].get("seq")) is int and all(matches[0].get(key) == value for key, value in expected.items())
 
 
+def dependency_proof_paths(row):
+    """Exact proof paths from this hypothesis through its enclosing reduction targets."""
+    target = row["target"]
+    paths = [f"proofs/{target}.lean"]
+    for step in reversed(list(re.finditer(r"\.R[1-9][0-9]*\.H[1-9][0-9]*(?=\.|$)", target))):
+        paths.append(f"proofs/{target[:step.start()]}.lean")
+    return paths
+
+
 def dependency_parent_current(row, upstream):
-    """Check the exact parent and the child's vacancy against the canonical snapshot."""
+    """Require the exact parent and a vacant child with no canonical direct proof covering it."""
     child = row["path"]
     parent = row["prerequisite"]
-    paths = (parent["path"], child)
+    proofs = dependency_proof_paths(row)
+    paths = {parent["path"], child, *proofs}
     return (not upstream.get("checker_changes") and upstream_paths_known(upstream, paths)
-            and not set(paths).intersection(upstream.get("changed_files", ()))
+            and paths.isdisjoint(upstream.get("changed_files", ()))
             and upstream["files"].get(parent["path"]) == parent["git_blob"]
-            and child not in upstream["files"])
+            and child not in upstream["files"] and not any(proof in upstream["files"] for proof in proofs))
 
 
 def dependency_reserved_paths(math_work, rows):
@@ -1392,6 +1417,27 @@ def dependency_spent_paths(state, plan):
             and (row["path"], row["gitBlob"]) in approved}
 
 
+def record_dependency_coverage(report, plan, state, snapshot):
+    """Record the canonical direct proof that obviates each unspent retry."""
+    spent = dependency_spent_paths(state, plan)
+    report["consumed"] = len(spent)
+    # Evidence is for this snapshot only. A later removal reopens an unspent retry.
+    known = upstream_paths_known(snapshot, ["proofs/"])
+    report["superseded_at"] = snapshot.get("canonical", snapshot["head"]) if known else None
+    superseded = {}
+    if known:
+        for row in plan["files"]:
+            if row["path"] in spent:
+                continue
+            for path in dependency_proof_paths(row):
+                blob = snapshot["files"].get(path)
+                if isinstance(blob, str) and GIT_SHA.fullmatch(blob):
+                    superseded[row["path"]] = {"proof": path, "git_blob": blob}
+                    break
+    report["superseded"] = superseded
+    return spent
+
+
 def retire_dependency_source(plan, state):
     """Freeze only the explicitly bound original batch; retain its dedup history."""
     if plan is None:
@@ -1414,6 +1460,10 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
     report = {"as_of": timestamp(), "source_submission": plan["submission"], "approved": len(plan["files"]),
               "status": "awaiting live signed queue"}
     state["dependency_recovery"] = report
+    spent = record_dependency_coverage(report, plan, state, upstream)
+    if len(spent) + len(report["superseded"]) == len(plan["files"]):
+        report.update(status="no remaining dependency retries", eligible=0)
+        return False
     if site is None:
         return False
     if upstream.get("checker_changes"):
@@ -1422,7 +1472,6 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
     code, original = site_request(f"/api/submissions/{plan['submission']}")
     if code != 200:
         raise Unavailable(f"the original dependency receipt is unavailable (HTTP {code})")
-    spent = dependency_spent_paths(state, plan)
     source = plan["source_batch"]
     other_batches = {path for batch in state["batches"].values()
                      if not (batch["branch"] == source["branch"] and batch["head"] == source["head"])
@@ -1449,7 +1498,7 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
         priority.update(site_earliest([row["path"] for row in candidates]))
         candidates = [row for row in candidates if row["path"] not in priority]
     report.update(status="awaiting prerequisites or filing priority" if not candidates else "ready for checker",
-                  consumed=len(spent), eligible=len(candidates))
+                  eligible=len(candidates))
     if args.dry_run or not candidates:
         return False
     accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, candidates,
@@ -1465,7 +1514,7 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
     occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [])
     occupied.update(known_open_batch_paths(args.math_work, main))
     occupied.update(active)
-    occupied.update(dependency_spent_paths(state, plan))
+    occupied.update(record_dependency_coverage(report, plan, state, current))
     occupied.update(dependency_reserved_paths(args.math_work, accepted.values()))
     occupied.update(earlier_paths(accepted))
     occupied.update(site_earliest(accepted))
@@ -1486,7 +1535,18 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
     # The temporary retry never enters the ordinary batch journal. The signed
     # submission index is written before POST and governs ambiguous sends.
     batch = prepare_batch(args.oma, upstream["head"], accepted, args.state_dir)
-    live_site = dict(site, limits=settings["limits"])
+
+    def before_post():
+        try:
+            latest = fetch_upstream(args.oma, True)
+            record_dependency_coverage(report, plan, state, latest)
+            return (all(dependency_parent_current(row, latest) for row in accepted.values())
+                    and check_batch_inputs(args.oma, latest["head"], batch))
+        except (Unavailable, ValueError, KeyError) as error:
+            report["error"] = str(error)
+            return False
+
+    live_site = dict(site, limits=settings["limits"], before_post=before_post)
     sent = consider_batch(args.math_work, args.oma, current, batch, state_file, state,
                           True, occupied, site=live_site)
     report.update(status=batch["status"], files=batch["files"])

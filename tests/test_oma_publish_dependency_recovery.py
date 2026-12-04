@@ -21,6 +21,7 @@ CURRENT = "3" * 40
 PARENT = "reductions/Green14.W_3_15.R1.lean"
 TARGET = "Green14.W_3_15.R1.H2"
 CHILD = f"reductions/{TARGET}.R1.lean"
+DIRECT = f"proofs/{TARGET}.lean"
 SIBLING = "proofs/Green14.W_3_15.R1.H1.lean"
 PARENT_BLOB = "5" * 40
 SIGNATURE = "-----BEGIN SSH SIGNATURE-----\nfixture\n-----END SSH SIGNATURE-----"
@@ -100,10 +101,27 @@ class DependencyRecovery(TestCase):
             "stale checker": {"checker_changes": ["reductions"]},
             "parent changed": {"changed_files": [PARENT]},
             "unknown reductions tree": {"unavailable_directories": {"reductions": "offline"}},
+            "unknown proofs tree": {"unavailable_directories": {"proofs": "offline"}},
+            "direct proof removed since local checkout": {"changed_files": [DIRECT]},
         }
         for label, overrides in snapshots.items():
             with self.subTest(snapshot=label):
                 self.assertFalse(publisher.dependency_parent_current(row, canonical() | overrides))
+
+    def test_covering_proofs_follow_complete_hypothesis_components_only(self):
+        _, row, _ = fixture()
+        nested = TARGET + ".R1.H3.R2.H4"
+        parent = f"reductions/{TARGET}.R1.H3.R2.lean"
+        for path in (f"reductions/{nested}.R2.lean", f"proofs/{nested}.lean"):
+            leaf = dict(row, target=nested, path=path, prerequisite={"path": parent, "git_blob": PARENT_BLOB})
+            candidates = publisher.dependency_proof_paths(leaf)
+            self.assertEqual(candidates, [f"proofs/{nested}.lean", f"proofs/{TARGET}.R1.H3.lean",
+                                          DIRECT, "proofs/Green14.W_3_15.lean"])
+            for direct in candidates + [DIRECT.replace("H2.", "H20."), SIBLING,
+                                        f"proofs/{nested}.R1.H1.lean", f"reductions/{TARGET}.R2.lean"]:
+                with self.subTest(leaf=path, direct=direct):
+                    snapshot = {"head": CURRENT, "files": {parent: PARENT_BLOB, direct: "8" * 40}}
+                    self.assertEqual(publisher.dependency_parent_current(leaf, snapshot), direct not in candidates)
 
     def test_restart_remembers_the_sender_of_each_matching_blob(self):
         _, row, original = fixture()
@@ -181,7 +199,7 @@ class DependencyRecovery(TestCase):
             fresh.assert_not_called()
 
     def exercise_recovery(self, *, checker_accepts=True, guard=None, active=False, consumed=False,
-                          reserved=False, replay=None):
+                          reserved=False, replay=None, covered_at=None):
         plan, row, original = fixture()
         with TemporaryDirectory() as tmp, ExitStack() as stack:
             root = Path(tmp)
@@ -245,6 +263,11 @@ class DependencyRecovery(TestCase):
                 final = canonical()
                 if guard == "parent changed":
                     final["files"][PARENT] = "0" * 40
+                if (covered_at == "after check" or
+                        (covered_at == "before POST" and events.count("refresh") == 2)):
+                    final["files"][DIRECT] = "8" * 40
+                    final["canonical"] = "9" * 40
+                    final["changed_files"] = {DIRECT}
                 return final
             def prepare(oma, base, accepted, state_dir):
                 self.assertEqual(base, CURRENT)
@@ -252,8 +275,10 @@ class DependencyRecovery(TestCase):
                 return {"branch": "oma/batch-fresh", "base": base, "head": "7" * 40,
                         "files": {CHILD: row["git_blob"]}, "worker_sources": {},
                         "published": False, "status": "ready", "next_attempt": 0, "title": "fixture"}
-            def signed(oma, batch, directory, key, limits):
+            def signed(oma, batch, directory, key, limits, before_post):
                 self.assertEqual(batch["files"], {CHILD: row["git_blob"]})
+                if not before_post():
+                    return None
                 events.append("signed")
                 receipt = dict(original["receipts"][0], seq=12000, submission=OTHER_SUBMISSION, state="queued")
                 record = dict(original, id=OTHER_SUBMISSION, receipts=[receipt], rejected=[])
@@ -305,10 +330,21 @@ class DependencyRecovery(TestCase):
                 self.assertEqual(restarted["batches"][BRANCH]["status"], "retired")
             else:
                 patch("site_submissions", return_value=({CHILD} if active else set(), set()))
+                initial = canonical()
+                if covered_at == "preflight":
+                    initial["files"][DIRECT] = "8" * 40
                 publisher.recover_dependencies(
-                    args, CURRENT, {"targets": {}}, canonical(), root / "state.json", state,
+                    args, CURRENT, {"targets": {}}, initial, root / "state.json", state,
                     plan, site, {CHILD} if active else set(),
                 )
+                report = state["dependency_recovery"]
+                self.assertEqual(report["consumed"], int(consumed))
+                if covered_at:
+                    self.assertEqual(report["superseded"], {} if consumed else
+                                     {CHILD: {"proof": DIRECT, "git_blob": "8" * 40}})
+                    self.assertEqual(report["superseded_at"], CURRENT if covered_at == "preflight" else "9" * 40)
+                else:
+                    self.assertEqual(report["superseded"], {})
                 self.assertEqual(set(state["batches"]), {BRANCH} if guard == "own open PR" else set(),
                                  "only existing batches belong in the ordinary batch journal")
             post_pr.assert_not_called()
@@ -319,6 +355,35 @@ class DependencyRecovery(TestCase):
         self.assertEqual(events.count("signed"), 1)
         self.assertEqual(events.count("check"), 1)
         self.assertIn("refresh", events[events.index("check") + 1:events.index("signed")])
+
+    def test_covered_recovery_is_held_at_each_canonical_refresh_without_spending_a_retry(self):
+        for stage, expected in [("preflight", []), ("after check", ["check", "refresh"]),
+                                ("before POST", ["check", "refresh", "refresh"])]:
+            with self.subTest(stage=stage):
+                self.assertEqual(self.exercise_recovery(covered_at=stage), expected)
+        self.assertEqual(self.exercise_recovery(covered_at="preflight", consumed=True), [])
+
+    def test_veto_after_signing_leaves_no_post_or_send_journal(self):
+        _, row, _ = fixture()
+        batch = {"files": {CHILD: row["git_blob"]}, "title": "fixture"}
+        limits = dict(files=1, fileBytes=524288, totalBytes=524288, bodyBytes=65536, manifestBytes=4096)
+        with TemporaryDirectory() as tmp, ExitStack() as stack:
+            root = Path(tmp)
+            def sign(*args, **kwargs):
+                Path(args[-1] + ".sig").write_text(SIGNATURE)
+            stack.enter_context(mock.patch.dict(publisher.os.environ, {"SSH_AUTH_SOCK": "fixture"}))
+            stack.enter_context(mock.patch.object(publisher, "git", return_value=row["source"]))
+            stack.enter_context(mock.patch.object(publisher, "run", side_effect=sign))
+            api = stack.enter_context(mock.patch.object(publisher, "site_request"))
+            def guard():
+                journals = root / "site-submissions"
+                self.assertEqual(len(list(journals.glob("*/manifest.sig"))), 1)
+                self.assertFalse(list(journals.glob("*/index.json")))
+                return False
+            self.assertIsNone(publisher.submit_site_batch(None, batch, root, root / "key", limits, guard))
+            api.assert_not_called()
+            self.assertFalse(list((root / "site-submissions").iterdir()))
+            self.assertNotIn("site_submission", batch)
 
     def test_a_checker_failure_or_late_competitor_prevents_signing(self):
         cases = [
@@ -459,3 +524,40 @@ class DependencyRecovery(TestCase):
         self.assertEqual(len(plan["files"]), 73)
         self.assertEqual(len(plan["source_batch"]["files"]), 76)
         self.assertEqual({row["seq"] for row in plan["files"]}, set(range(11177, 11250)))
+
+    def test_each_green14_case_covers_only_its_own_archived_subtree(self):
+        root = Path(__file__).resolve().parents[1]
+        manifest = json.loads((root / publisher.DEPENDENCY_RETRIES).read_bytes())
+        source_plan = deepcopy(manifest)
+        parent = "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2"
+        covered = set()
+        report = {}
+        for case, leaves, reductions in [(2, 4, 1), (3, 13, 4), (4, 38, 13)]:
+            direct = f"proofs/{parent}.H{case}.lean"
+            snapshot = {"head": CURRENT, "files": {direct: "8" * 40}}
+            publisher.record_dependency_coverage(report, manifest, {}, snapshot)
+            suppressed = report["superseded"]
+            self.assertTrue(covered.isdisjoint(suppressed))
+            self.assertEqual(sum(path.startswith("proofs/") for path in suppressed), leaves)
+            self.assertEqual(sum(path.startswith("reductions/") for path in suppressed), reductions)
+            self.assertTrue(all(value == {"proof": direct, "git_blob": "8" * 40} for value in suppressed.values()))
+            self.assertEqual(report["consumed"], 0)
+            covered.update(suppressed)
+        self.assertEqual(covered, {row["path"] for row in manifest["files"]})
+        self.assertEqual(manifest, source_plan)
+        # A partially available snapshot cannot certify an old proof. A removal
+        # in a later complete snapshot also restores eligibility without a retry receipt.
+        unavailable = snapshot | {"unavailable_directories": {"proofs": "offline"}}
+        publisher.record_dependency_coverage(report, manifest, {}, unavailable)
+        self.assertEqual(report["superseded"], {})
+        self.assertIsNone(report["superseded_at"])
+        publisher.record_dependency_coverage(report, manifest, {}, canonical())
+        self.assertEqual(report["superseded"], {})
+        self.assertEqual(report["superseded_at"], CURRENT)
+        unconfirmed = {"batches": {"proposed": {"files": {direct: "8" * 40}, "status": "open"}},
+                       "receipts": {"candidate": {"path": direct, "status": "accepted"}},
+                       "site_receipt_origins": [{"submission": OTHER_SUBMISSION, "path": direct, "gitBlob": "8" * 40}]}
+        for files in ({}, {direct: None}, {direct: "queued"}):
+            publisher.record_dependency_coverage(report, manifest, unconfirmed, {"head": CURRENT, "files": files})
+            self.assertEqual(report["superseded"], {})
+            self.assertEqual(report["consumed"], 0)
