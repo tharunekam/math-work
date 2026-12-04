@@ -1,0 +1,26 @@
+{
+  "kind": "minimal_exact_delta_author_source_review",
+  "source": "WeightedNetwork35Review.lean",
+  "source_bytes": 84239,
+  "source_sha256": "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730",
+  "review_result": "PASS_MINIMAL_BINDER_REPAIR_AUTHOR_REVIEW",
+  "reviewer": "/root/weighted_network_bridge",
+  "independent_review_of_this_revision": false,
+  "theorem_bodies_preserved": 11,
+  "theorem_statements_preserved": 11,
+  "only_two_identifier_tokens_changed": true,
+  "all_finite_data_preserved": true,
+  "actual_failure_receipt_sha256": "113815e1f53cf1d13b117bfdf95d81ba2cf6f0eabb4e3a15c474e3900f142258",
+  "findings": [
+    "The actual first compiler error rejects the unescaped binder variable at line19.",
+    "Renaming its binder and single bound occurrence to idx removes precisely that invalid spelling.",
+    "The complete remaining Lean source is byte-identical to V1, including all 11 theorem statements and proof bodies.",
+    "The V1 independent source-shape review missed this parser error; it remains historical evidence only.",
+    "Five dependency modules passed in the actual unsuccessful V1 run; the repaired new module has not run."
+  ],
+  "reviewer_executed_lean": false,
+  "new_modules_kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

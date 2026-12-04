@@ -1,0 +1,13 @@
+--- WeightedNetwork35Review.v1.lean
++++ WeightedNetwork35Review.v2.lean
+@@ -16,8 +16,8 @@
+ 
+ namespace Packing35.WeightedNetworkReview
+ 
+-def bitValue (assign : ℕ → Bool) (variable : ℕ) : ℕ :=
+-  CounterGatesReview.bit (literalValue assign (variable, true))
++def bitValue (assign : ℕ → Bool) (idx : ℕ) : ℕ :=
++  CounterGatesReview.bit (literalValue assign (idx, true))
+ 
+ /-- Exact ledger gates at level 0, retaining input occurrence order. -/
+ def crossLevel0 : List (Gate ℕ) := [
