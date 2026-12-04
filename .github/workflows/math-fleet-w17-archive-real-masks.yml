@@ -1,0 +1,69 @@
+name: Archive one w17 real-product search
+on:
+  push:
+    branches: [research/math-fleet/w17]
+    paths:
+      - .github/workflows/math-fleet-w17-archive-real-masks.yml
+      - research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/collect_47314832607.py
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: math-fleet-w17-archive-real-masks-47314832607
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w17'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 58
+    steps:
+      - name: Read immutable collector
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: code
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/collect_47314832607.py
+      - name: Wait for the specified mathematical job and retrieve its evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 99); do
+            status=$(gh run view 47314832607 -R tharunekam/math-work --json status --jq .status)
+            if [ "$status" = completed ]; then break; fi
+            sleep 30
+          done
+          test "$status" = completed
+          test "$(gh run view 47314832607 -R tharunekam/math-work --json headSha --jq .headSha)" = abacca00b2f4c8c1d2f4db4eb7acd189269f54f6
+          gh run download 47314832607 -R tharunekam/math-work --dir "$RUNNER_TEMP/w17-input"
+          python3 -B "code/research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/collect_47314832607.py" "$RUNNER_TEMP/w17-input" "$RUNNER_TEMP/w17-output"
+      - name: Check out the worker branch for its receipt-only commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w17
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/receipts/47314832607/
+      - name: Commit verified trace hashes and original solver output
+        working-directory: worker
+        env:
+          DEST: research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/receipts/47314832607
+        run: |
+          set -euo pipefail
+          mkdir -p "$DEST"
+          cp -R "$RUNNER_TEMP/w17-output/." "$DEST/"
+          git add -- "$DEST"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Erdos128 Vega H1: preserve real-product solver decisions and exact mask inequalities; target sorry=1'
+          for retry in 1 2 3; do
+            if git push origin HEAD:refs/heads/research/math-fleet/w17; then exit 0; fi
+            git fetch origin refs/heads/research/math-fleet/w17
+            git rebase FETCH_HEAD
+          done
+          exit 1
