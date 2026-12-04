@@ -1,0 +1,5 @@
+# Upper limit for a specified wheel search
+
+Keeping the original 55 residues fixed, allow arbitrary residues at every fresh odd prime at most 100,000,000 whose Pisano period divided by its gcd with 10,080 is 1,2,3,5,7,11,13 or 17. The nonnegative mass distribution over 3,360 base cells in the certificate gives an upper bound on the minimum even-Fibonacci weight for **any** such assignment. The verifier sums the largest possible residue-bucket mass for each prime; an average bounds the minimum. It checks upper rather than lower logarithmic weights using integer powers. The resulting upper bound is 20544293959059556 / 20910433141678080, strictly below 1. This is a limit on those specific candidates: the constructive 347-prime wheel uses extra multipliers 19 and 23 and is outside this upper-bound inventory. Even crossing unit weight would not in itself prove the required logarithmic survivor bound.
+
+Run `node verify-period-weight.mjs period-weight-certificate.json`. Both the search reviewer and lane owner replayed the arithmetic, independently of each other, with identical exact output. No Lean or full-root claim.
