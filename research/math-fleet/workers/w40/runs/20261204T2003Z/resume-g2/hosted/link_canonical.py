@@ -6,11 +6,33 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from unittest.mock import patch
 
 HERE=Path(__file__).resolve().parent
 ASSEMBLY=HERE.parent/'assembly'
 sys.path.insert(0,str(ASSEMBLY))
 from research_job import extract
+import compile_complete
+
+
+def compile_with_module_docstring(tree, compiler, terms, records, env):
+    base_build = compile_complete.build
+
+    def build(lean, path, module, check_axioms=False):
+        if module == 'Complete':
+            source = path / 'Complete.lean'
+            body = source.read_text()
+            heading = '\nnamespace W40Complete\n'
+            if body.count(heading) != 1:
+                raise ValueError('Could not locate the generated root namespace')
+            doc = '\n/-! # Finite case proof of the canonical Erdős 107 reduction -/\n'
+            source.write_text(body.replace(heading, doc + heading))
+        return base_build(lean, path, module, check_axioms)
+
+    arguments = [str(ASSEMBLY / 'compile_complete.py'), str(tree), compiler, str(terms), str(records)]
+    with patch.object(compile_complete, 'build', build), patch.object(sys, 'argv', arguments), \
+         patch.dict(os.environ, LEAN_PATH=env['LEAN_PATH']):
+        compile_complete.main()
 
 def execute():
     p=argparse.ArgumentParser(description=__doc__)
@@ -43,7 +65,7 @@ def execute():
                         raise ValueError('Inconsistent base')
                 else:os.link(file,target)
     extract(tree)
-    subprocess.run([sys.executable,str(ASSEMBLY/'compile_complete.py'),str(tree/'TREE.json'),compiler,str(terms),str(records)],check=True,env=env)
+    compile_with_module_docstring(tree/'TREE.json', compiler, terms, records, env)
     report=json.loads((terms/'complete-receipt.json').read_bytes())
     if report['standalone'] or report['root']['exit_code']!=0:raise ValueError('Canonical import required')
 if __name__=='__main__':execute()
