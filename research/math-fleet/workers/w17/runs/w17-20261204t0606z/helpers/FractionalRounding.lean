@@ -524,3 +524,99 @@ theorem fractional_pair_obstruction
   linarith only [hbad, hpair]
 
 end MathFleetFractionalRounding
+
+
+
+namespace MathFleetFractionalRounding
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 2000000
+
+noncomputable def P {V : Type} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (w f : V → ℝ) : ℝ :=
+  Q G f + Q G (fun x => w x - f x)
+
+theorem pair_line_identity {V : Type} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (w u v : V → ℝ) (t : ℝ) :
+    P G w (fun x => u x + t * v x) =
+      (1 - t) * P G w u + t * P G w (fun x => u x + v x) +
+        2 * (t ^ 2 - t) * Q G v := by
+  have hterm : ∀ x y : V,
+      (if G.Adj x y then (u x + t * v x) * (u y + t * v y) else 0) +
+      (if G.Adj x y then (w x - (u x + t * v x)) *
+        (w y - (u y + t * v y)) else 0) =
+      (1 - t) * ((if G.Adj x y then u x * u y else 0) +
+        (if G.Adj x y then (w x - u x) * (w y - u y) else 0)) +
+      t * ((if G.Adj x y then (u x + v x) * (u y + v y) else 0) +
+        (if G.Adj x y then (w x - (u x + v x)) *
+          (w y - (u y + v y)) else 0)) +
+      2 * (t ^ 2 - t) * (if G.Adj x y then v x * v y else 0) := by
+    intro x y
+    split_ifs <;> ring
+  calc
+    P G w (fun x => u x + t * v x) =
+        ∑ x : V, ∑ y : V,
+          ((if G.Adj x y then (u x + t * v x) * (u y + t * v y) else 0) +
+          (if G.Adj x y then (w x - (u x + t * v x)) *
+            (w y - (u y + t * v y)) else 0)) := by
+      simp only [P, Q, Finset.sum_add_distrib]
+    _ = ∑ x : V, ∑ y : V,
+        ((1 - t) * ((if G.Adj x y then u x * u y else 0) +
+          (if G.Adj x y then (w x - u x) * (w y - u y) else 0)) +
+        t * ((if G.Adj x y then (u x + v x) * (u y + v y) else 0) +
+          (if G.Adj x y then (w x - (u x + v x)) *
+            (w y - (u y + v y)) else 0)) +
+        2 * (t ^ 2 - t) * (if G.Adj x y then v x * v y else 0)) := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      apply Finset.sum_congr rfl
+      intro y hy
+      exact hterm x y
+    _ = (1 - t) * P G w u + t * P G w (fun x => u x + v x) +
+        2 * (t ^ 2 - t) * Q G v := by
+      simp only [P, Q, mul_add, Finset.mul_sum, Finset.sum_add_distrib]
+
+theorem zero_energy_direction_obstruction
+    {V : Type} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (w : V → ℝ)
+    (hobs : ∀ f : V → ℝ,
+      (∀ x, 0 ≤ f x ∧ f x ≤ w x) →
+      (∑ x, f x) = 1 / 2 → 2 < 25 * P G w f)
+    (u v : V → ℝ) (hu : ∀ x, 0 ≤ u x) (hv : ∀ x, 0 ≤ v x)
+    (huv : ∀ x, u x + v x ≤ w x)
+    (hzero : Q G v = 0)
+    (r m : ℝ) (hr : 0 ≤ r) (hm : 0 < m) (hrm : r ≤ m)
+    (hsumu : (∑ x, u x) + r = 1 / 2)
+    (hsumv : (∑ x, v x) = m) :
+    0 < (m - r) * (25 * P G w u - 2) +
+      r * (25 * P G w (fun x => u x + v x) - 2) := by
+  let t : ℝ := r / m
+  have htm : t * m = r := by
+    dsimp [t]
+    field_simp [ne_of_gt hm]
+  have ht0 : 0 ≤ t := div_nonneg hr (le_of_lt hm)
+  have ht1 : t ≤ 1 := by
+    by_contra hn
+    have hp := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) hm
+    nlinarith only [htm, hrm, hp]
+  have hbound : ∀ x, 0 ≤ u x + t * v x ∧ u x + t * v x ≤ w x := by
+    intro x
+    constructor
+    · exact add_nonneg (hu x) (mul_nonneg ht0 (hv x))
+    · have htv := mul_le_mul_of_nonneg_right ht1 (hv x)
+      linarith only [huv x, htv]
+  have hsum : (∑ x, u x + t * v x) = 1 / 2 := by
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, hsumv, htm]
+    exact hsumu
+  have hbad := hobs (fun x => u x + t * v x) hbound hsum
+  rw [pair_line_identity, hzero] at hbad
+  have hp := mul_pos (sub_pos.mpr hbad) hm
+  have hmul0 : t * m * P G w u = r * P G w u :=
+    congrArg (fun z : ℝ => z * P G w u) htm
+  have hmul1 : t * m * P G w (fun x => u x + v x) =
+      r * P G w (fun x => u x + v x) :=
+    congrArg (fun z : ℝ => z * P G w (fun x => u x + v x)) htm
+  nlinarith only [hp, htm, hmul0, hmul1]
+
+end MathFleetFractionalRounding
