@@ -1,0 +1,62 @@
+{
+  "kind": "actual_pattern_symbolic_prefix_v1_result_analysis",
+  "diagnostic_only": true,
+  "run_id": 47293756565,
+  "job_id": 144908174897,
+  "checked_commit": "53c51c86e3cf6b346d09964cd205bb10044e0074",
+  "raw_receipt_bytes": 22322,
+  "raw_receipt_sha256": "f61d356725eac4fe5c8e13bb2c07d259911f44b23e31702e719c582220705643",
+  "artifact_id": 15821940986,
+  "artifact_bytes": 690508,
+  "artifact_sha256": "9104de7de2c337d926b02f9abacb956fbcd19754b83f5da86806cea94a46faf4",
+  "artifact_integrity_passed": true,
+  "strict_request": {
+    "modules": 3,
+    "reports": 68,
+    "passed": false
+  },
+  "successful_dependency_modules": 2,
+  "successful_dependency_reports": 60,
+  "audit_scope": "successful_modules_only",
+  "module": {
+    "module": "PatternPrefixKReview",
+    "source_sha256": "06cb748fe4433cb9c0871dec3aec48736208343441117858a78ed6acdc6f11d7",
+    "kernel_compile_success": false,
+    "elapsed_seconds": 33.227800108,
+    "timeout_seconds": 180,
+    "exit_code": 1,
+    "stopped_for": null,
+    "compiler_errors": [
+      {
+        "caption": "",
+        "data": "failed to synthesize instance of type class\n  GetElem? \u2115 \u2115 ?m.103 LT.lt\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+        "endPos": {
+          "column": 57,
+          "line": 842
+        },
+        "fileName": "/packet/derived/PatternPrefixKReview.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "lean.synthInstanceFailed._namedError",
+        "pos": {
+          "column": 38,
+          "line": 842
+        },
+        "severity": "error"
+      }
+    ],
+    "stdout_sha256": "ab1c1978cca77f2987e8d31326b0639b37ef78e4b0ca282446e1993465f82cab",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  },
+  "interpretation": "The single actual error is typeclass synthesis for GetElem? Nat Nat at the getElem!_pos application in the local symbolic lookup proof, prefixline842. The module exits1 after33.227800108 seconds, with no timeout or memory event. Geometry and PhysicalSymmetry account for all60 reported declarations; none of the eight diagnostic declarations is credited. Repair only the observed API application and rerun the same bounded eight-statement neighborhood before a full Pattern request. This failed elaboration is not evidence that the repaired full proof has improved resource behavior.",
+  "mathematical_progress_increment_asserted": false,
+  "full_pattern_module_checked": false,
+  "full_pattern_acceptance": false,
+  "full_pattern_reports_still_required": 26,
+  "full_bridge_reports_still_required": 191,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

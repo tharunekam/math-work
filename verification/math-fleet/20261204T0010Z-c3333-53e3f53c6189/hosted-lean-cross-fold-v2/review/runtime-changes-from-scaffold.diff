@@ -1,0 +1,29 @@
+--- hosted-lean-cross-fold-v1/run_hosted.py
++++ hosted-lean-cross-fold-v2/run_hosted.py
+@@ -40,7 +40,7 @@
+     "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+     "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+     "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+-    "WeightedNetwork35Review": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9",
++    "WeightedNetwork35Review": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628",
+     "CrossExtension35Review": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc",
+     "CrossFold35Review": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735"
+ }
+@@ -74,7 +74,7 @@
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+ PACKET_KIND = "hosted_cross_fold"
+-PACKET_REVISION = 1
++PACKET_REVISION = 2
+ THEOREM_COUNT = 87
+ NEW_THEOREM_COUNT = 13
+ DEPENDENCY_THEOREM_COUNT = 74
+@@ -211,7 +211,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated cross fold v1 request")
++            "Expected the isolated cross fold v2 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
