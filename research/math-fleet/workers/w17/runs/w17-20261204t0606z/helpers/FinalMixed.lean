@@ -6763,8 +6763,10 @@ theorem independent_base_fractional
     exact Finset.sum_nonneg (fun z _ => hw z)
 
   have hKS : K ⊆ S := fun _ hz => (Finset.mem_filter.mp hz).1
-  have hIK : Disjoint I K := Finset.disjoint_left.mpr (fun hx hy =>
-    Finset.disjoint_left.mp hIS hx (hKS hy))
+  have hIK : Disjoint I K := by
+    rw [Finset.disjoint_left]
+    intro z hzI hzK
+    exact Finset.disjoint_left.mp hIS hzI (hKS hzK)
   have hKInd : ∀ x ∈ K, ∀ y ∈ K, ¬ R x y := by
     intro x hx y hy
     exact hTF x u y (hSymm u x (Finset.mem_filter.mp hx).2) (Finset.mem_filter.mp hy).2

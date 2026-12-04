@@ -5,11 +5,12 @@ on:
     paths:
       - .github/workflows/math-fleet-w17-upstream-bridge.yml
       - research/math-fleet/workers/w17/runs/w17-20261204t0606z/verification/check_upstream_bridge.py
+      - research/math-fleet/workers/w17/runs/w17-20261204t0606z/proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.lean
 permissions:
   contents: read
 concurrency:
   group: math-fleet-w17-upstream-bridge
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w17'
