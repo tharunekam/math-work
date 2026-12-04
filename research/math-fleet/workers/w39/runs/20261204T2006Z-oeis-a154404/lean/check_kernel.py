@@ -11,6 +11,7 @@ import subprocess
 import sys
 
 from build_run import build
+from build_pratt import build as build_exact
 
 
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
@@ -63,13 +64,21 @@ def check(formal, results):
     certificate = packet / "certificate-84946903395355.json"
     require(hashlib.sha256(certificate.read_bytes()).hexdigest() == "6ee7f2db62f91478dc6e70d21c228fca4cf2df73e94bdfe9afd53f63e72a07b9", "certificate hash")
     require(build(certificate) == (packet / "FourUpper.lean").read_text(), "generated proof differs")
-    for filename in ("BoundedCount.lean", "FourUpper.lean"):
+    witnesses = packet / "witness-84946903395355.json"
+    require(hashlib.sha256(witnesses.read_bytes()).hexdigest() == "08e1253932c71893339ee0fd803aafb3dc5c819866d6ada3e5705f83b651a923", "witness hash")
+    require(build_exact(json.loads(witnesses.read_text())) == (packet / "FourExact.lean").read_text(),
+            "generated Lucas proof differs")
+    for filename in ("BoundedCount.lean", "FourUpper.lean", "PrattSteps.lean", "FourExact.lean"):
         shutil.copyfile(packet / filename, results / filename)
     names = ["HouZengCertificate." + n for n in (*NAMES, "a_le_exception_card",
              "centralValue_eq", "catalanValue_eq", "row_covers")]
     names.append("HouZengRegression.count_le")
+    names.extend(["HouZengPratt.pow_step", "HouZengPratt.chain_sound", "HouZengFour.count_ge",
+                  "HouZengFour.count_eq"])
+    names.extend("HouZengFour.prime" + str(w["p"]) for w in json.loads(witnesses.read_text())["representations"])
     audit = results / "Audit.lean"
-    audit.write_text("import FourUpper\n"
+    audit.write_text("import FourExact\n"
+                     "example : OMA.S_oeis_a154404.a 84946903395355 = 4 := HouZengFour.count_eq\n"
                      "example : OMA.S_oeis_a154404.a 84946903395355 ≤ 4 := HouZengRegression.count_le\n" +
                      "".join(f"#print axioms {name}\n" for name in names))
 
@@ -78,6 +87,8 @@ def check(formal, results):
         ("helper", ["-o", "ResidualCertificate.olean", helper.name]),
         ("bounded", ["-o", "BoundedCount.olean", "BoundedCount.lean"]),
         ("four_upper", ["-o", "FourUpper.olean", "FourUpper.lean"]),
+        ("pratt", ["-o", "PrattSteps.olean", "PrattSteps.lean"]),
+        ("exact", ["-o", "FourExact.olean", "FourExact.lean"]),
         ("audit", [audit.name]),
     ):
         cmd = [compiler, *args]
@@ -96,11 +107,11 @@ def check(formal, results):
         axioms = sorted(x.strip() for x in values[1].split(",") if x.strip()) if values else []
         require(set(axioms) <= ALLOWED, f"unexpected axioms for {name}: {axioms}")
         reports[name] = axioms
-    return {"status": "kernel_checked", "scope": "finite upper bound",
-            "checked_statement": "OMA.S_oeis_a154404.a 84946903395355 ≤ 4",
+    return {"status": "kernel_checked", "scope": "exact finite count",
+            "checked_statement": "OMA.S_oeis_a154404.a 84946903395355 = 4",
             "certificate_sha256": hashlib.sha256(certificate.read_bytes()).hexdigest(),
             "module_sha256": {f: hashlib.sha256((results / f).read_bytes()).hexdigest()
-                              for f in ("BoundedCount.lean", "FourUpper.lean")},
+                              for f in ("BoundedCount.lean", "FourUpper.lean", "PrattSteps.lean", "FourExact.lean")},
             "root_established": False, "submitted": False, "official_checked": False,
             "toolchain": version, "formal_commit": FORMAL, "mathlib_commit": MATHLIB,
             "statement_git_blob": STATEMENT_BLOB,
