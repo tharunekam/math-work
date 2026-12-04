@@ -1,10 +1,33 @@
 import Mathlib
 
+set_option maxHeartbeats 2000000
+
 namespace MathFleetC5Deletion
 noncomputable section
 open scoped BigOperators
 
 abbrev C := Fin 5
+
+private theorem cadd_0_1 : (0 : C) + 1 = 1 := rfl
+private theorem cadd_0_2 : (0 : C) + 2 = 2 := rfl
+private theorem cadd_0_3 : (0 : C) + 3 = 3 := rfl
+private theorem cadd_0_4 : (0 : C) + 4 = 4 := rfl
+private theorem cadd_1_1 : (1 : C) + 1 = 2 := rfl
+private theorem cadd_1_2 : (1 : C) + 2 = 3 := rfl
+private theorem cadd_1_3 : (1 : C) + 3 = 4 := rfl
+private theorem cadd_1_4 : (1 : C) + 4 = 0 := rfl
+private theorem cadd_2_1 : (2 : C) + 1 = 3 := rfl
+private theorem cadd_2_2 : (2 : C) + 2 = 4 := rfl
+private theorem cadd_2_3 : (2 : C) + 3 = 0 := rfl
+private theorem cadd_2_4 : (2 : C) + 4 = 1 := rfl
+private theorem cadd_3_1 : (3 : C) + 1 = 4 := rfl
+private theorem cadd_3_2 : (3 : C) + 2 = 0 := rfl
+private theorem cadd_3_3 : (3 : C) + 3 = 1 := rfl
+private theorem cadd_3_4 : (3 : C) + 4 = 2 := rfl
+private theorem cadd_4_1 : (4 : C) + 1 = 0 := rfl
+private theorem cadd_4_2 : (4 : C) + 2 = 1 := rfl
+private theorem cadd_4_3 : (4 : C) + 3 = 2 := rfl
+private theorem cadd_4_4 : (4 : C) + 4 = 3 := rfl
 
 def cycAdj (i j : C) : Prop := j = i + 1 ∨ i = j + 1
 instance : DecidableRel cycAdj := fun i j => by unfold cycAdj; infer_instance
@@ -63,7 +86,8 @@ theorem pairMean_legal (lam : C → Bool → ℝ)
   have h4f := hlam 4 false
   have h4t := hlam 4 true
   fin_cases x <;> fin_cases y <;>
-    norm_num [cycAdj, pairMean, mean10, sum_fin5, coeff, pivot] at h ⊢ <;>
+    norm_num [cycAdj, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4, Fin.ext_iff] at h <;>
+    norm_num [pairMean, mean10, sum_fin5, coeff, pivot, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4, Fin.ext_iff] <;>
     linarith only [h0f, h0t, h1f, h1t, h2f, h2t, h3f, h3t, h4f, h4t]
 
 theorem pairMean_illegal (lam : C → Bool → ℝ)
@@ -80,7 +104,8 @@ theorem pairMean_illegal (lam : C → Bool → ℝ)
   have h4f := hlam 4 false
   have h4t := hlam 4 true
   fin_cases x <;> fin_cases y <;>
-    norm_num [cycAdj, pairMean, mean10, sum_fin5, coeff, pivot] at h ⊢ <;>
+    norm_num [cycAdj, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4, Fin.ext_iff] at h <;>
+    norm_num [pairMean, mean10, sum_fin5, coeff, pivot, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4, Fin.ext_iff] <;>
     nlinarith only [h0f, h0t, h1f, h1t, h2f, h2t, h3f, h3t, h4f, h4t]
 
 theorem mean10_sum {T : Type*} [Fintype T] (f : T → C → Bool → ℝ) :
@@ -128,7 +153,7 @@ theorem half_mass (X : C → ℝ) (hpos : ∀ j, 0 < X j)
   have h3 := ne_of_gt (hpos 3)
   have h4 := ne_of_gt (hpos 4)
   fin_cases i <;> cases b <;>
-    norm_num [sum_fin5, coeff, pivot, fraction, residual] <;>
+    norm_num [sum_fin5, coeff, pivot, fraction, residual, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4, Fin.ext_iff] <;>
     field_simp [h0,h1,h2,h3,h4] <;> ring
 
 theorem template_cost (X : C → ℝ) (hpos : ∀ j, 0 < X j)
@@ -141,7 +166,7 @@ theorem template_cost (X : C → ℝ) (hpos : ∀ j, 0 < X j)
   have h3 := ne_of_gt (hpos 3)
   have h4 := ne_of_gt (hpos 4)
   fin_cases i <;> cases b <;>
-    norm_num [classCost, template, sum_fin5, coeff, pivot, fraction, residual, cycAdj] <;>
+    norm_num [classCost, template, sum_fin5, coeff, pivot, fraction, residual, cycAdj, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4, Fin.ext_iff] <;>
     field_simp [h0,h1,h2,h3,h4] <;> ring
 
 theorem template_mean (X : C → ℝ) (hsum : (∑ j, X j) = 1)
@@ -153,7 +178,7 @@ theorem template_mean (X : C → ℝ) (hsum : (∑ j, X j) = 1)
     linarith only [hsum]
   unfold mean10
   simp_rw [template_cost X hpos]
-  norm_num [sum_fin5, residual]
+  norm_num [sum_fin5, residual, cadd_0_1, cadd_0_2, cadd_0_3, cadd_0_4, cadd_1_1, cadd_1_2, cadd_1_3, cadd_1_4, cadd_2_1, cadd_2_2, cadd_2_3, cadd_2_4, cadd_3_1, cadd_3_2, cadd_3_3, cadd_3_4, cadd_4_1, cadd_4_2, cadd_4_3, cadd_4_4]
   rw [h4]
   ring
 
@@ -228,7 +253,17 @@ theorem good_mass_bounds (y : C → ℝ) (e : ℝ)
   have h3 : y 3 + y 0 ≤ 2/5 := hind 3
   have h4 : y 4 + y 1 ≤ 2/5 := hind 4
   rw [sum_fin5] at hsum
-  fin_cases i <;> constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
+  fin_cases i
+  · change 1/5-e ≤ y 0 ∧ y 0 ≤ 1/5+e
+    constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
+  · change 1/5-e ≤ y 1 ∧ y 1 ≤ 1/5+e
+    constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
+  · change 1/5-e ≤ y 2 ∧ y 2 ≤ 1/5+e
+    constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
+  · change 1/5-e ≤ y 3 ∧ y 3 ≤ 1/5+e
+    constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
+  · change 1/5-e ≤ y 4 ∧ y 4 ≤ 1/5+e
+    constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
 
 theorem nonnegative_class_pair_le_sum (z : C → ℝ) (e : ℝ)
     (hz : ∀ i, 0 ≤ z i) (hsum : (∑ i, z i) = e) (i : C) :
@@ -239,7 +274,17 @@ theorem nonnegative_class_pair_le_sum (z : C → ℝ) (e : ℝ)
   have h3 := hz 3
   have h4 := hz 4
   rw [sum_fin5] at hsum
-  fin_cases i <;> norm_num <;> linarith only [h0,h1,h2,h3,h4,hsum]
+  fin_cases i
+  · change z 0 + z 2 ≤ e
+    linarith only [h0,h1,h2,h3,h4,hsum]
+  · change z 1 + z 3 ≤ e
+    linarith only [h0,h1,h2,h3,h4,hsum]
+  · change z 2 + z 4 ≤ e
+    linarith only [h0,h1,h2,h3,h4,hsum]
+  · change z 3 + z 0 ≤ e
+    linarith only [h0,h1,h2,h3,h4,hsum]
+  · change z 4 + z 1 ≤ e
+    linarith only [h0,h1,h2,h3,h4,hsum]
 
 theorem reassigned_bounds (y z : C → ℝ) (e : ℝ)
     (hy : (∑ i, y i) = 1-e)

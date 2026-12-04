@@ -9,7 +9,10 @@ variable {V : Type u}
 
 /-- The five-cycle adjacency convention used throughout the deletion collar. -/
 def cycleAdj (i j : Fin 5) : Prop := j = i + 1 ∨ i = j + 1
-instance : DecidableRel cycleAdj := fun i j => by unfold cycleAdj; infer_instance
+
+instance cycleAdj_decidable : DecidableRel cycleAdj := fun i j => by
+  unfold cycleAdj
+  infer_instance
 
 theorem cycleAdj_symm (i j : Fin 5) : cycleAdj i j ↔ cycleAdj j i := by
   simp only [cycleAdj, or_comm]
@@ -97,15 +100,13 @@ theorem shared_class_charge
   apply Finset.sum_le_sum
   intro z hz
   by_cases hj : g z = j
-  · have hzu : cycleAdj (g u) (g z) := by simpa [hj] using hu
-    have hzv : cycleAdj (g v) (g z) := by simpa [hj] using hv
-    by_cases hru : R u z
+  · by_cases hru : R u z
     · have hrv : ¬ R v z := fun h => hdisj z hz ⟨hru, h⟩
-      simp [hj, hzu, hzv, hru, hrv]
+      simp [hj, hu, hv, hru, hrv]
     · by_cases hrv : R v z
-      · simp [hj, hzu, hzv, hru, hrv]
+      · simp [hj, hu, hv, hru, hrv]
       · have h : w z ≤ w z + w z := by linarith [hw z hz]
-        simpa [hj, hzu, hzv, hru, hrv] using h
+        simpa [hj, hu, hv, hru, hrv] using h
   · simp only [hj, if_false]
     apply add_nonneg
     · split_ifs <;> simp_all
@@ -187,8 +188,8 @@ theorem twice_cut_le_total
       simp [hu, hv, hF u v]
   have hsum :
       (∑ u : V, ∑ v : V,
-        (if bad u ∧ ¬ bad v then F u v else 0) +
-        (if ¬ bad u ∧ bad v then F u v else 0)) ≤
+        ((if bad u ∧ ¬ bad v then F u v else 0) +
+        (if ¬ bad u ∧ bad v then F u v else 0))) ≤
       ∑ u : V, ∑ v : V, F u v := by
     exact Finset.sum_le_sum (fun u hu =>
       Finset.sum_le_sum (fun v hv => hpoint u v))
@@ -234,5 +235,395 @@ theorem sum_label_pair
       exact sum_label_fiber g (f u) (H (g u))
 
 end WholeVertexSums
+
+section VertexAccounting
+
+variable [Fintype V] [DecidableEq V]
+variable (R : V → V → Prop) [DecidableRel R]
+variable (g : V → Fin 5) (w : V → ℝ)
+variable (bad : V → Prop) [DecidablePred bad]
+
+/-- Complete vertex-level charge, including the two orientations of the
+missing bad-good edges. All actual edges incident to a good vertex must be
+legal in the extended five-type template. -/
+theorem ordered_illegal_le_missing_ninth
+    (hw : ∀ u, 0 ≤ w u)
+    (hsym : ∀ u v, R u v ↔ R v u)
+    (htri : ∀ u v z : V, R u v → R u z → R v z → False)
+    (hlegal : ∀ u v, R u v → (¬ bad u ∨ ¬ bad v) →
+      cycleAdj (g u) (g v))
+    (hy : ∀ j : Fin 5,
+      (9 : ℝ) / 50 ≤ goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w j)
+    (he : (∑ u : V, if bad u then w u else 0) ≤ (1 : ℝ) / 50) :
+    (∑ u : V, ∑ v : V,
+      if R u v ∧ ¬ cycleAdj (g u) (g v) then w u * w v else 0) ≤
+    (∑ u : V, ∑ v : V,
+      if cycleAdj (g u) (g v) ∧ ¬ R u v then w u * w v else 0) / 9 := by
+  classical
+  let G : Finset V := Finset.univ.filter (fun z => ¬ bad z)
+  let l : V → ℝ := missingGood R g G w
+  let wB : V → ℝ := fun u => if bad u then w u else 0
+  let K : V → V → Prop := fun u v => R u v ∧ ¬ cycleAdj (g u) (g v)
+  let F : V → V → ℝ := fun u v =>
+    if cycleAdj (g u) (g v) ∧ ¬ R u v then w u * w v else 0
+  let e : ℝ := ∑ u : V, wB u
+  let L : ℝ := ∑ u : V, wB u * l u
+  let I : ℝ := ∑ u : V, ∑ v : V, if K u v then w u * w v else 0
+  let D : ℝ := ∑ u : V, ∑ v : V, F u v
+  have hwB (u : V) : 0 ≤ wB u := by
+    dsimp [wB]
+    split_ifs <;> simp_all
+  have hl (u : V) : 0 ≤ l u :=
+    missingGood_nonneg R g G w (fun z hz => hw z) u
+  have hLn : 0 ≤ L := by
+    exact Finset.sum_nonneg (fun u hu => mul_nonneg (hwB u) (hl u))
+  have hF (u v : V) : 0 ≤ F u v := by
+    dsimp [F]
+    split_ifs
+    · exact mul_nonneg (hw u) (hw v)
+    · exact le_rfl
+  have hFs (u v : V) : F u v = F v u := by
+    dsimp [F]
+    rw [cycleAdj_symm (g u) (g v), hsym u v, mul_comm (w u) (w v)]
+  have hL :
+      L = ∑ u : V, ∑ v : V, if bad u ∧ ¬ bad v then F u v else 0 := by
+    change (∑ u : V, wB u * l u) = _
+    apply Finset.sum_congr rfl
+    intro u hu
+    dsimp [wB, l, missingGood, G]
+    rw [Finset.mul_sum, Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro v hv
+    by_cases hbu : bad u <;> by_cases hbV : bad v <;>
+      by_cases ha : cycleAdj (g u) (g v) <;> by_cases hr : R u v <;>
+      simp [F, hbu, hbV, ha, hr]
+  have hmissing : 2 * L ≤ D := by
+    have h := twice_cut_le_total F bad hF hFs
+    rw [← hL] at h
+    exact h
+  have hI :
+      (∑ u : V, ∑ v : V, if K u v then wB u * wB v else 0) = I := by
+    change (∑ u : V, ∑ v : V, if K u v then wB u * wB v else 0) =
+      ∑ u : V, ∑ v : V, if K u v then w u * w v else 0
+    apply Finset.sum_congr rfl
+    intro u hu
+    apply Finset.sum_congr rfl
+    intro v hv
+    by_cases hk : K u v
+    · have hbu : bad u := by
+        by_contra h
+        exact hk.2 (hlegal u v hk.1 (Or.inl h))
+      have hbV : bad v := by
+        by_contra h
+        exact hk.2 (hlegal u v hk.1 (Or.inr h))
+      simp only [hk, if_true, wB, hbu, hbV]
+    · simp only [hk, if_false]
+  have hc := finite_charge_bound Finset.univ wB l K ((9 : ℝ) / 50)
+    (fun u hu => hwB u) (fun u hu => hl u)
+    (fun u hu v hv h =>
+      illegal_pair_charge R g G w (fun z hz => hw z)
+        ((9 : ℝ) / 50) hy htri u v h.1 h.2)
+  rw [hI] at hc
+  have hc' : ((9 : ℝ) / 50) * I ≤ 2 * e * L := by
+    simpa only [e, L] using hc
+  have he' : e ≤ (1 : ℝ) / 50 := he
+  change I ≤ D / 9
+  exact charge_constant_one_fiftieth I D e L he' hLn hc' hmissing
+
+end VertexAccounting
+
+section ClassAccounting
+
+variable [Fintype V] [DecidableEq V]
+
+def classMass (g : V → Fin 5) (w : V → ℝ) (i : Fin 5) : ℝ :=
+  ∑ u : V, if g u = i then w u else 0
+
+def classPair (g : V → Fin 5) (f : V → V → ℝ) (i j : Fin 5) : ℝ :=
+  ∑ u : V, if g u = i then
+    (∑ v : V, if g v = j then f u v else 0) else 0
+
+def classEnergy (R : V → V → Prop) [DecidableRel R]
+    (g : V → Fin 5) (w : V → ℝ) (i j : Fin 5) : ℝ :=
+  classPair g (fun u v => if R u v then w u * w v else 0) i j
+
+theorem classPair_nonneg
+    (g : V → Fin 5) (f : V → V → ℝ) (hf : ∀ u v, 0 ≤ f u v)
+    (i j : Fin 5) :
+    0 ≤ classPair g f i j := by
+  unfold classPair
+  apply Finset.sum_nonneg
+  intro u hu
+  split_ifs
+  · apply Finset.sum_nonneg
+    intro v hv
+    split_ifs <;> simp_all
+  · exact le_rfl
+
+theorem classPair_mono
+    (g : V → Fin 5) (f h : V → V → ℝ)
+    (hf : ∀ u v, f u v ≤ h u v) (i j : Fin 5) :
+    classPair g f i j ≤ classPair g h i j := by
+  unfold classPair
+  apply Finset.sum_le_sum
+  intro u hu
+  split_ifs
+  · apply Finset.sum_le_sum
+    intro v hv
+    split_ifs <;> simp_all
+  · exact le_rfl
+
+theorem classPair_sub
+    (g : V → Fin 5) (f h : V → V → ℝ) (i j : Fin 5) :
+    classPair g (fun u v => f u v - h u v) i j =
+      classPair g f i j - classPair g h i j := by
+  unfold classPair
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro u hu
+  by_cases hi : g u = i
+  · simp only [hi, if_true]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro v hv
+    by_cases hj : g v = j <;> simp [hj]
+  · simp [hi]
+
+theorem classPair_product
+    (g : V → Fin 5) (w : V → ℝ) (i j : Fin 5) :
+    classPair g (fun u v => w u * w v) i j =
+      classMass g w i * classMass g w j := by
+  unfold classPair classMass
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro u hu
+  by_cases hi : g u = i
+  · simp only [hi, if_true]
+    simp only [Finset.mul_sum, mul_ite, mul_zero]
+  · simp [hi]
+
+theorem classMass_nonneg
+    (g : V → Fin 5) (w : V → ℝ) (hw : ∀ u, 0 ≤ w u) (i : Fin 5) :
+    0 ≤ classMass g w i := by
+  unfold classMass
+  apply Finset.sum_nonneg
+  intro u hu
+  split_ifs <;> simp_all
+
+theorem classMass_sum (g : V → Fin 5) (w : V → ℝ) :
+    (∑ i : Fin 5, classMass g w i) = ∑ u : V, w u := by
+  simpa only [classMass, one_mul] using
+    sum_label_fiber g w (fun _ => (1 : ℝ))
+
+theorem classEnergy_bounds
+    (R : V → V → Prop) [DecidableRel R] (g : V → Fin 5) (w : V → ℝ)
+    (hw : ∀ u, 0 ≤ w u) (i j : Fin 5) :
+    0 ≤ classEnergy R g w i j ∧
+      classEnergy R g w i j ≤ classMass g w i * classMass g w j := by
+  constructor
+  · apply classPair_nonneg
+    intro u v
+    split_ifs
+    · exact mul_nonneg (hw u) (hw v)
+    · exact le_rfl
+  · rw [← classPair_product g w i j]
+    apply classPair_mono
+    intro u v
+    split_ifs
+    · exact le_rfl
+    · exact mul_nonneg (hw u) (hw v)
+
+theorem class_illegal_identity
+    (R : V → V → Prop) [DecidableRel R] (g : V → Fin 5) (w : V → ℝ) :
+    (∑ i : Fin 5, ∑ j : Fin 5,
+      if ¬ cycleAdj i j then classEnergy R g w i j else 0) =
+    (∑ u : V, ∑ v : V,
+      if R u v ∧ ¬ cycleAdj (g u) (g v) then w u * w v else 0) := by
+  have h := sum_label_pair g
+    (fun u v => if R u v then w u * w v else 0)
+    (fun i j => if ¬ cycleAdj i j then (1 : ℝ) else 0)
+  simp only [ite_mul, one_mul, zero_mul] at h
+  change (∑ i : Fin 5, ∑ j : Fin 5,
+      if ¬ cycleAdj i j then classEnergy R g w i j else 0) =
+    (∑ u : V, ∑ v : V,
+      if ¬ cycleAdj (g u) (g v) then
+        (if R u v then w u * w v else 0) else 0) at h
+  rw [h]
+  apply Finset.sum_congr rfl
+  intro u hu
+  apply Finset.sum_congr rfl
+  intro v hv
+  by_cases ha : cycleAdj (g u) (g v) <;> by_cases hr : R u v <;>
+    simp [ha, hr]
+
+theorem class_missing_identity
+    (R : V → V → Prop) [DecidableRel R] (g : V → Fin 5) (w : V → ℝ) :
+    (∑ i : Fin 5, ∑ j : Fin 5, if cycleAdj i j then
+      classMass g w i * classMass g w j - classEnergy R g w i j else 0) =
+    (∑ u : V, ∑ v : V,
+      if cycleAdj (g u) (g v) ∧ ¬ R u v then w u * w v else 0) := by
+  have h := sum_label_pair g
+    (fun u v => w u * w v - (if R u v then w u * w v else 0))
+    (fun i j => if cycleAdj i j then (1 : ℝ) else 0)
+  have hpair (i j : Fin 5) :
+      classPair g (fun u v => w u * w v -
+        (if R u v then w u * w v else 0)) i j =
+      classMass g w i * classMass g w j - classEnergy R g w i j := by
+    rw [classPair_sub, classPair_product]
+    rfl
+  change (∑ i : Fin 5, ∑ j : Fin 5, (if cycleAdj i j then (1 : ℝ) else 0) *
+      classPair g (fun u v => w u * w v -
+        (if R u v then w u * w v else 0)) i j) =
+    (∑ u : V, ∑ v : V, (if cycleAdj (g u) (g v) then (1 : ℝ) else 0) *
+      (w u * w v - (if R u v then w u * w v else 0))) at h
+  simp only [hpair, ite_mul, one_mul, zero_mul] at h
+  rw [h]
+  apply Finset.sum_congr rfl
+  intro u hu
+  apply Finset.sum_congr rfl
+  intro v hv
+  by_cases ha : cycleAdj (g u) (g v) <;> by_cases hr : R u v <;>
+    simp [ha, hr]
+
+/-- Class-matrix form needed by the ten-template average theorem. -/
+theorem class_illegal_le_missing_ninth
+    (R : V → V → Prop) [DecidableRel R] (g : V → Fin 5) (w : V → ℝ)
+    (bad : V → Prop) [DecidablePred bad]
+    (hw : ∀ u, 0 ≤ w u)
+    (hsym : ∀ u v, R u v ↔ R v u)
+    (htri : ∀ u v z : V, R u v → R u z → R v z → False)
+    (hlegal : ∀ u v, R u v → (¬ bad u ∨ ¬ bad v) →
+      cycleAdj (g u) (g v))
+    (hy : ∀ j : Fin 5,
+      (9 : ℝ) / 50 ≤ goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w j)
+    (he : (∑ u : V, if bad u then w u else 0) ≤ (1 : ℝ) / 50) :
+    (∑ i : Fin 5, ∑ j : Fin 5,
+      if ¬ cycleAdj i j then classEnergy R g w i j else 0) ≤
+    (∑ i : Fin 5, ∑ j : Fin 5, if cycleAdj i j then
+      classMass g w i * classMass g w j - classEnergy R g w i j else 0) / 9 := by
+  rw [class_illegal_identity, class_missing_identity]
+  exact ordered_illegal_le_missing_ninth R g w bad hw hsym htri hlegal hy he
+
+/-- A class coefficient lifts to exactly the corresponding vertex mass. -/
+theorem lift_class_mass
+    (g : V → Fin 5) (w : V → ℝ) (a : Fin 5 → ℝ) :
+    (∑ i : Fin 5, a i * classMass g w i) =
+      ∑ u : V, w u * a (g u) := by
+  have h := sum_label_fiber g w a
+  simpa only [classMass, mul_comm] using h
+
+/-- Exact ordered-energy identity for lifting class coefficients to vertices. -/
+theorem lift_class_cost
+    (R : V → V → Prop) [DecidableRel R]
+    (g : V → Fin 5) (w : V → ℝ) (a : Fin 5 → ℝ) :
+    (∑ i : Fin 5, ∑ j : Fin 5, a i * a j * classEnergy R g w i j) =
+      ∑ u : V, ∑ v : V,
+        if R u v then (w u * a (g u)) * (w v * a (g v)) else 0 := by
+  have h := sum_label_pair g
+    (fun u v => if R u v then w u * w v else 0)
+    (fun i j => a i * a j)
+  change (∑ i : Fin 5, ∑ j : Fin 5, a i * a j * classEnergy R g w i j) =
+    (∑ u : V, ∑ v : V,
+      a (g u) * a (g v) * (if R u v then w u * w v else 0)) at h
+  rw [h]
+  apply Finset.sum_congr rfl
+  intro u hu
+  apply Finset.sum_congr rfl
+  intro v hv
+  by_cases hr : R u v
+  · simp only [hr, if_true]
+    ring
+  · simp [hr]
+
+/-- Exact split of a class into its original good and reassigned bad mass. -/
+theorem classMass_good_bad
+    (g : V → Fin 5) (w : V → ℝ) (bad : V → Prop) [DecidablePred bad]
+    (i : Fin 5) :
+    classMass g w i =
+      goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w i +
+      classMass g (fun u => if bad u then w u else 0) i := by
+  unfold classMass goodClassMass
+  rw [Finset.sum_filter]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro u hu
+  by_cases hb : bad u <;> by_cases hi : g u = i <;> simp [hb, hi]
+
+
+end ClassAccounting
+
+end MathFleetC5Deletion
+
+namespace MathFleetC5Deletion
+
+private theorem two_apart_labels_distinct :
+    ∀ i : Fin 5, i ≠ i + 2 := by
+  decide
+
+private theorem two_apart_labels_independent :
+    ∀ i a b : Fin 5,
+      (a = i ∨ a = i + 2) → (b = i ∨ b = i + 2) → ¬ cycleAdj a b := by
+  decide
+
+/-- The two nonadjacent good fibers form a genuinely independent vertex set. -/
+theorem good_two_apart_independent
+    {V : Type*} [DecidableEq V]
+    (R : V → V → Prop) (g : V → Fin 5) (G : Finset V)
+    (hlegal : ∀ u ∈ G, ∀ v ∈ G, R u v → cycleAdj (g u) (g v))
+    (i : Fin 5) :
+    ∀ u ∈ G.filter (fun z => g z = i ∨ g z = i + 2),
+      ∀ v ∈ G.filter (fun z => g z = i ∨ g z = i + 2), ¬ R u v := by
+  classical
+  intro u hu v hv hR
+  obtain ⟨huG, huLabel⟩ := Finset.mem_filter.mp hu
+  obtain ⟨hvG, hvLabel⟩ := Finset.mem_filter.mp hv
+  exact two_apart_labels_independent i (g u) (g v) huLabel hvLabel
+    (hlegal u huG v hvG hR)
+
+/-- The two fibers are disjoint, so their masses add exactly. -/
+theorem goodClassMass_pair_eq_sum_filter
+    {V : Type*} [DecidableEq V]
+    (g : V → Fin 5) (G : Finset V) (w : V → ℝ) (i : Fin 5) :
+    goodClassMass g G w i + goodClassMass g G w (i + 2) =
+      ∑ z ∈ G.filter (fun z => g z = i ∨ g z = i + 2), w z := by
+  classical
+  unfold goodClassMass
+  rw [Finset.sum_filter, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro z hz
+  by_cases hi : g z = i
+  · have hj : g z ≠ i + 2 := by
+      intro h
+      exact two_apart_labels_distinct i (hi.symm.trans h)
+    simp [hi, hj]
+  · by_cases hj : g z = i + 2 <;> simp [hi, hj]
+
+/-- An independent-set mass bound transfers to every nonadjacent pair of good
+classes. This bridge does not require weight nonnegativity or triangle-freeness. -/
+theorem goodClassMass_pair_le_of_independent_bound
+    {V : Type*} [DecidableEq V]
+    (R : V → V → Prop) (g : V → Fin 5) (G : Finset V) (w : V → ℝ) (c : ℝ)
+    (hlegal : ∀ u ∈ G, ∀ v ∈ G, R u v → cycleAdj (g u) (g v))
+    (hind : ∀ S : Finset V,
+      (∀ u ∈ S, ∀ v ∈ S, ¬ R u v) → (∑ z ∈ S, w z) ≤ c)
+    (i : Fin 5) :
+    goodClassMass g G w i + goodClassMass g G w (i + 2) ≤ c := by
+  rw [goodClassMass_pair_eq_sum_filter]
+  exact hind _ (good_two_apart_independent R g G hlegal i)
+
+/-- The exact two-fifths interface for the deletion collar. -/
+theorem goodClassMass_pair_le_two_fifths
+    {V : Type*} [Fintype V] [DecidableEq V]
+    (R : V → V → Prop) (g : V → Fin 5) (w : V → ℝ)
+    (bad : V → Prop) [DecidablePred bad]
+    (hlegal : ∀ u v, R u v → (¬ bad u ∨ ¬ bad v) → cycleAdj (g u) (g v))
+    (hind : ∀ S : Finset V,
+      (∀ u ∈ S, ∀ v ∈ S, ¬ R u v) → (∑ z ∈ S, w z) ≤ (2 : ℝ) / 5)
+    (i : Fin 5) :
+    goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w i +
+      goodClassMass g (Finset.univ.filter (fun z => ¬ bad z)) w (i + 2) ≤ (2 : ℝ) / 5 := by
+  refine goodClassMass_pair_le_of_independent_bound R g _ w ((2 : ℝ) / 5) ?_ hind i
+  intro u hu v hv hR
+  exact hlegal u v hR (Or.inl (Finset.mem_filter.mp hu).2)
 
 end MathFleetC5Deletion
