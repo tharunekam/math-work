@@ -325,3 +325,122 @@ theorem degree_cell_sparse_mask
         Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
 
 end MathFleetVegaStructure
+
+
+namespace MathFleetVegaStructure
+
+noncomputable def deficit34 (w : V → ℝ) : Fin 16 → ℝ :=
+![  (25 / 2) * (17 / 50 - degree w (L 0)),
+  (75 / 2) * (17 / 50 - degree w (L 1)),
+  (75 / 2) * (17 / 50 - degree w (L 2)),
+  (75 / 2) * (17 / 50 - degree w (L 3)),
+  (75 / 2) * (17 / 50 - degree w (L 4)),
+  (25 / 2) * (17 / 50 - degree w (L 5)),
+  (75 / 2) * (17 / 50 - degree w (L 6)),
+  (75 / 2) * (17 / 50 - degree w (L 7)),
+  (175 / 2) * (17 / 50 - degree w (R 0)),
+  (175 / 2) * (17 / 50 - degree w (R 1)),
+  (150 / 2) * (17 / 50 - degree w (R 2)),
+  (175 / 2) * (17 / 50 - degree w (R 3)),
+  (175 / 2) * (17 / 50 - degree w (R 4)),
+  (150 / 2) * (17 / 50 - degree w (R 5)),
+  (25 / 2) * (17 / 50 - degree w (R 6)),
+  (25 / 2) * (17 / 50 - degree w (R 7))
+]
+
+theorem sum_fin16 (f : Fin 16 → ℝ) :
+    (∑ i : Fin 16, f i) = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 + f 13 + f 14 + f 15 := by
+  simp only [Fin.sum_univ_succ]
+  norm_num <;> ring
+
+theorem deficit34_nonneg (w : V → ℝ)
+    (hd : ∀ v : V, degree w v ≤ 17 / 50) :
+    ∀ i, 0 ≤ deficit34 w i := by
+  intro i
+  fin_cases i
+  · norm_num [deficit34]
+    nlinarith only [hd (L 0)]
+  · norm_num [deficit34]
+    nlinarith only [hd (L 1)]
+  · norm_num [deficit34]
+    nlinarith only [hd (L 2)]
+  · norm_num [deficit34]
+    nlinarith only [hd (L 3)]
+  · norm_num [deficit34]
+    nlinarith only [hd (L 4)]
+  · norm_num [deficit34]
+    nlinarith only [hd (L 5)]
+  · norm_num [deficit34]
+    nlinarith only [hd (L 6)]
+  · norm_num [deficit34]
+    nlinarith only [hd (L 7)]
+  · norm_num [deficit34]
+    nlinarith only [hd (R 0)]
+  · norm_num [deficit34]
+    nlinarith only [hd (R 1)]
+  · norm_num [deficit34]
+    nlinarith only [hd (R 2)]
+  · norm_num [deficit34]
+    nlinarith only [hd (R 3)]
+  · norm_num [deficit34]
+    nlinarith only [hd (R 4)]
+  · norm_num [deficit34]
+    nlinarith only [hd (R 5)]
+  · norm_num [deficit34]
+    nlinarith only [hd (R 6)]
+  · norm_num [deficit34]
+    nlinarith only [hd (R 7)]
+
+set_option maxHeartbeats 4000000 in
+theorem deficit34_sum (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1) :
+    (∑ i : Fin 16, deficit34 w i) = 1 := by
+  rw [sum_fin16]
+  norm_num [deficit34]
+  simp only [degree, sum_V, L, R]
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  rw [sum_V] at hw_sum
+  linarith only [hw_sum]
+
+set_option maxHeartbeats 4000000 in
+theorem degree34_capacity (w : V → ℝ) (hw_sum : (∑ z : V, w z) = 1)
+    (hd : ∀ v : V, degree w v ≤ 17 / 50) :
+    mass w base0 ≤ 1 / 2 ∧ mass w base5 ≤ 1 / 2 ∧
+    1 / 2 ≤ mass w base0 + w (R 2) + w (R 5) ∧
+    1 / 2 ≤ mass w base5 + w (R 2) + w (R 5) ∧
+    4 / 25 ≤ w (R 2) + w (R 5) := by
+  have h0 := hd (L 0)
+  have h1 := hd (L 1)
+  have h2 := hd (L 2)
+  have h3 := hd (L 3)
+  have h4 := hd (L 4)
+  have h5 := hd (L 5)
+  have h6 := hd (L 6)
+  have h7 := hd (L 7)
+  have h8 := hd (R 0)
+  have h9 := hd (R 1)
+  have h10 := hd (R 2)
+  have h11 := hd (R 3)
+  have h12 := hd (R 4)
+  have h13 := hd (R 5)
+  have h14 := hd (R 6)
+  have h15 := hd (R 7)
+  simp only [degree, sum_V, L, R] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  rw [sum_V] at hw_sum
+  norm_num [mass, base0, base5, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · linarith only [h0]
+  · linarith only [h5]
+  · linarith only [hw_sum, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15]
+  · linarith only [hw_sum, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15]
+  · linarith only [hw_sum, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15]
+
+theorem mass_base0_degree (w : V → ℝ) : mass w base0 = degree w (L 0) := by
+  simp only [degree, sum_V]
+  norm_num [mass, base0, L, R, adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+theorem mass_base5_degree (w : V → ℝ) : mass w base5 = degree w (L 5) := by
+  simp only [degree, sum_V]
+  norm_num [mass, base5, L, R, adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+end MathFleetVegaStructure

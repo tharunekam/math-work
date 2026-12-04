@@ -4,9 +4,9 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T07:09:44Z",
+  "updated_at": "2026-12-04T07:18:58Z",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
-  "phase": "REMAINING_WEIGHT_REGION",
+  "phase": "DEGREE_17_OVER_50_FORMALIZATION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
   "audit": {
     "guide_paths": [
@@ -57,10 +57,10 @@
     "lean": "leanprover/lean4:v4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "local_status": "BLOCKED_ENOSPC",
-    "details": "Local Lean remains blocked by ENOSPC; actual immutable GitHub Actions checks now work with pinned Lean4.33.1/Mathlib. Four generic helpers passed kernel and allowed-axiom checks. Full target unverified.",
+    "details": "Local Lean remains blocked by ENOSPC; immutable GitHub Actions checks work with pinned Lean4.33.1/Mathlib.33 generic/region helper declarations previously passed; current extension pending. Full target unverified.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Prove the remaining arbitrary-weight case outside the two cap regions and the max-neighborhood-degree <=61/180 region; then integrate exact upstream theorem and run unmodified official checker.",
+  "next_action": "Kernel-check cubic SOS, deficit coordinates and weighted two-slot rounding; remaining larger-degree region stays open.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
@@ -267,7 +267,8 @@
     "target_verified": false
   },
   "pending_helpers": [
-    "candidates/CapEndpoints.lean.inc (uncompiled research fragment)"
+    "candidates/CapEndpoints.lean.inc (uncompiled research fragment)",
+    "VegaStructure.lean degree-17/50 deficit/capacity extension (kernel check pending)"
   ],
   "target_verified": false,
   "upstream_pr": null,
