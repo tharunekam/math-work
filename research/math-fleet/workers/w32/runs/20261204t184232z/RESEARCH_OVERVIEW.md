@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T22:09:19Z.
+Updated: 2026-12-04T22:16:20Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -110,6 +110,9 @@ The same note proves an all-cardinality sufficient criterion: if the normalized 
 [gaussian-divisor-grids.md](audit/gaussian-divisor-grids.md) records completed exact searches over 69,564 generator-unit/linear-cut combinations and 102,960 balanced r=2 cuts. The best unit/linear-cut counts at n=2,8,32,128 are 2,17,218,3334. Root independently recounted all 364 saved winning configurations from integer coordinates, with exact agreement. The reproducible source, full JSON and review are committed. No global optimality at r>=3 is claimed. The same note proves the exact all-r formula D(T_r,-T_r)=(3^r+1)/2 for the constant-norm Gaussian shell |T_r|=2^r.
 
 The active construction search now targets difference-dependent residue agreement codes and sparse additive shell sums. Neither is recorded as a root solution; the complete balanced little-o bound is still missing.
+
+
+[cm-split-prime-agreement-code-bound.md](audit/cm-split-prime-agreement-code-bound.md) proves that arbitrary, asymmetric residue codes at arbitrary finite split-prime depths have density-adjusted guaranteed allocation multiplicity at most 3^d; one layer improves this to (25/16)^d. This does not lower-bound actual palettes or assume uniform occupancy for growing fields. [sparse-shell-sum-palette-obstruction.md](audit/sparse-shell-sum-palette-obstruction.md) proves the full additive sumset has an injective actual pin for all summand counts k in the high-trace-degree orbit model. Arbitrary sparse selections have pinned-fiber bound k 2^(2k-1); for fixed k their palette therefore grows at least linearly. The source, exact 19-case receipt and [independent review](audit/agreement-and-additive-shell-review.md) are archived.
 
 ## Remaining research paths
 
