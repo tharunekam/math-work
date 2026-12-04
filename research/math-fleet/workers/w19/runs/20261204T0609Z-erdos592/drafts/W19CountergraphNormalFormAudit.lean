@@ -1,0 +1,2 @@
+import W19CountergraphNormalForm
+#print axioms W19CountergraphNormalForm.bounded_cofinal_independent_neighborhoods
