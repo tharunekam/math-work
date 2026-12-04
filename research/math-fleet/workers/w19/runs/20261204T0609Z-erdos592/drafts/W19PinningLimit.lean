@@ -28,7 +28,7 @@ def fiber {I A : Type u} (S : Set (I ×ₗ A)) (i : I) : Set A :=
 
 theorem type_lexProduct (I A : Type u)
     [LinearOrder I] [WellFoundedLT I] [LinearOrder A] [WellFoundedLT A] :
-    typeLT (I ×ₗ A) = typeLT A * typeLT I := by
+    typeLT (I ×ₗ A) = (typeLT A) * typeLT I := by
   let e : ((· < ·) : (I ×ₗ A) → _ → Prop) ≃r
       Prod.Lex ((· < ·) : I → I → Prop) ((· < ·) : A → A → Prop) :=
     ⟨ofLex, Iff.rfl⟩
@@ -63,6 +63,7 @@ theorem type_subset_product_le {I A : Type u}
   have hm : StrictMono f := by
     rintro ⟨⟨i, a⟩, ha⟩ ⟨⟨j, b⟩, hb⟩ hab
     change toLex (i, e i ⟨a, ha⟩) < toLex (j, e j ⟨b, hb⟩)
+    change toLex (i, a) < toLex (j, b) at hab
     rw [Prod.Lex.lt_iff] at hab ⊢
     rcases hab with h | ⟨rfl, h⟩
     · exact Or.inl h
@@ -75,13 +76,14 @@ theorem type_subset_product_le {I A : Type u}
 theorem type_subset_index_product_le {I A : Type u}
     [LinearOrder I] [WellFoundedLT I] [LinearOrder A] [WellFoundedLT A]
     (S : Set (I ×ₗ A)) (N : Set I)
-    (hN : ∀ x ∈ S, (ofLex x).1 ∈ N) : typeLT S ≤ typeLT A * typeLT N := by
+    (hN : ∀ x ∈ S, (ofLex x).1 ∈ N) : typeLT S ≤ (typeLT A) * typeLT N := by
   let f : S → N ×ₗ A := fun x =>
     toLex (⟨(ofLex x.1).1, hN x.1 x.2⟩, (ofLex x.1).2)
   have hm : StrictMono f := by
     intro x y hxy
     change Prod.Lex (· < ·) (· < ·) (ofLex (f x)) (ofLex (f y))
     rw [Prod.lex_def]
+    change x.1 < y.1 at hxy
     rw [Prod.Lex.lt_iff] at hxy
     rcases hxy with h | ⟨h, hc⟩
     · exact Or.inl h
@@ -125,7 +127,7 @@ theorem infinite_indices_full_type {I A : Type u}
     rw [type_subtype_filter] at hrem
     exact hrem
   let N : Set I := {i | (fiber S i).Infinite}
-  have hbound : typeLT A * typeLT I ≤ typeLT A * typeLT N := by
+  have hbound : (typeLT A) * typeLT I ≤ (typeLT A) * typeLT N := by
     rw [← type_lexProduct, hshape, ← hg]
     exact type_subset_index_product_le Good N (fun _ hp => hp.2)
   apply le_antisymm (Ordinal.type_set_le N)
@@ -163,7 +165,7 @@ theorem isPinning_index_code {I A J : Type u}
     ⟨toLex ((e (ofLex x).1).1, ULift.up (cols (ofLex x).1 (ofLex x).2.down)), by
       obtain ⟨b, hb, hcode⟩ := hmem (ofLex x).1 (ofLex x).2.down
       refine ⟨toLex (pick (ofLex x).1, b), hb, ?_⟩
-      dsimp only [F]
+      change toLex (p (pick (ofLex x).1), (ULift.up (code b) : ULift.{u} ℕ)) = _
       rw [hpick_eq, hcode]⟩
   have hg : StrictMono g := by
     intro x y hxy

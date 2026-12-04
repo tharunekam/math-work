@@ -1,0 +1,5 @@
+import W19SpeckerNegative
+
+#print axioms W19SpeckerNegative.ordinalCardinalRamsey_nat_ge_three_false
+#print axioms W19SpeckerNegative.not_Ramsey_nat
+#print axioms W19SpeckerNegative.not_Ramsey_three

@@ -82,6 +82,12 @@ The ordinary finite-signature theorem now covers every constant second height h 
 
 `INITIAL_RANGE_SOURCES.md` records exact accepted sources for β=ω and β=ω². Complete source-port drafts `W19ChangPositive` and `W19SchipperusTwoPositive` retain the original proof bodies, replace only target imports and exported theorem names, and use the canonical predicate. `W19InitialRange` combines those cases with the checked small cases and the intended ClassB negative result to state the precise interval below β=ω³. These three modules are unverified in this checkpoint. The whole root skeleton still has two placeholders; no official acceptance, PR, merge or prize is claimed.
 
+## Finite exponents, transfinite pinning and actual-game headers
+
+The native proofs W19Specker and W19SpeckerNegative now establish the exact classification on all natural exponents: 0, 1 and 2 are positive; all n ≥ 3 are negative. W19PinningSquare proves that each countable principal ordinal above ω pins ω²; W19DecomposableLimit extracts a suitable countable additive decomposition for each countable nonprincipal limit exponent. The transfinite successor proof has a clean source build; see its later full audit before treating it as completed. The nonprincipal limit pinning construction and the complete hB assembly remain separate checks.
+
+W19CertificateSoundness proves that one clock-legal event certificate yields the six required gap profiles on actual shared owner trees. W19AlignedRounds supplies an explicit complete clock path with owner traces for X = Y followed by one gap, for arbitrary variable-height Y; W19AlignedGeometry is its distinct geometry build. W19PredictedHeader, independently kernel checked, makes two finite-range predictions and plays one exact-quota common header in the actual game semantics. Its code, audit and recipe live in finite-model/. The ordinary hard-case causal header comparison does not give arbitrary three-level Script playback, winning strategy extraction or the root classification. The unchanged official checker is reserved for a complete exact root proof.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

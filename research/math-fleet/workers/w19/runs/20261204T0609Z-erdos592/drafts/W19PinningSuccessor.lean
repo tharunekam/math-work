@@ -30,18 +30,21 @@ theorem type_le_of_monotone_small_fibers {V : Type u}
   have hp : ∀ N : ℕ, typeLT {x : V | key x < N} < α := by
     intro N
     induction N with
-    | zero => simpa using hα
+    | zero =>
+      have he : {x : V | key x < 0} = ∅ := by ext x; simp
+      rw [he]
+      simpa using hα
     | succ N ih =>
       have hs := type_split_key_le {x : V | key x < N + 1} key hm N
       have hl : {x : V | x ∈ {x : V | key x < N + 1} ∧ key x < N} =
           {x : V | key x < N} := by
         ext x
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         omega
       have hr : {x : V | x ∈ {x : V | key x < N + 1} ∧ N ≤ key x} =
           {x : V | key x = N} := by
         ext x
-        simp only [Set.mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         omega
       rw [hl, hr] at hs
       exact hs.trans_lt (hpr ih (hf N))
@@ -73,7 +76,7 @@ theorem row_monotone {A : Type u} [LinearOrder A] :
   · exact le_refl _
 
 theorem type_natProduct (A : Type u) [LinearOrder A] [WellFoundedLT A] :
-    typeLT (NatProduct A) = typeLT A * ω := by
+    typeLT (NatProduct A) = (typeLT A) * ω := by
   have e : ((· < ·) : NatProduct A → NatProduct A → Prop) ≃r
       Prod.Lex ((· < ·) : ULift.{u} ℕ → ULift.{u} ℕ → Prop)
         ((· < ·) : A → A → Prop) := ⟨ofLex, Iff.rfl⟩
@@ -117,8 +120,8 @@ theorem row_fiber_type {A : Type u} [LinearOrder A] [WellFoundedLT A]
 order. This uses the inherited lexicographic order. -/
 theorem prefix_type_le {A : Type u} [LinearOrder A] [WellFoundedLT A]
     (S : Set (NatProduct A)) (N : ℕ) :
-    typeLT {p : NatProduct A | p ∈ S ∧ row p < N} ≤ typeLT A * N := by
-  have ht : typeLT (ULift.{u} (Fin N) ×ₗ A) = typeLT A * N := by
+    typeLT {p : NatProduct A | p ∈ S ∧ row p < N} ≤ (typeLT A) * N := by
+  have ht : typeLT (ULift.{u} (Fin N) ×ₗ A) = (typeLT A) * N := by
     have e : ((· < ·) : (ULift.{u} (Fin N) ×ₗ A) → _ → Prop) ≃r
         Prod.Lex ((· < ·) : ULift.{u} (Fin N) → _ → Prop)
           ((· < ·) : A → A → Prop) := ⟨ofLex, Iff.rfl⟩
@@ -133,6 +136,7 @@ theorem prefix_type_le {A : Type u} [LinearOrder A] [WellFoundedLT A]
     intro p q hpq
     change Prod.Lex (· < ·) (· < ·) (ofLex (f p)) (ofLex (f q))
     rw [Prod.lex_def]
+    change p.1 < q.1 at hpq
     rw [Prod.Lex.lt_iff] at hpq
     rcases hpq with h | ⟨h, hcol⟩
     · exact Or.inl h
@@ -167,25 +171,25 @@ theorem infinite_full_fibers {A : Type u} [LinearOrder A] [WellFoundedLT A]
     by_cases hn : N ≤ n
     · have heq : fiber Q n = fiber S n := by
         ext a
-        simp only [fiber, Set.mem_setOf_eq, Q, row]
+        simp only [fiber, Set.mem_ofPred_eq, Q, row]
         simp [hn]
       rw [heq]
       exact hsmall n hn
     · have heq : fiber Q n = ∅ := by
         ext a
-        simp only [fiber, Set.mem_setOf_eq, Q, row]
+        simp only [fiber, Set.mem_ofPred_eq, Q, row]
         simp [hn]
       rw [heq]
       simpa using hα
-  have hbound : typeLT S ≤ typeLT A * N + typeLT A :=
+  have hbound : typeLT S ≤ (typeLT A) * N + typeLT A :=
     (type_split_key_le S row row_monotone N).trans
       (add_le_add (prefix_type_le S N) hQ)
-  have hlt : typeLT A * N + typeLT A < typeLT (NatProduct A) := by
+  have hlt : (typeLT A) * N + typeLT A < typeLT (NatProduct A) := by
     rw [type_natProduct]
     calc
-      typeLT A * N + typeLT A = typeLT A * ((N : Ordinal.{u}) + 1) := by
+      (typeLT A) * N + typeLT A = (typeLT A) * ((N : Ordinal.{u}) + 1) := by
         rw [mul_add_one]
-      _ < typeLT A * ω := mul_lt_mul_of_pos_left
+      _ < (typeLT A) * ω := mul_lt_mul_of_pos_left
         (by simpa using Ordinal.natCast_lt_omega0 (N + 1)) hα
   have hbad := hbound.trans_lt hlt
   rw [hS] at hbad
@@ -215,7 +219,7 @@ theorem isPinning_natProduct {A B : Type u}
     ⟨toLex (ULift.up (rows (row p)), (e (row p) (ofLex p).2).1), by
       obtain ⟨a, ha, hfa⟩ := (e (row p) (ofLex p).2).2
       refine ⟨toLex (ULift.up (rows (row p)), a), ha, ?_⟩
-      dsimp only [F]
+      change toLex ((ULift.up (rows (row p)) : ULift.{u} ℕ), f a) = _
       rw [hfa]⟩
   have hg : StrictMono g := by
     intro p q hpq
