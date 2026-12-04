@@ -84,7 +84,8 @@ theorem peelIter_fixed (F : Bool → Finset (Finset P)) (n : ℕ) (U : Finset P)
   | zero =>
     have hz : U = ∅ := Finset.card_eq_zero.mp (by omega)
     subst U
-    simp [peelIter, peel]
+    change peel F (∅ : Finset P) = ∅
+    exact Finset.eq_of_subset_of_card_le (peel_subset F ∅) (by simp)
   | succ n ih =>
     by_cases he : peel F U = U
     · have hi : ∀ m : ℕ, peelIter F m U = U := by
