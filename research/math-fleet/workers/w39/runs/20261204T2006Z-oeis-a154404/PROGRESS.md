@@ -195,3 +195,7 @@ Run 47449013231 accepted all 37 pinned Lean invocations and 527 distinct axiom c
 
 ## Constructive Catalan residues and the second search evidence
 `theory/catalan-support/SINGLE-COORDINATE.md` constructs every prescribed nonzero Catalan residue at one prime with arbitrary valuations at all the other finitely many primes. The full deterministic 512-phase search receipts, phase-by-phase counts and independently counted examples are archived under `search/activation-gap-fresh-lifts/evidence`. The sample C₁₂₉≡1848 mod 2310 and its registered decomposition were recomputed directly.
+
+
+## Preserve the actual proof and witness outputs
+A read-only archive job retrieves the two previously accepted W39 artifacts and checks their exact SHA-256, sizes and ZIP integrity. It exports the original result archive and the actual recorded witness indices for permanent Git storage. Neither the compiler nor the search is run again.

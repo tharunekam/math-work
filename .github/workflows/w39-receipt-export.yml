@@ -1,0 +1,81 @@
+name: W39 export two verified receipts
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths: [.github/workflows/w39-receipt-export.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  export:
+    name: Export ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [formal, witness-0, witness-1]
+    env:
+      PART: ${{ matrix.part }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify the archived bytes and export one bounded fragment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import io
+          import json
+          import os
+          import subprocess
+          import zipfile
+          import zlib
+
+          part = os.environ["PART"]
+          if part == "formal":
+              artifact = 15900928204
+              archive_hash = "99c93808e017ca314974ec760587fc5905eee664bdf738b014c55237d0c29ab8"
+              archive_size = 78412
+          else:
+              artifact = 15902005952
+              archive_hash = "393cc5522afaf88d5c17dd4a808c823de6b52951e48508e70e3ab1e33b1d0a77"
+              archive_size = 921802
+          url = f"https://api.github.com/repos/tharunekam/math-work/actions/artifacts/{artifact}/zip"
+          archive = subprocess.check_output(["curl", "--fail", "--silent", "--show-error", "--location",
+                                             "--header", "Authorization: Bearer " + os.environ["GH_TOKEN"], url])
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          if len(archive) != archive_size or digest(archive) != archive_hash:
+              raise ValueError("Original artifact size or digest mismatch")
+          with zipfile.ZipFile(io.BytesIO(archive)) as zf:
+              if zf.testzip() is not None:
+                  raise ValueError("Artifact ZIP CRC mismatch")
+              if part == "formal":
+                  report = json.loads(zf.read("result.json"))
+                  if len(report["axioms"]) != 527 or len(report["commands"]) != 37:
+                      raise ValueError("Formal result count mismatch")
+                  raw = payload = archive
+                  start, end = 0, len(payload)
+              else:
+                  matches = [name for name in zf.namelist() if name.rsplit("/", 1)[-1] == "witnesses.bin"]
+                  if len(matches) != 1:
+                      raise ValueError("Missing or ambiguous witness file")
+                  raw = zf.read(matches[0])
+                  if len(raw) != 1910106 or digest(raw) != "0700a9f4fc27d8472de64a42b81e4eff2a2d0ee0264a1e103904e8e2b9b3752f":
+                      raise ValueError("Witness size or digest mismatch")
+                  compressor = zlib.compressobj(level=9, wbits=-15)
+                  payload = compressor.compress(raw) + compressor.flush()
+                  cut = (len(payload) + 1) // 2
+                  start, end = (0, cut) if part == "witness-0" else (cut, len(payload))
+          fragment = payload[start:end]
+          meta = {"part": part, "id": artifact, "archive_sha256": archive_hash,
+                  "raw_size": len(raw), "raw_sha256": digest(raw), "payload_size": len(payload),
+                  "payload_sha256": digest(payload), "start": start, "end": end,
+                  "fragment_sha256": digest(fragment)}
+          print("W39FILE_META=" + json.dumps(meta, sort_keys=True))
+          for offset in range(0, len(fragment), 6000):
+              block = fragment[offset:offset+6000]
+              print("W39FILE_DATA=" + json.dumps([offset, base64.b64encode(block).decode("ascii")]))
+          print("W39FILE_END=" + digest(fragment))
+          PY
