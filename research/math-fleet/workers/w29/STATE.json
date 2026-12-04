@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T20:25:37Z",
+  "updated_at": "2026-12-04T20:26:55Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -690,17 +690,15 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/dedekind-pole/47408048175/summary.json"
       },
       "bertini": {
-        "status": "FAILED_REPAIR_IN_PROGRESS",
-        "sha256": "6c3ee5578f21b0af7805d35005b232fd6b7b5ab1bf2a31215fe08bb220b07391",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "d44c340b4565db898e6378f429c14af471ef62eccbccf7df916c534e8772806f",
         "requested_helpers": [
           "Algebra.exists_isGeometricallyIrreducible_genericLine",
           "Field.exists_primitive_hypersurface_model",
           "Field.exists_nonempty_algHom_of_hypersurface_model",
           "MvPolynomial.exists_away_irreducible_map"
         ],
-        "previous_failed_run": 47411646834,
-        "diagnosis": "Explicit instance arguments and tensor module types are being repaired; failed aggregate has no accepted helper credit.",
-        "last_failed_run": 47414684366
+        "previous_failed_run": 47414684366
       },
       "minpoly-geometric": {
         "status": "VERIFIED",
@@ -1097,7 +1095,7 @@
         "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/integer-diagram/47416952251/summary.json"
       },
       "scaled-parameter-counting": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "5dd0a8f29a499d6abf96e4b1e0887e1a2917079c52f8102d73aac0c3c89b1708",
         "requested_helpers": [
           "ProfiniteDomain.PointBounds.sum_card_scaledLineFibers",
@@ -1107,7 +1105,13 @@
           "ProfiniteDomain.PointBounds.scaledParameterEquiv",
           "ProfiniteDomain.PointBounds.scaledParameter_bad_fraction"
         ],
-        "previous_failed_run": 47417329351
+        "previous_failed_run": 47417329351,
+        "run": 47418118723,
+        "source_commit": "f64b3cc556b44492f464781dd1addb071d534651",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 3,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/scaled-parameter-counting/47418118723/summary.json"
       },
       "degree-mass": {
         "status": "REQUESTED_REPAIR",
@@ -1169,6 +1173,29 @@
         "sha256": "5431fdcf609b9e7ef11ad941fe7da97c82fc08194bbd132a0edc4b2a457726af",
         "requested_helpers": [
           "ProfiniteDomain.PointBounds.exists_nat_threshold_sqrt_error"
+        ]
+      },
+      "hypersurface-relative-count": {
+        "status": "REQUESTED",
+        "sha256": "6855ea7dcccecac6c2ddee3dea6815c97485e35972aca3719ac81d73ae7d2595",
+        "requested_helpers": [
+          "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
+          "Polynomial.Bivariate.exists_card_ge_of_monic",
+          "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
+          "MvPolynomial.exists_monic_normalization",
+          "Polynomial.Bivariate.exists_card_all_frobenius_le_add_mul_sqrt",
+          "Polynomial.Bivariate.exists_card_le_of_monic",
+          "MvPolynomial.exists_card_zeroSet_le_of_absolutelyIrreducible",
+          "MvPolynomial.exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible",
+          "ProfiniteDomain.PointBounds.sum_card_scaledLineFibers",
+          "ProfiniteDomain.PointBounds.relative_error_of_general_incidence",
+          "ProfiniteDomain.PointBounds.schwartzZippel_of_card_lower_bound",
+          "ProfiniteDomain.PointBounds.sum_error_le_good_bad",
+          "ProfiniteDomain.PointBounds.card_monic_scaledLineFiber_le",
+          "ProfiniteDomain.PointBounds.schwartzZippel_fintype_card_lower_bound",
+          "ProfiniteDomain.PointBounds.scaledParameterEquiv",
+          "ProfiniteDomain.PointBounds.scaledParameter_bad_fraction",
+          "ProfiniteDomain.PointBounds.monic_hypersurface_relative_error_of_scaled_lines"
         ]
       }
     }

@@ -1581,7 +1581,15 @@ theorem perfectBase_fg_assemble
   have : Module.Flat P Ebar := inferInstance
   have hExact : Function.Exact kL gL := LinearMap.exact_subtype_ker_map gL
   have hExactE : Function.Exact (LinearMap.lTensor Ebar kL) (LinearMap.lTensor Ebar gL) :=
-    Module.Flat.lTensor_exact (R := P) Ebar (f := kL) (g := gL) hExact
+    @Module.Flat.lTensor_exact P Ebar
+      (inferInstance : CommRing P) (inferInstance : AddCommGroup Ebar)
+      (inferInstance : Module P Ebar) (inferInstance : Module.Flat P Ebar)
+      (LinearMap.ker gL) (P ⊗[Ls] L) L'
+      (inferInstance : AddCommGroup (LinearMap.ker gL))
+      (inferInstance : AddCommGroup (P ⊗[Ls] L)) (inferInstance : AddCommGroup L')
+      (inferInstance : Module P (LinearMap.ker gL))
+      (inferInstance : Module P (P ⊗[Ls] L)) (inferInstance : Module P L')
+      kL gL hExact
 
   have hgen : ∀ v,
       IsNilpotent (estar (LinearMap.lTensor Ebar kL v)) := by
@@ -2457,9 +2465,9 @@ private noncomputable def tensorProductPolynomialRingEquiv (k K Ω : Type u) [Fi
           (Algebra.TensorProduct.cancelBaseChange k k[X] k[X] Ω K))).toRingEquiv).trans
     (Algebra.TensorProduct.comm k Ω K).toRingEquiv
 
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency true in
 set_option diagnostics true in
-set_option maxHeartbeats 5000000 in
+set_option maxHeartbeats 1000000 in
 private theorem isPrime_nilradical_tensorProduct_ratFunc_iff (k K Ω : Type u) [Field k] [Field K]
     [Algebra k K] [Field Ω] [Algebra k Ω] [Algebra k⟮X⟯ Ω] [IsScalarTower k k⟮X⟯ Ω] :
     (nilradical (K ⊗[k] Ω)).IsPrime ↔ (nilradical (K⟮X⟯ ⊗[k⟮X⟯] Ω)).IsPrime := by
@@ -2468,29 +2476,36 @@ private theorem isPrime_nilradical_tensorProduct_ratFunc_iff (k K Ω : Type u) [
   have _ : IsScalarTower k k[X] Ω := IsScalarTower.of_algebraMap_eq fun x ↦ by
     rw [RingHom.algebraMap_toAlgebra]
     simp [IsScalarTower.algebraMap_apply k k⟮X⟯ Ω]
+  have hflatBase : Module.Flat k[X] k⟮X⟯ :=
+    IsLocalization.flat k⟮X⟯ (nonZeroDivisors k[X])
+  have hflatΩ : Module.Flat k⟮X⟯ Ω := inferInstance
   have _ : Module.Flat k[X] Ω := Module.Flat.trans k[X] k⟮X⟯ Ω
+  let A := K[X] ⊗[k[X]] Ω
+  let B := A ⊗[K[X]] K⟮X⟯
+  let C := K⟮X⟯ ⊗[k[X]] Ω
+  let D := K⟮X⟯ ⊗[k⟮X⟯] Ω
   have hloc : IsLocalization
-      (Algebra.algebraMapSubmonoid (K[X] ⊗[k[X]] Ω) (nonZeroDivisors K[X]))
-      ((K[X] ⊗[k[X]] Ω) ⊗[K[X]] K⟮X⟯) :=
+      (Algebra.algebraMapSubmonoid A (nonZeroDivisors K[X])) B :=
     IsLocalization.tensor K⟮X⟯ (nonZeroDivisors K[X])
-  have hregular : Algebra.algebraMapSubmonoid (K[X] ⊗[k[X]] Ω)
-      (nonZeroDivisors K[X]) ≤ nonZeroDivisors (K[X] ⊗[k[X]] Ω) :=
-    algebraMapSubmonoid_nonZeroDivisors_le (R := K[X]) (S := K[X] ⊗[k[X]] Ω)
-  calc (nilradical (K ⊗[k] Ω)).IsPrime
-      ↔ (nilradical (K[X] ⊗[k[X]] Ω)).IsPrime :=
-        (isPrime_nilradical_congr (tensorProductPolynomialRingEquiv k K Ω)).symm
-    _ ↔ (nilradical ((K[X] ⊗[k[X]] Ω) ⊗[K[X]] K⟮X⟯)).IsPrime :=
-        isPrime_nilradical_iff_of_isLocalization
-          (A := K[X] ⊗[k[X]] Ω) (B := (K[X] ⊗[k[X]] Ω) ⊗[K[X]] K⟮X⟯)
-          (Algebra.algebraMapSubmonoid (K[X] ⊗[k[X]] Ω) (nonZeroDivisors K[X]))
-          hregular
-    _ ↔ (nilradical (K⟮X⟯ ⊗[k[X]] Ω)).IsPrime :=
-        isPrime_nilradical_congr
-          ((Algebra.TensorProduct.comm K[X] (K[X] ⊗[k[X]] Ω) K⟮X⟯).toRingEquiv.trans
-            (Algebra.TensorProduct.cancelBaseChange k[X] K[X] K⟮X⟯ K⟮X⟯ Ω).toRingEquiv)
-    _ ↔ (nilradical (K⟮X⟯ ⊗[k⟮X⟯] Ω)).IsPrime :=
-        (isPrime_nilradical_congr
-          (IsLocalization.algebraTensorEquiv (nonZeroDivisors k[X]) k⟮X⟯ K⟮X⟯ Ω).toRingEquiv).symm
+  have hregular : Algebra.algebraMapSubmonoid A
+      (nonZeroDivisors K[X]) ≤ nonZeroDivisors A :=
+    algebraMapSubmonoid_nonZeroDivisors_le (R := K[X]) (S := A)
+  let e0 : A ≃+* K ⊗[k] Ω := tensorProductPolynomialRingEquiv k K Ω
+  let e1 : B ≃+* C :=
+    (Algebra.TensorProduct.comm K[X] A K⟮X⟯).toRingEquiv.trans
+      (Algebra.TensorProduct.cancelBaseChange k[X] K[X] K⟮X⟯ K⟮X⟯ Ω).toRingEquiv
+  let e2 : D ≃+* C :=
+    (IsLocalization.algebraTensorEquiv (nonZeroDivisors k[X]) k⟮X⟯ K⟮X⟯ Ω).toRingEquiv
+  have h0 : (nilradical A).IsPrime ↔ (nilradical (K ⊗[k] Ω)).IsPrime :=
+    isPrime_nilradical_congr (A := A) (B := K ⊗[k] Ω) e0
+  have h1 : (nilradical A).IsPrime ↔ (nilradical B).IsPrime :=
+    isPrime_nilradical_iff_of_isLocalization (A := A) (B := B)
+      (Algebra.algebraMapSubmonoid A (nonZeroDivisors K[X])) hregular
+  have h2 : (nilradical B).IsPrime ↔ (nilradical C).IsPrime :=
+    isPrime_nilradical_congr (A := B) (B := C) e1
+  have h3 : (nilradical D).IsPrime ↔ (nilradical C).IsPrime :=
+    isPrime_nilradical_congr (A := D) (B := C) e2
+  exact h0.symm.trans (h1.trans (h2.trans h3.symm))
 
 end RatFunc
 
@@ -3649,9 +3664,9 @@ private theorem isSeparable_of_le
   have : IsScalarTower L M E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   exact hz.tower_top M
 
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency true in
 set_option diagnostics true in
-set_option maxHeartbeats 5000000 in
+set_option maxHeartbeats 1000000 in
 private theorem mem_adjoin_of_isSeparable_of_transcendental
     {F E : Type u} [Field F] [Field E] [Algebra F E]
     (L : IntermediateField F E) (hL : Algebra.IsGeometricallyIrreducible F L)
@@ -3660,17 +3675,20 @@ private theorem mem_adjoin_of_isSeparable_of_transcendental
     (hzL : z ∈ IntermediateField.adjoin (IntermediateField.adjoin F {t})
       (Set.range (algebraMap L E))) :
     z ∈ IntermediateField.adjoin F {t} := by
-  let M := IntermediateField.adjoin (IntermediateField.adjoin F {t})
-    (Set.range (algebraMap L E))
-  have hM : Algebra.IsGeometricallyIrreducible (IntermediateField.adjoin F {t}) M :=
+  let A := IntermediateField.adjoin F {t}
+  let M := IntermediateField.adjoin A (Set.range (algebraMap L E))
+  haveI : Algebra.IsGeometricallyIrreducible F L := hL
+  have hM : Algebra.IsGeometricallyIrreducible A M :=
     AlgebraicGeometry.geometricallyIrreducible_specMap_adjoin_of_transcendental
       (M := F) (L := L) (K := E) ht
   let z' : M := ⟨z, hzL⟩
-  have hz' : IsSeparable (IntermediateField.adjoin F {t}) z' :=
-    hz.of_algHom _ M.val
-  obtain ⟨a, ha⟩ := mem_range_of_isSeparable
-    (F := IntermediateField.adjoin F {t}) (E := M) hM hz'
-  exact (show (a : E) = z from congrArg (fun q : M ↦ (q : E)) ha) ▸ a.property
+  have hz' : IsSeparable A z' := by
+    change (minpoly A z').Separable
+    rw [IntermediateField.minpoly_eq]
+    exact hz
+  obtain ⟨a, ha⟩ := mem_range_of_isSeparable (F := A) (E := M) hM hz'
+  have ha' : (a : E) = z := congrArg (fun q : M ↦ (q : E)) ha
+  exact ha' ▸ a.property
 
 private theorem self_mem_adjoin_adjoin {F E : Type u} [Field F] [Field E] [Algebra F E]
     (t : E) (s : Set E) : t ∈ IntermediateField.adjoin (IntermediateField.adjoin F {t}) s :=

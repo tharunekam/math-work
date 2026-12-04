@@ -21,7 +21,7 @@ theorem irreducible_map_fractionRing_mvPolynomial
     rw [Polynomial.map_map]
     congr 1
     ext x
-    simp [e, Algebra.TensorProduct.includeRight_apply]
+    simp [e, Algebra.TensorProduct.includeRight_apply, Algebra.smul_def]
   let e1 : N ⊗[k] AdjoinRoot f ≃ₐ[N] AdjoinRoot q :=
     AdjoinRoot.tensorAlgEquiv (R := k) (S := k) (T := N) f q rfl
   let e2 : AdjoinRoot q ≃ₐ[N] AdjoinRoot (f.map (algebraMap k N)) :=
@@ -48,7 +48,8 @@ theorem irreducible_map_adjoin_of_algebraicIndependent
     rw [Polynomial.map_map]
     congr 1
     ext x
-    exact e.commutes x
+    exact congrArg
+      (fun z : IntermediateField.adjoin k (Set.range r) => (z : L)) (e.commutes x)
   rw [← hmap]
   exact (irreducible_map_fractionRing_mvPolynomial k ι hf).map (Polynomial.mapAlgEquiv e)
 
