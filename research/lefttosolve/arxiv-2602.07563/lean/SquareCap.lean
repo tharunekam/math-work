@@ -2,10 +2,10 @@ import SquareQueue
 
 namespace WastlundSquareQueue
 
-def squareHold (k i d : ℝ) (w : ℂ) : ℂ :=
+noncomputable def squareHold (k i d : ℝ) (w : ℂ) : ℂ :=
   ((1 - d / i : ℝ) : ℂ) + ((d * (k - i) / (i * k) : ℝ) : ℂ) * w
 
-def squareInjection (k i d : ℝ) : ℂ := (((i - d + 1) / k : ℝ) : ℂ)
+noncomputable def squareInjection (k i d : ℝ) : ℂ := (((i - d + 1) / k : ℝ) : ℂ)
 
 theorem affineNormLower (a b : ℝ) (w : ℂ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hw : 0 ≤ w.re) : b * ‖w‖ ≤ ‖(a : ℂ) + (b : ℂ) * w‖ := by
@@ -15,7 +15,7 @@ theorem affineNormLower (a b : ℝ) (w : ℂ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     simp [Complex.add_re, Complex.mul_re, Complex.add_im, Complex.mul_im, pow_two]
   have hw2 : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]
-    simp [Complex.add_re, Complex.mul_re, Complex.add_im, Complex.mul_im, pow_two]
+    simp [pow_two]
   have hs : (b * ‖w‖) ^ 2 ≤ ‖(a : ℂ) + (b : ℂ) * w‖ ^ 2 := by
     rw [mul_pow, hw2, he]
     nlinarith [mul_nonneg ha (mul_nonneg hb hw), sq_nonneg a]
