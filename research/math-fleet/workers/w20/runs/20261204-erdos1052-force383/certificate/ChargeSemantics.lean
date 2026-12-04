@@ -120,8 +120,9 @@ theorem oddCost_exponent_pos (r : ℕ) (rp : r.Prime) (r3 : 3 < r) :
     1 ≤ (r + 1).factorization 2 := by
   have odd := Nat.odd_iff.mp (rp.odd_of_ne_two (by omega))
   have divisor : 2 ∣ r + 1 := Nat.dvd_of_mod_eq_zero (by omega)
-  have positive := Nat.prime_two.factorization_pos_of_dvd (Nat.succ_ne_zero r) divisor
-  omega
+  have positive : 0 < (r + 1).factorization 2 :=
+    Nat.prime_two.factorization_pos_of_dvd (Nat.succ_ne_zero r) divisor
+  exact Nat.succ_le_of_lt positive
 
 /-- A later dyadic successor has coarse charge at most the first candidate's
 Euler factor, so no monotonicity of the refined charge is assumed. -/

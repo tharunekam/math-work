@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "current_run_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383",
-  "updated_at": "2026-12-04 07:58:09 UTC",
+  "updated_at": "2026-12-04 08:13:21 UTC",
   "claim_scope": "Exact registered force383 H2 reduction step, claimed on this worker branch; no parent-prize completion asserted.",
   "initial_findings": {
     "verified_merge_receipts": 8,
@@ -19,7 +19,7 @@
     "upstream_main_observed": "618a8ba165fb9d0097808c5bf546444d1790f289",
     "runtime": "Local scratch nearly full and no lean/lake/elan on PATH; remote math-work Actions verification template observed."
   },
-  "next_action": "Check canonical root-setup integration and mergeSort-free numerical leaves; complete compiled branch/leaf soundness; certify both complete searches and run exact official checker.",
+  "next_action": "Compile generic prime-weight bound, fix PureCap, benchmark separable and fast-DP kernels, then close both search roots and run official exact checker.",
   "claim_path": "research/math-fleet/claims/w20.json",
   "proof_status": {
     "complete": false,
@@ -52,11 +52,11 @@
       "formal_search_soundness_complete": false
     },
     "latest_research_probe": {
-      "run": 47291260148,
+      "run": 47292902925,
       "compiler_exit": 137,
+      "compiler_seconds": 500.279,
       "official_checked": false,
-      "compiler_seconds": 55.82,
-      "findings": "Allowed-axiom reports through terminal semantics; one cutoff arithmetic error repaired; process killed before refined-charge final report."
+      "findings": "Branch transition children_sound and earlier semantics report only standard axioms. oddCost_exponent_pos and PureCap exponent helper error; source patch for the former archived. Process killed later in PureCap."
     },
     "next_probe_source_sha256": "44ec10caabe0975c30d9ac0ae961d9ba7f5fb02edab8aa1b373b6012e163cfb0",
     "exact_import": {
@@ -80,6 +80,30 @@
       "root_cap_correctly_rejected": true,
       "allowed_axioms_only": true,
       "full_tree_accepted": false
+    },
+    "exact_root_integration": {
+      "run": 47292796789,
+      "compiler_exit": 0,
+      "compiler_seconds": 14.648,
+      "all_nine_reports_standard_axioms": true,
+      "conditional_exact_signature": true,
+      "root_exclusions_pending": true,
+      "official_checked": false
+    },
+    "numeric_large_leaf": {
+      "run": 47293501763,
+      "compiler_exit": 137,
+      "compiler_seconds": 336.285,
+      "stdout_empty": true,
+      "leaf512_verified": false,
+      "full_tree_verified": false
+    },
+    "separable_audit": {
+      "one_integer_heuristic_leaves": 18957,
+      "pruned_leaves": 19052,
+      "fallback_leaves": 95,
+      "fallback_transitions": 252076,
+      "lean_soundness_status": "DRAFT_NOT_COMPILED"
     }
   }
 }
