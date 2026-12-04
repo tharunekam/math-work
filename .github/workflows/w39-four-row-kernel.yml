@@ -1,0 +1,111 @@
+name: W39 first four Catalan rows
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-four-row-kernel.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/four-row/**
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers/four-shifts/certificates.json
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers/four-shifts/receipts.json
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    name: Verify ${{ matrix.side }} row cover
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [odd, even]
+    timeout-minutes: 65
+    env:
+      SIDE: ${{ matrix.side }}
+      PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/four-row
+    steps:
+      - name: Check out the candidate and frozen bootstrap
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/four-row/
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers/four-shifts/
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/two-row/build.mjs
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/two-row/check.py
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/two-row/FiniteRowCover.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/registered-statement.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/ResidualCertificate.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/BoundedCount.lean
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/WitnessLower.lean
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - name: Check out the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean and Mathlib runtime
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          lake exe cache get
+      - name: Derive the checker from the reviewed two-row sources
+        run: python3 "evidence/$PACKET/stage.py"
+      - name: Compile the registered witness and generic soundness lemmas
+        run: timeout --kill-after=20s 14m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --side "$SIDE" --phase support
+      - name: Preserve support diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-four-rows-${{ matrix.side }}-support-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.json
+            results/*.jsonl
+            results/*.log
+            results/*.lean
+            results/OMAStatements/*.lean
+          if-no-files-found: warn
+      - name: Check steps 0 through 2519
+        run: timeout --kill-after=20s 14m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --side "$SIDE" --phase batch0
+      - name: Check steps 2520 through 5039
+        run: timeout --kill-after=20s 14m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --side "$SIDE" --phase batch1
+      - name: Preserve batch1 diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-four-rows-${{ matrix.side }}-batch1-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.json
+            results/*.jsonl
+            results/*.log
+            results/*.lean
+            results/OMAStatements/*.lean
+          if-no-files-found: warn
+      - name: Check steps 5040 through 7559
+        run: timeout --kill-after=20s 14m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --side "$SIDE" --phase batch2
+      - name: Check steps 7560 through 10079
+        run: timeout --kill-after=20s 14m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --side "$SIDE" --phase batch3
+      - name: Assemble the cycle and audit the registered witness theorem
+        run: timeout --kill-after=20s 14m python3 -u "evidence/$PACKET/check.py" --formal formal --results results --side "$SIDE" --phase assemble
+      - name: Preserve final diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-four-rows-${{ matrix.side }}-final-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.json
+            results/*.jsonl
+            results/*.log
+            results/*.lean
+            results/OMAStatements/*.lean
+          if-no-files-found: warn

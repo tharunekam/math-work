@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T23:18:40Z",
+  "updated_at": "2026-12-04T23:22:05Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -165,10 +165,21 @@
       "job": "https://github.com/tharunekam/math-work/actions/runs/47440984695/job/145418332346"
     },
     "two_row": {
-      "previous_run": 47444810447,
-      "previous_result": "complete orbit chunks on each side, final registered bridge stopped at omega on the tuple projection",
-      "change": "normalize ht and equality to literal indices before omega; final audit pending",
-      "current_run": "https://github.com/tharunekam/math-work/actions/runs/47445472490"
+      "result": "kernel_checked_both_parities",
+      "run": 47445472490,
+      "execution_commit": "44e51200747c45c6201eec1410f9247936c07e9d",
+      "per_side_compiler_commands": 16,
+      "per_side_axiom_reports": 93,
+      "checked_steps_per_side": 10080,
+      "receipts": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-two-rows-47445472490",
+      "jobs": [
+        "https://github.com/tharunekam/math-work/actions/runs/47445472490/job/145433703537",
+        "https://github.com/tharunekam/math-work/actions/runs/47445472490/job/145433704032"
+      ]
+    },
+    "four_rows": {
+      "status": "new formalization requested",
+      "claim": "On each specified progression every registered witness has Catalan index at least 5; no full-root implication"
     }
   },
   "latest_cancelled_kernel": {
@@ -341,7 +352,7 @@
     ],
     "verification": "two independent arithmetic checks, no Lean result asserted yet",
     "directory": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers",
-    "lean_status": "pinned two-parity matrix requested; not yet certified by Lean",
+    "lean_status": "Two-row universal exclusion on both progressions kernel-checked; every registered witness has t ≥ 3.",
     "three_shift_covers": {
       "shift_sets": [
         [
@@ -406,7 +417,8 @@
     "least_residues_check": {
       "cases": 10,
       "status": "full-certificate computation requested, don't substitute plausible primality for a proof",
-      "script": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/row-candidates/ecpp.py"
+      "script": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/row-candidates/ecpp.py",
+      "run": 47445706090
     }
   }
 }
