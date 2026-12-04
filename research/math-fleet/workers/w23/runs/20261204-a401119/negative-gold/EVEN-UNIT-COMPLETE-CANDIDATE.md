@@ -1,0 +1,5 @@
+# Exact derivative-one count for negative Gold permutations in all even degrees
+
+A complete 48-declaration ordinary Lean candidate is staged in packet 122, not yet run. For n>0 even, d>0 a unit exponent and d≡−(2^k+1) mod 2^n−1, set t=gcd(n,k). The normalized derivative-one fiber has 2^(t+1)+2 elements when 3t divides n, and exactly four otherwise. In particular every exponent in the former class is excluded for the original uniformity-four problem. In the latter case one must inspect other outputs: four solutions at one output alone does not show uniformity four.
+
+The unit condition forces k and t even. Three Frobenius steps take each interior solution back to itself; when 3t does not divide n this puts it in the k-fixed subfield and forces x^4=x. In the cubic case, each of two degree-(2^t+1) projective factors divides the square-free field polynomial, and their intersection consists of two cube roots of unity. Add the endpoints after removing the overlap. The full ordinary argument and independent enumeration of 169 cases are in NEGATIVE-GOLD-EXACT-FIBER.md and its replay files.
