@@ -3,6 +3,7 @@ import FiniteSidonChecks
 import SingerCompression
 import InvolutionCubicOrbit
 import DisplacementPlateau
+import SpatialGramIdentity
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -44,3 +45,10 @@ import DisplacementPlateau
 #print axioms Erdos30Lower.unitDropOrZero_antitone_add
 #print axioms Erdos30Lower.unitDropOrZero_antitone
 #print axioms Erdos30Lower.unitDropOrZero_shape
+
+#print axioms W38.SpatialQuartic.sum_square
+#print axioms W38.SpatialQuartic.incidence_quadratic_identity
+#print axioms W38.SpatialQuartic.pair_inter_card
+#print axioms W38.SpatialQuartic.incidence_pair_overlap
+#print axioms W38.SpatialQuartic.two_uniform_edge_disjoint_gram_identity
+#print axioms W38.SpatialQuartic.four_phase_pair_frame
