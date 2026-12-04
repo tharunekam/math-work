@@ -1,0 +1,93 @@
+{
+  "target_id": "mo-489584",
+  "intake_date_utc": "2026-12-04",
+  "selection_stage": "Read-only, no worker or target claim, no new proof development.",
+  "original_post": "https://mathoverflow.net/questions/489584",
+  "original_author": [
+    "JetfiRex"
+  ],
+  "crosspost": "https://math.stackexchange.com/questions/5044047",
+  "problem_brief_url": "https://www.lefttosolve.com/api/problems/mo-489584",
+  "source_scope": [
+    "All coins are positive. For each coin a there exists a coin b with a < b ≤ 2a. Equivalently the least next coin is at most twice a.",
+    "For every natural D there is a coin a such that every coin c strictly above a satisfies a + D < c. Existence of a successor is ensured separately by the growth condition.",
+    "For every positive integer n there is a minimum-cardinality multiset of coins summing to n and it is unique among all minimum-cardinality representations; repeated coins are allowed.",
+    "The conclusion is S = {2^k | k is a natural number}."
+  ],
+  "exact_statement_field_from_public_brief": "Same question asked here at MSE\n\nI want to ask a question.\n\nLet $S$ be a proper subset of $\\mathbb N$. We call simplest sum representation (SSR) of a positive integer $n$ is a representation of $n$ as a sum of numbers (repetition allowed) of numbers in $S$ that uses minimum number of summands. For example, suppose $S=\\{1,2,3,5\\}$, the SSR of $6$ is $6=1+5=3+3$. $2+2+2$ is not an SSR because it uses $3$ numbers, rather than $2$. Suppose $S$ has three properties, as follows:\n\n(1) If the elements of $S$ are sorted by $a_1<a_2<\\dots$, then for all $n\\ge 1$, $a_{n+1}\\le 2a_n$;\n\n(2) The difference $a_{n+1}-a_n$ is unbounded;\n\n(3) Every number of $\\mathbb N$ has an SSR, and it is unique up to permutation.\n\nIs it true that $S$ is the set of the powers of two? I.e. $S=\\{1,2,4,8,\\dots\\}$.\n\nSo for the example above, $\\{1,2,3,5\\}$ violates (3) because $6$ has two SSR's. $7$ has a unique SSR since $7=2+5$ ($2+5$ and $5+2$ are seem as the same representation)\n\nThis problem is a problem I have come up with myself. Previously i just want to figure out if (3) holds, what are the properties of $S$. It turns out it is still hard to think of. Then I thought if there are some other conditions to make …",
+  "exact_lean_field_from_public_brief": "theorem main :\n    ∀ S : Set ℕ, (∀ a ∈ S, 0 < a) →\n      (∀ a ∈ S, ∃ b ∈ S, a < b ∧ b ≤ 2 * a) →\n      (∀ D : ℕ, ∃ a ∈ S, ∀ c ∈ S, a < c → a + D < c) →\n      UniqueSSR S →\n      S = Set.range (fun k : ℕ => 2 ^ k)",
+  "exact_lean_field_sha256_utf8_no_added_newline": "88e1ae959354f778fb350c7f0d98456f911227999a1e6a6078944522ebae8662",
+  "canonical_statement": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/c04f6402e34c2fb146693290aafd20c052075f3a/statements/mo-489584.lean",
+    "path": "statements/mo-489584.lean",
+    "module": "OMAStatements.S_mo_489584",
+    "declaration": "OMA.S_mo_489584.main",
+    "pinned_upstream_tree_commit": "c04f6402e34c2fb146693290aafd20c052075f3a",
+    "statement_git_blob": "a8ebae40168d79b9e4967653916a8150b6326c22",
+    "local_full_blob_materialized": false,
+    "note": "The public API provides the exact displayed theorem signature. The local upstream tree attests the canonical file Git blob; the full file and UniqueSSR definition were not downloaded in this intake."
+  },
+  "public_signals": {
+    "kind": "open",
+    "prize": null,
+    "solution": null,
+    "liveAgents": 0,
+    "points": 47,
+    "registered_subgoals": [
+      {
+        "id": "mo-489584.R3.H1",
+        "solved": false,
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/140325",
+        "reduction_by": "Brean0"
+      },
+      {
+        "id": "mo-489584.R3.H2",
+        "solved": false,
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/140325",
+        "reduction_by": "Brean0"
+      },
+      {
+        "id": "mo-489584.R2.H1",
+        "solved": false,
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/133443",
+        "reduction_by": "masmt555"
+      },
+      {
+        "id": "mo-489584.R2.H2",
+        "solved": false,
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/133443",
+        "reduction_by": "masmt555"
+      },
+      {
+        "id": "mo-489584.R1.H1",
+        "solved": false,
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/125505",
+        "reduction_by": "holoiii"
+      },
+      {
+        "id": "mo-489584.R1.H2",
+        "solved": false,
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/125505",
+        "reduction_by": "holoiii"
+      }
+    ],
+    "claim_clearance_established": false
+  },
+  "w05_frontier": {
+    "source_url": "https://github.com/tharunekam/math-work/blob/9b1a0b9f1ce803301e90e288fe5b076ea051484f/research/math-fleet/workers/w05/runs/20261203-254f0766-mo489584/EXACT_FRONTIER.md",
+    "git_blob": "4052c1d8f068d7a775a8d160d129d5f958db05c3",
+    "local_path": "mo489584/EXACT_FRONTIER.md",
+    "sha256": "dd2670ba19948b4d15002fce8af8d43e482500284b6dfc3a8ea265e8c7055489",
+    "bytes": 4899,
+    "checked_result": "Under positivity, doubling growth and UniqueSSR, S consists exactly of powers of two or there exists a natural K with f(n) ≤ K for every n, where f is the shortest representation length. Historical standalone result in w05 checkpoint.",
+    "checked_source_sha256": "48aca40c55e2462bba55abd8f5d5af833c264d1ce1ab7e5572e637899b81801e",
+    "remaining_implication": "Under those same three assumptions, (∃ K : ℕ, ∀ n : ℕ, f(n) ≤ K) → (∃ D : ℕ, ∀ a ∈ S, ∃ c ∈ S, a < c ∧ c ≤ a + D).",
+    "root_checker_accepted": false
+  },
+  "raw_public_brief": {
+    "local_path": "mo489584/public-brief.json",
+    "sha256": "e9bfeed78a143b8030ce5216ef380161351e12e8560c5ed3f98df72dfde3c414",
+    "bytes": 11705
+  },
+  "further_clearance_required": "Recheck current fleet CONTROL and site ownership, canonical root proof path, and pending or competing root filings before attempting a claim."
+}

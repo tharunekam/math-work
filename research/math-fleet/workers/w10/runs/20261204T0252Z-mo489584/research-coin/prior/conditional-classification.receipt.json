@@ -1,0 +1,108 @@
+{
+  "timeUTC": "2026-12-03T09:10:14.628030+00:00",
+  "status": "kernel-checked-auxiliary",
+  "source": "ConditionalClassification.lean",
+  "sourceSHA256": "48aca40c55e2462bba55abd8f5d5af833c264d1ce1ab7e5572e637899b81801e",
+  "verifiedBase": "BinaryExtraBound.lean",
+  "verifiedBaseSHA256": "8075a80d56ebcadb2970693e33ba7a7571802740822c7e11e3c6da4c241d8373",
+  "basePreservedByteForByte": true,
+  "extensionSHA256": "328243f350fe3ed806b1a43c44c38c5f3ab03087495d2a7e96dcfc35cadae690",
+  "officialCheckerRun": false,
+  "rootSolved": false,
+  "upstreamAccepted": false,
+  "attempts": [
+    {
+      "waitStartedUTC": "2026-12-03T09:09:02Z",
+      "compilerStartedUTC": "2026-12-03T09:09:02Z",
+      "logLastWrittenUTC": "2026-12-03T09:09:04.922930+00:00",
+      "sourceSHA256": "48aca40c55e2462bba55abd8f5d5af833c264d1ce1ab7e5572e637899b81801e",
+      "command": "bash coin/formal/check-conditional-classification.sh (600-second shared-lock limit; timeout --signal=TERM --kill-after=10s 180s lean-runtime/run-lean-readonly -Dprofiler=true /workspace/scratch/254f0766b83a/coin/formal/ConditionalClassification.lean)",
+      "exitCode": 0,
+      "log": "conditional-classification.check.log",
+      "logSHA256": "268cad42c939b29f6679bd8d2067406111402ea160c58a0f6cd87aa3436d1110",
+      "importSecondsReported": 1.92,
+      "axiomsByTheorem": {
+        "OMA.CoinMaximum489584.one_mem_of_positive_rep": [
+          "propext",
+          "Quot.sound"
+        ],
+        "OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "outcome": "First check acquired the lock immediately and passed without source corrections.",
+      "officialCheckerRun": false
+    }
+  ],
+  "compilerAndPackagePins": "../../lean-runtime/manual-lean-path.json",
+  "exitCode": 0,
+  "log": "conditional-classification.check.log",
+  "logSHA256": "268cad42c939b29f6679bd8d2067406111402ea160c58a0f6cd87aa3436d1110",
+  "trustedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiomsByTheorem": {
+    "OMA.CoinMaximum489584.one_mem_of_positive_rep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "auditedTheorems": [
+    "OMA.CoinMaximum489584.one_mem_of_positive_rep",
+    "OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths",
+    "OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths"
+  ],
+  "independentlyPreservedSources": [
+    {
+      "source": "MaximumPrincipleMinimal.lean",
+      "SHA256": "ed15b98062bef682f98ed89620af32be8c4991e80f2f112c0375ab2bca325c21",
+      "unchanged": true
+    },
+    {
+      "source": "GlobalLengthBound.lean",
+      "SHA256": "31389ff813c95dbf69ac15602cb8f6f1666af449f399dc2b4b0cd9242b977712",
+      "unchanged": true
+    },
+    {
+      "source": "BinaryExtraBound.lean",
+      "SHA256": "8075a80d56ebcadb2970693e33ba7a7571802740822c7e11e3c6da4c241d8373",
+      "unchanged": true
+    }
+  ],
+  "runtimeIsolation": "Whole-process common shared flock retained by bwrap --sync-fd 8, filesystem read-only except private /tmp; bounded outer shared-lock wait and bounded direct compiler invocation.",
+  "compiler": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "classificationAssumptions": [
+    "S consists of positive natural numbers",
+    "every a in S has b in S with a<b<=2*a",
+    "UniqueSSR S",
+    "chosen shortest representations R for all nonnegative totals",
+    "for every K there exists n with K<(R n).card"
+  ],
+  "classificationConclusion": "S = Set.range (fun k : Nat => 2^k)",
+  "dichotomyAssumptions": "The same assumptions except unbounded shortest lengths.",
+  "dichotomyConclusion": "S = Set.range (fun k : Nat => 2^k) OR exists K, forall n, (R n).card <= K.",
+  "scopeNote": "The root gap condition is not used. Excluding the bounded-length alternative from that condition remains unresolved. No R1 reduction is imported or assumed."
+}
