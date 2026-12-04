@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "current_run_path": "research/math-fleet/workers/w20/runs/20261204-erdos1052-force383",
-  "updated_at": "2026-12-04T11:03:25Z",
+  "updated_at": "2026-12-04T11:11:42Z",
   "claim_scope": "Exact registered force383 H2 reduction step, claimed on this worker branch; no parent-prize completion asserted.",
   "initial_findings": {
     "verified_merge_receipts": 8,
@@ -19,7 +19,7 @@
     "upstream_main_observed": "618a8ba165fb9d0097808c5bf546444d1790f289",
     "runtime": "Local scratch nearly full and no lean/lake/elan on PATH; remote math-work Actions verification template observed."
   },
-  "next_action": "On the pending abbreviation verdict, use the fork's existing base-only branch to publish the exact proof; verify the single-path commit, then open one batch PR. The separately accepted 6 GiB definition proof and complete receipt remain durable.",
+  "next_action": "Publish the exact checked file to the fork ref at its verified base, read back the commit and only path, then submit one upstream batch PR; archive the fallback packet if a write is blocked.",
   "claim_path": "research/math-fleet/claims/w20.json",
   "proof_status": {
     "complete": true,
@@ -556,7 +556,7 @@
       ]
     },
     "sync_abbrev_submission": {
-      "status": "IN_PROGRESS_PRODUCTION_BASE_OFFICIAL_CHECK",
+      "status": "VERIFIED_CLEAN_FOR_PUBLICATION",
       "proof_sha256": "7f15fb789fe713897efe6cf9533fe7684e1c26dacd120201ae76cea177a9a0be",
       "proof_git_blob": "7e147c421e14faab2e506ecebe8b91364d016086",
       "bytes": 523273,
@@ -630,7 +630,31 @@
         "fork_commit_or_submission_confirmed": false,
         "objects": 4,
         "bytes": 135179
-      }
+      },
+      "official_checked": true,
+      "tree": "407b8a93b614882386c8cce8dcb2131afe2d181e",
+      "base": "5094ee7df3ba013e6d9327ba4a75e1a0e41df8d6",
+      "proof_blob": "7e147c421e14faab2e506ecebe8b91364d016086",
+      "receipt_sha256": "8c23bd5bccbfd5edf903c706355facc6578387f96f1b3593f7bb01287a3df7b1",
+      "verdict_sha256": "d23c8823445fe0cff5808584bdd4d8813f0f750b2960dd0c314a0371d5109e39",
+      "evidence_commit": "62c328de79268f13e4250b5f75aabe23e06d1a65",
+      "exit": 0,
+      "seconds": 1509.23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "warnings": 0,
+      "sorry": 0,
+      "admit": 0,
+      "unapproved_axioms": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "observed_memory_peak_bytes": 3823632384,
+      "observed_memory_max_bytes": 6442450944,
+      "submitted": false,
+      "merged": false
     },
     "bounded_conjunction_backup": {
       "status": "STATICALLY_VALIDATED_NOT_KERNEL_VERIFIED",
@@ -653,6 +677,36 @@
         "axiom_reports": 8,
         "raw_receipt_sha256": "e732be427d9eae252669232e26a14d3f539713a49cc06c95a3d2c3bf0defdfb7"
       }
+    },
+    "publication_candidate": {
+      "status": "VERIFIED_CLEAN_FOR_PUBLICATION",
+      "official_checked": true,
+      "proof_sha256": "7f15fb789fe713897efe6cf9533fe7684e1c26dacd120201ae76cea177a9a0be",
+      "tree": "407b8a93b614882386c8cce8dcb2131afe2d181e",
+      "base": "5094ee7df3ba013e6d9327ba4a75e1a0e41df8d6",
+      "run": 47317723865,
+      "job": 144989090401,
+      "proof_blob": "7e147c421e14faab2e506ecebe8b91364d016086",
+      "receipt_sha256": "8c23bd5bccbfd5edf903c706355facc6578387f96f1b3593f7bb01287a3df7b1",
+      "verdict_sha256": "d23c8823445fe0cff5808584bdd4d8813f0f750b2960dd0c314a0371d5109e39",
+      "evidence_commit": "62c328de79268f13e4250b5f75aabe23e06d1a65",
+      "exit": 0,
+      "seconds": 1509.23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "warnings": 0,
+      "sorry": 0,
+      "admit": 0,
+      "unapproved_axioms": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "observed_memory_peak_bytes": 3823632384,
+      "observed_memory_max_bytes": 6442450944,
+      "submitted": false,
+      "merged": false
     }
   }
 }
