@@ -86,11 +86,14 @@ for requested in request["actions"]:
             if error.code not in {409,422,502,503,504}: raise
             bh,braw,bb=snapshot("agent-operations",CONTROL)
             if json.loads(braw)["tasks"][key]!=after["tasks"][key]: continue
+        committed_raw,committed_blob=file(CONTROL,commit["sha"])
+        if json.loads(committed_raw)!=after or committed_blob!=proposal["new_blob"]:
+            raise ValueError("Immutable committed registry differs")
         bh,braw,bb=snapshot("agent-operations",CONTROL)
-        if json.loads(braw)["tasks"][key]!=after["tasks"][key]: raise ValueError("Renewal readback differs")
+        live_matches=json.loads(braw)["tasks"][key]==after["tasks"][key]
         results.append({"action":action,"proposal":proposal,"source_snapshot":{"head":mh,"blob":mb,"sha256":hashlib.sha256(mraw).hexdigest()},
                         "legacy_snapshot":{"head":lh,"blob":lb,"sha256":hashlib.sha256(lraw).hexdigest()},
-                        "commit":commit["sha"],"readback_head":bh,"readback_blob":bb,"record":after["tasks"][key],"attempt":attempt+1})
+                        "commit":commit["sha"],"readback_head":bh,"readback_blob":bb,"record":after["tasks"][key],"attempt":attempt+1,"immutable_commit_verified":True,"live_readback_matches":live_matches})
         break
     else: raise RuntimeError("Repeated registry contention; no force update attempted")
 frame({"schema_version":1,"event_commit":event,"request_blob":request_blob,"source_git_blob":source_blob,
