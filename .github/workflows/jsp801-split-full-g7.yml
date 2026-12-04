@@ -1,0 +1,22 @@
+name: JSP801 split pair full reproducibility
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-split-full-g7]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Replay complete two-stage certificate
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801
+          cd /tmp/jsp801
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin 9fc60f491cff7fe04e342b8e2af0a70d075918a9
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-split-pair
+          g++ --version
+          python3 --version
+          bash replay.sh
