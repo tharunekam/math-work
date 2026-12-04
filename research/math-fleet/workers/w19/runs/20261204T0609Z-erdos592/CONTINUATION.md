@@ -154,6 +154,10 @@ W19NestSlack now verifies the complete split-terminal construction for arbitrary
 
 The alternative bounded-freedom extraction has passed in W19BoundedFreedom, W19NaturalFreedom and W19ShortlexFreedom, including the actual shortlex word carrier rather than just an abstract lex sum. These prove the precisely stated smaller-branching results; they do not prove the full partition verdict. The first-run candidate now discards the first run marker of EACH owner. The direct raw chronology test for X=23432, Y=1111 reports 18,918 states and 65,334 transitions in first-run-lca-receipt.json; that computation is separate from the kernel-checked four-level maximum-run certificate. The raw chronology Lean certificate and the unavoidable marked-subtree extraction are still distinct obligations.
 
+## The β=ω prerequisite has a complete fresh receipt
+
+All six W19ChangPart sections and the corollary W19ChangPositive.ordinalCardinalRamsey_omega_opow_omega have now passed fresh pinned native source builds, with empty output and seven standard-axiom audits. The theorem supplies every finite blue target m at ω^ω. This supersedes the earlier monolithic exit -9. The constructive proof is the previously accepted Milner–Larson implementation, split at the original author's section boundaries with unchanged proof bodies and narrower imports. It is an exact known-case prerequisite, not a solution to the three-summand frontier.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

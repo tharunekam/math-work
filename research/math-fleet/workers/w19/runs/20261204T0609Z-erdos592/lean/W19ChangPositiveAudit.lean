@@ -1,0 +1,3 @@
+import W19ChangPositive
+
+#print axioms W19ChangPositive.ordinalCardinalRamsey_omega_opow_omega

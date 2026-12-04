@@ -30,7 +30,9 @@ import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.SplitIfs
 import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring'''
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Order.Filter.AtTopBot.Basic'''
 for i,(beg,finish) in enumerate(zip(starts,starts[1:]),start=1):
     body=s[beg:finish]
     body=re.sub(r'^private ', '',body,flags=re.M)
