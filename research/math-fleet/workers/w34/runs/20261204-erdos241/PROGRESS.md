@@ -6,11 +6,11 @@ The full asymptotic target is still unproved. `ProofSkeleton.lean` contains one 
 
 ## Verified development milestone
 
-Source commit: `d65bf63ea67b69850da213730a0c730b60ec66c2` (four style warnings removed after the first complete pass).
+Latest passing source commit: `0ede4321cd0d03222cee0a283e820fadfbe7c1c2`.
 
-[Run 47412395898](https://github.com/tharunekam/math-work/actions/runs/47412395898) completed successfully on 2026-12-04. Its exact original [development receipt](checks/run-47412395898/artifact/development-receipt.json), [invocation records and logs](checks/run-47412395898/artifact/), and [artifact provenance](checks/run-47412395898/provenance.json) are preserved alongside this packet. The original artifact contains the same 72 text members. All 11 compile logs are empty.
+[Run 47414683274](https://github.com/tharunekam/math-work/actions/runs/47414683274) completed successfully on 2026-12-04 at 20:07:22 UTC. Its exact original [development receipt](checks/run-47414683274/artifact/development-receipt.json), [invocation records and logs](checks/run-47414683274/artifact/), and [artifact provenance](checks/run-47414683274/provenance.json) are preserved alongside this packet. The original [GitHub artifact](https://github.com/tharunekam/math-work/actions/runs/47414683274/artifacts/15883074957) contains the same 84 text members.
 
-All 11 modules compiled and all 82 requested declarations passed the standard-axiom audit. All 22 recorded Lean invocations exited zero. Audited axioms are limited to `propext`, `Classical.choice`, and `Quot.sound`. The 11 checked sources contain no `sorry`, `admit`, custom `axiom`, `unsafe`, or `partial` tokens outside comments and strings.
+All 13 modules compiled, all 101 requested declarations passed the standard-axiom audit, and all 26 recorded Lean invocations exited zero. Every compile log is empty; there are zero style warnings. Audited axioms are limited to `propext`, `Classical.choice`, and `Quot.sound`. The 13 checked sources contain no `sorry`, `admit`, custom `axiom`, `unsafe`, or `partial` tokens outside comments and strings.
 
 | Module | Audited declarations |
 | --- | ---: |
@@ -25,11 +25,17 @@ All 11 modules compiled and all 82 requested declarations passed the standard-ax
 | W34R4Rigidity | 6 |
 | W34Deficit | 5 |
 | W34R4Sharp | 5 |
-| **Total** | **82** |
+| W34Maximum | 10 |
+| W34R4Difference | 9 |
+| **Total** | **101** |
 
-The runtime is Lean 4.33.1, FormalConjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Receipt SHA256: `8e67ae96b989aa2dc5f51dfb6cbf9cc34bf1ec9be9e52a8a797cfcb187ef0ea7`. The original ZIP digest is preserved in the linked provenance.
+The runtime is Lean 4.33.1, FormalConjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. Receipt SHA256: `08817facc4485f4dea370876276847fcc9c6165799886f928700402887cf00a3`. ZIP SHA256: `fa7d69135240f0e52f7fb2bc2dfc44f3f6509e665ecef6d0a676a59bc61a8f74`.
 
-The clean rerun has zero style warnings. The first complete passing receipt and its four warnings remain preserved under checks/run-47410446985. The full official upstream checker has not been run.
+Earlier complete and clean 82-declaration receipts remain preserved under checks/run-47410446985 and checks/run-47412395898. The full official upstream checker has not been run.
+
+## New Energy candidate awaiting checker verification
+
+The later source commit `03f59d79c31540b68683e4ea8cfd0d4868c930a2` adds W34Energy and requests 14 modules / 109 declarations in [run 47415504880](https://github.com/tharunekam/math-work/actions/runs/47415504880). This candidate is separate from the passing 101-declaration milestone above and is awaiting verification at this checkpoint. No Energy compilation or axiom-audit success is claimed here.
 
 ## Mathematical scope and remaining gap
 
@@ -40,6 +46,8 @@ The exact signed-sum count is the classical formalization target from Bravo, Rui
 The difference-intersection identity D∩(D+(a−b))=(a−A)∪(A−b), with overlap {0,a−b} for distinct a,b∈A, gives cardinality 2k−2. Related B3 difference geometry appears in §3.1 of https://people.maths.ox.ac.uk/savery/Papers/inducedinduced.pdf .
 
 For an off-difference shift t∉A−A and A⊆[L,U], the checked representation bound is (2(U−L)+|t|) r4(A,t)≤4|A|(U−L). Singleton-fiber rigidity and deficit identities also give the exact finite correction r4(A,t)≤2|A|−2, interpreted with natural subtraction when A is empty.
+
+The Maximum module now proves finite candidate-maximizer existence and monotonicity, together with the elementary bound for the upstream defining expression. The R4Difference module proves R4(0)=2m²−m and R4(d)=4m−4 for every nonzero d∈A−A.
 
 The full asymptotic f(N,3)~N^(1/3) remains unresolved. In particular, these interval and finite correction lemmas do not yet produce the required asymptotic upper-bound coefficient 1. The next research step is an argument combining shifts or using additional structure to close that gap, while preserving the exact root theorem.
 
@@ -53,4 +61,4 @@ Run 47403271969 accepted the four initial signed-sum uniqueness declarations. It
 
 The exact validation scripts in validation/cyclic-scope-replay.py and validation/joint-certificate-replay.py have passed. The latter enumerates all 314 B3 subsets of {0,…,12}, checks 3,080 represented off-difference shifts and 36 exactly saturated shifts, and verifies the moment and support-cancellation identities. These finite calculations are diagnostics rather than proofs of the infinite claims. Their exact stdout, runtime version, and source hashes are preserved in the adjacent JSON receipts.
 
-The next Lean development targets R4(0)=2m²−m, R4(d)=4m−4 for nonzero d∈D, and the subtraction-free identity E6+9m²=6m³+4m. The next research target is joint discrete structure that the marginal profile relaxation discards. The root theorem, status and one-sorry count remain unchanged.
+The R4(0) and nonzero-difference formulas are now compiler-verified in the 101-declaration milestone. The next Lean candidate targets the subtraction-free identity E6+9m²=6m³+4m and is awaiting its own checker receipt. The next research target is joint discrete structure that the marginal profile relaxation discards. The root theorem, status and one-sorry count remain unchanged.
