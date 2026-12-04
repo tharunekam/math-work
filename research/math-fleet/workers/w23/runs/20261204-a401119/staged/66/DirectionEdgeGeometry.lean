@@ -214,8 +214,8 @@ theorem direction_edge_id_separated {I : Type*} {p t : (I×Fin 3)×Bool}
   have codes : r=s ∧ b=c := by
     apply direction_edge_code_separated
     rcases e with h|h
-    · exact Or.inl ⟨congrArg Prod.snd h.1,congrArg Prod.snd h.2⟩
-    · exact Or.inr ⟨congrArg Prod.snd h.1,congrArg Prod.snd h.2⟩
+    · exact Or.inl ⟨congrArg (fun z : I × Fin 4 => z.2) h.1,congrArg (fun z : I × Fin 4 => z.2) h.2⟩
+    · exact Or.inr ⟨congrArg (fun z : I × Fin 4 => z.2) h.1,congrArg (fun z : I × Fin 4 => z.2) h.2⟩
   exact Prod.ext (Prod.ext ij codes.1) codes.2
 
 variable {K : Type*} [Field K] [CharP K 2]

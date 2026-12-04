@@ -304,7 +304,7 @@ theorem packed_collision_six {n w red k d b : ℕ} (z : GaloisField 2 n)
     have hx' := List.mem_toFinset.mp hx
     obtain ⟨u,hu,hpair⟩ := List.mem_flatMap.mp hx'
     obtain ⟨hr,ht,hout⟩ := hrow hu
-    simp only [List.mem_cons, List.mem_singleton] at hpair
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hpair
     rcases hpair with rfl|rfl
     · exact ⟨hr,hout⟩
     · refine ⟨ht,?_⟩
