@@ -82,3 +82,5 @@ Fifteenth checkpoint: THIRTEEN-ENDPOINT-CHECKPOINT.md saves the complete fourtee
 Sixteenth checkpoint: TWELVE-SITE-CORE-CHECKPOINT.md records the twelve-site-core reduction, further leaf exclusions, all-cardinality Galois and CM field families, and explicit direction-rank restrictions. Full original target remains open.
 
 Seventeenth checkpoint: CYCLIC-EXCLUSION-CHECKPOINT.md records all thirteen-endpoint cycles excluded, dyadic CM descent, finite-field slope rigidity and exact failed-generalization examples. Original and full eighteen-site case remain open.
+
+Eighteenth checkpoint: FOREST-AND-CONDUCTOR-CHECKPOINT.md saves path exclusion, cubic descent, finite-field cardinality certificates and lifted complex incidence bounds. The unrestricted target remains open.

@@ -73,3 +73,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 17
 
 [CYCLIC-EXCLUSION-CHECKPOINT.md](CYCLIC-EXCLUSION-CHECKPOINT.md) closes every cyclic diameter graph at thirteen endpoints in n18/d8. Forests and smaller endpoint counts remain open. It also saves the independently reviewed parallel/perpendicular rigidity and dyadic CM conductor descent, quotient-block and finite-field residual-slope restrictions, and exact negative examples delimiting two other approaches. Root replayed five verifiers; final28 systems have no unresolved boxes in either checker. Full n18 and the original target remain unsolved; seven partial Lean passes unchanged. Both live ownership generations remain in force.
+
+## Resumed checkpoint 18
+
+[FOREST-AND-CONDUCTOR-CHECKPOINT.md](FOREST-AND-CONDUCTOR-CHECKPOINT.md) saves the full thirteen-endpoint path exclusion and327 forest-pattern parameterization, cubic conductor descent, paired finite-field certificates and cardinality caps12/16, and the Langer incidence bound n<=3(m-1) outside the pure p field. The CM-unit family with odd conductor3^b*p^a now satisfies the global target. Eight exact root replays and independent audits included. All-connected tree exclusion is still under separate review at this checkpoint. Full n18 and original target unsolved; seven partial Lean passes unchanged; both leases live.

@@ -1,0 +1,5 @@
+# Cardinality bounds for the paired conductor certificates
+
+The two clique certificates in [the conductor 35 proof](conductor35.md) give cardinality bounds without conditioning on the number of distinct distances. Under that proof's normalized cyclotomic-unit and general-position assumptions, n≤12 in Q(ζ_(5·7^a)) and n≤16 in Q(ζ_(7·5^a)), for every a≥1.
+
+Indeed its nonsubfield-residue branch bounds n respectively by 12 or 16. In its subfield branch all doubled directions lie in μ_(p^a), so the normalized sites 0,1 and all other sites already lie in K₀=Q(ζ_(p^a)). Every nonzero difference and its inverse are still integral over Z, hence are units in the ring of integers of K₀. This ring is Z[ζ_(p^a)] and the map to F_p sending the generator to one exists since Φ_(p^a)(1)=p. Distinct sites cannot have equal images because their differences are units, proving n≤p. Combining the branches gives max(7,12)=12 and max(5,16)=16. No finite-order geometric distance theorem is needed for this strengthening. It asserts cardinality in the stated normalized fields, not for configurations before a conditional geometric conductor descent.
