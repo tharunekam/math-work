@@ -1,0 +1,63 @@
+{
+  "reviewed_at_utc": "2026-12-04T06:46:33.273829+00:00",
+  "reviewer": "/root/lean_environment",
+  "status": "PASS_SCOPED_PINNED_BRIDGE_REVIEW",
+  "scope": "Independent source and receipt review of one support implication; not a complete child proof, official checker verdict, or submission eligibility determination.",
+  "declaration": "W22Bridge.log_bound_of_discrete",
+  "source_path": "/home/agent/.codex/skills/remote-skills/math-fleet-runtime-d4a32cf318c1/w22-bridge/Bridge.lean",
+  "source_sha256": "81ea0e8ad5e931bd877a192f0b3595b7e0f29d99ebea0d094c575dfa5d69418f",
+  "source_bytes": 1730,
+  "compile_receipt_path": "/home/agent/.codex/skills/remote-skills/math-fleet-runtime-d4a32cf318c1/w22-bridge/Bridge.receipt.json",
+  "compile_receipt_sha256": "7be3250905d05ce77e66450f31f2213d19d39074704da73e1a3857c148661067",
+  "compile_evidence": {
+    "checked_at_utc": "2026-12-04T06:45:28.073538+00:00",
+    "working_directory": "/home/agent/.codex/skills/remote-skills/math-fleet-runtime-d4a32cf318c1/formal-conjectures",
+    "command": "source /home/agent/.codex/skills/remote-skills/math-fleet-runtime-d4a32cf318c1/env.sh\nlake env lean /home/agent/.codex/skills/remote-skills/math-fleet-runtime-d4a32cf318c1/w22-bridge/Bridge.lean",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "source_sha256": "81ea0e8ad5e931bd877a192f0b3595b7e0f29d99ebea0d094c575dfa5d69418f",
+    "exit_status": 0,
+    "stdout": "'W22Bridge.log_bound_of_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "scope": "Support lemma only: exact discrete counting hypothesis implies pinned FC root statement. This is not a full child solution, official accepted verdict, or submission."
+  },
+  "review_checks": {
+    "receipt_hash_matches_final_source": true,
+    "receipt_exit_zero": true,
+    "receipt_stdout_only_expected_axiom_report": true,
+    "receipt_stderr_empty": true,
+    "module_docstring_present": true,
+    "local_git_pins_match_receipt": true,
+    "exact_discrete_H2_antecedent_preserved": true,
+    "conclusion_is_exact_pinned_FC_type_of": true,
+    "no_extra_assumptions": true,
+    "no_sorry_admit_custom_axiom_or_native_decide_tokens": true,
+    "canonical_H1_not_assumed": true,
+    "upstream_conjecture_not_used_as_proof": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reviewer_reran_lean": false,
+    "compile_run_by": "/root, session 19761"
+  },
+  "mathematical_review": [
+    "The antecedent matches H2 in canonical reduction blob1056ac0997c7d2669df170e245a51d6c054172f4, preserving the same set, natural constants, threshold, prime coverage, and Icc1N counting bound.",
+    "Filter.eventually_atTop.mpr converts the threshold prime coverage directly to IsAdditiveComplementToPrimes.",
+    "The natural cardinality inequality is cast to the reals with exact_mod_cast.",
+    "Real.natLog_le_logb N 2 and nonnegativity of the natural constant C give a bound by C*Real.logb2N.",
+    "Real.logb and ring identify the bound with (C/Real.log2)*Real.logN; IsBigO.of_bound packages the eventual estimate.",
+    "Real.log_natCast_nonneg and natural cardinality nonnegativity justify removing absolute values, including N=0 and N=1.",
+    "The premise1<=C is retained in the statement but is not needed by this implication."
+  ],
+  "limits": {
+    "full_parent_disproof_compiled": false,
+    "full_child_disproof_integrated_or_verified": false,
+    "official_OMA_checker_run_for_child": false,
+    "pr_opened_or_submission_made": false,
+    "eligibility_gate_unchanged": "Step disproofs disabled and target previously reported ineligible; support lemma does not alter that status.",
+    "old_review_files_preserved": true
+  }
+}
