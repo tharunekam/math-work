@@ -45,8 +45,9 @@ theorem chart {u : ℂ} (hu : ‖u‖ ≤ (26/25 : ℝ)) (a b : ℝ) (ha : 0 < a
       Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
     ring
   have hb2 : 0 ≤ b^2-a^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hb.le) (add_nonneg (ha.trans hb).le ha.le)]
-  have hv2 : 0 ≤ 1-‖v‖^2 := by nlinarith [sq_nonneg (1-‖v‖),
-    mul_le_of_le_one_left (norm_nonneg v) hv]
+  have hv2 : 0 ≤ 1-‖v‖^2 := by
+    have hs : ‖v‖^2 ≤ (1 : ℝ)^2 := pow_le_pow_left₀ (norm_nonneg v) hv 2
+    linarith
   have hw : ‖w‖ ≤ 1 := by
     rw [show w = ((b : ℂ)*v-a)/(b-a*v) from rfl, norm_div, div_le_one (norm_pos_iff.mpr hd)]
     apply le_of_sq_le_sq _ (norm_nonneg _)
