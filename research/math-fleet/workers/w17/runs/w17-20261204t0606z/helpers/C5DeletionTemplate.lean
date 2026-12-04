@@ -16,22 +16,22 @@ theorem sum_fin5 (f : C → ℝ) :
 
 def pivot (i : C) (b : Bool) : C := if b then i + 4 else i + 3
 
-def coeff (λ : C → Bool → ℝ) (i : C) (b : Bool) (j : C) : ℝ :=
-  if j = i ∨ j = i + 2 then 1 else if j = pivot i b then λ i b else 0
+def coeff (lam : C → Bool → ℝ) (i : C) (b : Bool) (j : C) : ℝ :=
+  if j = i ∨ j = i + 2 then 1 else if j = pivot i b then lam i b else 0
 
 def mean10 (f : C → Bool → ℝ) : ℝ :=
   (∑ i, (f i false + f i true)) / 10
 
-def pairMean (λ : C → Bool → ℝ) (x y : C) : ℝ :=
-  mean10 (fun i b => coeff λ i b x * coeff λ i b y)
+def pairMean (lam : C → Bool → ℝ) (x y : C) : ℝ :=
+  mean10 (fun i b => coeff lam i b x * coeff lam i b y)
 
 def residual (X : C → ℝ) (i : C) : ℝ := 1/2 - X i - X (i+2)
 
 def fraction (X : C → ℝ) (i : C) (b : Bool) : ℝ :=
   residual X i / X (pivot i b)
 
-def classCost (λ : C → Bool → ℝ) (E : C → C → ℝ) (i : C) (b : Bool) : ℝ :=
-  ∑ x, ∑ y, coeff λ i b x * coeff λ i b y * E x y
+def classCost (lam : C → Bool → ℝ) (E : C → C → ℝ) (i : C) (b : Bool) : ℝ :=
+  ∑ x, ∑ y, coeff lam i b x * coeff lam i b y * E x y
 
 def template (X : C → ℝ) (x y : C) : ℝ :=
   if cycAdj x y then X x * X y else 0
@@ -42,43 +42,43 @@ def missing (X : C → ℝ) (E : C → C → ℝ) : ℝ :=
 def illegal (E : C → C → ℝ) : ℝ :=
   ∑ x, ∑ y, if cycAdj x y then 0 else E x y
 
-theorem coeff_bounds (λ : C → Bool → ℝ)
-    (hλ : ∀ i b, 1/3 ≤ λ i b ∧ λ i b ≤ 4/5) (i j : C) (b : Bool) :
-    0 ≤ coeff λ i b j ∧ coeff λ i b j ≤ 1 := by
-  have h := hλ i b
+theorem coeff_bounds (lam : C → Bool → ℝ)
+    (hlam : ∀ i b, 1/3 ≤ lam i b ∧ lam i b ≤ 4/5) (i j : C) (b : Bool) :
+    0 ≤ coeff lam i b j ∧ coeff lam i b j ≤ 1 := by
+  have h := hlam i b
   unfold coeff
   split_ifs <;> constructor <;> linarith
 
-theorem pairMean_legal (λ : C → Bool → ℝ)
-    (hλ : ∀ i b, 1/3 ≤ λ i b ∧ λ i b ≤ 4/5)
-    (x y : C) (h : cycAdj x y) : 1/15 ≤ pairMean λ x y := by
-  have h0f := hλ 0 false
-  have h0t := hλ 0 true
-  have h1f := hλ 1 false
-  have h1t := hλ 1 true
-  have h2f := hλ 2 false
-  have h2t := hλ 2 true
-  have h3f := hλ 3 false
-  have h3t := hλ 3 true
-  have h4f := hλ 4 false
-  have h4t := hλ 4 true
+theorem pairMean_legal (lam : C → Bool → ℝ)
+    (hlam : ∀ i b, 1/3 ≤ lam i b ∧ lam i b ≤ 4/5)
+    (x y : C) (h : cycAdj x y) : 1/15 ≤ pairMean lam x y := by
+  have h0f := hlam 0 false
+  have h0t := hlam 0 true
+  have h1f := hlam 1 false
+  have h1t := hlam 1 true
+  have h2f := hlam 2 false
+  have h2t := hlam 2 true
+  have h3f := hlam 3 false
+  have h3t := hlam 3 true
+  have h4f := hlam 4 false
+  have h4t := hlam 4 true
   fin_cases x <;> fin_cases y <;>
     norm_num [cycAdj, pairMean, mean10, sum_fin5, coeff, pivot] at h ⊢ <;>
     linarith only [h0f, h0t, h1f, h1t, h2f, h2t, h3f, h3t, h4f, h4t]
 
-theorem pairMean_illegal (λ : C → Bool → ℝ)
-    (hλ : ∀ i b, 1/3 ≤ λ i b ∧ λ i b ≤ 4/5)
-    (x y : C) (h : ¬ cycAdj x y) : pairMean λ x y ≤ 3/5 := by
-  have h0f := hλ 0 false
-  have h0t := hλ 0 true
-  have h1f := hλ 1 false
-  have h1t := hλ 1 true
-  have h2f := hλ 2 false
-  have h2t := hλ 2 true
-  have h3f := hλ 3 false
-  have h3t := hλ 3 true
-  have h4f := hλ 4 false
-  have h4t := hλ 4 true
+theorem pairMean_illegal (lam : C → Bool → ℝ)
+    (hlam : ∀ i b, 1/3 ≤ lam i b ∧ lam i b ≤ 4/5)
+    (x y : C) (h : ¬ cycAdj x y) : pairMean lam x y ≤ 3/5 := by
+  have h0f := hlam 0 false
+  have h0t := hlam 0 true
+  have h1f := hlam 1 false
+  have h1t := hlam 1 true
+  have h2f := hlam 2 false
+  have h2t := hlam 2 true
+  have h3f := hlam 3 false
+  have h3t := hlam 3 true
+  have h4f := hlam 4 false
+  have h4t := hlam 4 true
   fin_cases x <;> fin_cases y <;>
     norm_num [cycAdj, pairMean, mean10, sum_fin5, coeff, pivot] at h ⊢ <;>
     nlinarith only [h0f, h0t, h1f, h1t, h2f, h2t, h3f, h3t, h4f, h4t]
@@ -93,8 +93,8 @@ theorem mean10_mul (f : C → Bool → ℝ) (a : ℝ) :
   simp only [mean10, ← add_mul, ← Finset.sum_mul]
   ring
 
-theorem mean_classCost (λ : C → Bool → ℝ) (E : C → C → ℝ) :
-    mean10 (classCost λ E) = ∑ x, ∑ y, pairMean λ x y * E x y := by
+theorem mean_classCost (lam : C → Bool → ℝ) (E : C → C → ℝ) :
+    mean10 (classCost lam E) = ∑ x, ∑ y, pairMean lam x y * E x y := by
   unfold classCost
   rw [mean10_sum]
   apply Finset.sum_congr rfl
@@ -102,7 +102,7 @@ theorem mean_classCost (λ : C → Bool → ℝ) (E : C → C → ℝ) :
   rw [mean10_sum]
   apply Finset.sum_congr rfl
   intro y _
-  exact mean10_mul (fun i b => coeff λ i b x * coeff λ i b y) (E x y)
+  exact mean10_mul (fun i b => coeff lam i b x * coeff lam i b y) (E x y)
 
 theorem fraction_bounds (X : C → ℝ)
     (hX : ∀ j, 9/50 ≤ X j ∧ X j ≤ 6/25)
@@ -151,8 +151,9 @@ theorem template_mean (X : C → ℝ) (hsum : (∑ j, X j) = 1)
   have h4 : X 4 = 1 - X 0 - X 1 - X 2 - X 3 := by
     rw [sum_fin5] at hsum
     linarith only [hsum]
+  unfold mean10
   simp_rw [template_cost X hpos]
-  norm_num [mean10, sum_fin5, residual]
+  norm_num [sum_fin5, residual]
   rw [h4]
   ring
 
@@ -164,24 +165,24 @@ theorem template_mean_le (X : C → ℝ) (hsum : (∑ j, X j) = 1)
     Finset.sum_nonneg (fun i _ => sq_nonneg _)
   linarith only [h]
 
-theorem class_mean_comparison (λ : C → Bool → ℝ) (X : C → ℝ)
+theorem class_mean_comparison (lam : C → Bool → ℝ) (X : C → ℝ)
     (E : C → C → ℝ)
-    (hλ : ∀ i b, 1/3 ≤ λ i b ∧ λ i b ≤ 4/5)
+    (hlam : ∀ i b, 1/3 ≤ lam i b ∧ lam i b ≤ 4/5)
     (hE : ∀ x y, 0 ≤ E x y)
     (hcap : ∀ x y, cycAdj x y → E x y ≤ X x * X y) :
-    mean10 (classCost λ E) ≤ mean10 (classCost λ (template X)) -
+    mean10 (classCost lam E) ≤ mean10 (classCost lam (template X)) -
       (1/15) * missing X E + (3/5) * illegal E := by
   have hp (x y : C) :
-      pairMean λ x y * E x y ≤ pairMean λ x y * template X x y -
+      pairMean lam x y * E x y ≤ pairMean lam x y * template X x y -
         (1/15) * (if cycAdj x y then X x * X y - E x y else 0) +
         (3/5) * (if cycAdj x y then 0 else E x y) := by
     by_cases h : cycAdj x y
-    · have hμ := pairMean_legal λ hλ x y h
+    · have hμ := pairMean_legal lam hlam x y h
       have hd := sub_nonneg.mpr (hcap x y h)
       have hm := mul_nonneg (sub_nonneg.mpr hμ) hd
       simp only [template, if_pos h, mul_zero, add_zero]
       nlinarith only [hm]
-    · have hμ := pairMean_illegal λ hλ x y h
+    · have hμ := pairMean_illegal lam hlam x y h
       have hm := mul_le_mul_of_nonneg_right hμ (hE x y)
       simpa only [template, if_neg h, mul_zero, sub_zero, zero_add] using hm
   have h := Finset.sum_le_sum (fun x (_ : x ∈ (Finset.univ : Finset C)) =>
@@ -201,8 +202,8 @@ theorem exists_class_half (X : C → ℝ) (E : C → C → ℝ)
       (∑ j, a j * X j) = 1/2 ∧
       (∑ x, ∑ y, a x * a y * E x y) ≤ 1/25 := by
   have hpos : ∀ j, 0 < X j := fun j => lt_of_lt_of_le (by norm_num) (hX j).1
-  have hλ := fraction_bounds X hX hpair
-  have hcmp := class_mean_comparison (fraction X) X E hλ hE hcap
+  have hlam := fraction_bounds X hX hpair
+  have hcmp := class_mean_comparison (fraction X) X E hlam hE hcap
   have hideal := template_mean_le X hsum hpos
   have hmean : mean10 (classCost (fraction X) E) ≤ 1/25 := by
     linarith only [hcmp, hideal, hdefect]
@@ -214,8 +215,69 @@ theorem exists_class_half (X : C → ℝ) (E : C → C → ℝ)
     linarith only [hmean, h 0 false, h 0 true, h 1 false, h 1 true,
       h 2 false, h 2 true, h 3 false, h 3 true, h 4 false, h 4 true]
   obtain ⟨i,b,h⟩ := hex
-  exact ⟨coeff (fraction X) i b, fun j => coeff_bounds _ hλ i j b,
+  exact ⟨coeff (fraction X) i b, fun j => coeff_bounds _ hlam i j b,
     half_mass X hpos i b, h⟩
+
+theorem good_mass_bounds (y : C → ℝ) (e : ℝ)
+    (hsum : (∑ i, y i) = 1-e)
+    (hind : ∀ i, y i + y (i+2) ≤ 2/5) (i : C) :
+    1/5-e ≤ y i ∧ y i ≤ 1/5+e := by
+  have h0 : y 0 + y 2 ≤ 2/5 := hind 0
+  have h1 : y 1 + y 3 ≤ 2/5 := hind 1
+  have h2 : y 2 + y 4 ≤ 2/5 := hind 2
+  have h3 : y 3 + y 0 ≤ 2/5 := hind 3
+  have h4 : y 4 + y 1 ≤ 2/5 := hind 4
+  rw [sum_fin5] at hsum
+  fin_cases i <;> constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
+
+theorem nonnegative_class_pair_le_sum (z : C → ℝ) (e : ℝ)
+    (hz : ∀ i, 0 ≤ z i) (hsum : (∑ i, z i) = e) (i : C) :
+    z i + z (i+2) ≤ e := by
+  have h0 := hz 0
+  have h1 := hz 1
+  have h2 := hz 2
+  have h3 := hz 3
+  have h4 := hz 4
+  rw [sum_fin5] at hsum
+  fin_cases i <;> norm_num <;> linarith only [h0,h1,h2,h3,h4,hsum]
+
+theorem reassigned_bounds (y z : C → ℝ) (e : ℝ)
+    (hy : (∑ i, y i) = 1-e)
+    (hind : ∀ i, y i + y (i+2) ≤ 2/5)
+    (hz : ∀ i, 0 ≤ z i) (hsz : (∑ i, z i) = e)
+    (he : e ≤ 1/50) :
+    (∑ i, (y i+z i)) = 1 ∧
+    (∀ i, 9/50 ≤ y i ∧ 9/50 ≤ y i+z i ∧ y i+z i ≤ 6/25) ∧
+    (∀ i, 9/25 ≤ (y i+z i)+(y (i+2)+z (i+2)) ∧
+      (y i+z i)+(y (i+2)+z (i+2)) ≤ 21/50) := by
+  have hyb := good_mass_bounds y e hy hind
+  have hzb (i : C) : z i ≤ e := by
+    have h := Finset.single_le_sum (fun j (_ : j ∈ (Finset.univ : Finset C)) => hz j)
+      (Finset.mem_univ i)
+    rwa [hsz] at h
+  constructor
+  · rw [Finset.sum_add_distrib, hy, hsz]
+    ring
+  constructor
+  · intro i
+    have hb := hyb i
+    have h0 := hz i
+    have hu := hzb i
+    constructor
+    · linarith only [hb.1, he]
+    constructor
+    · linarith only [hb.1, he, h0]
+    · linarith only [hb.2, hu, he]
+  · intro i
+    have hb0 := hyb i
+    have hb2 := hyb (i+2)
+    have hz0 := hz i
+    have hz2 := hz (i+2)
+    have hzp := nonnegative_class_pair_le_sum z e hz hsz i
+    have hyp := hind i
+    constructor
+    · linarith only [hb0.1,hb2.1,hz0,hz2,he]
+    · linarith only [hyp,hzp,he]
 
 end
 end MathFleetC5Deletion
