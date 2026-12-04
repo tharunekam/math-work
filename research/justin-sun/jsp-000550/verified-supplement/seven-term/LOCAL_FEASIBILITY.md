@@ -17,7 +17,7 @@ The values are exactly $12,24,36,48,60,72,120,144,180,240,360,720$. Their multip
 6/5,5/4,4/3,3/2,5/3,2,12/5,5/2,3,10/3,15/4,
 4,5,6,20/3,15/2,10,12,15,20,30,60 .
 \]
-The pinned kernel checks the residue formula for every natural start and the exhaustive ratio implication in [SevenLocalDefect.lean](../SevenLocalDefect.lean). The code enumerates defect residue pairs and verifies attainability of every listed ratio between ordered disjoint starts as defect values. Actual equality of their LCMs requires the additional product equation.
+The pinned kernel checks the residue formula for every natural start and the exhaustive ratio implication in [SevenLocalDefect.lean](https://github.com/tharunekam/math-work/blob/86982321ee793bf21d9e7c5a8133d9b572545925/research/math-fleet/workers/w12/jsp-000550/descent/sources/c/SevenLocalDefect.lean). The code enumerates defect residue pairs and verifies attainability of every listed ratio between ordered disjoint starts as defect values. Actual equality of their LCMs requires the additional product equation.
 
 ## Genuine local solutions to arbitrary precision
 

@@ -12,7 +12,7 @@ Use the nodes c,d∈{−3,−2,−1,0,1,2,3}, so that z=x−c is one term in the
 
 The previously checked determinant-strip theorem gives every reduced center direction p/q=y/x up to a chosen denominator bound for each necessary ratio, and every positive scale in the disjoint range. The new run cutoff.json covers q≤10¹⁰⁰⁰ for all 22 ratios. It finds 54,478 candidate directions and every integral scale window is empty. Since q≤x, a collision would have x>10¹⁰⁰⁰. In particular z>12, y/z<3 and |y/z−α|<15/z. The latter follows from |y−αx|<9 and |αc|<6.
 
-[Exact direction-and-scale argument and source](../../search2/complete_directions_v3.py)
+[Exact direction-and-scale argument and source](https://github.com/tharunekam/math-work/blob/86982321ee793bf21d9e7c5a8133d9b572545925/research/math-fleet/workers/w12/jsp-000550/descent/sources/search2/complete_directions_v3.py)
 
 ## An auxiliary polynomial for a single row
 
