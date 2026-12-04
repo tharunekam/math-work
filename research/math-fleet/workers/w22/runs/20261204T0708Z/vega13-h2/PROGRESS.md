@@ -146,3 +146,19 @@ Reran wire decoding and the independent arithmetic verifier for every listed cel
 ### Exact positive branches and graph transport
 
 Lean verified all five crown patterns and their sufficient mass theorem. It separately proved the flat graph agrees with the upstream graph on every pair and transports sparse halves exactly. These are the canonical interfaces needed to apply the numerical cases; they do not presuppose an unproved graph equivalence.
+
+### Exact affine case completion: 24
+
+Cell 24: 1 exhaustive splits, 2 quadratic leaves, 38 positive selectors, and 988 checked row implications. Binary packet size 11725 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 26 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### Exact affine case completion: 5
+
+Cell 5: 2 exhaustive splits, 3 quadratic leaves, 61 positive selectors, and 1586 checked row implications. Binary packet size 11855 bytes.
+
+Reran wire decoding and the independent arithmetic verifier for every listed cell. The full H2 has 27 of 32 outer regions covered externally. No final upstream verdict is implied.
+
+### New external regions and compact quadratic checking
+
+Cells 5 and 24 each passed fresh decoding and exact replay. Together with the previous cells this gives 27 of 32. The kernel independently checked the packed integer evaluation formula, its coefficient bounds, and the one-mask nonnegativity theorem; a concrete comparison is still measured separately. A second verified polynomial identity converts a single rational tangent inequality into the greedy cost bound.

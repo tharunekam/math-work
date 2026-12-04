@@ -2,7 +2,7 @@
   "worker": "w22",
   "run_id": "w22-20261204t0610z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T09:24:15.038102+00:00",
+  "updated_at": "2026-12-04T09:33:48.797703+00:00",
   "active_problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2",
   "previous_target": {
     "problem_id": "Erdos32.erdos_32.variants.log_bound.R1.H2",
@@ -423,6 +423,34 @@
       "source_sha256": "2bd1c0fed77e115d59d96a0d5efe53a0f9b57c371b70a492bca8e55a010591dd",
       "kernel_exit": 0,
       "receipt": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/FlatVega.receipt.json"
+    },
+    {
+      "module": "AffinePackedValue",
+      "scope": "Recomputes the exact packed integer value of all affine graph costs and generator polynomials from linear rows and the graph.",
+      "source_sha256": "618f8b4cf245eed99d49f45194bdb26fd5baae964658376ec56078ed5ac8ecea",
+      "kernel_exit": 0,
+      "receipt": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/AffinePackedValue.receipt.json"
+    },
+    {
+      "module": "AffineCoeffBound",
+      "scope": "Certifies absolute bounds for all affine residual coefficients from row norms, without storing or enumerating each policy energy matrix.",
+      "source_sha256": "e9b9739fa62ecce515692b8636a020de2ceb6e33f66b81be7634fd36bc9796ae",
+      "kernel_exit": 0,
+      "receipt": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/AffineCoeffBound.receipt.json"
+    },
+    {
+      "module": "SidonResidual",
+      "scope": "A single checked guard mask with a proven no-carry bound implies nonnegativity of the actual quadratic residual.",
+      "source_sha256": "fcd8bf0ddec7b1a5fb013ea988aba3b01784914945c945f87663c24e465bd3af",
+      "kernel_exit": 0,
+      "receipt": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/SidonResidual.receipt.json"
+    },
+    {
+      "module": "GreedyTangentAlgebra",
+      "scope": "An exact square identity converts a family of linear tangent bounds into greedy sparse-half energy bounds.",
+      "source_sha256": "18cf2313de1e2c5271ff1f72f4158623377e46561948e9027e905b18cc6f1308",
+      "kernel_exit": 0,
+      "receipt": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/GreedyTangentAlgebra.receipt.json"
     }
   ],
   "new_catalog_solutions": 0,
@@ -576,6 +604,7 @@
       1,
       2,
       3,
+      5,
       6,
       7,
       9,
@@ -591,6 +620,7 @@
       21,
       22,
       23,
+      24,
       25,
       26,
       27,
@@ -600,11 +630,9 @@
     ],
     "remaining_after_strengthening": [
       4,
-      5,
       8,
       12,
       13,
-      24,
       28
     ],
     "affine_21_manifest": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/search-checkpoints/affine-21-cells-20261204T091357Z-manifest.json",
