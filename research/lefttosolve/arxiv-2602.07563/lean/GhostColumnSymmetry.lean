@@ -47,10 +47,10 @@ theorem transportFamily (e : C ≃ C) (S : Finset C) (k : ℕ) :
     obtain ⟨i,rfl⟩ := u.surjective j
     apply Finset.mem_map.mpr
     refine ⟨i,hs.2.2 i ?_,rfl⟩
-    have hg : u i∈ghostColumns (changeSupport u s) := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj⟩
+    have hg : u i∈ghostColumns (changeSupport u s) := (ghostMem _ _).mpr hj
     rw [transportGhosts] at hg
     have hi : i∈ghostColumns s := by simpa only [Finset.mem_map_equiv,Equiv.symm_apply_apply] using hg
-    exact (Finset.mem_filter.mp hi).2
+    exact (ghostMem _ _).mp hi
   apply Set.Subset.antisymm
   · rintro _ ⟨s,hs,rfl⟩
     exact fwd _ _ _ hs

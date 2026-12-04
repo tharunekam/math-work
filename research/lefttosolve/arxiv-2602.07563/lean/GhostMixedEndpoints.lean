@@ -16,6 +16,11 @@ open WastlundGhostDeletion WastlundGhostMixed WastlundGhostSwitch
 
 variable {m n : ℕ}
 
+private theorem ghostMem {m n : ℕ} {s : Support m n} {j : Fin n} :
+    j ∈ ghostColumns s ↔ (none,j) ∈ s := by
+  classical
+  simp [ghostColumns]
+
 private def trim (F : Family m n) : Family m n :=
   F ∩ {s | enabled (∅ : Set (Fin n)) s}
 
@@ -36,7 +41,7 @@ private theorem winners (m n : ℕ) :
   have he : ghostColumns s=∅ := by
     apply Finset.eq_empty_iff_forall_notMem.mpr
     intro j hj
-    exact h.1.2 j (Finset.mem_filter.mp hj).2
+    exact h.1.2 j (ghostMem.mp hj)
   simp [he]
 
 /-- For any two ordinary-feasible physical families, the smaller optimum's
@@ -65,7 +70,7 @@ theorem zero (J K : Family m n) (z : ℂ)
 theorem ghostCard (s : Support m n) : (ghostColumns s).card ≤ s.card := by
   classical
   let g : ↥(ghostColumns s) → ↥s :=
-    fun j => ⟨(none,j.val),(Finset.mem_filter.mp j.property).2⟩
+    fun j => ⟨(none,j.val),ghostMem.mp j.property⟩
   have hi : Function.Injective g := by
     intro i j h
     exact Subtype.ext (congrArg (fun e : ↥s => e.val.2) h)
@@ -96,7 +101,7 @@ theorem actualZero {i m n : ℕ} (hm : i+1 ≤ m) (hn : i ≤ n) (b : Fin (n+1))
       (family (i+1) univ) z 0) a ∂boardLaw m (n+1)) =
     ∫ a, cubeSum 0 (recordedCubes (family (i+1) univ) z 0) a ∂boardLaw m (n+1) := by
   apply zero
-  · obtain ⟨s, hs,_⟩ := WastlundGhostCompetitor.smallBase hm hn b (fun _ _ => 0) (by intros; rfl)
+  · obtain ⟨s, hs,_⟩ := WastlundGhostCompetitor.deletedBase hm hn b (fun _ _ => 0) (fun _ _ => le_rfl)
     exact ⟨s,⟨⟨hs.1.1,hs.1.2.1,fun _ _ => trivial⟩,hs.2⟩,hs.1.2.2⟩
   · obtain ⟨s,hs,_⟩ := WastlundGhostCompetitor.fullBase hm (Nat.succ_le_succ hn)
         (fun _ _ => 0)

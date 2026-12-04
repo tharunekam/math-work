@@ -74,6 +74,12 @@ theorem nullTie (S : Finset (Fin n)) (s t : Support m n)
     change _ ↔ linear S s y-linear S t y=0
     exact sub_eq_zero.symm
   rw [he]
+  letI hboard : (volume : Measure (Board m n)).IsAddHaarMeasure := by infer_instance
+  letI hactive : (volume : Measure (S → ℝ)).IsAddHaarMeasure := by
+    change (Measure.pi (fun _ : S => (volume : Measure ℝ))).IsAddHaarMeasure
+    infer_instance
+  letI hprod : ((volume : Measure (Board m n)).prod (volume : Measure (S → ℝ))).IsAddHaarMeasure :=
+    Measure.prod.instIsAddHaarMeasure _ _
   exact Measure.addHaar_submodule ((volume : Measure (Board m n)).prod (volume : Measure (S → ℝ))) L.ker hk
 
 theorem sectionDistinct (S : Finset (Fin n)) :
@@ -83,21 +89,26 @@ theorem sectionDistinct (S : Finset (Fin n)) :
   classical
   have hac : (boardLaw m n).prod (volume : Measure (S → ℝ)) ≪ volume :=
     (boardAC m n).prod Measure.AbsolutelyContinuous.rfl
-  apply Measure.ae_ae_of_ae_prod
-  rw [ae_all_iff]
-  intro s
-  rw [ae_all_iff]
-  intro t
-  by_cases hs : enabled (S:Set (Fin n)) s
-  · by_cases ht : enabled (S:Set (Fin n)) t
-    · by_cases he : s=t
-      · exact Filter.Eventually.of_forall (fun _ _ _ _ => he)
-      · have hz := hac (nullTie S s t hs ht he)
-        have h : ∀ᵐ p ∂(boardLaw m n).prod (volume : Measure (S → ℝ)), linear S s p ≠ linear S t p := by
-          rw [ae_iff]; simpa using hz
-        exact h.mono (fun p hp _ _ eq => (hp eq).elim)
-    · exact Filter.Eventually.of_forall (fun _ _ h => (ht h).elim)
-  · exact Filter.Eventually.of_forall (fun _ h => (hs h).elim)
+  have all : ∀ᵐ q ∂(boardLaw m n).prod (volume : Measure (S → ℝ)),
+      ∀ s t : Support m n, enabled (S:Set (Fin n)) s → enabled (S:Set (Fin n)) t →
+      amount q.1 (extend S q.2) s = amount q.1 (extend S q.2) t → s=t := by
+    rw [ae_all_iff]
+    intro s
+    rw [ae_all_iff]
+    intro t
+    by_cases hs : enabled (S:Set (Fin n)) s
+    · by_cases ht : enabled (S:Set (Fin n)) t
+      · by_cases he : s=t
+        · exact Filter.Eventually.of_forall (fun _ _ _ _ => he)
+        · have hz := hac (nullTie S s t hs ht he)
+          have h : ∀ᵐ p ∂(boardLaw m n).prod (volume : Measure (S → ℝ)), linear S s p ≠ linear S t p := by
+            rw [ae_iff]; simpa using hz
+          exact h.mono (fun p hp _ _ eq => (hp eq).elim)
+      · exact Filter.Eventually.of_forall (fun _ _ h => (ht h).elim)
+    · exact Filter.Eventually.of_forall (fun _ h => (hs h).elim)
+  exact Measure.ae_ae_of_ae_prod (p:=fun q => ∀ s t : Support m n,
+    enabled (S:Set (Fin n)) s → enabled (S:Set (Fin n)) t →
+    amount q.1 (extend S q.2) s = amount q.1 (extend S q.2) t → s=t) all
 
 theorem cubeWinners (S : Finset (Fin n)) (B : Board m n → ℝ) :
     ∀ᵐ a ∂boardLaw m n, ∀ᵐ v ∂(volume.restrict (cube (↥S) (B a))),

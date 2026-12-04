@@ -24,9 +24,10 @@ theorem measurableKnown (B : Obs U G → ℝ) (hB : Measurable B)
     (s : {r : R ⊕ C // used U G r}) (c : C) : Measurable (known U G B s c) := by
   rcases s with ⟨r | j,h⟩
   · exact measOrd U G ⟨r,h⟩ c
-  · by_cases e : j=c
-    · simpa only [known,if_pos e] using measGho U G ⟨j,h⟩
-    · simpa only [known,if_neg e] using hB.add measurable_const
+  · change Measurable (fun o => if j=c then gho U G o ⟨j,h⟩ else B o+1)
+    by_cases e : j=c
+    · simpa only [if_pos e] using measGho U G ⟨j,h⟩
+    · simpa only [if_neg e] using (hB.add (measurable_const (a:=(1:ℝ))))
 
 theorem actualKnown (B : Obs U G → ℝ) (s : {r : R ⊕ C // used U G r}) (c : C)
     (v : Board R C) :
@@ -106,7 +107,10 @@ theorem actualOldEvent [Fintype K] [Nonempty K] (r : K ↪ R ⊕ C)
       ∑ i, WastlundGhostCloneCost.cost (fun a j => (v j).2 a) (fun j => (v j).1)
         univ (B (info U G v)) (r' i) (c' i).val := by
   rw [actualData]
-  apply smallOptimality
+  apply smallOptimality r c
+    (fun y (j : {z : C // z ≠ b}) => WastlundGhostCloneCost.cost
+      (fun a d => (v d).2 a) (fun d => (v d).1) univ (B (info U G v)) y j.val)
+    (fun j : {z : C // z ≠ b} => outsideRow U G r₀ v j.val)
   · intro j h
     exact genuinelyOutside U G r₀ v j.val ((hr _).mp h)
   · intro j y hy

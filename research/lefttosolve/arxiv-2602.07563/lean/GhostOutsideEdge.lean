@@ -24,37 +24,36 @@ theorem cloneUsed (s : Finset (Edge R C)) (hs : Legal s) (c : C) :
 
 theorem addOutside (s : Finset (Edge R C)) (hs : Legal s) (a : Edge R C)
     (hcol : ∀ e∈s,e.2 ≠ a.2) (hrow : rowId a ∉ range (rows s hs)) : Legal (insert a s) := by
+  have oldRow (e : Edge R C) (he : e∈s) : rowId e ∈ range (rows s hs) := ⟨⟨e,he⟩,rfl⟩
+  have sameRow (e f : Edge R C) (hn : e.1 ≠ none) (hh : e.1=f.1) : rowId e=rowId f := by
+    rcases e with ⟨o,c⟩
+    rcases f with ⟨q,d⟩
+    change o=q at hh
+    subst q
+    cases o with
+    | none => exact (hn rfl).elim
+    | some r => rfl
   constructor
   · intro u v hu hv he
-    rcases Finset.mem_insert.mp hu with rfl | hu <;> rcases Finset.mem_insert.mp hv with rfl | hv
-    · rfl
-    · exact (hcol v hv he.symm).elim
-    · exact (hcol u hu he).elim
-    · exact hs.col hu hv he
+    obtain hu | hu := Finset.mem_insert.mp hu
+    · subst u
+      obtain h | h := Finset.mem_insert.mp hv
+      · exact h.symm
+      · exact (hcol v h he.symm).elim
+    · obtain h | h := Finset.mem_insert.mp hv
+      · subst v
+        exact (hcol u hu he).elim
+      · exact hs.col hu h he
   · intro u v hu hv hn he
-    rcases Finset.mem_insert.mp hu with rfl | hu
-    · rcases Finset.mem_insert.mp hv with rfl | hv
-      · rfl
-      · apply False.elim
-        apply hrow
-        refine ⟨⟨v,hv⟩,?_⟩
-        rcases a with ⟨o,c⟩
-        cases o with
-        | none => exact (hn rfl).elim
-        | some r =>
-          change rowId v=Sum.inl r
-          simp [rowId,← he]
-    · rcases Finset.mem_insert.mp hv with rfl | hv
-      · apply False.elim
-        apply hrow
-        refine ⟨⟨u,hu⟩,?_⟩
-        rcases a with ⟨o,c⟩
-        cases o with
-        | none => exact (hn he).elim
-        | some r =>
-          change rowId u=Sum.inl r
-          simp [rowId,he]
-      · exact hs.row hu hv hn he
+    obtain hu | hu := Finset.mem_insert.mp hu
+    · subst u
+      obtain h | h := Finset.mem_insert.mp hv
+      · exact h.symm
+      · exact (hrow ((sameRow a v hn he).symm ▸ oldRow v h)).elim
+    · obtain h | h := Finset.mem_insert.mp hv
+      · subst v
+        exact (hrow ((sameRow u a hn he) ▸ oldRow u hu)).elim
+      · exact hs.row hu h hn he
 
 /-- A proposed smaller support plus its eligible outside minimum in the
 missing column b gives a cutoff determined entirely by the revealed data. -/

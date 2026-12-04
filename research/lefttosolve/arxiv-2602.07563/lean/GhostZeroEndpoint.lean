@@ -15,6 +15,11 @@ open WastlundExponentialBoard WastlundGhostOrdinaryDistinct WastlundGhostEdge
 open WastlundGhostSwitch WastlundGhostDeletion WastlundGhostStatistic
 open WastlundGhostStatisticLimit WastlundGhostEmptyCube WastlundGhostVolume
 
+private theorem ghostMem {m n : ℕ} {s : Support m n} {j : Fin n} :
+    j ∈ ghostColumns s ↔ (none,j) ∈ s := by
+  classical
+  simp [ghostColumns]
+
 def minCost (k m n : ℕ) (a : Board m n) : ℝ :=
   sInf {v | ∃ (r : Fin k ↪ Fin m) (c : Fin k ↪ Fin n), v=∑ i, a (r i) (c i)}
 
@@ -64,7 +69,7 @@ theorem recordedOrdinary {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) (z : ℂ) :
   have hghost : ghostColumns s = ∅ := by
     apply Finset.eq_empty_iff_forall_notMem.mpr
     intro j hj
-    have h : (none,j) ∈ s := (Finset.mem_filter.mp hj).2
+    have h : (none,j) ∈ s := ghostMem.mp hj
     exact hb.1.2.2 j h
   have hinf : minCost k m n a = amount a x s := by
     unfold minCost

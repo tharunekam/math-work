@@ -1,4 +1,4 @@
-import GhostBoardStages
+import GhostBoardMatchingLimit
 
 noncomputable section
 open MeasureTheory Set

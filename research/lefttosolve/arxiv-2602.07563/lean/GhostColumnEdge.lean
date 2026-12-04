@@ -1,4 +1,5 @@
 import GhostPhysicalColumnEdge
+import GhostColumnAssembly
 import GhostColumnCount
 import GhostColumnSymmetry
 

@@ -1,7 +1,7 @@
-import GhostColumnAssembly
 import GhostColumnEdgeSlice
 import GhostColumnInsertCube
 import GhostColumnAveraging
+import GhostBoardStages
 import GhostActiveUniqueness
 
 noncomputable section
@@ -12,8 +12,8 @@ namespace WastlundGhostPhysicalColumnEdge
 
 open WastlundExponentialBoard WastlundGhostBoardSections WastlundGhostBoardLimit
 open WastlundGhostBoardMoments WastlundGhostBoardMatchingLimit WastlundGhostBoardObservable
-open WastlundGhostBoardStages WastlundGhostColumnAssembly WastlundGhostColumnEdgeSlice
-open WastlundGhostColumnInsertCube WastlundGhostColumnAveraging WastlundGhostPhysicalTriangle
+open WastlundGhostBoardStages WastlundGhostColumnEdgeSlice
+open WastlundGhostColumnInsertCube WastlundGhostColumnAveraging
 open WastlundGhostSwitch WastlundGhostDeletion WastlundGhostStatistic WastlundGhostStatisticLimit
 open WastlundGhostMixed WastlundGhostVolume
 

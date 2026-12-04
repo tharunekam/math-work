@@ -104,7 +104,7 @@ theorem insertion (S : Finset C) (b : C) (hb : b∉S) (B : ℝ) (hB : 0 ≤ B)
     (cube (↥S) B ×ˢ Icc 0 B)) (volume.restrict (cube (↥(insert b S)) B)) at h
   rw [←Measure.prod_restrict] at h
   have hcomp := (h.integrable_comp_emb e.measurableEmbedding).mpr hi
-  rw [← h.integral_comp' Y, integral_prod _ hcomp]
+  rw [← h.integral_comp' Y, integral_prod (fun p => Y (e p)) hcomp]
   apply integral_congr_ae
   apply Filter.Eventually.of_forall
   intro v

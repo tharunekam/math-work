@@ -22,12 +22,16 @@ theorem smallRestrict (k : ℕ) (S : Set C) (b : C) :
   exact ⟨fun h => ⟨⟨h.1.1.1,h.1.1.2.1,h.2⟩,h.1.2⟩,
     fun h => ⟨⟨⟨h.1.1,h.1.2.1,fun _ _ => trivial⟩,h.2⟩,h.1.2.2⟩⟩
 
+theorem ghostMem (s : Finset (Edge R C)) (j : C) : j∈ghostColumns s ↔ (none,j)∈s := by
+  classical
+  simp [ghostColumns]
+
 theorem allUsed {S : Finset C} {s : Finset (Edge R C)}
     (hs : enabled (S : Set C) s) (hc : (ghostColumns s).card=S.card) :
     ghostColumns s = S := by
   apply Finset.eq_of_subset_of_card_le _ hc.ge
   intro j hj
-  exact hs j ((Finset.mem_filter.mp hj).2)
+  exact hs j ((ghostMem s j).mp hj)
 
 theorem markedExact (k : ℕ) (S : Finset C) (b : C) (hb : b∈S)
     (w : R → C → ℝ) (x : C → ℝ) (z : ℂ) :
@@ -42,7 +46,7 @@ theorem markedExact (k : ℕ) (S : Finset C) (b : C) (hb : b∈S)
   · exact (hu ⟨ht.1,ht.2.1⟩).elim
   · have he := allUsed hu.1.1.1.2.2 hu.2
     have hg : b ∈ ghostColumns s := he.symm ▸ hb
-    exact (ht ⟨hu.1, hu.2, (Finset.mem_filter.mp hg).2⟩).elim
+    exact (ht ⟨hu.1, hu.2, (ghostMem s b).mp hg⟩).elim
   · rfl
 
 theorem smallAbsent (k : ℕ) (S : Finset C) (b : C) (hb : b∈S)
@@ -51,7 +55,7 @@ theorem smallAbsent (k : ℕ) (S : Finset C) (b : C) (hb : b∈S)
   apply absent
   rintro ⟨s,hs,hc⟩
   have hg : b ∈ ghostColumns s := (allUsed hs.1.1.1.2.2 hc).symm ▸ hb
-  exact hs.1.1.2 (none,b) ((Finset.mem_filter.mp hg).2) rfl
+  exact hs.1.1.2 (none,b) ((ghostMem s b).mp hg) rfl
 
 theorem slice (k : ℕ) (S : Finset C) (b : C) (hb : b∉S)
     (w : R → C → ℝ) (x : C → ℝ) (hw : ∀ r c,0 ≤ w r c) (hx : ∀ c,0 ≤ x c)

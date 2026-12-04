@@ -23,9 +23,9 @@ theorem ratio_le_one {k m n : ℕ} (hkm : k ≤ m) : ratio k m n ≤ 1 := by
   · simp [ratio,hm]
   by_cases hn : n=0
   · simp [ratio,hn]
-  have hm' : (0:ℝ)<m := by exact_mod_cast (show 0<m by omega)
-  have hn' : (1:ℝ)≤n := by exact_mod_cast (show 1≤n by omega)
-  have hk' : (k:ℝ)≤m := by exact_mod_cast hkm
+  have hm' : (0:ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+  have hn' : (1:ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
+  have hk' : (k:ℝ) ≤ m := by exact_mod_cast hkm
   apply (div_le_one (mul_pos hm' (lt_of_lt_of_le zero_lt_one hn'))).mpr
   exact hk'.trans (by nlinarith only [mul_nonneg hm'.le (sub_nonneg.mpr hn')])
 
@@ -35,11 +35,11 @@ theorem stageRatio {i k m n : ℕ} (hik : i ≤ k) (hkn : k ≤ n) :
   · simp [ratio,hm]
   by_cases hi : i=0
   · simpa [hi,ratio] using ratio_nonnegative k m n
-  have hm' : (0:ℝ)<m := by exact_mod_cast (show 0<m by omega)
-  have hn' : (0:ℝ)<n := by exact_mod_cast (show 0<n by omega)
-  have ha : 0<((n-k+i : ℕ):ℝ) := by exact_mod_cast (show 0<n-k+i by omega)
-  have hik' : (i:ℝ)≤k := by exact_mod_cast hik
-  have hkn' : (k:ℝ)≤n := by exact_mod_cast hkn
+  have hm' : (0:ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+  have hn' : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have ha : 0 < ((n-k+i : ℕ):ℝ) := by exact_mod_cast (show 0 < n-k+i by omega)
+  have hik' : (i:ℝ) ≤ k := by exact_mod_cast hik
+  have hkn' : (k:ℝ) ≤ n := by exact_mod_cast hkn
   unfold ratio
   rw [div_le_div_iff₀ (mul_pos hm' ha) (mul_pos hm' hn'),Nat.cast_add,Nat.cast_sub hkn]
   nlinarith only [mul_nonneg (mul_nonneg hm'.le (sub_nonneg.mpr hik')) (sub_nonneg.mpr hkn')]
@@ -48,9 +48,9 @@ theorem diskTilt {k m n : ℕ} (hkm : k ≤ m) (hkn : k ≤ n) (z : ℂ)
     (hz : ‖z‖ < (m:ℝ)*n/k) : max z.re 0 * ratio k m n < 1 := by
   by_cases hk : k=0
   · simp [hk,ratio]
-  have hk' : (0:ℝ)<k := by exact_mod_cast (show 0<k by omega)
-  have hm' : (0:ℝ)<m := by exact_mod_cast (show 0<m by omega)
-  have hn' : (0:ℝ)<n := by exact_mod_cast (show 0<n by omega)
+  have hk' : (0:ℝ) < k := by exact_mod_cast (show 0 < k by omega)
+  have hm' : (0:ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+  have hn' : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have hmz : max z.re 0 ≤ ‖z‖ := max_le (Complex.re_le_norm z) (norm_nonneg _)
   unfold ratio
   rw [← mul_div_assoc,div_lt_one (mul_pos hm' hn')]
