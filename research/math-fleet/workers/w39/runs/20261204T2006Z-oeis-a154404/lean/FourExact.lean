@@ -1,5 +1,6 @@
 import FourUpper
 import PrattSteps
+import WitnessLower
 
 namespace HouZengFour
 
@@ -627,43 +628,32 @@ theorem prime84946903393939 : Nat.Prime 84946903393939 := by
 theorem count_ge : 4 ≤ a 84946903395355 := by
   let hits : Finset (ℕ × ℕ × ℕ) := {(84946903393939, 16, 7), (80084956161863, 30, 25), (84946894167461, 35, 7), (40001333182501, 67, 1)}
   have hc : hits.card = 4 := by decide
-  unfold a
-  rw [← hc]
-  apply Finset.card_le_card
-  simp only [hits, Finset.insert_subset_iff, Finset.singleton_subset_iff]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · refine Finset.mem_filter.mpr ⟨?_, prime84946903393939, ?_, ?_⟩
-    · exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by decide),
-        Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by decide, by decide⟩,
-          Finset.mem_Icc.mpr ⟨by decide, by decide⟩⟩⟩
-    · exact ⟨42473451696969, by decide⟩
-    · change 84946903393939 + Nat.fib 16 + catalan 7 = 84946903395355
+  have h : hits.card ≤ a 84946903395355 := by
+    apply count_ge_witnesses 84946903395355 hits
+    intro x hx
+    simp only [hits, Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl | rfl | rfl
+    · refine ⟨prime84946903393939, ⟨42473451696969, by decide⟩, by decide, by decide,
+        by decide, by decide, ?_⟩
+      change 84946903393939 + Nat.fib 16 + catalan 7 = 84946903395355
       rw [← Nat.fastFib_eq, ← catalanValue_eq]
       decide
-  · refine Finset.mem_filter.mpr ⟨?_, prime80084956161863, ?_, ?_⟩
-    · exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by decide),
-        Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by decide, by decide⟩,
-          Finset.mem_Icc.mpr ⟨by decide, by decide⟩⟩⟩
-    · exact ⟨40042478080931, by decide⟩
-    · change 80084956161863 + Nat.fib 30 + catalan 25 = 84946903395355
+    · refine ⟨prime80084956161863, ⟨40042478080931, by decide⟩, by decide, by decide,
+        by decide, by decide, ?_⟩
+      change 80084956161863 + Nat.fib 30 + catalan 25 = 84946903395355
       rw [← Nat.fastFib_eq, ← catalanValue_eq]
       decide
-  · refine Finset.mem_filter.mpr ⟨?_, prime84946894167461, ?_, ?_⟩
-    · exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by decide),
-        Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by decide, by decide⟩,
-          Finset.mem_Icc.mpr ⟨by decide, by decide⟩⟩⟩
-    · exact ⟨42473447083730, by decide⟩
-    · change 84946894167461 + Nat.fib 35 + catalan 7 = 84946903395355
+    · refine ⟨prime84946894167461, ⟨42473447083730, by decide⟩, by decide, by decide,
+        by decide, by decide, ?_⟩
+      change 84946894167461 + Nat.fib 35 + catalan 7 = 84946903395355
       rw [← Nat.fastFib_eq, ← catalanValue_eq]
       decide
-  · refine Finset.mem_filter.mpr ⟨?_, prime40001333182501, ?_, ?_⟩
-    · exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by decide),
-        Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by decide, by decide⟩,
-          Finset.mem_Icc.mpr ⟨by decide, by decide⟩⟩⟩
-    · exact ⟨20000666591250, by decide⟩
-    · change 40001333182501 + Nat.fib 67 + catalan 1 = 84946903395355
+    · refine ⟨prime40001333182501, ⟨20000666591250, by decide⟩, by decide, by decide,
+        by decide, by decide, ?_⟩
+      change 40001333182501 + Nat.fib 67 + catalan 1 = 84946903395355
       rw [← Nat.fastFib_eq, ← catalanValue_eq]
       decide
+  exact hc.symm.le.trans h
 
 theorem count_eq : a 84946903395355 = 4 :=
   le_antisymm HouZengRegression.count_le count_ge

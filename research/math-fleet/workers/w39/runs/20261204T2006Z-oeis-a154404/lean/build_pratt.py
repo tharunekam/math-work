@@ -54,7 +54,7 @@ def build(witness):
     n = witness["n"]
     reps = witness["representations"]
     facts = factor_tree([r["p"] for r in reps])
-    lines = ["import FourUpper", "import PrattSteps", "", "namespace HouZengFour", "",
+    lines = ["import FourUpper", "import PrattSteps", "import WitnessLower", "", "namespace HouZengFour", "",
              "open HouZengCertificate HouZengPratt OMA.S_oeis_a154404", "",
              "set_option maxRecDepth 32768", "set_option maxHeartbeats 4000000", ""]
     for p, factors in sorted(facts.items()):
@@ -87,19 +87,18 @@ def build(witness):
     lines.extend([f"theorem count_ge : {len(reps)} ≤ a {n} := by",
                   f"  let hits : Finset (ℕ × ℕ × ℕ) := {triples}",
                   f"  have hc : hits.card = {len(reps)} := by decide",
-                  "  unfold a", "  rw [← hc]", "  apply Finset.card_le_card",
-                  "  simp only [hits, Finset.insert_subset_iff, Finset.singleton_subset_iff]",
-                  "  refine ⟨" + ", ".join("?_" for _ in reps) + "⟩"])
+                  f"  have h : hits.card ≤ a {n} := by",
+                  f"    apply count_ge_witnesses {n} hits",
+                  "    intro x hx",
+                  "    simp only [hits, Finset.mem_insert, Finset.mem_singleton] at hx",
+                  "    rcases hx with " + " | ".join("rfl" for _ in reps)])
     for r in reps:
         p, s, t = (r[k] for k in ("p", "s", "t"))
-        lines.extend([f"  · refine Finset.mem_filter.mpr ⟨?_, prime{p}, ?_, ?_⟩",
-                      "    · exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by decide),",
-                      "        Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by decide, by decide⟩,",
-                      "          Finset.mem_Icc.mpr ⟨by decide, by decide⟩⟩⟩",
-                      f"    · exact ⟨{(p-1)//2}, by decide⟩",
-                      f"    · change {p} + Nat.fib {s} + catalan {t} = {n}",
+        lines.extend([f"    · refine ⟨prime{p}, ⟨{(p-1)//2}, by decide⟩, by decide, by decide,",
+                      "        by decide, by decide, ?_⟩",
+                      f"      change {p} + Nat.fib {s} + catalan {t} = {n}",
                       "      rw [← Nat.fastFib_eq, ← catalanValue_eq]", "      decide"])
-    lines.extend(["", f"theorem count_eq : a {n} = {len(reps)} :=",
+    lines.extend(["  exact hc.symm.le.trans h", "", f"theorem count_eq : a {n} = {len(reps)} :=",
                   "  le_antisymm HouZengRegression.count_le count_ge", "", "end HouZengFour", ""])
     return "\n".join(lines)
 

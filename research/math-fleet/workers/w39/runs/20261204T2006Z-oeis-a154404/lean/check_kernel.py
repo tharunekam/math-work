@@ -9,10 +9,12 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 from build_run import build
 from build_pratt import build as build_exact
 from build_fermat import build as build_fermat
+from build_three import CASES, build_case
 
 
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
@@ -37,7 +39,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check(formal, results):
+def check(formal, results, commands):
     packet = Path(__file__).resolve().parent
     require(output(["git", "rev-parse", "HEAD"], formal) == FORMAL, "formal-conjectures pin")
     require(hashlib.sha256((formal / "lake-manifest.json").read_bytes()).hexdigest() == LOCK,
@@ -72,8 +74,26 @@ def check(formal, results):
     sample = 1427247692705959880439315947500961989719490561
     require(build_fermat(sample, 2) == (packet / "FermatRegression.lean").read_text(),
             "generated Fermat witness differs")
-    modules = ("BoundedCount.lean", "FourUpper.lean", "PrattSteps.lean", "FourExact.lean",
-               "FermatCertificate.lean", "FermatRegression.lean")
+    extras = []
+    case_axioms = []
+    case_checks = []
+    case_imports = []
+    for n, prefix, cert_hash, witness_hash in CASES:
+        cert = packet / f"certificate-{n}.json"
+        wit = packet / f"witnesses-{n}.json"
+        require(hashlib.sha256(cert.read_bytes()).hexdigest() == cert_hash, f"search certificate {n}")
+        require(hashlib.sha256(wit.read_bytes()).hexdigest() == witness_hash, f"witnesses {n}")
+        for filename, generated in build_case(cert, wit, n, prefix).items():
+            require(generated == (packet / filename).read_text(), f"generated proof differs in {filename}")
+            extras.append(filename)
+        upper = f"HouZengUpperN{n}"
+        exact = f"HouZengExactN{n}"
+        case_axioms.extend([upper + ".count_le", exact + ".count_ge", exact + ".count_eq"])
+        case_axioms.extend(exact + ".prime" + str(w["p"]) for w in json.loads(wit.read_text())["representations"])
+        case_checks.append(f"example : OMA.S_oeis_a154404.a {n} = 3 := {exact}.count_eq\n")
+        case_imports.append(f"import {prefix}Exact\n")
+    modules = ("BoundedCount.lean", "FourUpper.lean", "PrattSteps.lean", "WitnessLower.lean",
+               "FourExact.lean", "FermatCertificate.lean", "FermatRegression.lean", *extras)
     for filename in modules:
         shutil.copyfile(packet / filename, results / filename)
     names = ["HouZengCertificate." + n for n in (*NAMES, "a_le_exception_card",
@@ -85,11 +105,13 @@ def check(formal, results):
     names.extend("HouZengCertificate." + n for n in ("rejected_of_fermat", "rejected_of_fermat_chain",
                  "evidence_iff_rejected", "a_zero_iff_mixed_certificate", "counterexample_of_mixed_certificate"))
     names.extend(("HouZengFermatRegression.example_evidence", "HouZengFermatRegression.example_rejected"))
+    names.append("HouZengCertificate.count_ge_witnesses")
+    names.extend(case_axioms)
     audit = results / "Audit.lean"
-    audit.write_text("import FourExact\nimport FermatRegression\n"
+    audit.write_text("import FourExact\nimport FermatRegression\n" + "".join(case_imports) +
                      "example : OMA.S_oeis_a154404.a 84946903395355 = 4 := HouZengFour.count_eq\n"
                      "example : OMA.S_oeis_a154404.a 84946903395355 ≤ 4 := HouZengRegression.count_le\n" +
-                     "".join(f"#print axioms {name}\n" for name in names))
+                     "".join(case_checks) + "".join(f"#print axioms {name}\n" for name in names))
 
     for label, args in (
         ("statement", ["-o", "OMAStatements/S_oeis_a154404.olean", "OMAStatements/S_oeis_a154404.lean"]),
@@ -97,17 +119,43 @@ def check(formal, results):
         ("bounded", ["-o", "BoundedCount.olean", "BoundedCount.lean"]),
         ("four_upper", ["-o", "FourUpper.olean", "FourUpper.lean"]),
         ("pratt", ["-o", "PrattSteps.olean", "PrattSteps.lean"]),
+        ("caller", ["-o", "WitnessLower.olean", "WitnessLower.lean"]),
         ("exact", ["-o", "FourExact.olean", "FourExact.lean"]),
         ("fermat", ["-o", "FermatCertificate.olean", "FermatCertificate.lean"]),
         ("fermat_test", ["-o", "FermatRegression.olean", "FermatRegression.lean"]),
+        *((Path(f).stem.lower(), ["-o", Path(f).stem + ".olean", f]) for f in extras),
         ("audit", [audit.name]),
     ):
         cmd = [compiler, *args]
-        result = subprocess.run(cmd, cwd=results, env=env, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, timeout=600)
-        (results / f"{label}.log").write_bytes(result.stdout)
-        print(result.stdout.decode("utf-8", "replace"), flush=True)
-        require(result.returncode == 0, f"{label} failed with exit code {result.returncode}")
+        started = time.monotonic()
+        timeout = 600
+        log_path = results / f"{label}.log"
+        stage = {"label": label, "command": cmd, "working_directory": str(results),
+                 "timeout_seconds": timeout, "status": "running", "exit_code": None}
+        commands.append(stage)
+        print(json.dumps(stage), flush=True)
+        with (results / "commands.log").open("a") as trace:
+            trace.write(json.dumps(stage) + "\n")
+        try:
+            result = subprocess.run(cmd, cwd=results, env=env, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, timeout=timeout)
+            raw = result.stdout
+            stage.update(status="passed" if result.returncode == 0 else "failed", exit_code=result.returncode)
+        except subprocess.TimeoutExpired as error:
+            raw = error.stdout or b""
+            stage.update(status="timed_out")
+        except OSError as error:
+            raw = str(error).encode()
+            stage.update(status="launch_failed")
+        log_path.write_bytes(raw)
+        stage.update(elapsed_seconds=round(time.monotonic() - started, 3),
+                     log_bytes=len(raw), log_sha256=hashlib.sha256(raw).hexdigest())
+        with (results / "commands.log").open("a") as trace:
+            trace.write(json.dumps(stage) + "\n")
+        print(raw.decode("utf-8", "replace"), flush=True)
+        print(json.dumps(stage), flush=True)
+        require(stage["status"] == "passed",
+                f"{label} {stage['status']} after {stage['elapsed_seconds']}s, exit {stage['exit_code']}")
     log = (results / "audit.log").read_text()
     reports = {}
     for name in names:
@@ -118,8 +166,9 @@ def check(formal, results):
         axioms = sorted(x.strip() for x in values[1].split(",") if x.strip()) if values else []
         require(set(axioms) <= ALLOWED, f"unexpected axioms for {name}: {axioms}")
         reports[name] = axioms
-    return {"status": "kernel_checked", "scope": "exact finite count and Fermat rejection",
+    return {"status": "kernel_checked", "scope": "three exact finite counts and Fermat rejection",
             "checked_statement": "OMA.S_oeis_a154404.a 84946903395355 = 4",
+            "additional_checked_counts": {str(n): 3 for n, *_ in CASES},
             "fermat_residual": str(sample), "fermat_base": 2,
             "certificate_sha256": hashlib.sha256(certificate.read_bytes()).hexdigest(),
             "module_sha256": {f: hashlib.sha256((results / f).read_bytes()).hexdigest()
@@ -137,11 +186,13 @@ def main():
     args = parser.parse_args()
     results = args.results.resolve()
     results.mkdir(parents=True, exist_ok=True)
+    commands = []
     try:
-        record = check(args.formal.resolve(), results)
+        record = check(args.formal.resolve(), results, commands)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         record = {"status": "failed", "error": str(error), "root_established": False,
                   "official_checked": False}
+    record["commands"] = commands
     (results / "result.json").write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record), flush=True)
     return 0 if record["status"] == "kernel_checked" else 1
