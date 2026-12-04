@@ -120,6 +120,8 @@ abbrev residue : ℕ := ${r}
     `theorem registered_witness_index {n p s t : ℕ} (hn : n % modulus = residue)
     (hw : HouZengCertificate.WitnessAt n (p, s, t)) : 3 ≤ t := by
   obtain ⟨hp, ho, _, _, ht, _, hsum⟩ := hw
+  change 1 ≤ t at ht
+  change p + Nat.fib s + catalan t = n at hsum
   by_contra! h
   have ht' : t = 1 ∨ t = 2 := by omega
   exact (no_first_two_rows hn hp ho ht') hsum.symm
