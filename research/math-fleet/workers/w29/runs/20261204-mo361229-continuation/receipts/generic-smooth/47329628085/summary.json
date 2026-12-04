@@ -1,0 +1,38 @@
+{
+  "source_commit": "24c4458afdbcea366636ff51c4359ceb4c839230",
+  "source_sha256": "39175171d31aa9ec94f8240f822652b77ac0ad3a5d00696d16d15f984127211a",
+  "run": 47329628085,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47329628085",
+  "compiler_exit_code": 1,
+  "compiler_seconds": 12.799,
+  "errors": [
+    {
+      "sev": "error",
+      "line": 649,
+      "msg": "failed to synthesize instance of type class\n  IsScalarTower ℤ ℚ (FractionRing R)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    },
+    {
+      "sev": "error",
+      "line": 652,
+      "msg": "failed to synthesize instance of type class\n  IsScalarTower ℤ ℚ (FractionRing R)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+    },
+    {
+      "sev": "error",
+      "line": 664,
+      "msg": "Invalid field `restrictScalars`: The environment does not contain `Function.restrictScalars`, so it is not possible to project the field `restrictScalars` from an expression\n  FractionRing.algEquiv (Localization.AtPrime ⊥)\nof type\n  (K : Type ?u.45) →\n    [inst : CommRing K] →\n      [inst_1 : Algebra (Localization.AtPrime ⊥) K] →\n        [IsFractionRing (Localization.AtPrime ⊥) K] → FractionRing (Localization.AtPrime ⊥) ≃ₐ[Localization.AtPrime ⊥] K"
+    },
+    {
+      "sev": "error",
+      "line": 657,
+      "msg": "unsolved goals\nR : Type\ninst✝³ : CommRing R\ninst✝² : IsDomain R\ninst✝¹ : CharZero R\ninst✝ : Algebra.FiniteType ℤ R\nthis✝ : Algebra.FormallySmooth ℤ (FractionRing R) := fraction_formallySmooth_int R\nthis : IsFractionRing R (Localization.AtPrime ⊥) :=\n  id\n    (Eq.mpr (id (congrArg (fun _a => IsLocalization _a (Localization.AtPrime ⊥)) (Eq.symm Ideal.primeCompl_bot)))\n      inferInstance)\n⊢ ∃ f, f ≠ 0 ∧ Algebra.Smooth ℤ (Localization.Away f)"
+    }
+  ],
+  "warnings": 0,
+  "axiom_reports": [
+    "'ProfiniteDomain.GenericSmoothOpen.fraction_formallySmooth_int' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+    "'ProfiniteDomain.GenericSmoothOpen.exists_nonzero_smooth_open' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+  ],
+  "receipt_zip_sha256": "9cf11afce36c647ecba0125ae12944171ca8fbd3685572b9ecf88174d1308a4f",
+  "receipt_zip_bytes": 35855,
+  "scope": "Canonical-import research check; not a verdict for OMA.solution."
+}
