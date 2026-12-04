@@ -2,7 +2,7 @@
   "worker": "w23",
   "worker_branch": "research/math-fleet/w23",
   "run_id": "w23-20261204t0615z-autonomous",
-  "updated_at": "2026-12-04T10:33:20Z",
+  "updated_at": "2026-12-04T12:29:49Z",
   "status": "IN_PROGRESS",
   "target": "oeis-a401119",
   "role": "lefttosolve",
@@ -78,12 +78,12 @@
     },
     "latest_heartbeat": {
       "generation": 1,
-      "actual_operations_commit": "e6c4a76a7a82cc32ed389de69f9fdfd6d0f80337",
-      "control": "83d4eda47e7cf5e7b93cd9ba75f83e0a54752c2a",
-      "revision": 530,
-      "expires_at": "2026-12-04T11:43:43.857781Z",
-      "receipt": "10a2b70f2ba69855f6664111d5a26243c18d34d2",
-      "checkpoint": "a862a18f157b80884a0bccc907a2c5f225a5884f"
+      "actual_operations_commit": "a8b79d02194d8698aef8255d1a3bd490b10beb2b",
+      "control": "8f2dca9cbffe0e339a0b546ba72bc93226e90706",
+      "revision": 602,
+      "expires_at": "2026-12-04T13:26:12.829637Z",
+      "receipt": "b67ede124cd84b3c36b3f464c334f365725bdcc1",
+      "checkpoint": "ed245ed3427d525f956093ffe24472ad4b83a6a5"
     },
     "helper_diagnostic04": {
       "run": 47293880910,
@@ -292,9 +292,70 @@
       "status": "KERNEL_VERIFIED",
       "statement": "A four-uniformity count in each mod-8 branch is equivalent to finding six equal-derivative inputs for all outsiders.",
       "receipt": "https://github.com/tharunekam/math-work/actions/runs/47314363820"
+    },
+    "dimension10": {
+      "status": "KERNEL_VERIFIED (finite instance)",
+      "value": 13,
+      "allowed_unit_residues": 130,
+      "projection": "Verified for all positive multiples of 10.",
+      "guard_count": 166,
+      "head": "453251c4fc472778a534fd15936bd16a1ffc21d8",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47333598218"
+    },
+    "dimension14": {
+      "status": "KERNEL_VERIFIED (finite instance)",
+      "value": 13,
+      "allowed_unit_residues": 182,
+      "projection": "Verified for all positive multiples of 14.",
+      "guard_count": 169,
+      "head": "931dcdb37e694ebc5cdfaf117d8daa56ce56393e",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47332210079"
+    },
+    "dimension16": {
+      "status": "KERNEL_VERIFIED (finite instance)",
+      "value": 1,
+      "allowed_unit_residues": 16,
+      "projection": "Verified for all positive multiples of 16.",
+      "guard_count": 185,
+      "head": "7430afe4ec93805a5ca3a22e64cfd40ea2579af9",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47328911135"
+    },
+    "latest_scientific_state": {
+      "verified_counts": {
+        "4": 1,
+        "6": 3,
+        "8": 1,
+        "10": 13,
+        "12": 3,
+        "14": 13,
+        "16": 1
+      },
+      "kernel_distinct_declarations": 919,
+      "guard_index": "research/math-fleet/workers/w23/runs/20261204-a401119/receipts/verified-distinct-through-degree10-final.json",
+      "infinite_verified": [
+        "All three lower bounds in the canonical conjecture",
+        "For every k>0 the inverse Frobenius orbit is the only reciprocal-fixed orbit at 2^k, hence a(2^k) is odd",
+        "Trace-polynomial divisibility iff uniformity is at most four in any positive degree",
+        "Even-divisor unit-density monotonicity and bit weight at least seven at 8|n",
+        "Subfield projection in every multiple of 4,6,8,10,12,14,16 with finite catalogs"
+      ],
+      "finite_incomplete": {
+        "20": "All 1288 direct negative six-point certificates independently reproduced; 115 is for kernel verification, remaining 11 exclusions handled separately.",
+        "24": "274/360 old negative rows guarded; first 3 modules of 98 passed; 109 redistributes the rest while preserving all predicates."
+      },
+      "ordinary_only": [
+        "research/math-fleet/workers/w23/runs/20261204-a401119/inverse-index/MIXED-GCD-OBSTRUCTION.md",
+        "research/math-fleet/workers/w23/runs/20261204-a401119/negative-gold/NEGATIVE-GOLD-EXACT-FIBER.md",
+        "research/math-fleet/workers/w23/runs/20261204-a401119/NORM-EXPONENT-ENDPOINT.md"
+      ],
+      "upstream_head_last_observed": "b28752df1f7664657ab829fb8490efed949b2adc",
+      "canonical_statement_blob": "31bd532a378d07d1900cf213d0fac125832db78f",
+      "brave_open_observed_utc": "2026-12-04T12:02Z",
+      "root_proved": false,
+      "submitted": false
     }
   },
-  "next_action": "Check exact a(8) and the projected restriction modulo 255; use odd-degree descent, normalized pair polynomials and trace arguments to exclude additional exponents uniformly. The three unrestricted upper bounds remain open.",
+  "next_action": "Keep the active A401119 claim. Read NEXT-RUNS.json, actual GitHub Actions status keyed by workflow id 440604416 and commit (not workflow ordinal), and raw guarded results; there can be one active and one pending checker. Currently rechecking the full degree-24 proof and its 86 final rows, then the 1288-row degree-20 proof. Next scientific priority: elementary mixed-gcd obstruction and cubic class completeness. Continue work on the unrestricted upper bounds; no upstream submission until the canonical theorem passes.",
   "task": "oeis-a401119",
   "claim_generation": 1,
   "targets": [
@@ -317,6 +378,6 @@
     }
   ],
   "active_problem_claim": true,
-  "checkpoint": "research/math-fleet/workers/w23/runs/20261204-a401119/DIMENSION-TWELVE.md",
-  "phase": "HELPER_VERIFICATION"
+  "checkpoint": "research/math-fleet/workers/w23/runs/20261204-a401119/DEGREE10-EXACT-VERIFIED.md",
+  "phase": "RESEARCH_AND_HELPER_VERIFICATION"
 }
