@@ -61,3 +61,19 @@ of the physical blocks is independent. Each full independent set contains
 such a family and the union of any such family always has full order type.
 The outstanding step is constructing a countable mutually independent
 family; the bounded cuts and single-row witnesses alone do not construct it.
+
+W19ObstructionChain.obstruction identifies another exact formulation. Its
+states are bounded independent subsets S equipped with a natural number n
+certifying that their type is at least ω^(ω^n). An extension enlarges S by
+inclusion and strictly increases n. For any graph on the limit carrier, the
+extension relation is well-founded exactly when it has no independent set
+of the full target type. The union of an infinite extension chain supplies
+the full set. In the opposite direction a full independent set supplies a
+chain of its bounded initial segments, cut at the prescribed ordinal ranks.
+
+W19FiniteObstructions.arbitrarily_late shows that in the independent-row
+normal form this obstruction has arbitrarily long finite chains above
+every prescribed lower row index. At each finite stage i, the set has
+exact type ω^(ω^i), and the successive inclusions are proper. These finite
+witnesses can all lie in one sufficiently large row. Their existence gives
+no choice of a common infinite branch.
