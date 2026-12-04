@@ -1,0 +1,20 @@
+const YY=[4,1];
+const t0=p=>{while(p.length>1&&p[p.length-1]===0n)p.pop();return p},nz=p=>p.length>1||p[0]!==0n,lc=p=>p[p.length-1];function ag(a,b){while(b)[a,b]=[b,a%b];return a<0n?-a:a}function cp(p){return p.reduce(ag,0n)}
+const plus=(p,q)=>t0(Array.from({length:Math.max(p.length,q.length)},(_,i)=>(p[i]||0n)+(q[i]||0n))),times=(p,a)=>t0(p.map(v=>v*a)),minus=(p,q)=>plus(p,times(q,-1n));function prod(p,q){let r=Array(p.length+q.length-1).fill(0n);for(let i=0;i<p.length;i++)for(let l=0;l<q.length;l++)r[i+l]+=p[i]*q[l];return t0(r)}function prim(p){if(!nz(p))return[0n];let d=cp(p)*(lc(p)<0n?-1n:1n);return p.map(v=>v/d)}
+function mcoef(p,i,c){return [...Array(i).fill(0n),...times(p,c)]}function rem(p,q){let r=prim(p);q=prim(q);while(nz(r)&&r.length>=q.length){let deg=r.length-q.length;r=prim(minus(times(r,lc(q)),mcoef(q,deg,lc(r))))}return r}
+function pgcd(p,q){while(nz(q))[p,q]=[q,rem(p,q)];return prim(p)}
+function exdiv(p,q){if(!nz(q))throw Error('poly/0');let out=Array(Math.max(1,p.length-q.length+1)).fill(0n),r=[...p];while(nz(r)&&r.length>=q.length){if(lc(r)%lc(q))throw Error('nonintegral polynomial quotient');let n=r.length-q.length,v=lc(r)/lc(q);out[n]=v;r=minus(r,mcoef(q,n,v))}if(nz(r))throw Error('inexact');return t0(out)}
+function frac(n,d=[1n]){if(!nz(d))throw Error('zero denominator');if(!nz(n))return[[0n],[1n]];let g=pgcd(n,d),a=exdiv(n,g),b=exdiv(d,g),h=ag(cp(a),cp(b))*(lc(b)<0n?-1n:1n);return[a.map(k=>k/h),b.map(k=>k/h)]}
+const I=k=>frac([BigInt(k)]),w=frac([0n,1n]),fa=(x,y)=>frac(plus(prod(x[0],y[1]),prod(x[1],y[0])),prod(x[1],y[1])),fs=(x,y)=>frac(minus(prod(x[0],y[1]),prod(x[1],y[0])),prod(x[1],y[1])),fm=(x,y)=>frac(prod(x[0],y[0]),prod(x[1],y[1])),fdv=(x,y)=>frac(prod(x[0],y[1]),prod(x[1],y[0])),fq=x=>fm(x,x),fn=x=>frac(times(x[0],-1n),x[1]),iszero=x=>!nz(x[0]);
+const js=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v);
+function between(A,B){let p=fdv(fs(B.b,A.b),fs(A.a,B.a)),z=fa(fm(A.a,p),A.b);return{p,x:fdv(I(-1),z)}}
+function df(A,U,V,W,r){let e=fm(A.a,U),h=fa(fa(fm(A.a,V),fm(A.b,U)),fm(r,e)),g=fa(fa(fm(A.a,W),fm(A.b,V)),fm(r,h));return fs(fq(h),fm(I(4),fm(e,g)))}
+function coeff(f){let a=f(I(0)),p=f(I(1)),m=f(I(-1));return[a,fdv(fs(p,m),I(2)),fs(fdv(fa(p,m),I(2)),a)]}
+function resultant(A,B){let [c,b,a]=A,[f,e,d]=B,delta=(v,x,q,y)=>fs(fm(v,x),fm(q,y));return fs(fq(delta(a,f,c,d)),fm(delta(a,e,b,d),delta(b,f,c,e)))}
+function params(){let wi=fs(I(1),w),Y=fdv(I(YY[0]),I(YY[1]));return[{a:fdv(w,Y),b:I(-1)},{a:fdv(wi,Y),b:fdv(I(-1),Y)},{a:fdv(fm(w,wi),Y),b:fn(fa(wi,fdv(w,Y)))}]}
+function gcdnum(S){return S.map(f=>f[0]).filter(nz).reduce(pgcd,[0n])}
+function patterns(){let A=params(),out=[];for(let i=0;i<3;i++){let j=(i+1)%3,k=(i+2)%3,W=fdv(I(-1),A[i].b);let e=between(A[j],A[k]),v0=fdv(fs(e.x,W),e.p),ds=A.map((a,l)=>coeff(U=>{let V=fs(v0,fm(e.p,U));return df(a,U,V,W,l===i?I(0):e.p)})),res=[resultant(ds[0],ds[1]),resultant(ds[0],ds[2]),resultant(ds[1],ds[2])];out.push({i,shape:'single-edge',wConstraint:gcdnum(res),ds,res});
+let h=between(A[i],A[j]),g=between(A[i],A[k]),l1=fdv(fs(h.x,W),h.p),l2=fdv(fs(g.x,W),g.p),U=fdv(fs(l2,l1),fs(g.p,h.p)),V=fs(l1,fm(h.p,U)),checks=[df(A[j],U,V,W,h.p),df(A[k],U,V,W,g.p)];out.push({i,shape:'two-edge',wConstraint:gcdnum(checks),U,V,W,checks})}return out}
+function interior(p){if(!nz(p))return p;for(let g of [[0n,1n],[-1n,1n]])while(p.length>1&&!nz(rem(p,g)))p=exdiv(p,g);return prim(p)}
+function summary(){return patterns().map(v=>{let gcd=v.wConstraint;if(v.shape==='single-edge'&&v.i<2){let a=v.ds.map(q=>[q[1],q[2]]);gcd=gcdnum([fs(fm(a[0][0],a[1][1]),fm(a[1][0],a[0][1])),fs(fm(a[2][0],a[1][1]),fm(a[1][0],a[2][1])),fs(fm(a[0][0],a[2][1]),fm(a[2][0],a[0][1]))])}return{i:v.i,shape:v.shape,raw:gcd,interior:interior(gcd)}})}
+if(typeof module!=='undefined'&&require.main===module){process.stdout.write(js(summary())+'\n')}
