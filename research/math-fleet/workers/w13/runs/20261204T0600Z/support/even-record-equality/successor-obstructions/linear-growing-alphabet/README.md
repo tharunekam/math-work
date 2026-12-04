@@ -20,7 +20,7 @@ Consequently 2 tau(S_P(n-j))=2EO<=j, completing the all-shift proof. The same ar
 
 ## 2. Logarithmic cutoff with an actual attaining prime and an actual violation
 
-Let y run through sufficiently large powers of 2, take P={p prime: p<=y}, and choose a_p=ceil(8 log y/log p). Thus every p^a_p>=y^8. Let D=product_{p<=y} p^a_p and A=D/2^a_2. The elementary Chebyshev estimates theta(y)=O(y), pi(y)=O(y/log y) (also proved in ../../../analysis/GROWING_PRIME_ALPHABET.md) give log D <=8 pi(y) log y + theta(y)=O(y). By Bertrand choose an odd prime ell between y and 2y. Impose on an attaining prime P0 the CRT conditions
+Let y run through sufficiently large powers of 2, take P={p prime: p<=y}, and choose a_p=ceil(8 log y/log p). Thus every p^a_p>=y^8. Let D=product_{p<=y} p^a_p and A=D/2^a_2. The elementary Chebyshev estimates theta(y)=O(y), pi(y)=O(y/log y) (also proved in ../../../../analysis/GROWING_PRIME_ALPHABET.md) give log D <=8 pi(y) log y + theta(y)=O(y). By Bertrand choose an odd prime ell between y and 2y. Impose on an attaining prime P0 the CRT conditions
 
     P0=-1 mod 2^(a_2-4),
     16 P0=-8 mod A,

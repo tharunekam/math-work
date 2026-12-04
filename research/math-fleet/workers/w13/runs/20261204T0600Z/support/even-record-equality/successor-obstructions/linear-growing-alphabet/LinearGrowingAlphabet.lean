@@ -7,7 +7,7 @@ theorem large_prime_exp_square (p : ℕ) (hp : 5 ≤ p) (e : ℕ) :
   induction e with
   | zero => simp
   | succ e ih =>
-    rw [pow_succ]
+    rw [pow_succ p e]
     calc
       (e+1+1)^2 ≤ 4*(e+1)^2 := by nlinarith
       _ ≤ 4*p^e := Nat.mul_le_mul_left 4 ih
@@ -21,9 +21,10 @@ theorem three_exp_square (e : ℕ) : (e+1)^2 ≤ 2*3^e := by
   | succ e ih =>
     by_cases he : e=0
     · subst e; decide
-    · rw [pow_succ]
+    · have he1 : 1 ≤ e := by omega
+      rw [pow_succ (3 : ℕ) e]
       calc
-        (e+1+1)^2 ≤ 3*(e+1)^2 := by nlinarith
+        (e+1+1)^2 ≤ 3*(e+1)^2 := by nlinarith [he1]
         _ ≤ 3*(2*3^e) := Nat.mul_le_mul_left 3 ih
         _ = 2*(3^e*3) := by ring
 
@@ -47,7 +48,8 @@ theorem squared_budget {E O B j : ℕ}
   by_contra! hb
   have hx : j+1 ≤ 2*E*O := by omega
   have hsq : (j+1)^2 ≤ (2*E*O)^2 := Nat.pow_le_pow_left hx _
-  nlinarith only [hs, hsq]
+  have hj0 : 0 ≤ j := Nat.zero_le _
+  nlinarith only [hs, hsq, hj0]
 
 #print axioms large_prime_exp_square
 #print axioms three_exp_square
