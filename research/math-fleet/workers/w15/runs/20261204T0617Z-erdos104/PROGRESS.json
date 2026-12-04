@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:39:20Z",
+  "updated_at": "2026-12-04T08:44:47Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -170,9 +170,8 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "Investigate actual local rigidity or an obstruction for tripartite grids; use generalized incidence residuals, not an assumed reduction of arbitrary point sets to additive grids",
-    "Attempt a constructive formal transfer from the checked polynomial identities to cubic-local-rigidity.md using the six corrected intersections and exact original circle equations",
-    "Keep working on canonical unrestricted R2.H3; no complete proof or publishable packet exists."
+    "Formalize the 18-to-19 projective implication for the tripartite grid and the accompanying real metric stress",
+    "Investigate whether actual dense configurations force an appropriate geometric realization, or characterize other grid realizations where the metric stress vanishes. Do not assume integer indexing or controlled neighborhood scale."
   ],
   "prose_results": [
     {
@@ -235,6 +234,18 @@
       "file": "tripartite-cubic-obstruction.md",
       "result": "The 13-edge stencil has a shadow K4 and is absent from an explicit tripartite sum-zero cubic system with positive quadratic edge count, bounded pair multiplicity, linear degree and real first-order circle compatibility.",
       "scope": "Rules out forcing this very stencil from those properties; does not realize quadratically many distinct real unit circles."
+    },
+    {
+      "file": "grid-generation2-local-rigidity.md",
+      "result": "Exact local rigidity for the tripartite 5-by-5 pattern: near an explicit strictly convex 15-point arc, all 19 core unit-circle triples force one common circle. Extends to all 25 cells/19 labels by the alternate-center argument.",
+      "mathematical_verification": [
+        "grid-generation2-projective.md",
+        "grid-generation2-projective.py",
+        "grid-generation2-projective.json",
+        "grid-local-rigidity-review.md",
+        "check-grid-projective-closure.py"
+      ],
+      "scope": "Ordinary mathematics and exact symbolic computations, not Lean verification of the grid result. No global extraction or metric closeness established."
     }
   ],
   "hosted_verification": {
