@@ -164,6 +164,10 @@ W19InitialRange.iff_before_first_open: for EVERY countable ordinal β < ω³, th
 
 The β=ω² case is supplied by the accepted 591 proof at commit 618a8ba165fb9d0097808c5bf546444d1790f289, now freshly checked in fourteen closed namespace groups with unchanged proof bodies plus a canonical corollary. See W19TwoPart1…14, W19SchipperusTwoPositive and their individual receipts. The upper bound is STRICT: this theorem deliberately says nothing yet at β = ω³, much less at all mixed three-summand exponents beyond it. No whole-target official checker receipt, upstream submission, merge or prize is claimed.
 
+## First-run triangle obstruction and extraction language (08:53 UTC)
+
+`finite-model/W19FirstRunExclusion.lean` proves the finite word obstruction at arbitrary length for the 13-run, first-noninitial-marker pattern 23432/1111. The bitset closure certificate is kernel checked (`first-run-exclusion-receipt.json`). This is distinct from the 21-run max-height model. `W19FreedomProgram` and `W19MarkedForest` retain all filler leaves and put causal choices on marked leaves. The word obstruction alone does not prove absence of ordinal independent copies. `W19RunDecoder` separately verifies the accepted-591 run-end decoder. Target remains IN_PROGRESS.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
