@@ -1,0 +1,180 @@
+{
+  "repo": "AxiomMath/Weil",
+  "commit": "27cdb2049be62ee2911429b47f54774078450e32",
+  "commit_date": "2026-11-06T02:48:30Z",
+  "tree": "3b1e359a253c14c8430e662544eb4687ce7f23b4",
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "packages": [
+    {
+      "name": "Stacks",
+      "url": "https://github.com/AxiomMath/Stacks",
+      "rev": "012108f61d7f92a6ffc35ec3f263b6da5d438125",
+      "inputRev": "012108f61d7f92a6ffc35ec3f263b6da5d438125"
+    },
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "rev": "16edf57de7933555826307a3d81b4391a3657a09",
+      "inputRev": "16edf57de7933555826307a3d81b4391a3657a09"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "d9598f07b1bc701f1e3aae163d2681c1fd978793",
+      "inputRev": "main"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "ba67e212be1197b84c1f1f6299488a10a3002713",
+      "inputRev": "main"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "d8823026ac7ef130c253089d95685f9877b95323",
+      "inputRev": "main"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f",
+      "inputRev": "main"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "18889deb9e83ea7420ef51c160d6f88552e744e3",
+      "inputRev": "master"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3",
+      "inputRev": "master"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "7e23602c91bc04586b2b06de2708a041853e4681",
+      "inputRev": "main"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af",
+      "inputRev": "v4.34.0-rc2"
+    }
+  ],
+  "README_relevant": [
+    "[![](logo.svg)](https://axiommath.ai/)",
+    "A Lean 4 (v4.34.0-rc2) formalization of the proof of the Weil conjectures, following E. Freitag and R. Kiehl, *Étale Cohomology and the Weil Conjecture* (Ergebnisse der Mathematik 13, Springer, 1988), built on [Mathlib](https://github.com/leanprover-community/mathlib4) and on [the Stacks Project in Lean](https://github.com/AxiomMath/Stacks). All four Weil conjectures are proved: rationality, the functional equation, the Riemann hypothesis (Deligne's theorem) and the Betti-number statement. Lean's kernel checks every proof. There is no `sorry`, no `native_decide` and no added axiom.",
+    "(`AlgebraicGeometry.zetaSeries`). For `X` smooth and proper over `k`, `P_ν(t) = det(1 − t·F | H^ν(X_k̄, ℚ_ℓ)) ∈ ℚ_ℓ[t]` is the characteristic polynomial of the geometric Frobenius on étale cohomology (`Weil.rationalFrobeniusCharpolyReverse`). Unless noted, all files are under `Weil/AlgebraicGeometry/EtaleCohomology/Trace/`.",
+    "Let `X` be smooth and projective over `k` of pure dimension `n`, with Euler characteristic `χ = ∑ (−1)^ν dim H^ν(X_k̄, ℚ_ℓ)`. Then `nχ` is even and, in `ℚ_ℓ(t)`,",
+    "(`DeligneFunctionalEquation.lean`; `S` is smooth of relative dimension `n` and proper over `k`.) It follows from Poincaré duality.",
+    "For `X` smooth and proper over `k` and every `ν`, every eigenvalue `λ` of Frobenius on `H^ν(X_k̄, ℚ_ℓ)` is an algebraic number with `|ι(λ)| = q^{ν/2}` for every complex embedding `ι`.",
+    "theorem Weil.satisfiesWeilEstimate (S : B.Scheme) (f : S.1 ⟶ Spec (.of k)) [IsProper f] [Smooth f] :",
+    "(`DeligneWeilConjecture.lean`.) In Weil's original form, for `X` smooth, proper and geometrically irreducible of dimension `d` there are `f_0, …, f_{2d} ∈ ℤ[t]` with `f_j(0) = 1`, `f_0 = 1 − t`, `f_{2d} = 1 − q^d t`, all inverse roots of `f_j` of absolute value `q^{j/2}`, and `Z_X · f_0 f_2 ⋯ f_{2d} = f_1 f_3 ⋯ f_{2d−1}`:",
+    "    (d : ℕ) [IsProper f] [SmoothOfRelativeDimension d f] [GeometricallyIrreducible f] :",
+    "If `X` smooth and projective over `k` arises by good reduction of a smooth projective `Y` over `ℂ`, then `deg P_ν = b_ν(Y)`, the `ν`-th Betti number of `Y(ℂ)`: the dimension of the sheaf cohomology `H^ν(Y(ℂ), ℂ)` of the constant sheaf `ℂ` on `Y(ℂ)` with its analytic topology, which is proved finite-dimensional (`AlgebraicGeometry.Scheme.finiteDimensional_complexCohomology`).",
+    "    (s₀ : S₀.1 ⟶ Spec (.of κ)) [Smooth s₀] [IsProper s₀] (hs₀ : IsProjective s₀)",
+    "    {Y : Scheme.{0}} (y : Y ⟶ Spec (.of ℂ)) [Smooth y] (hy : IsProjective y)",
+    "(`BettiNumber.lean`.) The proof goes through Artin's comparison theorem between étale and analytic cohomology, also formalized here (`Weil/AlgebraicGeometry/ComplexPoints/Betti/`). The intrinsic form `deg P_ν = dim_{ℚ_ℓ} H^ν(X_k̄, ℚ_ℓ)` is `Weil.natDegree_rationalFrobeniusCharpolyReverse` (`CharpolyDegree.lean`).",
+    "    (d : ℕ) [SmoothOfRelativeDimension d X.hom] :",
+    "Here `A i` is the multiset of Frobenius eigenvalues on `H^i(X_F̄, ℚ_ℓ)`, sent into `ℂ` by an embedding of `ℚ̄_ℓ`: the point-count formula is the trace formula, `A (2d − i) = q^d / A i` is Poincaré duality, Galois stability and integrality come from the integrality of the `P_i`, and `‖α‖ = q^{i/2}` is Deligne's theorem.",
+    "`import Weil` brings in the whole library, [Weil](Weil/), about 980 modules written by AI agents. Every proof is kernel-checked; the code has not yet been reviewed by humans.",
+    "The formalization follows the conventions of the Stacks Project in Lean: the étale site is its `SmallEtale` inside a `BigEtaleSite`, geometric points are over algebraically closed fields, and ℓ-adic sheaves are its strict projective systems `LAdicSheaf` (Tag 03UM). Where Freitag–Kiehl's printed definition is defective, the standard (EGA / Stacks / Mathlib) meaning is used, and the module docstrings say where a statement differs from the book.",
+    "## Axioms",
+    "Proofs use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. After `import Weil`, `#print axioms` on any declaration lists exactly what it rests on, for example",
+    "#print axioms LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures",
+    "-- 'LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "trees_checked": 987,
+  "lean_files": 980,
+  "lean_bytes": 11027880,
+  "candidate_paths": [
+    "Weil/AlgebraicGeometry/EtaleCohomology/Trace/FieldValuedPointCount.lean",
+    "Weil/AlgebraicGeometry/EtaleCohomology/Trace/PointCountClosedPointDegrees.lean",
+    "Weil/AlgebraicGeometry/EtaleCohomology/Trace/TrivialRepresentationPointCount.lean",
+    "Weil/AlgebraicGeometry/EtaleCohomology/Trace/ZetaSeriesProductOfPointCountSum.lean",
+    "Weil/Defs/AlgebraicGeometry/EtaleCohomology/Trace/FieldValuedPointCount.lean",
+    "Weil/LeanEval/WeilConjectures.lean",
+    "Weil/LinearAlgebra/Charpoly/PointCountPositivity.lean"
+  ],
+  "matches": {
+    "Weil/AlgebraicGeometry/EtaleCohomology/Duality/PoincareDualityConstantSystem.lean": [
+      [
+        122,
+        "/-- **Lang–Weil-lite**: for `X` proper and smooth of relative dimension `d` over `k` with `X_k̄`"
+      ]
+    ],
+    "Weil/AlgebraicGeometry/EtaleCohomology/Duality/TopDegreeFrobenius.lean": [
+      [
+        18,
+        "points over every extension of `k` of large enough degree (\"Lang–Weil-lite\")."
+      ],
+      [
+        345,
+        "/-- **Lang–Weil-lite: `X` has points over every extension of large enough degree.** Let `X` be"
+      ]
+    ],
+    "Weil/LinearAlgebra/Charpoly/PointCountPositivity.lean": [
+      [
+        23,
+        "This is the elementary \"Lang–Weil\" step of the Weil conjectures: with `Vᵢ` the `ℓ`-adic"
+      ],
+      [
+        296,
+        "/-- **Lang–Weil-lite.** Let `φᵢ` (`0 ≤ i ≤ 2d`) be endomorphisms of finite-dimensional"
+      ]
+    ]
+  },
+  "placeholder_counts": {
+    "admit": 10,
+    "axiom": 1
+  },
+  "placeholder_file_examples": {
+    "admit": [
+      [
+        "Weil/Algebra/Homology/DerivedCategory/Fractions.lean",
+        2
+      ],
+      [
+        "Weil/AlgebraicGeometry/EtaleCohomology/Constructible/ShriekGeneratorConstructible.lean",
+        1
+      ],
+      [
+        "Weil/AlgebraicGeometry/EtaleCohomology/SheafRepresentability/QuotientOfRepresentableImpliesCokernelEquivalenceRelation.lean",
+        1
+      ],
+      [
+        "Weil/AlgebraicGeometry/FundamentalGroup/PointedGaloisCover.lean",
+        1
+      ],
+      [
+        "Weil/AlgebraicGeometry/Sites/CoveringMorphism.lean",
+        1
+      ],
+      [
+        "Weil/AlgebraicGeometry/Topologies/Etale/EtaleSheaf.lean",
+        1
+      ],
+      [
+        "Weil/AlgebraicGeometry/Topologies/SmallEtaleAbelianSheaves.lean",
+        2
+      ],
+      [
+        "Weil/Defs/HenselizationDiagramCommonTarget.lean",
+        1
+      ]
+    ],
+    "axiom": [
+      [
+        "Weil/Defs/AlgebraicGeometry/GroupScheme/Examples/Constant.lean",
+        1
+      ]
+    ]
+  },
+  "archive_curl_exit": 0,
+  "archive_error": ""
+}
