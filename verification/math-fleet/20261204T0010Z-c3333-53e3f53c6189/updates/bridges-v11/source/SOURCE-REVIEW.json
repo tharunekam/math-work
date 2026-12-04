@@ -1,0 +1,20 @@
+{
+  "kind": "independent_focused_repair_source_review",
+  "reviewer": "root_verifier",
+  "source_review_passed": true,
+  "source_sha256": "f5f1747b8314eef11d0ef964c3895b0656c3154ac4679f22ef944e87f38ecea1",
+  "full_source_sha256": "8f147b0d4d837f4aff8799b794325ee59729f0a0352822edb9c6860d00dc506d",
+  "prior_actual_failed_run": 47304422226,
+  "prior_receipt_sha256": "150f0eca823be8cdcaaad63715fe1977eff8cd5dfd4098a536863d20e436aae6",
+  "only_modified_branch": "pairsOK_at, successor induction step originally at line 62",
+  "pinned_core_api": {
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "path": "src/Init/GetElem.lean",
+    "blob": "c07bf9985c5f5d6b2083168c9bf8ba92fe1068c5",
+    "line": 298,
+    "name": "List.getElem_cons_succ"
+  },
+  "finding": "The even index is two successors past 2*k; the odd index is two successors past 2*k+1. The two rewrites remove exactly the two cons cells and leave the same rest lookups as the induction hypothesis. The restored previous branch reconstructs both exact prior files. The fixed arithmetic bounds are implied by the existing length premises. No original public statement, other body or saved row changes. Focused static review only; compilation is required.",
+  "kernel_checked": false,
+  "full_pattern_acceptance": false
+}
