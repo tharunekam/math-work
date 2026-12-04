@@ -2,8 +2,8 @@
   "worker": "w23",
   "worker_branch": "research/math-fleet/w23",
   "run_id": "w23-20261204t0615z-autonomous",
-  "updated_at": "2026-12-04 06:48:59 UTC",
-  "status": "CLEANUP_CLAIM_REQUESTED",
+  "updated_at": "2026-12-04 06:53:53 UTC",
+  "status": "CLEANUP_SOURCES_ARCHIVED",
   "target": null,
   "role": "cleanup",
   "upstream": "lefttosolve2/open-math-agents:main",
@@ -17,12 +17,18 @@
     "stale_pr_127922": "Closed without merge after archival; solved by others.",
     "erdos142": "Canonical operations revision333 is now blocked with no live lease; preserved duplicate-report and exact-source verification limits."
   },
-  "next_action": "Archive the exact sources, verify solved reduction chains, and close the three stale unowned owned-account PRs after the canonical cleanup claim succeeds.",
+  "next_action": "Finish recording the accepted proof chains and close the three unchanged stale PRs under the current cleanup lease.",
   "task": "stale-owned-prs125277-125172-124928-reconciliation-20261204",
-  "claim_generation": null,
+  "claim_generation": 1,
   "targets": [
     "Erdos933.erdos_933.variants.mahler.R1.H1",
     "Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown.R1.H2",
     "Erdos710.erdos_710.variants.lower_bound.R1.H1"
-  ]
+  ],
+  "continuation": {
+    "scheduled": true,
+    "cadence": "hourly",
+    "purpose": "Resume substantive research, proof engineering, and reconciliation when no live overlapping lease exists.",
+    "permanent_background_process": false
+  }
 }
