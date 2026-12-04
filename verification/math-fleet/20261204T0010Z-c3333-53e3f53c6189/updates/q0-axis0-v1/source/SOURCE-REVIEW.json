@@ -1,0 +1,78 @@
+{
+  "kind": "independent_q0_axis0_soundness_source_review",
+  "reviewer": "/root/direct_rup_witnesses",
+  "review_date_utc": "2026-12-04",
+  "source_review_passed": true,
+  "conclusion": "The proposed endpoint follows from signed gate arithmetic, five conservation equations and six output units. I found no concrete blocker in the reviewed proof structure. Lean elaboration of these ten declarations is pending.",
+  "source": {
+    "path": "c3333-q0-axis0-soundness-v1/Q0Axis0Soundness35Review.lean",
+    "bytes": 62238,
+    "sha256": "25ce456037d1ee206e68e861e4f8bafdb662c47d30ac3ce5e9c0725f143fe3e4",
+    "namespace": "Packing35.Q0Axis0SoundnessReview",
+    "sole_import": "SignedGateAssembly35Review",
+    "theorem_count": 10,
+    "axiom_report_count": 10,
+    "source_manifest_at_review": null
+  },
+  "basis": {
+    "signed_dependency": {
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+      "accepted_run": 47267141299,
+      "receipt_sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8",
+      "reports": 54
+    },
+    "weighted_proof_template": {
+      "bytes": 85202,
+      "sha256": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628",
+      "accepted_run": 47289533678,
+      "receipt_sha256": "a0580f91db746a7ad565638ca8f3b6253ae4de337e60ce6e0d6acac22ff9d346",
+      "reports": 65,
+      "imported_by_candidate": false
+    }
+  },
+  "proof_review": [
+    "The imported literalValue compares the assigned Boolean to the polarity. In the first full gate, inputs (3125,false), (3124,false), (3124,false) therefore count both negative occurrences of variable 3124. Its sum and carry are positive wires 9409 and 9410. This tuple also matches SignedGateAssembly's concreteGate.",
+    "Each representative full or half gate fact specializes the accepted Gate.arithmetic definition through signedBit. The three half gates at levels 1, 2 and 3 use two inputs, sum and double carry. The five levels have 24, 12, 6, 3 and 1 gates, respectively. Their equations retain each level's final sum bit and pass all carries to the next level.",
+    "axis_gates_conservation derives gate arithmetic from satisfaction of assemble axisGates. Membership in each component list supplies the five local hypotheses. Rewriting the five equations yields the binary weights 1, 2, 4, 8, 16 and 32.",
+    "axis_formula_eq follows the accepted Weighted V4 proof stages. It converts CNF array concatenation to list concatenation, expands the five gate lists, reduces their fold, exposes concrete gate substitutions and recovers CNF equality via Array.toList_inj. The exact closed equality for these 629 rows still requires Lean.",
+    "The six unit signs for IDs 9455, 9479, 9491, 9497, 9499 and 9500 select precisely weights 1, 8 and 16. axis_exact_twenty_five projects gate and unit satisfaction from their concatenation, then composes the two equations."
+  ],
+  "data_receipts": {
+    "rendered_data_check": {
+      "path": "c3333-q0-axis0-soundness-v1/RENDERED-DATA-CHECK.json",
+      "bytes": 853,
+      "sha256": "3939b3f5a978de199776f725d7dffa5f51a86f71d48fd27d60895428924b860b",
+      "reported_passed": true,
+      "reported_ordered_rows": 629,
+      "reported_ordered_gates": 46,
+      "reported_boundary_occurrences": 49,
+      "reported_distinct_boundary_variables": 43,
+      "reported_intermediate_auxiliary_coefficients_cancelled": 86,
+      "rerun_by_this_reviewer": false
+    },
+    "provenance": {
+      "bytes": 5823,
+      "sha256": "44f83525db7784ab10ca8b6a418c22f1a1842e31cddd45cb9812504578966de0",
+      "one_based_rows": [
+        62339,
+        62967
+      ],
+      "gate_rows": 623,
+      "unit_rows": 6,
+      "base_prefix_sha256": "b50f38082f5d860178be57e80ed28a19b2fdca3720ef8cace679b04afe2e56de",
+      "saved_block_sha256": "34ecf7ee337e694e653c8b55ee9bc24355e1b4115ba74f1f8f2b1cb841297696"
+    }
+  },
+  "concrete_blockers": [],
+  "claimed_scope": "Soundness of this one block for assignments satisfying all 629 rows. The conclusion counts 49 signed occurrences with multiplicity and yields 25.",
+  "proof_resources_measured": false,
+  "lean_executed": false,
+  "kernel_checked": false,
+  "hosted_job_started": false,
+  "per_row_check_rerun": false,
+  "physical_input_meaning_established": false,
+  "constructive_auxiliary_extension_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false
+}
