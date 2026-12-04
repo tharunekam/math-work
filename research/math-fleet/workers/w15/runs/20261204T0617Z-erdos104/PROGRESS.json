@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T16:59:00Z",
+  "updated_at": "2026-12-04T17:46:23Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -186,9 +186,8 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "Classify remaining algebraic cubic/step exceptional locus and flex normal form; use alternate sample maps or circuits.",
-    "Formalize arbitrary-grid 18-to-19 closure and stress where useful.",
-    "Unrestricted density-to-geometry and metric scale bridge; original Erdős 104 remains unsolved."
+    "Classify residual algebraic exceptional parameters/steps in flex and nonflex families, or derive an all-pair stress identity; pursue unrestricted density extraction and controlled metric scale.",
+    "Formalize arbitrary-grid projective closure and stress, preserving the unchanged full target."
   ],
   "prose_results": [
     {
@@ -271,6 +270,15 @@
       "result": "Fixed-metric large smooth-cubic grid nonzero-stress window by independent translated odd divisor square classes; uniform threshold 65372165; exact classification of the empty odd-divisor exceptional case.",
       "status": "New ordinary mathematical derivation, not independently reviewed or formally verified",
       "scope": "Nondegenerate full smooth real dual group-law grid, nonempty odd isotropic intersection support; no unrestricted density extraction or uniform geometric scale."
+    },
+    {
+      "file": "exceptional-flex-generic-step-rigidity.md",
+      "result": "Normal form and generic fixed-metric flex-cubic large-grid rigidity; improved uniform window threshold for qualifying flex and nonflex exceptional pairs using sign product downstairs.",
+      "scope": "Ordinary mathematics only; exact modular sample; full target unsolved.",
+      "verification": [
+        "check-flex-exceptional-sample.py",
+        "receipts/flex-exceptional-sample.stdout.txt"
+      ]
     }
   ],
   "hosted_verification": {
@@ -302,8 +310,8 @@
     "archive_independently_unpacked": false,
     "artifact_id": 15860395221
   },
-  "local_runtime_note": "Generation 6 acquired through unchanged current operations planner in read-only workflow and expected-head CAS. Local exact Python sample executed successfully. Local Lean and direct Brave unavailable; verified successful pinned helper run using job log, source, verifier, and artifact metadata. Raw archive not independently unpacked. Existing independent checker assignment unchanged.",
-  "next_research_note": "exceptional-cubic-generic-step-rigidity.md",
+  "local_runtime_note": "Unchanged current operations planner executed in read-only workflow; generation 7 acquired with CAS. Exact local Python flex sample passed. No local Lean or Brave access, no new Lean declarations verified; previous 104 helper baseline preserved.",
+  "next_research_note": "exceptional-flex-generic-step-rigidity.md",
   "site_coordination": "site-prior-work-update-1210502.json",
   "metric_exceptional_locus": {
     "note": "grid-metric-exceptional-locus.md",
@@ -346,6 +354,18 @@
     "status": "ordinary mathematics, exact modular nonvanishing certificate executed successfully; independent review and formalization pending",
     "scope": "Explicit nonflex exceptional cubic a=16/3,b=0 and generic nonflex exceptional parameter/step pairs; finite exceptional step set, no unrestricted extraction",
     "minimum_m": 130744325,
-    "explicit_step_exception_bound": 35894940
+    "explicit_step_exception_bound": 35894940,
+    "improved_minimum_m": 65372165,
+    "improved_bound_note": "exceptional-flex-generic-step-rigidity.md"
+  },
+  "exceptional_flex_generic": {
+    "note": "exceptional-flex-generic-step-rigidity.md",
+    "certificate": "check-flex-exceptional-sample.py",
+    "stdout": "receipts/flex-exceptional-sample.stdout.txt",
+    "source_sha256": "396ef5e4dd0e804b0f334af012a630f8471994e522f8098eafc2795da7d26ed1",
+    "status": "ordinary mathematics with exact modular sample; independent review and formalization pending",
+    "minimum_m": 65372165,
+    "explicit_step_exception_bound": 44070300,
+    "scope": "all but finitely many normalized flex parameters and finite exceptional steps per qualifying fiber; no unrestricted extraction"
   }
 }
