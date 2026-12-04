@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated:2026-12-04T20:33:00Z.
+Updated:2026-12-04T20:35:00Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -61,7 +61,7 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. Formalize the now-complete universal modular theorem: generic two-pin injection, unit-slice counts, projection reduction, and exponent descent. The ordinary proof is complete; the Lean proof is still in progress.
-3. Compile the next43 generic-ring two-pin, exact unit-fiber, and residue-slicing declarations. Maintain the distinction between verified helper statements and the unresolved root.
+3. A149-declaration candidate adds43 generic-ring two-pin, exact unit-fiber, and residue-slicing declarations; compiler acceptance is pending. Maintain the distinction between verified helper statements and the unresolved root.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes

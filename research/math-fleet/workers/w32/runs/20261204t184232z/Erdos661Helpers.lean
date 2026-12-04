@@ -1921,3 +1921,635 @@ theorem rationalGramCloud_max_card_le_four_crossDistanceSet
       o u v S T hinj hnonarith hS hdisj
 
 end Fleet661
+
+namespace Fleet661
+
+section TwoPinProduct
+
+variable {R : Type*} [CommRing R]
+
+def ringProductDistance (a b : R × R) : R :=
+  (a.1 - b.1) * (a.2 - b.2)
+
+def twoPinProductMap (b c a : R × R) : R × R :=
+  (ringProductDistance a b, ringProductDistance a c)
+
+def twoPinProductDet (b c a a' : R × R) : R :=
+  (a.2 - b.2) * (a'.1 - c.1) -
+    (a'.1 - b.1) * (a.2 - c.2)
+
+noncomputable def ringProductPalette
+    (A B : Finset (R × R)) : Finset R := by
+  classical
+  exact (A ×ˢ B).image (fun ab => ringProductDistance ab.1 ab.2)
+
+lemma mem_ringProductPalette
+    {A B : Finset (R × R)} {a b : R × R}
+    (ha : a ∈ A) (hb : b ∈ B) :
+    ringProductDistance a b ∈ ringProductPalette A B := by
+  classical
+  exact Finset.mem_image.mpr
+    ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, rfl⟩
+
+lemma two_pin_product_linearization
+    (b a a' : R × R)
+    (h : ringProductDistance a b = ringProductDistance a' b) :
+    (a.2 - b.2) * (a.1 - a'.1) +
+      (a'.1 - b.1) * (a.2 - a'.2) = 0 := by
+  dsimp only [ringProductDistance] at h
+  linear_combination h
+
+theorem two_pin_product_eq_of_isUnit_det
+    (b c a a' : R × R)
+    (hdet : IsUnit (twoPinProductDet b c a a'))
+    (hb : ringProductDistance a b = ringProductDistance a' b)
+    (hc : ringProductDistance a c = ringProductDistance a' c) :
+    a = a' := by
+  have hb' := two_pin_product_linearization b a a' hb
+  have hc' := two_pin_product_linearization c a a' hc
+  have hx : twoPinProductDet b c a a' * (a.1 - a'.1) = 0 := by
+    dsimp only [twoPinProductDet]
+    linear_combination (a'.1 - c.1) * hb' - (a'.1 - b.1) * hc'
+  have hy : twoPinProductDet b c a a' * (a.2 - a'.2) = 0 := by
+    dsimp only [twoPinProductDet]
+    linear_combination (a.2 - b.2) * hc' - (a.2 - c.2) * hb'
+  have hx0 : a.1 - a'.1 = 0 :=
+    hdet.mul_left_cancel (by simpa only [mul_zero] using hx)
+  have hy0 : a.2 - a'.2 = 0 :=
+    hdet.mul_left_cancel (by simpa only [mul_zero] using hy)
+  exact Prod.ext (sub_eq_zero.mp hx0) (sub_eq_zero.mp hy0)
+
+lemma two_pin_product_injOn
+    (b c : R × R) (S : Set (R × R))
+    (hdet : ∀ a ∈ S, ∀ a' ∈ S,
+      IsUnit (twoPinProductDet b c a a')) :
+    Set.InjOn (twoPinProductMap b c) S := by
+  intro a ha a' ha' heq
+  exact two_pin_product_eq_of_isUnit_det b c a a'
+    (hdet a ha a' ha') (congrArg Prod.fst heq) (congrArg Prod.snd heq)
+
+theorem two_pin_product_palette_card_bound
+    (A : Finset (R × R)) (D₁ D₂ : Finset R) (b c : R × R)
+    (hdet : ∀ a ∈ A, ∀ a' ∈ A,
+      IsUnit (twoPinProductDet b c a a'))
+    (hb : ∀ a ∈ A, ringProductDistance a b ∈ D₁)
+    (hc : ∀ a ∈ A, ringProductDistance a c ∈ D₂) :
+    A.card ≤ D₁.card * D₂.card := by
+  classical
+  calc
+    A.card ≤ (D₁ ×ˢ D₂).card := by
+      apply Finset.card_le_card_of_injOn (twoPinProductMap b c)
+      · intro a ha
+        exact Finset.mem_product.mpr ⟨hb a ha, hc a ha⟩
+      · exact two_pin_product_injOn b c (A : Set (R × R)) hdet
+    _ = D₁.card * D₂.card := Finset.card_product _ _
+
+theorem two_pin_ringProductPalette_card_bound
+    (A B : Finset (R × R)) (b c : R × R)
+    (hb : b ∈ B) (hc : c ∈ B)
+    (hdet : ∀ a ∈ A, ∀ a' ∈ A,
+      IsUnit (twoPinProductDet b c a a')) :
+    A.card ≤ (ringProductPalette A B).card ^ 2 := by
+  simpa only [pow_two] using
+    two_pin_product_palette_card_bound A
+      (ringProductPalette A B) (ringProductPalette A B) b c hdet
+      (fun _ ha => mem_ringProductPalette ha hb)
+      (fun _ ha => mem_ringProductPalette ha hc)
+
+lemma two_pin_product_det_unit_of_opposite_axes
+    {K : Type*} [Field K] (ρ : R →+* K)
+    (hunit : ∀ t : R, ρ t ≠ 0 → IsUnit t)
+    (b c a a' : R × R)
+    (ha₂ : ρ a.2 = 0) (ha₁' : ρ a'.1 = 0)
+    (hb₁ : ρ b.1 ≠ 0) (hb₂ : ρ b.2 = 0)
+    (hc₁ : ρ c.1 = 0) (hc₂ : ρ c.2 ≠ 0) :
+    IsUnit (twoPinProductDet b c a a') := by
+  apply hunit
+  simpa only [twoPinProductDet, map_sub, map_mul,
+    ha₂, ha₁', hb₂, hc₁, zero_sub, sub_zero, zero_mul, mul_zero,
+    neg_mul_neg] using neg_ne_zero.mpr (mul_ne_zero hb₁ hc₂)
+
+theorem opposite_axes_ringProductPalette_card_bound
+    {K : Type*} [Field K] (ρ : R →+* K)
+    (hunit : ∀ t : R, ρ t ≠ 0 → IsUnit t)
+    (A B : Finset (R × R))
+    (hA : ∀ a ∈ A, ρ a.1 = 0 ∧ ρ a.2 = 0)
+    (b c : R × R) (hb : b ∈ B) (hc : c ∈ B)
+    (hb₁ : ρ b.1 ≠ 0) (hb₂ : ρ b.2 = 0)
+    (hc₁ : ρ c.1 = 0) (hc₂ : ρ c.2 ≠ 0) :
+    A.card ≤ (ringProductPalette A B).card ^ 2 := by
+  apply two_pin_ringProductPalette_card_bound A B b c hb hc
+  intro a ha a' ha'
+  exact two_pin_product_det_unit_of_opposite_axes ρ hunit b c a a'
+    (hA a ha).2 (hA a' ha').1 hb₁ hb₂ hc₁ hc₂
+
+end TwoPinProduct
+
+/-- The reduction map from a positive prime-power level to its residue field. -/
+def primePowerReduction (p e : ℕ) (he : e ≠ 0) :
+    ZMod (p ^ e) →+* ZMod p :=
+  ZMod.castHom (dvd_pow_self p he) (ZMod p)
+
+lemma primePowerReduction_isUnit
+    {p e : ℕ} (hp : p.Prime) (he : e ≠ 0)
+    (t : ZMod (p ^ e))
+    (ht : primePowerReduction p e he t ≠ 0) :
+    IsUnit t := by
+  letI : NeZero (p ^ e) := ⟨pow_ne_zero e hp.ne_zero⟩
+  obtain ⟨n, rfl⟩ := ZMod.natCast_zmod_surjective t
+  have hn : (n : ZMod p) ≠ 0 := by
+    simpa only [primePowerReduction, map_natCast] using ht
+  apply (ZMod.isUnit_natCast_iff_not_dvd_pow hp
+    (Nat.pos_of_ne_zero he)).mpr
+  intro hdiv
+  exact hn ((ZMod.natCast_eq_zero_iff n p).mpr hdiv)
+
+theorem prime_power_opposite_axes_palette_card_bound
+    {p e : ℕ} (hp : p.Prime) (he : e ≠ 0)
+    (A B : Finset (ZMod (p ^ e) × ZMod (p ^ e)))
+    (hA : ∀ a ∈ A,
+      primePowerReduction p e he a.1 = 0 ∧
+      primePowerReduction p e he a.2 = 0)
+    (b c : ZMod (p ^ e) × ZMod (p ^ e))
+    (hb : b ∈ B) (hc : c ∈ B)
+    (hb₁ : primePowerReduction p e he b.1 ≠ 0)
+    (hb₂ : primePowerReduction p e he b.2 = 0)
+    (hc₁ : primePowerReduction p e he c.1 = 0)
+    (hc₂ : primePowerReduction p e he c.2 ≠ 0) :
+    A.card ≤ (ringProductPalette A B).card ^ 2 := by
+  letI : Fact p.Prime := ⟨hp⟩
+  exact opposite_axes_ringProductPalette_card_bound
+    (primePowerReduction p e he) (primePowerReduction_isUnit hp he)
+    A B hA b c hb hc hb₁ hb₂ hc₁ hc₂
+
+theorem prime_power_opposite_axes_palette_card_mul_bound
+    {p e : ℕ} (hp : p.Prime) (he : e ≠ 0)
+    (A B : Finset (ZMod (p ^ e) × ZMod (p ^ e)))
+    (hA : ∀ a ∈ A,
+      primePowerReduction p e he a.1 = 0 ∧
+      primePowerReduction p e he a.2 = 0)
+    (b c : ZMod (p ^ e) × ZMod (p ^ e))
+    (hb : b ∈ B) (hc : c ∈ B)
+    (hb₁ : primePowerReduction p e he b.1 ≠ 0)
+    (hb₂ : primePowerReduction p e he b.2 = 0)
+    (hc₁ : primePowerReduction p e he c.1 = 0)
+    (hc₂ : primePowerReduction p e he c.2 ≠ 0) :
+    A.card * B.card ≤
+      (p ^ e) ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  classical
+  letI : NeZero (p ^ e) := ⟨pow_ne_zero e hp.ne_zero⟩
+  have hcardA := prime_power_opposite_axes_palette_card_bound
+    hp he A B hA b c hb hc hb₁ hb₂ hc₁ hc₂
+  have hcardB : B.card ≤ (p ^ e) ^ 2 := by
+    have h := Finset.card_le_card
+      (show B ⊆ (Finset.univ :
+        Finset (ZMod (p ^ e) × ZMod (p ^ e))) from Finset.subset_univ _)
+    simpa only [Finset.card_univ, Fintype.card_prod, ZMod.card, pow_two] using h
+  calc
+    A.card * B.card ≤ (ringProductPalette A B).card ^ 2 * (p ^ e) ^ 2 :=
+      Nat.mul_le_mul hcardA hcardB
+    _ = (p ^ e) ^ 2 * (ringProductPalette A B).card ^ 2 := mul_comm _ _
+
+end Fleet661
+
+namespace Fleet661
+
+section UnitProductFibers
+
+variable {R : Type*} [CommRing R] [Fintype R]
+
+noncomputable def leftUnitProductFiber (d : R) : Finset (R × R) := by
+  classical
+  exact Finset.univ.filter (fun z => IsUnit z.1 ∧ z.1 * z.2 = d)
+
+noncomputable def rightUnitProductFiber (d : R) : Finset (R × R) := by
+  classical
+  exact Finset.univ.filter (fun z => IsUnit z.2 ∧ z.1 * z.2 = d)
+
+noncomputable def unitCoordinateProductFiber (d : R) : Finset (R × R) := by
+  classical
+  exact leftUnitProductFiber d ∪ rightUnitProductFiber d
+
+lemma mem_leftUnitProductFiber (d : R) (z : R × R) :
+    z ∈ leftUnitProductFiber d ↔ IsUnit z.1 ∧ z.1 * z.2 = d := by
+  classical
+  simp only [leftUnitProductFiber, Finset.mem_filter, Finset.mem_univ, true_and]
+
+lemma mem_rightUnitProductFiber (d : R) (z : R × R) :
+    z ∈ rightUnitProductFiber d ↔ IsUnit z.2 ∧ z.1 * z.2 = d := by
+  classical
+  simp only [rightUnitProductFiber, Finset.mem_filter, Finset.mem_univ, true_and]
+
+lemma mem_unitCoordinateProductFiber (d : R) (z : R × R) :
+    z ∈ unitCoordinateProductFiber d ↔
+      z.1 * z.2 = d ∧ (IsUnit z.1 ∨ IsUnit z.2) := by
+  classical
+  simp only [unitCoordinateProductFiber, Finset.mem_union,
+    mem_leftUnitProductFiber, mem_rightUnitProductFiber]
+  tauto
+
+variable [Fintype Rˣ]
+
+theorem leftUnitProductFiber_card (d : R) :
+    (leftUnitProductFiber d).card = Fintype.card Rˣ := by
+  classical
+  have hcard : (Finset.univ : Finset Rˣ).card =
+      (leftUnitProductFiber d).card := by
+    refine Finset.card_bij
+      (fun (u : Rˣ) _ => ((u : R), ((u⁻¹ : Rˣ) : R) * d)) ?_ ?_ ?_
+    · intro u hu
+      apply (mem_leftUnitProductFiber d _).mpr
+      exact ⟨u.isUnit, by simp⟩
+    · intro u hu v hv heq
+      exact Units.ext (congrArg Prod.fst heq)
+    · intro z hz
+      obtain ⟨hzunit, hzprod⟩ := (mem_leftUnitProductFiber d z).mp hz
+      obtain ⟨u, hu⟩ := hzunit
+      refine ⟨u, Finset.mem_univ _, ?_⟩
+      apply Prod.ext hu
+      have hsolve : (u : R) * z.2 = d := by
+        simpa only [hu] using hzprod
+      exact ((Units.eq_inv_mul_iff_mul_eq u).mpr hsolve).symm
+  simpa only [Finset.card_univ] using hcard.symm
+
+theorem rightUnitProductFiber_card (d : R) :
+    (rightUnitProductFiber d).card = Fintype.card Rˣ := by
+  classical
+  have hcard : (Finset.univ : Finset Rˣ).card =
+      (rightUnitProductFiber d).card := by
+    refine Finset.card_bij
+      (fun (u : Rˣ) _ => (((u⁻¹ : Rˣ) : R) * d, (u : R))) ?_ ?_ ?_
+    · intro u hu
+      apply (mem_rightUnitProductFiber d _).mpr
+      refine ⟨u.isUnit, ?_⟩
+      change (((u⁻¹ : Rˣ) : R) * d) * (u : R) = d
+      rw [mul_comm]
+      simp
+    · intro u hu v hv heq
+      exact Units.ext (congrArg Prod.snd heq)
+    · intro z hz
+      obtain ⟨hzunit, hzprod⟩ := (mem_rightUnitProductFiber d z).mp hz
+      obtain ⟨u, hu⟩ := hzunit
+      refine ⟨u, Finset.mem_univ _, ?_⟩
+      apply Prod.ext _ hu
+      have hsolve : (u : R) * z.1 = d := by
+        simpa only [hu, mul_comm] using hzprod
+      exact ((Units.eq_inv_mul_iff_mul_eq u).mpr hsolve).symm
+  simpa only [Finset.card_univ] using hcard.symm
+
+theorem unitCoordinateProductFiber_card_of_isUnit
+    (d : R) (hd : IsUnit d) :
+    (unitCoordinateProductFiber d).card = Fintype.card Rˣ := by
+  classical
+  have hsub : rightUnitProductFiber d ⊆ leftUnitProductFiber d := by
+    intro z hz
+    obtain ⟨hzunit, hzprod⟩ := (mem_rightUnitProductFiber d z).mp hz
+    have hprod : IsUnit (z.1 * z.2) := by
+      rw [hzprod]
+      exact hd
+    exact (mem_leftUnitProductFiber d z).mpr
+      ⟨((Commute.all z.1 z.2).isUnit_mul_iff.mp hprod).1, hzprod⟩
+  rw [unitCoordinateProductFiber, Finset.union_eq_left.mpr hsub]
+  exact leftUnitProductFiber_card d
+
+theorem unitCoordinateProductFiber_card_of_not_isUnit
+    (d : R) (hd : ¬ IsUnit d) :
+    (unitCoordinateProductFiber d).card = 2 * Fintype.card Rˣ := by
+  classical
+  have hdisjoint : Disjoint
+      (leftUnitProductFiber d) (rightUnitProductFiber d) := by
+    apply Finset.disjoint_left.mpr
+    intro z hzL hzR
+    obtain ⟨hz₁, hzprod⟩ := (mem_leftUnitProductFiber d z).mp hzL
+    have hz₂ := ((mem_rightUnitProductFiber d z).mp hzR).1
+    apply hd
+    rw [← hzprod]
+    exact hz₁.mul hz₂
+  rw [unitCoordinateProductFiber, Finset.card_union_of_disjoint hdisjoint,
+    leftUnitProductFiber_card, rightUnitProductFiber_card, two_mul]
+
+theorem unitCoordinateProductFiber_card (d : R) :
+    (unitCoordinateProductFiber d).card =
+      if IsUnit d then Fintype.card Rˣ else 2 * Fintype.card Rˣ := by
+  classical
+  by_cases hd : IsUnit d
+  · simpa only [if_pos hd] using unitCoordinateProductFiber_card_of_isUnit d hd
+  · simpa only [if_neg hd] using unitCoordinateProductFiber_card_of_not_isUnit d hd
+
+theorem unit_coordinate_product_subset_card_bound
+    (S : Finset (R × R)) (d : R)
+    (hS : ∀ z ∈ S, z.1 * z.2 = d ∧ (IsUnit z.1 ∨ IsUnit z.2)) :
+    S.card ≤ if IsUnit d then Fintype.card Rˣ else 2 * Fintype.card Rˣ := by
+  classical
+  calc
+    S.card ≤ (unitCoordinateProductFiber d).card := by
+      apply Finset.card_le_card
+      intro z hz
+      exact (mem_unitCoordinateProductFiber d z).mpr (hS z hz)
+    _ = _ := unitCoordinateProductFiber_card d
+
+end UnitProductFibers
+
+theorem zmod_unitCoordinateProductFiber_card
+    (n : ℕ) [NeZero n] (d : ZMod n) :
+    (unitCoordinateProductFiber d).card =
+      if IsUnit d then n.totient else 2 * n.totient := by
+  classical
+  rw [unitCoordinateProductFiber_card, ZMod.card_units_eq_totient]
+
+theorem prime_power_unitCoordinateProductFiber_card
+    {p e : ℕ} [Fact p.Prime] [NeZero (p ^ e)] (he : 0 < e)
+    (d : ZMod (p ^ e)) :
+    (unitCoordinateProductFiber d).card =
+      if IsUnit d then p ^ (e - 1) * (p - 1)
+      else 2 * (p ^ (e - 1) * (p - 1)) := by
+  classical
+  rw [zmod_unitCoordinateProductFiber_card,
+    Nat.totient_prime_pow (Fact.out : p.Prime) he]
+
+end Fleet661
+
+namespace Fleet661
+
+section ProductSlicing
+
+variable {R : Type*} [CommRing R]
+
+lemma ring_product_eq_of_fst_eq_of_isUnit
+    (a a' b : R × R)
+    (hfst : a.1 = a'.1)
+    (hunit : IsUnit (a.1 - b.1))
+    (hprod : ringProductDistance a b = ringProductDistance a' b) :
+    a = a' := by
+  have hmul : (a.1 - b.1) * (a.2 - b.2) =
+      (a.1 - b.1) * (a'.2 - b.2) := by
+    simpa only [ringProductDistance, ← hfst] using hprod
+  have hsub : a.2 - b.2 = a'.2 - b.2 :=
+    hunit.mul_left_cancel hmul
+  have hsnd : a.2 = a'.2 := by
+    simpa only [sub_add_cancel] using
+      congrArg (fun z : R => z + b.2) hsub
+  exact Prod.ext hfst hsnd
+
+/-- Record the first coordinate alongside a product value. This avoids
+summing fibers and allows an arbitrary restricted palette D. -/
+theorem ring_product_card_le_fst_set_mul_of_pins
+    (A : Finset (R × R)) (S D : Finset R) (pin : R → R × R)
+    (hS : ∀ a ∈ A, a.1 ∈ S)
+    (hunit : ∀ a ∈ A, IsUnit (a.1 - (pin a.1).1))
+    (hD : ∀ a ∈ A, ringProductDistance a (pin a.1) ∈ D) :
+    A.card ≤ S.card * D.card := by
+  classical
+  calc
+    A.card ≤ (S ×ˢ D).card := by
+      apply Finset.card_le_card_of_injOn
+        (fun a : R × R => (a.1, ringProductDistance a (pin a.1)))
+      · intro a ha
+        exact Finset.mem_product.mpr ⟨hS a ha, hD a ha⟩
+      · intro a ha a' _ h
+        have hfst : a.1 = a'.1 := congrArg Prod.fst h
+        have hprod : ringProductDistance a (pin a.1) =
+            ringProductDistance a' (pin a'.1) := congrArg Prod.snd h
+        have hprod' : ringProductDistance a (pin a.1) =
+            ringProductDistance a' (pin a.1) := by
+          simpa only [← hfst] using hprod
+        exact ring_product_eq_of_fst_eq_of_isUnit a a' (pin a.1)
+          hfst (hunit a ha) hprod'
+    _ = S.card * D.card := Finset.card_product _ _
+
+variable [DecidableEq R]
+
+theorem ring_product_vertical_fiber_card_le
+    (A : Finset (R × R)) (D : Finset R) (x : R) (b : R × R)
+    (hunit : IsUnit (x - b.1))
+    (hD : ∀ a ∈ A, ringProductDistance a b ∈ D) :
+    (A.filter (fun a => a.1 = x)).card ≤ D.card := by
+  classical
+  apply Finset.card_le_card_of_injOn
+    (fun a : R × R => ringProductDistance a b)
+  · intro a ha
+    exact hD a (Finset.mem_filter.mp ha).1
+  · intro a ha a' ha' hprod
+    have hax : a.1 = x := (Finset.mem_filter.mp ha).2
+    have ha'x : a'.1 = x := (Finset.mem_filter.mp ha').2
+    have hu : IsUnit (a.1 - b.1) := by
+      simpa only [hax] using hunit
+    exact ring_product_eq_of_fst_eq_of_isUnit a a' b
+      (hax.trans ha'x.symm) hu hprod
+
+theorem ringProductPalette_vertical_fiber_card_le
+    (A B : Finset (R × R)) (x : R) (b : R × R)
+    (hb : b ∈ B) (hunit : IsUnit (x - b.1)) :
+    (A.filter (fun a => a.1 = x)).card ≤
+      (ringProductPalette A B).card := by
+  apply ring_product_vertical_fiber_card_le A
+    (ringProductPalette A B) x b hunit
+  intro a ha
+  exact mem_ringProductPalette ha hb
+
+/-- A different pin may be chosen for each allowed first coordinate. -/
+theorem ringProductPalette_card_le_fst_set_mul
+    (A B : Finset (R × R)) (S : Finset R)
+    (hS : ∀ a ∈ A, a.1 ∈ S)
+    (hwitness : ∀ x ∈ S, ∃ b ∈ B, IsUnit (x - b.1)) :
+    A.card ≤ S.card * (ringProductPalette A B).card := by
+  classical
+  let pin : R → R × R := fun x =>
+    if hx : x ∈ S then Classical.choose (hwitness x hx) else (0, 0)
+  have hpin (x : R) (hx : x ∈ S) :
+      pin x ∈ B ∧ IsUnit (x - (pin x).1) := by
+    dsimp only [pin]
+    rw [dif_pos hx]
+    exact Classical.choose_spec (hwitness x hx)
+  apply ring_product_card_le_fst_set_mul_of_pins A S
+    (ringProductPalette A B) pin hS
+  · intro a ha
+    exact (hpin a.1 (hS a ha)).2
+  · intro a ha
+    exact mem_ringProductPalette ha (hpin a.1 (hS a ha)).1
+
+variable [Fintype R]
+
+theorem ringProductPalette_card_le_of_fst_witnesses
+    (A B : Finset (R × R))
+    (hwitness : ∀ a ∈ A, ∃ b ∈ B, IsUnit (a.1 - b.1)) :
+    A.card ≤ Fintype.card R * (ringProductPalette A B).card := by
+  classical
+  have hS : ∀ a ∈ A, a.1 ∈ A.image Prod.fst := by
+    intro a ha
+    exact Finset.mem_image.mpr ⟨a, ha, rfl⟩
+  have hW : ∀ x ∈ A.image Prod.fst,
+      ∃ b ∈ B, IsUnit (x - b.1) := by
+    intro x hx
+    obtain ⟨a, ha, hax⟩ := Finset.mem_image.mp hx
+    obtain ⟨b, hb, hu⟩ := hwitness a ha
+    exact ⟨b, hb, by simpa only [hax] using hu⟩
+  have hcard : (A.image Prod.fst).card ≤ Fintype.card R := by
+    have h := Finset.card_le_card
+      (show A.image Prod.fst ⊆ (Finset.univ : Finset R)
+        from Finset.subset_univ _)
+    simpa only [Finset.card_univ] using h
+  calc
+    A.card ≤ (A.image Prod.fst).card *
+        (ringProductPalette A B).card :=
+      ringProductPalette_card_le_fst_set_mul A B
+        (A.image Prod.fst) hS hW
+    _ ≤ Fintype.card R * (ringProductPalette A B).card :=
+      Nat.mul_le_mul_right _ hcard
+
+end ProductSlicing
+
+section ResidueSlicing
+
+variable {R F : Type*} [CommRing R] [Field F]
+variable [DecidableEq R] [DecidableEq F]
+
+lemma exists_fst_unit_witness_of_residue_image_card
+    (ρ : R →+* F)
+    (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
+    (B : Finset (R × R))
+    (hB : 2 ≤ (B.image (fun b => ρ b.1)).card)
+    (x : R) :
+    ∃ b ∈ B, IsUnit (x - b.1) := by
+  classical
+  obtain ⟨r, hr, hne⟩ :=
+    Finset.exists_mem_ne (by omega :
+      1 < (B.image (fun b => ρ b.1)).card) (ρ x)
+  obtain ⟨b, hb, hbr⟩ := Finset.mem_image.mp hr
+  refine ⟨b, hb, hunit _ ?_⟩
+  rw [map_sub]
+  apply sub_ne_zero.mpr
+  intro h
+  exact hne (hbr.symm.trans h.symm)
+
+variable [Fintype R]
+
+theorem ringProductPalette_card_le_of_two_fst_residues
+    (ρ : R →+* F)
+    (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
+    (A B : Finset (R × R))
+    (hB : 2 ≤ (B.image (fun b => ρ b.1)).card) :
+    A.card ≤ Fintype.card R * (ringProductPalette A B).card := by
+  apply ringProductPalette_card_le_of_fst_witnesses A B
+  intro a _
+  exact exists_fst_unit_witness_of_residue_image_card ρ hunit B hB a.1
+
+/-- A strip bound with an arbitrary chosen output palette. -/
+theorem ring_product_residue_strip_card_le
+    (ρ : R →+* F)
+    (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
+    (A : Finset (R × R)) (D : Finset R)
+    (r : F) (b : R × R)
+    (hA : ∀ a ∈ A, ρ a.1 = r)
+    (hb : ρ b.1 ≠ r)
+    (hD : ∀ a ∈ A, ringProductDistance a b ∈ D) :
+    A.card ≤ (Finset.univ.filter (fun x : R => ρ x = r)).card *
+      D.card := by
+  classical
+  apply ring_product_card_le_fst_set_mul_of_pins A
+    (Finset.univ.filter (fun x : R => ρ x = r)) D (fun _ => b)
+  · intro a ha
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hA a ha⟩
+  · intro a ha
+    apply hunit
+    rw [map_sub, hA a ha]
+    exact sub_ne_zero.mpr (Ne.symm hb)
+  · exact hD
+
+theorem ringProductPalette_residue_strip_card_le
+    (ρ : R →+* F)
+    (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
+    (A B : Finset (R × R)) (r : F) (b : R × R)
+    (hA : ∀ a ∈ A, ρ a.1 = r)
+    (hb : b ∈ B) (hbr : ρ b.1 ≠ r) :
+    A.card ≤ (Finset.univ.filter (fun x : R => ρ x = r)).card *
+      (ringProductPalette A B).card := by
+  apply ring_product_residue_strip_card_le ρ hunit A
+    (ringProductPalette A B) r b hA hbr
+  intro a ha
+  exact mem_ringProductPalette ha hb
+
+/-- A unit-valued pin uses only palette values with nonzero residue.
+This is the a <= q*u estimate in the universal prime-power induction. -/
+theorem ringProductPalette_point_fiber_unit_palette_card_le
+    (ρ : R →+* F)
+    (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
+    (A B : Finset (R × R))
+    (hA : ∀ a ∈ A, ρ a.1 = 0 ∧ ρ a.2 = 0)
+    (b : R × R) (hb : b ∈ B)
+    (hb₁ : ρ b.1 ≠ 0) (hb₂ : ρ b.2 ≠ 0) :
+    A.card ≤ (Finset.univ.filter (fun x : R => ρ x = 0)).card *
+      ((ringProductPalette A B).filter (fun d => ρ d ≠ 0)).card := by
+  classical
+  apply ring_product_residue_strip_card_le ρ hunit A
+    ((ringProductPalette A B).filter (fun d => ρ d ≠ 0))
+    0 b (fun a ha => (hA a ha).1) hb₁
+  intro a ha
+  apply Finset.mem_filter.mpr
+  refine ⟨mem_ringProductPalette ha hb, ?_⟩
+  simpa only [ringProductDistance, map_mul, map_sub,
+    (hA a ha).1, (hA a ha).2, zero_sub, neg_mul_neg] using
+    mul_ne_zero hb₁ hb₂
+
+end ResidueSlicing
+
+section ProjectionClassification
+
+lemma finset_image_large_or_constant
+    {α β : Type*} [DecidableEq β] [Nonempty β]
+    (A : Finset α) (f : α → β) :
+    2 ≤ (A.image f).card ∨ ∃ r, ∀ a ∈ A, f a = r := by
+  classical
+  by_cases h : 2 ≤ (A.image f).card
+  · exact Or.inl h
+  · right
+    have hcard : (A.image f).card ≤ 1 := by omega
+    obtain ⟨r, hr⟩ := Finset.card_le_one_iff_subset_singleton.mp hcard
+    refine ⟨r, ?_⟩
+    intro a ha
+    exact Finset.mem_singleton.mp
+      (hr (Finset.mem_image.mpr ⟨a, ha, rfl⟩))
+
+/-- Once both rich-projection cases fail, a mask is in a point fiber
+or the two masks occupy crossed coordinate strips. Empty masks are allowed. -/
+theorem product_residue_projection_classification
+    {R F : Type*} [CommRing R] [Field F] [DecidableEq F]
+    (ρ : R →+* F) (A B : Finset (R × R))
+    (hfst : ¬ (2 ≤ (A.image (fun a => ρ a.1)).card ∧
+      2 ≤ (B.image (fun b => ρ b.1)).card))
+    (hsnd : ¬ (2 ≤ (A.image (fun a => ρ a.2)).card ∧
+      2 ≤ (B.image (fun b => ρ b.2)).card)) :
+    (∃ r s, ∀ a ∈ A, ρ a.1 = r ∧ ρ a.2 = s) ∨
+    (∃ r s, ∀ b ∈ B, ρ b.1 = r ∧ ρ b.2 = s) ∨
+    (∃ r s, (∀ a ∈ A, ρ a.1 = r) ∧
+      (∀ b ∈ B, ρ b.2 = s)) ∨
+    (∃ r s, (∀ b ∈ B, ρ b.1 = r) ∧
+      (∀ a ∈ A, ρ a.2 = s)) := by
+  classical
+  have hfirst :
+      (∃ r, ∀ a ∈ A, ρ a.1 = r) ∨
+      (∃ r, ∀ b ∈ B, ρ b.1 = r) := by
+    rcases finset_image_large_or_constant A (fun a => ρ a.1) with hA | hA
+    · rcases finset_image_large_or_constant B (fun b => ρ b.1) with hB | hB
+      · exact (hfst ⟨hA, hB⟩).elim
+      · exact Or.inr hB
+    · exact Or.inl hA
+  have hsecond :
+      (∃ s, ∀ a ∈ A, ρ a.2 = s) ∨
+      (∃ s, ∀ b ∈ B, ρ b.2 = s) := by
+    rcases finset_image_large_or_constant A (fun a => ρ a.2) with hA | hA
+    · rcases finset_image_large_or_constant B (fun b => ρ b.2) with hB | hB
+      · exact (hsnd ⟨hA, hB⟩).elim
+      · exact Or.inr hB
+    · exact Or.inl hA
+  rcases hfirst with ⟨r, hAr⟩ | ⟨r, hBr⟩
+  · rcases hsecond with ⟨s, hAs⟩ | ⟨s, hBs⟩
+    · exact Or.inl ⟨r, s, fun a ha => ⟨hAr a ha, hAs a ha⟩⟩
+    · exact Or.inr (Or.inr (Or.inl ⟨r, s, hAr, hBs⟩))
+  · rcases hsecond with ⟨s, hAs⟩ | ⟨s, hBs⟩
+    · exact Or.inr (Or.inr (Or.inr ⟨r, s, hBr, hAs⟩))
+    · exact Or.inr (Or.inl ⟨r, s, fun b hb => ⟨hBr b hb, hBs b hb⟩⟩)
+
+end ProjectionClassification
+
+end Fleet661
