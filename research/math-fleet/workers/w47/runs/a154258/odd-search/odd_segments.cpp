@@ -1,4 +1,4 @@
-// A154258 odd-input search with bounded memory. Uses exact division throughout.
+// A154258 representation search with bounded memory. Uses exact division throughout.
 #include <algorithm>
 #include <bit>
 #include <cstdint>
@@ -30,17 +30,18 @@ bool odd_prime(U v,const vector<U>& ps) {
     return true;
 }
 
-vector<U> shifts(U high) {
+vector<U> shifts(U high, bool even_inputs) {
     vector<U> fib, out;
     for (U a=1,b=2;a<=high;) {
-        if (a%2) fib.push_back(a);
+        fib.push_back(a);
         U c=a+b; a=b; b=c;
     }
     for (U t:fib) {
         if (t>(high-3)/t) break;
         for (U s:fib) {
             if (s>high-3-t*t) break;
-            out.push_back((s+t*t)/2);
+            const bool valid = even_inputs ? (s%2 != t%2) : (s%2 && t%2);
+            if (valid) out.push_back((s+t*t+U(even_inputs))/2);
         }
     }
     std::sort(out.begin(),out.end()); out.erase(std::unique(out.begin(),out.end()),out.end());
@@ -70,11 +71,15 @@ U slice(const vector<U>& b,U at,U offset) {
 }
 
 int main(int argc, char** argv) {
-    if(argc!=3) return 2;
+    if(argc<3 || argc>4) return 2;
+    std::string parity=argc==4 ? argv[3] : "odd";
+    if (parity!="odd" && parity!="even") return 2;
+    bool even_inputs=parity=="even";
     U lo=std::stoull(argv[1]), hi=std::stoull(argv[2]);
     if(lo<5 || hi<lo || hi>1000000000000ULL) return 2;
-    U start=lo/2, stop=(hi+1)/2;
-    auto ps=trial_divisors(hi), ds=shifts(hi);
+    U start=even_inputs ? (lo+1)/2 : lo/2;
+    U stop=even_inputs ? hi/2+1 : (hi+1)/2;
+    auto ps=trial_divisors(hi), ds=shifts(hi,even_inputs);
     constexpr U per_segment=1ULL<<21, small=1ULL<<18;
     auto fallback=std::upper_bound(ds.begin(),ds.end(),small);
     U passed_small=0, passed_large=0, missing=0, segments=0;
@@ -88,11 +93,11 @@ int main(int argc, char** argv) {
                 alive &= ~slice(bits,i-pad,*d);
             passed_small+=w-std::popcount(alive);
             while(alive) {
-                U n=2*(i+std::countr_zero(alive))+1;
+                U n=2*(i+std::countr_zero(alive))+U(!even_inputs);
                 alive&=alive-1;
                 bool found=false;
-                for(auto d=fallback;d!=ds.end() && 2*(*d)<=n-3;++d) {
-                    if(odd_prime(n-2*(*d),ps)) {found=true; break;}
+                for(auto d=fallback;d!=ds.end() && 2*(*d)<=n-3+U(even_inputs);++d) {
+                    if(odd_prime(n+U(even_inputs)-2*(*d),ps)) {found=true; break;}
                 }
                 if(found) ++passed_large;
                 else {++missing; std::cout<<"UNCOVERED "<<n<<std::endl;}
@@ -100,7 +105,7 @@ int main(int argc, char** argv) {
         }
         ++segments;
     }
-    std::cout<<"low="<<lo<<" high="<<hi<<" parity=odd odd_count="<<stop-start
+    std::cout<<"low="<<lo<<" high="<<hi<<" parity="<<parity<<" "<<parity<<"_count="<<stop-start
              <<" small_shift_hits="<<passed_small<<" large_shift_hits="<<passed_large
              <<" uncovered="<<missing<<" segments="<<segments
              <<" small_shifts="<<fallback-ds.begin()<<" all_shifts="<<ds.size()<<'\n';

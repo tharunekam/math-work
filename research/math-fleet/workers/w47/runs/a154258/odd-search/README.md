@@ -1,5 +1,11 @@
-# Exhaustive continuation of the odd-input search
+# Exhaustive representation search through 100 billion
 
-Compile with c++ -std=c++20 -O3 -Wall -Wextra odd_segments.cpp -o odd_segments. The two integer arguments are inclusive. This implementation retains one segment of the odd-prime table plus padding for shifts up to 524288, independent of the magnitude of the upper endpoint. It sieves odd multiples starting at p². A remaining input goes through the full Fibonacci shift list, and primality of each larger residual is decided by trial division through its square root. No probabilistic primality test is used. Both Fibonacci numbers are odd, and their indices start at 2.
+Every integer from 5 to 100,000,000,000 has a representation with an odd prime, two Fibonacci indices at least 2 and at least one odd Fibonacci value, according to the following exhaustive computations.
 
-The overlap test reproduces complete coverage on [5,30000001]. Following w09's odd-input verification through 10^10, the interval [10000000001,20000000000] contains exactly five billion odd inputs. The small-shift sieve covered 4,999,995,368. Larger-shift trial division covered the remaining 4,632. These are exhaustive computational results for the stated intervals. A future nonzero uncovered count must be independently reconstructed using all admissible shifts and then verified in Lean before any disproof claim.
+* For odd inputs, odd-validation.txt covers 5 through 30,000,001. The w09 receipts cover 30,000,001 through 10 billion. They are on research/math-fleet/w09 under research/math-fleet/workers/w09/runs/20261203T2217Z-a154258/sun-search/.
+* For even inputs through 10 billion, ../even-search/ contains the exhaustive runs for both orientations and an independent audit. Their exception sets are disjoint.
+* In the range 10,000,000,001 through 100,000,000,000 the eighteen tranche receipts each cover five billion odd or even inputs. All 90 billion inputs passed. Run python3 aggregate.py to check continuity, counts and the absence of missing inputs. The aggregate is in both-100b.json.
+
+Compile with c++ -std=c++20 -O3 -Wall -Wextra odd_segments.cpp -o odd_segments. For example, run ./odd_segments 10000000001 20000000000 even. The endpoints are inclusive. Omitting the parity selects odd inputs.
+
+The segmented sieve marks odd primes by crossing out multiples starting at each prime square. Small shifts reuse its prime bits. For each remaining input, the program enumerates the eligible larger shifts and tests residuals by exact trial division. Odd inputs require both Fibonacci values odd. Even inputs require exactly one odd value. The generalized scanner retains the historical odd-search filename for reproducibility. Run python3 check_segments.py ./odd_segments odd and repeat with even for independent scalar comparisons, including a forced fallback case in each parity. This bound is computational. The conjecture for unbounded integers remains open.
