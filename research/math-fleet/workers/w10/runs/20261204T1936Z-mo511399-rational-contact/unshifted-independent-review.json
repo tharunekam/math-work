@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "60646694930eef3dcda962930d8a0a0caec6d8d9",
+  "sourceFiles": {
+    "solver": "fc397bd818e5104a5aaa1b40be49e189291635a0",
+    "bound": "e31464b9d36e5b5c901ad39e334a8bf2142f5649",
+    "replay": "a273ed039f811796ff659c1ca2d176c554b1f309",
+    "census": "df562a15c32881c9402a1596a29900ad21e76ae9"
+  },
+  "verdict": "The invariant, cleared integer bounds and both signs match the exact unshifted finite problem in this chart.",
+  "recount": {
+    "max": 60,
+    "contact": "0",
+    "squareContactSextets": 170153,
+    "contactSignsWithPositiveCutoff": 63,
+    "testedSmallestSlopes": 78,
+    "allSlopeProductsSquares": 0,
+    "normalizedBranches": 0,
+    "positiveSquareScales": 0,
+    "maximumMinSlope": 7,
+    "oversize": [],
+    "solutions": [],
+    "sufficientSets": 63,
+    "maxOverall": 7,
+    "maxSums": 78
+  },
+  "sqrtBoundaryCases": 15,
+  "scope": "The present census tests six marks at most 60, three distinct positive integer slopes, and the coefficient of the ordinate exactly X times a scalar. It does not decide the full original problem.",
+  "checks": [
+    "hnum=4 V²H, knum=2 VK, jnum=8 V³J; degenerate bounds and the comparison |J|a³≤3|H|a+|K| follow.",
+    "W=2aVu, den=4aV²D; nc/den=C and na/den=A. The already constructed root −1/a forces B=aA−a²+C/a.",
+    "Square(a·den) is equivalent to rational-square D. The square-root algorithm terminates exactly for bounded and arbitrary-length BigInts in the tested domain.",
+    "The independent census used a streaming join of lower and upper triples, the rational-contact formula specialized at ρ=0, and unsigned coefficient bounds to reproduce 170153 → 63 → 78 → 0, maximum a=7."
+  ]
+}
