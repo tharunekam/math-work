@@ -169,7 +169,7 @@ def clean_submission_tree(checker, packet, request, results):
     branch = "batch/erdos1052-force383-w20"
     parent = git(checker, "rev-parse", "HEAD")
     require(parent == request["checker_commit"], "submission parent changed")
-    git(checker, "switch", "-c", branch, parent)
+    require(git(checker, "symbolic-ref", "--short", "HEAD") == branch, "wrong submission checkout")
     git(checker, "add", "--sparse", "--", path)
     require(git(checker, "diff", "--cached", "--name-status", "--no-renames", "HEAD") == "A\t" + path,
             "submission index must add only the requested proof")
@@ -307,8 +307,14 @@ def run(args):
         require(json.loads((checker / "data/catalog.json").read_text())["meta"]["upstreamCommit"] == FORMAL_COMMIT, "canonical catalog requires a new runtime; review runner pins")
         before = [canonical_identity(checker, p) for p in TRUSTED_PATHS]
         write_json(results / "checker-before.json", before)
+        # Switching a sparse checkout reapplies skip-worktree. Switch before
+        # materializing canonical reductions, then check each file remains on disk.
+        git(checker, "switch", "-c", "batch/erdos1052-force383-w20", request["checker_commit"])
         stage_inputs(checker, packet, request, results)
         clean_tree = clean_submission_tree(checker, packet, request, results)
+        for item in request["prerequisites"]:
+            require(canonical_identity(checker, item["path"])["git_blob"] == item["git_blob"],
+                    "canonical prerequisite missing in clean checkout: " + item["path"])
         env = {k: v for k, v in os.environ.items() if not k.startswith(("OMA_", "GH_", "GITHUB_", "ACTIONS_")) and k not in {"GIT_ASKPASS", "SSH_ASKPASS"}}
         env.update(OMA_FC=str(formal), OMA_CHECK_GIT_SOURCE="1")
         write_json(results / "checker-environment.json", {"OMA_FC": str(formal), "OMA_CHECK_GIT_SOURCE": "1", "other_OMA_variables": [], "python_version": sys.version})
