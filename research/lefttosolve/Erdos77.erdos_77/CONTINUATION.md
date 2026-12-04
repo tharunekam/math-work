@@ -135,3 +135,7 @@ Read [AdaptiveCodebookInformation.md](AdaptiveCodebookInformation.md). Even a ra
 ## Successor run: shared-support subcubes and graph check repair
 
 Section 5 of [AdaptiveCodebookInformation.md](AdaptiveCodebookInformation.md) proves a single valid certificate can cover an entire subcube of dimension N-B, containing exponentially many mutually Omega(N)-separated centers far from all old rows. This refutes distance alone as a justification for disjoint-certificate packing, not a theorem about jointly feasible far rows. CodebookGraph's first run had all three allowed-axiom audits but failed warning-as-error on an unused Fintype parameter; the actual report is archived and the source scope repaired without suppressing any linter. Await the changed-source check. Parent remains open.
+
+## Successor run: joint selected-witness Hall theorem
+
+Read [JointWitnessHall.md](JointWitnessHall.md). Actual maximum order implies every choice of one deleted-old/new pair from each lifted forbidden monochromatic clique yields a matching saturating the new vertices. For any proposed near relation L, at least t-nu(L) distinct L-free mixed witnesses admit pair-disjoint selected endpoints. This requires jointly feasible rows and holds for every coloring of the restored interface; it is not a disjoint-full-support claim. The exact graph-specific CodebookGraph passed all three audits in run 47394684625 (52 total across eleven modules) and is promoted unchanged. The new JointWitnessHall draft awaits its own pinned check. Parent remains open.
