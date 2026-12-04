@@ -34,3 +34,28 @@ The genuinely new remaining task is bounding L-free witnesses in a lift chosen u
 ## Lean scope
 
 JointWitnessHall.lean (draft) proves the exact pair-cover-to-matching implication for an actual two-color graph on the sum of old and new vertex types, using the checked finite Ramsey threshold and Mathlib's pinned finite Hall theorem. The hypotheses encode all forbidden cliques having a selected old-new pair; the preceding proof checks those hypotheses for any lifted jointly feasible replacement. The draft requires a fresh pinned compiler and axiom receipt. The preceding graph-specific CodebookGraph module now passed all three declaration audits in run 47394684625, and is promoted unchanged.
+
+## 4. Transversal and disjoint restored-interface witness strengthening
+
+Let delta=t-nu(L), and regard each L-free witness K as a hyperedge K intersect (E union W), discarding its retained old vertices. These nonempty supports have at most k vertices. Their transversal number is at least delta, for every lift. Indeed, suppose Z subset E union W hits all L-free witnesses. For each such witness select a pair incident to Z (possible since it meets both E and W), while from each other witness select an L-pair. Every matching edge outside L in the resulting relation is incident to Z; in a matching there are at most |Z| such edges. By (44) there are at least delta such edges, so |Z|>=delta.
+
+In particular, after fixing ANY protected set Z, the subfamily of L-free witnesses disjoint from Z still has transversal number at least max(0,delta-|Z|), because adding Z to a cover of that subfamily covers the entire family. Hence that subfamily contains at least delta-|Z| distinct witnesses when this is positive. Furthermore, greedily select a maximal family with disjoint supports in E union W. Its union hits every witness in the subfamily and has size at most k times the family size. Therefore it has at least ceil((delta-|Z|)/k) members. Their unspecified E-W interface edge sets are pairwise disjoint. They may share retained old vertices, so this is NOT a disjoint-full-graph witness packing claim.
+
+This is a graph-specific joint-feasibility invariant, unlike the unsuccessful Hamming-distance approach to packing single-row supports. It is weaker than the single-row disjointness needed in (42), but gives a concrete family of disjoint mixed witness variable sets.
+
+## 5. Exact randomized-lift inequality, including trimming of overloaded endpoints
+
+For any fixed original jointly avoiding replacement, all edges except those between E and W are prescribed. Choose independent random colors for the unspecified edges, with red probabilities p_{e,w} in [0,1] (no constant-bias assumption). For c in {red,blue}, define a candidate (D,B,S) where nonempty D subset E, nonempty B subset W, S subset V\\E, |D|+|B|+|S|=k, every prescribed edge in D union B union S has color c, and D x B contains no pair in L. The candidate forms an L-free monochromatic witness precisely when the |D||B| unspecified crossing edges all have color c. Define
+
+    p_red(e,w)=p_{e,w},     p_blue(e,w)=1-p_{e,w}.
+
+For every fixed Z subset E union W the following exact necessary inequality holds:
+
+    sum_{c in {red,blue}}
+      sum_{candidate (D,B,S) of color c : (D union B) intersect Z = empty}
+        prod_{e in D, w in B} p_c(e,w)
+        >= max(0, t-nu(L)-|Z|).                           (46)
+
+This is the expectation of the count in section 4, which has the stated lower bound in EVERY lift. No probabilistic independence between overlapping witness events is assumed; the product is only for the distinct edges inside one candidate. This improves a bare union-bound obstruction in two specific ways: the right side is the matching deficit, rather than one, and arbitrary highly loaded endpoints can be removed from the census at a cost of at most one per endpoint. The independent-color hypothesis can even be dropped by replacing each product with the exact joint probability of that candidate's crossing edges.
+
+For a fixed size pair i=|D|, j=|B| and constant p, this recovers a color-resolved sum with factors p^(ij) and (1-p)^(ij), but the new lower bound applies to each trimmed census. This does not by itself supply a conflicting upper bound. In particular the i=j=1 contribution may dominate; one must control it for genuinely far retained rows using new joint-feasibility structure, not recycle the earlier failed unconditioned splice estimates. The precise next target is an upper bound for some choice of L, Z and p_{e,w} whose sum in (46) is strictly below delta-|Z|, or a direct structural contradiction from the disjoint restored-interface witnesses. No such upper bound is established yet.

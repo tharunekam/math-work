@@ -139,3 +139,7 @@ Section 5 of [AdaptiveCodebookInformation.md](AdaptiveCodebookInformation.md) pr
 ## Successor run: joint selected-witness Hall theorem
 
 Read [JointWitnessHall.md](JointWitnessHall.md). Actual maximum order implies every choice of one deleted-old/new pair from each lifted forbidden monochromatic clique yields a matching saturating the new vertices. For any proposed near relation L, at least t-nu(L) distinct L-free mixed witnesses admit pair-disjoint selected endpoints. This requires jointly feasible rows and holds for every coloring of the restored interface; it is not a disjoint-full-support claim. The exact graph-specific CodebookGraph passed all three audits in run 47394684625 (52 total across eleven modules) and is promoted unchanged. The new JointWitnessHall draft awaits its own pinned check. Parent remains open.
+
+## Successor run: trimmed L-free lift census
+
+Sections 4–5 of [JointWitnessHall.md](JointWitnessHall.md) strengthen the selected-pair Hall result: L-free witnesses have transversal number at least t-nu(L) on the deleted-old and new endpoints, and hence a packing of pairwise disjoint restored-interface variable sets. The exact color-resolved independent-lift expectation (46) remains bounded below by t-nu(L)-|Z| after trimming any fixed endpoint set Z. The missing result is a conflicting upper bound on this genuinely joint census; the i=j=1 term needs new control. This is written mathematics. JointWitnessHall's pinned check is in progress. Parent remains open.
