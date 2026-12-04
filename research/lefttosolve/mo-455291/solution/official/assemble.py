@@ -2,6 +2,7 @@
 """Package the checked witness for the existing grp06 statement's official target."""
 from hashlib import sha256
 from pathlib import Path
+import re
 
 HERE = Path(__file__).resolve().parent
 SOLUTION = HERE.parent
@@ -15,6 +16,27 @@ def section(name):
     source = (SOURCES / f"{name}.lean").read_text()
     lines = (line for line in source.splitlines() if not line.startswith("import "))
     body = "\n".join(lines).strip().replace(f"{TARGET}.Cert", "SavageGoCertificate")
+    if name == "SavageConcrete":
+        # The official linter accepts resource options only on a declaration.
+        # Preserve every declaration body while reproducing the source's two
+        # resource limits independently for each subsequent declaration.
+        scoped, options, declarations = [], [], 0
+        for line in body.splitlines():
+            if line.startswith("set_option "):
+                assert line in {"set_option maxRecDepth 16000", "set_option maxHeartbeats 0"}
+                options.append(line)
+                continue
+            if options and re.match(r"^(?:private )?(?:def|theorem|instance)\b", line):
+                scoped.extend(option + " in" for option in options)
+                declarations += 1
+            scoped.append(line)
+        assert options == ["set_option maxRecDepth 16000", "set_option maxHeartbeats 0"]
+        assert declarations > 100
+        rewritten = "\n".join(scoped)
+        without_options = lambda text: "\n".join(
+            line for line in text.splitlines() if not line.startswith("set_option "))
+        assert without_options(body) == without_options(rewritten)
+        body = rewritten
     return f"section -- {name}\n{body}\nend\n"
 
 

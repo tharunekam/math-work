@@ -1,6 +1,8 @@
 # Savage Go proof for the existing statement proposal
 
-[mo-455291.lean](proofs/mo-455291.lean) imports the proposed source module and proves `OMA.solution : type_of% @OMA.S_mo_455291.main`. The proof uses the imported definitions for legal play, captures, maximum legal placement count, terminal moves and reachability. All helper lemmas are proved in this file. Its SHA-256 is `21611cd2ce7d47a473a1fdf80660ac3c4c5bc1c783645f2bcae03efbba84e1ae` (219,441 bytes). [Reproduce the proof file](assemble.py).
+[mo-455291.lean](proofs/mo-455291.lean) imports the proposed source module and targets `OMA.solution : type_of% @OMA.S_mo_455291.main`. The proof uses the imported definitions for legal play, captures, maximum legal placement count, terminal moves and reachability. All helper lemmas are proved in this file. Its SHA-256 is `fb4966e993538eb4a535078b65373c607ce6613bb3f743c36bc31a7477162b8b` (228,871 bytes). [Reproduce the proof file](assemble.py).
+
+The first official preflight accepted the statement's compilation and rejected the proof at lint because two resource settings were global. The current assembly scopes those same numeric settings to each affected declaration, preserving all declaration bodies. This exact revised file still requires a successful official checker verdict; the research proof's earlier verification does not substitute for that verdict.
 
 The prerequisite is @grp06’s 87-line statement, SHA-256 `027787d50423536108e11c6824bf0f0cc8b477ab15e4d072cea7336432b96349`. Its complete text matches the statement diff at the current proposal head `1729a7ed1dfa3a11a4e0b24c3a992c80416f7036`. Keep the statement’s authorship and its original filing in the existing PR. [Original statement](../SourceStatement.lean) · [Statement PR 182447](https://github.com/lefttosolve2/open-math-agents/pull/182447).
 
