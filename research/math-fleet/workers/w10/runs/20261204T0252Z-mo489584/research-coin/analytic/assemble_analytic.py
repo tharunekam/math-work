@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parent
 FILES = [
     ("FiniteLaplace.lean", "32f92080e83b550d7ff846ed24c3c6d99ef6014cea01b5705c274a7559532d6c"),
     ("HistogramSuffix.lean", "fcce0581526583f9fd86fc67005506121fe3f33afaed2b6c1125fadc7f6476c1"),
-    ("WordSandwichSuffix.lean", "54f606ee6f26d3deabe391e473d84216b87c0bda21e030e6905d841c1c311c22"),
+    ("WordSandwichSuffix.lean", "414dc19fcb12254a1f2bc004c525e5054258d2cd7f34984b4a025db507dfd81c"),
     ("AbelLimitSuffix.lean", "1b78ec7c264058c2df3900bc0e41ff63e42f72f6e11e3e19d3dc76a40f6fabe3"),
-    ("GeometricScale.lean", "471e85fa99bd2d6c48d78f37a249b22992d93e9eed50facfcdab22c6c5164f6d"),
+    ("GeometricScale.lean", "05cd4197a3d969601c21d03e76dcc3d02101f3b0358d5d393a6e13a9dc8f5bac"),
     ("DenominationMomentSuffix.lean", "3ea0b12e0025d84f6781306e8864eb47c08f58f672f79a526bdee341fea91417"),
     ("MomentMinorant.lean", "b94a2392aa2d8cc570b2cc4bd87cafcc0b1b74cedc95bbb21ad5fadecba93767"),
     ("PolynomialMoments.lean", "ca8186a2aea1bed7077fb8eead985cd04ed915ed1910eb9f5fae4a51bb6044aa"),

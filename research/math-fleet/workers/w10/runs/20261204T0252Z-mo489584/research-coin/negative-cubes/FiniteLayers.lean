@@ -72,7 +72,8 @@ theorem protected_shadow_mem_pathLayer (initial : Finset ℕ) (next : ℕ → Fi
       refine ⟨(value (J.erase s), (J.erase s).erase i), hrec, Finset.mem_image.mpr ?_⟩
       refine ⟨s, hnext, ?_⟩
       change (value (J.erase s)+s, insert s ((J.erase s).erase i)) = (value J, J.erase i)
-      rw [← hvalue, Finset.erase_comm, Finset.insert_erase hs]
+      have heq : (J.erase s).erase i = (J.erase i).erase s := Finset.erase_right_comm
+      rw [← hvalue, heq, Finset.insert_erase hs]
     · have heq : J = {i} := by
         apply Finset.ext
         intro s

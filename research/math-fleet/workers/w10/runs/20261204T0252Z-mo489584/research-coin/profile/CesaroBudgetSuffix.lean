@@ -84,7 +84,7 @@ private theorem finite_occupancy_bound (R : ℕ → Multiset ℕ) (K : ℕ)
   classical
   by_cases hz : N = 0
   · subst N
-    simp [average] <;> positivity
+    simp [average]
   have hp : 0 < (N:ℝ) := by exact_mod_cast (Nat.pos_of_ne_zero hz)
   have htotal : (∑ n ∈ Finset.range N, ∑ s ∈ T, occupancy R s n) ≤ (N:ℝ)*K := by
     calc

@@ -41,7 +41,7 @@ private theorem positive_gap_on_segment (g : ℕ → ℝ) (hn : ∀ n, 0 ≤ g n
     · refine ⟨min e (g (m+1)), lt_min he (lt_of_le_of_ne (hn _) (Ne.symm hz)), ?_⟩
       intro n hn'
       by_cases h : n = m+1
-      · exact Or.inr (by simpa [h] using min_le_right e (g (m+1)))
+      · exact Or.inr (by rw [h]; exact min_le_right _ _)
       · exact (hg n (by omega)).imp_right (fun h' => (min_le_left _ _).trans h')
 
 private theorem sum_le_card_mul (T : Multiset ℕ) (K : ℕ)
@@ -123,7 +123,7 @@ theorem eventually_coins_in_kernel (D : AdditiveDistance) (S : Set ℕ)
       intro hsmall
       have hm : L ≤ h := Nat.find_min' hcover hsmall
       omega
-    push_neg at hnot
+    push Not at hnot
     obtain ⟨x, hx⟩ := hnot
     have hno (T : Multiset ℕ) (hT : Supported S T) (hc : T.card < h+1) :
         D.dist x T.sum ≠ 0 := fun hd => hx ⟨T, hT, by omega, hd⟩

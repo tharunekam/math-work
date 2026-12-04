@@ -11,7 +11,7 @@ noncomputable def orderedPrefix (D : Set ℕ) (H T : ℕ) : Finset (Fin H → �
 theorem mem_denomPrefix {D : Set ℕ} {T s : ℕ} :
     s ∈ denomPrefix D T ↔ s ∈ D ∧ s ≤ T := by
   classical
-  simp [denomPrefix, Nat.lt_succ_iff, and_comm]
+  simp [denomPrefix, and_comm]
 
 theorem mem_orderedPrefix {D : Set ℕ} {H T : ℕ} {w : Fin H → ℕ} :
     w ∈ orderedPrefix D H T ↔ (∀ i, w i ∈ D) ∧ ∑ i, w i ≤ T := by

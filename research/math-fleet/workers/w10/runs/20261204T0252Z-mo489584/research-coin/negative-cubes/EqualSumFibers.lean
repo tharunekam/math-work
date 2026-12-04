@@ -54,18 +54,21 @@ private theorem exists_covering_blocks (F : Finset (Finset ℕ))
         exact hit ⟨x, Finset.mem_biUnion.mpr ⟨A, hA, hxA⟩, hxJ⟩
       refine ⟨insert J G, Finset.insert_subset_insert J hG, ?_, ?_⟩
       · intro A hA B hB hne
-        rcases Finset.mem_insert.mp hA with rfl | hA
-        · rcases Finset.mem_insert.mp hB with rfl | hB
-          · exact False.elim (hne rfl)
-          · exact hdis B hB
-        · rcases Finset.mem_insert.mp hB with rfl | hB
-          · exact (hdis A hA).symm
-          · exact hsep A hA B hB hne
+        rcases Finset.mem_insert.mp hA with hAJ | hAG
+        · subst A
+          rcases Finset.mem_insert.mp hB with hBJ | hBG
+          · exact False.elim (hne hBJ.symm)
+          · exact hdis B hBG
+        · rcases Finset.mem_insert.mp hB with hBJ | hBG
+          · subst B
+            exact (hdis A hAG).symm
+          · exact hsep A hAG B hBG hne
       · intro A hA
-        rcases Finset.mem_insert.mp hA with rfl | hA
-        · obtain ⟨x, hx⟩ := hn J (Finset.mem_insert_self _ _)
+        rcases Finset.mem_insert.mp hA with hAJ | hAF
+        · subst A
+          obtain ⟨x, hx⟩ := hn J (Finset.mem_insert_self _ _)
           exact ⟨x, Finset.mem_biUnion.mpr ⟨J, Finset.mem_insert_self _ _, hx⟩, hx⟩
-        · obtain ⟨x, hx, hxA⟩ := hcover A hA
+        · obtain ⟨x, hx, hxA⟩ := hcover A hAF
           obtain ⟨B, hB, hxB⟩ := Finset.mem_biUnion.mp hx
           exact ⟨x, Finset.mem_biUnion.mpr ⟨B, Finset.mem_insert_of_mem hB, hxB⟩, hxA⟩
 

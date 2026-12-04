@@ -1,0 +1,103 @@
+OMA.CoinCube489584.low_cube_of_small_subsets {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (hp : ∀ s ∈ S, 0 < s)
+  (q v : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S)
+  (hsmall : ∀ J ⊆ E, J.card ≤ q + 1 → OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)) (J : Finset ℕ) :
+  J ⊆ E → OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)
+'OMA.CoinCube489584.low_cube_of_small_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+  (hp : ∀ s ∈ S, 0 < s) (q v d : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (blocks : Finset (Finset ℕ))
+  (hnum : q + 2 ≤ blocks.card) (hsub : ∀ K ∈ blocks, K ⊆ E) (hsep : ∀ K ∈ blocks, ∀ L ∈ blocks, K ≠ L → Disjoint K L)
+  (hsum : ∀ K ∈ blocks, ∑ s ∈ K, s = d) (hcube : ∀ J ⊆ E, OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)) (J : Finset ℕ) :
+  J ⊆ E → OMA.CoinCube489584.Low S q (v + d + ∑ s ∈ J, s)
+'OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.low_negative_face_of_deletions {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (b q : ℕ) (hb : 0 < b)
+  (J : Finset ℕ) (hn : J.Nonempty) (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+  (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧ OMA.CoinCube489584.Low S q (∑ a ∈ J.erase s, a - b)) :
+  OMA.CoinCube489584.Low S q (∑ a ∈ J, a - b)
+'OMA.CoinCube489584.low_negative_face_of_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.negative_face_rank_le {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (R : ℕ → Multiset ℕ)
+  (hR :
+    ∀ (n : ℕ), OMA.S_mo_489584.IsRep S n (R n) ∧ ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S n T → (R n).card ≤ T.card)
+  (b q : ℕ) (hb : 0 < b) (J : Finset ℕ) (hn : J.Nonempty) (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+  (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧ (R (∑ a ∈ J.erase s, a - b)).card ≤ q) : (R (∑ a ∈ J, a - b)).card ≤ q
+'OMA.CoinCube489584.negative_face_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.low_signed_cube_of_low_singletons {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (b q : ℕ)
+  (hb : 0 < b) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hsingle : ∀ s ∈ E, b ≤ s ∧ OMA.CoinCube489584.Low S q (s - b))
+  (J : Finset ℕ) : J ⊆ E → J.Nonempty → OMA.CoinCube489584.Low S q (∑ s ∈ J, s - b)
+'OMA.CoinCube489584.low_signed_cube_of_low_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.exists_protected_deletion {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (R : ℕ → Multiset ℕ)
+  (hR :
+    ∀ (n : ℕ), OMA.S_mo_489584.IsRep S n (R n) ∧ ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S n T → (R n).card ≤ T.card)
+  (b q i : ℕ) (hbi : b ≤ i) (J : Finset ℕ) (hi : i ∈ J) (hn : (J.erase i).Nonempty) (hcoin : ∀ s ∈ J, s ∈ S)
+  (hpos : ∀ s ∈ J, 0 < s) (hanchor : (R (i - b)).card = q) (hcap : (R (∑ a ∈ J, a - b)).card ≤ q) :
+  ∃ s ∈ J.erase i, (R (∑ a ∈ J, a - b)).card ≤ (R (∑ a ∈ J.erase s, a - b)).card
+'OMA.CoinCube489584.exists_protected_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.low_positive_cube_of_low_singletons {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+  (hp : ∀ s ∈ S, 0 < s) (v q : ℕ) (hbase : ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S v T → q ≤ T.card) (E : Finset ℕ)
+  (hE : ∀ s ∈ E, s ∈ S) (hsingle : ∀ s ∈ E, OMA.CoinCube489584.Low S q (v + s)) (J : Finset ℕ) :
+  J ⊆ E → J.Nonempty → OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a)
+'OMA.CoinCube489584.low_positive_cube_of_low_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:435:26: error: Application type mismatch: The argument
+  hA
+has type
+  A ∈ insert B G
+but is expected to have type
+  A ∈ G
+in the application
+  hdis A hA
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:439:31: error(lean.unknownIdentifier): Unknown identifier `J`
+OMA.CoinCube489584.sumFiber_card_le (E : Finset ℕ) (k : ℕ) (havoid : OMA.CoinCube489584.AvoidsEqualBlocks E k)
+  (l d : ℕ) : (OMA.CoinCube489584.sumFiber E l d).card ≤ l.factorial * (k - 1) ^ l
+'OMA.CoinCube489584.sumFiber_card_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks (E : Finset ℕ) (k l X : ℕ)
+  (havoid : OMA.CoinCube489584.AvoidsEqualBlocks E k) (hX : ∀ a ∈ E, a ≤ X) :
+  (E.card + 1 - l) ^ l ≤ l.factorial * ((l * X + 1) * (l.factorial * (k - 1) ^ l))
+'OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:576:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+  (hp : ∀ s ∈ S, 0 < s) (q v b : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hbound : ∀ s ∈ E, b ≤ v + s)
+  (hlow : ∀ J ⊆ E, J.Nonempty → OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a - b))
+  (hno : ∀ J ⊆ E, J.Nonempty → ¬∀ (t : ℕ), OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a - b + t * ∑ a ∈ J, a)) :
+  OMA.CoinCube489584.AvoidsEqualBlocks E (q + 2)
+'OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:665:20: error(lean.unknownIdentifier): Unknown constant `Finset.erase_comm`
+OMA.CoinCube489584.card_pathLayer_le (initial : Finset ℕ) (next : ℕ → Finset ℕ) (L : ℕ)
+  (h : ∀ (n : ℕ), (next n).card ≤ L) (m : ℕ) : (OMA.CoinCube489584.pathLayer initial next m).card ≤ initial.card * L ^ m
+'OMA.CoinCube489584.card_pathLayer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.protected_shadow_mem_pathLayer (initial : Finset ℕ) (next : ℕ → Finset ℕ) (value : Finset ℕ → ℕ)
+  (E : Finset ℕ) (i : ℕ) (hi : i ∈ E) (hroot : value {i} ∈ initial)
+  (hstep :
+    ∀ J ⊆ E,
+      i ∈ J → (J.erase i).Nonempty → ∃ s ∈ J.erase i, s ∈ next (value (J.erase s)) ∧ value J = value (J.erase s) + s) :
+  (value E, E.erase i) ∈ OMA.CoinCube489584.pathLayer initial next (E.card - 1)
+'OMA.CoinCube489584.protected_shadow_mem_pathLayer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:727:24: error: Type mismatch
+  F
+has type
+  Finset (Finset (Fin n))
+but is expected to have type
+  Set (Finset ?m.139)
+OMA.CoinCube489584.choose_le_paths_of_tagged_cubes.{u_1, u_2, u_3} {τ : Type u_1} {α : Type u_2} {W : Type u_3}
+  [DecidableEq α] {n k B : ℕ} (tag : τ × α ↪ Fin n) (C : Finset (τ × Finset α)) (P : Finset W) (top : W → τ)
+  (labels : W → Finset α) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ n) (hsize : ∀ c ∈ C, c.2.card = k)
+  (hrich : B.choose k ≤ C.card) (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+  B.choose (k - 1) ≤ P.card
+'OMA.CoinCube489584.choose_le_paths_of_tagged_cubes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+OMA.CoinCube489584.pow_le_factorial_mul_paths.{u_1, u_2, u_3} {τ : Type u_1} {α : Type u_2} {W : Type u_3}
+  [DecidableEq α] {n k B : ℕ} (tag : τ × α ↪ Fin n) (C : Finset (τ × Finset α)) (P : Finset W) (top : W → τ)
+  (labels : W → Finset α) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ n) (hsize : ∀ c ∈ C, c.2.card = k)
+  (hrich : B ^ k ≤ C.card) (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+  (B + 1 - (k - 1)) ^ (k - 1) ≤ (k - 1).factorial * P.card
+'OMA.CoinCube489584.pow_le_factorial_mul_paths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+OMA.CoinCube489584.nat_pow_le_factorial_mul_paths.{u_1} {W : Type u_1} {T X k B : ℕ} (C : Finset (ℕ × Finset ℕ))
+  (P : Finset W) (top : W → ℕ) (labels : W → Finset ℕ) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ (T + 1) * (X + 1))
+  (hT : ∀ c ∈ C, c.1 ≤ T) (hX : ∀ c ∈ C, ∀ a ∈ c.2, a ≤ X) (hsize : ∀ c ∈ C, c.2.card = k) (hrich : B ^ k ≤ C.card)
+  (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+  (B + 1 - (k - 1)) ^ (k - 1) ≤ (k - 1).factorial * P.card
+'OMA.CoinCube489584.nat_pow_le_factorial_mul_paths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

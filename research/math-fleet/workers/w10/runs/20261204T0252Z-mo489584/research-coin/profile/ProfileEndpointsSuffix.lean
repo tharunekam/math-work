@@ -55,7 +55,8 @@ theorem height_at_least_two_of_unbounded_gaps {S : Set ℕ}
     simpa using hh
   have hlt : a < p*n := by omega
   have hle : p*n ≤ a+p*(A+1) := by omega
-  have hcard := hA n (by dsimp [n]; omega)
+  have hnA : A ≤ n := (Nat.le_add_left A (a/p)).trans (Nat.le_succ _)
+  have hcard := hA n hnA
   have hpos : 0 < (R (p*n)).sum := by rw [(hR _).1.2]; omega
   have hmem := low_payment_mem hpos (by omega : (R (p*n)).card ≤ 1)
   have hcoin := (hR (p*n)).1.1 _ hmem

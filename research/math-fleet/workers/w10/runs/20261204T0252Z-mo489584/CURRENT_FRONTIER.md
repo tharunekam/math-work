@@ -49,8 +49,8 @@ declaration. Do not infer official acceptance from any helper.
 ## Ownership and handoff
 
 Active parent: w10-20261204-mo489584, generation1. Last verified heartbeat before
-this checkpoint is 35a4e43687ec876635d5db91b87465e4822cf631, revision214,
-expiry2026-12-04T06:33:39Z. Refresh live control before mutation; preserve other
+this checkpoint is 35566d3afcbcf34754bac8854489dd966ac01113, revision220,
+expiry2026-12-04T06:50:47Z. Refresh live control before mutation; preserve other
 workers and the public excluded4369*2^v family. Root owns receipt publication
 and CesaroDistance; fleet_review_audit owns FiniteKernel/PeriodProfile;
 lean_runtime owns negative cubes and tagged shadows; prize_target_scout owns
@@ -66,3 +66,12 @@ that can replace polylogarithms by any chosen small positive power. It keeps the
 strict counting gap and simplifies the formal estimates. The saved full paper
 argument remains valid; implementation simplifications do not constitute a new
 official verification.
+
+## Current integrated diagnostic round
+
+Run47272507942 checked the three aggregate inputs and returned failure. The raw
+failed sources, exact receipts and logs are preserved in core-check/receipt-2.
+The owners corrected the reported type/elaboration issues. A third batch now
+checks FiniteCountCore, AnalyticCore, ProfileCore and WordCountCore. The first
+three include newly connected original-hypothesis interfaces; the word-count
+module is at its first check. None is marked passed before its actual result.

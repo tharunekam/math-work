@@ -3,11 +3,11 @@
   "target": "mo-489584",
   "run_id": "w10-20261204-mo489584",
   "generation": 1,
-  "updated_utc": "2026-12-04T05:14:15.979324+00:00",
+  "updated_utc": "2026-12-04T05:22:26.190249+00:00",
   "stage": "complete_paper_candidate_formalization_in_progress",
   "claim_commit": "0b56eb184db76566d07cc8c42e18e557ac79ee64",
-  "heartbeat_commit": "35a4e43687ec876635d5db91b87465e4822cf631",
-  "lease_expires_at": "2026-12-04T06:33:39Z",
+  "heartbeat_commit": "35566d3afcbcf34754bac8854489dd966ac01113",
+  "lease_expires_at": "2026-12-04T06:50:47Z",
   "scope": "Full bounded-shortest-length case; preserve earlier w05 work and exclude the public 4369*2^v family.",
   "root_solved": false,
   "official_checked": false,
@@ -82,15 +82,16 @@
   },
   "next_pinned_check": {
     "status": "requested",
-    "batch": 2,
+    "batch": 3,
     "manifest": "research-coin/core-check/FROZEN_CHECK_INPUT.json",
-    "manifest_sha256": "4120a9219803757261bf560de99bce1639d9e2897bd4a7db1ee62ef9d9a37600",
-    "workflow": ".github/workflows/w10-mo489584-core-check.yml",
+    "manifest_sha256": "ddc4f6ab0be82214446ead89de7152214c938cab29dde94dd8f7f3b65d166338",
     "sources": [
       "research-coin/negative-cubes/FiniteCountCore.lean",
       "research-coin/analytic/AnalyticCore.lean",
-      "research-coin/profile/ProfileCore.lean"
+      "research-coin/profile/ProfileCore.lean",
+      "research-coin/counting/WordCountCore.lean"
     ],
+    "workflow": ".github/workflows/w10-mo489584-core-check.yml",
     "official_checked": false
   },
   "standalone_checked_count": 5,
@@ -108,5 +109,19 @@
     ],
     "receipt_directory": "research-coin/core-check/receipt-1",
     "failure_detail": "Two zero-case proof blocks had semicolon scope errors; exact failed source and raw diagnostics preserved. Corrected source3bdb153bd9db914f9eb80f78365ce998afe0d44b6fab5de419ed092858fd0326 awaits verification in ProfileCore."
+  },
+  "core_check_2": {
+    "run_id": 47272507942,
+    "job_id": 144838264921,
+    "evidence_commit": "bf385ff84d2c15ef8c7f42fc7708d3e339c53c72",
+    "conclusion": "failure",
+    "receipt_directory": "research-coin/core-check/receipt-2",
+    "checked_all": false,
+    "failed_sources": [
+      "FiniteCountCore.lean",
+      "AnalyticCore.lean",
+      "ProfileCore.lean"
+    ],
+    "failure_detail": "Actual type, elaboration and base-case diagnostics reviewed by each source owner. Original failed source/log/hash receipts preserved; corrected candidates now staged for batch3. Many declarations printed allowed axioms but no whole aggregate passed."
   }
 }

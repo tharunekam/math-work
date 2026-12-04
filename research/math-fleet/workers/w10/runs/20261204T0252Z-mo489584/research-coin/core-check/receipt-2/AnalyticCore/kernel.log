@@ -1,0 +1,90 @@
+'OMA.CoinAnalytic489584.weightedPrefix_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_eq_count_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_count_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.ordered_word_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:157:21: warning: This simp argument is unused:
+  Nat.lt_succ_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [denomPrefix, and_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.CoinAnalytic489584.mem_denomPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.mem_orderedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weighted_orderedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.word_laplace_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_weightedPrefix_of_affine_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:307:39: error: unsolved goals
+x : ℝ
+hx : 0 ≤ x
+hpos : 0 < 1 + x
+hre : Real.exp (-x) ≤ 1 / (1 + x)
+⊢ x = 1 + x - 1
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:319:4: error: Type mismatch: After simplification, term
+  Tendsto.div tendsto_const_nhds hu
+    (Mathlib.Meta.NormNum.isNat_eq_false
+      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl 1))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+ has type
+  @Tendsto ℕ ℝ ((fun x => j) / fun n => 1 + j / (↑n + 1)) atTop (𝓝 j)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun n => j / (1 + j / (↑n + 1))) atTop (𝓝 j)
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:356:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:356:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:367:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:367:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:377:4: error: Type mismatch: After simplification, term
+  Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Real.continuous_exp)) hx
+ has type
+  @Tendsto ℕ ℝ (Real.exp ∘ fun n => -(j / (↑n + 1))) atTop (𝓝 1)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun n => Real.exp (-(j / (↑n + 1)))) atTop (𝓝 1)
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:385:2: error: Type mismatch: After simplification, term
+  hquot
+ has type
+  @Tendsto ℕ ℝ
+    ((fun n => Real.exp (-(j / (↑n + 1))) * (1 - Real.exp (-(j / (↑n + 1))) ^ (h * (n + 1) ^ 2))) / fun n =>
+      (↑n + 1) * (1 - Real.exp (-(j / (↑n + 1)))))
+    atTop (𝓝 j⁻¹)
+but is expected to have type
+  @Tendsto ℕ ℝ
+    (fun n =>
+      Real.exp (-(j / (↑n + 1))) * (1 - Real.exp (-(j / (↑n + 1))) ^ (h * (n + 1) ^ 2)) /
+        ((↑n + 1) * (1 - Real.exp (-(j / (↑n + 1))))))
+    atTop (𝓝 j⁻¹)
+'OMA.CoinAnalytic489584.tendsto_scale_exp_defect' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_exp_quadratic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_scaled_geom_quadratic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_denomination_moment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_denomination_monomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinAnalytic489584.momentWindow_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.momentWindow_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.momentWindow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.momentWindow_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.exists_moment_window_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.finite_polynomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.reference_monomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.reference_monomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_finite_polynomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]

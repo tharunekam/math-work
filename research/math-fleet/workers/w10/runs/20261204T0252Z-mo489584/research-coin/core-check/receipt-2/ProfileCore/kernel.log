@@ -1,0 +1,108 @@
+'OMA.CoinMaximum489584.score_has_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.coins_mem_at_score_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinMaximum489584.score_maximum_below_of_shortening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.global_length_bound_of_shortening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.exists_binary_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.coin_set_unbounded_of_successor' depends on axioms: [propext, Quot.sound]
+'OMA.CoinMaximum489584.global_length_bound_of_binary_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.global_length_bound_at_least_departure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinMaximum489584.one_mem_of_positive_rep' depends on axioms: [propext, Quot.sound]
+'OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:697:25: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:779:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'OMA.CoinFiniteKernel489584.isolated_at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinFiniteKernel489584.eventually_coins_in_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.least_positive_kernel_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.exists_eventual_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.syndetic_of_descent' depends on axioms: [propext, Quot.sound]
+'OMA.CoinPeriodProfile489584.descent_of_omitted_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.rareFailures_of_small_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.long_flat_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.no_submaximal_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinProfileAssembly489584.zero_class_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1222:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h ≤ -2
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  e - f ≤ 0
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  d - e + f ≥ 0
+  0 ≤ c ≤ 1
+  b ≥ 1
+  b - d ≤ 0
+  b - e ≥ 1
+where
+ b := ↑p
+ c := ↑H
+ d := ↑p * ↑(A + 1)
+ e := ↑a % ↑p
+ f := ↑a
+ g := ↑A
+ h := ↑a / ↑p
+'OMA.CoinProfileEndpoints489584.denominations_unbounded_of_bounded_payments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinProfileEndpoints489584.height_at_least_two_of_unbounded_gaps' depends on axioms: [propext, sorryAx, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1240:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1268:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1287:40: error: Application type mismatch: The argument
+  Nat.cast_nonneg N
+has type
+  0 ≤ ↑N
+but is expected to have type
+  0 ≤ ∑ n ∈ range N, (fun n => a (n + t)) n - ∑ n ∈ range N, a n
+in the application
+  abs_of_nonneg (Nat.cast_nonneg N)
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1296:11: error(lean.unknownIdentifier): Unknown identifier `div_eq_mul`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1296:4: error: Type mismatch: After simplification, term
+  Tendsto.mul tendsto_const_nhds hi
+ has type
+  @Tendsto ℕ ℝ (fun x => ↑t * h * (↑x)⁻¹) atTop (𝓝 0)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun N => ↑t * h / ↑N) atTop (𝓝 0)
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1303:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'average', which is 'noncomputable'
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1359:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'OMA.CoinCesaro489584.average_shift_difference_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinCesaro489584.average_shift_difference_tendsto_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinCesaro489584.exists_distance_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinCesaro489584.distance_properties_of_limits' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinFiniteBudget489584.tail_small_of_finite_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinFiniteBudget489584.sum_membership_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1525:23: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1525:23: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OMA.CoinCesaroBudget489584.absolute_rank_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinCesaroBudget489584.finite_distance_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinCesaroBudget489584.denomination_distance_tends_to_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

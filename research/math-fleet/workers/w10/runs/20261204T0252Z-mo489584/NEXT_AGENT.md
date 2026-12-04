@@ -1,3 +1,11 @@
+# Batch3: corrected integrated components and word counts
+
+Read STATUS.json and exact raw receipt-2 logs. The second integrated run failed;
+original inputs remain saved. Four corrected/new aggregate inputs are frozen in
+core-check/FROZEN_CHECK_INPUT.json. Root owns normal-word factorial multiplicity
+and final cumulative counts; other agents own source repairs in their existing
+lanes. No full-root acceptance or publication marker exists yet.
+
 # Actual checks and second diagnostic batch
 
 NegativeCubes and FiniteLaplace passed run47271034874; their exact receipts

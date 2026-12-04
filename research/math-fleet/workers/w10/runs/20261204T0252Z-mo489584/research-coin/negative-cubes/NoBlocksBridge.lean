@@ -54,7 +54,8 @@ theorem avoids_equal_blocks_of_no_low_progression {S : Set ℕ} (hu : UniqueSSR 
     have hpos : (K ∪ J).Nonempty := ⟨a, Finset.mem_union.mpr (Or.inl ha)⟩
     have h := hlow (K ∪ J) (Finset.union_subset hsub hJ) hpos
     rw [Finset.sum_union hdis, hsum] at h
-    convert h using 1 <;> omega
+    convert h using 1
+    omega
   have hall (t : ℕ) : ∀ J ⊆ E, Low S q ((v+d-b+t*d)+(∑ a ∈ J, a)) := by
     induction t with
     | zero => simpa using hfirst

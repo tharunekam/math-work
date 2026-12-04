@@ -427,18 +427,21 @@ private theorem exists_covering_blocks (F : Finset (Finset ℕ))
         exact hit ⟨x, Finset.mem_biUnion.mpr ⟨A, hA, hxA⟩, hxJ⟩
       refine ⟨insert J G, Finset.insert_subset_insert J hG, ?_, ?_⟩
       · intro A hA B hB hne
-        rcases Finset.mem_insert.mp hA with rfl | hA
-        · rcases Finset.mem_insert.mp hB with rfl | hB
-          · exact False.elim (hne rfl)
-          · exact hdis B hB
-        · rcases Finset.mem_insert.mp hB with rfl | hB
-          · exact (hdis A hA).symm
-          · exact hsep A hA B hB hne
+        rcases Finset.mem_insert.mp hA with hAJ | hAG
+        · subst A
+          rcases Finset.mem_insert.mp hB with hBJ | hBG
+          · exact False.elim (hne hBJ.symm)
+          · exact hdis B hBG
+        · rcases Finset.mem_insert.mp hB with hBJ | hBG
+          · subst B
+            exact (hdis A hAG).symm
+          · exact hsep A hAG B hBG hne
       · intro A hA
-        rcases Finset.mem_insert.mp hA with rfl | hA
-        · obtain ⟨x, hx⟩ := hn J (Finset.mem_insert_self _ _)
+        rcases Finset.mem_insert.mp hA with hAJ | hAF
+        · subst A
+          obtain ⟨x, hx⟩ := hn J (Finset.mem_insert_self _ _)
           exact ⟨x, Finset.mem_biUnion.mpr ⟨J, Finset.mem_insert_self _ _, hx⟩, hx⟩
-        · obtain ⟨x, hx, hxA⟩ := hcover A hA
+        · obtain ⟨x, hx, hxA⟩ := hcover A hAF
           obtain ⟨B, hB, hxB⟩ := Finset.mem_biUnion.mp hx
           exact ⟨x, Finset.mem_biUnion.mpr ⟨B, Finset.mem_insert_of_mem hB, hxB⟩, hxA⟩
 
@@ -573,7 +576,8 @@ theorem avoids_equal_blocks_of_no_low_progression {S : Set ℕ} (hu : UniqueSSR 
     have hpos : (K ∪ J).Nonempty := ⟨a, Finset.mem_union.mpr (Or.inl ha)⟩
     have h := hlow (K ∪ J) (Finset.union_subset hsub hJ) hpos
     rw [Finset.sum_union hdis, hsum] at h
-    convert h using 1 <;> omega
+    convert h using 1
+    omega
   have hall (t : ℕ) : ∀ J ⊆ E, Low S q ((v+d-b+t*d)+(∑ a ∈ J, a)) := by
     induction t with
     | zero => simpa using hfirst
@@ -662,7 +666,8 @@ theorem protected_shadow_mem_pathLayer (initial : Finset ℕ) (next : ℕ → Fi
       refine ⟨(value (J.erase s), (J.erase s).erase i), hrec, Finset.mem_image.mpr ?_⟩
       refine ⟨s, hnext, ?_⟩
       change (value (J.erase s)+s, insert s ((J.erase s).erase i)) = (value J, J.erase i)
-      rw [← hvalue, Finset.erase_comm, Finset.insert_erase hs]
+      have heq : (J.erase s).erase i = (J.erase i).erase s := Finset.erase_right_comm
+      rw [← hvalue, heq, Finset.insert_erase hs]
     · have heq : J = {i} := by
         apply Finset.ext
         intro s
@@ -724,7 +729,7 @@ theorem choose_le_paths_of_tagged_cubes {τ α W : Type*} [DecidableEq α]
     obtain ⟨h1, h2⟩ := tagged_set_injective tag (Finset.card_pos.mp hpos) h
     exact Prod.ext h1 h2
   have hcard : F.card = C.card := Finset.card_image_of_injOn hi
-  have hF : Set.Sized k ↑F := by
+  have hF : (F : Set (Finset (Fin n))).Sized k := by
     intro J hJ
     obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hJ
     simpa [encode] using hsize c hc
@@ -841,3 +846,312 @@ end OMA.CoinCube489584
 
 #check OMA.CoinCube489584.nat_pow_le_factorial_mul_paths
 #print axioms OMA.CoinCube489584.nat_pow_le_factorial_mul_paths
+
+/- Append after FiniteCountCore.lean. All amounts below use original units. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+/-- An all-pure cube of low nonempty shifts cannot contain the forbidden
+number of equal blocks, using just the zero-residue no-progression profile. -/
+theorem avoids_of_pure_shifted_cube {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hmin : ∀ n T, IsRep S n T → (R n).card ≤ T.card)
+    (p H q v b : ℕ) (hq : q < H) (hv : p ∣ v) (hb : p ∣ b)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hpure : ∀ s ∈ E, p ∣ s)
+    (hbound : ∀ s ∈ E, b ≤ v+s)
+    (hlow : ∀ J ⊆ E, J.Nonempty → Low S q ((v+(∑ a ∈ J, a))-b)) :
+    AvoidsEqualBlocks E (q+2) := by
+  apply avoids_equal_blocks_of_no_low_progression hu hp q v b E hE hbound hlow
+  intro J hJ hn hall
+  obtain ⟨s, hs⟩ := hn
+  have hspos := hp s (hE s (hJ hs))
+  have he := Finset.sum_erase_add J (fun a : ℕ => a) hs
+  have hsumdiv : p ∣ ∑ a ∈ J, a := Finset.dvd_sum (fun a ha => hpure a (hJ ha))
+  obtain ⟨t, ht⟩ := hsumdiv
+  obtain ⟨u, hu'⟩ := hv
+  obtain ⟨w, hw⟩ := hb
+  have hstep : 0 < t := by
+    by_contra hnot
+    have hz : t = 0 := by omega
+    rw [hz, Nat.mul_zero] at ht
+    omega
+  apply hprof (u+t-w) t hstep
+  intro j
+  obtain ⟨M,hM,hc⟩ := hall j
+  have hr := (hmin _ M hM).trans hc
+  have heq : (v+(∑ a ∈ J, a))-b+j*(∑ a ∈ J, a) = p*((u+t-w)+j*t) := by
+    rw [hu', hw, ht, Nat.mul_add, Nat.mul_sub, Nat.mul_add]
+    ring
+  rw [heq] at hr
+  exact hr.trans_lt hq
+
+/-- Integer bound for original pure coins whose positive shift remains at or
+below a prescribed submaximal rank. -/
+theorem pure_positive_bad_link_power {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsRep S n (R n) ∧ ∀ T, IsRep S n T → (R n).card ≤ T.card)
+    (p H q v l X : ℕ) (hq : q < H) (hv : p ∣ v) (hrank : q ≤ (R v).card)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hpure : ∀ s ∈ E, p ∣ s)
+    (hX : ∀ s ∈ E, s ≤ X) (hlow : ∀ s ∈ E, (R (v+s)).card ≤ q) :
+    (E.card+1-l)^l ≤ l.factorial * ((l*X+1) * (l.factorial * (q+2-1)^l)) := by
+  apply pow_card_sub_le_of_avoids_eq_blocks E (q+2) l X _ hX
+  apply avoids_of_pure_shifted_cube hu hp R (fun n => (hR n).2) p H q v 0 hq hv (dvd_zero _)
+    hprof E hE hpure (fun _ _ => Nat.zero_le _)
+  have h := low_positive_cube_of_low_singletons hu hp v q (fun T hT => hrank.trans ((hR v).2 T hT))
+    E hE (fun s hs => ⟨R _, (hR _).1, hlow s hs⟩)
+  simpa only [Nat.sub_zero] using h
+
+/-- The same integer bound at a genuinely negative offset. The singleton
+amount may equal zero, exactly as in signed subset closure. -/
+theorem pure_negative_bad_link_power {S : Set ℕ} (hu : UniqueSSR S)
+    (hp : ∀ s ∈ S, 0 < s) (R : ℕ → Multiset ℕ)
+    (hR : ∀ n, IsRep S n (R n) ∧ ∀ T, IsRep S n T → (R n).card ≤ T.card)
+    (p H q b l X : ℕ) (hq : q < H) (hb : 0 < b) (hbdiv : p ∣ b)
+    (hprof : ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H)
+    (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hpure : ∀ s ∈ E, p ∣ s)
+    (hX : ∀ s ∈ E, s ≤ X) (hlow : ∀ s ∈ E, b ≤ s ∧ (R (s-b)).card ≤ q) :
+    (E.card+1-l)^l ≤ l.factorial * ((l*X+1) * (l.factorial * (q+2-1)^l)) := by
+  apply pow_card_sub_le_of_avoids_eq_blocks E (q+2) l X _ hX
+  apply avoids_of_pure_shifted_cube hu hp R (fun n => (hR n).2) p H q 0 b hq (dvd_zero _) hbdiv
+    hprof E hE hpure (fun s hs => by simpa using (hlow s hs).1)
+  have h := low_signed_cube_of_low_singletons hu b q hb E hE
+    (fun s hs => ⟨(hlow s hs).1, R _, (hR _).1, (hlow s hs).2⟩)
+  simpa only [Nat.zero_add] using h
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.avoids_of_pure_shifted_cube
+#print axioms OMA.CoinCube489584.avoids_of_pure_shifted_cube
+#check OMA.CoinCube489584.pure_positive_bad_link_power
+#print axioms OMA.CoinCube489584.pure_positive_bad_link_power
+#check OMA.CoinCube489584.pure_negative_bad_link_power
+#print axioms OMA.CoinCube489584.pure_negative_bad_link_power
+
+namespace OMA.CoinCube489584
+
+/-- Choose one uniform cube for each rich negative offset. Its top and its
+labels recover the magnitude of the offset as `sum(labels) - top`. -/
+theorem exists_uniform_cubes_of_rich_offsets (offsets : Finset ℕ) (partners : ℕ → Finset ℕ)
+    (k : ℕ) (hk : 1 ≤ k) (hrich : ∀ b ∈ offsets, k ≤ (partners b).card)
+    (hpositive : ∀ b ∈ offsets, ∀ s ∈ partners b, b < s) :
+    ∃ C : Finset (ℕ × Finset ℕ), C.card = offsets.card ∧
+      ∀ c ∈ C, let b := (∑ a ∈ c.2, a)-c.1
+        b ∈ offsets ∧ c.2 ⊆ partners b ∧ c.2.card = k ∧ c.1 = (∑ a ∈ c.2, a)-b := by
+  classical
+  have hchoose (b : ↥offsets) : ∃ A ⊆ partners b, A.card = k :=
+    Finset.exists_subset_card_eq (hrich b b.property)
+  choose chosen hsub hcard using hchoose
+  let encode (b : ↥offsets) : ℕ × Finset ℕ := ((∑ a ∈ chosen b, a)-(b : ℕ), chosen b)
+  let debit (c : ℕ × Finset ℕ) : ℕ := (∑ a ∈ c.2, a)-c.1
+  have hdecode (b : ↥offsets) : debit (encode b) = (b : ℕ) := by
+    obtain ⟨a, ha⟩ := Finset.card_pos.mp (show 0 < (chosen b).card by rw [hcard b]; omega)
+    have hlt := hpositive b b.property a (hsub b ha)
+    have he := Finset.sum_erase_add (chosen b) (fun x : ℕ => x) ha
+    change (∑ a ∈ chosen b, a) - ((∑ a ∈ chosen b, a)-(b : ℕ)) = (b : ℕ)
+    omega
+  have hinj : Set.InjOn encode ↑offsets.attach := by
+    intro b _ b' _ h
+    apply Subtype.ext
+    exact (hdecode b).symm.trans ((congrArg debit h).trans (hdecode b'))
+  refine ⟨offsets.attach.image encode, ?_, ?_⟩
+  · rw [Finset.card_image_of_injOn hinj, Finset.card_attach]
+  · intro c hc
+    obtain ⟨b, _, rfl⟩ := Finset.mem_image.mp hc
+    change debit (encode b) ∈ offsets ∧ chosen b ⊆ partners (debit (encode b)) ∧
+      (chosen b).card = k ∧ (encode b).1 = (∑ a ∈ chosen b, a)-debit (encode b)
+    rw [hdecode b]
+    exact ⟨b.property,hsub b,hcard b,rfl⟩
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.exists_uniform_cubes_of_rich_offsets
+#print axioms OMA.CoinCube489584.exists_uniform_cubes_of_rich_offsets
+
+/- Append after the assembled finite count core. -/
+namespace OMA.CoinCube489584
+
+open OMA.S_mo_489584
+
+/-- The lower shadow at a specified protected label belongs to the counted
+layer. The successor rule is needed only on the actual nonempty subfaces. -/
+theorem actual_protected_shadow_mem {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧
+      ∀ T : Multiset ℕ, IsRep S n T → (R n).card ≤ T.card)
+    (initial : Finset ℕ) (next : ℕ → Finset ℕ) (E : Finset ℕ) (b q i : ℕ)
+    (hb : 0 < b) (hi : i ∈ E)
+    (hdata : ∀ s ∈ E, s ∈ S ∧ b < s ∧ (R (s-b)).card = q ∧ s-b ∈ initial)
+    (hallow : ∀ J ⊆ E, J.Nonempty → (R ((∑ x ∈ J, x)-b)).card ≤ q →
+      ∀ s ∈ E, (R (((∑ x ∈ J, x)-b)+s)).card ≤ (R ((∑ x ∈ J, x)-b)).card →
+        s ∈ next ((∑ x ∈ J, x)-b)) :
+    ((∑ x ∈ E, x)-b, E.erase i) ∈ pathLayer initial next (E.card-1) := by
+  classical
+  have hlow := low_signed_cube_of_low_singletons hu b q hb E (fun s hs => (hdata s hs).1)
+    (fun s hs => ⟨(hdata s hs).2.1.le, R _, (hR _).1, (hdata s hs).2.2.1.le⟩)
+  have hcap (J : Finset ℕ) (hJ : J ⊆ E) (hn : J.Nonempty) :
+      (R ((∑ a ∈ J, a)-b)).card ≤ q := by
+    obtain ⟨T,hT,hc⟩ := hlow J hJ hn
+    exact ((hR _).2 T hT).trans hc
+  apply protected_shadow_mem_pathLayer initial next (fun J => (∑ a ∈ J, a)-b) E i hi
+  · simpa using (hdata i hi).2.2.2
+  · intro J hJ hiJ hn
+    obtain ⟨s, hs, hcmp⟩ := exists_protected_deletion hu R hR b q i (hdata i hi).2.1.le J hiJ hn
+      (fun a ha => (hdata a (hJ ha)).1) (fun a ha => hb.trans (hdata a (hJ ha)).2.1)
+      (hdata i hi).2.2.1 (hcap J hJ ⟨i,hiJ⟩)
+    obtain ⟨hsi, hsJ⟩ := Finset.mem_erase.mp hs
+    have hi' : i ∈ J.erase s := Finset.mem_erase.mpr ⟨Ne.symm hsi, hiJ⟩
+    have hsub : J.erase s ⊆ E := (Finset.erase_subset _ _).trans hJ
+    have hpos := (hdata i hi).2.1
+    have hsmall := Finset.sum_erase_add (J.erase s) (fun a : ℕ => a) hi'
+    have he := Finset.sum_erase_add J (fun a : ℕ => a) hsJ
+    have hval : (∑ a ∈ J, a)-b = ((∑ a ∈ J.erase s, a)-b)+s := by omega
+    refine ⟨s,hs,?_,hval⟩
+    apply hallow (J.erase s) hsub ⟨i,hi'⟩ (hcap (J.erase s) hsub ⟨i,hi'⟩) s (hJ hsJ)
+    rw [← hval]
+    exact hcmp
+
+/-- The finite endpoint of the negative-offset argument. The ground labels and
+all optimal ranks are genuine denominations and ranks in the original system.
+`debit c` is the magnitude of the negative offset of the cube `c`. -/
+theorem actual_negative_cube_count {S : Set ℕ} (hu : UniqueSSR S)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsRep S n (R n) ∧
+      ∀ V : Multiset ℕ, IsRep S n V → (R n).card ≤ V.card)
+    (initial : Finset ℕ) (next : ℕ → Finset ℕ) (L q k B T X : ℕ)
+    (C : Finset (ℕ × Finset ℕ)) (debit : ℕ × Finset ℕ → ℕ)
+    (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ (T+1)*(X+1))
+    (hT : ∀ c ∈ C, c.1 ≤ T) (hX : ∀ c ∈ C, ∀ s ∈ c.2, s ≤ X)
+    (hsize : ∀ c ∈ C, c.2.card = k) (hrich : B^k ≤ C.card)
+    (hnext : ∀ y, (next y).card ≤ L)
+    (hbase : ∀ c ∈ C, 0 < debit c ∧ c.1 = (∑ a ∈ c.2, a)-debit c)
+    (hdata : ∀ c ∈ C, ∀ s ∈ c.2,
+      s ∈ S ∧ debit c < s ∧ (R (s-debit c)).card = q ∧ s-debit c ∈ initial)
+    (hallow : ∀ c ∈ C, ∀ J ⊆ c.2, J.Nonempty → (R ((∑ x ∈ J, x)-debit c)).card ≤ q →
+      ∀ s ∈ c.2, (R (((∑ x ∈ J, x)-debit c)+s)).card ≤ (R ((∑ x ∈ J, x)-debit c)).card →
+        s ∈ next ((∑ x ∈ J, x)-debit c)) :
+    (B+1-(k-1))^(k-1) ≤ (k-1).factorial * (initial.card * L^(k-1)) := by
+  let P := pathLayer initial next (k-1)
+  have hw (c : ℕ × Finset ℕ) (hc : c ∈ C) (s : ℕ) (hs : s ∈ c.2) :
+      ∃ w ∈ P, (Prod.fst w) = c.1 ∧ (Prod.snd w) = c.2.erase s := by
+    have hmem := actual_protected_shadow_mem hu R hR initial next c.2 (debit c) q s
+      (hbase c hc).1 hs (hdata c hc) (hallow c hc)
+    rw [← (hbase c hc).2, hsize c hc] at hmem
+    exact ⟨(c.1,c.2.erase s), hmem, rfl, rfl⟩
+  have hshadow := nat_pow_le_factorial_mul_paths C P Prod.fst Prod.snd hk hkB hBn hT hX
+    hsize hrich hw
+  exact hshadow.trans (Nat.mul_le_mul_left _ (card_pathLayer_le initial next L hnext (k-1)))
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.actual_protected_shadow_mem
+#print axioms OMA.CoinCube489584.actual_protected_shadow_mem
+#check OMA.CoinCube489584.actual_negative_cube_count
+#print axioms OMA.CoinCube489584.actual_negative_cube_count
+
+namespace OMA.CoinCube489584
+
+/-- Taking an integer upper root absorbs a fixed coefficient without real
+powers. This is enough when the argument is taken along perfect powers. -/
+theorem card_le_of_shifted_power_bound (m l C Y : ℕ) (hl : 0 < l)
+    (h : (m+1-l)^l ≤ C * Y^l) : m ≤ l+C*Y := by
+  have hcoeff := Nat.le_self_pow (by omega : l ≠ 0) C
+  have hpow : (m+1-l)^l ≤ (C*Y)^l := by
+    rw [mul_pow]
+    exact h.trans (Nat.mul_le_mul_right _ hcoeff)
+  have hroot := (Nat.pow_le_pow_iff_left (by omega : l ≠ 0)).mp hpow
+  omega
+
+/-- The abstract equal-block estimate becomes linear in a chosen upper l-th
+root of the denomination cutoff. -/
+theorem card_le_of_fiber_power (m k l X Y : ℕ) (hl : 0 < l) (hY : 0 < Y) (hX : X ≤ Y^l)
+    (h : (m+1-l)^l ≤ l.factorial * ((l*X+1) * (l.factorial * (k-1)^l))) :
+    m ≤ l + (l.factorial * ((l+1) * (l.factorial*(k-1)^l))) * Y := by
+  apply card_le_of_shifted_power_bound _ _ _ _ hl
+  have hp := Nat.pow_pos hY (n := l)
+  have hx := Nat.mul_le_mul_left l hX
+  have ha : l*X+1 ≤ (l+1)*Y^l := by rw [Nat.succ_mul]; omega
+  calc
+    _ ≤ l.factorial * ((l*X+1) * (l.factorial*(k-1)^l)) := h
+    _ ≤ l.factorial * (((l+1)*Y^l) * (l.factorial*(k-1)^l)) :=
+      Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ ha)
+    _ = _ := by ring
+
+private theorem absorb_strict_power (z C a b : ℕ) (hc : C < z) (hab : a < b) :
+    C*z^a < z^b := by
+  have hz : 0 < z := by omega
+  calc
+    C*z^a < z*z^a := Nat.mul_lt_mul_of_pos_right hc (Nat.pow_pos hz)
+    _ = z^(a+1) := by rw [pow_succ, Nat.mul_comm]
+    _ ≤ z^b := Nat.pow_le_pow_right hz (by omega)
+
+/-- A natural power scale that leaves a strictly positive exponent margin for
+both uses of the finite shadow bound. Here `H=q+1`, `k=q+2`. -/
+theorem integer_scale_exponent_gaps (q l : ℕ) :
+    let H := q+1
+    let e := H^2+H+1
+    let D := H*e
+    H*D < l →
+      (H^2*l)*(q+2)+D < D*l ∧ (e*l*q)+D*H < (H^2*l)*H := by
+  dsimp only
+  intro hl
+  let H := q+1
+  let e := H^2+H+1
+  let D := H*e
+  change H*D < l at hl
+  change (H^2*l)*(q+2)+D < D*l ∧ (e*l*q)+D*H < (H^2*l)*H
+  have he1 : D*l = (H^2*l)*(q+2)+H*l := by dsimp [D,e,H]; ring
+  have he2 : (H^2*l)*H = (e*l*q)+l := by dsimp [e,H]; ring
+  have hdl : H*D = q*D+D := by dsimp [H]; ring
+  have hhl : H*l = q*l+l := by dsimp [H]; ring
+  have hc := Nat.mul_comm D H
+  omega
+
+/-- All constants and powers in this final comparison are natural numbers.
+The premise `hshadow` is supplied by the actual protected-cube count. -/
+theorem false_of_integer_cube_bounds
+    (q z startExp linkExp binExp richExp I L N CI CL CR : ℕ)
+    (hgap₁ : binExp*(q+2)+linkExp < richExp)
+    (hgap₂ : startExp+linkExp*(q+1) < binExp*(q+1))
+    (hscale : 2*(q+1) ≤ z^binExp)
+    (hc₁ : CR*CL < z) (hc₂ : 2^(q+1)*(q+1).factorial*CI*CL^(q+1) < z)
+    (hI : I ≤ CI*z^startExp) (hL : L ≤ CL*z^linkExp) (hN : z^richExp ≤ CR*(N*L))
+    (hshadow : (z^binExp)^(q+2) ≤ N →
+      (z^binExp+1-(q+1))^(q+1) ≤ (q+1).factorial * (I*L^(q+1))) : False := by
+  have hm : (z^binExp)^(q+2) ≤ N := by
+    by_contra hnot
+    have hle : N ≤ (z^binExp)^(q+2) := by omega
+    have hh : z^richExp < z^richExp := calc
+      z^richExp ≤ CR*(N*L) := hN
+      _ ≤ CR*((z^binExp)^(q+2)*(CL*z^linkExp)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul hle hL)
+      _ = (CR*CL) * z^(binExp*(q+2)+linkExp) := by rw [pow_add, pow_mul]; ring
+      _ < z^richExp := absorb_strict_power _ _ _ _ hc₁ hgap₁
+    exact (Nat.lt_irrefl _) hh
+  have hB : z^binExp ≤ 2*(z^binExp+1-(q+1)) := by omega
+  have hs := hshadow hm
+  have hpow : (z^binExp)^(q+1) ≤ 2^(q+1)*(z^binExp+1-(q+1))^(q+1) := by
+    rw [← mul_pow]
+    exact Nat.pow_le_pow_left hB _
+  have hI' : I*L^(q+1) ≤ (CI*z^startExp)*(CL*z^linkExp)^(q+1) :=
+    Nat.mul_le_mul hI (Nat.pow_le_pow_left hL _)
+  have hh : z^(binExp*(q+1)) < z^(binExp*(q+1)) := calc
+    z^(binExp*(q+1)) = (z^binExp)^(q+1) := pow_mul _ _ _
+    _ ≤ 2^(q+1)*(z^binExp+1-(q+1))^(q+1) := hpow
+    _ ≤ 2^(q+1)*((q+1).factorial*(I*L^(q+1))) := Nat.mul_le_mul_left _ hs
+    _ ≤ 2^(q+1)*((q+1).factorial*((CI*z^startExp)*(CL*z^linkExp)^(q+1))) :=
+      Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hI')
+    _ = (2^(q+1)*(q+1).factorial*CI*CL^(q+1)) * z^(startExp+linkExp*(q+1)) := by
+      rw [mul_pow, pow_add, pow_mul]; ring
+    _ < z^(binExp*(q+1)) := absorb_strict_power _ _ _ _ hc₂ hgap₂
+  exact (Nat.lt_irrefl _) hh
+
+end OMA.CoinCube489584
+
+#check OMA.CoinCube489584.card_le_of_shifted_power_bound
+#print axioms OMA.CoinCube489584.card_le_of_shifted_power_bound
+#check OMA.CoinCube489584.card_le_of_fiber_power
+#print axioms OMA.CoinCube489584.card_le_of_fiber_power
+#check OMA.CoinCube489584.integer_scale_exponent_gaps
+#print axioms OMA.CoinCube489584.integer_scale_exponent_gaps
+#check OMA.CoinCube489584.false_of_integer_cube_bounds
+#print axioms OMA.CoinCube489584.false_of_integer_cube_bounds

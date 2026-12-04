@@ -694,7 +694,7 @@ private theorem positive_gap_on_segment (g : ℕ → ℝ) (hn : ∀ n, 0 ≤ g n
     · refine ⟨min e (g (m+1)), lt_min he (lt_of_le_of_ne (hn _) (Ne.symm hz)), ?_⟩
       intro n hn'
       by_cases h : n = m+1
-      · exact Or.inr (by simpa [h] using min_le_right e (g (m+1)))
+      · exact Or.inr (by rw [h]; exact min_le_right _ _)
       · exact (hg n (by omega)).imp_right (fun h' => (min_le_left _ _).trans h')
 
 private theorem sum_le_card_mul (T : Multiset ℕ) (K : ℕ)
@@ -776,7 +776,7 @@ theorem eventually_coins_in_kernel (D : AdditiveDistance) (S : Set ℕ)
       intro hsmall
       have hm : L ≤ h := Nat.find_min' hcover hsmall
       omega
-    push_neg at hnot
+    push Not at hnot
     obtain ⟨x, hx⟩ := hnot
     have hno (T : Multiset ℕ) (hT : Supported S T) (hc : T.card < h+1) :
         D.dist x T.sum ≠ 0 := fun hd => hx ⟨T, hT, by omega, hd⟩
@@ -1219,7 +1219,8 @@ theorem height_at_least_two_of_unbounded_gaps {S : Set ℕ}
     simpa using hh
   have hlt : a < p*n := by omega
   have hle : p*n ≤ a+p*(A+1) := by omega
-  have hcard := hA n (by dsimp [n]; omega)
+  have hnA : A ≤ n := (Nat.le_add_left A (a/p)).trans (Nat.le_succ _)
+  have hcard := hA n hnA
   have hpos : 0 < (R (p*n)).sum := by rw [(hR _).1.2]; omega
   have hmem := low_payment_mem hpos (by omega : (R (p*n)).card ≤ 1)
   have hcoin := (hR (p*n)).1.1 _ hmem
@@ -1237,7 +1238,7 @@ open scoped Topology
 
 namespace OMA.CoinCesaro489584
 
-def average (a : ℕ → ℝ) (N : ℕ) : ℝ :=
+noncomputable def average (a : ℕ → ℝ) (N : ℕ) : ℝ :=
   (∑ n ∈ Finset.range N, a n) / (N : ℝ)
 
 theorem average_nonneg (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n) (N : ℕ) :
@@ -1262,10 +1263,21 @@ theorem average_shift_difference_le (a : ℕ → ℝ) (h : ℝ)
     |average (fun n => a (n+t)) N - average a N| ≤ (t : ℝ) * h / (N : ℝ) := by
   have hleft := Finset.sum_range_add a t N
   have hright := Finset.sum_range_add a N t
+  have hleftsum : (∑ n ∈ Finset.range N, a (t+n)) =
+      ∑ n ∈ Finset.range N, a (n+t) := by
+    apply Finset.sum_congr rfl
+    intro n _
+    rw [Nat.add_comm t n]
+  have hrightsum : (∑ n ∈ Finset.range t, a (N+n)) =
+      ∑ n ∈ Finset.range t, a (n+N) := by
+    apply Finset.sum_congr rfl
+    intro n _
+    rw [Nat.add_comm N n]
+  rw [Nat.add_comm t N, hleftsum] at hleft
+  rw [hrightsum] at hright
   have hid :
       (∑ n ∈ Finset.range N, a (n+t)) + (∑ n ∈ Finset.range t, a n) =
       (∑ n ∈ Finset.range N, a n) + (∑ n ∈ Finset.range t, a (n+N)) := by
-    simp only [Nat.add_comm t N, Nat.add_comm t, Nat.add_comm N] at hleft hright
     linarith
   have hzero : 0 ≤ ∑ n ∈ Finset.range t, a n :=
     Finset.sum_nonneg (fun n _ => (ha n).1)
@@ -1284,7 +1296,8 @@ theorem average_shift_difference_le (a : ℕ → ℝ) (h : ℝ)
     apply abs_le.mpr
     constructor <;> linarith
   unfold average
-  rw [← sub_div, abs_div, abs_of_nonneg (Nat.cast_nonneg N)]
+  rw [← sub_div, abs_div, show |(N : ℝ)| = (N : ℝ) from
+    abs_of_nonneg (Nat.cast_nonneg N)]
   exact div_le_div_of_nonneg_right hb (Nat.cast_nonneg N)
 
 theorem average_shift_difference_tendsto_zero (a : ℕ → ℝ) (h : ℝ)
@@ -1293,14 +1306,14 @@ theorem average_shift_difference_tendsto_zero (a : ℕ → ℝ) (h : ℝ)
   have hi : Tendsto (fun N : ℕ => (N : ℝ)⁻¹) atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
   have hb : Tendsto (fun N : ℕ => (t : ℝ) * h / (N : ℝ)) atTop (𝓝 0) := by
-    simpa [div_eq_mul] using (tendsto_const_nhds.mul hi :
+    simpa [div_eq_mul_inv] using (tendsto_const_nhds.mul hi :
       Tendsto (fun N : ℕ => ((t : ℝ) * h) * (N : ℝ)⁻¹) atTop (𝓝 (((t : ℝ) * h) * 0)))
   have hz := squeeze_zero
     (fun N => abs_nonneg (average (fun n => a (n+t)) N - average a N))
     (fun N => average_shift_difference_le a h ha N t) hb
   exact tendsto_zero_iff_norm_tendsto_zero.mpr (by simpa [Real.norm_eq_abs] using hz)
 
-def averagedDistance (f : ℕ → ℝ) (N i j : ℕ) : ℝ :=
+noncomputable def averagedDistance (f : ℕ → ℝ) (N i j : ℕ) : ℝ :=
   average (fun n => |f (n+i) - f (n+j)|) N
 
 private theorem abs_difference_bounds (f : ℕ → ℝ) (h : ℝ)
@@ -1522,7 +1535,7 @@ private theorem finite_occupancy_bound (R : ℕ → Multiset ℕ) (K : ℕ)
   classical
   by_cases hz : N = 0
   · subst N
-    simp [average] <;> positivity
+    simp [average]
   have hp : 0 < (N:ℝ) := by exact_mod_cast (Nat.pos_of_ne_zero hz)
   have htotal : (∑ n ∈ Finset.range N, ∑ s ∈ T, occupancy R s n) ≤ (N:ℝ)*K := by
     calc
@@ -1593,3 +1606,99 @@ end OMA.CoinCesaroBudget489584
 #print axioms OMA.CoinCesaroBudget489584.absolute_rank_change
 #print axioms OMA.CoinCesaroBudget489584.finite_distance_budget
 #print axioms OMA.CoinCesaroBudget489584.denomination_distance_tends_to_zero
+
+/- Append to ProfileCore. The subsequence and the translation distance are
+constructed from the actual integer shortest-payment lengths. -/
+namespace OMA.CoinProfileFromPayments489584
+
+open Filter Topology OMA.S_mo_489584 OMA.CoinMaximum489584
+open OMA.CoinFiniteKernel489584 OMA.CoinPeriodProfile489584
+open OMA.CoinProfileAssembly489584 OMA.CoinProfileEndpoints489584
+open OMA.CoinCesaro489584 OMA.CoinCesaroBudget489584
+
+theorem rareFailures_of_zero_distance (f : ℕ → ℕ) (p : ℕ)
+    (φ : ℕ → ℕ) (hφ : StrictMono φ)
+    (hz : Tendsto (fun j => averagedDistance (fun n => (f n : ℝ)) (φ j) 0 p)
+      atTop (𝓝 0)) : RareFailures f p := by
+  apply rareFailures_of_small_sums
+  intro B hB
+  let a := fun j : ℕ =>
+    (∑ n ∈ Finset.range (φ j), |(f (n+p) : ℝ) - (f n : ℝ)|) / (φ j : ℝ)
+  have hzero : Tendsto a atTop (𝓝 0) := by
+    simpa only [a, averagedDistance, average, Nat.add_zero, abs_sub_comm] using hz
+  have hscaled : Tendsto (fun j => (2*(B:ℝ))*a j) atTop (𝓝 0) := by
+    simpa only [mul_zero] using hzero.const_mul (2*(B:ℝ))
+  have hlt : ∀ᶠ j in atTop, (2*(B:ℝ))*a j < 1 :=
+    (tendsto_order.1 hscaled).2 1 zero_lt_one
+  have hge : ∀ᶠ j in atTop, 2*B ≤ φ j :=
+    hφ.tendsto_atTop.eventually (eventually_ge_atTop (2*B))
+  obtain ⟨j, hj, hv⟩ := (hge.and hlt).exists
+  have hpos : 0 < (φ j : ℝ) := by exact_mod_cast (show 0 < φ j by omega)
+  have hfrac : ((2*(B:ℝ))*
+      (∑ n ∈ Finset.range (φ j), |(f (n+p):ℝ)-(f n:ℝ)|)) / (φ j:ℝ) < 1 := by
+    simpa only [a, mul_div_assoc] using hv
+  exact ⟨φ j, hj, by simpa only [one_mul] using (div_lt_iff₀ hpos).1 hfrac⟩
+
+/-- On the bounded-length branch, the original gap and uniqueness hypotheses
+produce the full period and lower-layer progression obstruction. -/
+theorem bounded_payments_profile {S : Set ℕ} (hu : UniqueSSR S)
+    (hgap : ∀ D : ℕ, ∃ a ∈ S, ∀ c ∈ S, a < c → a+D < c)
+    (R : ℕ → Multiset ℕ) (hR : ∀ n, IsShortest S n (R n))
+    (K : ℕ) (hK : ∀ n, (R n).card ≤ K) :
+    ∃ p H : ℕ, 0 < p ∧ 2 ≤ H ∧ (∃ A : ℕ, ∀ s ∈ S, A ≤ s → p ∣ s) ∧
+      (∃ A : ℕ, ∀ n ≥ A, (R (p*n)).card ≤ H) ∧
+      ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H := by
+  have hrank (n : ℕ) : 0 ≤ realRank R n ∧ realRank R n ≤ (K:ℝ) := by
+    unfold realRank
+    exact ⟨by positivity, by exact_mod_cast hK n⟩
+  obtain ⟨d, φ, hφ, hlim, hb⟩ := exists_distance_limits (realRank R) K hrank
+  obtain ⟨hrefl, hsymm, htriangle, hshift⟩ :=
+    distance_properties_of_limits (realRank R) K hrank d φ hφ hlim
+  let D : AdditiveDistance := {
+    dist := fun i j => d (i,j)
+    nonneg := fun i j => (hb i j).1
+    symm := hsymm
+    triangle := htriangle
+    shift := hshift }
+  have hrare (p : ℕ) (hp : D.dist 0 p = 0) :
+      RareFailures (fun n => (R n).card) p := by
+    change d (0,p) = 0 at hp
+    apply rareFailures_of_zero_distance _ p φ hφ
+    simpa only [realRank, hp] using hlim 0 p
+  have htail := denomination_distance_tends_to_zero hu R hR K hK d φ hφ hlim
+  have hinf := denominations_unbounded_of_bounded_payments R hR K hK
+  obtain ⟨p,H,hp,hdiv,⟨A,hA⟩,hprogress⟩ :=
+    zero_class_profile hu hinf R hR K hK D hrefl htail hrare
+  exact ⟨p,H,hp,height_at_least_two_of_unbounded_gaps hgap R hR p H A hp hA,
+    hdiv,⟨A,hA⟩,hprogress⟩
+
+/-- A direct source-level reduction, including the choice of the unique
+shortest payments at every amount and the exceptional zero amount. -/
+theorem binary_or_profile {S : Set ℕ} (hpos : ∀ a ∈ S, 0 < a)
+    (hg : ∀ a ∈ S, ∃ b ∈ S, a < b ∧ b ≤ 2*a)
+    (hgap : ∀ D : ℕ, ∃ a ∈ S, ∀ c ∈ S, a < c → a+D < c)
+    (hu : UniqueSSR S) :
+    S = Set.range (fun k : ℕ => 2^k) ∨
+    ∃ (R : ℕ → Multiset ℕ) (K p H : ℕ), (∀ n, IsShortest S n (R n)) ∧
+      (∀ n, (R n).card ≤ K) ∧ 0 < p ∧ 2 ≤ H ∧
+      (∃ A : ℕ, ∀ s ∈ S, A ≤ s → p ∣ s) ∧
+      (∃ A : ℕ, ∀ n ≥ A, (R (p*n)).card ≤ H) ∧
+      ∀ u t : ℕ, 0 < t → ¬∀ j : ℕ, (R (p*(u+j*t))).card < H := by
+  classical
+  have hex (n : ℕ) : ∃ M, IsShortest S n M := by
+    cases n with
+    | zero => exact ⟨0, by simp [IsShortest, IsRep]⟩
+    | succ n =>
+      obtain ⟨M, hm, hmin, _⟩ := hu (n+1) (by omega)
+      exact ⟨M, hm, hmin⟩
+  choose R hR using hex
+  rcases binary_or_bounded_shortest_lengths hpos hg hu R hR with hbinary | ⟨K,hK⟩
+  · exact Or.inl hbinary
+  · obtain ⟨p,H,hp,hH,hdiv,hbound,hprogress⟩ := bounded_payments_profile hu hgap R hR K hK
+    exact Or.inr ⟨R,K,p,H,hR,hK,hp,hH,hdiv,hbound,hprogress⟩
+
+end OMA.CoinProfileFromPayments489584
+
+#print axioms OMA.CoinProfileFromPayments489584.rareFailures_of_zero_distance
+#print axioms OMA.CoinProfileFromPayments489584.bounded_payments_profile
+#print axioms OMA.CoinProfileFromPayments489584.binary_or_profile

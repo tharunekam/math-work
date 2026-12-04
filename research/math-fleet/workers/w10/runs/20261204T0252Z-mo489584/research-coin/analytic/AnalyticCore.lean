@@ -154,7 +154,7 @@ noncomputable def orderedPrefix (D : Set ℕ) (H T : ℕ) : Finset (Fin H → �
 theorem mem_denomPrefix {D : Set ℕ} {T s : ℕ} :
     s ∈ denomPrefix D T ↔ s ∈ D ∧ s ≤ T := by
   classical
-  simp [denomPrefix, Nat.lt_succ_iff, and_comm]
+  simp [denomPrefix, and_comm]
 
 theorem mem_orderedPrefix {D : Set ℕ} {H T : ℕ} {w : Fin H → ℕ} :
     w ∈ orderedPrefix D H T ↔ (∀ i, w i ∈ D) ∧ ∑ i, w i ≤ T := by
@@ -304,7 +304,9 @@ private theorem exp_neg_sandwich {x : ℝ} (hx : 0 ≤ x) :
     exact one_div_le_one_div_of_le hpos (by linarith only [Real.add_one_le_exp x])
   constructor
   · calc
-      x / (1 + x) = 1 - 1 / (1 + x) := by field_simp
+      x / (1 + x) = 1 - 1 / (1 + x) := by
+        field_simp
+        ring
       _ ≤ _ := by linarith only [hre]
   · linarith only [Real.add_one_le_exp (-x)]
 
@@ -316,7 +318,7 @@ theorem tendsto_scale_exp_defect {j : ℝ} (hj : 0 < j) :
   have hlow : Tendsto (fun n : ℕ => j / (1 + j / ((n : ℝ) + 1))) atTop (𝓝 j) := by
     have hu : Tendsto (fun n : ℕ => 1 + j / ((n : ℝ) + 1)) atTop (𝓝 (1 + (0 : ℝ))) :=
       tendsto_const_nhds.add hx
-    simpa using (tendsto_const_nhds (x := j)).div hu (by norm_num)
+    simpa [Pi.div_def] using (tendsto_const_nhds (x := j)).div hu (by norm_num)
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le hlow tendsto_const_nhds
   · intro n
     have hw : 0 < (n : ℝ) + 1 := by positivity
@@ -353,7 +355,6 @@ theorem tendsto_exp_quadratic_power {j : ℝ} (hj : 0 < j) {h : ℕ} (hh : 0 < h
   push_cast
   have hw : (n : ℝ) + 1 ≠ 0 := by positivity
   field_simp
-  <;> ring
 
 private theorem geom_scale_identity (w r : ℝ) (hw : w ≠ 0) (hr : r < 1) (T : ℕ) :
     (1 / w) * (∑ n ∈ Finset.range T, r^(n+1)) =
@@ -364,7 +365,6 @@ private theorem geom_scale_identity (w r : ℝ) (hw : w ≠ 0) (hr : r < 1) (T :
     exact Finset.sum_congr rfl (fun i _ => mul_comm _ _)
   rw [hg, ← geom_sum_mul_neg r T]
   field_simp
-  <;> ring
 
 /-- The normalization used by Abel summation at both cutoffs W² and H W². -/
 theorem tendsto_scaled_geom_quadratic {j : ℝ} (hj : 0 < j) {h : ℕ} (hh : 0 < h) :
@@ -374,7 +374,7 @@ theorem tendsto_scaled_geom_quadratic {j : ℝ} (hj : 0 < j) {h : ℕ} (hh : 0 <
   have hx : Tendsto (fun n : ℕ => -(j / ((n : ℝ)+1))) atTop (𝓝 0) := by
     simpa [div_eq_mul_inv] using ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul j).neg
   have hr : Tendsto (fun n : ℕ => Real.exp (-(j / ((n : ℝ)+1)))) atTop (𝓝 1) := by
-    simpa using Real.continuous_exp.continuousAt.tendsto.comp hx
+    simpa [Function.comp_def] using Real.continuous_exp.continuousAt.tendsto.comp hx
   have hnum : Tendsto (fun n : ℕ => Real.exp (-(j / ((n : ℝ)+1))) *
       (1 - Real.exp (-(j / ((n : ℝ)+1)))^(h*(n+1)^2))) atTop (𝓝 (1*(1-0) : ℝ)) :=
     hr.mul (tendsto_const_nhds.sub (tendsto_exp_quadratic_power hj hh))
@@ -382,7 +382,7 @@ theorem tendsto_scaled_geom_quadratic {j : ℝ} (hj : 0 < j) {h : ℕ} (hh : 0 <
   have heq (n : ℕ) := geom_scale_identity ((n : ℝ)+1) (Real.exp (-(j / ((n : ℝ)+1))))
     (by positivity) (Real.exp_lt_one_iff.mpr (neg_neg_of_pos (div_pos hj (by positivity)))) (h*(n+1)^2)
   simp_rw [heq]
-  simpa using hquot
+  simpa [Pi.div_def] using hquot
 
 end OMA.CoinAnalytic489584
 

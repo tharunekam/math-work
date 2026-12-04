@@ -1,0 +1,693 @@
+﻿2026-12-04T05:15:28.1320821Z Current runner version: '2.338.2'
+2026-12-04T05:15:28.1348334Z ##[group]Runner Image Provisioner
+2026-12-04T05:15:28.1349316Z Hosted Compute Agent
+2026-12-04T05:15:28.1349985Z Version: 20261111.635
+2026-12-04T05:15:28.1350684Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T05:15:28.1351551Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T05:15:28.1352338Z Worker ID: {ce169a89-d970-46a7-a9e3-ce0ea45b5a62}
+2026-12-04T05:15:28.1353131Z Region: westcentralus
+2026-12-04T05:15:28.1353777Z Cloud: Azure
+2026-12-04T05:15:28.1354381Z ##[endgroup]
+2026-12-04T05:15:28.1356740Z ##[group]Operating System
+2026-12-04T05:15:28.1357434Z Ubuntu
+2026-12-04T05:15:28.1357993Z 24.04.5
+2026-12-04T05:15:28.1358629Z LTS
+2026-12-04T05:15:28.1359206Z ##[endgroup]
+2026-12-04T05:15:28.1359864Z ##[group]Runner Image
+2026-12-04T05:15:28.1360595Z Image: ubuntu-24.04
+2026-12-04T05:15:28.1361185Z Version: 20261129.29.1
+2026-12-04T05:15:28.1362698Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T05:15:28.1364303Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T05:15:28.1365394Z ##[endgroup]
+2026-12-04T05:15:28.1366948Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T05:15:28.1369519Z Contents: read
+2026-12-04T05:15:28.1370192Z Metadata: read
+2026-12-04T05:15:28.1370915Z ##[endgroup]
+2026-12-04T05:15:28.1373251Z Secret source: Actions
+2026-12-04T05:15:28.1374376Z Cache mode: write
+2026-12-04T05:15:28.1375195Z Prepare workflow directory
+2026-12-04T05:15:28.1817877Z Prepare all required actions
+2026-12-04T05:15:28.1891816Z Getting action download info
+2026-12-04T05:15:28.4964727Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T05:15:28.6406377Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T05:15:28.9095335Z Complete job name: verify
+2026-12-04T05:15:28.9851131Z ##[group]Run mkdir -p results
+2026-12-04T05:15:28.9851804Z [36;1mmkdir -p results[0m
+2026-12-04T05:15:28.9901048Z shell: /usr/bin/bash -e {0}
+2026-12-04T05:15:28.9901813Z env:
+2026-12-04T05:15:28.9902479Z   ROOT_PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584
+2026-12-04T05:15:28.9903615Z   PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check
+2026-12-04T05:15:28.9904992Z   INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+2026-12-04T05:15:28.9906199Z ##[endgroup]
+2026-12-04T05:15:29.0281066Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T05:15:29.0281833Z with:
+2026-12-04T05:15:29.0282305Z   ref: bf385ff84d2c15ef8c7f42fc7708d3e339c53c72
+2026-12-04T05:15:29.0282893Z   path: evidence
+2026-12-04T05:15:29.0283361Z   persist-credentials: false
+2026-12-04T05:15:29.0283896Z   sparse-checkout-cone-mode: false
+2026-12-04T05:15:29.0285389Z   sparse-checkout: /research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/
+/research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+
+2026-12-04T05:15:29.0287122Z   repository: tharunekam/math-work
+2026-12-04T05:15:29.0291295Z   token: ***
+2026-12-04T05:15:29.0291739Z   ssh-strict: true
+2026-12-04T05:15:29.0292178Z   ssh-user: git
+2026-12-04T05:15:29.0292596Z   clean: true
+2026-12-04T05:15:29.0293008Z   fetch-depth: 1
+2026-12-04T05:15:29.0293443Z   fetch-tags: false
+2026-12-04T05:15:29.0293890Z   show-progress: true
+2026-12-04T05:15:29.0294378Z   lfs: false
+2026-12-04T05:15:29.0294802Z   submodules: false
+2026-12-04T05:15:29.0295263Z   set-safe-directory: true
+2026-12-04T05:15:29.0295776Z   allow-unsafe-pr-checkout: false
+2026-12-04T05:15:29.0296456Z env:
+2026-12-04T05:15:29.0297056Z   ROOT_PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584
+2026-12-04T05:15:29.0298069Z   PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check
+2026-12-04T05:15:29.0299698Z   INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+2026-12-04T05:15:29.0300731Z ##[endgroup]
+2026-12-04T05:15:29.2780084Z Syncing repository: tharunekam/math-work
+2026-12-04T05:15:29.2782186Z ##[group]Getting Git version info
+2026-12-04T05:15:29.2783110Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-04T05:15:29.2784724Z [command]/usr/bin/git version
+2026-12-04T05:15:29.2848158Z git version 2.56.1
+2026-12-04T05:15:29.2868101Z ##[endgroup]
+2026-12-04T05:15:29.2882571Z Temporarily overriding HOME='/home/runner/work/_temp/fee98d5a-5ed6-442e-83b9-2e64dc1f1f8b' before making global git config changes
+2026-12-04T05:15:29.2888031Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T05:15:29.2889778Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T05:15:29.2939300Z ##[group]Initializing the repository
+2026-12-04T05:15:29.2945035Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-04T05:15:29.3044852Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T05:15:29.3046177Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T05:15:29.3047166Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T05:15:29.3047911Z hint: call:
+2026-12-04T05:15:29.3048330Z hint:
+2026-12-04T05:15:29.3048890Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T05:15:29.3049516Z hint:
+2026-12-04T05:15:29.3050103Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T05:15:29.3051455Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T05:15:29.3052296Z hint:
+2026-12-04T05:15:29.3052731Z hint: 	git branch -m <name>
+2026-12-04T05:15:29.3053497Z hint:
+2026-12-04T05:15:29.3054505Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T05:15:29.3056415Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-04T05:15:29.3063959Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-04T05:15:29.3114309Z ##[endgroup]
+2026-12-04T05:15:29.3115488Z ##[group]Disabling automatic garbage collection
+2026-12-04T05:15:29.3119261Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T05:15:29.3154413Z ##[endgroup]
+2026-12-04T05:15:29.3155889Z ##[group]Setting up auth
+2026-12-04T05:15:29.3161824Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T05:15:29.3200504Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T05:15:29.3562301Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T05:15:29.3599841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T05:15:29.3869148Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T05:15:29.3907832Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T05:15:29.4159425Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T05:15:29.4203724Z ##[endgroup]
+2026-12-04T05:15:29.4204584Z ##[group]Fetching the repository
+2026-12-04T05:15:29.4215236Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin bf385ff84d2c15ef8c7f42fc7708d3e339c53c72
+2026-12-04T05:15:29.8605523Z From https://github.com/tharunekam/math-work
+2026-12-04T05:15:29.8607453Z  * branch            bf385ff84d2c15ef8c7f42fc7708d3e339c53c72 -> FETCH_HEAD
+2026-12-04T05:15:29.8611302Z ##[endgroup]
+2026-12-04T05:15:29.8612485Z ##[group]Determining the checkout info
+2026-12-04T05:15:29.8614184Z ##[endgroup]
+2026-12-04T05:15:29.8615362Z ##[group]Setting up sparse checkout
+2026-12-04T05:15:29.8619947Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-04T05:15:29.8657407Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-04T05:15:29.8681740Z .git/info/sparse-checkout
+2026-12-04T05:15:29.8697964Z ##[endgroup]
+2026-12-04T05:15:29.8702311Z ##[group]Checking out the ref
+2026-12-04T05:15:29.8703881Z [command]/usr/bin/git checkout --progress --force bf385ff84d2c15ef8c7f42fc7708d3e339c53c72
+2026-12-04T05:15:30.4129106Z Note: switching to 'bf385ff84d2c15ef8c7f42fc7708d3e339c53c72'.
+2026-12-04T05:15:30.4129576Z 
+2026-12-04T05:15:30.4130578Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T05:15:30.4131445Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T05:15:30.4132235Z state without impacting any branches by switching back to a branch.
+2026-12-04T05:15:30.4132685Z 
+2026-12-04T05:15:30.4133337Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T05:15:30.4134020Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T05:15:30.4134324Z 
+2026-12-04T05:15:30.4134492Z   git switch -c <new-branch-name>
+2026-12-04T05:15:30.4134720Z 
+2026-12-04T05:15:30.4134975Z Or undo this operation with:
+2026-12-04T05:15:30.4135195Z 
+2026-12-04T05:15:30.4135334Z   git switch -
+2026-12-04T05:15:30.4135509Z 
+2026-12-04T05:15:30.4135831Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T05:15:30.4136508Z 
+2026-12-04T05:15:30.4137073Z HEAD is now at bf385ff w10: preserve two successful core receipts and check integrated proof components
+2026-12-04T05:15:30.4142746Z ##[endgroup]
+2026-12-04T05:15:30.4190113Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T05:15:30.4218062Z bf385ff84d2c15ef8c7f42fc7708d3e339c53c72
+2026-12-04T05:15:30.4228952Z ##[group]Removing auth
+2026-12-04T05:15:30.4233188Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T05:15:30.4268278Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T05:15:30.4532118Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T05:15:30.4559662Z http.https://github.com/.extraheader
+2026-12-04T05:15:30.4662940Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T05:15:30.4666500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T05:15:30.4878591Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T05:15:30.4911510Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T05:15:30.5165279Z ##[endgroup]
+2026-12-04T05:15:30.5390649Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T05:15:30.5391098Z with:
+2026-12-04T05:15:30.5391407Z   repository: google-deepmind/formal-conjectures
+2026-12-04T05:15:30.5391790Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T05:15:30.5392131Z   path: formal
+2026-12-04T05:15:30.5392410Z   persist-credentials: false
+2026-12-04T05:15:30.5395379Z   token: ***
+2026-12-04T05:15:30.5395650Z   ssh-strict: true
+2026-12-04T05:15:30.5396069Z   ssh-user: git
+2026-12-04T05:15:30.5396329Z   clean: true
+2026-12-04T05:15:30.5396839Z   sparse-checkout-cone-mode: true
+2026-12-04T05:15:30.5397159Z   fetch-depth: 1
+2026-12-04T05:15:30.5397424Z   fetch-tags: false
+2026-12-04T05:15:30.5397700Z   show-progress: true
+2026-12-04T05:15:30.5397983Z   lfs: false
+2026-12-04T05:15:30.5398235Z   submodules: false
+2026-12-04T05:15:30.5398508Z   set-safe-directory: true
+2026-12-04T05:15:30.5398823Z   allow-unsafe-pr-checkout: false
+2026-12-04T05:15:30.5399139Z env:
+2026-12-04T05:15:30.5399551Z   ROOT_PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584
+2026-12-04T05:15:30.5400167Z   PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check
+2026-12-04T05:15:30.5400961Z   INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+2026-12-04T05:15:30.5401574Z ##[endgroup]
+2026-12-04T05:15:30.6293854Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-04T05:15:30.6300529Z ##[group]Getting Git version info
+2026-12-04T05:15:30.6302209Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-04T05:15:30.6332841Z [command]/usr/bin/git version
+2026-12-04T05:15:30.6373210Z git version 2.56.1
+2026-12-04T05:15:30.6392782Z ##[endgroup]
+2026-12-04T05:15:30.6406469Z Temporarily overriding HOME='/home/runner/work/_temp/710f003d-ce9d-44f7-aa59-ee4d877420ca' before making global git config changes
+2026-12-04T05:15:30.6407499Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T05:15:30.6411592Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T05:15:30.6451210Z ##[group]Initializing the repository
+2026-12-04T05:15:30.6455216Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-04T05:15:30.6500251Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T05:15:30.6501242Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T05:15:30.6502197Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T05:15:30.6502856Z hint: call:
+2026-12-04T05:15:30.6503138Z hint:
+2026-12-04T05:15:30.6503475Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T05:15:30.6503857Z hint:
+2026-12-04T05:15:30.6504247Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T05:15:30.6504847Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T05:15:30.6505269Z hint:
+2026-12-04T05:15:30.6505529Z hint: 	git branch -m <name>
+2026-12-04T05:15:30.6505811Z hint:
+2026-12-04T05:15:30.6506605Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T05:15:30.6507243Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-04T05:15:30.6512978Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-04T05:15:30.6549035Z ##[endgroup]
+2026-12-04T05:15:30.6549717Z ##[group]Disabling automatic garbage collection
+2026-12-04T05:15:30.6553219Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T05:15:30.6588464Z ##[endgroup]
+2026-12-04T05:15:30.6588977Z ##[group]Setting up auth
+2026-12-04T05:15:30.6595318Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T05:15:30.6631573Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T05:15:30.6883943Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T05:15:30.6921141Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T05:15:30.7170695Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T05:15:30.7209854Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T05:15:30.7465183Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T05:15:30.7539167Z ##[endgroup]
+2026-12-04T05:15:30.7539886Z ##[group]Fetching the repository
+2026-12-04T05:15:30.7548409Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T05:15:31.4431859Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-04T05:15:31.4432860Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-04T05:15:31.4445231Z ##[endgroup]
+2026-12-04T05:15:31.4445663Z ##[group]Determining the checkout info
+2026-12-04T05:15:31.4446457Z ##[endgroup]
+2026-12-04T05:15:31.4448372Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T05:15:31.4498911Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T05:15:31.4530686Z ##[group]Checking out the ref
+2026-12-04T05:15:31.4544871Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T05:15:31.5991534Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-04T05:15:31.5992070Z 
+2026-12-04T05:15:31.5992473Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T05:15:31.5993250Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T05:15:31.5993976Z state without impacting any branches by switching back to a branch.
+2026-12-04T05:15:31.5994445Z 
+2026-12-04T05:15:31.5994768Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T05:15:31.5995418Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T05:15:31.5995787Z 
+2026-12-04T05:15:31.5996199Z   git switch -c <new-branch-name>
+2026-12-04T05:15:31.5996423Z 
+2026-12-04T05:15:31.5996543Z Or undo this operation with:
+2026-12-04T05:15:31.5996724Z 
+2026-12-04T05:15:31.5996829Z   git switch -
+2026-12-04T05:15:31.5996980Z 
+2026-12-04T05:15:31.5997202Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T05:15:31.5997509Z 
+2026-12-04T05:15:31.5997867Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-04T05:15:31.5999962Z ##[endgroup]
+2026-12-04T05:15:31.6046524Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T05:15:31.6073517Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T05:15:31.6083407Z ##[group]Removing auth
+2026-12-04T05:15:31.6087456Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T05:15:31.6120597Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T05:15:31.6376584Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T05:15:31.6402649Z http.https://github.com/.extraheader
+2026-12-04T05:15:31.6411610Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T05:15:31.6449121Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T05:15:31.6701625Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T05:15:31.6734749Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T05:15:31.6983998Z ##[endgroup]
+2026-12-04T05:15:31.7119400Z ##[group]Run set -euo pipefail
+2026-12-04T05:15:31.7119749Z [36;1mset -euo pipefail[0m
+2026-12-04T05:15:31.7120413Z [36;1mtest "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-04T05:15:31.7121251Z [36;1mprintf '%s  %s\n' 4120a9219803757261bf560de99bce1639d9e2897bd4a7db1ee62ef9d9a37600 "evidence/$PACKET/FROZEN_CHECK_INPUT.json" | sha256sum --check[0m
+2026-12-04T05:15:31.7122207Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check[0m
+2026-12-04T05:15:31.7123092Z [36;1mprintf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check[0m
+2026-12-04T05:15:31.7123782Z [36;1mtest "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-04T05:15:31.7124243Z [36;1mprintf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt[0m
+2026-12-04T05:15:31.7171418Z shell: /usr/bin/bash -e {0}
+2026-12-04T05:15:31.7171750Z env:
+2026-12-04T05:15:31.7172086Z   ROOT_PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584
+2026-12-04T05:15:31.7172680Z   PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check
+2026-12-04T05:15:31.7173446Z   INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+2026-12-04T05:15:31.7174019Z ##[endgroup]
+2026-12-04T05:15:31.7283804Z evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check/FROZEN_CHECK_INPUT.json: OK
+2026-12-04T05:15:31.7301882Z evidence/research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh: OK
+2026-12-04T05:15:31.7318844Z formal/lake-manifest.json: OK
+2026-12-04T05:15:31.7371561Z ##[group]Run set -euo pipefail
+2026-12-04T05:15:31.7371892Z [36;1mset -euo pipefail[0m
+2026-12-04T05:15:31.7372392Z [36;1mtimeout -k 15 300 bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none[0m
+2026-12-04T05:15:31.7372897Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-04T05:15:31.7373309Z [36;1mtimeout -k 15 600 elan toolchain install leanprover/lean4:v4.33.1[0m
+2026-12-04T05:15:31.7373785Z [36;1m(cd formal && lean --version) | tee results/lean-version.txt[0m
+2026-12-04T05:15:31.7374306Z [36;1mgrep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt[0m
+2026-12-04T05:15:31.7374872Z [36;1m(cd formal && timeout -k 20 1200 lake exe cache get) > results/cache.log 2>&1[0m
+2026-12-04T05:15:31.7375279Z [36;1mwhile read -r name rev; do[0m
+2026-12-04T05:15:31.7375657Z [36;1m  test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"[0m
+2026-12-04T05:15:31.7376514Z [36;1m  printf '%s\t%s\n' "$name" "$rev" >> results/dependency-heads.tsv[0m
+2026-12-04T05:15:31.7377027Z [36;1mdone < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)[0m
+2026-12-04T05:15:31.7377619Z [36;1mtest "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-04T05:15:31.7378147Z [36;1mcp formal/lake-manifest.json results/[0m
+2026-12-04T05:15:31.7422694Z shell: /usr/bin/bash -e {0}
+2026-12-04T05:15:31.7422963Z env:
+2026-12-04T05:15:31.7423298Z   ROOT_PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584
+2026-12-04T05:15:31.7423872Z   PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check
+2026-12-04T05:15:31.7424622Z   INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+2026-12-04T05:15:31.7425184Z ##[endgroup]
+2026-12-04T05:15:31.7642291Z info: downloading installer
+2026-12-04T05:15:32.8169898Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-04T05:15:36.7732298Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-04T05:15:44.1632801Z 
+2026-12-04T05:15:44.2024133Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T05:15:44.2025569Z 
+2026-12-04T05:15:44.2499515Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T05:15:44.2565782Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T05:17:10.2969273Z ##[group]Run set -euo pipefail
+2026-12-04T05:17:10.2969644Z [36;1mset -euo pipefail[0m
+2026-12-04T05:17:10.2969977Z [36;1mlean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)[0m
+2026-12-04T05:17:10.2970399Z [36;1mtoolchain=$(dirname "$(dirname "$lean_bin")")[0m
+2026-12-04T05:17:10.2970865Z [36;1mlean_path=$(cd formal && PATH="$toolchain/bin:$PATH" lake env printenv LEAN_PATH)[0m
+2026-12-04T05:17:10.2971327Z [36;1mrootfs="$RUNNER_TEMP/w10-core-rootfs"[0m
+2026-12-04T05:17:10.2971645Z [36;1moutput="$RUNNER_TEMP/w10-core-output"[0m
+2026-12-04T05:17:10.2972014Z [36;1mmkdir -p "$rootfs"/{usr,etc,tmp,work,out} "$output"[0m
+2026-12-04T05:17:10.2972495Z [36;1mfor item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done[0m
+2026-12-04T05:17:10.2972999Z [36;1mtar -C "$rootfs" -cf - . | docker import - w10-core-rootfs:local > /dev/null[0m
+2026-12-04T05:17:10.2973374Z [36;1mcore_rc=0[0m
+2026-12-04T05:17:10.2973739Z [36;1mtimeout -k 20 1000 docker run --rm --network none --read-only \[0m
+2026-12-04T05:17:10.2974275Z [36;1m  --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 5g \[0m
+2026-12-04T05:17:10.2974813Z [36;1m  --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \[0m
+2026-12-04T05:17:10.2975254Z [36;1m  -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \[0m
+2026-12-04T05:17:10.2975690Z [36;1m  -v "$toolchain:$toolchain:ro" -v "$PWD/evidence:/evidence:ro" \[0m
+2026-12-04T05:17:10.2976371Z [36;1m  -v "$PWD/formal:$PWD/formal:ro" -v "$output:/out:rw" \[0m
+2026-12-04T05:17:10.2976856Z [36;1m  -e LANG=C.UTF-8 -e LEAN_PATH="$lean_path" -e PATH="$toolchain/bin:/usr/bin:/bin" \[0m
+2026-12-04T05:17:10.2977418Z [36;1m  -e EVIDENCE_COMMIT="$GITHUB_SHA" -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT \[0m
+2026-12-04T05:17:10.2977902Z [36;1m  -w "$PWD/formal" w10-core-rootfs:local python3 -I \[0m
+2026-12-04T05:17:10.2978364Z [36;1m  "/evidence/$PACKET/check_core.py" --root "/evidence/$ROOT_PACKET" \[0m
+2026-12-04T05:17:10.2978836Z [36;1m  --formal "$PWD/formal" --lean "$lean_bin" --output /out \[0m
+2026-12-04T05:17:10.2979237Z [36;1m  > results/compile-console.log 2>&1 || core_rc=$?[0m
+2026-12-04T05:17:10.2979602Z [36;1mprintf '%s\n' "$core_rc" > results/core.exit[0m
+2026-12-04T05:17:10.2979928Z [36;1mcp -a "$output/." results/[0m
+2026-12-04T05:17:10.2980213Z [36;1mcat results/compile-console.log[0m
+2026-12-04T05:17:10.2980492Z [36;1mtest "$core_rc" = 0[0m
+2026-12-04T05:17:10.2980971Z [36;1mjq -e '.checked_all == true and .official_checked == false and .root_solved == false' results/core-check.json[0m
+2026-12-04T05:17:10.3028420Z shell: /usr/bin/bash -e {0}
+2026-12-04T05:17:10.3028700Z env:
+2026-12-04T05:17:10.3029042Z   ROOT_PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584
+2026-12-04T05:17:10.3029617Z   PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check
+2026-12-04T05:17:10.3030382Z   INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+2026-12-04T05:17:10.3030952Z ##[endgroup]
+2026-12-04T05:17:40.1811665Z OMA.CoinCube489584.low_cube_of_small_subsets {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (hp : ∀ s ∈ S, 0 < s)
+2026-12-04T05:17:40.1812645Z   (q v : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S)
+2026-12-04T05:17:40.1835717Z   (hsmall : ∀ J ⊆ E, J.card ≤ q + 1 → OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)) (J : Finset ℕ) :
+2026-12-04T05:17:40.1841582Z   J ⊆ E → OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)
+2026-12-04T05:17:40.1842418Z 'OMA.CoinCube489584.low_cube_of_small_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1844025Z OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+2026-12-04T05:17:40.1845069Z   (hp : ∀ s ∈ S, 0 < s) (q v d : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (blocks : Finset (Finset ℕ))
+2026-12-04T05:17:40.1846658Z   (hnum : q + 2 ≤ blocks.card) (hsub : ∀ K ∈ blocks, K ⊆ E) (hsep : ∀ K ∈ blocks, ∀ L ∈ blocks, K ≠ L → Disjoint K L)
+2026-12-04T05:17:40.1847864Z   (hsum : ∀ K ∈ blocks, ∑ s ∈ K, s = d) (hcube : ∀ J ⊆ E, OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)) (J : Finset ℕ) :
+2026-12-04T05:17:40.1848723Z   J ⊆ E → OMA.CoinCube489584.Low S q (v + d + ∑ s ∈ J, s)
+2026-12-04T05:17:40.1849594Z 'OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1850908Z OMA.CoinCube489584.low_negative_face_of_deletions {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (b q : ℕ) (hb : 0 < b)
+2026-12-04T05:17:40.1851951Z   (J : Finset ℕ) (hn : J.Nonempty) (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+2026-12-04T05:17:40.1852878Z   (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧ OMA.CoinCube489584.Low S q (∑ a ∈ J.erase s, a - b)) :
+2026-12-04T05:17:40.1853592Z   OMA.CoinCube489584.Low S q (∑ a ∈ J, a - b)
+2026-12-04T05:17:40.1854258Z 'OMA.CoinCube489584.low_negative_face_of_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1855105Z OMA.CoinCube489584.negative_face_rank_le {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (R : ℕ → Multiset ℕ)
+2026-12-04T05:17:40.1855574Z   (hR :
+2026-12-04T05:17:40.1856669Z     ∀ (n : ℕ), OMA.S_mo_489584.IsRep S n (R n) ∧ ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S n T → (R n).card ≤ T.card)
+2026-12-04T05:17:40.1857353Z   (b q : ℕ) (hb : 0 < b) (J : Finset ℕ) (hn : J.Nonempty) (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+2026-12-04T05:17:40.1857989Z   (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧ (R (∑ a ∈ J.erase s, a - b)).card ≤ q) : (R (∑ a ∈ J, a - b)).card ≤ q
+2026-12-04T05:17:40.1858600Z 'OMA.CoinCube489584.negative_face_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1859383Z OMA.CoinCube489584.low_signed_cube_of_low_singletons {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (b q : ℕ)
+2026-12-04T05:17:40.1860099Z   (hb : 0 < b) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hsingle : ∀ s ∈ E, b ≤ s ∧ OMA.CoinCube489584.Low S q (s - b))
+2026-12-04T05:17:40.1860677Z   (J : Finset ℕ) : J ⊆ E → J.Nonempty → OMA.CoinCube489584.Low S q (∑ s ∈ J, s - b)
+2026-12-04T05:17:40.1861246Z 'OMA.CoinCube489584.low_signed_cube_of_low_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1862043Z OMA.CoinCube489584.exists_protected_deletion {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (R : ℕ → Multiset ℕ)
+2026-12-04T05:17:40.1862490Z   (hR :
+2026-12-04T05:17:40.1863013Z     ∀ (n : ℕ), OMA.S_mo_489584.IsRep S n (R n) ∧ ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S n T → (R n).card ≤ T.card)
+2026-12-04T05:17:40.1863650Z   (b q i : ℕ) (hbi : b ≤ i) (J : Finset ℕ) (hi : i ∈ J) (hn : (J.erase i).Nonempty) (hcoin : ∀ s ∈ J, s ∈ S)
+2026-12-04T05:17:40.1864287Z   (hpos : ∀ s ∈ J, 0 < s) (hanchor : (R (i - b)).card = q) (hcap : (R (∑ a ∈ J, a - b)).card ≤ q) :
+2026-12-04T05:17:40.1864825Z   ∃ s ∈ J.erase i, (R (∑ a ∈ J, a - b)).card ≤ (R (∑ a ∈ J.erase s, a - b)).card
+2026-12-04T05:17:40.1865434Z 'OMA.CoinCube489584.exists_protected_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1866750Z OMA.CoinCube489584.low_positive_cube_of_low_singletons {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+2026-12-04T05:17:40.1867505Z   (hp : ∀ s ∈ S, 0 < s) (v q : ℕ) (hbase : ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S v T → q ≤ T.card) (E : Finset ℕ)
+2026-12-04T05:17:40.1868137Z   (hE : ∀ s ∈ E, s ∈ S) (hsingle : ∀ s ∈ E, OMA.CoinCube489584.Low S q (v + s)) (J : Finset ℕ) :
+2026-12-04T05:17:40.1868645Z   J ⊆ E → J.Nonempty → OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a)
+2026-12-04T05:17:40.1869225Z 'OMA.CoinCube489584.low_positive_cube_of_low_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1870466Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:435:26: error: Application type mismatch: The argument
+2026-12-04T05:17:40.1871165Z   hA
+2026-12-04T05:17:40.1871347Z has type
+2026-12-04T05:17:40.1871726Z   A ∈ insert B G
+2026-12-04T05:17:40.1871950Z but is expected to have type
+2026-12-04T05:17:40.1872205Z   A ∈ G
+2026-12-04T05:17:40.1872394Z in the application
+2026-12-04T05:17:40.1872598Z   hdis A hA
+2026-12-04T05:17:40.1873270Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:439:31: error(lean.unknownIdentifier): Unknown identifier `J`
+2026-12-04T05:17:40.1874336Z OMA.CoinCube489584.sumFiber_card_le (E : Finset ℕ) (k : ℕ) (havoid : OMA.CoinCube489584.AvoidsEqualBlocks E k)
+2026-12-04T05:17:40.1875003Z   (l d : ℕ) : (OMA.CoinCube489584.sumFiber E l d).card ≤ l.factorial * (k - 1) ^ l
+2026-12-04T05:17:40.1875633Z 'OMA.CoinCube489584.sumFiber_card_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1876597Z OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks (E : Finset ℕ) (k l X : ℕ)
+2026-12-04T05:17:40.1877187Z   (havoid : OMA.CoinCube489584.AvoidsEqualBlocks E k) (hX : ∀ a ∈ E, a ≤ X) :
+2026-12-04T05:17:40.1877719Z   (E.card + 1 - l) ^ l ≤ l.factorial * ((l * X + 1) * (l.factorial * (k - 1) ^ l))
+2026-12-04T05:17:40.1878206Z 'OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks' depends on axioms: [propext,
+2026-12-04T05:17:40.1878610Z  sorryAx,
+2026-12-04T05:17:40.1878803Z  Classical.choice,
+2026-12-04T05:17:40.1879008Z  Quot.sound]
+2026-12-04T05:17:40.1879744Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:576:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-04T05:17:40.1880462Z 
+2026-12-04T05:17:40.1880691Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-04T05:17:40.1881395Z OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+2026-12-04T05:17:40.1882083Z   (hp : ∀ s ∈ S, 0 < s) (q v b : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hbound : ∀ s ∈ E, b ≤ v + s)
+2026-12-04T05:17:40.1882659Z   (hlow : ∀ J ⊆ E, J.Nonempty → OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a - b))
+2026-12-04T05:17:40.1883270Z   (hno : ∀ J ⊆ E, J.Nonempty → ¬∀ (t : ℕ), OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a - b + t * ∑ a ∈ J, a)) :
+2026-12-04T05:17:40.1883740Z   OMA.CoinCube489584.AvoidsEqualBlocks E (q + 2)
+2026-12-04T05:17:40.1884202Z 'OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression' depends on axioms: [propext,
+2026-12-04T05:17:40.1884656Z  Classical.choice,
+2026-12-04T05:17:40.1884944Z  Quot.sound]
+2026-12-04T05:17:40.1885675Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:665:20: error(lean.unknownIdentifier): Unknown constant `Finset.erase_comm`
+2026-12-04T05:17:40.1886905Z OMA.CoinCube489584.card_pathLayer_le (initial : Finset ℕ) (next : ℕ → Finset ℕ) (L : ℕ)
+2026-12-04T05:17:40.1887609Z   (h : ∀ (n : ℕ), (next n).card ≤ L) (m : ℕ) : (OMA.CoinCube489584.pathLayer initial next m).card ≤ initial.card * L ^ m
+2026-12-04T05:17:40.1888268Z 'OMA.CoinCube489584.card_pathLayer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1889034Z OMA.CoinCube489584.protected_shadow_mem_pathLayer (initial : Finset ℕ) (next : ℕ → Finset ℕ) (value : Finset ℕ → ℕ)
+2026-12-04T05:17:40.1889653Z   (E : Finset ℕ) (i : ℕ) (hi : i ∈ E) (hroot : value {i} ∈ initial)
+2026-12-04T05:17:40.1889963Z   (hstep :
+2026-12-04T05:17:40.1890171Z     ∀ J ⊆ E,
+2026-12-04T05:17:40.1890658Z       i ∈ J → (J.erase i).Nonempty → ∃ s ∈ J.erase i, s ∈ next (value (J.erase s)) ∧ value J = value (J.erase s) + s) :
+2026-12-04T05:17:40.1891284Z   (value E, E.erase i) ∈ OMA.CoinCube489584.pathLayer initial next (E.card - 1)
+2026-12-04T05:17:40.1892147Z 'OMA.CoinCube489584.protected_shadow_mem_pathLayer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1893154Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:727:24: error: Type mismatch
+2026-12-04T05:17:40.1893840Z   F
+2026-12-04T05:17:40.1894038Z has type
+2026-12-04T05:17:40.1894236Z   Finset (Finset (Fin n))
+2026-12-04T05:17:40.1894480Z but is expected to have type
+2026-12-04T05:17:40.1894718Z   Set (Finset ?m.139)
+2026-12-04T05:17:40.1895240Z OMA.CoinCube489584.choose_le_paths_of_tagged_cubes.{u_1, u_2, u_3} {τ : Type u_1} {α : Type u_2} {W : Type u_3}
+2026-12-04T05:17:40.1896250Z   [DecidableEq α] {n k B : ℕ} (tag : τ × α ↪ Fin n) (C : Finset (τ × Finset α)) (P : Finset W) (top : W → τ)
+2026-12-04T05:17:40.1896890Z   (labels : W → Finset α) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ n) (hsize : ∀ c ∈ C, c.2.card = k)
+2026-12-04T05:17:40.1897538Z   (hrich : B.choose k ≤ C.card) (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+2026-12-04T05:17:40.1898017Z   B.choose (k - 1) ≤ P.card
+2026-12-04T05:17:40.1898527Z 'OMA.CoinCube489584.choose_le_paths_of_tagged_cubes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1899335Z OMA.CoinCube489584.pow_le_factorial_mul_paths.{u_1, u_2, u_3} {τ : Type u_1} {α : Type u_2} {W : Type u_3}
+2026-12-04T05:17:40.1900026Z   [DecidableEq α] {n k B : ℕ} (tag : τ × α ↪ Fin n) (C : Finset (τ × Finset α)) (P : Finset W) (top : W → τ)
+2026-12-04T05:17:40.1900632Z   (labels : W → Finset α) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ n) (hsize : ∀ c ∈ C, c.2.card = k)
+2026-12-04T05:17:40.1901224Z   (hrich : B ^ k ≤ C.card) (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+2026-12-04T05:17:40.1901714Z   (B + 1 - (k - 1)) ^ (k - 1) ≤ (k - 1).factorial * P.card
+2026-12-04T05:17:40.1902255Z 'OMA.CoinCube489584.pow_le_factorial_mul_paths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1903054Z OMA.CoinCube489584.nat_pow_le_factorial_mul_paths.{u_1} {W : Type u_1} {T X k B : ℕ} (C : Finset (ℕ × Finset ℕ))
+2026-12-04T05:17:40.1903740Z   (P : Finset W) (top : W → ℕ) (labels : W → Finset ℕ) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ (T + 1) * (X + 1))
+2026-12-04T05:17:40.1904391Z   (hT : ∀ c ∈ C, c.1 ≤ T) (hX : ∀ c ∈ C, ∀ a ∈ c.2, a ≤ X) (hsize : ∀ c ∈ C, c.2.card = k) (hrich : B ^ k ≤ C.card)
+2026-12-04T05:17:40.1904922Z   (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+2026-12-04T05:17:40.1905333Z   (B + 1 - (k - 1)) ^ (k - 1) ≤ (k - 1).factorial * P.card
+2026-12-04T05:17:40.1905865Z 'OMA.CoinCube489584.nat_pow_le_factorial_mul_paths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1914938Z W10_CORE_RECEIPT {"schema_version":1,"kind":"standalone_research_lemma_check","source":"FiniteCountCore.lean","source_bytes":39694,"source_sha256":"a9c5fa962d45a26656d087ca20f755abf0142329c91f3a8931d54279e2741c18","started_utc":"2026-12-04T05:17:16.325938+00:00","completed_utc":"2026-12-04T05:17:23.540464+00:00","command":["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean","/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean"],"kernel_exit_code":1,"kernel_log":"kernel.log","kernel_log_sha256":"b8dd6707409840b700ea014abfead36d235c673285fb7816c1378753a7ac1ab3","axioms_by_theorem":{"OMA.CoinCube489584.low_cube_of_small_subsets":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.low_negative_face_of_deletions":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.negative_face_rank_le":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.low_signed_cube_of_low_singletons":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.exists_protected_deletion":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.low_positive_cube_of_low_singletons":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.sumFiber_card_le":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.card_pathLayer_le":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.protected_shadow_mem_pathLayer":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.choose_le_paths_of_tagged_cubes":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.pow_le_factorial_mul_paths":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.nat_pow_le_factorial_mul_paths":["propext","sorryAx","Classical.choice","Quot.sound"]},"axioms_allowed":false,"checked":false,"official_checked":false,"root_solved":false,"runtime":{"lean":"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474"},"github":{"evidence_commit":"bf385ff84d2c15ef8c7f42fc7708d3e339c53c72","run_id":"47272507942","run_attempt":"1"}}
+2026-12-04T05:17:40.1923797Z 'OMA.CoinAnalytic489584.weightedPrefix_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1924553Z 'OMA.CoinAnalytic489584.weightedPrefix_eq_count_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1925296Z 'OMA.CoinAnalytic489584.weightedPrefix_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1926144Z 'OMA.CoinAnalytic489584.weightedPrefix_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1926899Z 'OMA.CoinAnalytic489584.weightedPrefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1927578Z 'OMA.CoinAnalytic489584.weightedPrefix_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1928259Z 'OMA.CoinAnalytic489584.weightedPrefix_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1928979Z 'OMA.CoinAnalytic489584.weightedPrefix_count_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1929682Z 'OMA.CoinAnalytic489584.ordered_word_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1930567Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:157:21: warning: This simp argument is unused:
+2026-12-04T05:17:40.1931226Z   Nat.lt_succ_iff
+2026-12-04T05:17:40.1931351Z 
+2026-12-04T05:17:40.1931470Z Hint: Omit it from the simp argument list.
+2026-12-04T05:17:40.1931764Z   [apply] simp [denomPrefix, and_comm]
+2026-12-04T05:17:40.1931941Z 
+2026-12-04T05:17:40.1932165Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-04T05:17:40.1932737Z 'OMA.CoinAnalytic489584.mem_denomPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1933384Z 'OMA.CoinAnalytic489584.mem_orderedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1934061Z 'OMA.CoinAnalytic489584.weighted_orderedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1934742Z 'OMA.CoinAnalytic489584.word_laplace_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1935390Z 'OMA.CoinAnalytic489584.tendsto_weightedPrefix_of_affine_error' depends on axioms: [propext,
+2026-12-04T05:17:40.1935834Z  Classical.choice,
+2026-12-04T05:17:40.1936244Z  Quot.sound]
+2026-12-04T05:17:40.1936783Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:307:39: error: unsolved goals
+2026-12-04T05:17:40.1937596Z x : ℝ
+2026-12-04T05:17:40.1937815Z hx : 0 ≤ x
+2026-12-04T05:17:40.1938013Z hpos : 0 < 1 + x
+2026-12-04T05:17:40.1938269Z hre : Real.exp (-x) ≤ 1 / (1 + x)
+2026-12-04T05:17:40.1938544Z ⊢ x = 1 + x - 1
+2026-12-04T05:17:40.1939297Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:319:4: error: Type mismatch: After simplification, term
+2026-12-04T05:17:40.1940000Z   Tendsto.div tendsto_const_nhds hu
+2026-12-04T05:17:40.1940280Z     (Mathlib.Meta.NormNum.isNat_eq_false
+2026-12-04T05:17:40.1940848Z       (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+2026-12-04T05:17:40.1941454Z         (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl 1))
+2026-12-04T05:17:40.1941949Z       (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+2026-12-04T05:17:40.1942306Z  has type
+2026-12-04T05:17:40.1942634Z   @Tendsto ℕ ℝ ((fun x => j) / fun n => 1 + j / (↑n + 1)) atTop (𝓝 j)
+2026-12-04T05:17:40.1942989Z but is expected to have type
+2026-12-04T05:17:40.1943337Z   @Tendsto ℕ ℝ (fun n => j / (1 + j / (↑n + 1))) atTop (𝓝 j)
+2026-12-04T05:17:40.1944055Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:356:6: warning: this tactic is never executed
+2026-12-04T05:17:40.1944624Z 
+2026-12-04T05:17:40.1944847Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-04T05:17:40.1945650Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:356:6: warning: Unused tactic linter: `ring` does nothing
+2026-12-04T05:17:40.1946453Z 
+2026-12-04T05:17:40.1946665Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-04T05:17:40.1947424Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:367:6: warning: this tactic is never executed
+2026-12-04T05:17:40.1947985Z 
+2026-12-04T05:17:40.1948201Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-04T05:17:40.1948990Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:367:6: warning: Unused tactic linter: `ring` does nothing
+2026-12-04T05:17:40.1949579Z 
+2026-12-04T05:17:40.1949768Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-04T05:17:40.1950540Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:377:4: error: Type mismatch: After simplification, term
+2026-12-04T05:17:40.1951372Z   Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Real.continuous_exp)) hx
+2026-12-04T05:17:40.1951780Z  has type
+2026-12-04T05:17:40.1952113Z   @Tendsto ℕ ℝ (Real.exp ∘ fun n => -(j / (↑n + 1))) atTop (𝓝 1)
+2026-12-04T05:17:40.1952451Z but is expected to have type
+2026-12-04T05:17:40.1952811Z   @Tendsto ℕ ℝ (fun n => Real.exp (-(j / (↑n + 1)))) atTop (𝓝 1)
+2026-12-04T05:17:40.1953537Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:385:2: error: Type mismatch: After simplification, term
+2026-12-04T05:17:40.1954187Z   hquot
+2026-12-04T05:17:40.1954368Z  has type
+2026-12-04T05:17:40.1954590Z   @Tendsto ℕ ℝ
+2026-12-04T05:17:40.1955242Z     ((fun n => Real.exp (-(j / (↑n + 1))) * (1 - Real.exp (-(j / (↑n + 1))) ^ (h * (n + 1) ^ 2))) / fun n =>
+2026-12-04T05:17:40.1955717Z       (↑n + 1) * (1 - Real.exp (-(j / (↑n + 1)))))
+2026-12-04T05:17:40.1956237Z     atTop (𝓝 j⁻¹)
+2026-12-04T05:17:40.1956460Z but is expected to have type
+2026-12-04T05:17:40.1956724Z   @Tendsto ℕ ℝ
+2026-12-04T05:17:40.1956920Z     (fun n =>
+2026-12-04T05:17:40.1957292Z       Real.exp (-(j / (↑n + 1))) * (1 - Real.exp (-(j / (↑n + 1))) ^ (h * (n + 1) ^ 2)) /
+2026-12-04T05:17:40.1957729Z         ((↑n + 1) * (1 - Real.exp (-(j / (↑n + 1))))))
+2026-12-04T05:17:40.1958032Z     atTop (𝓝 j⁻¹)
+2026-12-04T05:17:40.1958757Z 'OMA.CoinAnalytic489584.tendsto_scale_exp_defect' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1959517Z 'OMA.CoinAnalytic489584.tendsto_exp_quadratic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1960297Z 'OMA.CoinAnalytic489584.tendsto_scaled_geom_quadratic' depends on axioms: [propext,
+2026-12-04T05:17:40.1960704Z  sorryAx,
+2026-12-04T05:17:40.1960897Z  Classical.choice,
+2026-12-04T05:17:40.1961099Z  Quot.sound]
+2026-12-04T05:17:40.1961553Z 'OMA.CoinAnalytic489584.tendsto_denomination_moment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1962213Z 'OMA.CoinAnalytic489584.tendsto_denomination_monomial' depends on axioms: [propext,
+2026-12-04T05:17:40.1962598Z  sorryAx,
+2026-12-04T05:17:40.1962781Z  Classical.choice,
+2026-12-04T05:17:40.1962984Z  Quot.sound]
+2026-12-04T05:17:40.1963405Z 'OMA.CoinAnalytic489584.momentWindow_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1964106Z 'OMA.CoinAnalytic489584.momentWindow_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1964768Z 'OMA.CoinAnalytic489584.momentWindow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1965423Z 'OMA.CoinAnalytic489584.momentWindow_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1966350Z 'OMA.CoinAnalytic489584.exists_moment_window_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1967072Z 'OMA.CoinAnalytic489584.finite_polynomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1967791Z 'OMA.CoinAnalytic489584.reference_monomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1968515Z 'OMA.CoinAnalytic489584.reference_monomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1969248Z 'OMA.CoinAnalytic489584.tendsto_finite_polynomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1981832Z W10_CORE_RECEIPT {"schema_version":1,"kind":"standalone_research_lemma_check","source":"AnalyticCore.lean","source_bytes":26282,"source_sha256":"907b774e3764a7f7ba7b33e9e2b53cc06b6adeb717438e0162ea7f8fc4626dea","started_utc":"2026-12-04T05:17:23.541451+00:00","completed_utc":"2026-12-04T05:17:30.994107+00:00","command":["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean","/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean"],"kernel_exit_code":1,"kernel_log":"kernel.log","kernel_log_sha256":"c3a4a30108d42bcbc6a2363cb159fc69c5f23c8f03e647f3d31a70bfb841640e","axioms_by_theorem":{"OMA.CoinAnalytic489584.weightedPrefix_succ":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_eq_count_increments":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_affine":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_mono":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_error":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_point":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_finset_sum":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_count_finset":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.ordered_word_weight_sum":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.mem_denomPrefix":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.mem_orderedPrefix":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weighted_orderedPrefix":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.word_laplace_sandwich":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_weightedPrefix_of_affine_error":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_scale_exp_defect":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_exp_quadratic_power":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_scaled_geom_quadratic":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_denomination_moment":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_denomination_monomial":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.momentWindow_continuous":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.momentWindow_bounds":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.momentWindow_zero":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.momentWindow_one":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.exists_moment_window_minorant":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.finite_polynomial_moment":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.reference_monomial_moment":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.reference_monomial_integrable":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_finite_polynomial_moment":["propext","Classical.choice","Quot.sound"]},"axioms_allowed":false,"checked":false,"official_checked":false,"root_solved":false,"runtime":{"lean":"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474"},"github":{"evidence_commit":"bf385ff84d2c15ef8c7f42fc7708d3e339c53c72","run_id":"47272507942","run_attempt":"1"}}
+2026-12-04T05:17:40.1994400Z 'OMA.CoinMaximum489584.score_has_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1995078Z 'OMA.CoinMaximum489584.coins_mem_at_score_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1995741Z 'OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length' depends on axioms: [propext,
+2026-12-04T05:17:40.1996332Z  Classical.choice,
+2026-12-04T05:17:40.1996537Z  Quot.sound]
+2026-12-04T05:17:40.1997019Z 'OMA.CoinMaximum489584.score_maximum_below_of_shortening' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1997755Z 'OMA.CoinMaximum489584.global_length_bound_of_shortening' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1998441Z 'OMA.CoinMaximum489584.exists_binary_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.1999076Z 'OMA.CoinMaximum489584.coin_set_unbounded_of_successor' depends on axioms: [propext, Quot.sound]
+2026-12-04T05:17:40.1999759Z 'OMA.CoinMaximum489584.global_length_bound_of_binary_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2000427Z 'OMA.CoinMaximum489584.global_length_bound_at_least_departure' depends on axioms: [propext,
+2026-12-04T05:17:40.2000852Z  Classical.choice,
+2026-12-04T05:17:40.2001052Z  Quot.sound]
+2026-12-04T05:17:40.2001400Z 'OMA.CoinMaximum489584.one_mem_of_positive_rep' depends on axioms: [propext, Quot.sound]
+2026-12-04T05:17:40.2002065Z 'OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2002812Z 'OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2003704Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:697:25: warning: try 'simp' instead of 'simpa'
+2026-12-04T05:17:40.2004277Z 
+2026-12-04T05:17:40.2004504Z Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-04T05:17:40.2005428Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:779:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-04T05:17:40.2006697Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-04T05:17:40.2007103Z ```
+2026-12-04T05:17:40.2007304Z open Lean.Parser.Tactic in
+2026-12-04T05:17:40.2007722Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-04T05:17:40.2008067Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-04T05:17:40.2008339Z ```
+2026-12-04T05:17:40.2008751Z 'OMA.CoinFiniteKernel489584.isolated_at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2009465Z 'OMA.CoinFiniteKernel489584.eventually_coins_in_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2010220Z 'OMA.CoinPeriodProfile489584.least_positive_kernel_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2010965Z 'OMA.CoinPeriodProfile489584.exists_eventual_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2011632Z 'OMA.CoinPeriodProfile489584.syndetic_of_descent' depends on axioms: [propext, Quot.sound]
+2026-12-04T05:17:40.2012295Z 'OMA.CoinPeriodProfile489584.descent_of_omitted_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2013027Z 'OMA.CoinPeriodProfile489584.rareFailures_of_small_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2013752Z 'OMA.CoinPeriodProfile489584.long_flat_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2014464Z 'OMA.CoinPeriodProfile489584.no_submaximal_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2015186Z 'OMA.CoinProfileAssembly489584.zero_class_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2016227Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1222:36: error: omega could not prove the goal:
+2026-12-04T05:17:40.2016937Z a possible counterexample may satisfy the constraints
+2026-12-04T05:17:40.2017333Z   h ≤ -2
+2026-12-04T05:17:40.2017542Z   g ≥ 0
+2026-12-04T05:17:40.2017745Z   f ≥ 0
+2026-12-04T05:17:40.2017933Z   e ≥ 0
+2026-12-04T05:17:40.2018124Z   e - f ≤ 0
+2026-12-04T05:17:40.2018331Z   e ≥ 0
+2026-12-04T05:17:40.2018516Z   d ≥ 0
+2026-12-04T05:17:40.2018704Z   d - e ≥ 1
+2026-12-04T05:17:40.2018906Z   d - e + f ≥ 0
+2026-12-04T05:17:40.2019118Z   0 ≤ c ≤ 1
+2026-12-04T05:17:40.2019308Z   b ≥ 1
+2026-12-04T05:17:40.2019500Z   b - d ≤ 0
+2026-12-04T05:17:40.2019691Z   b - e ≥ 1
+2026-12-04T05:17:40.2019865Z where
+2026-12-04T05:17:40.2020068Z  b := ↑p
+2026-12-04T05:17:40.2020271Z  c := ↑H
+2026-12-04T05:17:40.2020479Z  d := ↑p * ↑(A + 1)
+2026-12-04T05:17:40.2020701Z  e := ↑a % ↑p
+2026-12-04T05:17:40.2020902Z  f := ↑a
+2026-12-04T05:17:40.2021090Z  g := ↑A
+2026-12-04T05:17:40.2021285Z  h := ↑a / ↑p
+2026-12-04T05:17:40.2021728Z 'OMA.CoinProfileEndpoints489584.denominations_unbounded_of_bounded_payments' depends on axioms: [propext,
+2026-12-04T05:17:40.2022242Z  Classical.choice,
+2026-12-04T05:17:40.2022448Z  Quot.sound]
+2026-12-04T05:17:40.2022916Z 'OMA.CoinProfileEndpoints489584.height_at_least_two_of_unbounded_gaps' depends on axioms: [propext, sorryAx, Quot.sound]
+2026-12-04T05:17:40.2024294Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1240:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+2026-12-04T05:17:40.2025798Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1268:4: error: Tactic `simp` failed with a nested error:
+2026-12-04T05:17:40.2026745Z maximum recursion depth has been reached
+2026-12-04T05:17:40.2027066Z use `set_option maxRecDepth <num>` to increase limit
+2026-12-04T05:17:40.2027600Z use `set_option diagnostics true` to get diagnostic information
+2026-12-04T05:17:40.2028353Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1287:40: error: Application type mismatch: The argument
+2026-12-04T05:17:40.2029025Z   Nat.cast_nonneg N
+2026-12-04T05:17:40.2029349Z has type
+2026-12-04T05:17:40.2029557Z   0 ≤ ↑N
+2026-12-04T05:17:40.2029754Z but is expected to have type
+2026-12-04T05:17:40.2030119Z   0 ≤ ∑ n ∈ range N, (fun n => a (n + t)) n - ∑ n ∈ range N, a n
+2026-12-04T05:17:40.2030439Z in the application
+2026-12-04T05:17:40.2030663Z   abs_of_nonneg (Nat.cast_nonneg N)
+2026-12-04T05:17:40.2031379Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1296:11: error(lean.unknownIdentifier): Unknown identifier `div_eq_mul`
+2026-12-04T05:17:40.2032501Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1296:4: error: Type mismatch: After simplification, term
+2026-12-04T05:17:40.2033197Z   Tendsto.mul tendsto_const_nhds hi
+2026-12-04T05:17:40.2033442Z  has type
+2026-12-04T05:17:40.2033733Z   @Tendsto ℕ ℝ (fun x => ↑t * h * (↑x)⁻¹) atTop (𝓝 0)
+2026-12-04T05:17:40.2034033Z but is expected to have type
+2026-12-04T05:17:40.2034353Z   @Tendsto ℕ ℝ (fun N => ↑t * h / ↑N) atTop (𝓝 0)
+2026-12-04T05:17:40.2035432Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1303:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'average', which is 'noncomputable'
+2026-12-04T05:17:40.2037110Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1359:6: warning: try 'simp' instead of 'simpa'
+2026-12-04T05:17:40.2037677Z 
+2026-12-04T05:17:40.2037901Z Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-04T05:17:40.2038564Z 'OMA.CoinCesaro489584.average_shift_difference_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2039231Z 'OMA.CoinCesaro489584.average_shift_difference_tendsto_zero' depends on axioms: [propext,
+2026-12-04T05:17:40.2039658Z  sorryAx,
+2026-12-04T05:17:40.2039852Z  Classical.choice,
+2026-12-04T05:17:40.2040071Z  Quot.sound]
+2026-12-04T05:17:40.2040479Z 'OMA.CoinCesaro489584.exists_distance_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2041197Z 'OMA.CoinCesaro489584.distance_properties_of_limits' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2041940Z 'OMA.CoinFiniteBudget489584.tail_small_of_finite_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2042656Z 'OMA.CoinFiniteBudget489584.sum_membership_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2043522Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1525:23: warning: this tactic is never executed
+2026-12-04T05:17:40.2044089Z 
+2026-12-04T05:17:40.2044304Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-04T05:17:40.2045133Z /evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1525:23: warning: Unused tactic linter: `positivity` does nothing
+2026-12-04T05:17:40.2045735Z 
+2026-12-04T05:17:40.2046099Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-04T05:17:40.2046755Z 'OMA.CoinCesaroBudget489584.absolute_rank_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2047488Z 'OMA.CoinCesaroBudget489584.finite_distance_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-04T05:17:40.2048187Z 'OMA.CoinCesaroBudget489584.denomination_distance_tends_to_zero' depends on axioms: [propext,
+2026-12-04T05:17:40.2048784Z  sorryAx,
+2026-12-04T05:17:40.2048978Z  Classical.choice,
+2026-12-04T05:17:40.2049183Z  Quot.sound]
+2026-12-04T05:17:40.2063591Z W10_CORE_RECEIPT {"schema_version":1,"kind":"standalone_research_lemma_check","source":"ProfileCore.lean","source_bytes":69631,"source_sha256":"1b5528eae1fcd7b557a262eb248d6862df3fe88c06570058e81139eb30af2d51","started_utc":"2026-12-04T05:17:30.995172+00:00","completed_utc":"2026-12-04T05:17:40.116374+00:00","command":["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean","/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean"],"kernel_exit_code":1,"kernel_log":"kernel.log","kernel_log_sha256":"0ead067f8bec7f1cabeb74274cb9b2b405acb0e02eff9c3771eaac663f03c38e","axioms_by_theorem":{"OMA.CoinMaximum489584.score_has_maximum":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.coins_mem_at_score_maximum":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.score_maximum_below_of_shortening":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.global_length_bound_of_shortening":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.exists_binary_finset":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.coin_set_unbounded_of_successor":["propext","Quot.sound"],"OMA.CoinMaximum489584.global_length_bound_of_binary_extra":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.global_length_bound_at_least_departure":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.one_mem_of_positive_rep":["propext","Quot.sound"],"OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths":["propext","Classical.choice","Quot.sound"],"OMA.CoinFiniteKernel489584.isolated_at_rank":["propext","Classical.choice","Quot.sound"],"OMA.CoinFiniteKernel489584.eventually_coins_in_kernel":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.least_positive_kernel_period":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.exists_eventual_height":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.syndetic_of_descent":["propext","Quot.sound"],"OMA.CoinPeriodProfile489584.descent_of_omitted_coin":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.rareFailures_of_small_sums":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.long_flat_windows":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.no_submaximal_progression":["propext","Classical.choice","Quot.sound"],"OMA.CoinProfileAssembly489584.zero_class_profile":["propext","Classical.choice","Quot.sound"],"OMA.CoinProfileEndpoints489584.denominations_unbounded_of_bounded_payments":["propext","Classical.choice","Quot.sound"],"OMA.CoinProfileEndpoints489584.height_at_least_two_of_unbounded_gaps":["propext","sorryAx","Quot.sound"],"OMA.CoinCesaro489584.average_shift_difference_le":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCesaro489584.average_shift_difference_tendsto_zero":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCesaro489584.exists_distance_limits":["propext","Classical.choice","Quot.sound"],"OMA.CoinCesaro489584.distance_properties_of_limits":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinFiniteBudget489584.tail_small_of_finite_budget":["propext","Classical.choice","Quot.sound"],"OMA.CoinFiniteBudget489584.sum_membership_le_card":["propext","Classical.choice","Quot.sound"],"OMA.CoinCesaroBudget489584.absolute_rank_change":["propext","Classical.choice","Quot.sound"],"OMA.CoinCesaroBudget489584.finite_distance_budget":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCesaroBudget489584.denomination_distance_tends_to_zero":["propext","sorryAx","Classical.choice","Quot.sound"]},"axioms_allowed":false,"checked":false,"official_checked":false,"root_solved":false,"runtime":{"lean":"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474"},"github":{"evidence_commit":"bf385ff84d2c15ef8c7f42fc7708d3e339c53c72","run_id":"47272507942","run_attempt":"1"}}
+2026-12-04T05:17:40.2089910Z ##[error]Process completed with exit code 1.
+2026-12-04T05:17:40.2198640Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T05:17:40.2199057Z with:
+2026-12-04T05:17:40.2199373Z   name: w10-mo489584-core-bf385ff84d2c15ef8c7f42fc7708d3e339c53c72-1
+2026-12-04T05:17:40.2199736Z   path: results/
+2026-12-04T05:17:40.2199966Z   if-no-files-found: warn
+2026-12-04T05:17:40.2200200Z   retention-days: 30
+2026-12-04T05:17:40.2200419Z   compression-level: 6
+2026-12-04T05:17:40.2200637Z   overwrite: false
+2026-12-04T05:17:40.2200857Z   include-hidden-files: false
+2026-12-04T05:17:40.2201117Z env:
+2026-12-04T05:17:40.2201422Z   ROOT_PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584
+2026-12-04T05:17:40.2201971Z   PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check
+2026-12-04T05:17:40.2202693Z   INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+2026-12-04T05:17:40.2203257Z ##[endgroup]
+2026-12-04T05:17:40.4013322Z (node:3364) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T05:17:40.4014114Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T05:17:40.4097387Z With the provided path, there will be 18 files uploaded
+2026-12-04T05:17:40.4103546Z Artifact name is valid!
+2026-12-04T05:17:40.4104107Z Root directory input is valid!
+2026-12-04T05:17:40.8150593Z Beginning upload of artifact content to blob storage
+2026-12-04T05:17:40.8649230Z (node:3364) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T05:17:41.1631219Z Uploaded bytes 57770
+2026-12-04T05:17:41.2217444Z Finished uploading artifact content to blob storage!
+2026-12-04T05:17:41.2218332Z SHA256 digest of uploaded artifact zip is 8d3a1683ecd56982f89e0593a4c53646abee16fee7440fa52a07bef9fd330715
+2026-12-04T05:17:41.2220489Z Finalizing artifact upload
+2026-12-04T05:17:41.6073727Z Artifact w10-mo489584-core-bf385ff84d2c15ef8c7f42fc7708d3e339c53c72-1.zip successfully finalized. Artifact ID 15811848222
+2026-12-04T05:17:41.6075363Z Artifact w10-mo489584-core-bf385ff84d2c15ef8c7f42fc7708d3e339c53c72-1 has been successfully uploaded! Final size is 57770 bytes. Artifact ID is 15811848222
+2026-12-04T05:17:41.6081790Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47272507942/artifacts/15811848222
+2026-12-04T05:17:41.6305472Z Post job cleanup.
+2026-12-04T05:17:41.7251342Z [command]/usr/bin/git version
+2026-12-04T05:17:41.7294554Z git version 2.56.1
+2026-12-04T05:17:41.7332281Z Temporarily overriding HOME='/home/runner/work/_temp/940d3b8e-61a2-40b7-9c5e-fb40caaee6bb' before making global git config changes
+2026-12-04T05:17:41.7333185Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T05:17:41.7338868Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T05:17:41.7384864Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T05:17:41.7426601Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T05:17:41.7692994Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T05:17:41.7735606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T05:17:41.8003910Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T05:17:41.8044616Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T05:17:41.8506974Z Post job cleanup.
+2026-12-04T05:17:41.9499773Z [command]/usr/bin/git version
+2026-12-04T05:17:41.9542714Z git version 2.56.1
+2026-12-04T05:17:41.9580895Z Temporarily overriding HOME='/home/runner/work/_temp/854da759-5bfa-403f-bf3e-65104ee2aa28' before making global git config changes
+2026-12-04T05:17:41.9581680Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T05:17:41.9590450Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T05:17:41.9639720Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T05:17:41.9685418Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T05:17:41.9962025Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T05:17:42.0003587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T05:17:42.0279733Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T05:17:42.0322886Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T05:17:42.0754249Z Cleaning up orphan processes
+2026-12-04T05:17:42.1120874Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

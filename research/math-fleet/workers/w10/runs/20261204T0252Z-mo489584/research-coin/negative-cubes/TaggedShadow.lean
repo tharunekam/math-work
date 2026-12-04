@@ -40,7 +40,7 @@ theorem choose_le_paths_of_tagged_cubes {τ α W : Type*} [DecidableEq α]
     obtain ⟨h1, h2⟩ := tagged_set_injective tag (Finset.card_pos.mp hpos) h
     exact Prod.ext h1 h2
   have hcard : F.card = C.card := Finset.card_image_of_injOn hi
-  have hF : Set.Sized k ↑F := by
+  have hF : (F : Set (Finset (Fin n))).Sized k := by
     intro J hJ
     obtain ⟨c, hc, rfl⟩ := Finset.mem_image.mp hJ
     simpa [encode] using hsize c hc

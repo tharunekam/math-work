@@ -1,0 +1,304 @@
+OMA.CoinCube489584.low_cube_of_small_subsets {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (hp : ∀ s ∈ S, 0 < s)
+  (q v : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S)
+  (hsmall : ∀ J ⊆ E, J.card ≤ q + 1 → OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)) (J : Finset ℕ) :
+  J ⊆ E → OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)
+'OMA.CoinCube489584.low_cube_of_small_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+  (hp : ∀ s ∈ S, 0 < s) (q v d : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (blocks : Finset (Finset ℕ))
+  (hnum : q + 2 ≤ blocks.card) (hsub : ∀ K ∈ blocks, K ⊆ E) (hsep : ∀ K ∈ blocks, ∀ L ∈ blocks, K ≠ L → Disjoint K L)
+  (hsum : ∀ K ∈ blocks, ∑ s ∈ K, s = d) (hcube : ∀ J ⊆ E, OMA.CoinCube489584.Low S q (v + ∑ s ∈ J, s)) (J : Finset ℕ) :
+  J ⊆ E → OMA.CoinCube489584.Low S q (v + d + ∑ s ∈ J, s)
+'OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.low_negative_face_of_deletions {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (b q : ℕ) (hb : 0 < b)
+  (J : Finset ℕ) (hn : J.Nonempty) (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+  (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧ OMA.CoinCube489584.Low S q (∑ a ∈ J.erase s, a - b)) :
+  OMA.CoinCube489584.Low S q (∑ a ∈ J, a - b)
+'OMA.CoinCube489584.low_negative_face_of_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.negative_face_rank_le {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (R : ℕ → Multiset ℕ)
+  (hR :
+    ∀ (n : ℕ), OMA.S_mo_489584.IsRep S n (R n) ∧ ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S n T → (R n).card ≤ T.card)
+  (b q : ℕ) (hb : 0 < b) (J : Finset ℕ) (hn : J.Nonempty) (hcoin : ∀ s ∈ J, s ∈ S) (hp : ∀ s ∈ J, 0 < s)
+  (hdel : ∀ s ∈ J, b ≤ ∑ a ∈ J.erase s, a ∧ (R (∑ a ∈ J.erase s, a - b)).card ≤ q) : (R (∑ a ∈ J, a - b)).card ≤ q
+'OMA.CoinCube489584.negative_face_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.low_signed_cube_of_low_singletons {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (b q : ℕ)
+  (hb : 0 < b) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hsingle : ∀ s ∈ E, b ≤ s ∧ OMA.CoinCube489584.Low S q (s - b))
+  (J : Finset ℕ) : J ⊆ E → J.Nonempty → OMA.CoinCube489584.Low S q (∑ s ∈ J, s - b)
+'OMA.CoinCube489584.low_signed_cube_of_low_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.exists_protected_deletion {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S) (R : ℕ → Multiset ℕ)
+  (hR :
+    ∀ (n : ℕ), OMA.S_mo_489584.IsRep S n (R n) ∧ ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S n T → (R n).card ≤ T.card)
+  (b q i : ℕ) (hbi : b ≤ i) (J : Finset ℕ) (hi : i ∈ J) (hn : (J.erase i).Nonempty) (hcoin : ∀ s ∈ J, s ∈ S)
+  (hpos : ∀ s ∈ J, 0 < s) (hanchor : (R (i - b)).card = q) (hcap : (R (∑ a ∈ J, a - b)).card ≤ q) :
+  ∃ s ∈ J.erase i, (R (∑ a ∈ J, a - b)).card ≤ (R (∑ a ∈ J.erase s, a - b)).card
+'OMA.CoinCube489584.exists_protected_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.low_positive_cube_of_low_singletons {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+  (hp : ∀ s ∈ S, 0 < s) (v q : ℕ) (hbase : ∀ (T : Multiset ℕ), OMA.S_mo_489584.IsRep S v T → q ≤ T.card) (E : Finset ℕ)
+  (hE : ∀ s ∈ E, s ∈ S) (hsingle : ∀ s ∈ E, OMA.CoinCube489584.Low S q (v + s)) (J : Finset ℕ) :
+  J ⊆ E → J.Nonempty → OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a)
+'OMA.CoinCube489584.low_positive_cube_of_low_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:435:26: error: Application type mismatch: The argument
+  hA
+has type
+  A ∈ insert B G
+but is expected to have type
+  A ∈ G
+in the application
+  hdis A hA
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:439:31: error(lean.unknownIdentifier): Unknown identifier `J`
+OMA.CoinCube489584.sumFiber_card_le (E : Finset ℕ) (k : ℕ) (havoid : OMA.CoinCube489584.AvoidsEqualBlocks E k)
+  (l d : ℕ) : (OMA.CoinCube489584.sumFiber E l d).card ≤ l.factorial * (k - 1) ^ l
+'OMA.CoinCube489584.sumFiber_card_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks (E : Finset ℕ) (k l X : ℕ)
+  (havoid : OMA.CoinCube489584.AvoidsEqualBlocks E k) (hX : ∀ a ∈ E, a ≤ X) :
+  (E.card + 1 - l) ^ l ≤ l.factorial * ((l * X + 1) * (l.factorial * (k - 1) ^ l))
+'OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:576:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression {S : Set ℕ} (hu : OMA.S_mo_489584.UniqueSSR S)
+  (hp : ∀ s ∈ S, 0 < s) (q v b : ℕ) (E : Finset ℕ) (hE : ∀ s ∈ E, s ∈ S) (hbound : ∀ s ∈ E, b ≤ v + s)
+  (hlow : ∀ J ⊆ E, J.Nonempty → OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a - b))
+  (hno : ∀ J ⊆ E, J.Nonempty → ¬∀ (t : ℕ), OMA.CoinCube489584.Low S q (v + ∑ a ∈ J, a - b + t * ∑ a ∈ J, a)) :
+  OMA.CoinCube489584.AvoidsEqualBlocks E (q + 2)
+'OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:665:20: error(lean.unknownIdentifier): Unknown constant `Finset.erase_comm`
+OMA.CoinCube489584.card_pathLayer_le (initial : Finset ℕ) (next : ℕ → Finset ℕ) (L : ℕ)
+  (h : ∀ (n : ℕ), (next n).card ≤ L) (m : ℕ) : (OMA.CoinCube489584.pathLayer initial next m).card ≤ initial.card * L ^ m
+'OMA.CoinCube489584.card_pathLayer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.CoinCube489584.protected_shadow_mem_pathLayer (initial : Finset ℕ) (next : ℕ → Finset ℕ) (value : Finset ℕ → ℕ)
+  (E : Finset ℕ) (i : ℕ) (hi : i ∈ E) (hroot : value {i} ∈ initial)
+  (hstep :
+    ∀ J ⊆ E,
+      i ∈ J → (J.erase i).Nonempty → ∃ s ∈ J.erase i, s ∈ next (value (J.erase s)) ∧ value J = value (J.erase s) + s) :
+  (value E, E.erase i) ∈ OMA.CoinCube489584.pathLayer initial next (E.card - 1)
+'OMA.CoinCube489584.protected_shadow_mem_pathLayer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean:727:24: error: Type mismatch
+  F
+has type
+  Finset (Finset (Fin n))
+but is expected to have type
+  Set (Finset ?m.139)
+OMA.CoinCube489584.choose_le_paths_of_tagged_cubes.{u_1, u_2, u_3} {τ : Type u_1} {α : Type u_2} {W : Type u_3}
+  [DecidableEq α] {n k B : ℕ} (tag : τ × α ↪ Fin n) (C : Finset (τ × Finset α)) (P : Finset W) (top : W → τ)
+  (labels : W → Finset α) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ n) (hsize : ∀ c ∈ C, c.2.card = k)
+  (hrich : B.choose k ≤ C.card) (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+  B.choose (k - 1) ≤ P.card
+'OMA.CoinCube489584.choose_le_paths_of_tagged_cubes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+OMA.CoinCube489584.pow_le_factorial_mul_paths.{u_1, u_2, u_3} {τ : Type u_1} {α : Type u_2} {W : Type u_3}
+  [DecidableEq α] {n k B : ℕ} (tag : τ × α ↪ Fin n) (C : Finset (τ × Finset α)) (P : Finset W) (top : W → τ)
+  (labels : W → Finset α) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ n) (hsize : ∀ c ∈ C, c.2.card = k)
+  (hrich : B ^ k ≤ C.card) (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+  (B + 1 - (k - 1)) ^ (k - 1) ≤ (k - 1).factorial * P.card
+'OMA.CoinCube489584.pow_le_factorial_mul_paths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+OMA.CoinCube489584.nat_pow_le_factorial_mul_paths.{u_1} {W : Type u_1} {T X k B : ℕ} (C : Finset (ℕ × Finset ℕ))
+  (P : Finset W) (top : W → ℕ) (labels : W → Finset ℕ) (hk : 1 ≤ k) (hkB : k ≤ B) (hBn : B ≤ (T + 1) * (X + 1))
+  (hT : ∀ c ∈ C, c.1 ≤ T) (hX : ∀ c ∈ C, ∀ a ∈ c.2, a ≤ X) (hsize : ∀ c ∈ C, c.2.card = k) (hrich : B ^ k ≤ C.card)
+  (hpath : ∀ c ∈ C, ∀ s ∈ c.2, ∃ w ∈ P, top w = c.1 ∧ labels w = c.2.erase s) :
+  (B + 1 - (k - 1)) ^ (k - 1) ≤ (k - 1).factorial * P.card
+'OMA.CoinCube489584.nat_pow_le_factorial_mul_paths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+W10_CORE_RECEIPT {"schema_version":1,"kind":"standalone_research_lemma_check","source":"FiniteCountCore.lean","source_bytes":39694,"source_sha256":"a9c5fa962d45a26656d087ca20f755abf0142329c91f3a8931d54279e2741c18","started_utc":"2026-12-04T05:17:16.325938+00:00","completed_utc":"2026-12-04T05:17:23.540464+00:00","command":["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean","/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/negative-cubes/FiniteCountCore.lean"],"kernel_exit_code":1,"kernel_log":"kernel.log","kernel_log_sha256":"b8dd6707409840b700ea014abfead36d235c673285fb7816c1378753a7ac1ab3","axioms_by_theorem":{"OMA.CoinCube489584.low_cube_of_small_subsets":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.shift_low_cube_of_disjoint_blocks":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.low_negative_face_of_deletions":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.negative_face_rank_le":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.low_signed_cube_of_low_singletons":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.exists_protected_deletion":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.low_positive_cube_of_low_singletons":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.sumFiber_card_le":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.pow_card_sub_le_of_avoids_eq_blocks":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.avoids_equal_blocks_of_no_low_progression":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.card_pathLayer_le":["propext","Classical.choice","Quot.sound"],"OMA.CoinCube489584.protected_shadow_mem_pathLayer":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.choose_le_paths_of_tagged_cubes":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.pow_le_factorial_mul_paths":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCube489584.nat_pow_le_factorial_mul_paths":["propext","sorryAx","Classical.choice","Quot.sound"]},"axioms_allowed":false,"checked":false,"official_checked":false,"root_solved":false,"runtime":{"lean":"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474"},"github":{"evidence_commit":"bf385ff84d2c15ef8c7f42fc7708d3e339c53c72","run_id":"47272507942","run_attempt":"1"}}
+'OMA.CoinAnalytic489584.weightedPrefix_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_eq_count_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_finset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weightedPrefix_count_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.ordered_word_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:157:21: warning: This simp argument is unused:
+  Nat.lt_succ_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [denomPrefix, and_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.CoinAnalytic489584.mem_denomPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.mem_orderedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.weighted_orderedPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.word_laplace_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_weightedPrefix_of_affine_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:307:39: error: unsolved goals
+x : ℝ
+hx : 0 ≤ x
+hpos : 0 < 1 + x
+hre : Real.exp (-x) ≤ 1 / (1 + x)
+⊢ x = 1 + x - 1
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:319:4: error: Type mismatch: After simplification, term
+  Tendsto.div tendsto_const_nhds hu
+    (Mathlib.Meta.NormNum.isNat_eq_false
+      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl 1))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+ has type
+  @Tendsto ℕ ℝ ((fun x => j) / fun n => 1 + j / (↑n + 1)) atTop (𝓝 j)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun n => j / (1 + j / (↑n + 1))) atTop (𝓝 j)
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:356:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:356:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:367:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:367:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:377:4: error: Type mismatch: After simplification, term
+  Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Real.continuous_exp)) hx
+ has type
+  @Tendsto ℕ ℝ (Real.exp ∘ fun n => -(j / (↑n + 1))) atTop (𝓝 1)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun n => Real.exp (-(j / (↑n + 1)))) atTop (𝓝 1)
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean:385:2: error: Type mismatch: After simplification, term
+  hquot
+ has type
+  @Tendsto ℕ ℝ
+    ((fun n => Real.exp (-(j / (↑n + 1))) * (1 - Real.exp (-(j / (↑n + 1))) ^ (h * (n + 1) ^ 2))) / fun n =>
+      (↑n + 1) * (1 - Real.exp (-(j / (↑n + 1)))))
+    atTop (𝓝 j⁻¹)
+but is expected to have type
+  @Tendsto ℕ ℝ
+    (fun n =>
+      Real.exp (-(j / (↑n + 1))) * (1 - Real.exp (-(j / (↑n + 1))) ^ (h * (n + 1) ^ 2)) /
+        ((↑n + 1) * (1 - Real.exp (-(j / (↑n + 1))))))
+    atTop (𝓝 j⁻¹)
+'OMA.CoinAnalytic489584.tendsto_scale_exp_defect' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_exp_quadratic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_scaled_geom_quadratic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_denomination_moment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_denomination_monomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinAnalytic489584.momentWindow_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.momentWindow_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.momentWindow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.momentWindow_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.exists_moment_window_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.finite_polynomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.reference_monomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.reference_monomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinAnalytic489584.tendsto_finite_polynomial_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+W10_CORE_RECEIPT {"schema_version":1,"kind":"standalone_research_lemma_check","source":"AnalyticCore.lean","source_bytes":26282,"source_sha256":"907b774e3764a7f7ba7b33e9e2b53cc06b6adeb717438e0162ea7f8fc4626dea","started_utc":"2026-12-04T05:17:23.541451+00:00","completed_utc":"2026-12-04T05:17:30.994107+00:00","command":["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean","/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/analytic/AnalyticCore.lean"],"kernel_exit_code":1,"kernel_log":"kernel.log","kernel_log_sha256":"c3a4a30108d42bcbc6a2363cb159fc69c5f23c8f03e647f3d31a70bfb841640e","axioms_by_theorem":{"OMA.CoinAnalytic489584.weightedPrefix_succ":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_eq_count_increments":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_affine":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_mono":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_error":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_point":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_finset_sum":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weightedPrefix_count_finset":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.ordered_word_weight_sum":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.mem_denomPrefix":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.mem_orderedPrefix":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.weighted_orderedPrefix":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.word_laplace_sandwich":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_weightedPrefix_of_affine_error":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_scale_exp_defect":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_exp_quadratic_power":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_scaled_geom_quadratic":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_denomination_moment":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_denomination_monomial":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.momentWindow_continuous":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.momentWindow_bounds":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.momentWindow_zero":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.momentWindow_one":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.exists_moment_window_minorant":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.finite_polynomial_moment":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.reference_monomial_moment":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.reference_monomial_integrable":["propext","Classical.choice","Quot.sound"],"OMA.CoinAnalytic489584.tendsto_finite_polynomial_moment":["propext","Classical.choice","Quot.sound"]},"axioms_allowed":false,"checked":false,"official_checked":false,"root_solved":false,"runtime":{"lean":"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474"},"github":{"evidence_commit":"bf385ff84d2c15ef8c7f42fc7708d3e339c53c72","run_id":"47272507942","run_attempt":"1"}}
+'OMA.CoinMaximum489584.score_has_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.coins_mem_at_score_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinMaximum489584.score_maximum_below_of_shortening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.global_length_bound_of_shortening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.exists_binary_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.coin_set_unbounded_of_successor' depends on axioms: [propext, Quot.sound]
+'OMA.CoinMaximum489584.global_length_bound_of_binary_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.global_length_bound_at_least_departure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinMaximum489584.one_mem_of_positive_rep' depends on axioms: [propext, Quot.sound]
+'OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:697:25: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:779:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'OMA.CoinFiniteKernel489584.isolated_at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinFiniteKernel489584.eventually_coins_in_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.least_positive_kernel_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.exists_eventual_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.syndetic_of_descent' depends on axioms: [propext, Quot.sound]
+'OMA.CoinPeriodProfile489584.descent_of_omitted_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.rareFailures_of_small_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.long_flat_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinPeriodProfile489584.no_submaximal_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinProfileAssembly489584.zero_class_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1222:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h ≤ -2
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  e - f ≤ 0
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  d - e + f ≥ 0
+  0 ≤ c ≤ 1
+  b ≥ 1
+  b - d ≤ 0
+  b - e ≥ 1
+where
+ b := ↑p
+ c := ↑H
+ d := ↑p * ↑(A + 1)
+ e := ↑a % ↑p
+ f := ↑a
+ g := ↑A
+ h := ↑a / ↑p
+'OMA.CoinProfileEndpoints489584.denominations_unbounded_of_bounded_payments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinProfileEndpoints489584.height_at_least_two_of_unbounded_gaps' depends on axioms: [propext, sorryAx, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1240:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1268:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1287:40: error: Application type mismatch: The argument
+  Nat.cast_nonneg N
+has type
+  0 ≤ ↑N
+but is expected to have type
+  0 ≤ ∑ n ∈ range N, (fun n => a (n + t)) n - ∑ n ∈ range N, a n
+in the application
+  abs_of_nonneg (Nat.cast_nonneg N)
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1296:11: error(lean.unknownIdentifier): Unknown identifier `div_eq_mul`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1296:4: error: Type mismatch: After simplification, term
+  Tendsto.mul tendsto_const_nhds hi
+ has type
+  @Tendsto ℕ ℝ (fun x => ↑t * h * (↑x)⁻¹) atTop (𝓝 0)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun N => ↑t * h / ↑N) atTop (𝓝 0)
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1303:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'average', which is 'noncomputable'
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1359:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'OMA.CoinCesaro489584.average_shift_difference_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinCesaro489584.average_shift_difference_tendsto_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'OMA.CoinCesaro489584.exists_distance_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinCesaro489584.distance_properties_of_limits' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinFiniteBudget489584.tail_small_of_finite_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinFiniteBudget489584.sum_membership_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1525:23: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean:1525:23: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OMA.CoinCesaroBudget489584.absolute_rank_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.CoinCesaroBudget489584.finite_distance_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.CoinCesaroBudget489584.denomination_distance_tends_to_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+W10_CORE_RECEIPT {"schema_version":1,"kind":"standalone_research_lemma_check","source":"ProfileCore.lean","source_bytes":69631,"source_sha256":"1b5528eae1fcd7b557a262eb248d6862df3fe88c06570058e81139eb30af2d51","started_utc":"2026-12-04T05:17:30.995172+00:00","completed_utc":"2026-12-04T05:17:40.116374+00:00","command":["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean","/evidence/research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/profile/ProfileCore.lean"],"kernel_exit_code":1,"kernel_log":"kernel.log","kernel_log_sha256":"0ead067f8bec7f1cabeb74274cb9b2b405acb0e02eff9c3771eaac663f03c38e","axioms_by_theorem":{"OMA.CoinMaximum489584.score_has_maximum":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.coins_mem_at_score_maximum":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.distinct_subset_sums_of_unbounded_length":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.score_maximum_below_of_shortening":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.global_length_bound_of_shortening":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.exists_binary_finset":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.coin_set_unbounded_of_successor":["propext","Quot.sound"],"OMA.CoinMaximum489584.global_length_bound_of_binary_extra":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.global_length_bound_at_least_departure":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.one_mem_of_positive_rep":["propext","Quot.sound"],"OMA.CoinMaximum489584.binary_of_unbounded_shortest_lengths":["propext","Classical.choice","Quot.sound"],"OMA.CoinMaximum489584.binary_or_bounded_shortest_lengths":["propext","Classical.choice","Quot.sound"],"OMA.CoinFiniteKernel489584.isolated_at_rank":["propext","Classical.choice","Quot.sound"],"OMA.CoinFiniteKernel489584.eventually_coins_in_kernel":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.least_positive_kernel_period":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.exists_eventual_height":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.syndetic_of_descent":["propext","Quot.sound"],"OMA.CoinPeriodProfile489584.descent_of_omitted_coin":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.rareFailures_of_small_sums":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.long_flat_windows":["propext","Classical.choice","Quot.sound"],"OMA.CoinPeriodProfile489584.no_submaximal_progression":["propext","Classical.choice","Quot.sound"],"OMA.CoinProfileAssembly489584.zero_class_profile":["propext","Classical.choice","Quot.sound"],"OMA.CoinProfileEndpoints489584.denominations_unbounded_of_bounded_payments":["propext","Classical.choice","Quot.sound"],"OMA.CoinProfileEndpoints489584.height_at_least_two_of_unbounded_gaps":["propext","sorryAx","Quot.sound"],"OMA.CoinCesaro489584.average_shift_difference_le":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCesaro489584.average_shift_difference_tendsto_zero":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCesaro489584.exists_distance_limits":["propext","Classical.choice","Quot.sound"],"OMA.CoinCesaro489584.distance_properties_of_limits":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinFiniteBudget489584.tail_small_of_finite_budget":["propext","Classical.choice","Quot.sound"],"OMA.CoinFiniteBudget489584.sum_membership_le_card":["propext","Classical.choice","Quot.sound"],"OMA.CoinCesaroBudget489584.absolute_rank_change":["propext","Classical.choice","Quot.sound"],"OMA.CoinCesaroBudget489584.finite_distance_budget":["propext","sorryAx","Classical.choice","Quot.sound"],"OMA.CoinCesaroBudget489584.denomination_distance_tends_to_zero":["propext","sorryAx","Classical.choice","Quot.sound"]},"axioms_allowed":false,"checked":false,"official_checked":false,"root_solved":false,"runtime":{"lean":"Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474"},"github":{"evidence_commit":"bf385ff84d2c15ef8c7f42fc7708d3e339c53c72","run_id":"47272507942","run_attempt":"1"}}

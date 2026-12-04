@@ -5,7 +5,7 @@ open scoped Topology
 
 namespace OMA.CoinCesaro489584
 
-def average (a : ℕ → ℝ) (N : ℕ) : ℝ :=
+noncomputable def average (a : ℕ → ℝ) (N : ℕ) : ℝ :=
   (∑ n ∈ Finset.range N, a n) / (N : ℝ)
 
 theorem average_nonneg (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n) (N : ℕ) :
@@ -30,10 +30,21 @@ theorem average_shift_difference_le (a : ℕ → ℝ) (h : ℝ)
     |average (fun n => a (n+t)) N - average a N| ≤ (t : ℝ) * h / (N : ℝ) := by
   have hleft := Finset.sum_range_add a t N
   have hright := Finset.sum_range_add a N t
+  have hleftsum : (∑ n ∈ Finset.range N, a (t+n)) =
+      ∑ n ∈ Finset.range N, a (n+t) := by
+    apply Finset.sum_congr rfl
+    intro n _
+    rw [Nat.add_comm t n]
+  have hrightsum : (∑ n ∈ Finset.range t, a (N+n)) =
+      ∑ n ∈ Finset.range t, a (n+N) := by
+    apply Finset.sum_congr rfl
+    intro n _
+    rw [Nat.add_comm N n]
+  rw [Nat.add_comm t N, hleftsum] at hleft
+  rw [hrightsum] at hright
   have hid :
       (∑ n ∈ Finset.range N, a (n+t)) + (∑ n ∈ Finset.range t, a n) =
       (∑ n ∈ Finset.range N, a n) + (∑ n ∈ Finset.range t, a (n+N)) := by
-    simp only [Nat.add_comm t N, Nat.add_comm t, Nat.add_comm N] at hleft hright
     linarith
   have hzero : 0 ≤ ∑ n ∈ Finset.range t, a n :=
     Finset.sum_nonneg (fun n _ => (ha n).1)
@@ -52,7 +63,8 @@ theorem average_shift_difference_le (a : ℕ → ℝ) (h : ℝ)
     apply abs_le.mpr
     constructor <;> linarith
   unfold average
-  rw [← sub_div, abs_div, abs_of_nonneg (Nat.cast_nonneg N)]
+  rw [← sub_div, abs_div, show |(N : ℝ)| = (N : ℝ) from
+    abs_of_nonneg (Nat.cast_nonneg N)]
   exact div_le_div_of_nonneg_right hb (Nat.cast_nonneg N)
 
 theorem average_shift_difference_tendsto_zero (a : ℕ → ℝ) (h : ℝ)
@@ -61,14 +73,14 @@ theorem average_shift_difference_tendsto_zero (a : ℕ → ℝ) (h : ℝ)
   have hi : Tendsto (fun N : ℕ => (N : ℝ)⁻¹) atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
   have hb : Tendsto (fun N : ℕ => (t : ℝ) * h / (N : ℝ)) atTop (𝓝 0) := by
-    simpa [div_eq_mul] using (tendsto_const_nhds.mul hi :
+    simpa [div_eq_mul_inv] using (tendsto_const_nhds.mul hi :
       Tendsto (fun N : ℕ => ((t : ℝ) * h) * (N : ℝ)⁻¹) atTop (𝓝 (((t : ℝ) * h) * 0)))
   have hz := squeeze_zero
     (fun N => abs_nonneg (average (fun n => a (n+t)) N - average a N))
     (fun N => average_shift_difference_le a h ha N t) hb
   exact tendsto_zero_iff_norm_tendsto_zero.mpr (by simpa [Real.norm_eq_abs] using hz)
 
-def averagedDistance (f : ℕ → ℝ) (N i j : ℕ) : ℝ :=
+noncomputable def averagedDistance (f : ℕ → ℝ) (N i j : ℕ) : ℝ :=
   average (fun n => |f (n+i) - f (n+j)|) N
 
 private theorem abs_difference_bounds (f : ℕ → ℝ) (h : ℝ)

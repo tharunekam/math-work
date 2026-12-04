@@ -7,11 +7,15 @@ PARTS = (
     (HERE.parent / 'finite-cube/FiniteCube.lean', 'eb5677fee322a4376ac35e0adde31b0e1187dd7d00a47180fa486b81da11606b'),
     (HERE / 'NegativeCubes.lean', 'd5a7610542dd44733debfc5374368368961c1954d7a861a0f017ed04da427cd3'),
     (HERE / 'PositiveCube.lean', 'b942d15dcbf000b072c4007ffd6ee81efc7a95d31f6e892291fe86e43f0de81b'),
-    (HERE / 'EqualSumFibers.lean', '164343b9ca45b45a51d10d625b640c267b6de16308c1dab300bdcb96bb4bce92'),
-    (HERE / 'NoBlocksBridge.lean', '76017b2daec68d89e4a3330c21251ceb2654741a537bab8948e07d66811ff6d1'),
-    (HERE / 'FiniteLayers.lean', '2b4e6aa602d1cac92b19b9ce3986cf7c9130cd4aede3c105a6d6fdbc95001bfa'),
-    (HERE / 'TaggedShadow.lean', '220f5da25493ee3876c186d45e819142e161c1573f2d9bd1a7299fa5ec7b595c'),
+    (HERE / 'EqualSumFibers.lean', '5816ddcb5edf3d0dbff3b4fe3087b32016a869c9d488ac319ea7e3dc26154a12'),
+    (HERE / 'NoBlocksBridge.lean', 'e52b3619860834d267a553a345aa37c056e9d9a1ed0627915383bf153f70115c'),
+    (HERE / 'FiniteLayers.lean', 'e4636d1186f2ffc0a2b204d0e908946db5869b5faa7181f2b4c798ec1875d811'),
+    (HERE / 'TaggedShadow.lean', 'd8ed52e1458e09ab7a2e400a06b1d2d39e45031de3a8b929ffe4bf82611cd37e'),
     (HERE / 'NatShadowAdapter.lean', '53e35bbcfdecfffa640ef1223160f5ee7e46d483e7a77fe7a303449ddd8ba549'),
+    (HERE / 'PureBadLink.lean', '2e5027ada7223ce572df9033e06b380899596447ebf3d45476fdf52d59b56179'),
+    (HERE / 'RichCubeChoice.lean', '33b5001bec27ac9bbebcf376720f7e43d07809103e88d913085414e6d64566e7'),
+    (HERE / 'FiniteApplication.lean', 'c8ec473856169926e1dc4b8244d78f6c3f29d8da4d28b3142056c6aeb2fe35ae'),
+    (HERE / 'IntegerScale.lean', 'a9297facdb988f14ae7180019c5fc306b3ede5b9dc6e7acd86112b2da2004c06'),
 )
 IMPORT = b'import Mathlib\n\n'
 NAMESPACE = b'namespace OMA.CoinCube489584\n\nopen OMA.S_mo_489584\n\n'
@@ -34,7 +38,7 @@ def main():
     if combined.count(IMPORT) != 1 or combined.count(b'def IsRep ') != 1 or combined.count(b'def UniqueSSR ') != 1 or combined.count(b'def Low ') != 1:
         raise ValueError('Unexpected import or foundational-definition count')
     audits = [line for line in combined.splitlines() if line.startswith(b'#print axioms ')]
-    if len(audits) != 15 or len(set(audits)) != len(audits):
+    if len(audits) != 25 or len(set(audits)) != len(audits):
         raise ValueError('Unexpected list of audit directives')
     target = HERE / 'FiniteCountCore.lean'
     target.write_bytes(combined)
