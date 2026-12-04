@@ -1,0 +1,99 @@
+{
+  "reviewer": "root agent, same multi-agent session",
+  "scope": "Ordinary mathematical review only; no full-root or quartic Lean certification.",
+  "original_packet_hashes": [
+    {
+      "name": "fixed-difference-gram-positivity.md",
+      "sha256": "e92ed071fc348b2b189b3c54f9e7021502f80d8c8bd02fc7da4c2657fd44304a"
+    },
+    {
+      "name": "verify_fixed_difference.py",
+      "sha256": "2310489629c1e5af450353264cab1066ac23efab344921ef37dfe851a1351984"
+    },
+    {
+      "name": "fixed_difference_results.json",
+      "sha256": "4212baef9aecbb84ffb968d379dc1f734b8d8c65a43cf332a304faf9830896a9"
+    },
+    {
+      "name": "parity-balanced-cubic-countermodel.md",
+      "sha256": "0d89f14321d4a85fc30f664ad73533286d09257f1b0dd52ce57afe7fdb0e8c65"
+    },
+    {
+      "name": "verify_parity_balanced_baseline.py",
+      "sha256": "b89325889b1e0bcfe60797e3ddf4d0405f50f119f6b2e3b98769af3ef4161955"
+    },
+    {
+      "name": "parity_balanced_baseline_results.json",
+      "sha256": "0060dc9f5c3a0f4c81308ff37b8c45be626e4b31243a7205ca6bbf66ef8bde2a"
+    },
+    {
+      "name": "ap-vertex-reduction-and-rank.md",
+      "sha256": "4c46456235ee34379c9e3877be1ea1af5fba8f90e8fc1639db4187cd580c520a"
+    },
+    {
+      "name": "verify_ap_vertex_reduction.py",
+      "sha256": "e132aded2f7462dee45c53842cc9a53a77626da3508cfce963e8d58dbed1b3fa"
+    },
+    {
+      "name": "ap_vertex_reduction_results.json",
+      "sha256": "94a07de9f93d5d06518f80852176742fdca9fe9121b82936bd4d42227a3fab42"
+    },
+    {
+      "name": "verify_parity_spectral_projection.py",
+      "sha256": "379e2c75c5e51317c8a3b03aed78a4cb1c58c0f9540fea3b747f68a20b0034dc"
+    },
+    {
+      "name": "verify_color_balanced_spectrum.py",
+      "sha256": "a60b61925f13c50708c5daf27ef760062b723df8ca3c5e0e44288b91cbf03d30"
+    },
+    {
+      "name": "pds-shift-endpoint-and-localization.md",
+      "sha256": "7cc6b50c74eb5cc5aecdf4d480396b2c5bb415431a320241bceeca0c56af0f42"
+    },
+    {
+      "name": "pds_shift_verifier.py",
+      "sha256": "571990657c42b22ce3d6d46251b3e2f1a0ed14a31b070aee05970fcfd4d17d49"
+    },
+    {
+      "name": "pds_orientation_verifier.py",
+      "sha256": "c6adf14c5b841ce6742c22df9574612c75162689713adaf5a4c3b4c19258622d"
+    },
+    {
+      "name": "pds_endpoint_verifier.py",
+      "sha256": "3dbf2e8c382bde13301ffe0e96cacf360591246dc16b768df3783c8ec896799f"
+    },
+    {
+      "name": "targeted-verification-receipt.json",
+      "sha256": "1fdbeebf350724439a3c02b2981d0daf820a8c2cf3b0d765bb65abecd87d23a3"
+    }
+  ],
+  "editorial_changes": [
+    "Correct relative provenance paths in fixed-difference note.",
+    "Add provenance and scope paragraph to parity-cubic note.",
+    "Make the common valid window range 2w-1<=m explicit in the PDS endpoint section."
+  ],
+  "reviewed_results": [
+    {
+      "result": "Every exact fixed-difference pair principal Gram block is PSD",
+      "checks": "Signed degree norms, hypergeometric covariance identity, two-sided AP incidence bound, repair operator bound and Schur margin 1071/400 were checked.",
+      "limitation": "Separate principal blocks do not supply joint fourth moments."
+    },
+    {
+      "result": "Globally parity-balanced cubic countermodel with both conditional PSD families",
+      "checks": "Balanced-sign finite rational law, within/cross-block covariances, two color kernels, compatible mixed-color margin inverse, AP Neumann repair, conditional graph gap, third cumulants and both cap inequalities were checked.",
+      "limitation": "No quartic moments are assigned. Surplus limit 1/4096 is for a relaxation, not an actual Sidon construction."
+    },
+    {
+      "result": "Forbidden four-set incidence decomposition and exact rank",
+      "checks": "AP multiplicity classification, bounded-degree residual edits, parallelogram overlap, label-kernel functional equations and parity Rayleigh formula were checked.",
+      "limitation": "Numerical eigenvalues are diagnostics. Their O(1) deficit cannot certify the required positive-surplus weighted model."
+    },
+    {
+      "result": "PDS shift identities and endpoint capacity",
+      "checks": "Extended binary profile endpoints, prefix correction, exact inversion count, parity term, endpoint exclusion/equality case and localization limitation were checked.",
+      "limitation": "Total collision demand does not establish narrow-band demand or a diameter improvement."
+    }
+  ],
+  "finite_diagnostics": "Exact source hashes and captured outputs retained. Floating-point spectral scripts are separated from exact rational/integer diagnostics.",
+  "full_target_proved": false
+}
