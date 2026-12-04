@@ -7036,11 +7036,365 @@ theorem H1_of_mixed (hr : RemainingMixed) : H1 := by
 
 end MathFleetCanonicalVega
 
+namespace MathFleetWeightedMantel
+
+open MathFleetFractionalRounding
+open scoped BigOperators
+
+/-- Ordered edge energy of a nonnegative weighting of a finite triangle-free graph. -/
+theorem weighted_mantel {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (f : V → ℝ) (hf : ∀ x, 0 ≤ f x) :
+    Q G f ≤ (∑ x, f x)^2 / 2 := by
+  classical
+  by_cases hU : (Finset.univ : Finset V).Nonempty
+  · let d : V → ℝ := fun x => ∑ y, if G.Adj x y then f y else 0
+    obtain ⟨v, _, hv⟩ := Finset.exists_max_image (Finset.univ : Finset V) d hU
+    let g : V → ℝ := fun x => if G.Adj v x then 0 else f x
+    let e : V → V → ℝ := fun x y => if G.Adj x y then g x * f y else 0
+    have hg (x : V) : 0 ≤ g x := by
+      by_cases h : G.Adj v x <;> simp [g, h, hf]
+    have hterm (x y : V) : (if G.Adj x y then f x * f y else 0) ≤ e x y + e y x := by
+      by_cases hxy : G.Adj x y
+      · by_cases hx : G.Adj v x
+        · have hy : ¬ G.Adj v y := hTF v x y hx hxy
+          simp [e, g, hxy, hxy.symm, hx, hy, mul_comm]
+        · by_cases hy : G.Adj v y
+          · simp [e, g, hxy, hxy.symm, hx, hy, mul_comm]
+          · simp only [e, g, if_pos hxy, if_pos hxy.symm, if_neg hx, if_neg hy]
+            nlinarith only [mul_nonneg (hf x) (hf y)]
+      · have hyx : ¬ G.Adj y x := fun h => hxy h.symm
+        simp [hxy, hyx, e]
+    have hcov : Q G f ≤ (∑ x, ∑ y, e x y) + (∑ x, ∑ y, e y x) := by
+      calc
+        Q G f ≤ ∑ x, ∑ y, (e x y + e y x) :=
+          Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun y _ => hterm x y
+        _ = _ := by simp only [Finset.sum_add_distrib]
+    have hflip : (∑ x : V, ∑ y : V, e y x) = ∑ x : V, ∑ y : V, e x y :=
+      Finset.sum_comm
+    rw [hflip] at hcov
+    have hrow (x : V) : (∑ y : V, e x y) = g x * d x := by
+      dsimp only [e, d]
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro y _
+      by_cases h : G.Adj x y <;> simp [h]
+    simp_rw [hrow] at hcov
+    have hupper : (∑ x, g x * d x) ≤ (∑ x, g x) * d v := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_le_sum fun x hx =>
+        mul_le_mul_of_nonneg_left (hv x hx) (hg x)
+    have hpart : (∑ x, g x) + d v = ∑ x, f x := by
+      dsimp only [d]
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro x _
+      by_cases h : G.Adj v x <;> simp [g, h]
+    rw [show (∑ x, g x) = (∑ x, f x) - d v by linarith only [hpart]] at hupper
+    nlinarith only [hcov, hupper, sq_nonneg ((∑ x, f x) - 2*d v)]
+  · have he : (Finset.univ : Finset V) = ∅ := Finset.not_nonempty_iff_eq_empty.mp hU
+    simp [Q, he]
+
+/-- Fill an independent set and take the remaining mass from an anticomplete set. -/
+theorem anticomplete_fractional {V : Type} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (w : V → ℝ) (hw : ∀ x, 0 ≤ w x) (A T : Finset V)
+    (hdis : Disjoint A T)
+    (hA : ∀ x ∈ A, ∀ y ∈ A, ¬ G.Adj x y)
+    (hAT : ∀ x ∈ A, ∀ y ∈ T, ¬ G.Adj x y)
+    (hlo : 11/50 ≤ ∑ x ∈ A, w x) (hhi : (∑ x ∈ A, w x) ≤ 1/2)
+    (hcap : 1/2 ≤ (∑ x ∈ A, w x) + ∑ x ∈ T, w x) :
+    ∃ s : V → ℝ, (∀ x, 0 ≤ s x ∧ s x ≤ w x) ∧
+      (∑ x, s x) = 1/2 ∧ Q G s ≤ 49/1250 := by
+  classical
+  let r : ℝ := 1/2 - ∑ x ∈ A, w x
+  let b : ℝ := ∑ x ∈ T, w x
+  have hr : 0 ≤ r := sub_nonneg.mpr hhi
+  have hrb : r ≤ b := by dsimp only [r,b]; linarith only [hcap]
+  have hsmall : r ≤ 7/25 := by dsimp only [r]; linarith only [hlo]
+  have hscale : ∃ c : ℝ, 0 ≤ c ∧ c ≤ 1 ∧ c*b = r := by
+    by_cases hb : b = 0
+    · refine ⟨0, le_refl _, by norm_num, ?_⟩
+      rw [zero_mul]
+      linarith only [hb, hr, hrb]
+    · have hbpos : 0 < b := lt_of_le_of_ne (le_trans hr hrb) (Ne.symm hb)
+      exact ⟨r/b, div_nonneg hr hbpos.le, (div_le_one hbpos).mpr hrb,
+        div_mul_cancel₀ _ hb⟩
+  obtain ⟨c, hc0, hc1, hcb⟩ := hscale
+  let f : V → ℝ := fun x => if x ∈ T then c*w x else 0
+  let s : V → ℝ := fun x => if x ∈ A then w x else f x
+  have hf (x : V) : 0 ≤ f x := by
+    by_cases hx : x ∈ T
+    · simpa only [f, if_pos hx] using mul_nonneg hc0 (hw x)
+    · simp [f, hx]
+  have hf_le (x : V) : f x ≤ w x := by
+    by_cases hx : x ∈ T
+    · simpa only [f, if_pos hx, one_mul] using mul_le_mul_of_nonneg_right hc1 (hw x)
+    · simpa only [f, if_neg hx] using hw x
+  have hs (x : V) : 0 ≤ s x ∧ s x ≤ w x := by
+    by_cases hx : x ∈ A
+    · simpa only [s, if_pos hx] using And.intro (hw x) (le_refl (w x))
+    · simpa only [s, if_neg hx] using And.intro (hf x) (hf_le x)
+  have hfilter (U : Finset V) : Finset.univ.filter (fun x : V => x ∈ U) = U := by
+    ext x
+    simp
+  have hfm : (∑ x, f x) = r := by
+    dsimp only [f]
+    rw [← Finset.sum_filter, hfilter, ← Finset.mul_sum]
+    exact hcb
+  have hpoint (x : V) : s x = (if x ∈ A then w x else 0) + f x := by
+    by_cases hx : x ∈ A
+    · have ht : x ∉ T := Finset.disjoint_left.mp hdis hx
+      simp [s, hx, f, ht]
+    · simp [s, hx]
+  have hsm : (∑ x, s x) = 1/2 := by
+    simp_rw [hpoint]
+    rw [Finset.sum_add_distrib, ← Finset.sum_filter, hfilter, hfm]
+    dsimp only [r]
+    ring
+  have hQ : Q G s = Q G f := by
+    unfold Q
+    apply Finset.sum_congr rfl
+    intro x _
+    apply Finset.sum_congr rfl
+    intro y _
+    by_cases he : G.Adj x y
+    · by_cases hx : x ∈ A
+      · have hy : y ∉ A := fun hy => hA x hx y hy he
+        have ht : y ∉ T := fun ht => hAT x hx y ht he
+        simp [s, f, he, hy, ht]
+      · by_cases hy : y ∈ A
+        · have ht : x ∉ T := fun ht => hAT y hy x ht he.symm
+          simp [s, f, he, hx, ht]
+        · simp [s, he, hx, hy]
+    · simp [he]
+  have hM := weighted_mantel G hTF f hf
+  rw [hfm] at hM
+  refine ⟨s, hs, hsm, ?_⟩
+  rw [hQ]
+  have hplus : 0 ≤ 7/25+r := by linarith only [hr]
+  nlinarith only [hM, mul_nonneg (sub_nonneg.mpr hsmall) hplus]
+
+theorem anticomplete_mask {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hTF : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (w : V → ℝ) (hw : ∀ x, 0 ≤ w x) (A T : Finset V)
+    (hdis : Disjoint A T)
+    (hA : ∀ x ∈ A, ∀ y ∈ A, ¬ G.Adj x y)
+    (hAT : ∀ x ∈ A, ∀ y ∈ T, ¬ G.Adj x y)
+    (hlo : 11/50 ≤ ∑ x ∈ A, w x) (hhi : (∑ x ∈ A, w x) ≤ 1/2)
+    (hcap : 1/2 ≤ (∑ x ∈ A, w x) + ∑ x ∈ T, w x) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ x ∈ I, w x) ≤ 1/2 ∧
+      1/2 - (∑ x ∈ I, w x) ≤ w j ∧ Q G
+        (fun x => if x ∈ I then w x else if x = j then 1/2 - (∑ v ∈ I, w v) else 0) ≤ 49/1250 := by
+  classical
+  obtain ⟨s, hs, hm, hQ⟩ := anticomplete_fractional G hTF w hw A T hdis hA hAT hlo hhi hcap
+  obtain ⟨I, j, hj, hI, hcap', hE⟩ := half_to_mask G w s hs hm
+  exact ⟨I, j, hj, hI, hcap', le_trans hE hQ⟩
+
+end MathFleetWeightedMantel
+
+namespace MathFleetFractionalRounding
+open scoped BigOperators
+
+/-- On any coordinatewise increasing segment of bounded allocations, the paired energy
+at the intermediate half is at most the larger endpoint energy. -/
+theorem nested_half {V : Type} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (w u v : V → ℝ) (K : ℝ)
+    (hu : ∀ i, 0 ≤ u i) (hv : ∀ i, 0 ≤ v i) (hcap : ∀ i, u i + v i ≤ w i)
+    (hl : (∑ i, u i) ≤ 1 / 2) (hh : 1 / 2 ≤ (∑ i, u i) + ∑ i, v i)
+    (h0 : P G w u ≤ K) (h1 : P G w (fun i => u i + v i) ≤ K) :
+    ∃ s : V → ℝ, (∀ i, 0 ≤ s i ∧ s i ≤ w i) ∧ (∑ i, s i) = 1 / 2 ∧ P G w s ≤ K := by
+  classical
+  let m := ∑ i, v i
+  have hm0 : 0 ≤ m := Finset.sum_nonneg (fun i _ => hv i)
+  by_cases hm : m = 0
+  · have hu_eq : (∑ i, u i) = 1 / 2 := by
+      change 1 / 2 ≤ (∑ i, u i) + m at hh
+      linarith
+    exact ⟨u, fun i => ⟨hu i, by linarith only [hcap i, hv i]⟩, hu_eq, h0⟩
+  have hmp : 0 < m := lt_of_le_of_ne hm0 (Ne.symm hm)
+  let t : ℝ := (1 / 2 - ∑ i, u i) / m
+  have ht0 : 0 ≤ t := div_nonneg (sub_nonneg.mpr hl) hm0
+  have ht1 : t ≤ 1 := by
+    apply (div_le_iff₀ hmp).mpr
+    change 1 / 2 ≤ (∑ i, u i) + m at hh
+    linarith
+  have htm : t * m = 1 / 2 - ∑ i, u i := by
+    dsimp only [t]
+    field_simp [ne_of_gt hmp]
+  have hvq : 0 ≤ Q G v := by
+    unfold Q
+    apply Finset.sum_nonneg
+    intro i _
+    apply Finset.sum_nonneg
+    intro j _
+    by_cases he : G.Adj i j
+    · simpa [he] using mul_nonneg (hv i) (hv j)
+    · simp [he]
+  refine ⟨fun i => u i + t*v i, ?_, ?_, ?_⟩
+  · intro i
+    have h := mul_le_mul_of_nonneg_right ht1 (hv i)
+    exact ⟨add_nonneg (hu i) (mul_nonneg ht0 (hv i)), by linarith only [hcap i, h]⟩
+  · rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+    change (∑ i, u i) + t*m = 1/2
+    linarith only [htm]
+  · rw [pair_line_identity]
+    have hc : t^2-t ≤ 0 := by nlinarith only [mul_nonneg ht0 (sub_nonneg.mpr ht1)]
+    have he := mul_nonpos_of_nonpos_of_nonneg hc hvq
+    have hL := mul_le_mul_of_nonneg_left h0 (sub_nonneg.mpr ht1)
+    have hR := mul_le_mul_of_nonneg_left h1 ht0
+    linarith only [he, hL, hR]
+
+/-- Two disjoint light shores of cheap cuts contradict the balanced-cut obstruction.
+Their complement overlap supplies exactly the missing half mass. -/
+theorem disjoint_light_shores {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (w : V → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hs : (∑ i, w i) = 1) (A B : Finset V) (hAB : Disjoint A B)
+    (hA : (∑ i ∈ A, w i) ≤ 1/2) (hB : (∑ i ∈ B, w i) ≤ 1/2)
+    (K : ℝ) (hpA : P G w (fun i => if i ∈ A then w i else 0) ≤ K)
+    (hpB : P G w (fun i => if i ∈ B then w i else 0) ≤ K) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧ (∑ i ∈ I, w i) ≤ 1/2 ∧
+      1/2 - (∑ i ∈ I, w i) ≤ w j ∧
+      P G w (fun z => if z ∈ I then w z else if z = j then 1/2 - ∑ i ∈ I, w i else 0) ≤ K := by
+  classical
+  let u : V → ℝ := fun i => if i ∈ A then w i else 0
+  let v : V → ℝ := fun i => if i ∈ A ∨ i ∈ B then 0 else w i
+  let b : V → ℝ := fun i => if i ∈ B then w i else 0
+  have hfin (S : Finset V) : Finset.univ.filter (fun x : V => x ∈ S) = S := by ext x; simp
+  have hum : (∑ i, u i) = ∑ i ∈ A, w i := by
+    dsimp only [u]; rw [← Finset.sum_filter, hfin]
+  have hbm : (∑ i, b i) = ∑ i ∈ B, w i := by
+    dsimp only [b]; rw [← Finset.sum_filter, hfin]
+  have huv (i) : u i + v i = w i - b i := by
+    by_cases ha : i ∈ A
+    · have hb := Finset.disjoint_left.mp hAB ha
+      simp [u,v,b,ha,hb]
+    · by_cases hb : i ∈ B <;> simp [u,v,b,ha,hb]
+  have hcap (i) : u i + v i ≤ w i := by
+    rw [huv]; have hb : 0 ≤ b i := by dsimp [b]; split <;> simp [hw]
+    linarith
+  have hu (i) : 0 ≤ u i := by dsimp [u]; split <;> simp [hw]
+  have hv (i) : 0 ≤ v i := by dsimp [v]; split <;> simp [hw]
+  have hsum : 1/2 ≤ (∑ i, u i) + ∑ i, v i := by
+    rw [← Finset.sum_add_distrib]
+    simp_rw [huv]
+    rw [Finset.sum_sub_distrib, hs, hbm]
+    linarith only [hB]
+  have hP : P G w (fun i => u i+v i) ≤ K := by
+    simp_rw [huv]
+    change Q G (fun i => w i-b i) + Q G (fun i => w i-(w i-b i)) ≤ K
+    simpa only [sub_sub_cancel, add_comm] using (show Q G b + Q G (fun i => w i-b i) ≤ K from hpB)
+  obtain ⟨s, hsw, hsm, hcost⟩ := nested_half G w u v K hu hv hcap (hum.trans_le hA) hsum hpA hP
+  obtain ⟨I, j, hj, hi, hh, he⟩ := half_to_mask_pair G w s hsw hsm
+  exact ⟨I, j, hj, hi, hh, le_trans he hcost⟩
+
+end MathFleetFractionalRounding
+namespace MathFleetCanonicalVega
+open scoped Classical
+
+def HasMantelFill (w : MathFleetVegaStructure.V → ℝ) : Prop :=
+  ∃ A T : Finset MathFleetVegaStructure.V, Disjoint A T ∧
+    (∀ x ∈ A, ∀ y ∈ A, ¬ graph.Adj x y) ∧
+    (∀ x ∈ A, ∀ y ∈ T, ¬ graph.Adj x y) ∧
+    11/50 ≤ (∑ x ∈ A, w x) ∧ (∑ x ∈ A, w x) ≤ 1/2 ∧
+    1/2 ≤ (∑ x ∈ A, w x) + ∑ x ∈ T, w x
+
+def HasCheapShorePair (w : MathFleetVegaStructure.V → ℝ) : Prop :=
+  ∃ A B : Finset MathFleetVegaStructure.V, Disjoint A B ∧
+    (∑ i ∈ A, w i) ≤ 1/2 ∧ (∑ i ∈ B, w i) ≤ 1/2 ∧
+    MathFleetFractionalRounding.P graph w (fun i => if i ∈ A then w i else 0) ≤ 2/25 ∧
+    MathFleetFractionalRounding.P graph w (fun i => if i ∈ B then w i else 0) ≤ 2/25
+
+def RemainingCutInterior : Prop :=
+  let V := Fin 8 ⊕ Fin 8
+  let adj : V → V → Prop := fun x y =>
+    match x, y with
+    | Sum.inl p, Sum.inl q =>
+      3 ≤ (q.val + 8 - p.val) % 8 ∧ (q.val + 8 - p.val) % 8 ≤ 5
+    | Sum.inl p, Sum.inr t | Sum.inr t, Sum.inl p =>
+      ((t.val = 0 ∨ t.val = 3) ∧ p.val < 3) ∨
+      ((t.val = 4 ∨ t.val = 1) ∧ 3 ≤ p.val ∧ p.val < 6) ∨
+      ((t.val = 2 ∨ t.val = 5) ∧ 6 ≤ p.val)
+    | Sum.inr t₁, Sum.inr t₂ =>
+      (t₁.val < 6 ∧ t₂.val < 6 ∧ ((t₁.val + 1) % 6 = t₂.val ∨ (t₂.val + 1) % 6 = t₁.val)) ∨
+      (t₁.val = 6 ∧ (t₂.val = 0 ∨ t₂.val = 4 ∨ t₂.val = 2 ∨ t₂.val = 7)) ∨
+      (t₂.val = 6 ∧ (t₁.val = 0 ∨ t₁.val = 4 ∨ t₁.val = 2 ∨ t₁.val = 7)) ∨
+      (t₁.val = 7 ∧ (t₂.val = 3 ∨ t₂.val = 1 ∨ t₂.val = 5 ∨ t₂.val = 6)) ∨
+      (t₂.val = 7 ∧ (t₁.val = 3 ∨ t₁.val = 1 ∨ t₁.val = 5 ∨ t₁.val = 6))
+  let Q : (V → ℝ) → ℝ := fun f =>
+    ∑ x, ∑ y, if adj x y then f x * f y else 0
+  let choose : (V → ℝ) → Finset V → V → (V → ℝ) :=
+    fun w I j z => if z ∈ I then w z else if z = j then 1 / 2 - ∑ x ∈ I, w x else 0
+  ∀ w : V → ℝ,
+    (∀ z, 0 ≤ w z) → (∑ z, w z) = 1 →
+    0 < w (Sum.inr 0) + w (Sum.inr 1) →
+    0 < w (Sum.inr 3) + w (Sum.inr 4) →
+    0 < w (Sum.inr 1) + w (Sum.inr 6) →
+    0 < w (Sum.inr 4) + w (Sum.inr 7) →
+    w (Sum.inr 0) + w (Sum.inr 2) + w (Sum.inr 4) + w (Sum.inr 7) ≤
+      w (Sum.inr 1) + w (Sum.inr 3) + w (Sum.inr 5) + w (Sum.inr 6) →
+    4 < 25 * Q w →
+    (∀ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ adj x y) → (∑ z ∈ I, w z) < 2 / 5) →
+    (∀ (I : Finset V) (j : V), j ∉ I →
+      (∑ z ∈ I, w z) ≤ 1 / 2 → 1 / 2 - (∑ z ∈ I, w z) ≤ w j →
+      2 < 25 * (Q (choose w I j) + Q (fun z => w z - choose w I j z))) →
+    ((∑ p : Fin 8, w (Sum.inl p)) ≤ 1 / 2) →
+    (¬ ∀ v : V, MathFleetVegaStructure.degree w v ≤ 13601 / 40000) →
+    (∀ v : V, w v < 1 / 5) →
+    (∀ c : Fin 5 → V, (∀ i j, graph.Adj (c i) (c j) ↔ MathFleetC5Incidence.cycAdj i j) →
+      2 / 5 < 13 * (∑ v ∈ MathFleetC5Incidence.bad graph.Adj c, w v) +
+        6 * (∑ v ∈ MathFleetC5Incidence.extraTwins graph.Adj c, w v)) →
+    (¬ ∃ c : Fin 5 → V, (∀ i j, graph.Adj (c i) (c j) ↔ MathFleetC5Incidence.cycAdj i j) ∧
+      (∀ i, 9 / 50 ≤ w (c i)) ∧ (∑ v ∈ (MathFleetC5Incidence.literalSet c)ᶜ, w v) ≤ 1 / 20) →
+    (¬ FiveCapRegion w) →
+    (¬ HasAnticompleteFill w) →
+    (¬ HasMantelFill w) → (¬ HasCheapShorePair w) →
+    ∃ (I : Finset V) (j : V), j ∉ I ∧
+      (∑ z ∈ I, w z) ≤ 1 / 2 ∧ 1 / 2 - (∑ z ∈ I, w z) ≤ w j ∧
+      25 * Q (choose w I j) ≤ 1
+
+theorem H1_of_cut_interior (hr : RemainingCutInterior) : H1 := by
+  apply H1_of_mixed
+  unfold RemainingMixed
+  dsimp only
+  intro w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight hfar hlit hbox hanti
+  have from_mask :
+      (∃ (I : Finset MathFleetVegaStructure.V) (j : MathFleetVegaStructure.V), j ∉ I ∧
+        MathFleetVegaStructure.mass w I ≤ 1 / 2 ∧ 1 / 2 - MathFleetVegaStructure.mass w I ≤ w j ∧
+        25 * MathFleetVegaStructure.Q (MathFleetVegaStructure.choose w I j) ≤ 1) →
+      ∃ (I : Finset MathFleetVegaStructure.V) (j : MathFleetVegaStructure.V), j ∉ I ∧
+        (∑ i ∈ I, w i) ≤ 1 / 2 ∧ 1 / 2 - (∑ i ∈ I, w i) ≤ w j ∧
+        25 * MathFleetVegaCap.Q (MathFleetVegaCap.choose w I j) ≤ 1 := by
+    rintro ⟨I,j,hj,hm,hc,hq⟩
+    exact ⟨I,j,hj,hm,hc, by rwa [shift_mask_energy]⟩
+  by_cases hm : HasMantelFill w
+  · obtain ⟨A,T,hd,ha,hat,hl,hh,hc⟩ := hm
+    obtain ⟨I,j,hj,hi,hp,he⟩ := MathFleetWeightedMantel.anticomplete_mask graph
+      MathFleetVegaStructure.adj_triangle_free w hw A T hd ha hat hl hh hc
+    apply from_mask
+    refine ⟨I,j,hj,hi,hp,?_⟩
+    change MathFleetVegaStructure.Q (MathFleetVegaStructure.choose w I j) ≤ 49/1250 at he
+    linarith only [he]
+  by_cases hp : HasCheapShorePair w
+  · obtain ⟨A,B,hd,ha,hb,hpa,hpb⟩ := hp
+    obtain ⟨I,j,hj,hi,hc,he⟩ := MathFleetFractionalRounding.disjoint_light_shores
+      graph w hw hs A B hd ha hb (2/25) hpa hpb
+    have he' : 25 * MathFleetFractionalRounding.P graph w (MathFleetVegaMasks.choose w I j) ≤ 2 := by
+      change MathFleetFractionalRounding.P graph w (MathFleetVegaMasks.choose w I j) ≤ 2/25 at he
+      linarith only [he]
+    exact from_mask (MathFleetVegaMasks.sparse_mask_of_pair w hs (MathFleetFractionalRounding.Q graph)
+      I j hj hi hc he')
+  · exact hr w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight hfar hlit hbox hanti hm hp
+
+end MathFleetCanonicalVega
+
 /- Worker research proof: the remaining obligation is the mixed-weight region. -/
 theorem OMA.solution : OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1 := by
   change MathFleetCanonicalVega.H1
-  apply MathFleetCanonicalVega.H1_of_mixed
-  unfold MathFleetCanonicalVega.RemainingMixed
+  apply MathFleetCanonicalVega.H1_of_cut_interior
+  unfold MathFleetCanonicalVega.RemainingCutInterior
   dsimp only
-  intro w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar hlit hbox hanti
+  intro w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar hlit hbox hanti hmantel hshores
   sorry
