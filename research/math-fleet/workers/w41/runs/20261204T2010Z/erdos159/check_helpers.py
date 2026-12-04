@@ -114,10 +114,15 @@ def main():
         require(set(compile_modules).isdisjoint(audit_modules), "compile/audit lists overlap")
         require(set(compile_modules) | set(audit_modules) == declared_sources,
                 "every declared source must be compiled or audited")
+        compile_errors = []
         for name in compile_modules:
             module = work / name
-            invoke(["lean", "--root=" + str(work), "-o", str(module.with_suffix(".olean")), str(module)],
-                   "compile-" + module.stem, work)
+            try:
+                invoke(["lean", "--root=" + str(work), "-o", str(module.with_suffix(".olean")), str(module)],
+                       "compile-" + module.stem, work)
+            except ValueError as error:
+                compile_errors.append(str(error))
+        require(not compile_errors, "; ".join(compile_errors))
         audits = []
         for name in audit_modules:
             module = work / name

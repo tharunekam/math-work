@@ -44,7 +44,8 @@ theorem private_neighbor_eq_of_charge [Finite V]
     (hp : PrivateNeighbor G I v p) (hr : PrivateNeighbor G I v r)
     (hqv : G.Adj q v) (hqp : G.Adj q p) : r = p := by
   by_contra hrp
-  have hpr : G.Adj p r := private_neighbors_adj G hI hv hp hr hrp.symm
+  have hpr : G.Adj p r :=
+    private_neighbors_adj G hI hv hp hr (fun heq : p = r => hrp heq.symm)
   have hqr : q ≠ r := twoNeighborsIn_ne_private G hq hr
   have hpv : p = v := (not_cycleFour_contained_iff G).mp hC4 hqr
     hqp hpr.symm hqv hr.2.1.symm
