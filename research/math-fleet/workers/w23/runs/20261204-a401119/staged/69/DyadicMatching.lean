@@ -138,7 +138,9 @@ theorem exists_direction_of_trace_coordinate {m : ℕ} (hm : 0< m)
   have he : u^(2^m)+u=1 := by rw [←asTraceSum_artinSchreier,hu,trace]
   have hq : u^(2^m)=u+1 := calc
     _=(u^(2^m)+u)+u := by rw [add_assoc,CharTwo.add_self_eq_zero u,add_zero]
-    _=u+1 := by rw [he,add_comm]
+    _=u+1 := by
+      rw [he]
+      exact add_comm (1 : GaloisField 2 (m+m)) u
   exact ⟨u,hq,(show directionNorm u=u^2+u by unfold directionNorm;ring).trans hu⟩
 
 end
@@ -181,7 +183,7 @@ section
 
 
 
-def directionPoint {m : ℕ} (u : GaloisField 2 (m+m)) (hu : u^(2^m)=u+1) :
+noncomputable def directionPoint {m : ℕ} (u : GaloisField 2 (m+m)) (hu : u^(2^m)=u+1) :
     ↥(directionTraceSet m) := ⟨directionNorm u,direction_norm_fixed hu,direction_norm_trace hu⟩
 
 end

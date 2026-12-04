@@ -271,7 +271,9 @@ theorem direction_row_eligible {m d : ℕ} (hm : 0< m)
   refine ⟨invfix,?_⟩
   rcases direction_trace_bit_of_fixed invfix with z|one
   · obtain ⟨v,hv,hv1,_,_,vo,_⟩:=asInverse_fixed_pair_of_trace_zero hm hb bf z
-    have der : (v+1)^d+v^d=b := by rw [invOnBase _ hv1,invOnBase _ hv,add_comm,vo]
+    have der : (v+1)^d+v^d=b := by
+      rw [invOnBase _ hv1,invOnBase _ hv]
+      exact (add_comm ((v+1)⁻¹) (v⁻¹)).trans vo
     exact False.elim (direction_two_pairs_avoid_base x b v hδ sep out nf hv der)
   · exact one
 
@@ -591,9 +593,16 @@ theorem direction_vertices_injective {I K : Type*} [Field K] [CharP K 2] (u v : 
   have neq (a : K) : a≠a+1 := by
     intro h
     exact zero_ne_one (add_left_cancel (show a+0=a+1 by rw [add_zero];exact h))
-  apply Prod.ext rfl
-  fin_cases k <;> fin_cases l <;> first | rfl | exact False.elim (Bool.noConfusion side) |
-    exact False.elim (neq _ e) | exact False.elim (neq _ e.symm)
+  apply congrArg (fun z : Fin 4 => (i,z))
+  fin_cases k <;> fin_cases l <;>
+    first
+    | rfl
+    | exact False.elim ((by decide : false ≠ true) side)
+    | exact False.elim ((by decide : true ≠ false) side)
+    | exact False.elim (neq (u i) e)
+    | exact False.elim (neq (u i) e.symm)
+    | exact False.elim (neq (v i) e)
+    | exact False.elim (neq (v i) e.symm)
 
 theorem direction_vertices_trace {K : Type*} [Field K] [CharP K 2] {m : ℕ} {u v : K}
     (hu : u^(2^m)=u+1) (hv : v^(2^m)=v+1) (k : Fin 4) :
@@ -657,7 +666,7 @@ theorem direction_trace_matching_embedding {J I : Type*} {m d : ℕ} (hm : 0< m)
       have he : (Sum.inr (i.1,directionSideIndex i.2) : J⊕(I×Bool))=Sum.inl j := by
         apply labels
         exact (direction_vertices_norm (u i.1) (v i.1) i.2).symm.trans eq
-      exact Sum.noConfusion he
+      cases he
     refine ⟨fun eq=>sep (congrArg directionNorm eq),?_⟩
     intro eq
     exact sep ((congrArg directionNorm eq).trans (direction_norm_translate _))
@@ -805,7 +814,7 @@ theorem direction_circle_unit_generator {m : ℕ} (hm : 0 < m) :
     ∃ a : (GaloisField 2 (m+m))ˣ, orderOf a=2^m+1 := by
   let K:=GaloisField 2 (m+m)
   let q:=2^m
-  have qp : 0 < q := Nat.pow_pos (by decide) _
+  have qp : 0 < q := Nat.pow_pos (by decide : 0 < (2 : ℕ))
   have hp : 0 < m+m := by omega
   obtain ⟨g,hg⟩:=(isCyclic_iff_exists_orderOf_eq_natCard (α:=Kˣ)).mp inferInstance
   have order : orderOf g=q*q-1 := by rw [hg,Nat.card_units,GaloisField.card 2 (m+m) hp.ne',pow_add]
@@ -856,7 +865,7 @@ theorem direction_exponent_sign_of_square {m d : ℕ} (hm : 0 < m)
     d%(2^m+1)=1 ∨ d%(2^m+1)=2^m := by
   let K:=GaloisField 2 (m+m)
   let q:=2^m
-  have qp : 0 < q := Nat.pow_pos (by decide) _
+  have qp : 0 < q := Nat.pow_pos (by decide : 0 < (2 : ℕ))
   obtain ⟨a,ha⟩:=direction_circle_unit_generator hm
   let w:K:=a.val
   have hc : w^(q+1)=1 := by
