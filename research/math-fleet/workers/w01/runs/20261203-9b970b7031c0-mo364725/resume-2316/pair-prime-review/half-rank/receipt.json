@@ -1,0 +1,149 @@
+{
+  "status": "All five modules compiled; actual Matrix.rank theorem and all printed declarations audited.",
+  "theorem": "W01MO364725.PairPrime.HalfRank.tetrahedron_boundary_half_rank",
+  "statement": "For any finite vertex set, any triangle rows R, any selected face columns S, and any field K, rank_Q of the restricted oriented boundary is at most twice rank_K. Entries are integer casts of the unchanged bd (unitChain t) r.",
+  "formal_scope": "The row-restricted tetrahedral half-rank lemma. The full two-prime theorem has an ordinary proof, while integral extension is still open.",
+  "reproduction": "After restoring the frozen ApexSlice and its pinned dependencies, bash build.sh Pivots OrderCount Geometry Core HalfRank",
+  "runtime": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "strict_options": [
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false"
+    ]
+  },
+  "official_project_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "operand_binding": {
+    "canonical_statement_git_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+    "archived_canonical_statement_sha256": "ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c",
+    "exact_definition_block": {
+      "byte_length": 1276,
+      "canonical_offset": 1378,
+      "sha256": "117ef3c8892b1cf165bb5d81d18feee2de8e096339588d9f43dd8fa6798ac637",
+      "compiled_module_source_sha256": "95852201fc7ab78054cfbf5f0d7a24b5774d5d0d9a42c481ce2efa591ba7fbd7"
+    },
+    "signed_R1_sha256": "b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8",
+    "exact_R1_helper_block": {
+      "byte_length": 7291,
+      "R1_offset": 1975,
+      "sha256": "345863df1f007633959ea1749c2598ce8c7f804dccf26399c4939c16249e0516",
+      "compiled_module_source_sha256": "4dc8351a7e0515f0111e63daf39a5f9b421d0a6ecc2070612fdaadf98cb38742"
+    },
+    "dependency_runtime_receipt_sha256": "4d30dcf954dee913bc26ad01031dbec1162dbfd86579d7a11a1ce0cccd93df78"
+  },
+  "apex_source_sha256": "04165ead7187b8ed142487e66e5795bdfc32950258f29c48e8fbb8b1e638b1fc",
+  "apex_receipt_sha256": "b86a2f2e36a39f91af9a699cb1a9e183e8903769dcd904e4e1bc35ee76528318",
+  "geometric_rank_argument_sha256": "38dda4f41dc23bd9f26cbdfa8962fd5f3c3b7107ecc11bb158c71fc248e53d13",
+  "two_prime_argument_sha256": "3d5476a37a522285dc1ae890f89e0583dd6dc5f079b0ea877602d2c34bac897a",
+  "audit_count": 13,
+  "modules": {
+    "Pivots": {
+      "source_sha256": "35832f83bf22249bb5ada55168459c50231a477da7fa24fee2e4116e9ebb67a0",
+      "log_sha256": "c45814bb771f4d509ebde77e94f5312803a31d6eccd638ade85b0632ab1b61a8",
+      "exit": 0,
+      "warnings": [],
+      "axiom_audits": {
+        "W01MO364725.PairPrime.HalfRank.incidence_nonzero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W01MO364725.PairPrime.HalfRank.triangular_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W01MO364725.PairPrime.HalfRank.insert_pivot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "OrderCount": {
+      "source_sha256": "dfa4b47d4c672b6d532c04acd6e989ec7ae1eddc27bfb582c26c4f4a8db87e97",
+      "log_sha256": "e75601bc72404c8f6c32e9a28cc37b553279ca5ca6516b55edfa920c43dfb4b0",
+      "exit": 0,
+      "warnings": [],
+      "axiom_audits": {
+        "W01MO364725.PairPrime.HalfRank.order_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W01MO364725.PairPrime.HalfRank.order_with_many_hits": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Geometry": {
+      "source_sha256": "fa7f7996ffd6117a1fea010b2454b50313d7dd9a8ae8a1b23fb0e6c0d9ee3837",
+      "log_sha256": "84d86c819c130c443ae8087a5571dc8421f4d80c29bceff46fdf679227f4282f",
+      "exit": 0,
+      "warnings": [],
+      "axiom_audits": {
+        "W01MO364725.PairPrime.HalfRank.hit_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W01MO364725.PairPrime.HalfRank.active_card_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Core": {
+      "source_sha256": "e1fdf659f4a15915c9fe5bccda7324bf8658fd36e85ba11aaaddc6683e93d4c6",
+      "log_sha256": "009758bdb5e38afde4b6217a4a856e2b44165ecc1563ddf0dea06223dc8e22d8",
+      "exit": 0,
+      "warnings": [
+        "Core.lean:53:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead."
+      ],
+      "axiom_audits": {
+        "W01MO364725.PairPrime.HalfRank.core_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W01MO364725.PairPrime.HalfRank.independent_half_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "HalfRank": {
+      "source_sha256": "bb99c77f355338b8d3a70c1db997e8d593c1183d8e5303c49763ccbf3aeb6c7c",
+      "log_sha256": "ff735c3d37597bd774212ddbb5fd02e53a4f00c3dd9fd7636f4f6c1712a8f990",
+      "exit": 0,
+      "warnings": [],
+      "axiom_audits": {
+        "W01MO364725.PairPrime.HalfRank.boundaryMatrix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W01MO364725.PairPrime.HalfRank.matrix_rank_eq_colRank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W01MO364725.PairPrime.HalfRank.choose_columns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W01MO364725.PairPrime.HalfRank.tetrahedron_boundary_half_rank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}
