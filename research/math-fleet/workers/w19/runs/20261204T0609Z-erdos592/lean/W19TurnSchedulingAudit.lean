@@ -1,0 +1,9 @@
+import W19TurnScheduling
+
+#print axioms W19TurnScheduling.deadlock_iff_two_cycles
+#print axioms W19TurnScheduling.at_most_one_ready
+#print axioms W19TurnScheduling.ready_count_eq_one
+#print axioms W19TurnScheduling.after_A_cuts_ready_iff
+#print axioms W19TurnScheduling.after_B_cuts_ready_iff
+#print axioms W19TurnScheduling.after_C_cuts_ready_iff
+#print axioms W19TurnScheduling.later_pair_cut_deadlocks
