@@ -53,7 +53,7 @@ theorem flow {m n k i : ℕ} {z : ℂ} (hk : 0 < k) (hm : k < m) (hn : k ≤ n)
     have hp := pivot_ne hk hm hn hi hz
     have hj : (i:ℂ)+1 ≠ 0 := by exact_mod_cast (show i+1 ≠ 0 by omega)
     simp only [gamma,forcing,lower,Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel]
-    field_simp only [hp,hj]
+    field_simp
     linear_combination hc
 
 theorem polynomial_eq {m n k : ℕ} (hm : 0 < m) (hk : 0 < k) (z : ℂ) (i : ℕ) :
