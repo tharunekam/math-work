@@ -64,16 +64,50 @@ jobs:
           "$HOME/.elan/bin/lean" --version | tee ../results/lean-version.txt
           grep -F '819816b2' ../results/lean-version.txt
           "$HOME/.elan/bin/lake" exe cache get > ../results/cache.log 2>&1 || "$HOME/.elan/bin/lake" exe cache get >> ../results/cache.log 2>&1
+      - name: Preserve checker inputs before execution
+        run: |
+          set -euo pipefail
+          cd canonical
+          sha256sum "proofs/$TARGET.lean" tools/check.sh > ../results/inputs.sha256
+          echo "bash tools/check.sh proofs/$TARGET.lean ../results/verdict.json" > ../results/command.txt
+          git rev-parse HEAD > ../results/upstream.txt
+          git -C ../formal rev-parse HEAD > ../results/formal-conjectures.txt
+          git -C ../formal/.lake/packages/mathlib rev-parse HEAD > ../results/mathlib.txt
+      - name: Upload reproducible inputs independently of the runner verdict
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-official-inputs-${{ github.sha }}
+          path: |
+            results/command.txt
+            results/lint.json
+            results/inputs.sha256
+            results/upstream.txt
+            results/formal-conjectures.txt
+            results/mathlib.txt
+            results/lean-version.txt
+          if-no-files-found: error
+          retention-days: 30
       - name: Run the unmodified canonical checker
         run: |
           set -uo pipefail
           export OMA_FC="$GITHUB_WORKSPACE/formal"
           cd canonical
-          echo "bash tools/check.sh proofs/$TARGET.lean ../results/verdict.json" > ../results/command.txt
-          bash tools/check.sh "proofs/$TARGET.lean" ../results/verdict.json > ../results/stdout.txt 2> ../results/stderr.txt
-          status=$?
+          bash tools/check.sh "proofs/$TARGET.lean" ../results/verdict.json > ../results/stdout.txt 2> ../results/stderr.txt &
+          checker_pid=$!
+          (
+            while kill -0 "$checker_pid" 2>/dev/null; do
+              date -u
+              free -m
+              ps -eo pid,comm,rss,etimes --sort=-rss | sed -n '1,6p'
+              sleep 45
+            done
+          ) &
+          monitor_pid=$!
+          status=0
+          wait "$checker_pid" || status=$?
+          kill "$monitor_pid" 2>/dev/null || true
           echo "$status" > ../results/exit.txt
-          cat ../results/verdict.json
+          if test -f ../results/verdict.json; then cat ../results/verdict.json; fi
           exit "$status"
       - name: Preserve the verdict and complete output
         if: always()
