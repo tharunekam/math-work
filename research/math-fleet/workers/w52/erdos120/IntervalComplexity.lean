@@ -10,7 +10,7 @@ open scoped BigOperators
 
 namespace Erdos120Research
 
-/-- If holes hit every translate in an interval at one positive dilation, then
+/-- If holes hit every translate in an interval at one nonnegative dilation, then
 the pairwise differences of hole intervals and scaled pattern intervals must
 cover the entire translation interval. -/
 theorem translation_length_le {k m : ℕ} {s L R : ℝ} (hs : 0 ≤ s)
@@ -54,6 +54,34 @@ theorem translation_length_le {k m : ℕ} {s L R : ℝ} (hs : 0 ≤ s)
         nsmul_eq_mul, ← Finset.mul_sum]
       ring
 
+/-- A decreasing sequence needs only N singleton intervals and a single interval
+for its tail. This yields a necessary lower bound on the interval complexity of
+any collection of holes which hits every translate at the indicated scale. -/
+theorem null_sequence_interval_cost {m : ℕ} {s L R : ℝ} (hs : 0 ≤ s)
+    (x : ℕ → ℝ) (hx : Antitone x) (hx0 : ∀ n, 0 ≤ x n)
+    (l r : Fin m → ℝ) (hlr : ∀ j, l j ≤ r j)
+    (hit : ∀ b ∈ Icc L R, ∃ n j, s * x n + b ∈ Icc (l j) (r j)) (N : ℕ) :
+    R - L ≤ ((N : ℝ) + 1) * (∑ j, (r j - l j)) + (m : ℝ) * s * x N := by
+  let u : Fin (N+1) → ℝ := Fin.cases 0 (fun i : Fin N => x i)
+  let v : Fin (N+1) → ℝ := Fin.cases (x N) (fun i : Fin N => x i)
+  have huv (i : Fin (N+1)) : u i ≤ v i := by
+    refine Fin.cases ?_ (fun j => ?_) i
+    · exact hx0 N
+    · exact le_rfl
+  have cover (b : ℝ) (hb : b ∈ Icc L R) :
+      ∃ i j t, t ∈ Icc (u i) (v i) ∧ s*t+b ∈ Icc (l j) (r j) := by
+    obtain ⟨n, j, hj⟩ := hit b hb
+    by_cases hn : n < N
+    · exact ⟨(⟨n,hn⟩ : Fin N).succ, j, x n, ⟨le_rfl, le_rfl⟩, hj⟩
+    · exact ⟨0, j, x n, ⟨hx0 n, hx (Nat.le_of_not_gt hn)⟩, hj⟩
+  have hwidth : ∑ i, (v i - u i) = x N := by
+    rw [Fin.sum_univ_succ]
+    simp [u, v]
+  simpa only [hwidth, Nat.cast_add, Nat.cast_one] using
+    translation_length_le hs u v l r huv hlr cover
+
 end Erdos120Research
 
 #print axioms Erdos120Research.translation_length_le
+
+#print axioms Erdos120Research.null_sequence_interval_cost
