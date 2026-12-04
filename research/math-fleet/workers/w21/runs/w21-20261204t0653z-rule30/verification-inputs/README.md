@@ -1,6 +1,6 @@
 # W21 canonical Rule30 research check
 
-This packet checks four explicitly named modules as standalone research. It is not the
+This packet checks seven explicitly named modules as standalone research. It is not the
 official OMA submission checker, and it never reports that the full prize problem
 is proved. The source formalizes the transport and conditional nonperiodicity
 criterion in the released W09 notes; unbounded actual-seed witnesses remain the
@@ -14,8 +14,9 @@ missing mathematical input.
 - Lean: 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`.
 - Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`; all nine dependency pins are
   checked against the unchanged canonical lockfile.
-- Candidates: witness transport, two-boundary screening, the finite-front age
-  limitation, and a local-energy strategy obstruction, with 24 named theorem declarations and
+- Candidates: witness transport, two-boundary screening, two certificate age
+  limitations, actual-seed support, a local-energy strategy obstruction, and a
+  finite prefix-extension classification, with 39 named theorem declarations and
   independent explicit type guards in `request.json`.
 - No imports from the sponsor's Lean 4.35 kit are allowed by this request.
 
@@ -35,17 +36,20 @@ output directory, the canonical build directory, and the nine pinned dependency
 build directories.
 
 The first run hit the explicit `-M6144` memory ceiling without a source diagnostic.
-This revision first runs a 60-second, import-only probe at the same ceiling. The
-probe declares no theorem and conveys no proof acceptance. The driver records
+Run `47290073092` then showed that the pure canonical import itself reaches that
+ceiling, whereas the witness module compiles at `-M12288`. That diagnostic is
+preserved in its original receipt and is not repeated here. The driver records
 `/proc/meminfo`, cgroup memory metadata when present, and cumulative child peak RSS.
 The candidate ceiling is at most 12,288 MiB while leaving 1,536 MiB below detected
 physical/cgroup capacity; it fails if the baseline 6,144 MiB cannot be supported.
 The exact selected cap is in `candidate-memory-limit.json`.
 
-Supported options `profiler`, `profiler.threshold`, `trace.profiler`, and
-`trace.profiler.threshold` record proof-elaboration costs. Their definitions and
-named `Elab.definition.value` traces were read at the exact pinned Lean compiler
-commit; origin hashes are in `provenance/lean-profiler-options.json`.
+Supported profiling options record declaration-elaboration costs. Only the named
+`Elab.definition.header` and `Elab.definition.value` trace classes are explicitly
+enabled. The general nested-trace threshold is 1,000 seconds, exceeding each
+300-second candidate timeout, so recursive tactic traces remain suppressed.
+Option and trace definitions were read at the exact pinned Lean compiler commit;
+origin hashes are in `provenance/lean-profiler-options.json`.
 
 After compilation, a fresh guard imports the compiled research module, checks
 each independently supplied theorem type, and prints every theorem's axioms.

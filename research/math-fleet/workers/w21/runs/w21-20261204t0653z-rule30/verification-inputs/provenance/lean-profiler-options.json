@@ -1,43 +1,45 @@
 {
-  "scope": "Pinned compiler diagnostic-option provenance only; no proof acceptance.",
-  "compiler_repository": "leanprover/lean4",
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "sources": [
-    {
-      "path": "src/Lean/Util/Profile.lean",
-      "git_blob": "df21629886ce8b69c8ffea99b9ab3ea4bdb27a71",
-      "option_definitions": [
-        "profiler : Bool (default false)",
-        "profiler.threshold : Nat (milliseconds, default 100)"
-      ],
-      "observation": "profileit prints and accumulates category/declaration time; cumulative output goes to stderr.",
-      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/Profile.lean"
-    },
-    {
-      "path": "src/Lean/Util/Trace.lean",
-      "git_blob": "4d441f69db37a760f7e9df53643c694e73b45713",
-      "option_definitions": [
-        "trace.profiler : Bool (default false)",
-        "trace.profiler.threshold : Nat (milliseconds, default 10)"
-      ],
-      "observation": "Activates nested trace nodes above the threshold and annotates execution time; no profiler HTTP serving or external export is enabled.",
-      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/Trace.lean"
-    },
-    {
-      "path": "src/Lean/Elab/MutualDef.lean",
-      "git_blob": "81f3d84a62a9cfc1ef4502eb8c2e6b69618d9b2f",
-      "observation": "Elab.definition.header and Elab.definition.value trace nodes name the declaration; enabled profiling can localize completed declaration elaboration.",
-      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/MutualDef.lean"
-    }
-  ],
+  "compiler_repository": "leanprover/lean4",
   "flags": [
     "-Dprofiler=true",
     "-Dprofiler.threshold=20",
     "-Dtrace.profiler=true",
-    "-Dtrace.profiler.threshold=20"
+    "-Dtrace.profiler.threshold=1000000",
+    "-Dtrace.Elab.definition.header=true",
+    "-Dtrace.Elab.definition.value=true"
   ],
   "limitations": [
-    "A fatal allocation exception may precede flush of the current command; completed earlier command traces and import baseline still aid diagnosis.",
-    "The generated import-only probe at -M6144 has a 60-second limit and no theorem-acceptance meaning."
+    "Only declaration header/value trace classes are explicitly enabled; all other nested traces have a threshold greater than the 300-second candidate timeout.",
+    "The negative import-only -M6144 diagnostic is already preserved in run47290073092 and is not repeated."
+  ],
+  "scope": "Pinned compiler diagnostic-option provenance only; no proof acceptance.",
+  "sources": [
+    {
+      "git_blob": "df21629886ce8b69c8ffea99b9ab3ea4bdb27a71",
+      "observation": "profileit prints and accumulates category/declaration time; cumulative output goes to stderr.",
+      "option_definitions": [
+        "profiler : Bool (default false)",
+        "profiler.threshold : Nat (milliseconds, default 100)"
+      ],
+      "path": "src/Lean/Util/Profile.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/Profile.lean"
+    },
+    {
+      "git_blob": "4d441f69db37a760f7e9df53643c694e73b45713",
+      "observation": "Activates nested trace nodes above the threshold and annotates execution time; no profiler HTTP serving or external export is enabled.",
+      "option_definitions": [
+        "trace.profiler : Bool (default false)",
+        "trace.profiler.threshold : Nat (milliseconds, default 10)"
+      ],
+      "path": "src/Lean/Util/Trace.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/Trace.lean"
+    },
+    {
+      "git_blob": "81f3d84a62a9cfc1ef4502eb8c2e6b69618d9b2f",
+      "observation": "Elab.definition.header and Elab.definition.value trace nodes name the declaration; enabled profiling can localize completed declaration elaboration.",
+      "path": "src/Lean/Elab/MutualDef.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Elab/MutualDef.lean"
+    }
   ]
 }

@@ -159,8 +159,8 @@ def validate_request(request):
         require(not re.search(r"\b(?:by|sorry|admit|axiom)\b|[\n\r#\"«»]|/-|--|:=", row["expected_type"]),
                 "expected type must be a single pure expression")
     require(bool(request.get("milestone")), "missing substantive research milestone")
-    require(request.get("resource_limits") == {"candidate_max_memory_mib": 12288, "host_reserve_mib": 1536,
-            "import_probe_memory_mib": 6144, "import_probe_timeout_seconds": 60}, "unreviewed diagnostic/resource request")
+    require(request.get("resource_limits") == {"candidate_max_memory_mib": 12288, "host_reserve_mib": 1536},
+            "unreviewed resource request")
 
 
 def invoke(command, cwd, results, label, env, timeout):
@@ -377,16 +377,6 @@ def main():
             [str(formal / ".lake/packages" / name / ".lake/build/lib/lean") for name in sorted(request["runtime"]["packages"])])
         write_json(results / "compile-environment.json", {"LEAN_PATH": env["LEAN_PATH"], "LEAN_NUM_THREADS": "1",
                    "ELAN_TOOLCHAIN": env["ELAN_TOOLCHAIN"], "python_version": sys.version, "platform": sys.platform})
-        # A bounded diagnostic only. It declares no theorem and confers no acceptance.
-        probe = sources / "W21Rule30ImportProbe.lean"
-        probe.write_text("import FormalConjectures.Other.Rule30\n", encoding="utf-8")
-        shutil.copyfile(probe, results / "ImportProbe.lean")
-        probe_command = [str(compiler), "--json", "-j1", "-M6144", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
-                         "--root=" + str(sources), str(probe)]
-        probe_rc = invoke(probe_command, sources, results, "import-probe", env, 60)
-        write_json(results / "import-probe-result.json", {"scope": "resource_diagnostic_only", "acceptance_meaning": None,
-                   "exit_code": probe_rc, "memory_mib": 6144, "timeout_seconds": 60,
-                   "source_sha256": sha(probe.read_bytes()), "full_target_proved": False})
         memory = candidate_memory_limit(resource_snapshot(), request)
         write_json(results / "candidate-memory-limit.json", memory)
         memory_flag = "-M" + str(memory["selected_candidate_memory_mib"])
@@ -398,12 +388,14 @@ def main():
             destination.parent.mkdir(parents=True, exist_ok=True)
             label = "module-" + str(index + 1)
             command = [str(compiler), "--json", "-j1", memory_flag, "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
-                       "-Dprofiler=true", "-Dprofiler.threshold=20", "-Dtrace.profiler=true", "-Dtrace.profiler.threshold=20",
+                       "-Dprofiler=true", "-Dprofiler.threshold=20", "-Dtrace.profiler=true", "-Dtrace.profiler.threshold=1000000",
+                       "-Dtrace.Elab.definition.header=true", "-Dtrace.Elab.definition.value=true",
                        "--root=" + str(sources), "-o", str(destination), str(source)]
             require(invoke(command, sources, results, label, env, 300) == 0, "candidate module failed: " + row["module"])
             read_messages(results / (label + ".stdout.log"))
             require(destination.is_file(), "candidate compilation produced no olean")
             outputs.append({"module": row["module"], "olean_sha256": sha(destination.read_bytes())})
+            write_json(results / "module-outputs.json", outputs)
         write_json(results / "module-outputs.json", outputs)
         guard_text, audit_requests = make_guard(request)
         guard = sources / "W21Rule30Audit.lean"

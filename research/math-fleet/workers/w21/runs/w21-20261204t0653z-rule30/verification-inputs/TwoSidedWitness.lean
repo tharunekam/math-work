@@ -35,7 +35,7 @@ theorem xor_rule_center (a b c r s : Bool) :
   cases a <;> cases b <;> cases c <;> cases r <;> cases s <;> rfl
 
 theorem and_rotate (a b c : Bool) :
-    a && (b && c) = (b && a) && c := by
+    (a && (b && c)) = ((b && a) && c) := by
   cases a <;> cases b <;> cases c <;> rfl
 
 theorem step_diff_of_center_eq {a b : ℤ → Bool} {i : ℤ}
@@ -85,12 +85,14 @@ theorem two_boundary_identity {a b : ℤ → Bool} (d : ℕ)
           have hright :
               xor (Rule30.step a ((n + 1 : ℕ) : ℤ))
                   (Rule30.step b ((n + 1 : ℕ) : ℤ)) =
-                (!a ((n + 1 : ℕ) : ℤ)) &&
-                  xor (a ((n + 2 : ℕ) : ℤ)) (b ((n + 2 : ℕ) : ℤ)) := by
+                ((!a ((n + 1 : ℕ) : ℤ)) &&
+                  xor (a ((n + 2 : ℕ) : ℤ)) (b ((n + 2 : ℕ) : ℤ))) := by
             have hc := h ((n + 1 : ℕ) : ℤ) (by omega) (by omega)
             have hl := h (((n + 1 : ℕ) : ℤ) - 1) (by omega) (by omega)
             have hp : ((n + 1 : ℕ) : ℤ) + 1 = ((n + 2 : ℕ) : ℤ) := by omega
-            simpa [hl, hp] using step_diff_of_center_eq hc
+            have hs := step_diff_of_center_eq hc
+            rw [hl, hp] at hs
+            simpa using hs
           have hi := ih (a := Rule30.step a) (b := Rule30.step b) (by omega) hinter
           rw [evolve_step, evolve_step, hleft, hright, and_rotate] at hi
           exact hi
