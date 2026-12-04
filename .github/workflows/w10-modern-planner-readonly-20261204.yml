@@ -1,0 +1,52 @@
+name: W10 modern planner read-only check
+on:
+  push:
+    branches:
+      - research/w10-modern-planner-readonly-20261204
+    paths:
+      - .github/workflows/w10-modern-planner-readonly-20261204.yml
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run original pinned Python planner on exact live Git blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir snapshots
+          cd snapshots
+          git init -q
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --no-tags --depth=1 --filter=blob:none origin 1c46c68b9801ea85f4e339eecb492e2f063b6ed2
+          git show FETCH_HEAD:tools/agent_claims.py > agent_claims.py
+          test "$(git hash-object agent_claims.py)" = 64238cfd456f6017c3e78dbf0747b44ac0cb435d
+          git fetch --no-tags --depth=1 --filter=blob:none origin refs/heads/agent-operations
+          head=$(git rev-parse FETCH_HEAD)
+          blob=$(git rev-parse "$head:research/agent-operations/CONTROL.json")
+          git show "$head:research/agent-operations/CONTROL.json" > CONTROL.json
+          git fetch --no-tags --depth=1 --filter=blob:none origin refs/heads/math-fleet-control
+          legacy_head=$(git rev-parse FETCH_HEAD)
+          legacy_blob=$(git rev-parse "$legacy_head:research/math-fleet/CONTROL.json")
+          git show "$legacy_head:research/math-fleet/CONTROL.json" > legacy.json
+          python3 - <<'PY'
+          import datetime,json
+          action={"op":"claim","track":"lefttosolve","task":"Erdos126.erdos_126.variants.isLittleO","run_id":"w10-automation-erdos126-20261204","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          with open("action.json","w") as f: json.dump(action,f)
+          PY
+          python3 agent_claims.py --state CONTROL.json --action action.json --head "$head" --blob "$blob" --legacy-state legacy.json --legacy-head "$legacy_head" --legacy-blob "$legacy_blob" > proposal.json
+          python3 - <<'PY'
+          import json,base64,textwrap
+          p=json.load(open("proposal.json"))
+          print("PLANNER_SUMMARY:"+json.dumps({k:v for k,v in p.items() if k!="content"}))
+          print("PLANNER_ACTION:"+open("action.json").read())
+          if p.get("changed"):
+              for s in textwrap.wrap(base64.b64encode(p["content"].encode()).decode(),120):
+                  print("PLANNER_B64:"+s)
+          PY
+          echo "READ_ONLY: no registry writes or claims performed"
+          git ls-remote origin refs/heads/agent-operations refs/heads/math-fleet-control
