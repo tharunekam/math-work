@@ -434,6 +434,10 @@ The upstream merge receipt records PRs 151442, 151058, 150996, 150699 and 150538
 
 For a fixed event chronology and visibility masks, `W19SpikeInflation.all_iff_spikes` reduces simultaneous realizability of arbitrary right heights up to K to the single-peak requirements on that very same chronology. The exact physical fixture X=(1,1,1,1), Y=(1,2,1) demonstrates that the original flat aligned schedule cannot always be inflated, since two constraints share identical endpoints with different maxima. A different schedule does realize the mixed target. This focuses new proof work on finding chronologies with suitable separation. A new hosted request replays the original seven/six result and the later unrestricted, structural and conditional roots together.
 
+## Successor checkpoint and upstream verification
+
+The all-length flat-right proof, fixed-record theorem, spike criterion and requested ten-root hosted replay belong to `8e1a7b58daf7475169e1f440631fe00a446d04c9`, GitHub Actions run `47342024516`. The exact native receipts were already green there. `Target.lean` retains two open goals in the mathematical classification. The clean upstream checker, staging and catalog remain pinned across the refresh to main `6f1538f482d03e0cff7d7d8da9f02f033d33e0ce`; all eleven relevant Git blobs match. No competing exact upstream PR was found, and the canonical submission path is still absent. The temporary generation-six research session can hand off the retained w19 problem claim on this immutable checkpoint. After acquiring the next free generation, continue with the nonconstant right profiles. See `finite-model/SPIKE_INFLATION.md`, `finite-model/ALL_FLAT_ONE.md` and the latest `FRONTIER_INDEX.md`.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
