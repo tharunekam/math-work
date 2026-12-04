@@ -78,7 +78,9 @@ theorem integrated (k : ℕ) (b : C) (z : ℂ) (d : ℕ) (a : ℝ) (ha : 0 < a)
   have hm : Integrable (mixture F H z (d+1)) μ :=
     (integrable_finsetSum _ (fun q _ => rawIntegrable μ F H z integ q)).congr (hb.mono (fun _ h => h.2))
   change (∫ v,price H z (d+1) v ∂μ) = _
-  rw [integral_congr_ae (hb.mono (fun _ h => h.1)),
-    integral_sub ((hi _).add hm) (hi _),integral_add (hi _) hm]
+  have esub := integral_sub ((hi d).add hm) (hi (d+1))
+  have eadd := integral_add (hi d) hm
+  exact (integral_congr_ae (hb.mono (fun _ h => h.1))).trans
+    (esub.trans (congrArg (fun v : ℂ => v - ∫ x, incLevel F H z (d+1) x ∂μ) eadd))
 
 end WastlundGhostGroupedRateCore
