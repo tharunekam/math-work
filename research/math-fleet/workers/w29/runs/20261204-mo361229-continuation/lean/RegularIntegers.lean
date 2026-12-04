@@ -72,6 +72,7 @@ theorem int_mul_injective_of_equiv [IsDomain R] (e : profCompl R ≃+* profCompl
   funext m
   apply completed_int_mul_injective m z hz
   let q := (Pi.evalRingHom (fun m : MaximalSpectrum R ↦ Completed m) m).comp f
+  change (z : Completed m) * q x = (z : Completed m) * q y
   simpa only [map_mul, map_intCast] using congrArg q h
 
 /-- In mixed characteristic, every nonzero rational integer acts injectively in the target. -/
