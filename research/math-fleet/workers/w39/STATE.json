@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T23:01:57Z",
+  "updated_at": "2026-12-04T23:07:27Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Seek a target or mechanism that overcomes both the fixed-row prime multiplicities and the observed 355-wheel limitations; do not repeat finite groups already marked checked.",
+  "next_action": "Formalize the finite-period two-row exclusion; pursue simultaneous zero-residue and longer Catalan prefixes, checking all actual prime equality exceptions; assess candidate height and remaining rows.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -314,5 +314,26 @@
       "Every m>=2 occurs as a string of consecutive-prime residual representations using t=1 alone for infinitely many inputs on this progression, and separately for t=107440632."
     ],
     "type": "written deduction using published theorems; counts computed, not a Lean-verified proof of the root"
+  },
+  "joint_row_covers": {
+    "shifts": [
+      1,
+      2
+    ],
+    "period": 10080,
+    "odd_primes": [
+      34,
+      35
+    ],
+    "parities": [
+      "odd",
+      "even"
+    ],
+    "exact_equality_exceptions": [
+      0,
+      0
+    ],
+    "verification": "two independent arithmetic checks, no Lean result asserted yet",
+    "directory": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers"
   }
 }

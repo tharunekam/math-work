@@ -1,0 +1,7 @@
+# Two simultaneous Catalan rows excluded on entire progressions
+
+For each parity the corresponding packet exhibits a pair (R,M) such that **no** integer n≡R mod M has an odd-prime representation n=p+F_s+C_t with C_t≡1 or 2 mod M. This includes every representation with Catalan index t=1 or 2. It does not assert that every t has either residue.
+
+For each of the 10,080 Fibonacci states modulo the indicated full CRT modulus, both candidate shifts were checked without assuming that a prime divisible by a screening prime is automatically composite. Root's separately implemented check formed g=gcd((R+M−((F_s+d) mod M)) mod M,M), for d=1 and 2. In every state g>1, and either g≤2 or (g+F_s+d) mod M differs from R. A putative odd prime p in the residual class would have gcd(p,M)=g, hence would equal g; each case contradicts the checked conditions. The Fibonacci residue pair returns to (0,1) after all 10,080 steps, so this argument covers all indices, without a height cutoff. Two parities, two shifts, 40,320 checks. The odd progression uses 34 distinct odd primes; the even one uses 35. Each displayed prime is needed by its listed assignment; no claim of optimality across assignments.
+
+Each directory has its exact residue assignment, full CRT representative and period, and standalone verifier. Example: `cd pair-odd; node verify-odd.mjs certificate.json`. These are independently checked arithmetic proofs. At this checkpoint a Lean verification is being developed; this packet is **not** a Lean proof of the registered Hou–Zeng conjecture.

@@ -1,0 +1,5 @@
+# Baseline with modulus 312018
+
+Chen and Li ([primary paper](https://doi.org/10.1080/00150517.2025.2475883)) proved that the two p+F-free classes modulo 312018 are 208641 and 218331. For N≡208641 this rules out every Catalan row with C_t≡0 or −9690; for N≡218331 the shifts are 0 or +9690. No residue class of this modulus alone can eliminate both C_1=1 and C_2=2. The explicitly larger joint-row covers in the neighboring directory do eliminate them simultaneously.
+
+The whole Fibonacci orbit modulo 312018 has 144 index classes and 103 different Fibonacci residues. For **every** target phase r, sum across t≤H the number of s mod 144 such that gcd(r−C_t−F_s,312018)=1. For H=2 the sharp minimum is 30, uniquely at r=204767; for H=128 it is 2126, uniquely at r=27761. The corresponding limiting progression means for these finite rows are at least 1.77666565 and 125.90637240. The formula is proved in [the general mean note](../lifted-355/PROGRESSION-MASS.md). These are mathematical means; they impose no such minimum on an individual n. `node verify.mjs` reproduces every stated count and all minimizing phases.

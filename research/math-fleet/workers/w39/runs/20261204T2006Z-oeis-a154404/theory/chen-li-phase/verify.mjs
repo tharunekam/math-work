@@ -1,0 +1,5 @@
+function phaseScan(H=128){const M=312018,phi=76032,T=144,Q=[2,3,7,17,19,23];let f=[],a=0,b=1;do{f.push(a);[a,b]=[b,(a+b)%M]}while(a||b!==1);if(f.length!==T)throw Error("period");const units=new Uint8Array(M);for(let i=0;i<M;i++)units[i]=+Q.every(q=>i%q!==0);if(units.reduce((a,b)=>a+b,0)!==phi)throw Error("totient");let d=new Uint16Array(M);for(let h of f)for(let r=0,z=M-h;r<M;r++,z++){if(z===M)z=0;d[r]+=units[z]}
+ const no=[];for(let r=0;r<M;r++)if(d[r]===0)no.push(r);if(String(no)!=="208641,218331")throw Error("escape phases");const stats=[],sum=new Uint32Array(M);let c=1n;for(let t=1;t<=H;t++){c=c*BigInt(4*t-2)/BigInt(t+1);let h=Number(c%BigInt(M));for(let r=0,z=M-h;r<M;r++,z++){if(z===M)z=0;sum[r]+=d[z]}
+ if([1,2,3,4,8,16,32,64,128].includes(t)){let mn=1e9,mx=-1,res=[];for(let r=0;r<M;r++){let x=sum[r];if(x<mn){mn=x;res=[r]}else if(x===mn)res.push(r);mx=Math.max(mx,x)}stats.push({t,minimum:mn,maximum:mx,minimizing_phases:res,at_208641:sum[208641],at_218331:sum[218331]});}}
+ return {modulus:M,totient:phi,fibonacci_period:T,fibonacci_distinct:new Set(f).size,no_unit_escape:no,stats};}
+console.log(JSON.stringify(phaseScan(),null,2));
