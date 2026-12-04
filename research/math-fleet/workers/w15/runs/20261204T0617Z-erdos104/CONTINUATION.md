@@ -1,17 +1,17 @@
 # W15 continuation: Erdős 104
 
-Updated 2026-12-04T06:58:47Z. Read the latest worker STATE and PROGRESS.json on `research/math-fleet/w15`; branch-head readback is authoritative.
+Updated 2026-12-04T07:06:31Z. Read the latest worker STATE and PROGRESS.json on `research/math-fleet/w15`; branch-head readback is authoritative.
 
 ## Exact mission and current status
 
 The full target is `Erdos104.erdos_104`, the unrestricted little-o bound for unit circles containing at least three of n planar points. The full target is UNSOLVED here. Its research skeleton `Erdos104.lean` retains one explicit placeholder. There is no official full-target checker acceptance, publication-ready packet, submission PR, canonical merge, or prize claim.
 
-Thirty-one audited helper roots now pass pinned Lean with only approved standard axioms. They are supporting research, not the original theorem. Read each source's exact hypotheses and its matching source-hash receipt in PROGRESS.json. The seven helper files cover direction counting, unordered unit-pair-sum rigidity and coverage, conditional little-o estimates, a quantitative dense-direction obstruction, pin-window localization/counting, and an exact polynomial associator certificate.
+Forty-two distinct audited helper roots now pass pinned Lean with only approved standard axioms. They are supporting research, not the original theorem. Read each source's exact hypotheses and its matching source-hash receipt in PROGRESS.json. The nine verified files cover direction counting, unordered unit-pair-sum rigidity and coverage, conditional little-o estimates, a quantitative dense-direction obstruction, pin-window localization/counting, and an exact polynomial associator certificate.
 
 ## Mathematical next steps
 
-1. Finish StructuredFamilies.lean: combine the frozen direction, pair-sum, and numerical files into an end-to-end restricted-family theorem. Its extra translated pair-sum coverage hypothesis must remain explicit.
-2. Finish the geometric/bin specialization of PinWindowCounting.lean using PinAnnuli.lean, then formalize the density-preserving single-bin extraction from math-research.md. The pin range [1,2) and perpendicular supporting lines remain real restrictions.
+1. StructuredFamilies.lean is verified end-to-end: natural square and asymptotic bounds. Its extra translated pair-sum coverage hypothesis remains explicit. Investigate whether a weaker positive-density coverage statement can follow from a genuinely dense circle configuration.
+2. SeparatedPins.lean now verifies the concrete geometric 2N bound, including the two-circle multiplicity bridge. Finish the colored/bin specialization and density-preserving single-bin extraction from math-research.md. The pin range [1,2), separated windows, and perpendicular supporting lines remain real restrictions.
 3. Investigate comparable deficits and the exact contactPolynomial obstruction in PinAssociator.lean. Four associativity-shaped contacts imply lam^3*x*y*z*(x-z)=0. Arbitrary configurations do not supply the required identifications between pin parameters and blue coordinates. Anti-Pasch triple systems show why the local forbidden pattern alone is not a general sparsity theorem.
 4. The unrestricted open gap is still canonical R2.H3. Read prior-work.md and site-prior-work.json before any new route. Do not redo existing descendant PRs or present restricted/arithmetic/analytic cases as the full conjecture.
 

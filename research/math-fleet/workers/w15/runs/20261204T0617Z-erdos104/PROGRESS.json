@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T06:58:47Z",
+  "updated_at": "2026-12-04T07:06:31Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -56,6 +56,22 @@
       "source_sha256": "7dfc2c622f55576fd1d5afb85db82d71257eec6bddbf96e879805911704b931e",
       "exit_status": 0,
       "receipt": "receipts/dense-direction-obstruction.json"
+    },
+    {
+      "file": "StructuredFamilies.lean",
+      "theorems": 2,
+      "source_sha256": "d1a082e40fe92a587247aa5290cf4a685ae94b02f71e6add52dcc9b3518f7261",
+      "exit_status": 0,
+      "receipt": "structured-families-checker-receipt.json",
+      "scope": "End-to-end square and little-o bounds with explicit translated pair-sum coverage"
+    },
+    {
+      "file": "SeparatedPins.lean",
+      "theorems": 9,
+      "source_sha256": "28a6103329a1e5464e02d40b6477acc28e3fbfbd5408cecc8508a4aeb599c9e0",
+      "exit_status": 0,
+      "receipt": "receipts/separated-pins.receipt.json",
+      "scope": "Concrete 2|B| bound with perpendicular lines, heights in [1,2), and disjoint pin windows"
     }
   ],
   "approved_axioms": [
@@ -65,15 +81,16 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "End-to-end structured-family integration",
-    "CI mirror for pinned helper verification",
-    "Remaining exact-incidence invariant and unrestricted geometric sparsity"
+    "Independent coverage-gap and mathematical review",
+    "Pinned CI mirror for all verified helpers",
+    "Concrete colored pin counting and comparable-deficit obstruction",
+    "Unrestricted geometric sparsity"
   ],
   "prose_results": [
     {
       "file": "math-research.md",
       "result": "2N bound for separated perpendicular pins; 4MN bin bound and density-preserving concentration",
-      "status": "Geometric localization and generic finite charging/color counting are kernel-checked; the full bin-color construction and specialization remain written proofs.",
+      "status": "The concrete separated-window 2N geometric theorem is kernel-checked in SeparatedPins.lean. Generic coloring is checked; the full bin-color construction and density extraction remain written proofs.",
       "scope": "Pins have heights in [1,2), and blue points lie on the perpendicular line; not the unrestricted conjecture"
     }
   ]
