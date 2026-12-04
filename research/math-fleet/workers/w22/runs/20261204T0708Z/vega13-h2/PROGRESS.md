@@ -27,3 +27,13 @@ Numerical polytope discovery found2061vertices of the38linear constraints and te
 `support/CrownCore.lean` proves a generic half-mass construction taking full isolated core mass and scaling two bipartite crown classes to fill the remainder. It proves both the exact ordered crown energy and the Mantel upper bound, including the zero-crown edge case. All five audited lemmas compile cleanly with the standard three axioms. The exact-energy interface retains missing-edge improvements for the remaining region search.
 
 The official canonical prerequisite and all 8,991 dependency jobs completed successfully under the pinned toolchain. Existing upstream style warnings did not prevent this dependency build; this is not a final candidate checker receipt.
+
+## Canonical interface and structural refinements
+
+`support/CanonicalScaffold.lean` compiles the support proofs under the exact required canonical import, packages all nine original H2 assumptions without weakening them, and proves the exact target wrapper conditional on the remaining universal sparse-half solver. That solver is still unproved. All 16 audited declarations use only the three standard axioms.
+
+`support/BipartiteRegion.lean` adds four checked polynomial inequalities for skewed bipartite sides, a missing cross-edge, and the resulting scaled crown bound.
+
+The five core-pair construction criteria give 32 explicit linear complement cases. Exact integer forms are recorded in `discovery/complement-cells.json`; LP centers and endpoint shortlists are numerical search aids only. All 32 remained numerically feasible, so none was discarded.
+
+An expanded search enumerated 1,852 induced bipartite patterns with an isolated set. Complete-bipartite capacity bounds cover 4,009 of 4,061 tested weights; exact-edge scaled-crown bounds cover 4,057, and their union covers every tested weight. These finite tests do not prove domain coverage. Only 1,184 tested weights satisfy the strict independence inequalities; 48 of those need the exact-edge improvement over the complete-bipartite cap. In particular, the simple u>=1/5 and color>=1/5 branch lies on an excluded independence boundary and must not be counted as strict-domain progress.

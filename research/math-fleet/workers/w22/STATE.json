@@ -2,7 +2,7 @@
   "worker": "w22",
   "run_id": "w22-20261204t0610z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T07:43:21.114255+00:00",
+  "updated_at": "2026-12-04T07:52:05.926445+00:00",
   "active_problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2",
   "previous_target": {
     "problem_id": "Erdos32.erdos_32.variants.log_bound.R1.H2",
@@ -147,6 +147,30 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "module": "CanonicalScaffold",
+      "scope": "Canonical-import supporting scaffold and exact target wrapper only; final H2 solver remains an explicit hypothesis",
+      "source_sha256": "4d32ea7f9e3317f5630229ba762b5a47add685f132feffcc01d8201bd7ca1176",
+      "path": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/CanonicalScaffold.lean",
+      "kernel_exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "BipartiteRegion",
+      "scope": "Four exact conditional algebraic support lemmas: unbalanced bipartite cap, skew crown ratio, missing-pair crown ratio, and scaled four-ninths cap. No universal H2 region coverage claimed.",
+      "source_sha256": "eec59c55259902fd217b02a3fa08cf9e06f7f23f3d668ba7947ec832d8480d0f",
+      "path": "research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/support/BipartiteRegion.lean",
+      "kernel_exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ],
   "new_catalog_solutions": 0,
@@ -165,7 +189,7 @@
   "next_candidate_under_review": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2",
   "active_proof_claim": "research/math-fleet/workers/w22/CLAIM.json",
   "proof_progress": {
-    "stage": "scaled_bipartite_crown_witness_verified",
+    "stage": "canonical_interface_and_bipartite_region_lemmas_verified",
     "remaining_sorry_count": 1,
     "full_target_checked": false,
     "verified_support_files": [
@@ -174,6 +198,6 @@
       "support/CrownCore.lean",
       "support/PairRegion.lean"
     ],
-    "remaining": "Prove the finite quadratic certificate cover for all exact H2 weights and integrate with the canonical theorem."
+    "remaining": "Close every admissible region using exact endpoint-mixture certificates or structural sparse-half constructions; canonical wrapper solver remains unproved."
   }
 }
