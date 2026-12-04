@@ -3,7 +3,7 @@
   "worker": "w42",
   "worker_branch": "research/math-fleet/w42",
   "run_id": "math04-review-20261204",
-  "updated_at": "2026-12-04T20:31:36Z",
+  "updated_at": "2026-12-04T20:32:33Z",
   "status": "IN_PROGRESS",
   "scope": "Complete and publish the three outstanding Green14 gap-112 cases; preserve the checked reduction route and immutable official verification evidence.",
   "exact_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
@@ -82,7 +82,18 @@
       "path": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h4/review/green14-h4-independent-review.json",
       "sha256": "10d9189b5d974373a369c42e272a015c7a7454fe4f3ee44014b100fe8daf93ad",
       "status": "passed; fresh Lean pending"
-    }
+    },
+    "verification_attempts": [
+      {
+        "run": 47416566299,
+        "attempt": 1,
+        "job": 145333746757,
+        "result": "runner shutdown, exit 143",
+        "official_checked": false,
+        "artifact_count": 0,
+        "evidence": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h4/attempt-1/runner.log"
+      }
+    ]
   },
   "workflow_runs": {
     "h2": {
@@ -108,12 +119,24 @@
     "h4": {
       "id": 47416566299,
       "name": "Green14 direct H4 proof check",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "run_number": 1,
       "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47416566299/jobs",
       "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47416566299/logs",
-      "workflow_id": 441348881
+      "workflow_id": 441348881,
+      "failure_classification": "runner_shutdown_without_verdict",
+      "job_id": 145333746757
+    },
+    "reductions": {
+      "id": 47419482109,
+      "name": "Recheck the three Green14 gap-112 case reductions",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47419482109/jobs",
+      "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47419482109/logs",
+      "workflow_id": 441366238
     }
   },
   "clean_proof_heads": {
