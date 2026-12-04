@@ -594,6 +594,7 @@ theorem sparse_mask_of_nat_group_profile
   obtain ⟨f,hf,hm,hQ⟩ :=
     MathFleetCapacityProfiles.exists_half_of_group_capacities
       G.Adj R label w a hw ha hacap hcover hmass hbound
+  change MathFleetFractionalRounding.Q G f ≤ (1:ℝ)/25 at hQ
   obtain ⟨I,j,hj,hI,hp,hE⟩ :=
     MathFleetFractionalRounding.half_to_mask G w f hf hm
   exact ⟨I,j,hj,hI,hp,by linarith only [hE,hQ]⟩
