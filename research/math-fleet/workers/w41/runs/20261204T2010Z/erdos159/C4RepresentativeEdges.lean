@@ -65,14 +65,27 @@ theorem representativeEdgePairs_card_eq [DecidableEq V] [DecidableRel G.Adj]
       constructor
       · apply Finset.mem_powersetCard.mpr
         constructor
-        · simp [a.property, b.property]
+        · intro x hx
+          rcases Finset.mem_insert.mp hx with hxa | hxb
+          · rw [hxa]
+            exact a.property
+          · have hxb' : x = (b : V) := Finset.mem_singleton.mp hxb
+            rw [hxb']
+            exact b.property
         · simp [habroot]
       · exact ⟨(a : V), by simp, (b : V), by simp, habroot, hadj⟩
     · intro hA
       obtain ⟨hApair, a, ha, b, hb, hab, hadj⟩ :=
         (mem_representativeEdgePairs G).mp hA
       obtain ⟨hAJ, hAcard⟩ := Finset.mem_powersetCard.mp hApair
-      have hpairsub : ({a, b} : Finset V) ⊆ A := by simp [ha, hb]
+      have hpairsub : ({a, b} : Finset V) ⊆ A := by
+        intro x hx
+        rcases Finset.mem_insert.mp hx with hxa | hxb
+        · rw [hxa]
+          exact ha
+        · have hxb' : x = b := Finset.mem_singleton.mp hxb
+          rw [hxb']
+          exact hb
       have hpaircard : ({a, b} : Finset V).card = 2 := by simp [hab]
       have hApair : A = {a, b} :=
         (Finset.eq_of_subset_of_card_le hpairsub (by omega)).symm
