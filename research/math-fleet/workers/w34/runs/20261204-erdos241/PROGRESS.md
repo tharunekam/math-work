@@ -66,3 +66,11 @@ The R4 formulas, the subtraction-free sixth-energy identity E6+9m²=6m³+4m, and
 ## Discrete spectrum research checkpoint
 
 [RESEARCH_DISCRETE_SPECTRUM.md](RESEARCH_DISCRETE_SPECTRUM.md) records the all-frequency identities, the Boolean indicator constraints, and the exact two-point spectral stability calculation. It distinguishes these from the weaker positive semidefinite graph relaxation, for which an explicit primary-source family has the same limiting moments 1,2,4,8 at cubic coefficient2. Exact symbolic derivations are preserved in validation/spectral-algebra-replay.py and its receipt. These calculations do not close the root gap or replace the missing density argument.
+
+## Joint modular-energy research candidate
+
+[RESEARCH_MODULAR_ENERGY.md](RESEARCH_MODULAR_ENERGY.md) gives a complete written tensorization and smoothing argument with the finite bound Q·E_Q(A)/(N·m)≤2/c_*+60(Qm/N)^(1/4), assuming m≥2 and Qm≤N. It derives a conditional occupancy criterion for coefficient one and identifies why choosing a modulus near m² does not meet the small-error condition. The analytic proof is not yet formalized, and the required occupancy condition for arbitrary B3 sets is not established.
+
+The manifest now additionally requests W34ModularAlgebra.quadratic_smoothing_envelope (16 modules / 114 declarations total). That lemma checks only the explicit real-algebra implication used for the constant60; its analytic premise remains a hypothesis. It awaits its own checker receipt, separate from the clean113 milestone above.
+
+A bounded upstream PR refresh is preserved in [the audit record](audits/upstream-pr-audit-20261204T201813Z.json). It found no new actionable source changes in its stated search/direct-check scope and left existing owners and filings untouched.
