@@ -1,0 +1,37 @@
+name: w38 pending PR inventory
+on:
+  push:
+    branches:
+      - research/math-fleet/w38
+    paths:
+      - .github/workflows/w38-pending-pr-inventory.yml
+      - research/math-fleet/workers/w38/inventory/audit_pending_prs.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: w38-pending-pr-inventory
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out the exact read-only audit source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w38/inventory
+      - name: Read public upstream and fork pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w38/inventory/audit_pending_prs.py
+      - name: Preserve public PR metadata and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w38-pending-pr-inventory-${{ github.run_id }}
+          path: pending-pr-results/
+          if-no-files-found: error
+          compression-level: 9
