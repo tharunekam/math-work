@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "mode": "helper_diagnostic",
+  "target_id": "oeis-a401119",
+  "packet_path": "research/math-fleet/workers/w23/runs/20261204-a401119-helper-104",
+  "workflow_path": ".github/workflows/math-fleet-w23-research.yml",
+  "checker_repository": "lefttosolve2/open-math-agents",
+  "checker_commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
+  "formal_repository": "google-deepmind/formal-conjectures",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "statement": {
+    "path": "statements/oeis-a401119.lean",
+    "module": "OMAStatements.S_oeis_a401119",
+    "input_path": "inputs/statements/oeis-a401119.lean",
+    "bytes": 1603,
+    "sha256": "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737",
+    "git_blob": "31bd532a378d07d1900cf213d0fac125832db78f"
+  },
+  "sources": [
+    {
+      "module": "FleetResearch.W23.A401119.SieveField",
+      "input_path": "inputs/FleetResearch/W23/A401119/SieveField.lean",
+      "bytes": 3371,
+      "sha256": "54e4e7deed0b4d34e407f1614b0c87ac8b3d2bfcc32584e8ed4ee523439ae0f7",
+      "git_blob": "69478d5875dbd10d6bcee9a935b8174b8c799bda",
+      "guard_declarations": [
+        "MathFleet.W23.A401119.binaryFieldPolynomial",
+        "MathFleet.W23.A401119.binaryNeighbourPolynomial",
+        "MathFleet.W23.A401119.full_field_polynomial_dvd_of_vanishing",
+        "MathFleet.W23.A401119.binary_field_gcd_dvd_iff"
+      ]
+    },
+    {
+      "module": "FleetResearch.W23.A401119.SieveFiber",
+      "input_path": "inputs/FleetResearch/W23/A401119/SieveFiber.lean",
+      "bytes": 3407,
+      "sha256": "0130122db6ff367bdabb9669b50794a9e91d8f2ac806b059f5abf06a7ded0159",
+      "git_blob": "3356b7c71da59de0b461f0b056ee80ccd72526e9",
+      "guard_declarations": [
+        "MathFleet.W23.A401119.neighbour_gcd_zero_iff",
+        "MathFleet.W23.A401119.binary_neighbour_sieve_iff",
+        "MathFleet.W23.A401119.differenceFiber",
+        "MathFleet.W23.A401119.galoisField_pow_mod",
+        "MathFleet.W23.A401119.degree_two_fiber_one_full"
+      ]
+    },
+    {
+      "module": "FleetResearch.W23.A401119.SievePolynomial",
+      "input_path": "inputs/FleetResearch/W23/A401119/SievePolynomial.lean",
+      "bytes": 3049,
+      "sha256": "1644ad607eeb5223635d0c37e38c08776bb775315c9db4669f3195c8608e9c89",
+      "git_blob": "1e826a2d46d446a53f658c4482be90612057339a",
+      "guard_declarations": [
+        "MathFleet.W23.A401119.galoisField_subfield_embeds",
+        "MathFleet.W23.A401119.ncard_differenceFiber_le_diffUnif",
+        "MathFleet.W23.A401119.saturated_subfield_fiber_eq_image",
+        "MathFleet.W23.A401119.saturated_subfield_fiber_fixed",
+        "MathFleet.W23.A401119.degree_two_one_fiber_fixed"
+      ]
+    },
+    {
+      "module": "FleetResearch.W23.A401119.CyclotomicCriterion",
+      "input_path": "inputs/FleetResearch/W23/A401119/CyclotomicCriterion.lean",
+      "bytes": 2725,
+      "sha256": "68815bcacceeacbc88c790e69f4e87d39fd92f6cada34850a5fd8b47fb6110e4",
+      "git_blob": "37840e22c5aa8dff91b1b0070b9b8e274b1e2c7f",
+      "guard_declarations": [
+        "MathFleet.W23.A401119.degree_two_extra_root_excludes",
+        "MathFleet.W23.A401119.differenceFiber_map_le",
+        "MathFleet.W23.A401119.diffUnif_subfield_le",
+        "MathFleet.W23.A401119.unity_neighbours_obstruct",
+        "MathFleet.W23.A401119.admissible_cyclotomic_neighbour_sieve"
+      ]
+    }
+  ],
+  "runtime": {
+    "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    }
+  },
+  "limits": {
+    "cache_seconds": 1200,
+    "prerequisite_seconds": 300,
+    "helper_seconds": 300,
+    "guard_seconds": 90
+  },
+  "publication": {
+    "new_pull_request": false,
+    "publish_proof": false
+  },
+  "receipt_scope": {
+    "is_official_checker": false,
+    "root_theorem_proved": false,
+    "canonical_statement_contains_sorry": true,
+    "helper_guard_policy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "note": "Compile zero-hole helper modules and inspect their complete axiom dependencies; no OMA.solution and no root-acceptance claim."
+  },
+  "provenance": {
+    "unchanged_verifier_helper_blob": "19033486cf2d715770470fe9f608583333422ede",
+    "preflight_scan_patterns_from_lint_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "preflight_is_official_lint": false,
+    "previous_diagnostic_run": 47327895415,
+    "changes_from_previous": "Package the universal binary-polynomial gcd sieve for every Frob residue and every even subfield: the field polynomial gcd the common-neighbour polynomial must divide X^4−X. Uses the previously checked full-field gcd vanishing iff."
+  }
+}
