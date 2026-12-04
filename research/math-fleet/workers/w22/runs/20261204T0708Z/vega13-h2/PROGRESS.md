@@ -234,3 +234,7 @@ The revised independent all-cell exact replay reduced the mixed plan from 1560 t
 ### Eight canonical regions and reduced complete submission candidate
 
 The pinned Lean kernel accepted all eight shared crown regions directly from the canonical graph assumptions. The current exact corpus needs 929 affine policies and eight shared crown certificates. Independent full arithmetic replay passed. The v3 four child candidates are 349827, 289262, 229355, 398187 bytes and pass upstream lint. Kernel receipt coverage has also advanced in the affine branch. No upstream positive proof or merge is claimed.
+
+### Independent official runner matrix for the frozen five-file batch
+
+The workflow runs only on this worker branch and only when its verifier inputs change. Its five independent read-only jobs verify the exact pinned archive and dependencies, invoke the unmodified upstream lint/checker, and retain the actual output and exit code. This is an engineering verification job, not an upstream submission. Current canonical eight-case source checked cleanly without warnings under the single permitted import. StrongContext and the second, broader proof of case 17 also passed.
