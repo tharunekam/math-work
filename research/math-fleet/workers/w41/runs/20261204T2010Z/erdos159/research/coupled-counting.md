@@ -37,7 +37,7 @@ and summing over v, reversing the finite incidence sum, gives
 
 This is a restriction on the graph induced by the outside vertices in addition
 to the linearity of their support family. It does not require I to be maximum.
-In particular, if k(w) >= r for every outside vertex, then d_H(v) <= a/r for
+In particular, if r > 0 and k(w) >= r for every outside vertex, then d_H(v) <= a/r for
 every v. This degree bound is only useful when the support lower bound r is
 large relative to a/sqrt(|V(G)|).
 

@@ -40,7 +40,7 @@ def main():
     shutil.copyfile(Path(__file__).resolve(), out / "check_helpers.py")
     formal = Path.cwd().resolve()
     receipt = {
-        "schema_version": 1, "scope": "Erdos159 elementary quadratic baseline helpers",
+        "schema_version": 1, "scope": "Erdos159 counting and exchange research helpers",
         "full_problem_proved": False, "official_checker_run": False,
         "canonical_acceptance": False, "result": "incomplete",
         "request_sha256": digest(request_bytes), "commands": [], "sources": [],
@@ -104,11 +104,26 @@ def main():
             (work / name).write_bytes(data)
             (out / name).write_bytes(data)
             receipt["sources"].append({"file": name, "sha256": digest(data), "bytes": len(data)})
-        module = work / "C4IndependentCounting.lean"
-        invoke(["lean", "--root=" + str(work), "-o", str(module.with_suffix(".olean")), str(module)],
-               "helper-compile", work)
-        audit = invoke(["lean", "--root=" + str(work), str(work / "HelperAxiomGuard.lean")],
-                       "helper-audit", work)
+        declared_sources = {source["file"] for source in spec["sources"]}
+        compile_modules = spec["compile_modules"]
+        audit_modules = spec["audit_modules"]
+        require(compile_modules and audit_modules, "module and audit lists must be nonempty")
+        require(len(declared_sources) == len(spec["sources"]), "duplicate source filenames")
+        require(len(compile_modules) == len(set(compile_modules)), "duplicate compiled module")
+        require(len(audit_modules) == len(set(audit_modules)), "duplicate audit module")
+        require(set(compile_modules).isdisjoint(audit_modules), "compile/audit lists overlap")
+        require(set(compile_modules) | set(audit_modules) == declared_sources,
+                "every declared source must be compiled or audited")
+        for name in compile_modules:
+            module = work / name
+            invoke(["lean", "--root=" + str(work), "-o", str(module.with_suffix(".olean")), str(module)],
+                   "compile-" + module.stem, work)
+        audits = []
+        for name in audit_modules:
+            module = work / name
+            audits.append(invoke(["lean", "--root=" + str(work), str(module)],
+                                 "audit-" + module.stem, work))
+        audit = "\n".join(audits)
         allowed = {"propext", "Classical.choice", "Quot.sound"}
         receipt["declarations"] = {}
         for declaration in spec["declarations"]:
