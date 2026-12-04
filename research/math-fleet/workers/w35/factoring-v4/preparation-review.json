@@ -1,0 +1,66 @@
+{
+  "status": "PREPARATION_CHECKS_PASSED_PENDING_INDEPENDENT_REVIEW",
+  "at_utc": "2026-12-04T21:38:21.598602+00:00",
+  "ecm_launched": false,
+  "external_state_modified": false,
+  "formal_theorem_verified": false,
+  "scope": "q7321_only_fresh_bounded_ecm_v4",
+  "settings": {
+    "B1": 1000000,
+    "B2": 1000000000,
+    "sigma_start": 8000000,
+    "curves": 16,
+    "curve_timeout_seconds": 360,
+    "total_budget_seconds": 6000,
+    "max_memory_mb": 128,
+    "retain_residues": true,
+    "stop_after_proper_factor": true,
+    "lanes": 64,
+    "lane_stride": 1000
+  },
+  "matrix_jobs": 64,
+  "lanes_per_cofactor": 32,
+  "maximum_curve_count": 1024,
+  "maximum_parallel_jobs": 16,
+  "job_minutes": 110,
+  "global_sigma_min": 8000000,
+  "global_sigma_max": 8063015,
+  "interleaved_even_L_odd_M": true,
+  "all1024_sigmas_unique_and_disjoint_from_prior_blocks": true,
+  "immutable_q7321_inputs_equal_reviewed_v3": true,
+  "unchanged_function_ASTs": [
+    "utc",
+    "digest",
+    "write_json",
+    "check_input",
+    "checked_factor",
+    "saved_residue",
+    "update_curve_counts",
+    "logged_command"
+  ],
+  "changed_function_scope": {
+    "run": "Only lane/input parity guard and1000*lane sigma offset. All source/build/control/search/status/receipt logic unchanged.",
+    "main": "q7321-only two-input validation,64-lane CLI range, fixed v4 settings/id, and exact frozen matrix/seed ledger validation."
+  },
+  "validate_all": {
+    "validated_inputs": 2,
+    "validated_lanes": 64,
+    "maximum_curves": 1024,
+    "ids": [
+      "q7321-L",
+      "q7321-M"
+    ],
+    "manifest_sha256": "19e3db2d0f082977007c316b5f4ea1a84fcecc78ce401dfb9f4e09c4d60b6c96"
+  },
+  "previous_runner_sha256": "d778b0d35aa2d9905de2bc12b5b9a3fa5a8de3fe138364802848e0b907fe846c",
+  "files": {
+    "README.md": "44daaa2c767fd25947d4bb9d7dfae4b6b68ce9daa2dfc1ddfd2ec4e3083ff941",
+    "inputs/q7321-L.txt": "64400e56dd53a662cca0b7e215de4d31d82d0d89e110e383f6785794ca0bde21",
+    "inputs/q7321-M.txt": "7c35d62a1a87b403d10a45e49a1ffff67f78c30d6dd6db5d798a2ed3a2b7ffe0",
+    "manifest.json": "19e3db2d0f082977007c316b5f4ea1a84fcecc78ce401dfb9f4e09c4d60b6c96",
+    "run.py": "8f50bcc91d3d773beaf79f76ac2e02f2681f8c5b4918f1f49784c511228dade0",
+    "validate-all.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "validate-all.stdout": "7daee6ae0555cbfb149fc19bfb7073c066d14c296bff9016dce68b329d02c59d",
+    "workflow.yml": "2b74d7986c838eaead4a3a9d124e684a91b545b0aec3f909215b81a35d7b262b"
+  }
+}

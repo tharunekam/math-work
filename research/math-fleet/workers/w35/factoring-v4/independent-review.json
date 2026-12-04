@@ -1,0 +1,57 @@
+{
+  "status": "INDEPENDENT_REVIEW_PASSED",
+  "scope": "q7321_v4_factor_search_only",
+  "ecm_launched_by_review": false,
+  "formal_theorem_verified": false,
+  "unchanged_numerical_build_receipt_functions": [
+    "utc",
+    "digest",
+    "write_json",
+    "check_input",
+    "checked_factor",
+    "saved_residue",
+    "update_curve_counts",
+    "logged_command"
+  ],
+  "changed_run_logic_reviewed": "Only case/lane parity and lane stride; unchanged factor verification, residue retention, timeout statuses and immediate factor stop",
+  "manifest_and_workflow_exact_matrix": true,
+  "globally_unique_sigmas": 1024,
+  "lanes_per_cofactor": 32,
+  "max_parallel": 16,
+  "job_minutes": 110,
+  "read_only_immutable_workflow_and_always_upload": true,
+  "source_pin_and_exact_cofactor_arithmetic_verified": true,
+  "input_validation_stdout": {
+    "validated_inputs": 2,
+    "validated_lanes": 64,
+    "maximum_curves": 1024,
+    "ids": [
+      "q7321-L",
+      "q7321-M"
+    ],
+    "manifest_sha256": "19e3db2d0f082977007c316b5f4ea1a84fcecc78ce401dfb9f4e09c4d60b6c96"
+  },
+  "malformed_manifest_rejections": [
+    {
+      "mutation": "stride",
+      "exit_code": 1
+    },
+    {
+      "mutation": "parity",
+      "exit_code": 1
+    },
+    {
+      "mutation": "range",
+      "exit_code": 1
+    },
+    {
+      "mutation": "input_scope",
+      "exit_code": 1
+    }
+  ],
+  "hashes": {
+    "run.py": "8f50bcc91d3d773beaf79f76ac2e02f2681f8c5b4918f1f49784c511228dade0",
+    "manifest.json": "19e3db2d0f082977007c316b5f4ea1a84fcecc78ce401dfb9f4e09c4d60b6c96",
+    "workflow.yml": "2b74d7986c838eaead4a3a9d124e684a91b545b0aec3f909215b81a35d7b262b"
+  }
+}

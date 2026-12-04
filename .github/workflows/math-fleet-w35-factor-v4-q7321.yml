@@ -1,0 +1,203 @@
+name: W35 q7321 bounded ECM fourth batch
+on:
+  push:
+    branches: [research/math-fleet/w35]
+    paths:
+      - .github/workflows/math-fleet-w35-factor-v4-q7321.yml
+      - research/math-fleet/workers/w35/factoring-v4/manifest.json
+      - research/math-fleet/workers/w35/factoring-v4/run.py
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w35-ecm-v4-q7321
+  cancel-in-progress: false
+jobs:
+  factor:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w35'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include:
+          - case: q7321-L
+            lane: 0
+          - case: q7321-M
+            lane: 1
+          - case: q7321-L
+            lane: 2
+          - case: q7321-M
+            lane: 3
+          - case: q7321-L
+            lane: 4
+          - case: q7321-M
+            lane: 5
+          - case: q7321-L
+            lane: 6
+          - case: q7321-M
+            lane: 7
+          - case: q7321-L
+            lane: 8
+          - case: q7321-M
+            lane: 9
+          - case: q7321-L
+            lane: 10
+          - case: q7321-M
+            lane: 11
+          - case: q7321-L
+            lane: 12
+          - case: q7321-M
+            lane: 13
+          - case: q7321-L
+            lane: 14
+          - case: q7321-M
+            lane: 15
+          - case: q7321-L
+            lane: 16
+          - case: q7321-M
+            lane: 17
+          - case: q7321-L
+            lane: 18
+          - case: q7321-M
+            lane: 19
+          - case: q7321-L
+            lane: 20
+          - case: q7321-M
+            lane: 21
+          - case: q7321-L
+            lane: 22
+          - case: q7321-M
+            lane: 23
+          - case: q7321-L
+            lane: 24
+          - case: q7321-M
+            lane: 25
+          - case: q7321-L
+            lane: 26
+          - case: q7321-M
+            lane: 27
+          - case: q7321-L
+            lane: 28
+          - case: q7321-M
+            lane: 29
+          - case: q7321-L
+            lane: 30
+          - case: q7321-M
+            lane: 31
+          - case: q7321-L
+            lane: 32
+          - case: q7321-M
+            lane: 33
+          - case: q7321-L
+            lane: 34
+          - case: q7321-M
+            lane: 35
+          - case: q7321-L
+            lane: 36
+          - case: q7321-M
+            lane: 37
+          - case: q7321-L
+            lane: 38
+          - case: q7321-M
+            lane: 39
+          - case: q7321-L
+            lane: 40
+          - case: q7321-M
+            lane: 41
+          - case: q7321-L
+            lane: 42
+          - case: q7321-M
+            lane: 43
+          - case: q7321-L
+            lane: 44
+          - case: q7321-M
+            lane: 45
+          - case: q7321-L
+            lane: 46
+          - case: q7321-M
+            lane: 47
+          - case: q7321-L
+            lane: 48
+          - case: q7321-M
+            lane: 49
+          - case: q7321-L
+            lane: 50
+          - case: q7321-M
+            lane: 51
+          - case: q7321-L
+            lane: 52
+          - case: q7321-M
+            lane: 53
+          - case: q7321-L
+            lane: 54
+          - case: q7321-M
+            lane: 55
+          - case: q7321-L
+            lane: 56
+          - case: q7321-M
+            lane: 57
+          - case: q7321-L
+            lane: 58
+          - case: q7321-M
+            lane: 59
+          - case: q7321-L
+            lane: 60
+          - case: q7321-M
+            lane: 61
+          - case: q7321-L
+            lane: 62
+          - case: q7321-M
+            lane: 63
+    steps:
+      - name: Check out exact factoring packet
+        timeout-minutes: 3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/math-fleet-w35-factor-v4-q7321.yml
+            /research/math-fleet/workers/w35/factoring-v4/
+      - name: Install runner build dependencies
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          sudo apt-get update > "$GITHUB_WORKSPACE/results/apt-update.log" 2>&1
+          sudo apt-get install -y --no-install-recommends build-essential libgmp-dev > "$GITHUB_WORKSPACE/results/apt-install.log" 2>&1
+      - name: Build pinned ECM and run bounded exact-input search
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/factoring-v4"
+          python3 "$packet/run.py" \
+            --manifest "$packet/manifest.json" \
+            --entry '${{ matrix.case }}' \
+            --lane '${{ matrix.lane }}' \
+            --output "$GITHUB_WORKSPACE/results" \
+            --build-root "$RUNNER_TEMP/w35-ecm-v4-${{ matrix.case }}-lane${{ matrix.lane }}"
+      - name: Checksum every retained receipt
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE'])/'results'
+          root.mkdir(parents=True,exist_ok=True)
+          rows=[hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(root).as_posix()
+                for p in sorted(root.rglob('*')) if p.is_file() and p.name!='SHA256SUMS']
+          (root/'SHA256SUMS').write_text('\n'.join(rows)+'\n')
+          PY
+      - name: Upload raw logs, input, saved residues and verified factor receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-ecm-v4-${{ matrix.case }}-lane${{ matrix.lane }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
