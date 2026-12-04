@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T18:18:00.2952184Z",
+  "updated_at": "2026-12-04T18:20:59.0571168Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -537,8 +537,9 @@
         "theorems": [],
         "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/integer-open-height/47386548688/summary.json",
         "archive_sha256": "7d285ef9b02ce563ec0d529996b08003f1998054241fca53af4eb24c48ef6f20",
-        "manifest_audit": "requested",
-        "official_checked": false
+        "manifest_audit": "passed_47396743313",
+        "official_checked": false,
+        "audit_receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-audit-47396743313.json"
       },
       "normalization-cover-revision-3": {
         "status": "KERNEL_VERIFIED_HELPERS",
@@ -558,28 +559,33 @@
         ],
         "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/normalization-cover/47386548643/summary.json",
         "archive_sha256": "cea52f68994876b86f17692d91507a9422d968231c3b26d0210620a454b6c7ba",
-        "manifest_audit": "requested",
-        "official_checked": false
+        "manifest_audit": "passed_47396743313",
+        "official_checked": false,
+        "audit_receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-audit-47396743313.json"
       }
     },
     "recovered_completed_jobs": {
       "receipt_inventory": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-20261204/INDEX.json",
       "status": "FULL_MANIFEST_AND_AXIOM_AUDIT_PASSED",
-      "audit_receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-audit-47363757258.json",
-      "audit_run": 47363757258,
-      "unique_requested_helpers": 23,
+      "audit_receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/recovered-audit-47396743313.json",
+      "audit_run": 47396743313,
+      "unique_requested_helpers": 30,
       "successful_compiler_runs": [
         47331706424,
         47331970074,
         47332077273,
         47332173439,
-        47362973753
+        47362973753,
+        47386548643
       ],
       "failed_compiler_runs": [
         47331993225,
         47332023140,
         47332206309,
-        47332474105
+        47332474105,
+        47374588016,
+        47374588244,
+        47386548688
       ]
     },
     "revised_checks": {
@@ -594,9 +600,11 @@
           "ProfiniteDomain.Components.exists_common_integral_multiple",
           "ProfiniteDomain.Components.exists_integral_multiple_generators",
           "ProfiniteDomain.Components.integral_image_of_unit_multiple"
-        ]
+        ],
+        "run": 47396743319,
+        "source_commit": "0e4d6bf74f8d20c9aafe1914e76b5790ce42b897"
       }
     }
   },
-  "next_action": "Audit archived normalization-cover success and integer-open-height diagnostics. Check coprimality-based nonfield repair, then connect lifted generic normalization to integral polynomial normalization over one integer open; general component counting remains open."
+  "next_action": "Observe the pinned integer-open coprimality repair result. Use the audited lifted generic normalization and common-denominator helpers to construct an injective integral polynomial normalization over a principal integer open. General finite-field and mixed-characteristic component counting remains open."
 }
