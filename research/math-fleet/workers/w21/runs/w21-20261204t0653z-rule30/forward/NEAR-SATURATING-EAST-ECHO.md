@@ -1,4 +1,12 @@
-# A necessary spatial background for near-saturating two-column echoes
+# Near-saturating two-column echoes are excluded at every fixed lag
+
+A subsequent source check identified an unconditional result in the
+same pinned sponsor kit. `Rule30HorizontalVocabulary.BackwardBarrier.no_periodic_strip`
+at line 1854 excludes every spatially periodic background on a finite
+band beyond any fixed starting depth at every sufficiently late age.
+The exact source blob is `b72ee86093018476cbdf3ba3ddc19368a849e991`.
+It rules out the hypothesized echoes below for every fixed `p,C`, even
+when a phase of the proposed background contains no inverse marker.
 
 Fix an integer lag `p>0`. Suppose there are ages `t_i→∞`, one integer
 `C`, and `n_i≥t_i+p−C` such that physical columns `0,1` agree between
@@ -69,9 +77,13 @@ ray. With a fixed lower depth `d`, for every upper depth `W≥d` and
 every time threshold there must be an actual later age with equality
 at all physical sites `j−t`, `d≤j≤W`, at lag `p`. Diagonal subsequence
 selection gives exactly a left-edge limit with `F^pY=Y` on that ray;
-convergence to such a limit conversely gives all finite bands. Neither
-this quiet-band hypothesis for some multiple of a candidate center
-period nor exclusion of all residual periodic backgrounds is proved.
+convergence to such a limit conversely gives all finite bands. The
+unconditional periodic-strip exclusion rules out the quiet-band
+hypothesis by `EdgePeriod.local_return_model`, line 1664 of the same
+module. The finite composition appears in `SponsorAllLateBands.lean`.
+Hence `t+p` minus the maximum length of a lag-`p` agreement at the
+fixed pair `0,1` tends to infinity. It remains open whether a periodic
+center would force an incompatible echo on the first eastern column.
 
 The two-column inverse is `Rule30ClockNearSquares.agree`, line 158 of
 the sponsor module at commit `9cf48d591785a51168f591c763de379ae7bb22b6`,
