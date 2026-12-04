@@ -134,4 +134,22 @@ theorem selectedWinner {Z : Type*} [MeasurableSpace Z] [MeasurableSpace J]
   rw [eqD, eqB, measure_iUnion dd hd, measure_iUnion db hb, tsum_fintype, tsum_fintype, Finset.mul_sum]
   exact Finset.sum_congr rfl fun c _ => markedBackground μ a ha r hr c (S c) (hs c)
 
+
+/-- Completely observed test functions may weight the selected winning event. -/
+theorem selectedLaw {Z : Type*} [MeasurableSpace Z] [MeasurableSpace J]
+    [MeasurableSingletonClass J] (μ : Measure Z)
+    (a : ℝ) (ha : 0 < a) (r : ι → ℝ) (hr : ∀ i, 0 < r i)
+    (select : Z × (J → ℝ) → J) (hselect : Measurable select) :
+    (((μ.prod (boardLaw J a r)).restrict
+      {p | wins (select (p.1, observations p.2)) p.2}).map
+        (fun p => (p.1, observations p.2))) =
+      ENNReal.ofReal (a/(a+∑ i, r i)) •
+        (μ.prod (boardLaw J a r)).map (fun p => (p.1, observations p.2)) := by
+  have ho : Measurable (fun p : Z × Board ι J => (p.1, observations p.2)) :=
+    measurable_fst.prodMk (measurableObs.comp measurable_snd)
+  ext A hA
+  rw [Measure.smul_apply, smul_eq_mul, Measure.map_apply ho hA, Measure.map_apply ho hA,
+    Measure.restrict_apply (ho hA)]
+  exact selectedWinner μ a ha r hr select hselect A hA
+
 end WastlundAdaptiveRace
