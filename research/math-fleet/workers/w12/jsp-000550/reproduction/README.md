@@ -198,3 +198,7 @@ The eighteenth archive, strict-characters-and-matching-covers.tar.gz, contains t
 ## Checkpoint 21
 
 The nineteenth archive, mod216-and-nonzero-pairings.tar.gz, contains the signed modulo-216 and original-center computations, three independent nonzero pairing presentations, the joint norm calculation and the coefficient-six four-cover with their receipts. See CHECKPOINT_TWENTY_ONE_MANIFEST.json.
+
+## Checkpoint 22
+
+The twentieth archive, integral-basis-and-affine-depth-two.tar.gz, contains the full Jacobian basis transcript, archimedean height inputs, affine p-adic construction, independent modulo-216 review and genus-17 rational pullback with their receipts. See CHECKPOINT_TWENTY_TWO_MANIFEST.json.
