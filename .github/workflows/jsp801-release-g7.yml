@@ -1,0 +1,35 @@
+name: JSP801 generation seven release
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-release-g7-1557]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Commit official planner release by guarded fast-forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801-release
+          cd /tmp/jsp801-release
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin 0bd0eb42d31a1607e95c7f5a5a660554bd2b0700
+          git show FETCH_HEAD:tools/agent_claims.py > /tmp/agent_claims.py
+          git fetch --depth=1 --no-tags origin agent-operations
+          head=$(git rev-parse FETCH_HEAD)
+          path=research/agent-operations/CONTROL.json
+          blob=$(git rev-parse "$head:$path")
+          git show "$head:$path" > /tmp/CONTROL.json
+          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="release",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t1548z",generation=7,now=d.datetime.now(d.UTC).isoformat(),checkpoint=dict(commit="944fd65cacfec8e1c9e41bb273b9f0d0e0738072",path="research/justin-sun/jsp-000801/STATUS.json"))))' > /tmp/action.json
+          python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
+          python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); p.pop("content",None); print(json.dumps(p,sort_keys=True))'
+          python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); assert p["changed"] and p["status"]=="release" and p["generation"]==7 and p["expires_at"] is None; open("/tmp/next.json","w").write(p["content"])'
+          git checkout --detach "$head"
+          cp /tmp/next.json "$path"
+          git add "$path"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Release JSP-000801 generation 7 after PR149"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/agent-operations
+          git rev-parse HEAD
