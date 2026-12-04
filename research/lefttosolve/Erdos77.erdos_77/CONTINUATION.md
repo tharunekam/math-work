@@ -48,6 +48,8 @@ The decisive unresolved work remains an unconditional relation across separated 
 
 ## Toolchain and verification
 
+`BUILD_HELPERS.md` explains module names and rebuild order. When combining critical coverage with mixed-pin modules, import `CriticalCoverIntegrated`, which uses the same frozen Support declarations. Avoid importing the older standalone RamseyBounds/ThresholdCloning modules together with Support, since Support already declares their contents.
+
 Verified repository pins:
 
 - open-math-agents base: `618a8ba165fb9d0097808c5bf546444d1790f289`

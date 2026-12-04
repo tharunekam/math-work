@@ -14,6 +14,8 @@ import time
 parser = argparse.ArgumentParser()
 parser.add_argument('source', type=Path)
 parser.add_argument('--timeout', type=int, default=1200)
+parser.add_argument('--search-path', type=Path, action='append', default=[],
+                    help='Private directory of previously checked dependency oleans (repeatable)')
 args = parser.parse_args()
 source = args.source
 source_bytes = source.read_bytes()
@@ -21,7 +23,8 @@ log = source.with_suffix('.log')
 config = json.loads(Path('toolchain/environment.json').read_text())
 lean = str(Path(config['lean_bin']) / 'lean')
 env = os.environ.copy()
-env['LEAN_PATH'] = config['direct_lean_path']
+env['LEAN_PATH'] = os.pathsep.join(
+    [str(path.resolve()) for path in args.search_path] + [config['direct_lean_path']])
 env.pop('LEAN_SRC_PATH', None)
 command = [lean, '-j1', '-DwarningAsError=true', '--json', str(source)]
 lean_version = subprocess.check_output([lean, '--version'], text=True).strip()
