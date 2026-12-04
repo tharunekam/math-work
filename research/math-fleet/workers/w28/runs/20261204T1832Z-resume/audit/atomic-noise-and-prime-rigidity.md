@@ -1,0 +1,21 @@
+# Prime splittings and positive derivatives on a prescribed countable orbit
+
+**Paper argument, December 4, 2026.** Let $\mu$ be the law of the independent integer totient Euler sum $Y=-\log X$. For any prescribed countable collection $T\subset(0,\infty)$ there is a nonnegative independent, countably atomic $D$ such that $\lambda=\operatorname{Law}(Y+D)$ is singular continuous with full support on $[0,\infty)$ and has a finite strictly positive ordinary CDF derivative at every point of $T$. This allows $T$ to include all positive translates of one point by finite integer combinations of the Euler prime logarithms.
+
+**Proof.** Take a mean-one exponential shift with law $\rho$. The convolution $\mu*\rho$ has continuous density
+$$
+ g(t)=\int_{[0,t]}e^{-(t-s)}\,d\mu(s)>0,\qquad t>0.
+$$
+Continuity follows from atomlessness, and positivity follows from full support. Enumerate $T$ as $t_k$. For a shift $z$, let $G_{k,z}(h)$ be the pair of right and left difference quotients of the CDF of $\mu$ at $t_k-z$, for $0<h\le1$. For $\rho$-almost every $z$ they both tend to zero for all $k$ simultaneously by singularity. They are continuous in $h>0$ by atomlessness. Set $G_{k,z}(0)=0$ on this full-measure set, so $G_{k,z}\in C([0,1],\mathbb R^2)$.
+
+Choose positive $a_k$ so small that $\rho\{a_k\|G_{k,z}\|_\infty>2^{-k}\}<2^{-k}$. By the Borel–Cantelli lemma $H_z=(a_kG_{k,z})_k$ belongs almost surely to the separable Banach space $c_0(C([0,1],\mathbb R^2))$. The map is strongly measurable, since its coordinates at rational $h$ are measurable and the target is separable. Partition the shift domain by the integer part of $\|H_z\|$, refining by countably many intervals in $z$ with endpoints accumulating at zero, for instance $(1/(n+1),1/n]$ and $(1,\infty)$. Drop null strata. On the $j$th remaining stratum $E_j$ the integrand $H_z$ is bounded and Bochner integrable. Its conditional expectation belongs to the closed convex hull of its values on the full-measure good subset of $E_j$. Consequently one can select finitely many positive atoms from that subset, with total mass $\rho(E_j)$, whose integral approximates $\int_{E_j}H_z\,d\rho(z)$ within $2^{-j}$ in the Banach norm. Sum these quadratures to obtain an atomic probability law for $D$.
+
+For each fixed $k$ and $j$, the vector difference of the two integrals in coordinate $k$ tends to zero at $h=0$. This follows for the integral by dominated convergence on the bounded stratum and for the quadrature by its finite support. Its norm is uniformly bounded by $2^{-j}/a_k$. Dominated convergence across the strata now shows that the two difference quotients for $\lambda$ differ from those for $\mu*\rho$ by $o(1)$ as $h\downarrow0$. Thus their common limit is $g(t_k)$ at every prescribed point.
+
+The refinement by intervals ensures $\inf\operatorname{supp}D=0$ and hence full support of $\lambda$ on the same positive half-line. A countable mixture of translates of $\mu$ is singular continuous. The construction also preserves any dimension-zero full carrier and the property that each positive-measure Borel set has packing dimension one, when these hold for $\mu$. Its Fourier transform satisfies $|\widehat\lambda|\le|\widehat\mu|$.
+
+**Consequence and scope.** The distribution still splits into every exact independent Euler Bernoulli prime plus an independent remaining variable. It therefore satisfies all simultaneous finite-prime conditioning/toggle identities, even at a dense countable family of related points with positive derivatives. These identities, together with singularity, support, and the aforementioned dimension and Fourier bounds, cannot yield the claimed differentiability rigidity. At countably many points where the original CDF derivative is zero one can moreover mix the shift law with an atom at zero of mass $1-\eta$, giving a law within total variation $\eta$ of $\mu$ with positive derivatives at those points. The exact absolute endpoint normalization of the original Euler law distinguishes this model: for any law $\sigma$ of nonnegative independent noise,
+$$
+ \sigma(\{0\})\le \frac{(\mu*\sigma)([0,h])}{\mu([0,h])}\le\sigma([0,h]).
+$$
+Matching the original leading endpoint constant forces $\sigma$ to be concentrated at zero. The modified law does not disprove the original Erdős problem.
