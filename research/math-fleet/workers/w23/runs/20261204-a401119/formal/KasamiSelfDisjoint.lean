@@ -164,7 +164,7 @@ theorem kasami_product_not_four_power {m a b : ℕ} (hm : 7 ≤ m)
   have hcast := (ZMod.natCast_eq_natCast_iff _ _ _).mpr he
   simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_sub (hle a), Nat.cast_sub (hle b),
     Nat.cast_one, Nat.cast_pow, Nat.cast_ofNat] at hcast
-  simp only [Nat.cast_add, Nat.cast_zero, add_zero, hv, pow_zero, pow_add]
+  simp only [Nat.cast_add, add_zero, hv, pow_zero, pow_add]
   linear_combination hcast
 
 theorem kasami_product_not_two_power {m a b : ℕ} (hm : 7 ≤ m)
@@ -195,5 +195,6 @@ theorem kasami_product_not_two_power {m a b : ℕ} (hm : 7 ≤ m)
     rw [ht', pow_succ (2 : ZMod 3) (2*j), pow_mul (2 : ZMod 3) 2 j,
       show (2 : ZMod 3)^2 = 1 by decide, h4] at h3
     norm_num at h3
+    exact (by decide : (1 : ZMod 3) ≠ 2) h3
 
 end MathFleet.W23.A401119
