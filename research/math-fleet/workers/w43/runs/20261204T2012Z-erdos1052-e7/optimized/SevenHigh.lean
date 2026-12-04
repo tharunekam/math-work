@@ -42,7 +42,7 @@ structure Ctx (P : Finset ℕ) (m : ℕ) : Prop where
   s6 : ∀ c : ℕ, c.Prime → c ≠ 2 → c ≠ 3 → ∀ p ∈ P, ¬ c * c ∣ p + 1
   hc61 : ∀ p ∈ P, ¬ 547 ∣ p + 1
   led : ¬ 3 ^ 8 ∣ ∏ p ∈ P, (p + 1)
-  root : (∃ r ∈ P, r % 3 = 2 ∧ r % 1024 = 1) ∨ ¬ 3 ^ 7 ∣ ∏ p ∈ P, (p+1)
+  root : (∃ r ∈ P, r % 3 = 2 ∧ r % 2097152 = 1) ∨ ¬ 3 ^ 7 ∣ ∏ p ∈ P, (p+1)
   hm : 256 ≤ m
 
 def St (P : Finset ℕ) (X Y : List ℕ) (N : ℕ) : Prop :=
@@ -133,7 +133,7 @@ theorem pow_mul_dvd {a b s : ℕ} (hab : a ≤ b) (h : 3 ^ 8 ∣ 3 ^ a * s) : 3 
   h.trans (Nat.mul_dvd_mul_right (pow_dvd_pow 3 hab) s)
 
 def reserveOk (X : List ℕ) (S : ℕ) : Bool :=
-  S % 2187 == 0 && !(X.any fun p => p % 3 == 2 && p % 1024 == 1)
+  S % 2187 == 0 && !(X.any fun p => p % 3 == 2 && p % 2097152 == 1)
 
 theorem reserve_kill {m : ℕ} {P : Finset ℕ} (C : Ctx P m) {X Y : List ℕ} {N : ℕ}
     (h : St P X Y N) (hc : reserveOk X (succProd X) = true) : False := by
@@ -141,7 +141,7 @@ theorem reserve_kill {m : ℕ} {P : Finset ℕ} (C : Ctx P m) {X Y : List ℕ} {
   rcases C.root with ⟨r,hr,h3,hm⟩ | hbudget
   · have hn : r ∉ X := by
       intro hin
-      have he : (X.any fun p => p % 3 == 2 && p % 1024 == 1) = true :=
+      have he : (X.any fun p => p % 3 == 2 && p % 2097152 == 1) = true :=
         List.any_eq_true.mpr ⟨r,hin,by simp [h3,hm]⟩
       simp_all
     have hd := prod_mul_dvd h.1 h.2.1 (T := {r}) (Finset.singleton_subset_iff.mpr hr)
@@ -256,7 +256,7 @@ theorem mem_powerRange {N U w i p : ℕ} (hw : 0 < w) (hi : 0 < i)
   apply List.mem_map.mpr
   exact ⟨i, List.mem_range'_1.mpr ⟨by omega, by omega⟩, by omega⟩
 
-def seedResidues (p : ℕ) : Bool := p % 3 == 2 && p % 1024 == 1
+def seedResidues (p : ℕ) : Bool := p % 3 == 2 && p % 2097152 == 1
 
 def allowedPowers (free : Bool) (N U w : ℕ) : List ℕ :=
   if free then powerRange N U w else
@@ -268,7 +268,7 @@ def rangeCandidates (hasSeed : Bool) (O : List ℕ) (S N U : ℕ) : List ℕ :=
     let free := hasSeed || (3 ^ j * S) % 2187 != 0
     (subProdsLe (U / 3 ^ j) O).flatMap fun d => allowedPowers free N U (3 ^ j * d)
 
-theorem seed_power_one {i p w : ℕ} (hi : 1 ≤ i) (hmod : p % 1024 = 1)
+theorem seed_power_one {i p w : ℕ} (hi : 1 ≤ i) (hmod : p % 2097152 = 1)
     (hpow : p+1 = 2^i*w) : i = 1 := by
   by_contra h
   have hi2 : 2 ≤ i := by omega
@@ -354,7 +354,7 @@ theorem rootCandidate {m : ℕ} {P : Finset ℕ} (C : Ctx P m) {X : List ℕ} {N
         change ((p+1)*succProd X % 2187 == 0 && !(seedResidues p || X.any seedResidues)) = true
         rw [Bool.not_eq_true] at hn
         simp [Nat.mod_eq_zero_of_dvd hdiv, hb.1, hn]
-      have hshape : p % 3 = 2 ∧ p % 1024 = 1 := by
+      have hshape : p % 3 = 2 ∧ p % 2097152 = 1 := by
         simpa only [seedResidues, Bool.and_eq_true, beq_iff_eq] using hres
       have hmod := hshape.2
       have hione : i = 1 := seed_power_one hi1 hmod hpw

@@ -70,8 +70,8 @@ def valuation3(n):
 
 
 class Search:
-    def __init__(self, mode, cap, arith, enhanced=False):
-        self.mode, self.cap, self.enhanced = mode, cap, enhanced
+    def __init__(self, mode, cap, arith, enhanced=False, fermat=False):
+        self.mode, self.cap, self.enhanced, self.fermat = mode, cap, enhanced, fermat
         self.anchor = {"high": None, "five": 5, "seventeen": 17, "fermat257": 257}[mode]
         self.nodes = self.closed = self.tested = self.candidates = 0
         self.max_depth = self.max_bits = self.max_roots = 0
@@ -80,6 +80,8 @@ class Search:
         self.primorial = int(re.search(r"let g := Nat.gcd v (\d+)", arith).group(1))
         self.comp_cache = {}
         self.new_witnesses = {}
+        self.fermat_rejections = 0
+        self.last_state = None
         self.trace = hashlib.sha256()
         self.frontier = None
         self.pow256 = 2**256
@@ -94,6 +96,12 @@ class Search:
         h = math.gcd(p, eval_hint(self.hints, p % 257)) if g == 1 else g
         d = eval_hint(self.retry, p) if h == p else h
         good = 1 < d < p and p % d == 0
+        if not good and self.fermat:
+            for base in (2, 3, 5):
+                if base < p and pow(base, p - 1, p) != 1:
+                    good = True
+                    self.fermat_rejections += 1
+                    break
         if not good and self.enhanced and p.bit_length() <= 64:
             from sympy import factorint, isprime
             if not isprime(p):
@@ -188,6 +196,7 @@ class Search:
         return low, 4 * low
 
     def visit(self, X, N, depth=0):
+        self.last_state = {"X": X, "N": N, "depth": depth}
         if self.nodes >= self.cap:
             self.frontier = {"X": X, "N": N, "depth": depth}
             raise LimitReached("node cap")
@@ -215,12 +224,15 @@ class Search:
             cert = self.visit(X, 3)
         except LimitReached as exc:
             status, reason = "BOUNDED_INCOMPLETE", str(exc)
+            if self.frontier is None:
+                self.frontier = self.last_state
         return {"mode": self.mode, "status": status, "limit_reason": reason,
                 "node_cap": self.cap, "nodes": self.nodes, "closed_nodes": self.closed,
                 "max_depth": self.max_depth, "max_cutoff_bits": self.max_bits,
                 "max_open_roots": self.max_roots, "sharp_tests": self.tested,
                 "candidate_enumerations": self.candidates, "composite_cache": len(self.comp_cache),
                 "new_witnesses": len(self.new_witnesses), "trace_sha256": self.trace.hexdigest(),
+                "fermat_enabled": self.fermat, "fermat_rejections": self.fermat_rejections,
                 "seconds": time.monotonic() - started, "frontier": self.frontier,
                 "lean_verified": False, "certificate": cert}
 
@@ -230,10 +242,11 @@ def main():
     ap.add_argument("--nodes", type=int, default=1000)
     ap.add_argument("--mode", choices=["high", "five", "seventeen", "fermat257"], default="high")
     ap.add_argument("--enhanced", action="store_true")
+    ap.add_argument("--fermat", action="store_true")
     ap.add_argument("--output", type=pathlib.Path, required=True)
     args = ap.parse_args()
     arith = pathlib.Path(__file__).with_name("SevenArith.lean").read_text()
-    search = Search(args.mode, args.nodes, arith, args.enhanced)
+    search = Search(args.mode, args.nodes, arith, args.enhanced, args.fermat)
     result = search.run()
     result["source_sha256"] = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
     result["attribution"] = "@nocluetoday PR52334; exponent-seven prototype by w43"
