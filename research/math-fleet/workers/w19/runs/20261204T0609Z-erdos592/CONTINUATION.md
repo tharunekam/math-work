@@ -224,6 +224,10 @@ The 81-source clean replay of `W19GlobalNecessary` passed from the published Cla
 
 `W19CofinalRowBlocks.bounded_iff` gives a necessary and sufficient order-type test on arbitrarily late physical rows for any subset of the limit carrier. `W19BoundedDiagonal.ramsey_iff` reduces the entire γ=ω positive goal to an independent union of bounded increasing blocks of rank ω^(ω^n) in distinct increasing rows. Every full solution contains such a family. A uniform construction of a countable mutually independent family is still missing.
 
+## Shared roots, finite observations, and bounded independent sets
+
+`W19OmegaBinaryScene.physical_profiles` realizes two prescribed bounded cut profiles on one actual vertex using the two opponents' physical streams. The eight-module ClassC packet and outstanding successor rules are recorded in `CLASS_C_OMEGA_HANDOFF.md`. `W19DiagonalTable.diagonal` forces the first n of countably many finite observations at the n-th exposed Builder option on one thinning. `W19ExactInstruction.sound` produces one actual common leaf and preserves both live wins for arbitrary fixed complete records. Their precise composition obligations and test inputs are in `finite-model/CUT_DEPTH_AND_DIAGONAL_HANDOFF.md` and `FIXED_SHAPE_CONTINUATION.md`. For the first limit, `W19ObstructionChain.obstruction` characterizes absence of a full independent set exactly by well-foundedness of inclusion extensions of bounded independent pieces with increasing certified ranks.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

@@ -1,0 +1,4 @@
+import W19ObstructionChain
+#print axioms W19ObstructionChain.chain_of_full
+#print axioms W19ObstructionChain.full_of_chain
+#print axioms W19ObstructionChain.obstruction

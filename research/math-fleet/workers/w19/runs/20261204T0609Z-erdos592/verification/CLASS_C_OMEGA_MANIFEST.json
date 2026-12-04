@@ -1,0 +1,857 @@
+{
+  "status": "VERIFIED_PARTIAL",
+  "worker": "research/math-fleet/w19",
+  "problem": "Erdos592.erdos_592",
+  "region": "ClassC, gamma = omega",
+  "canonical_target_complete": false,
+  "class_c_complete": false,
+  "gamma_omega_positive_proved": false,
+  "source_licensing": "Apache-2.0, with immutable accepted 591 attribution in source headers",
+  "manuscript": "https://users.math.cas.cz/~jech/library/schipperus/countable.tex",
+  "handoff": {
+    "path": "research592/source-scout/CLASS_C_OMEGA_HANDOFF.md",
+    "sha256": "e92fa0deea237bc0e9f4099063fd0c2b43f7029fffaed35f2fae890644d2dcec",
+    "bytes": 7040
+  },
+  "modules": [
+    {
+      "module": "W19OmegaRows",
+      "scope": "Exact graph normalization via an independent next-row embedding on the first-limit carrier.",
+      "imports": [
+        "W19TwoPart1",
+        "W19LimitAlphabetSum"
+      ],
+      "source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaRows.lean",
+        "sha256": "8fd61f5e0085eebc76d25d0ba92723ebe44373839f7e7096a2d5b7225ad37727",
+        "bytes": 6216
+      },
+      "audit_source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaRowsAudit.lean",
+        "sha256": "d90b1970fa26957414ff3b7dc6ce3b5f5ed420b806f2a0f41860aa48e6c083d8",
+        "bytes": 230
+      },
+      "check": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaRows.olean",
+          "W19OmegaRows.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaRows/receipt.json",
+          "sha256": "9d1f33fad1104374c4e406ef7c6b1dddeae64b0ecf54d8ba633e2f9fe5c3a813",
+          "bytes": 922
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaRows/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit_status": 0
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaRowsAudit.olean",
+          "W19OmegaRowsAudit.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaRowsAudit/receipt.json",
+          "sha256": "c05fd123474b414d4902403aab74111b5d9e08fa41f7a4e7df74b80df01ef80e",
+          "bytes": 1387
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaRowsAudit/compile.log",
+          "sha256": "535c594b17ab69d4023186787ed235d8352cacd8b956fc4853b24f7d76dc1414",
+          "bytes": 445
+        },
+        "summary": {
+          "path": "lean-verifier/results/W19OmegaRows/audit-summary.json",
+          "sha256": "7aa382e3454b756b2778d72891efb7590e78280e585590020288771e43af7b9e",
+          "bytes": 1509
+        },
+        "declarations": {
+          "W19OmegaRows.level_type": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaRows.row_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaRows.carrier_type": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaRows.homogeneous_rows": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaRows.ramsey_iff_distinct_rows": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "module": "W19OmegaTrace",
+      "scope": "Order-preserving stateful leaf relabeling and nonempty branching normalization at every finite height.",
+      "imports": [
+        "W19OmegaRows",
+        "Mathlib.Data.Nat.Pairing"
+      ],
+      "source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaTrace.lean",
+        "sha256": "4d2624a00a279113d134a68451d88668c5c01269acbed3a5a4d1617b47c5f254",
+        "bytes": 6941
+      },
+      "audit_source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaTraceAudit.lean",
+        "sha256": "045dff87c7fdb91087c0a7dd7db92c0e4d8e0f927599e354216f8fb7d4279e76",
+        "bytes": 492
+      },
+      "check": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaTrace.olean",
+          "W19OmegaTrace.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaTrace/receipt.json",
+          "sha256": "24c6d5b5182f94bfdd224ccc50dcd1f90577054506eae67415f90ea047cc140a",
+          "bytes": 925
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaTrace/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit_status": 0
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaTraceAudit.olean",
+          "W19OmegaTraceAudit.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaTraceAudit/receipt.json",
+          "sha256": "47cb82403a6b2b56a3284ef5cfcd18bcafce59e511f71744f9c624a9d7e2d808",
+          "bytes": 1759
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaTraceAudit/compile.log",
+          "sha256": "c8288b94df1234f35237d6c14c58993d1fdbc041e9246288601deaf743ecd8d7",
+          "bytes": 808
+        },
+        "summary": {
+          "path": "lean-verifier/results/W19OmegaTrace/audit-summary.json",
+          "sha256": "09324e208c7662d5c3df9a16aafe9e5df0652e119c98130d732b86e219607fb8",
+          "bytes": 1880
+        },
+        "declarations": {
+          "W19OmegaTrace.walkTuple_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.walk_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.interval_append": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.tuple_interval": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.walk_interval": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.singleton_proper": [
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.singleton_leaves": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.tuple_all_walk": [
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.walk_proper": [
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.normalize_proper": [
+            "Quot.sound"
+          ],
+          "W19OmegaTrace.normalize_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "module": "W19OmegaSparse",
+      "scope": "One full-order physical embedding in an infinite reservoir, with growing minima and disjoint cross-height leaf supports.",
+      "imports": [
+        "W19OmegaTrace"
+      ],
+      "source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaSparse.lean",
+        "sha256": "565b7febdf2c6f57bc12a2b30b5448c6857ab0e57f9af21da2bf1eb77b0b6514",
+        "bytes": 4698
+      },
+      "audit_source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaSparseAudit.lean",
+        "sha256": "ded115d9b4bb7c9f410ad9edf4bc0174cddd17d9eefc9f7b8705a4f00ef7fa3a",
+        "bytes": 454
+      },
+      "check": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaSparse.olean",
+          "W19OmegaSparse.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaSparse/receipt.json",
+          "sha256": "b95eaef86d5b18ff29dd1af95e148047fd98dd256e7fa1322bbd3f3e4a75b52e",
+          "bytes": 928
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaSparse/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit_status": 0
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaSparseAudit.olean",
+          "W19OmegaSparseAudit.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaSparseAudit/receipt.json",
+          "sha256": "f2d280cfff4d3b894eafe3d34218c72a73a6e4a784dfcbb85d250b8e42a1ad18",
+          "bytes": 1783
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaSparseAudit/compile.log",
+          "sha256": "35417e0e9953aa38f534b9a1c3899c138376b2324dfc8e28e88f113819bef38d",
+          "bytes": 830
+        },
+        "summary": {
+          "path": "lean-verifier/results/W19OmegaSparse/audit-summary.json",
+          "sha256": "2e5340ddad21b75cd34b504337450be9f6b34618d6be792465083f8d5a60cb5e",
+          "bytes": 1942
+        },
+        "declarations": {
+          "W19OmegaSparse.scatter_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.scatter_rows": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.anchor_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.anchor_proper": [
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.anchor_leaves": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.sparseRow_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.sparseRow_proper": [
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.sparseRow_support": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.sparse_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaSparse.physical_copy": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "module": "W19OmegaLadder",
+      "scope": "Arbitrary splitting-level stretch, order preservation and physical incoming cut tags.",
+      "imports": [
+        "W19OmegaTrace"
+      ],
+      "source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaLadder.lean",
+        "sha256": "78841644bac2ef6eb8d75b971ab67be19d89309469de63e9d0611f15bb786663",
+        "bytes": 5705
+      },
+      "audit_source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaLadderAudit.lean",
+        "sha256": "e29d1f41d67b10b4e16ae7d38f7ff354edab739d6a31f5e6592a88ccc2224bbc",
+        "bytes": 347
+      },
+      "check": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaLadder.olean",
+          "W19OmegaLadder.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaLadder/receipt.json",
+          "sha256": "c50764686ed642562903bdc8e1807d7cf94e3d08ec582de8d7a775c4e8088e64",
+          "bytes": 928
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaLadder/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit_status": 0
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaLadderAudit.olean",
+          "W19OmegaLadderAudit.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaLadderAudit/receipt.json",
+          "sha256": "bc1b851413e8f9a64c5551a6346c6d851c3c8b0eb88a6a82cc4a07987742ec29",
+          "bytes": 1502
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaLadderAudit/compile.log",
+          "sha256": "a5a39a28568f49c119323112defe3672d182ea939edf04a05cab96931f304864",
+          "bytes": 551
+        },
+        "summary": {
+          "path": "lean-verifier/results/W19OmegaLadder/audit-summary.json",
+          "sha256": "76340fcba230b90766808bbaf7a7a3a80a1a26e10b4f442db1e340bccaa11d83",
+          "bytes": 1588
+        },
+        "declarations": {
+          "W19OmegaLadder.mapTuple_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaLadder.Lift.mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaLadder.top_pad": [
+            "propext"
+          ],
+          "W19OmegaLadder.exists_lift": [
+            "propext"
+          ],
+          "W19OmegaLadder.tagsTuple_map": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaLadder.Lift.tags": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaLadder.tupleAll_map": [
+            "Quot.sound"
+          ],
+          "W19OmegaLadder.Lift.proper": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "module": "W19OmegaSplitLevels",
+      "scope": "Genuine branching levels of the stretched tree come from source branches and the leaf sequence is preserved.",
+      "imports": [
+        "W19OmegaLadder"
+      ],
+      "source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaSplitLevels.lean",
+        "sha256": "8427619048ef01703d84466ff6d2c6f017679ad6324c4ab6d05598bc9a87237a",
+        "bytes": 3277
+      },
+      "audit_source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaSplitLevelsAudit.lean",
+        "sha256": "6a6d9154158adcfdcf04f104b7c02ae0545cfda73f372bc2391caff55cbf7229",
+        "bytes": 364
+      },
+      "check": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaSplitLevels.olean",
+          "W19OmegaSplitLevels.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaSplitLevels/receipt.json",
+          "sha256": "22bea0475eaa29ee8f41a556dba7aa966aded26d91ec887843e191ac8ef513a6",
+          "bytes": 943
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaSplitLevels/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit_status": 0
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaSplitLevelsAudit.olean",
+          "W19OmegaSplitLevelsAudit.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaSplitLevelsAudit/receipt.json",
+          "sha256": "f6a002dcd35410ec6c454a80a165aad1b86df8f1ae1c18be0eceb04de20fb861",
+          "bytes": 1460
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaSplitLevelsAudit/compile.log",
+          "sha256": "e49aa68fd5884646323a3b2c16347c2db488362f0636bff19e1f81dd7d2dcb22",
+          "bytes": 495
+        },
+        "summary": {
+          "path": "lean-verifier/results/W19OmegaSplitLevels/audit-summary.json",
+          "sha256": "ff9f0ca0edd21e0a8e29c8f0eaab142aa4a221c662d1c913549a7f8d9a98cf81",
+          "bytes": 1504
+        },
+        "declarations": {
+          "W19OmegaSplitLevels.tuple_exists": [
+            "Quot.sound"
+          ],
+          "W19OmegaSplitLevels.level_bounds": [
+            "Quot.sound"
+          ],
+          "W19OmegaSplitLevels.tuple_any_map": [
+            "Quot.sound"
+          ],
+          "W19OmegaSplitLevels.tuple_witness": [
+            "Quot.sound"
+          ],
+          "W19OmegaSplitLevels.branching_image": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaSplitLevels.tuple_leaves_map": [
+            "Quot.sound"
+          ],
+          "W19OmegaSplitLevels.same_leaves": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "module": "W19OmegaBands",
+      "scope": "Reserved omega-ladder root indices, strong predecessor separation and disjointness from physical leaves.",
+      "imports": [
+        "W19OmegaSplitLevels",
+        "W19OmegaSparse"
+      ],
+      "source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaBands.lean",
+        "sha256": "fbc29fdbe975eb37f88139f726b43589b7c97ca6d4cfd0c2cf05d0ab14491681",
+        "bytes": 6190
+      },
+      "audit_source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaBandsAudit.lean",
+        "sha256": "d103bffb1a9c80cc04756a7b38e255378f8523272881cbc54d4d7e8347d85467",
+        "bytes": 594
+      },
+      "check": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaBands.olean",
+          "W19OmegaBands.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaBands/receipt.json",
+          "sha256": "a685935967c3b26a92d1903b615def290ee624b16d28f9e2b1439e8cbca805aa",
+          "bytes": 925
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaBands/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit_status": 0
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaBandsAudit.olean",
+          "W19OmegaBandsAudit.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaBandsAudit/receipt.json",
+          "sha256": "85334d40d0fc49293953a59810d6d73265dbeca0a39c941a9603d295dc628110",
+          "bytes": 2138
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaBandsAudit/compile.log",
+          "sha256": "4a1189332d13fbafc6a30c9b6a255f7915fd3560553d1adc2df805a91c124431",
+          "bytes": 1184
+        },
+        "summary": {
+          "path": "lean-verifier/results/W19OmegaBands/audit-summary.json",
+          "sha256": "4ec742c58fa1a592aea527c0dd3f0aa97b2368a98e93aa00eaea9a4afaaf67c6",
+          "bytes": 2357
+        },
+        "declarations": {
+          "W19OmegaBands.start_mono": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.prior_slot": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.finish_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.move_mono": [],
+          "W19OmegaBands.top_first": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.top_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.leaf_outside": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.padding_moves": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.bandCopy_mono": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.branching_band": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.root_index_band": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.row_trace": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.below_first_below_root": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBands.root_ne_leaf": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "module": "W19OmegaRootCuts",
+      "scope": "Two prescribed splitting profiles on a common binary cube from actual owner-switch cuts.",
+      "imports": [
+        "W19OmegaLadder",
+        "Mathlib.Data.Nat.Bitwise"
+      ],
+      "source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaRootCuts.lean",
+        "sha256": "2fd381463cae7cf1952d068818dc9563579754c9f1377936ea9d6eb3e33b1315",
+        "bytes": 4816
+      },
+      "audit_source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaRootCutsAudit.lean",
+        "sha256": "7f2fcf370639db5e98d01390e222111decd82f1d8dac02dab01dc32b1e3c6fad",
+        "bytes": 287
+      },
+      "check": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaRootCuts.olean",
+          "W19OmegaRootCuts.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaRootCuts/receipt.json",
+          "sha256": "2850758137be76b242bb8cef0a3ea30f820ee4fd864808866b0516dbe4ee0615",
+          "bytes": 934
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaRootCuts/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit_status": 0
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaRootCutsAudit.olean",
+          "W19OmegaRootCutsAudit.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaRootCutsAudit/receipt.json",
+          "sha256": "9e059b19f9778cb3c3ad92e2092ea584e8719f55eeb581873e6618627b859d62",
+          "bytes": 1482
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaRootCutsAudit/compile.log",
+          "sha256": "2a7939a5e4153b34e4bacb224452e59a548c599f16b305b8faf33b0ead0b9b6d",
+          "bytes": 527
+        },
+        "summary": {
+          "path": "lean-verifier/results/W19OmegaRootCuts/audit-summary.json",
+          "sha256": "140516562871d93fce74d96bf260312152a0263f57348078c7d27d1e528cf8df",
+          "bytes": 1604
+        },
+        "declarations": {
+          "W19OmegaRootCuts.mark_room": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaRootCuts.cut_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaRootCuts.disjoint_streams": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaRootCuts.split_mark_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaRootCuts.split_cut_iff": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaRootCuts.two_profiles": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "module": "W19OmegaBinaryScene",
+      "scope": "Exact physical three-vertex realization of both projections at one shared owner.",
+      "imports": [
+        "W19OmegaRootCuts",
+        "W19OmegaSparse"
+      ],
+      "source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaBinaryScene.lean",
+        "sha256": "8facac364e58335b3f895ad2f8637f5847bdbe704213219a312957316ed1b284",
+        "bytes": 5690
+      },
+      "audit_source": {
+        "path": "lean-verifier/scratch-modules/W19OmegaBinarySceneAudit.lean",
+        "sha256": "764c4cea94ace0626ae78bd9675986113d3bd315ab4a069f3c3acef813874898",
+        "bytes": 409
+      },
+      "check": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaBinaryScene.olean",
+          "W19OmegaBinaryScene.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaBinaryScene/receipt.json",
+          "sha256": "cbd969be041d01543476fff896579871528d83f1d53e3e8f72130d2741ecae05",
+          "bytes": 943
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaBinaryScene/compile.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "exit_status": 0
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-R",
+          ".",
+          "-o",
+          "out/W19OmegaBinarySceneAudit.olean",
+          "W19OmegaBinarySceneAudit.lean"
+        ],
+        "receipt": {
+          "path": "lean-verifier/results/W19OmegaBinarySceneAudit/receipt.json",
+          "sha256": "8733124599587b749cf1e9f88a6d131da610e051148481c5cef08b37e173f794",
+          "bytes": 1625
+        },
+        "complete_log": {
+          "path": "lean-verifier/results/W19OmegaBinarySceneAudit/compile.log",
+          "sha256": "d52b6a76f30d20ec5d7fe26ee0a7cd37574ce26f5567cc0c08c62542e0fcd5d3",
+          "bytes": 659
+        },
+        "summary": {
+          "path": "lean-verifier/results/W19OmegaBinaryScene/audit-summary.json",
+          "sha256": "1ab48d849af0e84231a78ebf3d7bafc2dbaa01f130fa4984e6932a36ab218c7b",
+          "bytes": 1733
+        },
+        "declarations": {
+          "W19OmegaBinaryScene.follow_binary": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBinaryScene.binary_leaves": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaBinaryScene.binary_proper": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaBinaryScene.unpack": [
+            "Quot.sound"
+          ],
+          "W19OmegaBinaryScene.tower_leaves": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaBinaryScene.main_support": [
+            "propext",
+            "Quot.sound"
+          ],
+          "W19OmegaBinaryScene.opponent_support": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "W19OmegaBinaryScene.physical_profiles": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  ],
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verified_declaration_audits": 69
+}
