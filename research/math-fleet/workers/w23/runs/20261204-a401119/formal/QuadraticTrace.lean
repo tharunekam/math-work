@@ -19,7 +19,13 @@ theorem gold_second_difference (j : ℕ) (x u v : K) :
 
 theorem binary_nonzero_corners (a b c d : ZMod 2) (h : a+b+c+d≠0) :
     a=0 ∨ b=0 ∨ c=0 ∨ d=0 := by
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> decide +revert
+  by_contra hn
+  push Not at hn
+  have one_of_ne (z : ZMod 2) (hz : z ≠ 0) : z=1 := by
+    fin_cases z <;> first | rfl | exact (hz rfl).elim
+  obtain ⟨ha,hb,hc,hd⟩ := hn
+  rw [one_of_ne a ha,one_of_ne b hb,one_of_ne c hc,one_of_ne d hd] at h
+  exact h (by decide)
 
 theorem trace_quadratic_slice_has_zero (j : ℕ) (T L₁ L₂ : K →+ ZMod 2)
     (x u v : K) (h1 : L₁ x = 1) (h2 : L₂ x = 1)
@@ -40,6 +46,7 @@ theorem trace_quadratic_slice_has_zero (j : ℕ) (T L₁ L₂ : K →+ ZMod 2)
   · exact ⟨x+v,by rw [map_add,h1,hv1,add_zero],by rw [map_add,h2,hv2,add_zero],h⟩
   · exact ⟨x,h1,h2,h⟩
 
+omit [CharP K 2] in
 theorem trace_reciprocal_gold_collision (j : ℕ) (T : K →+ ZMod 2) (ζ y : K)
     (hζ : ζ≠1) (hζp : ζ^(2^j+1)=1) (hy : T y=1) (hζy : T (ζ*y)=1)
     (hzero : T (y^(2^j+1))=0) :

@@ -54,6 +54,7 @@ theorem asTraceSum_artinSchreier (n : ℕ) (x : K) :
         ring
       _ = _ := by rw [CharTwo.add_self_eq_zero,add_zero]
 
+omit [CharP K 2] in
 theorem asTraceSum_add_length (m n : ℕ) (x : K) :
     asTraceSum (m+n) x=asTraceSum m x+asTraceSum n (x^(2^m)) := by
   induction n with

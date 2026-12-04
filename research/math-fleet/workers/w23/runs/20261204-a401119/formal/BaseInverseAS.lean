@@ -51,7 +51,7 @@ theorem asInverse_no_zero_fiber (x : K) : x⁻¹+(x+1)⁻¹≠0 := by
   intro e
   have hi : x⁻¹=(x+1)⁻¹ := CharTwo.add_eq_zero.mp e
   have he : x=x+1 := by simpa only [inv_inv] using congrArg (fun z:K=>z⁻¹) hi
-  exact zero_ne_one (add_left_cancel (show x+0=x+1 by simpa using he))
+  exact zero_ne_one (add_left_cancel (show x+0=x+1 by rw [add_zero]; exact he))
 
 /-- The boundary pair gives output one, independently of the field degree. -/
 theorem asInverse_boundary_pair :
@@ -107,7 +107,8 @@ theorem as_exists_fixed_root_iff {m : ℕ} (hm : 0 < m) {c : GaloisField 2 (m+m)
     (∃ y : GaloisField 2 (m+m), y^(2^m)=y ∧ y^2+y=c) ↔ asTraceSum m c=0 := by
   constructor
   · rintro ⟨y,hy,rfl⟩
-    rw [asTraceSum_artinSchreier,hy,CharTwo.add_self_eq_zero]
+    rw [asTraceSum_artinSchreier,hy]
+    exact CharTwo.add_self_eq_zero y
   · intro htr
     obtain ⟨y,hy⟩ := (galoisField_artinSchreier_iff (n:=m+m) (by omega) c).mpr
       (asTraceSum_double_of_fixed hc)
