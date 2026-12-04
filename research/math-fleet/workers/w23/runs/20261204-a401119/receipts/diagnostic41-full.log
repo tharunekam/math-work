@@ -1,0 +1,2035 @@
+﻿2026-12-04T09:57:46.5223689Z Current runner version: '2.338.2'
+2026-12-04T09:57:46.5254858Z ##[group]Runner Image Provisioner
+2026-12-04T09:57:46.5256474Z Hosted Compute Agent
+2026-12-04T09:57:46.5257300Z Version: 20261111.635
+2026-12-04T09:57:46.5258117Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T09:57:46.5259075Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T09:57:46.5260062Z Worker ID: {ffb38f4e-a344-4792-8ee5-24902c96c5e1}
+2026-12-04T09:57:46.5260961Z Region: centralus
+2026-12-04T09:57:46.5261647Z Cloud: Azure
+2026-12-04T09:57:46.5262415Z ##[endgroup]
+2026-12-04T09:57:46.5264184Z ##[group]Operating System
+2026-12-04T09:57:46.5265057Z Ubuntu
+2026-12-04T09:57:46.5266084Z 24.04.5
+2026-12-04T09:57:46.5266817Z LTS
+2026-12-04T09:57:46.5267560Z ##[endgroup]
+2026-12-04T09:57:46.5268274Z ##[group]Runner Image
+2026-12-04T09:57:46.5269107Z Image: ubuntu-24.04
+2026-12-04T09:57:46.5269898Z Version: 20261129.29.1
+2026-12-04T09:57:46.5271630Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T09:57:46.5273674Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T09:57:46.5275162Z ##[endgroup]
+2026-12-04T09:57:46.5276833Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T09:57:46.5279640Z Contents: read
+2026-12-04T09:57:46.5280402Z Metadata: read
+2026-12-04T09:57:46.5281105Z ##[endgroup]
+2026-12-04T09:57:46.5283616Z Secret source: Actions
+2026-12-04T09:57:46.5284926Z Cache mode: write
+2026-12-04T09:57:46.5286079Z Prepare workflow directory
+2026-12-04T09:57:46.5581423Z Prepare all required actions
+2026-12-04T09:57:46.5654723Z Getting action download info
+2026-12-04T09:57:46.8203832Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T09:57:46.9610068Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T09:57:47.2291960Z Complete job name: diagnose
+2026-12-04T09:57:47.2989480Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T09:57:47.2990501Z with:
+2026-12-04T09:57:47.2990988Z   ref: f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8
+2026-12-04T09:57:47.2991609Z   path: evidence
+2026-12-04T09:57:47.2992120Z   persist-credentials: false
+2026-12-04T09:57:47.2992681Z   sparse-checkout-cone-mode: false
+2026-12-04T09:57:47.2993622Z   sparse-checkout: /.github/workflows/math-fleet-w23-research.yml
+/research/math-fleet/workers/w23/
+
+2026-12-04T09:57:47.2994627Z   repository: tharunekam/math-work
+2026-12-04T09:57:47.2998530Z   token: ***
+2026-12-04T09:57:47.2999016Z   ssh-strict: true
+2026-12-04T09:57:47.2999468Z   ssh-user: git
+2026-12-04T09:57:47.2999907Z   clean: true
+2026-12-04T09:57:47.3000352Z   fetch-depth: 1
+2026-12-04T09:57:47.3000853Z   fetch-tags: false
+2026-12-04T09:57:47.3001322Z   show-progress: true
+2026-12-04T09:57:47.3001770Z   lfs: false
+2026-12-04T09:57:47.3002184Z   submodules: false
+2026-12-04T09:57:47.3002767Z   set-safe-directory: true
+2026-12-04T09:57:47.3003282Z   allow-unsafe-pr-checkout: false
+2026-12-04T09:57:47.3003987Z ##[endgroup]
+2026-12-04T09:57:47.5604587Z Syncing repository: tharunekam/math-work
+2026-12-04T09:57:47.5607296Z ##[group]Getting Git version info
+2026-12-04T09:57:47.5608469Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-04T09:57:47.5610040Z [command]/usr/bin/git version
+2026-12-04T09:57:47.5671596Z git version 2.56.1
+2026-12-04T09:57:47.5688621Z ##[endgroup]
+2026-12-04T09:57:47.5700462Z Temporarily overriding HOME='/home/runner/work/_temp/035a89bb-114b-48b8-9de2-50d1b680bbb5' before making global git config changes
+2026-12-04T09:57:47.5702592Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:57:47.5704309Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T09:57:47.5752490Z ##[group]Initializing the repository
+2026-12-04T09:57:47.5755855Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-04T09:57:47.5856570Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T09:57:47.5858178Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T09:57:47.5859521Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T09:57:47.5860605Z hint: call:
+2026-12-04T09:57:47.5861314Z hint:
+2026-12-04T09:57:47.5862069Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T09:57:47.5862982Z hint:
+2026-12-04T09:57:47.5863818Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T09:57:47.5865176Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T09:57:47.5866560Z hint:
+2026-12-04T09:57:47.5867295Z hint: 	git branch -m <name>
+2026-12-04T09:57:47.5868016Z hint:
+2026-12-04T09:57:47.5868948Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T09:57:47.5870858Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-04T09:57:47.5875306Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-04T09:57:47.5920621Z ##[endgroup]
+2026-12-04T09:57:47.5922117Z ##[group]Disabling automatic garbage collection
+2026-12-04T09:57:47.5923675Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T09:57:47.5950306Z ##[endgroup]
+2026-12-04T09:57:47.5951134Z ##[group]Setting up auth
+2026-12-04T09:57:47.5955208Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:57:47.5983790Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:57:47.6322277Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:57:47.6348045Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:57:47.6514328Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:57:47.6540013Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:57:47.6702386Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T09:57:47.6733098Z ##[endgroup]
+2026-12-04T09:57:47.6734152Z ##[group]Fetching the repository
+2026-12-04T09:57:47.6743173Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8
+2026-12-04T09:57:48.0442334Z From https://github.com/tharunekam/math-work
+2026-12-04T09:57:48.0443551Z  * branch            f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8 -> FETCH_HEAD
+2026-12-04T09:57:48.0446124Z ##[endgroup]
+2026-12-04T09:57:48.0447210Z ##[group]Determining the checkout info
+2026-12-04T09:57:48.0448515Z ##[endgroup]
+2026-12-04T09:57:48.0449488Z ##[group]Setting up sparse checkout
+2026-12-04T09:57:48.0455003Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-04T09:57:48.0484308Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-04T09:57:48.0501604Z .git/info/sparse-checkout
+2026-12-04T09:57:48.0516210Z ##[endgroup]
+2026-12-04T09:57:48.0517718Z ##[group]Checking out the ref
+2026-12-04T09:57:48.0521251Z [command]/usr/bin/git checkout --progress --force f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8
+2026-12-04T09:57:49.8272573Z Updating files:   0% (1/808)
+2026-12-04T09:57:49.8279726Z Updating files:   1% (9/808)
+2026-12-04T09:57:49.8289939Z Updating files:   2% (17/808)
+2026-12-04T09:57:49.8329051Z Updating files:   3% (25/808)
+2026-12-04T09:57:49.8336477Z Updating files:   4% (33/808)
+2026-12-04T09:57:49.8342260Z Updating files:   5% (41/808)
+2026-12-04T09:57:49.8346280Z Updating files:   6% (49/808)
+2026-12-04T09:57:49.8350492Z Updating files:   7% (57/808)
+2026-12-04T09:57:49.8354789Z Updating files:   8% (65/808)
+2026-12-04T09:57:49.8360369Z Updating files:   9% (73/808)
+2026-12-04T09:57:49.8366669Z Updating files:  10% (81/808)
+2026-12-04T09:57:49.8370455Z Updating files:  11% (89/808)
+2026-12-04T09:57:49.8376945Z Updating files:  12% (97/808)
+2026-12-04T09:57:49.8381311Z Updating files:  13% (106/808)
+2026-12-04T09:57:49.8388284Z Updating files:  14% (114/808)
+2026-12-04T09:57:49.8392486Z Updating files:  15% (122/808)
+2026-12-04T09:57:49.8397520Z Updating files:  16% (130/808)
+2026-12-04T09:57:49.8402430Z Updating files:  17% (138/808)
+2026-12-04T09:57:49.8408298Z Updating files:  18% (146/808)
+2026-12-04T09:57:49.8413172Z Updating files:  19% (154/808)
+2026-12-04T09:57:49.8419116Z Updating files:  20% (162/808)
+2026-12-04T09:57:49.8424207Z Updating files:  21% (170/808)
+2026-12-04T09:57:49.8432285Z Updating files:  22% (178/808)
+2026-12-04T09:57:49.8439292Z Updating files:  23% (186/808)
+2026-12-04T09:57:49.8444655Z Updating files:  24% (194/808)
+2026-12-04T09:57:49.8451482Z Updating files:  25% (202/808)
+2026-12-04T09:57:49.8456099Z Updating files:  26% (211/808)
+2026-12-04T09:57:49.8461565Z Updating files:  27% (219/808)
+2026-12-04T09:57:49.8470735Z Updating files:  28% (227/808)
+2026-12-04T09:57:49.8478779Z Updating files:  29% (235/808)
+2026-12-04T09:57:49.8483635Z Updating files:  30% (243/808)
+2026-12-04T09:57:49.8489195Z Updating files:  31% (251/808)
+2026-12-04T09:57:49.8494068Z Updating files:  32% (259/808)
+2026-12-04T09:57:49.8500360Z Updating files:  33% (267/808)
+2026-12-04T09:57:49.8505344Z Updating files:  34% (275/808)
+2026-12-04T09:57:49.8510369Z Updating files:  35% (283/808)
+2026-12-04T09:57:49.8515682Z Updating files:  36% (291/808)
+2026-12-04T09:57:49.8521537Z Updating files:  37% (299/808)
+2026-12-04T09:57:49.8527983Z Updating files:  38% (308/808)
+2026-12-04T09:57:49.8533922Z Updating files:  39% (316/808)
+2026-12-04T09:57:49.8540506Z Updating files:  40% (324/808)
+2026-12-04T09:57:49.8545920Z Updating files:  41% (332/808)
+2026-12-04T09:57:49.8550484Z Updating files:  42% (340/808)
+2026-12-04T09:57:49.8555290Z Updating files:  43% (348/808)
+2026-12-04T09:57:49.8560628Z Updating files:  44% (356/808)
+2026-12-04T09:57:49.8565297Z Updating files:  45% (364/808)
+2026-12-04T09:57:49.8567772Z Updating files:  46% (372/808)
+2026-12-04T09:57:49.8571173Z Updating files:  47% (380/808)
+2026-12-04T09:57:49.8574028Z Updating files:  48% (388/808)
+2026-12-04T09:57:49.8577736Z Updating files:  49% (396/808)
+2026-12-04T09:57:49.8596674Z Updating files:  50% (404/808)
+2026-12-04T09:57:49.8598868Z Updating files:  51% (413/808)
+2026-12-04T09:57:49.8601797Z Updating files:  52% (421/808)
+2026-12-04T09:57:49.8632942Z Updating files:  53% (429/808)
+2026-12-04T09:57:49.8673791Z Updating files:  54% (437/808)
+2026-12-04T09:57:49.8703314Z Updating files:  55% (445/808)
+2026-12-04T09:57:49.8720730Z Updating files:  56% (453/808)
+2026-12-04T09:57:49.8722675Z Updating files:  57% (461/808)
+2026-12-04T09:57:49.8750406Z Updating files:  58% (469/808)
+2026-12-04T09:57:49.8766739Z Updating files:  59% (477/808)
+2026-12-04T09:57:49.8784094Z Updating files:  60% (485/808)
+2026-12-04T09:57:49.8801642Z Updating files:  61% (493/808)
+2026-12-04T09:57:49.8813041Z Updating files:  62% (501/808)
+2026-12-04T09:57:49.8817977Z Updating files:  63% (510/808)
+2026-12-04T09:57:49.8881150Z Updating files:  64% (518/808)
+2026-12-04T09:57:49.8954762Z Updating files:  65% (526/808)
+2026-12-04T09:57:49.8982407Z Updating files:  66% (534/808)
+2026-12-04T09:57:49.9102102Z Updating files:  67% (542/808)
+2026-12-04T09:57:49.9103945Z Updating files:  68% (550/808)
+2026-12-04T09:57:49.9107749Z Updating files:  69% (558/808)
+2026-12-04T09:57:49.9109870Z Updating files:  70% (566/808)
+2026-12-04T09:57:49.9113657Z Updating files:  71% (574/808)
+2026-12-04T09:57:49.9117210Z Updating files:  72% (582/808)
+2026-12-04T09:57:49.9119654Z Updating files:  73% (590/808)
+2026-12-04T09:57:49.9122855Z Updating files:  74% (598/808)
+2026-12-04T09:57:49.9127925Z Updating files:  75% (606/808)
+2026-12-04T09:57:49.9131122Z Updating files:  76% (615/808)
+2026-12-04T09:57:49.9135958Z Updating files:  77% (623/808)
+2026-12-04T09:57:49.9140017Z Updating files:  78% (631/808)
+2026-12-04T09:57:49.9142787Z Updating files:  79% (639/808)
+2026-12-04T09:57:49.9145361Z Updating files:  80% (647/808)
+2026-12-04T09:57:49.9162106Z Updating files:  81% (655/808)
+2026-12-04T09:57:49.9172527Z Updating files:  82% (663/808)
+2026-12-04T09:57:49.9211735Z Updating files:  83% (671/808)
+2026-12-04T09:57:49.9242580Z Updating files:  84% (679/808)
+2026-12-04T09:57:49.9277270Z Updating files:  85% (687/808)
+2026-12-04T09:57:49.9312826Z Updating files:  86% (695/808)
+2026-12-04T09:57:49.9348556Z Updating files:  87% (703/808)
+2026-12-04T09:57:49.9388077Z Updating files:  88% (712/808)
+2026-12-04T09:57:49.9404709Z Updating files:  89% (720/808)
+2026-12-04T09:57:49.9416993Z Updating files:  90% (728/808)
+2026-12-04T09:57:49.9425581Z Updating files:  91% (736/808)
+2026-12-04T09:57:49.9431300Z Updating files:  92% (744/808)
+2026-12-04T09:57:49.9442165Z Updating files:  93% (752/808)
+2026-12-04T09:57:49.9445115Z Updating files:  94% (760/808)
+2026-12-04T09:57:49.9447838Z Updating files:  95% (768/808)
+2026-12-04T09:57:49.9456798Z Updating files:  96% (776/808)
+2026-12-04T09:57:49.9459954Z Updating files:  97% (784/808)
+2026-12-04T09:57:49.9464350Z Updating files:  98% (792/808)
+2026-12-04T09:57:49.9490608Z Updating files:  99% (800/808)
+2026-12-04T09:57:49.9491670Z Updating files: 100% (808/808)
+2026-12-04T09:57:49.9492719Z Updating files: 100% (808/808), done.
+2026-12-04T09:57:49.9548087Z Note: switching to 'f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8'.
+2026-12-04T09:57:49.9549088Z 
+2026-12-04T09:57:49.9549810Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T09:57:49.9552248Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T09:57:49.9554388Z state without impacting any branches by switching back to a branch.
+2026-12-04T09:57:49.9556023Z 
+2026-12-04T09:57:49.9556949Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T09:57:49.9559451Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T09:57:49.9560836Z 
+2026-12-04T09:57:49.9561381Z   git switch -c <new-branch-name>
+2026-12-04T09:57:49.9562030Z 
+2026-12-04T09:57:49.9562432Z Or undo this operation with:
+2026-12-04T09:57:49.9563258Z 
+2026-12-04T09:57:49.9563921Z   git switch -
+2026-12-04T09:57:49.9564573Z 
+2026-12-04T09:57:49.9565353Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T09:57:49.9566812Z 
+2026-12-04T09:57:49.9568821Z HEAD is now at f4539fb A401119: recheck polar dimension restriction and trace-based collisions; preserve exact global outsider criteria; helper sorry 0
+2026-12-04T09:57:49.9573238Z ##[endgroup]
+2026-12-04T09:57:49.9602860Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T09:57:49.9622390Z f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8
+2026-12-04T09:57:49.9640656Z ##[group]Removing auth
+2026-12-04T09:57:49.9642668Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:57:49.9666446Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:57:49.9840472Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:57:49.9861280Z http.https://github.com/.extraheader
+2026-12-04T09:57:49.9867750Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T09:57:49.9961397Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:57:50.0128974Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:57:50.0153343Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:57:50.0318469Z ##[endgroup]
+2026-12-04T09:57:50.0623079Z ##[group]Run python3 - <<'PY'
+2026-12-04T09:57:50.0624545Z [36;1mpython3 - <<'PY'[0m
+2026-12-04T09:57:50.0625854Z [36;1mimport hashlib, json, os, re[0m
+2026-12-04T09:57:50.0627048Z [36;1mfrom pathlib import Path[0m
+2026-12-04T09:57:50.0628446Z [36;1mroot = Path(os.environ["GITHUB_WORKSPACE"]) / "evidence"[0m
+2026-12-04T09:57:50.0630650Z [36;1mpointer = json.loads((root / "research/math-fleet/workers/w23/research-request.json").read_text())[0m
+2026-12-04T09:57:50.0632570Z [36;1mdef require(ok, reason):[0m
+2026-12-04T09:57:50.0633515Z [36;1m    if not ok:[0m
+2026-12-04T09:57:50.0634392Z [36;1m        raise ValueError(reason)[0m
+2026-12-04T09:57:50.0636250Z [36;1mrequire(pointer.get("schema_version") == 1 and pointer.get("mode") == "helper_diagnostic",[0m
+2026-12-04T09:57:50.0638003Z [36;1m        "wrong research pointer")[0m
+2026-12-04T09:57:50.0639195Z [36;1mpacket = pointer.get("packet_path", "")[0m
+2026-12-04T09:57:50.0641019Z [36;1mrequire(re.fullmatch(r"research/math-fleet/workers/w23/runs/[A-Za-z0-9_.-]+", packet),[0m
+2026-12-04T09:57:50.0642833Z [36;1m        "packet must stay inside this worker's runs")[0m
+2026-12-04T09:57:50.0644020Z [36;1mbase = root / packet[0m
+2026-12-04T09:57:50.0645545Z [36;1mrequire(base.resolve().is_relative_to(root.resolve()), "packet escapes evidence")[0m
+2026-12-04T09:57:50.0647332Z [36;1mraw = (base / "request.json").read_bytes()[0m
+2026-12-04T09:57:50.0649302Z [36;1mrequire(hashlib.sha256(raw).hexdigest() == pointer["request_sha256"], "request hash mismatch")[0m
+2026-12-04T09:57:50.0651157Z [36;1mrequest = json.loads(raw)[0m
+2026-12-04T09:57:50.0652773Z [36;1mrequire(request["schema_version"] == 1 and request["mode"] == "helper_diagnostic",[0m
+2026-12-04T09:57:50.0654788Z [36;1m        "wrong helper manifest")[0m
+2026-12-04T09:57:50.0656692Z [36;1mrequire(request["packet_path"] == packet and request["target_id"] == "oeis-a401119",[0m
+2026-12-04T09:57:50.0658512Z [36;1m        "packet or target mismatch")[0m
+2026-12-04T09:57:50.0660302Z [36;1mrequire(request["workflow_path"] == ".github/workflows/math-fleet-w23-research.yml",[0m
+2026-12-04T09:57:50.0662196Z [36;1m        "workflow mismatch")[0m
+2026-12-04T09:57:50.0663750Z [36;1mrequire(request["checker_repository"] == "lefttosolve2/open-math-agents"[0m
+2026-12-04T09:57:50.0666326Z [36;1m        and request["formal_repository"] == "google-deepmind/formal-conjectures", "wrong repositories")[0m
+2026-12-04T09:57:50.0668435Z [36;1mfor key in ("checker_commit", "formal_commit"):[0m
+2026-12-04T09:57:50.0670149Z [36;1m    require(re.fullmatch(r"[0-9a-f]{40}", request[key]), "nonimmutable " + key)[0m
+2026-12-04T09:57:50.0672397Z [36;1mrequire(request["formal_commit"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53",[0m
+2026-12-04T09:57:50.0674102Z [36;1m        "unreviewed runtime commit")[0m
+2026-12-04T09:57:50.0675687Z [36;1mrequire(request["runtime"]["lean_toolchain"] == "leanprover/lean4:v4.33.1",[0m
+2026-12-04T09:57:50.0677263Z [36;1m        "unreviewed Lean toolchain")[0m
+2026-12-04T09:57:50.0678716Z [36;1mrequire(hashlib.sha256((base / "research.py").read_bytes()).hexdigest()[0m
+2026-12-04T09:57:50.0681084Z [36;1m        == "88da47b14c1f67069c3b9a492e84b565fc1faadc6a02dd5a48e4caffab21cb9a", "reviewed research driver changed")[0m
+2026-12-04T09:57:50.0683162Z [36;1mdriver = (base / "verify.py").read_bytes()[0m
+2026-12-04T09:57:50.0684837Z [36;1mrequire(hashlib.sha1(b"blob " + str(len(driver)).encode() + b"\0" + driver).hexdigest()[0m
+2026-12-04T09:57:50.0686976Z [36;1m        == "19033486cf2d715770470fe9f608583333422ede", "original verifier changed")[0m
+2026-12-04T09:57:50.0689077Z [36;1mrequire(hashlib.sha256((base / "inputs/runtime/elan-init.sh").read_bytes()).hexdigest()[0m
+2026-12-04T09:57:50.0691306Z [36;1m        == "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",[0m
+2026-12-04T09:57:50.0692833Z [36;1m        "archived installer changed")[0m
+2026-12-04T09:57:50.0694221Z [36;1mrows = [request["statement"]] + request["sources"][0m
+2026-12-04T09:57:50.0695817Z [36;1mrequire(1 <= len(request["sources"]) <= 4, "source count exceeds review")[0m
+2026-12-04T09:57:50.0697273Z [36;1mfor row in rows:[0m
+2026-12-04T09:57:50.0698231Z [36;1m    path = Path(row["input_path"])[0m
+2026-12-04T09:57:50.0699849Z [36;1m    require(not path.is_absolute() and ".." not in path.parts and path.parts[0] == "inputs",[0m
+2026-12-04T09:57:50.0701525Z [36;1m            "unsafe input archive path")[0m
+2026-12-04T09:57:50.0702602Z [36;1m    source = base / path[0m
+2026-12-04T09:57:50.0703730Z [36;1m    require(source.is_file() and not source.is_symlink()[0m
+2026-12-04T09:57:50.0705651Z [36;1m            and source.resolve().is_relative_to(base.resolve()), "invalid source archive")[0m
+2026-12-04T09:57:50.0707316Z [36;1m    data = source.read_bytes()[0m
+2026-12-04T09:57:50.0708848Z [36;1m    require(len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"][0m
+2026-12-04T09:57:50.0710892Z [36;1m            and hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()[0m
+2026-12-04T09:57:50.0712498Z [36;1m            == row["git_blob"], "source hash mismatch")[0m
+2026-12-04T09:57:50.0713973Z [36;1mwith Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:[0m
+2026-12-04T09:57:50.0715855Z [36;1m    for key, value in {"packet": packet, "checker_commit": request["checker_commit"],[0m
+2026-12-04T09:57:50.0717671Z [36;1m                       "formal_commit": request["formal_commit"]}.items():[0m
+2026-12-04T09:57:50.0719041Z [36;1m        output.write(key + "=" + value + "\n")[0m
+2026-12-04T09:57:50.0720548Z [36;1mprint(json.dumps({"scope": "research_helper_diagnostics", "packet": packet,[0m
+2026-12-04T09:57:50.0722588Z [36;1m                  "request_sha256": pointer["request_sha256"], "target_id": request["target_id"],[0m
+2026-12-04T09:57:50.0724461Z [36;1m                  "source_modules": [r["module"] for r in request["sources"]],[0m
+2026-12-04T09:57:50.0726431Z [36;1m                  "official_checked": False, "root_theorem_proved": False}, sort_keys=True))[0m
+2026-12-04T09:57:50.0727934Z [36;1mPY[0m
+2026-12-04T09:57:50.0757998Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T09:57:50.0759223Z ##[endgroup]
+2026-12-04T09:57:50.1077774Z {"official_checked": false, "packet": "research/math-fleet/workers/w23/runs/20261204-a401119-helper-41", "request_sha256": "823c99b29e297890f5f9267af8c28d48be7974c18861df303265c6a80804be39", "root_theorem_proved": false, "scope": "research_helper_diagnostics", "source_modules": ["FleetResearch.W23.A401119.PolarRadical", "FleetResearch.W23.A401119.PolarDimension", "FleetResearch.W23.A401119.QuadraticTrace", "FleetResearch.W23.A401119.PolarSynthesis"], "target_id": "oeis-a401119"}
+2026-12-04T09:57:50.1316059Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T09:57:50.1317300Z with:
+2026-12-04T09:57:50.1318154Z   repository: lefttosolve2/open-math-agents
+2026-12-04T09:57:50.1319231Z   ref: 1628738516e1604b29f22905af0a2a9a092fb75c
+2026-12-04T09:57:50.1320168Z   path: checker
+2026-12-04T09:57:50.1320977Z   persist-credentials: false
+2026-12-04T09:57:50.1321882Z   sparse-checkout-cone-mode: false
+2026-12-04T09:57:50.1323088Z   sparse-checkout: /data/catalog.json
+/statements/oeis-a401119.lean
+
+2026-12-04T09:57:50.1330295Z   token: ***
+2026-12-04T09:57:50.1331055Z   ssh-strict: true
+2026-12-04T09:57:50.1331829Z   ssh-user: git
+2026-12-04T09:57:50.1332538Z   clean: true
+2026-12-04T09:57:50.1333248Z   fetch-depth: 1
+2026-12-04T09:57:50.1333987Z   fetch-tags: false
+2026-12-04T09:57:50.1334765Z   show-progress: true
+2026-12-04T09:57:50.1335736Z   lfs: false
+2026-12-04T09:57:50.1336641Z   submodules: false
+2026-12-04T09:57:50.1337397Z   set-safe-directory: true
+2026-12-04T09:57:50.1338429Z   allow-unsafe-pr-checkout: false
+2026-12-04T09:57:50.1339279Z ##[endgroup]
+2026-12-04T09:57:50.2066404Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-04T09:57:50.2071973Z ##[group]Getting Git version info
+2026-12-04T09:57:50.2074813Z Working directory is '/home/runner/work/math-work/math-work/checker'
+2026-12-04T09:57:50.2097677Z [command]/usr/bin/git version
+2026-12-04T09:57:50.2130805Z git version 2.56.1
+2026-12-04T09:57:50.2148029Z ##[endgroup]
+2026-12-04T09:57:50.2157326Z Temporarily overriding HOME='/home/runner/work/_temp/64df27a0-420d-4fc8-b60f-ffc00aaa9f2f' before making global git config changes
+2026-12-04T09:57:50.2160026Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:57:50.2162522Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/checker
+2026-12-04T09:57:50.2187792Z ##[group]Initializing the repository
+2026-12-04T09:57:50.2191474Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/checker
+2026-12-04T09:57:50.2239040Z Initialized empty Git repository in /home/runner/work/math-work/math-work/checker/.git/
+2026-12-04T09:57:50.2242227Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T09:57:50.2245132Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T09:57:50.2248001Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T09:57:50.2250178Z hint: call:
+2026-12-04T09:57:50.2251296Z hint:
+2026-12-04T09:57:50.2252531Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T09:57:50.2254179Z hint:
+2026-12-04T09:57:50.2255921Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T09:57:50.2258164Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T09:57:50.2259552Z hint:
+2026-12-04T09:57:50.2260368Z hint: 	git branch -m <name>
+2026-12-04T09:57:50.2261569Z hint:
+2026-12-04T09:57:50.2263401Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T09:57:50.2267410Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-04T09:57:50.2281631Z ##[endgroup]
+2026-12-04T09:57:50.2283764Z ##[group]Disabling automatic garbage collection
+2026-12-04T09:57:50.2285866Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T09:57:50.2312159Z ##[endgroup]
+2026-12-04T09:57:50.2314227Z ##[group]Setting up auth
+2026-12-04T09:57:50.2318117Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:57:50.2345975Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:57:50.2506942Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:57:50.2530906Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:57:50.2691392Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:57:50.2715794Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:57:50.2877606Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T09:57:50.2906857Z ##[endgroup]
+2026-12-04T09:57:50.2908437Z ##[group]Fetching the repository
+2026-12-04T09:57:50.2914776Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 1628738516e1604b29f22905af0a2a9a092fb75c
+2026-12-04T09:57:51.3707100Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-04T09:57:51.3709070Z  * branch            1628738516e1604b29f22905af0a2a9a092fb75c -> FETCH_HEAD
+2026-12-04T09:57:51.3712825Z ##[endgroup]
+2026-12-04T09:57:51.3713789Z ##[group]Determining the checkout info
+2026-12-04T09:57:51.3714587Z ##[endgroup]
+2026-12-04T09:57:51.3715380Z ##[group]Setting up sparse checkout
+2026-12-04T09:57:51.3719517Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-04T09:57:51.3748663Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-04T09:57:51.3767140Z .git/info/sparse-checkout
+2026-12-04T09:57:51.3773682Z ##[endgroup]
+2026-12-04T09:57:51.3774248Z ##[group]Checking out the ref
+2026-12-04T09:57:51.3784888Z [command]/usr/bin/git checkout --progress --force 1628738516e1604b29f22905af0a2a9a092fb75c
+2026-12-04T09:58:55.6674367Z Updating files:  50% (1/2)
+2026-12-04T09:58:55.6676239Z Updating files: 100% (2/2)
+2026-12-04T09:58:55.6679150Z Updating files: 100% (2/2), done.
+2026-12-04T09:58:55.7229232Z Note: switching to '1628738516e1604b29f22905af0a2a9a092fb75c'.
+2026-12-04T09:58:55.7229737Z 
+2026-12-04T09:58:55.7230257Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T09:58:55.7230795Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T09:58:55.7231259Z state without impacting any branches by switching back to a branch.
+2026-12-04T09:58:55.7231533Z 
+2026-12-04T09:58:55.7231791Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T09:58:55.7232242Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T09:58:55.7232530Z 
+2026-12-04T09:58:55.7232675Z   git switch -c <new-branch-name>
+2026-12-04T09:58:55.7232900Z 
+2026-12-04T09:58:55.7233016Z Or undo this operation with:
+2026-12-04T09:58:55.7233214Z 
+2026-12-04T09:58:55.7233333Z   git switch -
+2026-12-04T09:58:55.7233518Z 
+2026-12-04T09:58:55.7233834Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T09:58:55.7234108Z 
+2026-12-04T09:58:55.7234335Z HEAD is now at 1628738 Erdos1052.erdos_1052.R2.H2.R7.H1.R2.H1.R1.H1 (#147762)
+2026-12-04T09:58:55.7279299Z ##[endgroup]
+2026-12-04T09:58:55.7282707Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T09:58:55.7305340Z 1628738516e1604b29f22905af0a2a9a092fb75c
+2026-12-04T09:58:55.7314470Z ##[group]Removing auth
+2026-12-04T09:58:55.7319430Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:58:55.7346661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:58:55.7631312Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:58:55.7650580Z http.https://github.com/.extraheader
+2026-12-04T09:58:55.7658318Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T09:58:55.7685835Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:58:55.7956166Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:58:55.7982289Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:58:55.8239936Z ##[endgroup]
+2026-12-04T09:58:55.8414179Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T09:58:55.8414582Z with:
+2026-12-04T09:58:55.8414897Z   repository: google-deepmind/formal-conjectures
+2026-12-04T09:58:55.8415293Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T09:58:55.8415969Z   path: formal
+2026-12-04T09:58:55.8416246Z   persist-credentials: false
+2026-12-04T09:58:55.8418214Z   token: ***
+2026-12-04T09:58:55.8418489Z   ssh-strict: true
+2026-12-04T09:58:55.8418891Z   ssh-user: git
+2026-12-04T09:58:55.8419133Z   clean: true
+2026-12-04T09:58:55.8419433Z   sparse-checkout-cone-mode: true
+2026-12-04T09:58:55.8419761Z   fetch-depth: 1
+2026-12-04T09:58:55.8420012Z   fetch-tags: false
+2026-12-04T09:58:55.8420281Z   show-progress: true
+2026-12-04T09:58:55.8420533Z   lfs: false
+2026-12-04T09:58:55.8420757Z   submodules: false
+2026-12-04T09:58:55.8421043Z   set-safe-directory: true
+2026-12-04T09:58:55.8421355Z   allow-unsafe-pr-checkout: false
+2026-12-04T09:58:55.8421761Z ##[endgroup]
+2026-12-04T09:58:55.9133042Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-04T09:58:55.9138073Z ##[group]Getting Git version info
+2026-12-04T09:58:55.9138803Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-04T09:58:55.9163437Z [command]/usr/bin/git version
+2026-12-04T09:58:55.9192352Z git version 2.56.1
+2026-12-04T09:58:55.9207000Z ##[endgroup]
+2026-12-04T09:58:55.9217259Z Temporarily overriding HOME='/home/runner/work/_temp/e5539485-841d-4d5c-abcd-eeda4cc82780' before making global git config changes
+2026-12-04T09:58:55.9217961Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:58:55.9220518Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T09:58:55.9244871Z ##[group]Initializing the repository
+2026-12-04T09:58:55.9249074Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-04T09:58:55.9279933Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T09:58:55.9280920Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T09:58:55.9281785Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T09:58:55.9282447Z hint: call:
+2026-12-04T09:58:55.9282827Z hint:
+2026-12-04T09:58:55.9283273Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T09:58:55.9283842Z hint:
+2026-12-04T09:58:55.9284396Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T09:58:55.9285195Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T09:58:55.9286046Z hint:
+2026-12-04T09:58:55.9286436Z hint: 	git branch -m <name>
+2026-12-04T09:58:55.9286908Z hint:
+2026-12-04T09:58:55.9287537Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T09:58:55.9288382Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-04T09:58:55.9290154Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-04T09:58:55.9334720Z ##[endgroup]
+2026-12-04T09:58:55.9335685Z ##[group]Disabling automatic garbage collection
+2026-12-04T09:58:55.9338308Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T09:58:55.9362208Z ##[endgroup]
+2026-12-04T09:58:55.9362639Z ##[group]Setting up auth
+2026-12-04T09:58:55.9367336Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:58:55.9390344Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:58:55.9557217Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:58:55.9581061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:58:55.9747833Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:58:55.9772003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:58:55.9935944Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T09:58:56.0011390Z ##[endgroup]
+2026-12-04T09:58:56.0012187Z ##[group]Fetching the repository
+2026-12-04T09:58:56.0018323Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T09:58:56.5452729Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-04T09:58:56.5453586Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-04T09:58:56.5458008Z ##[endgroup]
+2026-12-04T09:58:56.5458736Z ##[group]Determining the checkout info
+2026-12-04T09:58:56.5459822Z ##[endgroup]
+2026-12-04T09:58:56.5465001Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T09:58:56.5609966Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T09:58:56.5634855Z ##[group]Checking out the ref
+2026-12-04T09:58:56.5674170Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T09:58:56.6607870Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-04T09:58:56.6608358Z 
+2026-12-04T09:58:56.6608619Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T09:58:56.6609320Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T09:58:56.6610083Z state without impacting any branches by switching back to a branch.
+2026-12-04T09:58:56.6610430Z 
+2026-12-04T09:58:56.6610706Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T09:58:56.6611197Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T09:58:56.6611472Z 
+2026-12-04T09:58:56.6611590Z   git switch -c <new-branch-name>
+2026-12-04T09:58:56.6611787Z 
+2026-12-04T09:58:56.6611897Z Or undo this operation with:
+2026-12-04T09:58:56.6612085Z 
+2026-12-04T09:58:56.6612198Z   git switch -
+2026-12-04T09:58:56.6612351Z 
+2026-12-04T09:58:56.6612579Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T09:58:56.6612852Z 
+2026-12-04T09:58:56.6613194Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-04T09:58:56.6615621Z ##[endgroup]
+2026-12-04T09:58:56.6649208Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T09:58:56.6669467Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T09:58:56.6677328Z ##[group]Removing auth
+2026-12-04T09:58:56.6679776Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:58:56.6703109Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:58:56.6869487Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:58:56.6886654Z http.https://github.com/.extraheader
+2026-12-04T09:58:56.6892765Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T09:58:56.6918050Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:58:56.7081589Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:58:56.7105820Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:58:56.7264848Z ##[endgroup]
+2026-12-04T09:58:56.7374529Z ##[group]Run set -euo pipefail
+2026-12-04T09:58:56.7374951Z [36;1mset -euo pipefail[0m
+2026-12-04T09:58:56.7375321Z [36;1mpacket="$GITHUB_WORKSPACE/evidence/$OMA_PACKET"[0m
+2026-12-04T09:58:56.7376045Z [36;1mbootstrap="$RUNNER_TEMP/w23-research-bootstrap"[0m
+2026-12-04T09:58:56.7376411Z [36;1mmkdir -p "$bootstrap"[0m
+2026-12-04T09:58:56.7377151Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check | tee "$bootstrap/installer-check.log"[0m
+2026-12-04T09:58:56.7378231Z [36;1msh "$packet/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$bootstrap/installer.log"[0m
+2026-12-04T09:58:56.7378855Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-04T09:58:56.7379392Z [36;1m"$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$bootstrap/toolchain-install.log"[0m
+2026-12-04T09:58:56.7380080Z [36;1m"$HOME/.elan/bin/elan" --version | tee "$bootstrap/elan-version.log"[0m
+2026-12-04T09:58:56.7407161Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T09:58:56.7407590Z env:
+2026-12-04T09:58:56.7407959Z   OMA_PACKET: research/math-fleet/workers/w23/runs/20261204-a401119-helper-41
+2026-12-04T09:58:56.7408364Z ##[endgroup]
+2026-12-04T09:58:56.7478351Z /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w23/runs/20261204-a401119-helper-41/inputs/runtime/elan-init.sh: OK
+2026-12-04T09:58:56.7546389Z info: downloading installer
+2026-12-04T09:58:57.5717622Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-04T09:59:02.4566620Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-04T09:59:08.9827304Z 
+2026-12-04T09:59:09.0177836Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T09:59:09.0178833Z 
+2026-12-04T09:59:09.0206096Z elan 4.5.0 (36ddaff58 2026-11-30)
+2026-12-04T09:59:09.0295369Z ##[group]Run python3 "$GITHUB_WORKSPACE/evidence/$OMA_PACKET/research.py" \
+2026-12-04T09:59:09.0296331Z [36;1mpython3 "$GITHUB_WORKSPACE/evidence/$OMA_PACKET/research.py" \[0m
+2026-12-04T09:59:09.0297037Z [36;1m  --evidence "$GITHUB_WORKSPACE/evidence" \[0m
+2026-12-04T09:59:09.0297567Z [36;1m  --checker "$GITHUB_WORKSPACE/checker" \[0m
+2026-12-04T09:59:09.0298065Z [36;1m  --formal "$GITHUB_WORKSPACE/formal" \[0m
+2026-12-04T09:59:09.0298645Z [36;1m  --results "$GITHUB_WORKSPACE/results" \[0m
+2026-12-04T09:59:09.0299144Z [36;1m  --packet "$OMA_PACKET"[0m
+2026-12-04T09:59:09.0329306Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T09:59:09.0329841Z env:
+2026-12-04T09:59:09.0330208Z   OMA_PACKET: research/math-fleet/workers/w23/runs/20261204-a401119-helper-41
+2026-12-04T09:59:09.0330599Z ##[endgroup]
+2026-12-04T10:00:54.2338362Z {"axiom_reports": {"MathFleet.W23.A401119.binary_nonzero_corners": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.canonical_fixed_frobenius_gcd": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.canonical_pow_full": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.dim_isotropic_restriction_bound": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.fixed_frobenius_ncard_le": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.fixed_power_root_count": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.gold_second_difference": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.nonzero_fixed_power_iff": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.polar_coefficient_zero_fixed": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.polar_coefficient_zero_ncard_le": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.trace_quadratic_slice_has_zero": ["Classical.choice", "Quot.sound", "propext"], "MathFleet.W23.A401119.trace_reciprocal_gold_collision": ["Classical.choice", "Quot.sound", "propext"]}, "canonical_prerequisite_is_unproved_statement": true, "canonical_prerequisite_warnings": [{"caption": "", "data": "declaration uses `sorry`", "endPos": {"column": 12, "line": 33}, "fileName": "OMAStatements/S_oeis_a401119.lean", "isSilent": false, "keepFullRange": false, "kind": "hasSorry", "pos": {"column": 8, "line": 33}, "severity": "warning"}], "checker_commit": "1628738516e1604b29f22905af0a2a9a092fb75c", "evidence_commit": "f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8", "expected_guard_declarations": ["MathFleet.W23.A401119.canonical_pow_full", "MathFleet.W23.A401119.nonzero_fixed_power_iff", "MathFleet.W23.A401119.canonical_fixed_frobenius_gcd", "MathFleet.W23.A401119.fixed_power_root_count", "MathFleet.W23.A401119.fixed_frobenius_ncard_le", "MathFleet.W23.A401119.polar_coefficient_zero_fixed", "MathFleet.W23.A401119.polar_coefficient_zero_ncard_le", "MathFleet.W23.A401119.dim_isotropic_restriction_bound", "MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice", "MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints", "MathFleet.W23.A401119.gold_second_difference", "MathFleet.W23.A401119.binary_nonzero_corners", "MathFleet.W23.A401119.trace_quadratic_slice_has_zero", "MathFleet.W23.A401119.trace_reciprocal_gold_collision", "MathFleet.W23.A401119.simultaneous_binary_one", "MathFleet.W23.A401119.binary_trace_frobenius_invariant", "MathFleet.W23.A401119.polarCoeffLinear", "MathFleet.W23.A401119.goldPolarTrace", "MathFleet.W23.A401119.goldPolarTrace_eval", "MathFleet.W23.A401119.goldPolarTrace_radical_dim_le", "MathFleet.W23.A401119.trace_gold_collision_for_nontrivial_root"], "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "github_run_attempt": "1", "github_run_id": "47311131186", "github_sha": "f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8", "guard_source_sha256": "32cc41baa8e2faa6db87fe9918a5b2f28e6352928d15ed9ebc6a22877e639633", "helper_diagnostic_passed": false, "helpers": [{"clean": true, "exit_code": 0, "messages": [], "module": "FleetResearch.W23.A401119.PolarRadical", "olean_sha256": "41a8c4ac8d310023e5881aa910bfe8bedbcfb7fa7780ca8635017f375aa2e3f0", "output_present": true, "source_git_blob": "8eccbaed6d94b21e1f9dddc657e332eed1c0ea9b", "source_sha256": "f824423027eb258e48dae02cb1309366d48adfaac9c701b4c0160ae6ca2419ea", "stderr_empty": true}, {"clean": true, "exit_code": 0, "messages": [], "module": "FleetResearch.W23.A401119.PolarDimension", "olean_sha256": "c952518ddb0e21099e303f135ddb86c694576ff8c76878bfaf162db407b3116d", "output_present": true, "source_git_blob": "9d3248d7cf49f0b0a6fba1eb81c53d7f0976ab38", "source_sha256": "cd8709767743a728b7d292c769cf4fc4c0fd5788da07b3ac551fe1494d5286b5", "stderr_empty": true}, {"clean": true, "exit_code": 0, "messages": [], "module": "FleetResearch.W23.A401119.QuadraticTrace", "olean_sha256": "3ae7ce793befc29d319d1d100c1d9847cbcb8b41a3f3d615e0958642c99d4017", "output_present": true, "source_git_blob": "d59bd0efebd09cac0870894fcaad66e342f53103", "source_sha256": "7c09e81d058673ec30d0be6678f02705faa0f916f10635957b22da3581f2f7d4", "stderr_empty": true}, {"clean": false, "exit_code": 1, "messages": [{"caption": "", "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e80, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e80, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.", "endPos": {"column": 68, "line": 11}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 62, "line": 11}, "severity": "error"}, {"caption": "", "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e81, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e81, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.", "endPos": {"column": 68, "line": 11}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 62, "line": 11}, "severity": "error"}, {"caption": "", "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e80, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e80, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.", "endPos": {"column": 51, "line": 24}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 45, "line": 24}, "severity": "error"}, {"caption": "", "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e81, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e81, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.", "endPos": {"column": 51, "line": 24}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 45, "line": 24}, "severity": "error"}, {"caption": "", "data": "Type mismatch\n  (Algebra.traceForm (ZMod 2) (GaloisField 2 m)).comp (polarCoeffLinear m j)\nhas type\n  (GaloisField 2 m \u2192\u2097[ZMod 2] GaloisField 2 m) \u2192 LinearMap.BilinForm (ZMod 2) (GaloisField 2 m)\nbut is expected to have type\n  GaloisField 2 m \u2192\u2097[ZMod 2] Module.Dual (ZMod 2) (GaloisField 2 m)", "endPos": {"column": 76, "line": 41}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 2, "line": 41}, "severity": "error"}, {"caption": "", "data": "'change' tactic failed, pattern\n  T ((u ^ 2 ^ j + u ^ 2 ^ (m - j)) * v) = ?m.119\nis not definitionally equal to target\n  ((goldPolarTrace m j) u) v = (Algebra.trace (ZMod 2) (GaloisField 2 m)) (u ^ 2 ^ j * v + v ^ 2 ^ j * u)", "endPos": {"column": 40, "line": 47}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 2, "line": 47}, "severity": "error"}, {"caption": "", "data": "Type mismatch\n  DFunLike.congr_fun hh (b / a)\nhas type\n  (B u) (b / a) = 0 (b / a)\nbut is expected to have type\n  (Algebra.trace (ZMod 2) K) (a * (b / a)) = 0", "endPos": {"column": 83, "line": 65}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 56, "line": 65}, "severity": "error"}, {"caption": "", "data": "`field_simp` made no progress on the goal", "endPos": {"column": 40, "line": 66}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 30, "line": 66}, "severity": "error"}, {"caption": "", "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 0\n  b \u2265 0\n  a \u2265 1\n  a - b \u2265 0\n  a - c \u2265 5\nwhere\n a := \u2191m\n b := \u2191j\n c := \u2191(m.gcd (j + j))", "endPos": {"column": 26, "line": 85}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 21, "line": 85}, "severity": "error"}, {"caption": "", "data": "Type mismatch\n  hgap\nhas type\n  m.gcd (j + j) + 4 < m\nbut is expected to have type\n  (Module.finrank (ZMod 2) K).gcd (j + j) + 4 < Module.finrank (ZMod 2) (GaloisField 2 (Module.finrank (ZMod 2) K))", "endPos": {"column": 54, "line": 97}, "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 50, "line": 97}, "severity": "error"}], "module": "FleetResearch.W23.A401119.PolarSynthesis", "output_present": false, "source_git_blob": "f5796b772d40d35e3986bf6f5fff546f8c3a356c", "source_sha256": "36e4f56205c8988208d9a71cc12cb67c89668754f1ee0235151e2cc52ce0021c", "stderr_empty": true}], "official_checked": false, "request_sha256": "823c99b29e297890f5f9267af8c28d48be7974c18861df303265c6a80804be39", "root_theorem_proved": false, "schema_version": 1, "scope": "research_helper_diagnostics", "statement_sha256": "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737", "status": "helper_compile_failed", "target_id": "oeis-a401119", "upstream_changed": false}
+2026-12-04T10:00:54.2386105Z ##[error]Process completed with exit code 1.
+2026-12-04T10:00:54.2434422Z ##[group]Run python3 - <<'PY'
+2026-12-04T10:00:54.2434797Z [36;1mpython3 - <<'PY'[0m
+2026-12-04T10:00:54.2435067Z [36;1mimport hashlib, json, os, shutil[0m
+2026-12-04T10:00:54.2435422Z [36;1mfrom pathlib import Path[0m
+2026-12-04T10:00:54.2435988Z [36;1mroot = Path(os.environ["GITHUB_WORKSPACE"]) / "results"[0m
+2026-12-04T10:00:54.2436377Z [36;1mroot.mkdir(parents=True, exist_ok=True)[0m
+2026-12-04T10:00:54.2436801Z [36;1mbootstrap = Path(os.environ["RUNNER_TEMP"]) / "w23-research-bootstrap"[0m
+2026-12-04T10:00:54.2437216Z [36;1mif bootstrap.is_dir():[0m
+2026-12-04T10:00:54.2437643Z [36;1m    shutil.copytree(bootstrap, root / "bootstrap", dirs_exist_ok=True)[0m
+2026-12-04T10:00:54.2438050Z [36;1mif not (root / "result.json").exists():[0m
+2026-12-04T10:00:54.2438402Z [36;1m    (root / "result.json").write_text(json.dumps({[0m
+2026-12-04T10:00:54.2438856Z [36;1m        "status": "run_not_completed", "scope": "research_helper_diagnostics",[0m
+2026-12-04T10:00:54.2439444Z [36;1m        "helper_diagnostic_passed": False, "official_checked": False,[0m
+2026-12-04T10:00:54.2439924Z [36;1m        "root_theorem_proved": False, "github_sha": os.environ.get("GITHUB_SHA"),[0m
+2026-12-04T10:00:54.2440367Z [36;1m        "github_run_id": os.environ.get("GITHUB_RUN_ID")[0m
+2026-12-04T10:00:54.2440761Z [36;1m    }, indent=2, sort_keys=True) + "\n")[0m
+2026-12-04T10:00:54.2441202Z [36;1mrows = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(root).as_posix()[0m
+2026-12-04T10:00:54.2441747Z [36;1m        for p in sorted(root.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"][0m
+2026-12-04T10:00:54.2442202Z [36;1m(root / "SHA256SUMS").write_text("\n".join(rows) + "\n")[0m
+2026-12-04T10:00:54.2442558Z [36;1mfor path in sorted(root.iterdir()):[0m
+2026-12-04T10:00:54.2442971Z [36;1m    if path.is_file() and (path.suffix == ".json" or path.name == "SHA256SUMS"[0m
+2026-12-04T10:00:54.2443426Z [36;1m                           or path.name == "AxiomGuard.lean"[0m
+2026-12-04T10:00:54.2443938Z [36;1m                           or path.name.startswith(("helper-", "prerequisite.", "axiom-guard.", "lean-version."))):[0m
+2026-12-04T10:00:54.2444463Z [36;1m        print("OMA_RESEARCH_RAW_BEGIN " + path.name, flush=True)[0m
+2026-12-04T10:00:54.2444872Z [36;1m        print(path.read_text(errors="replace"), flush=True)[0m
+2026-12-04T10:00:54.2445288Z [36;1m        print("OMA_RESEARCH_RAW_END " + path.name, flush=True)[0m
+2026-12-04T10:00:54.2445985Z [36;1mPY[0m
+2026-12-04T10:00:54.2471495Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T10:00:54.2471937Z ##[endgroup]
+2026-12-04T10:00:54.2785671Z OMA_RESEARCH_RAW_BEGIN AxiomGuard.lean
+2026-12-04T10:00:54.2787519Z import FleetResearch.W23.A401119.PolarRadical
+2026-12-04T10:00:54.2788269Z import FleetResearch.W23.A401119.PolarDimension
+2026-12-04T10:00:54.2789030Z import FleetResearch.W23.A401119.QuadraticTrace
+2026-12-04T10:00:54.2789422Z 
+2026-12-04T10:00:54.2789766Z #print axioms MathFleet.W23.A401119.canonical_pow_full
+2026-12-04T10:00:54.2790514Z #print axioms MathFleet.W23.A401119.nonzero_fixed_power_iff
+2026-12-04T10:00:54.2791200Z #print axioms MathFleet.W23.A401119.canonical_fixed_frobenius_gcd
+2026-12-04T10:00:54.2792054Z #print axioms MathFleet.W23.A401119.fixed_power_root_count
+2026-12-04T10:00:54.2792774Z #print axioms MathFleet.W23.A401119.fixed_frobenius_ncard_le
+2026-12-04T10:00:54.2793498Z #print axioms MathFleet.W23.A401119.polar_coefficient_zero_fixed
+2026-12-04T10:00:54.2794290Z #print axioms MathFleet.W23.A401119.polar_coefficient_zero_ncard_le
+2026-12-04T10:00:54.2795088Z #print axioms MathFleet.W23.A401119.dim_isotropic_restriction_bound
+2026-12-04T10:00:54.2795919Z #print axioms MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice
+2026-12-04T10:00:54.2796805Z #print axioms MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints
+2026-12-04T10:00:54.2797791Z #print axioms MathFleet.W23.A401119.gold_second_difference
+2026-12-04T10:00:54.2798699Z #print axioms MathFleet.W23.A401119.binary_nonzero_corners
+2026-12-04T10:00:54.2799458Z #print axioms MathFleet.W23.A401119.trace_quadratic_slice_has_zero
+2026-12-04T10:00:54.2800270Z #print axioms MathFleet.W23.A401119.trace_reciprocal_gold_collision
+2026-12-04T10:00:54.2800862Z 
+2026-12-04T10:00:54.2801120Z OMA_RESEARCH_RAW_END AxiomGuard.lean
+2026-12-04T10:00:54.2801812Z OMA_RESEARCH_RAW_BEGIN SHA256SUMS
+2026-12-04T10:00:54.2802516Z 32cc41baa8e2faa6db87fe9918a5b2f28e6352928d15ed9ebc6a22877e639633  AxiomGuard.lean
+2026-12-04T10:00:54.2803536Z 015ba284cec002199dbee9e452a7d9fd27b97c9c8807c81008e8fc25f8497d18  axiom-guard.invocation.json
+2026-12-04T10:00:54.2804599Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  axiom-guard.stderr.log
+2026-12-04T10:00:54.2805704Z a2635b43c0a1e5d2e57431a0de89d66df33f6a91e61799f73ca62e6a47e7d8f1  axiom-guard.stdout.log
+2026-12-04T10:00:54.2806743Z 9a7413f95e4830d8f147a549b476bda8b19c1b22b4e413d0927f3f86e92d8330  axiom-reports.json
+2026-12-04T10:00:54.2807816Z 06d7b2dab899b3b90ccaa5bbdd065f7c1b7c7b948410cbfc1caf3dcd6920fd5f  bootstrap/elan-version.log
+2026-12-04T10:00:54.2808945Z 5dd6962d9a56ae92e6b1270effe459f3a68a08569e0be6900db32fb1155a1f84  bootstrap/installer-check.log
+2026-12-04T10:00:54.2810235Z 06c09f6daa65bae914273dd027db1dd1eddfce63ac3152b1cde48b1902504ed5  bootstrap/installer.log
+2026-12-04T10:00:54.2811450Z 86173f3b34b1c7100febda4fc09bdec8606938bc42067f25eead0554d80c9839  bootstrap/toolchain-install.log
+2026-12-04T10:00:54.2812660Z f430dd28ff8634bf2d01d0c83a1b8f9027952d6a16dfa0cf2a9c181147e19505  cache.invocation.json
+2026-12-04T10:00:54.2813633Z 5b3756c5595f5258e8c99b4b50fb3f54a1f4cda82c1280f7f254002bd40505f9  cache.stderr.log
+2026-12-04T10:00:54.2814628Z 23360fe51dda249f7af8b31531e716ff6abcd02f5716d2e761f571bbc4bc4579  cache.stdout.log
+2026-12-04T10:00:54.2816714Z e6e564338b5219519d38e26352e6013ebb26779c0804557865e615f0026df58f  compile-environment.json
+2026-12-04T10:00:54.2817751Z 9c4e76cb41437b48a4e18d4a011eb66d7d950a7f2d2aa1ccfa2bef52d7e341cb  compiler.json
+2026-12-04T10:00:54.2818840Z ccd0a00ca8275724ed3d96c4d0e446a2e01280c2276d5c1fb8afa371a3aea150  environment.json
+2026-12-04T10:00:54.2819982Z d539fa98a4bcccffb9816c8daa4374fe22acb553ccf2c39e159c01eafdc44d3b  helper-1.diagnostics.json
+2026-12-04T10:00:54.2821101Z a3f66bead5e6d71e7a1369ddaca4865f6ac68d77408640a2d79af82d2264c325  helper-1.invocation.json
+2026-12-04T10:00:54.2822162Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  helper-1.stderr.log
+2026-12-04T10:00:54.2823173Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  helper-1.stdout.log
+2026-12-04T10:00:54.2824265Z ead8aa71711aa9c513ea9596d409bf69ecc509e337fd920f05b3e2bd8cea43fd  helper-2.diagnostics.json
+2026-12-04T10:00:54.2825316Z df9e80211b0db6673a5b72d2374e31e0c088fff91c00d3196f8b6fd9960f53c5  helper-2.invocation.json
+2026-12-04T10:00:54.2826599Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  helper-2.stderr.log
+2026-12-04T10:00:54.2827649Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  helper-2.stdout.log
+2026-12-04T10:00:54.2828642Z 2a80db4b6aab67770a301c8018449a12fd92e5e73f82754fe6a7a62191f8a6bf  helper-3.diagnostics.json
+2026-12-04T10:00:54.2829723Z 1a81603da50e31812300785fc5cc1bd13275d0906c8e9552ad2e33f5ebb6d1f4  helper-3.invocation.json
+2026-12-04T10:00:54.2830827Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  helper-3.stderr.log
+2026-12-04T10:00:54.2831810Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  helper-3.stdout.log
+2026-12-04T10:00:54.2832899Z 3e52f0781ce0b1f6b5c5e0fd2a696a68e6e98e834a32df764f23361680f67dca  helper-4.diagnostics.json
+2026-12-04T10:00:54.2834012Z a0a6c84ca6fe3019d0a273c2dc55adef846bceaf0035765093c9fd4bd71aca6d  helper-4.invocation.json
+2026-12-04T10:00:54.2835092Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  helper-4.stderr.log
+2026-12-04T10:00:54.2836227Z e6f7226150639a5072031f0c7f37e150083035fa7617ee67790fa90c7d45c0b8  helper-4.stdout.log
+2026-12-04T10:00:54.2837810Z cd8709767743a728b7d292c769cf4fc4c0fd5788da07b3ac551fe1494d5286b5  inputs/FleetResearch/W23/A401119/PolarDimension.lean
+2026-12-04T10:00:54.2839351Z f824423027eb258e48dae02cb1309366d48adfaac9c701b4c0160ae6ca2419ea  inputs/FleetResearch/W23/A401119/PolarRadical.lean
+2026-12-04T10:00:54.2840652Z 36e4f56205c8988208d9a71cc12cb67c89668754f1ee0235151e2cc52ce0021c  inputs/FleetResearch/W23/A401119/PolarSynthesis.lean
+2026-12-04T10:00:54.2841978Z 7c09e81d058673ec30d0be6678f02705faa0f916f10635957b22da3581f2f7d4  inputs/FleetResearch/W23/A401119/QuadraticTrace.lean
+2026-12-04T10:00:54.2843236Z dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737  inputs/statements/oeis-a401119.lean
+2026-12-04T10:00:54.2844383Z f443b41b6de8d899fa5554d37876fdce888cfd0456df1db83989548ea08bc662  lean-location.invocation.json
+2026-12-04T10:00:54.2845662Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  lean-location.stderr.log
+2026-12-04T10:00:54.2846739Z 8212d336ebdfa6091954b260d632a0bdd985b29281a88a80f3f0e5c9df43ce2f  lean-location.stdout.log
+2026-12-04T10:00:54.2847701Z db6685c29abc4e8f3c712adee6bad4c032b1b75bf2cdf8c20887029238353849  lean-path.invocation.json
+2026-12-04T10:00:54.2848641Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  lean-path.stderr.log
+2026-12-04T10:00:54.2849502Z 24005f31b85ec9517d184628b17b52c31e1b14f3deae825f8c9a3e38ff5b01a5  lean-path.stdout.log
+2026-12-04T10:00:54.2850469Z 9b7c32e70c2309c3b353e29c03c6898138eb9e2bdcfbfea0f555bb4e543119e7  lean-version.invocation.json
+2026-12-04T10:00:54.2851489Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  lean-version.stderr.log
+2026-12-04T10:00:54.2852487Z 63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9  lean-version.stdout.log
+2026-12-04T10:00:54.2853409Z 135a99d34eb9842cde7f0df4c48735794b0f87f8f94b5c25546a197787251ed8  preflight.json
+2026-12-04T10:00:54.2854032Z 0aaa89563a0ff35f9d65c45a48f48304b3d23628dd1c26112e85ee4292017b48  prerequisite.diagnostics.json
+2026-12-04T10:00:54.2854816Z 8bac3ef0df897b3288f24e0d02e331512aec35d76d7b71ac1ee5c7cabeaa56e8  prerequisite.invocation.json
+2026-12-04T10:00:54.2855893Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  prerequisite.stderr.log
+2026-12-04T10:00:54.2856705Z 7197833057eb1145d0ef4fb6e99807291ec28ad0396f84253541eff41dd4ff39  prerequisite.stdout.log
+2026-12-04T10:00:54.2857323Z 823c99b29e297890f5f9267af8c28d48be7974c18861df303265c6a80804be39  request.json
+2026-12-04T10:00:54.2857892Z 88da47b14c1f67069c3b9a492e84b565fc1faadc6a02dd5a48e4caffab21cb9a  research.py
+2026-12-04T10:00:54.2858484Z e50ba5230396a86a4971341d52ff6068367beac88338c1206d98e26ed70abe3f  result.json
+2026-12-04T10:00:54.2859061Z fc754682c106cd38edecc66819c4113d7241d69a3d9ee862ca2c86700b3beb93  runtime-after.json
+2026-12-04T10:00:54.2859663Z fc754682c106cd38edecc66819c4113d7241d69a3d9ee862ca2c86700b3beb93  runtime-before.json
+2026-12-04T10:00:54.2860281Z 2426b89bcf2919d996df6097926fa67d560f522c51b0132ef5dfc534e7009958  sources-before.json
+2026-12-04T10:00:54.2860920Z 9125f44a1e14e7bb06402be3c3310b2d50154327a9642fde2acbd610686fc810  staged-sources-after.json
+2026-12-04T10:00:54.2861505Z 8408b903d1314c08a8409f139ac04570333fad48241a39368370bf3dfab471c4  verify.py
+2026-12-04T10:00:54.2862018Z 912f77974861890b49f83ba14215393f618817c23a18e7bb2f4a12806eb8e316  workflow.yml
+2026-12-04T10:00:54.2862383Z 
+2026-12-04T10:00:54.2862537Z OMA_RESEARCH_RAW_END SHA256SUMS
+2026-12-04T10:00:54.2862917Z OMA_RESEARCH_RAW_BEGIN axiom-guard.invocation.json
+2026-12-04T10:00:54.2863284Z {
+2026-12-04T10:00:54.2863537Z   "argv": [
+2026-12-04T10:00:54.2863896Z     "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-04T10:00:54.2864336Z     "--json",
+2026-12-04T10:00:54.2864641Z     "-DautoImplicit=false",
+2026-12-04T10:00:54.2864970Z     "-DrelaxedAutoImplicit=false",
+2026-12-04T10:00:54.2865335Z     "FleetResearch/W23/A401119/AxiomGuard.lean"
+2026-12-04T10:00:54.2865872Z   ],
+2026-12-04T10:00:54.2866380Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.2866852Z   "elapsed_seconds": 2.82,
+2026-12-04T10:00:54.2867162Z   "exit_code": 0,
+2026-12-04T10:00:54.2867455Z   "timed_out": false
+2026-12-04T10:00:54.2867738Z }
+2026-12-04T10:00:54.2867893Z 
+2026-12-04T10:00:54.2868049Z OMA_RESEARCH_RAW_END axiom-guard.invocation.json
+2026-12-04T10:00:54.2868472Z OMA_RESEARCH_RAW_BEGIN axiom-guard.stderr.log
+2026-12-04T10:00:54.2868713Z 
+2026-12-04T10:00:54.2868826Z OMA_RESEARCH_RAW_END axiom-guard.stderr.log
+2026-12-04T10:00:54.2869253Z OMA_RESEARCH_RAW_BEGIN axiom-guard.stdout.log
+2026-12-04T10:00:54.2870394Z {"caption":"","data":"'MathFleet.W23.A401119.canonical_pow_full' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":5},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":5},"severity":"information"}
+2026-12-04T10:00:54.2872389Z {"caption":"","data":"'MathFleet.W23.A401119.nonzero_fixed_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":6},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":6},"severity":"information"}
+2026-12-04T10:00:54.2874293Z {"caption":"","data":"'MathFleet.W23.A401119.canonical_fixed_frobenius_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":7},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":7},"severity":"information"}
+2026-12-04T10:00:54.2876095Z {"caption":"","data":"'MathFleet.W23.A401119.fixed_power_root_count' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":8},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":8},"severity":"information"}
+2026-12-04T10:00:54.2877813Z {"caption":"","data":"'MathFleet.W23.A401119.fixed_frobenius_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":9},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":9},"severity":"information"}
+2026-12-04T10:00:54.2879476Z {"caption":"","data":"'MathFleet.W23.A401119.polar_coefficient_zero_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":10},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":10},"severity":"information"}
+2026-12-04T10:00:54.2881225Z {"caption":"","data":"'MathFleet.W23.A401119.polar_coefficient_zero_ncard_le' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":11},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":11},"severity":"information"}
+2026-12-04T10:00:54.2882987Z {"caption":"","data":"'MathFleet.W23.A401119.dim_isotropic_restriction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":12},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":12},"severity":"information"}
+2026-12-04T10:00:54.2884717Z {"caption":"","data":"'MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":13},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":13},"severity":"information"}
+2026-12-04T10:00:54.2886705Z {"caption":"","data":"'MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]","endPos":{"column":6,"line":14},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":14},"severity":"information"}
+2026-12-04T10:00:54.2888547Z {"caption":"","data":"'MathFleet.W23.A401119.gold_second_difference' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":15},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":15},"severity":"information"}
+2026-12-04T10:00:54.2890242Z {"caption":"","data":"'MathFleet.W23.A401119.binary_nonzero_corners' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":16},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":16},"severity":"information"}
+2026-12-04T10:00:54.2891938Z {"caption":"","data":"'MathFleet.W23.A401119.trace_quadratic_slice_has_zero' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":17},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":17},"severity":"information"}
+2026-12-04T10:00:54.2893683Z {"caption":"","data":"'MathFleet.W23.A401119.trace_reciprocal_gold_collision' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":18},"fileName":"FleetResearch/W23/A401119/AxiomGuard.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":18},"severity":"information"}
+2026-12-04T10:00:54.2894540Z 
+2026-12-04T10:00:54.2894701Z OMA_RESEARCH_RAW_END axiom-guard.stdout.log
+2026-12-04T10:00:54.2895085Z OMA_RESEARCH_RAW_BEGIN axiom-reports.json
+2026-12-04T10:00:54.2895398Z {
+2026-12-04T10:00:54.2895815Z   "MathFleet.W23.A401119.binary_nonzero_corners": [
+2026-12-04T10:00:54.2896173Z     "Classical.choice",
+2026-12-04T10:00:54.2896451Z     "Quot.sound",
+2026-12-04T10:00:54.2896724Z     "propext"
+2026-12-04T10:00:54.2897032Z   ],
+2026-12-04T10:00:54.2897333Z   "MathFleet.W23.A401119.canonical_fixed_frobenius_gcd": [
+2026-12-04T10:00:54.2897703Z     "Classical.choice",
+2026-12-04T10:00:54.2897970Z     "Quot.sound",
+2026-12-04T10:00:54.2898226Z     "propext"
+2026-12-04T10:00:54.2898493Z   ],
+2026-12-04T10:00:54.2898762Z   "MathFleet.W23.A401119.canonical_pow_full": [
+2026-12-04T10:00:54.2899088Z     "Classical.choice",
+2026-12-04T10:00:54.2899361Z     "Quot.sound",
+2026-12-04T10:00:54.2899631Z     "propext"
+2026-12-04T10:00:54.2899997Z   ],
+2026-12-04T10:00:54.2900294Z   "MathFleet.W23.A401119.dim_isotropic_restriction_bound": [
+2026-12-04T10:00:54.2900649Z     "Classical.choice",
+2026-12-04T10:00:54.2900947Z     "Quot.sound",
+2026-12-04T10:00:54.2901192Z     "propext"
+2026-12-04T10:00:54.2901445Z   ],
+2026-12-04T10:00:54.2901751Z   "MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice": [
+2026-12-04T10:00:54.2902104Z     "Classical.choice",
+2026-12-04T10:00:54.2902392Z     "Quot.sound",
+2026-12-04T10:00:54.2902661Z     "propext"
+2026-12-04T10:00:54.2902948Z   ],
+2026-12-04T10:00:54.2903277Z   "MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints": [
+2026-12-04T10:00:54.2903649Z     "Classical.choice",
+2026-12-04T10:00:54.2903956Z     "Quot.sound",
+2026-12-04T10:00:54.2904200Z     "propext"
+2026-12-04T10:00:54.2904444Z   ],
+2026-12-04T10:00:54.2904736Z   "MathFleet.W23.A401119.fixed_frobenius_ncard_le": [
+2026-12-04T10:00:54.2905074Z     "Classical.choice",
+2026-12-04T10:00:54.2905982Z     "Quot.sound",
+2026-12-04T10:00:54.2906239Z     "propext"
+2026-12-04T10:00:54.2906524Z   ],
+2026-12-04T10:00:54.2906778Z   "MathFleet.W23.A401119.fixed_power_root_count": [
+2026-12-04T10:00:54.2907158Z     "Classical.choice",
+2026-12-04T10:00:54.2907418Z     "Quot.sound",
+2026-12-04T10:00:54.2907676Z     "propext"
+2026-12-04T10:00:54.2907930Z   ],
+2026-12-04T10:00:54.2908204Z   "MathFleet.W23.A401119.gold_second_difference": [
+2026-12-04T10:00:54.2908563Z     "Classical.choice",
+2026-12-04T10:00:54.2908911Z     "Quot.sound",
+2026-12-04T10:00:54.2909141Z     "propext"
+2026-12-04T10:00:54.2909505Z   ],
+2026-12-04T10:00:54.2909808Z   "MathFleet.W23.A401119.nonzero_fixed_power_iff": [
+2026-12-04T10:00:54.2910154Z     "Classical.choice",
+2026-12-04T10:00:54.2910408Z     "Quot.sound",
+2026-12-04T10:00:54.2910635Z     "propext"
+2026-12-04T10:00:54.2910897Z   ],
+2026-12-04T10:00:54.2911204Z   "MathFleet.W23.A401119.polar_coefficient_zero_fixed": [
+2026-12-04T10:00:54.2911546Z     "Classical.choice",
+2026-12-04T10:00:54.2911814Z     "Quot.sound",
+2026-12-04T10:00:54.2912060Z     "propext"
+2026-12-04T10:00:54.2912343Z   ],
+2026-12-04T10:00:54.2912655Z   "MathFleet.W23.A401119.polar_coefficient_zero_ncard_le": [
+2026-12-04T10:00:54.2913001Z     "Classical.choice",
+2026-12-04T10:00:54.2913273Z     "Quot.sound",
+2026-12-04T10:00:54.2913519Z     "propext"
+2026-12-04T10:00:54.2913769Z   ],
+2026-12-04T10:00:54.2914077Z   "MathFleet.W23.A401119.trace_quadratic_slice_has_zero": [
+2026-12-04T10:00:54.2914414Z     "Classical.choice",
+2026-12-04T10:00:54.2914697Z     "Quot.sound",
+2026-12-04T10:00:54.2914943Z     "propext"
+2026-12-04T10:00:54.2915228Z   ],
+2026-12-04T10:00:54.2915668Z   "MathFleet.W23.A401119.trace_reciprocal_gold_collision": [
+2026-12-04T10:00:54.2916012Z     "Classical.choice",
+2026-12-04T10:00:54.2916311Z     "Quot.sound",
+2026-12-04T10:00:54.2916559Z     "propext"
+2026-12-04T10:00:54.2916795Z   ]
+2026-12-04T10:00:54.2917065Z }
+2026-12-04T10:00:54.2917210Z 
+2026-12-04T10:00:54.2917329Z OMA_RESEARCH_RAW_END axiom-reports.json
+2026-12-04T10:00:54.2917677Z OMA_RESEARCH_RAW_BEGIN cache.invocation.json
+2026-12-04T10:00:54.2917984Z {
+2026-12-04T10:00:54.2918249Z   "argv": [
+2026-12-04T10:00:54.2918520Z     "lake",
+2026-12-04T10:00:54.2918760Z     "exe",
+2026-12-04T10:00:54.2919007Z     "cache",
+2026-12-04T10:00:54.2919244Z     "get"
+2026-12-04T10:00:54.2919459Z   ],
+2026-12-04T10:00:54.2919791Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.2920134Z   "elapsed_seconds": 82.624,
+2026-12-04T10:00:54.2920412Z   "exit_code": 0,
+2026-12-04T10:00:54.2920679Z   "timed_out": false
+2026-12-04T10:00:54.2920934Z }
+2026-12-04T10:00:54.2921073Z 
+2026-12-04T10:00:54.2921261Z OMA_RESEARCH_RAW_END cache.invocation.json
+2026-12-04T10:00:54.2921606Z OMA_RESEARCH_RAW_BEGIN compile-environment.json
+2026-12-04T10:00:54.2921919Z {
+2026-12-04T10:00:54.2924660Z   "LEAN_PATH": "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean",
+2026-12-04T10:00:54.2927845Z   "autoImplicit": false,
+2026-12-04T10:00:54.2928249Z   "compiler": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-04T10:00:54.2928666Z   "relaxedAutoImplicit": false
+2026-12-04T10:00:54.2929023Z }
+2026-12-04T10:00:54.2929134Z 
+2026-12-04T10:00:54.2929299Z OMA_RESEARCH_RAW_END compile-environment.json
+2026-12-04T10:00:54.2929687Z OMA_RESEARCH_RAW_BEGIN compiler.json
+2026-12-04T10:00:54.2929988Z {
+2026-12-04T10:00:54.2930310Z   "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-04T10:00:54.2930862Z   "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+2026-12-04T10:00:54.2931588Z   "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+2026-12-04T10:00:54.2932084Z }
+2026-12-04T10:00:54.2932234Z 
+2026-12-04T10:00:54.2932379Z OMA_RESEARCH_RAW_END compiler.json
+2026-12-04T10:00:54.2932669Z OMA_RESEARCH_RAW_BEGIN environment.json
+2026-12-04T10:00:54.2933008Z {
+2026-12-04T10:00:54.2933256Z   "environment_value_hashes": {
+2026-12-04T10:00:54.2933703Z     "ACCEPT_EULA": "18f5384d58bcb1bba0bcd9e6a6781d1a6ac2cc280c330ecbab6cb7931b721552",
+2026-12-04T10:00:54.2934298Z     "AGENT_TOOLSDIRECTORY": "40963d3114e769b6e68ef1bc48eb40a839a03af337724ceb20566f1e1942e525",
+2026-12-04T10:00:54.2934879Z     "ANDROID_HOME": "e507a12011d2294b5329bb26fe44164d883087cb9d582c7ec9335a39e4c551e1",
+2026-12-04T10:00:54.2935433Z     "ANDROID_NDK": "fa2c5ab6b942d244e5cb8344612845e4d2b61418c5a0d44fcd12a2fa299ac2eb",
+2026-12-04T10:00:54.2936236Z     "ANDROID_NDK_HOME": "fa2c5ab6b942d244e5cb8344612845e4d2b61418c5a0d44fcd12a2fa299ac2eb",
+2026-12-04T10:00:54.2936840Z     "ANDROID_NDK_LATEST_HOME": "0acc37f53069db757a1668ba5af18c2744814cf53a412b45c1bf1269be1b178e",
+2026-12-04T10:00:54.2937435Z     "ANDROID_NDK_ROOT": "fa2c5ab6b942d244e5cb8344612845e4d2b61418c5a0d44fcd12a2fa299ac2eb",
+2026-12-04T10:00:54.2937995Z     "ANDROID_SDK_ROOT": "e507a12011d2294b5329bb26fe44164d883087cb9d582c7ec9335a39e4c551e1",
+2026-12-04T10:00:54.2938574Z     "ANT_HOME": "e95496397e98130a3113d699377465047ce6d93f4da9f2c560a950a9d0ecd255",
+2026-12-04T10:00:54.2939125Z     "AZURE_EXTENSION_DIR": "78b3ec8b79173c8d8219d70b02bfdb2d263830ca121f6a104c4c7b9e6ca23241",
+2026-12-04T10:00:54.2939769Z     "BOOTSTRAP_HASKELL_NONINTERACTIVE": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+2026-12-04T10:00:54.2940462Z     "CHROMEWEBDRIVER": "e4279f084798caf9ec659cb413658fa044feac4ab34876c6bdba86e35f86dec9",
+2026-12-04T10:00:54.2941023Z     "CHROME_BIN": "3c9b42ef6def3761ee281a89ee943e9d2010568fab2a1873f1948da1b923b729",
+2026-12-04T10:00:54.2941571Z     "CI": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+2026-12-04T10:00:54.2942116Z     "CONDA": "51ae8eb5543eea378cc843434e9d2b0ca87c0a5e919c76df289ef279ada93c86",
+2026-12-04T10:00:54.2942633Z     "DEBIAN_FRONTEND": "c73ccf8def7006f32c7b9dae5ce0f812e4463e849442aa53422035651c6b6078",
+2026-12-04T10:00:54.2943253Z     "DOTNET_MULTILEVEL_LOOKUP": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+2026-12-04T10:00:54.2943843Z     "DOTNET_NOLOGO": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+2026-12-04T10:00:54.2944508Z     "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+2026-12-04T10:00:54.2945142Z     "EDGEWEBDRIVER": "3c20c50ef44fa0ee1cfc6ba79bb0e5174361c984e53b0bb07cc2376adbbd3304",
+2026-12-04T10:00:54.2945871Z     "ENABLE_RUNNER_TRACING": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+2026-12-04T10:00:54.2946485Z     "GECKOWEBDRIVER": "84bc9499d87644dd78a4741612ac878cbaf8b4b72071451c96fe32606e510547",
+2026-12-04T10:00:54.2947109Z     "GHCUP_INSTALL_BASE_PREFIX": "0885fcf5b23ee3ef7768fa611f596cc2d3209368cacceaf245fc80c3c6ff0b58",
+2026-12-04T10:00:54.2947716Z     "GOROOT_1_25_X64": "4de37c06a108f1d74c2b1726eeaf07adbf2205bc05b5254c9accd9bb846eca78",
+2026-12-04T10:00:54.2948365Z     "GOROOT_1_26_X64": "d4da3fc88bcc5ea9ba62f909554edaee263d5f908233f5618ff4206beaa9d1e8",
+2026-12-04T10:00:54.2948914Z     "GOROOT_1_27_X64": "2525110fc4c96636ef8f86f5bcab01ed12596602cc7335642dd508c8d5736bc4",
+2026-12-04T10:00:54.2949504Z     "GRADLE_HOME": "c99d4a43fcd787e7554dd3da071afe9b580d72239a078791c0ad7a56c73c2075",
+2026-12-04T10:00:54.2950067Z     "HCA_CLOUD_PROVIDER": "79f43c3b9c23fbdf293bdba80dab38ba194fc1da79187091b3d3760dad840bf8",
+2026-12-04T10:00:54.2950644Z     "HOME": "b1cbc5f347543a03701354923cd95344068142e4aa08c74d259fbfe7c62984fc",
+2026-12-04T10:00:54.2951268Z     "HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS": "ae705b6c2f40c6668a32a6169263128c213a269983ca0ee47630483fa1ad93b3",
+2026-12-04T10:00:54.2952088Z     "HOMEBREW_NO_AUTO_UPDATE": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+2026-12-04T10:00:54.2952753Z     "INVOCATION_ID": "473d799daed5e5149cee8a9cbe8a298b757a23d058f50a69edd54bb2d1127714",
+2026-12-04T10:00:54.2953325Z     "ImageOS": "1a6338a16abf65e3f7e14e8ed7008a9106a2a1fe1c0ee23bf8b86c99874e9962",
+2026-12-04T10:00:54.2953898Z     "ImageVersion": "07c2fece265c4d8dd45abf340ae1f9ad03b66d687841996d3c1357bac3a46a8d",
+2026-12-04T10:00:54.2954501Z     "JAVA_HOME": "9b2eaca78448dd7adea90d879f1236481f303715ae194086867780d156971cfa",
+2026-12-04T10:00:54.2955063Z     "JAVA_HOME_11_X64": "1ec0fc371ce277713efd2d20ae32aa5b15540bef18baafb97e958624e137ef0c",
+2026-12-04T10:00:54.2955711Z     "JAVA_HOME_17_X64": "9b2eaca78448dd7adea90d879f1236481f303715ae194086867780d156971cfa",
+2026-12-04T10:00:54.2956261Z     "JAVA_HOME_21_X64": "c701517cd1ca359afe3a55e6ad62c71165eae0c5078dfddcbf1f148baa912689",
+2026-12-04T10:00:54.2956891Z     "JAVA_HOME_25_X64": "3331df6d48d9ba51837a79612f0fbf985f324ef39800a704a6b43d3394777787",
+2026-12-04T10:00:54.2957450Z     "JAVA_HOME_8_X64": "5a1c1843ceebc5d748fac1456332940163b47cbd2c5b605bf75b31a6c332c704",
+2026-12-04T10:00:54.2958003Z     "JOURNAL_STREAM": "295fc265bef74e4e38caa794784396d2e45be1e471f866f5191d9b90a0c6fb42",
+2026-12-04T10:00:54.2958551Z     "LANG": "99fed2d548c2eb1022f4067f97fe838a2c3ea60ee0e0f53086788505c3ababad",
+2026-12-04T10:00:54.2959058Z     "LOGNAME": "527aa9f431539da8e151d5434d1d5e611d973f601d8e970790882624554146b0",
+2026-12-04T10:00:54.2959597Z     "MEMORY_PRESSURE_WATCH": "a39da2f9902a040323dfd1bbb2e1bee40a6d741db262fc19f54b0c97ab5c9583",
+2026-12-04T10:00:54.2960249Z     "MEMORY_PRESSURE_WRITE": "8eb3235eca7e31912e39c101fe8884293f816223616fd03e059bb79db0ba863e",
+2026-12-04T10:00:54.2960860Z     "NVM_DIR": "f1c14865fbf0df4caa746dff9694d618882467d854d5ba72fb90df63501f1b1c",
+2026-12-04T10:00:54.2961379Z     "PATH": "2230ad804465ff7ac2c8d191545dc5ccb77f3e022f8402928bf232e1e1c90e20",
+2026-12-04T10:00:54.2961899Z     "PIPX_BIN_DIR": "9ba4f54eb098394a14d72b17adc61fff5fb38a131babe96055cfa3d7cb6e8f6d",
+2026-12-04T10:00:54.2962447Z     "PIPX_HOME": "aa57010a38327b2398a3f82b1efbb996df14b620e6234dd548b39e702cb84968",
+2026-12-04T10:00:54.2963070Z     "POWERSHELL_DISTRIBUTION_CHANNEL": "fae424fd0c4f84f631bf10e81dc62fea775a856399713be1bcd9e8b18db83ef8",
+2026-12-04T10:00:54.2963686Z     "PSModulePath": "61c7aa79c46b28e45b623cd014e5a3b52e782fca23bb378c57f46229ae8fbfc6",
+2026-12-04T10:00:54.2964261Z     "PWD": "98301ba20753a894c989584bc04cb06c12fea084f4307fabdec36c9e29f09895",
+2026-12-04T10:00:54.2964776Z     "RUNNER_ARCH": "6b14b1fb8b7fe0c21e6d38c60610da5b9d910929ffcffa405fe2e99a884c98b2",
+2026-12-04T10:00:54.2965344Z     "RUNNER_ENVIRONMENT": "ac592027e68479fc31b7b93f3a6f53211a04e7a23ee22ef9671ca41c26a26ab5",
+2026-12-04T10:00:54.2966037Z     "RUNNER_NAME": "19d21618d46edb3ff5b95b3f668849b6a8e0a9ef675280a9fbf55dbb3c21253f",
+2026-12-04T10:00:54.2966618Z     "RUNNER_OS": "4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed",
+2026-12-04T10:00:54.2967210Z     "RUNNER_TEMP": "a9fd2b6f1129349e08a1cfb36c8cea958027895051b21cd83e4e218eafae79ea",
+2026-12-04T10:00:54.2967843Z     "RUNNER_TOOL_CACHE": "40963d3114e769b6e68ef1bc48eb40a839a03af337724ceb20566f1e1942e525",
+2026-12-04T10:00:54.2968519Z     "RUNNER_TRACKING_ID": "d1984553677baa3a5c9d31d297e364d374d5b8d303763a6e94c7555ad6cfc3c6",
+2026-12-04T10:00:54.2969202Z     "RUNNER_WORKSPACE": "df5f5509fa5baad1edcb88fff1bdb1343f50a4fe6f9cbfebcdc37f8b21aa9186",
+2026-12-04T10:00:54.2969864Z     "SELENIUM_JAR_PATH": "15f9049d64d775848b678ed7de6196febcfc82c21ec4f13c0ca43dbf984917bb",
+2026-12-04T10:00:54.2970487Z     "SGX_AESM_ADDR": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+2026-12-04T10:00:54.2971101Z     "SHELL": "b1fd29aea4dad2af84fad34e1f3c7fc8e2b7844731f14944381baeb581c333b6",
+2026-12-04T10:00:54.2971701Z     "SHLVL": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+2026-12-04T10:00:54.2972292Z     "SWIFT_PATH": "fb8c6698dca2067122a9d21e953b534fccc79119851b20ca5026b7320d9cb1ee",
+2026-12-04T10:00:54.2973063Z     "SYSTEMD_EXEC_PID": "700e459d870c9802b496fcedf6d1c3e17a40da3a445af376c0da4a8baeda95a3",
+2026-12-04T10:00:54.2973655Z     "USER": "527aa9f431539da8e151d5434d1d5e611d973f601d8e970790882624554146b0",
+2026-12-04T10:00:54.2974311Z     "USE_BAZEL_FALLBACK_VERSION": "8b169b96e11cc15f89d7e8425968c0f812ebc2c2d5b1d1c490af4492620a64f7",
+2026-12-04T10:00:54.2974999Z     "VCPKG_INSTALLATION_ROOT": "50906157014ea796e98f8bed36115d3fdd561ee9d5133c5c36d6538a589cbf51",
+2026-12-04T10:00:54.2975763Z     "XDG_CONFIG_HOME": "e2ff4a7c39c2d65a96232a967bd04842c9fedf27daddc7680b06afa98c1702ca",
+2026-12-04T10:00:54.2976399Z     "XDG_RUNTIME_DIR": "57f2ee9cc4db14db535b694a978a38414a0990fd1beeef5c368d52017b086ab5",
+2026-12-04T10:00:54.2977037Z     "_": "31f2aee4e71d21fbe5cf8b01ff0e069b9275f58929596ceb00d14d90e3e16cd6"
+2026-12-04T10:00:54.2977570Z   },
+2026-12-04T10:00:54.2977934Z   "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+2026-12-04T10:00:54.2978386Z   "runner_os": "linux"
+2026-12-04T10:00:54.2978689Z }
+2026-12-04T10:00:54.2978817Z 
+2026-12-04T10:00:54.2978978Z OMA_RESEARCH_RAW_END environment.json
+2026-12-04T10:00:54.2979421Z OMA_RESEARCH_RAW_BEGIN helper-1.diagnostics.json
+2026-12-04T10:00:54.2979779Z {
+2026-12-04T10:00:54.2980045Z   "exit_code": 0,
+2026-12-04T10:00:54.2980338Z   "messages": [],
+2026-12-04T10:00:54.2980676Z   "module": "FleetResearch.W23.A401119.PolarRadical",
+2026-12-04T10:00:54.2981256Z   "olean_sha256": "41a8c4ac8d310023e5881aa910bfe8bedbcfb7fa7780ca8635017f375aa2e3f0",
+2026-12-04T10:00:54.2981730Z   "output_present": true,
+2026-12-04T10:00:54.2982117Z   "source_git_blob": "8eccbaed6d94b21e1f9dddc657e332eed1c0ea9b",
+2026-12-04T10:00:54.2982668Z   "source_sha256": "f824423027eb258e48dae02cb1309366d48adfaac9c701b4c0160ae6ca2419ea",
+2026-12-04T10:00:54.2983132Z   "stderr_empty": true
+2026-12-04T10:00:54.2983458Z }
+2026-12-04T10:00:54.2983616Z 
+2026-12-04T10:00:54.2983764Z OMA_RESEARCH_RAW_END helper-1.diagnostics.json
+2026-12-04T10:00:54.2984150Z OMA_RESEARCH_RAW_BEGIN helper-1.invocation.json
+2026-12-04T10:00:54.2984566Z {
+2026-12-04T10:00:54.2984822Z   "argv": [
+2026-12-04T10:00:54.2985236Z     "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-04T10:00:54.2985745Z     "--json",
+2026-12-04T10:00:54.2986022Z     "-DautoImplicit=false",
+2026-12-04T10:00:54.2986387Z     "-DrelaxedAutoImplicit=false",
+2026-12-04T10:00:54.2986709Z     "-o",
+2026-12-04T10:00:54.2987237Z     "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetResearch/W23/A401119/PolarRadical.olean",
+2026-12-04T10:00:54.2987844Z     "FleetResearch/W23/A401119/PolarRadical.lean"
+2026-12-04T10:00:54.2988213Z   ],
+2026-12-04T10:00:54.2988554Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.2988935Z   "elapsed_seconds": 3.371,
+2026-12-04T10:00:54.2989268Z   "exit_code": 0,
+2026-12-04T10:00:54.2989565Z   "timed_out": false
+2026-12-04T10:00:54.2989847Z }
+2026-12-04T10:00:54.2989997Z 
+2026-12-04T10:00:54.2990161Z OMA_RESEARCH_RAW_END helper-1.invocation.json
+2026-12-04T10:00:54.2990538Z OMA_RESEARCH_RAW_BEGIN helper-1.stderr.log
+2026-12-04T10:00:54.2990775Z 
+2026-12-04T10:00:54.2990911Z OMA_RESEARCH_RAW_END helper-1.stderr.log
+2026-12-04T10:00:54.2991329Z OMA_RESEARCH_RAW_BEGIN helper-1.stdout.log
+2026-12-04T10:00:54.2991532Z 
+2026-12-04T10:00:54.2991691Z OMA_RESEARCH_RAW_END helper-1.stdout.log
+2026-12-04T10:00:54.2992073Z OMA_RESEARCH_RAW_BEGIN helper-2.diagnostics.json
+2026-12-04T10:00:54.2992419Z {
+2026-12-04T10:00:54.2992684Z   "exit_code": 0,
+2026-12-04T10:00:54.2992996Z   "messages": [],
+2026-12-04T10:00:54.2993339Z   "module": "FleetResearch.W23.A401119.PolarDimension",
+2026-12-04T10:00:54.2993849Z   "olean_sha256": "c952518ddb0e21099e303f135ddb86c694576ff8c76878bfaf162db407b3116d",
+2026-12-04T10:00:54.2994346Z   "output_present": true,
+2026-12-04T10:00:54.2994768Z   "source_git_blob": "9d3248d7cf49f0b0a6fba1eb81c53d7f0976ab38",
+2026-12-04T10:00:54.2995317Z   "source_sha256": "cd8709767743a728b7d292c769cf4fc4c0fd5788da07b3ac551fe1494d5286b5",
+2026-12-04T10:00:54.2995947Z   "stderr_empty": true
+2026-12-04T10:00:54.2996300Z }
+2026-12-04T10:00:54.2996474Z 
+2026-12-04T10:00:54.2996641Z OMA_RESEARCH_RAW_END helper-2.diagnostics.json
+2026-12-04T10:00:54.2997033Z OMA_RESEARCH_RAW_BEGIN helper-2.invocation.json
+2026-12-04T10:00:54.2997400Z {
+2026-12-04T10:00:54.2997656Z   "argv": [
+2026-12-04T10:00:54.2998051Z     "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-04T10:00:54.2998505Z     "--json",
+2026-12-04T10:00:54.2998792Z     "-DautoImplicit=false",
+2026-12-04T10:00:54.2999135Z     "-DrelaxedAutoImplicit=false",
+2026-12-04T10:00:54.2999463Z     "-o",
+2026-12-04T10:00:54.2999967Z     "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetResearch/W23/A401119/PolarDimension.olean",
+2026-12-04T10:00:54.3000651Z     "FleetResearch/W23/A401119/PolarDimension.lean"
+2026-12-04T10:00:54.3001011Z   ],
+2026-12-04T10:00:54.3001318Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.3001727Z   "elapsed_seconds": 3.471,
+2026-12-04T10:00:54.3002137Z   "exit_code": 0,
+2026-12-04T10:00:54.3002473Z   "timed_out": false
+2026-12-04T10:00:54.3002762Z }
+2026-12-04T10:00:54.3002862Z 
+2026-12-04T10:00:54.3003099Z OMA_RESEARCH_RAW_END helper-2.invocation.json
+2026-12-04T10:00:54.3003498Z OMA_RESEARCH_RAW_BEGIN helper-2.stderr.log
+2026-12-04T10:00:54.3003751Z 
+2026-12-04T10:00:54.3003859Z OMA_RESEARCH_RAW_END helper-2.stderr.log
+2026-12-04T10:00:54.3004303Z OMA_RESEARCH_RAW_BEGIN helper-2.stdout.log
+2026-12-04T10:00:54.3004546Z 
+2026-12-04T10:00:54.3004680Z OMA_RESEARCH_RAW_END helper-2.stdout.log
+2026-12-04T10:00:54.3005115Z OMA_RESEARCH_RAW_BEGIN helper-3.diagnostics.json
+2026-12-04T10:00:54.3005564Z {
+2026-12-04T10:00:54.3005830Z   "exit_code": 0,
+2026-12-04T10:00:54.3006174Z   "messages": [],
+2026-12-04T10:00:54.3006532Z   "module": "FleetResearch.W23.A401119.QuadraticTrace",
+2026-12-04T10:00:54.3007061Z   "olean_sha256": "3ae7ce793befc29d319d1d100c1d9847cbcb8b41a3f3d615e0958642c99d4017",
+2026-12-04T10:00:54.3007570Z   "output_present": true,
+2026-12-04T10:00:54.3007951Z   "source_git_blob": "d59bd0efebd09cac0870894fcaad66e342f53103",
+2026-12-04T10:00:54.3008518Z   "source_sha256": "7c09e81d058673ec30d0be6678f02705faa0f916f10635957b22da3581f2f7d4",
+2026-12-04T10:00:54.3009032Z   "stderr_empty": true
+2026-12-04T10:00:54.3009332Z }
+2026-12-04T10:00:54.3009465Z 
+2026-12-04T10:00:54.3009648Z OMA_RESEARCH_RAW_END helper-3.diagnostics.json
+2026-12-04T10:00:54.3010030Z OMA_RESEARCH_RAW_BEGIN helper-3.invocation.json
+2026-12-04T10:00:54.3010401Z {
+2026-12-04T10:00:54.3010648Z   "argv": [
+2026-12-04T10:00:54.3010984Z     "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-04T10:00:54.3011422Z     "--json",
+2026-12-04T10:00:54.3011696Z     "-DautoImplicit=false",
+2026-12-04T10:00:54.3012079Z     "-DrelaxedAutoImplicit=false",
+2026-12-04T10:00:54.3012385Z     "-o",
+2026-12-04T10:00:54.3012853Z     "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetResearch/W23/A401119/QuadraticTrace.olean",
+2026-12-04T10:00:54.3013469Z     "FleetResearch/W23/A401119/QuadraticTrace.lean"
+2026-12-04T10:00:54.3013811Z   ],
+2026-12-04T10:00:54.3014135Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.3014506Z   "elapsed_seconds": 3.621,
+2026-12-04T10:00:54.3014800Z   "exit_code": 0,
+2026-12-04T10:00:54.3015091Z   "timed_out": false
+2026-12-04T10:00:54.3015394Z }
+2026-12-04T10:00:54.3015617Z 
+2026-12-04T10:00:54.3015795Z OMA_RESEARCH_RAW_END helper-3.invocation.json
+2026-12-04T10:00:54.3016175Z OMA_RESEARCH_RAW_BEGIN helper-3.stderr.log
+2026-12-04T10:00:54.3016375Z 
+2026-12-04T10:00:54.3016533Z OMA_RESEARCH_RAW_END helper-3.stderr.log
+2026-12-04T10:00:54.3016896Z OMA_RESEARCH_RAW_BEGIN helper-3.stdout.log
+2026-12-04T10:00:54.3017124Z 
+2026-12-04T10:00:54.3017244Z OMA_RESEARCH_RAW_END helper-3.stdout.log
+2026-12-04T10:00:54.3017608Z OMA_RESEARCH_RAW_BEGIN helper-4.diagnostics.json
+2026-12-04T10:00:54.3017969Z {
+2026-12-04T10:00:54.3018291Z   "exit_code": 1,
+2026-12-04T10:00:54.3018607Z   "messages": [
+2026-12-04T10:00:54.3018941Z     {
+2026-12-04T10:00:54.3019187Z       "caption": "",
+2026-12-04T10:00:54.3020020Z       "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e80, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e80, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+2026-12-04T10:00:54.3020845Z       "endPos": {
+2026-12-04T10:00:54.3021116Z         "column": 68,
+2026-12-04T10:00:54.3021437Z         "line": 11
+2026-12-04T10:00:54.3021726Z       },
+2026-12-04T10:00:54.3022132Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3022553Z       "isSilent": false,
+2026-12-04T10:00:54.3022873Z       "keepFullRange": false,
+2026-12-04T10:00:54.3023239Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3023531Z       "pos": {
+2026-12-04T10:00:54.3023786Z         "column": 62,
+2026-12-04T10:00:54.3024039Z         "line": 11
+2026-12-04T10:00:54.3024268Z       },
+2026-12-04T10:00:54.3024552Z       "severity": "error"
+2026-12-04T10:00:54.3024817Z     },
+2026-12-04T10:00:54.3025055Z     {
+2026-12-04T10:00:54.3025337Z       "caption": "",
+2026-12-04T10:00:54.3026114Z       "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e81, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e81, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+2026-12-04T10:00:54.3026923Z       "endPos": {
+2026-12-04T10:00:54.3027180Z         "column": 68,
+2026-12-04T10:00:54.3027438Z         "line": 11
+2026-12-04T10:00:54.3027696Z       },
+2026-12-04T10:00:54.3027999Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3028397Z       "isSilent": false,
+2026-12-04T10:00:54.3028710Z       "keepFullRange": false,
+2026-12-04T10:00:54.3028997Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3029283Z       "pos": {
+2026-12-04T10:00:54.3029536Z         "column": 62,
+2026-12-04T10:00:54.3029818Z         "line": 11
+2026-12-04T10:00:54.3030063Z       },
+2026-12-04T10:00:54.3030284Z       "severity": "error"
+2026-12-04T10:00:54.3030566Z     },
+2026-12-04T10:00:54.3030790Z     {
+2026-12-04T10:00:54.3031045Z       "caption": "",
+2026-12-04T10:00:54.3031794Z       "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e80, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e80, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+2026-12-04T10:00:54.3032509Z       "endPos": {
+2026-12-04T10:00:54.3032779Z         "column": 51,
+2026-12-04T10:00:54.3033030Z         "line": 24
+2026-12-04T10:00:54.3033294Z       },
+2026-12-04T10:00:54.3033607Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3033960Z       "isSilent": false,
+2026-12-04T10:00:54.3034243Z       "keepFullRange": false,
+2026-12-04T10:00:54.3034524Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3034849Z       "pos": {
+2026-12-04T10:00:54.3035110Z         "column": 45,
+2026-12-04T10:00:54.3035362Z         "line": 24
+2026-12-04T10:00:54.3035683Z       },
+2026-12-04T10:00:54.3035921Z       "severity": "error"
+2026-12-04T10:00:54.3036187Z     },
+2026-12-04T10:00:54.3036437Z     {
+2026-12-04T10:00:54.3036667Z       "caption": "",
+2026-12-04T10:00:54.3037371Z       "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e81, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e81, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+2026-12-04T10:00:54.3038190Z       "endPos": {
+2026-12-04T10:00:54.3038433Z         "column": 51,
+2026-12-04T10:00:54.3038794Z         "line": 24
+2026-12-04T10:00:54.3039040Z       },
+2026-12-04T10:00:54.3039341Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3039712Z       "isSilent": false,
+2026-12-04T10:00:54.3040005Z       "keepFullRange": false,
+2026-12-04T10:00:54.3040375Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3040643Z       "pos": {
+2026-12-04T10:00:54.3040931Z         "column": 45,
+2026-12-04T10:00:54.3041262Z         "line": 24
+2026-12-04T10:00:54.3041507Z       },
+2026-12-04T10:00:54.3041751Z       "severity": "error"
+2026-12-04T10:00:54.3042011Z     },
+2026-12-04T10:00:54.3042225Z     {
+2026-12-04T10:00:54.3042506Z       "caption": "",
+2026-12-04T10:00:54.3043484Z       "data": "Type mismatch\n  (Algebra.traceForm (ZMod 2) (GaloisField 2 m)).comp (polarCoeffLinear m j)\nhas type\n  (GaloisField 2 m \u2192\u2097[ZMod 2] GaloisField 2 m) \u2192 LinearMap.BilinForm (ZMod 2) (GaloisField 2 m)\nbut is expected to have type\n  GaloisField 2 m \u2192\u2097[ZMod 2] Module.Dual (ZMod 2) (GaloisField 2 m)",
+2026-12-04T10:00:54.3044440Z       "endPos": {
+2026-12-04T10:00:54.3044735Z         "column": 76,
+2026-12-04T10:00:54.3044975Z         "line": 41
+2026-12-04T10:00:54.3045265Z       },
+2026-12-04T10:00:54.3045637Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3046005Z       "isSilent": false,
+2026-12-04T10:00:54.3046293Z       "keepFullRange": false,
+2026-12-04T10:00:54.3046575Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3046887Z       "pos": {
+2026-12-04T10:00:54.3047133Z         "column": 2,
+2026-12-04T10:00:54.3047372Z         "line": 41
+2026-12-04T10:00:54.3047672Z       },
+2026-12-04T10:00:54.3047911Z       "severity": "error"
+2026-12-04T10:00:54.3048201Z     },
+2026-12-04T10:00:54.3048423Z     {
+2026-12-04T10:00:54.3048641Z       "caption": "",
+2026-12-04T10:00:54.3049359Z       "data": "'change' tactic failed, pattern\n  T ((u ^ 2 ^ j + u ^ 2 ^ (m - j)) * v) = ?m.119\nis not definitionally equal to target\n  ((goldPolarTrace m j) u) v = (Algebra.trace (ZMod 2) (GaloisField 2 m)) (u ^ 2 ^ j * v + v ^ 2 ^ j * u)",
+2026-12-04T10:00:54.3050065Z       "endPos": {
+2026-12-04T10:00:54.3050331Z         "column": 40,
+2026-12-04T10:00:54.3050588Z         "line": 47
+2026-12-04T10:00:54.3050826Z       },
+2026-12-04T10:00:54.3051161Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3051515Z       "isSilent": false,
+2026-12-04T10:00:54.3051805Z       "keepFullRange": false,
+2026-12-04T10:00:54.3052091Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3052356Z       "pos": {
+2026-12-04T10:00:54.3052613Z         "column": 2,
+2026-12-04T10:00:54.3052858Z         "line": 47
+2026-12-04T10:00:54.3053099Z       },
+2026-12-04T10:00:54.3053359Z       "severity": "error"
+2026-12-04T10:00:54.3053618Z     },
+2026-12-04T10:00:54.3053886Z     {
+2026-12-04T10:00:54.3054115Z       "caption": "",
+2026-12-04T10:00:54.3054677Z       "data": "Type mismatch\n  DFunLike.congr_fun hh (b / a)\nhas type\n  (B u) (b / a) = 0 (b / a)\nbut is expected to have type\n  (Algebra.trace (ZMod 2) K) (a * (b / a)) = 0",
+2026-12-04T10:00:54.3055282Z       "endPos": {
+2026-12-04T10:00:54.3055622Z         "column": 83,
+2026-12-04T10:00:54.3055872Z         "line": 65
+2026-12-04T10:00:54.3056121Z       },
+2026-12-04T10:00:54.3056448Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3056821Z       "isSilent": false,
+2026-12-04T10:00:54.3057125Z       "keepFullRange": false,
+2026-12-04T10:00:54.3057402Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3057681Z       "pos": {
+2026-12-04T10:00:54.3057947Z         "column": 56,
+2026-12-04T10:00:54.3058213Z         "line": 65
+2026-12-04T10:00:54.3058458Z       },
+2026-12-04T10:00:54.3058683Z       "severity": "error"
+2026-12-04T10:00:54.3058969Z     },
+2026-12-04T10:00:54.3059214Z     {
+2026-12-04T10:00:54.3059444Z       "caption": "",
+2026-12-04T10:00:54.3059784Z       "data": "`field_simp` made no progress on the goal",
+2026-12-04T10:00:54.3060096Z       "endPos": {
+2026-12-04T10:00:54.3060360Z         "column": 40,
+2026-12-04T10:00:54.3060633Z         "line": 66
+2026-12-04T10:00:54.3060872Z       },
+2026-12-04T10:00:54.3061180Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3061531Z       "isSilent": false,
+2026-12-04T10:00:54.3061890Z       "keepFullRange": false,
+2026-12-04T10:00:54.3062251Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3062504Z       "pos": {
+2026-12-04T10:00:54.3062801Z         "column": 30,
+2026-12-04T10:00:54.3063050Z         "line": 66
+2026-12-04T10:00:54.3063324Z       },
+2026-12-04T10:00:54.3063564Z       "severity": "error"
+2026-12-04T10:00:54.3063804Z     },
+2026-12-04T10:00:54.3064056Z     {
+2026-12-04T10:00:54.3064287Z       "caption": "",
+2026-12-04T10:00:54.3065004Z       "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 0\n  b \u2265 0\n  a \u2265 1\n  a - b \u2265 0\n  a - c \u2265 5\nwhere\n a := \u2191m\n b := \u2191j\n c := \u2191(m.gcd (j + j))",
+2026-12-04T10:00:54.3065835Z       "endPos": {
+2026-12-04T10:00:54.3066106Z         "column": 26,
+2026-12-04T10:00:54.3066383Z         "line": 85
+2026-12-04T10:00:54.3066625Z       },
+2026-12-04T10:00:54.3066922Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3067320Z       "isSilent": false,
+2026-12-04T10:00:54.3067599Z       "keepFullRange": false,
+2026-12-04T10:00:54.3067905Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3068172Z       "pos": {
+2026-12-04T10:00:54.3068402Z         "column": 21,
+2026-12-04T10:00:54.3068703Z         "line": 85
+2026-12-04T10:00:54.3068974Z       },
+2026-12-04T10:00:54.3069220Z       "severity": "error"
+2026-12-04T10:00:54.3069477Z     },
+2026-12-04T10:00:54.3069689Z     {
+2026-12-04T10:00:54.3069968Z       "caption": "",
+2026-12-04T10:00:54.3070626Z       "data": "Type mismatch\n  hgap\nhas type\n  m.gcd (j + j) + 4 < m\nbut is expected to have type\n  (Module.finrank (ZMod 2) K).gcd (j + j) + 4 < Module.finrank (ZMod 2) (GaloisField 2 (Module.finrank (ZMod 2) K))",
+2026-12-04T10:00:54.3071296Z       "endPos": {
+2026-12-04T10:00:54.3071553Z         "column": 54,
+2026-12-04T10:00:54.3071802Z         "line": 97
+2026-12-04T10:00:54.3072107Z       },
+2026-12-04T10:00:54.3072403Z       "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3072762Z       "isSilent": false,
+2026-12-04T10:00:54.3073042Z       "keepFullRange": false,
+2026-12-04T10:00:54.3073344Z       "kind": "[anonymous]",
+2026-12-04T10:00:54.3073620Z       "pos": {
+2026-12-04T10:00:54.3073858Z         "column": 50,
+2026-12-04T10:00:54.3074089Z         "line": 97
+2026-12-04T10:00:54.3074354Z       },
+2026-12-04T10:00:54.3074593Z       "severity": "error"
+2026-12-04T10:00:54.3074912Z     }
+2026-12-04T10:00:54.3075133Z   ],
+2026-12-04T10:00:54.3075401Z   "module": "FleetResearch.W23.A401119.PolarSynthesis",
+2026-12-04T10:00:54.3075848Z   "output_present": false,
+2026-12-04T10:00:54.3076203Z   "source_git_blob": "f5796b772d40d35e3986bf6f5fff546f8c3a356c",
+2026-12-04T10:00:54.3076672Z   "source_sha256": "36e4f56205c8988208d9a71cc12cb67c89668754f1ee0235151e2cc52ce0021c",
+2026-12-04T10:00:54.3077096Z   "stderr_empty": true
+2026-12-04T10:00:54.3077359Z }
+2026-12-04T10:00:54.3077500Z 
+2026-12-04T10:00:54.3077642Z OMA_RESEARCH_RAW_END helper-4.diagnostics.json
+2026-12-04T10:00:54.3078060Z OMA_RESEARCH_RAW_BEGIN helper-4.invocation.json
+2026-12-04T10:00:54.3078374Z {
+2026-12-04T10:00:54.3078608Z   "argv": [
+2026-12-04T10:00:54.3078936Z     "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-04T10:00:54.3079323Z     "--json",
+2026-12-04T10:00:54.3079596Z     "-DautoImplicit=false",
+2026-12-04T10:00:54.3079872Z     "-DrelaxedAutoImplicit=false",
+2026-12-04T10:00:54.3080185Z     "-o",
+2026-12-04T10:00:54.3080638Z     "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetResearch/W23/A401119/PolarSynthesis.olean",
+2026-12-04T10:00:54.3081186Z     "FleetResearch/W23/A401119/PolarSynthesis.lean"
+2026-12-04T10:00:54.3081562Z   ],
+2026-12-04T10:00:54.3081823Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.3082177Z   "elapsed_seconds": 3.922,
+2026-12-04T10:00:54.3082444Z   "exit_code": 1,
+2026-12-04T10:00:54.3082691Z   "timed_out": false
+2026-12-04T10:00:54.3083061Z }
+2026-12-04T10:00:54.3083198Z 
+2026-12-04T10:00:54.3083386Z OMA_RESEARCH_RAW_END helper-4.invocation.json
+2026-12-04T10:00:54.3083738Z OMA_RESEARCH_RAW_BEGIN helper-4.stderr.log
+2026-12-04T10:00:54.3083954Z 
+2026-12-04T10:00:54.3084069Z OMA_RESEARCH_RAW_END helper-4.stderr.log
+2026-12-04T10:00:54.3084416Z OMA_RESEARCH_RAW_BEGIN helper-4.stdout.log
+2026-12-04T10:00:54.3086472Z {"caption":"","data":"failed to synthesize\n  Decidable ((fun i => i) ⟨0, ⋯⟩ = 0 ∨ (fun i => i) ⟨0, ⋯⟩ = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.","endPos":{"column":68,"line":11},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":62,"line":11},"severity":"error"}
+2026-12-04T10:00:54.3088769Z {"caption":"","data":"failed to synthesize\n  Decidable ((fun i => i) ⟨1, ⋯⟩ = 0 ∨ (fun i => i) ⟨1, ⋯⟩ = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.","endPos":{"column":68,"line":11},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":62,"line":11},"severity":"error"}
+2026-12-04T10:00:54.3091030Z {"caption":"","data":"failed to synthesize\n  Decidable ((fun i => i) ⟨0, ⋯⟩ = 0 ∨ (fun i => i) ⟨0, ⋯⟩ = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.","endPos":{"column":51,"line":24},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":45,"line":24},"severity":"error"}
+2026-12-04T10:00:54.3093236Z {"caption":"","data":"failed to synthesize\n  Decidable ((fun i => i) ⟨1, ⋯⟩ = 0 ∨ (fun i => i) ⟨1, ⋯⟩ = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.","endPos":{"column":51,"line":24},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":45,"line":24},"severity":"error"}
+2026-12-04T10:00:54.3096133Z {"caption":"","data":"Type mismatch\n  (Algebra.traceForm (ZMod 2) (GaloisField 2 m)).comp (polarCoeffLinear m j)\nhas type\n  (GaloisField 2 m →ₗ[ZMod 2] GaloisField 2 m) → LinearMap.BilinForm (ZMod 2) (GaloisField 2 m)\nbut is expected to have type\n  GaloisField 2 m →ₗ[ZMod 2] Module.Dual (ZMod 2) (GaloisField 2 m)","endPos":{"column":76,"line":41},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":2,"line":41},"severity":"error"}
+2026-12-04T10:00:54.3098709Z {"caption":"","data":"'change' tactic failed, pattern\n  T ((u ^ 2 ^ j + u ^ 2 ^ (m - j)) * v) = ?m.119\nis not definitionally equal to target\n  ((goldPolarTrace m j) u) v = (Algebra.trace (ZMod 2) (GaloisField 2 m)) (u ^ 2 ^ j * v + v ^ 2 ^ j * u)","endPos":{"column":40,"line":47},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":2,"line":47},"severity":"error"}
+2026-12-04T10:00:54.3100806Z {"caption":"","data":"Type mismatch\n  DFunLike.congr_fun hh (b / a)\nhas type\n  (B u) (b / a) = 0 (b / a)\nbut is expected to have type\n  (Algebra.trace (ZMod 2) K) (a * (b / a)) = 0","endPos":{"column":83,"line":65},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":56,"line":65},"severity":"error"}
+2026-12-04T10:00:54.3102563Z {"caption":"","data":"`field_simp` made no progress on the goal","endPos":{"column":40,"line":66},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":30,"line":66},"severity":"error"}
+2026-12-04T10:00:54.3104650Z {"caption":"","data":"omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 1\n  a - b ≥ 0\n  a - c ≥ 5\nwhere\n a := ↑m\n b := ↑j\n c := ↑(m.gcd (j + j))","endPos":{"column":26,"line":85},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":21,"line":85},"severity":"error"}
+2026-12-04T10:00:54.3106986Z {"caption":"","data":"Type mismatch\n  hgap\nhas type\n  m.gcd (j + j) + 4 < m\nbut is expected to have type\n  (Module.finrank (ZMod 2) K).gcd (j + j) + 4 < Module.finrank (ZMod 2) (GaloisField 2 (Module.finrank (ZMod 2) K))","endPos":{"column":54,"line":97},"fileName":"FleetResearch/W23/A401119/PolarSynthesis.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":50,"line":97},"severity":"error"}
+2026-12-04T10:00:54.3108121Z 
+2026-12-04T10:00:54.3108281Z OMA_RESEARCH_RAW_END helper-4.stdout.log
+2026-12-04T10:00:54.3108666Z OMA_RESEARCH_RAW_BEGIN lean-location.invocation.json
+2026-12-04T10:00:54.3109027Z {
+2026-12-04T10:00:54.3109297Z   "argv": [
+2026-12-04T10:00:54.3109565Z     "elan",
+2026-12-04T10:00:54.3109821Z     "which",
+2026-12-04T10:00:54.3110059Z     "lean"
+2026-12-04T10:00:54.3110365Z   ],
+2026-12-04T10:00:54.3110698Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.3111072Z   "elapsed_seconds": 0.004,
+2026-12-04T10:00:54.3111367Z   "exit_code": 0,
+2026-12-04T10:00:54.3111606Z   "timed_out": false
+2026-12-04T10:00:54.3111965Z }
+2026-12-04T10:00:54.3112135Z 
+2026-12-04T10:00:54.3112282Z OMA_RESEARCH_RAW_END lean-location.invocation.json
+2026-12-04T10:00:54.3112683Z OMA_RESEARCH_RAW_BEGIN lean-path.invocation.json
+2026-12-04T10:00:54.3113030Z {
+2026-12-04T10:00:54.3113274Z   "argv": [
+2026-12-04T10:00:54.3113577Z     "lake",
+2026-12-04T10:00:54.3113853Z     "env",
+2026-12-04T10:00:54.3114105Z     "printenv",
+2026-12-04T10:00:54.3114383Z     "LEAN_PATH"
+2026-12-04T10:00:54.3114636Z   ],
+2026-12-04T10:00:54.3114943Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.3115326Z   "elapsed_seconds": 0.565,
+2026-12-04T10:00:54.3115673Z   "exit_code": 0,
+2026-12-04T10:00:54.3115975Z   "timed_out": false
+2026-12-04T10:00:54.3116240Z }
+2026-12-04T10:00:54.3116374Z 
+2026-12-04T10:00:54.3116581Z OMA_RESEARCH_RAW_END lean-path.invocation.json
+2026-12-04T10:00:54.3116993Z OMA_RESEARCH_RAW_BEGIN lean-version.invocation.json
+2026-12-04T10:00:54.3117322Z {
+2026-12-04T10:00:54.3117591Z   "argv": [
+2026-12-04T10:00:54.3117841Z     "lean",
+2026-12-04T10:00:54.3118093Z     "--version"
+2026-12-04T10:00:54.3118379Z   ],
+2026-12-04T10:00:54.3118674Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.3119040Z   "elapsed_seconds": 0.064,
+2026-12-04T10:00:54.3119331Z   "exit_code": 0,
+2026-12-04T10:00:54.3119625Z   "timed_out": false
+2026-12-04T10:00:54.3119924Z }
+2026-12-04T10:00:54.3120038Z 
+2026-12-04T10:00:54.3120214Z OMA_RESEARCH_RAW_END lean-version.invocation.json
+2026-12-04T10:00:54.3120611Z OMA_RESEARCH_RAW_BEGIN lean-version.stderr.log
+2026-12-04T10:00:54.3120818Z 
+2026-12-04T10:00:54.3120983Z OMA_RESEARCH_RAW_END lean-version.stderr.log
+2026-12-04T10:00:54.3121338Z OMA_RESEARCH_RAW_BEGIN lean-version.stdout.log
+2026-12-04T10:00:54.3121922Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T10:00:54.3122324Z 
+2026-12-04T10:00:54.3122454Z OMA_RESEARCH_RAW_END lean-version.stdout.log
+2026-12-04T10:00:54.3122855Z OMA_RESEARCH_RAW_BEGIN preflight.json
+2026-12-04T10:00:54.3123164Z [
+2026-12-04T10:00:54.3123383Z   {
+2026-12-04T10:00:54.3123683Z     "declarations": [
+2026-12-04T10:00:54.3123996Z       "MathFleet.W23.A401119.canonical_pow_full",
+2026-12-04T10:00:54.3124385Z       "MathFleet.W23.A401119.nonzero_fixed_power_iff",
+2026-12-04T10:00:54.3124808Z       "MathFleet.W23.A401119.canonical_fixed_frobenius_gcd",
+2026-12-04T10:00:54.3125217Z       "MathFleet.W23.A401119.fixed_power_root_count",
+2026-12-04T10:00:54.3125774Z       "MathFleet.W23.A401119.fixed_frobenius_ncard_le",
+2026-12-04T10:00:54.3126213Z       "MathFleet.W23.A401119.polar_coefficient_zero_fixed",
+2026-12-04T10:00:54.3126710Z       "MathFleet.W23.A401119.polar_coefficient_zero_ncard_le"
+2026-12-04T10:00:54.3127082Z     ],
+2026-12-04T10:00:54.3127421Z     "imports": [
+2026-12-04T10:00:54.3127737Z       "OMAStatements.S_oeis_a401119",
+2026-12-04T10:00:54.3128051Z       "Mathlib"
+2026-12-04T10:00:54.3128294Z     ],
+2026-12-04T10:00:54.3128630Z     "module": "FleetResearch.W23.A401119.PolarRadical",
+2026-12-04T10:00:54.3129065Z     "scope": "research_preflight_only_not_official_lint",
+2026-12-04T10:00:54.3129506Z     "zero_holes_and_no_custom_axioms_scan": true
+2026-12-04T10:00:54.3129831Z   },
+2026-12-04T10:00:54.3130053Z   {
+2026-12-04T10:00:54.3130329Z     "declarations": [
+2026-12-04T10:00:54.3130694Z       "MathFleet.W23.A401119.dim_isotropic_restriction_bound",
+2026-12-04T10:00:54.3131138Z       "MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice",
+2026-12-04T10:00:54.3131626Z       "MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints"
+2026-12-04T10:00:54.3132021Z     ],
+2026-12-04T10:00:54.3132291Z     "imports": [
+2026-12-04T10:00:54.3132596Z       "OMAStatements.S_oeis_a401119",
+2026-12-04T10:00:54.3132948Z       "Mathlib"
+2026-12-04T10:00:54.3133212Z     ],
+2026-12-04T10:00:54.3133518Z     "module": "FleetResearch.W23.A401119.PolarDimension",
+2026-12-04T10:00:54.3133942Z     "scope": "research_preflight_only_not_official_lint",
+2026-12-04T10:00:54.3134351Z     "zero_holes_and_no_custom_axioms_scan": true
+2026-12-04T10:00:54.3134663Z   },
+2026-12-04T10:00:54.3134930Z   {
+2026-12-04T10:00:54.3135183Z     "declarations": [
+2026-12-04T10:00:54.3135600Z       "MathFleet.W23.A401119.gold_second_difference",
+2026-12-04T10:00:54.3136034Z       "MathFleet.W23.A401119.binary_nonzero_corners",
+2026-12-04T10:00:54.3136457Z       "MathFleet.W23.A401119.trace_quadratic_slice_has_zero",
+2026-12-04T10:00:54.3136909Z       "MathFleet.W23.A401119.trace_reciprocal_gold_collision"
+2026-12-04T10:00:54.3137265Z     ],
+2026-12-04T10:00:54.3137520Z     "imports": [
+2026-12-04T10:00:54.3137886Z       "OMAStatements.S_oeis_a401119",
+2026-12-04T10:00:54.3138200Z       "Mathlib"
+2026-12-04T10:00:54.3138475Z     ],
+2026-12-04T10:00:54.3138780Z     "module": "FleetResearch.W23.A401119.QuadraticTrace",
+2026-12-04T10:00:54.3139179Z     "scope": "research_preflight_only_not_official_lint",
+2026-12-04T10:00:54.3139651Z     "zero_holes_and_no_custom_axioms_scan": true
+2026-12-04T10:00:54.3139982Z   },
+2026-12-04T10:00:54.3140243Z   {
+2026-12-04T10:00:54.3140491Z     "declarations": [
+2026-12-04T10:00:54.3140802Z       "MathFleet.W23.A401119.simultaneous_binary_one",
+2026-12-04T10:00:54.3141274Z       "MathFleet.W23.A401119.binary_trace_frobenius_invariant",
+2026-12-04T10:00:54.3141685Z       "MathFleet.W23.A401119.polarCoeffLinear",
+2026-12-04T10:00:54.3142064Z       "MathFleet.W23.A401119.goldPolarTrace",
+2026-12-04T10:00:54.3142449Z       "MathFleet.W23.A401119.goldPolarTrace_eval",
+2026-12-04T10:00:54.3142872Z       "MathFleet.W23.A401119.goldPolarTrace_radical_dim_le",
+2026-12-04T10:00:54.3143372Z       "MathFleet.W23.A401119.trace_gold_collision_for_nontrivial_root"
+2026-12-04T10:00:54.3143760Z     ],
+2026-12-04T10:00:54.3144017Z     "imports": [
+2026-12-04T10:00:54.3144314Z       "OMAStatements.S_oeis_a401119",
+2026-12-04T10:00:54.3144663Z       "FleetResearch.W23.A401119.PolarRadical",
+2026-12-04T10:00:54.3145077Z       "FleetResearch.W23.A401119.PolarDimension",
+2026-12-04T10:00:54.3145526Z       "FleetResearch.W23.A401119.QuadraticTrace",
+2026-12-04T10:00:54.3145865Z       "Mathlib"
+2026-12-04T10:00:54.3146182Z     ],
+2026-12-04T10:00:54.3146490Z     "module": "FleetResearch.W23.A401119.PolarSynthesis",
+2026-12-04T10:00:54.3146934Z     "scope": "research_preflight_only_not_official_lint",
+2026-12-04T10:00:54.3147322Z     "zero_holes_and_no_custom_axioms_scan": true
+2026-12-04T10:00:54.3147638Z   }
+2026-12-04T10:00:54.3147913Z ]
+2026-12-04T10:00:54.3148064Z 
+2026-12-04T10:00:54.3148184Z OMA_RESEARCH_RAW_END preflight.json
+2026-12-04T10:00:54.3148579Z OMA_RESEARCH_RAW_BEGIN prerequisite.diagnostics.json
+2026-12-04T10:00:54.3148943Z {
+2026-12-04T10:00:54.3149269Z   "exit_code": 0,
+2026-12-04T10:00:54.3149586Z   "messages": [
+2026-12-04T10:00:54.3149924Z     {
+2026-12-04T10:00:54.3150176Z       "caption": "",
+2026-12-04T10:00:54.3150485Z       "data": "declaration uses `sorry`",
+2026-12-04T10:00:54.3150804Z       "endPos": {
+2026-12-04T10:00:54.3151085Z         "column": 12,
+2026-12-04T10:00:54.3151355Z         "line": 33
+2026-12-04T10:00:54.3151626Z       },
+2026-12-04T10:00:54.3151945Z       "fileName": "OMAStatements/S_oeis_a401119.lean",
+2026-12-04T10:00:54.3152297Z       "isSilent": false,
+2026-12-04T10:00:54.3152639Z       "keepFullRange": false,
+2026-12-04T10:00:54.3152963Z       "kind": "hasSorry",
+2026-12-04T10:00:54.3153229Z       "pos": {
+2026-12-04T10:00:54.3153520Z         "column": 8,
+2026-12-04T10:00:54.3153791Z         "line": 33
+2026-12-04T10:00:54.3154051Z       },
+2026-12-04T10:00:54.3154322Z       "severity": "warning"
+2026-12-04T10:00:54.3154628Z     }
+2026-12-04T10:00:54.3154881Z   ],
+2026-12-04T10:00:54.3155154Z   "module": "OMAStatements.S_oeis_a401119",
+2026-12-04T10:00:54.3155736Z   "olean_sha256": "36b340e1729e000188f695d74ae28340b96314e97e75e5f271c0559aec1366a1",
+2026-12-04T10:00:54.3156231Z   "output_present": true,
+2026-12-04T10:00:54.3156582Z   "source_git_blob": "31bd532a378d07d1900cf213d0fac125832db78f",
+2026-12-04T10:00:54.3157113Z   "source_sha256": "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737",
+2026-12-04T10:00:54.3157577Z   "stderr_empty": true
+2026-12-04T10:00:54.3157840Z }
+2026-12-04T10:00:54.3158024Z 
+2026-12-04T10:00:54.3158172Z OMA_RESEARCH_RAW_END prerequisite.diagnostics.json
+2026-12-04T10:00:54.3158599Z OMA_RESEARCH_RAW_BEGIN prerequisite.invocation.json
+2026-12-04T10:00:54.3158990Z {
+2026-12-04T10:00:54.3159229Z   "argv": [
+2026-12-04T10:00:54.3159563Z     "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-04T10:00:54.3160017Z     "--json",
+2026-12-04T10:00:54.3160290Z     "-DautoImplicit=false",
+2026-12-04T10:00:54.3160612Z     "-DrelaxedAutoImplicit=false",
+2026-12-04T10:00:54.3160940Z     "-o",
+2026-12-04T10:00:54.3161387Z     "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/OMAStatements/S_oeis_a401119.olean",
+2026-12-04T10:00:54.3161922Z     "OMAStatements/S_oeis_a401119.lean"
+2026-12-04T10:00:54.3162255Z   ],
+2026-12-04T10:00:54.3162584Z   "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-04T10:00:54.3162957Z   "elapsed_seconds": 3.721,
+2026-12-04T10:00:54.3163249Z   "exit_code": 0,
+2026-12-04T10:00:54.3163555Z   "timed_out": false
+2026-12-04T10:00:54.3163824Z }
+2026-12-04T10:00:54.3163977Z 
+2026-12-04T10:00:54.3164108Z OMA_RESEARCH_RAW_END prerequisite.invocation.json
+2026-12-04T10:00:54.3164520Z OMA_RESEARCH_RAW_BEGIN prerequisite.stderr.log
+2026-12-04T10:00:54.3164760Z 
+2026-12-04T10:00:54.3164893Z OMA_RESEARCH_RAW_END prerequisite.stderr.log
+2026-12-04T10:00:54.3165262Z OMA_RESEARCH_RAW_BEGIN prerequisite.stdout.log
+2026-12-04T10:00:54.3166317Z {"caption":"","data":"declaration uses `sorry`","endPos":{"column":12,"line":33},"fileName":"OMAStatements/S_oeis_a401119.lean","isSilent":false,"keepFullRange":false,"kind":"hasSorry","pos":{"column":8,"line":33},"severity":"warning"}
+2026-12-04T10:00:54.3167003Z 
+2026-12-04T10:00:54.3167154Z OMA_RESEARCH_RAW_END prerequisite.stdout.log
+2026-12-04T10:00:54.3167536Z OMA_RESEARCH_RAW_BEGIN request.json
+2026-12-04T10:00:54.3167842Z {
+2026-12-04T10:00:54.3168096Z   "schema_version": 1,
+2026-12-04T10:00:54.3168425Z   "mode": "helper_diagnostic",
+2026-12-04T10:00:54.3168739Z   "target_id": "oeis-a401119",
+2026-12-04T10:00:54.3169213Z   "packet_path": "research/math-fleet/workers/w23/runs/20261204-a401119-helper-41",
+2026-12-04T10:00:54.3169733Z   "workflow_path": ".github/workflows/math-fleet-w23-research.yml",
+2026-12-04T10:00:54.3284767Z   "checker_repository": "lefttosolve2/open-math-agents",
+2026-12-04T10:00:54.3285336Z   "checker_commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
+2026-12-04T10:00:54.3285898Z   "formal_repository": "google-deepmind/formal-conjectures",
+2026-12-04T10:00:54.3286461Z   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-04T10:00:54.3286783Z   "statement": {
+2026-12-04T10:00:54.3286981Z     "path": "statements/oeis-a401119.lean",
+2026-12-04T10:00:54.3287226Z     "module": "OMAStatements.S_oeis_a401119",
+2026-12-04T10:00:54.3287484Z     "input_path": "inputs/statements/oeis-a401119.lean",
+2026-12-04T10:00:54.3287720Z     "bytes": 1603,
+2026-12-04T10:00:54.3288005Z     "sha256": "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737",
+2026-12-04T10:00:54.3288361Z     "git_blob": "31bd532a378d07d1900cf213d0fac125832db78f"
+2026-12-04T10:00:54.3288596Z   },
+2026-12-04T10:00:54.3288748Z   "sources": [
+2026-12-04T10:00:54.3288912Z     {
+2026-12-04T10:00:54.3289124Z       "module": "FleetResearch.W23.A401119.PolarRadical",
+2026-12-04T10:00:54.3289473Z       "input_path": "inputs/FleetResearch/W23/A401119/PolarRadical.lean",
+2026-12-04T10:00:54.3289765Z       "bytes": 3290,
+2026-12-04T10:00:54.3290052Z       "sha256": "f824423027eb258e48dae02cb1309366d48adfaac9c701b4c0160ae6ca2419ea",
+2026-12-04T10:00:54.3290552Z       "git_blob": "8eccbaed6d94b21e1f9dddc657e332eed1c0ea9b",
+2026-12-04T10:00:54.3290845Z       "guard_declarations": [
+2026-12-04T10:00:54.3291077Z         "MathFleet.W23.A401119.canonical_pow_full",
+2026-12-04T10:00:54.3291352Z         "MathFleet.W23.A401119.nonzero_fixed_power_iff",
+2026-12-04T10:00:54.3291649Z         "MathFleet.W23.A401119.canonical_fixed_frobenius_gcd",
+2026-12-04T10:00:54.3291956Z         "MathFleet.W23.A401119.fixed_power_root_count",
+2026-12-04T10:00:54.3292232Z         "MathFleet.W23.A401119.fixed_frobenius_ncard_le",
+2026-12-04T10:00:54.3292524Z         "MathFleet.W23.A401119.polar_coefficient_zero_fixed",
+2026-12-04T10:00:54.3292887Z         "MathFleet.W23.A401119.polar_coefficient_zero_ncard_le"
+2026-12-04T10:00:54.3293147Z       ]
+2026-12-04T10:00:54.3293300Z     },
+2026-12-04T10:00:54.3293449Z     {
+2026-12-04T10:00:54.3293664Z       "module": "FleetResearch.W23.A401119.PolarDimension",
+2026-12-04T10:00:54.3294019Z       "input_path": "inputs/FleetResearch/W23/A401119/PolarDimension.lean",
+2026-12-04T10:00:54.3294317Z       "bytes": 2353,
+2026-12-04T10:00:54.3294596Z       "sha256": "cd8709767743a728b7d292c769cf4fc4c0fd5788da07b3ac551fe1494d5286b5",
+2026-12-04T10:00:54.3294990Z       "git_blob": "9d3248d7cf49f0b0a6fba1eb81c53d7f0976ab38",
+2026-12-04T10:00:54.3295259Z       "guard_declarations": [
+2026-12-04T10:00:54.3295651Z         "MathFleet.W23.A401119.dim_isotropic_restriction_bound",
+2026-12-04T10:00:54.3296006Z         "MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice",
+2026-12-04T10:00:54.3296390Z         "MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints"
+2026-12-04T10:00:54.3296699Z       ]
+2026-12-04T10:00:54.3296860Z     },
+2026-12-04T10:00:54.3297017Z     {
+2026-12-04T10:00:54.3297226Z       "module": "FleetResearch.W23.A401119.QuadraticTrace",
+2026-12-04T10:00:54.3297569Z       "input_path": "inputs/FleetResearch/W23/A401119/QuadraticTrace.lean",
+2026-12-04T10:00:54.3297866Z       "bytes": 2671,
+2026-12-04T10:00:54.3298148Z       "sha256": "7c09e81d058673ec30d0be6678f02705faa0f916f10635957b22da3581f2f7d4",
+2026-12-04T10:00:54.3298518Z       "git_blob": "d59bd0efebd09cac0870894fcaad66e342f53103",
+2026-12-04T10:00:54.3298791Z       "guard_declarations": [
+2026-12-04T10:00:54.3299036Z         "MathFleet.W23.A401119.gold_second_difference",
+2026-12-04T10:00:54.3299322Z         "MathFleet.W23.A401119.binary_nonzero_corners",
+2026-12-04T10:00:54.3299616Z         "MathFleet.W23.A401119.trace_quadratic_slice_has_zero",
+2026-12-04T10:00:54.3299939Z         "MathFleet.W23.A401119.trace_reciprocal_gold_collision"
+2026-12-04T10:00:54.3300236Z       ]
+2026-12-04T10:00:54.3300391Z     },
+2026-12-04T10:00:54.3300543Z     {
+2026-12-04T10:00:54.3300750Z       "module": "FleetResearch.W23.A401119.PolarSynthesis",
+2026-12-04T10:00:54.3301095Z       "input_path": "inputs/FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3301392Z       "bytes": 4772,
+2026-12-04T10:00:54.3301760Z       "sha256": "36e4f56205c8988208d9a71cc12cb67c89668754f1ee0235151e2cc52ce0021c",
+2026-12-04T10:00:54.3302207Z       "git_blob": "f5796b772d40d35e3986bf6f5fff546f8c3a356c",
+2026-12-04T10:00:54.3302473Z       "guard_declarations": [
+2026-12-04T10:00:54.3302713Z         "MathFleet.W23.A401119.simultaneous_binary_one",
+2026-12-04T10:00:54.3303025Z         "MathFleet.W23.A401119.binary_trace_frobenius_invariant",
+2026-12-04T10:00:54.3303325Z         "MathFleet.W23.A401119.polarCoeffLinear",
+2026-12-04T10:00:54.3303596Z         "MathFleet.W23.A401119.goldPolarTrace",
+2026-12-04T10:00:54.3303899Z         "MathFleet.W23.A401119.goldPolarTrace_eval",
+2026-12-04T10:00:54.3304255Z         "MathFleet.W23.A401119.goldPolarTrace_radical_dim_le",
+2026-12-04T10:00:54.3304609Z         "MathFleet.W23.A401119.trace_gold_collision_for_nontrivial_root"
+2026-12-04T10:00:54.3304887Z       ]
+2026-12-04T10:00:54.3305034Z     }
+2026-12-04T10:00:54.3305187Z   ],
+2026-12-04T10:00:54.3305339Z   "runtime": {
+2026-12-04T10:00:54.3305782Z     "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+2026-12-04T10:00:54.3306481Z     "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
+2026-12-04T10:00:54.3307165Z     "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+2026-12-04T10:00:54.3307595Z     "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+2026-12-04T10:00:54.3307916Z     "lean_toolchain": "leanprover/lean4:v4.33.1",
+2026-12-04T10:00:54.3308159Z     "packages": {
+2026-12-04T10:00:54.3308374Z       "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+2026-12-04T10:00:54.3308685Z       "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+2026-12-04T10:00:54.3309007Z       "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+2026-12-04T10:00:54.3309286Z       "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+2026-12-04T10:00:54.3309592Z       "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+2026-12-04T10:00:54.3309933Z       "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+2026-12-04T10:00:54.3310243Z       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-04T10:00:54.3310550Z       "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+2026-12-04T10:00:54.3310868Z       "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+2026-12-04T10:00:54.3311130Z     }
+2026-12-04T10:00:54.3311270Z   },
+2026-12-04T10:00:54.3311430Z   "limits": {
+2026-12-04T10:00:54.3311609Z     "cache_seconds": 1200,
+2026-12-04T10:00:54.3311811Z     "prerequisite_seconds": 300,
+2026-12-04T10:00:54.3312017Z     "helper_seconds": 300,
+2026-12-04T10:00:54.3312208Z     "guard_seconds": 90
+2026-12-04T10:00:54.3312382Z   },
+2026-12-04T10:00:54.3312534Z   "publication": {
+2026-12-04T10:00:54.3312721Z     "new_pull_request": false,
+2026-12-04T10:00:54.3312923Z     "publish_proof": false
+2026-12-04T10:00:54.3313100Z   },
+2026-12-04T10:00:54.3313257Z   "receipt_scope": {
+2026-12-04T10:00:54.3313445Z     "is_official_checker": false,
+2026-12-04T10:00:54.3313655Z     "root_theorem_proved": false,
+2026-12-04T10:00:54.3313911Z     "canonical_statement_contains_sorry": true,
+2026-12-04T10:00:54.3314182Z     "helper_guard_policy": [
+2026-12-04T10:00:54.3314403Z       "propext",
+2026-12-04T10:00:54.3314600Z       "Classical.choice",
+2026-12-04T10:00:54.3314813Z       "Quot.sound"
+2026-12-04T10:00:54.3315004Z     ],
+2026-12-04T10:00:54.3315680Z     "note": "Compile zero-hole helper modules and inspect their complete axiom dependencies; no OMA.solution and no root-acceptance claim."
+2026-12-04T10:00:54.3316255Z   },
+2026-12-04T10:00:54.3316432Z   "provenance": {
+2026-12-04T10:00:54.3316750Z     "unchanged_verifier_helper_blob": "19033486cf2d715770470fe9f608583333422ede",
+2026-12-04T10:00:54.3317243Z     "preflight_scan_patterns_from_lint_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+2026-12-04T10:00:54.3317658Z     "preflight_is_official_lint": false,
+2026-12-04T10:00:54.3318025Z     "previous_diagnostic_run": 47308501507,
+2026-12-04T10:00:54.3318909Z     "changes_from_previous": "Use clean radical root count to verify the codimension-two restriction and resulting trace collision. The single restricted-kernel coercion and the deprecated push_neg tactic were repaired."
+2026-12-04T10:00:54.3319715Z   }
+2026-12-04T10:00:54.3319892Z }
+2026-12-04T10:00:54.3319990Z 
+2026-12-04T10:00:54.3320093Z OMA_RESEARCH_RAW_END request.json
+2026-12-04T10:00:54.3320354Z OMA_RESEARCH_RAW_BEGIN result.json
+2026-12-04T10:00:54.3320591Z {
+2026-12-04T10:00:54.3320770Z   "axiom_reports": {
+2026-12-04T10:00:54.3321036Z     "MathFleet.W23.A401119.binary_nonzero_corners": [
+2026-12-04T10:00:54.3321329Z       "Classical.choice",
+2026-12-04T10:00:54.3321547Z       "Quot.sound",
+2026-12-04T10:00:54.3321745Z       "propext"
+2026-12-04T10:00:54.3321930Z     ],
+2026-12-04T10:00:54.3322179Z     "MathFleet.W23.A401119.canonical_fixed_frobenius_gcd": [
+2026-12-04T10:00:54.3322488Z       "Classical.choice",
+2026-12-04T10:00:54.3322699Z       "Quot.sound",
+2026-12-04T10:00:54.3322895Z       "propext"
+2026-12-04T10:00:54.3323074Z     ],
+2026-12-04T10:00:54.3323281Z     "MathFleet.W23.A401119.canonical_pow_full": [
+2026-12-04T10:00:54.3323551Z       "Classical.choice",
+2026-12-04T10:00:54.3323754Z       "Quot.sound",
+2026-12-04T10:00:54.3323938Z       "propext"
+2026-12-04T10:00:54.3324113Z     ],
+2026-12-04T10:00:54.3324358Z     "MathFleet.W23.A401119.dim_isotropic_restriction_bound": [
+2026-12-04T10:00:54.3324667Z       "Classical.choice",
+2026-12-04T10:00:54.3324878Z       "Quot.sound",
+2026-12-04T10:00:54.3325064Z       "propext"
+2026-12-04T10:00:54.3325236Z     ],
+2026-12-04T10:00:54.3325584Z     "MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice": [
+2026-12-04T10:00:54.3325928Z       "Classical.choice",
+2026-12-04T10:00:54.3326135Z       "Quot.sound",
+2026-12-04T10:00:54.3326326Z       "propext"
+2026-12-04T10:00:54.3326507Z     ],
+2026-12-04T10:00:54.3326798Z     "MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints": [
+2026-12-04T10:00:54.3327178Z       "Classical.choice",
+2026-12-04T10:00:54.3327384Z       "Quot.sound",
+2026-12-04T10:00:54.3327573Z       "propext"
+2026-12-04T10:00:54.3327758Z     ],
+2026-12-04T10:00:54.3327972Z     "MathFleet.W23.A401119.fixed_frobenius_ncard_le": [
+2026-12-04T10:00:54.3328255Z       "Classical.choice",
+2026-12-04T10:00:54.3328461Z       "Quot.sound",
+2026-12-04T10:00:54.3328646Z       "propext"
+2026-12-04T10:00:54.3328818Z     ],
+2026-12-04T10:00:54.3329027Z     "MathFleet.W23.A401119.fixed_power_root_count": [
+2026-12-04T10:00:54.3329316Z       "Classical.choice",
+2026-12-04T10:00:54.3329519Z       "Quot.sound",
+2026-12-04T10:00:54.3329702Z       "propext"
+2026-12-04T10:00:54.3329877Z     ],
+2026-12-04T10:00:54.3330096Z     "MathFleet.W23.A401119.gold_second_difference": [
+2026-12-04T10:00:54.3330382Z       "Classical.choice",
+2026-12-04T10:00:54.3330603Z       "Quot.sound",
+2026-12-04T10:00:54.3330793Z       "propext"
+2026-12-04T10:00:54.3330980Z     ],
+2026-12-04T10:00:54.3331216Z     "MathFleet.W23.A401119.nonzero_fixed_power_iff": [
+2026-12-04T10:00:54.3331496Z       "Classical.choice",
+2026-12-04T10:00:54.3331698Z       "Quot.sound",
+2026-12-04T10:00:54.3331884Z       "propext"
+2026-12-04T10:00:54.3332060Z     ],
+2026-12-04T10:00:54.3332298Z     "MathFleet.W23.A401119.polar_coefficient_zero_fixed": [
+2026-12-04T10:00:54.3332600Z       "Classical.choice",
+2026-12-04T10:00:54.3332800Z       "Quot.sound",
+2026-12-04T10:00:54.3332986Z       "propext"
+2026-12-04T10:00:54.3333162Z     ],
+2026-12-04T10:00:54.3333399Z     "MathFleet.W23.A401119.polar_coefficient_zero_ncard_le": [
+2026-12-04T10:00:54.3333709Z       "Classical.choice",
+2026-12-04T10:00:54.3333906Z       "Quot.sound",
+2026-12-04T10:00:54.3334086Z       "propext"
+2026-12-04T10:00:54.3334260Z     ],
+2026-12-04T10:00:54.3334491Z     "MathFleet.W23.A401119.trace_quadratic_slice_has_zero": [
+2026-12-04T10:00:54.3334793Z       "Classical.choice",
+2026-12-04T10:00:54.3335097Z       "Quot.sound",
+2026-12-04T10:00:54.3335281Z       "propext"
+2026-12-04T10:00:54.3335741Z     ],
+2026-12-04T10:00:54.3335995Z     "MathFleet.W23.A401119.trace_reciprocal_gold_collision": [
+2026-12-04T10:00:54.3336294Z       "Classical.choice",
+2026-12-04T10:00:54.3336499Z       "Quot.sound",
+2026-12-04T10:00:54.3336684Z       "propext"
+2026-12-04T10:00:54.3336862Z     ]
+2026-12-04T10:00:54.3337025Z   },
+2026-12-04T10:00:54.3337295Z   "canonical_prerequisite_is_unproved_statement": true,
+2026-12-04T10:00:54.3337605Z   "canonical_prerequisite_warnings": [
+2026-12-04T10:00:54.3337852Z     {
+2026-12-04T10:00:54.3338027Z       "caption": "",
+2026-12-04T10:00:54.3338249Z       "data": "declaration uses `sorry`",
+2026-12-04T10:00:54.3338493Z       "endPos": {
+2026-12-04T10:00:54.3338686Z         "column": 12,
+2026-12-04T10:00:54.3338884Z         "line": 33
+2026-12-04T10:00:54.3339062Z       },
+2026-12-04T10:00:54.3339279Z       "fileName": "OMAStatements/S_oeis_a401119.lean",
+2026-12-04T10:00:54.3339557Z       "isSilent": false,
+2026-12-04T10:00:54.3339771Z       "keepFullRange": false,
+2026-12-04T10:00:54.3339996Z       "kind": "hasSorry",
+2026-12-04T10:00:54.3340199Z       "pos": {
+2026-12-04T10:00:54.3340391Z         "column": 8,
+2026-12-04T10:00:54.3340582Z         "line": 33
+2026-12-04T10:00:54.3340760Z       },
+2026-12-04T10:00:54.3340937Z       "severity": "warning"
+2026-12-04T10:00:54.3341007Z     }
+2026-12-04T10:00:54.3341082Z   ],
+2026-12-04T10:00:54.3341226Z   "checker_commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
+2026-12-04T10:00:54.3341385Z   "evidence_commit": "f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8",
+2026-12-04T10:00:54.3341487Z   "expected_guard_declarations": [
+2026-12-04T10:00:54.3341596Z     "MathFleet.W23.A401119.canonical_pow_full",
+2026-12-04T10:00:54.3341721Z     "MathFleet.W23.A401119.nonzero_fixed_power_iff",
+2026-12-04T10:00:54.3341853Z     "MathFleet.W23.A401119.canonical_fixed_frobenius_gcd",
+2026-12-04T10:00:54.3341971Z     "MathFleet.W23.A401119.fixed_power_root_count",
+2026-12-04T10:00:54.3342090Z     "MathFleet.W23.A401119.fixed_frobenius_ncard_le",
+2026-12-04T10:00:54.3342227Z     "MathFleet.W23.A401119.polar_coefficient_zero_fixed",
+2026-12-04T10:00:54.3342367Z     "MathFleet.W23.A401119.polar_coefficient_zero_ncard_le",
+2026-12-04T10:00:54.3342500Z     "MathFleet.W23.A401119.dim_isotropic_restriction_bound",
+2026-12-04T10:00:54.3342651Z     "MathFleet.W23.A401119.exists_nonzero_polar_on_large_slice",
+2026-12-04T10:00:54.3342830Z     "MathFleet.W23.A401119.exists_nonzero_polar_on_two_linear_constraints",
+2026-12-04T10:00:54.3342951Z     "MathFleet.W23.A401119.gold_second_difference",
+2026-12-04T10:00:54.3343066Z     "MathFleet.W23.A401119.binary_nonzero_corners",
+2026-12-04T10:00:54.3343204Z     "MathFleet.W23.A401119.trace_quadratic_slice_has_zero",
+2026-12-04T10:00:54.3343343Z     "MathFleet.W23.A401119.trace_reciprocal_gold_collision",
+2026-12-04T10:00:54.3343464Z     "MathFleet.W23.A401119.simultaneous_binary_one",
+2026-12-04T10:00:54.3343606Z     "MathFleet.W23.A401119.binary_trace_frobenius_invariant",
+2026-12-04T10:00:54.3343724Z     "MathFleet.W23.A401119.polarCoeffLinear",
+2026-12-04T10:00:54.3343835Z     "MathFleet.W23.A401119.goldPolarTrace",
+2026-12-04T10:00:54.3343947Z     "MathFleet.W23.A401119.goldPolarTrace_eval",
+2026-12-04T10:00:54.3344088Z     "MathFleet.W23.A401119.goldPolarTrace_radical_dim_le",
+2026-12-04T10:00:54.3344262Z     "MathFleet.W23.A401119.trace_gold_collision_for_nontrivial_root"
+2026-12-04T10:00:54.3344330Z   ],
+2026-12-04T10:00:54.3344476Z   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-04T10:00:54.3344563Z   "github_run_attempt": "1",
+2026-12-04T10:00:54.3344657Z   "github_run_id": "47311131186",
+2026-12-04T10:00:54.3344788Z   "github_sha": "f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8",
+2026-12-04T10:00:54.3345051Z   "guard_source_sha256": "32cc41baa8e2faa6db87fe9918a5b2f28e6352928d15ed9ebc6a22877e639633",
+2026-12-04T10:00:54.3345151Z   "helper_diagnostic_passed": false,
+2026-12-04T10:00:54.3345225Z   "helpers": [
+2026-12-04T10:00:54.3345369Z     {
+2026-12-04T10:00:54.3345559Z       "clean": true,
+2026-12-04T10:00:54.3345715Z       "exit_code": 0,
+2026-12-04T10:00:54.3345795Z       "messages": [],
+2026-12-04T10:00:54.3345937Z       "module": "FleetResearch.W23.A401119.PolarRadical",
+2026-12-04T10:00:54.3346158Z       "olean_sha256": "41a8c4ac8d310023e5881aa910bfe8bedbcfb7fa7780ca8635017f375aa2e3f0",
+2026-12-04T10:00:54.3346246Z       "output_present": true,
+2026-12-04T10:00:54.3346411Z       "source_git_blob": "8eccbaed6d94b21e1f9dddc657e332eed1c0ea9b",
+2026-12-04T10:00:54.3346624Z       "source_sha256": "f824423027eb258e48dae02cb1309366d48adfaac9c701b4c0160ae6ca2419ea",
+2026-12-04T10:00:54.3346715Z       "stderr_empty": true
+2026-12-04T10:00:54.3346784Z     },
+2026-12-04T10:00:54.3346862Z     {
+2026-12-04T10:00:54.3346938Z       "clean": true,
+2026-12-04T10:00:54.3347019Z       "exit_code": 0,
+2026-12-04T10:00:54.3347104Z       "messages": [],
+2026-12-04T10:00:54.3347253Z       "module": "FleetResearch.W23.A401119.PolarDimension",
+2026-12-04T10:00:54.3347474Z       "olean_sha256": "c952518ddb0e21099e303f135ddb86c694576ff8c76878bfaf162db407b3116d",
+2026-12-04T10:00:54.3347559Z       "output_present": true,
+2026-12-04T10:00:54.3347712Z       "source_git_blob": "9d3248d7cf49f0b0a6fba1eb81c53d7f0976ab38",
+2026-12-04T10:00:54.3347921Z       "source_sha256": "cd8709767743a728b7d292c769cf4fc4c0fd5788da07b3ac551fe1494d5286b5",
+2026-12-04T10:00:54.3348011Z       "stderr_empty": true
+2026-12-04T10:00:54.3348088Z     },
+2026-12-04T10:00:54.3348158Z     {
+2026-12-04T10:00:54.3348242Z       "clean": true,
+2026-12-04T10:00:54.3348316Z       "exit_code": 0,
+2026-12-04T10:00:54.3348397Z       "messages": [],
+2026-12-04T10:00:54.3348526Z       "module": "FleetResearch.W23.A401119.QuadraticTrace",
+2026-12-04T10:00:54.3348740Z       "olean_sha256": "3ae7ce793befc29d319d1d100c1d9847cbcb8b41a3f3d615e0958642c99d4017",
+2026-12-04T10:00:54.3348830Z       "output_present": true,
+2026-12-04T10:00:54.3348977Z       "source_git_blob": "d59bd0efebd09cac0870894fcaad66e342f53103",
+2026-12-04T10:00:54.3349195Z       "source_sha256": "7c09e81d058673ec30d0be6678f02705faa0f916f10635957b22da3581f2f7d4",
+2026-12-04T10:00:54.3349278Z       "stderr_empty": true
+2026-12-04T10:00:54.3349355Z     },
+2026-12-04T10:00:54.3349424Z     {
+2026-12-04T10:00:54.3349507Z       "clean": false,
+2026-12-04T10:00:54.3349579Z       "exit_code": 1,
+2026-12-04T10:00:54.3349660Z       "messages": [
+2026-12-04T10:00:54.3349739Z         {
+2026-12-04T10:00:54.3349819Z           "caption": "",
+2026-12-04T10:00:54.3350483Z           "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e80, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e80, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+2026-12-04T10:00:54.3350559Z           "endPos": {
+2026-12-04T10:00:54.3350644Z             "column": 68,
+2026-12-04T10:00:54.3350719Z             "line": 11
+2026-12-04T10:00:54.3350798Z           },
+2026-12-04T10:00:54.3350963Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3351048Z           "isSilent": false,
+2026-12-04T10:00:54.3351142Z           "keepFullRange": false,
+2026-12-04T10:00:54.3351227Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3351310Z           "pos": {
+2026-12-04T10:00:54.3351388Z             "column": 62,
+2026-12-04T10:00:54.3351470Z             "line": 11
+2026-12-04T10:00:54.3351539Z           },
+2026-12-04T10:00:54.3351635Z           "severity": "error"
+2026-12-04T10:00:54.3351711Z         },
+2026-12-04T10:00:54.3351780Z         {
+2026-12-04T10:00:54.3351867Z           "caption": "",
+2026-12-04T10:00:54.3352491Z           "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e81, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e81, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+2026-12-04T10:00:54.3352574Z           "endPos": {
+2026-12-04T10:00:54.3352649Z             "column": 68,
+2026-12-04T10:00:54.3352820Z             "line": 11
+2026-12-04T10:00:54.3352894Z           },
+2026-12-04T10:00:54.3353099Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3353190Z           "isSilent": false,
+2026-12-04T10:00:54.3353275Z           "keepFullRange": false,
+2026-12-04T10:00:54.3353364Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3353436Z           "pos": {
+2026-12-04T10:00:54.3353518Z             "column": 62,
+2026-12-04T10:00:54.3353594Z             "line": 11
+2026-12-04T10:00:54.3353661Z           },
+2026-12-04T10:00:54.3353748Z           "severity": "error"
+2026-12-04T10:00:54.3353816Z         },
+2026-12-04T10:00:54.3353891Z         {
+2026-12-04T10:00:54.3353967Z           "caption": "",
+2026-12-04T10:00:54.3354591Z           "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e80, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e80, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+2026-12-04T10:00:54.3354675Z           "endPos": {
+2026-12-04T10:00:54.3354752Z             "column": 51,
+2026-12-04T10:00:54.3354830Z             "line": 24
+2026-12-04T10:00:54.3354897Z           },
+2026-12-04T10:00:54.3355051Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3355129Z           "isSilent": false,
+2026-12-04T10:00:54.3355219Z           "keepFullRange": false,
+2026-12-04T10:00:54.3355300Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3355378Z           "pos": {
+2026-12-04T10:00:54.3355625Z             "column": 45,
+2026-12-04T10:00:54.3355773Z             "line": 24
+2026-12-04T10:00:54.3355865Z           },
+2026-12-04T10:00:54.3355947Z           "severity": "error"
+2026-12-04T10:00:54.3356023Z         },
+2026-12-04T10:00:54.3356092Z         {
+2026-12-04T10:00:54.3356179Z           "caption": "",
+2026-12-04T10:00:54.3356764Z           "data": "failed to synthesize\n  Decidable ((fun i => i) \u27e81, \u22ef\u27e9 = 0 \u2228 (fun i => i) \u27e81, \u22ef\u27e9 = 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+2026-12-04T10:00:54.3356850Z           "endPos": {
+2026-12-04T10:00:54.3356934Z             "column": 51,
+2026-12-04T10:00:54.3357007Z             "line": 24
+2026-12-04T10:00:54.3357083Z           },
+2026-12-04T10:00:54.3357227Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3357316Z           "isSilent": false,
+2026-12-04T10:00:54.3357401Z           "keepFullRange": false,
+2026-12-04T10:00:54.3357491Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3357570Z           "pos": {
+2026-12-04T10:00:54.3357646Z             "column": 45,
+2026-12-04T10:00:54.3357729Z             "line": 24
+2026-12-04T10:00:54.3357797Z           },
+2026-12-04T10:00:54.3357882Z           "severity": "error"
+2026-12-04T10:00:54.3357952Z         },
+2026-12-04T10:00:54.3358028Z         {
+2026-12-04T10:00:54.3358106Z           "caption": "",
+2026-12-04T10:00:54.3358969Z           "data": "Type mismatch\n  (Algebra.traceForm (ZMod 2) (GaloisField 2 m)).comp (polarCoeffLinear m j)\nhas type\n  (GaloisField 2 m \u2192\u2097[ZMod 2] GaloisField 2 m) \u2192 LinearMap.BilinForm (ZMod 2) (GaloisField 2 m)\nbut is expected to have type\n  GaloisField 2 m \u2192\u2097[ZMod 2] Module.Dual (ZMod 2) (GaloisField 2 m)",
+2026-12-04T10:00:54.3359045Z           "endPos": {
+2026-12-04T10:00:54.3359112Z             "column": 76,
+2026-12-04T10:00:54.3359183Z             "line": 41
+2026-12-04T10:00:54.3359244Z           },
+2026-12-04T10:00:54.3359385Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3359463Z           "isSilent": false,
+2026-12-04T10:00:54.3359536Z           "keepFullRange": false,
+2026-12-04T10:00:54.3359614Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3359678Z           "pos": {
+2026-12-04T10:00:54.3359751Z             "column": 2,
+2026-12-04T10:00:54.3359816Z             "line": 41
+2026-12-04T10:00:54.3359945Z           },
+2026-12-04T10:00:54.3360016Z           "severity": "error"
+2026-12-04T10:00:54.3360135Z         },
+2026-12-04T10:00:54.3360205Z         {
+2026-12-04T10:00:54.3360274Z           "caption": "",
+2026-12-04T10:00:54.3360797Z           "data": "'change' tactic failed, pattern\n  T ((u ^ 2 ^ j + u ^ 2 ^ (m - j)) * v) = ?m.119\nis not definitionally equal to target\n  ((goldPolarTrace m j) u) v = (Algebra.trace (ZMod 2) (GaloisField 2 m)) (u ^ 2 ^ j * v + v ^ 2 ^ j * u)",
+2026-12-04T10:00:54.3360863Z           "endPos": {
+2026-12-04T10:00:54.3360937Z             "column": 40,
+2026-12-04T10:00:54.3361003Z             "line": 47
+2026-12-04T10:00:54.3361072Z           },
+2026-12-04T10:00:54.3361213Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3361283Z           "isSilent": false,
+2026-12-04T10:00:54.3361365Z           "keepFullRange": false,
+2026-12-04T10:00:54.3361439Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3361510Z           "pos": {
+2026-12-04T10:00:54.3361581Z             "column": 2,
+2026-12-04T10:00:54.3361655Z             "line": 47
+2026-12-04T10:00:54.3361717Z           },
+2026-12-04T10:00:54.3361796Z           "severity": "error"
+2026-12-04T10:00:54.3361864Z         },
+2026-12-04T10:00:54.3361925Z         {
+2026-12-04T10:00:54.3362000Z           "caption": "",
+2026-12-04T10:00:54.3362368Z           "data": "Type mismatch\n  DFunLike.congr_fun hh (b / a)\nhas type\n  (B u) (b / a) = 0 (b / a)\nbut is expected to have type\n  (Algebra.trace (ZMod 2) K) (a * (b / a)) = 0",
+2026-12-04T10:00:54.3362444Z           "endPos": {
+2026-12-04T10:00:54.3362511Z             "column": 83,
+2026-12-04T10:00:54.3362582Z             "line": 65
+2026-12-04T10:00:54.3362649Z           },
+2026-12-04T10:00:54.3362779Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3362853Z           "isSilent": false,
+2026-12-04T10:00:54.3362928Z           "keepFullRange": false,
+2026-12-04T10:00:54.3363006Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3363073Z           "pos": {
+2026-12-04T10:00:54.3363150Z             "column": 56,
+2026-12-04T10:00:54.3363214Z             "line": 65
+2026-12-04T10:00:54.3363281Z           },
+2026-12-04T10:00:54.3363356Z           "severity": "error"
+2026-12-04T10:00:54.3363419Z         },
+2026-12-04T10:00:54.3363484Z         {
+2026-12-04T10:00:54.3363552Z           "caption": "",
+2026-12-04T10:00:54.3363672Z           "data": "`field_simp` made no progress on the goal",
+2026-12-04T10:00:54.3363738Z           "endPos": {
+2026-12-04T10:00:54.3363811Z             "column": 40,
+2026-12-04T10:00:54.3363875Z             "line": 66
+2026-12-04T10:00:54.3363941Z           },
+2026-12-04T10:00:54.3364078Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3364148Z           "isSilent": false,
+2026-12-04T10:00:54.3364229Z           "keepFullRange": false,
+2026-12-04T10:00:54.3364302Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3364372Z           "pos": {
+2026-12-04T10:00:54.3364441Z             "column": 30,
+2026-12-04T10:00:54.3364515Z             "line": 66
+2026-12-04T10:00:54.3364575Z           },
+2026-12-04T10:00:54.3364651Z           "severity": "error"
+2026-12-04T10:00:54.3364720Z         },
+2026-12-04T10:00:54.3364782Z         {
+2026-12-04T10:00:54.3364858Z           "caption": "",
+2026-12-04T10:00:54.3365376Z           "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 0\n  b \u2265 0\n  a \u2265 1\n  a - b \u2265 0\n  a - c \u2265 5\nwhere\n a := \u2191m\n b := \u2191j\n c := \u2191(m.gcd (j + j))",
+2026-12-04T10:00:54.3365533Z           "endPos": {
+2026-12-04T10:00:54.3365612Z             "column": 26,
+2026-12-04T10:00:54.3365683Z             "line": 85
+2026-12-04T10:00:54.3365750Z           },
+2026-12-04T10:00:54.3365880Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3365955Z           "isSilent": false,
+2026-12-04T10:00:54.3366087Z           "keepFullRange": false,
+2026-12-04T10:00:54.3366165Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3366276Z           "pos": {
+2026-12-04T10:00:54.3366355Z             "column": 21,
+2026-12-04T10:00:54.3366426Z             "line": 85
+2026-12-04T10:00:54.3366490Z           },
+2026-12-04T10:00:54.3366567Z           "severity": "error"
+2026-12-04T10:00:54.3366629Z         },
+2026-12-04T10:00:54.3366695Z         {
+2026-12-04T10:00:54.3366762Z           "caption": "",
+2026-12-04T10:00:54.3367220Z           "data": "Type mismatch\n  hgap\nhas type\n  m.gcd (j + j) + 4 < m\nbut is expected to have type\n  (Module.finrank (ZMod 2) K).gcd (j + j) + 4 < Module.finrank (ZMod 2) (GaloisField 2 (Module.finrank (ZMod 2) K))",
+2026-12-04T10:00:54.3367286Z           "endPos": {
+2026-12-04T10:00:54.3367358Z             "column": 54,
+2026-12-04T10:00:54.3367428Z             "line": 97
+2026-12-04T10:00:54.3367489Z           },
+2026-12-04T10:00:54.3367624Z           "fileName": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3367697Z           "isSilent": false,
+2026-12-04T10:00:54.3367779Z           "keepFullRange": false,
+2026-12-04T10:00:54.3367858Z           "kind": "[anonymous]",
+2026-12-04T10:00:54.3367930Z           "pos": {
+2026-12-04T10:00:54.3368003Z             "column": 50,
+2026-12-04T10:00:54.3368067Z             "line": 97
+2026-12-04T10:00:54.3368133Z           },
+2026-12-04T10:00:54.3368203Z           "severity": "error"
+2026-12-04T10:00:54.3368272Z         }
+2026-12-04T10:00:54.3368336Z       ],
+2026-12-04T10:00:54.3368465Z       "module": "FleetResearch.W23.A401119.PolarSynthesis",
+2026-12-04T10:00:54.3368541Z       "output_present": false,
+2026-12-04T10:00:54.3368680Z       "source_git_blob": "f5796b772d40d35e3986bf6f5fff546f8c3a356c",
+2026-12-04T10:00:54.3368875Z       "source_sha256": "36e4f56205c8988208d9a71cc12cb67c89668754f1ee0235151e2cc52ce0021c",
+2026-12-04T10:00:54.3368949Z       "stderr_empty": true
+2026-12-04T10:00:54.3369018Z     }
+2026-12-04T10:00:54.3369078Z   ],
+2026-12-04T10:00:54.3369162Z   "official_checked": false,
+2026-12-04T10:00:54.3369348Z   "request_sha256": "823c99b29e297890f5f9267af8c28d48be7974c18861df303265c6a80804be39",
+2026-12-04T10:00:54.3369433Z   "root_theorem_proved": false,
+2026-12-04T10:00:54.3369508Z   "schema_version": 1,
+2026-12-04T10:00:54.3369598Z   "scope": "research_helper_diagnostics",
+2026-12-04T10:00:54.3369802Z   "statement_sha256": "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737",
+2026-12-04T10:00:54.3369885Z   "status": "helper_compile_failed",
+2026-12-04T10:00:54.3369969Z   "target_id": "oeis-a401119",
+2026-12-04T10:00:54.3370043Z   "upstream_changed": false
+2026-12-04T10:00:54.3370114Z }
+2026-12-04T10:00:54.3370120Z 
+2026-12-04T10:00:54.3370198Z OMA_RESEARCH_RAW_END result.json
+2026-12-04T10:00:54.3370296Z OMA_RESEARCH_RAW_BEGIN runtime-after.json
+2026-12-04T10:00:54.3370362Z {
+2026-12-04T10:00:54.3370485Z   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-04T10:00:54.3370701Z   "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+2026-12-04T10:00:54.3370774Z   "packages": {
+2026-12-04T10:00:54.3370882Z     "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+2026-12-04T10:00:54.3371021Z     "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+2026-12-04T10:00:54.3371129Z     "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+2026-12-04T10:00:54.3371243Z     "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+2026-12-04T10:00:54.3371356Z     "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+2026-12-04T10:00:54.3371481Z     "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+2026-12-04T10:00:54.3371593Z     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-04T10:00:54.3371716Z     "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+2026-12-04T10:00:54.3371838Z     "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+2026-12-04T10:00:54.3371906Z   }
+2026-12-04T10:00:54.3371974Z }
+2026-12-04T10:00:54.3371978Z 
+2026-12-04T10:00:54.3372111Z OMA_RESEARCH_RAW_END runtime-after.json
+2026-12-04T10:00:54.3372252Z OMA_RESEARCH_RAW_BEGIN runtime-before.json
+2026-12-04T10:00:54.3372314Z {
+2026-12-04T10:00:54.3372442Z   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-04T10:00:54.3372647Z   "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+2026-12-04T10:00:54.3372721Z   "packages": {
+2026-12-04T10:00:54.3372826Z     "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+2026-12-04T10:00:54.3372965Z     "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+2026-12-04T10:00:54.3373073Z     "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+2026-12-04T10:00:54.3373180Z     "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+2026-12-04T10:00:54.3373296Z     "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+2026-12-04T10:00:54.3373413Z     "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+2026-12-04T10:00:54.3373532Z     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-04T10:00:54.3373656Z     "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+2026-12-04T10:00:54.3373779Z     "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+2026-12-04T10:00:54.3373850Z   }
+2026-12-04T10:00:54.3373911Z }
+2026-12-04T10:00:54.3373914Z 
+2026-12-04T10:00:54.3374011Z OMA_RESEARCH_RAW_END runtime-before.json
+2026-12-04T10:00:54.3374103Z OMA_RESEARCH_RAW_BEGIN sources-before.json
+2026-12-04T10:00:54.3374172Z [
+2026-12-04T10:00:54.3374240Z   {
+2026-12-04T10:00:54.3374307Z     "bytes": 3290,
+2026-12-04T10:00:54.3374433Z     "git_blob": "8eccbaed6d94b21e1f9dddc657e332eed1c0ea9b",
+2026-12-04T10:00:54.3374566Z     "path": "inputs/FleetResearch/W23/A401119/PolarRadical.lean",
+2026-12-04T10:00:54.3374742Z     "sha256": "f824423027eb258e48dae02cb1309366d48adfaac9c701b4c0160ae6ca2419ea"
+2026-12-04T10:00:54.3374805Z   },
+2026-12-04T10:00:54.3374872Z   {
+2026-12-04T10:00:54.3374938Z     "bytes": 2353,
+2026-12-04T10:00:54.3375060Z     "git_blob": "9d3248d7cf49f0b0a6fba1eb81c53d7f0976ab38",
+2026-12-04T10:00:54.3375205Z     "path": "inputs/FleetResearch/W23/A401119/PolarDimension.lean",
+2026-12-04T10:00:54.3375372Z     "sha256": "cd8709767743a728b7d292c769cf4fc4c0fd5788da07b3ac551fe1494d5286b5"
+2026-12-04T10:00:54.3375518Z   },
+2026-12-04T10:00:54.3375585Z   {
+2026-12-04T10:00:54.3375662Z     "bytes": 2671,
+2026-12-04T10:00:54.3375777Z     "git_blob": "d59bd0efebd09cac0870894fcaad66e342f53103",
+2026-12-04T10:00:54.3375919Z     "path": "inputs/FleetResearch/W23/A401119/QuadraticTrace.lean",
+2026-12-04T10:00:54.3376085Z     "sha256": "7c09e81d058673ec30d0be6678f02705faa0f916f10635957b22da3581f2f7d4"
+2026-12-04T10:00:54.3376145Z   },
+2026-12-04T10:00:54.3376214Z   {
+2026-12-04T10:00:54.3376280Z     "bytes": 4772,
+2026-12-04T10:00:54.3376394Z     "git_blob": "f5796b772d40d35e3986bf6f5fff546f8c3a356c",
+2026-12-04T10:00:54.3376525Z     "path": "inputs/FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3376695Z     "sha256": "36e4f56205c8988208d9a71cc12cb67c89668754f1ee0235151e2cc52ce0021c"
+2026-12-04T10:00:54.3376768Z   }
+2026-12-04T10:00:54.3376831Z ]
+2026-12-04T10:00:54.3376837Z 
+2026-12-04T10:00:54.3376937Z OMA_RESEARCH_RAW_END sources-before.json
+2026-12-04T10:00:54.3377046Z OMA_RESEARCH_RAW_BEGIN staged-sources-after.json
+2026-12-04T10:00:54.3377120Z [
+2026-12-04T10:00:54.3377181Z   {
+2026-12-04T10:00:54.3377252Z     "bytes": 1603,
+2026-12-04T10:00:54.3377358Z     "git_blob": "31bd532a378d07d1900cf213d0fac125832db78f",
+2026-12-04T10:00:54.3377463Z     "path": "OMAStatements/S_oeis_a401119.lean",
+2026-12-04T10:00:54.3377638Z     "sha256": "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737"
+2026-12-04T10:00:54.3377698Z   },
+2026-12-04T10:00:54.3377764Z   {
+2026-12-04T10:00:54.3377830Z     "bytes": 3290,
+2026-12-04T10:00:54.3377948Z     "git_blob": "8eccbaed6d94b21e1f9dddc657e332eed1c0ea9b",
+2026-12-04T10:00:54.3378061Z     "path": "FleetResearch/W23/A401119/PolarRadical.lean",
+2026-12-04T10:00:54.3378231Z     "sha256": "f824423027eb258e48dae02cb1309366d48adfaac9c701b4c0160ae6ca2419ea"
+2026-12-04T10:00:54.3378352Z   },
+2026-12-04T10:00:54.3378412Z   {
+2026-12-04T10:00:54.3378541Z     "bytes": 2353,
+2026-12-04T10:00:54.3378654Z     "git_blob": "9d3248d7cf49f0b0a6fba1eb81c53d7f0976ab38",
+2026-12-04T10:00:54.3378774Z     "path": "FleetResearch/W23/A401119/PolarDimension.lean",
+2026-12-04T10:00:54.3378933Z     "sha256": "cd8709767743a728b7d292c769cf4fc4c0fd5788da07b3ac551fe1494d5286b5"
+2026-12-04T10:00:54.3379003Z   },
+2026-12-04T10:00:54.3379064Z   {
+2026-12-04T10:00:54.3379137Z     "bytes": 2671,
+2026-12-04T10:00:54.3379252Z     "git_blob": "d59bd0efebd09cac0870894fcaad66e342f53103",
+2026-12-04T10:00:54.3379364Z     "path": "FleetResearch/W23/A401119/QuadraticTrace.lean",
+2026-12-04T10:00:54.3379527Z     "sha256": "7c09e81d058673ec30d0be6678f02705faa0f916f10635957b22da3581f2f7d4"
+2026-12-04T10:00:54.3379588Z   },
+2026-12-04T10:00:54.3379656Z   {
+2026-12-04T10:00:54.3379719Z     "bytes": 4772,
+2026-12-04T10:00:54.3379830Z     "git_blob": "f5796b772d40d35e3986bf6f5fff546f8c3a356c",
+2026-12-04T10:00:54.3379956Z     "path": "FleetResearch/W23/A401119/PolarSynthesis.lean",
+2026-12-04T10:00:54.3380110Z     "sha256": "36e4f56205c8988208d9a71cc12cb67c89668754f1ee0235151e2cc52ce0021c"
+2026-12-04T10:00:54.3380176Z   }
+2026-12-04T10:00:54.3380237Z ]
+2026-12-04T10:00:54.3380241Z 
+2026-12-04T10:00:54.3380350Z OMA_RESEARCH_RAW_END staged-sources-after.json
+2026-12-04T10:00:54.3434072Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T10:00:54.3434160Z with:
+2026-12-04T10:00:54.3434353Z   name: w23-research-diagnostic-f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8-1
+2026-12-04T10:00:54.3434434Z   path: results/
+2026-12-04T10:00:54.3434516Z   if-no-files-found: error
+2026-12-04T10:00:54.3434598Z   retention-days: 30
+2026-12-04T10:00:54.3434679Z   compression-level: 6
+2026-12-04T10:00:54.3434749Z   overwrite: false
+2026-12-04T10:00:54.3434838Z   include-hidden-files: false
+2026-12-04T10:00:54.3434906Z ##[endgroup]
+2026-12-04T10:00:54.4932259Z (node:3328) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T10:00:54.4932456Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T10:00:54.5045660Z With the provided path, there will be 60 files uploaded
+2026-12-04T10:00:54.5050133Z Artifact name is valid!
+2026-12-04T10:00:54.5050635Z Root directory input is valid!
+2026-12-04T10:00:54.8096382Z Beginning upload of artifact content to blob storage
+2026-12-04T10:00:54.8686927Z (node:3328) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T10:00:55.0726316Z Uploaded bytes 51716
+2026-12-04T10:00:55.1152802Z Finished uploading artifact content to blob storage!
+2026-12-04T10:00:55.1153617Z SHA256 digest of uploaded artifact zip is 2cbd8132e7d84ff583e2e23d6a2f8f54aaad43075cef4a8274c88e2249ee3b0d
+2026-12-04T10:00:55.1154680Z Finalizing artifact upload
+2026-12-04T10:00:55.4987625Z Artifact w23-research-diagnostic-f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8-1.zip successfully finalized. Artifact ID 15828623113
+2026-12-04T10:00:55.4988786Z Artifact w23-research-diagnostic-f4539fbfe63ae2d7898e2ef551966b98f5bb4ad8-1 has been successfully uploaded! Final size is 51716 bytes. Artifact ID is 15828623113
+2026-12-04T10:00:55.4993670Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47311131186/artifacts/15828623113
+2026-12-04T10:00:55.5157781Z Post job cleanup.
+2026-12-04T10:00:55.5868151Z [command]/usr/bin/git version
+2026-12-04T10:00:55.5898814Z git version 2.56.1
+2026-12-04T10:00:55.5928705Z Temporarily overriding HOME='/home/runner/work/_temp/4ca7e8d0-6ab8-47d6-9b98-bf7493ffcf7e' before making global git config changes
+2026-12-04T10:00:55.5929656Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T10:00:55.5932660Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T10:00:55.5962772Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T10:00:55.5989806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T10:00:55.6168120Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T10:00:55.6194207Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T10:00:55.6366143Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T10:00:55.6391447Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T10:00:55.6671966Z Post job cleanup.
+2026-12-04T10:00:55.7469294Z [command]/usr/bin/git version
+2026-12-04T10:00:55.7503004Z git version 2.56.1
+2026-12-04T10:00:55.7532110Z Temporarily overriding HOME='/home/runner/work/_temp/de66db13-3743-4dd9-86a9-e081354cec4e' before making global git config changes
+2026-12-04T10:00:55.7533339Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T10:00:55.7535941Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/checker
+2026-12-04T10:00:55.7565835Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T10:00:55.7597725Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T10:00:55.7867564Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T10:00:55.7893492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T10:00:55.8160359Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T10:00:55.8187167Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T10:00:55.8603980Z Post job cleanup.
+2026-12-04T10:00:55.9331242Z [command]/usr/bin/git version
+2026-12-04T10:00:55.9362516Z git version 2.56.1
+2026-12-04T10:00:55.9392750Z Temporarily overriding HOME='/home/runner/work/_temp/8b4a6c23-ee1a-4650-91f9-4bd3fdd843d2' before making global git config changes
+2026-12-04T10:00:55.9393838Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T10:00:55.9397567Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T10:00:55.9427079Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T10:00:55.9453057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T10:00:55.9622129Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T10:00:55.9646951Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T10:00:55.9814198Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T10:00:55.9867965Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T10:00:56.0138201Z Cleaning up orphan processes
+2026-12-04T10:00:56.0404399Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

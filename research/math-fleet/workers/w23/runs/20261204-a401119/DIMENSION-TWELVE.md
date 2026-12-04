@@ -1,0 +1,7 @@
+# OEIS A401119: a(12) = 3
+
+Lean 4.33.1 checked `MathFleet.W23.A401119.dimension_twelve_exact` against the pinned canonical field, exponent and orbit definitions. The three orbits have least representatives 73, 731 and 2047. Of the 1,728 units modulo 4,095, subfield restrictions eliminate 1,296; 36 belong to those three orbits; the other 396 reduce to 17 cases under Frobenius and inversion. Nine cases are excluded by odd-degree descent and eight by six distinct inputs with a common derivative output. Finite field identities and every exceptional case were checked by Lean.
+
+[Actions run 47311505951](https://github.com/tharunekam/math-work/actions/runs/47311505951), head `cd07118f8b741d0ecd04e4cee3bb6ce3f9c057bf`, job 144969083904. All four modules compiled with exit 0 and no messages. All 158 declaration guards passed. The exact dimension theorem depends only on Classical.choice, Quot.sound and propext. Full commands, source and checker revisions, stdout and status are in receipts/diagnostic42-{raw.json,full.log}; see also receipts/N12-CHECKED-RECEIPT.json. This proves the n=12 instance, not the universally quantified upstream problem.
+
+Run 47311974753 also proves a(4)=1 and restriction to the Frobenius orbit of -1 modulo 15 in every dimension divisible by four. All 91 guards passed. Across the indexed diagnostics 429 distinct declarations have clean guards. Neither finite theorem closes the general upper bounds. Source drafts in formal/ do not acquire verification status until a receipt explicitly guards them.

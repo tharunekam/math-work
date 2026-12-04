@@ -2,7 +2,7 @@
   "worker": "w23",
   "worker_branch": "research/math-fleet/w23",
   "run_id": "w23-20261204t0615z-autonomous",
-  "updated_at": "2026-12-04T09:47:34Z",
+  "updated_at": "2026-12-04T10:10:29Z",
   "status": "IN_PROGRESS",
   "target": "oeis-a401119",
   "role": "lefttosolve",
@@ -240,7 +240,7 @@
       "root_theorem_proved": false
     },
     "dimension12": {
-      "status": "finite proof construction in progress",
+      "status": "KERNEL_VERIFIED (finite instance)",
       "positive_orbit_representatives": [
         73,
         731,
@@ -252,10 +252,20 @@
         "expected_positive": 36,
         "further_units_represented_by_17_classes": 396
       },
-      "nine_descent_and_eight_six_point_witnesses": "Computed and independently replayed. Source proofs drafted; full Lean composition not yet verified."
+      "nine_descent_and_eight_six_point_witnesses": "Lean checked the complete elimination of all 17 exceptional classes, together with the exhaustive cover. Raw receipt: receipts/diagnostic42-raw.json.",
+      "declaration": "MathFleet.W23.A401119.dimension_twelve_exact",
+      "value": 3,
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47311505951",
+      "head": "cd07118f8b741d0ecd04e4cee3bb6ce3f9c057bf"
+    },
+    "dimension4": {
+      "status": "KERNEL_VERIFIED (finite instance and general necessary condition)",
+      "value": 1,
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47311974753",
+      "consequence": "If 4 divides n every admissible exponent is Frobenius-equivalent modulo 15 to -1."
     }
   },
-  "next_action": "Exclude all remaining unit exponents: use exact six-point fibers, subfield descent, and trace-one collisions. Exhaustion in all three branches remains open.",
+  "next_action": "Check exact a(8) and the projected restriction modulo 255; use odd-degree descent, normalized pair polynomials and trace arguments to exclude additional exponents uniformly. The three unrestricted upper bounds remain open.",
   "task": "oeis-a401119",
   "claim_generation": 1,
   "targets": [
@@ -278,6 +288,6 @@
     }
   ],
   "active_problem_claim": true,
-  "checkpoint": "research/math-fleet/workers/w23/runs/20261204-a401119/PLAN.json",
+  "checkpoint": "research/math-fleet/workers/w23/runs/20261204-a401119/DIMENSION-TWELVE.md",
   "phase": "HELPER_VERIFICATION"
 }
