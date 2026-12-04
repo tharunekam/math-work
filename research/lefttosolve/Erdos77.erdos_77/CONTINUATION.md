@@ -195,3 +195,5 @@ Read [ShortDeficiency.md](ShortDeficiency.md). Equations (69)-(70) bound truncat
 ## Successor refinement: exact singleton identity and strict binary amplification
 
 Read [SingletonBinaryGap.md](SingletonBinaryGap.md). Truncation commutes with full peeling at the endpoint-feasibility level. Equation (72) sandwiches gamma_short between exact dual singleton matching and the one-smaller-clique matching. A second noncopy Paley17 replacement has gamma_1=6<gamma_short=9=gamma_full, with all 43758 cost-eight covers rejected (783 require binary contradictions). Both strict truncation gaps now occur on actual maximum-order replacements. The pinned check of ShortDeficiency is running at immutable head cc0d8503d046d194cabe18729a67c5557f9b4101, run 47435243746; no new kernel acceptance yet. Parent remains IN_PROGRESS.
+
+Hosted run 47435243746 compiled all earlier dependencies; ShortDeficiency's three declaration audits reported only allowed axioms, but warning-as-error rejected the unused Nat.succ_eq_add_one simp argument. Removed exactly that argument and preserved the failed receipt; fresh verification required.

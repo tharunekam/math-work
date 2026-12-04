@@ -10,7 +10,7 @@ theorem add_le_mul_add_one {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
     cases b with
     | zero => omega
     | succ b =>
-      simp only [Nat.succ_eq_add_one, Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
+      simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
       omega
 
 /-- If a rectangle clause has a local necessary condition at every pair,
