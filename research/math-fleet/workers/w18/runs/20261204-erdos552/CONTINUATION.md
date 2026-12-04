@@ -60,3 +60,8 @@ Read `notes/SAME_ORDER_REPAIR_LOCALIZATION.md`. Bounded edit-degree local optimi
 ## Generation 3 follow-up
 
 Read notes/CENTER_SUPPORTED_RIGIDITY.md. Center-supported repairs of the explicit prior polarity family with q>4t+5 are all induced-host replacements after saturation, even with unbounded edit degree at the centers. Edge gain is bounded by k+ex(k,C4), and q-regular comparisons require a linear number of centers. This rules out a small-center path to the global competitor, not unrestricted global extremizers or arbitrary independent constructions. Avoid repeating the rank/pencil proof as though new. All 73 prior Lean checks remain intact; no new Lean certificate or root proof. Generation 3 uses a fresh run ID and guarded planner, and must be treated as historical after release/expiry.
+
+
+## Generation 4 follow-up
+
+Read notes/SUBFIELD_DELETION_GLOBAL_EXTREMIZERS.md. At infinitely many binary q=s³ the explicit subfield deletion witness on q²−1 vertices has minimum q−1 and strictly more edges than the q-regular competitor. Every genuine constrained global maximizer there has minimum q−1 and maximum q+1 or q+2, so regularity cannot be assumed even after global maximization. This does not classify irregular maximizers or give all-orders interpolation. Use the nonregular commutator and exact excess identities, and independent constructions. Generation 4's run identifier is historical once released/expired. No new Lean certificate or root submission.
