@@ -1,0 +1,9 @@
+# Fixed-record triangles with a largest first left gap
+
+Let the left gap profile be a nonempty ternary list (X=h::T) and the right gap profile be any ternary list (Y) with the same length as (T). If every height in (T) is at most (h), `W19FirstHostTriangle.triangle` converts a winning original fixed-record root game at any floor into three successful pair payoffs at common physical vertices. The hypothesis holds for every (X) beginning with height three. The proof permits arbitrary disagreement between (T) and (Y), with no upper bound on length. It formalizes the S(0) construction in NESTING.md.
+
+Put (n=|Y|). A's first leaf serves both games. The next (n) rounds alternate B and C, each read only by BC. B next serves BC, C serves both games, and B serves both games. The next (n) rounds alternate A and C, both read only by AC. A's final joint move yields the two C turns and consumes all C leaves. A and B may still carry AB-only suffixes at closure.
+
+On A, the first AB gap spans every AC gap, so its visible height equals the maximum of (X), which by hypothesis is (h). The remaining AB gaps spell (T). On B, the first AB leaf coincides with the last BC leaf, and on C, the first AC leaf coincides with the last BC leaf. The complete projected profiles are therefore ((X,X),(Y,X),(Y,Y)). A separate all-length physical-tape realization constructs the three actual owner trees from their gap heights and leaf masks. The clock theorem checks both standing turns at each emission. [Profile realization and root-game theorem](W19FirstHostTriangle.lean) · [Physical itinerary](W19FirstHostTurns.lean) · [General tape realization](W19LeafTape.lean)
+
+This packet does not settle all profiles with a strict interior maximum or the unrestricted adaptive inside payoff. The finite heterogeneous-profile counterexamples in FINITE_FEATURES.md use different right profiles in the three pair games.
