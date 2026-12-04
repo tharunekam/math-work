@@ -2,7 +2,7 @@
 
 The complete mathematical target is the single existential theorem in `submission/statements/mse-69180.lean`: the same model must satisfy `GoldenLattice`, `Combinatorial`, `GeometryValid` and `SolidSafe`. The submission candidate is `submission/proofs/mse-69180.lean`. Its final theorem has the imported statement's exact type.
 
-**Status at this note's creation: full kernel verification is pending.** Component successes, independent exact arithmetic and static lint are separate evidence. A timed-out diagnostic run supplies no completed module verdict. Read `completion-status.json` and the exact receipt files for newer results.
+**The complete proof passed the unmodified official checker on attempt 4.** The [paired receipt](official/accepted-pair.json) binds both input hashes, the exact theorem and its permitted axiom report. The statement compiled and awaits human translation review. Earlier diagnostic failures remain separate historical evidence. Read `completion-status.json` for the current upstream filing hold.
 
 ## Pinned inputs
 
@@ -22,7 +22,7 @@ Run `python3 packaging/assemble_submission.py` from this problem directory. The 
 
 Before relying on an old receipt, compare the current file hashes with `submission/assembly-manifest.json`, every module digest in that manifest, and the receipt's own input digest. Changing proof representation or an index argument invalidates a receipt for the previous bytes even when the mathematical proposition is unchanged.
 
-The current assembler also applies `set_option maxHeartbeats 2000000 in` only to the unchanged `worldMeshes` declaration. The earlier complete assembly reached Lean's default 200,000-heartbeat limit while elaborating this 2,502-vertex literal. That incomplete declaration caused later finite-decision errors. The exact first error, the rejected input digest, and the successful targeted repair check are preserved in [official/attempt3](official/attempt3). The repaired proof differs by exactly that 36-byte option line. Its digest is `36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50`; it requires a new whole-proof verdict.
+The current assembler also applies `set_option maxHeartbeats 2000000 in` only to the unchanged `worldMeshes` declaration. The earlier complete assembly reached Lean's default 200,000-heartbeat limit while elaborating this 2,502-vertex literal. That incomplete declaration caused later finite-decision errors. The exact first error, the rejected input digest, and the successful targeted repair check are preserved in [official/attempt3](official/attempt3). The repaired proof differs by exactly that 36-byte option line. Its digest is `36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50`; its new whole-proof verdict is [accepted](official/attempt4/proofs.verdict.json). The run exited 0 after 1,260.39 seconds, with exactly `propext`, `Classical.choice` and `Quot.sound` in the final solution's axiom report.
 
 ## Component checks
 

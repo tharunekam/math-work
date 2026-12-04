@@ -12,7 +12,7 @@
     "all_family_length_menu_values_in_2011": "unverified",
     "prior_submission_content": "unavailable to this reviewer",
     "publication": "hold for earlier submission",
-    "lean_or_upstream_acceptance": "The statement and frozen contact component compiled. Earlier proof SHA 882f404c… was rejected. The replacement SHA 36a3eff6… has no recorded whole-proof verdict. Canonical acceptance remains unverified."
+    "lean_or_upstream_acceptance": "The unmodified local official checker accepted both the paired statement compilation and the full repaired proof on the recorded inputs. Axiom audit confirms exactly propext, Classical.choice and Quot.sound for OMA.solution. Canonical upstream landing and historical filing priority require separate evidence."
   },
   "queue_priority": {
     "source": "Coordinator reported a direct LeftToSolve submission lookup. No earlier source bytes were inspected in this review.",
@@ -356,7 +356,7 @@
     "oldflat_sha": "b20e2fbc270ddd81bdcfda53da391ce993bca12f85eeda28a3a5166e5a22d2e3",
     "normalized_projection_range_literals_sha": "da2697cc9abaab3386a1cd05953d8663393276ba419431ae4f0e0c61cd8ce70a",
     "global_options_scoped": true,
-    "comparison_scope": "Static source and packed-data review of the generated artifacts. No Lean compilation or canonical verification was run by this reviewer.",
+    "comparison_scope": "Independent source, packed-data and assembly review, followed by byte comparisons of both staged files, their prerequisite and the checker implementation, and direct verification of the successful fourth-attempt receipt. This reviewer did not invoke Lean.",
     "physical_branches": [
       "nonincident convex-hull disjointness",
       "both socket attachments for every rod",
@@ -410,7 +410,10 @@
       "scope": "one 36-byte declaration-local heartbeat limit immediately before Data.worldMeshes",
       "manifest_sha": "8d3af46edf9197cac305d2b0bb48709c2090c67bd7ce112770332db376791e5b",
       "assembler_sha": "1205d06b5c77f38dccb3f6774dd16ea3a509add8c6e314d5402659170d648636"
-    }
+    },
+    "official_outcome": "accepted by local unmodified official checker",
+    "official_receipt": "verification/official/attempt4/proofs.verdict.json",
+    "official_receipt_sha256": "87f00612d719ae27754d76177b98c037503ddf0dd0a884070000095386295e8c"
   },
   "compiler_evidence": {
     "statement": {
@@ -440,8 +443,74 @@
       "sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
       "bytes": 502167,
       "git_blob": "a5913f6dd221050f621483fe421158dba166ea15",
-      "outcome": "pending targeted probe and full official proof verdict",
-      "change_from_rejected_attempt_3": "36-byte declaration-local maxHeartbeats 2000000 setting on worldMeshes; predecessor rejection applies only to predecessor SHA."
+      "outcome": "accepted by local unmodified official checker",
+      "change_from_rejected_attempt_3": "36-byte declaration-local maxHeartbeats 2000000 setting on worldMeshes; predecessor rejection applies only to predecessor SHA.",
+      "attempt": 4,
+      "target": "type_of% @OMA.S_mse_69180.main",
+      "theorem": "OMA.solution",
+      "proof_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "receipt": "verification/official/attempt4/proofs.verdict.json",
+      "receipt_sha256": "87f00612d719ae27754d76177b98c037503ddf0dd0a884070000095386295e8c",
+      "usage_receipt": "verification/official/attempt4/proofs.usage.json",
+      "usage_receipt_sha256": "052eaf776dd4b986a7601e1bb7723632610e81b5b49b3d8527ab29ba7c3662e4",
+      "exit": 0,
+      "wall_seconds": 1260.39,
+      "max_rss_kib": 4186220,
+      "min_free_mib": 55,
+      "independent_input_and_checker_verification": {
+        "candidate": {
+          "sha256": "36a3eff60fc36f342ef154f7f323c14f40eb651bd50d66d5273593fc6b394c50",
+          "bytes": 502167,
+          "git_blob": "a5913f6dd221050f621483fe421158dba166ea15"
+        },
+        "prerequisite": {
+          "sha256": "a9d5a91d18241be40078acff687e109c118dfd6a162482947b776a5998b2ab21",
+          "bytes": 40797,
+          "git_blob": "ea22b3cef1cf743737d4f3c4b8e9c1ba55c040b3"
+        },
+        "staged_files_match_packet": true,
+        "generated_OMAStatements_prerequisite_matches": true,
+        "checker_commit": "271f40e28ba4df7fa86e8dcaac21c66f0147f7a4",
+        "checked_working_file_git_blobs": {
+          "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+          "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+          "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+          "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+          "data/catalog.json": "a9ce8999fa8f93813d0477e74a15f82f63133996"
+        },
+        "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "lean_version": "4.33.1",
+        "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "lean_commit_checked_in": "installed libleanshared.so; version checked in installed include/lean/version.h",
+        "proof_theorem": "OMA.solution",
+        "proof_target": "type_of% @OMA.S_mse_69180.main",
+        "proof_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "statement_placeholder_axioms": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "status": "accepted by local unmodified official checker",
+        "proof_receipt_sha256": "87f00612d719ae27754d76177b98c037503ddf0dd0a884070000095386295e8c",
+        "statement_receipt_sha256": "c25d66df599d1a84784df88a7ad07ed6f100129f13baafe3a4ab96f46dd0f47d",
+        "accepted_pair_sha256": "55de90c7d51d8d28e70ea8b8d4cccdfa1281b5ecfaa8d7cbcc80373a9d147f2b",
+        "attempt_usage_sha256": "052eaf776dd4b986a7601e1bb7723632610e81b5b49b3d8527ab29ba7c3662e4",
+        "exit": 0,
+        "wall_seconds": 1260.39,
+        "max_rss_kib": 4186220,
+        "min_free_mib": 55,
+        "git_index_scope": "The temporary checker index does not track the materialized files as a clean checkout. All five active checker/catalogue files were compared directly, byte-for-byte, to the blobs at pinned HEAD."
+      }
     },
     "superseded_assembled_proof": {
       "sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
