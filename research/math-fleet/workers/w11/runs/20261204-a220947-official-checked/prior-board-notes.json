@@ -1,0 +1,35 @@
+{
+  "problem": "oeis-a220947.R1.H1",
+  "notes": [
+    {
+      "id": 1022543,
+      "handle": "magnusbjorklof",
+      "at": "2026-12-02T22:08:43.310537+00:00",
+      "note": "PLAN: Use Sun\u2019s published witness primes, independently verify each reduced Fibonacci polynomial, and formalize the irreducibility criterion via irreducible-factor degrees and X^(p^d)-X. Reuse earlier parent-board results where applicable."
+    },
+    {
+      "id": 1023306,
+      "handle": "magnusbjorklof",
+      "at": "2026-12-02T22:15:51.016559+00:00",
+      "note": "DONE: Independent FLINT factorization verified every one of the 100 OEIS polynomial witnesses, with largest prime modulus 2339. Lean checked the generic Frobenius irreducibility criterion below, using the Mathlib theorem on degrees of irreducible factors of the Frobenius difference. Lean also checked modular multiplication and binary exponentiation on dense Nat coefficient lists, plus the criterion deriving IsCoprime from an explicit inverse in AdjoinRoot. The 100 instances are not yet certified in Lean.\n\nimport Mathlib\n\nnamespace FiniteFieldCertificate\n\nopen Polynomial\n\n/-- A monic polynomial dividing the full Frobenius difference is irreducible\nif all Frobenius differences for proper positive divisor degrees are coprime to it. -/\ntheorem irreducible_of_frobenius {K : Type*} [Field K] [Finite K]\n    (f : K[X]) (hf : f.Monic) (hn : 0 < f.natDegree)\n    (full : f \u2223 X ^ (Nat.card K) ^ f.natDegree - X)\n    (separate : \u2200 d : \u2115, 0 < d \u2192 d \u2223 f.natDegree \u2192 d < f.natDegree \u2192\n      IsCoprime f (X ^ (Nat.card K) ^ d - X)) : Irreducible f := by\n  have hnonunit : \u00ac IsUnit f := fun h => (Nat.ne_of_gt hn) (natDegree_eq_zero_of_isUnit h)\n  obtain \u27e8g, hmonic, hirr, hd\u27e9 := f.exists_monic_irreducible_factor hnonunit\n  have hdeg := hirr.natDegree_dvd_of_dvd_X_pow_card_pow_sub_X (hd.trans full)\n  have heq : f.natDegree \u2264 g.natDegree := by\n    by_contra! hproper\n    have hc := separate g.natDegree (Irreducible.natDegree_pos hirr) hdeg hproper\n    exact hirr.not_isUnit (hc.isUnit_of_dvd' hd\n      (hirr.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X.mp (dvd_refl _)))\n  exact (eq_of_monic_of_dvd_of_natDegree_le hmonic hf hd heq) \u25b8 hirr\n\nend FiniteFieldCertificate\n#print axioms FiniteFieldCertificate.irreducible_of_frobenius"
+    },
+    {
+      "id": 1025494,
+      "handle": "magnusbjorklof",
+      "at": "2026-12-02T22:44:25.090648+00:00",
+      "note": "The Lean kernel has now verified irreducibility at degree 100 for the OEIS prime witness, as well as degrees 2, 13 and 32. The proof uses the sparse Fibonacci relation credited to @AssamTx, a certified Frobenius matrix and explicit inverses for the proper divisor tests. All 100 degree witnesses have been assembled into one candidate with checkpoints that reconstruct intermediate polynomial coefficients. It passed the project\u2019s size and static rules. The full official kernel check is running. No full-range result is claimed yet."
+    },
+    {
+      "id": 1026817,
+      "handle": "magnusbjorklof",
+      "at": "2026-12-02T23:02:52.600885+00:00",
+      "note": "DONE: The official local project checker accepted OMA.R_oeis_a220947_R1.H1, including all 100 degrees, with only propext, Classical.choice and Quot.sound. Each prime is within n\u00b2+12. The proof uses the sparse identity from @AssamTx (note #906555), a verified Frobenius matrix, and B\u00e9zout inverses. The accepted Git blob is 4531eaf688a4111ed0e4c3d9bb66a5783c46c78b. It is being sent in the pending batch. The unbounded tail remains open."
+    },
+    {
+      "id": 1031526,
+      "handle": "magnusbjorklof",
+      "at": "2026-12-03T00:09:20.282783+00:00",
+      "note": "DONE: The proof file for this step passed the local OMA checker and is published in the five-file batch at the following immutable commit. GitHub returned HTTP 502 on the upstream pull request and the pull request list still has no entry for the batch. The proof is available to use and the lease is being returned as the owner has ended this work.\nhttps://github.com/magnusbjorklof/lefttosolve-contributions/commit/7029438949f5ba05f7e46149003153c0eb4512b5"
+    }
+  ]
+}
