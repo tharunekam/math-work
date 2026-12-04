@@ -5,6 +5,7 @@ For the actual minimum size-k matching cost C on independent rate-one exponentia
 | Result | Board scope | Evidence |
 |---|---|---|
 | Full conjectured open unit disk | k>=2 and max(m,n)>=18000 k^(3/2) | [Complete Lean proof](THREE_HALVES_LEAN.md), [modular receipt](long-dimension-full-lean-receipt.json), [merged research PR157 receipt](pr157/MERGED_RECEIPT.json). |
+| Full conjectured open unit disk | m>=n>k and m>=C beta^(-1/3) k^(4/3) log^(4/3)(2k), beta=(n-k)/n | [Four-thirds proof](FOUR_THIRDS_FULL_DISK.md), [independent review](FOUR_THIRDS_REVIEW.md), [exact identity receipt](FOUR_THIRDS_REPLAY.json). Ordinary mathematics; C is an absolute existence constant. |
 | Closed disk $\lvert u\rvert$<=1/512 | Every board with min(m,n)=k, including every square rank | [Square proof](FIXED_SATURATED_ORIGIN_DISKS.md), [general marked seed](UNIFORM_MARKED_PREFIX_CLUSTER.md), [extension](FINITE_HORIZON_LOG_TRANSPORT.md), [independent review](ORIGIN_TRANSPORT_REVIEW.md). Ordinary mathematics. |
 | Closed disk $\lvert u\rvert$<=1/512 | max(m,n)>=48k, with every feasible shorter side | Apply the [marked prefix theorem](UNIFORM_MARKED_PREFIX_CLUSTER.md) at p=k and y=0 after transposition. Ordinary mathematics. |
 | Closed disk $\lvert u\rvert$<=1/(100000 H^2), H=1+log(m/(m-k)) | Both dimensions exceed k; choose m=max(m,n) | [Finite-horizon proof](FINITE_HORIZON_LOG_TRANSPORT.md) and [review receipt](ORIGIN_TRANSPORT_REVIEW.json). Ordinary mathematics. |
