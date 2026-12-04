@@ -373,7 +373,7 @@ theorem slope_five_canonical_bound {m k l : ℕ} (hm : 2≤m)
     _ = f (asTraceSum m (h i)⁻¹) := (asTraceSum_map f.toRingHom _ _).symm
     _ = 1 := by rw [ht,map_one]
   have existsw (i : Fin l) : ∃ w : L, w^(2^m+1)=1 ∧ w≠1 ∧ normOneCoord w=f (h i) :=
-    (exists_normOneCoord_iff (by omega : 0<m) _).mpr ⟨(map_ne_zero f).mpr (hz i),fixed _,tr i⟩
+    (exists_normOneCoord_iff (by omega : 0< m) _).mpr ⟨(map_ne_zero f).mpr (hz i),fixed _,tr i⟩
   choose w hw hw1 coord using existsw
   have sep : Function.Injective (fun i=>normOneCoord (w i)) := by
     intro i j e
@@ -407,7 +407,7 @@ theorem slope_five_common_value {K : Type*} [Field K] [CharP K 2]
 /-- The exponent 2q−3 has at least six points in one derivative fiber whenever
 4 divides the positive half-degree. In the other even half-degrees it fails to
 be a permutation since then 5 divides q+1. -/
-theorem six_le_diffUnif_two_q_sub_three {m : ℕ} (hm : 0<m) (h4 : 4∣m) :
+theorem six_le_diffUnif_two_q_sub_three {m : ℕ} (hm : 0< m) (h4 : 4∣m) :
     6 ≤ OMA.S_oeis_a401119.diffUnif (m+m) (2*2^m-3) := by
   classical
   let K:=GaloisField 2 m

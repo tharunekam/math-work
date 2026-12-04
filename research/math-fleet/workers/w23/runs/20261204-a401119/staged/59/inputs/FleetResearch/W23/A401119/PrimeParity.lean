@@ -23,7 +23,7 @@ theorem parity_double_modulus (m : ℕ) :
   rw [show 2*m=m+m by omega, pow_add]
   omega
 
-theorem parity_factors_coprime {m : ℕ} (hm : 0<m) :
+theorem parity_factors_coprime {m : ℕ} (hm : 0< m) :
     Nat.Coprime (2^m-1) (2^m+1) := by
   have hq : 0 < (2:ℕ)^m := by positivity
   rw [show 2^m+1=(2^m-1)+2 by omega, Nat.coprime_self_add_right]
@@ -31,7 +31,7 @@ theorem parity_factors_coprime {m : ℕ} (hm : 0<m) :
 
 theorem parity_power_index_dvd {m k : ℕ} (hm : 2≤m)
     (h : Nat.ModEq (2^m-1) (2^k) 1) : m ∣ k := by
-  have ht : k%m<m := Nat.mod_lt _ (by omega)
+  have ht : k%m< m := Nat.mod_lt _ (by omega)
   have hl : 1<2^m-1 := mersenne_one_lt hm
   have hrem : 2^(k%m)%(2^m-1) = 1 := by
     calc

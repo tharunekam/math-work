@@ -1,0 +1,3 @@
+# Dimension 10 (outside the conjecture)
+
+Independent exhaustive packed-field computation finds 130 admissible units, 13 Frobenius orbits of length ten, and 25 negative representatives after also identifying composition inverses. The usual Gold, Kasami and inverse lists have seven distinct orbits in this degree. Six additional orbits form three reciprocal pairs with least representatives 29↔247, 103↔149, and 223↔367. This agrees with Charpin et al., *On sets determining the differential spectrum of mappings*, Claim 2 and discussion following it: https://www.rocq.inria.fr/secret/Pascale.Charpin/ijicot-16.pdf. The logged finite replay is not yet a Lean proof. The upstream assertion begins at n=12; no counterexample is inferred from n=10.
