@@ -215,3 +215,7 @@ empty, so these inverse statements would hold vacuously; conversely the verified
 budgets show they would imply sparsity. They are proposed formulations of the
 open step, not established shortcuts around it. This agrees with the
 discrete-corner/inverse-theorem warning in notes 1015405 and 1139691.
+
+## Formal certificate
+
+The source CoverageCounterexample.lean preserves the verified PairSumRigidity.lean body and proves the six unit directions, finite sample counts and displacements, both three-contact witnesses, and failure of translated full coverage on the four-point set. It does not enumerate every qualifying circle or optimize the partial coverage in Lean. The corrected source passed run 47292054750; source hash, complete output, and standard-axiom audit are in receipts/hosted-bb0acc9-CoverageCounterexample.json. See coverage-counterexample-manifest.json for the declarations and initial failed attempt.

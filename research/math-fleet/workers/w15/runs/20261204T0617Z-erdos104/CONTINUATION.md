@@ -21,6 +21,8 @@ Read line-support-bound.md and three-line-center-cover.md. The ordinary-math res
 
 The bound extends to a mix of straight lines and unit circles; see mixed-support-spread-review.md. In a hypothetical dense set, many high-degree uncovered points survive every small mixed cover, even one chosen from its own rich circles. The open case is the configuration that persists under those covers. Do not infer a global contradiction from the dispersion inequality alone.
 
+Also read finite-field-obstruction.md (the same real-algebraic incidence equation on two F_p lines has a constant fraction of n² circles) and dual-mixed-support-sampling.md (the number of original target circles witnessed by any dual subsample is at most linear in its size in a bounded-richness core). Both are specific obstructions, not no-go claims for every specialization or dual method.
+
 ## Ownership and runtime
 
 - Worker branch: `tharunekam/math-work:research/math-fleet/w15`.
