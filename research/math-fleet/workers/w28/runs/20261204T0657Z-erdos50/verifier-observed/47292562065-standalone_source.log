@@ -1,0 +1,34 @@
+W28Candidate.lean:35:25: error: No applicable extensionality theorem found for type
+  Norm ℝ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+W28Candidate.lean:35:25: error: No applicable extensionality theorem found for type
+  Norm ℝ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+W28Candidate.lean:25:44: error: unsolved goals
+case e'_7
+ι : Type u_1
+l : Filter ι
+f : ℝ → ℝ
+x d : ℝ
+a b h : ι → ℝ
+hd : HasDerivAt f d x
+hh : Tendsto h l (𝓝 0)
+ha : (fun i => a i - x) =O[l] h
+hb : (fun i => b i - x) =O[l] h
+hw : (fun i => b i - a i) =o[l] h
+ha0 : Tendsto (fun i => a i - x) l (𝓝 0)
+hb0 : Tendsto (fun i => b i - x) l (𝓝 0)
+hat : Tendsto a l (𝓝 x)
+hbt : Tendsto b l (𝓝 x)
+hea : ((fun x' => f x' - f x - (x' - x) • d) ∘ a) =o[l] h
+heb : ((fun x' => f x' - f x - (x' - x) • d) ∘ b) =o[l] h
+hs :
+  (fun x_1 =>
+      ((fun x' => f x' - f x - (x' - x) • d) ∘ b) x_1 - ((fun x' => f x' - f x - (x' - x) • d) ∘ a) x_1 +
+        d * (b x_1 - a x_1)) =o[l]
+    h
+i : ι
+⊢ f (b i) - f (a i) =
+    ((fun x' => f x' - f x - (x' - x) • d) ∘ b) i - ((fun x' => f x' - f x - (x' - x) • d) ∘ a) i + d * (b i - a i)

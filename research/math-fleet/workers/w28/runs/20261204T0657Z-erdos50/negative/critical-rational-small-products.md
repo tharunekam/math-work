@@ -24,3 +24,9 @@ For the remaining patterns with \(d\le KP\), nonattainment gives \(\lvert r-x\rv
 The effective target \(A=r/\Delta=b\varphi(d)/k\) has distance at least \(1/k\) from every eligible prime \(p>P\). Equality \(A=p\) would give \(\varphi(dp)/(dp)=x\), which contradicts nonattainment, since \(p\nmid d\). Thus the entire band under the product constraint is nonresonant with one common positive separation, for example \(1/(1+bKD)\). The conditional estimate in the companion note is \(O(\log\log P/(P\log P))\) uniformly after choosing \(\eta_0=\eta_0(x,b,K,D)>0\) sufficiently small. The prior band mass is \(O(1/P)\) by the preceding upper-density argument. Their product is \(o(h)\).
 
 No control of all patterns \(d>KP\) is asserted. The admissible \(\eta_0\) may decrease with \(K\), so this result alone does not prove that \(d/P\to\infty\) conditioned on a single, \(K\)-independent critical window of width \(P^{-2}\).
+
+**Stronger form with cancellation.** The same elimination holds with \(d\le KP\) replaced throughout the conclusion by \(D\le KP\), where \(D=d/\gcd(d,\varphi(d))\) is the denominator of the reduced ratio \(r=u/D\). The large-offset argument never used \(d\). In the remaining band use the nonzero integer \(k=bu-aD\) in place of \(b\varphi(d)-ad\). Then \(|r-x|\ge1/(bD)\); above \(x\), \(A=bu/k\) has denominator at most \(bKD_0\) when \(\Delta<D_0/P\), where \(D_0\ge8\) is the fixed displacement constant. The same separated-prime estimate applies, independently of the unreduced denominator. A fresh \(p>P\) exceeds every prime dividing \(uD\): indeed \(u\) divides \(\varphi(d)=\prod_{s\mid d,\ s\text{ prime}}(s-1)\), and \(D\) divides \(d\). The updated reduced denominator is exactly
+\[
+D'=\frac{Dp}{\gcd(D,p-1)}.
+\]
+Thus the surviving families must build a large product of selected primes *after* all such cancellations. The probability weights of their original cylinders remain the exact weights involving \(\varphi(d)\).

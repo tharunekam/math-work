@@ -32,7 +32,9 @@ theorem moving_interval_isLittleO
   have hea := (hd.isLittleO.comp_tendsto hat).trans_isBigO ha
   have heb := (hd.isLittleO.comp_tendsto hbt).trans_isBigO hb
   have hs := (heb.sub hea).add (hw.const_mul_left d)
-  convert hs using 1 <;> ext i <;> simp only [smul_eq_mul] <;> ring
+  refine hs.congr (fun i => ?_) (fun _ => rfl)
+  simp only [Function.comp_apply, smul_eq_mul]
+  ring
 
 /-- Quotient form of the moving-interval estimate. -/
 theorem moving_interval_quotient

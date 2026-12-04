@@ -1,0 +1,152 @@
+{
+  "observed_at": "2026-12-04T07:55:11.343899+00:00",
+  "status": "finite_exact_arithmetic_check",
+  "source_sha256": "e88278ed4de4b4d7b69c5ae6d6fced58d35da631017b72ca60b9cf4a4f1a05c2",
+  "command": [
+    "python3",
+    "erdos50-research/rational_resonance.py"
+  ],
+  "prime_verification": "Trial division by every odd integer through the integer square root, with separate handling of 2.",
+  "family_scope": "Four specified defect-one prefixes only; all positive divisor pairs for each specified N(N-1)+1 are checked.",
+  "rows": [
+    {
+      "prefix_primes": [],
+      "m": 1,
+      "phi": 1,
+      "N": 4,
+      "factor_target": 13,
+      "all_divisor_pairs": [
+        [
+          1,
+          13
+        ]
+      ],
+      "prime_pair_extensions": [
+        {
+          "v": 1,
+          "w": 13,
+          "q": 5,
+          "p": 17,
+          "child_m": 85,
+          "child_phi": 64,
+          "child_defect": 1
+        }
+      ]
+    },
+    {
+      "prefix_primes": [
+        5
+      ],
+      "m": 5,
+      "phi": 4,
+      "N": 16,
+      "factor_target": 241,
+      "all_divisor_pairs": [
+        [
+          1,
+          241
+        ]
+      ],
+      "prime_pair_extensions": [
+        {
+          "v": 1,
+          "w": 241,
+          "q": 17,
+          "p": 257,
+          "child_m": 21845,
+          "child_phi": 16384,
+          "child_defect": 1
+        }
+      ]
+    },
+    {
+      "prefix_primes": [
+        5,
+        17
+      ],
+      "m": 85,
+      "phi": 64,
+      "N": 256,
+      "factor_target": 65281,
+      "all_divisor_pairs": [
+        [
+          1,
+          65281
+        ],
+        [
+          97,
+          673
+        ]
+      ],
+      "prime_pair_extensions": [
+        {
+          "v": 1,
+          "w": 65281,
+          "q": 257,
+          "p": 65537,
+          "child_m": 1431655765,
+          "child_phi": 1073741824,
+          "child_defect": 1
+        },
+        {
+          "v": 97,
+          "w": 673,
+          "q": 353,
+          "p": 929,
+          "child_m": 27874645,
+          "child_phi": 20905984,
+          "child_defect": 1
+        }
+      ]
+    },
+    {
+      "prefix_primes": [
+        5,
+        17,
+        257
+      ],
+      "m": 21845,
+      "phi": 16384,
+      "N": 65536,
+      "factor_target": 4294901761,
+      "all_divisor_pairs": [
+        [
+          1,
+          4294901761
+        ],
+        [
+          193,
+          22253377
+        ]
+      ],
+      "prime_pair_extensions": []
+    }
+  ],
+  "resonance": {
+    "x": "3/4",
+    "parent_primes": [
+      5,
+      17,
+      353
+    ],
+    "m": 30005,
+    "phi": 22528,
+    "defect": 97,
+    "A": "90112/97",
+    "fresh_prime": 929,
+    "gap": "1/97",
+    "child_m": 27874645,
+    "child_phi": 20905984,
+    "child_defect": 1,
+    "child_A": "83623936",
+    "exact_inequality": "1 < A; p < child_A < A^3",
+    "weight_ratio_lower_bound": "97/3",
+    "weight_definition": "W=1/(defect*log(A)); strict lower bound follows from monotonicity of log and log(A^3)=3*log(A)."
+  },
+  "limitations": [
+    "No asymptotic infinite-family claim at fixed rational x.",
+    "No estimate for the sum of weights over the actual conditional parent ensemble.",
+    "No calculation or proof of a derivative of the totient distribution.",
+    "This is a finite exact Python calculation, not a Lean or official root verdict."
+  ]
+}
