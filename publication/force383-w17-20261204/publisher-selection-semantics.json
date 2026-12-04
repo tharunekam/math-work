@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "publisher_source_blob": "5451a327c823235339a1132db3a3ccd2f8461dc0",
+  "main_observed": "0a9c64fbdc83e160d3db9411c2f9f541019e01a1",
+  "code_metadata": [
+    "READY = \"verification/oma-publication/ready.json\"",
+    "STATE_REF = \"refs/remotes/oma-publisher\"",
+    "INTERVAL = 1800",
+    "CHECKS_PER_RUN = 6"
+  ],
+  "manifest_blob": "a87c70590b9ed0735712d68a4a1c39aebd868917",
+  "archive_row_count": 51,
+  "w20_archive_zero_based_index": 50,
+  "source_order": [
+    "checked_worker_candidates: sorted legacy target IDs, released opted-in official_checked handoffs",
+    "archived_ready: ready.json file order",
+    "retired_ready",
+    "recheck_candidates"
+  ],
+  "candidate_deduplication": "First source per exact path wins; insertion order survives eligibility filtering.",
+  "before_six_file_selection_skips": [
+    "active tracked batch coverage and own/competing PR paths",
+    "active signed receipt paths",
+    "historical published path/blob pairs",
+    "active legacy target reservation",
+    "exact canonical path/blob equality",
+    "non-proof canonical incumbents",
+    "cached upstream_incumbent matching current canonical blob",
+    "cached rejected or fault verdict with next_attempt in the future",
+    "earlier PR or signed receipt filing priority",
+    "changed checker inputs, applicable proof changes or unknown canonical paths"
+  ],
+  "capacity_limit": 6,
+  "paired_inputs": "A missing required companion or a paired group that would exceed six is skipped; later rows may still fit.",
+  "execution": "Selected candidates are checked serially. Each eligible exact proof receives tools/check.sh under the runtime lock, with timeout3100. Current accepted archived receipt is validated for eligibility and not used to skip this fresh check.",
+  "failed_backoff_seconds": {
+    "rejected": 7200,
+    "other_status_including_fault": 1800
+  },
+  "accepted_receipt_cache": "No accepted-verdict shortcut in candidate filtering or fresh_checks. Existing accepted batches/receipt history normally provide dedup; if check succeeded but no batch was prepared or tracked, candidate may be rechecked.",
+  "ordering_before_new_candidates": [
+    "Approved dependency recovery is attempted first and may send a batch and return.",
+    "Existing batches are reconciled and at most one sent; if one is sent, new candidates are recorded but not checked in that run."
+  ],
+  "stale_archive_rows": "Exact already-landed rows are filtered before capacity selection. Their presence in ready.json is not itself a blocker; no cleanup is warranted based solely on row age.",
+  "runtime_visibility": {
+    "local_state_observed": false,
+    "cron_execution_observed": false,
+    "eligible_predecessors_count": null,
+    "w20_live_rank": null
+  },
+  "scope": "Source-based selection semantics and an immutable public manifest snapshot. This does not establish that any local publisher run has started or completed. No intake order or private runtime was changed."
+}
