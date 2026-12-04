@@ -97,3 +97,7 @@ The kernel checked the affine energy pullback and the weighted integer margin th
 ### Checked row certificate interface
 
 Lean verified the integer row and policy checker. Each lower and upper bound uses a separate sparse nonnegative linear combination, with its own cleared denominator, so the final check does not rely on floating-point linear programming.
+
+### Cell 17 capacity and cell 11 external closure
+
+The kernel checked the exact five-policy row data for cell 17: all 130 lower/upper inequalities and 65 column equations. FlatTransport proves that a witness preserves its ordered cost under the graph indexing equivalence. Cell 11 now has an independently replayed two-leaf external proof; all seven affine packets have a separately decoded and replayed sparse binary form.
