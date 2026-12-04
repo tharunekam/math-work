@@ -1,0 +1,3 @@
+# Conditional status of new cubic results
+
+Staged 83 is the complete 134-declaration reachable closure for `only_bracken_cubic_at_thirtysix`. The terminal Lean statement takes no sieve hypothesis or deferred witness assumption: the degree-twelve projector, six full-field collision certificates and numerical rotation coverage are in the packet itself. It does not classify other binary weights. Staged 81 separately connects a trace-zero conic pair to eight roots of the actual derivative for the nonconstant family d=2^m+9. Both await kernel diagnostics. In the ordinary proof the finite fourth moment counts the pairs for m≥9, and explicit 8-element linear kernels cover 7 and 8.
