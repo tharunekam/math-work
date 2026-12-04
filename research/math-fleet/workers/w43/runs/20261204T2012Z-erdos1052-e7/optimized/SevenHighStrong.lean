@@ -163,14 +163,14 @@ theorem root_weight_envelope {P : Finset ℕ} {m N : ℕ} {X : List ℕ}
     by_contra hlt
     apply hledB
     split_ifs at hlt with h1 h2 h3 h4 h5 h6 h7
-    · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h1))
-    · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h2))
-    · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h3))
-    · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h4))
-    · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h5))
-    · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h6))
-    · exact pow_mul_dvd (by omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h7))
-    · exact pow_mul_dvd (by omega : 8 ≤ _) (Dvd.intro _ rfl)
+    · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h1))
+    · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h2))
+    · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h3))
+    · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h4))
+    · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h5))
+    · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h6))
+    · exact pow_mul_dvd (by clear * - hlt; omega) (Nat.dvd_of_mod_eq_zero (beq_iff_eq.mp h7))
+    · exact pow_mul_dvd (by clear * - hlt; omega : 8 ≤ _) (Dvd.intro _ rfl)
   have hpow : ∀ q ∈ (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => ¬ 3 ∣ q + 1), ∃ k, q + 1 = 2 ^ k :=
     fun q hq => by
       obtain ⟨hq1, hzq⟩ := Finset.mem_filter.mp hq
@@ -181,7 +181,7 @@ theorem root_weight_envelope {P : Finset ℕ} {m N : ℕ} {X : List ℕ}
       exact hzq (this ▸ hcd)
   have hprodC_base : ∏ q ∈ (R.filter (fun q => ¬ g q ≠ 1)).filter (fun q => ¬ 3 ∣ q + 1),
       (((q : ℚ) + 1) / ((q : ℚ) - 1)) ≤ (3 * ((w2 : ℚ) + 1)) / (3 * (w2 : ℚ) - 5) := by
-    apply SevenMersenneTail.mersenne_tail_bound _ w2 (by omega)
+    apply SevenMersenneTail.mersenne_tail_bound _ w2 (by clear * - hw2; omega)
     · intro q hq
       have hR := (Finset.mem_filter.mp (Finset.mem_filter.mp hq).1).1
       exact hd q (hRP q hR) (hQX q (hRQ q hR)) (hpow q hq)
@@ -385,7 +385,7 @@ theorem sharp_kill {m L V : ℕ} {P : Finset ℕ} {X : List ℕ} (C : (Ctx) P m)
     norm_num at hh ⊢
     rw [pow257]
     norm_num
-    exact hh
+    nlinarith only [hh]
   have hright : (1+1/(2:ℚ)^m)*(2188/2187)*
       ((succProd X:ℚ)/X.prod * ∏ p ∈ P.filter (fun p => p ∉ X), (1+1/(p:ℚ))) ≤
       (1+1/(2:ℚ)^256)*(2188/2187)*((succProd X:ℚ)/X.prod)*((A:ℚ)/D)*(3 * ((t : ℚ)+1) / (3 * (t : ℚ)-5)) := by
