@@ -127,7 +127,7 @@ theorem kasami_digit_modsum_impossible {m : ℕ} [NeZero m] (hm : 7 ≤ m) (a b 
   apply kasami_digit_support_impossible a b h ha hb
   intro i hi
   have hip : 0 < fourDigitHistogram xs i.val :=
-    (kasami_histogram_pos_iff xs i.val).mpr (List.mem_map_of_mem ZMod.val hi)
+    (kasami_histogram_pos_iff xs i.val).mpr (List.mem_map.mpr ⟨i, hi, rfl⟩)
   rw [eqh i.val i.val_lt] at hip
   obtain ⟨j, hj, heq⟩ := List.mem_map.mp ((kasami_histogram_pos_iff ys i.val).mp hip)
   exact (ZMod.val_injective m heq) ▸ hj
@@ -152,16 +152,19 @@ theorem kasami_product_not_four_power {m a b : ℕ} (hm : 7 ≤ m)
         (fun i => (i : ZMod m)) := by
     simp [kasamiNegativeDigits]
   rw [hpos, hneg]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero,
-    ZMod.val_natCast, Nat.zero_mod, pow_zero]
+  let v (j : ℕ) : ℕ := 4 ^ (j : ZMod m).val
+  change Nat.ModEq (4 ^ m - 1)
+    (v 0 + (v (2*a) + (v (2*b) + (v (2*a+2*b) + (v (a+b) + 0)))))
+    (v a + (v (a+2*b) + (v b + (v (2*a+b) + (v h + 0)))))
+  have hv (j : ℕ) : (v j : ZMod (4^m-1)) = 4^j := by
+    simp only [v, ZMod.val_natCast, Nat.cast_pow, Nat.cast_ofNat, four_power_cast_mod_index]
   apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
   have hle (t : ℕ) : (4 : ℕ)^t ≤ 4^(2*t) :=
     Nat.pow_le_pow_right (by decide : 0 < 4) (by omega)
   have hcast := (ZMod.natCast_eq_natCast_iff _ _ _).mpr he
   simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_sub (hle a), Nat.cast_sub (hle b),
     Nat.cast_one, Nat.cast_pow, Nat.cast_ofNat] at hcast
-  simp only [Nat.cast_add, Nat.cast_one, Nat.cast_pow, Nat.cast_ofNat,
-    four_power_cast_mod_index, pow_add]
+  simp only [Nat.cast_add, Nat.cast_zero, add_zero, hv, pow_zero, pow_add]
   linear_combination hcast
 
 theorem kasami_product_not_two_power {m a b : ℕ} (hm : 7 ≤ m)
@@ -189,7 +192,8 @@ theorem kasami_product_not_two_power {m a b : ℕ} (hm : 7 ≤ m)
     simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_sub (hle a), Nat.cast_sub (hle b),
       Nat.cast_one, Nat.cast_pow, Nat.cast_ofNat] at h3
     have ht' : t = 2*j+1 := by omega
-    rw [ht', pow_succ, pow_mul, show (2 : ZMod 3)^2 = 1 by decide, h4] at h3
+    rw [ht', pow_succ (2 : ZMod 3) (2*j), pow_mul (2 : ZMod 3) 2 j,
+      show (2 : ZMod 3)^2 = 1 by decide, h4] at h3
     norm_num at h3
 
 end MathFleet.W23.A401119
