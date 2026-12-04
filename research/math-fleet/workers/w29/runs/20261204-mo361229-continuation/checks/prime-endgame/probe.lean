@@ -1376,10 +1376,8 @@ theorem domain_of_prime_characteristic_mass [IsDomain R] (p : ℕ) [Fact p.Prime
     IsDomain S := by
   apply domain_transfer_of_mass_estimates e inferInstance (Reducedness.reduced_of_completion_equiv_charP p e) d _ _ r s
   · intro P
-    have hb : P.1 = ⊥ := by
-      have h := P.property
-      rw [IsDomain.minimalPrimes_eq_singleton_bot R] at h
-      exact h
+    have hb : P.1 = ⊥ := Set.mem_singleton_iff.mp
+      ((IsDomain.minimalPrimes_eq_singleton_bot R).le P.property)
     rw [hb]
     exact (ringKrullDim_eq_of_ringEquiv (RingEquiv.quotientBot R)).trans hd
   · intro P
