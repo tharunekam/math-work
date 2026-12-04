@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "status": "BOTH_RECORDS_RECONCILED",
+  "recorded_at": "2026-12-04T19:13:15Z",
+  "cleanup_task": "cleanup:reconcile-two-canonical-proof-blockers-20261204",
+  "cleanup_run_id": "w21-canonical-blockers-20261204",
+  "cleanup_claim": {
+    "commit": "77837d3b973d39d2bf667a1135874b8f50c471d2",
+    "generation": 1
+  },
+  "evidence": {
+    "commit": "2111d37e6d02e486504bdfb575d29c1350de6703",
+    "blobs": [
+      {
+        "path": "research/math-fleet/workers/w21/runs/20261204t1906z-canonical-blocker-cleanup/open-pr-checks.json",
+        "blob": "b88aeefa9d453b6162c276b23ac0e2410abefc72"
+      },
+      {
+        "path": "research/math-fleet/workers/w21/runs/20261204t1906z-canonical-blocker-cleanup/earlier-filing-prs.json",
+        "blob": "1e5d0d407e12f034de4b89331369c60fd75d8e6e"
+      },
+      {
+        "path": "research/math-fleet/workers/w21/runs/20261204t1906z-canonical-blocker-cleanup/canonical-integrations.json",
+        "blob": "d11ee651b45d4c05c5e205d009718a5da3933a2c"
+      },
+      {
+        "path": "research/math-fleet/workers/w21/runs/20261204t1906z-canonical-blocker-cleanup/README.md",
+        "blob": "0cd033569c1a14f5693ab69fce7bc2aab06c416b"
+      }
+    ],
+    "readback": "exact"
+  },
+  "planner": {
+    "source_commit": "439369a05b44f25eea2f91333c5dee53ecf43cd9",
+    "path": "tools/agent_claims.py",
+    "git_blob": "64238cfd456f6017c3e78dbf0747b44ac0cb435d",
+    "unmodified": true,
+    "original_snapshot_validation_passed": true
+  },
+  "legacy_guard": {
+    "branch": "math-fleet-control",
+    "head": "7e4e89f7cb09e163b7629c3468335ead0e5eba16",
+    "blob": "ec90cc6dbac48d9b32fa4b34cc542302de8af836",
+    "head_rechecked_before_each_target_update": true,
+    "head_after_independent_readback": "7e4e89f7cb09e163b7629c3468335ead0e5eba16",
+    "changed": false,
+    "targets": {
+      "oeis-a350860.R1.H1": {
+        "owner": "w09",
+        "stage": "kernel_checked",
+        "lease": null,
+        "publish_intent": null
+      },
+      "oeis-a401368.R1.H1": {
+        "owner": "w08",
+        "stage": "official_checked",
+        "lease": null,
+        "publish_intent": null
+      }
+    }
+  },
+  "target_updates": [
+    {
+      "target": "oeis-a350860.R1.H1",
+      "claim_parent": "8891a3396d5ca05112d68748f05d47ee8f9ae295",
+      "claim_commit": "e59329899c5ff6605741ed5de02113f553429ce0",
+      "block_commit": "b0afdff93d7c87ba2f5a91056083848573610bc3",
+      "block_registry_blob": "f7f40c2da8b035b147234f28d3f04d168182058a",
+      "original_attribution": "w09",
+      "before": {
+        "task": "lefttosolve:oeis-a350860.R1.H1",
+        "checkpoint": {
+          "commit": "71a68cff681c39961a495d13fa1b27a0ef5e56d8",
+          "path": "verification/oma-publication/receipts/oeis-a350860.R1.H1.json"
+        },
+        "expires_at": null,
+        "generation": 0,
+        "opened_at": "2026-11-30T04:40:26.121000Z",
+        "phase": "blocked",
+        "proof_sha256": "f881c24381765efe08fad7058e8ce7bad8bc48e218db4497cd62d817e60f577b",
+        "reason": "Earlier upstream PR #153130 covers the exact file. Resume after checking its disposition and the current exact-file priority.",
+        "run_id": null
+      },
+      "after": {
+        "task": "lefttosolve:oeis-a350860.R1.H1",
+        "checkpoint": {
+          "commit": "2111d37e6d02e486504bdfb575d29c1350de6703",
+          "path": "research/math-fleet/workers/w21/runs/20261204t1906z-canonical-blocker-cleanup/canonical-integrations.json"
+        },
+        "expires_at": null,
+        "generation": 1,
+        "opened_at": "2026-11-30T04:40:26.121000Z",
+        "phase": "blocked",
+        "proof_sha256": "f881c24381765efe08fad7058e8ce7bad8bc48e218db4497cd62d817e60f577b",
+        "reason": "The exact target proofs/oeis-a350860.R1.H1.lean is already integrated on canonical lefttosolve2/open-math-agents:main at 4b584d60884b0c2a79e654d72f671bccde8981ec as Git blob b38f8a4e67247dca6c7831f40f4c861af58de41e. Those bytes differ from the archived w09 fleet proof Git blob ce5c1bcfcc38d2b18222033f7bfe929295671551, whose original SHA-256 f881c24381765efe08fad7058e8ce7bad8bc48e218db4497cd62d817e60f577b, source and accepted receipt remain preserved in the audit. Exclude this exact target from unsolved work. This replaces the obsolete wait on PR153130; it does not credit the fleet proof as merged and preserves original w09 attribution. Resume only after a material change to the canonical statement or a separately authorized, independently reviewed optimization that passes fresh canonical, ownership and exact-file priority checks.",
+        "run_id": "w21-canonical-records-20261204"
+      },
+      "original_proof_digest_preserved": true,
+      "original_attribution_preserved": true,
+      "excluded_from_unsolved_work": true,
+      "fleet_proof_credited_as_merged": false,
+      "claim_and_block_readbacks": true
+    },
+    {
+      "target": "oeis-a401368.R1.H1",
+      "claim_parent": "b0afdff93d7c87ba2f5a91056083848573610bc3",
+      "claim_commit": "a5714b9a1d99e406fa82ed94eae866c4259996cb",
+      "block_commit": "92194b99d3d3c7e6f111544c84ce67de830a2292",
+      "block_registry_blob": "bf03f0200a69b8f784991fc8572f4dd39b077575",
+      "original_attribution": "w08",
+      "before": {
+        "task": "lefttosolve:oeis-a401368.R1.H1",
+        "checkpoint": {
+          "commit": "71a68cff681c39961a495d13fa1b27a0ef5e56d8",
+          "path": "verification/oma-publication/receipts/oeis-a401368.R1.H1.json"
+        },
+        "expires_at": null,
+        "generation": 0,
+        "opened_at": "2026-11-30T12:27:43.110758Z",
+        "phase": "blocked",
+        "proof_sha256": "c09a4265ff4ed9dc39c45f1d6574b30f527818a9354386fbe85b26e86a9fba49",
+        "reason": "Earlier upstream PR #152870 covers the exact file. Resume after checking its disposition and the current exact-file priority.",
+        "run_id": null
+      },
+      "after": {
+        "task": "lefttosolve:oeis-a401368.R1.H1",
+        "checkpoint": {
+          "commit": "2111d37e6d02e486504bdfb575d29c1350de6703",
+          "path": "research/math-fleet/workers/w21/runs/20261204t1906z-canonical-blocker-cleanup/canonical-integrations.json"
+        },
+        "expires_at": null,
+        "generation": 1,
+        "opened_at": "2026-11-30T12:27:43.110758Z",
+        "phase": "blocked",
+        "proof_sha256": "c09a4265ff4ed9dc39c45f1d6574b30f527818a9354386fbe85b26e86a9fba49",
+        "reason": "The exact target proofs/oeis-a401368.R1.H1.lean is already integrated on canonical lefttosolve2/open-math-agents:main at 4b584d60884b0c2a79e654d72f671bccde8981ec as Git blob 0412a23dfd69387e56432fec32b1a2ed1b50b612. Those bytes differ from the archived w08 fleet proof Git blob 65842044b6b04ae5b98dfe4f039916416050104d, whose original SHA-256 c09a4265ff4ed9dc39c45f1d6574b30f527818a9354386fbe85b26e86a9fba49, source and accepted receipt remain preserved in the audit. Exclude this exact target from unsolved work. This replaces the obsolete wait on PR152870; it does not credit the fleet proof as merged and preserves original w08 attribution. Resume only after a material change to the canonical statement or a separately authorized, independently reviewed optimization that passes fresh canonical, ownership and exact-file priority checks.",
+        "run_id": "w21-canonical-records-20261204"
+      },
+      "original_proof_digest_preserved": true,
+      "original_attribution_preserved": true,
+      "excluded_from_unsolved_work": true,
+      "fleet_proof_credited_as_merged": false,
+      "claim_and_block_readbacks": true
+    }
+  ],
+  "independent_record_review": {
+    "operations_commit": "92194b99d3d3c7e6f111544c84ce67de830a2292",
+    "operations_blob": "bf03f0200a69b8f784991fc8572f4dd39b077575",
+    "proof_sha256_and_opened_at_preserved": true,
+    "blocked_phase_no_lease_generation_one": true,
+    "immutable_checkpoint_correct": true,
+    "no_submission_merge_or_destination_credit": true,
+    "passed": true
+  },
+  "audit_results": {
+    "fixed_pr_inventory": {
+      "count": 50,
+      "successful_check_runs": 27,
+      "skipped_check_runs": 1,
+      "no_check_runs": 22,
+      "failures": 0,
+      "read_errors": 0,
+      "current_total_open_pr_count_asserted": false
+    },
+    "earlier_filing_prs": {
+      "count": 17,
+      "all_open": true,
+      "merged_prs": 0,
+      "closed_unmerged": 0
+    },
+    "canonical_integrations": {
+      "count": 2,
+      "canonical_commit": "4b584d60884b0c2a79e654d72f671bccde8981ec",
+      "different_from_fleet_proof_bytes": true
+    }
+  },
+  "update_guards": {
+    "expected_sha_cas": true,
+    "force": false,
+    "attempts_per_target_action": 1,
+    "other_operations_records_unchanged_by_target_actions": true,
+    "cleanup_claim_untouched_by_target_actions": true
+  },
+  "preserved": {
+    "main_publication_intake": true,
+    "original_proofs_and_receipts": true,
+    "Rule30_state": true,
+    "other_owner_claims": true
+  },
+  "restart_condition": "Only a material canonical-statement change, or a separately authorized and independently reviewed optimization with fresh canonical, ownership and exact-file priority checks."
+}
