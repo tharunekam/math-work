@@ -102,7 +102,7 @@ theorem asInverse_boundary_iff {x b : K} (h : x=0 ∨ x=1) :
 
 /-- The Artin–Schreier subfield criterion, directly inside the canonical
 quadratic extension, avoids choosing an embedding between two GaloisField types. -/
-theorem as_exists_fixed_root_iff {m : ℕ} (hm : 0<m) {c : GaloisField 2 (m+m)}
+theorem as_exists_fixed_root_iff {m : ℕ} (hm : 0 < m) {c : GaloisField 2 (m+m)}
     (hc : c^(2^m)=c) :
     (∃ y : GaloisField 2 (m+m), y^(2^m)=y ∧ y^2+y=c) ↔ asTraceSum m c=0 := by
   constructor
@@ -117,7 +117,7 @@ theorem as_exists_fixed_root_iff {m : ℕ} (hm : 0<m) {c : GaloisField 2 (m+m)}
 /-- The interior base pair is produced inside the exact same field as the
 circle lifts. Both inputs are Frobenius-fixed and the unique pair at this
 output, except for the extra boundary pair at b=1. -/
-theorem asInverse_fixed_pair_of_trace_zero {m : ℕ} (hm : 0<m) {b : GaloisField 2 (m+m)}
+theorem asInverse_fixed_pair_of_trace_zero {m : ℕ} (hm : 0 < m) {b : GaloisField 2 (m+m)}
     (hb : b≠0) (hfix : b^(2^m)=b) (htr : asTraceSum m b⁻¹=0) :
     ∃ t : GaloisField 2 (m+m), t^(2^m)=t ∧ (t+1)^(2^m)=t+1 ∧ t≠0 ∧ t+1≠0 ∧
       t⁻¹+(t+1)⁻¹=b ∧ ∀ x : GaloisField 2 (m+m),

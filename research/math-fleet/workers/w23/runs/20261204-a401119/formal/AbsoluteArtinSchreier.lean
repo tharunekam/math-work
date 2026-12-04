@@ -12,9 +12,11 @@ theorem as_square_add (a b : K) : (a+b)^2=a^2+b^2 := by
   change (a+b)^(2^1)=a^(2^1)+b^(2^1)
   rw [add_pow_char_pow]
 
+omit [CharP K 2] in
 theorem as_frob_succ (x : K) (n : ℕ) : (x^(2^n))^2=x^(2^(n+1)) := by
   rw [←pow_mul,pow_succ 2 n]
 
+omit [CharP K 2] in
 theorem asTraceSum_succ (n : ℕ) (x : K) :
     asTraceSum (n+1) x=asTraceSum n x+x^(2^n) := Finset.sum_range_succ _ _
 
@@ -114,7 +116,7 @@ theorem galoisField_artinSchreier_iff {n : ℕ} (hn : n≠0) (a : GaloisField 2 
   have hβ' : asTraceSum n β=1 := by rw [←algebraMap_trace_eq_asTraceSum hn,hβ,map_one]
   apply exists_artinSchreier_iff_trace_zero (β:=β) _ hβ'
   intro x
-  letI : Fintype (GaloisField 2 n) := Fintype.ofFinite _
+  let _ : Fintype (GaloisField 2 n) := Fintype.ofFinite _
   rw [←GaloisField.card 2 n hn,Nat.card_eq_fintype_card,FiniteField.pow_card]
 
 theorem galoisField_artinSchreier_iff_algebraTrace {n : ℕ} (hn : n≠0) (a : GaloisField 2 n) :
