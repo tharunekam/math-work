@@ -111,3 +111,7 @@ Read [AnchorCore.md](AnchorCore.md). The new argument bounds arbitrary correlate
 ## Successor run: robust bounded-edit packing and verified AnchorCore
 
 Read [NearRowPacking.md](NearRowPacking.md). All six modules in hosted run 47372740718 passed (33 audits); AnchorCore is promoted unchanged (19 verified helper records). The new mask bound (28) and weak-anchor bottleneck (29) handle bounded-edit rows that actually alter designated witnesses. The degree gate (31) is conditional on weak vertices. The NearRows finite draft awaits fresh hosted verification. Neither convergence nor the answer is established.
+
+## Successor run: exact single-flip packing and verified NearRows
+
+Read [SingleFlipPacking.md](SingleFlipPacking.md). All seven modules in run 47373695982 passed (37 audits); NearRows is promoted unchanged (20 verified helper records). The new restricted transversal gate is necessary and sufficient for single-flip pairs; exact one-sided group ILP (34) includes a fractional dual. The exhaustive Paley17 test checked 666451 anchors and all pair tests agreed. SingleFlip draft awaits verification. The parent remains open.
