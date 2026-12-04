@@ -44,9 +44,9 @@ theorem kasami_gold_digit_contradiction {m a b s : ℕ} (hm : 5 ≤ m)
     intro h
     exact (Nat.not_le_of_lt hb) (Nat.le_of_dvd hb0 ((ZMod.natCast_eq_zero_iff _ _).mp h))
   have htwo : 2 * (a : ZMod m) ≠ 0 :=
-    four_index_unit_small_ne_zero hcop (by decide : 0 < 2) (by omega)
+    four_index_unit_small_ne_zero (d := 2) hcop (by decide) (Nat.lt_of_lt_of_le (by decide : 2 < 5) hm)
   have hthree : 3 * (a : ZMod m) ≠ 0 :=
-    four_index_unit_small_ne_zero hcop (by decide : 0 < 3) (by omega)
+    four_index_unit_small_ne_zero (d := 3) hcop (by decide) (Nat.lt_of_lt_of_le (by decide : 3 < 5) hm)
   have hp0 : p ≠ 0 := by
     intro h
     apply htwo
@@ -144,7 +144,7 @@ theorem kasami_gold_product_not_four_power {m a b : ℕ} (hm : 5 ≤ m)
     have hte : 2 ^ t = 4 ^ (t / 2) := by
       calc
         2 ^ t = 2 ^ (2 * (t / 2)) := congrArg (fun i : ℕ => 2 ^ i) (by omega)
-        _ = 4 ^ (t / 2) := by rw [pow_mul]
+        _ = 4 ^ (t / 2) := by norm_num [pow_mul]
     rw [hte] at ht3
     exact (by decide : ¬ Nat.ModEq 3 1 2) ((hfour (t / 2)).symm.trans ht3)
   have hto : 2 ^ t = 2 * 4 ^ (t / 2) := by
@@ -166,7 +166,7 @@ theorem kasami_gold_product_not_four_power {m a b : ℕ} (hm : 5 ≤ m)
   apply kasami_gold_digit_contradiction hm ha0 ha hcop hb0 hb (Nat.mod_lt (t / 2) (by omega))
   apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.cast_add, Nat.cast_pow,
-    Nat.cast_ofNat, Nat.cast_zero, pow_zero, four_power_cast_mod_index, add_zero]
+    Nat.cast_ofNat, Nat.cast_one, pow_zero, four_power_cast_mod_index, add_zero]
   rw [pow_add (4 : R) (2 * a) b, pow_add (4 : R) a b, hpow]
   change 1 + (A ^ 2 + (B + A ^ 2 * B)) = A + (A * B + ((4 : R) ^ (t / 2) + (4 : R) ^ (t / 2)))
   linear_combination hpz - (B + 1) * hdz
