@@ -1,13 +1,17 @@
 name: JSP801 proportional rank-three replay
 on:
   push:
-    branches: [research/justin-sun/jsp-000801-proportional-replay-20261204t1151z]
+    branches: [research/justin-sun/jsp-000801-proportional-replay-20261204t1354z]
 permissions:
   contents: read
 jobs:
   replay:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        weights: ['3 13 15', '5 7 11', '5 9 11', '7 9 13']
     steps:
       - name: Compile and compare scalar and tuple proof searches
         shell: bash
@@ -16,10 +20,10 @@ jobs:
           git init /tmp/jsp801-replay
           cd /tmp/jsp801-replay
           git remote add origin https://github.com/tharunekam/math-work.git
-          git fetch --depth=1 --no-tags origin 5aa077c8b5146056a05b2579eeb427dd267b937c
+          git fetch --depth=1 --no-tags origin bbdf33b40a3d1c3cff547169e28473d915b7f618
           git checkout --detach FETCH_HEAD
           g++ --version
           python3 --version
           script=research/justin-sun/jsp-000801/theorem128-rank3-proportional/replay.py
           python3 "$script" --inventory
-          python3 "$script"
+          python3 "$script" --weights ${{ matrix.weights }}
