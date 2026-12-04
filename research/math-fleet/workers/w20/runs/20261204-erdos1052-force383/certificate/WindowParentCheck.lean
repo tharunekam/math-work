@@ -61,10 +61,10 @@ theorem Witness.window_terminal_of_checks {s : State} (w : Witness s)
   have krange : k ∈ List.range (T / (2 * c.value) + 1) :=
     List.mem_range.mpr (Nat.lt_succ_of_le ((Nat.le_div_iff_mul_le dpos).mpr total))
   have test := all_true_of_mem _ _ row krange
-  have kcond : 0 < k ∧ 2 * k * c.value - 1 < T := ⟨kpos,by simpa only [kval] using hiT⟩
+  have kcond : 0 < k ∧ i < T := ⟨kpos,hiT⟩
   have failed : k < m ∧ ¬ c.oddPart * FleetOddTerminalCost.oddCost (k-1) ∣ s.budget := by
     have live := composite_false_of_prime composite sound i ip
-    simpa only [if_pos kcond, kval, live, Bool.false_or, decide_eq_true_eq] using test
+    simpa only [kval, if_pos kcond, live, Bool.false_or, decide_eq_true_eq] using test
   have qless : q < i := by
     have g := FleetMinimumTerminal.prime_successor_growth qp ip qlarge ilarge
       (show q ∣ i+1 from ⟨t,formt⟩)

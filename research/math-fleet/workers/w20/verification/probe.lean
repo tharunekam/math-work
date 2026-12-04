@@ -3364,7 +3364,7 @@ end
 section
 
 
-/- UNCOMPILED SEMANTIC BRIDGE. Uses CertificateCoarseSum, LinearLeafSemantics,
+/- UNCOMPILED V3 REPLACEMENT for CoarseSumSemantics.lean (same public API). Uses CertificateCoarseSum, LinearLeafSemantics,
 LinearDirectSemantics and their mathematical dependencies. The cheap leaf is a
 sufficient cap using only the original dyadic scan and the universal charge
 bound; a code-1 leaf may still use the existing full direct producer. -/
@@ -3554,18 +3554,19 @@ theorem Witness.nonpure_exact_linear_product {s : State} (w : Witness s)
       omega)) covered budget
   exact paid
 
-theorem leafOKCoarseSum_sound (composite : ℕ → Bool)
-    (sound : ∀ n, composite n = true → ¬ n.Prime)
-    (small : smallPureCheck composite = true) (s : State)
-    (accepted : leafOKCoarseSum composite s = true) : ¬ Counterexample s := by
-  rintro ⟨w⟩
-  let m := linearMinimum s.tokens
-  let W := coarseSumIncrement composite s.lower m
+/-- Common closing theorem for any pointwise token weights validated by
+    linearChecks. The conservative coarse weights, cached exact prices, or a
+    mixture can all be used with the same additive product and need correction. -/
+theorem Witness.false_of_checked_sum {s : State} (w : Witness s)
+    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (small : smallPureCheck composite = true) (m : ℕ) (W : ℕ → ℕ)
+    (checks : linearChecks composite s m W = true)
+    (facts : (s.tokens.map W).sum < scale ∧ 9 * s.budget ≤ 2 * 2 ^ s.exponent ∧
+      (roundedPure composite s.lower + 1) * 2 ^ s.exponent <
+        9 * s.budget * (scale - (s.tokens.map W).sum)) : False := by
   let U := (s.tokens.map W).sum
   let D := scale - U
   let P := roundedPure composite s.lower
-  have facts : U < scale ∧ 9 * s.budget ≤ 2 * 2 ^ s.exponent ∧
-      (P + 1) * 2 ^ s.exponent < 9 * s.budget * (scale - U) := of_decide_eq_true accepted
   have dNat : 0 < D := Nat.sub_pos_of_lt facts.1
   have dpos : (0 : ℚ) < D := by exact_mod_cast dNat
   have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
@@ -3579,7 +3580,7 @@ theorem leafOKCoarseSum_sound (composite : ℕ → Bool)
   have nonpure_cap : (∏ r ∈ nonpure, refinedCharge composite r) ≤ (scale : ℚ) / D := by
     rw [neq]
     exact (w.nonpure_exact_linear_product composite sound m W
-      (coarseSumChecks_by_construction composite s w.token_primes w.lower_large)).trans
+      checks).trans
         (coarseSum_weight_product s.tokens W facts.1)
   have pure_cap : (∏ r ∈ pure, refinedCharge composite r) ≤ (P : ℚ) / scale :=
     pure_refined_product_bound composite sound pure s.lower
@@ -3605,6 +3606,16 @@ theorem leafOKCoarseSum_sound (composite : ℕ → Bool)
   have hd : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
   have last : (P : ℚ) / D < s.need := (div_lt_div_iff₀ dpos hd).mpr crossedQ
   exact (not_lt_of_ge bound) ((w.need_lt_refined_terminals composite sound).trans' last)
+
+theorem leafOKCoarseSum_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (small : smallPureCheck composite = true) (s : State)
+    (accepted : leafOKCoarseSum composite s = true) : ¬ Counterexample s := by
+  rintro ⟨w⟩
+  exact w.false_of_checked_sum composite sound small (linearMinimum s.tokens)
+    (coarseSumIncrement composite s.lower (linearMinimum s.tokens))
+    (coarseSumChecks_by_construction composite s w.token_primes w.lower_large)
+    (of_decide_eq_true accepted)
 
 end FleetCertificate
 
@@ -3978,7 +3989,7 @@ theorem truncatedDivisors_eq (L : ℕ) (ps : List ℕ) :
     rw [truncatedDivisors, forceChildTokens_eq, ih, divisorList, List.filter_append]
     by_cases zero : p = 0
     · subst p
-      simp only [if_pos rfl, truncated_map_zero, truncated_divisor_count]
+      simp only [if_pos rfl, truncated_map_zero, truncated_divisor_count, if_true]
     · have pp := Nat.pos_of_ne_zero zero
       rw [if_neg zero, truncated_map_positive _ _ _ pp]
       by_cases skip : L < p ∧ 0 ∉ ps
@@ -4056,9 +4067,14 @@ theorem abundanceFloor_iff (T K r : ℕ) :
       omega
   · have smallK : K ≤ T := Nat.le_of_not_gt hk
     have kr := Nat.mul_le_mul_right r smallK
-    have tr := Nat.mul_le_mul_left T (Nat.le_succ r)
+    have tr : T * r ≤ T * (r + 1) := Nat.mul_le_mul_left T (Nat.le_succ r)
+    have miss : ¬ T * (r + 1) < K * r := not_lt_of_ge (kr.trans tr)
     rw [abundanceFloor, if_neg hk]
-    omega
+    constructor
+    · intro h
+      exact False.elim (miss h)
+    · rintro ⟨h, _⟩
+      exact False.elim ((Nat.lt_irrefl 0) h)
 
 theorem choice_abundance_lower_iff (s : State) (c : Choice) :
     2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value ↔
@@ -4649,3 +4665,94 @@ end
 #print axioms FleetTerminalWindow.parent_cofactor_budget
 #print axioms FleetTerminalWindow.erase_window_balance
 #print axioms FleetTerminalWindow.exchange_identity
+
+section
+
+
+/- UNCOMPILED HYBRID PRODUCER. The existing validated price table is reused
+rather than duplicated. On a cache hit the exact refined price is available
+without scanning; a miss uses the coarse charge and performs no parent scan. -/
+namespace FleetCertificate.SharedPrice
+
+def cacheCoarseIncrement (bad : ℕ → Bool) (t : PriceTree) (N m q : ℕ) : ℕ :=
+  let singleton := match query q N t with
+    | some v => v - scale
+    | none => ceilDiv (2 * scale) (dyadicFloor bad q N - 1)
+  max singleton (ceilDiv scale (linearLower N m q - 1))
+
+def cacheCoarseSumLeaf (bad : ℕ → Bool) (t : PriceTree) (s : State) : Bool :=
+  let m := linearMinimum s.tokens
+  let U := (s.tokens.map (cacheCoarseIncrement bad t s.lower m)).sum
+  let P := roundedPure bad s.lower
+  let T := 2 ^ s.exponent
+  let K := 9 * s.budget
+  decide (U < scale ∧ K ≤ 2 * T ∧ (P + 1) * T < K * (scale - U))
+
+end FleetCertificate.SharedPrice
+
+end
+
+section
+
+
+/- UNCOMPILED. Requires CertificateCachedCoarseSum, the verified shared-price
+query API, and CoarseSumSemanticsV3 in place of the older CoarseSumSemantics.
+Cache soundness is used only on hits; misses use the universal coarse price. -/
+namespace FleetCertificate.SharedPrice
+
+theorem cacheCoarseChecks (bad : ℕ → Bool) (t : PriceTree) (valid : treeValid bad t = true)
+    (s : State) (primes : ∀ q ∈ s.tokens, q.Prime) (large : 3 < s.lower) :
+    linearChecks bad s (linearMinimum s.tokens)
+      (cacheCoarseIncrement bad t s.lower (linearMinimum s.tokens)) = true := by
+  let m := linearMinimum s.tokens
+  let W := cacheCoarseIncrement bad t s.lower m
+  apply linear_all_intro
+  intro q hq
+  let r := dyadicFloor bad q s.lower
+  let L := linearLower s.lower m q
+  have rlarge : 1 < r := dyadicFloor_one_lt_of_token bad q s.lower (primes q hq)
+  have Lge : s.lower ≤ L := le_max_left _ _
+  have Lden : 0 < L - 1 := by omega
+  have halfWeight : ceilDiv scale (L - 1) ≤ W q := le_max_right _ _
+  have half := (ceilDiv_cover scale (L - 1) Lden).trans
+    (Nat.mul_le_mul_right (L - 1) halfWeight)
+  have price : chargeCheck bad r (scale + W q) = true := by
+    cases hit : query q s.lower t with
+    | none =>
+      have first : ceilDiv (2 * scale) (r - 1) ≤ W q := by
+        change _ ≤ cacheCoarseIncrement bad t s.lower m q
+        unfold cacheCoarseIncrement
+        rw [hit]
+        exact le_max_left _ _
+      have den : 0 < r - 1 := by omega
+      exact coarseSum_price bad r (W q) rlarge
+        ((ceilDiv_cover (2 * scale) (r - 1) den).trans (Nat.mul_le_mul_right (r - 1) first))
+    | some v =>
+      have exactPrice : roundedCharge bad r = v := query_ok bad q s.lower v t valid hit
+      have first : v - scale ≤ W q := by
+        change _ ≤ cacheCoarseIncrement bad t s.lower m q
+        unfold cacheCoarseIncrement
+        rw [hit]
+        exact le_max_left _ _
+      exact roundedCharge_checked_of_le bad r (scale + W q) rlarge (by omega)
+  have row : (decide (m ≤ q) && chargeCheck bad r (scale + W q) &&
+      decide (scale ≤ W q * (L - 1))) = true := by
+    simp only [Bool.and_eq_true]
+    exact ⟨⟨decide_eq_true (linearMinimum_le s.tokens q hq), price⟩, decide_eq_true half⟩
+  exact row
+
+theorem cacheCoarseSumLeaf_sound (bad : ℕ → Bool)
+    (sound : ∀ n, bad n = true → ¬ n.Prime) (small : smallPureCheck bad = true)
+    (t : PriceTree) (valid : treeValid bad t = true) (s : State)
+    (accepted : cacheCoarseSumLeaf bad t s = true) : ¬ Counterexample s := by
+  rintro ⟨w⟩
+  exact w.false_of_checked_sum bad sound small (linearMinimum s.tokens)
+    (cacheCoarseIncrement bad t s.lower (linearMinimum s.tokens))
+    (cacheCoarseChecks bad t valid s w.token_primes w.lower_large)
+    (of_decide_eq_true accepted)
+
+end FleetCertificate.SharedPrice
+
+end
+
+#print axioms FleetCertificate.SharedPrice.cacheCoarseSumLeaf_sound

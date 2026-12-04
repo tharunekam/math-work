@@ -89,7 +89,7 @@ theorem truncatedDivisors_eq (L : ℕ) (ps : List ℕ) :
     rw [truncatedDivisors, forceChildTokens_eq, ih, divisorList, List.filter_append]
     by_cases zero : p = 0
     · subst p
-      simp only [if_pos rfl, truncated_map_zero, truncated_divisor_count]
+      simp only [if_pos rfl, truncated_map_zero, truncated_divisor_count, if_true]
     · have pp := Nat.pos_of_ne_zero zero
       rw [if_neg zero, truncated_map_positive _ _ _ pp]
       by_cases skip : L < p ∧ 0 ∉ ps

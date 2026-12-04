@@ -30,9 +30,14 @@ theorem abundanceFloor_iff (T K r : ℕ) :
       omega
   · have smallK : K ≤ T := Nat.le_of_not_gt hk
     have kr := Nat.mul_le_mul_right r smallK
-    have tr := Nat.mul_le_mul_left T (Nat.le_succ r)
+    have tr : T * r ≤ T * (r + 1) := Nat.mul_le_mul_left T (Nat.le_succ r)
+    have miss : ¬ T * (r + 1) < K * r := not_lt_of_ge (kr.trans tr)
     rw [abundanceFloor, if_neg hk]
-    omega
+    constructor
+    · intro h
+      exact False.elim (miss h)
+    · rintro ⟨h, _⟩
+      exact False.elim ((Nat.lt_irrefl 0) h)
 
 theorem choice_abundance_lower_iff (s : State) (c : Choice) :
     2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value ↔
