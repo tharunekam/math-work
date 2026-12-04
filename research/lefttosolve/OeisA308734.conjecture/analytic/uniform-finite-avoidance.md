@@ -11,6 +11,20 @@ Take \(H(k)=h_k\). Among the \(k+1\) disjoint intervals \((z_i,z_{i+1}]\) one co
 
 In particular \(k(n)=\max(\{k\ge1:8\cdot25^{H(k)}<n\}\cup\{0\})\) tends to infinity with \(n\). Every eligible list of at most \(k(n)\) primes is avoided by exponents of size \(O(\log n)\) giving a positive residual. The displayed recurrence makes this inverse grow very slowly. This can also be read without regularity assumptions outside the cutoff \(z_i\) in the successful split.
 
+## Unconditional compression if the local system is soluble
+
+Fix the same dyadic shape and any finite inert prime set \(P\), with no Wieferich assumption. Suppose an exponent pair \(b_*,d_*\) makes all \(v_p(R)\) even. Set \(L=\operatorname{lcm}(2,\{p-1:p\in P\})\), \(J=\prod_{p\in P}p^2\), and \(T=LJ\). One can then obtain even valuations with \(0\le b\le2T+2,\ 0\le d<T\), and keep them for every nonnegative shift \(d\mapsto d+tT\).
+
+Take \(d_0=d_*\bmod L\). If \(3\in P\), write \(\alpha_3=v_3(25^L-1)=1+v_3(L)\) and \(r=\lceil(\alpha_3+2)/2\rceil\); otherwise take \(r=0\). If \(b_*<r\), freeze \(b=b_*\) and permit only shifts of the second exponent. Otherwise choose \(b_0\equiv b_*\bmod L\) in \([r,r+L-1]\) and permit both exponent shifts by multiples of \(L\). In this latter case \(9^b\) vanishes modulo \(3^{\alpha_3+2}\) whenever 3 belongs to \(P\).
+
+At \(p>3\), let \(\alpha_p\) be the minimum of \(v_p(g^L-1)\) over the movable bases \(g\in\{9,25\}\). These valuations are finite and positive. At 3 use only the base 25 and the preceding value of \(\alpha_3\). In each case the initial residual agrees with the original one modulo \(p^{\alpha_p}\). The frozen bases are unchanged, or vanish to the specified precision at 3. Thus, if the residual has valuation below \(\alpha_p\), that valuation is already even and is preserved by all allowed shifts.
+
+Otherwise choose a movable \(g\) attaining \(\alpha_p\) and keep the other shift zero modulo \(p^2\). If \(W\) is its current restricted term and \(V\) the other term, \(W\) is a unit modulo \(p\). Let \(e\) be the least even integer \(\ge\alpha_p\). The desired multiplier \((n-V-p^e)/W\) is 1 modulo \(p^{\alpha_p}\). The powers \((g^L)^t,\ t\bmod p^2\), run through precisely the \(p^2\) classes \(1\bmod p^{\alpha_p}\) modulo \(p^{\alpha_p+2}\). Indeed \(v_p((g^L)^{p^j}-1)=\alpha_p+j\) by the binomial theorem for odd \(p\). Select a shift \(Lt\) to obtain \(R\equiv p^e\bmod p^{\alpha_p+2}\). This fixes the exact even valuation since \(e\le\alpha_p+1\).
+
+Combine the two independent shift parameters by the Chinese remainder theorem over \(t_b,t_d\bmod J\), or combine \(t_d\) alone when \(b\) is frozen. The bounds follow using representatives in \([0,J-1]\), since \(r\le L+2\). Finally \(v_p(25^T-1)\ge v_p(25^L-1)+2\ge\alpha_p+2\) at every relevant prime. Future \(d\)-shifts by \(T\) preserve all the selected valuations.
+
+This gives a uniform cardinality dichotomy. In the preceding threshold-gap argument, instead use \(T_z=\operatorname{lcm}(2,\{p-1:p\le z,\ p\equiv3\bmod4\})\prod_{p\le z,\ p\equiv3\bmod4}p^2\), \(h_i=(k+3)T_{z_i}+3\), \(z_{i+1}=8\cdot25^{h_i}\), \(z_0=3\). In the empty gap, if the lower-prime subsystem has any solution, compress it and try \(k+1\) shifts of \(d\) by \(T_{z_i}\). The remaining larger primes can block at most \(k\) candidates. If the whole system has no solution even with arbitrarily large exponents, its bounded-prime lower subsystem already has no solution. This statement is unconditional and distinguishes local insolubility for the chosen shape from a height obstruction. It does not assert that every lower subsystem is soluble.
+
 ## Simultaneous residuals can require many different obstructors
 
 There are arbitrarily large **represented** \(n\equiv7\bmod8\) with \(k\gg\sqrt{\log n}\) positive failed residuals such that no inert prime divides two of them. In particular their odd-valuation obstructors are pairwise disjoint, so every cover of these failures needs at least \(k\) primes.

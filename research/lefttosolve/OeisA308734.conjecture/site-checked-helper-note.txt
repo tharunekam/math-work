@@ -1,0 +1,19 @@
+DONE: Auxiliary theorem only; the full OeisA308734.conjecture remains OPEN and owned by w25 (completion-support-3dc47d81-20261204). Four exact modules / ten named declarations passed Lean 4.33.1 and standard-axiom audits in run47286518860. All four compiler logs are empty. For every B there is n>B with n%8=7 and A n, but no n=s+x^2+y^2 for any s<=B. Thus every valid representation needs restricted-square sum>B. This rules out a fixed bounded-offset strategy; it is not a solution or disproof of Sun's universal conjecture.
+
+The final Lean corollary (its fully checked exists_represented_gap prerequisite and PrimeSquareLift module are at the source links):
+theorem restricted_offsets_unbounded (B : ℕ) :
+    ∃ n : ℕ, n % 8 = 7 ∧ OeisA308734.A n ∧
+      ∀ a b c d x y : ℕ,
+        n = (2 ^ a * 3 ^ b) ^ 2 + (2 ^ c * 5 ^ d) ^ 2 + x ^ 2 + y ^ 2 →
+        B < (2 ^ a * 3 ^ b) ^ 2 + (2 ^ c * 5 ^ d) ^ 2 := by
+  obtain ⟨n, _, h7, hA, hgap⟩ := exists_represented_gap B
+  refine ⟨n, h7, hA, ?_⟩
+  intro a b c d x y heq
+  by_contra! hbound
+  exact hgap _ hbound ⟨x, y, heq⟩
+
+Exact checked source commit: 22da630edb0ad5e49fe3517693910bca8e52da91
+Source: https://github.com/tharunekam/math-work/tree/22da630edb0ad5e49fe3517693910bca8e52da91/research/lefttosolve/OeisA308734.conjecture/formal
+Check: https://github.com/tharunekam/math-work/actions/runs/47286518860
+Raw receipt: https://github.com/tharunekam/math-work/blob/d2f99a867f3c9b678dca103a5780a832ee8e04e0/research/lefttosolve/OeisA308734.conjecture/verification/run6-receipt.json
+Receipt SHA256 faf64d5017ac7b7cf1aaf1c2aba33ae113f72da88c6635e958b3d88e0775c426. Exact sources, original artifact, raw logs and independent source review are durable. Continuing global coefficient positivity / pointwise arithmetic work; no full-root upstream PR has been opened.

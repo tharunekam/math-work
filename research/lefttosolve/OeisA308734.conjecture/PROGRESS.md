@@ -22,8 +22,14 @@ The root independently reviewed the exact sources and matched raw receipt, all h
 
 ## Current pointwise approaches
 
-The analytic lane has derived an exact bilinear divisor expression for each primitive residue class, with a concrete unproved one-sided lower bound sufficient for the full theorem. Multiplicative independence of3 and5 gives only finite exact offset collisions and a sharp high-modulus Parseval identity; the required signed cancellation across moduli is still missing. The algebraic lane is testing adaptive quaternion transformations and has recorded exact failures of fixed affine transfer and universal one-step descent.
+The analytic lane derived an exact bilinear divisor expression for each primitive class, with a concrete unproved one-sided lower bound sufficient for the full theorem. It also proved bounded-height finite-prime avoidance results with their exact solubility assumptions, and a sharper 2^k box compression for any soluble system avoiding k specified prime divisors. Neither controls every prime obstruction for an arbitrary n.
+
+The actual common-exponent local density has uniform fixed positive moments and positive-proportion support. It differs from the product of one-prime marginal densities: at n31 modulo63 the two exact values are17/63 and58/189. The root replayed all3822 single-prime checks and the coupled example. No pointwise global claim follows from these local results.
+
+The quaternion-shell coupling conjecture with constant1/10 passed the complete small-shell test through1048575 but is false at97100444839; the latter input has512 signed ordered target representations. This rejected numerical conjecture and the independently checked counts are preserved. Generating-functions/POSITIVE_DISSECTIONS.md now gives exact positive mod8 and3-adic recursions; a closing all-input coefficient bound remains missing. The independent lane records further precise offset constructions as ordinary mathematical arguments, separately from the Lean-checked packet.
+
+The07:31UTC publication audit found no new action on the two earlier owned upstream PRs, no ready operation, and no unowned handoff. Other workers had already reconciled the newly observed completed OEIS proofs. Existing owners are preserved.
 
 ## Remaining central obligation
 
-Produce a smooth offset for every input n, with a nonnegative residual that is a sum of two squares, or exhibit and certify an actual counterexample. Density, finite experiments and the obstruction lemmas do not discharge this obligation. Current parallel work develops the complete finite-offset theorem in Lean and audits a positive-density route from current literature while seeking a pointwise arithmetic argument.
+Produce a smooth offset for every input n, with a nonnegative residual that is a sum of two squares, or exhibit and certify an actual counterexample. Density, finite experiments and the obstruction lemmas do not discharge this obligation. The finite-offset Lean theorem is complete; current parallel work seeks a pointwise arithmetic or coefficient argument.
