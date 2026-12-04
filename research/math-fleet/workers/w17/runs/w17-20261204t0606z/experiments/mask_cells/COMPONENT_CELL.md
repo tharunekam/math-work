@@ -1,0 +1,13 @@
+# A broad local exclusion and a failure of the plain quadratic lift
+
+Take the mask I={3,4,5,6,8,11,15}, pivot j=7, residual r=1/2−sum_I w. Assume w≥0 and 0≤r≤w7. The selected graph has four edges: (3,6),(3,7),(4,7),(11,15). The vertices 5 and 8 are isolated in the selection. Let a=w3+w4+w6+r and b=w11+w15. Exact expansion gives
+
+2(1/25−Q(f))=(2/25−a²−b²)+(w3+w4−w6−r)²+(w11−w15)²+4w4w6.
+
+Thus a²+b²≤2/25 certifies the entire mask, directly contradicting the no-sparse assumption. The polytope in the data file requires (a,b) to lie in the convex hull of the ten listed integer pairs divided by 325. In each fan triangle use barycentric coefficients λ_i≥0 summing to 1. The first term, multiplied by 325², is Σ_ij (8450−u_i·u_j) λ_iλ_j. All 72 coefficients in the eight triangles are nonnegative. This is a rational certificate in quadratic lifted features once the two displayed valid square inequalities are included. The explicit checker verifies the graph identity by comparing every polynomial coefficient and verifies the convex fan and its integer coefficients.
+
+This polygon intersects 93/1522 fixed stress points, 59 of them outside all 114 prior mask cells. It intersects 103/1200 hit-and-run points, 67 previously uncovered. Those percentages are exploratory and are not volume bounds. The data file contains a rational anchor with strict independent, coordinate, degree and total-energy conditions, outside all prior 114 cells and all tested literal-C5 regions; no hobs witness is claimed.
+
+To test what the plain shared-moment RLT relaxation can prove, the data also contains exact rational points u,v in this same domain and polygon. Put mean=(u+v)/2 and Z=(uvᵀ+vuᵀ)/2 after normalization. For any affine inequalities g,h nonnegative on u,v, exact linearization gives L_Z(gh)=(g(u)h(v)+g(v)h(u))/2≥0. Thus every such pairwise product inequality is respected, including the usual RLT domain constraints. Nonetheless the lifted single energies for I and its complement J are about .05644 and .05647, both greater than .04, and their lifted pair is about .11292>.08. The signs of the mask-specific no-sparse/hobs inequalities are verified. The lift is not rank one and not PSD, since mean_0²−Z_00=(u_0−v_0)²/4>0. The ordinary high-dimensional floating LP experiment was terminated rather than used as a verdict; the explicit BigInt-checked witness is the precise relaxation result. This is a relaxation witness for the named mask pair only, not for all mask disjunctions.
+
+Run `node verify_component_cell.js component_cell.json mask_cells_114.json` for the exact statement and ratios. The proof covers one region, not the full target.

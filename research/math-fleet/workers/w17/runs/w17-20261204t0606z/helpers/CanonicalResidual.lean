@@ -5483,7 +5483,15 @@ def Residual : Prop :=
 theorem shift_mask_energy (w : MathFleetVegaStructure.V → ℝ) (I : Finset MathFleetVegaStructure.V)
     (j : MathFleetVegaStructure.V) :
     MathFleetVegaCap.Q (MathFleetVegaCap.choose w I j) = MathFleetVegaStructure.Q (MathFleetVegaStructure.choose w I j) := by
-  rw [MathFleetVegaCap.Q_expansion, MathFleetVegaStructure.Q_expansion]
+  have hc : MathFleetVegaCap.choose w I j = MathFleetVegaStructure.choose w I j := by
+    funext z
+    by_cases hz : z ∈ I
+    · simp [MathFleetVegaCap.choose, MathFleetVegaCap.fill, MathFleetVegaStructure.choose,
+        MathFleetVegaStructure.mass, hz]
+    · by_cases hj : z = j <;>
+        simp [MathFleetVegaCap.choose, MathFleetVegaCap.fill, MathFleetVegaStructure.choose,
+          MathFleetVegaStructure.mass, hz, hj]
+  rw [hc, MathFleetVegaCap.Q_expansion, MathFleetVegaStructure.Q_expansion]
 
 theorem H1_of_residual (hr : Residual) : H1 := by
   unfold H1
