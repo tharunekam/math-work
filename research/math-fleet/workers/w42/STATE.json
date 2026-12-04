@@ -3,7 +3,7 @@
   "worker": "w42",
   "worker_branch": "research/math-fleet/w42",
   "run_id": "math04-review-20261204",
-  "updated_at": "2026-12-04T20:51:28Z",
+  "updated_at": "2026-12-04T21:01:06Z",
   "status": "IN_PROGRESS",
   "scope": "Complete and publish the three outstanding Green14 gap-112 cases; preserve the checked reduction route and immutable official verification evidence.",
   "exact_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
@@ -14,7 +14,7 @@
     11249
   ],
   "complete_direct_proof": {
-    "stage": "candidate",
+    "stage": "official checker timeout",
     "sha256": "384fb48cb19932700fbc94b0a0820e20256df47235a2209847d87dc771441100",
     "git_blob": "9567730851a3c119a54a3e244568965d63ce336e",
     "bytes": 421019,
@@ -24,7 +24,11 @@
       "path": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h2/independent-review.json",
       "sha256": "eeab16ddbbf2a81abcb2c548175e004a94e9913140d45e185dacdb5e624e931b",
       "result": "pass for source and composition; official checker pending"
-    }
+    },
+    "verdict": "rejected",
+    "reason": "timeout: over 30 minutes",
+    "receipt": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h2/official-results/47415147622/h2/verdict.json",
+    "failure_artifact_sha256": "910c56ad9ea43d32649b2aaecd837b6ce70453ecb298dc45deac4aa654fe554f"
   },
   "upstream_status": "no new filing",
   "coordination": {
@@ -32,7 +36,7 @@
     "generation": 2,
     "claim_commit": "6084419c1f765776d1cc733db9c5326205acd3e0",
     "run_id": "math04-review-20261204",
-    "expires_at": "2026-12-04T22:05:51Z"
+    "expires_at": "2026-12-04T22:29:53Z"
   },
   "last_completed_work": {
     "publisher_repair_pr": "https://github.com/tharunekam/math-work/pull/165",
@@ -99,8 +103,8 @@
     "h2": {
       "id": 47415147622,
       "name": "Green14 H2 proof and H3 and H4 reduction checks",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "run_number": 1,
       "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47415147622/jobs",
       "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47415147622/logs",
@@ -171,7 +175,19 @@
     "pr": null,
     "run": 47419482109,
     "artifact_sha256": "ea3ee67be4385f0ec490c0391a7fb0a757bd84c75f8fb91e572e3491a6261836",
-    "independent_review_sha256": "9815b2ae1fd7b783e3d9ae3a0378987ce8705bf08ce56aa1bd4bc992eeeac71f"
+    "independent_review_sha256": "9815b2ae1fd7b783e3d9ae3a0378987ce8705bf08ce56aa1bd4bc992eeeac71f",
+    "publication_status": "READY_FOR_PUBLISH",
+    "markers": [
+      "research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h2/publisher-ready.json",
+      "research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h3/publisher-ready.json",
+      "research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h4/publisher-ready.json"
+    ],
+    "pr_creation": {
+      "connector": "403 Resource not accessible by integration",
+      "browser": "GitHub comparison GET server timeout before form",
+      "pr_post_attempted": false,
+      "recovery": "prepare identical files on a current upstream base"
+    }
   },
   "h2_optimized_candidate": {
     "stage": "source-review; not kernel checked",
@@ -238,6 +254,50 @@
       11181,
       11186
     ],
-    "pr": null
+    "pr": null,
+    "jobs": [
+      {
+        "id": 145353555386,
+        "name": "Green14 subcase receipt 11177",
+        "status": "completed",
+        "conclusion": "success",
+        "raw_verdict_audited": false
+      },
+      {
+        "id": 145353555761,
+        "name": "Green14 subcase receipt 11186",
+        "status": "in_progress",
+        "conclusion": null,
+        "raw_verdict_audited": false
+      },
+      {
+        "id": 145353555830,
+        "name": "Green14 subcase receipt 11178",
+        "status": "in_progress",
+        "conclusion": null,
+        "raw_verdict_audited": false
+      },
+      {
+        "id": 145353555841,
+        "name": "Green14 subcase receipt 11179",
+        "status": "in_progress",
+        "conclusion": null,
+        "raw_verdict_audited": false
+      },
+      {
+        "id": 145353555858,
+        "name": "Green14 subcase receipt 11180",
+        "status": "in_progress",
+        "conclusion": null,
+        "raw_verdict_audited": false
+      },
+      {
+        "id": 145353555865,
+        "name": "Green14 subcase receipt 11181",
+        "status": "in_progress",
+        "conclusion": null,
+        "raw_verdict_audited": false
+      }
+    ]
   }
 }
