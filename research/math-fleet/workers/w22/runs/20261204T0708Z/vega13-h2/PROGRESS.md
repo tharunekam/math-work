@@ -162,3 +162,7 @@ Reran wire decoding and the independent arithmetic verifier for every listed cel
 ### New external regions and compact quadratic checking
 
 Cells 5 and 24 each passed fresh decoding and exact replay. Together with the previous cells this gives 27 of 32. The kernel independently checked the packed integer evaluation formula, its coefficient bounds, and the one-mask nonnegativity theorem; a concrete comparison is still measured separately. A second verified polynomial identity converts a single rational tangent inequality into the greedy cost bound.
+
+### Two full canonical regions checked
+
+The broad regions 18 and 19 now have a kernel-checked sparse-half proof using one support and only their four shared inequalities. The exact source of this worker diagnostic has six progress markers; a separate marker-free canonical assembly is under verification for production. CanonicalForms independently checks all 494 coefficients and the 38 strictness flags against upstream admissibility. The cell 17 one-mask arithmetic took 84.151 seconds here, versus 180 seconds for the factored pilot. This does not establish the full submission runtime.
