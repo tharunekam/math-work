@@ -1,0 +1,9 @@
+# The fiber over one in even degree
+
+Let d>1 be odd and 3∤d. In characteristic two put F_d(X)=(X+1)^d+X^d+1. Every element of GF(4) is a root: on GF(4) a unit exponent acts as the identity or squaring. For any even extension, if a further root occurs, the normalized derivative fiber exceeds four. More generally a saturated four-point fiber over any subfield cannot acquire even one further point if differential uniformity is at most four. formal/SaturatedSubfield.lean is a new source draft of this statement and its binary-polynomial gcd obstruction, valid even when the relative degree is even.
+
+## Geometric roots (ordinary algebra, not a Lean result)
+
+F_d is monic of degree d−1. Its roots 0 and 1 are simple. At a primitive cube root ω, the coefficient of z^i in F_d(ω+z), i>0, is binom(d,i)·((ω+1)^(d−i)+ω^(d−i)). The parenthesis vanishes exactly when 3 divides d−i. If d≡2 mod 3 the multiplicity is one. If d≡1 mod 3, write d=1+2^h k with k odd. Since (ω+z)^d=(ω+z)((ω+z)^(2^h))^k, the only possible positive degrees through 2^h+1 are 1,2^h,2^h+1. The linear coefficient vanishes. The coefficient at 2^h vanishes iff h is even; in that case the coefficient at 2^h+1 is nonzero. Thus ω and its conjugate each have multiplicity A = 2^h for h odd and A = 2^h+1 for h even.
+
+If there are no further roots over the algebraic closure, d−1=2+2A. For d≡2 mod 3 this forces d=5. In the other case, for odd h this gives d−1=2(2^h+1), forcing h=1 and d=7. For even h this gives d−1=4+2^(h+1), forcing h=2 and d=13. The degree and multiplicities verify the converse in all three cases. Consequently every other odd d>1 prime to 3 has a geometric root outside GF(4), and hence an obstruction in every multiple of some finite even degree. This does not show the obstruction occurs in a given n with d still a unit there. The explicit binary long-division replay tests all 340 eligible exponents through 1023; the general claim uses the algebra above, not finite extrapolation.

@@ -58,10 +58,8 @@ theorem circle_frobenius_agreement {m d j t g : ℕ} (hm : 0<m)
       Nat.modEq_zero_iff_dvd.mpr ⟨2^j,by ring⟩
     exact Nat.ModEq.add_right_cancel (Nat.ModEq.refl _) (h1.trans h2.symm)
 
-theorem circle_agreement_square_bound {m d j t g : ℕ} (hm : 0<m) (hd : d≠0)
-    (hg : 0<g) (hbase : d+1=(2^m-1)*t)
-    (hslope : Nat.ModEq (2^m+1) (2*t+1) (2^j))
-    (hgq : g ∣ 2^m-1) (hgj : g ∣ 2^j+1) :
+theorem circle_agreement_square_bound_of_congruence {m d i g : ℕ} (hm : 0<m) (hd : d≠0)
+    (hg : 0<g) (hgq : g ∣ 2^m-1) (hcong : Nat.ModEq (g*(2^m+1)) d (2^i)) :
     g*g < diffUnif (2*m) d := by
   let q := 2^m
   have hq : 0<q := by dsimp [q]; positivity
@@ -75,8 +73,7 @@ theorem circle_agreement_square_bound {m d j t g : ℕ} (hm : 0<m) (hd : d≠0)
   have hdiv : g*(q+1) ∣ 2^(2*m)-1 := by
     rw [hprod]
     exact Nat.mul_dvd_mul_right _ hgq
-  have hab := frobenius_agreement_divisor_sieve (by omega : 0<2*m) hd (m+j) hdiv
-    (circle_frobenius_agreement hm hbase hslope hgq hgj)
+  have hab := frobenius_agreement_divisor_sieve (by omega : 0<2*m) hd i hdiv hcong
   by_contra! hsmall
   have hupper := hab.trans (Nat.mul_le_mul_left (2^(2*m)-1) hsmall)
   have hsq : 2^(2*m)=q*q := by dsimp [q]; rw [two_mul,pow_add]
@@ -90,6 +87,38 @@ theorem circle_agreement_square_bound {m d j t g : ℕ} (hm : 0<m) (hd : d≠0)
         Nat.mul_lt_mul_of_pos_right (by omega) (Nat.mul_pos hg hq)
       _ ≤ (g*(q+1)+1)*(g*(q+1)) := Nat.mul_le_mul_left _ hstep.le
   exact (Nat.not_lt_of_ge hupper) hlarge
+
+theorem circle_agreement_square_bound {m d j t g : ℕ} (hm : 0<m) (hd : d≠0)
+    (hg : 0<g) (hbase : d+1=(2^m-1)*t)
+    (hslope : Nat.ModEq (2^m+1) (2*t+1) (2^j))
+    (hgq : g ∣ 2^m-1) (hgj : g ∣ 2^j+1) :
+    g*g < diffUnif (2*m) d :=
+  circle_agreement_square_bound_of_congruence hm hd hg hgq
+    (circle_frobenius_agreement hm hbase hslope hgq hgj)
+
+theorem circle_agreement_square_bound_of_residue {m d i g : ℕ} (hm : 0<m) (hd : d≠0)
+    (hg : 0<g) (hbase : 2^m-1 ∣ d+1) (hcircle : Nat.ModEq (2^m+1) d (2^i))
+    (hgq : g ∣ 2^m-1) (hgi : g ∣ 2^i+1) :
+    g*g < diffUnif (2*m) d := by
+  have hpar : 2 ∣ 2^m := by
+    refine ⟨2^(m-1),?_⟩
+    rw [Nat.mul_comm,←pow_succ,Nat.sub_add_cancel hm]
+  have hcop := circle_divisor_coprime (by positivity : 0<2^m) hpar hgq
+  have ha : Nat.ModEq g d (2^i) := Nat.ModEq.add_right_cancel (Nat.ModEq.refl 1)
+    ((Nat.modEq_zero_iff_dvd.mpr (hgq.trans hbase)).trans
+      (Nat.modEq_zero_iff_dvd.mpr hgi).symm)
+  exact circle_agreement_square_bound_of_congruence hm hd hg hgq
+    ((Nat.modEq_and_modEq_iff_modEq_mul hcop).mp ⟨ha,hcircle⟩)
+
+theorem dyadic_circle_frobenius_sieve {s d j : ℕ} (hd : d≠0) (hj : 0<j) (hjm : j<2^s)
+    (hbase : 2^(2^s)-1 ∣ d+1)
+    (hcircle : Nat.ModEq (2^(2^s)+1) d (2^j)) :
+    4 < diffUnif (2*(2^s)) d := by
+  obtain ⟨g,hg,hgj,hgq⟩ := root_divisor_for_power_of_two_dimension s j 2 (by decide) hj hjm
+  have h := circle_agreement_square_bound_of_residue (m:=2^s) (by positivity) hd
+    (by omega : 0<g) hbase hcircle hgq hgj
+  exact (show 4≤g*g by simpa using Nat.mul_le_mul (show 2≤g by omega)
+    (show 2≤g by omega)).trans_lt h
 
 theorem dyadic_nontrivial_power_slope_excluded {s d j t : ℕ}
     (hd : d ≠ 0) (hj : 0 < j) (hjm : j < 2^s)
