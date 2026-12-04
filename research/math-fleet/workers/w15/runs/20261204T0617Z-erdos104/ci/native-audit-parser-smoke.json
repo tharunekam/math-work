@@ -1,0 +1,24 @@
+{
+  "purpose": "Verify actual Lean JSON diagnostics against the new research CI parser",
+  "command": [
+    "/workspace/scratch/993f2fea07fd/lean-env/lean-4.33.1-linux/bin/lean",
+    "-j1",
+    "--stdin",
+    "--json",
+    "-DautoImplicit=false"
+  ],
+  "stdout": "{\"caption\":\"\",\"data\":\"W15_RESEARCH_AUDIT_cbefbf065c364f66b3cac27707970d05\",\"endPos\":{\"column\":6,\"line\":3},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":3},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'w15AuditSmoke' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":4},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"information\"}\n",
+  "stderr": "",
+  "exit_code": 0,
+  "audit": {
+    "passed": true,
+    "axioms": {
+      "w15AuditSmoke": []
+    },
+    "issues": [],
+    "compiler_errors": [],
+    "unstructured_stdout": []
+  },
+  "payload": "theorem w15AuditSmoke (n : Nat) : n = n := rfl\n\n#print \"W15_RESEARCH_AUDIT_cbefbf065c364f66b3cac27707970d05\"\n#print axioms _root_.w15AuditSmoke\n",
+  "verified_at": "2026-12-04T07:02:07.968968+00:00"
+}
