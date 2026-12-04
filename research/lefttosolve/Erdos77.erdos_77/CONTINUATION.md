@@ -119,3 +119,7 @@ Read [SingleFlipPacking.md](SingleFlipPacking.md). All seven modules in run 4737
 ## Successor run: unconditional sparse-edit certificates
 
 Read [SparseEditCertificate.md](SparseEditCertificate.md). The new witness-guided search at full C-v+2 extracts a bounded certificate (35) from maximum order. It eliminates the weak-anchor premise for typical separated-scale deletions, handles edit radius floor(k/(200 log2 k)), and permits deterministic h-sized deletions with exact near-row fiber rigidity. This is a written mathematical result; the abstract finite tree Lean draft awaits a fresh check. SingleFlip passed run 47374700752 with 39 audits (21 verified helper records). Parent limit and value remain unresolved.
+
+## Successor run: predetermined far-row codebooks
+
+Read [UniformCodebookObstruction.md](UniformCodebookObstruction.md). The written proof establishes (39): a single deletion can exclude a predetermined codebook of up to N/(2B) arbitrary centers and ensure exact deleted-anchor injectivity. At separated scales this codebook size exceeds h exponentially. The new uniform support-union lemma and repair of the positivity diagnostic are in the pending SparseEditCertificate draft. Run 47375768180 failed; its actual compiler report is archived, and two dependent audits contain sorryAx. No verified-helper count increase yet. Parent remains open.

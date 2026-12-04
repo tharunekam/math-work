@@ -39,7 +39,8 @@ theorem reachable_card_le {U : Type*} [DecidableEq U]
     have hU := card_biUnion_le_mul (W S) f ((b+1)^n) (fun x _ => ih (insert x S))
     have hU' : ((W S).biUnion f).card ≤ b*(b+1)^n :=
       hU.trans (Nat.mul_le_mul_right _ (hW S))
-    have hp : 1 ≤ (b+1)^n := by positivity
+    have hp0 : 0 < (b+1)^n := by positivity
+    have hp : 1 ≤ (b+1)^n := by omega
     change (insert S ((W S).biUnion f)).card ≤ (b+1)^(n+1)
     calc
       (insert S ((W S).biUnion f)).card ≤ ((W S).biUnion f).card+1 :=
@@ -107,6 +108,31 @@ theorem bounded_support_certificate {U : Type*} [DecidableEq U]
   intro x hx
   exact Finset.mem_biUnion.mpr ⟨S,hS,hx⟩
 
+
+/-- Uniform witness support for a finite, predetermined family of row centers.
+No probabilistic independence of the witness maps is required. -/
+theorem family_support_certificate {I U : Type*} [DecidableEq I] [DecidableEq U]
+    (P : Finset I) (W : I → Finset U → Finset U) (b D : ℕ)
+    (hW : ∀ i S, (W i S).card ≤ b) :
+    ∃ C : Finset U, C.card ≤ P.card * ((b+1)^D*b) ∧
+      ∀ i ∈ P, ∀ F : Finset U, F.card ≤ D →
+        ∃ S ⊆ F, W i S ⊆ C ∧ Disjoint (W i S) (F \ S) := by
+  classical
+  let cert : I → Finset U := fun i =>
+    Classical.choose (bounded_support_certificate (W i) b D (hW i))
+  have hcert (i : I) :
+      (cert i).card ≤ (b+1)^D*b ∧
+        ∀ F : Finset U, F.card ≤ D →
+          ∃ S ⊆ F, W i S ⊆ cert i ∧ Disjoint (W i S) (F \ S) :=
+    Classical.choose_spec (bounded_support_certificate (W i) b D (hW i))
+  refine ⟨P.biUnion cert, card_biUnion_le_mul P cert _ (fun i _ => (hcert i).1), ?_⟩
+  intro i hi F hF
+  obtain ⟨S,hS,hws,hd⟩ := (hcert i).2 F hF
+  refine ⟨S,hS,?_,hd⟩
+  intro x hx
+  exact Finset.mem_biUnion.mpr ⟨i,hi,hws hx⟩
+
+#print axioms family_support_certificate
 #print axioms card_biUnion_le_mul
 #print axioms reachable_card_le
 #print axioms find_stable_support
