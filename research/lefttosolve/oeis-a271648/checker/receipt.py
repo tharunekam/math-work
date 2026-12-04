@@ -87,6 +87,7 @@ receipt = {'kind':'source_conjecture_kernel_check', 'full_target_proved':not pro
     'evidence_commit':(root/'evidence-commit.txt').read_text().strip(),
     'modules':manifest['modules'], 'results':results, 'axioms':axioms, 'runner_rc':runner,
     'success':not problems, 'problems':problems}
+receipt['scope'] = manifest.get('scope')
 (root/'research-receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
 print(json.dumps({'success':not problems,'problems':problems}))
 sys.exit(0 if not problems else 1)

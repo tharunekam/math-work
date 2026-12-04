@@ -224,8 +224,9 @@ theorem fresh_from_partner {rf cf : ℕ → Bool} {r c t : ℕ}
   cases hx : cf c with
   | true => simp [tag,hx,shifted,fresh]
   | false =>
-    simp only [tag,hx,Bool.false_eq_true,if_false,shifted,Option.map_some,fresh,decide_eq_true_eq]
-    exact retainedIdx_fresh cf hc
+    rw [show tag cf c = some (retainedIdx cf c) by simp [tag,hx]]
+    change decide (-(extrasBefore cf t : ℤ) < (retainedIdx cf c : ℤ) + 1 - (t : ℤ)) = true
+    exact decide_eq_true (retainedIdx_fresh cf hc)
 
 def GoodEdges (rf cf : ℕ → Bool) (s : Frame) : Prop :=
   ∀ r c, (r,c) ∈ s.edges → compatible rf cf r c
@@ -249,22 +250,31 @@ private theorem emit_eq_some {rf cf : ℕ → Bool} {t : ℕ} {s : Frame} {ok : 
     emit rf cf t s ok = some d ↔ ok = true ∧ GoodOpen rf cf t s ∧ d = markFrame rf cf t s := by
   unfold emit GoodOpen
   cases ok <;> simp only [markFrame,List.length_map,Bool.false_eq_true,if_false,if_true]
-  all_goals split_ifs <;> simp_all [Bool.or_eq_true, Bool.and_eq_true, Nat.not_lt, eq_comm]
+  all_goals split_ifs <;> simp_all [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq,
+    decide_eq_false_iff_not, Nat.not_lt] <;> first | tauto | omega | exact eq_comm
 
 private def shiftedPass (t : ℕ) (d e : Option ℕ) : Bool := shifted t d == shifted t e
 
 private theorem shiftedPass_true {t : ℕ} {d e : Option ℕ} :
     shiftedPass t d e = true ↔ d = e := by
   simp only [shiftedPass,beq_iff_eq]
-  exact ⟨shifted_injective _, congrArg _⟩
+  exact ⟨fun he => shifted_injective t he, congrArg (shifted t)⟩
 
 private theorem self_emit (rf cf : ℕ → Bool) (t : ℕ) (s : Frame) :
     advance (markFrame rf cf t s) (oddAt t) none (rf t) (cf t) =
     emit rf cf (t+1) ⟨s.rows,s.cols,(t,t)::s.edges⟩
       (shiftedPass (t+1) (partnerTag rf t) (tag cf t)) := by
-  simp only [advance,emit,markFrame,lowering,rank_at_time,demand_at_time,
-    extrasBefore_succ,shiftedPass,List.length_map]
-  repeat' split <;> simp_all
+  by_cases br : 3 < extrasBefore rf t + (rf t).toNat
+  · simp [advance,emit,markFrame,extrasBefore_succ,br]
+  by_cases bc : 3 < extrasBefore cf t + (cf t).toNat
+  · simp [advance,emit,markFrame,extrasBefore_succ,br,bc]
+  by_cases eq : shifted (t+1) (partnerTag rf t) = shifted (t+1) (tag cf t)
+  all_goals simp [advance,emit,markFrame,lowering,rank_at_time,demand_at_time,
+    extrasBefore_succ,shiftedPass,br,bc,eq]
+
+private theorem keep_map (f : ℕ → Demand) (xs : List ℕ) (choice : Option ℕ) (t : ℕ) :
+    (keepFresh xs choice t).map f = (if choice.isNone then xs.map f ++ [f t] else xs.map f) := by
+  cases choice <;> simp [keepFresh]
 
 private theorem pair_emit (rf cf : ℕ → Bool) (t : ℕ) (s : Frame)
     {i j : Option (Fin 4)} {r c : Option ℕ} {rr cc : List ℕ}
@@ -277,9 +287,14 @@ private theorem pair_emit (rf cf : ℕ → Bool) (t : ℕ) (s : Frame)
   have hj := consume_aligned (fun x => shifted (t+1) (partnerTag cf x)) (shifted (t+1) (tag rf t)) hjc
   have ish := selected_shape hir
   have jsh := selected_shape hjc
-  simp only [advance,emit,markFrame,lowering,rank_at_time,demand_at_time,extrasBefore_succ,
-    hi,hj,pairFrame,keepFresh,← ish,← jsh,List.length_map]
-  repeat' split <;> simp_all
+  by_cases br : 3 < extrasBefore rf t + (rf t).toNat
+  · simp [advance,emit,markFrame,extrasBefore_succ,br]
+  by_cases bc : 3 < extrasBefore cf t + (cf t).toNat
+  · simp [advance,emit,markFrame,extrasBefore_succ,br,bc]
+  cases tr : selectedPass (fun x => shifted (t+1) (partnerTag rf x)) (shifted (t+1) (tag cf t)) r <;>
+    cases tc : selectedPass (fun x => shifted (t+1) (partnerTag cf x)) (shifted (t+1) (tag rf t)) c <;>
+    simp [advance,emit,markFrame,lowering,rank_at_time,demand_at_time,extrasBefore_succ,
+      hi,hj,pairFrame,keep_map,ish,jsh,tr,tc,br,bc]
 
 private theorem selectedPass_row {rf cf : ℕ → Bool} {t : ℕ} {r : Option ℕ} :
     selectedPass (fun x => shifted (t+1) (partnerTag rf x)) (shifted (t+1) (tag cf t)) r = true ↔
@@ -288,7 +303,7 @@ private theorem selectedPass_row {rf cf : ℕ → Bool} {t : ℕ} {r : Option �
   | none => simp [selectedPass]
   | some x =>
     simp only [selectedPass,beq_iff_eq,Option.toList_some,List.mem_singleton,forall_eq]
-    exact ⟨shifted_injective _,congrArg _⟩
+    exact ⟨fun he => shifted_injective (t+1) he, fun he => congrArg (shifted (t+1)) he⟩
 
 private theorem pair_edges {rf cf : ℕ → Bool} {t : ℕ} {s : Frame} {r c : Option ℕ} {rr cc : List ℕ}
     (hs : GoodEdges rf cf s) :
@@ -310,10 +325,10 @@ private theorem pair_edges {rf cf : ℕ → Bool} {t : ℕ} {s : Frame} {r c : O
     · rcases List.mem_append.mp hn with h|h
       · obtain ⟨j,hj,hxy⟩ := List.mem_map.mp h
         cases hxy
-        exact hr j hj
+        exact hr _ hj
       · obtain ⟨j,hj,hxy⟩ := List.mem_map.mp h
         cases hxy
-        exact compatible_symm.mpr (hc j hj)
+        exact compatible_symm.mpr (hc _ hj)
     · exact hs x y ho
 
 /-- A successful step filters precisely by the newly formed edge checks and by
@@ -346,7 +361,7 @@ theorem aligned_step {rf cf : ℕ → Bool} {t : ℕ} {s u : Frame} {e : Letter}
       | none => simp [rawStep,hr,hc] at hu
       | some col =>
         obtain ⟨c,cc⟩ := col
-        simp only [rawStep,hr,hc,Option.bind_some,Option.some.injEq] at hu
+        simp [rawStep,hr,hc] at hu
         subst u
         rw [pair_emit rf cf t s hr hc,emit_eq_some,Bool.and_eq_true,selectedPass_row,
           selectedPass_row,pair_edges hs]

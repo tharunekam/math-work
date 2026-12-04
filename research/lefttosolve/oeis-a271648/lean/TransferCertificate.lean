@@ -1,63 +1,48 @@
-import TransferData
+import TransferRows0
+import TransferRows1
+import TransferRows2
+import TransferRows3
 
 namespace OeisA271648.Transfer
 
-abbrev State := Fin 370
-abbrev Vec := State → ℤ
-
-def row (i : State) : Array (Nat × Nat) := (rows[i.val]?).getD #[]
-
-def arc (i : State) (j : Nat) : Nat × Nat := ((row i)[j]?).getD (0, 0)
-
-def endpoint (n : Nat) : State := ⟨n % 370, Nat.mod_lt _ (by decide)⟩
-
-/-- The weighted one-letter transition, acting on suffix-count columns. -/
-def pull (v : Vec) (i : State) : ℤ :=
-  ∑ j ∈ Finset.range (row i).size, ((arc i j).2 : ℤ) * v (endpoint (arc i j).1)
-
-/-- Apply the transfer once per remaining letter. -/
-def walk : Nat → Vec → Vec
-  | 0, v => v
-  | k+1, v => walk k (pull v)
-
-theorem pull_add (v u : Vec) : pull (v + u) = pull v + pull u := by
-  funext i
-  simp [pull, mul_add, Finset.sum_add_distrib]
-
-theorem walk_append (k m : Nat) (v : Vec) : walk (k+m) v = walk k (walk m v) := by
-  induction m generalizing v with
-  | zero => rfl
-  | succ m ih => simp only [Nat.add_succ, walk, ih]
-
-theorem walk_add_vec (k : Nat) (v u : Vec) : walk k (v+u) = walk k v + walk k u := by
-  induction k generalizing v u with
-  | zero => rfl
-  | succ k ih => simp only [walk, pull_add, ih]
-
-def entry (table : Array (Array Int)) (k : Nat) (i : State) : ℤ :=
-  (((table[k]?).getD #[])[i.val]?).getD 0
-
-def layer (k : Nat) : Vec := entry initialLayers k
-def basis (j : Fin 8) : Vec := entry jets j.val
-def half (j : Fin 8) : Vec := entry halfJets j.val
-
-def nextJet (j : Fin 8) : Fin 8 := ⟨min (j.val+1) 7, by omega⟩
-
-set_option maxRecDepth 100000
 set_option maxHeartbeats 0
+set_option maxRecDepth 16000
 
-private theorem layer_zero : ∀ i : State, accepting i = layer 0 i := by decide +kernel
+private theorem checked (i : State) : RowOK i := by
+  have groups (g : Fin 4) (a : Fin 24) (o : Fin 4) :
+      RowOK (blockState (24*g.val+a.val) o) := by
+    fin_cases g
+    · exact checkedGroup0 a o
+    · exact checkedGroup1 a o
+    · exact checkedGroup2 a o
+    · exact checkedGroup3 a o
+  let g : Fin 4 := ⟨i.val/96, by omega⟩
+  let a : Fin 24 := ⟨(i.val/4)%24, by omega⟩
+  let o : Fin 4 := ⟨i.val%4, by omega⟩
+  have he : blockState (24*g.val+a.val) o = i := by
+    apply Fin.ext
+    dsimp [blockState,endpoint,g,a,o]
+    omega
+  exact he ▸ groups g a o
 
-private theorem layer_step : ∀ k : Fin 7, ∀ i : State,
-    pull (layer k.val) i = layer (k.val+1) i := by decide +kernel
+private theorem layer_zero (i : State) : accepting i = layer 0 i := (checked i).1
 
-private theorem basis_zero : ∀ i : State, layer 7 i = basis 0 i := by decide +kernel
+private theorem layer_step (k : Fin 7) (i : State) :
+    pull (layer k.val) i = layer (k.val+1) i := by
+  rw [← fastPull_eq]
+  exact (checked i).2.1 k
 
-private theorem first_half : ∀ j : Fin 8, ∀ i : State,
-    pull (basis j) i = half j i := by decide +kernel
+private theorem basis_zero (i : State) : layer 7 i = basis 0 i := (checked i).2.2.1
 
-private theorem second_half : ∀ j : Fin 8, ∀ i : State,
-    pull (half j) i = basis j i + basis (nextJet j) i := by decide +kernel
+private theorem first_half (j : Fin 8) (i : State) :
+    pull (basis j) i = half j i := by
+  rw [← fastPull_eq]
+  exact (checked i).2.2.2.1 j
+
+private theorem second_half (j : Fin 8) (i : State) :
+    pull (half j) i = basis j i + basis (nextJet j) i := by
+  rw [← fastPull_eq]
+  exact (checked i).2.2.2.2 j
 
 theorem initial_walk : walk 7 accepting = basis 0 := by
   have h : ∀ k : Nat, k ≤ 7 → walk k accepting = layer k := by

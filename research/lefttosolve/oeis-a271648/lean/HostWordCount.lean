@@ -17,7 +17,7 @@ private theorem function_eq_of_word_eq {N : ℕ} {f g : Fin N → Letter}
     (h : List.ofFn f = List.ofFn g) : f=g := by
   funext i
   have hh := congrArg (fun l : List Letter => l[i.val]?) h
-  simpa using hh
+  simpa [i.isLt] using hh
 
 private noncomputable def uniqueEquiv {α β : Type*} (R : α → β → Prop)
     (hforward : ∀ a, ∃! b, R a b) (hbackward : ∀ b, ∃! a, R a b) : α ≃ β := by
@@ -48,7 +48,9 @@ theorem count_by_recognition {N : ℕ} (good : Equiv.Perm (Fin N) → Prop)
     let f := getWord w hw.1
     have hf : List.ofFn f=w := ofFn_getWord w hw.1
     have hrec := (hagrees a.val w hw).mp ha
-    have hfm : f∈words := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hf ▸ hrec⟩
+    have hfm : f ∈ words := Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+      change Recognized (List.ofFn f)
+      rwa [hf]⟩
     let b : ↥words := ⟨f,hfm⟩
     have hb : R a b := by change Encodes a.val (List.ofFn f); rw [hf]; exact hw
     refine ⟨b,hb,?_⟩
@@ -57,7 +59,7 @@ theorem count_by_recognition {N : ℕ} (good : Equiv.Perm (Fin N) → Prop)
   have backward (b : ↥words) : ∃! a : ↥hosts, R a b := by
     have hb : Recognized (List.ofFn b.val) := (Finset.mem_filter.mp b.property).2
     obtain ⟨edges,he⟩ := hclosed _ hb
-    obtain ⟨π,hπ,hu⟩ := complete_unique_permutation (List.length_ofFn (f := b.val)) he
+    obtain ⟨π,hπ,hu⟩ := complete_unique_permutation (show (List.ofFn b.val).length = N by simp) he
     have hm : π∈hosts := Finset.mem_filter.mpr ⟨Finset.mem_univ _,(hagrees π _ hπ).mpr hb⟩
     exact ⟨⟨π,hm⟩,hπ,fun a ha => Subtype.ext (hu a.val ha)⟩
   have result := Fintype.card_congr (uniqueEquiv R forward backward)

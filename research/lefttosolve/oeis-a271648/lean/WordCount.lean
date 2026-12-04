@@ -1,5 +1,5 @@
 import Closure
-import TransferCertificate
+import TransferOps
 
 namespace OeisA271648.Closure
 
@@ -13,7 +13,7 @@ def letterTargets (i : Closure.State) : Multiset Closure.State :=
   (Finset.univ : Finset Letter).val.filterMap (transition i)
 
 def arcTargets (i : Closure.State) : Multiset Closure.State :=
-  (Finset.range (row i).size).val.bind fun j =>
+  (Finset.range (degree i)).val.bind fun j =>
     Multiset.replicate (arc i j).2 (endpoint (arc i j).1)
 
 /-- The multiplicity of every destination in each row equals its number of
@@ -41,7 +41,7 @@ theorem pull_letters (i : Closure.State) (v : Vec) :
     pull v i = ∑ e : Letter, readValue v (transition i e) := by
   have h := congrArg (fun ms : Multiset Closure.State => (ms.map v).sum) (correct_weights i)
   change (((Finset.univ : Finset Letter).val.filterMap (transition i)).map v).sum =
-    (((Finset.range (row i).size).val.bind fun j =>
+    (((Finset.range (degree i)).val.bind fun j =>
       Multiset.replicate (arc i j).2 (endpoint (arc i j).1)).map v).sum at h
   rw [sum_letters, sum_arcs] at h
   exact h.symm

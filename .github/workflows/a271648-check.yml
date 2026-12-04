@@ -13,11 +13,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    name: verify (${{ matrix.scope }})
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [semantic, numeric]
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       PACKET: research/lefttosolve/oeis-a271648
+      SCOPE: ${{ matrix.scope }}
     steps:
       - name: Check out the exact research request
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -38,9 +44,9 @@ jobs:
           set -euo pipefail
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           mkdir -p results
-          python3 -I "evidence/$PACKET/checker/stage.py" "evidence/$PACKET/lean" "evidence/$PACKET/checker/manifest.json" formal results
+          python3 -I "evidence/$PACKET/checker/stage.py" "evidence/$PACKET/lean" "evidence/$PACKET/checker/manifest-$SCOPE.json" formal results
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
-          sha256sum "evidence/$PACKET/checker/stage.py" "evidence/$PACKET/checker/run.sh" "evidence/$PACKET/checker/receipt.py" "evidence/$PACKET/checker/manifest.json" > results/checker-inputs.sha256
+          sha256sum "evidence/$PACKET/checker/stage.py" "evidence/$PACKET/checker/run.sh" "evidence/$PACKET/checker/receipt.py" "evidence/$PACKET/checker/manifest-$SCOPE.json" > results/checker-inputs.sha256
       - name: Restore the verified pinned Lean environment
         run: |
           set -euo pipefail
@@ -89,7 +95,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: a271648-check-${{ github.sha }}-${{ github.run_attempt }}
+          name: a271648-${{ matrix.scope }}-check-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
           retention-days: 30

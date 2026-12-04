@@ -234,11 +234,11 @@ theorem next_of_width {N : ℕ} {π : Equiv.Perm (Fin N)} (hw : WidthFour π)
       u.edges = incident π i ++ s.edges := by
     by_cases hself : π i=i
     · exact ⟨none,⟨s.rows,s.cols,(i.val,i.val)::s.edges⟩,rfl,by simp [incident,hself]⟩
-    · have rmem : (π.symm i).val<i.val → (π.symm i).val∈s.rows := by
+    · have rmem : ((π.symm i).val < i.val) → (π.symm i).val ∈ s.rows := by
         intro h
         apply (open_row_iff hp (π.symm i)).mpr
         simp [openRows,h]
-      have cmem : (π i).val<i.val → (π i).val∈s.cols := by
+      have cmem : ((π i).val < i.val) → (π i).val ∈ s.cols := by
         intro h
         apply (open_col_iff hp (π i)).mpr
         simp [openCols,openRows,h]
@@ -279,7 +279,7 @@ private theorem fill_to_end {N : ℕ} {π : Equiv.Perm (Fin N)} (hw : WidthFour 
 private theorem nil_of_no_mem {α : Type*} {xs : List α} (h : ∀ x, x ∉ xs) : xs=[] := by
   cases xs with
   | nil => rfl
-  | cons x xs => exact False.elim (h x (List.mem_cons_self _ _))
+  | cons x xs => exact False.elim (h x (List.mem_cons_self))
 
 theorem closed_at_final {N : ℕ} {π : Equiv.Perm (Fin N)} {s : Frame}
     (hp : PrefixOf π N s) : s.rows=[] ∧ s.cols=[] := by
@@ -319,7 +319,7 @@ open Scanner
 
 private theorem takeAt_mem {α : Type*} {xs ys : List α} {i : ℕ} {x : α}
     (h : takeAt i xs = some (x,ys)) : x ∈ xs :=
-  (perm_takeAt h).mem_iff.mp (List.mem_cons_self _ _)
+  (perm_takeAt h).mem_iff.mp (List.mem_cons_self)
 
 private theorem takeAt_succ_inv {α : Type*} {xs zs : List α} {i : ℕ} {a x : α}
     (h : takeAt (i+1) (a::xs) = some (x,zs)) : ∃ ys, takeAt i xs = some (x,ys) := by
@@ -390,7 +390,7 @@ private theorem selected_before {xs : List ℕ} {t : ℕ} {o : Option (Fin 4)} {
     ∀ a, r=some a → a<t := by
   rintro a rfl
   apply hh a
-  exact (perm_takeChoice h).mem_iff.mp (List.mem_cons_self _ _)
+  exact (perm_takeChoice h).mem_iff.mp (List.mem_cons_self)
 
 private theorem mem_added {t r c : ℕ} {ar ac : Option ℕ} :
     (r,c) ∈ newEdges ar ac t ↔ (ar = some r ∧ c=t) ∨ (r=t ∧ ac=some c) := by
@@ -468,7 +468,7 @@ private theorem raw_realizes {N : ℕ} {π : Equiv.Perm (Fin N)} {s u : Frame}
   | none =>
     simp [rawStep] at he
     subst u
-    have hmem : (i.val,i.val) ∈ ((i.val,i.val)::s.edges) := List.mem_cons_self _ _
+    have hmem : (i.val,i.val) ∈ ((i.val,i.val)::s.edges) := List.mem_cons_self
     have hg := ((hu.2 _ _).mp hmem).2.2
     exact Fin.ext (graph_col_unique (show Graph π i.val (π i).val from ⟨i,rfl,rfl⟩) hg)
   | some ij =>
@@ -491,8 +491,9 @@ private theorem raw_realizes {N : ℕ} {π : Equiv.Perm (Fin N)} {s u : Frame}
         have hnew := (hu.2 _ _).mpr ⟨by omega,by omega,htarget⟩
         rcases List.mem_append.mp hnew with hn|ho
         · rcases mem_added.mp hn with h|h
-          · have hi : r=none := by simpa [earlier,show π.symm i=i from
-                by simpa using (congrArg π.symm hs).symm] using hrs
+          · have hfixed : π.symm i = i := by
+              simpa only [Equiv.symm_apply_apply] using (congrArg π.symm hs).symm
+            have hi : r = none := by simpa [earlier,hfixed] using hrs
             simp [hi] at h
           · have hi : c=none := by simpa [earlier,hs] using hcs
             simp [hi] at h
@@ -620,7 +621,7 @@ private theorem set_bound {N : ℕ} (S : Finset (Fin N)) (xs : List ℕ)
   calc
     S.card = (S.image Fin.val).card := (Finset.card_image_of_injective S Fin.val_injective).symm
     _ ≤ xs.toFinset.card := Finset.card_le_card hsub
-    _ ≤ xs.length := List.toFinset_card_le
+    _ ≤ xs.length := List.toFinset_card_le xs
 
 theorem width_of_encoding {N : ℕ} {π : Equiv.Perm (Fin N)} {word : List Letter}
     (h : Encodes π word) : WidthFour π := by

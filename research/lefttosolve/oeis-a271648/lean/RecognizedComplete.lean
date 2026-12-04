@@ -23,9 +23,20 @@ private theorem advance_frontier {m d : Mark} {odd er ec : Bool} {e : Letter}
   let nc := m.usedCols + ec.toNat
   let f := frontier (m.rows.map lower) (m.cols.map lower) (rank er m.usedRows)
     (rank ec m.usedCols) (demand er odd m.usedRows) (demand ec odd m.usedCols) e
-  change (if 3 < nr || 3 < nc then none else
+  have he : advance m odd e er ec = (if 3 < nr || 3 < nc then none else
     f.bind (fun (rr,cc) => if rr.length ≤ 4 && rr.all (fresh nc) && cc.all (fresh nr)
-      then some (⟨nr,nc,rr,cc⟩ : Mark) else none)) = some d at h
+      then some (⟨nr,nc,rr,cc⟩ : Mark) else none)) := by
+    dsimp only [f,nr,nc]
+    cases e with
+    | none =>
+      cases heq : demand er odd m.usedRows == rank ec m.usedCols <;>
+        simp [advance,frontier,heq]
+    | some ej =>
+      rcases ej with ⟨i,j⟩
+      cases hx : consume (m.rows.map lower) i (rank ec m.usedCols) <;>
+        cases hy : consume (m.cols.map lower) j (rank er m.usedRows) <;>
+        simp [advance,frontier,hx,hy]
+  rw [he] at h
   change f = some (d.rows, d.cols) ∧ d.rows.length ≤ 4
   split at h
   · contradiction
@@ -59,10 +70,9 @@ private theorem consume_sizes {ys rest : List Demand} {xs : List ℕ}
       simp [consume, hn] at hc
     have hx : i.val < xs.length := by omega
     have hrest : rest = ys.eraseIdx i.val := by
-      unfold consume at hc
-      split at hc
-      · exact (Option.some.inj hc).symm
-      · contradiction
+      cases hcmp : ys[i.val]? == some p with
+      | false => simp [consume,hcmp] at hc
+      | true => exact (by simpa [consume,hcmp] using hc.symm)
     refine ⟨some xs[i.val], xs.eraseIdx i.val, ?_, rfl, ?_⟩
     · simp [takeChoice, takeAt_eq, hx]
     · rw [hrest, List.length_eraseIdx_of_lt hx, List.length_eraseIdx_of_lt hi, hl]
@@ -74,11 +84,14 @@ private theorem uncolored_frontier {s : Frame} {rows cols rr cc : List Demand}
     ∃ u, rawStep s t e = some u ∧ u.rows.length = rr.length ∧ u.cols.length = cc.length := by
   cases e with
   | none =>
-    unfold frontier at hf
-    split at hf
-    · cases hf
-      exact ⟨⟨s.rows,s.cols,(t,t)::s.edges⟩,rfl,hr,hc⟩
-    · contradiction
+    cases hcmp : rd == c with
+    | false => simp [frontier,hcmp] at hf
+    | true =>
+      have heq : (rows,cols) = (rr,cc) := by simpa [frontier,hcmp] using hf
+      have hr' : rows = rr := congrArg Prod.fst heq
+      have hc' : cols = cc := congrArg Prod.snd heq
+      exact ⟨⟨s.rows,s.cols,(t,t)::s.edges⟩,rfl,hr.trans (congrArg List.length hr'),
+        hc.trans (congrArg List.length hc')⟩
   | some pair =>
     rcases pair with ⟨i,j⟩
     cases hx : consume rows i c with
