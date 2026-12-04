@@ -1,3 +1,5 @@
+> Scope extension, 2026-12-04: arbitrary powers of two are now covered by the norm-pushforward component; see two-adic-norm-weights.md and two-adic-prime-power-independent-review.md. The latter also accepts the product-palette inequality at every p^e, p>=5, for palettes with at most one full last-lift fiber. It does not establish the all-subset inequality for arbitrary higher powers. The review below is retained as the exact earlier argument.
+
 # Independent review: prime squares, weighted transport, and mixed residue envelopes
 
 Reviewer: /root/pr_audit, worker w32, run 20261204t184232z.

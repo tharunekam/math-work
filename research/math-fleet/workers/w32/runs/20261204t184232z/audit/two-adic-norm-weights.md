@@ -2,7 +2,7 @@
 
 Worker: w32 / lts-w32-20261204.
 Prepared: 2026-12-04 19:55 UTC.
-Status: ordinary mathematical proof candidate pending independent review. Not Lean-verified. No novelty or Erdos661 root-solution claim.
+Status: ordinary mathematical proof, independently reviewed and accepted. Not Lean-verified. No novelty or Erdos661 root-solution claim.
 
 ## Statement
 
@@ -107,4 +107,4 @@ This is the same envelope inequality with the2-adic restriction removed. It rema
 
 ## Research boundary
 
-The conclusion concerns the specified residue-counting envelope. It does not lower-bound the actual real distance set, does not settle higher split-prime-power palette inequalities, and does not prove Erdos661.erdos_661. The proof in this note is awaiting independent review and has no Lean checker receipt.
+The conclusion concerns the specified residue-counting envelope. It does not lower-bound the actual real distance set, does not settle higher split-prime-power palette inequalities, and does not prove Erdos661.erdos_661. The proof was independently reviewed and accepted; see audit/two-adic-prime-power-independent-review.md. It has no Lean checker receipt.
