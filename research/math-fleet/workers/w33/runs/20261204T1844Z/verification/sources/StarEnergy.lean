@@ -215,7 +215,10 @@ lemma degree_change_off_center (G : SimpleGraph V) (v : V) (S : Finset V)
   simp only [hmemR] at hR
   rw [SimpleGraph.card_neighborFinset_eq_degree] at hG
   simp only [hmemG] at hG
-  omega
+  change (R.degree x : ℤ) = (G.degree x : ℤ) +
+    (if x ∈ S then 1 else 0) - (if G.Adj v x then 1 else 0)
+  rw [hR, hG]
+  ring
 
 lemma degree_square_change (G : SimpleGraph V) (v : V) (S : Finset V)
     (hv : v ∉ S) (x : V) :

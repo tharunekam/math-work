@@ -90,3 +90,18 @@ The global even-face condition is uniform over antipodal pairs; the
 averaged-rank condition is explicitly relative to a chosen pair.
 The classical signed ingredient is credited to Huang2019, whose primary
 paper the root read. These are ordinary proofs pending Lean formalization.
+
+## Averaged route and next-layer compatibility
+
+The root reviewed the even-length spectral-Jensen walk bound, repeated-
+coordinate subtraction, oriented normalization, finite-face monotonicity,
+and diagonal compactness in AVERAGE_VS_MAX_ROUTE.md. It added explicit
+n>=1 to the density setup. The invariant-law statement is a reformulation,
+not a proof of the missing half-rate inequality.
+
+The complete mixed-arm degree bound was independently derived by counting
+IIM and IMM triples. The missing-arm correction, sharp constructions,
+selected bipartite moment inequality, general link triangle correction,
+and regular-radius-two deficit were reviewed. These exact finite results
+identify a compatibility obstruction beyond one-root degree and star
+conditions. They are still ordinary combinatorics pending Lean bridges.
