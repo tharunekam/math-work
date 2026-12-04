@@ -6,6 +6,8 @@ blocks and their exact clique-cap bounds. Not the parent limit theorem.
 -/
 namespace Erdos77PatternCapacity
 
+open scoped BigOperators
+
 def CapOn {U : Type*} (G : SimpleGraph U) (P : U → Prop) (a : ℕ) : Prop :=
   ∀ S : Finset U, G.IsClique (S : Set U) →
     (∀ v ∈ S, P v) → S.card ≤ a
@@ -226,10 +228,37 @@ theorem partition_budget_lower {U : Type*} [Fintype U]
     (hD : ∀ S ⊆ D, ¬ Gᶜ.IsNClique t S) :
     n ≤ h + (SimpleGraph.classicalRamsey s k - 1) +
       (SimpleGraph.classicalRamsey t k - 1) := by
-  have ha := Erdos77Deletion.card_le_ramsey_pred G A s k hA hGc
-  have hd := Erdos77Deletion.card_le_ramsey_pred Gᶜ D t k hD
+  have ha := Erdos77Finite.card_le_ramsey_pred G A s k hA hGc
+  have hd := Erdos77Finite.card_le_ramsey_pred Gᶜ D t k hD
     (by simpa using hG)
   omega
+
+/-- Large residual capacities force a finite Ramsey bound on the number
+of template vertices. No common-neighborhood selection assumption. -/
+theorem weighted_template_count {I : Type*} (T : SimpleGraph I)
+    (A : Finset I) (x y : I → ℕ) (a b r s K : ℕ)
+    (ha : ∀ i ∈ A, a ≤ x i) (hb : ∀ i ∈ A, b ≤ y i)
+    (hr : K < r*a) (hs : K < s*b)
+    (hred : ∀ S : Finset I, T.IsNClique r S → (∑ i ∈ S, x i) ≤ K)
+    (hblue : ∀ S : Finset I, Tᶜ.IsNClique s S → (∑ i ∈ S, y i) ≤ K) :
+    A.card ≤ SimpleGraph.classicalRamsey r s - 1 := by
+  classical
+  by_contra hn
+  have hc : SimpleGraph.classicalRamsey r s ≤ A.card := by omega
+  rcases Erdos77Bounds.clique_or_compl_of_classicalRamsey_le_card T r s A hc with
+    ⟨S, hSA, hS⟩ | ⟨S, hSA, hS⟩
+  · have hsum : r*a ≤ ∑ i ∈ S, x i := by
+      calc
+        r*a = ∑ i ∈ S, a := by simp [hS.card_eq, Nat.mul_comm]
+        _ ≤ ∑ i ∈ S, x i := Finset.sum_le_sum (fun i hi => ha i (hSA hi))
+    exact (Nat.not_lt_of_ge (hsum.trans (hred S hS))) hr
+  · have hsum : s*b ≤ ∑ i ∈ S, y i := by
+      calc
+        s*b = ∑ i ∈ S, b := by simp [hS.card_eq, Nat.mul_comm]
+        _ ≤ ∑ i ∈ S, y i := Finset.sum_le_sum (fun i hi => hb i (hSA hi))
+    exact (Nat.not_lt_of_ge (hsum.trans (hblue S hS))) hs
+
+#print axioms weighted_template_count
 
 #print axioms partition_budget_lower
 #print axioms capOn_mono

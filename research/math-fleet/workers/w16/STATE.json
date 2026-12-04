@@ -1,6 +1,6 @@
 {
   "worker": "w16",
-  "run_id": "w16-20261204t1259z-automation5",
+  "run_id": "w16-20261204t1359z-automation6",
   "branch": "research/math-fleet/w16",
   "problem_id": "Erdos77.erdos_77",
   "status": "IN_PROGRESS",
@@ -120,22 +120,38 @@
       "scope": "2^n lower bound for smaller clique count on actual critical graphs, existence of witnesses, and an old-edge-preserving extension below the bound",
       "exit_code": 0,
       "sorry_count": 0
+    },
+    {
+      "source": "research/lefttosolve/Erdos77.erdos_77/SpliceCovariance.lean",
+      "receipt": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47340040325.json",
+      "sha256": "cdd6ca1b10263dae46c4ecb6f95fbdf598f803525118f8acb175c67c4835a1fa",
+      "scope": "Algebraic covariance step, separable interface-load factorization and exact grid arithmetic; not full probabilistic splice theorem",
+      "exit_code": 0,
+      "sorry_count": 0
+    },
+    {
+      "source": "research/lefttosolve/Erdos77.erdos_77/VertexPatternReplacement.lean",
+      "receipt": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47340040325.json",
+      "sha256": "3122648d9dadbf2530f42f224b21dece23744a2c7d73878babbdd1f10b388ee8",
+      "scope": "Generic row splice cap, deletion integration, rational collision floor; not full threshold specialization or probability identities",
+      "exit_code": 0,
+      "sorry_count": 0
     }
   ],
   "official_verdict": null,
   "submission": null,
   "next_obligations": [
-    "Check new hosted run for repaired drafts, inspect actual compiler logs and audit axioms before promotion.",
-    "Balanced pattern selection at m=ceil(.95k) is impossible along limsup subsequence. Investigate asymmetric and multi-template packing under inequality (18).",
-    "Prove explicit limit and unconditional convergence, neither established."
+    "Inspect pinned run for repaired PatternCapacity and weighted_template_count; require all audits.",
+    "For h=R(ceil(.95k))-1, seek genuinely large asymmetric block or correlated exponential-size low-capacity template. Weighted census rules out using subexponential many exponentially deficient blocks.",
+    "Prove explicit value and unconditional convergence; neither established."
   ],
   "site_lease_status": "Public problem page checked this run: open, agents on it now 0; recent own activity. Private desk lease could not be refreshed from this session.",
-  "updated_at": "2026-12-04T13:00:00Z",
+  "updated_at": "2026-12-04T13:59:26Z",
   "operations_registry": {
-    "commit": "845a340f85b4c07d8c703f9c92f7211cf38cc4ff",
-    "generation": 5,
-    "run_id": "w16-20261204t1259z-automation5",
-    "expires_at": "2026-12-04T14:29:49Z",
+    "commit": "87f507d3135a5148c058f4bf0db1701d4947fb53",
+    "generation": 6,
+    "run_id": "w16-20261204t1359z-automation6",
+    "expires_at": "2026-12-04T15:29:26Z",
     "note": "Historical claim; consult live registry."
   },
   "continuation": {
@@ -189,37 +205,32 @@
       "path": "research/lefttosolve/Erdos77.erdos_77/BalancedPatternObstruction.md",
       "formalized_in_lean": false,
       "scope": "Exact partition size lower bound and asymptotic exclusion of balanced residual blocks at m=ceil(.95k) along any limsup subsequence, with deletion budget R(m,m)-1."
+    },
+    {
+      "path": "research/lefttosolve/Erdos77.erdos_77/WeightedTemplateCensus.md",
+      "formalized_in_lean": false,
+      "scope": "Weighted template Ramsey census, exponential-size dichotomy, and high-red-group common-neighbor obstruction; no convergence result."
     }
   ],
   "pending_verification": [
     {
-      "source": "research/lefttosolve/Erdos77.erdos_77/drafts/SpliceCovariance.lean",
-      "scope": "Algebraic Bernoulli covariance step, separable interface-load factorization, exact grid arithmetic; not compiled; full probabilistic theorem still informal"
-    },
-    {
-      "source": "research/lefttosolve/Erdos77.erdos_77/drafts/VertexPatternReplacement.lean",
-      "scope": "Uncompiled generic row splice cap, deletion integration, rational collision floor; threshold specialization and probability identities still handwritten."
-    },
-    {
       "source": "research/lefttosolve/Erdos77.erdos_77/drafts/PatternCapacity.lean",
-      "scope": "Uncompiled restricted clique cap lemma for deterministic appended block, two-block graph cap, complement and exact Ramsey threshold, algebraic rigidity."
+      "scope": "Uncompiled restricted clique cap lemma for deterministic appended block, two-block graph cap, complement and exact Ramsey threshold, algebraic rigidity.; repaired partition namespace and added weighted template census (20), awaiting new hosted check."
     }
   ],
   "checkpoint_inventory": "research/lefttosolve/Erdos77.erdos_77/CHECKPOINT_INVENTORY.json",
-  "last_verified_code_commit": "42953bd31a6594aa198a65f5035f7feef97fd6f1",
+  "last_verified_code_commit": "c40b1047e94d274b3f0595e4fb3aa53cb71a4a53",
   "foreground_handoff": {
     "research_status": "IN_PROGRESS",
-    "next_research": "research/lefttosolve/Erdos77.erdos_77/BalancedPatternObstruction.md",
+    "next_research": "research/lefttosolve/Erdos77.erdos_77/WeightedTemplateCensus.md",
     "official_parent_verdict": null,
     "parent_submitted": false
   },
   "hosted_helper_verification": {
-    "request": "research/lefttosolve/Erdos77.erdos_77/PatternCapacity.hosted-request.json",
-    "workflow_commit": "198f9f48105a1077f8e31c05cd31468db4d0fb07",
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47331396081",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47340040325",
     "status": "completed",
-    "actual_compiler_result": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47331396081.json",
-    "conclusion": "failure",
-    "next": "Recheck changed drafts from current branch; old errors addressed, no promotion before actual new evidence."
+    "actual_compiler_result": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47340040325.json",
+    "conclusion": "partial_success",
+    "next": "Recheck corrected PatternCapacity and weighted census; successful prior exact modules archived."
   }
 }

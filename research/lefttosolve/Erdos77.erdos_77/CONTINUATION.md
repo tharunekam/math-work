@@ -95,3 +95,7 @@ A scoped hosted helper check has now actually started: [run 47331396081](https:/
 ## Successor run: balanced-pattern obstruction and compiler repair
 
 Read [BalancedPatternObstruction.md](BalancedPatternObstruction.md). The finite size inequality (18) excludes all balanced residual caps >= m-1 along a limsup subsequence for m=ceil(.95k) and deletion budget R(m,m)-1. This rules out one concrete selection strategy, not every multi-template or asymmetric strategy. The [hosted diagnostic receipt](HostedHelperCheck.run47331396081.json) records the actual prior run: Support passed; all three drafts failed. Changed proofs address the reported errors and add the finite size obstruction. Recheck changed sources via the existing pinned workflow before calling them verified. The original target remains open.
+
+## Successor run: weighted-template census and partial hosted acceptance
+
+Read [WeightedTemplateCensus.md](WeightedTemplateCensus.md). Exact hosted run 47340040325 passed SpliceCovariance and VertexPatternReplacement, archived unchanged as verified helpers with receipt [HostedHelperCheck.run47340040325.json](HostedHelperCheck.run47340040325.json). PatternCapacity failed at the incorrect namespace; corrected and added weighted census (20). The packing dichotomy and common-neighborhood gate (21) remain written proofs. Parent remains open. No independent subagent available. Check the new scoped hosted run before promoting the remaining draft.
