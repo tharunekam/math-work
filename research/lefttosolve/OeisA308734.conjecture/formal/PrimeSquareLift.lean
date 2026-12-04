@@ -1,5 +1,11 @@
 import Mathlib
 
+/-! # Lifting a sum of two squares at a prime
+
+For an odd prime and a nonzero residue, choose a pair of natural roots that
+represents the residue while avoiding one prescribed lift modulo the prime square.
+-/
+
 namespace A308734Research
 
 private theorem shifted_norm_distinct {p a b : ℕ} (hp : p.Prime) (h2 : 2 < p)
@@ -36,7 +42,7 @@ two natural squares while avoiding its specified class modulo the prime
 square. This produces a residual divisible by the prime exactly once. -/
 theorem prime_square_norm_lift {p t : ℕ} (hp : p.Prime) (h2 : 2 < p) (ht : ¬ p ∣ t) :
     ∃ x y : ℕ, (x ^ 2 + y ^ 2 ≡ t [MOD p]) ∧ ¬ (x ^ 2 + y ^ 2 ≡ t [MOD p ^ 2]) := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let _ : Fact p.Prime := ⟨hp⟩
   obtain ⟨a, b, _, _, h⟩ := Nat.sq_add_sq_modEq p t
   by_cases ha : p ∣ a
   · by_cases hb : p ∣ b
@@ -46,7 +52,9 @@ theorem prime_square_norm_lift {p t : ℕ} (hp : p.Prime) (h2 : 2 < p) (ht : ¬ 
       have hz := ((Nat.modEq_zero_iff_dvd.mpr ha).pow 2).add
         ((Nat.modEq_zero_iff_dvd.mpr hb).pow 2)
       simpa using h.symm.trans hz
-    · exact lift_first_coordinate hp h2 hb (by simpa [Nat.add_comm] using h)
+    · have hs : b ^ 2 + a ^ 2 ≡ t [MOD p] := by
+        simpa only [Nat.add_comm] using h
+      exact lift_first_coordinate hp h2 hb hs
   · exact lift_first_coordinate hp h2 ha h
 
 end A308734Research
