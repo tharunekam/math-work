@@ -1,0 +1,263 @@
+name: Check Green14 wave 5 reductions and proofs
+on:
+  push:
+    branches: [research/math-fleet/w42]
+    paths:
+      - .github/workflows/w42-green14-wave5-check.yml
+      - research/math-fleet/workers/w42/runs/green14-publication-20261204/wave5-recheck/check.py
+      - research/math-fleet/workers/w42/runs/green14-publication-20261204/wave5-recheck/request.json
+permissions:
+  contents: read
+concurrency:
+  group: w42-green14-wave5-official-check
+  cancel-in-progress: false
+jobs:
+  reductions:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w42'
+    strategy:
+      fail-fast: false
+      matrix:
+        receipt: [11240]
+    name: Green14 reduction receipt ${{ matrix.receipt }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - name: Check out the exact verification request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w42-green14-wave5-check.yml
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave5-recheck/
+      - name: Check out the 8 previously archived inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: b1fe5883a0074cd8cb7c83e687cd74edff2d3f29
+          path: archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H1.lean
+            /verification/oma-recovery-20261203/followup/green14/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H3.lean
+            /verification/oma-recovery-20261203/followup/green14/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H4.lean
+      - name: Read the immutable prior reduction receipt bindings
+        id: previous
+        run: |
+          python3 -I - <<'PYTHON'
+          import json, os, re
+          from pathlib import Path
+          request = json.loads(Path("evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/wave5-recheck/request.json").read_bytes())
+          commit = request["receipt_evidence_commit"]
+          if not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit):
+              raise SystemExit("Prior receipt archive is pending")
+          if any(not r["accepted_source_verdict"] for r in request["prior_reductions"]):
+              raise SystemExit("One or more of the prior reduction receipts is pending")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("commit=" + commit, file=output)
+          PYTHON
+      - name: Check out the exact prior reduction results
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.previous.outputs.commit }}
+          path: prior-receipts
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/official-results/
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave3-recheck/official-results/
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave4-recheck/official-results/
+      - name: Check out the accepted H4 prerequisite receipt
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 698602622ea57c4970dbf3040e23ce9a38cababb
+          path: prior-accepted
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h4/source.lean
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h4/summary.json
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h4/verdict.json
+      - name: Check out the verification support used in the earlier Green14 run
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fd77c9ea60b9ce8235f937d2b7acde6bb46a552a
+          path: support
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/mo387302-checker-refresh-20261204/verify.py
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - name: Check out the pinned official checker and canonical prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 7d709da61b9f54d236127fe217cfd46d6ebdb04f
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/Green14*.lean
+            /reductions/Green14.W_3_15*.lean
+      - name: Check out the Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check the selected file on its pinned phase
+        env:
+          W42_STAGE: reductions
+          W42_ORIGINAL_RECEIPT: ${{ matrix.receipt }}
+        run: python3 -I evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/wave5-recheck/check.py
+      - name: Hash the raw verification evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          (cd results && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - name: Upload raw commands, logs, verdict and input identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: green14-wave5-reductions-${{ matrix.receipt }}-${{ github.run_id }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+  proofs:
+    needs: reductions
+    if: needs.reductions.result == 'success' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w42'
+    strategy:
+      fail-fast: false
+      matrix:
+        receipt: [11208, 11213, 11214]
+    name: Green14 proof receipt ${{ matrix.receipt }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - name: Check out the exact verification request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w42-green14-wave5-check.yml
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave5-recheck/
+      - name: Check out the 8 previously archived inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: b1fe5883a0074cd8cb7c83e687cd74edff2d3f29
+          path: archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.lean
+            /verification/oma-recovery-20261203/followup/green14/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H1.lean
+            /verification/oma-recovery-20261203/followup/green14/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H3.lean
+            /verification/oma-recovery-20261203/followup/green14/proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H3.R1.H4.R1.H3.R1.H4.lean
+      - name: Read the immutable prior reduction receipt bindings
+        id: previous
+        run: |
+          python3 -I - <<'PYTHON'
+          import json, os, re
+          from pathlib import Path
+          request = json.loads(Path("evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/wave5-recheck/request.json").read_bytes())
+          commit = request["receipt_evidence_commit"]
+          if not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit):
+              raise SystemExit("Prior receipt archive is pending")
+          if any(not r["accepted_source_verdict"] for r in request["prior_reductions"]):
+              raise SystemExit("One or more of the prior reduction receipts is pending")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("commit=" + commit, file=output)
+          PYTHON
+      - name: Check out the exact prior reduction results
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.previous.outputs.commit }}
+          path: prior-receipts
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/official-results/
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave3-recheck/official-results/
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave4-recheck/official-results/
+      - name: Check out the accepted H4 prerequisite receipt
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 698602622ea57c4970dbf3040e23ce9a38cababb
+          path: prior-accepted
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h4/source.lean
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h4/summary.json
+            /research/math-fleet/workers/w42/runs/green14-publication-20261204/reductions-recheck/official-results/47419482109/h4/verdict.json
+      - name: Check out the verification support used in the earlier Green14 run
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fd77c9ea60b9ce8235f937d2b7acde6bb46a552a
+          path: support
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/mo387302-checker-refresh-20261204/verify.py
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - name: Check out the pinned official checker and canonical prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 7d709da61b9f54d236127fe217cfd46d6ebdb04f
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/Green14*.lean
+            /reductions/Green14.W_3_15*.lean
+      - name: Check out the Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check the selected file on its pinned phase
+        env:
+          W42_STAGE: proofs
+          W42_ORIGINAL_RECEIPT: ${{ matrix.receipt }}
+        run: python3 -I evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/wave5-recheck/check.py
+      - name: Hash the raw verification evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          (cd results && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - name: Upload raw commands, logs, verdict and input identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: green14-wave5-proofs-${{ matrix.receipt }}-${{ github.run_id }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
