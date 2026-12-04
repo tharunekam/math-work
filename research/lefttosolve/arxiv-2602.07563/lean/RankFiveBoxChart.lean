@@ -69,7 +69,7 @@ theorem homogenized (e d u : ℂ) (h : u*d = e) (k : Dim) :
   rw [hk, mul_comm]
 
 def numerator (m n : ℝ) (u : ℂ) : ℂ :=
-  pair (lookup raw) (fun i => ((m-5 : ℝ) : ℂ)^i.val)
+  pair (lookup raw : Source) (fun i => ((m-5 : ℝ) : ℂ)^i.val)
     (fun j => ((n-5 : ℝ) : ℂ)^j.val) (fun t => u^t.val)
 
 /-- Chart weights give scales in the three coordinates independently. -/

@@ -15,7 +15,7 @@ def slice (x y : ℂ) (k : Dim) : ℂ :=
   ∑ i : Dim, x^i.val * ∑ j : Dim, y^j.val * (lookup raw i j k : ℂ)
 
 def normalizedTable (x y u : ℂ) : ℂ :=
-  pair (lookup raw) (fun i => x^i.val) (fun j => y^j.val) (fun k => u^k.val)
+  pair (lookup raw : Source) (fun i => x^i.val) (fun j => y^j.val) (fun k => u^k.val)
 
 theorem sum_slices (x y u : ℂ) :
     normalizedTable x y u = ∑ k : Dim, u^k.val * slice x y k := by

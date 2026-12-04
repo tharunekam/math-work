@@ -119,7 +119,7 @@ theorem concrete_ne_zero {c : Source} {X Y W : Block}
     (x y : Dim → ℝ) (hx : ∀ i, 0 ≤ x i) (hy : ∀ j, 0 ≤ y j)
     (hxp : ∃ i, 0 < x i) (hyp : ∃ j, 0 < y j) {w : ℂ} (hw : ‖w‖ ≤ 1) :
     pair c (pull X (fun i => (x i : ℂ))) (pull Y (fun j => (y j : ℂ)))
-      (pull W (fun t => w^t.val)) ≠ 0 := by
+      (pull W (fun t : Spec => w^t.val)) ≠ 0 := by
   rw [← transform]
   let f := shiftW W (shiftY Y (shiftX X c))
   have hrow (i j : Dim) : 0 < (∑ t : Spec, w^t.val * (f i j t : ℂ)).re :=
