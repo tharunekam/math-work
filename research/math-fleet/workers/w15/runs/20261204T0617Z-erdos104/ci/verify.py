@@ -158,6 +158,19 @@ DECLARATIONS["PinConcentration.lean"] = (
 )
 
 
+DECLARATIONS["PointDeletionStability.lean"] = [
+    "Erdos104Deletion.three_centres",
+    "Erdos104Deletion.pair_finite",
+    "Erdos104Deletion.centres_finite",
+    "Erdos104Deletion.mem_richCenters",
+    "Erdos104Deletion.unitCircleCount_eq_richCenters_card",
+    "Erdos104Deletion.pair_cap",
+    "Erdos104Deletion.point_star_cap",
+    "Erdos104Deletion.unitCircleCount_le_of_subset",
+    "Erdos104Deletion.unitCircleCount_isLittleO_sq_of_subset"
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
@@ -562,13 +575,22 @@ def main():
                 problems.append(f"Dependency {name} has not been checked out at its pinned revision.")
                 can_compile = False
 
+    # This helper uses the original definition, but never imports a solved root proof.
+    # Build the pristine pinned statement module; its admitted problem is not an
+    # approved axiom in the downstream helper audits.
+    statement_ready = False
+    if can_compile and "PointDeletionStability.lean" in snapshots:
+        build = command("formal-erdos104-statement", ["lake", "build", "FormalConjectures.ErdosProblems.104"], formal, timeout=1200)
+        statement_ready = build["exit_code"] == 0
+        if not statement_ready:
+            problems.append("Pinned Erdos104 statement module did not build; see exact build logs.")
     write_json(results / "summary.json", report)
     for index, item in enumerate(report["helpers"], start=1):
         name = item["path"]
         if item["status"] == "source_preflight_failed":
             write_json(results / "helpers" / (Path(name).stem + ".json"), item)
             continue
-        if not can_compile:
+        if not can_compile or (name == "PointDeletionStability.lean" and not statement_ready):
             item["status"] = "blocked_by_runtime_preflight"
             write_json(results / "helpers" / (Path(name).stem + ".json"), item)
             continue
