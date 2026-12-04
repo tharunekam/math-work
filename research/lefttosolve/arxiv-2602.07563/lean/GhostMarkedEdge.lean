@@ -62,7 +62,8 @@ theorem integrand (k : ℕ) (S : Set C) (b : C) (hb : b∉S) (w : R → C → �
       push_cast
       ring
     · rw [if_neg (fun h => hc (by omega)),if_neg (fun h => hc h.1)]
-  · have cost : amount w y v < y b + amount w y p := by rw [yb,ps,vs]; linarith
+  · have hgt : amount w x v-amount w x p < t := lt_of_le_of_ne (le_of_not_gt hlt) ht.symm
+    have cost : amount w y v < y b + amount w y p := by rw [yb,ps,vs]; linarith
     have hs := above k S b hb w y p v hp' hv' cost
     rw [if_neg (fun h => hlt h.2),atWinner _ b w y z _ _ hs,if_neg]
     intro h
@@ -97,8 +98,8 @@ theorem integrate (k : ℕ) (S : Set C) (b : C) (hb : b∉S) (w : R → C → �
         filter_upwards [ae_restrict_of_ae hnull] with t ht
         rw [integrand k S b hb w x p v hp hv z t d ht]
         by_cases he : t<δ
-        · rw [if_pos ⟨hc,he⟩,Set.indicator_of_mem he.le]
-        · rw [if_neg (fun h => he h.2),Set.indicator_of_notMem (fun h => he (lt_of_le_of_ne h ht))]
+        · rw [if_pos ⟨hc,he⟩,Set.indicator_of_mem (show t ∈ {v : ℝ | v ≤ δ} from he.le)]
+        · rw [if_neg (fun h => he h.2),Set.indicator_of_notMem (show t ∉ {v : ℝ | v ≤ δ} from fun h => he (lt_of_le_of_ne h ht))]
           simp
       _ = ∫ t in (0:ℝ)..δ, g t := intervalIntegral.integral_indicator (f := g) ⟨h₀,h₁⟩
       _ = _ := WastlundComplexGhostEdge.integrateEdge _ _ z

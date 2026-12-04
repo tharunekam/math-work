@@ -115,7 +115,7 @@ theorem deletedBase {k m n : ℕ} (hkm : k+1 ≤ m) (hkn : k ≤ n) (b : Fin (n+
   have hf : (k:ℝ)/((m:ℝ)*n) ≤ ((k:ℝ)+1)/((m:ℝ)*(n+1)) := by
     by_cases hn : n=0
     · have hk : k=0 := by omega
-      simp [hn,hk]; positivity
+      simp [hn,hk]
     · have hm : 0 < (m:ℝ) := by exact_mod_cast (show 0 < m by omega)
       have hn' : 0 < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
