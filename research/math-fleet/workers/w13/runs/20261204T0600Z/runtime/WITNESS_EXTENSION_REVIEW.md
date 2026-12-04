@@ -1,7 +1,7 @@
 # Independent review of the contiguous bounded-search extension
 
-**Pre-execution source/configuration review: PASS. Archive and coverage
-review is pending completed outputs.** Reviewer: `/root/local_toolchain`.
+**PASS: source/configuration, all 11 saved archives, integer coverage replay,
+and correct stop semantics.** Reviewer: `/root/local_toolchain`.
 
 This is a bounded continuation of the previously reviewed 2^24-multiplier
 search. The first search's source and result files remain unchanged.
@@ -86,9 +86,65 @@ receipt byte hashes, archive hash, and archive byte size.
 The run's final manifest covers the config, all archived chunks, index,
 progress/summary, and receipt. The archive members contain all arithmetic
 certificates necessary for an independent replay; no factorization or
-probable-prime work needs to be repeated. Archive receipt and replay
-findings will be recorded separately when stable outputs are available.
+probable-prime work needs to be repeated.
 
-No source or parameter defect was found. This source review authorizes no
-claim that the requested extension has already completed, that its
-endpoints are excluded, or that the full Erdős 647 problem is solved.
+## Observed completed scope and independent replay
+
+The frozen run stopped at chunk 010, its first affected chunk. Chunks
+000–010 cover exactly 184,549,376 multipliers, ending at
+`t=2775002775204101594`. No archive for a later index was present. The
+run status remains `STOPPED_ON_UNRESOLVED_CANDIDATE`.
+
+The independent replay used only Python's standard library and the earlier
+independent review's hand-derived affine form tables. It did not import
+the search runner, invoke a factorizer, or test any cofactor for primality.
+It recomputed every archive/member hash, every ordered rule's first count,
+all survivor lists, all stage totals, and all explicit divisors.
+
+| Component | Independently checked count |
+| --- | ---: |
+| Saved adjacent chunks | 11 |
+| Ordered modular rules | 575,168 |
+| Congruence rejections, including fixed classes | 184,547,803 |
+| Sieve survivors | 1,573 |
+| Explicit divisor rejections in the frozen run | 1,572 |
+| Individually checked explicit divisor entries | 47,160 |
+| Archived unresolved candidates | 1 |
+
+The checker returned exit 0 in 27.657792383004562 seconds. The total
+archive bytes were 3,937,117; all output files together occupied 3,956,719
+bytes, below the 36 MiB cap.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Frozen run manifest | `a5fd24ec1d7df738e47ffdc4a1d52ec86a19d876f27d0af5a9b937a291b8eb3b` |
+| Frozen run summary | `9947958bb2e2f8e68d903d20f8cd42d04d5f5257c838b562ee88cc626885dd22` |
+| Frozen run receipt | `dcb71c1b9c6f432004e3bf4423071009e016dcfd7067cac0fd3c682e91c358fe` |
+| Independent replay script | `4870ea4c6f8c282c63ef8cee249582431a82e661c3a5915a793cf4be91f1cb91` |
+| Independent replay receipt | `84667d313e2a604cb63dc39000632294fb6562658f7785753cf1c61c643d02e5` |
+
+The individual archive hashes, coverage subtotals, source bindings, and
+exact command are preserved in `WITNESS_EXTENSION_REVIEW.json`.
+
+## Separate resolution of the archived candidate
+
+The only unresolved archived endpoint was `n=1000000000067669741059920`,
+`t=2775002775190558722`. The standalone follow-up certificate SHA-256 is
+`643ec65368cb097118898cd31e89a78aebfc5948904741c14c2a380347cafe04`.
+Its archive hash equals the actual chunk-010 bytes, and its endpoint is
+the unique entry in that archive's `remaining_candidates.json`.
+
+At k=5, the predecessor m=n−5 is divisible by 155. I independently
+checked all eight listed distinct positive divisors, the equality of
+the listed complements to `m/d` for d in {1,5,31,155}, and `155²<m`.
+Since 8>5+2, this separate certificate rejects the remaining endpoint
+without using any probable-prime assertion. The original archived stop
+is unchanged, and the remaining 53 requested chunks have not been
+silently included in this result.
+
+Thus all 184,549,376 multipliers of this completed extension prefix are
+excluded by exact arithmetic after the separate follow-up. Together with
+the initial search, this covers 201,326,592 consecutive **multipliers**
+of 360360. The single-endpoint formal proof and its checked scope are
+reviewed in `STOPPED_CANDIDATE_LEAN_REVIEW.md`. The interval-wide replay
+is computational, not Lean verification or a solution of Erdős 647.
