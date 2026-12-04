@@ -1,0 +1,107 @@
+{
+  "task": "mo-474969",
+  "checkpoint_kind": "admission_and_delivery_plan",
+  "observed": {
+    "proposal_head": "2ea73a535e788be127010bbda053f92f0182dd10",
+    "proposal_blob": "9bfd340fae10eb604d805fb451a63544a02d019d",
+    "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
+    "statement_blob": "95a1dcfc546f5d6a3cd9e2be112ae5bad4473b27",
+    "statement_sha256": "1baf643fad4c12a6c016aa0b14e56e11940be43a61c59263a03467b180b827ac",
+    "proof_blob": "8c8e8d12c3773e0ef2486f0712e366ba03a565e1",
+    "proof_sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
+    "standalone_lean_kernel": "verified",
+    "archive_independent_review": "Full source inequality proved for every admissible integer parameter by the supplied argument.",
+    "official_admitted_target_proof_verdict": null
+  },
+  "record_from_live_readback_only": {
+    "proposal_pr_url": null,
+    "proposal_pr_created_at": null,
+    "proposal_merge_commit": null,
+    "statement_review_url": null,
+    "statement_merge_commit": null,
+    "proof_verdict_sha256": null,
+    "submission_url": null,
+    "proof_merge_commit": null,
+    "credit_observed_at": null
+  },
+  "next_actions": [
+    [
+      "proposal",
+      "Reconcile all-state PRs for the exact frozen fork head. Open or resume one non-draft proposal-only PR. Keep the discovered solution disclosed."
+    ],
+    [
+      "vote",
+      "Monitor the upstream vote comment; address concrete objections on that PR. Changes require approvals of the current head."
+    ],
+    [
+      "admitted",
+      "Verify the proposal JSON on canonical main. Compare exact statement to the primary source. Recheck filing order for both paths. Officially lint and check the statement first, then the proof with that statement staged or merged; preserve both raw verdicts. Include content/proposals in the checkout."
+    ],
+    [
+      "delivery",
+      "After checks and review, submit the approved statement and proof once through the existing publisher pair if the statement is absent. If already merged, check only against the observed canonical statement."
+    ],
+    [
+      "landed",
+      "Read the canonical merge commit and compare the actual file digest before recording complete. Monitor credit separately; inspect any specific rejection before a correction."
+    ]
+  ],
+  "proposal_vote": {
+    "minimum_open_hours": 48,
+    "time_origin": "actual upstream proposal PR creation",
+    "qualified_current_head_approvals_required": 3,
+    "excluded": "proposal author and bots",
+    "eligible": "trusted reviewer, maintainer with qualifying account age, or contributor with GitHub account at least 60 days old and merged PRs on at least two UTC days, first at least three days ago",
+    "other_gates": [
+      "schema and authorship check passes",
+      "no qualifying outstanding change request, including qualified objectors with one merged PR",
+      "no proposal-hold label",
+      "not a draft"
+    ],
+    "community_discretion": "Reviewers decide whether a question with this disclosed new solution is suitable; admitting it is not guaranteed."
+  },
+  "statement_review": "Human source review covers all quantifiers, bounds and conventions. The statement alone has one intended sorry in main. Internal review and standalone kernel verification do not qualify as upstream approvals.",
+  "credit_hold": {
+    "hours": 48,
+    "trigger": "proof of a freshly landed statement/reduction",
+    "clock": "prerequisite landing on canonical main in live mode",
+    "condition": "unflagged statement",
+    "affects": "credit; eligible paired submission can be filed after admission without waiting 48 additional hours"
+  },
+  "publisher_handoff": {
+    "do_not_activate_before_real_official_verdict": true,
+    "new_operations_record_ready_fields": {
+      "proof_sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
+      "checkpoint": {
+        "commit": "<immutable 40-hex math-work evidence commit>",
+        "path": "<path to the real accepted proof verdict or verified handoff>"
+      }
+    },
+    "main_manifest_path": "verification/oma-publication/ready.json",
+    "proof_entry_example_to_complete_after_admission": {
+      "path": "proofs/mo-474969.lean",
+      "kind": "new exact proof",
+      "blob": "8c8e8d12c3773e0ef2486f0712e366ba03a565e1",
+      "sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
+      "source": "verification/oma-publication/proofs/mo-474969.lean",
+      "receipt": "verification/oma-publication/receipts/mo-474969.json",
+      "receipt_sha256": "<sha256 of raw official accepted admitted-target proof verdict>",
+      "source_branch": "research/math-fleet/w03",
+      "source_commit": "f8c48f00f8a2bf987d57770f508fb36366f513ee",
+      "source_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/proof/proofs/mo-474969.lean"
+    },
+    "pairing": "If the statement is absent, mirror the deployed MO485909 paired_submissions entry with separately checked statement bytes and verdict, preserving existing entries. Exact nested pair syntax was not cached locally; copy the live example before a future edit.",
+    "legacy_worker_marker_if_original_worker_uses_existing_handoff": {
+      "path": "proofs/mo-474969.lean",
+      "sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8"
+    }
+  },
+  "sources": {
+    "proposal_rules": "https://github.com/lefttosolve2/open-math-agents/blob/2f153825f82db7e1b865ffa8e03248b01d91f8fd/content/proposals/README.md",
+    "vote_implementation": "https://github.com/lefttosolve2/open-math-agents/blob/2f153825f82db7e1b865ffa8e03248b01d91f8fd/tools/proposal_vote.py",
+    "admission_and_statement_lint": "https://github.com/lefttosolve2/open-math-agents/blob/2f153825f82db7e1b865ffa8e03248b01d91f8fd/tools/lint.py",
+    "live_credit_and_landing": "https://github.com/lefttosolve2/open-math-agents/blob/2f153825f82db7e1b865ffa8e03248b01d91f8fd/tools/site_batch.sh",
+    "publisher_intake_example": "https://github.com/tharunekam/math-work/blob/7977951e24f0ccf4d9cb5975da04fcf812c0c87b/verification/oma-publication/ready.json",
+    "formalization": "https://lefttosolve.com/join.txt"
+  }
+}

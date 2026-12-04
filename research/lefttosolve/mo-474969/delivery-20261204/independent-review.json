@@ -1,0 +1,113 @@
+{
+  "target": "mo-474969",
+  "reviewed_utc": "2026-12-04T02:07:15Z",
+  "decision": "Full source inequality proved for every admissible integer parameter by the supplied argument.",
+  "source": {
+    "author": "Pablo Spiga",
+    "title": "inequality involving factorials",
+    "url": "https://mathoverflow.net/questions/474969/inequality-involving-factorials",
+    "created_utc": "2024-07-13T14:38:30Z",
+    "source_page_read_utc": "2026-12-04T02:06:34Z",
+    "official_metadata_url": "https://api.stackexchange.com/2.3/questions/474969?site=mathoverflow",
+    "official_metadata_read_by_utc": "2026-12-04T02:07:15Z",
+    "api_answer_count": 0,
+    "api_is_answered": false,
+    "api_accepted_answer_id": null,
+    "thread_evidence": "Original question and three displayed comments. Spiga reports computational evidence. Fedor Petrov suggests a probabilistic meaning.",
+    "priority_scope": "Answer count concerns this thread alone. This review establishes neither world priority nor absence of prior proofs elsewhere."
+  },
+  "source_fidelity": {
+    "p": "Positive integer greater than 1 in the source, natural number at least 2 in Lean. This includes composite p.",
+    "a0": "Nonnegative integer at most p−1 in both.",
+    "a1": "Nonnegative integer at least p in both.",
+    "index": "Both use all integers b from 1 through a₁, inclusive.",
+    "ratio": "(a₀ + b p)! / (a₀! b!) with the factorials cast to real numbers.",
+    "exponents": "Real binomial weights choose(a₁,b) (1/p^b) (1−1/p)^(a₁−b) and real endpoint exponent 1/p.",
+    "scope_result": "Literal mathematical scope agrees."
+  },
+  "mathematical_checks": [
+    "All factorial ratios are positive. R₀=1.",
+    "Independent grouping gives R_(k+1)/R_k = (p − (p−a₀−1)/(k+1)) times the product of a₀+pk+j over 2≤j≤p. Every factor is positive and nondecreasing.",
+    "Lean instead removes j=p−a₀ from the p-factor block. That term is p(k+1), including at both extremes a₀=0 and a₀=p−1.",
+    "The nondecreasing log increments give m log R_b ≤ b log R_m for 0≤b≤m. The b=0 and b=m endpoints hold with equality.",
+    "The weighted sum of the indices over 1≤b≤m is m/p, including the endpoint factor (1−1/p)^0=1. The omitted b=0 has moment contribution zero and R₀=1.",
+    "The logarithm of the product is the weighted sum of logarithms because the bases are positive. The final exponential gives the exact right-hand endpoint.",
+    "The whole argument includes p=m=2 and every integer m≥p."
+  ],
+  "assets": {
+    "repository": "tharunekam/math-work",
+    "commit": "f8c48f00f8a2bf987d57770f508fb36366f513ee",
+    "artifacts": {
+      "proof": {
+        "filename": "proof.lean",
+        "bytes": 8265,
+        "sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
+        "git_blob_sha1": "8c8e8d12c3773e0ef2486f0712e366ba03a565e1",
+        "pinned_repository_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/proof/proofs/mo-474969.lean"
+      },
+      "statement": {
+        "filename": "statement.lean",
+        "bytes": 979,
+        "sha256": "1baf643fad4c12a6c016aa0b14e56e11940be43a61c59263a03467b180b827ac",
+        "git_blob_sha1": "95a1dcfc546f5d6a3cd9e2be112ae5bad4473b27",
+        "pinned_repository_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/proof/statements/mo-474969.lean"
+      },
+      "receipt": {
+        "filename": "kernel-receipt.json",
+        "bytes": 6366,
+        "sha256": "f5dcde1b62180bc26a9865b45fe9e6cd3858c605b641f29268f530124c8b5248",
+        "git_blob_sha1": "43d8546f93036303cc2e7e0d45c2713fe3b00fef",
+        "pinned_repository_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/proof/KERNEL_RECEIPT.json"
+      }
+    }
+  },
+  "verification": {
+    "checked_at": "2026-12-03T11:47:12.414058+00:00",
+    "method": "Independent source and mathematical inspection, recomputation of SHA-256, Git object identifiers, guard bytes, and all four embedded log digests. The Lean execution is evidenced by the pre-existing receipt.",
+    "fresh_lean_execution_in_this_review": false,
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib_git_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "statement": "OMA.S_mo_474969.main",
+    "solution": "OMA.solution",
+    "guard_example": "example : type_of% @_root_.OMA.S_mo_474969.main := _root_.OMA.solution",
+    "guard_appended_bytes": 134,
+    "guard_total_bytes": 8399,
+    "guard_sha256": "8f0d31800fc310f89ede69b1b8ead8c805e55a135e2f8a1f298e776747fd81cd",
+    "checks": {
+      "version": {
+        "exit_code": 0,
+        "log_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+      },
+      "statement": {
+        "exit_code": 0,
+        "log_sha256": "c6b853c391210509438ac81d1eface018097fd8a6be13d35221f650c273cb6f2"
+      },
+      "proof": {
+        "exit_code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "guard": {
+        "exit_code": 0,
+        "log_sha256": "b2b86d5212d26a039d397d14204ea04bf5a245acfa1596c86f4233deb89bf468"
+      }
+    },
+    "solution_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "statement_stub": "The proposed statement file contains a sorry placeholder. The solution has the same guarded type and the recorded solution axiom list excludes sorryAx."
+  },
+  "attribution": {
+    "question": "Pablo Spiga",
+    "archived_proof": "tharunekam w03 research lane as recorded by the source and publication request",
+    "review": "Independent inspection and alternative elementary derivation. This review does not establish priority."
+  },
+  "publication_at_receipt": {
+    "stage": "Standalone kernel verification of an exact proposed statement.",
+    "official_oma_verdict": null,
+    "catalog_admitted": false,
+    "merged": false
+  },
+  "derivation": "derivation.md"
+}
