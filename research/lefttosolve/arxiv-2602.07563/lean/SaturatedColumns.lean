@@ -34,7 +34,7 @@ theorem rangeInfShift {ι : Type*} [Finite ι] [Nonempty ι] (f : ι → ℝ) (s
       _ = sInf (Set.range f) + s := by change f j + s = _; rw [hj]
   · calc
       sInf (Set.range f) + s ≤ f t + s :=
-        add_le_add_right (csInf_le (Set.finite_range f).bddBelow ⟨t, rfl⟩) s
+        add_le_add (csInf_le (Set.finite_range f).bddBelow ⟨t, rfl⟩) (le_refl s)
       _ = sInf (Set.range g) := ht
 
 theorem costRange {k m : ℕ} (a : Fin m → Fin k → ℝ) :
@@ -57,7 +57,7 @@ theorem registeredColumnShift {k m : ℕ} (hkm : k ≤ m)
   let inc : Fin k ↪ Fin m :=
     ⟨fun i => ⟨i.val, lt_of_lt_of_le i.isLt hkm⟩, by
       intro i j h
-      exact Fin.ext (congrArg Fin.val h)⟩
+      exact Fin.ext (congrArg (fun v : Fin m => v.val) h)⟩
   letI : Nonempty (Matching k m) := ⟨(inc, Function.Embedding.refl _)⟩
   rw [costRange (fun r c => a r c + u c), costRange a]
   have hfun : cost (fun r c => a r c + u c) =
