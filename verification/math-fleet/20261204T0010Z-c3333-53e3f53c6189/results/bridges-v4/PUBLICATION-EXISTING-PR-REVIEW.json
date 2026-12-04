@@ -1,0 +1,176 @@
+{
+  "kind": "bounded_read_only_existing_submission_marker_review",
+  "reviewer": "/root/projection_cnf_bridge",
+  "status": "CONTINUE_EXISTING_SUBMISSION_TRACKING_NO_NEW_HANDOFF",
+  "canonical_publication_owner": "474b6fa2543a",
+  "owner_basis": "Existing task/session ownership instruction; distinct from the cached worker record.owner fields.",
+  "reviewed_local_sources": [
+    {
+      "path": "math-work/FLEET_SETUP.md",
+      "bytes": 15358,
+      "sha256": "f3a8a60121462816182830fc32c0e3a9e1d55129cd5811236b29437343f7ef76"
+    },
+    {
+      "path": "math-work/AGENTS.md",
+      "bytes": 2910,
+      "sha256": "c9c1ef7b72a1b9eb4cbdbe6bb0701e1e57511c683e7011b31f5f33cdc5a9cc30"
+    },
+    {
+      "path": "math-work/tools/oma_publish.py",
+      "bytes": 71786,
+      "sha256": "4a040573c334d80bbc75ad4d867d9aac7f2fbe298d176838adba54141cba4fd7"
+    }
+  ],
+  "guidance": [
+    {
+      "path": "math-work/FLEET_SETUP.md",
+      "line": 39,
+      "meaning": "An owner of an existing publication intent, site receipt or upstream PR follows that submission through the normal fleet process."
+    },
+    {
+      "path": "math-work/FLEET_SETUP.md",
+      "line": 45,
+      "meaning": "Preserve exact proof bytes, raw official verdict, immutable verdict reference and independent review."
+    },
+    {
+      "path": "math-work/FLEET_SETUP.md",
+      "line": 46,
+      "meaning": "publisher-ready.json transfers publication responsibility to the publisher; submissions already started continue through the existing intent and reconciliation procedure."
+    },
+    {
+      "path": "math-work/AGENTS.md",
+      "line": 28,
+      "meaning": "Reconcile an existing receipt or PR before sending the same proof again."
+    }
+  ],
+  "publisher_code_references": [
+    {
+      "function": "opted_in",
+      "anchor_lines": [
+        416,
+        419
+      ],
+      "meaning": "The exact worker-run marker opts in a proof path and SHA256; it is not a generic acceptance badge."
+    },
+    {
+      "function": "checked_worker_candidates",
+      "anchor_lines": [
+        428,
+        430
+      ],
+      "meaning": "Only official_checked worker records are candidates; submitted records are skipped before marker processing, and reserved targets are excluded."
+    },
+    {
+      "function": "target_reserved",
+      "anchor_lines": [
+        405,
+        408
+      ],
+      "meaning": "The reservation gate covers an authorized intent or unexpired lease; reconciled_existing is not itself this gate."
+    },
+    {
+      "function": "record_status",
+      "anchor_lines": [
+        363,
+        366,
+        371,
+        374
+      ],
+      "meaning": "An existing matching PR is tracked as open/closed/landed and does not trigger another submission."
+    },
+    {
+      "function": "own_open_paths",
+      "anchor_lines": [
+        1035,
+        1039,
+        1049,
+        1064
+      ],
+      "meaning": "Collects proof paths from the account’s open upstream PRs, including external batches; an incomplete listing fails instead of becoming an empty result."
+    },
+    {
+      "function": "publish",
+      "anchor_lines": [
+        1277,
+        1308,
+        1310,
+        1327
+      ],
+      "meaning": "Existing open-PR paths enter covered and are excluded from new candidates."
+    },
+    {
+      "function": "consider_batch",
+      "anchor_lines": [
+        699,
+        700
+      ],
+      "meaning": "Reconciles an existing PR for the branch before proceeding with a new submission."
+    }
+  ],
+  "cached_basis": [
+    {
+      "path": "publication-followthrough/control-observation.json",
+      "bytes": 15850,
+      "sha256": "0a7c1f27772e00487001d82e8249f43ff99b7d01ecef1cf1b76c2309cec8afa5"
+    },
+    {
+      "path": "publication-followthrough/control-snapshot.json",
+      "bytes": 431738,
+      "sha256": "0e43f65b361681a67ccfd0728f9bdb3ee0d8e6efb0f8a982048a0203ef184008"
+    },
+    {
+      "path": "publication-followthrough/canonical-main-20261204T0344Z/existing-prs.json",
+      "sha256": "06fc84d3927fc16cfacae4af5e540c8413732411a9a8b767b22dde4eb9c7a346",
+      "observed_at": "2026-12-04 03:43:38 UTC",
+      "source": "Saved raw GitHub PR metadata observation; no refresh during this review."
+    }
+  ],
+  "targets": [
+    {
+      "target": "mo-341854",
+      "pr": 177886,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+      "cached_worker": "w10",
+      "cached_stage": "submitted",
+      "cached_intent_state": "reconciled_existing",
+      "cached_lease": null,
+      "cached_pr_state": "open",
+      "cached_pr_merged": false,
+      "head_sha": "67a0d8a2ad041598284671e9e815b16821185c24",
+      "proof_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c"
+    },
+    {
+      "target": "mo-503885",
+      "pr": 179759,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179759",
+      "cached_worker": "w09",
+      "cached_stage": "submitted",
+      "cached_intent_state": "reconciled_existing",
+      "cached_lease": null,
+      "cached_pr_state": "open",
+      "cached_pr_merged": false,
+      "head_sha": "f403620bf1a20a99985b45b44eb518d46e63532a",
+      "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4"
+    }
+  ],
+  "conclusion": {
+    "new_publisher_ready_marker_needed": false,
+    "continue_existing_owner": "474b6fa2543a",
+    "action": "Preserve refreshed exact acceptance evidence with the existing PR tracking and reconciliation history; no additional publication mutation is required in this pass.",
+    "marker_effect_qualification": "A new marker would not necessarily create a duplicate: submitted records are currently skipped and open-PR guards suppress duplicate paths. It would nevertheless be a redundant handoff signal, not the proper way to refresh acceptance evidence.",
+    "reset_submitted_to_official_checked_for_marker": false
+  },
+  "scope": {
+    "local_source_review_only": true,
+    "live_status_claimed": false,
+    "network_accessed": false,
+    "publisher_executed": false,
+    "publisher_dry_run_executed": false,
+    "new_lookup_or_test_for_this_save": false,
+    "state_control_or_leases_changed": false,
+    "new_marker_created": false,
+    "remote_comment_or_intent_created": false,
+    "new_submission_or_owner_transfer": false,
+    "save_basis": "Serializes the completed review and already recorded hashes; no additional lookup or tests."
+  }
+}
