@@ -22,11 +22,11 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint 23](descent/CHECKPOINT_TWENTY_THREE_REVIEW.md) classifies all positive fifth binomial coefficients in ratio 2: the only pair with N>M≥5 is (10,9). Coefficient 2 at interval length five is therefore completely excluded for disjoint intervals. Four coefficient cases and the arbitrary-length original remain open. There are 39 kernel-checked Lean research sources, including exact numerical steps; the full analytic proof is a written and computational result.
+[Checkpoint 24](descent/CHECKPOINT_TWENTY_FOUR_REVIEW.md) classifies fifth binomial coefficients in ratio 3/2: the only pair with N>M≥5 is (15,14). Therefore disjoint five-term intervals cannot give this coefficient. Three coefficients and the arbitrary-length original remain open. There are 40 kernel-checked Lean research sources; the full analytic proof is written and computational.
 
 ## Checked results retained
 
-The packet retains 39 kernel-checked Lean sources. In particular,
+The packet retains 40 kernel-checked Lean sources. In particular,
 `JSP550Verified.disjoint_five_denominator_60` excludes every original
 length-five collision whose reduced centered denominator is at most `10^60`,
 with unrestricted starting points and common scale. The sources and checker
@@ -51,7 +51,7 @@ supplies that curve's full rational-coordinate analysis.
 
 ## Reproduction and continued work
 
-The twenty-one archives in [reproduction](reproduction/) preserve the successive
+The twenty-two archives in [reproduction](reproduction/) preserve the successive
 source layouts. Each has a hash manifest; extract later archives over earlier
 ones. The new `rank-four/sources/` tree also exposes the exact scripts and
 reviews directly. The global class-number argument is unconditional: exact

@@ -206,3 +206,7 @@ The twentieth archive, integral-basis-and-affine-depth-two.tar.gz, contains the 
 ## Checkpoint 23
 
 The twenty-first archive, double-fifth-binomial-complete.tar.gz, contains the explicit height cutoff, rigorous high-precision periods, two integer lattice reductions, two endpoint enumerations and an independent conditional dyadic calculation with their receipts. See CHECKPOINT_TWENTY_THREE_MANIFEST.json.
+
+## Checkpoint 24
+
+The twenty-second archive, three-halves-fifth-binomial-complete.tar.gz, contains the complete three-halves proof, signed Jacobian basis, pole heights, 18,000-place periods, two integer lattices and integral-point enumeration with their receipts. See CHECKPOINT_TWENTY_FOUR_MANIFEST.json.

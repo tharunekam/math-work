@@ -1,0 +1,147 @@
+{
+  "rank-heights-and-pole": {
+    "cwd": "general/ratio32-arch",
+    "target": "replay.txt",
+    "command": [
+      "@PYTHON",
+      "replay.py",
+      "--gp",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "general/ratio32-arch/MANIFEST.sha256",
+        "general/ratio32-arch"
+      ]
+    ],
+    "extra": []
+  },
+  "two-real-lattices": {
+    "cwd": "search2/ratio32-arch",
+    "target": "replay.json",
+    "command": [
+      "@PYTHON",
+      "replay.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio32-arch/ARCH_SHA256SUMS",
+        "search2/ratio32-arch"
+      ]
+    ],
+    "extra": []
+  },
+  "numeric-gaudron": {
+    "cwd": "search2/ratio32-arch",
+    "target": "cutoff.json",
+    "command": [
+      "@PYTHON",
+      "cutoff.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio32-arch/ARCH_SHA256SUMS",
+        "search2/ratio32-arch"
+      ]
+    ],
+    "extra": []
+  },
+  "real-periods-64": {
+    "cwd": "c/ratio32-real-periods",
+    "target": "periods64.json",
+    "command": [
+      "@PYTHON",
+      "integrate.py",
+      "--digits",
+      "64"
+    ],
+    "manifests": [
+      [
+        "c/ratio32-real-periods/MANIFEST.sha256",
+        "c/ratio32-real-periods"
+      ]
+    ],
+    "extra": []
+  },
+  "real-periods-512": {
+    "cwd": "c/ratio32-real-periods",
+    "target": "periods512.json",
+    "command": [
+      "@PYTHON",
+      "integrate.py",
+      "--digits",
+      "512"
+    ],
+    "manifests": [
+      [
+        "c/ratio32-real-periods/MANIFEST.sha256",
+        "c/ratio32-real-periods"
+      ]
+    ],
+    "extra": []
+  },
+  "analytic-bounds": {
+    "cwd": "c/ratio32-real-periods",
+    "target": "bounds.json",
+    "command": [
+      "@PYTHON",
+      "bounds.py"
+    ],
+    "manifests": [
+      [
+        "c/ratio32-real-periods/MANIFEST.sha256",
+        "c/ratio32-real-periods"
+      ]
+    ],
+    "extra": []
+  },
+  "high-nesting": {
+    "cwd": "c/ratio32-real-periods",
+    "target": "high-verification.json",
+    "command": [
+      "@PYTHON",
+      "verify_high.py"
+    ],
+    "manifests": [
+      [
+        "c/ratio32-real-periods/MANIFEST.sha256",
+        "c/ratio32-real-periods"
+      ]
+    ],
+    "extra": []
+  },
+  "gmp-integrals-18000": {
+    "cwd": "root/three-halves-final",
+    "target": "precise.json",
+    "command": [
+      "@PYTHON",
+      "replay_precise.py"
+    ],
+    "manifests": [],
+    "extra": [
+      "root/three-halves-final/replay_precise.py",
+      "root/three-halves-final/precise.json",
+      "c/ratio32-real-periods/fast_integrate.py",
+      "c/ratio32-real-periods/integrate.py",
+      "c/ratio32-real-periods/periods18000.json",
+      "c/ratio2-real-periods/taylor.cpp",
+      "c/ratio2-real-periods/fast_integrate.py"
+    ]
+  },
+  "all-integral-scales": {
+    "cwd": "root/arch-height",
+    "target": "farey-three-halves-11.json",
+    "command": [
+      "@PYTHON",
+      "farey.py",
+      "2",
+      "3",
+      "11"
+    ],
+    "manifests": [],
+    "extra": [
+      "root/arch-height/farey.py",
+      "root/arch-height/farey-three-halves-11.json"
+    ]
+  }
+}
