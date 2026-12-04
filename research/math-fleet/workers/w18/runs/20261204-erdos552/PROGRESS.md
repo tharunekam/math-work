@@ -94,3 +94,7 @@ The b=2 factor in a tensor construction now has a separate global pair count (se
 Matching deletion in the q-regular C4-free symplectic graph on q²−1 vertices produces real graphs of minimum degree at least √N−1 whose defect neighborhoods contain arbitrarily large independent sets. A separate explicit matching yields an E-nonadjacent pair with exactly q−1 common E-neighbors. An E-edge can have no common E-neighbor even with both endpoint degrees large. The paper proof and eleven finite validation cases are in `notes/DEFECT_GEOMETRY_COUNTERMODELS.md` and `experiments/defect-structure-checks.json`.
 
 Saturation remains a meaningful restriction: every finite witness can be extended on the same vertices to an edge-maximal C4-free graph without reducing its minimum degree. Graphs obtained by removing a matching are not such maximal witnesses. The new counterexamples do not rule out a structure theorem after this extension. These are paper results; the certified Lean count is still 66 and the root remains open.
+
+## Saturation formalization under verification
+
+The eighth module, lean/W18Saturation.lean, supplies seven proposed supporting declarations: same-order maximal extension, per-vertex degree preservation, saturated witnesses for the Ramsey inequality and all-orders equivalence, and the characterization by a blocking three-edge path across each nonedge. The full source contains no placeholders. Its kernel verdict is pending; 66 checks on the original seven modules remain certified. This is not a root proof.
