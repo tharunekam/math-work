@@ -201,3 +201,7 @@ Hosted run 47435243746 compiled all earlier dependencies; ShortDeficiency's thre
 ## Successor run: verified ShortDeficiency
 
 Run 47435696347 passed all five modules (20 audits, 3 new). ShortDeficiency is promoted unchanged (28 verified helper records). Parent remains open. Proceed to mixed-core union occupancy and local short obstruction packing.
+
+## Successor run: mixed-core union overloads and exact short-cost separation
+
+Read [MixedCoreCapacity.md](MixedCoreCapacity.md). New written (74)-(75) give local residual mixed-core Ramsey capacities on the UNION of the old/new endpoint groups and multicover demands. Exact noncopy tests: B capacity cost=short cost=9; A capacity cost=9<short cost=10<full cost=11. All 32 minimum A capacity covers have bounded unit-propagation contradictions. New MixedCoreCapacity draft awaits its own pinned check. Parent remains unsolved.
