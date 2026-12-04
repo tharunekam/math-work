@@ -1,0 +1,21 @@
+neg(P)=if(#P==1,P,[P[1],-P[2]]);
+add(P,Q)={if(#P==1,return(Q));if(#Q==1,return(P));my(x=P[1],y=P[2],z=Q[1],v=Q[2]);if(x==z&&y==-v,return([0]));my(m=if(x==z,3*x^2/(2*y),(v-y)/(z-x)),a=m^2-x-z);[a,m*(x-a)-y]};
+row(P,d)=if(#P==1||!P[1],[],[(P[2]-36*d)/(6*P[1]),(P[2]+36*d)/(6*P[1])]);
+pt(l,h)={my(d=h^3-l^3);[12*d/(h-l),36*d*(h+l)/(h-l)]};
+branchpol(k)={my(a=0,b=0,save=[numerator(k),denominator(k)]);for(i=1,2,my(D=save[i],g=gcd(D,deriv(D)),w=D/g,n=1);while(poldegree(w)>0,my(y=gcd(w,g),m=poldegree(w/y),v=lift(Mod(if(i==1,1,-1)*n,3)));if(v==1,a+=m);if(v==2,b+=m);w=y;g=g/y;n++));my(v=lift(Mod(poldegree(save[2])-poldegree(save[1]),3)));[a+(v==1),b+(v==2)]};
+cubefree(k)={my(T=numerator(k)*denominator(k)^2,D=T,g=gcd(D,deriv(D)),w=D/g,n=1,v=1,lead=1);while(poldegree(w)>0,my(y=gcd(w,g),h=w/y);h=h/content(h);if(pollead(h)<0,h=-h);lead*=pollead(h)^n;v*=h^(n%3);w=y;g=g/y;n++);my(c=pollead(T)/lead,F=factor(abs(c)),cc=sign(c));for(i=1,matsize(F)[1],cc*=F[i,1]^(lift(Mod(F[i,2],3))));v*=cc;v;};
+f=t^4+22*t^2-135;d=4*f;
+A(t)=[4*(t^2-4*t+7)*(t^2+27),8*(t^2+27)*(t^4-6*t^3+30*t^2-98*t+81)];
+a=A(t);b=A(-t);v=add(a,b);o=add(a,neg(b));
+src=[a,b,v,o];nam=["A","B","V","W"]; 
+{for(i=1,4,for(j=i+1,4,forstep(e1=-1,1,2,forstep(e2=-1,1,2,
+ my(ra=row(if(e1==1,src[i],neg(src[i])),d),rb=row(if(e2==1,src[j],neg(src[j])),d),p=pt(ra[1],rb[1]),q=pt(ra[2],rb[2]),gc=rb[1]^3-ra[1]^3);
+ for(k=1,4,if(k==i||k==j,next);forstep(e3=-1,1,2,
+  my(r=row(if(e3==1,src[k],neg(src[k])),d));
+  forstep(e4=-1,1,2,forstep(e5=-1,1,2,my(s=row(add(if(e4==1,p,neg(p)),if(e5==1,q,neg(q))),gc));if(!#s,next);
+   my(z=r[1]^3+s[1]^3-ra[1]^3);
+   if(!z,next);my(br=cubefree(z));print([i,j,k,e1,e2,e3,e4,e5]," ",Vec(br));
+  ))
+ ))
+))))};
+quit;

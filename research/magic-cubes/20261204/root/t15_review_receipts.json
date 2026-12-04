@@ -1,0 +1,54 @@
+{
+  "scope": "Ordinary auxiliary theorem for one numerical strip; does not exclude a third column",
+  "checked_at": "2026-12-04T07:50:27.480443+00:00",
+  "receipts": [
+    {
+      "command": [
+        "/workspace/scratch/f1d5558bde9c/cube-research/elliptic/runtime/usr/bin/gp-2.17",
+        "-fq",
+        "-s",
+        "128M",
+        "local_verify.gp"
+      ],
+      "cwd": "/workspace/scratch/f1d5558bde9c/cube-research/w14_t15",
+      "exit_status": 0,
+      "stdout_file": "root/t15_native_replay.log",
+      "stderr": "",
+      "stdout_sha256": "91a974efa739ae384ebceeeaa52ca139182bad56e73628d3a5ae901e310be3e1"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify_stages.py"
+      ],
+      "cwd": "/workspace/scratch/f1d5558bde9c/cube-research/w14_t15",
+      "exit_status": 0,
+      "stdout_file": "root/t15_stages_replay.log",
+      "stderr": "",
+      "stdout_sha256": "7236b635c0b24bf7c48fe48482d94b3f55a0a0f1eab40cd707d3c88ca2d05215"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "height_floor.py"
+      ],
+      "cwd": "/workspace/scratch/f1d5558bde9c/cube-research/w14_t15",
+      "exit_status": 0,
+      "stdout_file": "root/t15_height_replay.log",
+      "stderr": "",
+      "stdout_sha256": "f34fc7f2aa37f0909a0596f06cd1b17f165c994943113e6f28f080b02a4e2071"
+    }
+  ],
+  "root_point_identities": true,
+  "source_sha256": {
+    "local_verify.gp": "59d5fd3e34cbf82ee63d3ab1f41c8c257717540ebc0dc4bff3bb0564639c60f6",
+    "verify_primes.gp": "a34a98614320a1f9e95ec4cb607b62afbb989120a51c43d967aecb54f089efa3",
+    "native_tables.hex": "91a974efa739ae384ebceeeaa52ca139182bad56e73628d3a5ae901e310be3e1",
+    "verify_stages.py": "f8a93b83846e73cb525a4918e8a7d625876ffc0f3dd6772ad77a1d51b1239c3e",
+    "height_floor.py": "9f727f0153137f4a3b5a80c9a2165926b76fb8de14a0c78943d9d90c719ed3f4",
+    "stages.tsv": "c9dd721b4069d889c1ae5652577f10a6a132d1e1ff6fac8d3c57deb446d04b9e",
+    "positive_strip.md": "1878507b6fed83529d7d952d5598589ac42e2906a9937917d7034ae6af14399c",
+    "sat.log": "3b59aa1464a1a386b12b346f2ed5a3b37f01786b2c8f0fedff32f641b0b9ca2d"
+  },
+  "root_lean_check": false
+}

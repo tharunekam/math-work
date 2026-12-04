@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-12-04T07:35:59.260056+00:00",
+  "checks": [
+    {
+      "command": "python cube-research/root/picard_pair_audit.py > cube-research/root/picard_pair_audit.log 2>&1",
+      "exit_status": 0,
+      "implementation": "independent root SymPy/NumPy; no producer imports"
+    },
+    {
+      "command": "env LD_LIBRARY_PATH=/workspace/scratch/f1d5558bde9c/cube-research/elliptic/runtime/usr/lib/x86_64-linux-gnu /workspace/scratch/f1d5558bde9c/cube-research/elliptic/runtime/usr/bin/gp-2.17 -fq -s 256M replay_branches.gp",
+      "working_directory": "cube-research/w14_pair_picard",
+      "exit_status": 0,
+      "implementation": "root replay of separate native-PARI formal-series checker against Python-produced table",
+      "stdout": "Verified 216 signed pairs, 648 formal first derivatives, maximum p 523\n"
+    }
+  ],
+  "sha256": {
+    "cube-research/root/picard_pair_audit.py": "1f474898287b3ec8592ad5fcc260e5573fc894fb830c09ca50359cb86bfefc93",
+    "cube-research/root/picard_pair_audit.json": "3d8b1972c2dbffc281ab805d5eb13819ba70184e7d5538e25e18aec3809cac23",
+    "cube-research/root/picard_pair_audit.log": "c90736956717dae20371b388f28aa91073acc8722ab1276ffa23cf5c08970145",
+    "cube-research/w14_pair_picard/replay_branches.gp": "c1572b5fef4d2588ecd9a1d48e21bff82baafd5e3fb4cf3fc130692829121d70",
+    "cube-research/w14_pair_picard/branch_0_0.tsv": "a59095e07e2a257a7389e2c8e583f7bb34bae41a87a198945c9fafec21247669",
+    "cube-research/root/picard_pair_branch_replay.log": "1cca6960651389e5d04021612839da25657378697ce609de7dee18bdbf587b48"
+  },
+  "indices": 216,
+  "residual_derivatives": 648,
+  "full_root_solved": false,
+  "official_root_lean_checker": null
+}

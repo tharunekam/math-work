@@ -1,0 +1,18 @@
+base=u^2+22*s*u-135*s^2;
+r=(u^3+s*u^2-53*s^2*u+243*s^3)/(u*(u-5*s));
+h=((2*u+22*s)*r+3*base*deriv(r,u))/5;
+if(u*h^2-base*r^3!=-442368*s^5,error("odd identity"));
+print("odd map verified over Q(s,u)");
+f=t^4+22*t^2-135; d=4*f; e=ellinit([0,0,0,0,-432*d^2]);
+a=[4*(t^2-4*t+7)*(t^2+27),8*(t^2+27)*(t^4-6*t^3+30*t^2-98*t+81)]; b=subst(a,t,-t);
+even=[f+1024,(t^2+11)*(f-2048)];odd=[f*subst(subst(r,s,1),u,t^2)/4,t*f*subst(subst(h,s,1),u,t^2)/8];
+if(!ellisoncurve(e,a)||elladd(e,a,b)!=even||ellsub(e,a,b)!=odd,error("basis"));
+lo=(a[2]-36*d)/(6*a[1]);hi=(a[2]+36*d)/(6*a[1]);
+if(hi^3-lo^3!=d,error("direct gap")); print("half-basis sums verified, lower ",lo,", upper ",hi);
+lp=subst(lo,t,-t); if(poldegree(numerator(lo^3-lp^3))-poldegree(denominator(lo^3-lp^3))!=5,error("pole order"));
+print("symmetric row differences have exact infinity pole order 5");
+E=ellinit(subst([0,0,0,0,-432*d^2],t,15)); de=subst(d,t,15);
+p=subst(even,t,15);q=subst(odd,t,15);pts=[p,elladd(E,p,q),ellsub(E,p,q)];
+vv=vector(3,i,[(pts[i][2]-36*de)/(6*pts[i][1]),(pts[i][2]+36*de)/(6*pts[i][1])]);if(vecmin(concat(vv))<=0||#Set(concat(vv))!=6,error("positive strip")); print("at t=15 positive trace-two strip ",vv);
+vv=vector(3,i,my(pt=subst([a,b,even][i],t,15));[(pt[2]-36*de)/(6*pt[1]),(pt[2]+36*de)/(6*pt[1])]);if(vecmin(concat(vv))<=0||#Set(concat(vv))!=6,error("positive symmetric strip")); print("at t=15 positive symmetric strip ",vv);
+quit;

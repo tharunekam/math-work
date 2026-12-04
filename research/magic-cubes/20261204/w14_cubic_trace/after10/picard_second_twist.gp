@@ -1,0 +1,12 @@
+s=-3;z=t^2;f=(z-81)*(z+15);d=-12*f;c=2304*f^2;
+r=(u^3+s*u^2-53*s^2*u+243*s^3)/(u*(u-5*s));h=((2*u+22*s)*r+3*(u^2+22*s*u-135*s^2)*deriv(r,u))/5;r=subst(r,u,z);h=subst(h,u,z);
+p=[4*(t-9)*(t-3)*(z+15),8*(t-9)*(z+15)*(t^3-9*t^2+21*t-81)];q=subst(p,t,-t);
+M=ellinit([0,0,0,0,c]);v=[f,(z-33)*f];w=[f*r/36,t*h*f/216];
+if(!ellisoncurve(M,p)||elladd(M,p,q)!=v||ellsub(M,p,q)!=w,error("half-basis"));
+iso(P)=[P[1]+4*c/P[1]^2,P[2]*(1-8*c/P[1]^3)];
+E=ellinit([0,0,0,0,-432*d^2]);a=iso(p);b=iso(q);vv=iso(v);ww=iso(w);
+if(!ellisoncurve(E,a)||elladd(E,a,b)!=vv||ellsub(E,a,b)!=ww,error("direct basis"));
+print("degree-three maps doubled verified on even model; degree-nine direct basis verified");
+rows(P)= [(P[2]-36*d)/(6*P[1]),(P[2]+36*d)/(6*P[1])];
+pts=subst([rows(a),rows(b),rows(vv)],t,27);sc=lcm(apply(denominator,concat(pts)));vv=pts*sc;gg=gcd(concat(vv));vv=vv/gg;if(vecmin(concat(vv))<=0||#Set(concat(vv))!=6,error("positivity"));print("t27 primitive positive strip ",vv);
+quit;

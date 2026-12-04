@@ -1,0 +1,3 @@
+W(a,b,d)=[12*d/(b-a),36*d*(b+a)/(b-a)];
+cert(d,ps)={my(E=ellinit([0,0,0,0,-432*d^2]),tr,Em=ellminimalmodel(E,&tr));my(A=ellchangepoint(ps,tr),s=Str("d",d));for(j=1,5,s=concat(s,Str(" ",Em[j])));s=concat(s,Str(" ",#ps));for(j=1,#A,my(pt=A[j],den=lcm(denominator(pt[1]),denominator(pt[2])));s=concat(s,Str(" ",pt[1]*den," ",pt[2]*den," ",den)));print(s);print("torsion ",d," ",elltors(E)[1]);};
+coords(h,v,d,ps,ab)={my(E=ellinit([0,0,0,0,-432*d^2]),M=ellheightmatrix(E,ps),out=[]);foreach(ab,t,my(P=W(t[1],t[2],d),vv=vector(#ps,j,ellheight(E,ps[j],P))~,c=round(matsolve(M,vv)),s=[0]);for(i=1,#ps,s=elladd(E,s,ellmul(E,ps[i],c[i])));if(s!=P,error("coordinates"));out=concat(out,[Vec(c)]));print("coords ",h," ",v," ",d," ",out);};
