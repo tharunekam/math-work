@@ -137,6 +137,10 @@ The orientation argument promotes the norm-element count to actual distances for
 
 Two disjoint rotated integer square grids each have (m+1)^2 points. Their cross squared distances are odd sums of two squares, all at most (2m+1)^2 and congruent to 1 modulo 4. The candidate applies this explicit arithmetic counting bound to every n via m=floor(sqrt(n-1)) and trimming. It does not assume a Landau asymptotic or improve the classical logarithmic exponent.
 
+## Uniform small CM windows and sparse Gaussian digits
+
+The Chebyshev/Vandermonde argument gives a field-independent linear actual-distance lower bound at house two, ≥n/8184. For arbitrary aspect ratios and fractional ideals the normalized geometric-mean threshold is 2.0137155864…; for common integral house a pin refinement reaches 2.0171873903…. This supersedes the previous partial house-two shell estimate. A separate determinant-free binary Gaussian CRT collision argument rules out high-rate, same-offset two-digit codes at the Gaussian primorial diameter. For the 16-point seed every alternating pair of one small and one large radix either expands or fills a classical-order norm disk. All 10,488 finite cases of the certificate were reproduced; no arbitrary-digit, dense-modulus, or all-schedule assertion follows.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
