@@ -67,3 +67,20 @@ The normalized graph uses reduced fractions 1<x≤H with numerator at most H, wh
 Reviewed rational_graph.cpp for exhaustiveness of the reduced fractions, uniqueness of unordered pairs across word boundaries, correct modular reduction with nonunit bypass, and safe arithmetic. For all 2≤H≤10000, denominators in the edge test have least common multiple less than 10⁸; each scaled numerator is less than 10⁸. N<2·10²⁴ is positive, lies within unsigned 128-bit capacity and has exact cube root test corrected on both sides. Each allowed bitset is read-only across OpenMP workers, and workers use separate edge vectors. The independent Python script verifies every retained edge using Fraction arithmetic and enumerates pairs of common neighbors. On a full positive root witness it clears denominators and checks all six line sums. The C++ file writer does not test for stream errors, so the number of verified edges in the saved file should be checked against the generator's count.
 
 The independent implementation direct_graph_audit.cpp used no modular filters, floating point operations, or root approximation. At H=200 it checked 74,792,565 unordered pairs across 12,231 vertices by binary searching a precomputed sorted table of all possible cubed integer numerators. Its complete set of 127 edges matched the generator's H=200 endpoint set exactly. This is an independent check of the bounded search.
+
+## Companion independent reviews
+
+The detailed independent conic exclusion review, reflected-chord positivity calculation, projective group-law verification, and diagnosis of the 2019 claimed disproof are in quotient-review.md. The complete independent review of the z=−1/3 genus-two classification and of the earlier generator-index sieve is in independent-singular-review.md. Both are ordinary mathematical and code review. The externally computed Magma classification does not constitute a Lean kernel result.
+
+Exact reproduction of the projective audit:
+
+    g++ -std=c++17 -O3 cube-research/structure/projective_quotient_audit.cpp -o cube-research/structure/projective_quotient_audit
+    cube-research/structure/projective_quotient_audit
+
+    70 primes, 5224740 local bits, 5220579 finite, 125 singular fibers, 122073 conservative extra bits; all sound
+
+Independent verification of the Reznick coefficients:
+
+    python cube-research/structure/conic_check.py
+
+    Four independent coefficient identities and all four equal-sum checks passed.

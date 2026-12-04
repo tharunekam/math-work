@@ -1,0 +1,3 @@
+#include <eclib/points.h>
+#include <eclib/saturate.h>
+int main(){set_precision(100);string name;int n;bigint a,b,c,d,e;while(cin>>name>>a>>b>>c>>d>>e>>n){Curvedata E(a,b,c,d,e,0);vector<Point> P;for(int j=0;j<n;j++){bigint x,y,z;cin>>x>>y>>z;Point T(E,x,y,z);if(!T.isvalid())return 2;P.push_back(T);}saturator S(&E,1,0);S.set_points(P);auto bound=S.get_index_bound();cout<<name<<" index bound "<<bound<<endl;vector<long>unsat;long index;int ok=S.saturate(unsat,index,-1,2,14);cout<<name<<" success "<<ok<<" change index "<<index<<" incomplete primes ";for(auto p:unsat)cout<<p<<' ';cout<<" points ";for(const auto&p:S.getgens())cout<<p<<' ';cout<<endl;}}

@@ -1,0 +1,2 @@
+rel(t)={my(u=t^3,A=-(17*u^3+129*u^2+69*u+1)/(1-u)^3,B=3*(u^2+10*u+7)/(1-u)^2,f=A*x^3-3*x^2+B*x-1,h=(9-3*A*B)*x^2+(-3*B+9*A)*x+B^2-9,g=2*deriv(f)*h-3*f*deriv(h),d=poldisc(f),E=ellinit([0,0,0,0,-432*d]),p=[4*(B^2-9),-4*(2*B^3-27*B+27*A)],m=B/3,z=3*(m^2-1)/(m^3-A),v=-1+m*z,q=[4*subst(h,x,z)/v^2,4*subst(g,x,z)/v^3]);print(t," cov(tangent)=-2cov(O) ",q==ellmul(E,p,-2)," rational roots ",nfroots(,f)," covariant torsion ",elltors(E)[1]);}
+for(i=1,10,rel([3/4,7/9,9/13,12/13,13/16,12/19,13/19,16/19,16/21,19/21][i]));

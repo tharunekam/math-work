@@ -1,0 +1,1 @@
+SetSeed(20261204); SetColumns(0); Q:=Rationals(); R<x>:=PolynomialRing(Q); for f in [-11*x^6+112*x^3-20,x^6+94*x^3+49,25*x^6-17*x^3+1] do C:=HyperellipticCurve(f); J:=Jacobian(C); "Curve",f; "Ranks",RankBounds(J); "Torsion",TorsionSubgroup(J); pts,complete,bound:=PointsGenus2(C:Fast:=true); pts,complete,bound; end for;

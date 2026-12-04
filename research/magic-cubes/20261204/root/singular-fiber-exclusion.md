@@ -52,3 +52,7 @@ The only finite positive r in the complete list is r=1. Its quadratic is
 As T>0, this forces T=1, t=1 and q=1. The original conic then has repeated core entries, and the two-chord formulas have the excluded denominator `1-t^3=0`. Hence this singular fiber contains no positive globally distinct nine-cube solution.
 
 This closes only z=-1/3 in the selected family. It does not classify the other fibers or arbitrary additive cube grids.
+
+## Stronger classification of all rational pairs
+
+The same complete list also proves, without any sign restriction, that `(t^3+2)(10-q^3)=27` has exactly one rational pair. The map `r=tq` and quadratic identity require no division by either variable. At r=0, t=0 gives q^3=-7/2 and q=0 gives t^3=7/10; both values have 2-adic valuation -1 and cannot be rational cubes. At r=1, the quadratic gives t^3=1 or -1/5; the latter has 5-adic valuation -1. Therefore t=q=1, which directly satisfies the equation. See `../structure/independent-singular-review.md` for the independent audit. The conclusion still relies on the archived external genus-two classification, not on a Lean certificate.
