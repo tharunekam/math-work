@@ -171,6 +171,15 @@ DECLARATIONS["PointDeletionStability.lean"] = [
 ]
 
 
+DECLARATIONS["TangentRatio.lean"] = [
+    "W15TangentRatio.determinant_eq_zero_of_local_product",
+    "W15TangentRatio.partial_product_eq_zero_at_zero",
+    "W15TangentRatio.moving_factor_partials",
+    "W15TangentRatio.moving_simple_factor_no_local_product",
+    "W15TangentRatio.slanted_simple_factor_no_local_product"
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
@@ -580,7 +589,7 @@ def main():
     # approved axiom in the downstream helper audits.
     statement_ready = False
     if can_compile and "PointDeletionStability.lean" in snapshots:
-        build = command("formal-erdos104-statement", ["lake", "build", "FormalConjectures.ErdosProblems.104"], formal, timeout=1200)
+        build = command("formal-erdos104-statement", ["lake", "build", "FormalConjectures.ErdosProblems.«104»"], formal, timeout=1200)
         statement_ready = build["exit_code"] == 0
         if not statement_ready:
             problems.append("Pinned Erdos104 statement module did not build; see exact build logs.")
