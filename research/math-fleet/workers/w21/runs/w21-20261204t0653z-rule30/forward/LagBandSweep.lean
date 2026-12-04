@@ -36,6 +36,7 @@ theorem lag_band_edge (p : ℕ) (hp : 0 < p) (t : ℕ) :
     ((0 : ℤ) - (t : ℤ) - (p : ℤ)) (by omega)
   have late := sweep_black_edge (t+p)
   unfold lagBandDifferent
+  simp only [Nat.cast_zero]
   rw [early, show (0 : ℤ) - (t : ℤ) - (p : ℤ) = 0 - ((t+p : ℕ) : ℤ) by omega,
       late]
   decide

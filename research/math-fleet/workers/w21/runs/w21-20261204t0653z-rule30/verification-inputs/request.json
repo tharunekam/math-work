@@ -33,71 +33,35 @@
       "name": "MathFleetW21Rule30.actual_front_certificate_age_bound"
     },
     {
-      "expected_type": "\u2200 {x y : \u2124 \u2192 Bool} {p k : \u2124}, (\u2200 j, p < j \u2192 j \u2264 k + 1 \u2192 _root_.Rule30.step x j = _root_.Rule30.step y j) \u2192 x k = y k \u2192 x (k + 1) = y (k + 1) \u2192 \u2200 q, p \u2264 q \u2192 q \u2264 k + 1 \u2192 x q = y q",
-      "module": "W21Rule30.InverseMarker",
-      "name": "MathFleetW21Rule30.inverse_eq_of_step_eq_on"
+      "expected_type": "\u2200 (p : \u2115), 0 < p \u2192 \u2200 (t : \u2115), _root_.MathFleetW21Rule30.lagBandDifferent p t 0",
+      "module": "W21Rule30.LagBandSweep",
+      "name": "MathFleetW21Rule30.lag_band_edge"
     },
     {
-      "expected_type": "\u2200 {x : \u2124 \u2192 Bool} {q : \u2124}, _root_.Rule30.step x q = false \u2192 _root_.Rule30.step x (q + 1) = true \u2192 _root_.Rule30.step x (q + 2) = false \u2192 x (q - 1) = true",
-      "module": "W21Rule30.InverseMarker",
-      "name": "MathFleetW21Rule30.inverse_black_of_marker"
+      "expected_type": "\u2200 (p : \u2115), 0 < p \u2192 \u2200 (m : \u2115), 0 < m \u2192 \u2200 (s : \u2115), \u2203 u : \u2115, s \u2264 u \u2227 u \u2264 s + m \u2227 (_root_.MathFleetW21Rule30.lagBandDifferent p u (2 * m - 1) \u2228 _root_.MathFleetW21Rule30.lagBandDifferent p u (2 * m))",
+      "module": "W21Rule30.LagBandSweep",
+      "name": "MathFleetW21Rule30.lag_band_pair_hit"
     },
     {
-      "expected_type": "\u2200 {x y : \u2124 \u2192 Bool} {p q : \u2124}, p < q \u2192 (\u2200 j, p < j \u2192 j \u2264 q + 2 \u2192 _root_.Rule30.step x j = _root_.Rule30.step y j) \u2192 _root_.Rule30.step x q = false \u2192 _root_.Rule30.step x (q + 1) = true \u2192 _root_.Rule30.step x (q + 2) = false \u2192 x p = y p",
-      "module": "W21Rule30.InverseMarker",
-      "name": "MathFleetW21Rule30.inverse_eq_of_step_eq_on_of_marker"
+      "expected_type": "\u2200 (hit : \u2115 \u2192 \u2115 \u2192 Prop) [DecidableRel hit], (\u2200 m : \u2115, 1 \u2264 m \u2192 \u2200 a : \u2115, \u2203 t : \u2115, a \u2264 t \u2227 t < a + m + 1 \u2227 hit t m) \u2192 \u2200 (J A : \u2115), 1 \u2264 J \u2192 \u2203 t : \u2115, A \u2264 t \u2227 t < A + 2 ^ J \u2227 J \u2264 2 * ((Finset.Ico 1 (2 ^ J)).filter (hit t)).card",
+      "module": "W21Rule30.LagBandCounting",
+      "name": "MathFleetW21Rule30.lag_band_dyadic_count"
     },
     {
-      "expected_type": "\u2200 (x y : \u2124 \u2192 Bool) (a b S : \u2124), (\u2200 p : \u2124, \u2203 q : \u2124, p < q \u2227 q \u2264 p + S \u2227 _root_.Rule30.step y q = false \u2227 _root_.Rule30.step y (q + 1) = true \u2227 _root_.Rule30.step y (q + 2) = false) \u2192 (\u2200 z : \u2124, a \u2264 z \u2192 z \u2264 b \u2192 _root_.Rule30.step x z = _root_.Rule30.step y z) \u2192 \u2200 p : \u2124, a - 1 \u2264 p \u2192 p \u2264 b - S - 2 \u2192 x p = y p",
-      "module": "W21Rule30.InverseMarker",
-      "name": "MathFleetW21Rule30.inverse_marker_interval"
-    },
-    {
-      "expected_type": "\u2200 (B : \u2115 \u2192 \u2124 \u2192 Bool), (\u2200 k, B (k + 1) = _root_.Rule30.step (B k)) \u2192 \u2200 (t n : \u2115) (A E S : \u2124), (\u2200 k : \u2115, k < n \u2192 _root_.MathFleetW21Rule30.DenseInverseMarkers (B (t + k + 1)) S) \u2192 (\u2200 i : \u2124, A + (n : \u2124) \u2264 i \u2192 i \u2264 E + (n : \u2124) * (S + 2) \u2192 _root_.Rule30.state (t + n) i = B (t + n) i) \u2192 \u2200 i : \u2124, A \u2264 i \u2192 i \u2264 E \u2192 _root_.Rule30.state t i = B t i",
-      "module": "W21Rule30.MarkerFrontBound",
-      "name": "MathFleetW21Rule30.seed_inverse_markers_n"
-    },
-    {
-      "expected_type": "\u2200 (B : \u2115 \u2192 \u2124 \u2192 Bool), (\u2200 k, B (k + 1) = _root_.Rule30.step (B k)) \u2192 \u2200 (t n : \u2115) (C L S : \u2124), (\u2200 k : \u2115, k < n \u2192 _root_.MathFleetW21Rule30.DenseInverseMarkers (B (t + k + 1)) S) \u2192 (\u2200 a : \u2124, \u2203 j : \u2124, a \u2264 j \u2227 j < a + S \u2227 B t j = true) \u2192 C + S \u2264 2 * (n : \u2124) \u2192 S + (n : \u2124) * (S + 1) \u2264 L \u2192 \u00ac \u2200 j : \u2124, -((t + n : \u2115) : \u2124) + C \u2264 j \u2192 j < -((t + n : \u2115) : \u2124) + C + L \u2192 _root_.Rule30.state (t + n) j = B (t + n) j",
-      "module": "W21Rule30.MarkerFrontBound",
-      "name": "MathFleetW21Rule30.no_long_marker_background_at_seed_front"
-    },
-    {
-      "expected_type": "\u2200 (j : \u2124) (d t : \u2115), _root_.MathFleetW21Rule30.LeftClock.band j (d + 2) (t + 1) = xor (_root_.MathFleetW21Rule30.LeftClock.band j d t) (_root_.MathFleetW21Rule30.LeftClock.band j (d + 1) t || _root_.MathFleetW21Rule30.LeftClock.band j (d + 2) t)",
-      "module": "W21Rule30.LeftClockSpacing",
-      "name": "MathFleetW21Rule30.LeftClock.band_step"
-    },
-    {
-      "expected_type": "\u2200 (j : \u2124) (d N : \u2115), (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j (d + 2) t = false) \u2192 \u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j d t = _root_.MathFleetW21Rule30.LeftClock.band j (d + 1) t",
-      "module": "W21Rule30.LeftClockSpacing",
-      "name": "MathFleetW21Rule30.LeftClock.white_band_forces_equal"
-    },
-    {
-      "expected_type": "\u2200 (j : \u2124) (N : \u2115), (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 0 t = true) \u2192 (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 3 t = false) \u2192 \u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 1 (t + 2) = _root_.MathFleetW21Rule30.LeftClock.band j 1 t",
-      "module": "W21Rule30.LeftClockSpacing",
-      "name": "MathFleetW21Rule30.LeftClock.black_white_distance_three_forces_period_two"
-    },
-    {
-      "expected_type": "\u2200 (j : \u2124) (N : \u2115), (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 0 t = true) \u2192 \u00ac (\u2200 t : \u2115, N \u2264 t \u2192 _root_.MathFleetW21Rule30.LeftClock.band j 4 t = false)",
-      "module": "W21Rule30.LeftClockSpacing",
-      "name": "MathFleetW21Rule30.LeftClock.black_excludes_white_distance_four"
-    },
-    {
-      "expected_type": "(\u2200 K : \u2115, \u2203 j : \u2115, K \u2264 j \u2227 \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 _root_.Rule30.state t ((j : \u2124) - (t : \u2124)) = true) \u2192 \u2200 M : \u2115, \u2203 N : \u2115, \u2200 t : \u2115, N \u2264 t \u2192 \u2203 sites : Finset \u2124, sites.card = M \u2227 \u2200 p \u2208 sites, p < 0 \u2227 _root_.Rule30.state t p = false \u2227 _root_.Rule30.state (t + 2) p = true",
-      "module": "W21Rule30.LagTwoWesternHamming",
-      "name": "MathFleetW21Rule30.lag_two_western_hamming_of_unbounded_black_diagonals"
+      "expected_type": "\u2200 (p J A : \u2115), 0 < p \u2192 1 \u2264 J \u2192 2 * 2 ^ J \u2264 A \u2192 \u2203 t : \u2115, A \u2264 t \u2227 t < A + 2 ^ J \u2227 \u2203 sites : Finset \u2124, J + 2 \u2264 2 * sites.card \u2227 \u2200 i \u2208 sites, -((t + p : \u2115) : \u2124) \u2264 i \u2227 i \u2264 -((t + p : \u2115) : \u2124) + ((2 * ((2 ^ J : \u2115) - 1) : \u2115) : \u2124) \u2227 i < 0 \u2227 _root_.Rule30.state t i \u2260 _root_.Rule30.state (t + p) i",
+      "module": "W21Rule30.LagBandPeak",
+      "name": "MathFleetW21Rule30.canonical_all_lags_western_hamming_peak"
     }
   ],
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "formal_repository": "google-deepmind/formal-conjectures",
   "full_target_proved": false,
   "mathematical_attribution": {
-    "conditional_lag_two_western_hamming": "W21 claims_audit: canonical implication from an explicit moving-diagonal premise via local white-to-black changes and finite-set selection. External attribution of the premise remains under review; no global priority or unconditional proof is claimed.",
-    "inverse_step_lemmas": "Three inverse-step lemmas adapt sponsor Rule30Equivalents.Preimages at kit9cf48d591785a51168f591c763de379ae7bb22b6, blob f6830215f6c846251187be41397a491a09fa4a90; W21 claims_audit packages canonical interval contraction.",
-    "left_clock_spacing": "W21 pr_cleanup_audit: canonical local diagonal constraints, related to Rowland Proposition2; no arbitrary-depth clock or root proof is asserted.",
-    "multi_step_seed_front": "W21 root: iterate inverse-marker interval contraction and compare against actual canonical one-sided finite-seed support."
+    "counting": "W21 claims_audit: dyadic finite counting from a family of bounded gap conditions; no asymptotic or heuristic counting assumption.",
+    "peak": "W21 root: apply counting to disjoint depth pairs, include the left-edge discrepancy, and map distinct depths to actual strictly western integer sites.",
+    "sweep": "W21 pr_cleanup_audit: use actual left edge and one-step left permutivity to preclude quiet pairs of moving depths for too long."
   },
-  "milestone": "Canonical actual-orbit continuation: marker inversion and seed-front bound, conditional left-diagonal spacing, and a conditional lag-two western Hamming lower bound from unbounded eventually-black moving diagonals.",
+  "milestone": "Actual singleton all-lag western Hamming peak: for each positive p and sufficiently late dyadic window, find one pair of rows p ticks apart with quantitatively many distinct discrepancies near their left edge.",
   "modules": [
     {
       "bytes": 894,
@@ -120,56 +84,46 @@
       "source_path": "SeedSupport.lean"
     },
     {
-      "bytes": 3911,
-      "git_blob": "5984e0fa9955a0c4eb2c7a329d9d80b39ca37b99",
+      "bytes": 4776,
+      "git_blob": "a27c1b1d2f970ecdea88bc1afaaf35f72e5768ab",
       "imports": [
-        "FormalConjectures.Other.Rule30"
-      ],
-      "module": "W21Rule30.InverseMarker",
-      "sha256": "22817e2e91aba9d4f255fb5a6d12aa7562491090013d58d4ac89b926f888460e",
-      "source_path": "forward/InverseMarker.lean"
-    },
-    {
-      "bytes": 3097,
-      "git_blob": "cce8f42b6c9115d0186b96b284fc0b3673cd73a0",
-      "imports": [
-        "W21Rule30.InverseMarker",
         "W21Rule30.SeedSupport"
       ],
-      "module": "W21Rule30.MarkerFrontBound",
-      "sha256": "862f9f0757456949bcddc31fd248647b6182dc5a743186775e1b8a4eff0756bd",
-      "source_path": "forward/MarkerFrontBound.lean"
+      "module": "W21Rule30.LagBandSweep",
+      "sha256": "b985982f6fd02dc7e250ef6c8cae38ff57cc84342725bdeaf9319b6fc895ed51",
+      "source_path": "forward/LagBandSweep.lean"
     },
     {
-      "bytes": 3586,
-      "git_blob": "1fb3827aee044dbcb4d56a17c59457149033e5a6",
+      "bytes": 4263,
+      "git_blob": "7bae96eb59ee99573cd627400afcc34e8cca562c",
       "imports": [
-        "FormalConjectures.Other.Rule30"
+        "Mathlib"
       ],
-      "module": "W21Rule30.LeftClockSpacing",
-      "sha256": "6b4aa8f1060e03748ddd3fd947b7b39001693404b51b34318012b2860ec48950",
-      "source_path": "dyadic/LeftClockSpacing.lean"
+      "module": "W21Rule30.LagBandCounting",
+      "sha256": "6cb1fbb657f69a8e2a270a1c1e28eeca0edc4d12365db78c555146066d669a32",
+      "source_path": "forward/LagBandCounting.lean"
     },
     {
-      "bytes": 3573,
-      "git_blob": "00c56ad50b743f4ef255bd36727fc331c94016db",
+      "bytes": 3143,
+      "git_blob": "a046e8f85a6ea07aa54bdfaf098c163d1584660b",
       "imports": [
-        "FormalConjectures.Other.Rule30"
+        "W21Rule30.LagBandSweep",
+        "W21Rule30.LagBandCounting"
       ],
-      "module": "W21Rule30.LagTwoWesternHamming",
-      "sha256": "5a695d788bc0a68637b011930147f12460971ce677255708568581f238fa28f7",
-      "source_path": "forward/LagTwoWesternHamming.lean"
+      "module": "W21Rule30.LagBandPeak",
+      "sha256": "a58f6605db5db6b283fc77e3ade5ced8bb4db227851c237978c84896fa931d55",
+      "source_path": "forward/LagBandPeak.lean"
     }
   ],
   "official_oma_verdict": null,
   "packet_path": "research/math-fleet/workers/w21/runs/w21-20261204t0653z-rule30/verification-inputs",
   "previous_attempt": {
-    "artifact_id": 15823773396,
-    "diagnostic": "The first three modules compiled. MarkerFrontBound had one remaining cast normalisation before the final linear arithmetic step; this source applies push_cast at the goal. Named theorem statements and runtime limits remain unchanged. Later modules and final guard were not reached.",
-    "evidence_commit": "ad1aab6989df78b55c15a194d41a8b97d1a4edbc",
-    "run_id": 47300328495,
+    "artifact_id": 15825941224,
+    "diagnostic": "LagBandSweep.lean:39 could not rewrite early because the goal retained the natural-to-integer cast of zero. The repaired source normalizes that cast before the rewrite. The two dependencies compiled; the remaining two modules and final audit were not reached.",
+    "evidence_commit": "e765d36535de91dc1e9e45587c6ab6106282b489",
+    "run_id": 47302053692,
     "status": "research_compile_failed",
-    "zip_sha256": "4a80db588df7d2d521ad74112caa3dead13de5e58516fe49beb0b292b5333924"
+    "zip_sha256": "9e71e312f8219587f18e6f460a9f98cc85bbbf03a0cd8a78d9e4f7ef16704ebf"
   },
   "resource_baseline": {
     "artifact_id": 15819937623,
@@ -211,12 +165,10 @@
   "schema_version": 1,
   "scope": "standalone_research_helpers",
   "scope_limits": [
-    "Uniform density of 010 markers and a black background interval are explicit hypotheses; their occurrence in an infinite arbitrary-period contradiction has not been established.",
-    "Left-diagonal spacing implications do not resolve the full canonical center nonperiodicity assertion.",
-    "LeftClockSpacing has four exported theorem guards; two private Boolean lemmas are compiled within the module and included in the axiom closures of the exported results that use them.",
-    "The lag-two western Hamming lower bound assumes unboundedly many eventually-black moving diagonals. This source does not discharge the premise or deduce full center-column nonperiodicity. Its external source-attribution audit remains separate and pending."
+    "The witnessing age and western sites vary with p,J,A. The theorem does not produce any fixed-site disagreement or center-column nonperiodicity.",
+    "The lag sweep uses only the already checked canonical SeedSupport dependency and its FrontCertificateBound dependency, not the separate black-diagonal port."
   ],
   "target_id": "Rule30.centerColumn_not_eventually_periodic",
-  "unresolved_obligation": "Provide the missing unbounded actual-orbit or arbitrary-period mechanism; the conditional marker and clock lemmas alone do not prove the full target.",
+  "unresolved_obligation": "Connect moving western disagreements to the center for every positive candidate period; this theorem alone gives no such implication.",
   "workflow_path": ".github/workflows/w21-rule30-research-check.yml"
 }
