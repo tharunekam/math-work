@@ -31,7 +31,9 @@ theorem pull_add (v u : Vec) : pull (v + u) = pull v + pull u := by
 theorem walk_append (k m : Nat) (v : Vec) : walk (k+m) v = walk k (walk m v) := by
   induction m generalizing v with
   | zero => rfl
-  | succ m ih => simp only [Nat.add_succ, walk, ih]
+  | succ m ih =>
+    change walk (k+m) (pull v) = walk k (walk m (pull v))
+    exact ih (pull v)
 
 theorem walk_add_vec (k : Nat) (v u : Vec) : walk k (v+u) = walk k v + walk k u := by
   induction k generalizing v u with

@@ -236,7 +236,7 @@ def GoodOpen (rf cf : ℕ → Bool) (t : ℕ) (s : Frame) : Prop :=
     (markFrame rf cf t s).rows.all (fresh (extrasBefore cf t)) = true ∧
     (markFrame rf cf t s).cols.all (fresh (extrasBefore rf t)) = true
 
-/-- Apply the scanner's budget, missing-liberty demand and width tests to an
+/-- Apply the scanner's budget, retained-rank demand and width tests to an
 aligned endpoint frame, after checking the newly closed edges. -/
 private def emit (rf cf : ℕ → Bool) (t : ℕ) (s : Frame) (ok : Bool) : Option Mark :=
   let m := markFrame rf cf t s
@@ -248,10 +248,16 @@ private def emit (rf cf : ℕ → Bool) (t : ℕ) (s : Frame) (ok : Bool) : Opti
 
 private theorem emit_eq_some {rf cf : ℕ → Bool} {t : ℕ} {s : Frame} {ok : Bool} {d : Mark} :
     emit rf cf t s ok = some d ↔ ok = true ∧ GoodOpen rf cf t s ∧ d = markFrame rf cf t s := by
-  unfold emit GoodOpen
-  cases ok <;> simp only [markFrame,List.length_map,Bool.false_eq_true,if_false,if_true]
-  all_goals split_ifs <;> simp_all [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq,
-    decide_eq_false_iff_not, Nat.not_lt] <;> first | tauto | omega | exact eq_comm
+  let m := markFrame rf cf t s
+  let over : Bool := decide (3 < m.usedRows) || decide (3 < m.usedCols)
+  let valid : Bool := decide (m.rows.length ≤ 4) && m.rows.all (fresh m.usedCols) &&
+    m.cols.all (fresh m.usedRows)
+  have hg : GoodOpen rf cf t s ↔ over = false ∧ valid = true := by
+    simp [GoodOpen, over, valid, m, markFrame] <;> tauto
+  rw [hg]
+  change (if over then none else if ok then if valid then some m else none else none) =
+    some d ↔ ok = true ∧ (over = false ∧ valid = true) ∧ d = m
+  cases over <;> cases ok <;> cases valid <;> simp <;> exact eq_comm
 
 private def shiftedPass (t : ℕ) (d e : Option ℕ) : Bool := shifted t d == shifted t e
 
@@ -270,7 +276,7 @@ private theorem self_emit (rf cf : ℕ → Bool) (t : ℕ) (s : Frame) :
   · simp [advance,emit,markFrame,extrasBefore_succ,br,bc]
   by_cases eq : shifted (t+1) (partnerTag rf t) = shifted (t+1) (tag cf t)
   all_goals simp [advance,emit,markFrame,lowering,rank_at_time,demand_at_time,
-    extrasBefore_succ,shiftedPass,br,bc,eq]
+    extrasBefore_succ,shiftedPass,Function.comp_def,lower_shifted,br,bc,eq]
 
 private theorem keep_map (f : ℕ → Demand) (xs : List ℕ) (choice : Option ℕ) (t : ℕ) :
     (keepFresh xs choice t).map f = (if choice.isNone then xs.map f ++ [f t] else xs.map f) := by
@@ -294,7 +300,7 @@ private theorem pair_emit (rf cf : ℕ → Bool) (t : ℕ) (s : Frame)
   cases tr : selectedPass (fun x => shifted (t+1) (partnerTag rf x)) (shifted (t+1) (tag cf t)) r <;>
     cases tc : selectedPass (fun x => shifted (t+1) (partnerTag cf x)) (shifted (t+1) (tag rf t)) c <;>
     simp [advance,emit,markFrame,lowering,rank_at_time,demand_at_time,extrasBefore_succ,
-      hi,hj,pairFrame,keep_map,ish,jsh,tr,tc,br,bc]
+      Function.comp_def,lower_shifted,hi,hj,pairFrame,keep_map,ish,jsh,tr,tc,br,bc]
 
 private theorem selectedPass_row {rf cf : ℕ → Bool} {t : ℕ} {r : Option ℕ} :
     selectedPass (fun x => shifted (t+1) (partnerTag rf x)) (shifted (t+1) (tag cf t)) r = true ↔

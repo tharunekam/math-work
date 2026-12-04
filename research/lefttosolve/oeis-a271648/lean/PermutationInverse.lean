@@ -237,11 +237,11 @@ theorem next_of_width {N : ℕ} {π : Equiv.Perm (Fin N)} (hw : WidthFour π)
     · have rmem : ((π.symm i).val < i.val) → (π.symm i).val ∈ s.rows := by
         intro h
         apply (open_row_iff hp (π.symm i)).mpr
-        simp [openRows,h]
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h, by simp⟩
       have cmem : ((π i).val < i.val) → (π i).val ∈ s.cols := by
         intro h
         apply (open_col_iff hp (π i)).mpr
-        simp [openCols,openRows,h]
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h, by simp⟩
       obtain ⟨ir,rr,hir⟩ := get_earlier _ _ _ width.1 rmem
       obtain ⟨ic,cc,hic⟩ := get_earlier _ _ _ width.2 cmem
       refine ⟨some (ir,ic),pairFrame s i.val _ _ rr cc,?_,?_⟩

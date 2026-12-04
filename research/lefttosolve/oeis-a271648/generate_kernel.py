@@ -1,5 +1,9 @@
 """Generate compact natural-number fields and four independent Lean check shards.
 
+The generated files are PackedValues.lean and TransferRows0.lean through
+TransferRows3.lean. TransferOps.lean, TransferCertificate.lean and WordCount.lean
+contain the hand-written proofs and are preserved unchanged.
+
 Each local kernel decision concerns four of 370 coordinates. The numerical
 checker reads at most 14 arcs per coordinate. The separate generic WordCount
 proof checks the packed arc multiset against the actual alphabet transitions.

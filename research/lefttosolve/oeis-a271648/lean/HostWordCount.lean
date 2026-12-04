@@ -11,13 +11,12 @@ private def getWord {N : ℕ} (w : List Letter) (h : w.length=N) : Fin N → Let
 private theorem ofFn_getWord {N : ℕ} (w : List Letter) (h : w.length=N) :
     List.ofFn (getWord w h) = w := by
   subst N
-  simp [getWord]
+  change List.ofFn w.get = w
+  exact List.ofFn_get w
 
 private theorem function_eq_of_word_eq {N : ℕ} {f g : Fin N → Letter}
-    (h : List.ofFn f = List.ofFn g) : f=g := by
-  funext i
-  have hh := congrArg (fun l : List Letter => l[i.val]?) h
-  simpa [i.isLt] using hh
+    (h : List.ofFn f = List.ofFn g) : f=g :=
+  List.ofFn_injective h
 
 private noncomputable def uniqueEquiv {α β : Type*} (R : α → β → Prop)
     (hforward : ∀ a, ∃! b, R a b) (hbackward : ∀ b, ∃! a, R a b) : α ≃ β := by

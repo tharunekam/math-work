@@ -13,7 +13,7 @@ private theorem step_raw {s u : Frame} {t : ℕ} {e : Letter} (hs : step s t e =
     by_cases h : v.rows.length ≤ 4 ∧ v.cols.length ≤ 4
     · simp [step,hr,h] at hs
       subst u
-      exact ⟨hr,h.1⟩
+      first | exact ⟨rfl,h.1⟩ | exact ⟨hr,h.1⟩
     · simp [step,hr,h] at hs
 
 private theorem all_good_open {N : ℕ} {π : Equiv.Perm (Fin N)} {rf cf : ℕ → Bool}
