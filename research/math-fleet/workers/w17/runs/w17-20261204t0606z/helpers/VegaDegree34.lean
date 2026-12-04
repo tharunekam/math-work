@@ -2178,7 +2178,7 @@ theorem full_weight_core_cap (p : V → ℝ) (hp : ∀ i, 0 ≤ p i)
   have hnum := full_weight_core_upper p hp hsum i
   have hdev : (0 : ℝ) ≤ coreDev i := by exact_mod_cast core_dev_nonneg i
   have htm := mul_le_mul_of_nonneg_left ht hdev
-  have habsr : |p 0 - p 5| ≤ (1 : ℝ) / 5 := abs_le.mpr ⟨hrmin, hrmax⟩
+  have habsr : |p 0 - p 5| ≤ (1 : ℝ) / 5 := abs_le.mpr ⟨by linarith only [hrmin], hrmax⟩
   have hsr : (coreSlope i : ℝ) * (p 0 - p 5) ≤ |(coreSlope i : ℝ)| / 5 := by
     calc
       _ ≤ |(coreSlope i : ℝ) * (p 0 - p 5)| := le_abs_self _
