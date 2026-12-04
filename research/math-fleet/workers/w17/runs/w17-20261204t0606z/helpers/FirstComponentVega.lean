@@ -909,28 +909,38 @@ theorem firstComponent_sparse
   let a : K → ℝ := componentProfile u v
   have ha (k : K) : 0 ≤ a k := by
     fin_cases k
-    · norm_num [a, componentProfile0]
-    · norm_num [a, componentProfile1]
-    · simpa only [a, componentProfile2] using hu0
-    · norm_num [a, componentProfile3]
-    · norm_num [a, componentProfile4]
-    · simpa only [a, componentProfile5] using hv0
-    · norm_num [a, componentProfile6]
-    · simp only [a, componentProfile7, le_refl]
+    · change (0 : ℝ) ≤ 7/1000
+      norm_num
+    · change (0 : ℝ) ≤ 52/1000
+      norm_num
+    · exact hu0
+    · change (0 : ℝ) ≤ 82/1000
+      norm_num
+    · change (0 : ℝ) ≤ 74/1000
+      norm_num
+    · exact hv0
+    · change (0 : ℝ) ≤ 44/1000
+      norm_num
+    · exact le_rfl
   have hcap (k : K) :
       a k ≤ MathFleetCapacityProfiles.groupMass label w k := by
     fin_cases k
-    · simp only [a, componentProfile0, mass0]
+    · change (7 : ℝ)/1000 ≤ MathFleetCapacityProfiles.groupMass label w (0 : K)
+      rw [mass0]
       linarith only [h0]
-    · simp only [a, componentProfile1, mass1]
+    · change (52 : ℝ)/1000 ≤ MathFleetCapacityProfiles.groupMass label w (1 : K)
+      rw [mass1]
       linarith only [h1]
     · exact hux
-    · simp only [a, componentProfile3, mass3]
+    · change (82 : ℝ)/1000 ≤ MathFleetCapacityProfiles.groupMass label w (3 : K)
+      rw [mass3]
       linarith only [h3]
-    · simp only [a, componentProfile4, mass4]
+    · change (74 : ℝ)/1000 ≤ MathFleetCapacityProfiles.groupMass label w (4 : K)
+      rw [mass4]
       linarith only [h4]
     · exact hvy
-    · simp only [a, componentProfile6, mass6]
+    · change (44 : ℝ)/1000 ≤ MathFleetCapacityProfiles.groupMass label w (6 : K)
+      rw [mass6]
       linarith only [h6]
     · exact MathFleetCapacityProfiles.groupMass_nonneg label w hw 7
   have hmass : (∑ k : K, a k) = (1 : ℝ)/2 := by
