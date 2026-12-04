@@ -112,7 +112,7 @@ theorem shifted_window_count_character_sum [AddCommGroup G] [Fintype G] [Decidab
         apply Finset.sum_congr rfl
         intro s _
         by_cases hs : s ∈ S <;> simp [f, hs]
-      _ = _ := by rw [Finset.sum_ite_mem_eq]; simp
+      _ = _ := by rw [Finset.sum_ite_mem_eq]
   simp_rw [hwindow]
   rw [shifted_window_character_sum, hmarks]
 

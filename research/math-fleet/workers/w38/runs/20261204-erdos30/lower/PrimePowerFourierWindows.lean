@@ -40,4 +40,43 @@ theorem prime_power_gap_gain (p k r : ℕ) (hp : p.Prime) (hk : k ≠ 0)
     hperiod hK hnorm (W38.IntervalCharacter.short_interval_norm_lower _ hshort')
   simpa only [hc] using h
 
+/-- A prime-power window whose complementary length is a sufficiently large
+multiple of b contains at least two more marks than b-r. -/
+theorem two_extra_marks (p k r : ℕ) (hp : p.Prime) (hk : k ≠ 0) (hq : 2 < p^k)
+    (hshort : 6 * (r * p^k) ≤ (p^k)^2 - 1)
+    (hlarge : 3 * Real.sqrt (p^k : ℕ) ≤ (r : ℝ)) :
+    p^k-r+2 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 ((p^k)^2-1-r*p^k)) := by
+  let b := p^k
+  let M := b^2-1
+  let H := Finset.maxSidonSubsetCard (Finset.Icc 1 (M-r*b))
+  change b-r+2 ≤ H
+  change 2 < b at hq
+  change 6 * (r*b) ≤ M at hshort
+  change 3 * Real.sqrt (b : ℝ) ≤ (r : ℝ) at hlarge
+  have hpos : 0 < b^2 := pow_pos (by omega) 2
+  have hM : M+1 = b*b := by rw [← pow_two]; exact Nat.sub_add_cancel hpos
+  have hrb : r ≤ b := by
+    by_contra! h
+    have hle := Nat.mul_le_mul_right b h.le
+    omega
+  have hb : 0 ≤ (b : ℝ) := by positivity
+  have hM' : (M : ℝ)+1 = (b : ℝ)*b := by exact_mod_cast hM
+  have hrb' : (r : ℝ) ≤ b := by exact_mod_cast hrb
+  have h3 : 3*(b : ℝ)^2 ≤ (r : ℝ)*((b : ℝ)*Real.sqrt b) := by
+    calc
+      _ = (3*Real.sqrt b)*((b : ℝ)*Real.sqrt b) := by
+        have he := congrArg (fun x : ℝ => (b : ℝ)*x) (Real.sq_sqrt hb)
+        nlinarith only [he]
+      _ ≤ _ := mul_le_mul_of_nonneg_right hlarge (by positivity)
+  have hmid : (M : ℝ) < (r : ℝ)*((b : ℝ)*Real.sqrt b/2-1) := by
+    nlinarith only [h3, hrb', hM', sq_nonneg ((b : ℝ)-1)]
+  have hg := prime_power_gap_gain p k r hp hk hq hshort
+  change (M : ℝ)*((b : ℝ)-r) + r*((b : ℝ)*Real.sqrt b/2-1) ≤ (M : ℝ)*H at hg
+  by_contra! h
+  have hsmall : H ≤ b-r+1 := by omega
+  have hsmall' : (H : ℝ) ≤ (b : ℝ)-r+1 := by
+    have ht : (H : ℝ) ≤ ((b-r+1 : ℕ) : ℝ) := by exact_mod_cast hsmall
+    simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_sub hrb] using ht
+  nlinarith only [mul_le_mul_of_nonneg_left hsmall' (show (0 : ℝ) ≤ M by positivity), hg, hmid]
+
 end W38.PrimePowerFourierWindows

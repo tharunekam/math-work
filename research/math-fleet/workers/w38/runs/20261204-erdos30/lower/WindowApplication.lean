@@ -160,4 +160,45 @@ theorem complementary_gap_gain (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMo
       linear_combination -(r : ℝ) * he
     _ ≤ _ := h
 
+/-- For every integer s with 16 b s² ≤ r², the complementary window gains at
+least s marks over b-r. All counts in the conclusion are natural numbers. -/
+theorem complementary_integer_gain (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod M)))
+    (χ : AddChar (ZMod M) ℂ) (hχ : χ ≠ 0) (hunit : ∀ t, ‖χ t‖ = 1)
+    (r s : ℕ) (hb : 4 ≤ S.card) (hM : M + 1 = S.card * S.card) (hK : r * S.card ≤ M)
+    (hmarks : ‖∑ x ∈ S, χ x‖ = Real.sqrt (S.card : ℝ))
+    (hshort : ((r * S.card : ℕ) : ℝ) / 2 ≤ ‖∑ i ∈ Finset.range (r * S.card), χ (-(i : ZMod M))‖)
+    (hr : 16 * S.card * (s * s) ≤ r * r) :
+    S.card + s ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (M - r * S.card)) + r := by
+  have h := complementary_gap_gain S hs χ hχ hunit r hM hK hmarks hshort
+  have hb' : (4 : ℝ) ≤ S.card := by exact_mod_cast hb
+  have hM' : (M : ℝ) + 1 = (S.card : ℝ) * S.card := by exact_mod_cast hM
+  have hr' : (16 : ℝ) * S.card * ((s : ℝ) * s) ≤ (r : ℝ) * r := by exact_mod_cast hr
+  have hb0 : (0 : ℝ) ≤ S.card := Nat.cast_nonneg _
+  have hroot : 1 ≤ Real.sqrt (S.card : ℝ) := by
+    exact Real.one_le_sqrt.mpr (by linarith only [hb'])
+  have hbig : (4 : ℝ) ≤ (S.card : ℝ) * Real.sqrt (S.card : ℝ) := by
+    exact hb'.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hroot hb0)
+  have hsq : ((4 : ℝ) * s * Real.sqrt (S.card : ℝ)) ^ 2 ≤ (r : ℝ) ^ 2 := by
+    calc
+      _ = (16 : ℝ) * S.card * ((s : ℝ) * s) := by
+        rw [mul_pow, Real.sq_sqrt hb0]
+        ring
+      _ ≤ _ := by simpa only [pow_two] using hr'
+  have hrr : (4 : ℝ) * s * Real.sqrt (S.card : ℝ) ≤ r :=
+    (sq_le_sq₀ (by positivity) (by positivity)).mp hsq
+  have hmass : (s : ℝ) * M ≤ (r : ℝ) * ((S.card : ℝ) * Real.sqrt (S.card : ℝ) / 2 - 1) := by
+    calc
+      _ ≤ (s : ℝ) * ((S.card : ℝ) * S.card) :=
+        mul_le_mul_of_nonneg_left (by linarith only [hM']) (Nat.cast_nonneg _)
+      _ = (s : ℝ) * S.card * Real.sqrt (S.card : ℝ) ^ 2 := by rw [Real.sq_sqrt hb0]; ring
+      _ = ((4 : ℝ) * s * Real.sqrt (S.card : ℝ)) * (S.card * Real.sqrt (S.card : ℝ) / 4) := by ring
+      _ ≤ (r : ℝ) * (S.card * Real.sqrt (S.card : ℝ) / 4) :=
+        mul_le_mul_of_nonneg_right hrr (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [hbig]) (Nat.cast_nonneg _)
+  have hfactor : (M : ℝ) * ((S.card : ℝ) + s) ≤
+      (M : ℝ) * ((Finset.maxSidonSubsetCard (Finset.Icc 1 (M - r * S.card)) : ℝ) + r) := by
+    linarith only [h, hmass]
+  have hmpos : (0 : ℝ) < M := by exact_mod_cast NeZero.pos M
+  exact_mod_cast (le_of_mul_le_mul_left hfactor hmpos)
+
 end W38.WindowOscillation
