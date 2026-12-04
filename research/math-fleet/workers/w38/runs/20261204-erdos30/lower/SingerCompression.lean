@@ -3,7 +3,7 @@ import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Defs
 
 /-!
 An exact finite certificate for a nonuniform puncture of a Singer ruler.
