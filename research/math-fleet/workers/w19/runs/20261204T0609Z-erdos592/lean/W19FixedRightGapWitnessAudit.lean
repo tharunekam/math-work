@@ -1,0 +1,3 @@
+import W19FixedRightGapWitness
+#print axioms W19FixedRightGapWitness.sizes
+#print axioms W19FixedRightGapWitness.trace

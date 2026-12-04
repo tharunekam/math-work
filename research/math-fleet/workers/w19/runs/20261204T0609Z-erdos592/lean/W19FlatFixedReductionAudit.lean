@@ -1,0 +1,2 @@
+import W19FlatFixedReduction
+#print axioms W19FlatFixedReduction.right_ne_flat

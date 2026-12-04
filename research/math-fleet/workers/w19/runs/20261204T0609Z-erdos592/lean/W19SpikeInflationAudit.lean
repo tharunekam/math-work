@@ -1,0 +1,3 @@
+import W19SpikeInflation
+#print axioms W19SpikeInflation.all_iff_spikes
+#print axioms W19SpikeInflation.nested_obstruction
