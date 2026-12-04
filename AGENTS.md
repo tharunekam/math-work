@@ -2,13 +2,15 @@
 
 This repository (`https://github.com/tharunekam/math-work`) is **PUBLIC** and is the canonical home for all math fleet coordination, research checkpoints, verification artifacts, and handoffs under `@tharunekam`.
 
-## Canonical Locations (Updated 2026-12-02)
+Start with the [agent orchestration guide](ORCHESTRATION.md). Assign a role and a unique run ID to each chat. All new chats claim exact work through [agent operations](https://github.com/tharunekam/math-work/blob/agent-operations/research/agent-operations/CONTROL.json).
+
+## Canonical Locations
 
 1. **Fleet coordination & shared state (`CONTROL.json`):**
    - Repo: **`tharunekam/math-work`** (NOT `open-math-agents`, NOT `foundry-research`)
    - Branch: **`math-fleet-control`**
    - Control file: `research/math-fleet/CONTROL.json`
-   - All ten worker prompts, live branches, and checkpoint fallbacks are linked in [FLEET_SETUP.md](FLEET_SETUP.md#start-or-resume-a-fleet-worker).
+   - Existing worker branches and checkpoint fallbacks are linked in [FLEET_SETUP.md](FLEET_SETUP.md#start-or-resume-a-fleet-worker).
 2. **Read-only hosted coordinator planner:**
    - Repo: **`tharunekam/math-work`**
    - Branch: **`research/math-fleet-coordinator-host`**
