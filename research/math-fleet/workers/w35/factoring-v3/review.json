@@ -1,0 +1,92 @@
+{
+  "reviewed_at_utc": "2026-12-04T20:36:37.115439+00:00",
+  "review_passed": true,
+  "launched": false,
+  "formal_theorem_verified": false,
+  "sha256": {
+    "run.py": "d778b0d35aa2d9905de2bc12b5b9a3fa5a8de3fe138364802848e0b907fe846c",
+    "manifest.json": "8d81c1fa6d884181792a1bd7ec47f6fe13f9a6be3f7b0291d1a847f0503da408",
+    "workflow-q7321.yml": "bf77dd566ebce296f8b67da03c88ff3a562ff7e96d6799c5ea4b76792a84be42",
+    "workflow-q9497.yml": "5ea79ed2e9f5c1c9a784dcfbd3e059e1e3817d550b8af6810f19164f2b7b06f2"
+  },
+  "unchanged_verified_helpers": [
+    "check_input",
+    "checked_factor",
+    "saved_residue",
+    "update_curve_counts",
+    "logged_command"
+  ],
+  "input_count": 4,
+  "all_inputs_identical_to_reviewed_v2": true,
+  "curves_per_cofactor": 64,
+  "total_maximum_curves": 256,
+  "lane_sigma_ranges": [
+    {
+      "lane": 0,
+      "first": 4000000,
+      "last": 4000007
+    },
+    {
+      "lane": 1,
+      "first": 4000100,
+      "last": 4000107
+    },
+    {
+      "lane": 2,
+      "first": 4000200,
+      "last": 4000207
+    },
+    {
+      "lane": 3,
+      "first": 4000300,
+      "last": 4000307
+    },
+    {
+      "lane": 4,
+      "first": 4000400,
+      "last": 4000407
+    },
+    {
+      "lane": 5,
+      "first": 4000500,
+      "last": 4000507
+    },
+    {
+      "lane": 6,
+      "first": 4000600,
+      "last": 4000607
+    },
+    {
+      "lane": 7,
+      "first": 4000700,
+      "last": 4000707
+    }
+  ],
+  "sigma_ranges_disjoint_from_known_hosted_and_local_work": true,
+  "workflows": [
+    {
+      "q": 7321,
+      "matrix_jobs": 16,
+      "max_parallel": 4,
+      "separate_cancellation_scope": true
+    },
+    {
+      "q": 9497,
+      "matrix_jobs": 16,
+      "max_parallel": 4,
+      "separate_cancellation_scope": true
+    }
+  ],
+  "lane_zero_accepted": "required-argument check uses lane is None, so integer0 is accepted",
+  "receipt_identity": [
+    "exact checkout SHA",
+    "entry_id",
+    "lane",
+    "actual sigma",
+    "manifest and runner hashes",
+    "raw input and source/binary hashes",
+    "unique case/lane/SHA/run-attempt artifact name"
+  ],
+  "budget_note": "Each lane is bounded by1800s including build, with at most8 curves of<=300s. Some lanes may not finish8 curves; unchanged explicit completed/remaining accounting and BUDGET_TIMEOUT semantics preserve that distinction. Each45min workflow job leaves15min for checkout/dependencies/uploads outside the30min driver budget.",
+  "findings": "No blocker: matrix forwards lane explicitly; independent q workflows permit cancelling only a solved q; fixed arithmetic/residue validators and readonly scope are unchanged; v2 files remain unchanged."
+}

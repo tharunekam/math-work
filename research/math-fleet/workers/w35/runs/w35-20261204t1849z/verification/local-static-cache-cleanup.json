@@ -1,0 +1,32 @@
+{
+  "at_utc": "2026-12-04T20:35:57.665940+00:00",
+  "purpose": "Reclaim only reproducible native-link static archives; local kernel-only experiments continue. Fresh hosted toolchains are used for official verification.",
+  "source_release": "https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "deleted": [
+    {
+      "path": "runtime/elan/toolchains/leanprover--lean4---v4.33.1/lib/lean/libLean.a",
+      "bytes": 315493554,
+      "sha256": "341abb242489224c46197e4ba7b6b7660ec0764a53aaf6fc8234368c8436c625"
+    },
+    {
+      "path": "runtime/elan/toolchains/leanprover--lean4---v4.33.1/lib/lean/libStd.a",
+      "bytes": 30598016,
+      "sha256": "88649724a6f6c321bf28dc1773ec54595f1077948fde4212519ec7889c5967db"
+    },
+    {
+      "path": "runtime/elan/toolchains/leanprover--lean4---v4.33.1/lib/lean/libInit.a",
+      "bytes": 26476892,
+      "sha256": "b77dbf30e0fcade67388aea9c7bae141b72361023150c77cb725871a898df4b3"
+    }
+  ],
+  "compiler_and_olean_and_private_and_ir_and_shared_libraries_unchanged": true,
+  "free_before": 323481600,
+  "free_after": 696049664,
+  "post_cleanup_check": {
+    "command": "env ELAN_HOME=/workspace/scratch/20e470553343/runtime/elan ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 /workspace/scratch/20e470553343/runtime/elan/bin/lean w35-work/DirectWitnesses.lean",
+    "exit_status": 0,
+    "stdout": "'w35_direct_7561' does not depend on any axioms\n'w35_direct_7561_elim' does not depend on any axioms\n'w35_direct_7817' does not depend on any axioms\n'w35_direct_7817_elim' does not depend on any axioms\n",
+    "stderr": "",
+    "scope": "Kernel-only runtime integrity sanity check; original complete arithmetic receipts retained separately."
+  }
+}
