@@ -38,7 +38,12 @@ example {V : Type u} [Finite V] [DecidableEq V] (G : SimpleGraph V)
     (hI : G.IsMaximumIndepSet I) (hJ : G.IsIndepSet J)
     (hIJ : Disjoint I J) :
     J.card ≤ (I.filter (fun v => ∃ w ∈ J, G.Adj v w)).card := by
-  simpa only [anchorSupport] using maximum_independent_exchange_support G hI hJ hIJ
+  have hfilter : anchorSupport G I J =
+      I.filter (fun v => ∃ w ∈ J, G.Adj v w) := by
+    ext v
+    simp only [mem_anchorSupport, Finset.mem_filter]
+  rw [← hfilter]
+  exact maximum_independent_exchange_support G hI hJ hIJ
 
 #print axioms Erdos159Research.anchorSupport
 #print axioms Erdos159Research.mem_anchorSupport

@@ -124,10 +124,15 @@ def main():
                 compile_errors.append(str(error))
         require(not compile_errors, "; ".join(compile_errors))
         audits = []
+        audit_errors = []
         for name in audit_modules:
             module = work / name
-            audits.append(invoke(["lean", "--root=" + str(work), str(module)],
-                                 "audit-" + module.stem, work))
+            try:
+                audits.append(invoke(["lean", "--root=" + str(work), str(module)],
+                                     "audit-" + module.stem, work))
+            except ValueError as error:
+                audit_errors.append(str(error))
+        require(not audit_errors, "; ".join(audit_errors))
         audit = "\n".join(audits)
         allowed = {"propext", "Classical.choice", "Quot.sound"}
         receipt["declarations"] = {}
