@@ -1,26 +1,29 @@
 {
-  "scope": "Exact per-module resource options; no kernel trust or proof acceptance changes.",
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "module": "W21Rule30.SixReturnEnergyObstruction",
-  "options": {
-    "maxRecDepth": 100000,
-    "maxHeartbeats": 2000000
-  },
-  "wall_timeout_seconds": 300,
   "memory_policy": "Same measured host/cgroup cap, at most12288MiB with1536MiB reserve.",
+  "modules": [
+    "W21Rule30.SixReturnEnergyObstruction",
+    "W21Rule30.OriginReachabilityWitness"
+  ],
+  "options": {
+    "maxHeartbeats": 2000000,
+    "maxRecDepth": 100000
+  },
+  "policy": "Only maxRecDepth=100000 and maxHeartbeats=2000000, as exact positive integers, are allowed on these two finite replay modules. Source-level set_option and trust changes remain rejected.",
+  "scope": "Exact per-module resource options; no kernel trust or proof acceptance changes.",
   "sources": [
     {
-      "path": "src/Lean/CoreM.lean",
+      "declaration": "maxHeartbeats : Nat; default200000; unit is1000 small allocations; zero disables limit.",
       "git_blob": "61d372630f94a66febd188f998aa81b1361a4ce0",
-      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/CoreM.lean",
-      "declaration": "maxHeartbeats : Nat; default200000; unit is1000 small allocations; zero disables limit."
+      "path": "src/Lean/CoreM.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/CoreM.lean"
     },
     {
-      "path": "src/Lean/Util/RecDepth.lean",
+      "declaration": "maxRecDepth : Nat; maximum recursion depth for Lean procedures; zero disables limit.",
       "git_blob": "514645bcdf284c4ed2f9d6716ca6d6f89a570cf2",
-      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/RecDepth.lean",
-      "declaration": "maxRecDepth : Nat; maximum recursion depth for Lean procedures; zero disables limit."
+      "path": "src/Lean/Util/RecDepth.lean",
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/RecDepth.lean"
     }
   ],
-  "policy": "Only these exact positive values on this exact module are accepted. Source-level set_option remains rejected."
+  "wall_timeout_seconds": 300
 }

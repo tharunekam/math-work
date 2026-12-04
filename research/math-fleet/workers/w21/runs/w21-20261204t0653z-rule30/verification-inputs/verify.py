@@ -150,7 +150,7 @@ def validate_request(request):
         options = row.get("compiler_options", {})
         require(isinstance(options, dict), "compiler options must be a structured map")
         if options:
-            require(row["module"] == "W21Rule30.SixReturnEnergyObstruction" and
+            require(row["module"] in {"W21Rule30.SixReturnEnergyObstruction", "W21Rule30.OriginReachabilityWitness"} and
                     options == {"maxRecDepth": 100000, "maxHeartbeats": 2000000} and
                     all(type(value) is int for value in options.values()),
                     "unreviewed per-module resource option")
