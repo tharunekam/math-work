@@ -1,0 +1,3 @@
+# Initial exact-arithmetic exploration of 281
+
+Research only, not a proof certificate. A 400-node depth-nine exploration left unresolved branches. In particular the prefix 281,743,8191,786431,1048447,18874343,2147483647,3116367871,4260888607 survives the implemented terminal upper bounds. This is not a counterexample: it is only a partially populated support. The code uses exact ratios and conservative tail factors, but its generic next-prime bound, binary-seed reservation, and primality calls have not been formalized in Lean. No completion claim is made. Next improve terminal charges with first-prime-successor bounds and widen the bounded search.

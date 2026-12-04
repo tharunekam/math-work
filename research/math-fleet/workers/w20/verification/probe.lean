@@ -1,6 +1,5 @@
 import Mathlib
 
-/- Source: FiniteExclusions.lean -/
 
 open scoped BigOperators
 
@@ -43,9 +42,8 @@ theorem prime_dvd_product_iff (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ) :
 theorem prime_dvd_product_mem (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ)
     (hR : ∀ r ∈ R, Nat.Prime r) (hdiv : q ∣ ∏ r ∈ R, r) : q ∈ R := by
   obtain ⟨r, hr, hqr⟩ := (prime_dvd_product_iff q hq R).mp hdiv
-  rcases (hR r hr).eq_one_or_self_of_dvd hqr with hqone | hqeq
-  · exact (hq.ne_one hqone).elim
-  · simpa [hqeq] using hr
+  have hqeq : q = r := (Nat.prime_dvd_prime_iff_eq hq (hR r hr)).mp hqr
+  simpa [hqeq] using hr
 
 theorem prime_factor_succ_mem (p : ℕ) (R : Finset ℕ)
     (hR : ∀ r ∈ R, Nat.Prime r)
@@ -95,7 +93,6 @@ theorem small_member_candidates (p : ℕ) (R : Finset ℕ)
 
 end FleetFiniteExclusions
 
-/- Source: GapAfter383.lean -/
 
 open scoped BigOperators
 
@@ -167,7 +164,7 @@ theorem gap_after_383 (p : ℕ) (R : Finset ℕ) (hp : 20 ≤ p)
     calc
       2 ^ p = 2 ^ ((p - 20) + 20) := by congr 1; omega
       _ = 2 ^ (p - 20) * 2 ^ 20 := pow_add _ _ _
-      _ = 1048576 * P := by dsimp [P]; norm_num; ring
+      _ = 1048576 * P := by dsimp [P]; ring
   have hscalar : (1048576 * P + 1) * (49152 * (r + 1) * A) =
       P * (51664184073 * r * B) := by
     calc
@@ -179,6 +176,5 @@ theorem gap_after_383 (p : ℕ) (R : Finset ℕ) (hp : 20 ≤ p)
 
 end FleetGapAfter383
 
--- Research evidence for helper declarations only.
 #print axioms FleetFiniteExclusions.small_member_candidates
 #print axioms FleetGapAfter383.gap_after_383

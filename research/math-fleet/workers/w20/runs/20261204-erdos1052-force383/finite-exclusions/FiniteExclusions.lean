@@ -41,9 +41,8 @@ theorem prime_dvd_product_iff (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ) :
 theorem prime_dvd_product_mem (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ)
     (hR : ∀ r ∈ R, Nat.Prime r) (hdiv : q ∣ ∏ r ∈ R, r) : q ∈ R := by
   obtain ⟨r, hr, hqr⟩ := (prime_dvd_product_iff q hq R).mp hdiv
-  rcases (hR r hr).eq_one_or_self_of_dvd hqr with hqone | hqeq
-  · exact (hq.ne_one hqone).elim
-  · simpa [hqeq] using hr
+  have hqeq : q = r := (Nat.prime_dvd_prime_iff_eq hq (hR r hr)).mp hqr
+  simpa [hqeq] using hr
 
 theorem prime_factor_succ_mem (p : ℕ) (R : Finset ℕ)
     (hR : ∀ r ∈ R, Nat.Prime r)

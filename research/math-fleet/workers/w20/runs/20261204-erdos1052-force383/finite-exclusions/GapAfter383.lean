@@ -70,7 +70,7 @@ theorem gap_after_383 (p : ℕ) (R : Finset ℕ) (hp : 20 ≤ p)
     calc
       2 ^ p = 2 ^ ((p - 20) + 20) := by congr 1; omega
       _ = 2 ^ (p - 20) * 2 ^ 20 := pow_add _ _ _
-      _ = 1048576 * P := by dsimp [P]; norm_num; ring
+      _ = 1048576 * P := by dsimp [P]; ring
   have hscalar : (1048576 * P + 1) * (49152 * (r + 1) * A) =
       P * (51664184073 * r * B) := by
     calc
