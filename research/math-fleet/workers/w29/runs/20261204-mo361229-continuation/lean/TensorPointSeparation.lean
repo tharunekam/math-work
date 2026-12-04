@@ -36,7 +36,7 @@ theorem tmul_nilpotent_of_unique_finite_points (A : Type) [CommRing A] [Algebra.
     rintro I ⟨_, hI⟩
     let m : MaximalSpectrum T := ⟨I, hI⟩
     let : I.IsMaximal := hI
-    letI := Ideal.Quotient.field I
+    let := Ideal.Quotient.field I
     let : Finite (T ⧸ I) :=
       @ProfiniteDomain.Arithmetic.finite_closed_residue T _ (canonicalIntFiniteType tensorFG) m
     let q := Ideal.Quotient.mk I

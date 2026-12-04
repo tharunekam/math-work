@@ -16,7 +16,7 @@ theorem integer_source_domain_transfer (S : Type) [CommRing S] (fg : Algebra.Fin
   have zero_ne : (0 : S) ≠ 1 := by
     intro h
     have bad := (intCast_eq_iff e 0 1).mpr (by simpa using h)
-    exact (by simpa using bad : False)
+    simp at bad
   let : Nontrivial S := ⟨⟨0, 1, zero_ne⟩⟩
   let : Module.IsTorsionFree ℤ S := Module.IsTorsionFree.of_smul_eq_zero fun n x hx => by
     by_cases hn : n = 0

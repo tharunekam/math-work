@@ -643,7 +643,7 @@ noncomputable def stalkMap : R →+* ∀ m : MaximalSpectrum R, Completed m :=
   RingHom.pi fun m ↦ (algebraMap (Stalk m) (Completed m)).comp (algebraMap R (Stalk m))
 
 theorem stalkMap_injective : Function.Injective (stalkMap R) := by
-  letI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
+  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   intro x y h
   apply MaximalSpectrum.toPiLocalization_injective R
   funext m
@@ -674,7 +674,7 @@ theorem intCast_eq_iff (e : profCompl R ≃+* profCompl S) (i j : ℤ) :
 by localization and flatness of Noetherian completion. -/
 theorem completed_int_mul_injective [IsDomain R] (m : MaximalSpectrum R) (z : ℤ) (hz : (z : R) ≠ 0) :
     Function.Injective (fun x : Completed m ↦ (z : Completed m) * x) := by
-  letI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
+  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   have loc : Function.Injective (algebraMap R (Stalk m)) :=
     IsLocalization.injective (Stalk m) m.1.primeCompl_le_nonZeroDivisors
   have hn : (z : Stalk m) ≠ 0 := by
@@ -727,7 +727,7 @@ noncomputable def finiteFieldPointsFromResidues (A K : Type*) [CommRing A] [Fiel
     fun x => x.2.comp (Ideal.Quotient.mk x.1.1)
   have kernel (m : MaximalSpectrum A) (u : (A ⧸ m.1) →+* K) :
       RingHom.ker (assemble ⟨m, u⟩) = m.1 := by
-    letI := Ideal.Quotient.field m.1
+    let := Ideal.Quotient.field m.1
     exact (RingHom.ker_comp_of_injective _ u.injective).trans Ideal.mk_ker
   apply Equiv.ofBijective assemble
   constructor
@@ -796,10 +796,7 @@ theorem int_mem_of_pow_mem_pow (I : Ideal ℤ) (a : ℤ) (n : ℕ) (hn : n ≠ 0
   obtain ⟨g, rfl⟩ : ∃ g : ℤ, I = Ideal.span {g} := ⟨_, (Ideal.span_singleton_generator I).symm⟩
   rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton] at ha
   apply Ideal.mem_span_singleton.mpr
-  first
-  | exact (Int.pow_dvd_pow_iff hn).mp ha
-  | exact (Int.pow_dvd_pow_iff (Nat.pos_of_ne_zero hn)).mp ha
-  | exact?
+  exact (Int.pow_dvd_pow_iff hn).mp ha
 
 /-- Squaring detects zero in the registered integer completion by testing each
 finite quotient modulo I through the larger finite quotient modulo I squared. -/
@@ -867,7 +864,7 @@ theorem tmul_nilpotent_of_unique_finite_points (A : Type) [CommRing A] [Algebra.
     rintro I ⟨_, hI⟩
     let m : MaximalSpectrum T := ⟨I, hI⟩
     let : I.IsMaximal := hI
-    letI := Ideal.Quotient.field I
+    let := Ideal.Quotient.field I
     let : Finite (T ⧸ I) :=
       @ProfiniteDomain.Arithmetic.finite_closed_residue T _ (canonicalIntFiniteType tensorFG) m
     let q := Ideal.Quotient.mk I
@@ -918,7 +915,7 @@ theorem integer_source_domain_transfer (S : Type) [CommRing S] (fg : Algebra.Fin
   have zero_ne : (0 : S) ≠ 1 := by
     intro h
     have bad := (intCast_eq_iff e 0 1).mpr (by simpa using h)
-    exact (by simpa using bad : False)
+    simp at bad
   let : Nontrivial S := ⟨⟨0, 1, zero_ne⟩⟩
   let : Module.IsTorsionFree ℤ S := Module.IsTorsionFree.of_smul_eq_zero fun n x hx => by
     by_cases hn : n = 0

@@ -16,10 +16,7 @@ theorem int_mem_of_pow_mem_pow (I : Ideal ℤ) (a : ℤ) (n : ℕ) (hn : n ≠ 0
   obtain ⟨g, rfl⟩ : ∃ g : ℤ, I = Ideal.span {g} := ⟨_, (Ideal.span_singleton_generator I).symm⟩
   rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton] at ha
   apply Ideal.mem_span_singleton.mpr
-  first
-  | exact (Int.pow_dvd_pow_iff hn).mp ha
-  | exact (Int.pow_dvd_pow_iff (Nat.pos_of_ne_zero hn)).mp ha
-  | exact?
+  exact (Int.pow_dvd_pow_iff hn).mp ha
 
 /-- Squaring detects zero in the registered integer completion by testing each
 finite quotient modulo I through the larger finite quotient modulo I squared. -/

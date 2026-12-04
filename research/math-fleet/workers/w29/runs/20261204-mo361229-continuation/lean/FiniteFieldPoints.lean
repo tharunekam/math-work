@@ -14,7 +14,7 @@ noncomputable def finiteFieldPointsFromResidues (A K : Type*) [CommRing A] [Fiel
     fun x => x.2.comp (Ideal.Quotient.mk x.1.1)
   have kernel (m : MaximalSpectrum A) (u : (A ⧸ m.1) →+* K) :
       RingHom.ker (assemble ⟨m, u⟩) = m.1 := by
-    letI := Ideal.Quotient.field m.1
+    let := Ideal.Quotient.field m.1
     exact (RingHom.ker_comp_of_injective _ u.injective).trans Ideal.mk_ker
   apply Equiv.ofBijective assemble
   constructor
