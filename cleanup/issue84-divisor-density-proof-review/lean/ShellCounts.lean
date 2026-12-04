@@ -40,10 +40,11 @@ theorem shellZero_periodMean (Y Z : ℕ) :
   have he : shellZero Y Z = (shellModulus Y Z).Coprime := by
     funext n
     exact propext ((shellZero_iff_coprime Y Z n).trans Nat.coprime_comm)
-  rw [he]
-  change ((((range (shellModulus Y Z)).filter (shellModulus Y Z).Coprime).card : ℝ) /
-    (shellModulus Y Z : ℝ)) = _
-  rw [← Nat.totient_eq_card_coprime]
+  have hc (L : ℕ) : periodCount L.Coprime L = L.totient := by
+    unfold periodCount
+    rw [Nat.totient_eq_card_coprime] <;> apply congrArg Finset.card <;>
+      ext k <;> simp only [mem_filter]
+  rw [he, periodMean, hc]
   exact totient_shellModulus_div_eq_weight Y Z
 
 /-- Multiplication by p bijects coprime residues below L with the required
