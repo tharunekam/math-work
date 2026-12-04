@@ -22,8 +22,10 @@ theorem State.beyond_cutoff (s : State) (r : ℕ)
   have div := Nat.mod_add_div (T * s.needDen) d
   have rem := Nat.mod_lt (T * s.needDen) dpos
   have floor : T * s.needDen < (q + 1) * d := by
-    dsimp [q]
-    nlinarith
+    calc
+      T * s.needDen = (T * s.needDen) % d + d * q := div.symm
+      _ < d + d * q := Nat.add_lt_add_right rem _
+      _ = (q + 1) * d := by ring
   have rbound : q + T < r := by
     dsimp [cutoff] at large
     dsimp [q, T, d]
@@ -41,7 +43,11 @@ theorem State.beyond_cutoff (s : State) (r : ℕ)
   dsimp [State.need]
   apply (div_le_div_iff₀ (by linarith :
     (0 : ℚ) < (r : ℚ) - (2 * (s.tokens.length : ℚ) + 3)) denq).mpr
-  nlinarith
+  have multiplied := mul_lt_mul_of_pos_right rboundq dpq
+  have numerator : (s.needNum : ℚ) = (s.needDen : ℚ) + d := by linarith only [ndq]
+  rw [numerator]
+  rw [Tq] at floorq multiplied
+  nlinarith only [floorq, multiplied]
 
 theorem Witness.minimum_le_cutoff {s : State} (w : Witness s) (r : ℕ)
     (minimum : ∀ q ∈ w.support, r ≤ q)
@@ -80,7 +86,8 @@ theorem Witness.choice_abundance {s : State} (w : Witness s) (r a d : ℕ)
     calc
       (P * B) * (2 ^ (s.exponent + a) * d) =
           (P * 2 ^ s.exponent) * (2 ^ a * d * B) := by rw [pow_add]; ring
-      _ < (P * 2 ^ s.exponent + 1) * (2 ^ a * d * B) := by nlinarith
+      _ < (P * 2 ^ s.exponent + 1) * (2 ^ a * d * B) :=
+        Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) positive
       _ ≤ (P * 2 ^ s.exponent + 1) * (2 ^ a * d * A) :=
         Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ BA)
       _ = (P * B) * (9 * s.budget * r) := by rw [balance]; ring
@@ -111,8 +118,8 @@ theorem children_sound (composite : ℕ → Bool)
     divisorList_complete s.tokens w.token_primes divides
   have powbound : 2 ^ a < 2 ^ exponentLimit := by
     have lower : 2 ^ a ≤ 2 ^ a * d := by
-      have power : 0 < 2 ^ a := by positivity
-      nlinarith
+      simpa only [Nat.mul_one] using
+        Nat.mul_le_mul_left (2 ^ a) (Nat.succ_le_of_lt dpos)
     rw [← form] at lower
     exact lower.trans_lt ((Nat.succ_le_succ upper).trans_lt gateFacts.2.1)
   have amax : a < exponentLimit := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp powbound

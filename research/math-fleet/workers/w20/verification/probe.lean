@@ -13,14 +13,14 @@ set_option maxHeartbeats 2000000 in
 theorem forbiddenFactors_spec :
     ∀ q ∈ forbiddenFactors,
       Nat.Prime q ∧ q ≤ 199 ∧ q ≠ 127 ∧ ¬ q ∣ 2 ∧ ¬ q ∣ 1062153 := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 2000000 in
 theorem bounded_candidate_table :
     ∀ r : Fin 414, Nat.Prime r.val → 199 ≤ r.val →
       r.val = 281 ∨ r.val = 383 ∨ ∃ q ∈ forbiddenFactors, q ∣ r.val + 1 := by
-  decide
+  decide +kernel
 
 theorem prime_dvd_product_iff (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ) :
     q ∣ ∏ r ∈ R, r ↔ ∃ r ∈ R, q ∣ r := by
@@ -92,6 +92,8 @@ theorem small_member_candidates (p : ℕ) (R : Finset ℕ)
     exact (no_199 p R hR hlow heq hqm).elim
 
 end FleetFiniteExclusions
+
+#print axioms FleetFiniteExclusions.small_member_candidates
 
 
 open scoped BigOperators
@@ -175,6 +177,8 @@ theorem gap_after_383 (p : ℕ) (R : Finset ℕ) (hp : 20 ≤ p)
   exact scalar_gap P A B r hP hB hBA hscalar
 
 end FleetGapAfter383
+
+#print axioms FleetGapAfter383.gap_after_383
 
 
 open scoped BigOperators
@@ -336,6 +340,8 @@ theorem refined_leaf_product (T E : Finset ℕ) (sub : E ⊆ T)
 
 end FleetRefinedForest
 
+#print axioms FleetRefinedForest.refined_leaf_product
+
 
 open scoped BigOperators
 
@@ -472,6 +478,8 @@ theorem terminal_charge_erase_le (E : Finset ℕ) (z : ℕ)
 
 end FleetReservedTerminalBudget
 
+#print axioms FleetReservedTerminalBudget.reserved_terminal_budget
+
 
 open scoped BigOperators
 
@@ -527,6 +535,8 @@ theorem cancel_reserved_nine (E : Finset ℕ) (k D : ℕ)
   convert budget using 1; ring
 
 end FleetTerminalTokenCount
+
+#print axioms FleetTerminalTokenCount.card_le_odd_token_budget
 
 
 open scoped BigOperators
@@ -653,6 +663,8 @@ theorem pure_charge_tail (M : Finset ℕ) (A : ℕ) (hA : 3 ≤ A)
 
 end FleetPureTerminalTail
 
+#print axioms FleetPureTerminalTail.pure_charge_tail
+
 
 open scoped BigOperators
 
@@ -738,6 +750,8 @@ theorem ratio_lower (K p v c : ℕ) (R : Finset ℕ)
 
 end FleetResidualStep
 
+#print axioms FleetResidualStep.ratio_lower
+
 
 open scoped BigOperators
 
@@ -799,6 +813,8 @@ theorem prod_le_of_divisor_certificate (D0 : ℕ)
       _ ≤ bound D := transition D hD (cost a) ca divisor
 
 end FleetDivisorKnapsack
+
+#print axioms FleetDivisorKnapsack.prod_le_of_divisor_certificate
 
 
 open scoped BigOperators
@@ -896,6 +912,8 @@ theorem odd_cost_product_dvd (E : Finset ℕ) (k D : ℕ)
 
 end FleetOddTerminalCost
 
+#print axioms FleetOddTerminalCost.odd_cost_product_dvd
+
 
 namespace FleetFixedPointKnapsack
 
@@ -947,6 +965,8 @@ theorem certificate_scaling (D0 S : ℕ) (C B : ℕ → ℕ) (positive : 0 < S)
       (transition e he d hd de)
 
 end FleetFixedPointKnapsack
+
+#print axioms FleetFixedPointKnapsack.certificate_scaling
 
 
 open scoped BigOperators
@@ -1004,6 +1024,8 @@ theorem card_le_prime_token_count (E : Finset ℕ) (cost : ℕ → ℕ) (ps : Li
     _ = ps.length := length.symm
 
 end FleetPrimeTokenCount
+
+#print axioms FleetPrimeTokenCount.card_le_prime_token_count
 
 
 namespace FleetDivisorEnumeration
@@ -1079,6 +1101,8 @@ theorem exponent_lt_of_bound {a d n A : ℕ} (hd : 0 < d)
 
 end FleetDivisorEnumeration
 
+#print axioms FleetDivisorEnumeration.exponent_lt_of_bound
+
 
 namespace FleetSuccessorCertificates
 
@@ -1117,6 +1141,8 @@ theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
   exact excluded k k2 kK even (repr ▸ ip)
 
 end FleetSuccessorCertificates
+
+#print axioms FleetSuccessorCertificates.parent_lower
 
 
 /- This component is assembled after PureTerminalTail.lean in the research
@@ -1241,6 +1267,8 @@ theorem terminal_product_bound (E : Finset ℕ) (N M : ℕ)
 
 end FleetCoarseCutoff
 
+#print axioms FleetCoarseCutoff.terminal_product_bound
+
 
 /- Assembly dependencies, before this source in the research probe:
    ReservedTerminalBudget.lean, TerminalTokenCount.lean,
@@ -1325,6 +1353,8 @@ theorem minimum_dyadic_extraction (p v D : ℕ) (R : Finset ℕ) (r z : ℕ)
 
 end FleetMinimumTerminal
 
+#print axioms FleetMinimumTerminal.minimum_dyadic_extraction
+
 
 open scoped BigOperators
 
@@ -1391,6 +1421,8 @@ theorem subset_product_le (A B : Finset ℕ) (S : ℕ) (C : ℕ → ℕ)
     (fun _ _ => by positivity) (fun x hx _ => one x hx)
 
 end FleetRoundedProduct
+
+#print axioms FleetRoundedProduct.rounded_product_bound
 
 
 namespace FleetCertificate
@@ -1462,6 +1494,8 @@ theorem close_sound
         exact ih t (all_true_of_mem _ _ accepted ht) counterexample
 
 end FleetCertificate
+
+#print axioms FleetCertificate.close_sound
 
 
 /- Requires CertificateCore.lean earlier in the combined research/submission
@@ -1733,6 +1767,8 @@ theorem choice_valid_facts (s : State) (c : Choice) (h : choiceValid s c = true)
 
 end FleetCertificate
 
+#print axioms FleetCertificate.choice_valid_facts
+
 
 /- Requires CertificateCore and CertificateEngine earlier in the combined
    source. The arithmetic checks below are executable, but their mathematical
@@ -1885,6 +1921,8 @@ def no383Initial : State := ⟨[3, 3, 3, 3, 31, 47, 127], 27, 414⟩
 def with281Initial : State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
 
 end FleetCertificate
+
+#print axioms FleetCertificate.potentialChecks_sound
 
 
 /- Assemble after CertificateCore, ResidualStep and PrimeTokenCount. -/
@@ -2177,8 +2215,10 @@ theorem State.beyond_cutoff (s : State) (r : ℕ)
   have div := Nat.mod_add_div (T * s.needDen) d
   have rem := Nat.mod_lt (T * s.needDen) dpos
   have floor : T * s.needDen < (q + 1) * d := by
-    dsimp [q]
-    nlinarith
+    calc
+      T * s.needDen = (T * s.needDen) % d + d * q := div.symm
+      _ < d + d * q := Nat.add_lt_add_right rem _
+      _ = (q + 1) * d := by ring
   have rbound : q + T < r := by
     dsimp [cutoff] at large
     dsimp [q, T, d]
@@ -2196,7 +2236,11 @@ theorem State.beyond_cutoff (s : State) (r : ℕ)
   dsimp [State.need]
   apply (div_le_div_iff₀ (by linarith :
     (0 : ℚ) < (r : ℚ) - (2 * (s.tokens.length : ℚ) + 3)) denq).mpr
-  nlinarith
+  have multiplied := mul_lt_mul_of_pos_right rboundq dpq
+  have numerator : (s.needNum : ℚ) = (s.needDen : ℚ) + d := by linarith only [ndq]
+  rw [numerator]
+  rw [Tq] at floorq multiplied
+  nlinarith only [floorq, multiplied]
 
 theorem Witness.minimum_le_cutoff {s : State} (w : Witness s) (r : ℕ)
     (minimum : ∀ q ∈ w.support, r ≤ q)
@@ -2235,7 +2279,8 @@ theorem Witness.choice_abundance {s : State} (w : Witness s) (r a d : ℕ)
     calc
       (P * B) * (2 ^ (s.exponent + a) * d) =
           (P * 2 ^ s.exponent) * (2 ^ a * d * B) := by rw [pow_add]; ring
-      _ < (P * 2 ^ s.exponent + 1) * (2 ^ a * d * B) := by nlinarith
+      _ < (P * 2 ^ s.exponent + 1) * (2 ^ a * d * B) :=
+        Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) positive
       _ ≤ (P * 2 ^ s.exponent + 1) * (2 ^ a * d * A) :=
         Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ BA)
       _ = (P * B) * (9 * s.budget * r) := by rw [balance]; ring
@@ -2266,8 +2311,8 @@ theorem children_sound (composite : ℕ → Bool)
     divisorList_complete s.tokens w.token_primes divides
   have powbound : 2 ^ a < 2 ^ exponentLimit := by
     have lower : 2 ^ a ≤ 2 ^ a * d := by
-      have power : 0 < 2 ^ a := by positivity
-      nlinarith
+      simpa only [Nat.mul_one] using
+        Nat.mul_le_mul_left (2 ^ a) (Nat.succ_le_of_lt dpos)
     rw [← form] at lower
     exact lower.trans_lt ((Nat.succ_le_succ upper).trans_lt gateFacts.2.1)
   have amax : a < exponentLimit := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp powbound
@@ -3126,45 +3171,140 @@ theorem isComposite_sound {n : ℕ} (h : isComposite n = true) : ¬ n.Prime := b
 
 end W20CompositeOracle
 
-#print axioms FleetRefinedForest.refined_leaf_product
-#print axioms FleetRefinedForest.weighted_erase_cap
-#print axioms FleetReservedTerminalBudget.reserved_terminal_budget
-#print axioms FleetTerminalTokenCount.card_le_odd_token_budget
-#print axioms FleetPureTerminalTail.pure_charge_tail
-#print axioms FleetResidualStep.erase_balance
-#print axioms FleetResidualStep.erase_regular
-#print axioms FleetResidualStep.ratio_lower
-#print axioms FleetDivisorKnapsack.prod_le_of_divisor_certificate
-#print axioms FleetOddTerminalCost.odd_cost_product_dvd
-#print axioms FleetFixedPointKnapsack.certificate_scaling
-#print axioms FleetPrimeTokenCount.card_le_prime_token_count
-#print axioms FleetDivisorEnumeration.dvd_mem_subproducts
-#print axioms FleetDivisorEnumeration.exists_two_pow_mul_odd
-#print axioms FleetDivisorEnumeration.odd_component_dvd
-#print axioms FleetDivisorEnumeration.exponent_lt_of_bound
-#print axioms FleetSuccessorCertificates.parent_lower
-#print axioms FleetCoarseCutoff.terminal_product_bound
-#print axioms FleetMinimumTerminal.minimum_dyadic_extraction
-#print axioms FleetCertificate.close_sound
-#print axioms FleetCertificate.rawChoices_complete
-#print axioms FleetCertificate.dyadicFloor_le
-#print axioms FleetCertificate.choice_valid_facts
-#print axioms FleetCertificate.potentialChecks_sound
-#print axioms FleetCertificate.smallPureCheck_sound
-#print axioms FleetCertificate.Witness.erase
-#print axioms FleetCertificate.Witness.euler_lower
-#print axioms W20CompositeOracle.modPow_eq
 #print axioms W20CompositeOracle.isComposite_sound
-#print axioms FleetFiniteExclusions.small_member_candidates
-#print axioms FleetGapAfter383.gap_after_383
-#print axioms FleetRoundedProduct.rounded_product_bound
-#print axioms FleetCertificate.Witness.terminal_odd_budget
-#print axioms FleetCertificate.Witness.need_lt_coarse_terminals
-#print axioms FleetCertificate.Witness.minimum_le_cutoff
-#print axioms FleetCertificate.Witness.choice_abundance
-#print axioms FleetCertificate.children_sound
-#print axioms FleetCertificate.refinedCharge_le_dyadic_price
-#print axioms FleetCertificate.pure_refined_product_bound
-#print axioms FleetCertificate.leaf_sound
-#print axioms FleetInitialSupport.no281_witness
-#print axioms FleetInitialSupport.with281_witness
+
+
+/- UNCOMPILED ALTERNATIVE. Requires CertificateCore, CertificateEngine and
+CertificateBounds earlier in the compilation unit. Existing sources are unchanged.
+All code is ordinary functional Lean. The fast validator implies the original
+potentialChecks predicate, so its mathematical soundness interface is preserved. -/
+
+namespace FleetCertificate
+
+/-- Proposed prime tokens consumed by d. Correctness of their product is checked
+by the validator; membership in the original token list is proved once below. -/
+def costTokens : ℕ → List ℕ → List ℕ
+  | _, [] => []
+  | d, p :: ps =>
+      if 1 < p ∧ d % p = 0 then p :: costTokens (d / p) ps
+      else costTokens d ps
+
+theorem costTokens_mem (d : ℕ) (ps : List ℕ) {q : ℕ}
+    (member : q ∈ costTokens d ps) : q ∈ ps := by
+  induction ps generalizing d with
+  | nil => simpa only [costTokens] using member
+  | cons p ps ih =>
+      by_cases hit : 1 < p ∧ d % p = 0
+      · have cases : q = p ∨ q ∈ costTokens (d / p) ps := by
+          simpa only [costTokens, if_pos hit, List.mem_cons] using member
+        rcases cases with rfl | tail
+        · exact List.mem_cons_self
+        · exact List.mem_cons_of_mem p (ih (d / p) tail)
+      · have tail : q ∈ costTokens d ps := by
+          simpa only [costTokens, if_neg hit] using member
+        exact List.mem_cons_of_mem p (ih d tail)
+
+/-- Repeated subproducts are harmless and avoid a quadratic deduplication pass. -/
+def subdivisorList (ps : List ℕ) (e : ℕ) : List ℕ := divisorList (costTokens e ps)
+
+theorem subdivisorList_complete (ps : List ℕ) (e : ℕ)
+    (primes : ∀ p ∈ ps, p.Prime)
+    (product : (costTokens e ps).prod = e) {d : ℕ} (divisor : d ∣ e) :
+    d ∈ subdivisorList ps e := by
+  have selected_prime : ∀ p ∈ costTokens e ps, p.Prime := by
+    intro p hp
+    exact primes p (costTokens_mem e ps hp)
+  have selected_divisor : d ∣ (costTokens e ps).prod := by
+    simpa only [product] using divisor
+  exact divisorList_complete (costTokens e ps) selected_prime selected_divisor
+
+private theorem list_all_true_of_forall {α : Type*} (f : α → Bool) (xs : List α)
+    (h : ∀ x ∈ xs, f x = true) : xs.all f = true := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+      have head : f x = true := h x List.mem_cons_self
+      have tail : xs.all f = true :=
+        ih (fun y hy => h y (List.mem_cons_of_mem x hy))
+      simpa only [List.all_cons, head, tail]
+
+/-- Validate only genuine sub-divisor transitions. A wrong extraction product
+causes rejection before any shorter transition list can be trusted. -/
+def potentialChecksFast (ps ds : List ℕ) (C B : ℕ → ℕ) : Bool :=
+  ds.all (fun e =>
+    decide ((costTokens e ps).prod = e) &&
+      (decide (scale ≤ B e) &&
+        (subdivisorList ps e).all (fun d =>
+          decide (1 < d → C d * B (e / d) ≤ scale * B e))))
+
+theorem potentialChecksFast_implies (ps ds : List ℕ) (C B : ℕ → ℕ)
+    (primes : ∀ p ∈ ps, p.Prime)
+    (h : potentialChecksFast ps ds C B = true) : potentialChecks ds C B = true := by
+  unfold potentialChecks
+  apply list_all_true_of_forall
+  intro e he
+  have row := all_true_of_mem _ _ h he
+  have parts : decide ((costTokens e ps).prod = e) = true ∧
+      (decide (scale ≤ B e) = true ∧
+        (subdivisorList ps e).all (fun d =>
+          decide (1 < d → C d * B (e / d) ≤ scale * B e)) = true) := by
+    simpa only [Bool.and_eq_true] using row
+  have product : (costTokens e ps).prod = e := of_decide_eq_true parts.1
+  have transitions : ds.all (fun d =>
+      decide (1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e)) = true := by
+    apply list_all_true_of_forall
+    intro d _
+    apply decide_eq_true
+    intro hd
+    have member := subdivisorList_complete ps e primes product hd.2
+    have entry := all_true_of_mem _ _ parts.2.2 member
+    have implication : 1 < d → C d * B (e / d) ≤ scale * B e :=
+      of_decide_eq_true entry
+    exact implication hd.1
+  simpa only [parts.2.1, transitions]
+
+theorem potentialChecksFast_sound (D : ℕ) (ps ds : List ℕ) (C B : ℕ → ℕ)
+    (primes : ∀ p ∈ ps, p.Prime)
+    (complete : ∀ e : ℕ, e ∣ D → e ∈ ds)
+    (h : potentialChecksFast ps ds C B = true) :
+    (∀ e : ℕ, e ∣ D → scale ≤ B e) ∧
+    (∀ e : ℕ, e ∣ D → ∀ d : ℕ, 1 < d → d ∣ e →
+      C d * B (e / d) ≤ scale * B e) :=
+  potentialChecks_sound D ds C B complete
+    (potentialChecksFast_implies ps ds C B primes h)
+
+/-- A producer over only sub-divisors; duplicate entries do not change maxima. -/
+def nextPotentialFast (ps : List ℕ) (C : ℕ → ℕ)
+    (prior : List (ℕ × ℕ)) (e : ℕ) : ℕ :=
+  (subdivisorList ps e).foldl (fun B d => if 1 < d then
+    max B (ceilDiv (C d * lookup (e / d) prior) scale) else B) scale
+
+def makePotentialsFast (ps ds : List ℕ) (C : ℕ → ℕ) : List (ℕ × ℕ) :=
+  ds.foldl (fun prior e => (e, nextPotentialFast ps C prior e) :: prior) []
+
+def makeBoundsFast (composite : ℕ → Bool) (s : State) : BoundsPacket :=
+  let ds := sortedDivisors s
+  let prices := makePrices composite s ds
+  let potentials := makePotentialsFast s.tokens ds (fun d => lookup d prices)
+  let pure := roundedPure composite s.lower
+  { divisors := ds
+    prices := prices
+    potentials := potentials
+    pure := pure
+    combined := ceilDiv (lookup s.budget potentials * pure) scale }
+
+def leafOKFast (composite : ℕ → Bool) (s : State) : Bool :=
+  let p := makeBoundsFast composite s
+  smallPureCheck composite &&
+    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
+    potentialChecksFast s.tokens p.divisors
+      (fun d => lookup d p.prices) (fun e => lookup e p.potentials) &&
+    purePriceChecks composite s.lower &&
+    decide (p.combined * s.needDen < scale * s.needNum)
+
+def searchFast (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
+  close (leafOKFast composite) (children composite) fuel s
+
+end FleetCertificate
+
+#print axioms FleetCertificate.potentialChecksFast_implies

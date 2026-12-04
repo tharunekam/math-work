@@ -12,14 +12,14 @@ set_option maxHeartbeats 2000000 in
 theorem forbiddenFactors_spec :
     ∀ q ∈ forbiddenFactors,
       Nat.Prime q ∧ q ≤ 199 ∧ q ≠ 127 ∧ ¬ q ∣ 2 ∧ ¬ q ∣ 1062153 := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 2000000 in
 theorem bounded_candidate_table :
     ∀ r : Fin 414, Nat.Prime r.val → 199 ≤ r.val →
       r.val = 281 ∨ r.val = 383 ∨ ∃ q ∈ forbiddenFactors, q ∣ r.val + 1 := by
-  decide
+  decide +kernel
 
 theorem prime_dvd_product_iff (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ) :
     q ∣ ∏ r ∈ R, r ↔ ∃ r ∈ R, q ∣ r := by

@@ -5,21 +5,21 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "source_input": "probe.lean",
-  "source_sha256": "b9e9bbb14ff903358ea45b5b2ca07eead472a4fcad447444cc7e1922b9d99c71",
+  "source_sha256": "44ec10caabe0975c30d9ac0ae961d9ba7f5fb02edab8aa1b373b6012e163cfb0",
   "import_module": "Mathlib",
   "timeout_seconds": 900,
   "expected_prerequisite": {
     "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean",
     "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36"
   },
-  "purpose": "Compile all symbolic terminal, branch, refined-charge, pure-tail, leaf and initial-support semantics without numerical benchmarks, isolating prior exit137; research only.",
+  "purpose": "Isolate symbolic compiler failure using direct kernel finite tables, explicit bounded arithmetic reasoning, per-component axiom milestones, and optional divisor-only potential validator; research only.",
   "exact_target_import_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
   "inspect_target_inventory": false,
   "helper_sources": [
     {
       "file": "finite-exclusions/FiniteExclusions.lean",
-      "bytes": 3581,
-      "sha256": "161d97b014de4ad11238f11fa659fc0298311253e66f4972c7426ee2f05ed49a"
+      "bytes": 3597,
+      "sha256": "2ee58318de59ebe908ff39e3259415ad19dfd1037e60479e51b189a2f2642c87"
     },
     {
       "file": "finite-exclusions/GapAfter383.lean",
@@ -123,8 +123,8 @@
     },
     {
       "file": "certificate/StepSemantics.lean",
-      "bytes": 7284,
-      "sha256": "522470762232c9224ebaa9b8df4628588f16cad5b17eee5e1aebd7cd3692af4e"
+      "bytes": 7717,
+      "sha256": "b17024cb3d037c66e8506d36b6220be52fc4fb6b0b9ef3528210e6aad6c7f1a4"
     },
     {
       "file": "certificate/ChargeSemantics.lean",
@@ -150,50 +150,41 @@
       "file": "mathematics/LeanCompositeOracle.lean",
       "bytes": 3987,
       "sha256": "effdd7e2fa2759bc8fbd33f67e95d4f49cebd4447d268fac9ebf149b553b330b"
+    },
+    {
+      "file": "certificate/CertificateBoundsFast.lean",
+      "bytes": 5972,
+      "sha256": "a0b796bf638d8e227cb1d7f645160809b8b04101d9e176f1a2f389274c5468e7"
     }
   ],
   "requested_helper_axiom_reports": [
+    "FleetFiniteExclusions.small_member_candidates",
+    "FleetGapAfter383.gap_after_383",
     "FleetRefinedForest.refined_leaf_product",
-    "FleetRefinedForest.weighted_erase_cap",
     "FleetReservedTerminalBudget.reserved_terminal_budget",
     "FleetTerminalTokenCount.card_le_odd_token_budget",
     "FleetPureTerminalTail.pure_charge_tail",
-    "FleetResidualStep.erase_balance",
-    "FleetResidualStep.erase_regular",
     "FleetResidualStep.ratio_lower",
     "FleetDivisorKnapsack.prod_le_of_divisor_certificate",
     "FleetOddTerminalCost.odd_cost_product_dvd",
     "FleetFixedPointKnapsack.certificate_scaling",
     "FleetPrimeTokenCount.card_le_prime_token_count",
-    "FleetDivisorEnumeration.dvd_mem_subproducts",
-    "FleetDivisorEnumeration.exists_two_pow_mul_odd",
-    "FleetDivisorEnumeration.odd_component_dvd",
     "FleetDivisorEnumeration.exponent_lt_of_bound",
     "FleetSuccessorCertificates.parent_lower",
     "FleetCoarseCutoff.terminal_product_bound",
     "FleetMinimumTerminal.minimum_dyadic_extraction",
+    "FleetRoundedProduct.rounded_product_bound",
     "FleetCertificate.close_sound",
-    "FleetCertificate.rawChoices_complete",
-    "FleetCertificate.dyadicFloor_le",
     "FleetCertificate.choice_valid_facts",
     "FleetCertificate.potentialChecks_sound",
-    "FleetCertificate.smallPureCheck_sound",
     "FleetCertificate.Witness.erase",
-    "FleetCertificate.Witness.euler_lower",
-    "W20CompositeOracle.modPow_eq",
-    "W20CompositeOracle.isComposite_sound",
-    "FleetFiniteExclusions.small_member_candidates",
-    "FleetGapAfter383.gap_after_383",
-    "FleetRoundedProduct.rounded_product_bound",
-    "FleetCertificate.Witness.terminal_odd_budget",
     "FleetCertificate.Witness.need_lt_coarse_terminals",
-    "FleetCertificate.Witness.minimum_le_cutoff",
-    "FleetCertificate.Witness.choice_abundance",
     "FleetCertificate.children_sound",
     "FleetCertificate.refinedCharge_le_dyadic_price",
     "FleetCertificate.pure_refined_product_bound",
     "FleetCertificate.leaf_sound",
-    "FleetInitialSupport.no281_witness",
-    "FleetInitialSupport.with281_witness"
+    "FleetInitialSupport.with281_witness",
+    "W20CompositeOracle.isComposite_sound",
+    "FleetCertificate.potentialChecksFast_implies"
   ]
 }
