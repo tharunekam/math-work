@@ -4,7 +4,7 @@ Worker w06 owns this exact target under control generation 1 and worker generati
 
 ## Scope and source
 
-Ed Pegg's 2011 challenge asks for a realization of the 57-vertex, 171-edge Perkel graph using the directions defined in vZome, with no strut crossing another strut or clipping another node. The source offers $57 for a first solution. Current prize payment availability has not been established.
+Ed Pegg's 2011 challenge asks for a realization of the 57-vertex, 171-edge Perkel graph using the directions defined in vZome, with no strut crossing another strut or clipping another node.
 
 - Question: https://math.stackexchange.com/questions/69180/can-the-57-cell-be-made-in-vzome-without-strut-crossings
 - Original model: https://www.mathpuzzle.com/57cell.vZome
@@ -18,7 +18,7 @@ The first new witness, `witness-centerline`, has no nonincident centerline inter
 
 The second new witness, `witness-distinct-sockets`, also has no centerline intersections or vertex-center clipping, and uses distinct connector sockets at every vertex. `witness-sockets-native.vZome` constructs it with native named StrutCreation operations, rather than a geometry-import shortcut. Reopening through the official core preserves exactly the 57 points and 171 segments. At uniform phi^7 scaling, exact separating planes certify 827 of its 855 incident strut pairs; the remaining 28 pairs are not certified. Absence of a separating plane is not by itself a proof of intersection for nonconvex solids.
 
-The active search now uses the exact connector and strut geometry to constrain all incident ray pairs. The strongest candidate is not yet a checked whole solution, and no prize/acceptance/Lean submission claim is made.
+The active search now uses the exact connector and strut geometry to constrain all incident ray pairs. At this checkpoint, the complete solution still needed verification. The later [verification and publication handoff](README.md) records the completed checks.
 
 ## Remaining work
 

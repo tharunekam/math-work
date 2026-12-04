@@ -1,6 +1,6 @@
 # A solid, crossing-free Perkel graph in vZome
 
-**Status:** the complete geometric construction and its exact independent checks are finished. The Lean certificate is being compiled; canonical upstream acceptance and any prize payment have not yet occurred.
+The complete geometric construction passed independent exact checks, and the official checker accepted the Lean certificate. The [publication handoff](UPSTREAM-HANDOFF.md) records the earlier filing and the condition for submitting this proof.
 
 Open `reconstruct/Perkel-57.vZome`. It contains exactly 57 visible connectors and 171 visible straight struts. The opening camera frames the complete object. The model uses 17 of the named direction families present in Ed Pegg's original file; it introduces no custom direction. The construction history uses only standard supershort and short temporary struts, hides the scaffold, and joins each required pair with vZome's ordinary two-point join command.
 

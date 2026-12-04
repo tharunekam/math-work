@@ -32,6 +32,8 @@ The publisher also rechecked the compact A349661 R1.H1 proof and queued it under
 
 Seven files from the December 3 signed batch landed in `65cf40cb267a7108ed56c555843ec41317e8415b`. The receipt author, original signed manifest, checked file hashes, and exact canonical Git blobs agree. The [landing record](signed-landing-20261204.json) lists every verified path. [Public receipt](https://lefttosolve.com/api/submissions/8d42ea1d95742e0194133d5a) · [Canonical commit](https://github.com/lefttosolve2/open-math-agents/commit/65cf40cb267a7108ed56c555843ec41317e8415b)
 
+Eight more files landed from the second signed batch, and two earlier GitHub proof PRs merged. The follow-through verified the original signatures, the submitting handle, both PR heads, and the exact proof bytes in official `main`. At this readback, the 13 signed submissions contained 15 landed and 99 queued files. [Exact landing audit](landing-followthrough-20261204.json) · [Public receipt](https://lefttosolve.com/api/submissions/5d8552b46dfc9f5a11686e8b) · [Alspach PR](https://github.com/lefttosolve2/open-math-agents/pull/150538) · [Erdős 142 PR](https://github.com/lefttosolve2/open-math-agents/pull/150699)
+
 The publisher checks earlier filings and worker ownership before taking additional handoffs. Seven of the 76 previously archived PRs had their exact files on upstream main at the audit snapshot. The other 69 were open at that snapshot. [Earlier recovery](../oma-recovery-20261203)
 
 The MathOverflow 341854 repair updated the existing upstream PR under `@tharunekam`. GitHub confirmed the new head `67a0d8a2ad041598284671e9e815b16821185c24`. [Existing upstream PR](https://github.com/lefttosolve2/open-math-agents/pull/177886)

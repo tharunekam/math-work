@@ -1,6 +1,6 @@
 # A complete integer classification: doubling a fifth binomial coefficient
 
-**Theorem (research result, with computational certificates).** For integers N>M≥5, the equation C(N,5)=2 C(M,5) has exactly the solution (N,M)=(10,9). Consequently, coefficient 2 in the disjoint five-interval reduction of the Justin Sun problem JSP-000550 / Erdős 677 is impossible at every height. Coefficients 4/3, 2 and 3 are now excluded in this lane. The original arbitrary-length conjecture remains unproved; this is not an organizer acceptance, a proof of the full prize problem in Lean, or an award application.
+**Theorem (research result, with computational certificates).** For integers N>M≥5, the equation C(N,5)=2 C(M,5) has exactly the solution (N,M)=(10,9). Consequently, coefficient 2 in the disjoint five-interval reduction of the Justin Sun problem JSP-000550 / Erdős 677 is impossible at every height. Coefficients 4/3, 2 and 3 are now excluded in this lane. The arbitrary-length conjecture remains open.
 
 The integer binomial question has an independent history: [Nick Matteo's 2013 question and Paul Monsky's partial answer](https://mathoverflow.net/questions/128036/solutions-to-binomn5-2-binomm5) describe a genus-two quotient and the solution corresponding to 10 and 9. We do not assert priority. This packet classifies the integers, not all rational points of either curve.
 

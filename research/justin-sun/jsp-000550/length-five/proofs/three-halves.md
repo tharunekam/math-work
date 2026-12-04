@@ -1,6 +1,6 @@
 # A second complete classification: fifth binomial coefficients in ratio 3/2
 
-**Theorem.** Let N>M≥5 be integers. Then 2·C(N,5)=3·C(M,5) if and only if (N,M)=(15,14). Indeed 2·3003=3·2002. In particular, coefficient 3/2 cannot occur for disjoint five-term intervals with equal LCM. This is an unconditional classification, without an upper bound on the integers in the statement. It does not assert a complete proof of the all-length prize conjecture.
+**Theorem.** Let N>M≥5 be integers. Then 2·C(N,5)=3·C(M,5) if and only if (N,M)=(15,14). Indeed 2·3003=3·2002. In particular, coefficient 3/2 cannot occur for disjoint five-term intervals with equal LCM. This is an unconditional classification, without an upper bound on the integers in the statement. The arbitrary-length conjecture remains open.
 
 Set x=M−2, y=N−2 and F(x)=x(x²−1)(x²−4), so the equation is 2F(y)=3F(x). The signed point on the quotient curve z²=36t⁶+96t⁵−300t³+96t+81, t=y/x, approaches the negative-sheet pole at t=(3/2)^(1/5). For x≥100 the real short integral from the pole has coordinates bounded by 2/x² and 3/x². Magma's computation gives J(Q)=Z⁵, both completeness flags true, and a determinant −1 change to a basis of signed geometric controls. The trace of the pole in that basis is (−1,−1,−1,1,3), not divisible by five. The finite-field calculation at 53 gives a second witness. The proof of these arithmetic inputs, height bounds and nonperiodicity is in ARITHMETIC_INPUTS.md with the two original Magma outputs.
 

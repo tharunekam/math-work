@@ -30,7 +30,7 @@ Each template has 128 distinct formal subset sums. For every nonzero subset-sum 
 
 For a putative 128-element real counterexample take nonzero absolute values, obtaining at least 64 distinct positive values without a dissociated seven-set. The earlier rational/integer transfer preserves this finite configuration's dissociation relations and strict positivity; clear denominators and divide by the common gcd, leaving at least one odd integer. The even part has dimension at most five, since an odd point can be appended to a dissociated set of evens. By merged PR #117, it has at most 26 points. At least 38 odd points remain. The sharp fifteen-odd theorem (#113) forces dimension at least six, and the counterexample assumption forces dimension at most six. Hence every six-basis of the odd part must have short-row rank 3, 4 or 5.
 
-Remaining tasks: cover these ranks at arbitrary height, resolve n=128, extend to all cardinalities, and certify the computational results in Lean. No external acceptance or full prize submission is claimed.
+Remaining tasks: cover these ranks at arbitrary height, resolve n=128, extend to all cardinalities, and certify the computational results in Lean.
 
 ## Reproducibility
 

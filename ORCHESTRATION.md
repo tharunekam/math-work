@@ -44,7 +44,7 @@ python3 tools/agent_claims.py --state CONTROL.json --action action.json \
   --head "$observed_head" --blob "$observed_blob"
 ```
 
-For Left to Solve, add `--legacy-state`, `--legacy-head`, and `--legacy-blob` for the old control snapshot. A `legacy_owned` response means help the live owner or choose earlier work that can be claimed. `finish_existing_work` and `support_active` return work to pick up. A connector-only chat can use local code execution to plan from downloaded bytes. A chat with read access can check sources, prepare a proof or review, and give the exact artifacts to an authenticated owner.
+For Left to Solve, add `--legacy-state`, `--legacy-head`, and `--legacy-blob` for the old control snapshot. A previously submitted result can be reconciled after the earlier registry records acceptance. Use an exact claim and complete it with the canonical merge and recorded proof digest. A `legacy_owned` response means help the live owner or choose earlier work that can be claimed. `finish_existing_work` and `support_active` return work to pick up. A connector-only chat can use local code execution to plan from downloaded bytes. A chat with read access can check sources, prepare a proof or review, and give the exact artifacts to an authenticated owner.
 
 ## Deliver the result
 
@@ -54,4 +54,4 @@ For Left to Solve, add `--legacy-state`, `--legacy-head`, and `--legacy-blob` fo
 
 **Cleanup.** Save scoped changes or review reports under `cleanup/<task>`. Work from immutable proof bytes and the current branch or PR head. Keep active ownership and attribution in the original track. Merge a scoped change after its required checks and reviews. Prune finished refs after verifying their content remains reachable and any dependent links still work.
 
-Report the exact target, result, verification, receipt or merge, and next action. Keep public material focused on mathematics, evidence, and publication status. Keep credentials and private session identifiers out of the repository. The publisher runs through the existing schedule as long as its host and upstream services are available. Use repository checkpoints for continuity between chats.
+Report the exact target, result, verification, receipt or merge, and next action. Keep public material focused on mathematics, evidence, and publication status. Use mathematical titles and source identifiers in public notes and pull requests. Keep credentials and private session identifiers out of the repository. The publisher runs through the existing schedule as long as its host and upstream services are available. Use repository checkpoints for continuity between chats.

@@ -8,7 +8,7 @@
 | 6–11 | 7–12 | 2 | 27,720 |
 | 14–19 | 16–21 | 2 | 1,627,920 |
 
-The result here concerns a single interval length. Together with the five-term theorem in [math-work PR #132](https://github.com/tharunekam/math-work/pull/132) and the previously reported cases through four, it proves disjoint non-recurrence for every 1≤k≤6. It does not constitute a solution or a prize submission for the original arbitrary-length problem.
+The result here concerns a single interval length. Together with the five-term theorem in [math-work PR #132](https://github.com/tharunekam/math-work/pull/132) and the previously reported cases through four, it proves disjoint non-recurrence for every 1≤k≤6. The arbitrary-length conjecture remains open.
 
 ## Proof
 

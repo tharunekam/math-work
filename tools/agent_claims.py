@@ -120,12 +120,17 @@ def plan(raw, action, head, blob, *, legacy_raw=None, legacy_head=None, legacy_b
     target = identifier(target, CATALOG_ID if track == "lefttosolve" else SLUG, "task")
     key = f"{track}:{target}"
     result["task"] = key
+    record = state["tasks"].get(key)
     if track == "lefttosolve":
         status = legacy_status(legacy, target, now)
-        if status:
+        reconciling_submission = (
+            record is not None and record["phase"] == "submitted"
+            and record.get("proof_sha256")
+            and operation in {"claim", "complete", "release"}
+        )
+        if status and (status != "legacy_accepted" or not reconciling_submission):
             return {**result, "status": status}
 
-    record = state["tasks"].get(key)
     if not record:
         if operation != "claim":
             raise ValueError("claim the task before recording progress")
