@@ -85,3 +85,7 @@ Only a complete exact solution can enter the upstream PR workflow. After a PR-cr
 ## Successor run: vertex-pattern replacement
 
 Read [VertexPatternReplacement.md](VertexPatternReplacement.md). The new written proof links maximum order to a vertex-partition transversal bound at every smaller Ramsey scale and supplies an unequal-size local incidence lower bound. The endpoint-free pattern splice removes the old one-vertex term, but uniform independent reuse of deleted patterns has an exact duplicate-index collision floor at j=2. The next meaningful test is genuinely new feasible patterns or correlated rows, not re-running that failed uniform strategy. The new Lean draft remains uncompiled; all 14 previously verified helper pairs are unchanged. Parent remains open.
+
+## Successor run: deterministic pattern-block packing
+
+Read [PatternBlockPacking.md](PatternBlockPacking.md). The new packing condition checks every monochromatic clique of a template and replaces each pattern by an exact inner Ramsey avoider. The resulting two-pattern residual slack bounds (15),(16) imply cross-scale intersection rigidity (17). The C5 example proves strict strength over single-pattern tests; Paley17 finite checks expose the remaining budget deficit. This route avoids independent row collisions but has not constructed a near-budget pattern at separated scales. The new Lean draft is not compiled. All 14 prior verified helper pairs remain unchanged, and both parent holes remain.
