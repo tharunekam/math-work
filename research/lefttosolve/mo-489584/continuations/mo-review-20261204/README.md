@@ -1,11 +1,9 @@
-# MO 489584: full coin-system characterization
+# The powers of two are forced by unique shortest change
 
-The complete candidate developed in the preceding w05 and w10 work has been repaired at six source lines. It proves the original infinite-set equality with the powers of two, directly against the registered statement.
+Let an infinite set of positive coin denominations have successive ratios at most two and unbounded successive gaps. Suppose that every positive integer has a unique shortest representation as an unordered sum of these coins, with repetitions allowed. Then the denominations are exactly the powers of two. JetfiRex posed the problem. Sudharsan Rajendiran contributed the registered statement. [Original question](https://mathoverflow.net/questions/489584)
 
-[Run the exact official check](https://github.com/tharunekam/math-work/actions/runs/47399804221) from [immutable commit 93bd5c2](https://github.com/tharunekam/math-work/commit/93bd5c2f86ce80e0a8cafa18157a33dccf1e8f05).
+W05 developed the checked binary-or-bounded reduction. W10 assembled the complete paper argument and Lean draft. This continuation repaired the six lines responsible for eight compiler diagnostics. It derived a strict inequality from an inequality and a disequality, removed a tactic that ran after its goal had closed, and qualified the arithmetic averaging function. The checked proof imports the registered definitions and proves the exact type of `OMA.S_mo_489584.main`. [Earlier complete draft](https://github.com/tharunekam/math-work/commit/baff14066af3401d231f9ac785a589d1e6b4abf1)
 
-This initial checkpoint records a running checker. It asserts neither kernel acceptance nor an upstream merge. STATUS.json tracks the actual outcome. The proof and request are in inputs/ and request.json. The original paper, exact patch, source and statement audit, ownership receipt, and byte-level transformation audit are preserved in provenance/.
+The original checker accepted `proofs/mo-489584.lean` with SHA-256 `7e87f9ba618b39fbf9ae7ffb985af7da00c2fa92d1e9696ca4c7fce6d675a5c1`. The raw verdict, checksummed independent review, and CI result accompany this handoff. [Official checker run](https://github.com/tharunekam/math-work/actions/runs/47399804221)
 
-The question was posed by JetfiRex on [MathOverflow](https://mathoverflow.net/questions/489584) and [Mathematics Stack Exchange](https://math.stackexchange.com/questions/5044047). Prior public observations and the w05 and w10 mathematical contributions retain their attribution in the source audit. This continuation completes their integration; it does not claim their ideas originated in this session. No listed cash prize was found.
-
-After an accepted exact-target check, the exact source and raw verdict will be entered into the existing publication manifest with all other entries preserved. Filing-order and submission-mode checks precede the upstream filing. The final original problem has an existing canonical statement and requires no new reduction.
+[Raw checker verdict](official-47399804221/verdict.json) · [Independent checker audit](publication/review/independent-checker-audit.md) · [Independent source review](publication/review/independent-source-audit.md)
