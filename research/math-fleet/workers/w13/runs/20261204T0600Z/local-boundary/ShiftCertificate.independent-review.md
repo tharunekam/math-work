@@ -8,7 +8,8 @@ Reviewer: `prize_scout`; producer/compiler: `local_toolchain`.
 |---|---|---|
 | `../lean/ShiftCertificate.lean` | `c16eb39a557a766bc727a6d4b1a6c0d1410f20c67bd53261a65965ccd2765478` | Source review passed; matching strict Lean receipt exits 0 |
 | `../lean/ShiftCertificate.receipt.json` | `89128b0a64cd6bfbb78321a95fe1e119e3354411d600f3d04fc79dff68bca14a` | Receipt reviewed; source hash matches |
-| `../lean/CanonicalShiftCertificate.lean` | `f65bce8dd8903de79928156f3a19e4848eb235f624ffd096445f08f880e4100c` | Source review passed; compilation receipt pending at review time |
+| `../lean/CanonicalShiftCertificate.lean` | `f65bce8dd8903de79928156f3a19e4848eb235f624ffd096445f08f880e4100c` | Source review passed; matching hosted strict Lean receipt exits 0 |
+| `../hosted/canonical-helper-check.json` | `c7a59ddd526e01b204042ea2cd29636f6b0040cebdb7b1ce438ddbd2d5fa8e83` | Exact source and all nine allowed axiom closures independently checked |
 
 The pinned canonical statement is `FormalConjectures/ErdosProblems/647.lean` at Formal Conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Its complete question is existence of `n > 24` such that `⨆ m : Fin n, m + σ 0 m ≤ n + 2`. The reviewed helpers preserve the natural-number domain, strict predecessor range, standard divisor count, and bound.
 
@@ -37,10 +38,12 @@ theorem canonical_target_iff :
     (type_of% @Erdos647.erdos_647) ↔ (∃ n > 24, Good n) := Iff.rfl
 ```
 
-Lean 4.33.1 implements `type_of%` in `Lean/Elab/BuiltinTerm.lean` by inferring the elaborated term's type. The statement therefore extracts the canonical theorem's proposition, rather than using its placeholder proof as a premise. `Iff.rfl` is the appropriate exact definitional guard. The following shift guard rewrites only this equivalence and the proved adapter. Its compilation and axiom closure must still be checked on these exact bytes before marking the guard verified.
+Lean 4.33.1 implements `type_of%` in `Lean/Elab/BuiltinTerm.lean` by inferring the elaborated term's type. The statement therefore extracts the canonical theorem's proposition, rather than using its placeholder proof as a premise. `Iff.rfl` is the appropriate exact definitional guard. The following shift guard rewrites only this equivalence and the proved adapter. The matching hosted receipt verifies both guards on these exact bytes with allowed axiom closures.
+
+The hosted replay is [run 47282635380](https://github.com/tharunekam/math-work/actions/runs/47282635380), job `144871681556`, at research source commit `4b0e4659ec0fd63460058f4edc40b15da64de3e4`. The helper command exited zero in 3.120811 seconds with empty stderr. I independently recomputed all 16 entries in its extracted `SHA256SUMS` manifest, checked the helper hash against the current source, and checked the canonical statement's hash against the pinned local source. All matched. `CanonicalShiftCertificate.independent-review.json` records these checks. The two guards and seven helpers each print only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Axiom and acceptance boundary
 
 The matching `ShiftCertificate` receipt used `lean-direct -j1 -s65536 -DautoImplicit=false -DrelaxedAutoImplicit=false`, Lean 4.33.1, and the recorded pinned Formal Conjectures/Mathlib commits. It reports exit code zero and all seven public theorem axiom closures contain only `propext`, `Classical.choice`, and `Quot.sound`. The source adds no axiom, `sorry`, `admit`, unchecked native computation, external result assertion, or assumption of residue coverage.
 
-**Review conclusion:** the internal helper suite is sound within its stated scope. Neither the helpers nor the canonical type guard establish or refute the full existence question. No full-root checker acceptance or upstream submission readiness follows from this review.
+**Review conclusion:** the internal helper suite and its exact canonical type bridge pass independent source and receipt review. Neither the helpers nor the canonical type guard establish or refute the full existence question. No full-root checker acceptance or upstream submission readiness follows from this review.
