@@ -85,3 +85,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 20
 
 [NINE-SITE-ARCS-AND-RATIONAL-ANGLES.md](NINE-SITE-ARCS-AND-RATIONAL-ANGLES.md) Three-plus-ten is excluded at thirteen diameter endpoints (200 candidates). All rational-angle configurations with n≥42 satisfy the distance bound. Original and full n18 open; eight checked partial Lean sources.
+
+## Resumed checkpoint 21
+
+[FOUR-PLUS-NINE-AND-RATIONAL-SUBSETS.md](FOUR-PLUS-NINE-AND-RATIONAL-SUBSETS.md) Four-plus-nine excluded: 176 disconnected thirteen-endpoint patterns remain. Rational angles on 29 sites force circle plus possible center; a sufficiently large rational-angle subset guarantees the target on the full configuration. Nine checked partial Lean sources. Full n18, original and upstream submission remain open.
