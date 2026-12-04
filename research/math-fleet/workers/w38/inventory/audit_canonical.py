@@ -3,6 +3,7 @@
 from pathlib import Path
 from datetime import datetime, timezone
 import hashlib
+import gzip
 import json
 import os
 import platform
@@ -61,6 +62,61 @@ try:
     hashes["unproved_contributed_statements.json"] = write(
         "unproved_contributed_statements.json", missing)
     hashes["submission_fork_heads.json"] = write("submission_fork_heads.json", fork_heads)
+    # Catalog metadata is data only. Never import or execute audited repository code.
+    catalog_records = []
+    catalog_blobs = {}
+    for catalog_path in ["data/catalog.json", "data/extra.json", "data/extra2.json",
+                         "data/extra3.json.gz"]:
+        cp = subprocess.run(["git", "show", "HEAD:" + catalog_path], cwd=SOURCE,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=180)
+        COMMANDS.append({"argv": ["git", "show", "HEAD:" + catalog_path],
+                         "cwd": str(SOURCE), "exit_status": cp.returncode,
+                         "stdout_sha256": hashlib.sha256(cp.stdout).hexdigest(),
+                         "stderr": cp.stderr.decode(errors="replace")})
+        if cp.returncode:
+            raise RuntimeError("Could not read " + catalog_path)
+        data_bytes = gzip.decompress(cp.stdout) if catalog_path.endswith(".gz") else cp.stdout
+        data = json.loads(data_bytes)
+        if isinstance(data, list):
+            records = data
+        elif isinstance(data, dict) and isinstance(data.get("problems"), list):
+            records = data["problems"]
+        elif isinstance(data, dict):
+            records = [dict(value, id=key) if isinstance(value, dict)
+                       else {"id": key, "value": value} for key, value in data.items()]
+        else:
+            raise RuntimeError("Unexpected catalog shape: " + catalog_path)
+        for record in records:
+            if not isinstance(record, dict) or not isinstance(record.get("id"), str):
+                raise RuntimeError("Catalog record without a string ID: " + catalog_path)
+        catalog_records.extend(records)
+        catalog_blobs[catalog_path] = {
+            "git_blob": run(["git", "rev-parse", "HEAD:" + catalog_path], SOURCE).strip(),
+            "stored_sha256": hashlib.sha256(cp.stdout).hexdigest(), "records": len(records)}
+    by_id = {}
+    for record in catalog_records:
+        by_id.setdefault(record["id"], record)
+    noncanonical_catalog = {key: value for key, value in by_id.items() if key not in id_set}
+    uncontributed_catalog = {key: value for key, value in noncanonical_catalog.items()
+                             if key not in statements}
+    hashes["noncanonical_catalog.json"] = write("noncanonical_catalog.json", noncanonical_catalog)
+    hashes["noncanonical_uncontributed_catalog.json"] = write(
+        "noncanonical_uncontributed_catalog.json", uncontributed_catalog)
+    # Batch materialize only statement blobs; proofs remain unmaterialized.
+    run(["git", "-c", "core.hooksPath=/dev/null", "checkout", "HEAD", "--", "statements"], SOURCE)
+    statement_sources = {}
+    for key, value in missing.items():
+        relative = Path(value["file"])
+        if relative.is_absolute() or ".." in relative.parts or relative.parts[0] != "statements":
+            raise RuntimeError("Unsafe statement path in metadata")
+        raw = (SOURCE / relative).read_bytes()
+        statement_sources[key] = {"path": str(relative),
+                                  "sha256": hashlib.sha256(raw).hexdigest(),
+                                  "content": raw.decode("utf-8")}
+    hashes["noncanonical_statement_sources.json"] = write(
+        "noncanonical_statement_sources.json", statement_sources)
+    overrides = json.loads(run(["git", "show", "HEAD:data/status_overrides.json"], SOURCE))
+    hashes["status_overrides.json"] = write("status_overrides.json", overrides)
     summary = {"schema_version": 1,
                "recorded_at": datetime.now(timezone.utc).isoformat(),
                "source_workflow_commit": os.environ["GITHUB_SHA"],
@@ -69,11 +125,16 @@ try:
                "statement_blob": run(["git", "rev-parse",
                                       "HEAD:data/statements.json"], SOURCE).strip(),
                "canonical_proof_count": len(ids),
+               "catalog_blobs": catalog_blobs,
+               "unique_catalog_ids": len(by_id),
+               "noncanonical_catalog_ids": len(noncanonical_catalog),
+               "noncanonical_uncontributed_catalog_ids": len(uncontributed_catalog),
+               "statement_source_count": len(statement_sources),
                "contributed_statement_count": len(statements),
                "contributed_statements_without_canonical_proof": len(missing),
                "submission_fork_head_count": len(fork_heads),
                "output_sha256": hashes,
-               "scope": "Read-only canonical inventory at one exact upstream commit. Missing canonical proof is only a candidate filter, not evidence of no open PR or claim.",
+               "scope": "Read-only canonical inventory at one exact upstream commit. Missing canonical proof is only a candidate filter, not evidence of no open PR or claim. Uncontributed catalog targets are also filtered against every canonical proof filename. Status overrides are preserved separately for review.",
                "python": platform.python_version(), "status": "PASS"}
     write("INVENTORY_RECEIPT.json", summary)
     print(json.dumps(summary, indent=2))
