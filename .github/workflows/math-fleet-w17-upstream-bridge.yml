@@ -1,0 +1,69 @@
+name: Math fleet w17 canonical conditional import
+on:
+  push:
+    branches: [research/math-fleet/w17]
+    paths:
+      - .github/workflows/math-fleet-w17-upstream-bridge.yml
+      - research/math-fleet/workers/w17/runs/w17-20261204t0606z/verification/check_upstream_bridge.py
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w17-upstream-bridge
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w17'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out immutable helper sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w17/runs/w17-20261204t0606z/
+            /.github/workflows/math-fleet-w17-upstream-bridge.yml
+      - name: Check out pinned Formal Conjectures runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check out exact upstream reduction chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1a7b35a0e59dee0180f66894ad88426baf98619e
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.lean
+      - name: Install exact Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w17/runs/w17-20261204t0606z/verification/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Verify conditional result using canonical upstream imports
+        shell: bash
+        run: python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w17/runs/w17-20261204t0606z/verification/check_upstream_bridge.py"
+      - name: Upload conditional bridge receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w17-conditional-bridge-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 30
