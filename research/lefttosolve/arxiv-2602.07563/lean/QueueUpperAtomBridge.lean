@@ -33,7 +33,9 @@ private theorem reach_first (s : ℝ) (h l : ℕ) :
   induction l with
   | zero => simp [reach]
   | succ l ih =>
-    rw [reach,ih,reach s (h+1) (l+1),show h+(l+1)+1=(h+1)+l+1 by omega]
+    change ((h+(l+1)+1:ℕ):ℝ)/(s+(h+(l+1)+1:ℕ))*reach s h (l+1) =
+      ((h+1:ℕ):ℝ)/(s+(h+1:ℕ))*((((h+1)+l+1:ℕ):ℝ)/(s+((h+1)+l+1:ℕ))*reach s (h+1) l)
+    rw [ih,show h+(l+1)+1=(h+1)+l+1 by omega]
     ring
 
 /-- State occupation in the genuine finite row with a point-mass input. -/
@@ -48,7 +50,7 @@ theorem terminal_occupation (s : ℕ) (p : ℂ) (l r : ℕ) :
     rw [descend,show topInput (r+(l+1)+1) p r = 0 by simp [topInput,hne],zero_add,
       show r+(l+1)+1=(r+1)+l+1 by omega,ih,reach_first]
     simp only [rate,mul_zero,sub_zero,Complex.ofReal_mul,Complex.ofReal_div,
-      Complex.ofReal_natCast,Complex.ofReal_add,Nat.cast_add,Nat.cast_one]
+      Complex.ofReal_natCast,Complex.ofReal_add,Nat.cast_add,Nat.cast_one,Complex.ofReal_one]
     ring
 
 /-- Padded weight attached to a terminal endpoint. -/
@@ -93,6 +95,9 @@ theorem actual_terminal_sum (s n j : ℕ) (hn : j+1 ≤ n) :
       intro h hh
       rw [endpoint_padded (by omega) (by have := Finset.mem_range.mp hh; omega),actual_prefix s n j hn]
       simp [terminalAtom]
-    _ = _ := by exact_mod_cast hsum
+    _ = _ := by
+      have h := congrArg (fun x : ℝ => (x:ℂ)) hsum
+      push_cast at h ⊢
+      exact h
 
 end WastlundQueueUpperAtom
