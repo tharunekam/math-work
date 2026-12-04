@@ -1,6 +1,6 @@
 # Disjoint intervals of five consecutive integers have distinct LCMs
 
-For all nonnegative integers n,m with m≥n+5, lcm(n+1,…,n+5) differs from lcm(m+1,…,m+5). Read [the theorem and proof](THEOREM.md), including the complete seven-case table. This is the unrestricted **length-five** result for JSP-000550 / Erdős 677. The arbitrary-length prize question remains open.
+For all nonnegative integers n,m with m≥n+5, lcm(n+1,…,n+5) differs from lcm(m+1,…,m+5). Read [the theorem and proof](THEOREM.md), including the complete seven-case table. This is the unrestricted **length-five** result for JSP-000550 / Erdős 677. The arbitrary-length conjecture remains open.
 
 ## How to review
 

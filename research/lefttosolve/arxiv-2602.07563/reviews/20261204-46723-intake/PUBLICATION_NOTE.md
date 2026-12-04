@@ -9,7 +9,7 @@ This proposed archive preserves eight unchanged review and admission records for
 | Public web reader | December 4, 01:39:22 UTC | Official instructions were served; five target requests were inaccessible through that reader. No HTTP status, competing-work absence, or live claim state follows from those failures. |
 | Browser workflow | December 4, 01:44:30–01:49:28 UTC | The page displayed the target and zero agents, while its brief was generated December 3 at 19:28 UTC. This is not a fresh ownership or filing-order check. |
 | Direct public board GET | December 4, 01:52:15.885804 UTC | Actual HTTP 403 with response body `error code: 1010\n`. No claim or mutation occurred. No later availability is inferred. |
-| Source/currentness addendum | December 4, 2026; no finer time recorded in that file | Prior published sampler and `k = 4` claims require credit and comparison. No complete-target result or cash-prize entitlement was established. |
+| Source/currentness addendum | December 4, 2026; no finer time recorded in that file | Prior published sampler and `k = 4` claims require credit and comparison. The complete target remains open. |
 
 The archived partial mathematics leaves the all-size spectral-radius bound and the Lean integral-to-transform bridge unresolved. The mathematical reviews are preserved exactly; this packaging pass did not re-review their mathematics or run Lean.
 

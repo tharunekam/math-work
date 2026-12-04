@@ -7,13 +7,10 @@ Let `M(n,5)=lcm(n+1,...,n+5)` for natural numbers `n`, and let
 
     n+5 <= m,    M(n,5)=M(m,5),    3 P(m,5)=4 P(n,5).
 
-This is one complete coefficient case of JSP-000550 / Erdős 677. The
-other six length-five ratios and the original assertion for arbitrary
-positive lengths remain unresolved in this research. The complete case
-below has mathematical and independently replayed computer-algebra
-certificates. Its number-field descent and rational-point classification
-have not been formalized end to end in Lean. No organizer acceptance,
-prize award, or upstream complete-solution merge is claimed.
+This is one complete coefficient case of JSP-000550 / Erdős 677. The [length-five proof](../THEOREM.md) combines this case with the other
+six ratios. The original assertion for arbitrary positive lengths remains open. The number-field descent and
+rational-point classification use independently replayed computer-algebra
+certificates.
 
 ## 1. From an original collision to one curve
 
