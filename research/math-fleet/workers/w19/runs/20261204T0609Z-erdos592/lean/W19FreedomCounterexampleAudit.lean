@@ -1,0 +1,12 @@
+import W19FreedomCounterexample
+#print axioms W19FreedomCounterexample.width_lt_alpha
+#print axioms W19FreedomCounterexample.rowKey_monotone
+#print axioms W19FreedomCounterexample.rowFiberIso
+#print axioms W19FreedomCounterexample.rowFiber_type
+#print axioms W19FreedomCounterexample.row_type
+#print axioms W19FreedomCounterexample.key_monotone
+#print axioms W19FreedomCounterexample.fiberIso
+#print axioms W19FreedomCounterexample.fiber_type
+#print axioms W19FreedomCounterexample.index_type
+#print axioms W19FreedomCounterexample.total_type
+#print axioms W19FreedomCounterexample.strict_sum_counterexample

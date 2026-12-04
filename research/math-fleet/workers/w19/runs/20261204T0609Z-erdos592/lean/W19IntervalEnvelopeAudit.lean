@@ -1,0 +1,5 @@
+import W19IntervalEnvelope
+#print axioms W19IntervalEnvelope.nested_symm
+#print axioms W19IntervalEnvelope.retains_nested
+#print axioms W19IntervalEnvelope.finite_independent
+#print axioms W19IntervalEnvelope.not_triangleFree

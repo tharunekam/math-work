@@ -120,6 +120,16 @@ NONFLAT_WINNING_GAME.md and NESTED_INTERVAL_COMPLETION.md give an ordinary graph
 
 The freedom note now also gives a prefix-free family of strictly increasing natural words ordered like the dyadic midpoints. Every countable ordinal embeds, but every prefix has at most three immediate next symbols. Thus a total-order-type threshold alone cannot repair the archived unrestricted freedom lemma. Extra structure of actual tree images matters. W19FreedomCounterexample addresses the independent fixed-length bounded-fiber objection, not the partition verdict.
 
+## Complete arbitrary-length first-host certificate and transfinite reduction
+
+The eight native S(0) module/audit pairs are now verified (40 audited declarations; exact manifest flat-y/NEST_FIRST_VERIFIED.json). W19NestFirst.certificate and .sound give a single turn-legal event word and all six exact interval maxima on its three physical trees for independent AB, AC and BC lengths and arbitrary bounded positive profiles, under the one condition X_AB[0]=max(X_AC). This is an arbitrary-length construction, not a finite enumeration. It is still a static certificate, not a theorem about every adaptive winning strategy. The separate inequality version splits the terminal cut to allow X_AB[0]≥max(X_AC); it is under verification.
+
+W19TransfiniteLayers.all_three_iff now gives a checked, noncircular reformulation of the entire positive three-summand question in three transfinite iteration lengths; normality of the ordinal layer does not imply a Ramsey limit rule. W19IntervalEnvelope proves that adding all nonnested interval pairs preserves payoffs on strictly nested intervals, makes every independent set finite, and necessarily destroys triangle-freeness on an infinite carrier. W19ShapeCodec parses the marked skeleton from the actual one-endpoint control numbers. NONFLAT_POLICY_TRIANGLE.md gives an explicitly parameterized ordinary triangle for the particular nonflat policy, leaving the generic graph problem open.
+
+W19FreedomCounterexample gives a checked fixed-length ordinal-sum witness of total type (ω^ω)² with a monotone key of index type ω^ω and every fiber strictly smaller. Eleven declarations passed the permitted-axiom audit. It isolates an obstacle to the archived generalized extraction argument, not a failure of the published partition theorem. The proposed repair BOUNDED_FREEDOM_PLAN.md uses branching of proper type β<α and a different argument; its applicability to natural-leaf patterns still needs proof.
+
+W19NeighborhoodPruning and W19NeighborhoodFusion are drafts of a complementary necessary property of a true countergraph: in every full suborder of a countable principal limit type, find another full copy on which each ambient vertex's neighborhood is order-bounded. The threshold is allowed to depend on the vertex. Uniform boundedness, which would trivialize a crucial step, is not asserted.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

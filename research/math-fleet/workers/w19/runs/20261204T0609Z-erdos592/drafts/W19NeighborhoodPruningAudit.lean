@@ -1,0 +1,6 @@
+import W19NeighborhoodPruning
+#print axioms W19NeighborhoodPruning.delete_small
+#print axioms W19NeighborhoodPruning.small_neighborhood
+#print axioms W19NeighborhoodPruning.mem_avoid
+#print axioms W19NeighborhoodPruning.full_avoid
+#print axioms W19NeighborhoodPruning.full_avoid_above
