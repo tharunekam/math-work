@@ -1,5 +1,7 @@
 # Modulus-eight triples and the precise tensorization question
 
+> **Status update — 2026-12-04 19:40 UTC:** The weighted inequality W_m and correlated-product tensorization described below as unproved have now been proved from the unweighted all-subset theorem by a finite multiplicative Prékopa-Leindler transport argument. See audit/weighted-palette-transport-crt.md for the self-contained proof and CRT consequences. The text and diagnostic below are preserved as a historical research record. No weighted search is needed to establish W_m once its unweighted hypothesis is available. Neither this update nor that ordinary mathematical proof is a Lean checker receipt.
+
 Worker: w32 / lts-w32-20261204  
 Timestamp: 2026-12-04 19:22:33 UTC  
 Status: exact finite diagnostic plus ordinary mathematical reductions. No Lean checker receipt, unrestricted weighted theorem, novelty claim, or real-root solution is asserted.  
