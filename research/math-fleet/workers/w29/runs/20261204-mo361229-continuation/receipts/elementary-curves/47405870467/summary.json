@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "record_type": "research_port_diagnostic_and_revision",
+  "problem": "mo-361229",
+  "lane": "elementary-curves",
+  "status": "REVISION_PREPARED_UNVERIFIED",
+  "exact_target_acceptance": false,
+  "original_source": {
+    "repository": "AxiomMath/Stacks",
+    "commit": "012108f61d7f92a6ffc35ec3f263b6da5d438125",
+    "manifest_blob": "2749f8da2a1b74c818d2cced15d7a3fefbf485db"
+  },
+  "failed_run": {
+    "run_id": 47405870467,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47405870467",
+    "job_id": 145296134011,
+    "head_commit": "f5f0fa5542b6b91ba2851c9cbe24dca5e2b94a59",
+    "artifact_id": 15879778134,
+    "artifact_sha256": "8ee985b79bbf671623ae866d0a90651fc534374142fe60f12af932c56eebe59c",
+    "source_sha256": "01c6fc7bbdf525399e9ace188a11cd9b6f28717f9baff7f76bee88d36e88952c",
+    "compiler": {
+      "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+      "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    },
+    "invocation": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "512",
+        "--memory",
+        "6g",
+        "--user",
+        "1001:1001",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+        "-v",
+        "/usr:/usr:ro",
+        "-v",
+        "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+        "-v",
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-elementary-curves:/probe:ro",
+        "-v",
+        "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+        "-e",
+        "LANG=C.UTF-8",
+        "-e",
+        "HOME=/tmp",
+        "-e",
+        "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+        "-w",
+        "/home/runner/work/math-work/math-work/formal",
+        "w29-lean-probe-rootfs:local",
+        "lake",
+        "env",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lean",
+        "-j1",
+        "--json",
+        "/probe/probe.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_seconds": 79.081,
+      "exit_code": 1,
+      "finished_at": "2026-12-04T19:15:50.036572+00:00",
+      "started_at": "2026-12-04T19:14:30.955472+00:00",
+      "timed_out": false
+    },
+    "error_count": 3,
+    "warning_count": 27,
+    "errors": [
+      {
+        "line": 126,
+        "column": 43,
+        "text": "Application type mismatch: The argument\n  hx\nhas type\n  x ∈ Finset.HasAntidiagonal.antidiagonal j\nbut is expected to have type\n  ?m.108 ∈ Finset.antidiagonal ?m.105 ?m.106 ?m.107\nin the application\n  Finset.mem_antidiagonal.mp hx"
+      },
+      {
+        "line": 3180,
+        "column": 8,
+        "text": "failed to synthesize\n  ∀ (i : Fin k), Module.Free K ↥M\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+      },
+      {
+        "line": 3191,
+        "column": 49,
+        "text": "Application type mismatch: The argument\n  hfin\nhas type\n  @Module.finrank K (Fin k → ↥M) Field.toSemifield.toDivisionSemiring.toSemiring Pi.addCommMonoid\n      (Pi.Function.module (Fin k) K ↥M) <\n    Module.finrank K ((Fin (aW + 1) × Fin m) × Fin (aV + 1) × Fin m → K)\nbut is expected to have type\n  @Module.finrank ?m.836 ?m.841 DivisionRing.toDivisionSemiring.toSemiring AddCommGroup.toAddCommMonoid ?m.843 <\n    Module.finrank ?m.836 ?m.837\nin the application\n  LinearMap.ker_ne_bot_of_finrank_lt hfin"
+      }
+    ],
+    "axiom_reports": [
+      "'MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+      "'Polynomial.Bivariate.exists_card_ge_of_monic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'Polynomial.Bivariate.exists_card_le_add_mul_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'MvPolynomial.exists_monic_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "receipt": {
+    "git_blob": "a831657ba261106edee75bb0fe271be4b7ea4977",
+    "sha256": "bba0beb0bd0881a9ed78bd72f002902069eaf8081a1bbb5e2ee0888bf48bf230",
+    "bytes": 87728,
+    "sha256_manifest_entries_verified": 36,
+    "mismatches": [],
+    "format": "Exact raw probe-receipt.zip recovered by concatenating ordered authenticated workflow log receipt chunks. All 10 chunks present; inner archive and each of 36 SHA256SUMS files validated."
+  },
+  "changes": [
+    {
+      "before": "have hx' := Finset.mem_antidiagonal.mp hx",
+      "after": "have hx' := Finset.HasAntidiagonal.mem_antidiagonal.mp hx"
+    },
+    {
+      "before": "set_option maxHeartbeats 2000000 in\n/-- **The auxiliary polynomial.**",
+      "after": "set_option maxHeartbeats 2000000 in\nset_option backward.isDefEq.respectTransparency false in\n/-- **The auxiliary polynomial.**"
+    },
+    {
+      "before": "  letI : ∀ i : Fin k, Module.Free K M := fun _ => Module.Free.of_divisionRing K M\n  letI : ∀ i : Fin k, Module.Finite K M := fun _ => Module.Finite.span_finset K _",
+      "after": "  letI : Module.Free K M := Module.Free.of_divisionRing K M\n  letI : Module.Finite K M := Module.Finite.span_finset K _"
+    },
+    {
+      "before": "    rw [Module.finrank_pi_fintype, Module.finrank_fintype_fun_eq_card]",
+      "after": "    rw [Module.finrank_pi_fintype (R := K) (M := fun _ : Fin k => M),\n      Module.finrank_fintype_fun_eq_card]"
+    }
+  ],
+  "repair_rationale": [
+    "Qualify Finset.HasAntidiagonal.mem_antidiagonal to select the matching Nat antidiagonal instance and avoid generic ordered-set antidiagonal name collision under import Mathlib.",
+    "Supply the constant module family explicitly to Module.finrank_pi_fintype and install the finite/free instance for M itself. Scope backward.isDefEq.respectTransparency=false only to exists_auxiliary to allow the older Lean elaborator to unfold equivalent Pi module/monoid instance projections. No mathematical hypothesis, conclusion, or proof obligation changes."
+  ],
+  "candidate": {
+    "bytes": 224590,
+    "sha256": "e5a33d67060223dabdb9ebdaa6f4e1dbea3e006cda7292136db99f01bccada67",
+    "git_blob": "151355d8d5a03f13b834e35ff9abc0827491fb7f",
+    "imports": [
+      "OMAStatements.S_mo_361229"
+    ],
+    "compiled": false,
+    "axiom_reports_expected": [
+      "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
+      "Polynomial.Bivariate.exists_card_ge_of_monic",
+      "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
+      "MvPolynomial.exists_monic_normalization"
+    ],
+    "excluded": "The optional whole-plane point-count wrapper remains separate."
+  },
+  "integrity_notes": [
+    "Failed elaboration leaves sorryAx in three root reports; this receipt is diagnostic, not proof acceptance. The monic normalization root report now contains only propext, Classical.choice, Quot.sound.",
+    "Source contains no sorry, admit, custom axiom, native_decide, unsafe or sorryAx tokens. Compiler and root dependency reports must pass on revision2 before marking the curve port proved.",
+    "No repository ref, owner registry, publication intake, PR or external message was modified by this child. All uploaded objects are unreferenced blobs for parent integration."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "failed_research_compiler_receipt",
+  "target_id": "mo-361229",
+  "lane": "integer-normalization",
+  "run_id": 47404760249,
+  "job_id": 145292236137,
+  "source_commit": "42482aa1f72c3fb83596791829071d34ea6c0797",
+  "source_sha256": "2b819a58e56b5a5916d2d1dbf4ec34b5fee0aafc5a1c747128692894535ad3ab",
+  "archive_sha256": "dcdb97d79d8af06e4e5e0b8ec07d3e91f1be5f31defcf181c8f89a26c1212744",
+  "archive_bytes": 41452,
+  "archive_git_blob": "01538fa3d04f2d67280004a2fc2c28fe68903c7d",
+  "manifest_entries_verified": 36,
+  "error_count": 2,
+  "warning_count": 23,
+  "compiler_exit_code": 1,
+  "compiler_success": false,
+  "official_checked": false,
+  "parent_problem_solved": false,
+  "upstream_merged": false,
+  "diagnosis": "Explicit domain and codomain fixed the two existential signatures. Only two body errors remain: polynomial evaluation coercions in hcomm and a redundant algebra-based scalar-tower proof for a concrete Ore localization.",
+  "next_repair": {
+    "source_blob": "815800ec0b2e651678515657593fc4d2d275e17a",
+    "changes": [
+      "Force explicit aeval/map expressions and rewrite their X evaluations.",
+      "Use the actual localization's canonical C-algebra and scalar-tower instances rather than a duplicate composed-map instance."
+    ]
+  },
+  "errors": [
+    {
+      "caption": "",
+      "data": "Type mismatch: After simplification, term\n  hx i\n has type\n  (algebraMap A B) (x i) = g (MvPolynomial.X i)\nbut is expected to have type\n  (algebraMap A B) ((MvPolynomial.aeval x) (MvPolynomial.X i)) = g ((algebraMap C C') (MvPolynomial.X i))",
+      "endPos": {
+        "column": 92,
+        "line": 1010
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 6,
+        "line": 1009
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Type mismatch\n  IsScalarTower.of_algebraMap_eq' ?m.653\nhas type\n  @IsScalarTower ?m.642 ?m.643 ?m.644 Algebra.toSMul Algebra.toSMul Algebra.toSMul\nbut is expected to have type\n  @IsScalarTower C A T this✝⁹.toSMul OreLocalization.instSMulOfIsScalarTower OreLocalization.instSMulOfIsScalarTower",
+      "endPos": {
+        "column": 67,
+        "line": 1046
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 32,
+        "line": 1046
+      },
+      "severity": "error"
+    }
+  ]
+}

@@ -123,7 +123,7 @@ theorem mul (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n' h) :
   have key : ∀ x ∈ Finset.HasAntidiagonal.antidiagonal j, g.coeff x.1 * h.coeff x.2 ≠ 0 →
       (g.coeff x.1 * h.coeff x.2).natDegree + w * j ≤ n + n' := by
     intro x hx hne
-    have hx' := Finset.mem_antidiagonal.mp hx
+    have hx' := Finset.HasAntidiagonal.mem_antidiagonal.mp hx
     have h1 := hg x.1 (left_ne_zero_of_mul hne)
     have h2 := hh x.2 (right_ne_zero_of_mul hne)
     have : w * j = w * x.1 + w * x.2 := by rw [← mul_add, hx']
@@ -3126,6 +3126,7 @@ theorem WeightedDegreeLE.frobModel {R D : K[X][Y]} {w r m : ℕ} (hR : WeightedD
 variable (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p]
 
 set_option maxHeartbeats 2000000 in
+set_option backward.isDefEq.respectTransparency false in
 /-- **The auxiliary polynomial.** If the number of unknowns exceeds the number of linear
 conditions, there are `v ι` in the span of the monomials `Xⁱ Yʲ` (`i ≤ aV`, `j < m`), not all
 zero, such that `Ψ` divides `∑ (δ_Ψ ^ j v ι) ^ ρ · Xⁱ Rʲ D^{m-1-j}` for every `j < k`. -/
@@ -3173,11 +3174,12 @@ theorem exists_auxiliary {Ψ R D : K[X][Y]} (hΨ : Ψ.Monic) {m w r : ℕ} (hm :
     exact (natDegree_modByMonic_lt _ hΨ hΨ1).trans_eq hm
   let L : ((Fin (aW + 1) × Fin m) × (Fin (aV + 1) × Fin m) → K) →ₗ[K] (Fin k → M) :=
     LinearMap.pi fun j => (Lj j).codRestrict M (hmem j j.2)
-  letI : ∀ i : Fin k, Module.Free K M := fun _ => Module.Free.of_divisionRing K M
-  letI : ∀ i : Fin k, Module.Finite K M := fun _ => Module.Finite.span_finset K _
+  letI : Module.Free K M := Module.Free.of_divisionRing K M
+  letI : Module.Finite K M := Module.Finite.span_finset K _
   have hfin : Module.finrank K (Fin k → M) <
       Module.finrank K ((Fin (aW + 1) × Fin m) × (Fin (aV + 1) × Fin m) → K) := by
-    rw [Module.finrank_pi_fintype, Module.finrank_fintype_fun_eq_card]
+    rw [Module.finrank_pi_fintype (R := K) (M := fun _ : Fin k => M),
+      Module.finrank_fintype_fun_eq_card]
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul,
       Fintype.card_prod]
     have hM : Module.finrank K M ≤ (N + 1) * m := by

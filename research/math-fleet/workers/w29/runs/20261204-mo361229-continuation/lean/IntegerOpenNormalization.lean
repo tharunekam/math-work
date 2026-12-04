@@ -36,8 +36,10 @@ theorem exists_integer_open_normalization_of_generic (A B : Type)
     apply MvPolynomial.ringHom_ext'
     · exact Subsingleton.elim _ _
     · intro i
-      simpa only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-        h, MvPolynomial.aeval_X, MvPolynomial.algebraMap_def, MvPolynomial.map_X] using hx i
+      change (algebraMap A B) ((MvPolynomial.aeval (R := ℤ) x) (MvPolynomial.X i)) =
+        g ((MvPolynomial.map (algebraMap ℤ ℚ)) (MvPolynomial.X i))
+      rw [MvPolynomial.aeval_X, MvPolynomial.map_X]
+      exact hx i
   have hh : Function.Injective h := by
     intro p q hpq
     apply MvPolynomial.map_injective (algebraMap ℤ ℚ) Int.cast_injective
@@ -72,8 +74,6 @@ theorem exists_integer_open_normalization_of_generic (A B : Type)
   let L := MvPolynomial (Fin n) (Localization.Away z)
   let T := Localization.Away (z : A)
   letI : Algebra C L := MvPolynomial.algebraMvPolynomial
-  letI : Algebra C T := ((algebraMap A T).comp h.toRingHom).toAlgebra
-  letI : IsScalarTower C A T := IsScalarTower.of_algebraMap_eq' rfl
   have hcA : algebraMap C A (c : C) = (z : A) := by
     rw [← hzc]
     exact (IsScalarTower.algebraMap_apply ℤ C A z).symm

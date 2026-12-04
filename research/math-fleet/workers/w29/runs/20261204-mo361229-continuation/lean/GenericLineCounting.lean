@@ -1,4 +1,4 @@
-import Mathlib
+import OMAStatements.S_mo_361229
 namespace ProfiniteDomain.PointBounds
 
 def lineCoordinates {K : Type*} [CommRing K] {n : ℕ}
@@ -29,7 +29,14 @@ noncomputable def lineIncidenceEquiv {K : Type*} [CommRing K] {n : ℕ}
         b i * lineCoordinates a b t 0) = a := by
       funext i
       simp [lineCoordinates]
-    simpa only [ha]
+    refine Sigma.ext (Prod.ext ha rfl) ?_
+    refine (Subtype.heq_iff_coe_eq ?_).2 ?_
+    · intro z
+      change P (lineCoordinates
+        (fun i => lineCoordinates a b t i.succ - b i * lineCoordinates a b t 0)
+          b z.1, z.2) ↔ P (lineCoordinates a b z.1, z.2)
+      rw [ha]
+    · rfl
   right_inv v := by
     rcases v with ⟨⟨⟨x, y⟩, h⟩, b⟩
     simp only [lineCoordinates_recover]
@@ -93,3 +100,9 @@ theorem relative_error_of_incidence
       rw [div_sub_one hLq.ne', abs_div, abs_of_pos hLq]
     _ ≤ ε + D * δ := (div_le_iff₀ hLq).mpr hr
 end ProfiniteDomain.PointBounds
+
+#print axioms ProfiniteDomain.PointBounds.sum_card_lineFibers
+
+#print axioms ProfiniteDomain.PointBounds.sum_error_le_good_bad
+
+#print axioms ProfiniteDomain.PointBounds.relative_error_of_incidence

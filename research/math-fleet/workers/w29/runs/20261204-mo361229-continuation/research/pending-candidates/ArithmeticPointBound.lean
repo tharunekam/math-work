@@ -163,4 +163,53 @@ theorem intrinsic_integer_point_bound (A : Type) [CommRing A] [IsDomain A]
   let : Module.Finite D T := hf
   exact ⟨z, hz, d, m, integer_open_polynomial_dimension z hz d T hi, hm⟩
 
+
+/-- The actual integer open has a uniform point bound over all finite fields.
+At the excluded characteristics the point set is empty. -/
+theorem integer_open_all_field_point_bound {A : Type} [CommRing A] (z : ℤ) (d : ℕ)
+    (f : MvPolynomial (Fin d) (Localization.Away z) →+* Localization.Away (z : A))
+    (hf : RingHom.Finite
+      (A := MvPolynomial (Fin d) (Localization.Away z))
+      (B := Localization.Away (z : A)) f) :
+    ∃ m : ℕ, ∀ (K : Type) [Field K] [Finite K],
+      Finite (Localization.Away (z : A) →+* K) ∧
+        Nat.card (Localization.Away (z : A) →+* K) ≤ m * Nat.card K ^ d := by
+  obtain ⟨m, hm⟩ := integer_open_polynomial_map_bound z d f hf
+  refine ⟨m, ?_⟩
+  intro K _ _
+  let T := Localization.Away (z : A)
+  by_cases hz : (z : K) ≠ 0
+  · have hA := hm K hz
+    let : Finite (A →+* K) := hA.1
+    let restrict : (T →+* K) → (A →+* K) := fun h => h.comp (algebraMap A T)
+    have hi : Function.Injective restrict := by
+      intro u v huv
+      apply IsLocalization.ringHom_ext (Submonoid.powers (z : A))
+      exact huv
+    exact ⟨Finite.of_injective restrict hi,
+      (Nat.card_le_card_of_injective restrict hi).trans hA.2⟩
+  · have hz0 : (z : K) = 0 := not_ne_iff.mp hz
+    let : IsEmpty (T →+* K) := ⟨fun h => by
+      have hu := (IsLocalization.Away.algebraMap_isUnit (S := T) (z : A)).map h
+      apply hu.ne_zero
+      simp [hz0]⟩
+    exact ⟨inferInstance, by simp⟩
+
+/-- The point bound on a normalized integer open is uniform in all finite
+fields and has exponent exactly one less than its absolute dimension. -/
+theorem intrinsic_integer_open_point_bound (A : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] :
+    ∃ z : ℤ, z ≠ 0 ∧ ∃ d m : ℕ,
+      ringKrullDim (Localization.Away (z : A)) = (d + 1 : ℕ) ∧
+      ∀ (K : Type) [Field K] [Finite K],
+        Finite (Localization.Away (z : A) →+* K) ∧
+          Nat.card (Localization.Away (z : A) →+* K) ≤ m * Nat.card K ^ d := by
+  obtain ⟨z, hz, d, f, hi, hf⟩ := Components.exists_integer_open_finite_normalization A
+  obtain ⟨m, hm⟩ := integer_open_all_field_point_bound z d f hf
+  let D := MvPolynomial (Fin d) (Localization.Away z)
+  let T := Localization.Away (z : A)
+  letI : Algebra D T := f.toAlgebra
+  let : Module.Finite D T := hf
+  exact ⟨z, hz, d, m, integer_open_polynomial_dimension z hz d T hi, hm⟩
+
 end ProfiniteDomain.PointBounds

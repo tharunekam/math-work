@@ -29,7 +29,14 @@ noncomputable def lineIncidenceEquiv {K : Type*} [CommRing K] {n : ℕ}
         b i * lineCoordinates a b t 0) = a := by
       funext i
       simp [lineCoordinates]
-    simpa only [ha]
+    refine Sigma.ext (Prod.ext ha rfl) ?_
+    refine (Subtype.heq_iff_coe_eq ?_).2 ?_
+    · intro z
+      change P (lineCoordinates
+        (fun i => lineCoordinates a b t i.succ - b i * lineCoordinates a b t 0)
+          b z.1, z.2) ↔ P (lineCoordinates a b z.1, z.2)
+      rw [ha]
+    · rfl
   right_inv v := by
     rcases v with ⟨⟨⟨x, y⟩, h⟩, b⟩
     simp only [lineCoordinates_recover]
