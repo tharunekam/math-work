@@ -69,3 +69,7 @@ Exact run47423765409 was cancelled and exposes no artifact or usable complete jo
 ## Finite proof repair
 
 The `secondthree` job on run 47433077056 terminated with a runner shutdown signal at 22:00:46 UTC, after the upper bound passed. It did not report a Lean source error. The retry compiles each larger Lucas certificate in its own module, then compiles three individual prime/Fibonacci/Catalan witness terms and the final small-set cardinality argument. The mathematical target remains `a 923076444540835 = 3`. The other unfinished jobs and the successful Fermat job are excluded from this retry. No finite equality is asserted on the strength of the new source alone.
+
+## Stronger restricted window and new counterexample search
+
+The 347-prime residue assignment in `theory/lifted-347/` gives minimum rounded weight 1200/2000 on every even-Fibonacci cell. It includes an attained minimum and a two-trillion-index period verified by CRT. Its written consequence improves the small-Catalan exclusion exponent to every fixed η<5/2; it does not dispose of all Catalan indices. In `search/mitm-531711/` a two-list CRT search checks 531,711 new integers beyond 1.2 quadrillion. All have at least four distinct prime-producing shifts. Independent complete certificate checks give seven representations at each of two shortlisted inputs. There is no zero. The separate finite Lean verification at commit 26a42bb is [running here](https://github.com/tharunekam/math-work/actions/runs/47437517540).

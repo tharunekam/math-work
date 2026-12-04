@@ -1,0 +1,64 @@
+name: W39 operations heartbeat proposal
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths: [.github/workflows/w39-ops-heartbeat.yml]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Plan the live W39 owner's heartbeat
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/research/math-fleet/w39
+          test "$(git rev-parse HEAD:tools/agent_claims.py)" = 64238cfd456f6017c3e78dbf0747b44ac0cb435d
+          git fetch --depth=1 --no-tags origin refs/heads/agent-operations:refs/w39/ops refs/heads/math-fleet-control:refs/w39/legacy refs/heads/research/math-fleet/w39:refs/w39/worker
+          python3 - <<'PY'
+          import datetime as dt
+          import importlib.util
+          import json
+          import subprocess
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          def sha(ref):
+              return git("rev-parse", ref).decode().strip()
+          def snapshot(ref, path):
+              head = sha(ref)
+              return git("show", head + ":" + path), head, sha(head + ":" + path)
+          ops, head, blob = snapshot("refs/w39/ops", "research/agent-operations/CONTROL.json")
+          old, legacy, legacy_blob = snapshot("refs/w39/legacy", "research/math-fleet/CONTROL.json")
+          path = "research/math-fleet/workers/w39/STATE.json"
+          worker_raw, worker_head, _ = snapshot("refs/w39/worker", path)
+          worker = json.loads(worker_raw)
+          task, owner = "oeis-a154404", "mo-review-20261204"
+          if (worker["run_id"], worker["active_problem"]) != (owner, task):
+              raise SystemExit("W39 checkpoint owner or target changed")
+          spec = importlib.util.spec_from_file_location("agent_claims", "tools/agent_claims.py")
+          planner = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(planner)
+          current = json.loads(ops)["tasks"]["lefttosolve:" + task]
+          now = dt.datetime.now(dt.timezone.utc)
+          if ((current["run_id"], current["generation"], current["phase"]) != (owner, 1, "work")
+                  or not planner.live(current["expires_at"], now)):
+              raise SystemExit("Original W39 generation is no longer live")
+          action = {"op": "heartbeat", "track": "lefttosolve", "task": task, "run_id": owner,
+                    "generation": 1, "now": now.isoformat(),
+                    "checkpoint": {"commit": worker_head, "path": path}}
+          proposal = planner.plan(ops, action, head, blob, legacy_raw=old,
+                                  legacy_head=legacy, legacy_blob=legacy_blob)
+          if not proposal["changed"] or proposal["status"] != "heartbeat":
+              raise SystemExit("Original planner returned " + proposal["status"])
+          content = proposal.pop("content")
+          proposal.update(legacy_blob=legacy_blob, prior_expires_at=current["expires_at"])
+          print("W39OPS_META=" + json.dumps(proposal, sort_keys=True))
+          for index, start in enumerate(range(0, len(content), 2000)):
+              print("W39OPS_DATA=" + json.dumps([index, content[start:start + 2000]]))
+          print("W39OPS_END=" + proposal["new_blob"])
+          PY
