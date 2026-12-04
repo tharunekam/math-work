@@ -117,10 +117,10 @@ theorem private_charge_card_bound [Fintype V]
       · apply Finset.mem_filter.mpr
         refine ⟨hq, ?_⟩
         intro a ha
-        rcases Finset.mem_insert.mp ha with rfl | ha
-        · exact ((htrace u).mp hu).2
-        · rcases Finset.mem_singleton.mp ha with rfl
-          exact ((htrace v).mp hv).2
+        rcases Finset.mem_insert.mp ha with hau | ha
+        · simpa only [hau] using ((htrace u).mp hu).2
+        · have hav : a = v := Finset.mem_singleton.mp ha
+          simpa only [hav] using ((htrace v).mp hv).2
   calc
     Q.card ≤ (S.biUnion vertexFiber ∪ E.biUnion edgeFiber).card := Finset.card_le_card hcover
     _ ≤ (S.biUnion vertexFiber).card + (E.biUnion edgeFiber).card := Finset.card_union_le _ _

@@ -29,3 +29,19 @@ This proves an obstruction to a short anchor-exchange strategy, not the root
 Erdős 159 conjecture. In particular it establishes no independence exponent
 strictly above one half. It is a research helper, not an upstream root-proof
 submission.
+
+## First compiler diagnostics and correction
+
+The hosted check recorded in `audit/w41-helper-run5-job.log` rejected the
+unparenthesized constant summand `∑ _b ∈ fiber, r - 1`: Lean parsed this as
+`(∑ _b ∈ fiber, r) - 1`. The resulting reported goal was the false identity
+`fiber.card * (r - 1) = fiber.card * r - 1`, followed by a `sum_le_sum`
+unification failure. The summand is now explicitly parenthesized as `(r - 1)`.
+
+The same compile warned that `[DecidableEq β]` was an unused automatically
+included section variable in two lemmas. That unnecessary section variable
+was removed from the entire module and from the exact guard. Only the point
+type's `[DecidableEq α]`, which is required to express the support
+intersections and filters, remains in the public interface. No linter was
+disabled. These corrections await a fresh compiler run; the initial failure
+is not treated as a verification success.

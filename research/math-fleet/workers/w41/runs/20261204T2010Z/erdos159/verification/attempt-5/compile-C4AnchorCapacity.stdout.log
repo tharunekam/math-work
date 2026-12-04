@@ -1,0 +1,56 @@
+/tmp/erdos159-helper-tls6g_hy/C4AnchorCapacity.lean:21:0: warning: automatically included section variable(s) unused in theorem `Erdos159Research.linear_support_erase_pairwiseDisjoint`:
+  [DecidableEq β]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq β] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/erdos159-helper-tls6g_hy/C4AnchorCapacity.lean:71:55: error: unsolved goals
+α : Type u_1
+β : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq β
+B : Finset β
+T : Finset α
+S : β → Finset α
+r : ℕ
+hsub : ∀ b ∈ B, S b ⊆ T
+hsize : ∀ b ∈ B, r ≤ #(S b)
+hlinear : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → #(S b ∩ S c) ≤ 1
+i : α
+hi : i ∈ T
+hdisjoint : (↑({b ∈ B | i ∈ S b})).PairwiseDisjoint fun b => (S b).erase i
+hcover : ({b ∈ B | i ∈ S b}.biUnion fun b => (S b).erase i) ⊆ T.erase i
+hsum : ∑ b ∈ B with i ∈ S b, #((S b).erase i) ≤ #(T.erase i)
+⊢ #({b ∈ B | i ∈ S b}) * (r - 1) = #({b ∈ B | i ∈ S b}) * r - 1
+/tmp/erdos159-helper-tls6g_hy/C4AnchorCapacity.lean:73:8: error: Tactic `apply` failed: could not unify the conclusion of `@sum_le_sum`
+  ∑ i ∈ ?s, ?f i ≤ ∑ i ∈ ?s, ?g i
+with the goal
+  ∑ _b ∈ B with i ∈ S _b, r - 1 ≤ ∑ b ∈ B with i ∈ S b, #((S b).erase i)
+
+Note: The full type of `@sum_le_sum` is
+  ∀ {ι : Type ?u.163} {N : Type ?u.162} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+
+α : Type u_1
+β : Type u_2
+inst✝¹ : DecidableEq α
+inst✝ : DecidableEq β
+B : Finset β
+T : Finset α
+S : β → Finset α
+r : ℕ
+hsub : ∀ b ∈ B, S b ⊆ T
+hsize : ∀ b ∈ B, r ≤ #(S b)
+hlinear : ∀ b ∈ B, ∀ c ∈ B, b ≠ c → #(S b ∩ S c) ≤ 1
+i : α
+hi : i ∈ T
+hdisjoint : (↑({b ∈ B | i ∈ S b})).PairwiseDisjoint fun b => (S b).erase i
+hcover : ({b ∈ B | i ∈ S b}.biUnion fun b => (S b).erase i) ⊆ T.erase i
+hsum : ∑ b ∈ B with i ∈ S b, #((S b).erase i) ≤ #(T.erase i)
+⊢ ∑ _b ∈ B with i ∈ S _b, r - 1 ≤ ∑ b ∈ B with i ∈ S b, #((S b).erase i)
+/tmp/erdos159-helper-tls6g_hy/C4AnchorCapacity.lean:110:0: warning: automatically included section variable(s) unused in theorem `Erdos159Research.sum_support_card_eq_sum_fiber_card`:
+  [DecidableEq β]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq β] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

@@ -4,7 +4,7 @@ import C4AnchorCapacity
 
 open Erdos159Research
 
-example {α β : Type*} [DecidableEq α] [DecidableEq β]
+example {α β : Type*} [DecidableEq α]
     (B : Finset β) (T : Finset α) (S : β → Finset α) (r : ℕ)
     (hr : 2 ≤ r)
     (hsub : ∀ b ∈ B, S b ⊆ T)
@@ -14,7 +14,7 @@ example {α β : Type*} [DecidableEq α] [DecidableEq β]
   linear_support_card_le_of_card_lt_sq B T S r hr hsub hsize hlinear hsmall
 
 -- The smallest permitted value of `r` is part of the same statement.
-example {α β : Type*} [DecidableEq α] [DecidableEq β]
+example {α β : Type*} [DecidableEq α]
     (B : Finset β) (T : Finset α) (S : β → Finset α)
     (hsub : ∀ b ∈ B, S b ⊆ T)
     (hsize : ∀ b ∈ B, 2 ≤ (S b).card)

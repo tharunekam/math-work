@@ -15,7 +15,7 @@ namespace Erdos159Research
 
 open Finset
 
-variable {α β : Type*} [DecidableEq α] [DecidableEq β]
+variable {α β : Type*} [DecidableEq α]
 
 /-- Supports through one point become pairwise disjoint after erasing it. -/
 theorem linear_support_erase_pairwiseDisjoint
@@ -68,7 +68,7 @@ theorem linear_support_point_capacity
       (B.filter (fun b => i ∈ S b)).card * (r - 1) ≤
         ∑ b ∈ B.filter (fun b => i ∈ S b), ((S b).erase i).card := by
     calc
-      _ = ∑ _b ∈ B.filter (fun b => i ∈ S b), r - 1 := by simp
+      _ = ∑ _b ∈ B.filter (fun b => i ∈ S b), (r - 1) := by simp
       _ ≤ _ := by
         apply Finset.sum_le_sum
         intro b hb
