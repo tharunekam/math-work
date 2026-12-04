@@ -1,0 +1,7 @@
+# Extending a fixed-record certificate across a top-level boundary
+
+Suppose three finite physical trees and a legal itinerary realize positive gap profiles (X,Y). For any finite ternary profile (P), place the same all-both tree for (P) before every original tree as a sequence of complete top groups. Each positive original projection then begins in a new top group, so its first joining gap is exactly three. The result realizes (P\mathbin{+\!+}[3]\mathbin{+\!+}X) and (P\mathbin{+\!+}[3]\mathbin{+\!+}Y) by one legal itinerary on the combined trees, yielding an original fixed-record root triangle. [Grafting theorem](W19PrefixGraft.lean)
+
+The prefix plays one common A/B/C round per prefix leaf. All three owners are already open when the old itinerary begins. `W19OrderRebase.rebase` transports that itinerary onto the genuine opened cursors, with exactly the old pending leaf masks and a common even offset in every clock. Its induction preserves both incident standing turns and the exhausted-C closing check. This allows arbitrary cuts, shape, early closure, and single-view events in the old schedule. [Itinerary transport](W19OrderRebase.lean)
+
+Consequently, if a pair with such a common prefix has no physical certificate, its pair of tails also has none. This operation requires an actual legal static realization of the tails. A payoff triangle without such a realization does not supply that input.

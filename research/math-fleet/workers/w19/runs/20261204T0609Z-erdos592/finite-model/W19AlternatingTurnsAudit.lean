@@ -1,0 +1,2 @@
+import W19AlternatingTurns
+#print axioms W19AlternatingTurns.ordered

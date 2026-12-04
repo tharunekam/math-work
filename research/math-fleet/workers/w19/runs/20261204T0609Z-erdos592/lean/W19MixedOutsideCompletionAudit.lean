@@ -1,0 +1,5 @@
+import W19MixedOutsideCompletion
+#print axioms W19MixedOutsideCompletion.promiseAt
+#print axioms W19MixedOutsideCompletion.closeAt
+#print axioms W19MixedOutsideCompletion.finiteHandoff
+#print axioms W19MixedOutsideCompletion.fromShared

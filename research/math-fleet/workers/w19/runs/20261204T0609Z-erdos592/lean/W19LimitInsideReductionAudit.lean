@@ -1,0 +1,4 @@
+import W19LimitInsideReduction
+#print axioms W19LimitInsideReduction.firstTwo
+#print axioms W19LimitInsideReduction.physical
+#print axioms W19LimitInsideReduction.failure_iff

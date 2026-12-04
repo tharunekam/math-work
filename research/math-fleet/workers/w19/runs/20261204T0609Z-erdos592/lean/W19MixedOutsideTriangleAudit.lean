@@ -1,0 +1,7 @@
+import W19MixedOutsideTriangle
+#print axioms W19MixedOutsideTriangle.twoTriangle
+#print axioms W19MixedOutsideTriangle.plainForce
+#print axioms W19MixedOutsideTriangle.zeroQuota
+#print axioms W19MixedOutsideTriangle.positive
+#print axioms W19MixedOutsideTriangle.outsideTriangle
+#print axioms W19MixedOutsideTriangle.outsideExclusion

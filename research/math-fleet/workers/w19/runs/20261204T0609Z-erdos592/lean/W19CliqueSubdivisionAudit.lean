@@ -1,0 +1,4 @@
+import W19CliqueSubdivision
+#print axioms W19CliqueSubdivision.edge_positions
+#print axioms W19CliqueSubdivision.contained
+#print axioms W19CliqueSubdivision.independent_of_excluded_subdivision

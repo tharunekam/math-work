@@ -1,0 +1,8 @@
+import W19MixedInsidePlainWing
+#print axioms W19MixedInsidePlainWing.plainMap
+#print axioms W19MixedInsidePlainWing.choicePlain
+#print axioms W19MixedInsidePlainWing.plainToRoot
+#print axioms W19MixedInsidePlainWing.plainBlocksPositive
+#print axioms W19MixedInsidePlainWing.zeroAtHeight
+#print axioms W19MixedInsidePlainWing.replace
+#print axioms W19MixedInsidePlainWing.close
