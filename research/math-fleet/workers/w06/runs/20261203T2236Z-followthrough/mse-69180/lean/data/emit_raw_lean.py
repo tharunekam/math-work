@@ -45,6 +45,8 @@ value in the basis (1, φ). Plane constants act on these integer coordinates. -/
 
 namespace PerkelCertificate.Data
 
+noncomputable section
+
 structure GMat where
   r0 : GVec
   r1 : GVec
@@ -76,7 +78,7 @@ structure Rod where
   deriving DecidableEq, Repr''']
 
     def define(name, kind, body):
-        sections.append(f'def {name} : {kind} :=\n  {body}')
+        sections.append(f'noncomputable def {name} : {kind} :=\n  {body}')
 
     define('familyNames', 'Array String', array(json.dumps(s) for s in names))
     families = []
@@ -103,7 +105,7 @@ structure Rod where
     define('incidentRows', 'Array (Nat × Nat × Nat × Nat)', array(map(tuple_nat, pp['incidentRows']), ',\n  '))
     tight = ['(' + str(row[0]) + ',' + str(row[1]) + ',' + plane(row[2:])[1:] for row in pp['nonincidentAbsoluteRows']]
     define('nonincidentAbsoluteRows', 'List (Nat × Nat × GVec × Golden)', listing(tight, ',\n  '))
-    sections.append('end PerkelCertificate.Data')
+    sections.append('end\n\nend PerkelCertificate.Data')
     output = BASE.parent / 'RawData.lean'
     output.write_text('\n\n'.join(sections) + '\n')
     print(output.name, output.stat().st_size, 'bytes')
