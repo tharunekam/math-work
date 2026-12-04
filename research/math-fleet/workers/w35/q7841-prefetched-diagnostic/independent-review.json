@@ -1,0 +1,30 @@
+{
+  "status": "INDEPENDENT_WARMUP_REVIEW_PASSED",
+  "at_utc": "2026-12-04T21:36:33.317954+00:00",
+  "lean_executed": false,
+  "official_checked": false,
+  "target_complete": false,
+  "warmup_sha256": "d6afeb3f58659025bc7f2e4f8158d3eab4205106f84562194138245c7c8744c8",
+  "manifest_sha256": "64e5dfe179e220507e2d92440e41fa63b07bc2255235d8e746ba85b0879b225e",
+  "archive_sha256": "b12e0f8732f9bb4219ef8185847539ccbe3aef528eb125d41e5d2be9bbf7a403",
+  "entries_verified": 5,
+  "uncompressed_bytes": 1033741,
+  "checks": [
+    "Both archive and manifest are fixed by SHA256 before parsing or object writes.",
+    "Exactly five unique regular reduction files are allowed; paths, sizes, SHA256 and Git blob header+SHA1 are checked.",
+    "The exact pinned HEAD and ls-tree must associate every path with that validated blob identity before any object is added.",
+    "The only write command is hash-object -w --stdin; no checkout, restore, reset, fetch or index update occurs.",
+    "Resident blob bytes are read back and compared exactly and by SHA256, rather than only by size.",
+    "An empty GIT_ALLOW_PROTOCOL list blocks all transports even when a per-scheme config would override protocol.allow=never.",
+    "Existing index.lock, including a dangling symlink, is rejected before warmup; locks are never deleted.",
+    "Worktree bytes/modes/symlinks and all non-object Git metadata are compared before and after, on success and failure.",
+    "Timeout, hash, tree, lock or mutation failures remain UNVERIFIED; cache success never claims Lean checking."
+  ],
+  "resolved_findings": [
+    "Specific protocol allow overrides were independently demonstrated with a local-only control; empty GIT_ALLOW_PROTOCOL fixed the gap.",
+    "Lock checks now use lexists.",
+    "Stored object content is verified by full byte equality and SHA256."
+  ],
+  "control_receipt": "independent-protocol-control.json",
+  "no_remote_mutation_by_review": true
+}
