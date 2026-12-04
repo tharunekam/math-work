@@ -147,9 +147,16 @@ try:
         "canonical_proof_count": len(ids), "actual_statement_file_count": len(statement_id_set), "catalog_records": len(by_id),
         "noncanonical_uncontributed": len(uncontributed_catalog), "output_sha256": dict(hashes),
         "scope": "Candidate filter only. Live status, claims and PR overlap still require review."})
-    # Materialize exact candidate statement files, not the much larger reduction tree.
+    # The generated metadata cache omits many real statement files. Use Git-tree IDs.
+    actual_sources = {e["path"][:-5]: {"file": "statements/" + e["path"], "git_blob": e["sha"]}
+                      for e in statement_entries if e["type"] == "blob"
+                      and e["path"].endswith(".lean") and e["path"][:-5] in by_id
+                      and e["path"][:-5] not in id_set}
+    stated_catalog = {key: by_id[key] for key in actual_sources}
+    hashes["noncanonical_stated_catalog.json"] = write("noncanonical_stated_catalog.json", stated_catalog)
+    # Materialize exact catalog-root files, not unrelated reduction descendants.
     patterns = []
-    for value in missing.values():
+    for value in actual_sources.values():
         relative = Path(value["file"])
         if relative.is_absolute() or ".." in relative.parts or relative.parts[0] != "statements":
             raise RuntimeError("Unsafe statement path in metadata")
@@ -159,12 +166,12 @@ try:
     sparse.write_text("\n".join(sorted(set(patterns))) + "\n")
     run(["git", "-c", "core.hooksPath=/dev/null", "checkout", "--detach", "--force", "HEAD"], SOURCE)
     statement_sources = {}
-    for key, value in missing.items():
+    for key, value in actual_sources.items():
         relative = Path(value["file"])
         if relative.is_absolute() or ".." in relative.parts or relative.parts[0] != "statements":
             raise RuntimeError("Unsafe statement path in metadata")
         raw = (SOURCE / relative).read_bytes()
-        statement_sources[key] = {"path": str(relative),
+        statement_sources[key] = {"path": str(relative), "git_blob": value["git_blob"],
                                   "sha256": hashlib.sha256(raw).hexdigest(),
                                   "content": raw.decode("utf-8")}
     hashes["noncanonical_statement_sources.json"] = write(
