@@ -1,0 +1,29 @@
+name: JSP801 split pair triple replay
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-split-hyper-g7]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compile and compare residual proof
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801
+          cd /tmp/jsp801
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin 9252db56e0052e3e2194c75d80fe0975fe782e0b
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-split-pair
+          g++ --version
+          python3 --version
+          sha256sum inventory.hpp hyper.cpp hyperverify.cpp compare_hyper.py survivors.tsv
+          g++ -std=c++20 -O3 hyper.cpp -o /tmp/hyper
+          g++ -std=c++20 -O3 hyperverify.cpp -o /tmp/hyperverify
+          /tmp/hyper > hyper.tsv & p=$!
+          /tmp/hyperverify > hyperverify.tsv & v=$!
+          wait "$p"
+          wait "$v"
+          python3 compare_hyper.py
