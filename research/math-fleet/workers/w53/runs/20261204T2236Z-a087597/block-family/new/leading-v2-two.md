@@ -36,3 +36,31 @@ There are no terms on the left at or above 4t because deg C < 2t. From now on C 
 At one the left side vanishes while G(1)=1. This contradiction proves the theorem.
 
 The proof uses exact polynomial correspondence and decimal-group congruences. It gives no assertion about the unrestricted infinitude question. Its characteristic-two argument places no bounds on the coefficients or their signs.
+
+## Two further valuation phases
+
+Continue with U=(R−r_0)/4, V=S−s_0. Suppose the leading coefficient of U is even. Let W be the zero-one polynomial representing V modulo two, L the zero-one representative of U modulo two, and V=W+2C.
+
+If W is nonzero, write t for its degree. Since L=W+W² modulo two, its degree is 2t<d. For i≥d the coefficients B_i are multiples of four, as s<d, W² has degree strictly below d and V²−W²=4(WC+C²). At i>d the same holds for E_i. If 4t>d, the term at i=4t in 2U² has valuation one, giving a contradiction since 4t<2d. Thus 4t≤d. At degree d, reduction modulo four now gives
+
+    0 = r_0 U_d + 2 [X^d] L² (mod 4).
+
+The L² coefficient is odd exactly if d=4t. If W vanishes, L vanishes too and the displayed relation instead gives 4|U_d.
+
+If v₂(r_d)=3, then U_d is exactly twice an odd integer. The preceding argument forces W nonzero and d=4t. In particular the input degree must be divisible by four and the largest output index with an odd coefficient is exactly d/4. For i>d the coefficient E_i is divisible by eight since U²≡L² modulo four and deg L²=d. Hence B_i is divisible by eight, and the portion of WC+C² in degrees above d vanishes modulo two. If the reduction of C had degree n>d/2, its square would give a term of degree 2n>d which could not cancel against WC. Consequently every coefficient of V above d/2 is divisible by four.
+
+If v₂(r_d)=4, then 4|U_d and 8 does not divide U_d. We have either W=0 or 4t<d by the degree-d relation. Therefore U²≡L² modulo four has no nonzero coefficients of degree at least d. This time E_d is four modulo eight, and E_i vanishes modulo eight in all higher groups. The digit fact again transfers these assertions to B_i. Since W² has degree below d, the polynomial WC+C² over F₂ has highest term in degree d. Its reduction C must have degree n strictly greater than t if W is nonzero; otherwise both terms have degree <d. Thus the top term comes from C², and d=2n. When W vanishes, the same conclusion follows directly from C². In particular d must be even, and the largest output index whose coefficient is two modulo four is d/2.
+
+In particular an odd-degree strict plateau could only have v₂(r_d)≥5, including all genuine odd degrees at least seven. The normalization admits |r_d|=8,40,200 in valuation three, and 80,400,2000 in valuation four. A valuation-one leading coefficient was already impossible from 4|r_d.
+
+## A first restriction in valuation five
+
+Suppose d is odd, v₂(r_d)=5, v₅(r_d)≥2, and the second-highest input exponent u satisfies 2u<d. The strict plateau gives 2s=d+u. In this case there is still no identity.
+
+The degree comparison above gives deg W<d/4 if W is nonzero. Since U_d is divisible by eight, all E_i for i≥d and below 2d vanish modulo eight: L² has degree strictly below d and the only possible linear contribution is at d. Thus all B_i at those degrees vanish modulo eight. Write V=W+2C_1+4C_2 using zero-one coefficients for C_1 and integral coefficients for C_2. The portion above or at d of WC_1+C_1² then vanishes modulo two. Its highest term would be C_1² if deg C_1≥d/2, as deg W<d/4, so deg C_1<d/2. Also deg C_2≤s<3d/4 by 2u<d. At degree d the expansion
+
+    V² ≡ W² + 4(WC_1+C_1²) + 8WC_2 (mod 16)
+
+has zero coefficient on the right, by the three degree bounds. As s<d, 16 divides B_d. But E_d=-r_0 U_d because 2u<d. Hence E_d has 2-adic valuation three and is divisible by 25. In fact E_d and B_d both have two trailing decimal zeroes: E_d is divisible by 100, and the first nonzero decimal position is shared. Delete these zeroes. The reduced signed and unsigned words agree up to sign modulo four, so their original values have the same 2-adic valuation if either has valuation three. This contradicts 16|B_d. The argument includes the cases W=0 or C_1=0 by skipping degree comparisons involving the zero polynomial.
+
+The normalized magnitudes in valuation five are 800, 4000 and 20000, each satisfying the 5-adic hypothesis. This also excludes the degree-seven input with second-highest exponent three at those leading magnitudes, for arbitrary coefficients.
