@@ -430,8 +430,29 @@
       "sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
       "bytes": 502131,
       "git_blob": "90b7bcaf38fe9eeec6c9d439ce88fcd8ea2561b9",
-      "outcome": "pending full official checker verdict",
-      "official_checker_input_digest_record": "verification/official/proofs.sha256"
+      "outcome": "Official attempt 2 faulted during its prerequisite build. OMA.solution was not elaborated in this attempt. Whole-proof axiom and canonical acceptance remain pending.",
+      "official_checker_input_digest_record": "verification/official/proofs.sha256",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+          "phase": "Lake prerequisite build",
+          "receipt": "verification/official/attempt1/diagnosis.json",
+          "verdict_emitted": false,
+          "worker_stop": "23 MiB of workspace disk free"
+        },
+        {
+          "attempt": 2,
+          "input_sha256": "882f404cf108fbeeb13fc13f99cbf820040567310cf17aaec53ed321b1c60224",
+          "phase": "Lake prerequisite build",
+          "verdict": "fault",
+          "reason": "could not build imported module OMAStatements.S_mse_69180",
+          "receipt": "verification/official/attempt2/proofs.verdict.json",
+          "receipt_sha256": "ad692abc5225c705d53d579d61d0fa8bdd6db9141bd323dc7d9f398e9cd2d9ac",
+          "proof_elaboration_started": false,
+          "proof_axiom_audit_produced": false
+        }
+      ]
     }
   }
 }
