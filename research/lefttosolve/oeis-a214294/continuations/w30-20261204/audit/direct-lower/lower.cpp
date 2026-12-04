@@ -206,13 +206,15 @@ void controls(LowerTransfer& solver) {
 int main(int argc,char** argv) {
     LowerTransfer solver;
     if (argc==2 && std::string(argv[1])=="--controls") { controls(solver); return 0; }
-    unsigned count; assert(std::cin>>count && count==299);
+    const bool eight = argc==2 && std::string(argv[1])=="--eight";
+    assert(argc==1 || eight);
+    unsigned count; assert(std::cin>>count && (eight ? count>0 : count==299));
     std::size_t pairs=0, joined=0;
     for (unsigned id=0;id<count;id++) {
         std::string line; assert(std::cin>>line && line.size()==width);
         std::array<Mask,width> m;
         for (unsigned c=0;c<width;c++) {assert(line[c]>='0' && line[c]<='3');m[c]=line[c]-'0';}
-        Result z=evaluate(solver,m,9);
+        Result z=evaluate(solver,m,eight ? 8 : 9);
         std::cout<<id<<" "<<z.stage<<" "<<z.left<<" "<<z.right<<" "<<z.states_left<<" "
                  <<z.states_right<<" "<<z.eligible_pairs<<" "<<z.compatible_pairs<<"\n";
         assert(z.compatible_pairs==0);

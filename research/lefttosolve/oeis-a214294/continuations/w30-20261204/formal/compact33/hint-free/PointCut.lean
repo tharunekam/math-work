@@ -18,10 +18,10 @@ def armOverlap (s t : Slot) : Prop :=
   let sv := sc+2*s.2.2.2.val
   let th := tr+2*t.2.2.1.val
   let tv := tc+2*t.2.2.2.val
-  (sh=th ∧ sc≤tc+2 ∧ tc≤sc+2) ∨
-  (sv=tv ∧ sr≤tr+2 ∧ tr≤sr+2) ∨
-  (tr≤sh ∧ sh<tr+3 ∧ sc≤tv ∧ tv<sc+3) ∨
-  (sr≤th ∧ th<sr+3 ∧ tc≤sv ∧ sv<tc+3)
+  (sh = th ∧ sc ≤ tc+2 ∧ tc ≤ sc+2) ∨
+  (sv = tv ∧ sr ≤ tr+2 ∧ tr ≤ sr+2) ∨
+  (tr ≤ sh ∧ sh < tr+3 ∧ sc ≤ tv ∧ tv < sc+3) ∨
+  (sr ≤ th ∧ th < sr+3 ∧ tc ≤ sv ∧ sv < tc+3)
 
 instance (s t : Slot) : Decidable (armOverlap s t) := by
   unfold armOverlap
@@ -43,11 +43,11 @@ theorem armOverlap_iff (s t : Slot) :
   · intro intersects
     rcases intersects with hh | vv | hv | vh
     · obtain ⟨eq,left,right⟩ := hh
-      by_cases le : sc.val≤tc.val
+      by_cases le : sc.val ≤ tc.val
       · exact ⟨(sr.val+2*sa.val,tc.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
       · exact ⟨(sr.val+2*sa.val,sc.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
     · obtain ⟨eq,left,right⟩ := vv
-      by_cases le : sr.val≤tr.val
+      by_cases le : sr.val ≤ tr.val
       · exact ⟨(tr.val,sc.val+2*sb.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
       · exact ⟨(sr.val,sc.val+2*sb.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
     · obtain ⟨left,right,above,below⟩ := hv
@@ -66,29 +66,29 @@ theorem armOverlap_iff (s t : Slot) :
 def armClash (s t : Slot) : Bool := decide (s≠t ∧ armOverlap s t)
 
 theorem armClash_off {x : Slot → Bool} (comp : compatible x) {s t : Slot}
-    (hs : x s=true) (ht : x t=true) : armClash s t=false := by
+    (hs : x s = true) (ht : x t = true) : armClash s t = false := by
   unfold armClash
   apply decide_eq_false
-  rintro ⟨ne,over⟩
-  exact (armOverlap_iff s t).mp over (comp (by simpa [active] using hs)
+  rintro ⟨ne,overlap⟩
+  exact (armOverlap_iff s t).mp overlap (comp (by simpa [active] using hs)
     (by simpa [active] using ht) ne)
 
 def pointChoices (p : CellId) (placed : List Slot) : List Slot :=
   (slotsAt p).filter fun t => !(placed.any fun s => armClash s t)
 
 theorem pointChoices_mem {x : Slot → Bool} (comp : compatible x) {placed : List Slot}
-    (hs : ∀ s∈placed,x s=true) {p : CellId} (coveredP : pointOf p ∉ selectedHoles x) :
-    ∃ t ∈ pointChoices p placed, x t=true := by
+    (hs : ∀ s∈placed,x s = true) {p : CellId} (coveredP : pointOf p ∉ selectedHoles x) :
+    ∃ t ∈ pointChoices p placed, x t = true := by
   have coverP : pointOf p ∈ selectedCover x := by
     by_contra h
     exact coveredP (Finset.mem_sdiff.mpr ⟨point_inside p,h⟩)
   obtain ⟨t,ton,ht⟩ := Finset.mem_biUnion.mp coverP
-  have yes : x t=true := by simpa [active] using ton
+  have yes : x t = true := by simpa [active] using ton
   refine ⟨t,?_,yes⟩
   unfold pointChoices
   apply List.mem_filter.mpr
   refine ⟨(slotsAt_iff t p).mpr ht,?_⟩
-  have none : (placed.any fun s => armClash s t) = false := by
+  have none : (placed.any fun s => armClash s t)  =  false := by
     apply List.any_eq_false.mpr
     intro s member
     simp [armClash_off comp (hs s member) yes]

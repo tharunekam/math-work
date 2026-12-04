@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 
 const side = 33;
@@ -233,4 +235,5 @@ function main(oldPath,liftPath,referencePath,output) {
   console.log(JSON.stringify({four:four.length,five:five.length,interfaces:result.interfaces,
      output_sha256:digest(fs.readFileSync(output)),depth_counts:history.map(v=>v.five.remaining)}));
 }
-main(...process.argv.slice(2));
+export { Strip, cornerSets, coordinates, digest, readMasks };
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(...process.argv.slice(2));

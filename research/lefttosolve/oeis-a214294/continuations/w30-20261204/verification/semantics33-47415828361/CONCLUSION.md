@@ -1,0 +1,3 @@
+# Failed semantic elaboration; corrected for retry
+
+Source 7a390958ff8382a1d3009bb8f22979b3123bdeb6 failed with exit 1. Lean parsed unspaced `≤s` as the imported graph notation, and `over` as a reserved token in PointCut. Other reported arm-proof errors follow those malformed types. The compiler's recovery warnings are not a successful proof or an allowed axiom receipt. The corrected point module uses explicit arithmetic spacing and `overlap`. The regional, transfer, budget and physical-rule modules emitted no errors in this attempt, but a complete successful build and axiom audit is still required. Compilation took 25.18 seconds; cumulative child maximum RSS was 7,936,044 KiB. No expensive new computational controls were included.
