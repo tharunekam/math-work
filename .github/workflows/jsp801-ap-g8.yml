@@ -1,0 +1,32 @@
+name: JSP801 one-pair AP computational exclusion
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-ap-g8]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compile and compare independent searches
+        run: |
+          set -euo pipefail
+          git init /tmp/research
+          cd /tmp/research
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-pair-ap
+          g++ --version
+          sha256sum producer.cpp verifier.cpp compare.py
+          g++ -std=c++20 -O3 producer.cpp -o producer
+          g++ -std=c++20 -O3 verifier.cpp -o verifier
+          ./producer 8 ${{ matrix.shard }} > producer.tsv
+          ./verifier 8 ${{ matrix.shard }} > verifier.tsv
+          python3 compare.py producer.tsv verifier.tsv
+          sha256sum producer.tsv verifier.tsv
+          cat producer.tsv
