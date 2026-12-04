@@ -1,0 +1,54 @@
+name: W09 exact Q7 cap search
+on:
+  push:
+    branches:
+      - research/math-fleet/w09
+    paths:
+      - research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/native-search-0208/SEARCH_QUEUE.json
+permissions:
+  contents: read
+concurrency:
+  group: w09-mo316208-q7-native-search
+  cancel-in-progress: false
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        task: [pure90, pure94, longQ]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact research request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/native-search-0208
+      - name: Verify sources and live ownership
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/native-search-0208
+        run: python3 guarded_search.py --task ${{ matrix.task }} --check-only
+      - name: Install exact-search solver
+        if: matrix.task != 'longQ'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y cadical
+          cadical --version
+      - name: Install constraint solver
+        if: matrix.task == 'longQ'
+        run: python3 -m pip install --user ortools==9.15.6755
+      - name: Search exact Q7 upper cap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/native-search-0208
+        run: python3 -u guarded_search.py --task ${{ matrix.task }}
+      - name: Preserve exact search results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w09-q7-${{ matrix.task }}-${{ github.run_id }}
+          path: research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/native-search-0208/results/
+          if-no-files-found: warn
+          retention-days: 30
