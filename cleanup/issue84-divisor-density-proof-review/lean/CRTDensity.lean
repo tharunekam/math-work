@@ -76,10 +76,9 @@ theorem tendsto_freq_inter {P Q : ℕ → Prop} {m n : ℕ}
     simp only [ZMod.val_natCast, hp.map_mod_nat, hq.map_mod_nat]
   have hd : cellDensity (m*n) R =
       A071324.Density.periodMean P m * A071324.Density.periodMean Q n := by
-    change cellDensity (m*n) (fun x =>
-      (fun y : ZMod m => P y.val) (ZMod.chineseRemainder hc x).1 ∧
-      (fun y : ZMod n => Q y.val) (ZMod.chineseRemainder hc x).2) = _
-    rw [cellDensity_mul hc, cellDensity_lift hp, cellDensity_lift hq]
+    exact (cellDensity_mul hc (fun y : ZMod m => P y.val)
+      (fun y : ZMod n => Q y.val)).trans
+      (congrArg₂ (fun x y : ℝ => x * y) (cellDensity_lift hp) (cellDensity_lift hq))
   have h := tendsto_freq_cast (m*n) (Nat.mul_pos hm hn) R
   simpa only [he, hd] using h
 

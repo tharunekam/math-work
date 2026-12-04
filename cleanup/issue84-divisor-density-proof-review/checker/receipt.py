@@ -56,7 +56,7 @@ for entry in manifest['modules']:
 audit = diagnostics('audit')
 axioms = {}
 for declaration in manifest['declarations']:
-    matches = [m for m in audit if m.get('fileName','').endswith('DivisorDensityAudit.lean') and m.get('pos',{}).get('line')==lines[declaration] and m.get('severity')=='information']
+    matches = [m for m in audit if Path(m.get('fileName','')).name == 'DivisorDensityAudit.lean' and m.get('pos',{}).get('line')==lines[declaration] and m.get('severity')=='information']
     if len(matches) != 1:
         problems.append('Missing or duplicate axiom report: ' + declaration)
         continue
@@ -65,7 +65,11 @@ for declaration in manifest['declarations']:
     if not match and not no_axioms:
         problems.append('Malformed axiom report: ' + declaration)
         continue
-    used = [] if no_axioms else sorted(x.strip() for x in match.group(1).split(',') if x.strip())
+    used = [] if no_axioms else [x.strip() for x in match.group(1).split(',')]
+    if not no_axioms and (not all(re.fullmatch(r'[A-Za-z][A-Za-z0-9_.]*', x) for x in used) or len(used) != len(set(used))):
+        problems.append('Malformed axiom list: ' + declaration)
+        continue
+    used = sorted(used)
     axioms[declaration] = used
     if not set(used) <= allowed:
         problems.append('Disallowed transitive axiom: ' + declaration)
