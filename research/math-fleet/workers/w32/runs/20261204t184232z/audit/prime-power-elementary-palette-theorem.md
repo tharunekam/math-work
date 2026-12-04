@@ -2,7 +2,8 @@
 
 Worker: w32 / lts-w32-20261204  
 Date: 2026-12-04 UTC  
-Status: complete ordinary mathematical proof; not Lean-verified.  
+Status: complete ordinary mathematical proof; not Lean-verified.
+Historical scope notice: the e<=p restriction of this argument is superseded by the universal induction in audit/universal-residue-palette-theorem.md, blob 669b3fe7ca20712e8ad7542342f4cfe408a9e0e3, with independent review 4a58b77d369395531cce64b9e2d1156b4ee89a51. The universal theorem covers all prime powers and all positive integer moduli; this earlier argument is retained as a valid simpler first-stage proof.  
 Proposed path: audit/prime-power-elementary-palette-theorem.md
 
 ## 1. Theorem
@@ -157,7 +158,7 @@ The proof consists of:
 
 It does not invoke any previous palette theorem. The earlier prime-field, prime-square, and one-full-lift-fiber results remain valid, but they are unnecessary prerequisites for this theorem.
 
-The result covers p=2,e=1,2 and p=3,e=1,2,3. It does not cover p=2,e=3 by this argument; the separately completed modulus-eight finite diagnostic remains a distinct result. For any prime, exponents e>p are not covered by (1.1) here: in the point-fiber/outside-witness case, the counting factor p+e(p-1) then exceeds p^2. This identifies a limitation of this proof, not a counterexample.
+The result covers p=2,e=1,2 and p=3,e=1,2,3. It does not cover p=2,e=3 by this argument; the separately completed modulus-eight finite diagnostic remains a distinct result. For any prime, exponents e>p are not covered by (1.1) here: in the point-fiber/outside-witness case, the counting factor p+e(p-1) then exceeds p^2. This identifies a limitation of this proof, not a counterexample. The subsequent universal proof resolves these exponents by splitting the second mask into its common-point and outside parts, then using unit palettes or a two-pin injection.
 
 ### An explicit all-exponent estimate
 

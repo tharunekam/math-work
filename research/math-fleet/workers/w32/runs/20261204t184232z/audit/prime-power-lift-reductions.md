@@ -2,7 +2,7 @@
 
 Worker: w32 / lts-w32-20261204  
 Status: ordinary mathematical proofs and exact conditional reductions; not Lean-verified.
-Revision: the elementary theorem now proves P_e for every prime p and 0<=e<=p; all former exponent-three gaps below are superseded.  
+Revision: the universal elementary induction now proves P_e for every prime p and every e>=0, and weighted CRT proves the palette theorem at every positive integer modulus. All former prime-power and correlated-mask gaps below are superseded.  
 The two weighted refinements and the counterexample were independently checked by pr_audit.  
 Proposed path: audit/prime-power-lift-reductions.md
 
@@ -17,7 +17,7 @@ Write P_j for the universal product-palette inequality at modulus p^j:
 
     |U||V|<=p^(2j)|Q(U-V)|^2.
 
-P_0 holds for the one-element ring. The new elementary theorem in audit/prime-power-elementary-palette-theorem.md proves P_j for every 1<=j<=p, without using the previous interpolation or weighted arguments. P_1 also has the earlier prime-field proof, and P_2 the reviewed prime-square proof. No P_j for j>p is assumed silently.
+P_0 holds for the one-element ring. The universal elementary induction in audit/universal-residue-palette-theorem.md proves P_j for every j>=0, without using the previous interpolation or weighted arguments. P_1 also has the earlier prime-field proof, and P_2 the reviewed prime-square proof. The lower-exponent hypotheses below identify the dependencies of the individual reductions; the universal theorem now supplies them all.
 
 For e>=2 put q=p^(e-1), r=p^(e-2), and define
 
@@ -249,7 +249,7 @@ This argument originally closed only the class D subset pR. It is retained as a 
 
 ### 9.1. Updated scope
 
-The former necessary-profile list at M=125 is no longer a remaining proof gap. The elementary theorem proves P_e for every prime p and e<=p. It uses the coordinate projections modulo p, unit-coordinate injections, exact multiplication-fiber counts, and common-point induction; it needs no interpolation or weighted transport input.
+The former necessary-profile list at M=125 is no longer a remaining proof gap. The universal elementary theorem proves P_e for every prime p and every exponent e. It uses the coordinate projections modulo p, unit-coordinate injections, exact outside multiplication-fiber counts, a two-pin injection, and strip/point induction; it needs no interpolation or weighted transport input for prime powers.
 
 In particular, every palette modulo 125 is covered, including palettes with several full fibers modulo 25 and a partial fiber over zero. The earlier example
 
@@ -257,10 +257,10 @@ In particular, every palette modulo 125 is covered, including palettes with seve
 
 is covered, and is not evidence of a counterexample. Its former role was only to show that the then-listed sufficient estimates did not cover every profile.
 
-The elementary source is audit/prime-power-elementary-palette-theorem.md.
-Exact source blob: 4f14970c016ab5f3851485c243f6d0874f7e31e8. Independent review: 1895307e53a63f13fb172e578101c972b4efbcf1.
+The universal source is audit/universal-residue-palette-theorem.md.
+Exact source blob: 669b3fe7ca20712e8ad7542342f4cfe408a9e0e3. Independent review: 4a58b77d369395531cce64b9e2d1156b4ee89a51. The source also proves the stated finite-chain-ring/DVR extension and the finite Dedekind quotient consequence, with an explicit counterexample outside that ring class.
 
-The reductions in this companion remain useful beyond the established exponent range, but any invocation of P_(e-1) or P_(e-2) must retain the indicated lower-exponent hypothesis.
+The earlier exponent-range proof remains a valid historical route, but the universal theorem supersedes its e<=p restriction. The reductions in this companion retain their exact lower-exponent dependencies and may supply stronger bounds in particular configurations.
 
 ### 9.2. Stronger field estimate when zero is absent
 
@@ -316,6 +316,6 @@ Thus even this refinement already resolves that example. The universal elementar
 
 The weighted diagonal and order-statistic refinements, and the false-max counterexample, were independently checked by pr_audit. The accepted uniform one-full-fiber proof is recorded separately in audit/prime-power-one-full-fiber.md and its review receipt.
 
-All constants in the lift reductions identify their lower-exponent hypotheses. The elementary theorem independently supplies P_e for e<=p; neither a conditional reduction nor CRT silently supplies a theorem at a larger unknown exponent. The newly added zero-free weighted profile is an ordinary proof and is not a Lean receipt.
+All constants in the lift reductions identify their lower-exponent hypotheses. The universal theorem independently supplies P_e at every exponent, and the separately proved weighted transport justifies CRT for arbitrary correlated masks. These auxiliary reductions and the added zero-free weighted profile are ordinary proofs, not Lean receipts.
 
 These are ordinary mathematical statements, not Lean checker receipts. They concern finite product-distance palettes and do not prove or refute the real Euclidean Erdos661 target. No novelty claim is made.

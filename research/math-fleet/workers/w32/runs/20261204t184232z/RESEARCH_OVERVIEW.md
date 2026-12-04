@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated:2026-12-04T20:20:17Z.
+Updated:2026-12-04T20:27:58Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -20,26 +20,25 @@ The authoritative clean receipt currently covers80 declarations at source commit
 - Literal Elekes blocks: exact cardinalities m*s^2 and a linear-in-m*n cross-distance obstruction against their translates.
 - Positive rational crossed grids at an irrational scale: exact sizes, disjointness, and at least max(|X|^2,|Y|^2)>=|X||Y| cross distances.
 
-The current106-declaration source at c7d918c837036e6f8f242eff22b802ac6d0b8572 is undergoing a fresh check. Its26 additional declarations include a four-point theorem for nonzero levels of nonarithmetic rational binary forms and the canonical Euclidean Gram-cloud bridge. They must not be treated as verified until a clean receipt is archived. Run10's rejected candidate and diagnostics are preserved separately.
+The current106-declaration source at41dafa2e0ace1293a8d4ccbea763099b9066d859 is undergoing a fresh check after the last product-projection substitution was replaced with equality transport. Its26 additional declarations include a four-point theorem for nonzero levels of nonarithmetic rational binary forms and the canonical Euclidean Gram-cloud bridge. They must not be treated as verified until a clean receipt is archived. Run10's rejected candidate and diagnostics are preserved separately.
 
 ## Complete ordinary mathematical proofs, not Lean receipts
 
 ### Arithmetic palette results
 
-[prime-power-elementary-palette-theorem.md](audit/prime-power-elementary-palette-theorem.md) is the main current local result. For every prime p and exponent0<=e<=p, arbitrary A,B in(Z/p^e)^2 satisfy
-  |A||B| <= p^(2e) |{(a.x-b.x)(a.y-b.y)}|^2.
-Its elementary proof classifies coordinate projections, uses unit-coordinate injections and the exact largest multiplication fiber, and reduces a common point fiber by two exponents. It does not depend on the earlier Fourier or Cauchy-Davenport arguments.
-Independent review:[elementary-prime-power-independent-review.md](audit/elementary-prime-power-independent-review.md).
+[universal-residue-palette-theorem.md](audit/universal-residue-palette-theorem.md) is the main current local result. For EVERY positive integer M, arbitrary A,B in(Z/M)^2 satisfy
+  |A||B| <= M^2 |{(a.x-b.x)(a.y-b.y)}|^2.
+Independent review:[universal-dvr-palette-independent-review.md](audit/universal-dvr-palette-independent-review.md).
 
-For all exponents e, the same proof gives coefficient
-  C(p,e)=max(1,[p+e(p-1)]/p^2)
-on the right. This is weaker than constant1 when e>p; the remaining exponent range is not settled.
+The prime-power proof is elementary: coordinate projections reduce to one point-fiber mask; separate internal and outside contributions handle unit-valued palettes, while two opposite-axis pins or a common strip handle nonunit-only palettes. Every exponent is covered. There is no remaining higher-prime-power or correlated-CRT gap.
 
-[weighted-palette-transport-crt.md](audit/weighted-palette-transport-crt.md) proves exact set-to-weight transport and arbitrary-correlated CRT tensorization. Consequently the sharp modular product inequality holds for products of local factors with e_p<=p. No independence of point masks or palettes is assumed.
+[weighted-palette-transport-crt.md](audit/weighted-palette-transport-crt.md) proves exact set-to-weight transport and arbitrary-correlated CRT tensorization. The same local proof applies to finite chain rings and DVR quotients, and CRT extends it to finite-index Dedekind quotients. A recorded square-zero non-chain local ring counterexample shows why that ring hypothesis is necessary.
 
-Together with [two-adic-norm-weights.md](audit/two-adic-norm-weights.md), the mixed distinct-sum-of-two-squares residue envelope permits split prime exponents up to their prime, arbitrary inert prime powers, and arbitrary powers of2. The modulus is fixed in each arithmetic asymptotic. This bounds a residue-counting envelope, not actual Euclidean cross distances.
+[universal-mixed-residue-envelope.md](audit/universal-mixed-residue-envelope.md) combines the now-unrestricted split component with all inert and2-adic norm weights. For every FIXED integer modulus M and actual squared-norm paletteD,
+  sqrt(|A||B|) <= M^2 Omega_M(D).
+This bounds the residue envelope and has no growing-modulus error estimate. It does not lower-bound actual Euclidean cross distances.
 
-Earlier prime-square, one-full-fiber and cube proofs remain valid historical routes. All former modulus125 profile gaps are superseded. [prime-power-lift-reductions.md](audit/prime-power-lift-reductions.md) retains the valid weighted refinements and the explicit false diagonal-max counterexample37>36.
+Earlier exponent<=prime, prime-square, one-full-fiber, cube, and all-exponent-defect arguments remain historical. All their stated local gaps are superseded. [prime-power-lift-reductions.md](audit/prime-power-lift-reductions.md) preserves the valid weighted refinements and the explicit false diagonal-max counterexample37>36.
 
 ### Actual finite-distance obstructions
 
@@ -61,7 +60,7 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
-2. The exact modular constant beyond e>p. The current elementary proof identifies its only loss in a point-fiber mask with an outside witness; an explicit all-exponent bound is available.
+2. Formalize the now-complete universal modular theorem: generic two-pin injection, unit-slice counts, projection reduction, and exponent descent. The ordinary proof is complete; the Lean proof is still in progress.
 3. Complete the pending106-declaration Lean check and archive the exact receipt. Maintain the distinction between verified helper statements and the unresolved root.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 

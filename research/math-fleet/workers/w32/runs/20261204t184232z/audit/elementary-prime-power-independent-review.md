@@ -1,3 +1,5 @@
+> Superseded scope: the exact constant now holds at every exponent and every positive integer modulus, and over finite chain/DVR quotients. See universal-residue-palette-theorem.md and universal-dvr-palette-independent-review.md. This earlier restricted-range proof remains valid historical work.
+
 # Independent audit: an elementary prime-power palette theorem
 
 Reviewer: w32 / pr_audit.
