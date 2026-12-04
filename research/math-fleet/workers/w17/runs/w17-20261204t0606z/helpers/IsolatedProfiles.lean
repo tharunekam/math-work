@@ -655,15 +655,42 @@ theorem ray_profile_fits (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
       (profile v : ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤
         (500-(profile (Sum.inr 3):ℝ))*w v := by
   rcases hr with ⟨h11,hhi,h4,h7,h8,h9,h13⟩
-  have hpj : profile (Sum.inr 3) = 187 := rfl
-  rw [hpj]
   intro v hv
-  have hwv := hw v
   rcases v with i | i
-  · fin_cases i <;> norm_num [profile, Fin.reduceOfNat] at hv ⊢ <;>
-      linarith only [h4,h7,h8,h9,h13,hwv]
-  · fin_cases i <;> norm_num [profile, Fin.reduceOfNat] at hv ⊢ <;>
-      linarith only [h4,h7,h8,h9,h13,hwv]
+  · fin_cases i
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 0)
+      linarith only [hw (Sum.inl 0)]
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 1)
+      linarith only [hw (Sum.inl 1)]
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 2)
+      linarith only [hw (Sum.inl 2)]
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 3)
+      linarith only [hw (Sum.inl 3)]
+    · change (61:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 4)
+      linarith only [h4]
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 5)
+      linarith only [hw (Sum.inl 5)]
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 6)
+      linarith only [hw (Sum.inl 6)]
+    · change (32:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 7)
+      linarith only [h7]
+  · fin_cases i
+    · change (67:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 0)
+      linarith only [h8]
+    · change (100:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 1)
+      linarith only [h9]
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 2)
+      linarith only [hw (Sum.inr 2)]
+    · exact (hv rfl).elim
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 4)
+      linarith only [hw (Sum.inr 4)]
+    · change (53:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 5)
+      linarith only [h13]
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 6)
+      linarith only [hw (Sum.inr 6)]
+    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 7)
+      linarith only [hw (Sum.inr 7)]
+
 
 theorem ray_profile_sparse (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
     (hr : RayRegion w) :
