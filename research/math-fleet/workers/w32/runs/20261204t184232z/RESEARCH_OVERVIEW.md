@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:35:35Z.
+Updated: 2026-12-04T23:37:07Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -194,6 +194,10 @@ The proof in [the two-mesh note](audit/dense-independent-varying-lattices.md) re
 Two disjoint 64-point integer masks have exactly 28 cross distances by exact enumeration of all 4,096 pairs. The squared spectrum ends at 149. Coordinates are in `research/compact64-28.json`; `Fleet661.minimalCrossDistances_64_le_28` is submitted to the research checker. The existing 273-declaration receipt remains authoritative until there is a clean new one.
 
 A separate balanced [256-point witness](research/compact256-100.json) has exactly 100 distances, as independently recomputed from 65,536 pairs. Its maximum squared distance is 641; among represented odd integers below that maximum the omissions are 613, 617 and 637. This witness has not been checked by Lean.
+
+## Sparse progressions without a common lattice
+
+If one color of size n is covered by at most n^(1/2−ε) finite arithmetic progressions of polynomial index length, an arbitrary second n-point color has some pin with Ω(n) distances to the first. Steps, orientations, holes and origins are independent; for parallel supporting lines this holds at every pin. See [the argument](audit/sparse-line-progression-pins.md) and [independent proof, including repeated supporting lines](audit/sparse-line-progression-pins-review.md). Separate [exact digit-role-swap computations](audit/gaussian-two-digit-balance-search.json) show that the large cross term creates many new distances in the sampled balanced Gaussian configurations with real quadratic radix. Neither result is a formal root proof.
 
 ## Remaining research paths
 
