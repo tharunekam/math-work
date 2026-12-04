@@ -1,0 +1,5 @@
+# Exact Gold family count milestone
+
+The fixed two-bit orbit proof and the orbit-family count now pass: run47296874802 compiled all30 declarations with clean output and the full permitted-only axiom audit. Root checked the raw result; the union of reports from three passing packets has97 unique declarations. For even n≥6, the family indexed by gcd(n,k)=2 has exactly φ(n/2)/2 distinct Frobenius orbits; its indices k and n−k give the only repeated orbit. The count theorem by itself does not assert all such exponents are permutations in every even dimension.
+
+Packet10 checks the Bracken–Leander derivative upper bound separately. An additional small draft BrackenExact reduces the lower bound for odd k to GF(16): the exponent modulo15 is7 or13, both known Frobenius rotations of the inverse exponent14. The finite-field inclusion stage and the upper bound still require their own kernel receipts before claiming the exact result. An inverse-residue orbit-involution draft is archived for the next arithmetic pass. No upstream root solution is claimed.
