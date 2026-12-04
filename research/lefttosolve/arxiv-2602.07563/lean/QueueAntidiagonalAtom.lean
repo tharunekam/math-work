@@ -62,7 +62,7 @@ private theorem hockey (nu i : ℕ) :
     (∑ r ∈ Finset.range (i+1), nu.multichoose r) = (nu+1).multichoose i := by
   induction i with
   | zero => simp
-  | succ i => rw [Finset.sum_range_succ,ih,Nat.multichoose_succ_succ,Nat.add_comm]
+  | succ i ih => rw [Finset.sum_range_succ,ih,Nat.multichoose_succ_succ,Nat.add_comm]
 
 private theorem collect_empty (xs : ℕ → List Atom) (n : ℕ) :
     emptyMass (collect xs n) = ∑ r ∈ Finset.range n, emptyMass (xs r) := by
