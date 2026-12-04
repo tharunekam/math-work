@@ -1,0 +1,111 @@
+{
+  "gates": {
+    "well_formed_compile_ledger": true,
+    "receipt_scope_is_conditional_helpers": true,
+    "no_official_or_full_target_claim": true,
+    "receipt_reports_success": false,
+    "run_and_job_success": false,
+    "finalizer_exit_zero": false,
+    "helper_exit_zero": false,
+    "exact_request_revision": true,
+    "exact_pins": true,
+    "exact_source_hashes": true,
+    "exact_source_commit": true,
+    "exact_module_count": true,
+    "exact_theorem_count": true,
+    "all_expected_axiom_reports": false,
+    "only_allowed_axioms": true,
+    "no_missing_duplicate_or_bad_reports": false,
+    "kernel_pins_and_axioms_reported_success": false,
+    "exact_compile_order": true,
+    "all_module_receipts_success": false,
+    "audit_compiled": false,
+    "runtime_pins_and_sources_verified": true,
+    "mathlib_pin_verified": true,
+    "exact_request_bytes": true
+  },
+  "passed": false,
+  "failed_gates": [
+    "receipt_reports_success",
+    "run_and_job_success",
+    "finalizer_exit_zero",
+    "helper_exit_zero",
+    "all_expected_axiom_reports",
+    "no_missing_duplicate_or_bad_reports",
+    "kernel_pins_and_axioms_reported_success",
+    "all_module_receipts_success",
+    "audit_compiled"
+  ],
+  "observed_compiled_modules": [
+    "Geometry35",
+    "PhysicalSymmetry35Review",
+    "PatternPrefixJReview"
+  ],
+  "module_failures": [
+    {
+      "module": "PatternPrefixIReview",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47284851292-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/PatternPrefixIReview.olean",
+        "/packet/derived/PatternPrefixIReview.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 116.50797241399997,
+      "exit_code": -9,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "d9f32242a337c2bfdc36ffe5f409e7358fe3e8964aeb6567c6daf9a29e151518",
+      "compiler_errors": [],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 7235\noom 66\noom_kill 1\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "PhysicalSymmetry35Review"
+      ]
+    }
+  ],
+  "axiom_reports": 64,
+  "kind": "hosted_conditional_helper_receipt_recovery",
+  "commit": "c071ff6432afb9c87ad57b02fed38ec996c631ae",
+  "run_id": 47284851292,
+  "job_id": 144878936372,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47284851292",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47284851292/job/144878936372",
+  "receipt_bytes": 23358,
+  "receipt_sha256": "4449a68568b0113068d2d3ea78e735b597d8251045335ca3c99443644d9d2a76",
+  "input_sha256": {
+    "logs": "1a0ed635ad5c0908c300817821f54fcef6c5d6e3863beee37e05ffea881505d2",
+    "request": "55cd4c6b68a540b5f169a7f74fad932d59afdafef77551909b96e18dd2d16cc8",
+    "run": "6ecda107ca796c70db4eadd62b524aa27cf3e45e6346eca04deb300a71284458",
+    "job": "69409a6f73e224d5ee3e1ffbba3f460364d4e191aff11a9a2c9fab90f4b02d95",
+    "identity": "0004712b028096be6d8f71d5307fd965bbf4fe57b7813d0f36c7bc1293dda365"
+  },
+  "finalizer_exit": 1,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "expected_identity": {
+    "repository": "tharunekam/math-work",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "workflow_path": ".github/workflows/c3333-pattern-prefix.yml",
+    "workflow_name": "C3333 Pattern prefix diagnostics",
+    "job_name": "helpers",
+    "run_id": 47284851292,
+    "job_id": 144878936372,
+    "run_attempt": 1,
+    "audit_module": "A214294IndependentHelperAudit"
+  },
+  "job_step_summary_complete": true,
+  "job_step_summary_used_as_acceptance_evidence": false,
+  "acceptance_evidence": "Exact timestamped receipt bytes, pinned request, compile and axiom ledger, and completed run/job identity; partial job step summaries are recorded separately."
+}
