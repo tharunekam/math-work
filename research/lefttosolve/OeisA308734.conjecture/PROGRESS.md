@@ -14,9 +14,11 @@ The claim is w25 / completion-support-3dc47d81-20261204, shared generation1. Exa
 
 ## Formal verification
 
-At the exact pinned Lean4.33.1 / Formal Conjectures / Mathlib versions, run47285493786 compiled and audited all four FourAdic declarations, all three WitnessCheck declarations, and prime_square_norm_lift. Every axiom report contained only the allowed standard axioms (witness_iff uses only propext). The complete raw checker logs and frozen source hashes are preserved. These are eight genuine checked auxiliary declarations.
+Run47286518860 at checked commit22da630edb0ad5e49fe3517693910bca8e52da91 passed all four modules and all ten named declaration audits against the exact pinned Lean4.33.1 / Formal Conjectures / Mathlib environment. Every module stdout/stderr log is empty. All axioms are within propext, Classical.choice, Quot.sound; witness_iff uses only propext. Receipt SHA256: faf64d5017ac7b7cf1aaf1c2aba33ae113f72da88c6635e958b3d88e0775c426.
 
-OffsetBarrier.lean reached a single remaining elaboration error: the CRT modulus needs explicit positivity instead of the positivity tactic. The next run replaces it with Nat.mul_pos hM (pow_pos hp.pos 2) and rechecks all10 declarations. No complete four-module success receipt is asserted yet. The full target itself remains unproved.
+The quantified CRT theorem is now fully checked: for every B there is an actual represented n>B, n≡7(mod8), with no two-square residual for any offset s≤B; consequently every Sun representation requires its restricted-square sum to exceed B. FourAdic supplies four descent/boundary theorems, WitnessCheck supplies three finite-certificate theorems, and PrimeSquareLift supplies the local lemma.
+
+The root independently reviewed the exact sources and matched raw receipt, all hashes, all ten actual axiom reports, and the downloaded artifact. The source author's separate replay is explicitly labeled. Raw logs, original artifact text files, exact checker script and invocation, and both reviews are archived in verification/. These are auxiliary proofs; official_checked and full_problem_solved remain false and there is no upstream submission for the root.
 
 ## Current pointwise approaches
 
