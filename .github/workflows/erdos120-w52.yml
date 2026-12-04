@@ -46,13 +46,37 @@ jobs:
           mkdir -p "$module_dir"
           lake env lean -o "$module_dir/120.olean" FormalConjectures/ErdosProblems/120.lean
           srcdir=../evidence/research/math-fleet/workers/w52/erdos120
-          for name in PhaseStrips PhaseNesting SampledPhaseNesting FiniteSlopeTranslations OctaveGluing OctavePeriodization; do
-            lake env lean -DwarningAsError=true -R "$srcdir" -o ".lake/build/lib/lean/$name.olean" "$srcdir/$name.lean"
-          done
-          failed=0
-          for source in ../evidence/research/math-fleet/workers/w52/erdos120/*.lean; do
-            echo "$source"
-            sha256sum "$source"
-            lake env lean -DwarningAsError=true "$source" || failed=1
-          done
-          exit "$failed"
+          python3 - "$srcdir" <<'PYTHON'
+          import graphlib
+          import hashlib
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1]).resolve()
+          modules = {path.stem: path for path in root.glob("*.lean")}
+          imports = re.compile(r"^\s*(?:(?:public|meta)\s+)*import\s+([\w.]+)", re.MULTILINE)
+          dependencies = {
+              name: set(imports.findall(path.read_text())) & modules.keys()
+              for name, path in modules.items()
+          }
+          for name in graphlib.TopologicalSorter(dependencies).static_order():
+              source = modules[name]
+              output = Path(".lake/build/lib/lean") / (name + ".olean")
+              command = ["lake", "env", "lean", "-DwarningAsError=true", "-R", str(root),
+                         "-o", str(output), str(source)]
+              print(source.name, hashlib.sha256(source.read_bytes()).hexdigest(), flush=True)
+              print(" ".join(command), flush=True)
+              result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                      text=True)
+              print(result.stdout, end="", flush=True)
+              if result.returncode:
+                  sys.exit(result.returncode)
+              audits = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", result.stdout)
+              allowed = {"propext", "Classical.choice", "Quot.sound"}
+              for audit in audits:
+                  extra = {item.strip() for item in audit.split(",") if item.strip()} - allowed
+                  if extra:
+                      sys.exit(f"{name} depends on additional axioms: {sorted(extra)}")
+          PYTHON

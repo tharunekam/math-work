@@ -163,9 +163,81 @@ theorem bounded_avoidance_iff_finite_rational_octave_blockers
       compact_witness_of_arbitrarily_cheap_periodic_octaves hcheap zero_lt_one le_rfl
     exact ⟨E, hE.isClosed.measurableSet, hpos, hav⟩
 
+
+/-- Compactness of one period of translations and of the octave makes a finite pattern
+sufficient for an open periodic mask that hits the original pattern. -/
+theorem finite_sources_of_periodic_octave_hits {A H : Set ℝ} (ho : IsOpen H) (hp : UnitPeriodic H)
+    (hh : ∀ s ∈ Icc (1 : ℝ) 2, ∀ b : ℝ, ∃ x ∈ A, s*x+b ∈ H) :
+    ∃ F : Finset ℝ, (F : Set ℝ) ⊆ A ∧
+      ∀ s ∈ Icc (1 : ℝ) 2, ∀ b : ℝ, ∃ x ∈ F, s*x+b ∈ H := by
+  let P := Icc (1 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1
+  have hP : IsCompact P := isCompact_Icc.prod isCompact_Icc
+  obtain ⟨F, D, hFA, hDH, hhit⟩ := finite_rational_subblocker ho hP
+    (fun p h => hh p.1 h.1 p.2)
+  refine ⟨F, hFA, ?_⟩
+  intro s hs b
+  have hfb : Int.fract b ∈ Icc (0 : ℝ) 1 := ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩
+  obtain ⟨x, hx, h⟩ := hhit (s, Int.fract b) ⟨hs,hfb⟩
+  refine ⟨x, hx, ?_⟩
+  have heq : s*x+Int.fract b + (⌊b⌋ : ℝ) = s*x+b := by rw [Int.fract]; ring
+  rw [← heq]
+  exact hp _ (hDH h) ⌊b⌋
+
+/-- For a bounded sequence, a single finite prefix must certify every real translation
+and every slope in the octave at each requested budget. -/
+theorem bounded_range_avoidance_iff_finite_prefix_octave_blockers (u : ℕ → ℝ)
+    (hu : Bornology.IsBounded (range u)) :
+    (∃ E : Set ℝ, MeasurableSet E ∧ 0 < volume E ∧
+      ∀ s b : ℝ, s ≠ 0 → ¬ (fun x => s*x+b) '' range u ⊆ E) ↔
+    ∀ η : ℝ≥0, 0 < η → ∃ (N : ℕ) (D : Finset (ℚ × ℚ)),
+      volume (Icc 0 1 ∩ periodization (rationalHoles D)) < η ∧
+      ∀ s ∈ Icc (1 : ℝ) 2, ∀ b : ℝ, ∃ n < N, s*u n+b ∈ periodization (rationalHoles D) := by
+  classical
+  rw [bounded_avoidance_iff_finite_rational_octave_blockers hu]
+  constructor
+  · intro h η hη
+    obtain ⟨D, hcost, hh⟩ := h η hη
+    obtain ⟨F, hFA, hh⟩ := finite_sources_of_periodic_octave_hits
+      (periodization_open (rationalHoles_open D))
+      (fun _ hx k => periodization_invariant _ hx k) hh
+    have hfind (x : F) : ∃ n, u n = x := hFA x.2
+    choose f hf using hfind
+    refine ⟨Finset.univ.sup f + 1, D, hcost, ?_⟩
+    intro s hs b
+    obtain ⟨x, hx, hpt⟩ := hh s hs b
+    let i : F := ⟨x, hx⟩
+    exact ⟨f i, Nat.lt_succ_of_le (Finset.le_sup (s := Finset.univ) (Finset.mem_univ i)),
+      by simpa [hf i, i] using hpt⟩
+  · intro h η hη
+    obtain ⟨N, D, hcost, hh⟩ := h η hη
+    refine ⟨D, hcost, ?_⟩
+    intro s hs b
+    obtain ⟨n, _, hh⟩ := hh s hs b
+    exact ⟨u n, mem_range_self _, hh⟩
+
+/-- Every nonconstant affine image of an unbounded pattern leaves the unit interval. -/
+theorem unbounded_avoids_unit {A : Set ℝ} (hA : ¬ Bornology.IsBounded A) (s b : ℝ) (hs : s ≠ 0) :
+    ¬ (fun x => s*x+b) '' A ⊆ Icc (0 : ℝ) 1 := by
+  intro h
+  apply hA
+  refine isBounded_iff_forall_norm_le.mpr ⟨(1 + |b|) / |s|, ?_⟩
+  intro x hx
+  obtain ⟨hl, hu⟩ := h ⟨x, hx, rfl⟩
+  change 0 ≤ s*x+b at hl
+  change s*x+b ≤ 1 at hu
+  change |x| ≤ _
+  apply (le_div_iff₀ (abs_pos.mpr hs)).mpr
+  calc
+    |x| * |s| = |s*x+b-b| := by rw [add_sub_cancel_right, abs_mul, mul_comm]
+    _ ≤ |s*x+b| + |b| := by simpa only [sub_eq_add_neg, abs_neg] using abs_add_le (s*x+b) (-b)
+    _ ≤ 1 + |b| := by rw [abs_of_nonneg hl]; exact add_le_add_left hu _
+
 end Erdos120.OctaveGluing
 #print axioms Erdos120.OctaveGluing.density_amplification
 #print axioms Erdos120.OctaveGluing.cheap_bounded_parameter_holes
 
 #print axioms Erdos120.OctaveGluing.finite_rational_subblocker
 #print axioms Erdos120.OctaveGluing.bounded_avoidance_iff_finite_rational_octave_blockers
+
+#print axioms Erdos120.OctaveGluing.bounded_range_avoidance_iff_finite_prefix_octave_blockers
+#print axioms Erdos120.OctaveGluing.unbounded_avoids_unit
