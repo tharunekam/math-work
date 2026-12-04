@@ -1,0 +1,28 @@
+name: JSP-000801 fenced planner receipt
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-planner-20261204t1050z]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run canonical planner against immutable registry snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801-plan
+          cd /tmp/jsp801-plan
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin 0bd0eb42d31a1607e95c7f5a5a660554bd2b0700
+          git show FETCH_HEAD:tools/agent_claims.py > /tmp/agent_claims.py
+          git fetch --depth=1 --no-tags origin agent-operations
+          head=$(git rev-parse FETCH_HEAD)
+          path=research/agent-operations/CONTROL.json
+          blob=$(git rev-parse "$head:$path")
+          git show "$head:$path" > /tmp/CONTROL.json
+          python3 -c 'import json,datetime as d; print(json.dumps(dict(op="claim",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t1050z",now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
+          cat /tmp/action.json
+          python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
+          python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); p.pop("content",None); print(json.dumps(p,sort_keys=True))'
