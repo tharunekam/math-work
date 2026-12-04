@@ -115,7 +115,7 @@ def build_cells():
   cell("group_bank",k,rr)
  return cells,inds
 
-def run(max_nodes=600,max_seconds=45):
+def run(max_nodes=30000,max_seconds=45,resume=None):
  import numpy as np
  cells,inds=build_cells()
  MAX=[S for S in inds if all(S>>i&1 or S&N[i] for i in V)]
@@ -136,7 +136,19 @@ def run(max_nodes=600,max_seconds=45):
   starts.append(len(flat));lens.append(len(c["rows"]))
   for a,b in c["rows"]:flat.append(a);bounds.append(b);norms.append(max(F(1),sum(abs(x) for x in a)))
  AA=np.array(flat,float);BB=np.array(bounds,float);NN=np.array(norms,float)
- used={};chosen=[];tree=[];queue=[{"path":[],"parent":None}];unresolved=[];events=[];closed=0;start=time.monotonic()
+ used={};chosen=[];tree=[];queue=[{"path":[],"parent":None}];unresolved=[];events=[];closed=0;prior_elapsed=0
+ if resume is not None:
+  deser=lambda r:([F(x) for x in r["coefficients"]],F(r["bound"]))
+  assert [deser(r) for r in resume["base"]]==base
+  assert [deser(r) for r in resume["equalities"]]==eq
+  assert not resume["unresolved"] and not resume["events"]
+  lookup={(c["kind"],c["source_index"]):i for i,c in enumerate(cells)}
+  for c in resume["cells"]:
+   hi=lookup[c["kind"],c["source_index"]]
+   assert [deser(r) for r in c["rows"]]==cells[hi]["rows"]
+   used[hi]=len(chosen);chosen.append(cells[hi])
+  tree=resume["tree"];queue=resume["pending"];closed=resume["closed"];prior_elapsed=resume["elapsed_seconds"]
+ start=time.monotonic()
  print("HIGH_START="+json.dumps({"cells":len(cells),"rows":len(flat),"base_rows":len(base)}),flush=True)
  while queue and len(tree)<max_nodes and time.monotonic()-start<max_seconds:
   nd=queue.pop();path=nd["path"];rows=base[:]
@@ -169,7 +181,7 @@ def run(max_nodes=600,max_seconds=45):
   for fi in reversed(range(len(chosen[ci]["rows"]))):queue.append({"path":path+[[ci,fi]],"parent":ni})
  terminal="covered" if not queue and not unresolved and not events else ("uncovered" if events else ("node_limit" if len(tree)>=max_nodes else "wall_time_limit"))
  def serrow(r):return {"coefficients":list(map(str,r[0])),"bound":str(r[1])}
- result={"target_verified":False,"scope":"alpha in [7/20,2/5), max independent A37895; exact original linear assumptions only; all cells already have separate kernel-proved sufficient-region theorems","base":[{**serrow(r),"origin":o} for r,o in zip(base,origins)],"equalities":[serrow(r) for r in eq],"cells":[{**{k:v for k,v in c.items() if k!="rows"},"rows":[serrow(r) for r in c["rows"]]} for c in chosen],"tree":tree,"pending":queue,"unresolved":unresolved,"events":events,"terminal":terminal,"closed":closed,"elapsed_seconds":round(time.monotonic()-start,3)}
+ result={"target_verified":False,"scope":"alpha in [7/20,2/5), max independent A37895; exact original linear assumptions only; all cells already have separate kernel-proved sufficient-region theorems","base":[{**serrow(r),"origin":o} for r,o in zip(base,origins)],"equalities":[serrow(r) for r in eq],"cells":[{**{k:v for k,v in c.items() if k!="rows"},"rows":[serrow(r) for r in c["rows"]]} for c in chosen],"tree":tree,"pending":queue,"unresolved":unresolved,"events":events,"terminal":terminal,"closed":closed,"elapsed_seconds":round(prior_elapsed+time.monotonic()-start,3)}
  global LAST_RESULT
  LAST_RESULT=result
  print("HIGH_SUMMARY="+json.dumps({k:result[k] for k in ["terminal","closed","elapsed_seconds"]}|{"cells":len(chosen),"nodes":len(tree),"pending":len(queue),"unresolved":len(unresolved)}),flush=True)
@@ -178,7 +190,8 @@ if __name__=="__main__":
  settings=termios.tcgetattr(0)
  settings[3]&=~(termios.ECHO|termios.ICANON)
  termios.tcsetattr(0,termios.TCSANOW,settings)
- run()
+ resume=json.loads(gzip.decompress(base64.b64decode(sys.argv[1]))) if len(sys.argv)>1 else None
+ run(resume=resume)
  raw=json.dumps(LAST_RESULT,separators=(",",":")).encode()
  data=gzip.compress(raw,mtime=0)
  b64=base64.b64encode(data).decode()
