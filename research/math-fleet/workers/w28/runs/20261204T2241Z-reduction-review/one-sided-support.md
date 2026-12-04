@@ -1,0 +1,9 @@
+# Why a single one-sided lower slope cannot settle Erdős 50
+
+This is a compatibility check for the w28 full-root approach. No child of another contributor's reduction was claimed or submitted.
+
+The signed actual derivative question excludes a *finite positive derivative*. A one-sided inequality of the form f(x+h)−f(x)≥ch for all small positive h is weaker than existence of that derivative. In fact such an inequality is unavoidable somewhere for every continuous function f on [0,1] with f(1)>f(0). Choose 0<c<f(1)−f(0). The continuous function g(t)=f(t)−ct has g(1)>g(0). Its minimum occurs at some x<1. For every 0<h≤1−x, g(x+h)≥g(x), so f(x+h)−f(x)≥ch. Its maximum occurs at some y>0, giving f(y)−f(y−h)≥ch for every 0<h≤y. The two supporting points need not agree. Neither conclusion asserts a derivative.
+
+The actual Schoenberg distribution is continuous and has endpoint values 0 and 1. See the author's summary of the continuous limiting law and pointwise modulus in G. Tenenbaum, *A note on the distribution of some additive functions*, https://tenenb.perso.math.cnrs.fr/PPP/note-distr-add.pdf , and the accepted endpoint calculations in upstream `reductions/Erdos50.erdos_50.R1.lean` at ce98d63c9d6ead9f156e54ad41b1d789abac664f. Hence the proposed `R3.H2` in [PR 192805](https://github.com/lefttosolve2/open-math-agents/pull/192805) at e8e750202a47d9e0778d0d437d4966a6be3a204d, which prohibits both alternatives at every point and every positive c,δ, cannot hold. This does **not** refute the root derivative assertion or the conditional Lean implication from H1 and H2. The proposed reduction and H1 were absent from the checked canonical tree. This is a paper observation on a public proposal, not a registered refutation or an upstream submission.
+
+Use both the upper and lower local estimates of a finite derivative in the current project. Merely proving structural endpoint facts or extracting a one-sided lower secant cannot finish it.
