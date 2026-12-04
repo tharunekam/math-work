@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Finset.Prod
 
 open scoped BigOperators
 

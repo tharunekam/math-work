@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 open scoped BigOperators
 
@@ -109,7 +114,7 @@ theorem sum_centered_eq_zero [Nonempty ι] (a : ι → ℝ) :
     (∑ i, (a i - (∑ j, a j) / (Fintype.card ι : ℝ))) = 0 := by
   classical
   have hc : (Fintype.card ι : ℝ) ≠ 0 := by
-    exact_mod_cast Fintype.card_ne_zero
+    exact Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   field_simp
   <;> ring
