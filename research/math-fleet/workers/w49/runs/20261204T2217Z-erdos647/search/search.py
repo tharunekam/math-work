@@ -71,7 +71,7 @@ def run(root, lower, count, chunk, cutoff, A):
     t0 = (lower + A - 1) // A
     excluded_below = 1000000000000000000000000
     last = A*(t0+count-1)
-    assert last < excluded_below or A*t0 > excluded_below + 392979441335480
+    assert last < excluded_below or A*t0 >= excluded_below + 392979441335480
     ps = [p for p in small_primes(cutoff) if A % p]
     for k in SHIFTS:
         tau = sum(k%d==0 for d in range(1,k+1))
