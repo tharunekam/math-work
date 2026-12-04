@@ -1,0 +1,33 @@
+# Mixed line and unit-circle supports
+
+Independent review, 2026-12-04. These are ordinary mathematical deductions using external incidence theorems. The unrestricted planar conjecture remains open.
+
+## Contact branches
+
+Three distinct unit-circle supports already have the absolute balanced bound \(O(B^{12/7})\) for at most \(B\) points per support. Raz, Sharir and Solymosi give the duality explicitly in §2. A primal contact point determines a unit circle centered there in the pencil through the support center. Solymosi and Zahl give the improved bound for three distinct pencil centers in §1.1. The centers may be collinear and supports may touch. Assigning each primal point to one support keeps the three point sets disjoint. [Raz–Sharir–Solymosi](https://arxiv.org/abs/1407.6625) and [Solymosi–Zahl](https://arxiv.org/pdf/2211.13294).
+
+For the mixed or repeated cases, the fold argument in `line-support-bound.md` and the algebraic setup in `three-line-center-cover.md` extends with the following checks. Write \(c\) for the target-circle center, \(a\) for a unit support's center, \(T_a=(c-a)\cdot(c-a)\) and \(J\) for a quarter-turn. Away from the pole its two contacts are
+
+\[
+P_a^\pm=(a+c)/2\ \pm\ J(c-a)\sqrt{(4-T_a)/T_a}/2.
+\]
+
+* In complex isotropic coordinates \(T_a=(X-a^+)(Y-a^-)\). The irreducible quadratic \(4-T_a\) belongs to no other distinct support's radical divisor. It differs from every line offset and every circular pole. After eliminating circular square classes from any proposed dependence, the outermost offset in a parallel class proves independence of the remaining line square classes. This gives one irreducible generic cover, including every independent sign choice. Two roles on a single support use the two opposite roots. Real circular poles occur only at the corresponding support center. Exclude all target circles equal to supports once, at cost at most \(k\) distinct circles for \(k\) supports. Tangencies at other real centers belong to the closure of the generic algebraic cover, including when a real common-center region degenerates. This follows from the monic radical equations on the open set away from the poles.
+* If a singleton unit support has center \(b\), take its external tangency locus \(E:\|c-b\|^2=4\) over \(\mathbb C\). Other branch curves and pole lines intersect \(E\) in finitely many points. Its contact and the antipode of that contact trace circles about \(b\) of radii one and three. Neither trace equals another distinct unit support or any line. With two other distinct supports, choose their contact signs to avoid mutual antipodality. With a repeated line, the two other contacts are antipodal only for a center on the line. With a repeated circle centered at \(a\), their sum is \(a+c\), so antipodality forces \(c=a\). Coinciding contacts of distinct supports are excluded at generic \(c\), since each such fixed contact restricts centers to a unit circle, which cannot contain \(E\). Every contact varies along \(E\) for the same reason. At external tangency \(c=2P_1-b\), the differentiated fold coefficient is \(P_1'\!\cdot P_1'+(P_1-c)\cdot P_1''=2P_1'\!\cdot P_1'\ne0\) for a regular circular parameter. This uses \((P_1-b)\cdot P_1''=-P_1'\!\cdot P_1'\).
+* The only additional mixed pattern without a singleton unit support is a singleton line and a repeated unit circle. Take a unit-offset line of the singleton line. A generic center on it avoids the circular branch locus and pole. Its contact and antipode trace distinct parallel lines meeting the repeated circle finitely. The previous contact-sum test again excludes antipodality of the two circular contacts. If all roles use one support, three distinct points on a circle determine that support alone. A line cannot supply three distinct contacts.
+
+Thus the same slanted simple zero excludes the additive alternative on the relevant irreducible parameter surface. Rational parametrization of the unit supports has bounded degree. Its pole can be chosen outside the finitely many sampled and test contacts. The circumcenter of three distinct contacts recovers \(c\), and each contact parametrization has bounded degree, so the image has dimension two and bounded degree independent of the support placement. Solymosi–Zahl Theorem 1.4 yields the uniform \(O(B^{12/7})\) count for distinct non-support target circles for every allowed support triple. Repeated roles and mixed roles use this branch verification.
+
+## Escape from any selected supports
+
+Let \(P\) contain \(n\) points and let \(R(P)\) count distinct unit circles with at least three members of \(P\). For any union of \(1\le k\le n\) lines or unit circles, set \(A\) equal to the covered points. Assign each point of \(A\) to one support, then split each assigned set into blocks of size at most \(\lceil n/k\rceil\). There are at most \(2k\) blocks. Sum the contact bound over ordered triples of blocks and add the at most \(k\) excluded support circles. An absolute \(K\) gives
+
+\[
+R(A)\le K k^{9/7}n^{12/7}.
+\]
+
+Suppose \(R(P)\ge\varepsilon n^2\), and take any \(k\le (\varepsilon/(4K))^{7/9}n^{2/9}\) supports. Fix an integer \(s\ge3\) with \(s(s-1)\ge8/\varepsilon\). The finite hypergraph has vertex set \(P\) and one edge \(P\cap C\) for every rich unit circle \(C\). Each distinct point pair belongs to at most two edges. Hence at most \(2n(n-1)/(s(s-1))\le\varepsilon n^2/4\) edges have size at least \(s\). At most \(R(A)\le\varepsilon n^2/4\) edges have three covered vertices.
+
+The remaining family \(\mathcal F\) contains at least \(\varepsilon n^2/2\) edges. Every edge has between three and \(s-1\) vertices, at most two covered. Call an uncovered vertex high if it lies in at least \(\varepsilon n/4\) edges of \(\mathcal F\). The other uncovered vertices contribute at most \(\varepsilon n^2/4\) incidences altogether. Each edge of \(\mathcal F\) needs an uncovered vertex. Therefore **at least \(\varepsilon n^2/4\) distinct edges of \(\mathcal F\) contain a high uncovered vertex**. Each point lies in at most \(n-1\) rich circles, by charging at least two other points per circle and using the pair bound. Thus **at least \(\varepsilon n/4\) uncovered vertices are high**.
+
+The support choice may depend on the entire configuration. In particular, select up to \(k\) rich circles from the incidence system and let \(S\) be their centers. Each of the high exterior vertices \(p\) has a dual unit circle centered at \(p\), disjoint from \(S\), containing at least \(\varepsilon n/4\) distinct centers from \(\mathcal F\). This is a necessary condition on a hypothetical dense configuration. It supplies no upper bound for arbitrary point sets meeting that condition.

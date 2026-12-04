@@ -19,6 +19,8 @@ Pinned hosted run [47292054750](https://github.com/tharunekam/math-work/actions/
 
 Read line-support-bound.md and three-line-center-cover.md. The ordinary-math result for a k-line cover with r outliers is O(k^(9/7) n^(12/7))+r(n-1), via a degree-at-most-six irreducible complex contact surface, one explicitly chosen regular tangent branch, and the published Solymosi–Zahl theorem. This result does not reduce the unrestricted problem to line-supported inputs. Do not re-run the tangency tests for perpendicular, oblique, parallel, or two-repeated supports: they were checked for the general statement. The matrix/partial-derivative identity is only one ingredient, not a substitute for a formal incidence theorem. In shadow-pattern-obstruction.md, arbitrarily large supported graph blow-ups can be realized with private witnesses; any general forcing argument must exploit reuse of the witnesses. PointDeletionStability.lean works directly with the original definition; read PROGRESS.json and the exact hosted verdict before citing it as checked.
 
+The bound extends to a mix of straight lines and unit circles; see mixed-support-spread-review.md. In a hypothetical dense set, many high-degree uncovered points survive every small mixed cover, even one chosen from its own rich circles. The open case is the configuration that persists under those covers. Do not infer a global contradiction from the dispersion inequality alone.
+
 ## Ownership and runtime
 
 - Worker branch: `tharunekam/math-work:research/math-fleet/w15`.
