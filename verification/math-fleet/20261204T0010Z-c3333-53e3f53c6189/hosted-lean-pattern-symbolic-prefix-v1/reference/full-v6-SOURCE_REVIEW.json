@@ -1,0 +1,128 @@
+{
+  "kind": "independent_static_source_review",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_utc": "2026-12-04T07:39:36.718176+00:00",
+  "subject": "Pattern V6 symbolic lookup repair for transposeRaw_parity",
+  "result": "PASS: no concrete binder, dependent-index, cached-API or final-specialization blocker found; elaboration and resource behavior remain unverified",
+  "source": {
+    "path": "c3333-pattern-normalization-review-v6/PatternNormalization35Review.lean",
+    "bytes": 38927,
+    "sha256": "f5e1470a6a6d976711a4e4c6bdbc4b8e2339e014962d3b3e428cf01c216f4055"
+  },
+  "prior_source": {
+    "path": "/workspace/scratch/53e3f53c6189/c3333-pattern-normalization-review-v5/PatternNormalization35Review.lean",
+    "bytes": 38818,
+    "sha256": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8"
+  },
+  "diff": {
+    "path": "c3333-pattern-normalization-review-v6/source.diff",
+    "bytes": 1430,
+    "sha256": "8398271df7c2c1e3f08e4fd93946fc71b76f9cd3bb8fe788a5d604d81b96a15d"
+  },
+  "proof_body": {
+    "path": "c3333-pattern-normalization-review-v6/PROOF_BODY.txt",
+    "bytes": 623,
+    "sha256": "7c0aecc51950a507118a420ebbba34f663d6667e302d4349720a4d3230ddd7b9"
+  },
+  "change_scope": {
+    "theorem": "Packing35.PatternNormalizationReview.transposeRaw_parity",
+    "theorem_position": 5,
+    "old_body_bytes": 514,
+    "new_body_bytes": 623,
+    "exact_prefix_and_suffix_identical": true,
+    "all_26_public_headers_and_report_names_unchanged": true,
+    "all_other_source_bytes_unchanged": true,
+    "all_definitions_literal_tables_imports_options_and_historical_header_unchanged": true,
+    "new_public_helpers": 0,
+    "new_local_helper": "lookup_eq"
+  },
+  "actual_failure": {
+    "path": "bridge-observations/47287306446/recovered/research-helper-receipt.json",
+    "bytes": 58062,
+    "sha256": "47f4d4cd560abe5093336643efcc11e2ca117d435776e2f3f70a649cdc24d58c",
+    "run_id": 47287306446,
+    "evidence_commit": "0dea63e172ab4f85897b0bc35847ee1f88653099",
+    "request_sha256": "c93191fef8350418c16621c751246d4973a9690934f9ee732ef12960601e82d6",
+    "checked_pattern_source_sha256": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8",
+    "helper_check_passed": false,
+    "observed_dependency_reports": 165,
+    "pattern_kernel_compile_success": false,
+    "module_exit_code": -15,
+    "module_elapsed_seconds": 900.351152729,
+    "stopped_for": "module_timeout",
+    "first_diagnostic": {
+      "kind": "runtime.maxHeartbeats",
+      "operation": "whnf",
+      "heartbeat_limit": 20000000,
+      "start": {
+        "line": 823,
+        "column": 0
+      },
+      "end": {
+        "line": 836,
+        "column": 27
+      },
+      "theorem": "transposeRaw_parity"
+    },
+    "downstream_diagnostics": "Three unknown-constant errors naming transposeRaw_parity at later uses.",
+    "recorded_memory_events_before_and_after_all_zero": true,
+    "interpretation": "The first deterministic timeout is located in theorem five. The receipt also records a later whole-module wall timeout; it does not measure the time of an individual subexpression or prove that all 900 seconds were spent in this theorem."
+  },
+  "cached_api": {
+    "excerpt": {
+      "path": "/workspace/scratch/53e3f53c6189/c3333-pattern-normalization-review-v5/reference/Array-ofFn-and-range.txt",
+      "bytes": 2793,
+      "sha256": "226e84f261415ca7e3c79bc282a79685993b6c4f10c2f19ac3320df1b9649365"
+    },
+    "pinned_full_array_source": {
+      "path": "/workspace/scratch/53e3f53c6189/c3333-counter-gates-review-v2/reference/Init-Data-Array-Lemmas.lean",
+      "bytes": 191046,
+      "sha256": "d3d343ae6aec3ee4de41c7008e4391a923befa309428a5aea8681e6c47f32721"
+    },
+    "size_ofFn": "(Array.ofFn f).size = n for symbolic n and f : Fin n → α.",
+    "getElem_ofFn": "Given h : i < (Array.ofFn f).size, indexed lookup equals f applied to the Fin constructor with value i and transported bound.",
+    "source_definitions": "PatternIndex is Fin 658; transposeRaw i is transposeRows[i.val]!. These definitions were read directly."
+  },
+  "proof_shape_findings": [
+    {
+      "point": "Generic binders",
+      "finding": "The local lemma quantifies n, values : Array Nat, f : Fin n → Nat, same : values = Array.ofFn f, and j : Fin n. No bound on an unrelated array is substituted, and every term has an explicit source for its index length."
+    },
+    {
+      "point": "Bounds and congruence",
+      "finding": "Array.size_ofFn converts j.isLt to the exact bound required for Array.ofFn f. congrArg transports bang indexing along same, then getElem!_pos replaces the bang lookup with bounded indexing using that bound."
+    },
+    {
+      "point": "Dependent Fin result",
+      "finding": "The cached getElem_ofFn conclusion uses a Fin value with underlying Nat j.val. It matches f j through Fin structure eta and proof irrelevance of the bound proof; no value equality or closed table enumeration is required for that match."
+    },
+    {
+      "point": "Symbolic proof construction",
+      "finding": "During the local lemma proof, n, values and f are variables rather than the literal 658-row table and concrete parity function. Recursive generation for a closed length 658 is therefore absent from this generic proof construction. Definition unfolding may still occur with neutral arguments; this is a source-level reduction argument, not a measured runtime claim."
+    },
+    {
+      "point": "Final specialization",
+      "finding": "lookup_eq 658 transposeRows parityFunction transposeRows_parity i uses the existing array-equality theorem as its equality argument. Its result is transposeRows[i.val]! = parityFunction i; simpa only [transposeRaw] matches the unchanged target. The specialized equality argument has the same function and length as transposeRows_parity."
+    },
+    {
+      "point": "Remaining resource uncertainty",
+      "finding": "Final application, simplification and kernel checking can still perform reductions on the specialized term. No guarantee is made that every expensive whnf path is avoided. The proposed eight-statement prefix is the appropriate bounded execution gate before a full retry."
+    }
+  ],
+  "concrete_blockers": [],
+  "required_source_changes": [],
+  "review_limits": [
+    "No Lean invocation, network access, source-author checker, broad test suite, source rewrite or frozen-file mutation occurred.",
+    "The source packet metadata was still being prepared; this review binds the exact source/diff/body and genuine failure, not an unfinished manifest.",
+    "The repaired local lemma and its specialization remain uncompiled. The existing closed transposeRows_parity proof and all later statements are unchanged.",
+    "No extra axioms, native evaluator, public helper, resource-cap change, full Pattern acceptance or full target claim is introduced."
+  ],
+  "source_kernel_checked": false,
+  "resource_improvement_measured": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "network_requests": 0,
+  "state_control_or_target_lease_changed": false
+}
