@@ -142,3 +142,6 @@ import CyclicBoundary
 #print axioms W38.PrimePowerFourierWindows.prime_power_gap_gain
 #print axioms W38.WindowOscillation.complementary_integer_gain
 #print axioms W38.PrimePowerFourierWindows.two_extra_marks
+#print axioms W38.WindowOscillation.integer_gain_of_mass_bound
+#print axioms W38.PrimePowerFourierWindows.prime_power_integer_gain
+#print axioms W38.PrimePowerFourierWindows.powers_of_two_window

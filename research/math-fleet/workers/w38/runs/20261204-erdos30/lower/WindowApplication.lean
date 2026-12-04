@@ -160,6 +160,43 @@ theorem complementary_gap_gain (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMo
       linear_combination -(r : ℝ) * he
     _ ≤ _ := h
 
+/-- Extract an integer gain from a real complementary-window bound at a
+Bose period. This uses only arithmetic and the displayed mass inequality. -/
+theorem integer_gain_of_mass_bound {M b r s H : ℕ} [NeZero M]
+    (hb : 4 ≤ b) (hM : M + 1 = b * b) (hr : 16 * b * (s * s) ≤ r * r)
+    (h : (M : ℝ) * ((b : ℝ) - r) + r * ((b : ℝ) * Real.sqrt b / 2 - 1) ≤ (M : ℝ) * H) :
+    b + s ≤ H + r := by
+  have hb' : (4 : ℝ) ≤ b := by exact_mod_cast hb
+  have hM' : (M : ℝ) + 1 = (b : ℝ) * b := by exact_mod_cast hM
+  have hr' : (16 : ℝ) * b * ((s : ℝ) * s) ≤ (r : ℝ) * r := by exact_mod_cast hr
+  have hb0 : (0 : ℝ) ≤ b := Nat.cast_nonneg _
+  have hroot : 1 ≤ Real.sqrt (b : ℝ) := by
+    exact Real.one_le_sqrt.mpr (by linarith only [hb'])
+  have hbig : (4 : ℝ) ≤ (b : ℝ) * Real.sqrt (b : ℝ) := by
+    exact hb'.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hroot hb0)
+  have hsq : ((4 : ℝ) * s * Real.sqrt (b : ℝ)) ^ 2 ≤ (r : ℝ) ^ 2 := by
+    calc
+      _ = (16 : ℝ) * b * ((s : ℝ) * s) := by
+        rw [mul_pow, Real.sq_sqrt hb0]
+        ring
+      _ ≤ _ := by simpa only [pow_two] using hr'
+  have hrr : (4 : ℝ) * s * Real.sqrt (b : ℝ) ≤ r :=
+    (sq_le_sq₀ (by positivity) (by positivity)).mp hsq
+  have hmass : (s : ℝ) * M ≤ (r : ℝ) * ((b : ℝ) * Real.sqrt (b : ℝ) / 2 - 1) := by
+    calc
+      _ ≤ (s : ℝ) * ((b : ℝ) * b) :=
+        mul_le_mul_of_nonneg_left (by linarith only [hM']) (Nat.cast_nonneg _)
+      _ = (s : ℝ) * b * Real.sqrt (b : ℝ) ^ 2 := by rw [Real.sq_sqrt hb0]; ring
+      _ = ((4 : ℝ) * s * Real.sqrt (b : ℝ)) * (b * Real.sqrt (b : ℝ) / 4) := by ring
+      _ ≤ (r : ℝ) * (b * Real.sqrt (b : ℝ) / 4) :=
+        mul_le_mul_of_nonneg_right hrr (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [hbig]) (Nat.cast_nonneg _)
+  have hfactor : (M : ℝ) * ((b : ℝ) + s) ≤
+      (M : ℝ) * ((H : ℝ) + r) := by
+    linarith only [h, hmass]
+  have hmpos : (0 : ℝ) < M := by exact_mod_cast NeZero.pos M
+  exact_mod_cast (le_of_mul_le_mul_left hfactor hmpos)
+
 /-- For every integer s with 16 b s² ≤ r², the complementary window gains at
 least s marks over b-r. All counts in the conclusion are natural numbers. -/
 theorem complementary_integer_gain (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod M)))
@@ -169,36 +206,6 @@ theorem complementary_integer_gain (S : Finset (ZMod M)) (hs : IsSidon (S : Set 
     (hshort : ((r * S.card : ℕ) : ℝ) / 2 ≤ ‖∑ i ∈ Finset.range (r * S.card), χ (-(i : ZMod M))‖)
     (hr : 16 * S.card * (s * s) ≤ r * r) :
     S.card + s ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (M - r * S.card)) + r := by
-  have h := complementary_gap_gain S hs χ hχ hunit r hM hK hmarks hshort
-  have hb' : (4 : ℝ) ≤ S.card := by exact_mod_cast hb
-  have hM' : (M : ℝ) + 1 = (S.card : ℝ) * S.card := by exact_mod_cast hM
-  have hr' : (16 : ℝ) * S.card * ((s : ℝ) * s) ≤ (r : ℝ) * r := by exact_mod_cast hr
-  have hb0 : (0 : ℝ) ≤ S.card := Nat.cast_nonneg _
-  have hroot : 1 ≤ Real.sqrt (S.card : ℝ) := by
-    exact Real.one_le_sqrt.mpr (by linarith only [hb'])
-  have hbig : (4 : ℝ) ≤ (S.card : ℝ) * Real.sqrt (S.card : ℝ) := by
-    exact hb'.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hroot hb0)
-  have hsq : ((4 : ℝ) * s * Real.sqrt (S.card : ℝ)) ^ 2 ≤ (r : ℝ) ^ 2 := by
-    calc
-      _ = (16 : ℝ) * S.card * ((s : ℝ) * s) := by
-        rw [mul_pow, Real.sq_sqrt hb0]
-        ring
-      _ ≤ _ := by simpa only [pow_two] using hr'
-  have hrr : (4 : ℝ) * s * Real.sqrt (S.card : ℝ) ≤ r :=
-    (sq_le_sq₀ (by positivity) (by positivity)).mp hsq
-  have hmass : (s : ℝ) * M ≤ (r : ℝ) * ((S.card : ℝ) * Real.sqrt (S.card : ℝ) / 2 - 1) := by
-    calc
-      _ ≤ (s : ℝ) * ((S.card : ℝ) * S.card) :=
-        mul_le_mul_of_nonneg_left (by linarith only [hM']) (Nat.cast_nonneg _)
-      _ = (s : ℝ) * S.card * Real.sqrt (S.card : ℝ) ^ 2 := by rw [Real.sq_sqrt hb0]; ring
-      _ = ((4 : ℝ) * s * Real.sqrt (S.card : ℝ)) * (S.card * Real.sqrt (S.card : ℝ) / 4) := by ring
-      _ ≤ (r : ℝ) * (S.card * Real.sqrt (S.card : ℝ) / 4) :=
-        mul_le_mul_of_nonneg_right hrr (by positivity)
-      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [hbig]) (Nat.cast_nonneg _)
-  have hfactor : (M : ℝ) * ((S.card : ℝ) + s) ≤
-      (M : ℝ) * ((Finset.maxSidonSubsetCard (Finset.Icc 1 (M - r * S.card)) : ℝ) + r) := by
-    linarith only [h, hmass]
-  have hmpos : (0 : ℝ) < M := by exact_mod_cast NeZero.pos M
-  exact_mod_cast (le_of_mul_le_mul_left hfactor hmpos)
+  exact integer_gain_of_mass_bound hb hM hr (complementary_gap_gain S hs χ hχ hunit r hM hK hmarks hshort)
 
 end W38.WindowOscillation
