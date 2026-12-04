@@ -1,0 +1,3 @@
+# Bounded Mantel propagation result
+
+For the active A37895 case and for its alpha<=7/20 subcase, no new Mantel disjunction could be made into a single independent-mass cap by the following sufficient test: first discard an S whose closed scalar maximum is already strictly below5429/25000; for each remaining S, check whether the closed scalar maximum of its neighbor-union mass is at most1/2. No remaining S passed that test. This is a bounded negative research result, not infeasibility and not a claim that other propagation methods cannot help. No proposed or unverified positive implication was retained. The algorithm and exact-input references are archived to avoid repeating this path.
