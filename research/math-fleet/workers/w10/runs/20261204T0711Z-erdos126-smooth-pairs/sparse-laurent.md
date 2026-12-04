@@ -7,3 +7,5 @@ Fix j≥m+2 and set d=eⱼ−e₁. Except possibly at d=1 and d=3, the Bang–Zs
 The classical primitive-divisor exceptions for exponent at least two are exponent two when u+v is a power of two, and exponent six for (u,v)=(2,1). See Theorem 13 in Győry and Smyth, *The divisibility of aⁿ−bⁿ by powers of n*. <https://www.maths.ed.ac.uk/~chris/papers/n_squared6.pdf>
 
 This excludes sparse reciprocal traces Cqᵉ+Dq⁻ᵉ and fixed-width odd Laurent transforms as little-o witnesses. It also excludes widths m≤(1−δ)n for any fixed δ>0. It does not constrain general affine translations or prove an inequality for arbitrary integer sets.
+
+The prior W07 construction/NONLINEAR.md already proved the n−4 lower bound for Cqᵉ+Dq⁻ᵉ with sparse exponents and rational scaling, and a sharper 2n−5 bound when C=D. Those two-term cases are prior work. The interpolation argument above addresses rational odd Laurent polynomials with more terms and growing exponent width.
