@@ -52,7 +52,7 @@ def main():
     clauses = read_clauses(args.cnf)
     chunks, depth = pack_tree(list(map(int,args.tree.read_text().split())))
     root = Path(__file__).resolve().parent
-    framework = (root / "../../dpll/DPLL.lean").read_text().split("def smokeAssign")[0]
+    framework = (root / "DPLL.lean").read_text().split("def smokeAssign")[0]
     framework = framework.replace("import Mathlib","import Init") + "end W40DPLL\n"
     propagation = (root / "MaskPropagation.lean").read_text().split("#print")[0]
     propagation = propagation.removeprefix("import Init")
