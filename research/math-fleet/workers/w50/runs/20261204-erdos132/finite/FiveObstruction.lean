@@ -60,18 +60,12 @@ theorem no_five_pattern (p : Fin 5 → Plane) (hp : Function.Injective p)
     apply not_three_common p hp (a:=q 0) (b:=q 1) (c:=q 2) (d:=q 3) (e:=q 4)
       (inj.ne (by decide)) (inj.ne (by decide)) (inj.ne (by decide)) (inj.ne (by decide))
       (R:=a) (S:=a)
-    · rw [raw (q 0) (q 2) (inj.ne (by decide)), e1]
-      rfl
-    · rw [raw (q 0) (q 3) (inj.ne (by decide)), e2]
-      rfl
-    · rw [raw (q 0) (q 4) (inj.ne (by decide)), e3]
-      rfl
-    · rw [raw (q 1) (q 2) (inj.ne (by decide)), e4]
-      rfl
-    · rw [raw (q 1) (q 3) (inj.ne (by decide)), e5]
-      rfl
-    · rw [raw (q 1) (q 4) (inj.ne (by decide)), e6]
-      rfl
+    · rw [raw (q 0) (q 2) (inj.ne (by decide)), e1] <;> rfl
+    · rw [raw (q 0) (q 3) (inj.ne (by decide)), e2] <;> rfl
+    · rw [raw (q 0) (q 4) (inj.ne (by decide)), e3] <;> rfl
+    · rw [raw (q 1) (q 2) (inj.ne (by decide)), e4] <;> rfl
+    · rw [raw (q 1) (q 3) (inj.ne (by decide)), e5] <;> rfl
+    · rw [raw (q 1) (q 4) (inj.ne (by decide)), e6] <;> rfl
   · exact atKind .one hOne
   · have hq : x^2-4*x+1=0 := atKind .quad hQuad
     rcases hs with h | h | h

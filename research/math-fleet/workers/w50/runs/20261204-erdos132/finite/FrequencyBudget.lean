@@ -1,8 +1,4 @@
-module
-
-public import CollinearRare
-
-public section
+import CollinearRare
 
 namespace Erdos132.FrequencyBudget
 

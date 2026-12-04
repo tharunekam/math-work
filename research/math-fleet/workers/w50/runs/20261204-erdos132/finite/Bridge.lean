@@ -1,7 +1,9 @@
-import FrequencyBudget
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fin.VecNotation
+module
+public import FrequencyBudget
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fin.VecNotation
 
+public section
 namespace Erdos132.FiveBridge
 
 open Finset
@@ -38,7 +40,10 @@ theorem pairMultiplicity_eq_edge_count (A : Finset Plane) (p : Fin 5 → Plane)
       obtain ⟨i,rfl⟩ := (hr x).mp hx
       obtain ⟨j,rfl⟩ := (hr y).mp hy
       obtain ⟨z,hz⟩ := oriented_covers i j (fun he => hxy (congrArg p he))
-      exact mem_map.mpr ⟨z,mem_univ _,by simp [f,hz]⟩
+      apply mem_map.mpr
+      refine ⟨z,mem_univ _,?_⟩
+      change (p (oriented z).1,p (oriented z).2) = (p i,p j)
+      rw [hz]
     · intro h
       obtain ⟨z,_,he⟩ := mem_map.mp h
       have hx : p (oriented z).1 = x := congrArg Prod.fst he
@@ -121,9 +126,13 @@ theorem five_pattern (A : Finset Plane) (hn : A.card = 5)
   refine ⟨p,a^2,b^2,mask,hp,hr,sq_pos_of_pos (hpos _ ha),sq_pos_of_pos (hpos _ hb),?_,?_⟩
   · have hedge := pairMultiplicity_eq_edge_count A p hp hr a
     change pairMultiplicity A a = (univ.filter (fun k => len k = a)).card at hedge
-    have hsum := card_filter_add_card_filter_not (s := (univ : Finset (Fin 10))) (fun k => len k = a)
+    have hsum := card_filter_add_card_filter_not (s := (univ : Finset (Fin 10))) (fun k => mask k = true)
+    have same : (univ.filter (fun k : Fin 10 => ¬mask k = true)) =
+        univ.filter (fun k => len k = a) := by
+      ext k
+      simp [mask]
+    rw [same] at hsum
     simp only [card_univ, Fintype.card_fin] at hsum
-    simp only [mask, decide_eq_true_eq]
     omega
   · intro k
     change len k ^ 2 = if mask k then b^2 else a^2
