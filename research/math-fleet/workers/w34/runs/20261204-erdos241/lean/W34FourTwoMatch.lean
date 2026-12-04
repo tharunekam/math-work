@@ -92,8 +92,8 @@ theorem card_used {A I J : Finset ℕ} (hB3 : IsB3 A) (t : ℤ)
       obtain ⟨hb, hi, hj⟩ := mem_through.mp hB
       obtain ⟨_, _, hp, hq, _⟩ := mem_blocks.mp hb
       cases pos with
-      | false => exact (Finset.card_sdiff_of_subset hj).trans (by rw [hq])
-      | true => exact (Finset.card_sdiff_of_subset hi).trans (by rw [hp])
+      | false => simp [remaining, Finset.card_sdiff_of_subset hj, hq]
+      | true => simp [remaining, Finset.card_sdiff_of_subset hi, hp]
     _ = _ := Nat.mul_comm _ _
 
 theorem sum_used {A I J : Finset ℕ} (hB3 : IsB3 A) (t : ℤ)

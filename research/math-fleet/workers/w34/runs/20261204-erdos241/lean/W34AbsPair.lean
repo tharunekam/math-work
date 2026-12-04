@@ -102,4 +102,24 @@ theorem card_mul_sum_abs_le_double_sum_abs_add {ι : Type*} (s : Finset ι) (x :
   have hdiff := sum_abs_sub_le_sum_abs_add s x
   nlinarith
 
+/-- The same estimate with identical index pairs removed. Subtraction is in the reals. -/
+theorem card_sub_two_mul_sum_abs_le_offDiag {ι : Type*} (s : Finset ι) (x : ι → ℝ) :
+    ((s.card : ℝ) - 2) * (∑ i ∈ s, |x i|) ≤
+      ∑ p ∈ s.offDiag, |x p.1 + x p.2| := by
+  classical
+  let f : ι × ι → ℝ := fun p => |x p.1 + x p.2|
+  have hdiag : (∑ p ∈ s.diag, f p) = 2 * (∑ i ∈ s, |x i|) := by
+    rw [Finset.diag, Finset.sum_map, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    change |x i + x i| = 2 * |x i|
+    rw [← two_mul, abs_mul]
+    norm_num
+  have h : (s.card : ℝ) * (∑ i ∈ s, |x i|) ≤ ∑ p ∈ s ×ˢ s, f p := by
+    rw [Finset.sum_product]
+    exact card_mul_sum_abs_le_double_sum_abs_add s x
+  rw [← Finset.diag_union_offDiag, Finset.sum_union (Finset.disjoint_diag_offDiag s), hdiag] at h
+  change ((s.card : ℝ) - 2) * (∑ i ∈ s, |x i|) ≤ ∑ p ∈ s.offDiag, f p
+  linarith
+
 end W34AbsPair

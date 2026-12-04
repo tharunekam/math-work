@@ -51,7 +51,7 @@ theorem residual_off_of_ordering {A : Finset ℕ} (hB3 : IsB3 A) {t : ℤ} {B : 
     hab (hcross ha hc) (hcross ha hd) (hcross hb hc) (hcross hb hd)
   have hval : residual t (assembleSix (z,w)).1 =
       (z.2.1:ℤ)+(z.2.2:ℤ)-(w.2.1:ℤ)-(w.2.2:ℤ) := by
-    dsimp only [residual,assembleSix] at hs ⊢
+    dsimp only [W34DenseEnergy.residual, assembleSix] at hs ⊢
     omega
   rw [hval]
   exact hoff
