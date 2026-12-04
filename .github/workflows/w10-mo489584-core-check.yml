@@ -1,0 +1,103 @@
+name: W10 MO489584 core proof checks
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check/FROZEN_CHECK_INPUT.json
+      - research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check/check_core.py
+      - .github/workflows/w10-mo489584-core-check.yml
+permissions:
+  contents: read
+concurrency:
+  group: w10-mo489584-core-check
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ROOT_PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584
+      PACKET: research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/research-coin/core-check
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Initialize result directory
+        run: mkdir -p results
+      - name: Check out exact proof source and archived installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261204T0252Z-mo489584/
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify source and runtime pins
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' ecd238058f91099e5f604ab0876fe22c7d2078f868e9682340fc08954a2dcb6c "evidence/$PACKET/FROZEN_CHECK_INPUT.json" | sha256sum --check
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+      - name: Restore pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          timeout -k 15 300 bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          timeout -k 15 600 elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && timeout -k 20 1200 lake exe cache get) > results/cache.log 2>&1
+          while read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+            printf '%s\t%s\n' "$name" "$rev" >> results/dependency-heads.tsv
+          done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp formal/lake-manifest.json results/
+      - name: Compile exact research file without network access
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          lean_path=$(cd formal && PATH="$toolchain/bin:$PATH" lake env printenv LEAN_PATH)
+          rootfs="$RUNNER_TEMP/w10-core-rootfs"
+          output="$RUNNER_TEMP/w10-core-output"
+          mkdir -p "$rootfs"/{usr,etc,tmp,work,out} "$output"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w10-core-rootfs:local > /dev/null
+          core_rc=0
+          timeout -k 20 1000 docker run --rm --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 5g \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/evidence:/evidence:ro" \
+            -v "$PWD/formal:$PWD/formal:ro" -v "$output:/out:rw" \
+            -e LANG=C.UTF-8 -e LEAN_PATH="$lean_path" -e PATH="$toolchain/bin:/usr/bin:/bin" \
+            -e EVIDENCE_COMMIT="$GITHUB_SHA" -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT \
+            -w "$PWD/formal" w10-core-rootfs:local python3 -I \
+            "/evidence/$PACKET/check_core.py" --root "/evidence/$ROOT_PACKET" \
+            --formal "$PWD/formal" --lean "$lean_bin" --output /out \
+            > results/compile-console.log 2>&1 || core_rc=$?
+          printf '%s\n' "$core_rc" > results/core.exit
+          cp -a "$output/." results/
+          cat results/compile-console.log
+          test "$core_rc" = 0
+          jq -e '.checked_all == true and .official_checked == false and .root_solved == false' results/core-check.json
+      - name: Preserve exact source and compiler evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-mo489584-core-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

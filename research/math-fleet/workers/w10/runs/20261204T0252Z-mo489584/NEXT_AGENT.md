@@ -1,3 +1,18 @@
+# Resume the complete paper candidate and its formalization
+
+Read CURRENT_FRONTIER.md and research-coin/FULL_SOLUTION.md before historical
+notes. The previously missing mathematical contradiction now has an independently
+reviewed paper proof. The remaining task is formal construction and official
+checking, not another search for a rank-three conjectural obstruction.
+
+The exact three new check inputs are frozen in core-check/FROZEN_CHECK_INPUT.json.
+Preserve successful earlier files. Read actual compiler receipts before altering
+new candidates. Root coordinates all claims, checker runs and publication.
+No root acceptance, publisher marker or lease release is warranted yet.
+
+Historical notes below retain their original dates and are superseded by the
+current frontier where their status differs.
+
 # Three checked helpers: resume here
 
 FiniteCube passed pinned Lean4.33.1 run47267460024/job144821493600 at evidence

@@ -103,3 +103,11 @@ counting estimates, and Tauberian deduction remain paper arguments.
 compiler log, axiom report, and dependency pins are saved together. This verifies
 finite small-subset closure and equal-block cube transport under the original
 positivity and uniqueness definitions. It does not verify the entire target.
+
+## Complete paper candidate, formalization underway
+
+A [complete argument](research-coin/FULL_SOLUTION.md) now closes the bounded-rank
+case for every height and period, using protected-deletion paths and incompatible
+counts. The [independent audit](research-coin/structural/INDEPENDENT_FULL_CLOSURE_AUDIT.md)
+and exact component sources are saved. The registered root is not yet officially
+checked; follow CURRENT_FRONTIER.md for precise verification and task ownership.
