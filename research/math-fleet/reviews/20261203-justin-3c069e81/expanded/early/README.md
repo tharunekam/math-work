@@ -1,0 +1,19 @@
+# Expanded screen of solved problems 1–399
+
+The 84 legacy records in this range marked Solved, Lean proof No and Eligible to claim No each had at least three earlier public prize-repository PR heads whose commit subjects mentioned the exact JSP identifier. Seventy-six had a matching subject expressly mentioning `plby/lean-proofs`. These counts flag possible overlap and do not establish that the work is complete or eligible. The audit found no sufficiently evidenced, tractable new full formalization among the candidates examined in detail. The machine-readable inventory lists the PR heads, not submissions' adjudication or current contents.
+
+| Candidate | Finding |
+| --- | --- |
+| JSP-000018, moving sofa | An open submission explicitly names an even earlier formalization. [PR 4441](https://github.com/TheJustinSunPrize/awards/pull/4441) |
+| JSP-000108, equidistances | A pending submission targets the complete negative answer for Erdős 92. [PR 665](https://github.com/TheJustinSunPrize/awards/pull/665) |
+| JSP-000168, finite sums and products | A submission already claims a complete build of the formal continuation, preserving the mathematical authors' credit. [PR 5075](https://github.com/TheJustinSunPrize/awards/pull/5075) |
+| JSP-000175, hypercube Ramsey bound | A pending submission targets the full linear bound. [PR 4967](https://github.com/TheJustinSunPrize/awards/pull/4967) |
+| JSP-000183, three-dimensional lattice walk | A submission already claims an infinite bounded-step walk with no collinear triple. [PR 5608](https://github.com/TheJustinSunPrize/awards/pull/5608) |
+| JSP-000216, sparse sumsets | One submitter withdrew a proof about a single Cantor-like set. A different, open submission addresses the actual universal limsup ratio. [Withdrawal](https://github.com/TheJustinSunPrize/awards/pull/1004) · [Full-scope submission](https://github.com/TheJustinSunPrize/awards/pull/4594) |
+| JSP-000320, binomial divisors | The widely cited corpus theorem has unresolved error-bound premises. Another submission specifically claims to discharge these. Its subsequent closure for attribution does not transfer authorship. [Corpus theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos387.lean) · [PR 296](https://github.com/TheJustinSunPrize/awards/pull/296) |
+| JSP-000331, Graham's gcd conjecture | A prior submission targets the sufficiently-large-cardinality result asked in the catalog. Its author distinguishes that from a stronger theorem covering every cardinality. [PR 782](https://github.com/TheJustinSunPrize/awards/pull/782) |
+| JSP-000334, Newman's conjecture | A prior submission targets the uniform bound for the number of representations. [PR 5527](https://github.com/TheJustinSunPrize/awards/pull/5527) |
+| JSP-000358, power sums | The corpus file instead proves a density result for sets avoiding a square sum. A separate earlier submission states the finite-colouring result for every exponent and was closed on attribution. [Corpus file](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos439.lean) · [Earlier full-scope submission](https://github.com/TheJustinSunPrize/awards/pull/285) |
+| JSP-000385, prime-sum permutations | Some submissions treat only finite permutations. The prior corpus file actually states a bijection with the positive integers having a prime sum at every successive pair. [Corpus theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos473.lean) |
+
+The status descriptions are those observed at screening. This screening did not build or certify the cited proofs. A submission targeting a result already makes a later prospective first-priority claim uncertain even if the earlier submission is still awaiting adjudication.
