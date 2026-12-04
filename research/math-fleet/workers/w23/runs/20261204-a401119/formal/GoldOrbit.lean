@@ -100,7 +100,10 @@ theorem gold_rotation_cases {n k l j : ℕ} (hn : 3 ≤ n)
       have hj2 := hpmod j hj0
       have hl2 := hpmod l (by omega)
       have hpar := congrArg (fun t : ℕ => t % 2) heq
-      norm_num [Nat.add_mod, hr2, hj2, hl2] at hpar
+      change (2 ^ ((j + k) % n) + 2 ^ j) % 2 = (2 ^ l + 1) % 2 at hpar
+      rw [Nat.add_mod (2 ^ ((j + k) % n)) (2 ^ j) 2,
+        Nat.add_mod (2 ^ l) 1 2, hr2, hj2, hl2] at hpar
+      omega
   rcases hzero with hr0 | hj0
   · have hp : (2 : ℕ) ^ j = 2 ^ l := by
       rw [hr0, pow_zero] at heq
