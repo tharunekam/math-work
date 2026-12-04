@@ -62,6 +62,7 @@ def columnExpectation (Y : Raw m n → ℂ) (h : ℝ) : ℂ :=
 theorem columnScale (d : ℕ) (Y : Raw m n → ℂ) {h : ℝ} (hh : 0 < h)
     (hY : Integrable Y (rawLaw m n h)) :
     (∫ a, current d Y h a ∂boardLaw m n) = scaled d (columnExpectation Y) h := by
+  letI : IsProbabilityMeasure (expMeasure (1 : ℝ)) := isProbabilityMeasure_expMeasure zero_lt_one
   letI : IsProbabilityMeasure (expMeasure h) := isProbabilityMeasure_expMeasure hh
   have hraw : (∫ p, Y p ∂rawLaw m n h) = columnExpectation Y h := by
     simpa only [columnExpectation, MeasurableEquiv.symm_apply_apply] using

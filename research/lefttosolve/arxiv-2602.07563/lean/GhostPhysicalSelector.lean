@@ -1,4 +1,5 @@
 import GhostTemplateObservation
+import GhostObservedCap
 
 noncomputable section
 open Set MeasureTheory

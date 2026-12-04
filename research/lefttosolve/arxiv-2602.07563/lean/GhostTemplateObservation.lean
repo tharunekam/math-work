@@ -1,4 +1,4 @@
-import GhostObservedCap
+import GhostMatchingObservation
 import GhostTemplateWinner
 
 noncomputable section
@@ -8,7 +8,7 @@ namespace WastlundGhostTemplateObservation
 
 open WastlundObservedMatching WastlundGhostClockChoice WastlundGhostObservedBoard
 open WastlundGhostMatchingObservation WastlundGhostWeightedRace WastlundGhostBoardRace
-open WastlundAdaptiveRace WastlundGhostObservedCap
+open WastlundAdaptiveRace
 
 variable {R C K J : Type*} [Fintype R] [Fintype C] [Fintype K] [Fintype J]
 variable [DecidableEq R] [DecidableEq C] [MeasurableSpace C] [MeasurableSingletonClass C]

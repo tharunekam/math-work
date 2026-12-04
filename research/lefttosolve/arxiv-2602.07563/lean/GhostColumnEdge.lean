@@ -1,5 +1,4 @@
 import GhostPhysicalColumnEdge
-import GhostColumnAssembly
 import GhostColumnCount
 import GhostColumnSymmetry
 
@@ -9,14 +8,14 @@ open scoped BigOperators
 
 namespace WastlundGhostColumnEdge
 open WastlundExponentialBoard WastlundGhostBoardLimit WastlundGhostBoardStages
-open WastlundGhostColumnAveraging WastlundGhostPhysicalColumnEdge WastlundGhostColumnAssembly
-open WastlundGhostPhysicalTriangle WastlundGhostBoardMatchingLimit WastlundGhostSwitch
+open WastlundGhostColumnAveraging WastlundGhostPhysicalColumnEdge
+open WastlundGhostBoardMatchingLimit WastlundGhostSwitch
 
 theorem actual {m c j : ℕ} (hm : j+1 ≤ m) (hc : j ≤ c) (b : Fin (c+1)) (z : ℂ) (d : ℕ)
     (ht : max z.re 0 * ratio (j+1) m (c+1) < 1) :
-    ((c+1:ℕ):ℂ)*mixedCoefficient m (c+1) j d b z =
+    ((c+1:ℕ):ℂ)*(∫ a, cubeSum d (mixedV m c j d b z) a ∂boardLaw m (c+1)) =
     ((c+1:ℕ):ℂ)*(∫ a, cubeSum d (smallV m c j d b z) a ∂boardLaw m (c+1)) +
-      ((d+1:ℕ):ℂ)*z*coefficient m (c+1) (j+1) (d+1) z := by
+      ((d+1:ℕ):ℂ)*z*(∫ a,cubeSum (d+1) (fullV m c j (d+1) z) a ∂boardLaw m (c+1)) := by
   classical
   let M := mixedV m c j d b z
   let D := smallV m c j d b z
@@ -50,19 +49,6 @@ theorem actual {m c j : ℕ} (hm : j+1 ≤ m) (hc : j ≤ c) (b : Fin (c+1)) (z 
   field_simp [hne] at he
   linear_combination he
 
-theorem stage {k m n j : ℕ} (hi : j+1 ≤ k) (hm : k ≤ m) (hn : k ≤ n)
-    (z : ℂ) (hz : ‖z‖ < (m:ℝ)*n/k) (d : ℕ)
-    (project : (∫ a, cubeSum d (smallV m (n-k+j) j d ⟨0,Nat.zero_lt_succ _⟩ z) a
-      ∂boardLaw m (n-k+j+1))=coefficient m (n-k+j) j d z) :
-    ((n-k+(j+1):ℕ):ℂ)*A k m n z (j+1) d =
-      ((n-k+(j+1):ℕ):ℂ)*F k m n z j d +
-      ((d+1:ℕ):ℂ)*z*F k m n z (j+1) (d+1) := by
-  have he := actual (hi.trans hm) (by omega : j ≤ n-k+j)
-    (⟨0,Nat.zero_lt_succ _⟩ : Fin (n-k+j+1)) z d (stageTilt hi hm hn z hz)
-  rw [project] at he
-  exact he
-
 end WastlundGhostColumnEdge
 
 #print axioms WastlundGhostColumnEdge.actual
-#print axioms WastlundGhostColumnEdge.stage

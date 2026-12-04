@@ -1,5 +1,6 @@
 import GhostColumnEdge
 import GhostDeletedProjection
+import GhostColumnAssembly
 
 noncomputable section
 namespace WastlundGhostColumnStage
@@ -15,8 +16,11 @@ theorem edge {k m n : ℕ} (hm : k ≤ m) (hn : k ≤ n) (z : ℂ) (hz : ‖z‖
   cases i with
   | zero => omega
   | succ j =>
-    exact WastlundGhostColumnEdge.stage hik hm hn z hz d
-      (WastlundGhostDeletedProjection.stage hik hm hn ⟨0,Nat.zero_lt_succ _⟩ z hz d)
+    let b : Fin (n-k+j+1) := ⟨0,Nat.zero_lt_succ _⟩
+    have he := WastlundGhostColumnEdge.actual (hik.trans hm) (by omega : j ≤ n-k+j)
+      b z d (WastlundGhostBoardStages.stageTilt hik hm hn z hz)
+    rw [WastlundGhostDeletedProjection.stage hik hm hn b z hz d] at he
+    exact he
 
 end WastlundGhostColumnStage
 
