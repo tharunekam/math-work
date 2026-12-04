@@ -1,0 +1,4 @@
+import W19GlobalNecessary
+#print axioms W19GlobalNecessary.candidates
+#print axioms W19GlobalNecessary.at_most_three
+#print axioms W19GlobalNecessary.classification_of_remaining

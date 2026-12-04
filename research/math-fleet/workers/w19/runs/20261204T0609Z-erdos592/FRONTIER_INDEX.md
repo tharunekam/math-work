@@ -9,6 +9,8 @@ receipt is an official checker result for the full target.
 
 | Hypothesis | Conclusion | Exact checked declaration |
 |---|---|---|
+| Countable β=ω^γ with at least four expanded Cantor terms in γ | R(β) is false for the entire negative four-or-more-summand class | [W19FourBlockNegative.countable_ClassE_negative](lean/W19FourBlockNegative.lean) |
+| Countable β≥3 satisfying R(β) | β=ω^γ with γ countable and at most three expanded Cantor terms | [W19GlobalNecessary.at_most_three](lean/W19GlobalNecessary.lean) |
 | All countable β below ω³ | R(β) exactly for β ∈ {0,1,2,ω,ω²} | [W19InitialRange.iff_before_first_open](lean/W19InitialRange.lean) |
 | Countable β < ω^ω, except β=ω³ | Positive exponents are exactly 0,1,2,ω,ω² on this entire punctured initial range | [W19SuffixRegion.iff_before_omega_omega_except_three](lean/W19SuffixRegion.lean) |
 | Positive countable δ, countable β with ω^(δ+3) ≤ β < ω^(δ+ω) | R(β) is false including the lower endpoint | [W19ThreeOuterRegion.negative_band](lean/W19ThreeOuterRegion.lean) |

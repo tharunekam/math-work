@@ -1,9 +1,14 @@
 # Transfinite four-block construction
 
-The final theorem on **all** sorted four-block decompositions is not yet
-being claimed here. The verified interfaces below concern the actual
-representation, rank estimate, or pair construction and are reusable
-separately. Check the live worker state and per-declaration audit receipts.
+[W19FourBlockNegative.countable_ClassE_negative](lean/W19FourBlockNegative.lean)
+proves the complete negative four-or-more-summand region. For every
+countable β=ω^γ≥3, expand the finite coefficients of the Cantor normal
+form of γ into repeated terms. If there are at least four, the canonical
+partition relation fails. The proof constructs a triangle-free graph
+meeting every full copy and transfers it to each target universe.
+[The axiom audit](verification/W19FourBlockNegative/audit-summary.json)
+and [the compiler receipt](verification/W19FourBlockNegative/receipt.json)
+record the source hash, version, command, output and exit status.
 
 * [RelativeRepresentation](lean/W19RelativeRepresentation.lean) realizes
   A^r by a tree of rank bounded by r for every countable r and alphabet A
@@ -19,7 +24,14 @@ separately. Check the live worker state and per-declaration audit receipts.
   [program extraction](lean/W19RelativeFreedom.lean) connect the order of
   true leaf subsets with a genuine program returning one of their members.
   The sharp estimate treats equality at the multiplicative boundary.
-* The unrestricted graph theorem at three successor steps after any positive
-  prefix already stands independently; see [SUFFIX_FAMILY.md](SUFFIX_FAMILY.md).
-  Generalizing that partial result to four arbitrary sorted CNF blocks
-  requires composing three budgets and verifying the exact root theorem.
+* [FourBlockParameters](lean/W19FourBlockParameters.lean) and
+  [ChainStage](lean/W19ChainStage.lean) compose three ordinal increments
+  after the first nonempty prefix. The top seed argument and uniform
+  bounds transfer the two physical shapes to the original source.
+  [FourSummands](lean/W19FourSummands.lean) splits every qualifying Cantor
+  normal form at its last three terms, counting coefficients exactly.
+* [GlobalNecessary](lean/W19GlobalNecessary.lean) proves that every
+  countable β≥3 with the positive relation has form ω^γ for countable
+  γ having at most three expanded Cantor terms. The general positive
+  one- and two-term theorem still needs its own Lean proof. The first
+  unresolved three-term example is β=ω³.

@@ -1,0 +1,4 @@
+import W19FourBlockNegative
+#print axioms W19FourBlockNegative.negative_lift
+#print axioms W19FourBlockNegative.negative
+#print axioms W19FourBlockNegative.countable_ClassE_negative
