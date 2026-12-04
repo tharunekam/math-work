@@ -5,7 +5,7 @@
   "worker": "w30",
   "branch": "research/math-fleet/w30",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T21:57:05Z",
+  "updated_at": "2026-12-04T21:58:54Z",
   "generation": 2,
   "operations_claim_commit": "874859f606e412995c804454bb10cdad0945790e",
   "scope": "Disprove the full registered universal formula by proving no 215-tile packing exists on the unrestricted 33 by 33 board.",
@@ -377,7 +377,7 @@
     "receipt": "verification/round8-47428206526/physical-cases/isolated-profile-receipt.json"
   },
   "actual_upper_certificate": {
-    "status": "ALL96_COLUMN_CHECKS_KERNEL_PASSED_GEOMETRIC_ASSEMBLY_PENDING",
+    "status": "GENERIC31_AND96_FINITE_CHECKS_PASSED_ACTUAL_CAP_ASSEMBLY_RUNNING",
     "assembly_proposal": "b880944be31ac9bc0aad58478e95fcfabedcb596",
     "source": "formal/cap-dp/WCF16B2Cap.lean",
     "conclusion": "5 <= the number of holes in the upper16x33 cap, for every registered packing",
@@ -394,7 +394,8 @@
     "seam_checked": true,
     "receipt": "verification/full-round-47429698118/CONCLUSION.md",
     "physical_transition_checked": true,
-    "seam_receipt": "verification/round11-47431632524/wcf-seam/CHECKER-RECEIPT.json"
+    "seam_receipt": "verification/round11-47431632524/wcf-seam/CHECKER-RECEIPT.json",
+    "generic_run": 47432812664
   },
   "unconditional_lower": {
     "status": "NATIVE_COMPLETE_NOT_KERNEL",
@@ -405,120 +406,41 @@
     "receipt": "audit/lower-row-mdd/unrestricted-log.txt"
   },
   "latest_diagnostics": {
-    "commit": "30222ff337dfc2ad906398eb3f92b64c792dc262",
-    "run": 47431632524,
-    "profiles": [
+    "source": "42219b0afd5a7ca4cf7621c3df4020edc07eea65",
+    "run": 47432812664,
+    "summaries": [
       {
-        "profile": "upper-stack",
+        "profile": "upper-seam",
+        "passed": true,
+        "audits": 9
+      },
+      {
+        "profile": "upper-envelope",
+        "passed": true,
+        "audits": 9
+      },
+      {
+        "profile": "upper-chart",
+        "passed": true,
+        "audits": 13
+      },
+      {
+        "profile": "upper-history",
         "passed": false,
-        "axiom_declarations": 0,
-        "artifact": 15894355162,
-        "commands": [
-          {
-            "module": "UpperStack",
-            "exit": 137,
-            "seconds": 106.52360847900002,
-            "peak_kib": 14863748
-          }
-        ]
+        "audits": 0
       },
       {
-        "profile": "wcf-seam",
-        "passed": true,
-        "axiom_declarations": 2,
-        "artifact": 15893494131,
-        "commands": [
-          {
-            "module": "AuditWCFSeam",
-            "exit": 0,
-            "seconds": 3.472133265000025,
-            "peak_kib": 7188532
-          },
-          {
-            "module": "WCFSeamIsolated",
-            "exit": 0,
-            "seconds": 3.7727153799999655,
-            "peak_kib": 7211216
-          }
-        ]
-      },
-      {
-        "profile": "physical-stack",
-        "passed": true,
-        "axiom_declarations": 5,
-        "artifact": 15893324209,
-        "commands": [
-          {
-            "module": "AuditPhysicalStack",
-            "exit": 0,
-            "seconds": 3.7234087550000083,
-            "peak_kib": 7189752
-          },
-          {
-            "module": "PhysicalStack",
-            "exit": 0,
-            "seconds": 5.326526199,
-            "peak_kib": 7238296
-          }
-        ]
-      },
-      {
-        "profile": "shared-c09",
-        "passed": true,
-        "axiom_declarations": 6,
-        "artifact": 15891599020,
-        "commands": [
-          {
-            "module": "AuditSharedC09",
-            "exit": 0,
-            "seconds": 2.469951954999999,
-            "peak_kib": 7182544
-          },
-          {
-            "module": "WCF16B2SharedC09",
-            "exit": 0,
-            "seconds": 27.567219179000006,
-            "peak_kib": 11389376
-          }
-        ]
-      },
-      {
-        "profile": "corner-signatures",
-        "passed": true,
-        "axiom_declarations": 9,
-        "artifact": 15893408798,
-        "commands": [
-          {
-            "module": "AuditCornerSignatures",
-            "exit": 0,
-            "seconds": 2.369449086000003,
-            "peak_kib": 7180984
-          },
-          {
-            "module": "CornerSignatures",
-            "exit": 0,
-            "seconds": 4.322474353000018,
-            "peak_kib": 7415348
-          }
-        ]
+        "profile": "upper-spill",
+        "passed": false,
+        "audits": 0
       },
       {
         "profile": "diagonal-local",
-        "passed": false,
-        "axiom_declarations": 0,
-        "artifact": 15893483737,
-        "commands": [
-          {
-            "module": "DiagonalLocal",
-            "exit": 1,
-            "seconds": 5.22552096199999,
-            "peak_kib": 7211932
-          }
-        ]
+        "passed": true,
+        "audits": 36
       }
     ],
-    "upper_failure": "OOM_EXIT137_NO_DIAGNOSTICS",
-    "next": "Isolate upper modules and finish their assembly; recheck all36 diagonal declarations."
+    "remaining_upper_spill_diagnostics": 2
   },
   "kernel_benchmarks": {
     "status": "ALL_REAL_BENCHMARKS_PASSED",
@@ -565,11 +487,12 @@
     "run": 47431632524
   },
   "diagonal_bridge": {
-    "status": "CORE_COMPILED_LOCAL_TWO_REWRITES_REPAIRED_AWAITING_RECHECK",
+    "status": "KERNEL_CHECKED_36_DECLARATIONS",
     "source": "formal/compact33/Diagonal.lean",
     "theorems": 21,
     "full_root_solved": false,
-    "audited_declarations_next": 36
+    "audited_declarations_next": 36,
+    "receipt": "verification/round12-47432812664/diagonal-local/CHECKER-RECEIPT.json"
   },
   "unconditional_q2552_low": {
     "status": "NATIVE_INDEPENDENTLY_VERIFIED_NOT_KERNEL",

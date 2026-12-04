@@ -1051,6 +1051,69 @@
       ],
       "control": "ForcedCornerResult",
       "audit": "AuditForcedCornerResult"
+    },
+    "actual-cap": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperEnvelope",
+        "WCF16B2Data",
+        "WCFSeamIsolated",
+        "SparseMoves",
+        "WCF16B2SC00",
+        "WCF16B2SC01",
+        "WCF16B2SC02",
+        "WCF16B2SC03",
+        "WCF16B2SC04",
+        "WCF16B2SC05",
+        "WCF16B2SC06",
+        "WCF16B2SC07",
+        "WCF16B2SC08",
+        "WCF16B2SC09",
+        "WCF16B2SC10",
+        "WCF16B2SC11",
+        "WCF16B2SC12",
+        "WCF16B2SC13",
+        "WCF16B2SC14",
+        "WCF16B2SC15",
+        "WCF16B2SparseCap",
+        "PhysicalBudget",
+        "SymmetryCounts",
+        "CornerTwo",
+        "PhysicalCases"
+      ],
+      "control": "CapPhysicalCases",
+      "audit": "AuditActualCap",
+      "closed_column_checks": 96,
+      "closed_seam_checks": 1,
+      "physical_registered_conclusion": true
+    },
+    "diagonal-counts": {
+      "core": "Compact33",
+      "dependencies": [
+        "Diagonal",
+        "DiagonalLocal",
+        "PhysicalBudget"
+      ],
+      "control": "DiagonalCounts",
+      "audit": "AuditDiagonalCounts",
+      "audited_declarations": 16
     }
   },
   "files": {
@@ -1677,6 +1740,26 @@
     "AuditForcedCornerResult.lean": {
       "bytes": 88,
       "sha256": "8b877a6823e96f80467d15a311b701dcce4b2cc795416b3b71fbc9f1ec2b4274"
+    },
+    "WCF16B2SparseCap.lean": {
+      "bytes": 3469,
+      "sha256": "f74d0e7170456dd0f09ae60c8a7a0692408b7440abfa53caf44e982078d9969f"
+    },
+    "CapPhysicalCases.lean": {
+      "bytes": 352,
+      "sha256": "9f3e85f344fd9bc63995d46d82def8030ef9278c9c1223912f1b801e70a37603"
+    },
+    "AuditActualCap.lean": {
+      "bytes": 142,
+      "sha256": "5d05cc1a3410ca1ea74d86249dbda06ebd8c84249757d67fb9f5cd9dd659f044"
+    },
+    "DiagonalCounts.lean": {
+      "bytes": 8755,
+      "sha256": "9d366ab21f56cd94b0cd0a703f72eeb68bed39fa025782c1f8c307c1a334cf5f"
+    },
+    "AuditDiagonalCounts.lean": {
+      "bytes": 893,
+      "sha256": "a69c434f9a64e39f79ddcb2db41610d1562c04dc5632578695148e9d8ae50d6a"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"
