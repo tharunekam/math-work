@@ -1,0 +1,197 @@
+name: W18 weighted degree rounding checkpoint and guarded release
+on:
+  push:
+    branches: [research/w18-degree-rounding-run7-1917]
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Verify exact paper experiment, checkpoint, and release using pinned planner
+        env:
+          GH_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, urllib.request, time, platform
+          repo = "tharunekam/math-work"
+          key = "lefttosolve:Erdos552.erdos_552.parts.ii"
+          run = "w18-continuation-20261204-run7-1917"
+          checkpoint = None
+          previous_checkpoint = "b51771141b065a2cea46da5aa705eb952d7bd1fe"
+          planner_pin = "acdedcfaec0464c2a40ba8b1d800e79e29f2e8bf"
+          path = "research/agent-operations/CONTROL.json"
+          root = pathlib.Path.cwd()
+          token = os.environ["GH_AUTH_TOKEN"]
+          def get(path):
+              req = urllib.request.Request("https://api.github.com/repos/"+repo+"/"+path, headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","User-Agent":"w18-guarded-claim"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.load(resp)
+          def head(branch):
+              return git("ls-remote","--exit-code","origin","refs/heads/"+branch).stdout.split()[0]
+          def blob(raw):
+              return hashlib.sha1(("blob %d\0" % len(raw)).encode()+raw).hexdigest()
+          def read(path, commit, dest, expected=None):
+              for retry in range(5):
+                  try:
+                      doc = get("contents/"+path+"?ref="+commit)
+                      break
+                  except urllib.error.HTTPError:
+                      if retry==4: raise
+                      time.sleep(2)
+              raw = base64.b64decode(doc["content"])
+              sha = blob(raw)
+              assert sha == doc["sha"] and (expected is None or sha == expected)
+              (root/dest).write_bytes(raw)
+              return sha
+          env = dict(os.environ)
+          env.pop("GH_AUTH_TOKEN", None)
+          for k in list(env):
+              if k.startswith("GIT_CONFIG_"):
+                  env.pop(k)
+          git_env = dict(env)
+          git_env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
+                         GIT_CONFIG_VALUE_0="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+token).encode()).decode(),
+                         GIT_TERMINAL_PROMPT="0")
+          def git(*args, check=True):
+              return subprocess.run(["git",*args], cwd=root/"checkout", env=git_env, check=check, capture_output=True, text=True)
+          read("tools/agent_claims.py",planner_pin,"agent_claims.py","64238cfd456f6017c3e78dbf0747b44ac0cb435d")
+          (root/"checkout").mkdir()
+          git("init","-q")
+          git("remote","add","origin","https://github.com/"+repo+".git")
+          git("config","user.name","github-actions[bot]")
+          git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+          # Verify the reconciled generation-5 claim before touching the worker.
+          prefix="research/math-fleet/workers/w18/runs/20261204-erdos552/"
+          worker="research/math-fleet/w18"
+          def owner():
+              oh=head("agent-operations")
+              read(path,oh,"owner.json")
+              rec=json.loads((root/"owner.json").read_bytes())["tasks"][key]
+              assert rec["run_id"]==run and rec["generation"]==5 and rec["phase"]=="work"
+              assert rec["checkpoint"]["commit"]==previous_checkpoint
+              assert rec["expires_at"] and dt.datetime.fromisoformat(rec["expires_at"])>dt.datetime.now(dt.UTC)
+              return oh
+          owner()
+          legacy_initial=head("math-fleet-control")
+          assert head(worker)==previous_checkpoint
+          source_head=os.environ["GITHUB_SHA"]
+          note="notes/WEIGHTED_DEGREE_ROUNDING.md"
+          source="experiments/check_weighted_degree_rounding.js"
+          output_path="experiments/weighted-degree-rounding-checks.json"
+          read(prefix+note,source_head,"note.md")
+          read(prefix+source,source_head,"check.js")
+          source_raw=(root/"check.js").read_bytes()
+          read(prefix+output_path,source_head,"expected.json")
+          git("fetch","--no-tags","--depth=1","origin","refs/heads/"+worker)
+          assert git("rev-parse","FETCH_HEAD").stdout.strip()==previous_checkpoint
+          git("checkout","--detach","-f",previous_checkpoint)
+          work=root/"checkout"/prefix
+          (work/note).write_bytes((root/"note.md").read_bytes())
+          (work/source).write_bytes(source_raw)
+          raw_output=subprocess.check_output(["node",str(work/source)],env=env)
+          assert raw_output==(root/"expected.json").read_bytes(), "Independent JS output mismatch"
+          (work/output_path).write_bytes(raw_output)
+          print(raw_output.decode())
+          status_path=work/"verification/STATUS.json"
+          status=json.loads(status_path.read_bytes())
+          for fn,sha in status["helper_files"].items():
+              assert hashlib.sha256((work/"lean"/fn).read_bytes()).hexdigest()==sha
+          assert status["root_proved"] is False and status["official_checker_accepted"] is False
+          progress="""
+
+          ## Generation 5: global weighted degree rounding and exceptional degree counts
+
+          The paper theorem in notes/WEIGHTED_DEGREE_ROUNDING.md uses the exact nonregular A² identity and degree-excess budget to establish a weighted positive-degree-class inequality for arbitrary C4-free graphs meeting a fixed lower degree band. At N=b²-H with H=Theta(b) and minimum degree at least b-C for fixed C, any graph of mean at least b must be b-regular for sufficiently large b; this is an average-degree theorem and does not assume min degree b. At N=q²-1, minimum degree q-1 and mean at least q, the degree-(q+2) class has at most q vertices, with an exact tradeoff between that class and total surplus, and the global edge surplus over qN/2 is at most N(sqrt(8q-12)-1)/(2(q+1)) for q>=23. The prior subfield witnesses give Omega(q) lower surplus, so the gap is now O(q^(3/2)) versus Omega(q). The nonregular commutator gives additional forced defect crossing incidences around exceptional vertices. An independent exact-integer experiment exhausts 33,866 labeled graphs on 2 through 6 vertices, checks 8,596 C4-free graphs and 12,263 weighted thresholds, scans 1,047,540 incidence inequalities, and directly checks six binary-field graphs. Remote Node output matches the original exact output. This is not a kernel certificate and literature novelty is not claimed. The 73 Lean declarations and their hashes are unchanged. No global min-degree obstruction or all-orders construction, root verdict, or submission.
+          """
+          continuation="""
+
+          ## Generation 5 follow-up
+
+          Read notes/WEIGHTED_DEGREE_ROUNDING.md. The global degree-class inequality uses the nonregular matrix identity; at orders below b² by Theta(b), mean>=b forces regularity when minimum>=b-C for fixed C. This does not force the mean hypothesis from the minimum-degree condition; do not misapply it. At q²-1, a mean-at-least-q graph with minimum q-1 has at most q degree-(q+2) vertices and edge surplus O(q^(3/2)); the prior construction yields a linear lower surplus. Seek a genuine lower bound on constrained maximizers' mean or a global reconstruction at arbitrary fixed loss, not a reproof of the scalar bound. Generation 5's run identifier is historical after release/expiry. No new Lean certificate or root submission.
+          """
+          with (work/"PROGRESS.md").open("a") as f: f.write(progress)
+          with (work/"CONTINUATION.md").open("a") as f: f.write(continuation)
+          status["new_research_scope"] += " Generation 5 weighted degree rounding, average-degree regularity window and exact exceptional-class bounds are paper proofs with exact finite checks; no new Lean declarations."
+          status_path.write_text(json.dumps(status,indent=2,ensure_ascii=False)+"\n")
+          receipt={"status":"PAPER_PROOF_WITH_EXACT_FINITE_CHECKS","root_proved":False,"official_checker_accepted":False,"verified_lean_declarations_unchanged":73,"source_sha256":hashlib.sha256(source_raw).hexdigest(),"output_sha256":hashlib.sha256(raw_output).hexdigest(),"note_sha256":hashlib.sha256((work/note).read_bytes()).hexdigest(),"source_head":source_head,"prior_worker_checkpoint":previous_checkpoint,"workflow_run":"https://github.com/"+repo+"/actions/runs/"+os.environ["GITHUB_RUN_ID"],"python":platform.python_version(),"node":subprocess.check_output(["node","--version"],text=True).strip(),"local_output_hash_matched":True,"claim_commit":"38f8520f502a6a696bb4d1ba07770d99eeb5a4eb","claim_run":"https://github.com/"+repo+"/actions/runs/47406869049","claim_reconciliation":"Original pinned planner passed guarded pre-push assertions, nonforce push, and exact readback in successful claim CI. Generation 5, unique run and live lease independently read from the registry."}
+          receipt_path="verification/generation5-weighted-rounding-receipt.json"
+          (work/receipt_path).write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
+          changed=[prefix+x for x in [note,source,output_path,"PROGRESS.md","CONTINUATION.md","verification/STATUS.json",receipt_path]]
+          git("add","--",*changed)
+          assert set(git("diff","--cached","--name-only").stdout.splitlines())==set(changed)
+          git("commit","-q","-m","Prove weighted degree rounding and exceptional-class bounds for unrestricted near-square graphs")
+          checkpoint=git("rev-parse","HEAD").stdout.strip()
+          assert git("rev-parse","HEAD^").stdout.strip()==previous_checkpoint
+          assert head(worker)==previous_checkpoint and head("math-fleet-control")==legacy_initial
+          owner()
+          pushed=git("push","origin","HEAD:refs/heads/"+worker,check=False)
+          assert head(worker)==checkpoint, "Worker push not confirmed; no release"
+          print("WORKER_CHECKPOINT="+checkpoint)
+          print("WORKER_SOURCE_SHA256="+receipt["source_sha256"])
+          print("WORKER_OUTPUT_SHA256="+receipt["output_sha256"])
+          for attempt in range(1,6):
+              ops=head("agent-operations")
+              legacy=head("math-fleet-control")
+              if head("research/math-fleet/w18") != checkpoint:
+                  raise SystemExit("W18 checkpoint moved; no write")
+              a=read(path,ops,"ops.json")
+              b=read("research/math-fleet/CONTROL.json",legacy,"legacy.json")
+              before=json.loads((root/"ops.json").read_bytes())
+              old=before["tasks"][key]
+              if old["generation"]!=5 or old["run_id"]!=run or old["expires_at"] is None or dt.datetime.fromisoformat(old["expires_at"]) <= dt.datetime.now(dt.UTC) or old["checkpoint"]["commit"]!=previous_checkpoint or old["phase"]!="work":
+                  raise SystemExit("Generation 5 live owner checkpoint fence no longer matches; no write")
+              action={"op":"release","track":"lefttosolve","task":"Erdos552.erdos_552.parts.ii","run_id":run,"generation":5,"now":dt.datetime.now(dt.UTC).isoformat(),"checkpoint":{"commit":checkpoint,"path":"research/math-fleet/workers/w18/runs/20261204-erdos552/PROGRESS.md"}}
+              (root/"action.json").write_text(json.dumps(action))
+              output=subprocess.check_output([sys.executable,str(root/"agent_claims.py"),"--state",str(root/"ops.json"),"--action",str(root/"action.json"),"--head",ops,"--blob",a,"--legacy-state",str(root/"legacy.json"),"--legacy-head",legacy,"--legacy-blob",b],env=env)
+              p=json.loads(output)
+              if not p["changed"] or p["status"]!="release":
+                  raise SystemExit("Planner declined: "+p["status"])
+              assert p["task"]==key and p["generation"]==5 and p["run_id"]==run and p["expected_head"]==ops and p["expected_blob"]==a and p["legacy_head"]==legacy
+              raw=p["content"].encode()
+              assert blob(raw)==p["new_blob"]
+              after=json.loads(raw)
+              assert after["revision"]==before["revision"]+1
+              new=after["tasks"][key]
+              assert new["generation"]==5 and new["run_id"]==run and new["expires_at"] is None and new["checkpoint"]==action["checkpoint"]
+              before.pop("revision"); after.pop("revision")
+              before["tasks"].pop(key); after["tasks"].pop(key)
+              assert before==after
+              git("fetch","--no-tags","--depth=1","origin","refs/heads/agent-operations")
+              if git("rev-parse","FETCH_HEAD").stdout.strip()!=ops:
+                  print("Attempt",attempt,"operations moved during fetch; replan")
+                  continue
+              git("checkout","--detach","-f",ops)
+              assert (root/"checkout"/path).read_bytes()==(root/"ops.json").read_bytes()
+              (root/"checkout"/path).write_bytes(raw)
+              git("add","--",path)
+              git("commit","-q","-m","Release exact Erdos552(ii) continuation generation 5 via original planner")
+              commit=git("rev-parse","HEAD").stdout.strip()
+              assert git("rev-parse","HEAD^").stdout.strip()==ops
+              if head("math-fleet-control")!=legacy or head("agent-operations")!=ops or head("research/math-fleet/w18")!=checkpoint:
+                  print("Attempt",attempt,"snapshot moved before push; replan")
+                  continue
+              # Normal non-forced fast-forward from the exact observed parent.
+              pushed=git("push","origin","HEAD:refs/heads/agent-operations",check=False)
+              observed=head("agent-operations")
+              read(path,observed,"observed.json")
+              observed_record=json.loads((root/"observed.json").read_bytes())["tasks"][key]
+              if observed_record==new:
+                  assert get("git/commits/"+commit)["parents"][0]["sha"]==ops
+                  print("RELEASE_COMMIT="+commit)
+                  print("RELEASE_OBSERVED_HEAD="+observed)
+                  print("RELEASE_BLOB="+p["new_blob"])
+                  print("RELEASE_PREVIOUS_HEAD="+ops)
+                  print("RELEASE_LEGACY_HEAD="+legacy)
+                  print("RELEASE_PLAN_SHA256="+hashlib.sha256(output).hexdigest())
+                  print("RELEASE_RECORD="+json.dumps(new,sort_keys=True))
+                  break
+              if pushed.returncode==0:
+                  raise SystemExit("Push reported success but release readback differed; stop")
+              if observed==ops:
+                  raise SystemExit("Push rejected without a moving head; stop")
+              print("Attempt",attempt,"non-fast-forward or ambiguous push not applied; replan")
+          else:
+              raise SystemExit("All exact snapshot attempts conflicted")
+          PY
