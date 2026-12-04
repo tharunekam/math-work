@@ -218,3 +218,7 @@ Reran wire decoding and the independent arithmetic verifier for every listed cel
 ### Exhaustive exact arithmetic coverage of the entire strengthened family
 
 The last external case, cell 12, passed independent exact rational replay and binary reconstruction: 24 splits, 25 leaves, 510 positive policies, 13260 row implications. Every one of the 32 complementary regions now has a mathematical certificate. The kernel-checked canonical reduction makes the remaining task explicit: full formal certificate replay, clean upstream checker, and submission. Status remains IN_PROGRESS.
+
+### Immutable all-region replay and modular Lean generation
+
+The independent isolated replay passed all 32 cells (105 leaves and 1582 selectors on the uniform route). The recommended mix uses eight structural regions and 97 affine leaves with 1560 selectors. The archive SHA256 is 9478432ddfab0d1d8d708779ff1a00265edb10a08a9e113559c40215cbd08278. Generated 97 modular leaf proofs and 24 context and composition pairs; these generated sources are not yet verified as a whole. CompactAffineLeaf and AffineWireTree are kernel-verified. The four-child submission fallback uses adjacent pair thresholds with four disjoint strata, since 927769 bytes of numerical proof modules exceed the single-file limit.
