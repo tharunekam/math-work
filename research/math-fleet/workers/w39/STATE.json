@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T23:26:04Z",
+  "updated_at": "2026-12-04T23:28:44Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Formalize the finite-period two-row exclusion; pursue simultaneous zero-residue and longer Catalan prefixes, checking all actual prime equality exceptions; assess candidate height and remaining rows.",
+  "next_action": "Reduce and verify the height cost of the simultaneous five-row covers; target nonzero Catalan residues at feasible heights rather than assuming most eligible C_t are 0 modulo a vast modulus. The full conjecture remains open.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -178,9 +178,17 @@
       ]
     },
     "four_rows": {
-      "status": "new formalization requested",
-      "claim": "On each specified progression every registered witness has Catalan index at least 5; no full-root implication",
-      "run": 47446182791
+      "status": "kernel_checked_both_parities",
+      "run": 47446182791,
+      "execution_commit": "d1c7b7bf9b0abd845d9a1b68ffbce6277c40897a",
+      "commands_per_job": 17,
+      "axioms_reports_per_job": 93,
+      "receipts": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-four-rows-47446182791",
+      "jobs": [
+        "https://github.com/tharunekam/math-work/actions/runs/47446182791/job/145436108036",
+        "https://github.com/tharunekam/math-work/actions/runs/47446182791/job/145436108454"
+      ],
+      "exact_scope": "Every registered witness on either specified arithmetic progression has Catalan index t≥5."
     }
   },
   "latest_cancelled_kernel": {
@@ -458,6 +466,13 @@
       },
       "verification": "exact grouped recurrence and CRT replay; not a Lean result",
       "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers/five-shifts"
+    },
+    "cost_reduction": {
+      "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers/five-shifts/cost-reduction",
+      "small_factors_bound": 2000000,
+      "positive_modulus_bits": 8843,
+      "zero_plus_four_modulus_bits": 44719,
+      "directly_verified": true
     }
   }
 }
