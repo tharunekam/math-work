@@ -45,9 +45,11 @@ def load_dependency_recovery(math_work, main):
             if not re.fullmatch(r"R[1-9][0-9]*", revision):
                 raise ValueError(f"invalid reduction revision for {path}")
             reason = f"lint: unknown reduction target {target}"
-        else:
+        elif path.startswith("proofs/"):
             target = stem
             reason = None
+        else:
+            raise ValueError(f"only proofs and reductions may enter dependency recovery: {path}")
         parent_id, _, hypothesis = target.rpartition(".")
         if (not re.fullmatch(r"H[1-9][0-9]*", hypothesis)
                 or not re.fullmatch(r"Green14\.W_3_15(?:\.R[1-9][0-9]*\.H[1-9][0-9]*)*\.R[1-9][0-9]*",
