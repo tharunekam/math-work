@@ -4,9 +4,9 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T07:18:58Z",
+  "updated_at": "2026-12-04T07:35:59Z",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
-  "phase": "DEGREE_17_OVER_50_FORMALIZATION",
+  "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
   "audit": {
     "guide_paths": [
@@ -57,19 +57,19 @@
     "lean": "leanprover/lean4:v4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "local_status": "BLOCKED_ENOSPC",
-    "details": "Local Lean remains blocked by ENOSPC; immutable GitHub Actions checks work with pinned Lean4.33.1/Mathlib.33 generic/region helper declarations previously passed; current extension pending. Full target unverified.",
+    "details": "Local Lean remains blocked by ENOSPC. Pinned immutable hosted checks accepted69 research declarations including the degree17/50 sparse-mask theorem; full H1 still has one sorry.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Kernel-check cubic SOS, deficit coordinates and weighted two-slot rounding; remaining larger-degree region stays open.",
+  "next_action": "Verify generic capacity-aware rounding and the heavy-vertex >=17/80 construction; solve the remaining larger-degree arbitrary-weight case; then exact upstream integration and official checker.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
   "helper_verification": {
-    "run_id": 47285958434,
-    "job_id": 144882561575,
-    "evidence_commit": "9d195c4ae22ea31c81f1f9494482cd7c80be3167",
+    "run_id": 47289875600,
+    "job_id": 144895423232,
+    "evidence_commit": "3a9476d8ddc28b556f4e3fc9f3e59db892524c1e",
     "helper_kernel_checked": true,
-    "helper_count": 33,
+    "helper_count": 69,
     "files": [
       {
         "axioms": {
@@ -117,6 +117,16 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaStructure.base0_weighted_energies": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.base5_weighted_energies": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaStructure.certNat_column": [
             "propext",
             "Classical.choice",
@@ -128,6 +138,21 @@
             "Quot.sound"
           ],
           "MathFleetVegaStructure.certNat_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_nonneg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_sum": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.degree34_capacity": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -157,12 +182,32 @@
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaStructure.mass_base0_degree": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.mass_base5_degree": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaStructure.sum_V": [
             "propext",
             "Classical.choice",
             "Quot.sound"
           ],
+          "MathFleetVegaStructure.sum_fin16": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "MathFleetVegaStructure.two_slot_sparse": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.two_slot_weighted_sparse": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -176,8 +221,8 @@
         "file": "VegaStructure.lean",
         "helper_kernel_checked": true,
         "kernel_exit_code": 0,
-        "source_bytes": 12402,
-        "source_sha256": "d4e8ae44a7991e84af1b38438726ab08f9903a7a4aebba13c09f1644fe1e3291"
+        "source_bytes": 21536,
+        "source_sha256": "c1b514d349ed3fe8070bd9b31e588dc5dc8ad485115ce086c409578b2fb8573b"
       },
       {
         "axioms": {
@@ -262,13 +307,154 @@
         "kernel_exit_code": 0,
         "source_bytes": 16987,
         "source_sha256": "0990ccddeebb63ac9a608b40939e72dcd343c57fabef87a9ad094614a3dece41"
+      },
+      {
+        "axioms": {
+          "MathFleetVegaDegree34.corrected_cubic_nonneg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_add": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_nonneg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_separable": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_sub": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_swap12": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_swap23": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.cubic_sym": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.degree34_polynomial": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.ell_nonneg": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.linear_A": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_B": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.linear_R": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.symmetrized_nonneg": [
+            "propext"
+          ],
+          "MathFleetVegaDegree34.tensor_cubic_nonneg": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.tensor_expansion": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaDegree34.tensor_weight_identity": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_degree0": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_degree5": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_weight10": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_weight11": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_weight12": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_weight13": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_weight8": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.deficit34_weight9": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.degree34_graph_polynomial": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MathFleetVegaStructure.degree34_sparse_mask": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "file": "VegaDegree34.lean",
+        "helper_kernel_checked": true,
+        "kernel_exit_code": 0,
+        "source_bytes": 38858,
+        "source_sha256": "a3f4e52a76554b716ea35025b2b2004f2212728e567235e60888436d5ce69097"
       }
     ],
     "target_verified": false
   },
   "pending_helpers": [
     "candidates/CapEndpoints.lean.inc (uncompiled research fragment)",
-    "VegaStructure.lean degree-17/50 deficit/capacity extension (kernel check pending)"
+    "capacity-aware fractional rounding (in development)",
+    "heavy-vertex >=17/80 fractional construction (in development)"
   ],
   "target_verified": false,
   "upstream_pr": null,

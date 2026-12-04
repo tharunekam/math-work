@@ -12,15 +12,16 @@ No upstream PR was created for this target. The exact proof path was absent on u
 
 ## Verified milestone
 
-[Run 47285958434](https://github.com/tharunekam/math-work/actions/runs/47285958434) accepted all **33 research helper declarations** at evidence commit `9d195c4ae22ea31c81f1f9494482cd7c80be3167`.
+[Run 47289875600](https://github.com/tharunekam/math-work/actions/runs/47289875600) accepted all **69 research helper declarations** at evidence commit `3a9476d8ddc28b556f4e3fc9f3e59db892524c1e`.
 
 | File | Audited declarations | SHA-256 |
 |---|---:|---|
 | MaskComplement.lean | 4 | 4cd83937f4368e69a9aa20afe31abb4b4d2d2ffdfaf2afed5bf84fc198e88382 |
-| VegaStructure.lean | 14 | d4e8ae44a7991e84af1b38438726ab08f9903a7a4aebba13c09f1644fe1e3291 |
+| VegaStructure.lean | 23 | c1b514d349ed3fe8070bd9b31e588dc5dc8ad485115ce086c409578b2fb8573b |
 | VegaCap.lean | 15 | 0990ccddeebb63ac9a608b40939e72dcd343c57fabef87a9ad094614a3dece41 |
+| VegaDegree34.lean | 27 | a3f4e52a76554b716ea35025b2b2004f2212728e567235e60888436d5ce69097 |
 
-The exact commands, working directories, exit codes, complete stdout/stderr, source hashes, manifest, and independent review are in `verification/receipts/47285958434/`. All three commands exited zero with empty stderr and no timeout. The complete stdout retains compiler/linter warnings. Every audited declaration depends only on propext, Classical.choice, Quot.sound.
+The exact commands, working directories, exit codes, complete stdout/stderr, source hashes, and independent review are in `verification/receipts/47289875600/`. All four commands exited zero with empty stderr and no timeout. Complete stdout retains compiler/linter warnings. Every audited declaration uses only propext, Classical.choice, Quot.sound; the finite integer certificate itself uses only propext.
 
 Runtime: Lean4.33.1, compiler819816b2e0a3bf405af45ae5c7af2491d8f5bee6; Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53; Mathlib0df444a360eaa60ab8c11dca51a86af692955474. All nine dependency commits are recorded in the raw result.
 
@@ -36,15 +37,19 @@ The graph uses vertices core0..7 and outer0..7. Q counts each undirected edge tw
 4. If weights are bounded coordinatewise by a/61, one fixed mask and pivot give paired energy <=287/3721<2/25. The cap vector sums to62/61; it is an upper bound vector, not a normalized weighting.
 5. If every weighted neighborhood has mass <=61/180, one of two core-endpoint neighborhoods has mass >=1/3. Filling from two nonadjacent outer vertices gives ordered half energy <=7/180<1/25. The complete Lean conclusion is a feasible mask/pivot witness.
 
+6. The previous degree region extends to **every weighted neighborhood <=17/50**. The proof uses normalized degree deficits p>=0 with sum p=1, exact linear coordinates for six outer weights, and a cubic certificate. After subtracting a square times a nonnegative linear form, all 4096 symmetrized coefficient cases are nonnegative. A generic cubic-sum argument proves the sum of two proportional-fill costs <=2/25. A verified weighted two-slot greedy lemma turns the better fractional construction into the exact feasible mask/pivot witness. This theorem needs only nonnegative weights, total weight one, and the degree bound.
+
+The standalone integer coefficient program and its exact output are saved as `experiments/degree34_certificate.js` and `experiments/degree34_certificate.json`. Lean independently checks the finite inequalities; the JavaScript calculation is not used as a trusted oracle.
+
 ## Precise remaining region
 
 Any failure of the target must satisfy its original nonnegativity, normalization, positivity, orientation, density, independent-set, pair-obstruction, and core-mass hypotheses. The checked lemmas additionally force:
 
 - some vertex weight >1/15;
 - some coordinate weight >a_i/61;
-- some weighted neighborhood mass >61/180.
+- some weighted neighborhood mass >17/50.
 
-The independence maximum is at least21/62 and, by the original hypothesis, below2/5. The three proved regions do not exhaust this residual domain. No valid universal certificate or counterexample has been found.
+The independence maximum is at least21/62 and, by the original hypothesis, below2/5. The proved regions do not exhaust this residual domain. No valid universal certificate or counterexample has been found.
 
 ## Exact experiments and excluded proof routes
 
@@ -61,9 +66,12 @@ The independence maximum is at least21/62 and, by the original hypothesis, below
 
 All these route obstructions concern restricted constructions. They do not refute the target. In particular, they are not claimed to satisfy its universal pair-obstruction hypothesis.
 
+- The exact degree341/1000 example in `experiments/degree34_capacity_obstruction.json` shows that the two fixed bases used in the degree17/50 proof need extra filler capacity immediately above that region. Its full exhaustive checker still finds sparse halves and pairs.
+- Extending the heavy-vertex proportional construction to all independent prefixes, using only the common independence ceiling, fails even at uniform weights. The minimum coarse bound over all feasible prefixes is425/7680>1/25; this only rules out that coarse universal bound.
+
 ## Continuation
 
-Keep this exact claim, read the saved proof sources and receipts, and attack the residual weighted-cost problem. The 304 greedy-fill family has survived the performed tests but has no universal proof. `candidates/CapEndpoints.lean.inc` is an uncompiled fragment for a rational-cap endpoint certificate; do not treat it as verified.
+Keep this exact claim, read the saved proof sources and receipts, and attack the residual weighted-cost problem. Current parallel work is a generic capacity-aware fractional-rounding lemma and a heavy-vertex fractional construction for weights at least17/80; both remain candidates until checked. The 304 greedy-fill family has survived the performed tests but has no universal proof. `candidates/CapEndpoints.lean.inc` is an uncompiled fragment for a rational-cap endpoint certificate; do not treat it as verified.
 
 Before a complete submission, re-fetch upstream main, match the exact target signature, inline or arrange only required Lean files, check zero sorry/admit/custom axioms, and run the unmodified official linter/checker on the clean upstream-based branch. Capture the complete official verdict before marking READY_FOR_PUBLISH, SUBMITTED, or MERGED.
 
