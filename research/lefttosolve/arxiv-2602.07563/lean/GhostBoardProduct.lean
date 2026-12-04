@@ -13,7 +13,7 @@ open WastlundGhostBoardSections WastlundGhostBoardLimit WastlundGhostBoardObserv
 open WastlundGhostBoardMoments WastlundExponentialBoard WastlundGhostDisintegration
 open WastlundGhostBoardMatchingLimit WastlundGhostBoardRegroup
 open WastlundGhostStatistic WastlundGhostStatisticLimit WastlundGhostMixed WastlundGhostMixedLimit
-open WastlundGhostRecurrenceLimit WastlundGhostSwitch
+open WastlundGhostRecurrenceLimit
 
 variable {m n : ℕ}
 

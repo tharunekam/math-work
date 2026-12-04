@@ -69,7 +69,9 @@ theorem permBoard_apply (e : Fin n ≃ Fin n) (a : Board m n) :
     permBoard e a = fun r j => a r (e.symm j) := by
   funext r j
   obtain ⟨i,rfl⟩ := e.surjective j
-  simpa only [Equiv.symm_apply_apply] using evalCoord e (a r) i
+  change coord e (a r) (e i) = a r (e.symm (e i))
+  rw [Equiv.symm_apply_apply]
+  exact evalCoord e (a r) i
 
 theorem totalTransport (e : Fin n ≃ Fin n) (a : Board m n) :
     boardTotal (permBoard e a)=boardTotal a := by
@@ -95,7 +97,7 @@ theorem invariant (k d : ℕ) (z : ℂ) (e : Fin n ≃ Fin n) (S : Finset (Fin n
   apply integral_congr_ae
   apply Filter.Eventually.of_forall
   intro v
-  simp only [Prod.fst, Prod.snd, totalTransport, familyRestrict]
+  simp only [familyRestrict]
   rw [fillTransport,permBoard_apply,←transportFamily]
   exact transportRecorded e _ a _ z d
 

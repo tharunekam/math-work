@@ -74,7 +74,12 @@ theorem nullTie (S : Finset (Fin n)) (s t : Support m n)
     change _ ↔ linear S s y-linear S t y=0
     exact sub_eq_zero.symm
   rw [he]
-  letI hboard : (volume : Measure (Board m n)).IsAddHaarMeasure := by infer_instance
+  letI hrow : (volume : Measure (Fin n → ℝ)).IsAddHaarMeasure := by
+    change (Measure.pi (fun _ : Fin n => (volume : Measure ℝ))).IsAddHaarMeasure
+    infer_instance
+  letI hboard : (volume : Measure (Board m n)).IsAddHaarMeasure := by
+    change (Measure.pi (fun _ : Fin m => (volume : Measure (Fin n → ℝ)))).IsAddHaarMeasure
+    infer_instance
   letI hactive : (volume : Measure (S → ℝ)).IsAddHaarMeasure := by
     change (Measure.pi (fun _ : S => (volume : Measure ℝ))).IsAddHaarMeasure
     infer_instance

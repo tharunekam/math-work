@@ -27,7 +27,8 @@ theorem measurableKnown (B : Obs U G → ℝ) (hB : Measurable B)
   · change Measurable (fun o => if j=c then gho U G o ⟨j,h⟩ else B o+1)
     by_cases e : j=c
     · simpa only [if_pos e] using measGho U G ⟨j,h⟩
-    · simpa only [if_neg e] using (hB.add (measurable_const (a:=(1:ℝ))))
+    · simp only [if_neg e]
+      fun_prop
 
 theorem actualKnown (B : Obs U G → ℝ) (s : {r : R ⊕ C // used U G r}) (c : C)
     (v : Board R C) :

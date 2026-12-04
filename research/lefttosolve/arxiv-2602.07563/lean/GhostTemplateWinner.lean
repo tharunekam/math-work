@@ -21,7 +21,9 @@ theorem recoverSupport (r : K ↪ R ⊕ C) (c : K ↪ C) (hr : respects r c) :
   constructor
   · rintro ⟨i,hi⟩
     refine ⟨physical (r i) (c i),Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩,?_⟩
-    exact (Prod.ext (idEmbed r c hr i) rfl).trans hi
+    change (rowId (physical (r i) (c i)),c i)=v
+    rw [idEmbed r c hr i]
+    exact hi
   · rintro ⟨e,he,eq⟩
     obtain ⟨i,_,hi⟩ := Finset.mem_map.mp he
     refine ⟨i,?_⟩

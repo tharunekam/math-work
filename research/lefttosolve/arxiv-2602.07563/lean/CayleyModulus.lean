@@ -21,8 +21,9 @@ theorem chart {w : ℂ} (hw : ‖w‖ ≤ 1) (hne : w ≠ 1) :
     nlinarith
   let s : ℂ := 2*(1-w)⁻¹-1
   refine ⟨s,?_,?_,?_⟩
-  · dsimp [s]
-    norm_num [Complex.sub_re,Complex.mul_re] <;> linarith
+  · change 0 ≤ (2*(1-w)⁻¹-1 : ℂ).re
+    rw [two_mul, Complex.sub_re, Complex.add_re, Complex.one_re]
+    linarith only [hr]
   · change 2*(1-w)⁻¹-1+1 ≠ 0
     rw [sub_add_cancel]
     exact mul_ne_zero (by norm_num) (inv_ne_zero hn)

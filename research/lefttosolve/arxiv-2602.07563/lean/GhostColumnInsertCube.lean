@@ -108,6 +108,7 @@ theorem insertion (S : Finset C) (b : C) (hb : b∉S) (B : ℝ) (hB : 0 ≤ B)
   apply integral_congr_ae
   apply Filter.Eventually.of_forall
   intro v
+  change (∫ t in Icc (0:ℝ) B, Y (e (v,t))) = ∫ t in (0:ℝ)..B, Y (e (v,t))
   rw [intervalIntegral.integral_of_le hB,integral_Icc_eq_integral_Ioc]
 
 end WastlundGhostColumnInsertCube
