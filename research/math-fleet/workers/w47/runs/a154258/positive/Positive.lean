@@ -51,13 +51,13 @@ private lemma fibStep_pow (M n : ℕ) :
     rw [pow_succ', Equiv.Perm.mul_apply, ih]
     change ((Nat.fib (n + 1) : ZMod M),
       (Nat.fib n : ZMod M) + (Nat.fib (n + 1) : ZMod M)) = _
-    simp only [Nat.succ_eq_add_one, show n + 1 + 1 = n + 2 by omega,
+    simp only [show n + 1 + 1 = n + 2 by omega,
       Nat.fib_add_two, Nat.cast_add]
 
 /-- An explicit common period, the order of the Fibonacci update on pairs modulo M. -/
 theorem fib_period_multiple (M : ℕ) (hM : M ≠ 0) :
     ∃ d > 0, ∀ i k : ℕ, Nat.fib (i + d * k) ≡ Nat.fib i [MOD M] := by
-  haveI : NeZero M := ⟨hM⟩
+  have : NeZero M := ⟨hM⟩
   refine ⟨orderOf (fibStep M), orderOf_pos _, ?_⟩
   intro i k
   apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
