@@ -75,14 +75,13 @@ theorem slots_nodup : slots.Nodup := by
 theorem catalog_nodup : catalog.Nodup := slots_nodup.filter _
 
 theorem mem_catalog (t : Slot) : t ∈ catalog ↔ (slotShape t ∩ nw).Nonempty := by
-  have listed : t ∈ slots := by
-    rcases t with ⟨i,j,a,b⟩
-    change (i,(j,(a,b))) ∈ (List.finRange 33) ×ˢ
-      ((List.finRange 33) ×ˢ ((List.finRange 2) ×ˢ (List.finRange 2)))
-    exact List.mem_product.mpr ⟨List.mem_finRange i, List.mem_product.mpr
-      ⟨List.mem_finRange j, List.mem_product.mpr ⟨List.mem_finRange a,List.mem_finRange b⟩⟩⟩
-  simpa only [catalog,List.mem_filter,listed,true_and,decide_eq_true_eq]
-    using selected_iff t
+  rcases t with ⟨i,j,a,b⟩
+  have in_slots : (i,j,a,b) ∈ slots := by
+    unfold slots
+    exact List.mem_product.mpr ⟨by simp, List.mem_product.mpr
+      ⟨by simp, List.mem_product.mpr ⟨by simp,by simp⟩⟩⟩
+  simp only [catalog,List.mem_filter,in_slots,true_and,decide_eq_true_eq]
+  exact selected_iff ⟨i,j,a,b⟩
 
 theorem catalog_length : catalog.length = 1152 := by decide
 
