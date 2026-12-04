@@ -1,0 +1,51 @@
+{
+  "kind": "source_only_review_of_final_pattern_normalization_repair",
+  "source_review_passed": true,
+  "source": {
+    "path": "c3333-pattern-final-normalization-repair-v1/PatternNormalization35Review.lean",
+    "sha256": "93baef25b12e1a6394864564018dc7a781a7f710bd9488738538f468bfc3161b",
+    "bytes": 5614
+  },
+  "previous_source": {
+    "path": "hosted-lean-bridges-v11/derived/PatternNormalization35Review.lean",
+    "sha256": "c34642267daa882a9d264d26de251a93a220d82d6046ceb4b0ae0bc021691d9f",
+    "bytes": 5550
+  },
+  "source_diff": {
+    "path": "c3333-pattern-final-normalization-repair-v1/source.diff",
+    "sha256": "ec662c4cbc0b512200fdbab59e7fe19af05897ae2b7a4324167c02dec9e4feb1",
+    "bytes": 1882
+  },
+  "observed_v11_failure": {
+    "run_id": 47307224294,
+    "job_id": 144953199047,
+    "head": "29087565e5cb657ac32f3ab6f10c68aea21af597",
+    "receipt": {
+      "path": "bridge-observations/47307224294/recovered/research-helper-receipt.json",
+      "sha256": "de654b5e69df6bead5c979a0dbae24984c6cc3df2300f399a8534c3b8dedce69",
+      "bytes": 71995
+    },
+    "artifact_integrity": {
+      "path": "bridge-observations/47307224294/artifact-integrity.json",
+      "sha256": "d69ee636c1558759b8b10e973a45d24655f89c2c6044443b95d6016739afbcc3",
+      "bytes": 19687
+    },
+    "reports": 183,
+    "required_reports": 191,
+    "failed_module": "PatternNormalization35Review",
+    "failed_module_exit": 1,
+    "failed_module_seconds": 3.8034964679999916,
+    "compiler_errors": 8
+  },
+  "review_findings": [
+    "Exact byte reconstruction from V11 succeeded with one proof edit and four alpha-renamed identifier occurrences. All eight public names and audit directives remain in order.",
+    "In the selected case, normalizeFamily reduces to F under the membership hypothesis. Simplification now proves that local equality. Rewriting the conclusion by the equality preserves its conjunction structure, whose three witnesses are packing and the two reflexive cardinality equalities.",
+    "The definition and the final existential use the ordinary identifier flagId. The final witness flag i has membership by representativeFlag_mem and satisfies patternFlagValue via i, reflexivity and the retained nwHoles witness.",
+    "The geometric premises include packing, C3333 and catalog membership. The candidate adds no unconditional catalog membership or full-target conclusion."
+  ],
+  "new_source_kernel_compiled": false,
+  "resource_behavior_measured": false,
+  "full_191_observed": false,
+  "official_checked": false,
+  "publication_ready": false
+}
