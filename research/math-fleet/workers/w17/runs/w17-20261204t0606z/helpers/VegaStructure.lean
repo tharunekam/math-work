@@ -119,6 +119,26 @@ theorem univ_eq : (Finset.univ : Finset V) =
     {L 0, L 1, L 2, L 3, L 4, L 5, L 6, L 7,
      R 0, R 1, R 2, R 3, R 4, R 5, R 6, R 7} := by decide
 
+theorem sum_V (f : V → ℝ) :
+    (∑ z, f z) =
+      f (Sum.inl 0) +
+      f (Sum.inl 1) +
+      f (Sum.inl 2) +
+      f (Sum.inl 3) +
+      f (Sum.inl 4) +
+      f (Sum.inl 5) +
+      f (Sum.inl 6) +
+      f (Sum.inl 7) +
+      f (Sum.inr 0) +
+      f (Sum.inr 1) +
+      f (Sum.inr 2) +
+      f (Sum.inr 3) +
+      f (Sum.inr 4) +
+      f (Sum.inr 5) +
+      f (Sum.inr 6) +
+      f (Sum.inr 7) := by
+  norm_num [univ_eq, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
 noncomputable def degree (w : V → ℝ) (v : V) : ℝ :=
   ∑ z : V, if adj v z then w z else 0
 noncomputable def mass (w : V → ℝ) (I : Finset V) : ℝ := ∑ z ∈ I, w z
@@ -151,9 +171,9 @@ theorem degree_cell_bounds
   have h13 := hd (R 5)
   have h14 := hd (R 6)
   have h15 := hd (R 7)
-  norm_num [degree, L, R, adj, univ_eq,
-    Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
-  norm_num [univ_eq, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at hw_sum
+  simp only [degree, sum_V, L, R] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  norm_num [adj, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  rw [sum_V] at hw_sum
   have hsum05 : 2 / 3 ≤ mass w base0 + mass w base5 := by
     norm_num [mass, base0, base5, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl]
     linarith only [hw_sum, h1, h2, h3, h4, h6, h7,
@@ -187,26 +207,6 @@ theorem degree_cell_bounds
 
 noncomputable def Q (f : V → ℝ) : ℝ :=
   ∑ x : V, ∑ y : V, if adj x y then f x * f y else 0
-
-theorem sum_V (f : V → ℝ) :
-    (∑ z, f z) =
-      f (Sum.inl 0) +
-      f (Sum.inl 1) +
-      f (Sum.inl 2) +
-      f (Sum.inl 3) +
-      f (Sum.inl 4) +
-      f (Sum.inl 5) +
-      f (Sum.inl 6) +
-      f (Sum.inl 7) +
-      f (Sum.inr 0) +
-      f (Sum.inr 1) +
-      f (Sum.inr 2) +
-      f (Sum.inr 3) +
-      f (Sum.inr 4) +
-      f (Sum.inr 5) +
-      f (Sum.inr 6) +
-      f (Sum.inr 7) := by
-  norm_num [univ_eq, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
