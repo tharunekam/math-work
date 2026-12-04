@@ -61,7 +61,7 @@ theorem incidentPairs_eq_image {A : Finset ℕ} {x : ℕ} (hx : x ∈ A) :
 theorem card_incidentPairs_of_mem {A : Finset ℕ} {x : ℕ} (hx : x ∈ A) :
     (incidentPairs A x).card = A.card - 1 := by
   rw [incidentPairs_eq_image hx,
-    Finset.card_image_of_injective (sortedPair_injective x),
+    Finset.card_image_of_injective (A.erase x) (sortedPair_injective x),
     Finset.card_erase_of_mem hx]
 
 theorem incidentPairs_eq_empty_of_not_mem {A : Finset ℕ} {x : ℕ} (hx : x ∉ A) :

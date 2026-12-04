@@ -33,8 +33,8 @@ def negativeLabels : Atom → Finset ℕ
 theorem atomLabels_eq_union (a : Atom) :
     atomLabels a = positiveLabels a ∪ negativeLabels a := by
   cases a <;> ext i <;>
-    simp only [atomLabels, positiveLabels, negativeLabels,
-      Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] <;> tauto
+    (simp only [atomLabels, positiveLabels, negativeLabels,
+      Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]; tauto)
 
 /-- Every atom in the proper universe has exactly three labels in the ambient set. -/
 theorem atomLabels_mem_universe {A : Finset ℕ} {a : Atom}

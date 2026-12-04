@@ -5,11 +5,11 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-04T21:58:46Z",
+  "timestamp": "2026-12-04T22:11:18Z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "6cd35ffb582bcbd261d308b9c50c3dcbd25c0ead",
+  "operations_claim_commit": "2fc9987b6aed861ca3efdc182b4639c63c3ad49c",
   "generation": 1,
-  "expires_at": "2026-12-04T23:23:05Z",
+  "expires_at": "2026-12-04T23:33:21Z",
   "upstream_path": "proofs/Erdos241.erdos_241.lean",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "scope": "Full B3 asymptotic f(N,3) ~ N^(1/3), with repetitions allowed.",
@@ -32,11 +32,14 @@
     "finite sixth-energy bound at nonzero differences",
     "abstract packing covariance contradiction with explicit structural hypotheses",
     "signed-packing intersection rigidity",
-    "doubled signed-image injectivity, exact cardinality and singleton fibers"
+    "doubled signed-image injectivity, exact cardinality and singleton fibers",
+    "exact mixed-triple universe and signed block packing counts",
+    "generic pruning and incidence bounds",
+    "finite arithmetic for the packing covariance argument"
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Inspect the 301-declaration development run and repair exact compiler diagnostics through the complete finite energy-gap candidate; preserve the unresolved coefficient-one root theorem.",
+  "next_action": "Check the corrected 301-declaration development request; address newly exposed source diagnostics while preserving the still-open Erdős 241 coefficient-one root.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "fac77e3b29c9f8c4c8a709d546b297b212020981",
@@ -81,84 +84,60 @@
   },
   "pending_development_check": {
     "status": "requested_unverified",
-    "requested_at": "2026-12-04T21:58:46Z",
+    "requested_at": "2026-12-04T22:11:18Z",
     "module_count": 41,
     "requested_declarations": 301,
-    "request_sha256": "ab7bd619f678e3d1f6183d80a1f6b759a0af831fc4add4b131978fa8e45d4106",
-    "new_modules": [
-      "W34PairDeficits",
-      "W34PackingVectors",
-      "W34PackingGap",
-      "W34TripleOrderings",
-      "W34SixCoordinates",
-      "W34RepeatedExceptions",
-      "W34CrossExceptions",
-      "W34SixFiberCover",
-      "W34EnergyGap"
-    ],
+    "request_sha256": "2146189b67197701436c943a6e5c3c3d95cea5db7f434291d81ccd7b7c66d7c1",
+    "new_modules": [],
     "driver_sha256": "a3adf16687f1ccf4784640ff33daea607dd86f0d4e1ccc661723f7b8b8ba6cf7",
     "source_sha256": {
-      "W34MixedTriples": "ef81fa413d69c00bd51fa0d83edbc1ac22ffe1dd70b36b5f6eef5ab1e57d6404",
-      "W34PackingNumerics": "9a21ab70dd83a03940cae2ee58b066ab3806d0d393dbbce7eba116ee60adc4ad",
-      "W34PairDeficits": "62e846ff0785b9e9044f24ff5667e0cdd7f45dd63cb29a5971a2b9cfb34562fb",
-      "W34PackingVectors": "3b118efa5eea7a81f70501f186d1e022c209bf10c9a4595ec4097f75d7a25c2f",
-      "W34PackingGap": "aea7f0c0ef43ed85f6ef28f14d0fca00b9d59b9a490f8dd582ceab99fb48b7a7",
-      "W34TripleOrderings": "692e0139a2bd29461b246cc8ae3c02284b99754d5cff52b0d6e5a46137e079ef",
-      "W34SixCoordinates": "28cc7fa0682776debe0f1743ba8d5fab7a18ce68e0c1eb8b5363cd08e7c52893",
-      "W34RepeatedExceptions": "f4ed0558996bdf0d13707d67d652c7be859735d3f6aedd50c6d7f09dfb47f92c",
-      "W34CrossExceptions": "37dd3f37aeceaadb0a314e63a711a7b6087a6d5f42ee39857906c96af8a997e4",
-      "W34SixFiberCover": "f073a372268b11b4b8bb8385a4070a0f0849cc4020f42ebe52191ece89e91327",
-      "W34EnergyGap": "622ae386f1e5ee893553326f3efc1a882ac77cf9c0ebe31538959d952841fa5f"
+      "W34PairIncidence": "6afa608f3f94b7151d804f21d139f25f5159ea70e40494f2c7347003343c8531",
+      "W34Pruning": "92f209114a5ca324802cc5115c90be26e99d6bd5bf7cb1fcc69ae5e13a4d4800",
+      "W34TripleOrderings": "330b52ee68bad7882ce8b16f425d15aedd9474599bbda1e450338303a61b1f62"
     },
     "repairs": [
-      "Use the implicit Finset.card_product_filter_lt theorem without an explicit A argument.",
-      "Prove the bad-label count by an explicit positive product and nlinarith.",
-      "Normalize the literal tuple projections in TripleOrderings before omega, as recommended by the independent source review."
+      "Supply the erased finite set explicitly to Finset.card_image_of_injective in PairIncidence.",
+      "Preserve the original three labels in TripleOrderings permutation branches by explicitly substituting d; omit a closed-goal tactic, and normalize both tuple projections before omega.",
+      "Remove the single unnecessary sequence-focus warning in Pruning without changing the theorem statement."
     ],
-    "prior_failed_run_id": 47430116668,
+    "prior_failed_run_id": 47433865665,
     "upstream_prerequisite": "FormalConjectures.ErdosProblems.«241»",
     "prerequisite_scope": "Pinned definition import only; upstream admitted conjectures are not used as proofs.",
     "finite_energy_gap_candidate": "For a repeated-multiset B3 set A with 6 <= |A| and nonzero integer t, E6(A,t) < (2-1/5000)|A|^3 + 67|A|^2, and its non-strict consequence.",
     "finite_energy_gap_checked": false,
-    "packing_scope": "Nine added proof candidates complete the proposed finite packing/covariance and exception-counting chain. Their statements and dependencies remain unverified until this exact run passes. The coefficient-one Erdős241 root asymptotic remains open.",
+    "packing_scope": "The complete finite packing and exception-counting candidates remain under development. The previous exact run accepted 177 of 301 declarations. The original coefficient-one asymptotic remains open.",
     "official_checked": false
   },
   "latest_failed_development_check": {
     "status": "development_failed",
-    "commit": "973e8f030ef95a1a5ec6890c7df8ea255fd20847",
-    "run_id": 47430116668,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47430116668",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47430116668/artifacts/15891148462",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47430116668/artifact/development-receipt.json",
-    "receipt_git_blob": "48ae3a7a5d1bf0825ff31e4c82abbf0c723c4b37",
-    "receipt_sha256": "eb32ae2249362e9fd03490922128086c361efd184984e339296a0f696d0a3ada",
-    "requested_modules": 32,
-    "requested_declarations": 230,
-    "passing_modules": 21,
-    "passed_declarations": 140,
+    "commit": "fa0f2393cb6b1ae500e6ebc2337c996354f69103",
+    "run_id": 47433865665,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47433865665",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47433865665/artifacts/15894268358",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47433865665/artifact/development-receipt.json",
+    "receipt_git_blob": "e3336a271f87b5dad0476772626ae6a94bab7e9f",
+    "receipt_sha256": "88dd5aecc107c13a6874b43886d0e78d0c21ebc2558e3800c222e4092231390c",
+    "requested_modules": 41,
+    "requested_declarations": 301,
+    "passing_modules": 26,
+    "passed_declarations": 177,
     "standard_axioms_only": true,
-    "empty_passing_compile_logs": true,
+    "empty_passing_compile_logs": false,
+    "empty_passing_compile_log_count": 25,
+    "style_warning_count": 1,
+    "style_warnings": [
+      {
+        "module": "W34Pruning",
+        "location": "37:65",
+        "reason": "unnecessary sequence focus",
+        "log": "artifact/module-22/compile.log"
+      }
+    ],
     "signed_packing_rigidity_passed": true,
     "double_signed_geometry_passed": true,
     "failed_modules": [
       {
-        "module": "W34MixedTriples",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34PackingFamily",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34Pruning",
-        "error": "compile exited 1"
-      },
-      {
         "module": "W34PairIncidence",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34IncidenceBasic",
         "error": "compile exited 1"
       },
       {
@@ -174,56 +153,87 @@
         "error": "compile exited 1"
       },
       {
-        "module": "W34PackingNumerics",
-        "error": "compile exited 1"
-      },
-      {
         "module": "W34PackingDeficits",
         "error": "compile exited 1"
       },
       {
         "module": "W34ConcretePruning",
         "error": "compile exited 1"
+      },
+      {
+        "module": "W34PairDeficits",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34PackingVectors",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34PackingGap",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34TripleOrderings",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34SixCoordinates",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34RepeatedExceptions",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34CrossExceptions",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34SixFiberCover",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34EnergyGap",
+        "error": "compile exited 1"
       }
     ],
+    "directly_failed_modules": [
+      "W34PairIncidence",
+      "W34TripleOrderings"
+    ],
+    "dependent_import_failures": 13,
     "official_checked": false
   },
   "latest_partial_development_check": {
     "status": "partial_pass_with_overall_development_failure",
-    "commit": "973e8f030ef95a1a5ec6890c7df8ea255fd20847",
-    "run_id": 47430116668,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47430116668",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47430116668/artifacts/15891148462",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47430116668/artifact/development-receipt.json",
-    "receipt_git_blob": "48ae3a7a5d1bf0825ff31e4c82abbf0c723c4b37",
-    "receipt_sha256": "eb32ae2249362e9fd03490922128086c361efd184984e339296a0f696d0a3ada",
-    "requested_modules": 32,
-    "requested_declarations": 230,
-    "passing_modules": 21,
-    "passed_declarations": 140,
+    "commit": "fa0f2393cb6b1ae500e6ebc2337c996354f69103",
+    "run_id": 47433865665,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47433865665",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47433865665/artifacts/15894268358",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47433865665/artifact/development-receipt.json",
+    "receipt_git_blob": "e3336a271f87b5dad0476772626ae6a94bab7e9f",
+    "receipt_sha256": "88dd5aecc107c13a6874b43886d0e78d0c21ebc2558e3800c222e4092231390c",
+    "requested_modules": 41,
+    "requested_declarations": 301,
+    "passing_modules": 26,
+    "passed_declarations": 177,
     "standard_axioms_only": true,
-    "empty_passing_compile_logs": true,
+    "empty_passing_compile_logs": false,
+    "empty_passing_compile_log_count": 25,
+    "style_warning_count": 1,
+    "style_warnings": [
+      {
+        "module": "W34Pruning",
+        "location": "37:65",
+        "reason": "unnecessary sequence focus",
+        "log": "artifact/module-22/compile.log"
+      }
+    ],
     "signed_packing_rigidity_passed": true,
     "double_signed_geometry_passed": true,
     "failed_modules": [
       {
-        "module": "W34MixedTriples",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34PackingFamily",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34Pruning",
-        "error": "compile exited 1"
-      },
-      {
         "module": "W34PairIncidence",
-        "error": "compile exited 1"
-      },
-      {
-        "module": "W34IncidenceBasic",
         "error": "compile exited 1"
       },
       {
@@ -239,18 +249,55 @@
         "error": "compile exited 1"
       },
       {
-        "module": "W34PackingNumerics",
-        "error": "compile exited 1"
-      },
-      {
         "module": "W34PackingDeficits",
         "error": "compile exited 1"
       },
       {
         "module": "W34ConcretePruning",
         "error": "compile exited 1"
+      },
+      {
+        "module": "W34PairDeficits",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34PackingVectors",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34PackingGap",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34TripleOrderings",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34SixCoordinates",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34RepeatedExceptions",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34CrossExceptions",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34SixFiberCover",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34EnergyGap",
+        "error": "compile exited 1"
       }
     ],
+    "directly_failed_modules": [
+      "W34PairIncidence",
+      "W34TripleOrderings"
+    ],
+    "dependent_import_failures": 13,
     "official_checked": false
   }
 }

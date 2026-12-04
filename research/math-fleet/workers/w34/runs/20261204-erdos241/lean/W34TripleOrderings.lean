@@ -35,8 +35,9 @@ theorem mem_permutations_of_multiset_eq
       rw [h]
       simp
     simpa only [Multiset.mem_cons, Multiset.notMem_zero, or_false] using hm
-  rcases hd with rfl | rfl | rfl
-  · have hp := (Multiset.cons_inj_right a).mp h
+  rcases hd with hda | hdb | hdc
+  · subst d
+    have hp := (Multiset.cons_inj_right a).mp h
     rcases pair_eq_cases hp with ⟨hbe, hcf⟩ | ⟨hbf, hce⟩
     · subst e
       subst f
@@ -44,7 +45,8 @@ theorem mem_permutations_of_multiset_eq
     · subst f
       subst e
       simp [permutations]
-  · have hleft :
+  · subst d
+    have hleft :
         (b ::ₘ a ::ₘ c ::ₘ (0 : Multiset ℕ)) =
           (a ::ₘ b ::ₘ c ::ₘ (0 : Multiset ℕ)) :=
       Multiset.cons_swap b a _
@@ -56,7 +58,8 @@ theorem mem_permutations_of_multiset_eq
     · subst f
       subst e
       simp [permutations]
-  · have hleft :
+  · subst d
+    have hleft :
         (c ::ₘ a ::ₘ b ::ₘ (0 : Multiset ℕ)) =
           (a ::ₘ b ::ₘ c ::ₘ (0 : Multiset ℕ)) := by
       rw [Multiset.cons_swap c a, Multiset.cons_swap c b]
@@ -132,7 +135,6 @@ theorem card_distinctOrderings {P : Finset ℕ} (hP : P.card = 3) :
       apply Finset.sum_const_nat
       intro c hc
       rw [Finset.offDiag_card, Finset.card_erase_of_mem hc, hP]
-      norm_num
     _ = 6 := by rw [hP]
 
 theorem sum_of_distinctOrdering
@@ -174,6 +176,7 @@ theorem blockOrderings_subset_sixFiber
   rcases Finset.mem_product.mp hzw with ⟨hz, hw⟩
   have hzSum := sum_of_distinctOrdering hcP hz
   have hwSum := sum_of_distinctOrdering hcQ hw
+  dsimp only at hzSum hwSum
   rcases mem_distinctOrderings.mp hz with ⟨hc, ha, hb, _, _, _⟩
   rcases mem_distinctOrderings.mp hw with ⟨hf, hd, he, _, _, _⟩
   apply mem_sixFiber.mpr
