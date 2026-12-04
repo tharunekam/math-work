@@ -46,95 +46,95 @@ private theorem localCoverage_sound (i : Nat) (h : LocalCoverage i) : IncidentCo
   intro j hj hij v hv hev
   obtain ⟨k, _, hk, hv', hi', hj'⟩ := h j hj hij v hv hev
   refine ⟨Data.incidentRows[k]!, ?_, hv', hi', hj'⟩
-  rw [getElem!_pos _ _ hk]
+  rw [getElem!_pos Data.incidentRows k hk]
   exact Array.getElem_mem_toList hk
 
 
-private theorem attachment_0 : Block AttachmentCheck 0 4 := by decide
+private theorem attachment_0 : Block AttachmentCheck 0 4 := by decide +kernel
 
-private theorem attachment_4 : Block AttachmentCheck 4 4 := by decide
+private theorem attachment_4 : Block AttachmentCheck 4 4 := by decide +kernel
 
-private theorem attachment_8 : Block AttachmentCheck 8 4 := by decide
+private theorem attachment_8 : Block AttachmentCheck 8 4 := by decide +kernel
 
-private theorem attachment_12 : Block AttachmentCheck 12 4 := by decide
+private theorem attachment_12 : Block AttachmentCheck 12 4 := by decide +kernel
 
-private theorem attachment_16 : Block AttachmentCheck 16 4 := by decide
+private theorem attachment_16 : Block AttachmentCheck 16 4 := by decide +kernel
 
-private theorem attachment_20 : Block AttachmentCheck 20 4 := by decide
+private theorem attachment_20 : Block AttachmentCheck 20 4 := by decide +kernel
 
-private theorem attachment_24 : Block AttachmentCheck 24 4 := by decide
+private theorem attachment_24 : Block AttachmentCheck 24 4 := by decide +kernel
 
-private theorem attachment_28 : Block AttachmentCheck 28 4 := by decide
+private theorem attachment_28 : Block AttachmentCheck 28 4 := by decide +kernel
 
-private theorem attachment_32 : Block AttachmentCheck 32 4 := by decide
+private theorem attachment_32 : Block AttachmentCheck 32 4 := by decide +kernel
 
-private theorem attachment_36 : Block AttachmentCheck 36 4 := by decide
+private theorem attachment_36 : Block AttachmentCheck 36 4 := by decide +kernel
 
-private theorem attachment_40 : Block AttachmentCheck 40 4 := by decide
+private theorem attachment_40 : Block AttachmentCheck 40 4 := by decide +kernel
 
-private theorem attachment_44 : Block AttachmentCheck 44 4 := by decide
+private theorem attachment_44 : Block AttachmentCheck 44 4 := by decide +kernel
 
-private theorem attachment_48 : Block AttachmentCheck 48 4 := by decide
+private theorem attachment_48 : Block AttachmentCheck 48 4 := by decide +kernel
 
-private theorem attachment_52 : Block AttachmentCheck 52 4 := by decide
+private theorem attachment_52 : Block AttachmentCheck 52 4 := by decide +kernel
 
-private theorem attachment_56 : Block AttachmentCheck 56 4 := by decide
+private theorem attachment_56 : Block AttachmentCheck 56 4 := by decide +kernel
 
-private theorem attachment_60 : Block AttachmentCheck 60 4 := by decide
+private theorem attachment_60 : Block AttachmentCheck 60 4 := by decide +kernel
 
-private theorem attachment_64 : Block AttachmentCheck 64 4 := by decide
+private theorem attachment_64 : Block AttachmentCheck 64 4 := by decide +kernel
 
-private theorem attachment_68 : Block AttachmentCheck 68 4 := by decide
+private theorem attachment_68 : Block AttachmentCheck 68 4 := by decide +kernel
 
-private theorem attachment_72 : Block AttachmentCheck 72 4 := by decide
+private theorem attachment_72 : Block AttachmentCheck 72 4 := by decide +kernel
 
-private theorem attachment_76 : Block AttachmentCheck 76 4 := by decide
+private theorem attachment_76 : Block AttachmentCheck 76 4 := by decide +kernel
 
-private theorem attachment_80 : Block AttachmentCheck 80 4 := by decide
+private theorem attachment_80 : Block AttachmentCheck 80 4 := by decide +kernel
 
-private theorem attachment_84 : Block AttachmentCheck 84 4 := by decide
+private theorem attachment_84 : Block AttachmentCheck 84 4 := by decide +kernel
 
-private theorem attachment_88 : Block AttachmentCheck 88 4 := by decide
+private theorem attachment_88 : Block AttachmentCheck 88 4 := by decide +kernel
 
-private theorem attachment_92 : Block AttachmentCheck 92 4 := by decide
+private theorem attachment_92 : Block AttachmentCheck 92 4 := by decide +kernel
 
-private theorem attachment_96 : Block AttachmentCheck 96 4 := by decide
+private theorem attachment_96 : Block AttachmentCheck 96 4 := by decide +kernel
 
-private theorem attachment_100 : Block AttachmentCheck 100 4 := by decide
+private theorem attachment_100 : Block AttachmentCheck 100 4 := by decide +kernel
 
-private theorem attachment_104 : Block AttachmentCheck 104 4 := by decide
+private theorem attachment_104 : Block AttachmentCheck 104 4 := by decide +kernel
 
-private theorem attachment_108 : Block AttachmentCheck 108 4 := by decide
+private theorem attachment_108 : Block AttachmentCheck 108 4 := by decide +kernel
 
-private theorem attachment_112 : Block AttachmentCheck 112 4 := by decide
+private theorem attachment_112 : Block AttachmentCheck 112 4 := by decide +kernel
 
-private theorem attachment_116 : Block AttachmentCheck 116 4 := by decide
+private theorem attachment_116 : Block AttachmentCheck 116 4 := by decide +kernel
 
-private theorem attachment_120 : Block AttachmentCheck 120 4 := by decide
+private theorem attachment_120 : Block AttachmentCheck 120 4 := by decide +kernel
 
-private theorem attachment_124 : Block AttachmentCheck 124 4 := by decide
+private theorem attachment_124 : Block AttachmentCheck 124 4 := by decide +kernel
 
-private theorem attachment_128 : Block AttachmentCheck 128 4 := by decide
+private theorem attachment_128 : Block AttachmentCheck 128 4 := by decide +kernel
 
-private theorem attachment_132 : Block AttachmentCheck 132 4 := by decide
+private theorem attachment_132 : Block AttachmentCheck 132 4 := by decide +kernel
 
-private theorem attachment_136 : Block AttachmentCheck 136 4 := by decide
+private theorem attachment_136 : Block AttachmentCheck 136 4 := by decide +kernel
 
-private theorem attachment_140 : Block AttachmentCheck 140 4 := by decide
+private theorem attachment_140 : Block AttachmentCheck 140 4 := by decide +kernel
 
-private theorem attachment_144 : Block AttachmentCheck 144 4 := by decide
+private theorem attachment_144 : Block AttachmentCheck 144 4 := by decide +kernel
 
-private theorem attachment_148 : Block AttachmentCheck 148 4 := by decide
+private theorem attachment_148 : Block AttachmentCheck 148 4 := by decide +kernel
 
-private theorem attachment_152 : Block AttachmentCheck 152 4 := by decide
+private theorem attachment_152 : Block AttachmentCheck 152 4 := by decide +kernel
 
-private theorem attachment_156 : Block AttachmentCheck 156 4 := by decide
+private theorem attachment_156 : Block AttachmentCheck 156 4 := by decide +kernel
 
-private theorem attachment_160 : Block AttachmentCheck 160 4 := by decide
+private theorem attachment_160 : Block AttachmentCheck 160 4 := by decide +kernel
 
-private theorem attachment_164 : Block AttachmentCheck 164 4 := by decide
+private theorem attachment_164 : Block AttachmentCheck 164 4 := by decide +kernel
 
-private theorem attachment_168 : Block AttachmentCheck 168 3 := by decide
+private theorem attachment_168 : Block AttachmentCheck 168 3 := by decide +kernel
 
 private theorem attachment_0_to_8 : Block AttachmentCheck 0 8 :=
   appendBlock (start := 0) (left := 4) (right := 4) attachment_0 attachment_4
@@ -267,219 +267,219 @@ theorem attachments_checked : ∀ i ∈ List.range 171, AttachmentCheck i := by
   exact attachment_0_to_171
 
 
-private theorem incident_0 : Block IncidentIndex 0 8 := by decide
+private theorem incident_0 : Block IncidentIndex 0 8 := by decide +kernel
 
-private theorem incident_8 : Block IncidentIndex 8 8 := by decide
+private theorem incident_8 : Block IncidentIndex 8 8 := by decide +kernel
 
-private theorem incident_16 : Block IncidentIndex 16 8 := by decide
+private theorem incident_16 : Block IncidentIndex 16 8 := by decide +kernel
 
-private theorem incident_24 : Block IncidentIndex 24 8 := by decide
+private theorem incident_24 : Block IncidentIndex 24 8 := by decide +kernel
 
-private theorem incident_32 : Block IncidentIndex 32 8 := by decide
+private theorem incident_32 : Block IncidentIndex 32 8 := by decide +kernel
 
-private theorem incident_40 : Block IncidentIndex 40 8 := by decide
+private theorem incident_40 : Block IncidentIndex 40 8 := by decide +kernel
 
-private theorem incident_48 : Block IncidentIndex 48 8 := by decide
+private theorem incident_48 : Block IncidentIndex 48 8 := by decide +kernel
 
-private theorem incident_56 : Block IncidentIndex 56 8 := by decide
+private theorem incident_56 : Block IncidentIndex 56 8 := by decide +kernel
 
-private theorem incident_64 : Block IncidentIndex 64 8 := by decide
+private theorem incident_64 : Block IncidentIndex 64 8 := by decide +kernel
 
-private theorem incident_72 : Block IncidentIndex 72 8 := by decide
+private theorem incident_72 : Block IncidentIndex 72 8 := by decide +kernel
 
-private theorem incident_80 : Block IncidentIndex 80 8 := by decide
+private theorem incident_80 : Block IncidentIndex 80 8 := by decide +kernel
 
-private theorem incident_88 : Block IncidentIndex 88 8 := by decide
+private theorem incident_88 : Block IncidentIndex 88 8 := by decide +kernel
 
-private theorem incident_96 : Block IncidentIndex 96 8 := by decide
+private theorem incident_96 : Block IncidentIndex 96 8 := by decide +kernel
 
-private theorem incident_104 : Block IncidentIndex 104 8 := by decide
+private theorem incident_104 : Block IncidentIndex 104 8 := by decide +kernel
 
-private theorem incident_112 : Block IncidentIndex 112 8 := by decide
+private theorem incident_112 : Block IncidentIndex 112 8 := by decide +kernel
 
-private theorem incident_120 : Block IncidentIndex 120 8 := by decide
+private theorem incident_120 : Block IncidentIndex 120 8 := by decide +kernel
 
-private theorem incident_128 : Block IncidentIndex 128 8 := by decide
+private theorem incident_128 : Block IncidentIndex 128 8 := by decide +kernel
 
-private theorem incident_136 : Block IncidentIndex 136 8 := by decide
+private theorem incident_136 : Block IncidentIndex 136 8 := by decide +kernel
 
-private theorem incident_144 : Block IncidentIndex 144 8 := by decide
+private theorem incident_144 : Block IncidentIndex 144 8 := by decide +kernel
 
-private theorem incident_152 : Block IncidentIndex 152 8 := by decide
+private theorem incident_152 : Block IncidentIndex 152 8 := by decide +kernel
 
-private theorem incident_160 : Block IncidentIndex 160 8 := by decide
+private theorem incident_160 : Block IncidentIndex 160 8 := by decide +kernel
 
-private theorem incident_168 : Block IncidentIndex 168 8 := by decide
+private theorem incident_168 : Block IncidentIndex 168 8 := by decide +kernel
 
-private theorem incident_176 : Block IncidentIndex 176 8 := by decide
+private theorem incident_176 : Block IncidentIndex 176 8 := by decide +kernel
 
-private theorem incident_184 : Block IncidentIndex 184 8 := by decide
+private theorem incident_184 : Block IncidentIndex 184 8 := by decide +kernel
 
-private theorem incident_192 : Block IncidentIndex 192 8 := by decide
+private theorem incident_192 : Block IncidentIndex 192 8 := by decide +kernel
 
-private theorem incident_200 : Block IncidentIndex 200 8 := by decide
+private theorem incident_200 : Block IncidentIndex 200 8 := by decide +kernel
 
-private theorem incident_208 : Block IncidentIndex 208 8 := by decide
+private theorem incident_208 : Block IncidentIndex 208 8 := by decide +kernel
 
-private theorem incident_216 : Block IncidentIndex 216 8 := by decide
+private theorem incident_216 : Block IncidentIndex 216 8 := by decide +kernel
 
-private theorem incident_224 : Block IncidentIndex 224 8 := by decide
+private theorem incident_224 : Block IncidentIndex 224 8 := by decide +kernel
 
-private theorem incident_232 : Block IncidentIndex 232 8 := by decide
+private theorem incident_232 : Block IncidentIndex 232 8 := by decide +kernel
 
-private theorem incident_240 : Block IncidentIndex 240 8 := by decide
+private theorem incident_240 : Block IncidentIndex 240 8 := by decide +kernel
 
-private theorem incident_248 : Block IncidentIndex 248 8 := by decide
+private theorem incident_248 : Block IncidentIndex 248 8 := by decide +kernel
 
-private theorem incident_256 : Block IncidentIndex 256 8 := by decide
+private theorem incident_256 : Block IncidentIndex 256 8 := by decide +kernel
 
-private theorem incident_264 : Block IncidentIndex 264 8 := by decide
+private theorem incident_264 : Block IncidentIndex 264 8 := by decide +kernel
 
-private theorem incident_272 : Block IncidentIndex 272 8 := by decide
+private theorem incident_272 : Block IncidentIndex 272 8 := by decide +kernel
 
-private theorem incident_280 : Block IncidentIndex 280 8 := by decide
+private theorem incident_280 : Block IncidentIndex 280 8 := by decide +kernel
 
-private theorem incident_288 : Block IncidentIndex 288 8 := by decide
+private theorem incident_288 : Block IncidentIndex 288 8 := by decide +kernel
 
-private theorem incident_296 : Block IncidentIndex 296 8 := by decide
+private theorem incident_296 : Block IncidentIndex 296 8 := by decide +kernel
 
-private theorem incident_304 : Block IncidentIndex 304 8 := by decide
+private theorem incident_304 : Block IncidentIndex 304 8 := by decide +kernel
 
-private theorem incident_312 : Block IncidentIndex 312 8 := by decide
+private theorem incident_312 : Block IncidentIndex 312 8 := by decide +kernel
 
-private theorem incident_320 : Block IncidentIndex 320 8 := by decide
+private theorem incident_320 : Block IncidentIndex 320 8 := by decide +kernel
 
-private theorem incident_328 : Block IncidentIndex 328 8 := by decide
+private theorem incident_328 : Block IncidentIndex 328 8 := by decide +kernel
 
-private theorem incident_336 : Block IncidentIndex 336 8 := by decide
+private theorem incident_336 : Block IncidentIndex 336 8 := by decide +kernel
 
-private theorem incident_344 : Block IncidentIndex 344 8 := by decide
+private theorem incident_344 : Block IncidentIndex 344 8 := by decide +kernel
 
-private theorem incident_352 : Block IncidentIndex 352 8 := by decide
+private theorem incident_352 : Block IncidentIndex 352 8 := by decide +kernel
 
-private theorem incident_360 : Block IncidentIndex 360 8 := by decide
+private theorem incident_360 : Block IncidentIndex 360 8 := by decide +kernel
 
-private theorem incident_368 : Block IncidentIndex 368 8 := by decide
+private theorem incident_368 : Block IncidentIndex 368 8 := by decide +kernel
 
-private theorem incident_376 : Block IncidentIndex 376 8 := by decide
+private theorem incident_376 : Block IncidentIndex 376 8 := by decide +kernel
 
-private theorem incident_384 : Block IncidentIndex 384 8 := by decide
+private theorem incident_384 : Block IncidentIndex 384 8 := by decide +kernel
 
-private theorem incident_392 : Block IncidentIndex 392 8 := by decide
+private theorem incident_392 : Block IncidentIndex 392 8 := by decide +kernel
 
-private theorem incident_400 : Block IncidentIndex 400 8 := by decide
+private theorem incident_400 : Block IncidentIndex 400 8 := by decide +kernel
 
-private theorem incident_408 : Block IncidentIndex 408 8 := by decide
+private theorem incident_408 : Block IncidentIndex 408 8 := by decide +kernel
 
-private theorem incident_416 : Block IncidentIndex 416 8 := by decide
+private theorem incident_416 : Block IncidentIndex 416 8 := by decide +kernel
 
-private theorem incident_424 : Block IncidentIndex 424 8 := by decide
+private theorem incident_424 : Block IncidentIndex 424 8 := by decide +kernel
 
-private theorem incident_432 : Block IncidentIndex 432 8 := by decide
+private theorem incident_432 : Block IncidentIndex 432 8 := by decide +kernel
 
-private theorem incident_440 : Block IncidentIndex 440 8 := by decide
+private theorem incident_440 : Block IncidentIndex 440 8 := by decide +kernel
 
-private theorem incident_448 : Block IncidentIndex 448 8 := by decide
+private theorem incident_448 : Block IncidentIndex 448 8 := by decide +kernel
 
-private theorem incident_456 : Block IncidentIndex 456 8 := by decide
+private theorem incident_456 : Block IncidentIndex 456 8 := by decide +kernel
 
-private theorem incident_464 : Block IncidentIndex 464 8 := by decide
+private theorem incident_464 : Block IncidentIndex 464 8 := by decide +kernel
 
-private theorem incident_472 : Block IncidentIndex 472 8 := by decide
+private theorem incident_472 : Block IncidentIndex 472 8 := by decide +kernel
 
-private theorem incident_480 : Block IncidentIndex 480 8 := by decide
+private theorem incident_480 : Block IncidentIndex 480 8 := by decide +kernel
 
-private theorem incident_488 : Block IncidentIndex 488 8 := by decide
+private theorem incident_488 : Block IncidentIndex 488 8 := by decide +kernel
 
-private theorem incident_496 : Block IncidentIndex 496 8 := by decide
+private theorem incident_496 : Block IncidentIndex 496 8 := by decide +kernel
 
-private theorem incident_504 : Block IncidentIndex 504 8 := by decide
+private theorem incident_504 : Block IncidentIndex 504 8 := by decide +kernel
 
-private theorem incident_512 : Block IncidentIndex 512 8 := by decide
+private theorem incident_512 : Block IncidentIndex 512 8 := by decide +kernel
 
-private theorem incident_520 : Block IncidentIndex 520 8 := by decide
+private theorem incident_520 : Block IncidentIndex 520 8 := by decide +kernel
 
-private theorem incident_528 : Block IncidentIndex 528 8 := by decide
+private theorem incident_528 : Block IncidentIndex 528 8 := by decide +kernel
 
-private theorem incident_536 : Block IncidentIndex 536 8 := by decide
+private theorem incident_536 : Block IncidentIndex 536 8 := by decide +kernel
 
-private theorem incident_544 : Block IncidentIndex 544 8 := by decide
+private theorem incident_544 : Block IncidentIndex 544 8 := by decide +kernel
 
-private theorem incident_552 : Block IncidentIndex 552 8 := by decide
+private theorem incident_552 : Block IncidentIndex 552 8 := by decide +kernel
 
-private theorem incident_560 : Block IncidentIndex 560 8 := by decide
+private theorem incident_560 : Block IncidentIndex 560 8 := by decide +kernel
 
-private theorem incident_568 : Block IncidentIndex 568 8 := by decide
+private theorem incident_568 : Block IncidentIndex 568 8 := by decide +kernel
 
-private theorem incident_576 : Block IncidentIndex 576 8 := by decide
+private theorem incident_576 : Block IncidentIndex 576 8 := by decide +kernel
 
-private theorem incident_584 : Block IncidentIndex 584 8 := by decide
+private theorem incident_584 : Block IncidentIndex 584 8 := by decide +kernel
 
-private theorem incident_592 : Block IncidentIndex 592 8 := by decide
+private theorem incident_592 : Block IncidentIndex 592 8 := by decide +kernel
 
-private theorem incident_600 : Block IncidentIndex 600 8 := by decide
+private theorem incident_600 : Block IncidentIndex 600 8 := by decide +kernel
 
-private theorem incident_608 : Block IncidentIndex 608 8 := by decide
+private theorem incident_608 : Block IncidentIndex 608 8 := by decide +kernel
 
-private theorem incident_616 : Block IncidentIndex 616 8 := by decide
+private theorem incident_616 : Block IncidentIndex 616 8 := by decide +kernel
 
-private theorem incident_624 : Block IncidentIndex 624 8 := by decide
+private theorem incident_624 : Block IncidentIndex 624 8 := by decide +kernel
 
-private theorem incident_632 : Block IncidentIndex 632 8 := by decide
+private theorem incident_632 : Block IncidentIndex 632 8 := by decide +kernel
 
-private theorem incident_640 : Block IncidentIndex 640 8 := by decide
+private theorem incident_640 : Block IncidentIndex 640 8 := by decide +kernel
 
-private theorem incident_648 : Block IncidentIndex 648 8 := by decide
+private theorem incident_648 : Block IncidentIndex 648 8 := by decide +kernel
 
-private theorem incident_656 : Block IncidentIndex 656 8 := by decide
+private theorem incident_656 : Block IncidentIndex 656 8 := by decide +kernel
 
-private theorem incident_664 : Block IncidentIndex 664 8 := by decide
+private theorem incident_664 : Block IncidentIndex 664 8 := by decide +kernel
 
-private theorem incident_672 : Block IncidentIndex 672 8 := by decide
+private theorem incident_672 : Block IncidentIndex 672 8 := by decide +kernel
 
-private theorem incident_680 : Block IncidentIndex 680 8 := by decide
+private theorem incident_680 : Block IncidentIndex 680 8 := by decide +kernel
 
-private theorem incident_688 : Block IncidentIndex 688 8 := by decide
+private theorem incident_688 : Block IncidentIndex 688 8 := by decide +kernel
 
-private theorem incident_696 : Block IncidentIndex 696 8 := by decide
+private theorem incident_696 : Block IncidentIndex 696 8 := by decide +kernel
 
-private theorem incident_704 : Block IncidentIndex 704 8 := by decide
+private theorem incident_704 : Block IncidentIndex 704 8 := by decide +kernel
 
-private theorem incident_712 : Block IncidentIndex 712 8 := by decide
+private theorem incident_712 : Block IncidentIndex 712 8 := by decide +kernel
 
-private theorem incident_720 : Block IncidentIndex 720 8 := by decide
+private theorem incident_720 : Block IncidentIndex 720 8 := by decide +kernel
 
-private theorem incident_728 : Block IncidentIndex 728 8 := by decide
+private theorem incident_728 : Block IncidentIndex 728 8 := by decide +kernel
 
-private theorem incident_736 : Block IncidentIndex 736 8 := by decide
+private theorem incident_736 : Block IncidentIndex 736 8 := by decide +kernel
 
-private theorem incident_744 : Block IncidentIndex 744 8 := by decide
+private theorem incident_744 : Block IncidentIndex 744 8 := by decide +kernel
 
-private theorem incident_752 : Block IncidentIndex 752 8 := by decide
+private theorem incident_752 : Block IncidentIndex 752 8 := by decide +kernel
 
-private theorem incident_760 : Block IncidentIndex 760 8 := by decide
+private theorem incident_760 : Block IncidentIndex 760 8 := by decide +kernel
 
-private theorem incident_768 : Block IncidentIndex 768 8 := by decide
+private theorem incident_768 : Block IncidentIndex 768 8 := by decide +kernel
 
-private theorem incident_776 : Block IncidentIndex 776 8 := by decide
+private theorem incident_776 : Block IncidentIndex 776 8 := by decide +kernel
 
-private theorem incident_784 : Block IncidentIndex 784 8 := by decide
+private theorem incident_784 : Block IncidentIndex 784 8 := by decide +kernel
 
-private theorem incident_792 : Block IncidentIndex 792 8 := by decide
+private theorem incident_792 : Block IncidentIndex 792 8 := by decide +kernel
 
-private theorem incident_800 : Block IncidentIndex 800 8 := by decide
+private theorem incident_800 : Block IncidentIndex 800 8 := by decide +kernel
 
-private theorem incident_808 : Block IncidentIndex 808 8 := by decide
+private theorem incident_808 : Block IncidentIndex 808 8 := by decide +kernel
 
-private theorem incident_816 : Block IncidentIndex 816 8 := by decide
+private theorem incident_816 : Block IncidentIndex 816 8 := by decide +kernel
 
-private theorem incident_824 : Block IncidentIndex 824 8 := by decide
+private theorem incident_824 : Block IncidentIndex 824 8 := by decide +kernel
 
-private theorem incident_832 : Block IncidentIndex 832 8 := by decide
+private theorem incident_832 : Block IncidentIndex 832 8 := by decide +kernel
 
-private theorem incident_840 : Block IncidentIndex 840 8 := by decide
+private theorem incident_840 : Block IncidentIndex 840 8 := by decide +kernel
 
-private theorem incident_848 : Block IncidentIndex 848 7 := by decide
+private theorem incident_848 : Block IncidentIndex 848 7 := by decide +kernel
 
 private theorem incident_0_to_16 : Block IncidentIndex 0 16 :=
   appendBlock (start := 0) (left := 8) (right := 8) incident_0 incident_8
@@ -804,91 +804,91 @@ theorem incident_indices_checked : ∀ i ∈ List.range 855, IncidentIndex i := 
   exact incident_0_to_855
 
 
-private theorem coverage_0 : Block LocalCoverage 0 4 := by decide
+private theorem coverage_0 : Block LocalCoverage 0 4 := by decide +kernel
 
-private theorem coverage_4 : Block LocalCoverage 4 4 := by decide
+private theorem coverage_4 : Block LocalCoverage 4 4 := by decide +kernel
 
-private theorem coverage_8 : Block LocalCoverage 8 4 := by decide
+private theorem coverage_8 : Block LocalCoverage 8 4 := by decide +kernel
 
-private theorem coverage_12 : Block LocalCoverage 12 4 := by decide
+private theorem coverage_12 : Block LocalCoverage 12 4 := by decide +kernel
 
-private theorem coverage_16 : Block LocalCoverage 16 4 := by decide
+private theorem coverage_16 : Block LocalCoverage 16 4 := by decide +kernel
 
-private theorem coverage_20 : Block LocalCoverage 20 4 := by decide
+private theorem coverage_20 : Block LocalCoverage 20 4 := by decide +kernel
 
-private theorem coverage_24 : Block LocalCoverage 24 4 := by decide
+private theorem coverage_24 : Block LocalCoverage 24 4 := by decide +kernel
 
-private theorem coverage_28 : Block LocalCoverage 28 4 := by decide
+private theorem coverage_28 : Block LocalCoverage 28 4 := by decide +kernel
 
-private theorem coverage_32 : Block LocalCoverage 32 4 := by decide
+private theorem coverage_32 : Block LocalCoverage 32 4 := by decide +kernel
 
-private theorem coverage_36 : Block LocalCoverage 36 4 := by decide
+private theorem coverage_36 : Block LocalCoverage 36 4 := by decide +kernel
 
-private theorem coverage_40 : Block LocalCoverage 40 4 := by decide
+private theorem coverage_40 : Block LocalCoverage 40 4 := by decide +kernel
 
-private theorem coverage_44 : Block LocalCoverage 44 4 := by decide
+private theorem coverage_44 : Block LocalCoverage 44 4 := by decide +kernel
 
-private theorem coverage_48 : Block LocalCoverage 48 4 := by decide
+private theorem coverage_48 : Block LocalCoverage 48 4 := by decide +kernel
 
-private theorem coverage_52 : Block LocalCoverage 52 4 := by decide
+private theorem coverage_52 : Block LocalCoverage 52 4 := by decide +kernel
 
-private theorem coverage_56 : Block LocalCoverage 56 4 := by decide
+private theorem coverage_56 : Block LocalCoverage 56 4 := by decide +kernel
 
-private theorem coverage_60 : Block LocalCoverage 60 4 := by decide
+private theorem coverage_60 : Block LocalCoverage 60 4 := by decide +kernel
 
-private theorem coverage_64 : Block LocalCoverage 64 4 := by decide
+private theorem coverage_64 : Block LocalCoverage 64 4 := by decide +kernel
 
-private theorem coverage_68 : Block LocalCoverage 68 4 := by decide
+private theorem coverage_68 : Block LocalCoverage 68 4 := by decide +kernel
 
-private theorem coverage_72 : Block LocalCoverage 72 4 := by decide
+private theorem coverage_72 : Block LocalCoverage 72 4 := by decide +kernel
 
-private theorem coverage_76 : Block LocalCoverage 76 4 := by decide
+private theorem coverage_76 : Block LocalCoverage 76 4 := by decide +kernel
 
-private theorem coverage_80 : Block LocalCoverage 80 4 := by decide
+private theorem coverage_80 : Block LocalCoverage 80 4 := by decide +kernel
 
-private theorem coverage_84 : Block LocalCoverage 84 4 := by decide
+private theorem coverage_84 : Block LocalCoverage 84 4 := by decide +kernel
 
-private theorem coverage_88 : Block LocalCoverage 88 4 := by decide
+private theorem coverage_88 : Block LocalCoverage 88 4 := by decide +kernel
 
-private theorem coverage_92 : Block LocalCoverage 92 4 := by decide
+private theorem coverage_92 : Block LocalCoverage 92 4 := by decide +kernel
 
-private theorem coverage_96 : Block LocalCoverage 96 4 := by decide
+private theorem coverage_96 : Block LocalCoverage 96 4 := by decide +kernel
 
-private theorem coverage_100 : Block LocalCoverage 100 4 := by decide
+private theorem coverage_100 : Block LocalCoverage 100 4 := by decide +kernel
 
-private theorem coverage_104 : Block LocalCoverage 104 4 := by decide
+private theorem coverage_104 : Block LocalCoverage 104 4 := by decide +kernel
 
-private theorem coverage_108 : Block LocalCoverage 108 4 := by decide
+private theorem coverage_108 : Block LocalCoverage 108 4 := by decide +kernel
 
-private theorem coverage_112 : Block LocalCoverage 112 4 := by decide
+private theorem coverage_112 : Block LocalCoverage 112 4 := by decide +kernel
 
-private theorem coverage_116 : Block LocalCoverage 116 4 := by decide
+private theorem coverage_116 : Block LocalCoverage 116 4 := by decide +kernel
 
-private theorem coverage_120 : Block LocalCoverage 120 4 := by decide
+private theorem coverage_120 : Block LocalCoverage 120 4 := by decide +kernel
 
-private theorem coverage_124 : Block LocalCoverage 124 4 := by decide
+private theorem coverage_124 : Block LocalCoverage 124 4 := by decide +kernel
 
-private theorem coverage_128 : Block LocalCoverage 128 4 := by decide
+private theorem coverage_128 : Block LocalCoverage 128 4 := by decide +kernel
 
-private theorem coverage_132 : Block LocalCoverage 132 4 := by decide
+private theorem coverage_132 : Block LocalCoverage 132 4 := by decide +kernel
 
-private theorem coverage_136 : Block LocalCoverage 136 4 := by decide
+private theorem coverage_136 : Block LocalCoverage 136 4 := by decide +kernel
 
-private theorem coverage_140 : Block LocalCoverage 140 4 := by decide
+private theorem coverage_140 : Block LocalCoverage 140 4 := by decide +kernel
 
-private theorem coverage_144 : Block LocalCoverage 144 4 := by decide
+private theorem coverage_144 : Block LocalCoverage 144 4 := by decide +kernel
 
-private theorem coverage_148 : Block LocalCoverage 148 4 := by decide
+private theorem coverage_148 : Block LocalCoverage 148 4 := by decide +kernel
 
-private theorem coverage_152 : Block LocalCoverage 152 4 := by decide
+private theorem coverage_152 : Block LocalCoverage 152 4 := by decide +kernel
 
-private theorem coverage_156 : Block LocalCoverage 156 4 := by decide
+private theorem coverage_156 : Block LocalCoverage 156 4 := by decide +kernel
 
-private theorem coverage_160 : Block LocalCoverage 160 4 := by decide
+private theorem coverage_160 : Block LocalCoverage 160 4 := by decide +kernel
 
-private theorem coverage_164 : Block LocalCoverage 164 4 := by decide
+private theorem coverage_164 : Block LocalCoverage 164 4 := by decide +kernel
 
-private theorem coverage_168 : Block LocalCoverage 168 3 := by decide
+private theorem coverage_168 : Block LocalCoverage 168 3 := by decide +kernel
 
 private theorem coverage_0_to_8 : Block LocalCoverage 0 8 :=
   appendBlock (start := 0) (left := 4) (right := 4) coverage_0 coverage_4
@@ -1031,7 +1031,7 @@ theorem incident_rows_checked : ∀ row ∈ Data.incidentRows.toList, IncidentRo
   have hic : i < 855 := hsize ▸ hi
   have hc := incident_indices_checked i (List.mem_range.mpr hic)
   change IncidentRowCheck Data.incidentRows[i]! at hc
-  simpa only [getElem!_pos _ _ hi, heq] using hc
+  simpa only [getElem!_pos Data.incidentRows i hi, heq] using hc
 
 theorem attachments_witness : ∀ j : Fin 171, ∀ v ∈ [witness.rods[j]!.u, witness.rods[j]!.v],
     hull witness.meshes[j]! ∩ hull (nodeVertices witness v) =
