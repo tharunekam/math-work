@@ -428,9 +428,10 @@ theorem profile_fits (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
     (h13 : 53 ≤ 1000*w (Sum.inr 5)) :
     ∀ v, (profile v : ℝ) ≤ 1000*w v := by
   intro v
+  have hv := hw v
   rcases v with i | i
-  · fin_cases i <;> norm_num [profile] <;> first | assumption | positivity
-  · fin_cases i <;> norm_num [profile] <;> first | assumption | positivity
+  · fin_cases i <;> norm_num [profile] <;> first | assumption | linarith only [hv]
+  · fin_cases i <;> norm_num [profile] <;> first | assumption | linarith only [hv]
 
 theorem profile_sparse (w : V → ℝ)
     (hcap : ∀ v, (profile v : ℝ) ≤ 1000*w v) :

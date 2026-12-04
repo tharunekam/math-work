@@ -1217,7 +1217,20 @@ def IsValid (t : PatternCode) : Prop :=
       (u ∈ A ∧ v ∈ B) ∨ (u ∈ B ∧ v ∈ A)) ∧
     (∀ u ∈ I, MathFleetVegaStructure.adj j u → u ∈ C)
 
+set_option synthInstance.maxSize 1024 in
 instance (t : PatternCode) : Decidable (IsValid t) := by
+  letI d0 : Decidable (t.pivot < 16) := inferInstance
+  letI d1 : Decidable (decodeMask t.mask = decodeMask t.A ∪ decodeMask t.B ∪ decodeMask t.C ∪ decodeMask t.D) := inferInstance
+  letI d2 : Decidable (Disjoint (decodeMask t.A) (decodeMask t.B)) := inferInstance
+  letI d3 : Decidable (Disjoint (decodeMask t.A) (decodeMask t.C)) := inferInstance
+  letI d4 : Decidable (Disjoint (decodeMask t.A) (decodeMask t.D)) := inferInstance
+  letI d5 : Decidable (Disjoint (decodeMask t.B) (decodeMask t.C)) := inferInstance
+  letI d6 : Decidable (Disjoint (decodeMask t.B) (decodeMask t.D)) := inferInstance
+  letI d7 : Decidable (Disjoint (decodeMask t.C) (decodeMask t.D)) := inferInstance
+  letI d8 : Decidable (decodeVertex t.pivot ∉ decodeMask t.mask) := inferInstance
+  letI d9 : Decidable (∀ u ∈ decodeMask t.mask, ∀ v ∈ decodeMask t.mask, MathFleetVegaStructure.adj u v →
+    (u ∈ decodeMask t.A ∧ v ∈ decodeMask t.B) ∨ (u ∈ decodeMask t.B ∧ v ∈ decodeMask t.A)) := inferInstance
+  letI d10 : Decidable (∀ u ∈ decodeMask t.mask, MathFleetVegaStructure.adj (decodeVertex t.pivot) u → u ∈ decodeMask t.C) := inferInstance
   dsimp only [IsValid]
   infer_instance
 
