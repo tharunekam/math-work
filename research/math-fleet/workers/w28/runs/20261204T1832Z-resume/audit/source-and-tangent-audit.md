@@ -1,0 +1,34 @@
+# Original question, published estimates and an overshoot comparison
+
+**Research status, 2026-12-04.** Paper audit pending independent review of these exact bytes. The full registered Erdős problem remains open in this work.
+
+## Primary sources
+
+Erdős states the ordinary integer totient-ratio question and offers USD 250 for a proof or disproof on the page cited by the maintained problem list as p. 171. The question asks about a finite positive derivative at even a single point. Schoenberg's continuity and Erdős's pure singularity are consistent with such an exceptional point. [Erdős, *Some of my favourite problems in number theory, combinatorics, and geometry*, PDF, p. 6 in this copy](https://www.ime.usp.br/~yoshi/resenhas/abstracts/Erdos.pdf#page=6). [Problem 50](https://www.erdosproblems.com/50).
+
+The integer-law endpoint asymptotics in Toulmonde's Theorem A give $F'_+(0)=0$ and $F'_-(1)=+\infty$. Theorem 1, combined with Theorem A, excludes a finite left derivative at each fixed attained positive ratio. Tenenbaum and Toulmonde's (1.2) and following fixed-anchor expansion explain which large increments are controlled by endpoint expansions. The subpower error in that expansion is much larger than a window of length $h$ as $h\to0$. [Toulmonde, *Module de continuité de la fonction de répartition de φ(n)/n*, Acta Arith. 121 (2006), 367–402](https://www.impan.pl/shop/en/publication/transaction/download/product/83896). [Tenenbaum and Toulmonde, *Sur le comportement local de la répartition de l'indicatrice d'Euler*](https://doi.org/10.7169/facm/1229442631).
+
+Sehrawat v18 is dated December 1, 2026. Remark 6.20 on printed pp. 144–145 distinguishes the integer and shifted-prime questions. Section 18.2, printed p. 498, explicitly lists the non-anchor derivative problem for the shifted-prime law as open and points to the integer analogue. Corollary 7.21 for the shifted-prime law gives subpower upper bounds at certain rational and Diophantine centres. In the notation $z=\log(1/\epsilon)$, the bound $\exp(-c\sqrt{z\log z})$ exceeds $\epsilon=\exp(-z)$ by an unbounded factor. Theorem 3.23's local-dimension assertions, which cover integer and shifted-prime laws, have an almost-everywhere quantifier. None of those results settles an exceptional point for the ordinary integer law. [Sehrawat, v18, Remark 6.20, Corollary 7.21 and §18.2](https://arxiv.org/pdf/2603.11196v18).
+
+## Checks of the inherited first-crossing argument
+
+The crossing-cylinder probability is $M(q)/\varphi(m)$ and the exact fibre identity is $J_q=q^2M(q)C_q$. The former follows from the probability of the specified bits through $q$. For the latter, the pre-$q$ prefix must land in $[x,xq/(q-1))$ and then independently select $q$ with probability $1/q$. The parent lower comparison is inclusive, since landing exactly on $x$ remains eligible to cross it later. The child and its overshoot window use strict inequalities.
+
+For a crossing with overshoot $s<h$, set $D=\max(q,r_m/(h-s))$. A mark in $(q,D]$ is fatal whenever this interval is nonempty. After all such marks are excluded, the subsequent expected loss relative to the remaining allowance $h-s$ is $O(1/\log D)$, uniformly even as $s\uparrow h$. Multiplication by the exact avoidance probability cancels the crossing factor $M(q)$. This gives the weighted estimate for the left window with the correct Mertens constant. Under $F(x)-F(x-t)=O(t)$, the prime shell $(Q,2Q]$ carries unweighted crossing mass $O(\log Q/Q)$ by disjointness and an independent tail event of probability at least $1/2$. Under the alternative hypothesis $S(t)=O(t\log(1/t))$ this shell bound follows by the overshoot support condition. Either estimate suffices by dyadic summation to discard $q>\log(1/h)/h$ at $o(h\log(1/h))$ cost. Squeezing the remaining sum at $(1-\delta)h$ and then letting $\delta$ vanish proves the left criterion in both directions, including zero derivative.
+
+The prefix comparison in the earlier two-sided proof is also justified. Mark deletion controls the Euler loss on a final hit by $O(1/(T^2\log T))$ in a window of radius $1/T$, using the local two-sided upper mass bound. Open and closed conventions disappear after the vague limit at continuity endpoints. The right-derivative criterion and the large-prime restriction are sharpened in the accompanying note. The remaining arithmetic sum uses $q\le h^{-a}$ for any fixed $a>30/43$ below one.
+
+## An atomic comparison for the unresolved prime fibres
+
+Consider the proposed measure description as an abstract positive measure. Its atoms here have no claimed realization as actual totient crossings. Fix any real $x$ in $(0,1)$, including irrational $x$, and fix $r>0$. Assign each prime fibre its required total mass $C_q=xr/(q^2M(q))$. In that fibre place $N_q$ equally weighted atoms at overshoots $s=xj/(qN_q)$, $1\le j\le N_q$. Every fibre supported on $(0,x/q]$ is finite. The fractional overshoots $qs/x$ converge to the uniform law if $N_q\to\infty$.
+
+For any fixed $\beta>0$, take $N_q=\lceil q^\beta\rceil$. Then
+$$
+ \frac{S(h)}{h\log(1/h)}
+ \longrightarrow e^\gamma r\,\frac{\beta}{1+\beta}.
+$$
+Indeed put $Y=x/h$. For $q<(Y/2)^{1/(1+\beta)}$ even the first atom misses the strict window. For $q>Y^{1/(1+\beta)}$ the discrepancy from the uniform-fibre comparator is at most $C_q/N_q$ per fibre, also at exact endpoint coincidences. Their sum is $O(1/Y)$ by Mertens and dyadic prime counting. The constant-factor intervening prime range contributes $O(1/Y)$ because the mesh lies at right-hand partition endpoints, so its strict cumulative mass is bounded by the uniform comparator. Below $Y$ the remaining comparator is $(1/Y)\sum qC_q$ over the remaining prime range. The prime number theorem gives the logarithmic proportion $\beta/(1+\beta)$. The primes above $Y$ have total mass $O(1/Y)$.
+
+Choose $\beta\ge13/30$. Every such measure satisfies the large-prime asymptotic (2) in the accompanying note on every stated exponent interval, because $1/(1+\beta)\le30/43$. Yet its two marginal limits would predict unequal left and right slopes. On the other hand $N_q=\lceil e^q\rceil$ yields the common positive marginal limits required by the full conjecture's negation. In this latter construction the discrepancy for $q\le(\log Y)^2$ is bounded by the comparator's total $O((\log\log Y)/Y)$ there. For $q>(\log Y)^2$ the sum of $C_q/N_q$ is $o(1/Y)$. Thus $S(h)/(h\log(1/h))\to e^\gamma r$.
+
+Finiteness of each fibre, weak equidistribution of fractional overshoots, and the proved large-prime contribution all allow the common limit in this model. The needed restriction concerns how genuine parents and their weights are linked across prime fibres. This comparison gives neither a totient-law counterexample nor a Lebesgue tangent to the totient law at an irrational point.
