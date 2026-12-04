@@ -1,0 +1,79 @@
+--- PatternNormalization35Review.v4.lean
++++ PatternNormalization35Review.v5.lean
+@@ -18,14 +18,17 @@
+ chooses F or the full-board transpose of F; it never assumes a packing is
+ itself invariant.
+ 
+-V4 UNCOMPILED SOURCE: Hosted prefix run 47272520641 accepted the exact V3
+-prefix through transposeRaw_bounded. Adding transposeIndex_involutive caused
+-exit -9 with a recorded cgroup OOM-kill increment. V4 replaces that finite
+-involution computation with an explicit table certificate and symbolic proofs.
+-All 24 original statements, definitions and literal data remain unchanged;
+-two named helpers have explicit axiom reports, for 26 reports in this module.
+-This source has not run in Lean. No resource bound, kernel acceptance, catalog
+-completeness, auxiliary-variable extension, UNSAT or target result is claimed.
++V5 UNCOMPILED CANDIDATE: Full V4 exited -9 with OOM evidence in run
++47274716696. Its F/G/H prefixes then each timed out at 180 seconds in run
++47279022803 with zero recorded memory events and no internal diagnostics.
++V5 changes only the parity-certificate proof body: a closed list scan yields
++pointwise facts, and array extensionality derives the same Array.ofFn equality
++without deciding that generated-array equality. All 26 theorem statements,
++definitions, literal data, imports, options and reports remain unchanged.
++No specific failed internal command or improved resource bound is inferred.
++This candidate needs a bounded certificate-prefix check before a full retry.
++No kernel acceptance, catalog completeness, auxiliary-variable extension,
++UNSAT or official target result is claimed.
+ -/
+ 
+ set_option maxRecDepth 100000
+@@ -771,7 +774,49 @@
+ theorem transposeRows_parity :
+     transposeRows = Array.ofFn (fun i : PatternIndex =>
+       if i.val % 2 = 0 then i.val + 1 else i.val - 1) := by
+-  decide +kernel
++  let swapValue : ℕ → ℕ := fun i =>
++    if i % 2 = 0 then i + 1 else i - 1
++  let rowMatches : ℕ → ℕ → Bool := fun i value => decide (value = swapValue i)
++  have scanned :
++      (List.zipWith rowMatches (List.range 658) transposeRows.toList).all id = true := by
++    decide +kernel
++  have checked_rows :
++      (Array.zipWith rowMatches (Array.range 658) transposeRows).all id = true := by
++    simpa only [← Array.all_toList, Array.toList_zipWith, Array.toList_range]
++      using scanned
++  have pointwise (i : ℕ) (small : i < 658) : transposeRows[i]! = swapValue i := by
++    have in_rows : i < transposeRows.size := by
++      simpa only [transposeRows_size] using small
++    have in_zip : i < (Array.zipWith rowMatches (Array.range 658) transposeRows).size := by
++      simpa only [Array.size_zipWith, Array.size_range, transposeRows_size, Nat.min_self]
++        using small
++    have value_true := (Array.all_eq_true.mp checked_rows) i in_zip
++    change (Array.zipWith rowMatches (Array.range 658) transposeRows)[i]'in_zip = true
++      at value_true
++    have checked : rowMatches i (transposeRows[i]'in_rows) = true := by
++      simpa only [Array.getElem_zipWith, Array.getElem_range] using value_true
++    calc
++      transposeRows[i]! = transposeRows[i]'in_rows := getElem!_pos transposeRows i in_rows
++      _ = swapValue i := of_decide_eq_true checked
++  change transposeRows = Array.ofFn (fun i : PatternIndex => swapValue i.val)
++  apply Array.ext_getElem?
++  intro i
++  by_cases small : i < 658
++  · have in_rows : i < transposeRows.size := by
++      simpa only [transposeRows_size] using small
++    calc
++      transposeRows[i]? = some (transposeRows[i]!) :=
++        Array.getElem?_eq_some_getElem! transposeRows i in_rows
++      _ = some (swapValue i) := congrArg some (pointwise i small)
++      _ = (Array.ofFn (fun j : PatternIndex => swapValue j.val))[i]? := by
++        simp only [Array.getElem?_ofFn, dif_pos small]
++  · have outside : transposeRows.size ≤ i := by
++      rw [transposeRows_size]
++      omega
++    calc
++      transposeRows[i]? = none := Array.getElem?_eq_none outside
++      _ = (Array.ofFn (fun j : PatternIndex => swapValue j.val))[i]? := by
++        simp only [Array.getElem?_ofFn, dif_neg small]
+ 
+ #check transposeRows_parity
+ 

@@ -1,0 +1,185 @@
+{
+  "kind": "independent_static_source_review",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_utc": "2026-12-04T07:20:54.335024+00:00",
+  "subject": "WeightedNetwork35Review V4: staged simplification repair for the observed cross_formula_eq residual",
+  "result": "PASS: no concrete mathematical, syntax-shape or cached-API blocker found in the exact staged repair; actual Lean elaboration and resource behavior remain unverified",
+  "source": {
+    "path": "c3333-weighted-network-review-v4/WeightedNetwork35Review.lean",
+    "bytes": 85202,
+    "sha256": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628"
+  },
+  "prior_source": {
+    "path": "/workspace/scratch/53e3f53c6189/c3333-weighted-network-review-v3/WeightedNetwork35Review.lean",
+    "bytes": 85098,
+    "sha256": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9"
+  },
+  "diff": {
+    "path": "c3333-weighted-network-review-v4/source.diff",
+    "bytes": 772,
+    "sha256": "69b89db73a8e93470b6cca494b7424ba33eab19689803e39897f744b1da88f35"
+  },
+  "change_scope": {
+    "changed_theorem": "Packing35.WeightedNetworkReview.cross_formula_eq",
+    "old_simp_block_bytes": 212,
+    "new_simp_block_bytes": 316,
+    "exact_single_substitution_matches": true,
+    "all_other_source_bytes_identical": true,
+    "all_eleven_theorem_headers_and_report_names_identical": true,
+    "namespace": "Packing35.WeightedNetworkReview",
+    "theorem_count": 11,
+    "local_row_lemmas_unchanged": [
+      "append_rows",
+      "assemble_rows"
+    ],
+    "final_cnf_reconstruction_unchanged": true,
+    "public_definitions_66_gates_903_clause_rows_unchanged": true,
+    "new_public_helpers": 0,
+    "report_names": [
+      "cross_level_0_conservation",
+      "cross_level_1_conservation",
+      "cross_level_2_conservation",
+      "cross_level_3_conservation",
+      "cross_level_4_conservation",
+      "cross_level_5_conservation",
+      "cross_gates_conservation",
+      "cross_formula_eq",
+      "cross_units_iff",
+      "cross_units_value",
+      "cross_exact_three"
+    ]
+  },
+  "genuine_failure_review": {
+    "path": "bridge-observations/47286988679/recovered/research-helper-receipt.json",
+    "bytes": 38265,
+    "sha256": "991cd79a99f119dad2b695eb5d03c6aa58ce6407621841e5daf94b500eb18400",
+    "run_id": 47286988679,
+    "evidence_commit": "14c3bb0c2165e2e320a59a52ae65af3c6d85ffa4",
+    "request_sha256": "dedab0be3d2eae843b39768b5eddd6f1264a62a93a2dc1aab3bdddce49b7e2a5",
+    "weighted_source_sha256": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9",
+    "helper_check_passed": false,
+    "observed_dependency_reports": 54,
+    "weighted_kernel_compile_success": false,
+    "weighted_exit_code": 1,
+    "weighted_elapsed_seconds": 36.634423639999994,
+    "weighted_timeout_seconds": 300,
+    "stopped_for": null,
+    "compiler_error_count": 1,
+    "error_position": {
+      "line": 1416,
+      "column": 43
+    },
+    "error_summary": "Tactic rfl failed: crossFormula.clauses.toList is not definitionally equal to the residual foldr/array-map expression.",
+    "memory_events_before": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "memory_events_after": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "actual_residual_observed": [
+      "List.foldr still ranges over six appended literal gate lists.",
+      "Its combining function contains a generic Gate.half/Gate.full match.",
+      "Each branch contains a CNF record with Array.map, but the branch match/record clause projection remains outside toList.",
+      "Consequently the intended Array.toList_map rewrite was not present in the final V3 residual."
+    ],
+    "prior_review_limit": "The genuine V3 error establishes that its one-pass simplification was insufficient. The earlier static review did not observe the residual normalization and did not establish elaboration success. That historical report is left untouched; this review is based on the actual error."
+  },
+  "exact_new_block": [
+    "simp only [crossGates, crossLevel0, crossLevel1, crossLevel2, crossLevel3,",
+    "  crossLevel4, crossLevel5, List.cons_append, List.nil_append] <;>",
+    "  simp only [List.foldr_cons, List.foldr_nil] <;>",
+    "    simp only [Gate.formula, halfInstance, fullInstance, substituteCNF,",
+    "      Array.toList_map] <;> rfl"
+  ],
+  "source_findings": [
+    {
+      "phase": "Expand literal gate sequence",
+      "finding": "The first simp stage explicitly unfolds crossGates and all six levels and rewrites constructor append/nil append. This targets the concatenations still visible in the actual residual and preserves gate order and every occurrence."
+    },
+    {
+      "phase": "Reduce fold at constructors",
+      "finding": "The second stage explicitly uses foldr_cons and foldr_nil after sequence expansion. Its intended result exposes each concrete Gate constructor at the combining-function application before Gate.formula is unfolded."
+    },
+    {
+      "phase": "Expose and rewrite clause maps",
+      "finding": "The third stage unfolds concrete Gate.formula cases, half/full instances and substituteCNF, then applies Array.toList_map in the required direction. The generic-gate match obstruction seen in the V3 residual is directly addressed by the preceding stage."
+    },
+    {
+      "phase": "Finish ordered literal equality",
+      "finding": "The remaining intended computation is on literal lists, List.map, finite signed substitution and Boolean polarity. The final rfl and Array.toList_inj CNF reconstruction do not weaken or reorder the target. The actual V4 residual has not been observed."
+    },
+    {
+      "phase": "Tactic chaining",
+      "finding": "The stages are connected with <;>, so a preceding stage closing a goal does not create a subsequent no-goals error. No goal-specific hypothesis, new axiom, native_decide, unchecked evaluator or resource option is added."
+    }
+  ],
+  "interface_inputs": [
+    {
+      "path": "/workspace/scratch/53e3f53c6189/c3333-signed-gate-assembly-review-v2/SignedGateAssembly35Review.lean",
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
+    },
+    {
+      "path": "/workspace/scratch/53e3f53c6189/c3333-counter-gates-review-v2/reference/Init-Data-Array-Lemmas.lean",
+      "bytes": 191046,
+      "sha256": "d3d343ae6aec3ee4de41c7008e4391a923befa309428a5aea8681e6c47f32721"
+    },
+    {
+      "path": "/workspace/scratch/53e3f53c6189/math-work/verification/oma-recovery-20261203/proofs/BusyBeaver.BB_4.R2.H1.lean",
+      "bytes": 511565,
+      "sha256": "c1a82e712df69941c91151583410356e20280425cf5ddc0bb8881f0ae27a6a90"
+    },
+    {
+      "path": "/workspace/scratch/53e3f53c6189/math-work/verification/oma-publication/proofs/oeis-a292570.R1.H1.lean",
+      "bytes": 129403,
+      "sha256": "ea590bfb3388d62251b254f12443dc2ec68d7a9e5cba744b8d5bf5ba21935a69"
+    }
+  ],
+  "api_evidence": {
+    "directly_inspected_pinned_cached_array_source": {
+      "sha256": "d3d343ae6aec3ee4de41c7008e4391a923befa309428a5aea8681e6c47f32721",
+      "array_toList_map": "Declaration at line 1178: (xs.map f).toList = xs.toList.map f.",
+      "list_foldr_cons": "Used by the pinned core Array proof at line 1501.",
+      "list_nil_append": "Used by the pinned core Array proof at line 1532."
+    },
+    "existing_workspace_usage_examples": {
+      "list_cons_append": "math-work/verification/oma-publication/proofs/oeis-a292570.R1.H1.lean, including line 152.",
+      "list_foldr_nil": "math-work/verification/oma-recovery-20261203/proofs/BusyBeaver.BB_4.R2.H1.lean, including line 689.",
+      "limitation": "These are source usage examples, not newly inspected core declarations or a fresh elaboration check. Their current compilation was not rerun or inferred."
+    },
+    "signed_gate_interface": "The exact genuine Signed V2 source defines Gate.formula by its half/full constructors and substituteCNF by an Array.map. Its concrete_formula_eq uses Array.toList_map after exposing a concrete gate, supporting the intended last-stage shape."
+  },
+  "concrete_blockers": [],
+  "required_source_changes": [],
+  "remaining_gates": [
+    "Actual complete V4 Lean elaboration and kernel compilation of the eleven full Weighted declarations.",
+    "The unchanged strict six-module/65-report audit with allowed axioms and genuine receipt/artifact binding.",
+    "Measured V4 resource behavior under the existing 300-second module and 1320+180-second global bounds."
+  ],
+  "limits": [
+    "This review is bound to the source, exact diff and actual V3 failure. The V4 source packet metadata was still under construction and is not treated as a sealed input.",
+    "No Lean, source-author checker, historical controls, generator, SAT solver or external checker was executed.",
+    "Only hashes, source-shape comparison, cached-file reads and this separate review artifact were produced.",
+    "No performance improvement, successful residual normalization or full Weighted acceptance is asserted before execution.",
+    "No frozen source or historical review was changed."
+  ],
+  "source_kernel_checked": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "network_requests": 0,
+  "state_control_or_target_lease_changed": false
+}

@@ -1,0 +1,25 @@
+  have append_rows (left right : CNF ℕ) :
+      (left ++ right).clauses.toList =
+        left.clauses.toList ++ right.clauses.toList := by
+    exact Array.toList_append
+  have assemble_rows (gates : List (Gate ℕ)) :
+      (assemble gates).clauses.toList =
+        gates.foldr (fun gate rows => gate.formula.clauses.toList ++ rows) [] := by
+    induction gates with
+    | nil => rfl
+    | cons gate rest ih =>
+        change (gate.formula ++ assemble rest).clauses.toList =
+          gate.formula.clauses.toList ++
+            rest.foldr (fun other rows => other.formula.clauses.toList ++ rows) []
+        rw [append_rows, ih]
+  have rows : crossFormula.clauses.toList =
+      (assemble crossGates ++ crossUnits).clauses.toList := by
+    rw [append_rows, assemble_rows]
+    simp only [crossGates, crossLevel0, crossLevel1, crossLevel2, crossLevel3,
+      crossLevel4, crossLevel5, List.cons_append, List.nil_append] <;>
+      simp only [List.foldr_cons, List.foldr_nil] <;>
+        simp only [Gate.formula, halfInstance, fullInstance, substituteCNF,
+          Array.toList_map] <;> rfl
+  exact congrArg (fun clauses : Array (CNF.Clause ℕ) => (⟨clauses⟩ : CNF ℕ))
+    (Array.toList_inj.mp rows)
+

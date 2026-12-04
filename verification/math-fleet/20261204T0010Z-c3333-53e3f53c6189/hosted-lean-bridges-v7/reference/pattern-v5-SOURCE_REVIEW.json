@@ -1,0 +1,30 @@
+{
+  "status": "FOCUSED_PARITY_PROOF_SHAPE_REVIEW_PASS_NOT_KERNEL_CHECKED",
+  "reviewer": "/root/direct_rup_witnesses",
+  "source": {
+    "path": "PatternNormalization35Review.lean",
+    "bytes": 38818,
+    "sha256": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8"
+  },
+  "scope": "Read the new transposeRows_parity proof body and cached pinned Array API excerpts; no actual Lean execution.",
+  "findings": [
+    "No concrete mathematical or cached-API mismatch was found.",
+    "The reverse Array.all_toList rewrite turns the array-level all goal into the exact List.zipWith scan.",
+    "Equal range/table sizes make in_zip cover every i<658, preventing zip truncation from omitting any required row.",
+    "Array.all_eq_true followed by getElem_zipWith/getElem_range and of_decide_eq_true has the expected Bool and proof-irrelevance shapes.",
+    "Both optional-lookup branches match getElem?_ofFn with dif_pos/dif_neg, and ext_getElem? proves the unchanged equality.",
+    "The sole closed kernel decision is the list scan; it does not decide an Array.ofFn equality."
+  ],
+  "limitations": [
+    "No parser, elaborator or kernel success is claimed.",
+    "No runtime or memory improvement is measured.",
+    "The paired original/candidate certificate-prefix run remains necessary.",
+    "Full26/191 acceptance remains outstanding even if the candidate prefix succeeds."
+  ],
+  "lean_executed": false,
+  "network_accessed": false,
+  "reviewer_edits": false,
+  "kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false
+}

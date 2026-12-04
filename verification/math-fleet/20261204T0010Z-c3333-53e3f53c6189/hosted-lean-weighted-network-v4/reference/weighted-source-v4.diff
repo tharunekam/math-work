@@ -1,0 +1,15 @@
+--- WeightedNetwork35Review.v3.lean
++++ WeightedNetwork35Review.v4.lean
+@@ -1412,8 +1412,10 @@
+       (assemble crossGates ++ crossUnits).clauses.toList := by
+     rw [append_rows, assemble_rows]
+     simp only [crossGates, crossLevel0, crossLevel1, crossLevel2, crossLevel3,
+-      crossLevel4, crossLevel5, List.foldr, Gate.formula, halfInstance, fullInstance,
+-      substituteCNF, Array.toList_map] <;> rfl
++      crossLevel4, crossLevel5, List.cons_append, List.nil_append] <;>
++      simp only [List.foldr_cons, List.foldr_nil] <;>
++        simp only [Gate.formula, halfInstance, fullInstance, substituteCNF,
++          Array.toList_map] <;> rfl
+   exact congrArg (fun clauses : Array (CNF.Clause ℕ) => (⟨clauses⟩ : CNF ℕ))
+     (Array.toList_inj.mp rows)
+ 

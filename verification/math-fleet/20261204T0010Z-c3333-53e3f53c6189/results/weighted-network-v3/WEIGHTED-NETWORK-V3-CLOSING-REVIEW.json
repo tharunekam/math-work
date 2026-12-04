@@ -1,0 +1,357 @@
+{
+  "kind": "independent_sealed_packet_closing_review",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_utc": "2026-12-04T07:08:18.339485+00:00",
+  "subject": "hosted-lean-weighted-network-v3",
+  "result": "PASS: no concrete launch blocker found within the requested static source, runtime, workflow, manifest and builder review",
+  "scope": "One focused closing checker invocation plus read-only inspection of the actual whole V2-to-V3 source, driver and workflow deltas and the current launch/result builder profiles. Only this separate review artifact was written.",
+  "packet": {
+    "path": "hosted-lean-weighted-network-v3",
+    "files_including_manifest": 43,
+    "bytes_including_manifest": 573685,
+    "bound_files_excluding_manifest": 42,
+    "bound_bytes_excluding_manifest": 565643,
+    "inputs": [
+      {
+        "path": "MANIFEST.json",
+        "bytes": 8042,
+        "sha256": "a16152e4d81307743cc3074dcdac5877a83e47154753b445cd0100415255e008"
+      },
+      {
+        "path": "helper-request.json",
+        "bytes": 20837,
+        "sha256": "dedab0be3d2eae843b39768b5eddd6f1264a62a93a2dc1aab3bdddce49b7e2a5"
+      },
+      {
+        "path": "run_hosted.py",
+        "bytes": 32262,
+        "sha256": "bc6b3e7fb224a3c4babb3a38912083b31e081094d050b2aa0092be1ebed66285"
+      },
+      {
+        "path": "run_hosted.sh",
+        "bytes": 5541,
+        "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+      },
+      {
+        "path": "replay.yml",
+        "bytes": 10866,
+        "sha256": "b01c972b0dd271a5eccf1828592587fbc5e5438aaa3d296964c0d597f52be000"
+      },
+      {
+        "path": "review/static_check.py",
+        "bytes": 15597,
+        "sha256": "97c39145a13ba6561c541378f124ff76c7b94c153f231ac33ddbbbdf2d8c6bea"
+      },
+      {
+        "path": "reference/weighted-source-v3-MANIFEST.json",
+        "bytes": 3178,
+        "sha256": "83202eed6b1d5520092829b64f2b3e38723ec01572afa8bc73c016ba746f3147"
+      },
+      {
+        "path": "reference/weighted-source-v3-SOURCE_REVIEW.json",
+        "bytes": 8079,
+        "sha256": "e2ba9d7040e837b37f8ff2a955c335bc80e475bc35cb0921a8a56a5e59a5d15c"
+      },
+      {
+        "path": "reference/weighted-source-v3.diff",
+        "bytes": 1330,
+        "sha256": "aa4bbb0212ea533ba5f3b60e693ab463f5852adbe78fd76e9e2b50ac6b7ddf17"
+      }
+    ]
+  },
+  "focused_check": {
+    "command": "python3 -B review/static_check.py --packet . --check-manifest",
+    "working_directory": "/workspace/scratch/53e3f53c6189/hosted-lean-weighted-network-v3",
+    "invocation_count": 1,
+    "exit_code": 0,
+    "check_group_count": 11,
+    "checks": {
+      "python_json_shell_syntax": "PASS",
+      "same_six_modules_65_statements_imports_pins_and_audit": "PASS",
+      "only_cross_formula_eq_body_changed_and_five_dependency_sources_unchanged": "PASS",
+      "exact_concrete_gate_and_clause_reference_bytes_retained": "PASS",
+      "genuine_full_weighted_v2_oom_failure_and_54_dependency_reports": "PASS",
+      "actual_prefix_a_b_pass_c_timeout_zero_oom_kill_and_no_full_module_credit": "PASS",
+      "genuine_signed_v2_full_success_and_bounded_integrity_references": "PASS",
+      "whole_driver_only_three_metadata_changes_same_strict_gates_and_caps": "PASS",
+      "workflow_prefix_only_twelve_exact_paths_same_finalizer_and_group": "PASS",
+      "independent_source_review_and_exact_repair_diff_bound": "PASS",
+      "frozen_source_provenance_and_protected_manifests": "PASS"
+    },
+    "status": "WEIGHTED_V3_FOCUSED_STATIC_PASS_REPAIR_UNCOMPILED"
+  },
+  "module_order_and_sources": [
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "theorem_count": 23
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "name": "CounterGates35Review",
+      "source": "derived/CounterGates35Review.lean",
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+      "imports": [
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Encoding35"
+      ],
+      "theorem_count": 6
+    },
+    {
+      "name": "SignedGateAssembly35Review",
+      "source": "derived/SignedGateAssembly35Review.lean",
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+      "imports": [
+        "CounterGates35Review"
+      ],
+      "local_imports": [
+        "CounterGates35Review"
+      ],
+      "theorem_count": 11
+    },
+    {
+      "name": "WeightedNetwork35Review",
+      "source": "derived/WeightedNetwork35Review.lean",
+      "bytes": 85098,
+      "sha256": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9",
+      "imports": [
+        "SignedGateAssembly35Review"
+      ],
+      "local_imports": [
+        "SignedGateAssembly35Review"
+      ],
+      "theorem_count": 11
+    }
+  ],
+  "declaration_accounting": {
+    "required_modules": 6,
+    "required_distinct_reports": 65,
+    "retained_signed_v2_dependencies": 5,
+    "retained_dependency_reports": 54,
+    "required_full_weighted_reports": 11,
+    "weighted_names": [
+      "Packing35.WeightedNetworkReview.cross_level_0_conservation",
+      "Packing35.WeightedNetworkReview.cross_level_1_conservation",
+      "Packing35.WeightedNetworkReview.cross_level_2_conservation",
+      "Packing35.WeightedNetworkReview.cross_level_3_conservation",
+      "Packing35.WeightedNetworkReview.cross_level_4_conservation",
+      "Packing35.WeightedNetworkReview.cross_level_5_conservation",
+      "Packing35.WeightedNetworkReview.cross_gates_conservation",
+      "Packing35.WeightedNetworkReview.cross_formula_eq",
+      "Packing35.WeightedNetworkReview.cross_units_iff",
+      "Packing35.WeightedNetworkReview.cross_units_value",
+      "Packing35.WeightedNetworkReview.cross_exact_three"
+    ],
+    "existing_65_declaration_names_preserved": true,
+    "new_public_helpers": 0,
+    "prefix_diagnostic_names_counted_toward_full_weighted_acceptance": 0
+  },
+  "source_delta_review": {
+    "old_source_sha256": "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730",
+    "repaired_source_sha256": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9",
+    "repaired_source_bytes": 85098,
+    "repaired_source_manifest_sha256": "83202eed6b1d5520092829b64f2b3e38723ec01572afa8bc73c016ba746f3147",
+    "changed_body": "Packing35.WeightedNetworkReview.cross_formula_eq",
+    "all_other_source_bytes_preserved": true,
+    "all_11_statements_definitions_imports_literal_data_and_reports_preserved": true,
+    "first_five_source_bytes_preserved": true,
+    "observations": [
+      "The actual diff adds only local append_rows and assemble_rows lemmas inside the unchanged cross_formula_eq theorem.",
+      "The cached CNF.append definition exposes array append; append_rows therefore matches Array.toList_append. assemble is the checked signed-gate empty/cons recursion, so the induction and cons change preserve order and clause occurrences.",
+      "The rows proof rewrites assembly to a list fold before exposing the concrete six gate levels; the explicit simp set includes Gate.formula, halfInstance/fullInstance, substituteCNF and Array.toList_map.",
+      "The final ordered literal-list equality uses rfl and the existing Array.toList_inj CNF reconstruction. No axiom, unchecked evaluator, public helper, data change, sorting, deduplication or semantic weakening is introduced.",
+      "The exact residual simp expression, elaboration success and resource improvement remain unobserved. This source read does not replace a genuine complete-module kernel check."
+    ],
+    "independent_source_review_sha256": "e2ba9d7040e837b37f8ff2a955c335bc80e475bc35cb0921a8a56a5e59a5d15c"
+  },
+  "runtime_and_workflow_review": {
+    "baseline_packet": "hosted-lean-weighted-network-v2",
+    "entire_driver_delta": [
+      "WeightedNetwork35Review source hash",
+      "PACKET_REVISION from 2 to 3",
+      "Expected-request error label from v2 to v3"
+    ],
+    "source_policy_scheduler_partial_audit_and_success_predicate_unchanged": true,
+    "run_hosted_shell_byte_identical": true,
+    "entire_workflow_delta": "All and only hosted-lean-weighted-network-v2 prefix strings become hosted-lean-weighted-network-v3.",
+    "finalizer_byte_identical": true,
+    "workflow_path": ".github/workflows/c3333-weighted-network.yml",
+    "own_branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "concurrency_group": "c3333-weighted-network-53e3f53c6189",
+    "cancel_in_progress": false,
+    "exact_push_paths": 12,
+    "permissions": {
+      "contents": "read"
+    },
+    "weighted_module_cap_seconds": 300,
+    "source_deadline_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "total_compile_deadline_seconds": 1500,
+    "memory_limit": "6g",
+    "cpus": 2,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "acceptance": "All six source modules must succeed and the full audit must contain exactly the 65 requested distinct declarations with allowed axioms. Explicit failed/skipped rows and successful-only partial audit remain nonaccepting."
+  },
+  "bound_actual_evidence": [
+    {
+      "kind": "genuine_signed_v2_success",
+      "run_id": 47267141299,
+      "evidence_commit": "a78be2d1a88df4fb667b658f2b2dcf30b2e5360e",
+      "raw_receipt_sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8",
+      "helper_check_passed": true,
+      "modules": 5,
+      "reports": 54,
+      "relation": "Exact five retained source hashes and declaration inventories match the genuine accepted dependency receipt; copied integrity evidence matches that receipt."
+    },
+    {
+      "kind": "genuine_full_weighted_v2_failure",
+      "run_id": 47278861761,
+      "evidence_commit": "59aef16cf812f8cc2c9683643b30ae83f4a2c7fe",
+      "raw_receipt_sha256": "d2fa6a3c7d1eac358769735961eafaa38e14350ce306a7ec28f9d460d09f32aa",
+      "helper_check_passed": false,
+      "observed_dependency_reports": 54,
+      "failed_module": "WeightedNetwork35Review",
+      "exit_code": -9,
+      "elapsed_seconds": 214.57228691699999,
+      "stopped_for": null,
+      "empty_compiler_logs": true,
+      "memory_events_before": {
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "memory_events_after": {
+        "max": 7572,
+        "oom": 34,
+        "oom_kill": 1
+      },
+      "interpretation": "Actual full-source OOM failure remains false. It supplies no full Weighted acceptance or exact internal proof boundary."
+    },
+    {
+      "kind": "genuine_weighted_prefix_v1_partial_diagnostic",
+      "run_id": 47282660429,
+      "evidence_commit": "197ebe635f698d036ed585f5a290cb0df6af26c0",
+      "raw_receipt_sha256": "8919536693dea356ef3fa91813c0ff5f707b0515dbc7ba4f5bf88e67f1ebc858",
+      "helper_check_passed": false,
+      "audit_scope": "successful_modules_only",
+      "observed_reports": 62,
+      "prefix_a": {
+        "kernel_compile_success": true,
+        "elapsed_seconds": 19.215513680000015,
+        "report_count": 1
+      },
+      "prefix_b": {
+        "kernel_compile_success": true,
+        "elapsed_seconds": 23.81909016999998,
+        "report_count": 7
+      },
+      "prefix_c": {
+        "kernel_compile_success": false,
+        "elapsed_seconds": 180.81880164799998,
+        "exit_code": -15,
+        "stopped_for": "module_timeout",
+        "empty_compiler_logs": true,
+        "memory_events_before": {
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_events_after": {
+          "max": 5214,
+          "oom": 0,
+          "oom_kill": 0
+        }
+      },
+      "interpretation": "A and B actually passed in diagnostic namespaces; C timed out without an OOM/kill counter increment. The added source interval is bracketed, but the exact internal consuming command is unobserved. No diagnostic names count toward the eleven full Weighted declarations."
+    }
+  ],
+  "builder_review": {
+    "inputs": [
+      {
+        "path": "/workspace/scratch/53e3f53c6189/prepare_weighted_network_launch.py",
+        "bytes": 14222,
+        "sha256": "b6bdc63b715565cb134d3312dcb0bf9ea8909b501308d12bf2c0cb8add51d8f3"
+      },
+      {
+        "path": "/workspace/scratch/53e3f53c6189/prepare_completed_results.py",
+        "bytes": 22593,
+        "sha256": "c4532806762f25bc4b89b6692dbc64203184c2278c0add9464aa1c88ea48969b"
+      }
+    ],
+    "launch_builder": [
+      "Version 3 validates both frozen manifests, exact six-module/65-name inventory, the unchanged five Signed V2 source bytes and their genuine success ledger.",
+      "The two prior raw receipts are SHA-bound before parsing. V3 separately binds the actual full Weighted V2 failure and the actual A/B/C diagnostic result and integrity reports.",
+      "The repair is constrained to the exact cross_formula_eq body; statement, prefix, suffix and all eleven declaration names remain unchanged.",
+      "Payload is UTF-8 text under the owned packet/update prefixes, with no ZIP copies. Existing destinations are limited to the owned weighted workflow replacement; all other destinations are intended new paths.",
+      "Remote parent/path-absence preflight remains a required root action. This local review does not establish remote absence or publish anything.",
+      "Prepared status records no new hosted result, no helper acceptance, no observed performance improvement, no official/full-target/publication acceptance, and no state/control/lease changes."
+    ],
+    "result_builder": [
+      "The explicit Weighted V3 profile retains six modules and the exact 54 prior plus eleven Weighted declaration names.",
+      "Run/job/attempt, commit, raw receipt, current request, recovery input hashes and exact downloaded artifact ID/run/head/size/SHA/digest are bound before result assembly.",
+      "A successful result requires full-module audit, expected report count and no failed/skipped modules. False results remain false.",
+      "The 13-module/97-declaration union with the original 10-module/69-report check is explicitly conditional on current success, with 37 overlapping reports; diagnostic profile reports receive no distinct mathematical progress claim.",
+      "Result destinations stay under a new owned result prefix; no remote write, official A214294 acceptance or full-root acceptance is asserted."
+    ],
+    "builders_executed": false
+  },
+  "concrete_blockers": [],
+  "remaining_gates": [
+    "A genuine bounded Weighted V3 run with complete six-module/65-report success and artifact/receipt binding.",
+    "Actual measurement of the changed proof body's elaboration and memory behavior.",
+    "Root's current remote-parent and destination-absence preflight before any publication."
+  ],
+  "lean_executed": false,
+  "checker_or_sat_executed": false,
+  "historical_controls_rerun": false,
+  "source_generators_rerun": false,
+  "new_hosted_result_observed": false,
+  "new_source_kernel_checked": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "network_requests": 0,
+  "frozen_packet_edits": 0,
+  "git_writes": 0,
+  "state_control_or_target_lease_changed": false
+}

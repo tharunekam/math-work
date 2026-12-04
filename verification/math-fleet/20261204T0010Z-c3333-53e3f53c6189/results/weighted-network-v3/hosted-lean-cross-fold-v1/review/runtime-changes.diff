@@ -1,0 +1,90 @@
+--- hosted-lean-weighted-network-v3/run_hosted.py
++++ hosted-lean-cross-fold-v1/run_hosted.py
+@@ -40,7 +40,9 @@
+     "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+     "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+     "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+-    "WeightedNetwork35Review": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9"
++    "WeightedNetwork35Review": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9",
++    "CrossExtension35Review": "8ce92f728f0490b3270d5b4fa446db7686e66ec9173254ef90dbadac727a33dc",
++    "CrossFold35Review": "b39f734c8a527510a1dca690774eeda7292a20b357edabe24f6c5568f5cc8735"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -61,14 +63,21 @@
+     ],
+     "WeightedNetwork35Review": [
+         "SignedGateAssembly35Review"
++    ],
++    "CrossExtension35Review": [
++        "SignedGateAssembly35Review"
++    ],
++    "CrossFold35Review": [
++        "CrossExtension35Review",
++        "WeightedNetwork35Review"
+     ]
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+-PACKET_KIND = "hosted_weighted_network"
+-PACKET_REVISION = 3
+-THEOREM_COUNT = 65
+-NEW_THEOREM_COUNT = 11
+-DEPENDENCY_THEOREM_COUNT = 54
++PACKET_KIND = "hosted_cross_fold"
++PACKET_REVISION = 1
++THEOREM_COUNT = 87
++NEW_THEOREM_COUNT = 13
++DEPENDENCY_THEOREM_COUNT = 74
+ ORIGINAL_PREFIX = "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/"
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ FORBIDDEN_TOKENS = {
+@@ -85,7 +94,9 @@
+     "Encoding35": 480,
+     "CounterGates35Review": 120,
+     "SignedGateAssembly35Review": 300,
+-    "WeightedNetwork35Review": 300
++    "WeightedNetwork35Review": 300,
++    "CrossExtension35Review": 180,
++    "CrossFold35Review": 180
+ }
+ AUDIT_SECONDS = 180
+ COMPILE_SECONDS = 1500
+@@ -200,7 +211,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated weighted network v3 request")
++            "Expected the isolated cross fold v1 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -227,7 +238,7 @@
+         require(policy["declared_theorems"] == module["declarations"], "Theorem inventory mismatch: " + name)
+         seen.extend(module["declarations"])
+     require(len(seen) == THEOREM_COUNT and len(set(seen)) == THEOREM_COUNT,
+-            "Expected exactly 65 distinct helper theorems")
++            "Expected exactly 87 distinct helper theorems")
+     require(sha(packet / "reference/pinned-statement.lean") == PINS["statement_sha256"], "Reference statement changed")
+     require(sha(packet / "reference/lake-manifest.json") == PINS["manifest_sha256"], "Reference manifest changed")
+     return data
+@@ -564,13 +575,13 @@
+                "compile_ledger": ledger, "evidence_commit": validation.get("evidence_commit"),
+                "request_sha256": sha(packet / "helper-request.json"), "source_sha256": MODULE_HASHES,
+                "limitations": [
+-    "WeightedNetwork35Review addresses the exact saved cross_exact_three counter: 66 gates, 69 positive boundary literals and 903 clauses from base rows 60494 through 61396.",
+-    "The six level equations derive weighted conservation from compiled signed-gate arithmetic; the global conservation identity is not an extra premise.",
+-    "Satisfaction of this exact block forces its 69 boundary-bit values to sum to three. No constructive auxiliary extension or physical interpretation of these bits is proved.",
+-    "The other twenty networks, complete strengthened-CNF connection, kernel refutation, other budget orbits and official target remain separate obligations.",
+-    "The retained Geometry35, Sinz35 and Encoding35 helpers keep their existing conditional hypotheses.",
+-    "Prior exact dependency acceptance does not accept this request; all six modules and all 65 reports must pass again.",
+-    "Partial diagnostic audits are never whole-request acceptance. This job supplies no official target verdict, complete A214294 disproof or publication intent."
++    "CrossFold35Review conditionally computes auxiliary values for the exact imported 66-gate, 903-clause cross_exact_three block.",
++    "Given an original boundary sum of three, the fold preserves every input ID at most 9150 and satisfies the saved block after assigning the fresh outputs. Signed and repeated gate inputs remain allowed.",
++    "The finite allocation certificate concerns the exact imported gate order. The source does not supply extensions for the other twenty networks or the complete strengthened CNF.",
++    "Physical boundary meanings, complete encoding semantics, kernel refutation, other budget cases and the official target remain separate obligations.",
++    "The original Geometry, Sinz and Encoding helpers retain their existing conditional hypotheses.",
++    "Previous dependency acceptance does not accept this request; all eight exact modules and all 87 reports must compile and pass the allowed-axiom audit.",
++    "A partial audit is never complete request acceptance. This job supplies no official target verdict, full-root acceptance or publication intent."
+ ]}
+     save(results / "research-helper-receipt.json", receipt)
+     print(json.dumps(receipt, indent=2))

@@ -1,0 +1,151 @@
+{
+  "kind": "independent_static_source_review",
+  "created_utc": "2026-12-04T07:02:04.777401+00:00",
+  "reviewer": "/root/projection_cnf_bridge",
+  "subject": "WeightedNetwork35Review V3: cross_formula_eq proof-body repair",
+  "result": "PASS: no concrete mathematical, cached-API, or tactic-shape blocker identified; actual Lean elaboration and resources remain unverified",
+  "reviewed_source": {
+    "path": "c3333-weighted-network-review-v3/WeightedNetwork35Review.lean",
+    "bytes": 85098,
+    "sha256": "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9"
+  },
+  "exact_prior_source": {
+    "path": "c3333-weighted-network-review-v2/WeightedNetwork35Review.lean",
+    "bytes": 84239,
+    "sha256": "cf4a0b0131c9ea901aa1dcdf904474d6ace0f697153ce33a966435bf0c1e7730"
+  },
+  "reviewed_diff": {
+    "path": "c3333-weighted-network-review-v3/source.diff",
+    "bytes": 1330,
+    "sha256": "aa4bbb0212ea533ba5f3b60e693ab463f5852adbe78fd76e9e2b50ac6b7ddf17"
+  },
+  "interfaces": [
+    {
+      "path": "c3333-weighted-network-review-v2/reference/SignedGateAssembly35Review.lean",
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db"
+    },
+    {
+      "path": "c3333-weighted-network-review-v2/reference/CounterGates35Review.lean",
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374"
+    },
+    {
+      "path": "c3333-counter-gates-review-v2/reference/Std-Sat-CNF-Basic.lean",
+      "bytes": 7358,
+      "sha256": "3a7adef51325558e2529fdab9cacf6ddd2aa991ca501e8e945d9bd6eaeec4228"
+    },
+    {
+      "path": "c3333-counter-gates-review-v2/reference/Init-Data-Array-Lemmas.lean",
+      "bytes": 191046,
+      "sha256": "d3d343ae6aec3ee4de41c7008e4391a923befa309428a5aea8681e6c47f32721"
+    }
+  ],
+  "pinned_lean_source_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "change_scope": {
+    "identical_prefix_including_cross_formula_eq_statement": true,
+    "identical_suffix_from_cross_units_iff": true,
+    "old_body_region_bytes": 243,
+    "new_body_region_bytes": 1102,
+    "new_public_helpers": 0,
+    "local_helpers": [
+      "append_rows",
+      "assemble_rows"
+    ],
+    "declaration_and_report_inventory": [
+      "cross_level_0_conservation",
+      "cross_level_1_conservation",
+      "cross_level_2_conservation",
+      "cross_level_3_conservation",
+      "cross_level_4_conservation",
+      "cross_level_5_conservation",
+      "cross_gates_conservation",
+      "cross_formula_eq",
+      "cross_units_iff",
+      "cross_units_value",
+      "cross_exact_three"
+    ],
+    "all_11_report_names_match_declarations": true,
+    "literal_gate_and_clause_data": "All data declarations precede the changed body and are byte-identical to V2; no fresh generator or 903-row audit was run."
+  },
+  "source_findings": [
+    {
+      "location": "cross_formula_eq local append_rows; CNF Basic 50-63",
+      "finding": "CNF.append is a structure containing the appended clause arrays. Field reduction exposes precisely Array.toList_append. Cached Array Lemmas repeatedly uses this exported core lemma; no incompatible argument shape was found."
+    },
+    {
+      "location": "cross_formula_eq local assemble_rows; SignedGateAssembly35Review 145-148",
+      "finding": "The nil case reduces to an empty list. The cons change matches assemble definitionally; append_rows and the induction hypothesis produce the stated foldr. This preserves original gate order, every clause occurrence and each trailing empty list."
+    },
+    {
+      "location": "cross_formula_eq rows proof",
+      "finding": "The two row rewrites occur before crossGates and its six levels are unfolded. Consequently assembly append operations are replaced by a list fold rather than normalized as a concrete nested Array.append expression."
+    },
+    {
+      "location": "simp only set; SignedGateAssembly35Review 26-36,69-73,112-114; Array Lemmas 1178",
+      "finding": "Each exposed half/full constructor unfolds to substituteCNF, whose clause field is an Array.map; Array.toList_map has exactly the required orientation to turn this into List.map. The explicit literal levels and List.foldr are included for gate exposure. The exact residual simp expression has not been observed in Lean."
+    },
+    {
+      "location": "final rfl and Array.toList_inj reconstruction",
+      "finding": "The remaining intended equality is ordered literal lists, using ordinary List append/map, finite gate substitution and Boolean polarity reduction. No sorting, deduplication, semantic weakening, external evaluator, native_decide or new axiom is introduced. Final CNF reconstruction is unchanged from V2."
+    }
+  ],
+  "actual_diagnostic_basis": {
+    "path": "bridge-observations/47282660429/recovered/research-helper-receipt.json",
+    "bytes": 28775,
+    "sha256": "8919536693dea356ef3fa91813c0ff5f707b0515dbc7ba4f5bf88e67f1ebc858",
+    "run_id": 47282660429,
+    "evidence_commit": "197ebe635f698d036ed585f5a290cb0df6af26c0",
+    "request_sha256": "81a1e68d5b09c3ea74df33804766f9bc625974ef5e4b78e6cdf087ac9fa47e7d",
+    "created_utc": "2026-12-04T06:43:11.267094+00:00",
+    "modules": [
+      {
+        "module": "WeightedNetwork35ReviewPrefixA",
+        "source_sha256": "2d28bc91703f823313f70b7e91cce0584e4e9b57f188373ba140b08d052ad954",
+        "elapsed_seconds": 19.215513680000015,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "compiler_errors": [],
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "module": "WeightedNetwork35ReviewPrefixB",
+        "source_sha256": "0854c7809738d320c74c5101fe681548640a083c06f62ffafde2e4adfb75206e",
+        "elapsed_seconds": 23.81909016999998,
+        "exit_code": 0,
+        "stopped_for": null,
+        "kernel_compile_success": true,
+        "compiler_errors": [],
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "module": "WeightedNetwork35ReviewPrefixC",
+        "source_sha256": "df5678a1a3067d2a3ff6d12c53ed4dd90c6b3ba406e2caa6e29601a41a146416",
+        "elapsed_seconds": 180.81880164799998,
+        "exit_code": -15,
+        "stopped_for": "module_timeout",
+        "kernel_compile_success": false,
+        "compiler_errors": [],
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 5214\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      }
+    ],
+    "interpretation": "A and B actually compiled. C timed out at 180.81880164799998 seconds with empty error list and no OOM/oom_kill increment; its max counter increased 0 to 5214. This brackets added source after B but does not expose the exact internal command consuming resources. Overall helper acceptance is false."
+  },
+  "required_source_changes": [],
+  "limits": [
+    "No Lean execution, parser/elaborator validation, SAT execution, network request, author-checker rerun or broad static suite was performed.",
+    "No source or packet file was edited. Only this separate review artifact was written.",
+    "The reviewed PROVENANCE and manifest were still in preparation and are not treated as frozen inputs.",
+    "Ordinary rfl still requires genuine kernel reduction over the concrete clauses. No runtime, memory bound or acceptance outcome is established.",
+    "The existing bounded hosted check and strict axiom/source gates remain necessary; no cap increase or gate relaxation is recommended."
+  ],
+  "kernel_compile_success": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

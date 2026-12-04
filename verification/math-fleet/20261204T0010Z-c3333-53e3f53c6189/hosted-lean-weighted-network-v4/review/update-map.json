@@ -1,0 +1,20 @@
+{
+  "baseline_packet": "hosted-lean-weighted-network-v3",
+  "baseline_manifest_sha256": "a16152e4d81307743cc3074dcdac5877a83e47154753b445cd0100415255e008",
+  "driver_exact_replacements": {
+    "2a0935acf91684858fbb2c325afa2757e48f5cb6b46ba7703b916281ef6cf1e9": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628",
+    "PACKET_REVISION = 3": "PACKET_REVISION = 4",
+    "Expected the isolated weighted network v3 request": "Expected the isolated weighted network v4 request"
+  },
+  "workflow_exact_replacements": {
+    "hosted-lean-weighted-network-v3": "hosted-lean-weighted-network-v4"
+  },
+  "source_exact_replacements": {
+    "    simp only [crossGates, crossLevel0, crossLevel1, crossLevel2, crossLevel3,\n      crossLevel4, crossLevel5, List.foldr, Gate.formula, halfInstance, fullInstance,\n      substituteCNF, Array.toList_map] <;> rfl\n": "    simp only [crossGates, crossLevel0, crossLevel1, crossLevel2, crossLevel3,\n      crossLevel4, crossLevel5, List.cons_append, List.nil_append] <;>\n      simp only [List.foldr_cons, List.foldr_nil] <;>\n        simp only [Gate.formula, halfInstance, fullInstance, substituteCNF,\n          Array.toList_map] <;> rfl\n"
+  },
+  "old_replaced_block_bytes": 212,
+  "new_replaced_block_bytes": 316,
+  "runtime_logic_changed": false,
+  "source_policy_changed": false,
+  "controls_rerun": false
+}

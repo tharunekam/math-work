@@ -1,0 +1,487 @@
+{
+  "kind": "independent_sealed_packet_closing_review",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_utc": "2026-12-04T07:10:40.296193+00:00",
+  "subject": "hosted-lean-bridges-v7",
+  "result": "PASS: no concrete launch blocker found within the requested sealed-packet, actual-delta, evidence and launch-builder review",
+  "scope": "One focused closing checker invocation plus read-only review of the complete actual V6-to-V7 driver/workflow/Pattern deltas and current V7 launch builder. Only this separate review artifact was written.",
+  "packet": {
+    "path": "hosted-lean-bridges-v7",
+    "files_including_manifest": 49,
+    "bytes_including_manifest": 627938,
+    "bound_files_excluding_manifest": 48,
+    "bound_bytes_excluding_manifest": 618698,
+    "inputs": [
+      {
+        "path": "MANIFEST.json",
+        "bytes": 9240,
+        "sha256": "e5597c3659d71aa23eede80c2ab7e1c242f80fa133e10f313408555f68f45f3d"
+      },
+      {
+        "path": "helper-request.json",
+        "bytes": 42168,
+        "sha256": "c93191fef8350418c16621c751246d4973a9690934f9ee732ef12960601e82d6"
+      },
+      {
+        "path": "run_hosted.py",
+        "bytes": 33944,
+        "sha256": "d7acd85d7f6f5b1b2d12ed2ccc7e8ac4e8546ccf0775c3876ca528016ba4c477"
+      },
+      {
+        "path": "run_hosted.sh",
+        "bytes": 5541,
+        "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+      },
+      {
+        "path": "replay.yml",
+        "bytes": 11521,
+        "sha256": "0e17ac96176760380095d705520f6990a261feafb828f30eb09d962a527329ad"
+      },
+      {
+        "path": "review/static_check.py",
+        "bytes": 16098,
+        "sha256": "2fa18cc628ebd8d084c6adef8bbe01a00d8336882c0af079c86c25294815196d"
+      },
+      {
+        "path": "review/A214294IndependentHelperAudit.lean",
+        "bytes": 22738,
+        "sha256": "4d72b53f546e562664e48e014be0c258e2b8304c42425dfd189ca43be74d1b1e"
+      },
+      {
+        "path": "reference/pattern-v5-MANIFEST.json",
+        "bytes": 6429,
+        "sha256": "52461165f3940f59ea19bdebb5f16881d51d1903f0bc42279b883c10b096ce9b"
+      },
+      {
+        "path": "reference/pattern-v5-SOURCE_REVIEW.json",
+        "bytes": 1566,
+        "sha256": "c8d1208ed0e5cf58a602a50cdc94157437a132c3c6129cf468e1d4b6fcb4185c"
+      },
+      {
+        "path": "reference/paired-source-MANIFEST.json",
+        "bytes": 6533,
+        "sha256": "3e3e509b32b9badda0b567987b00076441c703390e05fd3ef2ffe02eef50d7ea"
+      },
+      {
+        "path": "reference/paired-source-prefix-construction.json",
+        "bytes": 4679,
+        "sha256": "ca8045bd053f5832f9053542a898af213babaf67b8f6a0a650954ebe1b839bf3"
+      },
+      {
+        "path": "reference/actual-paired-parity-v1-helper-receipt.json",
+        "bytes": 23358,
+        "sha256": "4449a68568b0113068d2d3ea78e735b597d8251045335ca3c99443644d9d2a76"
+      },
+      {
+        "path": "reference/actual-paired-parity-v1-artifact-integrity.json",
+        "bytes": 9910,
+        "sha256": "d7d33636c0f82be557dd51e3082e9c5cc1de0a24585440bc8ff22881620f7ac0"
+      },
+      {
+        "path": "reference/failed-v6-helper-receipt.json",
+        "bytes": 55623,
+        "sha256": "bb42e2bf84768b3b2f1f5b239fc73783e58f4ef8f6e8da3b4b397b5a2cb58871"
+      },
+      {
+        "path": "reference/failed-v6-artifact-integrity.json",
+        "bytes": 15437,
+        "sha256": "c61088ed6caaf9a2d7833cdc902f7e50508556a5f8d0c6f0b46dac2a5a14ac5e"
+      }
+    ]
+  },
+  "focused_check": {
+    "command": "python3 -B review/static_check.py --packet . --check-manifest",
+    "working_directory": "/workspace/scratch/53e3f53c6189/hosted-lean-bridges-v7",
+    "invocation_count": 1,
+    "exit_code": 0,
+    "check_group_count": 10,
+    "checks": {
+      "python_json_shell_syntax": "PASS",
+      "same_twelve_modules_all_191_names_and_exact_full_audit": "PASS",
+      "eleven_retained_source_bytes_original_three_authentication_and_pins": "PASS",
+      "exact_frozen_v5_two_edit_reconstruction_same_26_headers_data_options_reports": "PASS",
+      "genuine_v6_false_result_with_exact_eleven_sources_and_165_allowed_reports": "PASS",
+      "actual_j_prefix_pass_i_oom_overall_false_and_unchanged_j_cumulative_counters": "PASS",
+      "accepted_candidate_prefix_exactly_reconstructed_from_full_v5_no_full_module_credit": "PASS",
+      "whole_driver_only_three_metadata_substitutions_same_12_191_gate_and_resources": "PASS",
+      "workflow_prefix_only_eighteen_exact_paths_same_group_and_finalizer": "PASS",
+      "frozen_source_review_provenance_and_protected_manifests": "PASS"
+    },
+    "status": "BRIDGES_V7_FOCUSED_STATIC_PASS_FULL_PATTERN_UNCOMPILED"
+  },
+  "module_order_and_sources": [
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "theorem_count": 23
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ],
+      "theorem_count": 7
+    },
+    {
+      "name": "Component35Review",
+      "source": "derived/Component35Review.lean",
+      "bytes": 2684,
+      "sha256": "332d4c30af70bec1c18f8376c62ddf1fc79b20e7ea0917b5ff40ed604a5bee78",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_imports": [],
+      "theorem_count": 3
+    },
+    {
+      "name": "Projection35Review",
+      "source": "derived/Projection35Review.lean",
+      "bytes": 5589,
+      "sha256": "cd5cb1695f6f7ac3990be65e1f4298451e73d0fbe77dc2931b6eb52ad30e9bf8",
+      "imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "local_imports": [
+        "Geometry35",
+        "Component35Review"
+      ],
+      "theorem_count": 8
+    },
+    {
+      "name": "RegionEncoding35Review",
+      "source": "derived/RegionEncoding35Review.lean",
+      "bytes": 7923,
+      "sha256": "927944cad349fca9f288c81cb36f640753caac4643d0c6f199754afcfa1fa791",
+      "imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Projection35Review",
+        "Encoding35"
+      ],
+      "theorem_count": 5
+    },
+    {
+      "name": "ConcreteCatalog35Review",
+      "source": "derived/ConcreteCatalog35Review.lean",
+      "bytes": 8657,
+      "sha256": "8705d5abad67593147198062226e8e70af445e9288d49b9aeb27714f11483a28",
+      "imports": [
+        "RegionEncoding35Review"
+      ],
+      "local_imports": [
+        "RegionEncoding35Review"
+      ],
+      "theorem_count": 11
+    },
+    {
+      "name": "CounterGates35Review",
+      "source": "derived/CounterGates35Review.lean",
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+      "imports": [
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Encoding35"
+      ],
+      "theorem_count": 6
+    },
+    {
+      "name": "PhysicalSymmetry35Review",
+      "source": "derived/PhysicalSymmetry35Review.lean",
+      "bytes": 15254,
+      "sha256": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "theorem_count": 37
+    },
+    {
+      "name": "BudgetNormalization35Review",
+      "source": "derived/BudgetNormalization35Review.lean",
+      "bytes": 20813,
+      "sha256": "5e30ba167a36dd86e81c455f6cc14ed9be5ea6e43827106c3f451bfc81cbca2d",
+      "imports": [
+        "Mathlib"
+      ],
+      "local_imports": [],
+      "theorem_count": 42
+    },
+    {
+      "name": "PhysicalBudgetNormalization35Review",
+      "source": "derived/PhysicalBudgetNormalization35Review.lean",
+      "bytes": 10240,
+      "sha256": "c8fd6b1893ab6d9d58f0e78b1d88a58e5bb116617fc6763cb5a09afe26a2a048",
+      "imports": [
+        "BudgetNormalization35Review",
+        "PhysicalSymmetry35Review"
+      ],
+      "local_imports": [
+        "BudgetNormalization35Review",
+        "PhysicalSymmetry35Review"
+      ],
+      "theorem_count": 16
+    },
+    {
+      "name": "PatternNormalization35Review",
+      "source": "derived/PatternNormalization35Review.lean",
+      "bytes": 38818,
+      "sha256": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8",
+      "imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "local_imports": [
+        "PhysicalSymmetry35Review"
+      ],
+      "theorem_count": 26
+    }
+  ],
+  "declaration_accounting": {
+    "required_modules": 12,
+    "required_distinct_reports": 191,
+    "retained_original_report_names": 189,
+    "existing_parity_helper_names": 2,
+    "helpers_added_in_v7": 0,
+    "previously_checked_exact_modules": 11,
+    "previously_checked_exact_reports": 165,
+    "full_pattern_reports_required": 26,
+    "full_pattern_declarations": [
+      "Packing35.PatternNormalizationReview.catalogRows_size",
+      "Packing35.PatternNormalizationReview.transposeRows_size",
+      "Packing35.PatternNormalizationReview.catalogIndex_bounded",
+      "Packing35.PatternNormalizationReview.transposeRows_parity",
+      "Packing35.PatternNormalizationReview.transposeRaw_parity",
+      "Packing35.PatternNormalizationReview.transposeRaw_bounded",
+      "Packing35.PatternNormalizationReview.transposeIndex_involutive",
+      "Packing35.PatternNormalizationReview.transposeIndex_no_fixed",
+      "Packing35.PatternNormalizationReview.representatives_card",
+      "Packing35.PatternNormalizationReview.representatives_lower",
+      "Packing35.PatternNormalizationReview.normalizeIndex_mem",
+      "Packing35.PatternNormalizationReview.pattern_card",
+      "Packing35.PatternNormalizationReview.pattern_bounds",
+      "Packing35.PatternNormalizationReview.pattern_inside",
+      "Packing35.PatternNormalizationReview.pattern_transpose",
+      "Packing35.PatternNormalizationReview.pattern_no_fixed",
+      "Packing35.PatternNormalizationReview.representativeFlags_eq",
+      "Packing35.PatternNormalizationReview.representativeFlag_mem",
+      "Packing35.PatternNormalizationReview.nwHoles_transpose",
+      "Packing35.PatternNormalizationReview.transpose_c3333",
+      "Packing35.PatternNormalizationReview.normalizeFamily_choice",
+      "Packing35.PatternNormalizationReview.normalizeFamily_preserves",
+      "Packing35.PatternNormalizationReview.normalizeFamily_c3333",
+      "Packing35.PatternNormalizationReview.normalizeFamily_pattern",
+      "Packing35.PatternNormalizationReview.physical_pattern_normalization",
+      "Packing35.PatternNormalizationReview.physical_normalization_clause"
+    ],
+    "full_audit_byte_identical_to_v6": true,
+    "diagnostic_report_names_counted_toward_full_inventory": 0
+  },
+  "source_delta_review": {
+    "old_pattern_source_sha256": "3a42f9fb0eb56740c040531538f17fe64cdfef6a339bcf6364a3d92ced77be45",
+    "full_pattern_v5_source_sha256": "8e5d585dce3f77e009c2a351971c7aabe7458b30d4a4a513547603f92ff390f8",
+    "full_pattern_v5_source_bytes": 38818,
+    "source_manifest_sha256": "52461165f3940f59ea19bdebb5f16881d51d1903f0bc42279b883c10b096ce9b",
+    "actual_source_changes": [
+      "Historical status comment",
+      "transposeRows_parity proof body"
+    ],
+    "same_26_theorem_headers_definitions_literal_tables_imports_options_reports_and_markers": true,
+    "observations": [
+      "The replacement uses a closed ordinary-kernel list zipWith/all certificate, derives pointwise row equalities, and reconstructs the unchanged Array.ofFn statement by Array.ext_getElem?.",
+      "Array sizes are supplied for the zip and indexing bounds. The proof treats both in-range and out-of-range indices; it does not weaken the array equality.",
+      "The whole frozen V5 source is byte-identical to the hosted source. No source-author checker, proof generation or Lean command was rerun for this closing.",
+      "The accepted J diagnostic is reconstructed from the exact V5 prefix ending at #check transposeRows_parity, using only the recorded preamble, namespace rename and appended reports/closure.",
+      "The J result checks that four-declaration prefix in its diagnostic namespace. It does not establish the remaining full Pattern declarations, a full V7 pass, or a future runtime bound."
+    ],
+    "independent_prior_source_review_sha256": "c8d1208ed0e5cf58a602a50cdc94157437a132c3c6129cf468e1d4b6fcb4185c"
+  },
+  "actual_evidence": {
+    "full_v6": {
+      "run_id": 47274716696,
+      "evidence_commit": "d560b54641fa42cf24e2a841edbb47b043f151b4",
+      "receipt_sha256": "bb42e2bf84768b3b2f1f5b239fc73783e58f4ef8f6e8da3b4b397b5a2cb58871",
+      "request_sha256": "6b127d22c88de7b2a5b1443e6ad42defea0e58774f5bb678bac231681f4222fc",
+      "helper_check_passed": false,
+      "successful_exact_modules": 11,
+      "observed_allowed_reports": 165,
+      "audit_scope": "successful_modules_only",
+      "failed_modules": [
+        "PatternNormalization35Review"
+      ],
+      "skipped_modules": [],
+      "failed_pattern_exit_code": -9,
+      "failed_pattern_elapsed_seconds": 890.105164296,
+      "failed_pattern_module_cap_seconds": 900,
+      "failed_pattern_stopped_for": null,
+      "failed_pattern_empty_stdout_and_stderr": true,
+      "failed_pattern_memory_events_before": {
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "failed_pattern_memory_events_after": {
+        "max": 44,
+        "oom": 1,
+        "oom_kill": 1
+      },
+      "copied_artifact_integrity_receipt_binding_checked": true,
+      "retained_eleven_modules_exact_source_bytes_and_allowed_reports_checked": true
+    },
+    "paired_parity_v1": {
+      "run_id": 47284851292,
+      "evidence_commit": "c071ff6432afb9c87ad57b02fed38ec996c631ae",
+      "receipt_sha256": "4449a68568b0113068d2d3ea78e735b597d8251045335ca3c99443644d9d2a76",
+      "request_sha256": "55cd4c6b68a540b5f169a7f74fad932d59afdafef77551909b96e18dd2d16cc8",
+      "required_modules": 4,
+      "required_reports": 68,
+      "observed_allowed_reports": 64,
+      "helper_check_passed": false,
+      "audit_scope": "successful_modules_only",
+      "failed_modules": [
+        "PatternPrefixIReview"
+      ],
+      "skipped_modules": [],
+      "baseline_i": {
+        "source_sha256": "d9f32242a337c2bfdc36ffe5f409e7358fe3e8964aeb6567c6daf9a29e151518",
+        "kernel_compile_success": false,
+        "exit_code": -9,
+        "elapsed_seconds": 116.50797241399997,
+        "stopped_for": null,
+        "memory_events_before": {
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_events_after": {
+          "max": 7235,
+          "oom": 66,
+          "oom_kill": 1
+        }
+      },
+      "candidate_j": {
+        "source_sha256": "35fa5fd9b91e2b271cd78a5d6e1242f894609189530a5a8b28a14afabea798c8",
+        "kernel_compile_success": true,
+        "exit_code": 0,
+        "elapsed_seconds": 25.830270254000027,
+        "stopped_for": null,
+        "diagnostic_reports": 4,
+        "memory_events_before": {
+          "max": 7235,
+          "oom": 66,
+          "oom_kill": 1
+        },
+        "memory_events_after": {
+          "max": 7235,
+          "oom": 66,
+          "oom_kill": 1
+        }
+      },
+      "interpretation": "J genuinely compiled after I failed. Counters are cumulative: they remained unchanged during J, rather than being zero. The overall diagnostic request remains false and its names give zero full-Pattern or full-bridge report credit.",
+      "copied_artifact_integrity_receipt_binding_checked": true,
+      "candidate_prefix_exact_full_source_reconstruction_checked": true
+    }
+  },
+  "runtime_workflow_review": {
+    "baseline_packet": "hosted-lean-bridges-v6",
+    "complete_driver_delta": [
+      "Pattern source hash",
+      "PACKET_REVISION 6 to 7",
+      "Expected-request validation label v6 to v7"
+    ],
+    "source_policy_commands_scheduler_partial_audit_success_gate_and_diagnostics_unchanged": true,
+    "shell_byte_identical": true,
+    "complete_workflow_delta": "All and only hosted-lean-bridges-v6 packet prefix strings become hosted-lean-bridges-v7.",
+    "finalizer_byte_identical": true,
+    "workflow_path": ".github/workflows/c3333-independent-bridges.yml",
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "exact_push_path_count": 18,
+    "concurrency_group_and_non_cancelling_policy_unchanged": true,
+    "permissions": {
+      "contents": "read"
+    },
+    "original_source_authentication": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35"
+    ],
+    "pattern_module_cap_seconds": 900,
+    "source_deadline_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "total_compile_deadline_seconds": 1500,
+    "memory_limit": "6g",
+    "cpus": 2,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "acceptance": "All twelve requested source modules and the exact 191 distinct allowed axiom reports are required. Failed/skipped rows and successful-only partial audits cannot satisfy full acceptance."
+  },
+  "launch_builder_review": {
+    "input": {
+      "path": "/workspace/scratch/53e3f53c6189/prepare_bridge_launch_v7.py",
+      "bytes": 9987,
+      "sha256": "6d7434af933ba3bec47057dd384a06be62f33b17eed0d99583694b234b534014"
+    },
+    "executed": false,
+    "findings": [
+      "The builder validates the frozen hosted/source manifests and pins the exact full V5 source. All twelve module names and all 191 declarations must equal V6.",
+      "It hashes the genuine raw V6 and paired receipts before parsing, binds the commits and integrity records, and verifies the retained eleven successful source hashes.",
+      "The actual paired J success and I failure remain explicit. Preparation status records full Pattern and current full-helper acceptance as false.",
+      "Payload destinations are the new owned V7 packet/update prefixes plus the owned independent-bridges workflow replacement. Payloads are text-only; previous artifact ZIPs are not copied.",
+      "The prior PR112 merged flag agrees with the supplied local merge readback at commit ed68baf290c86262fa58cd030006b27a0e63c762; no new remote observation was made here.",
+      "The builder refuses existing local output folders and marks remote path-absence preflight required. Current remote parent and destination absence remain root responsibilities."
+    ]
+  },
+  "concrete_blockers": [],
+  "remaining_gates": [
+    "Root's current remote parent and nonworkflow destination-absence preflight.",
+    "A genuine complete V7 run under the unchanged bounds.",
+    "All 26 full Pattern declarations and the complete 191-report audit, followed by actual receipt/artifact validation."
+  ],
+  "lean_executed": false,
+  "sat_or_external_checker_executed": false,
+  "historical_controls_rerun": false,
+  "source_author_checker_rerun": false,
+  "new_hosted_result_observed": false,
+  "full_pattern_module_kernel_checked": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "network_requests": 0,
+  "frozen_source_or_packet_edits": 0,
+  "git_writes": 0,
+  "state_control_or_target_lease_changed": false
+}
