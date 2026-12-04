@@ -217,3 +217,5 @@ Pinned run 47445101852 passed MixedCoreCapacity (29 verified helper records), ar
 ## Successor run: exact forest endpoint deletion
 
 Read [ForestEndpointDP.md](ForestEndpointDP.md). Four-state rooted tree DP computes exact minimum extra endpoint-deletion cost on a short forest core, giving feedback correction (78). 5000 actual noncopy Paley17 residual tests; every forest DP matched exhaustive endpoint optimization and unpeeled SCC at cost zero. Parent remains open; ForestShort draft awaits its pinned receipt.
+
+Hosted run 47446068828 passed all seven modules (28 declaration audits, three new) with zero Lean warnings/errors and only approved axioms. ForestShort promoted unchanged; 30 verified helper records. The forest iteration and minimum-deletion DP (78) remain written proofs, not kernel-certified. Continue with graph-specific feedback/forced-star cost bounds at separated Ramsey scales. Parent remains IN_PROGRESS with two holes.
