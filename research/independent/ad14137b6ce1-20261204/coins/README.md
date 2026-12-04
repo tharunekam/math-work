@@ -79,7 +79,7 @@ Lean helper.
 - Checker agent: source recovery, exact assumptions, and kernel checking of
   a reusable finite augmentation lemma.
 
-`joins/REPORT.md` proves a uniform signed-binary comparison with at most
+`joins/uniform-quarter.frozen.md` proves a uniform signed-binary comparison with at most
 floor(l/4)+2 terms on each side for an l-bit offset. It derives a corresponding
 bounded-rank dyadic ray with at least B/2 of room. The leading coefficient 1/4
 is sharp for this particular coding subproblem. The proof has been reviewed
@@ -87,8 +87,28 @@ independently and its finite arithmetic replayed; this is a paper result, not
 a full root proof or Lean acceptance. Its actual ray step can reduce the
 normalized dimension, so a quarter-height bound alone does not close the root.
 
-Further numerical bootstrap experiments remain research until all analytic
-estimates, prefix conditions and finite startup cases are justified.
+`joins/ROOM_IMPROVEMENT.md` strengthens this construction to a full B of
+room: the negative mask N is at most the original offset u. An independent
+paper review and exact finite replay agree. The height-six corridor search
+and a general signed-digit pressure estimate are in progress; their full
+startup and induction conditions are not yet established here.
+
+## New checked finite-mask helper
+
+Lean 4.33.1 accepted `IndependentCoins489584.augment_digit` and
+`IndependentCoins489584.protect_mask` on 2026-12-04 at 01:26:15 UTC.
+Both axiom reports are exactly `propext`, `Classical.choice`, and `Quot.sound`.
+The exclusive-lock run exited 0 in 225.542 seconds. Source SHA-256:
+`957caa7148c736f4dfa389bd226fa13d1a1f052c1bcd7a5889eab2b509bce198`.
+
+The source, complete compiler log, and hash-bound receipt are in
+`verifier/ProtectedCoinMasks.lean`, `verifier/kernel.log`, and
+`verifier/kernel-receipt.json`. The theorem has an explicit hypothesis
+excluding low-rank dyadic rays. Deriving that hypothesis from the original
+problem still uses paper arguments and is not a root solution.
+`verifier/GLOBAL_MASKS.md` separates these scopes. The registered declaration
+matches the live brief and a hash-verified older checkout; byte binding at
+the newer canonical commit remains outstanding.
 
 ## Verification and publication
 
