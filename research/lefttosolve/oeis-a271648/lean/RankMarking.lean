@@ -34,6 +34,28 @@ theorem retainedIdx_succ (f : Nat → Bool) (t : Nat) :
   rw [extrasBefore_succ]
   cases he : f t <;> simp [he] <;> omega
 
+theorem retainedIdx_mono (f : Nat → Bool) : Monotone (retainedIdx f) :=
+  monotone_nat_of_le_succ fun t => by rw [retainedIdx_succ]; omega
+
+/-- A required retained partner lying on or after the cut has a fresh rank. -/
+theorem retainedIdx_fresh (f : Nat → Bool) {t j : Nat} (ht : t ≤ j) :
+    -(extrasBefore f t : ℤ) < (retainedIdx f j : ℤ) + 1 - (t : ℤ) := by
+  have h0 := extrasBefore_le f t
+  have hm : t - extrasBefore f t ≤ retainedIdx f j := retainedIdx_mono f ht
+  omega
+
+theorem retainedIdx_fresh_iff (f : Nat → Bool) {t j : Nat} (hj : f j = false) :
+    (-(extrasBefore f t : ℤ) < (retainedIdx f j : ℤ) + 1 - (t : ℤ)) ↔ t ≤ j := by
+  refine ⟨?_, retainedIdx_fresh f⟩
+  intro hf
+  by_contra hh
+  have hlt : j+1 ≤ t := by omega
+  have hm : retainedIdx f (j+1) ≤ t - extrasBefore f t := retainedIdx_mono f hlt
+  rw [retainedIdx_succ, hj] at hm
+  simp only [Bool.not_false, Bool.toNat_true] at hm
+  have h0 := extrasBefore_le f t
+  omega
+
 private theorem partition (f : Nat → Bool) (t : Nat) :
     extrasBefore f t + (retainedSet f t).card = t := by
   simpa [extrasBefore, retainedSet] using

@@ -247,13 +247,15 @@ theorem eq_of_nodup_projection {α β : Type*} (f : α → β) {xs : List α}
   | nil => simp at ha
   | cons c cs ih =>
     have hh := List.nodup_cons.mp hs
-    rcases List.mem_cons.mp ha with rfl | ha
-    · rcases List.mem_cons.mp hb with rfl | hb
-      · rfl
-      · exact False.elim (hh.1 (List.mem_map.mpr ⟨b,hb,he.symm⟩))
-    · rcases List.mem_cons.mp hb with rfl | hb
-      · exact False.elim (hh.1 (List.mem_map.mpr ⟨a,ha,he⟩))
-      · exact ih hh.2 ha hb
+    rcases List.mem_cons.mp ha with hac | haTail
+    · subst c
+      rcases List.mem_cons.mp hb with hba | hbTail
+      · exact hba.symm
+      · exact False.elim (hh.1 (List.mem_map.mpr ⟨b,hbTail,he.symm⟩))
+    · rcases List.mem_cons.mp hb with hbc | hbTail
+      · subst c
+        exact False.elim (hh.1 (List.mem_map.mpr ⟨a,haTail,he⟩))
+      · exact ih hh.2 haTail hbTail
 
 theorem edges_unique_host {N : ℕ} {edges : List (ℕ × ℕ)}
     (hr : (edges.map Prod.fst).Perm (List.range N))

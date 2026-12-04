@@ -1,0 +1,74 @@
+import PermutationInverse
+import Statement
+
+namespace OeisA271648.Coding
+
+open Scanner
+
+private def getWord {N : ℕ} (w : List Letter) (h : w.length=N) : Fin N → Letter :=
+  fun i => w.get (Fin.cast h.symm i)
+
+private theorem ofFn_getWord {N : ℕ} (w : List Letter) (h : w.length=N) :
+    List.ofFn (getWord w h) = w := by
+  subst N
+  simp [getWord]
+
+private theorem function_eq_of_word_eq {N : ℕ} {f g : Fin N → Letter}
+    (h : List.ofFn f = List.ofFn g) : f=g := by
+  funext i
+  have hh := congrArg (fun l : List Letter => l[i.val]?) h
+  simpa using hh
+
+private noncomputable def uniqueEquiv {α β : Type*} (R : α → β → Prop)
+    (hforward : ∀ a, ∃! b, R a b) (hbackward : ∀ b, ∃! a, R a b) : α ≃ β := by
+  classical
+  let f a := Classical.choose (hforward a).exists
+  let g b := Classical.choose (hbackward b).exists
+  have hf a : R a (f a) := Classical.choose_spec (hforward a).exists
+  have hg b : R (g b) b := Classical.choose_spec (hbackward b).exists
+  exact ⟨f,g,fun a => (hbackward (f a)).unique (hg _) (hf _),
+    fun b => (hforward (g b)).unique (hf _) (hg _)⟩
+
+/-- Transport the existential recognition test to cardinalities without
+counting either markings or embeddings. -/
+theorem count_by_recognition {N : ℕ} (good : Equiv.Perm (Fin N) → Prop)
+    (hwidth : ∀ π, good π → WidthFour π)
+    (hclosed : ∀ w : List Letter, Recognized w → ∃ edges, Complete w edges)
+    (hagrees : ∀ (π : Equiv.Perm (Fin N)) (w : List Letter),
+      Encodes π w → (good π ↔ Recognized w)) :
+    (letI := Classical.propDecidable
+     (Finset.univ.filter good).card) = countWords N := by
+  classical
+  let hosts := Finset.univ.filter good
+  let words := (Finset.univ : Finset (Fin N → Letter)).filter fun f => Recognized (List.ofFn f)
+  let R (a : ↥hosts) (b : ↥words) := Encodes a.val (List.ofFn b.val)
+  have forward (a : ↥hosts) : ∃! b : ↥words, R a b := by
+    have ha : good a.val := (Finset.mem_filter.mp a.property).2
+    obtain ⟨w,hw⟩ := exists_encoding (hwidth a.val ha)
+    let f := getWord w hw.1
+    have hf : List.ofFn f=w := ofFn_getWord w hw.1
+    have hrec := (hagrees a.val w hw).mp ha
+    have hfm : f∈words := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hf ▸ hrec⟩
+    let b : ↥words := ⟨f,hfm⟩
+    have hb : R a b := by change Encodes a.val (List.ofFn f); rw [hf]; exact hw
+    refine ⟨b,hb,?_⟩
+    intro b' hb'
+    exact Subtype.ext (function_eq_of_word_eq (encoding_word_unique hb' hb))
+  have backward (b : ↥words) : ∃! a : ↥hosts, R a b := by
+    have hb : Recognized (List.ofFn b.val) := (Finset.mem_filter.mp b.property).2
+    obtain ⟨edges,he⟩ := hclosed _ hb
+    obtain ⟨π,hπ,hu⟩ := complete_unique_permutation (List.length_ofFn (f := b.val)) he
+    have hm : π∈hosts := Finset.mem_filter.mpr ⟨Finset.mem_univ _,(hagrees π _ hπ).mpr hb⟩
+    exact ⟨⟨π,hm⟩,hπ,fun a ha => Subtype.ext (hu a.val ha)⟩
+  have result := Fintype.card_congr (uniqueEquiv R forward backward)
+  simpa [hosts,words,countWords] using result
+
+theorem countHosts_eq_countWords (n : ℕ)
+    (hwidth : ∀ π, ContainsPairs n π → WidthFour π)
+    (hclosed : ∀ w : List Letter, Recognized w → ∃ edges, Complete w edges)
+    (hagrees : ∀ (π : Equiv.Perm (Fin (2*n+3))) (w : List Letter),
+      Encodes π w → (ContainsPairs n π ↔ Recognized w)) :
+    countHosts n = countWords (2*n+3) := by
+  simpa [countHosts] using count_by_recognition (ContainsPairs n) hwidth hclosed hagrees
+
+end OeisA271648.Coding

@@ -77,7 +77,7 @@ private theorem mem_imageColor {q : Option Cid} {d : Cid} :
 
 private theorem mem_outputColors {i : State} {e : Letter} {d : Cid} :
     d ∈ outputColors i e ↔ ∃ c ∈ colors i, ∃ er ec : Bool, lookupColor c e er ec = some d := by
-  simp [outputColors, mem_imageColor]
+  simp only [outputColors, Finset.mem_biUnion, Finset.mem_univ, true_and, mem_imageColor]
 
 def accepts (i : State) : List Letter → Prop
   | [] => accepting i = 1
