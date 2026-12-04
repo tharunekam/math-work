@@ -1,0 +1,41 @@
+name: Verify current inputs for transferred w20 proof
+on:
+  push:
+    branches: [verification/w17-publish-w20-20261204]
+    paths:
+      - .github/workflows/w17-publish-w20-equivalence.yml
+      - verification/w17-w20-force383-20261204/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w17-w20-force383-20261204/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 044b8e40312c6b36f7d326272a4656adf64f95ab
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+      - name: Compare every trusted and mathematical input and run canonical lint
+        run: python3 -B "$GITHUB_WORKSPACE/evidence/verification/w17-w20-force383-20261204/verify_current.py"
+      - name: Preserve current input receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w20-current-equivalence-${{ github.sha }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
