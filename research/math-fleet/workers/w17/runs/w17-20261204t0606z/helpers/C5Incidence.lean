@@ -574,7 +574,22 @@ theorem class_mass_clip (y : V → ℝ) (e : ℝ)
   have h3 : y 3 + y 0 ≤ 2 / 5 := hind 3
   have h4 : y 4 + y 1 ≤ 2 / 5 := hind 4
   rw [sum_fin5] at hsum
-  fin_cases i <;> apply abs_le.mpr <;> constructor <;> linarith only [h0,h1,h2,h3,h4,hsum]
+  fin_cases i
+  · change |y 0 - 1 / 5| ≤ e
+    apply abs_le.mpr
+    constructor <;> linarith only [h0, h1, h2, h3, h4, hsum]
+  · change |y 1 - 1 / 5| ≤ e
+    apply abs_le.mpr
+    constructor <;> linarith only [h0, h1, h2, h3, h4, hsum]
+  · change |y 2 - 1 / 5| ≤ e
+    apply abs_le.mpr
+    constructor <;> linarith only [h0, h1, h2, h3, h4, hsum]
+  · change |y 3 - 1 / 5| ≤ e
+    apply abs_le.mpr
+    constructor <;> linarith only [h0, h1, h2, h3, h4, hsum]
+  · change |y 4 - 1 / 5| ≤ e
+    apply abs_le.mpr
+    constructor <;> linarith only [h0, h1, h2, h3, h4, hsum]
 
 theorem product_remainder (x y a b u v : ℝ)
     (hx : |x - a| ≤ u) (hy : |y - b| ≤ v) :
