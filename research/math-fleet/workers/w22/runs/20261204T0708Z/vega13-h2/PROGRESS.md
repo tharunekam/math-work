@@ -93,3 +93,7 @@ Independent exact checks close cells 10, 16, 17, 26, and 27 at their roots, usin
 ### Integer energy and concrete structural bounds
 
 The kernel checked the affine energy pullback and the weighted integer margin theorem, along with the explicit short linear certificates and energy cap used in cells 18 and 19. The concrete upstream graph wrappers remain separate.
+
+### Checked row certificate interface
+
+Lean verified the integer row and policy checker. Each lower and upper bound uses a separate sparse nonnegative linear combination, with its own cleared denominator, so the final check does not rely on floating-point linear programming.
