@@ -37,3 +37,11 @@ The official canonical prerequisite and all 8,991 dependency jobs completed succ
 The five core-pair construction criteria give 32 explicit linear complement cases. Exact integer forms are recorded in `discovery/complement-cells.json`; LP centers and endpoint shortlists are numerical search aids only. All 32 remained numerically feasible, so none was discarded.
 
 An expanded search enumerated 1,852 induced bipartite patterns with an isolated set. Complete-bipartite capacity bounds cover 4,009 of 4,061 tested weights; exact-edge scaled-crown bounds cover 4,057, and their union covers every tested weight. These finite tests do not prove domain coverage. Only 1,184 tested weights satisfy the strict independence inequalities; 48 of those need the exact-edge improvement over the complete-bipartite cap. In particular, the simple u>=1/5 and color>=1/5 branch lies on an excluded independence boundary and must not be counted as strict-domain progress.
+
+## Mixture and actual-cap interfaces
+
+`EndpointMixtures.lean` proves that a nonnegative mixture of feasible endpoint margins yields an actual sparse half, using a positive-weight nonnegative endpoint. `GreedyCrown.lean` proves arbitrary bipartite pattern constructors with exact chosen color masses and the bound Q<=2xy. `GreedyCrownCap.lean` adds the actual polynomial-cap interface used under H2; it derives fitting of I and the whole first color directly from strict independence. All sources have clean pinned-toolchain receipts and only the standard three axioms.
+
+The threshold corollary with isolated mass>=1/5 and color mass>=1/5 is retained only as a general finite-graph lemma; those two conditions cannot jointly hold under H2 strict independence. The actual cost-cap interface is the relevant one for strict admissible weights.
+
+The exact region tree for complement case0 is still incomplete. Hundreds of rational leaves and exact linear-contradiction leaves are independently checked, but open branches remain. A compact quadratic certificate checker is being developed because decimal multipliers alone would exceed one upstream proof file's size limit. No full target or full case completion is claimed.
