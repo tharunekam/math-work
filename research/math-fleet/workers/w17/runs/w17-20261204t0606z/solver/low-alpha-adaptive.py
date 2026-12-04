@@ -429,6 +429,7 @@ def adaptive_exact_weight_audit(w,inds):
   if 100*mass[S]*mass[T]-10*D*mass[T]>=4*D*D:product.append([S,T])
  return {"weights":list(map(str,w)),"denominator":D,"numerators":a,"alpha":str(F(max(mass[S] for S in inds),D)),"core":str(F(mass[255],D)),"balance":[str(F(mass[S],D)) for S in [38144,27136]],"ordered_Q":str(F(en[ALL],D*D)),"density_25Q_gt4":25*en[ALL]>4*D*D,"ordinary_best":{"cost":str(F(best[0],D*D)),"I":best[1],"pivot":best[2]},"paired_best":{"cost":str(F(pair[0],D*D)),"I":pair[1],"pivot":pair[2]},"hobs_all_pairs_gt2_25":25*pair[0]>2*D*D,"feasible_masks":count,"tight_mantel_witnesses":mantel,"true_anticomplete_product_witnesses":product}
 
+P5_REGIONS=[{"automorphism_index":0,"guards":[{"mask":6,"numerator":150,"denominator":1000},{"mask":13832,"numerator":350,"denominator":1000},{"mask":1024,"numerator":53,"denominator":1000},{"mask":4096,"numerator":61,"denominator":1000},{"mask":8192,"numerator":78,"denominator":1000},{"mask":512,"numerator":97,"denominator":1000}]},{"automorphism_index":1,"guards":[{"mask":6,"numerator":150,"denominator":1000},{"mask":13832,"numerator":350,"denominator":1000},{"mask":8192,"numerator":53,"denominator":1000},{"mask":512,"numerator":61,"denominator":1000},{"mask":1024,"numerator":78,"denominator":1000},{"mask":4096,"numerator":97,"denominator":1000}]},{"automorphism_index":2,"guards":[{"mask":24,"numerator":150,"denominator":1000},{"mask":11524,"numerator":350,"denominator":1000},{"mask":8192,"numerator":53,"denominator":1000},{"mask":2048,"numerator":61,"denominator":1000},{"mask":1024,"numerator":78,"denominator":1000},{"mask":256,"numerator":97,"denominator":1000}]},{"automorphism_index":3,"guards":[{"mask":24,"numerator":150,"denominator":1000},{"mask":11524,"numerator":350,"denominator":1000},{"mask":1024,"numerator":53,"denominator":1000},{"mask":256,"numerator":61,"denominator":1000},{"mask":8192,"numerator":78,"denominator":1000},{"mask":2048,"numerator":97,"denominator":1000}]}]
 ADAPTIVE_CODES=[]
 def adaptive_cell_rows(p):
  G=p['denominator'];assert G>0 and G%2==0
@@ -477,6 +478,7 @@ def build_cells():
   cell("mantel_diagonal",k,rr)
 
  for k,p in enumerate(ADAPTIVE_CODES):cell('adaptive_mantel_diagonal',k,adaptive_cell_rows(p))
+ for k,p in enumerate(P5_REGIONS):cell('p5_reserve',k,[(scale(indicator(g['mask']),-1),-F(g['numerator'],g['denominator'])) for g in p['guards']])
  return cells,inds
 
 def run(max_nodes=30000,max_seconds=45,resume=None):
@@ -605,6 +607,8 @@ def run(max_nodes=30000,max_seconds=45,resume=None):
  terminal="covered" if not queue and not unresolved and not events else ("profile_failure" if events else ("node_limit" if len(tree)>=max_nodes else "wall_time_limit"))
  def serrow(r):return {"coefficients":list(map(str,r[0])),"bound":str(r[1])}
  result={"target_verified":False,"scope":"alpha<=7/20, max independent A37895; normalized nonnegative weights, core/balance, strict coordinate/independence and positive-pair guards. Original nonlinear assumptions and existential high-degree condition are omitted, so this is a weaker domain. Generic cell theorems are kernel accepted; adaptive finite codes await final kernel data checks.","base":[{**serrow(r),"origin":o} for r,o in zip(base,origins)],"equalities":[serrow(r) for r in eq],"cells":[{**{k:v for k,v in c.items() if k not in ["rows","integer_rows"]},"rows":[serrow(r) for r in c["rows"]]} for c in chosen],"tree":tree,"pending":queue,"unresolved":unresolved,"events":events,"terminal":terminal,"closed":closed,"elapsed_seconds":round(prior_elapsed+time.monotonic()-start,3)}
+ result["p5_regions"]=P5_REGIONS
+ result["p5_helper_source_blob"]="8f322d3aa6f7aa7f506d3d4a2dc98bd9c1a43e1c"
  result["adaptive_codes"]=ADAPTIVE_CODES
  result["fallback_events"]=fallback_events
  result["mantel_diagonal_codes"]=DIAGONAL_CODES

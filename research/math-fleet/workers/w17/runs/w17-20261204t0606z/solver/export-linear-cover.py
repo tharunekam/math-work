@@ -61,9 +61,17 @@ class Exporter:
                 raise ValueError(("duplicate node path", p))
             self.nodes[p] = node
         self.declared_frontier = {}
+        by_id = {int(node["id"]): node for node in data["tree"]}
         for tag in ("pending", "unresolved"):
-            for entry in data.get(tag, []):
-                if "path" not in entry:
+            for original_entry in data.get(tag, []):
+                entry = original_entry
+                if isinstance(entry, int):
+                    if entry not in by_id:
+                        raise ValueError(("unknown unresolved node ID", entry))
+                    node = by_id[entry]
+                    entry = {"path": node["path"], "parent": node.get("parent"),
+                             "node_id": entry, "original_entry": original_entry}
+                if not isinstance(entry, dict) or "path" not in entry:
                     raise ValueError(("frontier entry without path", tag, entry))
                 p = self.path_key(entry["path"])
                 if p in self.declared_frontier:
@@ -385,6 +393,11 @@ class Exporter:
         source += "    (hb : Satisfied rows base w) :\n"
         source += "    ∃ i : Fin " + str(m) + ", ∀ g ∈ cells i, 0 ≤ evalAtom rows g w :=\n"
         source += "  tree_sound rows cells tree w base hv hb\n"
+        if self.emit_validity:
+            source += "theorem solved_or_frontier (w : Fin " + str(n) + " → ℝ)\n"
+            source += "    (hb : Satisfied rows base w) :\n"
+            source += "    ∃ i : Fin " + str(m) + ", ∀ g ∈ cells i, 0 ≤ evalAtom rows g w :=\n"
+            source += "  solved_or_frontier_of_valid tree_valid w hb\n"
         source += "end MathFleetLinearCover." + self.namespace + "\n"
         return source
 
@@ -452,6 +465,89 @@ def export(data, **kwargs):
     sys.setrecursionlimit(max(100000, sys.getrecursionlimit()))
     return Exporter(data, **kwargs).run()
 
+def extract_subtree(data, node_id):
+    """Rebase a named source subtree without changing the dual row layout.
+
+    Original prefix rows become extra base premises, in their original order.
+    Child paths lose that prefix. Source-cell indices are remapped without
+    changing a single row or multiplier. Thus every original dual index still
+    addresses exactly the same 17-dimensional row.
+    """
+    by_id = {int(node["id"]): node for node in data["tree"]}
+    if node_id not in by_id:
+        raise ValueError(("unknown subtree root", node_id))
+    root = by_id[node_id]
+    prefix = Exporter.path_key(root["path"])
+    def under(path):
+        return tuple(path[:len(prefix)]) == prefix
+    nodes = [dict(x) for x in data["tree"]
+             if under(Exporter.path_key(x["path"]))]
+    frontier = {"pending": [], "unresolved": []}
+    for kind in frontier:
+        for original in data.get(kind, []):
+            x = original
+            if isinstance(x, int):
+                if x not in by_id:
+                    raise ValueError(("unknown frontier ID", x))
+                node = by_id[x]
+                x = {"path":node["path"], "parent":node.get("parent"),
+                     "node_id":original, "original_entry":original}
+            if not isinstance(x, dict) or "path" not in x:
+                raise ValueError(("frontier lacks path", x))
+            if under(Exporter.path_key(x["path"])):
+                frontier[kind].append(dict(x))
+    n = len(data["base"][0]["coefficients"]) - 1
+    extra = []
+    for ci, k in prefix:
+        for j in range(k):
+            a, b = as_row(data["cells"][ci]["rows"][j], n)
+            extra.append({"coefficients":list(map(str,a)), "bound":str(b),
+                          "origin":"subtree_prefix:"+str(ci)+":"+str(j)+":weak"})
+        a, b = as_row(data["cells"][ci]["rows"][k], n, eps=1, sign=-1)
+        extra.append({"coefficients":list(map(str,a)), "bound":str(b),
+                      "origin":"subtree_prefix:"+str(ci)+":"+str(k)+":strict"})
+    for x in nodes:
+        x["path"] = list(map(list, Exporter.path_key(x["path"])[len(prefix):]))
+        if x["id"] == node_id:
+            x["parent"] = None
+    for entries in frontier.values():
+        for x in entries:
+            x["path"] = list(map(list, Exporter.path_key(x["path"])[len(prefix):]))
+    used = set()
+    for x in nodes:
+        if x["kind"] == "cell_split":
+            used.add(int(x["cell"]))
+        used.update(ci for ci,k in x["path"])
+    for entries in frontier.values():
+        for x in entries:
+            used.update(ci for ci,k in x["path"])
+    used = sorted(used)
+    remap = {old:new for new,old in enumerate(used)}
+    for x in nodes:
+        if x["kind"] == "cell_split":
+            x["cell"] = remap[x["cell"]]
+        x["path"] = [[remap[ci], k] for ci,k in x["path"]]
+    for entries in frontier.values():
+        for x in entries:
+            x["path"] = [[remap[ci], k] for ci,k in x["path"]]
+    cells = []
+    for old in used:
+        cell = dict(data["cells"][old])
+        cell["original_registry_index"] = old
+        cells.append(cell)
+    return {
+        "target_verified":False,
+        "scope":"Explicit subtree rooted at original node "+str(node_id)+
+                "; its exact prefix premises have been added to the base. Original scope: "+
+                data["scope"],
+        "source_subtree_root":node_id, "source_prefix":list(map(list,prefix)),
+        "base":list(data["base"])+extra, "equalities":data["equalities"],
+        "cells":cells, "tree":nodes, "pending":frontier["pending"],
+        "unresolved":frontier["unresolved"],
+        "terminal":"extracted_subtree", "closed":sum(x["kind"]=="exact_closed" for x in nodes),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", default="-")
@@ -460,11 +556,14 @@ def main():
     parser.add_argument("--normalized")
     parser.add_argument("--report")
     parser.add_argument("--emit-validity", action="store_true")
+    parser.add_argument("--root-node", type=int)
     args = parser.parse_args()
     raw = sys.stdin.buffer.read() if args.input == "-" else open(args.input, "rb").read()
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     data = json.loads(raw)
+    if args.root_node is not None:
+        data = extract_subtree(data, args.root_node)
     norm, lean, report = export(data, namespace=args.namespace, emit_validity=args.emit_validity)
     if args.lean:
         with open(args.lean, "w") as out: out.write(lean)
