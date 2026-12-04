@@ -96,6 +96,8 @@ theorem representation (a : ℝ) (ha : 0 < a) (z : ℂ) (large : (family (k+1) (
     obtain ⟨s,ht⟩ := uniq (family (k+1) univ) large
     have pe := (WastlundGhostPhysicalSelector.physical U G r₀ k b p hp hr v hw hx hs s ht).1
     have ca := changeCount U G r₀ k b p hp hr v hw hx (fun c i => ties c i.val) hs s ht
+    change (ghostColumns s).card = (ghostColumns p).card +
+      (if v ∈ winSet U G r₀ k b p hp hr then 1 else 0) at ca
     have hf : factor U G r₀ k b p hp hr z (info U G v)=Complex.exp
         (z*(amount (fun r j => (v j).2 r) (fun j => (v j).1) s:ℂ)) := by
       unfold factor
@@ -106,12 +108,12 @@ theorem representation (a : ℝ) (ha : 0 < a) (z : ℂ) (large : (family (k+1) (
       rw [if_pos h]
       by_cases win : v ∈ winSet U G r₀ k b p hp hr
       · rw [Set.indicator_of_mem win,hf]
-        exact onWinner z ht (by simpa only [if_pos (show wins _ _ from win)] using ca)
+        exact onWinner z ht (by simpa only [if_pos win] using ca)
       · rw [Set.indicator_of_notMem win]
         apply absent
         rintro ⟨t,hT,hd⟩
         have cc : (ghostColumns s).card=(ghostColumns p).card := by
-          simpa only [if_neg (show ¬wins _ _ from win),Nat.add_zero] using ca
+          simpa only [if_neg win,Nat.add_zero] using ca
         rw [uniqueEq hT ht,cc] at hd
         omega
   · have hn := fun hm => h (ih.mp hm)
@@ -119,6 +121,8 @@ theorem representation (a : ℝ) (ha : 0 < a) (z : ℂ) (large : (family (k+1) (
     constructor
     · simp [raw,h,hz]
     · by_cases win : v ∈ winSet U G r₀ k b p hp hr <;> simp [increment,h,Set.indicator,win,hz]
+
+include G r₀ hp hr
 
 /-- Positive-rate ghost selection on the actual physical board, conditional
 on a proposed small support p. No abstract independence or nesting premise
