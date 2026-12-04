@@ -93,12 +93,16 @@ jobs:
               "run_id": env["GITHUB_RUN_ID"], "attempt": env["GITHUB_RUN_ATTEMPT"],
               "formal_commit": env["FORMAL_COMMIT"], "mathlib_commit": env["MATHLIB_COMMIT"],
               "lean_commit": env["LEAN_COMMIT"], "lean_archive_sha256": env["LEAN_ARCHIVE_SHA256"],
-              "manifest_sha256": env["MANIFEST_SHA256"], "modules": [],
+              "manifest_sha256": env["MANIFEST_SHA256"], "modules": [], "commands": [],
           }
 
           def lean(args, log):
-              run = subprocess.run(["lean", "--root=" + str(work), *args],
-                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              argv = ["lean", "--root=" + str(work), *args]
+              print("CHECK_COMMAND_JSON:" + json.dumps(argv), flush=True)
+              run = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              receipt["commands"].append({"argv": argv, "exit_status": run.returncode,
+                  "stdout_bytes": len(run.stdout), "stdout_sha256": hashlib.sha256(run.stdout).hexdigest(),
+                  "log": log.name})
               log.write_bytes(run.stdout)
               if run.returncode:
                   print(run.stdout.decode(errors="replace"), flush=True)
