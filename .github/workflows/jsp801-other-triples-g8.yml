@@ -1,0 +1,37 @@
+name: JSP801 remaining complementary short triples
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-other-triples-g8]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [123,233]
+        shard: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compile and compare
+        run: |
+          set -euo pipefail
+          git init /tmp/research
+          cd /tmp/research
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-pair-other-triples
+          g++ --version
+          sha256sum producer.cpp verifier.cpp compare.py
+          case "${{ matrix.family }}" in
+            123) flags="-DAA=1 -DBB=2 -DCC=3 -DCOUNT=2316";;
+            233) flags="-DAA=2 -DBB=3 -DCC=3 -DCOUNT=2501";;
+          esac
+          g++ -std=c++20 -O3 $flags producer.cpp -o producer
+          g++ -std=c++20 -O3 $flags verifier.cpp -o verifier
+          ./producer 8 ${{ matrix.shard }} > producer.tsv
+          ./verifier 8 ${{ matrix.shard }} > verifier.tsv
+          python3 compare.py producer.tsv verifier.tsv
+          sha256sum producer.tsv verifier.tsv
+          cat producer.tsv
