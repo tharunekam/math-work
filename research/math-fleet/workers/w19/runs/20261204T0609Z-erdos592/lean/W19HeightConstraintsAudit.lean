@@ -1,0 +1,11 @@
+import W19HeightConstraints
+
+#print axioms W19HeightConstraints.candidate_le
+#print axioms W19HeightConstraints.candidate_eq
+#print axioms W19HeightConstraints.candidate_realizes
+#print axioms W19HeightConstraints.realizes_iff_criterion
+#print axioms W19HeightConstraints.Realizes.sup_eq
+#print axioms W19HeightConstraints.sup_realization_iff
+#print axioms W19HeightConstraints.criterion_iff_no_lower_cover
+#print axioms W19HeightConstraints.candidate_le_bound
+#print axioms W19HeightConstraints.positive_bounded_realization

@@ -20,9 +20,17 @@ For every countable ordinal β, classify `OrdinalCardinalRamsey (ω ^ β) (ω ^ 
 
 `W19OrdinalCoreNarrow`, `W19BoundedPivot`, and `W19NestedPivot` passed native Lean compilation with empty output and zero exit status. Their 18 audited declarations depend only on the standard approved axioms propext, Classical.choice, and Quot.sound. Exact source hashes and independent review are in `verification/partial-milestone-summary.json` and `BOUNDED_HELPER_REVIEW.md`. These establish the canonical graph interface, bounded nested pivot data and its exact in-range interpretation; they do not establish the missing joint strategy realization. The older broad-import Core draft is superseded by the checked narrow module.
 
+## Verified ordinal frontier and general scheduling constraints
+
+`W19OrdinalFrontier` now has a clean native build and 24 standard-axiom audit reports. It proves the five ordinal shape classes are exhaustive/exclusive, the least three-term exponent shape, and countability transport. Its Ramsey classification assembly still takes all literature verdicts and the three-term verdict as explicit hypotheses; those hypotheses are not discharged.
+
+`W19ClockTraps` now proves for arbitrary schedule lengths that an early final AB cut traps the state before AC completes, plus the initial AC-only deadlock. `W19HeightConstraints` proves an exact realization criterion for arbitrary indexed families of finite gap sets: each required maximum must have a point whose height is no greater than the required height of every other set containing that point. With all targets in [1,K], every physical gap can be chosen in [1,K]. The no-lower-cover equivalence isolates the height obstruction for a fixed chronology; it does not choose a chronology or prove adaptive joint realization. Seven and nine axiom reports respectively use only approved standard axioms.
+
+`finite-model/GLUING.md` contains independently reviewed, length-independent ordinary proofs of endpoint nesting, a flat-auxiliary adapter and a top-separator composition rule. Root reran all 340 adapter and 16 separator constructor checks. These constructive gluing proofs have not yet been formalized as full Lean game simulations. `INTERVALS.md` connects max constraints to nested-span inversions and records calibration limitations.
+
 ## Active development, not yet counted as proved
 
-The foreground is compiling a licensed CNF frontier port, lookahead limitation examples, and finite-selector game prediction. These names are development work until a later checkpoint includes actual success receipts and axiom audits. A file containing no literal sorry is not automatically a checked proof.
+The foreground is compiling lookahead limitation examples and finite-selector game prediction, and proving the exact CNF-to-three-summands semantic bridge. These names are development work until a later checkpoint includes actual success receipts and axiom audits. A file containing no literal sorry is not automatically a checked proof.
 
 The local scratch modules are `W19OrdinalCore`, `W19OrdinalFrontier`, `W19BoundedPivot`, `W19NestedPivot`, and `W19LookaheadLimits`. Compiler imports are slow under the shared environment. Prefer narrow canonical imports for helper development, read-only caches, private outputs, the shared runtime lock, and streaming logs. The unchanged official checker is required for a completed root candidate.
 
