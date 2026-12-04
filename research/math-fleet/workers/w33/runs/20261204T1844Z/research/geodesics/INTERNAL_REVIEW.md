@@ -182,3 +182,7 @@ Root read the new continuation statements and bodies. The exact-class theorem ke
 ## Directional certificate review at 2026-12-04T22:03:37.412432+00:00
 
 Root reviewed the frozen directional theory, Q4 counterexample and residual-network uniqueness proof. Replayed the existing independent verifier on720 Q5/Q6 flows,244 larger-search flows and8 reference flows; all passed. Verified24 frozen hashes and byte-for-byte decompression of five large exact records. These are finite certificates and bounded negative searches, not an unrestricted defect theorem. Read the selector construction and exact formulas; it is expressly nonoptimal and is handled by conditioning on one coordinate. The recent Wang odd-face paper is now recorded with attribution and its restricted scope.
+
+## Weighted receipt and finite/asymptotic curvature extension at 2026-12-04T22:22:39.137514+00:00
+
+Run16 preserves a successful independent50-target weighted file and a failed69-target combined file; no declarations are accepted from the failed file. Root reverified all34 raw artifact checksums and the exact successful declaration set. Root read the12 new bounds: the finite cubic implies the explicit cube-root edge bound, while each asymptotic theorem keeps its measured-variance little-o or vanishing-average hypothesis. Empty graphs show why these are upper bounds, not convergence to density one half; a prior status sentence is corrected accordingly. The two continuation elaboration failures are repaired in a frozen new packet; kernel acceptance is pending.

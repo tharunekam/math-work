@@ -1140,7 +1140,7 @@ def DirectionConstant (s : Fin n → Cube n → ℝ) : Prop :=
 
 lemma edgeSign_eq_one_iff (H : SimpleGraph (Cube n)) (i : Fin n) (v : Cube n) :
     edgeSign H i v = 1 ↔ H.Adj v (flipCube v i) := by
-  by_cases h : H.Adj v (flipCube v i) <;> simp [edgeSign, h]
+  by_cases h : H.Adj v (flipCube v i) <;> norm_num [edgeSign, h]
 
 lemma face_signs_not_all_one (H : SimpleGraph (Cube n))
     (hfree : ¬ SimpleGraph.cycleGraph 4 ⊑ H)
@@ -1166,7 +1166,7 @@ lemma four_sign_sum_le (a b c d : ℝ)
     rcases sq_eq_one_iff.mp hb with rfl | rfl <;>
     rcases sq_eq_one_iff.mp hc with rfl | rfl <;>
     rcases sq_eq_one_iff.mp hd with rfl | rfl <;>
-    norm_num at hfull ⊢
+    norm_num at hfull <;> norm_num
 
 lemma edgeSign_face_sum_le (H : SimpleGraph (Cube n))
     (hfree : ¬ SimpleGraph.cycleGraph 4 ⊑ H)

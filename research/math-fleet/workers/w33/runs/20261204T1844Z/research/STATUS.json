@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T22:03:37.412432+00:00",
+  "recorded_at_utc": "2026-12-04T22:22:39.137514+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -164,7 +164,7 @@
     },
     {
       "kind": "conditional_average_even_face_asymptotics_verified",
-      "result": "For an arbitrary family of cube subgraphs, the explicit hypothesis averageEvenFaces=o(n\u00b2) implies density tends to one half and the exact eventual strict upper edge bound.",
+      "result": "For an arbitrary family of cube subgraphs, the explicit hypothesis averageEvenFaces=o(n\u00b2) implies the eventual strict upper edge bound at every coefficient one half plus epsilon. No lower bound or two-sided density convergence is asserted.",
       "verification": "Run47426699468 AverageAsymptotic.lean fully passed43 allowed-axiom audits;29 artifact checksums verified. The premise is not proved for arbitrary C4-free graphs."
     },
     {
@@ -206,6 +206,11 @@
       "kind": "curvature_selector_obstruction",
       "result": "Explicit C4-free graphs have rho=1/2+1/(4n), theta=1/2-1/[n(n-1)], chi=1/4-1/[2n(n-1)]. One selector coordinate resolves internal curvature.",
       "verification": "Ordinary proof plus18942 faces and164 pair fractions checked for n3 through10. Explicitly not globally optimal; canonical odd graph has2^(n-3) more edges. No Lean claim."
+    },
+    {
+      "kind": "weighted_directional_curvature_verified",
+      "result": "The nonnegative weighted signed-row and signed-mean quadratic bounds in terms of direction-pair even-face fractions are kernel checked; the file also verifies all requisite flip and counting helpers.",
+      "verification": "Run47434081356 DirectionalWeights.lean fully passed50 requested allowed-axiom audits. All34 artifact checksums and the exact nonce/location audits were verified. Its combined69-target continuation failed at two sites and is not accepted."
     }
   ],
   "verifier": {
@@ -213,7 +218,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Corrected weighted interface50audits and full exact-class/measured-variance continuation69audits prepared for separate whole-file checks. No acceptance yet for these sources. Root remains1sorry.",
+    "status": "Run16 weighted interface fully passed50 audits. Corrected69-target finite curvature continuation and81-target extension with measured-variance edge/asymptotic bounds queued for full-file checking. Root remains1sorry.",
     "official_checked": false,
     "attempts": [
       {
@@ -429,6 +434,18 @@
         "receipt_path": "receipts/run-47430152595",
         "official_checked": false,
         "failure_scope": "Five elaboration diagnostics at four proof sites: numeral normalization, finite sum ordering, an opaque local definition in a cast, and a multiplication-inequality theorem name. Entire failed source rejected; correction in preparation."
+      },
+      {
+        "run_id": 47434081356,
+        "commit": "d7a60c8d2946d5e57c9f9f1fcc56d17d7703a18a",
+        "status": "partial_research_success",
+        "compile_exit_codes": [
+          0,
+          1
+        ],
+        "allowed_axiom_audits": 50,
+        "artifact_sha256": "9067c7e3dd10a0955a55ec3e63e55e604f8152dc8633a19125534cf168298a36",
+        "receipt": "receipts/run-47434081356/result.json"
       }
     ],
     "active_run": 47434081356,
@@ -436,7 +453,7 @@
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {
-    "operations_lease_last_write": "43e62fa8f3320fddf618e5fc2913e3d0705ace40",
+    "operations_lease_last_write": "c11d96d2cc20d47e8f5e842e9553db55f7bb0cd5",
     "site_exact_registration": true,
     "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active."
   },
