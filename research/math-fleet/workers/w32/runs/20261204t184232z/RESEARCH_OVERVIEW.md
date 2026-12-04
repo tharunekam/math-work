@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T23:47:16Z.
+Updated: 2026-12-04T23:49:53Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -11,9 +11,9 @@ Construct, for every sufficiently large n, two disjoint n-point subsets of the r
 
 ## Kernel-verified work
 
-The authoritative clean receipt covers 280 declarations at source commit `7ffdaeae4d6d2d6367343d9d8f078f31d0d0b7fa`, source SHA256 `caaeae94a6096f7ae937465a39ec33b473506531b302a13273ef015d6126d55b`. This includes the all-cardinality odd Gaussian construction, the represented-quotient bound, and the canonical plane bound at n=64.
+The authoritative clean receipt covers 289 declarations at source commit `926437960740735c00be091cce3230a4a4cc1fe7`, source SHA256 `0dab8ed85b3c4364e5756c3899fc412fcef71de24569dd9b56400269806ca093`. This includes the half-integral-center disk palette theorem, F(100)≤41 and F(64)≤28.
 
-- Receipt and complete logs: [run 47447663792](checks/run-47447663792/README.md). Earlier 273-declaration [run 47444678048](checks/run-47444678048/README.md). Earlier 259-declaration [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
+- Receipt and complete logs: [run 47448823981](checks/run-47448823981/README.md). Earlier 280-declaration [run 47447663792](checks/run-47447663792/README.md). Earlier 273-declaration [run 47444678048](checks/run-47444678048/README.md). Earlier 259-declaration [run 47438727944](checks/run-47438727944/README.md). Previous clean [243-declaration run](checks/run-47437038845/README.md) and [238-declaration run](checks/run-47429591052/README.md) remain archived.
 - Lean4.33.1, Formal Conjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474.
 - Zero errors, zero warnings, empty stderr. Only propext,Classical.choice,Quot.sound.
 - Prime-field product-palette inequalities and split-coordinate squared-norm transfer.
@@ -201,7 +201,7 @@ If one color of size n is covered by at most n^(1/2−ε) finite arithmetic prog
 
 ## Disk construction and squared-spectrum spacing
 
-The new Lean candidate bounds the exact plane minimum by the number of odd Gaussian norms up to R whenever a disk of squared radius R/4 with half-integral center holds n points of each parity. A separate finite candidate gives F(100)≤41. Verification is pending. An [independent ordinary argument](audit/squared-spectrum-progression-span.md) shows that if every cross squared distance lies in one arithmetic progression with L steps, then √((n−2)(m−2))≤πL, with no spatial diameter bound. [Two-scale digit balancing](audit/two-digit-norm-balancing.md) records the obstruction from mixed terms and the remaining growing quadratic-base case.
+The verified Lean theorem bounds the exact plane minimum by the number of odd Gaussian norms up to R whenever a disk of squared radius R/4 with half-integral center holds n points of each parity. The same clean run formally proves F(100)≤41. An [independent ordinary argument](audit/squared-spectrum-progression-span.md) shows that if every cross squared distance lies in one arithmetic progression with L steps, then √((n−2)(m−2))≤πL, with no spatial diameter bound. [Two-scale digit balancing](audit/two-digit-norm-balancing.md) records the obstruction from mixed terms and the remaining growing quadratic-base case.
 
 ## Sharp arithmetic progression width and simultaneous norm restrictions
 
@@ -211,7 +211,7 @@ For squared cross distances in a single arithmetic progression with L steps, the
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. The complete positive-modulus product-palette theorem is kernel-verified. Its local algebra gap is closed; applying it to a new construction still requires a valid global actual-distance argument.
-3. The authoritative verified count is 280 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
+3. The authoritative verified count is 289 declarations. Research priority is now the exact planar root: investigate preasymptotic growing-field constructions, sparse norm-shell selections and configurations beyond the excluded families. The verified helpers are not a root solution.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
