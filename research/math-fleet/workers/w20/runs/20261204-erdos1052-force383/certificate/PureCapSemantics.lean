@@ -46,9 +46,9 @@ theorem roundedPureFinite_filter (composite : ℕ → Bool) (N : ℕ) :
     induction xs generalizing b with
     | nil => rfl
     | cons a xs ih =>
-      by_cases include : N ≤ 2 ^ a - 1
-      · simp [List.foldl_cons, List.filter_cons, include, ih]
-      · simp [List.foldl_cons, List.filter_cons, include, ih]
+      by_cases hin : N ≤ 2 ^ a - 1
+      · simp [List.foldl_cons, List.filter_cons, hin, ih]
+      · simp [List.foldl_cons, List.filter_cons, hin, ih]
   exact general smallPureExponents scale
 
 #print axioms roundedPureFinite_filter
@@ -68,7 +68,7 @@ theorem pure_finite_list_bound (composite : ℕ → Bool) (N : ℕ) :
 
 theorem pure_tail_rounding :
     (2 : ℚ) ^ 61 / ((2 : ℚ) ^ 61 - 4) ≤ (roundedPureTail : ℚ) / scale := by
-  norm_num [roundedPureTail, scale, ceilDiv]
+  decide +kernel
 
 #print axioms pure_tail_rounding
 

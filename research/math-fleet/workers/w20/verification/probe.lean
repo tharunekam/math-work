@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Research-only component verification for the exact force383 target. No solution acceptance is asserted. -/
+/-! Serial research component diagnostics for force383. -/
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
@@ -2716,9 +2716,9 @@ theorem roundedPureFinite_filter (composite : ℕ → Bool) (N : ℕ) :
     induction xs generalizing b with
     | nil => rfl
     | cons a xs ih =>
-      by_cases include : N ≤ 2 ^ a - 1
-      · simp [List.foldl_cons, List.filter_cons, include, ih]
-      · simp [List.foldl_cons, List.filter_cons, include, ih]
+      by_cases hin : N ≤ 2 ^ a - 1
+      · simp [List.foldl_cons, List.filter_cons, hin, ih]
+      · simp [List.foldl_cons, List.filter_cons, hin, ih]
   exact general smallPureExponents scale
 
 #print axioms roundedPureFinite_filter
@@ -2738,7 +2738,7 @@ theorem pure_finite_list_bound (composite : ℕ → Bool) (N : ℕ) :
 
 theorem pure_tail_rounding :
     (2 : ℚ) ^ 61 / ((2 : ℚ) ^ 61 - 4) ≤ (roundedPureTail : ℚ) / scale := by
-  norm_num [roundedPureTail, scale, ceilDiv]
+  decide +kernel
 
 #print axioms pure_tail_rounding
 
@@ -2820,7 +2820,10 @@ theorem pure_refined_product_bound (composite : ℕ → Bool)
           obtain ⟨listed, in_range⟩ := List.mem_filter.mp (selected hr)
           have bound := pure_price_bound composite N (exponent r) prices listed
             (of_decide_eq_true in_range)
-          simpa only [← repr hrE] using bound
+          calc
+            refinedCharge composite r = refinedCharge composite (2 ^ exponent r - 1) :=
+              congrArg (refinedCharge composite) (repr hrE)
+            _ ≤ (C (exponent r) : ℚ) / scale := bound
       _ = ∏ a ∈ A, (C a : ℚ) / scale := by
         dsimp [A]
         rw [Finset.prod_image injective]
@@ -3416,7 +3419,7 @@ private theorem list_all_true_of_forall {α : Type*} (f : α → Bool) (xs : Lis
       have head : f x = true := h x List.mem_cons_self
       have tail : xs.all f = true :=
         ih (fun y hy => h y (List.mem_cons_of_mem x hy))
-      simpa only [List.all_cons, head, tail]
+      simp only [List.all_cons, head, tail] <;> rfl
 
 /-- Validate only genuine sub-divisor transitions. A wrong extraction product
 causes rejection before any shorter transition list can be trusted. -/
@@ -3451,7 +3454,7 @@ theorem potentialChecksFast_implies (ps ds : List ℕ) (C B : ℕ → ℕ)
     have implication : 1 < d → C d * B (e / d) ≤ scale * B e :=
       of_decide_eq_true entry
     exact implication hd.1
-  simpa only [parts.2.1, transitions]
+  simp only [parts.2.1, transitions] <;> rfl
 
 theorem potentialChecksFast_sound (D : ℕ) (ps ds : List ℕ) (C B : ℕ → ℕ)
     (primes : ∀ p ∈ ps, p.Prime)
@@ -4266,4 +4269,110 @@ end FleetCertificate
 
 end
 
+section
+
+-- Component: certificate/CompactPlan.lean
+
+/-!
+# Checked preorder search plans
+
+An ordinary list of natural-number opcodes directs a proof search over a stack
+of pending states. Code `0` checks the first leaf predicate; `1` checks the
+second. Code `k + 2` computes the actual certified children, checks that their
+length is `k`, and replaces the current state with all of them. Acceptance
+requires both the opcode list and the pending stack to be exhausted together.
+No leaf bound is evaluated at a node marked as a branch.
+-/
+
+namespace FleetCertificate
+
+def checkPlan {α : Type*} (firstLeaf secondLeaf : α → Bool)
+    (children : α → Option (List α)) : List ℕ → List α → Bool
+  | [], pending => pending.isEmpty
+  | _ :: _, [] => false
+  | 0 :: code, s :: pending =>
+      if firstLeaf s then checkPlan firstLeaf secondLeaf children code pending else false
+  | 1 :: code, s :: pending =>
+      if secondLeaf s then checkPlan firstLeaf secondLeaf children code pending else false
+  | (k + 2) :: code, s :: pending =>
+      match children s with
+      | none => false
+      | some cs => if cs.length = k then
+          checkPlan firstLeaf secondLeaf children code (cs ++ pending) else false
+
+/-- A successful finite plan excludes every semantic counterexample on its
+    initial stack. In particular, a plan cannot silently drop a child, and an
+    empty child list is accepted only through successful child computation. -/
+theorem checkPlan_sound {α : Type*} (Bad : α → Prop) (firstLeaf secondLeaf : α → Bool)
+    (children : α → Option (List α))
+    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
+    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t) :
+    ∀ code pending, checkPlan firstLeaf secondLeaf children code pending = true →
+      ∀ s ∈ pending, ¬ Bad s := by
+  intro code
+  induction code with
+  | nil =>
+    intro pending accepted
+    cases pending with
+    | nil => simp
+    | cons s pending => simp [checkPlan] at accepted
+  | cons op code ih =>
+    intro pending accepted
+    cases pending with
+    | nil => simp
+    | cons s pending =>
+      cases op with
+      | zero =>
+        by_cases hit : firstLeaf s = true
+        · have rest : checkPlan firstLeaf secondLeaf children code pending = true := by
+            simpa [checkPlan, hit] using accepted
+          intro t ht
+          rcases List.mem_cons.mp ht with rfl | ht
+          · exact first_sound _ hit
+          · exact ih pending rest t ht
+        · simp [checkPlan, hit] at accepted
+      | succ op =>
+        cases op with
+        | zero =>
+          by_cases hit : secondLeaf s = true
+          · have rest : checkPlan firstLeaf secondLeaf children code pending = true := by
+              simpa [checkPlan, hit] using accepted
+            intro t ht
+            rcases List.mem_cons.mp ht with rfl | ht
+            · exact second_sound _ hit
+            · exact ih pending rest t ht
+          · simp [checkPlan, hit] at accepted
+        | succ k =>
+          cases child : children s with
+          | none => simp [checkPlan, child] at accepted
+          | some cs =>
+            by_cases arity : cs.length = k
+            · have rest : checkPlan firstLeaf secondLeaf children code (cs ++ pending) = true := by
+                simpa [checkPlan, child, arity] using accepted
+              have closed := ih (cs ++ pending) rest
+              intro t ht
+              rcases List.mem_cons.mp ht with rfl | ht
+              · intro bad
+                obtain ⟨u, hu, next⟩ := step_sound _ cs child bad
+                exact closed u (List.mem_append.mpr (Or.inl hu)) next
+              · exact closed t (List.mem_append.mpr (Or.inr ht))
+            · simp [checkPlan, child, arity] at accepted
+
+theorem checkPlan_root_sound {α : Type*} (Bad : α → Prop)
+    (firstLeaf secondLeaf : α → Bool) (children : α → Option (List α))
+    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
+    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t)
+    (code : List ℕ) (root : α)
+    (accepted : checkPlan firstLeaf secondLeaf children code [root] = true) : ¬ Bad root :=
+  checkPlan_sound Bad firstLeaf secondLeaf children first_sound second_sound step_sound
+    code [root] accepted root List.mem_cons_self
+
+end FleetCertificate
+
+
+#print axioms FleetCertificate.checkPlan_root_sound
+
+end
 
