@@ -1,0 +1,5 @@
+import W19ThreeOuterExtraction
+#print axioms W19ThreeOuterExtraction.tail_full
+#print axioms W19ThreeOuterExtraction.fixed_program
+#print axioms W19ThreeOuterExtraction.fixed_A
+#print axioms W19ThreeOuterExtraction.fixed_B

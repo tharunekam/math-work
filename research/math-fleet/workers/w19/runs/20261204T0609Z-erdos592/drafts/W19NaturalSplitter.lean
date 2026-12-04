@@ -38,7 +38,7 @@ theorem split (A : Type) [LinearOrder A] [WellFoundedLT A] [Countable A] (hbig :
         simp [q,hx,Ne.symm hi] at eq
       have ht : typeLT ({z} : Set A) = 1 := Ordinal.type_eq_one_of_unique _
       exact (Ordinal.type_mono sub).trans_lt (ht ▸ hbig)
-  · haveI : Nonempty A := Ordinal.type_ne_zero_iff_nonempty.mp (ne_of_gt (lt_trans zero_lt_one hbig))
+  · have : Nonempty A := Ordinal.type_ne_zero_iff_nonempty.mp (ne_of_gt (lt_trans zero_lt_one hbig))
     obtain ⟨e,he⟩ := exists_surjective_nat A
     have covers (x : A) : ∃ i, x ≤ e i := by
       obtain ⟨i,hi⟩ := he x; exact ⟨i,hi ▸ le_rfl⟩

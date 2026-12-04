@@ -1,0 +1,5 @@
+import W19PositiveRightQuota
+#print axioms W19PositiveRightQuota.commonNeighborOfTransfer
+#print axioms W19PositiveRightQuota.positiveQuotaAtCut
+#print axioms W19PositiveRightQuota.smallNeighborhood
+#print axioms W19PositiveRightQuota.positiveOpening

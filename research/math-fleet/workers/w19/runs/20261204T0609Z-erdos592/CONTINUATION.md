@@ -180,6 +180,10 @@ Every full subset of the concrete W4 carrier admits fixed-length seven-/six-requ
 
 The 44 W19 sources required for the four-core proof and root axiom audit at 4156b60 all match their published immutable Git blobs (`verification/FOUR_CORE_SOURCE_BINDING.json`). `W19SuffixAlphabet`, `W19SuffixBudget`, and `W19SuffixExtraction` prove the needed fixed-seed, seven-/six-request extraction on full sets of four layers over a coded countable alphabet, without a full-type premise on its image. A distinct open-core result, `W19DormantTransfer.protectPrimary`, transfers an actual winning adaptive residual through an unmarked exclusive child. Drafts of well-founded prefix trees, shift-band arithmetic and endpoint assembly are not verified declarations and must not be described as such.
 
+## Source checkpoint for two growing proof paths (09:36 UTC)
+
+`W19MarkedTape` now has a clean three-declaration audit: shared fresh choices and unilateral transfers work with arbitrary branching tapes. `W19SuffixNegative.lean` has a successful clean source compile, with its separate axiom audit pending at this checkpoint. The new prefix-tree representation, the proposed three-outer-layer and relative-trie extensions, and the later open-game modules are supplied as explicitly unverified drafts. The independent clean-room replay of the already checked four-core theorem reached 27/44 modules before being paused to avoid shared I/O contention. Published-blob binding covers all 44 source modules; the earlier final four-core compile and axiom audit are unchanged. See REPLAY_FOUR_CORE.md.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

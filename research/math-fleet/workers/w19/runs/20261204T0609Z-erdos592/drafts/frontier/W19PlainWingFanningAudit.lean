@@ -1,0 +1,5 @@
+import W19PlainWingFanning
+#print axioms W19PlainWingFanning.unmarkedToRoot
+#print axioms W19PlainWingFanning.primaryWithRestrictions
+#print axioms W19PlainWingFanning.commonNeighbor
+#print axioms W19PlainWingFanning.noUnmarkedWing

@@ -1,0 +1,6 @@
+import W19RecordedChoice
+#print axioms W19RecordedChoice.readCountHistory
+#print axioms W19RecordedChoice.leftChoiceWitness
+#print axioms W19RecordedChoice.rightChoiceWitness
+#print axioms W19RecordedChoice.leftChoiceAllowed
+#print axioms W19RecordedChoice.rightChoiceAllowed

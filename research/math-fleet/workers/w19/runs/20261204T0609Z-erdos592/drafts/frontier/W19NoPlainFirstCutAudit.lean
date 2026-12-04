@@ -1,0 +1,3 @@
+import W19NoPlainFirstCut
+#print axioms W19NoPlainFirstCut.plainTransfer
+#print axioms W19NoPlainFirstCut.noPlainFirstCut
