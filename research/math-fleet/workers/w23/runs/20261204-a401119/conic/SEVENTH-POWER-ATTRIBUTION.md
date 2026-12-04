@@ -1,0 +1,3 @@
+# Seventh power: Lean candidate, not verified
+
+The theorem `seventh_uniformity_exact` is the known result of C. Blondeau, A. Canteaut and P. Charpin, *Differential properties of x ↦ x^(2^t−1)*, IEEE Information Theory 57 (2011), section V: https://www.rocq.inria.fr/secret/Anne.Canteaut/Publications/Blondeau_Canteaut_Charpin11.pdf . Their spectrum and proof use Kloosterman sums. This branch reuses its trace-zero conic, elementary fourth-moment estimate, degree-six upper bound and exact base certificates. This proof can exclude Frobenius/inverse-equivalent seventh powers in all applicable degrees without importing a general Hasse–Weil theorem.

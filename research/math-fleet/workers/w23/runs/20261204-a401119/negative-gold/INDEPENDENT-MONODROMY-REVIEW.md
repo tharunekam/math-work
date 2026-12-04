@@ -172,3 +172,11 @@ different](https://stacks.math.columbia.edu/tag/0C1B) and
 [G. Micheli, function-field splitting framework](https://arxiv.org/abs/1806.11492).
 For elementary abelian AS covers on a general base curve see
 [van der Geer–van der Vlugt, The Method](https://arxiv.org/pdf/alg-geom/9711010).
+The symmetric-monodromy/Artin–Schreier/full-splitting approach to
+differential uniformity is prior methodology:
+[Aubry–Herbaut–Voloch, *Maximal differential uniformity polynomials*,
+§§4.1–4.2, especially Proposition 4.6](https://arxiv.org/pdf/1708.01940).
+Their theorem concerns polynomial differentials under a Morse
+hypothesis. Here the pulled-back AS functions are reciprocals, and
+the quotient has a higher tame index at 0. The direct ramification
+and genus calculations above handle those differences.
