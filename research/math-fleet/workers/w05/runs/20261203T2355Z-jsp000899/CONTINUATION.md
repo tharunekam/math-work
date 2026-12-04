@@ -69,3 +69,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 16
 
 [TWELVE-SITE-CORE-CHECKPOINT.md](TWELVE-SITE-CORE-CHECKPOINT.md) saves the reviewed C13 rigidity and diameter-cover<=6 reduction, giving every n18/d8 candidate a12-site <=7-distance core. It also excludes binary leaf-cycle cases (all C5+8 and six C7+6 shapes), proves the single totally real Galois-orbit palette family for every cardinality, and records fixed-direction-rank, CM unit degree<=9 and strict rational true-length theorems. Exact root replays and independent audits included. Full n18 and original target remain open; no prize/solution PR. Both ownership generations remain live; further ternary leaf work is not yet claimed here.
+
+## Resumed checkpoint 17
+
+[CYCLIC-EXCLUSION-CHECKPOINT.md](CYCLIC-EXCLUSION-CHECKPOINT.md) closes every cyclic diameter graph at thirteen endpoints in n18/d8. Forests and smaller endpoint counts remain open. It also saves the independently reviewed parallel/perpendicular rigidity and dyadic CM conductor descent, quotient-block and finite-field residual-slope restrictions, and exact negative examples delimiting two other approaches. Root replayed five verifiers; final28 systems have no unresolved boxes in either checker. Full n18 and the original target remain unsolved; seven partial Lean passes unchanged. Both live ownership generations remain in force.

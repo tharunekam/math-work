@@ -1,0 +1,19 @@
+# Independent audit of the final cyclic graph on thirteen diameter endpoints
+
+The implication in thirteen_forest_only.md at SHA-256 `977e7eee9f74a6ffaf62ca6728c680e69c2a91e001a748c2a222b99a1eff5bc6` passes. In an eighteen-site eight-distance configuration, a diameter cycle requires at most twelve diameter endpoints. A thirteen-endpoint forest remains possible under this result.
+
+| File in matching_rigidity | SHA-256 |
+| --- | --- |
+| thirteen_two_pins.py | 8e0b926f57133c2c42479bbcfcdf55716b93388fdcd386ffe46ef265f09cb2d8 |
+| thirteen_two_pin_boxes.py | 94fbc8919c34a34f0402c4f6dc60eb015f5c657465ed68026bf2fe4265aa8dba |
+| thirteen_two_pin_boxes.txt | 2363b3ada0f70b4efc35b41657b9e594df69cb4382aa22d3d76e024a4ee58013 |
+
+The cyclic shape singled out by one five-step diameter is exactly the last eleven-cycle with two leaves. Every two-step chord belongs to four five-step windows, at least three of which end below the diameter. Its rank is at most four by strict extensions; the stronger ceiling three applies in the six-step nondiagonal-diameter window. If the latter window has six equal sides and five equal two-step lengths, its successive convex turning angles are equal, since the length of the sum of its two adjacent equal directed sides determines their turning angle on (0,pi). It is a seven-site regular arc with six increasing chord lengths below the diameter and five isolated exterior pins. This justifies the exclusion when all prescribed types are identical. Equal types necessarily have identical values and the cumulative-count strict comparisons are valid by the turn formula. Every type with a largest outer angle requires rank at least four and at least one such type occurs. The rank DFS covers the choices for the true positive ranks of all types. It equates low ranks to their boundary squares and equates the remaining rank-four types to one fixed representative. The 50 assignments yield the 28 tested pairs including their multiplicities.
+
+In the published interval code all initial, affine z-constraint and ordering endpoints round outward. The true normalized angle sum equals one. The midpoint split covers both endpoints, and the depth cutoff preserves unresolved boxes in a list. The products use all four combinations including negative cosine, whose smallest possible lower evaluation uses a turn below pi even with grid rounding. The Machin enclosure has a positive omitted arctangent term after its twentieth alternating term. Both trigonometric series have a positive first omitted term, and their terms in this tail decrease since the argument does not exceed 2pi/3 plus four integer grid units. The square and recurrence multiplications use the outward rounding throughout. The full physical locus is retained by these enclosures.
+
+I independently implemented the interval check from the 28 rank/count systems, using rational endpoints, two distinct rational pi bounds and a different six-cosine identity. Namely the squared two-step distance equals
+[
+  4+2\cos(a+m)+2\cos(m+c)-2\cos a-2\cos m-2\cos c-2\cos(a+m+c).
+]
+It follows by expanding the squared norm of the sum of four alternating unit vectors. All individual arguments lie between zero and pi in the exact-rational normalized box. The checker first uses monotonicity in the outer and middle angles to obtain the two endpoint triples, then bounds the scalar cosine at each triple by alternating Taylor inequalities. This gives an independent exclusion of all 28 systems in 804 cells, compared with 886 in the original check. It uses the original rank assignments as input. [Independent checker](verify_last_leaf_boxes.py), SHA-256 `b23ab5a74f1cf6272098aec05cb973de65ef82fb92020b3dddaa1d6e1d76402f`. [Independent output](verify_last_leaf_boxes.txt), SHA-256 `a1a7e6bc2b70ec2f30716e860b89b09128d17931011372ad8a1267c143bea0b3`.

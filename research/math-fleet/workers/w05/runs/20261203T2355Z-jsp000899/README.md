@@ -80,3 +80,5 @@ Fourteenth checkpoint: EIGHTEEN-SITE-CHECKPOINT.md records reviewed finite geome
 Fifteenth checkpoint: THIRTEEN-ENDPOINT-CHECKPOINT.md saves the complete fourteen-endpoint exclusion, true-length and low-degree progression theorems, arithmetic restrictions, and resolved Lean-helper reproduction. Full target remains open and unsubmitted.
 
 Sixteenth checkpoint: TWELVE-SITE-CORE-CHECKPOINT.md records the twelve-site-core reduction, further leaf exclusions, all-cardinality Galois and CM field families, and explicit direction-rank restrictions. Full original target remains open.
+
+Seventeenth checkpoint: CYCLIC-EXCLUSION-CHECKPOINT.md records all thirteen-endpoint cycles excluded, dyadic CM descent, finite-field slope rigidity and exact failed-generalization examples. Original and full eighteen-site case remain open.

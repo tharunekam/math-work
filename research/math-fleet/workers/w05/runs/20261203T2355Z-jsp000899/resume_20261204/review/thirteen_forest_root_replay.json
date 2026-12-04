@@ -1,0 +1,72 @@
+{
+  "timestamp_utc": "2026-12-04 07:30:08 UTC",
+  "operator": "root",
+  "source_of_process_results": "exec_command and write_stdin tool responses",
+  "runs": [
+    {
+      "name": "ternary_torus",
+      "source": "matching_rigidity/thirteen_leaf_torus.py",
+      "reference": "matching_rigidity/thirteen_leaf_torus.txt",
+      "exit_code": 0,
+      "stdout": "shape (0, 1, 1, 0, 1, 1, 2) {}\nshape (0, 1, 1, 0, 1, 2, 1) {}\nshape (0, 1, 1, 1, 0, 1, 2) {}\nshape (0, 1, 1, 1, 1, 1, 1) {'nine': 1, 'excluded angle': 2}\nshape (0, 0, 0, 1, 0, 0, 0, 1, 2) {}\nshape (0, 0, 0, 1, 0, 0, 1, 0, 2) {}\nshape (0, 0, 0, 1, 0, 0, 1, 1, 1) {}\nshape (0, 0, 0, 1, 0, 0, 2, 0, 1) {}\nshape (0, 0, 0, 1, 0, 1, 0, 0, 2) {}\nshape (0, 0, 0, 1, 0, 1, 0, 1, 1) {}\nshape (0, 0, 0, 1, 0, 1, 1, 0, 1) {'excluded angle': 2}\nshape (0, 0, 0, 1, 1, 0, 0, 0, 2) {}\nshape (0, 0, 0, 1, 1, 0, 0, 1, 1) {'nine': 5, 'excluded angle': 3, 'closure': 4, 'split': 1}\nshape (0, 0, 1, 0, 0, 1, 0, 0, 2) {}\nshape (0, 0, 1, 0, 0, 1, 0, 1, 1) {}\nshape (0, 0, 1, 0, 1, 0, 0, 1, 1) {}\nshape (0, 0, 1, 0, 1, 0, 1, 0, 1) {}\nshape (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) {}\nshape (0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1) {'excluded angle': 2}\nshape (0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1) {'nine': 4}\nshape (0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1) {'nine': 6, 'closure': 4}\nshape (0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1) {'nine': 8, 'closure': 6, 'excluded angle': 2, 'coincident': 2}\nshape (0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) {'relations 0': 48}\ntotal {'nine': 24, 'excluded angle': 11, 'closure': 14, 'split': 1, 'coincident': 2, 'relations 0': 48}\n",
+      "reference_output_matched": true,
+      "source_sha256": "9283a7af9d2adecd4fed0a6a4860ed8bb0d84a036fb42a58da60a7c7a963c6fa",
+      "reference_sha256": "ad035d7227ae66b525abcb887c3f53e3e3bccad1c64dcae69d9f04fc01ab46a9"
+    },
+    {
+      "name": "rank_four",
+      "source": "matching_rigidity/thirteen_rank_four.py",
+      "reference": "matching_rigidity/thirteen_rank_four.txt",
+      "exit_code": 0,
+      "stdout": "shape (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2) short [7, 8, 9, 10, 11, 12] possible rank-four starts [11, 12] survivors []\nshape (0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1) short [7, 8, 9, 10, 11] possible rank-four starts [11] survivors [(1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 4, 1), (2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 4, 2)]\n",
+      "reference_output_matched": true,
+      "source_sha256": "8c7ecf9928e3e2e89a3eecd9ecfcff6f6e87ec6ed3411a5d52712a604a8bac0a",
+      "reference_sha256": "9e7f18be8de70480f1957947c3aa7a12a880fe5b22dc92d4eb1620b081fd56b9"
+    },
+    {
+      "name": "independent_word_counts",
+      "source": "concurrent_review/verify_endpoint_counts.py",
+      "reference": "concurrent_review/verify_endpoint_counts.txt",
+      "exit_code": 0,
+      "stdout": "C13 ternary cycle words: 61278 examined, 52 survived; file agrees\n13 endpoints with cycle of order 5 accepted, fully marked: 1 1\n13 endpoints with cycle of order 7 accepted, fully marked: 10 6\n13 endpoints with cycle of order 9 accepted, fully marked: 13 0\n13 endpoints with cycle of order 11 accepted, fully marked: 6 0\n",
+      "reference_output_matched": true,
+      "source_sha256": "38b3d58457ec16d3d7860a6ae95c7f372793337f98fff9ad655f88ec14cf6dca",
+      "reference_sha256": "ea62d7af5097897860be8d0d1675899614030aa0d56bad7ab4def8efb5f1639f"
+    },
+    {
+      "name": "last_fixed_point",
+      "source": "matching_rigidity/thirteen_two_pin_boxes.py",
+      "reference": "matching_rigidity/thirteen_two_pin_boxes.txt",
+      "exit_code": 0,
+      "stdout": "rank assignments 50 systems and count triples 28\n0 (8, 4, 1) cells 21 undecided 0\n1 (8, 4, 1) cells 21 undecided 0\n2 (10, 1, 2) cells 21 undecided 0\n3 (9, 2, 2) cells 29 undecided 0\n4 (10, 2, 1) cells 41 undecided 0\n5 (8, 3, 2) cells 27 undecided 0\n6 (8, 3, 2) cells 35 undecided 0\n7 (5, 6, 2) cells 23 undecided 0\n8 (6, 6, 1) cells 35 undecided 0\n9 (6, 6, 1) cells 13 undecided 0\n10 (7, 5, 1) cells 21 undecided 0\n11 (7, 4, 2) cells 53 undecided 0\n12 (4, 8, 1) cells 21 undecided 0\n13 (6, 6, 1) cells 35 undecided 0\n14 (6, 6, 1) cells 25 undecided 0\n15 (4, 7, 2) cells 21 undecided 0\n16 (10, 2, 1) cells 47 undecided 0\n17 (9, 2, 2) cells 31 undecided 0\n18 (10, 2, 1) cells 65 undecided 0\n19 (9, 2, 2) cells 31 undecided 0\n20 (8, 2, 3) cells 29 undecided 0\n21 (9, 2, 2) cells 35 undecided 0\n22 (6, 2, 5) cells 29 undecided 0\n23 (8, 3, 2) cells 17 undecided 0\n24 (6, 5, 2) cells 23 undecided 0\n25 (6, 4, 3) cells 35 undecided 0\n26 (7, 4, 2) cells 47 undecided 0\n27 (7, 4, 2) cells 55 undecided 0\ntotal cells 886 undecided 0\n",
+      "reference_output_matched": true,
+      "source_sha256": "94fbc8919c34a34f0402c4f6dc60eb015f5c657465ed68026bf2fe4265aa8dba",
+      "reference_sha256": "2363b3ada0f70b4efc35b41657b9e594df69cb4382aa22d3d76e024a4ee58013"
+    },
+    {
+      "name": "last_fractions",
+      "source": "concurrent_review/verify_last_leaf_boxes.py",
+      "reference": "concurrent_review/verify_last_leaf_boxes.txt",
+      "exit_code": 0,
+      "stdout": "All 28 systems excluded with exact rational arithmetic.\nCell counts in increasing order: 13 13 13 13 13 13 21 21 21 21 25 27 29 29 29 29 31 31 31 33 35 35 35 39 43 45 57 59\nTotal cells 804\n",
+      "reference_output_matched": true,
+      "source_sha256": "b23ab5a74f1cf6272098aec05cb973de65ef82fb92020b3dddaa1d6e1d76402f",
+      "reference_sha256": "a1a7e6bc2b70ec2f30716e860b89b09128d17931011372ad8a1267c143bea0b3"
+    }
+  ],
+  "additional_source_sha256": {
+    "matching_rigidity/thirteen_leaf_orders.md": "3709df532417f341a01b0ad6d2c5d10782755568e212c468ed789c0373f85a7f",
+    "matching_rigidity/thirteen_leaf_ternary.py": "be4c2409f7cc6a4cf600d6b62a61db60a8acbb01cb25b085d51fae12595dc61f",
+    "matching_rigidity/thirteen_rank_four.md": "2bd64dcc2b8818eacd6ebebf6d79cc34cc273a15e1703d87f8c00d453b8513d9",
+    "matching_rigidity/thirteen_two_pins.py": "8e0b926f57133c2c42479bbcfcdf55716b93388fdcd386ffe46ef265f09cb2d8",
+    "matching_rigidity/thirteen_forest_only.md": "977e7eee9f74a6ffaf62ca6728c680e69c2a91e001a748c2a222b99a1eff5bc6",
+    "concurrent_review/thirteen_leaf_orders_audit.md": "25a77208ab7c1dcc126b60e6ddc0f5e952265fad468a1f6bccbd3f9bd79fa33d",
+    "concurrent_review/thirteen_forest_only_audit.md": "d89a61ba3db1586fc89f406f3f4e48f4060d76016439e16436dd87dc05e50163",
+    "review/thirteen_forest_root_review.md": "b2711b2d553e14a5c78a3aa5f30f73c37c56143142af53cf3c11716217abe6b0"
+  },
+  "all_outputs_matched": true,
+  "ordinary_cyclic_exclusion_checked": true,
+  "full_eighteen_site_case_solved": false,
+  "whole_problem_solved": false,
+  "original_target_lean_checked": false
+}
