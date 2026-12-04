@@ -663,8 +663,7 @@ theorem exists_cycle_allocation
     div_nonneg (mul_nonneg (by norm_num) hm) (by norm_num)
   have hy (i : C) : 0 ≤ y i := sub_nonneg.mpr (hfloor i)
   have hy_sum : (∑ i : C, y i) = (∑ i : C, x i)-5*b := by
-    change (∑ i : C, x i-b) = (∑ i : C, x i)-5*b
-    simp only [sum_C]
+    simp only [y,sum_C]
     ring
   have hr_cap : r ≤ ∑ i : C, y i := by
     rw [hy_sum]
@@ -744,9 +743,17 @@ theorem allocation_sum (f : C → ℝ) (d : ℝ) :
 theorem allocation_energy (f : C → ℝ) (d : ℝ) :
     MathFleetCapacityProfiles.orderedEnergy quotientAdj (allocation f d) =
       MathFleetFractionalRounding.Q graph f := by
-  simp only [MathFleetCapacityProfiles.orderedEnergy, sum_K]
+  have h0 : allocation f d (0:K) = f 0 := rfl
+  have h1 : allocation f d (1:K) = f 1 := rfl
+  have h2 : allocation f d (2:K) = f 2 := rfl
+  have h3 : allocation f d (3:K) = f 3 := rfl
+  have h4 : allocation f d (4:K) = f 4 := rfl
+  have h5 : allocation f d (5:K) = d := rfl
+  have h6 : allocation f d (6:K) = 0 := rfl
+  simp only [MathFleetCapacityProfiles.orderedEnergy,sum_K]
   rw [energy_formula]
-  norm_num [quotientAdj, allocation, Fin.ext_iff] <;> ring
+  simp only [h0,h1,h2,h3,h4,h5,h6]
+  norm_num [quotientAdj,Fin.ext_iff] <;> ring
 
 /-- A finite edge-containment coloring into C5 plus an isolated class lifts the
 seven linear sufficient guards to the exact ordinary sparse-half conclusion. -/

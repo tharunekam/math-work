@@ -781,12 +781,12 @@ def vector (w : V → ℝ) (i : Fin 16) : ℝ :=
   | 14 => w (Sum.inr 6)
   | _ => w (Sum.inr 7)
 
-theorem universe : (Finset.univ : Finset V) =
+theorem summation_univ : (Finset.univ : Finset V) =
     {(Sum.inl 0), (Sum.inl 1), (Sum.inl 2), (Sum.inl 3), (Sum.inl 4), (Sum.inl 5), (Sum.inl 6), (Sum.inl 7), (Sum.inr 0), (Sum.inr 1), (Sum.inr 2), (Sum.inr 3), (Sum.inr 4), (Sum.inr 5), (Sum.inr 6), (Sum.inr 7)} := by decide
 
 theorem mass_vector (w : V → ℝ) :
     (∑ v : V, w v) = w (Sum.inl 0) + w (Sum.inl 1) + w (Sum.inl 2) + w (Sum.inl 3) + w (Sum.inl 4) + w (Sum.inl 5) + w (Sum.inl 6) + w (Sum.inl 7) + w (Sum.inr 0) + w (Sum.inr 1) + w (Sum.inr 2) + w (Sum.inr 3) + w (Sum.inr 4) + w (Sum.inr 5) + w (Sum.inr 6) + w (Sum.inr 7) := by
-  norm_num [universe, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+  norm_num [summation_univ, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 theorem local_region_sparse (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
     (hu : ∀ v, w v ≤ (1:ℝ)/5) (hs : (∑ v : V, w v) = 1)

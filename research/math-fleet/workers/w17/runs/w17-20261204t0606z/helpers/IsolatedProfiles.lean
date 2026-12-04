@@ -658,20 +658,26 @@ theorem ray_profile_fits (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
   intro v hv
   rcases v with i | i
   · fin_cases i
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 0)
-      linarith only [hw (Sum.inl 0)]
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 1)
-      linarith only [hw (Sum.inl 1)]
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 2)
-      linarith only [hw (Sum.inl 2)]
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 3)
-      linarith only [hw (Sum.inl 3)]
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 0)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inl 0))
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 1)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inl 1))
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 2)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inl 2))
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 3)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inl 3))
     · change (61:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 4)
       linarith only [h4]
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 5)
-      linarith only [hw (Sum.inl 5)]
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 6)
-      linarith only [hw (Sum.inl 6)]
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 5)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inl 5))
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 6)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inl 6))
     · change (32:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inl 7)
       linarith only [h7]
   · fin_cases i
@@ -679,17 +685,21 @@ theorem ray_profile_fits (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
       linarith only [h8]
     · change (100:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 1)
       linarith only [h9]
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 2)
-      linarith only [hw (Sum.inr 2)]
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 2)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inr 2))
     · exact (hv rfl).elim
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 4)
-      linarith only [hw (Sum.inr 4)]
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 4)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inr 4))
     · change (53:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 5)
       linarith only [h13]
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 6)
-      linarith only [hw (Sum.inr 6)]
-    · change (0:ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 7)
-      linarith only [hw (Sum.inr 7)]
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 6)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inr 6))
+    · change ((0:ℕ):ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤ (500-(187:ℝ))*w (Sum.inr 7)
+      simp only [Nat.cast_zero,zero_mul]
+      exact mul_nonneg (by norm_num) (hw (Sum.inr 7))
 
 
 theorem ray_profile_sparse (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
