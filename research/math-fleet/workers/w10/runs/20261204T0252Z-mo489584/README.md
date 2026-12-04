@@ -85,3 +85,12 @@ connects pair extensions to actual optimizer intersections under translation.
 strengthens necessary residue-count constraints. All these later deductions are
 paper arguments, with their prerequisites and remaining gaps stated. Neither
 the rank-three branch nor the full root has been closed.
+
+## Finite-cube formalization
+
+[FiniteCube.lean](research-coin/finite-cube/FiniteCube.lean) formalizes the two new
+finite combinatorial steps: small-subset tests imply the entire low-rank cube,
+and q+2 disjoint equal-sum blocks shift the cube by their common sum. It uses
+the original uniqueness and positivity definitions and has no density hypothesis.
+Its separate pinned Lean check is now requested. The later progression exclusion,
+counting estimates, and Tauberian deduction remain paper arguments.
