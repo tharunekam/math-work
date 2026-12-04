@@ -2,7 +2,7 @@
   "worker": "w23",
   "worker_branch": "research/math-fleet/w23",
   "run_id": "w23-20261204t0615z-autonomous",
-  "updated_at": "2026-12-04T12:29:49Z",
+  "updated_at": "2026-12-04T12:52:43Z",
   "status": "IN_PROGRESS",
   "target": "oeis-a401119",
   "role": "lefttosolve",
@@ -78,12 +78,11 @@
     },
     "latest_heartbeat": {
       "generation": 1,
-      "actual_operations_commit": "a8b79d02194d8698aef8255d1a3bd490b10beb2b",
-      "control": "8f2dca9cbffe0e339a0b546ba72bc93226e90706",
-      "revision": 602,
-      "expires_at": "2026-12-04T13:26:12.829637Z",
-      "receipt": "b67ede124cd84b3c36b3f464c334f365725bdcc1",
-      "checkpoint": "ed245ed3427d525f956093ffe24472ad4b83a6a5"
+      "actual_operations_commit": "f3942a181eaf08730890640a53ef50ebb6f6ab70",
+      "revision": 625,
+      "expires_at": "2026-12-04T14:17:15.700584Z",
+      "receipt": "41b1cbe30cf43b357640b343ba37f507c2daeb74",
+      "checkpoint": "660847903e7cf8936db1227f8ae128820e0446c4"
     },
     "helper_diagnostic04": {
       "run": 47293880910,
@@ -340,13 +339,14 @@
         "Subfield projection in every multiple of 4,6,8,10,12,14,16 with finite catalogs"
       ],
       "finite_incomplete": {
-        "20": "All 1288 direct negative six-point certificates independently reproduced; 115 is for kernel verification, remaining 11 exclusions handled separately.",
-        "24": "274/360 old negative rows guarded; first 3 modules of 98 passed; 109 redistributes the rest while preserving all predicates."
+        "20": "All 1288 six-point negative-class bounds are Lean-verified in 115, 93/93 clean. The complete count is not yet verified.",
+        "24": "All 360 six-point rows verified in 109; 110 reruns the repaired arithmetic and final count."
       },
       "ordinary_only": [
         "research/math-fleet/workers/w23/runs/20261204-a401119/inverse-index/MIXED-GCD-OBSTRUCTION.md",
         "research/math-fleet/workers/w23/runs/20261204-a401119/negative-gold/NEGATIVE-GOLD-EXACT-FIBER.md",
-        "research/math-fleet/workers/w23/runs/20261204-a401119/NORM-EXPONENT-ENDPOINT.md"
+        "research/math-fleet/workers/w23/runs/20261204-a401119/NORM-EXPONENT-ENDPOINT.md",
+        "research/math-fleet/workers/w23/runs/20261204-a401119/negative-gold/NEGATIVE-GOLD-MONODROMY.md"
       ],
       "upstream_head_last_observed": "b28752df1f7664657ab829fb8490efed949b2adc",
       "canonical_statement_blob": "31bd532a378d07d1900cf213d0fac125832db78f",
@@ -355,7 +355,7 @@
       "submitted": false
     }
   },
-  "next_action": "Keep the active A401119 claim. Read NEXT-RUNS.json, actual GitHub Actions status keyed by workflow id 440604416 and commit (not workflow ordinal), and raw guarded results; there can be one active and one pending checker. Currently rechecking the full degree-24 proof and its 86 final rows, then the 1288-row degree-20 proof. Next scientific priority: elementary mixed-gcd obstruction and cubic class completeness. Continue work on the unrestricted upper bounds; no upstream submission until the canonical theorem passes.",
+  "next_action": "Monitor 110 for degree 24. Repair the precise mixed-gcd 118 failure before finalizing the full degree-20 classification. Retain ownership of the unrestricted canonical theorem.",
   "task": "oeis-a401119",
   "claim_generation": 1,
   "targets": [
