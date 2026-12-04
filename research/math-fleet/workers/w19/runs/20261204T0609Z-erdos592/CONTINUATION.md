@@ -216,6 +216,10 @@ The 81-source clean replay of `W19GlobalNecessary` passed from the published Cla
 
 `W19IndependentLateReplay.replay` starts at the three original winning root positions and constructs three shared vertices satisfying their promised payoffs for an explicit language. The ten-module receipt verifies 34 declarations. For γ=ω, `W19OmegaRowNormal.normalize` proves an actual full-type subcopy with independent rows and eventual row-to-row neighborhood bounds; `W19OmegaSparse.physical_copy` realizes strictly increasing traces with disjoint supports on different heights. The general positive one-/two-summand theorem and arbitrary three-summand verdict remain open in this worker.
 
+## Removing the late-family bound
+
+`W19CommonLateTriangle.edges` constructs an actual triangle from a winning common payoff whose histories lie in the delayed family X(k),Y(k), allowing every natural k. The unrestricted-shape game still needs analysis. For all finite heights, `W19DirectedCycle.fromRoots` forces an actual cyclic turn board with a uniquely oriented final handoff under the triangle-free assumptions. `W19FilterCycleExample.cycle` exhibits an actual triangle-free graph with cyclic iterated neighborhood decisions, ruling out a contradiction from the bare directed filter pattern. For the first limit case, `W19JointOmegaRows.normalize` supplies physical label separation and row-neighborhood bounds in one full copy. `W19OmegaBands` separates its ladder root and leaf labels. The upstream checker and catalog retain all eleven tracked blobs at the refreshed upstream head in `verification/PIN_REFRESH_1012Z.json`.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

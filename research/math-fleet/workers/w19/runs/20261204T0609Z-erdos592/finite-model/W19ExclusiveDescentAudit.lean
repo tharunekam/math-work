@@ -1,0 +1,3 @@
+import W19ExclusiveDescent
+#print axioms W19ExclusiveDescent.decreases
+#print axioms W19ExclusiveDescent.advanceOrDone

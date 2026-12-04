@@ -1,0 +1,3 @@
+import W19FilterCycleExample
+#print axioms W19FilterCycleExample.triangleFree
+#print axioms W19FilterCycleExample.cycle
