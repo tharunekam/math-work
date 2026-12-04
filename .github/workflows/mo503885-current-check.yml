@@ -1,0 +1,154 @@
+name: Recheck MO503885 on the December 4 checker
+
+on:
+  push:
+    branches: [codex/3dc47d81/mo503885-current-check]
+    paths: [.github/workflows/mo503885-current-check.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mo503885-current-check-3dc47d81
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.event.repository.fork == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE_COMMIT: c7b53a39daaaae582688886e2e7a648d934554e0
+      PACKET: research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean
+      CHECKER_COMMIT: 45583739b5a48476aafa12295eb4ffdca4394523
+      FC_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_COMMIT: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/mo-503885.lean
+      STATEMENT: statements/mo-503885.lean
+      PROOF_SHA256: ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4
+      STATEMENT_SHA256: 42e50a7805d39863521f52d1b8581adfc6701ad1caa3d1488275ba639553c0ff
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Read the archived standalone proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean/proofs/mo-503885.lean
+
+      - name: Read the canonical checker and registered statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CHECKER_COMMIT }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-503885.lean
+
+      - name: Read the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_COMMIT }}
+          path: formal
+          persist-credentials: false
+
+      - name: Bind and lint the exact input bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results/proofs results/statements checker/proofs
+          test "$(git -C evidence rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git -C checker rev-parse HEAD)" = "$CHECKER_COMMIT"
+          test "$(git -C checker rev-parse HEAD:tools)" = bd31ae738464861deea081256c62177c3d90223c
+          test "$(git -C checker rev-parse HEAD:data)" = aec07a153dc3cad64bddac60b64af57a3fb79aff
+          test "$(git -C formal rev-parse HEAD)" = "$FC_COMMIT"
+          test "$(jq -er '.meta.upstreamCommit' checker/data/catalog.json)" = "$FC_COMMIT"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB_COMMIT"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          cp "evidence/$PACKET/$PROOF" "checker/$PROOF"
+          cp "checker/$PROOF" "results/$PROOF"
+          cp "checker/$STATEMENT" "results/$STATEMENT"
+          test "$(git hash-object "checker/$PROOF")" = 6182ecee0a8841732843a756b59befad1ba12d0e
+          test "$(git hash-object "checker/$STATEMENT")" = 766d846a1bee1d8243bebf7234a2685affe18723
+          test "$(wc -c < "checker/$PROOF")" -eq 35343
+          printf '%s  %s\n' "$PROOF_SHA256" "$PROOF" "$STATEMENT_SHA256" "$STATEMENT" > results/source-sha256.txt
+          (cd checker && sha256sum --strict --check ../results/source-sha256.txt)
+          (cd results && sha256sum --strict --check source-sha256.txt)
+          git -C checker ls-tree HEAD -- tools data "$STATEMENT" > results/canonical-objects.txt
+          sha256sum checker/tools/check.sh checker/tools/lint.py checker/tools/oma_stage.lean checker/tools/oma_audit.lean > results/checker-sha256.txt
+          cp formal/lake-manifest.json results/
+          printf '%s\n' "workflow=$GITHUB_SHA" "run_id=$GITHUB_RUN_ID" "attempt=$GITHUB_RUN_ATTEMPT" \
+            "evidence=$SOURCE_COMMIT" "checker=$CHECKER_COMMIT" "formal=$FC_COMMIT" "mathlib=$MATHLIB_COMMIT" \
+            "original_pr_head=f403620bf1a20a99985b45b44eb518d46e63532a" > results/pins.txt
+          (cd checker && python3 -I tools/lint.py "$PROOF" data/catalog.json) > results/lint.json
+          jq -e --arg f "$PROOF" --arg s "$STATEMENT" '.ok == true and .file == $f and .type == "proof" and .theorem == "OMA.solution" and .prerequisite == $s' results/lint.json
+
+      - name: Install the verified Lean release and fetch the pinned Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          runtime="$RUNNER_TEMP/mo503885-runtime"
+          mkdir -p "$runtime"
+          cd "$runtime"
+          archive=lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --strict --check
+          tar --zstd -xf "$archive"
+          rm -- "$archive"
+          bin="$runtime/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          cd "$GITHUB_WORKSPACE/formal"
+          lean --version | tee "$results/lean-version.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$results/lean-version.txt"
+          lake exe cache get 2>&1 | tee "$results/cache.log"
+          while read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < <(jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json)
+
+      - name: Run the unmodified official checker and record its verdict
+        shell: bash
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          checker_rc=0
+          bash tools/check.sh "$PROOF" "$results/verdict.json" > "$results/check.log" 2>&1 || checker_rc=$?
+          cat "$results/check.log"
+          printf '%s\n' "$checker_rc" > "$results/check.exit"
+          if test -s "$results/verdict.json"; then
+            cat "$results/verdict.json"
+            printf 'RESULT_VERDICT_BASE64:'
+            base64 -w 0 "$results/verdict.json"
+            printf '\n'
+            (cd "$results" && sha256sum verdict.json check.log) | tee "$results/output-sha256.txt"
+          fi
+          sha256sum --strict --check "$results/source-sha256.txt"
+          test "$checker_rc" -eq 0
+          jq -e --arg f "$PROOF" --arg s "$STATEMENT" '
+            .verdict == "accepted" and .ok == true and .file == $f and .prerequisite == $s
+            and .type == "proof" and .theorem == "OMA.solution" and .decl == "OMA.S_mo_503885.main"
+            and .polarity == "proof" and .target == "type_of% @OMA.S_mo_503885.main"
+            and .reason == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+          ' "$results/verdict.json"
+
+      - name: Preserve input identities, exact proof, logs and raw official verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo503885-current-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
