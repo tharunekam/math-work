@@ -25,7 +25,7 @@ theorem ne_vacancies_image {F : Family} (valid : IsPacking 33 F) :
       dsimp [p,lift]
       constructor <;> omega
     have hole : p∈holes 33 F := (exact_ne_vacancies valid on high).mp (by
-      simpa only [p,shift_lift] using free)
+      simpa only [p,shift_lift,neVacancies] using free)
     exact Finset.mem_image.mpr ⟨p,Finset.mem_filter.mpr ⟨hole,high⟩,shift_lift 0 17 q⟩
   · intro hit
     obtain ⟨p,member,rfl⟩ := Finset.mem_image.mp hit
@@ -45,7 +45,7 @@ theorem sw_vacancies_image {F : Family} (valid : IsPacking 33 F) :
       dsimp [p,lift]
       constructor <;> omega
     have hole : p∈holes 33 F := (exact_sw_vacancies valid on high).mp (by
-      simpa only [p,shift_lift] using free)
+      simpa only [p,shift_lift,swVacancies] using free)
     exact Finset.mem_image.mpr ⟨p,Finset.mem_filter.mpr ⟨hole,high⟩,shift_lift 17 0 q⟩
   · intro hit
     obtain ⟨p,member,rfl⟩ := Finset.mem_image.mp hit

@@ -1143,6 +1143,34 @@
       "control": "LowerBandChart",
       "audit": "AuditLowerBandChart",
       "audited_declarations": 16
+    },
+    "diagonal-corners": {
+      "core": "Compact33",
+      "dependencies": [
+        "Diagonal",
+        "DiagonalLocal",
+        "PhysicalBudget",
+        "DiagonalCounts",
+        "Symmetry"
+      ],
+      "control": "DiagonalCorners",
+      "audit": "AuditDiagonalCorners",
+      "audited_declarations": 14
+    },
+    "lower-band-shared": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerBand",
+        "LowerBandControl",
+        "LowerBandShared"
+      ],
+      "control": "LowerBandSharedControl",
+      "audit": "AuditLowerBandShared",
+      "audited_declarations": 11,
+      "positive_output_count": 48,
+      "negative_removed_word": true
     }
   },
   "files": {
@@ -1587,8 +1615,8 @@
       "sha256": "b3429aadaeaf320214cf54960d71e1514f70c0f88fff6e7aeb6905890cc682ba"
     },
     "CornerTransversals.lean": {
-      "bytes": 2853,
-      "sha256": "413e9678f0fed1e3c53ccd646073ca016f9683eef0cef83d52cdafecd362ebb1"
+      "bytes": 3053,
+      "sha256": "d96d06772b19f8878360d85f125395b2c88a2a6e55bb266bea1423b89f8d0347"
     },
     "Forced14Check00.lean": {
       "bytes": 125,
@@ -1783,8 +1811,8 @@
       "sha256": "5d05cc1a3410ca1ea74d86249dbda06ebd8c84249757d67fb9f5cd9dd659f044"
     },
     "DiagonalCounts.lean": {
-      "bytes": 8755,
-      "sha256": "9d366ab21f56cd94b0cd0a703f72eeb68bed39fa025782c1f8c307c1a334cf5f"
+      "bytes": 8779,
+      "sha256": "653f15843ccc6e09508790eae8e960818910b49117ee9b3374546c67fe80a4d3"
     },
     "AuditDiagonalCounts.lean": {
       "bytes": 893,
@@ -1797,6 +1825,26 @@
     "AuditLowerBandChart.lean": {
       "bytes": 793,
       "sha256": "8eb2c38d8c978528b4995b9fc973ba06fd0e0f5290e8b38d28ec40eb20f158e2"
+    },
+    "DiagonalCorners.lean": {
+      "bytes": 8213,
+      "sha256": "32e16f4ac989ca7905579b93252785ad0de68ce60c527d1eb940a2e7815ae68f"
+    },
+    "AuditDiagonalCorners.lean": {
+      "bytes": 736,
+      "sha256": "163525d49e808ca0967d7aa9554864793935e95e76c5017a149754195e16175f"
+    },
+    "LowerBandShared.lean": {
+      "bytes": 6392,
+      "sha256": "189d02ed7d4b1ed95a3e19be99fdbdfe1571f45d5dfa44b4f1f6b34f8efe739e"
+    },
+    "LowerBandSharedControl.lean": {
+      "bytes": 326,
+      "sha256": "c2d47b0fec921481b429e877f0c44ba4362d8a0e299cb80f127cdc717580b04f"
+    },
+    "AuditLowerBandShared.lean": {
+      "bytes": 562,
+      "sha256": "85f394859b17c96286882e33c5d4389ab3b06be80adc2c14102f6afb9505584e"
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"

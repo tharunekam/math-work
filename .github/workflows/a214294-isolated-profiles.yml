@@ -9,14 +9,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: a214294-isolated-band-assembly-w30
+  group: a214294-isolated-corner-repair-w30
   cancel-in-progress: false
 jobs:
   profile:
     strategy:
       fail-fast: false
       matrix:
-        profile: [lower-band-control, upper-spill, upper-history, upper-stage, upper-band-chart, upper-band-run, upper-band-product, upper-band-decode, lower-band-chart]
+        profile: [diagonal-corners, lower-band-shared, corner-transversals, forced-corner-physical, forced-corner-result]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:

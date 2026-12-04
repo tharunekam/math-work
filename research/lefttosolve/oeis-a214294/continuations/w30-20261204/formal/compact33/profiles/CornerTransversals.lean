@@ -45,14 +45,14 @@ private theorem eq_pair (H : Finset Nat) (bound : H.card≤2) (a b : Nat)
 /-- H is the whole hole set, including any cells outside the seven named positions. -/
 theorem whole_set (H : Finset Nat) (bound : H.card≤2)
     (hit : ∀ k : Fin 8, meets H k=true) : listed H := by
-  have h0 := hit (0 : Fin 8)
-  have h1 := hit (1 : Fin 8)
-  have h2 := hit (2 : Fin 8)
-  have h3 := hit (3 : Fin 8)
-  have h4 := hit (4 : Fin 8)
-  have h5 := hit (5 : Fin 8)
-  have h6 := hit (6 : Fin 8)
-  have h7 := hit (7 : Fin 8)
+  have h0 : meets H (0 : Nat)=true := hit (0 : Fin 8)
+  have h1 : meets H (1 : Nat)=true := hit (1 : Fin 8)
+  have h2 : meets H (2 : Nat)=true := hit (2 : Fin 8)
+  have h3 : meets H (3 : Nat)=true := hit (3 : Fin 8)
+  have h4 : meets H (4 : Nat)=true := hit (4 : Fin 8)
+  have h5 : meets H (5 : Nat)=true := hit (5 : Fin 8)
+  have h6 : meets H (6 : Nat)=true := hit (6 : Fin 8)
+  have h7 : meets H (7 : Nat)=true := hit (7 : Fin 8)
   simp only [meets,clause,List.any_cons,List.any_nil,Bool.or_false] at h0 h1 h2 h3 h4 h5 h6 h7
   have dual := bool_dual (decide (0∈H)) (decide (2∈H)) (decide (32∈H)) (decide (3∈H)) (decide (50∈H)) (decide (35∈H)) (decide (48∈H))
   rw [h0,h1,h2,h3,h4,h5,h6,h7] at dual
