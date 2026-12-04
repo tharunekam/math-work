@@ -1,0 +1,9 @@
+# Root review of the successive-trilateration generator bound
+
+Frozen source: `../global_forcing/bootstrap_generators.md`, SHA256 `b6e41ae01aab846f18d937714c60d5f5f937596c54e319c4f3f491edf92e1a09`.
+
+I checked the constructive field-generation argument. A point not already recoverable as the circumcenter of three known sites sees at least ceil(b/2) distinct labels into a known set of b sites. For b≥4r those labels split into r groups of at least b/(4r) elements. Independent batches assigned to these groups ensure distinct labels and distinct anchors. For r=3 their anchors are noncollinear; for r=2 subtracting the two circle equations gives a nontrivial line, and the restricted positive-definite Gram form gives a nonzero quadratic. Successive algebraic recovery remains algebraic by transitivity.
+
+When u=(b/(n−b))^(1/r)≤1/2, each batch succeeds with probability at least2u/(1+2u)≥u. Therefore the expected number of recovered sites is at least b, without assuming independence between different targets. Taking a successful selection doubles the known population. The costs decay as b^(-(r−1)/r), and balancing the first population cost with this geometric sum gives b0=(d^r/n)^(1/(2r−1)). The final union bound over at most rn groups and the ceilings produce only the stated logarithmic overhead. The rational and algebraic generation claims hold for actual selected labels, not arbitrary new parameters.
+
+Verdict: the O_C(n^(2/5)) rational-generator and O_C(n^(1/3)) algebraic-generator conclusions pass. They do not constrain all algebraic specializations enough to settle the original conjecture. A finite hypothetical counterexample is described by rational polynomial equalities and strict inequalities; real-closed-field transfer permits a real algebraic realization of the same distance and noncollinearity pattern. Thus no positive transcendence-degree lower bound alone can close the unrestricted target.

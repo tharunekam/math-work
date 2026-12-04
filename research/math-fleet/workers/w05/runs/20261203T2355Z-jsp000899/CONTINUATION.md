@@ -57,3 +57,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 13
 
 [GLOBAL-PALETTE-CHECKPOINT.md](GLOBAL-PALETTE-CHECKPOINT.md) preserves independently reviewed k≥7 matching rigidity, arbitrary-slack rotation structure, improved populated-circle bounds, algebraic and bounded-polynomial palette restrictions, and rational erasure/generation. Original target remains open. The n18 diameter triangle with nine leaves and a new binary-profile Lean helper are under active verification, not counted as finished here. Ownership remains operations generation2 and worker-only W05 generation17; read fresh control and coordinate before resuming.
+
+## Resumed checkpoint 14
+
+[EIGHTEEN-SITE-CHECKPOINT.md](EIGHTEEN-SITE-CHECKPOINT.md) preserves the reviewed seven-step endpoint cap (n18,d8 ⇒ at most14 diameter endpoints and a seven-edge perfect matching at equality), triangle/window exclusions, two new authentic partial Lean passes with a separately preserved root timeout, arithmetic palette and discriminant criteria, and stronger field generation. Original target and full n18 case remain open. Current operations generation2 and W05 worker-only generation17 are still active. New seven-arc and stronger arithmetic refinements are not yet included here.
