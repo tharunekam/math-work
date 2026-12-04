@@ -84,16 +84,19 @@ theorem insert_covers (q : State) (xs : List State) : Covers (insert q xs) (q::x
     by_cases a : Dominates p q
     · simp only [insert,if_pos a]
       intro z hz
-      rcases List.mem_cons.mp hz with rfl | tail
-      · exact ⟨p,List.mem_cons_self,a⟩
+      rcases List.mem_cons.mp hz with equal | tail
+      · subst z
+        exact ⟨p,List.mem_cons_self,a⟩
       · exact ⟨z,tail,reflexive _⟩
     · by_cases b : Dominates q p
       · simp only [insert,if_neg a,if_pos b]
         intro z hz
-        rcases List.mem_cons.mp hz with rfl | tail
-        · exact ⟨q,List.mem_cons_self,reflexive _⟩
-        rcases List.mem_cons.mp tail with rfl | tail
-        · exact ⟨q,List.mem_cons_self,b⟩
+        rcases List.mem_cons.mp hz with equal | tail
+        · subst z
+          exact ⟨q,List.mem_cons_self,reflexive _⟩
+        rcases List.mem_cons.mp tail with equal | tail
+        · subst z
+          exact ⟨q,List.mem_cons_self,b⟩
         · exact ⟨z,List.mem_cons_of_mem _ tail,reflexive _⟩
       · simp only [insert,if_neg a,if_neg b]
         exact fun z h => ⟨z,h,reflexive _⟩
@@ -107,8 +110,9 @@ theorem merge_covers (xs : List State) : Covers (merge xs) xs := by
   | nil => exact fun _ h => False.elim (by simp at h)
   | cons q qs ih =>
     intro z hz
-    rcases List.mem_cons.mp hz with rfl | tail
-    · exact insert_covers q (merge qs) _ List.mem_cons_self
+    rcases List.mem_cons.mp hz with equal | tail
+    · subst z
+      exact insert_covers q (merge qs) _ List.mem_cons_self
     · obtain ⟨p,hp,dom⟩ := ih _ tail
       obtain ⟨a,ha,strong⟩ := insert_covers q (merge qs) p (List.mem_cons_of_mem _ hp)
       exact ⟨a,ha,transitive strong dom⟩
@@ -116,19 +120,39 @@ theorem merge_covers (xs : List State) : Covers (merge xs) xs := by
 /-- The numeric comparison only orders candidate neighbours. Every elimination
 independently tests the full dominance predicate, so no range assumption is needed. -/
 def key (q : State) : Nat :=
-  ((((q.source*4294967296+q.target)*1024+q.low)*1024+q.high)*1024+q.paid*32+(31-q.claimed)
+  (((q.source*4294967296+q.target)*1024+q.low)*1024+q.high)*1024+q.paid*32+(31-q.claimed)
 
-def reduce (xs : List State) : List State :=
-  merge (xs.mergeSort (fun p q => decide (key p≤key q)))
+def radix : Nat → List State → List State
+  | 0, xs => xs
+  | k+1, a::b::rest =>
+    let xs := a::b::rest
+    radix k (xs.filter (fun t => !(key t).testBit k)) ++
+      radix k (xs.filter (fun t => (key t).testBit k))
+  | _+1, xs => xs
+
+theorem radix_mem (n : Nat) (t : State) (xs : List State) : t∈radix n xs ↔ t∈xs := by
+  induction n generalizing xs with
+  | zero => rfl
+  | succ n ih =>
+    cases xs with
+    | nil => rfl
+    | cons a xs =>
+      cases xs with
+      | nil => rfl
+      | cons b rest =>
+        change t∈(radix n _ ++ radix n _) ↔ _
+        rw [List.mem_append,ih,ih,List.mem_filter,List.mem_filter]
+        cases flag : (key t).testBit n <;> simp
+
+def reduce (xs : List State) : List State := merge (radix 96 xs)
 
 theorem reduce_covers (xs : List State) : Covers (reduce xs) xs := by
   intro q h
-  apply merge_covers
-  exact (List.mergeSort_perm ..).mem_iff.mpr h
+  exact merge_covers _ q ((radix_mem ..).mpr h)
 
 def successors (t : Table) (w cap : Nat) (s : Stage) (xs : List State) : List State :=
   xs.flatMap fun q => if q.source=0 ∨ cap<q.paid then []
-    else (choices w q.low q.high s).map (move t q)
+    else ((choices w q.low q.high s).map (move t q)).filter fun v => decide (v.source≠0 ∧ v.paid≤cap)
 
 def check (t : Table) (w cap : Nat) : List Stage → List State → Bool
   | [], xs => xs.all (checked t w cap [])
@@ -151,7 +175,8 @@ theorem sound {t w cap ss xs} (pass : check t w cap ss xs=true) :
         apply List.mem_flatMap.mpr
         refine ⟨q,h,?_⟩
         rw [if_neg guard']
-        exact List.mem_map.mpr ⟨a,(choice_iff ..).mpr phys,rfl⟩
+        refine List.mem_filter.mpr ⟨List.mem_map.mpr ⟨a,(choice_iff ..).mpr phys,rfl⟩,?_⟩
+        exact decide_eq_true ⟨start_live tail (by omega),(paid_mono tail).trans budget⟩
       obtain ⟨p,hp,dom⟩ := reduce_covers _ _ yes
       have safe := ih pass p hp
       exact weaker_safe dom safe f tail accept budget bottom flush

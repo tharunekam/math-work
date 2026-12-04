@@ -561,10 +561,12 @@ def runOne (i : Nat) : Bool :=
 def checkBlock (start count : Nat) : Bool :=
   (List.range count).all (fun off => runOne (start+off))
 
-theorem blockAt (start count i : Nat) (lo : start≤i) (hi : i<start+count)
-    (ok : checkBlock start count=true) : runOne i=true := by
-  have v := List.all_eq_true.mp ok (i-start) (List.mem_range.mpr (show i-start<count by omega))
-  have eq : start+(i-start)=i := by omega
+theorem blockAt (base size idx : Nat) (lo : base ≤ idx) (hi : idx < base + size)
+    (ok : checkBlock base size = true) : runOne idx = true := by
+  have off : idx - base < size := by omega
+  have member : idx - base ∈ List.range size := List.mem_range.mpr off
+  have v := List.all_eq_true.mp ok (idx - base) member
+  have eq : base + (idx - base) = idx := by omega
   simpa only [eq] using v
 
 end CapDP.Forced14

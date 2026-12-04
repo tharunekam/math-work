@@ -9,14 +9,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: a214294-isolated-corner-repair-w30
+  group: a214294-isolated-physical-closure-w30
   cancel-in-progress: false
 jobs:
   profile:
     strategy:
       fail-fast: false
       matrix:
-        profile: [diagonal-corners, lower-band-shared, corner-transversals, forced-corner-physical, forced-corner-result]
+        profile: [upper-stage, upper-band-decode, band-assembly, band-zero-four, lower-band-chart, lower-band-bellman, lower-band-shared, corner-encoding, corner-cover-geometry, corner-cover-search, forced-corner-physical, forced-corner-result]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:

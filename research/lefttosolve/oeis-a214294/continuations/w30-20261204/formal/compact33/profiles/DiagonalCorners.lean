@@ -63,14 +63,20 @@ theorem se_subset (F : Family) : seFamily F⊆F := Finset.filter_subset _ _
 
 theorem low_union (F : Family) : lowFamily F=nwFamily F∪seFamily F := by
   ext s
-  simp only [lowFamily,nwFamily,seFamily,Finset.mem_filter,Finset.mem_union,Low]
   constructor
-  · rintro ⟨base,p,cell,nw|se⟩
-    · exact Or.inl ⟨base,p,cell,nw⟩
-    · exact Or.inr ⟨base,p,cell,se⟩
-  · rintro (⟨base,p,cell,nw⟩|⟨base,p,cell,se⟩)
-    · exact ⟨base,p,cell,Or.inl nw⟩
-    · exact ⟨base,p,cell,Or.inr se⟩
+  · intro member
+    obtain ⟨base,p,cell,low⟩ := Finset.mem_filter.mp member
+    apply Finset.mem_union.mpr
+    rcases low with nw|se
+    · exact Or.inl (Finset.mem_filter.mpr ⟨base,p,cell,nw⟩)
+    · exact Or.inr (Finset.mem_filter.mpr ⟨base,p,cell,se⟩)
+  · intro member
+    apply Finset.mem_filter.mpr
+    rcases Finset.mem_union.mp member with nw|se
+    · obtain ⟨base,p,cell,low⟩ := Finset.mem_filter.mp nw
+      exact ⟨base,p,cell,Or.inl low⟩
+    · obtain ⟨base,p,cell,high⟩ := Finset.mem_filter.mp se
+      exact ⟨base,p,cell,Or.inr high⟩
 
 theorem nw_turn (F : Family) :
     nwFamily (transform turn F)=transform turn (seFamily F) := by
@@ -162,12 +168,18 @@ theorem rotated_nw_holes_card {F : Family} (valid : IsPacking 33 F) :
   rw [eq]
   congr 1
   ext p
-  simp only [Finset.mem_filter,turn,turnPoint]
   constructor
-  · rintro ⟨hp,hr,hc⟩
-    exact ⟨hp,by omega,by omega⟩
-  · rintro ⟨hp,hr,hc⟩
-    exact ⟨hp,by omega,by omega⟩
+  · intro member
+    obtain ⟨hp,hr,hc⟩ := Finset.mem_filter.mp member
+    change 32-p.1<17 at hr
+    change 32-p.2<17 at hc
+    exact Finset.mem_filter.mpr ⟨hp,by omega,by omega⟩
+  · intro member
+    obtain ⟨hp,hr,hc⟩ := Finset.mem_filter.mp member
+    apply Finset.mem_filter.mpr
+    refine ⟨hp,?_⟩
+    change 32-p.1<17 ∧ 32-p.2<17
+    omega
 
 /-- Central physical tile code, identical to the 36-bit catalogue port. -/
 def centralTile (k : Fin 36) : Tile :=
