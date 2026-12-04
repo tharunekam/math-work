@@ -6,8 +6,8 @@ import OMAStatements.S_mo_361229
 Sources: AxiomMath/Stacks @ 012108f61d7f92a6ffc35ec3f263b6da5d438125.
 License: Apache-2.0; the complete original license and source hashes accompany the manifest.
 Only imports/module visibility headers are removed; each original file is scoped by a section.
-Mathematical statements are unchanged. Revision 1 applies the API and scoped-resource repairs
-listed in its manifest. This remains an unverified Lean 4.33.1 port candidate.
+Mathematical statements are unchanged. Revisions 1–3 apply the API and scoped-elaboration
+repairs recorded in their manifests. This remains an unverified Lean 4.33.1 port candidate.
 -/
 
 -- Source: StacksFrontier/RingTheory/Polynomial/BivariateWeightedDegree.lean
@@ -3189,8 +3189,12 @@ theorem exists_auxiliary {Ψ R D : K[X][Y]} (hΨ : Ψ.Monic) {m w r : ℕ} (hm :
       _ = k * (m * (N + 1)) := by ring
       _ < (m * (aW + 1)) * (m * (aV + 1)) := hcount
       _ = (aW + 1) * m * ((aV + 1) * m) := by ring
-  obtain ⟨d, hd, hd0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
-    (LinearMap.ker_ne_bot_of_finrank_lt (f := L) hfin)
+  have hker : LinearMap.ker L ≠ ⊥ := by
+    apply LinearMap.ker_ne_bot_of_finrank_lt (K := K)
+      (V := ((Fin (aW + 1) × Fin m) × (Fin (aV + 1) × Fin m) → K))
+      (V₂ := Fin k → M) (f := L)
+    exact hfin
+  obtain ⟨d, hd, hd0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker
   have hdvd : ∀ j < k, Ψ ∣ ∑ x, d x • vec j x := by
     intro j hj
     have h0 := congrArg (fun f : Fin k → M => ((f ⟨j, hj⟩ : M) : K[X][Y]))
@@ -3211,7 +3215,7 @@ theorem exists_auxiliary {Ψ R D : K[X][Y]} (hΨ : Ψ.Monic) {m w r : ℕ} (hm :
     rw [show (∑ x, d x • vec j x) = ∑ ι, ∑ β, d (ι, β) • vec j (ι, β) from
       Fintype.sum_prod_type _]
     refine Finset.sum_congr rfl fun ι _ => ?_
-    simp only [v, vec, ← Module.End.coe_pow, map_sum, map_smul, sum_pow_char_pow, smul_pow, hfr,
+    simp only [v, vec, ← Module.End.coe_pow, map_sum, map_smul, sum_pow_char_pow, _root_.smul_pow, hfr,
       Finset.sum_mul, smul_mul_assoc]
 
 

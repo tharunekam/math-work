@@ -1,11 +1,15 @@
 import OMAStatements.S_mo_361229
 
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 200000
+
 /-!
 Ported source from AxiomMath/Stacks, commit 012108f61d7f92a6ffc35ec3f263b6da5d438125.
 Released under Apache-2.0; the accompanying manifest includes the original LICENSE.
 Modified for a single-file compatibility check: module/import wrappers and citation attributes
 removed; explanatory comments compressed; public sections made ordinary sections and closed
-at their original file boundaries. Mathematical definitions and proof bodies are unchanged.
+at their original file boundaries. Compatibility repairs are recorded in the accompanying manifest.
+Theorem statements are unchanged; all proof repairs use ordinary Lean terms and tactics.
 Target: Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
 This is a verification candidate, not a verified proof receipt.
 -/
@@ -837,7 +841,6 @@ theorem algClosedBase_omega_alg_closed_in_Ebar
   have hdeg : (minpoly Ω β).degree = 1 := IsAlgClosed.degree_eq_one_of_irreducible Ω hirr
   exact minpoly.mem_range_of_degree_eq_one Ω β hdeg
 
-@[sga "3 XIV 6.4" "special case", sga "3 XXIV 3.9.1" "infinite residue fields"]
 theorem algClosedBase_mvpoly_exists_eval_ne_zero
     (Ω : Type*) [Field Ω] [Infinite Ω] (ι : Type*)
     (h : MvPolynomial ι Ω) (hh : h ≠ 0) :
@@ -846,7 +849,6 @@ theorem algClosedBase_mvpoly_exists_eval_ne_zero
   push Not at hcon
   exact hh (MvPolynomial.funext (fun x => by rw [hcon x, map_zero]))
 
-@[sga "3 XXIV 3.9.1" "infinite residue fields"]
 theorem algClosedBase_mvpoly_eq_zero_of_vanish
     (Ω : Type*) [Field Ω] [Infinite Ω] (ι : Type*) (a g : MvPolynomial ι Ω)
     (ha : a ≠ 0)
@@ -1569,17 +1571,19 @@ theorem perfectBase_fg_assemble
   let g2 := gM.comp estar.symm.toAlgHom
   have : IsDomain (Ebar ⊗[P] L') := hdom
   have hBirr : IrreducibleSpace (PrimeSpectrum (Ebar ⊗[P] L')) := PrimeSpectrum.irreducibleSpace
-  have hgMsurj : Function.Surjective gM :=
-    (toLinearMap_map_id_eq_lTensor (S := Ebar) (A := Ebar) g ▸
-      LinearMap.lTensor_surjective Ebar hsurj :)
+  have hgMeq : gM.toLinearMap = LinearMap.lTensor Ebar g.toLinearMap :=
+    toLinearMap_map_id_eq_lTensor g
+  have hgMsurj : Function.Surjective gM := by
+    change Function.Surjective gM.toLinearMap
+    rw [hgMeq]
+    exact LinearMap.lTensor_surjective Ebar hsurj
   have hg2surj : Function.Surjective g2 := hgMsurj.comp estar.symm.surjective
 
   have : Module.Flat P Ebar := inferInstance
   have hExact : Function.Exact ((LinearMap.ker g.toLinearMap).subtype) g.toLinearMap :=
     LinearMap.exact_subtype_ker_map g.toLinearMap
-  have hExactE := Module.Flat.lTensor_exact Ebar hExact
-  have hgMeq : gM.toLinearMap = LinearMap.lTensor Ebar g.toLinearMap :=
-    toLinearMap_map_id_eq_lTensor g
+  have hExactE := Module.Flat.lTensor_exact (R := P) Ebar
+    (f := (LinearMap.ker g.toLinearMap).subtype) (g := g.toLinearMap) hExact
 
   have hgen : ∀ v,
       IsNilpotent (estar (LinearMap.lTensor Ebar (LinearMap.ker g.toLinearMap).subtype v)) := by
@@ -2376,7 +2380,7 @@ namespace Stacks.Irreducibility.SepClosedField
 
 theorem solution (k R : Type u) [Field k] [IsSepClosed k] [CommRing R] [Algebra k R] :
     Algebra.IsGeometricallyIrreducible k R ↔ IrreducibleSpace (PrimeSpectrum R) :=
-  ((AlgebraicGeometry.geometricallyIrreducible_tfae k R k (AlgebraicClosure k)).out 5 3).trans
+  ((AlgebraicGeometry.geometricallyIrreducible_tfae k R k (AlgebraicClosure k)).out 4 2).trans
     (PrimeSpectrum.homeomorphOfRingEquiv
       (Algebra.TensorProduct.rid k k R).toRingEquiv).irreducibleSpace_iff
 
@@ -2485,7 +2489,7 @@ private theorem geometricallyIrreducible_of_isPrime_nilradical (k K Ω : Type u)
     (h : (nilradical (K ⊗[k] Ω)).IsPrime) :
     GeometricallyIrreducible (Spec.map (ofHom (algebraMap k K))) := by
   refine ((AlgebraicGeometry.geometricallyIrreducible_tfae k K (SeparableClosure k)
-    (AlgebraicClosure k)).out 4 5).mp ?_
+    (AlgebraicClosure k)).out 3 4).mp ?_
   have g : AlgebraicClosure k →ₐ[k] Ω := IsAlgClosed.lift
   rw [PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical]
   exact SeparableCriteria.isPrime_nilradical_of_injective
@@ -3301,7 +3305,7 @@ private theorem isDomain_tensorProduct_of_irreducible_map {k K k' : Type*} [Fiel
 theorem solution (k K : Type u) [Field k] [Field K] [Algebra k K]
     (h : algebraicClosure k K = ⊥) : Algebra.IsGeometricallyIrreducible k K := by
   refine ((AlgebraicGeometry.geometricallyIrreducible_tfae k K (SeparableClosure k)
-    (AlgebraicClosure k)).out 2 5).mp ?_
+    (AlgebraicClosure k)).out 1 4).mp ?_
   intro k' _ _ _ _
   obtain ⟨α, hα⟩ := Field.exists_primitive_element k k'
   have hint : IsIntegral k α := IsIntegral.of_finite k α
@@ -3372,7 +3376,6 @@ private theorem finrank_eq_one_of_irreducibleSpace (k L : Type u) [Field k] [Fie
   simpa using (AlgEquiv.ofBijective (Algebra.ofId (AlgebraicClosure k)
     (AlgebraicClosure k ⊗[k] L)) hb).toLinearEquiv.finrank_eq.symm
 
-@[sga "3 IX 5.4" "partial"]
 private theorem isGeometricallyIrreducible_of_isPurelyInseparable (k L : Type u) [Field k]
     [Field L] [Algebra k L] [IsPurelyInseparable k L] :
     Algebra.IsGeometricallyIrreducible k L := by
@@ -3456,7 +3459,7 @@ private theorem linearCombination_delta_transcendental
   have ht := hind.transcendental_adjoin
     (s := Set.range Sum.inl ∪ {Sum.inr false}) (i := Sum.inr true) (by simp)
   have him : y '' (Set.range Sum.inl ∪ {Sum.inr false}) = Set.range x ∪ {ξ} := by
-    ext z; simp [y]
+    ext z; simp [y, eq_comm]
   rwa [him] at ht
 
 private noncomputable def translatePolynomial
@@ -4046,7 +4049,7 @@ private theorem isGeometricallyIrreducible_adjoin_finset
     apply isGeometricallyIrreducible_adjoin_of_restrictScalars_eq B C (x i) ht hC B' C' <;>
     · rw [IntermediateField.adjoin_adjoin_left]
       congr 1
-      simp [Finset.coe_insert]
+      simp [Finset.coe_insert, Set.image_insert_eq]
 
 private theorem isGeometricallyIrreducible_of_adjoin_eq_top
     (F K E : Type u) [Field F] [Field K] [Field E]

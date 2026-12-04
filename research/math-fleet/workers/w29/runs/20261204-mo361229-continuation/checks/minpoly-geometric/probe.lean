@@ -332,7 +332,7 @@ theorem irreducible_map_equivMvPolynomial_minpoly (Ω : Type*) [Field Ω] [Algeb
       (Algebra.TensorProduct.map q' (AlgHom.id E Ω)).toRingHom
   let e := MvPolynomial.quotientSpanTensorRingEquiv E (Fin 2) Ω R
   have : IsDomain (MvPolynomial (Fin 2) Ω ⧸ Ideal.span {R.map (algebraMap E Ω)}) :=
-    e.symm.injective.isDomain e.symm.toRingHom
+    e.symm.toMulEquiv.isDomain ((MvPolynomial (Fin 2) E ⧸ Ideal.span {R}) ⊗[E] Ω)
   have hprime : (Ideal.span {R.map (algebraMap E Ω)}).IsPrime :=
     (Ideal.Quotient.isDomain_iff_prime _).mp inferInstance
   have hR : R ≠ 0 := by
@@ -406,9 +406,12 @@ theorem isDomain_tensorProduct_algebraicClosure_of_separable_root
     rw [isReduced_congr
       (Algebra.TensorProduct.cancelBaseChange E N L L (AlgebraicClosure E)).symm.toRingEquiv]
     exact Stacks.GeometricallyReduced.SeparableBaseChange.isReduced_tensorProduct_of_isSeparable
-  rw [isDomain_iff_irreducibleSpace_and_isReduced]
-  exact ⟨(Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum_tensorProduct E
-    L).mp hL _, hLR⟩
+  have hbot : (⊥ : Ideal (L ⊗[E] AlgebraicClosure E)).IsPrime := by
+    rw [← nilradical_eq_bot_iff.mpr hLR]
+    exact PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical.mp
+      ((Algebra.isGeometricallyIrreducible_iff_irreducibleSpace_primeSpectrum_tensorProduct E
+        L).mp hL _)
+  exact .of_bot_isPrime _
 
 end Polynomial
 end

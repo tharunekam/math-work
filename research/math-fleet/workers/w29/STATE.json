@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T19:24:48Z",
+  "updated_at": "2026-12-04T19:33:15Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -633,60 +633,76 @@
       },
       "elementary-curves": {
         "status": "REQUESTED_REPAIR",
-        "sha256": "e5a33d67060223dabdb9ebdaa6f4e1dbea3e006cda7292136db99f01bccada67",
+        "sha256": "83a863b5bcfaf5fd49129b763f690156afe17c222f3ab6090753cc31db24c0fa",
         "requested_helpers": [
           "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
           "Polynomial.Bivariate.exists_card_ge_of_monic",
           "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
           "MvPolynomial.exists_monic_normalization"
         ],
-        "previous_failed_run": 47405870467,
-        "diagnosis": "Qualify the antidiagonal API and fix old-toolchain finite-rank instance inference, preserving all theorem statements."
+        "previous_failed_run": 47407501200,
+        "diagnosis": "Fix finite-rank kernel inference with explicit scalar, domain, and codomain; qualify the scalar-power lemma."
       },
       "generic-line-counting": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "bdb4103c7f24140e04d8c9b76e92ee71f2d19dab7dbe6e3338db0582832d2e3b",
         "requested_helpers": [
+          "ProfiniteDomain.PointBounds.relative_error_of_incidence",
           "ProfiniteDomain.PointBounds.sum_card_lineFibers",
-          "ProfiniteDomain.PointBounds.sum_error_le_good_bad",
-          "ProfiniteDomain.PointBounds.relative_error_of_incidence"
+          "ProfiniteDomain.PointBounds.sum_error_le_good_bad"
         ],
         "previous_failed_run": 47404760260,
-        "diagnosis": "Close the inverse with explicit dependent Sigma and subtype extensionality."
+        "diagnosis": "Close the inverse with explicit dependent Sigma and subtype extensionality.",
+        "run": 47407501125,
+        "source_commit": "8062fa26c4779bbf1a7f6da09f2c870ed8a4a988",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 0,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/generic-line-counting/47407501125/summary.json"
       },
       "dedekind-pole": {
-        "status": "REQUESTED_REPAIR",
+        "status": "VERIFIED",
         "sha256": "de3be504b95e0d0d61643d070be848a4fec5730f5006847e62f9970598ff7563",
         "requested_helpers": [
-          "ProfiniteDomain.LogEulerTail.normalized_log_of_real_pole",
+          "ProfiniteDomain.ArithmeticPole.dedekind_log_order_one",
           "ProfiniteDomain.ArithmeticPole.dedekind_real_residue",
-          "ProfiniteDomain.ArithmeticPole.dedekind_log_order_one"
+          "ProfiniteDomain.LogEulerTail.normalized_log_of_real_pole"
         ],
         "previous_failed_run": 47405870383,
-        "diagnosis": "Commute the positive product before applying the pinned positive-factor lemma."
+        "diagnosis": "Commute the positive product before applying the pinned positive-factor lemma.",
+        "run": 47408048175,
+        "source_commit": "4eff9af88f7df48c9f84cb62e13abe9149850986",
+        "compiler_exit": 0,
+        "error_count": 0,
+        "warning_count": 4,
+        "receipt_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/dedekind-pole/47408048175/summary.json"
       },
       "bertini": {
-        "status": "REQUESTED",
-        "sha256": "c7aa20fd5ce6dbdf73e992aeaba5a09f9c469a3e6bf652e956311f7a0672ffdf",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "d3a0272d6e7d2ef7b6ef94c03cb75e6b714986286507ca96d7ff75ec97cd1a0a",
         "requested_helpers": [
           "Algebra.exists_isGeometricallyIrreducible_genericLine",
           "Field.exists_primitive_hypersurface_model",
           "Field.exists_nonempty_algHom_of_hypersurface_model",
           "MvPolynomial.exists_away_irreducible_map"
-        ]
+        ],
+        "previous_failed_run": 47405870640,
+        "diagnosis": "Repair pinned-toolchain tactic indices, parser attributes, explicit linear-map types, and bounded elaboration limits."
       },
       "minpoly-geometric": {
-        "status": "REQUESTED",
-        "sha256": "4abb393f87cb53ef12d1d1e91d02714943b30a2a85f42de86955ae7a6e055b4c",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "6e1af4d49774853767267c96f103158f15975d259d8159a31775a114f36b3cc4",
         "requested_helpers": [
           "Stacks.GeometricallyReduced.SeparableBaseChange.isReduced_tensorProduct_of_isSeparable",
           "Stacks.GeometricallyReduced.TestFields.isReduced_tensorProduct_fractionRing_mvPolynomial",
           "Polynomial.aeval_equivMvPolynomial_eq_zero_iff",
           "Polynomial.irreducible_map_equivMvPolynomial_minpoly",
           "Polynomial.isDomain_tensorProduct_algebraicClosure_of_separable_root"
-        ]
+        ],
+        "previous_failed_run": 47405870660,
+        "diagnosis": "Use the explicit multiplicative equivalence and prove domain from prime nilradical plus reducedness."
       }
     }
   },
-  "next_action": "Read and repair the pinned integer-normalization, elementary-curve, and graph-line incidence compiler runs; assemble general finite-field component counting only after these precise inputs are proved."
+  "next_action": "Finish integer normalization and the checked elementary-curve/geometric inputs; connect the exact incidence and Dedekind logarithmic pole helpers to actual finite-field and arithmetic component counts."
 }

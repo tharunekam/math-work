@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "record_type": "research_port_diagnostic_and_revision",
+  "problem": "mo-361229",
+  "lane": "elementary-curves",
+  "status": "REVISION_3_PREPARED_UNVERIFIED",
+  "exact_target_acceptance": false,
+  "source_origin": {
+    "repository": "AxiomMath/Stacks",
+    "commit": "012108f61d7f92a6ffc35ec3f263b6da5d438125",
+    "license_and_source_manifest_blob": "2749f8da2a1b74c818d2cced15d7a3fefbf485db"
+  },
+  "failed_run": {
+    "run_id": 47407501200,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47407501200",
+    "job_id": 145301857871,
+    "head_commit": "8062fa26c4779bbf1a7f6da09f2c870ed8a4a988",
+    "artifact_id": 15880876308,
+    "artifact_sha256": "18ec5f69be36c1ff9ee4bb5f262ce00a181c1d0a3a7b0fe6bc3e2fecbea49758",
+    "source_sha256": "e5a33d67060223dabdb9ebdaa6f4e1dbea3e006cda7292136db99f01bccada67",
+    "compiler": {
+      "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+      "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    },
+    "invocation": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "512",
+        "--memory",
+        "6g",
+        "--user",
+        "1001:1001",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+        "-v",
+        "/usr:/usr:ro",
+        "-v",
+        "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+        "-v",
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-elementary-curves:/probe:ro",
+        "-v",
+        "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+        "-e",
+        "LANG=C.UTF-8",
+        "-e",
+        "HOME=/tmp",
+        "-e",
+        "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+        "-w",
+        "/home/runner/work/math-work/math-work/formal",
+        "w29-lean-probe-rootfs:local",
+        "lake",
+        "env",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "lean",
+        "-j1",
+        "--json",
+        "/probe/probe.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_seconds": 102.283,
+      "exit_code": 1,
+      "finished_at": "2026-12-04T19:30:07.067676+00:00",
+      "started_at": "2026-12-04T19:28:24.784621+00:00",
+      "timed_out": false
+    },
+    "errors": [
+      {
+        "line": 3193,
+        "column": 49,
+        "text": "Application type mismatch: The argument\n  hfin\nhas type\n  @Module.finrank K (Fin k → ↥M) Field.toSemifield.toDivisionSemiring.toSemiring Pi.addCommMonoid\n      (Pi.Function.module (Fin k) K ↥M) <\n    Module.finrank K ((Fin (aW + 1) × Fin m) × Fin (aV + 1) × Fin m → K)\nbut is expected to have type\n  @Module.finrank ?m.984 ?m.989 DivisionRing.toDivisionSemiring.toSemiring AddCommGroup.toAddCommMonoid ?m.991 <\n    Module.finrank ?m.984 ?m.985\nin the application\n  LinearMap.ker_ne_bot_of_finrank_lt hfin"
+      }
+    ],
+    "warning_count": 27,
+    "axiom_reports": [
+      "'MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
+      "'Polynomial.Bivariate.exists_card_ge_of_monic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'Polynomial.Bivariate.exists_card_le_add_mul_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "'MvPolynomial.exists_monic_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "receipt": {
+    "git_blob": "1b475996a9bc3d471eea0ca0b49b18926e0aff7b",
+    "sha256": "2439405cdf6e12b25e9da0b7178d7b0b1ad9f3a7c1d2e0042320e4a783422969",
+    "bytes": 87001,
+    "log_receipt_end_sha256": "2439405cdf6e12b25e9da0b7178d7b0b1ad9f3a7c1d2e0042320e4a783422969",
+    "sha256_manifest_entries_verified": 36,
+    "mismatches": [],
+    "format": "Exact raw probe-receipt.zip reconstructed in memory from ordered complete authenticated workflow log receipt chunks; ZIP digest matches log end marker."
+  },
+  "changes": [
+    {
+      "before": "  obtain ⟨d, hd, hd0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot\n    (LinearMap.ker_ne_bot_of_finrank_lt (f := L) hfin)",
+      "after": "  have hker : LinearMap.ker L ≠ ⊥ := by\n    apply LinearMap.ker_ne_bot_of_finrank_lt (K := K)\n      (V := ((Fin (aW + 1) × Fin m) × (Fin (aV + 1) × Fin m) → K))\n      (V₂ := Fin k → M) (f := L)\n    exact hfin\n  obtain ⟨d, hd, hd0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker"
+    },
+    {
+      "before": "sum_pow_char_pow, smul_pow, hfr,",
+      "after": "sum_pow_char_pow, _root_.smul_pow, hfr,"
+    },
+    {
+      "before": "Mathematical statements are unchanged. Revision 1 applies the API and scoped-resource repairs\nlisted in its manifest. This remains an unverified Lean 4.33.1 port candidate.",
+      "after": "Mathematical statements are unchanged. Revisions 1–3 apply the API and scoped-elaboration\nrepairs recorded in their manifests. This remains an unverified Lean 4.33.1 port candidate."
+    }
+  ],
+  "repair_rationale": [
+    "The sole compiler error left scalar K and both vector spaces as metavariables in forward application of LinearMap.ker_ne_bot_of_finrank_lt. Introduce a typed kernel-nontriviality goal and pass K, V and V₂ explicitly, using the already proved same hfin inequality. Mathematical statement and dimensional inequality are unchanged.",
+    "The following auxiliary-polynomial simp block used unqualified smul_pow inside Polynomial.Bivariate. The pinned Mathlib/Algebra/Polynomial/Smeval.lean defines Polynomial.smul_pow as a function, shadowing the intended scalar-power lemma under the all-Mathlib canonical import. Qualify _root_.smul_pow to avoid this demonstrated name collision before the now-unblocked proof reaches it.",
+    "Update the provenance comment to identify all three compatibility revisions. No theorem hypotheses/conclusions changed, and no axioms/placeholders were added."
+  ],
+  "candidate": {
+    "bytes": 224780,
+    "sha256": "83a863b5bcfaf5fd49129b763f690156afe17c222f3ab6090753cc31db24c0fa",
+    "git_blob": "17e35e495ea1dd5d7fb5df7c5a06e6d9094b3a5f",
+    "request": {
+      "bytes": 1032,
+      "sha256": "bdb56806109621baab4d2f5866bd3a15894cbfbc687c57523499f8d0d0847585",
+      "git_blob": "5a38fd8e06339ec3b7dec79bfea94eb2bf05afc8"
+    },
+    "imports": [
+      "OMAStatements.S_mo_361229"
+    ],
+    "compiled": false,
+    "axiom_reports_expected": [
+      "MvPolynomial.exists_card_zeroSet_ge_of_absolutelyIrreducible",
+      "Polynomial.Bivariate.exists_card_ge_of_monic",
+      "Polynomial.Bivariate.exists_card_le_add_mul_sqrt",
+      "MvPolynomial.exists_monic_normalization"
+    ],
+    "whole_plane_wrapper_included": false
+  },
+  "integrity_notes": [
+    "All four reports must be standard-axiom-only after compiler exit0. In this failed run, the three point-bound roots include sorryAx due to failed exists_auxiliary elaboration; they are not accepted.",
+    "Monic normalization already reports only propext, Classical.choice, Quot.sound. Source lexical scan has zero sorry/admit/axiom/unsafe/native_decide/sorryAx tokens.",
+    "No refs, commits, registry/intake entries, PRs or external messages were changed by this child. Objects are unreferenced blobs for parent integration."
+  ]
+}
