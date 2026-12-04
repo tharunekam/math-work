@@ -1,0 +1,7 @@
+# Independent compact-cover audit
+
+The checker semantics were reviewed, then the exported Lean tree was independently parsed and replayed using exact integer arithmetic. The replay checks all 63 rows, 50 initial assumptions, 14 binary splits, 13 contradiction leaves and two profile leaves. Every normalization uses a positive scale; every coefficient, constant, context reference and profile capacity agrees with the original JSON. The profiles have exact mass 1/2 and ordered energies 39998/1000000 and 39102/1000000.
+
+The conclusion is conditional on the 16 weak regional inequalities, nonnegative coordinates bounded by 1/5, and total mass 1. This is not the entire A37895 case or the entire low-alpha slice. The original graph binding was already kernel checked in NatLocalBound.lean at e67e134c702ba191947600fc1dc2b7eb6ac3ae14. The compact replacement core was being repaired when this replay was made; the replay is not a new Lean invocation and does not claim completion of the target.
+
+Run `python audit_export.py` in this directory. The script parses Local13.lean independently of the original exporter, checks original-certificate.json and exporter-replay.json, and writes independent-replay.json. Positive/negative assumptions are resolved against the actual prepended context at every branch. Only input/output paths were adjusted from the originally executed script to make this directory self-contained.

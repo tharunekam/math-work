@@ -66,7 +66,6 @@ theorem orderedEnergy_transform (k : Fin 4) (f : V → ℝ) :
     MathFleetCapacityProfiles.orderedEnergy MathFleetVegaStructure.adj
         (fun v => f (transform k v)) =
       MathFleetCapacityProfiles.orderedEnergy MathFleetVegaStructure.adj f := by
-  classical
   unfold MathFleetCapacityProfiles.orderedEnergy
   have inner (x : V) :
       (∑ y : V, if MathFleetVegaStructure.adj x y then
@@ -92,8 +91,8 @@ theorem orderedEnergy_transform (k : Fin 4) (f : V → ℝ) :
       apply Finset.sum_congr rfl
       intro y _
       by_cases hxy : MathFleetVegaStructure.adj (transform k x) y
-      · simp only [equiv_apply, if_pos hxy]
-      · simp only [equiv_apply, if_neg hxy]
+      · simp [equiv_apply, hxy]
+      · simp [equiv_apply, hxy]
 
 theorem fractional_half_transport
     (w f : V → ℝ) (k : Fin 4)
