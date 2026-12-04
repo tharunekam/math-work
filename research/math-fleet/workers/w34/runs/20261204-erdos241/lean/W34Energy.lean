@@ -99,7 +99,7 @@ theorem energy6_zero_decomposition
   rw [energy6_eq_sum_pairs]
   simp only [add_zero]
   rw [← Finset.diag_union_offDiag,
-    Finset.sum_union Finset.disjoint_diag_offDiag, hDiag, hOff]
+    Finset.sum_union (Finset.disjoint_diag_offDiag A), hDiag, hOff]
 
 theorem energy_polynomial (m : ℕ) :
     m * (2 * m ^ 2 - m) + (m * m - m) * (4 * m - 4) + 9 * m ^ 2 =
@@ -107,7 +107,9 @@ theorem energy_polynomial (m : ℕ) :
   cases m with
   | zero => norm_num
   | succ n =>
-    simp only [Nat.succ_eq_add_one]
+    change (n + 1) * (2 * (n + 1) ^ 2 - (n + 1)) +
+      ((n + 1) * (n + 1) - (n + 1)) * (4 * (n + 1) - 4) +
+        9 * (n + 1) ^ 2 = 6 * (n + 1) ^ 3 + 4 * (n + 1)
     have hE4 : 2 * (n + 1) ^ 2 - (n + 1) = 2 * n ^ 2 + 3 * n + 1 := by
       have h : 2 * (n + 1) ^ 2 = (2 * n ^ 2 + 3 * n + 1) + (n + 1) := by ring
       omega
