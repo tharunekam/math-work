@@ -18,7 +18,10 @@
     "TraceCouplingAxiomGuard.lean",
     "PrivateBalanceAxiomGuard.lean",
     "PrivateSwapAxiomGuard.lean",
-    "PrivateLossAxiomGuard.lean"
+    "PrivateLossAxiomGuard.lean",
+    "OrientedBudgetAxiomGuard.lean",
+    "MixedGainCountingAxiomGuard.lean",
+    "LossOrientationCountingAxiomGuard.lean"
   ],
   "compile_modules": [
     "C4IndependentCounting.lean",
@@ -39,7 +42,10 @@
     "C4TraceCoupling.lean",
     "C4PrivateBalance.lean",
     "C4PrivateSwap.lean",
-    "C4PrivateLoss.lean"
+    "C4PrivateLoss.lean",
+    "C4OrientedBudget.lean",
+    "C4MixedGainCounting.lean",
+    "C4LossOrientationCounting.lean"
   ],
   "declarations": [
     "Erdos159Research.cycleFour_contained_of_edges",
@@ -132,7 +138,21 @@
     "Erdos159Research.private_swap_lost_fiber_iff",
     "Erdos159Research.private_swap_loss_iff",
     "Erdos159Research.swapReplacement_not_mem_losses",
-    "Erdos159Research.two_support_excludes_both_losses"
+    "Erdos159Research.two_support_excludes_both_losses",
+    "Erdos159Research.mem_edgeOrientationFinset",
+    "Erdos159Research.edgeOrientationFinset_fiber",
+    "Erdos159Research.edgeOrientationFinset_card",
+    "Erdos159Research.excluded_edges_dart_budget",
+    "Erdos159Research.excluded_edges_ordered_pair_budget",
+    "Erdos159Research.mixed_replacement_card_le_gains",
+    "Erdos159Research.privateSwapGains_sum_le_losses",
+    "Erdos159Research.mixed_replacement_card_le_losses",
+    "Erdos159Research.privateSwapLosses_subset_positive",
+    "Erdos159Research.mem_privateLossOrientations",
+    "Erdos159Research.privateLossOrientations_fiber_card",
+    "Erdos159Research.privateLossOrientations_card",
+    "Erdos159Research.privateLossOrientations_adj",
+    "Erdos159Research.private_loss_oriented_budget"
   ],
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
@@ -271,14 +291,6 @@
       "sha256": "0377075fa3d115a82f117e876d77a20cde0f55c16cb9f933f5980d60f5e8f849"
     },
     {
-      "file": "C4PrivateSwap.lean",
-      "sha256": "c6872132a3480e19a681cfd4debf6e531c4c94bdf99bf83aa2755212a1e5d405"
-    },
-    {
-      "file": "PrivateSwapAxiomGuard.lean",
-      "sha256": "c0a66d2c8eb0dcfe5b096b100d6d136f045b3330d0f7e799f457f1cdc1aab072"
-    },
-    {
       "file": "C4PrivateBalance.lean",
       "sha256": "224af7fdd71d4dde6690c389a1fe9bf3e19dc5767e93c186d3b3c20b8a9da548"
     },
@@ -293,6 +305,38 @@
     {
       "file": "PrivateLossAxiomGuard.lean",
       "sha256": "50b847d05b103eabdaf5c86efae371fa22713a238ef2076cdbbc87837308afe6"
+    },
+    {
+      "file": "C4PrivateSwap.lean",
+      "sha256": "bd4d52624fa50adee0cf49c72e6aad45a829b392d1bb5d2e408fa03cc803eba1"
+    },
+    {
+      "file": "PrivateSwapAxiomGuard.lean",
+      "sha256": "c0a66d2c8eb0dcfe5b096b100d6d136f045b3330d0f7e799f457f1cdc1aab072"
+    },
+    {
+      "file": "C4OrientedBudget.lean",
+      "sha256": "1e8597c2df88f25fff15b2bafd976f080957e83fded8c063b05873115e48e0d5"
+    },
+    {
+      "file": "OrientedBudgetAxiomGuard.lean",
+      "sha256": "20f46198a7a47bf3a9e442ed16953bfd7fbbd7f51979d3630a0aff99f36fdc03"
+    },
+    {
+      "file": "C4MixedGainCounting.lean",
+      "sha256": "5a4bc6794787045c25b0e04abe57710948c036003da2746427468a4f86a71e3e"
+    },
+    {
+      "file": "MixedGainCountingAxiomGuard.lean",
+      "sha256": "fbc8df3d875c018277ae143e1a95bfcdded121d376269482d66e9947ed356343"
+    },
+    {
+      "file": "C4LossOrientationCounting.lean",
+      "sha256": "d80ef6e23f9d9dd2e6829d14a525949c9a08d1c5ee454918eed885b65453b81c"
+    },
+    {
+      "file": "LossOrientationCountingAxiomGuard.lean",
+      "sha256": "6ec2b02efef09a5e5acba392712e75a7afc969e0d60c5b43faae6ce2d21b1c41"
     }
   ]
 }

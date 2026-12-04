@@ -27,17 +27,17 @@ theorem private_swap_isIndepSet [DecidableEq V] {I : Finset V} {v x : V}
     (hI : G.IsIndepSet I) (hx : PrivateNeighbor G I v x) :
     G.IsIndepSet (insert x (I.erase v) : Finset V) := by
   intro a ha b hb hab
-  rcases Finset.mem_insert.mp ha with rfl | ha
-  · rcases Finset.mem_insert.mp hb with rfl | hb
+  rcases Finset.mem_insert.mp ha with rfl | haerase
+  · rcases Finset.mem_insert.mp hb with rfl | hberase
     · exact (hab rfl).elim
     · intro hxb
-      exact (Finset.mem_erase.mp hb).1
-        (hx.2.2 b (Finset.mem_of_mem_erase hb) hxb)
-  · rcases Finset.mem_insert.mp hb with rfl | hb
+      exact (Finset.mem_erase.mp hberase).1
+        (hx.2.2 b (Finset.mem_of_mem_erase hberase) hxb)
+  · rcases Finset.mem_insert.mp hb with rfl | hberase
     · intro hax
-      exact (Finset.mem_erase.mp ha).1
-        (hx.2.2 a (Finset.mem_of_mem_erase ha) hax.symm)
-    · exact hI (Finset.mem_of_mem_erase ha) (Finset.mem_of_mem_erase hb) hab
+      exact (Finset.mem_erase.mp haerase).1
+        (hx.2.2 a (Finset.mem_of_mem_erase haerase) hax.symm)
+    · exact hI (Finset.mem_of_mem_erase haerase) (Finset.mem_of_mem_erase hberase) hab
 
 /-- A private swap has exactly the original cardinality. -/
 theorem private_swap_card [DecidableEq V] {I : Finset V} {v x : V}
