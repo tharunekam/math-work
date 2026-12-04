@@ -1,0 +1,28 @@
+import VegaC27Context
+import CompactAffineLeaf
+namespace W22Vega13.C27.N0
+open QuadraticCertificate FlatCases AffineCodec CompactAffineLeaf
+abbrev f := form t0
+local instance : NeZero t0.length := ⟨by decide +kernel⟩
+def p : Fin 4 → Policy t0.length := ![PolicyRadix.policy f 216 0x101010001010007c6280214be280f8793271ad1c9265aaaf22301b1f21c0682ee1b01b1f2170682ee150c85dc130682ee1001b1f20f0d170331b52113e21f1dd31e13e21a1dd31713e2161dd31527c413039f8a0f02a8be091406f9ba2909f1111dd30d060305f72e01e72d19e40e020701e72b01e72807de1f19e41e07de1619e41421c21218bcb60302110309f11110e10e0402a8be2602a8be2576cc1b76cc156cdb1176cc0f65eb0e0e030003d72d0e822c12aa2b20ac1f6be81b20ac166be815018c94126be80f1203ef2d07c628040347b10df2f4,PolicyRadix.policy f 93 0x1010001000001000107dd2e02ad2d02ad2b46280a8a1f21cc1e0a8a1621cc142bd61221cc0e2115072802030008b32910e60c10e60b0608b3270203072802072d172c072b03f42201821f641b1e16641501821203f40c140304a910e6,PolicyRadix.policy f 114 0x10100010000010528322402de2332220a1b0a1532130a111e0e127d276426040301192e1f2d0687290f2801fa1201c81001fa0e04a60c04a60b0413042801e127040300000428642604028e2c018e2b1fa0220eec1f06a01b08cc1606a01502ac130cc0120db80e1fa00c2b170316fb05bc,PolicyRadix.policy f 77 0x10100000100000101072d02172e072b07281e1f641e1e166414018212640e120306b9260cf20c0cf20b0606b92a0203000d2c112b07281e1f641b1e166415018212640f12072d02031dab0cf2]
+def pts : List (ProductTerm t0.length) := [(83914,7,12),(550,10,11),(4101,10,17),(6340,10,24),(3445,10,40),(92297,11,12),(19191,11,14),(631,11,15),(12315,11,29),(39614,11,32),(24932,11,34),(0x1a4d2,11,36),(943,11,44),(662,11,45),(56635,12,24),(14359,12,25),(2093,12,43),(1028,12,45),(874,12,46),(4861,13,34),(1222,13,36),(483,13,45),(17975,14,14),(1880,14,15),(27823,14,16),(5725,14,27),(12970,14,29),(102,14,32),(36379,14,34),(0x1e920,14,38),(1801,14,40),(905,14,45),(13427,15,16),(991,15,38),(1355,15,40),(487,15,45),(1018,16,20),(5860,16,21),(115,16,24),(3262,16,27),(15789,16,34),(18100,16,36),(0x1b446,16,38),(18271,16,39),(765,16,40),(1985,16,42),(41620,17,41),(302,17,43),(84,17,45),(244,19,45),(526,20,20),(3176,20,27),(9559,20,38),(2422,24,32),(16958,24,34),(42403,24,35),(9418,24,38),(197,25,45),(1581,27,27),(448,27,32),(24883,27,38),(1084,27,40),(44932,29,36),(27948,29,38),(112,29,40),(59,31,45),(45,32,36),(138,32,40),(47,32,45),(0x23460,34,36),(2889,34,40),(0x3ec25,34,41),(1095,34,43),(0x197d0,35,36),(1455,35,43),(0x2ff10,36,41),(1375,36,45),(591,36,46),(0x3eb72,38,38),(8214,38,40),(5,40,40),(5,43,45),(36,44,45)]
+def sqs : List (SquareTerm 13) := [(27785,![0,0,0,0,0,0,0,0,0,1,0,0,-1]),(10593,![0,0,0,0,0,0,1,0,-1,0,0,0,0]),(55,![5,7,0,7,-16,13,14,-16,10,10,-14,5,6]),(23,![18,-30,38,-30,-18,38,34,47,-20,-20,-16,-64,58])]
+def scale : ℕ := 0x10b04677314f10
+def width : ℕ := 90
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem pos : ∀ k, 0 < mix scale (p k) := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem caps : capOK f p = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem bound : boundOK width scale f p pts sqs = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3200000 in
+theorem energy : maskOK graph width scale f p pts sqs = true := by decide +kernel
+theorem conclusion : AffineWireTree.Solves t0 goal := by
+  intro x hx hs hc
+  exact sound graph width scale f p pts sqs pos caps bound energy x hs hx (form_nonneg x hc)
+#print axioms conclusion
+end W22Vega13.C27.N0
