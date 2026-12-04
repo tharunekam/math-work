@@ -232,6 +232,10 @@ The 81-source clean replay of `W19GlobalNecessary` passed from the published Cla
 
 `W19FiniteObstructions.arbitrarily_late` constructs arbitrarily long chains of properly nested independent subsets, of exactly the prescribed ranks, above any chosen physical height in the independent-row normal form. A full independent set is equivalent to an infinite chain by the preceding checked `W19ObstructionChain.obstruction`. Finite initial pieces may live in a single large row. `RESEARCH_CONTINUATION.md` records reproducible entry points for the remaining positive and unrestricted three-summand arguments.
 
+## Two independent checks on the latest proof corpus
+
+At dacc5d967838cabf1570ea26d68a392c2cde5948, Lean jointly imported 253 precompiled helper modules and reported the axiom dependencies of all 1,033 audited declarations; only the three allowed standard axioms occurred. A separate empty-output-directory rebuild compiled all 49 worker sources for the full late-family triangle result with a successful root audit. All its inputs match immutable Git blobs. The worker inventory binds 503 source and audit files. `WORKER_VERIFICATION.md` distinguishes the two methods and the earlier 81-source negative replay. The complete canonical conjecture remains open.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

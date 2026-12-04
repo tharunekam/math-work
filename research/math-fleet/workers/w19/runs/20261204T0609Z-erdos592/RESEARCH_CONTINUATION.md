@@ -4,8 +4,8 @@ The permanent worker claim is IN_PROGRESS. In Target.lean the two original
 research placeholders are still present. The registered theorem has no
 official success receipt, submission, or merge from this worker.
 
-The completed negative classification is in W19FourBlockNegative and
-W19GlobalNecessary. The verification/GLOBAL_NEGATIVE_REPLAY.json receipt
+W19FourBlockNegative excludes the whole four-or-more-summand class.
+W19GlobalNecessary gives a necessary condition for positivity. The verification/GLOBAL_NEGATIVE_REPLAY.json receipt
 records the independent 81-source clean build. FRONTIER_INDEX.md lists
 the exact statements and completed cases.
 
@@ -39,7 +39,7 @@ substantive issue open.
 Use fresh upstream and fleet refs and the published coordination planner.
 The permanent lane is research/math-fleet/w19. A new execution takes the
 live operations lease using its own run identifier and current generation.
-Keep the catalog target, both working hypotheses, and the genuine
-mathematical answer intact. Reuse the pinned toolchain recorded in the
+Preserve the exact registered predicate and its countability condition.
+Resolve the answer with an explicit mathematical classification. Reuse the pinned toolchain recorded in the
 verification receipts. Before a whole-theorem submission, check the clean
 submission branch against the current upstream main with its actual checker.

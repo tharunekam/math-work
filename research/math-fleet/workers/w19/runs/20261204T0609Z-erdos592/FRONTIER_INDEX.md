@@ -42,7 +42,7 @@ over winning adaptive strategies.
 
 ## Remaining mathematical work
 
-1. The first open β is ω³. The open family comprises β=ω^γ with
+1. The first open β is ω³. The three-summand family comprises β=ω^γ with
    γ=ω^a+ω^b+ω^c, a ≥ b ≥ c. The ordered graph itself has type ω^β.
    A result only for a=b=c=0 does not classify the mixed cases.
 2. Prove the one- and two-summand positive theorem for general countable
