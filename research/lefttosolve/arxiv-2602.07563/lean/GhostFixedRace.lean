@@ -135,6 +135,7 @@ theorem race (a : ℝ) (ha : 0 < a) (z : ℂ) (large : (family (k+1) (univ : Set
   have hrp := representation U G r₀ k b p hp hr a ha z large
   have eq := integral_congr_ae (hrp.mono (fun _ h => h.2))
   rw [eq,integral_indicator (winMeasurable U G r₀ k b p hp hr)]
+  unfold winSet
   rw [weighted U G a ha _ (chosenMeasurable U G r₀ k b p hp hr) _
     (factorMeasurable U G r₀ k b p hp hr z)]
   rw [integral_congr_ae (hrp.mono (fun _ h => h.1))]
