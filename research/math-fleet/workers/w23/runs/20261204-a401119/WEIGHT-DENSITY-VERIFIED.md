@@ -1,0 +1,3 @@
+# Binary weights and density under subfield reduction
+
+Run 47326419064 passed all 136 ordinary axiom guards with four clean compilers. In every positive dimension divisible by eight, each admissible exponent has binary weight at least seven. This rules out all weight two through six candidates at once throughout those dimensions. More generally, for every even t≥2 dividing a positive n, (n*a(n))*φ(2^t−1) ≤ (t*a(t))*φ(2^n−1). In particular, the proportion of eligible units can only decrease when passing to an extension. As a(8)=1 and a(12)=3 are also kernel-verified, the density bounds are 1/16 in degrees divisible by 8 and 1/48 in degrees divisible by 12. These are necessary bounds, not an exhaustive list of exponents.
