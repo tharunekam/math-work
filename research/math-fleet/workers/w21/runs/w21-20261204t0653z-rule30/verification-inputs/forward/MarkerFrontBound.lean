@@ -61,6 +61,7 @@ theorem no_long_marker_background_at_seed_front
       omega
     · dsimp [a] at hu
       simp only [mul_add, mul_one] at width hu
+      rw [Nat.cast_add]
       linarith)
   have equality := back j hj (by omega)
   have white : j < -(t : ℤ) := by
