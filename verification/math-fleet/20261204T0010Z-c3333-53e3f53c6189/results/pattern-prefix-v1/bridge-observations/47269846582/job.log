@@ -1,0 +1,802 @@
+﻿2026-12-04T04:53:38.3909719Z Current runner version: '2.338.2'
+2026-12-04T04:53:38.3935621Z ##[group]Runner Image Provisioner
+2026-12-04T04:53:38.3936415Z Hosted Compute Agent
+2026-12-04T04:53:38.3937162Z Version: 20261111.635
+2026-12-04T04:53:38.3937840Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T04:53:38.3938578Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T04:53:38.3939302Z Worker ID: {44c3614d-eed7-482b-ad8b-9abd129130a7}
+2026-12-04T04:53:38.3939996Z Region: us-east-1
+2026-12-04T04:53:38.3940517Z Cloud: AWS
+2026-12-04T04:53:38.3941137Z ##[endgroup]
+2026-12-04T04:53:38.3942639Z ##[group]Operating System
+2026-12-04T04:53:38.3943302Z Ubuntu
+2026-12-04T04:53:38.3943804Z 24.04.5
+2026-12-04T04:53:38.3944566Z LTS
+2026-12-04T04:53:38.3945111Z ##[endgroup]
+2026-12-04T04:53:38.3945664Z ##[group]Runner Image
+2026-12-04T04:53:38.3946274Z Image: ubuntu-24.04
+2026-12-04T04:53:38.3946822Z Version: 20261129.29.1
+2026-12-04T04:53:38.3948140Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T04:53:38.3949712Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T04:53:38.3950695Z ##[endgroup]
+2026-12-04T04:53:38.3951811Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T04:53:38.3954297Z Contents: read
+2026-12-04T04:53:38.3954951Z Metadata: read
+2026-12-04T04:53:38.3955554Z ##[endgroup]
+2026-12-04T04:53:38.3957836Z Secret source: Actions
+2026-12-04T04:53:38.3958769Z Cache mode: write
+2026-12-04T04:53:38.3959464Z Prepare workflow directory
+2026-12-04T04:53:38.4346985Z Prepare all required actions
+2026-12-04T04:53:38.4421593Z Getting action download info
+2026-12-04T04:53:38.6121866Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T04:53:39.7421616Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T04:53:40.0742370Z Complete job name: helpers
+2026-12-04T04:53:40.1453039Z ##[group]Run set -euo pipefail
+2026-12-04T04:53:40.1454374Z [36;1mset -euo pipefail[0m
+2026-12-04T04:53:40.1455307Z [36;1mmkdir -p results[0m
+2026-12-04T04:53:40.1457273Z [36;1mprintf '%s\n' '{"status":"NOT_YET_CHECKED","official_checked":false,"full_root_accepted":false,"publication_ready":false}' > results/initial-status.json[0m
+2026-12-04T04:53:40.6988842Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T04:53:40.6989837Z env:
+2026-12-04T04:53:40.6990300Z   PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:53:40.6990762Z   GIT_OPTIONAL_LOCKS: 0
+2026-12-04T04:53:40.6991069Z   GIT_TERMINAL_PROMPT: 0
+2026-12-04T04:53:40.6991355Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-04T04:53:40.6991660Z ##[endgroup]
+2026-12-04T04:53:40.7280068Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T04:53:40.7280545Z with:
+2026-12-04T04:53:40.7280892Z   ref: 58877c124ac7f988ddb6cdc8f1cef08e582b87f7
+2026-12-04T04:53:40.7281255Z   path: evidence
+2026-12-04T04:53:40.7281551Z   fetch-depth: 1
+2026-12-04T04:53:40.7281843Z   persist-credentials: false
+2026-12-04T04:53:40.7282348Z   sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:53:40.7282827Z   repository: tharunekam/math-work
+2026-12-04T04:53:40.7284970Z   token: ***
+2026-12-04T04:53:40.7285250Z   ssh-strict: true
+2026-12-04T04:53:40.7285531Z   ssh-user: git
+2026-12-04T04:53:40.7285823Z   clean: true
+2026-12-04T04:53:40.7286102Z   sparse-checkout-cone-mode: true
+2026-12-04T04:53:40.7286428Z   fetch-tags: false
+2026-12-04T04:53:40.7286695Z   show-progress: true
+2026-12-04T04:53:40.7286971Z   lfs: false
+2026-12-04T04:53:40.7287237Z   submodules: false
+2026-12-04T04:53:40.7287647Z   set-safe-directory: true
+2026-12-04T04:53:40.7287967Z   allow-unsafe-pr-checkout: false
+2026-12-04T04:53:40.7288248Z env:
+2026-12-04T04:53:40.7288660Z   PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:53:40.7289259Z   GIT_OPTIONAL_LOCKS: 0
+2026-12-04T04:53:40.7289592Z   GIT_TERMINAL_PROMPT: 0
+2026-12-04T04:53:40.7289883Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-04T04:53:40.7290156Z ##[endgroup]
+2026-12-04T04:53:42.8249230Z Syncing repository: tharunekam/math-work
+2026-12-04T04:53:42.8250676Z ##[group]Getting Git version info
+2026-12-04T04:53:42.8251173Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-04T04:53:42.8252037Z [command]/usr/bin/git version
+2026-12-04T04:53:42.9338011Z git version 2.56.1
+2026-12-04T04:53:42.9352616Z ##[endgroup]
+2026-12-04T04:53:42.9365084Z Temporarily overriding HOME='/home/runner/work/_temp/3795541e-b269-415a-906a-b2793b90e513' before making global git config changes
+2026-12-04T04:53:42.9366116Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T04:53:42.9369579Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T04:53:42.9790992Z ##[group]Initializing the repository
+2026-12-04T04:53:42.9796075Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-04T04:53:43.0338085Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T04:53:43.0338875Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T04:53:43.0339528Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T04:53:43.0339950Z hint: call:
+2026-12-04T04:53:43.0340261Z hint:
+2026-12-04T04:53:43.0340624Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T04:53:43.0340964Z hint:
+2026-12-04T04:53:43.0341322Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T04:53:43.0341874Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T04:53:43.0342260Z hint:
+2026-12-04T04:53:43.0342545Z hint: 	git branch -m <name>
+2026-12-04T04:53:43.0342846Z hint:
+2026-12-04T04:53:43.0343222Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T04:53:43.0351171Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-04T04:53:43.0360501Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-04T04:53:43.0410848Z ##[endgroup]
+2026-12-04T04:53:43.0411386Z ##[group]Disabling automatic garbage collection
+2026-12-04T04:53:43.0413183Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T04:53:43.0435738Z ##[endgroup]
+2026-12-04T04:53:43.0436693Z ##[group]Setting up auth
+2026-12-04T04:53:43.0440202Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:53:43.0466580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:53:43.2483703Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:53:43.2508040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:53:43.2659177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:53:43.2681331Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:53:43.2831223Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T04:53:43.2855874Z ##[endgroup]
+2026-12-04T04:53:43.2856377Z ##[group]Fetching the repository
+2026-12-04T04:53:43.2865357Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 58877c124ac7f988ddb6cdc8f1cef08e582b87f7
+2026-12-04T04:53:43.5634264Z From https://github.com/tharunekam/math-work
+2026-12-04T04:53:43.5634823Z  * branch            58877c124ac7f988ddb6cdc8f1cef08e582b87f7 -> FETCH_HEAD
+2026-12-04T04:53:43.5637893Z ##[endgroup]
+2026-12-04T04:53:43.5638464Z ##[group]Determining the checkout info
+2026-12-04T04:53:43.5640290Z ##[endgroup]
+2026-12-04T04:53:43.5640685Z ##[group]Setting up sparse checkout
+2026-12-04T04:53:43.5646662Z [command]/usr/bin/git sparse-checkout set verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:53:43.5718730Z ##[endgroup]
+2026-12-04T04:53:43.5719203Z ##[group]Checking out the ref
+2026-12-04T04:53:43.5721958Z [command]/usr/bin/git checkout --progress --force 58877c124ac7f988ddb6cdc8f1cef08e582b87f7
+2026-12-04T04:53:43.7529162Z Note: switching to '58877c124ac7f988ddb6cdc8f1cef08e582b87f7'.
+2026-12-04T04:53:43.7529455Z 
+2026-12-04T04:53:43.7529660Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T04:53:43.7530067Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T04:53:43.7530489Z state without impacting any branches by switching back to a branch.
+2026-12-04T04:53:43.7530721Z 
+2026-12-04T04:53:43.7530928Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T04:53:43.7531344Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T04:53:43.7531540Z 
+2026-12-04T04:53:43.7531675Z   git switch -c <new-branch-name>
+2026-12-04T04:53:43.7531846Z 
+2026-12-04T04:53:43.7531933Z Or undo this operation with:
+2026-12-04T04:53:43.7532113Z 
+2026-12-04T04:53:43.7532196Z   git switch -
+2026-12-04T04:53:43.7532350Z 
+2026-12-04T04:53:43.7532521Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T04:53:43.7532818Z 
+2026-12-04T04:53:43.7533074Z HEAD is now at 58877c1 Localize the Pattern memory failure with exact independently named prefixes
+2026-12-04T04:53:43.7545688Z ##[endgroup]
+2026-12-04T04:53:43.7576632Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T04:53:43.7595372Z 58877c124ac7f988ddb6cdc8f1cef08e582b87f7
+2026-12-04T04:53:43.7600891Z ##[group]Removing auth
+2026-12-04T04:53:43.7603774Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:53:43.7627625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:53:43.7786821Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:53:43.7809421Z http.https://github.com/.extraheader
+2026-12-04T04:53:43.7814227Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T04:53:43.7835638Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:53:43.7985823Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:53:43.8006856Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:53:43.8154863Z ##[endgroup]
+2026-12-04T04:53:43.8349638Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T04:53:43.8349997Z with:
+2026-12-04T04:53:43.8350277Z   ref: d29d7f9d190fbd19a99c676c38194ee0cb184cfe
+2026-12-04T04:53:43.8350579Z   path: original
+2026-12-04T04:53:43.8350802Z   fetch-depth: 1
+2026-12-04T04:53:43.8351054Z   persist-credentials: false
+2026-12-04T04:53:43.8351478Z   sparse-checkout: research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived
+2026-12-04T04:53:43.8351928Z   repository: tharunekam/math-work
+2026-12-04T04:53:43.8353784Z   token: ***
+2026-12-04T04:53:43.8354496Z   ssh-strict: true
+2026-12-04T04:53:43.8354908Z   ssh-user: git
+2026-12-04T04:53:43.8355133Z   clean: true
+2026-12-04T04:53:43.8355381Z   sparse-checkout-cone-mode: true
+2026-12-04T04:53:43.8355659Z   fetch-tags: false
+2026-12-04T04:53:43.8355913Z   show-progress: true
+2026-12-04T04:53:43.8356147Z   lfs: false
+2026-12-04T04:53:43.8356364Z   submodules: false
+2026-12-04T04:53:43.8356705Z   set-safe-directory: true
+2026-12-04T04:53:43.8356961Z   allow-unsafe-pr-checkout: false
+2026-12-04T04:53:43.8357226Z env:
+2026-12-04T04:53:43.8357591Z   PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:53:43.8357981Z   GIT_OPTIONAL_LOCKS: 0
+2026-12-04T04:53:43.8358259Z   GIT_TERMINAL_PROMPT: 0
+2026-12-04T04:53:43.8358511Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-04T04:53:43.8358800Z ##[endgroup]
+2026-12-04T04:53:43.9007477Z Syncing repository: tharunekam/math-work
+2026-12-04T04:53:43.9011052Z ##[group]Getting Git version info
+2026-12-04T04:53:43.9011665Z Working directory is '/home/runner/work/math-work/math-work/original'
+2026-12-04T04:53:43.9033614Z [command]/usr/bin/git version
+2026-12-04T04:53:43.9060799Z git version 2.56.1
+2026-12-04T04:53:43.9073644Z ##[endgroup]
+2026-12-04T04:53:43.9083673Z Temporarily overriding HOME='/home/runner/work/_temp/cd002ab3-d9e3-45a6-a691-ecace3cfb46d' before making global git config changes
+2026-12-04T04:53:43.9084840Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T04:53:43.9087520Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/original
+2026-12-04T04:53:43.9111368Z ##[group]Initializing the repository
+2026-12-04T04:53:43.9114707Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/original
+2026-12-04T04:53:43.9140797Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T04:53:43.9141544Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T04:53:43.9142132Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T04:53:43.9142688Z hint: call:
+2026-12-04T04:53:43.9142994Z hint:
+2026-12-04T04:53:43.9143345Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T04:53:43.9143736Z hint:
+2026-12-04T04:53:43.9144351Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T04:53:43.9144923Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T04:53:43.9145475Z hint:
+2026-12-04T04:53:43.9145761Z hint: 	git branch -m <name>
+2026-12-04T04:53:43.9146084Z hint:
+2026-12-04T04:53:43.9146539Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T04:53:43.9147161Z Initialized empty Git repository in /home/runner/work/math-work/math-work/original/.git/
+2026-12-04T04:53:43.9150959Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-04T04:53:43.9174273Z ##[endgroup]
+2026-12-04T04:53:43.9174896Z ##[group]Disabling automatic garbage collection
+2026-12-04T04:53:43.9177574Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T04:53:43.9197417Z ##[endgroup]
+2026-12-04T04:53:43.9197795Z ##[group]Setting up auth
+2026-12-04T04:53:43.9201838Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:53:43.9223379Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:53:43.9375473Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:53:43.9396710Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:53:43.9544374Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:53:43.9567201Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:53:43.9717166Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T04:53:43.9745497Z ##[endgroup]
+2026-12-04T04:53:43.9746066Z ##[group]Fetching the repository
+2026-12-04T04:53:43.9752048Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin d29d7f9d190fbd19a99c676c38194ee0cb184cfe
+2026-12-04T04:53:44.1292452Z From https://github.com/tharunekam/math-work
+2026-12-04T04:53:44.1292963Z  * branch            d29d7f9d190fbd19a99c676c38194ee0cb184cfe -> FETCH_HEAD
+2026-12-04T04:53:44.1296190Z ##[endgroup]
+2026-12-04T04:53:44.1296609Z ##[group]Determining the checkout info
+2026-12-04T04:53:44.1298232Z ##[endgroup]
+2026-12-04T04:53:44.1298601Z ##[group]Setting up sparse checkout
+2026-12-04T04:53:44.1302787Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived
+2026-12-04T04:53:44.1329868Z ##[endgroup]
+2026-12-04T04:53:44.1330631Z ##[group]Checking out the ref
+2026-12-04T04:53:44.1341133Z [command]/usr/bin/git checkout --progress --force d29d7f9d190fbd19a99c676c38194ee0cb184cfe
+2026-12-04T04:53:44.2800933Z Note: switching to 'd29d7f9d190fbd19a99c676c38194ee0cb184cfe'.
+2026-12-04T04:53:44.2801544Z 
+2026-12-04T04:53:44.2801855Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T04:53:44.2802357Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T04:53:44.2802891Z state without impacting any branches by switching back to a branch.
+2026-12-04T04:53:44.2803165Z 
+2026-12-04T04:53:44.2803451Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T04:53:44.2803917Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T04:53:44.2804406Z 
+2026-12-04T04:53:44.2804598Z   git switch -c <new-branch-name>
+2026-12-04T04:53:44.2804820Z 
+2026-12-04T04:53:44.2804995Z Or undo this operation with:
+2026-12-04T04:53:44.2805237Z 
+2026-12-04T04:53:44.2805473Z   git switch -
+2026-12-04T04:53:44.2805643Z 
+2026-12-04T04:53:44.2805906Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T04:53:44.2806242Z 
+2026-12-04T04:53:44.2806539Z HEAD is now at d29d7f9 research(w10): verify current MO341854 inputs and preserve repaired PR follow-through
+2026-12-04T04:53:44.2807848Z ##[endgroup]
+2026-12-04T04:53:44.2840561Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T04:53:44.2860418Z d29d7f9d190fbd19a99c676c38194ee0cb184cfe
+2026-12-04T04:53:44.2867041Z ##[group]Removing auth
+2026-12-04T04:53:44.2869566Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:53:44.2890843Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:53:44.3052271Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:53:44.3068206Z http.https://github.com/.extraheader
+2026-12-04T04:53:44.3075088Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T04:53:44.3099494Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:53:44.3250936Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:53:44.3272992Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:53:44.3420946Z ##[endgroup]
+2026-12-04T04:53:44.3565971Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T04:53:44.3566640Z with:
+2026-12-04T04:53:44.3566991Z   repository: lefttosolve2/open-math-agents
+2026-12-04T04:53:44.3567424Z   ref: 45583739b5a48476aafa12295eb4ffdca4394523
+2026-12-04T04:53:44.3567790Z   path: canonical
+2026-12-04T04:53:44.3568159Z   fetch-depth: 1
+2026-12-04T04:53:44.3568499Z   persist-credentials: false
+2026-12-04T04:53:44.3568877Z   sparse-checkout-cone-mode: false
+2026-12-04T04:53:44.3569317Z   sparse-checkout: /tools/
+/data/
+/statements/oeis-a214294.lean
+
+2026-12-04T04:53:44.3572123Z   token: ***
+2026-12-04T04:53:44.3572496Z   ssh-strict: true
+2026-12-04T04:53:44.3572821Z   ssh-user: git
+2026-12-04T04:53:44.3573128Z   clean: true
+2026-12-04T04:53:44.3573398Z   fetch-tags: false
+2026-12-04T04:53:44.3573682Z   show-progress: true
+2026-12-04T04:53:44.3574235Z   lfs: false
+2026-12-04T04:53:44.3574543Z   submodules: false
+2026-12-04T04:53:44.3574909Z   set-safe-directory: true
+2026-12-04T04:53:44.3575345Z   allow-unsafe-pr-checkout: false
+2026-12-04T04:53:44.3576016Z env:
+2026-12-04T04:53:44.3576496Z   PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:53:44.3577165Z   GIT_OPTIONAL_LOCKS: 0
+2026-12-04T04:53:44.3577575Z   GIT_TERMINAL_PROMPT: 0
+2026-12-04T04:53:44.3577905Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-04T04:53:44.3578224Z ##[endgroup]
+2026-12-04T04:53:44.4208497Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-04T04:53:44.4212823Z ##[group]Getting Git version info
+2026-12-04T04:53:44.4213478Z Working directory is '/home/runner/work/math-work/math-work/canonical'
+2026-12-04T04:53:44.4235534Z [command]/usr/bin/git version
+2026-12-04T04:53:44.4262672Z git version 2.56.1
+2026-12-04T04:53:44.4275386Z ##[endgroup]
+2026-12-04T04:53:44.4285108Z Temporarily overriding HOME='/home/runner/work/_temp/771976d5-0866-4e1a-a9f7-6a9ac349360a' before making global git config changes
+2026-12-04T04:53:44.4286010Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T04:53:44.4288773Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/canonical
+2026-12-04T04:53:44.4315166Z ##[group]Initializing the repository
+2026-12-04T04:53:44.4318246Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/canonical
+2026-12-04T04:53:44.4342529Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T04:53:44.4343312Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T04:53:44.4343920Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T04:53:44.4344559Z hint: call:
+2026-12-04T04:53:44.4344841Z hint:
+2026-12-04T04:53:44.4345183Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T04:53:44.4345637Z hint:
+2026-12-04T04:53:44.4345992Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T04:53:44.4346668Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T04:53:44.4347167Z hint:
+2026-12-04T04:53:44.4347466Z hint: 	git branch -m <name>
+2026-12-04T04:53:44.4347804Z hint:
+2026-12-04T04:53:44.4348260Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T04:53:44.4348911Z Initialized empty Git repository in /home/runner/work/math-work/math-work/canonical/.git/
+2026-12-04T04:53:44.4351423Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-04T04:53:44.4373301Z ##[endgroup]
+2026-12-04T04:53:44.4373707Z ##[group]Disabling automatic garbage collection
+2026-12-04T04:53:44.4376168Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T04:53:44.4398024Z ##[endgroup]
+2026-12-04T04:53:44.4398678Z ##[group]Setting up auth
+2026-12-04T04:53:44.4403126Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:53:44.4425783Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:53:44.4577269Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:53:44.4599373Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:53:44.4747131Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:53:44.4769096Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:53:44.4920766Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T04:53:44.4946394Z ##[endgroup]
+2026-12-04T04:53:44.4947060Z ##[group]Fetching the repository
+2026-12-04T04:53:44.4952583Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 45583739b5a48476aafa12295eb4ffdca4394523
+2026-12-04T04:54:13.6808628Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-04T04:54:13.6809563Z  * branch            45583739b5a48476aafa12295eb4ffdca4394523 -> FETCH_HEAD
+2026-12-04T04:54:13.6813134Z ##[endgroup]
+2026-12-04T04:54:13.6813729Z ##[group]Determining the checkout info
+2026-12-04T04:54:13.6815111Z ##[endgroup]
+2026-12-04T04:54:13.6815688Z ##[group]Setting up sparse checkout
+2026-12-04T04:54:13.6821394Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-04T04:54:13.6853959Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-04T04:54:13.6871856Z .git/info/sparse-checkout
+2026-12-04T04:54:13.6876920Z ##[endgroup]
+2026-12-04T04:54:13.6877349Z ##[group]Checking out the ref
+2026-12-04T04:54:13.6880174Z [command]/usr/bin/git checkout --progress --force 45583739b5a48476aafa12295eb4ffdca4394523
+2026-12-04T04:54:22.7082704Z Updating files:   0% (1/103)
+2026-12-04T04:54:22.7089453Z Updating files:   1% (2/103)
+2026-12-04T04:54:22.7555094Z Updating files:   2% (3/103)
+2026-12-04T04:54:22.7703909Z Updating files:   3% (4/103)
+2026-12-04T04:54:22.7720670Z Updating files:   4% (5/103)
+2026-12-04T04:54:22.7722163Z Updating files:   5% (6/103)
+2026-12-04T04:54:22.7722902Z Updating files:   6% (7/103)
+2026-12-04T04:54:22.7724704Z Updating files:   7% (8/103)
+2026-12-04T04:54:22.7736520Z Updating files:   8% (9/103)
+2026-12-04T04:54:22.7736959Z Updating files:   9% (10/103)
+2026-12-04T04:54:22.7746855Z Updating files:  10% (11/103)
+2026-12-04T04:54:22.7748457Z Updating files:  11% (12/103)
+2026-12-04T04:54:22.7749316Z Updating files:  12% (13/103)
+2026-12-04T04:54:22.7750707Z Updating files:  13% (14/103)
+2026-12-04T04:54:22.7752665Z Updating files:  14% (15/103)
+2026-12-04T04:54:22.7786748Z Updating files:  15% (16/103)
+2026-12-04T04:54:22.7788411Z Updating files:  16% (17/103)
+2026-12-04T04:54:22.7795791Z Updating files:  17% (18/103)
+2026-12-04T04:54:22.7894366Z Updating files:  18% (19/103)
+2026-12-04T04:54:22.7894850Z Updating files:  19% (20/103)
+2026-12-04T04:54:22.7898110Z Updating files:  20% (21/103)
+2026-12-04T04:54:22.7905886Z Updating files:  21% (22/103)
+2026-12-04T04:54:22.7907528Z Updating files:  22% (23/103)
+2026-12-04T04:54:22.7908584Z Updating files:  23% (24/103)
+2026-12-04T04:54:22.7908917Z Updating files:  24% (25/103)
+2026-12-04T04:54:22.7909423Z Updating files:  25% (26/103)
+2026-12-04T04:54:22.7912001Z Updating files:  26% (27/103)
+2026-12-04T04:54:22.7912737Z Updating files:  27% (28/103)
+2026-12-04T04:54:22.7913390Z Updating files:  28% (29/103)
+2026-12-04T04:54:22.7914512Z Updating files:  29% (30/103)
+2026-12-04T04:54:22.7915473Z Updating files:  30% (31/103)
+2026-12-04T04:54:22.7917288Z Updating files:  31% (32/103)
+2026-12-04T04:54:22.7917908Z Updating files:  32% (33/103)
+2026-12-04T04:54:22.7919409Z Updating files:  33% (34/103)
+2026-12-04T04:54:22.7921467Z Updating files:  34% (36/103)
+2026-12-04T04:54:22.7921989Z Updating files:  35% (37/103)
+2026-12-04T04:54:22.7922619Z Updating files:  36% (38/103)
+2026-12-04T04:54:22.7923580Z Updating files:  37% (39/103)
+2026-12-04T04:54:22.7924554Z Updating files:  38% (40/103)
+2026-12-04T04:54:22.7924838Z Updating files:  39% (41/103)
+2026-12-04T04:54:22.7925450Z Updating files:  40% (42/103)
+2026-12-04T04:54:22.7925848Z Updating files:  41% (43/103)
+2026-12-04T04:54:22.7926165Z Updating files:  42% (44/103)
+2026-12-04T04:54:22.7927817Z Updating files:  43% (45/103)
+2026-12-04T04:54:22.7929029Z Updating files:  44% (46/103)
+2026-12-04T04:54:22.7929382Z Updating files:  45% (47/103)
+2026-12-04T04:54:22.7929729Z Updating files:  46% (48/103)
+2026-12-04T04:54:22.7930053Z Updating files:  47% (49/103)
+2026-12-04T04:54:22.7930302Z Updating files:  48% (50/103)
+2026-12-04T04:54:22.7930557Z Updating files:  49% (51/103)
+2026-12-04T04:54:22.7930791Z Updating files:  50% (52/103)
+2026-12-04T04:54:22.7932326Z Updating files:  51% (53/103)
+2026-12-04T04:54:22.7932695Z Updating files:  52% (54/103)
+2026-12-04T04:54:22.7932985Z Updating files:  53% (55/103)
+2026-12-04T04:54:22.7933238Z Updating files:  54% (56/103)
+2026-12-04T04:54:22.7935308Z Updating files:  55% (57/103)
+2026-12-04T04:54:22.7935922Z Updating files:  56% (58/103)
+2026-12-04T04:54:22.7936355Z Updating files:  57% (59/103)
+2026-12-04T04:54:22.7936767Z Updating files:  58% (60/103)
+2026-12-04T04:54:22.7939073Z Updating files:  59% (61/103)
+2026-12-04T04:54:22.7939721Z Updating files:  60% (62/103)
+2026-12-04T04:54:22.7940271Z Updating files:  61% (63/103)
+2026-12-04T04:54:22.7940584Z Updating files:  62% (64/103)
+2026-12-04T04:54:22.7941019Z Updating files:  63% (65/103)
+2026-12-04T04:54:22.7941338Z Updating files:  64% (66/103)
+2026-12-04T04:54:22.7941954Z Updating files:  65% (67/103)
+2026-12-04T04:54:22.7942584Z Updating files:  66% (68/103)
+2026-12-04T04:54:22.7942977Z Updating files:  67% (70/103)
+2026-12-04T04:54:22.7943752Z Updating files:  68% (71/103)
+2026-12-04T04:54:22.7947667Z Updating files:  69% (72/103)
+2026-12-04T04:54:22.7948060Z Updating files:  70% (73/103)
+2026-12-04T04:54:22.7948412Z Updating files:  71% (74/103)
+2026-12-04T04:54:22.7949044Z Updating files:  72% (75/103)
+2026-12-04T04:54:22.7949374Z Updating files:  73% (76/103)
+2026-12-04T04:54:22.7949895Z Updating files:  74% (77/103)
+2026-12-04T04:54:22.7950266Z Updating files:  75% (78/103)
+2026-12-04T04:54:22.7950719Z Updating files:  76% (79/103)
+2026-12-04T04:54:22.7951080Z Updating files:  77% (80/103)
+2026-12-04T04:54:22.7951451Z Updating files:  78% (81/103)
+2026-12-04T04:54:22.7951946Z Updating files:  79% (82/103)
+2026-12-04T04:54:22.7952365Z Updating files:  80% (83/103)
+2026-12-04T04:54:22.7952758Z Updating files:  81% (84/103)
+2026-12-04T04:54:22.7953113Z Updating files:  82% (85/103)
+2026-12-04T04:54:22.7953803Z Updating files:  83% (86/103)
+2026-12-04T04:54:22.7955182Z Updating files:  84% (87/103)
+2026-12-04T04:54:22.7956200Z Updating files:  85% (88/103)
+2026-12-04T04:54:22.7956548Z Updating files:  86% (89/103)
+2026-12-04T04:54:22.7961584Z Updating files:  87% (90/103)
+2026-12-04T04:54:22.7962895Z Updating files:  88% (91/103)
+2026-12-04T04:54:22.7963383Z Updating files:  89% (92/103)
+2026-12-04T04:54:22.7963765Z Updating files:  90% (93/103)
+2026-12-04T04:54:22.7966335Z Updating files:  91% (94/103)
+2026-12-04T04:54:22.7967394Z Updating files:  92% (95/103)
+2026-12-04T04:54:22.7969761Z Updating files:  93% (96/103)
+2026-12-04T04:54:22.7971875Z Updating files:  94% (97/103)
+2026-12-04T04:54:22.7972227Z Updating files:  95% (98/103)
+2026-12-04T04:54:22.7972904Z Updating files:  96% (99/103)
+2026-12-04T04:54:22.7973311Z Updating files:  97% (100/103)
+2026-12-04T04:54:22.7974763Z Updating files:  98% (101/103)
+2026-12-04T04:54:22.7975228Z Updating files:  99% (102/103)
+2026-12-04T04:54:22.7975716Z Updating files: 100% (103/103)
+2026-12-04T04:54:22.7976281Z Updating files: 100% (103/103), done.
+2026-12-04T04:54:22.8450397Z Note: switching to '45583739b5a48476aafa12295eb4ffdca4394523'.
+2026-12-04T04:54:22.8450667Z 
+2026-12-04T04:54:22.8450871Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T04:54:22.8451565Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T04:54:22.8452197Z state without impacting any branches by switching back to a branch.
+2026-12-04T04:54:22.8452430Z 
+2026-12-04T04:54:22.8452646Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T04:54:22.8453110Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T04:54:22.8453302Z 
+2026-12-04T04:54:22.8453464Z   git switch -c <new-branch-name>
+2026-12-04T04:54:22.8453642Z 
+2026-12-04T04:54:22.8453819Z Or undo this operation with:
+2026-12-04T04:54:22.8453950Z 
+2026-12-04T04:54:22.8454198Z   git switch -
+2026-12-04T04:54:22.8454347Z 
+2026-12-04T04:54:22.8454510Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T04:54:22.8454794Z 
+2026-12-04T04:54:22.8455035Z HEAD is now at 4558373 Andrica.andrica_conjecture.ferreira_large_n.R1.H1.R1.H1.R1 (#144701)
+2026-12-04T04:54:22.8469503Z ##[endgroup]
+2026-12-04T04:54:22.8509677Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T04:54:22.8527766Z 45583739b5a48476aafa12295eb4ffdca4394523
+2026-12-04T04:54:22.8536543Z ##[group]Removing auth
+2026-12-04T04:54:22.8540471Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:54:22.8562364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:54:22.8800399Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:54:22.8816357Z http.https://github.com/.extraheader
+2026-12-04T04:54:22.8821744Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T04:54:22.8844802Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:54:22.9074978Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:54:22.9097370Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:54:22.9322581Z ##[endgroup]
+2026-12-04T04:54:22.9452854Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T04:54:22.9453184Z with:
+2026-12-04T04:54:22.9453470Z   repository: google-deepmind/formal-conjectures
+2026-12-04T04:54:22.9453756Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T04:54:22.9454236Z   path: formal
+2026-12-04T04:54:22.9454462Z   fetch-depth: 1
+2026-12-04T04:54:22.9454701Z   persist-credentials: false
+2026-12-04T04:54:22.9456446Z   token: ***
+2026-12-04T04:54:22.9456747Z   ssh-strict: true
+2026-12-04T04:54:22.9457025Z   ssh-user: git
+2026-12-04T04:54:22.9457243Z   clean: true
+2026-12-04T04:54:22.9457489Z   sparse-checkout-cone-mode: true
+2026-12-04T04:54:22.9457766Z   fetch-tags: false
+2026-12-04T04:54:22.9457995Z   show-progress: true
+2026-12-04T04:54:22.9458249Z   lfs: false
+2026-12-04T04:54:22.9458461Z   submodules: false
+2026-12-04T04:54:22.9458683Z   set-safe-directory: true
+2026-12-04T04:54:22.9458967Z   allow-unsafe-pr-checkout: false
+2026-12-04T04:54:22.9459256Z env:
+2026-12-04T04:54:22.9459703Z   PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:54:22.9460136Z   GIT_OPTIONAL_LOCKS: 0
+2026-12-04T04:54:22.9460386Z   GIT_TERMINAL_PROMPT: 0
+2026-12-04T04:54:22.9460635Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-04T04:54:22.9460879Z ##[endgroup]
+2026-12-04T04:54:23.0078545Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-04T04:54:23.0079369Z ##[group]Getting Git version info
+2026-12-04T04:54:23.0079842Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-04T04:54:23.0093304Z [command]/usr/bin/git version
+2026-12-04T04:54:23.0121091Z git version 2.56.1
+2026-12-04T04:54:23.0133306Z ##[endgroup]
+2026-12-04T04:54:23.0143047Z Temporarily overriding HOME='/home/runner/work/_temp/b9e738b0-6d8f-4050-b2ac-1884fcf213d8' before making global git config changes
+2026-12-04T04:54:23.0144252Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T04:54:23.0147226Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T04:54:23.0171137Z ##[group]Initializing the repository
+2026-12-04T04:54:23.0174427Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-04T04:54:23.0201799Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T04:54:23.0202354Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T04:54:23.0203200Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T04:54:23.0203582Z hint: call:
+2026-12-04T04:54:23.0203778Z hint:
+2026-12-04T04:54:23.0204272Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T04:54:23.0204568Z hint:
+2026-12-04T04:54:23.0204893Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T04:54:23.0205321Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T04:54:23.0205650Z hint:
+2026-12-04T04:54:23.0205881Z hint: 	git branch -m <name>
+2026-12-04T04:54:23.0206118Z hint:
+2026-12-04T04:54:23.0206403Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T04:54:23.0208036Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-04T04:54:23.0209108Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-04T04:54:23.0231949Z ##[endgroup]
+2026-12-04T04:54:23.0232511Z ##[group]Disabling automatic garbage collection
+2026-12-04T04:54:23.0234444Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T04:54:23.0253904Z ##[endgroup]
+2026-12-04T04:54:23.0254615Z ##[group]Setting up auth
+2026-12-04T04:54:23.0259367Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:54:23.0280676Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:54:23.0436653Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:54:23.0458764Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:54:23.0610253Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:54:23.0632182Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:54:23.0782560Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T04:54:23.0814234Z ##[endgroup]
+2026-12-04T04:54:23.0818053Z ##[group]Fetching the repository
+2026-12-04T04:54:23.0818778Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T04:54:23.3050999Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-04T04:54:23.3051861Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-04T04:54:23.3055264Z ##[endgroup]
+2026-12-04T04:54:23.3055927Z ##[group]Determining the checkout info
+2026-12-04T04:54:23.3057338Z ##[endgroup]
+2026-12-04T04:54:23.3061762Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T04:54:23.3128273Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T04:54:23.3148003Z ##[group]Checking out the ref
+2026-12-04T04:54:23.3151411Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T04:54:23.3971410Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-04T04:54:23.3971897Z 
+2026-12-04T04:54:23.3972112Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T04:54:23.3972557Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T04:54:23.3972967Z state without impacting any branches by switching back to a branch.
+2026-12-04T04:54:23.3973181Z 
+2026-12-04T04:54:23.3973390Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T04:54:23.3973776Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T04:54:23.3974144Z 
+2026-12-04T04:54:23.3974274Z   git switch -c <new-branch-name>
+2026-12-04T04:54:23.3974450Z 
+2026-12-04T04:54:23.3974577Z Or undo this operation with:
+2026-12-04T04:54:23.3974728Z 
+2026-12-04T04:54:23.3974861Z   git switch -
+2026-12-04T04:54:23.3975028Z 
+2026-12-04T04:54:23.3975242Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T04:54:23.3975467Z 
+2026-12-04T04:54:23.3975836Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-04T04:54:23.3977013Z ##[endgroup]
+2026-12-04T04:54:23.4015217Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T04:54:23.4033374Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T04:54:23.4040167Z ##[group]Removing auth
+2026-12-04T04:54:23.4043017Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:54:23.4063519Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:54:23.4217572Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:54:23.4233725Z http.https://github.com/.extraheader
+2026-12-04T04:54:23.4237491Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T04:54:23.4259693Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:54:23.4406580Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:54:23.4427805Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:54:23.4570875Z ##[endgroup]
+2026-12-04T04:54:23.4653455Z ##[group]Run set -euo pipefail
+2026-12-04T04:54:23.4653792Z [36;1mset -euo pipefail[0m
+2026-12-04T04:54:23.4654792Z [36;1mtimeout --signal=TERM --kill-after=20 3360 bash "evidence/$PACKET/run_hosted.sh"[0m
+2026-12-04T04:54:23.4694785Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T04:54:23.4695096Z env:
+2026-12-04T04:54:23.4695452Z   PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:54:23.4695898Z   GIT_OPTIONAL_LOCKS: 0
+2026-12-04T04:54:23.4696149Z   GIT_TERMINAL_PROMPT: 0
+2026-12-04T04:54:23.4696405Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-04T04:54:23.4696775Z ##[endgroup]
+2026-12-04T04:54:32.2191634Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T04:54:32.2220089Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T04:54:32.2229764Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T04:56:27.7739860Z ##[group]Run set -uo pipefail
+2026-12-04T04:56:27.7740384Z [36;1mset -uo pipefail[0m
+2026-12-04T04:56:27.7740681Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-04T04:56:27.7741047Z [36;1mimport base64[0m
+2026-12-04T04:56:27.7741318Z [36;1mimport hashlib[0m
+2026-12-04T04:56:27.7741544Z [36;1mimport json[0m
+2026-12-04T04:56:27.7741766Z [36;1mimport os[0m
+2026-12-04T04:56:27.7742031Z [36;1mfrom pathlib import Path[0m
+2026-12-04T04:56:27.7742279Z [36;1mimport subprocess[0m
+2026-12-04T04:56:27.7742545Z [36;1mimport sys[0m
+2026-12-04T04:56:27.7742756Z [36;1m[0m
+2026-12-04T04:56:27.7743069Z [36;1m# The receipt process is allowed to return nonzero. Its actual output[0m
+2026-12-04T04:56:27.7743481Z [36;1m# is emitted before this finalizer preserves the failure status.[0m
+2026-12-04T04:56:27.7743811Z [36;1mMAX_RECEIPT_BYTES = 512 * 1024[0m
+2026-12-04T04:56:27.7744355Z [36;1mresults = Path("results")[0m
+2026-12-04T04:56:27.7744729Z [36;1mresults.mkdir(parents=True, exist_ok=True)[0m
+2026-12-04T04:56:27.7745077Z [36;1mreceipt = results / "research-helper-receipt.json"[0m
+2026-12-04T04:56:27.7745465Z [36;1mpacket = Path("evidence") / os.environ.get("PACKET", "")[0m
+2026-12-04T04:56:27.7745808Z [36;1mdriver = packet / "run_hosted.py"[0m
+2026-12-04T04:56:27.7746069Z [36;1m[0m
+2026-12-04T04:56:27.7746288Z [36;1mdef saved_exit(name, default):[0m
+2026-12-04T04:56:27.7746545Z [36;1m    try:[0m
+2026-12-04T04:56:27.7746805Z [36;1m        value = int((results / name).read_text().strip())[0m
+2026-12-04T04:56:27.7747121Z [36;1m        return value if 0 <= value <= 255 else 125[0m
+2026-12-04T04:56:27.7747460Z [36;1m    except (OSError, ValueError):[0m
+2026-12-04T04:56:27.7747756Z [36;1m        return default[0m
+2026-12-04T04:56:27.7748001Z [36;1m[0m
+2026-12-04T04:56:27.7748232Z [36;1mhelper_rc = saved_exit("helper.exit", 125)[0m
+2026-12-04T04:56:27.7748556Z [36;1mexecution_rc = saved_exit("execution.exit", None)[0m
+2026-12-04T04:56:27.7748878Z [36;1mreceipt_rc = 125[0m
+2026-12-04T04:56:27.7749118Z [36;1mfallback_used = False[0m
+2026-12-04T04:56:27.7749351Z [36;1m[0m
+2026-12-04T04:56:27.7749582Z [36;1mdef false_receipt(status, **details):[0m
+2026-12-04T04:56:27.7749920Z [36;1m    value = {"kind": "independent_conditional_helpers",[0m
+2026-12-04T04:56:27.7750279Z [36;1m             "target": "oeis-a214294", "status": status,[0m
+2026-12-04T04:56:27.7750633Z [36;1m             "research_helpers_only": True, "helper_check_passed": False,[0m
+2026-12-04T04:56:27.7751025Z [36;1m             "kernel_compile_success": False, "official_checked": False,[0m
+2026-12-04T04:56:27.7751456Z [36;1m             "full_root_accepted": False, "publication_ready": False,[0m
+2026-12-04T04:56:27.7751813Z [36;1m             "console_receipt_fallback": True,[0m
+2026-12-04T04:56:27.7752436Z [36;1m             "helper_exit_code": helper_rc,[0m
+2026-12-04T04:56:27.7752759Z [36;1m             "execution_exit_code": execution_rc,[0m
+2026-12-04T04:56:27.7753073Z [36;1m             "receipt_command_exit_code": receipt_rc}[0m
+2026-12-04T04:56:27.7753378Z [36;1m    value.update(details)[0m
+2026-12-04T04:56:27.7753746Z [36;1m    receipt.write_bytes((json.dumps(value, indent=2) + "\n").encode("utf-8"))[0m
+2026-12-04T04:56:27.7754269Z [36;1m[0m
+2026-12-04T04:56:27.7754548Z [36;1m# A prior shell receipt remains in the artifact but must not be[0m
+2026-12-04T04:56:27.7754914Z [36;1m# mistaken for a freshly completed finalizer invocation.[0m
+2026-12-04T04:56:27.7755260Z [36;1mif receipt.exists():[0m
+2026-12-04T04:56:27.7755663Z [36;1m    receipt.replace(results / "research-helper-receipt.before-finalizer.json")[0m
+2026-12-04T04:56:27.7756042Z [36;1mif driver.is_file():[0m
+2026-12-04T04:56:27.7756340Z [36;1m    command = ["timeout", "--signal=TERM", "--kill-after=5", "45",[0m
+2026-12-04T04:56:27.7756715Z [36;1m               "python3", "-I", str(driver), "receipt", "--packet", str(packet),[0m
+2026-12-04T04:56:27.7757259Z [36;1m               "--results", str(results), "--exit-code", str(helper_rc)][0m
+2026-12-04T04:56:27.7757682Z [36;1m    with (results / "final-receipt.stdout.log").open("wb") as stdout, \[0m
+2026-12-04T04:56:27.7758125Z [36;1m         (results / "final-receipt.stderr.log").open("wb") as stderr:[0m
+2026-12-04T04:56:27.7758518Z [36;1m        try:[0m
+2026-12-04T04:56:27.7758815Z [36;1m            receipt_rc = subprocess.run(command, stdout=stdout, stderr=stderr,[0m
+2026-12-04T04:56:27.7759222Z [36;1m                                        check=False).returncode[0m
+2026-12-04T04:56:27.7759522Z [36;1m        except OSError:[0m
+2026-12-04T04:56:27.7759832Z [36;1m            stderr.write(b"Receipt command could not be launched.\n")[0m
+2026-12-04T04:56:27.7760171Z [36;1m            receipt_rc = 125[0m
+2026-12-04T04:56:27.7760417Z [36;1melse:[0m
+2026-12-04T04:56:27.7760688Z [36;1m    receipt_rc = 1[0m
+2026-12-04T04:56:27.7760959Z [36;1m    false_receipt("CHECKOUT_OR_SETUP_FAILED")[0m
+2026-12-04T04:56:27.7761247Z [36;1m    fallback_used = True[0m
+2026-12-04T04:56:27.7761518Z [36;1mif not receipt.is_file():[0m
+2026-12-04T04:56:27.7761805Z [36;1m    false_receipt("RECEIPT_GENERATION_FAILED")[0m
+2026-12-04T04:56:27.7762163Z [36;1m    fallback_used = True[0m
+2026-12-04T04:56:27.7762395Z [36;1m[0m
+2026-12-04T04:56:27.7762607Z [36;1mwith receipt.open("rb") as stream:[0m
+2026-12-04T04:56:27.7762955Z [36;1m    payload = stream.read(MAX_RECEIPT_BYTES + 1)[0m
+2026-12-04T04:56:27.7763262Z [36;1mif len(payload) > MAX_RECEIPT_BYTES:[0m
+2026-12-04T04:56:27.7763631Z [36;1m    original = results / "research-helper-receipt.oversized.json"[0m
+2026-12-04T04:56:27.7763976Z [36;1m    receipt.replace(original)[0m
+2026-12-04T04:56:27.7764449Z [36;1m    # Keep finalization bounded: preserve an oversized artifact[0m
+2026-12-04T04:56:27.7764856Z [36;1m    # without scanning or hashing its potentially large contents.[0m
+2026-12-04T04:56:27.7765199Z [36;1m    original_bytes = original.stat().st_size[0m
+2026-12-04T04:56:27.7765579Z [36;1m    false_receipt("RECEIPT_EMISSION_LIMIT_EXCEEDED",[0m
+2026-12-04T04:56:27.7765913Z [36;1m                  original_receipt_artifact=original.name,[0m
+2026-12-04T04:56:27.7766224Z [36;1m                  original_receipt_sha256=None,[0m
+2026-12-04T04:56:27.7766560Z [36;1m                  original_receipt_hash_not_computed=True,[0m
+2026-12-04T04:56:27.7766885Z [36;1m                  original_receipt_bytes=original_bytes,[0m
+2026-12-04T04:56:27.7767220Z [36;1m                  emission_limit_bytes=MAX_RECEIPT_BYTES)[0m
+2026-12-04T04:56:27.7767518Z [36;1m    fallback_used = True[0m
+2026-12-04T04:56:27.7767797Z [36;1m    payload = receipt.read_bytes()[0m
+2026-12-04T04:56:27.7768079Z [36;1mtry:[0m
+2026-12-04T04:56:27.7768305Z [36;1m    parsed = json.loads(payload)[0m
+2026-12-04T04:56:27.7768599Z [36;1m    if not isinstance(parsed, dict):[0m
+2026-12-04T04:56:27.7768918Z [36;1m        raise ValueError("Receipt must be a JSON object")[0m
+2026-12-04T04:56:27.7769293Z [36;1mexcept (UnicodeDecodeError, json.JSONDecodeError, ValueError):[0m
+2026-12-04T04:56:27.7769701Z [36;1m    original = results / "research-helper-receipt.invalid.json"[0m
+2026-12-04T04:56:27.7770038Z [36;1m    receipt.replace(original)[0m
+2026-12-04T04:56:27.7770364Z [36;1m    false_receipt("RECEIPT_JSON_INVALID",[0m
+2026-12-04T04:56:27.7770682Z [36;1m                  original_receipt_artifact=original.name,[0m
+2026-12-04T04:56:27.7771052Z [36;1m                  original_receipt_sha256=hashlib.sha256(payload).hexdigest(),[0m
+2026-12-04T04:56:27.7771429Z [36;1m                  original_receipt_bytes=len(payload))[0m
+2026-12-04T04:56:27.7771718Z [36;1m    fallback_used = True[0m
+2026-12-04T04:56:27.7771987Z [36;1m    payload = receipt.read_bytes()[0m
+2026-12-04T04:56:27.7772263Z [36;1m[0m
+2026-12-04T04:56:27.7772588Z [36;1massert payload == receipt.read_bytes() and len(payload) <= MAX_RECEIPT_BYTES[0m
+2026-12-04T04:56:27.7772956Z [36;1mparsed = json.loads(payload)[0m
+2026-12-04T04:56:27.7773425Z [36;1mprint("HELPER_RECEIPT_SHA256=" + hashlib.sha256(payload).hexdigest(), flush=True)[0m
+2026-12-04T04:56:27.7773848Z [36;1mprint("HELPER_RECEIPT_BYTES=" + str(len(payload)), flush=True)[0m
+2026-12-04T04:56:27.7774540Z [36;1mprint("HELPER_RECEIPT_BASE64=" + base64.b64encode(payload).decode("ascii"), flush=True)[0m
+2026-12-04T04:56:27.7774928Z [36;1mif execution_rc not in (None, 0):[0m
+2026-12-04T04:56:27.7775197Z [36;1m    final_rc = execution_rc[0m
+2026-12-04T04:56:27.7775507Z [36;1melif helper_rc != 0:[0m
+2026-12-04T04:56:27.7775737Z [36;1m    final_rc = helper_rc[0m
+2026-12-04T04:56:27.7776012Z [36;1melif receipt_rc != 0:[0m
+2026-12-04T04:56:27.7776317Z [36;1m    final_rc = receipt_rc if receipt_rc > 0 else 128 - receipt_rc[0m
+2026-12-04T04:56:27.7776637Z [36;1melif fallback_used:[0m
+2026-12-04T04:56:27.7776984Z [36;1m    final_rc = 1[0m
+2026-12-04T04:56:27.7777278Z [36;1melif parsed.get("helper_check_passed") is not True:[0m
+2026-12-04T04:56:27.7777599Z [36;1m    final_rc = 1[0m
+2026-12-04T04:56:27.7777853Z [36;1melif execution_rc is None:[0m
+2026-12-04T04:56:27.7778147Z [36;1m    final_rc = 125[0m
+2026-12-04T04:56:27.7778407Z [36;1melse:[0m
+2026-12-04T04:56:27.7778630Z [36;1m    final_rc = 0[0m
+2026-12-04T04:56:27.7778949Z [36;1mprint("HELPER_FINALIZER_EXIT=" + str(final_rc), flush=True)[0m
+2026-12-04T04:56:27.7779268Z [36;1msys.exit(final_rc)[0m
+2026-12-04T04:56:27.7779500Z [36;1mPY[0m
+2026-12-04T04:56:27.7856361Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T04:56:27.7856819Z env:
+2026-12-04T04:56:27.7857230Z   PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:56:27.7857696Z   GIT_OPTIONAL_LOCKS: 0
+2026-12-04T04:56:27.7857960Z   GIT_TERMINAL_PROMPT: 0
+2026-12-04T04:56:27.7858214Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-04T04:56:27.7858478Z ##[endgroup]
+2026-12-04T04:56:27.8842803Z HELPER_RECEIPT_SHA256=c39f87a19ca1893f76789a2fc5d1d8597dacb1377cd4b8ae4204a0e6590738c7
+2026-12-04T04:56:27.8844245Z HELPER_RECEIPT_BYTES=22908
+2026-12-04T04:56:28.4529886Z HELPER_RECEIPT_BASE64=ewogICJraW5kIjogImluZGVwZW5kZW50X2NvbmRpdGlvbmFsX2hlbHBlcnMiLAogICJjcmVhdGVkX3V0YyI6ICIyMDI2LTEyLTA0VDA0OjU2OjI3Ljg3NzkxMSswMDowMCIsCiAgInRhcmdldCI6ICJvZWlzLWEyMTQyOTQiLAogICJyZXNlYXJjaF9oZWxwZXJzX29ubHkiOiB0cnVlLAogICJvZmZpY2lhbF9jaGVja2VkIjogZmFsc2UsCiAgIm9mZmljaWFsX3Rvb2xzX2NoZWNrX3NoX3J1biI6IGZhbHNlLAogICJmdWxsX3Jvb3RfYWNjZXB0ZWQiOiBmYWxzZSwKICAicHVibGljYXRpb25fcmVhZHkiOiBmYWxzZSwKICAicGFja2V0X2tpbmQiOiAiaG9zdGVkX3BhdHRlcm5fcHJlZml4X2RpYWdub3N0aWNzIiwKICAicGFja2V0X3JldmlzaW9uIjogMSwKICAibW9kdWxlX2NvdW50IjogNCwKICAidGhlb3JlbV9jb3VudCI6IDY1LAogICJuZXdfdGhlb3JlbV9jb3VudCI6IDUsCiAgImRlcGVuZGVuY3lfdGhlb3JlbV9jb3VudCI6IDYwLAogICJrZXJuZWxfY29tcGlsZV9zdWNjZXNzIjogdHJ1ZSwKICAiYXhpb21zX2FsbG93ZWQiOiB0cnVlLAogICJwaW5uZWRfaW5wdXRzX3ZlcmlmaWVkIjogdHJ1ZSwKICAiaGVscGVyX2NoZWNrX3Bhc3NlZCI6IHRydWUsCiAgImV4aXRfY29kZSI6IDAsCiAgInBpbnMiOiB7CiAgICAiY2Fub25pY2FsX2NvbW1pdCI6ICI0NTU4MzczOWI1YTQ4NDc2YWFmYTEyMjk1ZWI0ZmZkY2E0Mzk0NTIzIiwKICAgICJmb3JtYWxfY29tbWl0IjogIjkwOTdlMmY5MGU2NmQyZjYyNDQyMDljYjFjMDdmNzEyMGQxN2VjNTMiLAogICAgIm1hdGhsaWJfY29tbWl0IjogIjBkZjQ0NGEzNjBlYWE2MGFiOGMxMWRjYTUxYTg2YWY2OTI5NTU0NzQiLAogICAgIm1hbmlmZXN0X3NoYTI1NiI6ICJjOGZmYzBkNTlmNDkyMDA3MTYyZmU1NGM2ODM5NmU0YjlmMmYzMDVmY2Y2OTIxMGE3ZmJhZjBiMThmY2Q4Y2Q5IiwKICAgICJsZWFuX3Rvb2xjaGFpbiI6ICJsZWFucHJvdmVyL2xlYW40OnY0LjMzLjEiLAogICAgImxlYW5fY29tbWl0IjogIjgxOTgxNmIyZTBhM2JmNDA1YWY0NWFlNWM3YWYyNDkxZDhmNWJlZTYiLAogICAgInN0YXRlbWVudF9ibG9iIjogIjhlNmY0N2RiMjVkY2UxMTFiMzRhNjdjNWU1YzBjN2U0NzQyMDJkMzciLAogICAgInN0YXRlbWVudF9zaGEyNTYiOiAiMjViZmJhYWJkNjIyZmNhNTRiMzViNzFhMTczMTFiODFhOGM1OWNlMjFkYjllOGRjMTIyM2IwM2VjZDhjOTlmNSIsCiAgICAic291cmNlX2NvbW1pdCI6ICJkMjlkN2Y5ZDE5MGZiZDE5YTk5YzY3NmMzODE5NGVlMGNiMTg0Y2ZlIiwKICAgICJ0b29sc190cmVlIjogImJkMzFhZTczODQ2NDg2MWRlZWEwODEyNTZjNjIxNzdjM2Q5MDIyM2MiLAogICAgImRhdGFfdHJlZSI6ICJhZWMwN2ExNTNkYzNjYWQ2NGJkZGFjNjBiNjRhZjU3YTNmYjc5YWZmIiwKICAgICJsZWFuX2FyY2hpdmVfc2hhMjU2IjogIjg5MGFmZDE4NTM3MGY4NTY2NjAyNWI4ODM5MTRhYjRmNGIzMzkxMzZmOGM5NjE2N2I2OWNmYjYyYWVjYWYyMzUiCiAgfSwKICAiYXhpb21zIjogewogICAgIlBhY2tpbmczNS5tZW1fYm9hcmQiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1Lm1lbV9zaGFwZSI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUudkNlbGxzX2NhcmQiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LmNvdmVyZWRfc3Vic2V0IjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5jb3Zlcl9jYXJkIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5hcmVhIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5wYWNraW5nX3N1YnNldCI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuZXhhY3RfZmlmdGVlbl9zdWJwYWNraW5nIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5hbmNob3Jfb3JpZW50X2luamVjdGl2ZSI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuc2xvdF9pbmoiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LnNsb3RfbGVnYWwiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LnNoYXBlX3JlcHJlc2VudGFibGUiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LnNlbGVjdF9jb21wYXRpYmxlIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5wcm9qZWN0aW9uX2NvdmVycyI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUucHJvamVjdGlvbl9ob2xlcyI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUudXBwZXJfb2ZfZmluaXRlX2JvdW5kIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5kaXNwcm9vZl9vZl9maW5pdGVfYm91bmQiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LmRpc3Byb29mX29mX2V4YWN0X2hvbGVfcmVmdXRhdGlvbiI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuY29kZV9wb2ludCI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LnBvaW50X2luc2lkZSI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUucG9pbnRDb2RlX2luaiI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuZW5jb2RlZEhvbGVzX2NhcmQiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1Lm1lbV9lbmNvZGVkSG9sZXMiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcudHJhbnNwb3NlQ2VsbF9pbnZvbHV0aXZlIjogW10sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcuZmxpcFJvd19pbnZvbHV0aXZlIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5mbGlwUm93X2luc2lkZSI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yZWZsZWN0Q2VsbF9pbnZvbHV0aXZlIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5jZWxsX2luamVjdGl2ZSI6IFtdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3Lm1lbV9tYXBUaWxlX2lmZiI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5tYXBUaWxlX3R3aWNlIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3Lm1hcFRpbGVfaW5qZWN0aXZlIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3Lm1hcFRpbGVfY2FyZCI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5tYXBGYW1pbHlfY2FyZCI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5tYXBUaWxlX2Rpc2pvaW50X2lmZiI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy50cmFuc3Bvc2VfbWVtX2JvYXJkIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3RfbWVtX2JvYXJkIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3RDZWxsX29uX2JvYXJkIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJvdGF0ZTkwX2NlbGxfb25fYm9hcmQiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcudHJhbnNwb3NlX3NoYXBlIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3Rfc2hhcGUiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcudHJhbnNwb3NlX2xlZ2FsIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3RfbGVnYWwiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcubWFwRmFtaWx5X2lzUGFja2luZyI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy50cmFuc3Bvc2VfaXNQYWNraW5nIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3RfaXNQYWNraW5nIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LmNvdmVyZWRfbWFwRmFtaWx5IjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LmhvbGVzX21hcEZhbWlseSI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5ob2xlc19jYXJkX21hcEZhbWlseSI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5tYXBUaWxlX2ludGVyIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnRyYW5zcG9zZV9wcmVzZXJ2ZXMiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcucmVmbGVjdF9wcmVzZXJ2ZXMiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcucm90YXRlOTBfcHJlc2VydmVzIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnRyYW5zcG9zZV9jb3JuZXIiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcucmVmbGVjdF9jb3JuZXIiOiBbCiAgICAgICJwcm9wZXh0IiwKICAgICAgIkNsYXNzaWNhbC5jaG9pY2UiLAogICAgICAiUXVvdC5zb3VuZCIKICAgIF0sCiAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcucmVnaW9uQnVkZ2V0X21hcEZhbWlseSI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy50cmFuc3Bvc2VfY29ybmVyQnVkZ2V0IjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3RfY29ybmVyQnVkZ2V0IjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnRyYW5zcG9zZV9idWRnZXRzIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3RfYnVkZ2V0cyI6IFsKICAgICAgInByb3BleHQiLAogICAgICAiQ2xhc3NpY2FsLmNob2ljZSIsCiAgICAgICJRdW90LnNvdW5kIgogICAgXSwKICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yb3RhdGU5MF9idWRnZXRzIjogWwogICAgICAicHJvcGV4dCIsCiAgICAgICJDbGFzc2ljYWwuY2hvaWNlIiwKICAgICAgIlF1b3Quc291bmQiCiAgICBdLAogICAgIlBhY2tpbmczNS5QYXR0ZXJuUHJlZml4QVJldmlldy5jYXRhbG9nUm93c19zaXplIjogW10sCiAgICAiUGFja2luZzM1LlBhdHRlcm5QcmVmaXhBUmV2aWV3LnRyYW5zcG9zZVJvd3Nfc2l6ZSI6IFtdLAogICAgIlBhY2tpbmczNS5QYXR0ZXJuUHJlZml4QlJldmlldy5jYXRhbG9nUm93c19zaXplIjogW10sCiAgICAiUGFja2luZzM1LlBhdHRlcm5QcmVmaXhCUmV2aWV3LnRyYW5zcG9zZVJvd3Nfc2l6ZSI6IFtdLAogICAgIlBhY2tpbmczNS5QYXR0ZXJuUHJlZml4QlJldmlldy5jYXRhbG9nSW5kZXhfYm91bmRlZCI6IFtdCiAgfSwKICAibWlzc2luZ19heGlvbV9yZXBvcnRzIjogW10sCiAgImR1cGxpY2F0ZV9heGlvbV9yZXBvcnRzIjogW10sCiAgImF1ZGl0X2pzb25fcGFyc2VfZXJyb3JfbGluZXMiOiBbXSwKICAiZGlhZ25vc3RpY19hdWRpdF9zY29wZSI6ICJhbGxfbW9kdWxlcyIsCiAgIm9ic2VydmVkX2F4aW9tX3JlcG9ydF9jb3VudCI6IDY1LAogICJkaWFnbm9zdGljX2NvbXBpbGVkX21vZHVsZXMiOiBbCiAgICAiR2VvbWV0cnkzNSIsCiAgICAiUGh5c2ljYWxTeW1tZXRyeTM1UmV2aWV3IiwKICAgICJQYXR0ZXJuUHJlZml4QVJldmlldyIsCiAgICAiUGF0dGVyblByZWZpeEJSZXZpZXciCiAgXSwKICAiZGlhZ25vc3RpY19mYWlsZWRfbW9kdWxlcyI6IFtdLAogICJkaWFnbm9zdGljX3NraXBwZWRfbW9kdWxlcyI6IFtdLAogICJjb21waWxlX2xlZGdlciI6IHsKICAgICJzdGFydGVkX3V0YyI6ICIyMDI2LTEyLTA0VDA0OjU1OjUxLjI2NjMxMiswMDowMCIsCiAgICAicmVzZWFyY2hfaGVscGVyc19vbmx5IjogdHJ1ZSwKICAgICJvZmZpY2lhbF9jaGVja2VkIjogZmFsc2UsCiAgICAiZnVsbF9yb290X2FjY2VwdGVkIjogZmFsc2UsCiAgICAibGVhbl92ZXJzaW9uIjogIkxlYW4gKHZlcnNpb24gNC4zMy4xLCB4ODZfNjQtdW5rbm93bi1saW51eC1nbnUsIGNvbW1pdCA4MTk4MTZiMmUwYTNiZjQwNWFmNDVhZTVjN2FmMjQ5MWQ4ZjViZWU2LCBSZWxlYXNlKSIsCiAgICAiZGVwZW5kZW5jeV9oZWFkcyI6IHsKICAgICAgIm1hdGhsaWIiOiAiMGRmNDQ0YTM2MGVhYTYwYWI4YzExZGNhNTFhODZhZjY5Mjk1NTQ3NCIsCiAgICAgICJwbGF1c2libGUiOiAiYjdlYjMzMDRhZWFlODM0YjEyZGRhOTg5OTNhMzdmNmE0MWY2ZjBiYiIsCiAgICAgICJMZWFuU2VhcmNoQ2xpZW50IjogIjVmNGQ1MWI4MWNiZDNmNmIzMmIxNTZiZmFkOTA1NjYyMWEwNDA0MDQiLAogICAgICAiaW1wb3J0R3JhcGgiOiAiMTZmMDJhYTc2NDI4NjRhZjU5ZjFmZjBlMzg0YTAxNTk5NGRiOTExOCIsCiAgICAgICJwcm9vZndpZGdldHMiOiAiNGJlMmUzZDUwODdlZWIyNzJjZjVhODg1M2I4ZjlkZDAyNWVmNTk1NyIsCiAgICAgICJhZXNvcCI6ICIzNDQ4YzBiY2M1Y2UwMWIyZDE1NDZlNDgzZWMzNjIwZTMyZGYzZDBlIiwKICAgICAgIlFxIjogIjkyYzE1YmUxN2I3Y2FmNzhjMmFkNzY3ZWM0MGY4OTA1MmQ5MDhkODEiLAogICAgICAiYmF0dGVyaWVzIjogIjQ0ODhkNDBkMDcwYjk3MDBkNGQ1YTZhYTM0MmYwZDQwYzMxYjJhMmQiLAogICAgICAiQ2xpIjogIjYxMzBhNDc4OTZjZTg2N2M2YTRhNTUzNzM0NDFlNTllNTY1YmFkMGYiCiAgICB9LAogICAgInJ1bnRpbWVfcGluc192ZXJpZmllZCI6IHRydWUsCiAgICAic291cmNlX2hhc2hlc192ZXJpZmllZCI6IHRydWUsCiAgICAic3RhdGVtZW50X29sZWFuX3NoYTI1NiI6ICJiNTkzODU1NjllOGMwNjNmZjlkNzk2MjdjZjY0NTRkMzgwMDhhZmU5NDYyNGNiNTMyMDVmN2ZiYTIyZTFhZjg0IiwKICAgICJhYnNvbHV0ZV9jb21waWxlX2J1ZGdldF9zZWNvbmRzIjogMTUwMCwKICAgICJtb2R1bGVfY29tcGlsZV9idWRnZXRfc2Vjb25kcyI6IDEzMjAsCiAgICAiYXVkaXRfcmVzZXJ2ZV9zZWNvbmRzIjogMTgwLAogICAgImZyZWVfc3BhY2VfcmVzZXJ2ZV9ieXRlcyI6IDUzNjg3MDkxMiwKICAgICJkaWFnbm9zdGljX2NvbnRpbnVhdGlvbiI6IHRydWUsCiAgICAibW9kdWxlcyI6IFsKICAgICAgewogICAgICAgICJtb2R1bGUiOiAiR2VvbWV0cnkzNSIsCiAgICAgICAgImNvbW1hbmQiOiBbCiAgICAgICAgICAiL2hvbWUvcnVubmVyL3dvcmsvX3RlbXAvYzMzMzMtaW5kZXBlbmRlbnQtbGVhbi00NzI2OTg0NjU4Mi0xL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICAgICAgICItajEiLAogICAgICAgICAgIi0tanNvbiIsCiAgICAgICAgICAiLURhdXRvSW1wbGljaXQ9ZmFsc2UiLAogICAgICAgICAgIi1EbWF4SGVhcnRiZWF0cz0xMDAwMDAwIiwKICAgICAgICAgICItRG1heFJlY0RlcHRoPTQwOTYiLAogICAgICAgICAgIi1vIiwKICAgICAgICAgICIvb3V0L2J1aWxkL0dlb21ldHJ5MzUub2xlYW4iLAogICAgICAgICAgIi9wYWNrZXQvZGVyaXZlZC9HZW9tZXRyeTM1LmxlYW4iCiAgICAgICAgXSwKICAgICAgICAidGltZW91dF9zZWNvbmRzIjogNDgwLAogICAgICAgICJlbGFwc2VkX3NlY29uZHMiOiA0LjIwNDI0OTgwNjAwMDAwNywKICAgICAgICAiZXhpdF9jb2RlIjogMCwKICAgICAgICAic3RvcHBlZF9mb3IiOiBudWxsLAogICAgICAgICJrZXJuZWxfY29tcGlsZV9zdWNjZXNzIjogdHJ1ZSwKICAgICAgICAic291cmNlX3NoYTI1NiI6ICI5YTE2ZjBkYTkzZDIwZmIyYzA2OGQ4ODM5MWUzNGRhODRkZGFkOWI2MDQwYjExNjZjNDBiOGNmZGI0NGQ5MTVlIiwKICAgICAgICAiY29tcGlsZXJfZXJyb3JzIjogW10sCiAgICAgICAgImpzb25fcGFyc2VfZXJyb3JfbGluZXMiOiBbXSwKICAgICAgICAic3Rkb3V0X3NoYTI1NiI6ICJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwKICAgICAgICAic3RkZXJyX3NoYTI1NiI6ICJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwKICAgICAgICAiY2dyb3VwX21lbW9yeV9ldmVudHNfYmVmb3JlIjogImxvdyAwXG5oaWdoIDBcbm1heCAwXG5vb20gMFxub29tX2tpbGwgMFxub29tX2dyb3VwX2tpbGwgMFxuc29ja190aHJvdHRsZWQgMFxuIiwKICAgICAgICAiY2dyb3VwX21lbW9yeV9ldmVudHNfYWZ0ZXIiOiAibG93IDBcbmhpZ2ggMFxubWF4IDBcbm9vbSAwXG5vb21fa2lsbCAwXG5vb21fZ3JvdXBfa2lsbCAwXG5zb2NrX3Rocm90dGxlZCAwXG4iLAogICAgICAgICJvbGVhbl9zaGEyNTYiOiAiNjMxYTVkYmQwMGE5MmRhZTcxMWUwNmMwOTM2YzliZmJjZTEyZDUwNTU3OTM3NTU2MjE3YjY3MjY1YTA1MDI0MCIsCiAgICAgICAgInNjaGVkdWxlcl9hY3Rpb24iOiAiY29tcGlsZSIsCiAgICAgICAgImJsb2NrZWRfYnkiOiBbXSwKICAgICAgICAibG9jYWxfaW1wb3J0cyI6IFtdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibW9kdWxlIjogIlBoeXNpY2FsU3ltbWV0cnkzNVJldmlldyIsCiAgICAgICAgImNvbW1hbmQiOiBbCiAgICAgICAgICAiL2hvbWUvcnVubmVyL3dvcmsvX3RlbXAvYzMzMzMtaW5kZXBlbmRlbnQtbGVhbi00NzI2OTg0NjU4Mi0xL2xlYW4tNC4zMy4xLWxpbnV4L2Jpbi9sZWFuIiwKICAgICAgICAgICItajEiLAogICAgICAgICAgIi0tanNvbiIsCiAgICAgICAgICAiLURhdXRvSW1wbGljaXQ9ZmFsc2UiLAogICAgICAgICAgIi1EbWF4SGVhcnRiZWF0cz0xMDAwMDAwIiwKICAgICAgICAgICItRG1heFJlY0RlcHRoPTQwOTYiLAogICAgICAgICAgIi1vIiwKICAgICAgICAgICIvb3V0L2J1aWxkL1BoeXNpY2FsU3ltbWV0cnkzNVJldmlldy5vbGVhbiIsCiAgICAgICAgICAiL3BhY2tldC9kZXJpdmVkL1BoeXNpY2FsU3ltbWV0cnkzNVJldmlldy5sZWFuIgogICAgICAgIF0sCiAgICAgICAgInRpbWVvdXRfc2Vjb25kcyI6IDMwMCwKICAgICAgICAiZWxhcHNlZF9zZWNvbmRzIjogNC4yMDQ2ODQ0NzU5OTk5ODMsCiAgICAgICAgImV4aXRfY29kZSI6IDAsCiAgICAgICAgInN0b3BwZWRfZm9yIjogbnVsbCwKICAgICAgICAia2VybmVsX2NvbXBpbGVfc3VjY2VzcyI6IHRydWUsCiAgICAgICAgInNvdXJjZV9zaGEyNTYiOiAiNTMxMjYzYmZkNTcyOGIxY2JkNmJlNzg5ZmMwYzI2ZDRkMGRkODBlNmFhZjMzZjllYTAwZGZiOGY4NWM0MDZlYyIsCiAgICAgICAgImNvbXBpbGVyX2Vycm9ycyI6IFtdLAogICAgICAgICJqc29uX3BhcnNlX2Vycm9yX2xpbmVzIjogW10sCiAgICAgICAgInN0ZG91dF9zaGEyNTYiOiAiNTY0ZDZhNmI3ZjkwZGM0ZDY3YmMzNDRjYjA3N2Q1NmQ5ZGU3YzFhNTVkMWE1MjZkMzJhOTJkY2VkMWUxY2Y2NiIsCiAgICAgICAgInN0ZGVycl9zaGEyNTYiOiAiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsCiAgICAgICAgImNncm91cF9tZW1vcnlfZXZlbnRzX2JlZm9yZSI6ICJsb3cgMFxuaGlnaCAwXG5tYXggMFxub29tIDBcbm9vbV9raWxsIDBcbm9vbV9ncm91cF9raWxsIDBcbnNvY2tfdGhyb3R0bGVkIDBcbiIsCiAgICAgICAgImNncm91cF9tZW1vcnlfZXZlbnRzX2FmdGVyIjogImxvdyAwXG5oaWdoIDBcbm1heCAwXG5vb20gMFxub29tX2tpbGwgMFxub29tX2dyb3VwX2tpbGwgMFxuc29ja190aHJvdHRsZWQgMFxuIiwKICAgICAgICAib2xlYW5fc2hhMjU2IjogImFhZDFlYjBkNDVmMzA0YWY5MDBhZDE3MTViMGZiOGU4M2UxZWZkY2RiNDQxNGJhMzkyODg1ZjVkZWI4MWNlNDIiLAogICAgICAgICJzY2hlZHVsZXJfYWN0aW9uIjogImNvbXBpbGUiLAogICAgICAgICJibG9ja2VkX2J5IjogW10sCiAgICAgICAgImxvY2FsX2ltcG9ydHMiOiBbCiAgICAgICAgICAiR2VvbWV0cnkzNSIKICAgICAgICBdCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibW9kdWxlIjogIlBhdHRlcm5QcmVmaXhBUmV2aWV3IiwKICAgICAgICAiY29tbWFuZCI6IFsKICAgICAgICAgICIvaG9tZS9ydW5uZXIvd29yay9fdGVtcC9jMzMzMy1pbmRlcGVuZGVudC1sZWFuLTQ3MjY5ODQ2NTgyLTEvbGVhbi00LjMzLjEtbGludXgvYmluL2xlYW4iLAogICAgICAgICAgIi1qMSIsCiAgICAgICAgICAiLS1qc29uIiwKICAgICAgICAgICItRGF1dG9JbXBsaWNpdD1mYWxzZSIsCiAgICAgICAgICAiLURtYXhIZWFydGJlYXRzPTEwMDAwMDAiLAogICAgICAgICAgIi1EbWF4UmVjRGVwdGg9NDA5NiIsCiAgICAgICAgICAiLW8iLAogICAgICAgICAgIi9vdXQvYnVpbGQvUGF0dGVyblByZWZpeEFSZXZpZXcub2xlYW4iLAogICAgICAgICAgIi9wYWNrZXQvZGVyaXZlZC9QYXR0ZXJuUHJlZml4QVJldmlldy5sZWFuIgogICAgICAgIF0sCiAgICAgICAgInRpbWVvdXRfc2Vjb25kcyI6IDE4MCwKICAgICAgICAiZWxhcHNlZF9zZWNvbmRzIjogNC42MDQ5OTI0MzMwMDAwMDcsCiAgICAgICAgImV4aXRfY29kZSI6IDAsCiAgICAgICAgInN0b3BwZWRfZm9yIjogbnVsbCwKICAgICAgICAia2VybmVsX2NvbXBpbGVfc3VjY2VzcyI6IHRydWUsCiAgICAgICAgInNvdXJjZV9zaGEyNTYiOiAiOGUxOTIxMmJmZDIyNjZmOTZmYzcyYjk1ZjE5ZjA4NjRkNTY4ZWUyNzY2Y2FjYjc5ODJiZDhkYjk0ZDlkZDMzMCIsCiAgICAgICAgImNvbXBpbGVyX2Vycm9ycyI6IFtdLAogICAgICAgICJqc29uX3BhcnNlX2Vycm9yX2xpbmVzIjogW10sCiAgICAgICAgInN0ZG91dF9zaGEyNTYiOiAiOTc2NTE4OGU4ZWU0NTMzYThmYzJkNjJlMjE5ZTQ4MTY1Y2YzMDA3ZWU0ZjMyNzExNTNiNTQ0NGQ1MTlkNDY5NiIsCiAgICAgICAgInN0ZGVycl9zaGEyNTYiOiAiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsCiAgICAgICAgImNncm91cF9tZW1vcnlfZXZlbnRzX2JlZm9yZSI6ICJsb3cgMFxuaGlnaCAwXG5tYXggMFxub29tIDBcbm9vbV9raWxsIDBcbm9vbV9ncm91cF9raWxsIDBcbnNvY2tfdGhyb3R0bGVkIDBcbiIsCiAgICAgICAgImNncm91cF9tZW1vcnlfZXZlbnRzX2FmdGVyIjogImxvdyAwXG5oaWdoIDBcbm1heCAwXG5vb20gMFxub29tX2tpbGwgMFxub29tX2dyb3VwX2tpbGwgMFxuc29ja190aHJvdHRsZWQgMFxuIiwKICAgICAgICAib2xlYW5fc2hhMjU2IjogIjZiZjIxZDYzZjNiZWU0NmJiNDI5NzZhMDY1MjZjYjE4NDVjMTYzYTkwMWVhOTgwMTc2NjYwOGQ0NjZmNzg3MTMiLAogICAgICAgICJzY2hlZHVsZXJfYWN0aW9uIjogImNvbXBpbGUiLAogICAgICAgICJibG9ja2VkX2J5IjogW10sCiAgICAgICAgImxvY2FsX2ltcG9ydHMiOiBbCiAgICAgICAgICAiUGh5c2ljYWxTeW1tZXRyeTM1UmV2aWV3IgogICAgICAgIF0KICAgICAgfSwKICAgICAgewogICAgICAgICJtb2R1bGUiOiAiUGF0dGVyblByZWZpeEJSZXZpZXciLAogICAgICAgICJjb21tYW5kIjogWwogICAgICAgICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2MzMzMzLWluZGVwZW5kZW50LWxlYW4tNDcyNjk4NDY1ODItMS9sZWFuLTQuMzMuMS1saW51eC9iaW4vbGVhbiIsCiAgICAgICAgICAiLWoxIiwKICAgICAgICAgICItLWpzb24iLAogICAgICAgICAgIi1EYXV0b0ltcGxpY2l0PWZhbHNlIiwKICAgICAgICAgICItRG1heEhlYXJ0YmVhdHM9MTAwMDAwMCIsCiAgICAgICAgICAiLURtYXhSZWNEZXB0aD00MDk2IiwKICAgICAgICAgICItbyIsCiAgICAgICAgICAiL291dC9idWlsZC9QYXR0ZXJuUHJlZml4QlJldmlldy5vbGVhbiIsCiAgICAgICAgICAiL3BhY2tldC9kZXJpdmVkL1BhdHRlcm5QcmVmaXhCUmV2aWV3LmxlYW4iCiAgICAgICAgXSwKICAgICAgICAidGltZW91dF9zZWNvbmRzIjogMTgwLAogICAgICAgICJlbGFwc2VkX3NlY29uZHMiOiAyMC4yMTg5NDg0MTM5OTk5ODIsCiAgICAgICAgImV4aXRfY29kZSI6IDAsCiAgICAgICAgInN0b3BwZWRfZm9yIjogbnVsbCwKICAgICAgICAia2VybmVsX2NvbXBpbGVfc3VjY2VzcyI6IHRydWUsCiAgICAgICAgInNvdXJjZV9zaGEyNTYiOiAiYWI2MzViNGJhNzJkNWJlMzYyNWZlZDIzMWJhOGI5MGUyMWRmYzg2N2E3ODA3NzViNTIyN2I3NzdlZjQ0YWQxYiIsCiAgICAgICAgImNvbXBpbGVyX2Vycm9ycyI6IFtdLAogICAgICAgICJqc29uX3BhcnNlX2Vycm9yX2xpbmVzIjogW10sCiAgICAgICAgInN0ZG91dF9zaGEyNTYiOiAiNjI1MGJiYjBjZjA3ZDFjZWUzMjlmMjRlNzljMDZjNDY0OTY2NDA2MDBjYzFhMmUxMjdjNGI3NmQyOWZkNmE5MSIsCiAgICAgICAgInN0ZGVycl9zaGEyNTYiOiAiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsCiAgICAgICAgImNncm91cF9tZW1vcnlfZXZlbnRzX2JlZm9yZSI6ICJsb3cgMFxuaGlnaCAwXG5tYXggMFxub29tIDBcbm9vbV9raWxsIDBcbm9vbV9ncm91cF9raWxsIDBcbnNvY2tfdGhyb3R0bGVkIDBcbiIsCiAgICAgICAgImNncm91cF9tZW1vcnlfZXZlbnRzX2FmdGVyIjogImxvdyAwXG5oaWdoIDBcbm1heCAwXG5vb20gMFxub29tX2tpbGwgMFxub29tX2dyb3VwX2tpbGwgMFxuc29ja190aHJvdHRsZWQgMFxuIiwKICAgICAgICAib2xlYW5fc2hhMjU2IjogImI5OTkwM2Q4MTQwYTBmN2E4OGExNGNhN2MxYTA2OWVlMTZkNzY2NGY0NDQyNzhiMWRkMjViMWFiMmJkNTNkNDAiLAogICAgICAgICJzY2hlZHVsZXJfYWN0aW9uIjogImNvbXBpbGUiLAogICAgICAgICJibG9ja2VkX2J5IjogW10sCiAgICAgICAgImxvY2FsX2ltcG9ydHMiOiBbCiAgICAgICAgICAiUGh5c2ljYWxTeW1tZXRyeTM1UmV2aWV3IgogICAgICAgIF0KICAgICAgfQogICAgXSwKICAgICJhbGxfbW9kdWxlc19jb21waWxlZCI6IHRydWUsCiAgICAiYXVkaXRfc2NvcGUiOiAiYWxsX21vZHVsZXMiLAogICAgImF1ZGl0X21vZHVsZV9uYW1lcyI6IFsKICAgICAgIkdlb21ldHJ5MzUiLAogICAgICAiUGh5c2ljYWxTeW1tZXRyeTM1UmV2aWV3IiwKICAgICAgIlBhdHRlcm5QcmVmaXhBUmV2aWV3IiwKICAgICAgIlBhdHRlcm5QcmVmaXhCUmV2aWV3IgogICAgXSwKICAgICJhdWRpdF90aGVvcmVtX25hbWVzIjogWwogICAgICAiUGFja2luZzM1Lm1lbV9ib2FyZCIsCiAgICAgICJQYWNraW5nMzUubWVtX3NoYXBlIiwKICAgICAgIlBhY2tpbmczNS52Q2VsbHNfY2FyZCIsCiAgICAgICJQYWNraW5nMzUuY292ZXJlZF9zdWJzZXQiLAogICAgICAiUGFja2luZzM1LmNvdmVyX2NhcmQiLAogICAgICAiUGFja2luZzM1LmFyZWEiLAogICAgICAiUGFja2luZzM1LnBhY2tpbmdfc3Vic2V0IiwKICAgICAgIlBhY2tpbmczNS5leGFjdF9maWZ0ZWVuX3N1YnBhY2tpbmciLAogICAgICAiUGFja2luZzM1LmFuY2hvcl9vcmllbnRfaW5qZWN0aXZlIiwKICAgICAgIlBhY2tpbmczNS5zbG90X2luaiIsCiAgICAgICJQYWNraW5nMzUuc2xvdF9sZWdhbCIsCiAgICAgICJQYWNraW5nMzUuc2hhcGVfcmVwcmVzZW50YWJsZSIsCiAgICAgICJQYWNraW5nMzUuc2VsZWN0X2NvbXBhdGlibGUiLAogICAgICAiUGFja2luZzM1LnByb2plY3Rpb25fY292ZXJzIiwKICAgICAgIlBhY2tpbmczNS5wcm9qZWN0aW9uX2hvbGVzIiwKICAgICAgIlBhY2tpbmczNS51cHBlcl9vZl9maW5pdGVfYm91bmQiLAogICAgICAiUGFja2luZzM1LmRpc3Byb29mX29mX2Zpbml0ZV9ib3VuZCIsCiAgICAgICJQYWNraW5nMzUuZGlzcHJvb2Zfb2ZfZXhhY3RfaG9sZV9yZWZ1dGF0aW9uIiwKICAgICAgIlBhY2tpbmczNS5jb2RlX3BvaW50IiwKICAgICAgIlBhY2tpbmczNS5wb2ludF9pbnNpZGUiLAogICAgICAiUGFja2luZzM1LnBvaW50Q29kZV9pbmoiLAogICAgICAiUGFja2luZzM1LmVuY29kZWRIb2xlc19jYXJkIiwKICAgICAgIlBhY2tpbmczNS5tZW1fZW5jb2RlZEhvbGVzIiwKICAgICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnRyYW5zcG9zZUNlbGxfaW52b2x1dGl2ZSIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5mbGlwUm93X2ludm9sdXRpdmUiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcuZmxpcFJvd19pbnNpZGUiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcucmVmbGVjdENlbGxfaW52b2x1dGl2ZSIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5jZWxsX2luamVjdGl2ZSIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5tZW1fbWFwVGlsZV9pZmYiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcubWFwVGlsZV90d2ljZSIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5tYXBUaWxlX2luamVjdGl2ZSIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5tYXBUaWxlX2NhcmQiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcubWFwRmFtaWx5X2NhcmQiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcubWFwVGlsZV9kaXNqb2ludF9pZmYiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcudHJhbnNwb3NlX21lbV9ib2FyZCIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yZWZsZWN0X21lbV9ib2FyZCIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yZWZsZWN0Q2VsbF9vbl9ib2FyZCIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yb3RhdGU5MF9jZWxsX29uX2JvYXJkIiwKICAgICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnRyYW5zcG9zZV9zaGFwZSIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yZWZsZWN0X3NoYXBlIiwKICAgICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnRyYW5zcG9zZV9sZWdhbCIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yZWZsZWN0X2xlZ2FsIiwKICAgICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3Lm1hcEZhbWlseV9pc1BhY2tpbmciLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcudHJhbnNwb3NlX2lzUGFja2luZyIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yZWZsZWN0X2lzUGFja2luZyIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5jb3ZlcmVkX21hcEZhbWlseSIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5ob2xlc19tYXBGYW1pbHkiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcuaG9sZXNfY2FyZF9tYXBGYW1pbHkiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcubWFwVGlsZV9pbnRlciIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy50cmFuc3Bvc2VfcHJlc2VydmVzIiwKICAgICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3RfcHJlc2VydmVzIiwKICAgICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJvdGF0ZTkwX3ByZXNlcnZlcyIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy50cmFuc3Bvc2VfY29ybmVyIiwKICAgICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZmxlY3RfY29ybmVyIiwKICAgICAgIlBhY2tpbmczNS5QaHlzaWNhbFN5bW1ldHJ5UmV2aWV3LnJlZ2lvbkJ1ZGdldF9tYXBGYW1pbHkiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcudHJhbnNwb3NlX2Nvcm5lckJ1ZGdldCIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yZWZsZWN0X2Nvcm5lckJ1ZGdldCIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy50cmFuc3Bvc2VfYnVkZ2V0cyIsCiAgICAgICJQYWNraW5nMzUuUGh5c2ljYWxTeW1tZXRyeVJldmlldy5yZWZsZWN0X2J1ZGdldHMiLAogICAgICAiUGFja2luZzM1LlBoeXNpY2FsU3ltbWV0cnlSZXZpZXcucm90YXRlOTBfYnVkZ2V0cyIsCiAgICAgICJQYWNraW5nMzUuUGF0dGVyblByZWZpeEFSZXZpZXcuY2F0YWxvZ1Jvd3Nfc2l6ZSIsCiAgICAgICJQYWNraW5nMzUuUGF0dGVyblByZWZpeEFSZXZpZXcudHJhbnNwb3NlUm93c19zaXplIiwKICAgICAgIlBhY2tpbmczNS5QYXR0ZXJuUHJlZml4QlJldmlldy5jYXRhbG9nUm93c19zaXplIiwKICAgICAgIlBhY2tpbmczNS5QYXR0ZXJuUHJlZml4QlJldmlldy50cmFuc3Bvc2VSb3dzX3NpemUiLAogICAgICAiUGFja2luZzM1LlBhdHRlcm5QcmVmaXhCUmV2aWV3LmNhdGFsb2dJbmRleF9ib3VuZGVkIgogICAgXSwKICAgICJhdWRpdF9zb3VyY2Vfc2hhMjU2IjogIjMzMjQwNDA5YTdlY2VkZjQyNTA3MzRhZTg2MmE0NzM0YTY4OWNmYmY1NzQ2ZGE3NmZkYzcwODMxY2Y3NWUxOTAiLAogICAgImF1ZGl0IjogewogICAgICAibW9kdWxlIjogIkEyMTQyOTRJbmRlcGVuZGVudEhlbHBlckF1ZGl0IiwKICAgICAgImNvbW1hbmQiOiBbCiAgICAgICAgIi9ob21lL3J1bm5lci93b3JrL190ZW1wL2MzMzMzLWluZGVwZW5kZW50LWxlYW4tNDcyNjk4NDY1ODItMS9sZWFuLTQuMzMuMS1saW51eC9iaW4vbGVhbiIsCiAgICAgICAgIi1qMSIsCiAgICAgICAgIi0tanNvbiIsCiAgICAgICAgIi1EYXV0b0ltcGxpY2l0PWZhbHNlIiwKICAgICAgICAiLURtYXhIZWFydGJlYXRzPTEwMDAwMDAiLAogICAgICAgICItRG1heFJlY0RlcHRoPTQwOTYiLAogICAgICAgICItbyIsCiAgICAgICAgIi9vdXQvYnVpbGQvQTIxNDI5NEluZGVwZW5kZW50SGVscGVyQXVkaXQub2xlYW4iLAogICAgICAgICIvb3V0L0EyMTQyOTRJbmRlcGVuZGVudEhlbHBlckF1ZGl0LmxlYW4iCiAgICAgIF0sCiAgICAgICJ0aW1lb3V0X3NlY29uZHMiOiAxODAsCiAgICAgICJlbGFwc2VkX3NlY29uZHMiOiAzLjAwMzY5NjUyMDAwMDAwNTQsCiAgICAgICJleGl0X2NvZGUiOiAwLAogICAgICAic3RvcHBlZF9mb3IiOiBudWxsLAogICAgICAia2VybmVsX2NvbXBpbGVfc3VjY2VzcyI6IHRydWUsCiAgICAgICJzb3VyY2Vfc2hhMjU2IjogIjMzMjQwNDA5YTdlY2VkZjQyNTA3MzRhZTg2MmE0NzM0YTY4OWNmYmY1NzQ2ZGE3NmZkYzcwODMxY2Y3NWUxOTAiLAogICAgICAiY29tcGlsZXJfZXJyb3JzIjogW10sCiAgICAgICJqc29uX3BhcnNlX2Vycm9yX2xpbmVzIjogW10sCiAgICAgICJzdGRvdXRfc2hhMjU2IjogImM1ZmY3Mzc2YzFmNmYwMTMxZGJmZDJjZDllNzlmNzAwZjljMGYzMjkyY2MwZjliOGY5ZTQxODJhYTcyM2RkNmEiLAogICAgICAic3RkZXJyX3NoYTI1NiI6ICJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwKICAgICAgImNncm91cF9tZW1vcnlfZXZlbnRzX2JlZm9yZSI6ICJsb3cgMFxuaGlnaCAwXG5tYXggMFxub29tIDBcbm9vbV9raWxsIDBcbm9vbV9ncm91cF9raWxsIDBcbnNvY2tfdGhyb3R0bGVkIDBcbiIsCiAgICAgICJjZ3JvdXBfbWVtb3J5X2V2ZW50c19hZnRlciI6ICJsb3cgMFxuaGlnaCAwXG5tYXggMFxub29tIDBcbm9vbV9raWxsIDBcbm9vbV9ncm91cF9raWxsIDBcbnNvY2tfdGhyb3R0bGVkIDBcbiIsCiAgICAgICJvbGVhbl9zaGEyNTYiOiAiYWMwYzNlMjRmODlkZmE3Y2M2YTMzZGJlODI3NGJhYWNhNWVhN2Q1YWI5ZDU2ZTBlMTcyZjIxOTNlYTE0MTZlNCIsCiAgICAgICJzY2hlZHVsZXJfYWN0aW9uIjogImNvbXBpbGUiCiAgICB9LAogICAgImZpbmlzaGVkX3V0YyI6ICIyMDI2LTEyLTA0VDA0OjU2OjI3LjUxODY5NCswMDowMCIKICB9LAogICJldmlkZW5jZV9jb21taXQiOiAiNTg4NzdjMTI0YWM3Zjk4OGRkYjZjZGM4ZjFjZWYwOGU1ODJiODdmNyIsCiAgInJlcXVlc3Rfc2hhMjU2IjogIjFmNTRhNzhjYmFjNGQ0MDMxMThhOTA1Y2Y1ZTJjYjc2NmNhMjY1NzRkMjJhY2QyNTA5ZjQzN2RiMDE2YmQ0YjkiLAogICJzb3VyY2Vfc2hhMjU2IjogewogICAgIkdlb21ldHJ5MzUiOiAiOWExNmYwZGE5M2QyMGZiMmMwNjhkODgzOTFlMzRkYTg0ZGRhZDliNjA0MGIxMTY2YzQwYjhjZmRiNDRkOTE1ZSIsCiAgICAiUGh5c2ljYWxTeW1tZXRyeTM1UmV2aWV3IjogIjUzMTI2M2JmZDU3MjhiMWNiZDZiZTc4OWZjMGMyNmQ0ZDBkZDgwZTZhYWYzM2Y5ZWEwMGRmYjhmODVjNDA2ZWMiLAogICAgIlBhdHRlcm5QcmVmaXhBUmV2aWV3IjogIjhlMTkyMTJiZmQyMjY2Zjk2ZmM3MmI5NWYxOWYwODY0ZDU2OGVlMjc2NmNhY2I3OTgyYmQ4ZGI5NGQ5ZGQzMzAiLAogICAgIlBhdHRlcm5QcmVmaXhCUmV2aWV3IjogImFiNjM1YjRiYTcyZDViZTM2MjVmZWQyMzFiYThiOTBlMjFkZmM4NjdhNzgwNzc1YjUyMjdiNzc3ZWY0NGFkMWIiCiAgfSwKICAibGltaXRhdGlvbnMiOiBbCiAgICAiRGlhZ25vc3RpYyBwcmVmaXggam9iIG9ubHk6IHN1Y2Nlc3MgY2hlY2tzIHRoZXNlIGV4YWN0IHR3byB0cnVuY2F0ZWQgc291cmNlcyBhbmQgZG9lcyBub3QgYWNjZXB0IHRoZSBmdWxsIDI0LXJlcG9ydCBQYXR0ZXJuIG1vZHVsZSBvciB0aGUgMTg5LXJlcG9ydCBicmlkZ2UgcmVxdWVzdC4iLAogICAgIlByZWZpeCBBIHJldGFpbnMgZXhhY3RseSB0aGUgdHdvIHNpemUgZmFjdHM7IFByZWZpeCBCIGFsc28gcmV0YWlucyBjYXRhbG9nSW5kZXhfYm91bmRlZC4gVGhlaXIgZGlzdGluY3QgbmFtZXNwYWNlcyBwcm9kdWNlIGZpdmUgZGlzdGluY3QgcmVxdWVzdGVkIHJlcG9ydHMuIiwKICAgICJCb3RoIHByZWZpeGVzIHByZXNlcnZlIHRoZSBleGFjdCBmYWlsZWQgVjMgc291cmNlIHByZWZpeCwgaW5jbHVkaW5nIHRhYmxlcywgb3B0aW9ucyBhbmQgcHJvb2YgYm9kaWVzOyBvbmx5IGRpYWdub3N0aWMgY29tbWVudHMsIG5hbWVzcGFjZSBvcGVuaW5ncyBhbmQgcmVwb3J0L2VuZCBzdWZmaXhlcyBkaWZmZXIuIiwKICAgICJUaGUgNjAgZGVwZW5kZW5jeSByZXBvcnRzIGNvbmNlcm4gZXhhY3QgcHJldmlvdXNseSBjb21waWxlZCBHZW9tZXRyeSBhbmQgUGh5c2ljYWxTeW1tZXRyeSBzb3VyY2VzOyBhbGwgZm91ciBtb2R1bGVzIGFuZCBhbGwgNjUgcmVwb3J0cyBtdXN0IHBhc3MgYWdhaW4gaW4gdGhpcyBqb2IuIiwKICAgICJDZ3JvdXAgb2JzZXJ2YXRpb25zIGFuZCBjb21waWxlciBleGl0cyBkZXNjcmliZSB0aGUgYm91bmRlZCBkaWFnbm9zdGljIHJ1biBhbmQgZG8gbm90IGVzdGFibGlzaCBhIG1hdGhlbWF0aWNhbCBjb3VudGVyZXhhbXBsZSBvciBhbiB1bm9ic2VydmVkIGludGVybmFsIHRoZW9yZW0gbG9jYXRpb24uIiwKICAgICJBIHBhcnRpYWwgYXVkaXQgbmV2ZXIgY29uc3RpdHV0ZXMgY29tcGxldGUgZGlhZ25vc3RpYyBhY2NlcHRhbmNlLiBGdWxsIFBhdHRlcm4gbm9ybWFsaXphdGlvbiwgYWxsIDE4OSBicmlkZ2UgcmVwb3J0cyBhbmQgdGhlIG9mZmljaWFsIHRhcmdldCByZW1haW4gc2VwYXJhdGUgb2JsaWdhdGlvbnMuIiwKICAgICJUaGlzIGpvYiBzdXBwbGllcyBubyBvZmZpY2lhbCB0YXJnZXQgdmVyZGljdCwgZnVsbCByb290IGFjY2VwdGFuY2Ugb3IgcHVibGljYXRpb24gaW50ZW50LiIKICBdCn0K
+2026-12-04T04:56:29.0080194Z HELPER_FINALIZER_EXIT=0
+2026-12-04T04:56:29.0147022Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T04:56:29.0147414Z with:
+2026-12-04T04:56:29.0147739Z   name: c3333-pattern-prefix-58877c124ac7f988ddb6cdc8f1cef08e582b87f7-1
+2026-12-04T04:56:29.0148220Z   path: results/
+2026-12-04T04:56:29.0148460Z   if-no-files-found: error
+2026-12-04T04:56:29.0148741Z   compression-level: 6
+2026-12-04T04:56:29.0148974Z   retention-days: 90
+2026-12-04T04:56:29.0149212Z   overwrite: false
+2026-12-04T04:56:29.0149440Z   include-hidden-files: false
+2026-12-04T04:56:29.0149954Z env:
+2026-12-04T04:56:29.0150324Z   PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-pattern-prefix-v1
+2026-12-04T04:56:29.0150748Z   GIT_OPTIONAL_LOCKS: 0
+2026-12-04T04:56:29.0151028Z   GIT_TERMINAL_PROMPT: 0
+2026-12-04T04:56:29.0151269Z   MATHLIB_NO_CACHE_ON_UPDATE: 1
+2026-12-04T04:56:29.0151498Z ##[endgroup]
+2026-12-04T04:56:29.1498680Z (node:3571) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T04:56:29.1499365Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T04:56:29.1582928Z With the provided path, there will be 55 files uploaded
+2026-12-04T04:56:29.1586941Z Artifact name is valid!
+2026-12-04T04:56:29.1587337Z Root directory input is valid!
+2026-12-04T04:56:29.5229242Z Beginning upload of artifact content to blob storage
+2026-12-04T04:56:29.8775994Z (node:3571) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T04:56:30.0857733Z Uploaded bytes 2637464
+2026-12-04T04:56:30.1065779Z Finished uploading artifact content to blob storage!
+2026-12-04T04:56:30.1066538Z SHA256 digest of uploaded artifact zip is 8bc263b123f7f1d989b51d1ad2c8e28d74de000c917fd4fa5c420cf01f9205e6
+2026-12-04T04:56:30.1067073Z Finalizing artifact upload
+2026-12-04T04:56:30.4207375Z Artifact c3333-pattern-prefix-58877c124ac7f988ddb6cdc8f1cef08e582b87f7-1.zip successfully finalized. Artifact ID 15810472312
+2026-12-04T04:56:30.4208332Z Artifact c3333-pattern-prefix-58877c124ac7f988ddb6cdc8f1cef08e582b87f7-1 has been successfully uploaded! Final size is 2637464 bytes. Artifact ID is 15810472312
+2026-12-04T04:56:30.4213112Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47269846582/artifacts/15810472312
+2026-12-04T04:56:30.4388880Z Post job cleanup.
+2026-12-04T04:56:30.5041144Z [command]/usr/bin/git version
+2026-12-04T04:56:30.5071310Z git version 2.56.1
+2026-12-04T04:56:30.5095149Z Temporarily overriding HOME='/home/runner/work/_temp/6837dd99-a393-4dd2-8261-45eabe17a7cc' before making global git config changes
+2026-12-04T04:56:30.5095734Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T04:56:30.5099211Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T04:56:30.5128081Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:56:30.5152850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:56:30.5333086Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:56:30.5505821Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:56:30.5531083Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:56:30.5543566Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:56:30.5801879Z Post job cleanup.
+2026-12-04T04:56:30.6426139Z [command]/usr/bin/git version
+2026-12-04T04:56:30.6456258Z git version 2.56.1
+2026-12-04T04:56:30.6481157Z Temporarily overriding HOME='/home/runner/work/_temp/6214fe4d-e9a3-4d9a-9c66-63f02544fa5d' before making global git config changes
+2026-12-04T04:56:30.6482242Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T04:56:30.6485593Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/canonical
+2026-12-04T04:56:30.6514562Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:56:30.6538470Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:56:30.6814256Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:56:30.6840005Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:56:30.7076731Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:56:30.7100183Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:56:30.7436636Z Post job cleanup.
+2026-12-04T04:56:30.8068584Z [command]/usr/bin/git version
+2026-12-04T04:56:30.8098691Z git version 2.56.1
+2026-12-04T04:56:30.8124704Z Temporarily overriding HOME='/home/runner/work/_temp/1990a3e8-fd95-493d-8a68-5b981f81989d' before making global git config changes
+2026-12-04T04:56:30.8125963Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T04:56:30.8128511Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/original
+2026-12-04T04:56:30.8158952Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:56:30.8182622Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:56:30.8354622Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:56:30.8379847Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:56:30.8535745Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:56:30.8557330Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:56:30.8829612Z Post job cleanup.
+2026-12-04T04:56:30.9494936Z [command]/usr/bin/git version
+2026-12-04T04:56:30.9525516Z git version 2.56.1
+2026-12-04T04:56:30.9551521Z Temporarily overriding HOME='/home/runner/work/_temp/a6d2740c-2777-4e9a-aacd-0814c258f2c7' before making global git config changes
+2026-12-04T04:56:30.9552428Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T04:56:30.9553147Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T04:56:30.9587417Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T04:56:30.9644871Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T04:56:30.9817576Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T04:56:30.9841887Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T04:56:30.9998939Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T04:56:31.0023610Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T04:56:31.0284882Z Cleaning up orphan processes
+2026-12-04T04:56:31.0569971Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
