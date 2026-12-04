@@ -1,0 +1,25 @@
+# Independent review of the complete two-polygon result
+
+I reviewed the proof at SHA-256 `853a6aeb4d0f5584fa60b588c1f7d1334c4d93346003f84bb0933e65f3c887d8` and independently reproduced its remaining finite cases with exact integer and cyclotomic arithmetic. The conclusion concerns the union of **two complete regular polygons**, with arbitrary centers, radii, orders, phases and overlaps, under the no-three-collinear hypothesis. It is an all-orders result for that family, not the original unrestricted planar-set theorem.
+
+## Analytic reductions
+
+For a full regular polygon on the unit circle, the perpendicular bisectors of all vertex pairs belong to its symmetry axes. A point outside those axes sees all of its vertices at different distances. Since the required number for the union is at most the larger polygon's order, every off-circle point in a hypothetical counterexample must be on an axis. A pin on an axis gives a torsion cosine spectrum. Its constant term differs from that of the old chord spectrum because the pin is off the circle. The reviewed Beukers–Smyth area-two argument bounds the overlap by twelve, hence the larger order minus twelve is a lower bound. The stated order-gap cutoff is sufficient, even with common sites.
+
+I checked the earlier near-order Fourier reduction in `../dihedral/nonconcentric.md`. With smaller order a, larger order a+d, and a >= 2d+5, the Fourier slots d+1 and d+2 and their conjugate partners each have one contributing binomial coefficient. Equality of the moduli would force the same radius ratio to equal two distinct products. Writing x=a/2-k and c_i=a/2+i turns their logarithms into sums of atanh(x/c_i)/x; the positive-power expansion makes each strictly increasing in x. The contradiction therefore covers the stated range. I also reviewed the equal-order proof's modulus comparison, its even-order axis count, and its odd-order cyclotomic cases, including the one shared vertex when the order is prime to three. These arguments retain the actual union cardinality where an overlap matters.
+
+The circle-plus-center case has its own elementary proof. For an odd number of sites on a circle to attain only half as many old chord lengths, every translate of the angular set must equal its difference set, forcing the complete regular odd polygon. Its radius is not a chord, so adding the center gives a new distance. Thus the off-circle, noncentral pin exists in precisely the cases in which it is used.
+
+The residual inequalities leave only gaps at most twenty-three and orders at most seventy-three. Earlier independently reviewed complete-core certificates cover larger order at most thirty-two. For orders thirty-three through seventy-three, it is enough to test a single pin, at the largest required target over the remaining smaller orders.
+
+## Independent exact arithmetic
+
+`independent_integer.py` imports the integer interval primitives from `../theory/uniform_ring_integer_check.py`. Those primitives use dyadic endpoints at scale 2^180, exact rational Machin bounds for pi, consecutive cosine Taylor sums with proved remainder signs, directed integer division, and integer square-root endpoints. No floating-point transcendental evaluation enters this replay.
+
+Each hypothetical overlap between an old chord A and a pin cosine c gives the two quadratic roots r = c +/- sqrt(c^2 - 1 + A). The verifier includes both signed roots for odd orders and only nonnegative radii on unoccupied axes for even orders. It discards a negative discriminant only when its entire enclosing interval is negative. An interval containing zero is replaced by an exact zero radical only after a cyclotomic-field identity verifies the discriminant. Similarly, a root at 0, 1 or -1 is removed only after exact substitution in its defining quadratic and verification of its signed branch. All other cases must pass strict disjoint-interval counting.
+
+The first implementation of this independent verifier used Python equality with integer zero for SymPy algebraic numbers. SymPy does not coerce that comparison as intended; a diagnostic exposed it on the exact radius-one root at order thirty-three. It was corrected to the algebraic type's zero test before the successful run. No mathematical case was removed in response to the failed count.
+
+The completed exact replay exited zero and matched **every field of all forty-one original output records**, including all 36,400 retained radius comparisons, the list of 301 covered order pairs, all exclusions and all minima. Its byte-level output also matched the original JSONL. The smallest surplus above the required target was three. This independently certifies the finite residual; agreement at different floating-point precisions is not the basis for this conclusion.
+
+The remaining prerequisites are the explicitly linked earlier regular-core and concentric-circle proofs and the published small-cardinality bounds. This review is an ordinary mathematical and computational audit. There is no Lean proof of this entire family theorem or an unrestricted prize submission in these files.

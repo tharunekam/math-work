@@ -62,3 +62,5 @@ Fifth checkpoint: EXACT-CASE-CHECKPOINT.md records independently replayed Eisens
 Sixth checkpoint: GEOMETRIC-CORE-CHECKPOINT.md preserves independently reviewed eight-cocircular, square and regular-hexagon results, plus exact conditional exclusions for226 of the228 published ten-point candidates. The remaining two are not resolved; the original target remains open.
 
 Seventh checkpoint: FINITE-THEOREM-CHECKPOINT.md records the sharp unrestricted real-plane results at16/17, the complete228-pattern reconstruction with its published enumeration prerequisite, independently audited Eisenstein results through29, and a third checked Lean helper. The all-cardinality target remains open; no submission or merge.
+
+Eighth checkpoint: UNIFORM-RESULTS-CHECKPOINT.md adds Lean-verified exclusions for203 explicit patterns, the reviewed all-orders theorem for two arbitrary complete regular polygons, uniform circle and bounded-rank results, and independent integer certificates. The unrestricted original target remains open, unsubmitted and unmerged.

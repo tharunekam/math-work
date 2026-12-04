@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker_id": "w05",
-  "updated_at": "2026-12-04T02:58:39.859017+00:00",
+  "updated_at": "2026-12-04T03:10:25.415194+00:00",
   "status": "active_research",
   "active_run": "w05-e9b14dc2-20261203-justin-open",
   "active_target": "JSP-000899",
@@ -73,6 +73,18 @@
         ],
         "receipt_path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/theory/lean/descent-checker-receipt.json",
         "scope": "Rational substitution and primitive quartic obstructions only; no whole descent, geometric theorem or original target."
+      },
+      {
+        "path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/lean/BisectorPatterns.lean",
+        "source_sha256": "8ea623f3a5301efc72df50614e53dd22e00032508692bba76a5c2637080c8c3b",
+        "lean_exit_code": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "receipt_path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/lean/bisector-checker-receipt.json",
+        "scope": "Genuine real-plane no3 exclusion for203 explicit ten-point equality patterns; not classification completeness, remaining25 patterns or original target."
       }
     ],
     "finite_real_result": {
@@ -86,11 +98,28 @@
       "external_prerequisite": "Szollosi-Ostergard DOI10.37236/8565 Table9 candidate upper bound228",
       "proof_path": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/ten_core_audit/sixteen_seventeen.md"
     },
-    "eisenstein_cardinalities_through": 29
+    "eisenstein_cardinalities_through": 29,
+    "reviewed_uniform_results": [
+      {
+        "statement": "Any union of two complete regular polygons satisfies the bound under no3",
+        "proof": "two_complete_polygons/proof.md",
+        "full_lean_verified": false
+      },
+      {
+        "statement": "Circle with off-circle noncentral pin has k-O(1) distances, eventually at least k-22",
+        "proof": "uniform_circle/pinned_circle.md",
+        "full_lean_verified": false
+      },
+      {
+        "statement": "Fixed multiplicative rank implies half-distance bound beyond explicit rank-dependent threshold",
+        "proof": "multiplicative_rank/proof.md",
+        "full_lean_verified": false
+      }
+    ]
   },
-  "next_action": "Finish actual Lean check of203 bisector obstructions; independently review uniform-circle and multiplicative-rank arguments. Seek an all-cardinality real-plane proof or exact counterexample. Require full original-target proof and authentic checker receipt before submission.",
+  "next_action": "Seek a global geometric consequence of minimal-counterexample color-cover/Gram structure or an inverse circle/rank theorem. Preserve independently checked scope. Require a full original-target proof and authentic checker receipt before any solution registration.",
   "repository": "tharunekam/math-work",
-  "checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/FINITE-THEOREM-CHECKPOINT.md",
+  "checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899/UNIFORM-RESULTS-CHECKPOINT.md",
   "worker_generation": 16,
   "target_generation": 1,
   "historical_seed": {
@@ -117,19 +146,19 @@
     "status": "preserved; not solved; user explicitly requested a new genuine-open Justin Sun problem"
   },
   "latest_research_checkpoint": "research/math-fleet/workers/w05/runs/20261203T2355Z-jsp000899",
-  "research_status": "Original target open. Reviewed sharp unrestricted real-plane results at16/17, complete228 real patterns with published candidate-count prerequisite, simplified203+10+12+3 exclusion, independently audited Eisenstein bounds through29. Three Lean helpers checked; bisector-pattern formalization in progress.",
+  "research_status": "Original target open. Reviewed sharp unrestricted16/17 and Eisenstein through29. Four Lean helper files checked, including203 genuine geometric pattern exclusions. Reviewed all-orders two-complete-polygon theorem, arbitrary-circle/off-circle-pin and bounded-multiplicative-rank theorems, with independent exact finite certificates.",
   "active_subtasks": [
     {
       "owner": "candidate_feasibility",
-      "scope": "Compile and independently audit203 bisector obstructions in Lean"
+      "scope": "Minimal-counterexample color-cover and prescribed-edge spanning-tree structure"
     },
     {
       "owner": "cross_session_audit",
-      "scope": "Independent audit of uniform-circle and torsion-point arguments"
+      "scope": "Independent structural audit and actual four-point Euclidean compatibility"
     },
     {
       "owner": "prize_rules",
-      "scope": "Uniform all-orders geometric and multiplicative-rank arguments"
+      "scope": "Unrestricted inverse geometry beyond the circle/rank hypotheses"
     }
   ]
 }
