@@ -27,7 +27,8 @@ theorem separable_load_product
   classical
   calc
     _ = ∑ u, ∑ v, ∑ i, ∑ j, (a i u * c j u) * (b i v * d j v) := by
-      simp only [Finset.sum_mul, Finset.mul_sum]
+      simp only [Finset.sum_mul]
+      simp only [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro u _
       apply Finset.sum_congr rfl
@@ -37,19 +38,24 @@ theorem separable_load_product
       apply Finset.sum_congr rfl
       intro j _
       ring
-    _ = ∑ u, ∑ i, ∑ j, ∑ v, (a i u * c j u) * (b i v * d j v) := by
+    _ = ∑ u, ∑ i, ∑ v, ∑ j, (a i u * c j u) * (b i v * d j v) := by
       apply Finset.sum_congr rfl
       intro u _
-      rw [Finset.sum_comm]
+      exact Finset.sum_comm
+    _ = ∑ i, ∑ u, ∑ v, ∑ j, (a i u * c j u) * (b i v * d j v) := Finset.sum_comm
+    _ = ∑ i, ∑ u, ∑ j, ∑ v, (a i u * c j u) * (b i v * d j v) := by
       apply Finset.sum_congr rfl
       intro i _
-      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro u _
+      exact Finset.sum_comm
     _ = ∑ i, ∑ j, ∑ u, ∑ v, (a i u * c j u) * (b i v * d j v) := by
-      rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro i _
-      rw [Finset.sum_comm]
-    _ = _ := by simp only [Finset.sum_mul, Finset.mul_sum]
+      exact Finset.sum_comm
+    _ = _ := by
+      simp only [Finset.sum_mul]
+      simp only [Finset.mul_sum]
 
 theorem grid_example_strict_test :
     (1 : ℚ) ≤ 605 / 512 ∧

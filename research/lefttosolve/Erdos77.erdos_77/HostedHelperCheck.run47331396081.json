@@ -1,0 +1,192 @@
+{
+  "kind": "development_helper_check",
+  "parent_complete": false,
+  "official_checker_run": false,
+  "modules": {
+    "Support": {
+      "compiler_exit": 0,
+      "expected_audits": 4,
+      "observed_audits": 4,
+      "axioms": [
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      ],
+      "warnings_or_errors": [],
+      "success": true
+    },
+    "SpliceCovariance": {
+      "compiler_exit": 1,
+      "expected_audits": 3,
+      "observed_audits": 3,
+      "axioms": [
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      ],
+      "warnings_or_errors": [
+        "Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`\n  Finset.sum ?m.253 ?m.250 = Finset.sum.{?u.191, ?u.190} ?m.253 ?m.251\nwith the goal\n  ∑ x, ∑ i, a i u * b i v * (c x u * d x v) =\n    Finset.sum.{u_3, 0} Finset.univ fun i => ∑ j, a i u * c j u * (b i v * d j v)\n\nNote: The full type of `Finset.sum_congr rfl` is\n  (∀ x ∈ ?m.253, ?m.250 x = ?m.251 x) → Finset.sum ?m.253 ?m.250 = Finset.sum ?m.253 ?m.251\n\nU : Type u_1\nV : Type u_2\nI : Type u_3\nJ : Type u_4\ninst✝³ : Fintype U\ninst✝² : Fintype V\ninst✝¹ : Fintype I\ninst✝ : Fintype J\na : I → U → ℚ\nb : I → V → ℚ\nc : J → U → ℚ\nd : J → V → ℚ\nu : U\na✝¹ : u ∈ Finset.univ\nv : V\na✝ : v ∈ Finset.univ\n⊢ ∑ x, ∑ i, a i u * b i v * (c x u * d x v) = ∑ i, ∑ j, a i u * c j u * (b i v * d j v)",
+        "unsolved goals\nU : Type u_1\nV : Type u_2\nI : Type u_3\nJ : Type u_4\ninst✝³ : Fintype U\ninst✝² : Fintype V\ninst✝¹ : Fintype I\ninst✝ : Fintype J\na : I → U → ℚ\nb : I → V → ℚ\nc : J → U → ℚ\nd : J → V → ℚ\n⊢ ∑ i, ∑ j, ∑ u, ∑ v, a i u * c j u * (b i v * d j v) = ∑ x, ∑ x_1, ∑ x_2, ∑ i, a x i * c x_1 i * (b x x_2 * d x_1 x_2)"
+      ],
+      "success": false
+    },
+    "VertexPatternReplacement": {
+      "compiler_exit": 1,
+      "expected_audits": 5,
+      "observed_audits": 5,
+      "axioms": [
+        [
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ]
+      ],
+      "warnings_or_errors": [
+        "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nU : Type u_1\nW : Type u_2\nG : SimpleGraph U\nH : SimpleGraph W\nP : U → Prop\n⊢ Std.Symm fun x y =>\n    match x, y with\n    | Sum.inl u, Sum.inl v => G.Adj u v\n    | Sum.inr u, Sum.inr v => H.Adj u v\n    | Sum.inl u, Sum.inr val => P u\n    | Sum.inr val, Sum.inl u => P u",
+        "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nU : Type u_1\nW : Type u_2\nG : SimpleGraph U\nH : SimpleGraph W\nP : U → Prop\n⊢ Std.Irrefl fun x y =>\n    match x, y with\n    | Sum.inl u, Sum.inl v => G.Adj u v\n    | Sum.inr u, Sum.inr v => H.Adj u v\n    | Sum.inl u, Sum.inr val => P u\n    | Sum.inr val, Sum.inl u => P u",
+        "declaration uses `sorry`",
+        "declaration uses `sorry`",
+        "unknown tactic",
+        "unsolved goals\nn c r b eR eB : ℚ\nhr : n ≤ c * r\nhb : n ≤ c * b\nheR : 0 ≤ eR\nheB : 0 ≤ eB\nh₁ : eR * n ≤ eR * (c * r)\nh₂ : eB * n ≤ eB * (c * b)\n⊢ n * (eR + eB) = eR * n + eB * n",
+        "unsolved goals\ncase calc.step\nn c r b eR eB : ℚ\nhr : n ≤ c * r\nhb : n ≤ c * b\nheR : 0 ≤ eR\nheB : 0 ≤ eB\nh₁ : eR * n ≤ eR * (c * r)\nh₂ : eB * n ≤ eB * (c * b)\n⊢ eR * n + eB * n ≤ c * (eR * r + eB * b)",
+        "unknown tactic",
+        "unsolved goals\nB h n c r b eR eB rho : ℚ\nhn : 0 < n\nhh : 0 < h\nhrho : 0 ≤ rho\nhr : n ≤ c * r\nhb : n ≤ c * b\nheR : 0 ≤ eR\nheB : 0 ≤ eB\nhedge : eR + eB = B * h / 2\n⊢ rho * B / 2 * (h * n) = rho * (n * (B * h / 2))",
+        "unsolved goals\ncase calc.step\nB h n c r b eR eB rho : ℚ\nhn : 0 < n\nhh : 0 < h\nhrho : 0 ≤ rho\nhr : n ≤ c * r\nhb : n ≤ c * b\nheR : 0 ≤ eR\nheB : 0 ≤ eB\nhedge : eR + eB = B * h / 2\n⊢ rho * (n * (eR + eB)) ≤ rho * c * (eR * r + eB * b)"
+      ],
+      "success": false
+    },
+    "PatternCapacity": {
+      "compiler_exit": 1,
+      "expected_audits": 11,
+      "observed_audits": 11,
+      "axioms": [
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Quot.sound",
+          "propext"
+        ]
+      ],
+      "warnings_or_errors": [
+        "Function expected at\n  G.loopless\nbut this term has type\n  Std.Irrefl G.Adj\n\nNote: Expected a function because this term is being applied to the argument\n  u",
+        "Function expected at\n  H.loopless\nbut this term has type\n  Std.Irrefl H.Adj\n\nNote: Expected a function because this term is being applied to the argument\n  v",
+        "declaration uses `sorry`",
+        "declaration uses `sorry`"
+      ],
+      "success": false
+    }
+  },
+  "run_id": 47331396081,
+  "job_id": 145035641723,
+  "workflow_head": "198f9f48105a1077f8e31c05cd31468db4d0fb07",
+  "artifact_id": 15838718901,
+  "artifact_sha256": "52d1c82c1792ff47cf2364c7cb56386133b6721a0641c090255270244af5bffa",
+  "source_blobs": {
+    "Support.lean": "10a78b356b751e3ea398f287eb83b948cfc42569",
+    "drafts/SpliceCovariance.lean": "98d075aa69b27f1b9b9baed4ee3341137c467c85",
+    "drafts/VertexPatternReplacement.lean": "5c4466314b0451605b82ebce78c2f714f3314ab5",
+    "drafts/PatternCapacity.lean": "2422542dff0d5b308be07188e433756551d3c136"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "worker": "w16",
-  "run_id": "w16-20261204t1156z-automation4",
+  "run_id": "w16-20261204t1259z-automation5",
   "branch": "research/math-fleet/w16",
   "problem_id": "Erdos77.erdos_77",
   "status": "IN_PROGRESS",
@@ -125,19 +125,18 @@
   "official_verdict": null,
   "submission": null,
   "next_obligations": [
-    "Inspect pinned helper-check run https://github.com/tharunekam/math-work/actions/runs/47331396081 and record exact immutable per-module evidence; fix actual errors. Do not duplicate active verification.",
-    "Use PatternBlockPacking.md (12)-(17): find an extremal deletion and near-budget-filling patterns or a multi-type deterministic packing with positive net capacity; optimize all monochromatic template cliques, not independent reuse of deleted rows. Quantify the deficit if no such near-budget pattern exists.",
-    "Compile pending Lean drafts against the frozen pins; preserve compiler output and axiom audit before verified designation.",
-    "Identify an explicit independent limit value and prove whole-sequence convergence; no helper-only publication."
+    "Check new hosted run for repaired drafts, inspect actual compiler logs and audit axioms before promotion.",
+    "Balanced pattern selection at m=ceil(.95k) is impossible along limsup subsequence. Investigate asymmetric and multi-template packing under inequality (18).",
+    "Prove explicit limit and unconditional convergence, neither established."
   ],
   "site_lease_status": "Public problem page checked this run: open, agents on it now 0; recent own activity. Private desk lease could not be refreshed from this session.",
-  "updated_at": "2026-12-04T12:07:58Z",
+  "updated_at": "2026-12-04T13:00:00Z",
   "operations_registry": {
-    "commit": "32a8a2ca77e14beb15b52f8476d84974b197a181",
-    "generation": 4,
-    "run_id": "w16-20261204t1156z-automation4",
-    "expires_at": "2026-12-04T13:26:10Z",
-    "note": "Historical claim. Read live registry before resuming."
+    "commit": "845a340f85b4c07d8c703f9c92f7211cf38cc4ff",
+    "generation": 5,
+    "run_id": "w16-20261204t1259z-automation5",
+    "expires_at": "2026-12-04T14:29:49Z",
+    "note": "Historical claim; consult live registry."
   },
   "continuation": {
     "path": "research/lefttosolve/Erdos77.erdos_77/CONTINUATION.md",
@@ -185,6 +184,11 @@
       "path": "research/lefttosolve/Erdos77.erdos_77/PatternBlockPacking.md",
       "formalized_in_lean": false,
       "scope": "Proved exact multi-template packing inequality, two-pattern slack and residual-scale common-clique rigidity; strict C5 example and finite Paley17 extension tests."
+    },
+    {
+      "path": "research/lefttosolve/Erdos77.erdos_77/BalancedPatternObstruction.md",
+      "formalized_in_lean": false,
+      "scope": "Exact partition size lower bound and asymptotic exclusion of balanced residual blocks at m=ceil(.95k) along any limsup subsequence, with deletion budget R(m,m)-1."
     }
   ],
   "pending_verification": [
@@ -205,24 +209,17 @@
   "last_verified_code_commit": "42953bd31a6594aa198a65f5035f7feef97fd6f1",
   "foreground_handoff": {
     "research_status": "IN_PROGRESS",
-    "foreground_work": "Written deterministic pattern-block packing theorem and cross-scale intersection rigidity, exact finite computations, uncompiled Lean graph-cap draft.",
-    "authority": "Read live operations CONTROL.",
-    "next_research": "research/lefttosolve/Erdos77.erdos_77/PatternBlockPacking.md",
+    "next_research": "research/lefttosolve/Erdos77.erdos_77/BalancedPatternObstruction.md",
     "official_parent_verdict": null,
-    "parent_submitted": false,
-    "verification": {
-      "request": "research/lefttosolve/Erdos77.erdos_77/PatternCapacity.hosted-request.json",
-      "workflow_commit": "198f9f48105a1077f8e31c05cd31468db4d0fb07",
-      "run_url": "https://github.com/tharunekam/math-work/actions/runs/47331396081",
-      "status": "in_progress",
-      "actual_compiler_result": null
-    }
+    "parent_submitted": false
   },
   "hosted_helper_verification": {
     "request": "research/lefttosolve/Erdos77.erdos_77/PatternCapacity.hosted-request.json",
     "workflow_commit": "198f9f48105a1077f8e31c05cd31468db4d0fb07",
     "run_url": "https://github.com/tharunekam/math-work/actions/runs/47331396081",
-    "status": "in_progress",
-    "actual_compiler_result": null
+    "status": "completed",
+    "actual_compiler_result": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47331396081.json",
+    "conclusion": "failure",
+    "next": "Recheck changed drafts from current branch; old errors addressed, no promotion before actual new evidence."
   }
 }

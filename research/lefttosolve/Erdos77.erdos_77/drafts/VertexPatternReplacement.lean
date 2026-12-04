@@ -1,4 +1,5 @@
 import Support
+import Mathlib.Tactic.Ring
 
 /-!
 Uncompiled development draft for the vertex-pattern replacement and
@@ -18,18 +19,18 @@ def rowSplice {U W : Type*} (G : SimpleGraph U) (H : SimpleGraph W)
     | Sum.inr u, Sum.inr v => H.Adj u v
     | Sum.inl u, Sum.inr _ => P u
     | Sum.inr _, Sum.inl u => P u
-  symm := by
+  symm := ⟨by
     intro x y h
     cases x <;> cases y
     · exact h.symm
     · exact h
     · exact h
-    · exact h.symm
-  loopless := by
+    · exact h.symm⟩
+  loopless := ⟨by
     intro x
     cases x with
-    | inl u => exact G.loopless u
-    | inr w => exact H.loopless w
+    | inl u => exact G.loopless.irrefl u
+    | inr w => exact H.loopless.irrefl w⟩
 
 theorem compl_rowSplice {U W : Type*} (G : SimpleGraph U)
     (H : SimpleGraph W) (P : U → Prop) :

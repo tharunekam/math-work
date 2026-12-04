@@ -45,8 +45,8 @@ def appendBlock {U V : Type*} (G : SimpleGraph U) (H : SimpleGraph V)
   loopless := ⟨by
     intro x
     cases x with
-    | inl u => exact G.loopless u
-    | inr v => exact H.loopless v⟩
+    | inl u => exact G.loopless.irrefl u
+    | inr v => exact H.loopless.irrefl v⟩
 
 theorem compl_appendBlock {U V : Type*} (G : SimpleGraph U)
     (H : SimpleGraph V) (P : U → Prop) :
@@ -216,6 +216,22 @@ theorem intersection_loss_lt {F : ℕ → ℕ → ℕ}
   have hle := mono (le_min hr hn) hs
   omega
 
+/-- A necessary deletion budget for a partition with restricted red and
+blue clique caps. This is the size obstruction complementary to packing. -/
+theorem partition_budget_lower {U : Type*} [Fintype U]
+    (G : SimpleGraph U) (A D : Finset U) (k s t n h : ℕ)
+    (hn : n = A.card + D.card + h)
+    (hG : G.CliqueFree k) (hGc : Gᶜ.CliqueFree k)
+    (hA : ∀ S ⊆ A, ¬ G.IsNClique s S)
+    (hD : ∀ S ⊆ D, ¬ Gᶜ.IsNClique t S) :
+    n ≤ h + (SimpleGraph.classicalRamsey s k - 1) +
+      (SimpleGraph.classicalRamsey t k - 1) := by
+  have ha := Erdos77Deletion.card_le_ramsey_pred G A s k hA hGc
+  have hd := Erdos77Deletion.card_le_ramsey_pred Gᶜ D t k hD
+    (by simpa using hG)
+  omega
+
+#print axioms partition_budget_lower
 #print axioms capOn_mono
 #print axioms capOn_of_cliqueFree
 #print axioms cliqueFree_of_capOn
