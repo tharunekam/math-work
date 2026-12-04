@@ -90,6 +90,7 @@ int main(int argc,char**argv){
  w={a,u,x0,x1,y0,a,h,u,y1};
  Aff noncell{};for(int j=1;j<6;j++)noncell=plus(noncell,var(j));
  constraints={plus(noncell,cn(-3*K)),plus(cn(3*K),noncell,-1)};
+ if(argc>4){int j=std::atoi(argv[4]);if(j!=3&&j!=4)return 3;I t=argc>5?std::atoll(argv[5]):10;constraints.push_back(plus(cn(t*D),var(j),-100));}
  for(int j:{2,3,4})constraints.push_back(plus(var(j),x0,-1));
  for(int s=1;s<=all;s++){
   bool independent=true;Aff mass{};

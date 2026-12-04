@@ -14,7 +14,11 @@ No upstream PR was created for this target. The exact proof path was absent on u
 
 [Run 47303076438](https://github.com/tharunekam/math-work/actions/runs/47303076438) / job 144939195758 fetched all five canonical files from upstream commit `1a7b35a0e59dee0180f66894ad88426baf98619e`, checked the source blobs and dependency pins, and built the actual root reduction. It then checked `MathFleetCanonicalVega.Residual → _root_.OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1`, using the worker proof body at `f275ffbdca643b41a0f504886e0bb06e2e6aec21`. Both commands exited zero with empty stderr; the conditional theorem depends on exactly the three permitted axioms. The residual was an explicit parameter, not a proved fact. No official full-target acceptance or upstream PR exists.
 
-## Current remaining obligation
+## Five upper caps suffice in the mixed-weight region
+
+[Run 47305031505](https://github.com/tharunekam/math-work/actions/runs/47305031505) / job 144947152743 accepted all ten supplementary declarations, including `MathFleetVegaLift.five_cap_sparse` at `dae625cb7d7027e396fb617d9f9937fc5ac6f82f`. In place of all 16 box upper bounds, it retains just the bounds on coordinates 10,12,13,14,15 (42,182,176,16,16 in thousandths). The original coordinate lower vector and normalization suffice otherwise. If a base is too heavy, a trimmed base gives a sparse mask directly. Verified helper scopes now contain 300 distinct declarations. The assembled worker source invokes this stronger result; a conditional actual-import check is separate from proving its remaining premise.
+
+## Previous five-region dispatcher
 
 [Run 47304806498](https://github.com/tharunekam/math-work/actions/runs/47304806498) / job 144944999428 checked `H1_of_remaining` at `ba6b7757d00caecb9aa3b0a91c79f71844e21b3f`. The assembled worker source now dispatches five verified regions. Its only `sorry` is under all the original H1 hypotheses, plus exclusions of the bounded-degree case, heavy vertex, both pentagon criteria, and the three-mask box. The imported-H1 smoke test above established compatibility for the earlier three-region assembly; the five-region dispatcher was kernel-checked on the byte-identical H1 definition. This brings the six helper scopes to 290 distinct audited declarations, in addition to the actual-import conditional smoke test. These figures count declarations, not solved problems.
 

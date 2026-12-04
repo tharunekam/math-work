@@ -6109,11 +6109,228 @@ theorem three_mask_sparse (w : V → ℝ) (hsum : (∑ v, w v) = 1)
 
 end MathFleetVegaLift
 
+namespace MathFleetVegaLift
+
+open MathFleetVegaStructure
+open scoped BigOperators
+
+def trimmed1 : Finset V := {L 6, L 7, R 0, R 2, R 3, R 7}
+
+theorem trimmed_mass1 (w : V → ℝ) :
+    mass w trimmed1 = w (L 6) + w (L 7) + w (R 0) + w (R 2) + w (R 3) + w (R 7) := by
+  norm_num [mass, trimmed1, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem trimmed_energy1 (w : V → ℝ) :
+    Q (choose w trimmed1 (L 5)) =
+      2 * (w (L 6) * w (R 2) + w (L 7) * w (R 2) + w (R 2) * w (R 3) + w (R 3) * w (R 7)) := by
+  rw [Q_expansion]
+  simp only [choose, trimmed_mass1]
+  norm_num [trimmed1, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+def trimmed2 : Finset V := {L 0, L 1, L 2, R 3, R 5, R 6}
+
+theorem trimmed_mass2 (w : V → ℝ) :
+    mass w trimmed2 = w (L 0) + w (L 1) + w (L 2) + w (R 3) + w (R 5) + w (R 6) := by
+  norm_num [mass, trimmed2, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem trimmed_energy2 (w : V → ℝ) :
+    Q (choose w trimmed2 (R 1)) =
+      2 * (w (L 0) * w (R 3) + w (L 1) * w (R 3) + w (L 2) * w (R 3)) := by
+  rw [Q_expansion]
+  simp only [choose, trimmed_mass2]
+  norm_num [trimmed2, L, R, Fin.ext_iff, Sum.inl_ne_inr, Sum.inr_ne_inl] <;> ring
+
+theorem five_cap_linear (w : V → ℝ) (hsum : (∑ v, w v) = 1)
+    (hf : ∀ v, lower v ≤ 1000 * w v) :
+    mass w mask0 ≤ 1/2 ∧ 1/2 - mass w mask0 ≤ w (R 0) ∧
+    1/2 - mass w mask1 ≤ w (R 4) ∧ 1/2 - mass w mask2 ≤ w (R 4) ∧
+    mass w trimmed1 ≤ 1/2 ∧ mass w trimmed2 ≤ 1/2 ∧
+    (w (L 6) + w (L 7) + w (R 3)) + (w (R 2) + w (R 7)) ≤ 1/4 ∧
+    (w (L 0) + w (L 1) + w (L 2)) + w (R 3) ≤ 1/4 := by
+  have h0 := hf (L 0)
+  have h1 := hf (L 1)
+  have h2 := hf (L 2)
+  have h3 := hf (L 3)
+  have h4 := hf (L 4)
+  have h5 := hf (L 5)
+  have h6 := hf (L 6)
+  have h7 := hf (L 7)
+  have h8 := hf (R 0)
+  have h9 := hf (R 1)
+  have h10 := hf (R 2)
+  have h11 := hf (R 3)
+  have h12 := hf (R 4)
+  have h13 := hf (R 5)
+  have h14 := hf (R 6)
+  have h15 := hf (R 7)
+  rw [sum_V] at hsum
+  norm_num [lower, L, R] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15
+  rw [mass0, mass1, mass2, trimmed_mass1, trimmed_mass2]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    linarith only [hsum, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15]
+
+theorem bipartite_quarter_budget {a b q : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hab : a + b ≤ 1/4) (hq : q ≤ 2*a*b) : 25*q < 1 := by
+  have hpos : 0 ≤ 1/4 + (a + b) := by positivity
+  nlinarith only [hq, sq_nonneg (a-b), mul_nonneg (sub_nonneg.mpr hab) hpos]
+
+theorem trimmed_sparse1 (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
+    (h : (w (L 6) + w (L 7) + w (R 3)) + (w (R 2) + w (R 7)) ≤ 1/4) :
+    25 * Q (choose w trimmed1 (L 5)) < 1 := by
+  refine bipartite_quarter_budget ?_ ?_ h ?_
+  · exact add_nonneg (add_nonneg (hw _) (hw _)) (hw _)
+  · exact add_nonneg (hw _) (hw _)
+  · rw [trimmed_energy1]
+    nlinarith only [mul_nonneg (hw (L 6)) (hw (R 7)), mul_nonneg (hw (L 7)) (hw (R 7))]
+
+theorem trimmed_sparse2 (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
+    (h : (w (L 0) + w (L 1) + w (L 2)) + w (R 3) ≤ 1/4) :
+    25 * Q (choose w trimmed2 (R 1)) < 1 := by
+  refine bipartite_quarter_budget ?_ ?_ h ?_
+  · exact add_nonneg (add_nonneg (hw _) (hw _)) (hw _)
+  · exact hw _
+  · rw [trimmed_energy2]
+    nlinarith only []
+
+theorem one_small_energy_five (p : V → ℝ) (hp : ∀ v, 0 ≤ p v)
+    (hs : (∑ v, p v) = 1)
+    (u10 : 155 * p (R 2) ≤ 21)
+    (u12 : 155 * p (R 4) ≤ 21)
+    (u13 : 155 * p (R 5) ≤ 21)
+    (u14 : 155 * p (R 6) ≤ 16)
+    (u15 : 155 * p (R 7) ≤ 16) :
+    energy0 (row p 1) 1 < 40000 ∨
+      energy1 (row p 1) 1 < 40000 ∨ energy2 (row p 1) 1 < 40000 := by
+  by_contra! hh
+  obtain ⟨h0, h1, h2⟩ := hh
+  have hc := moment_identity p
+  rw [hs] at hc
+  have hr := remainder_nonnegative p hp
+  have hb : (3317 : ℝ) ≤ combined p 1 := by nlinarith only [hc, hr]
+  have hmarg : 155 * p (R 4) - 21 ≤ 0 := by
+    linarith only [u12]
+  have rlt0 : (155 * p (R 2) - 21) * p (L 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 6))
+    linarith only [u10]
+  have rlt1 : (155 * p (R 2) - 21) * p (L 7) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 7))
+    linarith only [u10]
+  have rlt2 : (155 * p (R 4) - 21) * p (R 5) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 5))
+    linarith only [u12]
+  have rlt3 : (155 * p (R 4) - 21) * p (R 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 6))
+    linarith only [u12]
+  have rlt4 : (155 * p (R 5) - 21) * p (L 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 6))
+    linarith only [u13]
+  have rlt5 : (155 * p (R 5) - 21) * p (L 7) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 7))
+    linarith only [u13]
+  have rlt6 : (155 * p (R 5) - 21) * p (R 0) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 0))
+    linarith only [u13]
+  have rlt7 : (155 * p (R 6) - 16) * p (L 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 6))
+    linarith only [u14]
+  have rlt8 : (155 * p (R 6) - 16) * p (L 7) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (L 7))
+    linarith only [u14]
+  have rlt9 : (155 * p (R 6) - 16) * p (R 0) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 0))
+    linarith only [u14]
+  have rlt10 : (155 * p (R 7) - 16) * p (R 5) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 5))
+    linarith only [u15]
+  have rlt11 : (155 * p (R 7) - 16) * p (R 6) ≤ 0 := by
+    apply mul_nonpos_of_nonpos_of_nonneg _ (hp (R 6))
+    linarith only [u15]
+  unfold combined at hb
+  nlinarith only [hb, h0, h1, h2, hmarg, rlt0, rlt1, rlt2, rlt3, rlt4, rlt5, rlt6, rlt7, rlt8, rlt9, rlt10, rlt11]
+
+theorem five_cap_sparse (w : V → ℝ) (hsum : (∑ v, w v) = 1)
+    (hf : ∀ v, lower v ≤ 1000 * w v)
+    (h10 : 1000 * w (R 2) ≤ 42)
+    (h12 : 1000 * w (R 4) ≤ 182)
+    (h13 : 1000 * w (R 5) ≤ 176)
+    (h14 : 1000 * w (R 6) ≤ 16)
+    (h15 : 1000 * w (R 7) ≤ 16) :
+    ∃ (I : Finset V) (j : V), j ∉ I ∧ mass w I ≤ 1/2 ∧
+      1/2 - mass w I ≤ w j ∧ 25 * Q (choose w I j) < 1 := by
+  obtain ⟨hm0, hr0, hr1, hr2, htrim1, htrim2, hsub1, hsub2⟩ :=
+    five_cap_linear w hsum hf
+  have hw (v : V) : 0 ≤ w v := by
+    have hl : 0 ≤ lower v := by
+      rcases v with i | i <;> fin_cases i <;> norm_num [lower]
+    linarith only [hl, hf v]
+  by_cases hm1 : mass w mask1 ≤ 1/2
+  · by_cases hm2 : mass w mask2 ≤ 1/2
+    · let p : V → ℝ := fun v => (1000 * w v - lower v) / 155
+      have hp (v : V) : 0 ≤ p v := div_nonneg (sub_nonneg.mpr (hf v)) (by norm_num)
+      have hs : (∑ v, p v) = 1 := by
+        rw [sum_V] at hsum ⊢
+        dsimp only [p]
+        norm_num [lower, L, R]
+        linarith only [hsum]
+      have u10 : 155 * p (R 2) ≤ 21 := by
+        norm_num [p, lower, L, R]
+        linarith only [h10]
+      have u12 : 155 * p (R 4) ≤ 21 := by
+        norm_num [p, lower, L, R]
+        linarith only [h12]
+      have u13 : 155 * p (R 5) ≤ 21 := by
+        norm_num [p, lower, L, R]
+        linarith only [h13]
+      have u14 : 155 * p (R 6) ≤ 16 := by
+        norm_num [p, lower, L, R]
+        linarith only [h14]
+      have u15 : 155 * p (R 7) ≤ 16 := by
+        norm_num [p, lower, L, R]
+        linarith only [h15]
+      have eqrow : row p 1 = fun v => 1000 * w v := by
+        funext v
+        dsimp only [row, p]
+        ring
+      have hh := one_small_energy_five p hp hs u10 u12 u13 u14 u15
+      rw [eqrow] at hh
+      rcases hh with h | h | h
+      · refine ⟨mask0, R 0, by decide, hm0, hr0, ?_⟩
+        rw [graph_energy0] at h
+        linarith only [h]
+      · refine ⟨mask1, R 4, by decide, hm1, hr1, ?_⟩
+        rw [graph_energy1] at h
+        linarith only [h]
+      · refine ⟨mask2, R 4, by decide, hm2, hr2, ?_⟩
+        rw [graph_energy2] at h
+        linarith only [h]
+    · refine ⟨trimmed2, R 1, by decide, htrim2, ?_, trimmed_sparse2 w hw hsub2⟩
+      rw [trimmed_mass2]
+      rw [mass2] at hm2
+      linarith only [hm2]
+  · refine ⟨trimmed1, L 5, by decide, htrim1, ?_, trimmed_sparse1 w hw hsub1⟩
+    rw [trimmed_mass1]
+    rw [mass1] at hm1
+    linarith only [hm1]
+
+end MathFleetVegaLift
+
 namespace MathFleetCanonicalVega
 
 open scoped Classical
 
-def Remaining : Prop :=
+def FiveCapRegion (w : MathFleetVegaStructure.V → ℝ) : Prop :=
+  (∀ v, MathFleetVegaLift.lower v ≤ 1000 * w v) ∧
+  1000 * w (MathFleetVegaStructure.R 2) ≤ 42 ∧
+  1000 * w (MathFleetVegaStructure.R 4) ≤ 182 ∧
+  1000 * w (MathFleetVegaStructure.R 5) ≤ 176 ∧
+  1000 * w (MathFleetVegaStructure.R 6) ≤ 16 ∧
+  1000 * w (MathFleetVegaStructure.R 7) ≤ 16
+
+def RemainingFiveCap : Prop :=
   let V := Fin 8 ⊕ Fin 8
   let adj : V → V → Prop := fun x y =>
     match x, y with
@@ -6154,12 +6371,12 @@ def Remaining : Prop :=
         6 * (∑ v ∈ MathFleetC5Incidence.extraTwins graph.Adj c, w v)) →
     (¬ ∃ c : Fin 5 → V, (∀ i j, graph.Adj (c i) (c j) ↔ MathFleetC5Incidence.cycAdj i j) ∧
       (∀ i, 9 / 50 ≤ w (c i)) ∧ (∑ v ∈ (MathFleetC5Incidence.literalSet c)ᶜ, w v) ≤ 1 / 20) →
-    (¬ ∀ v, MathFleetVegaLift.lower v ≤ 1000 * w v ∧ 1000 * w v ≤ MathFleetVegaLift.upper v) →
+    (¬ FiveCapRegion w) →
     ∃ (I : Finset V) (j : V), j ∉ I ∧
       (∑ z ∈ I, w z) ≤ 1 / 2 ∧ 1 / 2 - (∑ z ∈ I, w z) ≤ w j ∧
       25 * Q (choose w I j) ≤ 1
 
-theorem H1_of_remaining (hr : Remaining) : H1 := by
+theorem H1_of_remaining_five_cap (hr : RemainingFiveCap) : H1 := by
   apply H1_of_residual
   unfold Residual
   dsimp only
@@ -6181,8 +6398,9 @@ theorem H1_of_remaining (hr : Remaining) : H1 := by
         (∑ v ∈ I, w v) ≤ 2 / 5 := fun I hI => le_of_lt (hind I hI)
     exact from_mask (MathFleetC5Incidence.literal_cycle_sparse_mask graph c
       MathFleetVegaStructure.adj_triangle_free hc w hw hs hi hwc hout)
-  by_cases hbox : ∀ v, MathFleetVegaLift.lower v ≤ 1000 * w v ∧ 1000 * w v ≤ MathFleetVegaLift.upper v
-  · obtain ⟨I,j,hj,hm,he,hq⟩ := MathFleetVegaLift.three_mask_sparse w hs hbox
+  by_cases hbox : FiveCapRegion w
+  · obtain ⟨hf,h10,h12,h13,h14,h15⟩ := hbox
+    obtain ⟨I,j,hj,hm,he,hq⟩ := MathFleetVegaLift.five_cap_sparse w hs hf h10 h12 h13 h14 h15
     exact from_mask ⟨I,j,hj,hm,he,le_of_lt hq⟩
   · exact hr w hw hs h01 h34 h16 h47 hb hdens hind hobs hcore hdeg hlight hfar lit hbox
 
@@ -6191,8 +6409,8 @@ end MathFleetCanonicalVega
 /- Worker research proof: the remaining obligation is the mixed-weight region. -/
 theorem OMA.solution : OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1 := by
   change MathFleetCanonicalVega.H1
-  apply MathFleetCanonicalVega.H1_of_remaining
-  unfold MathFleetCanonicalVega.Remaining
+  apply MathFleetCanonicalVega.H1_of_remaining_five_cap
+  unfold MathFleetCanonicalVega.RemainingFiveCap
   dsimp only
   intro w hw hsum h01 h34 h16 h47 hbal hdens hind hobs hcore hdeg hlight hfar hlit hbox
   sorry
