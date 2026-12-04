@@ -222,3 +222,7 @@ The twenty-fourth archive, all-six-term-lcm-repetitions.tar.gz, contains the com
 ## Checkpoint 27
 
 The twenty-fifth archive, seven-term-and-all-shifts-to-sixty.tar.gz, contains all six seven-term/shift certificates including independent original-LCM enumeration, both merge receipts, and two new checked Lean files. See CHECKPOINT_TWENTY_SEVEN_MANIFEST.json.
+
+## Checkpoint 28
+
+The twenty-sixth archive, complete-seven-fifth-binomial-ratios.tar.gz, contains the final two fifth-binomial equations, independent enumerations and the seven-term rank checks. See CHECKPOINT_TWENTY_EIGHT_MANIFEST.json.
