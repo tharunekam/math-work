@@ -1,0 +1,15 @@
+# Unmatched vertices for an arbitrary family of diameters
+
+Let $n=2d+2$ planar sites realize $d$ positive distances. Choose *any* family of $k\ge2$ vertex-disjoint diameter segments. Write $h=d+1-k$, so that $2h$ sites lie outside the chosen segments, and let $L=2\lceil\exp(3\cdot 24^{12})\rceil+20$. Then with $C=34h+1$ one has
+\[
+                     n\le 2C-1+2L(2C)(2C-1).
+\]
+Thus any counterexample of this cardinality leaves $\Omega(\sqrt n)$ sites uncovered by every matching of diameter segments, even if the full diameter graph has additional edges. The quantitative constant comes from a published unit-equation theorem and is not practical for small $n$.
+
+List only the $2k$ chosen endpoints as $p_0,\ldots,p_{2k-1}$ in counterclockwise order. They are exposed, and distinct chosen diameters must cross, so each chosen pair is $p_i,p_{i+k}$. All indices below can be lifted periodically. For $1\le t$ with $t+1<k$, put $x=p_i,u=p_{i+t},v=p_{i+t+1},c=p_{i+t+1+k}$. For $F(z)=|z-u|^2-|z-v|^2$ one has $F(u)<0$, $F(v)>0$, and $F(c)\le0$ because $cv$ is a diameter. The bisector intersects the convex polygon boundary in the open side $uv$ and at exactly one other point on the arc from $v$ to $c$, possibly $c$ itself. The open arc from $c$ towards $u$ through $x$ is strictly on the negative side, so $F(x)<0$. This proves that extending either end of a positive-length index interval strictly increases its chord through step $k-1$. The extension to step $k$ is nondecreasing since it reaches the diameter. It may tie.
+
+Set $b(t)=\min(t,k-1)$ for $0\le t\le k$. A chord at step $t$ now receives offset equal to its palette rank minus $b(t)$, rank zero for a zero chord. Every extension increases the rank by at least the increase in $b$. Hence the offsets of nested intervals are nondecreasing. They start at zero and end at $d-(k-1)=h$ on the chosen diameter, so $0\le\mathrm{offset}\le h$. In particular $h\ge0$.
+
+Apply the four-array proof in [the rotation theorem](arbitrary_slack.md) with $b(t)$ in place of $t$ in the offset definition, and $h$ in place of $e$. For the two near arrays the intervals extend under $[i,j]$ extension; for the two far arrays they shrink, so use $h$ minus each far offset. Equal entries on a simultaneous index shift have the same base $b(t)$ or $b(k-t)$ and still force equality of the four physical connector lengths. Each $T_i$ remains a nonidentity rotation and $T_{i+k}=T_i$. Every other step of the telescoping and multiplicity proof is unchanged, giving at most $32h$ exceptional transitions in the full endpoint cycle. The endpoints lie on at most $\max(1,32h)$ sample orbits of one rotation. Including the $2h$ remaining sites as singletons gives at most $C=34h+1$ nonzero orbit samples after deleting a possible site at the rotation center.
+
+The last two sections of the linked proof use only this orbit covering, $n=2d+2$, and the published unit-equation theorem. Applying their displayed counting bound with this $C$ proves the result. No conclusion about unmatched sites' positions is required.

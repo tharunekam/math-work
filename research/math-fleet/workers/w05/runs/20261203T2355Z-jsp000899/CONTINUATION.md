@@ -53,3 +53,7 @@ The authorized recurring continuation remains enabled and has been updated to th
 ## Resumed checkpoint 12
 
 The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds reviewed circle bounds3k≤4d+2 (antipodal3k≤4d), an independent exact finite-field replay, and one-spare-distance matching rigidity for k≥12. Original problem still open. Current foreground owns operations generation2 and worker-only W05 generation17; always read fresh control before resuming. Lower thresholds and global forcing remain in active disjoint research.
+
+## Resumed checkpoint 13
+
+[GLOBAL-PALETTE-CHECKPOINT.md](GLOBAL-PALETTE-CHECKPOINT.md) preserves independently reviewed k≥7 matching rigidity, arbitrary-slack rotation structure, improved populated-circle bounds, algebraic and bounded-polynomial palette restrictions, and rational erasure/generation. Original target remains open. The n18 diameter triangle with nine leaves and a new binary-profile Lean helper are under active verification, not counted as finished here. Ownership remains operations generation2 and worker-only W05 generation17; read fresh control and coordinate before resuming.
