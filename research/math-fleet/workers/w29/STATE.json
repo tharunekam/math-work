@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T12:07:39Z",
+  "updated_at": "2026-12-04T12:09:43Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -291,12 +291,16 @@
         "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/integer-source-full/47330065802/summary.json"
       },
       "generic-smooth": {
-        "status": "REQUESTED",
+        "status": "COMPILER_DIAGNOSTICS",
         "sha256": "41468f43b707caba97b70dadcb2a39343a62c1712ae27a3cca4965201ef096e8",
         "theorems": [
           "ProfiniteDomain.GenericSmoothOpen.fraction_formallySmooth_int",
           "ProfiniteDomain.GenericSmoothOpen.exists_nonzero_smooth_open"
-        ]
+        ],
+        "run": 47330939457,
+        "compiler_exit_code": 1,
+        "errors": 2,
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/generic-smooth/47330939457/summary.json"
       },
       "smooth-prime": {
         "status": "COMPILER_DIAGNOSTICS",
@@ -375,22 +379,30 @@
         ]
       },
       "finite-point-bound": {
-        "status": "REQUESTED",
+        "status": "KERNEL_VERIFIED_HELPERS",
         "sha256": "eed0c40c97446d28335ff74dc016a9bf73ee32cf0939a4b01ee5fc438c403649",
         "theorems": [
           "ProfiniteDomain.PointBounds.independent_restrictions",
           "ProfiniteDomain.PointBounds.pointFiber_card_le"
-        ]
+        ],
+        "run": 47330766461,
+        "compiler_exit_code": 0,
+        "errors": 0,
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/finite-point-bound/47330766461/summary.json"
       },
       "affine-point-bound": {
-        "status": "REQUESTED",
+        "status": "KERNEL_VERIFIED_HELPERS",
         "sha256": "c60f254aa1a399cf10aa7c482610ee2817aed2aec3bf95a171468d79cb4b76dc",
         "theorems": [
           "ProfiniteDomain.PointBounds.independent_restrictions",
           "ProfiniteDomain.PointBounds.pointFiber_card_le",
           "ProfiniteDomain.PointBounds.finite_polynomial_map_bound",
           "ProfiniteDomain.PointBounds.finite_type_point_bound"
-        ]
+        ],
+        "run": 47330962240,
+        "compiler_exit_code": 0,
+        "errors": 0,
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/affine-point-bound/47330962240/summary.json"
       },
       "prime-endgame": {
         "status": "REQUESTED",
@@ -424,5 +436,5 @@
       }
     }
   },
-  "next_action": "Read two pinned canonical-import kernel receipts; fix actual diagnostics. In parallel prove closed points unique to each component and study analytic reducedness."
+  "next_action": "Read RESUME.md, research-findings.md, latest STATE.new_checks and live GitHub Actions. Finish combined all-characteristic reducedness; use accepted dimension and finite-field point counts to attack the positive-dimensional arithmetic leading estimate. Only the exact OMA.solution with production checker acceptance goes upstream."
 }
