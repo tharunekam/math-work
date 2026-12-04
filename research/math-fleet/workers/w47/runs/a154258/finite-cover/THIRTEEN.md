@@ -1,0 +1,7 @@
+# Thirteen-prime lower bound
+
+Fix either input parity. The first 128 distinct parity-compatible Fibonacci shifts through 240000 cannot be covered by thirteen odd primes, of any sizes, with one residue per prime. Thus any residue-class obstruction must use at least fourteen odd primes. For the unrestricted covering search this supersedes the nine-prime computation.
+
+Build with c++ -std=c++20 -O3 packing_bound.cpp -o packing_bound, then run ./packing_bound 240000 0 13 and ./packing_bound 240000 1 13. The receipts include exact numbers of nodes and capacity cuts. The two largest shifts are 142273 and 142132; every shift uses admissible positive Fibonacci numbers.
+
+Unlike the Python search, the C++ verifier explicitly sieves every odd prime through the diameter of the tested set. Larger primes hit at most one value. The verifier grants each prime an option to cover ANY two shifts, regardless of the residues. It keeps additional classes only when they hit at least three. If the k largest capacities cannot cover the active shifts, no cover exists. Otherwise it picks the prime of largest capacity, checks the case omitting it and checks every meaningful residue choice. A prime used on at most two shifts is covered by the unrestricted-slot case. Both searches rejected even this relaxation. The result is an exhaustive computational bound; a positive answer from the relaxed search would be inconclusive.
