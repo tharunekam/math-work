@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04 10:29:50 UTC",
+  "updated_at": "2026-12-04 18:41:48 UTC",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -223,7 +223,7 @@
     "details": "Hosted Lean 4.33.1 compiled all listed research declarations at their evidence commits; toolchain and mathlib revisions were audited. Helper counts do not constitute strategy coverage. Scratch has too little free disk for a second pinned Lean install, but small local Python, C++, and exact solver replays work.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Read the real-product search and its archived queries. A timeout or partial SAT is not a proof. Prove RemainingCutInterior, then run the unmodified official checker on a fresh upstream-based submission branch; do not submit the present source.",
+  "next_action": "Close RemainingCutInterior using a global argument. All real-product searches are now finished; never infer a proof from their unknown or timeout results. Also finish the authorized w20 publication handoff after exact current-input and queue checks.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
@@ -2378,7 +2378,41 @@
         ]
       }
     ],
-    "receipts_path": "research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/receipts/47314832607/"
+    "receipts_path": "research/math-fleet/workers/w17/runs/w17-20261204t0606z/experiments/decision/nra/receipts/47314832607/",
+    "status": "finished",
+    "archive_commit": "e9f3cf05898d2a203a7ecff36fab3222e43c823d",
+    "stages_preserved": 31,
+    "solver_unsat_stages": [],
+    "hard_timeout_cases": [
+      {
+        "case": 4,
+        "stage": "base",
+        "exit_code": 124
+      },
+      {
+        "case": 2,
+        "stage": "interior",
+        "exit_code": 124
+      },
+      {
+        "case": 9,
+        "stage": "interior",
+        "exit_code": 124
+      },
+      {
+        "case": 15,
+        "stage": "interior",
+        "exit_code": 124
+      }
+    ],
+    "independent_replay": {
+      "rational_models": 29,
+      "heavy_vertex_cases": 22,
+      "distinct_mask_implications": 54,
+      "full_target_proved": false,
+      "source_blob": "63c2e0349c6bab1a906d10ad6a93f3ff5b60b957",
+      "receipt_blob": "f2e2d47e92600ba9b60425d4b39f60ee264c589f"
+    }
   },
   "cut_interior_verification": {
     "evidence_commit": "8933ed1b78b9bc6c6e21d0e9941d850b9fcb45b4",
@@ -2415,5 +2449,11 @@
     "target_verified": false,
     "run_id": 47314731056,
     "job_id": 144978740308
+  },
+  "active_resume": {
+    "run_id": "w17-20261204t0606z",
+    "resumed_at": "2026-12-04T18:35:28Z",
+    "mathematics": "Remain on exact claimed H1; new structural proof attempts in parallel.",
+    "publication_support": "Explicit w20 READY_FOR_PUBLISH handoff under scoped cleanup claim; parent independent review saved."
   }
 }
