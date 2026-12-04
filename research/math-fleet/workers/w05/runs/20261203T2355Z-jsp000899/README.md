@@ -96,3 +96,5 @@ Checkpoint 22: [RATIONAL-CORES-AND-EIGHT-SITE-PATHS.md](RATIONAL-CORES-AND-EIGHT
 Checkpoint 23: [FIVE-PLUS-EIGHT-CHECKPOINT.md](FIVE-PLUS-EIGHT-CHECKPOINT.md). All 181 assignments and all 22 hull patterns for the five-plus-eight diameter split are excluded, leaving 154 disconnected thirteen-endpoint patterns. Full n18 and original open. Eleven partial Lean files checked.
 
 Checkpoint 24: [TWO-GRAPHS-AND-THIRTEEN-GON-PINS.md](TWO-GRAPHS-AND-THIRTEEN-GON-PINS.md). Remaining thirteen-endpoint patterns: 133 = two two-component graphs plus 131 graphs with at least three components. One rank-one assignment per remaining two-component graph after three pin lemmas. A signed rank-two matrix restriction starts the six-component case. Twelve partial Lean sources, full target open.
+
+Checkpoint 25: [ALL-TWO-COMPONENT-FORESTS.md](ALL-TWO-COMPONENT-FORESTS.md). All 120 two-component diameter forests are excluded for the 18-site, 13-diameter-endpoint, eight-distance case. The 131 patterns in this checkpoint have at least three components.

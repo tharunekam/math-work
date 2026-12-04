@@ -1,0 +1,23 @@
+# Seven circle anchors exclude the unary word 1101101101110
+
+In the thirteen-diameter-endpoint, eighteen-site, eight-distance setting, take J=(0,1,2,3) and K=(0,3) in the [two-component model](../matching_rigidity/thirteen_large_pair.md). Its rank-one angle word 1101101101110 is impossible. The [exact verifier](verify_six_seven_unary.py) embeds the 156 rank digits for this row in the [generated (6,7) input](../matching_rigidity/thirteen_six_seven_ranks.txt).
+
+The diameter paths in order are A=(0,6,1,7,2,8) and B=(9,3,10,4,11,5,12). On each path the consecutive edges have unit length; the nine internal turning apices have the common angle α by the unary word. Their oriented turns all have the same sign, as one verifies from the cyclic hull order of the successive triples on each displayed path. Thus each path is sampled on its own circle of radius 1/sqrt(2(1+t)), where t=cos α, with angular increments φ=π−α after independent similarities preserving unit scale and allowing reflection. This follows also by summing successive unit vectors with constant ratio exp(iφ). The two components' placements remain independent at this step. Nine positive subangles sum to less than π. Thus α<π/9, the previously proved half-tangent bound gives 12/13<t<1, and 8t³−6t−1=2 cos(3α)−1>0.
+
+The squared distance at path displacement m is P_m=(1−cos(mφ))/(1+t). For 1≤m≤6 these are integer polynomials in t. Intersecting all the given intervals for each such displacement over the two paths gives rank ranges (8, 1, 7, [2,3], [5,6], [3,4]) in displacement order. Two assignments have a repeated rank; their required polynomial equality has no root in the prescribed domain. The other six assignments give six fixed global representatives P_m and two unrepresented ranks.
+
+## Computing a pin from seven anchored spokes
+
+Normalize the seven B anchors by their own circle radius R, with coordinates (C_i,sin(φ) S_i), i=0,…,6. Here C_i=cos(iφ) and S_i=sin(iφ)/sinφ satisfy the recurrence Z_(i+2)=−2t Z_(i+1)−Z_i, with initials (1,−t) and (0,1), respectively. Set E=1−t². Represent a pin in the same normalized frame by coordinates (u,v/sinφ). Its original, diameter-normalized squared distance q_i to the ith anchor satisfies
+
+    2(1+t)q_i = 1+u²+v²/E−2u C_i−2v S_i.
+
+Enumerate all ranks of these seven spokes within their respective given intervals. Split the anchors into the group whose assigned ranks have known representatives and one group for each of the two missing ranks. At least one group has three anchors. Among such a triple, every q_i−q_j is known: it is zero for a common missing rank or is a difference of the known P_m. Subtracting the displayed equations therefore gives two independent linear equations for u,v. Their determinant h is nonzero in any realization as the three distinct circle anchors are noncollinear. Write the solution u=U/h, v=V/h by Cramer's rule; U,V,h are integer polynomials in t.
+
+For each assigned known length impose the full equation for q_i; for each repeated missing length impose equality of its reconstructed spokes. Clear the common nonzero denominator 2(1+t)Eh² and take the univariate gcd of the resulting integer polynomials. A zero gcd permits every angle in this test. Otherwise remove any factors of h, and enumerate irreducible factors whose real roots might lie in the domain. The verifier counts roots on [12/13,1] exactly, excluding the endpoint factors and 8t³−6t−1 for the strict angle bound. It forms the union over all assignments for one pin and intersects the resulting possibilities for pins 6,2,0,7. If any assignment gives a zero gcd it skips that pin's restriction on the common factor set; when testing the circle below it retains that assignment.
+
+A computed pin lies on the B circle precisely when E(U²−h²)+V²=0. For each common irreducible factor the verifier tests exact divisibility of this polynomial for every compatible placement of each pin. In all six internal rank assignments, every common factor forces all of 6,2,0 onto the B circle. The [complete output](six_seven_unary.txt) records the factor degrees and any further forced pins. Three of the A-circle sites now lie on the B circle, so the circles coincide. All thirteen diameter endpoints are therefore concyclic.
+
+In a counterexample there must be an off-circle noncentral site, since sets contained in a circle and its center satisfy the global bound. The [populated-circle theorem](../concurrent_review/populated_circle.md) then gives 3·13≤4·8+2, impossible. This completes the word exclusion. From this directory a standalone replay needs Python, SymPy and enabled assertions:
+
+    python -B verify_six_seven_unary.py
