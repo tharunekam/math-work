@@ -8,9 +8,16 @@
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
-    "lean/Transport.lean"
+    "lean/Transport.lean",
+    "lean/CenteredFiveBound.lean",
+    "lean/IntervalDefect.lean",
+    "lean/CollisionApproximation.lean",
+    "lean/DeterminantStrip.lean",
+    "lean/ScaleWindow.lean",
+    "lean/ScaleDivisibility.lean",
+    "lean/BoundedFive.lean"
   ],
-  "search_direction_total": 7580256,
+  "search_direction_total": 30388422,
   "searches": [
     {
       "k": 5,
@@ -83,11 +90,286 @@
       "directions": 539721,
       "source_sha256": "21c52164b7c5dfec7df414794a2937b4d482e84a37691143bdd7d9923f51c2a2",
       "receipt": "search/receipts/k16-cf-d30-c8.json"
+    },
+    {
+      "k": 17,
+      "directions": 2223313,
+      "source_sha256": "21c52164b7c5dfec7df414794a2937b4d482e84a37691143bdd7d9923f51c2a2",
+      "receipt": "search/receipts/k17-cf-d25-c6.json.gz"
+    },
+    {
+      "k": 18,
+      "directions": 1035839,
+      "source_sha256": "21c52164b7c5dfec7df414794a2937b4d482e84a37691143bdd7d9923f51c2a2",
+      "receipt": "search/receipts/k18-cf-d25-c6.json.gz"
+    },
+    {
+      "k": 19,
+      "directions": 6662677,
+      "source_sha256": "21c52164b7c5dfec7df414794a2937b4d482e84a37691143bdd7d9923f51c2a2",
+      "receipt": "search/receipts/k19-cf-d25-c6.json.gz"
+    },
+    {
+      "k": 20,
+      "directions": 3708384,
+      "source_sha256": "21c52164b7c5dfec7df414794a2937b4d482e84a37691143bdd7d9923f51c2a2",
+      "receipt": "search/receipts/k20-cf-d25-c6.json.gz"
+    },
+    {
+      "k": 21,
+      "directions": 4001685,
+      "source_sha256": "21c52164b7c5dfec7df414794a2937b4d482e84a37691143bdd7d9923f51c2a2",
+      "receipt": "search/receipts/k21-cf-d25-c6.json.gz"
+    },
+    {
+      "k": 22,
+      "directions": 5176268,
+      "source_sha256": "21c52164b7c5dfec7df414794a2937b4d482e84a37691143bdd7d9923f51c2a2",
+      "receipt": "search/receipts/k22-cf-d25-c6.json.gz"
     }
   ],
-  "search_coverage": "Generated rational directions, all admissible integral scales for each. No universal nonexistence claim.",
+  "search_coverage": "Lengths 5..22: generated rational directions, all admissible integral scales. Separately, independently reviewed k=5 coverage below the reduced-denominator bound.",
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "next_work": "Finish independent CF coverage review; extend structural and counterexample attacks."
+  "next_work": "Formalize the LCM-to-product reduction; attack the unrestricted conjecture and wider lengths; attempt complete genus-two determination when a CAS execution surface is available.",
+  "bounded_exclusion": {
+    "length": 5,
+    "reduced_denominator": "(n+3)/gcd(n+3,m+3)",
+    "bound": "10^60",
+    "integer_scales": "all positive",
+    "independent_directions": 5321,
+    "positive_scales": 6,
+    "disjoint_product_solutions": 0,
+    "end_to_end_lean_checked": false,
+    "dependencies": [
+      "Mathematical defect/ratio reduction",
+      "Lean-checked real approximation bound",
+      "Worley (1981), Theorem 1",
+      "Exact finite Python enumeration and independent audit",
+      "Alternative elementary determinant-strip certificate: 676 directions, independent scale cross-check"
+    ],
+    "receipt": "review/k5-coverage-receipt.json",
+    "alternative_method": "Elementary AM-GM bound and exact determinant-strip enumeration, independent of Worley",
+    "alternative_receipt": "complete-search/receipts/k5-all-q60.json"
+  },
+  "complete_direction_searches": [
+    {
+      "receipt": "complete-search/receipts/k5-all-q60.json",
+      "lengths": [
+        5
+      ],
+      "denominator_bound": "1000000000000000000000000000000000000000000000000000000000000",
+      "ratio_scope": "all necessary ratios",
+      "directions": 676,
+      "ratio_count": 7,
+      "all_integral_scales": true,
+      "disjoint_product_solutions": 0
+    },
+    {
+      "receipt": "complete-search/receipts/k6-22-all-q60.json.gz",
+      "lengths": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "denominator_bound": "1000000000000000000000000000000000000000000000000000000000000",
+      "ratio_scope": "all necessary ratios",
+      "directions": 35489028,
+      "ratio_count": 20387,
+      "all_integral_scales": true,
+      "disjoint_product_solutions": 0
+    },
+    {
+      "receipt": "complete-search/receipts/k23-25-all-q6.json",
+      "lengths": [
+        23,
+        24,
+        25
+      ],
+      "denominator_bound": "1000000",
+      "ratio_scope": "all necessary ratios",
+      "directions": 8080899,
+      "ratio_count": 42645,
+      "all_integral_scales": true,
+      "disjoint_product_solutions": 0
+    },
+    {
+      "receipt": "complete-search/receipts/k25-100-s12-q30.json.gz",
+      "lengths": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "denominator_bound": "1000000000000000000000000000000",
+      "ratio_scope": "12 explicitly sampled attainable ratios per length",
+      "directions": 5625656,
+      "ratio_count": 912,
+      "all_integral_scales": true,
+      "disjoint_product_solutions": 0
+    },
+    {
+      "receipt": "complete-search/receipts/k23-25-all-q60.json",
+      "lengths": [
+        23,
+        24,
+        25
+      ],
+      "denominator_bound": "1000000000000000000000000000000000000000000000000000000000000",
+      "ratio_scope": "all necessary ratios",
+      "directions": 76468504,
+      "ratio_count": 42645,
+      "all_integral_scales": true,
+      "disjoint_product_solutions": 0
+    }
+  ],
+  "unbounded_height_subcases": {
+    "method": "Runge polynomial part with exact rational cutoff and exhaustive finite tail",
+    "cases": [
+      {
+        "k": 9,
+        "a": 1,
+        "b": 8
+      },
+      {
+        "k": 10,
+        "a": 1,
+        "b": 4
+      },
+      {
+        "k": 10,
+        "a": 1,
+        "b": 9
+      },
+      {
+        "k": 10,
+        "a": 1,
+        "b": 36
+      },
+      {
+        "k": 10,
+        "a": 4,
+        "b": 9
+      },
+      {
+        "k": 15,
+        "a": 1,
+        "b": 8
+      },
+      {
+        "k": 16,
+        "a": 1,
+        "b": 9
+      },
+      {
+        "k": 18,
+        "a": 1,
+        "b": 8
+      }
+    ],
+    "full_original_conjecture_solved": false,
+    "lean_checked": false
+  },
+  "complete_q60_totals": {
+    "lengths": "5..25",
+    "necessary_ratio_cases": 63039,
+    "directions": 111958208,
+    "all_integral_scales": true,
+    "disjoint_product_solutions": 0,
+    "end_to_end_lean_checked": false
+  },
+  "kernel_checked_original_statement_subcase": {
+    "length": 5,
+    "reduced_denominator_bound": 8,
+    "unrestricted_starts_and_scale": true,
+    "source": "lean/BoundedFive.lean",
+    "theorem": "JSP550Bounded.disjoint_five_of_reduced_den_le_eight"
+  }
 }
