@@ -192,7 +192,7 @@ def denseClause (r : Rule) : Std.Sat.CNF.Clause Nat :=
   r.clause.map fun l => (denseIndex l.1, l.2)
 
 def admissible (units : List W40Rules.Unit) (r : Rule) : Bool :=
-  decide (r.Valid units) && r.clause.all fun l => decide (supported l.1)
+  decide (r.Valid units) && r.clause.all fun l => decide (supported l.1) && (forward (denseIndex l.1) == encode l.1)
 
 def denseCNF (units : List W40Rules.Unit) (rules : List Rule) : Std.Sat.CNF Nat :=
   ⟨((rules.filter (admissible units)).map denseClause).toArray⟩

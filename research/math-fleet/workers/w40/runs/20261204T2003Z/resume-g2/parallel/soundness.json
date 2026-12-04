@@ -1,0 +1,30 @@
+{
+  "compiler": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "commands": [
+    "LEAN_PATH=.:$LEAN_PATH lean -j1 -o Board.olean Board.lean",
+    "LEAN_PATH=.:$LEAN_PATH lean -j1 -o TreeRows.olean TreeRows.lean",
+    "LEAN_PATH=.:$LEAN_PATH lean -j1 -o ParallelCheck.olean ParallelCheck.lean"
+  ],
+  "checked": [
+    {
+      "module": "Board",
+      "sha256": "b5f39fa751c737c3c327c2a3ea36afbbf9dbc8b48d3a53dec8c2dc2acfaf738d",
+      "exit_code": 0,
+      "stdout": "'W40Board.sweep_good' depends on axioms: [propext, Quot.sound]\n'W40Board.conflict_clear' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "TreeRows",
+      "sha256": "c7e58fb89c24a334a247a6f4179ee698364f330cc46e7f8d78b50af41c982c3c",
+      "exit_code": 0,
+      "stdout": "'W40Board.seed_good' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "ParallelCheck",
+      "sha256": "2d0c1c54e15aaa0d5c1badf37027b92f40d0e70283007b95ea27c5fccacc8c11",
+      "exit_code": 0,
+      "stdout": "'W40Board.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "conclusion": "A successful board check of any finite Boolean splitting tree refutes every valuation satisfying all input clauses. The proof includes completeness of the row assignment for every valuation.",
+  "kernel_computation_on_all_four_cases": "pending"
+}

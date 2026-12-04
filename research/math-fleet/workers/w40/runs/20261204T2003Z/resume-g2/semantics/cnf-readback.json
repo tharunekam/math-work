@@ -3,7 +3,7 @@
   "kernel_unsatisfiability_verified": false,
   "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
   "procedure": "Append ExportDIMACS.lean.inc to CanonicalCNF.lean, run lean --run <combined.lean> output.cnf first second for the four booleans in order 11, 10, 01, 00. Compare each output byte-for-byte with sat/canonical-cases/hN.cnf. The local audit used the same exporter via four #eval calls.",
-  "source_sha256": "7795978a2910b47ad30df0c79ad8b8063f92b1df9ea77dc86107b752f9af8b7a",
+  "source_sha256": "8e769df2d4e2ddb8a30c151458915f452b32e02499db696c982ff86c32a099dd",
   "cases": [
     {
       "case": 1,
@@ -29,5 +29,6 @@
       "variables": 1040,
       "sha256": "976037a9ec082c9dfcdc49039f00b5d3a2198a487e3f0af71f6b3825698fd59a"
     }
-  ]
+  ],
+  "inverse_check": "Every included literal passes the kernel-computable guard forward(denseIndex atom) == encode atom."
 }
