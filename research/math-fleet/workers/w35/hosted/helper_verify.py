@@ -58,7 +58,7 @@ def masked_source(source):
     return "".join(chars)
 
 
-def inspect_helper(source, q):
+def inspect_theorem_source(source):
     """Support only the explicit, single-namespace theorem files in this packet."""
     code = masked_source(source)
     V.require(not re.search(r"\b(?:sorry|admit|axiom|unsafe|native_decide|elab|macro|syntax|"
@@ -79,7 +79,6 @@ def inspect_helper(source, q):
     all_declarations = re.findall(r"\b(?:theorem|lemma)\s+([A-Za-z][A-Za-z0-9_']*)\b", code)
     V.require(declarations and declarations == all_declarations and len(set(declarations)) == len(declarations),
               "unsupported nested, qualified, or duplicate theorem declaration")
-    V.require("w35_k_q" + str(q) in declarations, "missing exact exponent helper")
     options = re.findall(r"\bset_option\s+(\S+)\s+([^\n]+)", code)
     V.require(len(options) == len(re.findall(r"\bset_option\b", code)), "unparsed helper compiler option")
     for name, value in options:
@@ -90,6 +89,12 @@ def inspect_helper(source, q):
             V.require(re.match(r"(?:import|namespace|end|open|set_option|theorem|lemma)\b", line),
                       "unsupported top-level helper command: " + line[:80])
     return imports[0], ["OMA.W35." + name for name in declarations]
+
+
+def inspect_helper(source, q):
+    module, declarations = inspect_theorem_source(source)
+    V.require("OMA.W35.w35_k_q" + str(q) in declarations, "missing exact exponent helper")
+    return module, declarations
 
 
 def validate_packet(packet):
@@ -175,9 +180,12 @@ example {{m : _root_.Nat}} {{P : _root_.Finset _root_.Nat}}
     (hd : 2 ^ (2 * {q}) + 1 ∣ 2 ^ m + 1) : _root_.False :=
   _root_.OMA.W35.w35_k_q{q} hP E hd
 '''
-    text = source.rstrip() + "\n" + guard
+    return append_axiom_audit(source.rstrip() + "\n" + guard, item["declarations"])
+
+
+def append_axiom_audit(text, declarations):
     audit = []
-    for theorem in item["declarations"]:
+    for theorem in declarations:
         nonce = "W35_HELPER_AUDIT_" + secrets.token_hex(16)
         marker_line = text.count("\n") + 1
         text += '#print "' + nonce + '"\n#print axioms _root_.' + theorem + "\n"
@@ -223,23 +231,38 @@ def parse_axioms(path, filename, audit):
     return result
 
 
-def main():
+def helper_profile():
+    """Default behavior remains the six exact balance helpers."""
+    return {
+        "kind": "helper", "collection": "helpers", "scope": "helper_validation_only",
+        "identity_key": "q", "manifest": HOSTED_ROOT + "helper_packet.json",
+        "workflow": WORKFLOW, "extra_tools": [], "validate": validate_packet,
+        "inspect": lambda source, item: inspect_helper(source, item["q"]), "stage": staged_helper,
+    }
+
+
+def main(profile=None):
+    # Supplemental theorem packets reuse all pinned setup and audit operations.
+    # Their profile only selects immutable sources, exact type guards and labels.
+    profile = helper_profile() if profile is None else profile
+    kind, collection = profile["kind"], profile["collection"]
+    checked_key = collection + "_checked"
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("evidence", "checker", "formal", "results"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--manifest", default=HOSTED_ROOT + "helper_packet.json")
+    parser.add_argument("--manifest", default=profile["manifest"])
     args = parser.parse_args()
     evidence, checker, formal, results = [p.resolve() for p in (args.evidence, args.checker, args.formal, args.results)]
     results.mkdir(parents=True, exist_ok=True)
-    outcome = {"scope": "helper_validation_only", "official_checked": False, "target_complete": False,
-               "upstream_merged": False, "helpers_checked": False, "status": "infrastructure_fault",
+    outcome = {"scope": profile["scope"], "official_checked": False, "target_complete": False,
+               "upstream_merged": False, checked_key: False, "status": "infrastructure_fault",
                "target_id": TARGET, "checker_commit": V.CHECKER, "formal_commit": V.FORMAL,
                "github_run_id": os.environ.get("GITHUB_RUN_ID"),
                "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
     try:
         manifest_path = V.safe_file(evidence, args.manifest)
         packet = V.read_json(manifest_path)
-        helpers = validate_packet(packet)
+        helpers = profile["validate"](packet)
         outcome["evidence_commit"] = V.git(evidence, "rev-parse", "HEAD")
         V.require(not os.environ.get("GITHUB_SHA") or outcome["evidence_commit"] == os.environ["GITHUB_SHA"],
                   "evidence differs from workflow commit")
@@ -249,9 +272,9 @@ def main():
         V.require(V.read_json(checker / "data/catalog.json")["meta"]["upstreamCommit"] == V.FORMAL,
                   "checker requires a different runtime")
         packet_record = V.canonical_record(evidence, args.manifest)
-        shutil.copyfile(manifest_path, results / "helper_packet.json")
+        shutil.copyfile(manifest_path, results / (kind + "_packet.json"))
         evidence_tools = [HOSTED_ROOT + "helper_verify.py", HOSTED_ROOT + "verify.py",
-                          HOSTED_ROOT + "elan-init.sh", WORKFLOW]
+                          HOSTED_ROOT + "elan-init.sh", profile["workflow"]] + profile["extra_tools"]
         tool_records = [V.canonical_record(evidence, path) for path in evidence_tools]
         V.write_json(results / "evidence-tools.json", tool_records)
         for path in evidence_tools:
@@ -264,10 +287,10 @@ def main():
             record = V.canonical_record(evidence, item["source"])
             V.require(record["sha256"] == item["sha256"] and record["bytes"] <= 524288,
                       "helper hash or size mismatch")
-            module, declarations = inspect_helper(path.read_text(), item["q"])
+            module, declarations = profile["inspect"](path.read_text(), item)
             V.require(module == item["required_module"] and declarations == item["declarations"],
                       "helper declaration or import list differs from manifest")
-            destination = results / "helper-sources" / path.name
+            destination = results / (kind + "-sources") / path.name
             destination.parent.mkdir(exist_ok=True)
             shutil.copyfile(path, destination)
             candidates.append(record)
@@ -275,7 +298,7 @@ def main():
         env = {k: v for k, v in os.environ.items() if not k.startswith(("OMA_", "GH_", "GITHUB_", "ACTIONS_"))
                and k not in {"GIT_ASKPASS", "SSH_ASKPASS", "PYTHONPATH", "PYTHONHOME", "LEAN_PATH", "LEAN_SRC_PATH"}}
         env.update(OMA_FC=str(formal), OMA_CHECK_GIT_SOURCE="1")
-        V.write_json(results / "helper-environment.json", {"OMA_FC": str(formal), "OMA_CHECK_GIT_SOURCE": "1"})
+        V.write_json(results / (kind + "-environment.json"), {"OMA_FC": str(formal), "OMA_CHECK_GIT_SOURCE": "1"})
         V.require(V.sha256((formal / "lake-manifest.json").read_bytes()) == V.MANIFEST_SHA256,
                   "wrong pre-cache manifest")
         V.require((formal / "lean-toolchain").read_text().strip() == V.TOOLCHAIN, "wrong Lean toolchain")
@@ -304,20 +327,20 @@ def main():
                       "canonical ancestor build failed")
         all_axioms, helper_results = {}, []
         for item in helpers:
-            q = item["q"]
+            identity = item[profile["identity_key"]]
             source = V.safe_file(evidence, item["source"]).read_text()
-            text, audit = staged_helper(source, item)
-            filename = "OMAW35Helper_" + str(q) + "_" + secrets.token_hex(8) + ".lean"
+            text, audit = profile["stage"](source, item)
+            filename = "OMAW35" + kind.capitalize() + "_" + str(identity) + "_" + secrets.token_hex(8) + ".lean"
             path = formal / filename
             path.write_text(text)
             staged = results / "compiled-sources" / filename
             staged.parent.mkdir(exist_ok=True)
             shutil.copyfile(path, staged)
-            label = "helper-" + str(q)
+            label = kind + "-" + str(identity)
             V.write_json(results / (label + ".audit-commands.json"), audit)
             code = V.invoke(["lake", "env", "lean", "--json", "-DautoImplicit=false",
                              "-DrelaxedAutoImplicit=false", filename], formal, results, label, env, 1800)
-            result = {"q": q, "source_sha256": item["sha256"], "compiled_source_sha256": V.sha256(text.encode()),
+            result = {profile["identity_key"]: identity, "source_sha256": item["sha256"], "compiled_source_sha256": V.sha256(text.encode()),
                       "exit_code": code, "checked": False}
             errors = []
             for line in (results / (label + ".stdout.log")).read_text(errors="replace").splitlines():
@@ -331,18 +354,18 @@ def main():
             if code != 0:
                 result["stderr_tail"] = (results / (label + ".stderr.log")).read_text(errors="replace")[-12000:]
             helper_results.append(result)
-            outcome["helpers"] = helper_results
+            outcome[collection] = helper_results
             V.require(path.read_text() == text, "compiled helper source changed")
             path.unlink()
             try:
-                V.require(code == 0, "helper did not compile: " + str(q))
+                V.require(code == 0, kind + " did not compile: " + str(identity))
                 axioms = parse_axioms(results / (label + ".stdout.log"), filename, audit)
                 result.update(checked=True, axioms=axioms)
                 all_axioms.update(axioms)
             except Exception as error:
                 result["error"] = str(error)
             V.write_json(results / (label + ".result.json"), result)
-            print(json.dumps({"helper_finished": result, "official_checked": False,
+            print(json.dumps({kind + "_finished": result, "official_checked": False,
                               "target_complete": False}, sort_keys=True), flush=True)
         V.require([V.canonical_record(evidence, item["source"]) for item in helpers] == candidates,
                   "helper evidence changed during compilation")
@@ -362,9 +385,9 @@ def main():
         V.archive_staged_modules(checker, formal, results)
         (results / "formal-lakefile.diff").write_text(V.git(formal, "diff", "HEAD", "--", "lakefile.toml") + "\n")
         outcome["axioms"] = all_axioms
-        outcome["status"] = "helpers_rejected"
+        outcome["status"] = collection + "_rejected"
         V.require(all(item["checked"] for item in helper_results), "one or more helpers failed compilation or axiom audit")
-        outcome.update(status="helpers_validated", helpers_checked=True)
+        outcome.update(status=collection + "_validated", **{checked_key: True})
     except Exception as error:
         outcome["error"] = str(error)
     finally:
@@ -376,7 +399,7 @@ def main():
                 for path in sorted(results.rglob("*")) if path.is_file() and path.name != "SHA256SUMS"]
         (results / "SHA256SUMS").write_text("\n".join(rows) + "\n")
         print(json.dumps(outcome, sort_keys=True))
-    return 0 if outcome["helpers_checked"] else 1
+    return 0 if outcome[checked_key] else 1
 
 
 if __name__ == "__main__":
