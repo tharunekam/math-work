@@ -179,3 +179,7 @@ Pinned run 47414498016 passed all four modules with 17 declaration audits, inclu
 ## Successor run: localized SCC charge and compatible killer transversals
 
 Read [KillerTransversal.md](KillerTransversal.md). Charge only self-complementary SCC variables rather than entire unsatisfiable short components; exact contradiction-path hitting test and compatible killer independent-transversal equivalence give the new gate (65), with greedy and m>=8D local-lemma certificates. The new KillerClosure draft is pending pinned verification; all 26 prior helper records are unchanged. No asymptotic bound or parent solution.
+
+## Successor refinement: exact endpoint-cover optimization
+
+Read [EndpointCoverObstruction.md](EndpointCoverObstruction.md). Equations (66)-(68) replace variable-level exception optimization with exact endpoint-cover/hypergraph transversal, and classify every short-optimal cover below t as a compatible long-transversal obstruction. The conditional disjoint contradiction packing uses actual binary rectangle geometry (r pairs have at most r+1 endpoints). Finite endpoint and stronger random synthetic checks archived. Neither parent obligation solved.
