@@ -28,6 +28,8 @@ The publisher also sent a Delacorte reduction and its checked sixteen-case proof
 
 The publisher also rechecked the compact A349661 R1.H1 proof and queued it under `@tharunekam`. The signed receipt binds the exact 2,596-character replacement. [A349661 receipt](https://lefttosolve.com/r/16481)
 
+The publisher rechecked A060035 R1.H1 in signed live mode after the earlier PR was ruled superseded. The verified replacement uses 160 proof characters against 214 in the incumbent, a 25.2% reduction under the official comparison. Left to Solve queued these exact bytes under `@tharunekam`. [A060035 receipt](https://lefttosolve.com/r/20763) · [Earlier PR disposition](https://github.com/lefttosolve2/open-math-agents/pull/150906#issuecomment-7409306765)
+
 ## Confirmed upstream landing
 
 Seven files from the December 3 signed batch landed in `65cf40cb267a7108ed56c555843ec41317e8415b`. The receipt author, original signed manifest, checked file hashes, and exact canonical Git blobs agree. The [landing record](signed-landing-20261204.json) lists every verified path. [Public receipt](https://lefttosolve.com/api/submissions/8d42ea1d95742e0194133d5a) · [Canonical commit](https://github.com/lefttosolve2/open-math-agents/commit/65cf40cb267a7108ed56c555843ec41317e8415b)
