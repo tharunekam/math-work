@@ -1,0 +1,24 @@
+/home/runner/work/_temp/w34-lean-oxwq7fie/W34EnergyDifference.lean:148:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 1
+  h ≥ 0
+  g ≥ 0
+  g - h ≤ 0
+  f ≥ 0
+  f + g - h ≤ 0
+  e ≥ 0
+  e + f + g - h ≥ 0
+  c ≥ 0
+  c + e + g - h ≤ -1
+  b ≥ 0
+  b - g ≤ -1
+  2*b - g ≤ -4
+  5*b - 2*g ≥ -8
+where
+ b := ↑S.card
+ c := ↑(2 * A.card - 4) * ↑(4 * A.card - 4)
+ e := ↑(A.card ^ 2 + 3 - 3 * A.card) * ↑(2 * A.card - 2)
+ f := ↑(∑ x ∈ S with P x, r4 A (x + d))
+ g := ↑(2 * A.card ^ 2 - A.card)
+ h := ↑(∑ t ∈ D.erase 0, r4 A (t + d))
+ i := d

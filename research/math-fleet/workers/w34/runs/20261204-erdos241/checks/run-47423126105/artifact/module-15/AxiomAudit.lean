@@ -1,0 +1,2 @@
+import W34ModularAlgebra
+#print axioms W34ModularAlgebra.quadratic_smoothing_envelope

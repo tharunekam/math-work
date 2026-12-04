@@ -183,7 +183,8 @@ def main():
                     row["compile_exit"] = 0
                     check = work / ("W34Audit" + str(i) + ".lean")
                     require(not check.exists(), "audit filename collides with source")
-                    check.write_text("import " + spec["module"] + "\n" +
+                    check.write_text("import " + spec["module"] + "\n\n" +
+                                     "/-! Standard-axiom audit of the requested development declarations. -/\n\n" +
                                      "".join("#print axioms " + d + "\n" for d in spec["declarations"]))
                     shutil.copyfile(check, folder / "AxiomAudit.lean")
                     raw = invoke(["lean", "--root=" + str(work), str(check)],

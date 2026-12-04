@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "task": "w34 signed-packing independent review",
+  "executed_at_utc": "2026-12-04 20:59:39 UTC",
+  "reviewed_note_blob": "42ab113da7a97719e0c9d57f12697db187b98d08",
+  "reviewed_note_sha256": "a85b3f6a0edf1172069192a804aee7fd96743c174c78325c30e2e0e3005b1c1c",
+  "source_sha256": "c25c7134818f39c719d021b77f193efb6611879c0ff0dee64ecdbc5b64adfdb2",
+  "review_sha256": "5c5b234961b60f670669158947ef3efc4f179c73a08088075d7d811e48ae72db",
+  "execution": {
+    "engine": "functions.exec JavaScript V8 isolate",
+    "actual_command": "Evaluate the stored packingReplay function, then call packingReplay(); all checks throw on failure.",
+    "local_node_command": "node -e 'console.log(JSON.stringify(require(\"./signed-packing-replay.js\")(),null,2))'",
+    "local_node_executed": false
+  },
+  "result": {
+    "families": 750,
+    "blocks": 4274,
+    "mixedTripleUniverseInstances": 562752,
+    "pairChecks": 188154,
+    "prunings": 2250,
+    "minDeficitRatio": {
+      "n": 6,
+      "members": 3,
+      "uncovered": 66,
+      "capacity": 120,
+      "ratio": 0.55
+    },
+    "failed": 0,
+    "scope": "Exact integer incidence/matrix/pruning replay on greedy signed packings of arithmetic real labels; not a proof or numerical validation of the universal gap."
+  },
+  "mathematical_status": "Written proof independently reviewed; not Lean verified. Replay checks finite incidence identities and pruning only. No root solution or finite-group conclusion."
+}

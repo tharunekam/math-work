@@ -1,6 +1,14 @@
 import FormalConjectures.ErdosProblems.«241»
 import W34Maximum
 
+/-!
+# Bridge to the pinned Erdős 241 definition
+
+This module identifies the upstream maximum with the research definition and
+transfers the elementary finite support bound. It does not use the admitted
+upstream conjecture statements.
+-/
+
 namespace W34UpstreamBridge
 
 /-- The pinned upstream maximum is definitionally the checked finite-set maximum. -/

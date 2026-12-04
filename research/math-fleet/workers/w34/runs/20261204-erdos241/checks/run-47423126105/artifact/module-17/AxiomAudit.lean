@@ -1,0 +1,3 @@
+import W34UpstreamBridge
+#print axioms W34UpstreamBridge.f_eq_maxCard
+#print axioms W34UpstreamBridge.elementary_f_bound
