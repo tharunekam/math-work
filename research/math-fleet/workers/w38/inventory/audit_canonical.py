@@ -49,6 +49,16 @@ try:
                  if e["type"] == "blob" and e["path"].endswith(".lean"))
     id_set = set(ids)
     assert len(ids) == len(id_set)
+    statement_tree_text = run(["git", "ls-tree", "-r", "-z", "HEAD:statements"], SOURCE)
+    statement_entries = []
+    for record in statement_tree_text.split("\0"):
+        if not record:
+            continue
+        metadata, path = record.split("\t", 1)
+        mode, kind, sha = metadata.split(" ")
+        statement_entries.append({"path": path, "mode": mode, "type": kind, "sha": sha})
+    statement_id_set = {e["path"][:-5] for e in statement_entries
+                        if e["type"] == "blob" and e["path"].endswith(".lean")}
     statements_raw = run(["git", "show", "HEAD:data/statements.json"], SOURCE)
     statements = json.loads(statements_raw)
     missing = {key: value for key, value in statements.items() if key not in id_set}
@@ -85,8 +95,24 @@ try:
             sources = data.get("sources", [])
             records = []
             for row in data["rows"]:
+                if catalog_path == "data/extra3.json.gz":
+                    if not isinstance(row, list) or len(row) != 10:
+                        raise RuntimeError("Unexpected MathOverflow row")
+                    qid, title, fields, tags, score, views, answers, created, author, body = row
+                    records.append({"id": "mo-" + str(qid), "title": title,
+                                    "source": "MathOverflow (not formalized)",
+                                    "kind": "unformalized", "fields": fields, "tags": tags,
+                                    "statement": body, "ref": "https://mathoverflow.net/questions/" + str(qid),
+                                    "authors": [author] if author else [], "forumPosts": answers,
+                                    "score": score, "views": views, "asked": created,
+                                    "catalog_path": catalog_path,
+                                    "license": "Question text by its MathOverflow author (CC BY-SA); see ref"})
+                    continue
+                if isinstance(row, dict) and isinstance(row.get("id"), str):
+                    records.append(row)
+                    continue
                 if not isinstance(row, list) or len(row) < 6 or not isinstance(row[0], str):
-                    raise RuntimeError("Unexpected packed catalog row: " + catalog_path)
+                    raise RuntimeError("Unexpected packed catalog row: " + catalog_path + " type=" + type(row).__name__ + " sample=" + repr(row)[:500])
                 source_label = sources[row[2]] if isinstance(row[2], int) and 0 <= row[2] < len(sources) else None
                 records.append({"id": row[0], "title": row[1], "source": source_label,
                                 "fields": row[3], "statement": row[4], "ref": row[5],
@@ -108,7 +134,9 @@ try:
         by_id.setdefault(record["id"], record)
     noncanonical_catalog = {key: value for key, value in by_id.items() if key not in id_set}
     uncontributed_catalog = {key: value for key, value in noncanonical_catalog.items()
-                             if key not in statements}
+                             if key not in statement_id_set}
+    hashes["statement_tree.json"] = write("statement_tree.json", statement_entries)
+    hashes["statement_ids.json"] = write("statement_ids.json", sorted(statement_id_set))
     hashes["noncanonical_catalog.json"] = write("noncanonical_catalog.json", noncanonical_catalog)
     hashes["noncanonical_uncontributed_catalog.json"] = write(
         "noncanonical_uncontributed_catalog.json", uncontributed_catalog)
@@ -116,7 +144,7 @@ try:
         "status": "CATALOG_COMPLETE", "recorded_at": datetime.now(timezone.utc).isoformat(),
         "source_workflow_commit": os.environ["GITHUB_SHA"], "upstream_commit": commit,
         "upstream_proofs_tree": proof_tree, "catalog_blobs": catalog_blobs,
-        "canonical_proof_count": len(ids), "catalog_records": len(by_id),
+        "canonical_proof_count": len(ids), "actual_statement_file_count": len(statement_id_set), "catalog_records": len(by_id),
         "noncanonical_uncontributed": len(uncontributed_catalog), "output_sha256": dict(hashes),
         "scope": "Candidate filter only. Live status, claims and PR overlap still require review."})
     # Materialize exact candidate statement files, not the much larger reduction tree.
@@ -157,6 +185,7 @@ try:
                "noncanonical_uncontributed_catalog_ids": len(uncontributed_catalog),
                "statement_source_count": len(statement_sources),
                "contributed_statement_count": len(statements),
+               "actual_statement_file_count": len(statement_id_set),
                "contributed_statements_without_canonical_proof": len(missing),
                "submission_fork_head_count": len(fork_heads),
                "output_sha256": hashes,
