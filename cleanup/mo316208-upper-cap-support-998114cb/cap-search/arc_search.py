@@ -17,6 +17,7 @@ sys.path.insert(0,str(ROOT/'triage-upper'))
 sys.path.insert(0,str(ROOT))
 from port_filter import fixed,fronts,valid,M
 from cap_replay_review import replay
+from cap_replay_review import partial_fractions
 import numpy as np
 from scipy.optimize import Bounds,LinearConstraint,milp
 from scipy.sparse import coo_array
@@ -78,8 +79,26 @@ def propagate(arcs):
         arcs-=remove
 
 
-def build(C,shift,sink):
-    slots,front=fronts(C);motif=fixed(shift)
+def motif_edges(shift,core_id=None):
+    if core_id is None:return fixed(shift)
+    cores=json.loads((ROOT/'triage-upper/eight-corrections.json').read_bytes())
+    assert type(core_id) is int and 0<=core_id<len(cores)
+    # Every stored HH endpoint is a HIGH OFFSET, including negative values
+    # before translation. The four low bridge endpoints are separate tuples.
+    hh=[(a+shift,b+shift) for a,b in cores[core_id]['hh']]
+    assert all(a>=0 and b>=0 for a,b in hh)
+    return [(('s',4),shift+6),(('s',2),shift+10),
+            (shift+9,('e',1)),(shift+14,('e',4))]+hh
+
+
+def encoded(motif):
+    return [(a if isinstance(a,int) else -a[1],
+             b if isinstance(b,int) else -b[1]) for a,b in motif]
+
+
+def build(C,shift,sink,core_id=None):
+    slots,front=fronts(C);motif=motif_edges(shift,core_id)
+    assert not partial_fractions(encoded(motif))
     assert shift%2==sink%2==C%2
     assert all((not isinstance(a,int) or a in slots[0]) and
                (not isinstance(b,int) or b in slots[1]) for a,b in motif)
@@ -150,16 +169,18 @@ def build(C,shift,sink):
     mat.indices=mat.indices.astype(np.int32);mat.indptr=mat.indptr.astype(np.int32)
     return (np.zeros(len(lbs)),np.array(ints,dtype=np.int32),Bounds(lbs,ubs),
             LinearConstraint(mat,lo,hi),arcs,
-            {'C':C,'shift':shift,'sink':sink,'initial_arcs':initial_count,'arcs':len(arcs),
+            {'C':C,'shift':shift,'sink':sink,'core_id':core_id,'initial_arcs':initial_count,'arcs':len(arcs),
              'propagation_rounds':iterations,'free_slots':len(outs),'chain_components':nc,
              'modular_equations':modular_equations,'constraints':len(lo),'variables':len(lbs)})
 
 
-def solve(C,shift,sink,seconds,output):
+def solve(C,shift,sink,seconds,output,core_id=None):
     start=monotonic()
-    obj,ints,bounds,cons,arcs,info=build(C,shift,sink)
+    obj,ints,bounds,cons,arcs,info=build(C,shift,sink,core_id)
     info.update({'build_seconds':monotonic()-start,
                  'source_sha256':sha256(Path(__file__).read_bytes()).hexdigest()})
+    if core_id is not None:
+        info['correction_input_sha256']=sha256((ROOT/'triage-upper/eight-corrections.json').read_bytes()).hexdigest()
     output.parent.mkdir(parents=True,exist_ok=True)
     output.with_suffix('.model.json').write_text(json.dumps(info,indent=2)+'\n')
     print(json.dumps({'event':'model',**info}),flush=True)
@@ -169,16 +190,20 @@ def solve(C,shift,sink,seconds,output):
                  'total_seconds':monotonic()-start,'candidate_found':result.x is not None,
                  'formal_exclusion':False,'full_problem_solved':False})
     if result.x is not None:
-        vals=result.x[:len(arcs)]
-        assert np.max(np.abs(vals-np.round(vals)))<1e-5
-        motif=[(a+shift if a>=0 else a,b+shift if b>=0 else b) for a,b in M]
-        candidate={'C':C,'shift':shift,'sink':sink,'edges':motif+[e for i,e in enumerate(arcs) if vals[i]>.5]}
-        text=json.dumps(candidate,sort_keys=True,indent=2)+'\n'
-        info['candidate_sha256']=sha256(text.encode()).hexdigest()
-        output.with_suffix('.candidate.json').write_text(text)
-        checked=replay(candidate,ROOT/'cap_replay_review_input.json')
-        output.with_suffix('.replay.json').write_text(json.dumps(checked,sort_keys=True,indent=2)+'\n')
-        info.update({'exact_replay_passed':True,'finite_paths':len(checked['finite_orbits'])})
+        try:
+            vals=result.x[:len(arcs)]
+            assert np.max(np.abs(vals-np.round(vals)))<1e-5, 'nonintegral returned arc values'
+            motif=encoded(motif_edges(shift,core_id))
+            candidate={'C':C,'shift':shift,'sink':sink,'core_id':core_id,
+                       'edges':motif+[e for i,e in enumerate(arcs) if vals[i]>.5]}
+            text=json.dumps(candidate,sort_keys=True,indent=2)+'\n'
+            info['candidate_sha256']=sha256(text.encode()).hexdigest()
+            output.with_suffix('.candidate.json').write_text(text)
+            checked=replay(candidate,ROOT/'cap_replay_review_input.json')
+            output.with_suffix('.replay.json').write_text(json.dumps(checked,sort_keys=True,indent=2)+'\n')
+            info.update({'exact_replay_passed':True,'finite_paths':len(checked['finite_orbits'])})
+        except Exception as error:
+            info.update({'exact_replay_passed':False,'candidate_error':type(error).__name__+': '+str(error)})
     output.with_suffix('.receipt.json').write_text(json.dumps(info,sort_keys=True,indent=2)+'\n')
     print(json.dumps({'event':'result',**info}),flush=True)
     return info
@@ -189,4 +214,5 @@ if __name__=='__main__':
     p.add_argument('C',type=int);p.add_argument('shift',type=int);p.add_argument('sink',type=int)
     p.add_argument('--seconds',type=float,default=60)
     p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();solve(a.C,a.shift,a.sink,a.seconds,a.output)
+    p.add_argument('--core-id',type=int)
+    a=p.parse_args();solve(a.C,a.shift,a.sink,a.seconds,a.output,a.core_id)

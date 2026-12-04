@@ -24,3 +24,9 @@ The compact `cap-search/arc_search.py` represents every admissible HH arc, exact
 - Separately checkable local-support certificates exist for `(C,s,z)=(C,C mod2,C mod2)` at every C=62..91; these do not combine into a global cap.
 
 No complete neutral upper cap, complete Lean solution, official submission, upstream acceptance, or prize is claimed. The next construction step is the six minimal alternative corrections of the same four bridges, retaining the fixed lower menu and original publisher.
+
+## Alternative-core continuation
+
+The independent unrestricted correction enumeration confirms counts0,0,1,6 for5,6,7,8 HH edges correcting the four fixed long bridges. In the compact search, C70/core1/s0/z0 and C70/core4/s8/z2 returned numerical infeasibility. C90/core0/s4/z0 reached90s without a candidate. These solver negatives remain diagnostic. The actual receipts bind the exact source and correction inputs. Candidate validation exceptions now leave explicit failure receipts.
+
+The archived lower menus also admit additional upper maps; their exact30-map census and corresponding witness replay are being prepared. Broadening the map choice will preserve the canonical theorem and the same four low slots.
