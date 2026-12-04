@@ -2,7 +2,7 @@
 
 The complete registered conjecture remains open. The starter still has one unresolved `sorry`; it is not a submission. No official acceptance, upstream merge or prize payment is claimed.
 
-The claim is w25 / completion-support-3dc47d81-20261204, shared generation1. Exact source, prior reduction and published sponsor terms are pinned. The live desk assigned lead with no teammates; PLAN note1199400 is accepted.
+Generation 1 was released at its immutable checkpoint. The continuation w25 / w25-continuation-20261204t0824z acquired generation 2 using the unchanged guarded planner and a non-forced Git fast-forward, read back at operations commit f0c4bf16360894e9b0068afd7b3f0a318645c0b9. Exact source, prior reduction, sponsor terms and prior site notes are preserved.
 
 ## Concrete mathematical progress
 
@@ -47,3 +47,7 @@ An hourly continuation task for this exact target is configured with live-owner 
 - The mixed 3/5 recurrence preserves free-root digits, actual tower values and integer size, and computes exact finite counts. The root replay agreed with direct enumeration for n=0..600, checked264 unit residue classes, reproduced eight uniquely winning bounded offsets on common low input digits, and reproduced the stated16666-input progression experiment. The paper proof isolates the still-unproved central-box intersection of an allowed modular norm circle. Low digits alone cannot choose a uniformly sufficient bounded offset. The exact sources, output and independent root review are saved.
 
 All these claims retain their stated hypotheses. The four Lean sources are unchanged from the passing ten-declaration packet. The root starter still has one unresolved sorry, no root submission exists, and the whole Sun problem remains IN_PROGRESS.
+
+## Generation 2: unconditional conservative finite-conductor center
+
+The physical-grid squarefree local density now has the uniform unconditional lower bound (2y)^(-1) exp(-16 sqrt(y)-6y/B) for every primitive phase and the conductor W=8 times the product of odd primes <=y. It follows from a common-offset geometric mean, exact norm factors, and the grouped multiplicative-order bound. At y=(delta log log X/32)^2, for fixed 0<delta<1, the explicit center pi K/(8y) exp(-16 sqrt(y)-6y/B) is of order at least (log X)^(2-delta) and at most half the actual progression mean for sufficiently large X. No complete-period or non-Wieferich hypothesis is needed. This is squarefree precision, not exact inert-valuation parity; it does not prove positivity of T(n) or H(n). See analytic/squarefree-conservative-baseline.md, separate audit, and direct exact arithmetic replay. The lower-deviation estimate and central-box intersection remain unproved. No previously completed searches or Lean checks were rerun.
