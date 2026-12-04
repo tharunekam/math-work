@@ -1,0 +1,45 @@
+name: Archive the W40 verified Lean sources
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-archive.yml
+permissions:
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BRANCH: research/math-fleet/w40
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2
+      ARCHIVE_SHA256: 1bbaf3b74219dc4e2c987a84f0cb8bec6e94c3623bb450e20402fdf01a07ca22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Reconstruct the exact proof that passed both checker workflows
+        run: |
+          set -euo pipefail
+          python3 "$PACKET/hosted/regenerate_archive.py" "$RUNNER_TEMP/w40-sources.tar.xz"
+          echo "$ARCHIVE_SHA256  $RUNNER_TEMP/w40-sources.tar.xz" | sha256sum -c
+      - name: Commit the authenticated archive to the worker branch
+        run: |
+          set -euo pipefail
+          target="$PACKET/hosted/verified-geometric-sources.tar.xz"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch -q --depth=1 origin "refs/heads/$BRANCH"
+            if git cat-file -e "FETCH_HEAD:$target" 2>/dev/null; then
+              test "$(git show "FETCH_HEAD:$target" | sha256sum | cut -d' ' -f1)" = "$ARCHIVE_SHA256"
+              exit 0
+            fi
+            git switch --detach FETCH_HEAD
+            cp "$RUNNER_TEMP/w40-sources.tar.xz" "$target"
+            git add -- "$target"
+            git commit -m "Erdős 107: archive all 153 kernel-verified Lean sources in reproducible form; 0 sorry"
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+          done
+          exit 1
