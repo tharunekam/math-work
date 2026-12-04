@@ -1,0 +1,20 @@
+# Checkpoint 14 — measured-memory diagnostic and complete new receipts
+
+Status IN_PROGRESS. Nine exclusions are kernel verified; q7321 is still the single target sorry and q7841 remains an unverified full helper. No official checker acceptance or submission is claimed.
+
+## Actual q7841 diagnostic result
+Run47430877383 successfully restored all five pinned canonical Git objects; each canonical staging command completed in about one second. Every selected compiler was then terminated after1.1–1.3seconds by the old aggregate-RSS guard, without a Lean diagnostic. The receipts show roughly3.9–4.1GB aggregateRSS while host available memory remained above14GB and enclosing cgroup anonymous memory below0.5GB. This was premature import termination, not proof acceptance or a mathematical counterexample. All five raw artifact ZIPs are preserved; all supplied candidate checksum entries(87 per source) were verified.
+
+The new separate packet q7841-private-diagnostic keeps the exact sources, all24 declaration audits/15 full-type guards, same canonical cache, pinned engines/checker/toolchain, Lean-M2048/-j1,300-second diagnostic compile limits,3GiB allocation limit, host/cgroup pressure limits and termination policy. The allocation measurement is now anonymous/shared resident memory plus swap, with fullRSS still recorded and missing live counters rejected. Tests accept a128MiB read-only mapping and terminate actual private/shared overages in under0.53seconds. The narrow source adapter and workflow changes passed an independent reversal/preflight review. This commit launches V51_batched followed by S01_fast; both must actually pass before the full68-declaration helper is eligible.
+
+## Research and search evidence
+All128 original q7321 v3 curves completed without a factor. Final M4–7 ZIPs and complete hash checks are now archived alongside the completed32-curve L4–7 stage2 extension. The consolidated extension ledger covers96 completed saved-point extensions, with no duplicate interval or incomplete case counted as complete. The local4400–4415 L/M batch also completed32/32 without a factor; its506-receipt archive preserves historical statuses.
+
+Both exact q7321 cofactors fail the base3 Fermat condition, confirming compositeness numerically; no proper gcd factor was found. A separate exact short-component calculation excludes selected roots with zero or one new successor vertex in each of two frontier configurations. Neither discovery is represented as a Lean theorem or a finished H1 argument.
+
+The reviewed1024-curve v4 search is executing as run47432882975 at556b3af6b297f24dbf7f14d9f07ba6aba6b65196. Saved v3 M0–3 and M4–7 extensions are owned by separate agents. A previous local P-1 command lost its session handle without a final receipt; only its validated partial checkpoints atB1=46731437 and46798883 are archived. No completed interval, exit code, or negative factor conclusion is inferred from that interruption.
+
+## Reproducibility and current base
+Evidence archive:2588321bytes, SHA256882b0cf6bb38ebff14ced3663bebc93fe350bba7b855452b8a61d9028d9633f3, Gitblob21bba4c6088979566870eb12a17d2a829ed4319b. Its187 members include a full hash manifest, raw diagnostic ZIPs, complete newly finished search receipts, source scripts, audits and local cache-cleanup inventories. Owned reproducible editor/static/build/Git object caches were removed under severe shared disk pressure; compiler/shared/kernel modules and installed ECM executable were retained. Exact coreLean witness/control and ECM configuration rechecks passed, exit0. Dependency Git objects/native static linking require restoration before those unrelated local operations.
+
+Upstream main was freshly inspected at0687e356d3b09df366ad2038284ccc181243fb12: all19 exact target/ancestor proof paths absent; prerequisite blob6cec41e37edeaf20107c836a5a1753887fd4a031 unchanged. All four checker script blobs match pinned63f27075cfded77d0dadcdac59b3e8782c48f667. Fresh exact-ID open-PR search returned19 fuzzy results, and every returned file list was inspected with no exact/ancestor proof match. This search is not claimed exhaustive over every upstream PR.

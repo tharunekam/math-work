@@ -1,0 +1,90 @@
+{
+  "scope": "private_memory_resource_controls_only",
+  "lean_checked": false,
+  "tests": {
+    "readonly_file_mapping_is_not_private_memory": {
+      "passed": true,
+      "exit_code": 0,
+      "test_private_limit_bytes": 50331648,
+      "mapped_bytes": 134217728,
+      "max_full_rss_bytes": 157487104,
+      "max_private_memory_bytes": 15015936,
+      "file": "/workspace/scratch/20e470553343/runtime/elan/toolchains/leanprover--lean4---v4.33.1/lib/lean/libleanshared.so",
+      "file_opened_read_only": true,
+      "size_and_mtime_unchanged": true,
+      "max_snapshot_seconds": 0.008737
+    },
+    "anonymous_overbudget_termination": {
+      "passed": true,
+      "exit_code": -15,
+      "seconds": 0.521,
+      "test_private_limit_bytes": 50331648,
+      "max_private_memory_bytes": 91033600
+    },
+    "shmem_overbudget_termination": {
+      "passed": true,
+      "exit_code": -15,
+      "seconds": 0.282,
+      "test_private_limit_bytes": 50331648,
+      "max_private_memory_bytes": 66330624
+    },
+    "missing_live_counter_fails_closed": {
+      "passed": true,
+      "exit_code": -15,
+      "seconds": 0.246
+    },
+    "reported_mapping_swap_counts_toward_budget": {
+      "passed": true,
+      "exit_code": -15,
+      "seconds": 0.257,
+      "counter_injection_only": true,
+      "actual_swap_pressure_created": false,
+      "injected_smaps_rollup_swap_bytes_per_live_process": 67108864
+    },
+    "non_main_thread_descendants_remain_tracked": {
+      "passed": true,
+      "max_owned_processes": 2,
+      "max_snapshot_seconds": 0.028422
+    },
+    "reparented_session_child_remains_tracked": {
+      "passed": true,
+      "effective_exit": 125
+    },
+    "invalid_duplicate_missing_counters_rejected": {
+      "passed": true
+    },
+    "host_and_finite_cgroup_guards_unchanged": {
+      "passed": true
+    }
+  },
+  "resource_policy": {
+    "version": 2,
+    "compile_timeout_seconds": 300,
+    "lean_memory_mb": 2048,
+    "lean_threads": 1,
+    "RLIMIT_AS": null,
+    "RLIMIT_DATA": null,
+    "virtual_limit_omission_reason": "Pinned Lean rejects valid small kernel proofs under4GiB and8GiB AS caps; virtual reservations exceed resident use. Lean-M2048-j1 control passes.",
+    "aggregate_private_memory_ceiling_bytes": 3221225472,
+    "private_memory_capacity_fraction": 0.55,
+    "private_memory_available_fraction": 0.7,
+    "owned_budget_metric": "sum(RssAnon + RssShmem + max(VmSwap, smaps_rollup.Swap)) including driver",
+    "file_backed_rss": "recorded in full but excluded from the private-memory budget",
+    "missing_memory_data": "fail closed for a still-live owned process or driver",
+    "host_available_floor_bytes": 2147483648,
+    "host_available_reserve_fraction": 0.1,
+    "finite_cgroup_headroom_floor_bytes": 134217728,
+    "finite_cgroup_headroom_ceiling_bytes": 536870912,
+    "finite_cgroup_reserve_fraction": 0.1,
+    "sample_seconds": 0.2,
+    "termination_grace_seconds": 2,
+    "process_tracking": "registered_Popen_plus_global_PPid_pgrp_session_starttime",
+    "setup_commands_and_budgets": "unchanged",
+    "resource_envelope": "Lean_memory_and_thread_options_no_preexec_fn_no_AS_or_DATA_cap"
+  },
+  "status": "PASSED",
+  "at_utc": "2026-12-04T22:00:00.812385+00:00",
+  "canonical_engine_sha256": "88cf2d8c64145eb7e2a767fc723ef441c5913c9a13af4f5bd4e8bd590c73c403",
+  "telemetry_sha256": "680fb9572da6dbeab009d62fae084b3d56863ab7de2ee7aaffb3a07639eee44d",
+  "kernel_documentation": "https://kernel.org/doc/html/v6.9/filesystems/proc.html"
+}
