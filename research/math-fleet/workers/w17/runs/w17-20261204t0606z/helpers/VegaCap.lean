@@ -511,11 +511,11 @@ theorem boundary_cap_pair (w : V → ℝ)
     calc
       _ ≤ ∑ z ∈ boundaryMaskJ, boundaryCap z := Finset.sum_le_sum (fun z _ => hcap z)
       _ = 75 / 146 := hJconst
-  have hdiffsum : (∑ z, boundaryCap z - w z) = 2 / 73 := by
+  have hdiffsum : (∑ z, (boundaryCap z - w z)) = 2 / 73 := by
     rw [Finset.sum_sub_distrib, htotalcap, hsum]
     norm_num
   have hpivot (j : V) (hj : boundaryNat j = 3) : (5 : ℝ) / 146 ≤ w j := by
-    have hle : boundaryCap j - w j ≤ ∑ z, boundaryCap z - w z :=
+    have hle : boundaryCap j - w j ≤ ∑ z, (boundaryCap z - w z) :=
       Finset.single_le_sum (fun z _ => sub_nonneg.mpr (hcap z)) (Finset.mem_univ j)
     have hc : boundaryCap j = 9 / 146 := by
       rw [boundaryCap, hj]
