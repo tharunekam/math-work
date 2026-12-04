@@ -45,7 +45,7 @@ allowed={
  ("mo-511399","interactive-w10-20261202-mo518349-review",4),
  ("Erdos126.erdos_126.variants.isLittleO","interactive-w10-erdos126-smooth-pairs-20261204",3)}
 for a in request["actions"]:
-    if a.get("op")!="heartbeat" or a.get("track")!="lefttosolve" or "now" in a: raise ValueError("Heartbeat only")
+    if a.get("op") not in {"heartbeat","release"} or a.get("track")!="lefttosolve" or "now" in a: raise ValueError("Existing-lease heartbeat or release only")
     if (a.get("task"),a.get("run_id"),a.get("generation")) not in allowed: raise ValueError("Owner/generation restriction")
 if len({a["task"] for a in request["actions"]})!=len(request["actions"]): raise ValueError("Duplicate action")
 results=[]
@@ -63,7 +63,7 @@ for requested in request["actions"]:
             checked=subprocess.run(command,cwd=root,env={"PATH":os.defpath,"PYTHONDONTWRITEBYTECODE":"1"},
                                    text=True,capture_output=True,timeout=30,check=True)
             proposal=json.loads(checked.stdout)
-        if not proposal["changed"] or proposal["status"]!="heartbeat": raise ValueError("No eligible heartbeat")
+        if not proposal["changed"] or proposal["status"]!=action["op"]: raise ValueError("No eligible lease action")
         before=json.loads(mraw); after=json.loads(proposal["content"]); key="lefttosolve:"+action["task"]
         expected=json.loads(mraw);expected["revision"]+=1
         expected["tasks"][key]["expires_at"]=proposal["expires_at"]
@@ -75,7 +75,7 @@ for requested in request["actions"]:
         created_blob=api("/git/blobs",{"content":proposal["content"],"encoding":"utf-8"},"POST")
         if created_blob["sha"]!=proposal["new_blob"]: raise ValueError("Proposed blob differs")
         tree=api("/git/trees",{"base_tree":parent["tree"]["sha"],"tree":[{"path":CONTROL,"mode":"100644","type":"blob","sha":created_blob["sha"]}]},"POST")
-        commit=api("/git/commits",{"message":"W10 renew "+action["task"]+" via unchanged original planner","tree":tree["sha"],"parents":[mh]},"POST")
+        commit=api("/git/commits",{"message":"W10 "+action["op"]+" "+action["task"]+" via unchanged original planner","tree":tree["sha"],"parents":[mh]},"POST")
         if api("/git/ref/heads/math-fleet-control")["object"]["sha"]!=lh: continue
         if api("/git/ref/heads/agent-operations")["object"]["sha"]!=mh: continue
         age=(dt.datetime.now(dt.UTC)-dt.datetime.fromisoformat(action["now"].replace("Z","+00:00"))).total_seconds()
@@ -97,4 +97,4 @@ for requested in request["actions"]:
         break
     else: raise RuntimeError("Repeated registry contention; no force update attempted")
 frame({"schema_version":1,"event_commit":event,"request_blob":request_blob,"source_git_blob":source_blob,
-       "source_sha256":hashlib.sha256(source).hexdigest(),"results":results,"scope":"Only the two requested existing W10 heartbeats; force=false"})
+       "source_sha256":hashlib.sha256(source).hexdigest(),"results":results,"scope":"Only the requested existing W10 heartbeat/release actions; force=false"})
