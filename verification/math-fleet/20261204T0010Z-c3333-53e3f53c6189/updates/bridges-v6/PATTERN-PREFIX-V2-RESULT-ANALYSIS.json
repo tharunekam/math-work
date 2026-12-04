@@ -1,0 +1,110 @@
+{
+  "recorded_at": "2026-12-04T05:21:58.640669+00:00",
+  "kind": "actual_exact_prefix_failure_boundary",
+  "run_id": 47272520641,
+  "job_id": 144838304010,
+  "checked_commit": "6aef4870d16b302016dbd51dbb19d425e656411f",
+  "raw_receipt_bytes": 25225,
+  "raw_receipt_sha256": "1fb935b2e54ef58c1c06aeab5892a6be0f512deb77eff2c0edbd4a6ea1f484f2",
+  "helper_check_passed": false,
+  "actual_reports": 64,
+  "required_reports": 78,
+  "module_results": [
+    {
+      "module": "Geometry35",
+      "kernel_compile_success": true,
+      "elapsed_seconds": 4.205099329999996,
+      "exit_code": 0,
+      "stopped_for": null,
+      "source_sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "memory_event_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "compiler_errors": []
+    },
+    {
+      "module": "PhysicalSymmetry35Review",
+      "kernel_compile_success": true,
+      "elapsed_seconds": 4.004418820000012,
+      "exit_code": 0,
+      "stopped_for": null,
+      "source_sha256": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+      "memory_event_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "compiler_errors": []
+    },
+    {
+      "module": "PatternPrefixCReview",
+      "kernel_compile_success": true,
+      "elapsed_seconds": 32.82975955699999,
+      "exit_code": 0,
+      "stopped_for": null,
+      "source_sha256": "c2d66823ad9d5b92cc4e8fb7ff8e63e571ab1bafb1915dec520a5f4e8bf2da4c",
+      "memory_event_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "compiler_errors": []
+    },
+    {
+      "module": "PatternPrefixDReview",
+      "kernel_compile_success": false,
+      "elapsed_seconds": 47.63995650099997,
+      "exit_code": -9,
+      "stopped_for": null,
+      "source_sha256": "6f1066e90e9e61157ea17e766737e581cf937ec4ec8fa77751ce25be032fd2d4",
+      "memory_event_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 117,
+        "oom": 1,
+        "oom_kill": 1,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "compiler_errors": []
+    },
+    {
+      "module": "PatternPrefixEReview",
+      "kernel_compile_success": false,
+      "elapsed_seconds": 47.042024810999976,
+      "exit_code": -9,
+      "stopped_for": null,
+      "source_sha256": "106cc855c4c70219f92dd574374db45c7d8ad2c637d68fff378e8eade0efff72",
+      "memory_event_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 78,
+        "oom": 1,
+        "oom_kill": 1,
+        "oom_group_kill": 0,
+        "sock_throttled": 0
+      },
+      "compiler_errors": []
+    }
+  ],
+  "interpretation": "C succeeds through transposeRaw_bounded; D adds the transposeIndex definition and involution block, and is killed with an OOM event. E includes the same block and is independently killed with a further OOM event. This locates a source-prefix boundary, not an internal compiler operation or a mathematical contradiction.",
+  "diagnostic_only": true,
+  "full_pattern_acceptance": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

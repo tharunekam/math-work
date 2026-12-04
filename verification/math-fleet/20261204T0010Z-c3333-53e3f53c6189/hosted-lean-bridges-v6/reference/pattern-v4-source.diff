@@ -1,0 +1,129 @@
+--- PatternNormalization35Review.v3.lean
++++ PatternNormalization35Review.v4.lean
+@@ -7,20 +7,25 @@
+ 662-row source catalog. The representative list is exactly the lower-flag
+ choice used by the saved final 329-literal normalization clause.
+ 
+-Explicit kernel-mode decide checks the retained finite table facts and two explicit
+-representative-list identities. Representative cardinality and membership use
+-an injective even-index enumeration, so their proof bodies do not decide a
+-329-element Finset construction once per catalog row. Normalization membership
+-uses order, involution, and absence of fixed indices. The physical
+-lemma retains IsPacking 35 F, equal corner budgets (3,3,3,3), and exact NW
+-catalog membership as explicit premises. It chooses F or the full-board
+-transpose of F; it never assumes a packing is itself invariant.
+-
+-V3 UNCOMPILED SOURCE: V2 exited -9 in hosted run 47263446052, with a recorded
+-cgroup OOM-kill increment and no compiler messages. V3 changes only the finite
+-decide mode to +kernel, avoiding the additional elaborator reduction. This V3
+-has not run in Lean. No kernel acceptance, catalog completeness,
+-auxiliary-variable extension theorem, UNSAT or target result is claimed.
++The transpose table is certified once as adjacent even/odd swaps. Its bound,
++involution and absence of fixed indices follow by symbolic arithmetic; the
++representative ordering test reuses that formula. Other retained finite table
++facts and two representative-list identities use explicit kernel-mode decide.
++Representative cardinality and membership use an injective even-index
++enumeration. Normalization membership uses order, involution and absence of
++fixed indices. The physical lemma retains IsPacking 35 F, equal corner
++budgets (3,3,3,3), and exact NW catalog membership as explicit premises. It
++chooses F or the full-board transpose of F; it never assumes a packing is
++itself invariant.
++
++V4 UNCOMPILED SOURCE: Hosted prefix run 47272520641 accepted the exact V3
++prefix through transposeRaw_bounded. Adding transposeIndex_involutive caused
++exit -9 with a recorded cgroup OOM-kill increment. V4 replaces that finite
++involution computation with an explicit table certificate and symbolic proofs.
++All 24 original statements, definitions and literal data remain unchanged;
++two named helpers have explicit axiom reports, for 26 reports in this module.
++This source has not run in Lean. No resource bound, kernel acceptance, catalog
++completeness, auxiliary-variable extension, UNSAT or target result is claimed.
+ -/
+ 
+ set_option maxRecDepth 100000
+@@ -763,7 +768,35 @@
+ 
+ #check catalogIndex_bounded
+ 
+-theorem transposeRaw_bounded : ∀ i : PatternIndex, transposeRaw i < 658 := by decide +kernel
++theorem transposeRows_parity :
++    transposeRows = Array.ofFn (fun i : PatternIndex =>
++      if i.val % 2 = 0 then i.val + 1 else i.val - 1) := by
++  decide +kernel
++
++#check transposeRows_parity
++
++theorem transposeRaw_parity (i : PatternIndex) :
++    transposeRaw i =
++      if i.val % 2 = 0 then i.val + 1 else i.val - 1 := by
++  let f : PatternIndex → ℕ := fun j =>
++    if j.val % 2 = 0 then j.val + 1 else j.val - 1
++  have rows_eq : transposeRows = Array.ofFn f := transposeRows_parity
++  have hi : i.val < (Array.ofFn f).size := by
++    simpa only [Array.size_ofFn] using i.isLt
++  calc
++    transposeRaw i = (Array.ofFn f)[i.val]! :=
++      congrArg (fun rows : Array ℕ => rows[i.val]!) rows_eq
++    _ = (Array.ofFn f)[i.val]'hi := getElem!_pos _ _ hi
++    _ = if i.val % 2 = 0 then i.val + 1 else i.val - 1 :=
++      Array.getElem_ofFn hi
++
++#check transposeRaw_parity
++
++theorem transposeRaw_bounded : ∀ i : PatternIndex, transposeRaw i < 658 := by
++  intro i
++  rw [transposeRaw_parity i]
++  have hi := i.isLt
++  split_ifs <;> omega
+ 
+ #check transposeRaw_bounded
+ 
+@@ -771,12 +804,25 @@
+   ⟨transposeRaw i, transposeRaw_bounded i⟩
+ 
+ theorem transposeIndex_involutive :
+-    ∀ i : PatternIndex, transposeIndex (transposeIndex i) = i := by decide +kernel
++    ∀ i : PatternIndex, transposeIndex (transposeIndex i) = i := by
++  intro i
++  apply Fin.ext
++  change transposeRaw (transposeIndex i) = i.val
++  rw [transposeRaw_parity (transposeIndex i)]
++  change (if transposeRaw i % 2 = 0 then transposeRaw i + 1
++    else transposeRaw i - 1) = i.val
++  rw [transposeRaw_parity i]
++  split_ifs <;> omega
+ 
+ #check transposeIndex_involutive
+ 
+ theorem transposeIndex_no_fixed :
+-    ∀ i : PatternIndex, transposeIndex i ≠ i := by decide +kernel
++    ∀ i : PatternIndex, transposeIndex i ≠ i := by
++  intro i equal
++  have values := congrArg Fin.val equal
++  change transposeRaw i = i.val at values
++  rw [transposeRaw_parity i] at values
++  split_ifs at values <;> omega
+ 
+ #check transposeIndex_no_fixed
+ 
+@@ -830,7 +876,11 @@
+   have enumerated :
+       representativeIndices = (List.finRange 329).map evenIndex := by decide +kernel
+   have numeric_lower : ∀ i : PatternIndex,
+-      i.val % 2 = 0 ↔ i.val < (transposeIndex i).val := by decide +kernel
++      i.val % 2 = 0 ↔ i.val < (transposeIndex i).val := by
++    intro i
++    change i.val % 2 = 0 ↔ i.val < transposeRaw i
++    rw [transposeRaw_parity i]
++    split_ifs <;> omega
+   intro i
+   have member_iff : i ∈ representatives ↔ ∃ j : Fin 329, evenIndex j = i := by
+     simp only [representatives, List.mem_toFinset, enumerated, List.mem_map,
+@@ -1037,6 +1087,8 @@
+ #print axioms catalogRows_size
+ #print axioms transposeRows_size
+ #print axioms catalogIndex_bounded
++#print axioms transposeRows_parity
++#print axioms transposeRaw_parity
+ #print axioms transposeRaw_bounded
+ #print axioms transposeIndex_involutive
+ #print axioms transposeIndex_no_fixed

@@ -1,0 +1,51 @@
+--- hosted-lean-bridges-v5/run_hosted.py
++++ hosted-lean-bridges-v6/run_hosted.py
+@@ -46,7 +46,7 @@
+     "PhysicalSymmetry35Review": "531263bfd5728b1cbd6be789fc0c26d4d0dd80e6aaf33f9ea00dfb8f85c406ec",
+     "BudgetNormalization35Review": "5e30ba167a36dd86e81c455f6cc14ed9be5ea6e43827106c3f451bfc81cbca2d",
+     "PhysicalBudgetNormalization35Review": "c8fd6b1893ab6d9d58f0e78b1d88a58e5bb116617fc6763cb5a09afe26a2a048",
+-    "PatternNormalization35Review": "43edc5cc8dc98d69f7679093d7dd313c4c139394ba50c4eaec7626700a397162"
++    "PatternNormalization35Review": "3a42f9fb0eb56740c040531538f17fe64cdfef6a339bcf6364a3d92ced77be45"
+ }
+ MODULES = list(MODULE_HASHES)
+ MODULE_IMPORTS = {
+@@ -92,9 +92,9 @@
+ }
+ ORIGINAL_MODULES = ["Geometry35", "Sinz35", "Encoding35"]
+ PACKET_KIND = "hosted_lean_bridges"
+-PACKET_REVISION = 5
+-THEOREM_COUNT = 189
+-NEW_THEOREM_COUNT = 136
++PACKET_REVISION = 6
++THEOREM_COUNT = 191
++NEW_THEOREM_COUNT = 138
+ DEPENDENCY_THEOREM_COUNT = 53
+ ORIGINAL_PREFIX = "research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived/"
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+@@ -233,7 +233,7 @@
+ def request(packet):
+     data = json.loads((packet / "helper-request.json").read_text())
+     require(data["packet_kind"] == PACKET_KIND and data["packet_revision"] == PACKET_REVISION,
+-            "Expected the isolated hosted bridge v5 request")
++            "Expected the isolated hosted bridge v6 request")
+     require(data["pins"] == PINS, "Request pins changed")
+     require([m["name"] for m in data["modules"]] == MODULES, "Module order changed")
+     require(data["research_helpers_only"] is True and data["full_root_accepted"] is False
+@@ -260,7 +260,7 @@
+         require(policy["declared_theorems"] == module["declarations"], "Theorem inventory mismatch: " + name)
+         seen.extend(module["declarations"])
+     require(len(seen) == THEOREM_COUNT and len(set(seen)) == THEOREM_COUNT,
+-            "Expected exactly 189 distinct helper theorems")
++            "Expected exactly 191 distinct helper theorems")
+     require(sha(packet / "reference/pinned-statement.lean") == PINS["statement_sha256"], "Reference statement changed")
+     require(sha(packet / "reference/lake-manifest.json") == PINS["manifest_sha256"], "Reference manifest changed")
+     return data
+@@ -603,7 +603,7 @@
+                    "Concrete region core semantics do not supply the complete saved numeric formula, all variable injections, counters, selectors or strengthening clauses.",
+                    "CounterGates35Review proves primitive half/full-adder clause schemas only; the external counter-network audit is not a Lean module or a kernel proof.",
+                    "The retained geometry, component, projection and region-encoding bridges keep their stated finite-bound, closure, catalog, separator and relabel hypotheses.",
+-                   "The prior successful V4 receipt applies only to its exact previous sources; all twelve modules and all 189 reports must pass again in this job.",
++                   "The prior successful V4 receipt applies only to its exact previous sources; all twelve modules and all 191 reports must pass again in this job.",
+                    "After a module failure, independent modules may compile and receive a partial axiom audit; that diagnostic subset is never whole-request acceptance.",
+                    "This job supplies neither a complete A214294 disproof nor an official target verdict or publication intent.",
+                ]}

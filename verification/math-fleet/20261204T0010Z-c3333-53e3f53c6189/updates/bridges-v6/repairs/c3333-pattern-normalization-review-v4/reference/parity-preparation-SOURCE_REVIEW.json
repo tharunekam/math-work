@@ -1,0 +1,33 @@
+{
+  "status": "NARROW_SOURCE_SHAPE_REVIEW_PASS_NOT_KERNEL_CHECKED",
+  "reviewer": "/root/direct_rup_witnesses",
+  "candidate": {
+    "path": "TransposeParityCandidate.lean",
+    "bytes": 2873,
+    "sha256": "03de8bf9eb0ef23b85a91923542e4e7504e022f68e578b1776fc7a7015613d74"
+  },
+  "basis": [
+    "Exact conditional candidate source",
+    "Cached pinned Array.size_ofFn and Array.getElem_ofFn source excerpts"
+  ],
+  "findings": [
+    "The calc chain transports the table equality by congrArg through bang indexing, then applies getElem!_pos and Array.getElem_ofFn with the exact size bound required by its signature.",
+    "The local function reduces to the displayed parity expression; the Fin proof argument does not affect its value.",
+    "The bound follows from i.isLt and parity. Involution reduces the nested adjacent-swap cases to linear Nat and modulo-two arithmetic. No-fixed follows from the value equality and positivity of the odd case.",
+    "Accepted PrefixA does not already declare any of the five candidate theorem names.",
+    "No concrete source-shape blocker was identified."
+  ],
+  "limitations": [
+    "The closed Array.ofFn table equality has not been elaborated or checked by Lean.",
+    "No memory or time bound is established.",
+    "No result from the pending C/D/E diagnostic is assumed.",
+    "This is not a proof of the full Pattern module or the official target."
+  ],
+  "reviewer_network_reads": false,
+  "reviewer_lean_execution": false,
+  "reviewer_tests": false,
+  "reviewer_edits": false,
+  "kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false
+}
