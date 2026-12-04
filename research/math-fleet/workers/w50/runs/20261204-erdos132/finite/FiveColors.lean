@@ -12,10 +12,10 @@ open Finset Erdos132.PlanarGram
 set_option maxRecDepth 32768
 set_option maxHeartbeats 8000000
 
-def edgeAt : Fin 10 → Fin 5 × Fin 5 := ![(0,1), (0,2), (0,3), (0,4), (1,2), (1,3), (1,4), (2,3), (2,4), (3,4)]
-def edgeIndex : Fin 5 → Fin 5 → Fin 10 := ![![0, 0, 1, 2, 3], ![0, 0, 4, 5, 6], ![1, 4, 0, 7, 8], ![2, 5, 7, 0, 9], ![3, 6, 8, 9, 0]]
-def quads : Fin 5 → Fin 4 → Fin 5 := ![![0, 1, 2, 3], ![0, 1, 2, 4], ![0, 1, 3, 4], ![0, 2, 3, 4], ![1, 2, 3, 4]]
-def partitions : Fin 10 → Fin 5 → Fin 5 := ![![0, 1, 2, 3, 4], ![0, 2, 1, 3, 4], ![0, 3, 1, 2, 4], ![0, 4, 1, 2, 3], ![1, 2, 0, 3, 4], ![1, 3, 0, 2, 4], ![1, 4, 0, 2, 3], ![2, 3, 0, 1, 4], ![2, 4, 0, 1, 3], ![3, 4, 0, 1, 2]]
+@[expose] def edgeAt : Fin 10 → Fin 5 × Fin 5 := ![(0,1), (0,2), (0,3), (0,4), (1,2), (1,3), (1,4), (2,3), (2,4), (3,4)]
+@[expose] def edgeIndex : Fin 5 → Fin 5 → Fin 10 := ![![0, 0, 1, 2, 3], ![0, 0, 4, 5, 6], ![1, 4, 0, 7, 8], ![2, 5, 7, 0, 9], ![3, 6, 8, 9, 0]]
+@[expose] def quads : Fin 5 → Fin 4 → Fin 5 := ![![0, 1, 2, 3], ![0, 1, 2, 4], ![0, 1, 3, 4], ![0, 2, 3, 4], ![1, 2, 3, 4]]
+@[expose] def partitions : Fin 10 → Fin 5 → Fin 5 := ![![0, 1, 2, 3, 4], ![0, 2, 1, 3, 4], ![0, 3, 1, 2, 4], ![0, 4, 1, 2, 3], ![1, 2, 0, 3, 4], ![1, 3, 0, 2, 4], ![1, 4, 0, 2, 3], ![2, 3, 0, 1, 4], ![2, 4, 0, 1, 3], ![3, 4, 0, 1, 2]]
 
 inductive Shape where
   | one | threeA | quadratic | other | threeB | quadraticB | two | allLight | oneThirdA | oneThirdB | half
@@ -24,7 +24,7 @@ inductive Kind where
   | one | three | two | half | quad | other
   deriving DecidableEq
 
-def shape : Bool → Bool → Bool → Bool → Bool → Bool → Shape
+@[expose] def shape : Bool → Bool → Bool → Bool → Bool → Bool → Shape
   | false, false, false, false, false, false => .one
   | false, false, false, false, false, true => .threeA
   | false, false, false, false, true, false => .threeA
@@ -90,7 +90,7 @@ def shape : Bool → Bool → Bool → Bool → Bool → Bool → Shape
   | true, true, true, true, true, false => .oneThirdB
   | true, true, true, true, true, true => .allLight
 
-def kind : Shape → Kind
+@[expose] def kind : Shape → Kind
   | .one => .one
   | .threeA => .three
   | .quadratic => .quad
@@ -103,7 +103,7 @@ def kind : Shape → Kind
   | .oneThirdB => .other
   | .half => .half
 
-def factor (x : ℝ) : Shape → ℝ
+@[expose] def factor (x : ℝ) : Shape → ℝ
   | .one => 4
   | .threeA => -2*x*(x-3)
   | .quadratic => -2*(x^2-4*x+1)
@@ -116,7 +116,7 @@ def factor (x : ℝ) : Shape → ℝ
   | .oneThirdB => 2*x*(3*x-1)
   | .half => 4*(2*x-1)
 
-def weight (b : Bool) (x : ℝ) : ℝ := if b then x else 1
+@[expose] def weight (b : Bool) (x : ℝ) : ℝ := if b then x else 1
 
 theorem shape_eq (a b c d e f : Bool) (x : ℝ) :
     gramPolynomial (weight a x) (weight b x) (weight c x)
@@ -124,7 +124,7 @@ theorem shape_eq (a b c d e f : Bool) (x : ℝ) :
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
     simp [weight,shape,factor,gramPolynomial] <;> ring
 
-def constraint (x : ℝ) : Kind → Prop
+@[expose] def constraint (x : ℝ) : Kind → Prop
   | .one => False
   | .three => x=3
   | .two => x=2
@@ -138,24 +138,27 @@ theorem constr_of_zero (s : Shape) (x : ℝ) (hx : 0<x) (h : factor x s=0) :
   all_goals
     simp [mul_eq_zero, hx.ne', pow_ne_zero _ hx.ne'] at h <;> linarith
 
-def quadShape (f : Fin 10 → Bool) (i : Fin 5) : Shape :=
+@[expose] def quadShape (f : Fin 10 → Bool) (i : Fin 5) : Shape :=
   let q := quads i
   let z := fun a b => f (edgeIndex (q a) (q b))
   shape (z 0 1) (z 0 2) (z 0 3) (z 1 2) (z 1 3) (z 2 3)
 
-def twins (f : Fin 10 → Bool) (k : Fin 10) : Bool :=
+@[expose] def twins (f : Fin 10 → Bool) (k : Fin 10) : Bool :=
   let q := partitions k
   let z := fun a b => !(f (edgeIndex (q a) (q b)))
   z 0 2 && z 0 3 && z 0 4 && z 1 2 && z 1 3 && z 1 4
 
-def occurs (f : Fin 10 → Bool) (s : Kind) : Prop := ∃ i : Fin 5, kind (quadShape f i) = s
+@[expose] def occurs (f : Fin 10 → Bool) (s : Kind) : Prop := ∃ i : Fin 5, kind (quadShape f i) = s
 
-def witness (f : Fin 10 → Bool) : Prop :=
+@[expose] def witness (f : Fin 10 → Bool) : Prop :=
   (∃ k : Fin 10, twins f k = true) ∨ occurs f .one ∨
     (occurs f .quad ∧ (occurs f .three ∨ occurs f .two ∨ occurs f .half))
 
-instance (f : Fin 10 → Bool) (s : Kind) : Decidable (occurs f s) := by unfold occurs; infer_instance
-instance (f : Fin 10 → Bool) : Decidable (witness f) := by unfold witness; infer_instance
+instance (f : Fin 10 → Bool) (s : Kind) : Decidable (occurs f s) :=
+  inferInstanceAs (Decidable (∃ i : Fin 5, kind (quadShape f i) = s))
+instance (f : Fin 10 → Bool) : Decidable (witness f) :=
+  inferInstanceAs (Decidable ((∃ k : Fin 10, twins f k = true) ∨ occurs f .one ∨
+    (occurs f .quad ∧ (occurs f .three ∨ occurs f .two ∨ occurs f .half))))
 
 private theorem block0 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, false, false, false, f, g, h, i, j] k = true)).card ≤ 4 →

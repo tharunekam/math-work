@@ -82,7 +82,7 @@ theorem multiplicity_le_pred (A : Finset Plane) (hc : Collinear ℝ (A : Set Pla
     (d : ℝ) : pairMultiplicity A d ≤ A.card - 1 := by
   exact Nat.div_le_of_le_mul (ordered_edges_le_twice_pred A hc d)
 
-private theorem realized_pos {A : Finset Plane} {d : ℝ}
+theorem realized_pos {A : Finset Plane} {d : ℝ}
     (h : d ∈ A.offDiag.image (fun p => dist p.1 p.2)) : 1 ≤ pairMultiplicity A d := by
   classical
   obtain ⟨⟨a,b⟩, hab, hd⟩ := mem_image.mp h
