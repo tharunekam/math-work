@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T21:53:29Z",
+  "updated_at": "2026-12-04T22:16:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Compile the isolated exact count and Fermat jobs, diagnose actual compiler feedback, and continue quadratic and shared-prime routes toward the full conjecture.",
+  "next_action": "Complete the split finite checks and continue the search for either a full counterexample or a proof of positivity for all n > 4.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -70,7 +70,7 @@
     "team": [],
     "post_heartbeat": false
   },
-  "mixed_certificate_status": "compilation_pending",
+  "mixed_certificate_status": "kernel_checked",
   "best_computational_count": 3,
   "latest_failed_kernel": {
     "run": "https://github.com/tharunekam/math-work/actions/runs/47421114194",
@@ -115,9 +115,17 @@
     "status": "computational_complete_not_Lean"
   },
   "current_kernel_checks": {
-    "exact_counts": "isolated_matrix_awaiting_run",
+    "exact_counts": "matrix-incomplete: three/four pending at last read; secondthree runner terminated by shutdown signal without a Lean diagnostic",
     "rough73": "https://github.com/tharunekam/math-work/actions/runs/47426841321",
-    "previous_exact_counts": "https://github.com/tharunekam/math-work/actions/runs/47423765409"
+    "previous_exact_counts": "https://github.com/tharunekam/math-work/actions/runs/47423765409",
+    "fermat": {
+      "status": "kernel_checked",
+      "execution_commit": "c3d97799d5c87d7d6ac4bcd530b548fcaf53774b",
+      "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-fermat-47433077056/RECEIPT.json",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47433077056/job/145391131356",
+      "axiom_reports": 23,
+      "compiler_commands": 7
+    }
   },
   "latest_cancelled_kernel": {
     "run": "https://github.com/tharunekam/math-work/actions/runs/47423765409",
