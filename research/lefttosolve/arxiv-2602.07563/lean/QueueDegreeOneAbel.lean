@@ -24,6 +24,7 @@ theorem divided_variation {P Q : ℂ} {f g L : ℝ} (hg : 0 ≤ g) (hf : g ≤ f
   have hiP := inverse_gap hP
   have hiQ := inverse_gap hQ
   have e₁ := mul_le_mul_of_nonneg_left hiP (sub_nonneg.mpr hf)
+  have hL : 0 ≤ L := (norm_nonneg (Q-P)).trans hd
   have e₂ : g*‖P⁻¹‖*‖Q-P‖*‖Q⁻¹‖ ≤ 2*(21/10)*L*(21/10) := by
     gcongr
   linarith only [e₁,e₂,sub_nonneg.mpr hf,(norm_nonneg (Q-P)).trans hd]

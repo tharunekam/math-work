@@ -32,7 +32,7 @@ theorem tilt_bound {m k b x : ℝ} (hk : 0 < k) (hb : 0 ≤ b) (hb1 : b ≤ k)
   have hleft : (b/k)*((x-1)/(b+x)) ≤ 1/2 := by
     have ha := (mark_bounds hk hb (by linarith : 0 < x) hxk).2
     have hae : (k+b)*x ≤ k*(b+x) := (div_le_one (mul_pos hk hx0)).mp ha
-    have hid : (b/k)*((x-1)/(b+x)) = b*(x-1)/(k*(b+x)) := by ring
+    have hid : (b/k)*((x-1)/(b+x)) = b*(x-1)/(k*(b+x)) := by field_simp [hk.ne',hx0.ne'] <;> ring
     rw [hid]
     apply (div_le_iff₀ (mul_pos hk hx0)).mpr
     nlinarith only [hae,mul_nonneg (sub_nonneg.mpr hb1) (show 0 ≤ x by linarith),hb]

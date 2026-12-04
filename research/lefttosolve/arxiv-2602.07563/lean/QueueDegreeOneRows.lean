@@ -18,6 +18,8 @@ theorem first_step {m b : ℝ} {k : ℕ} {u : ℂ} {r : ℕ→ℂ}
   simp [rowG,hold,weight] at he
   obtain ⟨ha,hb⟩ := drive_step_bounds (m:=m) kr (x:=1) le_rfl (by linarith)
   simp only [sub_self,drive,mul_zero,zero_div,sub_zero] at ha hb
+  change 0 ≤ drive m k 1 at ha
+  change drive m k 1 ≤ 2/(k:ℝ) at hb
   rw [delta,h0,sub_zero,he]
   rw [Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg ha]
   exact hb
@@ -31,7 +33,7 @@ theorem row_increment {m b : ℝ} {k j : ℕ} {u : ℂ} {r : ℕ→ℂ}
   dsimp only
   have kpos : (0:ℝ) < k := by exact_mod_cast hk
   have hxk : (j:ℝ)+2 ≤ k := by exact_mod_cast (show j+2 ≤ k by omega)
-  have hx : (1:ℝ) ≤ (j:ℝ)+2 := by positivity
+  have hx : (1:ℝ) ≤ (j:ℝ)+2 := by linarith only [Nat.cast_nonneg (α:=ℝ) j]
   obtain ⟨ha,ha1⟩ := mark_bounds kpos hb (by positivity : 0 < (j:ℝ)+2) hxk
   have hwt := (weight_bounds (m:=m) hx (by linarith)).1
   have hne := hold_ne _ _ u (show 0 ≤ weight m ((j:ℝ)+2) by linarith) ha ha1 hu
