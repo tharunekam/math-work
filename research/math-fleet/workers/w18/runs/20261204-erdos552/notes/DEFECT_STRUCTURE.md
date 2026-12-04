@@ -32,4 +32,4 @@ Writing D=diag(deg(v)-1), the identity E=D+J-A² gives
 
 (AE-EA)(v,w)=(deg(v)-deg(w))(1-A(v,w)).
 
-Indeed, (AJ-JA)(v,w)=deg(v)-deg(w), and (AD-DA)(v,w)=A(v,w)(deg(w)-deg(v)); the cubic terms cancel. Consequently adjacency and defect commute entrywise at every adjacent vertex pair, even without regularity. For nonadjacent pairs, their failure to commute is exactly the degree difference. This preserves a structural constraint lost by replacing all degrees with the minimum. Candidate declaration: `W18Defect.commutator_entry`; the added declaration remains unverified until the next CI pass. The preceding eight Defect declarations passed CI2.
+Indeed, (AJ-JA)(v,w)=deg(v)-deg(w), and (AD-DA)(v,w)=A(v,w)(deg(w)-deg(v)); the cubic terms cancel. Consequently adjacency and defect commute entrywise at every adjacent vertex pair, even without regularity. For nonadjacent pairs, their failure to commute is exactly the degree difference. This preserves a structural constraint lost by replacing all degrees with the minimum. Candidate declaration: `W18Defect.commutator_entry`; all nine Defect declarations passed CI3, including this identity.

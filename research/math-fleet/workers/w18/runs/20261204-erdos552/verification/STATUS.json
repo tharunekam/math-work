@@ -3,8 +3,8 @@
   "root_target": "Erdos552.erdos_552.parts.ii",
   "root_proved": false,
   "official_checker_accepted": false,
-  "compiler_verified": false,
-  "reason": "CI2 verified 38 declarations across Counting, Extension, Bridge, and the prior Defect snapshot. Regularity/Sidon/AllOrders fixes and the new nonregular commutator identity await CI3. Full Erd\u0151s552(ii) remains unproved.",
+  "compiler_verified": true,
+  "reason": "All seven exact helper modules passed pinned-runtime CI3:66 printed declarations, no warnings, no proof placeholders, and only the three standard allowed axioms. The global combinatorial obligation is not established; root submission is not ready.",
   "helper_files": {
     "W18Counting.lean": "6c5276fe3bf584e8e946e8f1040426219fe0fe7047cc68c92e540614ea4d257d",
     "W18Regularity.lean": "4fd722fb248c1bcbfa4016f228a37dca80bd9701f1bf33f41bb90550678c52c0",
@@ -20,61 +20,100 @@
       "source_sha256": "6c5276fe3bf584e8e946e8f1040426219fe0fe7047cc68c92e540614ea4d257d",
       "declarations": 9,
       "exit_code": 0,
-      "receipt": "verification/ci-run2-helper-receipt.json",
+      "receipt": "verification/ci-run3-helper-receipt.json",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "source_commit": "9b0090db6273f81e21e8007d4bd7bfcd85387cdb",
+      "source_commit": "f8f2642b8a5e651c6df6e51b63812c8982f8730f",
+      "matches_current_source": true
+    },
+    "W18Regularity.lean": {
+      "source_sha256": "4fd722fb248c1bcbfa4016f228a37dca80bd9701f1bf33f41bb90550678c52c0",
+      "declarations": 9,
+      "exit_code": 0,
+      "receipt": "verification/ci-run3-helper-receipt.json",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_commit": "f8f2642b8a5e651c6df6e51b63812c8982f8730f",
       "matches_current_source": true
     },
     "W18Extension.lean": {
       "source_sha256": "4697f0bced0515bb7ef87e68356060083bfac89201374f0783214b025dcaeafa",
       "declarations": 9,
       "exit_code": 0,
-      "receipt": "verification/ci-run2-helper-receipt.json",
+      "receipt": "verification/ci-run3-helper-receipt.json",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "source_commit": "9b0090db6273f81e21e8007d4bd7bfcd85387cdb",
+      "source_commit": "f8f2642b8a5e651c6df6e51b63812c8982f8730f",
       "matches_current_source": true
     },
     "W18Bridge.lean": {
       "source_sha256": "7beed18ab122760e1749e94649287f8f5065152090dabf8922cffcd2ab7d1c29",
       "declarations": 12,
       "exit_code": 0,
-      "receipt": "verification/ci-run2-helper-receipt.json",
+      "receipt": "verification/ci-run3-helper-receipt.json",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "source_commit": "9b0090db6273f81e21e8007d4bd7bfcd85387cdb",
+      "source_commit": "f8f2642b8a5e651c6df6e51b63812c8982f8730f",
       "matches_current_source": true
     },
     "W18Defect.lean": {
-      "source_sha256": "0691f4ff6050bf008f393905a9917a46f86002db40f6516db080796272b74ef1",
-      "declarations": 8,
+      "source_sha256": "999ac0f72ff2e221d58f4607c89bd25b1264f6be84782b7c037387ba54400f70",
+      "declarations": 9,
       "exit_code": 0,
-      "receipt": "verification/ci-run2-helper-receipt.json",
+      "receipt": "verification/ci-run3-helper-receipt.json",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "source_commit": "9b0090db6273f81e21e8007d4bd7bfcd85387cdb",
-      "matches_current_source": false
+      "source_commit": "f8f2642b8a5e651c6df6e51b63812c8982f8730f",
+      "matches_current_source": true
+    },
+    "W18Sidon.lean": {
+      "source_sha256": "165c111bd565bd6d50941fff5181f8c2e7457b5854486b1e7441bd35678bc119",
+      "declarations": 11,
+      "exit_code": 0,
+      "receipt": "verification/ci-run3-helper-receipt.json",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_commit": "f8f2642b8a5e651c6df6e51b63812c8982f8730f",
+      "matches_current_source": true
+    },
+    "W18AllOrders.lean": {
+      "source_sha256": "213d66700bfeb4662305325470c9cc1536a7bc0985ee1e4b89ea54deb6891667",
+      "declarations": 7,
+      "exit_code": 0,
+      "receipt": "verification/ci-run3-helper-receipt.json",
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_commit": "f8f2642b8a5e651c6df6e51b63812c8982f8730f",
+      "matches_current_source": true
     }
   },
-  "updated_at_utc": "2026-12-04T06:49:47.082034+00:00",
+  "updated_at_utc": "2026-12-04T06:55:07.760296+00:00",
   "remote_verification": {
     "workflow": ".github/workflows/w18-erdos552-helper-check.yml",
-    "latest_completed_run": "https://github.com/tharunekam/math-work/actions/runs/47283732431",
-    "status": "FAILED_WITH_FOUR_VERIFIED_MODULES",
-    "next_snapshot": "remaining API fixes and nonregular commutator",
+    "latest_completed_run": "https://github.com/tharunekam/math-work/actions/runs/47284446108",
+    "status": "SUCCESS_FOR_ALL_HELPERS",
     "root_proved": false
-  }
+  },
+  "compiler_verified_scope": "Only the seven supporting modules whose source hashes are in checker/manifest.json"
 }

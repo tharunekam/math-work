@@ -3,10 +3,19 @@
 Date: 2026-12-04 UTC. Worker: w18. This is supporting research for
 `Erdos552.erdos_552.parts.ii`, not a proof or disproof of that theorem.
 
-`W18Counting.lean` is verified, with the receipt in `compile-06-receipt.json`.
-The separate `W18Regularity.lean` currently contains nine draft consequences
-and awaits its allocated compiler slot. The spectral arguments below are
-paper proofs; they have not been formalized in Lean.
+`W18Counting.lean` is verified, with the local receipt in
+`compile-06-receipt.json`. Its nine declarations and all nine declarations in
+the separate `W18Regularity.lean` also passed the independent pinned CI run
+47284446108 at source commit
+`f8f2642b8a5e651c6df6e51b63812c8982f8730f`. The complete receipt is
+`audit/ci/run3/artifact/helper-receipt.json`. Regularity compiled with exit
+code zero in 2.255 seconds, with no forbidden tokens and with only
+`propext`, `Classical.choice`, and `Quot.sound` in all nine axiom checks.
+Its verified source SHA256 is
+`4fd722fb248c1bcbfa4016f228a37dca80bd9701f1bf33f41bb90550678c52c0`.
+The Counting output hash was identical to the earlier local compilation.
+The spectral arguments below are paper proofs; they have not been formalized
+in Lean.
 
 ## 1. Exact combinatorial budgets
 
@@ -37,8 +46,8 @@ The global verified count, after expanding degree(v)=d+e(v), gives
 Thus for r approximately C d, the maximum excess is at most approximately C,
 while the mean excess is at most approximately C/2. The weighted form retains
 the sum of the squares of the excesses and is stronger than the mean bound.
-These inequalities, including natural-subtraction boundary cases, are the
-statements being formalized in `W18Regularity.lean`.
+These inequalities, including natural-subtraction boundary cases, are
+formalized and verified in `W18Regularity.lean`.
 
 For the parent's zero-codegree defect graph E, the exact row count is
 

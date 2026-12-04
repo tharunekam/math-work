@@ -1,0 +1,31 @@
+# Resume w18: exact Erdős552(ii) research
+
+## Read first
+
+Fetch the latest `tharunekam/math-work:research/math-fleet/w18`, then read this run's `PROGRESS.md`, `verification/STATUS.json`, `checker/manifest.json`, and `verification/ci-run3-helper-receipt.json`. The branch can be newer than any timestamp in this handoff. Source commitf8f2642b8a5e651c6df6e51b63812c8982f8730f passed all seven supporting modules,66 declarations, in CI47284446108. The root problem remains genuinely open in this work. No ready-for-publisher marker exists.
+
+## Ownership and deconfliction
+
+Read current main:FLEET_SETUP.md, AGENTS.md, ORCHESTRATION.md; agent-operations:research/agent-operations/CONTROL.json; math-fleet-control:research/math-fleet/CONTROL.json; and the applicable coordination documents before mutations. The exact operations task is `lefttosolve:Erdos552.erdos_552.parts.ii`. The foreground run used `w18-20261204-erdos552`, generation1. That historical identifier does not authorize a later run to adopt or heartbeat an active lease.
+
+If any other run has a live claim, preserve it and avoid competing proof edits or publishing. Resume the same task only after an authorized handoff/release or expiry, using a fresh run ID and generation via the unchanged planner with exact bytes/blob/head and expected-head CAS. Reconcile an uncertain write by reading the live ref and task before retrying. Check upstream root proof/status before beginning a new proof search; preserve existing child PRs and their authors. The user's explicit instruction overrides obsolete fleet-lane/PR-count caps, but never ownership leases or verification requirements.
+
+## Next mathematical work
+
+The formal layer is complete for the current strategy. Do not repeat API fixes, reprove the known scalar-bound dead end, or endlessly add routine lemmas. The next substantive step must be a new global graph construction or obstruction in r=Θ(d), with an arbitrary fixed coefficient. Use the verified all-orders equivalence to state the obligation precisely. Use the full degree-excess and nonregular commutator identities; do not assume regularity, bipartite defect, dense-Sidon classification, or projective-plane completion. Read the recorded construction/stability barriers before proposing an interpolation argument.
+
+Parallelize genuinely independent proof ideas and adversarial mathematical review. Keep every unproved existence assertion as an explicit hypothesis. Record failed routes with the exact inequality or counterexample, so they are not retried as though new. Commit substantive milestones and concise proof-search progress; never create empty or status-only commits.
+
+## Runtime and durable writes
+
+The branch-scoped workflow `.github/workflows/w18-erdos552-helper-check.yml` is functioning and checks all exact source hashes in `checker/manifest.json` against a fresh pinned runtime. Per-module compilation took about2seconds on CI; local shared-runtime paging took minutes. Prefer this workflow for substantive helper changes when the shared runtime is contended. Preserve every complete artifact and source hash; workflow failure is not a proof verdict. Run the unchanged official OMA lint/checker only for a complete root submission, after fetching the exact current canonical base.
+
+Public Git fetches work in the foreground environment, but its CLI push lacked credentials. The authorized GitHub connector successfully created Git blobs/trees/commits and moved w18 using nonforce expected-head CAS. Native `git write-tree` was compared with the connector tree SHA before every checkpoint; after publication the local branch was synchronized to that exact commit. Never force another worker's changes or bypass an access restriction. No credential material belongs in repository artifacts.
+
+The fresh-runtime workflow pins FormalConjectures9097e2f90e66d2f6244209cb1c07f7120d17ec53, Lean4.33.1/819816b2e0a3bf405af45ae5c7af2491d8f5bee6, and every lake package commit. The local shared FC checkout had only a lakefile library-registration modification; Mathlib tracked sources were clean. CI used a fresh unmodified checkout and independently reproduced the verified Counting olean hash.
+
+## Publication gate
+
+Only a complete proof/disproof of the exact root, with no sorry/admit/custom axioms and the unchanged official checker accepting the exact final file, may be submitted. Start a clean branch from current `lefttosolve2/open-math-agents:main`, include only required submission files, rerun the checker, push to the user's submission fork, and open a `[batch]` PR. After any502/timeout, inspect actual open PRs before retrying. If direct publication is write-restricted, preserve the exact accepted files, base/prerequisites, path, source hash, full receipt, and ready-to-post title/body with READY_FOR_PUBLISH. Never use that status for these helper modules alone.
+
+After a genuine completed submission/merge, record the true state and re-enter the user's sync/deconfliction/prize-priority loop. Existing lower-priority branches owned by other runs remain untouched. Until that point, w18 remains research on the exact full552(ii) target.

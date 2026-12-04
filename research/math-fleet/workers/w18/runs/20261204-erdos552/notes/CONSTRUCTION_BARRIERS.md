@@ -6,7 +6,7 @@ Date: 2026-12-04. Owner lane: w18. This is a proof-strategy analysis, not a reso
 
 Write f(n)=R(C4,K1,n). To disprove part (ii), it is enough to find an absolute constant C and n0 such that f(n)>n+sqrt(n)−C for every n≥n0. A C4-free graph G on N vertices with minimum degree δ≥N−n is a certificate for f(n)>N. Thus one seeks graphs of order approximately n+sqrt(n) whose minimum degree is approximately sqrt(n), with only a constant loss.
 
-The familiar projective-plane examples only give such certificates near prime-power orders. The following two results show why naive interpolation between those anchors does not preserve a constant error.
+The familiar projective-plane examples only give such certificates near prime-power orders. The following bounds show why several direct interpolation strategies between those anchors do not preserve a constant error.
 
 ## A. Pure extensions of a diameter-two graph
 
@@ -26,7 +26,21 @@ s\ge (d-2)(d-3)+1 \qquad(d\ge3).
 
 **Application.** A projective-plane polarity graph has diameter at most two: two nonadjacent distinct points have a unique intersection of their polar lines; this intersection differs from both endpoints, so it is a genuine common neighbor after loops are removed. Thus preserving the old graph intact and adding o(q²) vertices cannot produce a new C4-free graph of minimum degree q−O(1). This blocks pure-addition interpolation between nearby prime-power anchors. It does not block deleting old edges and rebuilding the incidence structure.
 
-Lean formalization in progress: `lean-work/W18Extension.lean`, depending only on `W18Counting.lean` for the exact C4/common-neighbor criterion and local Moore bound.
+Lean formalization verified: `lean-work/W18Extension.lean`, depending on
+`W18Counting.lean` for the exact C4/common-neighbor criterion and local Moore
+bound. CI run2 checked all nine exported theorems with exit status zero,
+no warnings, and only the standard axioms `propext`, `Classical.choice`,
+`Quot.sound`. The source SHA256 is
+`4697f0bced0515bb7ef87e68356060083bfac89201374f0783214b025dcaeafa`,
+checked in evidence commit `9b0090db6273f81e21e8007d4bd7bfcd85387cdb`.
+The exact command, toolchain, package commits and receipt are in
+`audit/ci/run2/artifact/helper-receipt.json`; stdout is in
+`audit/ci/run2/W18Extension.log`. This verifies the generic extension
+theorems; the projective-geometric application above remains a separate
+paper argument.
+The unchanged extension source was also checked successfully in the all-green
+run3 at evidence commit `f8f2642b8a5e651c6df6e51b63812c8982f8730f`,
+GitHub run `47284446108`.
 
 ## B. Vertex deletion loses twice the desired first-order degree
 
@@ -306,10 +320,22 @@ alone disprove552(ii): some mechanism must fill all sufficiently large
 orders up to a bounded error. This paragraph is an exact reduction, not a
 construction of those missing graphs.
 
+The entire equivalence is now verified in `lean-work/W18AllOrders.lean`.
+All seven exported theorems passed CI run3, GitHub run `47284446108`, at
+evidence commit `f8f2642b` (full commit and exact commands are recorded in
+`audit/ci/run3/artifact/helper-receipt.json`). The checked source SHA256 is
+`213d66700bfeb4662305325470c9cc1536a7bc0985ee1e4b89ea54deb6891667`.
+Every axiom report contains only `propext`, `Classical.choice`, and
+`Quot.sound`; there are zero placeholders and no custom axioms.
+This is a proved equivalence with an explicit existential graph condition,
+not a proof that this condition holds or fails.
+
 ## Scope of achieved work
 
-- New exact generic extension barrier proved on paper and being formalized.
+- Exact generic extension barrier verified in Lean, including the weaker zero-codegree hypothesis and diameter-two corollaries.
 - Explicit deletion bound proved on paper, with a numerical constant and stated range.
+- Mixed deletion/replacement pair budget and a sharper odd-q conic surgery bound proved on paper. A separate agent checked the strict inequalities, pair coverage and two-neighbor intersection argument and found no gap under the stated geometry and preservation hypotheses.
 - Direct modular-ring interpolation obstruction derived.
 - A concrete uniform Sidon construction would suffice for a disproof; no such construction is supplied.
+- The exact equivalence with uniform high-minimum-degree graphs at all large orders is verified in `lean-work/W18AllOrders.lean`, with both constant losses explicit. Neither equivalent statement is asserted.
 - No proof/disproof of the full552(ii) target is claimed.
