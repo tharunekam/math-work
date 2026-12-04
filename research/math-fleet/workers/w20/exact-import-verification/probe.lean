@@ -1,19 +1,5 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2
 
-/-!
-# The force383 reduction
-
-After the forced primes are removed, a counterexample satisfies one of two
-residual balances. A forest of prime successors bounds each Euler product.
-Composite terminal costs use two prime factors. Pure terminal costs use a finite
-Mersenne list and a convergent tail. A cached additive estimate or a rounded
-product closes each leaf. Each branch checks the complete ordered list of
-candidates admitted by the divisor and abundance bounds.
-
-The reduction `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2` was read at revision
-`f9ea568c5c40573e7a550f4486500563deba3bc2`.
--/
-
 open scoped BigOperators
 
 section
@@ -108,6 +94,8 @@ open scoped BigOperators
 
 namespace FleetRefinedForest
 
+/-- Removing a distinguished terminal costs at most C, including when the
+    distinguished vertex was not terminal. -/
 theorem weighted_erase_cap (E : Finset ℕ) (z : ℕ) (f : ℕ → ℚ) (C : ℚ)
     (nonneg : ∀ r ∈ E, 0 ≤ f r) (one : 1 ≤ C) (cap : f z ≤ C) :
     (∏ r ∈ E, f r) ≤ C * (∏ r ∈ E.erase z, f r) := by
@@ -323,6 +311,59 @@ theorem charge_antitone {a b : ℕ} (ha : 1 < a) (hab : a ≤ b) :
     (by linarith : 0 < (a : ℚ) - 1)).mpr
   nlinarith
 
+/-- A seed z with 2p dividing z-1 has a negligible charge for large p. -/
+theorem seed_charge_bound {p z : ℕ} (hp : 0 < p) (hz : 2 * p + 1 ≤ z) :
+    charge z ≤ ((p : ℚ) + 1) / p := by
+  have hpq : (0 : ℚ) < p := by exact_mod_cast hp
+  have hzq : 2 * (p : ℚ) + 1 ≤ z := by exact_mod_cast hz
+  dsimp [charge]
+  apply (div_le_div_iff₀ (by linarith : 0 < (z : ℚ) - 1) hpq).mpr
+  nlinarith
+
+/-- If at most k terminals remain beyond a cutoff, their charges admit this
+    conservative upper bound. A separate integer certificate supplies k. -/
+theorem charge_product_le_pow (E : Finset ℕ) (M k : ℕ) (hM : 1 < M)
+    (cut : ∀ r ∈ E, M ≤ r) (card : E.card ≤ k) :
+    (∏ r ∈ E, charge r) ≤ charge M ^ k := by
+  calc
+    (∏ r ∈ E, charge r) ≤ ∏ _r ∈ E, charge M :=
+      Finset.prod_le_prod
+        (fun r hr => charge_nonneg (lt_of_lt_of_le hM (cut r hr)))
+        (fun r hr => charge_antitone hM (cut r hr))
+    _ = charge M ^ E.card := by simp
+    _ ≤ charge M ^ k := pow_le_pow_right₀ (charge_one_le hM) card
+
+/-- Interface for a finite terminal knapsack certificate: bound the small
+    terminals by B and count the remaining terminals. This lemma deliberately
+    leaves the finite certificate and token-count proof as explicit hypotheses. -/
+theorem charge_knapsack_bound (E : Finset ℕ) (M k : ℕ) (B : ℚ)
+    (hM : 1 < M) (large : ∀ r ∈ E, 1 < r)
+    (small : (∏ r ∈ E.filter (fun r => r ≤ M), charge r) ≤ B)
+    (card : (E \ E.filter (fun r => r ≤ M)).card ≤ k) :
+    (∏ r ∈ E, charge r) ≤ B * charge M ^ k := by
+  classical
+  let S := E.filter (fun r => r ≤ M)
+  have sub : S ⊆ E := Finset.filter_subset _ _
+  have cut : ∀ r ∈ E \ S, M ≤ r := by
+    intro r hr
+    obtain ⟨hrE, hrS⟩ := Finset.mem_sdiff.mp hr
+    have notle : ¬ r ≤ M := by
+      intro h
+      exact hrS (Finset.mem_filter.mpr ⟨hrE, h⟩)
+    omega
+  have tail := charge_product_le_pow (E \ S) M k hM cut card
+  have nonneg : 0 ≤ ∏ r ∈ S, charge r :=
+    Finset.prod_nonneg (fun r hr => charge_nonneg (large r (sub hr)))
+  calc
+    (∏ r ∈ E, charge r) =
+        (∏ r ∈ E \ S, charge r) * (∏ r ∈ S, charge r) :=
+      (Finset.prod_sdiff sub).symm
+    _ ≤ charge M ^ k * B :=
+      mul_le_mul tail small nonneg (pow_nonneg (charge_nonneg hM) k)
+    _ = B * charge M ^ k := by ring
+
+/-- Removing z from a terminal product costs at most its single terminal charge,
+    whether or not z was terminal. This avoids counting its factor three twice. -/
 theorem terminal_charge_erase_le (E : Finset ℕ) (z : ℕ)
     (large : ∀ r ∈ E, 1 < r) (hz : 1 < z) :
     (∏ r ∈ E, charge r) ≤ charge z * (∏ r ∈ E.erase z, charge r) := by
@@ -352,6 +393,49 @@ open scoped BigOperators
 
 namespace FleetTerminalTokenCount
 
+/-- An odd prime's total valuation in terminal successors is bounded by its
+    valuation in the fixed odd numerator; powers of two contribute nothing. -/
+theorem odd_prime_budget (E : Finset ℕ) (k D q : ℕ)
+    (hD : D ≠ 0) (hq : q.Prime) (hq2 : q ≠ 2)
+    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
+    (∑ r ∈ E, (r + 1).factorization q) ≤ D.factorization q := by
+  have hprod : (∏ r ∈ E, (r + 1)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr (fun r _ => Nat.succ_ne_zero r)
+  have hpow : (2 : ℕ) ^ k ≠ 0 := by positivity
+  have h := (Nat.factorization_prime_le_iff_dvd hprod (mul_ne_zero hpow hD)).mpr
+    budget q hq
+  rw [Nat.factorization_prod_apply (fun r _ => Nat.succ_ne_zero r),
+    Nat.factorization_mul hpow hD, Finsupp.add_apply,
+    Nat.Prime.factorization_pow Nat.prime_two, Finsupp.single_apply] at h
+  simpa [Ne.symm hq2] using h
+
+/-- A terminal using at least one odd token counts against the total token
+    multiplicity, including multiplicity of three. Pure powers of two must be
+    handled separately and are intentionally excluded by the `uses` hypothesis. -/
+theorem card_le_odd_token_budget (E Q : Finset ℕ) (k D : ℕ)
+    (hD : D ≠ 0)
+    (primes : ∀ q ∈ Q, q.Prime ∧ q ≠ 2)
+    (uses : ∀ r ∈ E, ∃ q ∈ Q, q ∣ r + 1)
+    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
+    E.card ≤ ∑ q ∈ Q, D.factorization q := by
+  classical
+  have one (r : ℕ) (hr : r ∈ E) :
+      1 ≤ ∑ q ∈ Q, (r + 1).factorization q := by
+    obtain ⟨q, hq, hd⟩ := uses r hr
+    have lower := (primes q hq).1.factorization_pos_of_dvd
+      (Nat.succ_ne_zero r) hd
+    change 0 < (r + 1).factorization q at lower
+    have upper : (r + 1).factorization q ≤ ∑ t ∈ Q, (r + 1).factorization t :=
+      Finset.single_le_sum (fun t _ => Nat.zero_le _) hq
+    exact (Nat.succ_le_of_lt lower).trans upper
+  calc
+    E.card = ∑ _r ∈ E, 1 := by simp
+    _ ≤ ∑ r ∈ E, ∑ q ∈ Q, (r + 1).factorization q := Finset.sum_le_sum one
+    _ = ∑ q ∈ Q, ∑ r ∈ E, (r + 1).factorization q := Finset.sum_comm
+    _ ≤ ∑ q ∈ Q, D.factorization q := Finset.sum_le_sum (fun q hq =>
+      odd_prime_budget E k D q hD (primes q hq).1 (primes q hq).2 budget)
+
+/-- Cancel the seed's factor three and the reserved successor's factor three. -/
 theorem cancel_reserved_nine (E : Finset ℕ) (k D : ℕ)
     (budget : 9 * (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * (9 * D)) :
     (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D := by
@@ -519,6 +603,21 @@ theorem erase_balance (p v a d b r : ℕ) (R : Finset ℕ)
     _ = (2 ^ a * d) * (2 ^ (p - (v + a)) * (b * r) *
         (∏ s ∈ R.erase r, s)) := by ring
 
+/-- A remaining prime does not divide the updated fixed numerator. -/
+theorem erase_regular (R : Finset ℕ) (D d b r : ℕ)
+    (hD : D = d * b) (hr : r ∈ R)
+    (pr : ∀ s ∈ R, s.Prime ∧ ¬ s ∣ D) :
+    ∀ s ∈ R.erase r, s.Prime ∧ ¬ s ∣ b * r := by
+  intro s hs
+  obtain ⟨hsr, hsR⟩ := Finset.mem_erase.mp hs
+  obtain ⟨sp, snD⟩ := pr s hsR
+  refine ⟨sp, ?_⟩
+  intro h
+  rcases sp.dvd_mul.mp h with hb | hrdiv
+  · exact snD (hD.symm ▸ dvd_mul_of_dvd_right hb d)
+  · exact hsr ((Nat.prime_dvd_prime_iff_eq sp (pr r hr).1).mp hrdiv)
+
+/-- The exact rational Euler product supplied by a positive natural balance. -/
 theorem ratio_identity (p v c : ℕ) (R : Finset ℕ)
     (hv : v ≤ p) (pos : ∀ r ∈ R, 0 < r)
     (bal : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
@@ -544,6 +643,7 @@ theorem ratio_identity (p v c : ℕ) (R : Finset ℕ)
       rw [← power]
       field_simp
 
+/-- A fixed rational lower bound, with its full dependence on the exponent. -/
 theorem ratio_lower (K p v c : ℕ) (R : Finset ℕ)
     (hp : K < p) (hv : v ≤ p) (hc : 0 < c)
     (pos : ∀ r ∈ R, 0 < r)
@@ -597,6 +697,7 @@ theorem oddCost_gt_one (r : ℕ) (nonpure : ¬ ∃ e : ℕ, r + 1 = 2 ^ e) :
   have ne : oddCost r ≠ 1 := fun h => nonpure ((oddCost_eq_one_iff r).mp h)
   omega
 
+/-- Successors with the same odd part are separated by a factor of at least two. -/
 theorem dyadic_spacing (r0 r a b d : ℕ) (lt : r0 < r)
     (form0 : r0 + 1 = 2 ^ a * d) (form : r + 1 = 2 ^ b * d) :
     2 * r0 + 1 ≤ r := by
@@ -615,7 +716,28 @@ theorem dyadic_spacing (r0 r a b d : ℕ) (lt : r0 < r)
       _ = r + 1 := form.symm
   omega
 
+theorem same_cost_spacing (r0 r : ℕ) (lt : r0 < r)
+    (same : oddCost r = oddCost r0) : 2 * r0 + 1 ≤ r := by
+  apply dyadic_spacing r0 r ((r0 + 1).factorization 2)
+    ((r + 1).factorization 2) (oddCost r0) lt
+  · exact (Nat.ordProj_mul_ordCompl_eq_self (r0 + 1) 2).symm
+  · have eq := (Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2).symm
+    change r + 1 = 2 ^ (r + 1).factorization 2 * oddCost r at eq
+    simpa only [same] using eq
 
+/-- The generic charge of every later prime of a fixed odd cost is already
+    bounded by the first prime's Euler factor, and hence by its refined charge. -/
+theorem later_same_cost_charge_le (r0 r : ℕ) (hr0 : 1 < r0) (lt : r0 < r)
+    (same : oddCost r = oddCost r0) :
+    ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤ ((r0 : ℚ) + 1) / r0 := by
+  have gap : 2 * (r0 : ℚ) + 1 ≤ r := by exact_mod_cast same_cost_spacing r0 r lt same
+  have rr0 : (1 : ℚ) < r0 := by exact_mod_cast hr0
+  apply (div_le_div_iff₀ (by linarith : 0 < (r : ℚ) - 1)
+    (by linarith : 0 < (r0 : ℚ))).mpr
+  nlinarith
+
+/-- Prime-free conversion of the successor divisibility budget to an odd-cost
+    product budget, suitable for the scalar knapsack certificate. -/
 theorem odd_cost_product_dvd (E : Finset ℕ) (k D : ℕ)
     (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
     (∏ r ∈ E, oddCost r) ∣ D := by
@@ -655,6 +777,7 @@ theorem prime_product_pos (ps : List ℕ) :
     have rest := ih (fun q hq => primes q (by simp [hq]))
     exact Nat.mul_pos hp rest
 
+/-- Every nontrivial cost contributes at least one prime factor, with multiplicity. -/
 theorem card_le_primeFactors_product (E : Finset ℕ) (cost : ℕ → ℕ) :
     (∀ r ∈ E, 1 < cost r) →
       E.card ≤ (∏ r ∈ E, cost r).primeFactorsList.length := by
@@ -680,6 +803,8 @@ theorem card_le_primeFactors_product (E : Finset ℕ) (cost : ℕ → ℕ) :
       omega
     simpa [ha] using total
 
+/-- A prime-token list gives the tail cardinality bound without evaluating the
+    factorization of its possibly enormous product. Repeated tokens are allowed. -/
 theorem card_le_prime_token_count (E : Finset ℕ) (cost : ℕ → ℕ) (ps : List ℕ)
     (primes : ∀ p ∈ ps, p.Prime) (big : ∀ r ∈ E, 1 < cost r)
     (budget : (∏ r ∈ E, cost r) ∣ ps.prod) : E.card ≤ ps.length := by
@@ -700,7 +825,44 @@ section
 
 namespace FleetDivisorEnumeration
 
+/-- All subproducts, with repeated prime tokens permitted in the input. -/
+def subproducts : List ℕ → Finset ℕ
+  | [] => {1}
+  | p :: ps => subproducts ps ∪ (subproducts ps).image (fun d => p * d)
 
+theorem mem_subproducts_dvd (ps : List ℕ) {d : ℕ}
+    (hd : d ∈ subproducts ps) : d ∣ ps.prod := by
+  induction ps generalizing d with
+  | nil => simpa [subproducts] using hd
+  | cons p ps ih =>
+    simp only [subproducts, Finset.mem_union] at hd
+    rcases hd with hd | hd
+    · exact dvd_mul_of_dvd_right (ih hd) p
+    · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hd
+      exact Nat.mul_dvd_mul_left p (ih ha)
+
+/-- Primality of the tokens makes the finite subproduct list complete. -/
+theorem dvd_mem_subproducts (ps : List ℕ)
+    (primes : ∀ p ∈ ps, p.Prime) {d : ℕ} (hd : d ∣ ps.prod) :
+    d ∈ subproducts ps := by
+  induction ps generalizing d with
+  | nil =>
+    have hd1 : d = 1 := Nat.dvd_one.mp hd
+    simp [subproducts, hd1]
+  | cons p ps ih =>
+    have pp := primes p (by simp)
+    have rest : ∀ q ∈ ps, q.Prime := fun q hq => primes q (by simp [hq])
+    change d ∣ p * ps.prod at hd
+    by_cases hpd : p ∣ d
+    · obtain ⟨a, rfl⟩ := hpd
+      have ha : a ∣ ps.prod := Nat.dvd_of_mul_dvd_mul_left pp.pos hd
+      apply Finset.mem_union_right
+      exact Finset.mem_image.mpr ⟨a, ih rest ha, rfl⟩
+    · have co : d.Coprime p := (pp.coprime_iff_not_dvd.mpr hpd).symm
+      have smaller : d ∣ ps.prod := co.dvd_of_dvd_mul_left hd
+      exact Finset.mem_union_left _ (ih rest smaller)
+
+/-- Binary extraction independent of a particular factorization API. -/
 theorem exists_two_pow_mul_odd (n : ℕ) :
     0 < n → ∃ a d : ℕ, 0 < d ∧ Odd d ∧ n = 2 ^ a * d := by
   induction n using Nat.strong_induction_on with
@@ -717,11 +879,20 @@ theorem exists_two_pow_mul_odd (n : ℕ) :
     · refine ⟨0, n, hn, ?_, by simp⟩
       exact Nat.odd_iff.mpr (by omega)
 
+/-- The odd component of a divisor of a binary multiple divides the budget. -/
 theorem odd_component_dvd {a d k D n : ℕ}
     (odd : Odd d) (form : n = 2 ^ a * d) (budget : n ∣ 2 ^ k * D) : d ∣ D := by
   have dn : d ∣ n := by rw [form]; exact dvd_mul_left d (2 ^ a)
   have total : d ∣ 2 ^ k * D := dn.trans budget
   exact ((Nat.coprime_two_right.mpr odd).pow_right k).dvd_of_dvd_mul_left total
+
+/-- A power bound makes the exponent enumeration complete. -/
+theorem exponent_lt_of_bound {a d n A : ℕ} (hd : 0 < d)
+    (form : n = 2 ^ a * d) (bound : n < 2 ^ A) : a < A := by
+  have power : 2 ^ a ≤ n := by
+    rw [form]
+    exact Nat.le_mul_of_pos_right _ hd
+  exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp (power.trans_lt bound)
 
 end FleetDivisorEnumeration
 
@@ -731,6 +902,13 @@ section
 
 namespace FleetSuccessorCertificates
 
+/-- A proper divisor is a kernel-checkable certificate of compositeness. -/
+theorem not_prime_of_factor {n d : ℕ} (hd : 1 < d) (hdn : d < n)
+    (div : d ∣ n) : ¬ n.Prime := by
+  intro prime
+  rcases (Nat.dvd_prime prime).mp div with one | self <;> omega
+
+/-- Finite composite exclusions certify a lower bound for every prime parent. -/
 theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
     (_K2 : 2 ≤ K)
     (excluded : ∀ k : ℕ, 2 ≤ k → k < K → Even k → ¬ (k * r - 1).Prime) :
@@ -993,6 +1171,8 @@ theorem rounding_step (S : ℕ) (up : ℕ → ℕ) (positive : 0 < S)
       div_le_div_of_nonneg_right rounded (by positivity)
     _ = (up (b * c) : ℚ) / S := by field_simp
 
+/-- A fold which rounds every multiplication upward dominates the exact rational
+    product, with an arbitrary initial accumulator. -/
 theorem rounded_fold_ratio_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
     (cover : ∀ n : ℕ, n ≤ up n * S) :
     ∀ (xs : List ℕ) (b : ℕ),
@@ -1023,6 +1203,8 @@ theorem rounded_product_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
   have hs : (S : ℚ) ≠ 0 := by exact_mod_cast positive.ne'
   simpa [hs] using rounded_fold_ratio_bound S up C positive cover xs S
 
+/-- Extra listed candidates can safely be charged whenever their factors are at
+    least one. This finite-set step is independent of the list fold encoding. -/
 theorem subset_product_le (A B : Finset ℕ) (S : ℕ) (C : ℕ → ℕ)
     (sub : A ⊆ B) (one : ∀ x ∈ B, (1 : ℚ) ≤ (C x : ℚ) / S) :
     (∏ x ∈ A, (C x : ℚ) / S) ≤ ∏ x ∈ B, (C x : ℚ) / S := by
@@ -1069,6 +1251,8 @@ theorem primeWeight_mul (weight : ℕ → ℚ) {a b : ℕ}
     _ = (a.primeFactorsList.map weight).prod * (b.primeFactorsList.map weight).prod := by
       rw [List.map_append, List.prod_append]
 
+/-- An explicit prime-token representation may replace factorization in every
+    executable certificate. Repetitions in `ps` are allowed. -/
 theorem primeWeight_eq_of_prime_tokens (weight : ℕ → ℚ) (ps : List ℕ) (n : ℕ)
     (product : ps.prod = n) (primes : ∀ q ∈ ps, q.Prime) :
     primeWeight weight n = (ps.map weight).prod := by
@@ -1080,10 +1264,10 @@ theorem primeWeight_mono_of_dvd (weight : ℕ → ℚ) (one : ∀ q, 1 ≤ weigh
   obtain ⟨c, rfl⟩ := divides
   have az : a ≠ 0 := by
     intro zero
-    simp [zero] at positive
+    simpa [zero] using positive
   have cz : c ≠ 0 := by
     intro zero
-    simp [zero] at positive
+    simpa [zero] using positive
   rw [primeWeight_mul weight az cz]
   have nonnegative : 0 ≤ primeWeight weight a :=
     le_trans (by norm_num) (primeWeight_one_le weight one a)
@@ -1141,6 +1325,8 @@ theorem list_sum_nonneg {α : Type*} (x : α → ℚ) (nonnegative : ∀ q, 0 �
     simp only [List.map_cons, List.sum_cons]
     exact add_nonneg (nonnegative q) ih
 
+/-- Additive coverage is a sufficient, inexpensive check for a multiplicative
+    token price. The omitted cross terms are all nonnegative. -/
 theorem one_add_sum_le_prod {α : Type*} (x : α → ℚ) (nonnegative : ∀ q, 0 ≤ x q)
     (xs : List α) :
     1 + (xs.map x).sum ≤ (xs.map (fun q => 1 + x q)).prod := by
@@ -1182,6 +1368,8 @@ def State.needNum (s : State) : ℕ :=
 def State.needDen (s : State) : ℕ :=
   2 ^ s.exponent * (huge + 1) ^ 2
 
+/-- A small extraction lemma keeps the soundness theorem independent of
+    implementation-specific simplification rules for Boolean list folds. -/
 theorem all_true_of_mem {α : Type*} (f : α → Bool) (xs : List α)
     (h : xs.all f = true) {x : α} (hx : x ∈ xs) : f x = true := by
   induction xs with
@@ -1192,6 +1380,44 @@ theorem all_true_of_mem {α : Type*} (f : α → Bool) (xs : List α)
     · exact h.1
     · exact ih h.2 hx
 
+/-- A failed local check or exhausted depth returns false. A successful leaf
+    closes the state; otherwise every listed successor must close. -/
+def close (leafOK : State → Bool) (children : State → Option (List State)) :
+    ℕ → State → Bool
+  | 0, _ => false
+  | fuel + 1, s =>
+      if leafOK s then true
+      else match children s with
+        | none => false
+        | some cs => cs.all (close leafOK children fuel)
+
+/-- The finite evaluator cannot certify a counterexample once the two local
+    mathematical interfaces have been proved. This theorem does not assume
+    that those interfaces hold for any particular numerical implementation. -/
+theorem close_sound
+    (Bad : State → Prop)
+    (leafOK : State → Bool) (children : State → Option (List State))
+    (leaf_sound : ∀ s, leafOK s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s →
+      ∃ t ∈ cs, Bad t) :
+    ∀ fuel s, close leafOK children fuel s = true → ¬ Bad s := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro s h
+    simp [close] at h
+  | succ fuel ih =>
+    intro s h bad
+    by_cases leaf : leafOK s = true
+    · exact leaf_sound s leaf bad
+    · cases next : children s with
+      | none => simp [close, leaf, next] at h
+      | some cs =>
+        have accepted : cs.all (close leafOK children fuel) = true := by
+          simpa [close, leaf, next] using h
+        obtain ⟨t, ht, counterexample⟩ := step_sound s cs next bad
+        exact ih t (all_true_of_mem _ _ accepted ht) counterexample
+
 end FleetCertificate
 
 end
@@ -1200,6 +1426,8 @@ section
 
 namespace FleetCertificate
 
+/-- A bounded search stops at the first index it cannot rule out. Exhausting
+    fuel also stops conservatively. -/
 def scan (excluded : ℕ → Bool) : ℕ → ℕ → ℕ
   | 0, start => start
   | fuel + 1, start =>
@@ -1267,6 +1495,7 @@ theorem composite_false_of_prime (composite : ℕ → Bool)
   | false => rfl
   | true => exact False.elim (sound r h prime)
 
+/-- An actual prime dyadic candidate is never skipped by the floor scan. -/
 theorem dyadicIndex_le (composite : ℕ → Bool)
     (sound : ∀ n, composite n = true → ¬ n.Prime) (d N a : ℕ)
     (positive : 1 ≤ a) (large : N ≤ d * 2 ^ a - 1)
@@ -1297,6 +1526,8 @@ theorem parentIndex_excludes (composite : ℕ → Bool)
   simp only [Bool.and_eq_true] at excluded
   exact sound _ excluded.2
 
+/-- All subproducts of the prime-token list. Repetitions are removed only
+    after enumeration; no factorization of the potentially huge budget occurs. -/
 def divisorList : List ℕ → List ℕ
   | [] => [1]
   | p :: ps => divisorList ps ++ (divisorList ps).map (fun d => p * d)
@@ -1320,6 +1551,8 @@ theorem divisorList_complete (ps : List ℕ)
       have smaller : d ∣ ps.prod := co.dvd_of_dvd_mul_left hd
       exact List.mem_append.mpr (Or.inl (ih rest smaller))
 
+/-- A proposed residual token list. Its product and membership properties are
+    checked before any recursive branch can be accepted. -/
 def removeCost : ℕ → List ℕ → List ℕ
   | _, [] => []
   | d, p :: ps =>
@@ -1342,6 +1575,8 @@ def cutoff (s : State) : ℕ :=
   ((2 * s.tokens.length + 4) * s.needDen) / (s.needNum - s.needDen) +
     2 * s.tokens.length + 4
 
+/-- Enumerate only dyadic candidates in the numerical interval. In particular
+    a divisor already larger than the cutoff stops immediately. -/
 def choiceRange (d N U : ℕ) : ℕ → ℕ → List Choice
   | 0, _ => []
   | fuel + 1, a =>
@@ -1472,6 +1707,15 @@ theorem ceilDiv_cover (a b : ℕ) (hb : 0 < b) : a ≤ ceilDiv a b * b := by
   unfold ceilDiv
   omega
 
+def lookup : ℕ → List (ℕ × ℕ) → ℕ
+  | _, [] => 0
+  | k, (a, b) :: rest => if k = a then b else lookup k rest
+
+/-- Retain subproduct enumeration order. The historical API name is kept;
+    potentialChecks validates every divisor transition independently. No
+    well-founded sort is used during kernel reduction. -/
+def sortedDivisors (s : State) : List ℕ :=
+  (divisorList s.tokens).eraseDups
 
 def chargeNum (composite : ℕ → Bool) (r : ℕ) : ℕ :=
   (r + 1) * (parentFloor composite r + 1)
@@ -1486,10 +1730,55 @@ def chargeCheck (composite : ℕ → Bool) (r C : ℕ) : Bool :=
   decide (1 < r ∧ 0 < chargeDen composite r ∧
     scale * chargeNum composite r ≤ C * chargeDen composite r)
 
+def makePrices (composite : ℕ → Bool) (s : State) (ds : List ℕ) : List (ℕ × ℕ) :=
+  ds.map (fun d => (d, if 1 < d then roundedCharge composite (dyadicFloor composite d s.lower)
+    else scale))
 
+def priceChecks (composite : ℕ → Bool) (s : State) (ds : List ℕ)
+    (C : ℕ → ℕ) : Bool :=
+  ds.all (fun d => if 1 < d then chargeCheck composite (dyadicFloor composite d s.lower) (C d)
+    else true)
 
+def nextPotential (ds : List ℕ) (C : ℕ → ℕ) (prior : List (ℕ × ℕ)) (e : ℕ) : ℕ :=
+  ds.foldl (fun B d => if 1 < d ∧ d ∣ e then
+    max B (ceilDiv (C d * lookup (e / d) prior) scale) else B) scale
 
+/-- The generation routine is deliberately separate from validation. A bug
+    in sorting or generation cannot bypass the checked inequalities below. -/
+def makePotentials (ds : List ℕ) (C : ℕ → ℕ) : List (ℕ × ℕ) :=
+  ds.foldl (fun prior e => (e, nextPotential ds C prior e) :: prior) []
 
+def potentialChecks (ds : List ℕ) (C B : ℕ → ℕ) : Bool :=
+  ds.all (fun e => decide (scale ≤ B e) &&
+    ds.all (fun d => decide (1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e)))
+
+/-- Every scalar divisor transition required by DivisorKnapsack follows from
+    the finite Boolean table, once divisor enumeration is known complete. -/
+theorem potentialChecks_sound (D : ℕ) (ds : List ℕ) (C B : ℕ → ℕ)
+    (complete : ∀ e : ℕ, e ∣ D → e ∈ ds)
+    (h : potentialChecks ds C B = true) :
+    (∀ e : ℕ, e ∣ D → scale ≤ B e) ∧
+    (∀ e : ℕ, e ∣ D → ∀ d : ℕ, 1 < d → d ∣ e →
+      C d * B (e / d) ≤ scale * B e) := by
+  constructor
+  · intro e he
+    have row := all_true_of_mem _ _ h (complete e he)
+    simp only [Bool.and_eq_true] at row
+    exact of_decide_eq_true row.1
+  · intro e he d hd de
+    have row := all_true_of_mem _ _ h (complete e he)
+    simp only [Bool.and_eq_true] at row
+    have entry := all_true_of_mem _ _ row.2 (complete d (de.trans he))
+    have implication : 1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e :=
+      of_decide_eq_true entry
+    exact implication ⟨hd, de⟩
+
+theorem priceChecks_sound (composite : ℕ → Bool) (s : State) (ds : List ℕ)
+    (C : ℕ → ℕ) (h : priceChecks composite s ds C = true)
+    (d : ℕ) (hd : d ∈ ds) (nontrivial : 1 < d) :
+    chargeCheck composite (dyadicFloor composite d s.lower) (C d) = true := by
+  have row := all_true_of_mem _ _ h hd
+  simpa [nontrivial] using row
 
 def smallPureExponents : List ℕ := [2, 3, 5, 7, 13, 17, 19, 31]
 
@@ -1530,8 +1819,27 @@ structure BoundsPacket where
   combined : ℕ
   deriving Repr
 
+def makeBounds (composite : ℕ → Bool) (s : State) : BoundsPacket :=
+  let ds := sortedDivisors s
+  let prices := makePrices composite s ds
+  let potentials := makePotentials ds (fun d => lookup d prices)
+  let pure := roundedPure composite s.lower
+  { divisors := ds
+    prices := prices
+    potentials := potentials
+    pure := pure
+    combined := ceilDiv (lookup s.budget potentials * pure) scale }
 
+def leafOK (composite : ℕ → Bool) (s : State) : Bool :=
+  let p := makeBounds composite s
+  smallPureCheck composite &&
+    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
+    potentialChecks p.divisors (fun d => lookup d p.prices) (fun e => lookup e p.potentials) &&
+    purePriceChecks composite s.lower &&
+    decide (p.combined * s.needDen < scale * s.needNum)
 
+def search (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
+  close (leafOK composite) (children composite) fuel s
 
 def no383Initial : State := ⟨[3, 3, 3, 3, 31, 47, 127], 27, 414⟩
 def with281Initial : State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
@@ -1817,6 +2125,8 @@ theorem State.needDen_positive (s : State) : 0 < s.needDen := by
   dsimp [State.needDen]
   positivity
 
+/-- The floor in the finite search cutoff is used only through exact integer
+    division. Every larger minimum has a coarse product bound below need. -/
 theorem State.beyond_cutoff (s : State) (r : ℕ)
     (need : s.needDen < s.needNum) (large : cutoff s < r) :
     2 * s.tokens.length + 3 < r ∧
@@ -1867,6 +2177,8 @@ theorem Witness.minimum_le_cutoff {s : State} (w : Witness s) (r : ℕ)
   have lower := w.need_lt_coarse_terminals
   exact (not_lt_of_ge (terminal.trans beyond.2)) lower
 
+/-- The abundance test for an actual selected prime uses only the old state,
+    before any proposed residual token list has been validated. -/
 theorem Witness.choice_abundance {s : State} (w : Witness s) (r a d : ℕ)
     (member : r ∈ w.support) (dpos : 0 < d) (form : r + 1 = 2 ^ a * d) :
     2 ^ (s.exponent + a) * d < 9 * s.budget * r := by
@@ -2046,6 +2358,9 @@ theorem refinedCharge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
 theorem refinedCharge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     0 ≤ refinedCharge composite r := zero_le_one.trans (refinedCharge_one_le composite r hr)
 
+theorem charge_le_generic (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    charge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) :=
+  refinedCharge_le_coarse composite r hr
 
 theorem charge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     1 ≤ charge composite r := refinedCharge_one_le composite r hr
@@ -2053,6 +2368,7 @@ theorem charge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
 theorem charge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     0 ≤ charge composite r := refinedCharge_nonneg composite r hr
 
+/-- The finite arithmetic check is a direct cross-multiplication certificate. -/
 theorem chargeCheck_bound {composite : ℕ → Bool} {r C : ℕ}
     (h : chargeCheck composite r C = true) :
     refinedCharge composite r ≤ (C : ℚ) / scale := by
@@ -2399,6 +2715,8 @@ def linearIncrement (composite : ℕ → Bool) (N m q : ℕ) : ℕ :=
   max (roundedCharge composite (dyadicFloor composite q N) - scale)
     (ceilDiv scale (linearLower N m q - 1))
 
+/-- Only the independently checked inequalities, not the proposal formula or
+    minimum implementation, are used in the mathematical argument. -/
 def linearChecks (composite : ℕ → Bool) (s : State) (m : ℕ) (W : ℕ → ℕ) : Bool :=
   s.tokens.all (fun q => decide (m ≤ q) &&
     chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) &&
@@ -2415,10 +2733,22 @@ theorem linearChecks_sound (composite : ℕ → Bool) (s : State) (m : ℕ) (W :
     simpa only [Bool.and_eq_true, and_assoc] using entry
   exact ⟨of_decide_eq_true row.1, row.2.1, of_decide_eq_true row.2.2⟩
 
+def linearWeights (composite : ℕ → Bool) (s : State) (m : ℕ) : List (ℕ × ℕ) :=
+  s.tokens.map (fun q => (q, linearIncrement composite s.lower m q))
 
 def linearRounded (ps : List ℕ) (W : ℕ → ℕ) : ℕ :=
   ps.foldl (fun B q => ceilDiv (B * (scale + W q)) scale) scale
 
+def leafOKLinear (composite : ℕ → Bool) (s : State) : Bool :=
+  let m := linearMinimum s.tokens
+  let weights := linearWeights composite s m
+  let W := fun q => lookup q weights
+  let nonpure := linearRounded s.tokens W
+  let pure := roundedPure composite s.lower
+  let combined := ceilDiv (nonpure * pure) scale
+  smallPureCheck composite && linearChecks composite s m W &&
+    purePriceChecks composite s.lower &&
+    decide (combined * s.needDen < scale * s.needNum)
 
 end FleetCertificate
 
@@ -2447,6 +2777,7 @@ theorem linearRounded_bound (ps : List ℕ) (W : ℕ → ℕ) :
   FleetRoundedProduct.rounded_product_bound scale (fun n => ceilDiv n scale)
     (fun q => scale + W q) scale_positive (fun n => ceilDiv_cover n scale scale_positive) ps
 
+/-- One token pays half the generic charge excess of a composite cost. -/
 theorem linear_reciprocal_bound (W r L : ℕ) (rlarge : 1 < r) (Le : L ≤ r)
     (cert : scale ≤ W * (L - 1)) :
     (1 : ℚ) / ((r : ℚ) - 1) ≤ (W : ℚ) / scale := by
@@ -2463,6 +2794,7 @@ private theorem add_two_increments (h a b z : ℚ) (ha : h ≤ a) (hb : h ≤ b)
     (hz : 0 ≤ z) : 1 + (h + h) ≤ 1 + (a + (b + z)) := by
   linarith only [ha, hb, hz]
 
+/-- The two charged occurrences need not have different prime values. -/
 theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (r : ℕ)
     (rlarge : 1 < r)
     (hq : (1 : ℚ) / ((r : ℚ) - 1) ≤ (W q : ℚ) / scale)
@@ -2475,7 +2807,7 @@ theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (
   have den : (r : ℚ) - 1 ≠ 0 := ne_of_gt (sub_pos.mpr rgt)
   have form : ((r : ℚ) + 1) / ((r : ℚ) - 1) =
       1 + (1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1)) := by
-    field_simp [den]; ring
+    field_simp [den] <;> ring
   have extra := FleetSeparableTokenBound.list_sum_nonneg x hx rest
   have add : 1 + (1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1)) ≤
       1 + (((q :: t :: rest).map x).sum) := by
@@ -2583,6 +2915,7 @@ theorem Witness.nonpure_linear_bound {s : State} (w : Witness s)
       omega)) covered budget
   exact paid.trans (linearRounded_bound s.tokens W)
 
+/-- Common closing step for any established nonpure token-product bound. -/
 theorem Witness.false_of_nonpure_cap {s : State} (w : Witness s)
     (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
     (nonpure : ℕ)
@@ -2634,6 +2967,21 @@ theorem Witness.false_of_nonpure_cap {s : State} (w : Witness s)
     exact (div_lt_div_iff₀ hs hd).mpr (by simpa only [mul_comm] using crossed)
   exact (not_lt_of_ge bounded) ((w.need_lt_refined_terminals composite sound).trans' final)
 
+theorem leafOKLinear_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State)
+    (accepted : leafOKLinear composite s = true) : ¬ Counterexample s := by
+  rintro ⟨w⟩
+  let m := linearMinimum s.tokens
+  let W := fun q => lookup q (linearWeights composite s m)
+  let nonpure := linearRounded s.tokens W
+  have checks : smallPureCheck composite = true ∧ linearChecks composite s m W = true ∧
+      purePriceChecks composite s.lower = true ∧
+      decide (ceilDiv (nonpure * roundedPure composite s.lower) scale * s.needDen <
+        scale * s.needNum) = true := by
+    simpa only [leafOKLinear, Bool.and_eq_true, and_assoc] using accepted
+  exact w.false_of_nonpure_cap composite sound nonpure
+    (w.nonpure_linear_bound composite sound m W checks.2.1)
+    checks.1 checks.2.2.1 (of_decide_eq_true checks.2.2.2)
 
 end FleetCertificate
 
@@ -2716,6 +3064,15 @@ theorem checkPlan_sound {α : Type*} (Bad : α → Prop) (firstLeaf secondLeaf :
               · exact closed t (List.mem_append.mpr (Or.inr ht))
             · simp [checkPlan, child, arity] at accepted
 
+theorem checkPlan_root_sound {α : Type*} (Bad : α → Prop)
+    (firstLeaf secondLeaf : α → Bool) (children : α → Option (List α))
+    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
+    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t)
+    (code : List ℕ) (root : α)
+    (accepted : checkPlan firstLeaf secondLeaf children code [root] = true) : ¬ Bad root :=
+  checkPlan_sound Bad firstLeaf secondLeaf children first_sound second_sound step_sound
+    code [root] accepted root List.mem_cons_self
 
 end FleetCertificate
 
@@ -2746,7 +3103,7 @@ theorem linear_all_intro {α : Type*} (p : α → Bool) (xs : List α)
   | cons a xs ih =>
     have head := h a List.mem_cons_self
     have tail := ih (fun x hx => h x (List.mem_cons_of_mem _ hx))
-    simp only [List.all_cons, head, tail]; rfl
+    simp only [List.all_cons, head, tail] <;> rfl
 
 theorem fold_min_le_head (xs : List ℕ) (b : ℕ) : xs.foldl min b ≤ b := by
   induction xs generalizing b with
@@ -2885,6 +3242,8 @@ section
 
 namespace FleetCertificate
 
+/-- Traverse candidates once. An active invalid candidate rejects the whole
+    branch; a valid active candidate is prepended to the checked suffix. -/
 def collectValidChildren {α β : Type*} (active valid : α → Bool) (child : α → β) :
     List α → Option (List β)
   | [] => some []
@@ -2895,6 +3254,8 @@ def collectValidChildren {α β : Type*} (active valid : α → Bool) (child : �
         else none
       else collectValidChildren active valid child xs
 
+/-- The fused traversal has exactly the old validation and filter-map result,
+    even for malformed inputs, duplicate choices, or arbitrary predicates. -/
 theorem collectValidChildren_eq {α β : Type*} (active valid : α → Bool)
     (child : α → β) (xs : List α) :
     collectValidChildren active valid child xs =
@@ -2905,7 +3266,7 @@ theorem collectValidChildren_eq {α β : Type*} (active valid : α → Bool)
   | cons x xs ih =>
     cases ha : active x <;> cases hv : valid x <;>
       cases ht : xs.all (fun y => if active y then valid y else true) <;>
-      simp [collectValidChildren, List.all_cons, ha, hv, ih]
+      simp [collectValidChildren, List.all_cons, List.filter_cons, ha, hv, ih, ht]
 
 def childrenFused (composite : ℕ → Bool) (s : State) : Option (List State) :=
   if stepGate s then
@@ -2926,6 +3287,8 @@ section
 
 namespace FleetCertificate
 
+/-- Expose the outer constructor of a natural before invoking the continuation.
+    The successor case deliberately does not recurse on its predecessor. -/
 def forceChildNat {α : Type*} (n : ℕ) (k : ℕ → α) : α :=
   match n with
   | 0 => k 0
@@ -2935,6 +3298,7 @@ theorem forceChildNat_eq {α : Type*} (n : ℕ) (k : ℕ → α) :
     forceChildNat n k = k n := by
   cases n <;> rfl
 
+/-- Traverse the complete token-list spine and expose each token. -/
 def forceChildTokens {α : Type*} : List ℕ → (List ℕ → α) → α
   | [], k => k []
   | q :: qs, k => forceChildNat q (fun q' =>
@@ -2967,6 +3331,8 @@ theorem forceChildStates_eq {α : Type*} (ss : List State) (k : List State → �
   | nil => rfl
   | cons s ss ih => simp only [forceChildStates, forceChildState_eq, ih]
 
+/-- This wrapper is generic so the ordinary and fused child enumerators can be
+    benchmarked with precisely the same forcing policy. -/
 def eagerChildrenWith (next : State → Option (List State)) (s : State) :
     Option (List State) :=
   match next s with
@@ -2979,7 +3345,12 @@ theorem eagerChildrenWith_eq (next : State → Option (List State)) (s : State) 
   | none => simp only [eagerChildrenWith, h]
   | some cs => simp only [eagerChildrenWith, h, forceChildStates_eq]
 
+def eagerChildren (composite : ℕ → Bool) (s : State) : Option (List State) :=
+  eagerChildrenWith (children composite) s
 
+theorem eagerChildren_eq (composite : ℕ → Bool) (s : State) :
+    eagerChildren composite s = children composite s :=
+  eagerChildrenWith_eq (children composite) s
 
 end FleetCertificate
 
@@ -3016,6 +3387,8 @@ private theorem bounded_seen_eq (keep : ℕ → Bool) (a : ℕ)
       rw [left] at yes
       contradiction
 
+/-- Filtering leaves all retained first occurrences in exactly the original
+    order. The accumulator invariant also permits an already-seen prefix. -/
 theorem bounded_eraseDups_filter (keep : ℕ → Bool) (xs : List ℕ) :
     (xs.filter keep).eraseDups = xs.eraseDups.filter keep := by
   have inv (as acc : List ℕ) :
@@ -3091,7 +3464,18 @@ theorem rawChoicesBounded_eq (s : State) : rawChoicesBounded s = rawChoices s :=
       (bounded_flatMap_filter keep generate
         (fun d missed => choiceRange_fails_first d s.lower U missed) ds.eraseDups)
 
+def childrenFusedBounded (composite : ℕ → Bool) (s : State) : Option (List State) :=
+  if stepGate s then
+    collectValidChildren (choiceActive composite s) (choiceValid s)
+      (fun c => c.child s) (rawChoicesBounded s)
+  else none
 
+theorem childrenFusedBounded_eq (composite : ℕ → Bool) (s : State) :
+    childrenFusedBounded composite s = children composite s := by
+  have e : childrenFusedBounded composite s = childrenFused composite s := by
+    unfold childrenFusedBounded childrenFused
+    rw [rawChoicesBounded_eq]
+  exact e.trans (childrenFused_eq composite s)
 
 end FleetCertificate
 
@@ -3186,9 +3570,20 @@ theorem roundedPure_eq_concretePureTable (N : ℕ) :
   · simpa only [pureRepresentative, concretePureTable, if_neg h0, if_neg h1, if_neg h2, if_neg h3, if_neg h4, if_neg h5, if_neg h6, if_pos h7] using pureEntry7
   simpa only [pureRepresentative, concretePureTable, if_neg h0, if_neg h1, if_neg h2, if_neg h3, if_neg h4, if_neg h5, if_neg h6, if_neg h7] using pureEntry8
 
+def leafOKLinearTable (s : State) : Bool :=
+  let nonpure := linearRounded s.tokens (linearIncrement isComposite s.lower (linearMinimum s.tokens))
+  let cap := ceilDiv (nonpure * concretePureTable s.lower) scale
+  decide (cap * s.needDen < scale * s.needNum)
 
+theorem leafOKLinearTable_sound (small : smallPureCheck isComposite = true)
+    (s : State) (accepted : leafOKLinearTable s = true) : ¬ Counterexample s := by
+  apply leafOKLinearDirect_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) small s
+  simpa only [leafOKLinearTable, leafOKLinearDirect, roundedPure_eq_concretePureTable] using accepted
 
 end FleetCertificate.ShortPureTable
+
+#print axioms FleetCertificate.ShortPureTable.roundedPure_eq_concretePureTable
+#print axioms FleetCertificate.ShortPureTable.leafOKLinearTable_sound
 
 end
 
@@ -3214,6 +3609,7 @@ private theorem scan_raise_same (f g : ℕ → Bool)
       have hg : g start = false := by cases e : g start <;> simp_all
       simp [hg]
 
+/-- Raising the lower bound cannot change a scan whose old result still fits. -/
 theorem floor_eq_in_interval (bad : ℕ → Bool) (q lo n : ℕ) (order : lo ≤ n)
     (fits : n ≤ dyadicFloor bad q lo) : dyadicFloor bad q n = dyadicFloor bad q lo := by
   let e : ℕ → ℕ → Bool := fun k i => decide (q * 2^i - 1 < k) ||
@@ -3312,531 +3708,6 @@ end
 
 section
 
-namespace FleetCertificate
-
-/-- Reuse the same cutoff recursively. A positive token contributes only suffix
-    values d≤L/p; in particular, no new product p*d greater than L is formed.
-    Keep the exclude branch before the include branch exactly as divisorList. -/
-def truncatedDivisors (L : ℕ) : List ℕ → List ℕ
-  | [] => if 1 ≤ L then [1] else []
-  | p :: ps => forceChildTokens (truncatedDivisors L ps) (fun kept =>
-      if p = 0 then kept ++ List.replicate (2 ^ ps.length) 0
-      else if L < p ∧ 0 ∉ ps then kept
-      else kept ++ ((kept.filter (fun d => decide (d ≤ L / p))).map (fun d => p * d)))
-
-private theorem truncated_divisor_count (ps : List ℕ) : (divisorList ps).length = 2 ^ ps.length := by
-  induction ps with
-  | nil => rfl
-  | cons p ps ih =>
-    simp only [divisorList, List.length_append, List.length_map, List.length_cons,
-      ih, pow_succ, Nat.mul_two]
-
-private theorem truncated_positive {ps : List ℕ} (nz : 0 ∉ ps) {d : ℕ}
-    (member : d ∈ divisorList ps) : 0 < d := by
-  induction ps generalizing d with
-  | nil =>
-    have e : d = 1 := by simpa [divisorList] using member
-    omega
-  | cons p ps ih =>
-    have pp : 0 < p := Nat.pos_of_ne_zero (fun h => nz (by simp [h]))
-    have tail : 0 ∉ ps := fun h => nz (List.mem_cons_of_mem p h)
-    rcases List.mem_append.mp member with left | right
-    · exact ih tail left
-    · obtain ⟨q, hq, rfl⟩ := List.mem_map.mp right
-      exact Nat.mul_pos pp (ih tail hq)
-
-private theorem truncated_tighter (xs : List ℕ) (L k : ℕ) (h : k ≤ L) :
-    (xs.filter (fun d => decide (d ≤ L))).filter (fun d => decide (d ≤ k)) =
-      xs.filter (fun d => decide (d ≤ k)) := by
-  induction xs with
-  | nil => rfl
-  | cons d ds ih =>
-    by_cases small : d ≤ k
-    · have big := small.trans h
-      simp [small, big, ih]
-    · by_cases big : d ≤ L <;> simp [small, big, ih]
-
-private theorem truncated_map_positive (xs : List ℕ) (L p : ℕ) (pp : 0 < p) :
-    (xs.map (fun d => p * d)).filter (fun d => decide (d ≤ L)) =
-      (xs.filter (fun d => decide (d ≤ L / p))).map (fun d => p * d) := by
-  induction xs with
-  | nil => rfl
-  | cons d ds ih =>
-    have eq : d ≤ L / p ↔ p * d ≤ L := by
-      simpa only [Nat.mul_comm] using (show d ≤ L / p ↔ d * p ≤ L from Nat.le_div_iff_mul_le pp)
-    by_cases good : d ≤ L / p
-    · have fit := eq.mp good
-      simp [good, fit, ih]
-    · have miss : ¬ p * d ≤ L := fun fit => good (eq.mpr fit)
-      simp [good, miss, ih]
-
-private theorem truncated_map_zero (xs : List ℕ) (L : ℕ) :
-    (xs.map (fun d => 0 * d)).filter (fun d => decide (d ≤ L)) =
-      List.replicate xs.length 0 := by
-  induction xs with
-  | nil => rfl
-  | cons d ds ih => simp [List.replicate_succ]
-
-private theorem truncated_filter_empty (xs : List ℕ) (k : ℕ)
-    (outside : ∀ d ∈ xs, k < d) : xs.filter (fun d => decide (d ≤ k)) = [] := by
-  induction xs with
-  | nil => rfl
-  | cons d ds ih =>
-    have hd := outside d List.mem_cons_self
-    have rest := ih (fun q hq => outside q (List.mem_cons_of_mem d hq))
-    simp [Nat.not_le_of_gt hd, rest]
-
-theorem truncatedDivisors_eq (L : ℕ) (ps : List ℕ) :
-    truncatedDivisors L ps = (divisorList ps).filter (fun d => decide (d ≤ L)) := by
-  induction ps with
-  | nil => by_cases fit : 1 ≤ L <;> simp [truncatedDivisors, divisorList, fit]
-  | cons p ps ih =>
-    rw [truncatedDivisors, forceChildTokens_eq, ih, divisorList, List.filter_append]
-    by_cases zero : p = 0
-    · subst p
-      simp only [truncated_map_zero, truncated_divisor_count, if_true]
-    · have pp := Nat.pos_of_ne_zero zero
-      rw [if_neg zero, truncated_map_positive _ _ _ pp]
-      by_cases skip : L < p ∧ 0 ∉ ps
-      · rw [if_pos skip]
-        have div0 : L / p = 0 := Nat.div_eq_of_lt skip.1
-        have empty := truncated_filter_empty (divisorList ps) (L / p) (by
-          intro d hd
-          rw [div0]
-          exact truncated_positive skip.2 hd)
-        simp only [empty, List.map_nil, List.append_nil]
-      · rw [if_neg skip, truncated_tighter _ _ _ (Nat.div_le_self L p)]
-
-theorem boundedDivisorFit_iff (U d : ℕ) :
-    boundedDivisorFit U d = decide (d ≤ (U + 1) / 2) := by
-  have eq : d * 2 - 1 ≤ U ↔ d ≤ (U + 1) / 2 := by omega
-  simp only [boundedDivisorFit, eq]
-
-def rawChoicesTruncated (s : State) : List Choice :=
-  let U := cutoff s
-  forceChildNat U (fun upper =>
-    (truncatedDivisors ((upper + 1) / 2) s.tokens).eraseDups.flatMap
-      (fun d => choiceRange d s.lower upper exponentLimit 1))
-
-theorem rawChoicesTruncated_eq (s : State) : rawChoicesTruncated s = rawChoices s := by
-  rw [← rawChoicesBounded_eq]
-  have fit : boundedDivisorFit (cutoff s) = fun d => decide (d ≤ (cutoff s + 1) / 2) :=
-    funext (boundedDivisorFit_iff (cutoff s))
-  simp only [rawChoicesTruncated, forceChildNat_eq, truncatedDivisors_eq,
-    rawChoicesBounded, fit]
-
-
-
-end FleetCertificate
-
-end
-
-section
-
-namespace FleetCertificate
-
-/-- Zero denotes an impossible strict abundance comparison. Otherwise the
-    returned positive threshold is the smallest admissible successor. -/
-def abundanceFloor (T K : ℕ) : ℕ :=
-  if T < K then T / (K - T) + 1 else 0
-
-theorem abundanceFloor_iff (T K r : ℕ) :
-    T * (r + 1) < K * r ↔ 0 < abundanceFloor T K ∧ abundanceFloor T K ≤ r := by
-  by_cases hk : T < K
-  · have gap : 0 < K - T := Nat.sub_pos_of_lt hk
-    have sum : (K - T) * r + T * r = K * r := by
-      rw [← Nat.add_mul, Nat.sub_add_cancel hk.le]
-    have left : T * (r + 1) = T * r + T := by rw [Nat.mul_add, Nat.mul_one]
-    have div : T / (K - T) < r ↔ T < (K - T) * r := by
-      simpa only [Nat.mul_comm] using (show T / (K - T) < r ↔ T < r * (K - T) from Nat.div_lt_iff_lt_mul gap)
-    rw [abundanceFloor, if_pos hk]
-    constructor
-    · intro valid
-      have paid : T < (K - T) * r := by omega
-      exact ⟨Nat.zero_lt_succ _, Nat.succ_le_of_lt (div.mpr paid)⟩
-    · rintro ⟨_, lower⟩
-      have paid := div.mp (Nat.lt_of_succ_le lower)
-      omega
-  · have smallK : K ≤ T := Nat.le_of_not_gt hk
-    have kr := Nat.mul_le_mul_right r smallK
-    have tr : T * r ≤ T * (r + 1) := Nat.mul_le_mul_left T (Nat.le_succ r)
-    have miss : ¬ T * (r + 1) < K * r := not_lt_of_ge (kr.trans tr)
-    rw [abundanceFloor, if_neg hk]
-    constructor
-    · intro h
-      exact False.elim (miss h)
-    · rintro ⟨h, _⟩
-      exact False.elim ((Nat.lt_irrefl 0) h)
-
-theorem choice_abundance_lower_iff (s : State) (c : Choice) :
-    2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value ↔
-      0 < abundanceFloor (2 ^ s.exponent) (9 * s.budget) ∧
-        abundanceFloor (2 ^ s.exponent) (9 * s.budget) ≤ c.value := by
-  rw [← abundanceFloor_iff]
-  by_cases zero : c.oddPart = 0
-  · simp [Choice.value, zero]
-  · have product : 0 < c.oddPart * 2 ^ c.dyadicExponent :=
-      Nat.mul_pos (Nat.pos_of_ne_zero zero) (pow_pos (by decide) _)
-    have form : c.value + 1 = c.oddPart * 2 ^ c.dyadicExponent :=
-      Nat.sub_add_cancel product
-    rw [form, pow_add]
-    simp only [mul_comm, mul_left_comm]
-
-def choiceActiveAt (composite : ℕ → Bool) (N U F : ℕ) (c : Choice) : Bool :=
-  decide (0 < F ∧ F ≤ c.value ∧ N ≤ c.value ∧ c.value ≤ U) && !(composite c.value)
-
-theorem choiceActiveAt_eq (composite : ℕ → Bool) (s : State) (c : Choice) :
-    choiceActiveAt composite s.lower (cutoff s)
-      (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) c = choiceActive composite s c := by
-  cases hc : composite c.value <;>
-    simp [choiceActiveAt, choiceActive, hc, choice_abundance_lower_iff, and_assoc,
-      and_comm]
-
-
-
-end FleetCertificate
-
-end
-
-section
-
-namespace FleetCertificate
-
-def childrenCombinedFast (bad : ℕ → Bool) (s : State) : Option (List State) :=
-  forceChildNat (cutoff s) (fun U =>
-    if decide (s.needDen < s.needNum ∧ U + 1 < 2 ^ exponentLimit ∧ U < huge ∧ 3 < s.lower) then
-      forceChildNat (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) (fun F =>
-        collectValidChildren (choiceActiveAt bad s.lower U F) (choiceValid s)
-          (fun c => c.child s) ((truncatedDivisors ((U + 1) / 2) s.tokens).eraseDups.flatMap
-            (fun d => choiceRange d s.lower U exponentLimit 1)))
-    else none)
-
-theorem childrenCombinedFast_eq (bad : ℕ → Bool) (s : State) :
-    childrenCombinedFast bad s = children bad s := by
-  have pred : choiceActiveAt bad s.lower (cutoff s)
-      (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) = choiceActive bad s :=
-    funext (choiceActiveAt_eq bad s)
-  have raw := rawChoicesTruncated_eq s
-  simp only [rawChoicesTruncated, forceChildNat_eq] at raw
-  rw [← childrenFused_eq]
-  simp only [childrenCombinedFast, forceChildNat_eq, pred, raw, childrenFused, stepGate]; rfl
-
-end FleetCertificate
-
-end
-
-section
-
-namespace FleetCertificate
-
-
-
-end FleetCertificate
-
-end
-
-section
-
-open scoped BigOperators Classical
-
-namespace FleetCertificate
-
-theorem chargeCheck_of_upper_bound (composite : ℕ → Bool) (r C : ℕ)
-    (large : 1 < r) (bound : refinedCharge composite r ≤ (C : ℚ) / scale) :
-    chargeCheck composite r C = true := by
-  have g := parentFloor_one_lt composite r large
-  have g1 : 1 ≤ parentFloor composite r := g.le
-  have den : 0 < chargeDen composite r :=
-    Nat.mul_pos (Nat.zero_lt_one.trans large) (Nat.sub_pos_of_lt g)
-  have denQ : (0 : ℚ) < chargeDen composite r := by exact_mod_cast den
-  have scaleQ : (0 : ℚ) < scale := by exact_mod_cast scale_positive
-  have identity : refinedCharge composite r =
-      (chargeNum composite r : ℚ) / (chargeDen composite r : ℚ) := by
-    rw [refinedCharge, div_mul_div_comm]
-    simp only [chargeNum, chargeDen, Nat.cast_mul, Nat.cast_add, Nat.cast_one,
-      Nat.cast_sub g1]
-  rw [identity] at bound
-  have crossed := (div_le_div_iff₀ denQ scaleQ).mp bound
-  have num : (scale : ℚ) * (chargeNum composite r : ℚ) ≤
-      (C : ℚ) * (chargeDen composite r : ℚ) := by simpa only [mul_comm] using crossed
-  apply decide_eq_true
-  exact ⟨large, den, by exact_mod_cast num⟩
-
-theorem coarseSum_price (composite : ℕ → Bool) (r W : ℕ) (large : 1 < r)
-    (cover : 2 * scale ≤ W * (r - 1)) :
-    chargeCheck composite r (scale + W) = true := by
-  have rr : (1 : ℚ) < r := by exact_mod_cast large
-  have den : (0 : ℚ) < (r : ℚ) - 1 := sub_pos.mpr rr
-  have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
-  have crossed : (2 : ℚ) * scale ≤ (W : ℚ) * ((r - 1 : ℕ) : ℚ) := by
-    exact_mod_cast cover
-  rw [Nat.cast_sub large.le, Nat.cast_one] at crossed
-  have excess : (2 : ℚ) / ((r : ℚ) - 1) ≤ (W : ℚ) / scale :=
-    (div_le_div_iff₀ den hs).mpr crossed
-  have generic : ((r : ℚ) + 1) / ((r : ℚ) - 1) = 1 + 2 / ((r : ℚ) - 1) := by
-    field_simp [den.ne']; ring
-  apply chargeCheck_of_upper_bound composite r (scale + W) large
-  apply (refinedCharge_le_coarse composite r large).trans
-  rw [generic, Nat.cast_add, add_div, div_self hs.ne']
-  simpa only [add_comm] using add_le_add_left excess 1
-
-
-/-- Multiplying out shows that the omitted terms in
-    product(1+x_i) * (1-sum x_i) ≤ 1 all have the favorable sign. -/
-theorem prod_one_add_mul_one_sub_sum (x : ℕ → ℚ)
-    (nonnegative : ∀ q, 0 ≤ x q) (xs : List ℕ) :
-    (xs.map (fun q => 1 + x q)).prod * (1 - (xs.map x).sum) ≤ 1 := by
-  induction xs with
-  | nil => simp
-  | cons q xs ih =>
-    let u := (xs.map x).sum
-    let p := (xs.map (fun a => 1 + x a)).prod
-    have hu : 0 ≤ u := FleetSeparableTokenBound.list_sum_nonneg x nonnegative xs
-    have hp : 0 ≤ p := by
-      have h := FleetSeparableTokenBound.list_prod_one_le
-        (fun a => 1 + x a) (fun a => le_add_of_nonneg_right (nonnegative a)) xs
-      exact zero_le_one.trans h
-    have step : (1 + x q) * (1 - (x q + u)) ≤ 1 - u := by
-      nlinarith only [sq_nonneg (x q), mul_nonneg (nonnegative q) hu]
-    change ((1 + x q) * p) * (1 - (x q + u)) ≤ 1
-    calc
-      ((1 + x q) * p) * (1 - (x q + u)) =
-          p * ((1 + x q) * (1 - (x q + u))) := by ring
-      _ ≤ p * (1 - u) := mul_le_mul_of_nonneg_left step hp
-      _ ≤ 1 := ih
-
-theorem coarseSum_scaled_sum (W : ℕ → ℕ) (ps : List ℕ) :
-    (ps.map (fun q => (W q : ℚ) / scale)).sum =
-      (((ps.map W).sum : ℕ) : ℚ) / scale := by
-  induction ps with
-  | nil => simp
-  | cons q ps ih => simp only [List.map_cons, List.sum_cons, Nat.cast_add, add_div, ih]
-
-theorem coarseSum_weight_product (ps : List ℕ) (W : ℕ → ℕ)
-    (small : (ps.map W).sum < scale) :
-    (ps.map (linearWeight W)).prod ≤ (scale : ℚ) / ((scale - (ps.map W).sum : ℕ) : ℚ) := by
-  let U := (ps.map W).sum
-  let x := fun q : ℕ => (W q : ℚ) / scale
-  have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
-  have hu : (U : ℚ) < scale := by exact_mod_cast small
-  have paid := prod_one_add_mul_one_sub_sum x (fun q => by dsimp [x]; positivity) ps
-  have weights : (fun q => 1 + x q) = linearWeight W :=
-    funext (fun q => (linearWeight_eq W q).symm)
-  rw [weights, coarseSum_scaled_sum] at paid
-  have short : (0 : ℚ) < 1 - (U : ℚ) / scale := sub_pos.mpr ((div_lt_one hs).mpr hu)
-  have cap : (ps.map (linearWeight W)).prod ≤ 1 / (1 - (U : ℚ) / scale) :=
-    (le_div_iff₀ short).mpr paid
-  apply cap.trans_eq
-  change (1 : ℚ) / (1 - (U : ℚ) / scale) = (scale : ℚ) / ((scale - U : ℕ) : ℚ)
-  rw [Nat.cast_sub small.le]
-  change (1 : ℚ) / (1 - (U : ℚ) / scale) = (scale : ℚ) / ((scale : ℚ) - U)
-  have den : (scale : ℚ) - U ≠ 0 := (sub_pos.mpr hu).ne'
-  apply (div_eq_div_iff short.ne' den).mpr
-  field_simp [hs.ne']
-
-/-- The tiny fixed correction changes K/T by less than one scaled unit under
-    K≤2T. The comparison below uses only an additive unit on the pure numerator. -/
-theorem coarseSum_need_cross (s : State) (P U : ℕ)
-    (two : 9 * s.budget ≤ 2 * 2 ^ s.exponent)
-    (test : (P + 1) * 2 ^ s.exponent < 9 * s.budget * (scale - U)) :
-    P * s.needDen < s.needNum * (scale - U) := by
-  let K := 9 * s.budget
-  let T := 2 ^ s.exponent
-  let D := scale - U
-  let F := (huge + 1) ^ 2
-  let A := huge * (huge - 1)
-  let E := 3 * huge + 1
-  have correction : 2 * scale * E ≤ F := by
-    change 2 * scale * (3 * huge + 1) ≤ (huge + 1) ^ 2
-    decide +kernel
-  have expansion : F = A + E := by
-    change (huge + 1) ^ 2 = huge * (huge - 1) + (3 * huge + 1)
-    decide +kernel
-  have fpos : 0 < F := by
-    change 0 < (huge + 1) ^ 2
-    decide +kernel
-  have kd : K * D ≤ (2 * T) * scale := Nat.mul_le_mul two (Nat.sub_le scale U)
-  have slack : K * D * E ≤ T * F := by
-    calc
-      K * D * E ≤ (2 * T) * scale * E := Nat.mul_le_mul_right E kd
-      _ = T * (2 * scale * E) := by ring
-      _ ≤ T * F := Nat.mul_le_mul_left T correction
-  have main : P * T * F + T * F < K * D * A + K * D * E := by
-    calc
-      P * T * F + T * F = (P + 1) * T * F := by ring
-      _ < K * D * F := Nat.mul_lt_mul_of_pos_right test fpos
-      _ = K * D * A + K * D * E := by rw [expansion]; ring
-  have canceled : P * T * F < K * D * A := by omega
-  change P * (T * F) < (K * huge * (huge - 1)) * D
-  simpa only [A, mul_assoc, mul_comm, mul_left_comm] using canceled
-
-theorem Witness.nonpure_exact_linear_product {s : State} (w : Witness s)
-    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
-    (m : ℕ) (W : ℕ → ℕ) (checks : linearChecks composite s m W = true) :
-    (∏ r ∈ w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a),
-      refinedCharge composite r) ≤ (s.tokens.map (linearWeight W)).prod := by
-  let Q := w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)
-  have sub : Q ⊆ w.terminals := Finset.filter_subset _ _
-  have budget : (∏ r ∈ Q, FleetOddTerminalCost.oddCost r) ∣ s.budget :=
-    (Finset.prod_dvd_prod_of_subset Q w.terminals FleetOddTerminalCost.oddCost sub).trans
-      w.terminal_odd_budget
-  have large : ∀ r ∈ Q, 1 < FleetOddTerminalCost.oddCost r :=
-    fun r hr => FleetOddTerminalCost.oddCost_gt_one r (Finset.mem_filter.mp hr).2
-  have covered : ∀ r ∈ Q, refinedCharge composite r ≤
-      FleetSeparableTokenBound.primeWeight (linearWeight W) (FleetOddTerminalCost.oddCost r) := by
-    intro r hr
-    have h := w.terminals_subset (sub hr)
-    exact linear_cost_covered composite sound s w.token_primes m W checks r
-      (w.primes_three r h).1 (w.primes_three r h).2 (w.support_primes r h).2 (large r hr)
-      ((Finset.dvd_prod_of_mem FleetOddTerminalCost.oddCost hr).trans budget)
-  have paid := FleetSeparableTokenBound.prod_le_token_product s.tokens w.token_primes
-    (linearWeight W) (linearWeight_one_le W) Q FleetOddTerminalCost.oddCost
-    (refinedCharge composite) large (fun r hr => refinedCharge_nonneg composite r (by
-      have := (w.primes_three r (w.terminals_subset (sub hr))).2
-      omega)) covered budget
-  exact paid
-
-/-- Common closing theorem for any pointwise token weights validated by
-    linearChecks. The conservative coarse weights, cached exact prices, or a
-    mixture can all be used with the same additive product and need correction. -/
-theorem Witness.false_of_checked_sum {s : State} (w : Witness s)
-    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
-    (small : smallPureCheck composite = true) (m : ℕ) (W : ℕ → ℕ)
-    (checks : linearChecks composite s m W = true)
-    (facts : (s.tokens.map W).sum < scale ∧ 9 * s.budget ≤ 2 * 2 ^ s.exponent ∧
-      (roundedPure composite s.lower + 1) * 2 ^ s.exponent <
-        9 * s.budget * (scale - (s.tokens.map W).sum)) : False := by
-  let U := (s.tokens.map W).sum
-  let D := scale - U
-  let P := roundedPure composite s.lower
-  have dNat : 0 < D := Nat.sub_pos_of_lt facts.1
-  have dpos : (0 : ℚ) < D := by exact_mod_cast dNat
-  have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
-  let pure := w.terminals.filter (fun r => ∃ a : ℕ, r + 1 = 2 ^ a)
-  let nonpure := w.terminals \ pure
-  have sub : pure ⊆ w.terminals := Finset.filter_subset _ _
-  have neq : nonpure = w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a) := by
-    ext r
-    simp only [nonpure, pure, Finset.mem_sdiff, Finset.mem_filter]
-    tauto
-  have nonpure_cap : (∏ r ∈ nonpure, refinedCharge composite r) ≤ (scale : ℚ) / D := by
-    rw [neq]
-    exact (w.nonpure_exact_linear_product composite sound m W
-      checks).trans
-        (coarseSum_weight_product s.tokens W facts.1)
-  have pure_cap : (∏ r ∈ pure, refinedCharge composite r) ≤ (P : ℚ) / scale :=
-    pure_refined_product_bound composite sound pure s.lower
-      (fun r hr => (w.primes_three r (w.terminals_subset (sub hr))).1)
-      (fun r hr => (w.primes_three r (w.terminals_subset (sub hr))).2)
-      (fun r hr => (w.support_primes r (w.terminals_subset (sub hr))).2)
-      (fun _ hr => (Finset.mem_filter.mp hr).2) small
-      (purePriceChecks_by_construction composite s.lower)
-  have bound : (∏ r ∈ w.terminals, refinedCharge composite r) ≤ (P : ℚ) / D := by
-    calc
-      (∏ r ∈ w.terminals, refinedCharge composite r) =
-          (∏ r ∈ nonpure, refinedCharge composite r) *
-            (∏ r ∈ pure, refinedCharge composite r) := (Finset.prod_sdiff sub).symm
-      _ ≤ ((scale : ℚ) / D) * ((P : ℚ) / scale) := by
-        apply mul_le_mul nonpure_cap pure_cap
-        · exact Finset.prod_nonneg (fun r hr => refinedCharge_nonneg composite r (by
-            have := (w.primes_three r (w.terminals_subset (sub hr))).2
-            omega))
-        · positivity
-      _ = (P : ℚ) / D := by field_simp [hs.ne', dpos.ne']
-  have crossed : P * s.needDen < s.needNum * D := coarseSum_need_cross s P U facts.2.1 facts.2.2
-  have crossedQ : (P : ℚ) * s.needDen < (s.needNum : ℚ) * D := by exact_mod_cast crossed
-  have hd : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
-  have last : (P : ℚ) / D < s.need := (div_lt_div_iff₀ dpos hd).mpr crossedQ
-  exact (not_lt_of_ge bound) ((w.need_lt_refined_terminals composite sound).trans' last)
-
-
-end FleetCertificate
-
-end
-
-section
-
-namespace FleetCertificate.SharedPrice
-
-def cacheCoarseIncrement (bad : ℕ → Bool) (t : PriceTree) (N m q : ℕ) : ℕ :=
-  let singleton := match query q N t with
-    | some v => v - scale
-    | none => ceilDiv (2 * scale) (dyadicFloor bad q N - 1)
-  max singleton (ceilDiv scale (linearLower N m q - 1))
-
-def cacheCoarseSumLeaf (bad : ℕ → Bool) (t : PriceTree) (s : State) : Bool :=
-  let m := linearMinimum s.tokens
-  let U := (s.tokens.map (cacheCoarseIncrement bad t s.lower m)).sum
-  let P := roundedPure bad s.lower
-  let T := 2 ^ s.exponent
-  let K := 9 * s.budget
-  decide (U < scale ∧ K ≤ 2 * T ∧ (P + 1) * T < K * (scale - U))
-
-end FleetCertificate.SharedPrice
-
-end
-
-section
-
-namespace FleetCertificate.SharedPrice
-
-theorem cacheCoarseChecks (bad : ℕ → Bool) (t : PriceTree) (valid : treeValid bad t = true)
-    (s : State) (primes : ∀ q ∈ s.tokens, q.Prime) (large : 3 < s.lower) :
-    linearChecks bad s (linearMinimum s.tokens)
-      (cacheCoarseIncrement bad t s.lower (linearMinimum s.tokens)) = true := by
-  let m := linearMinimum s.tokens
-  let W := cacheCoarseIncrement bad t s.lower m
-  apply linear_all_intro
-  intro q hq
-  let r := dyadicFloor bad q s.lower
-  let L := linearLower s.lower m q
-  have rlarge : 1 < r := dyadicFloor_one_lt_of_token bad q s.lower (primes q hq)
-  have Lge : s.lower ≤ L := le_max_left _ _
-  have Lden : 0 < L - 1 := by omega
-  have halfWeight : ceilDiv scale (L - 1) ≤ W q := le_max_right _ _
-  have half := (ceilDiv_cover scale (L - 1) Lden).trans
-    (Nat.mul_le_mul_right (L - 1) halfWeight)
-  have price : chargeCheck bad r (scale + W q) = true := by
-    cases hit : query q s.lower t with
-    | none =>
-      have first : ceilDiv (2 * scale) (r - 1) ≤ W q := by
-        change _ ≤ cacheCoarseIncrement bad t s.lower m q
-        unfold cacheCoarseIncrement
-        rw [hit]
-        exact le_max_left _ _
-      have den : 0 < r - 1 := by omega
-      exact coarseSum_price bad r (W q) rlarge
-        ((ceilDiv_cover (2 * scale) (r - 1) den).trans (Nat.mul_le_mul_right (r - 1) first))
-    | some v =>
-      have exactPrice : roundedCharge bad r = v := query_ok bad q s.lower v t valid hit
-      have first : v - scale ≤ W q := by
-        change _ ≤ cacheCoarseIncrement bad t s.lower m q
-        unfold cacheCoarseIncrement
-        rw [hit]
-        exact le_max_left _ _
-      exact roundedCharge_checked_of_le bad r (scale + W q) rlarge (by omega)
-  have row : (decide (m ≤ q) && chargeCheck bad r (scale + W q) &&
-      decide (scale ≤ W q * (L - 1))) = true := by
-    simp only [Bool.and_eq_true]
-    exact ⟨⟨decide_eq_true (linearMinimum_le s.tokens q hq), price⟩, decide_eq_true half⟩
-  exact row
-
-theorem cacheCoarseSumLeaf_sound (bad : ℕ → Bool)
-    (sound : ∀ n, bad n = true → ¬ n.Prime) (small : smallPureCheck bad = true)
-    (t : PriceTree) (valid : treeValid bad t = true) (s : State)
-    (accepted : cacheCoarseSumLeaf bad t s = true) : ¬ Counterexample s := by
-  rintro ⟨w⟩
-  exact w.false_of_checked_sum bad sound small (linearMinimum s.tokens)
-    (cacheCoarseIncrement bad t s.lower (linearMinimum s.tokens))
-    (cacheCoarseChecks bad t valid s w.token_primes w.lower_large)
-    (of_decide_eq_true accepted)
-
-end FleetCertificate.SharedPrice
-
-end
-
-section
-
 namespace FleetCertificate.SharedPrice
 open W20ShortFactorDispatch
 private def hotTable : PriceTree := (.node 786431 [⟨786432,1688847712780287,1208925819614630606363762⟩] (.node 16381 [⟨16382,33548287,1208925857365996855101857⟩,⟨33554168,2251387496824831,1208925819614630248644645⟩] (.node 3371 [⟨4464,3619583688703,1208925819614977087017942⟩] (.node 761 [⟨864,3191865343,1208925820031256525397566⟩] (.node 281 [⟨3348,77240691851263,1208925819614646782543632⟩] (.node 127 [⟨648,4261412863,1208925819929841747132756⟩] (.node 3 [⟨6144,786431,1208927613050741335958803⟩,⟨786432,51539607551,1208925819639202386959194⟩] .nil .nil) .nil) (.node 751 [⟨6092,6152191,1208926065243761288057257⟩] .nil .nil)) (.node 1523 [⟨6144,24952831,1208925872100443000386561⟩] (.node 1123 [⟨190392,588775423,1208925821961244631965566⟩,⟨773850368,1234751557992447,1208925819614631132874703⟩] (.node 991 [⟨8192,2029567,1208926613824112062435363⟩] .nil .nil) .nil) (.node 2251 [⟨73092,1237500337061887,1208925819614631128525151⟩] .nil .nil))) (.node 6737 [⟨126944,1808449667071,1208925819615464783958695⟩] (.node 6007 [⟨6008,49209343,1208925845474626852225283⟩] (.node 4603 [⟨4604,1265263005663231,1208925819614631085654041⟩] (.node 3967 [⟨131072,2031103,1208926563622914584337210⟩,⟨2096894,519962623,1208925822520909757964286⟩] .nil .nil) .nil) (.node 6143 [⟨26948,1572607,1208926844601440553376134⟩,⟨1724928,25161727,1208925874524592865802789⟩,⟨100650624,1688574982356991,1208925819614630606594997⟩] .nil .nil)) (.node 7933 [⟨72032,1015423,1208927307819689104953424⟩,⟨1048448,2180606435786751,1208925819614630283503986⟩] (.node 7927 [⟨7928,16624123903,1208925819689489207549509⟩] .nil .nil) (.node 8191 [⟨17828,262111,1208935044183089856322099⟩,⟨278744,1048447,1208928125743546857885233⟩,⟨1048574,1125762467889151,1208925819614631322452001⟩] .nil .nil)))) (.node 131071 [⟨131072,4194271,1208926179905455540239796⟩,⟨4523384,67108351,1208925842132799530998034⟩,⟨73110144,68718952447,1208925819633574750374500⟩] (.node 48767 [⟨48768,3121087,1208926239234355534195291⟩,⟨3145328,3272697970687,1208925819615012253395747⟩] (.node 26951 [⟨26952,1808650993663,1208925819615520392026968⟩] (.node 26947 [⟨26948,13796863,1208925919755474411542971⟩,⟨16121888,56511954943,1208925819643152362312318⟩] (.node 24571 [⟨24572,786271,1208927576807453478986889⟩,⟨786432,206116487167,1208925819621080955540668⟩] .nil .nil) .nil) (.node 36857 [⟨761568,37741567,1208925856222264288549407⟩] .nil .nil)) (.node 72031 [⟨194912,1237483157192703,1208925819614631128552275⟩] (.node 63487 [⟨63488,2181396709769215,1208925819614630283102292⟩] (.node 63463 [⟨63464,2180572076048383,1208925819614630283521457⟩] .nil .nil) .nil) (.node 126943 [⟨126944,16248703,1208925904644770982219545⟩,⟨16777184,259979263,1208925824523052833948050⟩] .nil .nil))) (.node 524287 [⟨524288,1048573,1208927356848188717715658⟩,⟨1140852,16777183,1208925915691612113091396⟩,⟨18253688,281474439839743,1208925819614634901340161⟩] (.node 262111 [⟨524288,549686607871,1208925819616928443007671⟩] (.node 195071 [⟨195072,12484543,1208925927207748333149727⟩,⟨12581358,818187075583,1208925819616173903327480⟩] (.node 143743 [⟨1179422,19292858875903,1208925819614693925262586⟩] .nil .nil) .nil) (.node 524221 [⟨524222,274842779647,1208925819619760884762484⟩] .nil .nil)) (.node 780287 [⟨780288,199753471,1208925826531302523121238⟩] (.node 589711 [⟨1521984,301932031,1208925823747756165900757⟩] .nil .nil) (.node 786271 [⟨786272,1610283007,1208925820472633328167120⟩] .nil .nil))))) (.node 16248703 [⟨16248704,2079833983,1208925820260474430497769⟩] (.node 2096893 [⟨2096894,2251521714552831,1208925819614630248580625⟩] (.node 1149943 [⟨1149944,9199543,1208925994829979679032576⟩,⟨9361932,37681332223,1208925819647995374312918⟩] (.node 1048573 [⟨1048574,2147477503,1208925820208855825927951⟩,⟨2147483648,8796067856383,1208925819614770328629803⟩] (.node 1048447 [⟨1048448,2096893,1208926588324024005997287⟩,⟨2281712,8588877823,1208925819766211271957160⟩] (.node 1015423 [⟨1015424,8123383,1208925976267775108622012⟩,⟨9199544,2180604288303103,1208925819614630283505078⟩] .nil .nil) .nil) (.node 1140967 [⟨1140968,584175103,1208925822373906462391723⟩] .nil .nil)) (.node 1724927 [⟨1724928,28261203967,1208925819671665000027727⟩] (.node 1572607 [⟨1572608,12882796543,1208925819739749608571683⟩] (.node 1179421 [⟨3022854,37741471,1208925855205476034847368⟩] .nil .nil) .nil) (.node 2031103 [⟨2031104,16248823,1208925898975508393239712⟩,⟨16777184,2180880239951871,1208925819614630283364779⟩] .nil .nil))) (.node 6291437 [⟨6291438,402651967,1208925823617840946310187⟩] (.node 3145721 [⟨3145722,201326143,1208925825859634586889603⟩] (.node 3121087 [⟨3121088,1675620824121343,1208925819614630617664872⟩] (.node 2358841 [⟨24373248,77294501887,1208925819631833741255062⟩] .nil .nil) .nil) (.node 4194271 [⟨4194272,33554167,1208925867653405068991702⟩,⟨35717622,137437872127,1208925819626357391011315⟩] .nil .nil)) (.node 8123383 [⟨8123384,2180604019867647,1208925819614630283505214⟩] (.node 6899663 [⟨6899664,1852114183651327,1208925819614630480161132⟩] .nil .nil) (.node 9199543 [⟨9199544,1234741760098303,1208925819614631132890242⟩] .nil .nil)))) (.node 66572383 [⟨66572384,2233798498451455,1208925819614630257100869⟩] (.node 33292033 [⟨33292034,279273814360063,1208925819614634946464966⟩] (.node 18870727 [⟨18870728,1266393051824127,1208925819614631083948837⟩] (.node 16777183 [⟨16777184,2251795384500223,1208925819614630248450113⟩] (.node 16248823 [⟨16248824,2180880105734143,1208925819614630283364847⟩] .nil .nil) .nil) (.node 25161727 [⟨25161728,1688574915248127,1208925819614630606595054⟩] .nil .nil)) (.node 33554167 [⟨33554168,1073733343,1208925820787450841299524⟩,⟨1168231424,2251782029836287,1208925819614630248456481⟩] (.node 33548287 [⟨33548288,2251387429715967,1208925819614630248644677⟩] .nil .nil) (.node 49938431 [⟨49938432,1675655687176191,1208925819614630617634851⟩] .nil .nil))) (.node 1073733343 [⟨1073733344,35184094183423,1208925819614665825383256⟩] (.node 536866807 [⟨536866808,70368206127103,1208925819614648263595671⟩] (.node 100646911 [⟨100646912,12882804607,1208925819716289463585564⟩] (.node 67108351 [⟨67108352,536866807,1208925822039662901214212⟩,⟨579875904,2199006445567,1208925819615224748057294⟩] .nil .nil) .nil) (.node 588775423 [⟨588775424,1234751555895295,1208925819614631132874707⟩] .nil .nil)) (.node 2147483647 [⟨2147483648,2251799812636671,1208925819614630248448001⟩] (.node 2147477503 [⟨2147477504,70368542818303,1208925819614652081263969⟩] .nil .nil) (.node 4261412863 [⟨4261412864,2234207627116543,1208925819614630256902661⟩] .nil .nil))))))
@@ -3865,27 +3736,1825 @@ theorem hotPureLeaf_sound (small : smallPureCheck isComposite = true) (s : State
   leafOKLinearDirect_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) small s
     ((hotPureLeaf_eq s).symm.trans accepted)
 
-
-def hotHybridPureLeaf (s : State) : Bool :=
-  let m := linearMinimum s.tokens
-  let U := (s.tokens.map (cacheCoarseIncrement isComposite hotTable s.lower m)).sum
-  let P := ShortPureTable.concretePureTable s.lower
-  let T := 2 ^ s.exponent
-  let K := 9 * s.budget
-  decide (U < scale ∧ K ≤ 2 * T ∧ (P + 1) * T < K * (scale - U))
-
-theorem hotHybridPureLeaf_eq (s : State) :
-    hotHybridPureLeaf s = cacheCoarseSumLeaf isComposite hotTable s := by
-  simp only [hotHybridPureLeaf, cacheCoarseSumLeaf, ShortPureTable.roundedPure_eq_concretePureTable]
-
-theorem hotHybridPureLeaf_sound (small : smallPureCheck isComposite = true) (s : State)
-    (accepted : hotHybridPureLeaf s = true) : ¬ Counterexample s :=
-  cacheCoarseSumLeaf_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) small
-    hotTable hotTable_valid s ((hotHybridPureLeaf_eq s).symm.trans accepted)
-
 end FleetCertificate.SharedPrice
 
+#print axioms FleetCertificate.SharedPrice.hotTable_valid
+#print axioms FleetCertificate.SharedPrice.hotPureLeaf_eq
+#print axioms FleetCertificate.SharedPrice.hotPureLeaf_sound
+
 end
+
+section
+
+namespace FleetCertificate.ForestChunks
+open W20ShortFactorDispatch
+private def Safe (s : State) : Prop := ¬ Counterexample s
+private def Every (xs : List State) : Prop := ∀ s ∈ xs, Safe s
+private theorem singleton {s : State} (h : Safe s) : Every [s] := by
+  intro t ht
+  rcases List.mem_singleton.mp ht with rfl
+  exact h
+private theorem join {xs ys : List State} (a : Every xs) (b : Every ys) :
+    Every (xs ++ ys) := by
+  intro s hs
+  rcases List.mem_append.mp hs with h | h
+  · exact a s h
+  · exact b s h
+private def B := eagerChildrenWith (childrenFusedBounded isComposite)
+private def L := SharedPrice.hotPureLeaf
+private theorem B_sound (s : State) (cs : List State)
+    (accepted : B s = some cs) (bad : Counterexample s) : ∃ t ∈ cs, Counterexample t := by
+  have eq : B s = children isComposite s :=
+    (eagerChildrenWith_eq (childrenFusedBounded isComposite) s).trans (childrenFusedBounded_eq isComposite s)
+  exact children_sound isComposite (@W20ShortFactorDispatch.isComposite_sound)
+    s cs (eq.symm.trans accepted) bad
+private theorem sm : smallPureCheck isComposite = true := by decide +kernel
+private theorem block (ops : List ℕ) (xs : List State)
+    (h : checkPlan L L B ops xs = true) : Every xs :=
+  checkPlan_sound Counterexample L L B
+    (SharedPrice.hotPureLeaf_sound sm)
+    (SharedPrice.hotPureLeaf_sound sm)
+    B_sound ops xs h
+private theorem split (s : State) {xs : List State} (h : Every xs)
+    (v : B s = some xs) : Safe s := by
+  intro bad
+  obtain ⟨t, ht, next⟩ := B_sound s xs v bad
+  exact h t ht next
+#print axioms singleton
+#print axioms join
+#print axioms B_sound
+#print axioms sm
+#print axioms block
+#print axioms split
+
+
+private def a0 : State := no383Initial
+private def a1 : State := ⟨[751,3,3,3,3,31,127],31,752⟩
+private def a2 : State := ⟨[991,751,3,3,3,3,127],36,992⟩
+private def a3 : State := ⟨[3967,751,3,3,3,3,127],38,3968⟩
+private def a4 : State := ⟨[761,751,3,3,3,31],32,762⟩
+private def a5 : State := ⟨[991,761,751,3,3,3],37,992⟩
+private def a6 : State := ⟨[8191,991,761,751,3,3,3],50,8192⟩
+private def a7 : State := ⟨[6143,991,761,751,3,3],48,6144⟩
+private def a8 : State := ⟨[1151,991,761,751,3],44,1152⟩
+private def a9 : State := ⟨[8191,1151,991,761,751,3],57,8192⟩
+private def a10 : State := ⟨[6143,1151,991,761,751],55,6144⟩
+private def a11 : State := ⟨[6007,1151,991,761,3],47,6008⟩
+private def a12 : State := ⟨[8191,6007,1151,991,761,3],60,8192⟩
+private def a13 : State := ⟨[6143,6007,1151,991,761],58,6144⟩
+private def a14 : State := ⟨[8191,6143,6007,1151,991,761],71,8192⟩
+private def a15 : State := ⟨[131071,8191,6143,6007,1151,991,761],88,131072⟩
+private def a16 : State := ⟨[24571,8191,6007,1151,991,761],73,24572⟩
+private def a17 : State := ⟨[131071,24571,8191,6007,1151,991,761],90,131072⟩
+private def a18 : State := ⟨[2029567,131071,24571,8191,6007,1151,761],101,2029568⟩
+private def a19 : State := ⟨[1178623,131071,24571,8191,6007,991,761],100,1178624⟩
+private def a20 : State := ⟨[1751821,131071,24571,8191,6007,991],91,1751822⟩
+private def a21 : State := ⟨[4562563,131071,24571,8191,6007,761],92,4562564⟩
+private def a22 : State := ⟨[1048447,131071,24571,6007,1151,991,761],97,1048448⟩
+private def a23 : State := ⟨[28029151,1048447,131071,24571,6007,991],102,28029152⟩
+private def a24 : State := ⟨[4562563,1048447,131071,24571,6007,761],99,4562564⟩
+private def a25 : State := ⟨[49209343,1048447,131071,24571,1151,991,761],110,49209344⟩
+private def a26 : State := ⟨[18285307,1048447,131071,24571,1151,991],99,18285308⟩
+private def a27 : State := ⟨[4194271,1048447,24571,6007,1151,991,761],102,4194272⟩
+private def a28 : State := ⟨[4194271,24571,8191,6007,1151,991,761],95,4194272⟩
+private def a29 : State := ⟨[524287,24571,8191,6007,1151,991,761],92,524288⟩
+private def a30 : State := ⟨[1178623,24571,8191,6007,991,761],83,1178624⟩
+private def a31 : State := ⟨[1751821,24571,8191,6007,991],74,1751822⟩
+private def a32 : State := ⟨[262111,24571,6007,1151,991,761],78,262112⟩
+private def a33 : State := ⟨[1048447,24571,6007,1151,991,761],80,1048448⟩
+private def a34 : State := ⟨[786271,8191,6007,1151,991,761],78,786272⟩
+private def a35 : State := ⟨[262111,6143,6007,1151,991,761],76,262112⟩
+private def a36 : State := ⟨[7927,6143,6007,1151,761],61,7928⟩
+private def a37 : State := ⟨[24571,6007,1151,991,761],60,24572⟩
+private def a38 : State := ⟨[36527,6007,1151,991],51,36528⟩
+private def a39 : State := ⟨[7927,6007,1151,761,3],50,7928⟩
+private def a40 : State := ⟨[9011,1151,991,761],46,9012⟩
+private def a41 : State := ⟨[7927,1151,761,751,3],47,7928⟩
+private def a42 : State := ⟨[4603,991,761,751,3],46,4604⟩
+private def a43 : State := ⟨[6911,991,761,751],45,6912⟩
+private def a44 : State := ⟨[6007,991,761,3,3,3],40,6008⟩
+private def a45 : State := ⟨[9011,991,761,3,3],39,9012⟩
+private def a46 : State := ⟨[7927,761,751,3,3,3],40,7928⟩
+private def a47 : State := ⟨[3967,761,751,3,3,3],39,3968⟩
+private def a48 : State := ⟨[6143,761,751,3,3,31],43,6144⟩
+private def a49 : State := ⟨[1487,761,751,3,3],36,1488⟩
+private def a50 : State := ⟨[1151,761,751,3,31],39,1152⟩
+private def a51 : State := ⟨[4463,761,751,3],36,4464⟩
+private def a52 : State := ⟨[863,761,751,31],37,864⟩
+private def a53 : State := ⟨[3347,761,751],34,3348⟩
+private def a54 : State := ⟨[6007,761,3,3,3,31],35,6008⟩
+private def a55 : State := ⟨[1523,751,3,3,3,31],33,1524⟩
+private def a56 : State := ⟨[1487,751,3,3,3,127],35,1488⟩
+private def a57 : State := ⟨[1151,751,3,3,31,127],38,1152⟩
+private def a58 : State := ⟨[4463,751,3,3,127],35,4464⟩
+private def a59 : State := ⟨[863,751,3,31,127],36,864⟩
+private def a60 : State := ⟨[3347,751,3,127],33,3348⟩
+private def a61 : State := ⟨[2591,751,31,127],36,2592⟩
+private def a62 : State := ⟨[991,3,3,3,3,47,127],32,992⟩
+private def a63 : State := ⟨[761,3,3,3,31,47],28,762⟩
+private def a64 : State := ⟨[1523,3,3,3,31,47],29,1524⟩
+private def a65 : State := ⟨[563,3,3,3,31,127],29,564⟩
+private def a66 : State := ⟨[991,563,3,3,3,127],34,992⟩
+private def a67 : State := ⟨[6143,991,563,3,3,127],45,6144⟩
+private def a68 : State := ⟨[1523,991,563,3,3],36,1524⟩
+private def a69 : State := ⟨[1151,991,563,3,127],41,1152⟩
+private def a70 : State := ⟨[6911,991,563,127],42,6912⟩
+private def a71 : State := ⟨[6857,991,563],35,6858⟩
+private def a72 : State := ⟨[2251,991,3,3,3,127],36,2252⟩
+private def a73 : State := ⟨[3967,563,3,3,3,127],36,3968⟩
+private def a74 : State := ⟨[761,563,3,3,31],30,762⟩
+private def a75 : State := ⟨[991,761,563,3,3],35,992⟩
+private def a76 : State := ⟨[8191,991,761,563,3,3],48,8192⟩
+private def a77 : State := ⟨[6143,991,761,563,3],46,6144⟩
+private def a78 : State := ⟨[1151,991,761,563],42,1152⟩
+private def a79 : State := ⟨[2251,991,761,3,3],37,2252⟩
+private def a80 : State := ⟨[8191,2251,991,761,3,3],50,8192⟩
+private def a81 : State := ⟨[6143,2251,991,761,3],48,6144⟩
+private def a82 : State := ⟨[8191,6143,2251,991,761,3],61,8192⟩
+private def a83 : State := ⟨[36527,6143,2251,991],52,36528⟩
+private def a84 : State := ⟨[7927,6143,2251,761,3],51,7928⟩
+private def a85 : State := ⟨[8191,7927,6143,2251,761,3],64,8192⟩
+private def a86 : State := ⟨[131071,8191,7927,6143,2251,761,3],81,131072⟩
+private def a87 : State := ⟨[36527,8191,7927,6143,2251],68,36528⟩
+private def a88 : State := ⟨[72031,8191,7927,6143,761,3],69,72032⟩
+private def a89 : State := ⟨[27011,8191,7927,6143,761],66,27012⟩
+private def a90 : State := ⟨[24571,8191,7927,2251,761,3],66,24572⟩
+private def a91 : State := ⟨[131071,24571,8191,7927,2251,761,3],83,131072⟩
+private def a92 : State := ⟨[524287,24571,8191,7927,2251,761,3],85,524288⟩
+private def a93 : State := ⟨[36527,24571,8191,7927,2251],70,36528⟩
+private def a94 : State := ⟨[292223,24571,8191,7927,2251],73,292224⟩
+private def a95 : State := ⟨[72031,24571,8191,7927,761,3],71,72032⟩
+private def a96 : State := ⟨[131071,72031,24571,8191,7927,761,3],88,131072⟩
+private def a97 : State := ⟨[524287,131071,72031,24571,8191,7927,761,3],107,524288⟩
+private def a98 : State := ⟨[786431,131071,72031,24571,8191,7927,761],106,786432⟩
+private def a99 : State := ⟨[292223,131071,72031,24571,8191,7927],95,292224⟩
+private def a100 : State := ⟨[584447,131071,72031,24571,8191,7927],96,584448⟩
+private def a101 : State := ⟨[1521983,131071,72031,24571,8191,761],94,1521984⟩
+private def a102 : State := ⟨[262111,131071,72031,24571,7927,761,3],93,262112⟩
+private def a103 : State := ⟨[524287,262111,131071,72031,24571,7927,761,3],112,524288⟩
+private def a104 : State := ⟨[786431,524287,262111,131071,72031,24571,7927,761],130,786432⟩
+private def a105 : State := ⟨[584447,524287,262111,131071,72031,24571,7927],120,584448⟩
+private def a106 : State := ⟨[1521983,524287,262111,131071,72031,24571,761],118,1521984⟩
+private def a107 : State := ⟨[786271,524287,262111,131071,72031,7927,761,3],117,786272⟩
+private def a108 : State := ⟨[1521983,786271,524287,262111,131071,72031,761],123,1521984⟩
+private def a109 : State := ⟨[4194271,786271,524287,262111,72031,7927,761,3],122,4194272⟩
+private def a110 : State := ⟨[1048573,786271,262111,131071,72031,7927,761,3],118,1048574⟩
+private def a111 : State := ⟨[16777183,786271,262111,131071,72031,7927,761,3],122,16777184⟩
+private def a112 : State := ⟨[3145721,786271,262111,131071,72031,7927,761],118,3145722⟩
+private def a113 : State := ⟨[4717631,524287,262111,131071,72031,7927,761],118,4717632⟩
+private def a114 : State := ⟨[4194271,524287,262111,72031,24571,7927,761,3],117,4194272⟩
+private def a115 : State := ⟨[1048573,262111,131071,72031,24571,7927,761,3],113,1048574⟩
+private def a116 : State := ⟨[3145721,262111,131071,72031,24571,7927,761],113,3145722⟩
+private def a117 : State := ⟨[786431,262111,131071,72031,24571,7927,761],111,786432⟩
+private def a118 : State := ⟨[292223,262111,131071,72031,24571,7927],100,292224⟩
+private def a119 : State := ⟨[584447,262111,131071,72031,24571,7927],101,584448⟩
+private def a120 : State := ⟨[1521983,262111,131071,72031,24571,761],99,1521984⟩
+private def a121 : State := ⟨[786271,262111,131071,72031,7927,761,3],98,786272⟩
+private def a122 : State := ⟨[4194271,262111,72031,24571,7927,761,3],98,4194272⟩
+private def a123 : State := ⟨[524221,131071,72031,24571,7927,761,3],94,524222⟩
+private def a124 : State := ⟨[1048447,131071,72031,24571,7927,761,3],95,1048448⟩
+private def a125 : State := ⟨[196583,131071,72031,24571,7927,761],91,196584⟩
+private def a126 : State := ⟨[786271,131071,72031,8191,7927,761,3],93,786272⟩
+private def a127 : State := ⟨[144061,131071,24571,8191,7927,761,3],89,144062⟩
+private def a128 : State := ⟨[524287,72031,24571,8191,7927,761,3],90,524288⟩
+private def a129 : State := ⟨[786431,72031,24571,8191,7927,761],89,786432⟩
+private def a130 : State := ⟨[292223,72031,24571,8191,7927],78,292224⟩
+private def a131 : State := ⟨[584447,72031,24571,8191,7927],79,584448⟩
+private def a132 : State := ⟨[262111,72031,24571,7927,761,3],76,262112⟩
+private def a133 : State := ⟨[196583,72031,24571,7927,761],74,196584⟩
+private def a134 : State := ⟨[786271,72031,8191,7927,761,3],76,786272⟩
+private def a135 : State := ⟨[144061,24571,8191,7927,761,3],72,144062⟩
+private def a136 : State := ⟨[524287,144061,24571,8191,7927,761,3],91,524288⟩
+private def a137 : State := ⟨[786431,144061,24571,8191,7927,761],90,786432⟩
+private def a138 : State := ⟨[292223,144061,24571,8191,7927],79,292224⟩
+private def a139 : State := ⟨[584447,144061,24571,8191,7927],80,584448⟩
+private def a140 : State := ⟨[1521983,144061,24571,8191,761],78,1521984⟩
+private def a141 : State := ⟨[262111,144061,24571,7927,761,3],77,262112⟩
+private def a142 : State := ⟨[524287,262111,144061,24571,7927,761,3],96,524288⟩
+private def a143 : State := ⟨[786431,262111,144061,24571,7927,761],95,786432⟩
+private def a144 : State := ⟨[292223,262111,144061,24571,7927],84,292224⟩
+private def a145 : State := ⟨[584447,262111,144061,24571,7927],85,584448⟩
+private def a146 : State := ⟨[1521983,262111,144061,24571,761],83,1521984⟩
+private def a147 : State := ⟨[786271,262111,144061,7927,761,3],82,786272⟩
+private def a148 : State := ⟨[524221,144061,24571,7927,761,3],78,524222⟩
+private def a149 : State := ⟨[1048447,144061,24571,7927,761,3],79,1048448⟩
+private def a150 : State := ⟨[196583,144061,24571,7927,761],75,196584⟩
+private def a151 : State := ⟨[786271,144061,8191,7927,761,3],77,786272⟩
+private def a152 : State := ⟨[262111,24571,7927,2251,761,3],71,262112⟩
+private def a153 : State := ⟨[196583,24571,7927,2251,761],69,196584⟩
+private def a154 : State := ⟨[36857,8191,7927,2251,761],65,36858⟩
+private def a155 : State := ⟨[16381,7927,6143,2251,761,3],65,16382⟩
+private def a156 : State := ⟨[196583,7927,6143,2251,761],67,196584⟩
+private def a157 : State := ⟨[36527,7927,6143,2251],55,36528⟩
+private def a158 : State := ⟨[72031,7927,6143,761,3],56,72032⟩
+private def a159 : State := ⟨[27011,7927,6143,761],53,27012⟩
+private def a160 : State := ⟨[24571,7927,2251,761,3],53,24572⟩
+private def a161 : State := ⟨[36857,7927,2251,761],52,36858⟩
+private def a162 : State := ⟨[27011,6143,991,761],50,27012⟩
+private def a163 : State := ⟨[24571,2251,991,761,3],50,24572⟩
+private def a164 : State := ⟨[36857,2251,991,761],49,36858⟩
+private def a165 : State := ⟨[13697,2251,991],38,13698⟩
+private def a166 : State := ⟨[7927,2251,761,3,3],40,7928⟩
+private def a167 : State := ⟨[17837,2251,761],38,17838⟩
+private def a168 : State := ⟨[27011,991,761,3],39,27012⟩
+private def a169 : State := ⟨[9007,991,761,3,3],39,9008⟩
+private def a170 : State := ⟨[10133,991,761],36,10134⟩
+private def a171 : State := ⟨[13697,991,563],36,13698⟩
+private def a172 : State := ⟨[7927,761,563,3,3],38,7928⟩
+private def a173 : State := ⟨[3967,761,563,3,3],37,3968⟩
+private def a174 : State := ⟨[6143,761,563,3,31],41,6144⟩
+private def a175 : State := ⟨[1487,761,563,3],34,1488⟩
+private def a176 : State := ⟨[1151,761,563,31],37,1152⟩
+private def a177 : State := ⟨[8191,1151,761,563,31],50,8192⟩
+private def a178 : State := ⟨[3967,1151,761,563],44,3968⟩
+private def a179 : State := ⟨[2251,1151,761,31],39,2252⟩
+private def a180 : State := ⟨[8191,2251,1151,761,31],52,8192⟩
+private def a181 : State := ⟨[3967,2251,1151,761],46,3968⟩
+private def a182 : State := ⟨[8191,3967,2251,1151,761],59,8192⟩
+private def a183 : State := ⟨[4603,3967,2251,761],48,4604⟩
+private def a184 : State := ⟨[8191,4603,3967,2251,761],61,8192⟩
+private def a185 : State := ⟨[72031,4603,3967,761],53,72032⟩
+private def a186 : State := ⟨[7933,4603,2251,761],49,7934⟩
+private def a187 : State := ⟨[7933,2251,1151,761],47,7934⟩
+private def a188 : State := ⟨[4603,2251,761,31],41,4604⟩
+private def a189 : State := ⟨[9007,1151,761,31],41,9008⟩
+private def a190 : State := ⟨[4603,761,563,31],39,4604⟩
+private def a191 : State := ⟨[4463,761,563],34,4464⟩
+private def a192 : State := ⟨[2251,761,3,3,31],32,2252⟩
+private def a193 : State := ⟨[1523,563,3,3,31],31,1524⟩
+private def a194 : State := ⟨[743,563,3,3,127],32,744⟩
+private def a195 : State := ⟨[6143,743,563,3,127],43,6144⟩
+private def a196 : State := ⟨[761,743,563,3],33,762⟩
+private def a197 : State := ⟨[8191,761,743,563,3],46,8192⟩
+private def a198 : State := ⟨[6143,761,743,563],44,6144⟩
+private def a199 : State := ⟨[8191,6143,761,743,563],57,8192⟩
+private def a200 : State := ⟨[9007,8191,6143,761,743],61,9008⟩
+private def a201 : State := ⟨[11887,9007,8191,6143,761],65,11888⟩
+private def a202 : State := ⟨[24571,11887,9007,8191,761],67,24572⟩
+private def a203 : State := ⟨[16381,11887,9007,6143,761],66,16382⟩
+private def a204 : State := ⟨[18013,11887,8191,6143,761],66,18014⟩
+private def a205 : State := ⟨[131071,18013,11887,8191,6143,761],83,131072⟩
+private def a206 : State := ⟨[24571,18013,11887,8191,761],68,24572⟩
+private def a207 : State := ⟨[131071,24571,18013,11887,8191,761],85,131072⟩
+private def a208 : State := ⟨[524287,131071,24571,18013,11887,8191,761],104,524288⟩
+private def a209 : State := ⟨[262111,131071,24571,18013,11887,761],90,262112⟩
+private def a210 : State := ⟨[1048447,131071,24571,18013,11887,761],92,1048448⟩
+private def a211 : State := ⟨[380383,131071,24571,18013,8191,761],90,380384⟩
+private def a212 : State := ⟨[786271,131071,18013,11887,8191,761],90,786272⟩
+private def a213 : State := ⟨[524287,24571,18013,11887,8191,761],87,524288⟩
+private def a214 : State := ⟨[262111,24571,18013,11887,761],73,262112⟩
+private def a215 : State := ⟨[1048447,24571,18013,11887,761],75,1048448⟩
+private def a216 : State := ⟨[380383,24571,18013,8191,761],73,380384⟩
+private def a217 : State := ⟨[144103,24571,11887,8191,761],71,144104⟩
+private def a218 : State := ⟨[786271,18013,11887,8191,761],73,786272⟩
+private def a219 : State := ⟨[23773,18013,8191,6143,761],67,23774⟩
+private def a220 : State := ⟨[131071,23773,18013,8191,6143,761],84,131072⟩
+private def a221 : State := ⟨[524287,131071,23773,18013,8191,6143,761],103,524288⟩
+private def a222 : State := ⟨[1572607,131071,23773,18013,8191,761],92,1572608⟩
+private def a223 : State := ⟨[1048447,131071,23773,18013,6143,761],91,1048448⟩
+private def a224 : State := ⟨[3042943,131071,18013,8191,6143,761],91,3042944⟩
+private def a225 : State := ⟨[4194271,23773,18013,8191,6143,761],89,4194272⟩
+private def a226 : State := ⟨[524287,23773,18013,8191,6143,761],86,524288⟩
+private def a227 : State := ⟨[262111,23773,18013,6143,761],72,262112⟩
+private def a228 : State := ⟨[1048447,23773,18013,6143,761],74,1048448⟩
+private def a229 : State := ⟨[144103,23773,8191,6143,761],70,144104⟩
+private def a230 : State := ⟨[144103,11887,8191,6143,761],69,144104⟩
+private def a231 : State := ⟨[23773,9007,8191,6143,761],66,23774⟩
+private def a232 : State := ⟨[24571,9007,8191,761,743],63,24572⟩
+private def a233 : State := ⟨[16381,9007,6143,761,743],62,16382⟩
+private def a234 : State := ⟨[18013,8191,6143,761,743],62,18014⟩
+private def a235 : State := ⟨[11887,8191,6143,761,563],61,11888⟩
+private def a236 : State := ⟨[24571,8191,761,743,563],59,24572⟩
+private def a237 : State := ⟨[16381,6143,761,743,563],58,16382⟩
+private def a238 : State := ⟨[9007,6143,761,743],48,9008⟩
+private def a239 : State := ⟨[11887,6143,761,563],48,11888⟩
+private def a240 : State := ⟨[24571,761,743,563],46,24572⟩
+private def a241 : State := ⟨[2251,761,743,3],35,2252⟩
+private def a242 : State := ⟨[8191,2251,761,743,3],48,8192⟩
+private def a243 : State := ⟨[131071,8191,2251,761,743,3],65,131072⟩
+private def a244 : State := ⟨[524287,131071,8191,2251,761,743,3],84,524288⟩
+private def a245 : State := ⟨[786431,131071,8191,2251,761,743],83,786432⟩
+private def a246 : State := ⟨[190207,131071,8191,2251,761,3],73,190208⟩
+private def a247 : State := ⟨[524287,190207,131071,8191,2251,761,3],92,524288⟩
+private def a248 : State := ⟨[786431,190207,131071,8191,2251,761],91,786432⟩
+private def a249 : State := ⟨[292223,190207,131071,8191,2251],80,292224⟩
+private def a250 : State := ⟨[584447,190207,131071,8191,2251],81,584448⟩
+private def a251 : State := ⟨[262111,190207,131071,2251,761,3],78,262112⟩
+private def a252 : State := ⟨[1048447,190207,131071,2251,761,3],80,1048448⟩
+private def a253 : State := ⟨[196583,190207,131071,2251,761],76,196584⟩
+private def a254 : State := ⟨[1141241,131071,8191,2251,761],74,1141242⟩
+private def a255 : State := ⟨[292223,131071,8191,2251,743],72,292224⟩
+private def a256 : State := ⟨[584447,131071,8191,2251,743],73,584448⟩
+private def a257 : State := ⟨[262111,131071,2251,761,743,3],70,262112⟩
+private def a258 : State := ⟨[1048447,131071,2251,761,743,3],72,1048448⟩
+private def a259 : State := ⟨[196583,131071,2251,761,743],68,196584⟩
+private def a260 : State := ⟨[524287,8191,2251,761,743,3],67,524288⟩
+private def a261 : State := ⟨[190207,8191,2251,761,3],56,190208⟩
+private def a262 : State := ⟨[71327,8191,2251,761],53,71328⟩
+private def a263 : State := ⟨[292223,8191,2251,743],55,292224⟩
+private def a264 : State := ⟨[584447,8191,2251,743],56,584448⟩
+private def a265 : State := ⟨[72031,8191,761,743,3],53,72032⟩
+private def a266 : State := ⟨[131071,72031,8191,761,743,3],70,131072⟩
+private def a267 : State := ⟨[524287,72031,8191,761,743,3],72,524288⟩
+private def a268 : State := ⟨[786431,72031,8191,761,743],71,786432⟩
+private def a269 : State := ⟨[190207,72031,8191,761,3],61,190208⟩
+private def a270 : State := ⟨[292223,72031,8191,743],60,292224⟩
+private def a271 : State := ⟨[584447,72031,8191,743],61,584448⟩
+private def a272 : State := ⟨[262111,72031,761,743,3],58,262112⟩
+private def a273 : State := ⟨[1048447,72031,761,743,3],60,1048448⟩
+private def a274 : State := ⟨[196583,72031,761,743],56,196584⟩
+private def a275 : State := ⟨[144061,8191,761,743,3],54,144062⟩
+private def a276 : State := ⟨[262111,2251,761,743,3],53,262112⟩
+private def a277 : State := ⟨[196583,2251,761,743],51,196584⟩
+private def a278 : State := ⟨[11887,2251,761,3],39,11888⟩
+private def a279 : State := ⟨[71327,2251,761],40,71328⟩
+private def a280 : State := ⟨[36527,2251,743],39,36528⟩
+private def a281 : State := ⟨[72031,761,743,3],40,72032⟩
+private def a282 : State := ⟨[27011,761,743],37,27012⟩
+private def a283 : State := ⟨[9007,761,743,3],37,9008⟩
+private def a284 : State := ⟨[2971,761,563,3],35,2972⟩
+private def a285 : State := ⟨[8191,2971,761,563,3],48,8192⟩
+private def a286 : State := ⟨[9007,8191,2971,761,3],52,9008⟩
+private def a287 : State := ⟨[131071,9007,8191,2971,761,3],69,131072⟩
+private def a288 : State := ⟨[524287,131071,9007,8191,2971,761,3],88,524288⟩
+private def a289 : State := ⟨[786431,131071,9007,8191,2971,761],87,786432⟩
+private def a290 : State := ⟨[292223,131071,9007,8191,2971],76,292224⟩
+private def a291 : State := ⟨[584447,131071,9007,8191,2971],77,584448⟩
+private def a292 : State := ⟨[380287,131071,9007,8191,761,3],76,380288⟩
+private def a293 : State := ⟨[142607,131071,9007,8191,761],73,142608⟩
+private def a294 : State := ⟨[1140863,131071,9007,8191,761],76,1140864⟩
+private def a295 : State := ⟨[262111,131071,9007,2971,761,3],74,262112⟩
+private def a296 : State := ⟨[1048447,131071,9007,2971,761,3],76,1048448⟩
+private def a297 : State := ⟨[196583,131071,9007,2971,761],72,196584⟩
+private def a298 : State := ⟨[524287,9007,8191,2971,761,3],71,524288⟩
+private def a299 : State := ⟨[292223,9007,8191,2971],59,292224⟩
+private def a300 : State := ⟨[584447,9007,8191,2971],60,584448⟩
+private def a301 : State := ⟨[95071,9007,8191,761,3],57,95072⟩
+private def a302 : State := ⟨[131071,95071,9007,8191,761,3],74,131072⟩
+private def a303 : State := ⟨[524287,95071,9007,8191,761,3],76,524288⟩
+private def a304 : State := ⟨[786431,95071,9007,8191,761],75,786432⟩
+private def a305 : State := ⟨[292223,95071,9007,8191],64,292224⟩
+private def a306 : State := ⟨[584447,95071,9007,8191],65,584448⟩
+private def a307 : State := ⟨[262111,95071,9007,761,3],62,262112⟩
+private def a308 : State := ⟨[1048447,95071,9007,761,3],64,1048448⟩
+private def a309 : State := ⟨[196583,95071,9007,761],60,196584⟩
+private def a310 : State := ⟨[760567,9007,8191,761,3],60,760568⟩
+private def a311 : State := ⟨[1140851,9007,8191,761],59,1140852⟩
+private def a312 : State := ⟨[380287,9007,8191,761,3],59,380288⟩
+private def a313 : State := ⟨[142607,9007,8191,761],56,142608⟩
+private def a314 : State := ⟨[262111,9007,2971,761,3],57,262112⟩
+private def a315 : State := ⟨[196583,9007,2971,761],55,196584⟩
+private def a316 : State := ⟨[36527,8191,2971,563],52,36528⟩
+private def a317 : State := ⟨[23767,8191,761,563,3],51,23768⟩
+private def a318 : State := ⟨[95071,8191,761,563,3],53,95072⟩
+private def a319 : State := ⟨[16381,2971,761,563,3],49,16382⟩
+private def a320 : State := ⟨[6143,2971,761,563],46,6144⟩
+private def a321 : State := ⟨[9007,2971,761,3],39,9008⟩
+private def a322 : State := ⟨[36527,2971,563],39,36528⟩
+private def a323 : State := ⟨[23767,761,563,3],38,23768⟩
+private def a324 : State := ⟨[11887,761,563,3],37,11888⟩
+private def a325 : State := ⟨[4457,761,563],34,4458⟩
+private def a326 : State := ⟨[8191,4457,761,563],47,8192⟩
+private def a327 : State := ⟨[9007,8191,4457,761],51,9008⟩
+private def a328 : State := ⟨[17827,9007,8191,761],53,17828⟩
+private def a329 : State := ⟨[16381,9007,4457,761],52,16382⟩
+private def a330 : State := ⟨[18013,8191,4457,761],52,18014⟩
+private def a331 : State := ⟨[17827,8191,761,563],49,17828⟩
+private def a332 : State := ⟨[16381,4457,761,563],48,16382⟩
+private def a333 : State := ⟨[9007,4457,761],38,9008⟩
+private def a334 : State := ⟨[17827,761,563],36,17828⟩
+private def a335 : State := ⟨[1523,743,563,3],34,1524⟩
+private def a336 : State := ⟨[8191,1523,743,563,3],47,8192⟩
+private def a337 : State := ⟨[6143,1523,743,563],45,6144⟩
+private def a338 : State := ⟨[2251,1523,743,3],36,2252⟩
+private def a339 : State := ⟨[8191,2251,1523,743,3],49,8192⟩
+private def a340 : State := ⟨[6143,2251,1523,743],47,6144⟩
+private def a341 : State := ⟨[2971,2251,1523,3],38,2972⟩
+private def a342 : State := ⟨[8191,2971,2251,1523,3],51,8192⟩
+private def a343 : State := ⟨[6143,2971,2251,1523],49,6144⟩
+private def a344 : State := ⟨[6091,2971,2251,3],40,6092⟩
+private def a345 : State := ⟨[8191,6091,2971,2251,3],53,8192⟩
+private def a346 : State := ⟨[6143,6091,2971,2251],51,6144⟩
+private def a347 : State := ⟨[8191,6143,6091,2971,2251],64,8192⟩
+private def a348 : State := ⟨[131071,8191,6143,6091,2971,2251],81,131072⟩
+private def a349 : State := ⟨[524287,131071,8191,6143,6091,2971,2251],100,524288⟩
+private def a350 : State := ⟨[380287,131071,8191,6143,6091,2251],88,380288⟩
+private def a351 : State := ⟨[194911,131071,8191,6143,2971,2251],86,194912⟩
+private def a352 : State := ⟨[524287,194911,131071,8191,6143,2971,2251],105,524288⟩
+private def a353 : State := ⟨[380287,194911,131071,8191,6143,2251],93,380288⟩
+private def a354 : State := ⟨[1572607,194911,131071,8191,2971,2251],94,1572608⟩
+private def a355 : State := ⟨[1048447,194911,131071,6143,2971,2251],93,1048448⟩
+private def a356 : State := ⟨[4194271,194911,8191,6143,2971,2251],91,4194272⟩
+private def a357 : State := ⟨[1572607,131071,8191,6091,2971,2251],89,1572608⟩
+private def a358 : State := ⟨[262111,131071,6143,6091,2971,2251],86,262112⟩
+private def a359 : State := ⟨[524287,262111,131071,6143,6091,2971,2251],105,524288⟩
+private def a360 : State := ⟨[380287,262111,131071,6143,6091,2251],93,380288⟩
+private def a361 : State := ⟨[1572607,262111,131071,6091,2971,2251],94,1572608⟩
+private def a362 : State := ⟨[524221,131071,6143,6091,2971,2251],87,524222⟩
+private def a363 : State := ⟨[1048447,131071,6143,6091,2971,2251],88,1048448⟩
+private def a364 : State := ⟨[524287,8191,6143,6091,2971,2251],83,524288⟩
+private def a365 : State := ⟨[72031,8191,6143,6091,2971],69,72032⟩
+private def a366 : State := ⟨[95071,8191,6143,6091,2251],69,95072⟩
+private def a367 : State := ⟨[380287,8191,6143,6091,2251],71,380288⟩
+private def a368 : State := ⟨[194911,8191,6143,2971,2251],69,194912⟩
+private def a369 : State := ⟨[262111,6143,6091,2971,2251],69,262112⟩
+private def a370 : State := ⟨[72031,6143,6091,2971],56,72032⟩
+private def a371 : State := ⟨[23767,6143,6091,2251],54,23768⟩
+private def a372 : State := ⟨[24571,6091,2971,2251],53,24572⟩
+private def a373 : State := ⟨[27011,6091,2971],42,27012⟩
+private def a374 : State := ⟨[23767,6091,2251,3],43,23768⟩
+private def a375 : State := ⟨[9137,2971,2251],39,9138⟩
+private def a376 : State := ⟨[23767,2251,1523,3],41,23768⟩
+private def a377 : State := ⟨[11887,2251,1523,3],40,11888⟩
+private def a378 : State := ⟨[4457,2251,1523],37,4458⟩
+private def a379 : State := ⟨[6091,2251,743,3],38,6092⟩
+private def a380 : State := ⟨[9137,2251,743],37,9138⟩
+private def a381 : State := ⟨[9007,1523,743,3],38,9008⟩
+private def a382 : State := ⟨[2971,1523,563,3],36,2972⟩
+private def a383 : State := ⟨[4457,1523,563],35,4458⟩
+private def a384 : State := ⟨[6091,743,563,3],36,6092⟩
+private def a385 : State := ⟨[9137,743,563],35,9138⟩
+private def a386 : State := ⟨[1151,743,563,127],39,1152⟩
+private def a387 : State := ⟨[8191,1151,743,563,127],52,8192⟩
+private def a388 : State := ⟨[2251,1151,743,127],41,2252⟩
+private def a389 : State := ⟨[8191,2251,1151,743,127],54,8192⟩
+private def a390 : State := ⟨[2971,2251,1151,127],43,2972⟩
+private def a391 : State := ⟨[11887,2251,1151,127],45,11888⟩
+private def a392 : State := ⟨[4603,2251,743,127],43,4604⟩
+private def a393 : State := ⟨[9007,1151,743,127],43,9008⟩
+private def a394 : State := ⟨[2971,1151,563,127],41,2972⟩
+private def a395 : State := ⟨[4603,743,563,127],41,4604⟩
+private def a396 : State := ⟨[2251,743,3,3,127],34,2252⟩
+private def a397 : State := ⟨[2971,563,3,3,127],34,2972⟩
+private def a398 : State := ⟨[4457,563,3,127],33,4458⟩
+private def a399 : State := ⟨[1487,563,3,3,127],33,1488⟩
+private def a400 : State := ⟨[1151,563,3,31,127],36,1152⟩
+private def a401 : State := ⟨[4463,563,3,127],33,4464⟩
+private def a402 : State := ⟨[863,563,31,127],34,864⟩
+private def a403 : State := ⟨[3347,563,127],31,3348⟩
+private def a404 : State := ⟨[2251,3,3,3,31,127],31,2252⟩
+private def a405 : State := ⟨[743,3,3,3,47,127],30,744⟩
+private def a406 : State := ⟨[751,743,3,3,3,127],34,752⟩
+private def a407 : State := ⟨[6143,751,743,3,3,127],45,6144⟩
+private def a408 : State := ⟨[761,751,743,3,3],35,762⟩
+private def a409 : State := ⟨[1523,751,743,3,3],36,1524⟩
+private def a410 : State := ⟨[1151,751,743,3,127],41,1152⟩
+private def a411 : State := ⟨[8191,1151,751,743,3,127],54,8192⟩
+private def a412 : State := ⟨[6143,1151,751,743,127],52,6144⟩
+private def a413 : State := ⟨[1523,1151,751,743],43,1524⟩
+private def a414 : State := ⟨[8191,1523,1151,751,743],56,8192⟩
+private def a415 : State := ⟨[2971,1523,1151,751],45,2972⟩
+private def a416 : State := ⟨[8191,2971,1523,1151,751],58,8192⟩
+private def a417 : State := ⟨[6007,2971,1523,1151],48,6008⟩
+private def a418 : State := ⟨[4603,2971,1523,751],47,4604⟩
+private def a419 : State := ⟨[6091,2971,1151,751],47,6092⟩
+private def a420 : State := ⟨[23767,1523,1151,751],48,23768⟩
+private def a421 : State := ⟨[11887,1523,1151,751],47,11888⟩
+private def a422 : State := ⟨[6007,1523,1151,743],46,6008⟩
+private def a423 : State := ⟨[4603,1523,751,743],45,4604⟩
+private def a424 : State := ⟨[6091,1151,751,743],45,6092⟩
+private def a425 : State := ⟨[2971,1151,751,3,127],43,2972⟩
+private def a426 : State := ⟨[4457,1151,751,127],42,4458⟩
+private def a427 : State := ⟨[6007,1151,743,3,127],44,6008⟩
+private def a428 : State := ⟨[9011,1151,743,127],43,9012⟩
+private def a429 : State := ⟨[4603,751,743,3,127],43,4604⟩
+private def a430 : State := ⟨[863,751,743,127],39,864⟩
+private def a431 : State := ⟨[2971,751,3,3,3,127],36,2972⟩
+private def a432 : State := ⟨[4457,751,3,3,127],35,4458⟩
+private def a433 : State := ⟨[6007,743,3,3,3,127],37,6008⟩
+private def a434 : State := ⟨[761,743,3,3,47],31,762⟩
+private def a435 : State := ⟨[1523,743,3,3,47],32,1524⟩
+private def a436 : State := ⟨[1151,743,3,47,127],37,1152⟩
+private def a437 : State := ⟨[863,743,47,127],35,864⟩
+private def a438 : State := ⟨[2971,3,3,3,47,127],32,2972⟩
+private def a439 : State := ⟨[1487,3,3,3,47,127],31,1488⟩
+private def a440 : State := ⟨[1151,3,3,31,47,127],34,1152⟩
+private def a441 : State := ⟨[557,3,3,47,127],28,558⟩
+private def a442 : State := ⟨[751,557,3,3,127],32,752⟩
+private def a443 : State := ⟨[761,557,3,47],29,762⟩
+private def a444 : State := ⟨[1523,557,3,47],30,1524⟩
+private def a445 : State := ⟨[563,557,3,127],30,564⟩
+private def a446 : State := ⟨[1151,557,47,127],35,1152⟩
+private def a447 : State := ⟨[431,3,31,47,127],31,432⟩
+private def a448 : State := ⟨[751,431,3,31,127],35,752⟩
+private def a449 : State := ⟨[8191,751,431,3,31,127],48,8192⟩
+private def a450 : State := ⟨[991,751,431,3,127],40,992⟩
+private def a451 : State := ⟨[8191,991,751,431,3,127],53,8192⟩
+private def a452 : State := ⟨[6143,991,751,431,127],51,6144⟩
+private def a453 : State := ⟨[8191,6143,991,751,431,127],64,8192⟩
+private def a454 : State := ⟨[131071,8191,6143,991,751,431,127],81,131072⟩
+private def a455 : State := ⟨[27583,8191,6143,991,751,127],70,27584⟩
+private def a456 : State := ⟨[190753,8191,6143,991,431],65,190754⟩
+private def a457 : State := ⟨[24571,8191,991,751,431,127],66,24572⟩
+private def a458 : State := ⟨[131071,24571,8191,991,751,431,127],83,131072⟩
+private def a459 : State := ⟨[27583,24571,8191,991,751,127],72,27584⟩
+private def a460 : State := ⟨[524287,27583,24571,8191,991,751,127],91,524288⟩
+private def a461 : State := ⟨[2029567,27583,24571,8191,751,127],83,2029568⟩
+private def a462 : State := ⟨[1488481,27583,24571,8191,127],73,1488482⟩
+private def a463 : State := ⟨[1048447,27583,24571,991,751,127],79,1048448⟩
+private def a464 : State := ⟨[786271,27583,8191,991,751,127],77,786272⟩
+private def a465 : State := ⟨[3530623,24571,8191,991,751,127],79,3530624⟩
+private def a466 : State := ⟨[218947,24571,8191,991,751],68,218948⟩
+private def a467 : State := ⟨[190753,24571,8191,991,431],67,190754⟩
+private def a468 : State := ⟨[262111,24571,991,751,431,127],71,262112⟩
+private def a469 : State := ⟨[16381,6143,991,751,431,127],65,16382⟩
+private def a470 : State := ⟨[27583,6143,991,751,127],57,27584⟩
+private def a471 : State := ⟨[7927,6143,751,431,127],54,7928⟩
+private def a472 : State := ⟨[24571,991,751,431,127],53,24572⟩
+private def a473 : State := ⟨[27583,991,751,3,127],46,27584⟩
+private def a474 : State := ⟨[5171,991,751,127],42,5172⟩
+private def a475 : State := ⟨[10343,991,751,127],43,10344⟩
+private def a476 : State := ⟨[6007,991,431,3,127],43,6008⟩
+private def a477 : State := ⟨[8191,6007,991,431,3,127],56,8192⟩
+private def a478 : State := ⟨[131071,8191,6007,991,431,3,127],73,131072⟩
+private def a479 : State := ⟨[48767,8191,6007,991,431],63,48768⟩
+private def a480 : State := ⟨[195071,8191,6007,991,431],65,195072⟩
+private def a481 : State := ⟨[27583,8191,6007,991,3,127],62,27584⟩
+private def a482 : State := ⟨[190271,8191,6007,431,127],62,190272⟩
+private def a483 : State := ⟨[144167,8191,991,431,127],59,144168⟩
+private def a484 : State := ⟨[16381,6007,991,431,3,127],57,16382⟩
+private def a485 : State := ⟨[131071,16381,6007,991,431,3,127],74,131072⟩
+private def a486 : State := ⟨[524287,131071,16381,6007,991,431,3,127],93,524288⟩
+private def a487 : State := ⟨[786431,131071,16381,6007,991,431,127],92,786432⟩
+private def a488 : State := ⟨[195071,131071,16381,6007,991,431],83,195072⟩
+private def a489 : State := ⟨[780287,131071,16381,6007,991,431],85,780288⟩
+private def a490 : State := ⟨[218947,131071,16381,6007,991,3],76,218948⟩
+private def a491 : State := ⟨[524287,218947,131071,16381,6007,991,3],95,524288⟩
+private def a492 : State := ⟨[786431,524287,218947,131071,16381,6007,991],113,786432⟩
+private def a493 : State := ⟨[2029567,524287,218947,131071,16381,6007,3],106,2029568⟩
+private def a494 : State := ⟨[761087,524287,218947,131071,16381,6007],103,761088⟩
+private def a495 : State := ⟨[1153343,524287,218947,131071,16381,991],101,1153344⟩
+private def a496 : State := ⟨[4194271,524287,218947,16381,6007,991,3],100,4194272⟩
+private def a497 : State := ⟨[7006303,524287,131071,16381,6007,991,3],100,7006304⟩
+private def a498 : State := ⟨[1048573,218947,131071,16381,6007,991,3],96,1048574⟩
+private def a499 : State := ⟨[3145721,218947,131071,16381,6007,991],96,3145722⟩
+private def a500 : State := ⟨[786431,218947,131071,16381,6007,991],94,786432⟩
+private def a501 : State := ⟨[2029567,218947,131071,16381,6007,3],87,2029568⟩
+private def a502 : State := ⟨[761087,218947,131071,16381,6007],84,761088⟩
+private def a503 : State := ⟨[576671,218947,131071,16381,991],81,576672⟩
+private def a504 : State := ⟨[1153343,218947,131071,16381,991],82,1153344⟩
+private def a505 : State := ⟨[393143,218947,131071,6007,991],79,393144⟩
+private def a506 : State := ⟨[4194271,218947,16381,6007,991,3],81,4194272⟩
+private def a507 : State := ⟨[328421,131071,16381,6007,991],75,328422⟩
+private def a508 : State := ⟨[2029567,131071,16381,6007,431,3,127],85,2029568⟩
+private def a509 : State := ⟨[190271,131071,16381,6007,431,127],80,190272⟩
+private def a510 : State := ⟨[761087,131071,16381,6007,431,127],82,761088⟩
+private def a511 : State := ⟨[144167,131071,16381,991,431,127],77,144168⟩
+private def a512 : State := ⟨[576671,131071,16381,991,431,127],79,576672⟩
+private def a513 : State := ⟨[1153343,131071,16381,991,431,127],80,1153344⟩
+private def a514 : State := ⟨[393143,131071,6007,991,431,127],77,393144⟩
+private def a515 : State := ⟨[524287,16381,6007,991,431,3,127],76,524288⟩
+private def a516 : State := ⟨[786431,16381,6007,991,431,127],75,786432⟩
+private def a517 : State := ⟨[195071,16381,6007,991,431],66,195072⟩
+private def a518 : State := ⟨[780287,16381,6007,991,431],68,780288⟩
+private def a519 : State := ⟨[218947,16381,6007,991,3],59,218948⟩
+private def a520 : State := ⟨[328421,16381,6007,991],58,328422⟩
+private def a521 : State := ⟨[190271,16381,6007,431,127],63,190272⟩
+private def a522 : State := ⟨[761087,16381,6007,431,127],65,761088⟩
+private def a523 : State := ⟨[144167,16381,991,431,127],60,144168⟩
+private def a524 : State := ⟨[576671,16381,991,431,127],62,576672⟩
+private def a525 : State := ⟨[393143,6007,991,431,127],60,393144⟩
+private def a526 : State := ⟨[196583,6007,991,431,127],59,196584⟩
+private def a527 : State := ⟨[6143,6007,991,431,127],54,6144⟩
+private def a528 : State := ⟨[48767,6007,991,431],50,48768⟩
+private def a529 : State := ⟨[27583,6007,991,3,127],49,27584⟩
+private def a530 : State := ⟨[10343,6007,991,127],46,10344⟩
+private def a531 : State := ⟨[7927,6007,431,3,127],46,7928⟩
+private def a532 : State := ⟨[9011,991,431,127],42,9012⟩
+private def a533 : State := ⟨[7927,751,431,3,127],43,7928⟩
+private def a534 : State := ⟨[8191,7927,751,431,3,127],56,8192⟩
+private def a535 : State := ⟨[131071,8191,7927,751,431,3,127],73,131072⟩
+private def a536 : State := ⟨[48767,8191,7927,751,431],63,48768⟩
+private def a537 : State := ⟨[27583,8191,7927,751,3,127],62,27584⟩
+private def a538 : State := ⟨[10343,8191,7927,751,127],59,10344⟩
+private def a539 : State := ⟨[9011,8191,7927,431,127],58,9012⟩
+private def a540 : State := ⟨[16381,7927,751,431,3,127],57,16382⟩
+private def a541 : State := ⟨[131071,16381,7927,751,431,3,127],74,131072⟩
+private def a542 : State := ⟨[48767,16381,7927,751,431],64,48768⟩
+private def a543 : State := ⟨[195071,16381,7927,751,431],66,195072⟩
+private def a544 : State := ⟨[27583,16381,7927,751,3,127],63,27584⟩
+private def a545 : State := ⟨[131071,27583,16381,7927,751,3,127],80,131072⟩
+private def a546 : State := ⟨[524287,131071,27583,16381,7927,751,3,127],99,524288⟩
+private def a547 : State := ⟨[786431,131071,27583,16381,7927,751,127],98,786432⟩
+private def a548 : State := ⟨[195071,131071,27583,16381,7927,751],89,195072⟩
+private def a549 : State := ⟨[780287,131071,27583,16381,7927,751],91,780288⟩
+private def a550 : State := ⟨[190753,131071,27583,16381,7927,3],81,190754⟩
+private def a551 : State := ⟨[288383,131071,27583,16381,7927,127],87,288384⟩
+private def a552 : State := ⟨[1144523,131071,27583,16381,7927],82,1144524⟩
+private def a553 : State := ⟨[393143,131071,27583,7927,751,127],83,393144⟩
+private def a554 : State := ⟨[220663,131071,16381,7927,751,3,127],83,220664⟩
+private def a555 : State := ⟨[524287,27583,16381,7927,751,3,127],82,524288⟩
+private def a556 : State := ⟨[786431,27583,16381,7927,751,127],81,786432⟩
+private def a557 : State := ⟨[195071,27583,16381,7927,751],72,195072⟩
+private def a558 : State := ⟨[780287,27583,16381,7927,751],74,780288⟩
+private def a559 : State := ⟨[190753,27583,16381,7927,3],64,190754⟩
+private def a560 : State := ⟨[288383,27583,16381,7927,127],70,288384⟩
+private def a561 : State := ⟨[393143,27583,7927,751,127],66,393144⟩
+private def a562 : State := ⟨[220663,16381,7927,751,3,127],66,220664⟩
+private def a563 : State := ⟨[218947,16381,7927,751,3],59,218948⟩
+private def a564 : State := ⟨[190753,16381,7927,431,3],58,190754⟩
+private def a565 : State := ⟨[48767,7927,751,431],50,48768⟩
+private def a566 : State := ⟨[27583,7927,751,3,127],49,27584⟩
+private def a567 : State := ⟨[10343,7927,751,127],46,10344⟩
+private def a568 : State := ⟨[9011,7927,431,127],45,9012⟩
+private def a569 : State := ⟨[3967,751,431,3,127],42,3968⟩
+private def a570 : State := ⟨[7873,751,431,3],36,7874⟩
+private def a571 : State := ⟨[6143,751,431,31,127],46,6144⟩
+private def a572 : State := ⟨[761,751,431,31],36,762⟩
+private def a573 : State := ⟨[1523,751,431,31],37,1524⟩
+private def a574 : State := ⟨[8191,1523,751,431,31],50,8192⟩
+private def a575 : State := ⟨[3967,1523,751,431],44,3968⟩
+private def a576 : State := ⟨[8191,3967,1523,751,431],57,8192⟩
+private def a577 : State := ⟨[6007,3967,1523,431],47,6008⟩
+private def a578 : State := ⟨[8191,6007,3967,1523,431],60,8192⟩
+private def a579 : State := ⟨[27583,6007,3967,1523],53,27584⟩
+private def a580 : State := ⟨[6091,6007,3967,431],49,6092⟩
+private def a581 : State := ⟨[8191,6091,6007,3967,431],62,8192⟩
+private def a582 : State := ⟨[131071,8191,6091,6007,3967,431],79,131072⟩
+private def a583 : State := ⟨[524287,8191,6091,6007,3967,431],81,524288⟩
+private def a584 : State := ⟨[126943,8191,6091,6007,431],67,126944⟩
+private def a585 : State := ⟨[194911,8191,6007,3967,431],67,194912⟩
+private def a586 : State := ⟨[262111,6091,6007,3967,431],67,262112⟩
+private def a587 : State := ⟨[1048447,6091,6007,3967,431],69,1048448⟩
+private def a588 : State := ⟨[27583,6091,6007,3967],55,27584⟩
+private def a589 : State := ⟨[7933,6091,6007,431],50,7934⟩
+private def a590 : State := ⟨[7933,6007,1523,431],48,7934⟩
+private def a591 : State := ⟨[8191,7933,6007,1523,431],61,8192⟩
+private def a592 : State := ⟨[131071,8191,7933,6007,1523,431],78,131072⟩
+private def a593 : State := ⟨[27583,8191,7933,6007,1523],67,27584⟩
+private def a594 : State := ⟨[63463,8191,6007,1523,431],64,63464⟩
+private def a595 : State := ⟨[262111,7933,6007,1523,431],66,262112⟩
+private def a596 : State := ⟨[27583,7933,6007,1523],54,27584⟩
+private def a597 : State := ⟨[63463,6007,1523,431],51,63464⟩
+private def a598 : State := ⟨[6091,3967,751,431],46,6092⟩
+private def a599 : State := ⟨[8191,6091,3967,751,431],59,8192⟩
+private def a600 : State := ⟨[27583,6091,3967,751],52,27584⟩
+private def a601 : State := ⟨[7933,6091,751,431],47,7934⟩
+private def a602 : State := ⟨[8191,7933,6091,751,431],60,8192⟩
+private def a603 : State := ⟨[131071,8191,7933,6091,751,431],77,131072⟩
+private def a604 : State := ⟨[27583,8191,7933,6091,751],66,27584⟩
+private def a605 : State := ⟨[131071,27583,8191,7933,6091,751],83,131072⟩
+private def a606 : State := ⟨[524287,131071,27583,8191,7933,6091,751],102,524288⟩
+private def a607 : State := ⟨[194911,131071,27583,8191,7933,751],88,194912⟩
+private def a608 : State := ⟨[524287,194911,131071,27583,8191,7933,751],107,524288⟩
+private def a609 : State := ⟨[6152191,524287,194911,131071,27583,8191,7933],120,6152192⟩
+private def a610 : State := ⟨[1015423,524287,194911,131071,27583,8191,751],114,1015424⟩
+private def a611 : State := ⟨[1048447,524287,194911,131071,27583,7933,751],114,1048448⟩
+private def a612 : State := ⟨[6152191,1048447,524287,194911,131071,27583,7933],127,6152192⟩
+private def a613 : State := ⟨[3530623,1048447,524287,194911,131071,7933,751],121,3530624⟩
+private def a614 : State := ⟨[4194271,1048447,524287,194911,27583,7933,751],119,4194272⟩
+private def a615 : State := ⟨[1048573,1048447,194911,131071,27583,7933,751],115,1048574⟩
+private def a616 : State := ⟨[16777183,1048447,194911,131071,27583,7933,751],119,16777184⟩
+private def a617 : State := ⟨[2096893,524287,194911,131071,27583,7933,751],115,2096894⟩
+private def a618 : State := ⟨[3530623,524287,194911,131071,8191,7933,751],114,3530624⟩
+private def a619 : State := ⟨[4194271,524287,194911,27583,8191,7933,751],112,4194272⟩
+private def a620 : State := ⟨[1048573,194911,131071,27583,8191,7933,751],108,1048574⟩
+private def a621 : State := ⟨[1015423,194911,131071,27583,8191,751],95,1015424⟩
+private def a622 : State := ⟨[262111,194911,131071,27583,7933,751],93,262112⟩
+private def a623 : State := ⟨[1048447,194911,131071,27583,7933,751],95,1048448⟩
+private def a624 : State := ⟨[3530623,194911,131071,8191,7933,751],95,3530624⟩
+private def a625 : State := ⟨[1015423,131071,27583,8191,6091,751],90,1015424⟩
+private def a626 : State := ⟨[262111,131071,27583,7933,6091,751],88,262112⟩
+private def a627 : State := ⟨[524287,262111,131071,27583,7933,6091,751],107,524288⟩
+private def a628 : State := ⟨[1015423,262111,131071,27583,6091,751],95,1015424⟩
+private def a629 : State := ⟨[524221,131071,27583,7933,6091,751],89,524222⟩
+private def a630 : State := ⟨[1048447,131071,27583,7933,6091,751],90,1048448⟩
+private def a631 : State := ⟨[220663,131071,8191,7933,6091,751],86,220664⟩
+private def a632 : State := ⟨[524287,220663,131071,8191,7933,6091,751],105,524288⟩
+private def a633 : State := ⟨[1015423,220663,131071,8191,6091,751],93,1015424⟩
+private def a634 : State := ⟨[262111,220663,131071,7933,6091,751],91,262112⟩
+private def a635 : State := ⟨[1048447,220663,131071,7933,6091,751],93,1048448⟩
+private def a636 : State := ⟨[524287,27583,8191,7933,6091,751],85,524288⟩
+private def a637 : State := ⟨[194911,27583,8191,7933,751],71,194912⟩
+private def a638 : State := ⟨[63463,27583,8191,6091,751],69,63464⟩
+private def a639 : State := ⟨[262111,27583,7933,6091,751],71,262112⟩
+private def a640 : State := ⟨[220663,8191,7933,6091,751],69,220664⟩
+private def a641 : State := ⟨[194911,8191,7933,751,431],65,194912⟩
+private def a642 : State := ⟨[63463,8191,6091,751,431],63,63464⟩
+private def a643 : State := ⟨[262111,7933,6091,751,431],65,262112⟩
+private def a644 : State := ⟨[27583,7933,6091,751],53,27584⟩
+private def a645 : State := ⟨[63463,6091,751,431],50,63464⟩
+private def a646 : State := ⟨[7933,1523,751,431],45,7934⟩
+private def a647 : State := ⟨[1723,1523,751,31],39,1724⟩
+private def a648 : State := ⟨[8191,1723,1523,751,31],52,8192⟩
+private def a649 : State := ⟨[131071,8191,1723,1523,751,31],69,131072⟩
+private def a650 : State := ⟨[524287,131071,8191,1723,1523,751,31],88,524288⟩
+private def a651 : State := ⟨[253951,131071,8191,1723,1523,751],82,253952⟩
+private def a652 : State := ⟨[524287,253951,131071,8191,1723,1523,751],101,524288⟩
+private def a653 : State := ⟨[6152191,524287,253951,131071,8191,1723,1523],114,6152192⟩
+private def a654 : State := ⟨[1048447,524287,253951,131071,1723,1523,751],108,1048448⟩
+private def a655 : State := ⟨[6152191,1048447,524287,253951,131071,1723,1523],121,6152192⟩
+private def a656 : State := ⟨[24952831,1048447,524287,253951,131071,1723,751],122,24952832⟩
+private def a657 : State := ⟨[4194271,1048447,524287,253951,1723,1523,751],113,4194272⟩
+private def a658 : State := ⟨[8126431,1048447,524287,131071,1723,1523,751],113,8126432⟩
+private def a659 : State := ⟨[32505727,1048447,524287,131071,1723,1523,751],115,32505728⟩
+private def a660 : State := ⟨[16777183,1048447,253951,131071,1723,1523,751],113,16777184⟩
+private def a661 : State := ⟨[4194271,524287,253951,8191,1723,1523,751],106,4194272⟩
+private def a662 : State := ⟨[8126431,524287,131071,8191,1723,1523,751],106,8126432⟩
+private def a663 : State := ⟨[1048573,253951,131071,8191,1723,1523,751],102,1048574⟩
+private def a664 : State := ⟨[6152191,1048573,253951,131071,8191,1723,1523],115,6152192⟩
+private def a665 : State := ⟨[24952831,1048573,253951,131071,8191,1723,751],116,24952832⟩
+private def a666 : State := ⟨[4194271,1048573,253951,8191,1723,1523,751],107,4194272⟩
+private def a667 : State := ⟨[8126431,1048573,131071,8191,1723,1523,751],107,8126432⟩
+private def a668 : State := ⟨[32505727,1048573,131071,8191,1723,1523,751],109,32505728⟩
+private def a669 : State := ⟨[1048447,253951,131071,1723,1523,751],89,1048448⟩
+private def a670 : State := ⟨[4194271,253951,8191,1723,1523,751],87,4194272⟩
+private def a671 : State := ⟨[507901,131071,8191,1723,1523,751],83,507902⟩
+private def a672 : State := ⟨[186247,131071,8191,1723,1523],72,186248⟩
+private def a673 : State := ⟨[220543,131071,8191,1523,751,31],76,220544⟩
+private def a674 : State := ⟨[262111,131071,1723,1523,751,31],74,262112⟩
+private def a675 : State := ⟨[1048447,131071,1723,1523,751,31],76,1048448⟩
+private def a676 : State := ⟨[524287,8191,1723,1523,751,31],71,524288⟩
+private def a677 : State := ⟨[253951,8191,1723,1523,751],65,253952⟩
+private def a678 : State := ⟨[186247,8191,1723,1523],55,186248⟩
+private def a679 : State := ⟨[220543,8191,1523,751,31],59,220544⟩
+private def a680 : State := ⟨[262111,1723,1523,751,31],57,262112⟩
+private def a681 : State := ⟨[63487,1723,1523,751],50,63488⟩
+private def a682 : State := ⟨[6007,1523,431,31],40,6008⟩
+private def a683 : State := ⟨[6091,751,431,31],39,6092⟩
+private def a684 : State := ⟨[1487,751,431,127],39,1488⟩
+private def a685 : State := ⟨[1723,751,3,31,127],37,1724⟩
+private def a686 : State := ⟨[8191,1723,751,3,31,127],50,8192⟩
+private def a687 : State := ⟨[3967,1723,751,3,127],44,3968⟩
+private def a688 : State := ⟨[8191,3967,1723,751,3,127],57,8192⟩
+private def a689 : State := ⟨[6143,3967,1723,751,127],55,6144⟩
+private def a690 : State := ⟨[6007,3967,1723,3,127],47,6008⟩
+private def a691 : State := ⟨[8191,6007,3967,1723,3,127],60,8192⟩
+private def a692 : State := ⟨[6143,6007,3967,1723,127],58,6144⟩
+private def a693 : State := ⟨[10337,6007,3967,127],48,10338⟩
+private def a694 : State := ⟨[7933,6007,1723,3,127],48,7934⟩
+private def a695 : State := ⟨[23801,6007,1723,127],48,23802⟩
+private def a696 : State := ⟨[9011,3967,1723,127],46,9012⟩
+private def a697 : State := ⟨[10337,3967,751,127],45,10338⟩
+private def a698 : State := ⟨[7933,1723,751,3,127],45,7934⟩
+private def a699 : State := ⟨[23801,1723,751,127],45,23802⟩
+private def a700 : State := ⟨[7873,1723,751,3],38,7874⟩
+private def a701 : State := ⟨[6143,1723,751,31,127],48,6144⟩
+private def a702 : State := ⟨[11903,1723,751,127],44,11904⟩
+private def a703 : State := ⟨[6007,1723,3,31,127],40,6008⟩
+private def a704 : State := ⟨[9011,1723,31,127],39,9012⟩
+private def a705 : State := ⟨[10337,751,31,127],38,10338⟩
+private def a706 : State := ⟨[5171,751,31,127],37,5172⟩
+private def a707 : State := ⟨[6007,431,3,31,127],38,6008⟩
+private def a708 : State := ⟨[9011,431,31,127],37,9012⟩
+private def a709 : State := ⟨[991,431,3,47,127],36,992⟩
+private def a710 : State := ⟨[3967,431,3,47,127],38,3968⟩
+private def a711 : State := ⟨[761,431,31,47],32,762⟩
+private def a712 : State := ⟨[1523,431,31,47],33,1524⟩
+private def a713 : State := ⟨[563,431,31,127],33,564⟩
+private def a714 : State := ⟨[8191,563,431,31,127],46,8192⟩
+private def a715 : State := ⟨[3967,563,431,127],40,3968⟩
+private def a716 : State := ⟨[7873,563,431],34,7874⟩
+private def a717 : State := ⟨[1723,563,31,127],35,1724⟩
+private def a718 : State := ⟨[2251,431,31,127],35,2252⟩
+private def a719 : State := ⟨[9007,431,31,127],37,9008⟩
+private def a720 : State := ⟨[743,431,47,127],34,744⟩
+private def a721 : State := ⟨[1487,431,47,127],35,1488⟩
+private def a722 : State := ⟨[1723,3,31,47,127],33,1724⟩
+private def a723 : State := ⟨[5171,31,47,127],33,5172⟩
+private def a724 : State := ⟨[863,3,31,47,127],32,864⟩
+private def a725 : State := ⟨[3347,3,47,127],29,3348⟩
+private def a726 : State := ⟨[647,31,47,127],30,648⟩
+private def a727 : State := ⟨[2591,31,47,127],32,2592⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga0 : Every [a2,a3] := block [7,0,6,0,0,0,0,8,0,0,10,0,0,7,0,0,0,5,0,0,0,0,0,0,9,0,0,7,0,0,0,5,0,5,0,0,0,4,0,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga0
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga1 : Every [a6,a7] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga2 : Every [a9,a10] := block [5,0,0,3,0,5,0,4,5,0,0,4,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga3 : Every [a12] := block [4,0,3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga4 : Every [a15] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga5 : Every [a18,a19,a20,a21] := block [4,0,5,0,0,0,4,0,6,0,3,2,0,4,0,0,4,5,0,0,0,3,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga6 : Every [a23,a24,a25,a26] := block [0,6,3,3,0,4,0,0,0,3,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga7 : Every [a27] := block [10,3,0,0,3,0,5,2,2,2,3,0,0,0,8,5,0,4,4,0,0,0,0,9,7,4,0,0,0,0,0,4,0,0,0,0,0,0,0,7,4,0,0,3,3,0,4,3,0,0,2,4,0,0,5,3,0,0,3,2,3,0,5,0,7,6,4,0,0,0,4,0,2,0,0,0,0,5,0,5,3,0,0,3,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha22 : Safe a22 := split a22 (join ga6 ga7) (by decide +kernel)
+#print axioms ha22
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga8 : Every [a28] := block [0] _ (by decide +kernel)
+#print axioms ga8
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha17 : Safe a17 := split a17 (join ga5 (join (singleton ha22) ga8)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga9 : Every [a29,a30,a31,a32,a33,a34] := block [8,0,0,0,0,7,0,0,0,0,0,0,0,0,8,8,0,0,0,0,7,0,4,4,0,0,0,0,0,7,4,0,0,6,0,3,0,0,0,2,0,0,6,0,3,0,0,0,0,0,0,0,8,7,4,0,0,4,0,0,4,0,0,0,6,0,5,2,0,0,0,0,0,0,0,0,6,0,3,3,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha16 : Safe a16 := split a16 (join (singleton ha17) ga9) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga10 : Every [a35] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha14 : Safe a14 := split a14 (join ga4 (join (singleton ha16) ga10)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga11 : Every [a36,a37] := block [4,0,6,6,0,0,5,4,0,0,0,4,0,0,4,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha13 : Safe a13 := split a13 (join (singleton ha14) ga11) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga12 : Every [a38,a39] := block [0,4,6,0,0,0,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha11 : Safe a11 := split a11 (join ga3 (join (singleton ha13) ga12)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga13 : Every [a40,a41,a42] := block [0,5,5,0,0,3,0,0,0,9,6,4,0,0,0,0,5,0,0,0,3,0,4,0,0,0,0,6,9,9,0,0,0,0,0,8,0,0,0,0,0,0,0,0,6,5,0,0,7,6,4,0,4,3,0,0,0,3,2,3,0,0,0,0,0,0,4,4,0,0,3,5,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha8 : Safe a8 := split a8 (join ga2 (join (singleton ha11) ga13)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga14 : Every [a43,a44,a45,a46] := block [0,6,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5 : Safe a5 := split a5 (join ga1 (join (singleton ha8) ga14)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga15 : Every [a47,a48,a49,a50,a51] := block [0,0,5,0,0,0,9,0,8,0,0,0,0,7,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga16 : Every [a52,a53,a54] := block [6,0,6,5,0,5,6,0,0,6,6,0,0,0,6,0,0,0,0,0,0,6,7,0,5,0,0,0,4,0,0,0,5,3,0,5,0,7,0,0,0,0,7,0,0,0,4,0,0,0,7,0,0,0,0,0,4,4,4,3,0,0,0,0,0,0,0,0,0,0,0,3,0,0,4,0,4,3,4,0,4,0,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga16
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4 : Safe a4 := split a4 (join (singleton ha5) (join ga15 ga16)) (by decide +kernel)
+#print axioms ha4
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga17 : Every [a55,a56,a57,a58,a59,a60,a61] := block [5,0,0,0,3,0,7,0,7,0,0,0,0,0,6,0,0,0,0,0,0,0,6,8,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1 : Safe a1 := split a1 (join ga0 (join (singleton ha4) ga17)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga18 : Every [a62,a63,a64] := block [5,0,4,0,0,0,8,3,4,0,0,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga19 : Every [a67,a68] := block [0,7,0,0,7,0,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga20 : Every [a69,a70,a71,a72] := block [9,0,0,8,0,6,0,4,6,0,0,7,0,0,5,4,0,3,0,0,3,0,0,4,0,0,0,0,4,0,0,3,0,0,0,6,0,0,4,4,4,4,0,0,0,0,0,5,4,5,0,4,0,0,0,0,0,4,4,0,0,0,5,0,0,4,4,0,0,0,6,0,0,0,5,0,0,3,0,0,0,0,0,0,7,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha66 : Safe a66 := split a66 (join ga19 ga20) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga21 : Every [a73] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga22 : Every [a76,a77,a78] := block [0,5,5,0,0,0,0,4,5,7,0,0,0,0,0,0,0,0,3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga23 : Every [a80] := block [7,0,0,0,0,5,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga24 : Every [a82,a83] := block [8,0,0,0,5,0,0,0,0,7,0,0,0,6,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga24
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga25 : Every [a86,a87,a88,a89] := block [0,5,0,5,0,0,0,0,6,6,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga26 : Every [a91,a92,a93,a94] := block [9,0,0,0,0,8,0,0,0,0,0,0,0,0,0,5,3,0,0,2,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga27 : Every [a97,a98,a99,a100,a101] := block [9,0,5,0,5,5,0,0,0,0,0,0,0,6,0,6,0,0,0,0,0,0,7,5,5,0,4,0,0,0,0,0,0,7,0,0,7,0,0,4,0,0,0,0,0,0,4,0,0,0,3,0,0,0,5,6,5,0,4,0,3,4,0,0,0,5,4,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga28 : Every [a104,a105,a106] := block [5,0,4,0,3,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga29 : Every [a108,a109,a110,a111] := block [6,5,5,0,4,0,0,3,0,4,0,3,0,0,0,4,0,0,0,3,0,10,0,3,7,0,0,5,0,0,0,0,6,3,0,0,5,4,3,0,0,0,5,3,3,0,3,0,0,4,4,3,0,0,0,0,0,6,0,0,4,0,0,0,0,5,0,6,0,0,7,0,6,0,0,4,0,0,4,0,3,3,0,0,0,6,0,0,0,0,0,3,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga30 : Every [a112] := block [3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha107 : Safe a107 := split a107 (join ga29 ga30) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga31 : Every [a113,a114,a115,a116] := block [0,0,7,5,5,0,0,0,0,0,0,0,5,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha103 : Safe a103 := split a103 (join ga28 (join (singleton ha107) ga31)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga32 : Every [a117,a118,a119,a120,a121,a122,a123] := block [0,3,0,0,0,5,0,0,0,0,9,9,0,4,0,3,0,4,0,0,0,7,0,4,0,0,3,2,9,0,0,3,3,0,0,0,9,0,0,0,0,0,3,0,0,0,4,0,0,4,0,0,5,0,4,0,0,0,3,0,3,0,0,4,5,4,4,0,3,0,0,3,0,0,2,0,0] _ (by decide +kernel)
+#print axioms ga32
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha102 : Safe a102 := split a102 (join (singleton ha103) ga32) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga33 : Every [a124,a125,a126] := block [0,6,6,0,4,4,0,0,0,4,0,3,0,0,0,0,0,5,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga34 : Every [a127] := block [8,5,5,5,5,2,0,0,0,0,3,0,0,2,0,6,0,7,7,4,0,0,0,0,4,0,3,0,6,7,0,0,0,0,6,4,0,0,0,0,0,0,5,0,0,0,7,0,0,0,0,7,0,0,4,0,3,0,4,0,4,0,0,4,0,3,0,3,0,0,3,0,5,4,0,0,0,4,0,0,0,0,0,0,4,0,0,3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha96 : Safe a96 := split a96 (join ga27 (join (singleton ha102) (join ga33 ga34))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga35 : Every [a128,a129,a130,a131,a132,a133,a134] := block [0,0,0,0,8,7,0,0,0,0,0,0,0,0,0,7,7,0,0,0,5,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga36 : Every [a136,a137,a138,a139,a140] := block [8,0,0,0,5,0,5,0,0,0,0,7,0,0,7,0,0,5,0,0,0,0,0,4,0,0,0,3,0,0,5,5,0,4,4,2,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga37 : Every [a142,a143,a144,a145,a146,a147] := block [10,3,2,3,0,0,7,3,0,0,0,5,3,2,0,0,0,0,0,6,0,0,0,0,0,0,3,0,0,0,5,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga38 : Every [a148] := block [9,9,5,0,3,0,0,0,0,0,5,0,7,6,8,0,4,0,0,0,0,0,6,0,0,0,3,0,0,0,0,3,0,0,6,7,0,4,0,0,0,0,5,0,0,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,0,2,0,5,2,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha141 : Safe a141 := split a141 (join ga37 ga38) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga39 : Every [a149,a150,a151] := block [0,5,5,4,3,2,0,0,3,2,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha135 : Safe a135 := split a135 (join ga36 (join (singleton ha141) ga39)) (by decide +kernel)
+#print axioms ha135
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha95 : Safe a95 := split a95 (join (singleton ha96) (join ga35 (singleton ha135))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga40 : Every [a152,a153] := block [0,0] _ (by decide +kernel)
+#print axioms ga40
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha90 : Safe a90 := split a90 (join ga26 (join (singleton ha95) ga40)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga41 : Every [a154,a155,a156] := block [5,0,5,6,0,0,0,6,0,0,0,0,0,0,0,11,8,6,0,0,4,2,0,0,4,0,0,5,5,0,4,3,2,2,4,0,0,3,0,0,3,0,5,6,0,4,0,0,4,3,0,0,0,4,3,0,0,0,2,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha85 : Safe a85 := split a85 (join ga25 (join (singleton ha90) ga41)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga42 : Every [a157,a158,a159,a160,a161] := block [0,0,0,5,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha84 : Safe a84 := split a84 (join (singleton ha85) ga42) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga43 : Every [a162,a163,a164] := block [0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha81 : Safe a81 := split a81 (join ga24 (join (singleton ha84) ga43)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga44 : Every [a165,a166,a167,a168] := block [0,6,6,0,0,0,6,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha79 : Safe a79 := split a79 (join ga23 (join (singleton ha81) ga44)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga45 : Every [a169,a170,a171,a172] := block [0,0,0,6,6,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha75 : Safe a75 := split a75 (join ga22 (join (singleton ha79) ga45)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga46 : Every [a173,a174,a175] := block [0,0,6,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga47 : Every [a177,a178] := block [0,6,0,0,5,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga48 : Every [a180] := block [0] _ (by decide +kernel)
+#print axioms ga48
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga49 : Every [a182] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga50 : Every [a184,a185] := block [6,0,7,6,0,5,5,0,0,4,0,0,0,5,5,5,5,4,0,3,0,5,0,4,4,2,0,0,3,0,0,0,0,3,0,0,0,0,0,5,3,0,5,4,0,3,3,0,3,0,3,0,0,0,7,4,0,4,0,0,0,4,0,3,4,0,0,0,3,3,0,0,5,0,5,0,0,4,4,0,3,3,2,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga51 : Every [a186] := block [5,0,5,4,5,5,0,4,4,0,0,0,0,0,0,0,0,4,4,3,0,0,0,4,4,4,3,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha183 : Safe a183 := split a183 (join ga50 ga51) (by decide +kernel)
+#print axioms ha183
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga52 : Every [a187] := block [3,5,0,0,5,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha181 : Safe a181 := split a181 (join ga49 (join (singleton ha183) ga52)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga53 : Every [a188] := block [3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha179 : Safe a179 := split a179 (join ga48 (join (singleton ha181) ga53)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga54 : Every [a189,a190] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha176 : Safe a176 := split a176 (join ga47 (join (singleton ha179) ga54)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga55 : Every [a191,a192] := block [0,6,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha74 : Safe a74 := split a74 (join (singleton ha75) (join ga46 (join (singleton ha176) ga55))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga56 : Every [a193] := block [5,0,0,0] _ (by decide +kernel)
+#print axioms ga56
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga57 : Every [a195] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga58 : Every [a197] := block [5,6,6,0,5,0,4,0,3,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga59 : Every [a202,a203] := block [0,5,0,5,0,5,5,4,0,4,0,4,0,0,0,0,0,0,0,4,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga60 : Every [a205] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga61 : Every [a208] := block [6,5,0,4,0,3,0,0,5,6,0,5,0,0,9,0,0,5,0,5,0,0,4,4,0,0,0,0,6,0,0,0,0,0,0,9,5,0,0,0,0,4,5,0,0,4,0,0,0,7,5,3,0,0,3,0,0,0,0,6,6,3,0,2,3,0,0,3,0,0,3,0,0,0,6,5,3,0,0,3,0,0,0,0,0,4,4,0,0,0,0,3,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga62 : Every [a209,a210,a211,a212] := block [4,5,0,0,7,0,0,4,0,3,0,4,0,0,5,3,2,0,4,3,2,2,0,0,7,5,5,0,0,0,5,7,6,0,0,0,0,0,0,0,4,3,0,0,0,3,0,0,5,0,0,4,0,0,5,4,5,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha207 : Safe a207 := split a207 (join ga61 ga62) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga63 : Every [a213,a214,a215,a216,a217,a218] := block [0,6,0,5,0,0,5,5,4,0,3,0,0,0,0,0,0,0,0,0,7,5,0,4,4,4,0,3,0,0,0,0,5,4,3,0,4,0,3,0,3,0,3,3,0,0,6,5,5,0,0,0,0,4,0,0,0,4,4,0,4,0,3,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha206 : Safe a206 := split a206 (join (singleton ha207) ga63) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga64 : Every [a221,a222,a223,a224,a225] := block [7,4,0,0,7,6,0,8,0,0,0,0,0,0,0,0,5,0,5,0,0,0,0,0,0,6,0,7,4,0,4,0,0,0,0,0,5,4,0,0,0,0,7,4,0,0,0,0,6,5,0,4,0,0,4,0,5,0,0,0,0,0,5,0,0,4,0,0,0,0,0,0,5,5,0,7,0,0,0,0,0,0,4,0,4,0,0,0,0,6,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga64
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha220 : Safe a220 := split a220 ga64 (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga65 : Every [a226,a227,a228,a229] := block [0,5,0,0,4,0,0,0,7,6,0,6,5,0,0,5,4,0,3,2,0,0,0,6,0,4,0,0,0,6,0,0,0,5,3,3,0,0,0,0,0,4,3,0,0,0,4,4,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha219 : Safe a219 := split a219 (join (singleton ha220) ga65) (by decide +kernel)
+#print axioms ha219
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga66 : Every [a230] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha204 : Safe a204 := split a204 (join ga60 (join (singleton ha206) (join (singleton ha219) ga66))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga67 : Every [a231] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha201 : Safe a201 := split a201 (join ga59 (join (singleton ha204) ga67)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga68 : Every [a232,a233,a234] := block [0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha200 : Safe a200 := split a200 (join (singleton ha201) ga68) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga69 : Every [a235,a236,a237] := block [0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha199 : Safe a199 := split a199 (join (singleton ha200) ga69) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga70 : Every [a238,a239,a240] := block [0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha198 : Safe a198 := split a198 (join (singleton ha199) ga70) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga71 : Every [a244,a245] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga72 : Every [a247,a248,a249,a250,a251,a252,a253] := block [8,0,0,0,0,0,0,0,0,0,9,9,5,0,0,0,0,0,0,0,5,0,0,0,0,0,5,5,0,0,0,0,4,0,0,0,0,0,7,10,5,4,0,0,0,0,5,5,4,3,0,0,0,0,0,0,0,0,0,3,0,7,5,5,4,3,0,0,0,0,0,0,4,3,0,0,0,3,4,0,0,0,0,0,0,0,0,0,3,5,0,0,5,0,0,0] _ (by decide +kernel)
+#print axioms ga72
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga73 : Every [a254] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha246 : Safe a246 := split a246 (join ga72 ga73) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga74 : Every [a255,a256,a257,a258,a259] := block [0,0,7,6,0,0,0,0,0,0,0,5,6,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha243 : Safe a243 := split a243 (join ga71 (join (singleton ha246) ga74)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga75 : Every [a260,a261,a262,a263,a264] := block [0,8,0,0,0,0,7,0,0,0,0,0,0,6,5,3,0,0,3,3,0,0,4,0,3,4,0,2,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga76 : Every [a266,a267,a268] := block [6,0,0,7,5,0,5,4,0,0,3,0,0,0,8,0,8,0,0,5,0,0,0,0,0,0,0,0,0,0,0,8,0,6,0,0,0,0,0,8,0,0,5,2,3,0,3,0,0,0,6,5,0,0,0,0,0,0,3,0,0,3,0,4,0,0,6,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga77 : Every [a269,a270,a271] := block [8,8,4,3,0,0,7,5,0,0,0,0,3,0,6,0,6,2,0,0,5,3,0,4,0,0,4,0,0,3,0,3,0,0,0,3,0,4,4,0,0,0,0,3,4,0,0,2,4,0,0,4,0,0,0,4,4,4,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga78 : Every [a272,a273,a274,a275] := block [7,8,4,0,3,0,0,3,2,0,5,0,0,0,0,0,2,0,5,6,0,0,6,4,0,0,5,0,0,0,0,2,0,0,0,0,4,5,0,0,4,0,3,0,0,8,3,0,0,2,0,7,0,0,0,6,3,0,3,0,2,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha265 : Safe a265 := split a265 (join ga76 (join ga77 ga78)) (by decide +kernel)
+#print axioms ha265
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga79 : Every [a276,a277] := block [6,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha242 : Safe a242 := split a242 (join (singleton ha243) (join ga75 (join (singleton ha265) ga79))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga80 : Every [a278,a279,a280,a281,a282] := block [7,0,4,0,5,5,0,0,4,0,5,4,5,0,4,0,0,0,0,0,0,0,0,4,0,0,0,7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,8,9,4,0,3,2,4,0,3,0,0,0,0,6,0,3,0,0,0,0,0,3,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga80
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha241 : Safe a241 := split a241 (join (singleton ha242) ga80) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga81 : Every [a283] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga82 : Every [a288,a289,a290,a291,a292,a293,a294] := block [7,0,0,0,0,0,0,5,0,4,0,0,0,0,6,6,0,0,0,0,0,0,0,6,6,6,0,0,6,0,5,6,0,4,0,0,0,0,4,0,0,0,0,4,5,0,4,3,0,5,5,0,0,0,4,0,0,0,0,0,5,0,5,5,0,0,0,0,0,0,0,0,4,0,0,5,0,5,6,0,4,0,0,0,0,3,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga83 : Every [a295,a296,a297] := block [9,6,0,0,0,4,0,0,0,5,0,3,0,4,4,0,0,0,0,6,8,4,0,3,0,0,0,0,5,0,0,0,0,0,0,7,7,5,0,0,4,0,0,0,2,5,3,0,5,0,4,0,3,0,0,0,0,0,0,0,0,0,6,9,0,0,0,0,0,5,0,0,0,0,0,0,0,0,4,0,4,5,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha287 : Safe a287 := split a287 (join ga82 ga83) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga84 : Every [a298,a299,a300] := block [0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga85 : Every [a302,a303,a304] := block [6,6,0,0,0,5,0,5,4,0,0,5,7,0,0,0,5,2,0,0,4,2,0,0,0,0,3,4,0,0,0,3,4,0,3,6,0,0,0,6,0,0,0,5,0,0,5,0,0,0,2,8,0,5,0,5,0,0,0,0,0,6,5,5,4,0,0,0,0,0,0,7,0,5,0,0,0,0,0,0,4,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga86 : Every [a305,a306] := block [5,5,0,5,5,3,0,4,0,4,0,3,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga87 : Every [a307,a308] := block [9,9,3,2,4,4,0,4,0,4,0,0,0,0,7,4,0,0,0,5,0,5,0,0,3,0,0,0,5,0,0,0,0,5,0,0,0,0,0,3,3,0,0,5,0,0,0,0,8,6,0,3,0,5,0,0,4,0,5,5,0,0,0,0,0,0,0,3,4,0,4,0,3,0,0,5,3,0,0,4,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga88 : Every [a309,a310,a311] := block [5,5,5,5,0,4,0,3,0,0,0,0,0,3,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga88
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha301 : Safe a301 := split a301 (join ga85 (join ga86 (join ga87 ga88))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga89 : Every [a312,a313,a314,a315] := block [0,4,0,0,8,0,0,0,0,6,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha286 : Safe a286 := split a286 (join (singleton ha287) (join ga84 (join (singleton ha301) ga89))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga90 : Every [a316,a317,a318,a319] := block [0,6,0,0,4,0,0,0,0,7,0,0,7,9,0,0,0,0,0,0,0,0,0,7,7,3,0,3,0,0,3,0,0,0,3,3,0,0,3,3,3,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha285 : Safe a285 := split a285 (join (singleton ha286) ga90) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga91 : Every [a320,a321,a322,a323] := block [6,0,5,0,4,4,3,0,0,0,0,0,0,5,0,4,0,0,6,0,0,7,0,5,4,0,3,0,0,0,0,6,8,0,0,0,0,6,5,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha284 : Safe a284 := split a284 (join (singleton ha285) ga91) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga92 : Every [a324] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga93 : Every [a328] := block [4,0,7,7,0,5,0,0,4,4,0,0,0,0,0,6,6,5,0,4,0,0,0,6,7,6,0,0,5,0,0,0,0,0,0,0,6,0,0,0,3,0,0,5,5,0,4,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,5,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga94 : Every [a329,a330] := block [5,0,5,4,0,0,0,0,5,5,0,0,5,0,6,0,0,6,0,0,5,0,0,4,3,0,0,4,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha327 : Safe a327 := split a327 (join ga93 ga94) (by decide +kernel)
+#print axioms ha327
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga95 : Every [a331,a332] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha326 : Safe a326 := split a326 (join (singleton ha327) ga95) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga96 : Every [a333,a334] := block [0,0] _ (by decide +kernel)
+#print axioms ga96
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha325 : Safe a325 := split a325 (join (singleton ha326) ga96) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha196 : Safe a196 := split a196 (join ga58 (join (singleton ha198) (join (singleton ha241) (join ga81 (join (singleton ha284) (join ga92 (singleton ha325))))))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga97 : Every [a336,a337] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga98 : Every [a339,a340] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga99 : Every [a342,a343] := block [7,0,0,0,0,5,0,0,0,5,6,0,0,0,6,0,6,0,0,5,0,0,6,0,0,3,4,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga100 : Every [a345] := block [7,0,0,6,0,0,0,0,0,7,0,0,8,0,7,0,0,0,0,0,5,0,0,5,4,0,0,0,0,0,6,0,7,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga101 : Every [a349,a350] := block [0,5,6,0,6,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga102 : Every [a352,a353,a354,a355,a356] := block [6,0,7,0,0,7,8,0,0,6,4,0,0,0,0,0,7,3,0,0,4,0,0,0,0,0,0,0,6,0,4,0,0,0,0,7,0,4,0,0,0,6,0,4,0,3,0,0,4,0,0,0,0,0,0,0,6,0,0,6,7,0,0,6,4,4,6,0,0,0,0,0,0,0,0,0,0,0,0,6,0,4,0,0,0,0,0,0,4,3,3,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha351 : Safe a351 := split a351 ga102 (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga103 : Every [a357] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga104 : Every [a359,a360,a361] := block [0,6,6,4,0,4,0,0,0,0,5,0,5,0,0,0,8,0,0,4,3,0,0,0,0,8,6,5,4,0,0,0,3,0,0,0,0,5,0,0,0,0,0,5,4,2,0,3,0,0,0,0,0,5,3,4,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga104
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga105 : Every [a362] := block [5,7,0,0,8,0,5,0,4,4,4,0,0,0,0,0,6,0,2,0,4,0,4,0,0,0,0,6,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha358 : Safe a358 := split a358 (join ga104 ga105) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga106 : Every [a363] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha348 : Safe a348 := split a348 (join ga101 (join (singleton ha351) (join ga103 (join (singleton ha358) ga106)))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga107 : Every [a364,a365,a366,a367,a368,a369] := block [0,5,6,4,0,0,0,0,0,0,4,4,0,5,0,3,0,0,0,8,6,0,5,0,0,0,6,0,6,5,0,0,5,4,0,0,0,0,5,0,0,0,6,0,3,3,0,0,5,5,0,0,4,0,0,0,0,0,4,0,4,0,2,0,0,4,0,0,0,4,0,5,0,0,0,0,0,0,6,0,0,6,0,5,0,0,4,4,2,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha347 : Safe a347 := split a347 (join (singleton ha348) ga107) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga108 : Every [a370,a371,a372] := block [0,5,0,6,0,0,0,5,0,6,6,0,0,0,5,0,3,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha346 : Safe a346 := split a346 (join (singleton ha347) ga108) (by decide +kernel)
+#print axioms ha346
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga109 : Every [a373,a374] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha344 : Safe a344 := split a344 (join ga100 (join (singleton ha346) ga109)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga110 : Every [a375,a376] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha341 : Safe a341 := split a341 (join ga99 (join (singleton ha344) ga110)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga111 : Every [a377,a378,a379,a380] := block [0,0,5,0,5,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha338 : Safe a338 := split a338 (join ga98 (join (singleton ha341) ga111)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga112 : Every [a381,a382,a383,a384,a385] := block [0,7,0,0,0,5,0,4,0,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga112
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha335 : Safe a335 := split a335 (join ga97 (join (singleton ha338) ga112)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga113 : Every [a387] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga114 : Every [a389,a390,a391] := block [0,5,6,0,5,0,0,4,0,0,0,6,0,0,5,0,6,5,5,0,0,0,0,0,0,0,5,5,0,0,0,0,0,5,5,0,0,0,0,0,0,5,0,7,5,0,0,4,3,0,3,4,0,3,0,0,6,4,5,5,5,4,0,0,0,0,0,0,0,3,0,4,0,0,0,4,4,4,4,0,0,3,0,2,0,0,0,0,3,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga115 : Every [a392] := block [4,4,5,0,5,0,0,4,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha388 : Safe a388 := split a388 (join ga114 ga115) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga116 : Every [a393,a394,a395] := block [0,5,0,0,5,5,5,0,4,0,4,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha386 : Safe a386 := split a386 (join ga113 (join (singleton ha388) ga116)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga117 : Every [a396,a397,a398] := block [6,0,0,4,0,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha194 : Safe a194 := split a194 (join ga57 (join (singleton ha196) (join (singleton ha335) (join (singleton ha386) ga117)))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga118 : Every [a399,a400,a401,a402,a403,a404] := block [4,0,0,7,0,6,0,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha65 : Safe a65 := split a65 (join (singleton ha66) (join ga21 (join (singleton ha74) (join ga56 (join (singleton ha194) ga118))))) (by decide +kernel)
+#print axioms ha65
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga119 : Every [a407,a408] := block [0,10,0,5,0,0,0,4,5,0,0,0,0,7,6,0,0,0,0,6,8,0,0,0,0,0,0,0,0,0,6,6,0,0,0,0,7,7,0,6,0,4,0,0,0,0,0,0,6,0,6,0,7,0,0,0,4,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,5,0,0,0,0,6,0,4,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga120 : Every [a409] := block [8,0,0,8,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga120
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga121 : Every [a411,a412] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga122 : Every [a414] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga123 : Every [a416,a417] := block [0,5,0,4,7,0,6,7,0,7,6,0,0,0,0,0,6,6,0,6,5,0,0,6,0,0,0,0,0,4,0,5,0,0,4,0,0,0,0,0,0,0,6,5,7,0,0,6,0,4,4,0,0,0,4,0,0,3,0,0,0,0,6,0,0,0,0,0,5,4,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga124 : Every [a418,a419,a420] := block [6,5,0,0,5,0,0,0,4,0,0,4,0,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha415 : Safe a415 := split a415 (join ga123 ga124) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga125 : Every [a421,a422,a423,a424] := block [0,0,6,0,0,5,0,0,4,4,6,0,0,5,0,2,4,4,0,0,0,6,5,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha413 : Safe a413 := split a413 (join ga122 (join (singleton ha415) ga125)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga126 : Every [a425,a426,a427,a428,a429] := block [7,0,0,0,0,6,0,0,4,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha410 : Safe a410 := split a410 (join ga121 (join (singleton ha413) ga126)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga127 : Every [a430,a431,a432,a433] := block [0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha406 : Safe a406 := split a406 (join ga119 (join ga120 (join (singleton ha410) ga127))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga128 : Every [a434,a435,a436,a437,a438] := block [5,0,0,0,0,6,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga128
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha405 : Safe a405 := split a405 (join (singleton ha406) ga128) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga129 : Every [a439,a440] := block [0,4,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga130 : Every [a442,a443,a444] := block [7,0,7,5,0,0,0,0,0,5,5,0,0,0,4,0,0,0,0,8,0,0,0,0,0,0,0,0,3,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga131 : Every [a445,a446] := block [7,0,0,4,6,6,0,4,6,0,6,0,6,0,0,0,0,0,6,4,0,0,0,0,5,0,0,0,0,4,0,5,0,0,0,4,0,0,4,3,0,3,4,0,3,0,0,0,5,0,4,0,3,3,0,0,0,4,0,0,6,0,4,0,3,6,0,0,0,4,0,4,0,0,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha441 : Safe a441 := split a441 (join ga130 ga131) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga132 : Every [a449] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga133 : Every [a451] := block [7,0,0,0,4,0,4,0,4,0,0,4,0,3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga134 : Every [a454,a455,a456] := block [0,6,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga135 : Every [a458] := block [6,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga136 : Every [a460,a461,a462,a463] := block [10,0,6,4,0,0,0,5,5,0,0,0,0,0,0,5,0,4,0,0,0,6,5,4,0,0,4,0,0,0,3,2,2,2,5,5,0,0,0,2,2,0,5,0,0,0,6,4,4,0,3,0,0,0,3,0,3,2,0,0,8,0,6,0,0,0,5,0,0,0,5,0,0,0,0,0,5,0,0,0] _ (by decide +kernel)
+#print axioms ga136
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga137 : Every [a464,a465] := block [7,0,4,0,0,3,0,7,0,5,3,0,4,5,3,0,4,5,0,0,0,3,0,0,0,5,0,0,0,3,2,3,0,4,2,3,4,3,3,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha459 : Safe a459 := split a459 (join ga136 ga137) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga138 : Every [a466,a467,a468] := block [0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha457 : Safe a457 := split a457 (join ga135 (join (singleton ha459) ga138)) (by decide +kernel)
+#print axioms ha457
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga139 : Every [a469] := block [6,7,7,0,0,0,0,0,0,5,5,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha453 : Safe a453 := split a453 (join ga134 (join (singleton ha457) ga139)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga140 : Every [a470,a471,a472] := block [0,5,0,5,0,0,0,5,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha452 : Safe a452 := split a452 (join (singleton ha453) ga140) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga141 : Every [a473,a474,a475] := block [0,5,5,0,0,0,5,4,0,3,0,0,4,5,0,0,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga142 : Every [a478,a479,a480,a481,a482,a483] := block [0,0,0,10,9,0,0,0,5,0,0,0,0,0,5,0,0,0,6,6,0,0,0,6,0,0,7,6,0,0,0,5,4,5,0,0,0,0,3,4,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga143 : Every [a486,a487,a488,a489] := block [10,5,0,0,4,0,0,0,0,4,0,0,5,0,0,4,0,0,0,4,0,0,0,0,5,6,8,0,0,8,3,4,0,3,0,0,5,5,0,0,0,0,0,0,4,0,3,0,6,5,0,0,0,0,0,5,0,0,3,2,7,0,0,0,6,0,0,0,0,0,6,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga144 : Every [a492,a493,a494,a495,a496,a497] := block [6,3,3,0,0,4,0,5,0,0,4,0,4,0,0,3,0,7,5,6,0,0,0,0,0,0,4,0,0,0,4,6,0,0,0,0,0,0,5,0,0,0,6,0,7,0,6,4,0,4,3,0,0,3,4,3,0,3,3,0,0,3,2,0,0,0,0,0,3,0,0] _ (by decide +kernel)
+#print axioms ga144
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga145 : Every [a498,a499] := block [7,0,0,7,3,0,0,6,3,0,0,0,7,5,0,0,0,0,0,0,0,0,5,5,0,0,0,0,0,6,0,0,0,0,6,0,0,0,6,3,3,0,0,6,4,4,4,0,0,0,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha491 : Safe a491 := split a491 (join ga144 ga145) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga146 : Every [a500,a501,a502,a503,a504,a505,a506] := block [0,0,0,0,0,5,6,0,0,5,4,0,2,0,0,0,3,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha490 : Safe a490 := split a490 (join (singleton ha491) ga146) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga147 : Every [a507,a508,a509,a510,a511,a512,a513,a514] := block [4,0,0,0,4,6,0,7,0,0,7,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,6,6,0,7,4,0,3,0,0,5,4,0,3,0,5,0,0,6,6,2,0,0,0,0,3,0,0,0,0,4,0,0,0,4,0,0,3,0,6,0,0,6,0,0,0,0,0,0,0,0,4,5,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha485 : Safe a485 := split a485 (join ga143 (join (singleton ha490) ga147)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga148 : Every [a515,a516,a517,a518,a519,a520,a521,a522,a523,a524,a525] := block [0,0,0,0,8,7,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,4,5,0,0,0,5,5,0,0,6,5,4,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha484 : Safe a484 := split a484 (join (singleton ha485) ga148) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga149 : Every [a526] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha477 : Safe a477 := split a477 (join ga142 (join (singleton ha484) ga149)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga150 : Every [a527,a528,a529,a530,a531] := block [4,0,0,0,0,0,6,0,0,7,6,0,0,0,0,5,4,0,4,5,0,0,4,4,0,4,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha476 : Safe a476 := split a476 (join (singleton ha477) ga150) (by decide +kernel)
+#print axioms ha476
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga151 : Every [a532] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga152 : Every [a535,a536,a537,a538] := block [0,0,7,0,0,0,0,0,7,7,0,6,0,6,6,5,4,0,0,0,5,6,0,4,0,0,0,6,0,5,4,0,0,0,0,0,0,0,0,0,0,4,3,0,0,0,0,5,4,3,0,4,0,0,0,0,0,0,5,6,0,0,0,0,0,5,6,0,5,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga152
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga153 : Every [a539] := block [8,6,0,5,0,4,0,2,0,5,0,5,4,0,3,0,3,0,3,0,3,0,3,0,4,3,0,0,0,6,6,0,0,5,0,0,0,5,0,2,0,0,2,5,0,0,5,0,0,0,0,4,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga154 : Every [a541,a542,a543] := block [7,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga155 : Every [a546,a547,a548,a549] := block [7,0,0,0,0,0,0,4,0,5,8,7,0,0,6,4,5,0,0,0,0,0,4,4,5,0,0,4,0,0,0,0,0,6,5,0,4,4,0,0,0,0,0,0,0,0,6,0,0,5,0,0,0,0,0,4,2,2,5,0,0,4,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga156 : Every [a550,a551,a552,a553] := block [7,7,0,0,0,5,0,0,0,0,0,0,3,0,6,7,4,0,0,0,5,0,0,3,0,0,6,5,4,0,0,0,0,0,0,0,0,0,0,4,0,0,0,3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga157 : Every [a554] := block [10,9,5,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,5,6,0,0,4,0,3,0,5,0,2,7,0,4,0,0,0,0,0,0,0,0,0,0,4,6,0,0,0,5,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha545 : Safe a545 := split a545 (join ga155 (join ga156 ga157)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga158 : Every [a555,a556,a557,a558,a559,a560,a561,a562] := block [0,0,0,0,6,0,0,0,5,5,0,0,0,0,0,0,0,7,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha544 : Safe a544 := split a544 (join (singleton ha545) ga158) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga159 : Every [a563,a564] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha540 : Safe a540 := split a540 (join ga154 (join (singleton ha544) ga159)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha534 : Safe a534 := split a534 (join ga152 (join ga153 (singleton ha540))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga160 : Every [a565,a566,a567,a568] := block [0,0,0,0] _ (by decide +kernel)
+#print axioms ga160
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha533 : Safe a533 := split a533 (join (singleton ha534) ga160) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha450 : Safe a450 := split a450 (join ga133 (join (singleton ha452) (join ga141 (join (singleton ha476) (join ga151 (singleton ha533)))))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga161 : Every [a569,a570,a571,a572] := block [9,0,0,0,0,6,0,0,0,0,0,0,0,0,6,0,0,7,6,0,0,0,4,0,0,5,5,0,4,0,4,5,4,4,0,6,0,0,0,5,0,0,0,0,0,0,0,3,0,0,3,4,0,3,0,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga162 : Every [a574] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga163 : Every [a576] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga164 : Every [a578,a579] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga165 : Every [a582,a583,a584] := block [6,6,0,6,4,0,6,0,5,0,0,0,0,0,0,6,6,0,6,0,5,0,4,0,0,0,4,0,0,0,5,2,0,4,0,0,0,0,3,0,4,0,5,0,4,0,0,0,3,0,0,4,0,0,0,5,5,0,6,0,5,0,4,0,0,0,4,0,0,0,0,0,3,0,0,0,5,4,4,5,0,0,5,0,4,0,0,0,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga166 : Every [a585,a586,a587] := block [5,5,0,0,0,5,4,0,3,5,0,0,5,0,0,4,2,0,0,3,0,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha581 : Safe a581 := split a581 (join ga165 ga166) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga167 : Every [a588,a589] := block [0,6,4,0,3,0,0,4,4,5,0,0,4,0,0,3,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha580 : Safe a580 := split a580 (join (singleton ha581) ga167) (by decide +kernel)
+#print axioms ha580
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga168 : Every [a592,a593,a594,a595] := block [0,6,7,6,6,6,0,0,0,0,0,0,0,0,0,0,0,7,6,5,0,0,0,0,6,0,0,0,0,0,0,0,0,4,0,0,0,6,8,0,0,0,4,5,0,0,0,0,0,6,0,0,0,0,5,7,0,0,0,0,6,0,0,0,0,0,0,4,0,0,0,0,0,6,0,0,5,0,0,4,4,4,6,0,0,0,5,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga168
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha591 : Safe a591 := split a591 ga168 (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga169 : Every [a596,a597] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha590 : Safe a590 := split a590 (join (singleton ha591) ga169) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha577 : Safe a577 := split a577 (join ga164 (join (singleton ha580) (singleton ha590))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga170 : Every [a599,a600] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga171 : Every [a603] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga172 : Every [a606] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga173 : Every [a609,a610] := block [0,7,0,7,0,7,7,0,0,6,0,6,5,4,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga174 : Every [a612,a613,a614,a615,a616] := block [0,6,0,6,0,0,0,0,0,0,0,3,3,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga175 : Every [a617] := block [7,0,6,7,0,6,6,0,5,0,4,4,0,0,0,3,0,0,0,4,2,4,0,4,0,0,0,0,3,0,0,0,0,0,4,0,0,6,6,5,4,5,0,0,6,0,0,0,0,0,0,0,6,6,0,0,6,0,0,0,6,4,0,4,0,0,3,0,0,0,0,3,0,0,0,0,0,0,4,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha611 : Safe a611 := split a611 (join ga174 ga175) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga176 : Every [a618,a619,a620] := block [0,0,5,0,5,0,5,0,0,0,0,0] _ (by decide +kernel)
+#print axioms ga176
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha608 : Safe a608 := split a608 (join ga173 (join (singleton ha611) ga176)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga177 : Every [a621,a622,a623,a624] := block [5,7,0,0,0,0,0,0,0,3,3,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha607 : Safe a607 := split a607 (join (singleton ha608) ga177) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga178 : Every [a625] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga179 : Every [a627,a628] := block [6,6,0,0,0,7,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga180 : Every [a629] := block [6,8,0,0,8,7,5,0,5,0,0,0,0,0,0,6,0,4,5,5,4,0,3,0,0,0,0,0,0,0,0,0,0,4,0,3,6,0,0,0,6,4,4,0,0,0,4,3,0,0,0,0,5,3,3,0,3,2,0,0,5,4,0,3,0,0,0,0,0,6,0,0,4,3,3,0,0,4,3,2,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha626 : Safe a626 := split a626 (join ga179 ga180) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga181 : Every [a630] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga182 : Every [a632,a633] := block [7,0,7,0,8,0,0,7,7,5,5,4,4,0,0,0,0,0,0,0,0,6,3,0,4,3,0,0,0,0,0,0,0,0,5,4,3,0,0,0,0,0,0,0,5,3,0,0,3,0,0,6,0,0,7,6,0,5,4,3,3,0,0,0,0,0,0,0,0,5,4,0,0,0,0,0,0,0,6,0,0,6,0,0,5,0,0,0,4,3,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga183 : Every [a634,a635] := block [5,0,0,5,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha631 : Safe a631 := split a631 (join ga182 ga183) (by decide +kernel)
+#print axioms ha631
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha605 : Safe a605 := split a605 (join ga172 (join (singleton ha607) (join ga178 (join (singleton ha626) (join ga181 (singleton ha631)))))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga184 : Every [a636,a637,a638,a639,a640] := block [0,7,0,0,5,0,0,4,0,0,0,6,5,4,0,0,0,0,0,5,5,0,6,6,4,0,0,3,0,0,0,0,0,4,0,3,3,0,4,0,0,0,4,0,5,4,4,4,0,0,0,0,0,3,0,0,5,0,0,0,0,6,0,0,0,0] _ (by decide +kernel)
+#print axioms ga184
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha604 : Safe a604 := split a604 (join (singleton ha605) ga184) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga185 : Every [a641,a642,a643] := block [0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha602 : Safe a602 := split a602 (join ga171 (join (singleton ha604) ga185)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga186 : Every [a644,a645] := block [0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha601 : Safe a601 := split a601 (join (singleton ha602) ga186) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha598 : Safe a598 := split a598 (join ga170 (singleton ha601)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga187 : Every [a646] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha575 : Safe a575 := split a575 (join ga163 (join (singleton ha577) (join (singleton ha598) ga187))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga188 : Every [a650] := block [5,0,5,0,5,0,0,0,0,3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga189 : Every [a653] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga190 : Every [a655,a656] := block [7,0,8,0,0,6,6,0,0,0,0,0,0,0,0,6,5,0,0,0,0,6,5,4,0,0,3,0,0,0,4,4,3,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga191 : Every [a657,a658,a659,a660] := block [8,8,6,3,0,5,0,0,0,3,4,0,0,0,5,4,3,0,0,3,2,0,3,2,4,3,3,0,0,3,0,0,0,7,4,4,2,0,0,6,3,0,4,5,0,0,0,0,2,0,3,0,4,2,2,0,0,5,4,0,0,0,0,0,5,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha654 : Safe a654 := split a654 (join ga190 ga191) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga192 : Every [a661,a662] := block [0,0] _ (by decide +kernel)
+#print axioms ga192
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga193 : Every [a664,a665,a666,a667,a668] := block [6,0,7,5,0,0,0,0,0,5,5,0,4,0,0,0,0,0,0,0,0,0,8,7,6,4,0,0,6,0,0,0,5,0,0,0,3,5,0,0,0,0,5,4,3,0,0,3,2,0,4,3,3,0,0,3,0,0,0,0,7,5,0,5,4,3,0,0,2,0,0,0,4,0,0,5,2,2,3,5,0,0,4,3,0,3,3,0,0,0,0,5,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha663 : Safe a663 := split a663 ga193 (by decide +kernel)
+#print axioms ha663
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha652 : Safe a652 := split a652 (join ga189 (join (singleton ha654) (join ga192 (singleton ha663)))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga194 : Every [a669,a670,a671] := block [5,0,0,0,0,5,0,5,4,0,0,0,5,3,2,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha651 : Safe a651 := split a651 (join (singleton ha652) ga194) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga195 : Every [a672,a673,a674,a675] := block [4,4,0,4,0,4,0,0,0,6,7,5,0,0,0,5,0,5,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,7,0,0,0,0,6,0,0,0,0,0,6,7,0,0,0,0,7,4,0,5,0,0,0,4,0,2,0,5,5,5,0,4,0,0,0,3,0,0,0,0,0,0,0,6,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha649 : Safe a649 := split a649 (join ga188 (join (singleton ha651) ga195)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga196 : Every [a676,a677,a678,a679,a680] := block [0,6,0,5,0,4,0,3,4,0,4,4,0,0,0,3,0,0,0,6,0,5,4,0,0,2,0,4,0,3,0,0,6,4,0,0,6,4,0,0,5,5,0,0,0,3,0,4,0,0,0,4,5,0,5,0,4,0,4,3,4,0,0,0,0,0,0,4,4,0,0,4,4,0,4,0,0,0,0,4,0,3,3,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha648 : Safe a648 := split a648 (join (singleton ha649) ga196) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga197 : Every [a681] := block [0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha647 : Safe a647 := split a647 (join (singleton ha648) ga197) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga198 : Every [a682,a683] := block [4,0,4,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha573 : Safe a573 := split a573 (join ga162 (join (singleton ha575) (join (singleton ha647) ga198))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga199 : Every [a684] := block [5,0,2,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga200 : Every [a686] := block [0] _ (by decide +kernel)
+#print axioms ga200
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga201 : Every [a688,a689] := block [6,0,0,0,0,5,0,4,5,0,0,7,0,0,0,8,7,0,0,0,0,0,0,0,0,0,8,7,5,5,0,0,4,0,3,0,0,5,0,0,0,4,3,4,3,0,0,2,5,3,0,0,6,6,0,0,0,0,0,0,0,5,5,0,0,4,0,0,0,0,3,0,0,5,0,4,3,0,0,0,4,4,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga202 : Every [a691,a692,a693] := block [7,0,0,0,0,5,0,0,0,5,6,0,0,6,0,0,0,0,7,0,0,0,0,6,5,0,4,0,0,0,0,0,0,5,0,5,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga203 : Every [a694,a695] := block [6,7,0,6,5,0,0,4,0,0,6,6,4,5,0,4,0,0,0,0,5,4,5,0,0,0,0,0,3,4,0,0,0,4,0,4,0,0,0,4,0,0,5,0,4,3,2,3,4,0,0,0,0,0,0,0,10,0,0,0,0,4,0,4,0,0,0,6,7,0,0,0,0,0,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha690 : Safe a690 := split a690 (join ga202 ga203) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga204 : Every [a696,a697,a698,a699] := block [0,0,5,7,0,0,0,0,5,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha687 : Safe a687 := split a687 (join ga201 (join (singleton ha690) ga204)) (by decide +kernel)
+#print axioms ha687
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga205 : Every [a700,a701,a702,a703,a704,a705] := block [0,0,0,7,5,0,0,0,4,0,0,5,4,0,0,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha685 : Safe a685 := split a685 (join ga200 (join (singleton ha687) ga205)) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga206 : Every [a706,a707,a708] := block [0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha448 : Safe a448 := split a448 (join ga132 (join (singleton ha450) (join ga161 (join (singleton ha573) (join ga199 (join (singleton ha685) ga206)))))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga207 : Every [a709,a710,a711,a712] := block [8,0,0,6,0,5,0,3,3,0,4,3,0,3,6,0,0,0,0,0,0,6,0,0,0,0,0,0,0,7,0,5,4,0,0,0,4,4,0,4,0,4,0,0,0,0,0,5,0,4,0,0,0,5,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga208 : Every [a714,a715,a716,a717] := block [0,5,0,0,4,0,0,0,6,4,5,0,5,0,0,0,6,0,6,0,0,0,0,0,0,3,0,2,4,4,0,0,0,3,0] _ (by decide +kernel)
+#print axioms ga208
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga209 : Every [a718,a719] := block [5,4,0,0,5,5,5,0,0,0,0,7,0,7,5,5,0,0,5,0,0,0,0,4,3,0,0,0,5,0,0,0,4,4,0,0,2,3,0,0,6,0,0,5,5,0,0,4,0,0,0,0,0,0,0,5,5,0,0,4,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha713 : Safe a713 := split a713 (join ga208 ga209) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga210 : Every [a720,a721,a722,a723] := block [6,0,6,6,0,0,5,0,0,0,0,0,0,0,5,0,4,4,0,0,0,0,0,0,5,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha447 : Safe a447 := split a447 (join (singleton ha448) (join ga207 (join (singleton ha713) ga210))) (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ga211 : Every [a724,a725,a726,a727] := block [5,3,0,0,0,0,0,0] _ (by decide +kernel)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha0 : Safe a0 := split a0 (join (singleton ha1) (join ga18 (join (singleton ha65) (join (singleton ha405) (join ga129 (join (singleton ha441) (join (singleton ha447) ga211))))))) (by decide +kernel)
+theorem no383_initial_absent : ¬ Counterexample a0 := ha0
+#print axioms no383_initial_absent
+
+end FleetCertificate.ForestChunks
+
+end
+
 
 section
 
@@ -3980,10 +5649,13 @@ theorem small_member_candidates (p : ℕ) (R : Finset ℕ)
     exact (no_199 p R hR hlow heq hqm).elim
 
 end FleetFiniteExclusions
-
 end
 
 section
+
+/- Assembly dependencies: FiniteExclusions, GapAfter383, ResidualStep,
+   CertificateCore and StateSemantics. The canonical seed-window invocation is
+   kept in CanonicalInitialSupport.lean so this component is Mathlib-only. -/
 
 open scoped BigOperators
 
@@ -4169,10 +5841,19 @@ def with281_witness (p : ℕ) (R : Finset ℕ) (z : ℕ)
   · exact reduced
 
 end FleetInitialSupport
-
 end
 
 section
+
+/- Assemble after InitialSupport and its local dependencies. This is the only
+   initial-support component which imports the canonical reduction chain.
+   Canonical source pin: f9ea568c5c40573e7a550f4486500563deba3bc2.
+
+   The only proved ancestor facts used here are:
+   * ResidualRoots.window_support, supplying a support prime z with z%3=2
+     and 2*p dividing z-1;
+   * ...R2_H2_R1_H2_R1_H2_R1.unique_parent, the simple-prime valuation lemma.
+   No open ancestor proposition is assumed. -/
 
 open scoped BigOperators
 
@@ -4241,112 +5922,43 @@ theorem solution_of_root_exclusions
     (fun r hr => (primes r hr).1.pos) member127 member383 balance
 
 end FleetInitialSupport
-
 end
 
 section
 
-namespace FleetCertificate.ForestChunks
-open W20ShortFactorDispatch
-private def Safe (s : State) : Prop := ¬ Counterexample s
-private def Every (xs : List State) : Prop := ∀ s ∈ xs, Safe s
-private theorem singleton {s : State} (h : Safe s) : Every [s] := by
-  intro t ht
-  rcases List.mem_singleton.mp ht with rfl
-  exact h
-private theorem join {xs ys : List State} (a : Every xs) (b : Every ys) :
-    Every (xs ++ ys) := by
-  intro s hs
-  rcases List.mem_append.mp hs with h | h
-  · exact a s h
-  · exact b s h
-private def B := eagerChildrenWith (childrenCombinedFast isComposite)
-private def L0 := SharedPrice.hotHybridPureLeaf
-private def L1 := SharedPrice.hotPureLeaf
-private theorem B_sound (s : State) (cs : List State)
-    (accepted : B s = some cs) (bad : Counterexample s) : ∃ t ∈ cs, Counterexample t := by
-  have eq : B s = children isComposite s :=
-    (eagerChildrenWith_eq (childrenCombinedFast isComposite) s).trans (childrenCombinedFast_eq isComposite s)
-  exact children_sound isComposite (@W20ShortFactorDispatch.isComposite_sound)
-    s cs (eq.symm.trans accepted) bad
-private theorem sm : smallPureCheck isComposite = true := by decide +kernel
-private theorem block (ops : List ℕ) (xs : List State)
-    (h : checkPlan L0 L1 B ops xs = true) : Every xs :=
-  checkPlan_sound Counterexample L0 L1 B
-    (SharedPrice.hotHybridPureLeaf_sound sm)
-    (SharedPrice.hotPureLeaf_sound sm)
-    B_sound ops xs h
-private theorem split (s : State) {xs : List State} (h : Every xs)
-    (v : B s = some xs) : Safe s := by
-  intro bad
-  obtain ⟨t, ht, next⟩ := B_sound s xs v bad
-  exact h t ht next
+open scoped BigOperators
 
+namespace FleetInitialSupport
 
+/-- The fully checked first root leaves exactly two possibilities for the
+second-smallest prime, with an explicit gap above it in each case. -/
+theorem residual_prime_dichotomy (p : ℕ) (pp : p.Prime) (big : 2 ^ 200 ≤ p)
+    (pm : p % 3 = 2) (R : Finset ℕ) (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (member127 : 127 ∈ R) (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r) :
+    (281 ∈ R ∧ 383 ∉ R ∧ ∀ r ∈ R, r ≠ 127 → r ≠ 281 → 681 ≤ r) ∨
+      (383 ∈ R ∧ 281 ∉ R ∧ ∀ r ∈ R, r ≠ 127 → r ≠ 383 → 414 ≤ r) := by
+  have positive : ∀ r ∈ R, 0 < r := fun r hr => (primes r hr).1.pos
+  by_cases h : 383 ∈ R
+  · have gap := FleetGapAfter383.gap_after_383 p R
+      ((show 20 ≤ 2 ^ 200 by norm_num).trans big) positive member127 h balance
+    have absent : 281 ∉ R := by
+      intro mem
+      have impossible := gap 281 mem (by decide) (by decide)
+      omega
+    exact Or.inr ⟨h, absent, gap⟩
+  · have has281 : 281 ∈ R := by
+      rcases no383_root_split p pp big pm R primes balance member127 first_gap h with
+        ⟨_, witness⟩ | ⟨member, _⟩
+      · exact (FleetCertificate.ForestChunks.no383_initial_absent witness).elim
+      · exact member
+    refine Or.inl ⟨has281, h, ?_⟩
+    intro r hr n127 n281
+    exact gap_after127_281 p R ((show 28 ≤ 2^200 by norm_num).trans big)
+      positive member127 has281 balance r (Finset.mem_erase.mpr ⟨n281, Finset.mem_erase.mpr ⟨n127,hr⟩⟩)
 
+end FleetInitialSupport
+end
 
-
-
-
-
-/-- Zero occupies one bit. All other opcodes occupy a tag bit and five data bits.
-    The explicit count preserves trailing zero opcodes. -/
-private def decodeOpcodes : ℕ → ℕ → List ℕ
-  | 0, _ => []
-  | n + 1, data =>
-    if data % 2 = 0 then 0 :: decodeOpcodes n (data / 2)
-    else (data / 2 % 32) :: decodeOpcodes n (data / 64)
-
-/-- Compact notation for a proposed child state. Each split checks the whole
-    ordered list of children against the actual state transition. -/
-private def child (s : State) (r a : ℕ) : State :=
-  ⟨r :: removeCost ((r+1) / 2^a) s.tokens, s.exponent+a, r+1⟩
-
-
-/-- The low six bits record the dyadic exponent. The remaining bits record the
-    candidate prime. A split accepts this proposed vector only when the actual
-    child function returns precisely these states in this order. -/
-private def childVector (s : State) (entries : List ℕ) : List State :=
-  entries.map (fun x => child s (x/64) (x%64))
-
-private def siblings (xs : List State) (offset count : ℕ) : List State :=
-  (xs.drop offset).take count
-
-/-- Each slice supplies its own kernel decision at the concrete application.
-    Taking the slice from a named child vector avoids recomputing successors. -/
-private theorem verifyGroup (xs : List State) (offset count size data : ℕ)
-    (checked : checkPlan L0 L1 B (decodeOpcodes size data) (siblings xs offset count) = true :=
-      by decide +kernel) : Every (siblings xs offset count) :=
-  block _ _ checked
-
-private theorem verifySplit (s : State) {xs : List State} (covered : Every xs)
-    (checked : B s = some xs := by decide +kernel) : Safe s :=
-  split s covered checked
-
-private def a0 : State := no383Initial
-private def ca0 := childVector a0 [48068,63429,48705,97474,36034,47555,95172,73671,35649,27588,55237,214210,41411,165829]
-private def a1 := child a0 751 4
-private def ca1 := childVector a1 [63429,253895,48705,97474,95172,73671,285636,55237,214210,165829]
-private def a63 := child a1 761 1
-private def ca63 := childVector a63 [63429,253895,393163,95172,73671,285636,55237,214210,384451]
-private def a64 := child a63 991 5
-private def ca64 := childVector a64 [524237,393163,73671,442312,384451,576706,507331]
-private def a67 := child a64 1151 7
-private def ca67 := childVector a67 [524237,393163,384451,576706,507331,294594]
-private def a84 := child a67 6007 3
-private def ca84 := childVector a84 [524237,393163,2337732,507331]
-private def a89 := child a84 6143 11
-private def ca89 := childVector a89 [524237,507331,1572546]
-private def a90 := child a89 8191 13
-private def ca90 := childVector a90 [8388561,1572546,16775109]
-private def a92 := child a90 24571 2
-private def ca92 := childVector a92 [8388561,33554387,75431882,112116545,16775109,67100615,50321349]
-private def a93 := child a92 131071 17
-private def ca93 := childVector a93 [129892299,75431882,112116545,292004034,67100615,268433349]
-private def a118 := child a93 1048447 7
-private def ca118 := childVector a118 [1793865669,292004034,3149397965,1170259650,268433349]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem ha118 : Safe a118 := verifySplit a118 (join (verifyGroup ca118 0 4 13 3767591834) (verifyGroup ca118 4 1 88 3413279143621436140432852465988113319064551359423578211551823431050518000487744258517))
-#print axioms ha118
-end FleetCertificate.ForestChunks
+#print axioms FleetInitialSupport.residual_prime_dichotomy
