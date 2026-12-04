@@ -161,3 +161,7 @@ Read [BalancedCoreLift.md](BalancedCoreLift.md). Balanced bipartite colors bound
 ## Successor run: verified recurrent interface core
 
 Pinned run 47405312563 passed Support, JointWitnessHall and all six InterfaceCore declarations (11 total audits), no Lean warnings/errors and no unauthorized axioms. Promoted unchanged source SHA-256 `2e6d8779672e12a1eac504e6c5b74e2a60b6f1844e0009ce886aa135153bad89` with full receipt [HostedHelperCheck.run47405312563.json](HostedHelperCheck.run47405312563.json). There are now 25 verified helper records and no pending checks. The new degree/flow/parity/lopsided results in BalancedCoreLift.md are written mathematical arguments, not covered by this kernel receipt. Parent remains IN_PROGRESS with two holes, no official checker verdict or submission.
+
+## Successor run: short-clause component elimination
+
+Read [ShortCoreComponents.md](ShortCoreComponents.md). New written exact 2-SAT component gate (59) charges only unsatisfiable components after the long-clause exceptional relation, and (60) conditions independent long-rectangle probabilities on satisfiable short components. Finite test: 105 C5 and 514 Paley17 cases, with 5 and 50 strict improvements respectively, including Paley17 positive deficit. New ShortCore draft and scoped hosted check pending; no change to 25 verified helpers. Parent remains open.

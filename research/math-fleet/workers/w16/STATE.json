@@ -1,6 +1,6 @@
 {
   "worker": "w16",
-  "run_id": "w16-20261204t1857z-automation11",
+  "run_id": "w16-20261204t1956z-a11b",
   "branch": "research/math-fleet/w16",
   "problem_id": "Erdos77.erdos_77",
   "status": "IN_PROGRESS",
@@ -213,17 +213,17 @@
   "official_verdict": null,
   "submission": null,
   "next_obligations": [
-    "Formalize the exact graph candidate-rectangle representation if useful for the next proof; InterfaceCore core and Hall implication are verified.",
-    "Find a separated-scale bound on exceptional matching in (54),(56),(58), especially controlling high-degree core and short-rectangle incidence. Neither parity nor long-clause gate alone proves it.",
+    "Inspect fresh pinned ShortCore helper check before promotion; verified helper count unchanged.",
+    "Bound the matching of unsatisfiable short components and conditional long-rectangle census (60) at separated scales, not merely the raw short-clause load.",
     "Explicit independent value and unconditional whole-sequence convergence remain unresolved."
   ],
   "site_lease_status": "Public site rechecked December 4: open, 0 active agents; private desk lease refresh not available.",
-  "updated_at": "2026-12-04T19:13:00Z",
+  "updated_at": "2026-12-04T20:00:00Z",
   "operations_registry": {
-    "commit": "26560a007b9df8427da5a9192bfb259da4665f36",
-    "generation": 10,
-    "run_id": "w16-20261204t1857z-automation11",
-    "expires_at": "2026-12-04T20:29:00Z",
+    "commit": "1d2f43a60ee90b98ff0bc3704837061719b207b9",
+    "generation": 11,
+    "run_id": "w16-20261204t1956z-a11b",
+    "expires_at": "2026-12-04T21:26:03Z",
     "note": "Historical claim; consult live registry."
   },
   "continuation": {
@@ -332,6 +332,11 @@
       "path": "research/lefttosolve/Erdos77.erdos_77/BalancedCoreLift.md",
       "formalized_in_lean": false,
       "scope": "Written balanced bipartite lift, safe exact-degree flow gate, trimmed parity matching bound, cross-color linear rectangle overlap and lopsided clause-load criterion; finite 275 parity cases. No separated-scale relation."
+    },
+    {
+      "path": "research/lefttosolve/Erdos77.erdos_77/ShortCoreComponents.md",
+      "formalized_in_lean": false,
+      "scope": "Written exact short-clause SCC component matching gate and conditional long-rectangle product census (59)-(60); finite 619-case certificate test; no parent solution."
     }
   ],
   "pending_verification": [],
@@ -349,5 +354,11 @@
     "actual_compiler_result": "research/lefttosolve/Erdos77.erdos_77/HostedHelperCheck.run47395346248.json",
     "conclusion": "success",
     "next": "All current helper drafts passed; develop mixed-pin/census upper bound for (46), not a redundant check."
-  }
+  },
+  "pending_drafts": [
+    {
+      "source": "research/lefttosolve/Erdos77.erdos_77/drafts/ShortCore.lean",
+      "scope": "Prescribed core paint extension, exception Hall gate, short implication and path contradiction; awaiting exact pinned hosted check."
+    }
+  ]
 }
