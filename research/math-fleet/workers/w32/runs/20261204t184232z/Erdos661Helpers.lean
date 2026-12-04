@@ -1151,3 +1151,87 @@ theorem shiftedElekesBlock_eq_image_add
     exact (euclidean_pair_add (i : ℝ) (Real.sqrt (j : ℝ)) u v).symm
 
 end Fleet661
+
+namespace Fleet661
+
+lemma elekesColumn_point_injective (x : ℝ) :
+    Function.Injective (fun (j : ℕ) =>
+      (WithLp.toLp 2 ![x, Real.sqrt (j : ℝ)] :
+        EuclideanSpace ℝ (Fin 2))) := by
+  intro j k hjk
+  have hroot : Real.sqrt (j : ℝ) = Real.sqrt (k : ℝ) :=
+    congrArg (fun P : EuclideanSpace ℝ (Fin 2) => P (1 : Fin 2)) hjk
+  have hsq := congrArg (fun r : ℝ => r ^ 2) hroot
+  rw [Real.sq_sqrt (Nat.cast_nonneg j),
+    Real.sq_sqrt (Nat.cast_nonneg k)] at hsq
+  exact_mod_cast hsq
+
+/-- The exact size of the literal block, including the zero-parameter cases. -/
+theorem elekesBlock_card (m s : ℕ) :
+    (elekesBlock m s).card = m * s ^ 2 := by
+  classical
+  let C : ℕ → Finset (EuclideanSpace ℝ (Fin 2)) := fun (i : ℕ) =>
+    (Finset.Icc (s ^ 2 + 1 - i ^ 2) (s ^ 2 + m * s - i ^ 2)).image
+      (fun (j : ℕ) =>
+        (WithLp.toLp 2 ![(i : ℝ), Real.sqrt (j : ℝ)] :
+          EuclideanSpace ℝ (Fin 2)))
+  have hC (i : ℕ) (hi : i ∈ Finset.Icc 1 s) : (C i).card = m * s := by
+    calc
+      (C i).card =
+          (Finset.Icc (s ^ 2 + 1 - i ^ 2) (s ^ 2 + m * s - i ^ 2)).card :=
+        Finset.card_image_of_injective _ (elekesColumn_point_injective (i : ℝ))
+      _ = m * s := by
+        rw [Nat.card_Icc]
+        have hisq : i ^ 2 ≤ s ^ 2 := by
+          simpa only [pow_two] using
+            (Nat.mul_self_le_mul_self (Finset.mem_Icc.mp hi).2)
+        omega
+  have hdisjoint :
+      (Finset.Icc 1 s : Set ℕ).PairwiseDisjoint C := by
+    intro i hi k hk hik
+    apply Finset.disjoint_left.mpr
+    intro P hPi hPk
+    obtain ⟨j, _, hjP⟩ := Finset.mem_image.mp hPi
+    obtain ⟨l, _, hlP⟩ := Finset.mem_image.mp hPk
+    have hcoord : (i : ℝ) = (k : ℝ) :=
+      congrArg (fun Q : EuclideanSpace ℝ (Fin 2) => Q (0 : Fin 2))
+        (hjP.trans hlP.symm)
+    apply hik
+    exact_mod_cast hcoord
+  calc
+    (elekesBlock m s).card = ((Finset.Icc 1 s).biUnion C).card := rfl
+    _ = ∑ i ∈ Finset.Icc 1 s, (C i).card := Finset.card_biUnion hdisjoint
+    _ = ∑ _i ∈ Finset.Icc 1 s, m * s := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      exact hC i hi
+    _ = s * (m * s) := by simp
+    _ = m * s ^ 2 := by ring
+
+/-- Translation preserves the exact block size. -/
+theorem shiftedElekesBlock_card (m s : ℕ) (u v : ℝ) :
+    (shiftedElekesBlock m s u v).card = m * s ^ 2 := by
+  classical
+  have hinj : Function.Injective (fun P : EuclideanSpace ℝ (Fin 2) =>
+      P + (WithLp.toLp 2 ![u, v] : EuclideanSpace ℝ (Fin 2))) := by
+    intro P Q hPQ
+    exact add_right_cancel hPQ
+  rw [shiftedElekesBlock_eq_image_add,
+    Finset.card_image_of_injective _ hinj, elekesBlock_card]
+
+/-- In terms of the actual number n of points in each block,
+the translated-block obstruction is m*n ≤ 4 times the distance count. -/
+theorem elekesBlock_mul_card_le_four_mul_crossDistanceSet_card
+    (m s : ℕ) (hs : 1 ≤ s) (hms : 4 ≤ m * s) (u v : ℝ) :
+    m * (elekesBlock m s).card ≤
+      4 * (Erdos661.crossDistanceSet (elekesBlock m s)
+        (shiftedElekesBlock m s u v)).card := by
+  calc
+    m * (elekesBlock m s).card = (m * s) ^ 2 := by
+      rw [elekesBlock_card]
+      ring
+    _ ≤ 4 * (Erdos661.crossDistanceSet (elekesBlock m s)
+        (shiftedElekesBlock m s u v)).card :=
+      nat_sq_le_four_mul_elekesBlock_crossDistanceSet_card m s hs hms u v
+
+end Fleet661
