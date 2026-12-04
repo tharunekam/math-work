@@ -1235,3 +1235,270 @@ theorem elekesBlock_mul_card_le_four_mul_crossDistanceSet_card
       nat_sq_le_four_mul_elekesBlock_crossDistanceSet_card m s hs hms u v
 
 end Fleet661
+
+open scoped Pointwise
+
+namespace Fleet661
+
+noncomputable def crossedRationalLeftPoint (scale : ℝ) (x y : ℚ) :
+    EuclideanSpace ℝ (Fin 2) :=
+  WithLp.toLp 2 ![(x : ℝ), scale * (y : ℝ)]
+
+noncomputable def crossedRationalRightPoint (scale : ℝ) (x y : ℚ) :
+    EuclideanSpace ℝ (Fin 2) :=
+  WithLp.toLp 2 ![scale * (x : ℝ), (y : ℝ)]
+
+noncomputable def crossedRationalLeft (X Y : Finset ℚ) (scale : ℝ) :
+    Finset (EuclideanSpace ℝ (Fin 2)) := by
+  classical
+  exact (X ×ˢ Y).image (fun xy : ℚ × ℚ =>
+    crossedRationalLeftPoint scale xy.1 xy.2)
+
+noncomputable def crossedRationalRight (X Y : Finset ℚ) (scale : ℝ) :
+    Finset (EuclideanSpace ℝ (Fin 2)) := by
+  classical
+  exact (X ×ˢ Y).image (fun xy : ℚ × ℚ =>
+    crossedRationalRightPoint scale xy.1 xy.2)
+
+lemma crossedRational_point_dist_sq (scale : ℝ) (x y z w : ℚ) :
+    dist (crossedRationalLeftPoint scale x y)
+      (crossedRationalRightPoint scale z w) ^ 2 =
+      ((x : ℝ) - scale * (z : ℝ)) ^ 2 +
+        (scale * (y : ℝ) - (w : ℝ)) ^ 2 := by
+  rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two]
+  change dist (x : ℝ) (scale * (z : ℝ)) ^ 2 +
+      dist (scale * (y : ℝ)) (w : ℝ) ^ 2 =
+    ((x : ℝ) - scale * (z : ℝ)) ^ 2 +
+      (scale * (y : ℝ) - (w : ℝ)) ^ 2
+  simp only [Real.dist_eq, sq_abs]
+
+lemma irrational_mul_rat_eq_rat_forces_zero
+    {scale : ℝ} (hscale : Irrational scale) {q r : ℚ}
+    (h : scale * (q : ℝ) = (r : ℝ)) : q = 0 := by
+  by_contra hq
+  exact (hscale.mul_ratCast hq).ne_rat r h
+
+/-- Positive rational first coordinates remove both possible square collisions. -/
+lemma irrational_scaled_rat_sub_sq_injective
+    {scale : ℝ} (hscale : Irrational scale) {y w y' w' : ℚ}
+    (hy : 0 < y) (hy' : 0 < y')
+    (heq : (scale * (y : ℝ) - (w : ℝ)) ^ 2 =
+      (scale * (y' : ℝ) - (w' : ℝ)) ^ 2) :
+    y = y' ∧ w = w' := by
+  have hfactor :
+      ((scale * (y : ℝ) - (w : ℝ)) -
+          (scale * (y' : ℝ) - (w' : ℝ))) *
+        ((scale * (y : ℝ) - (w : ℝ)) +
+          (scale * (y' : ℝ) - (w' : ℝ))) = 0 := by
+    linear_combination heq
+  rcases mul_eq_zero.mp hfactor with hdiff | hsum
+  · have hlinear :
+        scale * ((y - y' : ℚ) : ℝ) = ((w - w' : ℚ) : ℝ) := by
+      push_cast
+      linear_combination hdiff
+    have hzero : y - y' = 0 :=
+      irrational_mul_rat_eq_rat_forces_zero hscale hlinear
+    have hyy : y = y' := sub_eq_zero.mp hzero
+    have hww : (w : ℝ) = (w' : ℝ) := by
+      rw [hyy] at hdiff
+      linarith only [hdiff]
+    exact ⟨hyy, by exact_mod_cast hww⟩
+  · have hlinear :
+        scale * ((y + y' : ℚ) : ℝ) = ((w + w' : ℚ) : ℝ) := by
+      push_cast
+      linear_combination hsum
+    have hzero : y + y' = 0 :=
+      irrational_mul_rat_eq_rat_forces_zero hscale hlinear
+    exact False.elim ((ne_of_gt (add_pos hy hy')) hzero)
+
+lemma crossedRational_fixed_horizontal_injective
+    (scale : ℝ) (hscale : Irrational scale) (x z : ℚ)
+    (Y : Finset ℚ) (hYpos : ∀ y ∈ Y, 0 < y) :
+    Set.InjOn
+      (fun yw : ℚ × ℚ =>
+        dist (crossedRationalLeftPoint scale x yw.1)
+          (crossedRationalRightPoint scale z yw.2))
+      (Y ×ˢ Y) := by
+  intro p hp q hq heq
+  have hsq := congrArg (fun r : ℝ => r ^ 2) heq
+  simp only [crossedRational_point_dist_sq] at hsq
+  have hpq := irrational_scaled_rat_sub_sq_injective hscale
+    (hYpos p.1 (Finset.mem_product.mp hp).1)
+    (hYpos q.1 (Finset.mem_product.mp hq).1)
+    (add_left_cancel hsq)
+  exact Prod.ext hpq.1 hpq.2
+
+lemma crossedRational_fixed_vertical_injective
+    (scale : ℝ) (hscale : Irrational scale) (y w : ℚ)
+    (X : Finset ℚ) (hXpos : ∀ x ∈ X, 0 < x) :
+    Set.InjOn
+      (fun xz : ℚ × ℚ =>
+        dist (crossedRationalLeftPoint scale xz.1 y)
+          (crossedRationalRightPoint scale xz.2 w))
+      (X ×ˢ X) := by
+  intro p hp q hq heq
+  have hsq := congrArg (fun r : ℝ => r ^ 2) heq
+  simp only [crossedRational_point_dist_sq] at hsq
+  have hhorizontal := add_right_cancel hsq
+  have hswap :
+      (scale * (p.2 : ℝ) - (p.1 : ℝ)) ^ 2 =
+        (scale * (q.2 : ℝ) - (q.1 : ℝ)) ^ 2 := by
+    linear_combination hhorizontal
+  have hpq := irrational_scaled_rat_sub_sq_injective hscale
+    (hXpos p.2 (Finset.mem_product.mp hp).2)
+    (hXpos q.2 (Finset.mem_product.mp hq).2)
+    hswap
+  exact Prod.ext hpq.2 hpq.1
+
+lemma crossedRational_Y_card_sq_le
+    (X Y : Finset ℚ) (scale : ℝ) (hscale : Irrational scale)
+    (hX : X.Nonempty) (hYpos : ∀ y ∈ Y, 0 < y) :
+    Y.card ^ 2 ≤
+      (Erdos661.crossDistanceSet (crossedRationalLeft X Y scale)
+        (crossedRationalRight X Y scale)).card := by
+  classical
+  obtain ⟨x, hx⟩ := hX
+  let f : ℚ × ℚ → ℝ := fun yw =>
+    dist (crossedRationalLeftPoint scale x yw.1)
+      (crossedRationalRightPoint scale x yw.2)
+  have hbound : (Y ×ˢ Y).card ≤
+      (Erdos661.crossDistanceSet (crossedRationalLeft X Y scale)
+        (crossedRationalRight X Y scale)).card := by
+    apply Finset.card_le_card_of_injOn f
+    · intro p hp
+      obtain ⟨hp1, hp2⟩ := Finset.mem_product.mp hp
+      have hL : crossedRationalLeftPoint scale x p.1 ∈
+          crossedRationalLeft X Y scale :=
+        Finset.mem_image.mpr
+          ⟨(x, p.1), Finset.mem_product.mpr ⟨hx, hp1⟩, rfl⟩
+      have hR : crossedRationalRightPoint scale x p.2 ∈
+          crossedRationalRight X Y scale :=
+        Finset.mem_image.mpr
+          ⟨(x, p.2), Finset.mem_product.mpr ⟨hx, hp2⟩, rfl⟩
+      exact Finset.mem_image.mpr
+        ⟨(crossedRationalLeftPoint scale x p.1,
+          crossedRationalRightPoint scale x p.2),
+          Finset.mem_product.mpr ⟨hL, hR⟩, rfl⟩
+    · exact crossedRational_fixed_horizontal_injective scale hscale x x Y hYpos
+  simpa only [Finset.card_product, pow_two] using hbound
+
+lemma crossedRational_X_card_sq_le
+    (X Y : Finset ℚ) (scale : ℝ) (hscale : Irrational scale)
+    (hY : Y.Nonempty) (hXpos : ∀ x ∈ X, 0 < x) :
+    X.card ^ 2 ≤
+      (Erdos661.crossDistanceSet (crossedRationalLeft X Y scale)
+        (crossedRationalRight X Y scale)).card := by
+  classical
+  obtain ⟨y, hy⟩ := hY
+  let f : ℚ × ℚ → ℝ := fun xz =>
+    dist (crossedRationalLeftPoint scale xz.1 y)
+      (crossedRationalRightPoint scale xz.2 y)
+  have hbound : (X ×ˢ X).card ≤
+      (Erdos661.crossDistanceSet (crossedRationalLeft X Y scale)
+        (crossedRationalRight X Y scale)).card := by
+    apply Finset.card_le_card_of_injOn f
+    · intro p hp
+      obtain ⟨hp1, hp2⟩ := Finset.mem_product.mp hp
+      have hL : crossedRationalLeftPoint scale p.1 y ∈
+          crossedRationalLeft X Y scale :=
+        Finset.mem_image.mpr
+          ⟨(p.1, y), Finset.mem_product.mpr ⟨hp1, hy⟩, rfl⟩
+      have hR : crossedRationalRightPoint scale p.2 y ∈
+          crossedRationalRight X Y scale :=
+        Finset.mem_image.mpr
+          ⟨(p.2, y), Finset.mem_product.mpr ⟨hp2, hy⟩, rfl⟩
+      exact Finset.mem_image.mpr
+        ⟨(crossedRationalLeftPoint scale p.1 y,
+          crossedRationalRightPoint scale p.2 y),
+          Finset.mem_product.mpr ⟨hL, hR⟩, rfl⟩
+    · exact crossedRational_fixed_vertical_injective scale hscale y y X hXpos
+  simpa only [Finset.card_product, pow_two] using hbound
+
+theorem crossedRational_max_card_sq_le
+    (X Y : Finset ℚ) (scale : ℝ) (hscale : Irrational scale)
+    (hX : X.Nonempty) (hY : Y.Nonempty)
+    (hXpos : ∀ x ∈ X, 0 < x) (hYpos : ∀ y ∈ Y, 0 < y) :
+    max (X.card ^ 2) (Y.card ^ 2) ≤
+      (Erdos661.crossDistanceSet (crossedRationalLeft X Y scale)
+        (crossedRationalRight X Y scale)).card :=
+  max_le (crossedRational_X_card_sq_le X Y scale hscale hY hXpos)
+    (crossedRational_Y_card_sq_le X Y scale hscale hX hYpos)
+
+theorem crossedRational_product_card_le
+    (X Y : Finset ℚ) (scale : ℝ) (hscale : Irrational scale)
+    (hX : X.Nonempty) (hY : Y.Nonempty)
+    (hXpos : ∀ x ∈ X, 0 < x) (hYpos : ∀ y ∈ Y, 0 < y) :
+    X.card * Y.card ≤
+      (Erdos661.crossDistanceSet (crossedRationalLeft X Y scale)
+        (crossedRationalRight X Y scale)).card := by
+  have hmax := crossedRational_max_card_sq_le X Y scale hscale hX hY hXpos hYpos
+  have hprod : X.card * Y.card ≤ max (X.card ^ 2) (Y.card ^ 2) := by
+    rcases le_total X.card Y.card with hXY | hYX
+    · calc
+        X.card * Y.card ≤ Y.card * Y.card := Nat.mul_le_mul_right Y.card hXY
+        _ = Y.card ^ 2 := (pow_two Y.card).symm
+        _ ≤ max (X.card ^ 2) (Y.card ^ 2) := le_max_right _ _
+    · calc
+        X.card * Y.card ≤ X.card * X.card := Nat.mul_le_mul_left X.card hYX
+        _ = X.card ^ 2 := (pow_two X.card).symm
+        _ ≤ max (X.card ^ 2) (Y.card ^ 2) := le_max_left _ _
+  exact hprod.trans hmax
+
+theorem crossedRationalLeft_card
+    (X Y : Finset ℚ) (scale : ℝ) (hscale : Irrational scale) :
+    (crossedRationalLeft X Y scale).card = X.card * Y.card := by
+  classical
+  have hinj : Function.Injective (fun xy : ℚ × ℚ =>
+      crossedRationalLeftPoint scale xy.1 xy.2) := by
+    intro p q hpq
+    have hxR : (p.1 : ℝ) = (q.1 : ℝ) :=
+      congrArg (fun P : EuclideanSpace ℝ (Fin 2) => P (0 : Fin 2)) hpq
+    have hyR : scale * (p.2 : ℝ) = scale * (q.2 : ℝ) :=
+      congrArg (fun P : EuclideanSpace ℝ (Fin 2) => P (1 : Fin 2)) hpq
+    have hx : p.1 = q.1 := by exact_mod_cast hxR
+    have hy : p.2 = q.2 := by
+      have h : (p.2 : ℝ) = (q.2 : ℝ) := mul_left_cancel₀ hscale.ne_zero hyR
+      exact_mod_cast h
+    exact Prod.ext hx hy
+  calc
+    (crossedRationalLeft X Y scale).card = (X ×ˢ Y).card :=
+      Finset.card_image_of_injective _ hinj
+    _ = X.card * Y.card := by simp only [Finset.card_product]
+
+theorem crossedRationalRight_card
+    (X Y : Finset ℚ) (scale : ℝ) (hscale : Irrational scale) :
+    (crossedRationalRight X Y scale).card = X.card * Y.card := by
+  classical
+  have hinj : Function.Injective (fun xy : ℚ × ℚ =>
+      crossedRationalRightPoint scale xy.1 xy.2) := by
+    intro p q hpq
+    have hxR : scale * (p.1 : ℝ) = scale * (q.1 : ℝ) :=
+      congrArg (fun P : EuclideanSpace ℝ (Fin 2) => P (0 : Fin 2)) hpq
+    have hyR : (p.2 : ℝ) = (q.2 : ℝ) :=
+      congrArg (fun P : EuclideanSpace ℝ (Fin 2) => P (1 : Fin 2)) hpq
+    have hx : p.1 = q.1 := by
+      have h : (p.1 : ℝ) = (q.1 : ℝ) := mul_left_cancel₀ hscale.ne_zero hxR
+      exact_mod_cast h
+    have hy : p.2 = q.2 := by exact_mod_cast hyR
+    exact Prod.ext hx hy
+  calc
+    (crossedRationalRight X Y scale).card = (X ×ˢ Y).card :=
+      Finset.card_image_of_injective _ hinj
+    _ = X.card * Y.card := by simp only [Finset.card_product]
+
+theorem crossedRational_disjoint
+    (X Y : Finset ℚ) (scale : ℝ) (hscale : Irrational scale)
+    (hXpos : ∀ x ∈ X, 0 < x) :
+    Disjoint (crossedRationalLeft X Y scale) (crossedRationalRight X Y scale) := by
+  classical
+  apply Finset.disjoint_left.mpr
+  intro P hPleft hPright
+  obtain ⟨⟨x, y⟩, hxy, hleft⟩ := Finset.mem_image.mp hPleft
+  obtain ⟨⟨z, w⟩, hzw, hright⟩ := Finset.mem_image.mp hPright
+  have hz : z ≠ 0 := ne_of_gt (hXpos z (Finset.mem_product.mp hzw).1)
+  have hcoord : (x : ℝ) = scale * (z : ℝ) :=
+    congrArg (fun Q : EuclideanSpace ℝ (Fin 2) => Q (0 : Fin 2))
+      (hleft.trans hright.symm)
+  exact (hscale.mul_ratCast hz).ne_rat x hcoord.symm
+
+end Fleet661
