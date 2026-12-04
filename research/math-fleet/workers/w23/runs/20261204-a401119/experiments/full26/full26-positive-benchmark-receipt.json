@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a401119",
+  "scope": "Three actual n=26 standard Frobenius representatives, benchmark only. Ordinary D1 census exhausts every even input-pair representative, not a sample.",
+  "known_list_blob": "6e5af55fcf248296402959b722edee2902674b20",
+  "source_blob": "326f9726e9337b71744b85d2cf8a841f9e68be11",
+  "probe_prerequisite_blob": "eeeade52eaf2100c86380e6ca0c8c7b4e642bb77",
+  "comparison_blob": "71195e08750f2efdc294625e244aaa3c8b62b7b4",
+  "comparison_prerequisite_blob": "b01c759fc6da5857c3502500b3352aad12f5fafb",
+  "measurement_wrapper_blob": "1e3d20934e50ad36c76784a17393f02862d6d9a7",
+  "compile_command": "g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Werror -pedantic full26-positives.cpp -o full26-positives",
+  "compile_exit": 0,
+  "comparison_command": "python3 full26-positive-compare.py full26-positive-reps.tsv benchmark full26-positive-primary-benchmark.tsv full26-positive-independent-benchmark.tsv",
+  "comparison_exit": 0,
+  "primary": {
+    "exact_command": [
+      "timeout",
+      "--signal=KILL",
+      "180s",
+      "./full26-positives",
+      "full26-positive-reps.tsv",
+      "primary",
+      "benchmark",
+      "150"
+    ],
+    "max_rss_kib_linux": 788452,
+    "returncode": 0,
+    "system_seconds": 1.239215,
+    "user_seconds": 13.637798,
+    "wall_seconds": 15.244148008998309
+  },
+  "independent": {
+    "exact_command": [
+      "timeout",
+      "--signal=KILL",
+      "180s",
+      "./full26-positives",
+      "full26-positive-reps.tsv",
+      "independent",
+      "benchmark",
+      "150"
+    ],
+    "max_rss_kib_linux": 787724,
+    "returncode": 0,
+    "system_seconds": 2.808494,
+    "user_seconds": 9.794126,
+    "wall_seconds": 13.745191132999025
+  },
+  "artifacts": [
+    {
+      "name": "full26-positive-primary-benchmark.tsv",
+      "bytes": 651,
+      "sha": "dd27213b14692b3ce452b2f7a4f360fb64e14a64"
+    },
+    {
+      "name": "full26-positive-independent-benchmark.tsv",
+      "bytes": 657,
+      "sha": "31ec044cb7ae12b43a13795b15ca98c9400b38f6"
+    },
+    {
+      "name": "full26-positive-primary-benchmark-time.json",
+      "bytes": 324,
+      "sha": "a1c446d9b14f2336df549923ca6c874d4017b696"
+    },
+    {
+      "name": "full26-positive-independent-benchmark-time.json",
+      "bytes": 327,
+      "sha": "d5c0f0b9e63aba102fd0b691f981ec9c23492274"
+    },
+    {
+      "name": "full26-positive-benchmark-compare.json",
+      "bytes": 3933,
+      "sha": "fbe7ccc64b42ad61b05d1f648e68f27c70f4ee94"
+    }
+  ],
+  "matched_representatives": [
+    5,
+    66559,
+    33554431
+  ],
+  "pair_evaluations_per_model": 100663296,
+  "field_polynomials": [
+    67108935,
+    118489089
+  ],
+  "known_remaining_representatives_not_yet_checked": 22,
+  "all_25_models_completed": false,
+  "lean_verified": false
+}
