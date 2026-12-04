@@ -5,16 +5,16 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
   "source_input": "probe.lean",
+  "source_sha256": "e146a4ec10a472e81c0d840c1192b42ca58248466af1bc83d5b84b5c938989ec",
   "import_module": "Mathlib",
   "timeout_seconds": 900,
   "expected_prerequisite": {
     "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean",
     "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36"
   },
+  "purpose": "Isolated Numeric8 comparison: same 104-node state, opcode stream, Direct cap, short-factor oracle, eager/fused traversal; only prefilter divisor products before eraseDups. Includes theorem that ordered rawChoices and children are unchanged.",
   "exact_target_import_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
-  "source_sha256": "0d7dc3bf7ef1918c432b4a4316832cd64fc5e8646d24b7465514178c07c889d1",
   "inspect_target_inventory": false,
-  "purpose": "Isolated ordinary 104-state kernel check with short proper-factor dispatcher, single-pass child validation, and eager child value materialization; compare with the two verified identical slices.",
   "helper_sources": [
     {
       "path": "certificate/CertificateCore.lean",
@@ -65,7 +65,11 @@
       "path": "certificate/CertificateEagerChildren.lean",
       "scope": "prefix before theorem eagerChildren_sound",
       "source_sha256": "b7ee20883745cd6e27fe69e2a207bbabfb19aae0cc9b437f5317d43278809d13"
+    },
+    {
+      "path": "certificate/CertificateBoundedChoices.lean",
+      "bytes": 5075,
+      "sha256": "02e63897ace2689e996f406949fc367382618a2a5016092dd6eb9b5bd8dbf0dd"
     }
-  ],
-  "requested_helper_axiom_reports": []
+  ]
 }
