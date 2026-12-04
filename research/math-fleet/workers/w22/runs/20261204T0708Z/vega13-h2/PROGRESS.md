@@ -125,3 +125,7 @@ All indexed endpoint, indicator, neighbor and edge sums are now proved exact for
 ### Twenty-one replayed outer cells and shared kernel proof
 
 The updated portable delivery contains 21 distinct affine covers on the canonical threshold partition. Its source packets, compact integers, and exact independent decoding receipts reproduce 25 quadratic leaves in 49,296 raw bytes. Eleven cells remain open in this delivery. The generic proof connecting every needed integer check to an actual sparse half now passes Lean (source AffineLeafProgram).
+
+### Cell 29 and residual propagation
+
+A complete 9-leaf affine cover closes strengthened cell 29 in exact arithmetic (8 splits, 99 policies, 2,574 capacity identities). The compressed evidence here includes the source, wire representation, replay checker and both receipts. There are now 22 externally completed regions. Independently audited 32 new linear implications across the eleven residual contexts of the previous sweep: failure of a sparse half forces the other crown inequality to be strictly false when one threshold is known. These implications alone close no region. Fresh quote-exact upstream filing check returned no matching open PR.
