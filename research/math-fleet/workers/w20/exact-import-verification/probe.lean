@@ -1,9 +1,1354 @@
 import Mathlib
 
-/- FactorDispatch104: isolated ordinary kernel computation for one actual 104-node
-no281 subtree. No full-root program is declared or evaluated. -/
+open scoped BigOperators
 
-/- Component: certificate/CertificateCore.lean -/
+section
+
+open scoped BigOperators
+
+namespace FleetGapAfter383
+
+theorem prod_id_le_prod_succ (S : Finset ℕ) :
+    (∏ s ∈ S, s) ≤ ∏ s ∈ S, (s + 1) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert a S ha ih =>
+    simp only [Finset.prod_insert ha]
+    exact Nat.mul_le_mul (Nat.le_succ a) ih
+
+theorem scalar_gap (P A B r : ℕ) (hP : 0 < P) (hB : 0 < B) (hBA : B ≤ A)
+    (heq : (1048576 * P + 1) * (49152 * (r + 1) * A) =
+      P * (51664184073 * r * B)) : 414 ≤ r := by
+  have hN : 0 < P * B := Nat.mul_pos hP hB
+  have hbound : P * B * (51539607552 * (r + 1)) ≤
+      P * B * (51664184073 * r) := by
+    calc
+      P * B * (51539607552 * (r + 1)) =
+          (1048576 * P) * (49152 * (r + 1) * B) := by ring
+      _ ≤ (1048576 * P) * (49152 * (r + 1) * A) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hBA)
+      _ ≤ (1048576 * P + 1) * (49152 * (r + 1) * A) :=
+        Nat.mul_le_mul_right _ (Nat.le_succ _)
+      _ = P * B * (51664184073 * r) := by rw [heq]; ring
+  by_contra hbad
+  have hr : r ≤ 413 := by omega
+  have hcoeff : 51664184073 * r < 51539607552 * (r + 1) := by omega
+  have hstrict := Nat.mul_lt_mul_of_pos_left hcoeff hN
+  omega
+
+theorem gap_after_383 (p : ℕ) (R : Finset ℕ) (hp : 20 ≤ p)
+    (hR : ∀ r ∈ R, 0 < r) (h127 : 127 ∈ R) (h383 : 383 ∈ R)
+    (heq : (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ s ∈ R, s)) :
+    ∀ r ∈ R, r ≠ 127 → r ≠ 383 → 414 ≤ r := by
+  classical
+  intro r hr hr127 hr383
+  let T : Finset ℕ := ((R.erase 127).erase 383).erase r
+  let A : ℕ := ∏ s ∈ T, (s + 1)
+  let B : ℕ := ∏ s ∈ T, s
+  let P : ℕ := 2 ^ (p - 20)
+  have h383e : 383 ∈ R.erase 127 := by simp [h383]
+  have hre : r ∈ (R.erase 127).erase 383 := by simp [hr, hr127, hr383]
+  have hT : T ⊆ R := by
+    intro s hs
+    exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hs))
+  have hB : 0 < B := by
+    dsimp [B]
+    exact Finset.prod_pos (fun s hs => hR s (hT hs))
+  have hP : 0 < P := by dsimp [P]; positivity
+  have hBA : B ≤ A := prod_id_le_prod_succ T
+  have hL : (∏ s ∈ R, (s + 1)) = 49152 * (r + 1) * A := by
+    rw [← Finset.mul_prod_erase R (fun s : ℕ => s + 1) h127,
+      ← Finset.mul_prod_erase (R.erase 127) (fun s : ℕ => s + 1) h383e,
+      ← Finset.mul_prod_erase ((R.erase 127).erase 383) (fun s : ℕ => s + 1) hre]
+    dsimp [A, T]
+    ring
+  have hN : (∏ s ∈ R, s) = 48641 * r * B := by
+    rw [← Finset.mul_prod_erase R (fun s : ℕ => s) h127,
+      ← Finset.mul_prod_erase (R.erase 127) (fun s : ℕ => s) h383e,
+      ← Finset.mul_prod_erase ((R.erase 127).erase 383) (fun s : ℕ => s) hre]
+    dsimp [B, T]
+    ring
+  have hpow : 2 ^ p = 1048576 * P := by
+    calc
+      2 ^ p = 2 ^ ((p - 20) + 20) := by congr 1; omega
+      _ = 2 ^ (p - 20) * 2 ^ 20 := pow_add _ _ _
+      _ = 1048576 * P := by dsimp [P]; ring
+  have hscalar : (1048576 * P + 1) * (49152 * (r + 1) * A) =
+      P * (51664184073 * r * B) := by
+    calc
+      (1048576 * P + 1) * (49152 * (r + 1) * A) =
+          (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) := by rw [hpow, hL]
+      _ = 2 ^ (p - 20) * 1062153 * (∏ s ∈ R, s) := heq
+      _ = P * (51664184073 * r * B) := by rw [hN]; dsimp [P]; ring
+  exact scalar_gap P A B r hP hB hBA hscalar
+
+end FleetGapAfter383
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetRefinedForest
+
+/-- Removing a distinguished terminal costs at most C, including when the
+    distinguished vertex was not terminal. -/
+theorem weighted_erase_cap (E : Finset ℕ) (z : ℕ) (f : ℕ → ℚ) (C : ℚ)
+    (nonneg : ∀ r ∈ E, 0 ≤ f r) (one : 1 ≤ C) (cap : f z ≤ C) :
+    (∏ r ∈ E, f r) ≤ C * (∏ r ∈ E.erase z, f r) := by
+  classical
+  by_cases hz : z ∈ E
+  · rw [← Finset.mul_prod_erase E f hz]
+    exact mul_le_mul_of_nonneg_right cap
+      (Finset.prod_nonneg (fun r hr => nonneg r (Finset.mem_of_mem_erase hr)))
+  · have erase : E.erase z = E := by
+      ext r
+      constructor
+      · exact Finset.mem_of_mem_erase
+      · intro hr
+        exact Finset.mem_erase.mpr ⟨fun eq => hz (eq ▸ hr), hr⟩
+    rw [erase]
+    calc
+      (∏ r ∈ E, f r) = 1 * (∏ r ∈ E, f r) := by ring
+      _ ≤ C * (∏ r ∈ E, f r) :=
+        mul_le_mul_of_nonneg_right one (Finset.prod_nonneg nonneg)
+
+/-- The refined charge never exceeds the original terminal charge. In particular
+    this bounds the reserved large seed's charge by (z+1)/(z-1). -/
+theorem refined_charge_le (r g : ℕ) (hr : 1 < r) (growth : 2 * r ≤ g + 1) :
+    (((r : ℚ) + 1) / r) * (((g : ℚ) + 1) / ((g : ℚ) - 1)) ≤
+      ((r : ℚ) + 1) / ((r : ℚ) - 1) := by
+  have rr : (1 : ℚ) < r := by exact_mod_cast hr
+  have gr : 2 * (r : ℚ) ≤ (g : ℚ) + 1 := by exact_mod_cast growth
+  have gg : (1 : ℚ) < g := by linarith
+  have wbound : ((g : ℚ) + 1) / ((g : ℚ) - 1) ≤ (r : ℚ) / ((r : ℚ) - 1) := by
+    apply (div_le_div_iff₀ (by linarith : 0 < (g : ℚ) - 1)
+      (by linarith : 0 < (r : ℚ) - 1)).mpr
+    nlinarith
+  calc
+    (((r : ℚ) + 1) / r) * (((g : ℚ) + 1) / ((g : ℚ) - 1)) ≤
+        (((r : ℚ) + 1) / r) * ((r : ℚ) / ((r : ℚ) - 1)) :=
+      mul_le_mul_of_nonneg_left wbound (by positivity)
+    _ = ((r : ℚ) + 1) / ((r : ℚ) - 1) := by
+      have nz : (r : ℚ) ≠ 0 := by linarith
+      have nz1 : (r : ℚ) - 1 ≠ 0 := by linarith
+      field_simp
+
+
+theorem weighted_leaf_product (T E : Finset ℕ) (sub : E ⊆ T)
+    (u w : ℕ → ℚ) (positive : ∀ r ∈ T, 0 < u r)
+    (available : ∀ r ∈ T, 1 ≤ w r)
+    (child : ∀ i ∈ T \ E, ∃ r ∈ T, r ∣ i + 1)
+    (unique : ∀ r ∈ T, ∀ i ∈ T, ∀ j ∈ T,
+      r ∣ i + 1 → r ∣ j + 1 → i = j)
+    (step : ∀ r ∈ T, ∀ i ∈ T, r ∣ i + 1 → u i * w i ≤ w r) :
+    (∏ r ∈ T, u r) ≤ ∏ r ∈ E, (u r * w r) := by
+  classical
+  let I := T \ E
+  let v := fun r => u r * w r
+  choose! f hf using child
+  have inj : Set.InjOn f (I : Set ℕ) := by
+    intro i hi j hj same
+    exact unique _ (hf i hi).1 _ (Finset.mem_sdiff.mp hi).1
+      _ (Finset.mem_sdiff.mp hj).1 (hf i hi).2 (same ▸ (hf j hj).2)
+  have inc : I.image f ⊆ T := by
+    intro r hr
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hr
+    exact (hf i hi).1
+  have vpos {r : ℕ} (hr : r ∈ T) : 0 < v r :=
+    mul_pos (positive r hr) (zero_lt_one.trans_le (available r hr))
+  have bound (i : ℕ) (hi : i ∈ I) : v i ≤ w (f i) :=
+    step _ (hf i hi).1 _ (Finset.mem_sdiff.mp hi).1 (hf i hi).2
+  have paid : (∏ i ∈ I, v i) ≤ ∏ r ∈ T, w r := by
+    calc
+      (∏ i ∈ I, v i) ≤ ∏ i ∈ I, w (f i) :=
+        Finset.prod_le_prod
+          (fun i hi => (vpos (Finset.mem_sdiff.mp hi).1).le) bound
+      _ = ∏ r ∈ I.image f, w r := (Finset.prod_image inj).symm
+      _ ≤ ∏ r ∈ T, w r :=
+        Finset.prod_le_prod_of_subset_of_one_le inc
+          (fun r hr => zero_le_one.trans (available r (inc hr)))
+          (fun r hr _ => available r hr)
+  have identity : (∏ r ∈ T, w r) * (∏ r ∈ T, u r) = ∏ r ∈ T, v r := by
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_congr rfl (fun r _ => by dsimp [v]; ring)
+  have unonneg : 0 ≤ ∏ r ∈ T, u r :=
+    Finset.prod_nonneg (fun r hr => (positive r hr).le)
+  have total := mul_le_mul_of_nonneg_right paid unonneg
+  rw [identity] at total
+  have split : (∏ r ∈ I, v r) * (∏ r ∈ E, v r) = ∏ r ∈ T, v r :=
+    Finset.prod_sdiff sub
+  rw [← split] at total
+  have ipos : 0 < ∏ r ∈ I, v r :=
+    Finset.prod_pos (fun r hr => vpos (Finset.mem_sdiff.mp hr).1)
+  exact le_of_mul_le_mul_left total ipos
+
+/-- A certified lower bound g(r) for the first possible prime parent gives the
+    refined terminal charge ((r+1)/r) * ((g(r)+1)/(g(r)-1)). -/
+theorem refined_leaf_product (T E : Finset ℕ) (sub : E ⊆ T)
+    (large : ∀ r ∈ T, 1 < r)
+    (child : ∀ i ∈ T \ E, ∃ r ∈ T, r ∣ i + 1)
+    (unique : ∀ r ∈ T, ∀ i ∈ T, ∀ j ∈ T,
+      r ∣ i + 1 → r ∣ j + 1 → i = j)
+    (g : ℕ → ℕ)
+    (growth : ∀ r ∈ T, 2 * r ≤ g r + 1)
+    (first : ∀ r ∈ T, ∀ i ∈ T, r ∣ i + 1 → g r ≤ i) :
+    (∏ r ∈ T, (((r : ℚ) + 1) / r)) ≤
+      ∏ r ∈ E, ((((r : ℚ) + 1) / r) *
+        (((g r : ℚ) + 1) / ((g r : ℚ) - 1))) := by
+  let u := fun r : ℕ => ((r : ℚ) + 1) / r
+  let w := fun r : ℕ => ((g r : ℚ) + 1) / ((g r : ℚ) - 1)
+  have pos {r : ℕ} (hr : r ∈ T) : (1 : ℚ) < r := by exact_mod_cast large r hr
+  have lower {r : ℕ} (hr : r ∈ T) : 2 * (r : ℚ) ≤ (g r : ℚ) + 1 := by
+    exact_mod_cast growth r hr
+  have gpos {r : ℕ} (hr : r ∈ T) : (1 : ℚ) < g r := by
+    have := pos hr
+    have := lower hr
+    linarith
+  have upos (r : ℕ) (hr : r ∈ T) : 0 < u r := by
+    have := pos hr
+    dsimp [u]
+    apply div_pos <;> linarith
+  have wone (r : ℕ) (hr : r ∈ T) : 1 ≤ w r := by
+    have := gpos hr
+    dsimp [w]
+    exact (le_div_iff₀ (by linarith : 0 < (g r : ℚ) - 1)).mpr (by linarith)
+  have wbound {r : ℕ} (hr : r ∈ T) : w r ≤ (r : ℚ) / ((r : ℚ) - 1) := by
+    have rr := pos hr
+    have gg := gpos hr
+    have gr := lower hr
+    dsimp [w]
+    apply (div_le_div_iff₀ (by linarith : 0 < (g r : ℚ) - 1)
+      (by linarith : 0 < (r : ℚ) - 1)).mpr
+    nlinarith
+  have step (r : ℕ) (hr : r ∈ T) (i : ℕ) (hi : i ∈ T)
+      (edge : r ∣ i + 1) : u i * w i ≤ w r := by
+    have ii := pos hi
+    have gg := gpos hr
+    have gi : (g r : ℚ) ≤ i := by exact_mod_cast first r hr i hi edge
+    calc
+      u i * w i ≤ u i * ((i : ℚ) / ((i : ℚ) - 1)) :=
+        mul_le_mul_of_nonneg_left (wbound hi) (upos i hi).le
+      _ = ((i : ℚ) + 1) / ((i : ℚ) - 1) := by
+        have nz : (i : ℚ) ≠ 0 := by linarith
+        have nz1 : (i : ℚ) - 1 ≠ 0 := by linarith
+        dsimp [u]
+        field_simp
+      _ ≤ w r := by
+        dsimp [w]
+        apply (div_le_div_iff₀ (by linarith : 0 < (i : ℚ) - 1)
+          (by linarith : 0 < (g r : ℚ) - 1)).mpr
+        nlinarith
+  exact weighted_leaf_product T E sub u w upos wone child unique step
+
+end FleetRefinedForest
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetReservedTerminalBudget
+
+/-- Reserving a factor of three from one specified successor is valid even when
+    that successor is not terminal. The reserved vertex must be absent from E. -/
+theorem reserved_terminal_budget (R E : Finset ℕ) (sub : E ⊆ R)
+    (p v c z : ℕ) (hz : z ∈ R) (hzE : z ∉ E)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (pr : ∀ r ∈ R, r.Prime ∧ 3 < r)
+    (terminal : ∀ x ∈ E, ∀ r ∈ R, ¬ r ∣ x + 1)
+    (bal : (2 ^ p + 1) * (∏ x ∈ R, (x + 1)) =
+      2 ^ (p - v) * c * (∏ r ∈ R, r)) :
+    (9 * (∏ x ∈ E, (x + 1))) ∣ 2 ^ (p - v) * c := by
+  classical
+  have insub : insert z E ⊆ R := Finset.insert_subset hz sub
+  have spend : 3 * (∏ x ∈ E, (x + 1)) ∣ ∏ x ∈ R, (x + 1) := by
+    have whole := Finset.prod_dvd_prod_of_subset (insert z E) R
+      (fun x : ℕ => x + 1) insub
+    rw [Finset.prod_insert hzE] at whole
+    exact (Nat.mul_dvd_mul reserve (dvd_refl _)).trans whole
+  have div0 : (3 * (3 * (∏ x ∈ E, (x + 1)))) ∣
+      (2 ^ p + 1) * (∏ x ∈ R, (x + 1)) := Nat.mul_dvd_mul seed spend
+  have div : (9 * (∏ x ∈ E, (x + 1))) ∣
+      (2 ^ p + 1) * (∏ x ∈ R, (x + 1)) := by
+    convert div0 using 1; ring
+  rw [bal] at div
+  have co : (9 * (∏ x ∈ E, (x + 1))).Coprime (∏ r ∈ R, r) := by
+    apply Nat.Coprime.prod_right
+    intro r hr
+    have rp := (pr r hr).1
+    have rt := (pr r hr).2
+    have c3 : (3 : ℕ).Coprime r :=
+      (Nat.coprime_primes Nat.prime_three rp).mpr (by omega)
+    apply Nat.Coprime.mul_left
+    · change (3 ^ 2).Coprime r
+      exact c3.pow_left 2
+    · apply Nat.Coprime.prod_left
+      intro x hx
+      exact (rp.coprime_iff_not_dvd.mpr (terminal x hx r hr)).symm
+  exact co.dvd_of_dvd_mul_right div
+
+def charge (r : ℕ) : ℚ := ((r : ℚ) + 1) / ((r : ℚ) - 1)
+
+theorem charge_one_le {r : ℕ} (hr : 1 < r) : 1 ≤ charge r := by
+  have h : (1 : ℚ) < r := by exact_mod_cast hr
+  dsimp [charge]
+  exact (le_div_iff₀ (by linarith : 0 < (r : ℚ) - 1)).mpr (by linarith)
+
+theorem charge_nonneg {r : ℕ} (hr : 1 < r) : 0 ≤ charge r :=
+  zero_le_one.trans (charge_one_le hr)
+
+theorem charge_antitone {a b : ℕ} (ha : 1 < a) (hab : a ≤ b) :
+    charge b ≤ charge a := by
+  have haq : (1 : ℚ) < a := by exact_mod_cast ha
+  have habq : (a : ℚ) ≤ b := by exact_mod_cast hab
+  dsimp [charge]
+  apply (div_le_div_iff₀ (by linarith : 0 < (b : ℚ) - 1)
+    (by linarith : 0 < (a : ℚ) - 1)).mpr
+  nlinarith
+
+/-- A seed z with 2p dividing z-1 has a negligible charge for large p. -/
+theorem seed_charge_bound {p z : ℕ} (hp : 0 < p) (hz : 2 * p + 1 ≤ z) :
+    charge z ≤ ((p : ℚ) + 1) / p := by
+  have hpq : (0 : ℚ) < p := by exact_mod_cast hp
+  have hzq : 2 * (p : ℚ) + 1 ≤ z := by exact_mod_cast hz
+  dsimp [charge]
+  apply (div_le_div_iff₀ (by linarith : 0 < (z : ℚ) - 1) hpq).mpr
+  nlinarith
+
+/-- If at most k terminals remain beyond a cutoff, their charges admit this
+    conservative upper bound. A separate integer certificate supplies k. -/
+theorem charge_product_le_pow (E : Finset ℕ) (M k : ℕ) (hM : 1 < M)
+    (cut : ∀ r ∈ E, M ≤ r) (card : E.card ≤ k) :
+    (∏ r ∈ E, charge r) ≤ charge M ^ k := by
+  calc
+    (∏ r ∈ E, charge r) ≤ ∏ _r ∈ E, charge M :=
+      Finset.prod_le_prod
+        (fun r hr => charge_nonneg (lt_of_lt_of_le hM (cut r hr)))
+        (fun r hr => charge_antitone hM (cut r hr))
+    _ = charge M ^ E.card := by simp
+    _ ≤ charge M ^ k := pow_le_pow_right₀ (charge_one_le hM) card
+
+/-- Interface for a finite terminal knapsack certificate: bound the small
+    terminals by B and count the remaining terminals. This lemma deliberately
+    leaves the finite certificate and token-count proof as explicit hypotheses. -/
+theorem charge_knapsack_bound (E : Finset ℕ) (M k : ℕ) (B : ℚ)
+    (hM : 1 < M) (large : ∀ r ∈ E, 1 < r)
+    (small : (∏ r ∈ E.filter (fun r => r ≤ M), charge r) ≤ B)
+    (card : (E \ E.filter (fun r => r ≤ M)).card ≤ k) :
+    (∏ r ∈ E, charge r) ≤ B * charge M ^ k := by
+  classical
+  let S := E.filter (fun r => r ≤ M)
+  have sub : S ⊆ E := Finset.filter_subset _ _
+  have cut : ∀ r ∈ E \ S, M ≤ r := by
+    intro r hr
+    obtain ⟨hrE, hrS⟩ := Finset.mem_sdiff.mp hr
+    have notle : ¬ r ≤ M := by
+      intro h
+      exact hrS (Finset.mem_filter.mpr ⟨hrE, h⟩)
+    omega
+  have tail := charge_product_le_pow (E \ S) M k hM cut card
+  have nonneg : 0 ≤ ∏ r ∈ S, charge r :=
+    Finset.prod_nonneg (fun r hr => charge_nonneg (large r (sub hr)))
+  calc
+    (∏ r ∈ E, charge r) =
+        (∏ r ∈ E \ S, charge r) * (∏ r ∈ S, charge r) :=
+      (Finset.prod_sdiff sub).symm
+    _ ≤ charge M ^ k * B :=
+      mul_le_mul tail small nonneg (pow_nonneg (charge_nonneg hM) k)
+    _ = B * charge M ^ k := by ring
+
+/-- Removing z from a terminal product costs at most its single terminal charge,
+    whether or not z was terminal. This avoids counting its factor three twice. -/
+theorem terminal_charge_erase_le (E : Finset ℕ) (z : ℕ)
+    (large : ∀ r ∈ E, 1 < r) (hz : 1 < z) :
+    (∏ r ∈ E, charge r) ≤ charge z * (∏ r ∈ E.erase z, charge r) := by
+  classical
+  by_cases hzE : z ∈ E
+  · exact le_of_eq (Finset.mul_prod_erase E charge hzE).symm
+  · have erase : E.erase z = E := by
+      ext r
+      constructor
+      · exact Finset.mem_of_mem_erase
+      · intro hr
+        exact Finset.mem_erase.mpr ⟨fun eq => hzE (eq ▸ hr), hr⟩
+    rw [erase]
+    calc
+      (∏ r ∈ E, charge r) = 1 * (∏ r ∈ E, charge r) := by ring
+      _ ≤ charge z * (∏ r ∈ E, charge r) :=
+        mul_le_mul_of_nonneg_right (charge_one_le hz)
+          (Finset.prod_nonneg (fun r hr => charge_nonneg (large r hr)))
+
+end FleetReservedTerminalBudget
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetTerminalTokenCount
+
+/-- An odd prime's total valuation in terminal successors is bounded by its
+    valuation in the fixed odd numerator; powers of two contribute nothing. -/
+theorem odd_prime_budget (E : Finset ℕ) (k D q : ℕ)
+    (hD : D ≠ 0) (hq : q.Prime) (hq2 : q ≠ 2)
+    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
+    (∑ r ∈ E, (r + 1).factorization q) ≤ D.factorization q := by
+  have hprod : (∏ r ∈ E, (r + 1)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr (fun r _ => Nat.succ_ne_zero r)
+  have hpow : (2 : ℕ) ^ k ≠ 0 := by positivity
+  have h := (Nat.factorization_prime_le_iff_dvd hprod (mul_ne_zero hpow hD)).mpr
+    budget q hq
+  rw [Nat.factorization_prod_apply (fun r _ => Nat.succ_ne_zero r),
+    Nat.factorization_mul hpow hD, Finsupp.add_apply,
+    Nat.Prime.factorization_pow Nat.prime_two, Finsupp.single_apply] at h
+  simpa [Ne.symm hq2] using h
+
+/-- A terminal using at least one odd token counts against the total token
+    multiplicity, including multiplicity of three. Pure powers of two must be
+    handled separately and are intentionally excluded by the `uses` hypothesis. -/
+theorem card_le_odd_token_budget (E Q : Finset ℕ) (k D : ℕ)
+    (hD : D ≠ 0)
+    (primes : ∀ q ∈ Q, q.Prime ∧ q ≠ 2)
+    (uses : ∀ r ∈ E, ∃ q ∈ Q, q ∣ r + 1)
+    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
+    E.card ≤ ∑ q ∈ Q, D.factorization q := by
+  classical
+  have one (r : ℕ) (hr : r ∈ E) :
+      1 ≤ ∑ q ∈ Q, (r + 1).factorization q := by
+    obtain ⟨q, hq, hd⟩ := uses r hr
+    have lower := (primes q hq).1.factorization_pos_of_dvd
+      (Nat.succ_ne_zero r) hd
+    change 0 < (r + 1).factorization q at lower
+    have upper : (r + 1).factorization q ≤ ∑ t ∈ Q, (r + 1).factorization t :=
+      Finset.single_le_sum (fun t _ => Nat.zero_le _) hq
+    exact (Nat.succ_le_of_lt lower).trans upper
+  calc
+    E.card = ∑ _r ∈ E, 1 := by simp
+    _ ≤ ∑ r ∈ E, ∑ q ∈ Q, (r + 1).factorization q := Finset.sum_le_sum one
+    _ = ∑ q ∈ Q, ∑ r ∈ E, (r + 1).factorization q := Finset.sum_comm
+    _ ≤ ∑ q ∈ Q, D.factorization q := Finset.sum_le_sum (fun q hq =>
+      odd_prime_budget E k D q hD (primes q hq).1 (primes q hq).2 budget)
+
+/-- Cancel the seed's factor three and the reserved successor's factor three. -/
+theorem cancel_reserved_nine (E : Finset ℕ) (k D : ℕ)
+    (budget : 9 * (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * (9 * D)) :
+    (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D := by
+  apply Nat.dvd_of_mul_dvd_mul_left (by norm_num : 0 < 9)
+  convert budget using 1; ring
+
+end FleetTerminalTokenCount
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetPureTerminalTail
+
+theorem reciprocal_charge_loss (M : Finset ℕ) (large : ∀ r ∈ M, 1 < r) :
+    1 - (∏ r ∈ M, (((r : ℚ) - 1) / (r + 1))) ≤
+      ∑ r ∈ M, 2 / ((r : ℚ) + 1) := by
+  classical
+  revert large
+  induction M using Finset.induction_on with
+  | empty => intro _; simp
+  | @insert a M ha ih =>
+    intro large
+    have a1 : (1 : ℚ) < a := by exact_mod_cast large a (Finset.mem_insert_self a M)
+    have rest : ∀ r ∈ M, 1 < r := fun r hr => large r (Finset.mem_insert_of_mem hr)
+    have ih' := ih rest
+    rw [Finset.prod_insert ha, Finset.sum_insert ha]
+    let u := ∏ r ∈ M, (((r : ℚ) - 1) / (r + 1))
+    have hu : u ≤ 1 := Finset.prod_le_one
+      (fun r hr => by
+        have rr : (1 : ℚ) < r := by exact_mod_cast rest r hr
+        apply div_nonneg <;> linarith)
+      (fun r _ => (div_le_one (by positivity)).mpr (by linarith))
+    have rel : ((a : ℚ) - 1) / (a + 1) = 1 - 2 / (a + 1) := by
+      field_simp; ring
+    change 1 - ((a : ℚ) - 1) / (a + 1) * u ≤ _
+    change 1 - u ≤ _ at ih'
+    rw [rel]
+    have pos : 0 ≤ 2 / ((a : ℚ) + 1) := by positivity
+    nlinarith [mul_nonneg pos (sub_nonneg.mpr hu)]
+
+/-- The exponent map is injective because its power determines r+1. Thus even
+    allowing every integer exponent gives a geometric reciprocal bound. -/
+theorem pure_reciprocal_tail (M : Finset ℕ) (A : ℕ)
+    (powers : ∀ r ∈ M, ∃ e : ℕ, A ≤ e ∧ r + 1 = 2 ^ e) :
+    (∑ r ∈ M, 2 / ((r : ℚ) + 1)) ≤ 4 / (2 : ℚ) ^ A := by
+  classical
+  choose! e he using powers
+  let j := fun r => e r - A
+  let K := M.image j
+  have form {r : ℕ} (hr : r ∈ M) : r + 1 = 2 ^ A * 2 ^ (j r) := by
+    have h := (he r hr).2
+    have split : e r = A + j r := by dsimp [j]; have := (he r hr).1; omega
+    rwa [split, pow_add] at h
+  have inj : Set.InjOn j (M : Set ℕ) := by
+    intro a ha b hb same
+    have f := form ha
+    rw [same, ← form hb] at f
+    omega
+  obtain ⟨N, sub⟩ := K.exists_nat_subset_range
+  have geom (n : ℕ) : ∑ x ∈ Finset.range n, (1 / (2 : ℚ) ^ x) = 2 - 2 / 2 ^ n := by
+    induction n with
+    | zero => norm_num
+    | succ n ih => rw [Finset.sum_range_succ, ih, pow_succ]; field_simp; ring
+  have g : (∑ x ∈ K, (1 / (2 : ℚ) ^ x)) ≤ 2 := by
+    have u := Finset.sum_le_sum_of_subset_of_nonneg
+      (f := fun x : ℕ => 1 / (2 : ℚ) ^ x) sub (fun _ _ _ => by positivity)
+    rw [geom] at u
+    exact u.trans (sub_le_self _ (by positivity))
+  have ident : (∑ r ∈ M, 2 / ((r : ℚ) + 1)) =
+      (2 / (2 : ℚ) ^ A) * (∑ x ∈ K, 1 / (2 : ℚ) ^ x) := by
+    rw [Finset.mul_sum]
+    change _ = ∑ x ∈ M.image j, (2 / (2 : ℚ) ^ A) * (1 / (2 : ℚ) ^ x)
+    rw [Finset.sum_image inj]
+    apply Finset.sum_congr rfl
+    intro r hr
+    have f : (r : ℚ) + 1 = (2 : ℚ) ^ A * 2 ^ (j r) := by exact_mod_cast form hr
+    rw [f]
+    ring
+  rw [ident]
+  calc
+    (2 / (2 : ℚ) ^ A) * (∑ x ∈ K, 1 / (2 : ℚ) ^ x) ≤
+        (2 / (2 : ℚ) ^ A) * 2 := mul_le_mul_of_nonneg_left g (by positivity)
+    _ = 4 / (2 : ℚ) ^ A := by ring
+
+/-- A universal multiplicative cap for every finite collection of pure terminal
+    successors whose exponents are at least A. No primality test is needed. -/
+theorem pure_charge_tail (M : Finset ℕ) (A : ℕ) (hA : 3 ≤ A)
+    (powers : ∀ r ∈ M, ∃ e : ℕ, A ≤ e ∧ r + 1 = 2 ^ e) :
+    (∏ r ∈ M, (((r : ℚ) + 1) / ((r : ℚ) - 1))) ≤
+      (2 : ℚ) ^ A / ((2 : ℚ) ^ A - 4) := by
+  have large : ∀ r ∈ M, 1 < r := by
+    intro r hr
+    obtain ⟨e, he, eq⟩ := powers r hr
+    have lo := Nat.pow_le_pow_right (by decide : 0 < 2) (hA.trans he)
+    norm_num at lo
+    omega
+  have loss := (reciprocal_charge_loss M large).trans (pure_reciprocal_tail M A powers)
+  let P := ∏ r ∈ M, (((r : ℚ) + 1) / ((r : ℚ) - 1))
+  have positive : 0 < P := by
+    apply Finset.prod_pos
+    intro r hr
+    have rr : (1 : ℚ) < r := by exact_mod_cast large r hr
+    apply div_pos <;> linarith
+  have invert : (∏ r ∈ M, (((r : ℚ) - 1) / (r + 1))) * P = 1 := by
+    dsimp [P]
+    rw [← Finset.prod_mul_distrib]
+    have each : ∀ r ∈ M,
+        (((r : ℚ) - 1) / (r + 1)) * (((r : ℚ) + 1) / ((r : ℚ) - 1)) = 1 := by
+      intro r hr
+      have rr : (1 : ℚ) < r := by exact_mod_cast large r hr
+      have nz1 : (r : ℚ) - 1 ≠ 0 := by linarith
+      have nz2 : (r : ℚ) + 1 ≠ 0 := by linarith
+      field_simp
+    rw [Finset.prod_congr rfl each]
+    simp
+  have bound : (1 - 4 / (2 : ℚ) ^ A) * P ≤ 1 := by
+    have lower : 1 - 4 / (2 : ℚ) ^ A ≤
+        ∏ r ∈ M, (((r : ℚ) - 1) / (r + 1)) := by linarith
+    have h := mul_le_mul_of_nonneg_right lower positive.le
+    rwa [invert] at h
+  have lo : (8 : ℚ) ≤ 2 ^ A := by
+    calc
+      (8 : ℚ) = 2 ^ 3 := by norm_num
+      _ ≤ 2 ^ A := pow_le_pow_right₀ (by norm_num) hA
+  have cancel : (2 : ℚ) ^ A * (1 - 4 / (2 : ℚ) ^ A) = (2 : ℚ) ^ A - 4 := by
+    field_simp
+  have scaled := mul_le_mul_of_nonneg_left bound (by positivity : (0 : ℚ) ≤ 2 ^ A)
+  rw [← mul_assoc, cancel, mul_one] at scaled
+  apply (le_div_iff₀ (by linarith : (0 : ℚ) < 2 ^ A - 4)).mpr
+  simpa only [mul_comm] using scaled
+
+end FleetPureTerminalTail
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetResidualStep
+
+/-- Remove a selected support prime while preserving the exact balance.
+    The factor d is the selected successor's odd part; no approximation is used. -/
+theorem erase_balance (p v a d b r : ℕ) (R : Finset ℕ)
+    (hd : 0 < d) (hvp : v + a ≤ p) (hr : r ∈ R)
+    (hsucc : r + 1 = 2 ^ a * d)
+    (bal : (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) =
+      2 ^ (p - v) * (d * b) * (∏ s ∈ R, s)) :
+    (2 ^ p + 1) * (∏ s ∈ R.erase r, (s + 1)) =
+      2 ^ (p - (v + a)) * (b * r) * (∏ s ∈ R.erase r, s) := by
+  classical
+  have exp : p - v = a + (p - (v + a)) := by omega
+  rw [← Finset.mul_prod_erase R (fun s : ℕ => s + 1) hr,
+    ← Finset.mul_prod_erase R (fun s : ℕ => s) hr,
+    hsucc, exp, pow_add] at bal
+  apply Nat.eq_of_mul_eq_mul_left (Nat.mul_pos (by positivity : 0 < 2 ^ a) hd)
+  calc
+    (2 ^ a * d) * ((2 ^ p + 1) * (∏ s ∈ R.erase r, (s + 1))) =
+        (2 ^ p + 1) * ((2 ^ a * d) * (∏ s ∈ R.erase r, (s + 1))) := by ring
+    _ = (2 ^ a * 2 ^ (p - (v + a))) * (d * b) *
+        (r * (∏ s ∈ R.erase r, s)) := bal
+    _ = (2 ^ a * d) * (2 ^ (p - (v + a)) * (b * r) *
+        (∏ s ∈ R.erase r, s)) := by ring
+
+/-- A remaining prime does not divide the updated fixed numerator. -/
+theorem erase_regular (R : Finset ℕ) (D d b r : ℕ)
+    (hD : D = d * b) (hr : r ∈ R)
+    (pr : ∀ s ∈ R, s.Prime ∧ ¬ s ∣ D) :
+    ∀ s ∈ R.erase r, s.Prime ∧ ¬ s ∣ b * r := by
+  intro s hs
+  obtain ⟨hsr, hsR⟩ := Finset.mem_erase.mp hs
+  obtain ⟨sp, snD⟩ := pr s hsR
+  refine ⟨sp, ?_⟩
+  intro h
+  rcases sp.dvd_mul.mp h with hb | hrdiv
+  · exact snD (hD.symm ▸ dvd_mul_of_dvd_right hb d)
+  · exact hsr ((Nat.prime_dvd_prime_iff_eq sp (pr r hr).1).mp hrdiv)
+
+/-- The exact rational Euler product supplied by a positive natural balance. -/
+theorem ratio_identity (p v c : ℕ) (R : Finset ℕ)
+    (hv : v ≤ p) (pos : ∀ r ∈ R, 0 < r)
+    (bal : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - v) * c * (∏ r ∈ R, r)) :
+    (∏ r ∈ R, (((r : ℚ) + 1) / r)) =
+      ((2 : ℚ) ^ p / (2 ^ p + 1)) * ((c : ℚ) / 2 ^ v) := by
+  have power : (2 : ℚ) ^ (p - v) * 2 ^ v = 2 ^ p := by
+    rw [← pow_add, Nat.sub_add_cancel hv]
+  have mass : ((2 : ℚ) ^ p + 1) * (∏ r ∈ R, ((r : ℚ) + 1)) =
+      (2 : ℚ) ^ (p - v) * c * (∏ r ∈ R, (r : ℚ)) := by
+    have h := congrArg (fun n : ℕ => (n : ℚ)) bal
+    push_cast at h
+    exact h
+  have live : 0 < ∏ r ∈ R, (r : ℚ) :=
+    Finset.prod_pos (fun r hr => by exact_mod_cast pos r hr)
+  rw [Finset.prod_div_distrib]
+  calc
+    (∏ r ∈ R, ((r : ℚ) + 1)) / (∏ r ∈ R, (r : ℚ)) =
+        ((2 : ℚ) ^ (p - v) * c) / (2 ^ p + 1) := by
+      apply (div_eq_div_iff live.ne' (by positivity)).mpr
+      linarith only [mass]
+    _ = ((2 : ℚ) ^ p / (2 ^ p + 1)) * ((c : ℚ) / 2 ^ v) := by
+      rw [← power]
+      field_simp
+
+/-- A fixed rational lower bound, with its full dependence on the exponent. -/
+theorem ratio_lower (K p v c : ℕ) (R : Finset ℕ)
+    (hp : K < p) (hv : v ≤ p) (hc : 0 < c)
+    (pos : ∀ r ∈ R, 0 < r)
+    (bal : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - v) * c * (∏ r ∈ R, r)) :
+    ((2 : ℚ) ^ K / (2 ^ K + 1)) * ((c : ℚ) / 2 ^ v) <
+      ∏ r ∈ R, (((r : ℚ) + 1) / r) := by
+  rw [ratio_identity p v c R hv pos bal]
+  have powers : (2 : ℚ) ^ K < 2 ^ p := pow_lt_pow_right₀ (by norm_num) hp
+  have frac : (2 : ℚ) ^ K / (2 ^ K + 1) < 2 ^ p / (2 ^ p + 1) := by
+    apply (div_lt_div_iff₀ (by positivity) (by positivity)).mpr
+    linarith
+  exact mul_lt_mul_of_pos_right frac (by positivity)
+
+end FleetResidualStep
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetOddTerminalCost
+
+def oddCost (r : ℕ) : ℕ := (r + 1) / 2 ^ (r + 1).factorization 2
+
+theorem oddCost_pos (r : ℕ) : 0 < oddCost r :=
+  Nat.ordCompl_pos 2 (Nat.succ_ne_zero r)
+
+theorem oddCost_dvd (r : ℕ) : oddCost r ∣ r + 1 :=
+  Nat.ordCompl_dvd (r + 1) 2
+
+theorem oddCost_coprime_two (r : ℕ) : (oddCost r).Coprime 2 :=
+  (Nat.coprime_ordCompl Nat.prime_two (Nat.succ_ne_zero r)).symm
+
+theorem oddCost_eq_one_iff (r : ℕ) : oddCost r = 1 ↔ ∃ e : ℕ, r + 1 = 2 ^ e := by
+  constructor
+  · intro h
+    refine ⟨(r + 1).factorization 2, ?_⟩
+    have eq := Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2
+    change 2 ^ (r + 1).factorization 2 * oddCost r = r + 1 at eq
+    simpa only [h, mul_one] using eq.symm
+  · rintro ⟨e, he⟩
+    dsimp [oddCost]
+    rw [he]
+    exact Nat.ordCompl_self_pow Nat.prime_two
+
+theorem oddCost_gt_one (r : ℕ) (nonpure : ¬ ∃ e : ℕ, r + 1 = 2 ^ e) :
+    1 < oddCost r := by
+  have pos := oddCost_pos r
+  have ne : oddCost r ≠ 1 := fun h => nonpure ((oddCost_eq_one_iff r).mp h)
+  omega
+
+/-- Successors with the same odd part are separated by a factor of at least two. -/
+theorem dyadic_spacing (r0 r a b d : ℕ) (lt : r0 < r)
+    (form0 : r0 + 1 = 2 ^ a * d) (form : r + 1 = 2 ^ b * d) :
+    2 * r0 + 1 ≤ r := by
+  have ab : a < b := by
+    by_contra bad
+    have ba : b ≤ a := by omega
+    have powers := Nat.pow_le_pow_right (by decide : 0 < 2) ba
+    have products := Nat.mul_le_mul_right d powers
+    rw [← form, ← form0] at products
+    omega
+  have powers := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.succ_le_of_lt ab)
+  have twice : 2 * (r0 + 1) ≤ r + 1 := by
+    calc
+      2 * (r0 + 1) = 2 ^ (a + 1) * d := by rw [form0, pow_succ]; ring
+      _ ≤ 2 ^ b * d := Nat.mul_le_mul_right d powers
+      _ = r + 1 := form.symm
+  omega
+
+theorem same_cost_spacing (r0 r : ℕ) (lt : r0 < r)
+    (same : oddCost r = oddCost r0) : 2 * r0 + 1 ≤ r := by
+  apply dyadic_spacing r0 r ((r0 + 1).factorization 2)
+    ((r + 1).factorization 2) (oddCost r0) lt
+  · exact (Nat.ordProj_mul_ordCompl_eq_self (r0 + 1) 2).symm
+  · have eq := (Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2).symm
+    change r + 1 = 2 ^ (r + 1).factorization 2 * oddCost r at eq
+    simpa only [same] using eq
+
+/-- The generic charge of every later prime of a fixed odd cost is already
+    bounded by the first prime's Euler factor, and hence by its refined charge. -/
+theorem later_same_cost_charge_le (r0 r : ℕ) (hr0 : 1 < r0) (lt : r0 < r)
+    (same : oddCost r = oddCost r0) :
+    ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤ ((r0 : ℚ) + 1) / r0 := by
+  have gap : 2 * (r0 : ℚ) + 1 ≤ r := by exact_mod_cast same_cost_spacing r0 r lt same
+  have rr0 : (1 : ℚ) < r0 := by exact_mod_cast hr0
+  apply (div_le_div_iff₀ (by linarith : 0 < (r : ℚ) - 1)
+    (by linarith : 0 < (r0 : ℚ))).mpr
+  nlinarith
+
+/-- Prime-free conversion of the successor divisibility budget to an odd-cost
+    product budget, suitable for the scalar knapsack certificate. -/
+theorem odd_cost_product_dvd (E : Finset ℕ) (k D : ℕ)
+    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
+    (∏ r ∈ E, oddCost r) ∣ D := by
+  have co : (∏ r ∈ E, oddCost r).Coprime 2 := by
+    apply Nat.Coprime.prod_left
+    intro r _
+    exact oddCost_coprime_two r
+  have pointwise : ∀ F : Finset ℕ,
+      (∏ r ∈ F, oddCost r) ∣ ∏ r ∈ F, (r + 1) := by
+    intro F
+    induction F using Finset.induction_on with
+    | empty => simp
+    | @insert a F ha ih =>
+      rw [Finset.prod_insert ha, Finset.prod_insert ha]
+      exact Nat.mul_dvd_mul (oddCost_dvd a) ih
+  have div : (∏ r ∈ E, oddCost r) ∣ 2 ^ k * D :=
+    (pointwise E).trans budget
+  exact (co.pow_right k).dvd_of_dvd_mul_left div
+
+end FleetOddTerminalCost
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetPrimeTokenCount
+
+theorem prime_product_pos (ps : List ℕ) :
+    (∀ p ∈ ps, p.Prime) → 0 < ps.prod := by
+  induction ps with
+  | nil => intro _; simp
+  | cons p ps ih =>
+    intro primes
+    have hp := (primes p (by simp)).pos
+    have rest := ih (fun q hq => primes q (by simp [hq]))
+    exact Nat.mul_pos hp rest
+
+/-- Every nontrivial cost contributes at least one prime factor, with multiplicity. -/
+theorem card_le_primeFactors_product (E : Finset ℕ) (cost : ℕ → ℕ) :
+    (∀ r ∈ E, 1 < cost r) →
+      E.card ≤ (∏ r ∈ E, cost r).primeFactorsList.length := by
+  classical
+  induction E using Finset.induction_on with
+  | empty => intro _; simp
+  | @insert a E ha ih =>
+    intro big
+    have a1 : 1 < cost a := big a (Finset.mem_insert_self a E)
+    have rest : ∀ r ∈ E, 1 < cost r := fun r hr => big r (Finset.mem_insert_of_mem hr)
+    have ep : 0 < ∏ r ∈ E, cost r :=
+      Finset.prod_pos (fun r hr => lt_trans Nat.zero_lt_one (rest r hr))
+    have ap : 0 < cost a := by omega
+    have alen : 0 < (cost a).primeFactorsList.length := by
+      by_contra! zero
+      have nil := List.length_eq_zero_iff.mp
+        (show (cost a).primeFactorsList.length = 0 by omega)
+      exact ((Nat.primeFactorsList_ne_nil (cost a)).mpr a1) nil
+    have split := (Nat.perm_primeFactorsList_mul ap.ne' ep.ne').length_eq
+    rw [List.length_append] at split
+    have er := ih rest
+    have total : E.card + 1 ≤ (cost a * (∏ r ∈ E, cost r)).primeFactorsList.length := by
+      omega
+    simpa [ha] using total
+
+/-- A prime-token list gives the tail cardinality bound without evaluating the
+    factorization of its possibly enormous product. Repeated tokens are allowed. -/
+theorem card_le_prime_token_count (E : Finset ℕ) (cost : ℕ → ℕ) (ps : List ℕ)
+    (primes : ∀ p ∈ ps, p.Prime) (big : ∀ r ∈ E, 1 < cost r)
+    (budget : (∏ r ∈ E, cost r) ∣ ps.prod) : E.card ≤ ps.length := by
+  have nonzero : ps.prod ≠ 0 := (prime_product_pos ps primes).ne'
+  have sub := Nat.primeFactorsList_sublist_of_dvd budget nonzero
+  have length := (Nat.primeFactorsList_unique (n := ps.prod) rfl primes).length_eq
+  calc
+    E.card ≤ (∏ r ∈ E, cost r).primeFactorsList.length :=
+      card_le_primeFactors_product E cost big
+    _ ≤ ps.prod.primeFactorsList.length := sub.length_le
+    _ = ps.length := length.symm
+
+end FleetPrimeTokenCount
+
+end
+
+section
+
+namespace FleetDivisorEnumeration
+
+/-- All subproducts, with repeated prime tokens permitted in the input. -/
+def subproducts : List ℕ → Finset ℕ
+  | [] => {1}
+  | p :: ps => subproducts ps ∪ (subproducts ps).image (fun d => p * d)
+
+theorem mem_subproducts_dvd (ps : List ℕ) {d : ℕ}
+    (hd : d ∈ subproducts ps) : d ∣ ps.prod := by
+  induction ps generalizing d with
+  | nil => simpa [subproducts] using hd
+  | cons p ps ih =>
+    simp only [subproducts, Finset.mem_union] at hd
+    rcases hd with hd | hd
+    · exact dvd_mul_of_dvd_right (ih hd) p
+    · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hd
+      exact Nat.mul_dvd_mul_left p (ih ha)
+
+/-- Primality of the tokens makes the finite subproduct list complete. -/
+theorem dvd_mem_subproducts (ps : List ℕ)
+    (primes : ∀ p ∈ ps, p.Prime) {d : ℕ} (hd : d ∣ ps.prod) :
+    d ∈ subproducts ps := by
+  induction ps generalizing d with
+  | nil =>
+    have hd1 : d = 1 := Nat.dvd_one.mp hd
+    simp [subproducts, hd1]
+  | cons p ps ih =>
+    have pp := primes p (by simp)
+    have rest : ∀ q ∈ ps, q.Prime := fun q hq => primes q (by simp [hq])
+    change d ∣ p * ps.prod at hd
+    by_cases hpd : p ∣ d
+    · obtain ⟨a, rfl⟩ := hpd
+      have ha : a ∣ ps.prod := Nat.dvd_of_mul_dvd_mul_left pp.pos hd
+      apply Finset.mem_union_right
+      exact Finset.mem_image.mpr ⟨a, ih rest ha, rfl⟩
+    · have co : d.Coprime p := (pp.coprime_iff_not_dvd.mpr hpd).symm
+      have smaller : d ∣ ps.prod := co.dvd_of_dvd_mul_left hd
+      exact Finset.mem_union_left _ (ih rest smaller)
+
+/-- Binary extraction independent of a particular factorization API. -/
+theorem exists_two_pow_mul_odd (n : ℕ) :
+    0 < n → ∃ a d : ℕ, 0 < d ∧ Odd d ∧ n = 2 ^ a * d := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro hn
+    by_cases even : 2 ∣ n
+    · obtain ⟨m, rfl⟩ := even
+      have hm : 0 < m := by omega
+      have smaller : m < 2 * m := by omega
+      obtain ⟨a, d, hd, odd, eq⟩ := ih m smaller hm
+      refine ⟨a + 1, d, hd, odd, ?_⟩
+      rw [eq, pow_succ]
+      ring
+    · refine ⟨0, n, hn, ?_, by simp⟩
+      exact Nat.odd_iff.mpr (by omega)
+
+/-- The odd component of a divisor of a binary multiple divides the budget. -/
+theorem odd_component_dvd {a d k D n : ℕ}
+    (odd : Odd d) (form : n = 2 ^ a * d) (budget : n ∣ 2 ^ k * D) : d ∣ D := by
+  have dn : d ∣ n := by rw [form]; exact dvd_mul_left d (2 ^ a)
+  have total : d ∣ 2 ^ k * D := dn.trans budget
+  exact ((Nat.coprime_two_right.mpr odd).pow_right k).dvd_of_dvd_mul_left total
+
+/-- A power bound makes the exponent enumeration complete. -/
+theorem exponent_lt_of_bound {a d n A : ℕ} (hd : 0 < d)
+    (form : n = 2 ^ a * d) (bound : n < 2 ^ A) : a < A := by
+  have power : 2 ^ a ≤ n := by
+    rw [form]
+    exact Nat.le_mul_of_pos_right _ hd
+  exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp (power.trans_lt bound)
+
+end FleetDivisorEnumeration
+
+end
+
+section
+
+namespace FleetSuccessorCertificates
+
+/-- A proper divisor is a kernel-checkable certificate of compositeness. -/
+theorem not_prime_of_factor {n d : ℕ} (hd : 1 < d) (hdn : d < n)
+    (div : d ∣ n) : ¬ n.Prime := by
+  intro prime
+  rcases (Nat.dvd_prime prime).mp div with one | self <;> omega
+
+/-- Finite composite exclusions certify a lower bound for every prime parent. -/
+theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
+    (_K2 : 2 ≤ K)
+    (excluded : ∀ k : ℕ, 2 ≤ k → k < K → Even k → ¬ (k * r - 1).Prime) :
+    ∀ i : ℕ, i.Prime → 3 < i → r ∣ i + 1 → K * r ≤ i + 1 := by
+  intro i ip i3 edge
+  obtain ⟨k, eq⟩ := edge
+  have rodd := Nat.odd_iff.mp (rp.odd_of_ne_two (by omega))
+  have iodd := Nat.odd_iff.mp (ip.odd_of_ne_two (by omega))
+  have k2 : 2 ≤ k := by
+    by_contra small
+    have cases : k = 0 ∨ k = 1 := by omega
+    rcases cases with rfl | rfl
+    · simp at eq
+    · simp at eq
+      omega
+  have even : Even k := by
+    apply Nat.even_iff.mpr
+    have mods := congrArg (fun t : ℕ => t % 2) eq
+    rw [Nat.mul_mod, rodd] at mods
+    omega
+  by_contra bad
+  have eq' : i + 1 = k * r := by simpa [Nat.mul_comm] using eq
+  have kK : k < K := by
+    exact Nat.lt_of_mul_lt_mul_right (show k * r < K * r by omega)
+  have repr : i = k * r - 1 := by omega
+  exact excluded k k2 kK even (repr ▸ ip)
+
+end FleetSuccessorCertificates
+
+end
+
+section
+
+open scoped BigOperators
+open scoped Classical
+
+namespace FleetCoarseCutoff
+
+theorem pure_reciprocal_bound (E : Finset ℕ) (N : ℕ)
+    (lower : ∀ r ∈ E, N ≤ r)
+    (powers : ∀ r ∈ E, ∃ a : ℕ, r + 1 = 2 ^ a) :
+    (∑ r ∈ E, 2 / ((r : ℚ) + 1)) ≤ 4 / ((N : ℚ) + 1) := by
+  classical
+  by_cases nonempty : E.Nonempty
+  · let r0 := E.min' nonempty
+    have member : r0 ∈ E := E.min'_mem nonempty
+    obtain ⟨A, hA⟩ := powers r0 member
+    have bounded : ∀ r ∈ E, ∃ a : ℕ, A ≤ a ∧ r + 1 = 2 ^ a := by
+      intro r hr
+      obtain ⟨a, ha⟩ := powers r hr
+      have min : r0 ≤ r := E.min'_le r hr
+      have powle : 2 ^ A ≤ 2 ^ a := by omega
+      exact ⟨a, (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp powle, ha⟩
+    have tail := FleetPureTerminalTail.pure_reciprocal_tail E A bounded
+    have base : (N : ℚ) + 1 ≤ (2 : ℚ) ^ A := by
+      have h : N + 1 ≤ 2 ^ A := by have := lower r0 member; omega
+      exact_mod_cast h
+    calc
+      (∑ r ∈ E, 2 / ((r : ℚ) + 1)) ≤ 4 / (2 : ℚ) ^ A := tail
+      _ ≤ 4 / ((N : ℚ) + 1) :=
+        (div_le_div_iff₀ (by positivity) (by positivity)).mpr (by linarith)
+  · have empty : E = ∅ := Finset.not_nonempty_iff_eq_empty.mp nonempty
+    simp only [empty, Finset.sum_empty]
+    positivity
+
+/-- A coarse charge bound used only to make the next prime range finite.
+    The sharper knapsack bound is used to close leaves of the search. -/
+theorem terminal_product_bound (E : Finset ℕ) (N M : ℕ)
+    (cutoff : 2 * M + 3 < N)
+    (lower : ∀ r ∈ E, N ≤ r)
+    (card : (E.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)).card ≤ M) :
+    (∏ r ∈ E, (((r : ℚ) + 1) / ((r : ℚ) - 1))) ≤
+      ((N : ℚ) + 1) / ((N : ℚ) - (2 * (M : ℚ) + 3)) := by
+  classical
+  let P := E.filter (fun r => ∃ a : ℕ, r + 1 = 2 ^ a)
+  let Q := E \ P
+  have sub : P ⊆ E := Finset.filter_subset _ _
+  have Qeq : Q = E.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a) := by
+    ext r
+    simp only [Q, P, Finset.mem_sdiff, Finset.mem_filter]
+    tauto
+  have Qcard : Q.card ≤ M := by simpa only [Qeq] using card
+  have pure : (∑ r ∈ P, 2 / ((r : ℚ) + 1)) ≤ 4 / ((N : ℚ) + 1) :=
+    pure_reciprocal_bound P N (fun r hr => lower r (sub hr))
+      (fun r hr => (Finset.mem_filter.mp hr).2)
+  have other : (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) ≤
+      2 * (M : ℚ) / ((N : ℚ) + 1) := by
+    calc
+      (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) ≤ ∑ _r ∈ Q, 2 / ((N : ℚ) + 1) := by
+        apply Finset.sum_le_sum
+        intro r hr
+        have h : (N : ℚ) ≤ r := by
+          exact_mod_cast lower r (Finset.mem_sdiff.mp hr).1
+        apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+        linarith
+      _ = (Q.card : ℚ) * (2 / ((N : ℚ) + 1)) := by simp
+      _ ≤ (M : ℚ) * (2 / ((N : ℚ) + 1)) :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast Qcard) (by positivity)
+      _ = 2 * (M : ℚ) / ((N : ℚ) + 1) := by ring
+  have split : (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) +
+      (∑ r ∈ P, 2 / ((r : ℚ) + 1)) = ∑ r ∈ E, 2 / ((r : ℚ) + 1) :=
+    Finset.sum_sdiff sub
+  have total : (∑ r ∈ E, 2 / ((r : ℚ) + 1)) ≤
+      (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) := by
+    calc
+      (∑ r ∈ E, 2 / ((r : ℚ) + 1)) =
+          (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) +
+            (∑ r ∈ P, 2 / ((r : ℚ) + 1)) := split.symm
+      _ ≤ 2 * (M : ℚ) / ((N : ℚ) + 1) + 4 / ((N : ℚ) + 1) :=
+        add_le_add other pure
+      _ = (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) := by ring
+  have large : ∀ r ∈ E, 1 < r := by
+    intro r hr
+    have := lower r hr
+    omega
+  let product := ∏ r ∈ E, (((r : ℚ) + 1) / ((r : ℚ) - 1))
+  have positive : 0 < product := by
+    apply Finset.prod_pos
+    intro r hr
+    have h : (1 : ℚ) < r := by exact_mod_cast large r hr
+    apply div_pos <;> linarith
+  have invert : (∏ r ∈ E, (((r : ℚ) - 1) / (r + 1))) * product = 1 := by
+    dsimp [product]
+    rw [← Finset.prod_mul_distrib]
+    have each : ∀ r ∈ E, (((r : ℚ) - 1) / (r + 1)) *
+        (((r : ℚ) + 1) / ((r : ℚ) - 1)) = 1 := by
+      intro r hr
+      have h : (1 : ℚ) < r := by exact_mod_cast large r hr
+      have nz : (r : ℚ) - 1 ≠ 0 := by linarith
+      have nz' : (r : ℚ) + 1 ≠ 0 := by linarith
+      field_simp
+    rw [Finset.prod_congr rfl each]
+    simp
+  have loss := (FleetPureTerminalTail.reciprocal_charge_loss E large).trans total
+  have bounded : (1 - (2 * (M : ℚ) + 4) / ((N : ℚ) + 1)) * product ≤ 1 := by
+    have low : 1 - (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) ≤
+        ∏ r ∈ E, (((r : ℚ) - 1) / (r + 1)) := by linarith
+    have h := mul_le_mul_of_nonneg_right low positive.le
+    rwa [invert] at h
+  have cancel : ((N : ℚ) + 1) *
+      (1 - (2 * (M : ℚ) + 4) / ((N : ℚ) + 1)) =
+      (N : ℚ) - (2 * (M : ℚ) + 3) := by
+    field_simp
+    ring
+  have scaled := mul_le_mul_of_nonneg_left bounded (by positivity : (0 : ℚ) ≤ (N : ℚ) + 1)
+  rw [← mul_assoc, cancel, mul_one] at scaled
+  have cut : 2 * (M : ℚ) + 3 < N := by exact_mod_cast cutoff
+  apply (le_div_iff₀ (by linarith : (0 : ℚ) < (N : ℚ) - (2 * (M : ℚ) + 3))).mpr
+  simpa only [mul_comm] using scaled
+
+end FleetCoarseCutoff
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetMinimumTerminal
+
+/-- Odd prime successors grow by at least a factor of two along a divisor edge.
+    This is the same elementary argument as the canonical ancestor's growth lemma. -/
+theorem prime_successor_growth {q r : ℕ} (hq : q.Prime) (hr : r.Prime)
+    (q3 : 3 < q) (r3 : 3 < r) (divisor : q ∣ r + 1) : 2 * q ≤ r + 1 := by
+  obtain ⟨t, eq⟩ := divisor
+  have qo := hq.odd_of_ne_two (by omega)
+  have ro := hr.odd_of_ne_two (by omega)
+  have two : 2 ≤ t := by
+    by_contra! small
+    obtain ⟨a, ha⟩ := qo
+    obtain ⟨b, hb⟩ := ro
+    rcases (show t = 0 ∨ t = 1 by omega) with h | h <;> subst t <;> simp at eq
+    omega
+  simpa [eq, Nat.mul_comm] using Nat.mul_le_mul_right q two
+
+theorem minimum_is_terminal (R : Finset ℕ) (r : ℕ)
+    (primes : ∀ s ∈ R, s.Prime ∧ 3 < s) (member : r ∈ R)
+    (minimum : ∀ s ∈ R, r ≤ s) : ∀ q ∈ R, ¬ q ∣ r + 1 := by
+  intro q hq edge
+  have growth := prime_successor_growth (primes q hq).1 (primes r member).1
+    (primes q hq).2 (primes r member).2 edge
+  have lower := minimum q hq
+  have large := (primes r member).2
+  omega
+
+/-- The successor of the least remaining support prime spends only the current
+    odd budget and powers of two after reserving a three from Q and from z+1. -/
+theorem minimum_terminal_budget (p v D : ℕ) (R : Finset ℕ) (r z : ℕ)
+    (primes : ∀ s ∈ R, s.Prime ∧ 3 < s)
+    (member : r ∈ R) (minimum : ∀ s ∈ R, r ≤ s)
+    (seed_member : z ∈ R) (distinct : z ≠ r)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (balance : (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) =
+      2 ^ (p - v) * (9 * D) * (∏ s ∈ R, s)) :
+    r + 1 ∣ 2 ^ (p - v) * D := by
+  classical
+  have sub : ({r} : Finset ℕ) ⊆ R := Finset.singleton_subset_iff.mpr member
+  have no_seed : z ∉ ({r} : Finset ℕ) := by simpa using distinct
+  have terminal : ∀ x ∈ ({r} : Finset ℕ), ∀ q ∈ R, ¬ q ∣ x + 1 := by
+    intro x hx
+    have eq : x = r := Finset.mem_singleton.mp hx
+    subst x
+    exact minimum_is_terminal R r primes member minimum
+  have reserved := FleetReservedTerminalBudget.reserved_terminal_budget
+    R {r} sub p v (9 * D) z seed_member no_seed seed reserve primes terminal balance
+  have cancelled := FleetTerminalTokenCount.cancel_reserved_nine {r} (p - v) D reserved
+  simpa using cancelled
+
+/-- A minimum support prime has a fully enumerated dyadic successor: a positive
+    exponent and a positive odd divisor of the current scalar budget. -/
+theorem minimum_dyadic_extraction (p v D : ℕ) (R : Finset ℕ) (r z : ℕ)
+    (primes : ∀ s ∈ R, s.Prime ∧ 3 < s)
+    (member : r ∈ R) (minimum : ∀ s ∈ R, r ≤ s)
+    (seed_member : z ∈ R) (distinct : z ≠ r)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (balance : (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) =
+      2 ^ (p - v) * (9 * D) * (∏ s ∈ R, s)) :
+    ∃ a d : ℕ, 1 ≤ a ∧ 0 < d ∧ Odd d ∧ r + 1 = 2 ^ a * d ∧ d ∣ D := by
+  have budget := minimum_terminal_budget p v D R r z primes member minimum
+    seed_member distinct seed reserve balance
+  obtain ⟨a, d, positive, odd, form⟩ :=
+    FleetDivisorEnumeration.exists_two_pow_mul_odd (r + 1) (by omega)
+  have divisor : d ∣ D := FleetDivisorEnumeration.odd_component_dvd odd form budget
+  have rodd := Nat.odd_iff.mp ((primes r member).1.odd_of_ne_two (by have := (primes r member).2; omega))
+  have dodd := Nat.odd_iff.mp odd
+  have exponent : 1 ≤ a := by
+    by_contra small
+    have zero : a = 0 := by omega
+    rw [zero, pow_zero, one_mul] at form
+    omega
+  exact ⟨a, d, exponent, positive, odd, form, divisor⟩
+
+end FleetMinimumTerminal
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetRoundedProduct
+
+theorem scaled_list_prod_nonneg (S : ℕ) (C : ℕ → ℕ) (xs : List ℕ) :
+    0 ≤ (xs.map (fun x => (C x : ℚ) / S)).prod := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.prod_cons]
+    exact mul_nonneg (by positivity) ih
+
+theorem rounding_step (S : ℕ) (up : ℕ → ℕ) (positive : 0 < S)
+    (cover : ∀ n : ℕ, n ≤ up n * S) (b c : ℕ) :
+    ((b : ℚ) / S) * ((c : ℚ) / S) ≤ (up (b * c) : ℚ) / S := by
+  have hs : (0 : ℚ) < S := by exact_mod_cast positive
+  have hs0 : (S : ℚ) ≠ 0 := ne_of_gt hs
+  have rounded : (b : ℚ) * c ≤ (up (b * c) : ℚ) * S := by exact_mod_cast cover (b * c)
+  calc
+    ((b : ℚ) / S) * ((c : ℚ) / S) = ((b : ℚ) * c) / ((S : ℚ) * S) := by ring
+    _ ≤ ((up (b * c) : ℚ) * S) / ((S : ℚ) * S) :=
+      div_le_div_of_nonneg_right rounded (by positivity)
+    _ = (up (b * c) : ℚ) / S := by field_simp
+
+/-- A fold which rounds every multiplication upward dominates the exact rational
+    product, with an arbitrary initial accumulator. -/
+theorem rounded_fold_ratio_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
+    (cover : ∀ n : ℕ, n ≤ up n * S) :
+    ∀ (xs : List ℕ) (b : ℕ),
+      ((b : ℚ) / S) * (xs.map (fun x => (C x : ℚ) / S)).prod ≤
+        ((xs.foldl (fun (v : ℕ) x => up (v * C x)) b : ℕ) : ℚ) / S := by
+  intro xs
+  induction xs with
+  | nil => intro b; simp
+  | cons x xs ih =>
+    intro b
+    simp only [List.map_cons, List.prod_cons, List.foldl_cons]
+    calc
+      ((b : ℚ) / S) * (((C x : ℚ) / S) *
+          (xs.map (fun y => (C y : ℚ) / S)).prod) =
+        (((b : ℚ) / S) * ((C x : ℚ) / S)) *
+          (xs.map (fun y => (C y : ℚ) / S)).prod := by ring
+      _ ≤ ((up (b * C x) : ℚ) / S) *
+          (xs.map (fun y => (C y : ℚ) / S)).prod :=
+        mul_le_mul_of_nonneg_right (rounding_step S up positive cover b (C x))
+          (scaled_list_prod_nonneg S C xs)
+      _ ≤ ((xs.foldl (fun (v : ℕ) y => up (v * C y)) (up (b * C x)) : ℕ) : ℚ) / S :=
+        ih (up (b * C x))
+
+theorem rounded_product_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
+    (cover : ∀ n : ℕ, n ≤ up n * S) (xs : List ℕ) :
+    (xs.map (fun x => (C x : ℚ) / S)).prod ≤
+      ((xs.foldl (fun (v : ℕ) x => up (v * C x)) S : ℕ) : ℚ) / S := by
+  have hs : (S : ℚ) ≠ 0 := by exact_mod_cast positive.ne'
+  simpa [hs] using rounded_fold_ratio_bound S up C positive cover xs S
+
+/-- Extra listed candidates can safely be charged whenever their factors are at
+    least one. This finite-set step is independent of the list fold encoding. -/
+theorem subset_product_le (A B : Finset ℕ) (S : ℕ) (C : ℕ → ℕ)
+    (sub : A ⊆ B) (one : ∀ x ∈ B, (1 : ℚ) ≤ (C x : ℚ) / S) :
+    (∏ x ∈ A, (C x : ℚ) / S) ≤ ∏ x ∈ B, (C x : ℚ) / S := by
+  exact Finset.prod_le_prod_of_subset_of_one_le sub
+    (fun _ _ => by positivity) (fun x hx _ => one x hx)
+
+end FleetRoundedProduct
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetSeparableTokenBound
+
+def primeWeight (weight : ℕ → ℚ) (n : ℕ) : ℚ :=
+  (n.primeFactorsList.map weight).prod
+
+theorem list_prod_one_le (weight : ℕ → ℚ) (one : ∀ q, 1 ≤ weight q)
+    (ps : List ℕ) : 1 ≤ (ps.map weight).prod := by
+  induction ps with
+  | nil => simp
+  | cons q ps ih =>
+    simp only [List.map_cons, List.prod_cons]
+    calc
+      1 ≤ (ps.map weight).prod := ih
+      _ = 1 * (ps.map weight).prod := (one_mul _).symm
+      _ ≤ weight q * (ps.map weight).prod :=
+        mul_le_mul_of_nonneg_right (one q) (le_trans (by norm_num) ih)
+
+theorem primeWeight_one_le (weight : ℕ → ℚ) (one : ∀ q, 1 ≤ weight q)
+    (n : ℕ) : 1 ≤ primeWeight weight n :=
+  list_prod_one_le weight one n.primeFactorsList
+
+theorem primeWeight_mul (weight : ℕ → ℚ) {a b : ℕ}
+    (ha : a ≠ 0) (hb : b ≠ 0) :
+    primeWeight weight (a * b) = primeWeight weight a * primeWeight weight b := by
+  unfold primeWeight
+  calc
+    ((a * b).primeFactorsList.map weight).prod =
+        ((a.primeFactorsList ++ b.primeFactorsList).map weight).prod :=
+      ((Nat.perm_primeFactorsList_mul ha hb).map weight).prod_eq
+    _ = (a.primeFactorsList.map weight).prod * (b.primeFactorsList.map weight).prod := by
+      rw [List.map_append, List.prod_append]
+
+/-- An explicit prime-token representation may replace factorization in every
+    executable certificate. Repetitions in `ps` are allowed. -/
+theorem primeWeight_eq_of_prime_tokens (weight : ℕ → ℚ) (ps : List ℕ) (n : ℕ)
+    (product : ps.prod = n) (primes : ∀ q ∈ ps, q.Prime) :
+    primeWeight weight n = (ps.map weight).prod := by
+  exact ((Nat.primeFactorsList_unique product primes).map weight).prod_eq.symm
+
+theorem primeWeight_mono_of_dvd (weight : ℕ → ℚ) (one : ∀ q, 1 ≤ weight q)
+    {a b : ℕ} (divides : a ∣ b) (positive : 0 < b) :
+    primeWeight weight a ≤ primeWeight weight b := by
+  obtain ⟨c, rfl⟩ := divides
+  have az : a ≠ 0 := by
+    intro zero
+    simpa [zero] using positive
+  have cz : c ≠ 0 := by
+    intro zero
+    simpa [zero] using positive
+  rw [primeWeight_mul weight az cz]
+  have nonnegative : 0 ≤ primeWeight weight a :=
+    le_trans (by norm_num) (primeWeight_one_le weight one a)
+  simpa only [mul_one] using
+    mul_le_mul_of_nonneg_left (primeWeight_one_le weight one c) nonnegative
+
+theorem primeWeight_prod (weight : ℕ → ℚ) (E : Finset ℕ) (cost : ℕ → ℕ) :
+    (∀ r ∈ E, 0 < cost r) →
+      primeWeight weight (∏ r ∈ E, cost r) = ∏ r ∈ E, primeWeight weight (cost r) := by
+  classical
+  induction E using Finset.induction_on with
+  | empty => intro _; simp [primeWeight]
+  | @insert a E absent ih =>
+    intro positive
+    have apos : 0 < cost a := positive a (Finset.mem_insert_self a E)
+    have rest : ∀ r ∈ E, 0 < cost r :=
+      fun r hr => positive r (Finset.mem_insert_of_mem hr)
+    have product_pos : 0 < ∏ r ∈ E, cost r := Finset.prod_pos rest
+    simp only [Finset.prod_insert absent]
+    rw [primeWeight_mul weight apos.ne' product_pos.ne', ih rest]
+
+theorem prime_tokens_prod_pos (ps : List ℕ) :
+    (∀ q ∈ ps, q.Prime) → 0 < ps.prod := by
+  induction ps with
+  | nil => intro _; simp
+  | cons q ps ih =>
+    intro primes
+    exact Nat.mul_pos (primes q (by simp)).pos
+      (ih (fun r hr => primes r (by simp [hr])))
+
+/-- Each terminal charge can be paid by the weights of its prime-factor tokens.
+    Divisibility of the total cost prevents any token from being overspent. -/
+theorem prod_le_token_product (ps : List ℕ) (primes : ∀ q ∈ ps, q.Prime)
+    (weight : ℕ → ℚ) (one : ∀ q, 1 ≤ weight q)
+    (E : Finset ℕ) (cost : ℕ → ℕ) (charge : ℕ → ℚ)
+    (large : ∀ r ∈ E, 1 < cost r)
+    (nonnegative : ∀ r ∈ E, 0 ≤ charge r)
+    (covered : ∀ r ∈ E, charge r ≤ primeWeight weight (cost r))
+    (budget : (∏ r ∈ E, cost r) ∣ ps.prod) :
+    (∏ r ∈ E, charge r) ≤ (ps.map weight).prod := by
+  calc
+    (∏ r ∈ E, charge r) ≤ ∏ r ∈ E, primeWeight weight (cost r) :=
+      Finset.prod_le_prod nonnegative covered
+    _ = primeWeight weight (∏ r ∈ E, cost r) :=
+      (primeWeight_prod weight E cost (fun r hr => Nat.zero_lt_one.trans (large r hr))).symm
+    _ ≤ primeWeight weight ps.prod :=
+      primeWeight_mono_of_dvd weight one budget (prime_tokens_prod_pos ps primes)
+    _ = (ps.map weight).prod := primeWeight_eq_of_prime_tokens weight ps ps.prod rfl primes
+
+theorem list_sum_nonneg {α : Type*} (x : α → ℚ) (nonnegative : ∀ q, 0 ≤ x q)
+    (xs : List α) : 0 ≤ (xs.map x).sum := by
+  induction xs with
+  | nil => simp
+  | cons q xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact add_nonneg (nonnegative q) ih
+
+/-- Additive coverage is a sufficient, inexpensive check for a multiplicative
+    token price. The omitted cross terms are all nonnegative. -/
+theorem one_add_sum_le_prod {α : Type*} (x : α → ℚ) (nonnegative : ∀ q, 0 ≤ x q)
+    (xs : List α) :
+    1 + (xs.map x).sum ≤ (xs.map (fun q => 1 + x q)).prod := by
+  induction xs with
+  | nil => simp
+  | cons q xs ih =>
+    simp only [List.map_cons, List.sum_cons, List.prod_cons]
+    have cross : 0 ≤ x q * (xs.map x).sum :=
+      mul_nonneg (nonnegative q) (list_sum_nonneg x nonnegative xs)
+    calc
+      1 + (x q + (xs.map x).sum) ≤
+          1 + (x q + (xs.map x).sum) + x q * (xs.map x).sum :=
+        le_add_of_nonneg_right cross
+      _ = (1 + x q) * (1 + (xs.map x).sum) := by ring
+      _ ≤ (1 + x q) * (xs.map (fun r => 1 + x r)).prod :=
+        mul_le_mul_of_nonneg_left ih (add_nonneg (by norm_num) (nonnegative q))
+
+end FleetSeparableTokenBound
+
+end
+
+section
 
 namespace FleetCertificate
 
@@ -75,13 +1420,10 @@ theorem close_sound
 
 end FleetCertificate
 
-#print axioms FleetCertificate.close_sound
+end
 
-/- Component: certificate/CertificateEngine.lean -/
+section
 
-/- Requires CertificateCore.lean earlier in the combined research/submission
-   source. Every evaluator below is ordinary Lean code; no native proof axiom,
-   external computation, or claimed target theorem is used. -/
 namespace FleetCertificate
 
 /-- A bounded search stops at the first index it cannot rule out. Exhausting
@@ -348,13 +1690,10 @@ theorem choice_valid_facts (s : State) (c : Choice) (h : choiceValid s c = true)
 
 end FleetCertificate
 
-#print axioms FleetCertificate.choice_valid_facts
+end
 
-/- Component: certificate/CertificateBounds.lean -/
+section
 
-/- Requires CertificateCore and CertificateEngine earlier in the combined
-   source. The arithmetic checks below are executable, but their mathematical
-   connection to terminal forests must still be supplied to close_sound. -/
 namespace FleetCertificate
 
 def ceilDiv (a b : ℕ) : ℕ := (a + b - 1) / b
@@ -466,8 +1805,8 @@ def purePriceChecks (composite : ℕ → Bool) (N : ℕ) : Bool :=
 def roundedPureTail : ℕ := ceilDiv (scale * 2 ^ 59) (2 ^ 59 - 1)
 
 def roundedPureFinite (composite : ℕ → Bool) (N : ℕ) : ℕ :=
-  smallPureExponents.foldl (fun B a => if N ≤ 2 ^ a - 1 then
-    ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale else B) scale
+  (smallPureExponents.filter (fun a => decide (N ≤ 2 ^ a - 1))).foldl
+    (fun B a => ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale) scale
 
 def roundedPure (composite : ℕ → Bool) (N : ℕ) : ℕ :=
   ceilDiv (roundedPureFinite composite N * roundedPureTail) scale
@@ -507,187 +1846,431 @@ def with281Initial : State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
 
 end FleetCertificate
 
-#print axioms FleetCertificate.priceChecks_sound
+end
 
-/- Component: certificate/CertificateLinear.lean -/
+section
 
-/- Linear token cap, using singleton dyadic prices and the global smallest
-   token for all other costs. No divisor enumeration or factorization is
-   evaluated by the checker. Requires Core, Engine and Bounds. -/
-namespace FleetCertificate
-
-def linearMinimum : List ℕ → ℕ
-  | [] => 1
-  | q :: qs => qs.foldl min q
-
-def linearLower (N m q : ℕ) : ℕ := max N (2 * q * m - 1)
-
-def linearIncrement (composite : ℕ → Bool) (N m q : ℕ) : ℕ :=
-  max (roundedCharge composite (dyadicFloor composite q N) - scale)
-    (ceilDiv scale (linearLower N m q - 1))
-
-/-- Only the independently checked inequalities, not the proposal formula or
-    minimum implementation, are used in the mathematical argument. -/
-def linearChecks (composite : ℕ → Bool) (s : State) (m : ℕ) (W : ℕ → ℕ) : Bool :=
-  s.tokens.all (fun q => decide (m ≤ q) &&
-    chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) &&
-    decide (scale ≤ W q * (linearLower s.lower m q - 1)))
-
-theorem linearChecks_sound (composite : ℕ → Bool) (s : State) (m : ℕ) (W : ℕ → ℕ)
-    (checks : linearChecks composite s m W = true) (q : ℕ) (hq : q ∈ s.tokens) :
-    m ≤ q ∧ chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) = true ∧
-      scale ≤ W q * (linearLower s.lower m q - 1) := by
-  have entry := all_true_of_mem _ _ checks hq
-  have row : decide (m ≤ q) = true ∧
-      chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) = true ∧
-      decide (scale ≤ W q * (linearLower s.lower m q - 1)) = true := by
-    simpa only [Bool.and_eq_true, and_assoc] using entry
-  exact ⟨of_decide_eq_true row.1, row.2.1, of_decide_eq_true row.2.2⟩
-
-def linearWeights (composite : ℕ → Bool) (s : State) (m : ℕ) : List (ℕ × ℕ) :=
-  s.tokens.map (fun q => (q, linearIncrement composite s.lower m q))
-
-def linearRounded (ps : List ℕ) (W : ℕ → ℕ) : ℕ :=
-  ps.foldl (fun B q => ceilDiv (B * (scale + W q)) scale) scale
-
-def leafOKLinear (composite : ℕ → Bool) (s : State) : Bool :=
-  let m := linearMinimum s.tokens
-  let weights := linearWeights composite s m
-  let W := fun q => lookup q weights
-  let nonpure := linearRounded s.tokens W
-  let pure := roundedPure composite s.lower
-  let combined := ceilDiv (nonpure * pure) scale
-  smallPureCheck composite && linearChecks composite s m W &&
-    purePriceChecks composite s.lower &&
-    decide (combined * s.needDen < scale * s.needNum)
-
-end FleetCertificate
-
-#print axioms FleetCertificate.linearChecks_sound
-
-/- Component: certificate/CertificateLinearDirect.lean -/
-
-/- Direct linear producer: it evaluates exactly the same integer token bound as
-   the checked-row version. A separate theorem proves all the omitted per-row
-   checks universally for prime tokens. The small-exponent composite obligation
-   is independent of the state and is supplied once to root soundness. -/
-namespace FleetCertificate
-
-def leafOKLinearDirect (composite : ℕ → Bool) (s : State) : Bool :=
-  let m := linearMinimum s.tokens
-  let nonpure := linearRounded s.tokens (linearIncrement composite s.lower m)
-  let combined := ceilDiv (nonpure * roundedPure composite s.lower) scale
-  decide (combined * s.needDen < scale * s.needNum)
-
-end FleetCertificate
-
-/- Component: certificate/CompactPlan.lean -/
-
-/-!
-# Checked preorder search plans
-
-An ordinary list of natural-number opcodes directs a proof search over a stack
-of pending states. Code `0` checks the first leaf predicate; `1` checks the
-second. Code `k + 2` computes the actual certified children, checks that their
-length is `k`, and replaces the current state with all of them. Acceptance
-requires both the opcode list and the pending stack to be exhausted together.
-No leaf bound is evaluated at a node marked as a branch.
--/
+open scoped BigOperators
 
 namespace FleetCertificate
 
-def checkPlan {α : Type*} (firstLeaf secondLeaf : α → Bool)
-    (children : α → Option (List α)) : List ℕ → List α → Bool
-  | [], pending => pending.isEmpty
-  | _ :: _, [] => false
-  | 0 :: code, s :: pending =>
-      if firstLeaf s then checkPlan firstLeaf secondLeaf children code pending else false
-  | 1 :: code, s :: pending =>
-      if secondLeaf s then checkPlan firstLeaf secondLeaf children code pending else false
-  | (k + 2) :: code, s :: pending =>
-      match children s with
-      | none => false
-      | some cs => if cs.length = k then
-          checkPlan firstLeaf secondLeaf children code (cs ++ pending) else false
+/-- A semantic counterexample at an exact numerical search state. The binary
+    seed and a reserved large prime are retained through every branch. -/
+structure Witness (s : State) where
+  p : ℕ
+  support : Finset ℕ
+  reserved : ℕ
+  p_prime : p.Prime
+  p_large : huge ≤ p
+  exponent_small : s.exponent ≤ huge
+  lower_large : 3 < s.lower
+  token_primes : ∀ q ∈ s.tokens, q.Prime
+  support_primes : ∀ r ∈ support, r.Prime ∧ s.lower ≤ r
+  reserved_mem : reserved ∈ support
+  reserved_large : huge ≤ reserved
+  seed_three : 3 ∣ 2 ^ p + 1
+  reserve_three : 3 ∣ reserved + 1
+  unique_parent : ∀ r ∈ support, ∀ i ∈ support, ∀ j ∈ support,
+    r ∣ i + 1 → r ∣ j + 1 → i = j
+  balance : (2 ^ p + 1) * (∏ r ∈ support, (r + 1)) =
+    2 ^ (p - s.exponent) * (9 * s.budget) * (∏ r ∈ support, r)
 
-/-- A successful finite plan excludes every semantic counterexample on its
-    initial stack. In particular, a plan cannot silently drop a child, and an
-    empty child list is accepted only through successful child computation. -/
-theorem checkPlan_sound {α : Type*} (Bad : α → Prop) (firstLeaf secondLeaf : α → Bool)
-    (children : α → Option (List α))
-    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
-    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
-    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t) :
-    ∀ code pending, checkPlan firstLeaf secondLeaf children code pending = true →
-      ∀ s ∈ pending, ¬ Bad s := by
-  intro code
-  induction code with
-  | nil =>
-    intro pending accepted
-    cases pending with
-    | nil => simp
-    | cons s pending => simp [checkPlan] at accepted
-  | cons op code ih =>
-    intro pending accepted
-    cases pending with
-    | nil => simp
-    | cons s pending =>
-      cases op with
-      | zero =>
-        by_cases hit : firstLeaf s = true
-        · have rest : checkPlan firstLeaf secondLeaf children code pending = true := by
-            simpa [checkPlan, hit] using accepted
-          intro t ht
-          rcases List.mem_cons.mp ht with rfl | ht
-          · exact first_sound _ hit
-          · exact ih pending rest t ht
-        · simp [checkPlan, hit] at accepted
-      | succ op =>
-        cases op with
-        | zero =>
-          by_cases hit : secondLeaf s = true
-          · have rest : checkPlan firstLeaf secondLeaf children code pending = true := by
-              simpa [checkPlan, hit] using accepted
-            intro t ht
-            rcases List.mem_cons.mp ht with rfl | ht
-            · exact second_sound _ hit
-            · exact ih pending rest t ht
-          · simp [checkPlan, hit] at accepted
-        | succ k =>
-          cases child : children s with
-          | none => simp [checkPlan, child] at accepted
-          | some cs =>
-            by_cases arity : cs.length = k
-            · have rest : checkPlan firstLeaf secondLeaf children code (cs ++ pending) = true := by
-                simpa [checkPlan, child, arity] using accepted
-              have closed := ih (cs ++ pending) rest
-              intro t ht
-              rcases List.mem_cons.mp ht with rfl | ht
-              · intro bad
-                obtain ⟨u, hu, next⟩ := step_sound _ cs child bad
-                exact closed u (List.mem_append.mpr (Or.inl hu)) next
-              · exact closed t (List.mem_append.mpr (Or.inr ht))
-            · simp [checkPlan, child, arity] at accepted
+def Counterexample (s : State) : Prop := Nonempty (Witness s)
 
-theorem checkPlan_root_sound {α : Type*} (Bad : α → Prop)
-    (firstLeaf secondLeaf : α → Bool) (children : α → Option (List α))
-    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
-    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
-    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t)
-    (code : List ℕ) (root : α)
-    (accepted : checkPlan firstLeaf secondLeaf children code [root] = true) : ¬ Bad root :=
-  checkPlan_sound Bad firstLeaf secondLeaf children first_sound second_sound step_sound
-    code [root] accepted root List.mem_cons_self
+theorem Witness.support_positive {s : State} (w : Witness s) :
+    ∀ r ∈ w.support, 0 < r := fun r hr => (w.support_primes r hr).1.pos
+
+theorem Witness.budget_positive {s : State} (w : Witness s) : 0 < s.budget :=
+  FleetPrimeTokenCount.prime_product_pos s.tokens w.token_primes
+
+/-- Exact state transition. The next token list is checked by a product
+    identity and membership, so its construction algorithm need not be trusted. -/
+def Witness.erase {s : State} (w : Witness s)
+    (r a d : ℕ) (rest : List ℕ)
+    (member : r ∈ w.support) (small : r < huge)
+    (dyadic : r + 1 = 2 ^ a * d) (d_positive : 0 < d)
+    (budget : s.budget = d * rest.prod)
+    (tokens : ∀ q ∈ rest, q ∈ s.tokens)
+    (exponent : s.exponent + a ≤ huge)
+    (minimum : ∀ q ∈ w.support.erase r, r + 1 ≤ q) :
+    Witness ⟨r :: rest, s.exponent + a, r + 1⟩ := by
+  have rp : r.Prime := (w.support_primes r member).1
+  have rlarge : 3 < r := lt_of_lt_of_le w.lower_large (w.support_primes r member).2
+  have zne : w.reserved ≠ r := by have := w.reserved_large; omega
+  have original : (2 ^ w.p + 1) * (∏ q ∈ w.support, (q + 1)) =
+      2 ^ (w.p - s.exponent) * (d * (9 * rest.prod)) *
+        (∏ q ∈ w.support, q) := by
+    rw [w.balance, budget]
+    ring
+  have reduced := FleetResidualStep.erase_balance w.p s.exponent a d
+    (9 * rest.prod) r w.support d_positive (exponent.trans w.p_large)
+    member dyadic original
+  refine {
+    p := w.p
+    support := w.support.erase r
+    reserved := w.reserved
+    p_prime := w.p_prime
+    p_large := w.p_large
+    exponent_small := exponent
+    lower_large := by change 3 < r + 1; omega
+    token_primes := ?_
+    support_primes := ?_
+    reserved_mem := Finset.mem_erase.mpr ⟨zne, w.reserved_mem⟩
+    reserved_large := w.reserved_large
+    seed_three := w.seed_three
+    reserve_three := w.reserve_three
+    unique_parent := ?_
+    balance := ?_
+  }
+  · intro q hq
+    rcases List.mem_cons.mp hq with rfl | hq
+    · exact rp
+    · exact w.token_primes q (tokens q hq)
+  · intro q hq
+    exact ⟨(w.support_primes q (Finset.mem_of_mem_erase hq)).1, minimum q hq⟩
+  · intro q hq i hi j hj first second
+    exact w.unique_parent q (Finset.mem_of_mem_erase hq)
+      i (Finset.mem_of_mem_erase hi) j (Finset.mem_of_mem_erase hj) first second
+  · dsimp [State.budget]
+    convert reduced using 1
+    ring
+
+theorem Witness.euler_lower {s : State} (w : Witness s) :
+    ((2 : ℚ) ^ 200 / (2 ^ 200 + 1)) * ((9 * s.budget : ℕ) : ℚ) /
+      (2 : ℚ) ^ s.exponent <
+        ∏ r ∈ w.support, (((r : ℚ) + 1) / r) := by
+  have cutoff : 200 < huge := by norm_num [huge]
+  have bound := FleetResidualStep.ratio_lower 200 w.p s.exponent (9 * s.budget)
+    w.support (cutoff.trans_le w.p_large) (w.exponent_small.trans w.p_large)
+    (Nat.mul_pos (by decide) w.budget_positive) w.support_positive w.balance
+  convert bound using 1
+  ring
 
 end FleetCertificate
 
-#print axioms FleetCertificate.checkPlan_root_sound
+end
 
-/- Component: mathematics/LeanCompositeOracle.lean -/
+section
 
-/-! UNCOMPILED DRAFT. Sound composite screening for the force383 certificate.
-The bounded binary exponentiation uses structural recursion on64, so kernel
-evaluation never recurses on the potentially huge exponent itself. -/
+open scoped BigOperators Classical
+
+namespace FleetCertificate
+
+noncomputable def terminalSet (R : Finset ℕ) : Finset ℕ :=
+  R.filter (fun r => ∀ q ∈ R, ¬ q ∣ r + 1)
+
+theorem terminalSet_subset (R : Finset ℕ) : terminalSet R ⊆ R :=
+  Finset.filter_subset _ _
+
+theorem terminalSet_terminal (R : Finset ℕ) :
+    ∀ r ∈ terminalSet R, ∀ q ∈ R, ¬ q ∣ r + 1 := by
+  intro r hr
+  exact (Finset.mem_filter.mp hr).2
+
+theorem terminalSet_child (R : Finset ℕ) :
+    ∀ i ∈ R \ terminalSet R, ∃ r ∈ R, r ∣ i + 1 := by
+  intro i hi
+  obtain ⟨member, absent⟩ := Finset.mem_sdiff.mp hi
+  by_contra no
+  push Not at no
+  exact absent (Finset.mem_filter.mpr ⟨member, no⟩)
+
+noncomputable def Witness.terminals {s : State} (w : Witness s) : Finset ℕ :=
+  (terminalSet w.support).erase w.reserved
+
+theorem Witness.terminals_subset {s : State} (w : Witness s) :
+    w.terminals ⊆ w.support := by
+  intro r hr
+  exact terminalSet_subset w.support (Finset.mem_of_mem_erase hr)
+
+theorem Witness.primes_three {s : State} (w : Witness s) :
+    ∀ r ∈ w.support, r.Prime ∧ 3 < r := by
+  intro r hr
+  exact ⟨(w.support_primes r hr).1,
+    lt_of_lt_of_le w.lower_large (w.support_primes r hr).2⟩
+
+theorem Witness.terminal_budget {s : State} (w : Witness s) :
+    (∏ r ∈ w.terminals, (r + 1)) ∣ 2 ^ (w.p - s.exponent) * s.budget := by
+  have spent := FleetReservedTerminalBudget.reserved_terminal_budget
+    w.support w.terminals w.terminals_subset w.p s.exponent (9 * s.budget)
+    w.reserved w.reserved_mem (by simp [Witness.terminals])
+    w.seed_three w.reserve_three w.primes_three
+    (fun r hr => terminalSet_terminal w.support r (Finset.mem_of_mem_erase hr)) w.balance
+  exact FleetTerminalTokenCount.cancel_reserved_nine w.terminals (w.p - s.exponent)
+    s.budget spent
+
+theorem Witness.terminal_odd_budget {s : State} (w : Witness s) :
+    (∏ r ∈ w.terminals, FleetOddTerminalCost.oddCost r) ∣ s.budget :=
+  FleetOddTerminalCost.odd_cost_product_dvd w.terminals (w.p - s.exponent)
+    s.budget w.terminal_budget
+
+theorem Witness.nonpure_card {s : State} (w : Witness s) :
+    (w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)).card ≤
+      s.tokens.length := by
+  let Q := w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)
+  have sub : Q ⊆ w.terminals := Finset.filter_subset _ _
+  have budget : (∏ r ∈ Q, FleetOddTerminalCost.oddCost r) ∣ s.tokens.prod :=
+    (Finset.prod_dvd_prod_of_subset Q w.terminals FleetOddTerminalCost.oddCost sub).trans
+      w.terminal_odd_budget
+  exact FleetPrimeTokenCount.card_le_prime_token_count Q FleetOddTerminalCost.oddCost
+    s.tokens w.token_primes
+    (fun r hr => FleetOddTerminalCost.oddCost_gt_one r (Finset.mem_filter.mp hr).2) budget
+
+def seedCap : ℚ := ((huge : ℚ) + 1) / ((huge : ℚ) - 1)
+def State.need (s : State) : ℚ := (s.needNum : ℚ) / s.needDen
+
+theorem huge_large : 3 < huge := by norm_num [huge]
+theorem scale_positive : 0 < scale := by norm_num [scale]
+
+theorem seedCap_positive : 0 < seedCap := by
+  have hb : (3 : ℚ) < huge := by exact_mod_cast huge_large
+  dsimp [seedCap]
+  apply div_pos <;> linarith
+
+theorem seedCap_one_le : 1 ≤ seedCap := by
+  exact FleetReservedTerminalBudget.charge_one_le (by have := huge_large; omega)
+
+theorem State.need_seedCap (s : State) :
+    s.need * seedCap =
+      ((2 : ℚ) ^ 200 / (2 ^ 200 + 1)) * ((9 * s.budget : ℕ) : ℚ) /
+        (2 : ℚ) ^ s.exponent := by
+  have hb : (1 : ℚ) < huge := by exact_mod_cast (show 1 < huge by have := huge_large; omega)
+  have hn : 1 ≤ huge := by have := huge_large; omega
+  have h1 : (huge : ℚ) - 1 ≠ 0 := by linarith
+  have h2 : (huge : ℚ) + 1 ≠ 0 := by linarith
+  have hpow : (2 : ℚ) ^ s.exponent ≠ 0 := by positivity
+  simp only [State.need, State.needNum, State.needDen, seedCap, Nat.cast_mul,
+    Nat.cast_pow, Nat.cast_add, Nat.cast_sub hn, Nat.cast_one, Nat.cast_ofNat]
+  have hbpow : (huge : ℚ) = (2 : ℚ) ^ 200 := by norm_num [huge]
+  rw [← hbpow]
+  field_simp
+
+theorem Witness.coarse_forest {s : State} (w : Witness s) :
+    (∏ r ∈ w.support, (((r : ℚ) + 1) / r)) ≤
+      ∏ r ∈ terminalSet w.support, FleetReservedTerminalBudget.charge r := by
+  let g : ℕ → ℕ := fun r => 2 * r - 1
+  have large : ∀ r ∈ w.support, 1 < r := by
+    intro r hr
+    have := (w.primes_three r hr).2
+    omega
+  have growth : ∀ r ∈ w.support, 2 * r ≤ g r + 1 := by
+    intro r hr
+    have := large r hr
+    dsimp [g]
+    omega
+  have first : ∀ r ∈ w.support, ∀ i ∈ w.support, r ∣ i + 1 → g r ≤ i := by
+    intro r hr i hi edge
+    have bound := FleetMinimumTerminal.prime_successor_growth
+      (w.primes_three r hr).1 (w.primes_three i hi).1
+      (w.primes_three r hr).2 (w.primes_three i hi).2 edge
+    dsimp [g]
+    omega
+  have forest := FleetRefinedForest.refined_leaf_product w.support
+    (terminalSet w.support) (terminalSet_subset w.support) large
+    (terminalSet_child w.support) w.unique_parent g growth first
+  apply forest.trans
+  apply Finset.prod_le_prod
+  · intro r hr
+    have hrR := terminalSet_subset w.support hr
+    have rr : (1 : ℚ) < r := by exact_mod_cast large r hrR
+    have gg : (1 : ℚ) < g r := by
+      have h : 2 * (r : ℚ) ≤ (g r : ℚ) + 1 := by exact_mod_cast growth r hrR
+      linarith
+    apply mul_nonneg
+    · positivity
+    · exact div_nonneg (by linarith) (by linarith)
+  · intro r hr
+    have hrR := terminalSet_subset w.support hr
+    exact FleetRefinedForest.refined_charge_le r (g r) (large r hrR) (growth r hrR)
+
+theorem Witness.need_lt_coarse_terminals {s : State} (w : Witness s) :
+    s.need < ∏ r ∈ w.terminals, FleetReservedTerminalBudget.charge r := by
+  have zlarge : 1 < w.reserved := by
+    have := huge_large
+    have := w.reserved_large
+    omega
+  have ez := FleetReservedTerminalBudget.terminal_charge_erase_le
+    (terminalSet w.support) w.reserved
+    (fun r hr => by
+      have := (w.primes_three r (terminalSet_subset w.support hr)).2
+      omega) zlarge
+  have zcap : FleetReservedTerminalBudget.charge w.reserved ≤ seedCap :=
+    FleetReservedTerminalBudget.charge_antitone
+      (by have := huge_large; omega) w.reserved_large
+  have prodnonneg : 0 ≤ ∏ r ∈ w.terminals, FleetReservedTerminalBudget.charge r := by
+    apply Finset.prod_nonneg
+    intro r hr
+    apply FleetReservedTerminalBudget.charge_nonneg
+    have := (w.primes_three r (w.terminals_subset hr)).2
+    omega
+  have bounded : (∏ r ∈ w.support, (((r : ℚ) + 1) / r)) ≤
+      seedCap * (∏ r ∈ w.terminals, FleetReservedTerminalBudget.charge r) :=
+    w.coarse_forest.trans (ez.trans (mul_le_mul_of_nonneg_right zcap prodnonneg))
+  have lower := w.euler_lower.trans_le bounded
+  rw [← s.need_seedCap, mul_comm s.need seedCap] at lower
+  by_contra! bad
+  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left bad seedCap_positive.le)) lower
+
+end FleetCertificate
+
+end
+
+section
+
+open scoped BigOperators Classical
+
+namespace FleetCertificate
+
+theorem State.needDen_positive (s : State) : 0 < s.needDen := by
+  dsimp [State.needDen]
+  positivity
+
+/-- The floor in the finite search cutoff is used only through exact integer
+    division. Every larger minimum has a coarse product bound below need. -/
+theorem State.beyond_cutoff (s : State) (r : ℕ)
+    (need : s.needDen < s.needNum) (large : cutoff s < r) :
+    2 * s.tokens.length + 3 < r ∧
+    ((r : ℚ) + 1) / ((r : ℚ) - (2 * (s.tokens.length : ℚ) + 3)) ≤ s.need := by
+  let T : ℕ := 2 * s.tokens.length + 4
+  let d : ℕ := s.needNum - s.needDen
+  let q : ℕ := T * s.needDen / d
+  have dpos : 0 < d := by dsimp [d]; omega
+  have div := Nat.mod_add_div (T * s.needDen) d
+  have rem := Nat.mod_lt (T * s.needDen) dpos
+  have floor : T * s.needDen < (q + 1) * d := by
+    calc
+      T * s.needDen = (T * s.needDen) % d + d * q := div.symm
+      _ < d + d * q := Nat.add_lt_add_right rem _
+      _ = (q + 1) * d := by ring
+  have rbound : q + T < r := by
+    dsimp [cutoff] at large
+    dsimp [q, T, d]
+    omega
+  have rt : 2 * s.tokens.length + 3 < r := by
+    have inner : 2 * s.tokens.length + 3 < T := by dsimp [T]; omega
+    exact inner.trans ((Nat.le_add_left T q).trans_lt rbound)
+  refine ⟨rt, ?_⟩
+  have rtq : 2 * (s.tokens.length : ℚ) + 3 < r := by exact_mod_cast rt
+  have denq : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
+  have ndq : (d : ℚ) = (s.needNum : ℚ) - s.needDen :=
+    Nat.cast_sub (Nat.le_of_lt need)
+  have floorq : (T : ℚ) * s.needDen < ((q : ℚ) + 1) * d := by exact_mod_cast floor
+  have rboundq : (q : ℚ) + T < r := by exact_mod_cast rbound
+  have Tq : (T : ℚ) = 2 * (s.tokens.length : ℚ) + 4 := by dsimp [T]; push_cast; ring
+  have dpq : (0 : ℚ) < d := by exact_mod_cast dpos
+  dsimp [State.need]
+  apply (div_le_div_iff₀ (by linarith :
+    (0 : ℚ) < (r : ℚ) - (2 * (s.tokens.length : ℚ) + 3)) denq).mpr
+  have multiplied := mul_lt_mul_of_pos_right rboundq dpq
+  have numerator : (s.needNum : ℚ) = (s.needDen : ℚ) + d := by linarith only [ndq]
+  rw [numerator]
+  rw [Tq] at floorq multiplied
+  nlinarith only [floorq, multiplied]
+
+theorem Witness.minimum_le_cutoff {s : State} (w : Witness s) (r : ℕ)
+    (minimum : ∀ q ∈ w.support, r ≤ q)
+    (need : s.needDen < s.needNum) : r ≤ cutoff s := by
+  by_contra! large
+  have beyond := s.beyond_cutoff r need large
+  have terminal := FleetCoarseCutoff.terminal_product_bound w.terminals r s.tokens.length
+    beyond.1 (fun q hq => minimum q (w.terminals_subset hq)) w.nonpure_card
+  have lower := w.need_lt_coarse_terminals
+  exact (not_lt_of_ge (terminal.trans beyond.2)) lower
+
+/-- The abundance test for an actual selected prime uses only the old state,
+    before any proposed residual token list has been validated. -/
+theorem Witness.choice_abundance {s : State} (w : Witness s) (r a d : ℕ)
+    (member : r ∈ w.support) (dpos : 0 < d) (form : r + 1 = 2 ^ a * d) :
+    2 ^ (s.exponent + a) * d < 9 * s.budget * r := by
+  let A := ∏ q ∈ w.support.erase r, (q + 1)
+  let B := ∏ q ∈ w.support.erase r, q
+  let P := 2 ^ (w.p - s.exponent)
+  have Bpos : 0 < B := Finset.prod_pos
+    (fun q hq => w.support_positive q (Finset.mem_of_mem_erase hq))
+  have BA : B ≤ A := FleetGapAfter383.prod_id_le_prod_succ (w.support.erase r)
+  have Ppos : 0 < P := by dsimp [P]; positivity
+  have two : 2 ^ w.p = P * 2 ^ s.exponent := by
+    dsimp [P]
+    rw [← pow_add, Nat.sub_add_cancel (w.exponent_small.trans w.p_large)]
+  have balance : (P * 2 ^ s.exponent + 1) * (2 ^ a * d * A) =
+      P * (9 * s.budget) * (r * B) := by
+    have h := w.balance
+    rw [← Finset.mul_prod_erase w.support (fun q : ℕ => q + 1) member,
+      ← Finset.mul_prod_erase w.support (fun q : ℕ => q) member, form, two] at h
+    exact h
+  have positive : 0 < 2 ^ a * d * B := by positivity
+  have prod : (P * B) * (2 ^ (s.exponent + a) * d) <
+      (P * B) * (9 * s.budget * r) := by
+    calc
+      (P * B) * (2 ^ (s.exponent + a) * d) =
+          (P * 2 ^ s.exponent) * (2 ^ a * d * B) := by rw [pow_add]; ring
+      _ < (P * 2 ^ s.exponent + 1) * (2 ^ a * d * B) :=
+        Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) positive
+      _ ≤ (P * 2 ^ s.exponent + 1) * (2 ^ a * d * A) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ BA)
+      _ = (P * B) * (9 * s.budget * r) := by rw [balance]; ring
+  exact Nat.lt_of_mul_lt_mul_left prod
+
+/-- Every semantic counterexample follows an accepted branch. The Boolean
+    procedure is allowed to retain composite or otherwise spurious choices. -/
+theorem children_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State) (cs : List State)
+    (accepted : children composite s = some cs) (counterexample : Counterexample s) :
+    ∃ t ∈ cs, Counterexample t := by
+  obtain ⟨w⟩ := counterexample
+  have gate := children_gate composite s cs accepted
+  have gateFacts : s.needDen < s.needNum ∧ cutoff s + 1 < 2 ^ exponentLimit ∧
+      cutoff s < huge ∧ 3 < s.lower := of_decide_eq_true gate
+  have nonempty : w.support.Nonempty := ⟨w.reserved, w.reserved_mem⟩
+  let r := w.support.min' nonempty
+  have member : r ∈ w.support := w.support.min'_mem nonempty
+  have minimum : ∀ q ∈ w.support, r ≤ q := fun q hq => w.support.min'_le q hq
+  have upper := w.minimum_le_cutoff r minimum gateFacts.1
+  have small : r < huge := upper.trans_lt gateFacts.2.2.1
+  have distinct : w.reserved ≠ r := by have := w.reserved_large; omega
+  obtain ⟨a, d, apos, dpos, _dodd, form, divides⟩ :=
+    FleetMinimumTerminal.minimum_dyadic_extraction w.p s.exponent s.budget w.support
+      r w.reserved w.primes_three member minimum w.reserved_mem distinct
+      w.seed_three w.reserve_three w.balance
+  have enumerated : d ∈ divisorList s.tokens :=
+    divisorList_complete s.tokens w.token_primes divides
+  have powbound : 2 ^ a < 2 ^ exponentLimit := by
+    have lower : 2 ^ a ≤ 2 ^ a * d := by
+      simpa only [Nat.mul_one] using
+        Nat.mul_le_mul_left (2 ^ a) (Nat.succ_le_of_lt dpos)
+    rw [← form] at lower
+    exact lower.trans_lt ((Nat.succ_le_succ upper).trans_lt gateFacts.2.1)
+  have amax : a < exponentLimit := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp powbound
+  let c : Choice := ⟨d, a⟩
+  have value : c.value = r := by dsimp [c, Choice.value]; rw [Nat.mul_comm d]; omega
+  have raw : c ∈ rawChoices s := rawChoices_complete s d a enumerated apos (by omega)
+      (by simpa only [← value, c, Choice.value] using (w.support_primes r member).2)
+      (by simpa only [← value, c, Choice.value] using upper)
+  have live : composite r = false := composite_false_of_prime composite sound r
+    (w.support_primes r member).1
+  have abundant := w.choice_abundance r a d member dpos form
+  have active : choiceActive composite s c = true := by
+    apply decide_eq_true
+    rw [value]
+    exact ⟨(w.support_primes r member).2, upper, live, abundant⟩
+  have valid := choice_valid_facts s c (choice_valid_of_children composite s cs accepted c raw active)
+  have next := w.erase r a d (c.rest s) member small form dpos valid.2.2.1.symm
+    valid.2.2.2.2 valid.2.2.2.1
+    (fun q hq => by
+      obtain ⟨ne, hq⟩ := Finset.mem_erase.mp hq
+      have lower := minimum q hq
+      omega)
+  refine ⟨c.child s, choice_child_mem composite s cs accepted c raw active, ?_⟩
+  have same : c.child s = ⟨r :: c.rest s, s.exponent + a, r + 1⟩ := by
+    simp only [Choice.child, value, c]
+  rw [same]
+  exact ⟨next⟩
+
+end FleetCertificate
+
+end
+
+section
 
 namespace W20CompositeOracle
 
@@ -782,61 +2365,1007 @@ theorem isComposite_sound {n : ℕ} (h : isComposite n = true) : ¬ n.Prime := b
 
 end W20CompositeOracle
 
-#print axioms W20CompositeOracle.isComposite_sound
+end
 
-namespace W20FactorDispatch
-private def seedAt (i : ℕ) : ℕ :=
-  let k := i / 32
-  let packed : ℕ := (if k < 30 then (if k < 15 then (if k < 7 then (if k < 3 then (if k < 1 then 1794590536549257764520626091438866436989536422479946514611910981189834274 else (if k < 2 then 8628073259192327818822486615350020511450775144977354312681861380758154512390 else 1358714291388936999493762340588056411916691486696958530533025198641234313472)) else (if k < 5 then (if k < 4 then 18256830963210979701915119972021278949077613897032680252964153338882205351936 else 5429542112742707544852424581534036809151245387543717223051707777217055621383) else (if k < 6 then 2277976598051655302498122217934627871701468521390883298443215806688575750144 else 1410020066887162426554515010895194206706983448599282663023556588961745802007))) else (if k < 11 then (if k < 9 then (if k < 8 then 10638641178702851784735737414244924814410918539000984235770500823439185920 else 2272165652721339677008674777302505178088077295627711814164695609577970401295) else (if k < 10 then 12288456600525724157270778487669438939770918469503907097035307372080242230787 else 1358719654626364472188681284371797114608281264531152126369018064676841591822)) else (if k < 13 then (if k < 12 then 32568437207464173592580626898482890042393170202541416121897311741327123351046 else 31292712184027911788386781560313322561272877442774652222300807534475904484102) else (if k < 14 then 19435425554405833419118386994637767117351119261071523161416496971618256898 else 62547392205210649184769803864601658958298738433305474979404728228446211)))) else (if k < 22 then (if k < 18 then (if k < 16 then 45687131617350976573274427865302588165004640325686632128358429183296898859041 else (if k < 17 then 14482908018290080179170330157312988232968289338156783182474719326562362262567 else 7689408283454390236954670128123701062088634063370743363405680774273012795648)) else (if k < 20 then (if k < 19 then 21395444534022509823975039417171549764095209587531417847255918514169450338 else 5887238137496194319541906813418817669916320545213738147388596582326404186221) else (if k < 21 then 19961907155542346950659696099030447492992262561999095704915638567006900322821 else 3182133001106369083958742455909172214316156671489922780275351098441488275208))) else (if k < 26 then (if k < 24 then (if k < 23 then 2713947214541790201646943896043439527868353899781629811605757369864613922818 else 12381818464270747251677819418336029747698943128229497369831432649049187849) else (if k < 25 then 27225415552068539488871877799530839718841243743393564916248305775424118653961 else 2796961097563000835491041457154860585510426937945742001103656542532781736208)) else (if k < 28 then (if k < 27 then 2731670280231376164864134244915430850646357695364295961691239755263475384337 else 2266906195773926230556610953299987552752868122867951476756927187345607761423) else (if k < 29 then 1357055876388867296119987454511561321139739193396129215729824488164841160704 else 2728191529841664100883680645780949771846477347719167769127169033325720503810))))) else (if k < 45 then (if k < 37 then (if k < 33 then (if k < 31 then 144991332018731655520776039725295549151043427950912780263281666763982337 else (if k < 32 then 4986042471356396587355630260881647151510130400418225310337425546552625071364 else 109950567364699199207157831194130843467511763217814480384208065396993)) else (if k < 35 then (if k < 34 then 60086738705518400544414610030998816999938801024187410856797717758484427056 else 5901276773264494608311259767168611792007633591997829432344247622361283694170) else (if k < 36 then 4541301000171132412368362234915255574213647983348417918869627582206770415392 else 19476756942206801609166758354192129946364691187846503915828498745027331584))) else (if k < 41 then (if k < 39 then (if k < 38 then 5459633592755022587679287041541422554417158138967640077537211126008997151605 else 3547525951359872534424497337520864137722932210683069956584407198175595016) else (if k < 40 then 3171497468538773215405439176040735651544290876656926502984948106043696093954 else 1388991524294296187580685214473424128793731977621327525344161895970169946149)) else (if k < 43 then (if k < 42 then 11311361896397745980802695833603050473823860231892076325764004888402686837504 else 489478762666690066024398837049349312427162630875090922223360385463466269709) else (if k < 44 then 1401248297033208037182550956497666998209788322772704373374264848841533888871 else 18103122146516884863125109636201055595521659003231064250892234545754546374916)))) else (if k < 52 then (if k < 48 then (if k < 46 then 1357290725007918142067469087368820423727799156399271755416051716862641311763 else (if k < 47 then 20806392438132622597223965497091471284079995228397190712840507808287624792323 else 8615884831903508136984380394587731265717395334616741435364065404066673463810)) else (if k < 50 then (if k < 49 then 12671828055645347008465307947853661853671601708506042894230917131775258722846 else 1809762125353859822426041141327041829359996552037996625242164649587022972934) else (if k < 51 then 1774665555511418286594444793856694342770730339755856946587273111339270406 else 452390277550938483039543587943596806932577277100618837001557351965751517450))) else (if k < 56 then (if k < 54 then (if k < 53 then 15901626426871207388951636858326487959001610778962650804376387786023110919 else 1814567141674939350228767645320196467763710242680812248205068389158819856385) else (if k < 55 then 6337680529637984618464653651328510481897630064491939755447104790693630551696 else 11187812975437404114642804770357606460897333136542450145274405737621949440)) else (if k < 58 then (if k < 57 then 904860357600383168120485608673406973060414999542045415401210768221460328454 else 70801376284665729179212373488199409751835540466677430432907357692749746201) else (if k < 59 then 14777106475580450024937723260373689842297304138596810740725903249113344 else 620198167190031080157085964))))))
-  (packed >>> (8 * (i % 32))) % 256
+section
 
-private def indexAt (i : ℕ) : ℕ :=
-  let k := i / 32
-  let packed : ℕ := (if k < 95 then (if k < 47 then (if k < 23 then (if k < 11 then (if k < 5 then (if k < 2 then (if k < 1 then 76989925244515871368386993570744162392034386093620946968337283295014481038653059639576648771470092718384470865545 else 11701808349427218081762914611384574400090494020858805791407171006407659639123160901168858274436458665868998417096708) else (if k < 3 then 173165096727432271786291162566666935763713700354497898704608493457299070270828498908303420445380918136809033000036 else (if k < 4 then 144409543173573957927345514870056987627361704285940773705973540568190360107516958504856340428631091468383828668455 else 21140897008210895034273666300589184430370610195287174784051868434072219247521507427726845754603754379988148256))) else (if k < 8 then (if k < 6 then 91603010711491194527859656866006927298961029608818382978966894020263507919736497583387200288320652769822278217 else (if k < 7 then 86614284933850029716694299688761830608630134219863436419860371551528241024788243025812441559206095629999957169685 else 8676928202031163343375332921563843817533451392136485874770783648653317456554852249319565947819372842075439322701829)) else (if k < 9 then 67347038756501794613138284754285065651070721447060309977781867907420446525997878571656951828420832839964579270788 else (if k < 10 then 67396269843800401886602256322008491354046008502502534975936098134066406576017110728327797332790078903909965895666 else 147775142614750693643080740174860428200263195057409423961037510379071376948324750949434790764991576697539948749258)))) else (if k < 17 then (if k < 14 then (if k < 12 then 240542439880494611339231339308516609259747597989988673765135059411184562976317068220028753267660138595705627456136 else (if k < 13 then 529079689675154869213140233424013126586698495548925670767056999459108335416108207386484433327796429559771091177474 else 589301135735059232960146382271066705319799063379430765780924819942834761464963284181872650169910460727530963595373)) else (if k < 15 then 1097053593097782781567514028414564256018482003636911387493109635441950692727129627881377632442907905881240026218508 else (if k < 16 then 394566896630957333902717595152339406573619694712353957340822841873848630807930763042918491282709184863853250437152 else 301278100447075570438494879880577470868506941033241082831328564024823052710536580986916835369577047178571132047361))) else (if k < 20 then (if k < 18 then 281289674401841848109051561683840541227249278252624456781849431340922015180127167248532708718165069498407521921050 else (if k < 19 then 1115912408595195255198489455580667999938358259438708890599152503928918127343660474991381109602642564912944032927788 else 279385835398791245320265087786881657870233974515818301493799744940177599275449707312361941822216654560617883084665)) else (if k < 21 then 2346503662517034010077095483973166630718723314836439787241698255908239782001394951862135841490120064609762418695 else (if k < 22 then 464450134402661648462940517823621083138889432393288693540386244695374491669932730105353518825939660910644061921280 else 317478520747315138369602703821943458806655213331428686410835275161243870979660509028559433386313954295288182698018))))) else (if k < 35 then (if k < 29 then (if k < 26 then (if k < 24 then 17536600402649222270675946583058270410787254598639658324069395815210361339746884999005833643821802511313436292403210 else (if k < 25 then 299838624774226733730924173261913444172283231110493958660975926422617517620465080904623557600754682457905231314995 else 7310926166966295447015770089612834649875134420476328336483086620125288841019064347892585905126821653716991643562026)) else (if k < 27 then 1156326084637971916595525031598233080752602366783638890639079632658763985141757254880339231141273883250314396987619 else (if k < 28 then 644515439330292666304021370374807173400679650513983196486259355017200604846666441972356858704949523065698270745517 else 28873042947099279626091607646056250291214423209602216297873443965567493107346938533294291392909104834990872322087))) else (if k < 32 then (if k < 30 then 20903456912175194418399142217863849047076764455092277310161845098546434960946432101867190701379724151074045625950367 else (if k < 31 then 20500428815925801757174233628206821372634669515298450476256809204519701802429127634854692082991033142081062735878 else 3716542913944953085983862827927476841498432310703802629693378443715743596804557870443379383567395937083005045121441)) else (if k < 33 then 7455218482853553986306681774144618315220289298017578821348707048131742658483254402798878395413384381736668536864773 else (if k < 34 then 1792006100689313641484527491056237299592860510772385931773586698702566976738150162075805124325765598427057379496442 else 2734910736741962288561745438419885754776535479836925734238549881554390988696856089349059880212303760872467927179312)))) else (if k < 41 then (if k < 38 then (if k < 36 then 15748020791621706491121405027681918337222504270196223390208102496260247668785971731993960470231506871809434538102918 else (if k < 37 then 644519958829177601561055258728931688794290162429046788363296735139830603603679816769950694141279935204769392506093 else 8244427239084397788666397617283086896238220119988593041378023210867372458424677909618401406529880539892073545156356)) else (if k < 39 then 321106841256560518134545908239562114215105134639193146830976192422006421644751405945606097802958434757140172427458 else (if k < 40 then 1317931643646512151256415200937748291584852332237883334812596767637579650283664886882661923973254327527479485161750 else 18471239016110644707421556424291090877402538218650449297253201355526232963192285717595199582652092123483967907178225))) else (if k < 44 then (if k < 42 then 18519554849498923101661312118083481137560217528348045952267072892844179425273048508230540901238791006846256710451205 else (if k < 43 then 14518424524661022721405905070315631941335898357241907065303706755628422306913644783645720251052491396118525956 else 1309899990208433176860562784510628833114054179014369764042004923302198449917990672871041105697649152971347323617283)) else (if k < 45 then 2068955674328191860987635364366068451069764384825680873350761807670860497730874459077120152367749927153480427149215 else (if k < 46 then 11528537585711918908237708159264516722223449331574451896277796562189671971267325763455701059142670841487641957158944 else 1501703999752160465480776698202243915706093905507395023891633569030193210643156097773962514572879277202812455415817)))))) else (if k < 71 then (if k < 59 then (if k < 53 then (if k < 50 then (if k < 48 then 6782025002078439612371715500600166886825139672799530748680429856842304803328244553047787751754239585542687659622433 else (if k < 49 then 442552597904175401355897937987227846815581138553348374648324885110112700817573736232614050158221570852633165520930 else 289138621298178366304596257524325257088824346877858593347951861601739942230665097923383822993152553547683176906752)) else (if k < 51 then 8840665831371171488720778440780312124033957162121977376841865444702589463325264590671051991949070832192037574939877 else (if k < 52 then 22337093447023440209833310912736300952674287900188499078092972592485755863639050960981757594130183660982670278660 else 134806892399208478129131269376774187458462074534084915336988543663261230955529651425664016264771644736830628446273))) else (if k < 56 then (if k < 54 then 10150422257670958000986101135938817411793075238638671209292459109519380297646938487527698843309805255466474827776 else (if k < 55 then 79271303433963148823109941418034377733558830716662118297966917481650673596769740265971642726174352244944071118861 else 552533129945782862409079009227011662908461232926300118203287783387878709037867532878125447249967266573452430935991)) else (if k < 57 then 994736981370194653460222732383202307409695477864204654235982150177781349304238691328782359915788016717995875857460 else (if k < 58 then 1087058167793516638670561758466125051725536194668910329694259437933196447166165030298775183912817044988660379987988 else 9302455135610773892610030562968042336784907273864499437162270074752512898108584443120142662380491905186092325810207)))) else (if k < 65 then (if k < 62 then (if k < 60 then 29100841683839738243524112756447843451042132866788808229192136809137533918576667101162395580283365557392029799610 else (if k < 61 then 153928183195985948414969674710254600719687450344797847101577388500065474273029419229527703126148573430462567788601 else 176744296100858981818534856233850558902085365059737859314136812650736426572169307680613615470151118784121454837760)) else (if k < 63 then 16950044811854506757736344151969503432084831058725355728779866806915223735246613894766390342437783016502765417725972 else (if k < 64 then 942874094887458386384194459719043812863712646461822619446467397082761806636739532410030098594277423318230730420255 else 1695758375757667156543787278880762449275996775802244698189563810190228496821420393015010906644987628247428855398452))) else (if k < 68 then (if k < 66 then 4117920666256740933924460888059487056171798523787185548063479666531015271769643973966035495755261955899597051764736 else (if k < 67 then 4906032654608812167273132031930546767993265391221227019707030668169544064133683356106918296635775335429800928137413 else 10748350309080404336050438260504129665351533263297966965136596275001769971902580635144358910873988790179703845742641)) else (if k < 69 then 2222200396907170803308921494530656972439017629106600737899091677119292672114235820126634073178807689343186818777096 else (if k < 70 then 1004129355180193404567302421491544237018742961413244806359576639437991346157136412662943998010790083683800129417503 else 144376765370534369697270878789184676303707049261501679316662551617899109944162704653578623204341980126521673708066))))) else (if k < 83 then (if k < 77 then (if k < 74 then (if k < 72 then 4502436696024160421407417802974411771786333365779063556548964921535422134901203786707893090222702818455514765066294 else (if k < 73 then 230909235390752442269731996563606586612508395881609261774330608009854014765652480158645321961478827318022085017612 else 303981461720287276322578625682433599015995662432809096582094487977726023276808505239269761369849185480144605188)) else (if k < 75 then 17315982958335729151985216007390712543318546816769493093264497784353054679948431874012942758937139176932177934200917 else (if k < 76 then 10225623789958772887595425601070505339637854941745628609917402347719636554500795459448335933251204068326197448753 else 6189306863834088533991967824441345052203850852056180433845008758247878472121181010181951580676759820650419268997268))) else (if k < 80 then (if k < 78 then 10283502381355618649171881636913118179995128592704037540757902458445647465105339504990366051385613316689784111265064 else (if k < 79 then 67367957916122260497436325090920651957646390405876012307960809223004086588921772442959645590515167451818911249242 else 19653679966965880420195504103204626231913894529244870716244565536850714892135451045316595485213539980446141078265862)) else (if k < 81 then 1789270787085596852760640655143488015946777152719148437741632676887702780954417430480538307360066141990621269738182 else (if k < 82 then 3068662107116764886171377275404529832487616562231021859515604480506303199995106704153533822346343555428679675564197 else 15152472658952845935505390242696423870679010147744155106518662203776746166423604773431828873460577455031287550050345)))) else (if k < 89 then (if k < 86 then (if k < 84 then 1404505981313324784615454686938865141517192922147537895958462292124667048782269652661712867761816946660110705479721 else (if k < 85 then 1789650857149474000372175918106057591040216778249979071843052493243244994978486811914111915949368980682078494978048 else 2039420447972660644583397582581780005314655994070266102959397388238152878091912104301531375136732093257927264043008)) else (if k < 87 then 2848788462198819113747109835674800633121520739089668436978202465522158612879331301426817627616730488734437109857 else (if k < 88 then 1156630075289494058393845619863410195034588515863725394166475141223388198374949682603814052131822035584442001523089 else 1856616855687017471105948158046108858092441361219678776953179350924205693889490066454414474984300909047538093594699))) else (if k < 92 then (if k < 90 then 1270016694963655680433515210720730912541588000924754725495932457506042722812092566115904939954652081243404944808014 else (if k < 91 then 115463748127030738928203493480212747992078005716111421642302384431814198934231113196573453951741961769681249075233 else 20634649763477569913258064576420674659383527404728873494200187508733445257628459514164558459666922742924663565533338)) else (if k < 93 then 432883407306990984364390484350475667116358511626004870819177571421956940127310416475943804308124877723082189439204 else (if k < 94 then 3057815634339157724298791008540661416013267344713504448961229986795149278610587550388427645095665722047045345280 else 6580282845127831138146458461471638069080764171412142766498937316335655162070473388577599124630065389911775054594061))))))) else (if k < 142 then (if k < 118 then (if k < 106 then (if k < 100 then (if k < 97 then (if k < 96 then 788816740606805331693760619573531042579321815561817920389858364320906483828123433322304070534183476466672133403893 else 2809061268846309673826610737635711187390490478253645601038347578426861465487718576784684541421899464588497659163663) else (if k < 98 then 1337335308026915259549623528584898946560548620013993959532305822895772897144430641502985152988008267931926763958843 else (if k < 99 then 20462091139493867444660863644793964100289776751088044105645605733191057622394052942435246360561709210400881101272307 else 197323470732182004160317590121240276202339886061102799267763215731354874427493488808662263178170610368732292907))) else (if k < 103 then (if k < 101 then 107542390352374122925447598898421192865437374349144194458095226402607143254790362758424734035805133467533925711942 else (if k < 102 then 125192285887076261751245984557573439955700324566059590795354625037288334748109247041897065289449075475556543770627 else 310479678106789799548359356611265454674429943560536054755161156865568371905026440548357964909138853950057804998306)) else (if k < 104 then 2126067554574198504141743982418533913782310669969213595911784053365889062987600343204035672341202360975031946973255 else (if k < 105 then 19907331962851251062441649577739863719446522462973147476120597452969285068049632946276935656625404624614510063484935 else 11026429246487317522640162430638464280101208796557359991487315378341029379366264962563312035710839790540650355941385)))) else (if k < 112 then (if k < 109 then (if k < 107 then 2004037222744757138001022476663749202595538237116319424489478280740792296852822719383585579689724168400115668615168 else (if k < 108 then 3024690356378818385519500875422426894966208716420185241471460900101677786773624933474699711195819470754963717456658 else 1144743066831977195275090801038029925175484871309928641435006822417117237600675019801678971141252670760965141782612)) else (if k < 110 then 72807689459108405936519867795583274765107913884649458889544109806308207294342108884577130607444032564583690380 else (if k < 111 then 327354763762451227116070984249810495064921597181128205617506806120592543530590962961403099964354826519562659424047 else 8017251497994434889397961934835266795258240262899892287452134259350385556686746208741981338598405735582780038537276))) else (if k < 115 then (if k < 113 then 1626210738787058602455727228570412036519015828649941666037207610610895987982104799786227615733118154465492554752087 else (if k < 114 then 158519701004029355419051802738571905416003263380248087322933473522451171578281933419806340405862992971582469808266 else 2599837212513152737585645881102274661462469447981690173971138283034738325647327295544167381464148444306303586454)) else (if k < 116 then 3225201984835410995120680833862408091684054809210667096234595669256081949366654142305887497396077090438624553216054 else (if k < 117 then 300524386283981560379888263088348034397264829609482793969582838905932515889278391312475062479878219944488773615617 else 644653864623672667512746107093179563497813935825460331720840505331373306976404517032995482053147737693635456602119))))) else (if k < 130 then (if k < 124 then (if k < 121 then (if k < 119 then 38506755847574232048251673311995375385633767134434556775352055113862405140302799472315939543692276938812580082156 else (if k < 120 then 413667597102267118917529405864365490052325265119446704758892076171037888149874013523661465584514336561466607453547 else 11139670589290021394982591823994376233940037309783660988314467679148537478440638421998874995512251682417539291381764)) else (if k < 122 then 163756852256877033409415116374683240841410397644329092480905049706026518814722341188319613309029873655480337027987 else (if k < 123 then 434454590869736361850138378773132793394194036608892433068530596179125872792749373111839794292482271728525356630901 else 17567775926580474917208119950528512752746983264481816358680842654748346185960418914190334293175246109528170801755371))) else (if k < 127 then (if k < 125 then 193214598285228038853262586890846229512204159912683816729378118153060200511948388934995463916788902540798469113652 else (if k < 126 then 1077469661894617404533922455029135919695072860459119431669402510129649162754473444594086051515465957059247538016407 else 356208372696100615879917761097869162814616673670568489068819317899436734632202757524153223349458508529440290193408)) else (if k < 128 then 1087213335813673332293880576325927638200935143000489533149993328221978943837412900864229002736941225349988127006845 else (if k < 129 then 3589139430480957302544137355337136614651080656520051368531247246145131591421172354717303801827184074799477933629515 else 67359491298891806427258211604682179425078209884343411526593726675325413358495037302290755751934057334999875584173)))) else (if k < 136 then (if k < 133 then (if k < 131 then 1077398815732445216052991243111402440060179710310945115184538520812243398950298534775519840476500144744165252530249 else (if k < 132 then 11861405907464458212992952861506028330105826324575189082199403801832789058365878997622105095973489591402233629507616 else 596426480155951223782296831361983741095919984311744679953760038473458935962658287572366148759058950557641312602167)) else (if k < 134 then 9523488237979834820521237932211924800489658984387114206038896531869064349838165131779055201152190398209950962331663 else (if k < 135 then 7705808644983368789861199573825144170107100697215889185167407518002447007710148992672084404709367970689527209525292 else 13563709449136078775018137827384573253325468227628903761613577209657468084704074847180821890434151304912898087327121))) else (if k < 139 then (if k < 137 then 168498575723386832832914727232187140860096518577969808593281343474052553046893554547897159934135346338526172136158 else (if k < 138 then 413663657868045069681192136199678405128048201003407499044467147872940758538287866353603138556360270642002466095151 else 1896703010479586499011934962269928808409148870652206170006245300833863927810202934967724547553619890393215472848928)) else (if k < 140 then 6811137515295122656312391576428099351843898712356429833595325538322713292076459084420256234504550163851018960977939 else (if k < 141 then 432996932054301081343634446413400555783274489010590385389021455351927494009591532934668871922789300163237008905478 else 4763295287241683362489153887868051271247541569625090236699872351225322802946946346698091534883569219813983695929734)))))) else (if k < 166 then (if k < 154 then (if k < 148 then (if k < 145 then (if k < 143 then 529082177551418147919324868698007391190998188471369050545679664101598034175205989719122667776182909125105083754431 else (if k < 144 then 6871304891367364983240765659714345392365909315652998332102198541600867819233398442620348345531029584028386060963857 else 12630734494994538768710165537602974721504992643648130043293727619668503170051602344303622146784793974590073645188193)) else (if k < 146 then 1521315438590832355702535723183107642069934997323112441530223431934110062971578826289430502064782561173302761498513 else (if k < 147 then 11909212840276224356257434092455040576917034974630094220380965908835281078558153098411335924698207284707414277517346 else 10524247781648953893431870884363539819266814881787157245611102569131003568551087607272087342331320391238322502152903))) else (if k < 151 then (if k < 149 then 13217400416914119036529851510105326061915944337448910060041520534250766389737089595679120780207125511896430568321115 else (if k < 150 then 10496764637824501944885044485948528961429015637915444438676805938541441632356296837244323853877641356318138487596704 else 759988648699866519810177575922631818279125944208466727326639689102912229129149392352931476699158506300059519436620)) else (if k < 152 then 2049894892147108337491474568159473628064128284438380501317536452659984743480701391029350422493371354195212294488193 else (if k < 153 then 144295140335643356179601700290090499855053578385240955104155230036238035377830588366857328610568885792278552211861 else 5935314328139968863621428248520446599202583026400697787684162044976712709739372103030921675544200098376628700266588)))) else (if k < 160 then (if k < 157 then (if k < 155 then 298375342918345501688339235440637107137797001414925202109686787052925148924172526247806518516988410847785946482353 else (if k < 156 then 3309354890563295491635149676813730299680838411080152840977439502641432417964987871509203812962506605462616329420843 else 19239260838304136901526664532313816497112994187283214504290958517790463425961902863408082595567309050128861386612904)) else (if k < 158 then 1346856501496698074132940327999744551210260614966898423814211835218445881167025704871747677634135170565822237733342 else (if k < 159 then 4091608396801222230122517248196486406949176893174266336815078762982976199594802874007476320850650334674607213502475 else 7497274579348239816020004941435568546991631924420396366058427589419431761016153691721361050790837729652650700059846))) else (if k < 163 then (if k < 161 then 145657291821622564481524537360166882587552437113508839681388951702565304416760915527527490790326781361864582326 else (if k < 162 then 9725807364855390520941808599677006590964074863865929657291606551041313986567230921358350784572724946712438542631 else 491615917300149272370953172062923784293612381642162941192155321800778835074739746341888404853363517031191657883371)) else (if k < 164 then 904245271439232664294878458787038481002437695957331274275786883447094983477067121473605323830131715460518350180352 else (if k < 165 then 513377338127895032456702119054521497026491686834586292290644662411094649778637831251722530029451155740143103631737 else 3684764673592512632535409282226564719134403330474663926206874631181214275458989086783240545894958014346375811176138))))) else (if k < 178 then (if k < 172 then (if k < 169 then (if k < 167 then 4774627808475695049761085048759481512212895164273364900534960735113483537425506177250233523038248890704213370422850 else (if k < 168 then 11774434891281901855926845544942840249488614273732959933989860583711539054050089833260558439261641788279651150645101 else 15708884908587301186153799151937160040508102084480811205537630350483367648889892250661475629753791086014489184833536)) else (if k < 170 then 990821939507395173982602207228461423658475595595203362276566551579934458721521434925283906413585315297333575893080 else (if k < 171 then 5427722056445652620557360048904535046076105999571840425461174286333983001370813704809291226101727351357974282072114 else 20152894359754070354152381521910536822141702413294937953170235981771947714589090620420846982781061114131975766020))) else (if k < 175 then (if k < 173 then 3578573341556104523318951008933590408004223043447926922767257809423663155295772942655142715264512681705268863107195 else (if k < 174 then 2135778716604408478771742109977019923047417495304584268986651862503031535383100510503996175013294709345986052440072 else 1250592989753348376088348452712330242520646148074059465407284845914626339365614088448408204795204215526948996892035)) else (if k < 176 then 3703595461816266095156744466466474969605144179836200986043978899789077655709409315670100157919211062210665750032547 else (if k < 177 then 105942950292525801374394812330265355584161748529252886831090457959004224439582303746218273939704161970334038615771 else 260963714540243110893089653875746796633601442730733159411348514583558921740433971309279750432006701395682269478955)))) else (if k < 184 then (if k < 181 then (if k < 179 then 8523126443427980348448552937760099110521283121350799824400736280431122526888620916246405477863095640567684538599527 else (if k < 180 then 6014882945678120141846238007366564775755349593753740872889889950218542095168849156301617564939241829861034562054174 else 7214722815596554516499881945626081736954336217657310826436062714671686808342680696889542501955722876000047980439316)) else (if k < 182 then 30425390949752868894234816635427441809495598629099890247794063693891954766690654120326629121134472663050626271296 else (if k < 183 then 1669060141400165792968903595515681852138163612407304023062374184610027629414985969185756682657865447983199851466762 else 359331029768676740606160194701064433813639028579669630998947184980432920711504434539979007772202531719158612685))) else (if k < 187 then (if k < 185 then 17863738258054882984131045525901285365935572628097585428380361743623178945757518221744837207058922207193567138574336 else (if k < 186 then 17029108503161932510503245706225811350045292656601401287369802384679289150522431683234746498704015583870194810934865 else 271646526952645445359637589623255516914794684132068848624537594430715453250246167017488496744872352229754434334725)) else (if k < 188 then 144294475216787820809238243090466144491759268677587505489202282598873357163170483648893960680306363089225434845195 else (if k < 189 then 5377544859460723971429719227814702332358481150296978085215131761318679619505255200049290285036448393506725858189350 else 450597192879947147864089320704170293458917933108064374007387496053295703579750195753488402))))))))
-  (packed >>> (12 * (i % 32))) % 4096
+namespace FleetCertificate
 
-private def factorAt (i : ℕ) : ℕ :=
-  let k := i / 32
-  let packed : ℕ := (if k < 34 then (if k < 17 then (if k < 8 then (if k < 4 then (if k < 2 then (if k < 1 then 24898049920678806108975032255561731417511717070763851687439518843016001661183599758231426587762002328610075832172234553564494935879599614897233877498365179979488578587889268789401969531733610816589763120105455058275204105063137815526493921215807833513361848444468597010055035892280029229555649669193733473566720 else 43054750584839131220719803341338254995928371919991841382835133631138807839524968240122945183263200328206225944254877208839153241999549980817797098572240424556811794795845362481175607048318365231565514054141258897510291445870874644027832851076672992894887756308591246100461507976253597450810541338329535716786457) else (if k < 3 then 61391220562632183240645743059502682159010471789832247572183705403880626224189822279835799010784231809000180950040422451514662304133355761585406991475169555274011826982698672591071680450912865576554036707579634866760598635790783417932306396623885663304118994397741064138809586267855374021644694419539171244769767 else 82603999556456075542777088428314723151563756520939467500961147005408547289753387186725697275636606033640713386822008480566579701712014965213741857775602948840572815306313397897361692404994460694660310391230034777425665096395214165016531622568493927748116532284506750519963232109801138642480257597580336848437939)) else (if k < 6 then (if k < 5 then 101479777474728750237505926487331251547105089397460774713321688844217768551549471561226308000965742407488259113629763419916538913782242142558830777640433911442987557767651834647721891672292220595490017164064335128338597134457184869899374546542810315581028519783183797518800543254508784597802499714177733266244513 else 124130710976609918485713060905699190876196648180352768600377685767394307933016435039237160175713846472187573360560766691910359892605886814064566364938508173280738315961881649281313722678617479620073307907692426279429553163400022325112739652658300076725056971096509836630526675645805631038105969169016317953442943) else (if k < 7 then 144444643402939869126522560671273630470249399673429029554204685864394162547686319050470582744516229595139822310768453164924938132045007422910071709798831246999682483382840954769688325121568024422759363874667275283649353777375443172982205077837025629860494048447034817433950601238704860972044895533945948437742967 else 167814654158870603250241951084017982074552274399799502029898100386673961597904452642402250199363807194399529317222457619009183971674418098743015752657041565666915552210590239655301589153276379600937521068206054251648723289858648473005221547552926357671242708698687422112052646010397360044636100052760410590283337))) else (if k < 12 then (if k < 10 then (if k < 9 then 191364434228203857354814899180913508573483759870857577710519635717178719932442929006043245768716253072240477196141688543385375865276033753323353898755646293024730656669579393962767024595144700213343634285258700610931801370409453421316057301063417007555413867686762038908332527010201671668864359630246586727008079 else 214734444984239230990979186796753402328520152563105077979291025105810461651951029335216259517050183312075535925982949371666904839503949096197072848051509840050545638081037421511587491757809899404708077770952433139716179124718373092357380056064069746583182759394816395671811372096477075077658103438426451042371667) else (if k < 11 then 240621226129270198020336080703224645171997148310134986245780209538144547050092784914787924233323233954189058497185732034898928462170623843343448521853787260582599256310267813695630561092916812725893817102957701547642367488904242028226622600126513348798013962553188320347096983285796731192866485960911532282874201 else 266328237960794005556428628321492758104461241845219402412279506647090571922109612551571011007577955995033263511706832844957206917998742849157765212794901075732752953567281383568471962177973948110492176768443461344414151944324928647622816716187170451102418726848821006204239064321627600955038832674315924936854139)) else (if k < 14 then (if k < 13 then 299226022332499553310486896254986692207331314635667359396961974635687513804021450789541169889615430457365211104087603498732368901131775343956104433778926396504172436586806875945438386849894049211325500990900995889980322799348773356904094633584086837123606924633371781658225858202438020169122580956974976549784473 else 327449804553165449557202215233729881368407406794066798537286406276808258584705374727413628979984997534566845547333668303169209068438481947021208976359263028405456856671474547485352047275711645951837365286327836671617914005556136486427681256765553237512546979455165427733468683395230026335962043040190077249522947) else (if k < 15 then 361246435492574217997445323563109806135104231033565091735375044740784787789134870417816323721955291528194777560996963919227407887859879830271165923008031164071091635686195057962483865053568956326082657720562402680339111174290803798240866863780713868389641762946041153730250541917446716787933299740770794163146315 else (if k < 16 then 399177760642459303660279873729421909019693557997258787343253466263977501923081474303029921834411423391723390599961441109065798443345798402322319065622980762073513176717622917560590863428785411751118992854079435502465845751903776373351909501895280894455074919904253895321900040916939261856298520604642374406115253 else 443221242451776163216300797394362404382411704603473986473151180472378914575780967767658828903506440601372013159986443931400771111161039032800523687111126712905754913546769119507148078367651911406245839508397547301011472488057508448137867523113959512319013224326090214953925001229279947809418675011333698768343391))))) else (if k < 25 then (if k < 21 then (if k < 19 then (if k < 18 then 480972798288363368410731559736622305514912298180395191421156188481623309337888746914283097445242593415602452480563093396981149698392590134537864975075464314975608146276668930343873833782540873220994787153348022146506744064166267234483816937525248385307771866476906236503264246287151804243316255448800602968036165 else 520522047259854745317850095522884379235429619785045085410449561913213058604195637813460595497680819714185155357959511898588185479713512343481699450568093199170978500376175897230410925876114907373032961277387305094441155104471030609351960325818277125560000457534300559009306070451579114098527656536757989028140293) else (if k < 20 then 557194987215419921455222740832607794138261451705135232444738577738348674817959942986384716088669161273846174627037050730511313819077850187216114355827733272998343629268452779203293707279090537821577261988140872547116377730200579561724211865518870973165175696686174749144265793074758408332402362364059139000243887 else 605552932548824897239527295526255218918693177716931499112174275789506589196646970977625699012704527467648006402836283120940800499348557522567736241121507612827709404021108991190327651416127949669990892923257490297598923051414145557365129831434571568424677561011209339032086968774793437120821240830217927169939515)) else (if k < 23 then (if k < 22 then 656966956211788800701810072227386503462946513625527992507867841202990947060873145232408253545530797291552435106948081788499328075224070035437055606203734311491368163237476311588877755950458771424496418122086517447862257897886429969966358241121768671113985169207153327713233049339944413141312000304340612587461225 else 705864209485547831746017757217209577135938042402922849501380650328422326328107593063753231099831317324005661246405742906522592718901301197249745635370355062601162093491932274871679049597842592222967721593291393960841403370151837756072931597197196275304536069954801766644604680352944104826968860116438651370478745) else (if k < 24 then 769682315780631307658067437587874014279299262212515657313703230084049239875815445285221126236190006171464825288516578753947538911061687869339573215149324533403457856684210156156229493877440625425100173089446807519987713663701110938906827499232156758751822471020280947415332722748662223039482102094245811799989953 else 821276108757416289150924888901462584425530544752685568344695956038959317073510806398871014205752798237964545916260241419156133981418758584291597334706181633030560982838302627219114454132421707704333453299142172391639749994741907786124031709059303001791476303289632265235946577509877268485901099597960497818771845))) else (if k < 29 then (if k < 27 then (if k < 26 then 907026071300247655825740329547176017533357146786015868594512481819104760516903477174324026381668820664492014373893455092402802152852470737953370421637063894417287651732001507668418746592559909553907004162289193443272288147913087306682101903654087041457692753475651239755488379380879707424357626529567518090077125 else 986843646497112552295628984487696606598072845571586047144025437190034559277117391501888762294710635487519891626822999243957359598455792990972085030017337436034603517058313443119793195916237323860844926375187127778741313048636727179865040516926604323608465652555939153008591087720002637069510957818922778239182719) else (if k < 28 then 1058751371900394907649076209352625966805766410082616807973592108078952885626564889058319528280971027013345152237521484467469111674082944050081616712658911122247132223114759421616677604490997502116876208506824492521659710456330441125951102806949247740407936050230023035127379990959403809698699602552670261086268145 else 1183870814100687294175708950775677237953374068751641834603938175111865636386026106127575845248452765842387565774608686330603015579964738194499630139130949870465464309886671248264456249320371495757658124080943852511609744123754595583415961171304669463256140344534122746722819860524327332911201931173195260127882803)) else (if k < 31 then (if k < 30 then 1278249703692008811844341073590478643188372329706660175988219109821036305687109904198610522953341820382744575161872901066421386269103776281013635692346967358643414383171985764559492578667474842207719176234937919338516990222429045237615278425370167791420264337872269936425952268262124270517819828054975115547390841 else 1414514843331042616907012456190458063256464620988839710193033365497941643710825582721345712718939827765310985443388647570245934401331613581211786511949085695635012910174813321112310900287138459279023517634032121522669918313912796737740128974891696854641244199081137903257104997860014276353704531568311674404354123) else (if k < 32 then 1513927273700334393459777136010699078407600565682281586757588780480423420628286165901957615881612407122035242340938260064210349667677554851733166687552096996719260496816975594043924899529835973769151191891886744742935828828735010411490568926172797923512465685191554963255374220881553200813182508268558608865705367 else (if k < 33 then 1616935090339832143584976520882903848317256576909141013458949390807612983120688495802911167083284353128344791839696426257617623208045198944071637076492267282683813198907607443753364368423566817486572711750136990048962823345844653670517532490389625081440861826310585700075492323180161737052011749537849158775357959 else 1749964382335067384889524942301834835123353292109417924688773879961756510364741470667384348259635181152062602123507693033297388408654269345569273727074572115119424416514885057149058829575794278874843668134116579619094438467543773391388942157088808761384154045141728223784374277889765765662469789723319854855898765)))))) else (if k < 51 then (if k < 42 then (if k < 38 then (if k < 36 then (if k < 35 then 1884252059525250372794153488897366778316570803775284061502332919143914246728283344567150764586735994423232217458049251773588121247236983054491608644698481688410470936686849870282728052838811310421751650238066313979259527892930238629973380842829655220684872243107915356399439862026992078459331743776927259803274493 else 2075167070469016638536182107214515997633319600076346819576475535041475519507638278747030549124759395381116181793218045379034578687552497990250103489885980399566041756660758065847323743383909287259510280704709616209596812592963759886332823793894009596902042907639244130605121056093509684560545002139746417917317621) else (if k < 37 then 2299159635099376853089730456650549715944761657580923384124811020871582232323754031296450928592188942171758329167471595153836604524563800168201424781908505053285889659755821153660247078124385722890051431167632128766005209116718137789610827819092425295575359769790149175096460579465271354599278141469012880162577029 else 2553533213712216815076626823158001739148804819125768075949291462379906473186038342940319361717819678920824027135137319561674679988576956581781589077612354546715458459478869812884044392738351233768229566048091816149275273137699570026694786908248268624223275005064553819339293736568851019184766759296774272515597315)) else (if k < 40 then (if k < 39 then 2844220193653084436651998913001646328641059069731418274840531109229865685902618549876643778870569212728976923576310544928381856365606720224033483237698710669943246533379694927824100735835614722403485124705170426990985423185882582295701747848241901570186263227804295553207249160704216057281413026426673336055525263 else 3116570703615991582988344524993696132577884290372414935762219292108102201292094552837794374438750210291776939300676029362275321620507170099487355664199609880211762349206340477634665260251056228138332150022883324884546808591248584850793474778100765261638119382047719914223379616866997019831050486987202178549054419) else (if k < 41 then 3626216707408600395256600181034004983424286252879349557698172363348555254140463003130856715297971785738117978150788128127631639081688408320739350956471130755011028494804660566506754466488789735846627489596063514594108424311214831811575944103626099125082481646321094220214993705672799147550985321014986913240614825 else 4003732265774598014615537140037487354443989630796265529140128059271997186793268009391161128536168260687189315226734276124223164831813994063422252655064631273097222296237525953079757909210920966596891846220515471493413890254251842427555635236034648067830921888338313715374202125158469808519110706074466090607484475))) else (if k < 46 then (if k < 44 then (if k < 43 then 4431942770544194284330257133425119526142123523987244332440034109847359135740567209430193942315460594293222714964612676322970787514956876085176707030182442298519178545730200314180616781629789772567358948499343446068105506518525748155790767690049274154527897932005563644979609205185261845400310220858363541987569241 else 4857097196989651953110251000021668209655261046548993013650065443145985164502027641732924741615567168006841706727991255462601486232591219904009564496759100893901712199368209168010777503268241833916295122082747103548007352102945955818626190866903704414445057845327545572831988270055917793349141514581913126951764245) else (if k < 45 then 5540759896260288484421743983535285953505946700228667550247333192011862591462601195161268456553667003728337384717627394733519699787859125401317833926922103810727189054070753251101468041917403227193690739495408367296481740921675622350056334357873770926050452473448533108359494033962315270469364389180077304461710567 else 6208602895939574353003225772783887216880031342938789130275235349837716200529108084476674542373500335010309302542694953811674484609602911506056229286320678399116777652640391651074868276462366937309256698219321108133772017562161430988164020062079927748806542838351961646609380110164064881028210494825388073214341517)) else (if k < 48 then (if k < 47 then 7077248218806357375555113250588461137282059152371394554224580849728706533157931175519524125849675773114489098282771998663584185417192946262718731914189540024662551848032176267090572613779108017985905482027149745947364383320309079660286488032444290302071232102258905779890419271663528184145872363259218131429691143 else 8181211573048884838675337909061737368855579075471108438658389210904873236848376387149254275476376501587325448812551602384668904721693808738742168137774153636210241583074292262420337960062280267628286120297975256924245864122757127412660161105097464640965550080260180067983496126047881569483898089959547659641502585) else (if k < 49 then 9845695646806568178558073122962695223723680231949130575902381015843789469882815063866969035132419561694355734772922454804196649404583023359786710985960013757974291513249797205493847133487038769594252340841821312451920603125143765217374152584789173629693411323213038603874101672869702568718330941652330030716511529 else (if k < 50 then 11367982193581448672933558987794094662706711683009243940955164424561881800081197995598671240249235415848911973219719710114589455277675695688212261703335555171454931990256234292548206278525204922992582986301450197360944240736544202192384009911551301354706464463022447411575579923868972757413486213173822073767833985 else 12787980000988125574707850199628304551573416051661184105431160555228091690216292005815388095075596997615506676969600342912060836666421910548120576262772184967496003682224814411166215828807436355645641871112555649346262211775055176616252841755287047394716882152457649878240844853989205318976522574132973645550710997))))) else (if k < 60 then (if k < 55 then (if k < 53 then (if k < 52 then 14539831961114997206373331010495867460278435598117057016315980433476705239192835893969556833500618778064715447098216285804225166092901139255511735900332150524861374947835098774519215114814003827797900339823655513464626242240551110878236253738727091025060620790609725524845786966991978495822188404924992401824689269 else 17629886690952896050855069272881765352423741906892864856353352292118544416416646970796425074697934822673712932596770629440419206918905535258050986947558970919779013983554879315399997134891997024015338791072791049609412185745265818295276300327920975744560185958658760324071473152744143548116737683102284049851513183) else (if k < 54 then 20768119596879733861930858453729323690866456249880871471399503577097420825188220056312079166765618111443893681368896098805513350932968809977483494246839347385580030778886154214016531519727428275155788239398948465156759684806078294583264909385635445315684963744297550900647532305242254796321172994841627913097511843 else 24593610588308844053605569164422375942049701106193344589568883708290268658386084436465101703984497507067712914408145682491938697423720767476820724987812231001490095465037704690590948784192805126671014844382312454495940087249081917148702981530550632030921294783522637688481622050264054794283683164623594237800450777)) else (if k < 57 then (if k < 56 then 29149684069808678498130291156549162777085115035857289434824293299390373310451036930062823790082328822935387681543231625870910435765362377435201124358648826282713554916368897731529361209756497182211013073386132749689622054761150156281584748518685987606374640811185039576101257403672850226148150383236885758968350085 else 35992423219170959697519827589014935222532377857819060412095922141485332502724312767117735599798813339355490185677780836662951500716590568883401604770974185191304869743751348269954193068472875818716861698105830543598970753098848545867582937481440017348620223148402980677989143420097602538913553412982656302695379787) else (if k < 58 then 43558913624672485813849635416518495597991013742578872861406310608954869328322630125581484578831853121117779948877150311646919040313959001748528004913041385436102474795184150569153804271054865048435160514885171505548885781537032496249819961583086878968876411291598302258624929766511195085022146323654890167481015471 else (if k < 59 then 53820865116926291043295295532147270328656071080950883893600861207893118281394252131057504307734947640899542943020198384402828334529532100188715419903295935833125478671803072731995562602985766630714337083682792965891153212664512142144583352155798317671565776154684825307928602067198308329435128710294464781928064749 else 66595272534640719040413793721739514033933285184380553315174752265806104804790407218710702409251513932126929336974714478013872159497196537427123065137638452738296524967940074614435385158278742171069186102092052336832002085349146730223267546662380349814593497261861075550507452189500996483262873564460687604759210747)))) else (if k < 64 then (if k < 62 then (if k < 61 then 90501355383529642721033490304223037585060741759180670317511766947032762990528472546455441512418109065680221851893019540183396680381558953757163801578917960335783975602097557483315737571176134003670534000145350462537494479293610409219120481035507102647682267321037428617966486315189679213275517245481705379126268921 else 126086870761526103751390139160509450985704507573871138652049721593713417296351841641825034618578784447773939284349701445104082001716713672578063214666135461288034931837140923770540770222071927606757786315443940007913591069114748827951431087429251511266278861492873363311303202982329739593489446565826062420305477935) else (if k < 63 then 177854141125549552686131440727582681766424985604890298448657379105132631712765821722435335877230928557732518252850581976339065913342639279254290735291784219894776622958707113495090493899645769426459373702422333672363339443191877411008697069323259465006674730802444737143595100230405620952320693753432636393572905097 else 252823337936945603329034008783368492173420753124043509049142019024072786853196648664857902533757403855750510151101887883233009825046774381803043237898710525778641392199074666341789157963582344381952356386466201976602155572658032274612093505965333231161646996667192062312634265628548859178356831805751846038277136725)) else (if k < 66 then (if k < 65 then 382259400894293974027466189301107912934677252861248273896747914833355314868317469108352409897180644937651269021064920673930847086897706753413640795289622984396248143437302930687978174990031315020505963609269409418882319774729415249397686849979112256001697558730578150168929111160050398875561203863177618470843645155 else 638912813939985400367080492749808473271362625587037860243024989567441244306346417834592087723146897560880721738083763329263091269276498781220365130475652855976836126401712563126667408796985620368938626293901883794849382665288444855032908204029663871102138850540822292033057758323802543398759744454020997396589253831) else (if k < 67 then 1172416003319751281783336963125923715476891627230241645015779487975031810262620754462247431982226853863856049927959111351944138801219102032588633901262490549271807788590560433226985766873526058749372919888670398859351197520707637444248214580425653081685309860757336630250234624097293436666337932165244299617192059217 else (if k < 68 then 6033793507606717878751229160639986173781783283995811374473636692898525816121097001917253113701008444187529430529489317257432803462272042786156825935713386741086954544631052783868423391057648802496060236535846997767544938544158267495800243526581035011385408482375526256472402678810137672615557534414089242858881362191 else 175660284541789335240643186369737271893051294969143247424885851466632642927452923298216837)))))))
-  (packed >>> (33 * (i % 32))) % 8589934592
+def refinedCharge (composite : ℕ → Bool) (r : ℕ) : ℚ :=
+  (((r : ℚ) + 1) / r) *
+    (((parentFloor composite r : ℚ) + 1) / ((parentFloor composite r : ℚ) - 1))
 
-private def candidate (n : ℕ) : ℕ :=
-  let q := n / 1901
-  let s := seedAt (n % 1901)
-  factorAt (indexAt ((q % 6073 + (q / 6073 % 6072 + 1) * s) % 6073))
+abbrev charge (composite : ℕ → Bool) (r : ℕ) : ℚ := refinedCharge composite r
 
-def isComposite (n : ℕ) : Bool :=
-  W20CompositeOracle.trialComposite n || W20CompositeOracle.properFactor n (candidate n)
+theorem parentFloor_growth (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    2 * r ≤ parentFloor composite r + 1 := by
+  have index := parentIndex_ge composite r
+  have bound : 2 * r ≤ 2 * parentIndex composite r * r := by
+    simpa only [Nat.mul_one] using
+      Nat.mul_le_mul_right r (Nat.mul_le_mul_left 2 index)
+  have positive : 1 ≤ 2 * parentIndex composite r * r := by omega
+  simpa only [parentFloor, Nat.sub_add_cancel positive] using bound
 
-theorem isComposite_sound {n : ℕ} (h : isComposite n = true) : ¬ n.Prime := by
-  have hh : W20CompositeOracle.trialComposite n = true ∨
-      W20CompositeOracle.properFactor n (candidate n) = true := by
-    simpa only [isComposite, Bool.or_eq_true] using h
-  exact hh.elim W20CompositeOracle.trialComposite_sound W20CompositeOracle.properFactor_sound
+theorem parentFloor_one_lt (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    1 < parentFloor composite r := by
+  have := parentFloor_growth composite r hr
+  omega
 
-end W20FactorDispatch
+theorem parentFloor_first (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (r i : ℕ) (rp : r.Prime) (ip : i.Prime) (r3 : 3 < r) (i3 : 3 < i)
+    (edge : r ∣ i + 1) : parentFloor composite r ≤ i := by
+  have index := parentIndex_ge composite r
+  have K2 : 2 ≤ 2 * parentIndex composite r := by omega
+  have excluded : ∀ k : ℕ, 2 ≤ k → k < 2 * parentIndex composite r →
+      Even k → ¬ (k * r - 1).Prime := by
+    intro k hk before even
+    obtain ⟨j, hj⟩ := even
+    have form : k = 2 * j := by omega
+    have positive : 1 ≤ j := by omega
+    have smaller : j < parentIndex composite r := by omega
+    simpa only [form] using
+      parentIndex_excludes composite sound r j positive smaller
+  have bound := FleetSuccessorCertificates.parent_lower r
+    (2 * parentIndex composite r) rp r3 K2 excluded i ip i3 edge
+  dsimp [parentFloor]
+  omega
 
-#print axioms W20FactorDispatch.isComposite_sound
+theorem refinedCharge_le_coarse (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    refinedCharge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) := by
+  exact FleetRefinedForest.refined_charge_le r (parentFloor composite r) hr
+    (parentFloor_growth composite r hr)
 
-namespace FleetCertificate.Dispatch104
+theorem euler_le_refinedCharge (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    ((r : ℚ) + 1) / r ≤ refinedCharge composite r := by
+  have rr : (1 : ℚ) < r := by exact_mod_cast hr
+  have gg : (1 : ℚ) < parentFloor composite r := by
+    exact_mod_cast parentFloor_one_lt composite r hr
+  have one : (1 : ℚ) ≤ ((parentFloor composite r : ℚ) + 1) /
+      ((parentFloor composite r : ℚ) - 1) :=
+    (le_div_iff₀ (by linarith)).mpr (by linarith)
+  have unonneg : (0 : ℚ) ≤ ((r : ℚ) + 1) / r := by positivity
+  calc
+    ((r : ℚ) + 1) / r = (((r : ℚ) + 1) / r) * 1 := by ring
+    _ ≤ refinedCharge composite r := mul_le_mul_of_nonneg_left one unonneg
 
-open W20FactorDispatch
+theorem refinedCharge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    1 ≤ refinedCharge composite r := by
+  have rr : (1 : ℚ) < r := by exact_mod_cast hr
+  have first : (1 : ℚ) ≤ ((r : ℚ) + 1) / r :=
+    (le_div_iff₀ (by linarith)).mpr (by linarith)
+  exact first.trans (euler_le_refinedCharge composite r hr)
+
+theorem refinedCharge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    0 ≤ refinedCharge composite r := zero_le_one.trans (refinedCharge_one_le composite r hr)
+
+theorem charge_le_generic (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    charge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) :=
+  refinedCharge_le_coarse composite r hr
+
+theorem charge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    1 ≤ charge composite r := refinedCharge_one_le composite r hr
+
+theorem charge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
+    0 ≤ charge composite r := refinedCharge_nonneg composite r hr
+
+/-- The finite arithmetic check is a direct cross-multiplication certificate. -/
+theorem chargeCheck_bound {composite : ℕ → Bool} {r C : ℕ}
+    (h : chargeCheck composite r C = true) :
+    refinedCharge composite r ≤ (C : ℚ) / scale := by
+  have checked : 1 < r ∧ 0 < chargeDen composite r ∧
+      scale * chargeNum composite r ≤ C * chargeDen composite r := of_decide_eq_true h
+  have g1 : 1 ≤ parentFloor composite r :=
+    (parentFloor_one_lt composite r checked.1).le
+  have denpos : (0 : ℚ) < chargeDen composite r := by exact_mod_cast checked.2.1
+  have scale_pos : (0 : ℚ) < scale := by norm_num [scale]
+  have identity : refinedCharge composite r =
+      (chargeNum composite r : ℚ) / (chargeDen composite r : ℚ) := by
+    rw [refinedCharge, div_mul_div_comm]
+    simp only [chargeNum, chargeDen, Nat.cast_mul, Nat.cast_add, Nat.cast_one,
+      Nat.cast_sub g1]
+  rw [identity]
+  apply (div_le_div_iff₀ denpos scale_pos).mpr
+  have numeric : (scale : ℚ) * (chargeNum composite r : ℚ) ≤
+      (C : ℚ) * (chargeDen composite r : ℚ) := by exact_mod_cast checked.2.2
+  simpa only [mul_comm] using numeric
+
+theorem dyadicFloor_succ (composite : ℕ → Bool) (d N : ℕ) (hd : 0 < d) :
+    dyadicFloor composite d N + 1 = 2 ^ dyadicIndex composite d N * d := by
+  have positive : 0 < d * 2 ^ dyadicIndex composite d N :=
+    Nat.mul_pos hd (pow_pos (by decide) _)
+  have one : 1 ≤ d * 2 ^ dyadicIndex composite d N := by omega
+  rw [dyadicFloor, Nat.sub_add_cancel one, Nat.mul_comm]
+
+theorem oddCost_succ (r : ℕ) :
+    r + 1 = 2 ^ (r + 1).factorization 2 * FleetOddTerminalCost.oddCost r := by
+  exact (Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2).symm
+
+theorem oddCost_exponent_pos (r : ℕ) (rp : r.Prime) (r3 : 3 < r) :
+    1 ≤ (r + 1).factorization 2 := by
+  have odd := Nat.odd_iff.mp (rp.odd_of_ne_two (by omega))
+  have divisor : 2 ∣ r + 1 := Nat.dvd_of_mod_eq_zero (by omega)
+  have positive : 0 < (r + 1).factorization 2 :=
+    Nat.prime_two.factorization_pos_of_dvd (Nat.succ_ne_zero r) divisor
+  exact Nat.succ_le_of_lt positive
+
+/-- A later dyadic successor has coarse charge at most the first candidate's
+Euler factor, so no monotonicity of the refined charge is assumed. -/
+theorem refinedCharge_le_dyadic_price (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (r N d C : ℕ) (prime : r.Prime) (large : 3 < r) (lower : N ≤ r)
+    (cost : d = FleetOddTerminalCost.oddCost r)
+    (checked : chargeCheck composite (dyadicFloor composite d N) C = true) :
+    refinedCharge composite r ≤ (C : ℚ) / scale := by
+  subst d
+  let d := FleetOddTerminalCost.oddCost r
+  let a := (r + 1).factorization 2
+  let r0 := dyadicFloor composite d N
+  have dpos : 0 < d := FleetOddTerminalCost.oddCost_pos r
+  have apos : 1 ≤ a := oddCost_exponent_pos r prime large
+  have form : r + 1 = 2 ^ a * d := oddCost_succ r
+  have candidate : d * 2 ^ a - 1 = r := by
+    rw [Nat.mul_comm, ← form]
+    omega
+  have floor_le : r0 ≤ r := by
+    have bound := dyadicFloor_le composite sound d N a apos
+      (by simpa only [candidate] using lower) (by simpa only [candidate] using prime)
+    simpa only [candidate] using bound
+  have checks : 1 < r0 ∧ 0 < chargeDen composite r0 ∧
+      scale * chargeNum composite r0 ≤ C * chargeDen composite r0 :=
+    of_decide_eq_true checked
+  have priced : refinedCharge composite r0 ≤ (C : ℚ) / scale := chargeCheck_bound checked
+  rcases lt_or_eq_of_le floor_le with later | same
+  · have form0 : r0 + 1 = 2 ^ dyadicIndex composite d N * d :=
+      dyadicFloor_succ composite d N dpos
+    have gap := FleetOddTerminalCost.dyadic_spacing r0 r
+      (dyadicIndex composite d N) a d later form0 form
+    have gapQ : 2 * (r0 : ℚ) + 1 ≤ r := by exact_mod_cast gap
+    have rr : (1 : ℚ) < r := by exact_mod_cast (show 1 < r by omega)
+    have r0r : (1 : ℚ) < r0 := by exact_mod_cast checks.1
+    have later_bound : ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤
+        ((r0 : ℚ) + 1) / r0 := by
+      apply (div_le_div_iff₀ (by linarith only [rr])
+        (by linarith only [r0r])).mpr
+      nlinarith only [gapQ]
+    exact (refinedCharge_le_coarse composite r (by omega)).trans
+      (later_bound.trans ((euler_le_refinedCharge composite r0 checks.1).trans priced))
+  · simpa only [same] using priced
+
+#print axioms refinedCharge_le_dyadic_price
+
+end FleetCertificate
+
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetCertificate
+
+def smallPureList (N : ℕ) : List ℕ :=
+  smallPureExponents.filter (fun a => decide (N ≤ 2 ^ a - 1))
+
+theorem smallPureExponent_two_le (a : ℕ) (ha : a ∈ smallPureExponents) : 2 ≤ a := by
+  simp [smallPureExponents] at ha
+  omega
+
+
+#print axioms smallPureExponent_two_le
+
+theorem mersenne_one_lt (a : ℕ) (ha : 2 ≤ a) : 1 < 2 ^ a - 1 := by
+  have bound := Nat.pow_le_pow_right (by decide : 0 < 2) ha
+  norm_num at bound
+  omega
+
+
+#print axioms mersenne_one_lt
+
+theorem pure_price_bound (composite : ℕ → Bool) (N a : ℕ)
+    (prices : purePriceChecks composite N = true)
+    (ha : a ∈ smallPureExponents) (large : N ≤ 2 ^ a - 1) :
+    refinedCharge composite (2 ^ a - 1) ≤
+      (roundedCharge composite (2 ^ a - 1) : ℚ) / scale := by
+  apply chargeCheck_bound
+  have entry := all_true_of_mem _ _ prices ha
+  simpa [large] using entry
+
+
+#print axioms pure_price_bound
+
+theorem roundedPureFinite_filter (composite : ℕ → Bool) (N : ℕ) :
+    roundedPureFinite composite N =
+      (smallPureList N).foldl (fun B a =>
+        ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale) scale := rfl
+
+
+#print axioms roundedPureFinite_filter
+
+theorem pure_finite_list_bound (composite : ℕ → Bool) (N : ℕ) :
+    ((smallPureList N).map (fun a =>
+      (roundedCharge composite (2 ^ a - 1) : ℚ) / scale)).prod ≤
+      (roundedPureFinite composite N : ℚ) / scale := by
+  have positive : 0 < scale := by norm_num [scale]
+  have rounded := FleetRoundedProduct.rounded_product_bound scale
+    (fun n => ceilDiv n scale) (fun a => roundedCharge composite (2 ^ a - 1))
+    positive (fun n => ceilDiv_cover n scale positive) (smallPureList N)
+  rw [← roundedPureFinite_filter] at rounded
+  exact rounded
+
+
+#print axioms pure_finite_list_bound
+
+theorem pure_tail_rounding :
+    (2 : ℚ) ^ 61 / ((2 : ℚ) ^ 61 - 4) ≤ (roundedPureTail : ℚ) / scale := by
+  decide +kernel
+
+
+#print axioms pure_tail_rounding
+
+/-- Every finite collection of pure terminal costs is bounded by the computed
+    rounded Mersenne factor. The finite scan only excludes composites with a
+    sound oracle; the infinite tail deliberately allows every exponent ≥61. -/
+theorem pure_refined_product_bound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (E : Finset ℕ) (N : ℕ)
+    (primes : ∀ r ∈ E, r.Prime) (large : ∀ r ∈ E, 3 < r)
+    (lower : ∀ r ∈ E, N ≤ r)
+    (powers : ∀ r ∈ E, ∃ a : ℕ, r + 1 = 2 ^ a)
+    (small : smallPureCheck composite = true)
+    (prices : purePriceChecks composite N = true) :
+    (∏ r ∈ E, refinedCharge composite r) ≤ (roundedPure composite N : ℚ) / scale := by
+  classical
+  choose! exponent representation using powers
+  let F := E.filter (fun r => exponent r < 61)
+  let T := E.filter (fun r => 61 ≤ exponent r)
+  let xs := smallPureList N
+  let C := fun a : ℕ => roundedCharge composite (2 ^ a - 1)
+  let A := F.image exponent
+
+  have repr {r : ℕ} (hr : r ∈ E) : r = 2 ^ exponent r - 1 := by
+    have eq := representation r hr
+    omega
+
+  have exponent_two {r : ℕ} (hr : r ∈ E) : 2 ≤ exponent r := by
+    have rr := large r hr
+    have form := representation r hr
+    by_contra bad
+    have cases : exponent r = 0 ∨ exponent r = 1 := by omega
+    rcases cases with h | h <;> rw [h] at form <;> norm_num at form <;> omega
+
+  have selected {r : ℕ} (hr : r ∈ F) : exponent r ∈ xs := by
+    obtain ⟨hrE, short⟩ := Finset.mem_filter.mp hr
+    have listed : exponent r ∈ smallPureExponents := by
+      by_contra omitted
+      have composite := smallPureCheck_sound composite sound small (exponent r)
+        (exponent_two hrE) short omitted
+      exact composite ((repr hrE) ▸ primes r hrE)
+    apply List.mem_filter.mpr
+    refine ⟨listed, ?_⟩
+    exact decide_eq_true (by simpa only [← repr hrE] using lower r hrE)
+
+  have injective : Set.InjOn exponent (F : Set ℕ) := by
+    intro a ha b hb same
+    have fa := representation a (Finset.mem_filter.mp ha).1
+    have fb := representation b (Finset.mem_filter.mp hb).1
+    rw [same] at fa
+    omega
+
+  have subset : A ⊆ xs.toFinset := by
+    intro a ha
+    obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp ha
+    exact List.mem_toFinset.mpr (selected hr)
+
+  have one : ∀ a ∈ xs.toFinset, (1 : ℚ) ≤ (C a : ℚ) / scale := by
+    intro a ha
+    have member : a ∈ xs := List.mem_toFinset.mp ha
+    obtain ⟨listed, in_range⟩ := List.mem_filter.mp member
+    have in_range' : N ≤ 2 ^ a - 1 := of_decide_eq_true in_range
+    exact (refinedCharge_one_le composite (2 ^ a - 1)
+      (mersenne_one_lt a (smallPureExponent_two_le a listed))).trans
+        (pure_price_bound composite N a prices listed in_range')
+
+  have nodup : xs.Nodup := by
+    exact (by decide : smallPureExponents.Nodup).filter _
+
+  have finite_bound : (∏ r ∈ F, refinedCharge composite r) ≤
+      (roundedPureFinite composite N : ℚ) / scale := by
+    calc
+      (∏ r ∈ F, refinedCharge composite r) ≤
+          ∏ r ∈ F, (C (exponent r) : ℚ) / scale := by
+        apply Finset.prod_le_prod
+        · intro r hr
+          exact refinedCharge_nonneg composite r (by have := large r (Finset.mem_filter.mp hr).1; omega)
+        · intro r hr
+          have hrE := (Finset.mem_filter.mp hr).1
+          obtain ⟨listed, in_range⟩ := List.mem_filter.mp (selected hr)
+          have bound := pure_price_bound composite N (exponent r) prices listed
+            (of_decide_eq_true in_range)
+          calc
+            refinedCharge composite r = refinedCharge composite (2 ^ exponent r - 1) :=
+              congrArg (refinedCharge composite) (repr hrE)
+            _ ≤ (C (exponent r) : ℚ) / scale := bound
+      _ = ∏ a ∈ A, (C a : ℚ) / scale := by
+        dsimp [A]
+        rw [Finset.prod_image injective]
+      _ ≤ ∏ a ∈ xs.toFinset, (C a : ℚ) / scale :=
+        FleetRoundedProduct.subset_product_le A xs.toFinset scale C subset one
+      _ = (xs.map (fun a => (C a : ℚ) / scale)).prod := List.prod_toFinset _ nodup
+      _ ≤ (roundedPureFinite composite N : ℚ) / scale := pure_finite_list_bound composite N
+
+  have tail_powers : ∀ r ∈ T, ∃ a : ℕ, 61 ≤ a ∧ r + 1 = 2 ^ a := by
+    intro r hr
+    obtain ⟨hrE, long⟩ := Finset.mem_filter.mp hr
+    exact ⟨exponent r, long, representation r hrE⟩
+
+  have tail_bound : (∏ r ∈ T, refinedCharge composite r) ≤ (roundedPureTail : ℚ) / scale := by
+    calc
+      (∏ r ∈ T, refinedCharge composite r) ≤
+          ∏ r ∈ T, (((r : ℚ) + 1) / ((r : ℚ) - 1)) := by
+        apply Finset.prod_le_prod
+        · intro r hr
+          exact refinedCharge_nonneg composite r (by have := large r (Finset.mem_filter.mp hr).1; omega)
+        · intro r hr
+          exact refinedCharge_le_coarse composite r (by have := large r (Finset.mem_filter.mp hr).1; omega)
+      _ ≤ (2 : ℚ) ^ 61 / ((2 : ℚ) ^ 61 - 4) :=
+        FleetPureTerminalTail.pure_charge_tail T 61 (by decide) tail_powers
+      _ ≤ (roundedPureTail : ℚ) / scale := pure_tail_rounding
+
+  have disjoint : Disjoint F T := by
+    apply Finset.disjoint_left.mpr
+    intro r hf ht
+    have short := (Finset.mem_filter.mp hf).2
+    have long := (Finset.mem_filter.mp ht).2
+    omega
+  have cover : F ∪ T = E := by
+    ext r
+    constructor
+    · intro h
+      rcases Finset.mem_union.mp h with hf | ht
+      · exact (Finset.mem_filter.mp hf).1
+      · exact (Finset.mem_filter.mp ht).1
+    · intro hr
+      by_cases short : exponent r < 61
+      · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hr, short⟩)
+      · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hr, Nat.le_of_not_gt short⟩)
+  have tail_nonnegative : 0 ≤ ∏ r ∈ T, refinedCharge composite r := by
+    apply Finset.prod_nonneg
+    intro r hr
+    exact refinedCharge_nonneg composite r (by have := large r (Finset.mem_filter.mp hr).1; omega)
+  have positive : 0 < scale := by norm_num [scale]
+  calc
+    (∏ r ∈ E, refinedCharge composite r) =
+        (∏ r ∈ F, refinedCharge composite r) * (∏ r ∈ T, refinedCharge composite r) := by
+      rw [← cover, Finset.prod_union disjoint]
+    _ ≤ ((roundedPureFinite composite N : ℚ) / scale) * ((roundedPureTail : ℚ) / scale) :=
+      mul_le_mul finite_bound tail_bound tail_nonnegative (by positivity)
+    _ ≤ (roundedPure composite N : ℚ) / scale :=
+      FleetRoundedProduct.rounding_step scale (fun n => ceilDiv n scale) positive
+        (fun n => ceilDiv_cover n scale positive) (roundedPureFinite composite N) roundedPureTail
+
+
+#print axioms pure_refined_product_bound
+
+end FleetCertificate
+
+end
+
+section
+
+open scoped BigOperators Classical
+
+namespace FleetCertificate
+
+theorem Witness.refined_forest {s : State} (w : Witness s) (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) :
+    (∏ r ∈ w.support, (((r : ℚ) + 1) / r)) ≤
+      ∏ r ∈ terminalSet w.support, refinedCharge composite r := by
+  apply FleetRefinedForest.refined_leaf_product w.support (terminalSet w.support)
+    (terminalSet_subset w.support)
+    (fun r hr => by have := (w.primes_three r hr).2; omega)
+    (terminalSet_child w.support) w.unique_parent (parentFloor composite)
+  · intro r hr
+    apply parentFloor_growth
+    have := (w.primes_three r hr).2
+    omega
+  · intro r hr i hi edge
+    exact parentFloor_first composite sound r i (w.primes_three r hr).1
+      (w.primes_three i hi).1 (w.primes_three r hr).2 (w.primes_three i hi).2 edge
+
+theorem Witness.need_lt_refined_terminals {s : State} (w : Witness s)
+    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime) :
+    s.need < ∏ r ∈ w.terminals, refinedCharge composite r := by
+  have zlarge : 1 < w.reserved := by
+    have := huge_large
+    have := w.reserved_large
+    omega
+  have zcap : refinedCharge composite w.reserved ≤ seedCap :=
+    (refinedCharge_le_coarse composite w.reserved zlarge).trans
+      (FleetReservedTerminalBudget.charge_antitone
+        (by have := huge_large; omega) w.reserved_large)
+  have erased := FleetRefinedForest.weighted_erase_cap (terminalSet w.support)
+    w.reserved (refinedCharge composite) seedCap
+    (fun r hr => refinedCharge_nonneg composite r (by
+      have := (w.primes_three r (terminalSet_subset w.support hr)).2
+      omega)) seedCap_one_le zcap
+  have bounded := (w.refined_forest composite sound).trans erased
+  have lower := w.euler_lower.trans_le bounded
+  rw [← s.need_seedCap, mul_comm s.need seedCap] at lower
+  by_contra! bad
+  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left bad seedCap_positive.le)) lower
+
+end FleetCertificate
+
+end
+
+section
+
+namespace FleetCertificate
+
+def linearMinimum : List ℕ → ℕ
+  | [] => 1
+  | q :: qs => qs.foldl min q
+
+def linearLower (N m q : ℕ) : ℕ := max N (2 * q * m - 1)
+
+def linearIncrement (composite : ℕ → Bool) (N m q : ℕ) : ℕ :=
+  max (roundedCharge composite (dyadicFloor composite q N) - scale)
+    (ceilDiv scale (linearLower N m q - 1))
+
+/-- Only the independently checked inequalities, not the proposal formula or
+    minimum implementation, are used in the mathematical argument. -/
+def linearChecks (composite : ℕ → Bool) (s : State) (m : ℕ) (W : ℕ → ℕ) : Bool :=
+  s.tokens.all (fun q => decide (m ≤ q) &&
+    chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) &&
+    decide (scale ≤ W q * (linearLower s.lower m q - 1)))
+
+theorem linearChecks_sound (composite : ℕ → Bool) (s : State) (m : ℕ) (W : ℕ → ℕ)
+    (checks : linearChecks composite s m W = true) (q : ℕ) (hq : q ∈ s.tokens) :
+    m ≤ q ∧ chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) = true ∧
+      scale ≤ W q * (linearLower s.lower m q - 1) := by
+  have entry := all_true_of_mem _ _ checks hq
+  have row : decide (m ≤ q) = true ∧
+      chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) = true ∧
+      decide (scale ≤ W q * (linearLower s.lower m q - 1)) = true := by
+    simpa only [Bool.and_eq_true, and_assoc] using entry
+  exact ⟨of_decide_eq_true row.1, row.2.1, of_decide_eq_true row.2.2⟩
+
+def linearWeights (composite : ℕ → Bool) (s : State) (m : ℕ) : List (ℕ × ℕ) :=
+  s.tokens.map (fun q => (q, linearIncrement composite s.lower m q))
+
+def linearRounded (ps : List ℕ) (W : ℕ → ℕ) : ℕ :=
+  ps.foldl (fun B q => ceilDiv (B * (scale + W q)) scale) scale
+
+def leafOKLinear (composite : ℕ → Bool) (s : State) : Bool :=
+  let m := linearMinimum s.tokens
+  let weights := linearWeights composite s m
+  let W := fun q => lookup q weights
+  let nonpure := linearRounded s.tokens W
+  let pure := roundedPure composite s.lower
+  let combined := ceilDiv (nonpure * pure) scale
+  smallPureCheck composite && linearChecks composite s m W &&
+    purePriceChecks composite s.lower &&
+    decide (combined * s.needDen < scale * s.needNum)
+
+end FleetCertificate
+
+end
+
+section
+
+open scoped BigOperators Classical
+
+namespace FleetCertificate
+
+def linearWeight (W : ℕ → ℕ) (q : ℕ) : ℚ :=
+  ((scale + W q : ℕ) : ℚ) / scale
+
+theorem linearWeight_eq (W : ℕ → ℕ) (q : ℕ) :
+    linearWeight W q = 1 + (W q : ℚ) / scale := by
+  have nz : (scale : ℚ) ≠ 0 := by exact_mod_cast scale_positive.ne'
+  simp only [linearWeight, Nat.cast_add, add_div, div_self nz]
+
+#print axioms linearWeight_eq
+
+theorem linearWeight_one_le (W : ℕ → ℕ) (q : ℕ) : 1 ≤ linearWeight W q := by
+  rw [linearWeight_eq]
+  exact le_add_of_nonneg_right (by positivity)
+
+theorem linearRounded_bound (ps : List ℕ) (W : ℕ → ℕ) :
+    (ps.map (linearWeight W)).prod ≤ (linearRounded ps W : ℚ) / scale :=
+  FleetRoundedProduct.rounded_product_bound scale (fun n => ceilDiv n scale)
+    (fun q => scale + W q) scale_positive (fun n => ceilDiv_cover n scale scale_positive) ps
+
+#print axioms linearRounded_bound
+
+/-- One token pays half the generic charge excess of a composite cost. -/
+theorem linear_reciprocal_bound (W r L : ℕ) (rlarge : 1 < r) (Le : L ≤ r)
+    (cert : scale ≤ W * (L - 1)) :
+    (1 : ℚ) / ((r : ℚ) - 1) ≤ (W : ℚ) / scale := by
+  have rgt : (1 : ℚ) < r := by exact_mod_cast rlarge
+  have den : (0 : ℚ) < (r : ℚ) - 1 := sub_pos.mpr rgt
+  have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
+  have mono : L - 1 ≤ r - 1 := Nat.sub_le_sub_right Le 1
+  have bound := cert.trans (Nat.mul_le_mul_left W mono)
+  have casted : (scale : ℚ) ≤ (W : ℚ) * ((r - 1 : ℕ) : ℚ) := by exact_mod_cast bound
+  rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one] at casted
+  exact (div_le_div_iff₀ den hs).mpr (by simpa only [one_mul] using casted)
+
+#print axioms linear_reciprocal_bound
+
+/-- The two charged occurrences need not have different prime values. -/
+theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (r : ℕ)
+    (rlarge : 1 < r)
+    (hq : (1 : ℚ) / ((r : ℚ) - 1) ≤ (W q : ℚ) / scale)
+    (ht : (1 : ℚ) / ((r : ℚ) - 1) ≤ (W t : ℚ) / scale) :
+    ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤
+      ((q :: t :: rest).map (linearWeight W)).prod := by
+  let x := fun p : ℕ => (W p : ℚ) / scale
+  have hx : ∀ p, 0 ≤ x p := fun _ => by dsimp [x]; positivity
+  have rgt : (1 : ℚ) < r := by exact_mod_cast rlarge
+  have den : (r : ℚ) - 1 ≠ 0 := ne_of_gt (sub_pos.mpr rgt)
+  have form : ((r : ℚ) + 1) / ((r : ℚ) - 1) =
+      1 + (1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1)) := by
+    field_simp [den] <;> ring
+  have extra := FleetSeparableTokenBound.list_sum_nonneg x hx rest
+  have add : 1 + (1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1)) ≤
+      1 + (((q :: t :: rest).map x).sum) := by
+    simp only [List.map_cons, List.sum_cons]
+    exact add_le_add_left (by
+      calc
+        1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1) ≤ x q + x t := add_le_add hq ht
+        _ ≤ x q + (x t + (rest.map x).sum) :=
+          add_le_add_left (le_add_of_nonneg_right extra) _) _
+  have weigh : (fun p => 1 + x p) = linearWeight W :=
+    funext (fun p => (linearWeight_eq W p).symm)
+  rw [form]
+  exact add.trans (by
+    have paid := FleetSeparableTokenBound.one_add_sum_le_prod x hx (q :: t :: rest)
+    rw [weigh] at paid
+    exact paid)
+
+#print axioms linear_two_factors_pay
+
+theorem linear_cost_covered (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State)
+    (psprime : ∀ q ∈ s.tokens, q.Prime) (m : ℕ) (W : ℕ → ℕ)
+    (checks : linearChecks composite s m W = true)
+    (r : ℕ) (rp : r.Prime) (rlarge : 3 < r) (lower : s.lower ≤ r)
+    (big : 1 < FleetOddTerminalCost.oddCost r)
+    (budget : FleetOddTerminalCost.oddCost r ∣ s.budget) :
+    refinedCharge composite r ≤ FleetSeparableTokenBound.primeWeight (linearWeight W)
+      (FleetOddTerminalCost.oddCost r) := by
+  let d := FleetOddTerminalCost.oddCost r
+  have dpos : 0 < d := FleetOddTerminalCost.oddCost_pos r
+  have dprod : d.primeFactorsList.prod = d := Nat.prod_primeFactorsList dpos.ne'
+  have tokenpos := FleetSeparableTokenBound.prime_tokens_prod_pos s.tokens psprime
+  have sub := Nat.primeFactorsList_sublist_of_dvd budget tokenpos.ne'
+  have perm := Nat.primeFactorsList_unique (n := s.budget) (l := s.tokens) rfl psprime
+  have member : ∀ q ∈ d.primeFactorsList, q ∈ s.tokens := by
+    intro q hq
+    exact perm.mem_iff.mpr (sub.subset hq)
+  have twice : 2 * d ≤ r + 1 := by
+    have power := Nat.pow_le_pow_right (by decide : 0 < 2) (oddCost_exponent_pos r rp rlarge)
+    have prod := Nat.mul_le_mul_right d power
+    calc
+      2 * d ≤ 2 ^ (r+1).factorization 2 * d := by simpa only [pow_one] using prod
+      _ = r+1 := (oddCost_succ r).symm
+  change refinedCharge composite r ≤ (d.primeFactorsList.map (linearWeight W)).prod
+  cases factors : d.primeFactorsList with
+  | nil =>
+    have impossible : 1 = d := by simpa only [factors, List.prod_nil] using dprod
+    exact False.elim (by change 1 < d at big; omega)
+  | cons q qs =>
+    have hq : q ∈ s.tokens := member q (by rw [factors]; exact List.mem_cons_self)
+    have rowq := linearChecks_sound composite s m W checks q hq
+    cases qs with
+    | nil =>
+      have eq : q = d := by simpa only [factors, List.prod_cons, List.prod_nil, mul_one] using dprod
+      have priced := refinedCharge_le_dyadic_price composite sound r s.lower q (scale + W q)
+        rp rlarge lower eq rowq.2.1
+      simpa only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
+        linearWeight] using priced
+    | cons t rest =>
+      have ht : t ∈ s.tokens := member t (by rw [factors]; exact List.mem_cons_of_mem _ List.mem_cons_self)
+      have rowt := linearChecks_sound composite s m W checks t ht
+      have restprime : ∀ a ∈ rest, a.Prime := by
+        intro a ha
+        apply psprime a
+        exact member a (by rw [factors]; exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ ha))
+      have restpos := FleetSeparableTokenBound.prime_tokens_prod_pos rest restprime
+      have eq : q * (t * rest.prod) = d := by
+        simpa only [factors, List.prod_cons] using dprod
+      have qt : q * t ≤ d := by
+        calc
+          q * t = (q * t) * 1 := (mul_one _).symm
+          _ ≤ (q * t) * rest.prod := Nat.mul_le_mul_left _ restpos
+          _ = d := by simpa only [mul_assoc] using eq
+      have qm : q * m ≤ d := (Nat.mul_le_mul_left q rowt.1).trans qt
+      have tm : t * m ≤ d := (Nat.mul_le_mul_left t rowq.1).trans (by simpa only [mul_comm t q] using qt)
+      have threshold (u : ℕ) (hu : u * m ≤ d) : linearLower s.lower m u ≤ r := by
+        have dbl := (Nat.mul_le_mul_left 2 hu).trans twice
+        have h : 2 * u * m - 1 ≤ r := by rw [mul_assoc]; omega
+        exact max_le lower h
+      have hqpay := linear_reciprocal_bound (W q) r (linearLower s.lower m q)
+        (by omega) (threshold q qm) rowq.2.2
+      have htpay := linear_reciprocal_bound (W t) r (linearLower s.lower m t)
+        (by omega) (threshold t tm) rowt.2.2
+      exact (refinedCharge_le_coarse composite r (by omega)).trans
+        (linear_two_factors_pay W q t rest r (by omega) hqpay htpay)
+
+#print axioms linear_cost_covered
+
+theorem Witness.nonpure_linear_bound {s : State} (w : Witness s)
+    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (m : ℕ) (W : ℕ → ℕ) (checks : linearChecks composite s m W = true) :
+    (∏ r ∈ w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a),
+      refinedCharge composite r) ≤ (linearRounded s.tokens W : ℚ) / scale := by
+  let Q := w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)
+  have sub : Q ⊆ w.terminals := Finset.filter_subset _ _
+  have budget : (∏ r ∈ Q, FleetOddTerminalCost.oddCost r) ∣ s.budget :=
+    (Finset.prod_dvd_prod_of_subset Q w.terminals FleetOddTerminalCost.oddCost sub).trans
+      w.terminal_odd_budget
+  have large : ∀ r ∈ Q, 1 < FleetOddTerminalCost.oddCost r :=
+    fun r hr => FleetOddTerminalCost.oddCost_gt_one r (Finset.mem_filter.mp hr).2
+  have covered : ∀ r ∈ Q, refinedCharge composite r ≤
+      FleetSeparableTokenBound.primeWeight (linearWeight W) (FleetOddTerminalCost.oddCost r) := by
+    intro r hr
+    have h := w.terminals_subset (sub hr)
+    exact linear_cost_covered composite sound s w.token_primes m W checks r
+      (w.primes_three r h).1 (w.primes_three r h).2 (w.support_primes r h).2 (large r hr)
+      ((Finset.dvd_prod_of_mem FleetOddTerminalCost.oddCost hr).trans budget)
+  have paid := FleetSeparableTokenBound.prod_le_token_product s.tokens w.token_primes
+    (linearWeight W) (linearWeight_one_le W) Q FleetOddTerminalCost.oddCost
+    (refinedCharge composite) large (fun r hr => refinedCharge_nonneg composite r (by
+      have := (w.primes_three r (w.terminals_subset (sub hr))).2
+      omega)) covered budget
+  exact paid.trans (linearRounded_bound s.tokens W)
+
+#print axioms Witness.nonpure_linear_bound
+
+/-- Common closing step for any established nonpure token-product bound. -/
+theorem Witness.false_of_nonpure_cap {s : State} (w : Witness s)
+    (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (nonpure : ℕ)
+    (covered : (∏ r ∈ w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a),
+      refinedCharge composite r) ≤ (nonpure : ℚ) / scale)
+    (small : smallPureCheck composite = true)
+    (prices : purePriceChecks composite s.lower = true)
+    (numeric : ceilDiv (nonpure * roundedPure composite s.lower) scale * s.needDen <
+      scale * s.needNum) : False := by
+  let P := w.terminals.filter (fun r => ∃ a : ℕ, r + 1 = 2 ^ a)
+  let Q := w.terminals \ P
+  let pure := roundedPure composite s.lower
+  let combined := ceilDiv (nonpure * pure) scale
+  have sub : P ⊆ w.terminals := Finset.filter_subset _ _
+  have Qeq : Q = w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a) := by
+    ext r
+    simp only [Q, P, Finset.mem_sdiff, Finset.mem_filter]
+    tauto
+  have qcap : (∏ r ∈ Q, refinedCharge composite r) ≤ (nonpure : ℚ) / scale := by
+    rw [Qeq]
+    exact covered
+  have pcap : (∏ r ∈ P, refinedCharge composite r) ≤ (pure : ℚ) / scale :=
+    pure_refined_product_bound composite sound P s.lower
+      (fun r hr => (w.primes_three r (w.terminals_subset (sub hr))).1)
+      (fun r hr => (w.primes_three r (w.terminals_subset (sub hr))).2)
+      (fun r hr => (w.support_primes r (w.terminals_subset (sub hr))).2)
+      (fun _ hr => (Finset.mem_filter.mp hr).2) small prices
+  have bounded : (∏ r ∈ w.terminals, refinedCharge composite r) ≤
+      (combined : ℚ) / scale := by
+    calc
+      (∏ r ∈ w.terminals, refinedCharge composite r) =
+          (∏ r ∈ Q, refinedCharge composite r) * (∏ r ∈ P, refinedCharge composite r) :=
+        (Finset.prod_sdiff sub).symm
+      _ ≤ ((nonpure : ℚ) / scale) * ((pure : ℚ) / scale) := by
+        apply mul_le_mul qcap pcap
+        · exact Finset.prod_nonneg (fun r hr => refinedCharge_nonneg composite r (by
+            have := (w.primes_three r (w.terminals_subset (sub hr))).2
+            omega))
+        · positivity
+      _ ≤ (combined : ℚ) / scale :=
+        FleetRoundedProduct.rounding_step scale (fun n => ceilDiv n scale) scale_positive
+          (fun n => ceilDiv_cover n scale scale_positive) nonpure pure
+  have hs : (0 : ℚ) < scale := by exact_mod_cast scale_positive
+  have hd : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
+  have crossed : (combined : ℚ) * s.needDen < (scale : ℚ) * s.needNum := by
+    exact_mod_cast numeric
+  have final : (combined : ℚ) / scale < s.need := by
+    change (combined : ℚ) / scale < (s.needNum : ℚ) / s.needDen
+    exact (div_lt_div_iff₀ hs hd).mpr (by simpa only [mul_comm] using crossed)
+  exact (not_lt_of_ge bounded) ((w.need_lt_refined_terminals composite sound).trans' final)
+
+#print axioms Witness.false_of_nonpure_cap
+
+theorem leafOKLinear_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State)
+    (accepted : leafOKLinear composite s = true) : ¬ Counterexample s := by
+  rintro ⟨w⟩
+  let m := linearMinimum s.tokens
+  let W := fun q => lookup q (linearWeights composite s m)
+  let nonpure := linearRounded s.tokens W
+  have checks : smallPureCheck composite = true ∧ linearChecks composite s m W = true ∧
+      purePriceChecks composite s.lower = true ∧
+      decide (ceilDiv (nonpure * roundedPure composite s.lower) scale * s.needDen <
+        scale * s.needNum) = true := by
+    simpa only [leafOKLinear, Bool.and_eq_true, and_assoc] using accepted
+  exact w.false_of_nonpure_cap composite sound nonpure
+    (w.nonpure_linear_bound composite sound m W checks.2.1)
+    checks.1 checks.2.2.1 (of_decide_eq_true checks.2.2.2)
+
+#print axioms leafOKLinear_sound
+
+end FleetCertificate
+
+end
+
+section
+
+namespace FleetCertificate
+
+def checkPlan {α : Type*} (firstLeaf secondLeaf : α → Bool)
+    (children : α → Option (List α)) : List ℕ → List α → Bool
+  | [], pending => pending.isEmpty
+  | _ :: _, [] => false
+  | 0 :: code, s :: pending =>
+      if firstLeaf s then checkPlan firstLeaf secondLeaf children code pending else false
+  | 1 :: code, s :: pending =>
+      if secondLeaf s then checkPlan firstLeaf secondLeaf children code pending else false
+  | (k + 2) :: code, s :: pending =>
+      match children s with
+      | none => false
+      | some cs => if cs.length = k then
+          checkPlan firstLeaf secondLeaf children code (cs ++ pending) else false
+
+/-- A successful finite plan excludes every semantic counterexample on its
+    initial stack. In particular, a plan cannot silently drop a child, and an
+    empty child list is accepted only through successful child computation. -/
+theorem checkPlan_sound {α : Type*} (Bad : α → Prop) (firstLeaf secondLeaf : α → Bool)
+    (children : α → Option (List α))
+    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
+    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t) :
+    ∀ code pending, checkPlan firstLeaf secondLeaf children code pending = true →
+      ∀ s ∈ pending, ¬ Bad s := by
+  intro code
+  induction code with
+  | nil =>
+    intro pending accepted
+    cases pending with
+    | nil => simp
+    | cons s pending => simp [checkPlan] at accepted
+  | cons op code ih =>
+    intro pending accepted
+    cases pending with
+    | nil => simp
+    | cons s pending =>
+      cases op with
+      | zero =>
+        by_cases hit : firstLeaf s = true
+        · have rest : checkPlan firstLeaf secondLeaf children code pending = true := by
+            simpa [checkPlan, hit] using accepted
+          intro t ht
+          rcases List.mem_cons.mp ht with rfl | ht
+          · exact first_sound _ hit
+          · exact ih pending rest t ht
+        · simp [checkPlan, hit] at accepted
+      | succ op =>
+        cases op with
+        | zero =>
+          by_cases hit : secondLeaf s = true
+          · have rest : checkPlan firstLeaf secondLeaf children code pending = true := by
+              simpa [checkPlan, hit] using accepted
+            intro t ht
+            rcases List.mem_cons.mp ht with rfl | ht
+            · exact second_sound _ hit
+            · exact ih pending rest t ht
+          · simp [checkPlan, hit] at accepted
+        | succ k =>
+          cases child : children s with
+          | none => simp [checkPlan, child] at accepted
+          | some cs =>
+            by_cases arity : cs.length = k
+            · have rest : checkPlan firstLeaf secondLeaf children code (cs ++ pending) = true := by
+                simpa [checkPlan, child, arity] using accepted
+              have closed := ih (cs ++ pending) rest
+              intro t ht
+              rcases List.mem_cons.mp ht with rfl | ht
+              · intro bad
+                obtain ⟨u, hu, next⟩ := step_sound _ cs child bad
+                exact closed u (List.mem_append.mpr (Or.inl hu)) next
+              · exact closed t (List.mem_append.mpr (Or.inr ht))
+            · simp [checkPlan, child, arity] at accepted
+
+theorem checkPlan_root_sound {α : Type*} (Bad : α → Prop)
+    (firstLeaf secondLeaf : α → Bool) (children : α → Option (List α))
+    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
+    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t)
+    (code : List ℕ) (root : α)
+    (accepted : checkPlan firstLeaf secondLeaf children code [root] = true) : ¬ Bad root :=
+  checkPlan_sound Bad firstLeaf secondLeaf children first_sound second_sound step_sound
+    code [root] accepted root List.mem_cons_self
+
+#print axioms checkPlan_root_sound
+
+end FleetCertificate
+
+end
+
+section
+
+namespace FleetCertificate
+
+def leafOKLinearDirect (composite : ℕ → Bool) (s : State) : Bool :=
+  let m := linearMinimum s.tokens
+  let nonpure := linearRounded s.tokens (linearIncrement composite s.lower m)
+  let combined := ceilDiv (nonpure * roundedPure composite s.lower) scale
+  decide (combined * s.needDen < scale * s.needNum)
+
+end FleetCertificate
+
+end
+
+section
+
+namespace FleetCertificate
+
+theorem linear_all_intro {α : Type*} (p : α → Bool) (xs : List α)
+    (h : ∀ a ∈ xs, p a = true) : xs.all p = true := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih =>
+    have head := h a List.mem_cons_self
+    have tail := ih (fun x hx => h x (List.mem_cons_of_mem _ hx))
+    simp only [List.all_cons, head, tail] <;> rfl
+
+#print axioms linear_all_intro
+
+theorem fold_min_le_head (xs : List ℕ) (b : ℕ) : xs.foldl min b ≤ b := by
+  induction xs generalizing b with
+  | nil => exact le_rfl
+  | cons a xs ih => exact (ih (min b a)).trans (min_le_left _ _)
+
+theorem fold_min_le_member (xs : List ℕ) (b a : ℕ) (ha : a ∈ xs) :
+    xs.foldl min b ≤ a := by
+  induction xs generalizing b with
+  | nil => simp at ha
+  | cons x xs ih =>
+    rcases List.mem_cons.mp ha with rfl | tail
+    · exact (fold_min_le_head xs _).trans (min_le_right _ _)
+    · exact ih (min b x) tail
+
+#print axioms fold_min_le_member
+
+theorem linearMinimum_le (ps : List ℕ) (q : ℕ) (hq : q ∈ ps) : linearMinimum ps ≤ q := by
+  cases ps with
+  | nil => simp at hq
+  | cons p ps =>
+    rcases List.mem_cons.mp hq with rfl | tail
+    · exact fold_min_le_head ps _
+    · exact fold_min_le_member ps p q tail
+
+#print axioms linearMinimum_le
+
+theorem roundedCharge_checked_of_le (composite : ℕ → Bool) (r C : ℕ)
+    (large : 1 < r) (cover : roundedCharge composite r ≤ C) :
+    chargeCheck composite r C = true := by
+  have g := parentFloor_one_lt composite r large
+  have den : 0 < chargeDen composite r :=
+    Nat.mul_pos (Nat.zero_lt_one.trans large) (Nat.sub_pos_of_lt g)
+  have hi := ceilDiv_cover (scale * chargeNum composite r) (chargeDen composite r) den
+  apply decide_eq_true
+  exact ⟨large, den, hi.trans (Nat.mul_le_mul_right _ cover)⟩
+
+#print axioms roundedCharge_checked_of_le
+
+theorem dyadicFloor_one_lt_of_token (composite : ℕ → Bool) (q N : ℕ) (prime : q.Prime) :
+    1 < dyadicFloor composite q N := by
+  have exponent : 1 ≤ dyadicIndex composite q N := scan_ge _ 100 1
+  have power : 2 ≤ 2 ^ dyadicIndex composite q N := by
+    simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < 2) exponent
+  have product : 4 ≤ q * 2 ^ dyadicIndex composite q N :=
+    Nat.mul_le_mul prime.two_le power
+  change 1 < q * 2 ^ dyadicIndex composite q N - 1
+  omega
+
+#print axioms dyadicFloor_one_lt_of_token
+
+theorem linearChecks_by_construction (composite : ℕ → Bool) (s : State)
+    (primes : ∀ q ∈ s.tokens, q.Prime) (large : 3 < s.lower) :
+    linearChecks composite s (linearMinimum s.tokens)
+      (linearIncrement composite s.lower (linearMinimum s.tokens)) = true := by
+  let m := linearMinimum s.tokens
+  let W := linearIncrement composite s.lower m
+  apply linear_all_intro
+  intro q hq
+  have minimum := linearMinimum_le s.tokens q hq
+  let first := dyadicFloor composite q s.lower
+  let L := linearLower s.lower m q
+  have base : s.lower ≤ L := le_max_left _ _
+  have den : 0 < L-1 := by omega
+  have pad : roundedCharge composite first - scale ≤ W q := le_max_left _ _
+  have price : roundedCharge composite first ≤ scale + W q := by omega
+  have first_check := roundedCharge_checked_of_le composite first (scale + W q)
+    (dyadicFloor_one_lt_of_token composite q s.lower (primes q hq)) price
+  have half : ceilDiv scale (L-1) ≤ W q := le_max_right _ _
+  have cover := (ceilDiv_cover scale (L-1) den).trans (Nat.mul_le_mul_right (L-1) half)
+  have h : (decide (m ≤ q) && chargeCheck composite first (scale + W q) &&
+      decide (scale ≤ W q * (L-1))) = true := by
+    simp only [Bool.and_eq_true]
+    exact ⟨⟨decide_eq_true minimum, first_check⟩, decide_eq_true cover⟩
+  exact h
+
+#print axioms linearChecks_by_construction
+
+theorem purePriceChecks_by_construction (composite : ℕ → Bool) (N : ℕ) :
+    purePriceChecks composite N = true := by
+  apply linear_all_intro
+  intro a ha
+  by_cases included : N ≤ 2 ^ a - 1
+  · simp only [if_pos included]
+    exact roundedCharge_checked_of_le composite _ _
+      (mersenne_one_lt a (smallPureExponent_two_le a ha)) le_rfl
+  · simp only [if_neg included]
+
+#print axioms purePriceChecks_by_construction
+
+theorem leafOKLinearDirect_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (small : smallPureCheck composite = true) (s : State)
+    (accepted : leafOKLinearDirect composite s = true) : ¬ Counterexample s := by
+  rintro ⟨w⟩
+  let m := linearMinimum s.tokens
+  let W := linearIncrement composite s.lower m
+  let nonpure := linearRounded s.tokens W
+  exact w.false_of_nonpure_cap composite sound nonpure
+    (w.nonpure_linear_bound composite sound m W
+      (linearChecks_by_construction composite s w.token_primes w.lower_large))
+    small (purePriceChecks_by_construction composite s.lower) (of_decide_eq_true accepted)
+
+#print axioms leafOKLinearDirect_sound
+
+end FleetCertificate
+
+end
+
+
+namespace FleetCertificate.LinearIntegration
+
+private def leafState : State :=
+  ⟨[2147483647, 67108351, 2096893, 24571, 7927, 3, 3, 127, 281], 127, 2147483648⟩
+
+theorem certifiedSmallPure : smallPureCheck W20CompositeOracle.isComposite = true := by
+  decide +kernel
+#print axioms certifiedSmallPure
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem small_pure : smallPureCheck W20FactorDispatch.isComposite = true := by
+theorem checkedLeaf : leafOKLinear W20CompositeOracle.isComposite leafState = true := by
   decide +kernel
-#print axioms small_pure
-
-private def sSubtree104 : State := ⟨[262111, 144061, 24571, 7927, 761, 3], 77, 262112⟩
-private def pSubtree104 : List ℕ := [9,10,3,2,3,0,0,7,3,0,0,0,5,3,2,0,0,0,0,0,6,0,0,0,0,0,0,3,0,0,0,5,0,0,0,9,9,5,0,3,0,0,0,0,0,5,0,7,6,8,0,4,0,0,0,0,0,6,0,0,0,3,0,0,0,0,3,0,0,6,7,0,4,0,0,0,0,5,0,0,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,0,2,0,5,2,0,0,0,0]
+#print axioms checkedLeaf
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem direct_plan_104 :
-    checkPlan (leafOKLinearDirect isComposite) (leafOKLinearDirect isComposite)
-      (children isComposite) pSubtree104 [sSubtree104] = true := by
+theorem directLeaf : leafOKLinearDirect W20CompositeOracle.isComposite leafState = true := by
   decide +kernel
-#print axioms direct_plan_104
+#print axioms directLeaf
 
-end FleetCertificate.Dispatch104
+private def first := leafOKLinearDirect W20CompositeOracle.isComposite
+private def next := children W20CompositeOracle.isComposite
+
+theorem onePlan : checkPlan first first next [0] [leafState] = true := by
+  simp only [checkPlan, first, directLeaf] <;> rfl
+#print axioms onePlan
+
+theorem onePlan_excludes : ¬ Counterexample leafState := by
+  exact checkPlan_root_sound Counterexample first first next
+    (leafOKLinearDirect_sound W20CompositeOracle.isComposite
+      (@W20CompositeOracle.isComposite_sound) certifiedSmallPure)
+    (leafOKLinearDirect_sound W20CompositeOracle.isComposite
+      (@W20CompositeOracle.isComposite_sound) certifiedSmallPure)
+    (children_sound W20CompositeOracle.isComposite (@W20CompositeOracle.isComposite_sound))
+    [0] leafState onePlan
+#print axioms onePlan_excludes
+
+end FleetCertificate.LinearIntegration

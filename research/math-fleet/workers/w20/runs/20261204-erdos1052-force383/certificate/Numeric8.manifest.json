@@ -1,0 +1,104 @@
+{
+  "status": "PREPARED_NOT_COMPILED",
+  "source": "certificate/Numeric8.lean",
+  "bytes": 120151,
+  "sha256": "0d7dc3bf7ef1918c432b4a4316832cd64fc5e8646d24b7465514178c07c889d1",
+  "components": [
+    {
+      "path": "certificate/CertificateCore.lean",
+      "bytes": 2617,
+      "sha256": "506619af661a30832036e41d74438ce93beaa27ddb156a235390564ee1065cd9"
+    },
+    {
+      "path": "certificate/CertificateEngine.lean",
+      "bytes": 11574,
+      "sha256": "1a558ac10f2fd73a6c0fa718cf0d644a6cee5ac64fabde93b0c0dc935554e2a9"
+    },
+    {
+      "path": "certificate/CertificateBounds.lean",
+      "bytes": 6665,
+      "sha256": "501c952ef8c78a152913951ef223b4ec1683c0368cc586c7f814d238c00c36f4"
+    },
+    {
+      "path": "certificate/CertificateLinear.lean",
+      "bytes": 2503,
+      "sha256": "f0c571456edb22a045c35a6086f5b492f8c8fef2ba8c41f27c4bab841c512e51"
+    },
+    {
+      "path": "certificate/CertificateLinearDirect.lean",
+      "bytes": 688,
+      "sha256": "b72468cc3d494a42dcb1611e534c44294a194c625e8fc8459efc171175721370"
+    },
+    {
+      "path": "certificate/CompactPlan.lean",
+      "bytes": 4424,
+      "sha256": "afbb2d622f6f495c5df6f6c0ca7231b901100fc00453e3d776efa86a567fafef"
+    },
+    {
+      "path": "mathematics/LeanCompositeOracle.lean",
+      "bytes": 3987,
+      "sha256": "effdd7e2fa2759bc8fbd33f67e95d4f49cebd4447d268fac9ebf149b553b330b"
+    },
+    {
+      "path": "mathematics/oracle-threshold/FactorDispatch-short.lean",
+      "scope": "whole source",
+      "source_sha256": "430e639be5d038f138c3c0526510364d3dd920b67fb685ea9e773dcadaf870ea"
+    },
+    {
+      "path": "certificate/CertificateChildrenFused.lean",
+      "scope": "prefix before /-- Transfer the existing exact mathematical step proof",
+      "source_sha256": "3ff426d60461871abf699b7f239f48b078dceaf6142e21f60b006c9a9bb21a7a"
+    },
+    {
+      "path": "certificate/CertificateEagerChildren.lean",
+      "scope": "prefix before theorem eagerChildren_sound",
+      "source_sha256": "b7ee20883745cd6e27fe69e2a207bbabfb19aae0cc9b437f5317d43278809d13"
+    }
+  ],
+  "requested_compiler_timeout_seconds": 900,
+  "benchmark_order": [
+    {
+      "theorem": "FleetCertificate.Numeric8.eager_fused_direct_plan_104",
+      "nodes": 104,
+      "slice": [
+        1287,
+        1391
+      ],
+      "state": [
+        [
+          262111,
+          144061,
+          24571,
+          7927,
+          761,
+          3
+        ],
+        77,
+        262112
+      ],
+      "ops_sha256": "8842b82baacd263b9d2aeaa6e9c7ed336836d94d6f97d003cbfbcd7a8e9faa90",
+      "leaf_opcodes": 70,
+      "branch_opcodes": 34,
+      "oracle": "W20ShortFactorDispatch.isComposite",
+      "children": "eagerChildrenWith (childrenFused isComposite)"
+    }
+  ],
+  "encoding": "Preorder raw bytes: 0=accept linear leaf, k+2=check children, arity k. No opcode 1. Lean literals are 128-byte lists followed by flatten.",
+  "driver": {
+    "direct_copy_of": "verifier-w20/probe_driver.py",
+    "snapshot": "certificate/Numeric7.probe_driver.py",
+    "sha256": "038d0883e025887dbc51b1dc0c4a93c5e80cb957a5cdc8d732d464319c9af105",
+    "argv_tail": [
+      "lake",
+      "env",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "lean",
+      "-j1",
+      "--json",
+      "/probe/probe.lean"
+    ],
+    "original_numeric_driver_sha256": "7dcbc3ae3be9db42a5cf15c2b4fb6dd31a74524a416658ba0e84112d11dcf2ba"
+  }
+}

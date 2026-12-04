@@ -176,8 +176,15 @@ theorem pure_refined_product_bound (composite : ℕ → Bool)
     omega
   have cover : F ∪ T = E := by
     ext r
-    simp only [F, T, Finset.mem_union, Finset.mem_filter]
-    omega
+    constructor
+    · intro h
+      rcases Finset.mem_union.mp h with hf | ht
+      · exact (Finset.mem_filter.mp hf).1
+      · exact (Finset.mem_filter.mp ht).1
+    · intro hr
+      by_cases short : exponent r < 61
+      · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hr, short⟩)
+      · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hr, Nat.le_of_not_gt short⟩)
   have tail_nonnegative : 0 ≤ ∏ r ∈ T, refinedCharge composite r := by
     apply Finset.prod_nonneg
     intro r hr
