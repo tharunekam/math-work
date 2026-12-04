@@ -599,37 +599,37 @@ end W20CompositeOracle
 #print axioms FleetCertificate.potentialChecks_sound
 #print axioms W20CompositeOracle.isComposite_sound
 
-/- Append after the composite oracle and all three certificate files.
-   These kernel equalities benchmark numeric computation only; they do not
-   instantiate the semantic hypotheses of close_sound. -/
+/- Separate heavy kernel benchmark: a nine-token leaf with 512 divisor states.
+   Append after the oracle and all three certificate files. -/
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 namespace FleetCertificate
 
-def benchmarkLeaf64 : State :=
-  ⟨[31, 127, 1723, 9007, 16381, 131071], 70, 131072⟩
+def benchmarkLeaf512 : State :=
+  ⟨[127, 8191, 786431, 2031103, 536866807, 588775423, 2147477503,
+    2147483647, 77294501887], 220, 77294501888⟩
 
-theorem benchmark_divisor_length : (sortedDivisors benchmarkLeaf64).length = 64 := by
+theorem benchmark_leaf512 : leafOK W20CompositeOracle.isComposite benchmarkLeaf512 = true := by
   decide +kernel
 
-#print axioms benchmark_divisor_length
+#print axioms benchmark_leaf512
 
-theorem benchmark_leaf64 : leafOK W20CompositeOracle.isComposite benchmarkLeaf64 = true := by
+end FleetCertificate
+
+
+/- Research kernel benchmark for the complete recorded no281/no383 branch.
+   This is numeric search acceptance, not the upstream target theorem. -/
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace FleetCertificate
+
+theorem benchmark_no383_search :
+    search W20CompositeOracle.isComposite 30 no383Initial = true := by
   decide +kernel
 
-#print axioms benchmark_leaf64
-
-theorem benchmark_root_cap : leafOK W20CompositeOracle.isComposite no383Initial = false := by
-  decide +kernel
-
-#print axioms benchmark_root_cap
-
-theorem benchmark_root_children :
-    (children W20CompositeOracle.isComposite no383Initial).map List.length = some 14 := by
-  decide +kernel
-
-#print axioms benchmark_root_children
+#print axioms benchmark_no383_search
 
 end FleetCertificate
 

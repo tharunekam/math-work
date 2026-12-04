@@ -12,9 +12,9 @@
     "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36"
   },
   "exact_target_import_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
-  "source_sha256": "a727fa0433e3cb3bfdc46412b52abfe64946710474b236622103ae448569f0e9",
+  "source_sha256": "a3deb79b4f0d1d40f083b9031b3f696ccdaaf79e7dfc3846331d09312344409d",
   "inspect_target_inventory": false,
-  "purpose": "Isolated research-only decide +kernel benchmark after audited removal of mergeSort: first check the 64-element divisor list, then fixed-point leaf, root cap and root child coverage; not exact target acceptance.",
+  "purpose": "Research-only kernel benchmark: first the 512-divisor leaf, then full no281/no383 search with fuel30. Uses the unchanged checked DP; not exact upstream target acceptance.",
   "helper_sources": [
     {
       "file": "certificate/CertificateCore.lean",
@@ -37,18 +37,21 @@
       "sha256": "effdd7e2fa2759bc8fbd33f67e95d4f49cebd4447d268fac9ebf149b553b330b"
     },
     {
-      "file": "certificate/CertificateBenchSmall.lean",
-      "bytes": 1031,
-      "sha256": "b6255faad7e6bb815ec8746c9172f23386c5b1fd30ebb854fc8d7a8f7f0127cf"
+      "file": "certificate/CertificateBenchWorst.lean",
+      "bytes": 563,
+      "sha256": "55f168a5470a047e726336b267b821d59a1e7293919e85725665d7de713cd162"
+    },
+    {
+      "file": "certificate/CertificateBenchNo383.lean",
+      "bytes": 432,
+      "sha256": "a49189c4a620497dc8d54f0a742f98978dcf65ccbd9ac86351d32c6f1c7dde5c"
     }
   ],
   "requested_helper_axiom_reports": [
     "FleetCertificate.close_sound",
     "FleetCertificate.potentialChecks_sound",
     "W20CompositeOracle.isComposite_sound",
-    "FleetCertificate.benchmark_divisor_length",
-    "FleetCertificate.benchmark_leaf64",
-    "FleetCertificate.benchmark_root_cap",
-    "FleetCertificate.benchmark_root_children"
+    "FleetCertificate.benchmark_leaf512",
+    "FleetCertificate.benchmark_no383_search"
   ]
 }
