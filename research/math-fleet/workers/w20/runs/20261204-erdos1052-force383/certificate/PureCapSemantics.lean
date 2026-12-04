@@ -11,13 +11,17 @@ def smallPureList (N : ℕ) : List ℕ :=
   smallPureExponents.filter (fun a => decide (N ≤ 2 ^ a - 1))
 
 theorem smallPureExponent_two_le (a : ℕ) (ha : a ∈ smallPureExponents) : 2 ≤ a := by
-  simp only [smallPureExponents, List.mem_cons, List.mem_singleton] at ha
+  simp [smallPureExponents] at ha
   omega
+
+#print axioms smallPureExponent_two_le
 
 theorem mersenne_one_lt (a : ℕ) (ha : 2 ≤ a) : 1 < 2 ^ a - 1 := by
   have bound := Nat.pow_le_pow_right (by decide : 0 < 2) ha
   norm_num at bound
   omega
+
+#print axioms mersenne_one_lt
 
 theorem pure_price_bound (composite : ℕ → Bool) (N a : ℕ)
     (prices : purePriceChecks composite N = true)
@@ -27,6 +31,8 @@ theorem pure_price_bound (composite : ℕ → Bool) (N a : ℕ)
   apply chargeCheck_bound
   have entry := all_true_of_mem _ _ prices ha
   simpa [large] using entry
+
+#print axioms pure_price_bound
 
 theorem roundedPureFinite_filter (composite : ℕ → Bool) (N : ℕ) :
     roundedPureFinite composite N =
@@ -45,6 +51,8 @@ theorem roundedPureFinite_filter (composite : ℕ → Bool) (N : ℕ) :
       · simp [List.foldl_cons, List.filter_cons, include, ih]
   exact general smallPureExponents scale
 
+#print axioms roundedPureFinite_filter
+
 theorem pure_finite_list_bound (composite : ℕ → Bool) (N : ℕ) :
     ((smallPureList N).map (fun a =>
       (roundedCharge composite (2 ^ a - 1) : ℚ) / scale)).prod ≤
@@ -56,9 +64,13 @@ theorem pure_finite_list_bound (composite : ℕ → Bool) (N : ℕ) :
   rw [← roundedPureFinite_filter] at rounded
   exact rounded
 
+#print axioms pure_finite_list_bound
+
 theorem pure_tail_rounding :
     (2 : ℚ) ^ 61 / ((2 : ℚ) ^ 61 - 4) ≤ (roundedPureTail : ℚ) / scale := by
   norm_num [roundedPureTail, scale, ceilDiv]
+
+#print axioms pure_tail_rounding
 
 /-- Every finite collection of pure terminal costs is bounded by the computed
     rounded Mersenne factor. The finite scan only excludes composites with a
@@ -189,5 +201,7 @@ theorem pure_refined_product_bound (composite : ℕ → Bool)
     _ ≤ (roundedPure composite N : ℚ) / scale :=
       FleetRoundedProduct.rounding_step scale (fun n => ceilDiv n scale) positive
         (fun n => ceilDiv_cover n scale positive) (roundedPureFinite composite N) roundedPureTail
+
+#print axioms pure_refined_product_bound
 
 end FleetCertificate
