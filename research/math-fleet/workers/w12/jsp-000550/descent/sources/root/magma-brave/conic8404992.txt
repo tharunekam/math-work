@@ -1,0 +1,39 @@
+Try online
+Keep Input
+Magma Online Calculator
+Copy
+Copy Input
+Clear
+NEW SESSION
+IN
+class 8404992 primitive determinant [ <2, 78>, <3, 60>, <5, 30> ]
+HasRationalPoint(
+    C: Conic over K defined by 1/1968041144486935492092*(3299252425...
+)
+solve_diagonal_conic(
+    rst: [ 1, 1/492010286121733873023*(4163533622084750668480*a^14 - ...
+)
+lagranges_method(
+    a: [-41714773282884746176235311, 36792423413506425670616488, 92...,
+    b: [28116062517742986011554508, -24798362677374246590606970, -6...
+)
+In file "/opt/magma/current/package/Geometry/CrvCon/lagrange.m", line 1093, column 26:
+>>             normbnew := Z! (Norm(n)/normb);  
+                            ^
+Runtime error in '!': Rational argument is not a whole integer
+LHS: RngInt
+RHS: FldRatElt
+>> C:=Conic(M); time ok,P:=HasRationalPoint(C); assert ok;
+                                                       ^
+User error: Identifier 'ok' has not been declared or assigned
+>> pt:=[K!P[i]:i in [1..3]]; assert &+[M[i,j]*pt[i]*pt[j]:i,j in [1..3]] eq 0;
+          ^
+User error: Identifier 'P' has not been declared or assigned
+>> pt:=[K!P[i]:i in [1..3]]; assert &+[M[i,j]*pt[i]*pt[j]:i,j in [1..3]] eq 0;
+                                              ^
+User error: Identifier 'pt' has not been declared or assigned
+>> i,j in [1..3]] eq 0; print "exact solution",[ Eltseq(z):z in pt ];
+                                                                ^
+User error: Identifier 'pt' has not been declared or assigned
+An error occurred. See the output for details.
+5.4s · Magma V2.30-1 | 5.089s | 32.09MB | seed 1779653319

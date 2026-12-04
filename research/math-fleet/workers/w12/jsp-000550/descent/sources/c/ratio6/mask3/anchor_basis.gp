@@ -1,0 +1,11 @@
+Hmon=81*subst(9*x^6+96*x^5-300*x^3+96*x+324,x,x/3);
+Vmon=nffactor(pairnf,Hmon)[2,1];
+dgoal=pushRoot(3);
+toOld(s)=if(s,1+969/s,error("infinity coordinate"));
+base6=vector(3,i,toOld(s0List[i]));aa6=vector(3);Hpts6=vector(3);ch6=vector(3,i,dgoal/dat6[i][2]);
+halfC(ec,P)={if(#P==1,return([0]));my(A=ec.a2,D=ec.a4,u=P[1],v=P[2],f=x^4-2*(A+3*u)*x^2-8*v*x+(A+u)^2-4*(D+A*u+u^2),r=nfroots(pairnf,f));if(!#r,return([]));if(#r!=1,error("rational two-torsion"));my(l=r[1],xx=(l^2-A-u)/2,Q=[xx,l*(xx-u)-v]);if(!ellisoncurve(ec,Q)||ellmul(ec,Q,2)!=P,error("incorrect half"));return(Q);}
+{for(i=1,3,my(dat=dat6[i],E=dat[5],P=seeds6[i][1],Q=seeds6[i][2],halves=List());for(j=1,8,my(A=halfC(E,P),B=halfC(E,Q),C=halfC(E,elladd(E,P,Q)));listput(halves,[#A,#B,#C]);if(!#A&&!#B&&!#C,break);if(#A,P=A);if(#B,Q=B,if(#C,Q=C)));print("HALF TEST ",[mask6[i],Vec(halves)]);Hpts6[i]=Q;my(a=toOld(offNext(dat,Q)));aa6[i]=a;print("ABSCISSA DEGREE ",[mask6[i],poldegree(minpoly(a)),base6[i],issquare(nfeltnorm(pairnf,ch6[i]))]));}
+ctxB(pr)={my(u=nfbasistoalg(pairnf,pr[2]),r=nfmodprinit(pairnf,pr),unit);if(idealval(pairnf,u,pr)!=1,error("not uniformizer"));if(pr[1]==2,unit=idealstar(pairnf,idealpow(pairnf,pr,2*pr[3]+1),1,2));return([pr,u,unit,r]);}
+sqB(z,ctx)={if(!z,return(1));my(pr=ctx[1],v=idealval(pairnf,z,pr));if(v%2,return(0));my(uu=z/ctx[2]^v);return(if(pr[1]==2,Vec(ideallog(pairnf,uu,ctx[3]))%2==vector(#ctx[3].cyc),issquare(nfmodpr(pairnf,uu,ctx[4]))));}
+{my(ts=concat([0,1,-1,2,-2,3,-3,4,-4,6,-6,9,-9,18,-18],concat(vector(51,i,i-26),vector(22,i,(i-11)/6))));for(i=1,#sNext,my(p=sNext[i],P=idealprimedec(pairnf,p),C=vector(#P,j,ctxB(P[j])),ch=vector(#P,j,vector(3,k,!sqB(ch6[k],C[j]))));print("CHAR ",[p,ch]);for(j=1,#P,my(ok=0);for(k=1,#ts,my(v=subst(Vmon,x,ts[k])/dgoal);if(sqB(v,C[j]),print("SOLVE3 ",[p,j,P[j][3],P[j][4],ts[k]]);ok=1;break));if(!ok,print("NOT YET LOCALLY SOLUBLE ",[p,j]))));}
+{for(i=1,3,my(a=aa6[i],b=base6[i],den=denominator(nfalgtobasis(pairnf,a)),other=denominator(b),pp=Vec(factor(lcm(den,other))[,1]),bit=0);for(j=1,#pp,if(setsearch(sNext,pp[j]),next);my(P=idealprimedec(pairnf,pp[j]));for(k=1,#P,if(nfhilbert(pairnf,ch6[i],if(idealval(pairnf,a,P[k])<0,a,1)/if(b&&idealval(pairnf,b,P[k])<0,b,1),P[k])<0,bit=1-bit;print("OUT ",[i,pp[j],k]))));print("OUTSIDE ",[i,bit,pp]));}

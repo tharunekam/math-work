@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "342828f40192e009e8341b50b572ab5f08fcd9ca",
+  "checkpoint_parent": "f19267c0380b544971aa8c7b45ea7b38f141595a",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -116,9 +116,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "Original all-length conjecture open. Complete length-five coefficients 4/3 and 3. Coefficient2 class4 and coefficient6 class40 excluded at every height; coefficient2 has one surviving matching cover, coefficient6 has classes0,3,43. Five full coefficient ratios remain. New all-length separation height bounds leave finite unexhausted ranges and arbitrary separations.",
+  "remaining_gap": "Original all-length conjecture open. Fixed polynomial heights are eventually excluded, without an evaluated exceptional threshold. Complete length-five coefficients4/3 and3; complete root exclusions coefficient2/class4 and coefficient6/class40. Five full coefficient ratios remain, with coefficient2 final cover and coefficient6 classes0,3,43 globally unresolved.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T05:55:09.142772+00:00",
+  "saved_at_utc": "2026-12-04T06:26:58.932034+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -478,6 +478,19 @@
       "full_rational_points_classified": false,
       "independent_ternary_log_replay": true,
       "proof": "ratio-two/TWIST7_REDUCTION.md"
+    },
+    "prym_rank_obstruction": {
+      "dimension": 4,
+      "rational_rank_lower_bound": 4,
+      "rational_rank_upper_bound": null,
+      "local_full_dimension_primes": [
+        7,
+        11
+      ],
+      "full_jacobian_rank_lower_bound": 8,
+      "root_replayed": true,
+      "integral_center_exclusion": false,
+      "proof": "ratio-two/PRYM_RANK.md"
     }
   },
   "ratio_two_reproduction_archive": {
@@ -796,7 +809,55 @@
       4
     ],
     "end_to_end_lean_checked": false,
-    "proof": "ratio-six/README.md"
+    "proof": "ratio-six/README.md",
+    "unramified_class3": {
+      "everywhere_unramified": true,
+      "split_at_all_real_and_S_places": true,
+      "S": [
+        2,
+        3,
+        5,
+        7,
+        71,
+        2141
+      ],
+      "S_class_group_order_even": true,
+      "quartic_everywhere_locally_soluble": true,
+      "global_point_known": false,
+      "equal_selmer_pairs": [
+        [
+          0,
+          3
+        ],
+        [
+          40,
+          43
+        ]
+      ],
+      "constructed_independent_cohomology_classes": [
+        "b",
+        "h0",
+        "h40",
+        "h43"
+      ],
+      "exact_intersections_in_constructed_space": {
+        "0,3": [
+          "b",
+          "h0"
+        ],
+        "40,43": [
+          "b",
+          "h40",
+          "h43"
+        ]
+      },
+      "class43_selmer_dimension_lower_bound": 3,
+      "class43_global_rank_determined": false,
+      "natural_brauer_symbols_exclude": false,
+      "root_main_and_transfer_replays": true,
+      "proof": "ratio-six/SELMER_STRUCTURE.md"
+    },
+    "remaining_obligation": "Classify global directions in classes0,3,43. Class43 Selmer dimension is at least3, so bare 2-descent cannot prove rank<=2; find an additional point or higher-descent information. Class3 remains globally undecided."
   },
   "all_length_effective_height_bounds": {
     "one_way_lcm_divisibility": true,
@@ -814,5 +875,47 @@
     "sha256": "7eb9a085612ad8eaad684f34c9debb48c46042bbec65d4cf40a6175c842a0e50",
     "manifest": "reproduction/CHECKPOINT_ELEVEN_MANIFEST.json",
     "members": 126
+  },
+  "all_length_polynomial_height_exclusion": {
+    "one_way_lcm_divisibility": true,
+    "statement": "For each fixed A>0 only finitely many disjoint triples satisfy m<=k^A and M(m,k)|M(n,k). Equivalently k<m^epsilon eventually for each fixed epsilon>0.",
+    "fixed_lengths_classified": false,
+    "exceptional_threshold_evaluated": false,
+    "primary_analytic_statements_root_verified": true,
+    "independent_symbolic_root_review": true,
+    "actual_exact_control_replay": true,
+    "end_to_end_lean_checked": false,
+    "novelty_claimed": false,
+    "proof": "all-length/POLYNOMIAL_HEIGHT.md"
+  },
+  "centered_and_two_diagonal_constraints": {
+    "defect_budget": "lambda_k/lcm(k,gcd(lambda_k,lcm(m-n,m+n+k+1)))",
+    "even_common_doubled_center_gcd": "g<lambda_k under one-way divisibility; (g/gcd(g,lambda_(k-1)))^2 divides b-a",
+    "odd_common_center_gcd": "(g/gcd(g,lambda_((k-1)/2)))^2 divides bq-ar>0",
+    "defect_controls": 305775,
+    "disjoint_center_controls": 252351,
+    "nontrivial_square_controls": 19462,
+    "actual_root_replay": true
+  },
+  "brave_magma_checkpoint12": {
+    "version": "V2.30-1",
+    "length6_quotient_ranks": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "length6_solution": false,
+    "rank_or_selmer_runs_without_upper_bound": 4,
+    "conditional_runs_used_as_proof": false,
+    "conic8404992_returned_point": false,
+    "complete_original_submission": false,
+    "records": "descent/sources/root/magma-brave/"
+  },
+  "checkpoint_twelve_reproduction_archive": {
+    "file": "reproduction/polynomial-height-and-global-structure.tar.gz",
+    "sha256": "c3adf7949cd491eca9ca109afca11a57a2f55ecf2818c1e92dc677d1cd9ec6d2",
+    "manifest": "reproduction/CHECKPOINT_TWELVE_MANIFEST.json",
+    "members": 84
   }
 }

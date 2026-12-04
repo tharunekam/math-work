@@ -18,3 +18,9 @@ actually executed by the primary agent with empty stderr and exact receipts.
 
 The saturation results alone do not give a global rank upper bound for the
 open curves. None of these coefficient-six proofs is end-to-end Lean.
+
+## Global structure update
+
+[Checkpoint twelve](SELMER_STRUCTURE.md) proves Selmer dimension at least three
+for class43 and exact intersections of the constructed subspace. Bare
+2-descent cannot give its rank upper bound two; global rank is unknown.

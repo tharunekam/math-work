@@ -1,0 +1,21 @@
+// Fresh Magma process with its default unconditional class-group bounds.
+R<x> := PolynomialRing(Rationals());
+K<u> := NumberField(x^15-5*x^14-95*x^13+635*x^12+2885*x^11-27481*x^10-56715*x^9+712215*x^8-291645*x^7-3334095*x^6-9127485*x^5-7770735*x^4+118465335*x^3+153028845*x^2-1193818905*x+1464045597);
+P<T> := PolynomialRing(K);
+H := T^6+32*T^5-900*T^3+2592*T+26244;
+fac := Factorization(H);
+Q := [ a[1] : a in fac | Degree(a[1]) eq 2 ][1];
+V := [ a[1] : a in fac | Degree(a[1]) eq 4 ][1];
+assert Q*V eq H;
+a := K!4;
+delta := Evaluate(Q,a);
+g := Evaluate(V,T+a)/delta;
+q := 126/delta;
+assert Coefficient(g,0) eq q^2;
+A := Coefficient(g,4); B := Coefficient(g,3);
+C := Coefficient(g,2); D := Coefficient(g,1);
+E := EllipticCurve([K|0,C,0,B*D-4*q^2*A,q^2*B^2+A*D^2-4*q^2*A*C]);
+assert Discriminant(E) ne 0;
+print "C6 mask 43 overlap elliptic model ready";
+lo,hi := RankBounds(E);
+print "Rigorous rank bounds:",lo,hi;

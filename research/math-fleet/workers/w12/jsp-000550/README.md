@@ -22,27 +22,23 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint eleven](descent/CHECKPOINT_ELEVEN_REVIEW.md) adds a complete
-all-height exclusion of coefficient-six rootclass40, using its rank-six
-Jacobian and independently checked bad-prime specialization at3 and7.
-[Coefficient-six proof and remaining classes](ratio-six/README.md).
+[Checkpoint twelve](descent/CHECKPOINT_TWELVE_REVIEW.md) proves that possible
+disjoint one-way LCM divisibilities eventually exceed every fixed polynomial
+in their interval length. [Proof, analytic estimate and independent review](all-length/POLYNOMIAL_HEIGHT.md).
+Fixed lengths and the unevaluated exceptional ranges remain unresolved.
 
-Coefficient-two rootclass4 remains completely excluded. Rootclass7 is now
-reduced to one matching cover and four coefficient classes modulo24;
-the actual overlapping centers(7,8) survive.
-[The one-cover reduction](ratio-two/TWIST7_REDUCTION.md) is not yet a
-complete rational-point classification.
+[Coefficient-six structure](ratio-six/SELMER_STRUCTURE.md) gives an unramified
+twist and exact intersections of the four constructed Selmer classes.
+Class43 has Selmer dimension at least three; its global rank is unknown.
+[Coefficient-two Prym rank](ratio-two/PRYM_RANK.md) blocks the simplest
+relative linear Chabauty rank premise, without excluding the remaining cover.
 
-[New all-length height bounds](all-length/CHECKPOINT_ELEVEN.md) apply when
-the separation or reflected sum is a prime power, has a sufficiently large
-prime-power factor, or has a fixed bounded number of distinct prime divisors.
-The resulting finite ranges have not been exhausted.
-
-The complete coefficient cases4/3 and3 and all28 kernel-checked Lean research
-sources remain preserved. The coefficient and rootclass proofs are not
-end-to-end Lean formalizations. The original problem, five full coefficient
-ratios and the stated global rank/classification obligations remain open.
-No complete original submission, acceptance, award or upstream merge is claimed.
+Complete coefficient cases4/3 and3, coefficient2 rootclass4 and coefficient6
+rootclass40 exclusions, and all28 kernel-checked Lean research sources remain
+preserved. The coefficient proofs are not end-to-end Lean. The original,
+five full coefficient ratios and the global rank/classification obligations
+remain open. No complete original submission, acceptance, award or upstream
+solution merge is claimed.
 
 ## Checked results retained
 

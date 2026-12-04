@@ -44,3 +44,8 @@ The original relative layout under `sources` is also preserved in `../reproducti
 
 [Reviewed new exclusions, reductions and height bounds](CHECKPOINT_ELEVEN_REVIEW.md).
 Earlier headings retain their historical scope. The original remains open.
+
+## Checkpoint twelve
+
+[Polynomial-height exclusion and arithmetic structure](CHECKPOINT_TWELVE_REVIEW.md).
+The original remains open; earlier headings retain their historical scope.

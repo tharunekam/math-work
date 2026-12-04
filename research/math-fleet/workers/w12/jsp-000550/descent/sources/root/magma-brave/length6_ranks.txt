@@ -1,0 +1,82 @@
+Try online
+Keep Input
+Magma Online Calculator
+Copy
+Copy Input
+Clear
+NEW SESSION
+IN
+LENGTH6 [ 1, 2 ]
+rank 3 3 torsion []
+model [ 0, 164102144/455625, 0, 598134325510144/13839609375, 2017684690656020135936/1167717041015625 ]
+LENGTH6 [ 1, 5 ]
+rank 3 3 torsion []
+model [ 0, 20512768/91125, 0, 9345848836096/553584375, 19704374269652762624/46708681640625 ]
+LENGTH6 [ 1, 10 ]
+rank 3 3 torsion []
+model [ 0, 164102144/1225125, 0, 598134325510144/100062084375, 90801287456667788640256/1021571342666015625 ]
+LENGTH6 [ 2, 5 ]
+rank 3 3 torsion []
+model [ 0, 164102144/496125, 0, 598134325510144/16409334375, 12970871329985293975552/9691763115234375 ]
+LENGTH6_COMPLETE
+1.8s · Magma V2.30-1 | 1.48s | 85.16MB | seed 1779652162
+1
+// Exact length-six quotient models, fresh default rigorous class-group policy.
+2
+P<X,Y,Z> := ProjectiveSpace(Rationals(),2);
+3
+F := func<t | (t-Z)*(t-9*Z)*(t-25*Z)>;
+4
+for ab in [[1,2],[1,5],[1,10],[2,5]] do
+5
+    C := Curve(P,ab[1]*F(Y)-ab[2]*F(X));
+6
+    assert IsNonsingular(C);
+7
+    E,phi := EllipticCurve(C,C![1,1,1]);
+8
+    lo,hi := RankBounds(E);
+9
+    T,mp := TorsionSubgroup(E);
+10
+    print "LENGTH6",ab,"rank",lo,hi,"torsion",Invariants(T),"model",aInvariants(E);
+11
+end for;
+12
+print "LENGTH6_COMPLETE";
+13
+​
+Finished.
+Run
+
+Code you run here is logged with your IP address to detect abuse. Submission records are kept for at least 90 days. Backups may retain data longer. See the privacy policy.
+
+Examples
+
+Click any example to load it into the calculator.
+
+Groups
+Symmetric group order & conjugacy classes
+Primes
+Primality testing & next prime
+Elliptic curves
+Rank & point counting over finite fields
+Polynomials
+Factorization over the integers
+Matrices
+Determinant & trace over rationals
+New to Magma?
+
+Start with a few short examples of the language and find the fastest path to getting real access.
+
+Get started
+How to use the online calculator
+
+Each run is its own Magma session. How to run code, recall earlier commands, copy your work, and what the service limits are.
+
+Show the guide
+Need more power?
+
+The browser calculator is for quick experiments. For long-running computations, contact us about a full Magma subscription.
+
+Subscription options

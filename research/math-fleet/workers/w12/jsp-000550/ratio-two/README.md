@@ -173,3 +173,8 @@ open. The previous arithmetic and subgroup results above are retained.
 
 [Checkpoint eleven](TWIST7_REDUCTION.md) leaves mask13975888 and four classes
 modulo24 in rootclass7. Rational points on this cover remain unclassified.
+
+## Prym rank update
+
+[Checkpoint twelve](PRYM_RANK.md) certifies Prym rank at least four and local
+full dimension at7 and11. It supplies no further center exclusion.

@@ -1,0 +1,89 @@
+Try online
+Keep Input
+Magma Online Calculator
+Copy
+Copy Input
+Clear
+NEW SESSION
+IN
+C6 mask 43 overlap elliptic model ready
+The computation exceeded the time limit and so was terminated prematurely.
+299.4s · Magma V2.30-1 | seed 1779652062
+1
+// Fresh Magma process with its default unconditional class-group bounds.
+2
+R<x> := PolynomialRing(Rationals());
+3
+K<u> := NumberField(x^15-5*x^14-95*x^13+635*x^12+2885*x^11-27481*x^10-56715*x^9+712215*x^8-291645*x^7-3334095*x^6-9127485*x^5-7770735*x^4+118465335*x^3+153028845*x^2-1193818905*x+1464045597);
+4
+P<T> := PolynomialRing(K);
+5
+H := T^6+32*T^5-900*T^3+2592*T+26244;
+6
+fac := Factorization(H);
+7
+Q := [ a[1] : a in fac | Degree(a[1]) eq 2 ][1];
+8
+V := [ a[1] : a in fac | Degree(a[1]) eq 4 ][1];
+9
+assert Q*V eq H;
+10
+a := K!4;
+11
+delta := Evaluate(Q,a);
+12
+g := Evaluate(V,T+a)/delta;
+13
+q := 126/delta;
+14
+assert Coefficient(g,0) eq q^2;
+15
+A := Coefficient(g,4); B := Coefficient(g,3);
+16
+C := Coefficient(g,2); D := Coefficient(g,1);
+17
+E := EllipticCurve([K|0,C,0,B*D-4*q^2*A,q^2*B^2+A*D^2-4*q^2*A*C]);
+18
+assert Discriminant(E) ne 0;
+19
+print "C6 mask 43 overlap elliptic model ready";
+20
+lo,hi := RankBounds(E);
+21
+print "Rigorous rank bounds:",lo,hi;
+22
+​
+Finished with errors.
+Run
+
+Code you run here is logged with your IP address to detect abuse. Submission records are kept for at least 90 days. Backups may retain data longer. See the privacy policy.
+
+Examples
+
+Click any example to load it into the calculator.
+
+Groups
+Symmetric group order & conjugacy classes
+Primes
+Primality testing & next prime
+Elliptic curves
+Rank & point counting over finite fields
+Polynomials
+Factorization over the integers
+Matrices
+Determinant & trace over rationals
+New to Magma?
+
+Start with a few short examples of the language and find the fastest path to getting real access.
+
+Get started
+How to use the online calculator
+
+Each run is its own Magma session. How to run code, recall earlier commands, copy your work, and what the service limits are.
+
+Show the guide
+Need more power?
+
+The browser calculator is for quick experiments. For long-running computations, contact us about a full Magma subscription.
+
+Subscription options

@@ -121,3 +121,22 @@ and product-owner notes give their separate replay commands. All commands
 must exit zero with empty stderr. Actual root receipts preserve timings,
 source hashes and exact-output comparisons. Optional infinity witnesses are
 research observations and are not premises of the complete exclusions.
+
+## Checkpoint twelve
+
+Extract `polynomial-height-and-global-structure.tar.gz` after the preceding
+nine archives. `CHECKPOINT_TWELVE_MANIFEST.json` lists the exact sources,
+receipts and their hashes. Python3, NumPy and PARI/GP2.17.2 are required.
+The individual proof notes give portable commands; the root replay helper
+records the actual local executable used and every exact-output comparison.
+
+```sh
+python3 search2/original-polynomial-range/verify.py
+python3 search2/original-center-parity/verify.py
+```
+
+Run the Prym and class3 commands from their documented working directories.
+Require zero exit status, empty stderr and exact output agreement. The
+point-search packet is worker discovery evidence, not a root-replayed proof.
+Magma inputs and transcripts are preserved with successful results, timeouts
+and errors distinguished explicitly. GRH experiments imply no proof result.
