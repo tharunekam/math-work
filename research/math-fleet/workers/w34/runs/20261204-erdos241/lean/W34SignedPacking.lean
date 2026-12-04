@@ -22,8 +22,8 @@ theorem disjoint_parts_eq_of_cross_sum
     (hcU : U.card = U'.card)
     (hcLeft : U.card + V'.card = 3)
     (hcRight : U'.card + V.card = 3)
-    (hsum : (∑ x ∈ U, x) + (∑ x ∈ V', x) =
-      (∑ x ∈ U', x) + (∑ x ∈ V, x)) :
+    (hsum : U.sum id + V'.sum id =
+      U'.sum id + V.sum id) :
     U = U' ∧ V = V' := by
   have hm : U.val + V'.val = U'.val + V.val := by
     apply hB3
@@ -66,24 +66,25 @@ theorem blocks_eq_of_shared_card_three
     (hIP : I ⊆ P) (hIP' : I ⊆ P')
     (hJQ : J ⊆ Q) (hJQ' : J ⊆ Q')
     (hcIJ : I.card + J.card = 3)
-    (hsum : (∑ x ∈ P, x) + (∑ x ∈ Q', x) =
-      (∑ x ∈ P', x) + (∑ x ∈ Q, x)) :
+    (hsum : P.sum id + Q'.sum id =
+      P'.sum id + Q.sum id) :
     P = P' ∧ Q = Q' := by
   have hcPI := Finset.card_sdiff_add_card_eq_card hIP
   have hcP'I := Finset.card_sdiff_add_card_eq_card hIP'
   have hcQJ := Finset.card_sdiff_add_card_eq_card hJQ
   have hcQ'J := Finset.card_sdiff_add_card_eq_card hJQ'
-  have hsPI := Finset.sum_sdiff (f := fun x : ℕ => x) hIP
-  have hsP'I := Finset.sum_sdiff (f := fun x : ℕ => x) hIP'
-  have hsQJ := Finset.sum_sdiff (f := fun x : ℕ => x) hJQ
-  have hsQ'J := Finset.sum_sdiff (f := fun x : ℕ => x) hJQ'
+  have hsPI := Finset.sum_sdiff (f := id) hIP
+  have hsP'I := Finset.sum_sdiff (f := id) hIP'
+  have hsQJ := Finset.sum_sdiff (f := id) hJQ
+  have hsQ'J := Finset.sum_sdiff (f := id) hJQ'
   have hdisj : Disjoint (P \ I) (Q \ J) := by
     apply Finset.disjoint_left.mpr
     intro x hx hy
     exact (Finset.disjoint_left.mp hPQ)
       (Finset.mem_sdiff.mp hx).1 (Finset.mem_sdiff.mp hy).1
   obtain ⟨hPdiff, hQdiff⟩ :=
-    disjoint_parts_eq_of_cross_sum hB3
+    disjoint_parts_eq_of_cross_sum (U := P \ I) (V := Q \ J)
+      (U' := P' \ I) (V' := Q' \ J) hB3
       (fun x hx => hPA (Finset.mem_sdiff.mp hx).1)
       (fun x hx => hQA (Finset.mem_sdiff.mp hx).1)
       (fun x hx => hP'A (Finset.mem_sdiff.mp hx).1)
@@ -113,8 +114,8 @@ theorem signed_intersection_le_two
     (hPQ : Disjoint P Q)
     (hcP : P.card = 3) (hcQ : Q.card = 3)
     (hcP' : P'.card = 3) (hcQ' : Q'.card = 3)
-    (hsum : (∑ x ∈ P, x) + (∑ x ∈ Q', x) =
-      (∑ x ∈ P', x) + (∑ x ∈ Q, x))
+    (hsum : P.sum id + Q'.sum id =
+      P'.sum id + Q.sum id)
     (hne : P ≠ P' ∨ Q ≠ Q') :
     (P ∩ P').card + (Q ∩ Q').card ≤ 2 := by
   by_contra hlarge

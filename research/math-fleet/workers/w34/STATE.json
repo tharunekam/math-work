@@ -5,11 +5,11 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-04T21:12:33Z",
+  "timestamp": "2026-12-04T21:23:57Z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "20c349588b9ebe7445d7f5307969af315cf2112d",
+  "operations_claim_commit": "af793591775bc0e6c6e5c83557e1fa4888ac470a",
   "generation": 1,
-  "expires_at": "2026-12-04T22:38:18Z",
+  "expires_at": "2026-12-04T22:48:19Z",
   "upstream_path": "proofs/Erdos241.erdos_241.lean",
   "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "scope": "Full B3 asymptotic f(N,3) ~ N^(1/3), with repetitions allowed.",
@@ -27,11 +27,13 @@
     "exact R4 zero and nonzero-difference representations",
     "exact sixth-energy identity via ordered six-tuples",
     "difference multiplicity and weighted-energy normalization",
-    "conditional scalar smoothing envelope, with its analytic premise explicit"
+    "conditional scalar smoothing envelope, with its analytic premise explicit",
+    "direct bridge to the pinned upstream f definition",
+    "finite sixth-energy bound at nonzero differences"
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Inspect the 147-declaration development run, fix exact compiler diagnostics, and complete the remaining covariance/pruning assembly without changing the unresolved root theorem.",
+  "next_action": "Inspect the 174-declaration development run, correct exact compiler diagnostics, and complete the remaining B3 incidence/covariance assembly while preserving the open root theorem.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "fac77e3b29c9f8c4c8a709d546b297b212020981",
@@ -76,51 +78,66 @@
   },
   "pending_development_check": {
     "status": "requested_unverified",
-    "requested_at": "2026-12-04T21:12:33Z",
-    "module_count": 22,
-    "requested_declarations": 147,
+    "requested_at": "2026-12-04T21:23:57Z",
+    "module_count": 26,
+    "requested_declarations": 174,
     "new_modules": [
-      "W34SignedPacking",
-      "W34Covariance",
-      "W34MixedTriples",
-      "W34PackingFamily"
+      "W34Pruning",
+      "W34PairIncidence",
+      "W34IncidenceBasic",
+      "W34DoubleSigned"
     ],
     "driver_sha256": "a3adf16687f1ccf4784640ff33daea607dd86f0d4e1ccc661723f7b8b8ba6cf7",
     "source_sha256": {
-      "W34EnergyDifference": "fc0d83fe6c0cb30fbe18e4ff87e0fef3411fb3b5314519a239ad726b39e674fc",
-      "W34SignedPacking": "b4ed43d0643f212d2050f3180cf3a2e69c77020a973a677e2824a1ed49b3e082",
-      "W34Covariance": "77607d0bd03f060c73a35afc92de820311a7b746ce1d16b4310837d770073225",
-      "W34MixedTriples": "a5fccf8cf52c36e5a09972db3dcb336493b7ae3c8dd9e44d93099e95fe4ac956",
-      "W34PackingFamily": "1de0b1f73a863cabdcfd8678cff51c5b76a85b918404964cb60463b827eb0b5c"
+      "W34SignedPacking": "b465f6079d2d237f77599c83d67677c7ba01014143a80eadc1d04aaa71a46dfb",
+      "W34Covariance": "f306d35c2175f6f0e3c19816f164588bd022a0c5b15f75bd5e48758cf52f784e",
+      "W34Pruning": "ae923a3a2f47974eb83397a22531f6de483f1fa6fa4d0f6f74e32cf1b12312db",
+      "W34PairIncidence": "4cfcf67190ca803f863c80b4ea4346b382bc3c5fff28a3b2e9bba6ad43eb578e",
+      "W34IncidenceBasic": "a594dc8063a6a9e8695b72cf704657fafb842fd5bf075e3f598d671185232cee",
+      "W34DoubleSigned": "5f2bb6e781fe414c92523ee70394b33af1242af031656b91c06e2f70cd326ec2"
     },
     "repairs": [
-      "Replace the orientation-dependent addition lemma with add_le_add and le_rfl."
+      "SignedPacking uses explicit Finset.sum id expressions and explicit residual-set arguments.",
+      "Covariance explicitly commutes the remaining finite double sum."
     ],
-    "prior_failed_run_id": 47424799688,
+    "prior_failed_run_id": 47426397797,
     "upstream_prerequisite": "FormalConjectures.ErdosProblems.«241»",
     "prerequisite_scope": "Pinned definition import only; upstream admitted conjectures are not used as proofs.",
-    "packing_scope": "Four proof candidates; the pruning and B3-to-covariance assembly are still pending. The covariance contradiction retains its explicit row, incidence, mean, test-vector and common-dot hypotheses.",
+    "packing_scope": "Pruning, pair incidence, basic incidence and double-signed statements are new proof candidates. Existing packing candidates remain unverified until this run passes. The covariance theorem retains its explicit structural hypotheses, and the complete B3-to-covariance assembly is not established.",
     "official_checked": false
   },
   "latest_failed_development_check": {
     "status": "development_failed",
-    "commit": "af2ec40120cfaa131fab4a0d4cc4700188d13eaa",
-    "run_id": 47424799688,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47424799688",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47424799688/artifacts/15889093966",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47424799688/artifact/development-receipt.json",
-    "receipt_git_blob": "71cd8379b9a3657fd973a0d890db6db76f35882b",
-    "receipt_sha256": "3cc6779669b7f02e0b703740a200c4c0f233e73e4f72c5c07b6d435420f00ef5",
-    "requested_modules": 18,
-    "requested_declarations": 119,
-    "passing_modules": 17,
-    "passed_declarations": 116,
+    "commit": "f88ad45b6d3e3c4ee3d53c7f9783f670d94d8f0e",
+    "run_id": 47426397797,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47426397797",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47426397797/artifacts/15891432269",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47426397797/artifact/development-receipt.json",
+    "receipt_git_blob": "456fecb6ab870d88400ef47fc5fcc97fb7951f43",
+    "receipt_sha256": "fc096ab61eb84abd0d9f801a3815f63b1879c320af822d51d586cc8eeb9d44a3",
+    "requested_modules": 22,
+    "requested_declarations": 147,
+    "passing_modules": 18,
+    "passed_declarations": 119,
     "standard_axioms_only": true,
     "empty_passing_compile_logs": true,
     "upstream_definition_bridge_passed": true,
+    "energy_difference_bound_passed": true,
     "failed_modules": [
       {
-        "module": "W34EnergyDifference",
+        "module": "W34SignedPacking",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34Covariance",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34MixedTriples",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34PackingFamily",
         "error": "compile exited 1"
       }
     ],
@@ -128,23 +145,36 @@
   },
   "latest_partial_development_check": {
     "status": "partial_pass_with_overall_development_failure",
-    "commit": "af2ec40120cfaa131fab4a0d4cc4700188d13eaa",
-    "run_id": 47424799688,
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47424799688",
-    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47424799688/artifacts/15889093966",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47424799688/artifact/development-receipt.json",
-    "receipt_git_blob": "71cd8379b9a3657fd973a0d890db6db76f35882b",
-    "receipt_sha256": "3cc6779669b7f02e0b703740a200c4c0f233e73e4f72c5c07b6d435420f00ef5",
-    "requested_modules": 18,
-    "requested_declarations": 119,
-    "passing_modules": 17,
-    "passed_declarations": 116,
+    "commit": "f88ad45b6d3e3c4ee3d53c7f9783f670d94d8f0e",
+    "run_id": 47426397797,
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47426397797",
+    "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47426397797/artifacts/15891432269",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47426397797/artifact/development-receipt.json",
+    "receipt_git_blob": "456fecb6ab870d88400ef47fc5fcc97fb7951f43",
+    "receipt_sha256": "fc096ab61eb84abd0d9f801a3815f63b1879c320af822d51d586cc8eeb9d44a3",
+    "requested_modules": 22,
+    "requested_declarations": 147,
+    "passing_modules": 18,
+    "passed_declarations": 119,
     "standard_axioms_only": true,
     "empty_passing_compile_logs": true,
     "upstream_definition_bridge_passed": true,
+    "energy_difference_bound_passed": true,
     "failed_modules": [
       {
-        "module": "W34EnergyDifference",
+        "module": "W34SignedPacking",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34Covariance",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34MixedTriples",
+        "error": "compile exited 1"
+      },
+      {
+        "module": "W34PackingFamily",
         "error": "compile exited 1"
       }
     ],

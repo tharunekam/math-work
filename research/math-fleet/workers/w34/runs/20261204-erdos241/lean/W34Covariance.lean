@@ -204,6 +204,7 @@ theorem gram_quadratic_eq_sum_sq
       apply Finset.sum_congr rfl
       intro e he
       simp only [pow_two, Finset.sum_mul, Finset.mul_sum]
+      rw [Finset.sum_comm]
 
 /-- The dot product of the block sum is the sum of the block dot products. -/
 theorem mean_dot_eq_sum
