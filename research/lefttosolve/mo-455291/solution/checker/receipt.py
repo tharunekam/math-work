@@ -30,6 +30,10 @@ if manifest.get('mode') == 'complete' and expected_target['declaration'] not in 
 if (root / 'SavageAudit.lean').read_bytes() != ('\n'.join(audit_source)+'\n').encode() or lines != expected_lines:
     problems.append('Audit source or location binding mismatch')
 
+expected_certificate = '35b9037de795a26074d65a422fd5c4dcd664e8876d484595ba7ec2182293a6a0'
+if manifest.get('source_certificate_sha256') != expected_certificate or hashlib.sha256((root/'source-certificate.json').read_bytes()).hexdigest() != expected_certificate:
+    problems.append('Source certificate binding mismatch')
+
 def diagnostics(name):
     messages = []
     try:
@@ -83,7 +87,7 @@ try:
 except (OSError, ValueError):
     runner = None
     problems.append('Missing runner exit')
-receipt = {'kind':'pending_statement_kernel_check', 'full_target_proved':not problems and manifest['mode'] == 'complete', 'mode':manifest['mode'], 'official_checker_run':False, 'canonical_acceptance':False, 'statement_registered':False, 'target':expected_target,
+receipt = {'kind':'pending_statement_kernel_check', 'full_target_proved':not problems and manifest['mode'] == 'complete', 'mode':manifest['mode'], 'official_checker_run':False, 'canonical_acceptance':False, 'statement_registered':False, 'target':expected_target, 'source_certificate_sha256':expected_certificate,
     'evidence_commit':(root/'evidence-commit.txt').read_text().strip(),
     'modules':manifest['modules'], 'results':results, 'axioms':axioms, 'runner_rc':runner,
     'success':not problems, 'problems':problems}

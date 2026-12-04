@@ -4,12 +4,14 @@ On a 41 × 12 rectangular board, the players can reach a position after 458 lega
 
 ## Evidence
 
-- [Complete coordinate proof](PROOF.md) and [independent mathematical review](INDEPENDENT_REVIEW.md).
-- [Exact certificate](certificate.json), SHA-256 `5ec9e9a17b5bd5f454a1abbc7688c777dad6976ce03e9f8682e89d3156a293a4`.
-- [Construction and chamber-based checker](verify.py), with its [actual output](verification.log).
-- [Independent component checker](independent_replay.cpp), [input translator](independent_input.py), and [actual output](independent-verification.log). The independent checker uses disjoint-set components, includes winning candidate moves when testing maximality, and exhaustively checks all 443,704 subsets of up to five empty points at each of the two shortfalls.
+- [Complete coordinate proof](strict/PROOF.md) and [independent mathematical review](strict/INDEPENDENT_REVIEW.md).
+- [Exact certificate](strict/certificate.json), SHA-256 `35b9037de795a26074d65a422fd5c4dcd664e8876d484595ba7ec2182293a6a0`.
+- [Construction and chamber-based checker](strict/verify_strict.py), with its [actual output](strict/verification.log).
+- [Independent component checker](strict/independent_replay.cpp), [input translator](strict/independent_input.py), and [actual output](strict/independent-verification.log). The independent checker uses disjoint-set components, includes winning candidate moves when testing maximality, and exhaustively checks all 443,704 subsets of up to five empty points at each of the two shortfalls.
 
-In cycle order the players place 50, 207, 2, 51, 207, and 2 stones and capture 206, 4, 50, 206, 4, and 49 stones. Each two-stone turn has allowance five; the complete proof and both checkers establish that three, four, or five legal placements are impossible there.
+In cycle order the players place 51, 206, 2, 52, 206, and 2 stones and capture 205, 4, 51, 205, 4, and 50 stones. Each two-stone turn has allowance five; the complete proof and both checkers establish that three, four, or five legal placements are impossible there.
+
+Every temporarily self-bounding placement is individually necessary for a capture: omitting it saves an adjacent enemy group. The construction therefore also satisfies the stronger stone-specific reading of the designer's capture rule. This was independently checked for all 464 setup and cycle moves. The earlier construction and its CI attempts are retained in this directory for provenance; the primary proof and certificate are in `strict/`.
 
 ## Formal verification and publication status
 

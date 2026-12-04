@@ -1,3 +1,5 @@
+> Current result: a complete 41 × 12 source construction and independent checks are in [solution/strict/PROOF.md](solution/strict/PROOF.md) and [draft PR176](https://github.com/tharunekam/math-work/pull/176). Lean proof completion and canonical publication remain in progress. The investigations below record earlier partial work.
+
 # Savage Go and placement shortfalls
 
 A reachable position on a 3 by 2 board disproves the claim that every number of simultaneous placements between zero and the number of empty intersections is legal. It also shows why counting all stones on the board plus the next player's allowance cannot by itself prove termination. The unrestricted cycle question remains open in this checkpoint. [Original question](https://mathoverflow.net/questions/455291/go-variant-cyclic-or-not) · [Designer’s rules](https://www.marksteeregames.com/Savage_Go_rules.pdf) · [Proposed upstream statement](https://github.com/lefttosolve2/open-math-agents/blob/1729a7ed1dfa3a11a4e0b24c3a992c80416f7036/statements/mo-455291.lean)

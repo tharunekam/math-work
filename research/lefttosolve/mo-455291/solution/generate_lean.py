@@ -2,7 +2,13 @@
 from pathlib import Path
 from verify import make, admissible, bit
 
-ROOT=Path(__file__).parent
+import sys
+HERE=Path(__file__).parent
+strict='--strict' in sys.argv
+if strict:
+    from strict.verify_strict import make
+ROOT=HERE/'strict' if strict else HERE
+(ROOT/'lean').mkdir(exist_ok=True)
 base,moves=make()
 v=frozenset({(22,3)});h=frozenset({(23,3)})
 bb,ww,turn,q=base
@@ -87,8 +93,8 @@ def introset(name,others=[]):
     return subset(name,others)
 def buffer(st_name):
     return next(s for (n,s) in [('seed',seed),('entry',opening[0])]+[('phase'+str(i),x) for i,x in enumerate(states[:-1])] if n==st_name)
-ft=Path(__file__).parent/'lean'/'SavageConcrete.lean'
-text=ft.read_text().split('-- Generated concrete certificates.')[0].replace('end OMA.S_mo_455291.Cert\n','')
+ft=ROOT/'lean'/'SavageConcrete.lean'
+text=(HERE/'lean'/'SavageConcrete.lean').read_text().split('-- Generated concrete certificates.')[0].replace('end OMA.S_mo_455291.Cert\n','')
 out=['-- Generated concrete certificates.\n']
 def put(x=''):out.append(x+'\n')
 def bounded(name,S,H,D):
@@ -131,7 +137,10 @@ for nm,st,mn,M,dn,D,nn in move_obligations:
     put(f'  rw [{nm}_captured]; right; decide +kernel')
     put(f'theorem {nm}_after : afterMove {nm} {mn} = {nn} := by')
     put(f'  simp only [afterMove, {nm}_captured]')
-    put('  decide +kernel')
+    put('  apply positionByFields')
+    for k in range(2):put('  · '+equal(nm,[mn,dn]+state_defs(nn))[3:].lstrip())
+    put('  · rfl')
+    put('  · decide +kernel')
     put()
     if len(M)==q:
         put(f'theorem {nm}_plays : plays {nm} {mn} :=')
@@ -148,11 +157,17 @@ for phase in [0,3]:
         for col in range(5):
             base={(6+7*col+x,6*row+y) for x in range(7) for y in range(6)}
             eyes=sorted({(6+7*col+x,6*row+y) for x in (1,3,5) for y in (1,3)})
-            core=base-set(eyes)
+            pocket=None
+            if strict and col==0:
+                eyes.remove((7,6*row+3));eyes.append((7,6*row+4));eyes.sort()
+                pocket=(7,6*row+2)
+            core=base-set(eyes)-({pocket} if pocket else set())
             if core<=enemy:
+                if pocket:
+                    traps.append(((7,6*row+1),{(7,6*row+1),pocket}))
                 safe|=core;blocks.append((core,eyes))
             elif col>0:traps.append(((7+7*col,1+6*row),base))
-    assert len(blocks)==5 and len(traps)==4
+    assert len(blocks)==5 and len(traps)==(5 if strict else 4)
     for j,(core,eyes) in enumerate(blocks):
         group=f'{nm}Group{j}';eyeMask=mask(eyes);cm=mask(core);em=mask(enemy)
         for k,r in enumerate(eyes):
@@ -178,6 +193,15 @@ for phase in [0,3]:
     put(f'private def {nm}Trap (z : BoardPoint) : Nat :=')
     for xy,D in traps:put(f'  if pointIndex z = {xy[1]*W+xy[0]} then {mask(D)} else')
     put('  (1 : Nat) <<< pointIndex z');put()
+    edge=f'adjacent p (neighbor p i) → marked ({nm}Trap z) (neighbor p i) ∨ marked {sm} (neighbor p i)'
+    put(f'private def {nm}TrapPointOK (z p : BoardPoint) : Bool := decide (∀ i : Fin 4, {edge})')
+    put(f'private def {nm}TrapOK (z : BoardPoint) : Bool := decide (∀ p : BoardPoint, marked ({nm}Trap z) p → {nm}TrapPointOK z p = true)')
+    put(f'private theorem {nm}TrapBoundary : ∀ z : BoardPoint, marked {mask(F)} z → ¬ marked {mask(moves[phase])} z →')
+    put(f'    ∀ p : BoardPoint, marked ({nm}Trap z) p → ∀ i : Fin 4, {edge} := by')
+    put(f'  have raw : ∀ z : BoardPoint, marked {mask(F)} z → ¬ marked {mask(moves[phase])} z → {nm}TrapOK z = true := by decide +kernel')
+    put(f'  intro z hz hzbad p hp')
+    put(f'  have good : ∀ p : BoardPoint, marked ({nm}Trap z) p → {nm}TrapPointOK z p = true := of_decide_eq_true (raw z hz hzbad)')
+    put(f'  exact of_decide_eq_true (good p hp)')
     put(f'theorem {nm}_plays : plays {nm} {mn} := by')
     put(f'  refine ⟨{nm}_legal, ?_, {nm}_continues⟩')
     put('  intro m hlegal')
@@ -190,7 +214,7 @@ for phase in [0,3]:
     put('    apply Finset.disjoint_left.mpr; intro p hp hcap')
     cases=' ∨ '.join('p ∈ boardSet '+mask(core) for core,eyes in blocks)
     put(f'    have hh : {cases} := by')
-    put('      simp only [mem_boardSet] at hp ⊢; revert p; decide +kernel')
+    put('      clear hcap; simp only [mem_boardSet] at hp ⊢; revert p; decide +kernel')
     put('    rcases hh with '+' | '.join('hh' for _,_ in blocks))
     for j in range(5):put(f'    · exact Finset.disjoint_left.mp ({nm}Group{j}Guard m hsize) hh hcap')
     put('  · intro z hz hzbad')
@@ -199,7 +223,10 @@ for phase in [0,3]:
     put(f'    · intro p hp')
     put(f'      '+apply_covered('hz hzbad hp ⊢',[simp_defs(nm,[mn])],'z p'))
     put(f'    · intro p hp r ha; obtain ⟨i,rfl⟩ := adjacent_neighbor ha')
-    put(f'      '+apply_covered('hz hzbad hp ⊢',[simp_defs(nm,[mn])],'z p i'))
+    put(f'      have hf : free {nm} = boardSet {mask(F)} := '+equal(nm).replace('    ext','        ext').replace('    simp','        simp'))
+    put(f'      rw [hf] at hz')
+    put(f'      obtain h := {nm}TrapBoundary z ((mem_boardSet _ _).mp hz) (fun hm => hzbad ((mem_boardSet _ _).mpr hm)) p ((mem_boardSet _ _).mp hp) i ha')
+    put(f'      exact h.elim (fun h => Or.inl ((mem_boardSet _ _).mpr h)) (fun h => Or.inr ((mem_boardSet _ _).mpr h))')
     put('  · exact hlegal');put()
 put('end OMA.S_mo_455291.Cert')
 ft.write_text(text+''.join(out))

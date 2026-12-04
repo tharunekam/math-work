@@ -21,6 +21,11 @@ if hashlib.sha256((source / 'SavageStatement.lean').read_bytes()).hexdigest() !=
 if manifest['mode'] == 'complete' and target['declaration'] not in manifest['declarations']:
     raise SystemExit('Final theorem omitted from complete audit')
 results.mkdir(parents=True, exist_ok=True)
+certificate = source.parent / 'strict' / 'certificate.json'
+expected_certificate = '35b9037de795a26074d65a422fd5c4dcd664e8876d484595ba7ec2182293a6a0'
+if manifest.get('source_certificate_sha256') != expected_certificate or hashlib.sha256(certificate.read_bytes()).hexdigest() != expected_certificate:
+    raise SystemExit('Source certificate binding mismatch')
+(results / 'source-certificate.json').write_bytes(certificate.read_bytes())
 names = []
 for entry in manifest['modules']:
     name = entry['name']
