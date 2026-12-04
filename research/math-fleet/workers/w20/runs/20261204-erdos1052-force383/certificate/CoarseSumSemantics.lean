@@ -46,7 +46,7 @@ theorem coarseSum_price (composite : ℕ → Bool) (r W : ℕ) (large : 1 < r)
   apply chargeCheck_of_upper_bound composite r (scale + W) large
   apply (refinedCharge_le_coarse composite r large).trans
   rw [generic, Nat.cast_add, add_div, div_self hs.ne']
-  exact add_le_add_left excess 1
+  simpa only [add_comm] using add_le_add_left excess 1
 
 theorem coarseSumChecks_by_construction (composite : ℕ → Bool) (s : State)
     (primes : ∀ q ∈ s.tokens, q.Prime) (large : 3 < s.lower) :
@@ -123,8 +123,10 @@ theorem coarseSum_weight_product (ps : List ℕ) (W : ℕ → ℕ)
   apply cap.trans_eq
   change (1 : ℚ) / (1 - (U : ℚ) / scale) = (scale : ℚ) / ((scale - U : ℕ) : ℚ)
   rw [Nat.cast_sub small.le]
+  change (1 : ℚ) / (1 - (U : ℚ) / scale) = (scale : ℚ) / ((scale : ℚ) - U)
   have den : (scale : ℚ) - U ≠ 0 := (sub_pos.mpr hu).ne'
-  field_simp [hs.ne', short.ne', den] <;> ring
+  apply (div_eq_div_iff short.ne' den).mpr
+  field_simp [hs.ne'] <;> ring
 
 /-- The tiny fixed correction changes K/T by less than one scaled unit under
     K≤2T. The comparison below uses only an additive unit on the pure numerator. -/
