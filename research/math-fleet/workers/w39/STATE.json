@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T22:45:00Z",
+  "updated_at": "2026-12-04T22:53:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -65,7 +65,7 @@
     "status": "kernel_checked",
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
-  "exact_finite_count_status": "a(923076444540835)=3 kernel checked; =3 at 166783506456973 and =4 at 84946903395355 not yet kernel confirmed",
+  "exact_finite_count_status": "a(923076444540835)=3, a(436077899932483)=3, a(84946903395355)=4 kernel checked; a(166783506456973)=3 pending",
   "theory_checkpoint": "Independently checked48/55-prime weighted wheels; written restricted-window arguments, not Lean-verified and not root proof",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T22:21:00Z",
@@ -120,7 +120,7 @@
     "status": "computational_complete_not_Lean"
   },
   "current_kernel_checks": {
-    "exact_counts": "matrix-incomplete: three/four pending at last read; secondthree runner terminated by shutdown signal without a Lean diagnostic",
+    "exact_counts": "Three of four selected equalities now kernel checked. Only the split 166783506456973 check is outstanding.",
     "rough73": "https://github.com/tharunekam/math-work/actions/runs/47426841321",
     "previous_exact_counts": "https://github.com/tharunekam/math-work/actions/runs/47423765409",
     "fermat": {
@@ -139,8 +139,23 @@
       "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-three-47437517540/RECEIPT.json",
       "job": "https://github.com/tharunekam/math-work/actions/runs/47437517540/job/145406365207"
     },
-    "third_three": "https://github.com/tharunekam/math-work/actions/runs/47440558148",
-    "other_split_groups": "three and four isolated split rechecks requested after both ordinary exact stages failed"
+    "third_three": {
+      "result": "kernel_checked",
+      "claim": "a 436077899932483 = 3",
+      "commands": 21,
+      "axioms_reported": 50,
+      "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-three-47440558148/RECEIPT.json",
+      "job": "https://github.com/tharunekam/math-work/actions/runs/47440558148/job/145416880182"
+    },
+    "other_split_groups": "three still running; four passed",
+    "four_split": {
+      "result": "kernel_checked",
+      "claim": "a 84946903395355 = 4",
+      "commands": 27,
+      "axioms_reported": 56,
+      "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-four-47440984695/RECEIPT.json",
+      "job": "https://github.com/tharunekam/math-work/actions/runs/47440984695/job/145418331806"
+    }
   },
   "latest_cancelled_kernel": {
     "run": "https://github.com/tharunekam/math-work/actions/runs/47423765409",
@@ -249,5 +264,17 @@
       1
     ],
     "exact_primality": "ECPP_requested_not_certified"
+  },
+  "large_row_355": {
+    "t": 107440632,
+    "s": 948643375683,
+    "result": "Every one of the 355 residual prime classes is nonzero; explicit single pair; no claim of global coverage.",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/lifted-355/LARGE-ROW.md"
+  },
+  "structured_fibonacci_search": {
+    "cases": 611,
+    "smallest_indexed_count": 24,
+    "attained_at": "72723460248143",
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/structured-fibonacci"
   }
 }
