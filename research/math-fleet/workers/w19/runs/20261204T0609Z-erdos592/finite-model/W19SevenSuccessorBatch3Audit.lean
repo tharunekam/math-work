@@ -1,0 +1,25 @@
+import W19SevenSuccessorBatch3
+#print axioms W19SevenSuccessorBatch3.p11113113322.records
+#print axioms W19SevenSuccessorBatch3.p11113113322.checked
+#print axioms W19SevenSuccessorBatch3.p11113113322.triangle
+#print axioms W19SevenSuccessorBatch3.p11113121122.records
+#print axioms W19SevenSuccessorBatch3.p11113121122.checked
+#print axioms W19SevenSuccessorBatch3.p11113121122.triangle
+#print axioms W19SevenSuccessorBatch3.p11113121212.records
+#print axioms W19SevenSuccessorBatch3.p11113121212.checked
+#print axioms W19SevenSuccessorBatch3.p11113121212.triangle
+#print axioms W19SevenSuccessorBatch3.p11113121222.records
+#print axioms W19SevenSuccessorBatch3.p11113121222.checked
+#print axioms W19SevenSuccessorBatch3.p11113121222.triangle
+#print axioms W19SevenSuccessorBatch3.p11113121312.records
+#print axioms W19SevenSuccessorBatch3.p11113121312.checked
+#print axioms W19SevenSuccessorBatch3.p11113121312.triangle
+#print axioms W19SevenSuccessorBatch3.p11113121322.records
+#print axioms W19SevenSuccessorBatch3.p11113121322.checked
+#print axioms W19SevenSuccessorBatch3.p11113121322.triangle
+#print axioms W19SevenSuccessorBatch3.p11113122112.records
+#print axioms W19SevenSuccessorBatch3.p11113122112.checked
+#print axioms W19SevenSuccessorBatch3.p11113122112.triangle
+#print axioms W19SevenSuccessorBatch3.p11113122122.records
+#print axioms W19SevenSuccessorBatch3.p11113122122.checked
+#print axioms W19SevenSuccessorBatch3.p11113122122.triangle
