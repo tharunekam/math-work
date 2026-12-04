@@ -1,0 +1,23 @@
+/tmp/erdos159-helper-kj7wblkt/ZeroSupportReductionAxiomGuard.lean:47:23: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/tmp/erdos159-helper-kj7wblkt/ZeroSupportReductionAxiomGuard.lean:48:2: error: Type mismatch: After simplification, term
+  zeroSupportResidual_exists_maximum G hI hJI
+ has type
+  ∃ (S : Finset ↑↑(zeroSupportResidual G J)),
+    (induce (↑(zeroSupportResidual G J)) G).IsMaximumIndepSet S ∧ S.card = (I \ J).card
+but is expected to have type
+  ∃ (S : Finset ↑{v | v ∉ J ∧ ∀ w ∈ J, ¬G.Adj v w}),
+    (induce {v | v ∉ J ∧ ∀ w ∈ J, ¬G.Adj v w} G).IsMaximumIndepSet S ∧ S.card = (I \ J).card
+/tmp/erdos159-helper-kj7wblkt/ZeroSupportReductionAxiomGuard.lean:58:23: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/tmp/erdos159-helper-kj7wblkt/ZeroSupportReductionAxiomGuard.lean:59:2: error: Type mismatch: After simplification, term
+  zeroSupportResidual_indepNum G hI hJI
+ has type
+  (induce (↑(zeroSupportResidual G J)) G).indepNum = (I \ J).card
+but is expected to have type
+  (induce {v | v ∉ J ∧ ∀ w ∈ J, ¬G.Adj v w} G).indepNum = (I \ J).card
+'Erdos159Research.independent_anticomplete_card_le_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos159Research.mem_zeroSupportResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos159Research.sdiff_subset_zeroSupportResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos159Research.zeroSupportResidual_independent_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos159Research.zeroSupportResidual_exists_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos159Research.zeroSupportResidual_indepNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos159Research.outside_mem_zeroSupportResidual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+/tmp/erdos159-helper-kj7wblkt/C4TwoSupportBudget.lean:151:12: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  fun a =>
+    @Fintype.decidableForallFintype V (fun a_1 => a_1 ∈ {↑a', ↑b'} → G.Adj a a_1)
+      (fun a_1 =>
+        @forall_prop_decidable (a_1 ∈ {↑a', ↑b'}) (fun a_2 => G.Adj a a_1) (decidableMem a_1 {↑a', ↑b'}) fun h =>
+          inst✝ a a_1)
+      inst✝¹
+inferred
+  fun a =>
+    @Fintype.decidableForallFintype V (fun a_1 => a_1 ∈ {↑a', ↑b'} → G.Adj a a_1)
+      (fun a_1 =>
+        @forall_prop_decidable (a_1 ∈ {↑a', ↑b'}) (fun a_2 => G.Adj a a_1) (decidableMem a_1 {↑a', ↑b'}) fun h =>
+          (fun a a_2 => Classical.propDecidable (G.Adj a a_2)) a a_1)
+      inst✝¹

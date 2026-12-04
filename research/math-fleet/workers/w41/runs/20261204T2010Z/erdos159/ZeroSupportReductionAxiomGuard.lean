@@ -39,24 +39,23 @@ example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     ∃ S : Finset {v : V | v ∉ J ∧ ∀ w ∈ J, ¬ G.Adj v w},
       (G.induce {v : V | v ∉ J ∧ ∀ w ∈ J, ¬ G.Adj v w}).IsMaximumIndepSet S ∧
         S.card = (I \ J).card := by
-  classical
   have hU : (↑(zeroSupportResidual G J) : Set V) =
       {v : V | v ∉ J ∧ ∀ w ∈ J, ¬ G.Adj v w} := by
     ext v
-    simp only [zeroSupportResidual, Finset.mem_coe, Finset.mem_filter,
-      Finset.mem_univ, Set.mem_setOf_eq, true_and]
-  simpa only [hU] using zeroSupportResidual_exists_maximum G hI hJI
+    exact mem_zeroSupportResidual G
+  let P : Set V → Prop := fun U =>
+    ∃ S : Finset U, (G.induce U).IsMaximumIndepSet S ∧ S.card = (I \ J).card
+  exact (congrArg P hU).mp (zeroSupportResidual_exists_maximum G hI hJI)
 
 example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     {I J : Finset V} (hI : G.IsMaximumIndepSet I) (hJI : J ⊆ I) :
     (G.induce {v : V | v ∉ J ∧ ∀ w ∈ J, ¬ G.Adj v w}).indepNum = (I \ J).card := by
-  classical
   have hU : (↑(zeroSupportResidual G J) : Set V) =
       {v : V | v ∉ J ∧ ∀ w ∈ J, ¬ G.Adj v w} := by
     ext v
-    simp only [zeroSupportResidual, Finset.mem_coe, Finset.mem_filter,
-      Finset.mem_univ, Set.mem_setOf_eq, true_and]
-  simpa only [hU] using zeroSupportResidual_indepNum G hI hJI
+    exact mem_zeroSupportResidual G
+  let P : Set V → Prop := fun U => (G.induce U).indepNum = (I \ J).card
+  exact (congrArg P hU).mp (zeroSupportResidual_indepNum G hI hJI)
 
 example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     {I J : Finset V} {q : V} (hJI : J ⊆ I) (hq : q ∉ I) :

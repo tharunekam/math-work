@@ -1,0 +1,135 @@
+name: W41 C4 independent-set research helpers
+
+'on':
+  push:
+    branches: [research/math-fleet/w41]
+    paths:
+      - .github/workflows/w41-erdos159-helpers.yml
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4IndependentCounting.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/HelperAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PrivateExchange.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/PrivateExchangeAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4GlobalExchange.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/GlobalExchangeAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PrivateCharging.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/PrivateChargingAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4AnchorCapacity.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/AnchorCapacityAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PrivateChargeCounting.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/PrivateChargeCountingAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4EndpointDeletion.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/EndpointDeletionAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4AnchorGraph.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/AnchorGraphAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4UniformCounting.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/UniformCountingAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4EdgeBound.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/EdgeBoundAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4UniformAveraging.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/UniformAveragingAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PowerArithmetic.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/PowerArithmeticAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4RepresentativeEdges.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/RepresentativeEdgesAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PrivateCover.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/PrivateCoverAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4AllPrivateBound.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/AllPrivateBoundAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4TraceCoupling.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/TraceCouplingAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/check_helpers.py
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PrivateBalance.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/PrivateBalanceAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PrivateSwap.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/PrivateSwapAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4PrivateLoss.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/PrivateLossAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4OrientedBudget.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/OrientedBudgetAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4MixedGainCounting.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/MixedGainCountingAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4LossOrientationCounting.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/LossOrientationCountingAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4TwoSupportBudget.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/TwoSupportBudgetAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4CrossPairBudget.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/CrossPairBudgetAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/C4ZeroSupportReduction.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/ZeroSupportReductionAxiomGuard.lean
+      - research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/helper-check.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w41-erdos159-helpers
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w41'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PACKET: research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159
+      FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Check out the exact research request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/w41-erdos159-helpers.yml
+            /research/math-fleet/workers/w41/runs/20261204T2010Z/erdos159/
+
+      - name: Check out the pinned mathematical runtime
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_COMMIT }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install the pinned Lean release and restore its locked Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp "evidence/.github/workflows/w41-erdos159-helpers.yml" results/workflow.yml
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL_COMMIT"
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --strict --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst'
+          printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$archive" | sha256sum --strict --check | tee results/release-integrity.log
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          (cd formal && lake exe cache get) > results/cache.stdout.log 2> results/cache.stderr.log
+
+      - name: Compile the helpers and check exact signatures and axioms
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 "$GITHUB_WORKSPACE/evidence/$PACKET/check_helpers.py" \
+            --packet "$GITHUB_WORKSPACE/evidence/$PACKET" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --results "$GITHUB_WORKSPACE/results"
+
+      - name: Preserve original source and compiler evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w41-erdos159-helpers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

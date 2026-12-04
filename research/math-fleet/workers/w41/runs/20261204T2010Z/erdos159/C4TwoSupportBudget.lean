@@ -147,9 +147,8 @@ theorem far_two_support_weighted_bound [Fintype V] [DecidableRel G.Adj]
     · apply Finset.mem_filter.mpr
       refine ⟨?_, q, hqA, hwitness⟩
       exact SimpleGraph.mem_edgeFinset.mpr (show H.Adj a' b' from hadj)
-    · simp only [rootPair, Sym2.map_mk, Sym2.toFinset_mk_eq]
-      apply Finset.mem_filter.mpr
-      refine ⟨Finset.mem_univ _, ?_⟩
+    · simp only [rootPair, Sym2.map_mk, Sym2.toFinset_mk_eq, commonFinset,
+        Finset.mem_filter, Finset.mem_univ, true_and]
       intro z hz
       rcases Finset.mem_insert.mp hz with rfl | hzSingleton
       · exact hreplacement.2.1.symm
