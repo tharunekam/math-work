@@ -1,0 +1,151 @@
+name: Erdos661 research helper check
+on:
+  push:
+    branches: [research/math-fleet/w32]
+    paths:
+      - research/math-fleet/workers/w32/runs/20261204t184232z/Erdos661Helpers.lean
+      - .github/workflows/w32-erdos661-helpers.yml
+      - research/math-fleet/workers/w32/runs/20261204t184232z/checker/research-run.sh
+      - research/math-fleet/workers/w32/runs/20261204t184232z/checker/research-receipt.py
+      - research/math-fleet/workers/w32/runs/20261204t184232z/checker/make-audit.py
+      - research/math-fleet/workers/w32/runs/20261204t184232z/checker/manifest.json
+permissions:
+  contents: read
+concurrency:
+  group: w32-erdos661-helpers
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w32'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CHECK: research/math-fleet/workers/w32/runs/20261204t184232z/checker
+      RESEARCH: research/math-fleet/workers/w32/runs/20261204t184232z
+      INSTALLER: research/math-fleet/workers/w32/runs/20261204t184232z/checker/elan-init.sh
+    steps:
+      - name: Check out the exact request and archived installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w32/runs/20261204t184232z/checker/
+            /research/math-fleet/workers/w32/runs/20261204t184232z/
+            /research/math-fleet/workers/w32/runs/20261204t184232z/checker/elan-init.sh
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind the exact research inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C formal hash-object FormalConjectures/ErdosProblems/661.lean)" = a0c0574f653fee800a3e32dbaa2edc9f081519bf
+          mkdir -p results
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+          cp formal/FormalConjectures/ErdosProblems/661.lean results/pinned-source.lean
+          cp "evidence/$RESEARCH/Erdos661Helpers.lean" results/Erdos661Helpers.lean
+          cp "evidence/$CHECK/manifest.json" results/manifest.json
+          sha256sum "evidence/$RESEARCH/Erdos661Helpers.lean" > results/source.sha256
+          sha256sum "evidence/$CHECK/research-run.sh" \
+            "evidence/$CHECK/research-receipt.py" \
+            "evidence/$CHECK/make-audit.py" \
+            "evidence/$CHECK/manifest.json" > results/checker-inputs.sha256
+      - name: Install and verify the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan --version > results/elan-version.txt
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          compiler=$(cd formal && elan which lean)
+          sha256sum "$compiler" > results/compiler.sha256
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          test -s results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          cp formal/lake-manifest.json results/
+      - name: Build the canonical dependency before staging the research source
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          (cd formal && lake build FormalConjectures.ErdosProblems.661) > results/statement-build.log 2>&1
+          test -s formal/.lake/build/lib/lean/FormalConjectures/ErdosProblems/661.olean
+          sha256sum formal/.lake/build/lib/lean/FormalConjectures/ErdosProblems/661.olean > results/statement-olean.sha256
+      - name: Compile and audit research lemmas offline
+        run: |
+          set -euo pipefail
+          cp "evidence/$RESEARCH/Erdos661Helpers.lean" formal/Erdos661Helpers.lean
+          python3 -I "evidence/$CHECK/make-audit.py" "evidence/$RESEARCH/Erdos661Helpers.lean" "evidence/$CHECK/manifest.json" formal/Erdos661HelpersAudit.lean
+          cp formal/Erdos661HelpersAudit.lean results/Erdos661HelpersAudit.lean
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w32-erdos661-helpers-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,work,out} "$RUNNER_TEMP/w32-erdos661-helpers-out"
+          for name in bin sbin lib lib64; do ln -s "usr/$name" "$base/$name"; done
+          tar -C "$base" -cf - . | docker import - w32-erdos661-helpers-rootfs:local > /dev/null
+          checker_rc=0
+          timeout -k 20 3300 docker run --rm --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/evidence:/evidence:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/formal/.git:$PWD/formal/.git:ro" \
+            -v "$PWD/formal/.lake/packages:$PWD/formal/.lake/packages:ro" \
+            -v "$PWD/formal/.lake/build:$PWD/formal/.lake/build:ro" \
+            -v "$PWD/formal/FormalConjectures:$PWD/formal/FormalConjectures:ro" \
+            -v "$PWD/formal/Erdos661Helpers.lean:$PWD/formal/Erdos661Helpers.lean:ro" \
+            -v "$PWD/formal/Erdos661HelpersAudit.lean:$PWD/formal/Erdos661HelpersAudit.lean:ro" \
+            -v "$RUNNER_TEMP/w32-erdos661-helpers-out:/out:rw" \
+            -e LANG=C.UTF-8 \
+            -e PATH="$toolchain/bin:/usr/bin:/bin" -e EVIDENCE_COMMIT="$GITHUB_SHA" \
+            -w "$PWD/formal" w32-erdos661-helpers-rootfs:local bash \
+            "/evidence/$CHECK/research-run.sh" > results/compile-console.log 2>&1 || checker_rc=$?
+          printf '%s\n' "$checker_rc" > results/research.exit
+          cp -a "$RUNNER_TEMP/w32-erdos661-helpers-out/." results/
+          python3 -I "evidence/$CHECK/research-receipt.py" results
+          test "$checker_rc" = 0
+          jq -e '.kind == "research_lemma_compile" and .success == true and .compiler_rc == 0 and .kernel_compile_success == true and .axioms_allowed == true and .full_root_accepted == false and .official_tools_check_sh_run == false' results/research-receipt.json
+      - name: Show the research receipt and compiler diagnostics
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          names = (
+              "research-receipt.json", "compiler-command.json",
+              "lean-version.txt", "compiler.sha256",
+              "lean.exit", "research.exit",
+              "lean-messages.jsonl", "lean-stderr.log",
+              "compile-console.log", "statement-build.log", "cache.log",
+          )
+          for name in names:
+              path = Path("results") / name
+              if path.is_file():
+                  print(f"\n=== {name} ===", flush=True)
+                  text = path.read_text(errors="replace")
+                  if name in {"cache.log", "statement-build.log"}:
+                      text = "\n".join(text.splitlines()[-200:]) + "\n"
+                  print(text, end="", flush=True)
+          PY
+      - name: Preserve checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w32-erdos661-helpers-check-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
