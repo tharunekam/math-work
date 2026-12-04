@@ -398,8 +398,7 @@ theorem fractional_half_of_isolated_profile
       f v = a*p v+(if v = j then w j-a*p j else 0) := by
     by_cases hv : v = j
     · subst v
-      simp only [f, if_pos rfl]
-      ring
+      simp [f] <;> ring
     · simp [f, hv]
   have hmass : (∑ v : V, f v) = (1 : ℝ)/2 := by
     calc
@@ -656,12 +655,15 @@ theorem ray_profile_fits (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
       (profile v : ℝ)*((1:ℝ)/2-w (Sum.inr 3)) ≤
         (500-(profile (Sum.inr 3):ℝ))*w v := by
   rcases hr with ⟨h11,hhi,h4,h7,h8,h9,h13⟩
+  have hpj : profile (Sum.inr 3) = 187 := rfl
+  rw [hpj]
+  norm_num
   intro v hv
   have hwv := hw v
   rcases v with i | i
-  · fin_cases i <;> norm_num [profile] at hv ⊢ <;>
+  · fin_cases i <;> norm_num [profile, Fin.reduceOfNat] at hv ⊢ <;>
       linarith only [h4,h7,h8,h9,h13,hwv]
-  · fin_cases i <;> norm_num [profile] at hv ⊢ <;>
+  · fin_cases i <;> norm_num [profile, Fin.reduceOfNat] at hv ⊢ <;>
       linarith only [h4,h7,h8,h9,h13,hwv]
 
 theorem ray_profile_sparse (w : V → ℝ) (hw : ∀ v, 0 ≤ w v)
