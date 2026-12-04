@@ -102,7 +102,9 @@ theorem coefficient_weight (k A : Type) [Field k] [Finite k] [CommRing A]
         ((Nat.card k : ℝ) ^ (-((d : ℝ) + 1 + t))) ^ n =
       coefficient k A d n * ((Nat.card k : ℝ) ^ (-(1 + t))) ^ n := by
   let q := (Nat.card k : ℝ)
-  have hq : 0 < q := by exact_mod_cast (Nat.card_pos : 0 < Nat.card k)
+  have hq : 0 < q := by
+    change 0 < (Nat.card k : ℝ)
+    exact_mod_cast (Nat.card_pos : 0 < Nat.card k)
   have hscale : q ^ d * q ^ (-((d : ℝ) + 1 + t)) = q ^ (-(1 + t)) := by
     rw [← Real.rpow_natCast, ← Real.rpow_add hq]
     congr 1
