@@ -1,4 +1,4 @@
-name: W18 guarded generation 2 claim
+name: W18 guarded generation 2 release
 on:
   push:
     branches: [research/w18-claim-20261204t1635z]
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Claim exact generation 2 from immutable research checkpoint via original pinned planner
+      - name: Release owned generation 2 at immutable new research checkpoint via original pinned planner
         env:
           GH_AUTH_TOKEN: ${{ github.token }}
         run: |
@@ -19,7 +19,8 @@ jobs:
           repo = "tharunekam/math-work"
           key = "lefttosolve:Erdos552.erdos_552.parts.ii"
           run = "w18-continuation-20261204t1635z"
-          checkpoint = "119ccbb8f6070e7a58b5a9b8e276804e8445571e"
+          checkpoint = "549be13c79384879dcdb500fa3ef33c26346c33f"
+          old_checkpoint = "119ccbb8f6070e7a58b5a9b8e276804e8445571e"
           planner_pin = "acdedcfaec0464c2a40ba8b1d800e79e29f2e8bf"
           path = "research/agent-operations/CONTROL.json"
           root = pathlib.Path.cwd()
@@ -65,13 +66,13 @@ jobs:
               b=read("research/math-fleet/CONTROL.json",legacy,"legacy.json")
               before=json.loads((root/"ops.json").read_bytes())
               old=before["tasks"][key]
-              if old["generation"]!=1 or (old["expires_at"] is not None and dt.datetime.fromisoformat(old["expires_at"]) > dt.datetime.now(dt.UTC)) or old["checkpoint"]["commit"]!=checkpoint or old["phase"]!="work":
-                  raise SystemExit("Generation 1 released checkpoint fence no longer matches; no write")
-              action={"op":"claim","track":"lefttosolve","task":"Erdos552.erdos_552.parts.ii","run_id":run,"now":dt.datetime.now(dt.UTC).isoformat()}
+              if old["generation"]!=2 or old["run_id"]!=run or old["expires_at"] is None or dt.datetime.fromisoformat(old["expires_at"]) <= dt.datetime.now(dt.UTC) or old["checkpoint"]["commit"]!=old_checkpoint or old["phase"]!="work":
+                  raise SystemExit("Generation 2 live owner fence no longer matches; no write")
+              action={"op":"release","track":"lefttosolve","task":"Erdos552.erdos_552.parts.ii","run_id":run,"generation":2,"checkpoint":{"commit":checkpoint,"path":"research/math-fleet/workers/w18/runs/20261204-erdos552/PROGRESS.md"},"now":dt.datetime.now(dt.UTC).isoformat()}
               (root/"action.json").write_text(json.dumps(action))
               output=subprocess.check_output([sys.executable,str(root/"agent_claims.py"),"--state",str(root/"ops.json"),"--action",str(root/"action.json"),"--head",ops,"--blob",a,"--legacy-state",str(root/"legacy.json"),"--legacy-head",legacy,"--legacy-blob",b],env=env)
               p=json.loads(output)
-              if not p["changed"] or p["status"]!="claim":
+              if not p["changed"] or p["status"]!="release":
                   raise SystemExit("Planner declined: "+p["status"])
               assert p["task"]==key and p["generation"]==2 and p["run_id"]==run and p["expected_head"]==ops and p["expected_blob"]==a and p["legacy_head"]==legacy
               raw=p["content"].encode()
@@ -79,7 +80,7 @@ jobs:
               after=json.loads(raw)
               assert after["revision"]==before["revision"]+1
               new=after["tasks"][key]
-              assert new["generation"]==2 and new["run_id"]==run and new["expires_at"]==p["expires_at"] and new["checkpoint"]==old["checkpoint"]
+              assert new["generation"]==2 and new["run_id"]==run and new["expires_at"]==p["expires_at"] and new["checkpoint"]==action["checkpoint"] and new["expires_at"] is None
               before.pop("revision"); after.pop("revision")
               before["tasks"].pop(key); after["tasks"].pop(key)
               assert before==after
@@ -91,7 +92,7 @@ jobs:
               assert (root/"checkout"/path).read_bytes()==(root/"ops.json").read_bytes()
               (root/"checkout"/path).write_bytes(raw)
               git("add","--",path)
-              git("commit","-q","-m","Claim exact Erdos552(ii) continuation generation 2 via original planner")
+              git("commit","-q","-m","Release exact Erdos552(ii) generation 2 at substantive checkpoint via original planner")
               commit=git("rev-parse","HEAD").stdout.strip()
               assert git("rev-parse","HEAD^").stdout.strip()==ops
               if head("math-fleet-control")!=legacy or head("agent-operations")!=ops or head("research/math-fleet/w18")!=checkpoint:
@@ -104,13 +105,13 @@ jobs:
               observed_record=json.loads((root/"observed.json").read_bytes())["tasks"][key]
               if observed_record==new:
                   assert get("git/commits/"+commit)["parents"][0]["sha"]==ops
-                  print("CLAIM_COMMIT="+commit)
-                  print("CLAIM_OBSERVED_HEAD="+observed)
-                  print("CLAIM_BLOB="+p["new_blob"])
-                  print("CLAIM_PREVIOUS_HEAD="+ops)
-                  print("CLAIM_LEGACY_HEAD="+legacy)
-                  print("CLAIM_PLAN_SHA256="+hashlib.sha256(output).hexdigest())
-                  print("CLAIM_RECORD="+json.dumps(new,sort_keys=True))
+                  print("RELEASE_COMMIT="+commit)
+                  print("RELEASE_OBSERVED_HEAD="+observed)
+                  print("RELEASE_BLOB="+p["new_blob"])
+                  print("RELEASE_PREVIOUS_HEAD="+ops)
+                  print("RELEASE_LEGACY_HEAD="+legacy)
+                  print("RELEASE_PLAN_SHA256="+hashlib.sha256(output).hexdigest())
+                  print("RELEASE_RECORD="+json.dumps(new,sort_keys=True))
                   break
               if pushed.returncode==0:
                   raise SystemExit("Push reported success but claim readback differed; stop")
