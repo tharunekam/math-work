@@ -1,7 +1,9 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Order.ConditionallyCompleteLattice.Finset
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Data.Nat.ModEq
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Data.Nat.ModEq
 
 /-!
 # Exact shift adapter and finite divisor certificates for Erdős 647
@@ -9,6 +11,8 @@ import Mathlib.Data.Nat.ModEq
 These helpers retain the canonical supremum and divisor-count definitions.
 They do not prove or refute the full existence question.
 -/
+
+@[expose] public section
 
 namespace W13Erdos647
 
@@ -41,7 +45,7 @@ theorem good_iff_shift (n : ℕ) :
 theorem not_good_iff_exists_shift (n : ℕ) :
     ¬ Good n ↔ ∃ k : ℕ, 0 < k ∧ k ≤ n ∧ k + 2 < σ 0 (n - k) := by
   rw [good_iff_shift]
-  simp only [not_forall, not_imp, not_le]
+  simp only [not_forall, exists_prop, not_le]
 
 /-- A finite set of divisors and its distinct complementary divisors give a lower bound. -/
 theorem two_mul_card_le_divisors_card_of_disjoint

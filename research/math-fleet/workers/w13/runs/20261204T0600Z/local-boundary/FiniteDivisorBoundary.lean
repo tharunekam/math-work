@@ -1,7 +1,8 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Tactic
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Algebra.GCDMonoid.Finset
 
 /-!
 # Boundary of a finite paired-divisor sieve for Erdos 647
@@ -13,6 +14,8 @@ shift is at most the Erdos 647 budget.  The actual total divisor counts can be
 larger.  Thus these results do not establish an Erdos 647 witness or preclude
 arguments using further prime factors, unbounded shifts, or global information.
 -/
+
+@[expose] public section
 
 namespace Erdos647FiniteBoundary
 
@@ -173,7 +176,8 @@ theorem paired_sieve_cover_requires_large_common_multiple
   have hLX : L ≤ X - 24 := by omega
   let n := (24 / L) * L + L
   have hmod : 24 % L < L := Nat.mod_lt 24 hL
-  have hdecomp := Nat.div_add_mod 24 L
+  have hdecomp : (24 / L) * L + 24 % L = 24 := by
+    simpa [Nat.mul_comm] using Nat.div_add_mod 24 L
   have hn24 : 24 < n := by dsimp [n]; omega
   have hnX : n ≤ X := by dsimp [n]; omega
   have hLn : L ∣ n := Nat.dvd_add (Nat.dvd_mul_left L (24 / L)) (dvd_refl L)
@@ -222,8 +226,8 @@ theorem factorial_prime_tuple_prefix (K t : ℕ) (ht : K + 1 < t)
       Nat.mul_div_cancel' hd]
   rw [ArithmeticFunction.sigma_zero_apply, he, hcop.card_divisors_mul,
     hp.divisors]
-  have hpne : (K.factorial / k) * t - 1 ≠ 1 := hp.ne_one
-  simpa [hpne, Ne.symm hpne, Nat.mul_comm] using twice_card_divisors_le hk
+  rw [Finset.card_pair (Ne.symm hp.ne_one), Nat.mul_comm]
+  exact twice_card_divisors_le hk
 
 /-- The exact unproved simultaneous-primality input needed for the conditional
 unbounded-prefix result below. It is passed as a hypothesis, never as an axiom. -/
