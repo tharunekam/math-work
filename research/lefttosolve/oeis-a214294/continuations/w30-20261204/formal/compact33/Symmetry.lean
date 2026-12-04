@@ -155,8 +155,10 @@ theorem reflectRow_shape (i j a b : Nat) (hi : i+3 ≤ 33)
     have h := (mem_shape ha' hb).mp hp
     refine Finset.mem_image.mpr ⟨(32-r,c),(mem_shape ha hb).mpr ?_,?_⟩
     · omega
-    · simp only [reflectRowPoint,Prod.mk.injEq]
-      omega
+    · apply Prod.ext
+      · change 32-(32-r)=r
+        omega
+      · rfl
 
 def transpose : Reflection where
   point := transposePoint
@@ -182,8 +184,10 @@ def reflectRow : Reflection where
   twice := by
     rintro ⟨r,c⟩ hp
     have h := mem_board.mp hp
-    simp only [reflectRowPoint,Prod.mk.injEq]
-    omega
+    apply Prod.ext
+    · change 32-(32-r)=r
+      omega
+    · rfl
   legal := by
     intro s hs
     obtain ⟨i,j,a,b,hi,hj,ha,hb,rfl⟩ := hs

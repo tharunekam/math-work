@@ -9,6 +9,10 @@ def sixType (a b spine : Nat) : Prop :=
   (a=3 ∧ b=3 ∧ spine=0) ∨ (a=2 ∧ b=3 ∧ spine=1) ∨
   (a=3 ∧ b=2 ∧ spine=1)
 
+instance (a b spine : Nat) : Decidable (sixType a b spine) := by
+  unfold sixType
+  infer_instance
+
 theorem five_type (a b spine : Nat) (ha : 2≤a) (hb : 2≤b)
     (sum : a+spine+b=5) :
     (a=2 ∧ b=2 ∧ spine=1) ∨

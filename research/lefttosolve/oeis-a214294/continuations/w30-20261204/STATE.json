@@ -5,7 +5,7 @@
   "worker": "w30",
   "branch": "research/math-fleet/w30",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T20:31:28Z",
+  "updated_at": "2026-12-04T20:35:06Z",
   "generation": 2,
   "operations_claim_commit": "d4352130d1b32dffb7626b1845a9ae919535161d",
   "scope": "Disprove the full registered universal formula by proving no 215-tile packing exists on the unrestricted 33 by 33 board.",
@@ -183,14 +183,19 @@
     "sorry_count": 0
   },
   "semantic_pilot": {
-    "declarations": 96,
-    "status": "RUNNING",
+    "declarations": 99,
+    "status": "STRICT_REPAIR_PENDING",
     "path": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/semantics33/Semantics33.lean",
-    "prior_run": 47417392655,
-    "prior_result": "CANCELLATION_REQUESTED_AFTER_EIGHT_MINUTES",
+    "prior_run": 47418994487,
+    "prior_result": "ORDINARY_ELABORATION_ERRORS_49_SECONDS",
     "localization": "Not established. Replaced the twenty-alternative arithmetic search with explicit cap cases; added module milestones and bounded generic elaboration.",
-    "scope": "Exact physical projection, bitmask/path refinement, regional counts and dihedral generators; no whole-board computation claim.",
-    "run_id": 47418994487
+    "scope": "Adds exact count permutations and normalization of any cap by physical board isometries.",
+    "repairs": [
+      "Explicit orientation value elimination",
+      "sixType decidability instance",
+      "BitTransfer lexical and semantic rewrite fixes",
+      "Explicit row-reflection coordinate equalities"
+    ]
   },
   "p00_provisional": {
     "path": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/compact33/hint-free/P00Provisional.lean",
@@ -265,10 +270,17 @@
   "row_machine": {
     "source": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/cap-dp/RowMachine.lean",
     "proposal": "75840fee45891ae49cc585f79f99c99c087cd41b",
-    "status": "ISOLATED_KERNEL_CHECK_PENDING",
+    "status": "DEPENDENCY_REPAIRED_RETRY_PENDING",
     "edge_combinations": 1024,
     "table_entries": 144,
     "states": 9,
-    "whole_root": false
+    "whole_root": false,
+    "prior_run": 47419212597
+  },
+  "symbolic_image": {
+    "source": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/cap-dp/SymbolicImage.lean",
+    "proposal": "36cfc8eb38abe6e5fbbc7325c68923431d5a3efb",
+    "kernel_checked": false,
+    "scope": "Universal inclusion soundness for finite source/destination/NFA obligations"
   }
 }

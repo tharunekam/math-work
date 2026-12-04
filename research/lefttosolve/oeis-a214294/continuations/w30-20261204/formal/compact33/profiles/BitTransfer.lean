@@ -15,7 +15,7 @@ theorem bit_encode (s : Rows) (r : Nat) : (encode s).testBit r = true ↔ r ∈ 
     rw [fold]
     simp only [Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow, decide_eq_true_eq,
       Finset.mem_insert, ih]
-    rw [eq_comm a r]
+    exact or_congr eq_comm Iff.rfl
 
 private theorem bool_eq_of_true {a b : Bool} (h : (a = true ↔ b = true)) : a = b := by
   cases a <;> cases b <;> simp_all
@@ -139,23 +139,23 @@ theorem get_put (key wanted : List Bool) (g : Bits) (t : Trie) :
     | cons b bs =>
       cases bit <;> cases b <;> simp [put,get,zeroChild,oneChild,ih]
 
-def prefix (height mask : Nat) : List Bool := (List.range height).map mask.testBit
+def rowKey (height mask : Nat) : List Bool := (List.range height).map mask.testBit
 
 def need (height target now : Nat) : List Bool :=
   (List.range height).map fun i => target.testBit i && !now.testBit i
 
 def indexFrom (height : Nat) (pool : List Bits) (start : Trie) : Trie :=
-  pool.foldl (fun t g => put (prefix height g.x) g t) start
+  pool.foldl (fun t g => put (rowKey height g.x) g t) start
 
 theorem indexFrom_spec (height : Nat) (pool : List Bits) (t : Trie) (wanted : List Bool) (g : Bits) :
     g ∈ get wanted (indexFrom height pool t) ↔
-      g ∈ get wanted t ∨ g ∈ pool ∧ prefix height g.x = wanted := by
+      g ∈ get wanted t ∨ g ∈ pool ∧ rowKey height g.x = wanted := by
   induction pool generalizing t with
   | nil => simp [indexFrom]
   | cons p ps ih =>
-    change (g ∈ get wanted (indexFrom height ps (put (prefix height p.x) p t))) ↔ _
+    change (g ∈ get wanted (indexFrom height ps (put (rowKey height p.x) p t))) ↔ _
     rw [ih,get_put]
-    by_cases eq : prefix height p.x = wanted
+    by_cases eq : rowKey height p.x = wanted
     · rw [if_pos eq]
       simp only [List.mem_cons]
       aesop
@@ -183,12 +183,14 @@ theorem takeStep_refines (s : Boundary) (g : CG) :
 
 theorem okay_iff_fits (h : Nat) (target : Rows) (s : Boundary) (g : CG) :
     Okay h (encode target) (packState s) (pack g) ↔ Fits (Finset.range h) target s g := by
-  simp only [Okay,packState,pack,Fits,←disjoint_iff_zero,←encode_range,←encode_or,
-    ←encode_and,encode_injective.eq_iff]
+  simp only [Okay,packState,pack,Fits]
+  rw [←disjoint_iff_zero s.now g.first,←disjoint_iff_zero s.next g.middle,
+    ←encode_range h,←encode_or s.now g.first,←encode_and (s.now ∪ g.first) (Finset.range h),
+    encode_injective.eq_iff]
 
 theorem fit_key (h : Nat) (target : Rows) (s : Boundary) (g : CG)
     (fit : Fits (Finset.range h) target s g) :
-    prefix h (pack g).x = need h (encode target) (packState s).x := by
+    rowKey h (pack g).x = need h (encode target) (packState s).x := by
   apply List.map_congr_left
   intro r hr
   have inside : r ∈ Finset.range h := Finset.mem_range.mpr (List.mem_range.mp hr)

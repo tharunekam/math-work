@@ -184,8 +184,10 @@ theorem covered_core_iff {F : Family} (valid : IsPacking 33 F) {k r c : Nat} (hr
     refine ⟨j,bounds.2.2.1,bounds.2.2.2.1,?_⟩
     let bottom := decide (a = 1)
     let right := decide (b = 1)
-    have ae : bitValue bottom = a := by interval_cases a <;> decide
-    have be : bitValue right = b := by interval_cases b <;> decide
+    have bit_of_nat (n : Nat) (bound : n ≤ 1) : bitValue (decide (n=1)) = n := by
+      rcases (show n=0 ∨ n=1 by omega) with rfl | rfl <;> decide
+    have ae : bitValue bottom = a := bit_of_nat a ha
+    have be : bitValue right = b := bit_of_nat b hb
     have eq : stamp j (tile i bottom right) = vCells i j a b := by rw [stamp_tile,ae,be]
     exact (mem_poolCover ..).mpr ⟨_,legal_tile_in_column k 33 i j bottom right hi hj,
       eq.symm ▸ hs, eq.symm ▸ ps⟩

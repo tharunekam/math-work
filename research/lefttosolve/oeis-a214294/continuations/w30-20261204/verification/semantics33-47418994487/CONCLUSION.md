@@ -1,0 +1,3 @@
+# Diagnostic iteration: complete compile attempt in 49.1 seconds
+
+The structured cap proof removed the previous long arithmetic search. This iteration exited 1 and is not a valid proof receipt. Four groups of ordinary elaboration errors were identified: let-bound orientation values in PhysicalProjection; missing Decidable instance for the newly defined sixType predicate; a reserved BitTransfer identifier and rewrite ordering; and two row-reflection pair equalities that needed explicit coordinate goals. These are repaired for the next pinned attempt. Other modules emitted no diagnostics, but no blanket success or axiom claim is inferred until a full clean check.

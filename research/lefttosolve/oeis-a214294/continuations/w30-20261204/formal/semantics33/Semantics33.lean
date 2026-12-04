@@ -3098,8 +3098,10 @@ theorem covered_core_iff {F : Family} (valid : IsPacking 33 F) {k r c : Nat} (hr
     refine ⟨j,bounds.2.2.1,bounds.2.2.2.1,?_⟩
     let bottom := decide (a = 1)
     let right := decide (b = 1)
-    have ae : bitValue bottom = a := by interval_cases a <;> decide
-    have be : bitValue right = b := by interval_cases b <;> decide
+    have bit_of_nat (n : Nat) (bound : n ≤ 1) : bitValue (decide (n=1)) = n := by
+      rcases (show n=0 ∨ n=1 by omega) with rfl | rfl <;> decide
+    have ae : bitValue bottom = a := bit_of_nat a ha
+    have be : bitValue right = b := bit_of_nat b hb
     have eq : stamp j (tile i bottom right) = vCells i j a b := by rw [stamp_tile,ae,be]
     exact (mem_poolCover ..).mpr ⟨_,legal_tile_in_column k 33 i j bottom right hi hj,
       eq.symm ▸ hs, eq.symm ▸ ps⟩
@@ -3400,6 +3402,10 @@ def sixType (a b spine : Nat) : Prop :=
   (a=3 ∧ b=3 ∧ spine=0) ∨ (a=2 ∧ b=3 ∧ spine=1) ∨
   (a=3 ∧ b=2 ∧ spine=1)
 
+instance (a b spine : Nat) : Decidable (sixType a b spine) := by
+  unfold sixType
+  infer_instance
+
 theorem five_type (a b spine : Nat) (ha : 2≤a) (hb : 2≤b)
     (sum : a+spine+b=5) :
     (a=2 ∧ b=2 ∧ spine=1) ∨
@@ -3503,7 +3509,7 @@ theorem bit_encode (s : Rows) (r : Nat) : (encode s).testBit r = true ↔ r ∈ 
     rw [fold]
     simp only [Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow, decide_eq_true_eq,
       Finset.mem_insert, ih]
-    rw [eq_comm a r]
+    exact or_congr eq_comm Iff.rfl
 
 private theorem bool_eq_of_true {a b : Bool} (h : (a = true ↔ b = true)) : a = b := by
   cases a <;> cases b <;> simp_all
@@ -3627,23 +3633,23 @@ theorem get_put (key wanted : List Bool) (g : Bits) (t : Trie) :
     | cons b bs =>
       cases bit <;> cases b <;> simp [put,get,zeroChild,oneChild,ih]
 
-def prefix (height mask : Nat) : List Bool := (List.range height).map mask.testBit
+def rowKey (height mask : Nat) : List Bool := (List.range height).map mask.testBit
 
 def need (height target now : Nat) : List Bool :=
   (List.range height).map fun i => target.testBit i && !now.testBit i
 
 def indexFrom (height : Nat) (pool : List Bits) (start : Trie) : Trie :=
-  pool.foldl (fun t g => put (prefix height g.x) g t) start
+  pool.foldl (fun t g => put (rowKey height g.x) g t) start
 
 theorem indexFrom_spec (height : Nat) (pool : List Bits) (t : Trie) (wanted : List Bool) (g : Bits) :
     g ∈ get wanted (indexFrom height pool t) ↔
-      g ∈ get wanted t ∨ g ∈ pool ∧ prefix height g.x = wanted := by
+      g ∈ get wanted t ∨ g ∈ pool ∧ rowKey height g.x = wanted := by
   induction pool generalizing t with
   | nil => simp [indexFrom]
   | cons p ps ih =>
-    change (g ∈ get wanted (indexFrom height ps (put (prefix height p.x) p t))) ↔ _
+    change (g ∈ get wanted (indexFrom height ps (put (rowKey height p.x) p t))) ↔ _
     rw [ih,get_put]
-    by_cases eq : prefix height p.x = wanted
+    by_cases eq : rowKey height p.x = wanted
     · rw [if_pos eq]
       simp only [List.mem_cons]
       aesop
@@ -3671,12 +3677,14 @@ theorem takeStep_refines (s : Boundary) (g : CG) :
 
 theorem okay_iff_fits (h : Nat) (target : Rows) (s : Boundary) (g : CG) :
     Okay h (encode target) (packState s) (pack g) ↔ Fits (Finset.range h) target s g := by
-  simp only [Okay,packState,pack,Fits,←disjoint_iff_zero,←encode_range,←encode_or,
-    ←encode_and,encode_injective.eq_iff]
+  simp only [Okay,packState,pack,Fits]
+  rw [←disjoint_iff_zero s.now g.first,←disjoint_iff_zero s.next g.middle,
+    ←encode_range h,←encode_or s.now g.first,←encode_and (s.now ∪ g.first) (Finset.range h),
+    encode_injective.eq_iff]
 
 theorem fit_key (h : Nat) (target : Rows) (s : Boundary) (g : CG)
     (fit : Fits (Finset.range h) target s g) :
-    prefix h (pack g).x = need h (encode target) (packState s).x := by
+    rowKey h (pack g).x = need h (encode target) (packState s).x := by
   apply List.map_congr_left
   intro r hr
   have inside : r ∈ Finset.range h := Finset.mem_range.mpr (List.mem_range.mp hr)
@@ -4051,8 +4059,10 @@ theorem reflectRow_shape (i j a b : Nat) (hi : i+3 ≤ 33)
     have h := (mem_shape ha' hb).mp hp
     refine Finset.mem_image.mpr ⟨(32-r,c),(mem_shape ha hb).mpr ?_,?_⟩
     · omega
-    · simp only [reflectRowPoint,Prod.mk.injEq]
-      omega
+    · apply Prod.ext
+      · change 32-(32-r)=r
+        omega
+      · rfl
 
 def transpose : Reflection where
   point := transposePoint
@@ -4078,8 +4088,10 @@ def reflectRow : Reflection where
   twice := by
     rintro ⟨r,c⟩ hp
     have h := mem_board.mp hp
-    simp only [reflectRowPoint,Prod.mk.injEq]
-    omega
+    apply Prod.ext
+    · change 32-(32-r)=r
+      omega
+    · rfl
   legal := by
     intro s hs
     obtain ⟨i,j,a,b,hi,hj,ha,hb,rfl⟩ := hs
@@ -4112,3 +4124,48 @@ theorem filtered_holes_card (m : Reflection) {F : Family} (hF : IsPacking 33 F)
 end Packing33Pilot.Symmetry
 
 #check Packing33Pilot.Symmetry.filtered_holes_card
+
+namespace Packing33Pilot.Symmetry
+open OMA.S_oeis_a214294 Budget
+
+def transposeCounts (q : Counts) : Counts :=
+  ⟨q.nw,q.west,q.sw,q.north,q.center,q.south,q.ne,q.east,q.se⟩
+
+def reflectRowCounts (q : Counts) : Counts :=
+  ⟨q.sw,q.south,q.se,q.west,q.center,q.east,q.nw,q.north,q.ne⟩
+
+theorem counts_transpose {F : Family} (hF : IsPacking 33 F) :
+    ofHoles (holes 33 (transform transpose F)) = transposeCounts (ofHoles (holes 33 F)) := by
+  simp only [ofHoles,transposeCounts,Finset.filter_filter]
+  simp only [filtered_holes_card transpose hF,transpose,transposePoint,and_comm]
+
+theorem counts_reflectRow {F : Family} (hF : IsPacking 33 F) :
+    ofHoles (holes 33 (transform reflectRow F)) = reflectRowCounts (ofHoles (holes 33 F)) := by
+  have below (r : Nat) : 32-r < 16 ↔ 16 < r := by omega
+  have middle (r : Nat) : 32-r = 16 ↔ r = 16 := by omega
+  have above (r : Nat) : 16 < 32-r ↔ r < 16 := by omega
+  simp only [ofHoles,reflectRowCounts,Finset.filter_filter]
+  simp only [filtered_holes_card reflectRow hF,reflectRow,reflectRowPoint,below,middle,above]
+
+/-- Any of the four physical caps can be made the upper cap by a sequence
+of exact whole-board isometries, with both packing and hole cardinality preserved. -/
+theorem normalize_cap {F : Family} (hF : IsPacking 33 F) (m : Nat)
+    (attained : hasCap (ofHoles (holes 33 F)) m) :
+    ∃ G : Family, IsPacking 33 G ∧ (holes 33 G).card = (holes 33 F).card ∧
+      (ofHoles (holes 33 G)).nw + (ofHoles (holes 33 G)).north +
+        (ofHoles (holes 33 G)).ne = m := by
+  rcases attained with top | bottom | left | right
+  · exact ⟨F,hF,rfl,top⟩
+  · refine ⟨transform reflectRow F,transform_packing reflectRow hF,holes_card reflectRow hF,?_⟩
+    simpa only [counts_reflectRow hF,reflectRowCounts] using bottom
+  · refine ⟨transform transpose F,transform_packing transpose hF,holes_card transpose hF,?_⟩
+    simpa only [counts_transpose hF,transposeCounts] using left
+  · let T := transform transpose F
+    have hT : IsPacking 33 T := transform_packing transpose hF
+    refine ⟨transform reflectRow T,transform_packing reflectRow hT,
+      (holes_card reflectRow hT).trans (holes_card transpose hF),?_⟩
+    simpa only [counts_reflectRow hT,counts_transpose hF,reflectRowCounts,transposeCounts,T] using right
+
+end Packing33Pilot.Symmetry
+
+#check Packing33Pilot.Symmetry.normalize_cap
