@@ -1,0 +1,3 @@
+import W19MirrorFourHeights
+#print axioms W19MirrorFourHeights.endpointTriangle
+#print axioms W19MirrorFourHeights.flatOne

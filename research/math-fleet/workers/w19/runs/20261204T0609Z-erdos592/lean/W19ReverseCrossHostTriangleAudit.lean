@@ -1,0 +1,3 @@
+import W19ReverseCrossHostTriangle
+#print axioms W19ReverseCrossHostTriangle.realize
+#print axioms W19ReverseCrossHostTriangle.triangle

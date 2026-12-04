@@ -1,0 +1,2 @@
+import W19SixResidualLookup
+#print axioms W19SixResidualLookup.found

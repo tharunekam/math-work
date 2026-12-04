@@ -388,6 +388,12 @@ For every countable nonzero γ : Ordinal.{u}, let α = ω^(ω^γ). `W19UniverseG
 
 For genuine winning height-three inside games with fixed positive records, `W19FourHeights.endpointTriangle` proves an exact triangle whenever the first left gap exceeds 1 and all right gaps are at most the last left gap. The proof uses the first global maximum: rejection of the S(q) constructor would require either a larger right gap or four strictly ordered heights in {1,2,3}. `conditionalFourHeight` specializes this to nonempty right gaps with their maximum strictly below the first left gap and at most the last. Independent hosted run 47335778533 at bce5b8d8 passed 209 commands using 205 inputs and six separate root audits.
 
+## Both crossing-host families and both endpoint criteria now hold physically
+
+`W19ReverseCrossHostTriangle.triangle` supplies U(p) at every interior host position in forward chronological order; the older last-host theorem covers the remaining endpoint. `W19MirrorFourHeights.endpointTriangle` now transfers the mirrored four-height argument to actual winning games. For any length and Y consisting entirely of gaps of height one, either left-profile endpoint above one suffices for an exact physical triangle. The both-endpoints-one case is still open in general.
+
+For the next six/five-cut layer the independent executable classification lists 19,683 physical profile pairs. In first-match order S covers 13,714, U a further 2,837, the adjacent-host criteria a further 2,473, leaving 659 residual pairs with proposed explicit physical certificates. `W19SixGapTables` verifies the link from actual physical table digits to gap profiles. `W19SevenCutCover` builds a single checked cover from pointwise certificate existence at six/five. The gap classifier, finite-row checks and exact residual word lookup still have to connect before any unconditional seven/six-cut conclusion.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

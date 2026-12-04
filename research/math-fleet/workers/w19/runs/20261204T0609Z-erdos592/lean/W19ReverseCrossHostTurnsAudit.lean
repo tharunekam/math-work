@@ -1,0 +1,2 @@
+import W19ReverseCrossHostTurns
+#print axioms W19ReverseCrossHostTurns.ordered
