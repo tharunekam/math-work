@@ -1,0 +1,349 @@
+{
+  "problem": "JSP-000899 / Erd\u0151s 1082(i)",
+  "scope": "All triangular lattice configurations at every n through squared diameter 125 in lattice units, and the separately recorded bounded higher diameter searches.",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "sources": {
+    "v1": {
+      "path": "sources/v1/diameter_search.cpp",
+      "sha256": "8b692e147edc9085632345558fd58bce1e218c59ade9dfc19a30d74d5bbd6b94",
+      "executable_sha256": "be90da79ddec17ac8484a927abf5f2eca5f8b93bf8596c5108245579cf92acd7",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-o",
+        "solver_v1",
+        "sources/v1/diameter_search.cpp"
+      ]
+    },
+    "v2": {
+      "path": "sources/v2/diameter_search.cpp",
+      "sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "executable_sha256": "429c9a6411f00e5eb85c86132fb77ec6a2feeb2c36f6a2fa3bcf9aa8c75a8dab",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-o",
+        "solver_v2",
+        "sources/v2/diameter_search.cpp"
+      ]
+    },
+    "v3": {
+      "path": "sources/v3/diameter_search.cpp",
+      "sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "executable_sha256": "c80a4f7e8ea3e719493c4fd52e054725a27d7a00e631c454438b271dfefb6b5c",
+      "compile": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-o",
+        "solver_v3",
+        "sources/v3/diameter_search.cpp"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "log": "logs/k1_1_125.log",
+      "log_sha256": "7b0c4064dc92e17f7df1bf7a2d6021390499c938e49aabf7504aa283ed54793f",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "125",
+        "1"
+      ],
+      "diameter_squared_range": [
+        1,
+        125
+      ],
+      "points": 4,
+      "max_distances": 1,
+      "canonical_vectors": 46,
+      "search_nodes": 92,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k2_1_125.log",
+      "log_sha256": "002fc3bd9546a85c42b2108ea73ead732a4abcfef6516f15d383d03f3d3f2657",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "125",
+        "2"
+      ],
+      "diameter_squared_range": [
+        1,
+        125
+      ],
+      "points": 6,
+      "max_distances": 2,
+      "canonical_vectors": 46,
+      "search_nodes": 270,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k3_1_125.log",
+      "log_sha256": "8e796ce43fe1493fe0e8827ab875762412e356a8619570438018de1c246d31c5",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "125",
+        "3"
+      ],
+      "diameter_squared_range": [
+        1,
+        125
+      ],
+      "points": 8,
+      "max_distances": 3,
+      "canonical_vectors": 46,
+      "search_nodes": 3682,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k4_1_125.log",
+      "log_sha256": "d484e43791c5844c5b376c5d1025525d8db386f831ecca5f7a357da8a127f4ef",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "125",
+        "4"
+      ],
+      "diameter_squared_range": [
+        1,
+        125
+      ],
+      "points": 10,
+      "max_distances": 4,
+      "canonical_vectors": 46,
+      "search_nodes": 3595,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k5_1_125.log",
+      "log_sha256": "4cae44262894ff2615c85440c1564261980a8108a299e58779eccbd1126ee8b5",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "125",
+        "5"
+      ],
+      "diameter_squared_range": [
+        1,
+        125
+      ],
+      "points": 12,
+      "max_distances": 5,
+      "canonical_vectors": 46,
+      "search_nodes": 3707,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k6_1_125.log",
+      "log_sha256": "5a39d2617383584feabb1297e653d1d6d64c230eeee242a149c7bdf2b526993d",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "125",
+        "6"
+      ],
+      "diameter_squared_range": [
+        1,
+        125
+      ],
+      "points": 14,
+      "max_distances": 6,
+      "canonical_vectors": 46,
+      "search_nodes": 4406,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k7_1_49.log",
+      "log_sha256": "b88628456497471defa458f1160b42485ee9a0a063675078dc7606a1f2877500",
+      "source_version": "v2",
+      "source_sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "replay": [
+        "./solver_v2",
+        "1",
+        "49",
+        "7"
+      ],
+      "diameter_squared_range": [
+        1,
+        49
+      ],
+      "points": 16,
+      "max_distances": 7,
+      "canonical_vectors": 21,
+      "search_nodes": 2052,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k7_50_1000.log",
+      "log_sha256": "baab45c107f6acd0f5dca002c472b7a2514041e195fe374a038fcdca4aa6ea42",
+      "source_version": "v1",
+      "source_sha256": "8b692e147edc9085632345558fd58bce1e218c59ade9dfc19a30d74d5bbd6b94",
+      "replay": [
+        "./solver_v1",
+        "50",
+        "1000",
+        "7"
+      ],
+      "diameter_squared_range": [
+        50,
+        1000
+      ],
+      "points": 16,
+      "max_distances": 7,
+      "canonical_vectors": 307,
+      "search_nodes": 5571416,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k8_1_49.log",
+      "log_sha256": "edec2940fd68f34ac4c296f63cabc5d3dcf0150bbb5623b9ff9f40153772215d",
+      "source_version": "v2",
+      "source_sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "replay": [
+        "./solver_v2",
+        "1",
+        "49",
+        "8"
+      ],
+      "diameter_squared_range": [
+        1,
+        49
+      ],
+      "points": 18,
+      "max_distances": 8,
+      "canonical_vectors": 21,
+      "search_nodes": 4608,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k8_50_500.log",
+      "log_sha256": "7046d7ef27dc58463fef7dfceb1f566f1f9b27aa5cc38f6efcf2e024738dcaa9",
+      "source_version": "v1",
+      "source_sha256": "8b692e147edc9085632345558fd58bce1e218c59ade9dfc19a30d74d5bbd6b94",
+      "replay": [
+        "./solver_v1",
+        "50",
+        "500",
+        "8"
+      ],
+      "diameter_squared_range": [
+        50,
+        500
+      ],
+      "points": 18,
+      "max_distances": 8,
+      "canonical_vectors": 147,
+      "search_nodes": 10054503,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k9_1_300.log",
+      "log_sha256": "12d799ba6f8cc67862fa8e8248374421bb72bd4a465e686a86b9e98e083cbee2",
+      "source_version": "v2",
+      "source_sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "replay": [
+        "./solver_v2",
+        "1",
+        "300",
+        "9"
+      ],
+      "diameter_squared_range": [
+        1,
+        300
+      ],
+      "points": 20,
+      "max_distances": 9,
+      "canonical_vectors": 103,
+      "search_nodes": 2260018,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k10_1_220.log",
+      "log_sha256": "886100864a89ad4d5a586100d35f9d960672181f763c5a1f532cbc881387bc9c",
+      "source_version": "v2",
+      "source_sha256": "095635a37d36a2e63a120536c1883546cd2bc2f4ea79ef2d3f2c29d378e90b98",
+      "replay": [
+        "./solver_v2",
+        "1",
+        "220",
+        "10"
+      ],
+      "diameter_squared_range": [
+        1,
+        220
+      ],
+      "points": 22,
+      "max_distances": 10,
+      "canonical_vectors": 78,
+      "search_nodes": 954431,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k11_1_125.log",
+      "log_sha256": "0a120847adee57ec523b1c2be74cb35213231a71ff7e8a28bd7b455593ebaf3e",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "125",
+        "11"
+      ],
+      "diameter_squared_range": [
+        1,
+        125
+      ],
+      "points": 24,
+      "max_distances": 11,
+      "canonical_vectors": 46,
+      "search_nodes": 66975,
+      "witnesses": 0
+    },
+    {
+      "log": "logs/k12_1_125.log",
+      "log_sha256": "599abe6f902ffb999a9dace3a97fb6e488e9a5aaae77549a3e6271797955e174",
+      "source_version": "v3",
+      "source_sha256": "6c3a9282d82978d2b6fc9e01f3f21e4260a3b78d7bd69866cc3c9e8ca4e9fade",
+      "replay": [
+        "./solver_v3",
+        "1",
+        "125",
+        "12"
+      ],
+      "diameter_squared_range": [
+        1,
+        125
+      ],
+      "points": 26,
+      "max_distances": 12,
+      "canonical_vectors": 46,
+      "search_nodes": 42848,
+      "witnesses": 0
+    }
+  ],
+  "note": "Each source was rebuilt and its executable verified byte-for-byte equal to the executable used originally. Logs are chronological exact excerpts of those runs restricted to the completed diameter intervals. Elapsed times vary on replay."
+}

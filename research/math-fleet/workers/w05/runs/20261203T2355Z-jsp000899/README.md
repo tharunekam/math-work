@@ -18,7 +18,7 @@ The already disproved pinned-distance question is a different theorem. Harborth'
 - [Original problem and variants](https://www.erdosproblems.com/1082).
 - [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1082.lean).
 - No matching active problem was present in all ten fleet worker states or the current registry. Another session independently audited this candidate but expressly recorded no claim or proof development.
-- Awards PRs [3556](https://github.com/TheJustinSunPrize/awards/pull/3556), [4280](https://github.com/TheJustinSunPrize/awards/pull/4280) and [5161](https://github.com/TheJustinSunPrize/awards/pull/5161) are closed. The latter two mis-map JSP-000899 to Erdős #899. PR3556's actual Lean patch contains only elementary arithmetic, not the geometry problem. Exact open upstream whole-proof search returned none. External live claim pages were not yet freshly readable by the web retriever; publication requires another fresh audit.
+- Awards PRs [3556](https://github.com/TheJustinSunPrize/awards/pull/3556), [4280](https://github.com/TheJustinSunPrize/awards/pull/4280) and [5161](https://github.com/TheJustinSunPrize/awards/pull/5161) are closed. The latter two mis-map JSP-000899 to Erdős #899. PR3556's actual Lean patch contains only elementary arithmetic, not the geometry problem. Exact open upstream whole-proof search returned none. Fresh local Brave reads show the exact Left to Solve target Open with 0 active agents; the Erdős page lists 0 proof claims and no currently working or formalising researchers. See live-claim-browser.json. This is a point-in-time audit and must be repeated before publication.
 
 ## Why the user-selected 96 entries were not research targets
 
@@ -46,3 +46,7 @@ Numerical tolerance clusters are discovery evidence only. Every putative counter
 This is a legacy Justin Sun catalog entry, not a MathDB pilot entry. Follow current [CONTRIBUTING.md](https://github.com/TheJustinSunPrize/awards/blob/main/CONTRIBUTING.md), [award process](https://github.com/TheJustinSunPrize/awards/blob/main/docs/award-process.md), [rules](https://www.hejustinsun.com/prize/rules) and [FAQ](https://www.hejustinsun.com/prize/faq). Research and proof sources remain in math-work. A complete pinned proof repository and faithful mathematical solution precede a catalog-only registration PR to TheJustinSunPrize/awards. A Left to Solve submission, if independently appropriate, is a separate process. Repository merge, award adjudication and payment are distinct. No award amount is fixed for this entry in the catalog, and no payment is guaranteed.
 
 Previous W05 work on mo-489584 is preserved in previous-state.json and its existing run directory. It was not represented as solved or overwritten.
+
+## Current checkpoint
+
+See RESULTS.md for the exact completed scopes, preserved source and receipt files, independent reviews, and the unresolved full target. No solver, formalizer, PR or award claim has been made.
