@@ -1,0 +1,105 @@
+{
+  "status": "pass for independent mathematical, source and computational review",
+  "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3",
+  "target_expression": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H3",
+  "registered_statement": "∀ r : Fin 217 → Bool, r (Fin.ofNat 217 74) = false → r (Fin.ofNat 217 77) = true → r 108 = true → r (Fin.ofNat 217 112) = true → (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) → (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 → ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) → (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 → ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) → ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2, r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+  "canonical_parent_git_blob": "e54a83220f9c5802e87c2fc0f06f801618cce7df",
+  "source_bytes": 452049,
+  "source_sha256": "d022a0aa41dbbddf5c57dd809cdf623aaac877d50ec1e8d6ae614e1591609f30",
+  "source_git_blob": "263f4306eb3e0cfb2b9bc10c301b33908bcc1a75",
+  "certificate_sha256": "4aaafe8b07c89ac32f13c454cdd7bbf7c390b0cee5396ac6bb59d3a31b7411f0",
+  "deterministic_rebuild": true,
+  "source_archive_commit": "35b54fea7f75b00d7e1eb7e8c2e27620883af0ab",
+  "original_receipts_checked": [
+    11181,
+    11182,
+    11183,
+    11184,
+    11185,
+    11186,
+    11187,
+    11188,
+    11189,
+    11190,
+    11191,
+    11192,
+    11193,
+    11233,
+    11234,
+    11235,
+    11236
+  ],
+  "original_source_and_raw_archived_verdicts_hashes_verified": true,
+  "logic": [
+    "Closed s rules out any coloring compatible with s and avoiding red 3-progressions and blue 15-progressions. Compatibility guarantees all true red positions remain in the candidate mask. Existing reflected/doubled/half-state invariants justify excluding completes of a red triple on choosing red.",
+    "The new validates_sound is structural induction on the finite Certificate, generalized over the input state. A terminal can close only through the provided universal implication checkLeaf s i = true → Closed s. The actual application supplies the proved check_sound 218, not an arbitrary successful Bool.",
+    "A branch requires both children, choose then erase at the same point. The disjunction HasRed c p or its negation exhausts all compatible colorings. A forced step requires the computed rawAction on that exact state and valid 15-AP row to equal forced a d p; the sole candidate must be red. Conflict requires an empty valid 15-AP row. Both derive through raw_sound and the existence of a red point in every such row. Failed checks and fuel exhaustion return false.",
+    "Each finite-Fin217 coloring is extended by a red position 217. Blue 15-progressions ending there are impossible. A shorter red triple or blue run contradicts the input assumptions; the remaining red triple ends at 217 and its first two red points yield d in Fin109. The endpoint statements retain their original size bounds and hypotheses.",
+    "The four archived reduction bodies match the candidate up to systematic local namespace renaming. Each direct leaf has the exact corresponding parent's Hn type, the four term applications bind all sixteen arguments to the correct subproblems, and the root exports only the canonical H3. Each four-way partition is disjoint and exhaustive over all eight assignments to its three newly inspected points.",
+    "The independent Python replay rebuilt all arithmetic-progression masks and convolution taps from the 218-point board, checked the decoded bit index for every relevant row and point, reconstructed every archived state transition from the emitted packets, and replayed each bounded terminal search. The largest observed search depth was 29 of 218."
+  ],
+  "branch_partitions": {
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1": {
+      "colors_tested": [
+        "22",
+        "34",
+        "38"
+      ],
+      "assignments_tested": 8
+    },
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H4.R1": {
+      "colors_tested": [
+        "39",
+        "99",
+        "114"
+      ],
+      "assignments_tested": 8
+    },
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1": {
+      "colors_tested": [
+        "84",
+        "89",
+        "94"
+      ],
+      "assignments_tested": 8
+    },
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1": {
+      "colors_tested": [
+        "18",
+        "69",
+        "79"
+      ],
+      "assignments_tested": 8
+    }
+  },
+  "endpoints": {
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H1": 23,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H1": 49,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H2": 101,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H3": 205,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H4": 206,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H3": 25,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H1": 53,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H2": 109,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H3": 221,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H4.R1.H1": 445,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H4.R1.H2": 1787,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H4.R1.H3": 1788,
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H4.R1.H4": 894
+  },
+  "replay": {
+    "bounded_branches": 770688,
+    "bounded_conflicts": 772914,
+    "bounded_forces": 1960823,
+    "bounded_states": 3504425,
+    "explicit_branch": 2213,
+    "explicit_forced": 91,
+    "explicit_terminal": 2226,
+    "original_state_nodes": 4530,
+    "packed_subtrees": 275
+  },
+  "max_bounded_depth": 29,
+  "replay_script_sha256": "6d546a14a50f1902f7f34aeee200ac3fde209be491439cb0018f0ae38c30e311",
+  "numeric_report_sha256": "65ea7563dab5e431d948834d371d088f8868f01e7e428a40253b47e582be2d00",
+  "assurance_limit": "Independent Python calculation and mathematical/source review. The combined Lean artifact needs its own official execution and nonce-bound final axiom audit."
+}
