@@ -36,7 +36,7 @@ theorem minima_cover {σ : Type} [DecidableEq σ] (f : Layer σ) : Covers (minim
     subst t
     exact False.elim ((Nat.not_lt_of_ge (least v hqf)) lt)
   · intro hq
-    exact False.elim (by simpa using hq)
+    exact False.elim (by simp at hq)
 
 theorem covers_trans {σ : Type} {a b c : Layer σ} (ab : Covers a b) (bc : Covers b c) :
     Covers a c := by
@@ -263,7 +263,7 @@ theorem empty_capped_floor {σ : Type} {cap : Nat} {f : Layer σ} (h : within ca
   by_contra! low
   have mem : p ∈ within cap f := Finset.mem_filter.mpr ⟨hp, by omega⟩
   rw [h] at mem
-  simpa using mem
+  simp at mem
 
 theorem independent_floors_exclude {core : Rows} {base : Seam} {budget a b : Nat}
     {left right : Layer Seam}

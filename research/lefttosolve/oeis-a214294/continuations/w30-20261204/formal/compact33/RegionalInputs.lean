@@ -22,19 +22,17 @@ theorem slot_decode (s : Slot) : slotOfCode (slotCode s) = s := by
 theorem dimacs_place (x : Slot → Bool) (s : Slot) :
     dimacsValue x (varCode (.place s)) = x s := by
   have bound := slotCode_lt s
-  have nz : slotCode s + 1 ≠ 0 := by omega
   have ub : slotCode s + 1 ≤ 3844 := by omega
-  simp [varCode,dimacsValue,nz,ub,slot_decode]
+  simp [varCode,dimacsValue,ub,slot_decode]
 
 theorem dimacs_hole (x : Slot → Bool) (p : CellId) :
     dimacsValue x (varCode (.hole p)) = decide (pointOf p ∈ selectedHoles x) := by
-  have nz : 3845 + p.val ≠ 0 := by omega
   have low : ¬ 3845 + p.val ≤ 3844 := by omega
   have high : 3845 + p.val ≤ 4933 := by omega
   have decode : cellOfCode p.val = p := by
     apply Fin.ext
     exact Nat.mod_eq_of_lt p.isLt
-  simp [varCode,dimacsValue,nz,low,high,decode]
+  simp [varCode,dimacsValue,low,high,decode]
 
 theorem regional_point_inside (q : Fin 4) (i : Nat) (hi : i < 256) :
     regionPoint q i ∈ board 33 := by
@@ -87,8 +85,7 @@ theorem previous_last (q : Fin 4) (i : Nat) (hi : 0 < i) :
   fin_cases q <;> dsimp [regionalRow,baseOffset,cap] <;> omega
 
 theorem regional_seed (x : Slot → Bool) (q : Fin 4) (i : Nat) (hi : i < 256) :
-    ([(regionalHole q i,false),(regionalRow q i,true)] : Rup.Clause).eval
-      (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(regionalHole q i,false),(regionalRow q i,true)] : Rup.Clause) = true := by
   have row := regional_counter_value x q i 0 hi (cap_pos q)
   have hole := regional_hole_value x q i hi
   by_cases h : regionPoint q i ∈ selectedHoles x
@@ -99,8 +96,7 @@ theorem regional_seed (x : Slot → Bool) (q : Fin 4) (i : Nat) (hi : i < 256) :
 
 theorem regional_carry (x : Slot → Bool) (q : Fin 4) (i j : Nat)
     (hi : 0 < i) (hi' : i < 256) (hj : j < cap q) :
-    ([(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)] : Rup.Clause).eval
-      (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)] : Rup.Clause) = true := by
   have hp : i-1 < 256 := by omega
   have ip : i-1+1 = i := by omega
   have prev := regional_counter_value x q (i-1) j hp hj
@@ -114,8 +110,8 @@ theorem regional_carry (x : Slot → Bool) (q : Fin 4) (i j : Nat)
 
 theorem regional_step (x : Slot → Bool) (q : Fin 4) (i j : Nat)
     (hi : 0 < i) (hi' : i < 256) (hj : j+1 < cap q) :
-    ([(regionalHole q i,false),(regionalRow q i-cap q+j,false),
-        (regionalRow q i+j+1,true)] : Rup.Clause).eval (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(regionalHole q i,false),(regionalRow q i-cap q+j,false),
+        (regionalRow q i+j+1,true)] : Rup.Clause) = true := by
   have hp : i-1 < 256 := by omega
   have ip : i-1+1 = i := by omega
   have prev := regional_counter_value x q (i-1) j hp (by omega)
@@ -133,8 +129,7 @@ theorem regional_step (x : Slot → Bool) (q : Fin 4) (i j : Nat)
 
 theorem regional_overflow (x : Slot → Bool) (sig : Signature x) (q : Fin 4) (i : Nat)
     (hi : 0 < i) (hi' : i < 256) :
-    ([(regionalHole q i,false),(regionalRow q i-1,false)] : Rup.Clause).eval
-      (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(regionalHole q i,false),(regionalRow q i-1,false)] : Rup.Clause) = true := by
   have capPositive := cap_pos q
   have hp : i-1 < 256 := by omega
   have ip : i-1+1 = i := by omega
@@ -153,7 +148,7 @@ theorem regional_overflow (x : Slot → Bool) (sig : Signature x) (q : Fin 4) (i
 
 theorem cross_unit (x : Slot → Bool) (sig : Signature x) (p : CellId)
     (axis : (pointOf p).1=16 ∨ (pointOf p).2=16) :
-    ([(3845+p.val,false)] : Rup.Clause).eval (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(3845+p.val,false)] : Rup.Clause) = true := by
   have no : pointOf p ∉ selectedHoles x := by
     intro h
     have hh := sig.2.1 (pointOf p) h
@@ -167,8 +162,8 @@ theorem cross_unit (x : Slot → Bool) (sig : Signature x) (p : CellId)
 theorem fixed_unit (x : Slot → Bool) (sig : Signature x) (p : CellId)
     (corner : ((pointOf p).1 < 16 ∧ (pointOf p).2 < 16) ∨
       (16 < (pointOf p).1 ∧ 16 < (pointOf p).2)) :
-    ([(3845+p.val, decide (pointOf p=(2,3) ∨ pointOf p=(3,0) ∨
-      pointOf p=(30,29) ∨ pointOf p=(29,32)))] : Rup.Clause).eval (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(3845+p.val, decide (pointOf p=(2,3) ∨ pointOf p=(3,0) ∨
+      pointOf p=(30,29) ∨ pointOf p=(29,32)))] : Rup.Clause) = true := by
   have iffHole := sig.2.2 (pointOf p) corner
   have value := dimacs_hole x p
   simp only [varCode,iffHole] at value

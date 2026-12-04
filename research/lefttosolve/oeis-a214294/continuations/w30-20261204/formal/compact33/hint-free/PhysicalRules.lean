@@ -68,18 +68,47 @@ def ruleOf (p : Packet) (t : Tag) : Rule :=
 
 def Cut.tree (c : Cut) : PointTree := fun i => (c.nodes[i]?).getD (0,0)
 
+def pointInSlot (t : Slot) (p : CellId) : Bool :=
+  let r := (pointOf p).1
+  let c := (pointOf p).2
+  decide (t.1.val ≤ r ∧ r < t.1.val+3 ∧ t.2.1.val ≤ c ∧ c < t.2.1.val+3 ∧
+    (r=t.1.val+2*t.2.2.1.val ∨ c=t.2.1.val+2*t.2.2.2.val))
+
+theorem pointInSlot_iff (t : Slot) (p : CellId) :
+    pointInSlot t p = true ↔ pointOf p ∈ slotShape t := by
+  rcases t with ⟨r,c,a,b⟩
+  simpa [pointInSlot,slotShape] using
+    (@mem_shape r.val c.val a.val b.val (pointOf p).1 (pointOf p).2 (by omega) (by omega)).symm
+
+def fastValid : Primitive → Bool
+  | .conflict s t => armClash s t
+  | .tileHole t p => pointInSlot t p
+  | _ => true
+
+theorem fastValid_sound (p : Primitive) (good : fastValid p = true) : p.valid := by
+  cases p with
+  | conflict s t =>
+    have h : s≠t ∧ armOverlap s t := of_decide_eq_true good
+    exact ⟨h.1,(armOverlap_iff s t).mp h.2⟩
+  | tileHole t p => exact (pointInSlot_iff t p).mp good
+  | cover p => trivial
+  | seed p => trivial
+  | carry p j => trivial
+  | step p j => trivial
+  | overflow p => trivial
+
 def Rule.clause : Rule → Rup.Clause
-  | .geo p => if p.valid then spatialClause p.clause else tautology
+  | .geo p => if fastValid p then spatialClause p.clause else tautology
   | .seed q i => [(regionalHole q i,false),(regionalRow q i,true)]
   | .carry q i j =>
-    if 0<i.val ∧ j<cap q then [(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)]
+    if (0 : Nat) < i.val ∧ j < cap q then [(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)]
     else tautology
   | .step q i j =>
-    if 0<i.val ∧ j+1<cap q then
+    if (0 : Nat) < i.val ∧ j+1 < cap q then
       [(regionalHole q i,false),(regionalRow q i-cap q+j,false),(regionalRow q i+j+1,true)]
     else tautology
   | .overflow q i =>
-    if 0<i.val then [(regionalHole q i,false),(regionalRow q i-1,false)] else tautology
+    if (0 : Nat) < i.val then [(regionalHole q i,false),(regionalRow q i-1,false)] else tautology
   | .pin p =>
     if (pointOf p).1=16 ∨ (pointOf p).2=16 then [(3845+p.val,false)]
     else if ((pointOf p).1<16 ∧ (pointOf p).2<16) ∨ (16<(pointOf p).1 ∧ 16<(pointOf p).2) then
@@ -97,7 +126,7 @@ theorem Rule.physical (r : Rule) (x : Slot → Bool) (comp : compatible x)
   | geo p =>
     simp only [Rule.clause]
     split
-    next ok => exact spatialClause_true x _ (p.physical ok comp small)
+    next ok => exact spatialClause_true x _ (p.physical (fastValid_sound p ok) comp small)
     next => exact tautology_true _
   | seed q i => exact regional_seed x q i i.isLt
   | carry q i j =>

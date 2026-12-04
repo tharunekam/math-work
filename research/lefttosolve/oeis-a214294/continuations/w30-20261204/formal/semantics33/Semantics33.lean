@@ -1376,15 +1376,92 @@ open Std.Sat Rup
 
 abbrev PointTree := Nat → CellId × Nat
 
+/-- The two horizontal arms or the two vertical arms can share a line.
+Otherwise any intersection is one horizontal arm crossing one vertical arm. -/
+def armOverlap (s t : Slot) : Prop :=
+  let sr := s.1.val
+  let sc := s.2.1.val
+  let tr := t.1.val
+  let tc := t.2.1.val
+  let sh := sr+2*s.2.2.1.val
+  let sv := sc+2*s.2.2.2.val
+  let th := tr+2*t.2.2.1.val
+  let tv := tc+2*t.2.2.2.val
+  (sh=th ∧ sc≤tc+2 ∧ tc≤sc+2) ∨
+  (sv=tv ∧ sr≤tr+2 ∧ tr≤sr+2) ∨
+  (tr≤sh ∧ sh<tr+3 ∧ sc≤tv ∧ tv<sc+3) ∨
+  (sr≤th ∧ th<sr+3 ∧ tc≤sv ∧ sv<tc+3)
+
+instance (s t : Slot) : Decidable (armOverlap s t) := by
+  unfold armOverlap
+  infer_instance
+
+theorem armOverlap_iff (s t : Slot) :
+    armOverlap s t ↔ ¬ Disjoint (slotShape s) (slotShape t) := by
+  rcases s with ⟨sr,sc,sa,sb⟩
+  rcases t with ⟨tr,tc,ta,tb⟩
+  have hsa := sa.isLt
+  have hsb := sb.isLt
+  have hta := ta.isLt
+  have htb := tb.isLt
+  let sm := fun u v => @mem_shape sr.val sc.val sa.val sb.val u v (by omega) (by omega)
+  let tm := fun u v => @mem_shape tr.val tc.val ta.val tb.val u v (by omega) (by omega)
+  rw [Finset.not_disjoint_iff]
+  dsimp only [armOverlap,slotShape]
+  constructor
+  · intro intersects
+    rcases intersects with hh | vv | hv | vh
+    · obtain ⟨eq,left,right⟩ := hh
+      by_cases le : sc.val≤tc.val
+      · exact ⟨(sr.val+2*sa.val,tc.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
+      · exact ⟨(sr.val+2*sa.val,sc.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
+    · obtain ⟨eq,left,right⟩ := vv
+      by_cases le : sr.val≤tr.val
+      · exact ⟨(tr.val,sc.val+2*sb.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
+      · exact ⟨(sr.val,sc.val+2*sb.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
+    · obtain ⟨left,right,above,below⟩ := hv
+      exact ⟨(sr.val+2*sa.val,tc.val+2*tb.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
+    · obtain ⟨left,right,above,below⟩ := vh
+      exact ⟨(tr.val+2*ta.val,sc.val+2*sb.val),(sm _ _).mpr (by omega),(tm _ _).mpr (by omega)⟩
+  · rintro ⟨⟨u,v⟩,insideS,insideT⟩
+    obtain ⟨sr0,sr1,sc0,sc1,armS⟩ := (sm u v).mp insideS
+    obtain ⟨tr0,tr1,tc0,tc1,armT⟩ := (tm u v).mp insideT
+    rcases armS with sh | sv <;> rcases armT with th | tv
+    · exact Or.inl ⟨by omega,by omega,by omega⟩
+    · exact Or.inr (Or.inr (Or.inl ⟨by omega,by omega,by omega,by omega⟩))
+    · exact Or.inr (Or.inr (Or.inr ⟨by omega,by omega,by omega,by omega⟩))
+    · exact Or.inr (Or.inl ⟨by omega,by omega,by omega⟩)
+
+def armClash (s t : Slot) : Bool := decide (s≠t ∧ armOverlap s t)
+
+theorem armClash_off {x : Slot → Bool} (comp : compatible x) {s t : Slot}
+    (hs : x s=true) (ht : x t=true) : armClash s t=false := by
+  unfold armClash
+  apply decide_eq_false
+  rintro ⟨ne,over⟩
+  exact (armOverlap_iff s t).mp over (comp (by simpa [active] using hs)
+    (by simpa [active] using ht) ne)
+
 def pointChoices (p : CellId) (placed : List Slot) : List Slot :=
-  (slotsAt p).filter fun t => !(placed.any fun s => localConflict s t)
+  (slotsAt p).filter fun t => !(placed.any fun s => armClash s t)
 
 theorem pointChoices_mem {x : Slot → Bool} (comp : compatible x) {placed : List Slot}
-    (hs : ∀ s∈placed, x s=true) {p : CellId} (covered : pointOf p ∉ selectedHoles x) :
+    (hs : ∀ s∈placed,x s=true) {p : CellId} (coveredP : pointOf p ∉ selectedHoles x) :
     ∃ t ∈ pointChoices p placed, x t=true := by
-  obtain ⟨t,ht,on⟩ := localChoices_mem comp hs covered 0
-  unfold localChoices at ht
-  exact ⟨t,(List.mergeSort_perm ..).mem_iff.mp ht,on⟩
+  have coverP : pointOf p ∈ selectedCover x := by
+    by_contra h
+    exact coveredP (Finset.mem_sdiff.mpr ⟨point_inside p,h⟩)
+  obtain ⟨t,ton,ht⟩ := Finset.mem_biUnion.mp coverP
+  have yes : x t=true := by simpa [active] using ton
+  refine ⟨t,?_,yes⟩
+  unfold pointChoices
+  apply List.mem_filter.mpr
+  refine ⟨(slotsAt_iff t p).mpr ht,?_⟩
+  have none : (placed.any fun s => armClash s t) = false := by
+    apply List.any_eq_false.mpr
+    intro s member
+    simp [armClash_off comp (hs s member) yes]
+  simp [none]
 
 def pointCheck (target : List CellId) (tree : PointTree) : Nat → Nat → List Slot → Bool
   | 0, _, _ => false
@@ -1798,19 +1875,17 @@ theorem slot_decode (s : Slot) : slotOfCode (slotCode s) = s := by
 theorem dimacs_place (x : Slot → Bool) (s : Slot) :
     dimacsValue x (varCode (.place s)) = x s := by
   have bound := slotCode_lt s
-  have nz : slotCode s + 1 ≠ 0 := by omega
   have ub : slotCode s + 1 ≤ 3844 := by omega
-  simp [varCode,dimacsValue,nz,ub,slot_decode]
+  simp [varCode,dimacsValue,ub,slot_decode]
 
 theorem dimacs_hole (x : Slot → Bool) (p : CellId) :
     dimacsValue x (varCode (.hole p)) = decide (pointOf p ∈ selectedHoles x) := by
-  have nz : 3845 + p.val ≠ 0 := by omega
   have low : ¬ 3845 + p.val ≤ 3844 := by omega
   have high : 3845 + p.val ≤ 4933 := by omega
   have decode : cellOfCode p.val = p := by
     apply Fin.ext
     exact Nat.mod_eq_of_lt p.isLt
-  simp [varCode,dimacsValue,nz,low,high,decode]
+  simp [varCode,dimacsValue,low,high,decode]
 
 theorem regional_point_inside (q : Fin 4) (i : Nat) (hi : i < 256) :
     regionPoint q i ∈ board 33 := by
@@ -1863,8 +1938,7 @@ theorem previous_last (q : Fin 4) (i : Nat) (hi : 0 < i) :
   fin_cases q <;> dsimp [regionalRow,baseOffset,cap] <;> omega
 
 theorem regional_seed (x : Slot → Bool) (q : Fin 4) (i : Nat) (hi : i < 256) :
-    ([(regionalHole q i,false),(regionalRow q i,true)] : Rup.Clause).eval
-      (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(regionalHole q i,false),(regionalRow q i,true)] : Rup.Clause) = true := by
   have row := regional_counter_value x q i 0 hi (cap_pos q)
   have hole := regional_hole_value x q i hi
   by_cases h : regionPoint q i ∈ selectedHoles x
@@ -1875,8 +1949,7 @@ theorem regional_seed (x : Slot → Bool) (q : Fin 4) (i : Nat) (hi : i < 256) :
 
 theorem regional_carry (x : Slot → Bool) (q : Fin 4) (i j : Nat)
     (hi : 0 < i) (hi' : i < 256) (hj : j < cap q) :
-    ([(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)] : Rup.Clause).eval
-      (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)] : Rup.Clause) = true := by
   have hp : i-1 < 256 := by omega
   have ip : i-1+1 = i := by omega
   have prev := regional_counter_value x q (i-1) j hp hj
@@ -1890,8 +1963,8 @@ theorem regional_carry (x : Slot → Bool) (q : Fin 4) (i j : Nat)
 
 theorem regional_step (x : Slot → Bool) (q : Fin 4) (i j : Nat)
     (hi : 0 < i) (hi' : i < 256) (hj : j+1 < cap q) :
-    ([(regionalHole q i,false),(regionalRow q i-cap q+j,false),
-        (regionalRow q i+j+1,true)] : Rup.Clause).eval (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(regionalHole q i,false),(regionalRow q i-cap q+j,false),
+        (regionalRow q i+j+1,true)] : Rup.Clause) = true := by
   have hp : i-1 < 256 := by omega
   have ip : i-1+1 = i := by omega
   have prev := regional_counter_value x q (i-1) j hp (by omega)
@@ -1909,8 +1982,7 @@ theorem regional_step (x : Slot → Bool) (q : Fin 4) (i j : Nat)
 
 theorem regional_overflow (x : Slot → Bool) (sig : Signature x) (q : Fin 4) (i : Nat)
     (hi : 0 < i) (hi' : i < 256) :
-    ([(regionalHole q i,false),(regionalRow q i-1,false)] : Rup.Clause).eval
-      (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(regionalHole q i,false),(regionalRow q i-1,false)] : Rup.Clause) = true := by
   have capPositive := cap_pos q
   have hp : i-1 < 256 := by omega
   have ip : i-1+1 = i := by omega
@@ -1929,7 +2001,7 @@ theorem regional_overflow (x : Slot → Bool) (sig : Signature x) (q : Fin 4) (i
 
 theorem cross_unit (x : Slot → Bool) (sig : Signature x) (p : CellId)
     (axis : (pointOf p).1=16 ∨ (pointOf p).2=16) :
-    ([(3845+p.val,false)] : Rup.Clause).eval (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(3845+p.val,false)] : Rup.Clause) = true := by
   have no : pointOf p ∉ selectedHoles x := by
     intro h
     have hh := sig.2.1 (pointOf p) h
@@ -1943,8 +2015,8 @@ theorem cross_unit (x : Slot → Bool) (sig : Signature x) (p : CellId)
 theorem fixed_unit (x : Slot → Bool) (sig : Signature x) (p : CellId)
     (corner : ((pointOf p).1 < 16 ∧ (pointOf p).2 < 16) ∨
       (16 < (pointOf p).1 ∧ 16 < (pointOf p).2)) :
-    ([(3845+p.val, decide (pointOf p=(2,3) ∨ pointOf p=(3,0) ∨
-      pointOf p=(30,29) ∨ pointOf p=(29,32)))] : Rup.Clause).eval (dimacsValue x) = true := by
+    CNF.Clause.eval (dimacsValue x) ([(3845+p.val, decide (pointOf p=(2,3) ∨ pointOf p=(3,0) ∨
+      pointOf p=(30,29) ∨ pointOf p=(29,32)))] : Rup.Clause) = true := by
   have iffHole := sig.2.2 (pointOf p) corner
   have value := dimacs_hole x p
   simp only [varCode,iffHole] at value
@@ -2263,7 +2335,7 @@ theorem minima_cover {σ : Type} [DecidableEq σ] (f : Layer σ) : Covers (minim
     subst t
     exact False.elim ((Nat.not_lt_of_ge (least v hqf)) lt)
   · intro hq
-    exact False.elim (by simpa using hq)
+    exact False.elim (by simp at hq)
 
 theorem covers_trans {σ : Type} {a b c : Layer σ} (ab : Covers a b) (bc : Covers b c) :
     Covers a c := by
@@ -2490,7 +2562,7 @@ theorem empty_capped_floor {σ : Type} {cap : Nat} {f : Layer σ} (h : within ca
   by_contra! low
   have mem : p ∈ within cap f := Finset.mem_filter.mpr ⟨hp, by omega⟩
   rw [h] at mem
-  simpa using mem
+  simp at mem
 
 theorem independent_floors_exclude {core : Rows} {base : Seam} {budget a b : Nat}
     {left right : Layer Seam}
@@ -2714,18 +2786,47 @@ def ruleOf (p : Packet) (t : Tag) : Rule :=
 
 def Cut.tree (c : Cut) : PointTree := fun i => (c.nodes[i]?).getD (0,0)
 
+def pointInSlot (t : Slot) (p : CellId) : Bool :=
+  let r := (pointOf p).1
+  let c := (pointOf p).2
+  decide (t.1.val ≤ r ∧ r < t.1.val+3 ∧ t.2.1.val ≤ c ∧ c < t.2.1.val+3 ∧
+    (r=t.1.val+2*t.2.2.1.val ∨ c=t.2.1.val+2*t.2.2.2.val))
+
+theorem pointInSlot_iff (t : Slot) (p : CellId) :
+    pointInSlot t p = true ↔ pointOf p ∈ slotShape t := by
+  rcases t with ⟨r,c,a,b⟩
+  simpa [pointInSlot,slotShape] using
+    (@mem_shape r.val c.val a.val b.val (pointOf p).1 (pointOf p).2 (by omega) (by omega)).symm
+
+def fastValid : Primitive → Bool
+  | .conflict s t => armClash s t
+  | .tileHole t p => pointInSlot t p
+  | _ => true
+
+theorem fastValid_sound (p : Primitive) (good : fastValid p = true) : p.valid := by
+  cases p with
+  | conflict s t =>
+    have h : s≠t ∧ armOverlap s t := of_decide_eq_true good
+    exact ⟨h.1,(armOverlap_iff s t).mp h.2⟩
+  | tileHole t p => exact (pointInSlot_iff t p).mp good
+  | cover p => trivial
+  | seed p => trivial
+  | carry p j => trivial
+  | step p j => trivial
+  | overflow p => trivial
+
 def Rule.clause : Rule → Rup.Clause
-  | .geo p => if p.valid then spatialClause p.clause else tautology
+  | .geo p => if fastValid p then spatialClause p.clause else tautology
   | .seed q i => [(regionalHole q i,false),(regionalRow q i,true)]
   | .carry q i j =>
-    if 0<i.val ∧ j<cap q then [(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)]
+    if (0 : Nat) < i.val ∧ j < cap q then [(regionalRow q i-cap q+j,false),(regionalRow q i+j,true)]
     else tautology
   | .step q i j =>
-    if 0<i.val ∧ j+1<cap q then
+    if (0 : Nat) < i.val ∧ j+1 < cap q then
       [(regionalHole q i,false),(regionalRow q i-cap q+j,false),(regionalRow q i+j+1,true)]
     else tautology
   | .overflow q i =>
-    if 0<i.val then [(regionalHole q i,false),(regionalRow q i-1,false)] else tautology
+    if (0 : Nat) < i.val then [(regionalHole q i,false),(regionalRow q i-1,false)] else tautology
   | .pin p =>
     if (pointOf p).1=16 ∨ (pointOf p).2=16 then [(3845+p.val,false)]
     else if ((pointOf p).1<16 ∧ (pointOf p).2<16) ∨ (16<(pointOf p).1 ∧ 16<(pointOf p).2) then
@@ -2743,7 +2844,7 @@ theorem Rule.physical (r : Rule) (x : Slot → Bool) (comp : compatible x)
   | geo p =>
     simp only [Rule.clause]
     split
-    next ok => exact spatialClause_true x _ (p.physical ok comp small)
+    next ok => exact spatialClause_true x _ (p.physical (fastValid_sound p ok) comp small)
     next => exact tautology_true _
   | seed q i => exact regional_seed x q i i.isLt
   | carry q i j =>

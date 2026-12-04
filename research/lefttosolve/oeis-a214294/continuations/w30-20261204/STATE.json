@@ -5,7 +5,7 @@
   "worker": "w30",
   "branch": "research/math-fleet/w30",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T20:03:56Z",
+  "updated_at": "2026-12-04T20:10:12Z",
   "generation": 2,
   "operations_claim_commit": "d4352130d1b32dffb7626b1845a9ae919535161d",
   "scope": "Disprove the full registered universal formula by proving no 215-tile packing exists on the unrestricted 33 by 33 board.",
@@ -124,7 +124,13 @@
   },
   "next_kernel_pilot": {
     "declarations": 45,
-    "scope": "Kernel replay controls, physical counter input semantics and geometric transfer equivalence; full no215 still open"
+    "scope": "Kernel replay controls, physical counter input semantics and geometric transfer equivalence; full no215 still open",
+    "run_id": 47413501062,
+    "status": "PROCESS_KILLED_SIGNAL9",
+    "stdout_empty": true,
+    "stderr_empty": true,
+    "full_root_accepted": false,
+    "localization": "Not established; point and watched controls will be measured separately."
   },
   "compact_direct_cap": {
     "proposal": "ddf58ad40b07cd170c0f45ebe5ae5e0581337a29",
@@ -175,10 +181,19 @@
     "sorry_count": 0
   },
   "semantic_pilot": {
-    "declarations": 57,
+    "declarations": 60,
     "path": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/semantics33/Semantics33.lean",
-    "status": "FIRST_CHECK_PENDING",
-    "reason": "Separate generic proof elaboration from expensive computational controls."
+    "status": "STRICT_RETRY_PENDING",
+    "reason": "Separate generic proof elaboration from expensive computational controls.",
+    "prior_run": 47414743374,
+    "prior_result": "FAILED_ELABORATION_AND_LINT",
+    "repairs": [
+      "Explicit CNF.Clause.eval for typed list inputs",
+      "Removed unused simp arguments without weakening warnings",
+      "Two lower transfer unnecessary-simpa repairs",
+      "Explicit Nat in regional rule guards",
+      "Arithmetic geometric overlap to replace expensive Finset evaluation"
+    ]
   },
   "p00_provisional": {
     "path": "research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/compact33/hint-free/P00Provisional.lean",

@@ -1,4 +1,4 @@
-"""Compile the conditional side-33 kernel pilot and check 57 transitive axiom reports."""
+"""Compile the conditional side-33 kernel pilot and check 60 transitive axiom reports."""
 import hashlib
 import json
 import os
@@ -6,13 +6,15 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import resource
+import time
 
 SOURCE = Path("/evidence/formal/semantics33/Semantics33.lean")
 CANONICAL = Path("/pinned/oeis-a214294.lean")
 FC = Path("/formal")
 OUT = Path("/out")
 NAMESPACE = "Packing33Pilot"
-NAMES = ["area","exact_fourteen_subpacking","disproof_of_exact_hole_refutation","Primitive.physical","Rup.disproof_of_checked_trace","cutClause_physical","Rup.disproof_of_rules","P00.exclude_of_checked_trace","Rup.sample_input_valid","Rup.sample_input_identity","Rup.checked_p00_step_213590","Rup.p00_step_213590_physical","Rup.HintFree.verified_sound","Rup.HintFree.replays213590","Rup.HintFree.replays209395","Rup.HintFree.replays213735","Rup.HintFree.replays234602","Budget.minimum_at_most_seven","Budget.seven_shape","Budget.complete_cap_split","pointCheck_sound","pointCut_physical","Rup.Watched.verifyFrom_sound","P00.dimacs_place","P00.dimacs_hole","P00.regional_seed","P00.regional_carry","P00.regional_step","P00.regional_overflow","P00.cross_unit","P00.fixed_unit","CapDP.GeometryTransfer.mem_tile_lane","CapDP.GeometryTransfer.hits_core_iff_anchor","CapDP.GeometryTransfer.mem_groups_iff","CapDP.GeometryTransfer.filter_selection","CapDP.GeometryTransfer.fits_pending","CapDP.GeometryTransfer.evaluate_iff_schedule","CapDP.LowerTransfer.run_covers","CapDP.LowerTransfer.run_subset","CapDP.LowerTransfer.joinable_iff_extra","CapDP.LowerTransfer.disjoint_iff_seam","CapDP.LowerTransfer.seam_34","CapDP.LowerTransfer.score_iff_budget","CapDP.LowerTransfer.accepts_run_iff","CapDP.LowerTransfer.independent_floors_exclude","CapDP.LowerTransfer.restrict_by_opposite_floors","Budget.trichotomy_count","Budget.top_count","Budget.bottom_count","Budget.left_count","Budget.right_count","Budget.total_ofHoles","Budget.cap_split_of_holes","Budget.seven_no_cross","P00.Capsule.Rule.physical","P00.Capsule.exclude_of_packet","P00.Capsule.exclude_of_serialized"]
+NAMES = ["area","exact_fourteen_subpacking","disproof_of_exact_hole_refutation","Primitive.physical","Rup.disproof_of_checked_trace","cutClause_physical","Rup.disproof_of_rules","P00.exclude_of_checked_trace","Rup.sample_input_valid","Rup.sample_input_identity","Rup.checked_p00_step_213590","Rup.p00_step_213590_physical","Rup.HintFree.verified_sound","Rup.HintFree.replays213590","Rup.HintFree.replays209395","Rup.HintFree.replays213735","Rup.HintFree.replays234602","Budget.minimum_at_most_seven","Budget.seven_shape","Budget.complete_cap_split","pointCheck_sound","pointCut_physical","Rup.Watched.verifyFrom_sound","P00.dimacs_place","P00.dimacs_hole","P00.regional_seed","P00.regional_carry","P00.regional_step","P00.regional_overflow","P00.cross_unit","P00.fixed_unit","CapDP.GeometryTransfer.mem_tile_lane","CapDP.GeometryTransfer.hits_core_iff_anchor","CapDP.GeometryTransfer.mem_groups_iff","CapDP.GeometryTransfer.filter_selection","CapDP.GeometryTransfer.fits_pending","CapDP.GeometryTransfer.evaluate_iff_schedule","CapDP.LowerTransfer.run_covers","CapDP.LowerTransfer.run_subset","CapDP.LowerTransfer.joinable_iff_extra","CapDP.LowerTransfer.disjoint_iff_seam","CapDP.LowerTransfer.seam_34","CapDP.LowerTransfer.score_iff_budget","CapDP.LowerTransfer.accepts_run_iff","CapDP.LowerTransfer.independent_floors_exclude","CapDP.LowerTransfer.restrict_by_opposite_floors","Budget.trichotomy_count","Budget.top_count","Budget.bottom_count","Budget.left_count","Budget.right_count","Budget.total_ofHoles","Budget.cap_split_of_holes","Budget.seven_no_cross","P00.Capsule.Rule.physical","P00.Capsule.exclude_of_packet","P00.Capsule.exclude_of_serialized","armOverlap_iff","armClash_off","P00.Capsule.fastValid_sound"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
@@ -49,11 +51,18 @@ def compile_module(stem, env, canonical=False):
     stderr = OUT / (base + ".stderr")
     command = ["lean", "-j1", "--json", "-DautoImplicit=false", "-DwarningAsError=" + ("false" if canonical else "true"), "-DmaxHeartbeats=50000000", "-DmaxRecDepth=65536",
                "-o", stem + ".olean", stem + ".lean"]
+    began = time.monotonic()
+    usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
     with log.open("w") as stdout, stderr.open("w") as err:
         result = subprocess.run(command, cwd=OUT, env=env, stdout=stdout, stderr=err, timeout=180 if canonical else 1800, check=False)
+    elapsed = time.monotonic() - began
+    usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
     (OUT / (base + ".command.json")).write_text(json.dumps({
         "command": command, "working_directory": str(OUT), "exit_code": result.returncode,
-        "stdout_sha256": digest(log), "stderr_sha256": digest(stderr)
+        "stdout_sha256": digest(log), "stderr_sha256": digest(stderr),
+        "wall_seconds": elapsed, "cumulative_child_peak_rss_kib": usage_after.ru_maxrss,
+        "child_user_cpu_seconds": usage_after.ru_utime - usage_before.ru_utime,
+        "child_system_cpu_seconds": usage_after.ru_stime - usage_before.ru_stime
     }, indent=2) + "\n")
     result.check_returncode()
     messages = [json.loads(line) for line in log.read_text().splitlines() if line.strip()]
