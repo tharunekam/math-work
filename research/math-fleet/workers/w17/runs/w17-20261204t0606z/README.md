@@ -10,7 +10,11 @@ This leaf concerns a 16-vertex weighted Vega graph. It is not the full Erdős 12
 
 No upstream PR was created for this target. The exact proof path was absent on upstream main, and exact-ID PR search returned no results in the latest read-only audit on 2026-12-04T08:31Z. These observations do not replace a fresh pre-publication audit.
 
-## Latest verified milestone: 289 distinct declarations across five runs
+## Verified against the actual upstream import
+
+[Run 47303076438](https://github.com/tharunekam/math-work/actions/runs/47303076438) / job 144939195758 fetched all five canonical files from upstream commit `1a7b35a0e59dee0180f66894ad88426baf98619e`, checked the source blobs and dependency pins, and built the actual root reduction. It then checked `MathFleetCanonicalVega.Residual → _root_.OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1`, using the worker proof body at `f275ffbdca643b41a0f504886e0bb06e2e6aec21`. Both commands exited zero with empty stderr; the conditional theorem depends on exactly the three permitted axioms. The residual was an explicit parameter, not a proved fact. No official full-target acceptance or upstream PR exists.
+
+## Verified regional work: 289 distinct helper declarations across five runs
 
 [Run 47304145345](https://github.com/tharunekam/math-work/actions/runs/47304145345) / job 144942763722 accepted all 13 declarations of `ThreeMaskLift.lean` at `85c5da4585c53ba89a23b654a34843286d47cf0c`. Its `three_mask_sparse` theorem gives a feasible mask with *strict* ordered energy below 1/25 anywhere in the stated normalized 16-coordinate box; the prior cycle, degree, and P4 polygon criteria do not cover that box. It proves the feasibility of three explicit choices, the literal graph-energy expansions, and the homogeneous moment identity. Source SHA-256 `5232dcb4285608b9c9aa74e5297d3e270f04020121f1ce6e89b5138b74050305`. All names reported only approved axioms; zero exit, empty stderr. The eight-plane projection in `experiments/mask_cells/THREE_MASK_PROJECTION.md` is an independently replayed algebraic extension, not another kernel verdict.
 

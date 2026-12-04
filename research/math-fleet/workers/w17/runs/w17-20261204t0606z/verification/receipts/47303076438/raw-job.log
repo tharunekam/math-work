@@ -1,0 +1,438 @@
+﻿2026-12-04T09:04:16.3239348Z Current runner version: '2.338.2'
+2026-12-04T09:04:16.3272375Z ##[group]Runner Image Provisioner
+2026-12-04T09:04:16.3273505Z Hosted Compute Agent
+2026-12-04T09:04:16.3274738Z Version: 20261111.635
+2026-12-04T09:04:16.3275635Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T09:04:16.3276630Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T09:04:16.3277289Z Worker ID: {246e0514-4379-4b3c-98dc-0537cfe74ed2}
+2026-12-04T09:04:16.3277956Z Region: eastus3
+2026-12-04T09:04:16.3278877Z Cloud: Azure
+2026-12-04T09:04:16.3279390Z ##[endgroup]
+2026-12-04T09:04:16.3280757Z ##[group]Operating System
+2026-12-04T09:04:16.3281378Z Ubuntu
+2026-12-04T09:04:16.3281869Z 24.04.5
+2026-12-04T09:04:16.3282346Z LTS
+2026-12-04T09:04:16.3282842Z ##[endgroup]
+2026-12-04T09:04:16.3283399Z ##[group]Runner Image
+2026-12-04T09:04:16.3284256Z Image: ubuntu-24.04
+2026-12-04T09:04:16.3284813Z Version: 20261129.29.1
+2026-12-04T09:04:16.3286040Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T09:04:16.3287457Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T09:04:16.3288376Z ##[endgroup]
+2026-12-04T09:04:16.3289403Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T09:04:16.3291748Z Contents: read
+2026-12-04T09:04:16.3292327Z Metadata: read
+2026-12-04T09:04:16.3292913Z ##[endgroup]
+2026-12-04T09:04:16.3295267Z Secret source: Actions
+2026-12-04T09:04:16.3296175Z Cache mode: write
+2026-12-04T09:04:16.3297131Z Prepare workflow directory
+2026-12-04T09:04:16.3695488Z Prepare all required actions
+2026-12-04T09:04:16.3796037Z Getting action download info
+2026-12-04T09:04:16.6145273Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T09:04:16.7781078Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T09:04:17.0654406Z Complete job name: check
+2026-12-04T09:04:17.1474430Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T09:04:17.1475628Z with:
+2026-12-04T09:04:17.1476291Z   ref: f275ffbdca643b41a0f504886e0bb06e2e6aec21
+2026-12-04T09:04:17.1477034Z   path: evidence
+2026-12-04T09:04:17.1477589Z   persist-credentials: false
+2026-12-04T09:04:17.1478293Z   sparse-checkout-cone-mode: false
+2026-12-04T09:04:17.1479597Z   sparse-checkout: /research/math-fleet/workers/w17/runs/w17-20261204t0606z/
+/.github/workflows/math-fleet-w17-upstream-bridge.yml
+
+2026-12-04T09:04:17.1480923Z   repository: tharunekam/math-work
+2026-12-04T09:04:17.1486889Z   token: ***
+2026-12-04T09:04:17.1487735Z   ssh-strict: true
+2026-12-04T09:04:17.1488625Z   ssh-user: git
+2026-12-04T09:04:17.1489471Z   clean: true
+2026-12-04T09:04:17.1490312Z   fetch-depth: 1
+2026-12-04T09:04:17.1491152Z   fetch-tags: false
+2026-12-04T09:04:17.1491929Z   show-progress: true
+2026-12-04T09:04:17.1492765Z   lfs: false
+2026-12-04T09:04:17.1493497Z   submodules: false
+2026-12-04T09:04:17.1494765Z   set-safe-directory: true
+2026-12-04T09:04:17.1495756Z   allow-unsafe-pr-checkout: false
+2026-12-04T09:04:17.1497268Z ##[endgroup]
+2026-12-04T09:04:17.4053442Z Syncing repository: tharunekam/math-work
+2026-12-04T09:04:17.4056738Z ##[group]Getting Git version info
+2026-12-04T09:04:17.4057980Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-04T09:04:17.4059637Z [command]/usr/bin/git version
+2026-12-04T09:04:17.4131764Z git version 2.56.1
+2026-12-04T09:04:17.4148966Z ##[endgroup]
+2026-12-04T09:04:17.4161489Z Temporarily overriding HOME='/home/runner/work/_temp/d5b1017a-4c81-4c11-ab41-8f81c951fdaf' before making global git config changes
+2026-12-04T09:04:17.4163161Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:04:17.4166889Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T09:04:17.4219601Z ##[group]Initializing the repository
+2026-12-04T09:04:17.4222527Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-04T09:04:17.4330223Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T09:04:17.4331499Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T09:04:17.4332675Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T09:04:17.4333579Z hint: call:
+2026-12-04T09:04:17.4334472Z hint:
+2026-12-04T09:04:17.4335442Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T09:04:17.4336374Z hint:
+2026-12-04T09:04:17.4337354Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T09:04:17.4339014Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T09:04:17.4340454Z hint:
+2026-12-04T09:04:17.4341262Z hint: 	git branch -m <name>
+2026-12-04T09:04:17.4342160Z hint:
+2026-12-04T09:04:17.4343281Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T09:04:17.4345323Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-04T09:04:17.4352434Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-04T09:04:17.4405318Z ##[endgroup]
+2026-12-04T09:04:17.4406739Z ##[group]Disabling automatic garbage collection
+2026-12-04T09:04:17.4409112Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T09:04:17.4450236Z ##[endgroup]
+2026-12-04T09:04:17.4451178Z ##[group]Setting up auth
+2026-12-04T09:04:17.4456972Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:04:17.4488073Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:04:17.4816958Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:04:17.4846287Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:04:17.5033620Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:04:17.5063483Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:04:17.5250631Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T09:04:17.5289348Z ##[endgroup]
+2026-12-04T09:04:17.5290783Z ##[group]Fetching the repository
+2026-12-04T09:04:17.5301483Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin f275ffbdca643b41a0f504886e0bb06e2e6aec21
+2026-12-04T09:04:17.7826249Z From https://github.com/tharunekam/math-work
+2026-12-04T09:04:17.7829027Z  * branch            f275ffbdca643b41a0f504886e0bb06e2e6aec21 -> FETCH_HEAD
+2026-12-04T09:04:17.7834529Z ##[endgroup]
+2026-12-04T09:04:17.7836775Z ##[group]Determining the checkout info
+2026-12-04T09:04:17.7839244Z ##[endgroup]
+2026-12-04T09:04:17.7841530Z ##[group]Setting up sparse checkout
+2026-12-04T09:04:17.7844091Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-04T09:04:17.7876801Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-04T09:04:17.7897114Z .git/info/sparse-checkout
+2026-12-04T09:04:17.7913638Z ##[endgroup]
+2026-12-04T09:04:17.7915900Z ##[group]Checking out the ref
+2026-12-04T09:04:17.7919282Z [command]/usr/bin/git checkout --progress --force f275ffbdca643b41a0f504886e0bb06e2e6aec21
+2026-12-04T09:04:18.1881111Z Note: switching to 'f275ffbdca643b41a0f504886e0bb06e2e6aec21'.
+2026-12-04T09:04:18.1884197Z 
+2026-12-04T09:04:18.1895466Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T09:04:18.1898241Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T09:04:18.1901446Z state without impacting any branches by switching back to a branch.
+2026-12-04T09:04:18.1903086Z 
+2026-12-04T09:04:18.1904564Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T09:04:18.1906706Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T09:04:18.1907911Z 
+2026-12-04T09:04:18.1908483Z   git switch -c <new-branch-name>
+2026-12-04T09:04:18.1909275Z 
+2026-12-04T09:04:18.1909972Z Or undo this operation with:
+2026-12-04T09:04:18.1910963Z 
+2026-12-04T09:04:18.1911637Z   git switch -
+2026-12-04T09:04:18.1912403Z 
+2026-12-04T09:04:18.1913677Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T09:04:18.1915246Z 
+2026-12-04T09:04:18.1916836Z HEAD is now at f275ffb Erdos128 Vega H1: stage actual upstream import chain for conditional type check; target sorry=1
+2026-12-04T09:04:18.1922055Z ##[endgroup]
+2026-12-04T09:04:18.1932790Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T09:04:18.1955744Z f275ffbdca643b41a0f504886e0bb06e2e6aec21
+2026-12-04T09:04:18.1966011Z ##[group]Removing auth
+2026-12-04T09:04:18.1968684Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:04:18.2000277Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:04:18.2192367Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:04:18.2216401Z http.https://github.com/.extraheader
+2026-12-04T09:04:18.2224516Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T09:04:18.2258359Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:04:18.2446478Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:04:18.2474590Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:04:18.2660936Z ##[endgroup]
+2026-12-04T09:04:18.3078052Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T09:04:18.3079730Z with:
+2026-12-04T09:04:18.3080756Z   repository: google-deepmind/formal-conjectures
+2026-12-04T09:04:18.3082331Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T09:04:18.3083621Z   path: formal
+2026-12-04T09:04:18.3084728Z   persist-credentials: false
+2026-12-04T09:04:18.3093654Z   token: ***
+2026-12-04T09:04:18.3094707Z   ssh-strict: true
+2026-12-04T09:04:18.3095818Z   ssh-user: git
+2026-12-04T09:04:18.3096804Z   clean: true
+2026-12-04T09:04:18.3097882Z   sparse-checkout-cone-mode: true
+2026-12-04T09:04:18.3099115Z   fetch-depth: 1
+2026-12-04T09:04:18.3100136Z   fetch-tags: false
+2026-12-04T09:04:18.3101186Z   show-progress: true
+2026-12-04T09:04:18.3102176Z   lfs: false
+2026-12-04T09:04:18.3103091Z   submodules: false
+2026-12-04T09:04:18.3104428Z   set-safe-directory: true
+2026-12-04T09:04:18.3105571Z   allow-unsafe-pr-checkout: false
+2026-12-04T09:04:18.3106901Z ##[endgroup]
+2026-12-04T09:04:18.3976964Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-04T09:04:18.3980022Z ##[group]Getting Git version info
+2026-12-04T09:04:18.3981801Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-04T09:04:18.4006661Z [command]/usr/bin/git version
+2026-12-04T09:04:18.4040494Z git version 2.56.1
+2026-12-04T09:04:18.4057958Z ##[endgroup]
+2026-12-04T09:04:18.4069956Z Temporarily overriding HOME='/home/runner/work/_temp/2957eb79-77e9-4e3e-ba10-cc937fac7229' before making global git config changes
+2026-12-04T09:04:18.4073727Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:04:18.4076792Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T09:04:18.4105368Z ##[group]Initializing the repository
+2026-12-04T09:04:18.4109340Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-04T09:04:18.4148944Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T09:04:18.4152570Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T09:04:18.4155879Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T09:04:18.4158251Z hint: call:
+2026-12-04T09:04:18.4159484Z hint:
+2026-12-04T09:04:18.4160871Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T09:04:18.4162725Z hint:
+2026-12-04T09:04:18.4164856Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T09:04:18.4167175Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T09:04:18.4168859Z hint:
+2026-12-04T09:04:18.4169875Z hint: 	git branch -m <name>
+2026-12-04T09:04:18.4171299Z hint:
+2026-12-04T09:04:18.4173095Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T09:04:18.4175644Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-04T09:04:18.4179417Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-04T09:04:18.4195140Z ##[endgroup]
+2026-12-04T09:04:18.4197866Z ##[group]Disabling automatic garbage collection
+2026-12-04T09:04:18.4199892Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T09:04:18.4229341Z ##[endgroup]
+2026-12-04T09:04:18.4231792Z ##[group]Setting up auth
+2026-12-04T09:04:18.4236008Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:04:18.4264340Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:04:18.4452390Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:04:18.4481294Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:04:18.4672349Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:04:18.4698054Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:04:18.4884013Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T09:04:18.4922309Z ##[endgroup]
+2026-12-04T09:04:18.4924926Z ##[group]Fetching the repository
+2026-12-04T09:04:18.4933002Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T09:04:18.8841838Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-04T09:04:18.8844498Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-04T09:04:18.8850418Z ##[endgroup]
+2026-12-04T09:04:18.8852688Z ##[group]Determining the checkout info
+2026-12-04T09:04:18.8855424Z ##[endgroup]
+2026-12-04T09:04:18.8856900Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T09:04:18.8909080Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T09:04:18.8950794Z ##[group]Checking out the ref
+2026-12-04T09:04:18.8953471Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T09:04:19.0016552Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-04T09:04:19.0017836Z 
+2026-12-04T09:04:19.0018817Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T09:04:19.0022174Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T09:04:19.0024783Z state without impacting any branches by switching back to a branch.
+2026-12-04T09:04:19.0026614Z 
+2026-12-04T09:04:19.0027853Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T09:04:19.0030259Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T09:04:19.0031711Z 
+2026-12-04T09:04:19.0032283Z   git switch -c <new-branch-name>
+2026-12-04T09:04:19.0033450Z 
+2026-12-04T09:04:19.0034160Z Or undo this operation with:
+2026-12-04T09:04:19.0035082Z 
+2026-12-04T09:04:19.0035621Z   git switch -
+2026-12-04T09:04:19.0036238Z 
+2026-12-04T09:04:19.0037363Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T09:04:19.0039161Z 
+2026-12-04T09:04:19.0040447Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-04T09:04:19.0044987Z ##[endgroup]
+2026-12-04T09:04:19.0070797Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T09:04:19.0097589Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T09:04:19.0108304Z ##[group]Removing auth
+2026-12-04T09:04:19.0112681Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:04:19.0142171Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:04:19.0333394Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:04:19.0353337Z http.https://github.com/.extraheader
+2026-12-04T09:04:19.0359341Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T09:04:19.0392790Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:04:19.0580369Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:04:19.0608519Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:04:19.0794782Z ##[endgroup]
+2026-12-04T09:04:19.1088106Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T09:04:19.1089561Z with:
+2026-12-04T09:04:19.1090501Z   repository: lefttosolve2/open-math-agents
+2026-12-04T09:04:19.1091789Z   ref: 1a7b35a0e59dee0180f66894ad88426baf98619e
+2026-12-04T09:04:19.1092949Z   path: upstream
+2026-12-04T09:04:19.1094089Z   persist-credentials: false
+2026-12-04T09:04:19.1095212Z   sparse-checkout-cone-mode: false
+2026-12-04T09:04:19.1098710Z   sparse-checkout: /reductions/Erdos128.erdos_128.R2.lean
+/reductions/Erdos128.erdos_128.R2.H2.R2.lean
+/reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+/reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.lean
+/reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.lean
+
+2026-12-04T09:04:19.1109146Z   token: ***
+2026-12-04T09:04:19.1110023Z   ssh-strict: true
+2026-12-04T09:04:19.1110953Z   ssh-user: git
+2026-12-04T09:04:19.1111833Z   clean: true
+2026-12-04T09:04:19.1112689Z   fetch-depth: 1
+2026-12-04T09:04:19.1113711Z   fetch-tags: false
+2026-12-04T09:04:19.1114864Z   show-progress: true
+2026-12-04T09:04:19.1115879Z   lfs: false
+2026-12-04T09:04:19.1116728Z   submodules: false
+2026-12-04T09:04:19.1117680Z   set-safe-directory: true
+2026-12-04T09:04:19.1118731Z   allow-unsafe-pr-checkout: false
+2026-12-04T09:04:19.1119833Z ##[endgroup]
+2026-12-04T09:04:19.1973010Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-04T09:04:19.1977620Z ##[group]Getting Git version info
+2026-12-04T09:04:19.1979371Z Working directory is '/home/runner/work/math-work/math-work/upstream'
+2026-12-04T09:04:19.2006478Z [command]/usr/bin/git version
+2026-12-04T09:04:19.2041123Z git version 2.56.1
+2026-12-04T09:04:19.2058726Z ##[endgroup]
+2026-12-04T09:04:19.2070954Z Temporarily overriding HOME='/home/runner/work/_temp/7900771c-ccd8-44e1-89ba-0bfc67e110ee' before making global git config changes
+2026-12-04T09:04:19.2074562Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:04:19.2077451Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/upstream
+2026-12-04T09:04:19.2107663Z ##[group]Initializing the repository
+2026-12-04T09:04:19.2112056Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/upstream
+2026-12-04T09:04:19.2150695Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T09:04:19.2153508Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T09:04:19.2156279Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T09:04:19.2158086Z hint: call:
+2026-12-04T09:04:19.2159315Z hint:
+2026-12-04T09:04:19.2160985Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T09:04:19.2162538Z hint:
+2026-12-04T09:04:19.2164415Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T09:04:19.2167056Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T09:04:19.2168913Z hint:
+2026-12-04T09:04:19.2170252Z hint: 	git branch -m <name>
+2026-12-04T09:04:19.2171588Z hint:
+2026-12-04T09:04:19.2173351Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T09:04:19.2176212Z Initialized empty Git repository in /home/runner/work/math-work/math-work/upstream/.git/
+2026-12-04T09:04:19.2180929Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-04T09:04:19.2197990Z ##[endgroup]
+2026-12-04T09:04:19.2199544Z ##[group]Disabling automatic garbage collection
+2026-12-04T09:04:19.2201304Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T09:04:19.2231988Z ##[endgroup]
+2026-12-04T09:04:19.2233446Z ##[group]Setting up auth
+2026-12-04T09:04:19.2239157Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:04:19.2269107Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:04:19.2462970Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:04:19.2496411Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:04:19.2690489Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:04:19.2721679Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:04:19.2923088Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T09:04:19.2976874Z ##[endgroup]
+2026-12-04T09:04:19.2979690Z ##[group]Fetching the repository
+2026-12-04T09:04:19.2984890Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 1a7b35a0e59dee0180f66894ad88426baf98619e
+2026-12-04T09:04:34.1779600Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-04T09:04:34.1780868Z  * branch            1a7b35a0e59dee0180f66894ad88426baf98619e -> FETCH_HEAD
+2026-12-04T09:04:34.1783270Z ##[endgroup]
+2026-12-04T09:04:34.1784090Z ##[group]Determining the checkout info
+2026-12-04T09:04:34.1786788Z ##[endgroup]
+2026-12-04T09:04:34.1787568Z ##[group]Setting up sparse checkout
+2026-12-04T09:04:34.1793377Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-04T09:04:34.1827763Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-04T09:04:34.1850437Z .git/info/sparse-checkout
+2026-12-04T09:04:34.1857101Z ##[endgroup]
+2026-12-04T09:04:34.1857959Z ##[group]Checking out the ref
+2026-12-04T09:04:34.1862052Z [command]/usr/bin/git checkout --progress --force 1a7b35a0e59dee0180f66894ad88426baf98619e
+2026-12-04T09:04:56.5943205Z Updating files:  20% (1/5)
+2026-12-04T09:04:56.5945297Z Updating files:  40% (2/5)
+2026-12-04T09:04:56.5949236Z Updating files:  60% (3/5)
+2026-12-04T09:04:56.5970558Z Updating files:  80% (4/5)
+2026-12-04T09:04:56.5973109Z Updating files: 100% (5/5)
+2026-12-04T09:04:56.5973573Z Updating files: 100% (5/5), done.
+2026-12-04T09:04:56.6605496Z Note: switching to '1a7b35a0e59dee0180f66894ad88426baf98619e'.
+2026-12-04T09:04:56.6605999Z 
+2026-12-04T09:04:56.6606463Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T09:04:56.6607029Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T09:04:56.6607548Z state without impacting any branches by switching back to a branch.
+2026-12-04T09:04:56.6607889Z 
+2026-12-04T09:04:56.6608179Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T09:04:56.6608703Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T09:04:56.6608995Z 
+2026-12-04T09:04:56.6609123Z   git switch -c <new-branch-name>
+2026-12-04T09:04:56.6609404Z 
+2026-12-04T09:04:56.6609611Z Or undo this operation with:
+2026-12-04T09:04:56.6609798Z 
+2026-12-04T09:04:56.6609955Z   git switch -
+2026-12-04T09:04:56.6610092Z 
+2026-12-04T09:04:56.6610383Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T09:04:56.6610714Z 
+2026-12-04T09:04:56.6610989Z HEAD is now at 1a7b35a [site] 2 files (claim c20261204073053167117039)
+2026-12-04T09:04:56.6619662Z ##[endgroup]
+2026-12-04T09:04:56.6657700Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T09:04:56.6680675Z 1a7b35a0e59dee0180f66894ad88426baf98619e
+2026-12-04T09:04:56.6694753Z ##[group]Removing auth
+2026-12-04T09:04:56.6696630Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:04:56.6720729Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:04:56.7005143Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:04:56.7024807Z http.https://github.com/.extraheader
+2026-12-04T09:04:56.7031267Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T09:04:56.7061275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:04:56.7342707Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:04:56.7371906Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:04:56.7646364Z ##[endgroup]
+2026-12-04T09:04:56.7770398Z ##[group]Run set -euo pipefail
+2026-12-04T09:04:56.7770963Z [36;1mset -euo pipefail[0m
+2026-12-04T09:04:56.7771676Z [36;1minstaller="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w17/runs/w17-20261204t0606z/verification/elan-init.sh"[0m
+2026-12-04T09:04:56.7772519Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check[0m
+2026-12-04T09:04:56.7773182Z [36;1msh "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-04T09:04:56.7773723Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-04T09:04:56.7774453Z [36;1m"$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1[0m
+2026-12-04T09:04:56.7808069Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T09:04:56.7808610Z ##[endgroup]
+2026-12-04T09:04:56.7904928Z /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w17/runs/w17-20261204t0606z/verification/elan-init.sh: OK
+2026-12-04T09:04:56.7981866Z info: downloading installer
+2026-12-04T09:04:57.5367171Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-04T09:05:02.9596188Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-04T09:05:09.7903042Z 
+2026-12-04T09:05:09.8284766Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T09:05:09.8285693Z 
+2026-12-04T09:05:09.8370684Z ##[group]Run python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w17/runs/w17-20261204t0606z/verification/check_upstream_bridge.py"
+2026-12-04T09:05:09.8371677Z [36;1mpython3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w17/runs/w17-20261204t0606z/verification/check_upstream_bridge.py"[0m
+2026-12-04T09:05:09.8402356Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T09:05:09.8402780Z ##[endgroup]
+2026-12-04T09:15:21.3380871Z W17_BRIDGE_COMMAND={"argv": ["lake", "env", "lean", "/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "stdout": "/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:56:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:141:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:259:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:315:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:318:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:323:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:326:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:356:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:442:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:446:81: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:1150:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:1154:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2515:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2519:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2572:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2621:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2709:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2719:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2729:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2739:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2894:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:2990:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3000:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3220:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3226:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3228:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3234:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3238:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3253:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3259:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3261:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3267:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3271:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3331:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3342:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3349:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3356:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3370:75: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3373:75: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3376:75: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3512:213: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3512:213: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3521:213: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3521:213: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3904:34: warning: This simp argument is unused:\n  hvS\n\nHint: Omit it from the simp argument list.\n  [apply] simp [s, hr, hx, hxS]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:3906:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:4353:0: warning: automatically included section variable(s) unused in theorem `MathFleetC5Incidence.pattern_mem`:\n  [Fintype W]\n  [DecidableEq W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype W] [DecidableEq W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:4357:0: warning: automatically included section variable(s) unused in theorem `MathFleetC5Incidence.twin_mem`:\n  [DecidableEq W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:4361:0: warning: automatically included section variable(s) unused in theorem `MathFleetC5Incidence.bad_mem`:\n  [DecidableEq W]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq W] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:4745:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:4803:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:4943:5: warning: Variable name `he` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _he\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:5001:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:5032:5: warning: Variable name `he` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _he\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:5087:18: warning: Variable name `htau` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _htau\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:5265:10: warning: This simp argument is unused:\n  G.loopless.irrefl\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:5328:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean:5491:8: warning: This simp argument is unused:\n  MathFleetVegaStructure.mass\n\nHint: Omit it from the simp argument list.\n  [apply] simp [MathFleetVegaCap.choose, MathFleetVegaCap.fill, MathFleetVegaStructure.choose, hz]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW17_IMPORT_BRIDGE_d06ce78c891311c71e6deeeeb15d6b86\n'MathFleetCanonicalVega.upstream_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]\n", "stderr": ""}
+2026-12-04T09:15:21.3437567Z W17_BRIDGE_RECEIPT={"official_target_accepted": false, "target_verified": false, "scope": "Actual canonical import; conditional result only", "worker": "f275ffbdca643b41a0f504886e0bb06e2e6aec21", "upstream": "1a7b35a0e59dee0180f66894ad88426baf98619e", "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "source_chain": [{"path": "reductions/Erdos128.erdos_128.R2.lean", "blob": "8cef00d238dafc476e6d451a3b4e9a72dc8e6344"}, {"path": "reductions/Erdos128.erdos_128.R2.H2.R2.lean", "blob": "0ee3d707e4c2a7ee8e78439c15d9b2b0d997bc13"}, {"path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean", "blob": "c5c9fd124572d254e51a44405c02ad61b0c47f03"}, {"path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.lean", "blob": "4c5c8c5c994e1c1a767c8e012a70e73ef8773292"}, {"path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.lean", "blob": "31dd4132eb96201fd2c806d3fb891a0e2784cc86"}], "commands": [{"argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/math-work/math-work/evidence", "exit_code": 0, "stdout_bytes": 41, "stderr_bytes": 0}, {"argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "stdout_bytes": 41, "stderr_bytes": 0}, {"argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/math-work/math-work/upstream", "exit_code": 0, "stdout_bytes": 41, "stderr_bytes": 0}, {"argv": ["lean", "--version"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "stdout_bytes": 106, "stderr_bytes": 0}, {"argv": ["lake", "exe", "cache", "get"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "stdout_bytes": 279, "stderr_bytes": 8672}, {"argv": ["git", "rev-parse", "HEAD:reductions/Erdos128.erdos_128.R2.lean"], "cwd": "/home/runner/work/math-work/math-work/upstream", "exit_code": 0, "stdout_bytes": 41, "stderr_bytes": 0}, {"argv": ["git", "rev-parse", "HEAD:reductions/Erdos128.erdos_128.R2.H2.R2.lean"], "cwd": "/home/runner/work/math-work/math-work/upstream", "exit_code": 0, "stdout_bytes": 41, "stderr_bytes": 0}, {"argv": ["git", "rev-parse", "HEAD:reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean"], "cwd": "/home/runner/work/math-work/math-work/upstream", "exit_code": 0, "stdout_bytes": 41, "stderr_bytes": 0}, {"argv": ["git", "rev-parse", "HEAD:reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.lean"], "cwd": "/home/runner/work/math-work/math-work/upstream", "exit_code": 0, "stdout_bytes": 41, "stderr_bytes": 0}, {"argv": ["git", "rev-parse", "HEAD:reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.lean"], "cwd": "/home/runner/work/math-work/math-work/upstream", "exit_code": 0, "stdout_bytes": 41, "stderr_bytes": 0}, {"argv": ["lake", "build", "OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "stdout_bytes": 181852, "stderr_bytes": 0}, {"argv": ["lake", "env", "lean", "/home/runner/work/math-work/math-work/formal/WorkerCanonicalConditional.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "stdout_bytes": 15874, "stderr_bytes": 0}], "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474", "worker_source_sha256": "23dcf0973ea2ca8a24a2c72b840e3e271498dd1fa46066428a15206c7c527298", "axioms": ["propext", "Classical.choice", "Quot.sound"], "conditional_checked": true}
+2026-12-04T09:15:21.3598906Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T09:15:21.3599386Z with:
+2026-12-04T09:15:21.3599826Z   name: w17-conditional-bridge-f275ffbdca643b41a0f504886e0bb06e2e6aec21-1
+2026-12-04T09:15:21.3600282Z   path: receipt/
+2026-12-04T09:15:21.3600620Z   if-no-files-found: error
+2026-12-04T09:15:21.3600934Z   retention-days: 30
+2026-12-04T09:15:21.3601389Z   compression-level: 6
+2026-12-04T09:15:21.3601701Z   overwrite: false
+2026-12-04T09:15:21.3602006Z   include-hidden-files: false
+2026-12-04T09:15:21.3602378Z ##[endgroup]
+2026-12-04T09:15:21.5599319Z (node:6260) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T09:15:21.5601057Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T09:15:21.5717119Z With the provided path, there will be 14 files uploaded
+2026-12-04T09:15:21.5718090Z Artifact name is valid!
+2026-12-04T09:15:21.5720310Z Root directory input is valid!
+2026-12-04T09:15:21.8254568Z Beginning upload of artifact content to blob storage
+2026-12-04T09:15:21.8760912Z (node:6260) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T09:15:21.9727666Z Uploaded bytes 50637
+2026-12-04T09:15:22.0089011Z Finished uploading artifact content to blob storage!
+2026-12-04T09:15:22.0090069Z SHA256 digest of uploaded artifact zip is 8d1419db334cfe9272b6eae0931b30dd1c21a5a9fec6e93b385e93af93a75a0e
+2026-12-04T09:15:22.0091124Z Finalizing artifact upload
+2026-12-04T09:15:22.3561393Z Artifact w17-conditional-bridge-f275ffbdca643b41a0f504886e0bb06e2e6aec21-1.zip successfully finalized. Artifact ID 15824623576
+2026-12-04T09:15:22.3563173Z Artifact w17-conditional-bridge-f275ffbdca643b41a0f504886e0bb06e2e6aec21-1 has been successfully uploaded! Final size is 50637 bytes. Artifact ID is 15824623576
+2026-12-04T09:15:22.3573031Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47303076438/artifacts/15824623576
+2026-12-04T09:15:22.3794605Z Post job cleanup.
+2026-12-04T09:15:22.4687080Z [command]/usr/bin/git version
+2026-12-04T09:15:22.4723187Z git version 2.56.1
+2026-12-04T09:15:22.4760424Z Temporarily overriding HOME='/home/runner/work/_temp/81c4e2f6-a6f4-4b4d-9b3b-d3ef5b7e57bb' before making global git config changes
+2026-12-04T09:15:22.4762178Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:15:22.4765544Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/upstream
+2026-12-04T09:15:22.4807618Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:15:22.4840005Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:15:22.5496294Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:15:22.5530429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:15:22.5842338Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:15:22.5882888Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:15:22.6398195Z Post job cleanup.
+2026-12-04T09:15:22.7296930Z [command]/usr/bin/git version
+2026-12-04T09:15:22.7332845Z git version 2.56.1
+2026-12-04T09:15:22.7365073Z Temporarily overriding HOME='/home/runner/work/_temp/d86c0b58-ea08-4235-8001-d1ad29184ae0' before making global git config changes
+2026-12-04T09:15:22.7366041Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:15:22.7370296Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T09:15:22.7412131Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:15:22.7443689Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:15:22.7659738Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:15:22.7688840Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:15:22.7880773Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:15:22.7910523Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:15:22.8257055Z Post job cleanup.
+2026-12-04T09:15:22.9119648Z [command]/usr/bin/git version
+2026-12-04T09:15:22.9156159Z git version 2.56.1
+2026-12-04T09:15:22.9190925Z Temporarily overriding HOME='/home/runner/work/_temp/3dadc9a0-e294-497f-b77a-56e3964c968e' before making global git config changes
+2026-12-04T09:15:22.9192928Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:15:22.9197338Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T09:15:22.9240893Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:15:22.9276215Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:15:22.9490225Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:15:22.9522207Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:15:22.9719174Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:15:22.9750626Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:15:23.0087732Z Cleaning up orphan processes
+2026-12-04T09:15:23.0605925Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T09:14:28Z",
+  "updated_at": "2026-12-04T09:15:50Z",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "REMAINING_WEIGHT_REGION",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -122,6 +122,13 @@
         }
       },
       "action": "All three remain open. No failing proof check, requested changes, or upstream acceptance. Existing verification/dispatch comments preserved; no duplicate comments, submissions, or merges."
+    },
+    "last_target_probe": {
+      "at": "2026-12-04T09:13Z",
+      "upstream_main": "e93d7e463cabbbcba85100c84e9da862436a019c",
+      "exact_pr_search_matches": 0,
+      "latest_exact_path_probe": "429 rate limit; no absence inferred from this response",
+      "last_conclusive_path_probe": "404 at 1a7b35a0e59dee0180f66894ad88426baf98619e"
     }
   },
   "verification_environment": {
@@ -129,7 +136,7 @@
     "lean": "leanprover/lean4:v4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "local_status": "BLOCKED_ENOSPC",
-    "details": "Five pinned scopes accepted 289 distinct declarations. ThreeMaskLift proves the exact normalized 16-coordinate mixed box by a 136-coefficient identity, including mask feasibility and graph identities. The full H1 target retains its remaining placeholder.",
+    "details": "Five pinned scopes accepted 289 distinct declarations. ThreeMaskLift proves the exact normalized 16-coordinate mixed box by a 136-coefficient identity, including mask feasibility and graph identities. The full H1 target retains its remaining placeholder. The actual upstream import bridge also passed at the pinned canonical main commit in run 47303076438; that bridge is conditional only.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
   "next_action": "Prove the remaining mixed-weight implication. Preserve evidence separately from the official upstream check; do not publish this incomplete worker proof.",
@@ -1791,5 +1798,36 @@
     "target_verified": false,
     "run_id": 47304145345,
     "job_id": 144942763722
+  },
+  "actual_import_conditional_verification": {
+    "run_id": 47303076438,
+    "job_id": 144939195758,
+    "worker_commit": "f275ffbdca643b41a0f504886e0bb06e2e6aec21",
+    "upstream_commit": "1a7b35a0e59dee0180f66894ad88426baf98619e",
+    "canonical_file_blobs": [
+      {
+        "path": "reductions/Erdos128.erdos_128.R2.lean",
+        "blob": "8cef00d238dafc476e6d451a3b4e9a72dc8e6344"
+      },
+      {
+        "path": "reductions/Erdos128.erdos_128.R2.H2.R2.lean",
+        "blob": "0ee3d707e4c2a7ee8e78439c15d9b2b0d997bc13"
+      },
+      {
+        "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean",
+        "blob": "c5c9fd124572d254e51a44405c02ad61b0c47f03"
+      },
+      {
+        "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.lean",
+        "blob": "4c5c8c5c994e1c1a767c8e012a70e73ef8773292"
+      },
+      {
+        "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.lean",
+        "blob": "31dd4132eb96201fd2c806d3fb891a0e2784cc86"
+      }
+    ],
+    "signature": "MathFleetCanonicalVega.Residual → _root_.OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H1",
+    "conditional_checked": true,
+    "target_verified": false
   }
 }
