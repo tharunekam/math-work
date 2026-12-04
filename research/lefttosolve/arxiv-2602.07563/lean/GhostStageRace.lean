@@ -50,7 +50,7 @@ theorem succ {m c j : ℕ} (hm : j+1 ≤ m) (hc : j ≤ c) (b : Fin (c+1)) (z : 
   have g0 : (∫ v,incLevel F H z d v ∂μ)=(h/(r+h)) • ∫ v,mixture F H z d v ∂μ := by
     simpa only [Fintype.card_fin] using gr d
   have g1 : (∫ v,incLevel F H z (d+1) v ∂μ)=(h/(s+h)) • ∫ v,mixture F H z (d+1) v ∂μ := by
-    simpa only [Fintype.card_fin,Nat.add_assoc] using gr (d+1)
+    simpa only [s, Fintype.card_fin, Nat.add_assoc] using gr (d+1)
   have sz : 0 < s := by change 0 < ((m-j+d+1:ℕ):ℝ); positivity
   have eq := integrated j b z d h hh hF hH hi
   change (∫ v,price H z (d+1) v ∂μ)=_ at eq
