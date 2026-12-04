@@ -87,3 +87,8 @@ theorem successor_alternatives [IsDomain R] (a b : ℕ)
   · exact Or.inr (sub_eq_zero.mp h)
 
 end A154258.Lifting
+
+#print axioms A154258.Lifting.catalan
+#print axioms A154258.Lifting.three_way_escape
+#print axioms A154258.Lifting.lift_preserving
+#print axioms A154258.Lifting.successor_alternatives

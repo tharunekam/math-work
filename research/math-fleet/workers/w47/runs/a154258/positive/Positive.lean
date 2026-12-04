@@ -49,12 +49,15 @@ private lemma fibStep_pow (M n : ℕ) :
   | zero => simp
   | succ n ih =>
     rw [pow_succ', Equiv.Perm.mul_apply, ih]
-    simp [fibStep, Nat.fib_add_two, add_comm]
+    change ((Nat.fib (n + 1) : ZMod M),
+      (Nat.fib n : ZMod M) + (Nat.fib (n + 1) : ZMod M)) = _
+    simp only [Nat.succ_eq_add_one, show n + 1 + 1 = n + 2 by omega,
+      Nat.fib_add_two, Nat.cast_add]
 
 /-- An explicit common period, the order of the Fibonacci update on pairs modulo M. -/
 theorem fib_period_multiple (M : ℕ) (hM : M ≠ 0) :
     ∃ d > 0, ∀ i k : ℕ, Nat.fib (i + d * k) ≡ Nat.fib i [MOD M] := by
-  letI : NeZero M := ⟨hM⟩
+  haveI : NeZero M := ⟨hM⟩
   refine ⟨orderOf (fibStep M), orderOf_pos _, ?_⟩
   intro i k
   apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
@@ -117,8 +120,8 @@ theorem infinite_prime_power (q k r : ℕ) (hq : q.Prime) :
     apply infinite_of_coprime_shift (M := M) (s := 2) (t := 2) (a := a + 1)
       hM.ne' ((hq.coprime_iff_not_dvd.mpr hqa').symm.pow_right k)
       (by decide) (by decide) (by decide)
-    change _ ≡ _ [MOD M]
-    convert hr using 1 <;> omega
+    change a + 1 + 1 + 1 ≡ r [MOD M]
+    simpa only [Nat.add_assoc] using hr
   · apply infinite_of_coprime_shift (M := M) (s := 3) (t := 2) (a := a)
       hM.ne' ((hq.coprime_iff_not_dvd.mpr hqa).symm.pow_right k)
       (by decide) (by decide) (by decide)

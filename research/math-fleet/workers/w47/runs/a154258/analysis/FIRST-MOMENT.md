@@ -1,6 +1,6 @@
 # A first-moment formula in every fixed arithmetic progression
 
-Let R(n) count ordered triples of indices and odd primes in the exact A154258 statement. Write φ=(1+√5)/2 for the golden ratio and ϕ(q) for Euler's totient. Fix q≥1, a residue r modulo q, and a positive period T of the Fibonacci pair modulo 2q. Such a period exists because (a,b)↦(b,a+b) is invertible on the finite set of residue pairs. Take C(q,r) to be the number of ordered pairs (i,j) modulo T for which at least one of F_i,F_j is odd and gcd(r−F_i−F_j²,q)=1. All index restrictions in the original problem begin at 2. A choice of starting indices in a complete periodic block gives the same C.
+Let R(n) count ordered triples of indices and odd primes in the exact A154258 statement. Write φ=(1+√5)/2 for the golden ratio and ϕ(q) for Euler's totient. Fix q≥1, a residue r modulo q, and a positive period T of the Fibonacci pair modulo lcm(2,q). Such a period exists because (a,b)↦(b,a+b) is invertible on the finite set of residue pairs. Take C(q,r) to be the number of ordered pairs (i,j) modulo T for which at least one of F_i,F_j is odd and gcd(r−F_i−F_j²,q)=1. All index restrictions in the original problem begin at 2. A choice of starting indices in a complete periodic block gives the same C.
 
 The following is a mathematical derivation. It has no Lean receipt.
 

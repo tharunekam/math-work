@@ -21,7 +21,7 @@ private theorem invariant {R : Type*} [CommRing R] (k : ℕ) :
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [show k+1+1 = k+2 by omega, Nat.fib_add_two, Nat.cast_add, pow_succ, ← ih]
+    rw [show k+1+1 = k+2 by omega, Nat.fib_add_two, Nat.cast_add, pow_succ (-1 : R) k, ← ih]
     ring
 
 /-- Translation by k on Fibonacci values reduces to scalar multiplication mod F_k. -/
@@ -45,7 +45,8 @@ theorem short_period (k i : ℕ) :
       _ = ((Nat.fib (k+1) : ZMod (Nat.fib k))^2)^2 := by ring
       _ = ((-1 : ZMod (Nat.fib k))^2)^k := by rw [h, ← pow_mul, ← pow_mul, Nat.mul_comm k 2]
       _ = 1 := by simp
-  rw [show 4*k+i = k+(k+(k+(k+i))) by omega, shift, shift, shift, shift]
+  rw [show 4*k+i = k+(k+(k+(k+i))) by omega, shift k (k+(k+(k+i))),
+    shift k (k+(k+i)), shift k (k+i), shift k i]
   linear_combination (Nat.fib i : ZMod (Nat.fib k)) * h4
 
 #print axioms short_period
@@ -68,7 +69,7 @@ theorem periodic_hole (r M k : ℕ) (hM : 0 < M) (P : Finset ℕ)
   classical
   let F := Nat.fib k
   have hF : 0 < F := by dsimp [F]; omega
-  letI : NeZero F := ⟨hF.ne'⟩
+  let : NeZero F := ⟨hF.ne'⟩
   let U := P.card*(4*k)^2
   let sums : Finset (ZMod F) := (P ×ˢ (Finset.range (4*k) ×ˢ Finset.range (4*k))).image
       (fun u => ((u.1 + Nat.fib u.2.1 + Nat.fib u.2.2 ^ 2 : ℕ) : ZMod F))
@@ -80,8 +81,9 @@ theorem periodic_hole (r M k : ℕ) (hM : 0 < M) (P : Finset ℕ)
     have hb' : b ≤ U := Nat.lt_succ_iff.mp (Finset.mem_range.mp hb)
     have haF : r + M*a < F := lt_of_le_of_lt (by gcongr) hsize
     have hbF : r + M*b < F := lt_of_le_of_lt (by gcongr) hsize
-    have hval := congrArg ZMod.val hab
-    simpa [f, ZMod.val_natCast, Nat.mod_eq_of_lt haF, Nat.mod_eq_of_lt hbF, hM.ne'] using hval
+    have heq := (ZMod.natCast_eq_natCast_iff' (r + M*a) (r + M*b) F).mp hab
+    rw [Nat.mod_eq_of_lt haF, Nat.mod_eq_of_lt hbF] at heq
+    exact Nat.eq_of_mul_eq_mul_left hM (Nat.add_left_cancel heq)
   have hlt : sums.card < ((Finset.range (U+1)).image f).card := by
     rw [Finset.card_image_of_injOn hinj, Finset.card_range]
     omega
@@ -144,6 +146,22 @@ theorem subprogression_avoids (r M : ℕ) (hM : 0 < M) (P : Finset ℕ) :
   have hF : 0 < Nat.fib k := by omega
   exact ⟨b, M*Nat.fib k, Nat.mul_pos hM hF, dvd_mul_right _ _, hb, ha⟩
 
+/-- If the prime term is locally forced into a finite set, an entire
+subprogression has no witness to the registered representation statement. -/
+theorem subprogression_of_local_cover {r M : ℕ} (hM : 0 < M) (P : Finset ℕ)
+    (hc : ∀ n p s t : ℕ, n ≡ r [MOD M] → p.Prime → Odd p → 1 < s → 1 < t →
+      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) → p + Nat.fib s + Nat.fib t^2 = n → p ∈ P) :
+    ∃ b d : ℕ, 0 < d ∧ M ∣ d ∧ b ≡ r [MOD M] ∧ ∀ j : ℕ,
+      ¬ ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧
+        (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p + Nat.fib s + Nat.fib t^2 = b+d*j := by
+  obtain ⟨b,d,hd,hMd,hb,havoid⟩ := subprogression_avoids r M hM P
+  refine ⟨b,d,hd,hMd,hb,?_⟩
+  rintro j ⟨p,s,t,hp,ho,hs,ht,hpar,he⟩
+  have hz : d*j ≡ 0 [MOD M] := Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_left hMd _)
+  have hclass : b+d*j ≡ r [MOD M] := by simpa using hb.add hz
+  exact havoid j p (hc _ _ _ _ hclass hp ho hs ht hpar he) s t he.symm
+
+#print axioms subprogression_of_local_cover
 #print axioms subprogression_avoids
 
 end A154258.Period
