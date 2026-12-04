@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "status": "FAILED_RESEARCH_CHECK_NO_NEW_HELPERS_CREDITED",
+  "run_id": 47412904544,
+  "job_id": 145320886907,
+  "github_sha": "783fc101d79fc7deae10d5f7efc32838ea888d93",
+  "source_sha256": "9d6853748741ea844dcdbe1e91332777abce6ad09344840e3f1e4993e3c0cd66",
+  "zip_sha256": "95da21d1c3f004e4f18708f872480fe19a75e63b51ae24d32be595eb4fbd6e69",
+  "zip_bytes": 52552,
+  "manifest_entries_verified": 36,
+  "compiler_exit_code": 1,
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "elapsed_seconds": 29.028,
+  "timed_out": false,
+  "errors": [
+    {
+      "caption": "",
+      "data": "Type mismatch\n  RingHom.FiniteType.of_comp_finiteType ?m.144\nhas type\n  RingHom.FiniteType ?m.143\nbut is expected to have type\n  f.FiniteType",
+      "endPos": {
+        "column": 42,
+        "line": 1812
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 1811
+      },
+      "severity": "error"
+    }
+  ],
+  "warnings": [],
+  "source_excerpts": [
+    {
+      "line": 1811,
+      "source": "1806:   have hcomp : RingHom.FiniteType (A := ℤ) (B := T)\n1807:       (f.comp (algebraMap ℤ D)) := by\n1808:     rw [show f.comp (algebraMap ℤ D) = algebraMap ℤ T from Subsingleton.elim _ _]\n1809:     exact RingHom.finiteType_algebraMap.mpr inferInstance\n1810:   have hft : RingHom.FiniteType (A := D) (B := T) f :=\n1811:     RingHom.FiniteType.of_comp_finiteType\n1812:       (f := algebraMap ℤ D) (g := f) hcomp\n1813:   exact ⟨z, hz, n, f, hf, hfi.to_finite hft⟩\n1814: \n1815: end ProfiniteDomain.Components\n1816: "
+    }
+  ],
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--pids-limit",
+    "512",
+    "--memory",
+    "6g",
+    "--user",
+    "1001:1001",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+    "-v",
+    "/usr:/usr:ro",
+    "-v",
+    "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+    "-v",
+    "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+    "-v",
+    "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+    "-v",
+    "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/verification-integer-components:/probe:ro",
+    "-v",
+    "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+    "-e",
+    "LANG=C.UTF-8",
+    "-e",
+    "HOME=/tmp",
+    "-e",
+    "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+    "-w",
+    "/home/runner/work/math-work/math-work/formal",
+    "w29-lean-probe-rootfs:local",
+    "lake",
+    "env",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "lean",
+    "-j1",
+    "--json",
+    "/probe/probe.lean"
+  ]
+}

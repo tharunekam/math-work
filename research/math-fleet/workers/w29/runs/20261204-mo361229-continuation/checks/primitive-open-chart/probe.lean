@@ -444,6 +444,7 @@ theorem exists_common_principal_open_of_hypersurface_model {k K : Type u}
   haveI : IsScalarTower B T K :=
     IsScalarTower.of_algebraMap_eq fun b => (hcomm b).symm
   haveI : Algebra.FiniteType k Q := inferInstance
+  haveI : Algebra.FinitePresentation Q T := IsLocalization.Away.finitePresentation γ
   haveI : Algebra.FiniteType Q T := inferInstance
   haveI : Algebra.FiniteType k T :=
     Algebra.FiniteType.trans (R := k) (S := Q) (A := T) inferInstance inferInstance
@@ -454,7 +455,7 @@ theorem exists_common_principal_open_of_hypersurface_model {k K : Type u}
   let U := Localization.Away (algebraMap B T a)
   letI : IsLocalization.Away a U := hU
   haveI : IsDomain U := IsLocalization.Away.isDomain U ha
-  haveI : Algebra.IsStandardOpenImmersion Q T := inferInstance
+  haveI : Algebra.IsStandardOpenImmersion Q T := ⟨γ, inferInstance⟩
   haveI : Algebra.IsStandardOpenImmersion T U := inferInstance
   haveI : Algebra.IsStandardOpenImmersion Q U :=
     Algebra.IsStandardOpenImmersion.trans Q T U

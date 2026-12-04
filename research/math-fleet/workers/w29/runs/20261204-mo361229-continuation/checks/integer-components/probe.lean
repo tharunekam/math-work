@@ -1808,7 +1808,7 @@ theorem exists_integer_open_finite_normalization (A : Type) [CommRing A] [IsDoma
     rw [show f.comp (algebraMap ℤ D) = algebraMap ℤ T from Subsingleton.elim _ _]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
   have hft : RingHom.FiniteType (A := D) (B := T) f :=
-    RingHom.FiniteType.of_comp_finiteType
+    RingHom.FiniteType.of_comp_finiteType (A := ℤ) (B := D) (C := T)
       (f := algebraMap ℤ D) (g := f) hcomp
   exact ⟨z, hz, n, f, hf, hfi.to_finite hft⟩
 
