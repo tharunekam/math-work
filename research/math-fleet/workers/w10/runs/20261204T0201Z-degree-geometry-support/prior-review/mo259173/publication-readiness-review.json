@@ -1,0 +1,108 @@
+{
+  "as_of_utc": "2026-12-04",
+  "archive_commit": "2ba55674955b548022624f0a9acd43b1306b30af",
+  "archive_tree": "9c96a1eb943610c0d939b320178ec9a38e7f081a",
+  "comparison_checker": {
+    "upstream": "lefttosolve2/open-math-agents",
+    "commit": "c04f6402e34c2fb146693290aafd20c052075f3a",
+    "lint_git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "lint_sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f"
+  },
+  "checked_source_files": {
+    "standalone": {
+      "file": "FullClassification.lean",
+      "sha256": "fe1ebb8205b867a0827f99a4dbfb9e40d6ffe8641c2eb8e135b930db06f7e5a9",
+      "forbidden_pattern_matches": [
+        "attribute"
+      ],
+      "attributes": [],
+      "sorry_tokens": 0,
+      "set_option_occurrences": 0,
+      "first_import": "import Mathlib.Data.ZMod.Basic",
+      "remaining_imports_all_mathlib": true
+    },
+    "statement": {
+      "file": "submission/statements/mo-259173-ideal-degree.lean",
+      "sha256": "04133bb751b1062ca1de3224dd0716002b1b7355788d9aefcaa777662d432154",
+      "forbidden_pattern_matches": [],
+      "attributes": [],
+      "sorry_tokens": 1,
+      "set_option_occurrences": 0,
+      "first_import": "import Mathlib.Data.ZMod.Basic",
+      "remaining_imports_all_mathlib": true
+    },
+    "prospective_proof": {
+      "file": "submission/proofs/mo-259173-ideal-degree.lean",
+      "sha256": "ec1f830384f54a6246d5c65a48b2d3e0b1081ce72e9293707f5c6812ffb9275a",
+      "forbidden_pattern_matches": [],
+      "attributes": [],
+      "sorry_tokens": 0,
+      "set_option_occurrences": 0,
+      "first_import": "import OMAStatements.S_mo_259173_ideal_degree",
+      "remaining_imports_all_mathlib": true
+    }
+  },
+  "source_readiness_observations": [
+    "The standalone proof uses attribute [instance] Family.finiteIndex on line 342. The prospective version uses an explicit instance declaration on line 318.",
+    "The prospective proof uses the expected statement module first, followed only by Mathlib imports. Its one solution declaration at line 819 has the requested type_of% target and supplies MO259173.Positive.full_classification.",
+    "The statement defines all functions in each arity over ZMod m and all five degree/zero-set requirements. Its main states Classification, an iff for every m ≥ 2 between admissibility in every arity and m a prime power.",
+    "The archived replay appended a type check against the fully root-qualified statement main, checked proof warnings as errors, and reported only propext, Classical.choice, Quot.sound. Both local replays cover the full classification.",
+    "The only archived canonical preflight verdicts for this distinct identifier failed registry lookup before source checks. The existing polynomial-only registered problem is a separate target."
+  ],
+  "source_scan_scope": "Read-only application of the immutable canonical lint BANNED regex list and its comment removal function to the materialized bytes, plus inspection of imports, attributes, options, solution and statement type. This is a partial static source review. No canonical lint verdict, registration simulation, new Lean check, or official acceptance was produced.",
+  "existing_unmodified_canonical_preflight": {
+    "registry": "canonical upstream main, unmodified",
+    "commit": "46e89c03cf25294ccb9a8eb90516ec15dda055e9",
+    "lint_sha256": "5a5dc580e29a3cab0bca9094f77480545baa07dab2f3431c7a02370291b1814c",
+    "candidate_id": "mo-259173-ideal-degree",
+    "kernel": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "results": {
+      "statements/mo-259173-ideal-degree.lean": {
+        "returncode": 1,
+        "result": {
+          "file": "statements/mo-259173-ideal-degree.lean",
+          "type": "statement",
+          "problem": "mo-259173-ideal-degree",
+          "ok": false,
+          "errors": [
+            "mo-259173-ideal-degree is not a problem waiting for a statement"
+          ]
+        },
+        "sha256": "04133bb751b1062ca1de3224dd0716002b1b7355788d9aefcaa777662d432154"
+      },
+      "proofs/mo-259173-ideal-degree.lean": {
+        "returncode": 1,
+        "result": {
+          "file": "proofs/mo-259173-ideal-degree.lean",
+          "type": "step",
+          "problem": "mo-259173-ideal-degree",
+          "ok": false,
+          "errors": [
+            "unknown problem or step id mo-259173-ideal-degree"
+          ]
+        },
+        "sha256": "ec1f830384f54a6246d5c65a48b2d3e0b1081ce72e9293707f5c6812ffb9275a"
+      }
+    }
+  },
+  "existing_local_pair_kernel_replay": {
+    "command": "bash submission/replay.sh /path/to/formal-conjectures",
+    "exit_code": 0,
+    "proof": "submission/proofs/mo-259173-ideal-degree.lean",
+    "proof_sha256": "ec1f830384f54a6246d5c65a48b2d3e0b1081ce72e9293707f5c6812ffb9275a",
+    "statement": "submission/statements/mo-259173-ideal-degree.lean",
+    "statement_sha256": "04133bb751b1062ca1de3224dd0716002b1b7355788d9aefcaa777662d432154",
+    "warnings_as_errors_for_proof": true,
+    "expected_statement_placeholders": 1,
+    "script_sha256": "6ef81764ee4597c26804d73d8b7703c88045a450aad47483ba646cddfd5420e1",
+    "checked_declarations": [
+      "OMA.solution"
+    ]
+  },
+  "existing_local_pair_reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "publication_state": "Full prospective theorem is locally kernel-replayed in historical receipts. The available canonical preflight reports an unregistered identifier. This review establishes no full-classification official checker acceptance, canonical landing or publication."
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "standalone_checked",
+  "official_checked": false,
+  "verification_service": {
+    "url": "https://live.lean-lang.org/",
+    "profile": "mathlib-stable",
+    "lean": "4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "manifest_updated_at": "2026-12-04T01:18:39Z"
+  },
+  "source_path": "a214294/RetainedExtensionObstruction.lean",
+  "source_bytes": 6028,
+  "source_sha256": "901d511d5583192d8faa890c37994f34040147b1c047292bd50834b06f827c5a",
+  "source_readback_matches": true,
+  "errors_observed": 0,
+  "warnings_observed": 0,
+  "axioms_reported": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "A retained packing cannot fill all three isolated straight-edge holes at spacing two.",
+  "raw_diagnostics": "mathlib-stable.lean:1:0\nNo info found.\nAll Messages ( 4)\nmathlib-stable.lean:144:0\n\"4.36.0\"\nmathlib-stable.lean:145:0\nA214294.EdgeHoles.retained_extension_cannot_cover_three : ∀ (old : Set A214294.EdgeHoles.Cell)\n  (tiles : Set A214294.EdgeHoles.V) (h : ℤ),\n  tiles.PairwiseDisjoint A214294.EdgeHoles.V.cells →\n    (∀ p ∈ tiles, Disjoint p.cells old) →\n      A214294.EdgeHoles.neighborsOccupied old h →\n        A214294.EdgeHoles.neighborsOccupied old (h + 2) →\n          A214294.EdgeHoles.neighborsOccupied old (h + 4) →\n            ¬(A214294.EdgeHoles.coveredBy tiles (h, 0) ∧\n                A214294.EdgeHoles.coveredBy tiles (h + 2, 0) ∧ A214294.EdgeHoles.coveredBy tiles (h + 4, 0))\nmathlib-stable.lean:146:0\n'A214294.EdgeHoles.retained_extension_cannot_cover_three' depends on axioms: [propext, Classical.choice, Quot.sound]\nmathlib-stable.lean:147:0\n'A214294.EdgeHoles.forced_elbow' depends on axioms: [propext, Classical.choice, Quot.sound]\nRestart File",
+  "execution_note": "Actual editor execution and exact full-source readback. The UI reports diagnostics and axioms; no process exit code or OMA official-checker verdict is asserted.",
+  "public_capture_date_utc": "2026-12-04"
+}
