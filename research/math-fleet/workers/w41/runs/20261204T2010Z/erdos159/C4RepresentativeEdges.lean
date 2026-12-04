@@ -21,6 +21,14 @@ variable {V : Type u} (G : SimpleGraph V)
 abbrev representativeGraph (J : Finset V) (p : V → V) : SimpleGraph J :=
   G.comap (fun v : J => p (v : V))
 
+/-- Membership in the classical pair family, independent of supplied decision instances. -/
+@[simp] theorem mem_representativeEdgePairs {J A : Finset V} {p : V → V} :
+    A ∈ representativeEdgePairs G J p ↔
+      A ∈ J.powersetCard 2 ∧
+        ∃ u ∈ A, ∃ v ∈ A, u ≠ v ∧ G.Adj (p u) (p v) := by
+  classical
+  simp only [representativeEdgePairs, Finset.mem_filter]
+
 /-- The literal two-root subsets count actual unordered graph edges exactly. -/
 theorem representativeEdgePairs_card_eq [DecidableEq V] [DecidableRel G.Adj]
     (J : Finset V) (p : V → V) :
@@ -50,11 +58,10 @@ theorem representativeEdgePairs_card_eq [DecidableEq V] [DecidableRel G.Adj]
       have habroot : (a : V) ≠ (b : V) := by
         intro heq
         exact hadj.ne (congrArg p heq)
-      change (Sym2.map (fun v : J => (v : V)) s(a, b)).toFinset ∈
-        (J.powersetCard 2).filter
-          (fun A => ∃ u ∈ A, ∃ v ∈ A, u ≠ v ∧ G.Adj (p u) (p v))
-      rw [Sym2.map_mk, Sym2.toFinset_mk_eq]
-      apply Finset.mem_filter.mpr
+      have hrootPair : rootPair s(a, b) = ({(a : V), (b : V)} : Finset V) := by
+        simp only [rootPair, Sym2.map_mk, Sym2.toFinset_mk_eq]
+      rw [hrootPair]
+      apply (mem_representativeEdgePairs G).mpr
       constructor
       · apply Finset.mem_powersetCard.mpr
         constructor
@@ -62,7 +69,8 @@ theorem representativeEdgePairs_card_eq [DecidableEq V] [DecidableRel G.Adj]
         · simp [habroot]
       · exact ⟨(a : V), by simp, (b : V), by simp, habroot, hadj⟩
     · intro hA
-      obtain ⟨hApair, a, ha, b, hb, hab, hadj⟩ := Finset.mem_filter.mp hA
+      obtain ⟨hApair, a, ha, b, hb, hab, hadj⟩ :=
+        (mem_representativeEdgePairs G).mp hA
       obtain ⟨hAJ, hAcard⟩ := Finset.mem_powersetCard.mp hApair
       have hpairsub : ({a, b} : Finset V) ⊆ A := by simp [ha, hb]
       have hpaircard : ({a, b} : Finset V).card = 2 := by simp [hab]

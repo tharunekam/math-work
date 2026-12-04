@@ -4,6 +4,12 @@ import C4RepresentativeEdges
 
 open SimpleGraph Erdos159Research
 
+example {V : Type} (G : SimpleGraph V) {J A : Finset V} {p : V → V} :
+    A ∈ representativeEdgePairs G J p ↔
+      A ∈ J.powersetCard 2 ∧
+        ∃ u ∈ A, ∃ v ∈ A, u ≠ v ∧ G.Adj (p u) (p v) :=
+  mem_representativeEdgePairs G
+
 example {V : Type} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (J : Finset V) (p : V → V) :
     (representativeEdgePairs G J p).card = (representativeGraph G J p).edgeFinset.card :=
@@ -24,6 +30,7 @@ example {V : Type} [Fintype V] (G : SimpleGraph V)
     (Q.card - J.card) ^ 2 ≤ J.card ^ 3 :=
   private_charge_card_sq_bound G hC4 hI hJI p hp hQ hsupport
 
+#print axioms Erdos159Research.mem_representativeEdgePairs
 #print axioms Erdos159Research.representativeEdgePairs_card_eq
 #print axioms Erdos159Research.representativeGraph_commonNeighborUnique
 #print axioms Erdos159Research.representativeEdgePairs_card_sq_le
