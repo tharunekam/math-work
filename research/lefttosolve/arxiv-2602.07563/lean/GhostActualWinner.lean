@@ -43,7 +43,7 @@ theorem recordedCost (a : ℝ) (ha : 0 < a) (z : ℂ) :
         ∃ s, uniqueBest F (fun r c => (v c).2 r) (fun c => (v c).1) s ∧
           ∀ d, recorded F (fun r c => (v c).2 r) (fun c => (v c).1) z d =
             if (ghostColumns s).card = d then
-              Complex.exp (z*(sInf ((amount (fun r c => (v c).2 r) (fun c => (v c).1)) '' F):ℂ))
+              Complex.exp (z*Complex.ofReal (sInf ((amount (fun r c => (v c).2 r) (fun c => (v c).1)) '' F)))
             else 0 := by
   classical
   filter_upwards [simultaneous (R := R) (C := C) a ha] with v hv
