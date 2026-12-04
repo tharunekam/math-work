@@ -1,0 +1,130 @@
+{
+  "review_kind": "independent_optimized_H2_source_and_finite_domain_review",
+  "decision": "passed",
+  "reviewed_at": "2026-12-04T20:37:59Z",
+  "candidate": {
+    "repository_path": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.lean",
+    "sha256": "c52c314e84d8184e2d7982e3eed20b409975c3652c0ee536cd00cfc6064dc22b",
+    "git_blob": "52faab45e5c6a64ffd9ff79f2fbe994d0bb9977a",
+    "bytes": 426435
+  },
+  "compared_source": {
+    "sha256": "384fb48cb19932700fbc94b0a0820e20256df47235a2209847d87dc771441100",
+    "git_blob": "9567730851a3c119a54a3e244568965d63ce336e",
+    "bytes": 421019,
+    "prior_review_sha256": "eeab16ddbbf2a81abcb2c548175e004a94e9913140d45e185dacdb5e624e931b"
+  },
+  "exact_target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H2",
+  "unchanged_region": {
+    "method": "Replaced the decoder block, selector block, and four splitHint bodies with matching markers in both sources; compared all remaining bytes. Independently compared firstBit byte-for-byte inside the reset region.",
+    "sha256": "efe69da9e77e62c6b7f85c0a613abd2f0b19e4c9148ec5a079b75814e40eb095",
+    "permitted_declaration_changes": [
+      "Replace decode and findIndex with pointDecode and rowDecode; implement readPoint and readRow from these tables.",
+      "Reimplement selectRows with the same live bitmask and count bitplanes.",
+      "Rearrange splitHint in Heap9, Heap21, Heap45 and Heap46."
+    ],
+    "proof_contents": "Imports, namespace boundaries, four endpoint case statements and proofs, board/stride/progression definitions, Action.Sound, rawAction, raw_sound, checkWith_sound, per-heap nextAction_sound/check_sound, every terminal proof expression and the final OMA.solution theorem match the launch source.",
+    "unchanged_terminal_check_sound_count": {
+      "9": 148,
+      "21": 199,
+      "45": 198,
+      "46": 362
+    },
+    "unchanged_total_terminal_check_sound_calls": 907,
+    "unchanged_decide_plus_kernel_occurrences": 939,
+    "unchanged_local_options": {
+      "maxHeartbeats 0": 907,
+      "maxRecDepth 30000": 907
+    },
+    "added_axioms_or_admissions_or_native_shortcuts": false
+  },
+  "independent_domain_evidence": {
+    "hint_outputs": {
+      "9": {
+        "keys": 131072,
+        "equal_byte_array_sha256": "11bfb6ddf7ec0948a6ea35e3cdaf387e51969ec665bfc141d4f4c48ba55cc7d6",
+        "unbounded_tail": 0,
+        "max_bif_depth": 8
+      },
+      "21": {
+        "keys": 131072,
+        "equal_byte_array_sha256": "86f4b4d5ed1d1d05f18ff6a09fcc77577a2d19f5743efcc0dd84445fe0ce9c03",
+        "unbounded_tail": 0,
+        "max_bif_depth": 8
+      },
+      "45": {
+        "keys": 131072,
+        "equal_byte_array_sha256": "906b843234400b123157c2c5ea0e96d05e38b99c8588c469e483d7486fee059c",
+        "unbounded_tail": 0,
+        "max_bif_depth": 8
+      },
+      "46": {
+        "keys": 131072,
+        "equal_byte_array_sha256": "42b95df23081e0232e3cefb38863824421cef1c8fcb952ff9c5a1b2168e68fe6",
+        "unbounded_tail": 0,
+        "max_bif_depth": 8
+      }
+    },
+    "hint_method": "Parsed the two Lean encodings independently. Compared the 17-bit output arrays and partitioned all remaining natural inputs symbolically. Every unbounded interval in the emitted tree has literal zero.",
+    "selector": {
+      "supports_checked": 65536,
+      "tie_representatives_per_class": 3,
+      "proof_of_coverage": "At each live bit, four shifted count planes define one of 16 classes. All selection operations mask the same live bits by their class; zero tests depend only on whether a class is present. Equality for every class support extends to any placements and multiplicities of each class. The empty support returns zero.",
+      "result": "Every row in the least live class is retained; no other class is retained."
+    },
+    "decoders": {
+      "one_hot_point_positions": 218,
+      "valid_progression_rows": 1590,
+      "zero": {
+        "point": 0,
+        "row": [
+          0,
+          1
+        ]
+      },
+      "point": {
+        "bits": 8,
+        "modulus": 443
+      },
+      "row": {
+        "bits": 12,
+        "modulus": 6547
+      },
+      "source_coverage": "Reconstructed the live rail mask from all (a,d) with 1 ≤ d ≤ 15 and a+14d<218; it equals the emitted rails. All 15 bases match their bitwise progression formula. readRow sees only a subset of rails in selectedRow; fallback uses that valid row, and rawAction independently checks the row bounds. The remaining point mask is an intersection with a valid progression on positions 0..217. Unchanged firstBit maps any nonempty such mask to one of the exhaustive one-hot inputs; both zero cases agree.",
+      "global_Nat_equality_claimed": false
+    },
+    "source_policy_scan_hits": []
+  },
+  "reconstruction": {
+    "method": "Ran optimize_h2.py and specialize_decode.py copied into an isolated local directory with the original source and four archived profile inputs. Both exited 0 and produced identical candidate and report bytes.",
+    "selector_report_sha256": "fe8cc2b4b07e352e5aeffafa9786bc990ee4d5f78921cb2023afe0c8dfad72ba",
+    "decoder_report_sha256": "3a6c2c60282bc987615fa5a56d16932a95a3479d59a9adbf70a07779db9d353c"
+  },
+  "canonical_lint": {
+    "base": "7d709da61b9f54d236127fe217cfd46d6ebdb04f",
+    "lint_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "local_exit": 0,
+    "ok": true,
+    "type": "step",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H2",
+    "errors": []
+  },
+  "lean_type_review": {
+    "pinned_toolchain": "leanprover/lean4:v4.33.1",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "primitive_types": "Nat.beq and Nat.ble both accept two Nat arguments and return Bool; the pinned bif macro expands to cond. New helpers explicitly bind rows and bits as Nat. Reader results are Nat or Nat × Nat. Hint leaves return Nat.",
+    "sources": [
+      "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Prelude.lean#L1820",
+      "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Prelude.lean#L1890",
+      "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Notation.lean#L510-L514"
+    ]
+  },
+  "limits": {
+    "lean_elaborated_or_kernel_checked_here": false,
+    "actual_axiom_audit": null,
+    "wall_time_measured": false,
+    "remaining_obligation": "An unmodified official check on this exact file must elaborate the new definitions, normalize the terminal Boolean computations under its runtime limit, accept the final declaration and report its allowlisted axioms. The checked finite functions and static operation counts establish no runtime guarantee."
+  }
+}

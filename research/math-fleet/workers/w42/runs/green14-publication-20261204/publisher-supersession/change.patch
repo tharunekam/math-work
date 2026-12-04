@@ -1,0 +1,343 @@
+diff --git a/tests/test_oma_publish_dependency_recovery.py b/tests/test_oma_publish_dependency_recovery.py
+index 3d07923d812a7b3b9c203eb3028a55903f56c6e5..43467b6cc34228bc38d4906857a264e23be4c629 100644
+--- a/tests/test_oma_publish_dependency_recovery.py
++++ b/tests/test_oma_publish_dependency_recovery.py
+@@ -21,6 +21,7 @@ CURRENT = "3" * 40
+ PARENT = "reductions/Green14.W_3_15.R1.lean"
+ TARGET = "Green14.W_3_15.R1.H2"
+ CHILD = f"reductions/{TARGET}.R1.lean"
++DIRECT = f"proofs/{TARGET}.lean"
+ SIBLING = "proofs/Green14.W_3_15.R1.H1.lean"
+ PARENT_BLOB = "5" * 40
+ SIGNATURE = "-----BEGIN SSH SIGNATURE-----\nfixture\n-----END SSH SIGNATURE-----"
+@@ -100,11 +101,28 @@ class DependencyRecovery(TestCase):
+             "stale checker": {"checker_changes": ["reductions"]},
+             "parent changed": {"changed_files": [PARENT]},
+             "unknown reductions tree": {"unavailable_directories": {"reductions": "offline"}},
++            "unknown proofs tree": {"unavailable_directories": {"proofs": "offline"}},
++            "direct proof removed since local checkout": {"changed_files": [DIRECT]},
+         }
+         for label, overrides in snapshots.items():
+             with self.subTest(snapshot=label):
+                 self.assertFalse(publisher.dependency_parent_current(row, canonical() | overrides))
+ 
++    def test_covering_proofs_follow_complete_hypothesis_components_only(self):
++        _, row, _ = fixture()
++        nested = TARGET + ".R1.H3.R2.H4"
++        parent = f"reductions/{TARGET}.R1.H3.R2.lean"
++        for path in (f"reductions/{nested}.R2.lean", f"proofs/{nested}.lean"):
++            leaf = dict(row, target=nested, path=path, prerequisite={"path": parent, "git_blob": PARENT_BLOB})
++            candidates = publisher.dependency_proof_paths(leaf)
++            self.assertEqual(candidates, [f"proofs/{nested}.lean", f"proofs/{TARGET}.R1.H3.lean",
++                                          DIRECT, "proofs/Green14.W_3_15.lean"])
++            for direct in candidates + [DIRECT.replace("H2.", "H20."), SIBLING,
++                                        f"proofs/{nested}.R1.H1.lean", f"reductions/{TARGET}.R2.lean"]:
++                with self.subTest(leaf=path, direct=direct):
++                    snapshot = {"head": CURRENT, "files": {parent: PARENT_BLOB, direct: "8" * 40}}
++                    self.assertEqual(publisher.dependency_parent_current(leaf, snapshot), direct not in candidates)
++
+     def test_restart_remembers_the_sender_of_each_matching_blob(self):
+         _, row, original = fixture()
+         binding = {"gitBlob": row["git_blob"], "sha256": row["sha256"]}
+@@ -181,7 +199,7 @@ class DependencyRecovery(TestCase):
+             fresh.assert_not_called()
+ 
+     def exercise_recovery(self, *, checker_accepts=True, guard=None, active=False, consumed=False,
+-                          reserved=False, replay=None):
++                          reserved=False, replay=None, covered_at=None):
+         plan, row, original = fixture()
+         with TemporaryDirectory() as tmp, ExitStack() as stack:
+             root = Path(tmp)
+@@ -245,6 +263,11 @@ class DependencyRecovery(TestCase):
+                 final = canonical()
+                 if guard == "parent changed":
+                     final["files"][PARENT] = "0" * 40
++                if (covered_at == "after check" or
++                        (covered_at == "before POST" and events.count("refresh") == 2)):
++                    final["files"][DIRECT] = "8" * 40
++                    final["canonical"] = "9" * 40
++                    final["changed_files"] = {DIRECT}
+                 return final
+             def prepare(oma, base, accepted, state_dir):
+                 self.assertEqual(base, CURRENT)
+@@ -252,8 +275,10 @@ class DependencyRecovery(TestCase):
+                 return {"branch": "oma/batch-fresh", "base": base, "head": "7" * 40,
+                         "files": {CHILD: row["git_blob"]}, "worker_sources": {},
+                         "published": False, "status": "ready", "next_attempt": 0, "title": "fixture"}
+-            def signed(oma, batch, directory, key, limits):
++            def signed(oma, batch, directory, key, limits, before_post):
+                 self.assertEqual(batch["files"], {CHILD: row["git_blob"]})
++                if not before_post():
++                    return None
+                 events.append("signed")
+                 receipt = dict(original["receipts"][0], seq=12000, submission=OTHER_SUBMISSION, state="queued")
+                 record = dict(original, id=OTHER_SUBMISSION, receipts=[receipt], rejected=[])
+@@ -305,10 +330,21 @@ class DependencyRecovery(TestCase):
+                 self.assertEqual(restarted["batches"][BRANCH]["status"], "retired")
+             else:
+                 patch("site_submissions", return_value=({CHILD} if active else set(), set()))
++                initial = canonical()
++                if covered_at == "preflight":
++                    initial["files"][DIRECT] = "8" * 40
+                 publisher.recover_dependencies(
+-                    args, CURRENT, {"targets": {}}, canonical(), root / "state.json", state,
++                    args, CURRENT, {"targets": {}}, initial, root / "state.json", state,
+                     plan, site, {CHILD} if active else set(),
+                 )
++                report = state["dependency_recovery"]
++                self.assertEqual(report["consumed"], int(consumed))
++                if covered_at:
++                    self.assertEqual(report["superseded"], {} if consumed else
++                                     {CHILD: {"proof": DIRECT, "git_blob": "8" * 40}})
++                    self.assertEqual(report["superseded_at"], CURRENT if covered_at == "preflight" else "9" * 40)
++                else:
++                    self.assertEqual(report["superseded"], {})
+                 self.assertEqual(set(state["batches"]), {BRANCH} if guard == "own open PR" else set(),
+                                  "only existing batches belong in the ordinary batch journal")
+             post_pr.assert_not_called()
+@@ -320,6 +356,35 @@ class DependencyRecovery(TestCase):
+         self.assertEqual(events.count("check"), 1)
+         self.assertIn("refresh", events[events.index("check") + 1:events.index("signed")])
+ 
++    def test_covered_recovery_is_held_at_each_canonical_refresh_without_spending_a_retry(self):
++        for stage, expected in [("preflight", []), ("after check", ["check", "refresh"]),
++                                ("before POST", ["check", "refresh", "refresh"])]:
++            with self.subTest(stage=stage):
++                self.assertEqual(self.exercise_recovery(covered_at=stage), expected)
++        self.assertEqual(self.exercise_recovery(covered_at="preflight", consumed=True), [])
++
++    def test_veto_after_signing_leaves_no_post_or_send_journal(self):
++        _, row, _ = fixture()
++        batch = {"files": {CHILD: row["git_blob"]}, "title": "fixture"}
++        limits = dict(files=1, fileBytes=524288, totalBytes=524288, bodyBytes=65536, manifestBytes=4096)
++        with TemporaryDirectory() as tmp, ExitStack() as stack:
++            root = Path(tmp)
++            def sign(*args, **kwargs):
++                Path(args[-1] + ".sig").write_text(SIGNATURE)
++            stack.enter_context(mock.patch.dict(publisher.os.environ, {"SSH_AUTH_SOCK": "fixture"}))
++            stack.enter_context(mock.patch.object(publisher, "git", return_value=row["source"]))
++            stack.enter_context(mock.patch.object(publisher, "run", side_effect=sign))
++            api = stack.enter_context(mock.patch.object(publisher, "site_request"))
++            def guard():
++                journals = root / "site-submissions"
++                self.assertEqual(len(list(journals.glob("*/manifest.sig"))), 1)
++                self.assertFalse(list(journals.glob("*/index.json")))
++                return False
++            self.assertIsNone(publisher.submit_site_batch(None, batch, root, root / "key", limits, guard))
++            api.assert_not_called()
++            self.assertFalse(list((root / "site-submissions").iterdir()))
++            self.assertNotIn("site_submission", batch)
++
+     def test_a_checker_failure_or_late_competitor_prevents_signing(self):
+         cases = [
+             {"checker_accepts": False},
+@@ -459,3 +524,40 @@ class DependencyRecovery(TestCase):
+         self.assertEqual(len(plan["files"]), 73)
+         self.assertEqual(len(plan["source_batch"]["files"]), 76)
+         self.assertEqual({row["seq"] for row in plan["files"]}, set(range(11177, 11250)))
++
++    def test_each_green14_case_covers_only_its_own_archived_subtree(self):
++        root = Path(__file__).resolve().parents[1]
++        manifest = json.loads((root / publisher.DEPENDENCY_RETRIES).read_bytes())
++        source_plan = deepcopy(manifest)
++        parent = "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2"
++        covered = set()
++        report = {}
++        for case, leaves, reductions in [(2, 4, 1), (3, 13, 4), (4, 38, 13)]:
++            direct = f"proofs/{parent}.H{case}.lean"
++            snapshot = {"head": CURRENT, "files": {direct: "8" * 40}}
++            publisher.record_dependency_coverage(report, manifest, {}, snapshot)
++            suppressed = report["superseded"]
++            self.assertTrue(covered.isdisjoint(suppressed))
++            self.assertEqual(sum(path.startswith("proofs/") for path in suppressed), leaves)
++            self.assertEqual(sum(path.startswith("reductions/") for path in suppressed), reductions)
++            self.assertTrue(all(value == {"proof": direct, "git_blob": "8" * 40} for value in suppressed.values()))
++            self.assertEqual(report["consumed"], 0)
++            covered.update(suppressed)
++        self.assertEqual(covered, {row["path"] for row in manifest["files"]})
++        self.assertEqual(manifest, source_plan)
++        # A partially available snapshot cannot certify an old proof. A removal
++        # in a later complete snapshot also restores eligibility without a retry receipt.
++        unavailable = snapshot | {"unavailable_directories": {"proofs": "offline"}}
++        publisher.record_dependency_coverage(report, manifest, {}, unavailable)
++        self.assertEqual(report["superseded"], {})
++        self.assertIsNone(report["superseded_at"])
++        publisher.record_dependency_coverage(report, manifest, {}, canonical())
++        self.assertEqual(report["superseded"], {})
++        self.assertEqual(report["superseded_at"], CURRENT)
++        unconfirmed = {"batches": {"proposed": {"files": {direct: "8" * 40}, "status": "open"}},
++                       "receipts": {"candidate": {"path": direct, "status": "accepted"}},
++                       "site_receipt_origins": [{"submission": OTHER_SUBMISSION, "path": direct, "gitBlob": "8" * 40}]}
++        for files in ({}, {direct: None}, {direct: "queued"}):
++            publisher.record_dependency_coverage(report, manifest, unconfirmed, {"head": CURRENT, "files": files})
++            self.assertEqual(report["superseded"], {})
++            self.assertEqual(report["consumed"], 0)
+diff --git a/tools/oma_publish.py b/tools/oma_publish.py
+index 5451a327c823235339a1132db3a3ccd2f8461dc0..23dc02fee732980efb7e03f96301c1c84b4d4eeb 100644
+--- a/tools/oma_publish.py
++++ b/tools/oma_publish.py
+@@ -10,6 +10,7 @@ import os
+ import plistlib
+ import re
+ import secrets
++import shutil
+ import subprocess
+ import sys
+ import tarfile
+@@ -269,7 +270,7 @@ def site_submissions(state_dir, state, dry_run):
+     return active, historical
+ 
+ 
+-def submit_site_batch(oma, batch, state_dir, key, limits):
++def submit_site_batch(oma, batch, state_dir, key, limits, before_post=None):
+     nonce = secrets.token_hex(16)
+     submission = sha256(f"{OWNER} {nonce}".encode())[:24]
+     directory = state_dir / "site-submissions" / submission
+@@ -307,6 +308,16 @@ def submit_site_batch(oma, batch, state_dir, key, limits):
+         raise Unavailable("the signed proof request exceeds the site's request limit")
+     entry = {"submission": submission, "label": batch["title"], "files": bindings, "status": "sending"}
+     (directory / "payload.json").write_bytes(payload)
++    if before_post is not None:
++        ready = False
++        try:
++            ready = before_post()
++        finally:
++            if not ready:
++                # No POST or send journal exists. Discard only this newly signed request.
++                shutil.rmtree(directory)
++        if not ready:
++            return None
+     write_json(directory / "index.json", entry)
+     batch["site_submission"] = submission
+     try:
+@@ -745,10 +756,14 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
+             entry["status"] = "site_overlap"
+             return False
+         try:
+-            record = submit_site_batch(oma, entry, site["directory"], site["key"], site["limits"])
++            record = submit_site_batch(oma, entry, site["directory"], site["key"], site["limits"],
++                                       before_post=site.get("before_post"))
+         except (Unavailable, ValueError, KeyError) as error:
+             failure(entry, error)
+             return True
++        if record is None:
++            entry["status"] = "dependency_recovery_hold"
++            return False
+         if record["state"] != "live":
+             failure(entry, Unavailable("Left to Solve switched away from live submission"))
+             return True
+@@ -1354,15 +1369,25 @@ def dependency_receipt_matches(record, row, plan):
+     return type(matches[0].get("seq")) is int and all(matches[0].get(key) == value for key, value in expected.items())
+ 
+ 
++def dependency_proof_paths(row):
++    """Exact proof paths from this hypothesis through its enclosing reduction targets."""
++    target = row["target"]
++    paths = [f"proofs/{target}.lean"]
++    for step in reversed(list(re.finditer(r"\.R[1-9][0-9]*\.H[1-9][0-9]*(?=\.|$)", target))):
++        paths.append(f"proofs/{target[:step.start()]}.lean")
++    return paths
++
++
+ def dependency_parent_current(row, upstream):
+-    """Check the exact parent and the child's vacancy against the canonical snapshot."""
++    """Require the exact parent and a vacant child with no canonical direct proof covering it."""
+     child = row["path"]
+     parent = row["prerequisite"]
+-    paths = (parent["path"], child)
++    proofs = dependency_proof_paths(row)
++    paths = {parent["path"], child, *proofs}
+     return (not upstream.get("checker_changes") and upstream_paths_known(upstream, paths)
+-            and not set(paths).intersection(upstream.get("changed_files", ()))
++            and paths.isdisjoint(upstream.get("changed_files", ()))
+             and upstream["files"].get(parent["path"]) == parent["git_blob"]
+-            and child not in upstream["files"])
++            and child not in upstream["files"] and not any(proof in upstream["files"] for proof in proofs))
+ 
+ 
+ def dependency_reserved_paths(math_work, rows):
+@@ -1392,6 +1417,27 @@ def dependency_spent_paths(state, plan):
+             and (row["path"], row["gitBlob"]) in approved}
+ 
+ 
++def record_dependency_coverage(report, plan, state, snapshot):
++    """Record the canonical direct proof that obviates each unspent retry."""
++    spent = dependency_spent_paths(state, plan)
++    report["consumed"] = len(spent)
++    # Evidence is for this snapshot only. A later removal reopens an unspent retry.
++    known = upstream_paths_known(snapshot, ["proofs/"])
++    report["superseded_at"] = snapshot.get("canonical", snapshot["head"]) if known else None
++    superseded = {}
++    if known:
++        for row in plan["files"]:
++            if row["path"] in spent:
++                continue
++            for path in dependency_proof_paths(row):
++                blob = snapshot["files"].get(path)
++                if isinstance(blob, str) and GIT_SHA.fullmatch(blob):
++                    superseded[row["path"]] = {"proof": path, "git_blob": blob}
++                    break
++    report["superseded"] = superseded
++    return spent
++
++
+ def retire_dependency_source(plan, state):
+     """Freeze only the explicitly bound original batch; retain its dedup history."""
+     if plan is None:
+@@ -1414,6 +1460,10 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
+     report = {"as_of": timestamp(), "source_submission": plan["submission"], "approved": len(plan["files"]),
+               "status": "awaiting live signed queue"}
+     state["dependency_recovery"] = report
++    spent = record_dependency_coverage(report, plan, state, upstream)
++    if len(spent) + len(report["superseded"]) == len(plan["files"]):
++        report.update(status="no remaining dependency retries", eligible=0)
++        return False
+     if site is None:
+         return False
+     if upstream.get("checker_changes"):
+@@ -1422,7 +1472,6 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
+     code, original = site_request(f"/api/submissions/{plan['submission']}")
+     if code != 200:
+         raise Unavailable(f"the original dependency receipt is unavailable (HTTP {code})")
+-    spent = dependency_spent_paths(state, plan)
+     source = plan["source_batch"]
+     other_batches = {path for batch in state["batches"].values()
+                      if not (batch["branch"] == source["branch"] and batch["head"] == source["head"])
+@@ -1449,7 +1498,7 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
+         priority.update(site_earliest([row["path"] for row in candidates]))
+         candidates = [row for row in candidates if row["path"] not in priority]
+     report.update(status="awaiting prerequisites or filing priority" if not candidates else "ready for checker",
+-                  consumed=len(spent), eligible=len(candidates))
++                  eligible=len(candidates))
+     if args.dry_run or not candidates:
+         return False
+     accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, candidates,
+@@ -1465,7 +1514,7 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
+     occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [])
+     occupied.update(known_open_batch_paths(args.math_work, main))
+     occupied.update(active)
+-    occupied.update(dependency_spent_paths(state, plan))
++    occupied.update(record_dependency_coverage(report, plan, state, current))
+     occupied.update(dependency_reserved_paths(args.math_work, accepted.values()))
+     occupied.update(earlier_paths(accepted))
+     occupied.update(site_earliest(accepted))
+@@ -1486,7 +1535,18 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
+     # The temporary retry never enters the ordinary batch journal. The signed
+     # submission index is written before POST and governs ambiguous sends.
+     batch = prepare_batch(args.oma, upstream["head"], accepted, args.state_dir)
+-    live_site = dict(site, limits=settings["limits"])
++
++    def before_post():
++        try:
++            latest = fetch_upstream(args.oma, True)
++            record_dependency_coverage(report, plan, state, latest)
++            return (all(dependency_parent_current(row, latest) for row in accepted.values())
++                    and check_batch_inputs(args.oma, latest["head"], batch))
++        except (Unavailable, ValueError, KeyError) as error:
++            report["error"] = str(error)
++            return False
++
++    live_site = dict(site, limits=settings["limits"], before_post=before_post)
+     sent = consider_batch(args.math_work, args.oma, current, batch, state_file, state,
+                           True, occupied, site=live_site)
+     report.update(status=batch["status"], files=batch["files"])
