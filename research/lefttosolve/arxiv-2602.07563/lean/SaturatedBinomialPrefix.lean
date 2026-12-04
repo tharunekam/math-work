@@ -4,17 +4,17 @@ noncomputable section
 namespace WastlundSaturatedBinomialPrefix
 
 /-- Prefix including the term of index n. -/
-def prefix (w : ℕ → ℝ) : ℕ → ℝ
+def partialSum (w : ℕ → ℝ) : ℕ → ℝ
   | 0 => w 0
-  | n+1 => prefix w n + w (n+1)
+  | n+1 => partialSum w n + w (n+1)
 
-/-- For coefficients of (1-c)^b every ordinary finite Taylor prefix is
+/-- For coefficients of (1-c)^b every ordinary finite Taylor partialSum is
 positive in the entire endpoint application. The proof uses no infinite
 binomial expansion, including when b is nonintegral. -/
 theorem positive {b c : ℝ} (hb : 0 ≤ b) (hc : 0 < c) (hc1 : c < 1)
     (hbc : b*c ≤ 1-c) (w : ℕ → ℝ) (hw0 : w 0 = 1)
     (step : ∀ n : ℕ, w (n+1) = (c*((n:ℝ)-b)/((n:ℝ)+1))*w n) :
-    ∀ n, 0 < prefix w n := by
+    ∀ n, 0 < partialSum w n := by
   have hw1 : w 1 = -(b*c) := by simpa [hw0, mul_comm] using step 0
   by_cases small : b ≤ 1
   · have lower : ∀ n : ℕ, -(1-c)*c^n ≤ w (n+1) := by
@@ -39,14 +39,14 @@ theorem positive {b c : ℝ} (hb : 0 ≤ b) (hc : 0 < c) (hc1 : c < 1)
           _ = c*(-(1-c)*c^n) := by ring
           _ ≤ q*(-(1-c)*c^n) := mul_le_mul_of_nonpos_right qc ha
           _ ≤ _ := mul_le_mul_of_nonneg_left ih q0
-    have partial : ∀ n : ℕ, c^n ≤ prefix w n := by
+    have prefixLower : ∀ n : ℕ, c^n ≤ partialSum w n := by
       intro n
       induction n with
-      | zero => simp [prefix, hw0]
+      | zero => simp [partialSum, hw0]
       | succ n ih =>
-        rw [prefix, pow_succ]
+        rw [partialSum, pow_succ]
         nlinarith only [ih, lower n]
-    exact fun n => lt_of_lt_of_le (pow_pos hc _) (partial n)
+    exact fun n => lt_of_lt_of_le (pow_pos hc _) (prefixLower n)
   · have hb1 : 1 ≤ b := by linarith
     have chalf : c ≤ 1/2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hb1) hc.le]
     have bc_lt : b*c < 1 := by linarith
@@ -71,24 +71,24 @@ theorem positive {b c : ℝ} (hb : 0 ≤ b) (hc : 0 < c) (hc1 : c < 1)
           nlinarith [mul_nonneg hc.le (show 0 ≤ (n:ℝ) by linarith)]
       rw [step n, abs_mul]
       nlinarith only [mul_le_mul_of_nonneg_right cq (abs_nonneg (w n))]
-    have reserve : ∀ j : ℕ, 1-b*c+|w (j+2)| ≤ prefix w (j+2) := by
+    have reserve : ∀ j : ℕ, 1-b*c+|w (j+2)| ≤ partialSum w (j+2) := by
       intro j
       induction j with
-      | zero => simp [prefix, hw0, hw1, abs_of_nonneg hw2] <;> ring_nf
+      | zero => simp [partialSum, hw0, hw1, abs_of_nonneg hw2] <;> ring_nf
       | succ j ih =>
-        change 1-b*c+|w ((j+2)+1)| ≤ prefix w (j+2)+w ((j+2)+1)
+        change 1-b*c+|w ((j+2)+1)| ≤ partialSum w (j+2)+w ((j+2)+1)
         have hd := decay (j+2) (by omega)
         linarith only [ih, hd, neg_abs_le (w ((j+2)+1))]
     intro n
     cases n with
-    | zero => simp [prefix, hw0]
+    | zero => simp [partialSum, hw0]
     | succ n =>
       cases n with
-      | zero => simp [prefix,hw0,hw1]; linarith
+      | zero => simp [partialSum,hw0,hw1]; linarith
       | succ j =>
         have hh := reserve j
         have hn := abs_nonneg (w (j+2))
-        change 0 < prefix w (j+2)
+        change 0 < partialSum w (j+2)
         linarith
 
 end WastlundSaturatedBinomialPrefix
