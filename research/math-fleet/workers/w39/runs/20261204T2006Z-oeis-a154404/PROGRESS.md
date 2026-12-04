@@ -171,3 +171,7 @@ The finite base scan and the grouped-lift bridge are combined into the full inte
 
 ## Full phase search and deeper target selection
 A separable exact CRT transform ranks all 17160990 residues, correctly recovers the unique old optimal phase, and finds a missed second phase. A larger modulus using three extra primes selects 512 disjoint never-searched progressions containing 173646 integers with 113–128 surviving shifts. The phase-plan search is in `search/global-phase-rank`; the original-target primality check is a separate step.
+
+
+## Full representation count on fixed progressions
+The written proof in `theory/parity-and-distinct-primes` gives the two-term parity means with bounded error, proves the same logarithmic leading constant holds for **distinct prime summands** by removing o(log² X) potentially colliding shifts, and derives a positive proportion with logarithmically many distinct primes via Lee's second moment. Exact enumerations through shift 10^144 find nine repeated sums, each of multiplicity two. Average behavior does not decide the universal claim.

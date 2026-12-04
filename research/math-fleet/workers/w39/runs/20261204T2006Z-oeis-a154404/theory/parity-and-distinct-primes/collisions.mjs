@@ -1,0 +1,2 @@
+function collisions(d){const H=10n**BigInt(d),f=[],c=[];for(let a=1n,b=2n;a<H;[a,b]=[b,a+b])f.push(a);for(let t=1n,u=1n;u<H;u=u*(4n*t+2n)/(t+2n),t++)c.push(u);let bin=new Map(),pairs=0,unique=0,max=0;for(const x of f)for(const y of c)if(x+y<=H){let a=x+y,k=(bin.get(a)??0)+1;bin.set(a,k);pairs++;max=Math.max(max,k)}for(let v of bin.values())if(v===1)unique++;return {decimalExponent:d,eligibleIndexPairs:pairs,distinctShifts:bin.size,pairsInNonSingletonFibers:pairs-unique,maxFiber:max}}
+console.log(JSON.stringify([6,12,24,48,96,144].map(collisions),null,2));
