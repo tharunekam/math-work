@@ -2,6 +2,23 @@
 
 ## Completed fixed-threshold results
 
+Every **14 positive reals** and every **28 arbitrary distinct reals** contain
+five dissociated elements. The matching 13-positive and 27-real examples show
+both thresholds are sharp. The [standalone Lean sources](verified-real-bounds/README.md)
+include the full positive-real specialization and sign-count reduction; their
+independent clean compiler replay is ongoing at this checkpoint.
+
+The [unique thirteen-positive classification and graph proof](theorem26/README.md)
+also improve the dimension-five upper bound: **27 positive reals** or **54
+arbitrary reals** force six dissociated elements. This latter result combines
+exact computer-assisted proofs, including the sharp fifteen-odd theorem. It
+has passed mathematical review, independent component checks and fresh replay,
+but has no end-to-end Lean proof yet.
+
+[Research PR 113](https://github.com/tharunekam/math-work/pull/113) merged the
+complete sharp eight-odd Lean theorem and sharp fifteen-odd proof archive at
+`1e2fb40c8940e5d1203df0ac76c3257e042047b4`.
+
 Every **15 distinct positive odd integers contain a dissociated six-element
 subset**. This threshold is sharp: the fourteen odds
 1,3,5,7,9,11,13,15,17,19,21,23,27,29 have dissociated dimension five.
