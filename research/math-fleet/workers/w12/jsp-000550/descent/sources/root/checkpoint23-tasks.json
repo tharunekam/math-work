@@ -1,0 +1,359 @@
+{
+  "kummer-duplication": {
+    "cwd": "search2/ratio2-explicit-gaudron",
+    "target": "verified.json",
+    "command": [
+      "@PYTHON",
+      "verify_dup.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-explicit-gaudron/GAUDRON_SHA256SUMS",
+        "search2/ratio2-explicit-gaudron"
+      ]
+    ],
+    "extra": []
+  },
+  "interpolation-rank": {
+    "cwd": "search2/ratio2-explicit-gaudron",
+    "target": "dup_bound.json",
+    "command": [
+      "@PYTHON",
+      "dup_bound.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-explicit-gaudron/GAUDRON_SHA256SUMS",
+        "search2/ratio2-explicit-gaudron"
+      ]
+    ],
+    "extra": []
+  },
+  "algebraic-pole": {
+    "cwd": "search2/ratio2-explicit-gaudron",
+    "target": "pole.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "400M",
+      "../../general/ratio2/twist4-certificate/even.gp",
+      "pole.gp"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-explicit-gaudron/GAUDRON_SHA256SUMS",
+        "search2/ratio2-explicit-gaudron"
+      ]
+    ],
+    "extra": []
+  },
+  "rational-duplication": {
+    "cwd": "search2/ratio2-explicit-gaudron",
+    "target": "dup_samples.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "400M",
+      "../../general/ratio2/twist4-certificate/even.gp",
+      "dup_samples.gp"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-explicit-gaudron/GAUDRON_SHA256SUMS",
+        "search2/ratio2-explicit-gaudron"
+      ]
+    ],
+    "extra": []
+  },
+  "rational-gram-samples": {
+    "cwd": "search2/ratio2-height-constants",
+    "target": "height_bits.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "400M",
+      "../../general/ratio2/twist4-certificate/even.gp",
+      "height_bits.gp"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-height-constants/HEIGHT_SHA256SUMS",
+        "search2/ratio2-height-constants"
+      ]
+    ],
+    "extra": []
+  },
+  "height-gram": {
+    "cwd": "search2/ratio2-height-constants",
+    "target": "gram.json",
+    "command": [
+      "@PYTHON",
+      "gram.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-height-constants/HEIGHT_SHA256SUMS",
+        "search2/ratio2-height-constants"
+      ]
+    ],
+    "extra": []
+  },
+  "trace-mod127": {
+    "cwd": "general/ratio2/nonmatching/gaudron-review",
+    "target": "trace.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "trace.gp"
+    ],
+    "manifests": [
+      [
+        "general/ratio2/nonmatching/gaudron-review/MANIFEST.sha256",
+        "general/ratio2/nonmatching/gaudron-review"
+      ]
+    ],
+    "extra": []
+  },
+  "conditional-two": {
+    "cwd": "general/ratio2/nonmatching/selmer-chabauty",
+    "target": "receipt.txt",
+    "command": [
+      "@PYTHON",
+      "replay.py",
+      "--gp",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "general/ratio2/nonmatching/selmer-chabauty/MANIFEST.sha256",
+        "general/ratio2/nonmatching/selmer-chabauty"
+      ]
+    ],
+    "extra": [
+      "general/ratio2/classes.gp",
+      "general/ratio2/pair.gp",
+      "general/ratio2/matching-descent/dyadic_witnesses.gp",
+      "general/ratio2/field36-work/halves.txt",
+      "search2/ratio2-steinberg-arithmetic/selmer-local/elliptic_places.jsonl"
+    ]
+  },
+  "bounded-lattice": {
+    "cwd": "search2/ratio2-arch-lll",
+    "target": "small.json",
+    "command": [
+      "@PYTHON",
+      "lattice.py",
+      "../../c/ratio2-real-periods/periods512.json",
+      "--bits",
+      "384",
+      "--coefficient-digits",
+      "25",
+      "--transform",
+      "small_transform.json"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-arch-lll/SMALL_SHA256SUMS",
+        "search2/ratio2-arch-lll"
+      ]
+    ],
+    "extra": []
+  },
+  "numeric-cutoff": {
+    "cwd": "root/arch-height",
+    "target": "cutoff.json",
+    "command": [
+      "@PYTHON",
+      "cutoff.py"
+    ],
+    "manifests": [],
+    "extra": [
+      "root/arch-height/cutoff.py",
+      "root/arch-height/cutoff.json",
+      "root/arch-height/NUMERIC_ENDPOINT.md"
+    ]
+  },
+  "certified-periods-64": {
+    "cwd": "c/ratio2-real-periods",
+    "target": "periods64.json",
+    "command": [
+      "@PYTHON",
+      "integrate.py",
+      "--digits",
+      "64"
+    ],
+    "manifests": [],
+    "extra": [
+      "c/ratio2-real-periods/integrate.py",
+      "c/ratio2-real-periods/periods64.json",
+      "c/ratio2-real-periods/periods512.json",
+      "c/ratio2-real-periods/bounds.py"
+    ]
+  },
+  "certified-periods-512": {
+    "cwd": "c/ratio2-real-periods",
+    "target": "periods512.json",
+    "command": [
+      "@PYTHON",
+      "integrate.py",
+      "--digits",
+      "512"
+    ],
+    "manifests": [],
+    "extra": [
+      "c/ratio2-real-periods/integrate.py",
+      "c/ratio2-real-periods/periods64.json",
+      "c/ratio2-real-periods/periods512.json",
+      "c/ratio2-real-periods/bounds.py"
+    ]
+  },
+  "interval-metric": {
+    "cwd": "c/ratio2-real-periods",
+    "target": "bounds.json",
+    "command": [
+      "@PYTHON",
+      "bounds.py"
+    ],
+    "manifests": [],
+    "extra": [
+      "c/ratio2-real-periods/integrate.py",
+      "c/ratio2-real-periods/periods64.json",
+      "c/ratio2-real-periods/periods512.json",
+      "c/ratio2-real-periods/bounds.py"
+    ]
+  },
+  "bezout-height": {
+    "cwd": "search2/ratio2-projective-heights",
+    "target": "bound.json",
+    "command": [
+      "@PYTHON",
+      "macaulay.py",
+      "--gp",
+      "@GP"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-projective-heights/PROJECTIVE_SHA256SUMS",
+        "search2/ratio2-projective-heights"
+      ]
+    ],
+    "extra": []
+  },
+  "gram128": {
+    "cwd": "search2/ratio2-projective-heights",
+    "target": "gram128.json",
+    "command": [
+      "@PYTHON",
+      "gram128.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-projective-heights/PROJECTIVE_SHA256SUMS",
+        "search2/ratio2-projective-heights"
+      ]
+    ],
+    "extra": []
+  },
+  "rational-128-samples": {
+    "cwd": "search2/ratio2-projective-heights",
+    "target": "bits128.txt",
+    "command": [
+      "@GP",
+      "-fq",
+      "-s",
+      "400M",
+      "../../general/ratio2/twist4-certificate/even.gp",
+      "height128.gp"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-projective-heights/PROJECTIVE_SHA256SUMS",
+        "search2/ratio2-projective-heights"
+      ]
+    ],
+    "extra": []
+  },
+  "arch-height-chain": {
+    "cwd": "search2/ratio2-arch-lll",
+    "target": "chain.json",
+    "command": [
+      "@PYTHON",
+      "chain.py"
+    ],
+    "manifests": [
+      [
+        "search2/ratio2-arch-lll/ARCH_SHA256SUMS",
+        "search2/ratio2-arch-lll"
+      ]
+    ],
+    "extra": []
+  },
+  "high-intervals": {
+    "cwd": "c/ratio2-real-periods",
+    "target": "high-verification.json",
+    "command": [
+      "@PYTHON",
+      "verify_high.py"
+    ],
+    "manifests": [
+      [
+        "c/ratio2-real-periods/HIGH_SHA256SUMS",
+        "c/ratio2-real-periods"
+      ],
+      [
+        "c/ratio2-real-periods/PERIOD_SHA256SUMS",
+        "c/ratio2-real-periods"
+      ]
+    ],
+    "extra": []
+  },
+  "integrals-8500": {
+    "cwd": "root/arch-height",
+    "target": "precise.json",
+    "command": [
+      "@PYTHON",
+      "replay_precise.py"
+    ],
+    "manifests": [],
+    "extra": [
+      "root/arch-height/precise.json",
+      "root/arch-height/replay_precise.py",
+      "c/ratio2-real-periods/taylor.cpp",
+      "c/ratio2-real-periods/fast_integrate.py",
+      "c/ratio2-real-periods/integrate.py",
+      "c/ratio2-real-periods/periods8500.json"
+    ]
+  },
+  "continued-fraction-classification": {
+    "cwd": "root/arch-height",
+    "target": "classify.json",
+    "command": [
+      "@PYTHON",
+      "classify.py"
+    ],
+    "manifests": [],
+    "extra": [
+      "root/arch-height/classify.py",
+      "root/arch-height/classify.json"
+    ]
+  },
+  "farey-classification": {
+    "cwd": "root/arch-height",
+    "target": "farey-two.json",
+    "command": [
+      "@PYTHON",
+      "farey.py",
+      "1",
+      "2",
+      "47"
+    ],
+    "manifests": [],
+    "extra": [
+      "root/arch-height/farey.py",
+      "root/arch-height/farey-two.json"
+    ]
+  }
+}

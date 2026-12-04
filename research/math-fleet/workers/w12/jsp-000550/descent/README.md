@@ -89,3 +89,7 @@ The original remains open; earlier headings retain their historical scope.
 ## Checkpoint 22
 
 [Checkpoint 22](CHECKPOINT_TWENTY_TWO_REVIEW.md).
+
+## Checkpoint 23
+
+[Checkpoint 23](CHECKPOINT_TWENTY_THREE_REVIEW.md).

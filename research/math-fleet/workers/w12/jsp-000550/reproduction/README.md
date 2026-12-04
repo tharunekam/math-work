@@ -202,3 +202,7 @@ The nineteenth archive, mod216-and-nonzero-pairings.tar.gz, contains the signed 
 ## Checkpoint 22
 
 The twentieth archive, integral-basis-and-affine-depth-two.tar.gz, contains the full Jacobian basis transcript, archimedean height inputs, affine p-adic construction, independent modulo-216 review and genus-17 rational pullback with their receipts. See CHECKPOINT_TWENTY_TWO_MANIFEST.json.
+
+## Checkpoint 23
+
+The twenty-first archive, double-fifth-binomial-complete.tar.gz, contains the explicit height cutoff, rigorous high-precision periods, two integer lattice reductions, two endpoint enumerations and an independent conditional dyadic calculation with their receipts. See CHECKPOINT_TWENTY_THREE_MANIFEST.json.

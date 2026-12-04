@@ -1,0 +1,15 @@
+# Height bounds and the exact generator lattice
+
+The Magma V2.30-1 run on this integral model returned HeightConstant(J) = 8.51653983753489762934003047424, 6.83166228101352890171775327944. The [official handbook, Heights and Regulator](https://magma.maths.usyd.edu.au/magma/handbook/text/1618) specifies that the first bounds hκ−hhat and the second bounds |μ∞|. The second figure is the archimedean contribution, not a second independent global estimate. In the integral duplication normalization the finite local correction terms μp are nonnegative, so hhat−hκ≤|μ∞| for rational points. In any event the separate exact quartic interpolation packet bounds hhat−hκ≤log(778792385)/3<7 for every algebraic point, independent of either printed value. We use the safe bounds −9≤hhat−hκ≤7. The proof of the lower inequality here uses Magma's documented upper-bound intrinsic and the margin between its output and 9. The projective Nullstellensatz construction in HEIGHT_ENDPOINT.md gives an alternative computable bound of unspecified size. The raw CanonicalHeight results are diagnostic rather than interval endpoints.
+
+The four coordinates in the separately proven full free Mordell–Weil basis are the rows (1,1,0,−1), (0,0,1,0), (0,1,1,−1), (1,2,1,−1); determinant −1. The known G_i thus form an integral basis. In particular the height argument takes s=1. Independently, if the full-basis computation is omitted, downward rounding in the known rank-four lattice bounds the representative height U by 20/3, and the elementary class count in HEIGHT_ENDPOINT.md gives the larger but unconditional alternative.
+
+To check the Gram bound without treating decimal approximations as exact intervals, height_bits.gp calculates primitive integer Kummer coordinates for the 10 points [64]G_i, [64](G_i+G_j), i<j, using exact rational genus-two Mumford duplication. It verifies the squared-ordinate identity and converts the degree-two divisor from the s=1/(t−3) chart to the original two-coefficient Kummer model by the polar formula. If the recorded primitive projective max-norm has bit exponent b, then
+
+    (b log 2−9)/4096 ≤ hhat(Q) ≤ ((b+1)log 2+7)/4096.
+
+Here Q is the corresponding undoubled point. Apply polarization to obtain an interval matrix. The verifier bounds log 2 by a positive rational atanh series, bounds the spectral norm of its matrix error by its maximum absolute row sum, and proves by exact positive principal minors that the midpoint minus this error minus (1/20) times the identity is positive definite. The use of a positive-margin eigenvalue makes all coefficient estimates insensitive to the floating-point precision of the previously printed Gram matrix. Consequently
+
+    λ_min>1/20,       ||n||² ≤ 20(3 log x+log600+7).
+
+The exact Gram result still depends on the global upper hκ−hhat<9 as specified above. To reproduce, run GP 2.17.2 on the committed even.gp followed by height_bits.gp, and compare with height_bits.txt. Run python3 gram.py and compare with gram.json. The separate transcript binds the certified complete group and basis coordinates.
