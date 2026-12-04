@@ -1,0 +1,21 @@
+# The first mixed-height B/C alternation
+
+The three new helper modules execute the first complete B/C alternation from an original inside root win for a triangle-free graph on the mixed-height carrier. For every sufficiently late initial A height and every requested later bound, the result retains a concrete A stack at its first shared physical leaf and both original A continuations. B has then played its actual final BC marked leaf, which is simultaneously its first AB marked leaf. C either remains unopened or has already opened at its own strictly later physical height. No quota, number of alternating cuts, or equality of physical heights is assumed.
+
+## Why the exact A allocation matters
+
+The earlier W19MixedFirstSplit module realizes two disjoint bands followed by a common final mark. Its earliest occupied child belongs to just one projection. Holding A fixed immediately after that event would still leave the other incident game requiring A, blocking the desired two-owner alternation. W19MixedJointStart.find instead exposes the earlier state on the same first branch of the unary descent, before numerical header allocation. At that state the two views have the same disclosed quota n+2. Allocate one joint first mark, n second-only marks, n first-only marks and one joint final mark. Both quotas are exactly n+2. When n=0 the two joint indices are distinct and there are no exclusive indices in that frame. The earlier published numerical allocation is not modified after it has been made.
+
+The shared first child can be traversed both ways down to one physical numerical leaf. The actual stack retains the still-unplayed final joint mark. Each original A residual is therefore mandatory in every increasing completion. At every new lower shared child, the two quotas can be quite different. The proof makes no assumption about future A split order across different depths.
+
+## The B and C choices
+
+W19MixedInsideBC.mandatoryBlocksPlain uses the verified count of actual cuts in a completed weave. In a right-active inside position, each endpoint has the same number of remaining cuts. A mandatory left residual therefore makes a plain right script impossible. At the initial B turn, its AB quota is positive because A is mandatory. Its BC quota is positive because a plain left opening cannot win the inside root edge. One physical height is chosen on both edges.
+
+Place the BC-only B marks first, then one mark shared with AB, followed by any remaining AB-only marks. Positive internal quotas are disclosed when their own nodes are entered. If B immediately reaches its shared leaf, C has yet to take any physical action. Otherwise C opens one later height shared by AC and BC. Its BC quota must be positive while B has the pending joint mark. C allocates a BC-only prefix and an AC-only suffix. Throughout the intervening B/C alternation, both of A's scripts are literally the same functions of its original physical stack value. Each BC-only B leaf forces another real C return. Running out of BC marks in C at that point is impossible by right-active balance. B's BC script rank strictly decreases on each pair of returns, so this recursion reaches the joint B leaf.
+
+The postpivot AB game has A active, the AC game has C active, and the BC game has C active with B's BC residual plain. In the positive-length case the C physical port is retained and the new B pivot occurs above the chosen C height. All three residual games retain the original graph-edge-and-inside payoff with the appropriate tagged row projections.
+
+## Remaining proof
+
+This establishes the first B/C interval. Further physical alternations, including the relative levels of the succeeding A splits and a joint completion of all three graph edges, remain open. The theorem does not decide the mixed positive target or the canonical classification. Source for the mathematical construction is René Schipperus, *Countable partition ordinals*, in the discussion of cells 1 and (2,n) accompanying the three-tree diagrams. The local archival TeX is research592/source-scout/schipperus-countable.tex, lines 1805–1819. The underlying Lean game infrastructure extends the accepted Erdős 591 work of @aliuyar1234, Apache-2.0, upstream OMA commit 618a8ba165fb9d0097808c5bf546444d1790f289.

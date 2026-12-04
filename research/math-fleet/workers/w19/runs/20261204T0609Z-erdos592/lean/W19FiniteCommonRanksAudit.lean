@@ -1,0 +1,2 @@
+import W19FiniteCommonRanks
+#print axioms W19FiniteCommonRanks.cofinal_common

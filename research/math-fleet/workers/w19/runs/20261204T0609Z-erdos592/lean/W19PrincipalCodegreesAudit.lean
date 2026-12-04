@@ -1,0 +1,2 @@
+import W19PrincipalCodegrees
+#print axioms W19PrincipalCodegrees.independent

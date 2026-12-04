@@ -1,0 +1,3 @@
+import W19PrincipalCountergraph
+#print axioms W19PrincipalCountergraph.local_ranks
+#print axioms W19PrincipalCountergraph.failure_iff

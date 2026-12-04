@@ -1,0 +1,2 @@
+import W19GeneralDegreeCenters
+#print axioms W19GeneralDegreeCenters.centers

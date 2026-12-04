@@ -1,0 +1,3 @@
+import W19OrderedBicliques
+#print axioms W19OrderedBicliques.alternative
+#print axioms W19OrderedBicliques.independent_of_excluded
