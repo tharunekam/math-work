@@ -63,3 +63,9 @@ For all five core-pair weights at most 11/50, the exact tree has 1,883 exhaustiv
 `support/CertificateTree.lean` independently establishes soundness of the generic binary tree, weak/strict linear contexts, exact Farkas closure, and leaf-checker composition. This generic Lean theorem has not yet been instantiated on the whole case0 tree. The full H2 still has one unresolved solver, and no submission is asserted.
 
 The reference compact checker passed eight nonidentical certificate fixtures with only `propext`; the batch took 84.61 seconds. A faster sound evaluator and smaller structural covers are being developed so the final proof meets both the checker timeout and source size cap.
+
+## Single-pattern cells and fast exact coefficient checks
+
+Complement cells 18 and 19 each close with one structural pattern and exact Farkas implications. Their full exact trees and independent receipts are recorded. For cell 19, the isolated vertices are {p3,t0,t3}, and the only edge in the remaining two color classes joins p2 to p4. Exact inequalities give half capacity and isolated mass at least 11/50. Direct Lean instantiations are being checked separately.
+
+`support/PackedRadix.lean` proves the signed-integer packing and no-carry theorem for fast coefficient checks. Every dictionary value is tied to its actual coefficient vector, and an explicit bound rules out carry or borrow before radix digits are used to infer nonnegativity. The generic soundness proof compiled with the standard axioms; this is not yet a kernel verification of a complete data tree.
