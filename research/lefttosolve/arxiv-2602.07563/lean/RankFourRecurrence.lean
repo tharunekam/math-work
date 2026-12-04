@@ -53,9 +53,9 @@ def forwardNumerator (m n z : ℂ) : ℂ :=
   let n44 : ℂ := z * (1) * n43 + h4 * (d40 * d41 * d42 * d43) * n33
   n44
 
+set_option maxHeartbeats 4000000 in
 /-- Elimination from the exact natural-index, division-free R1 hypotheses.
 No determinant, factor, matching transform, or denominator is assumed nonzero. -/
-set_option maxHeartbeats 4000000 in
 theorem forwardNumerator_eq (m n : ℕ) (hm : 4 ≤ m) (hn : 4 ≤ n)
     (z : ℂ) (L : ℕ → ℕ → ℂ) (hzero : L 0 0 = 1)
     (hoff : ∀ i : ℕ, 1 ≤ i → i ≤ 4 → ∀ j : ℕ, j < i →
