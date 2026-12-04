@@ -129,6 +129,10 @@ The active construction search now targets difference-dependent residue agreemen
 
 [Actual integer-to-Euclidean transfer](audit/integer-plane-witness-transfer.md) and explicit witnesses now prove in Lean that the canonical planar minimum at 16 is at most 7, and at 18 at most 8. The exact balanced coordinates, disjointness and complete squared spectra passed ordinary kernel reduction. [Run 47438727944](checks/run-47438727944/README.md) is authoritative for all 259 declarations. [Gaussian seed scaling](research/gaussian-seed-scale-recurrence.md) gives a genuine all-cardinality construction of the classical O(n/sqrt(log n)) order, and an exact disjoint level with 2,934 points per color and 1,109 distances. It does not give the required little-o. [Quartic-field growing norm budgets](audit/quartic-growing-norm-budget.md) quantify the actual discrete cost of two tails and the bounded middle in mixed quartic fields.
 
+## Actual fixed-field windows, congruence masks and leading coefficients
+
+The orientation argument promotes the norm-element count to actual distances for fixed full windows, even after arbitrary deletion of o(n) points. Fixed nonempty periodic residue masks also have a positive actual lower constant by coprime multiplier transfer. For bounded-degree quadratic extensions the complete-window lower coefficient grows at least as D_K^(1/4-o(1)); in covered bounded-root-discriminant growing-degree families it grows exponentially, with an extra mixed-real-signature term. These are checks of proposed constructions, not the planar root or field-uniform finite-radius bounds. See the four companion notes in audit/.
+
 ## Remaining research paths
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
