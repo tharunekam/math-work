@@ -1,5 +1,5 @@
 import PhysicalImage
-import WeightedImage
+import WeightedLayout
 
 /-! Connect the charged WCF half-column transfer to actual uncovered lattice cells. -/
 namespace CapDP.WeightedPhysical
@@ -8,7 +8,11 @@ open CapDP.PhysicalImage CapDP.WeightedImage
 
 def freeRow (h r : Nat) : RowSpec := ⟨decide (h≤r),none⟩
 
-def freeLayout (h : Nat) := sample (freeRow h) (h+2) 0
+theorem freeLayoutFrom_eq (h n c : Nat) :
+    freeLayoutFrom h n c = sample (freeRow h) n c := by
+  induction n generalizing c with
+  | zero => rfl
+  | succ n ih => exact congrArg (List.cons _) (ih (c+1))
 
 def window (h n c : Nat) (occupied : Rows) : Rows :=
   (Finset.range h).filter (fun r => c≤r ∧ r<c+n ∧ r∉occupied)
@@ -67,7 +71,7 @@ theorem sample_cost (h n c : Nat) (s : Boundary) (g : Gp) :
 theorem exact_column_cost (h : Nat) (s : Boundary) (g : Gp) :
     cost (freeLayout h) (stateWord h s) (sample (digit g) (h+2) 0) =
       (Finset.range h \ (s.now∪g.first)).card := by
-  rw [freeLayout,stateWord,sample_cost,window_full]
+  rw [freeLayout,freeLayoutFrom_eq,stateWord,sample_cost,window_full]
 
 theorem free_labels (h n c : Nat) (s : Boundary) (g : Gp)
     (lo : Disjoint s.now g.first) (hi : Disjoint s.next g.middle) :
@@ -90,9 +94,10 @@ theorem actual_path (h : Nat) (bound : h≤31) (s : Boundary) (g : Gp)
     (hg : g∈groups (tilesAt h)) (lo : Disjoint s.now g.first) (hi : Disjoint s.next g.middle) :
     ImagePath (freeLayout h) 0 (stateWord h s) (sample (digit g) (h+2) 0)
       (stateWord h (advance s g)) := by
+  rw [freeLayout,freeLayoutFrom_eq]
   apply (image_characterization ..).mpr
   refine ⟨free_labels h (h+2) 0 s g lo hi,?_⟩
-  rw [freeLayout,free_word]
+  rw [free_word]
   have accepted := group_word_accepted bound hg
   exact (walk_iff_physical ..).mpr
     ((physicalWalk_iff_evaluate ..).mpr ((accept_iff_geometric_path ..).mp accepted))

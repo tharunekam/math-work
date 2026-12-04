@@ -49,7 +49,8 @@ theorem physical_column {F : Family} (valid : IsPacking 33 F) (rev : Bool) (r c 
       have lim := normalized_columns h
       simp [width] at lim hc
       omega
-    simpa only [world,absCol,Bool.false_eq_true,↓reduceIte,normalized,width,no,or_false] using cut
+    change (r,32-c) ∉ covered (chart F 16 15 true) at no
+    exact cut.trans (or_congr Iff.rfl (or_iff_left no))
   · have cc : c < 15 := hc
     have undo : 32-(32-c)=c := by omega
     have cut := registered_split valid 16 r (32-c) (by omega)
@@ -58,7 +59,9 @@ theorem physical_column {F : Family} (valid : IsPacking 33 F) (rev : Bool) (r c 
       have lim := normalized_columns h
       simp [width] at lim
       omega
-    simpa only [world,absCol,↓reduceIte,normalized,width,no,false_or,undo] using cut
+    rw [undo] at cut
+    change (r,32-c) ∉ covered (chart F 16 16 false) at no
+    exact cut.trans (or_congr Iff.rfl (or_iff_right no))
 
 noncomputable abbrev grp {F : Family} (valid : IsPacking 33 F) (rev : Bool) (c : Nat) :=
   actualGroup (normalizedValid valid rev) 15 c
@@ -139,13 +142,19 @@ theorem registered_charge_rows {F : Family} (valid : IsPacking 33 F) (rev : Bool
     have cov := physical_column valid rev r c hc
     have ages := upper_ages (normalizedValid valid rev) 15 c r
     rw [normalized_coverage] at ages
-    have zero := lag_zero valid rev c
     change (r,c) ∈ covered (normalized F rev) ↔ r ∈ (lag valid rev c 2).last ∨
       r ∈ (lag valid rev c 1).middle ∨ r ∈ (lag valid rev c 0).first at ages
-    rw [zero] at ages
-    simp only [Finset.mem_sdiff,Finset.mem_range,row,true_and,Finset.mem_union,state,pre,
-      Finset.mem_filter,holeRows,holes,here,Finset.mem_union] at *
-    tauto
+    rw [lag_zero] at ages
+    have fixed : r ∈ pre F rev c ↔ 16+r ∈ actualMask F 16 (absCol rev c) := by
+      simp only [pre,Finset.mem_filter,Finset.mem_range,row,true_and]
+    have filled : r ∈ (state valid rev c).first ∪ (grp valid rev c).first ↔
+        world 16 rev (r,c) ∈ covered F := by
+      change r ∈ ((pre F rev c ∪ ((lag valid rev c 2).last ∪ (lag valid rev c 1).middle)) ∪
+        (grp valid rev c).first) ↔ _
+      simp only [Finset.mem_union,or_assoc]
+      exact (or_congr fixed ages.symm).trans cov.symm
+    simp only [Finset.mem_sdiff,Finset.mem_range,holeRows,Finset.mem_filter,holes,
+      row,here,true_and,filled]
   · simp [holeRows,row]
 
 theorem registered_edge {F : Family} (valid : IsPacking 33 F) (rev : Bool) (c : Nat)

@@ -40,9 +40,8 @@ def bank : Bank
   | 3 => {⟨4, 9, 0⟩}
   | _ => ∅
 
-theorem check : Checked child bank profile := by
-  letI := checkedDec child bank profile
-  decide +kernel
+theorem check : Checked child bank profile :=
+  @of_decide_eq_true (Checked child bank profile) (checkedDec child bank profile) (by rfl)
 
 theorem inclusion (ins outs : List PairDigit) (digits : List Digit)
     (reads : Reads child 4 ins) (labels : Labels profile ins digits outs)
@@ -77,9 +76,8 @@ def bank : Bank
   | 5 => {⟨6, 0, 0⟩}
   | _ => ∅
 
-theorem check : Checked child bank profile := by
-  letI := checkedDec child bank profile
-  decide +kernel
+theorem check : Checked child bank profile :=
+  @of_decide_eq_true (Checked child bank profile) (checkedDec child bank profile) (by rfl)
 
 theorem inclusion (ins outs : List PairDigit) (digits : List Digit)
     (reads : Reads child 6 ins) (labels : Labels profile ins digits outs)

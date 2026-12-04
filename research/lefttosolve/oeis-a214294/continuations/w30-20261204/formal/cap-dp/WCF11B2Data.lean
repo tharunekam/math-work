@@ -1,4 +1,4 @@
-import WeightedSeam
+import WeightedLayout
 
 namespace CapDP.Packed.WCF11B2
 open CapDP.SymbolicImage

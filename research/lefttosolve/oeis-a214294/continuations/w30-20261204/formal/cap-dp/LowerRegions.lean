@@ -57,7 +57,7 @@ theorem cut_ledger (F : Family) :
     coreCost F true 15 0 + (holeRows F false 17).card =
       ((lowerHoles F).filter (fun p => 16 < p.2)).card := by
   have cut (f : Nat → Nat) (n : Nat) (hn : n ≤ 33) :
-      (∑ c ∈ Finset.range 33, if c < n then f c else 0) = prefix f n := by
+      (∑ c ∈ Finset.range 33, if c < n then f c else 0) = columnSum f n := by
     have es : (Finset.range 33).filter (fun c => c<n) = Finset.range n := by
       ext c
       simp only [Finset.mem_filter,Finset.mem_range]
@@ -70,7 +70,7 @@ theorem cut_ledger (F : Family) :
     simpa only [prefix_zero,Nat.zero_add] using forward_prefix f 16 0
   have right (f : Nat → Nat) : countFrom f true 15 0 + f 17 =
       ∑ c ∈ Finset.range 33, if 16 < c then f c else 0 := by
-    have sum : prefix f 33 = (∑ c ∈ Finset.range 33, if c < 17 then f c else 0) +
+    have sum : columnSum f 33 = (∑ c ∈ Finset.range 33, if c < 17 then f c else 0) +
         (∑ c ∈ Finset.range 33, if 16<c then f c else 0) := by
       rw [←Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
@@ -80,13 +80,13 @@ theorem cut_ledger (F : Family) :
       · simp [h,show 16<c by omega]
     rw [cut _ _ (by decide)] at sum
     have back := backward_prefix f 15 0 (by decide)
-    change countFrom f true 15 0 + prefix f 18 = prefix f 33 at back
+    change countFrom f true 15 0 + columnSum f 18 = columnSum f 33 at back
     have s := prefix_succ f 17
     omega
   constructor
-  · rw [cost_absolute,selected_columns]
+  · rw [cost_absolute,selected_columns F (fun c => c<16)]
     exact left _
-  · rw [cost_absolute,selected_columns]
+  · rw [cost_absolute,selected_columns F (fun c => 16<c)]
     exact right _
 
 theorem strict_lower (F : Family) (clearRow : ∀ p ∈ holes 33 F, p.1 ≠ 16) :
@@ -144,34 +144,63 @@ theorem registered_clear_half {F : Family} (valid : IsPacking 33 F) (rev : Bool)
   have initial : (state valid rev 0,0) ∈ seed F rev := by simp [state,seed,lag,PhysicalProjection.aged,emptyGroup]
   simpa using clear_follow valid rev (width rev) 0 (by omega) (seed F rev) 0 clear initial
 
+/-- This predicate keeps large concrete iterators outside
+the elaboration of a purely logical pair of witnesses. -/
+def RegionalPair (base : Seam) (L R : Layer Seam) : Prop :=
+  ∃ l : Seam × Nat, l ∈ L ∧ ∃ r : Seam × Nat, r ∈ R ∧ Joinable base l.1 r.1 ∧ l.2 ≤ 4 ∧
+    r.2 + (Finset.range 17 \ (l.1.second ∪ r.1.first)).card ≤ 3 ∧
+    Finset.range 17 \ (l.1.first ∪ r.1.second) = ∅ ∧
+    0 ∉ Finset.range 17 \ (l.1.second ∪ r.1.first)
+
+private theorem kept_regional_pair (base l r : Seam) (lc rc : Nat)
+    (L R K M : Layer Seam) (left : Covers K L) (right : Covers M R)
+    (lm : (l,lc) ∈ L) (rm : (r,rc) ∈ R) (join : Joinable base l r)
+    (west : lc ≤ 4) (east : rc+(Finset.range 17 \ (l.second ∪ r.first)).card ≤ 3)
+    (empty : Finset.range 17 \ (l.first ∪ r.second) = ∅)
+    (axis : 0 ∉ Finset.range 17 \ (l.second ∪ r.first)) : RegionalPair base K M := by
+  obtain ⟨a,ha,ak,ac⟩ := left (l,lc) lm
+  obtain ⟨b,hb,bk,bc⟩ := right (r,rc) rm
+  change a.1=l at ak
+  change b.1=r at bk
+  change a.2≤lc at ac
+  change b.2≤rc at bc
+  refine ⟨a,ha,b,hb,?_,ac.trans west,?_,?_,?_⟩
+  · simpa only [ak,bk] using join
+  · rw [ak,bk]
+    omega
+  · simpa only [ak,bk] using empty
+  · simpa only [ak,bk] using axis
+
 theorem q3443_lower_pair {F : Family} (valid : IsPacking 33 F)
     (clearRow : ∀ p ∈ holes 33 F, p.1 ≠ 16) (clearCol : ∀ p ∈ holes 33 F, p.2 ≠ 16)
     (west : (((holes 33 F).filter (fun p => 16 < p.1)).filter (fun p => p.2 < 16)).card = 4)
     (east : (((holes 33 F).filter (fun p => 16 < p.1)).filter (fun p => 16 < p.2)).card = 3) :
-    ∃ l ∈ run true (clearSteps F false 16 0) (seed F false),
-      ∃ r ∈ run true (clearSteps F true 15 0) (seed F true),
-        Joinable (base F) l.1 r.1 ∧ l.2 ≤ 4 ∧
-        r.2 + (Finset.range 17 \ (l.1.second ∪ r.1.first)).card ≤ 3 ∧
-        Finset.range 17 \ (l.1.first ∪ r.1.second) = ∅ ∧
-        0 ∉ Finset.range 17 \ (l.1.second ∪ r.1.first) := by
-  have cheaper (rev : Bool) := run_covers (clearSteps F rev (width rev) 0)
-    (show Covers (seed F rev) (seed F rev) from fun p hp => ⟨p,hp,rfl,le_rfl⟩)
-  obtain ⟨l,hl,lk,lc⟩ := cheaper false _ (registered_clear_half valid false clearRow)
-  obtain ⟨r,hr,rk,rc⟩ := cheaper true _ (registered_clear_half valid true clearRow)
-  change l.1 = endpoint valid false at lk
-  change r.1 = endpoint valid true at rk
-  change l.2 ≤ coreCost F false 16 0 at lc
-  change r.2 ≤ coreCost F true 15 0 at rc
+    RegionalPair (base F)
+      (run true (clearSteps F false 16 0) (seed F false))
+      (run true (clearSteps F true 15 0) (seed F true)) := by
+  have hl := registered_clear_half valid false clearRow
+  have hr := registered_clear_half valid true clearRow
+  rw [show width false=16 by rfl] at hl
+  rw [show width true=15 by rfl] at hr
+  have source (rev : Bool) (n : Nat) : Covers
+      (run true (clearSteps F rev n 0) (seed F rev))
+      (run false (clearSteps F rev n 0) (seed F rev)) :=
+    run_covers (clearSteps F rev n 0)
+      (show Covers (seed F rev) (seed F rev) from fun p hp => ⟨p,hp,rfl,le_rfl⟩)
   obtain ⟨w,e⟩ := cut_ledger F
   rw [strict_lower F clearRow,west] at w
   rw [strict_lower F clearRow,east] at e
   obtain ⟨no16,no0,_⟩ := q3443_axis_restrictions valid clearRow clearCol
-  refine ⟨l,hl,r,hr,?_,by omega,?_,?_,?_⟩
-  · rw [lk,rk]
-    exact seam_join valid
-  · rw [lk,rk,(seam_missing valid).2]
-    omega
-  · simpa only [lk,rk] using no16
-  · simpa only [lk,rk] using no0
+  have bound : coreCost F true 15 0 +
+      (Finset.range 17 \ ((endpoint valid false).second ∪ (endpoint valid true).first)).card ≤ 3 := by
+    rw [(seam_missing valid).2]
+    exact e.le
+  exact kept_regional_pair (base F) (endpoint valid false) (endpoint valid true)
+    (coreCost F false 16 0) (coreCost F true 15 0)
+    (run false (clearSteps F false 16 0) (seed F false))
+    (run false (clearSteps F true 15 0) (seed F true))
+    (run true (clearSteps F false 16 0) (seed F false))
+    (run true (clearSteps F true 15 0) (seed F true))
+    (source false 16) (source true 15) hl hr (seam_join valid) w.le bound no16 no0
 
 end CapDP.LowerPhysical

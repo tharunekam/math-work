@@ -8,6 +8,7 @@ import SymbolicStack
 #print axioms CapDP.IndexedImage.all_get
 #print axioms CapDP.IndexedImage.spells_nil
 #print axioms CapDP.IndexedImage.spells_cons
+#print axioms CapDP.IndexedImage.get_bound
 #print axioms CapDP.IndexedImage.indexed_path
 #print axioms CapDP.IndexedImage.indexed_inclusion
 #print axioms CapDP.DirectImage.sound

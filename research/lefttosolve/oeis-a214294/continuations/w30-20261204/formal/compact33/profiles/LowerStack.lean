@@ -1,7 +1,7 @@
 import InterfaceProjection
 import BitFrontier
 
-/-! Diagnostic assembly; reduced per-declaration heartbeat allowance, with unchanged mathematical statements. -/
+/-! Diagnostic assembly with unchanged statements and a bounded per-declaration elaboration allowance. -/
 set_option maxHeartbeats 150000
 
 
@@ -276,6 +276,7 @@ theorem packed_accepts_iff (base : Seam) (budget : Nat) {left right : List Coste
     refine ⟨_,lm,_,rm,(packed_join_iff ..).mpr join,?_⟩
     rw [total_spec]
     unfold joinedCost at budgetOk ⊢
+    dsimp only at budgetOk
     change lc≤pc at cl
     change rc≤qc at cr
     omega
@@ -298,15 +299,22 @@ def absArm (rev : Bool) (b : Nat) : Nat := if rev then 1-b else b
 def world (k : Nat) (rev : Bool) (p : Cell) : Cell := (k+p.1,absCol rev p.2)
 
 theorem absCol_twice (rev : Bool) {c : Nat} (hc : c < 33) :
-    absCol rev (absCol rev c) = c := by cases rev <;> simp [absCol] <;> omega
+    absCol rev (absCol rev c) = c := by
+  cases rev
+  · rfl
+  · change 32-(32-c)=c
+    omega
 
 theorem world_inj {k : Nat} {rev : Bool} {p q : Cell}
     (hp : p.2 < 33) (hq : q.2 < 33) (eq : world k rev p = world k rev q) : p = q := by
   obtain ⟨r,c⟩ := p
   obtain ⟨u,d⟩ := q
-  have e₁ := congrArg Prod.fst eq
-  have e₂ := congrArg Prod.snd eq
-  cases rev <;> simp_all [world,absCol,Prod.mk.injEq] <;> omega
+  apply Prod.ext
+  · have e : k+r=k+u := congrArg Prod.fst eq
+    change r=u
+    omega
+  · have e : absCol rev c=absCol rev d := congrArg Prod.snd eq
+    exact (absCol_twice rev hp).symm.trans ((congrArg (absCol rev) e).trans (absCol_twice rev hq))
 
 theorem shape_image (k : Nat) (rev : Bool) (i j a b : Nat) (hj : j+3 ≤ 33)
     (ha : a ≤ 1) (hb : b ≤ 1) :
@@ -319,11 +327,16 @@ theorem shape_image (k : Nat) (rev : Bool) (i j a b : Nat) (hj : j+3 ≤ 33)
   · intro hp
     obtain ⟨⟨u,v⟩,hit,eq⟩ := Finset.mem_image.mp hp
     have bounds := (mem_shape ha hb).mp hit
-    have e₁ := congrArg Prod.fst eq
-    have e₂ := congrArg Prod.snd eq
+    have e₁ : k+u=r := congrArg Prod.fst eq
+    have e₂ : absCol rev v=c := congrArg Prod.snd eq
+    rw [←e₁,←e₂]
     apply (mem_shape ha hab).mpr
-    cases rev <;> simp_all only [world,absCol,absAnchor,absArm,Bool.false_eq_true,
-      ↓reduceIte,Prod.fst,Prod.snd] <;> omega
+    cases rev
+    · change k+i ≤ k+u ∧ k+u < k+i+3 ∧ j ≤ v ∧ v < j+3 ∧ (k+u=k+i+2*a ∨ v=j+2*b)
+      omega
+    · change k+i ≤ k+u ∧ k+u < k+i+3 ∧ 30-j ≤ 32-v ∧ 32-v < 30-j+3 ∧
+        (k+u=k+i+2*a ∨ 32-v=30-j+2*(1-b))
+      omega
   · intro hp
     have bounds := (mem_shape ha hab).mp hp
     refine Finset.mem_image.mpr ⟨(r-k,absCol rev c),(mem_shape ha hb).mpr ?_,?_⟩
@@ -441,7 +454,10 @@ theorem actual_chart_disjoint {F : Family} (valid : IsPacking 33 F) {k w : Nat}
   change (vCells _ _ _ _).image (world k rev) ∈ F at tileF
   rw [origin] at tileF
   have ha : t.2.2.1.val ≤ 1 := by omega
-  have hb : absArm rev t.2.2.2.val ≤ 1 := by cases rev <;> simp [absArm] <;> omega
+  have hb : absArm rev t.2.2.2.val ≤ 1 := by
+    cases rev
+    · exact Nat.le_of_lt_succ t.2.2.2.isLt
+    · exact Nat.sub_le _ _
   have disj := lower_tile_disjoint valid ha hb (show k ≤ k+t.1.val by omega) tileF
   apply Finset.disjoint_left.mp disj
   rw [←origin]
@@ -540,7 +556,8 @@ theorem physical_column {F : Family} (valid : IsPacking 33 F) (rev : Bool) (r c 
       have lim := normalized_columns h
       simp [width] at lim hc
       omega
-    simpa only [world,absCol,Bool.false_eq_true,↓reduceIte,normalized,width,no,or_false] using cut
+    change (r,32-c) ∉ covered (chart F 16 15 true) at no
+    exact cut.trans (or_congr Iff.rfl (or_iff_left no))
   · have cc : c < 15 := hc
     have undo : 32-(32-c)=c := by omega
     have cut := registered_split valid 16 r (32-c) (by omega)
@@ -549,7 +566,9 @@ theorem physical_column {F : Family} (valid : IsPacking 33 F) (rev : Bool) (r c 
       have lim := normalized_columns h
       simp [width] at lim
       omega
-    simpa only [world,absCol,↓reduceIte,normalized,width,no,false_or,undo] using cut
+    rw [undo] at cut
+    change (r,32-c) ∉ covered (chart F 16 16 false) at no
+    exact cut.trans (or_congr Iff.rfl (or_iff_right no))
 
 noncomputable abbrev grp {F : Family} (valid : IsPacking 33 F) (rev : Bool) (c : Nat) :=
   actualGroup (normalizedValid valid rev) 15 c
@@ -630,13 +649,19 @@ theorem registered_charge_rows {F : Family} (valid : IsPacking 33 F) (rev : Bool
     have cov := physical_column valid rev r c hc
     have ages := upper_ages (normalizedValid valid rev) 15 c r
     rw [normalized_coverage] at ages
-    have zero := lag_zero valid rev c
     change (r,c) ∈ covered (normalized F rev) ↔ r ∈ (lag valid rev c 2).last ∨
       r ∈ (lag valid rev c 1).middle ∨ r ∈ (lag valid rev c 0).first at ages
-    rw [zero] at ages
-    simp only [Finset.mem_sdiff,Finset.mem_range,row,true_and,Finset.mem_union,state,pre,
-      Finset.mem_filter,holeRows,holes,here,Finset.mem_union] at *
-    tauto
+    rw [lag_zero] at ages
+    have fixed : r ∈ pre F rev c ↔ 16+r ∈ actualMask F 16 (absCol rev c) := by
+      simp only [pre,Finset.mem_filter,Finset.mem_range,row,true_and]
+    have filled : r ∈ (state valid rev c).first ∪ (grp valid rev c).first ↔
+        world 16 rev (r,c) ∈ covered F := by
+      change r ∈ ((pre F rev c ∪ ((lag valid rev c 2).last ∪ (lag valid rev c 1).middle)) ∪
+        (grp valid rev c).first) ↔ _
+      simp only [Finset.mem_union,or_assoc]
+      exact (or_congr fixed ages.symm).trans cov.symm
+    simp only [Finset.mem_sdiff,Finset.mem_range,holeRows,Finset.mem_filter,holes,
+      row,here,true_and,filled]
   · simp [holeRows,row]
 
 theorem registered_edge {F : Family} (valid : IsPacking 33 F) (rev : Bool) (c : Nat)
@@ -803,7 +828,7 @@ theorem seam_missing {F : Family} (valid : IsPacking 33 F) :
   · ext r
     by_cases hr : r < 17
     · have hit := registered_split valid 16 r 16 (by decide)
-      have on : world 16 false (r,16) ∈ board 33 := mem_board.mpr ⟨by change 16+r<33; omega,by decide⟩
+      have on : world 16 false (r,16) ∈ board 33 := mem_board.mpr ⟨by change 16+r<33; omega,by change 16<33; decide⟩
       simp only [Finset.mem_sdiff,Finset.mem_range,hr,true_and,Finset.mem_union,endpoint_first,
         endpoint_second,holeRows,Finset.mem_filter,holes,on,pre_at]
       change ¬((16+r ∈ actualMask F 16 16 ∨ (r,16) ∈ covered (normalized F false)) ∨
@@ -813,7 +838,7 @@ theorem seam_missing {F : Family} (valid : IsPacking 33 F) :
   · ext r
     by_cases hr : r < 17
     · have hit := registered_split valid 16 r 17 (by decide)
-      have on : world 16 false (r,17) ∈ board 33 := mem_board.mpr ⟨by change 16+r<33; omega,by decide⟩
+      have on : world 16 false (r,17) ∈ board 33 := mem_board.mpr ⟨by change 16+r<33; omega,by change 17<33; decide⟩
       simp only [Finset.mem_sdiff,Finset.mem_range,hr,true_and,Finset.mem_union,endpoint_second,
         endpoint_first,holeRows,Finset.mem_filter,holes,on,pre_at]
       change ¬((16+r ∈ actualMask F 16 17 ∨ (r,17) ∈ covered (normalized F false)) ∨
@@ -826,6 +851,11 @@ theorem seam_missing_card {F : Family} (valid : IsPacking 33 F) :
       (holeRows F false 16).card + (holeRows F false 17).card := by
   rw [newHoles,(seam_missing valid).1,(seam_missing valid).2]
 
+private theorem pair_accepts (core : Finset Nat) (base l r : Seam) (lc rc budget : Nat)
+    (L R : Layer Seam) (hl : (l,lc) ∈ L) (hr : (r,rc) ∈ R) (j : Joinable base l r)
+    (h : joinedCost core l r lc rc ≤ budget) : Accepts core base budget L R :=
+  ⟨(l,lc),hl,(r,rc),hr,j,h⟩
+
 /-- The numerical result of a finite half checker can be consumed immediately:
 the exact original endpoints occur in its raw physical layers, and all of its
 minimum-cost states preserve acceptance. -/
@@ -835,9 +865,20 @@ theorem registered_acceptance {F : Family} (valid : IsPacking 33 F) (budget : Na
     Accepts (Finset.range 17) (base F) budget
       (run true (steps F false 16 0) (seed F false))
       (run true (steps F true 15 0) (seed F true)) := by
-  apply (accepts_run_iff ..).mpr
-  refine ⟨_,registered_half valid false,_,registered_half valid true,seam_join valid,?_⟩
-  simpa only [joinedCost,seam_missing_card valid] using bound
+  have hl := registered_half valid false
+  have hr := registered_half valid true
+  rw [show width false=16 by rfl] at hl
+  rw [show width true=15 by rfl] at hr
+  have j := seam_join valid
+  have cost : joinedCost (Finset.range 17) (endpoint valid false) (endpoint valid true)
+      (coreCost F false 16 0) (coreCost F true 15 0) ≤ budget := by
+    simpa only [joinedCost,seam_missing_card valid] using bound
+  exact (accepts_run_iff (Finset.range 17) (base F) budget (seed F false) (seed F true)
+    (steps F false 16 0) (steps F true 15 0)).mpr
+    (pair_accepts (Finset.range 17) (base F) (endpoint valid false) (endpoint valid true)
+      (coreCost F false 16 0) (coreCost F true 15 0) budget
+      (run false (steps F false 16 0) (seed F false)) (run false (steps F true 15 0) (seed F true))
+      hl hr j cost)
 
 end CapDP.LowerPhysical
 
@@ -873,8 +914,7 @@ theorem mem_columnPoints (F : Family) (r c j : Nat) :
     refine Finset.mem_image.mpr ⟨r-16,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),?_⟩,?_⟩
     · change (16+(r-16),j) ∈ holes 33 F
       rwa [eq]
-    · change (16+(r-16),j)=(r,j)
-      rw [eq]
+    · rw [eq]
 
 theorem lower_columns (F : Family) :
     (Finset.range 33).biUnion (columnPoints F) = lowerHoles F := by
@@ -917,24 +957,24 @@ theorem cost_absolute (F : Family) (rev : Bool) (n c : Nat) :
   | zero => rfl
   | succ n ih => rw [coreCost,countFrom,holeRows_abs F rev c,ih]
 
-def prefix (f : Nat → Nat) (n : Nat) : Nat := ∑ i ∈ Finset.range n, f i
+def columnSum (f : Nat → Nat) (n : Nat) : Nat := ∑ i ∈ Finset.range n, f i
 
-theorem prefix_succ (f : Nat → Nat) (n : Nat) : prefix f (n+1) = prefix f n + f n := by
+theorem prefix_succ (f : Nat → Nat) (n : Nat) : columnSum f (n+1) = columnSum f n + f n := by
   exact Finset.sum_range_succ _ _
 
 theorem forward_prefix (f : Nat → Nat) (n c : Nat) :
-    prefix f c + countFrom f false n c = prefix f (c+n) := by
+    columnSum f c + countFrom f false n c = columnSum f (c+n) := by
   induction n generalizing c with
   | zero => simp [countFrom]
   | succ n ih =>
     have h := ih (c+1)
     rw [prefix_succ] at h
-    change prefix f c + (f c + countFrom f false n (c+1)) = prefix f (c+(n+1))
+    change columnSum f c + (f c + countFrom f false n (c+1)) = columnSum f (c+(n+1))
     rw [show c+(n+1)=c+1+n by omega]
     omega
 
 theorem backward_prefix (f : Nat → Nat) (n c : Nat) (fit : c+n ≤ 33) :
-    countFrom f true n c + prefix f (33-c-n) = prefix f (33-c) := by
+    countFrom f true n c + columnSum f (33-c-n) = columnSum f (33-c) := by
   induction n generalizing c with
   | zero => simp [countFrom]
   | succ n ih =>
@@ -944,10 +984,10 @@ theorem backward_prefix (f : Nat → Nat) (n c : Nat) (fit : c+n ≤ 33) :
     rw [rest,next] at h
     have p := prefix_succ f (32-c)
     rw [show 32-c+1=33-c by omega] at p
-    change (f (32-c) + countFrom f true n (c+1)) + prefix f (33-c-(n+1)) = prefix f (33-c)
+    change (f (32-c) + countFrom f true n (c+1)) + columnSum f (33-c-(n+1)) = columnSum f (33-c)
     omega
 
-theorem prefix_zero (f : Nat → Nat) : prefix f 0 = 0 := by simp [prefix]
+theorem prefix_zero (f : Nat → Nat) : columnSum f 0 = 0 := by simp [columnSum]
 
 /-- The two sweep intervals meet at columns sixteen and seventeen. -/
 theorem account (f : Nat → Nat) :
@@ -956,10 +996,10 @@ theorem account (f : Nat → Nat) :
   have left := forward_prefix f 16 0
   rw [prefix_zero] at left
   have right := backward_prefix f 15 0 (by decide)
-  change countFrom f true 15 0 + prefix f 18 = prefix f 33 at right
+  change countFrom f true 15 0 + columnSum f 18 = columnSum f 33 at right
   have a := prefix_succ f 16
   have b := prefix_succ f 17
-  change _ = prefix f 33
+  change _ = columnSum f 33
   omega
 
 theorem full_lower_ledger (F : Family) :
@@ -1075,7 +1115,7 @@ theorem cut_ledger (F : Family) :
     coreCost F true 15 0 + (holeRows F false 17).card =
       ((lowerHoles F).filter (fun p => 16 < p.2)).card := by
   have cut (f : Nat → Nat) (n : Nat) (hn : n ≤ 33) :
-      (∑ c ∈ Finset.range 33, if c < n then f c else 0) = prefix f n := by
+      (∑ c ∈ Finset.range 33, if c < n then f c else 0) = columnSum f n := by
     have es : (Finset.range 33).filter (fun c => c<n) = Finset.range n := by
       ext c
       simp only [Finset.mem_filter,Finset.mem_range]
@@ -1088,7 +1128,7 @@ theorem cut_ledger (F : Family) :
     simpa only [prefix_zero,Nat.zero_add] using forward_prefix f 16 0
   have right (f : Nat → Nat) : countFrom f true 15 0 + f 17 =
       ∑ c ∈ Finset.range 33, if 16 < c then f c else 0 := by
-    have sum : prefix f 33 = (∑ c ∈ Finset.range 33, if c < 17 then f c else 0) +
+    have sum : columnSum f 33 = (∑ c ∈ Finset.range 33, if c < 17 then f c else 0) +
         (∑ c ∈ Finset.range 33, if 16<c then f c else 0) := by
       rw [←Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
@@ -1098,13 +1138,13 @@ theorem cut_ledger (F : Family) :
       · simp [h,show 16<c by omega]
     rw [cut _ _ (by decide)] at sum
     have back := backward_prefix f 15 0 (by decide)
-    change countFrom f true 15 0 + prefix f 18 = prefix f 33 at back
+    change countFrom f true 15 0 + columnSum f 18 = columnSum f 33 at back
     have s := prefix_succ f 17
     omega
   constructor
-  · rw [cost_absolute,selected_columns]
+  · rw [cost_absolute,selected_columns F (fun c => c<16)]
     exact left _
-  · rw [cost_absolute,selected_columns]
+  · rw [cost_absolute,selected_columns F (fun c => 16<c)]
     exact right _
 
 theorem strict_lower (F : Family) (clearRow : ∀ p ∈ holes 33 F, p.1 ≠ 16) :
@@ -1162,35 +1202,64 @@ theorem registered_clear_half {F : Family} (valid : IsPacking 33 F) (rev : Bool)
   have initial : (state valid rev 0,0) ∈ seed F rev := by simp [state,seed,lag,PhysicalProjection.aged,emptyGroup]
   simpa using clear_follow valid rev (width rev) 0 (by omega) (seed F rev) 0 clear initial
 
+/-- This predicate keeps large concrete iterators outside
+the elaboration of a purely logical pair of witnesses. -/
+def RegionalPair (base : Seam) (L R : Layer Seam) : Prop :=
+  ∃ l : Seam × Nat, l ∈ L ∧ ∃ r : Seam × Nat, r ∈ R ∧ Joinable base l.1 r.1 ∧ l.2 ≤ 4 ∧
+    r.2 + (Finset.range 17 \ (l.1.second ∪ r.1.first)).card ≤ 3 ∧
+    Finset.range 17 \ (l.1.first ∪ r.1.second) = ∅ ∧
+    0 ∉ Finset.range 17 \ (l.1.second ∪ r.1.first)
+
+private theorem kept_regional_pair (base l r : Seam) (lc rc : Nat)
+    (L R K M : Layer Seam) (left : Covers K L) (right : Covers M R)
+    (lm : (l,lc) ∈ L) (rm : (r,rc) ∈ R) (join : Joinable base l r)
+    (west : lc ≤ 4) (east : rc+(Finset.range 17 \ (l.second ∪ r.first)).card ≤ 3)
+    (empty : Finset.range 17 \ (l.first ∪ r.second) = ∅)
+    (axis : 0 ∉ Finset.range 17 \ (l.second ∪ r.first)) : RegionalPair base K M := by
+  obtain ⟨a,ha,ak,ac⟩ := left (l,lc) lm
+  obtain ⟨b,hb,bk,bc⟩ := right (r,rc) rm
+  change a.1=l at ak
+  change b.1=r at bk
+  change a.2≤lc at ac
+  change b.2≤rc at bc
+  refine ⟨a,ha,b,hb,?_,ac.trans west,?_,?_,?_⟩
+  · simpa only [ak,bk] using join
+  · rw [ak,bk]
+    omega
+  · simpa only [ak,bk] using empty
+  · simpa only [ak,bk] using axis
+
 theorem q3443_lower_pair {F : Family} (valid : IsPacking 33 F)
     (clearRow : ∀ p ∈ holes 33 F, p.1 ≠ 16) (clearCol : ∀ p ∈ holes 33 F, p.2 ≠ 16)
     (west : (((holes 33 F).filter (fun p => 16 < p.1)).filter (fun p => p.2 < 16)).card = 4)
     (east : (((holes 33 F).filter (fun p => 16 < p.1)).filter (fun p => 16 < p.2)).card = 3) :
-    ∃ l ∈ run true (clearSteps F false 16 0) (seed F false),
-      ∃ r ∈ run true (clearSteps F true 15 0) (seed F true),
-        Joinable (base F) l.1 r.1 ∧ l.2 ≤ 4 ∧
-        r.2 + (Finset.range 17 \ (l.1.second ∪ r.1.first)).card ≤ 3 ∧
-        Finset.range 17 \ (l.1.first ∪ r.1.second) = ∅ ∧
-        0 ∉ Finset.range 17 \ (l.1.second ∪ r.1.first) := by
-  have cheaper (rev : Bool) := run_covers (clearSteps F rev (width rev) 0)
-    (show Covers (seed F rev) (seed F rev) from fun p hp => ⟨p,hp,rfl,le_rfl⟩)
-  obtain ⟨l,hl,lk,lc⟩ := cheaper false _ (registered_clear_half valid false clearRow)
-  obtain ⟨r,hr,rk,rc⟩ := cheaper true _ (registered_clear_half valid true clearRow)
-  change l.1 = endpoint valid false at lk
-  change r.1 = endpoint valid true at rk
-  change l.2 ≤ coreCost F false 16 0 at lc
-  change r.2 ≤ coreCost F true 15 0 at rc
+    RegionalPair (base F)
+      (run true (clearSteps F false 16 0) (seed F false))
+      (run true (clearSteps F true 15 0) (seed F true)) := by
+  have hl := registered_clear_half valid false clearRow
+  have hr := registered_clear_half valid true clearRow
+  rw [show width false=16 by rfl] at hl
+  rw [show width true=15 by rfl] at hr
+  have source (rev : Bool) (n : Nat) : Covers
+      (run true (clearSteps F rev n 0) (seed F rev))
+      (run false (clearSteps F rev n 0) (seed F rev)) :=
+    run_covers (clearSteps F rev n 0)
+      (show Covers (seed F rev) (seed F rev) from fun p hp => ⟨p,hp,rfl,le_rfl⟩)
   obtain ⟨w,e⟩ := cut_ledger F
   rw [strict_lower F clearRow,west] at w
   rw [strict_lower F clearRow,east] at e
   obtain ⟨no16,no0,_⟩ := q3443_axis_restrictions valid clearRow clearCol
-  refine ⟨l,hl,r,hr,?_,by omega,?_,?_,?_⟩
-  · rw [lk,rk]
-    exact seam_join valid
-  · rw [lk,rk,(seam_missing valid).2]
-    omega
-  · simpa only [lk,rk] using no16
-  · simpa only [lk,rk] using no0
+  have bound : coreCost F true 15 0 +
+      (Finset.range 17 \ ((endpoint valid false).second ∪ (endpoint valid true).first)).card ≤ 3 := by
+    rw [(seam_missing valid).2]
+    exact e.le
+  exact kept_regional_pair (base F) (endpoint valid false) (endpoint valid true)
+    (coreCost F false 16 0) (coreCost F true 15 0)
+    (run false (clearSteps F false 16 0) (seed F false))
+    (run false (clearSteps F true 15 0) (seed F true))
+    (run true (clearSteps F false 16 0) (seed F false))
+    (run true (clearSteps F true 15 0) (seed F true))
+    (source false 16) (source true 15) hl hr (seam_join valid) w.le bound no16 no0
 
 end CapDP.LowerPhysical
 

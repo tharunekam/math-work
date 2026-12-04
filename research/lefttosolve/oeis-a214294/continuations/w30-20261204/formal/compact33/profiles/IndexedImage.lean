@@ -87,8 +87,10 @@ theorem spells_cons {contexts : Array Context} {idx : Nat} {r : RowSpec} {rs : L
   cases h with
   | cons here rest => exact ⟨_,here,rest⟩
 
-private theorem get_bound {α : Type} (xs : Array α) (i : Nat) (x : α) (hit : xs[i]?=some x) :
-    i < xs.size := of_getElem?_eq_some hit
+theorem get_bound {α : Type} (xs : Array α) (i : Nat) (x : α) (hit : xs[i]?=some x) :
+    i < xs.size := by
+  obtain ⟨inside,_⟩ := Array.getElem?_eq_some_iff.mp hit
+  exact inside
 
 /-- The proof follows only the actual physical row of interest. The
 checker establishes all permitted alternatives by direct indexed equality. -/

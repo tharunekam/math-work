@@ -1,4 +1,5 @@
 import WCF11B2Data
+import WeightedSeam
 
 namespace CapDP.Packed.WCF11B2.Seam
 open CapDP.SymbolicImage CapDP.WeightedSeam CapDP.GeometryTransfer CapDP.PhysicalImage

@@ -119,7 +119,7 @@ theorem seam_missing {F : Family} (valid : IsPacking 33 F) :
   · ext r
     by_cases hr : r < 17
     · have hit := registered_split valid 16 r 16 (by decide)
-      have on : world 16 false (r,16) ∈ board 33 := mem_board.mpr ⟨by change 16+r<33; omega,by decide⟩
+      have on : world 16 false (r,16) ∈ board 33 := mem_board.mpr ⟨by change 16+r<33; omega,by change 16<33; decide⟩
       simp only [Finset.mem_sdiff,Finset.mem_range,hr,true_and,Finset.mem_union,endpoint_first,
         endpoint_second,holeRows,Finset.mem_filter,holes,on,pre_at]
       change ¬((16+r ∈ actualMask F 16 16 ∨ (r,16) ∈ covered (normalized F false)) ∨
@@ -129,7 +129,7 @@ theorem seam_missing {F : Family} (valid : IsPacking 33 F) :
   · ext r
     by_cases hr : r < 17
     · have hit := registered_split valid 16 r 17 (by decide)
-      have on : world 16 false (r,17) ∈ board 33 := mem_board.mpr ⟨by change 16+r<33; omega,by decide⟩
+      have on : world 16 false (r,17) ∈ board 33 := mem_board.mpr ⟨by change 16+r<33; omega,by change 17<33; decide⟩
       simp only [Finset.mem_sdiff,Finset.mem_range,hr,true_and,Finset.mem_union,endpoint_second,
         endpoint_first,holeRows,Finset.mem_filter,holes,on,pre_at]
       change ¬((16+r ∈ actualMask F 16 17 ∨ (r,17) ∈ covered (normalized F false)) ∨
@@ -142,6 +142,11 @@ theorem seam_missing_card {F : Family} (valid : IsPacking 33 F) :
       (holeRows F false 16).card + (holeRows F false 17).card := by
   rw [newHoles,(seam_missing valid).1,(seam_missing valid).2]
 
+private theorem pair_accepts (core : Finset Nat) (base l r : Seam) (lc rc budget : Nat)
+    (L R : Layer Seam) (hl : (l,lc) ∈ L) (hr : (r,rc) ∈ R) (j : Joinable base l r)
+    (h : joinedCost core l r lc rc ≤ budget) : Accepts core base budget L R :=
+  ⟨(l,lc),hl,(r,rc),hr,j,h⟩
+
 /-- The numerical result of a finite half checker can be consumed immediately:
 the exact original endpoints occur in its raw physical layers, and all of its
 minimum-cost states preserve acceptance. -/
@@ -151,8 +156,19 @@ theorem registered_acceptance {F : Family} (valid : IsPacking 33 F) (budget : Na
     Accepts (Finset.range 17) (base F) budget
       (run true (steps F false 16 0) (seed F false))
       (run true (steps F true 15 0) (seed F true)) := by
-  apply (accepts_run_iff ..).mpr
-  refine ⟨_,registered_half valid false,_,registered_half valid true,seam_join valid,?_⟩
-  simpa only [joinedCost,seam_missing_card valid] using bound
+  have hl := registered_half valid false
+  have hr := registered_half valid true
+  rw [show width false=16 by rfl] at hl
+  rw [show width true=15 by rfl] at hr
+  have j := seam_join valid
+  have cost : joinedCost (Finset.range 17) (endpoint valid false) (endpoint valid true)
+      (coreCost F false 16 0) (coreCost F true 15 0) ≤ budget := by
+    simpa only [joinedCost,seam_missing_card valid] using bound
+  exact (accepts_run_iff (Finset.range 17) (base F) budget (seed F false) (seed F true)
+    (steps F false 16 0) (steps F true 15 0)).mpr
+    (pair_accepts (Finset.range 17) (base F) (endpoint valid false) (endpoint valid true)
+      (coreCost F false 16 0) (coreCost F true 15 0) budget
+      (run false (steps F false 16 0) (seed F false)) (run false (steps F true 15 0) (seed F true))
+      hl hr j cost)
 
 end CapDP.LowerPhysical

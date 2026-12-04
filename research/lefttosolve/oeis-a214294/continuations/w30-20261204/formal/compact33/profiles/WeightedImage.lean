@@ -118,7 +118,7 @@ theorem indexed_path (child : Children) (dead : ∀ i, child 0 i=0)
     Reads child dst outs := by
   induction trajectory generalizing ctx idx src dst rem with
   | done =>
-    have checked := pass idx (of_getElem?_eq_some root)
+    have checked := pass idx (get_bound work idx _ root)
     simp only [checkedAt,root,spells_nil spelling] at checked
     exact terminal_reads src dst rem checked exactCost readable
   | @step row rs q t d g is gs os allow move rest ih =>
@@ -130,7 +130,7 @@ theorem indexed_path (child : Children) (dead : ∀ i, child 0 i=0)
     · change Reads child (child src d) is at readable
       rw [empty] at readable
       exact (dead_rejects child dead _ readable).elim
-    have checked := pass idx (of_getElem?_eq_some root)
+    have checked := pass idx (get_bound work idx _ root)
     simp only [checkedAt,root,here] at checked
     change rem=charge row d g + cost rs is gs at exactCost
     have next := productive_choice child row ⟨src,dst,q⟩ rem

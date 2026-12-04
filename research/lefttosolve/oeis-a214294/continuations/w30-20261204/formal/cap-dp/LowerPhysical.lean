@@ -13,15 +13,22 @@ def absArm (rev : Bool) (b : Nat) : Nat := if rev then 1-b else b
 def world (k : Nat) (rev : Bool) (p : Cell) : Cell := (k+p.1,absCol rev p.2)
 
 theorem absCol_twice (rev : Bool) {c : Nat} (hc : c < 33) :
-    absCol rev (absCol rev c) = c := by cases rev <;> simp [absCol] <;> omega
+    absCol rev (absCol rev c) = c := by
+  cases rev
+  · rfl
+  · change 32-(32-c)=c
+    omega
 
 theorem world_inj {k : Nat} {rev : Bool} {p q : Cell}
     (hp : p.2 < 33) (hq : q.2 < 33) (eq : world k rev p = world k rev q) : p = q := by
   obtain ⟨r,c⟩ := p
   obtain ⟨u,d⟩ := q
-  have e₁ := congrArg Prod.fst eq
-  have e₂ := congrArg Prod.snd eq
-  cases rev <;> simp_all [world,absCol,Prod.mk.injEq] <;> omega
+  apply Prod.ext
+  · have e : k+r=k+u := congrArg Prod.fst eq
+    change r=u
+    omega
+  · have e : absCol rev c=absCol rev d := congrArg Prod.snd eq
+    exact (absCol_twice rev hp).symm.trans ((congrArg (absCol rev) e).trans (absCol_twice rev hq))
 
 theorem shape_image (k : Nat) (rev : Bool) (i j a b : Nat) (hj : j+3 ≤ 33)
     (ha : a ≤ 1) (hb : b ≤ 1) :
@@ -34,11 +41,16 @@ theorem shape_image (k : Nat) (rev : Bool) (i j a b : Nat) (hj : j+3 ≤ 33)
   · intro hp
     obtain ⟨⟨u,v⟩,hit,eq⟩ := Finset.mem_image.mp hp
     have bounds := (mem_shape ha hb).mp hit
-    have e₁ := congrArg Prod.fst eq
-    have e₂ := congrArg Prod.snd eq
+    have e₁ : k+u=r := congrArg Prod.fst eq
+    have e₂ : absCol rev v=c := congrArg Prod.snd eq
+    rw [←e₁,←e₂]
     apply (mem_shape ha hab).mpr
-    cases rev <;> simp_all only [world,absCol,absAnchor,absArm,Bool.false_eq_true,
-      ↓reduceIte,Prod.fst,Prod.snd] <;> omega
+    cases rev
+    · change k+i ≤ k+u ∧ k+u < k+i+3 ∧ j ≤ v ∧ v < j+3 ∧ (k+u=k+i+2*a ∨ v=j+2*b)
+      omega
+    · change k+i ≤ k+u ∧ k+u < k+i+3 ∧ 30-j ≤ 32-v ∧ 32-v < 30-j+3 ∧
+        (k+u=k+i+2*a ∨ 32-v=30-j+2*(1-b))
+      omega
   · intro hp
     have bounds := (mem_shape ha hab).mp hp
     refine Finset.mem_image.mpr ⟨(r-k,absCol rev c),(mem_shape ha hb).mpr ?_,?_⟩
@@ -156,7 +168,10 @@ theorem actual_chart_disjoint {F : Family} (valid : IsPacking 33 F) {k w : Nat}
   change (vCells _ _ _ _).image (world k rev) ∈ F at tileF
   rw [origin] at tileF
   have ha : t.2.2.1.val ≤ 1 := by omega
-  have hb : absArm rev t.2.2.2.val ≤ 1 := by cases rev <;> simp [absArm] <;> omega
+  have hb : absArm rev t.2.2.2.val ≤ 1 := by
+    cases rev
+    · exact Nat.le_of_lt_succ t.2.2.2.isLt
+    · exact Nat.sub_le _ _
   have disj := lower_tile_disjoint valid ha hb (show k ≤ k+t.1.val by omega) tileF
   apply Finset.disjoint_left.mp disj
   rw [←origin]

@@ -273,6 +273,7 @@ theorem packed_accepts_iff (base : Seam) (budget : Nat) {left right : List Coste
     refine ⟨_,lm,_,rm,(packed_join_iff ..).mpr join,?_⟩
     rw [total_spec]
     unfold joinedCost at budgetOk ⊢
+    dsimp only at budgetOk
     change lc≤pc at cl
     change rc≤qc at cr
     omega

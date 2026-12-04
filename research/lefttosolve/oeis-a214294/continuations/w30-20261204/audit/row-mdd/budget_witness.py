@@ -22,7 +22,7 @@ def encode(d,front,B):
     return bytes(out)
 def read(data):
     assert data[:4]==b'WCF1';s=Input(data[4:]);h=s.nat();B=s.nat();n=s.nat()
-    assert h==16 and B in (2,3,4)
+    assert 1<=h<=16 and B in (2,3,4)
     nodes=[None,None];lev=[0,0];canonical={}
     for _ in range(n):
         mask=s.byte();assert 1<=mask<16
@@ -85,20 +85,23 @@ def verify(raw):
                 cost=sum(not (w or v) for w,v in pairs) if lev[a]>2 else 0
                 out+=compatible(ca,cb,charged-cost)
         return out
-    assert compatible(front[16][2],front[15][2],0)==0
+    four_count=compatible(front[16][2],front[15][2],0)
+    if h>=11:assert four_count==0
+    if h==9:assert four_count==54
     strata={}
     if B>=3:
         for w,e in ((2,2),(2,3),(3,2)):
             strata[str((w,e))]=compatible(front[16][w],front[15][e],5-w-e)
-        assert list(strata.values())==[7,9,14]
-    return dict(nodes=len(nodes)-2,half_budget=B,columns=16,raw_inclusions=obligations,
+        if h==16:assert list(strata.values())==[7,9,14]
+    return dict(height=h,nodes=len(nodes)-2,half_budget=B,columns=16,raw_inclusions=obligations,
                 checked_row_obligations=included.cache_info().currsize,moves=step.cache_info().currsize,
                 seam_obligations=compatible.cache_info().currsize,five_hole_endpoint_counts=strata,
-                empty_zero_hole_seam=True)
+                four_hole_endpoint_count=four_count,empty_zero_hole_seam=(four_count==0))
 def main():
     action,packet_name,out=sys.argv[1:];p=Path(packet_name)
     if action.startswith('make'):
-        B=int(action.split('-')[1]);d,front,_=run(16,B,True);raw=encode(d,front,B)
+        args=list(map(int,action.split('-')[1:]));B=args[0];height=args[1] if len(args)>1 else 16
+        d,front,_=run(height,B,True);raw=encode(d,front,B)
         p.write_bytes(zlib.compress(raw,9))
     else:raw=zlib.decompress(p.read_bytes())
     started=time.monotonic();r=verify(raw);wire=p.read_bytes()

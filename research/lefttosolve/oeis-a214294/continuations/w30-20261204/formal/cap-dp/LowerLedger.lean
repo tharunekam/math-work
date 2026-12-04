@@ -29,8 +29,7 @@ theorem mem_columnPoints (F : Family) (r c j : Nat) :
     refine Finset.mem_image.mpr ⟨r-16,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),?_⟩,?_⟩
     · change (16+(r-16),j) ∈ holes 33 F
       rwa [eq]
-    · change (16+(r-16),j)=(r,j)
-      rw [eq]
+    · rw [eq]
 
 theorem lower_columns (F : Family) :
     (Finset.range 33).biUnion (columnPoints F) = lowerHoles F := by
@@ -73,24 +72,24 @@ theorem cost_absolute (F : Family) (rev : Bool) (n c : Nat) :
   | zero => rfl
   | succ n ih => rw [coreCost,countFrom,holeRows_abs F rev c,ih]
 
-def prefix (f : Nat → Nat) (n : Nat) : Nat := ∑ i ∈ Finset.range n, f i
+def columnSum (f : Nat → Nat) (n : Nat) : Nat := ∑ i ∈ Finset.range n, f i
 
-theorem prefix_succ (f : Nat → Nat) (n : Nat) : prefix f (n+1) = prefix f n + f n := by
+theorem prefix_succ (f : Nat → Nat) (n : Nat) : columnSum f (n+1) = columnSum f n + f n := by
   exact Finset.sum_range_succ _ _
 
 theorem forward_prefix (f : Nat → Nat) (n c : Nat) :
-    prefix f c + countFrom f false n c = prefix f (c+n) := by
+    columnSum f c + countFrom f false n c = columnSum f (c+n) := by
   induction n generalizing c with
   | zero => simp [countFrom]
   | succ n ih =>
     have h := ih (c+1)
     rw [prefix_succ] at h
-    change prefix f c + (f c + countFrom f false n (c+1)) = prefix f (c+(n+1))
+    change columnSum f c + (f c + countFrom f false n (c+1)) = columnSum f (c+(n+1))
     rw [show c+(n+1)=c+1+n by omega]
     omega
 
 theorem backward_prefix (f : Nat → Nat) (n c : Nat) (fit : c+n ≤ 33) :
-    countFrom f true n c + prefix f (33-c-n) = prefix f (33-c) := by
+    countFrom f true n c + columnSum f (33-c-n) = columnSum f (33-c) := by
   induction n generalizing c with
   | zero => simp [countFrom]
   | succ n ih =>
@@ -100,10 +99,10 @@ theorem backward_prefix (f : Nat → Nat) (n c : Nat) (fit : c+n ≤ 33) :
     rw [rest,next] at h
     have p := prefix_succ f (32-c)
     rw [show 32-c+1=33-c by omega] at p
-    change (f (32-c) + countFrom f true n (c+1)) + prefix f (33-c-(n+1)) = prefix f (33-c)
+    change (f (32-c) + countFrom f true n (c+1)) + columnSum f (33-c-(n+1)) = columnSum f (33-c)
     omega
 
-theorem prefix_zero (f : Nat → Nat) : prefix f 0 = 0 := by simp [prefix]
+theorem prefix_zero (f : Nat → Nat) : columnSum f 0 = 0 := by simp [columnSum]
 
 /-- The two sweep intervals meet at columns sixteen and seventeen. -/
 theorem account (f : Nat → Nat) :
@@ -112,10 +111,10 @@ theorem account (f : Nat → Nat) :
   have left := forward_prefix f 16 0
   rw [prefix_zero] at left
   have right := backward_prefix f 15 0 (by decide)
-  change countFrom f true 15 0 + prefix f 18 = prefix f 33 at right
+  change countFrom f true 15 0 + columnSum f 18 = columnSum f 33 at right
   have a := prefix_succ f 16
   have b := prefix_succ f 17
-  change _ = prefix f 33
+  change _ = columnSum f 33
   omega
 
 theorem full_lower_ledger (F : Family) :

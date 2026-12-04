@@ -88,7 +88,7 @@ theorem seven_reflect (q : Counts) (shape : sevenShape q) :
     sevenShape (reflectRowCounts q) := by
   obtain ⟨n,w,c,e,s,patterns⟩ := shape
   rcases patterns with p | p | p | p <;>
-    simp_all only [sevenShape,reflectRowCounts]
+    simp_all [sevenShape,reflectRowCounts]
 
 theorem normalize_seven {F : Family} (valid : IsPacking 33 F)
     (shape : sevenShape (ofHoles (holes 33 F))) :
