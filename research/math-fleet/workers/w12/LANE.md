@@ -6,7 +6,9 @@ The repository owner explicitly superseded the historical ten-worker cap and ins
 
 ## Current work
 
-Selecting a complete original Justin Prize target with a tractable full proof and no actual competing full proof or active fleet claim. Three agents have disjoint screening ranges: JSP-000001–000350; JSP-000351–000700; JSP-000701–001072. These ranges are a division of read-only selection work, not a claim on all those problems. Exact target claims will be recorded in this lane's coordination issue before sustained proof development.
+Actively working on JSP-000550 / Erdős 677: for natural n,m and positive k with m ≥ n+k, prove or refute equality of lcm(n+1,...,n+k) and lcm(m+1,...,m+k). Exact scope and coordination are recorded in [issue #59](https://github.com/tharunekam/math-work/issues/59).
+
+The team now divides the same original target into exact counterexample search, analytic constraints, independent verification, and Lean proof construction. Progress and checked research files are in `research/math-fleet/workers/w12/jsp-000550/`.
 
 JSP-000899 is excluded: the latest observed CONTROL revision 1579 assigns it to the active w05 run. Previously identified complete third-party developments and active formalizations are excluded rather than repackaged.
 
@@ -19,4 +21,4 @@ JSP-000899 is excluded: the latest observed CONTROL revision 1579 assigns it to 
 
 ## Current status
 
-Research active. No full solution, Lean acceptance, submission, merge, or prize claimed by this lane yet.
+Research active. Three research files have passed actual Lean kernel checks, and exact structured searches are recorded. The full original conjecture remains unsolved by this lane; no complete-solution submission, merge, or prize is claimed.
