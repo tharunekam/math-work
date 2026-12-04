@@ -1,0 +1,23 @@
+--- c3333-budget-normalization-review/BudgetNormalization35Review.lean
++++ c3333-budget-normalization-review-v2/BudgetNormalization35Review.lean
+@@ -31,11 +31,19 @@
+ inductive D4
+   | identity | rot90 | rot180 | rot270
+   | reflectRows | reflectColumns | transpose | antiTranspose
+-  deriving DecidableEq, Fintype
++  deriving DecidableEq
+ 
+ def allSymmetries : List D4 :=
+   [.identity, .rot90, .rot180, .rot270, .reflectRows,
+    .reflectColumns, .transpose, .antiTranspose]
++
++/-- Explicit computable enumeration avoids the derived completeness rewrite. -/
++instance : Fintype D4 where
++  elems := allSymmetries.toFinset
++  complete := by
++    intro g
++    apply List.mem_toFinset.mpr
++    cases g <;> simp [allSymmetries]
+ 
+ /-- Action on a tuple of labels or counts, using the inverse corner map. -/
+ def act {α : Type u} : D4 → Quad α → Quad α

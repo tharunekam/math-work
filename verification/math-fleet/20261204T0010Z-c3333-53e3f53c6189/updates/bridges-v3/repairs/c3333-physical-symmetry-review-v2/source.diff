@@ -1,0 +1,21 @@
+--- c3333-physical-symmetry-review/PhysicalSymmetry35Review.lean
++++ c3333-physical-symmetry-review-v2/PhysicalSymmetry35Review.lean
+@@ -48,7 +48,8 @@
+ 
+ theorem reflectCell_involutive : Function.Involutive reflectCell := by
+   rintro ⟨r, c⟩
+-  simp only [reflectCell, flipRow_involutive]
++  change (flipRow (flipRow r), c) = (r, c)
++  exact congrArg (fun s : ℕ => (s, c)) (flipRow_involutive r)
+ 
+ theorem cell_injective (f : Cell → Cell) (involutive : Function.Involutive f) :
+     Function.Injective f := by
+@@ -310,7 +311,7 @@
+ theorem reflect_budgets (F : Family) :
+     budgets (mapFamily reflectCell F) =
+       ((budgets F).2.2.1, (budgets F).2.2.2, (budgets F).1, (budgets F).2.1) := by
+-  simp only [budgets, reflect_cornerBudget]
++  simp only [budgets, reflect_cornerBudget] <;> rfl
+ 
+ /-- Reflection after transpose is the convention (r,c) ↦ (34-c,r) on the board. -/
+ theorem rotate90_budgets (F : Family) :

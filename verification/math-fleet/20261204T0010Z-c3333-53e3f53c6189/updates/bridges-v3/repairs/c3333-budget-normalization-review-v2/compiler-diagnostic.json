@@ -1,0 +1,74 @@
+{
+  "run_id": 47255646826,
+  "actual_receipt_sha256": "140b2bf45054b89b6cb3cf695785d29fe5bd50a6f9818c32145935b58135214e",
+  "overall_helper_check_passed": false,
+  "budget_module": {
+    "module": "BudgetNormalization35Review",
+    "command": [
+      "/home/runner/work/_temp/c3333-independent-lean-47255646826-1/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "--json",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=1000000",
+      "-DmaxRecDepth=4096",
+      "-o",
+      "/out/build/BudgetNormalization35Review.olean",
+      "/packet/derived/BudgetNormalization35Review.lean"
+    ],
+    "timeout_seconds": 900,
+    "elapsed_seconds": 128.31048478399987,
+    "exit_code": 1,
+    "stopped_for": null,
+    "kernel_compile_success": false,
+    "source_sha256": "d3f53d4f4e2f24434d4e2915e1fb2715b2ff50282f722afc13472d12641cd41c",
+    "compiler_errors": [
+      {
+        "caption": "",
+        "data": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  @Membership.mem ?m.6 (Finset ?m.6) SetLike.instMembership { val := ?m.8, nodup := ?m.9 } ?m.7\nin the target expression\n  @Membership.mem D4 (Finset D4) SetLike.instMembership { val := \u2191D4.enumList, nodup := D4.enumList_nodup } x\u271d\n\nx\u271d : D4\n\u22a2 x\u271d \u2208 { val := \u2191D4.enumList, nodup := D4.enumList_nodup }\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    D4.enumList_nodup\n  has type\n    D4.enumList.Nodup\n  but is expected to have type\n    (\u2191D4.enumList).Nodup\n  in the application\n    { val := \u2191D4.enumList, nodup := D4.enumList_nodup }",
+        "endPos": {
+          "column": 31,
+          "line": 34
+        },
+        "fileName": "/packet/derived/BudgetNormalization35Review.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 24,
+          "line": 34
+        },
+        "severity": "error"
+      }
+    ],
+    "json_parse_error_lines": [],
+    "stdout_sha256": "40f732039a6af8678ef6fe97ab47bcc8ee92d321d3a7b26b5e3a487b1b6a71ea",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scheduler_action": "compile",
+    "blocked_by": [],
+    "local_imports": []
+  },
+  "physical_budget_module": {
+    "module": "PhysicalBudgetNormalization35Review",
+    "command": [],
+    "timeout_seconds": 0,
+    "elapsed_seconds": 0,
+    "exit_code": 125,
+    "stopped_for": "failed_local_dependencies",
+    "scheduler_action": "skip",
+    "blocked_by": [
+      "BudgetNormalization35Review",
+      "PhysicalSymmetry35Review"
+    ],
+    "kernel_compile_success": false,
+    "source_sha256": "f3187f21f4513d4867f855c73c9444dbe0e0d12f3e872c69ea5e87227b1ca4f1",
+    "compiler_errors": [],
+    "json_parse_error_lines": [],
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "069a6c1946db56c80ab49db1a0b7882658652c4f5045f6ae96f783f6d247c78a",
+    "local_imports": [
+      "BudgetNormalization35Review",
+      "PhysicalSymmetry35Review"
+    ]
+  },
+  "interpretation": "One reported error in deriving Fintype. Later command processing is not whole-module kernel acceptance."
+}

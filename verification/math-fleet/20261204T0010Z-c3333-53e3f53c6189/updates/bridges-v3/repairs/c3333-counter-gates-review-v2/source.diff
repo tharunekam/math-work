@@ -1,0 +1,37 @@
+--- c3333-counter-gates-review/CounterGates35Review.lean
++++ c3333-counter-gates-review-v2/CounterGates35Review.lean
+@@ -49,6 +49,7 @@
+ theorem half_formula_iff (a b s carry : Bool) :
+     halfFormula.eval ![a, b, s, carry] = true ↔
+       s = Bool.xor a b ∧ carry = (a && b) := by
++  simp only [halfFormula, CNF.eval, ← Array.all_toList, CNF.Clause.eval]
+   cases a <;> cases b <;> cases s <;> cases carry <;> decide
+ 
+ /-- The fourteen actual full-adder clauses characterize parity and majority. -/
+@@ -56,19 +57,22 @@
+     fullFormula.eval ![a, b, c, s, carry] = true ↔
+       s = Bool.xor (Bool.xor a b) c ∧
+       carry = ((a && b) || (a && c) || (b && c)) := by
++  simp only [fullFormula, CNF.eval, ← Array.all_toList, CNF.Clause.eval]
+   cases a <;> cases b <;> cases c <;> cases s <;> cases carry <;> decide
+ 
+ theorem half_addition (a b s carry : Bool)
+     (satisfied : halfFormula.eval ![a, b, s, carry] = true) :
+     bit a + bit b = bit s + 2 * bit carry := by
+-  have relation := (half_formula_iff a b s carry).mp satisfied
+-  cases a <;> cases b <;> cases s <;> cases carry <;> simp_all [bit]
++  rcases (half_formula_iff a b s carry).mp satisfied with ⟨hs, hc⟩
++  rw [hs, hc]
++  cases a <;> cases b <;> decide
+ 
+ theorem full_addition (a b c s carry : Bool)
+     (satisfied : fullFormula.eval ![a, b, c, s, carry] = true) :
+     bit a + bit b + bit c = bit s + 2 * bit carry := by
+-  have relation := (full_formula_iff a b c s carry).mp satisfied
+-  cases a <;> cases b <;> cases c <;> cases s <;> cases carry <;> simp_all [bit]
++  rcases (full_formula_iff a b c s carry).mp satisfied with ⟨hs, hc⟩
++  rw [hs, hc]
++  cases a <;> cases b <;> cases c <;> decide
+ 
+ /-- Every two input bits have a satisfying, arithmetically correct extension. -/
+ theorem half_extension (a b : Bool) :
