@@ -702,7 +702,7 @@ theorem cast_correction (L H i : ℕ) (hl : 1≤L) (hh : H≤9) :
       (if (L : ℤ)-1=(i : ℤ) then 1 else 0)-
       (if (L : ℤ)=(i : ℤ) then 1 else 0) := by
   simp only [cast_indicator, Nat.cast_sub (show H≤10 by omega),
-    Nat.cast_sub hh, Nat.cast_sub hl, Nat.cast_ofNat]
+    Nat.cast_sub hh, Nat.cast_sub hl, Nat.cast_ofNat, Nat.cast_one]
 
 theorem output_cast (n : ℕ) (h k : Fin 10 → ℕ) (L H : ℕ)
     (hl : 1≤L) (hh : H≤9) (ho : Output n h k L H) (i : Fin 10) :
@@ -714,18 +714,30 @@ theorem output_cast (n : ℕ) (h k : Fin 10 → ℕ) (L H : ℕ)
        (if (L : ℤ)=(i.val : ℤ) then 1 else 0)) := by
   rw [ho i, cast_correction L H i.val hl hh]
 
+theorem nat_sup_eq_max (a b : ℕ) : (a ⊔ b : ℕ)=max a b := rfl
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
 theorem cast_K1 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 1 : ℤ) = (max (max (max (max (max (max (max (max (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - ((0 : ℤ) + (h 0 : ℤ))))) (min (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) ((n : ℤ) - (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ))))) (min ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) ((n : ℤ) - ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ))))) (min (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) ((n : ℤ) - (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ))))) (min ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) ((n : ℤ) - ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))))) (min (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) ((n : ℤ) - (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))))) (min ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) ((n : ℤ) - ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))))) (min (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) ((n : ℤ) - (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))))) (min ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-((0 : ℤ) + (h 0 : ℤ))=((h 1 : ℤ) + ((h 2 : ℤ) + ((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))))))) := by omega
+  have tail1 : (n : ℤ)-(((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ))=((h 2 : ℤ) + ((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))))))) := by omega
+  have tail2 : (n : ℤ)-((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ))=((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))))) := by omega
+  have tail3 : (n : ℤ)-(((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ))=((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))))) := by omega
+  have tail4 : (n : ℤ)-((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))=((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))) := by omega
+  have tail5 : (n : ℤ)-(((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))=((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))) := by omega
+  have tail6 : (n : ℤ)-((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))=((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))) := by omega
+  have tail7 : (n : ℤ)-(((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))=((h 8 : ℤ) + (h 9 : ℤ)) := by omega
+  have tail8 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 1=(max (min (h 0) ((h 1 + (h 2 + (h 3 + (h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9)))))))))) (max (min ((h 0 + h 1)) ((h 2 + (h 3 + (h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9))))))))) (max (min ((h 0 + (h 1 + h 2))) ((h 3 + (h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9)))))))) (max (min ((h 0 + (h 1 + (h 2 + h 3)))) ((h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9))))))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + h 4))))) ((h 5 + (h 6 + (h 7 + (h 8 + h 9)))))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + h 5)))))) ((h 6 + (h 7 + (h 8 + h 9))))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + (h 5 + h 6))))))) ((h 7 + (h 8 + h 9)))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + (h 5 + (h 6 + h 7)))))))) ((h 8 + h 9))) (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + (h 5 + (h 6 + (h 7 + h 8))))))))) (h 9)))))))))) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0, tail1, tail2, tail3, tail4, tail5, tail6, tail7, tail8]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) ((h 1 : ℤ) + ((h 2 : ℤ) + ((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))))))) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -733,12 +745,21 @@ theorem cast_K2 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 2 : ℤ) = (max (max (max (max (max (max (max (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ))))) (min (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) ((n : ℤ) - ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ))))) (min ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) ((n : ℤ) - (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ))))) (min (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) ((n : ℤ) - ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))))) (min ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) ((n : ℤ) - (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))))) (min (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) ((n : ℤ) - ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))))) (min ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) ((n : ℤ) - (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))))) (min (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-(((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ))=((h 2 : ℤ) + ((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))))))) := by omega
+  have tail1 : (n : ℤ)-((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ))=((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))))) := by omega
+  have tail2 : (n : ℤ)-(((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ))=((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))))) := by omega
+  have tail3 : (n : ℤ)-((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))=((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))) := by omega
+  have tail4 : (n : ℤ)-(((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))=((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))) := by omega
+  have tail5 : (n : ℤ)-((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))=((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))) := by omega
+  have tail6 : (n : ℤ)-(((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))=((h 8 : ℤ) + (h 9 : ℤ)) := by omega
+  have tail7 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 2=(max (min (h 0) ((h 2 + (h 3 + (h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9))))))))) (max (min ((h 0 + h 1)) ((h 3 + (h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9)))))))) (max (min ((h 0 + (h 1 + h 2))) ((h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9))))))) (max (min ((h 0 + (h 1 + (h 2 + h 3)))) ((h 5 + (h 6 + (h 7 + (h 8 + h 9)))))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + h 4))))) ((h 6 + (h 7 + (h 8 + h 9))))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + h 5)))))) ((h 7 + (h 8 + h 9)))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + (h 5 + h 6))))))) ((h 8 + h 9))) (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + (h 5 + (h 6 + h 7)))))))) (h 9))))))))) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0, tail1, tail2, tail3, tail4, tail5, tail6, tail7]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) ((h 2 : ℤ) + ((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))))))) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -746,12 +767,20 @@ theorem cast_K3 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 3 : ℤ) = (max (max (max (max (max (max (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ))))) (min (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) ((n : ℤ) - (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ))))) (min ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) ((n : ℤ) - ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))))) (min (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) ((n : ℤ) - (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))))) (min ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) ((n : ℤ) - ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))))) (min (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) ((n : ℤ) - (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))))) (min ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ))=((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))))) := by omega
+  have tail1 : (n : ℤ)-(((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ))=((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))))) := by omega
+  have tail2 : (n : ℤ)-((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))=((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))) := by omega
+  have tail3 : (n : ℤ)-(((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))=((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))) := by omega
+  have tail4 : (n : ℤ)-((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))=((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))) := by omega
+  have tail5 : (n : ℤ)-(((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))=((h 8 : ℤ) + (h 9 : ℤ)) := by omega
+  have tail6 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 3=(max (min (h 0) ((h 3 + (h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9)))))))) (max (min ((h 0 + h 1)) ((h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9))))))) (max (min ((h 0 + (h 1 + h 2))) ((h 5 + (h 6 + (h 7 + (h 8 + h 9)))))) (max (min ((h 0 + (h 1 + (h 2 + h 3)))) ((h 6 + (h 7 + (h 8 + h 9))))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + h 4))))) ((h 7 + (h 8 + h 9)))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + h 5)))))) ((h 8 + h 9))) (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + (h 5 + h 6))))))) (h 9)))))))) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0, tail1, tail2, tail3, tail4, tail5, tail6]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) ((h 3 : ℤ) + ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))))) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -759,12 +788,19 @@ theorem cast_K4 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 4 : ℤ) = (max (max (max (max (max (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ))))) (min (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) ((n : ℤ) - ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))))) (min ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) ((n : ℤ) - (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))))) (min (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) ((n : ℤ) - ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))))) (min ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) ((n : ℤ) - (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))))) (min (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-(((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ))=((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))))) := by omega
+  have tail1 : (n : ℤ)-((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))=((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))) := by omega
+  have tail2 : (n : ℤ)-(((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))=((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))) := by omega
+  have tail3 : (n : ℤ)-((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))=((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))) := by omega
+  have tail4 : (n : ℤ)-(((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))=((h 8 : ℤ) + (h 9 : ℤ)) := by omega
+  have tail5 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 4=(max (min (h 0) ((h 4 + (h 5 + (h 6 + (h 7 + (h 8 + h 9))))))) (max (min ((h 0 + h 1)) ((h 5 + (h 6 + (h 7 + (h 8 + h 9)))))) (max (min ((h 0 + (h 1 + h 2))) ((h 6 + (h 7 + (h 8 + h 9))))) (max (min ((h 0 + (h 1 + (h 2 + h 3)))) ((h 7 + (h 8 + h 9)))) (max (min ((h 0 + (h 1 + (h 2 + (h 3 + h 4))))) ((h 8 + h 9))) (min ((h 0 + (h 1 + (h 2 + (h 3 + (h 4 + h 5)))))) (h 9))))))) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0, tail1, tail2, tail3, tail4, tail5]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) ((h 4 : ℤ) + ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))))) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -772,12 +808,18 @@ theorem cast_K5 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 5 : ℤ) = (max (max (max (max (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))))) (min (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) ((n : ℤ) - (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))))) (min ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) ((n : ℤ) - ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))))) (min (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) ((n : ℤ) - (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))))) (min ((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ))=((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))) := by omega
+  have tail1 : (n : ℤ)-(((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))=((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))) := by omega
+  have tail2 : (n : ℤ)-((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))=((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))) := by omega
+  have tail3 : (n : ℤ)-(((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))=((h 8 : ℤ) + (h 9 : ℤ)) := by omega
+  have tail4 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 5=(max (min (h 0) ((h 5 + (h 6 + (h 7 + (h 8 + h 9)))))) (max (min ((h 0 + h 1)) ((h 6 + (h 7 + (h 8 + h 9))))) (max (min ((h 0 + (h 1 + h 2))) ((h 7 + (h 8 + h 9)))) (max (min ((h 0 + (h 1 + (h 2 + h 3)))) ((h 8 + h 9))) (min ((h 0 + (h 1 + (h 2 + (h 3 + h 4))))) (h 9)))))) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0, tail1, tail2, tail3, tail4]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) ((h 5 : ℤ) + ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))))) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -785,12 +827,17 @@ theorem cast_K6 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 6 : ℤ) = (max (max (max (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - (((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))))) (min (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) ((n : ℤ) - ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))))) (min ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) ((n : ℤ) - (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))))) (min (((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-(((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ))=((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))) := by omega
+  have tail1 : (n : ℤ)-((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))=((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))) := by omega
+  have tail2 : (n : ℤ)-(((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))=((h 8 : ℤ) + (h 9 : ℤ)) := by omega
+  have tail3 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 6=(max (min (h 0) ((h 6 + (h 7 + (h 8 + h 9))))) (max (min ((h 0 + h 1)) ((h 7 + (h 8 + h 9)))) (max (min ((h 0 + (h 1 + h 2))) ((h 8 + h 9))) (min ((h 0 + (h 1 + (h 2 + h 3)))) (h 9))))) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0, tail1, tail2, tail3]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) ((h 6 : ℤ) + ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ)))) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -798,12 +845,16 @@ theorem cast_K7 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 7 : ℤ) = (max (max (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - ((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))))) (min (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) ((n : ℤ) - (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))))) (min ((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ))=((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))) := by omega
+  have tail1 : (n : ℤ)-(((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))=((h 8 : ℤ) + (h 9 : ℤ)) := by omega
+  have tail2 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 7=(max (min (h 0) ((h 7 + (h 8 + h 9)))) (max (min ((h 0 + h 1)) ((h 8 + h 9))) (min ((h 0 + (h 1 + h 2))) (h 9)))) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0, tail1, tail2]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) ((h 7 : ℤ) + ((h 8 : ℤ) + (h 9 : ℤ))) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -811,12 +862,15 @@ theorem cast_K8 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 8 : ℤ) = (max (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - (((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))))) (min (((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-(((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ))=((h 8 : ℤ) + (h 9 : ℤ)) := by omega
+  have tail1 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 8=(max (min (h 0) ((h 8 + h 9))) (min ((h 0 + h 1)) (h 9))) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0, tail1]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) ((h 8 : ℤ) + (h 9 : ℤ)) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -824,12 +878,14 @@ theorem cast_K9 (n : ℕ) (h : Fin 10 → ℕ) (hw : (∑ j, h j)=n) :
     ((K h 9 : ℤ) = (max (0 : ℤ) (min ((0 : ℤ) + (h 0 : ℤ)) ((n : ℤ) - ((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ)))))) := by
   have hsum : n=h 0 + h 1 + h 2 + h 3 + h 4 + h 5 + h 6 + h 7 + h 8 + h 9 := by
     simpa [Fin.sum_univ_succ, add_assoc] using hw.symm
-  have hn : (n : ℤ)=(h 0 : ℤ) + (h 1 : ℤ) + (h 2 : ℤ) + (h 3 : ℤ) + (h 4 : ℤ) + (h 5 : ℤ) + (h 6 : ℤ) + (h 7 : ℤ) + (h 8 : ℤ) + (h 9 : ℤ) := by exact_mod_cast hsum
-  rw [hn]
-  norm_num [K, univ_fin10, sup_eq_max, Nat.cast_min, Nat.cast_max, Nat.cast_add] <;>
-    ring_nf (config := {recursive := true}) <;>
-    simp (disch := positivity) only [max_assoc, max_left_comm, max_comm,
-      max_eq_left, max_eq_right]
+  have tail0 : (n : ℤ)-((((((((((0 : ℤ) + (h 0 : ℤ)) + (h 1 : ℤ)) + (h 2 : ℤ)) + (h 3 : ℤ)) + (h 4 : ℤ)) + (h 5 : ℤ)) + (h 6 : ℤ)) + (h 7 : ℤ)) + (h 8 : ℤ))=(h 9 : ℤ) := by omega
+  have expand : K h 9=(min (h 0) (h 9)) := by
+    norm_num [K, univ_fin10, filter_insert, filter_empty, sup_insert, sup_empty,
+      nat_sup_eq_max, add_assoc]
+  rw [expand, tail0]
+  simp only [Nat.cast_max, Nat.cast_min, Nat.cast_add, zero_add, add_assoc]
+  have nonneg : (0 : ℤ)≤min (h 0 : ℤ) (h 9 : ℤ) := by positivity
+  rw [max_eq_right nonneg] <;> simp only [max_assoc]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
@@ -1296,9 +1352,20 @@ theorem noNine_natural (n : ℕ) (h k l : Fin 10 → ℕ)
   have hne' : (k 0 : ℤ) ≠ (h 0 : ℤ) ∨ (k 1 : ℤ) ≠ (h 1 : ℤ) ∨ (k 2 : ℤ) ≠ (h 2 : ℤ) ∨ (k 3 : ℤ) ≠ (h 3 : ℤ) ∨ (k 4 : ℤ) ≠ (h 4 : ℤ) ∨ (k 5 : ℤ) ≠ (h 5 : ℤ) ∨ (k 6 : ℤ) ≠ (h 6 : ℤ) ∨ (k 7 : ℤ) ≠ (h 7 : ℤ) ∨ (k 8 : ℤ) ≠ (h 8 : ℤ) ∨ (k 9 : ℤ) ≠ (h 9 : ℤ) := by
     by_contra hn
     simp only [not_or, not_not] at hn
+    rcases hn with ⟨he0, he1, he2, he3, he4, he5, he6, he7, he8, he9⟩
     apply hne
     funext i
-    fin_cases i <;> omega
+    fin_cases i
+    · exact_mod_cast he0
+    · exact_mod_cast he1
+    · exact_mod_cast he2
+    · exact_mod_cast he3
+    · exact_mod_cast he4
+    · exact_mod_cast he5
+    · exact_mod_cast he6
+    · exact_mod_cast he7
+    · exact_mod_cast he8
+    · exact_mod_cast he9
   have hub' : (h 1 : ℤ) ≠ (h 8 : ℤ) ∨ (h 2 : ℤ) ≠ (h 7 : ℤ) ∨ (h 3 : ℤ) ≠ (h 6 : ℤ) ∨ (h 4 : ℤ) ≠ (h 5 : ℤ) := by
     by_contra hn
     simp only [not_or, not_not] at hn
@@ -2035,10 +2102,27 @@ theorem classify_of_raw (raw : ClassifyEightRaw) (n : ℕ) (h k l : Fin 10 → �
   have neInt : (((((k 0 : ℤ) ≠ (h 0 : ℤ))) ∧ True) ∨ ((((k 1 : ℤ) ≠ (h 1 : ℤ))) ∧ True) ∨ ((((k 2 : ℤ) ≠ (h 2 : ℤ))) ∧ True) ∨ ((((k 3 : ℤ) ≠ (h 3 : ℤ))) ∧ True) ∨ ((((k 4 : ℤ) ≠ (h 4 : ℤ))) ∧ True) ∨ ((((k 5 : ℤ) ≠ (h 5 : ℤ))) ∧ True) ∨ ((((k 6 : ℤ) ≠ (h 6 : ℤ))) ∧ True) ∨ ((((k 7 : ℤ) ≠ (h 7 : ℤ))) ∧ True) ∨ ((((k 8 : ℤ) ≠ (h 8 : ℤ))) ∧ True) ∨ ((((k 9 : ℤ) ≠ (h 9 : ℤ))) ∧ True)) := by
     by_contra heq
     simp only [and_true, not_or, not_not] at heq
+    rcases heq with ⟨e0,e1,e2,e3,e4,e5,e6,e7,e8,e9⟩
     apply ne
     funext i
-    fin_cases i <;> omega
-  have ubInt : (((((h 1 : ℤ) ≠ (h 8 : ℤ))) ∧ True) ∨ ((((h 2 : ℤ) ≠ (h 7 : ℤ))) ∧ True) ∨ ((((h 3 : ℤ) ≠ (h 6 : ℤ))) ∧ True) ∨ ((((h 4 : ℤ) ≠ (h 5 : ℤ))) ∧ True)) := by omega
+    fin_cases i
+    · change k 0=h 0; exact_mod_cast e0
+    · change k 1=h 1; exact_mod_cast e1
+    · change k 2=h 2; exact_mod_cast e2
+    · change k 3=h 3; exact_mod_cast e3
+    · change k 4=h 4; exact_mod_cast e4
+    · change k 5=h 5; exact_mod_cast e5
+    · change k 6=h 6; exact_mod_cast e6
+    · change k 7=h 7; exact_mod_cast e7
+    · change k 8=h 8; exact_mod_cast e8
+    · change k 9=h 9; exact_mod_cast e9
+  have ubInt : (((((h 1 : ℤ) ≠ (h 8 : ℤ))) ∧ True) ∨ ((((h 2 : ℤ) ≠ (h 7 : ℤ))) ∧ True) ∨ ((((h 3 : ℤ) ≠ (h 6 : ℤ))) ∧ True) ∨ ((((h 4 : ℤ) ≠ (h 5 : ℤ))) ∧ True)) := by
+    by_contra heq
+    simp only [and_true, not_or, not_not] at heq
+    rcases heq with ⟨e1,e2,e3,e4⟩
+    apply ub
+    exact ⟨by exact_mod_cast e1, by exact_mod_cast e2,
+      by exact_mod_cast e3, by exact_mod_cast e4⟩
   have nfInt : (¬ ((((h 0 : ℤ) = (1 : ℤ)) ∧ ((h 2 : ℤ) = (0 : ℤ)) ∧ ((h 7 : ℤ) = (0 : ℤ)) ∧ ((h 9 : ℤ) = (0 : ℤ)) ∧ ((h 3 : ℤ) ≥ (1 : ℤ)) ∧ ((h 4 : ℤ) ≥ (2 : ℤ)) ∧ ((h 5 : ℤ) = ((h 4 : ℤ) - (1 : ℤ))) ∧ ((h 6 : ℤ) = ((h 3 : ℤ) + (1 : ℤ))) ∧ ((h 8 : ℤ) = ((h 1 : ℤ) + (1 : ℤ)))) ∨ (((h 0 : ℤ) = (1 : ℤ)) ∧ ((h 4 : ℤ) = (0 : ℤ)) ∧ ((h 5 : ℤ) = (0 : ℤ)) ∧ ((h 9 : ℤ) = (0 : ℤ)) ∧ ((h 2 : ℤ) ≥ (2 : ℤ)) ∧ ((h 3 : ℤ) ≥ (1 : ℤ)) ∧ ((h 6 : ℤ) = (h 3 : ℤ)) ∧ ((h 7 : ℤ) = ((h 2 : ℤ) - (1 : ℤ))) ∧ ((h 8 : ℤ) = ((h 1 : ℤ) + (2 : ℤ)))) ∨ (((h 0 : ℤ) = (0 : ℤ)) ∧ ((h 1 : ℤ) = (0 : ℤ)) ∧ ((h 8 : ℤ) = (1 : ℤ)) ∧ ((h 9 : ℤ) = (0 : ℤ)) ∧ ((h 2 : ℤ) ≥ (2 : ℤ)) ∧ ((h 3 : ℤ) ≥ (1 : ℤ)) ∧ ((h 4 : ℤ) ≥ (1 : ℤ)) ∧ ((h 5 : ℤ) = (h 4 : ℤ)) ∧ ((h 6 : ℤ) = ((h 3 : ℤ) + (1 : ℤ))) ∧ ((h 7 : ℤ) = ((h 2 : ℤ) - (2 : ℤ)))))) := by
     dsimp only [KnownFamilyInt] at nf
     simpa only [and_assoc] using nf

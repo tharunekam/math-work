@@ -4,7 +4,7 @@ on:
     branches: [research/math-fleet/w11]
     paths:
       - .github/workflows/w11-a164735-development.yml
-      - research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02/**
+      - research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt03/**
 permissions:
   contents: read
 concurrency:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        helper: [KnownFamily, ThresholdAdapter, ConditionalNoNineAdapter, ConditionalClassifyAdapter, NoNineArithmetic, ClassifyEightArithmetic]
+        helper: [ThresholdAdapter, ConditionalNoNineAdapter, ConditionalClassifyAdapter]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -29,7 +29,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/w11-a164735-development.yml
-            /research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02/
+            /research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt03/
       - name: Check out the pinned Formal Conjectures runtime
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -41,7 +41,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt03"
           bootstrap="$RUNNER_TEMP/w11-development-bootstrap"
           mkdir -p "$bootstrap"
           printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/inputs/runtime/elan-init.sh" | sha256sum --check | tee "$bootstrap/installer-check.log"
@@ -52,11 +52,11 @@ jobs:
       - name: Compile one exact research helper with its recorded cap
         shell: bash
         run: |
-          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02/run_development.py" \
+          python3 "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt03/run_development.py" \
             --evidence "$GITHUB_WORKSPACE/evidence" \
             --formal "$GITHUB_WORKSPACE/formal" \
             --results "$GITHUB_WORKSPACE/results" \
-            --packet research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt02 \
+            --packet research/math-fleet/workers/w11/runs/20261204-complete-proofs/a164735-coverage-development-attempt03 \
             --only-helper "${{ matrix.helper }}"
       - name: Preserve bootstrap logs and checksum all receipt files
         if: always()
