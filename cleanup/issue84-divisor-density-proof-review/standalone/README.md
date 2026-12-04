@@ -1,0 +1,9 @@
+# Standalone Lean proof of the A071324 median theorem
+
+`A071324Median.lean` contains the statement, the supporting lemmas, and the theorem `A071324.median : A071324.MedianConjecture`. Its only Lean import is Mathlib. The theorem states that some real threshold c makes the positive integers with χ(n)/n > c have natural density exactly 1/2. The original statement is also preserved in `A071324Statement.lean`.
+
+The standalone source is 94,700 bytes with SHA-256 `02050124bc45d1a06b94464568abe96facb2320647d27cfb0a2cd306511644b2`. Its first 1,048 bytes equal the original statement, whose SHA-256 is `ff3bd03c574cdebd29d672194cf938ddbfe02a645af61c44eb1f7aa4eb69b0ff`. The source was generated from the previously compiled 20-module proof. To reproduce it from an extracted modular artifact, run `python3 generate.py PATH/TO/raw`. The generator verifies the input manifest and each original module. [Verified modular run](https://github.com/tharunekam/math-work/actions/runs/47268400476)
+
+The dedicated GitHub Actions workflow checks the standalone file under Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The compiler reads one proof module and then a generated audit that imports that module. The audit checks the same 41 declarations as the modular run and ends with `example : A071324.MedianConjecture := A071324.median`. Staging and receipt validation both verify the bundle and the original statement prefix.
+
+The workflow records `unregistered_standalone_target_kernel_check` in its receipt. A passing result requires successful runner, compiler and audit exits, a valid source-bound audit, and transitive axiom reports within `propext`, `Classical.choice`, and `Quot.sound`. The receipt records LeftToSolve registration, its official checker, and canonical acceptance separately as false.
