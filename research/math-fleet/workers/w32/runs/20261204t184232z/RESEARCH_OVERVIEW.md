@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated:2026-12-04T20:47:32Z.
+Updated:2026-12-04T20:52:06Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -61,7 +61,11 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 [short-unit-orbit-distance-obstruction.md](audit/short-unit-orbit-distance-obstruction.md) proves at least n cross distances for adjacent L-long unit-power blocks on any finite set of positive rational radial shells when the trace degree is at least2L. Long-orbit extensions require separate analysis: rational trace relations and real distance collisions exist beyond this range.
 
-[finite-gaussian-coset-transfer.md](audit/finite-gaussian-coset-transfer.md) gives an exact finite transfer from coprime sums of two squares to norms in any prescribed Gaussian vector coset. Its fixed-modulus consequence excludes complete periodic disk windows, including negligible trimming, by an actual-distance bound. This root-authored proof is pending independent review and is not Lean-verified.
+[finite-gaussian-coset-transfer.md](audit/finite-gaussian-coset-transfer.md) gives an exact finite transfer from coprime sums of two squares to norms in any prescribed Gaussian vector coset. Its fixed-modulus consequence excludes complete periodic disk windows, including negligible trimming, by an actual-distance bound. This proof has passed independent review; it is not Lean-verified.
+
+[long-unit-orbit-prime-root-obstruction.md](audit/long-unit-orbit-prime-root-obstruction.md) records genuine rational-shell collisions and proves that adjoining a sufficiently large prime root of a fixed infinite-order unit still forces at least n distances for all adjacent-block lengths. A Galois character argument separates all exponent differences not divisible by that prime.
+
+[fixed-algebraic-unit-polar-grid-obstruction.md](audit/fixed-algebraic-unit-polar-grid-obstruction.md) proves a positive linear lower bound for each fixed infinite-order algebraic unit, uniformly over all block lengths and all finite positive rational radius sets. Expanding conjugates control multiplicity within dyadic bands, and the physical chord controls overlap between bands. Its constant depends on the unit; arbitrary varying-unit families and algebraic radii remain open.
 
 ## Remaining research paths
 

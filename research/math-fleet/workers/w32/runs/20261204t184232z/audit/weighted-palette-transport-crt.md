@@ -5,6 +5,8 @@ Prepared: 2026-12-04 19:40 UTC
 Status: self-contained ordinary mathematical proof, independently reviewed and accepted in audit/independent-review-prime-square-transport.md; the new transport and CRT theorems are not yet Lean-verified. No novelty or Erdos661 root-solution claim is made.  
 Proposed path: audit/weighted-palette-transport-crt.md
 
+Update 2026-12-04T20:52:06Z: the universal prime-power proof in universal-residue-palette-theorem.md now supplies every local exponent. The narrower examples in section7 are historical; the unchanged transport argument consequently covers EVERY positive integer modulus. The full Lean transport proof is still pending.
+
 ## 1. Current result and supersession of the earlier gap
 
 The weighted max-per-color inequality previously marked UNPROVED in audit/mod8-and-tensorization.md follows from the unweighted cardinality inequality with exactly the same constant. Consequently, the unweighted property tensorizes over arbitrary finite product maps, including fully correlated point masks and palettes.
