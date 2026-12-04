@@ -1,6 +1,6 @@
 # Fibonacci ranks and modular covers for A154258
 
-Write $F_s$ for the Fibonacci number, with $F_0=0$ and $F_1=1$. A modular covering disproof would choose a residue $n$ and finitely many primes such that every parity-admissible shift $F_s+F_t^2$ leaves a residual divisible by one of those primes. The following lemmas restrict this strategy. The fixed-index constructions take $t=2$, giving $F_t^2=1$. The final extension instead keeps the index $t$ inherited from the previous certificate.
+Write $F_s$ for the Fibonacci number, with $F_0=0$ and $F_1=1$. A modular covering disproof would choose a residue $n$ and finitely many primes such that every parity-admissible shift $F_s+F_t^2$ leaves a residual divisible by one of those primes. The following lemmas restrict this strategy. The one-parameter constructions use $t=2$, so $F_t^2=1$ and the required odd Fibonacci value is present. The contiguous-prime certificates at the end allow $t$ to vary in the initial witness and then preserve it.
 
 ## Three choices suffice to remove one prime
 
@@ -35,3 +35,13 @@ For odd input residues, the simultaneous lift extends the earlier w09 threshold 
 Now vary $s$ through $s+kL$ for $0\le k<13$ while keeping $t$ fixed. The periods for 79 and 103 are 78 and 208, respectively. In each case the orbit length at stride $L$ is 13. At most two indices are forbidden by 79 and at most two by 103. At least nine of the thirteen resulting shifts therefore avoid every prime through 103. These shifts may be much larger than those in w09. This is a uniform obstruction to a periodic cover through 103; it does not preserve w09's numerical lower threshold for positive residuals.
 
 [W09 finite-shift certificate and earlier thresholds](https://github.com/tharunekam/math-work/blob/e16cb19ca2c4cf241dded82254f59f9b2b4185a0/research/math-fleet/workers/w09/runs/20261203T2217Z-a154258/sun-modular/REPORT.md)
+
+## Both parities and every prime through 199
+
+The combined period and finite-pair certificate shows that for every residue $r$ modulo $2\prod_{3\leq p\leq199}p$ (product over primes) there exists a parity-admissible Fibonacci shift $u$ with $r-u$ coprime to that modulus. Hence every such residue class contains infinitely many represented integers. It also rules out a covering disproof of the whole conjecture using any subset of primes through 199.
+
+For each step of the certificate, let $S$ denote the primes still under consideration and $D$ a proposed group to omit. Compute $L=\operatorname{lcm}(6,T_p:p\in S\setminus D)$. If the sum of $2\gcd(T_p,L)/T_p$ over $p\in D$ is less than one, any index pair avoiding the remaining primes can be lifted to avoid all primes in $S$. Keep $t$ fixed and vary $s$ by multiples of $L$. This changes neither the input parity condition nor any residue test in $S\setminus D$. The simultaneous avoidance proof applies to the forbidden value $r-F_t^2$ at each omitted prime. Repeated removal leaves 20 core primes.
+
+For each parity there are 1,024 admissible ordered pairs with $2\le s,t\le49$ and odd prospective residual. The verifier assigns an arbitrary forbidden residue modulo each core prime. At each node it bounds how many currently surviving pairs each remaining prime could eliminate by the cardinality of its most populous residue class. If their sum is smaller than the number of surviving pairs, the remaining primes cannot cover them. Otherwise it branches on every feasible residue of the prime with largest capacity. It also discards children when the unchanged upper bounds from the other primes already prove failure. This is exhaustive over arbitrary, independently chosen forbidden residues, including every choice induced by one integer $r$. In the core step the forbidden residue is $r$ and the tested quantity is $F_s+F_t^2$.
+
+The Python verifier closed the even search in 7,068 nodes and the odd search in 4,849 nodes. Restoring all omitted groups proves the full contiguous-prime assertion. The two finite searches were also replayed using a separate C++ bit-mask implementation. Run `python3 contiguous_cover.py` alongside `period_sieve.py` to rebuild `contiguous-result.json`, including the complete prime groups and rational costs. The two-variable core makes this assertion independent of w09's finite-shift calculations.
