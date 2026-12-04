@@ -1,0 +1,29 @@
+name: JSP801 split pair graph replay
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-split-check-g7]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compile and independently replay
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801
+          cd /tmp/jsp801
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin d3c56745f87241c800c1f80d588ce714f0869e3c
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-split-pair
+          g++ --version
+          python3 --version
+          sha256sum inventory.hpp producer.cpp verifier.cpp compare.py
+          g++ -std=c++20 -O3 producer.cpp -o /tmp/producer
+          g++ -std=c++20 -O3 verifier.cpp -o /tmp/verifier
+          /tmp/producer > producer.tsv & p=$!
+          /tmp/verifier > verifier.tsv & v=$!
+          wait "$p"
+          wait "$v"
+          python3 compare.py
