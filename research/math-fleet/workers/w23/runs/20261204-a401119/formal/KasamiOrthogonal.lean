@@ -79,8 +79,8 @@ theorem kasami_four_dim_recurrence (a b c p q : Fin 4 → K)
     intro y hy
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
     rcases hy with rfl | rfl
-    · exact hmem a hpa hqa
-    · exact hmem b hpb hqb
+    · exact hmem _ hpa hqa
+    · exact hmem _ hpb hqb
   have hu : Module.finrank K U = 2 := kasami_pair_span_dim a b ha hab
   have hw : Module.finrank K W = 2 := kasami_pair_span_dim p q hp hpq
   have hr := LinearMap.BilinForm.finrank_orthogonal hF W
@@ -123,7 +123,8 @@ theorem kasami_four_coordinate_orthogonality (σ : K ≃+* K) (m : ℕ) (hm : Od
         apply hx
         funext i
         apply σ.injective
-        simpa only [map_zero] using congrFun h i
+        have hzero : σ (x i) = 0 := congrFun h i
+        exact hzero.trans (map_zero σ).symm
       have hpi (z : K) : z • v 1 ≠ v 3 := by
         intro h
         apply hd
