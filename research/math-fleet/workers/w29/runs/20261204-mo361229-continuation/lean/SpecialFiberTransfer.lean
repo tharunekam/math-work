@@ -86,13 +86,15 @@ theorem reduced_special_fiber_of_equiv {R S : Type} [CommRing R] [CommRing S]
     have h : IsReduced (profCompl (R ⧸ Ideal.span {((p : ℤ) : R)})) :=
       (span_cast R).symm ▸ hcompl
     letI := h
-    exact span_cast CR ▸ reduced_completion_mod_int_of_reduced_fiber_completion R (p : ℤ)
+    exact (congrArg (fun L : Ideal CR ↦ IsReduced (CR ⧸ L)) (span_cast CR)).mp
+      (reduced_completion_mod_int_of_reduced_fiber_completion R (p : ℤ))
   let equiv : CR ⧸ J ≃+* CS ⧸ K :=
     Ideal.quotientEquiv J K e (by simp only [J, K, Ideal.map_span, Set.image_singleton, map_natCast])
   letI : IsReduced (CS ⧸ K) := isReduced_of_injective equiv.symm equiv.symm.injective
   have h : IsReduced ((profCompl S) ⧸ Ideal.span {((p : ℤ) : profCompl S)}) :=
     (span_cast CS).symm ▸ (inferInstance : IsReduced (CS ⧸ K))
   letI := h
-  exact span_cast S ▸ reduced_mod_int_of_reduced_completion_mod_int S (p : ℤ)
+  exact (congrArg (fun L : Ideal S ↦ IsReduced (S ⧸ L)) (span_cast S)).mp
+    (reduced_mod_int_of_reduced_completion_mod_int S (p : ℤ))
 
 end ProfiniteDomain.Reducedness

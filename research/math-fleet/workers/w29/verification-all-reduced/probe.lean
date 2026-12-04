@@ -696,8 +696,8 @@ theorem fraction_formallySmooth_int (R : Type) [CommRing R] [IsDomain R]
     Algebra.EssFiniteType.of_isLocalization _ (nonZeroDivisors R)
   let : Algebra.EssFiniteType ℤ (FractionRing R) :=
     Algebra.EssFiniteType.comp ℤ R _
-  let : IsScalarTower ℤ ℚ (FractionRing R) :=
-    IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
+  letI := IsScalarTower.of_algebraMap_eq' (show algebraMap ℤ (FractionRing R) =
+      (algebraMap ℚ (FractionRing R)).comp (algebraMap ℤ ℚ) from Subsingleton.elim _ _)
   let : Algebra.EssFiniteType ℚ (FractionRing R) :=
     Algebra.EssFiniteType.of_comp ℤ ℚ _
   let : Algebra.FormallySmooth ℤ ℚ :=
@@ -715,6 +715,7 @@ theorem exists_nonzero_smooth_open (R : Type) [CommRing R] [IsDomain R] [CharZer
     infer_instance
   let : Algebra.IsSmoothAt ℤ (⊥ : Ideal R) := Algebra.FormallySmooth.of_equiv
     ((FractionRing.algEquiv R (Localization.AtPrime (⊥ : Ideal R))).restrictScalars ℤ)
+  let : Algebra.FinitePresentation ℤ R := Algebra.FinitePresentation.of_finiteType.mp inferInstance
   obtain ⟨f,hf,s⟩ := Algebra.IsSmoothAt.exists_notMem_smooth ℤ (⊥ : Ideal R)
   exact ⟨f,fun h => hf (h ▸ (⊥ : Ideal R).zero_mem),s⟩
 
@@ -1151,14 +1152,16 @@ theorem reduced_special_fiber_of_equiv {R S : Type} [CommRing R] [CommRing S]
     have h : IsReduced (profCompl (R ⧸ Ideal.span {((p : ℤ) : R)})) :=
       (span_cast R).symm ▸ hcompl
     letI := h
-    exact span_cast CR ▸ reduced_completion_mod_int_of_reduced_fiber_completion R (p : ℤ)
+    exact (congrArg (fun L : Ideal CR ↦ IsReduced (CR ⧸ L)) (span_cast CR)).mp
+      (reduced_completion_mod_int_of_reduced_fiber_completion R (p : ℤ))
   let equiv : CR ⧸ J ≃+* CS ⧸ K :=
     Ideal.quotientEquiv J K e (by simp only [J, K, Ideal.map_span, Set.image_singleton, map_natCast])
   letI : IsReduced (CS ⧸ K) := isReduced_of_injective equiv.symm equiv.symm.injective
   have h : IsReduced ((profCompl S) ⧸ Ideal.span {((p : ℤ) : profCompl S)}) :=
     (span_cast CS).symm ▸ (inferInstance : IsReduced (CS ⧸ K))
   letI := h
-  exact span_cast S ▸ reduced_mod_int_of_reduced_completion_mod_int S (p : ℤ)
+  exact (congrArg (fun L : Ideal S ↦ IsReduced (S ⧸ L)) (span_cast S)).mp
+    (reduced_mod_int_of_reduced_completion_mod_int S (p : ℤ))
 
 end ProfiniteDomain.Reducedness
 
@@ -1473,7 +1476,7 @@ theorem reduced_mod_prime_of_smooth_int (A : Type) [CommRing A] [Algebra.Smooth 
   let T := (ZMod p) ⊗[ℤ] A
   letI : IsReduced T := reduced_of_smooth_prime_field p T
   let eqv := (Algebra.TensorProduct.quotIdealMapEquivQuotTensor A I).toRingEquiv.trans
-    (Algebra.TensorProduct.congr e (AlgEquiv.refl ℤ A)).toRingEquiv
+    (Algebra.TensorProduct.congr e (AlgEquiv.refl : A ≃ₐ[ℤ] A)).toRingEquiv
   have hI : I.map (algebraMap ℤ A) = Ideal.span {(p : A)} := by simp [I, Ideal.map_span]
   rw [← hI]
   exact isReduced_of_injective eqv eqv.injective
@@ -1528,14 +1531,18 @@ theorem reduced_mod_prime_of_regular_away (A : Type) [CommRing A] [IsDomain A]
 /-- A nonempty smooth principal open in a finite-type integer domain gives
 reduced special fibers at all rational primes outside one integer. -/
 theorem good_fibers_of_smooth_principal_open (A : Type) [CommRing A] [IsDomain A]
-    [Algebra.FiniteType ℤ A] (h : A) (h0 : h ≠ 0) [Algebra.Smooth ℤ (Localization.Away h)] :
+    [Algebra.FiniteType ℤ A] (h : A) (h0 : h ≠ 0) [hs : Algebra.Smooth ℤ (Localization.Away h)] :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ p : ℕ, p.Prime → ¬ p ∣ N → IsReduced (A ⧸ Ideal.span {(p : A)}) := by
   letI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℤ A
   obtain ⟨N, hN, hgood⟩ := regular_element_spreads A h (fun _ _ hh ↦ mul_left_cancel₀ h0 hh)
   refine ⟨N, hN, ?_⟩
   intro p hp hpd
   letI : Fact p.Prime := ⟨hp⟩
-  letI := reduced_mod_prime_of_smooth_int (Localization.Away h) p
+  let B := Localization.Away h
+  have canon : @Algebra.Smooth ℤ _ B _ (Ring.toIntAlgebra B) :=
+    (congrArg (fun a : Algebra ℤ B ↦ @Algebra.Smooth ℤ _ B _ a)
+      (Subsingleton.elim (inferInstance : Algebra ℤ B) (Ring.toIntAlgebra B))).mp hs
+  letI := @reduced_mod_prime_of_smooth_int B _ canon p inferInstance
   exact reduced_mod_prime_of_regular_away A h h0 p (hgood p hp hpd)
 
 end ProfiniteDomain.Reducedness

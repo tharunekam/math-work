@@ -18,7 +18,7 @@ theorem reduced_mod_prime_of_smooth_int (A : Type) [CommRing A] [Algebra.Smooth 
   let T := (ZMod p) ⊗[ℤ] A
   letI : IsReduced T := reduced_of_smooth_prime_field p T
   let eqv := (Algebra.TensorProduct.quotIdealMapEquivQuotTensor A I).toRingEquiv.trans
-    (Algebra.TensorProduct.congr e (AlgEquiv.refl ℤ A)).toRingEquiv
+    (Algebra.TensorProduct.congr e (AlgEquiv.refl : A ≃ₐ[ℤ] A)).toRingEquiv
   have hI : I.map (algebraMap ℤ A) = Ideal.span {(p : A)} := by simp [I, Ideal.map_span]
   rw [← hI]
   exact isReduced_of_injective eqv eqv.injective
@@ -73,14 +73,18 @@ theorem reduced_mod_prime_of_regular_away (A : Type) [CommRing A] [IsDomain A]
 /-- A nonempty smooth principal open in a finite-type integer domain gives
 reduced special fibers at all rational primes outside one integer. -/
 theorem good_fibers_of_smooth_principal_open (A : Type) [CommRing A] [IsDomain A]
-    [Algebra.FiniteType ℤ A] (h : A) (h0 : h ≠ 0) [Algebra.Smooth ℤ (Localization.Away h)] :
+    [Algebra.FiniteType ℤ A] (h : A) (h0 : h ≠ 0) [hs : Algebra.Smooth ℤ (Localization.Away h)] :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ p : ℕ, p.Prime → ¬ p ∣ N → IsReduced (A ⧸ Ideal.span {(p : A)}) := by
   letI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℤ A
   obtain ⟨N, hN, hgood⟩ := regular_element_spreads A h (fun _ _ hh ↦ mul_left_cancel₀ h0 hh)
   refine ⟨N, hN, ?_⟩
   intro p hp hpd
   letI : Fact p.Prime := ⟨hp⟩
-  letI := reduced_mod_prime_of_smooth_int (Localization.Away h) p
+  let B := Localization.Away h
+  have canon : @Algebra.Smooth ℤ _ B _ (Ring.toIntAlgebra B) :=
+    (congrArg (fun a : Algebra ℤ B ↦ @Algebra.Smooth ℤ _ B _ a)
+      (Subsingleton.elim (inferInstance : Algebra ℤ B) (Ring.toIntAlgebra B))).mp hs
+  letI := @reduced_mod_prime_of_smooth_int B _ canon p inferInstance
   exact reduced_mod_prime_of_regular_away A h h0 p (hgood p hp hpd)
 
 end ProfiniteDomain.Reducedness
