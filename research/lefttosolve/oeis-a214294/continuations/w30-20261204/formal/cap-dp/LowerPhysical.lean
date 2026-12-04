@@ -34,7 +34,10 @@ theorem shape_image (k : Nat) (rev : Bool) (i j a b : Nat) (hj : j+3 ≤ 33)
     (ha : a ≤ 1) (hb : b ≤ 1) :
     (vCells i j a b).image (world k rev) =
       vCells (k+i) (absAnchor rev j) a (absArm rev b) := by
-  have hab : absArm rev b ≤ 1 := by cases rev <;> simp [absArm] <;> omega
+  have hab : absArm rev b ≤ 1 := by
+    cases rev
+    · exact hb
+    · exact Nat.sub_le _ _
   ext p
   obtain ⟨r,c⟩ := p
   constructor

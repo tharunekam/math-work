@@ -142,33 +142,38 @@ theorem seam_missing_card {F : Family} (valid : IsPacking 33 F) :
       (holeRows F false 16).card + (holeRows F false 17).card := by
   rw [newHoles,(seam_missing valid).1,(seam_missing valid).2]
 
-private theorem pair_accepts (core : Finset Nat) (base l r : Seam) (lc rc budget : Nat)
-    (L R : Layer Seam) (hl : (l,lc) ∈ L) (hr : (r,rc) ∈ R) (j : Joinable base l r)
-    (h : joinedCost core l r lc rc ≤ budget) : Accepts core base budget L R :=
-  ⟨(l,lc),hl,(r,rc),hr,j,h⟩
+/-- Package the two physical witnesses while the layer and cost families are
+still variables. The proof works for any pair of finite state layers. -/
+private theorem abstract_acceptance (core : Finset Nat) (base : Seam) (B : Nat)
+    (A K : Bool → Layer Seam) (s : Bool → Seam) (c : Bool → Nat)
+    (actual : ∀ v, (s v,c v) ∈ A v) (keep : ∀ v, Covers (K v) (A v))
+    (join : Joinable base (s false) (s true))
+    (cost : joinedCost core (s false) (s true) (c false) (c true) ≤ B) :
+    Accepts core base B (K false) (K true) := by
+  apply accepts_of_covers (keep false) (keep true)
+  exact ⟨(s false,c false),actual false,(s true,c true),actual true,join,cost⟩
 
-/-- The numerical result of a finite half checker can be consumed immediately:
-the exact original endpoints occur in its raw physical layers, and all of its
-minimum-cost states preserve acceptance. -/
+def halfLayer (F : Family) (rev prune : Bool) : Layer Seam :=
+  run prune (steps F rev (width rev) 0) (seed F rev)
+
+theorem covers_half (F : Family) (rev : Bool) :
+    Covers (halfLayer F rev true) (halfLayer F rev false) :=
+  run_covers (steps F rev (width rev) 0)
+    (show Covers (seed F rev) (seed F rev) from fun p hp => ⟨p,hp,rfl,le_rfl⟩)
+
+/-- The two physical endpoints really occur, with the exact charges and no
+new seam collision. Minimum-cost pruning preserves their acceptance. -/
 theorem registered_acceptance {F : Family} (valid : IsPacking 33 F) (budget : Nat)
     (bound : coreCost F false 16 0 + coreCost F true 15 0 +
       ((holeRows F false 16).card + (holeRows F false 17).card) ≤ budget) :
-    Accepts (Finset.range 17) (base F) budget
-      (run true (steps F false 16 0) (seed F false))
-      (run true (steps F true 15 0) (seed F true)) := by
-  have hl := registered_half valid false
-  have hr := registered_half valid true
-  rw [show width false=16 by rfl] at hl
-  rw [show width true=15 by rfl] at hr
-  have j := seam_join valid
+    Accepts (Finset.range 17) (base F) budget (halfLayer F false true) (halfLayer F true true) := by
+  have actual (rev : Bool) : (endpoint valid rev,coreCost F rev (width rev) 0) ∈ halfLayer F rev false :=
+    registered_half valid rev
   have cost : joinedCost (Finset.range 17) (endpoint valid false) (endpoint valid true)
       (coreCost F false 16 0) (coreCost F true 15 0) ≤ budget := by
     simpa only [joinedCost,seam_missing_card valid] using bound
-  exact (accepts_run_iff (Finset.range 17) (base F) budget (seed F false) (seed F true)
-    (steps F false 16 0) (steps F true 15 0)).mpr
-    (pair_accepts (Finset.range 17) (base F) (endpoint valid false) (endpoint valid true)
-      (coreCost F false 16 0) (coreCost F true 15 0) budget
-      (run false (steps F false 16 0) (seed F false)) (run false (steps F true 15 0) (seed F true))
-      hl hr j cost)
+  exact abstract_acceptance (Finset.range 17) (base F) budget
+    (fun rev => halfLayer F rev false) (fun rev => halfLayer F rev true) (endpoint valid)
+    (fun rev => coreCost F rev (width rev) 0) actual (covers_half F) (seam_join valid) cost
 
 end CapDP.LowerPhysical

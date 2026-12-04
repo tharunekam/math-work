@@ -9,8 +9,7 @@ open CapDP.GeometryTransfer CapDP.LowerTransfer
 theorem registered_cap_remainder {F : Family} (valid : IsPacking 33 F) (m : Nat)
     (all : (holes 33 F).card = 14) (cap : ((holes 33 F).filter (fun p => p.1 < 16)).card=m) :
     Accepts (Finset.range 17) (base F) (14-m)
-      (run true (steps F false 16 0) (seed F false))
-      (run true (steps F true 15 0) (seed F true)) := by
+      (halfLayer F false true) (halfLayer F true true) := by
   apply registered_lower_budget valid
   have eq := top_lower_partition F
   omega
@@ -82,6 +81,7 @@ theorem cut_ledger (F : Family) :
     have back := backward_prefix f 15 0 (by decide)
     change countFrom f true 15 0 + columnSum f 18 = columnSum f 33 at back
     have s := prefix_succ f 17
+    change columnSum f 18 = columnSum f 17 + f 17 at s
     omega
   constructor
   · rw [cost_absolute,selected_columns F (fun c => c<16)]
@@ -171,22 +171,32 @@ private theorem kept_regional_pair (base l r : Seam) (lc rc : Nat)
   · simpa only [ak,bk] using empty
   · simpa only [ak,bk] using axis
 
+private theorem abstract_regional_pair (base : Seam) (A K : Bool → Layer Seam)
+    (s : Bool → Seam) (cost : Bool → Nat)
+    (points : ∀ v, (s v,cost v) ∈ A v) (keep : ∀ v, Covers (K v) (A v))
+    (join : Joinable base (s false) (s true)) (west : cost false ≤ 4)
+    (east : cost true+(Finset.range 17 \ ((s false).second ∪ (s true).first)).card ≤ 3)
+    (empty : Finset.range 17 \ ((s false).first ∪ (s true).second) = ∅)
+    (axis : 0 ∉ Finset.range 17 \ ((s false).second ∪ (s true).first)) :
+    RegionalPair base (K false) (K true) :=
+  kept_regional_pair base (s false) (s true) (cost false) (cost true) (A false) (A true)
+    (K false) (K true) (keep false) (keep true) (points false) (points true) join west east empty axis
+
+def clearLayer (F : Family) (rev prune : Bool) : Layer Seam :=
+  run prune (clearSteps F rev (width rev) 0) (seed F rev)
+
+theorem covers_clear (F : Family) (rev : Bool) :
+    Covers (clearLayer F rev true) (clearLayer F rev false) :=
+  run_covers (clearSteps F rev (width rev) 0)
+    (show Covers (seed F rev) (seed F rev) from fun p hp => ⟨p,hp,rfl,le_rfl⟩)
+
 theorem q3443_lower_pair {F : Family} (valid : IsPacking 33 F)
     (clearRow : ∀ p ∈ holes 33 F, p.1 ≠ 16) (clearCol : ∀ p ∈ holes 33 F, p.2 ≠ 16)
     (west : (((holes 33 F).filter (fun p => 16 < p.1)).filter (fun p => p.2 < 16)).card = 4)
     (east : (((holes 33 F).filter (fun p => 16 < p.1)).filter (fun p => 16 < p.2)).card = 3) :
-    RegionalPair (base F)
-      (run true (clearSteps F false 16 0) (seed F false))
-      (run true (clearSteps F true 15 0) (seed F true)) := by
-  have hl := registered_clear_half valid false clearRow
-  have hr := registered_clear_half valid true clearRow
-  rw [show width false=16 by rfl] at hl
-  rw [show width true=15 by rfl] at hr
-  have source (rev : Bool) (n : Nat) : Covers
-      (run true (clearSteps F rev n 0) (seed F rev))
-      (run false (clearSteps F rev n 0) (seed F rev)) :=
-    run_covers (clearSteps F rev n 0)
-      (show Covers (seed F rev) (seed F rev) from fun p hp => ⟨p,hp,rfl,le_rfl⟩)
+    RegionalPair (base F) (clearLayer F false true) (clearLayer F true true) := by
+  have actual (rev : Bool) : (endpoint valid rev,coreCost F rev (width rev) 0) ∈ clearLayer F rev false :=
+    registered_clear_half valid rev clearRow
   obtain ⟨w,e⟩ := cut_ledger F
   rw [strict_lower F clearRow,west] at w
   rw [strict_lower F clearRow,east] at e
@@ -195,12 +205,8 @@ theorem q3443_lower_pair {F : Family} (valid : IsPacking 33 F)
       (Finset.range 17 \ ((endpoint valid false).second ∪ (endpoint valid true).first)).card ≤ 3 := by
     rw [(seam_missing valid).2]
     exact e.le
-  exact kept_regional_pair (base F) (endpoint valid false) (endpoint valid true)
-    (coreCost F false 16 0) (coreCost F true 15 0)
-    (run false (clearSteps F false 16 0) (seed F false))
-    (run false (clearSteps F true 15 0) (seed F true))
-    (run true (clearSteps F false 16 0) (seed F false))
-    (run true (clearSteps F true 15 0) (seed F true))
-    (source false 16) (source true 15) hl hr (seam_join valid) w.le bound no16 no0
+  exact abstract_regional_pair (base F) (fun rev => clearLayer F rev false)
+    (fun rev => clearLayer F rev true) (endpoint valid) (fun rev => coreCost F rev (width rev) 0)
+    actual (covers_clear F) (seam_join valid) w.le bound no16 no0
 
 end CapDP.LowerPhysical

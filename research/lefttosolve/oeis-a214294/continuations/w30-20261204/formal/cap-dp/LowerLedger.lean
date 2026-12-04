@@ -110,10 +110,13 @@ theorem account (f : Nat → Nat) :
       ∑ c ∈ Finset.range 33, f c := by
   have left := forward_prefix f 16 0
   rw [prefix_zero] at left
+  change 0 + countFrom f false 16 0 = columnSum f 16 at left
   have right := backward_prefix f 15 0 (by decide)
   change countFrom f true 15 0 + columnSum f 18 = columnSum f 33 at right
   have a := prefix_succ f 16
   have b := prefix_succ f 17
+  change columnSum f 17 = columnSum f 16 + f 16 at a
+  change columnSum f 18 = columnSum f 17 + f 17 at b
   change _ = columnSum f 33
   omega
 
@@ -144,8 +147,7 @@ theorem top_lower_partition (F : Family) :
 theorem registered_lower_budget {F : Family} (valid : IsPacking 33 F) (budget : Nat)
     (bound : (lowerHoles F).card ≤ budget) :
     Accepts (Finset.range 17) (base F) budget
-      (run true (steps F false 16 0) (seed F false))
-      (run true (steps F true 15 0) (seed F true)) := by
+      (halfLayer F false true) (halfLayer F true true) := by
   apply registered_acceptance valid budget
   rwa [full_lower_ledger]
 

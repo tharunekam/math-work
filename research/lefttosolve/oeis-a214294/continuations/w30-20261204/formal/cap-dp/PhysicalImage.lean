@@ -25,10 +25,13 @@ theorem group_bit (g : Gp) (r d : Nat) (hd : d<3) :
   have eq := Finset.ext_iff.mp (digit_exact g r) d
   simpa only [rows,rasterRows,Finset.mem_filter,Finset.mem_range,hd,true_and,decide_eq_true_eq] using eq
 
+private theorem first_lane (g : Gp) : lane g 0=g.first := rfl
+private theorem middle_lane (g : Gp) : lane g 1=g.middle := rfl
+
 theorem current_bit (s : Boundary) (g : Gp) (r : Nat) :
     merged (carryDigit s r) (digit g r) = decide (r∈s.now∪g.first) := by
   apply bool_ext
-  simp only [merged,carryDigit,pair_low,group_bit g r 0 (by decide),lane,if_pos rfl,
+  simp only [merged,carryDigit,pair_low,group_bit g r 0 (by decide),first_lane,
     Bool.or_eq_true,decide_eq_true_eq,Finset.mem_union]
 
 theorem next_digit (s : Boundary) (g : Gp) (r : Nat) :
@@ -56,12 +59,12 @@ theorem allowed_row (h : Nat) (r : Nat) (target : Rows) (obs : Option Rows) (emp
   constructor
   · rintro ⟨x,y⟩
     have hx : r ∈ s.now := of_decide_eq_true (by simpa only [carryDigit,pair_low] using x)
-    have hy : r ∈ g.first := of_decide_eq_true (by simpa only [group_bit g r 0 (by decide)] using y)
+    have hy : r ∈ g.first := of_decide_eq_true (by simpa only [group_bit g r 0 (by decide),first_lane] using y)
     exact Finset.disjoint_left.mp fit.1 hx hy
   constructor
   · rintro ⟨x,y⟩
     have hx : r ∈ s.next := of_decide_eq_true (by simpa only [carryDigit,pair_high] using x)
-    have hy : r ∈ g.middle := of_decide_eq_true (by simpa only [group_bit g r 1 (by decide)] using y)
+    have hy : r ∈ g.middle := of_decide_eq_true (by simpa only [group_bit g r 1 (by decide),middle_lane] using y)
     exact Finset.disjoint_left.mp fit.2.1 hx hy
   · rw [current_bit]
     by_cases core : r<h
