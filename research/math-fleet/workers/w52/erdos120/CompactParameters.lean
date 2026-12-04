@@ -74,10 +74,10 @@ theorem exists_robust_finite {A E : Set ℝ} {K : Set (ℝ × ℝ)} (hK : IsComp
     ∃ (F : Set ℝ) (δ η : ℝ), F ⊆ A ∧ F.Finite ∧ 0 < δ ∧ 0 < η ∧
       Metric.cthickening η K ⊆ excluded F (Metric.cthickening δ E) := by
   let U (r : Set.Ioi (0 : ℝ)) := excluded A (Metric.cthickening r.1 E)
+  letI : Nonempty (Set.Ioi (0 : ℝ)) := ⟨⟨1, zero_lt_one⟩⟩
   have hcover : K ⊆ ⋃ r, U r := by
     intro p hp
-    obtain ⟨x, hx, hmiss⟩ : ∃ x ∈ A, p.1 * x + p.2 ∉ E := by
-      simpa only [excluded, mem_iUnion, mem_setOf_eq] using h hp
+    obtain ⟨x, hx, hmiss⟩ := mem_iUnion₂.mp (h hp)
     have hcl : p.1 * x + p.2 ∉ closure E := by rwa [hE.closure_eq]
     rw [Metric.closure_eq_iInter_cthickening] at hcl
     simp only [mem_iInter, not_forall] at hcl
@@ -96,3 +96,7 @@ theorem exists_robust_finite {A E : Set ℝ} {K : Set (ℝ × ℝ)} (hK : IsComp
   exact ⟨F, r, η, hFA, hfin, r.2, hη, hthick⟩
 
 end Erdos120.CompactParameters
+
+#print axioms Erdos120.CompactParameters.excludes_iff_finite
+#print axioms Erdos120.CompactParameters.exists_copy_iff_finite
+#print axioms Erdos120.CompactParameters.exists_robust_finite
