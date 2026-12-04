@@ -1,0 +1,55 @@
+{
+  "scope": "Generic arithmetic infrastructure. The check uses the existing offline runtime and does not test a catalog problem.",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command": "flock -s \"$RUNTIME/runtime.lock\" \"$RUNTIME/lean-4.33.1-linux/bin/lean\" SOURCE.lean",
+  "environment": "LEAN_PATH contains the existing formal-conjectures/.lake/packages/*/.lake/build/lib/lean directories. Working directory is the source file directory. No Lake build.",
+  "generate_examples": "python3 generate.py --audit 1000000000123 3 1000000000123 5 1000000000123 7 2 5 0 0 > Examples.lean",
+  "generator_sha256": "22942221f0a81d43dfc6ae4f5fa65f47a4662013041b2a95f0e76d4982f9acc8",
+  "lean_examples": {
+    "source_sha256": "297f77530d1ebfd4c361c401ec44e5cc014b3641441daea43bc06f543ec4edae",
+    "exit": 0,
+    "seconds": 1.084,
+    "stdout": "'BinomialCertificate.choose_1000000000123_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinomialCertificate.choose_1000000000123_5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinomialCertificate.choose_1000000000123_7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinomialCertificate.choose_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinomialCertificate.choose_0_0' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "stderr": ""
+  },
+  "negative_control": {
+    "edit": "Increase the right side of the N=1000000000123, K=7 equality by one.",
+    "asserted_value": "198412698579365079425076587313585634922074520644746489146361287177562921025753943",
+    "check": {
+      "source_sha256": "1940222caf5b88e3f323f440aca8fd0d74be17faaa360ae96c6cc2368cb7b560",
+      "exit": 1,
+      "seconds": 0.787,
+      "stdout": "Altered.lean:4:68: error: Application type mismatch: The argument\n  rfl\nhas type\n  ?m.17 = ?m.17\nbut is expected to have type\n  Nat.descFactorial 1000000000123 7 / Nat.factorial 7 =\n    198412698579365079425076587313585634922074520644746489146361287177562921025753943\nin the application\n  Eq.trans (Nat.choose_eq_descFactorial_div_factorial 1000000000123 7) rfl",
+      "stderr": ""
+    }
+  },
+  "integration": {
+    "choose": "12 choose 5 = 792",
+    "factors": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        11,
+        1
+      ]
+    ],
+    "totient": "phi(792) = 240",
+    "totient_generator_sha256": "dcf9f48b17623b0a4766ef0102b48879c2e96d8e13553e68e387e5f7773012b4",
+    "assembly": "One import Mathlib followed by the generated declarations and the composition proof. Keep diagnostic directives in the separate audit only.",
+    "composition_proof": "theorem generic_composition : Nat.totient (Nat.choose 12 5) = 240 :=\n  (congrArg Nat.totient BinomialCertificate.choose_12_5).trans TotientCertificate.composition_fixture",
+    "check": {
+      "source_sha256": "57f95d1bdf4bb9eab58ea3fe0ded65e9c5ba4ee69255c0155668d3e8278d82ca",
+      "exit": 0,
+      "seconds": 13.877,
+      "stdout": "'generic_composition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    }
+  }
+}

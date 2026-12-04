@@ -1,0 +1,65 @@
+{
+  "scope": "Generic totient-window infrastructure. All window tests and timing runs use synthetic periods.",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "architecture": "x86_64",
+  "build_flags": [
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wconversion",
+    "-Werror"
+  ],
+  "verification": {
+    "command": "python3 verify.py",
+    "exit": 0,
+    "totient_intervals": 53,
+    "generic_window_scans": 59,
+    "arbitrary_precision_product_cases": 409,
+    "integer_square_root_cases": 22,
+    "rejected_inputs": 12
+  },
+  "mathlib_reference": {
+    "source": "TotientReference.lean",
+    "proof_method": "decide",
+    "input_indices": "0 through 32 inclusive",
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "exit": 0
+  },
+  "timing": {
+    "arguments": [
+      "scan",
+      "3",
+      "2000002",
+      "--denominators",
+      "4,8,1,2,4",
+      "--min-run",
+      "17"
+    ],
+    "repeats_per_method": 3,
+    "segment_size": 262144,
+    "elapsed_includes": "process launch, sieve, exact quotient and equal-run detection, standard output discarded",
+    "methods": {
+      "segmented": {
+        "wall_seconds": [
+          0.058555,
+          0.110382,
+          0.059011
+        ],
+        "median_values_per_second": 33891986,
+        "stderr": "complete\tfirst=3\tlast=2000002\tvalues=2000000\truns=0"
+      },
+      "dense": {
+        "wall_seconds": [
+          0.058004,
+          0.049202,
+          0.048627
+        ],
+        "median_values_per_second": 40648754,
+        "stderr": "complete\tfirst=3\tlast=2000002\tvalues=2000000\truns=0"
+      }
+    }
+  }
+}

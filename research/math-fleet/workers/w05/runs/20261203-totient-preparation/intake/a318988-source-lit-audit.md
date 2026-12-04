@@ -1,0 +1,7 @@
+# A318988 source and literature audit
+
+Torlach Rush's OEIS entry, dated September 6, 2018, defines the sequence of totient values whose inverse images contain at least two consecutive tetrahedral numbers. The separate conjecture bounds the length of such a run by three. The example at indices 5, 6 and 7 uses 35, 56 and 84, each of totient 24. Thus a four-term run at positive indices would settle the conjecture negatively. Only A000010 and A000292 are listed in the cross-references. The internal entry was read directly on December 3, 2026. [OEIS source](https://oeis.org/A318988/internal)
+
+A targeted search in two public search engines for equal totients of consecutive tetrahedral numbers, inverse totients of tetrahedral numbers, and the third column of the binomial triangle found no exact prior proof or counterexample. This is a bounded source search and supplies no guarantee of priority. A102715 tabulates totients of individual binomial coefficients and gives no bound on equal consecutive entries in a fixed column. A309323 concerns Dirichlet convolution. Neither entry proves the conjecture. [A102715](https://oeis.org/A102715) [A309323](https://oeis.org/A309323)
+
+This audit predates acquisition of the exact canonical Lean statement and any claim. It makes no assertion about canonical statement fidelity or formal solution status. No candidate computation or new mathematical work was performed.

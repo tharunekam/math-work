@@ -1,0 +1,30 @@
+{
+  "checked_utc": "2026-12-03T06:36:33.886313+00:00",
+  "scope": "Generic primality certification for standalone sample primes.",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_manifest_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sample_primes": [
+    998244353,
+    1000000007,
+    999999999989
+  ],
+  "examples_sha256": "2ce7736056e9997779a2f7bda5b5d394bbb820091d756f8145e1ebca1c587a7b",
+  "positive_axiom_check": {
+    "source_sha256": "ba903b352b9dd87b81621ea7fe15f50d53d86c9c4821d87920a49b29bb47702c",
+    "exit_code": 0,
+    "seconds": 2.628,
+    "diagnostics": "'LucasCertificate.prime_998244353' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LucasCertificate.prime_1000000007' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LucasCertificate.prime_999999999989' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "reject_wrong_generator": {
+    "source_sha256": "ded11c689909ec83c6aa9dbbb361d0b51ad6fff757e3e53db099bb732f9f712b",
+    "exit_code": 1,
+    "seconds": 2.028,
+    "diagnostics": "WrongOrder.lean:55:6: error: Tactic `decide` proved that the proposition\n  1 \u2260 1\nis false\nWrongOrder.lean:59:6: error: Tactic `decide` proved that the proposition\n  1 \u2260 1\nis false\nWrongOrder.lean:63:6: error: Tactic `decide` proved that the proposition\n  1 \u2260 1\nis false"
+  },
+  "reject_wrong_factorization": {
+    "source_sha256": "56759af432feea2892891b6c7f77c6b57150568607eab8ac92779ec5e90c681b",
+    "exit_code": 1,
+    "seconds": 2.063,
+    "diagnostics": "WrongFactorization.lean:48:4: error: Tactic `decide` proved that the proposition\n  998244353 - 1 = factorProduct [(2, 22), (7, 1), (17, 1)]\nis false"
+  }
+}
