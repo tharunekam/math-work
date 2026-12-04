@@ -22,4 +22,15 @@ for parity in ("odd", "even"):
             totals[k] += int(item[k])
     assert totals["count"] == 45_000_000_000 and totals["uncovered"] == 0
     count[parity] = totals
-print(json.dumps(dict(low=10_000_000_001, high=100_000_000_000, by_parity=count), indent=2))
+baseline = {}
+for parity in ("odd", "even"):
+    r = dict(term.split("=") for term in (base / f"baseline-{parity}-10b.txt").read_text().split())
+    assert r["parity"] == parity and int(r["low"]) == 5 and int(r["high"]) == 10_000_000_000
+    assert int(r["uncovered"]) == 0
+    n = int(r[f"{parity}_count"])
+    assert n == 4_999_999_998 == int(r["large_shift_hits"]) + int(r["small_shift_hits"])
+    baseline[parity] = n
+total = sum(baseline.values()) + sum(v["count"] for v in count.values())
+assert total == 100_000_000_000 - 5 + 1
+print(json.dumps(dict(low=5, high=100_000_000_000, count=total, uncovered=0,
+                      baseline_through_10b=baseline, above_10b_by_parity=count), indent=2))
