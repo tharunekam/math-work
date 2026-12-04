@@ -120,9 +120,24 @@ Their maximum rooms are, respectively,
 `8520460270559/8796093022208 B` (approximately 0.968665B).
 See `joins/HEIGHT_EIGHT_NINE_AUDIT.md` and the two hash-bound receipts.
 The newer independently audited joint budget in `algebra/JOINT_BUDGET.md`
-reduces the conditional finite startup to heights through 1,209. The
-remaining main obligation is therefore heights ten through 1,209, followed
-by complete Lean formalization and the official root check.
+reduced the conditional finite startup to heights through 1,209.
+The later independently audited weighted endpoint bound and finite pressure
+transient in `weighted-tail/TRANSIENT_STARTUP.md` reduce the sufficient
+base to height 327. Their total possible higher-height room charge is
+less than 0.018B. The 1024-step pressure coefficient is used only at
+widths at least 1024; the new height/dimension guards establish that limit.
+
+Heights ten through fifteen now have a complete, independently replayed
+457-row ledger, `joins/sequential-startup-through-15.json`. Their initial
+room bounds are all below 0.95B. The exact windows, prefix caps, lower
+inputs, and the optional slope bridge are preserved with source hashes.
+See `joins/SMALL_STARTUP_10_15.md`, the physical-window audit, and the
+independent array replay of the 15/4 center bridge.
+
+The remaining finite startup begins at height sixteen and ends at height
+327, followed by complete Lean formalization and the official root check.
+Exploratory tables beyond height fifteen are not counted as completed
+until their chosen rows and dependencies pass a separate replay.
 
 The scalar-tail programs in `joins/SCALAR_TAILS.md` count exact minimum
 signed costs at 95 rational prices and cover the continuum of possible
@@ -133,6 +148,17 @@ audit checked the arithmetic, including 512-bit histogram counts and
 reproduced all 3,600 directed-rounding moments in the three certified
 tables. These are inputs for the remaining finite startup, not proof of
 that startup.
+
+An exact signed-digit threshold theorem in
+`algebra/EXACT_BALANCED_DUAL.md` has also passed independent paper review.
+For integer budget m>=2, the balanced radius exceeds m exactly when the
+maximum scalar price exceeds m. Neutral carry intervals split into
+primitive rational-price blocks, closing the old equality case. Each
+exceptional word has one upward crossing, giving a disjoint exact counter.
+The frozen C++ and Python driver reproduced all 767 available small
+reference rows, then computed 1,224 budget/width cells for budgets 15–32
+and widths 60–127. These integer counts are inputs to the remaining
+corridors; they do not alone establish the root.
 
 ## New checked finite-mask helper
 

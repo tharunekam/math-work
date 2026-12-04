@@ -29,6 +29,14 @@ height-nine corridors are complete, as documented in
 `../joins/HEIGHT_EIGHT_NINE_AUDIT.md`. Heights ten through 1,209, the
 remaining general Lean bridges, and full root assembly are still open.
 
+The subsequent `../weighted-tail/TRANSIENT_STARTUP.md` and its independent
+audit reduce the sufficient finite base to height 327. The full frozen
+height-ten through height-fifteen ledger now also passed independent
+replay. Thus the current finite obligation starts at height sixteen.
+These remain paper/computational results. The exact threshold theorem
+in `../algebra/EXACT_BALANCED_DUAL.md` has independent paper review and
+exact counter crosschecks, but no corresponding Lean module yet.
+
 ## Checked separated-mask replacement
 
 `separated/SeparatedCoinDigits.lean` is the compiled module `SeparatedCoinDigits` (SHA-256 `5820a7ca9b7608c353fd0de380c780d9aeb9cf96f186219a5ef60bc7d11c37a3`). Its `IndependentCoins489584.Separated.opposite_runs_improve` builds two width-preserving replacements for opposite top pairs, preserves the signed value, never increases either sign count, and strictly increases the sum of unsigned values.
