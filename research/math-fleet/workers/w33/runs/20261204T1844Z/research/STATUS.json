@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T20:22:02.904135+00:00",
+  "recorded_at_utc": "2026-12-04T20:31:28.315976+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -86,6 +86,26 @@
       "kind": "star_energy_and_odd_signing_verified",
       "result": "Exact degree-energy change and minimum-energy exchange inequality for star replacement, plus the signed cube identity S²=nI for arbitrary symmetric square-one odd-face signings.",
       "verification": "Run47416426340 completed successfully: compile_exit_codes[0,0],21allowed-axiom audits,34artifact checksums verified. The odd-face hypothesis is explicit and has not been derived for arbitrary C4-free graphs."
+    },
+    {
+      "kind": "odd_face_density_verified",
+      "result": "For every cube subgraph with odd sign product on every face, e(H)≤(n+√n)2^n/4. Finite self-adjoint pairing, exact L2 identity and Cauchy–Schwarz are verified.",
+      "verification": "Run47417878812 fully passed OddSigningL2.lean with19allowed audits and29verified receipt checksums. The additional odd-face hypothesis is explicit; unrestricted C4-freeness does not supply it."
+    },
+    {
+      "kind": "affine_quotient_sparse_obstruction",
+      "result": "C4-free linear quotient lifts with distinct nonzero direction columns and O(n) quotient vertices have edge density tending to zero.",
+      "verification": "Ordinary reduction to density Hales–Jewett(4), Theorem1.4 of Polymath2012, independently reviewed. All line-to-affine-cycle templates through dimension7 checked. No Lean formalization or quantitative convergence rate is claimed."
+    },
+    {
+      "kind": "sublinear_block_half_rate",
+      "result": "Parity-coupled block models have maximum antipodal geodesic rate at most one half whenever their largest coordinate block is o(n), allowing arbitrary nonidentical nonlinear internal rules.",
+      "verification": "Ordinary window-conditioning proof and root coordinate-exposure/truncation refinement independently reviewed. Exact finite checker passed95window moments,513coordinate/truncated moments,90752conditional-window counts and439296edge-rule correspondences. No Lean formalization or unrestricted-graph decomposition is claimed."
+    },
+    {
+      "kind": "invariant_law_dissociation_obstruction",
+      "result": "An explicitly constructed translation-mixing C4-free infinite-cube law has random root empirical degree and correlated root edges, disproving an inference from full-group ergodicity to coordinate dissociation.",
+      "verification": "Complete iid-gauge/vertex-mark construction and elementary L2 root moments reviewed. Example density is p²/2 below one half; it does not rule out a theorem specific to extremizers."
     }
   ],
   "verifier": {
@@ -93,7 +113,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run8 passed both source files. Packet9 checks finite Euclidean pairing identities and the odd-face graph edge bound e≤(n+√n)2^n/4; root remains unproved.",
+    "status": "Run9 passed the full odd-face density theorem. Packet10 checks weighted and uniform even-face perturbation bounds. Root remains unproved with1sorry.",
     "official_checked": false,
     "attempts": [
       {
@@ -207,6 +227,19 @@
         "artifact_id": 15882684507,
         "artifact_zip_sha256": "e2851b98dada1a616bac97b139f98405f405e2ffe3d805e2b51ff6d9ba5d2c96",
         "receipt_path": "receipts/run-47416426340",
+        "official_checked": false
+      },
+      {
+        "run_id": 47417878812,
+        "commit": "39e0d23566bcd072a01af014b0ae771f3f772a77",
+        "status": "exploratory_compile_passed",
+        "compile_exit_codes": [
+          0
+        ],
+        "allowed_axiom_audits": 19,
+        "artifact_id": 15884084346,
+        "artifact_zip_sha256": "013758b3b76d865142bd0650c2424e0d187a663e3848207bdf601b7541522435",
+        "receipt_path": "receipts/run-47417878812",
         "official_checked": false
       }
     ],
