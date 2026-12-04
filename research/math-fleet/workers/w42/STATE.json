@@ -3,14 +3,18 @@
   "worker": "w42",
   "worker_branch": "research/math-fleet/w42",
   "run_id": "math04-review-20261204",
-  "updated_at": "2026-12-04T21:51:49Z",
+  "updated_at": "2026-12-04T22:05:10Z",
   "status": "IN_PROGRESS",
   "scope": "Complete and publish the three outstanding Green14 gap-112 cases; preserve the checked reduction route and immutable official verification evidence.",
   "exact_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
   "url": "https://lefttosolve.com/p/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
   "official_checked_reductions": [
     11232,
+    11233,
+    11235,
     11236,
+    11238,
+    11243,
     11249
   ],
   "complete_direct_proof": {
@@ -36,7 +40,7 @@
     "generation": 2,
     "claim_commit": "6084419c1f765776d1cc733db9c5326205acd3e0",
     "run_id": "math04-review-20261204",
-    "expires_at": "2026-12-04T23:19:30Z"
+    "expires_at": "2026-12-04T23:33:43Z"
   },
   "last_completed_work": {
     "publisher_repair_pr": "https://github.com/tharunekam/math-work/pull/165",
@@ -216,6 +220,24 @@
       "id": 47427315584,
       "status": "in_progress",
       "name": "Green14 optimized H3 proof check"
+    },
+    "wave2_initial": {
+      "id": 47432706820,
+      "name": "Check six Green14 reductions, then eighteen dependent proofs",
+      "status": "completed",
+      "conclusion": "failure",
+      "official_accepted_reductions": [
+        11233,
+        11235,
+        11238,
+        11243
+      ],
+      "no_lean_verdict": [
+        11244,
+        11248
+      ],
+      "proof_jobs": "skipped by all-six-success gate",
+      "request_commit": "fc3512d85f671214187139369ab9738aefeb671f"
     }
   },
   "clean_proof_heads": {
@@ -418,7 +440,7 @@
     "publication_status": "SUBMITTED"
   },
   "wave2_plan": {
-    "stage": "official checker requested: six reductions, then eighteen proofs",
+    "stage": "four reductions official_checked; two source-checkout failures; portable-source matrix requested",
     "manifest": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-plan/manifest.json",
     "reductions": 6,
     "proofs": 18,
@@ -428,14 +450,24 @@
     ],
     "upstream_filing": false,
     "official_checked": false,
-    "accepted_new_files": 0,
+    "accepted_new_files": 4,
     "verification_commit": "50f33fb458afcbaf238c6a88c3d10df9b6770a15",
     "verification_branch": null,
     "verification_only": true,
     "packet": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/request.json",
     "driver_review": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/review/independent-driver-review.json",
     "preflight": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/review/launch-preflight.json",
-    "publication_prerequisite": "Both R1 prerequisites in existing upstream PR193849 must land before a new next-level submission; fresh full priority check still required"
+    "publication_prerequisite": "Both R1 prerequisites in existing upstream PR193849 must land before a new next-level submission; fresh full priority check still required",
+    "accepted_reductions": [
+      11233,
+      11235,
+      11238,
+      11243
+    ],
+    "initial_receipts": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/official-results/47432706820",
+    "source_delivery": "exact portable Git bundle",
+    "source_delivery_sha256": "37aeb3deaa08f9a2cf81a799302dd51559b56b84a180a6afe70980d8fdc88357",
+    "transport_review": "research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/review/independent-final-transport-review.json"
   },
   "checked_H2_reduction_chain": {
     "stage": "official_checked as one reduction plus all four exact child proofs",

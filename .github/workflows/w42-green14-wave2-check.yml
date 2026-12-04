@@ -32,42 +32,6 @@ jobs:
           sparse-checkout: |
             /.github/workflows/w42-green14-wave2-check.yml
             /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/
-      - name: Check out the verification-only 26-file fork and its canonical parent
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: tharunekam/open-math-agents
-          ref: 50f33fb458afcbaf238c6a88c3d10df9b6770a15
-          path: submission
-          fetch-depth: 2
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H3.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H4.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H3.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H3.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H3.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H4.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H3.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean
       - name: Check out the two previously accepted prerequisite receipts
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -113,6 +77,8 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - name: Restore the exact verification commit from its portable bundle
+        run: python3 -I evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/restore_submission.py
       - name: Check the selected file on its pinned phase
         env:
           W42_STAGE: reductions
@@ -153,42 +119,6 @@ jobs:
           sparse-checkout: |
             /.github/workflows/w42-green14-wave2-check.yml
             /research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/
-      - name: Check out the verification-only 26-file fork and its canonical parent
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: tharunekam/open-math-agents
-          ref: 50f33fb458afcbaf238c6a88c3d10df9b6770a15
-          path: submission
-          fetch-depth: 2
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H3.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.H4.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.H3.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.H3.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H1.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H3.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.H4.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H2.lean
-            /proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H3.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H2.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.H4.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H1.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H3.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.lean
-            /reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean
       - name: Check out the two previously accepted prerequisite receipts
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -234,6 +164,8 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - name: Restore the exact verification commit from its portable bundle
+        run: python3 -I evidence/research/math-fleet/workers/w42/runs/green14-publication-20261204/wave2-recheck/restore_submission.py
       - name: Check the selected file on its pinned phase
         env:
           W42_STAGE: proofs
