@@ -1,0 +1,77 @@
+name: W19 fixed-task lease relay
+on:
+  push:
+    branches: [research/math-fleet-relay/w19]
+    paths: [research/math-fleet-relay/w19/request.json]
+
+permissions: {}
+concurrency:
+  group: w19-erdos592-lease-inbox
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet-relay/w19' && github.event.deleted == false && github.event.forced == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    outputs:
+      mutate: ${{ steps.inspect.outputs.mutate }}
+    steps:
+      - name: Read the pinned helper
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet-relay/w19/relay.py
+      - name: Validate the request and run read-only diagnostics
+        id: inspect
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' '2f4b6fe64bcf82d8f42c585248b91c44e3025378fa25899a1bd48d54850dd202' 'research/math-fleet-relay/w19/relay.py' | sha256sum --check --strict
+          python3 -I -S -B research/math-fleet-relay/w19/relay.py inspect
+      - name: Preserve inspection or diagnostic receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w19-lease-inspection-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w19-relay/receipt.json
+          if-no-files-found: error
+          retention-days: 30
+
+  apply:
+    needs: inspect
+    if: needs.inspect.outputs.mutate == 'true' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet-relay/w19'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: Read the pinned helper
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet-relay/w19/relay.py
+      - name: Apply the fixed-task planner decision
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' '2f4b6fe64bcf82d8f42c585248b91c44e3025378fa25899a1bd48d54850dd202' 'research/math-fleet-relay/w19/relay.py' | sha256sum --check --strict
+          python3 -I -S -B research/math-fleet-relay/w19/relay.py apply
+      - name: Preserve full planner decisions and committed Git objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w19-lease-transaction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w19-relay/receipt.json
+          if-no-files-found: error
+          retention-days: 30
