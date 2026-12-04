@@ -105,7 +105,7 @@ struct Search {
 
 int main(int argc,char**argv) {
     int low=argc==2 ? std::stoi(argv[1]) : 15;
-    if(low<5 || low>sites) return 2;
+    if(low<4 || low>sites) return 2;
     Search run;
     unsigned forms=0;
     while(std::cin>>run.a>>run.b>>run.c) {

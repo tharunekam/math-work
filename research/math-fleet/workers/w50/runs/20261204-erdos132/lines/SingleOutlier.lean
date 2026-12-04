@@ -37,4 +37,3 @@ theorem all_rare_one_outlier (A B : Finset Point) (sub : B ⊆ A)
 #print axioms all_rare_one_outlier
 end Erdos132.LineOutliers
 
-#print axioms Erdos132.LineOutliers.all_rare_one_outlier

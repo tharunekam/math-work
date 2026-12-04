@@ -48,7 +48,7 @@ theorem almost_two (A : Finset Plane) (hn : A.card = 6) (hr : (rareDistances A).
     · obtain ⟨⟨p,q⟩,hpqT⟩ := hex
       obtain ⟨hp,hq,hpq⟩ := mem_offDiag.mp (mem_sdiff.mp hpqT).1
       obtain ⟨h₁,h₂⟩ := (memT hp hq hpq).mp hpqT
-      have hrev : (q,p) ∈ T := (memT hq hp hpq.symm).mpr (by rwa [dist_comm])
+      have hrev : (q,p) ∈ T := (memT hq hp hpq.symm).mpr (by rw [dist_comm]; exact ⟨h₁,h₂⟩)
       have hp2 : (p,q) ≠ (q,p) := fun he => hpq (congrArg Prod.fst he)
       have eqT : T = {(p,q),(q,p)} := by
         apply Eq.symm
@@ -59,7 +59,7 @@ theorem almost_two (A : Finset Plane) (hn : A.card = 6) (hr : (rareDistances A).
       intro x hx y hy hxy hneq hneq'
       by_contra! h
       have hxyT := (memT hx hy hxy).mpr h
-      simpa [eqT,hneq,hneq'] using hxyT
+      simp [eqT,hneq,hneq'] at hxyT
     · refine ⟨u,v,a,b,hu,hv,huv,hpos _ haD,hpos _ hbD,hab,?_⟩
       intro x hx y hy hxy _ _
       by_contra! h

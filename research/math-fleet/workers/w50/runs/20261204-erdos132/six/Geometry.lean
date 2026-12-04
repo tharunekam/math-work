@@ -21,7 +21,7 @@ at each of its vertices. The geometric classifier supplies this predicate. -/
 
 theorem collinear_of_equidistant {S : Finset Plane} {p q : Plane} (hpq : p ≠ q)
     (heq : ∀ x ∈ S, dist x p = dist x q) : Collinear ℝ (S : Set Plane) := by
-  letI : Fact (Module.finrank ℝ Plane = 1 + 1) := ⟨by simp [Plane]⟩
+  let : Fact (Module.finrank ℝ Plane = 1 + 1) := ⟨by simp [Plane]⟩
   let H := AffineSubspace.perpBisector p q
   have hsub : (S : Set Plane) ⊆ H := fun x hx =>
     AffineSubspace.mem_perpBisector_iff_dist_eq.mpr (heq x hx)
@@ -113,3 +113,4 @@ end Erdos132.SixGeometry
 
 #print axioms Erdos132.SixGeometry.collinear_of_equidistant
 #print axioms Erdos132.SixGeometry.no_two_completions
+#print axioms Erdos132.SixGeometry.no_six_almost_two
