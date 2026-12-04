@@ -1,0 +1,45 @@
+name: W17 current-base Git identities for w20 publication
+on:
+  push:
+    branches: [verification/w17-publish-w20-20261204]
+    paths:
+      - verification/w17-w20-currentbase-20261204/**
+      - .github/workflows/w17-w20-currentbase-identity.yml
+permissions:
+  contents: read
+concurrency:
+  group: w17-w20-currentbase-identity
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w17-w20-currentbase-20261204/
+      - name: Read immutable current upstream Git objects
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 3d473546596fc99e21f0ed42787ca7890b803522
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /README.md
+      - name: Verify 24 input blobs and 14 required absences
+        run: python3 -I "evidence/verification/w17-w20-currentbase-20261204/verify.py" "evidence/verification/w17-w20-currentbase-20261204/manifest.json" upstream
+      - name: Preserve current-base identity receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w17-w20-currentbase-${{ github.sha }}
+          path: receipt.json
+          if-no-files-found: error
+          retention-days: 90
