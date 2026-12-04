@@ -2,7 +2,7 @@
   "worker": "w23",
   "worker_branch": "research/math-fleet/w23",
   "run_id": "w23-20261204t0615z-autonomous",
-  "updated_at": "2026-12-04T13:06:31Z",
+  "updated_at": "2026-12-04T13:09:00Z",
   "status": "IN_PROGRESS",
   "target": "oeis-a401119",
   "role": "lefttosolve",
@@ -327,10 +327,11 @@
         "10": 13,
         "12": 3,
         "14": 13,
-        "16": 1
+        "16": 1,
+        "24": 1
       },
-      "kernel_distinct_declarations": 987,
-      "guard_index": "research/math-fleet/workers/w23/runs/20261204-a401119/receipts/verified-distinct-through-degree20-negative.json",
+      "kernel_distinct_declarations": 1002,
+      "guard_index": "research/math-fleet/workers/w23/runs/20261204-a401119/receipts/verified-distinct-through-degree24.json",
       "infinite_verified": [
         "All three lower bounds in the canonical conjecture",
         "For every k>0 the inverse Frobenius orbit is the only reciprocal-fixed orbit at 2^k, hence a(2^k) is odd",
@@ -339,8 +340,7 @@
         "Subfield projection in every multiple of 4,6,8,10,12,14,16 with finite catalogs"
       ],
       "finite_incomplete": {
-        "20": "All 1288 six-point negative-class bounds are Lean-verified in 115, 93/93 clean. The complete count is not yet verified.",
-        "24": "All 360 six-point rows verified in 109; 110 reruns the repaired arithmetic and final count."
+        "20": "All 1288 six-point negative-class bounds are Lean-verified in 115, 93/93 clean. The complete count is not yet verified."
       },
       "ordinary_only": [
         "research/math-fleet/workers/w23/runs/20261204-a401119/inverse-index/MIXED-GCD-OBSTRUCTION.md",
@@ -353,9 +353,19 @@
       "brave_open_observed_utc": "2026-12-04T13:01Z",
       "root_proved": false,
       "submitted": false
+    },
+    "dimension24": {
+      "status": "KERNEL_VERIFIED (finite instance and universal divisor projection)",
+      "value": 1,
+      "allowed_unit_residues": 24,
+      "total_unit_residues": 6635520,
+      "projection": "At any positive multiple of 24, every admissible exponent reduces to one of the inverse's 24 Frobenius rotations modulo 16777215.",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47338355337",
+      "head": "77243a1d8eab571e4baacd7980d4b363d01c47af",
+      "guard_count": 212
     }
   },
-  "next_action": "Monitor 110 for degree 24. Repair the precise mixed-gcd 118 failure before finalizing the full degree-20 classification. Retain ownership of the unrestricted canonical theorem.",
+  "next_action": "Preserve verified dimension 24; monitor 129 and 132, then the full degree-20 proof with repaired mixed-gcd statements. The unrestricted upper bounds remain open.",
   "task": "oeis-a401119",
   "claim_generation": 1,
   "targets": [
@@ -378,6 +388,6 @@
     }
   ],
   "active_problem_claim": true,
-  "checkpoint": "research/math-fleet/workers/w23/runs/20261204-a401119/DEGREE10-EXACT-VERIFIED.md",
+  "checkpoint": "research/math-fleet/workers/w23/runs/20261204-a401119/DEGREE24-EXACT-VERIFIED.md",
   "phase": "RESEARCH_AND_HELPER_VERIFICATION"
 }
