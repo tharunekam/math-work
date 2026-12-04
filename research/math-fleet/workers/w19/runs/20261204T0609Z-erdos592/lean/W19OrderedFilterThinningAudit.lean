@@ -1,0 +1,4 @@
+import W19OrderedFilterThinning
+#print axioms W19OrderedFilterThinning.one_way
+#print axioms W19OrderedFilterThinning.unlinked
+#print axioms W19OrderedFilterThinning.iff_unlinked

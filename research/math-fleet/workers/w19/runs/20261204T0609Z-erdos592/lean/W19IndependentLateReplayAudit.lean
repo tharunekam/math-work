@@ -1,0 +1,4 @@
+import W19IndependentLateReplay
+#print axioms W19IndependentLateReplay.carryRow
+#print axioms W19IndependentLateReplay.close
+#print axioms W19IndependentLateReplay.replay

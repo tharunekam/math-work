@@ -212,6 +212,10 @@ The rank argument now covers countable limits and the equality case of the ordin
 
 The 81-source clean replay of `W19GlobalNecessary` passed from the published ClassE commit. `W19OmegaRows.ramsey_iff_distinct_rows` now normalizes the first positive limit candidate at γ=ω. `W19BlockAvoidance.mixed` gives simultaneous full-type finite avoidance across countably many limit rows with cuts depending on each ordered pair. `W19ForcedMismatch.rootMismatch` proves that three real winning games reach a disagreement of pending depths. Branches at mismatched clocks and the full positive classification still require proofs.
 
+## Complete physical replay on independent late quotas
+
+`W19IndependentLateReplay.replay` starts at the three original winning root positions and constructs three shared vertices satisfying their promised payoffs for an explicit language. The ten-module receipt verifies 34 declarations. For γ=ω, `W19OmegaRowNormal.normalize` proves an actual full-type subcopy with independent rows and eventual row-to-row neighborhood bounds; `W19OmegaSparse.physical_copy` realizes strictly increasing traces with disjoint supports on different heights. The general positive one-/two-summand theorem and arbitrary three-summand verdict remain open in this worker.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

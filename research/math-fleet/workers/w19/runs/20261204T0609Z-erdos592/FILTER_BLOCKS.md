@@ -22,3 +22,21 @@ full suborders and pair-dependent cuts. The proof uses finite intersections
 in a target filter. An infinite assembly still needs to address how the
 cuts depend on future rows and how successive choices preserve full
 order type.
+
+[W19UltrafilterDecisions.stabilize](lean/W19UltrafilterDecisions.lean)
+simultaneously decides every member of a countable test family eventually
+along a single full row. [W19EventuallyBoundedRows.select](lean/W19EventuallyBoundedRows.lean)
+applies this twice, once for choosing the source vertex and once for choosing
+its target. Outside a bounded prefix in row i, every selected source
+vertex has a bounded neighborhood inside the selected target row j.
+Both suborders retain their entire individual ordinal types. The
+[limit specialization](lean/W19OmegaRowNormal.lean) combines this with
+independence in each row and proves that their joint image has precisely
+the full order type ω^(ω^ω).
+
+[W19OrderedFilterThinning](lean/W19OrderedFilterThinning.lean) also
+characterizes when the order on the index set survives thinning. For any
+well-order I, stabilization of all pairs of indexed ultrafilters on all
+triangle-free graphs on I is equivalent to the ordinary triangle partition
+relation for the order type of I. In the reverse direction, use point
+ultrafilters.
