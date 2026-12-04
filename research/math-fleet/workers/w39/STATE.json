@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T22:53:00Z",
+  "updated_at": "2026-12-04T22:55:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Complete the split finite checks and continue the search for either a full counterexample or a proof of positivity for all n > 4.",
+  "next_action": "Continue an attack on the unresolved universal statement. Monitor the single running 355-wheel residual ECPP attempt, and validate its certificate if it completes.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -65,7 +65,7 @@
     "status": "kernel_checked",
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
-  "exact_finite_count_status": "a(923076444540835)=3, a(436077899932483)=3, a(84946903395355)=4 kernel checked; a(166783506456973)=3 pending",
+  "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
   "theory_checkpoint": "Independently checked48/55-prime weighted wheels; written restricted-window arguments, not Lean-verified and not root proof",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T22:21:00Z",
@@ -120,7 +120,7 @@
     "status": "computational_complete_not_Lean"
   },
   "current_kernel_checks": {
-    "exact_counts": "Three of four selected equalities now kernel checked. Only the split 166783506456973 check is outstanding.",
+    "exact_counts": "All four selected finite cases now kernel checked (3, 3, 3, and 4).",
     "rough73": "https://github.com/tharunekam/math-work/actions/runs/47426841321",
     "previous_exact_counts": "https://github.com/tharunekam/math-work/actions/runs/47423765409",
     "fermat": {
@@ -147,7 +147,7 @@
       "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-three-47440558148/RECEIPT.json",
       "job": "https://github.com/tharunekam/math-work/actions/runs/47440558148/job/145416880182"
     },
-    "other_split_groups": "three still running; four passed",
+    "other_split_groups": "three and four completed successfully in run 47440984695",
     "four_split": {
       "result": "kernel_checked",
       "claim": "a 84946903395355 = 4",
@@ -155,6 +155,14 @@
       "axioms_reported": 56,
       "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-four-47440984695/RECEIPT.json",
       "job": "https://github.com/tharunekam/math-work/actions/runs/47440984695/job/145418331806"
+    },
+    "first_three_split": {
+      "result": "kernel_checked",
+      "claim": "a 166783506456973 = 3",
+      "commands": 23,
+      "axioms_reported": 50,
+      "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-three-47440984695/RECEIPT.json",
+      "job": "https://github.com/tharunekam/math-work/actions/runs/47440984695/job/145418332346"
     }
   },
   "latest_cancelled_kernel": {

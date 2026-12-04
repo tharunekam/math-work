@@ -1,0 +1,745 @@
+﻿2026-12-04T22:50:50.9244939Z Current runner version: '2.338.2'
+2026-12-04T22:50:50.9264645Z ##[group]Runner Image Provisioner
+2026-12-04T22:50:50.9265299Z Hosted Compute Agent
+2026-12-04T22:50:50.9265763Z Version: 20261111.635
+2026-12-04T22:50:50.9266209Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T22:50:50.9266763Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T22:50:50.9267274Z Worker ID: {b00d93fd-bffe-4c8e-a349-bdbfbc4849aa}
+2026-12-04T22:50:50.9267964Z Region: us-west-2
+2026-12-04T22:50:50.9268613Z Cloud: AWS
+2026-12-04T22:50:50.9269000Z ##[endgroup]
+2026-12-04T22:50:50.9269965Z ##[group]Operating System
+2026-12-04T22:50:50.9270435Z Ubuntu
+2026-12-04T22:50:50.9270826Z 24.04.5
+2026-12-04T22:50:50.9271184Z LTS
+2026-12-04T22:50:50.9271553Z ##[endgroup]
+2026-12-04T22:50:50.9271938Z ##[group]Runner Image
+2026-12-04T22:50:50.9272356Z Image: ubuntu-24.04
+2026-12-04T22:50:50.9272785Z Version: 20261129.29.1
+2026-12-04T22:50:50.9273684Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T22:50:50.9274778Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T22:50:50.9275484Z ##[endgroup]
+2026-12-04T22:50:50.9276272Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T22:50:50.9277888Z Contents: read
+2026-12-04T22:50:50.9278510Z Metadata: read
+2026-12-04T22:50:50.9278939Z ##[endgroup]
+2026-12-04T22:50:50.9280714Z Secret source: Actions
+2026-12-04T22:50:50.9281382Z Cache mode: write
+2026-12-04T22:50:50.9281868Z Prepare workflow directory
+2026-12-04T22:50:50.9625829Z Prepare all required actions
+2026-12-04T22:50:50.9698004Z Getting action download info
+2026-12-04T22:50:51.3378071Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T22:50:52.9260092Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T22:50:53.1674155Z Complete job name: Audit three
+2026-12-04T22:50:53.2264677Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T22:50:53.2265301Z with:
+2026-12-04T22:50:53.2265717Z   ref: d20ac9e71da90e43cd2deb98d4fa89dd5df61222
+2026-12-04T22:50:53.2266088Z   path: evidence
+2026-12-04T22:50:53.2266439Z   persist-credentials: false
+2026-12-04T22:50:53.2266824Z   sparse-checkout-cone-mode: false
+2026-12-04T22:50:53.2267697Z   sparse-checkout: /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean/
+/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+
+2026-12-04T22:50:53.2268686Z   repository: tharunekam/math-work
+2026-12-04T22:50:53.2270830Z   token: ***
+2026-12-04T22:50:53.2271179Z   ssh-strict: true
+2026-12-04T22:50:53.2271492Z   ssh-user: git
+2026-12-04T22:50:53.2271794Z   clean: true
+2026-12-04T22:50:53.2272156Z   fetch-depth: 1
+2026-12-04T22:50:53.2272474Z   fetch-tags: false
+2026-12-04T22:50:53.2272787Z   show-progress: true
+2026-12-04T22:50:53.2273094Z   lfs: false
+2026-12-04T22:50:53.2273483Z   submodules: false
+2026-12-04T22:50:53.2273800Z   set-safe-directory: true
+2026-12-04T22:50:53.2274163Z   allow-unsafe-pr-checkout: false
+2026-12-04T22:50:53.2274706Z env:
+2026-12-04T22:50:53.2274995Z   GROUP: three
+2026-12-04T22:50:53.2275382Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:50:53.2275843Z ##[endgroup]
+2026-12-04T22:50:56.9013237Z Syncing repository: tharunekam/math-work
+2026-12-04T22:50:56.9014513Z ##[group]Getting Git version info
+2026-12-04T22:50:56.9014927Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-04T22:50:56.9015555Z [command]/usr/bin/git version
+2026-12-04T22:50:57.2496662Z git version 2.56.1
+2026-12-04T22:50:57.2510354Z ##[endgroup]
+2026-12-04T22:50:57.2520399Z Temporarily overriding HOME='/home/runner/work/_temp/3d92355a-5037-45a7-8fe4-bdbb3c452372' before making global git config changes
+2026-12-04T22:50:57.2521242Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T22:50:57.2524097Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T22:50:57.2847960Z ##[group]Initializing the repository
+2026-12-04T22:50:57.2851453Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-04T22:50:57.4651484Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T22:50:57.4652289Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T22:50:57.4652789Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T22:50:57.4653211Z hint: call:
+2026-12-04T22:50:57.4653565Z hint:
+2026-12-04T22:50:57.4653891Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T22:50:57.4654197Z hint:
+2026-12-04T22:50:57.4654490Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T22:50:57.4655172Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T22:50:57.4655693Z hint:
+2026-12-04T22:50:57.4656030Z hint: 	git branch -m <name>
+2026-12-04T22:50:57.4656378Z hint:
+2026-12-04T22:50:57.4656805Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T22:50:57.4660022Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-04T22:50:57.4669536Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-04T22:50:57.4724898Z ##[endgroup]
+2026-12-04T22:50:57.4725461Z ##[group]Disabling automatic garbage collection
+2026-12-04T22:50:57.4725822Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T22:50:57.4747292Z ##[endgroup]
+2026-12-04T22:50:57.4747829Z ##[group]Setting up auth
+2026-12-04T22:50:57.4752930Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T22:50:57.4778112Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T22:50:57.8753275Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T22:50:57.8800743Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T22:50:57.8926562Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T22:50:57.8949139Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T22:50:57.9119477Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T22:50:57.9124021Z ##[endgroup]
+2026-12-04T22:50:57.9124722Z ##[group]Fetching the repository
+2026-12-04T22:50:57.9135792Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin d20ac9e71da90e43cd2deb98d4fa89dd5df61222
+2026-12-04T22:50:58.3639342Z From https://github.com/tharunekam/math-work
+2026-12-04T22:50:58.3639960Z  * branch            d20ac9e71da90e43cd2deb98d4fa89dd5df61222 -> FETCH_HEAD
+2026-12-04T22:50:58.3649628Z ##[endgroup]
+2026-12-04T22:50:58.3650461Z ##[group]Determining the checkout info
+2026-12-04T22:50:58.3651212Z ##[endgroup]
+2026-12-04T22:50:58.3651814Z ##[group]Setting up sparse checkout
+2026-12-04T22:50:58.3652429Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-04T22:50:58.3675828Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-04T22:50:58.3692542Z .git/info/sparse-checkout
+2026-12-04T22:50:58.3697511Z ##[endgroup]
+2026-12-04T22:50:58.3698133Z ##[group]Checking out the ref
+2026-12-04T22:50:58.3740812Z [command]/usr/bin/git checkout --progress --force d20ac9e71da90e43cd2deb98d4fa89dd5df61222
+2026-12-04T22:50:58.6527483Z Note: switching to 'd20ac9e71da90e43cd2deb98d4fa89dd5df61222'.
+2026-12-04T22:50:58.6528052Z 
+2026-12-04T22:50:58.6528425Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T22:50:58.6529048Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T22:50:58.6529541Z state without impacting any branches by switching back to a branch.
+2026-12-04T22:50:58.6529757Z 
+2026-12-04T22:50:58.6529940Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T22:50:58.6530381Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T22:50:58.6530602Z 
+2026-12-04T22:50:58.6530709Z   git switch -c <new-branch-name>
+2026-12-04T22:50:58.6530932Z 
+2026-12-04T22:50:58.6531014Z Or undo this operation with:
+2026-12-04T22:50:58.6531217Z 
+2026-12-04T22:50:58.6531326Z   git switch -
+2026-12-04T22:50:58.6531436Z 
+2026-12-04T22:50:58.6531652Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T22:50:58.6531890Z 
+2026-12-04T22:50:58.6532308Z HEAD is now at d20ac9e oeis-a154404: close every two-witness wheel cell and test the first 5,432-bit target (helper sorry=0; root open)
+2026-12-04T22:50:58.6538587Z ##[endgroup]
+2026-12-04T22:50:58.6575751Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T22:50:58.6595732Z d20ac9e71da90e43cd2deb98d4fa89dd5df61222
+2026-12-04T22:50:58.6602573Z ##[group]Removing auth
+2026-12-04T22:50:58.6605219Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T22:50:58.6626640Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T22:50:58.6785169Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T22:50:58.6805231Z http.https://github.com/.extraheader
+2026-12-04T22:50:58.6811569Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T22:50:58.6832726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T22:50:58.6981361Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T22:50:58.7001136Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T22:50:58.7144707Z ##[endgroup]
+2026-12-04T22:50:58.7367579Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T22:50:58.7367933Z with:
+2026-12-04T22:50:58.7368407Z   repository: google-deepmind/formal-conjectures
+2026-12-04T22:50:58.7368797Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T22:50:58.7369075Z   path: formal
+2026-12-04T22:50:58.7369301Z   persist-credentials: false
+2026-12-04T22:50:58.7371262Z   token: ***
+2026-12-04T22:50:58.7371510Z   ssh-strict: true
+2026-12-04T22:50:58.7371736Z   ssh-user: git
+2026-12-04T22:50:58.7371941Z   clean: true
+2026-12-04T22:50:58.7372156Z   sparse-checkout-cone-mode: true
+2026-12-04T22:50:58.7372430Z   fetch-depth: 1
+2026-12-04T22:50:58.7372641Z   fetch-tags: false
+2026-12-04T22:50:58.7372874Z   show-progress: true
+2026-12-04T22:50:58.7373115Z   lfs: false
+2026-12-04T22:50:58.7373297Z   submodules: false
+2026-12-04T22:50:58.7373582Z   set-safe-directory: true
+2026-12-04T22:50:58.7373839Z   allow-unsafe-pr-checkout: false
+2026-12-04T22:50:58.7374079Z env:
+2026-12-04T22:50:58.7374364Z   GROUP: three
+2026-12-04T22:50:58.7374665Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:50:58.7375014Z ##[endgroup]
+2026-12-04T22:50:58.7985844Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-04T22:50:58.7989923Z ##[group]Getting Git version info
+2026-12-04T22:50:58.7990390Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-04T22:50:58.8010963Z [command]/usr/bin/git version
+2026-12-04T22:50:58.8070308Z git version 2.56.1
+2026-12-04T22:50:58.8082451Z ##[endgroup]
+2026-12-04T22:50:58.8091198Z Temporarily overriding HOME='/home/runner/work/_temp/4566e9c5-3c5f-4fc8-bfd2-793ce53c1186' before making global git config changes
+2026-12-04T22:50:58.8091824Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T22:50:58.8094489Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T22:50:58.8117756Z ##[group]Initializing the repository
+2026-12-04T22:50:58.8121038Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-04T22:50:58.8143790Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T22:50:58.8144685Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T22:50:58.8145253Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T22:50:58.8145679Z hint: call:
+2026-12-04T22:50:58.8145936Z hint:
+2026-12-04T22:50:58.8146371Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T22:50:58.8146737Z hint:
+2026-12-04T22:50:58.8147109Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T22:50:58.8147567Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T22:50:58.8147987Z hint:
+2026-12-04T22:50:58.8148412Z hint: 	git branch -m <name>
+2026-12-04T22:50:58.8148735Z hint:
+2026-12-04T22:50:58.8149116Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T22:50:58.8149631Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-04T22:50:58.8151414Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-04T22:50:58.8172413Z ##[endgroup]
+2026-12-04T22:50:58.8173103Z ##[group]Disabling automatic garbage collection
+2026-12-04T22:50:58.8175589Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T22:50:58.8194949Z ##[endgroup]
+2026-12-04T22:50:58.8195320Z ##[group]Setting up auth
+2026-12-04T22:50:58.8199844Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T22:50:58.8220520Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T22:50:58.8371462Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T22:50:58.8392543Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T22:50:58.8537520Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T22:50:58.8559000Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T22:50:58.8703033Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T22:50:58.8726190Z ##[endgroup]
+2026-12-04T22:50:58.8726724Z ##[group]Fetching the repository
+2026-12-04T22:50:58.8732590Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T22:50:59.3386688Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-04T22:50:59.3387467Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-04T22:50:59.3391070Z ##[endgroup]
+2026-12-04T22:50:59.3391592Z ##[group]Determining the checkout info
+2026-12-04T22:50:59.3392942Z ##[endgroup]
+2026-12-04T22:50:59.3397229Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T22:50:59.3441626Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T22:50:59.3463855Z ##[group]Checking out the ref
+2026-12-04T22:50:59.3467099Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T22:50:59.4281542Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-04T22:50:59.4281843Z 
+2026-12-04T22:50:59.4282017Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T22:50:59.4282696Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T22:50:59.4283242Z state without impacting any branches by switching back to a branch.
+2026-12-04T22:50:59.4283577Z 
+2026-12-04T22:50:59.4283825Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T22:50:59.4284390Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T22:50:59.4284646Z 
+2026-12-04T22:50:59.4284810Z   git switch -c <new-branch-name>
+2026-12-04T22:50:59.4285043Z 
+2026-12-04T22:50:59.4285166Z Or undo this operation with:
+2026-12-04T22:50:59.4285364Z 
+2026-12-04T22:50:59.4285455Z   git switch -
+2026-12-04T22:50:59.4285612Z 
+2026-12-04T22:50:59.4285792Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T22:50:59.4286140Z 
+2026-12-04T22:50:59.4286488Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-04T22:50:59.4287667Z ##[endgroup]
+2026-12-04T22:50:59.4325205Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T22:50:59.4344038Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-04T22:50:59.4354295Z ##[group]Removing auth
+2026-12-04T22:50:59.4354885Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T22:50:59.4376168Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T22:50:59.4531121Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T22:50:59.4546622Z http.https://github.com/.extraheader
+2026-12-04T22:50:59.4550798Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T22:50:59.4571681Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T22:50:59.4724410Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T22:50:59.4747196Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T22:50:59.4902380Z ##[endgroup]
+2026-12-04T22:50:59.5000123Z ##[group]Run set -euo pipefail
+2026-12-04T22:50:59.5000464Z [36;1mset -euo pipefail[0m
+2026-12-04T22:50:59.5000985Z [36;1mbootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh[0m
+2026-12-04T22:50:59.5001575Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -[0m
+2026-12-04T22:50:59.5002137Z [36;1mbash "$bootstrap" -y --no-modify-path --default-toolchain none[0m
+2026-12-04T22:50:59.5002495Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-04T22:50:59.5002775Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-04T22:50:59.5003124Z [36;1melan toolchain install leanprover/lean4:v4.33.1[0m
+2026-12-04T22:50:59.5003416Z [36;1mcd formal[0m
+2026-12-04T22:50:59.5003674Z [36;1mlake exe cache get[0m
+2026-12-04T22:51:00.1964666Z shell: /usr/bin/bash -e {0}
+2026-12-04T22:51:00.1965015Z env:
+2026-12-04T22:51:00.1965245Z   GROUP: three
+2026-12-04T22:51:00.1965741Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:51:00.1966093Z ##[endgroup]
+2026-12-04T22:51:00.2381858Z evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh: OK
+2026-12-04T22:51:00.2909855Z info: downloading installer
+2026-12-04T22:51:00.8673848Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-04T22:51:08.2550165Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-04T22:51:13.2389346Z 
+2026-12-04T22:51:13.2685187Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-04T22:51:13.2686056Z 
+2026-12-04T22:51:13.4461177Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-04T22:51:39.0082640Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-04T22:51:40.4477242Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-04T22:51:40.8143057Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-04T22:51:40.8241067Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-04T22:51:41.1681799Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-04T22:51:41.1777174Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-04T22:51:41.6119321Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-04T22:51:41.6257124Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-04T22:51:42.2752085Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-04T22:51:42.7676308Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-04T22:51:43.3466403Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-04T22:51:43.3601459Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-04T22:51:43.7728079Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-04T22:51:43.7833517Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-04T22:51:45.7540213Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-04T22:51:45.7800101Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-04T22:51:46.2031037Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-04T22:51:46.7159878Z ✔ [3/27] Built Cache.Cli (227ms)
+2026-12-04T22:51:46.8160094Z ✔ [6/27] Built Cache.Lean (305ms)
+2026-12-04T22:51:46.9154113Z ✔ [7/27] Built Cache.Cli:c.o (115ms)
+2026-12-04T22:51:47.0156417Z ✔ [8/27] Built Cache.Lean:c.o (134ms)
+2026-12-04T22:51:47.1157774Z ✔ [9/27] Built Cache.Infra (331ms)
+2026-12-04T22:51:47.2158767Z ✔ [10/27] Built Cache.Infra:c.o (152ms)
+2026-12-04T22:51:47.4162397Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (638ms)
+2026-12-04T22:51:48.3183485Z ✔ [12/27] Built Cache.IO (983ms)
+2026-12-04T22:51:48.3184386Z ✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (912ms)
+2026-12-04T22:51:48.9190587Z ✔ [14/27] Built Cache.Hashing (534ms)
+2026-12-04T22:51:49.3185193Z ✔ [15/27] Built Cache.Hashing:c.o (401ms)
+2026-12-04T22:51:49.5190023Z ✔ [16/27] Built Cache.IO:c.o (1.1s)
+2026-12-04T22:51:50.4192689Z ✔ [17/27] Built Cache.Requests (1.5s)
+2026-12-04T22:51:50.7216756Z ✔ [18/27] Built Cache.Marker (378ms)
+2026-12-04T22:51:50.8218090Z ✔ [19/27] Built Cache.Marker:c.o (106ms)
+2026-12-04T22:51:51.2231858Z ✔ [20/27] Built Cache.Query (504ms)
+2026-12-04T22:51:51.4233756Z ✔ [21/27] Built Cache.Query:c.o (202ms)
+2026-12-04T22:51:51.7239896Z ✔ [22/27] Built Cache.Warning (502ms)
+2026-12-04T22:51:52.0241251Z ✔ [23/27] Built Cache.Warning:c.o (237ms)
+2026-12-04T22:51:52.4234804Z ✔ [24/27] Built Cache.Requests:c.o (2.1s)
+2026-12-04T22:51:52.6237745Z ✔ [25/27] Built Cache.Main (853ms)
+2026-12-04T22:51:53.3248029Z ✔ [26/27] Built Cache.Main:c.o (688ms)
+2026-12-04T22:51:53.9253845Z ✔ [27/27] Built cache:exe (595ms)
+2026-12-04T22:51:55.2582537Z Current branch: HEAD
+2026-12-04T22:51:55.2583173Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-04T22:51:55.2584261Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-04T22:51:56.3547394Z 
+2026-12-04T22:51:56.4590284Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 18 KB/s], Decompressed: 0
+2026-12-04T22:51:56.5658148Z Downloaded: 39 file(s) [attempted 39/8690 = 0%, 18 KB/s], Decompressed: 26
+2026-12-04T22:51:56.6779467Z Downloaded: 83 file(s) [attempted 83/8690 = 0%, 249 KB/s], Decompressed: 45
+2026-12-04T22:51:56.7775438Z Downloaded: 139 file(s) [attempted 139/8690 = 1%, 829 KB/s], Decompressed: 74
+2026-12-04T22:51:56.8799943Z Downloaded: 215 file(s) [attempted 215/8690 = 2%, 204 KB/s], Decompressed: 113
+2026-12-04T22:51:56.9920115Z Downloaded: 271 file(s) [attempted 271/8690 = 3%, 352 KB/s], Decompressed: 178
+2026-12-04T22:51:57.0992463Z Downloaded: 330 file(s) [attempted 330/8690 = 3%, 267 KB/s], Decompressed: 178
+2026-12-04T22:51:57.2059714Z Downloaded: 413 file(s) [attempted 413/8690 = 4%, 333 KB/s], Decompressed: 178
+2026-12-04T22:51:57.3183712Z Downloaded: 486 file(s) [attempted 486/8690 = 5%, 189 KB/s], Decompressed: 264
+2026-12-04T22:51:57.4184726Z Downloaded: 544 file(s) [attempted 544/8690 = 6%, 818 KB/s], Decompressed: 264
+2026-12-04T22:51:57.5190875Z Downloaded: 635 file(s) [attempted 635/8690 = 7%, 78 KB/s], Decompressed: 264
+2026-12-04T22:51:57.6279973Z Downloaded: 702 file(s) [attempted 702/8690 = 8%, 267 KB/s], Decompressed: 264
+2026-12-04T22:51:57.7242806Z Downloaded: 754 file(s) [attempted 754/8690 = 8%, 340 KB/s], Decompressed: 423
+2026-12-04T22:51:57.8262416Z Downloaded: 847 file(s) [attempted 847/8690 = 9%, 890 KB/s], Decompressed: 423
+2026-12-04T22:51:57.9299849Z Downloaded: 912 file(s) [attempted 912/8690 = 10%, 148 KB/s], Decompressed: 423
+2026-12-04T22:51:58.0288986Z Downloaded: 989 file(s) [attempted 989/8690 = 11%, 414 KB/s], Decompressed: 423
+2026-12-04T22:51:58.1690198Z Downloaded: 1073 file(s) [attempted 1073/8690 = 12%, 212 KB/s], Decompressed: 423
+2026-12-04T22:51:58.2798466Z Downloaded: 1131 file(s) [attempted 1131/8690 = 13%, 109 KB/s], Decompressed: 423
+2026-12-04T22:51:58.3808524Z Downloaded: 1229 file(s) [attempted 1229/8690 = 14%, 1555 KB/s], Decompressed: 705
+2026-12-04T22:51:58.4836884Z Downloaded: 1303 file(s) [attempted 1303/8690 = 14%, 584 KB/s], Decompressed: 705
+2026-12-04T22:51:58.6046016Z Downloaded: 1354 file(s) [attempted 1354/8690 = 15%, 156 KB/s], Decompressed: 705
+2026-12-04T22:51:58.7110214Z Downloaded: 1454 file(s) [attempted 1454/8690 = 16%, 408 KB/s], Decompressed: 705
+2026-12-04T22:51:58.8480101Z Downloaded: 1510 file(s) [attempted 1510/8690 = 17%, 312 KB/s], Decompressed: 705
+2026-12-04T22:51:58.9431302Z Downloaded: 1608 file(s) [attempted 1608/8690 = 18%, 160 KB/s], Decompressed: 705
+2026-12-04T22:51:59.0714906Z Downloaded: 1662 file(s) [attempted 1662/8690 = 19%, 574 KB/s], Decompressed: 705
+2026-12-04T22:51:59.1767113Z Downloaded: 1757 file(s) [attempted 1757/8690 = 20%, 1077 KB/s], Decompressed: 705
+2026-12-04T22:51:59.2790066Z Downloaded: 1852 file(s) [attempted 1852/8690 = 21%, 315 KB/s], Decompressed: 705
+2026-12-04T22:51:59.3771208Z Downloaded: 1918 file(s) [attempted 1918/8690 = 22%, 210 KB/s], Decompressed: 705
+2026-12-04T22:51:59.4897409Z Downloaded: 1989 file(s) [attempted 1989/8690 = 22%, 496 KB/s], Decompressed: 1194
+2026-12-04T22:51:59.5991287Z Downloaded: 2050 file(s) [attempted 2050/8690 = 23%, 104 KB/s], Decompressed: 1194
+2026-12-04T22:51:59.7019982Z Downloaded: 2143 file(s) [attempted 2143/8690 = 24%, 578 KB/s], Decompressed: 1194
+2026-12-04T22:51:59.8022263Z Downloaded: 2220 file(s) [attempted 2220/8690 = 25%, 563 KB/s], Decompressed: 1194
+2026-12-04T22:51:59.9179576Z Downloaded: 2285 file(s) [attempted 2285/8690 = 26%, 347 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.0168726Z Downloaded: 2348 file(s) [attempted 2348/8690 = 27%, 671 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.1218829Z Downloaded: 2432 file(s) [attempted 2432/8690 = 27%, 260 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.2250257Z Downloaded: 2506 file(s) [attempted 2506/8690 = 28%, 2853 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.3222752Z Downloaded: 2560 file(s) [attempted 2560/8690 = 29%, 4722 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.4255935Z Downloaded: 2648 file(s) [attempted 2648/8690 = 30%, 1150 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.5242986Z Downloaded: 2725 file(s) [attempted 2725/8690 = 31%, 2644 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.6262394Z Downloaded: 2796 file(s) [attempted 2796/8690 = 32%, 45 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.7500110Z Downloaded: 2870 file(s) [attempted 2870/8690 = 33%, 663 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.8511143Z Downloaded: 2925 file(s) [attempted 2925/8690 = 33%, 207 KB/s], Decompressed: 1194
+2026-12-04T22:52:00.9770512Z Downloaded: 3021 file(s) [attempted 3021/8690 = 34%, 1403 KB/s], Decompressed: 1194
+2026-12-04T22:52:01.0799422Z Downloaded: 3074 file(s) [attempted 3074/8690 = 35%, 785 KB/s], Decompressed: 1194
+2026-12-04T22:52:01.1782981Z Downloaded: 3170 file(s) [attempted 3170/8690 = 36%, 689 KB/s], Decompressed: 1194
+2026-12-04T22:52:01.2792241Z Downloaded: 3223 file(s) [attempted 3223/8690 = 37%, 2295 KB/s], Decompressed: 1194
+2026-12-04T22:52:01.3819853Z Downloaded: 3314 file(s) [attempted 3314/8690 = 38%, 270 KB/s], Decompressed: 1194
+2026-12-04T22:52:01.4940044Z Downloaded: 3384 file(s) [attempted 3384/8690 = 38%, 1775 KB/s], Decompressed: 1980
+2026-12-04T22:52:01.5941688Z Downloaded: 3451 file(s) [attempted 3451/8690 = 39%, 219 KB/s], Decompressed: 1980
+2026-12-04T22:52:01.7252412Z Downloaded: 3537 file(s) [attempted 3537/8690 = 40%, 1146 KB/s], Decompressed: 1980
+2026-12-04T22:52:01.8256972Z Downloaded: 3603 file(s) [attempted 3603/8690 = 41%, 939 KB/s], Decompressed: 1980
+2026-12-04T22:52:01.9560004Z Downloaded: 3700 file(s) [attempted 3700/8690 = 42%, 44 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.0590359Z Downloaded: 3756 file(s) [attempted 3756/8690 = 43%, 656 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.1609664Z Downloaded: 3854 file(s) [attempted 3854/8690 = 44%, 801 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.2599874Z Downloaded: 3926 file(s) [attempted 3926/8690 = 45%, 767 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.3613277Z Downloaded: 3998 file(s) [attempted 3998/8690 = 46%, 964 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.4641327Z Downloaded: 4077 file(s) [attempted 4077/8690 = 46%, 246 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.5640729Z Downloaded: 4150 file(s) [attempted 4150/8690 = 47%, 246 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.6920951Z Downloaded: 4208 file(s) [attempted 4208/8690 = 48%, 286 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.7920282Z Downloaded: 4261 file(s) [attempted 4261/8690 = 49%, 2376 KB/s], Decompressed: 1980
+2026-12-04T22:52:02.9110258Z Downloaded: 4359 file(s) [attempted 4359/8690 = 50%, 142 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.0123450Z Downloaded: 4413 file(s) [attempted 4413/8690 = 50%, 599 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.1138071Z Downloaded: 4508 file(s) [attempted 4508/8690 = 51%, 174 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.2178835Z Downloaded: 4566 file(s) [attempted 4566/8690 = 52%, 351 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.3189987Z Downloaded: 4650 file(s) [attempted 4650/8690 = 53%, 200 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.4194562Z Downloaded: 4706 file(s) [attempted 4706/8690 = 54%, 857 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.5226306Z Downloaded: 4792 file(s) [attempted 4792/8690 = 55%, 175 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.6278009Z Downloaded: 4845 file(s) [attempted 4845/8690 = 55%, 536 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.7293266Z Downloaded: 4936 file(s) [attempted 4936/8690 = 56%, 195 KB/s], Decompressed: 1980
+2026-12-04T22:52:03.8795591Z Downloaded: 5018 file(s) [attempted 5018/8690 = 57%, 219 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.0059963Z Downloaded: 5076 file(s) [attempted 5076/8690 = 58%, 2366 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.1070016Z Downloaded: 5176 file(s) [attempted 5176/8690 = 59%, 474 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.2151742Z Downloaded: 5267 file(s) [attempted 5267/8690 = 60%, 896 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.3183406Z Downloaded: 5325 file(s) [attempted 5325/8690 = 61%, 201 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.4199071Z Downloaded: 5411 file(s) [attempted 5411/8690 = 62%, 162 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.5249507Z Downloaded: 5483 file(s) [attempted 5483/8690 = 63%, 793 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.6322497Z Downloaded: 5558 file(s) [attempted 5558/8690 = 63%, 156 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.7340101Z Downloaded: 5641 file(s) [attempted 5641/8690 = 64%, 130 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.8640555Z Downloaded: 5714 file(s) [attempted 5714/8690 = 65%, 1041 KB/s], Decompressed: 1980
+2026-12-04T22:52:04.9863911Z Downloaded: 5776 file(s) [attempted 5776/8690 = 66%, 1737 KB/s], Decompressed: 1980
+2026-12-04T22:52:05.0871774Z Downloaded: 5874 file(s) [attempted 5874/8690 = 67%, 406 KB/s], Decompressed: 3335
+2026-12-04T22:52:05.2139892Z Downloaded: 5960 file(s) [attempted 5960/8690 = 68%, 79 KB/s], Decompressed: 3335
+2026-12-04T22:52:05.3419748Z Downloaded: 6002 file(s) [attempted 6002/8690 = 69%, 1336 KB/s], Decompressed: 3335
+2026-12-04T22:52:05.4411827Z Downloaded: 6102 file(s) [attempted 6102/8690 = 70%, 225 KB/s], Decompressed: 3335
+2026-12-04T22:52:05.5688655Z Downloaded: 6188 file(s) [attempted 6188/8690 = 71%, 282 KB/s], Decompressed: 3335
+2026-12-04T22:52:05.6694610Z Downloaded: 6254 file(s) [attempted 6254/8690 = 71%, 1069 KB/s], Decompressed: 3335
+2026-12-04T22:52:05.8064429Z Downloaded: 6347 file(s) [attempted 6347/8690 = 73%, 110 KB/s], Decompressed: 3335
+2026-12-04T22:52:05.9350095Z Downloaded: 6416 file(s) [attempted 6416/8690 = 73%, 3450 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.0359602Z Downloaded: 6514 file(s) [attempted 6514/8690 = 74%, 582 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.1804062Z Downloaded: 6600 file(s) [attempted 6600/8690 = 75%, 2896 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.3017867Z Downloaded: 6670 file(s) [attempted 6670/8690 = 76%, 760 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.4038527Z Downloaded: 6770 file(s) [attempted 6770/8690 = 77%, 811 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.5044610Z Downloaded: 6847 file(s) [attempted 6847/8690 = 78%, 246 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.6348002Z Downloaded: 6922 file(s) [attempted 6922/8690 = 79%, 2690 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.7379904Z Downloaded: 6991 file(s) [attempted 6991/8690 = 80%, 192 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.8521305Z Downloaded: 7063 file(s) [attempted 7063/8690 = 81%, 214 KB/s], Decompressed: 3335
+2026-12-04T22:52:06.9762764Z Downloaded: 7124 file(s) [attempted 7124/8690 = 81%, 470 KB/s], Decompressed: 3335
+2026-12-04T22:52:07.0810217Z Downloaded: 7224 file(s) [attempted 7224/8690 = 83%, 2001 KB/s], Decompressed: 3335
+2026-12-04T22:52:07.1810387Z Downloaded: 7306 file(s) [attempted 7306/8690 = 84%, 1385 KB/s], Decompressed: 3335
+2026-12-04T22:52:07.3235809Z Downloaded: 7385 file(s) [attempted 7385/8690 = 84%, 2811 KB/s], Decompressed: 3335
+2026-12-04T22:52:07.4326482Z Downloaded: 7454 file(s) [attempted 7454/8690 = 85%, 2650 KB/s], Decompressed: 3335
+2026-12-04T22:52:07.5367630Z Downloaded: 7552 file(s) [attempted 7552/8690 = 86%, 1634 KB/s], Decompressed: 3335
+2026-12-04T22:52:07.6380932Z Downloaded: 7627 file(s) [attempted 7627/8690 = 87%, 2022 KB/s], Decompressed: 3335
+2026-12-04T22:52:07.7372359Z Downloaded: 7687 file(s) [attempted 7687/8690 = 88%, 268 KB/s], Decompressed: 3335
+2026-12-04T22:52:07.8821842Z Downloaded: 7764 file(s) [attempted 7764/8690 = 89%, 1249 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.0292986Z Downloaded: 7847 file(s) [attempted 7847/8690 = 90%, 151 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.1299480Z Downloaded: 7948 file(s) [attempted 7948/8690 = 91%, 241 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.2290629Z Downloaded: 8043 file(s) [attempted 8043/8690 = 92%, 472 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.3392702Z Downloaded: 8105 file(s) [attempted 8105/8690 = 93%, 2339 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.4627864Z Downloaded: 8167 file(s) [attempted 8167/8690 = 93%, 1553 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.5648805Z Downloaded: 8264 file(s) [attempted 8264/8690 = 95%, 970 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.6637565Z Downloaded: 8341 file(s) [attempted 8341/8690 = 95%, 334 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.7639603Z Downloaded: 8420 file(s) [attempted 8420/8690 = 96%, 52 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.8742019Z Downloaded: 8492 file(s) [attempted 8492/8690 = 97%, 489 KB/s], Decompressed: 3335
+2026-12-04T22:52:08.9859418Z Downloaded: 8555 file(s) [attempted 8555/8690 = 98%, 120 KB/s], Decompressed: 3335
+2026-12-04T22:52:09.0826983Z Downloaded: 8653 file(s) [attempted 8653/8690 = 99%, 111 KB/s], Decompressed: 3335
+2026-12-04T22:52:09.0828540Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 111 KB/s], Decompressed: 3335
+2026-12-04T22:52:23.0602393Z Decompressed 8690 file(s)
+2026-12-04T22:52:23.0602882Z Already decompressed 8690 file(s)
+2026-12-04T22:52:23.1595907Z ##[group]Run timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase support
+2026-12-04T22:52:23.1596830Z [36;1mtimeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase support[0m
+2026-12-04T22:52:23.1628180Z shell: /usr/bin/bash -e {0}
+2026-12-04T22:52:23.1628673Z env:
+2026-12-04T22:52:23.1628897Z   GROUP: three
+2026-12-04T22:52:23.1629257Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:52:23.1629646Z ##[endgroup]
+2026-12-04T22:52:28.6934661Z {"label": "S_oeis_a154404", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "OMAStatements/S_oeis_a154404.olean", "OMAStatements/S_oeis_a154404.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:52:32.2656033Z OMAStatements/S_oeis_a154404.lean:39:8: warning: declaration uses `sorry`
+2026-12-04T22:52:32.2656357Z 
+2026-12-04T22:52:32.2657405Z {"label": "S_oeis_a154404", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "OMAStatements/S_oeis_a154404.olean", "OMAStatements/S_oeis_a154404.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.572, "log_bytes": 74, "log_sha256": "e7c9effd60760cd2ce7201d824021caf16c4b94e636d8b99c9146189252727c9"}
+2026-12-04T22:52:32.2659666Z {"label": "ResidualCertificate", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ResidualCertificate.olean", "ResidualCertificate.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:52:35.5888058Z 
+2026-12-04T22:52:35.5889977Z {"label": "ResidualCertificate", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ResidualCertificate.olean", "ResidualCertificate.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.323, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:52:35.5892171Z {"label": "BoundedCount", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "BoundedCount.olean", "BoundedCount.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:52:38.7609049Z 
+2026-12-04T22:52:38.7610762Z {"label": "BoundedCount", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "BoundedCount.olean", "BoundedCount.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.172, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:52:38.7612949Z {"label": "PrattSteps", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "PrattSteps.olean", "PrattSteps.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:52:41.8842348Z 
+2026-12-04T22:52:41.8844683Z {"label": "PrattSteps", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "PrattSteps.olean", "PrattSteps.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.123, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:52:41.8846977Z {"label": "WitnessLower", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "WitnessLower.olean", "WitnessLower.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:52:44.9560783Z 
+2026-12-04T22:52:44.9562799Z {"label": "WitnessLower", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "WitnessLower.olean", "WitnessLower.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.072, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:52:44.9564944Z {"label": "FastWitness", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "FastWitness.olean", "FastWitness.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:52:48.0297414Z 
+2026-12-04T22:52:48.0299972Z {"label": "FastWitness", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "FastWitness.olean", "FastWitness.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.073, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:52:48.0307679Z {"status": "stage_passed", "root_established": false, "official_checked": false, "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "statement_git_blob": "0272067ceb5dbe22f40398c65439db9d639994f3", "commands": [{"label": "S_oeis_a154404", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "OMAStatements/S_oeis_a154404.olean", "OMAStatements/S_oeis_a154404.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.572, "log_bytes": 74, "log_sha256": "e7c9effd60760cd2ce7201d824021caf16c4b94e636d8b99c9146189252727c9"}, {"label": "ResidualCertificate", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ResidualCertificate.olean", "ResidualCertificate.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.323, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "BoundedCount", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "BoundedCount.olean", "BoundedCount.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.172, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "PrattSteps", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "PrattSteps.olean", "PrattSteps.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.123, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "WitnessLower", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "WitnessLower.olean", "WitnessLower.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.072, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "FastWitness", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "FastWitness.olean", "FastWitness.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.073, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}], "group": "three", "phase": "support", "split_exact": true}
+2026-12-04T22:52:48.0386922Z ##[group]Run timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase upper
+2026-12-04T22:52:48.0387784Z [36;1mtimeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase upper[0m
+2026-12-04T22:52:48.0415923Z shell: /usr/bin/bash -e {0}
+2026-12-04T22:52:48.0416195Z env:
+2026-12-04T22:52:48.0416490Z   GROUP: three
+2026-12-04T22:52:48.0416809Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:52:48.0417198Z ##[endgroup]
+2026-12-04T22:52:49.5283113Z {"label": "ThreeUpper", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeUpper.olean", "ThreeUpper.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:52:56.0106527Z 
+2026-12-04T22:52:56.0108828Z {"label": "ThreeUpper", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeUpper.olean", "ThreeUpper.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 6.482, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:52:56.0111855Z {"status": "stage_passed", "root_established": false, "official_checked": false, "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "statement_git_blob": "0272067ceb5dbe22f40398c65439db9d639994f3", "commands": [{"label": "ThreeUpper", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeUpper.olean", "ThreeUpper.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 6.482, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}], "group": "three", "phase": "upper", "split_exact": true}
+2026-12-04T22:52:56.0243260Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T22:52:56.0243631Z with:
+2026-12-04T22:52:56.0243971Z   name: w39-hou-zeng-three-before-exact-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1
+2026-12-04T22:52:56.0244513Z   path: results/result*.json
+results/*.log
+results/*.lean
+results/OMAStatements/*.lean
+
+2026-12-04T22:52:56.0244895Z   if-no-files-found: warn
+2026-12-04T22:52:56.0245243Z   compression-level: 6
+2026-12-04T22:52:56.0245479Z   overwrite: false
+2026-12-04T22:52:56.0245708Z   include-hidden-files: false
+2026-12-04T22:52:56.0245950Z env:
+2026-12-04T22:52:56.0246175Z   GROUP: three
+2026-12-04T22:52:56.0246483Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:52:56.0246830Z ##[endgroup]
+2026-12-04T22:52:56.1509033Z (node:3159) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T22:52:56.1510139Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T22:52:56.1579951Z With the provided path, there will be 33 files uploaded
+2026-12-04T22:52:56.1583352Z Artifact name is valid!
+2026-12-04T22:52:56.1583692Z Root directory input is valid!
+2026-12-04T22:52:56.6366644Z Beginning upload of artifact content to blob storage
+2026-12-04T22:52:56.8447034Z (node:3159) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T22:52:57.2563071Z Uploaded bytes 31133
+2026-12-04T22:52:57.3461574Z Finished uploading artifact content to blob storage!
+2026-12-04T22:52:57.3462350Z SHA256 digest of uploaded artifact zip is 45c6cb331946ec593328e49d7258c650addb0468269df5bab54ab092fbbe97a5
+2026-12-04T22:52:57.3463330Z Finalizing artifact upload
+2026-12-04T22:52:57.7618623Z Artifact w39-hou-zeng-three-before-exact-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1.zip successfully finalized. Artifact ID 15896943210
+2026-12-04T22:52:57.7619628Z Artifact w39-hou-zeng-three-before-exact-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1 has been successfully uploaded! Final size is 31133 bytes. Artifact ID is 15896943210
+2026-12-04T22:52:57.7623738Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47440984695/artifacts/15896943210
+2026-12-04T22:52:57.7723076Z ##[group]Run timeout --kill-after=20s 22m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase prime-batch-1
+2026-12-04T22:52:57.7724892Z [36;1mtimeout --kill-after=20s 22m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase prime-batch-1[0m
+2026-12-04T22:52:57.7765950Z shell: /usr/bin/bash -e {0}
+2026-12-04T22:52:57.7766340Z env:
+2026-12-04T22:52:57.7766689Z   GROUP: three
+2026-12-04T22:52:57.7767178Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:52:57.7767787Z ##[endgroup]
+2026-12-04T22:52:59.2469955Z {"label": "ThreeExactSeeds", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactSeeds.olean", "ThreeExactSeeds.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:02.3179602Z 
+2026-12-04T22:53:02.3181298Z {"label": "ThreeExactSeeds", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactSeeds.olean", "ThreeExactSeeds.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:02.3183222Z {"label": "ThreeExactPrime145361", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime145361.olean", "ThreeExactPrime145361.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:05.3398023Z 
+2026-12-04T22:53:05.3400033Z {"label": "ThreeExactPrime145361", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime145361.olean", "ThreeExactPrime145361.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.022, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:05.3402360Z {"label": "ThreeExactPrime841931", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime841931.olean", "ThreeExactPrime841931.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:08.4119690Z 
+2026-12-04T22:53:08.4121844Z {"label": "ThreeExactPrime841931", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime841931.olean", "ThreeExactPrime841931.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.072, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:08.4123715Z {"label": "ThreeExactPrime907733", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime907733.olean", "ThreeExactPrime907733.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:11.4835719Z 
+2026-12-04T22:53:11.4837984Z {"label": "ThreeExactPrime907733", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime907733.olean", "ThreeExactPrime907733.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:11.4840786Z {"label": "ThreeExactPrime931181", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime931181.olean", "ThreeExactPrime931181.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:14.5569079Z 
+2026-12-04T22:53:14.5571034Z {"label": "ThreeExactPrime931181", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime931181.olean", "ThreeExactPrime931181.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.073, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:14.5572941Z {"label": "ThreeExactPrime16838621", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime16838621.olean", "ThreeExactPrime16838621.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:17.5780530Z 
+2026-12-04T22:53:17.5783415Z {"label": "ThreeExactPrime16838621", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime16838621.olean", "ThreeExactPrime16838621.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.021, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:17.5795411Z {"status": "stage_passed", "root_established": false, "official_checked": false, "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "statement_git_blob": "0272067ceb5dbe22f40398c65439db9d639994f3", "commands": [{"label": "ThreeExactSeeds", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactSeeds.olean", "ThreeExactSeeds.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime145361", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime145361.olean", "ThreeExactPrime145361.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.022, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime841931", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime841931.olean", "ThreeExactPrime841931.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.072, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime907733", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime907733.olean", "ThreeExactPrime907733.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime931181", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime931181.olean", "ThreeExactPrime931181.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.073, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime16838621", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime16838621.olean", "ThreeExactPrime16838621.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.021, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}], "group": "three", "phase": "prime-batch-1", "split_exact": true}
+2026-12-04T22:53:17.5913857Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T22:53:17.5914213Z with:
+2026-12-04T22:53:17.5914564Z   name: w39-hou-zeng-three-prime-batch-1-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1
+2026-12-04T22:53:17.5915120Z   path: results/result*.json
+results/*.log
+results/*.lean
+results/OMAStatements/*.lean
+
+2026-12-04T22:53:17.5915481Z   if-no-files-found: warn
+2026-12-04T22:53:17.5915759Z   compression-level: 6
+2026-12-04T22:53:17.5916002Z   overwrite: false
+2026-12-04T22:53:17.5916322Z   include-hidden-files: false
+2026-12-04T22:53:17.5916582Z env:
+2026-12-04T22:53:17.5916775Z   GROUP: three
+2026-12-04T22:53:17.5917110Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:53:17.5917481Z ##[endgroup]
+2026-12-04T22:53:17.7137742Z (node:3293) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T22:53:17.7138942Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T22:53:17.7208934Z With the provided path, there will be 40 files uploaded
+2026-12-04T22:53:17.7211894Z Artifact name is valid!
+2026-12-04T22:53:17.7212197Z Root directory input is valid!
+2026-12-04T22:53:18.1042328Z Beginning upload of artifact content to blob storage
+2026-12-04T22:53:18.1414735Z (node:3293) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T22:53:18.5401327Z Uploaded bytes 32901
+2026-12-04T22:53:18.6311113Z Finished uploading artifact content to blob storage!
+2026-12-04T22:53:18.6311915Z SHA256 digest of uploaded artifact zip is b48fc9ef7c4d7e1d71b6396c2ec7a94c8ea533f7f779bbb098365709a769f9da
+2026-12-04T22:53:18.6312455Z Finalizing artifact upload
+2026-12-04T22:53:19.0172367Z Artifact w39-hou-zeng-three-prime-batch-1-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1.zip successfully finalized. Artifact ID 15896943257
+2026-12-04T22:53:19.0173656Z Artifact w39-hou-zeng-three-prime-batch-1-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1 has been successfully uploaded! Final size is 32901 bytes. Artifact ID is 15896943257
+2026-12-04T22:53:19.0177518Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47440984695/artifacts/15896943257
+2026-12-04T22:53:19.0272769Z ##[group]Run timeout --kill-after=20s 22m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase prime-batch-2
+2026-12-04T22:53:19.0273667Z [36;1mtimeout --kill-after=20s 22m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase prime-batch-2[0m
+2026-12-04T22:53:19.0302705Z shell: /usr/bin/bash -e {0}
+2026-12-04T22:53:19.0303060Z env:
+2026-12-04T22:53:19.0303306Z   GROUP: three
+2026-12-04T22:53:19.0303688Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:53:19.0304066Z ##[endgroup]
+2026-12-04T22:53:20.5195635Z {"label": "ThreeExactPrime202063453", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime202063453.olean", "ThreeExactPrime202063453.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:23.6439950Z 
+2026-12-04T22:53:23.6442078Z {"label": "ThreeExactPrime202063453", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime202063453.olean", "ThreeExactPrime202063453.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.124, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:23.6444393Z {"label": "ThreeExactPrime3934175429911", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime3934175429911.olean", "ThreeExactPrime3934175429911.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:26.8680656Z 
+2026-12-04T22:53:26.8683121Z {"label": "ThreeExactPrime3934175429911", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime3934175429911.olean", "ThreeExactPrime3934175429911.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.224, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:26.8685381Z {"label": "ThreeExactPrime165235368056263", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime165235368056263.olean", "ThreeExactPrime165235368056263.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:29.9903656Z 
+2026-12-04T22:53:29.9906511Z {"label": "ThreeExactPrime165235368056263", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime165235368056263.olean", "ThreeExactPrime165235368056263.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.122, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:29.9909294Z {"label": "ThreeExactPrime166783238541247", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime166783238541247.olean", "ThreeExactPrime166783238541247.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:33.2138676Z 
+2026-12-04T22:53:33.2140480Z {"label": "ThreeExactPrime166783238541247", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime166783238541247.olean", "ThreeExactPrime166783238541247.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.223, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:33.2142668Z {"label": "ThreeExactPrime166783506438833", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime166783506438833.olean", "ThreeExactPrime166783506438833.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:36.2846486Z 
+2026-12-04T22:53:36.2849135Z {"label": "ThreeExactPrime166783506438833", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime166783506438833.olean", "ThreeExactPrime166783506438833.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:36.2856342Z {"status": "stage_passed", "root_established": false, "official_checked": false, "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "statement_git_blob": "0272067ceb5dbe22f40398c65439db9d639994f3", "commands": [{"label": "ThreeExactPrime202063453", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime202063453.olean", "ThreeExactPrime202063453.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.124, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime3934175429911", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime3934175429911.olean", "ThreeExactPrime3934175429911.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.224, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime165235368056263", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime165235368056263.olean", "ThreeExactPrime165235368056263.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.122, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime166783238541247", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime166783238541247.olean", "ThreeExactPrime166783238541247.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.223, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime166783506438833", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime166783506438833.olean", "ThreeExactPrime166783506438833.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}], "group": "three", "phase": "prime-batch-2", "split_exact": true}
+2026-12-04T22:53:36.2956380Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T22:53:36.2956785Z with:
+2026-12-04T22:53:36.2957192Z   name: w39-hou-zeng-three-prime-batch-2-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1
+2026-12-04T22:53:36.2957733Z   path: results/result*.json
+results/*.log
+results/*.lean
+results/OMAStatements/*.lean
+
+2026-12-04T22:53:36.2958127Z   if-no-files-found: warn
+2026-12-04T22:53:36.2958617Z   compression-level: 6
+2026-12-04T22:53:36.2958908Z   overwrite: false
+2026-12-04T22:53:36.2959168Z   include-hidden-files: false
+2026-12-04T22:53:36.2959447Z env:
+2026-12-04T22:53:36.2959692Z   GROUP: three
+2026-12-04T22:53:36.2960065Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:53:36.2960446Z ##[endgroup]
+2026-12-04T22:53:36.4204348Z (node:3415) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T22:53:36.4205150Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T22:53:36.4285246Z With the provided path, there will be 46 files uploaded
+2026-12-04T22:53:36.4288694Z Artifact name is valid!
+2026-12-04T22:53:36.4289128Z Root directory input is valid!
+2026-12-04T22:53:36.8842894Z Beginning upload of artifact content to blob storage
+2026-12-04T22:53:36.9222009Z (node:3415) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T22:53:37.3304142Z Uploaded bytes 34597
+2026-12-04T22:53:37.4205695Z Finished uploading artifact content to blob storage!
+2026-12-04T22:53:37.4206554Z SHA256 digest of uploaded artifact zip is c071a6297977786e555806135fcff2eb469501bcce8ca437ed2357124af94124
+2026-12-04T22:53:37.4207002Z Finalizing artifact upload
+2026-12-04T22:53:37.8508612Z Artifact w39-hou-zeng-three-prime-batch-2-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1.zip successfully finalized. Artifact ID 15898823079
+2026-12-04T22:53:37.8510045Z Artifact w39-hou-zeng-three-prime-batch-2-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1 has been successfully uploaded! Final size is 34597 bytes. Artifact ID is 15898823079
+2026-12-04T22:53:37.8513868Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47440984695/artifacts/15898823079
+2026-12-04T22:53:37.8607590Z ##[group]Run timeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase exact
+2026-12-04T22:53:37.8608749Z [36;1mtimeout --kill-after=20s 12m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase exact[0m
+2026-12-04T22:53:37.8636889Z shell: /usr/bin/bash -e {0}
+2026-12-04T22:53:37.8637212Z env:
+2026-12-04T22:53:37.8637499Z   GROUP: three
+2026-12-04T22:53:37.8637829Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:53:37.8638375Z ##[endgroup]
+2026-12-04T22:53:39.3314137Z {"label": "ThreeExactWitness166783506438833", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness166783506438833.olean", "ThreeExactWitness166783506438833.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:42.3025879Z 
+2026-12-04T22:53:42.3028078Z {"label": "ThreeExactWitness166783506438833", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness166783506438833.olean", "ThreeExactWitness166783506438833.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.971, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:42.3030508Z {"label": "ThreeExactWitness166783238541247", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness166783238541247.olean", "ThreeExactWitness166783238541247.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:45.1724677Z 
+2026-12-04T22:53:45.1727284Z {"label": "ThreeExactWitness166783238541247", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness166783238541247.olean", "ThreeExactWitness166783238541247.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.87, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:45.1729692Z {"label": "ThreeExactWitness165235368056263", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness165235368056263.olean", "ThreeExactWitness165235368056263.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:48.0423963Z 
+2026-12-04T22:53:48.0426678Z {"label": "ThreeExactWitness165235368056263", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness165235368056263.olean", "ThreeExactWitness165235368056263.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.87, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:48.0429029Z {"label": "ThreeExact", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExact.olean", "ThreeExact.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:50.8635288Z 
+2026-12-04T22:53:50.8637665Z {"label": "ThreeExact", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExact.olean", "ThreeExact.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.821, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+2026-12-04T22:53:50.8643993Z {"status": "stage_passed", "root_established": false, "official_checked": false, "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "statement_git_blob": "0272067ceb5dbe22f40398c65439db9d639994f3", "commands": [{"label": "ThreeExactWitness166783506438833", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness166783506438833.olean", "ThreeExactWitness166783506438833.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.971, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactWitness166783238541247", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness166783238541247.olean", "ThreeExactWitness166783238541247.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.87, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactWitness165235368056263", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness165235368056263.olean", "ThreeExactWitness165235368056263.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.87, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExact", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExact.olean", "ThreeExact.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.821, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}], "group": "three", "phase": "exact", "split_exact": true}
+2026-12-04T22:53:50.8724908Z ##[group]Run timeout --kill-after=20s 5m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase audit
+2026-12-04T22:53:50.8725811Z [36;1mtimeout --kill-after=20s 5m python3 -u "evidence/$PACKET/check_kernel.py" --formal formal --results results --group "$GROUP" --split-exact --phase audit[0m
+2026-12-04T22:53:50.8756198Z shell: /usr/bin/bash -e {0}
+2026-12-04T22:53:50.8756586Z env:
+2026-12-04T22:53:50.8756809Z   GROUP: three
+2026-12-04T22:53:50.8757234Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:53:50.8757618Z ##[endgroup]
+2026-12-04T22:53:52.3386484Z {"label": "Audit", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "Audit.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "running", "exit_code": null}
+2026-12-04T22:53:55.0079150Z 'HouZengCertificate.rejected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0080322Z 'HouZengCertificate.a_pos_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0081214Z 'HouZengCertificate.pow_le_fib' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0082102Z 'HouZengCertificate.twice_catalan_le_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0082963Z 'HouZengCertificate.catalan_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0083864Z 'HouZengCertificate.pow_le_catalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0084689Z 'HouZengCertificate.fib_index_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0085547Z 'HouZengCertificate.catalan_index_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0086483Z 'HouZengCertificate.a_zero_iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0087398Z 'HouZengCertificate.counterexample_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0088507Z 'HouZengCertificate.a_le_exception_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0089286Z 'HouZengCertificate.centralValue_eq' depends on axioms: [propext]
+2026-12-04T22:53:55.0090067Z 'HouZengCertificate.catalanValue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0090880Z 'HouZengCertificate.row_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0091567Z 'HouZengPratt.pow_step' depends on axioms: [propext]
+2026-12-04T22:53:55.0092191Z 'HouZengPratt.chain_sound' depends on axioms: [propext, Quot.sound]
+2026-12-04T22:53:55.0092904Z 'HouZengCertificate.count_ge_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0094190Z 'HouZengCertificate.witnessAt_of_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0095070Z 'HouZengCertificate.count_ge_of_card_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0096002Z 'HouZengExactN166783506456973.prime2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0096823Z 'HouZengExactN166783506456973.prime3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0097697Z 'HouZengExactN166783506456973.prime5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0098694Z 'HouZengExactN166783506456973.prime7' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0099538Z 'HouZengExactN166783506456973.prime11' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0100437Z 'HouZengExactN166783506456973.prime17' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0101438Z 'HouZengExactN166783506456973.prime23' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0102520Z 'HouZengExactN166783506456973.prime53' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0103359Z 'HouZengExactN166783506456973.prime59' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0104268Z 'HouZengExactN166783506456973.prime79' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0105140Z 'HouZengExactN166783506456973.prime439' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0106003Z 'HouZengExactN166783506456973.prime1283' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0106890Z 'HouZengExactN166783506456973.prime1427' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0107756Z 'HouZengExactN166783506456973.prime1907' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0108898Z 'HouZengExactN166783506456973.prime46559' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0109781Z 'HouZengExactN166783506456973.prime145361' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0110743Z 'HouZengExactN166783506456973.prime841931' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0111608Z 'HouZengExactN166783506456973.prime907733' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0248795Z 'HouZengExactN166783506456973.prime931181' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0249582Z 'HouZengExactN166783506456973.prime16838621' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0250120Z 'HouZengExactN166783506456973.prime202063453' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0250658Z 'HouZengExactN166783506456973.prime3934175429911' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0251248Z 'HouZengExactN166783506456973.prime165235368056263' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0251930Z 'HouZengExactN166783506456973.prime166783238541247' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0252476Z 'HouZengExactN166783506456973.prime166783506438833' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0253020Z 'HouZengExactN166783506456973.witness166783506438833' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0253560Z 'HouZengExactN166783506456973.witness166783238541247' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0254107Z 'HouZengExactN166783506456973.witness165235368056263' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0254630Z 'HouZengExactN166783506456973.count_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0255236Z 'HouZengExactN166783506456973.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0255720Z 'HouZengUpperN166783506456973.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T22:53:55.0256001Z 
+2026-12-04T22:53:55.0256840Z {"label": "Audit", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "Audit.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.669, "log_bytes": 4929, "log_sha256": "1618e18e95dcb5b00aaac0be2f5d87bc87a10106b1e97bb6abe20a31869373a6"}
+2026-12-04T22:53:55.0298028Z {"status": "kernel_checked", "scope": "finite count or Fermat rejection", "checked_counts": {"166783506456973": 3}, "checked_statements": ["example : OMA.S_oeis_a154404.a 166783506456973 \u2264 3 := HouZengUpperN166783506456973.count_le", "example : 3 \u2264 OMA.S_oeis_a154404.a 166783506456973 := HouZengExactN166783506456973.count_ge", "example : OMA.S_oeis_a154404.a 166783506456973 = 3 := HouZengExactN166783506456973.count_eq", "example : HouZengCertificate.WitnessAt 166783506456973 (166783506438833, 22, 7) := HouZengExactN166783506456973.witness166783506438833", "example : HouZengCertificate.WitnessAt 166783506456973 (166783238541247, 42, 8) := HouZengExactN166783506456973.witness166783238541247", "example : HouZengCertificate.WitnessAt 166783506456973 (165235368056263, 60, 17) := HouZengExactN166783506456973.witness165235368056263"], "module_sha256": {"BoundedCount.lean": "1f75b571d3feb5dea495064efde542f8448802416ae92b4e6c702b9a8151bb39", "PrattSteps.lean": "539999c3e255347568a29bc01f5e5116698f7f9d480d191149f72b0b5d039795", "WitnessLower.lean": "359163d1341b30deaef8540585f2e55fe4c548b3300cf75271cd59184bf5ed72", "FastWitness.lean": "beca80adeb77c5164bdfcad2129d7fb697245cad898acf8bb2ee580551fba11d", "ThreeUpper.lean": "17bbf10996bf7f5ef80d1023edcfd899d7c5bd79baee6d5b2b3f5d6571113ddd", "ThreeExactSeeds.lean": "e5991e0768fed840eefbe07431bfcc8a943f95df6cc0f3be2c527cd71f791a13", "ThreeExactPrime145361.lean": "a0d35004c62c793493f6b1e2f1866f09295f139fdb75ce07ccb07790a7b1537e", "ThreeExactPrime841931.lean": "884e82b15f6b4b604eaa84eb5f45b04bb96bc9f8489967fc343865531b2b2a36", "ThreeExactPrime907733.lean": "4f012b13f13fa6bec16cf647eddbf0e34fbf1e725b80bb3c909034260f12f16a", "ThreeExactPrime931181.lean": "9abd38ea953a5d50528dd25380eda860bba83dea12002502eed9cbc8ee0d74b2", "ThreeExactPrime16838621.lean": "61fa35eb204e0cba6a8b6a44eabf3cf54b2f249681c8612bdb069c101e7d2afd", "ThreeExactPrime202063453.lean": "bc79c167bfc8a66aa7c81b252e2400ff3a553918c5285f41929d9f7ed886904e", "ThreeExactPrime3934175429911.lean": "ac543d1241180e8f20b30d527deab98bd3eaabc8a128621349fc7ef5ad72b971", "ThreeExactPrime165235368056263.lean": "c297d32ce2e37c7a36063ffcb65dfdc0e115aa68a7bb26f1e79b62e949ab8d38", "ThreeExactPrime166783238541247.lean": "4ff7d936dd66ea46f6ab24dbba86f69f09b31715c63a7abb4085b582f09054f2", "ThreeExactPrime166783506438833.lean": "16794467189c10bf482340c8513d6385580a86bdf26a8fb41bdf51e50224fe39", "ThreeExactWitness166783506438833.lean": "716f61abfc1a1ceb62c795abd502b383aec282c383d5ba48fe1f576b57e7cc4f", "ThreeExactWitness166783238541247.lean": "756bfadaed8b02c6b1c296cc13e73d7f525a1b67cbb24d5a37ef31a394be51dd", "ThreeExactWitness165235368056263.lean": "0b03f9c8dce849560e1ef0de5e44024cfecad5fcedd060af524b7f080eaec455", "ThreeExact.lean": "346c0fd306225a50cec8481f059731d369fbd511d8d6f832a235d7c1a4f420a7"}, "root_established": false, "submitted": false, "official_checked": false, "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474", "statement_git_blob": "0272067ceb5dbe22f40398c65439db9d639994f3", "helper_sha256": "3d834478c2c1df2637681bcdf3a3d1757b1982b81a2d1366509bfff5d4407fbb", "axioms": {"HouZengCertificate.rejected_iff": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.a_pos_iff_residual": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.pow_le_fib": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.twice_catalan_le_next": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.catalan_monotone": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.pow_le_catalan": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.fib_index_le": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.catalan_index_le": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.a_zero_iff_certificate": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.counterexample_of_certificate": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.a_le_exception_card": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.centralValue_eq": ["propext"], "HouZengCertificate.catalanValue_eq": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.row_covers": ["Classical.choice", "Quot.sound", "propext"], "HouZengPratt.pow_step": ["propext"], "HouZengPratt.chain_sound": ["Quot.sound", "propext"], "HouZengCertificate.count_ge_witnesses": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.witnessAt_of_fast": ["Classical.choice", "Quot.sound", "propext"], "HouZengCertificate.count_ge_of_card_witnesses": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime2": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime3": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime5": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime7": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime11": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime17": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime23": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime53": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime59": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime79": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime439": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime1283": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime1427": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime1907": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime46559": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime145361": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime841931": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime907733": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime931181": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime16838621": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime202063453": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime3934175429911": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime165235368056263": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime166783238541247": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.prime166783506438833": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.witness166783506438833": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.witness166783238541247": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.witness165235368056263": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.count_ge": ["Classical.choice", "Quot.sound", "propext"], "HouZengExactN166783506456973.count_eq": ["Classical.choice", "Quot.sound", "propext"], "HouZengUpperN166783506456973.count_le": ["Classical.choice", "Quot.sound", "propext"]}, "original_exact_sha256": {"ThreeExact.lean": "9f3277241e575fad8edba090f926784a4a48ab6d5556a31bc37642895241579e"}, "commands": [{"label": "S_oeis_a154404", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "OMAStatements/S_oeis_a154404.olean", "OMAStatements/S_oeis_a154404.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.572, "log_bytes": 74, "log_sha256": "e7c9effd60760cd2ce7201d824021caf16c4b94e636d8b99c9146189252727c9"}, {"label": "ResidualCertificate", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ResidualCertificate.olean", "ResidualCertificate.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.323, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "BoundedCount", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "BoundedCount.olean", "BoundedCount.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.172, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "PrattSteps", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "PrattSteps.olean", "PrattSteps.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.123, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "WitnessLower", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "WitnessLower.olean", "WitnessLower.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.072, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "FastWitness", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "FastWitness.olean", "FastWitness.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.073, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeUpper", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeUpper.olean", "ThreeUpper.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 6.482, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactSeeds", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactSeeds.olean", "ThreeExactSeeds.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime145361", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime145361.olean", "ThreeExactPrime145361.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.022, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime841931", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime841931.olean", "ThreeExactPrime841931.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.072, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime907733", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime907733.olean", "ThreeExactPrime907733.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime931181", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime931181.olean", "ThreeExactPrime931181.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.073, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime16838621", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime16838621.olean", "ThreeExactPrime16838621.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.021, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime202063453", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime202063453.olean", "ThreeExactPrime202063453.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.124, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime3934175429911", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime3934175429911.olean", "ThreeExactPrime3934175429911.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.224, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime165235368056263", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime165235368056263.olean", "ThreeExactPrime165235368056263.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.122, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime166783238541247", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime166783238541247.olean", "ThreeExactPrime166783238541247.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.223, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactPrime166783506438833", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactPrime166783506438833.olean", "ThreeExactPrime166783506438833.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 3.071, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactWitness166783506438833", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness166783506438833.olean", "ThreeExactWitness166783506438833.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.971, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactWitness166783238541247", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness166783238541247.olean", "ThreeExactWitness166783238541247.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.87, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExactWitness165235368056263", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExactWitness165235368056263.olean", "ThreeExactWitness165235368056263.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.87, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "ThreeExact", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-o", "ThreeExact.olean", "ThreeExact.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.821, "log_bytes": 0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"label": "Audit", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "Audit.lean"], "working_directory": "/home/runner/work/math-work/math-work/results", "timeout_seconds": 600, "status": "passed", "exit_code": 0, "elapsed_seconds": 2.669, "log_bytes": 4929, "log_sha256": "1618e18e95dcb5b00aaac0be2f5d87bc87a10106b1e97bb6abe20a31869373a6"}], "group": "three", "phase": "audit", "split_exact": true}
+2026-12-04T22:53:55.0374572Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T22:53:55.0374881Z with:
+2026-12-04T22:53:55.0375143Z   name: w39-hou-zeng-three-final-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1
+2026-12-04T22:53:55.0375558Z   path: results/result*.json
+results/*.log
+results/*.lean
+results/OMAStatements/*.lean
+
+2026-12-04T22:53:55.0375885Z   if-no-files-found: warn
+2026-12-04T22:53:55.0376073Z   compression-level: 6
+2026-12-04T22:53:55.0376250Z   overwrite: false
+2026-12-04T22:53:55.0376423Z   include-hidden-files: false
+2026-12-04T22:53:55.0376606Z env:
+2026-12-04T22:53:55.0376747Z   GROUP: three
+2026-12-04T22:53:55.0376998Z   PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/lean
+2026-12-04T22:53:55.0377286Z ##[endgroup]
+2026-12-04T22:53:55.1608872Z (node:3601) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T22:53:55.1609750Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T22:53:55.1699099Z With the provided path, there will be 53 files uploaded
+2026-12-04T22:53:55.1702484Z Artifact name is valid!
+2026-12-04T22:53:55.1702797Z Root directory input is valid!
+2026-12-04T22:53:55.5407098Z Beginning upload of artifact content to blob storage
+2026-12-04T22:53:55.5812086Z (node:3601) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T22:53:55.9819062Z Uploaded bytes 39625
+2026-12-04T22:53:56.0728455Z Finished uploading artifact content to blob storage!
+2026-12-04T22:53:56.0729134Z SHA256 digest of uploaded artifact zip is fa6da7038db1d0077ab8ad9050c502db15467e3d306ea1a5fd0df9d532afbb8c
+2026-12-04T22:53:56.0730193Z Finalizing artifact upload
+2026-12-04T22:53:56.4626261Z Artifact w39-hou-zeng-three-final-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1.zip successfully finalized. Artifact ID 15898763087
+2026-12-04T22:53:56.4627383Z Artifact w39-hou-zeng-three-final-d20ac9e71da90e43cd2deb98d4fa89dd5df61222-1 has been successfully uploaded! Final size is 39625 bytes. Artifact ID is 15898763087
+2026-12-04T22:53:56.4632194Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47440984695/artifacts/15898763087
+2026-12-04T22:53:56.4768180Z Post job cleanup.
+2026-12-04T22:53:56.5398764Z [command]/usr/bin/git version
+2026-12-04T22:53:56.5426363Z git version 2.56.1
+2026-12-04T22:53:56.5450437Z Temporarily overriding HOME='/home/runner/work/_temp/a8672698-6246-48d6-871b-5458c2354f72' before making global git config changes
+2026-12-04T22:53:56.5451226Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T22:53:56.5454249Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-04T22:53:56.5481570Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T22:53:56.5504778Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T22:53:56.5659779Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T22:53:56.5682860Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T22:53:56.5830270Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T22:53:56.5853471Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T22:53:56.6091521Z Post job cleanup.
+2026-12-04T22:53:56.6704256Z [command]/usr/bin/git version
+2026-12-04T22:53:56.6731403Z git version 2.56.1
+2026-12-04T22:53:56.6763997Z Temporarily overriding HOME='/home/runner/work/_temp/b38895f8-5c83-49ec-8ed2-dce1acb84056' before making global git config changes
+2026-12-04T22:53:56.6764839Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T22:53:56.6768662Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-04T22:53:56.6797052Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T22:53:56.6821582Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T22:53:56.6975672Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T22:53:56.6997281Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T22:53:56.7148639Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T22:53:56.7170415Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T22:53:56.7410057Z Cleaning up orphan processes
+2026-12-04T22:53:56.7643259Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
