@@ -1,0 +1,2 @@
+rankpts43=concat(p43,[[nfbasistoalg(bn,[-56150496,-6520176,-48930480,-1119744,25520832,25345872]~),nfbasistoalg(bn,[-550912998240,-323286189120,840595110048,-277794839520,-172714073472,452515634208]~)]]);
+if(!ellisoncurve(E43,rankpts43[3]),error("rank-three point is off curve"));

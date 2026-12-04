@@ -1,0 +1,32 @@
+f9=y^9+23*y^8+143*y^7-279*y^6-4420*y^5-1524*y^4+56048*y^3+105968*y^2+47296*y+2880;
+p18=subst(f9,y,y^2);nf18=nfinit(p18);nf6=nfinit(pol6);
+zz=varhigher("T",x);embedding=nfroots(nf18,subst(pol6,x,zz))[1];
+up43v(a)=subst(lift(a),x,embedding);
+et=allocpts[1]; dcap=allocpts[2]; a2=allocpts[3];a4=allocpts[4];a6=allocpts[5];
+if(et!=Mod((-34*x^5-47*x^4+224*x^3-506*x^2-6784*x-2852)/321,pol6),error("wrong degree-six generator"));
+vv=et/27; si=-(27*vv^3+32*vv^2-56*vv-4)/(20*vv^2-8*vv-16);
+if(si^2!=-5,error("wrong source"));
+aq=et+32+20*si;bq=et*aq-1512-216*si;delta=486^2+aq*486*17+bq*17^2;
+hb=zz^3+(32-20*si)*zz^2+(-1512+216*si)*zz-2916+11664*si;
+hzero=subst(hb,zz,et);hone=subst(deriv(hb,zz),zz,et);htwo=3*et+32-20*si;
+if([dcap,a2,a4,a6]!=[delta*hzero,delta*hone,delta^2*hzero*htwo,delta^3*hzero^2],error("bad model"));
+cubic=zz^3+a2*zz^2+a4*zz+a6;
+if(#nfroots(nf6,cubic),error("unexpected rational 2-torsion"));
+roots=nfroots(nf18,up43v(32-20*si)*zz^2+zz^3+up43v(-1512+216*si)*zz+up43v(-2916+11664*si));
+if(#roots!=1,error("bad complementary factor"));
+tau=up43v(dcap)/(roots[1]-up43v(et));
+if(tau^3+up43v(a2)*tau^2+up43v(a4)*tau+up43v(a6),error("wrong Kummer root"));
+sc=vector(4,j,my(xx=allocpts[4+2*j],yy=allocpts[5+2*j]);if(subst(cubic,zz,xx)!=yy^2,error("point off curve"));up43v(xx)-tau);
+ec=ellinit([0,a2,0,a4,a6],nf6);p18c=[allocpts[6],allocpts[7]];h18c=[allocpts[8],allocpts[9]];
+q6c=ellsub(ec,ellmul(ec,h18c,2),p18c);
+if(et+dcap/p18c[1]!=27*18/17 || et+dcap/q6c[1]!=162,error("incorrect signed controls"));
+if([allocpts[10],allocpts[11]]!=apply(z->nfbasistoalg(nf6,z~),[[-56150496,-6520176,-48930480,-1119744,25520832,25345872],[-550912998240,-323286189120,840595110048,-277794839520,-172714073472,452515634208]]),error("wrong R"));
+if(allocpts[12]!=Mod((217453896*x^5-1315275408*x^4+4209347088*x^3-9946244664*x^2+9222032736*x-968125608)/107,pol6),error("wrong fourth abscissa"));
+if(allocpts[13]!=Mod((-7554616630704*x^5-62894021457024*x^4+391800498176160*x^3-669509153554896*x^2+96801918628608*x-103776459613344)/107,pol6),error("wrong fourth ordinate"));
+prS=concat(vector(5,j,idealprimedec(nf18,[2,3,5,7,181][j])));
+{
+for(i=1,#ids,my(p=ids[i][1],ind=ids[i][2],q=if(!p,prS[ind],idealprimedec(nf18,p)[ind]));
+  my(mask=0);for(j=1,4,my(a=sc[j],v=idealval(nf18,a,q),bit=v%2);
+    if(p,if(q.e!=1||bit,error("unexpected test valuation"));bit=!issquare(nfmodpr(nf18,a/p^v,nfmodprinit(nf18,q))));
+    mask+=2^(j-1)*bit);print("CHAR ",mask));
+}

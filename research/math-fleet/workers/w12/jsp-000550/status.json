@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "e43fee34cbb03d047a1cc7ac3f4c3515b10a9ec9",
+  "checkpoint_parent": "78e9c38fd7dd5e9a6fd5979f51a3302ba78abaf0",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -36,7 +36,8 @@
     "lean/GeneralDefect.lean",
     "lean/PeriodicDefect.lean",
     "lean/ExtremalDefect.lean",
-    "lean/ProjectionInterval.lean"
+    "lean/ProjectionInterval.lean",
+    "lean/FourThirdsIntegralLift.lean"
   ],
   "kernel_checked_original_statement_subcase": {
     "length": 5,
@@ -114,9 +115,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "The single degree-six elliptic curve in ratio 4/3 still needs a complete rational-coordinate or integral-lift analysis; the other large-denominator length-five ratios and the original all-length conjecture also remain unresolved.",
+  "remaining_gap": "Six other length-five coefficient ratios and the original all-length conjecture remain unresolved. The complete 4/3 coefficient proof uses independently checked computer algebra and has not been formalized end to end in Lean.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T02:35:22.827983+00:00",
+  "saved_at_utc": "2026-12-04T03:08:13.476010+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -159,14 +160,19 @@
       17,
       18
     ],
-    "ratio_solved": false,
-    "rank_upper_bound": null,
-    "rational_coordinate_completeness": false,
+    "ratio_solved": true,
+    "rank_upper_bound": 4,
+    "rational_coordinate_completeness": true,
     "proof": "number-field/NORM_4_3.md",
     "review": "number-field-review/FOUR_THIRDS_REVIEW.md",
     "local_review": "number-field-review/local/LOCAL_REVIEW.md",
     "rank_method_review": "rank-method-review/SIMON_RANK_METHOD.md",
-    "end_to_end_lean_checked": false
+    "end_to_end_lean_checked": false,
+    "rank_lower_bound": 4,
+    "complete_proof": "rank-four/README.md",
+    "rank_proof": "rank-four/sources/general/rank43/SELMER.md",
+    "rational_coordinate_proof": "rank-four/sources/c/chabauty43_higher/RANK_FOUR.md",
+    "independent_rank_four_review": "rank-four/sources/search2/rank4-review/REVIEW.md"
   },
   "additional_reproduction_archive": {
     "file": "reproduction/additional-sources.tar.gz",
@@ -180,5 +186,51 @@
     "automation_confirmed_active": true,
     "model_setting_not_reported_by_scheduler": true,
     "foreground_research_not_complete": true
+  },
+  "kernel_checked_four_thirds_integer_lifts": {
+    "source": "lean/FourThirdsIntegralLift.lean",
+    "theorems": [
+      "JSP550FourThirdsIntegral.eighteen_seventeen_unique",
+      "JSP550FourThirdsIntegral.six_impossible",
+      "JSP550FourThirdsIntegral.four_thirds_direction_overlap"
+    ],
+    "elliptic_classification_imported_as_axiom": false,
+    "source_sha256": "cc01fd4510de3d3ad0962919f02ea79882c611e37b0d429a75aac840ec89bec3"
+  },
+  "complete_coefficient_cases": [
+    {
+      "length": 5,
+      "product_ratio": "4/3",
+      "statement": "No n,m with n+5<=m, equal five-term LCMs, and 3*P(m,5)=4*P(n,5)",
+      "height_restriction": null,
+      "method": "Certified global 2-descent and complete 449-adic rational-coordinate classification",
+      "rank": 4,
+      "local_points": 2772,
+      "common_direction_residues": 19,
+      "residue_tuples": 1156,
+      "first_coefficient_vectors": 806412,
+      "surviving_global_points": 4,
+      "directions": [
+        "18/17",
+        "6"
+      ],
+      "disjoint_integral_lifts": 0,
+      "lean_checked_end_to_end": false,
+      "proof": "rank-four/README.md"
+    }
+  ],
+  "remaining_length_five_ratios": [
+    "3/2",
+    "2",
+    "3",
+    "4",
+    "6",
+    "12"
+  ],
+  "rank_four_reproduction_archive": {
+    "file": "reproduction/rank-four-sources.tar.gz",
+    "sha256": "a9f1fa8e1f53e56953332a1e71b4c85778842bb1ef1f53d7313b102b423fb078",
+    "manifest": "reproduction/RANK_FOUR_MANIFEST.json",
+    "members": 121
   }
 }

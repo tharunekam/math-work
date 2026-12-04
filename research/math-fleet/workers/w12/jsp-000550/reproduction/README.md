@@ -47,3 +47,7 @@ Run `general/norm43_field.gp` before each GP review as indicated in the notes. T
 The upstream Simon scripts are not vendored. Fetch their exact immutable URLs from `root/pari-simon/upstream-manifest.json` into that directory and verify their SHA-256 values before reproducing the rank-method probe. Preserve upstream license notices. The supplied source review explains why default probabilistic output must not be treated as a certified rank upper bound.
 
 After building GeneralDefect, additionally compile ProjectionInterval. Its independent replay receipt is under `../review/`. No rank43 output or full rational-point completeness is included in this archive.
+
+## Rank-four completion of the 4/3 coefficient case
+
+Extract `rank-four-sources.tar.gz` over the previous archives. All its entries are also visible under `../rank-four/sources/`. Its manifest is `RANK_FOUR_MANIFEST.json`. This contains the exact global Selmer certificate, four points, complete local classification, independent reviews and root replay receipts. The original problem remains open.

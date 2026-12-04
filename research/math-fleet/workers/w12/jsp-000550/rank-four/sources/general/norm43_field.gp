@@ -1,0 +1,21 @@
+\\ GP 2.17. Reproduce the number field and the S-unit basis.
+default(realprecision,80);
+rawpol=27*x^6+64*x^5-200*x^3+64*x+48;
+monicpol=subst(rawpol,x,x/27)*27^5;
+red=polredabs(monicpol,1); theta43=red[2];
+bn=bnfinit(red[1],1); cert=bnfcertify(bn); if(cert!=1,error("uncertified BNF"));
+qs=[2,3,5,7,181]; SS=concat(vector(#qs,i,idealprimedec(bn,qs[i])));
+sucl=bnfsunit(bn,SS)[5]; if(sucl[1]!=1,error("nontrivial S-class group"));
+uvec=bnfunits(bn,SS)[1]; ug=vector(#uvec,i,nfbasistoalg(bn,nffactorback(bn,uvec[i])));
+eta0=theta43/27;
+A(v)=27*v^3+32*v^2-56*v-4;
+B(v)=20*v^2-8*v-16;
+si=-A(eta0)/B(eta0); if(si^2!=-5,error("wrong quadratic generator"));
+hcoef=32+20*si; hlin=-1512-216*si; hc=-2916-11664*si;
+if(theta43^3+hcoef*theta43^2+hlin*theta43+hc,error("theta43 is not root"));
+aq=hcoef+theta43; bq=hlin+theta43*aq;
+ab2(v,w)=v^2+aq*v*w+bq*w^2;
+ab4(v,w)=(v-theta43*w)*(v^3+(32-20*si)*v^2*w+(-1512+216*si)*v*w^2+(-2916+11664*si)*w^3);
+print("PARI ",version());print("reduced polynomial ",red[1]);print("theta43 ",theta43);print("disc ",bn.disc," class ",bn.cyc," certified ",cert," signature ",bn.sign);
+print("S prime ideals [p,e,f] ",vector(#SS,i,[SS[i].p,SS[i].e,SS[i].f]));print("S-class ",sucl);print("basis size ",#ug);
+for(i=1,#ug,print("unit ",i," ",lift(ug[i])));

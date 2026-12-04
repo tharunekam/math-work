@@ -1,85 +1,61 @@
-# JSP-000550 / Erdős 677 — w12 checked research
+# JSP-000550 / Erdős 677 — w12 research
 
-**The original conjecture remains unresolved.** This packet preserves actual
-Lean theorems, exact computational exclusions, independent verification, and
-the remaining proof gap. No complete-solution PR, organizer acceptance,
-upstream merge, or prize is claimed.
+## Current result and original target
 
-For `M(n,k)=lcm(n+1,...,n+k)`, the target is
-`k>0` and `n+k<=m` imply `M(n,k)!=M(m,k)`, for all natural n,m,k.
-Primary target: https://www.erdosproblems.com/677 .
-Claim and coordination: https://github.com/tharunekam/math-work/issues/59 .
+The **length-five product ratio 4/3 is excluded completely at every height**.
+Its proof reduces an original collision to one elliptic curve, certifies rank
+four, classifies every rational direction, and excludes every disjoint integer
+lift. Read [the complete coefficient-case proof](rank-four/README.md).
 
-## Current results and exact scope
+The original Justin problem remains open in this work. Six other length-five
+ratios remain, as does the assertion for arbitrary positive interval lengths.
+The coefficient-case proof has independently replayed mathematical and
+computer-algebra certificates; it is not an end-to-end Lean proof. No complete
+Justin submission, upstream merge, acceptance, or award is claimed.
 
-| Result | Scope | Evidence |
-|---|---|---|
-| Original five-term inequality | Reduced center denominator <=10^60; starts and common scale unrestricted | `lean/FiveDenominator60.lean`; kernel-checked and rebuilt from source |
-| General coefficient restriction | Every positive length; a collision gives coprime 0<a<b, ab divides lcm(1,...,k)/k, and aP(m,k)=bP(n,k) | `lean/GeneralDefect.lean` |
-| Periodic and extremal defect formulas | Every positive length; necessary structural facts, not a contradiction | `lean/PeriodicDefect.lean`, `lean/ExtremalDefect.lean` |
-| All-length denominator exclusion | Reduced doubled-center denominator <=9, at every scale | `all-length/DENOMINATOR_NINE.md`; exact computational certificates plus published prime estimates |
-| Unrestricted finite exclusion | Every disjoint pair with later start m<2,898,242; every positive length and earlier start | `all-length/UNRESTRICTED_BOX.md`; two independent full computations, both independently rebuilt and rerun |
-| Global location bounds | Any counterexample must have m>24,000k and m-n>65k+1; an additional strip around center ratio 2 is excluded | Same mathematical proof and exact constant checks |
-| All coefficients through length 25 | Reduced center denominator <=10^60; every common scale | 63,039 coefficient cases and 111,958,208 exact directions; lengths above 5 are not an end-to-end Lean theorem |
-| Proper-power coefficient subcases | All 22 admissible cases through length 25, at every height | `theory/POWER_RATIO_DESCENT.md` and the finite-cutoff join receipt |
-| Five-term transport restriction | All 25 cross cells must be occupied; each packet exceeds 10^167 | `theory/K5_FULL_SUPPORT.md`, exact polynomial certificates and complete finite tails |
+For the original problem put `M(n,k)=lcm(n+1,...,n+k)`. The target is
+`k>0` and `m>=n+k` imply `M(m,k)!=M(n,k)`. Work belongs to
+`research/math-fleet/w12-justin-20261204`, claim
+https://github.com/tharunekam/math-work/issues/59 , operations key
+`justin-sun:jsp-000550`. This lane does not claim another fleet problem.
 
-The two five-term square-class restrictions are recorded in
-`theory/K5_SQUARE_CLASSES.md` and `theory/PAIR_PRODUCT_CLASSES.md`. They constrain
-the remaining full-support case; they do not exclude it.
+## Checked results retained
 
-## Verification
+The packet retains 27 kernel-checked Lean sources. In particular,
+`JSP550Verified.disjoint_five_denominator_60` excludes every original
+length-five collision whose reduced centered denominator is at most `10^60`,
+with unrestricted starting points and common scale. The sources and checker
+receipts include the exact toolchain, mathlib and Formal Conjectures pins.
 
-There are 26 checked Lean sources in `lean/`, each with an actual exit-zero
-receipt, exact source hash, and axiom log under `receipts/`. All printed
-axiom sets are subsets of `propext`, `Classical.choice`, and `Quot.sound`.
-The final bounded theorem uses no unproved mathematical hypothesis beyond
-its displayed natural-number assumptions. Its Boolean certificates use
-`decide +kernel`.
+`FourThirdsIntegralLift.lean` kernel-checks the final 4/3 integer-lift step:
+direction 18/17 forces starts 14 and 15, direction 6 is impossible, and
+their disjunction forces overlap. It introduces no elliptic-completeness axiom.
 
-The bounded proof has a separate 16-module clean replay from an empty
-temporary directory. All source hashes and all rebuilt `.olean` hashes match
-the first build. `c/K5_CLEAN_REPLAY.json` records the second execution and
-`c/K5_CERTIFICATE_MANIFEST.json` records the exact dependency graph. Compiled
-objects are not included; the source-only replayer recreates them.
+The all-length Lean results prove the exact product/LCM defect, its periodicity,
+coefficient restrictions, and the shifted-interval/binomial divisibility bound.
+The independently reviewed mathematical and computational results include
+`m>24000k` and `m-n>65k+1` as necessary conditions, all-length reduced denominator
+at most nine, and the complete box with later start below 2898242. See the
+machine-readable [status](status.json) for their precise scopes and proof levels.
 
-The primary agent independently rebuilt and reran the complete q<=6 and
-q=8,9 computations, both complete unrestricted finite methods, and the
-fixed-slope divisor/scale controls. It also checked the published prime
-theorems and their endpoint conditions. These receipts and the review are
-under `review/`. Mathematical verification of these computational results
-is distinct from Lean kernel verification.
+The seven genus-two rank lower bounds, endomorphism results and plane-quintic
+two-torsion obstruction constrain further methods. They do not settle the
+remaining ratios or the original conjecture. Historical notes that described
+the 4/3 curve as unresolved predate this checkpoint; the new rank-four packet
+supplies that curve's full rational-coordinate analysis.
 
-## Reproduction and history
+## Reproduction and continued work
 
-Start at `reproduction/README.md`. The lossless archive preserves the exact
-relative paths and all large raw receipts needed by the scripts. It also
-saves exploratory research notes; those notes do not enlarge the theorem
-scopes listed above. The archive manifest and the packet's `MANIFEST.json`
-record exact bytes and hashes.
+The three archives in [reproduction](reproduction/) preserve the successive
+source layouts. Each has a hash manifest; extract later archives over earlier
+ones. The new `rank-four/sources/` tree also exposes the exact scripts and
+reviews directly. The global class-number argument is unconditional: exact
+principal-ideal identities and the ambiguous S-class formula replace the
+unfinished degree-18 BNF certification attempt. Randomized local-search
+failure and Sha-parity heuristics are not used as proof inputs.
 
-Earlier generated-direction searches remain under `search/` as historical
-records. The first eight proper-power certificates remain under `theory/`;
-the source-layout archive contains the later all-22 extension. The unexecuted
-Magma driver remains labelled pending. No Magma completeness result has
-been inferred or claimed.
-
-The complete original statement still needs a proof or a genuine disjoint
-equal-length counterexample. The full-support tail is a mathematical gap,
-not a pending merge or a completed prize submission.
-
-## Later checked results
-
-`lean/ProjectionInterval.lean` proves four all-length natural-number theorems. A collision's common LCM divides the LCM of the positive owner differences and also the initial LCM times the corresponding binomial coefficient. It follows that
-
-`(m+1)^k <= (k-1)! * lcm(1,...,2k-1) * choose(m-n+k-1,2k-1)`.
-
-The primary agent rebuilt this new source independently; the compiled hash matched the first build. The general analytic argument and previously verified prime/finite-search inputs now force **m-n>65k+1** for any collision. This final numerical separation is a reviewed mathematical result, not an end-to-end Lean theorem.
-
-For length five and coefficient ratio 4/3, **every collision must lift to one explicit elliptic curve over a degree-six field**. A certified field/S-unit calculation gives 262,144 squareclasses; complete necessary local filters leave exactly one. Two independent reviews reproduce the reduction, including a five-residue-disk verification. The curve has known overlapping controls. Its disjoint integer lifts remain unresolved. Read `number-field/NORM_4_3.md` and `number-field-review/FOUR_THIRDS_REVIEW.md` for the exact remaining obligation.
-
-The genus-two rank lower bounds, endomorphism certificates, and the plane-quintic rational two-torsion obstruction are recorded with independent arithmetic checks. They constrain methods and possible points; they do not prove the original conjecture. Later cyclic-subgroup and pencil experiments retain their stated limited scope.
-
-The separate selection audit checked current original sources and previous submissions. It found no second complete, tractable, priority-clean target. It did not claim another problem. The finite-cover feasibility result for JSP-000234 is a separate partial audit and is not submitted as a solution.
-
-The audited rank-code notes include an actual false negative in a randomized upstream local test and specify deterministic settings and certification requirements. No numerical rank upper bound is credited in this checkpoint. The current rank computation lives outside this frozen snapshot until it produces a checked result.
+The next task is a complete treatment of another remaining coefficient ratio
+or a general argument that reaches the original all-length target. Every
+scheduled continuation checks the current checkpoint and operations ownership
+before beginning and defers to a live owner. Only a complete eligible original
+solution can enter the Justin submission workflow.
