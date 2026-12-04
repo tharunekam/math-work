@@ -636,6 +636,147 @@ end ProfiniteDomain.Decomposition
 
 namespace ProfiniteDomain.Components
 
+variable {A : Type*} [CommRing A]
+
+/-- A product of witnesses lies in every ideal on the list while avoiding the prime. -/
+private theorem exists_separator (P : Ideal A) (hp : P.IsPrime)
+    (T : Finset (Ideal A)) (hT : ∀ Q ∈ T, ¬ Q ≤ P) :
+    ∃ a : A, a ∉ P ∧ ∀ Q ∈ T, a ∈ Q := by
+  classical
+  induction T using Finset.induction_on with
+  | empty =>
+    exact ⟨1, fun h => hp.ne_top ((Ideal.eq_top_iff_one _).mpr h), by simp⟩
+  | @insert Q T hQT ih =>
+    have hQP := hT Q (Finset.mem_insert_self Q T)
+    have hex : ∃ x : A, x ∈ Q ∧ x ∉ P := by
+      by_contra! h
+      exact hQP (fun x hx => h x hx)
+    obtain ⟨x, hxQ, hxP⟩ := hex
+    obtain ⟨y, hyP, hy⟩ := ih (fun J hJ => hT J (Finset.mem_insert_of_mem hJ))
+    refine ⟨x * y, fun h => (hp.mem_or_mem h).elim hxP hyP, ?_⟩
+    intro J hJ
+    rcases Finset.mem_insert.mp hJ with rfl | hJ
+    · exact J.mul_mem_right y hxQ
+    · exact J.mul_mem_left x (hy J hJ)
+
+/-- Every basic open meeting a given irreducible component contains a closed point
+of that component which belongs to no other irreducible component. -/
+theorem exists_closedPoint_on_only_component [IsNoetherianRing A] [IsJacobsonRing A]
+    (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
+    ∃ m : MaximalSpectrum A, P.1 ≤ m.1 ∧ f ∉ m.1 ∧
+      ∀ Q : minimalPrimes A, Q.1 ≤ m.1 → Q = P := by
+  classical
+  have hp : P.1.IsPrime := P.property.1.1
+  let others := (minimalPrimes.finite_of_isNoetherianRing A).toFinset.erase P.1
+  have hothers : ∀ Q ∈ others, ¬ Q ≤ P.1 := by
+    intro Q hQ hle
+    obtain ⟨hne, hmem⟩ := Finset.mem_erase.mp hQ
+    have hmin : Q ∈ minimalPrimes A := by simpa using hmem
+    exact hne (le_antisymm hle (P.property.2 ⟨hmin.1.1, bot_le⟩ hle))
+  obtain ⟨a, haP, ha⟩ := exists_separator P.1 hp others hothers
+  have haf : a * f ∉ P.1 := fun h => (hp.mem_or_mem h).elim haP hf
+  obtain ⟨M, hPM, hM, hafM⟩ : ∃ M : Ideal A, P.1 ≤ M ∧ M.IsMaximal ∧ a * f ∉ M := by
+    by_contra! h
+    apply haf
+    rw [← isJacobsonRing_iff_prime_eq.mp (inferInstance : IsJacobsonRing A) P.1 hp]
+    exact Ideal.mem_sInf.mpr fun J hJ => h J hJ.1 hJ.2
+  refine ⟨⟨M, hM⟩, hPM, fun h => hafM (M.mul_mem_left a h), ?_⟩
+  intro Q hQM
+  apply Subtype.ext
+  by_contra hne
+  have hmem : Q.1 ∈ others := by
+    apply Finset.mem_erase.mpr
+    exact ⟨hne, by simp⟩
+  exact hafM (M.mul_mem_right f (hQM (ha Q.1 hmem)))
+
+/-- At a closed point private to a component, the entire interval of primes
+below the maximal ideal belongs to that component. This identifies the prime
+chains available for computing the local dimension on the component. -/
+theorem le_every_prime_below_private_closedPoint
+    (P : minimalPrimes A) (m : MaximalSpectrum A)
+    (hprivate : ∀ Q : minimalPrimes A, Q.1 ≤ m.1 → Q = P)
+    (J : Ideal A) (hJ : J.IsPrime) (hJm : J ≤ m.1) : P.1 ≤ J := by
+  let : J.IsPrime := hJ
+  obtain ⟨Q, hQ, hQJ⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal A)) (J := J) bot_le
+  have heq := hprivate ⟨Q, hQ⟩ (hQJ.trans hJm)
+  exact (congrArg Subtype.val heq) ▸ hQJ
+
+end ProfiniteDomain.Components
+
+
+
+
+namespace ProfiniteDomain.Components
+
+variable {A : Type*} [CommRing A]
+
+/-- The point of a closed affine subscheme determined by an ambient prime
+containing the defining ideal. -/
+def quotientPoint (I : Ideal A) (q : PrimeSpectrum A) (hIq : I ≤ q.asIdeal) :
+    PrimeSpectrum (A ⧸ I) :=
+  ⟨q.asIdeal.map (Ideal.Quotient.mk I), Ideal.isPrime_map_quotientMk_of_isPrime hIq⟩
+
+set_option maxHeartbeats 1200000 in
+/-- If every prime below a point contains I, quotienting by I preserves its
+entire interval of generalizations, including its specialization order. -/
+def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
+    (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
+    Set.Iic m ≃o Set.Iic (quotientPoint I m (h m le_rfl)) where
+  toFun q := ⟨quotientPoint I q.1 (h q.1 q.2), Ideal.map_mono q.2⟩
+  invFun q := by
+    let mk := Ideal.Quotient.mk I
+    refine ⟨⟨q.1.asIdeal.comap mk, Ideal.comap_isPrime mk q.1.asIdeal⟩, ?_⟩
+    have hle : q.1.asIdeal.comap mk ≤ (m.asIdeal.map mk).comap mk :=
+      Ideal.comap_mono q.2
+    exact hle.trans_eq (Ideal.comap_map_mk (h m le_rfl))
+  left_inv q := by
+    apply Subtype.ext
+    apply PrimeSpectrum.ext_iff.mpr
+    change (q.1.asIdeal.map (Ideal.Quotient.mk I)).comap (Ideal.Quotient.mk I) = q.1.asIdeal
+    exact Ideal.comap_map_mk (h q.1 q.2)
+  right_inv q := by
+    apply Subtype.ext
+    apply PrimeSpectrum.ext_iff.mpr
+    change (q.1.asIdeal.comap (Ideal.Quotient.mk I)).map (Ideal.Quotient.mk I) = q.1.asIdeal
+    exact Ideal.map_comap_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective q.1.asIdeal
+  map_rel_iff' := by
+    intro q r
+    change q.1.asIdeal.map (Ideal.Quotient.mk I) ≤ r.1.asIdeal.map (Ideal.Quotient.mk I) ↔
+      q.1.asIdeal ≤ r.1.asIdeal
+    rw [Ideal.map_le_iff_le_comap, Ideal.comap_map_mk (h r.1 r.2)]
+
+/-- The ambient local ring and the local ring of the closed subscheme have
+equal Krull dimension under the interval hypothesis. -/
+theorem localDimension_eq_quotient (I : Ideal A) (m : PrimeSpectrum A)
+    (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
+    ringKrullDim (Localization.AtPrime m.asIdeal) =
+      ringKrullDim (Localization.AtPrime (quotientPoint I m (h m le_rfl)).asIdeal) := by
+  let q := quotientPoint I m (h m le_rfl)
+  let ambient := IsLocalization.AtPrime.primeSpectrumOrderIso
+    (Localization.AtPrime m.asIdeal) m.asIdeal
+  let component := IsLocalization.AtPrime.primeSpectrumOrderIso
+    (Localization.AtPrime q.asIdeal) q.asIdeal
+  exact Order.krullDim_eq_of_orderIso ((ambient.trans (quotientPrimeInterval I m h)).trans component.symm)
+
+/-- Each irreducible component has closed points in every basic open meeting
+it at which its own local dimension equals the ambient local dimension. -/
+theorem exists_closedPoint_with_component_dimension [IsNoetherianRing A] [IsJacobsonRing A]
+    (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
+    ∃ (m : MaximalSpectrum A) (hPm : P.1 ≤ m.asIdeal), f ∉ m.asIdeal ∧
+      ringKrullDim (Localization.AtPrime m.toPrimeSpectrum.asIdeal) =
+        ringKrullDim (Localization.AtPrime (quotientPoint P.1 m.toPrimeSpectrum hPm).asIdeal) := by
+  obtain ⟨m, hPm, hfm, hprivate⟩ := exists_closedPoint_on_only_component P f hf
+  refine ⟨m, hPm, hfm, localDimension_eq_quotient P.1 m.toPrimeSpectrum ?_⟩
+  intro q hqm
+  exact le_every_prime_below_private_closedPoint P m hprivate q.asIdeal q.isPrime hqm
+
+end ProfiniteDomain.Components
+
+
+
+
+namespace ProfiniteDomain.Components
+
 open IsLocalRing
 
 /-- A system of at most `n` parameters, expressed solely in the local ring. -/
@@ -711,7 +852,7 @@ theorem ParameterCover.descend {A B : Type*} [CommRing A] [CommRing B]
     simpa only [mk, Ideal.mk_ker] using hh
   have hfinal : m ^ k ≤ I :=
     Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian (m ^ k))
-      (maximalIdeal_le_jacobson (⊥ : Ideal A)) (by simpa only [Ideal.smul_eq_mul, ← pow_succ'] using hlifted)
+      (maximalIdeal_le_jacobson (⊥ : Ideal A)) (by simpa only [m, Ideal.smul_eq_mul, pow_succ'] using hlifted)
   exact ⟨t, Finset.card_image_le.trans hcard, hIm, k, hfinal⟩
 
 end ProfiniteDomain.Components
@@ -739,30 +880,101 @@ theorem parameterCover_adicCompletion_iff (A : Type*) [CommRing A] [IsLocalRing 
     exact (AdicCompletion.evalₐ (maximalIdeal A) k).commutes x
   · exact ParameterCover.map f hm
 
+private theorem height_le_of_completionEquiv (C D : Type*) [CommRing C] [CommRing D] [IsLocalRing C] [IsLocalRing D]
+    [IsNoetherianRing C] [IsNoetherianRing D]
+    (g : AdicCompletion (maximalIdeal C) C ≃+* AdicCompletion (maximalIdeal D) D) :
+    (maximalIdeal D).height ≤ (maximalIdeal C).height := by
+  let n := (maximalIdeal C).height.toNat
+  have hn : (n : ℕ∞) = (maximalIdeal C).height :=
+    ENat.natCast_toNat_eq_self.mpr (Ideal.height_ne_top Ideal.IsPrime.ne_top')
+  rw [← hn, ← parameterCover_iff_height_le]
+  apply (parameterCover_adicCompletion_iff D n).mp
+  apply ParameterCover.map g.toRingHom
+  · exact eq_maximalIdeal (Ideal.map_isMaximal_of_equiv g)
+  · apply (parameterCover_adicCompletion_iff C n).mpr
+    exact (parameterCover_iff_height_le C n).mpr hn.ge
+
 /-- An isomorphism of completions of noetherian local rings preserves the
 Krull dimensions of the original rings. -/
 theorem localDimension_eq_of_completionEquiv (A B : Type*) [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
     (e : AdicCompletion (maximalIdeal A) A ≃+* AdicCompletion (maximalIdeal B) B) :
     ringKrullDim A = ringKrullDim B := by
-  have leOfEquiv (C D : Type*) [CommRing C] [CommRing D] [IsLocalRing C] [IsLocalRing D]
-      [IsNoetherianRing C] [IsNoetherianRing D]
-      (g : AdicCompletion (maximalIdeal C) C ≃+* AdicCompletion (maximalIdeal D) D) :
-      (maximalIdeal D).height ≤ (maximalIdeal C).height := by
-    let n := (maximalIdeal C).height.toNat
-    have hn : (n : ℕ∞) = (maximalIdeal C).height :=
-      ENat.natCast_toNat_eq_self.mpr (Ideal.height_ne_top Ideal.IsPrime.ne_top')
-    rw [← hn, ← parameterCover_iff_height_le]
-    apply (parameterCover_adicCompletion_iff D n).mp
-    apply ParameterCover.map g.toRingHom
-    · exact eq_maximalIdeal (Ideal.map_isMaximal_of_equiv g)
-    · apply (parameterCover_adicCompletion_iff C n).mpr
-      exact (parameterCover_iff_height_le C n).mpr hn.ge
   have h : (maximalIdeal A).height = (maximalIdeal B).height :=
-    le_antisymm (leOfEquiv B A e.symm) (leOfEquiv A B e)
+    le_antisymm (height_le_of_completionEquiv B A e.symm) (height_le_of_completionEquiv A B e)
   rw [← maximalIdeal_height_eq_ringKrullDim (R := A), ← maximalIdeal_height_eq_ringKrullDim (R := B), h]
 
 end ProfiniteDomain.Components
+
+
+
+
+namespace ProfiniteDomain.Decomposition
+
+open OMA.S_mo_361229
+
+variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
+
+/-- Abstract profinite completion determines the dimensions of the local rings
+at corresponding closed points of a finitely generated integer algebra. -/
+theorem exists_matching_localDimensions (e : profCompl R ≃+* profCompl S) :
+    ∃ σ : MaximalSpectrum R ≃ MaximalSpectrum S,
+      ∀ r : MaximalSpectrum R, ringKrullDim (Stalk r) = ringKrullDim (Stalk (σ r)) := by
+  let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
+  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
+  obtain ⟨σ, hσ⟩ := exists_closedPointMatching e
+  refine ⟨σ, fun r => ?_⟩
+  obtain ⟨g⟩ := (hσ r).1
+  exact Components.localDimension_eq_of_completionEquiv (Stalk r) (Stalk (σ r)) g
+
+private theorem globalDimension_le_of_matching {A B : Type} [CommRing A] [CommRing B]
+    (σ : MaximalSpectrum A → MaximalSpectrum B)
+    (h : ∀ r, ringKrullDim (Stalk r) = ringKrullDim (Stalk (σ r))) :
+    ringKrullDim A ≤ ringKrullDim B := by
+  apply (ringKrullDim_le_iff_isMaximal_height_le _).mpr
+  intro M hm
+  let r : MaximalSpectrum A := ⟨M, hm⟩
+  let : M.IsPrime := hm.isPrime
+  calc
+    (M.height : WithBot ℕ∞) = ringKrullDim (Stalk r) :=
+      (IsLocalization.AtPrime.ringKrullDim_eq_height M (Stalk r)).symm
+    _ = ringKrullDim (Stalk (σ r)) := h r
+    _ = (σ r).asIdeal.height := IsLocalization.AtPrime.ringKrullDim_eq_height _ _
+    _ ≤ ringKrullDim B := Ideal.height_le_ringKrullDim_of_ne_top (σ r).isMaximal.ne_top
+
+/-- The global Krull dimension is determined by the abstract profinite completion. -/
+theorem globalDimension_eq_of_profiniteEquiv (e : profCompl R ≃+* profCompl S) :
+    ringKrullDim R = ringKrullDim S := by
+  obtain ⟨σ, h⟩ := exists_matching_localDimensions e
+  refine le_antisymm (globalDimension_le_of_matching σ h) (globalDimension_le_of_matching σ.symm ?_)
+  intro s
+  obtain ⟨r, rfl⟩ := σ.surjective s
+  rw [Equiv.symm_apply_apply]
+  exact (h r).symm
+
+/-- Uniform dimension at source closed points suffices for target component
+equidimensionality. The private closed point gives the lower bound, and the
+algebraically recovered global dimension gives the upper bound. -/
+theorem componentDimension_eq_of_sourceClosedDimensions (e : profCompl R ≃+* profCompl S)
+    (hd : ∀ r : MaximalSpectrum R, ringKrullDim (Stalk r) = ringKrullDim R)
+    (P : minimalPrimes S) : ringKrullDim (S ⧸ P.1) = ringKrullDim R := by
+  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing ℤ S
+  let : IsJacobsonRing ℤ := Arithmetic.int_isJacobsonRing
+  let : IsJacobsonRing S := isJacobsonRing_of_finiteType (A := ℤ) (B := S)
+  refine le_antisymm ((ringKrullDim_quotient_le P.1).trans_eq (globalDimension_eq_of_profiniteEquiv e).symm) ?_
+  have h1 : (1 : S) ∉ P.1 := fun h => P.property.1.1.ne_top ((Ideal.eq_top_iff_one _).mpr h)
+  obtain ⟨s, hPs, _, heq⟩ := Components.exists_closedPoint_with_component_dimension P 1 h1
+  obtain ⟨σ, hσ⟩ := exists_matching_localDimensions e
+  obtain ⟨r, rfl⟩ := σ.surjective s
+  let q := Components.quotientPoint P.1 (σ r).toPrimeSpectrum hPs
+  calc
+    ringKrullDim R = ringKrullDim (Stalk r) := (hd r).symm
+    _ = ringKrullDim (Stalk (σ r)) := hσ r
+    _ = ringKrullDim (Localization.AtPrime q.asIdeal) := heq
+    _ = q.asIdeal.height := IsLocalization.AtPrime.ringKrullDim_eq_height _ _
+    _ ≤ ringKrullDim (S ⧸ P.1) := Ideal.height_le_ringKrullDim_of_ne_top q.isPrime.ne_top
+
+end ProfiniteDomain.Decomposition
 
 #print axioms ProfiniteDomain.Components.parameterCover_iff_height_le
 
@@ -773,3 +985,9 @@ end ProfiniteDomain.Components
 #print axioms ProfiniteDomain.Components.parameterCover_adicCompletion_iff
 
 #print axioms ProfiniteDomain.Components.localDimension_eq_of_completionEquiv
+
+#print axioms ProfiniteDomain.Decomposition.exists_matching_localDimensions
+
+#print axioms ProfiniteDomain.Decomposition.globalDimension_eq_of_profiniteEquiv
+
+#print axioms ProfiniteDomain.Decomposition.componentDimension_eq_of_sourceClosedDimensions

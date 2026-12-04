@@ -24,27 +24,28 @@ theorem parameterCover_adicCompletion_iff (A : Type*) [CommRing A] [IsLocalRing 
     exact (AdicCompletion.evalₐ (maximalIdeal A) k).commutes x
   · exact ParameterCover.map f hm
 
+private theorem height_le_of_completionEquiv (C D : Type*) [CommRing C] [CommRing D] [IsLocalRing C] [IsLocalRing D]
+    [IsNoetherianRing C] [IsNoetherianRing D]
+    (g : AdicCompletion (maximalIdeal C) C ≃+* AdicCompletion (maximalIdeal D) D) :
+    (maximalIdeal D).height ≤ (maximalIdeal C).height := by
+  let n := (maximalIdeal C).height.toNat
+  have hn : (n : ℕ∞) = (maximalIdeal C).height :=
+    ENat.natCast_toNat_eq_self.mpr (Ideal.height_ne_top Ideal.IsPrime.ne_top')
+  rw [← hn, ← parameterCover_iff_height_le]
+  apply (parameterCover_adicCompletion_iff D n).mp
+  apply ParameterCover.map g.toRingHom
+  · exact eq_maximalIdeal (Ideal.map_isMaximal_of_equiv g)
+  · apply (parameterCover_adicCompletion_iff C n).mpr
+    exact (parameterCover_iff_height_le C n).mpr hn.ge
+
 /-- An isomorphism of completions of noetherian local rings preserves the
 Krull dimensions of the original rings. -/
 theorem localDimension_eq_of_completionEquiv (A B : Type*) [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
     (e : AdicCompletion (maximalIdeal A) A ≃+* AdicCompletion (maximalIdeal B) B) :
     ringKrullDim A = ringKrullDim B := by
-  have leOfEquiv (C D : Type*) [CommRing C] [CommRing D] [IsLocalRing C] [IsLocalRing D]
-      [IsNoetherianRing C] [IsNoetherianRing D]
-      (g : AdicCompletion (maximalIdeal C) C ≃+* AdicCompletion (maximalIdeal D) D) :
-      (maximalIdeal D).height ≤ (maximalIdeal C).height := by
-    let n := (maximalIdeal C).height.toNat
-    have hn : (n : ℕ∞) = (maximalIdeal C).height :=
-      ENat.natCast_toNat_eq_self.mpr (Ideal.height_ne_top Ideal.IsPrime.ne_top')
-    rw [← hn, ← parameterCover_iff_height_le]
-    apply (parameterCover_adicCompletion_iff D n).mp
-    apply ParameterCover.map g.toRingHom
-    · exact eq_maximalIdeal (Ideal.map_isMaximal_of_equiv g)
-    · apply (parameterCover_adicCompletion_iff C n).mpr
-      exact (parameterCover_iff_height_le C n).mpr hn.ge
   have h : (maximalIdeal A).height = (maximalIdeal B).height :=
-    le_antisymm (leOfEquiv B A e.symm) (leOfEquiv A B e)
+    le_antisymm (height_le_of_completionEquiv B A e.symm) (height_le_of_completionEquiv A B e)
   rw [← maximalIdeal_height_eq_ringKrullDim (R := A), ← maximalIdeal_height_eq_ringKrullDim (R := B), h]
 
 end ProfiniteDomain.Components

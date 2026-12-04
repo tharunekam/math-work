@@ -84,7 +84,7 @@ theorem ParameterCover.descend {A B : Type*} [CommRing A] [CommRing B]
     simpa only [mk, Ideal.mk_ker] using hh
   have hfinal : m ^ k ≤ I :=
     Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian (m ^ k))
-      (maximalIdeal_le_jacobson (⊥ : Ideal A)) (by simpa only [Ideal.smul_eq_mul, ← pow_succ'] using hlifted)
+      (maximalIdeal_le_jacobson (⊥ : Ideal A)) (by simpa only [m, Ideal.smul_eq_mul, pow_succ'] using hlifted)
   exact ⟨t, Finset.card_image_le.trans hcard, hIm, k, hfinal⟩
 
 end ProfiniteDomain.Components
