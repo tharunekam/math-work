@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T15:54:00Z",
+  "updated_at": "2026-12-04T16:59:00Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -169,6 +169,14 @@
       "exit_status": 0,
       "hosted_audit_receipt": "receipts/grid-metric-helper-47331407706-run-audit.json",
       "scope": "Research-helper CI success; raw archive not independently unpacked in this session"
+    },
+    {
+      "file": "GridMetricMoment.lean",
+      "theorems": 2,
+      "source_sha256": "18839c790dfffab03833a537392310b983f217ec3569ad360e48e3c25aab3dbc",
+      "exit_status": 0,
+      "hosted_audit_receipt": "receipts/grid-metric-moment-47369880677-run-audit.json",
+      "scope": "Pinned research-helper CI success; not an official full-target proof"
     }
   ],
   "approved_axioms": [
@@ -178,9 +186,9 @@
   ],
   "remaining_gap": "The pair-sum coverage/direction restrictions have not been established for arbitrary planar configurations. The unrestricted geometric sparsity statement remains unproved.",
   "active_work": [
-    "Audit GridMetricMoment.lean research-helper CI; formalize arbitrary-grid 18-to-19 closure and stress as appropriate.",
-    "Handle exceptional smooth real cubic through isotropic tangent point with nontrivial unramified 2-torsion radical; study rational coefficient cancellation or another circuit.",
-    "Prove unrestricted density/geometry extraction; original Erdős 104 remains unproved."
+    "Classify remaining algebraic cubic/step exceptional locus and flex normal form; use alternate sample maps or circuits.",
+    "Formalize arbitrary-grid 18-to-19 closure and stress where useful.",
+    "Unrestricted density-to-geometry and metric scale bridge; original Erdős 104 remains unsolved."
   ],
   "prose_results": [
     {
@@ -266,41 +274,36 @@
     }
   ],
   "hosted_verification": {
-    "run_id": 47331407706,
-    "head_sha": "d1b62ad920c486e75d9eeb81932ab90d68b0d040",
-    "url": "https://github.com/tharunekam/math-work/actions/runs/47331407706",
+    "run_id": 47369880677,
+    "head_sha": "2457d6a29c9957ee5df873dedce37212fdc4e817",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47369880677",
     "status": "completed",
     "conclusion": "success",
-    "receipt": "receipts/grid-metric-helper-47331407706-run-audit.json",
-    "archive_sha256": "53cb2b0dd030e210c8821b05e65c378c3dc1355c57d72d01b6c02d3ad9fd19b8",
-    "accepted_file_count": 20,
+    "receipt": "receipts/grid-metric-moment-47369880677-run-audit.json",
+    "archive_sha256": "abf7b75ec97e247a8f468ca1cd14a5dd4242347bb701d9ffff37e695668c39c8",
+    "accepted_file_count": 21,
     "all_source_hashes_and_standard_axiom_audits_passed": true,
     "archive_independently_unpacked": false,
-    "artifact_id": 15839264724
+    "artifact_id": 15860395221
   },
   "independent_review": "independent-math-review.md",
-  "distinct_audited_theorems": 102,
-  "pending_verification": [
-    {
-      "file": "GridMetricMoment.lean",
-      "theorems": 2,
-      "source_sha256": "18839c790dfffab03833a537392310b983f217ec3569ad360e48e3c25aab3dbc",
-      "status": "Artifact independently unpacked, 200 checksum entries matched. Source absent from explicit sparse checkout, although exact remote bytes match manifest. Added only exact file to sparse checkout and push trigger; fresh CI pending.",
-      "diagnostic": "receipts/grid-metric-moment-47349430640-diagnostic.json",
-      "previous_attempt": "https://github.com/tharunekam/math-work/actions/runs/47349430640"
-    }
-  ],
+  "distinct_audited_theorems": 104,
+  "pending_verification": [],
   "latest_hosted_attempt": {
-    "run_id": 47349430640,
-    "head_sha": "05e32117a7e470132ddc0913d7df7270ddc1ebf5",
-    "url": "https://github.com/tharunekam/math-work/actions/runs/47349430640",
+    "run_id": 47369880677,
+    "head_sha": "2457d6a29c9957ee5df873dedce37212fdc4e817",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47369880677",
     "status": "completed",
-    "conclusion": "failure",
-    "accepted_file_count": 20,
-    "diagnostic": "receipts/grid-metric-moment-47349430640-diagnostic.json"
+    "conclusion": "success",
+    "receipt": "receipts/grid-metric-moment-47369880677-run-audit.json",
+    "archive_sha256": "abf7b75ec97e247a8f468ca1cd14a5dd4242347bb701d9ffff37e695668c39c8",
+    "accepted_file_count": 21,
+    "all_source_hashes_and_standard_axiom_audits_passed": true,
+    "archive_independently_unpacked": false,
+    "artifact_id": 15860395221
   },
-  "local_runtime_note": "Generation 5 acquired by unchanged current planner on dedicated read-only hosted wrapper and expected-head CAS, with exact claim blob readback. Local Lean and direct site/Brave unavailable; helper artifact independently downloaded, archive digest and all internal checksum entries matched. No new site lease or duplicate checker assignment.",
-  "next_research_note": "exceptional-cubic-character-recurrence.md",
+  "local_runtime_note": "Generation 6 acquired through unchanged current operations planner in read-only workflow and expected-head CAS. Local exact Python sample executed successfully. Local Lean and direct Brave unavailable; verified successful pinned helper run using job log, source, verifier, and artifact metadata. Raw archive not independently unpacked. Existing independent checker assignment unchanged.",
+  "next_research_note": "exceptional-cubic-generic-step-rigidity.md",
   "site_coordination": "site-prior-work-update-1210502.json",
   "metric_exceptional_locus": {
     "note": "grid-metric-exceptional-locus.md",
@@ -335,5 +338,14 @@
     "status": "ordinary mathematical deduction, independent review pending",
     "scope": "Empty odd isotropic divisor; three character sums, at most 4096 identically zero sign words, at most M=130744320 exceptional/accidental fibers or samples per direction; deterministic four-bit endpoint recurrence except bounded many starts. No unrestricted result.",
     "next": "Exclude periodic words or classify exceptional cubic/step pairs; global forcing and scale remain unknown."
+  },
+  "exceptional_cubic_generic": {
+    "note": "exceptional-cubic-generic-step-rigidity.md",
+    "certificate": "check-exceptional-cubic-sample.py",
+    "stdout": "receipts/exceptional-cubic-sample.stdout.txt",
+    "status": "ordinary mathematics, exact modular nonvanishing certificate executed successfully; independent review and formalization pending",
+    "scope": "Explicit nonflex exceptional cubic a=16/3,b=0 and generic nonflex exceptional parameter/step pairs; finite exceptional step set, no unrestricted extraction",
+    "minimum_m": 130744325,
+    "explicit_step_exception_bound": 35894940
   }
 }
