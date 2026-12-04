@@ -30,7 +30,7 @@ theorem registeredLimit {k m n : ℕ} (hk : 1 ≤ k) (hm : k ≤ m) (hn : k ≤ 
         Complex.exp (z*(minCost k m n a:ℂ)-((∑ i,∑ j,a i j : ℝ):ℂ)))) := by
   let q : ℝ := (k:ℝ)/((m:ℝ)*n)
   have hkr : 0 < (k:ℝ) := by exact_mod_cast (show 0<k by omega)
-  have hmr : 0 < (m:ℝ) := by exact_mod_cast (show 0<m by omega)
+  have hmr : 0 < (m:ℝ) := by exact_mod_cast (show 0 < m by omega)
   have hnr : (1:ℝ) ≤ n := by exact_mod_cast (show 1≤n by omega)
   have hmn : 0 < (m:ℝ)*n := mul_pos hmr (by linarith)
   have hq : 0 ≤ q := div_nonneg hkr.le hmn.le
