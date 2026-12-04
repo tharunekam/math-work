@@ -52,6 +52,37 @@ function experiment(){
    bk([],new Set(old),new Set());
    assert(best<=Math.max(blockSize,k*k+2)&&best>=blockSize);
    if(blockSize>k*k+2)assert(best===blockSize);
+
+   // Independently audit the weighted path charging on families of new neighborhoods.
+   // They are test neighborhoods, not asserted to give a feasible repaired graph.
+   if(k===1&&p>=3){
+    const t=p-1, e=Math.ceil(p/2), B=removed.map(z=>line[z].filter(v=>!D.has(group[v])));
+    const owner=new Int32Array(n).fill(-1);
+    for(let i=0;i<B.length;i++)for(let v of B[i]){assert(owner[v]===-1);owner[v]=i;}
+    for(let v of old)assert(owner[v]>=0);
+    const spare=old.filter(v=>owner[v]>=t);assert(spare.length>=1+t*(e-1));
+    let concentrated=[];
+    for(let i=0;i<t;i++)concentrated.push({inside:B[i],outside:[spare[0],...spare.slice(1+i*(e-1),1+(i+1)*(e-1))]});
+    const usedPairs=new Set(), oriented=new Map(), undirected=new Map();
+    const addCount=(map,key)=>map.set(key,(map.get(key)||0)+1);
+    const charge=(u,v,z)=>{let pair=Math.min(u,v)*n+Math.max(u,v);assert(!usedPairs.has(pair));usedPairs.add(pair);for(let x of [u,v]){addCount(oriented,x*n+z);addCount(undirected,Math.min(x,z)*n+Math.max(x,z));}};
+    let concentratedPaths=0;
+    for(let {inside,outside} of concentrated){for(let u of outside){let misses=0;for(let v of inside){let z=common[u*n+v];assert(z>=0&&!D.has(group[z]));if(z===u||z===v){misses++;continue;}charge(u,v,z);concentratedPaths++;}assert(misses<=1);}}
+    const maxOf=map=>Math.max(0,...map.values());
+    assert(concentratedPaths>=t*e*(blockSize-1));
+    assert(maxOf(oriented)<=e+t&&maxOf(undirected)<=2*(e+t));
+    // Use a disjoint sample of spread neighborhoods from a fixed deterministic permutation.
+    let perm=old.slice(),seed=1729;for(let i=perm.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let j=seed%(i+1);[perm[i],perm[j]]=[perm[j],perm[i]];}
+    const a=q-Math.floor(p/2);assert(perm.length>=t*a);
+    usedPairs.clear();oriented.clear();undirected.clear();let spreadPaths=0;
+    for(let i=0;i<t;i++){let U=perm.slice(i*a,(i+1)*a),sizes=new Int32Array(B.length);for(let u of U)sizes[owner[u]]++;assert(Math.max(...sizes)<=q/2);let count=0;
+     for(let j=0;j<a;j++)for(let l=j+1;l<a;l++){let u=U[j],v=U[l];if(owner[u]===owner[v])continue;let z=common[u*n+v];assert(z>=0&&!D.has(group[z]));if(z===u||z===v)continue;charge(u,v,z);count++;}
+     assert(16*count>=q*q);spreadPaths+=count;
+    }
+    assert(maxOf(undirected)<=2*q);
+    record.pathCharging={t,e,concentratedPaths,spreadPaths,spreadMaxUndirectedMultiplicity:maxOf(undirected)};
+   }
+
    results.push({...record,blockSize,maxDefectClique:best,maximalCliques:maximal});
   }
   return {p,q,points:n,subplanes:blocks.length,pairchecks,results};
