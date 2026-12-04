@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:09:53Z",
+  "updated_at": "2026-12-04T08:11:34Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -188,27 +188,32 @@
   "pending_verification": [
     {
       "file": "PointDeletionStability.lean",
-      "source_sha256": "9bf6b21a53a3e6037b2bba33833e4cf237ff1f31371b184c8d586dd39f29f7ec",
-      "status": "PENDING_PINNED_HOSTED",
+      "source_sha256": "5ece4eccde4b3f14c6dd067610b7c52293476a9dd00d0adea7a1a66c89415dcc",
+      "status": "CORRECTED_PENDING_PINNED_HOSTED",
       "purpose": "Deletion stability and transfer under a sublinear number of arbitrary outliers; verified statements counted only after Lean accepts.",
-      "previous_attempt": "run 47293558221 blocked before elaboration: numeric module name omitted catalog guillemets. Source unchanged; using exact upstream module identifier on recheck."
+      "previous_attempt": "run 47293558221 blocked before elaboration: numeric module name omitted catalog guillemets. Source unchanged; using exact upstream module identifier on recheck.",
+      "last_diagnostic_fix": "Removed one redundant change tactic; lint stays enabled."
     },
     {
       "file": "TangentRatio.lean",
-      "source_sha256": "c282a904ecdbef40215ca1003bc65a29b06d2480c60473e842adb64807214773",
-      "status": "PENDING_PINNED_HOSTED",
-      "scope": "Local real derivative/factorization obstruction; does not formalize the contact surface, analytic continuation or published incidence theorem."
+      "source_sha256": "d5434a70c060d865c8e8bfa1d04516bf42c59c53bfbbb86649b080539bb88c40",
+      "status": "CORRECTED_PENDING_PINNED_HOSTED",
+      "scope": "Local real derivative/factorization obstruction; does not formalize the contact surface, analytic continuation or published incidence theorem.",
+      "last_diagnostic_fix": "Specialized product derivative to pointwise function form and allowed reducible-instance unfolding; unchanged statements."
     }
   ],
   "latest_hosted_attempt": {
-    "run_id": 47293558221,
-    "head_sha": "c683d311d3641cf99708ae9fbc34826a9117117d",
+    "run_id": 47294107286,
+    "head_sha": "0734c9ec3968468a2b6f7a72378497c195077027",
     "conclusion": "failure",
     "previous_fifteen": "passed",
-    "new_file": "blocked_by_runtime_preflight",
-    "build_error": "Bare numeric module fails before source elaboration; use catalog literal FormalConjectures.ErdosProblems.«104».",
-    "receipt": "receipts/hosted-research-c683d31.json",
-    "archive": "receipts/hosted-research-c683d31.zip"
+    "statement_build_exit": 0,
+    "corrected_files": [
+      "PointDeletionStability.lean",
+      "TangentRatio.lean"
+    ],
+    "receipt": "receipts/hosted-research-0734c9e.json",
+    "archive": "receipts/hosted-research-0734c9e.zip"
   },
   "local_runtime_note": "A shared local direct-Lean check timed out after600s with no output, although the exact DensityPreservingBins source passed two fresh hosted checks. Prefer pinned hosted verification for current integrations; local waits must be bounded."
 }

@@ -181,7 +181,6 @@ theorem unitCircleCount_isLittleO_sq_of_subset (P Q : ℕ → Finset ℝ²)
   apply IsLittleO.of_bound
   intro ε hε
   filter_upwards [hsupport.bound (half_pos hε), houtliers.bound (half_pos hε)] with n hs ho
-  change ‖(Erdos104.unitCircleCount (P n) : ℝ)‖ ≤ ε * ‖(n : ℝ) ^ 2‖
   change ‖(Erdos104.unitCircleCount (Q n) : ℝ)‖ ≤ ε / 2 * ‖(n : ℝ) ^ 2‖ at hs
   change ‖((P n \ Q n).card : ℝ)‖ ≤ ε / 2 * ‖(n : ℝ)‖ at ho
   rw [Real.norm_of_nonneg (Nat.cast_nonneg (Erdos104.unitCircleCount (P n))),

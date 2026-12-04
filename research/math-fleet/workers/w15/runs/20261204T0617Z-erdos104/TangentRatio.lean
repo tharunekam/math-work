@@ -64,8 +64,8 @@ theorem moving_factor_partials {β : ℝ → ℝ} {K : ℝ → ℝ → ℝ} {h b
     (hasDerivAt_id' (β h)).sub_const (β h)
   have hv : HasDerivAt (fun v => β h - β v) (-b) h := hβ.const_sub (β h)
   constructor
-  · simpa only [sub_self, one_mul, zero_mul, add_zero] using hx.mul hKx
-  · simpa only [sub_self, zero_mul, add_zero] using hv.mul hKh
+  · simpa only [sub_self, one_mul, zero_mul, add_zero] using! hx.fun_mul hKx
+  · simpa only [sub_self, zero_mul, add_zero] using! hv.fun_mul hKh
 
 /-- A moving simple factor excludes any coordinatewise local product wherever
 the root has nonzero velocity and its coefficient is nonzero. -/

@@ -1,0 +1,159 @@
+{
+  "kind": "archived_hosted_research_helper",
+  "run_id": 47294107286,
+  "head_sha": "0734c9ec3968468a2b6f7a72378497c195077027",
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47294107286",
+  "overall_conclusion": "failure",
+  "this_helper_passed": false,
+  "official_checker_run": false,
+  "full_target_complete": false,
+  "pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "matches_current_source": true,
+  "helper": {
+    "path": "TangentRatio.lean",
+    "declarations": [
+      "W15TangentRatio.determinant_eq_zero_of_local_product",
+      "W15TangentRatio.partial_product_eq_zero_at_zero",
+      "W15TangentRatio.moving_factor_partials",
+      "W15TangentRatio.moving_simple_factor_no_local_product",
+      "W15TangentRatio.slanted_simple_factor_no_local_product"
+    ],
+    "status": "failed",
+    "source_sha256": "c282a904ecdbef40215ca1003bc65a29b06d2480c60473e842adb64807214773",
+    "source_git_blob_sha1": "96f1c4971dc15d14e7b508717af6bd9067516850",
+    "source_bytes": 5254,
+    "expected_sha256": "c282a904ecdbef40215ca1003bc65a29b06d2480c60473e842adb64807214773",
+    "source_hash_matches": true,
+    "declarations_match_manifest": true,
+    "theorem_inventory_matches": true,
+    "forbidden_source_tokens": [],
+    "exit_code": 1,
+    "timed_out": false,
+    "command": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--stdin",
+        "--json",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "timeout_seconds": 900,
+      "started_at": "2026-12-04T08:09:32.556239+00:00",
+      "stdin_sha256": "bdc076d63ed5caefcee9512988255bc1e44c59deab7746e7438de3782d1eaa9e",
+      "environment": {
+        "ELAN_HOME": "/home/runner/work/_temp/w15-erdos104-research/elan",
+        "LEAN_NUM_THREADS": "1",
+        "XDG_CACHE_HOME": "/home/runner/work/_temp/w15-erdos104-research/cache"
+      },
+      "pid": 6662,
+      "exit_code": 1,
+      "timed_out": false,
+      "completed_at": "2026-12-04T08:09:34.524684+00:00",
+      "elapsed_seconds": 1.9684724159999973,
+      "stdout_sha256": "34717db6c6ab3e7a942e65eed110683a218a291641f393a6e8caffbb3dabd0d1",
+      "stdout_path": "commands/helper-17-TangentRatio/stdout.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_path": "commands/helper-17-TangentRatio/stderr.log"
+    },
+    "audited_input_sha256": "bdc076d63ed5caefcee9512988255bc1e44c59deab7746e7438de3782d1eaa9e",
+    "audit_marker": "W15_RESEARCH_AUDIT_bfd01c6db6a84212abc096b7e2dddc6a",
+    "audit_marker_line": 105,
+    "audit_report_lines": {
+      "W15TangentRatio.determinant_eq_zero_of_local_product": 106,
+      "W15TangentRatio.partial_product_eq_zero_at_zero": 107,
+      "W15TangentRatio.moving_factor_partials": 108,
+      "W15TangentRatio.moving_simple_factor_no_local_product": 109,
+      "W15TangentRatio.slanted_simple_factor_no_local_product": 110
+    },
+    "audit": {
+      "passed": false,
+      "axioms": {
+        "W15TangentRatio.determinant_eq_zero_of_local_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W15TangentRatio.partial_product_eq_zero_at_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W15TangentRatio.moving_factor_partials": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W15TangentRatio.moving_simple_factor_no_local_product": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W15TangentRatio.slanted_simple_factor_no_local_product": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "issues": [
+        "W15TangentRatio.moving_factor_partials: forbidden axioms ['sorryAx']",
+        "W15TangentRatio.moving_simple_factor_no_local_product: forbidden axioms ['sorryAx']",
+        "W15TangentRatio.slanted_simple_factor_no_local_product: forbidden axioms ['sorryAx']",
+        "Lean reported 2 compiler error diagnostic(s)."
+      ],
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Type mismatch: After simplification, term\n  HasDerivAt.mul hx hKx\n has type\n  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup\n    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯\n    ((fun u => u - β h) * fun u => K u h) (K (β h) h) (β h)\nbut is expected to have type\n  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun u => (u - β h) * K u h) (K (β h) h) (β h)",
+          "endPos": {
+            "column": 71,
+            "line": 67
+          },
+          "fileName": "<stdin>",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 4,
+            "line": 67
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Type mismatch: After simplification, term\n  HasDerivAt.mul hv hKh\n has type\n  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup\n    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯\n    ((fun v => β h - β v) * K (β h)) (-b * K (β h) h) h\nbut is expected to have type\n  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun v => (β h - β v) * K (β h) v) (-b * K (β h) h) h",
+          "endPos": {
+            "column": 62,
+            "line": 68
+          },
+          "fileName": "<stdin>",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 4,
+            "line": 68
+          },
+          "severity": "error"
+        }
+      ],
+      "unstructured_stdout": []
+    },
+    "source_unchanged": true
+  },
+  "stdout": "{\"caption\":\"\",\"data\":\"Type mismatch: After simplification, term\\n  HasDerivAt.mul hx hKx\\n has type\\n  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup\\n    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯\\n    ((fun u => u - β h) * fun u => K u h) (K (β h) h) (β h)\\nbut is expected to have type\\n  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule\\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun u => (u - β h) * K u h) (K (β h) h) (β h)\",\"endPos\":{\"column\":71,\"line\":67},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":4,\"line\":67},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"Type mismatch: After simplification, term\\n  HasDerivAt.mul hv hKh\\n has type\\n  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup\\n    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯\\n    ((fun v => β h - β v) * K (β h)) (-b * K (β h) h) h\\nbut is expected to have type\\n  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule\\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun v => (β h - β v) * K (β h) v) (-b * K (β h) h) h\",\"endPos\":{\"column\":62,\"line\":68},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":4,\"line\":68},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.determinant_eq_zero_of_local_product' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":99},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":99},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.partial_product_eq_zero_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":100},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":100},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.moving_factor_partials' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":101},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":101},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.moving_simple_factor_no_local_product' depends on axioms: [propext,\\n sorryAx,\\n Classical.choice,\\n Quot.sound]\",\"endPos\":{\"column\":6,\"line\":102},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":102},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.slanted_simple_factor_no_local_product' depends on axioms: [propext,\\n sorryAx,\\n Classical.choice,\\n Quot.sound]\",\"endPos\":{\"column\":6,\"line\":103},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":103},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"W15_RESEARCH_AUDIT_bfd01c6db6a84212abc096b7e2dddc6a\",\"endPos\":{\"column\":6,\"line\":105},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":105},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.determinant_eq_zero_of_local_product' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":106},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":106},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.partial_product_eq_zero_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":107},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":107},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.moving_factor_partials' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":108},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":108},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.moving_simple_factor_no_local_product' depends on axioms: [propext,\\n sorryAx,\\n Classical.choice,\\n Quot.sound]\",\"endPos\":{\"column\":6,\"line\":109},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":109},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W15TangentRatio.slanted_simple_factor_no_local_product' depends on axioms: [propext,\\n sorryAx,\\n Classical.choice,\\n Quot.sound]\",\"endPos\":{\"column\":6,\"line\":110},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":110},\"severity\":\"information\"}\n",
+  "stderr": "",
+  "archive": "hosted-research-0734c9e.zip"
+}
