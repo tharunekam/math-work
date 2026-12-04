@@ -87,7 +87,9 @@ theorem cyclic_window_strip_lower {G : Type*} [AddCommGroup G] [Fintype G]
       _ = ∑ t : G, if t ∈ B then 1 else 0 := by
         apply Finset.sum_congr rfl
         intro t _
-        rw [hmem]
+        by_cases ht : t ∈ B
+        · simp only [x, if_pos ht, if_pos ((hmem t).mp ht)]
+        · simp only [x, if_neg ht, if_neg (mt (hmem t).mpr ht)]
       _ = B.card :=
         (Finset.card_eq_sum_ite (s := B) (t := Finset.univ) (Finset.subset_univ _)).symm
       _ = S.card := by

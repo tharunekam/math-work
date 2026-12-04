@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Complete exact two-sided subpolynomial Sidon cardinality error; no completed root proof or disproof is claimed.",
-  "updated_at": "2026-12-04T23:15:07.042Z",
+  "updated_at": "2026-12-04T23:21:41.226Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -170,17 +170,17 @@
       "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47443368136/RESEARCH_KERNEL_RECEIPT.json"
     },
     "passed_theorem_count": 78,
-    "pending_theorem_count": 5,
+    "pending_theorem_count": 10,
     "latest_failed_run": {
-      "run": 47442675002,
-      "job": 145424165683,
-      "artifact": 15899140327,
-      "bytes": 886650,
-      "sha": "95d3ee167758147b476ec470fa7ee9f61c17c3c1d68e2f8ed5eba3c4ab96a751",
-      "commit": "14ffc23e89d7599c86bad7d469191b0341e56c9f",
-      "count": 72,
-      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47442675002/ROOT_VERIFIED_RECEIPT.json",
-      "failure": "CyclicBoundary compiled cleanly. The pinned Lean elaborator needed an explicit ambient set type for the finite-field existential. It was supplied in both relevant statements."
+      "run": 47445212051,
+      "job": 145432807009,
+      "artifact": 15899696654,
+      "bytes": 1182129,
+      "sha": "c647a22d2062fb8c8691408a385f8547615bd61e7970ff2f48362c848b62cb04",
+      "commit": "ab4173b4bd845dbe57c86b4bcb6299c9fc5bb51f",
+      "count": 83,
+      "diagnostic": "CyclicWindowSurplus: dependent membership rewrite. Both membership cases now use if_pos or if_neg directly.",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47445212051/ROOT_VERIFIED_RECEIPT.json"
     },
     "prior_successful_run": {
       "scope": "Pinned research compiler and axiom audit; Erdos30.erdos_30 remains open.",
@@ -222,7 +222,8 @@
     },
     "pending_modules": [
       "lower/CyclicWindowSurplus.lean",
-      "lower/PrimePowerSurplus.lean"
+      "lower/PrimePowerSurplus.lean",
+      "lower/BoseRelativeDifference.lean"
     ],
     "intermediate_diagnostics": {
       "run": 47442921438,
@@ -295,6 +296,13 @@
       "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/PrimePowerSurplus.lean",
       "result": "For a prime power b and 1≤a≤b−2, the true maximum at N=(a+1)b−1 is at least a+2. The previous all-prime-power averaging guarantee there was exactly a+1 when a,b are consecutive prime powers.",
       "general": "For a modular Sidon set with b marks in a cyclic group of order M, subtracting two endpoint strips gives b(L+r) ≤ M h(L)+r² whenever r≤L and L+r≤M."
+    },
+    "bose_fourier": {
+      "status": "ORDINARY_PROOF_REPRODUCED",
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-window-gain.md",
+      "claim": "For the genuine Bose ruler of size b>2 in the cyclic group of order M=b²−1, both deviations of a K-window extremum from the mean are at least sqrt(b) sin(pi K/M)/(M sin(pi/M)).",
+      "rerun": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-window-gain-root-rerun.json",
+      "kernel_status": "Five relative-difference declarations submitted to the pinned checker."
     }
   },
   "latest_upper_result": {

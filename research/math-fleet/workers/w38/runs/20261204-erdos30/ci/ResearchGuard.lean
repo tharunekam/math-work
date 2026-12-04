@@ -9,6 +9,7 @@ import MissingDifferenceLocalizer
 import SingerBoundary
 import PrimePowerIntervals
 import PrimePowerSurplus
+import BoseRelativeDifference
 import CyclicWindowSurplus
 import CyclicWindowLower
 import BoseChowlaField
@@ -112,3 +113,8 @@ import CyclicBoundary
 #print axioms W38.PrimePowerIntervals.field_strip_lower
 #print axioms W38.PrimePowerIntervals.prime_power_strip_lower
 #print axioms W38.PrimePowerIntervals.extra_mark_inside_gap
+#print axioms W38.BoseRelativeDifference.baseUnits_injective
+#print axioms W38.BoseRelativeDifference.shifted_sub_ne_base
+#print axioms W38.BoseRelativeDifference.difference_injective_offDiag
+#print axioms W38.BoseRelativeDifference.offDiag_image_eq_compl
+#print axioms W38.BoseRelativeDifference.faithful_character_norm_sq
