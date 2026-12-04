@@ -31,7 +31,7 @@ BATCH_HOLDS = "verification/oma-publication/batch-holds.json"
 DEPENDENCY_RETRIES = "verification/oma-publication/dependency-retries.json"
 STATE_REF = "refs/remotes/oma-publisher"
 RECHECK = {"partially_landed", "earlier_pr", "upstream_inputs_changed", "upstream_target_changed",
-           "overlapping_pr", "worker_handoff_changed", "site_overlap"}
+           "overlapping_pr", "worker_handoff_changed", "site_overlap", "dependency_recovery_hold"}
 SOURCE_PATH = re.compile(r"(?:proofs|reductions|statements)/[A-Za-z0-9_.'-]{1,200}\.lean")
 WORKER = re.compile(r"w(?:0[1-9]|10)")
 GIT_SHA = re.compile(r"[0-9a-f]{40}")
@@ -256,8 +256,8 @@ def site_submissions(state_dir, state, dry_run):
             binding = entry["files"].get(row["path"])
             if not binding:
                 raise Unavailable("the rejected site entry differs from the signed manifest")
-            origins.add((submission, row["path"], binding["gitBlob"]))
             if row["reason"] in {"already_received", "identical_to_an_earlier_receipt"}:
+                origins.add((submission, row["path"], binding["gitBlob"]))
                 historical.add((row["path"], entry["files"][row["path"]]["gitBlob"]))
                 counts["earlier_receipt"] = counts.get("earlier_receipt", 0) + 1
         observations[submission] = counts
@@ -1426,7 +1426,7 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
     source = plan["source_batch"]
     other_batches = {path for batch in state["batches"].values()
                      if not (batch["branch"] == source["branch"] and batch["head"] == source["head"])
-                     and batch.get("status") not in {"retired", "closed", "landed"}
+                     and batch.get("status") not in {"retired", "closed", "landed", "dependency_recovery_hold"}
                      for path in batch["files"]}
     # Passing no tracked batches ensures their open PRs are checked as well.
     occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [])
@@ -1528,9 +1528,14 @@ def publish(args, state_file, state, priority_paths=None):
             state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
         except Unavailable as error:
             state["fork_main"] = {"status": "retry", "error": str(error)}
-    if recover_dependencies(args, main, control, upstream, state_file, state,
-                            dependency_plan, site, site_active):
-        return
+    try:
+        if recover_dependencies(args, main, control, upstream, state_file, state,
+                                dependency_plan, site, site_active):
+            return
+    except (Unavailable, ValueError, KeyError) as error:
+        # A problem in this recovery queue must not stall unrelated handoffs.
+        # consider_batch handles an uncertain POST itself and returns True.
+        state.setdefault("dependency_recovery", {}).update(status="waiting", error=str(error))
     for batch in state["batches"].values():
         batch.setdefault("status", "ready")
     batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
@@ -1556,6 +1561,18 @@ def publish(args, state_file, state, priority_paths=None):
     sent = False
     for batch in batches:
         files = set(batch["files"].items())
+        if files & dependency_history:
+            # A cached ready batch must not bypass the signed recovery lane.
+            # Keep an existing open PR covered; only split a closed/unsent batch.
+            try:
+                pr = existing_pr(batch["branch"])
+                if pr and pr["state"] == "open":
+                    record_status(batch, upstream["files"], pr)
+                else:
+                    batch["status"] = "dependency_recovery_hold"
+            except (Unavailable, ValueError, KeyError) as error:
+                failure(batch, error)
+            continue
         if files <= site_history:
             batch["status"] = "site_tracked"
             if upstream_paths_known(upstream, batch["files"]):
