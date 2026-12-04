@@ -34,8 +34,13 @@ theorem weightedMarkov {F E : ℕ → Prop} {K b : ℝ} {f : ℕ → ℝ} (hK : 
         obtain ⟨hi,hF,hE⟩ := mem_filter.mp hn
         exact hbad n (mem_Icc.mp hi).1 hF hE
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg hsub (fun n _ _ => add_nonneg hK (hf n))
+  have hcard : tally (fun n => F n ∧ E n) N = B.card := by
+    unfold tally
+    apply congrArg Finset.card
+    ext n
+    simp only [B, mem_filter]
   calc
-    _ = ((B.card : ℝ)*b) / N := by unfold freq tally; dsimp [B]; ring
+    _ = ((B.card : ℝ)*b) / N := by unfold freq; rw [hcard]; ring
     _ ≤ (∑ n ∈ U, (K+f n)) / N := div_le_div_of_nonneg_right hsum (Nat.cast_nonneg _)
     _ = _ := by rw [← weightedMean_const, ← weightedMean_add]; rfl
 
@@ -65,6 +70,6 @@ theorem eventually_freq_conditional_tail_bad_le {F E : ℕ → Prop} {m Z : ℕ}
     _ ≤ _ := hres
     _ = _ := by
       have hZr : (Z : ℝ) ≠ 0 := by exact_mod_cast hZ.ne'
-      field_simp [hb.ne', hZr] <;> ring
+      field_simp [hb.ne', hZr]
 
 end A382837Density

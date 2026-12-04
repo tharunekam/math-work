@@ -1,5 +1,6 @@
 import DeficitGoodCells
 import DeficitShellSeparation
+import PositiveProgression
 
 /-! Strict sign density for the original alternating-divisor and Euler-totient inequality. -/
 
@@ -123,5 +124,9 @@ theorem deficit_removesMass (t : ℝ) :
 
 theorem density_exists : DensityExists :=
   densityExists_of_deficit_removal (deficit_removesMass 0)
+
+/-- The natural density conjectured in the OEIS comment is strictly positive. -/
+theorem positive_density_exists : ∃ d : ℝ, 0 < d ∧ Tendsto frequency atTop (𝓝 d) :=
+  positive_density_of_exists density_exists
 
 end A382837Density

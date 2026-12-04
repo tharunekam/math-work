@@ -17,6 +17,9 @@ if hashlib.sha256(prior_bytes).hexdigest() != '0722543fd497d7c738db4b218740b39df
     raise SystemExit('Previously verified dependency manifest changed')
 prior = json.loads(prior_bytes)
 expected_deps = [dict(m, role='checked_median_dependency') for m in prior['modules']]
+positive_target = {'declaration': 'A382837Density.positive_density_exists', 'proposition_lean': '∃ d : ℝ, 0 < d ∧ Filter.Tendsto A382837Density.frequency Filter.atTop (nhds d)'}
+if manifest.get('source_faithful_positive_target') != positive_target:
+    raise SystemExit('Unconditional positive-density target binding mismatch')
 if (manifest.get('kind') != 'complete_density_target_development' or manifest.get('density_target') != target
         or manifest.get('dependency_type_guard') != prior['full_target']
         or manifest.get('verified_dependencies_manifest_sha256') != hashlib.sha256(prior_bytes).hexdigest()
@@ -64,7 +67,7 @@ for declaration in declarations:
     lines.append('#check ' + declaration)
     lines.append('#print axioms ' + declaration)
     audit_lines[declaration] = len(lines)
-lines += ['', 'example : A071324.MedianConjecture := A071324.median', 'example : A382837Density.DensityExists := A382837Density.density_exists']
+lines += ['', 'example : A071324.MedianConjecture := A071324.median', 'example : A382837Density.DensityExists := A382837Density.density_exists', 'example : ∃ d : ℝ, 0 < d ∧ Filter.Tendsto A382837Density.frequency Filter.atTop (nhds d) := A382837Density.positive_density_exists']
 data = ('\n'.join(lines) + '\n').encode()
 (formal / 'DivisorDensityAudit.lean').write_bytes(data)
 (results / 'DivisorDensityAudit.lean').write_bytes(data)
