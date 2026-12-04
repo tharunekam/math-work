@@ -30,10 +30,10 @@ noncomputable def finiteFieldPointsFromResidues (A K : Type*) [CommRing A] [Fiel
     cases huv
     rfl
   · intro f
-    let : Finite (A ⧸ f.ker) := Finite.of_injective f.kerLift f.kerLift_injective
-    let : IsDomain (A ⧸ f.ker) := (Ideal.Quotient.isDomain_iff_prime f.ker).mpr f.ker_isPrime
+    let : Finite (A ⧸ (RingHom.ker f)) := Finite.of_injective f.kerLift f.kerLift_injective
+    let : IsDomain (A ⧸ (RingHom.ker f)) := (Ideal.Quotient.isDomain_iff_prime (RingHom.ker f)).mpr (RingHom.ker_isPrime f)
     let m : MaximalSpectrum A :=
-      ⟨f.ker, Ideal.Quotient.maximal_of_isField f.ker (Finite.isField_of_domain _)⟩
+      ⟨(RingHom.ker f), Ideal.Quotient.maximal_of_isField (RingHom.ker f) (Finite.isField_of_domain _)⟩
     refine ⟨⟨m, f.kerLift⟩, ?_⟩
     exact RingHom.ext fun x => f.kerLift_mk x
 
