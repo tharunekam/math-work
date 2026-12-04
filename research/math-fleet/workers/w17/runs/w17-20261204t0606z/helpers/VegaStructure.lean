@@ -329,29 +329,30 @@ end MathFleetVegaStructure
 
 namespace MathFleetVegaStructure
 
-noncomputable def deficit34 (w : V → ℝ) : Fin 16 → ℝ :=
-![  (25 / 2) * (17 / 50 - degree w (L 0)),
-  (75 / 2) * (17 / 50 - degree w (L 1)),
-  (75 / 2) * (17 / 50 - degree w (L 2)),
-  (75 / 2) * (17 / 50 - degree w (L 3)),
-  (75 / 2) * (17 / 50 - degree w (L 4)),
-  (25 / 2) * (17 / 50 - degree w (L 5)),
-  (75 / 2) * (17 / 50 - degree w (L 6)),
-  (75 / 2) * (17 / 50 - degree w (L 7)),
-  (175 / 2) * (17 / 50 - degree w (R 0)),
-  (175 / 2) * (17 / 50 - degree w (R 1)),
-  (150 / 2) * (17 / 50 - degree w (R 2)),
-  (175 / 2) * (17 / 50 - degree w (R 3)),
-  (175 / 2) * (17 / 50 - degree w (R 4)),
-  (150 / 2) * (17 / 50 - degree w (R 5)),
-  (25 / 2) * (17 / 50 - degree w (R 6)),
-  (25 / 2) * (17 / 50 - degree w (R 7))
-]
+noncomputable def deficit34 (w : V → ℝ) (i : Fin 16) : ℝ :=
+  match i.val with
+  | 0 => (25 / 2) * (17 / 50 - degree w (L 0))
+  | 1 => (75 / 2) * (17 / 50 - degree w (L 1))
+  | 2 => (75 / 2) * (17 / 50 - degree w (L 2))
+  | 3 => (75 / 2) * (17 / 50 - degree w (L 3))
+  | 4 => (75 / 2) * (17 / 50 - degree w (L 4))
+  | 5 => (25 / 2) * (17 / 50 - degree w (L 5))
+  | 6 => (75 / 2) * (17 / 50 - degree w (L 6))
+  | 7 => (75 / 2) * (17 / 50 - degree w (L 7))
+  | 8 => (175 / 2) * (17 / 50 - degree w (R 0))
+  | 9 => (175 / 2) * (17 / 50 - degree w (R 1))
+  | 10 => (150 / 2) * (17 / 50 - degree w (R 2))
+  | 11 => (175 / 2) * (17 / 50 - degree w (R 3))
+  | 12 => (175 / 2) * (17 / 50 - degree w (R 4))
+  | 13 => (150 / 2) * (17 / 50 - degree w (R 5))
+  | 14 => (25 / 2) * (17 / 50 - degree w (R 6))
+  | 15 => (25 / 2) * (17 / 50 - degree w (R 7))
+  | _ => 0
 
 theorem sum_fin16 (f : Fin 16 → ℝ) :
     (∑ i : Fin 16, f i) = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 + f 13 + f 14 + f 15 := by
-  simp only [Fin.sum_univ_succ]
-  norm_num <;> ring
+  have hU : (Finset.univ : Finset (Fin 16)) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15} := by decide
+  norm_num [hU, Fin.ext_iff] <;> ring
 
 theorem deficit34_nonneg (w : V → ℝ)
     (hd : ∀ v : V, degree w v ≤ 17 / 50) :

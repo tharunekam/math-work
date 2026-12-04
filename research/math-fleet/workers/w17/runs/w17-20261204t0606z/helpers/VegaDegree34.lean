@@ -329,29 +329,30 @@ end MathFleetVegaStructure
 
 namespace MathFleetVegaStructure
 
-noncomputable def deficit34 (w : V → ℝ) : Fin 16 → ℝ :=
-![  (25 / 2) * (17 / 50 - degree w (L 0)),
-  (75 / 2) * (17 / 50 - degree w (L 1)),
-  (75 / 2) * (17 / 50 - degree w (L 2)),
-  (75 / 2) * (17 / 50 - degree w (L 3)),
-  (75 / 2) * (17 / 50 - degree w (L 4)),
-  (25 / 2) * (17 / 50 - degree w (L 5)),
-  (75 / 2) * (17 / 50 - degree w (L 6)),
-  (75 / 2) * (17 / 50 - degree w (L 7)),
-  (175 / 2) * (17 / 50 - degree w (R 0)),
-  (175 / 2) * (17 / 50 - degree w (R 1)),
-  (150 / 2) * (17 / 50 - degree w (R 2)),
-  (175 / 2) * (17 / 50 - degree w (R 3)),
-  (175 / 2) * (17 / 50 - degree w (R 4)),
-  (150 / 2) * (17 / 50 - degree w (R 5)),
-  (25 / 2) * (17 / 50 - degree w (R 6)),
-  (25 / 2) * (17 / 50 - degree w (R 7))
-]
+noncomputable def deficit34 (w : V → ℝ) (i : Fin 16) : ℝ :=
+  match i.val with
+  | 0 => (25 / 2) * (17 / 50 - degree w (L 0))
+  | 1 => (75 / 2) * (17 / 50 - degree w (L 1))
+  | 2 => (75 / 2) * (17 / 50 - degree w (L 2))
+  | 3 => (75 / 2) * (17 / 50 - degree w (L 3))
+  | 4 => (75 / 2) * (17 / 50 - degree w (L 4))
+  | 5 => (25 / 2) * (17 / 50 - degree w (L 5))
+  | 6 => (75 / 2) * (17 / 50 - degree w (L 6))
+  | 7 => (75 / 2) * (17 / 50 - degree w (L 7))
+  | 8 => (175 / 2) * (17 / 50 - degree w (R 0))
+  | 9 => (175 / 2) * (17 / 50 - degree w (R 1))
+  | 10 => (150 / 2) * (17 / 50 - degree w (R 2))
+  | 11 => (175 / 2) * (17 / 50 - degree w (R 3))
+  | 12 => (175 / 2) * (17 / 50 - degree w (R 4))
+  | 13 => (150 / 2) * (17 / 50 - degree w (R 5))
+  | 14 => (25 / 2) * (17 / 50 - degree w (R 6))
+  | 15 => (25 / 2) * (17 / 50 - degree w (R 7))
+  | _ => 0
 
 theorem sum_fin16 (f : Fin 16 → ℝ) :
     (∑ i : Fin 16, f i) = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 + f 13 + f 14 + f 15 := by
-  simp only [Fin.sum_univ_succ]
-  norm_num <;> ring
+  have hU : (Finset.univ : Finset (Fin 16)) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15} := by decide
+  norm_num [hU, Fin.ext_iff] <;> ring
 
 theorem deficit34_nonneg (w : V → ℝ)
     (hd : ∀ v : V, degree w v ≤ 17 / 50) :
@@ -562,12 +563,120 @@ namespace MathFleetVegaDegree34
 
 abbrev V := Fin 16
 
-def W8 : V → ℤ := ![63,119,119,119,119,147,119,119,111,123,119,123,123,119,63,147]
-def W9 : V → ℤ := ![147,119,119,119,119,63,119,119,123,111,119,123,123,119,147,63]
-def W10 : V → ℤ := ![126,98,98,98,98,126,98,98,102,102,98,102,102,112,42,126]
-def W11 : V → ℤ := ![63,119,119,119,119,147,119,119,123,123,119,111,123,119,147,63]
-def W12 : V → ℤ := ![147,119,119,119,119,63,119,119,123,123,119,123,111,119,63,147]
-def W13 : V → ℤ := ![126,98,98,98,98,126,98,98,102,102,112,102,102,98,126,42]
+def W8 (j : V) : ℤ :=
+  match j.val with
+  | 0 => 63
+  | 1 => 119
+  | 2 => 119
+  | 3 => 119
+  | 4 => 119
+  | 5 => 147
+  | 6 => 119
+  | 7 => 119
+  | 8 => 111
+  | 9 => 123
+  | 10 => 119
+  | 11 => 123
+  | 12 => 123
+  | 13 => 119
+  | 14 => 63
+  | 15 => 147
+  | _ => 0
+def W9 (j : V) : ℤ :=
+  match j.val with
+  | 0 => 147
+  | 1 => 119
+  | 2 => 119
+  | 3 => 119
+  | 4 => 119
+  | 5 => 63
+  | 6 => 119
+  | 7 => 119
+  | 8 => 123
+  | 9 => 111
+  | 10 => 119
+  | 11 => 123
+  | 12 => 123
+  | 13 => 119
+  | 14 => 147
+  | 15 => 63
+  | _ => 0
+def W10 (j : V) : ℤ :=
+  match j.val with
+  | 0 => 126
+  | 1 => 98
+  | 2 => 98
+  | 3 => 98
+  | 4 => 98
+  | 5 => 126
+  | 6 => 98
+  | 7 => 98
+  | 8 => 102
+  | 9 => 102
+  | 10 => 98
+  | 11 => 102
+  | 12 => 102
+  | 13 => 112
+  | 14 => 42
+  | 15 => 126
+  | _ => 0
+def W11 (j : V) : ℤ :=
+  match j.val with
+  | 0 => 63
+  | 1 => 119
+  | 2 => 119
+  | 3 => 119
+  | 4 => 119
+  | 5 => 147
+  | 6 => 119
+  | 7 => 119
+  | 8 => 123
+  | 9 => 123
+  | 10 => 119
+  | 11 => 111
+  | 12 => 123
+  | 13 => 119
+  | 14 => 147
+  | 15 => 63
+  | _ => 0
+def W12 (j : V) : ℤ :=
+  match j.val with
+  | 0 => 147
+  | 1 => 119
+  | 2 => 119
+  | 3 => 119
+  | 4 => 119
+  | 5 => 63
+  | 6 => 119
+  | 7 => 119
+  | 8 => 123
+  | 9 => 123
+  | 10 => 119
+  | 11 => 123
+  | 12 => 111
+  | 13 => 119
+  | 14 => 63
+  | 15 => 147
+  | _ => 0
+def W13 (j : V) : ℤ :=
+  match j.val with
+  | 0 => 126
+  | 1 => 98
+  | 2 => 98
+  | 3 => 98
+  | 4 => 98
+  | 5 => 126
+  | 6 => 98
+  | 7 => 98
+  | 8 => 102
+  | 9 => 102
+  | 10 => 112
+  | 11 => 102
+  | 12 => 102
+  | 13 => 98
+  | 14 => 126
+  | 15 => 42
+  | _ => 0
 
 def W (i j : V) : ℤ :=
   match i.val with
@@ -610,6 +719,130 @@ noncomputable def weight (p : V → ℝ) (i : V) : ℝ :=
   (∑ j, (W i j : ℝ) * p j) / 1050
 noncomputable def degree0 (p : V → ℝ) : ℝ := 17 / 50 - (2 / 25) * p 0
 noncomputable def degree5 (p : V → ℝ) : ℝ := 17 / 50 - (2 / 25) * p 5
+
+end MathFleetVegaDegree34
+
+namespace MathFleetVegaDegree34
+
+noncomputable def cubic {ι : Type*} [Fintype ι]
+    (c : ι → ι → ι → ℝ) (p : ι → ℝ) : ℝ :=
+  ∑ i, ∑ j, ∑ k, c i j k * p i * p j * p k
+
+noncomputable def symReal {ι : Type*} (c : ι → ι → ι → ℝ) (i j k : ι) : ℝ :=
+  c i j k + c i k j + c j i k + c j k i + c k i j + c k j i
+
+theorem cubic_add {ι : Type*} [Fintype ι]
+    (c d : ι → ι → ι → ℝ) (p : ι → ℝ) :
+    cubic (fun i j k => c i j k + d i j k) p = cubic c p + cubic d p := by
+  simp only [cubic, add_mul, Finset.sum_add_distrib]
+
+theorem cubic_sub {ι : Type*} [Fintype ι]
+    (c d : ι → ι → ι → ℝ) (p : ι → ℝ) :
+    cubic (fun i j k => c i j k - d i j k) p = cubic c p - cubic d p := by
+  simp only [cubic, sub_mul, Finset.sum_sub_distrib]
+
+theorem cubic_swap12 {ι : Type*} [Fintype ι]
+    (c : ι → ι → ι → ℝ) (p : ι → ℝ) :
+    cubic (fun i j k => c j i k) p = cubic c p := by
+  unfold cubic
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+theorem cubic_swap23 {ι : Type*} [Fintype ι]
+    (c : ι → ι → ι → ℝ) (p : ι → ℝ) :
+    cubic (fun i j k => c i k j) p = cubic c p := by
+  unfold cubic
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+theorem cubic_sym {ι : Type*} [Fintype ι]
+    (c : ι → ι → ι → ℝ) (p : ι → ℝ) :
+    cubic (symReal c) p = 6 * cubic c p := by
+  have h12 := cubic_swap12 c p
+  have h23 := cubic_swap23 c p
+  have h231 : cubic (fun i j k => c j k i) p = cubic c p :=
+    (cubic_swap12 (fun i j k => c i k j) p).trans h23
+  have h312 : cubic (fun i j k => c k i j) p = cubic c p :=
+    (cubic_swap23 (fun i j k => c j i k) p).trans h12
+  have h321 : cubic (fun i j k => c k j i) p = cubic c p :=
+    (cubic_swap12 (fun i j k => c k i j) p).trans h312
+  simp only [symReal, cubic_add]
+  rw [h23, h12, h231, h312, h321]
+  ring
+
+theorem cubic_separable {ι : Type*} [Fintype ι]
+    (f g h p : ι → ℝ) :
+    cubic (fun i j k => f i * g j * h k) p =
+      (∑ i, f i * p i) * (∑ j, g j * p j) * (∑ k, h k * p k) := by
+  simp only [cubic, Finset.sum_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+theorem cubic_nonneg {ι : Type*} [Fintype ι]
+    (c : ι → ι → ι → ℝ) (p : ι → ℝ)
+    (hc : ∀ i j k, 0 ≤ c i j k) (hp : ∀ i, 0 ≤ p i) :
+    0 ≤ cubic c p := by
+  unfold cubic
+  apply Finset.sum_nonneg
+  intro i hi
+  apply Finset.sum_nonneg
+  intro j hj
+  apply Finset.sum_nonneg
+  intro k hk
+  exact mul_nonneg (mul_nonneg (mul_nonneg (hc i j k) (hp i)) (hp j)) (hp k)
+
+theorem corrected_cubic_nonneg (p : V → ℝ) (hp : ∀ i, 0 ≤ p i) :
+    0 ≤ cubic (fun i j k => (corrected i j k : ℝ)) p := by
+  have hs : 0 ≤ cubic (fun i j k => (symmetrized i j k : ℝ)) p := by
+    refine cubic_nonneg _ _ ?_ hp
+    intro i j k
+    exact_mod_cast symmetrized_nonneg i j k
+  have heq : (fun i j k => (symmetrized i j k : ℝ)) =
+      symReal (fun i j k => (corrected i j k : ℝ)) := by
+    funext i j k
+    simp only [symmetrized, symReal, Int.cast_add]
+  rw [heq, cubic_sym] at hs
+  linarith
+
+theorem tensor_cubic_nonneg (p : V → ℝ) (hp : ∀ i, 0 ≤ p i) :
+    0 ≤ cubic (fun i j k => (tensor i j k : ℝ)) p := by
+  have hc := corrected_cubic_nonneg p hp
+  have hell : 0 ≤ ∑ i, (ell i : ℝ) * p i := by
+    apply Finset.sum_nonneg
+    intro i hi
+    apply mul_nonneg
+    · exact_mod_cast ell_nonneg i
+    · exact hp i
+  have hs := mul_nonneg (sq_nonneg (∑ i, (diff i : ℝ) * p i)) hell
+  have heq : (fun i j k => (corrected i j k : ℝ)) =
+      fun i j k => (tensor i j k : ℝ) -
+        (diff i : ℝ) * (diff j : ℝ) * (ell k : ℝ) := by
+    funext i j k
+    simp only [corrected, Int.cast_sub, Int.cast_mul]
+  have hdecomp :
+      cubic (fun i j k => (corrected i j k : ℝ)) p =
+      cubic (fun i j k => (tensor i j k : ℝ)) p -
+        (∑ i, (diff i : ℝ) * p i) ^ 2 * (∑ i, (ell i : ℝ) * p i) := by
+    rw [heq, cubic_sub, cubic_separable]
+    ring
+  linarith
 
 end MathFleetVegaDegree34
 
