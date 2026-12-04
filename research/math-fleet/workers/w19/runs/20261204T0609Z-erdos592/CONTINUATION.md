@@ -304,6 +304,10 @@ The independent scheduled research run on December 4 proposed a descending chron
 
 Hosted run 47326307284 rebuilt W19FullPhysicalFamily and W19ReducedRootDichotomy at 90fbdca3f1aa5dd94fda4fe4cbe04c9a4f885459. All 115 commands and both root audits passed; 111 inputs and the complete downloaded receipt are recorded.
 
+## Physical pairs at arbitrary positive height and actual frontier children
+
+For any strictly increasing stage clock and two minimally completed slots whose first stages satisfy the required strict order, `W19StagePairs.pair` now constructs the two physical root reads, their shared chronological weave, its strict clock starting at 0, and its spacing on the original sequence. Both endpoints survive pruning. The height-three frontier update on an actual paired table child is exact, including the cut signal and a lower bound for its quota. The abstract cone induction is proved. Ordering minimum slots by physical arity and separating physical zero-head sibling cones are still required to apply all the conclusions to the same full-order set. The source and audit receipts for each component are included. Hosted run 47327999504 independently rebuilt four earlier roots at 67ad394c, with 108 inputs and 112 commands. The two placeholders in the full catalogue statement remain.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

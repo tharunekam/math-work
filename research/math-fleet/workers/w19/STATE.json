@@ -21,7 +21,7 @@
     "No mechanical CI failure established on queued fleet PRs 177886, 179310, 179759, 189032; mergeability unknown is not a conflict.",
     "Pinned installed runtime: Lean4.33.1; FC9097e2f90e66d2f6244209cb1c07f7120d17ec53; Mathlib0df444a360eaa60ab8c11dca51a86af692955474. Building private output path with shared dependency caches."
   ],
-  "next_action": "Realize the frontier induction in the actual stage cones; establish cross-stage order after each common cut and recursive pruning preserving endpoints. The unaligned inside and transfinite obligations remain.",
+  "next_action": "Order the first stages by actual outer arity. Prove sibling separation at head-zero frontier nodes. Assemble the resulting full-order Builder family before tackling the remaining inside branch.",
   "claim_timestamp": "2026-12-04T06:09:13Z",
   "operations_generation": 3,
   "operations_registration_commit": "422fe069838df91d36f5f9e3ef4ebd7c0d5433f1",
@@ -376,23 +376,37 @@
       "W19OrderedTranscript",
       "W19FrontierWeight",
       "W19RootFrontierWeight",
-      "W19PhysicalLeafMask"
+      "W19PhysicalLeafMask",
+      "W19PhysicalStageChain",
+      "W19StagePairs",
+      "W19OrderedFrontierCones",
+      "W19FrontierCursor",
+      "W19StageFrontierTrace",
+      "W19StageFrontierUpdate",
+      "W19PhysicalPrune",
+      "W19PruneControl",
+      "W19StageLeafPrune"
     ],
     "superseded_drafts": [
       "W19OrdinalCore"
     ]
   },
-  "updated_at": "2026-12-04T11:45:01Z",
+  "updated_at": "2026-12-04T11:51:10Z",
   "last_milestone": {
-    "kind": "scheduled-candidate-initial-ordinal-budget-verified-and-genuine-stage-table-connected-at-arbitrary-physical-height",
+    "kind": "minimum-stage physical pairs and concrete frontier children",
     "verified_modules": [
-      "W19PhysicalStages",
-      "W19OrderedTranscript",
-      "W19FrontierWeight",
-      "W19RootFrontierWeight",
-      "W19PhysicalLeafMask"
+      "W19PhysicalStageChain",
+      "W19StagePairs",
+      "W19OrderedFrontierCones",
+      "W19FrontierCursor",
+      "W19StageFrontierTrace",
+      "W19StageFrontierUpdate",
+      "W19PhysicalLeafMask",
+      "W19PhysicalPrune",
+      "W19PruneControl",
+      "W19StageLeafPrune"
     ],
-    "audited_declarations": 34,
+    "audited_declarations": 45,
     "official_root_check": false,
     "whole_target_solved": false
   },
@@ -1193,6 +1207,20 @@
       "official_root_check": false,
       "whole_target_solved": false,
       "commit": "90fbdca3f1aa5dd94fda4fe4cbe04c9a4f885459"
+    },
+    {
+      "kind": "scheduled-candidate-initial-ordinal-budget-verified-and-genuine-stage-table-connected-at-arbitrary-physical-height",
+      "verified_modules": [
+        "W19PhysicalStages",
+        "W19OrderedTranscript",
+        "W19FrontierWeight",
+        "W19RootFrontierWeight",
+        "W19PhysicalLeafMask"
+      ],
+      "audited_declarations": 34,
+      "official_root_check": false,
+      "whole_target_solved": false,
+      "commit": "67ad394c0f4f8cdccc41e87c50305f0c772269fb"
     }
   ],
   "continuation": "runs/20261204T0609Z-erdos592/CONTINUATION.md",

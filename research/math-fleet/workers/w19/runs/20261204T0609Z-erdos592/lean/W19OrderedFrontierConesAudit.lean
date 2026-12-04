@@ -1,0 +1,6 @@
+import W19OrderedFrontierCones
+#print axioms W19OrderedFrontierCones.inclusion_bound
+#print axioms W19OrderedFrontierCones.separated
+#print axioms W19OrderedFrontierCones.cone_lower
+#print axioms W19OrderedFrontierCones.root_lower
+#print axioms W19OrderedFrontierCones.full_type
