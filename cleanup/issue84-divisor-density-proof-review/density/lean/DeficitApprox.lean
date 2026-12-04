@@ -66,6 +66,10 @@ theorem deficitCutoff_bad_freq_le {Z N : ℕ} (hZ : 0 < Z) (hN : 0 < N) {u : ℝ
   have htail := weightedMean_primeTail_le F Z N hZ hN
   apply (le_div_iff₀ hu).mpr
   change freq E N * u ≤ _
-  linarith only [hmark,htail]
+  calc
+    freq E N * u = u * freq E N := mul_comm _ _
+    _ ≤ 1/(Z : ℝ) + weightedMean F (primeTail Z) N := hmark
+    _ ≤ 1/(Z : ℝ) + 1/(Z : ℝ) := add_le_add le_rfl htail
+    _ = 2/(Z : ℝ) := by ring
 
 end A382837Density
