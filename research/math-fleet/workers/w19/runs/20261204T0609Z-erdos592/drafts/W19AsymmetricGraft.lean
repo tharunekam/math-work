@@ -105,11 +105,17 @@ private theorem flatProfiles :
 theorem flatAsymmetric (P : List Height) (h : Height) :
     W19PrefixGraft.Certified (P.map val++val h::X) (P.map val++3::flatY) := by
   cases h with
-  | one => exact extend P .one .one .three flatA flatB flatC (by decide) (by decide) (by decide)
-      rfl rfl rfl rfl rfl rfl flatOrder
-  | two => exact extend P .two .two .three flatA flatB flatC (by decide) (by decide) (by decide)
-      rfl rfl rfl rfl rfl rfl flatOrder
-  | three => exact extend P .three .three .three flatA flatB flatC (by decide) (by decide) (by decide)
-      rfl rfl rfl rfl rfl rfl flatOrder
+  | one =>
+    exact extend P .one .one .three flatA flatB flatC
+      (L:=X) (R:=flatY) (u:=1) (v:=3) (ks:=flatKeys)
+      (by decide) (by decide) (by decide) rfl rfl rfl rfl rfl rfl flatOrder
+  | two =>
+    exact extend P .two .two .three flatA flatB flatC
+      (L:=X) (R:=flatY) (u:=2) (v:=3) (ks:=flatKeys)
+      (by decide) (by decide) (by decide) rfl rfl rfl rfl rfl rfl flatOrder
+  | three =>
+    exact extend P .three .three .three flatA flatB flatC
+      (L:=X) (R:=flatY) (u:=3) (v:=3) (ks:=flatKeys)
+      (by decide) (by decide) (by decide) rfl rfl rfl rfl rfl rfl flatOrder
 
 end W19AsymmetricGraft
