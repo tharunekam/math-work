@@ -1,0 +1,28 @@
+{
+  "scope": "Real phase strip containment and finite nested phase intervals",
+  "lean_version": "4.33.1",
+  "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/tmp/w48-lean-libraries",
+    "LEAN_PATH": "$(realpath checker/phase-nesting):/tmp/w52-measure-public:$(cat /tmp/fleet-toolchain-root/work/leanpath)"
+  },
+  "steps": [
+    {
+      "source": "PhaseStrips.lean",
+      "source_sha256": "696c499a00225883f1930fa58f7c3f966e7008a55f1cc99ca9e5e285e4884ac9",
+      "command": "checker/lean/bin/lean -j1 -DwarningAsError=true -R w52work -o checker/phase-nesting/PhaseStrips.olean w52work/PhaseStrips.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos120Research.contains_phase_strip' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "source": "PhaseNesting.lean",
+      "source_sha256": "fdc01d33d94c60016a7225b0461af02153fc7b980c4cf8a3e5f6413424963a6f",
+      "command": "checker/lean/bin/lean -j1 -DwarningAsError=true -R w52work -o checker/phase-nesting/PhaseNesting.olean w52work/PhaseNesting.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos120Research.finite_phase_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos120Research.positive_integer_interpolates_phases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}

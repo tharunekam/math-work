@@ -46,7 +46,9 @@ jobs:
           mkdir -p "$module_dir"
           lake env lean -o "$module_dir/120.olean" FormalConjectures/ErdosProblems/120.lean
           srcdir=../evidence/research/math-fleet/workers/w52/erdos120
-          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/PhaseStrips.olean "$srcdir/PhaseStrips.lean"
+          for name in PhaseStrips PhaseNesting SampledPhaseNesting FiniteSlopeTranslations; do
+            lake env lean -DwarningAsError=true -R "$srcdir" -o ".lake/build/lib/lean/$name.olean" "$srcdir/$name.lean"
+          done
           failed=0
           for source in ../evidence/research/math-fleet/workers/w52/erdos120/*.lean; do
             echo "$source"
