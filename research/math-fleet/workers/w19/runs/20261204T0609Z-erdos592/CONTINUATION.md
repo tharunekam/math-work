@@ -484,6 +484,10 @@ At the first limit, `W19MixedFirstInversion.cross` now plays the first out-of-or
 
 Independent GitHub run 47340361833 on 27af28442ca49b4c33158aa99e0c06ceb2548186 passed 248 commands on 244 exact source inputs, including the unconditional seven/six theorem and the universal biclique, common-edge book and shared-seed results. Its retrieved artifact and complete receipt are included.
 
+## Retained neighborhood bases may cover infinitely many rows
+
+`W19MixedInversionBasis.after` and `.ofCover` extend the crossed-frame return. Finitely many B predicates can sit below infinitely many C-indexed neighborhood predicates. Only C endpoints that the live A/C game can force must be covered. In particular one A/C-preserving rectangle suffices. This strictly relaxes the finite-distinct-row requirement. The four-module verification packet includes the positive return, the intermediate crossing and the actual three-pair negative example on all sparse clocks.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
