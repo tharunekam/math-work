@@ -1,0 +1,82 @@
+// Independently enumerate every strictly-below-threshold prefix.
+// Build: c++ -O3 -std=c++17 verify_deadlines.cpp -o verify_deadlines
+// Example: ./verify_deadlines 10 215 512
+#include <algorithm>
+#include <charconv>
+#include <cstdint>
+#include <iostream>
+#include <stdexcept>
+#include <string_view>
+#include <vector>
+
+using Integer = std::uint64_t;
+
+Integer positive_integer(std::string_view text) {
+    Integer value = 0;
+    const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);
+    if (error != std::errc() || end != text.data() + text.size() || value == 0)
+        throw std::invalid_argument("expected a positive integer");
+    return value;
+}
+
+struct Enumerator {
+    std::vector<int> budget, prefix;
+    std::vector<bool> occupied;
+    std::vector<Integer> counts;
+
+    void visit() {
+        const std::size_t depth = prefix.size();
+        ++counts[depth];
+        if (depth == budget.size()) return;
+        const int first = prefix.empty() ? 0 : prefix.back() + 1;
+        const int last = prefix.empty() ? 0 : budget[depth];
+        std::vector<int> fresh;
+        fresh.reserve((depth+1)*(depth+2)/2);
+        for (int value = first; value <= last; ++value) {
+            prefix.push_back(value);
+            fresh.clear();
+            bool collision = false;
+            for (std::size_t j = 0; j <= depth && !collision; ++j) {
+                for (std::size_t i = 0; i <= j; ++i) {
+                    const int sum = prefix[i] + prefix[j] + value;
+                    if (occupied[sum]) {
+                        collision = true;
+                        break;
+                    }
+                    occupied[sum] = true;
+                    fresh.push_back(sum);
+                }
+            }
+            if (!collision) visit();
+            for (int sum : fresh) occupied[sum] = false;
+            prefix.pop_back();
+        }
+    }
+};
+
+int main(int argc, char** argv) {
+    try {
+        if (argc != 4) throw std::invalid_argument("usage: verify_deadlines depth numerator denominator");
+        const auto n = positive_integer(argv[1]);
+        const auto num = positive_integer(argv[2]);
+        const auto den = positive_integer(argv[3]);
+        Enumerator search;
+        for (Integer j = 1; j <= n; ++j) {
+            // Use wide arithmetic and reject budgets outside the native index range.
+            const auto value = (static_cast<__uint128_t>(num) * j * j * j - 1) / den;
+            if (value > 715827881 || j > 100000)
+                throw std::out_of_range("budget or recursion depth exceeds index range");
+            search.budget.push_back(static_cast<int>(value));
+        }
+        search.occupied.resize(3*search.budget.back()+1);
+        search.counts.resize(n+1);
+        search.visit();
+        for (std::size_t i = 0; i < search.counts.size(); ++i)
+            std::cout << (i ? " " : "") << search.counts[i];
+        std::cout << '\n';
+        return 0;
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << '\n';
+        return 2;
+    }
+}
