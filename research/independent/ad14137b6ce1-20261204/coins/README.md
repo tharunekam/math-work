@@ -111,9 +111,28 @@ room at most 2582506491/2684354560 B, approximately 0.962059B. All 42 finite
 stages, their prefix counts, and the inherited inputs were independently
 replayed; see `joins/HEIGHT_SEVEN.md` and its exact receipt and integration
 audit. `lower-tail/` provides further checked arithmetic improvements to
-the lower-height inputs. The remaining main obligation is the finite
-startup at heights eight and above, followed by complete Lean formalization
-and the official root check.
+the lower-height inputs.
+
+The height-eight and height-nine corridors are now also complete as paper
+theorems with exact finite replays and independent integration audits.
+Their maximum rooms are, respectively,
+`265770766303/274877906944 B` (approximately 0.966869B) and
+`8520460270559/8796093022208 B` (approximately 0.968665B).
+See `joins/HEIGHT_EIGHT_NINE_AUDIT.md` and the two hash-bound receipts.
+The newer independently audited joint budget in `algebra/JOINT_BUDGET.md`
+reduces the conditional finite startup to heights through 1,209. The
+remaining main obligation is therefore heights ten through 1,209, followed
+by complete Lean formalization and the official root check.
+
+The scalar-tail programs in `joins/SCALAR_TAILS.md` count exact minimum
+signed costs at 95 rational prices and cover the continuum of possible
+maximizing prices by checked intervals. Their 93 rows are upper bounds,
+not corridor proofs. Both the author's replay and an independent root
+audit checked the arithmetic, including 512-bit histogram counts and
+3,021 detector intervals. The finite-pressure audit independently
+reproduced all 3,600 directed-rounding moments in the three certified
+tables. These are inputs for the remaining finite startup, not proof of
+that startup.
 
 ## New checked finite-mask helper
 
@@ -131,6 +150,24 @@ problem still uses paper arguments and is not a root solution.
 `verifier/GLOBAL_MASKS.md` separates these scopes. The registered declaration
 matches the live brief and a hash-verified older checkout; byte binding at
 the newer canonical commit remains outstanding.
+
+## New checked separated-mask theorem
+
+Lean 4.33.1 accepted
+`IndependentCoins489584.Separated.exists_separated_longer` on
+2026-12-04 at 02:05:57 UTC. Given a signed representation of a positive
+integer below `2^L` by finite sets of dyadic exponents, at most `m` on each
+side, it constructs disjoint masks within the same width and budget in
+which a longer or tied side has no adjacent exponents. The source proves
+the extremal choice, endpoint constraints, and both recoding cases.
+
+The final check exited zero and used only `propext`, `Classical.choice`,
+and `Quot.sound`. The source SHA-256 is
+`38a7dd9befb6d49e5be00d36ec377597bf0592a41682297eb4d1aef9de27e5da`.
+Both Lean modules, accepted compiler logs, and separate core/full receipts
+are in `verifier/separated/`. `verifier/FORMAL_DEPENDENCIES.md` records the
+remaining general Lean bridges. This checked signed-mask result is an
+ingredient of the root proof, not a solution to the original problem.
 
 ## Verification and publication
 
