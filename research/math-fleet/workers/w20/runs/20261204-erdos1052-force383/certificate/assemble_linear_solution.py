@@ -30,6 +30,8 @@ KERNEL_COMPONENTS = KERNEL_PREFIX + [
     C+"LeafSemantics.lean", C+"CertificateLinear.lean", C+"LinearLeafSemantics.lean",
     C+"CompactPlan.lean"]
 DIRECT = [C+"CertificateLinearDirect.lean", C+"LinearDirectSemantics.lean"]
+FUSED_DISPATCH = [M+"oracle-threshold/FactorDispatch-short.lean",
+                  C+"CertificateChildrenFused.lean", C+"CertificateEagerChildren.lean"]
 ROOT_INITIAL = [F+"FiniteExclusions.lean",
                 F+"InitialSupport.lean", F+"CanonicalInitialSupport.lean"]
 
@@ -69,12 +71,25 @@ def add_probe_markers(text, names):
     return text
 
 
-def source_component(name, *, probe):
+def source_component(name, *, probe, fast=False):
     text, rec = common.sanitize(ROOT / name)
     transform = []
     if name == C+"LeafSemantics.lean":
         text = forest_only(text)
         transform.append("Only Witness.refined_forest and Witness.need_lt_refined_terminals.")
+    if fast and name == M+"LeanCompositeOracle.lean":
+        lo = text.index("def properFactor (")
+        hi = text.index("/--", text.index("theorem properFactor_sound",lo))
+        text = "namespace W20CompositeOracle\n\n"+text[lo:hi].rstrip()+"\n\nend W20CompositeOracle\n"
+        transform.append("The verified short dispatcher needs only properFactor and properFactor_sound.")
+    if fast and name in (C+"CertificateChildrenFused.lean", C+"CertificateEagerChildren.lean"):
+        # Take precisely the executable/equality prefix used by Numeric8.
+        stop = ("theorem childrenFused_sound" if "Fused" in name else "theorem eagerChildren_sound")
+        pre=text[:text.index(stop)].rstrip()
+        if pre.endswith("-/"):
+            pre=pre[:pre.rindex("/--")].rstrip()
+        text=pre+"\n\nend FleetCertificate\n"
+        transform.append("Use the independently benchmarked executable/equality prefix; one adapter transports step soundness.")
     if probe:
         markers = CORE_MARKERS.get(Path(name).name, [])
         if markers:
@@ -84,8 +99,55 @@ def source_component(name, *, probe):
                   "selected_sha256":common.sha(text.encode()),"transform":transform}
 
 
-def exact_plan(direct):
+def exact_plan(direct,fast=False):
     text, rec = common.sanitize(ROOT / PLAN)
+    if fast:
+        marker="private def sn0 : State"
+        i=text.index(marker)
+        numeric_body=text[i:]
+        text="""open W20ShortFactorDispatch
+
+namespace FleetCertificate.LinearCompactBudget2048
+
+private theorem certifiedSmallPure : smallPureCheck isComposite = true := by
+  decide +kernel
+
+private def certifiedChildren (s : State) : Option (List State) :=
+  eagerChildrenWith (childrenFused isComposite) s
+
+private theorem certifiedChildren_sound (s : State) (cs : List State)
+    (accepted : certifiedChildren s = some cs) (bad : Counterexample s) :
+    ∃ t ∈ cs, Counterexample t := by
+  have eq : certifiedChildren s = children isComposite s :=
+    (eagerChildrenWith_eq (childrenFused isComposite) s).trans (childrenFused_eq isComposite s)
+  exact children_sound isComposite (@W20ShortFactorDispatch.isComposite_sound)
+    s cs (eq.symm.trans accepted) bad
+
+private def runPlan (code : List ℕ) (s : State) : Bool :=
+  checkPlan (leafOKLinearDirect isComposite) (leafOKLinearDirect isComposite)
+    certifiedChildren code [s]
+
+private theorem rootOfPlan (code : List ℕ) (s : State)
+    (ok : runPlan code s = true) : ¬ Counterexample s :=
+  checkPlan_root_sound Counterexample (leafOKLinearDirect isComposite)
+    (leafOKLinearDirect isComposite) certifiedChildren
+    (leafOKLinearDirect_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) certifiedSmallPure)
+    (leafOKLinearDirect_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) certifiedSmallPure)
+    certifiedChildren_sound code s ok
+
+private theorem rootOfChildren (s : State) (cs : List State)
+    (eq : certifiedChildren s = some cs) (closed : ∀ t ∈ cs, ¬ Counterexample t) :
+    ¬ Counterexample s := by
+  intro bad
+  obtain ⟨t, ht, next⟩ := certifiedChildren_sound s cs eq bad
+  exact closed t ht next
+
+"""+numeric_body
+        return text,{**rec,"selected_bytes":len(text.encode()),"selected_sha256":common.sha(text.encode()),
+                     "unchanged_state_opcode_theorem_body_sha256":common.sha(numeric_body.encode()),
+                     "transform":["Preserve the exact generated Budget2048 state/opcode/composition body.",
+                                  "Use short checked proper-factor dispatch, direct linear cap, eager+fused children.",
+                                  "Transport actual child list via two proved extensional equalities."]}
     old = "(fun _ h => isComposite_sound h)"
     if text.count(old) != 4:
         raise ValueError("Unexpected oracle-adapter count in generated plan")
@@ -182,18 +244,19 @@ end FleetCertificate.LinearIntegration
 
 def assemble(mode):
     probe = mode == "probe"
-    direct = mode == "direct"
-    names = KERNEL_COMPONENTS + (DIRECT if direct or probe else []) + ([] if probe else ROOT_INITIAL)
+    fast = mode == "dispatch-fused"
+    direct = mode in ("direct","dispatch-fused")
+    names = KERNEL_COMPONENTS + (DIRECT if direct or probe else []) + (FUSED_DISPATCH if fast else []) + ([] if probe else ROOT_INITIAL)
     pieces = ["import Mathlib\n\nopen scoped BigOperators\n\n" if probe else exact_header()]
     records = []
     for name in names:
-        text, rec = source_component(name,probe=probe)
+        text, rec = source_component(name,probe=probe,fast=fast)
         pieces.append(section(text))
         records.append(rec)
     if probe:
         pieces.append(research_tail())
     else:
-        plan, rec = exact_plan(direct)
+        plan, rec = exact_plan(direct,fast=fast)
         pieces.append(section(plan))
         records.append(rec)
         ns = "FleetCertificate.LinearCompactBudget2048"
@@ -219,7 +282,7 @@ def assemble(mode):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--mode",choices=["rows","direct","probe"],default="rows")
+    ap.add_argument("--mode",choices=["rows","direct","dispatch-fused","probe"],default="rows")
     ap.add_argument("--output-directory",type=Path)
     a=ap.parse_args()
     source, manifest = assemble(a.mode)
