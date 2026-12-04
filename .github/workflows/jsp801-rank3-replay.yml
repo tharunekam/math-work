@@ -1,0 +1,24 @@
+name: JSP-000801 rank-three triple replay
+on:
+  push:
+    branches: [research/justin-sun/jsp-000801-replay-20261204t1050z]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Replay immutable checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801-replay
+          cd /tmp/jsp801-replay
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin ad5cc11a2bfc161952600dd7d691b75f17c5502e
+          git checkout --detach FETCH_HEAD
+          cd research/justin-sun/jsp-000801/theorem128-rank3-triple
+          g++ --version
+          python3 --version
+          sha256sum *.cpp replay.sh
+          bash replay.sh
