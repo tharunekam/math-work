@@ -7,6 +7,8 @@ import SpatialGramIdentity
 import WindowCorrelation
 import MissingDifferenceLocalizer
 import SingerBoundary
+import BoseChowlaField
+import CyclicBoundary
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -80,3 +82,13 @@ import SingerBoundary
 #print axioms W38.SingerBoundary.closed_period_isSidon
 #print axioms W38.SingerBoundary.adjoin_period_isSidon
 #print axioms W38.SingerBoundary.card_add_one_le_maxSidonSubsetCard
+
+#print axioms W38.SingerBoundary.card_add_one_le_interval_of_cyclic_sidon
+
+#print axioms W38.BoseChowlaField.shifted_product_pairs
+#print axioms W38.BoseChowlaField.shifted_injective
+#print axioms W38.BoseChowlaField.shifted_range_sidon
+#print axioms W38.BoseChowlaField.exists_unit_sidon
+#print axioms W38.BoseChowlaField.field_card_square_lower
+#print axioms W38.BoseChowlaField.primePower_square_lower
+#print axioms W38.BoseChowlaField.prime_square_lower

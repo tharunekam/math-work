@@ -50,7 +50,7 @@ theorem adjoin_period_isSidon {v : ℕ} (A : Finset ℕ)
   apply Set.IsSidon.subset (closed_period_isSidon hA)
   intro x hx
   rcases Finset.mem_insert.mp hx with rfl | hx
-  · exact ⟨le_rfl, ⟨0, hzero, by simp [ZMod.natCast_self]⟩⟩
+  · exact ⟨le_rfl, ⟨0, hzero, by simp⟩⟩
   · exact ⟨(hbound x hx).le, ⟨x, hx, rfl⟩⟩
 
 /-- Translate the augmented ruler to [1,v+1] inside the upstream extremum. -/
