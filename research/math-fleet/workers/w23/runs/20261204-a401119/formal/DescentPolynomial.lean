@@ -10,11 +10,11 @@ namespace MathFleet.W23.A401119
 
 open Polynomial
 
-def binaryFieldPolynomial (n : ℕ) : (ZMod 2)[X] := X ^ (2 ^ n) - X
+noncomputable def binaryFieldPolynomial (n : ℕ) : (ZMod 2)[X] := X ^ (2 ^ n) - X
 
-def binaryDerivativePolynomial (d : ℕ) : (ZMod 2)[X] := (X + 1) ^ d + X ^ d
+noncomputable def binaryDerivativePolynomial (d : ℕ) : (ZMod 2)[X] := (X + 1) ^ d + X ^ d
 
-def binaryDerivativeFixedPolynomial (e d : ℕ) : (ZMod 2)[X] :=
+noncomputable def binaryDerivativeFixedPolynomial (e d : ℕ) : (ZMod 2)[X] :=
   (binaryDerivativePolynomial d) ^ (2 ^ e) - binaryDerivativePolynomial d
 
 theorem full_field_polynomial_dvd_of_vanishing {K : Type*} [Field K] [Fintype K]

@@ -169,19 +169,20 @@ theorem twelve_reduced_unit_cover (d : ℕ) (hd : d < 4095) (hu : d.gcd 4095 = 1
     orbit 12 d ∈ twelvePositiveOrbits ∨
     ∃ r ∈ twelveClassReps, ∃ j < 12, d = (2^j*r)%4095 ∨ (d*r)%4095=2^j := by
   obtain h := twelve_reduction_table ⟨d,hd⟩
+  change twelveReducedIntegerTest d at h
   let c := twelveReductionCode d
   change (if c=0 then _ else _) at h
   split at h
   next => exact (h hu).elim
   next h0 =>
     split at h
-    next h4 => exact Or.inl ⟨c-1, by omega, h⟩
+    next h4 => exact Or.inl ⟨c-1, by change c < 4 at h4; omega, h⟩
     next hc4 =>
       split at h
-      next h8 => exact Or.inr (Or.inl ⟨c-4, by omega, h⟩)
+      next h8 => exact Or.inr (Or.inl ⟨c-4, by change c < 8 at h8; omega, h⟩)
       next hc8 =>
         split at h
-        next h14 => exact Or.inr (Or.inr (Or.inl ⟨c-8, by omega, h⟩))
+        next h14 => exact Or.inr (Or.inr (Or.inl ⟨c-8, by change c < 14 at h14; omega, h⟩))
         next hc14 =>
           split at h
           next h38 => exact Or.inr (Or.inr (Or.inr (Or.inl h)))

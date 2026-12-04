@@ -10,7 +10,7 @@ namespace MathFleet.W23.A401119
 
 open Polynomial
 
-def binarySixFactor : (ZMod 2)[X] := X ^ 6 - (X ^ 5 + 1)
+noncomputable def binarySixFactor : (ZMod 2)[X] := X ^ 6 - (X ^ 5 + 1)
 
 def binarySixDecode (u : ℕ) (i : Fin 6) : ZMod 2 := (u / 2 ^ i.val : ℕ)
 
