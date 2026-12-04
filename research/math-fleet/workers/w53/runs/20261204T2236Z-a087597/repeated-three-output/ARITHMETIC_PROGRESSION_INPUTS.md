@@ -59,3 +59,30 @@ The powers of 100 modulo \(D\) fill the subgroup of units congruent to one modul
 Finally, if a rational function \(R\in\mathbb Q(X)\) takes integral values at infinitely many \(10^r\), divide it as \(R=P+S\) with \(P\in\mathbb Q[X]\) and \(S(X)\to0\) at infinity. The difference \(R(10^r)-P(10^r)\) at those exponents has denominator dividing a fixed integer and tends to zero. It must vanish eventually, forcing \(S=0\). Thus rational-function input templates add no infinite cases.
 
 [Independent long-division and binomial-coefficient checks](check_progression.py) · [Recorded controls](progression-controls.json). The finite digit checks cover every residue orbit for \(q=1,3,9\) at \(E=3,4\), and the exact coefficient identities are replayed through \(J=200\).
+
+## Arbitrary input indices with a long leading run
+
+**Corollary.** For every fixed \(\varepsilon>0\), there are only finitely many solutions with arbitrary ordinary triangular input \(T_n\), prescribed output \(T_{(10^k-1)/3}\), and input length \(L\ge(2+\varepsilon)k\). Thus any infinite sequence of strictly increasing successful \(k\) must have \(L=2k+o(k)\).
+
+Suppose first that \(k\to\infty\) along an infinite set of such solutions. Fix the leading digit \(a\) and the parity \(L=2l+r_0\). Write \(p=l-k\), so \(p\to\infty\) and \(p\ge c l\) for some \(c>0\) and all large solutions. For \(y=2n+1\), the prefix estimate gives
+\[
+ y^2=A10^{2l}+B10^{2k}+O(10^k),\qquad A=8a10^{r_0}/9,\quad B=8(b-a)/99 .
+\]
+Take the positive square root. For each fixed \(N\), expansion at the real place yields
+\[
+ \left|y-\sqrt A\sum_{j=0}^{N-1}{1/2\choose j}(B/A)^j10^{l-2jp}\right|
+ \ll_N 10^{-p}+10^{l-2Np}.
+\]
+The first term bounds the effect of the \(O(10^k)\) error in the square, since its root is of order \(10^l\). Choose \(N\) so that \(2Np\ge l+p\) eventually. The displayed absolute error is exponentially small in \(l\).
+
+Apply the \(p\)-adic Subspace Theorem to the vector consisting of \(y\) and the \(N\) rational \(\{2,5\}\)-units \(10^{l-2jp}\). At infinity replace the \(y\)-coordinate by the displayed approximation error as a linear form. At two and five keep all coordinate forms. The coefficient of \(y\) is one, ensuring local linear independence. Each monomial has product of absolute values one at these three places, and \(|y|_2|y|_5\le1\). The full product of linear forms is therefore \(O_N(10^{-p})\). For the primitive-integer version of the theorem, clear powers of ten from the denominators and divide the coordinate gcd. The gcd is supported at two and five because every monomial is a \(\{2,5\}\)-unit. The resulting common scaling is a rational \(\{2,5\}\)-unit, preserving the full product. The primitive height is at most \(10^{C_Nl}\) for a fixed \(C_N\). Thus the product is smaller than a fixed negative power of height for all large solutions. [Schlickewei's theorem, in Evertse's Theorem 1.1](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf)
+
+On an infinite subsequence there is a fixed nontrivial rational linear relation. A relation involving only monomials would give a nonzero polynomial in \(10^{-2p}\) vanishing for infinitely many distinct \(p\), which is impossible. Thus
+\[
+ y=\sum_{j=0}^{J}c_j10^{l-2jp},\qquad c_j\in\mathbb Q,\quad c_J\ne0 .
+\]
+For large \(p\) the \(J\)-term has strictly smallest valuation at 2 among nonzero terms. Oddness of \(y\) gives \(l-2Jp=-v_2(c_J)=c_0'\) exactly. We have \(J\ge1\) since \(l\to\infty\). Hence \(k=(2J-1)p+c_0'\) and
+\[
+ y=10^{c_0'}\sum_{j=0}^{J}c_j(10^p)^{2(J-j)} .
+\]
+This gives a fixed rational-polynomial input index \(n=(y-1)/2\) on an affine progression for the output exponent, contradicting the theorem above. For bounded \(k\) only finitely many triangular inputs realize each fixed output, by the [fixed-output finiteness result](../formal/FIXED_OUTPUT.md). This proves the corollary.
