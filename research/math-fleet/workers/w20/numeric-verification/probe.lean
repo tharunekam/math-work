@@ -1,4 +1,18 @@
-import Mathlib
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2
+
+/-!
+# The force383 reduction
+
+After the forced primes are removed, a counterexample satisfies one of two
+residual balances. A forest of prime successors bounds each Euler product.
+Composite terminal costs use two prime factors. Pure terminal costs use a finite
+Mersenne list and a convergent tail. A cached additive estimate or a rounded
+product closes each leaf. Each branch checks the complete ordered list of
+candidates admitted by the divisor and abundance bounds.
+
+The reduction `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2` was read at revision
+`f9ea568c5c40573e7a550f4486500563deba3bc2`.
+-/
 
 open scoped BigOperators
 
@@ -94,8 +108,6 @@ open scoped BigOperators
 
 namespace FleetRefinedForest
 
-/-- Removing a distinguished terminal costs at most C, including when the
-    distinguished vertex was not terminal. -/
 theorem weighted_erase_cap (E : Finset ℕ) (z : ℕ) (f : ℕ → ℚ) (C : ℚ)
     (nonneg : ∀ r ∈ E, 0 ≤ f r) (one : 1 ≤ C) (cap : f z ≤ C) :
     (∏ r ∈ E, f r) ≤ C * (∏ r ∈ E.erase z, f r) := by
@@ -311,59 +323,6 @@ theorem charge_antitone {a b : ℕ} (ha : 1 < a) (hab : a ≤ b) :
     (by linarith : 0 < (a : ℚ) - 1)).mpr
   nlinarith
 
-/-- A seed z with 2p dividing z-1 has a negligible charge for large p. -/
-theorem seed_charge_bound {p z : ℕ} (hp : 0 < p) (hz : 2 * p + 1 ≤ z) :
-    charge z ≤ ((p : ℚ) + 1) / p := by
-  have hpq : (0 : ℚ) < p := by exact_mod_cast hp
-  have hzq : 2 * (p : ℚ) + 1 ≤ z := by exact_mod_cast hz
-  dsimp [charge]
-  apply (div_le_div_iff₀ (by linarith : 0 < (z : ℚ) - 1) hpq).mpr
-  nlinarith
-
-/-- If at most k terminals remain beyond a cutoff, their charges admit this
-    conservative upper bound. A separate integer certificate supplies k. -/
-theorem charge_product_le_pow (E : Finset ℕ) (M k : ℕ) (hM : 1 < M)
-    (cut : ∀ r ∈ E, M ≤ r) (card : E.card ≤ k) :
-    (∏ r ∈ E, charge r) ≤ charge M ^ k := by
-  calc
-    (∏ r ∈ E, charge r) ≤ ∏ _r ∈ E, charge M :=
-      Finset.prod_le_prod
-        (fun r hr => charge_nonneg (lt_of_lt_of_le hM (cut r hr)))
-        (fun r hr => charge_antitone hM (cut r hr))
-    _ = charge M ^ E.card := by simp
-    _ ≤ charge M ^ k := pow_le_pow_right₀ (charge_one_le hM) card
-
-/-- Interface for a finite terminal knapsack certificate: bound the small
-    terminals by B and count the remaining terminals. This lemma deliberately
-    leaves the finite certificate and token-count proof as explicit hypotheses. -/
-theorem charge_knapsack_bound (E : Finset ℕ) (M k : ℕ) (B : ℚ)
-    (hM : 1 < M) (large : ∀ r ∈ E, 1 < r)
-    (small : (∏ r ∈ E.filter (fun r => r ≤ M), charge r) ≤ B)
-    (card : (E \ E.filter (fun r => r ≤ M)).card ≤ k) :
-    (∏ r ∈ E, charge r) ≤ B * charge M ^ k := by
-  classical
-  let S := E.filter (fun r => r ≤ M)
-  have sub : S ⊆ E := Finset.filter_subset _ _
-  have cut : ∀ r ∈ E \ S, M ≤ r := by
-    intro r hr
-    obtain ⟨hrE, hrS⟩ := Finset.mem_sdiff.mp hr
-    have notle : ¬ r ≤ M := by
-      intro h
-      exact hrS (Finset.mem_filter.mpr ⟨hrE, h⟩)
-    omega
-  have tail := charge_product_le_pow (E \ S) M k hM cut card
-  have nonneg : 0 ≤ ∏ r ∈ S, charge r :=
-    Finset.prod_nonneg (fun r hr => charge_nonneg (large r (sub hr)))
-  calc
-    (∏ r ∈ E, charge r) =
-        (∏ r ∈ E \ S, charge r) * (∏ r ∈ S, charge r) :=
-      (Finset.prod_sdiff sub).symm
-    _ ≤ charge M ^ k * B :=
-      mul_le_mul tail small nonneg (pow_nonneg (charge_nonneg hM) k)
-    _ = B * charge M ^ k := by ring
-
-/-- Removing z from a terminal product costs at most its single terminal charge,
-    whether or not z was terminal. This avoids counting its factor three twice. -/
 theorem terminal_charge_erase_le (E : Finset ℕ) (z : ℕ)
     (large : ∀ r ∈ E, 1 < r) (hz : 1 < z) :
     (∏ r ∈ E, charge r) ≤ charge z * (∏ r ∈ E.erase z, charge r) := by
@@ -393,49 +352,6 @@ open scoped BigOperators
 
 namespace FleetTerminalTokenCount
 
-/-- An odd prime's total valuation in terminal successors is bounded by its
-    valuation in the fixed odd numerator; powers of two contribute nothing. -/
-theorem odd_prime_budget (E : Finset ℕ) (k D q : ℕ)
-    (hD : D ≠ 0) (hq : q.Prime) (hq2 : q ≠ 2)
-    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
-    (∑ r ∈ E, (r + 1).factorization q) ≤ D.factorization q := by
-  have hprod : (∏ r ∈ E, (r + 1)) ≠ 0 :=
-    Finset.prod_ne_zero_iff.mpr (fun r _ => Nat.succ_ne_zero r)
-  have hpow : (2 : ℕ) ^ k ≠ 0 := by positivity
-  have h := (Nat.factorization_prime_le_iff_dvd hprod (mul_ne_zero hpow hD)).mpr
-    budget q hq
-  rw [Nat.factorization_prod_apply (fun r _ => Nat.succ_ne_zero r),
-    Nat.factorization_mul hpow hD, Finsupp.add_apply,
-    Nat.Prime.factorization_pow Nat.prime_two, Finsupp.single_apply] at h
-  simpa [Ne.symm hq2] using h
-
-/-- A terminal using at least one odd token counts against the total token
-    multiplicity, including multiplicity of three. Pure powers of two must be
-    handled separately and are intentionally excluded by the `uses` hypothesis. -/
-theorem card_le_odd_token_budget (E Q : Finset ℕ) (k D : ℕ)
-    (hD : D ≠ 0)
-    (primes : ∀ q ∈ Q, q.Prime ∧ q ≠ 2)
-    (uses : ∀ r ∈ E, ∃ q ∈ Q, q ∣ r + 1)
-    (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
-    E.card ≤ ∑ q ∈ Q, D.factorization q := by
-  classical
-  have one (r : ℕ) (hr : r ∈ E) :
-      1 ≤ ∑ q ∈ Q, (r + 1).factorization q := by
-    obtain ⟨q, hq, hd⟩ := uses r hr
-    have lower := (primes q hq).1.factorization_pos_of_dvd
-      (Nat.succ_ne_zero r) hd
-    change 0 < (r + 1).factorization q at lower
-    have upper : (r + 1).factorization q ≤ ∑ t ∈ Q, (r + 1).factorization t :=
-      Finset.single_le_sum (fun t _ => Nat.zero_le _) hq
-    exact (Nat.succ_le_of_lt lower).trans upper
-  calc
-    E.card = ∑ _r ∈ E, 1 := by simp
-    _ ≤ ∑ r ∈ E, ∑ q ∈ Q, (r + 1).factorization q := Finset.sum_le_sum one
-    _ = ∑ q ∈ Q, ∑ r ∈ E, (r + 1).factorization q := Finset.sum_comm
-    _ ≤ ∑ q ∈ Q, D.factorization q := Finset.sum_le_sum (fun q hq =>
-      odd_prime_budget E k D q hD (primes q hq).1 (primes q hq).2 budget)
-
-/-- Cancel the seed's factor three and the reserved successor's factor three. -/
 theorem cancel_reserved_nine (E : Finset ℕ) (k D : ℕ)
     (budget : 9 * (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * (9 * D)) :
     (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D := by
@@ -603,21 +519,6 @@ theorem erase_balance (p v a d b r : ℕ) (R : Finset ℕ)
     _ = (2 ^ a * d) * (2 ^ (p - (v + a)) * (b * r) *
         (∏ s ∈ R.erase r, s)) := by ring
 
-/-- A remaining prime does not divide the updated fixed numerator. -/
-theorem erase_regular (R : Finset ℕ) (D d b r : ℕ)
-    (hD : D = d * b) (hr : r ∈ R)
-    (pr : ∀ s ∈ R, s.Prime ∧ ¬ s ∣ D) :
-    ∀ s ∈ R.erase r, s.Prime ∧ ¬ s ∣ b * r := by
-  intro s hs
-  obtain ⟨hsr, hsR⟩ := Finset.mem_erase.mp hs
-  obtain ⟨sp, snD⟩ := pr s hsR
-  refine ⟨sp, ?_⟩
-  intro h
-  rcases sp.dvd_mul.mp h with hb | hrdiv
-  · exact snD (hD.symm ▸ dvd_mul_of_dvd_right hb d)
-  · exact hsr ((Nat.prime_dvd_prime_iff_eq sp (pr r hr).1).mp hrdiv)
-
-/-- The exact rational Euler product supplied by a positive natural balance. -/
 theorem ratio_identity (p v c : ℕ) (R : Finset ℕ)
     (hv : v ≤ p) (pos : ∀ r ∈ R, 0 < r)
     (bal : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
@@ -643,7 +544,6 @@ theorem ratio_identity (p v c : ℕ) (R : Finset ℕ)
       rw [← power]
       field_simp
 
-/-- A fixed rational lower bound, with its full dependence on the exponent. -/
 theorem ratio_lower (K p v c : ℕ) (R : Finset ℕ)
     (hp : K < p) (hv : v ≤ p) (hc : 0 < c)
     (pos : ∀ r ∈ R, 0 < r)
@@ -697,7 +597,6 @@ theorem oddCost_gt_one (r : ℕ) (nonpure : ¬ ∃ e : ℕ, r + 1 = 2 ^ e) :
   have ne : oddCost r ≠ 1 := fun h => nonpure ((oddCost_eq_one_iff r).mp h)
   omega
 
-/-- Successors with the same odd part are separated by a factor of at least two. -/
 theorem dyadic_spacing (r0 r a b d : ℕ) (lt : r0 < r)
     (form0 : r0 + 1 = 2 ^ a * d) (form : r + 1 = 2 ^ b * d) :
     2 * r0 + 1 ≤ r := by
@@ -716,28 +615,7 @@ theorem dyadic_spacing (r0 r a b d : ℕ) (lt : r0 < r)
       _ = r + 1 := form.symm
   omega
 
-theorem same_cost_spacing (r0 r : ℕ) (lt : r0 < r)
-    (same : oddCost r = oddCost r0) : 2 * r0 + 1 ≤ r := by
-  apply dyadic_spacing r0 r ((r0 + 1).factorization 2)
-    ((r + 1).factorization 2) (oddCost r0) lt
-  · exact (Nat.ordProj_mul_ordCompl_eq_self (r0 + 1) 2).symm
-  · have eq := (Nat.ordProj_mul_ordCompl_eq_self (r + 1) 2).symm
-    change r + 1 = 2 ^ (r + 1).factorization 2 * oddCost r at eq
-    simpa only [same] using eq
 
-/-- The generic charge of every later prime of a fixed odd cost is already
-    bounded by the first prime's Euler factor, and hence by its refined charge. -/
-theorem later_same_cost_charge_le (r0 r : ℕ) (hr0 : 1 < r0) (lt : r0 < r)
-    (same : oddCost r = oddCost r0) :
-    ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤ ((r0 : ℚ) + 1) / r0 := by
-  have gap : 2 * (r0 : ℚ) + 1 ≤ r := by exact_mod_cast same_cost_spacing r0 r lt same
-  have rr0 : (1 : ℚ) < r0 := by exact_mod_cast hr0
-  apply (div_le_div_iff₀ (by linarith : 0 < (r : ℚ) - 1)
-    (by linarith : 0 < (r0 : ℚ))).mpr
-  nlinarith
-
-/-- Prime-free conversion of the successor divisibility budget to an odd-cost
-    product budget, suitable for the scalar knapsack certificate. -/
 theorem odd_cost_product_dvd (E : Finset ℕ) (k D : ℕ)
     (budget : (∏ r ∈ E, (r + 1)) ∣ 2 ^ k * D) :
     (∏ r ∈ E, oddCost r) ∣ D := by
@@ -777,7 +655,6 @@ theorem prime_product_pos (ps : List ℕ) :
     have rest := ih (fun q hq => primes q (by simp [hq]))
     exact Nat.mul_pos hp rest
 
-/-- Every nontrivial cost contributes at least one prime factor, with multiplicity. -/
 theorem card_le_primeFactors_product (E : Finset ℕ) (cost : ℕ → ℕ) :
     (∀ r ∈ E, 1 < cost r) →
       E.card ≤ (∏ r ∈ E, cost r).primeFactorsList.length := by
@@ -803,8 +680,6 @@ theorem card_le_primeFactors_product (E : Finset ℕ) (cost : ℕ → ℕ) :
       omega
     simpa [ha] using total
 
-/-- A prime-token list gives the tail cardinality bound without evaluating the
-    factorization of its possibly enormous product. Repeated tokens are allowed. -/
 theorem card_le_prime_token_count (E : Finset ℕ) (cost : ℕ → ℕ) (ps : List ℕ)
     (primes : ∀ p ∈ ps, p.Prime) (big : ∀ r ∈ E, 1 < cost r)
     (budget : (∏ r ∈ E, cost r) ∣ ps.prod) : E.card ≤ ps.length := by
@@ -825,44 +700,7 @@ section
 
 namespace FleetDivisorEnumeration
 
-/-- All subproducts, with repeated prime tokens permitted in the input. -/
-def subproducts : List ℕ → Finset ℕ
-  | [] => {1}
-  | p :: ps => subproducts ps ∪ (subproducts ps).image (fun d => p * d)
 
-theorem mem_subproducts_dvd (ps : List ℕ) {d : ℕ}
-    (hd : d ∈ subproducts ps) : d ∣ ps.prod := by
-  induction ps generalizing d with
-  | nil => simpa [subproducts] using hd
-  | cons p ps ih =>
-    simp only [subproducts, Finset.mem_union] at hd
-    rcases hd with hd | hd
-    · exact dvd_mul_of_dvd_right (ih hd) p
-    · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hd
-      exact Nat.mul_dvd_mul_left p (ih ha)
-
-/-- Primality of the tokens makes the finite subproduct list complete. -/
-theorem dvd_mem_subproducts (ps : List ℕ)
-    (primes : ∀ p ∈ ps, p.Prime) {d : ℕ} (hd : d ∣ ps.prod) :
-    d ∈ subproducts ps := by
-  induction ps generalizing d with
-  | nil =>
-    have hd1 : d = 1 := Nat.dvd_one.mp hd
-    simp [subproducts, hd1]
-  | cons p ps ih =>
-    have pp := primes p (by simp)
-    have rest : ∀ q ∈ ps, q.Prime := fun q hq => primes q (by simp [hq])
-    change d ∣ p * ps.prod at hd
-    by_cases hpd : p ∣ d
-    · obtain ⟨a, rfl⟩ := hpd
-      have ha : a ∣ ps.prod := Nat.dvd_of_mul_dvd_mul_left pp.pos hd
-      apply Finset.mem_union_right
-      exact Finset.mem_image.mpr ⟨a, ih rest ha, rfl⟩
-    · have co : d.Coprime p := (pp.coprime_iff_not_dvd.mpr hpd).symm
-      have smaller : d ∣ ps.prod := co.dvd_of_dvd_mul_left hd
-      exact Finset.mem_union_left _ (ih rest smaller)
-
-/-- Binary extraction independent of a particular factorization API. -/
 theorem exists_two_pow_mul_odd (n : ℕ) :
     0 < n → ∃ a d : ℕ, 0 < d ∧ Odd d ∧ n = 2 ^ a * d := by
   induction n using Nat.strong_induction_on with
@@ -879,20 +717,11 @@ theorem exists_two_pow_mul_odd (n : ℕ) :
     · refine ⟨0, n, hn, ?_, by simp⟩
       exact Nat.odd_iff.mpr (by omega)
 
-/-- The odd component of a divisor of a binary multiple divides the budget. -/
 theorem odd_component_dvd {a d k D n : ℕ}
     (odd : Odd d) (form : n = 2 ^ a * d) (budget : n ∣ 2 ^ k * D) : d ∣ D := by
   have dn : d ∣ n := by rw [form]; exact dvd_mul_left d (2 ^ a)
   have total : d ∣ 2 ^ k * D := dn.trans budget
   exact ((Nat.coprime_two_right.mpr odd).pow_right k).dvd_of_dvd_mul_left total
-
-/-- A power bound makes the exponent enumeration complete. -/
-theorem exponent_lt_of_bound {a d n A : ℕ} (hd : 0 < d)
-    (form : n = 2 ^ a * d) (bound : n < 2 ^ A) : a < A := by
-  have power : 2 ^ a ≤ n := by
-    rw [form]
-    exact Nat.le_mul_of_pos_right _ hd
-  exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp (power.trans_lt bound)
 
 end FleetDivisorEnumeration
 
@@ -902,13 +731,6 @@ section
 
 namespace FleetSuccessorCertificates
 
-/-- A proper divisor is a kernel-checkable certificate of compositeness. -/
-theorem not_prime_of_factor {n d : ℕ} (hd : 1 < d) (hdn : d < n)
-    (div : d ∣ n) : ¬ n.Prime := by
-  intro prime
-  rcases (Nat.dvd_prime prime).mp div with one | self <;> omega
-
-/-- Finite composite exclusions certify a lower bound for every prime parent. -/
 theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
     (_K2 : 2 ≤ K)
     (excluded : ∀ k : ℕ, 2 ≤ k → k < K → Even k → ¬ (k * r - 1).Prime) :
@@ -1171,8 +993,6 @@ theorem rounding_step (S : ℕ) (up : ℕ → ℕ) (positive : 0 < S)
       div_le_div_of_nonneg_right rounded (by positivity)
     _ = (up (b * c) : ℚ) / S := by field_simp
 
-/-- A fold which rounds every multiplication upward dominates the exact rational
-    product, with an arbitrary initial accumulator. -/
 theorem rounded_fold_ratio_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
     (cover : ∀ n : ℕ, n ≤ up n * S) :
     ∀ (xs : List ℕ) (b : ℕ),
@@ -1203,8 +1023,6 @@ theorem rounded_product_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
   have hs : (S : ℚ) ≠ 0 := by exact_mod_cast positive.ne'
   simpa [hs] using rounded_fold_ratio_bound S up C positive cover xs S
 
-/-- Extra listed candidates can safely be charged whenever their factors are at
-    least one. This finite-set step is independent of the list fold encoding. -/
 theorem subset_product_le (A B : Finset ℕ) (S : ℕ) (C : ℕ → ℕ)
     (sub : A ⊆ B) (one : ∀ x ∈ B, (1 : ℚ) ≤ (C x : ℚ) / S) :
     (∏ x ∈ A, (C x : ℚ) / S) ≤ ∏ x ∈ B, (C x : ℚ) / S := by
@@ -1251,8 +1069,6 @@ theorem primeWeight_mul (weight : ℕ → ℚ) {a b : ℕ}
     _ = (a.primeFactorsList.map weight).prod * (b.primeFactorsList.map weight).prod := by
       rw [List.map_append, List.prod_append]
 
-/-- An explicit prime-token representation may replace factorization in every
-    executable certificate. Repetitions in `ps` are allowed. -/
 theorem primeWeight_eq_of_prime_tokens (weight : ℕ → ℚ) (ps : List ℕ) (n : ℕ)
     (product : ps.prod = n) (primes : ∀ q ∈ ps, q.Prime) :
     primeWeight weight n = (ps.map weight).prod := by
@@ -1264,10 +1080,10 @@ theorem primeWeight_mono_of_dvd (weight : ℕ → ℚ) (one : ∀ q, 1 ≤ weigh
   obtain ⟨c, rfl⟩ := divides
   have az : a ≠ 0 := by
     intro zero
-    simpa [zero] using positive
+    simp [zero] at positive
   have cz : c ≠ 0 := by
     intro zero
-    simpa [zero] using positive
+    simp [zero] at positive
   rw [primeWeight_mul weight az cz]
   have nonnegative : 0 ≤ primeWeight weight a :=
     le_trans (by norm_num) (primeWeight_one_le weight one a)
@@ -1325,8 +1141,6 @@ theorem list_sum_nonneg {α : Type*} (x : α → ℚ) (nonnegative : ∀ q, 0 �
     simp only [List.map_cons, List.sum_cons]
     exact add_nonneg (nonnegative q) ih
 
-/-- Additive coverage is a sufficient, inexpensive check for a multiplicative
-    token price. The omitted cross terms are all nonnegative. -/
 theorem one_add_sum_le_prod {α : Type*} (x : α → ℚ) (nonnegative : ∀ q, 0 ≤ x q)
     (xs : List α) :
     1 + (xs.map x).sum ≤ (xs.map (fun q => 1 + x q)).prod := by
@@ -1368,8 +1182,6 @@ def State.needNum (s : State) : ℕ :=
 def State.needDen (s : State) : ℕ :=
   2 ^ s.exponent * (huge + 1) ^ 2
 
-/-- A small extraction lemma keeps the soundness theorem independent of
-    implementation-specific simplification rules for Boolean list folds. -/
 theorem all_true_of_mem {α : Type*} (f : α → Bool) (xs : List α)
     (h : xs.all f = true) {x : α} (hx : x ∈ xs) : f x = true := by
   induction xs with
@@ -1380,44 +1192,6 @@ theorem all_true_of_mem {α : Type*} (f : α → Bool) (xs : List α)
     · exact h.1
     · exact ih h.2 hx
 
-/-- A failed local check or exhausted depth returns false. A successful leaf
-    closes the state; otherwise every listed successor must close. -/
-def close (leafOK : State → Bool) (children : State → Option (List State)) :
-    ℕ → State → Bool
-  | 0, _ => false
-  | fuel + 1, s =>
-      if leafOK s then true
-      else match children s with
-        | none => false
-        | some cs => cs.all (close leafOK children fuel)
-
-/-- The finite evaluator cannot certify a counterexample once the two local
-    mathematical interfaces have been proved. This theorem does not assume
-    that those interfaces hold for any particular numerical implementation. -/
-theorem close_sound
-    (Bad : State → Prop)
-    (leafOK : State → Bool) (children : State → Option (List State))
-    (leaf_sound : ∀ s, leafOK s = true → ¬ Bad s)
-    (step_sound : ∀ s cs, children s = some cs → Bad s →
-      ∃ t ∈ cs, Bad t) :
-    ∀ fuel s, close leafOK children fuel s = true → ¬ Bad s := by
-  intro fuel
-  induction fuel with
-  | zero =>
-    intro s h
-    simp [close] at h
-  | succ fuel ih =>
-    intro s h bad
-    by_cases leaf : leafOK s = true
-    · exact leaf_sound s leaf bad
-    · cases next : children s with
-      | none => simp [close, leaf, next] at h
-      | some cs =>
-        have accepted : cs.all (close leafOK children fuel) = true := by
-          simpa [close, leaf, next] using h
-        obtain ⟨t, ht, counterexample⟩ := step_sound s cs next bad
-        exact ih t (all_true_of_mem _ _ accepted ht) counterexample
-
 end FleetCertificate
 
 end
@@ -1426,8 +1200,6 @@ section
 
 namespace FleetCertificate
 
-/-- A bounded search stops at the first index it cannot rule out. Exhausting
-    fuel also stops conservatively. -/
 def scan (excluded : ℕ → Bool) : ℕ → ℕ → ℕ
   | 0, start => start
   | fuel + 1, start =>
@@ -1495,7 +1267,6 @@ theorem composite_false_of_prime (composite : ℕ → Bool)
   | false => rfl
   | true => exact False.elim (sound r h prime)
 
-/-- An actual prime dyadic candidate is never skipped by the floor scan. -/
 theorem dyadicIndex_le (composite : ℕ → Bool)
     (sound : ∀ n, composite n = true → ¬ n.Prime) (d N a : ℕ)
     (positive : 1 ≤ a) (large : N ≤ d * 2 ^ a - 1)
@@ -1526,8 +1297,6 @@ theorem parentIndex_excludes (composite : ℕ → Bool)
   simp only [Bool.and_eq_true] at excluded
   exact sound _ excluded.2
 
-/-- All subproducts of the prime-token list. Repetitions are removed only
-    after enumeration; no factorization of the potentially huge budget occurs. -/
 def divisorList : List ℕ → List ℕ
   | [] => [1]
   | p :: ps => divisorList ps ++ (divisorList ps).map (fun d => p * d)
@@ -1551,8 +1320,6 @@ theorem divisorList_complete (ps : List ℕ)
       have smaller : d ∣ ps.prod := co.dvd_of_dvd_mul_left hd
       exact List.mem_append.mpr (Or.inl (ih rest smaller))
 
-/-- A proposed residual token list. Its product and membership properties are
-    checked before any recursive branch can be accepted. -/
 def removeCost : ℕ → List ℕ → List ℕ
   | _, [] => []
   | d, p :: ps =>
@@ -1575,8 +1342,6 @@ def cutoff (s : State) : ℕ :=
   ((2 * s.tokens.length + 4) * s.needDen) / (s.needNum - s.needDen) +
     2 * s.tokens.length + 4
 
-/-- Enumerate only dyadic candidates in the numerical interval. In particular
-    a divisor already larger than the cutoff stops immediately. -/
 def choiceRange (d N U : ℕ) : ℕ → ℕ → List Choice
   | 0, _ => []
   | fuel + 1, a =>
@@ -1707,15 +1472,6 @@ theorem ceilDiv_cover (a b : ℕ) (hb : 0 < b) : a ≤ ceilDiv a b * b := by
   unfold ceilDiv
   omega
 
-def lookup : ℕ → List (ℕ × ℕ) → ℕ
-  | _, [] => 0
-  | k, (a, b) :: rest => if k = a then b else lookup k rest
-
-/-- Retain subproduct enumeration order. The historical API name is kept;
-    potentialChecks validates every divisor transition independently. No
-    well-founded sort is used during kernel reduction. -/
-def sortedDivisors (s : State) : List ℕ :=
-  (divisorList s.tokens).eraseDups
 
 def chargeNum (composite : ℕ → Bool) (r : ℕ) : ℕ :=
   (r + 1) * (parentFloor composite r + 1)
@@ -1730,55 +1486,10 @@ def chargeCheck (composite : ℕ → Bool) (r C : ℕ) : Bool :=
   decide (1 < r ∧ 0 < chargeDen composite r ∧
     scale * chargeNum composite r ≤ C * chargeDen composite r)
 
-def makePrices (composite : ℕ → Bool) (s : State) (ds : List ℕ) : List (ℕ × ℕ) :=
-  ds.map (fun d => (d, if 1 < d then roundedCharge composite (dyadicFloor composite d s.lower)
-    else scale))
 
-def priceChecks (composite : ℕ → Bool) (s : State) (ds : List ℕ)
-    (C : ℕ → ℕ) : Bool :=
-  ds.all (fun d => if 1 < d then chargeCheck composite (dyadicFloor composite d s.lower) (C d)
-    else true)
 
-def nextPotential (ds : List ℕ) (C : ℕ → ℕ) (prior : List (ℕ × ℕ)) (e : ℕ) : ℕ :=
-  ds.foldl (fun B d => if 1 < d ∧ d ∣ e then
-    max B (ceilDiv (C d * lookup (e / d) prior) scale) else B) scale
 
-/-- The generation routine is deliberately separate from validation. A bug
-    in sorting or generation cannot bypass the checked inequalities below. -/
-def makePotentials (ds : List ℕ) (C : ℕ → ℕ) : List (ℕ × ℕ) :=
-  ds.foldl (fun prior e => (e, nextPotential ds C prior e) :: prior) []
 
-def potentialChecks (ds : List ℕ) (C B : ℕ → ℕ) : Bool :=
-  ds.all (fun e => decide (scale ≤ B e) &&
-    ds.all (fun d => decide (1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e)))
-
-/-- Every scalar divisor transition required by DivisorKnapsack follows from
-    the finite Boolean table, once divisor enumeration is known complete. -/
-theorem potentialChecks_sound (D : ℕ) (ds : List ℕ) (C B : ℕ → ℕ)
-    (complete : ∀ e : ℕ, e ∣ D → e ∈ ds)
-    (h : potentialChecks ds C B = true) :
-    (∀ e : ℕ, e ∣ D → scale ≤ B e) ∧
-    (∀ e : ℕ, e ∣ D → ∀ d : ℕ, 1 < d → d ∣ e →
-      C d * B (e / d) ≤ scale * B e) := by
-  constructor
-  · intro e he
-    have row := all_true_of_mem _ _ h (complete e he)
-    simp only [Bool.and_eq_true] at row
-    exact of_decide_eq_true row.1
-  · intro e he d hd de
-    have row := all_true_of_mem _ _ h (complete e he)
-    simp only [Bool.and_eq_true] at row
-    have entry := all_true_of_mem _ _ row.2 (complete d (de.trans he))
-    have implication : 1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e :=
-      of_decide_eq_true entry
-    exact implication ⟨hd, de⟩
-
-theorem priceChecks_sound (composite : ℕ → Bool) (s : State) (ds : List ℕ)
-    (C : ℕ → ℕ) (h : priceChecks composite s ds C = true)
-    (d : ℕ) (hd : d ∈ ds) (nontrivial : 1 < d) :
-    chargeCheck composite (dyadicFloor composite d s.lower) (C d) = true := by
-  have row := all_true_of_mem _ _ h hd
-  simpa [nontrivial] using row
 
 def smallPureExponents : List ℕ := [2, 3, 5, 7, 13, 17, 19, 31]
 
@@ -1819,27 +1530,8 @@ structure BoundsPacket where
   combined : ℕ
   deriving Repr
 
-def makeBounds (composite : ℕ → Bool) (s : State) : BoundsPacket :=
-  let ds := sortedDivisors s
-  let prices := makePrices composite s ds
-  let potentials := makePotentials ds (fun d => lookup d prices)
-  let pure := roundedPure composite s.lower
-  { divisors := ds
-    prices := prices
-    potentials := potentials
-    pure := pure
-    combined := ceilDiv (lookup s.budget potentials * pure) scale }
 
-def leafOK (composite : ℕ → Bool) (s : State) : Bool :=
-  let p := makeBounds composite s
-  smallPureCheck composite &&
-    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
-    potentialChecks p.divisors (fun d => lookup d p.prices) (fun e => lookup e p.potentials) &&
-    purePriceChecks composite s.lower &&
-    decide (p.combined * s.needDen < scale * s.needNum)
 
-def search (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
-  close (leafOK composite) (children composite) fuel s
 
 def no383Initial : State := ⟨[3, 3, 3, 3, 31, 47, 127], 27, 414⟩
 def with281Initial : State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
@@ -2125,8 +1817,6 @@ theorem State.needDen_positive (s : State) : 0 < s.needDen := by
   dsimp [State.needDen]
   positivity
 
-/-- The floor in the finite search cutoff is used only through exact integer
-    division. Every larger minimum has a coarse product bound below need. -/
 theorem State.beyond_cutoff (s : State) (r : ℕ)
     (need : s.needDen < s.needNum) (large : cutoff s < r) :
     2 * s.tokens.length + 3 < r ∧
@@ -2177,8 +1867,6 @@ theorem Witness.minimum_le_cutoff {s : State} (w : Witness s) (r : ℕ)
   have lower := w.need_lt_coarse_terminals
   exact (not_lt_of_ge (terminal.trans beyond.2)) lower
 
-/-- The abundance test for an actual selected prime uses only the old state,
-    before any proposed residual token list has been validated. -/
 theorem Witness.choice_abundance {s : State} (w : Witness s) (r a d : ℕ)
     (member : r ∈ w.support) (dpos : 0 < d) (form : r + 1 = 2 ^ a * d) :
     2 ^ (s.exponent + a) * d < 9 * s.budget * r := by
@@ -2358,9 +2046,6 @@ theorem refinedCharge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
 theorem refinedCharge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     0 ≤ refinedCharge composite r := zero_le_one.trans (refinedCharge_one_le composite r hr)
 
-theorem charge_le_generic (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
-    charge composite r ≤ ((r : ℚ) + 1) / ((r : ℚ) - 1) :=
-  refinedCharge_le_coarse composite r hr
 
 theorem charge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     1 ≤ charge composite r := refinedCharge_one_le composite r hr
@@ -2368,7 +2053,6 @@ theorem charge_one_le (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
 theorem charge_nonneg (composite : ℕ → Bool) (r : ℕ) (hr : 1 < r) :
     0 ≤ charge composite r := refinedCharge_nonneg composite r hr
 
-/-- The finite arithmetic check is a direct cross-multiplication certificate. -/
 theorem chargeCheck_bound {composite : ℕ → Bool} {r C : ℕ}
     (h : chargeCheck composite r C = true) :
     refinedCharge composite r ≤ (C : ℚ) / scale := by
@@ -2715,8 +2399,6 @@ def linearIncrement (composite : ℕ → Bool) (N m q : ℕ) : ℕ :=
   max (roundedCharge composite (dyadicFloor composite q N) - scale)
     (ceilDiv scale (linearLower N m q - 1))
 
-/-- Only the independently checked inequalities, not the proposal formula or
-    minimum implementation, are used in the mathematical argument. -/
 def linearChecks (composite : ℕ → Bool) (s : State) (m : ℕ) (W : ℕ → ℕ) : Bool :=
   s.tokens.all (fun q => decide (m ≤ q) &&
     chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) &&
@@ -2733,22 +2415,10 @@ theorem linearChecks_sound (composite : ℕ → Bool) (s : State) (m : ℕ) (W :
     simpa only [Bool.and_eq_true, and_assoc] using entry
   exact ⟨of_decide_eq_true row.1, row.2.1, of_decide_eq_true row.2.2⟩
 
-def linearWeights (composite : ℕ → Bool) (s : State) (m : ℕ) : List (ℕ × ℕ) :=
-  s.tokens.map (fun q => (q, linearIncrement composite s.lower m q))
 
 def linearRounded (ps : List ℕ) (W : ℕ → ℕ) : ℕ :=
   ps.foldl (fun B q => ceilDiv (B * (scale + W q)) scale) scale
 
-def leafOKLinear (composite : ℕ → Bool) (s : State) : Bool :=
-  let m := linearMinimum s.tokens
-  let weights := linearWeights composite s m
-  let W := fun q => lookup q weights
-  let nonpure := linearRounded s.tokens W
-  let pure := roundedPure composite s.lower
-  let combined := ceilDiv (nonpure * pure) scale
-  smallPureCheck composite && linearChecks composite s m W &&
-    purePriceChecks composite s.lower &&
-    decide (combined * s.needDen < scale * s.needNum)
 
 end FleetCertificate
 
@@ -2777,7 +2447,6 @@ theorem linearRounded_bound (ps : List ℕ) (W : ℕ → ℕ) :
   FleetRoundedProduct.rounded_product_bound scale (fun n => ceilDiv n scale)
     (fun q => scale + W q) scale_positive (fun n => ceilDiv_cover n scale scale_positive) ps
 
-/-- One token pays half the generic charge excess of a composite cost. -/
 theorem linear_reciprocal_bound (W r L : ℕ) (rlarge : 1 < r) (Le : L ≤ r)
     (cert : scale ≤ W * (L - 1)) :
     (1 : ℚ) / ((r : ℚ) - 1) ≤ (W : ℚ) / scale := by
@@ -2794,7 +2463,6 @@ private theorem add_two_increments (h a b z : ℚ) (ha : h ≤ a) (hb : h ≤ b)
     (hz : 0 ≤ z) : 1 + (h + h) ≤ 1 + (a + (b + z)) := by
   linarith only [ha, hb, hz]
 
-/-- The two charged occurrences need not have different prime values. -/
 theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (r : ℕ)
     (rlarge : 1 < r)
     (hq : (1 : ℚ) / ((r : ℚ) - 1) ≤ (W q : ℚ) / scale)
@@ -2807,7 +2475,7 @@ theorem linear_two_factors_pay (W : ℕ → ℕ) (q t : ℕ) (rest : List ℕ) (
   have den : (r : ℚ) - 1 ≠ 0 := ne_of_gt (sub_pos.mpr rgt)
   have form : ((r : ℚ) + 1) / ((r : ℚ) - 1) =
       1 + (1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1)) := by
-    field_simp [den] <;> ring
+    field_simp [den]; ring
   have extra := FleetSeparableTokenBound.list_sum_nonneg x hx rest
   have add : 1 + (1 / ((r : ℚ) - 1) + 1 / ((r : ℚ) - 1)) ≤
       1 + (((q :: t :: rest).map x).sum) := by
@@ -2915,7 +2583,6 @@ theorem Witness.nonpure_linear_bound {s : State} (w : Witness s)
       omega)) covered budget
   exact paid.trans (linearRounded_bound s.tokens W)
 
-/-- Common closing step for any established nonpure token-product bound. -/
 theorem Witness.false_of_nonpure_cap {s : State} (w : Witness s)
     (composite : ℕ → Bool) (sound : ∀ n, composite n = true → ¬ n.Prime)
     (nonpure : ℕ)
@@ -2967,21 +2634,6 @@ theorem Witness.false_of_nonpure_cap {s : State} (w : Witness s)
     exact (div_lt_div_iff₀ hs hd).mpr (by simpa only [mul_comm] using crossed)
   exact (not_lt_of_ge bounded) ((w.need_lt_refined_terminals composite sound).trans' final)
 
-theorem leafOKLinear_sound (composite : ℕ → Bool)
-    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State)
-    (accepted : leafOKLinear composite s = true) : ¬ Counterexample s := by
-  rintro ⟨w⟩
-  let m := linearMinimum s.tokens
-  let W := fun q => lookup q (linearWeights composite s m)
-  let nonpure := linearRounded s.tokens W
-  have checks : smallPureCheck composite = true ∧ linearChecks composite s m W = true ∧
-      purePriceChecks composite s.lower = true ∧
-      decide (ceilDiv (nonpure * roundedPure composite s.lower) scale * s.needDen <
-        scale * s.needNum) = true := by
-    simpa only [leafOKLinear, Bool.and_eq_true, and_assoc] using accepted
-  exact w.false_of_nonpure_cap composite sound nonpure
-    (w.nonpure_linear_bound composite sound m W checks.2.1)
-    checks.1 checks.2.2.1 (of_decide_eq_true checks.2.2.2)
 
 end FleetCertificate
 
@@ -3064,15 +2716,6 @@ theorem checkPlan_sound {α : Type*} (Bad : α → Prop) (firstLeaf secondLeaf :
               · exact closed t (List.mem_append.mpr (Or.inr ht))
             · simp [checkPlan, child, arity] at accepted
 
-theorem checkPlan_root_sound {α : Type*} (Bad : α → Prop)
-    (firstLeaf secondLeaf : α → Bool) (children : α → Option (List α))
-    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
-    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
-    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t)
-    (code : List ℕ) (root : α)
-    (accepted : checkPlan firstLeaf secondLeaf children code [root] = true) : ¬ Bad root :=
-  checkPlan_sound Bad firstLeaf secondLeaf children first_sound second_sound step_sound
-    code [root] accepted root List.mem_cons_self
 
 end FleetCertificate
 
@@ -3103,7 +2746,7 @@ theorem linear_all_intro {α : Type*} (p : α → Bool) (xs : List α)
   | cons a xs ih =>
     have head := h a List.mem_cons_self
     have tail := ih (fun x hx => h x (List.mem_cons_of_mem _ hx))
-    simp only [List.all_cons, head, tail] <;> rfl
+    simp only [List.all_cons, head, tail]; rfl
 
 theorem fold_min_le_head (xs : List ℕ) (b : ℕ) : xs.foldl min b ≤ b := by
   induction xs generalizing b with
@@ -3242,8 +2885,6 @@ section
 
 namespace FleetCertificate
 
-/-- Traverse candidates once. An active invalid candidate rejects the whole
-    branch; a valid active candidate is prepended to the checked suffix. -/
 def collectValidChildren {α β : Type*} (active valid : α → Bool) (child : α → β) :
     List α → Option (List β)
   | [] => some []
@@ -3254,8 +2895,6 @@ def collectValidChildren {α β : Type*} (active valid : α → Bool) (child : �
         else none
       else collectValidChildren active valid child xs
 
-/-- The fused traversal has exactly the old validation and filter-map result,
-    even for malformed inputs, duplicate choices, or arbitrary predicates. -/
 theorem collectValidChildren_eq {α β : Type*} (active valid : α → Bool)
     (child : α → β) (xs : List α) :
     collectValidChildren active valid child xs =
@@ -3266,7 +2905,7 @@ theorem collectValidChildren_eq {α β : Type*} (active valid : α → Bool)
   | cons x xs ih =>
     cases ha : active x <;> cases hv : valid x <;>
       cases ht : xs.all (fun y => if active y then valid y else true) <;>
-      simp [collectValidChildren, List.all_cons, List.filter_cons, ha, hv, ih, ht]
+      simp [collectValidChildren, List.all_cons, ha, hv, ih]
 
 def childrenFused (composite : ℕ → Bool) (s : State) : Option (List State) :=
   if stepGate s then
@@ -3287,8 +2926,6 @@ section
 
 namespace FleetCertificate
 
-/-- Expose the outer constructor of a natural before invoking the continuation.
-    The successor case deliberately does not recurse on its predecessor. -/
 def forceChildNat {α : Type*} (n : ℕ) (k : ℕ → α) : α :=
   match n with
   | 0 => k 0
@@ -3298,7 +2935,6 @@ theorem forceChildNat_eq {α : Type*} (n : ℕ) (k : ℕ → α) :
     forceChildNat n k = k n := by
   cases n <;> rfl
 
-/-- Traverse the complete token-list spine and expose each token. -/
 def forceChildTokens {α : Type*} : List ℕ → (List ℕ → α) → α
   | [], k => k []
   | q :: qs, k => forceChildNat q (fun q' =>
@@ -3331,8 +2967,6 @@ theorem forceChildStates_eq {α : Type*} (ss : List State) (k : List State → �
   | nil => rfl
   | cons s ss ih => simp only [forceChildStates, forceChildState_eq, ih]
 
-/-- This wrapper is generic so the ordinary and fused child enumerators can be
-    benchmarked with precisely the same forcing policy. -/
 def eagerChildrenWith (next : State → Option (List State)) (s : State) :
     Option (List State) :=
   match next s with
@@ -3345,12 +2979,7 @@ theorem eagerChildrenWith_eq (next : State → Option (List State)) (s : State) 
   | none => simp only [eagerChildrenWith, h]
   | some cs => simp only [eagerChildrenWith, h, forceChildStates_eq]
 
-def eagerChildren (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  eagerChildrenWith (children composite) s
 
-theorem eagerChildren_eq (composite : ℕ → Bool) (s : State) :
-    eagerChildren composite s = children composite s :=
-  eagerChildrenWith_eq (children composite) s
 
 end FleetCertificate
 
@@ -3387,8 +3016,6 @@ private theorem bounded_seen_eq (keep : ℕ → Bool) (a : ℕ)
       rw [left] at yes
       contradiction
 
-/-- Filtering leaves all retained first occurrences in exactly the original
-    order. The accumulator invariant also permits an already-seen prefix. -/
 theorem bounded_eraseDups_filter (keep : ℕ → Bool) (xs : List ℕ) :
     (xs.filter keep).eraseDups = xs.eraseDups.filter keep := by
   have inv (as acc : List ℕ) :
@@ -3464,18 +3091,7 @@ theorem rawChoicesBounded_eq (s : State) : rawChoicesBounded s = rawChoices s :=
       (bounded_flatMap_filter keep generate
         (fun d missed => choiceRange_fails_first d s.lower U missed) ds.eraseDups)
 
-def childrenFusedBounded (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  if stepGate s then
-    collectValidChildren (choiceActive composite s) (choiceValid s)
-      (fun c => c.child s) (rawChoicesBounded s)
-  else none
 
-theorem childrenFusedBounded_eq (composite : ℕ → Bool) (s : State) :
-    childrenFusedBounded composite s = children composite s := by
-  have e : childrenFusedBounded composite s = childrenFused composite s := by
-    unfold childrenFusedBounded childrenFused
-    rw [rawChoicesBounded_eq]
-  exact e.trans (childrenFused_eq composite s)
 
 end FleetCertificate
 
@@ -3570,20 +3186,9 @@ theorem roundedPure_eq_concretePureTable (N : ℕ) :
   · simpa only [pureRepresentative, concretePureTable, if_neg h0, if_neg h1, if_neg h2, if_neg h3, if_neg h4, if_neg h5, if_neg h6, if_pos h7] using pureEntry7
   simpa only [pureRepresentative, concretePureTable, if_neg h0, if_neg h1, if_neg h2, if_neg h3, if_neg h4, if_neg h5, if_neg h6, if_neg h7] using pureEntry8
 
-def leafOKLinearTable (s : State) : Bool :=
-  let nonpure := linearRounded s.tokens (linearIncrement isComposite s.lower (linearMinimum s.tokens))
-  let cap := ceilDiv (nonpure * concretePureTable s.lower) scale
-  decide (cap * s.needDen < scale * s.needNum)
 
-theorem leafOKLinearTable_sound (small : smallPureCheck isComposite = true)
-    (s : State) (accepted : leafOKLinearTable s = true) : ¬ Counterexample s := by
-  apply leafOKLinearDirect_sound isComposite (@W20ShortFactorDispatch.isComposite_sound) small s
-  simpa only [leafOKLinearTable, leafOKLinearDirect, roundedPure_eq_concretePureTable] using accepted
 
 end FleetCertificate.ShortPureTable
-
-#print axioms FleetCertificate.ShortPureTable.roundedPure_eq_concretePureTable
-#print axioms FleetCertificate.ShortPureTable.leafOKLinearTable_sound
 
 end
 
@@ -3609,7 +3214,6 @@ private theorem scan_raise_same (f g : ℕ → Bool)
       have hg : g start = false := by cases e : g start <;> simp_all
       simp [hg]
 
-/-- Raising the lower bound cannot change a scan whose old result still fits. -/
 theorem floor_eq_in_interval (bad : ℕ → Bool) (q lo n : ℕ) (order : lo ≤ n)
     (fits : n ≤ dyadicFloor bad q lo) : dyadicFloor bad q n = dyadicFloor bad q lo := by
   let e : ℕ → ℕ → Bool := fun k i => decide (q * 2^i - 1 < k) ||
@@ -3706,14 +3310,8 @@ end FleetCertificate.SharedPrice
 
 end
 
-
 section
 
-/- UNCOMPILED RESEARCH ALTERNATIVE. Requires Core/Engine, ChildrenFused,
-EagerChildren and BoundedChoices (only executable/equality parts). Bound the
-suffix once per input token, then form only products within the global cutoff.
-Zero factors are handled explicitly: every subset of the suffix contributes
-one zero in the include branch, including suffix products beyond the cutoff. -/
 namespace FleetCertificate
 
 /-- Reuse the same cutoff recursively. A positive token contributes only suffix
@@ -3777,7 +3375,7 @@ private theorem truncated_map_zero (xs : List ℕ) (L : ℕ) :
       List.replicate xs.length 0 := by
   induction xs with
   | nil => rfl
-  | cons d ds ih => simp [ih, List.replicate_succ]
+  | cons d ds ih => simp [List.replicate_succ]
 
 private theorem truncated_filter_empty (xs : List ℕ) (k : ℕ)
     (outside : ∀ d ∈ xs, k < d) : xs.filter (fun d => decide (d ≤ k)) = [] := by
@@ -3788,8 +3386,6 @@ private theorem truncated_filter_empty (xs : List ℕ) (k : ℕ)
     have rest := ih (fun q hq => outside q (List.mem_cons_of_mem d hq))
     simp [Nat.not_le_of_gt hd, rest]
 
-/-- Exact ordered-list equality, not merely set equality. Zero, one and repeated
-    input tokens are all allowed. -/
 theorem truncatedDivisors_eq (L : ℕ) (ps : List ℕ) :
     truncatedDivisors L ps = (divisorList ps).filter (fun d => decide (d ≤ L)) := by
   induction ps with
@@ -3798,7 +3394,7 @@ theorem truncatedDivisors_eq (L : ℕ) (ps : List ℕ) :
     rw [truncatedDivisors, forceChildTokens_eq, ih, divisorList, List.filter_append]
     by_cases zero : p = 0
     · subst p
-      simp only [if_pos rfl, truncated_map_zero, truncated_divisor_count, if_true]
+      simp only [truncated_map_zero, truncated_divisor_count, if_true]
     · have pp := Nat.pos_of_ne_zero zero
       rw [if_neg zero, truncated_map_positive _ _ _ pp]
       by_cases skip : L < p ∧ 0 ∉ ps
@@ -3829,15 +3425,7 @@ theorem rawChoicesTruncated_eq (s : State) : rawChoicesTruncated s = rawChoices 
   simp only [rawChoicesTruncated, forceChildNat_eq, truncatedDivisors_eq,
     rawChoicesBounded, fit]
 
-def childrenFusedTruncated (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  if stepGate s then collectValidChildren (choiceActive composite s) (choiceValid s)
-    (fun c => c.child s) (rawChoicesTruncated s)
-  else none
 
-theorem childrenFusedTruncated_eq (composite : ℕ → Bool) (s : State) :
-    childrenFusedTruncated composite s = children composite s := by
-  rw [← childrenFused_eq]
-  simp only [childrenFusedTruncated, rawChoicesTruncated_eq, childrenFused]
 
 end FleetCertificate
 
@@ -3845,10 +3433,6 @@ end
 
 section
 
-/- UNCOMPILED RESEARCH ALTERNATIVE. Requires Core, Engine, ChildrenFused and
-EagerChildren (only their executable/equality prefixes). Raw divisor/dyadic
-candidate generation, order and range are left unchanged. A precomputed
-threshold replaces the per-candidate abundance power/product test. -/
 namespace FleetCertificate
 
 /-- Zero denotes an impossible strict abundance comparison. Otherwise the
@@ -3896,9 +3480,8 @@ theorem choice_abundance_lower_iff (s : State) (c : Choice) :
     have form : c.value + 1 = c.oddPart * 2 ^ c.dyadicExponent :=
       Nat.sub_add_cancel product
     rw [form, pow_add]
-    simp only [mul_assoc, mul_comm, mul_left_comm]
+    simp only [mul_comm, mul_left_comm]
 
-/-- Test the inexpensive floor before querying the composite oracle. -/
 def choiceActiveAt (composite : ℕ → Bool) (N U F : ℕ) (c : Choice) : Bool :=
   decide (0 < F ∧ F ≤ c.value ∧ N ≤ c.value ∧ c.value ≤ U) && !(composite c.value)
 
@@ -3907,22 +3490,9 @@ theorem choiceActiveAt_eq (composite : ℕ → Bool) (s : State) (c : Choice) :
       (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) c = choiceActive composite s c := by
   cases hc : composite c.value <;>
     simp [choiceActiveAt, choiceActive, hc, choice_abundance_lower_iff, and_assoc,
-      and_left_comm, and_comm]
+      and_comm]
 
-def childrenAbundanceFloor (composite : ℕ → Bool) (s : State) : Option (List State) :=
-  if stepGate s then forceChildNat (cutoff s) (fun U =>
-    forceChildNat (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) (fun F =>
-      collectValidChildren (choiceActiveAt composite s.lower U F) (choiceValid s)
-        (fun c => c.child s) (rawChoices s)))
-  else none
 
-theorem childrenAbundanceFloor_eq (composite : ℕ → Bool) (s : State) :
-    childrenAbundanceFloor composite s = children composite s := by
-  have predicate : choiceActiveAt composite s.lower (cutoff s)
-      (abundanceFloor (2 ^ s.exponent) (9 * s.budget)) = choiceActive composite s :=
-    funext (choiceActiveAt_eq composite s)
-  rw [← childrenFused_eq]
-  simp only [childrenAbundanceFloor, forceChildNat_eq, predicate, childrenFused]
 
 end FleetCertificate
 
@@ -3930,8 +3500,6 @@ end
 
 section
 
-/- Compose the separately checked truncated enumeration and abundance floor.
-    The cutoff is exposed once, before both candidate generation and testing. -/
 namespace FleetCertificate
 
 def childrenCombinedFast (bad : ℕ → Bool) (s : State) : Option (List State) :=
@@ -3951,7 +3519,7 @@ theorem childrenCombinedFast_eq (bad : ℕ → Bool) (s : State) :
   have raw := rawChoicesTruncated_eq s
   simp only [rawChoicesTruncated, forceChildNat_eq] at raw
   rw [← childrenFused_eq]
-  simp only [childrenCombinedFast, forceChildNat_eq, pred, raw, childrenFused, stepGate] <;> rfl
+  simp only [childrenCombinedFast, forceChildNat_eq, pred, raw, childrenFused, stepGate]; rfl
 
 end FleetCertificate
 
@@ -3959,27 +3527,9 @@ end
 
 section
 
-/- UNCOMPILED NUMERICAL ALTERNATIVE. Requires Core, Engine, Bounds, and Linear.
-The singleton charge uses the dyadic floor and the generic reciprocal bound;
-no parent candidate is scanned. Token increments are added, not rounded in a
-product. A separate semantic proof justifies the cheaper comparison. -/
 namespace FleetCertificate
 
-def coarseSumIncrement (composite : ℕ → Bool) (N m q : ℕ) : ℕ :=
-  max (ceilDiv (2 * scale) (dyadicFloor composite q N - 1))
-    (ceilDiv scale (linearLower N m q - 1))
 
-def coarseSumTotal (composite : ℕ → Bool) (s : State) : ℕ :=
-  (s.tokens.map (coarseSumIncrement composite s.lower (linearMinimum s.tokens))).sum
-
-/-- If U is the sum of the S-scaled token increments, nonpure product ≤S/(S-U).
-The extra numerator unit in (P+1) covers the fixed correction in State.need. -/
-def leafOKCoarseSum (composite : ℕ → Bool) (s : State) : Bool :=
-  let U := coarseSumTotal composite s
-  let P := roundedPure composite s.lower
-  let T := 2 ^ s.exponent
-  let K := 9 * s.budget
-  decide (U < scale ∧ K ≤ 2 * T ∧ (P + 1) * T < K * (scale - U))
 
 end FleetCertificate
 
@@ -3987,15 +3537,10 @@ end
 
 section
 
-/- UNCOMPILED V3 REPLACEMENT for CoarseSumSemantics.lean (same public API). Uses CertificateCoarseSum, LinearLeafSemantics,
-LinearDirectSemantics and their mathematical dependencies. The cheap leaf is a
-sufficient cap using only the original dyadic scan and the universal charge
-bound; a code-1 leaf may still use the existing full direct producer. -/
 open scoped BigOperators Classical
 
 namespace FleetCertificate
 
-/-- The direct crossing criterion is also sufficient for its Boolean check. -/
 theorem chargeCheck_of_upper_bound (composite : ℕ → Bool) (r C : ℕ)
     (large : 1 < r) (bound : refinedCharge composite r ≤ (C : ℚ) / scale) :
     chargeCheck composite r C = true := by
@@ -4029,38 +3574,12 @@ theorem coarseSum_price (composite : ℕ → Bool) (r W : ℕ) (large : 1 < r)
   have excess : (2 : ℚ) / ((r : ℚ) - 1) ≤ (W : ℚ) / scale :=
     (div_le_div_iff₀ den hs).mpr crossed
   have generic : ((r : ℚ) + 1) / ((r : ℚ) - 1) = 1 + 2 / ((r : ℚ) - 1) := by
-    field_simp [den.ne'] <;> ring
+    field_simp [den.ne']; ring
   apply chargeCheck_of_upper_bound composite r (scale + W) large
   apply (refinedCharge_le_coarse composite r large).trans
   rw [generic, Nat.cast_add, add_div, div_self hs.ne']
   simpa only [add_comm] using add_le_add_left excess 1
 
-theorem coarseSumChecks_by_construction (composite : ℕ → Bool) (s : State)
-    (primes : ∀ q ∈ s.tokens, q.Prime) (large : 3 < s.lower) :
-    linearChecks composite s (linearMinimum s.tokens)
-      (coarseSumIncrement composite s.lower (linearMinimum s.tokens)) = true := by
-  let m := linearMinimum s.tokens
-  let W := coarseSumIncrement composite s.lower m
-  apply linear_all_intro
-  intro q hq
-  let r := dyadicFloor composite q s.lower
-  let L := linearLower s.lower m q
-  have rlarge : 1 < r := dyadicFloor_one_lt_of_token composite q s.lower (primes q hq)
-  have rden : 0 < r - 1 := by omega
-  have Lge : s.lower ≤ L := le_max_left _ _
-  have Lden : 0 < L - 1 := by omega
-  have first : ceilDiv (2 * scale) (r - 1) ≤ W q := le_max_left _ _
-  have second : ceilDiv scale (L - 1) ≤ W q := le_max_right _ _
-  have firstPaid := (ceilDiv_cover (2 * scale) (r - 1) rden).trans
-    (Nat.mul_le_mul_right (r - 1) first)
-  have secondPaid := (ceilDiv_cover scale (L - 1) Lden).trans
-    (Nat.mul_le_mul_right (L - 1) second)
-  have row : (decide (m ≤ q) && chargeCheck composite r (scale + W q) &&
-      decide (scale ≤ W q * (L - 1))) = true := by
-    simp only [Bool.and_eq_true]
-    exact ⟨⟨decide_eq_true (linearMinimum_le s.tokens q hq),
-      coarseSum_price composite r (W q) rlarge firstPaid⟩, decide_eq_true secondPaid⟩
-  exact row
 
 /-- Multiplying out shows that the omitted terms in
     product(1+x_i) * (1-sum x_i) ≤ 1 all have the favorable sign. -/
@@ -4113,7 +3632,7 @@ theorem coarseSum_weight_product (ps : List ℕ) (W : ℕ → ℕ)
   change (1 : ℚ) / (1 - (U : ℚ) / scale) = (scale : ℚ) / ((scale : ℚ) - U)
   have den : (scale : ℚ) - U ≠ 0 := (sub_pos.mpr hu).ne'
   apply (div_eq_div_iff short.ne' den).mpr
-  field_simp [hs.ne'] <;> ring
+  field_simp [hs.ne']
 
 /-- The tiny fixed correction changes K/T by less than one scaled unit under
     K≤2T. The comparison below uses only an additive unit on the pure numerator. -/
@@ -4230,15 +3749,6 @@ theorem Witness.false_of_checked_sum {s : State} (w : Witness s)
   have last : (P : ℚ) / D < s.need := (div_lt_div_iff₀ dpos hd).mpr crossedQ
   exact (not_lt_of_ge bound) ((w.need_lt_refined_terminals composite sound).trans' last)
 
-theorem leafOKCoarseSum_sound (composite : ℕ → Bool)
-    (sound : ∀ n, composite n = true → ¬ n.Prime)
-    (small : smallPureCheck composite = true) (s : State)
-    (accepted : leafOKCoarseSum composite s = true) : ¬ Counterexample s := by
-  rintro ⟨w⟩
-  exact w.false_of_checked_sum composite sound small (linearMinimum s.tokens)
-    (coarseSumIncrement composite s.lower (linearMinimum s.tokens))
-    (coarseSumChecks_by_construction composite s w.token_primes w.lower_large)
-    (of_decide_eq_true accepted)
 
 end FleetCertificate
 
@@ -4246,9 +3756,6 @@ end
 
 section
 
-/- UNCOMPILED HYBRID PRODUCER. The existing validated price table is reused
-rather than duplicated. On a cache hit the exact refined price is available
-without scanning; a miss uses the coarse charge and performs no parent scan. -/
 namespace FleetCertificate.SharedPrice
 
 def cacheCoarseIncrement (bad : ℕ → Bool) (t : PriceTree) (N m q : ℕ) : ℕ :=
@@ -4271,9 +3778,6 @@ end
 
 section
 
-/- UNCOMPILED. Requires CertificateCachedCoarseSum, the verified shared-price
-query API, and CoarseSumSemanticsV3 in place of the older CoarseSumSemantics.
-Cache soundness is used only on hits; misses use the universal coarse price. -/
 namespace FleetCertificate.SharedPrice
 
 theorem cacheCoarseChecks (bad : ℕ → Bool) (t : PriceTree) (valid : treeValid bad t = true)
@@ -4330,6 +3834,7 @@ theorem cacheCoarseSumLeaf_sound (bad : ℕ → Bool)
 end FleetCertificate.SharedPrice
 
 end
+
 section
 
 namespace FleetCertificate.SharedPrice
@@ -4380,17 +3885,367 @@ theorem hotHybridPureLeaf_sound (small : smallPureCheck isComposite = true) (s :
 
 end FleetCertificate.SharedPrice
 
-#print axioms FleetCertificate.SharedPrice.hotTable_valid
-#print axioms FleetCertificate.SharedPrice.hotPureLeaf_eq
-#print axioms FleetCertificate.SharedPrice.hotPureLeaf_sound
+end
+
+section
+
+open scoped BigOperators
+
+namespace FleetFiniteExclusions
+
+def forbiddenFactors : Finset ℕ :=
+  {5, 7, 11, 13, 17, 19, 23, 29, 41, 43, 53, 59, 67, 71, 83, 139, 157, 199}
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem forbiddenFactors_spec :
+    ∀ q ∈ forbiddenFactors,
+      Nat.Prime q ∧ q ≤ 199 ∧ q ≠ 127 ∧ ¬ q ∣ 2 ∧ ¬ q ∣ 1062153 := by
+  decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem bounded_candidate_table :
+    ∀ r : Fin 414, Nat.Prime r.val → 199 ≤ r.val →
+      r.val = 281 ∨ r.val = 383 ∨ ∃ q ∈ forbiddenFactors, q ∣ r.val + 1 := by
+  decide +kernel
+
+theorem prime_dvd_product_iff (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ) :
+    q ∣ ∏ r ∈ R, r ↔ ∃ r ∈ R, q ∣ r := by
+  classical
+  induction R using Finset.induction_on with
+  | empty => simp [hq.not_dvd_one]
+  | @insert a R ha ih =>
+    rw [Finset.prod_insert ha, hq.dvd_mul, ih]
+    simp only [Finset.mem_insert]
+    constructor
+    · rintro (h | ⟨r, hr, h⟩)
+      · exact ⟨a, Or.inl rfl, h⟩
+      · exact ⟨r, Or.inr hr, h⟩
+    · rintro ⟨r, hr, h⟩
+      rcases hr with rfl | hr
+      · exact Or.inl h
+      · exact Or.inr ⟨r, hr, h⟩
+
+theorem prime_dvd_product_mem (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r) (hdiv : q ∣ ∏ r ∈ R, r) : q ∈ R := by
+  obtain ⟨r, hr, hqr⟩ := (prime_dvd_product_iff q hq R).mp hdiv
+  have hqeq : q = r := (Nat.prime_dvd_prime_iff_eq hq (hR r hr)).mp hqr
+  simpa [hqeq] using hr
+
+theorem prime_factor_succ_mem (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    {r q : ℕ} (hr : r ∈ R) (hq : Nat.Prime q)
+    (hq2 : ¬ q ∣ 2) (hqC : ¬ q ∣ 1062153) (hqr : q ∣ r + 1) : q ∈ R := by
+  have hdprod : q ∣ ∏ s ∈ R, (s + 1) :=
+    hqr.trans (Finset.dvd_prod_of_mem (fun s : ℕ => s + 1) hr)
+  have hdleft : q ∣ (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) :=
+    dvd_mul_of_dvd_right hdprod _
+  rw [heq] at hdleft
+  rcases hq.dvd_mul.mp hdleft with hdc | hdR
+  · rcases hq.dvd_mul.mp hdc with hd2 | hdC
+    · exact (hq2 (hq.dvd_of_dvd_pow hd2)).elim
+    · exact (hqC hdC).elim
+  · exact prime_dvd_product_mem q hq R hR hdR
+
+theorem no_199 (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (hlow : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) : 199 ∉ R := by
+  intro h199
+  have h5 : 5 ∈ R := prime_factor_succ_mem p R hR heq h199
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have := hlow 5 h5 (by norm_num)
+  omega
+
+theorem small_member_candidates (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (hlow : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    {r : ℕ} (hr : r ∈ R) (hr127 : r ≠ 127) (hr414 : r < 414) :
+    r = 281 ∨ r = 383 := by
+  have ht := bounded_candidate_table ⟨r, hr414⟩ (hR r hr) (hlow r hr hr127)
+  rcases ht with h281 | h383 | ⟨q, hq, hqr⟩
+  · exact Or.inl h281
+  · exact Or.inr h383
+  · obtain ⟨hqp, hqle, hq127, hq2, hqC⟩ := forbiddenFactors_spec q hq
+    have hqm := prime_factor_succ_mem p R hR heq hr hqp hq2 hqC hqr
+    have hqge := hlow q hqm hq127
+    have hqeq : q = 199 := by omega
+    subst q
+    exact (no_199 p R hR hlow heq hqm).elim
+
+end FleetFiniteExclusions
 
 end
 
+section
 
-#print axioms FleetCertificate.childrenCombinedFast_eq
-#print axioms FleetCertificate.SharedPrice.hotHybridPureLeaf_sound
+open scoped BigOperators
+
+namespace FleetInitialSupport
+
+def no281State : FleetCertificate.State := ⟨[3, 3, 3, 3, 31, 47, 127], 27, 414⟩
+def with281State : FleetCertificate.State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
+
+/-- A positive exact balance excludes every element whose individual Euler
+    factor exceeds the available ratio. The coefficient check is purely finite
+    natural arithmetic and can be reused at other initial cutoffs. -/
+theorem member_lower_of_coefficient (p v c N : ℕ) (R : Finset ℕ)
+    (vp : v ≤ p) (positive : ∀ r ∈ R, 0 < r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - v) * c * (∏ r ∈ R, r))
+    (coefficient : ∀ r : ℕ, r < N → c * r < 2 ^ v * (r + 1)) :
+    ∀ r ∈ R, N ≤ r := by
+  classical
+  intro r hr
+  let A := ∏ s ∈ R.erase r, (s + 1)
+  let B := ∏ s ∈ R.erase r, s
+  let P := 2 ^ (p - v)
+  have bp : 0 < B := Finset.prod_pos
+    (fun s hs => positive s (Finset.mem_of_mem_erase hs))
+  have pp : 0 < P := by dsimp [P]; positivity
+  have ba : B ≤ A := FleetGapAfter383.prod_id_le_prod_succ (R.erase r)
+  have pb : 0 < P * B := Nat.mul_pos pp bp
+  have power : 2 ^ p = 2 ^ v * P := by
+    dsimp [P]
+    rw [← pow_add]
+    congr 1
+    omega
+  have left : (∏ s ∈ R, (s + 1)) = (r + 1) * A :=
+    (Finset.mul_prod_erase R (fun s : ℕ => s + 1) hr).symm
+  have right : (∏ s ∈ R, s) = r * B :=
+    (Finset.mul_prod_erase R (fun s : ℕ => s) hr).symm
+  have scalar : (2 ^ v * P + 1) * ((r + 1) * A) = P * c * (r * B) := by
+    simpa only [power, left, right] using balance
+  have bound : P * B * (2 ^ v * (r + 1)) ≤ P * B * (c * r) := by
+    calc
+      P * B * (2 ^ v * (r + 1)) = (2 ^ v * P) * ((r + 1) * B) := by ring
+      _ ≤ (2 ^ v * P) * ((r + 1) * A) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ ba)
+      _ ≤ (2 ^ v * P + 1) * ((r + 1) * A) :=
+        Nat.mul_le_mul_right _ (Nat.le_succ _)
+      _ = P * B * (c * r) := by rw [scalar]; ring
+  by_contra! small
+  have strict := Nat.mul_lt_mul_of_pos_left (coefficient r small) pb
+  omega
+
+theorem gap_no281_no383 (p : ℕ) (R : Finset ℕ)
+    (primes : ∀ r ∈ R, r.Prime)
+    (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (no281 : 281 ∉ R) (no383 : 383 ∉ R) :
+    ∀ r ∈ R.erase 127, 414 ≤ r := by
+  intro r hr
+  by_contra! small
+  have member := Finset.mem_of_mem_erase hr
+  have ne := Finset.ne_of_mem_erase hr
+  rcases FleetFiniteExclusions.small_member_candidates p R primes first_gap
+      balance member ne small with a | b
+  · exact no281 (a ▸ member)
+  · exact no383 (b ▸ member)
+
+theorem balance_after127 (p : ℕ) (R : Finset ℕ) (large : 27 ≤ p)
+    (member : 127 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    (2 ^ p + 1) * (∏ r ∈ R.erase 127, (r + 1)) =
+      2 ^ (p - 27) * 134893431 * (∏ r ∈ R.erase 127, r) := by
+  have reduced := FleetResidualStep.erase_balance p 20 7 1 1062153 127 R
+    (by decide) (by omega) member (by norm_num) (by simpa using balance)
+  norm_num at reduced
+  exact reduced
+
+theorem balance_after127_281 (p : ℕ) (R : Finset ℕ) (large : 28 ≤ p)
+    (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    (2 ^ p + 1) * (∏ r ∈ (R.erase 127).erase 281, (r + 1)) =
+      2 ^ (p - 28) * 268830171 * (∏ r ∈ (R.erase 127).erase 281, r) := by
+  have first := balance_after127 p R (by omega) member127 balance
+  have member : 281 ∈ R.erase 127 := by simp [member281]
+  have reduced := FleetResidualStep.erase_balance p 27 1 141 956691 281 (R.erase 127)
+    (by decide) (by omega) member (by norm_num) (by simpa using first)
+  norm_num at reduced
+  exact reduced
+
+theorem gap_after127_281 (p : ℕ) (R : Finset ℕ) (large : 28 ≤ p)
+    (positive : ∀ r ∈ R, 0 < r) (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) :
+    ∀ r ∈ (R.erase 127).erase 281, 681 ≤ r := by
+  apply member_lower_of_coefficient p 28 268830171 681 ((R.erase 127).erase 281)
+    large (fun r hr => positive r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr)))
+    (balance_after127_281 p R large member127 member281 balance)
+  intro r hr
+  norm_num
+  omega
+
+def no281_witness (p : ℕ) (R : Finset ℕ) (z : ℕ)
+    (pp : p.Prime) (big : FleetCertificate.huge ≤ p)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (member127 : 127 ∈ R) (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (no281 : 281 ∉ R) (no383 : 383 ∉ R)
+    (seed_member : z ∈ R) (seed_large : FleetCertificate.huge ≤ z)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (unique : ∀ r ∈ R, ∀ i ∈ R, ∀ j ∈ R,
+      r ∣ i + 1 → r ∣ j + 1 → i = j) :
+    FleetCertificate.Witness no281State := by
+  have cutoff : 1000 ≤ FleetCertificate.huge := by norm_num [FleetCertificate.huge]
+  have zne : z ≠ 127 := by omega
+  have reduced := balance_after127 p R (by omega) member127 balance
+  refine {
+    p := p
+    support := R.erase 127
+    reserved := z
+    p_prime := pp
+    p_large := big
+    exponent_small := by norm_num [no281State, FleetCertificate.huge]
+    lower_large := by norm_num [no281State]
+    token_primes := by norm_num [no281State]
+    support_primes := ?_
+    reserved_mem := Finset.mem_erase.mpr ⟨zne, seed_member⟩
+    reserved_large := seed_large
+    seed_three := seed
+    reserve_three := reserve
+    unique_parent := ?_
+    balance := ?_
+  }
+  · intro r hr
+    exact ⟨(primes r (Finset.mem_of_mem_erase hr)).1,
+      gap_no281_no383 p R (fun r hr => (primes r hr).1) first_gap balance no281 no383 r hr⟩
+  · intro r hr i hi j hj first second
+    exact unique r (Finset.mem_of_mem_erase hr) i (Finset.mem_of_mem_erase hi)
+      j (Finset.mem_of_mem_erase hj) first second
+  · exact reduced
+
+def with281_witness (p : ℕ) (R : Finset ℕ) (z : ℕ)
+    (pp : p.Prime) (big : FleetCertificate.huge ≤ p)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (member127 : 127 ∈ R) (member281 : 281 ∈ R)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (seed_member : z ∈ R) (seed_large : FleetCertificate.huge ≤ z)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (unique : ∀ r ∈ R, ∀ i ∈ R, ∀ j ∈ R,
+      r ∣ i + 1 → r ∣ j + 1 → i = j) :
+    FleetCertificate.Witness with281State := by
+  have cutoff : 1000 ≤ FleetCertificate.huge := by norm_num [FleetCertificate.huge]
+  have zne127 : z ≠ 127 := by omega
+  have zne281 : z ≠ 281 := by omega
+  have reduced := balance_after127_281 p R (by omega) member127 member281 balance
+  refine {
+    p := p
+    support := (R.erase 127).erase 281
+    reserved := z
+    p_prime := pp
+    p_large := big
+    exponent_small := by norm_num [with281State, FleetCertificate.huge]
+    lower_large := by norm_num [with281State]
+    token_primes := by norm_num [with281State]
+    support_primes := ?_
+    reserved_mem := Finset.mem_erase.mpr ⟨zne281, Finset.mem_erase.mpr ⟨zne127, seed_member⟩⟩
+    reserved_large := seed_large
+    seed_three := seed
+    reserve_three := reserve
+    unique_parent := ?_
+    balance := ?_
+  }
+  · intro r hr
+    exact ⟨(primes r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr))).1,
+      gap_after127_281 p R (by omega) (fun r hr => (primes r hr).1.pos)
+        member127 member281 balance r hr⟩
+  · intro r hr i hi j hj first second
+    exact unique r (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hr))
+      i (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hi))
+      j (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hj)) first second
+  · exact reduced
+
+end FleetInitialSupport
+
+end
 
 section
+
+open scoped BigOperators
+
+namespace FleetInitialSupport
+
+theorem no383_root_split (p : ℕ) (pp : p.Prime) (big : 2 ^ 200 ≤ p)
+    (pm : p % 3 = 2) (R : Finset ℕ)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (member127 : 127 ∈ R) (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (no383 : 383 ∉ R) :
+    (281 ∉ R ∧ FleetCertificate.Counterexample no281State) ∨
+      (281 ∈ R ∧ FleetCertificate.Counterexample with281State) := by
+  have large : 20000 < p := (show 20000 < 2 ^ 200 by norm_num).trans_le big
+  have regular : ∀ r ∈ R, r.Prime ∧ 2 < r ∧ ¬ r ∣ 1062153 := by
+    intro r hr
+    have rp := (primes r hr).1
+    have lower := (primes r hr).2
+    refine ⟨rp, by omega, ?_⟩
+    intro divisor
+    change r ∣ 3 ^ 6 * 31 * 47 at divisor
+    rcases rp.dvd_mul.mp divisor with h | h
+    · rcases rp.dvd_mul.mp h with h | h
+      · have bound := Nat.le_of_dvd (by decide : 0 < 3) (rp.dvd_of_dvd_pow h)
+        omega
+      · have bound := Nat.le_of_dvd (by decide : 0 < 31) h
+        omega
+    · have bound := Nat.le_of_dvd (by decide : 0 < 47) h
+      omega
+  have unique :=
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1.unique_parent
+      regular (by decide : 0 < 1062153) (by positivity : 0 < 2 ^ p + 1) balance
+  obtain ⟨⟨z, member, _seed_divisor, order, residue, _class⟩, _second⟩ :=
+    ResidualRoots.window_support p R pp large pm (fun r hr => (primes r hr).1) balance
+  have order_lower := Nat.le_of_dvd
+    (Nat.sub_pos_of_lt (primes z member).1.one_lt) order
+  have seed_large : FleetCertificate.huge ≤ z := by
+    change 2 ^ 200 ≤ z
+    omega
+  have odd := pp.odd_of_ne_two (by omega)
+  have seed : 3 ∣ 2 ^ p + 1 := by simpa using odd.nat_add_dvd_pow_add_pow 2 1
+  have reserve : 3 ∣ z + 1 := by omega
+  by_cases member281 : 281 ∈ R
+  · exact Or.inr ⟨member281, ⟨with281_witness p R z pp big primes
+      member127 member281 balance member seed_large seed reserve unique⟩⟩
+  · exact Or.inl ⟨member281, ⟨no281_witness p R z pp big primes member127 first_gap
+      balance member281 no383 member seed_large seed reserve unique⟩⟩
+
+/-- Closing the two concrete finite-certificate roots proves the exact upstream
+    H2, including its gap conclusion, with no additional hypothesis on p or R. -/
+theorem solution_of_root_exclusions
+    (no_left : ¬ FleetCertificate.Counterexample no281State)
+    (no_right : ¬ FleetCertificate.Counterexample with281State) :
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2.H2 := by
+  intro p pp big pm R primes balance member127 first_gap
+  have member383 : 383 ∈ R := by
+    by_contra no383
+    rcases no383_root_split p pp big pm R primes balance member127 first_gap no383 with
+      ⟨_, left⟩ | ⟨_, right⟩
+    · exact no_left left
+    · exact no_right right
+  refine ⟨member383, ?_⟩
+  exact FleetGapAfter383.gap_after_383 p R
+    ((show 20 ≤ 2 ^ 200 by norm_num).trans big)
+    (fun r hr => (primes r hr).1.pos) member127 member383 balance
+
+end FleetInitialSupport
+
+end
+
+section
+
 namespace FleetCertificate.ForestChunks
 open W20ShortFactorDispatch
 private def Safe (s : State) : Prop := ¬ Counterexample s
@@ -4426,12 +4281,8 @@ private theorem split (s : State) {xs : List State} (h : Every xs)
   intro bad
   obtain ⟨t, ht, next⟩ := B_sound s xs v bad
   exact h t ht next
-#print axioms singleton
-#print axioms join
-#print axioms B_sound
-#print axioms sm
-#print axioms block
-#print axioms split
+
+
 
 
 
@@ -4472,6 +4323,597 @@ private theorem verifySplit (s : State) {xs : List State} (covered : Every xs)
     (checked : B s = some xs := by decide +kernel) : Safe s :=
   split s covered checked
 
+private def a0 : State := no383Initial
+private def ca0 := childVector a0 [48068,63429,48705,97474,36034,47555,95172,73671,35649,27588,55237,214210,41411,165829]
+private def a1 := child a0 751 4
+private def ca1 := childVector a1 [63429,253895,48705,97474,95172,73671,285636,55237,214210,165829]
+private def a63 := child a1 761 1
+private def ca63 := childVector a63 [63429,253895,393163,95172,73671,285636,55237,214210,384451]
+private def a64 := child a63 991 5
+private def ca64 := childVector a64 [524237,393163,73671,442312,384451,576706,507331]
+private def a67 := child a64 1151 7
+private def ca67 := childVector a67 [524237,393163,384451,576706,507331,294594]
+private def a84 := child a67 6007 3
+private def ca84 := childVector a84 [524237,393163,2337732,507331]
+private def a89 := child a84 6143 11
+private def ca89 := childVector a89 [524237,507331,1572546]
+private def a90 := child a89 8191 13
+private def ca90 := childVector a90 [8388561,1572546,16775109]
+private def a92 := child a90 24571 2
+private def ca92 := childVector a92 [8388561,33554387,75431882,112116545,16775109,67100615,50321349]
+private def a93 := child a92 131071 17
+private def ca93 := childVector a93 [129892299,75431882,112116545,292004034,67100615,268433349]
+private def a118 := child a93 1048447 7
+private def ca118 := childVector a118 [1793865669,292004034,3149397965,1170259650,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha118 : Safe a118 := verifySplit a118 (join (verifyGroup ca118 0 4 13 3767591834) (verifyGroup ca118 4 1 88 3413279143621436140432852465988113319064551359423578211551823431050518000487744258517))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha93 : Safe a93 := verifySplit a93 (join (verifyGroup ca93 0 4 24 518114446847085446537) (join (singleton ha118) (verifyGroup ca93 5 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha92 : Safe a92 := verifySplit a92 (join (singleton ha93) (verifyGroup ca92 1 6 85 182830004686778984194826532138779053924988548288072659458604049))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha90 : Safe a90 := verifySplit a90 (join (verifyGroup ca90 0 1 1 0) (join (singleton ha92) (verifyGroup ca90 2 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha89 : Safe a89 := verifySplit a89 (join (singleton ha90) (verifyGroup ca89 1 2 21 158949380826761))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha84 : Safe a84 := verifySplit a84 (join (verifyGroup ca84 0 1 4 905) (join (singleton ha89) (verifyGroup ca84 2 2 22 80938642)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha67 : Safe a67 := verifySplit a67 (join (verifyGroup ca67 0 2 16 19886913193739) (join (singleton ha84) (verifyGroup ca67 3 3 84 35705947695960016570543257753926887873730461280596615879689622)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha64 : Safe a64 := verifySplit a64 (join (verifyGroup ca64 0 2 2 6) (join (singleton ha67) (verifyGroup ca64 3 4 8 794)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha63 : Safe a63 := verifySplit a63 (join (singleton ha64) (join (verifyGroup ca63 1 5 29 13889125569121261612) (verifyGroup ca63 6 3 88 2603439795342895460545828959995238402752666187045407532044420079773325)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1 : Safe a1 := verifySplit a1 (join (verifyGroup ca1 0 2 61 16342197813914268958015970037434069157519) (join (singleton ha63) (verifyGroup ca1 3 7 35 226319399222812544523)))
+private def a614 := child a0 563 2
+private def ca614 := childVector a614 [63429,253895,48705,97474,47555,95172,73671,285636,55237,214210,144066]
+private def a615 := child a614 991 5
+private def ca615 := childVector a615 [393163,97474,73671,442312,438849,144066]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha615 : Safe a615 := verifySplit a615 (join (verifyGroup ca615 0 2 15 103554590) (verifyGroup ca615 2 4 90 14931400308244209059787099322443900315374586782666725208316078672964841159120647361040659))
+private def a722 := child a614 761 1
+private def ca722 := childVector a722 [63429,253895,393163,95172,73671,285636,144066]
+private def a723 := child a722 991 5
+private def ca723 := childVector a723 [524237,393163,73671,144066,576452,648513,876609,507331]
+private def a744 := child a723 2251 2
+private def ca744 := childVector a744 [524237,393163,876609,507331,1141569,1728706]
+private def a754 := child a744 6143 11
+private def ca754 := childVector a754 [524237,2337732,507331,1728706,1572546,2358849]
+private def a775 := child a754 7927 3
+private def ca775 := childVector a775 [524237,2337732,4609989,1728706,1572546,2358849]
+private def a776 := child a775 8191 13
+private def ca776 := childVector a776 [8388561,2337732,4609989,1728706,1572546,2358849,1048385,12581315]
+private def a795 := child a776 24571 2
+private def ca795 := childVector a795 [8388561,33554387,2337732,18702279,4609989,16775109,12581315]
+private def a817 := child a795 72031 5
+private def ca817 := childVector a817 [8388561,33554387,50331602,18702279,37404616,16775109,12581315,50321349,9219905]
+private def a818 := child a817 131071 17
+private def ca818 := childVector a818 [33554387,50331602,18702279,37404616,97406918,16775109,67100615,12581315,50321349,9219905]
+private def a896 := child a818 262111 5
+private def ca896 := childVector a896 [33554387,50331602,18702279,37404616,97406918,50321349,268433349,33550145]
+private def a897 := child a896 524287 19
+private def ca897 := childVector a897 [50331602,37404616,97406918,50321349,301928390,268433349,67108673,201326145]
+private def a909 := child a897 786271 5
+private def ca909 := childVector a909 [97406918,268433349,67108673,1073739717,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha909 : Safe a909 := verifySplit a909 (join (verifyGroup ca909 0 4 95 850689175831817210221430433407467875921940777827675561371529284572151751318113399501) (verifyGroup ca909 4 1 2 7))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha897 : Safe a897 := verifySplit a897 (join (verifyGroup ca897 0 3 11 37864587) (join (singleton ha909) (verifyGroup ca897 4 4 18 1476578108)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha896 : Safe a896 := verifySplit a896 (join (singleton ha897) (verifyGroup ca896 1 7 77 132363113667955298266220247942448908736634991080376731847177022478))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha818 : Safe a818 := verifySplit a818 (join (verifyGroup ca818 0 5 77 878517726155457454319742621629778066378562452216530323) (join (singleton ha896) (join (verifyGroup ca818 6 3 21 49592858336970394) (verifyGroup ca818 9 1 89 52135451912211699974612181867501688655937109956230315508085245485084484377031377))))
+private def a1243 := child a817 144061 1
+private def ca1243 := childVector a1243 [33554387,50331602,18702279,37404616,97406918,16775109,67100615,12581315,50321349]
+private def a1287 := child a1243 262111 5
+private def ca1287 := childVector a1287 [33554387,50331602,18702279,37404616,97406918,50321349,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1287 : Safe a1287 := verifySplit a1287 (join (verifyGroup ca1287 0 6 34 13634273068932775310186533333) (verifyGroup ca1287 6 1 69 120953533539777175876968240549648169360247477548243))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1243 : Safe a1243 := verifySplit a1243 (join (verifyGroup ca1243 0 5 43 203729023276829037030068131345) (join (singleton ha1287) (verifyGroup ca1243 6 3 13 2809080128918)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha817 : Safe a817 := verifySplit a817 (join (singleton ha818) (join (verifyGroup ca817 1 7 31 388075003854096) (singleton ha1243)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha795 : Safe a795 := verifySplit a795 (join (verifyGroup ca795 0 4 21 2764180571155) (join (singleton ha817) (verifyGroup ca795 5 2 2 3)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha776 : Safe a776 := verifySplit a776 (join (verifyGroup ca776 0 4 18 7088425750) (join (singleton ha795) (verifyGroup ca776 5 3 75 490523440984751490774223558773502533332826560397202606700733835)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha775 : Safe a775 := verifySplit a775 (join (singleton ha776) (verifyGroup ca775 1 5 8 88))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha754 : Safe a754 := verifySplit a754 (join (verifyGroup ca754 0 2 20 209655961105) (join (singleton ha775) (verifyGroup ca754 3 3 3 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha744 : Safe a744 := verifySplit a744 (join (verifyGroup ca744 0 1 9 11279) (join (singleton ha754) (verifyGroup ca744 2 4 16 27313818)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha723 : Safe a723 := verifySplit a723 (join (verifyGroup ca723 0 3 20 2018465400027394755) (join (singleton ha744) (verifyGroup ca723 4 4 12 105064)))
+private def a1529 := child a722 1151 7
+private def ca1529 := childVector a1529 [524237,253895,144066,576452,294594]
+private def a1541 := child a1529 2251 2
+private def ca1541 := childVector a1541 [524237,253895,294594]
+private def a1543 := child a1541 3967 7
+private def ca1543 := childVector a1543 [524237,294594,507713]
+private def a1545 := child a1543 4603 2
+private def ca1545 := childVector a1545 [524237,4609989,507713]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1545 : Safe a1545 := verifySplit a1545 (join (verifyGroup ca1545 0 2 88 39716710934767015082455293793215819666214784255420147371703003819021011167041614358413) (verifyGroup ca1545 2 1 31 17684856486591111346712552843))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1543 : Safe a1543 := verifySplit a1543 (join (verifyGroup ca1543 0 1 1 0) (join (singleton ha1545) (verifyGroup ca1543 2 1 8 180935)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1541 : Safe a1541 := verifySplit a1541 (join (verifyGroup ca1541 0 1 1 0) (join (singleton ha1543) (verifyGroup ca1541 2 1 2 199)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1529 : Safe a1529 := verifySplit a1529 (join (verifyGroup ca1529 0 2 11 26351130) (join (singleton ha1541) (verifyGroup ca1529 3 2 2 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha722 : Safe a722 := verifySplit a722 (join (singleton ha723) (join (verifyGroup ca722 1 3 9 9268) (join (singleton ha1529) (verifyGroup ca722 5 2 6 794))))
+private def a1687 := child a614 743 3
+private def ca1687 := childVector a1687 [393163,48705,97474,73671,144066,190146,285249]
+private def a1689 := child a1687 761 1
+private def ca1689 := childVector a1689 [524237,393163,144066,576452,190146,760772,285249]
+private def a1708 := child a1689 6143 11
+private def ca1708 := childVector a1708 [524237,576452,760772,1572546]
+private def a1709 := child a1708 8191 13
+private def ca1709 := childVector a1709 [576452,760772,1572546,1048385]
+private def a1710 := child a1709 9007 4
+private def ca1710 := childVector a1710 [760772,1572546,1048385,1152833]
+private def a1711 := child a1710 11887 4
+private def ca1711 := childVector a1711 [1572546,1048385,1152833,1521473]
+private def a1734 := child a1711 18013 1
+private def ca1734 := childVector a1734 [8388561,1572546,1521473,9222595]
+private def a1736 := child a1734 24571 2
+private def ca1736 := childVector a1736 [8388561,33554387,16775109,67100615,24344517,9222595,50321349]
+private def a1737 := child a1736 131071 17
+private def ca1737 := childVector a1737 [33554387,16775109,67100615,24344517,50321349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1737 : Safe a1737 := verifySplit a1737 (join (verifyGroup ca1737 0 1 95 26593795645679752126456872925292974752577373002883160851075959753124837368949449421) (verifyGroup ca1737 1 4 66 34973874053201546399800099910285295472555056564488273904329))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1736 : Safe a1736 := verifySplit a1736 (join (singleton ha1737) (verifyGroup ca1736 1 6 68 46540598163946999485830840646210891761534482169978500982906751770))
+private def a1967 := child a1734 23773 1
+private def ca1967 := childVector a1967 [8388561,33554387,16775109,67100615,9222595]
+private def a1968 := child a1967 131071 17
+private def ca1968 := childVector a1968 [33554387,100646856,67100615,194748359,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1968 : Safe a1968 := verifySplit a1968 (verifyGroup ca1968 0 5 96 5659676540285335121682095338919275107899135570548843741365780348455338575)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1967 : Safe a1967 := verifySplit a1967 (join (singleton ha1968) (verifyGroup ca1967 1 4 53 1630780871906046518588049499797817048518365718))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1734 : Safe a1734 := verifySplit a1734 (join (verifyGroup ca1734 0 1 1 0) (join (singleton ha1736) (join (singleton ha1967) (verifyGroup ca1734 3 1 1 0))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1711 : Safe a1711 := verifySplit a1711 (join (verifyGroup ca1711 0 2 22 162149533644851990) (join (singleton ha1734) (verifyGroup ca1711 3 1 1 3)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1710 : Safe a1710 := verifySplit a1710 (join (singleton ha1711) (verifyGroup ca1710 1 3 5 786))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1709 : Safe a1709 := verifySplit a1709 (join (singleton ha1710) (verifyGroup ca1709 1 3 3 3))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1708 : Safe a1708 := verifySplit a1708 (join (singleton ha1709) (verifyGroup ca1708 1 3 3 3))
+private def a2131 := child a1689 2251 2
+private def ca2131 := childVector a2131 [524237,760772,4564933,2337732,4609989,1728706]
+private def a2132 := child a2131 8191 13
+private def ca2132 := childVector a2132 [8388561,33554387,12173256,4564933,18702279,37404616,4609989,16775109,12581315]
+private def a2133 := child a2132 131071 17
+private def ca2133 := childVector a2133 [33554387,50331602,12173256,18702279,37404616,16775109,67100615,12581315]
+private def a2136 := child a2133 190207 8
+private def ca2136 := childVector a2136 [33554387,50331602,18702279,37404616,16775109,67100615,12581315,73039425]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2136 : Safe a2136 := verifySplit a2136 (join (verifyGroup ca2136 0 7 96 2497534954350509742118154920729675636857014230805824310978483910619383750673) (verifyGroup ca2136 7 1 1 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2133 : Safe a2133 := verifySplit a2133 (join (verifyGroup ca2133 0 2 2 0) (join (singleton ha2136) (verifyGroup ca2133 3 5 21 56574348604)))
+private def a2286 := child a2132 72031 5
+private def ca2286 := childVector a2286 [8388561,33554387,50331602,12173256,18702279,37404616,16775109,67100615,12581315,9219905]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2286 : Safe a2286 := verifySplit a2286 (join (verifyGroup ca2286 0 3 72 1278505438930912579590498341293057932257667621283348795149) (join (verifyGroup ca2286 3 3 63 1836494480696129808593849430510171366045817283113761174754385) (verifyGroup ca2286 6 4 64 247902715180957587358286674190693484316383187418016683087)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2132 : Safe a2132 := verifySplit a2132 (join (singleton ha2133) (join (verifyGroup ca2132 1 5 31 766334390093277443422242) (join (singleton ha2286) (verifyGroup ca2132 7 2 6 13))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2131 : Safe a2131 := verifySplit a2131 (join (singleton ha2132) (verifyGroup ca2131 1 5 72 85862262771059739894325130080419855783204044084555728015))
+private def a2565 := child a1689 2971 2
+private def ca2565 := childVector a2565 [524237,393163,576452,2337732,1521091]
+private def a2566 := child a2565 8191 13
+private def ca2566 := childVector a2566 [576452,2337732,1521091,6084549,1048385]
+private def a2567 := child a2566 9007 4
+private def ca2567 := childVector a2567 [8388561,33554387,18702279,37404616,6084549,24338375,9126852,16775109,12581315]
+private def a2568 := child a2567 131071 17
+private def ca2568 := childVector a2568 [33554387,50331602,18702279,37404616,24338375,9126852,73015239,16775109,67100615,12581315]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2568 : Safe a2568 := verifySplit a2568 (join (verifyGroup ca2568 0 7 92 12093394489659303268178190612444110167933372903901227997417430713937935) (verifyGroup ca2568 7 3 88 243812880461903336770666233890743341837734384585378271721332368769875))
+private def a2752 := child a2567 95071 5
+private def ca2752 := childVector a2752 [8388561,33554387,50331602,18702279,37404616,16775109,67100615,12581315,48676291,73014466]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2752 : Safe a2752 := verifySplit a2752 (join (verifyGroup ca2752 0 3 87 497075596595853431026295076792901260030052638431674616964511478770402125) (join (verifyGroup ca2752 3 2 20 54540763435459275) (join (verifyGroup ca2752 5 2 84 249236328495059500940119710273281329640802614323910265549552376635225299) (verifyGroup ca2752 7 3 19 3439302741373643))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2567 : Safe a2567 := verifySplit a2567 (join (singleton ha2568) (join (verifyGroup ca2567 1 3 3 0) (join (singleton ha2752) (verifyGroup ca2567 5 4 16 6992184082))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2566 : Safe a2566 := verifySplit a2566 (join (singleton ha2567) (verifyGroup ca2566 1 4 45 295383153902635843982292418056831770))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha2565 : Safe a2565 := verifySplit a2565 (join (singleton ha2566) (verifyGroup ca2565 1 4 56 119783116120248662682025419031357131212173))
+private def a3081 := child a1689 4457 1
+private def ca3081 := childVector a3081 [524237,576452,1140930]
+private def a3082 := child a3081 8191 13
+private def ca3082 := childVector a3082 [576452,1140930,1048385]
+private def a3083 := child a3082 9007 4
+private def ca3083 := childVector a3083 [1140930,1048385,1152833]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3083 : Safe a3083 := verifySplit a3083 (join (verifyGroup ca3083 0 1 66 2421379199834649811797821206973210618378096354492983404425) (verifyGroup ca3083 1 2 35 44703974235847947112611915147))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3082 : Safe a3082 := verifySplit a3082 (join (singleton ha3083) (verifyGroup ca3082 1 2 2 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3081 : Safe a3081 := verifySplit a3081 (join (singleton ha3082) (verifyGroup ca3081 1 2 2 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1689 : Safe a1689 := verifySplit a1689 (join (verifyGroup ca1689 0 1 18 217868289783157579) (join (singleton ha1708) (join (singleton ha2131) (join (verifyGroup ca1689 3 1 1 3) (join (singleton ha2565) (join (verifyGroup ca1689 5 1 1 0) (singleton ha3081)))))))
+private def a3189 := child a1687 1523 2
+private def ca3189 := childVector a3189 [524237,393163,144066,576452,190146,285249,389826,584769]
+private def a3192 := child a3189 2251 2
+private def ca3192 := childVector a3192 [524237,393163,190146,760772,285249,389826,584769]
+private def a3195 := child a3192 2971 2
+private def ca3195 := childVector a3195 [524237,393163,389826,584769,1521091]
+private def a3231 := child a3195 6091 2
+private def ca3231 := childVector a3231 [524237,393163,1728706,1521091]
+private def a3283 := child a3231 6143 11
+private def ca3283 := childVector a3283 [524237,4609989,1521091,1572546]
+private def a3284 := child a3283 8191 13
+private def ca3284 := childVector a3284 [8388561,33554387,4609989,6084549,24338375,12474309,16775109]
+private def a3285 := child a3284 131071 17
+private def ca3285 := childVector a3285 [33554387,24338375,12474309,100646856,16775109,67100615]
+private def a3299 := child a3285 194911 5
+private def ca3299 := childVector a3299 [33554387,24338375,100646856,67100615,268433349]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3299 : Safe a3299 := verifySplit a3299 (verifyGroup ca3299 0 5 96 12866623362232035575792281581857661541735505119297741672955976540210959189901)
+private def a3397 := child a3285 262111 5
+private def ca3397 := childVector a3397 [33554387,24338375,100646856,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3397 : Safe a3397 := verifySplit a3397 (join (verifyGroup ca3397 0 3 61 426153364329243249202954863759784594046571403072323) (verifyGroup ca3397 3 1 36 62906977430135201662780363))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3285 : Safe a3285 := verifySplit a3285 (join (verifyGroup ca3285 0 2 13 12797590) (join (singleton ha3299) (join (verifyGroup ca3285 3 1 1 0) (join (singleton ha3397) (verifyGroup ca3285 5 1 1 0)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3284 : Safe a3284 := verifySplit a3284 (join (singleton ha3285) (verifyGroup ca3284 1 6 95 2916442503719936800226189681311158718773577830597216856679362488655034202868548707990))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3283 : Safe a3283 := verifySplit a3283 (join (singleton ha3284) (verifyGroup ca3283 1 3 25 216671424815172886))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3231 : Safe a3231 := verifySplit a3231 (join (verifyGroup ca3231 0 1 51 30488115297894475791656463895823) (join (singleton ha3283) (verifyGroup ca3231 2 2 2 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3195 : Safe a3195 := verifySplit a3195 (join (verifyGroup ca3195 0 2 35 704865371331105796550656207) (join (singleton ha3231) (verifyGroup ca3195 3 2 2 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3192 : Safe a3192 := verifySplit a3192 (join (verifyGroup ca3192 0 2 2 0) (join (singleton ha3195) (verifyGroup ca3192 3 4 10 106456454)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3189 : Safe a3189 := verifySplit a3189 (join (verifyGroup ca3189 0 2 2 0) (join (singleton ha3192) (verifyGroup ca3189 3 5 15 26356766)))
+private def a3645 := child a1687 1151 7
+private def ca3645 := childVector a3645 [524237,144066,576452,190146,294594]
+private def a3647 := child a3645 2251 2
+private def ca3647 := childVector a3647 [524237,190146,760772,294594]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3647 : Safe a3647 := verifySplit a3647 (join (verifyGroup ca3647 0 3 92 109520879427227740741980737176311412748355578832995765222895069027609028931818115745430) (verifyGroup ca3647 3 1 13 1213772361))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3645 : Safe a3645 := verifySplit a3645 (join (verifyGroup ca3645 0 1 1 0) (join (singleton ha3647) (verifyGroup ca3645 2 3 19 6908746765846)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha1687 : Safe a1687 := verifySplit a1687 (join (verifyGroup ca1687 0 1 1 0) (join (singleton ha1689) (join (singleton ha3189) (join (singleton ha3645) (verifyGroup ca1687 4 3 11 1181965)))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha614 : Safe a614 := verifySplit a614 (join (singleton ha615) (join (verifyGroup ca614 1 1 1 0) (join (singleton ha722) (join (verifyGroup ca614 3 1 4 11) (join (singleton ha1687) (verifyGroup ca614 5 6 23 914254926712004809))))))
+private def a3806 := child a0 743 3
+private def ca3806 := childVector a3806 [48068,48705,97474,73671,55237,190146]
+private def a3807 := child a3806 751 4
+private def ca3807 := childVector a3807 [393163,48705,97474,73671,55237,190146,285249,384451]
+private def a3912 := child a3807 1151 7
+private def ca3912 := childVector a3912 [524237,393163,97474,190146,285249,384451,576706,294594]
+private def a3915 := child a3912 1523 2
+private def ca3915 := childVector a3915 [524237,190146,760772,384451,294594,389826]
+private def a3917 := child a3915 2971 2
+private def ca3917 := childVector a3917 [524237,384451,294594,389826,1521091]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3917 : Safe a3917 := verifySplit a3917 (join (verifyGroup ca3917 0 2 91 169655525106849713796310395147722606992817117631709712429935768283899306390) (verifyGroup ca3917 2 3 19 226319696312582861))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3915 : Safe a3915 := verifySplit a3915 (join (verifyGroup ca3915 0 1 1 0) (join (singleton ha3917) (verifyGroup ca3915 2 4 33 1911086860266401278686758534)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3912 : Safe a3912 := verifySplit a3912 (join (verifyGroup ca3912 0 2 2 0) (join (singleton ha3915) (verifyGroup ca3912 3 5 16 103155139343)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3807 : Safe a3807 := verifySplit a3807 (join (verifyGroup ca3807 0 2 91 10589237641981547438197342904826430839702461052894972050441905425194) (join (verifyGroup ca3807 2 1 13 200977) (join (singleton ha3912) (verifyGroup ca3807 4 4 4 195))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha3806 : Safe a3806 := verifySplit a3806 (join (singleton ha3807) (verifyGroup ca3806 1 5 12 13680843))
+private def a4097 := child a0 557 1
+private def ca4097 := childVector a4097 [48068,48705,97474,36034,73671]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4097 : Safe a4097 := verifySplit a4097 (join (verifyGroup ca4097 0 3 31 2122717875463248381306767) (verifyGroup ca4097 3 2 80 994829654669135762976727850886032426554428703899122830898455691719297295))
+private def a4209 := child a0 431 4
+private def ca4209 := childVector a4209 [48068,63429,253895,48705,97474,36034,47555,95172,110274,330946]
+private def a4210 := child a4209 751 4
+private def ca4210 := childVector a4210 [524237,63429,253895,503873,393163,48705,97474,95172,110274,330946,384451,576706]
+private def a4212 := child a4210 991 5
+private def ca4212 := childVector a4212 [524237,393163,1765318,330946,661955,384451,576706,507331]
+private def a4228 := child a4212 6143 11
+private def ca4228 := childVector a4228 [524237,1765318,507331,1572546]
+private def a4229 := child a4228 8191 13
+private def ca4229 := childVector a4229 [8388561,1765318,12208193,1572546,1048385]
+private def a4237 := child a4229 24571 2
+private def ca4237 := childVector a4237 [8388561,1765318,14012610,12208193,16775109]
+private def a4243 := child a4237 27583 6
+private def ca4243 := childVector a4243 [33554387,129892299,95262785,67100615,50321349,225959879]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4243 : Safe a4243 := verifySplit a4243 (join (verifyGroup ca4243 0 4 80 38912640183168379231602049143700371450569830796172690674720643358048462485) (verifyGroup ca4243 4 2 43 79296981692496905552129447172089974869951631))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4237 : Safe a4237 := verifySplit a4237 (join (verifyGroup ca4237 0 1 5 13) (join (singleton ha4243) (verifyGroup ca4237 2 3 3 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4229 : Safe a4229 := verifySplit a4229 (join (verifyGroup ca4229 0 3 7 410) (join (singleton ha4237) (verifyGroup ca4229 4 1 21 11995771853)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4228 : Safe a4228 := verifySplit a4228 (join (singleton ha4229) (verifyGroup ca4228 1 3 12 1444630))
+private def a4425 := child a4212 6007 3
+private def ca4425 := childVector a4425 [524237,393163,3121095,1765318,661955,507331]
+private def a4426 := child a4425 8191 13
+private def ca4426 := childVector a4426 [8388561,3121095,12484553,1765318,12177350,9226691,1048385,12581315]
+private def a4489 := child a4426 16381 1
+private def ca4489 := childVector a4489 [8388561,33554387,50331602,12484553,49938379,14012610,21018945,12177350,48709576,9226691,36906949,25161155]
+private def a4490 := child a4489 131071 17
+private def ca4490 := childVector a4490 [33554387,50331602,12484553,49938379,14012610,21018945,129892299,12177350,48709576,9226691,36906949,73813958,25161155]
+private def a4578 := child a4490 218947 2
+private def ca4578 := childVector a4578 [33554387,50331602,129892299,48709576,36906949,73813958,25161155,268433349]
+private def a4579 := child a4578 524287 19
+private def ca4579 := childVector a4579 [50331602,129892299,48709576,73813958,268433349,448403397,67108673,201326145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4579 : Safe a4579 := verifySplit a4579 (join (verifyGroup ca4579 0 6 71 92187848116354862804136670462767221468543432253054891350062821837) (verifyGroup ca4579 6 2 59 1098089241138628369363186833438727228348476542735))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4578 : Safe a4578 := verifySplit a4578 (join (singleton ha4579) (verifyGroup ca4578 1 7 20 15414945409376))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4490 : Safe a4490 := verifySplit a4490 (join (verifyGroup ca4490 0 4 87 1618281648925750224301441223160615036395194807141682837441116335391445) (join (singleton ha4578) (verifyGroup ca4490 5 8 85 29762300544981036020785150025322267620397384123569904274704339465)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4489 : Safe a4489 := verifySplit a4489 (join (singleton ha4490) (verifyGroup ca4489 1 11 44 465614010520171625385573648))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4426 : Safe a4426 := verifySplit a4426 (join (verifyGroup ca4426 0 6 62 958428882289866344979458862885802527696552) (join (singleton ha4489) (verifyGroup ca4426 7 1 1 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4425 : Safe a4425 := verifySplit a4425 (join (singleton ha4426) (verifyGroup ca4425 1 5 36 342708423799222482528265))
+private def a4897 := child a4212 7927 3
+private def ca4897 := childVector a4897 [524237,3121095,1765318,661955,576706]
+private def a4898 := child a4897 8191 13
+private def ca4898 := childVector a4898 [8388561,3121095,1765318,661955,576706,1048385]
+private def a5038 := child a4898 16381 1
+private def ca5038 := childVector a5038 [8388561,3121095,12484553,1765318,14012610,12208193]
+private def a5047 := child a5038 27583 6
+private def ca5047 := childVector a5047 [8388561,33554387,50331602,12484553,49938379,12208193,18456519,25161155,14122435]
+private def a5048 := child a5047 131071 17
+private def ca5048 := childVector a5048 [33554387,50331602,12484553,49938379,12208193,18456519,73249474,25161155,14122435]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5048 : Safe a5048 := verifySplit a5048 (join (verifyGroup ca5048 0 4 68 866174029952725126240491238617142348346030796733714447) (join (verifyGroup ca5048 4 4 45 72819554993546216211210496511411151) (verifyGroup ca5048 8 1 52 1831952871528883344092063065863926997)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5047 : Safe a5047 := verifySplit a5047 (join (singleton ha5048) (verifyGroup ca5047 1 8 23 64430366928))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5038 : Safe a5038 := verifySplit a5038 (join (verifyGroup ca5038 0 3 8 15) (join (singleton ha5047) (verifyGroup ca5038 4 2 2 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4898 : Safe a4898 := verifySplit a4898 (join (verifyGroup ca4898 0 4 85 40441055745529654848348521171771651630218333624216879204626763210812) (join (verifyGroup ca4898 4 1 54 842833678396117099143212231050210204516048509690705) (singleton ha5038)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4897 : Safe a4897 := verifySplit a4897 (join (singleton ha4898) (verifyGroup ca4897 1 4 4 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4212 : Safe a4212 := verifySplit a4212 (join (verifyGroup ca4212 0 1 15 1990170020823823) (join (singleton ha4228) (join (verifyGroup ca4212 2 3 22 81162791063061910) (join (singleton ha4425) (join (verifyGroup ca4212 6 1 1 0) (singleton ha4897))))))
+private def a5304 := child a4210 1523 2
+private def ca5304 := childVector a5304 [524237,253895,110274,384451,389826]
+private def a5306 := child a5304 3967 7
+private def ca5306 := childVector a5306 [524237,384451,389826,507713]
+private def a5308 := child a5306 6007 3
+private def ca5308 := childVector a5308 [524237,1765318,389826,507713]
+private def a5311 := child a5308 6091 2
+private def ca5311 := childVector a5311 [524237,1765318,507713]
+private def a5312 := child a5311 8191 13
+private def ca5312 := childVector a5312 [8388561,33554387,8124357,12474309,16775109,67100615]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5312 : Safe a5312 := verifySplit a5312 (join (verifyGroup ca5312 0 3 94 16682280530339772519681557942331574535701823585651032296086506976617747060466509) (verifyGroup ca5312 3 3 26 42630796023981513474763))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5311 : Safe a5311 := verifySplit a5311 (join (singleton ha5312) (verifyGroup ca5311 1 2 19 7921073198843034))
+private def a5452 := child a5308 7933 1
+private def ca5452 := childVector a5452 [524237,1765318,4061635]
+private def a5453 := child a5452 8191 13
+private def ca5453 := childVector a5453 [8388561,1765318,4061635,16775109]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5453 : Safe a5453 := verifySplit a5453 (verifyGroup ca5453 0 4 96 1161138537191507674081643797674542405309048705027257536082667480986)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5452 : Safe a5452 := verifySplit a5452 (join (singleton ha5453) (verifyGroup ca5452 1 2 2 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5308 : Safe a5308 := verifySplit a5308 (join (verifyGroup ca5308 0 2 2 3) (join (singleton ha5311) (singleton ha5452)))
+private def a5552 := child a5306 6091 2
+private def ca5552 := childVector a5552 [524237,1765318,507713]
+private def a5555 := child a5552 7933 1
+private def ca5555 := childVector a5555 [524237,1765318,4061635]
+private def a5556 := child a5555 8191 13
+private def ca5556 := childVector a5556 [8388561,1765318,12474309,4061635,16775109]
+private def a5558 := child a5556 27583 6
+private def ca5558 := childVector a5558 [8388561,33554387,12474309,4061635,16775109,14122435]
+private def a5559 := child a5558 131071 17
+private def ca5559 := childVector a5559 [33554387,12474309,64987079,16775109,67100615,14122435]
+private def a5561 := child a5559 194911 5
+private def ca5561 := childVector a5561 [33554387,64987079,16775109,67100615,225959879]
+private def a5562 := child a5561 524287 19
+private def ca5562 := childVector a5562 [393740237,64987079,67100615,225959879,268433349,67108673]
+private def a5602 := child a5562 1048447 7
+private def ca5602 := childVector a5602 [393740237,225959879,268433349,67108673,1073739717,134201153]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5602 : Safe a5602 := verifySplit a5602 (join (verifyGroup ca5602 0 5 15 954207514) (verifyGroup ca5602 5 1 84 3976723586298409413999411683253371260968144996960939892060716049984775823))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5562 : Safe a5562 := verifySplit a5562 (join (verifyGroup ca5562 0 2 39 61390983032641168051998) (join (singleton ha5602) (verifyGroup ca5562 3 3 12 726572)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5561 : Safe a5561 := verifySplit a5561 (join (singleton ha5562) (verifyGroup ca5561 1 4 14 7633830859))
+private def a5729 := child a5559 262111 5
+private def ca5729 := childVector a5729 [33554387,64987079,33550145]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5729 : Safe a5729 := verifySplit a5729 (join (verifyGroup ca5729 0 2 15 492365) (verifyGroup ca5729 2 1 84 4848684378039923990519579280879666440342624503079370567827130004133966872099177549))
+private def a5830 := child a5559 220663 3
+private def ca5830 := childVector a5830 [33554387,64987079,16775109,67100615]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5830 : Safe a5830 := verifySplit a5830 (join (verifyGroup ca5830 0 2 96 206712577427980270919667523839575320508007699041367308915729100055429381375887) (verifyGroup ca5830 2 2 8 51979))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5559 : Safe a5559 := verifySplit a5559 (join (verifyGroup ca5559 0 1 1 0) (join (singleton ha5561) (join (verifyGroup ca5559 2 1 1 0) (join (singleton ha5729) (join (verifyGroup ca5559 4 1 1 0) (singleton ha5830))))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5558 : Safe a5558 := verifySplit a5558 (join (singleton ha5559) (verifyGroup ca5558 1 5 66 78439744846418244686616579729704856947395190927126026263860766))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5556 : Safe a5556 := verifySplit a5556 (join (verifyGroup ca5556 0 1 1 0) (join (singleton ha5558) (verifyGroup ca5556 2 3 3 0)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5555 : Safe a5555 := verifySplit a5555 (join (singleton ha5556) (verifyGroup ca5555 1 2 2 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5552 : Safe a5552 := verifySplit a5552 (join (verifyGroup ca5552 0 2 2 3) (singleton ha5555))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5306 : Safe a5306 := verifySplit a5306 (join (verifyGroup ca5306 0 1 1 0) (join (singleton ha5308) (join (singleton ha5552) (verifyGroup ca5306 3 1 1 3))))
+private def a6007 := child a5304 1723 2
+private def ca6007 := childVector a6007 [524237,4063179]
+private def a6008 := child a6007 8191 13
+private def ca6008 := childVector a6008 [8388561,33554387,16252877,11919811,14114759,16775109]
+private def a6009 := child a6008 131071 17
+private def ca6009 := childVector a6009 [33554387,16252877,11919811,14114759,16775109,67100615]
+private def a6021 := child a6009 253951 13
+private def ca6021 := childVector a6021 [33554387,67100615,268433349,32505665]
+private def a6022 := child a6021 524287 19
+private def ca6022 := childVector a6022 [393740237,67100615,268433349,520091589,67108673]
+private def a6024 := child a6022 1048447 7
+private def ca6024 := childVector a6024 [393740237,1596981198,268433349,520091589,2080366535,1073739717]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6024 : Safe a6024 := verifySplit a6024 (join (verifyGroup ca6024 0 2 43 36218428740989756664399893268623) (verifyGroup ca6024 2 4 70 303800480069061459518730268767776051183090176022928704029494635254305873))
+private def a6140 := child a6022 1048573 1
+private def ca6140 := childVector a6140 [393740237,1596981198,268433349,520091589,2080366535]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6140 : Safe a6140 := verifySplit a6140 (verifyGroup ca6140 0 5 96 44843080206726364622203600343922255340698738813650936411862927448011814623688483802521364365)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6022 : Safe a6022 := verifySplit a6022 (join (verifyGroup ca6022 0 1 1 0) (join (singleton ha6024) (join (verifyGroup ca6022 2 2 2 0) (singleton ha6140))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6021 : Safe a6021 := verifySplit a6021 (join (singleton ha6022) (verifyGroup ca6021 1 3 18 89932397161483))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6009 : Safe a6009 := verifySplit a6009 (join (verifyGroup ca6009 0 1 11 117622155) (join (singleton ha6021) (verifyGroup ca6009 2 4 83 2676360819103615533727678611616642898479177594253241535651979849)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6008 : Safe a6008 := verifySplit a6008 (join (singleton ha6009) (verifyGroup ca6008 1 5 84 52693550248155284911883389847384086966858528075820689723964305775272068481583898))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6007 : Safe a6007 := verifySplit a6007 (join (singleton ha6008) (verifyGroup ca6007 1 1 1 0))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha5304 : Safe a5304 := verifySplit a5304 (join (verifyGroup ca5304 0 1 1 0) (join (singleton ha5306) (join (singleton ha6007) (verifyGroup ca5304 3 2 6 25737))))
+private def a6433 := child a4210 1723 2
+private def ca6433 := childVector a6433 [524237,253895,503873,393163,761799,384451,576706,661569]
+private def a6435 := child a6433 3967 7
+private def ca6435 := childVector a6435 [524237,393163,384451,576706,661569,507713,1523265]
+private def a6526 := child a6435 6007 3
+private def ca6526 := childVector a6526 [524237,393163,661569,507713,1523265]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6526 : Safe a6526 := verifySplit a6526 (join (verifyGroup ca6526 0 3 45 2059103734686215026235727990325647) (verifyGroup ca6526 3 2 82 6404420341777295255839109927902465472072902938184937876356429620173))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6435 : Safe a6435 := verifySplit a6435 (join (verifyGroup ca6435 0 2 90 33076165725820240204106188249096740850747827513603388093475612509119334001677) (join (singleton ha6526) (verifyGroup ca6435 3 4 15 2959183660)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6433 : Safe a6433 := verifySplit a6433 (join (verifyGroup ca6433 0 1 1 3) (join (singleton ha6435) (verifyGroup ca6433 2 6 21 3418039739666182)))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4210 : Safe a4210 := verifySplit a4210 (join (verifyGroup ca4210 0 1 1 0) (join (singleton ha4212) (join (verifyGroup ca4210 2 4 61 1686233517961051753551919633242576356911955300070419) (join (singleton ha5304) (join (verifyGroup ca4210 7 1 4 651) (join (singleton ha6433) (verifyGroup ca4210 9 3 3 0)))))))
+private def a6750 := child a4209 563 2
+private def ca6750 := childVector a6750 [524237,253895,503873,110274,144066,576452]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha6750 : Safe a6750 := verifySplit a6750 (join (verifyGroup ca6750 0 4 35 73186720826750369784758420570739222) (verifyGroup ca6750 4 2 66 2420044468404141072785655934718316095790930166324749355106891))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha4209 : Safe a4209 := verifySplit a4209 (join (singleton ha4210) (join (verifyGroup ca4209 1 4 57 128892659600890691803816151929643235528910823591185) (join (singleton ha6750) (verifyGroup ca4209 6 4 29 6342354892943894157))))
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem ha0 : Safe a0 := verifySplit a0 (join (singleton ha1) (join (verifyGroup ca0 1 3 20 435444294078992587) (join (singleton ha614) (join (singleton ha3806) (join (verifyGroup ca0 6 2 4 18) (join (singleton ha4097) (join (singleton ha4209) (verifyGroup ca0 10 4 8 197067))))))))
+theorem no383_initial_absent : ¬ Counterexample a0 := ha0
 private def b0 : State := with281Initial
 private def cb0 := childVector b0 [524237,71874,63429,253895,503873,393163,215746,48705,97474,47555,95172,73671,285636,55237,442312,438849,214210]
 private def b2 := child b0 1123 2
@@ -4497,7 +4939,6 @@ private def cb119 := childVector b119 [129990601,100646856,199749574,268433349,7
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb119 : Safe b119 := verifySplit b119 (join (verifyGroup cb119 0 5 36 31775118252472560) (verifyGroup cb119 5 2 85 144862295650115120732068180272280032156453078001746089822493189777))
-#print axioms hb119
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb116 : Safe b116 := verifySplit b116 (join (verifyGroup cb116 0 2 2 0) (join (singleton hb119) (verifyGroup cb116 3 4 9 120)))
@@ -4542,7 +4983,6 @@ private def cb719 := childVector b719 [1610350540,6441402318,4294934473,64416398
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb719 : Safe b719 := verifySplit b719 (join (verifyGroup cb719 0 5 83 91395990046797379804539774604672289403590540218743229289334673) (verifyGroup cb719 5 3 48 36381617218705725822642659755820117))
-#print axioms hb719
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb701 : Safe b701 := verifySplit b701 (join (verifyGroup cb701 0 5 17 76969993) (join (singleton hb719) (verifyGroup cb701 6 2 42 110953700724851228331383747021)))
@@ -4577,7 +5017,6 @@ private theorem hb1142 : Safe b1142 := verifySplit b1142 (join (verifyGroup cb11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb537 : Safe b537 := verifySplit b537 (join (verifyGroup cb537 0 2 49 527352016458192218005052692964749) (join (singleton hb587) (join (verifyGroup cb537 3 4 11 2360470) (join (singleton hb700) (join (verifyGroup cb537 8 1 1 0) (join (singleton hb1142) (verifyGroup cb537 10 1 1 0)))))))
-#print axioms hb537
 private def b1410 := child b536 524221 1
 private def cb1410 := childVector b1410 [50331602,129990601,100646856,150970311,199749574,299624389,268433349,73596355,441578436]
 private def b1497 := child b1410 1149943 3
@@ -4620,7 +5059,6 @@ private def cb2110 := childVector b2110 [137438953439,37681627091,42059781826,84
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb2110 : Safe b2110 := verifySplit b2110 (join (verifyGroup cb2110 0 2 93 148398568840898452343792708334548158724346028794499658961142984950351) (verifyGroup cb2110 2 8 67 292607476168161364168795804159926619938865559867318859))
-#print axioms hb2110
 private def b2278 := child b2098 3121087 6
 private def cb2278 := childVector b2278 [1766326221,1610350540,1039916999,3119751111,268433349,1073739717]
 private def b2308 := child b2278 4194271 5
@@ -4659,7 +5097,6 @@ private def cb2935 := childVector b2935 [100646856,67100615,1039916999,268433349
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb2935 : Safe b2935 := verifySplit b2935 (verifyGroup cb2935 0 6 96 19856525162457880105707829963478908523476618577444172644170054301846726368095117059467)
-#print axioms hb2935
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb2934 : Safe b2934 := verifySplit b2934 (join (singleton hb2935) (verifyGroup cb2934 1 3 8 1174))
@@ -4694,7 +5131,6 @@ private theorem hb3045 : Safe b3045 := verifySplit b3045 (join (singleton hb3046
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb1948 : Safe b1948 := verifySplit b1948 (join (singleton hb1949) (join (verifyGroup cb1948 1 2 5 11) (join (singleton hb3045) (verifyGroup cb1948 4 4 26 8358309790541))))
-#print axioms hb1948
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb106 : Safe b106 := verifySplit b106 (join (singleton hb107) (join (verifyGroup cb106 1 2 39 1269369983306710818338) (join (singleton hb1948) (verifyGroup cb106 4 3 7 13))))
@@ -4735,7 +5171,6 @@ private theorem hb3895 : Safe b3895 := verifySplit b3895 (join (verifyGroup cb38
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb3774 : Safe b3774 := verifySplit b3774 (join (verifyGroup cb3774 0 1 78 45019853627583646453804321387605922933414257849418940735951) (join (verifyGroup cb3774 1 6 42 5833369621632917645515435494669) (join (singleton hb3895) (verifyGroup cb3774 8 5 81 11699949557687523895522938676519960815193155275939234097593377231))))
-#print axioms hb3774
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb3773 : Safe b3773 := verifySplit b3773 (join (singleton hb3774) (join (verifyGroup cb3773 1 11 96 1404658020697672591381464957183710990586440669878138907961439558310413) (verifyGroup cb3773 12 1 1 0)))
@@ -4774,7 +5209,6 @@ private theorem hb4476 : Safe b4476 := verifySplit b4476 (join (verifyGroup cb44
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb4275 : Safe b4275 := verifySplit b4275 (join (singleton hb4276) (join (verifyGroup cb4275 1 1 1 0) (join (singleton hb4476) (verifyGroup cb4275 3 2 2 3))))
-#print axioms hb4275
 private def b4726 := child b69 24571 2
 private def cb4726 := childVector b4726 [50331602,49938379,299630540,73021891,110395337,438131652,164299329,129990601,193462593,570232385,67100615,50321349,399426113,301928390,603856839,113223107]
 private def b4822 := child b4726 1048447 7
@@ -4825,7 +5259,6 @@ private def cb5631 := childVector b5631 [129990601,570232385,268433349,67108673,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb5631 : Safe b5631 := verifySplit b5631 (join (verifyGroup cb5631 0 4 24 1018940939486627209) (verifyGroup cb5631 4 2 94 807456996748109736025552827380716915868615290872784676054985826915871675345))
-#print axioms hb5631
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb5629 : Safe b5629 := verifySplit b5629 (join (verifyGroup cb5629 0 1 1 0) (join (singleton hb5631) (verifyGroup cb5629 2 3 41 15576384380493244877028102845466)))
@@ -4878,7 +5311,6 @@ private def cb6420 := childVector b6420 [137438953439,51136954325,37681627091,11
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb6420 : Safe b6420 := verifySplit b6420 (join (verifyGroup cb6420 0 7 36 1624900297269014745156) (verifyGroup cb6420 7 2 66 3368947185634383130530199765564273580438225477894865))
-#print axioms hb6420
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb6391 : Safe b6391 := verifySplit b6391 (join (verifyGroup cb6391 0 6 28 133039360850542571120519) (singleton hb6420))
@@ -4909,7 +5341,6 @@ private theorem hb6616 : Safe b6616 := verifySplit b6616 (join (verifyGroup cb66
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb6229 : Safe b6229 := verifySplit b6229 (join (verifyGroup cb6229 0 2 27 736602645573501775) (join (singleton hb6257) (join (verifyGroup cb6229 3 3 8 60) (join (singleton hb6616) (verifyGroup cb6229 7 3 39 240042494316614724692)))))
-#print axioms hb6229
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb6139 : Safe b6139 := verifySplit b6139 (join (verifyGroup cb6139 0 7 89 1317423763965110964143339173198131300110966715888822040720337) (join (singleton hb6229) (verifyGroup cb6139 8 3 12 6671)))
@@ -4950,7 +5381,6 @@ private def cb7836 := childVector b7836 [3196059601,1766326221,438131652,1752526
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb7836 : Safe b7836 := verifySplit b7836 (join (verifyGroup cb7836 0 10 87 193309704738103581784092635777605392865162047296538948686062644) (verifyGroup cb7836 10 1 11 6673))
-#print axioms hb7836
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb7827 : Safe b7827 := verifySplit b7827 (join (verifyGroup cb7827 0 5 8 6320) (join (singleton hb7836) (verifyGroup cb7827 6 3 14 3937814)))
@@ -4985,7 +5415,6 @@ private def cb8245 := childVector b8245 [50331602,49938379,73021891,110395337,43
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb8245 : Safe b8245 := verifySplit b8245 (join (verifyGroup cb8245 0 8 85 476169717498740559778245096924842208355981704714172255210473685837) (verifyGroup cb8245 8 3 31 130150671350011169049))
-#print axioms hb8245
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb7432 : Safe b7432 := verifySplit b7432 (join (singleton hb7433) (join (verifyGroup cb7432 1 6 11 9227) (join (singleton hb7982) (join (verifyGroup cb7432 8 2 12 29405773) (singleton hb8245)))))
@@ -5028,7 +5457,6 @@ private theorem hb8855 : Safe b8855 := verifySplit b8855 (join (verifyGroup cb88
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb8853 : Safe b8853 := verifySplit b8853 (join (verifyGroup cb8853 0 1 1 0) (join (singleton hb8855) (verifyGroup cb8853 2 3 45 1619690836331780665447555113995000235187840393)))
-#print axioms hb8853
 private def b9101 := child b8852 1048447 7
 private def cb9101 := childVector b9101 [129990601,193462593,73596355,67108673,201326145,75482945,134201153]
 private def b9176 := child b9101 1048573 1
@@ -5067,7 +5495,6 @@ private def cb9774 := childVector b9774 [33554387,50331602,49938379,129990601,19
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb9774 : Safe b9774 := verifySplit b9774 (join (verifyGroup cb9774 0 6 89 6321646812113883474871111289180788563263649938600984927620928955605) (verifyGroup cb9774 6 1 9 719))
-#print axioms hb9774
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb9511 : Safe b9511 := verifySplit b9511 (join (singleton hb9512) (join (verifyGroup cb9511 1 5 96 140086822109631852916518904756471134201850172937648096967101603794031658447636532725769) (join (verifyGroup cb9511 6 2 15 38806291149) (singleton hb9774))))
@@ -5104,7 +5531,6 @@ private theorem hb10008 : Safe b10008 := verifySplit b10008 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb10007 : Safe b10007 := verifySplit b10007 (join (singleton hb10008) (join (verifyGroup cb10007 1 6 30 10639812389934574438038) (join (verifyGroup cb10007 7 2 91 7981994561980628721515198613228916824904588495675589668409545859845371221) (verifyGroup cb10007 9 3 59 10270678269643631049074197347729879043158370861901))))
-#print axioms hb10007
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb5183 : Safe b5183 := verifySplit b5183 (join (singleton hb5184) (join (verifyGroup cb5183 1 4 60 8558788190675488902636061026675596518769681) (join (singleton hb8816) (join (singleton hb10007) (verifyGroup cb5183 7 5 87 76508327672292792115543936173090437538403912451155)))))
@@ -5145,7 +5571,6 @@ private theorem hb10658 : Safe b10658 := verifySplit b10658 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb10657 : Safe b10657 := verifySplit b10657 (join (singleton hb10658) (verifyGroup cb10657 1 4 7 790))
-#print axioms hb10657
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb10647 : Safe b10647 := verifySplit b10647 (join (verifyGroup cb10647 0 2 9 50573) (join (singleton hb10657) (verifyGroup cb10647 3 1 1 0)))
@@ -5188,7 +5613,6 @@ private theorem hb11071 : Safe b11071 := verifySplit b11071 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb11070 : Safe b11070 := verifySplit b11070 (join (singleton hb11071) (join (verifyGroup cb11070 1 3 36 831221125876893282297743) (join (verifyGroup cb11070 4 1 90 668500363946539236918314542278859329778086690301393012334265425) (verifyGroup cb11070 5 5 28 232821610617357))))
-#print axioms hb11070
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb11061 : Safe b11061 := verifySplit b11061 (join (verifyGroup cb11061 0 2 8 17) (join (singleton hb11070) (verifyGroup cb11061 3 4 10 1682)))
@@ -5233,7 +5657,6 @@ private def cb12596 := childVector b12596 [100646856,150970311,268433349,7359635
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb12596 : Safe b12596 := verifySplit b12596 (join (verifyGroup cb12596 0 3 40 893143426003894474768962650928211) (join (verifyGroup cb12596 3 2 96 51683051391341755326813499671719035167323015610445073709216808923169158922837) (verifyGroup cb12596 5 4 19 5618119427738)))
-#print axioms hb12596
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb12595 : Safe b12595 := verifySplit b12595 (join (singleton hb12596) (verifyGroup cb12595 1 6 36 3990415912685707932650763))
@@ -5266,7 +5689,6 @@ private theorem hb12499 : Safe b12499 := verifySplit b12499 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb12498 : Safe b12498 := verifySplit b12498 (join (singleton hb12499) (verifyGroup cb12498 1 7 96 131865346761428402239983600279384371387614450883650385592832773138078617121814))
-#print axioms hb12498
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb11039 : Safe b11039 := verifySplit b11039 (join (verifyGroup cb11039 0 1 20 39638299739023) (join (singleton hb11060) (join (verifyGroup cb11039 2 5 56 80155161909713879650452568287744239185034396822) (join (verifyGroup cb11039 7 1 57 1220232358936826823560211422158645162827) (join (singleton hb11809) (join (verifyGroup cb11039 9 1 8 74441) (join (singleton hb12498) (verifyGroup cb11039 11 1 1 0))))))))
@@ -5309,7 +5731,6 @@ private def cb13917 := childVector b13917 [33554387,50331602,49938379,165568455,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb13917 : Safe b13917 := verifySplit b13917 (join (verifyGroup cb13917 0 4 91 1810284005853758748694532328879679385644502551989054020331656672927113659650380126083396185) (verifyGroup cb13917 4 4 27 1367731788581077078311501))
-#print axioms hb13917
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb13566 : Safe b13566 := verifySplit b13566 (join (singleton hb13567) (join (verifyGroup cb13566 1 5 96 3668926369895240869699612149894520503623996631346522924209804024503511052081440988491399238188) (join (verifyGroup cb13566 6 2 25 2018077191994344273) (join (singleton hb13917) (verifyGroup cb13566 9 2 2 0)))))
@@ -5364,7 +5785,6 @@ private def cb15005 := childVector b15005 [137438953439,16638672843,25766633415,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb15005 : Safe b15005 := verifySplit b15005 (join (verifyGroup cb15005 0 2 92 23505994436270203594448647927016142070613790853551712807946013247594477131475618) (verifyGroup cb15005 2 4 24 269775760284087412245261))
-#print axioms hb15005
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb15004 : Safe b15004 := verifySplit b15004 (join (singleton hb15005) (join (verifyGroup cb15004 1 8 68 2614917185690263232459985118836409244523076) (verifyGroup cb15004 9 5 84 1250785272818359777848173456700102437700078620950334233)))
@@ -5399,7 +5819,6 @@ private def cb15919 := childVector b15919 [3196059601,38352715731,5297995722,105
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb15919 : Safe b15919 := verifySplit b15919 (join (verifyGroup cb15919 0 7 93 499302009393142853145317136010322535334904118925594440164737654354151053) (verifyGroup cb15919 7 5 62 568786722191137118347098819689215889020943))
-#print axioms hb15919
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb15823 : Safe b15823 := verifySplit b15823 (join (verifyGroup cb15823 0 16 95 99717841606760167595042298377340872822371123484862054918968141516477905933) (singleton hb15919))
@@ -5430,7 +5849,6 @@ private theorem hb16319 : Safe b16319 := verifySplit b16319 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb16318 : Safe b16318 := verifySplit b16318 (join (singleton hb16319) (verifyGroup cb16318 1 8 33 1968657443251994006986804))
-#print axioms hb16318
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb16275 : Safe b16275 := verifySplit b16275 (join (verifyGroup cb16275 0 4 42 7606875842595346188183133685150) (join (singleton hb16318) (verifyGroup cb16275 5 3 38 52263376976142374011597)))
@@ -5475,7 +5893,6 @@ private theorem hb16656 : Safe b16656 := verifySplit b16656 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb16597 : Safe b16597 := verifySplit b16597 (join (verifyGroup cb16597 0 5 58 1652761388474178031009859775089878738681128071377) (join (singleton hb16656) (verifyGroup cb16597 6 4 78 38926593632415473869033934701320430747356678371366021270)))
-#print axioms hb16597
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb16594 : Safe b16594 := verifySplit b16594 (join (verifyGroup cb16594 0 2 2 0) (join (singleton hb16597) (verifyGroup cb16594 3 5 23 65297482123)))
@@ -5514,7 +5931,6 @@ private def cb17804 := childVector b17804 [8388561,33554387,12484553,4718541,188
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb17804 : Safe b17804 := verifySplit b17804 (join (verifyGroup cb17804 0 3 94 152868862482639386589434257289467971000106789687807513369) (verifyGroup cb17804 3 6 39 106456349191579256799146701))
-#print axioms hb17804
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb17612 : Safe b17612 := verifySplit b17612 (join (verifyGroup cb17612 0 1 10 3343) (join (singleton hb17623) (join (verifyGroup cb17612 2 3 7 1170) (join (singleton hb17804) (verifyGroup cb17612 6 3 3 0)))))
@@ -5565,7 +5981,6 @@ private theorem hb18692 : Safe b18692 := verifySplit b18692 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb18622 : Safe b18622 := verifySplit b18622 (join (verifyGroup cb18622 0 5 69 210867584242245953756733346761580444301068579955789) (join (singleton hb18692) (join (verifyGroup cb18622 6 9 90 1217745465549193600031120825019247661801347198400308802013020580515210449) (verifyGroup cb18622 15 5 56 468390450466914824830644095757708443669))))
-#print axioms hb18622
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb18491 : Safe b18491 := verifySplit b18491 (join (verifyGroup cb18491 0 4 11 1444105) (join (verifyGroup cb18491 4 1 95 99332738839415347569613455391888092799100860605751651409035892809590723809) (join (verifyGroup cb18491 5 9 24 317279304173583) (singleton hb18622))))
@@ -5606,7 +6021,6 @@ private theorem hb19782 : Safe b19782 := verifySplit b19782 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb19669 : Safe b19669 := verifySplit b19669 (join (verifyGroup cb19669 0 7 39 1623382100121705547802) (join (verifyGroup cb19669 7 3 73 579901050458693377220614049869160178869969369) (join (singleton hb19782) (verifyGroup cb19669 11 3 11 42))))
-#print axioms hb19669
 private def b20003 := child b19583 8123383 3
 private def cb20003 := childVector b20003 [3196059601,1207959509,2147090379,4260632517,798868545,3195474371,4830953417,1811607494,1987103171,1073739717,2415914435,4831828932,2147466691]
 set_option maxRecDepth 100000 in
@@ -5649,7 +6063,6 @@ private def cb20937 := childVector b20937 [3196059601,2147090379,4260632517,3195
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb20937 : Safe b20937 := verifySplit b20937 (join (verifyGroup cb20937 0 6 73 97095398391575787948013165026256245276800716070) (verifyGroup cb20937 6 3 28 497540822886037))
-#print axioms hb20937
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb20909 : Safe b20909 := verifySplit b20909 (join (verifyGroup cb20909 0 7 27 4041498393228351002) (join (singleton hb20937) (verifyGroup cb20909 8 3 21 1000796176156687)))
@@ -5684,7 +6097,6 @@ private theorem hb21336 : Safe b21336 := verifySplit b21336 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb20872 : Safe b20872 := verifySplit b20872 (join (verifyGroup cb20872 0 3 9 4634) (join (singleton hb20882) (join (verifyGroup cb20872 4 2 2 0) (join (singleton hb21129) (join (verifyGroup cb20872 7 2 2 0) (join (singleton hb21336) (verifyGroup cb20872 10 2 17 557079)))))))
-#print axioms hb20872
 private def b21742 := child b18442 1048573 1
 private def cb21742 := childVector b21742 [1207959509,299630540,449445835,146220997,2147090379,798868545,1811607494,268433349,2130690113,905962690,441578436,1987103171,402651969,1207956033]
 private def b21792 := child b21742 4194271 5
@@ -5729,7 +6141,6 @@ private theorem hb22263 : Safe b22263 := verifySplit b22263 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb22220 : Safe b22220 := verifySplit b22220 (join (verifyGroup cb22220 0 12 42 3364719049489777229563526) (join (singleton hb22263) (verifyGroup cb22220 13 1 1 0)))
-#print axioms hb22220
 private def b22466 := child b22066 6899657 1
 private def cb22466 := childVector b22466 [3196059601,2147090379,4260632517,798868545,3195474371,4294934473,2130690113,603978946,1207957955,519896515]
 set_option maxRecDepth 100000 in
@@ -5762,7 +6173,6 @@ private theorem hb22587 : Safe b22587 := verifySplit b22587 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb18441 : Safe b18441 := verifySplit b18441 (join (singleton hb18442) (join (singleton hb22053) (join (singleton hb22587) (join (verifyGroup cb18441 3 3 74 311710361015184483192636395199344927376374625877598747) (join (verifyGroup cb18441 6 2 51 708915534253840099352411762035630795) (join (verifyGroup cb18441 8 2 74 245343768114235417451628853735028384361244115) (verifyGroup cb18441 10 4 77 1581535921190875654361942510057784884758537647614683007506997987089)))))))
-#print axioms hb18441
 private def b23075 := child b18004 190391 3
 private def cb23075 := childVector b23075 [33554387,50331602,12484553,49938379,18874319,73021891,110395337,164299329,25161155,146220226]
 private def b23076 := child b23075 524287 19
@@ -5805,7 +6215,6 @@ private def cb24019 := childVector b24019 [3196059601,1207959509,1766326221,7065
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb24019 : Safe b24019 := verifySplit b24019 (join (verifyGroup cb24019 0 4 85 1022578363927687520983806301739032582451828601669440295504563065532807679241) (verifyGroup cb24019 4 10 92 3099790718363132682749557523182654260224697062909195488221287999597593551))
-#print axioms hb24019
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb23950 : Safe b23950 := verifySplit b23950 (join (verifyGroup cb23950 0 15 68 374146446892710590340266471978776343463558) (join (singleton hb24019) (verifyGroup cb23950 16 1 1 0)))
@@ -5842,7 +6251,6 @@ private theorem hb24409 : Safe b24409 := verifySplit b24409 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb24405 : Safe b24405 := verifySplit b24405 (join (verifyGroup cb24405 0 3 3 0) (join (singleton hb24409) (verifyGroup cb24405 4 3 18 80421119898435)))
-#print axioms hb24405
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb24394 : Safe b24394 := verifySplit b24394 (join (verifyGroup cb24394 0 5 10 461928) (join (singleton hb24405) (verifyGroup cb24394 6 4 10 36877)))
@@ -5881,7 +6289,6 @@ private theorem hb24554 : Safe b24554 := verifySplit b24554 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb24552 : Safe b24552 := verifySplit b24552 (join (verifyGroup cb24552 0 1 1 0) (join (singleton hb24554) (verifyGroup cb24552 2 3 13 15092548171)))
-#print axioms hb24552
 private def b24800 := child b24549 16381 1
 private def cb24800 := childVector b24800 [8388561,4063179,3121095,6094794,1572546,2358849,1724610,6898628]
 private def b24808 := child b24800 24571 2
@@ -5928,7 +6335,6 @@ private def cb25443 := childVector b25443 [1610350540,6441402318,1031929803,3095
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb25443 : Safe b25443 := verifySplit b25443 (join (verifyGroup cb25443 0 4 47 500519285303609231386940474661379593) (join (verifyGroup cb25443 4 2 94 106292020910846413104382882851206459657138063948037939362014319462949853608678638289) (verifyGroup cb25443 6 1 14 361423)))
-#print axioms hb25443
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb25442 : Safe b25442 := verifySplit b25442 (join (singleton hb25443) (join (verifyGroup cb25442 1 3 14 302064333) (join (verifyGroup cb25442 4 1 95 366872884883328835538219227293489053844977499958316861503830339348776306523847025747) (verifyGroup cb25442 5 2 5 203))))
@@ -5965,7 +6371,6 @@ private theorem hb25962 : Safe b25962 := verifySplit b25962 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb25883 : Safe b25883 := verifySplit b25883 (join (verifyGroup cb25883 0 3 78 730367520104990979785256046625275238516730805522492946315223569) (join (singleton hb25962) (verifyGroup cb25883 4 2 6 26)))
-#print axioms hb25883
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb25882 : Safe b25882 := verifySplit b25882 (join (singleton hb25883) (join (verifyGroup cb25882 1 2 94 9959914916550841812601121017433308051938664092641315051354147521508139059106) (verifyGroup cb25882 3 2 18 3503505613)))
@@ -6006,7 +6411,6 @@ private theorem hb26186 : Safe b26186 := verifySplit b26186 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb26184 : Safe b26184 := verifySplit b26184 (join (verifyGroup cb26184 0 1 1 0) (join (singleton hb26186) (verifyGroup cb26184 2 2 10 199962)))
-#print axioms hb26184
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb26183 : Safe b26183 := verifySplit b26183 (join (singleton hb26184) (verifyGroup cb26183 1 3 9 101131))
@@ -6051,7 +6455,6 @@ private theorem hb26700 : Safe b26700 := verifySplit b26700 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb26697 : Safe b26697 := verifySplit b26697 (join (verifyGroup cb26697 0 2 2 0) (join (singleton hb26700) (verifyGroup cb26697 3 2 2 6)))
-#print axioms hb26697
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb26696 : Safe b26696 := verifySplit b26696 (join (singleton hb26697) (verifyGroup cb26696 1 2 5 1558))
@@ -6090,7 +6493,6 @@ private def cb27181 := childVector b27181 [3196059601,3508174793,7016349642,8553
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb27181 : Safe b27181 := verifySplit b27181 (join (verifyGroup cb27181 0 10 90 144813305363654525396321334966948688988795834298093171986454339672) (verifyGroup cb27181 10 5 25 64798781576862697741))
-#print axioms hb27181
 private def b27297 := child b27180 863231 10
 private def cb27297 := childVector b27297 [3196059601,386583873,3092671428,1597834691,399426113,301928390,603856839,268433349,2130690113,220987074,3535794118]
 private def b27318 := child b27297 4194271 5
@@ -6135,7 +6537,6 @@ private theorem hb28442 : Safe b28442 := verifySplit b28442 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb28274 : Safe b28274 := verifySplit b28274 (join (verifyGroup cb28274 0 10 95 1819840820352126577906135222935354437562506072729601046) (join (verifyGroup cb28274 10 4 72 4058052940452653421508368170919758322745939186471852114825) (join (singleton hb28442) (join (verifyGroup cb28274 15 6 76 22448828284963551608700372514002655454424027153639334) (verifyGroup cb28274 21 2 56 3991254119405227347705535662247)))))
-#print axioms hb28274
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb28084 : Safe b28084 := verifySplit b28084 (join (verifyGroup cb28084 0 9 80 5788260815383137456124327386966632067230396827605526190707999445) (join (verifyGroup cb28084 9 5 96 4642381511316479805586624412310860495465950106508331541570523896016700573) (join (verifyGroup cb28084 14 2 13 106515) (join (singleton hb28274) (verifyGroup cb28084 17 3 3 0)))))
@@ -6174,7 +6575,6 @@ private def cb29706 := childVector b29706 [50331602,55246794,54815171,219260869,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb29706 : Safe b29706 := verifySplit b29706 (join (verifyGroup cb29706 0 9 82 38231521896922710708876233595007441064191950790100449999584811938817943) (verifyGroup cb29706 9 2 35 1401147991463619042865119833))
-#print axioms hb29706
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb29491 : Safe b29491 := verifySplit b29491 (join (verifyGroup cb29491 0 1 58 12582318806907256820193328064486822104908887) (join (verifyGroup cb29491 1 2 90 47080211863676442663644238785160544637852258799320345645917) (join (verifyGroup cb29491 3 7 66 173565761625294690667464838105098946363636672883509502419) (join (singleton hb29706) (verifyGroup cb29491 11 5 24 17848520)))))
@@ -6219,7 +6619,6 @@ private def cb30795 := childVector b30795 [137438953439,56572772308,37715109570,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb30795 : Safe b30795 := verifySplit b30795 (join (verifyGroup cb30795 0 8 65 1724535601660130762840679369576887001279563535282045133) (verifyGroup cb30795 8 3 54 6216556699459029524748059394255668437971))
-#print axioms hb30795
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb30794 : Safe b30794 := verifySplit b30794 (join (singleton hb30795) (verifyGroup cb30794 1 4 28 98872451663406948092713490))
@@ -6252,7 +6651,6 @@ private theorem hb31148 : Safe b31148 := verifySplit b31148 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb31053 : Safe b31053 := verifySplit b31053 (join (verifyGroup cb31053 0 7 94 61135636736584100024594388174755641459181570907318350206071583769559) (join (singleton hb31148) (verifyGroup cb31053 8 4 14 362134)))
-#print axioms hb31053
 private def b31367 := child b31052 107903 7
 private def cb31367 := childVector b31367 [8388561,33554387,16775109,37741508,27623106]
 private def b31368 := child b31367 131071 17
@@ -6287,7 +6685,6 @@ private theorem hb27000 : Safe b27000 := verifySplit b27000 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb26999 : Safe b26999 := verifySplit b26999 (join (singleton hb27000) (verifyGroup cb26999 1 8 19 3495955213))
-#print axioms hb26999
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb26638 : Safe b26638 := verifySplit b26638 (join (singleton hb26639) (join (verifyGroup cb26638 1 4 7 11) (join (singleton hb26999) (verifyGroup cb26638 6 3 3 0))))
@@ -6334,7 +6731,6 @@ private def cb32857 := childVector b32857 [33554387,50331602,55246794,37404616,1
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb32857 : Safe b32857 := verifySplit b32857 (join (verifyGroup cb32857 0 1 96 7689876727135288607421078356020144203810392854947404254604581601523002029143) (verifyGroup cb32857 1 5 12 723209))
-#print axioms hb32857
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb32506 : Safe b32506 := verifySplit b32506 (join (verifyGroup cb32506 0 5 62 10812132194537980205537854984484969263991319322837955413) (join (singleton hb32569) (join (verifyGroup cb32506 6 3 61 53959465067940844162920463445717325074108890233476175) (singleton hb32857))))
@@ -6383,7 +6779,6 @@ private theorem hb33642 : Safe b33642 := verifySplit b33642 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb33640 : Safe b33640 := verifySplit b33640 (join (verifyGroup cb33640 0 1 1 0) (join (singleton hb33642) (verifyGroup cb33640 2 3 3 0)))
-#print axioms hb33640
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb33616 : Safe b33616 := verifySplit b33616 (join (verifyGroup cb33616 0 4 23 224345656077) (join (singleton hb33640) (verifyGroup cb33616 5 1 1 0)))
@@ -6414,7 +6809,6 @@ private theorem hb34138 : Safe b34138 := verifySplit b34138 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb33544 : Safe b33544 := verifySplit b33544 (join (singleton hb33545) (join (verifyGroup cb33544 1 3 15 1237802615497) (join (singleton hb34018) (join (verifyGroup cb33544 5 2 6 13) (join (singleton hb34138) (verifyGroup cb33544 8 1 1 0))))))
-#print axioms hb33544
 private def b34293 := child b33513 262111 5
 private def cb34293 := childVector b34293 [33554387,50331602,195035087,18702279,37404616,36235715,82868675,33550145]
 private def b34351 := child b34293 524221 1
@@ -6453,7 +6847,6 @@ private theorem hb34632 : Safe b34632 := verifySplit b34632 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb34630 : Safe b34630 := verifySplit b34630 (join (verifyGroup cb34630 0 1 1 0) (join (singleton hb34632) (verifyGroup cb34630 2 8 67 804402430965248008464420893168615160389446150)))
-#print axioms hb34630
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb34629 : Safe b34629 := verifySplit b34629 (join (singleton hb34630) (verifyGroup cb34629 1 6 21 53601293325350))
@@ -6490,7 +6883,6 @@ private theorem hb35299 : Safe b35299 := verifySplit b35299 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb32338 : Safe b32338 := verifySplit b32338 (join (verifyGroup cb32338 0 1 68 12726350085780392796389973494543944865) (join (singleton hb32407) (join (verifyGroup cb32338 2 1 1 3) (join (singleton hb33360) (join (singleton hb33512) (join (singleton hb34629) (join (singleton hb34961) (join (verifyGroup cb32338 7 1 1 0) (join (singleton hb35070) (join (verifyGroup cb32338 9 4 4 0) (join (singleton hb35299) (verifyGroup cb32338 14 4 21 158572631737750))))))))))))
-#print axioms hb32338
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb32337 : Safe b32337 := verifySplit b32337 (join (singleton hb32338) (verifyGroup cb32337 1 9 20 848306479156))
@@ -6541,7 +6933,6 @@ private theorem hb35717 : Safe b35717 := verifySplit b35717 (join (singleton hb3
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb35707 : Safe b35707 := verifySplit b35707 (join (verifyGroup cb35707 0 3 9 50571) (singleton hb35717))
-#print axioms hb35707
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb35704 : Safe b35704 := verifySplit b35704 (join (verifyGroup cb35704 0 2 2 0) (join (singleton hb35707) (verifyGroup cb35704 3 1 1 0)))
@@ -6584,7 +6975,6 @@ private def cb36617 := childVector b36617 [33554387,50331602,55246794,129990601,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb36617 : Safe b36617 := verifySplit b36617 (join (verifyGroup cb36617 0 5 95 106344631400757179153679940168282236310957061202860345330159328033942558647437025875) (verifyGroup cb36617 5 1 4 11))
-#print axioms hb36617
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb35950 : Safe b35950 := verifySplit b35950 (join (singleton hb35951) (join (verifyGroup cb35950 1 4 22 1517757143567) (join (singleton hb36514) (join (singleton hb36617) (verifyGroup cb35950 7 3 11 1180363)))))
@@ -6621,7 +7011,6 @@ private theorem hb36876 : Safe b36876 := verifySplit b36876 (join (singleton hb3
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb36868 : Safe b36868 := verifySplit b36868 (join (verifyGroup cb36868 0 3 7 52) (singleton hb36876))
-#print axioms hb36868
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb36867 : Safe b36867 := verifySplit b36867 (join (singleton hb36868) (verifyGroup cb36867 1 6 42 7463909832577629747765375584))
@@ -6658,7 +7047,6 @@ private theorem hb37176 : Safe b37176 := verifySplit b37176 (join (singleton hb3
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb37175 : Safe b37175 := verifySplit b37175 (join (singleton hb37176) (verifyGroup cb37175 1 3 17 22476105524875))
-#print axioms hb37175
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb37125 : Safe b37125 := verifySplit b37125 (join (verifyGroup cb37125 0 5 49 197194878025457847953963388958726517994317) (join (singleton hb37175) (verifyGroup cb37125 6 1 1 0)))
@@ -6697,7 +7085,6 @@ private def cb37720 := childVector b37720 [219260869,1207959509,662962124,299630
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb37720 : Safe b37720 := verifySplit b37720 (verifyGroup cb37720 0 15 96 4963328581386505357681976306908997803465269458326394866729754648790168890184350991755)
-#print axioms hb37720
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb37719 : Safe b37719 := verifySplit b37719 (join (singleton hb37720) (verifyGroup cb37719 1 14 86 8426835663961533511162798874878521541227667391147674124295894172555))
@@ -6744,7 +7131,6 @@ private theorem hb38199 : Safe b38199 := verifySplit b38199 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb38198 : Safe b38198 := verifySplit b38198 (join (singleton hb38199) (verifyGroup cb38198 1 5 21 15974536))
-#print axioms hb38198
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb38170 : Safe b38170 := verifySplit b38170 (join (verifyGroup cb38170 0 4 27 207315018257) (join (singleton hb38198) (verifyGroup cb38170 5 1 1 3)))
@@ -6785,7 +7171,6 @@ private def cb38948 := childVector b38948 [219260869,129990601,1031800773,193462
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb38948 : Safe b38948 := verifySplit b38948 (join (verifyGroup cb38948 0 6 93 24304512249771936738224636432118160640065647699006818373298719380014510) (verifyGroup cb38948 6 2 54 12604994858269451621655467094482673887117785))
-#print axioms hb38948
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb38671 : Safe b38671 := verifySplit b38671 (join (singleton hb38672) (join (verifyGroup cb38671 1 9 68 176837991521719841756802589420541312249689005718564669285263) (join (singleton hb38948) (verifyGroup cb38671 11 1 1 0))))
@@ -6822,7 +7207,6 @@ private theorem hb39520 : Safe b39520 := verifySplit b39520 (join (verifyGroup c
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb39518 : Safe b39518 := verifySplit b39518 (join (verifyGroup cb39518 0 1 1 0) (join (singleton hb39520) (verifyGroup cb39518 2 5 96 24064791556482368202291358903570034637865568029987501929993445484616)))
-#print axioms hb39518
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb39517 : Safe b39517 := verifySplit b39517 (join (singleton hb39518) (verifyGroup cb39517 1 3 3 0))
@@ -6836,7 +7220,15 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem hb0 : Safe b0 := verifySplit b0 (join (verifyGroup cb0 0 1 1 0) (join (singleton hb2) (join (singleton hb26610) (join (verifyGroup cb0 3 4 23 13506365621647) (join (singleton hb32337) (join (singleton hb35478) (join (singleton hb37718) (join (singleton hb38006) (join (singleton hb38151) (verifyGroup cb0 12 5 32 12194481028576848394946206))))))))))
 theorem with281_initial_absent : ¬ Counterexample b0 := hb0
-#print axioms with281_initial_absent
 end FleetCertificate.ForestChunks
 
 end
+
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2.H2 := by
+  apply FleetInitialSupport.solution_of_root_exclusions
+  · change ¬ FleetCertificate.Counterexample FleetCertificate.no383Initial
+    exact FleetCertificate.ForestChunks.no383_initial_absent
+  · change ¬ FleetCertificate.Counterexample FleetCertificate.with281Initial
+    exact FleetCertificate.ForestChunks.with281_initial_absent
+
+#print axioms OMA.solution
