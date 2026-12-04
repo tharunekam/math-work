@@ -92,7 +92,7 @@ theorem terminal {k : ℕ} (hk : 0 < k) (e : ℕ → ℝ) (r : ℂ) (w : ℝ)
   have h1 := mul_le_mul_of_nonneg_left hdiv hk'.le
   have h2 := mul_le_mul_of_nonneg_right h1 (positive hk e k).le
   have h3 := mul_le_mul_of_nonneg_left hsize (by positivity : 0≤2*K*w)
-  rw [←hK2] at h2
+  rw [←hK2] at h2 ⊢
   nlinarith only [h2,h3,hsmall]
 
 end WastlundQueueEnergyRadius
