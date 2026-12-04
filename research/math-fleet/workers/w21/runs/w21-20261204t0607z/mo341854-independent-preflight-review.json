@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-04T06:26:16Z",
+  "reviewer": "independent pr-cleanup-audit agent",
+  "target": "mo-341854",
+  "existing_pr": "https://github.com/lefttosolve2/open-math-agents/pull/177886",
+  "review_scope": "Preparation review of exact inputs and the proposed W21 original-checker workflow; no remote mutation and no Lean execution by this reviewer.",
+  "result": "PASS_FOR_EXECUTION",
+  "blocking_findings": [],
+  "bindings": {
+    "candidate_head": "67a0d8a2ad041598284671e9e815b16821185c24",
+    "candidate_sha256": "dfdf39d49e22a936c9b4cda659e7948264adf2db64ada12f69cb31aaca06c69c",
+    "candidate_blob": "27be221169753ea9af86f3c5033851d19e3ec38a",
+    "candidate_bytes": 41359,
+    "statement_sha256": "fcc6235da321b489f1117aba299fcc55d77acaaaf9ab5c3cc411078eb4879a46",
+    "statement_blob": "1535df1f7261d69c9f6aa95c9b30aa5aacb8f33f",
+    "statement_bytes": 3695,
+    "checker_commit": "93e15ed7d4ecd8dba1e2b07622e4ed98346e7969",
+    "request_sha256": "fede7e86077b9cd6493f278e1f23d490566eabb6320000e22c2097cc18f5e8eb",
+    "driver_sha256": "8408b903d1314c08a8409f139ac04570333fad48241a39368370bf3dfab471c4",
+    "workflow_sha256": "7449b8605962bb639dd9adf8d2c1b5b4c4a0db940a7ed14571547e33493651d0",
+    "checker_script_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf"
+  },
+  "findings": [
+    {
+      "check": "Exact PR source",
+      "result": "pass",
+      "evidence": "Independently computed SHA-256, Git blob and byte count of the archived proof; they match PR177886's current-head binding and its accepted historical proof. No candidate modification is proposed."
+    },
+    {
+      "check": "Unweakened statement",
+      "result": "pass",
+      "evidence": "Read the entire 3,695-byte statement and the proof's final declaration. OMA.solution has type_of% @OMA.S_mo_341854.main, retaining every natural n,k satisfying the dimension equation, existence of k complex involutions, existential orientation, linear independence and full spanning. Official root-qualified guard checks exactly that target. The canonical statement's sole template sorry is not removed or replaced; transitive use of its axiom would fail the official audit."
+    },
+    {
+      "check": "Candidate admission",
+      "result": "pass",
+      "evidence": "Proof imports only OMAStatements.S_mo_341854. Textual review found no sorry, admit, axiom, native_decide, unsafe, run_tac, elab or #eval in the candidate. Final soundness remains the kernel's responsibility."
+    },
+    {
+      "check": "Original checker invocation",
+      "result": "pass",
+      "evidence": "Driver runs python3 -I tools/lint.py and then bash tools/check.sh proofs/mo-341854.lean <absolute results/verdict.json>. Eleven checker/policy paths are pinned to Git blobs and verified before/after. Driver source is byte-identical to the prior generic checker-refresh driver. Reviewed current-check.sh bytes match the recorded canonical script hash."
+    },
+    {
+      "check": "No replaced runtime/source",
+      "result": "pass",
+      "evidence": "Workflow checks out pinned checker and Formal Conjectures commits. Driver verifies canonical prerequisite Git membership, absence of an incumbent candidate proof, unique staged module, input bytes, package commits and unchanged tracked package sources. Only the original checker's lakefile.toml library registration is allowed as a tracked Formal checkout change."
+    },
+    {
+      "check": "Compiler and dependencies",
+      "result": "pass",
+      "evidence": "Independently compared archived lean-toolchain and lake-manifest.json with request pins. Lean4.33.1 compiler commit819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Formal9097e2f90e66d2f6244209cb1c07f7120d17ec53 and all nine locked dependency revisions agree. Archived official elan installer matches SHA256a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53. The manager version itself is intentionally downloaded from its official source and logged; Lean/compiler/dependencies are pinned and verified."
+    },
+    {
+      "check": "Nonce and axioms",
+      "result": "pass",
+      "evidence": "Original check.sh generates a random final nonce and binds both marker and axiom report to JSON diagnostic source file/line. Driver additionally requires the accepted reason and one final theorem-specific report after the marker; allowed set is propext, Classical.choice, Quot.sound. Receipt parsing does not substitute for the original checker's judgment."
+    },
+    {
+      "check": "Return code and receipts",
+      "result": "pass",
+      "evidence": "official_checked is set only after exit0, accepted original verdict, exact lint identity and all source/runtime checks. Failures and missing verdicts remain unsuccessful. Raw stdout/stderr, original verdict, invocation argv/exitcode, compiler version/hash and checksums are preserved. Always-run workflow receipt handling emits infrastructure_fault when no driver result exists, never a fabricated acceptance."
+    },
+    {
+      "check": "Workflow scope",
+      "result": "pass",
+      "evidence": "Workflow is limited to research/math-fleet/w21 and its exact packet paths in tharunekam/math-work. Permissions are contents:read; all checkout and artifact actions are commit-pinned; checkout persist-credentials:false. No checkout, mutation or publication to a proof fork or canonical upstream is requested by the job."
+    }
+  ],
+  "next_action": "Root has reported completed prelaunch checks. Commit the exact final reviewed packet; inspect the completed runner result, original raw verdict, exit status, nonce-bound axiom report and source/runtime receipts. This review is permission to use the prepared plan within the already authorized task, not a claim of Lean acceptance or upstream merge.",
+  "official_checked": false,
+  "upstream_merged": false,
+  "repin_review": {
+    "result": "pass",
+    "direct_source_baseline_commit": "8126da9271f0e6aa5089621a7f04cd63d39fe755",
+    "launch_checker_commit": "93e15ed7d4ecd8dba1e2b07622e4ed98346e7969",
+    "launch_equality_verified": false,
+    "workflow_delta": "Replacing only the launch SHA in the final workflow with the baseline SHA reproduces the originally reviewed workflow SHA2569a51ccf09928061cbb9195b0b707caa95404d07e47fac7d3c3938ec70883b09a, proving this is the sole workflow change.",
+    "request_delta": "Launch checker pin, coordination preflight evidence and observation metadata updated. Proof/head/statement/runtime/expected lint and eleven expected checker blobs remain unchanged. Request, provenance and README now explicitly distinguish direct baseline source observations from mandatory equality checks at the launch commit.",
+    "runner_condition": "The original driver must establish all eleven expected policy blobs, exact canonical statement, candidate absence, unique module and catalog/runtime bindings against launch commit93e15ed7d4ecd8dba1e2b07622e4ed98346e7969 before reporting an accepted result. Any mismatch produces failure, not a reused accepted receipt.",
+    "parent_prelaunch_report": {
+      "pr_open_at_expected_head": true,
+      "cleanup_generation": 1,
+      "operations_revision": 290,
+      "matching_run_in_latest_100": false
+    }
+  }
+}

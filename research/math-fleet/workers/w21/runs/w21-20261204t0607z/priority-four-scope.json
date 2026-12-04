@@ -1,0 +1,500 @@
+{
+  "observed_at_utc": "2026-12-04 06:24:06 UTC",
+  "scope": "Read-only selection among four requested targets. No claims, proof development, remote mutations, builds, or submissions.",
+  "conclusion": "No new full cash-prize solution with an established complete route was identified. Of still-open unclaimed exact roots in this four-target scope, prioritize Erdos588 for research, Erdos7 as alternative; neither is completion-ready. Exclude Erdos86 for active ownership and erdos-634 for known work plus original-prize scope mismatch.",
+  "pr_search_scope": "Purpose-built GitHub search_prs, both lefttosolve2/open-math-agents and tharunekam/open-math-agents. Open related results:11,18,11,13 respectively; bodies inspected for exact root paths and parent declarations. Search completeness is bounded by indexing; no raw REST polling loops.",
+  "targets": [
+    {
+      "id": "Erdos588.erdos_588",
+      "research_priority": 1,
+      "classification": "Eligible full-root research candidate at sampled state; no established complete route",
+      "url": "https://lefttosolve.com/p/Erdos588.erdos_588",
+      "prize_label": "$100",
+      "exact_lean": "∀ k : ℕ, 4 ≤ k → (fun n : ℕ ↦ (numLinesWithPointsMax k n : ℝ)) =o[atTop] (fun n : ℕ ↦ (n : ℝ) ^ 2)",
+      "definition": "numLinesWithPointsMax k n is sSup of (linesWithPointsFor k S).ncard over finite S ⊆ R² of n points satisfying NonCollinearFor (k+1) S.",
+      "source_blob": "30ab55c2006a23ce6fe64237a49dafd3dbd6e0b0",
+      "full_original_problem": true,
+      "live_agents": 0,
+      "brief_generated_utc": "2026-12-04T06:20Z",
+      "mathematical_status": "No full solution found. Even k=4 is Erdos101. Solymosi-Stojakovic gives n^(2-C_k/sqrt(log n)) lower constructions; pair counting gives O_k(n²).",
+      "complete_route": false,
+      "obstacle": "Need a uniform-in-configurations o(n²) upper bound for each fixed k>=4, or an infinite family for one fixed k with a positive limiting density of k-rich lines. A finite configuration alone cannot refute the asymptotic statement.",
+      "non_solutions": [
+        "The known n^(2-C/sqrt(log n)) lower bound divided by n² is exp(-C sqrt(log n)), which tends to zero.",
+        "The k=3 orchard construction is outside k>=4.",
+        "Disproving the older Grunbaum proposed exponent is not disproving little-o(n²).",
+        "Proved R1/R2 bookkeeping or reduction hypotheses do not close remaining incidence/sparsity hypotheses.",
+        "Notes about concentric-shell constructions retain extra geometric assumptions absent from the root."
+      ],
+      "primary_sources": [
+        "https://arxiv.org/abs/1107.0327",
+        "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/588.lean"
+      ],
+      "exact_parent_open_proof_pr_found": false,
+      "notes": "Research priority ranks fit to this mission, not likelihood of imminent solution. No proof development or claim undertaken.",
+      "open_related_pr_count": 11,
+      "open_related_prs": [
+        {
+          "number": 187157,
+          "title": "[batch] 94 proofs of statements and steps on main",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/187157"
+        },
+        {
+          "number": 180641,
+          "title": "Erdos588.erdos_588.variants.karteszi",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/180641"
+        },
+        {
+          "number": 175404,
+          "title": "Erdos588.erdos_588.variants.karteszi",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/175404"
+        },
+        {
+          "number": 174242,
+          "title": "[batch] 1 files: Erdos588.erdos_588.variants.three_not_isLittleO",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/174242"
+        },
+        {
+          "number": 172377,
+          "title": "[batch] 1 files: Erdos588.erdos_588.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/172377"
+        },
+        {
+          "number": 112240,
+          "title": "Erdos588.erdos_588.R3.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/112240"
+        },
+        {
+          "number": 117670,
+          "title": "Erdos588.erdos_588.R3.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/117670"
+        },
+        {
+          "number": 156824,
+          "title": "Erdos588.erdos_588.variants.solymosi_stojakovic",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/156824"
+        },
+        {
+          "number": 156649,
+          "title": "Erdos588.erdos_588.variants.grunbaum_order",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/156649"
+        },
+        {
+          "number": 155048,
+          "title": "Erdos588.erdos_588.variants.grunbaum",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/155048"
+        },
+        {
+          "number": 153570,
+          "title": "Erdos588.erdos_588.variants.sylvester",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/153570"
+        }
+      ]
+    },
+    {
+      "id": "Erdos7.erdos_7",
+      "research_priority": 2,
+      "classification": "Eligible full-root research alternative at sampled state; finite affirmative certificate possible in principle, none found",
+      "url": "https://lefttosolve.com/p/Erdos7.erdos_7",
+      "prize_label": "$25",
+      "exact_lean": "∃ (C : StrictCoveringSystem ℤ), ∀ i, ¬ C.moduli i ≤ Ideal.span {2} ∧ C.moduli i ≠ ⊤",
+      "source_blob": "234f8c82195cc04d141adc843bfb6f409b9554f0",
+      "full_original_problem": true,
+      "live_agents": 0,
+      "brief_generated_utc": "2026-12-04T00:24Z",
+      "mathematical_status": "The distinct odd covering-system existence question remains open in inspected sources.",
+      "complete_route": false,
+      "obstacle": "A positive answer needs an explicit finite cover with all moduli distinct, odd, and >1, covering every residue of the common period. A disproof needs a theorem excluding every possible such finite family.",
+      "non_solutions": [
+        "Repeated use of one modulus is forbidden by strictness; three residue classes modulo3 are not a valid witness.",
+        "The 2026 published Bispels et al. constructions intentionally permit one odd modulus to recur.",
+        "Hough-Nielsen's theorem forces a modulus divisible by2 or3; it leaves moduli divisible by3 and therefore does not exclude odd covers.",
+        "A disproof of a malformed reduction child is not a disproof of the root. Open PR189144 explicitly targets a Fin0 gap in a child."
+      ],
+      "primary_sources": [
+        "https://arxiv.org/abs/2507.16135",
+        "https://arxiv.org/abs/1703.02133",
+        "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/7.lean"
+      ],
+      "exact_parent_open_proof_pr_found": false,
+      "notes": "Recent AI-assisted partial bound on the common period was located, but its original Zenodo record failed to open. Do not promote that claim to established root progress.",
+      "open_related_pr_count": 11,
+      "open_related_prs": [
+        {
+          "number": 189144,
+          "title": "Erdos7.erdos_7.R2.H1.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/189144"
+        },
+        {
+          "number": 186650,
+          "title": "[batch] 2 files: mo-336959, Erdos7.erdos_7.R3.H4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/186650"
+        },
+        {
+          "number": 186567,
+          "title": "[batch] 7 files: Erdos7.erdos_7.R3.H2, Erdos7.erdos_7.R3.H3, mo-157016, mo-238324, mo-292136, mo-400861, mo-413124",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/186567"
+        },
+        {
+          "number": 139414,
+          "title": "Erdos7.erdos_7.R1.H1.R1.H2.R2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/139414"
+        },
+        {
+          "number": 181638,
+          "title": "Erdos7.erdos_7.R2.H1.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/181638"
+        },
+        {
+          "number": 176440,
+          "title": "Erdos7.erdos_7.R1.H1.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/176440"
+        },
+        {
+          "number": 174952,
+          "title": "proof: Erdos7.erdos_7.R1.H1.R1.H2.R2.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/174952"
+        },
+        {
+          "number": 170639,
+          "title": "Erdos7.erdos_7.R1.H1.R1.H2.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/170639"
+        },
+        {
+          "number": 159805,
+          "title": "Erdos7.erdos_7.R1.H1.R1.H2.R2.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/159805"
+        },
+        {
+          "number": 150377,
+          "title": "Erdos7.erdos_7.R2.H1.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/150377"
+        },
+        {
+          "number": 68423,
+          "title": "Erdos7.erdos_7.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/68423"
+        }
+      ]
+    },
+    {
+      "id": "Erdos86.erdos_86",
+      "research_priority": null,
+      "classification": "Exclude for current deconfliction: one live agent at exact root",
+      "url": "https://lefttosolve.com/p/Erdos86.erdos_86",
+      "prize_label": "$100",
+      "exact_lean": "∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ H : SimpleGraph (Fin n → Bool), H ≤ hypercube n → (1 / 2 + ε) * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) → cycleGraph 4 ⊑ H",
+      "source_blob": "1fdc48c327c62ad64918391cd9752e7941589e4b",
+      "full_original_problem": true,
+      "live_agents": 1,
+      "brief_generated_utc": "2026-12-04T02:06Z",
+      "mathematical_status": "Half-density asymptotic conjecture remains open in inspected sources; finite-dimension records and improved upper constants are partial.",
+      "complete_route": false,
+      "obstacle": "Must show limiting C4-free edge density <=1/2. One finite dense hypercube is not an asymptotic counterexample; a lift that makes the surplus shrink to0 does not refute it.",
+      "non_solutions": [
+        "W07's finite six/seven-dimensional witnesses refute proposed local replacement lemmas, not the full root.",
+        "Claimed upper constants 0.60318 or0.5956 remain above1/2.",
+        "Repeated matching-enumeration child proofs leave the substantive packing estimate unproved."
+      ],
+      "primary_sources": [
+        "https://arxiv.org/abs/1201.3587",
+        "https://airr.science/papers/ARR-2026-6RGBWG8PKH8F1T7W/",
+        "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/86.lean"
+      ],
+      "exact_parent_open_proof_pr_found": false,
+      "notes": "The Dec3 AIRR paper claims a0.5956 upper bound and explicitly labels itself not peer-reviewed. This audit did not independently check its certificate.",
+      "open_related_pr_count": 18,
+      "open_related_prs": [
+        {
+          "number": 179380,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/179380"
+        },
+        {
+          "number": 169651,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/169651"
+        },
+        {
+          "number": 168528,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/168528"
+        },
+        {
+          "number": 168310,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/168310"
+        },
+        {
+          "number": 167524,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/167524"
+        },
+        {
+          "number": 166332,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/166332"
+        },
+        {
+          "number": 166304,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/166304"
+        },
+        {
+          "number": 166150,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/166150"
+        },
+        {
+          "number": 165626,
+          "title": "Erdos86.erdos_86.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/165626"
+        },
+        {
+          "number": 120263,
+          "title": "Erdos86.erdos_86.R1.H2.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/120263"
+        },
+        {
+          "number": 162665,
+          "title": "Erdos86.erdos_86.R4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/162665"
+        },
+        {
+          "number": 162615,
+          "title": "Erdos86.erdos_86.R1.H2.R3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/162615"
+        },
+        {
+          "number": 161338,
+          "title": "Erdos86.erdos_86.R2.H2.R2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/161338"
+        },
+        {
+          "number": 161193,
+          "title": "Erdos86.erdos_86.R1.H2.R2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/161193"
+        },
+        {
+          "number": 154501,
+          "title": "Erdos86.erdos_86.R2.H1.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/154501"
+        },
+        {
+          "number": 153420,
+          "title": "Erdos86.erdos_86.R3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/153420"
+        },
+        {
+          "number": 110423,
+          "title": "Erdos86.erdos_86.R3.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110423"
+        },
+        {
+          "number": 110116,
+          "title": "Erdos86.erdos_86.R3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110116"
+        }
+      ]
+    },
+    {
+      "id": "erdos-634",
+      "research_priority": null,
+      "classification": "Exclude as new prize-root work: registered subquestion already proved elsewhere and already has an existing status filing",
+      "url": "https://lefttosolve.com/p/erdos-634",
+      "prize_label": "$25 attached to original question",
+      "exact_lean": "∀ p : ℕ, p.Prime → p % 4 = 3 → 3 < p → ¬ HasCongruentTriangleCut p",
+      "definition": "HasCongruentTriangleCut p means some nondegenerate Euclidean triangle is the exact union of p pairwise congruent nondegenerate triangles with pairwise disjoint interiors; reflections allowed; no edge-to-edge condition.",
+      "source_blob": "2f6a22e1aad73b6a99816c4c71b64024f1867c1e",
+      "full_original_problem": false,
+      "live_agents": 0,
+      "mathematical_status": "The registered prime exclusion is the known prime case of the original all-count classification problem. Beeson-Rosu v4 proves primes2,3,1mod4 exactly; arbitrary composite classification remains open.",
+      "complete_route": true,
+      "route_scope": "Known external proof of the exact registered prime target, not a new solution and not the full original cash-prize classification.",
+      "known_lean_source": {
+        "repository": "mjbeeson/TriangleTilingPrimeLean",
+        "ref": "v1.0",
+        "path": "TriangleTiling/Laczkovich/PrimeMain.lean",
+        "blob": "e821327d061846f878f1ce0f14e5ff831faf63d6",
+        "theorem": "TriangleTiling.Prime.prime634",
+        "conclusion": "For CongruentDissection N, N prime, N>3: N%4=1 plus geometric classification.",
+        "toolchain": "Lean and Mathlib4.30.0",
+        "audit_scope": "Actual source and README read; full transitive build not rerun."
+      },
+      "existing_adapter": {
+        "pr": "https://github.com/KoaOkano/erdos-prize-formalizations/pull/4",
+        "state": "open",
+        "head": "48ece87b9a44803afad1329d3c3d437aca652223",
+        "description": "cut_iff_dissection matches registered simplexes to external congruent dissections; existing source-build and standard-axiom audits reported by author.",
+        "latest_reported_build": "https://github.com/KoaOkano/erdos-prize-formalizations/actions/runs/46190791817/job/141120865624"
+      },
+      "existing_upstream_filing": {
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/20070",
+        "state": "open",
+        "head": "8d3e5266590d15ae7ed9a574e5ed84e4e9af1d4d",
+        "title": "Record external Lean proofs for Erdős 20 and 114",
+        "kind": "External-result/status filing, not a normal proofs/erdos-634.lean submission",
+        "description": "Body explicitly records exact634 translation, although title only names20 and114."
+      },
+      "primary_sources": [
+        "https://arxiv.org/abs/2607.23453",
+        "https://arxiv.org/html/2607.23453v4",
+        "https://github.com/mjbeeson/TriangleTilingPrimeLean/blob/v1.0/TriangleTiling/Laczkovich/PrimeMain.lean",
+        "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/erdos-634.lean"
+      ],
+      "notes": "The current OMA statement's own documentation expressly identifies this as one subquestion. Existing agent notes report a large dependency closure incompatible with the current single-file limit; that measurement was not rerun.",
+      "open_related_pr_count": 13,
+      "open_related_prs": [
+        {
+          "number": 187125,
+          "title": "[batch] 36 files: ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H3, Erdos1082.erdos_1082.parts.i.R1.H2.R1.H4.R1.H2.R1.H1.R1.H2, Erdos142.erdos_142.variants.lower.R6.H2.R1.H1.R1.H2,...",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/187125"
+        },
+        {
+          "number": 20070,
+          "title": "Record external Lean proofs for Erdős 20 and 114",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/20070"
+        },
+        {
+          "number": 183077,
+          "title": "[batch] 67 files: erdos-634.R1.H4.R1.H2.R1.H1.R1.H1.R1.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2, Erdos105...",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/183077"
+        },
+        {
+          "number": 182099,
+          "title": "[batch] 33 shorter proofs: CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H2, Erdos414.erdos_414.R1.H1, OeisA218656.conjecture_2.R1.H2.R1.H1, OeisA219023.conjecture_2.R1.H1, OeisA219023.con...",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/182099"
+        },
+        {
+          "number": 180684,
+          "title": "erdos-634.R1.H2.R1.H1.R1.H3.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/180684"
+        },
+        {
+          "number": 176311,
+          "title": "erdos-634.R1.H2.R1.H1.R1.H3.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/176311"
+        },
+        {
+          "number": 169979,
+          "title": "erdos-634.R1.H2.R1.H2.R1.H4.R1.H4.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/169979"
+        },
+        {
+          "number": 169628,
+          "title": "erdos-634.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1 (shorter proof)",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/169628"
+        },
+        {
+          "number": 150485,
+          "title": "erdos-634.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/150485"
+        },
+        {
+          "number": 128021,
+          "title": "erdos-634.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/128021"
+        },
+        {
+          "number": 98155,
+          "title": "erdos-634.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/98155"
+        },
+        {
+          "number": 65274,
+          "title": "shorter proof: erdos-634.R1.H2.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/65274"
+        },
+        {
+          "number": 16716,
+          "title": "erdos-634.R1.H3.R1.H4.R1.H2 (shorter proof)",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/16716"
+        }
+      ]
+    }
+  ],
+  "fleet_state_supplement": [
+    {
+      "worker": "w15",
+      "source_blob": "7ac452410de425239f24a0c99ed58850cb246cfa",
+      "status": "IN_PROGRESS",
+      "target": "Erdos104.erdos_104",
+      "updated_at": "2026-12-04T06:17:14Z"
+    },
+    {
+      "worker": "w16",
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+    },
+    {
+      "worker": "w17",
+      "source_blob": "10df997ba9a3da43656ca742c9768c2c9420cf27",
+      "status": "IN_PROGRESS",
+      "target": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
+      "updated_at": "2026-12-04T06:13:39Z"
+    },
+    {
+      "worker": "w18",
+      "source_blob": "f8f28e15318e9e376d13b559120fcda6a7d83d1d",
+      "status": "IN_PROGRESS",
+      "target": "Erdos552.erdos_552.parts.ii",
+      "updated_at": "2026-12-04T06:07:54Z"
+    },
+    {
+      "worker": "w19",
+      "source_blob": "154c5dd11514356397692699b4f00457d3a63790",
+      "status": "IN_PROGRESS",
+      "target": "Erdos592.erdos_592",
+      "updated_at": null
+    },
+    {
+      "worker": "w20",
+      "source_blob": "ff5b4bb5d31129e746d6d35f22acce9e22479dc3",
+      "status": "IN_PROGRESS",
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
+      "updated_at": "2026-12-04T06:18:50Z"
+    },
+    {
+      "worker": "w22",
+      "source_blob": "8930db54e82ea394a01f75c35e7542af59fae3aa",
+      "status": "SELECTING",
+      "target": null,
+      "updated_at": "2026-12-04 06:18:05 UTC"
+    },
+    {
+      "worker": "w23",
+      "source_blob": "d959232a0b23d9a6c582fcfd6b2b6c9a31531152",
+      "status": "PHASE1_AUDIT",
+      "target": null,
+      "updated_at": "2026-12-04T06:15:17Z"
+    }
+  ],
+  "last_observed_max_worker": 23,
+  "web_refs": {
+    "pages": [
+      "turn239012717view0",
+      "turn239012717view1",
+      "turn239012717view2",
+      "turn239012717view3"
+    ],
+    "latest_588_brief": "turn220788407view3",
+    "literature7": [
+      "turn877830124view0",
+      "turn674958042view1"
+    ],
+    "literature86": [
+      "turn220788407view0",
+      "turn220788407view1"
+    ],
+    "literature588": "turn877830124view1",
+    "literature634": [
+      "turn103552082view0",
+      "turn877830124view4"
+    ]
+  },
+  "source_read_errors": [
+    "Direct opens of erdosproblems.com/7,/86,/588,/634 failed; old indexed snippets were not treated as fresh primary evidence.",
+    "Initial direct arXiv634 opens failed; clicking the author's observed paper link then its observed HTML link succeeded.",
+    "Original Zenodo24587641 failed to open; the aggregator's new partial result is not relied upon for full-root status."
+  ]
+}
+
