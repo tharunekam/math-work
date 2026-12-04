@@ -1,0 +1,50 @@
+{
+  "lean": "4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "unique_input_rows": 14536,
+  "sha256_rows_tsv": "7bbd6eba1c406ed9c38a0a330fbf5c5035e86192b7c2f6eb391d9bf936c19a95",
+  "case_memberships": [
+    8395,
+    7731,
+    9135,
+    8471
+  ],
+  "validated_case_memberships": 33732,
+  "standalone_kernel_probes_per_validator": 10,
+  "probe_coverage": "one concrete source row for each distinct rule tag 0..9",
+  "official_target_checked": false,
+  "commands": [
+    {
+      "cmd": "lean -j1 --json -o DirectInput.olean DirectInput.lean",
+      "exit_code": 0
+    },
+    {
+      "cmd": "lean -j1 -DElab.async=false --json -o PackedDirect.olean PackedDirect.lean",
+      "exit_code": 0
+    },
+    {
+      "cmd": "lean -j1 --run CheckRows.lean rows.tsv",
+      "exit_code": 0
+    },
+    {
+      "cmd": "lean -j1 --run CheckPackedRows.lean rows.tsv",
+      "exit_code": 0
+    },
+    {
+      "cmd": "lean -j1 -DElab.async=false --json DirectInputProbe.lean",
+      "exit_code": 0
+    },
+    {
+      "cmd": "lean -j1 -DElab.async=false --json PackedDirectProbe.lean",
+      "exit_code": 0
+    }
+  ],
+  "sha256_sources": {
+    "CheckPackedRows.lean": "6d56ad3a11048027cbddec262535879e8c861844d279e62578b6f9edc8d12b78",
+    "CheckRows.lean": "d6c5bdcb49319fec149f77f448780b27bfae8e72abe6b150f5e323b961cc5e8b",
+    "DirectInput.lean": "82e6241940c61d0c7ab5b7921c3c624f5ae97a7a43c10914dd6f974fa171a055",
+    "DirectInputProbe.lean": "f33f2b2957012fcb6a1e87d998ab65e68c11c4843f2de8802aae707653df22df",
+    "PackedDirect.lean": "23345c607d4372effe805d745654ad249d7288ba664797c93d3838856533193d",
+    "PackedDirectProbe.lean": "dbcf4a7ad3ae2158fe76edc094e59849921f8f7e315c50f22e06aae9fe4fd3d4"
+  }
+}

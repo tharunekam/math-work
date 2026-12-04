@@ -1,0 +1,18 @@
+{
+  "stage": "size",
+  "source": "import Conditional\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 50000000 in\ntheorem stage_size : (W40Cases.caseCNF true false).clauses.size = 35750 := by decide +kernel\n#print axioms stage_size\n",
+  "command": [
+    "/tmp/fleet-toolchain-root/build/lean-4.33.1-linux/bin/lean",
+    "-j1",
+    "-DElab.async=false",
+    "-M",
+    "1600",
+    "-s",
+    "131072",
+    "Profile_size.lean"
+  ],
+  "seconds": 75.256,
+  "exit_code": -9,
+  "maxrss_kib": 1162080,
+  "stdout": ""
+}

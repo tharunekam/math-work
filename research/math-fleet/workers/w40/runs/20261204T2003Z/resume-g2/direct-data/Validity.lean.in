@@ -1,0 +1,37 @@
+import ConditionalDirect
+namespace W40TableCheck
+open W40Data W40Direct W40Cases
+
+def validCase (i : Nat) (a b : Bool) : Bool :=
+  let w := get wires 48 i
+  !(get cases 4 i).testBit (W40DirectCase.caseIndex a b) ||
+    rowValid (unitsFor a b) (W40Infer.geometry w) w
+def validRow (i : Nat) :=
+  validCase i true true && validCase i true false && validCase i false true && validCase i false false
+def validRange : Nat → Nat → Bool
+  | 0, _ => true
+  | n+1, i => validRow i && validRange n (i+1)
+
+theorem every {n i : Nat} (h : validRange n i = true) :
+    ∀ j, i ≤ j → j < i+n → validRow j = true := by
+  induction n generalizing i with
+  | zero => omega
+  | succ n ih =>
+    obtain ⟨ha, hb⟩ := Bool.and_eq_true_iff.mp h
+    intro j lo hi
+    by_cases he : j = i
+    · simpa [he] using ha
+    · exact ih hb j (by omega) (by omega)
+
+theorem case_checked {i : Nat} (hv : validRow i = true) (a b : Bool)
+    (ha : (get cases 4 i).testBit (W40DirectCase.caseIndex a b) = true) :
+    rowValid (unitsFor a b) (W40Infer.geometry (get wires 48 i)) (get wires 48 i) = true := by
+  simp only [validRow, Bool.and_eq_true] at hv
+  cases a <;> cases b
+  · simpa [validCase, ha] using hv.2
+  · simpa [validCase, ha] using hv.1.2
+  · simpa [validCase, ha] using hv.1.1.2
+  · simpa [validCase, ha] using hv.1.1.1
+
+end W40TableCheck
+#print axioms W40TableCheck.case_checked

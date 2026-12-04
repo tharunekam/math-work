@@ -1,0 +1,18 @@
+{
+  "stage": "tree",
+  "source": "import Conditional\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 50000000 in\ntheorem stage_tree : ((W40PackedBoard.readTree W40Numerals.h2 31 {}).map (fun p => p.1.count)) = some 11357 := by decide +kernel\n#print axioms stage_tree\n",
+  "command": [
+    "/tmp/fleet-toolchain-root/build/lean-4.33.1-linux/bin/lean",
+    "-j1",
+    "-DElab.async=false",
+    "-M",
+    "1600",
+    "-s",
+    "131072",
+    "Profile_tree.lean"
+  ],
+  "seconds": 133.932,
+  "exit_code": 1,
+  "maxrss_kib": 1639108,
+  "stdout": "Profile_tree.lean:4:114: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\n\n  (kernel) excessive memory consumption detected\n'stage_tree' depends on axioms: [sorryAx]\n"
+}

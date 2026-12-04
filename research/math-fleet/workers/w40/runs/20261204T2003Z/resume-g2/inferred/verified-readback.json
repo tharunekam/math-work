@@ -1,0 +1,46 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "purpose": "Native exhaustive inference readback; proof soundness is provided by geometric validity checks.",
+  "lean_sha256": "47e559c0a69e74280c1ac04485a28ce41e6d870598e1c9a8487520eebdfda3e7",
+  "inference_sha256": "33a7d1eb39696f7589469a155e3a20ae22b9a2bd941b1a4d86589a44270d3f54",
+  "rows_sha256": "7bbd6eba1c406ed9c38a0a330fbf5c5035e86192b7c2f6eb391d9bf936c19a95",
+  "row_count": 14536,
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-c",
+        "Readback.c",
+        "Readback.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 21.615
+    },
+    {
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/leanc",
+        "-O2",
+        "-o",
+        "Readback",
+        "Readback.c"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 2.939
+    },
+    {
+      "command": [
+        "./Readback",
+        "/tmp/w40data/rows.tsv"
+      ],
+      "exit_code": 0,
+      "stdout": "Checked 14536 inferred records across [4154, 2115, 4147, 270, 835, 799, 2089, 61, 56, 10] rows by tag.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.047
+    }
+  ]
+}

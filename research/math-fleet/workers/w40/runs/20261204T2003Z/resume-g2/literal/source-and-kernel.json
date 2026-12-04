@@ -1,0 +1,30 @@
+{
+  "input": "rotated signed trees",
+  "source_sha256": "5fc1ce224cac6ab527cd89781012829a474dc2f8a7e40c91d0f4e31f41f47b88",
+  "source_bytes": 259370,
+  "unique_branch_nodes": 21656,
+  "named_internal_subtrees": 483,
+  "literal_count_checks": [
+    8734,
+    6796,
+    9488,
+    8115
+  ],
+  "commands": [
+    "python build_trees.py LiteralTrees.lean --kernel-audit LiteralCounts.lean",
+    "lean -j1 -DElab.async=false -s 131072 -o LiteralTrees.olean LiteralTrees.lean",
+    "lean -j1 -DElab.async=false -s 131072 LiteralCounts.lean"
+  ],
+  "compiler": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "compiler_exit": [
+    0,
+    0
+  ],
+  "tree_build_stdout": "",
+  "tree_olean_sha256": "d276ef9ee77d9b7170a5cc72a0204192a813840a55194e6b772380b674346896",
+  "counts_stdout": "'count1' does not depend on any axioms\n'count2' does not depend on any axioms\n'count3' does not depend on any axioms\n'count4' does not depend on any axioms\n",
+  "elapsed": [
+    "\nreal\t2m13.978s\nuser\t0m14.687s\nsys\t0m18.369s\n",
+    "\nreal\t2m6.966s\nuser\t0m2.517s\nsys\t0m18.025s\n"
+  ]
+}
