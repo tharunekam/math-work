@@ -15,7 +15,7 @@ marker = '\nset_option maxRecDepth 200000 in\nset_option maxHeartbeats 8000000 i
 suffix = previous[previous.rindex(marker):]
 suffix = suffix.replace('  · -- Remaining case q = 7841.\n    sorry\n',
                         '  · exact OMA.W35.w35_k_q7841 hP h5P E hD\n')
-for q in (7561, 7817):
+for q in (7561, 7817, 9497):
     suffix = suffix.replace(f'  · -- Remaining case q = {q}.\n    sorry\n',
                             f'  · exact w35_direct_{q}_elim hx hd\n')
 source_records = []
@@ -37,7 +37,7 @@ direct_body = '\n'.join(line for line in direct.splitlines()
                         if not line.startswith(('import ', '#print ')))
 assembled = previous.splitlines()[0] + '\n\n' + '\n'.join(bodies) + '\n' + direct_body + '\n' + suffix
 assert len(assembled.encode()) <= 524288
-assert len(re.findall(r'\bsorry\b', assembled)) == 2
+assert len(re.findall(r'\bsorry\b', assembled)) == 1
 names = re.findall(r'^(?:theorem|lemma)\s+(\S+)', assembled, re.M)
 assert len(names) == len(set(names)), 'duplicate theorem declaration'
 backup = root / 'Target.before7841.lean'
@@ -45,9 +45,9 @@ if not backup.exists():
     backup.write_text(previous)
 target.write_text(assembled)
 record = {'scope': 'incomplete_target_integration', 'target_complete': False, 'official_checked': False,
-          'target_sorry_count': 2, 'verified_balance_exclusions': [7873, 8513, 8761, 9433, 9473, 9833],
-          'verified_direct_exclusions': [7561, 7817],
-          'unverified_exclusion_candidate': 7841, 'remaining_cases': [7321, 9497],
+          'target_sorry_count': 1, 'verified_balance_exclusions': [7873, 8513, 8761, 9433, 9473, 9833],
+          'verified_direct_exclusions': [7561, 7817, 9497],
+          'unverified_exclusion_candidate': 7841, 'remaining_cases': [7321],
           'direct_witnesses_sha256': hashlib.sha256(direct.encode()).hexdigest(),
           'bytes': len(assembled.encode()), 'sha256': hashlib.sha256(assembled.encode()).hexdigest(),
           'theorem_count': len(names), 'sources': source_records}
