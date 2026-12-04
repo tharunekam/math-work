@@ -18,7 +18,7 @@ theorem map_value {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
 theorem map_difference {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (x y t : R) : f (difference x y t) = difference (f x) (f y) (f t) := by
   unfold difference forwardNumerator horizon
-  simp only [map_value, map_add, map_sub, map_mul, map_ofNat, map_natCast, map_zero, map_one]
+  simp only [map_value, WastlundRankFiveCircuit.map_node_n55, map_add, map_sub, map_mul, map_ofNat, map_natCast, map_zero, map_one]
 
 set_option maxRecDepth 65536
 set_option maxHeartbeats 600000

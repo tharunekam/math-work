@@ -52,27 +52,27 @@ theorem forwardNumerator_eq (m n : ℕ) (hm : 5 ≤ m) (hn : 5 ≤ n) (z : ℂ)
   let d53 := ((m : ℂ)-3)*h5-2*z
   let d54 := ((m : ℂ)-4)*h5-1*z
   let d55 := h5
-  let n00 : ℂ := 1
-  let n10 := h1*(1)*n00
-  let n11 := z*(1)*n10 + h1*(d10)*n00
-  let n20 := h2*(d11)*n10
-  let n21 := h2*(d20)*n11 + (2*((m : ℂ)-1)*z)*(1)*n20 + (((m : ℂ)-1)*h2)*(d11 * d20)*n10
-  let n22 := z*(1)*n21 + h2*(d20 * d21)*n11
-  let n30 := h3*(d21 * d22)*n20
-  let n31 := h3*(d22 * d30)*n21 + (3*((m : ℂ)-1)*z)*(1)*n30 + (((m : ℂ)-1)*h3)*(d21 * d22 * d30)*n20
-  let n32 := h3*(d30 * d31)*n22 + (2*((m : ℂ)-2)*z)*(1)*n31 + (((m : ℂ)-2)*h3)*(d22 * d30 * d31)*n21
-  let n33 := z*(1)*n32 + h3*(d30 * d31 * d32)*n22
-  let n40 := h4*(d31 * d32 * d33)*n30
-  let n41 := h4*(d32 * d33 * d40)*n31 + (4*((m : ℂ)-1)*z)*(1)*n40 + (((m : ℂ)-1)*h4)*(d31 * d32 * d33 * d40)*n30
-  let n42 := h4*(d33 * d40 * d41)*n32 + (3*((m : ℂ)-2)*z)*(1)*n41 + (((m : ℂ)-2)*h4)*(d32 * d33 * d40 * d41)*n31
-  let n43 := h4*(d40 * d41 * d42)*n33 + (2*((m : ℂ)-3)*z)*(1)*n42 + (((m : ℂ)-3)*h4)*(d33 * d40 * d41 * d42)*n32
-  let n44 := z*(1)*n43 + h4*(d40 * d41 * d42 * d43)*n33
-  let n50 := h5*(d41 * d42 * d43 * d44)*n40
-  let n51 := h5*(d42 * d43 * d44 * d50)*n41 + (5*((m : ℂ)-1)*z)*(1)*n50 + (((m : ℂ)-1)*h5)*(d41 * d42 * d43 * d44 * d50)*n40
-  let n52 := h5*(d43 * d44 * d50 * d51)*n42 + (4*((m : ℂ)-2)*z)*(1)*n51 + (((m : ℂ)-2)*h5)*(d42 * d43 * d44 * d50 * d51)*n41
-  let n53 := h5*(d44 * d50 * d51 * d52)*n43 + (3*((m : ℂ)-3)*z)*(1)*n52 + (((m : ℂ)-3)*h5)*(d43 * d44 * d50 * d51 * d52)*n42
-  let n54 := h5*(d50 * d51 * d52 * d53)*n44 + (2*((m : ℂ)-4)*z)*(1)*n53 + (((m : ℂ)-4)*h5)*(d44 * d50 * d51 * d52 * d53)*n43
-  let n55 := z*(1)*n54 + h5*(d50 * d51 * d52 * d53 * d54)*n44
+  let n00 : ℂ := WastlundRankFiveCircuit.node_n00 (m:ℂ) (n:ℂ) z
+  let n10 : ℂ := WastlundRankFiveCircuit.node_n10 (m:ℂ) (n:ℂ) z
+  let n11 : ℂ := WastlundRankFiveCircuit.node_n11 (m:ℂ) (n:ℂ) z
+  let n20 : ℂ := WastlundRankFiveCircuit.node_n20 (m:ℂ) (n:ℂ) z
+  let n21 : ℂ := WastlundRankFiveCircuit.node_n21 (m:ℂ) (n:ℂ) z
+  let n22 : ℂ := WastlundRankFiveCircuit.node_n22 (m:ℂ) (n:ℂ) z
+  let n30 : ℂ := WastlundRankFiveCircuit.node_n30 (m:ℂ) (n:ℂ) z
+  let n31 : ℂ := WastlundRankFiveCircuit.node_n31 (m:ℂ) (n:ℂ) z
+  let n32 : ℂ := WastlundRankFiveCircuit.node_n32 (m:ℂ) (n:ℂ) z
+  let n33 : ℂ := WastlundRankFiveCircuit.node_n33 (m:ℂ) (n:ℂ) z
+  let n40 : ℂ := WastlundRankFiveCircuit.node_n40 (m:ℂ) (n:ℂ) z
+  let n41 : ℂ := WastlundRankFiveCircuit.node_n41 (m:ℂ) (n:ℂ) z
+  let n42 : ℂ := WastlundRankFiveCircuit.node_n42 (m:ℂ) (n:ℂ) z
+  let n43 : ℂ := WastlundRankFiveCircuit.node_n43 (m:ℂ) (n:ℂ) z
+  let n44 : ℂ := WastlundRankFiveCircuit.node_n44 (m:ℂ) (n:ℂ) z
+  let n50 : ℂ := WastlundRankFiveCircuit.node_n50 (m:ℂ) (n:ℂ) z
+  let n51 : ℂ := WastlundRankFiveCircuit.node_n51 (m:ℂ) (n:ℂ) z
+  let n52 : ℂ := WastlundRankFiveCircuit.node_n52 (m:ℂ) (n:ℂ) z
+  let n53 : ℂ := WastlundRankFiveCircuit.node_n53 (m:ℂ) (n:ℂ) z
+  let n54 : ℂ := WastlundRankFiveCircuit.node_n54 (m:ℂ) (n:ℂ) z
+  let n55 : ℂ := WastlundRankFiveCircuit.node_n55 (m:ℂ) (n:ℂ) z
   have cm1 : ((m-1 : ℕ) : ℂ) = (m:ℂ)-1 := by
     rw [Nat.cast_sub (show 1 ≤ m by omega)] <;> norm_num
   have cm2 : ((m-2 : ℕ) : ℂ) = (m:ℂ)-2 := by
@@ -92,7 +92,7 @@ theorem forwardNumerator_eq (m n : ℕ) (hm : 5 ≤ m) (hn : 5 ≤ n) (z : ℂ)
   have cn5 : ((n-5+5 : ℕ) : ℂ) = h5 := by
     rw [Nat.cast_add, Nat.cast_sub hn] <;> norm_num [h5] <;> ring
   let p00 : ℂ := 1
-  have e00 : p00 * L 0 0 = n00 := by simpa [p00, n00] using hzero
+  have e00 : p00 * L 0 0 = n00 := by simpa [p00, n00, WastlundRankFiveCircuit.node_n00] using hzero
   let p10 : ℂ := p00 * d10
   have r10 : d10 * L 1 0 = h1 * L 0 0 := by
     have raw := hoff 1 (by decide) (by decide) 0 (by decide)
@@ -337,7 +337,6 @@ theorem forwardNumerator_eq (m n : ℕ) (hm : 5 ≤ m) (hn : 5 ≤ n) (z : ℂ)
     dsimp only [horizon, denominator, p00, p10, p11, p20, p21, p22, p30, p31, p32, p33, p40, p41, p42, p43, p44, p50, p51, p52, p53, p54, p55, d10, d11, d20, d21, d22, d30, d31, d32, d33, d40, d41, d42, d43, d44, d50, d51, d52, d53, d54, d55, h1, h2, h3, h4, h5]
     simp only [one_mul, sub_zero] <;> ac_rfl
   rw [hp]
-  dsimp only [forwardNumerator, n55, n54, n53, n52, n51, n50, n44, n43, n42, n41, n40, n33, n32, n31, n30, n22, n21, n20, n11, n10, n00, d55, d54, d53, d52, d51, d50, d44, d43, d42, d41, d40, d33, d32, d31, d30, d22, d21, d20, d11, d10, h5, h4, h3, h2, h1] at e55 ⊢
   exact e55
 
 /-- A nonzero cleared numerator excludes a zero endpoint for every R1 array. -/

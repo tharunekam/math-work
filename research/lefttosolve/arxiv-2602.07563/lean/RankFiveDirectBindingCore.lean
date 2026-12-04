@@ -47,10 +47,8 @@ theorem value_pair (x y u : ℂ) :
       apply swap_sum
     _ = _ := by apply swap_sum
 
-set_option maxHeartbeats 1500000 in
 theorem complex_forward (m n z : ℂ) :
-    forwardNumerator m n z = WastlundRankFiveBoxRecurrence.forwardNumerator m n z := by
-  unfold forwardNumerator WastlundRankFiveBoxRecurrence.forwardNumerator <;> rfl
+    forwardNumerator m n z = WastlundRankFiveBoxRecurrence.forwardNumerator m n z := rfl
 
 theorem complex_horizon (n : ℂ) :
     horizon n = WastlundRankFiveBoxRecurrence.horizon n := rfl
