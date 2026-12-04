@@ -91,4 +91,36 @@ theorem positive_residue_triple_count {A : Set ℕ} (hA : NtupleCondition A 3)
     _ = 6*T.card := by simp [Nat.mul_comm]
     _ ≤ _ := Nat.mul_le_mul_left _ (residue_card_le (3*N) q r)
 
+/-- The sixth-order collision count for positive triples, scaled by the modulus. It counts
+pairs of ordered triples whose sums agree modulo `q`. -/
+theorem scaled_sixth_collision_count {A : Set ℕ} (hA : NtupleCondition A 3)
+    (P : Finset ℕ) (N q : ℕ) (hq : 0 < q) (hP : ∀ x ∈ P, x ∈ A ∧ x ≤ N) :
+    q * (∑ r ∈ Finset.range q, (((P ×ˢ (P ×ˢ P)).filter
+      (fun p : Triple => (p.1 + p.2.1 + p.2.2) % q = r)).card)^2) ≤
+      6*(3*N+q)*P.card^3 := by
+  let T := P ×ˢ (P ×ˢ P)
+  let value (p : Triple) := (p.1 + p.2.1 + p.2.2) % q
+  let H (r : ℕ) := (T.filter (fun p => value p = r)).card
+  let B := 6*(3*N/q+1)
+  have hpoint (r : ℕ) : H r ≤ B := positive_residue_triple_count hA P N q r hP
+  have hsum : (∑ r ∈ Finset.range q, H r) = P.card^3 := by
+    have h : T.card = ∑ r ∈ Finset.range q, H r :=
+      Finset.card_eq_sum_card_fiberwise (f := value) (s := T) (t := Finset.range q)
+        (fun p _ => Finset.mem_range.mpr (Nat.mod_lt _ hq))
+    rw [← h]
+    simp only [T, Finset.card_product]
+    ring
+  have hsquares : (∑ r ∈ Finset.range q, (H r)^2) ≤ B*P.card^3 := calc
+    _ ≤ ∑ r ∈ Finset.range q, B * H r := by
+      apply Finset.sum_le_sum
+      intro r _
+      simpa [pow_two] using Nat.mul_le_mul_right (H r) (hpoint r)
+    _ = _ := by rw [← Finset.mul_sum, hsum]
+  have hd := Nat.mul_div_le (3*N) q
+  change q * (∑ r ∈ Finset.range q, (H r)^2) ≤ _
+  calc
+    _ ≤ q * (B * P.card^3) := Nat.mul_le_mul_left q hsquares
+    _ = 6*(q*(3*N/q)+q)*P.card^3 := by dsimp [B]; ring
+    _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 6 (Nat.add_le_add_right hd q))
+
 end Erdos41.ResidueCollisions
