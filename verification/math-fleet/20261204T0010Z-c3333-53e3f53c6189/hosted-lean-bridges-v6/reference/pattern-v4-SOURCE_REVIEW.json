@@ -1,0 +1,40 @@
+{
+  "status": "INDEPENDENT_SOURCE_INTEGRATION_REVIEW_PASS_NOT_KERNEL_CHECKED",
+  "source": {
+    "path": "PatternNormalization35Review.lean",
+    "bytes": 36435,
+    "sha256": "3a42f9fb0eb56740c040531538f17fe64cdfef6a339bcf6364a3d92ced77be45"
+  },
+  "primary_reviewer": "/root/direct_rup_witnesses",
+  "basis": [
+    "Exact full V4 source and source.diff",
+    "Previously reviewed exact parity candidate",
+    "Previously checked pinned array API signatures"
+  ],
+  "findings": [
+    "The two helper theorems and three symbolic transpose proofs match the previously reviewed parity candidate exactly.",
+    "The additional numeric_lower proof changes the Fin value projection to transposeRaw, rewrites the proved parity formula, and splits even/odd cases into valid linear arithmetic equivalences.",
+    "All24 original theorem headers, definitions and literal data are preserved.",
+    "Only transposeRows_parity and transposeRaw_parity are added; both have explicit axiom reports. The module has26 reports and16 progress markers.",
+    "The sole import remains PhysicalSymmetry35Review.",
+    "No concrete proof-shape or integration blocker was identified."
+  ],
+  "additional_reviewer": {
+    "reviewer": "/root/lean_packet_v2",
+    "scope": "Read the actual source.diff and parity proof bodies before packet assembly.",
+    "finding": "No concrete proof-shape blocker; array lookup follows pinned APIs, Fin.ext/change avoids proof-field reduction, and numeric_lower reduces to parity arithmetic."
+  },
+  "limitations": [
+    "Source review does not establish Lean elaboration or kernel acceptance.",
+    "The closed Array.ofFn table equality remains an actual computation and resource gate.",
+    "Remaining finite table proofs and full-module resources are unmeasured in the new source.",
+    "No official target or complete physical-to-CNF conclusion is claimed."
+  ],
+  "lean_executed": false,
+  "network_accessed": false,
+  "reviewer_edits": false,
+  "control_or_lease_operations": false,
+  "kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "exact_parity_proof_repair",
+  "prior_source": {
+    "path": "reference/PatternNormalization35Review.v3.lean",
+    "bytes": 34580,
+    "sha256": "43edc5cc8dc98d69f7679093d7dd313c4c139394ba50c4eaec7626700a397162"
+  },
+  "new_source": {
+    "path": "PatternNormalization35Review.lean",
+    "bytes": 36435,
+    "sha256": "3a42f9fb0eb56740c040531538f17fe64cdfef6a339bcf6364a3d92ced77be45"
+  },
+  "edits": [
+    {
+      "label": "Update source explanation and actual diagnostic status",
+      "old": "/-!\nExact saved NW three-hole catalog transpose normalization.\n\nThe 658 compact row indices retain their distinct original indices in the\n662-row source catalog. The representative list is exactly the lower-flag\nchoice used by the saved final 329-literal normalization clause.\n\nExplicit kernel-mode decide checks the retained finite table facts and two explicit\nrepresentative-list identities. Representative cardinality and membership use\nan injective even-index enumeration, so their proof bodies do not decide a\n329-element Finset construction once per catalog row. Normalization membership\nuses order, involution, and absence of fixed indices. The physical\nlemma retains IsPacking 35 F, equal corner budgets (3,3,3,3), and exact NW\ncatalog membership as explicit premises. It chooses F or the full-board\ntranspose of F; it never assumes a packing is itself invariant.\n\nV3 UNCOMPILED SOURCE: V2 exited -9 in hosted run 47263446052, with a recorded\ncgroup OOM-kill increment and no compiler messages. V3 changes only the finite\ndecide mode to +kernel, avoiding the additional elaborator reduction. This V3\nhas not run in Lean. No kernel acceptance, catalog completeness,\nauxiliary-variable extension theorem, UNSAT or target result is claimed.\n-/",
+      "new": "/-!\nExact saved NW three-hole catalog transpose normalization.\n\nThe 658 compact row indices retain their distinct original indices in the\n662-row source catalog. The representative list is exactly the lower-flag\nchoice used by the saved final 329-literal normalization clause.\n\nThe transpose table is certified once as adjacent even/odd swaps. Its bound,\ninvolution and absence of fixed indices follow by symbolic arithmetic; the\nrepresentative ordering test reuses that formula. Other retained finite table\nfacts and two representative-list identities use explicit kernel-mode decide.\nRepresentative cardinality and membership use an injective even-index\nenumeration. Normalization membership uses order, involution and absence of\nfixed indices. The physical lemma retains IsPacking 35 F, equal corner\nbudgets (3,3,3,3), and exact NW catalog membership as explicit premises. It\nchooses F or the full-board transpose of F; it never assumes a packing is\nitself invariant.\n\nV4 UNCOMPILED SOURCE: Hosted prefix run 47272520641 accepted the exact V3\nprefix through transposeRaw_bounded. Adding transposeIndex_involutive caused\nexit -9 with a recorded cgroup OOM-kill increment. V4 replaces that finite\ninvolution computation with an explicit table certificate and symbolic proofs.\nAll 24 original statements, definitions and literal data remain unchanged;\ntwo named helpers have explicit axiom reports, for 26 reports in this module.\nThis source has not run in Lean. No resource bound, kernel acceptance, catalog\ncompleteness, auxiliary-variable extension, UNSAT or target result is claimed.\n-/"
+    },
+    {
+      "label": "Insert two parity helpers and replace the original three transpose proof bodies",
+      "old": "theorem transposeRaw_bounded : \u2200 i : PatternIndex, transposeRaw i < 658 := by decide +kernel\n\n#check transposeRaw_bounded\n\ndef transposeIndex (i : PatternIndex) : PatternIndex :=\n  \u27e8transposeRaw i, transposeRaw_bounded i\u27e9\n\ntheorem transposeIndex_involutive :\n    \u2200 i : PatternIndex, transposeIndex (transposeIndex i) = i := by decide +kernel\n\n#check transposeIndex_involutive\n\ntheorem transposeIndex_no_fixed :\n    \u2200 i : PatternIndex, transposeIndex i \u2260 i := by decide +kernel\n\n#check transposeIndex_no_fixed\n\n",
+      "new": "theorem transposeRows_parity :\n    transposeRows = Array.ofFn (fun i : PatternIndex =>\n      if i.val % 2 = 0 then i.val + 1 else i.val - 1) := by\n  decide +kernel\n\n#check transposeRows_parity\n\ntheorem transposeRaw_parity (i : PatternIndex) :\n    transposeRaw i =\n      if i.val % 2 = 0 then i.val + 1 else i.val - 1 := by\n  let f : PatternIndex \u2192 \u2115 := fun j =>\n    if j.val % 2 = 0 then j.val + 1 else j.val - 1\n  have rows_eq : transposeRows = Array.ofFn f := transposeRows_parity\n  have hi : i.val < (Array.ofFn f).size := by\n    simpa only [Array.size_ofFn] using i.isLt\n  calc\n    transposeRaw i = (Array.ofFn f)[i.val]! :=\n      congrArg (fun rows : Array \u2115 => rows[i.val]!) rows_eq\n    _ = (Array.ofFn f)[i.val]'hi := getElem!_pos _ _ hi\n    _ = if i.val % 2 = 0 then i.val + 1 else i.val - 1 :=\n      Array.getElem_ofFn hi\n\n#check transposeRaw_parity\n\ntheorem transposeRaw_bounded : \u2200 i : PatternIndex, transposeRaw i < 658 := by\n  intro i\n  rw [transposeRaw_parity i]\n  have hi := i.isLt\n  split_ifs <;> omega\n\n#check transposeRaw_bounded\n\ndef transposeIndex (i : PatternIndex) : PatternIndex :=\n  \u27e8transposeRaw i, transposeRaw_bounded i\u27e9\n\ntheorem transposeIndex_involutive :\n    \u2200 i : PatternIndex, transposeIndex (transposeIndex i) = i := by\n  intro i\n  apply Fin.ext\n  change transposeRaw (transposeIndex i) = i.val\n  rw [transposeRaw_parity (transposeIndex i)]\n  change (if transposeRaw i % 2 = 0 then transposeRaw i + 1\n    else transposeRaw i - 1) = i.val\n  rw [transposeRaw_parity i]\n  split_ifs <;> omega\n\n#check transposeIndex_involutive\n\ntheorem transposeIndex_no_fixed :\n    \u2200 i : PatternIndex, transposeIndex i \u2260 i := by\n  intro i equal\n  have values := congrArg Fin.val equal\n  change transposeRaw i = i.val at values\n  rw [transposeRaw_parity i] at values\n  split_ifs at values <;> omega\n\n#check transposeIndex_no_fixed\n\n"
+    },
+    {
+      "label": "Reuse parity symbolically in the local representative ordering fact",
+      "old": "  have numeric_lower : \u2200 i : PatternIndex,\n      i.val % 2 = 0 \u2194 i.val < (transposeIndex i).val := by decide +kernel",
+      "new": "  have numeric_lower : \u2200 i : PatternIndex,\n      i.val % 2 = 0 \u2194 i.val < (transposeIndex i).val := by\n    intro i\n    change i.val % 2 = 0 \u2194 i.val < transposeRaw i\n    rw [transposeRaw_parity i]\n    split_ifs <;> omega"
+    },
+    {
+      "label": "Add explicit axiom reports for the two new helper theorems",
+      "old": "#print axioms catalogIndex_bounded\n#print axioms transposeRaw_bounded",
+      "new": "#print axioms catalogIndex_bounded\n#print axioms transposeRows_parity\n#print axioms transposeRaw_parity\n#print axioms transposeRaw_bounded"
+    }
+  ]
+}
