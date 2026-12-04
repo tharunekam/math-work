@@ -1,0 +1,13 @@
+# Prescribed intercepts and the least parallel mark
+
+For any primitive coefficient triple (a,b,c) giving a positive integral collinear triad, the Vieta descent in the parent note implies that at least two coefficients are squares. The property holds at (1,1,k+4) and survives mutation a→(b−c)²/a, which preserves the nonzero square class of the mutated coefficient. The exceptional (1,3,4) also has two square coefficients.
+
+Fix a positive common intercept n; the signs of both ordinates may be simultaneously changed to arrange this. Any positive triad has product W=(n²−1)/(abc). Thus abc divides H=n²−1, and all three marks divide W. For two distinct square coefficients a,b dividing H, the third coefficient c divides gcd(H/(ab),(a−b)²). All square-coefficient pairs and these divisors can therefore be enumerated without coefficient or input cutoffs, and each positive square input x dividing W can be routed to either integer slope (±sqrt(F(x))−n)/x. A three-positive-input line has negative slope under this sign convention. The script checks the signed values and the six distinct abscissas. A nonprimitive triple normalizes without changing the intercept.
+
+For the 80 positive divisors of 249641040 left by the wide control, n=1 is impossible. For the other 79, only 15 nonsingular (intercept,curve) incidences passed the arithmetic restrictions. Six fall in the previous product searches, nine in the previous certified curve roster. The designated extra repeated-coefficient control yields the exact two original lines on (1,1,24). No new six-witness model arises. Earlier checked searches are identified in the parent packet at commit 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe.
+
+There is also a bound uniform in the coefficients for any single integral secant triad. Write its three positive integer abscissas X,X+δ,X+η with 1≤δ<η. Orient its slope m>0, so the smallest ordinate is −sqrt(F(X)) by strict convexity of sqrt(F) for x≥1. Differentiating F(x)−(mx+n)²=C(x−X)(x−X−δ)(x−X−η) at X gives C δη=F'(X)+2m sqrt(F(X)). Since δη≥δ+η−1=S−3X−1, and F'/C≤3(X+1)², m/sqrt(C)≤sqrt(S+3), sqrt(F/C)≤(X+1)^(3/2), completing the square yields
+
+sqrt(S+3) ≤ (X+1)^(3/2)+(X+2)^(3/2).
+
+For two parallel triads this bounds their shared sum from their single smallest mark, with both coefficients and the other five marks unrestricted. For X=23 the right-hand side is 48sqrt(6)+125, whose square is less than 60,000. Combined with the primitive S≤60,000 census, the least input in any primitive parallel six must be at least 24. This bound on S itself is valid for nonprimitive coefficients too. The unrestricted original problem remains open.
