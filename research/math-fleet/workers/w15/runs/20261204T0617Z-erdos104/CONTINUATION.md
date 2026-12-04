@@ -15,6 +15,10 @@ Pinned hosted run [47292054750](https://github.com/tharunekam/math-work/actions/
 3. Investigate comparable deficits and the exact contactPolynomial obstruction in PinAssociator.lean. Four associativity-shaped contacts imply lam^3*x*y*z*(x-z)=0. Arbitrary configurations do not supply the required identifications between pin parameters and blue coordinates. Anti-Pasch triple systems show why the local forbidden pattern alone is not a general sparsity theorem.
 4. The unrestricted open gap is still canonical R2.H3. Read prior-work.md and site-prior-work.json before any new route. Do not redo existing descendant PRs or present restricted/arithmetic/analytic cases as the full conjecture.
 
+### Line supports and unrestricted obstructions
+
+Read line-support-bound.md and three-line-center-cover.md. The ordinary-math result for a k-line cover with r outliers is O(k^(9/7) n^(12/7))+r(n-1), via a degree-at-most-six irreducible complex contact surface, one explicitly chosen regular tangent branch, and the published Solymosi–Zahl theorem. This result does not reduce the unrestricted problem to line-supported inputs. Do not re-run the tangency tests for perpendicular, oblique, parallel, or two-repeated supports: they were checked for the general statement. The matrix/partial-derivative identity is only one ingredient, not a substitute for a formal incidence theorem. In shadow-pattern-obstruction.md, arbitrarily large supported graph blow-ups can be realized with private witnesses; any general forcing argument must exploit reuse of the witnesses. PointDeletionStability.lean works directly with the original definition; read PROGRESS.json and the exact hosted verdict before citing it as checked.
+
 ## Ownership and runtime
 
 - Worker branch: `tharunekam/math-work:research/math-fleet/w15`.
