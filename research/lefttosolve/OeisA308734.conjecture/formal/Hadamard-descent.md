@@ -21,4 +21,10 @@ The two restricted roots must both be positive, and $7$ is divisible by a prime 
 
 This example also covers every linear transform of the form $v\mapsto Mv/4$ with an integral four-by-four matrix satisfying $M^\mathsf{T} M=4I$. Each column has squared length four, so its nonzero entries consist of either one $\pm2$ or four $\pm1$. If one column contains a $\pm2$, orthogonality forces all other columns to vanish in its occupied row. None can then contain four $\pm1$, so the whole matrix is twice a signed permutation. This gives half-integer outputs on this all-odd input. In the remaining case the whole matrix is Hadamard, already exhausted above. Even allowing the matrix to depend on the witness does not rescue this class of one-step recursions.
 
-The unrestricted existence of a representation at each primitive integer remains the full conjecture's open part.
+## Doubling by a linear four-square identity
+
+There is a similar obstruction to lifting an arbitrary admissible witness for $n$ to one for $2n$ by an integral matrix $M$ with $M^\mathsf{T}M=2I$. Every column then has two entries $\pm1$. Distinct column supports must coincide or be disjoint because an overlap of size one would give inner product $\pm1$. Each support admits at most two orthogonal columns, so the matrix pairs the four input positions. Up to signs and order, a pair $u,v$ has outputs $u+v$ and $|u-v|$.
+
+Take $93=2^2+2^2+2^2+9^2$, using the first two copies of $2$ as the restricted roots. Every pairing includes one $(2,2)$ pair and one $(2,9)$ pair, so every transform produces the absolute multiset $\{0,4,7,11\}$. Only $4$ can be a restricted root. The doubled number still has an admissible representation, $186=1^2+2^2+9^2+10^2$.
+
+These two failures concern specified witness transformations. The unrestricted existence of a representation at each primitive integer remains the full conjecture's open part.

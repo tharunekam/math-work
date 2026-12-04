@@ -98,7 +98,9 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object FormalConjectures/OEIS/308734.lean)" = '8666a70e9ae8be599eb97ccee4405b58f01e21f7'
-          lake build FormalConjectures.OEIS.308734 2>&1 | tee "$GITHUB_WORKSPACE/results/registered-module-build.log"
+          lake build FormalConjecturesUtil 2>&1 | tee "$GITHUB_WORKSPACE/results/registered-util-build.log"
+          mkdir -p .lake/build/lib/lean/FormalConjectures/OEIS
+          lake env lean --root=. -o .lake/build/lib/lean/FormalConjectures/OEIS/308734.olean FormalConjectures/OEIS/308734.lean 2>&1 | tee "$GITHUB_WORKSPACE/results/registered-module-build.log"
 
       - name: Compile each module and audit each named declaration
         working-directory: formal
