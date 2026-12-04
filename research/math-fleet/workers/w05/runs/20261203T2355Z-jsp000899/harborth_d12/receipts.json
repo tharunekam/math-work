@@ -1,0 +1,61 @@
+{
+  "scope": "Arbitrary general-position finite real planar sets containing H8; at most twelve positive distances implies at most 24 sites. No priority or attainment claim.",
+  "versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "mpmath": "1.3.0",
+    "sympy": "1.14.0"
+  },
+  "source_sha256": {
+    "proof.md": "e63abdcdb2430e614d2c590bfd885ea686a9b764e1452dbde27bbe05f56df18e",
+    "moment_identities.py": "73a7fd450f039040e169d7d3cec4e8358b2c29d40543c2b3bc0033f84486e865",
+    "zero_one.py": "edd435782d98122b39a785de535ac2e8ef9e87795329c9ec04cbe9adeb1b4a3e",
+    "two_one.py": "d54dc3f04a62b50f8c995eca14c19abc738e9a0d78ca4b157d7a30d67e0fc5c0",
+    "pure_one.py": "af914e5f2e92b2787eaf4053a97e9575ac3cfebe52df21d6ae7fdda03d9e33d2",
+    "pure_one_certify.py": "07f6e1bd22e990b3522bbf47640eadd939f1ffc698d3bae806a38e62ae9a3636"
+  },
+  "output_sha256": {
+    "moment_identities.json": "f0f23220b01abb8af3e46f355af4a2a705c7db95e26c737caa0dddb4d45887a3",
+    "zero_one.json": "4818d344d1666c2c2fd3bebb70b8bf36ef9b7e80f8b6c338c618b7ec4ebbd695",
+    "two_one.json": "da1417fab8c142d3e8c92fe35fd219acb3ee257ed95e2d041c925b23b4572b16",
+    "pure_one_initial.json": "b1e9c8c922334a81cd7ff5b7ec072f9323399a8c5e414f6f99b0201979fb5d84",
+    "pure_one_exact.json": "093454867f610306fe3c884a9b9e58b7388648cbf22085f46908512af75ad7f6"
+  },
+  "seed_dependency_sha256": {
+    "harborth-extension.md": "5fe552b4aac760978ed4eb64880fbf4d7d84d201de4fd71d2884bb38d5724036",
+    "harborth_old_hits.py": "2a6b8fe6c72e9f3138d2765391ace7a099069ded251fcbb083f4adbbabaafb24",
+    "harborth_old_hits.json": "d9078a80f1e3b07e998911891478ae4027573d0029782db0f3a9af767953bcdd"
+  },
+  "commands_from_workspace_root": [
+    "python research/harborth_d12/zero_one.py > research/harborth_d12/zero_one.json",
+    "python research/harborth_d12/two_one.py > research/harborth_d12/two_one.json",
+    "python research/harborth_d12/pure_one.py > research/harborth_d12/pure_one_initial.json",
+    "python research/harborth_d12/pure_one_certify.py > research/harborth_d12/pure_one_exact.json",
+    "python research/harborth_d12/moment_identities.py > research/harborth_d12/moment_identities.json"
+  ],
+  "exit_statuses": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "counts": {
+    "zero_one": {
+      "finite_old_new_pairs": 8,
+      "one_radius_position_orbits": 8,
+      "zero_radius_position_orbits": 8,
+      "full_interval_multiset_tests": 9
+    },
+    "two_one": {
+      "positive_or_boundary_intersections": 8996,
+      "exactly_preexisting_two_old_branch": 432,
+      "less_than_five_possible_pool_matches": 8564
+    },
+    "pure_one": {
+      "candidate_branches": 443,
+      "thirteen_or_more_separated_squared_lengths": 337,
+      "exact_seed_pair_collinearity": 106
+    }
+  },
+  "unresolved_cases": 0
+}

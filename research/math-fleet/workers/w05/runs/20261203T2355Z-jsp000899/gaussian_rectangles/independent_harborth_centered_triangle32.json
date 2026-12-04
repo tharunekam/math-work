@@ -1,0 +1,117 @@
+{
+  "binary_sha256": "4f15b3b19f002dfd645131801dfdfb7a0a4798e86568a208655b19a79622c9c1",
+  "commands": [
+    "python research/harborth_centered_triangles/build_scan.py | sha256sum",
+    "python research/harborth_centered_triangles/strata32.py --summary /tmp/jsp899_hartri32.summary | sha256sum",
+    "g++ -O3 -std=c++20 research/harborth_centered_triangles/scan.cpp -o /tmp/jsp899_hartri32.review",
+    "zcat research/harborth_centered_triangles/input.txt.gz | /tmp/jsp899_hartri32.review > /tmp/jsp899_hartri32.stdout",
+    "python research/harborth_centered_triangles/controls.py /tmp/jsp899_hartri32.review > /tmp/jsp899_hartri32.controls"
+  ],
+  "compressed_input_sha256": "0826e2cbe8d0ff808bad228616a818b846e1cd602fb146878dc5689fb23686b2",
+  "controls_sha256": "6356d371d2f91bcf30f341ec1d2fe1986f651ce61aea18931f2bbcde0c0e98ef",
+  "exit_statuses": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "independently_generated_summary": {
+    "anchor_capacity": {
+      "16": 15,
+      "18": 16,
+      "20": 17,
+      "22": 18,
+      "24": 19,
+      "26": 20,
+      "28": 21,
+      "30": 22,
+      "32": 23
+    },
+    "anchor_planes_for_rank_two": 370,
+    "area_forms": 1120,
+    "branch_counts": {
+      "empty_affine": 181,
+      "linear_K": 32648,
+      "nonreal": 296858,
+      "quadratic_K": 123300,
+      "quadratic_extension": 465696
+    },
+    "distance_forms": 102,
+    "distinct_K_rational_parameters": 80001,
+    "duplicate_parameters": 97,
+    "four_neighbor_adjacency": {
+      "0": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "1": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "2": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "3": [
+        0,
+        2,
+        5,
+        7
+      ],
+      "4": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "5": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "6": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "7": [
+        0,
+        1,
+        5,
+        6
+      ]
+    },
+    "global_rank_one_planes": 3381,
+    "labels": 32,
+    "rank_two_spaces": 918683,
+    "rank_zero": 1,
+    "total_strata": 549079
+  },
+  "independently_reconciled_shards": 135,
+  "review": "Only eight of 32 labels have the triangle-center digit. At any triangle-vertex anchor the 31 other labels have 17 singleton, five double and one quadruple formal groups. At n\u226518 simultaneous retention of n\u22121 distinct sites in n/2\u22121 colors forces a new formal collision. At n=16 absence of such a collision at every selected noncentral anchor forces all four members of its unique quadruple group to be present (capacity without this group is 12<15). Each quadruple lies in the same H-column; its induced directed graph on the eight H-digits reaches all eight from any digit. A full Harborth translate at size sixteen contradicts the separately established H8 extension theorem. Duplicate physical sites cannot increase these capacities and were tested independently as base-field parameters. Triangle reindexing about its center and quarter turns of H send any collision anchor to one of two tested anchors, with a changed t and a common translation. The solver maps both anchors and all columns through physical equality representatives. The full-column pruning precedes terminal success and is restricted by target<=24, as licensed by the H8 theorem through 25; larger even targets freely admit full columns. All labels/used palettes have adequate independent bit widths. Fresh full source expansion, input generation, monolithic scan and independent coordinate/anchor/column controls agreed, including the positive full-column target-26 synthetic case. All 135 contiguous sharded receipts reconciled against the independently generated whole input.",
+  "source_sha256": {
+    "research/harborth_centered_triangles/../centered_pentagons/scan.cpp": "b30c54a405acf7e6c4e6fc2f8e4d7702de8d0d8e141574836b132f3824426fa1",
+    "research/harborth_centered_triangles/../harborth_triangles/controls.py": "92520b5ae66b2dce17fed1a35f813078d22fe153e558e81112294465251562fd",
+    "research/harborth_centered_triangles/../harborth_triangles/strata.py": "8edd71c328fa94f56299e3bb77508075834f5e56e18d6f57648fc2cfad10a99b",
+    "research/harborth_centered_triangles/../theory/harborth-extension.md": "5fe552b4aac760978ed4eb64880fbf4d7d84d201de4fd71d2884bb38d5724036",
+    "research/harborth_centered_triangles/build_scan.py": "c80735257771dbd203499be8213416bee2b2b127a8706dc054df4d1e1806b32b",
+    "research/harborth_centered_triangles/controls.py": "95a1cb5472d77d1f0e31ba5faba940fd5d975aeda1a5dd161c250c0ea8f58356",
+    "research/harborth_centered_triangles/geometry.py": "0f78884f4ac7c37c9fdcf22b3813800dda2b1ef2d187a399a5605c39baee01fe",
+    "research/harborth_centered_triangles/proof.md": "d3014ab343e829fd8a3b226dc7b3283743270b851d0597cc312b44cc89a2c9c4",
+    "research/harborth_centered_triangles/replay.py": "2c87c7783a4b11779a17d617123cc4a33a8673405890bcc3e70aea58aa91dc8e",
+    "research/harborth_centered_triangles/scan.cpp": "91c9e2d90a98a4bfd3716ef4b2558413dc0efe065c6da9c53673d851c1aab0c9",
+    "research/harborth_centered_triangles/strata32.py": "8595594452d22a1d6a9ee440de7e92d95ea68eb563b8535f663776fd007969c6"
+  },
+  "stdout_file": "review_harborth_centered_triangle32.stdout",
+  "stdout_sha256": "5b7fbe40f994fcb4e36155acff6e71c74f303ce7db30bc293cbffe7b0cf464ae",
+  "uncompressed_input_sha256": "6a9dbf600b97e8c8b7bdf4d4eb7b2b5026c747fdc1e2e538bd89cfbf89e9889c"
+}

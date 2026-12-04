@@ -1,0 +1,49 @@
+{
+  "binary_sha256": "430b6cf60c9521c0cb9648e8ce5b1c61b119e0de5059cfbbeac3816a3239ed1d",
+  "commands": [
+    "python research/harborth_triangles/strata.py --summary /tmp/jsp899_hartri.review_summary | sha256sum",
+    "python research/harborth_triangles/build_scan.py | sha256sum",
+    "g++ -O3 -std=c++20 research/harborth_triangles/scan.cpp -o /tmp/jsp899_hartri.review",
+    "zcat research/harborth_triangles/input.txt.gz | /tmp/jsp899_hartri.review > /tmp/jsp899_hartri.review_stdout",
+    "python research/harborth_triangles/controls.py /tmp/jsp899_hartri.review > /tmp/jsp899_hartri.controls"
+  ],
+  "compressed_input_sha256": "0b2f05c8e804b777353a06af7130742842effa0cb5d51550fe6754dc91dba61d",
+  "controls_stdout_sha256": "7fa88dd6f0a609fce8d385eb28b0b804b5465fd5b6fc70a9abbb9afb69705ca7",
+  "exit_statuses": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "independently_generated_summary": {
+    "area_profiles": 376,
+    "branches": {
+      "empty_affine": 157,
+      "linear_K": 68473,
+      "nonreal": 32040,
+      "quadratic_K": 18348,
+      "quadratic_extension": 53268
+    },
+    "distinct_K_parameters": 71545,
+    "duplicate_parameters": 49,
+    "formal_distances": 53,
+    "global_collision_planes": 712,
+    "labels": 24,
+    "rank0": 1,
+    "total_strata": 125526,
+    "two_plane_spaces": 172286
+  },
+  "input_sha256": "f173a7e125b100118176cd604f5658032ac32beedc64ef5fda3936fcda027c3c",
+  "review": "Each incomplete translated Harborth column contributes at most seven distinct sites, giving at most 21 overall, and the odd reduction leaves even sizes 16,18,20. At most twelve labels have inner Harborth digit, so choose an outer digit as anchor; quarter rotation and triangle reindexing by centroid rotations preserve the family through a changed t and a translation. All global collision ranks, both signs of the real quadratic-field discriminant norm, its zero-trace branch, and the coincident-parameter list are handled. Z[sqrt(3)] is integrally closed, so its field square roots of integral elements are integral. The 53 colors and 24 labels fit the separate masks. Before scanning, cross-column duplicates are collapsed to their first representative; then each physical column mask is formed by mapping all eight original labels, not by dropping duplicate vertices. In DFS, a selected complete translated Harborth mask is rejected before terminal success. Replayed controls cover all four sign/geometry parameters, 40401 quadratic-field test elements, and physical-column completeness with/without duplicates. Together with the separate full-H8 extension theorem through 25 sites, this covers every 16\u201324 point subset; this review directly verifies the incomplete-column search.",
+  "source_sha256": {
+    "../minkowski_pentagons/scan.cpp": "6d51a3aa2441ab57ca81873c3730aea179a0b08aeb3ad21cf6490421cecb83a8",
+    "build_scan.py": "414d52f040a58fda8a706f22b3bd1c1268240e5494c97c9ff6b1058b0e9b03c0",
+    "controls.py": "92520b5ae66b2dce17fed1a35f813078d22fe153e558e81112294465251562fd",
+    "proof.md": "c1bc53247ecdf4bc9e2c5c6a5b0141d08d5fc9309810a16b2b3c7163c86bee58",
+    "scan.cpp": "71c23935311c4cb15dfc0d7982939735347fbf03974d3074aec63e94f3d8b858",
+    "strata.py": "8edd71c328fa94f56299e3bb77508075834f5e56e18d6f57648fc2cfad10a99b"
+  },
+  "stdout_file": "review_harborth_triangle24.stdout",
+  "stdout_sha256": "2e920511819cb2d75405f5e8a85636f90b676620fc5b7f2ef5c6288695aafd62"
+}

@@ -1,0 +1,66 @@
+{
+  "binary_sha256": "1cbd6f32a0a512b513998252d434aeedcd739ebc0dfad53fc55e29a2f74f0784",
+  "commands": [
+    "python research/centered_pentagons/strata.py --summary /tmp/jsp899_centered_pentagon.review_summary | sha256sum",
+    "python research/centered_pentagons/build_scan.py | sha256sum",
+    "g++ -O3 -std=c++20 research/centered_pentagons/scan.cpp -o /tmp/jsp899_centered_pentagon.review",
+    "zcat research/centered_pentagons/input.txt.gz | /tmp/jsp899_centered_pentagon.review > /tmp/jsp899_centered_pentagon.review_stdout",
+    "python research/centered_pentagons/controls.py /tmp/jsp899_centered_pentagon.review > /tmp/jsp899_centered_pentagon.controls"
+  ],
+  "compressed_input_sha256": "cce91b1d2aa8e3d3a10a2493e44479cf1c23db1a7753b5d103d9a4d43b5ab6a0",
+  "controls_stdout_sha256": "67188b2de9837684aabd4faacc10d0d3d9713372ed3c4d5d6e032447b3fbec5b",
+  "exit_statuses": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "independently_generated_summary": {
+    "anchor_capacity_by_even_target": {
+      "16": 13,
+      "18": 14,
+      "20": 15,
+      "22": 16,
+      "24": 17,
+      "26": 18,
+      "28": 19,
+      "30": 20,
+      "32": 21,
+      "34": 22,
+      "36": 23
+    },
+    "anchor_planes": 312,
+    "area_profiles": 698,
+    "case_counts": {
+      "empty_affine": 178,
+      "linear_K": 16909,
+      "negative_discriminant": 207406,
+      "quadratic_K": 64225,
+      "quadratic_extension": 407977
+    },
+    "distinct_K_rational_parameters": 47739,
+    "distinct_rank_two_spaces": 696695,
+    "duplicate_parameters": 71,
+    "formal_distances": 96,
+    "global_planes": 2948,
+    "labels": 36,
+    "rank_0_eliminated_by_anchor": true,
+    "total_strata": 456028
+  },
+  "input_sha256": "666af930d018bec837bb9c723f3cf3c82da7c8fb9c65b941fdbdd77224645d0e",
+  "review": "Only eleven labels have a zero factor, permitting reanchoring a pair of nonzero digits. The 35 anchor edges have 23 singleton and 6 double formal length groups; the seven most frequent groups cover at most 13 labels. For each even size 2k+2 the top k groups cover at most k+6, below 2k+1. All 312 nonconstant anchor equations are paired against all 2948 global equations, with coincident-site parameters included separately. The quadratic-field and norm computations are the independently reviewed double-pentagon formulas. All 96 formal colors are stored in a 128-bit palette with 128-wide neighbor and cross-edge arrays. The remaining 64-bit masks index only 36 physical sites. Both generated C++ source and full generator input match byte for byte. Replayed high-bit controls, combined high/low controls, and low-64 alias rejection.",
+  "source_sha256": {
+    "../minkowski_pentagons/controls.py": "0b6c23262ffee35aa93a6b05eef08b7605e36a5f3ad9a92139383bc5f2f2a6ef",
+    "../minkowski_pentagons/pentagon_strata.py": "d6159917faf08051efbf9f570e1f8628570b9576793477e9e8584413c1071ebb",
+    "../minkowski_pentagons/scan.cpp": "6d51a3aa2441ab57ca81873c3730aea179a0b08aeb3ad21cf6490421cecb83a8",
+    "build_scan.py": "6ef8c175e9903df63ec410783918a88893fb9e64cb7c124c5ea971d3faf0fa02",
+    "controls.py": "5c2652ee0fc3bba6f37965d713e35c61806b302d13e7a4505f5e61a0a630c3ae",
+    "geometry.py": "319f36b259e9135ef6536996413f3da7880834c46f360fbf62e0b8c11ef9ff43",
+    "proof.md": "642e2267fe9677ef5a544cd8acadc3b30888290d52647c4241f4bdc7cf992187",
+    "scan.cpp": "b30c54a405acf7e6c4e6fc2f8e4d7702de8d0d8e141574836b132f3824426fa1",
+    "strata.py": "4d7b3bf5fe1d1237444aa8ed43a0807d3c54d7a5214dc22f3ba92ed51bba1ac7"
+  },
+  "stdout_file": "review_centered_pentagon36.stdout",
+  "stdout_sha256": "32e595154c0da276c4c058d869eacc42218cd17a237376e4322b7576fc737044"
+}

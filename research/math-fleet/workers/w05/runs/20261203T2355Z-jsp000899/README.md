@@ -54,3 +54,5 @@ See RESULTS.md for the exact completed scopes, preserved source and receipt file
 Second checkpoint: ADVANCES.md records the reviewed infinite families, expanded finite searches, prior-work corrections and one checked supporting Lean lemma. The entire catalog target is still open in this run.
 
 Third checkpoint: GEOMETRIC-CHECKPOINT.md records the centrally symmetric sixteen-point proof, complete hexagon and pentagon family searches, independent reproductions, and the balanced Eisenstein reduction. The original target remains open.
+
+Fourth checkpoint: LATER-CHECKPOINT.md records all-scale Eisenstein bounds through23, the unrestricted H8-containing twelve-distance theorem, completed independent search reviews, and the second checked polynomial Lean helper. JSP-000899 is still unresolved.

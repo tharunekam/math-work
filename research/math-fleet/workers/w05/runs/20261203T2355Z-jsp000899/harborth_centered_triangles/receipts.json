@@ -1,0 +1,73 @@
+{
+  "scope": "All 16\u201332-site physical general-position subsets of H8+t(U3 union center), all t, conditional on cited full-H8 result through 25. Complete H8 always allowed at target>=26.",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": {
+    "proof.md": "d3014ab343e829fd8a3b226dc7b3283743270b851d0597cc312b44cc89a2c9c4",
+    "geometry.py": "0f78884f4ac7c37c9fdcf22b3813800dda2b1ef2d187a399a5605c39baee01fe",
+    "strata32.py": "8595594452d22a1d6a9ee440de7e92d95ea68eb563b8535f663776fd007969c6",
+    "build_scan.py": "c80735257771dbd203499be8213416bee2b2b127a8706dc054df4d1e1806b32b",
+    "scan.cpp": "91c9e2d90a98a4bfd3716ef4b2558413dc0efe065c6da9c53673d851c1aab0c9",
+    "replay.py": "2c87c7783a4b11779a17d617123cc4a33a8673405890bcc3e70aea58aa91dc8e",
+    "controls.py": "95a1cb5472d77d1f0e31ba5faba940fd5d975aeda1a5dd161c250c0ea8f58356"
+  },
+  "output_sha256": {
+    "profile.json": "806f6db3f6e7c3f084b703b18a40019b9fa5cc03c7530f61953b182b13021e34",
+    "strata_summary.json": "5ac80f335e033bbcd58686309215e643b83ae6018214ba57461a901789b98815",
+    "input_validation.json": "40e092a5238c5e9b7113da4ccadcbe24654a37009074face7bb91fe8af3e9009",
+    "input.txt.gz": "0826e2cbe8d0ff808bad228616a818b846e1cd602fb146878dc5689fb23686b2",
+    "scan_summary.json": "8339b7594035a176cdb6d08d936fa359f934279f8c3cd3088e1f23ab5f948c52",
+    "scan.log": "12e79246b375fd0fbca13a6e432170e3d32d8f23db4aaea619531795119a1dca",
+    "shard_manifest.jsonl": "f27349c9333972663f49cee00589f26ccb8e8601fd7bd79183d8b10b225e2d16",
+    "unsharded.out": "5b7fbe40f994fcb4e36155acff6e71c74f303ce7db30bc293cbffe7b0cf464ae",
+    "unsharded.progress": "1665c02bc19e77b4c6a8b4a14ba3fa09f39cd41629c66412fc69bd2ad583f33a",
+    "generate.progress": "571d7cd1ee0322e0efba80c47999bc6a123e33d8f3872842fb92647dfda6f90b",
+    "controls.jsonl": "6356d371d2f91bcf30f341ec1d2fe1986f651ce61aea18931f2bbcde0c0e98ef"
+  },
+  "dependency_sha256": {
+    "harborth_triangles/strata.py": "8edd71c328fa94f56299e3bb77508075834f5e56e18d6f57648fc2cfad10a99b",
+    "harborth_triangles/controls.py": "92520b5ae66b2dce17fed1a35f813078d22fe153e558e81112294465251562fd",
+    "centered_pentagons/scan.cpp": "b30c54a405acf7e6c4e6fc2f8e4d7702de8d0d8e141574836b132f3824426fa1",
+    "minkowski_eisenstein/centered_grid_replay.py": "3504afa326057767161ef4d8e3878111095fedd26d6345c89a1de997e92c1c25",
+    "theory/harborth-extension.md": "5fe552b4aac760978ed4eb64880fbf4d7d84d201de4fd71d2884bb38d5724036"
+  },
+  "input_sha256": "6a9dbf600b97e8c8b7bdf4d4eb7b2b5026c747fdc1e2e538bd89cfbf89e9889c",
+  "optimized_binary_sha256": "4f15b3b19f002dfd645131801dfdfb7a0a4798e86568a208655b19a79622c9c1",
+  "ubsan_binary_sha256": "a9eb4e61b28ee6ac377ca3c008ef5d91c9fa431cc3b91ee7db72b0dd7f22080c",
+  "commands_from_workspace_root": [
+    "python research/harborth_centered_triangles/geometry.py > research/harborth_centered_triangles/profile.json",
+    "python research/harborth_centered_triangles/strata32.py --summary research/harborth_centered_triangles/strata_summary.json > /tmp/e9b14_hctri_input.txt 2> research/harborth_centered_triangles/generate.progress",
+    "gzip -n -c /tmp/e9b14_hctri_input.txt > research/harborth_centered_triangles/input.txt.gz",
+    "python research/harborth_centered_triangles/build_scan.py > research/harborth_centered_triangles/scan.cpp",
+    "g++ -std=c++20 -O3 research/harborth_centered_triangles/scan.cpp -o /tmp/e9b14_hctri_scan",
+    "set -o pipefail\npython research/harborth_centered_triangles/replay.py /tmp/e9b14_hctri_scan --workers 5 --shard-size 4096 | tee research/harborth_centered_triangles/scan.log",
+    "python research/harborth_centered_triangles/controls.py /tmp/e9b14_hctri_scan > research/harborth_centered_triangles/controls.jsonl",
+    "g++ -std=c++20 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined research/harborth_centered_triangles/scan.cpp -o /tmp/e9b14_hctri_ubsan",
+    "/tmp/e9b14_hctri_ubsan < /tmp/e9b14_hctri_input.txt > research/harborth_centered_triangles/unsharded.out 2> research/harborth_centered_triangles/unsharded.progress",
+    "python research/harborth_centered_triangles/build_scan.py | cmp - research/harborth_centered_triangles/scan.cpp"
+  ],
+  "exit_statuses": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "counts": {
+    "candidates": 0,
+    "dfs_instances": 1108026,
+    "dfs_nodes": 11943125,
+    "irrational_lines": 465696,
+    "planes": 3381,
+    "rank_zero": 1,
+    "rational": 80001,
+    "strata": 549079
+  },
+  "shards": 135,
+  "unresolved_cases": 0
+}
