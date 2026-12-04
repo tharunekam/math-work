@@ -1,7 +1,11 @@
-import Mathlib.NumberTheory.Divisors
+module
+
+public import Mathlib.NumberTheory.Divisors
 
 /-! Exact countermodels to possible scaling-descent arguments for Erdős 647.
 These are auxiliary facts; they do not prove or refute the full problem. -/
+
+@[expose] public section
 
 namespace Erdos647Global
 
@@ -16,7 +20,9 @@ theorem obstruction_does_not_scale :
     (2 * 56 : ℕ).divisors.card ≤ 2 * 4 + 2 := by decide
 
 theorem all_even_budgets_can_hold_without_half_scale_budget :
-    EvenBudget 120 ∧ ¬ Budget 60 := by decide
+    EvenBudget 120 ∧ ¬ Budget 60 := by
+  unfold EvenBudget Budget
+  decide
 
 theorem exact_failures_at_sixty (m : Fin 60) :
     (60 + 2 < (m : ℕ) + (m : ℕ).divisors.card) ↔ (m : ℕ) = 56 := by
