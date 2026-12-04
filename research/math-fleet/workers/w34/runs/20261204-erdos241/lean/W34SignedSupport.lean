@@ -20,6 +20,7 @@ theorem fullSignedImage_eq (A : Finset ℕ) :
   constructor
   · intro hx
     rcases Finset.mem_image.mp hx with ⟨⟨⟨a, b⟩, c⟩, habc, hval⟩
+    change (a : ℤ) + (b : ℤ) - (c : ℤ) = x at hval
     rcases Finset.mem_product.mp habc with ⟨hab, hc⟩
     rcases Finset.mem_product.mp hab with ⟨ha, hb⟩
     by_cases hca : c = a
@@ -49,10 +50,12 @@ theorem fullSignedImage_eq (A : Finset ℕ) :
       · exact Finset.mem_product.mpr ⟨Finset.mem_product.mpr ⟨ha, hb⟩, hc⟩
       · exact hval
     · rcases Finset.mem_image.mp hx with ⟨a, ha, hval⟩
+      change (a : ℤ) = x at hval
       apply Finset.mem_image.mpr
       refine ⟨((a, a), a), ?_, ?_⟩
       · exact Finset.mem_product.mpr ⟨Finset.mem_product.mpr ⟨ha, ha⟩, ha⟩
-      · omega
+      · change (a : ℤ) + (a : ℤ) - (a : ℤ) = x
+        omega
 
 theorem card_castSet (A : Finset ℕ) :
     (castSet A).card = A.card := by
@@ -78,6 +81,7 @@ theorem fullSignedImage_subset_interval
     fullSignedImage A ⊆ Finset.Icc ((2 : ℤ) - (N : ℤ)) (2 * (N : ℤ) - 1) := by
   intro x hx
   rcases Finset.mem_image.mp hx with ⟨⟨⟨a, b⟩, c⟩, habc, hval⟩
+  change (a : ℤ) + (b : ℤ) - (c : ℤ) = x at hval
   rcases Finset.mem_product.mp habc with ⟨hab, hc⟩
   rcases Finset.mem_product.mp hab with ⟨ha, hb⟩
   have haI := Finset.mem_Icc.mp (hA ha)
