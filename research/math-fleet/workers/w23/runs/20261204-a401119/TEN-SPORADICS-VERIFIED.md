@@ -1,0 +1,3 @@
+# Verified exact sporadic differentials at degree ten
+
+For each of 29, 103 and 223, the formal upstream definition `diffUnif 10 d` equals four. Run 47327438759 checked 88/88 declarations; all four source files compiled warning-free. The proof checks every normalized input pair (512 per exponent) through a common finite log table and maps each derivative fiber into two possible slots times two orientations. The independently proved lower bound provides equality. This verifies three nonstandard positive classes and their reciprocal/Frobenius orbit consequences; the full degree-ten classification is the separate staged 76. The verification log and canonical raw result are attached.
