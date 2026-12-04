@@ -31,7 +31,7 @@ theorem weight_error {ι : Type*} [Fintype ι] {h B : ℝ} (hh : 0 ≤ h) (hB : 
   calc
     _ ≤ h * ((∑ i, x i) + outside * B) := by linarith
     _ ≤ h * (((Fintype.card ι : ℝ) * B) + outside * B) :=
-      mul_le_mul_of_nonneg_left (add_le_add_right hhi _) hh
+      mul_le_mul_of_nonneg_left (add_le_add hhi (le_refl _)) hh
     _ = _ := by ring
 
 /-- Bochner error integral on one fixed stratum; valid for complex-valued
@@ -59,6 +59,7 @@ theorem stratum_error {ι : Type*} [Fintype ι] {h B : ℝ} (hh : 0 ≤ h) (hB :
 /-- The probability of one cheap clock is at most rate times cutoff. -/
 theorem cheap_axis {h B : ℝ} (hh : 0 < h) (hB : 0 ≤ B) :
     (expMeasure h).real (Iic B) ≤ h * B := by
+  letI : IsProbabilityMeasure (expMeasure h) := isProbabilityMeasure_expMeasure hh
   rw [← cdf_eq_real, cdf_expMeasure_eq hh, if_pos hB]
   linarith [Real.add_one_le_exp (-(h*B))]
 

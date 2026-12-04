@@ -100,6 +100,13 @@ def fill {U : Set R} (s : Template K R C U) (pick : C → R) (ho : ∀ c, pick c
     exact (ho _ (e ▸ s.property.2 i hi)).elim
   · exact (Rows s).injective (by simpa [v,hi,hj] using h)
 
+theorem fill_apply {U : Set R} (s : Template K R C U) (pick : C → R)
+    (ho : ∀ c, pick c ∉ U) (i : K) [DecidableEq K] :
+    fill s pick ho i = if i = newSlot s then pick (newCol s) else Rows s i := by
+  classical
+  change (if i = newSlot s then _ else _) = _
+  split_ifs <;> rfl
+
 theorem fillPrice {U : Set R} (s : Template K R C U) (w : R → C → ℝ)
     (pick : C → R) (ho : ∀ c, pick c ∉ U) :
     (∑ i, w (fill s pick ho i) (Cols s i)) =
@@ -109,8 +116,8 @@ theorem fillPrice {U : Set R} (s : Template K R C U) (w : R → C → ℝ)
   intro i _
   by_cases hi : i = newSlot s
   · subst i
-    simp [fill, s.property.1]
-  · simp [fill, hi, s.property.2 i hi]
+    simp [fill_apply, s.property.1]
+  · simp [fill_apply, hi, s.property.2 i hi]
 
 theorem priceLe {U : Set R} (s : Template K R C U) (w : R → C → ℝ) (pick : C → R)
     (hm : ∀ c y, y ∉ U → w (pick c) c ≤ w y c) :
@@ -161,7 +168,7 @@ theorem selectedEdge {U : Set R} (opt sel : Template K R C U) (w : R → C → �
   have mem : (pick (newCol sel),newCol sel) ∈ support (Rows opt) (Cols opt) := by
     rw [← he]
     apply Finset.mem_image.mpr
-    exact ⟨newSlot sel, Finset.mem_univ _, by simp [fill]⟩
+    exact ⟨newSlot sel, Finset.mem_univ _, by simp [fill_apply]⟩
   obtain ⟨i,_,hi⟩ := Finset.mem_image.mp mem
   have hslot : i = newSlot opt := by
     by_contra h
