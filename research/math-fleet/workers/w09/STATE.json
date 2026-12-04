@@ -1,15 +1,15 @@
 {
   "active_run": {
-    "expires_at": "2026-12-04T01:31:08Z",
-    "heartbeat_at": "2026-12-04T00:01:08Z",
+    "expires_at": "2026-12-04T01:45:23Z",
+    "heartbeat_at": "2026-12-04T00:15:23Z",
     "run_id": "w09-20261203T2325Z-continuation",
     "started_at": "2026-12-03T23:26:13Z",
     "target": "mo-316208",
     "worker_generation": 17,
     "worker": "w09",
     "target_generation": 1,
-    "control_head": "9e1f63bfa2ff00ff7b0cec38dc9525d162b965a5",
-    "revision": 1569,
+    "control_head": "1fb7ae842f3b1f5ab73fa1e3db84971731169304",
+    "revision": 1581,
     "readback_confirmed": true
   },
   "active_target": "mo-316208",
@@ -231,7 +231,9 @@
     "new_lean_checker_acceptances": 0,
     "new_upstream_merges_observed": 0,
     "existing_signed_submission_confirmed": 1,
-    "active_parallel_agents": 3
+    "active_parallel_agents": 3,
+    "conditional_kernel_checked_helpers": 1,
+    "exact_anchored_seed_witnesses": 118
   },
   "evidence": {
     "scope": "Bounded research records only. No complete answer or proof submission.",
@@ -461,8 +463,8 @@
     "worker_id": "w09"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "active_original_permutation_construction",
-  "updated_at": "2026-12-04T00:03:06.469Z",
+  "status": "mo316208_anchored_seeds_and_conditional_lean_checked_full_template_missing",
+  "updated_at": "2026-12-04T00:20:51.176Z",
   "worker_id": "w09",
   "previous_checkpoint_before_mo503885": {
     "updated_at": "2026-12-01T19:40:10Z",
@@ -884,7 +886,15 @@
     "workflow": "Main batch dispatcher, six shards; per-PR batch checks intentionally excluded",
     "dispatcher_run": 47201033250,
     "mo503885_shard": 5,
-    "mo503885_job": 144592477606
+    "mo503885_job": 144592477606,
+    "last_refresh": {
+      "at": "2026-12-04T00:10Z",
+      "mo121687_state": "queued",
+      "mo503885_state": "open",
+      "mo503885_merged": false,
+      "batch_run": 47201033250,
+      "all_six_shards": "in_progress"
+    }
   },
   "latest_runtime_readiness": {
     "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/runtime/readiness.json",
@@ -918,6 +928,53 @@
       123135,
       161162
     ],
-    "avoid_repeating": "One-ended translated append spans<=47 already excluded, 48..100 timed out; old finite unconstrained witnesses8..512 are not new results."
+    "avoid_repeating": "One-ended translated append spans<=47 already excluded, 48..100 timed out; old finite unconstrained witnesses8..512 are not new results.",
+    "checkpoint": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0020",
+    "finite_bases": {
+      "range": [
+        11,
+        128
+      ],
+      "count": 118,
+      "sha256": "0bc85fba88e9fd40633798d689dd5931790bdcce414cede98d48711faf7b0a22",
+      "independent_rational_replay": "pass",
+      "kernel_checked": false
+    },
+    "conditional_assembly": {
+      "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0020/lean/Extension.lean",
+      "sha256": "d432a4d6eb511ec2751069e05e048e25dd22d6327788c538fc5788139ae4fb4a",
+      "harness_receipt": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0020/lean/receipt.json",
+      "kernel_exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_adjSum": true,
+      "official_root_check": false,
+      "requires_concrete_template": true
+    },
+    "ordinary_obstructions": [
+      {
+        "name": "bounded fresh-pair gap insertion cannot cover arbitrarily large initial intervals",
+        "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0020/bases/bounded-insertion.md",
+        "root_review": true,
+        "lean_checked": false
+      },
+      {
+        "name": "modular additive label-color classification",
+        "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0020/bases/doubling-colors.md",
+        "root_review": "in progress",
+        "lean_checked": false
+      }
+    ],
+    "alias_audit": {
+      "id": "oeis-a322099",
+      "active_team": [],
+      "open_proof_search_count": 0,
+      "internal_claim": null,
+      "checked_at": "2026-12-04T00:11Z"
+    },
+    "remaining_gap": "No exact translated extension template or other all-n construction exists in this packet; every whole original target remains unresolved."
   }
 }

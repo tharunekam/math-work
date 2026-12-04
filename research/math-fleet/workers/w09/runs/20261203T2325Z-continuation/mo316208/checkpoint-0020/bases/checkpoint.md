@@ -1,0 +1,7 @@
+# MO316208 endpoint bases and insertion analysis
+
+Every n from 11 through 128 has a freshly generated, exact zero-sum permutation that begins at n−1 and ends at n. All 118 paths pass independent rational arithmetic replay. The JSON certificates, generator, verifier, and manifest are in this directory. Exhaustive enumeration gives no path with these prescribed endpoints at n=8, 9, or 10. Ordinary zero-sum paths at those three sizes were already known.
+
+The file bounded-insertion.md proves that an infinite construction by the elementary equal-square-difference insertion, starting from a fixed finite seed and placing both fresh labels above the replaced endpoints, needs unbounded within-pair gaps even when a stage can add an arbitrarily large block. If G is the largest pair gap attained by height N and n₀ is the seed size, the derived bound is (N−n₀)/2 ≤ G(n₀−1+2 max(G²,2√(G(G+1)N))). In particular G=Ω(N^(1/4)) for fixed n₀. The argument covers only this insertion identity with the stated ordering of labels.
+
+The file doubling-colors.md gives a perfect-matching doubling model, a witness for an unrestricted matching at 60→120, the unsatisfiable two-stage finite model at 60→120→240, and a classification of additive F₂ label colorings from square congruences. The 120→240→480 solver run had no verdict at its 70-second limit. Neither the computational evidence nor the written combinatorial obstructions provides a proof or disproof of the all-n statement.
