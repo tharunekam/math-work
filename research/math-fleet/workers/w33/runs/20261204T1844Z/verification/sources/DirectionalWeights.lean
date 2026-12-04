@@ -904,7 +904,7 @@ lemma sign_correlation_le (s : Fin n → Cube n → ℝ)
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro v _
-    by_cases h : evenPair s v i j <;> simp [h]
+    by_cases h : evenPair s v i j <;> norm_num [h]
   have hsum := Finset.sum_le_sum (fun (v : Cube n) (_ : v ∈ Finset.univ) =>
     signedFlip_pair_bound s hsym hsq (fun _ => 1) v i j)
   simp only [one_mul, mul_one, one_pow, Finset.sum_add_distrib] at hsum
@@ -927,6 +927,9 @@ theorem weighted_sign_row_sq_le (s : Fin n → Cube n → ℝ)
       _ = ∑ v : Cube n, ∑ i : Fin n, ∑ j : Fin n,
           (a i * s i v) * (a j * s j v) := by
         simp only [pow_two, Finset.sum_mul, Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro v _
+        exact Finset.sum_comm
       _ = ∑ i : Fin n, ∑ j : Fin n, ∑ v : Cube n,
           (a i * s i v) * (a j * s j v) := by
         rw [Finset.sum_comm]
@@ -981,6 +984,7 @@ theorem weighted_sign_mean_sq_le_ordered (s : Fin n → Cube n → ℝ)
         ∑ i : Fin n, ∑ j : Fin n, a i * a j * evenFraction s i j := by
   let N : ℝ := Fintype.card (Cube n)
   have hN : 0 < N := by
+    change (0 : ℝ) < (Fintype.card (Cube n) : ℝ)
     exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (Cube n))
   have hmean :
       (∑ v : Cube n, ∑ i : Fin n, a i * s i v) =
@@ -1015,8 +1019,12 @@ theorem weighted_sign_mean_sq_le_ordered (s : Fin n → Cube n → ℝ)
   change (N * (∑ i : Fin n, a i * signMean s i)) ^ 2 ≤
     N * (N * (∑ i : Fin n, (a i) ^ 2) +
       N * (∑ i : Fin n, ∑ j : Fin n, a i * a j * evenFraction s i j)) at hraw
-  apply (mul_le_mul_left (pow_pos hN 2)).mp
-  nlinarith only [hraw]
+  have hscaled :
+      N ^ 2 * (∑ i : Fin n, a i * signMean s i) ^ 2 ≤
+        N ^ 2 * ((∑ i : Fin n, (a i) ^ 2) +
+          ∑ i : Fin n, ∑ j : Fin n, a i * a j * evenFraction s i j) := by
+    nlinarith only [hraw]
+  exact le_of_mul_le_mul_left hscaled (pow_pos hN 2)
 
 lemma weighted_evenFraction_eq_twice (s : Fin n → Cube n → ℝ) (a : Fin n → ℝ) :
     (∑ i : Fin n, ∑ j : Fin n, a i * a j * evenFraction s i j) =
