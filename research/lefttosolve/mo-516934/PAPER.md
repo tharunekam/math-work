@@ -44,6 +44,8 @@ $$
 \le \max_{z\in T}\left|\sum_n a_n z^n\right|. \tag{1}
 $$
 
+The group coordinates used here and in the Lean proof are explicit. Send a positive rational $u/v$ to the finitely supported integer vector $(\nu_p(u)-\nu_p(v))_p$. Cross multiplication and unique factorization show that the vector is independent of the chosen fraction. Conversely, send a finitely supported vector $(e_p)_p$ to the positive rational $\prod_{e_p>0}p^{e_p}/\prod_{e_p<0}p^{-e_p}$. Unique factorization makes these maps inverse and sends multiplication of rationals to addition of vectors. In particular the kernel at vectors $r,s$ evaluates the group moment at $s-r$, the coordinates of the quotient. A positive integer $n$ has vector $(\nu_p(n))_p$.
+
 Only finitely many circle coordinates enter each test. If an extension exists, Bochner's theorem for the discrete abelian group $\mathbb Q_{>0}$ represents it by a probability measure on $T$. Integration gives (1). Conversely, (1) makes the rule $\sum a_nz^n\mapsto\sum a_nc(n)$ well defined and contractive on the span of the positive monomials. Its value on the unit gives norm exactly one. Extend it by the complex Hahn–Banach theorem to a norm-one functional on $C(T)$. A norm-one functional sending the unit to 1 is positive, so the Riesz representation theorem gives a probability measure. Its moments at all group elements give the required extension.
 
 The covariance and extension formulations agree even for an initially nonstationary field. Given an extension, draw $z$ from its representing measure and draw an independent uniform phase $\theta$ on the circle. Put $Y_n=\sqrt2\,\mathrm{Re}(\theta z^n)$. These variables have mean zero, and their covariance equals the real part of the moment at $n/m$.
@@ -62,3 +64,7 @@ a\langle e_r-e_{r+1},e_s-e_{s+1}\rangle .
 $$
 
 Both coefficients are nonnegative, including at the endpoint. For each positive rational $x$ set $\phi(x)=\prod_p g(\nu_p(x))$ using signed integer valuations. Only finitely many factors differ from one. On any finite list of rationals the resulting Gram matrix is the entrywise product of finitely many positive semidefinite valuation kernels. This matrix is positive semidefinite by the Schur product theorem, equivalently by taking tensor products of the respective Gram vectors. On positive integers $\phi$ has exactly the prescribed Möbius values. This proves the threshold, including $a=1/2$.
+
+## Verification
+
+Lean checked the explicit integer counterexample, including positivity on finite divisibility chains and the obstruction to every global positive semidefinite completion. It also checked the sharp Möbius extension threshold on the direct sum of the prime-exponent groups, including equality with the standard arithmetic functions $\mu(n)a^{\omega(n)}$ for every positive integer $n$. The coefficient criterion (1), its Hahn–Banach and measure-representation proof, and the passage between random fields and group extensions are mathematical proofs given in this paper. The coordinate identification with positive rationals is justified above by unique factorization. [Lean checker run](https://github.com/tharunekam/math-work/actions/runs/47407121385/job/145300554193)

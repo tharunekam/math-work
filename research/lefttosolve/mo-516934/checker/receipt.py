@@ -18,9 +18,11 @@ expected_lines = {}
 for name in manifest['declarations']:
     audit_source += ['#check ' + name, '#print axioms ' + name]
     expected_lines[name] = len(audit_source)
-audit_source += ['', 'example : MO516934.FullChainSufficiencyFalse := MO516934.fullCounterexample', 'example : MO516934.FullChainSufficiencyFalse := main']
-expected_target = {'declaration': 'MO516934.fullCounterexample', 'proposition': 'MO516934.FullChainSufficiencyFalse', 'statement_sha256': '870605f29a0ad2601725693619f7528171fa0e5ba68787bb2974f345445e5216'}
-if manifest.get('full_target') != expected_target or hashlib.sha256((root/'Statement.lean').read_bytes()).hexdigest() != expected_target['statement_sha256']:
+audit_source += ['', 'example : MO516934.FullChainSufficiencyFalse := MO516934.fullCounterexample', 'example : MO516934Statement.FullSourceConclusions := MO516934.resolvedConclusions', 'example : MO516934Statement.FullSourceConclusions := main']
+expected_target = {'declaration': 'MO516934.resolvedConclusions', 'proposition': 'MO516934Statement.FullSourceConclusions', 'statement_sha256': '818a0331639e7ec76911d9700c56b9c4224a66667ce17406828cb59144a57271', 'chain_statement_sha256': '870605f29a0ad2601725693619f7528171fa0e5ba68787bb2974f345445e5216'}
+if (manifest.get('full_target') != expected_target or
+        hashlib.sha256((root/'MobiusStatement.lean').read_bytes()).hexdigest() != expected_target['statement_sha256'] or
+        hashlib.sha256((root/'Statement.lean').read_bytes()).hexdigest() != expected_target['chain_statement_sha256']):
     problems.append('Frozen full target binding mismatch')
 if expected_target['declaration'] not in manifest['declarations']:
     problems.append('Full theorem omitted from audit')
