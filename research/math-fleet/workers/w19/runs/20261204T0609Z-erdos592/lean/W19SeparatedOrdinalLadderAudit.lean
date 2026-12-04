@@ -1,0 +1,4 @@
+import W19SeparatedOrdinalLadder
+#print axioms W19SeparatedOrdinalLadder.tail_mem
+#print axioms W19SeparatedOrdinalLadder.at_nodes
+#print axioms W19SeparatedOrdinalLadder.ordinal

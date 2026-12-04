@@ -1,0 +1,3 @@
+import W19FirstOpenHalfGraph
+#print axioms W19FirstOpenHalfGraph.joint
+#print axioms W19FirstOpenHalfGraph.firstOpen_iff

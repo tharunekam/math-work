@@ -516,6 +516,12 @@ For every countable δ, any triangle-free graph on ω^δ without an infinite hal
 
 GitHub Actions run 47344971013 independently completed all 288 commands over the 284 source inputs requested at 4e0da331e5e5dde9a59be610794256028e5d8c9e, including 14 explicit root audits. Its SHA-bound artifact receipt is included. A fresh request checks the stable classification, ordered support construction, physical seven/six edge and the first-limit roots. The entire registered Erdős 592 target remains open with its two placeholders.
 
+## Nonvacuity, one ordered cut, and the first open case
+
+For any countable ω^δ in the base universe, a triangle-free counterexample contains one induced infinite half-graph whose two independent sides strictly increase, with one whole side before the other. Its vertices can meet independently prescribed large sets and escape arbitrarily late children of the two actual tree nodes. Thus some point c has infinitely many distinct neighborhoods of earlier vertices on or after c. A triangle-free graph with finitely many such neighborhoods at each cut has a full independent subset even when those finite counts have no uniform bound.
+
+The necessary half-graph condition is realized by actual graphs for the full known countable negative classes B and E. This includes the explicit carriers ω³ and ω^(ω⁴). For the first open carrier ω^(ω³), the new iff has one joint witness in every full S: after an arbitrary infinite numerical reservoir and floor, the selected 7/6 trace edge has a full opposite set T where every point closes an induced pentagon with that same edge; T also contains both an induced hexagon and an induced infinite half-graph. No such counterexample at the first open carrier has been constructed.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
