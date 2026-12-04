@@ -1,0 +1,23 @@
+{
+  "module": "SortTiny",
+  "command": [
+    "lean",
+    "-j1",
+    "-M2048",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/0cb2449a39b6/audit/seven-data-split-build/SortTiny.olean",
+    "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/proof_composition/sharp/diagnosis/SortTiny.lean"
+  ],
+  "cwd": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/proof_composition/sharp/diagnosis",
+  "source_sha256": "74b0839bae1f97e94cac06f1d68ac22decb28850c66eab9cbe9f7e59deef01a6",
+  "source_unchanged_during_compile": true,
+  "source_bytes": 297,
+  "exit_status": 1,
+  "timed_out": false,
+  "elapsed_seconds": 2.979674,
+  "peak_rss_kib": 901572,
+  "stdout": "/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/proof_composition/sharp/diagnosis/SortTiny.lean:6:92: error: Tactic `decide` failed for proposition\n  ([131071, 63463].mergeSort fun a b => decide (a \u2264 b)) = [63463, 131071]\nbecause its `Decidable` instance\n  instDecidableEqList ([131071, 63463].mergeSort fun a b => decide (a \u2264 b)) [63463, 131071]\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  match [131071, 63463].mergeSort fun a b => decide (a \u2264 b) with\n  | [] =>\n    match [63463, 131071] with\n    | [] => isTrue \u22ef\n    | head :: tail => isFalse \u22ef\n  | a :: as =>\n    match [63463, 131071] with\n    | [] => isFalse \u22ef\n    | b :: bs =>\n      match decEq a b with\n      | isTrue hab =>\n        match as.hasDecEq bs with\n        | isTrue habs => isTrue \u22ef\n        | isFalse nabs => isFalse \u22ef\n      | isFalse nab => isFalse \u22ef\n",
+  "stderr": "",
+  "forbidden_tokens_outside_comments": []
+}

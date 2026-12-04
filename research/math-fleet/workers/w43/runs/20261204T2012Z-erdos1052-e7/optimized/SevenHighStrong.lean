@@ -2,6 +2,7 @@ import SevenHigh
 import SevenModThreePotential
 import SevenReservedTail
 import SevenMersenneTail
+import SevenSeedBudget
 
 /-!
 Sharper high-binary exponent-seven search, using the mod-three path
@@ -19,39 +20,39 @@ namespace SevenHighStrong
 def threeCapacity (X : List ℕ) : ℕ :=
   if X.any seedResidues then ledgerLeft X else ledgerLeft X - 1
 
-def reserveNumerator (X : List ℕ) (w : ℕ) : ℕ :=
-  if X.any seedResidues then 1 else 2 * (max w 2097153 + 1)
-
-def reserveDenominator (X : List ℕ) (w : ℕ) : ℕ :=
-  if X.any seedResidues then 1 else 2 * max w 2097153 - 1
-
 def threeMass (X : List ℕ) (w : ℕ) : ℚ :=
-  threeWeight w ^ threeCapacity X *
-    (if X.any seedResidues then 1 else threeWeight (max w 2097153))
-
-theorem reserveDenominator_pos (X : List ℕ) (w : ℕ) :
-    0 < reserveDenominator X w := by
-  unfold reserveDenominator
-  split_ifs
-  · exact Nat.zero_lt_one
-  · have := le_max_right w 2097153
-    omega
-
-theorem reserve_ratio (X : List ℕ) {w : ℕ} (hw : 2 ≤ w) :
-    (if X.any seedResidues then (1 : ℚ) else threeWeight (max w 2097153)) =
-      (reserveNumerator X w : ℚ) / (reserveDenominator X w : ℚ) := by
-  have hm : 1 ≤ 2 * max w 2097153 := by have := le_max_left w 2097153; omega
-  unfold reserveNumerator reserveDenominator
-  split_ifs <;> simp [threeWeight, Nat.cast_sub hm]
+  threeWeight w ^ threeCapacity X
 
 theorem threeMass_nonneg (X : List ℕ) {w : ℕ} (hw : 2 ≤ w) :
-    0 ≤ threeMass X w := by
-  unfold threeMass
-  apply mul_nonneg (pow_nonneg (zero_le_one.trans (threeWeight_one hw)) _)
-  split_ifs
-  · exact zero_le_one
-  · exact zero_le_one.trans (threeWeight_one (hw.trans (le_max_left _ _)))
+    0 ≤ threeMass X w :=
+  pow_nonneg (zero_le_one.trans (threeWeight_one hw)) _
 
+theorem seed_not_three_bottom {P : Finset ℕ} {m r : ℕ}
+    (C : Ctx P m) (hrP : r ∈ P) (hmod : r % 2097152 = 1)
+    (honly : ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ r + 1 → c = 3) : False := by
+  obtain ⟨i, j, heq⟩ := two_pow_mul_pow_of_odd_primes_eq
+    (Nat.succ_ne_zero r) honly
+  have hj : j ≤ 7 := by
+    by_contra hlarge
+    have h8 : 8 ≤ j := by clear * - hlarge; omega
+    have hd : 3 ^ j ∣ r + 1 := by
+      rw [heq]
+      exact dvd_mul_left _ _
+    exact C.led (((pow_dvd_pow 3 h8).trans hd).trans
+      (Finset.dvd_prod_of_mem (fun q => q + 1) hrP))
+  have hrOdd : r % 2 = 1 := by
+    rcases (C.hP r hrP).1.eq_two_or_odd with htwo | hodd
+    · exact ((C.hP r hrP).2 htwo).elim
+    · exact hodd
+  have hi : 1 ≤ i := by
+    by_contra hsmall
+    have hi0 : i = 0 := by clear * - hsmall; omega
+    rw [hi0, pow_zero, one_mul] at heq
+    have hd : 2 ∣ r + 1 := by clear * - hrOdd; omega
+    rw [heq] at hd
+    have hbad : 2 ∣ 3 := Nat.prime_two.dvd_of_dvd_pow hd
+    norm_num at hbad
+  exact SevenSeedBudget.smooth_seed_pow_impossible (C.hP r hrP).1 hmod heq hi hj
 
 set_option maxHeartbeats 2000000 in
 
@@ -226,16 +227,17 @@ theorem root_weight_envelope {P : Finset ℕ} {m N : ℕ} {X : List ℕ}
     | false =>
       have hcase := SevenReservedTail.reserved_three_budget C hstate
         (by simpa only [seedResidues] using hs) hBP hBX hthreeB
-      have hbound : ∏ q ∈ B, weight q ≤
-          threeWeight w3 ^ (ledgerLeft X - 1) * threeWeight (max w3 2097153) := by
-        refine SevenReservedTail.prod_le_reserved_pow B weight (threeWeight_one hw3)
-          (threeWeight_one (hw3.trans (le_max_left _ _))) hnonnegB hweightB ?_
-        rcases hcase with hc | ⟨r, hrB, _, _, hrlarge, hc⟩
-        · exact Or.inl hc
-        · refine Or.inr ⟨r, hrB, hc, ?_⟩
-          rw [weight_eq_three_of_dvd (hthreeB r hrB)]
-          exact threeWeight_anti (hw3.trans (le_max_left _ _))
-            (max_le (hminB r hrB) hrlarge)
+      have hsmall : B.card + 1 ≤ ledgerLeft X := by
+        rcases hcase with hc | ⟨r, hrB, _, hrmod, _, _⟩
+        · exact hc
+        · exact (seed_not_three_bottom C (hBP hrB) hrmod (by
+            intro c hc hc2 hdiv
+            have hg1 := (Finset.mem_filter.mp (Finset.mem_filter.mp hrB).1).2
+            exact Finset.mem_singleton.mp
+              ((hg r).2.1 (not_not.mp hg1) c hc hc2 hdiv))).elim
+      have hcard : B.card ≤ ledgerLeft X - 1 := by clear * - hsmall; omega
+      have hbound := (SevenReservedTail.prod_le_pow_card B weight (threeWeight w3)
+        hnonnegB hweightB).trans (pow_le_pow_right₀ (threeWeight_one hw3) hcard)
       simpa [threeMass, threeCapacity, hs] using hbound
   have hsplit1 := Finset.prod_filter_mul_prod_filter_not R (fun q => g q ≠ 1)
     weight
@@ -288,11 +290,11 @@ theorem cut_mass {P : Finset ℕ} {m L V : ℕ} {X : List ℕ} (C : (Ctx) P m)
 
 def classNumerator (X xs O : List ℕ) (V : ℕ) : ℕ :=
   succProd (O.map (anchorCut xs V)) *
-    (2 * (threeCut xs O V + 1)) ^ threeCapacity X * reserveNumerator X (threeCut xs O V)
+    (2 * (threeCut xs O V + 1)) ^ threeCapacity X
 
 def classDenominator (X xs O : List ℕ) (V : ℕ) : ℕ :=
   precProd (O.map (anchorCut xs V)) *
-    (2 * threeCut xs O V - 1) ^ threeCapacity X * reserveDenominator X (threeCut xs O V)
+    (2 * threeCut xs O V - 1) ^ threeCapacity X
 
 def sharpOk (X : List ℕ) (L V : ℕ) : Bool :=
   let xs := (possibleRoots) X L V
@@ -336,10 +338,8 @@ theorem sharp_kill {m L V : ℕ} {P : Finset ℕ} {X : List ℕ} (C : (Ctx) P m)
   have hthree : 5 ≤ threeCut xs O V := hcut _
   have hthreeDen : 0 < 2 * threeCut xs O V - 1 := by omega
   have hWD : 0 < D := by
-    change 0 < precProd W * (2 * threeCut xs O V - 1) ^ threeCapacity X *
-      reserveDenominator X (threeCut xs O V)
-    exact Nat.mul_pos (Nat.mul_pos hWden (pow_pos hthreeDen _))
-      (reserveDenominator_pos X _)
+    change 0 < precProd W * (2 * threeCut xs O V - 1) ^ threeCapacity X
+    exact Nat.mul_pos hWden (pow_pos hthreeDen _)
   have hWprod : (∏ c ∈ O.toFinset, pathWeight (anchorCut xs V c)) *
       threeMass X (threeCut xs O V) = (A : ℚ)/(D : ℚ) := by
     have hO : O.Nodup := state.2.1.filter _
@@ -347,12 +347,12 @@ theorem sharp_kill {m L V : ℕ} {P : Finset ℕ} {X : List ℕ} (C : (Ctx) P m)
         (succProd W : ℚ) / (precProd W : ℚ) := by
       rw [← path_product W hW, List.prod_toFinset _ hO]
       simp only [W, List.map_map, Function.comp_def]
-    rw [hanchor, threeMass, reserve_ratio X ((by decide : 2 ≤ 5).trans hthree)]
+    rw [hanchor, threeMass]
     unfold threeWeight
-    rw [div_pow, ← mul_assoc, div_mul_div_comm, div_mul_div_comm]
+    rw [div_pow, div_mul_div_comm]
     dsimp only [A, D, classNumerator, classDenominator]
     simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_add_one,
-      Nat.cast_sub (by omega : 1 ≤ 2 * threeCut xs O V), Nat.cast_one]
+      Nat.cast_sub (by clear * - hthree; omega : 1 ≤ 2 * threeCut xs O V), Nat.cast_one]
   have hmass := (cut_mass) C state hL hV
   change ∏ p ∈ P.filter (fun p => p ∉ X), (1+1/(p:ℚ)) ≤
     (∏ c ∈ O.toFinset, pathWeight (anchorCut xs V c)) * threeMass X (threeCut xs O V) *
@@ -374,12 +374,12 @@ theorem sharp_kill {m L V : ℕ} {P : Finset ℕ} {X : List ℕ} (C : (Ctx) P m)
     ((A : ℚ)/D)*(3 * ((t : ℚ)+1) / (3 * (t : ℚ)-5)) < 2 := by
     have hD : (0:ℚ) < X.prod := by exact_mod_cast hden
     have hE : (0:ℚ) < D := by exact_mod_cast hWD
-    have hT : (0:ℚ) < (t:ℚ)-3 := by
+    have hT : (0:ℚ) < 3*(t:ℚ)-5 := by
       have h5 : (5:ℚ) ≤ t := by exact_mod_cast ht
       linarith
     have hh := (Nat.cast_lt (α := ℚ)).mpr hnum
     simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_add,Nat.cast_ofNat,Nat.cast_one,
-      Nat.cast_sub (by omega : 5 ≤ 3*t)] at hh
+      Nat.cast_sub (by clear * - ht; omega : 5 ≤ 3*t)] at hh
     field_simp at ⊢
     have pow257 : (2:ℚ)^257 = 231584178474632390847141970017375815706539969331281128078915168015826259279872 := by rw [show (257:ℕ) = 256+1 by decide, pow_succ]; norm_num
     norm_num at hh ⊢
@@ -462,3 +462,5 @@ theorem sharpSound {m : ℕ} {P : Finset ℕ} (C : (Ctx) P m)
         exact existsMissing ⟨q,hq,hqx,hlt⟩
 
 end SevenHighStrong
+
+#print axioms SevenHighStrong.sharpSound
