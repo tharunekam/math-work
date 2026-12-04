@@ -2115,6 +2115,25 @@ end Fleet661
 
 namespace Fleet661
 
+lemma mem_ringProductPalette_iff
+    {R : Type*} [CommRing R]
+    {A B : Finset (R × R)} {d : R} :
+    d ∈ ringProductPalette A B ↔
+      ∃ a ∈ A, ∃ b ∈ B, ringProductDistance a b = d := by
+  classical
+  constructor
+  · intro hd
+    obtain ⟨ab, hab, hval⟩ := Finset.mem_image.mp hd
+    obtain ⟨ha, hb⟩ := Finset.mem_product.mp hab
+    exact ⟨ab.1, ha, ab.2, hb, hval⟩
+  · rintro ⟨a, ha, b, hb, hval⟩
+    exact Finset.mem_image.mpr
+      ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, hval⟩
+
+end Fleet661
+
+namespace Fleet661
+
 section UnitProductFibers
 
 variable {R : Type*} [CommRing R] [Fintype R]
@@ -2438,8 +2457,8 @@ theorem ringProductPalette_card_le_of_two_fst_residues
   intro a _
   exact exists_fst_unit_witness_of_residue_image_card ρ hunit B hB a.1
 
-/-- A strip bound with an arbitrary chosen output palette. -/
 omit [DecidableEq R] in
+/-- A strip bound with an arbitrary chosen output palette. -/
 theorem ring_product_residue_strip_card_le
     (ρ : R →+* F)
     (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
@@ -2461,6 +2480,7 @@ theorem ring_product_residue_strip_card_le
     exact sub_ne_zero.mpr (Ne.symm hb)
   · exact hD
 
+omit [DecidableEq R] in
 theorem ringProductPalette_residue_strip_card_le
     (ρ : R →+* F)
     (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
@@ -2474,6 +2494,7 @@ theorem ringProductPalette_residue_strip_card_le
   intro a ha
   exact mem_ringProductPalette ha hb
 
+omit [DecidableEq R] in
 /-- A unit-valued pin uses only palette values with nonzero residue.
 This is the a <= q*u estimate in the universal prime-power induction. -/
 theorem ringProductPalette_point_fiber_unit_palette_card_le
@@ -2699,11 +2720,9 @@ theorem ringProductPalette_comm (A B : Finset (R × R)) :
   have hsub (X Y : Finset (R × R)) :
       ringProductPalette X Y ⊆ ringProductPalette Y X := by
     intro d hd
-    obtain ⟨⟨a, b⟩, hab, hval⟩ := Finset.mem_image.mp hd
-    obtain ⟨ha, hb⟩ := Finset.mem_product.mp hab
-    exact Finset.mem_image.mpr
-      ⟨(b, a), Finset.mem_product.mpr ⟨hb, ha⟩,
-        (ringProductDistance_symm a b).symm.trans hval⟩
+    obtain ⟨a, ha, b, hb, hval⟩ := mem_ringProductPalette_iff.mp hd
+    exact mem_ringProductPalette_iff.mpr
+      ⟨b, hb, a, ha, (ringProductDistance_symm a b).symm.trans hval⟩
   ext d
   exact ⟨fun hd => hsub A B hd, fun hd => hsub B A hd⟩
 
@@ -2721,20 +2740,16 @@ theorem ringProductPalette_image_of_distance_preserving
   ext d
   constructor
   · intro hd
-    obtain ⟨⟨a', b'⟩, hab, hval⟩ := Finset.mem_image.mp hd
-    obtain ⟨ha', hb'⟩ := Finset.mem_product.mp hab
+    obtain ⟨a', ha', b', hb', hval⟩ := mem_ringProductPalette_iff.mp hd
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ha'
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hb'
-    exact Finset.mem_image.mpr
-      ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, (hf a b).symm.trans hval⟩
+    exact mem_ringProductPalette_iff.mpr
+      ⟨a, ha, b, hb, (hf a b).symm.trans hval⟩
   · intro hd
-    obtain ⟨⟨a, b⟩, hab, hval⟩ := Finset.mem_image.mp hd
-    obtain ⟨ha, hb⟩ := Finset.mem_product.mp hab
-    exact Finset.mem_image.mpr
-      ⟨(f a, f b),
-        Finset.mem_product.mpr
-          ⟨Finset.mem_image_of_mem f ha, Finset.mem_image_of_mem f hb⟩,
-        (hf a b).trans hval⟩
+    obtain ⟨a, ha, b, hb, hval⟩ := mem_ringProductPalette_iff.mp hd
+    exact mem_ringProductPalette_iff.mpr
+      ⟨f a, Finset.mem_image_of_mem f ha,
+        f b, Finset.mem_image_of_mem f hb, (hf a b).trans hval⟩
 
 theorem ringProductPalette_swap (A B : Finset (R × R)) :
     ringProductPalette (A.image Prod.swap) (B.image Prod.swap) =
@@ -2762,6 +2777,7 @@ theorem ringProductPalette_sub_right
     (fun z : R × R => z - t)
     (fun a b => ringProductDistance_sub_right a b t)
 
+omit [CommRing R] in
 lemma ringPoint_swap_image_card (A : Finset (R × R)) :
     (A.image Prod.swap).card = A.card := by
   apply Finset.card_image_of_injective
@@ -2821,7 +2837,7 @@ theorem normalize_residue_point_fiber
 end ProductPaletteImages
 
 lemma ringProductPalette_eq_crossProducts
-    (n : ℕ) (A B : Finset (ZMod n × ZMod n)) :
+    (n : ℕ) [Fact n.Prime] (A B : Finset (ZMod n × ZMod n)) :
     ringProductPalette A B = crossProducts A B := by
   classical
   ext d
@@ -2855,7 +2871,7 @@ def zmodScale (d n : ℕ) : ZMod n →+ ZMod (d * n) :=
 lemma zmodScale_intCast (d n : ℕ) (z : ℤ) :
     zmodScale d n (z : ZMod n) =
       (d : ZMod (d * n)) * (z : ZMod (d * n)) := by
-  simp only [zmodScale, ZMod.lift_coe]
+  simp only [zmodScale, ZMod.lift_coe] <;> rfl
 
 theorem zmodScale_injective (d n : ℕ) [NeZero d] :
     Function.Injective (zmodScale d n) := by
@@ -2939,8 +2955,7 @@ lemma zmodScale_mul_reduction_right (d n : ℕ)
   rw [map_intCast]
   have hij : (i : ZMod n) * (j : ZMod n) = ((i * j : ℤ) : ZMod n) :=
     (Int.cast_mul i j).symm
-  rw [hij]
-  simp only [zmodScale_intCast, Int.cast_mul]
+  rw [hij, zmodScale_intCast, zmodScale_intCast, Int.cast_mul]
   ring
 
 lemma zmod_finEquiv_val (n : ℕ) [NeZero n] (x : Fin n) :
@@ -2988,8 +3003,9 @@ def zmodProductReductionRightFiberEquiv
     apply Subtype.ext
     apply (zmodProductDigits d n).injective
     rw [Equiv.apply_symm_apply]
-    apply Prod.ext rfl
-    simpa only [zmodProductDigits_snd] using x.2.symm
+    refine Prod.ext ?_ ?_
+    · rfl
+    · simpa only [zmodProductDigits_snd] using x.2.symm
   right_inv i := by
     change (zmodProductDigits d n
       ((zmodProductDigits d n).symm (i, r))).1 = i
@@ -3083,8 +3099,8 @@ theorem ringProductPalette_card_mul_bound_of_rich_snd
       (Fintype.card R) ^ 2 * (ringProductPalette A B).card ^ 2 := by
   have h := ringProductPalette_card_mul_bound_of_rich_fst
     ρ hunit (A.image Prod.swap) (B.image Prod.swap)
-    (by simpa only [Finset.image_image, Prod.fst_swap] using hA)
-    (by simpa only [Finset.image_image, Prod.fst_swap] using hB)
+    (by simpa only [Finset.image_image, Function.comp_def, Prod.fst_swap] using hA)
+    (by simpa only [Finset.image_image, Function.comp_def, Prod.fst_swap] using hB)
   simpa only [ringPoint_swap_image_card, ringProductPalette_swap] using h
 
 theorem ringProductPalette_card_mul_bound_of_point_mask
@@ -3239,8 +3255,7 @@ theorem zmodHorizontalStripReduce_palette_image (d n : ℕ)
   constructor
   · intro hz
     obtain ⟨t, ht, htz⟩ := Finset.mem_image.mp hz
-    obtain ⟨⟨a', b'⟩, hab, hprod⟩ := Finset.mem_image.mp ht
-    obtain ⟨ha', hb'⟩ := Finset.mem_product.mp hab
+    obtain ⟨a', ha', b', hb', hprod⟩ := mem_ringProductPalette_iff.mp ht
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ha'
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hb'
     have hzprod : ringProductDistance a b = z := by
@@ -3255,8 +3270,7 @@ theorem zmodHorizontalStripReduce_palette_image (d n : ℕ)
     rw [← hzprod]
     exact mem_ringProductPalette ha hb
   · intro hz
-    obtain ⟨⟨a, b⟩, hab, hval⟩ := Finset.mem_image.mp hz
-    obtain ⟨ha, hb⟩ := Finset.mem_product.mp hab
+    obtain ⟨a, ha, b, hb, hval⟩ := mem_ringProductPalette_iff.mp hz
     refine Finset.mem_image.mpr
       ⟨ringProductDistance (zmodHorizontalStripReduce d n a)
         (zmodHorizontalStripReduce d n b), ?_, ?_⟩
@@ -3363,5 +3377,326 @@ theorem zmodHorizontalStripReduce_transfer
     _ = (d * n) ^ 2 * (ringProductPalette A B).card ^ 2 := by
       rw [hk]
       ring
+
+end Fleet661
+
+namespace Fleet661
+
+lemma point_fiber_palette_arithmetic_unscaled
+    (M a bIn bOut u m : ℕ)
+    (hinside : a * bIn ≤ M ^ 2 * m ^ 2)
+    (ha : a ≤ M * u)
+    (houtside : bOut ≤ M * (u + 2 * m)) :
+    a * (bIn + bOut) ≤ M ^ 2 * (u + m) ^ 2 := by
+  have hprod : a * bOut ≤ M ^ 2 * (u ^ 2 + 2 * u * m) := by
+    calc
+      a * bOut ≤ (M * u) * (M * (u + 2 * m)) :=
+        Nat.mul_le_mul ha houtside
+      _ = M ^ 2 * (u ^ 2 + 2 * u * m) := by ring
+  calc
+    a * (bIn + bOut) = a * bIn + a * bOut := mul_add _ _ _
+    _ ≤ M ^ 2 * m ^ 2 + M ^ 2 * (u ^ 2 + 2 * u * m) :=
+      Nat.add_le_add hinside hprod
+    _ = M ^ 2 * (u + m) ^ 2 := by ring
+
+theorem opposite_axes_ringProductPalette_card_mul_bound
+    {R F : Type*} [CommRing R] [Fintype R] [Field F]
+    (ρ : R →+* F)
+    (hunit : ∀ t : R, ρ t ≠ 0 → IsUnit t)
+    (A B : Finset (R × R))
+    (hA : ∀ a ∈ A, ρ a.1 = 0 ∧ ρ a.2 = 0)
+    (b c : R × R) (hb : b ∈ B) (hc : c ∈ B)
+    (hb₁ : ρ b.1 ≠ 0) (hb₂ : ρ b.2 = 0)
+    (hc₁ : ρ c.1 = 0) (hc₂ : ρ c.2 ≠ 0) :
+    A.card * B.card ≤
+      (Fintype.card R) ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  classical
+  have hcardA := opposite_axes_ringProductPalette_card_bound
+    ρ hunit A B hA b c hb hc hb₁ hb₂ hc₁ hc₂
+  have hcardB : B.card ≤ (Fintype.card R) ^ 2 := by
+    have h := Finset.card_le_card
+      (show B ⊆ (Finset.univ : Finset (R × R)) from Finset.subset_univ _)
+    simpa only [Finset.card_univ, Fintype.card_prod, pow_two] using h
+  calc
+    A.card * B.card ≤
+        (ringProductPalette A B).card ^ 2 * (Fintype.card R) ^ 2 :=
+      Nat.mul_le_mul hcardA hcardB
+    _ = (Fintype.card R) ^ 2 * (ringProductPalette A B).card ^ 2 := mul_comm _ _
+
+theorem ringProductPalette_zero_point_fiber_bound_of_common_strips
+    {R F : Type*} [CommRing R] [Fintype R] [Field F]
+    (ρ : R →+* F)
+    (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
+    (hstrip : ∀ (X Y : Finset (R × R)),
+      ((∀ x ∈ X, ρ x.1 = 0) ∧ (∀ y ∈ Y, ρ y.1 = 0)) ∨
+        ((∀ x ∈ X, ρ x.2 = 0) ∧ (∀ y ∈ Y, ρ y.2 = 0)) →
+      X.card * Y.card ≤
+        (Fintype.card R) ^ 2 * (ringProductPalette X Y).card ^ 2)
+    (A B : Finset (R × R))
+    (hzero : (0 : R × R) ∈ A)
+    (hA : ∀ a ∈ A, ρ a.1 = 0 ∧ ρ a.2 = 0) :
+    A.card * B.card ≤
+      (Fintype.card R) ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  classical
+  let D := ringProductPalette A B
+  let U := D.filter (IsUnit : R → Prop)
+  let N := D.filter (fun d => ¬ IsUnit d)
+  have hpartition : U.card + N.card = D.card := by
+    dsimp only [U, N]
+    exact Finset.card_filter_add_card_filter_not (s := D) (IsUnit : R → Prop)
+  have hproduct_mem (b : R × R) (hb : b ∈ B) : b.1 * b.2 ∈ D := by
+    have h := mem_ringProductPalette hzero hb
+    change (0 - b.1) * (0 - b.2) ∈ D at h
+    simpa only [zero_sub, neg_mul_neg] using h
+  by_cases hU : U.Nonempty
+  · obtain ⟨d, hd⟩ := hU
+    obtain ⟨hdD, hdu⟩ := Finset.mem_filter.mp hd
+    obtain ⟨a₀, ha₀, b₀, hb₀, hval⟩ := mem_ringProductPalette_iff.mp hdD
+    have hprod : ρ b₀.1 * ρ b₀.2 ≠ 0 := by
+      have hn := (IsUnit.map ρ hdu).ne_zero
+      rw [← hval] at hn
+      simpa only [ringProductDistance, map_mul, map_sub,
+        (hA a₀ ha₀).1, (hA a₀ ha₀).2, zero_sub, neg_mul_neg] using hn
+    have hb₁ : ρ b₀.1 ≠ 0 := left_ne_zero_of_mul hprod
+    have hb₂ : ρ b₀.2 ≠ 0 := right_ne_zero_of_mul hprod
+    have hcardA : A.card ≤ Fintype.card R * U.card := by
+      have h := ring_product_card_le_fst_set_mul_of_pins
+        A (Finset.univ : Finset R) U (fun _ => b₀)
+        (fun _ _ => Finset.mem_univ _)
+        (by
+          intro a ha
+          apply hunit
+          rw [map_sub, (hA a ha).1, zero_sub]
+          exact neg_ne_zero.mpr hb₁)
+        (by
+          intro a ha
+          apply Finset.mem_filter.mpr
+          refine ⟨mem_ringProductPalette ha hb₀, hunit _ ?_⟩
+          simpa only [ringProductDistance, map_mul, map_sub,
+            (hA a ha).1, (hA a ha).2, zero_sub, neg_mul_neg] using
+            mul_ne_zero hb₁ hb₂)
+      simpa only [Finset.card_univ] using h
+    let BIn := B.filter (fun b => ρ b.1 = 0 ∧ ρ b.2 = 0)
+    let BOut := B.filter (fun b => ¬ (ρ b.1 = 0 ∧ ρ b.2 = 0))
+    have hBcard : B.card = BIn.card + BOut.card := by
+      dsimp only [BIn, BOut]
+      exact (Finset.card_filter_add_card_filter_not (s := B)
+        (fun b : R × R => ρ b.1 = 0 ∧ ρ b.2 = 0)).symm
+    have hBIn : ∀ b ∈ BIn, ρ b.1 = 0 ∧ ρ b.2 = 0 := by
+      intro b hb
+      exact (Finset.mem_filter.mp hb).2
+    have hBOutUnits : ∀ b ∈ BOut, IsUnit b.1 ∨ IsUnit b.2 := by
+      intro b hb
+      have hnot := (Finset.mem_filter.mp hb).2
+      by_cases h₁ : ρ b.1 = 0
+      · right
+        apply hunit
+        intro h₂
+        exact hnot ⟨h₁, h₂⟩
+      · exact Or.inl (hunit _ h₁)
+    let : Fintype Rˣ :=
+      Fintype.ofInjective (fun u : Rˣ => (u : R))
+        (fun _ _ h => Units.ext h)
+    have hunitCard : Fintype.card Rˣ ≤ Fintype.card R :=
+      Fintype.card_le_of_injective (fun u : Rˣ => (u : R))
+        (fun _ _ h => Units.ext h)
+    have hcardOut : BOut.card ≤ Fintype.card R * (U.card + 2 * N.card) := by
+      calc
+        BOut.card ≤ Fintype.card Rˣ * (U.card + 2 * N.card) :=
+          unit_coordinate_product_palette_card_bound BOut D hBOutUnits
+            (fun b hb => hproduct_mem b (Finset.mem_filter.mp hb).1)
+        _ ≤ Fintype.card R * (U.card + 2 * N.card) :=
+          Nat.mul_le_mul_right _ hunitCard
+    have hinsideSubset : ringProductPalette A BIn ⊆ N := by
+      intro d hd
+      obtain ⟨a, ha, b, hb, hval⟩ := mem_ringProductPalette_iff.mp hd
+      apply Finset.mem_filter.mpr
+      constructor
+      · have hm : ringProductDistance a b ∈ D :=
+          mem_ringProductPalette ha (Finset.mem_filter.mp hb).1
+        exact hval ▸ hm
+      · intro hu
+        have hn := (IsUnit.map ρ hu).ne_zero
+        apply hn
+        rw [← hval]
+        simp only [ringProductDistance, map_mul, map_sub,
+          (hA a ha).1, (hBIn b hb).1, sub_self, zero_mul]
+    have hinsideCard : (ringProductPalette A BIn).card ≤ N.card :=
+      Finset.card_le_card hinsideSubset
+    have hinsideSq :
+        (ringProductPalette A BIn).card ^ 2 ≤ N.card ^ 2 := by
+      simpa only [pow_two] using Nat.mul_le_mul hinsideCard hinsideCard
+    have hinsideRaw := hstrip A BIn
+      (Or.inl ⟨fun a ha => (hA a ha).1, fun b hb => (hBIn b hb).1⟩)
+    have hinside : A.card * BIn.card ≤ (Fintype.card R) ^ 2 * N.card ^ 2 :=
+      hinsideRaw.trans (Nat.mul_le_mul_left ((Fintype.card R) ^ 2) hinsideSq)
+    have htotal := point_fiber_palette_arithmetic_unscaled
+      (Fintype.card R) A.card BIn.card BOut.card U.card N.card
+      hinside hcardA hcardOut
+    rw [← hBcard, hpartition] at htotal
+    exact htotal
+  · have haxes : ∀ b ∈ B, ρ b.1 = 0 ∨ ρ b.2 = 0 := by
+      intro b hb
+      by_cases h₁ : ρ b.1 = 0
+      · exact Or.inl h₁
+      · right
+        by_contra h₂
+        apply hU
+        refine ⟨b.1 * b.2, Finset.mem_filter.mpr ⟨hproduct_mem b hb, ?_⟩⟩
+        apply hunit
+        rw [map_mul]
+        exact mul_ne_zero h₁ h₂
+    by_cases hfirst : ∃ b ∈ B, ρ b.1 ≠ 0
+    · obtain ⟨b, hb, hb₁⟩ := hfirst
+      have hb₂ : ρ b.2 = 0 := (haxes b hb).resolve_left hb₁
+      by_cases hsecond : ∃ c ∈ B, ρ c.2 ≠ 0
+      · obtain ⟨c, hc, hc₂⟩ := hsecond
+        have hc₁ : ρ c.1 = 0 := (haxes c hc).resolve_right hc₂
+        exact opposite_axes_ringProductPalette_card_mul_bound
+          ρ hunit A B hA b c hb hc hb₁ hb₂ hc₁ hc₂
+      · apply hstrip A B
+        right
+        refine ⟨fun a ha => (hA a ha).2, ?_⟩
+        intro c hc
+        by_contra hne
+        exact hsecond ⟨c, hc, hne⟩
+    · apply hstrip A B
+      left
+      refine ⟨fun a ha => (hA a ha).1, ?_⟩
+      intro b hb
+      by_contra hne
+      exact hfirst ⟨b, hb, hne⟩
+
+theorem ringProductPalette_card_mul_bound_of_common_zero_strips
+    {R F : Type*} [CommRing R] [Fintype R] [Field F]
+    [DecidableEq R] [DecidableEq F]
+    (ρ : R →+* F)
+    (hunit : ∀ z : R, ρ z ≠ 0 → IsUnit z)
+    (hstrip : ∀ (X Y : Finset (R × R)),
+      ((∀ x ∈ X, ρ x.1 = 0) ∧ (∀ y ∈ Y, ρ y.1 = 0)) ∨
+        ((∀ x ∈ X, ρ x.2 = 0) ∧ (∀ y ∈ Y, ρ y.2 = 0)) →
+      X.card * Y.card ≤
+        (Fintype.card R) ^ 2 * (ringProductPalette X Y).card ^ 2)
+    (A B : Finset (R × R)) :
+    A.card * B.card ≤
+      (Fintype.card R) ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  exact ringProductPalette_card_mul_bound_of_zero_point_fiber ρ hunit
+    (fun X Y hzero hX =>
+      ringProductPalette_zero_point_fiber_bound_of_common_strips
+        ρ hunit hstrip X Y hzero hX) A B
+
+end Fleet661
+
+namespace Fleet661
+
+theorem ringProductPalette_zmod_one_card_mul_bound
+    (A B : Finset (ZMod 1 × ZMod 1)) :
+    A.card * B.card ≤ (ringProductPalette A B).card ^ 2 := by
+  classical
+  by_cases hA : A = ∅
+  · simp [hA]
+  by_cases hB : B = ∅
+  · simp [hB]
+  obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr hA
+  obtain ⟨b, hb⟩ := Finset.nonempty_iff_ne_empty.mpr hB
+  have hk : 0 < (ringProductPalette A B).card :=
+    Finset.card_pos.mpr ⟨ringProductDistance a b, mem_ringProductPalette ha hb⟩
+  have hcardA : A.card ≤ 1 := by
+    have h := Finset.card_le_card
+      (show A ⊆ (Finset.univ : Finset (ZMod 1 × ZMod 1))
+        from Finset.subset_univ _)
+    simpa only [Finset.card_univ, Fintype.card_prod, ZMod.card, one_mul] using h
+  have hcardB : B.card ≤ 1 := by
+    have h := Finset.card_le_card
+      (show B ⊆ (Finset.univ : Finset (ZMod 1 × ZMod 1))
+        from Finset.subset_univ _)
+    simpa only [Finset.card_univ, Fintype.card_prod, ZMod.card, one_mul] using h
+  have hab : A.card * B.card ≤ 1 := by
+    simpa only [one_mul] using Nat.mul_le_mul hcardA hcardB
+  have hk' : 1 ≤ (ringProductPalette A B).card ^ 2 := by nlinarith
+  exact hab.trans hk'
+
+/-- Identifies the pre-existing successor reduction with the product-modulus
+reduction. The two ring homomorphisms have the same cyclic source. -/
+lemma primePowerReduction_succ_product (p e : ℕ) :
+    (primePowerReduction p (e + 1) (Nat.succ_ne_zero e)).comp
+      (ZMod.ringEquivCongr (pow_succ' p e).symm).toRingHom =
+        zmodProductReductionLeft p (p ^ e) :=
+  RingHom.ext_zmod _ _
+
+lemma zmodProductReductionLeft_primePower_isUnit
+    {p : ℕ} (hp : p.Prime) (e : ℕ)
+    (t : ZMod (p * p ^ e))
+    (ht : zmodProductReductionLeft p (p ^ e) t ≠ 0) :
+    IsUnit t := by
+  let : NeZero (p * p ^ e) :=
+    ⟨mul_ne_zero hp.ne_zero (pow_ne_zero e hp.ne_zero)⟩
+  obtain ⟨z, rfl⟩ := ZMod.natCast_zmod_surjective t
+  have hz : (z : ZMod p) ≠ 0 := by
+    simpa only [map_natCast] using ht
+  have hu : IsUnit (z : ZMod (p ^ (e + 1))) :=
+    primePowerReduction_isUnit hp (Nat.succ_ne_zero e) _
+      (by simpa only [map_natCast] using hz)
+  simpa only [pow_succ'] using hu
+
+/-- The universal product-palette inequality at every prime-power modulus.
+This is a finite-ring theorem; it is not the real Euclidean Erdos661 target. -/
+theorem prime_power_ringProductPalette_card_mul_bound
+    (p : ℕ) (hp : p.Prime) :
+    ∀ e : ℕ, ∀ A B : Finset (ZMod (p ^ e) × ZMod (p ^ e)),
+      A.card * B.card ≤ (p ^ e) ^ 2 * (ringProductPalette A B).card ^ 2 := by
+  classical
+  let : Fact p.Prime := ⟨hp⟩
+  intro e
+  induction e with
+  | zero =>
+      simpa only [pow_zero, one_pow, one_mul] using
+        ringProductPalette_zmod_one_card_mul_bound
+  | succ e ih =>
+      rw [pow_succ' p e]
+      intro A B
+      let : NeZero p := ⟨hp.ne_zero⟩
+      let : NeZero (p ^ e) := ⟨pow_ne_zero e hp.ne_zero⟩
+      let : NeZero (p * p ^ e) :=
+        ⟨mul_ne_zero hp.ne_zero (pow_ne_zero e hp.ne_zero)⟩
+      have hstrip :
+          ∀ X Y : Finset (ZMod (p * p ^ e) × ZMod (p * p ^ e)),
+          ((∀ x ∈ X, zmodProductReductionLeft p (p ^ e) x.1 = 0) ∧
+            (∀ y ∈ Y, zmodProductReductionLeft p (p ^ e) y.1 = 0)) ∨
+          ((∀ x ∈ X, zmodProductReductionLeft p (p ^ e) x.2 = 0) ∧
+            (∀ y ∈ Y, zmodProductReductionLeft p (p ^ e) y.2 = 0)) →
+          X.card * Y.card ≤
+            (Fintype.card (ZMod (p * p ^ e))) ^ 2 *
+              (ringProductPalette X Y).card ^ 2 := by
+        intro X Y hXY
+        rcases hXY with ⟨hX, hY⟩ | ⟨hX, hY⟩
+        · have hXs : ∀ x ∈ X.image Prod.swap,
+              zmodProductReductionLeft p (p ^ e) x.2 = 0 := by
+            intro x hx
+            obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
+            simpa only [Prod.snd_swap] using hX a ha
+          have hYs : ∀ y ∈ Y.image Prod.swap,
+              zmodProductReductionLeft p (p ^ e) y.2 = 0 := by
+            intro y hy
+            obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hy
+            simpa only [Prod.snd_swap] using hY b hb
+          have h := zmodHorizontalStripReduce_transfer p (p ^ e)
+            (X.image Prod.swap) (Y.image Prod.swap) hXs hYs
+            (ih
+              ((X.image Prod.swap).image (zmodHorizontalStripReduce p (p ^ e)))
+              ((Y.image Prod.swap).image (zmodHorizontalStripReduce p (p ^ e))))
+          simpa only [ringPoint_swap_image_card, ringProductPalette_swap,
+            ZMod.card] using h
+        · have h := zmodHorizontalStripReduce_transfer p (p ^ e)
+            X Y hX hY
+            (ih (X.image (zmodHorizontalStripReduce p (p ^ e)))
+              (Y.image (zmodHorizontalStripReduce p (p ^ e))))
+          simpa only [ZMod.card] using h
+      have h :=
+        ringProductPalette_card_mul_bound_of_common_zero_strips
+          (zmodProductReductionLeft p (p ^ e))
+          (zmodProductReductionLeft_primePower_isUnit hp e)
+          hstrip A B
+      simpa only [ZMod.card] using h
 
 end Fleet661

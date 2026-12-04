@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated:2026-12-04T20:52:06Z.
+Updated:2026-12-04T20:57:00Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -71,7 +71,7 @@ This is an envelope calculation, not a lower bound on actual discrete cross dist
 
 1. A genuine balanced configuration with a proved little-o distance count. Sparse arithmetic subsets and high-degree configurations outside regular full-window counting are not excluded.
 2. Formalize the now-complete universal modular theorem: generic two-pin injection, unit-slice counts, projection reduction, and exponent descent. The ordinary proof is complete; the Lean proof is still in progress.
-3. A203-declaration candidate repairs the149-stage elaboration errors and adds outside-fiber aggregation, symmetry, normalization, quotient-coordinate maps, exact common-strip descent, and all-mask reduction. Compiler acceptance is pending;106 remains the authoritative verified count. Maintain the distinction between verified helper statements and the unresolved root.
+3. The212-declaration candidate includes a complete proof body for the universal prime-power product-palette theorem, after repairing the203-stage diagnostics. Compiler acceptance is pending;106 remains the authoritative verified count. The weighted transfer and full CRT theorem still need Lean formalization. Maintain the distinction between verified helper statements and the unresolved root.
 4. Before any submission, re-fetch the upstream main statement and all claims, build a clean proof-only branch, and run the required exact-root checker. No current artifact authorizes publishing a solved-root claim.
 
 ## Durable evidence and rejected routes
