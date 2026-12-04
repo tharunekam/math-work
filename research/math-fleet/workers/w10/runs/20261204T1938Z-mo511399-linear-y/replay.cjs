@@ -1,0 +1,15 @@
+const fs=require("fs");
+const solver=new Function(fs.readFileSync(__dirname+"/solver.js","utf8"))();
+const sqrtExact=new Function(fs.readFileSync(__dirname+"/solver.js","utf8").replace("return{candidate,scan};","return sqrtExact;"))();
+const {boundV,enumerate}=new Function(fs.readFileSync(__dirname+"/bound.js","utf8"))();
+if(sqrtExact((10n**100n+123n)**2n)!==10n**100n+123n||sqrtExact((10n**100n+123n)**2n+1n)!==null)throw Error("large integer square root");
+const r={squareProductSextets:0,nonzeroBounds:0,leastSlopeCases:0,productSquareCases:0,signBranches:0,split:0,hits:[]};
+enumerate(60,xs=>{let E=[1n,0n,0n,0n,0n,0n,0n];for(const x of xs)for(let j=6;j>0;j--)E[j]+=BigInt(x)*E[j-1];const V=sqrtExact(E[6]);if(V===null)throw Error("square product");
+const bs=[boundV(E,V).bound,boundV(E,-V).bound],max=bs[0]>bs[1]?bs[0]:bs[1];r.squareProductSextets++;if(max)r.nonzeroBounds++;
+for(let a=1n;a<=max;a++){r.leastSlopeCases++;if(sqrtExact(xs.reduce((p,x)=>p*(1n+a*BigInt(x)),1n))===null)continue;r.productSquareCases++;r.signBranches+=4;const c=solver.candidate(xs,Number(a));r.split+=c.split;r.hits.push(...c.hits);}});
+const saved=JSON.parse(fs.readFileSync(__dirname+"/census.json","utf8"));for(const key of Object.keys(r))if(JSON.stringify(r[key])!==JSON.stringify(saved[key]))throw Error("census mismatch "+key);
+const control=JSON.parse(fs.readFileSync(__dirname+"/positive-control.json","utf8"));
+const controlSolver=new Function(fs.readFileSync(__dirname+"/solver.js","utf8").replace("if(b<=aa||c<=b)continue;","if(b<aa||c<b)continue;"))();
+const actual=controlSolver.candidate(control.geometry.x,1);
+if(JSON.stringify(actual)!==JSON.stringify(control.checked))throw Error("control mismatch");
+console.log(JSON.stringify({status:"exact replay passed",...r,positive_control:actual},null,2));
