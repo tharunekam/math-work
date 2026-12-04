@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w17",
   "run_id": "w17-20261204t0606z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T06:40:00Z",
+  "updated_at": "2026-12-04T06:38:06Z",
   "problem": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "phase": "PROOF_RESEARCH",
   "claim_note": "User-authorized exact worker-branch claim. Existing operations planner returned finish_existing_work for new targets because backlog remains; no operations-registry acceptance or lease is claimed. Registry ownership checks were preserved and all live ownership excluded.",
@@ -60,7 +60,7 @@
     "details": "Local Lean remains blocked by ENOSPC; actual immutable GitHub Actions checks now work with pinned Lean4.33.1/Mathlib. Four generic helpers passed kernel and allowed-axiom checks. Full target unverified.",
     "fallback_workflow": ".github/workflows/math-fleet-w17-helper-check.yml"
   },
-  "next_action": "Formalize the cap <=1/15 case and weighted-neighborhood lower bound; continue arbitrary-weight proof search.",
+  "next_action": "Kernel-check the maxweight <=1/15 certificate and independent-weight >=21/62 certificate; continue the larger-weight case.",
   "target_id": "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
   "claim_path": "research/math-fleet/workers/w17/CLAIM.json",
   "sorry_count": 1,
@@ -71,5 +71,9 @@
     "helper_kernel_checked": true,
     "helper_count": 4,
     "target_verified": false
-  }
+  },
+  "pending_helpers": [
+    "VegaStructure.lean",
+    "VegaCap.lean"
+  ]
 }
