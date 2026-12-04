@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "worker_id": "w07",
-  "updated_at": "2026-12-03T23:00:08.447735+00:00",
-  "status": "official_checked_publisher_handoff_preparing",
-  "active_run": "w07-993f2fea-20261203T2156Z-finish-publish",
-  "active_target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
+  "updated_at": "2026-12-04T00:33:42Z",
+  "status": "reconciled_existing_submissions_awaiting_upstream",
+  "active_run": "w07-e88d2515ba6c-20261204T0028-completion",
+  "active_target": null,
   "control_branch": "math-fleet-control",
   "research_branch": "research/math-fleet/w07",
   "seed": {
@@ -119,18 +119,25 @@
       "root_solved": false
     }
   },
-  "next_action": "The exact Nikoghosyan child is fully Lean proved, official-checker accepted and independently reviewed. Complete registry evidence and target release, then let the existing CLI publisher intake the run-root publisher-ready marker. Preserve and follow existing A185046 signed receipt11277; do not resubmit it. Maintain all prior research and handoffs.",
-  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan/accepted-manifest.json",
+  "next_action": "Follow existing receipts14559,11276,11277 and preserve the A265733 receipt10901 and A292570 PR186722 precedence holds. Original A215041 PR110615 belongs to Adventure-Works-LLC and has no identified uncovered case. Repair only an actual reported defect in the existing submission; record acceptance only after the exact proof lands upstream. Read live CONTROL and acquire fresh fences before any continuation. Existing Erdos126 research is preserved and unresolved.",
+  "latest_run_receipt": "research/math-fleet/workers/w07/runs/20261204T0028Z-completion-e88d2515/manifest.json",
   "ownership_fence": {
-    "worker_generation": 19,
-    "target_generation": 1,
-    "run_id": "w07-993f2fea-20261203T2156Z-finish-publish",
-    "control_claim_commit": "8714a05f5898601f88e67405991e3be13cca7c92",
-    "control_last_heartbeat_commit": "452f7bcf354edfd1563a8ce5011ba84f8be61f59",
-    "heartbeat_at": "2026-12-03T22:58:00.273412Z",
-    "control_revision": 1525
+    "worker_generation": 20,
+    "run_id": "w07-e88d2515ba6c-20261204T0028-completion",
+    "control_claim_commit": "b1743a276aa7b1d7942824f9c2d32f12b98cc733",
+    "control_last_heartbeat_commit": "b1743a276aa7b1d7942824f9c2d32f12b98cc733",
+    "heartbeat_at": "2026-12-04T00:28:04Z",
+    "control_revision": 1594,
+    "target": null
   },
-  "run_exit_plan": "Own worker and target leases released through the unchanged planner and verified by readback. The guarded continuation must freshly acquire ownership. Full root remains unresolved; all prior publisher handoffs preserved.",
+  "run_exit_plan": {
+    "action": "finish",
+    "after": "Durable worker-branch checkpoint and exact readback",
+    "reason": "The reviewed proofs are already submitted or have prior competing filings; upstream verdicts and merges remain external prerequisites. This run holds no exact target and releases its worker for later continuation.",
+    "worker_generation": 20,
+    "run_id": "w07-e88d2515ba6c-20261204T0028-completion",
+    "control_branch_authoritative": true
+  },
   "prior_official_checked_handoff": {
     "target": "oeis-a101406.R1.H1",
     "checkpoint": "research/math-fleet/workers/w07/runs/20261203T0642Z-a101406-993f2fea/progress.json",
@@ -194,7 +201,7 @@
     "created_at": "2026-12-03T14:48:56Z",
     "worker": "w07",
     "run_id": "codex-w07-993f2fea-20261203T1355Z-a185046-recover",
-    "scope": "Exact finite H1, all odd noncubes m \u2264 5000001; unbounded parent remains separate.",
+    "scope": "Exact finite H1, all odd noncubes m ≤ 5000001; unbounded parent remains separate.",
     "proof": {
       "path": "proofs/oeis-a185046.R2.H1.lean",
       "sha256": "4535598237ea1a2218f49ce1f3cd975b31838bd7a303688f2cd63e8b57b9cb0e",
@@ -396,17 +403,17 @@
   "current_proof_work": {
     "target": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
     "scope": "Known Nikoghosyan longest-cycle theorem, not full Bondy conjecture",
-    "stage": "official_checked_independently_reviewed",
+    "stage": "official_checked_submitted_live_queued",
     "primary_source": "https://arxiv.org/abs/0905.1394",
     "claim_issue": "https://github.com/tharunekam/math-work/issues/50",
     "artifact_root": "research/math-fleet/workers/w07/runs/20261203T2156Z-nikoghosyan",
     "exact_target_kernel_checked": true,
     "official_checked": true,
-    "submitted": false,
+    "submitted": true,
     "merged": false,
     "site_lease_received": false,
     "site_claim_error": "404 not_found_or_solved; independent current problem API remains unsolved/unblocked and queue/team empty",
-    "next_action": "Record exact immutable official evidence in CONTROL, release this target to the CLI publisher, and follow the signed receipt to observed upstream landing.",
+    "next_action": "Follow existing receipt14559 through upstream checking and canonical landing; do not upload or open another PR for these bytes.",
     "independent_review": "pass",
     "proof_sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4",
     "source_bytes": 86808,
@@ -419,10 +426,53 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "official_completed_at": "2026-12-03T22:54:39.585229Z"
+    "official_completed_at": "2026-12-03T22:54:39.585229Z",
+    "submission_kind": "signed_receipt",
+    "submission_receipt": {
+      "entryHash": "55c3ad871e6a53b28ad144afe01c4b36e170ed48ebffc55fc167be8bb388551e",
+      "gitBlob": "abc5a96a4ca304b952bd61f394f86011f44cc6f9",
+      "handle": "tharunekam",
+      "path": "proofs/Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1.lean",
+      "prevHash": "ad665742cd0ad1721653a3b234734ff56cd744241fdb98d1e4eed0edd2125c13",
+      "receivedAt": "2026-12-03T23:17:15.670Z",
+      "seq": 14559,
+      "sha256": "a4fd3ccec7374083e529798d718192ffecdf39eb575f6239aa8d61b1f6082fb4",
+      "sigDigest": "1e8ed40a9e39146e282b86bdcaa7d01b5f5c144d97846bc8f8d864ee649f8a75",
+      "state": "queued",
+      "submission": "180f504c5a38d410564b6c13"
+    },
+    "receipt_url": "https://lefttosolve.com/r/14559",
+    "canonical_absence_snapshot": "f880c4147f8daddbfcd5b552b9ac5369af5af6e6"
   },
   "prior_public_claim": {
     "url": "https://github.com/tharunekam/math-work/issues/37#issuecomment-7384158931",
     "target": "Erdos126.erdos_126.variants.isLittleO"
+  },
+  "completion_support": {
+    "run_directory": "research/math-fleet/workers/w07/runs/20261204T0028Z-completion-e88d2515",
+    "kind": "existing_proof_reconciliation_and_independent_review",
+    "new_exact_target_claimed": false,
+    "new_proof_submitted": false,
+    "new_kernel_run": false,
+    "upstream_merge_confirmed": false,
+    "review_archive_pr": "https://github.com/tharunekam/math-work/pull/58",
+    "review_archive_merge": "71a68cff681c39961a495d13fa1b27a0ef5e56d8",
+    "review_archive_source": "27cbfb13cba83c9f6631f81cdc985b3691568011",
+    "prior_worker_checkpoint": "5b55d3d85d908b64075905265a6c0549271ede23",
+    "prior_ownership_fence": {
+      "worker_generation": 19,
+      "target_generation": 1,
+      "run_id": "w07-993f2fea-20261203T2156Z-finish-publish",
+      "control_claim_commit": "8714a05f5898601f88e67405991e3be13cca7c92",
+      "control_last_heartbeat_commit": "452f7bcf354edfd1563a8ce5011ba84f8be61f59",
+      "heartbeat_at": "2026-12-03T22:58:00.273412Z",
+      "control_revision": 1525
+    },
+    "receipt_observations": "research/math-fleet/workers/w07/runs/20261204T0028Z-completion-e88d2515/existing-queue-observations.json",
+    "filing_precedence": "research/math-fleet/workers/w07/runs/20261204T0028Z-completion-e88d2515/publication-holds.json",
+    "canonical_path_check": "research/math-fleet/workers/w07/runs/20261204T0028Z-completion-e88d2515/a215041/w07-canonical-paths.json",
+    "mo341854_repair": "research/math-fleet/workers/w07/runs/20261204T0028Z-completion-e88d2515/mo341854/README.md",
+    "a215041_reconciliation": "research/math-fleet/workers/w07/runs/20261204T0028Z-completion-e88d2515/a215041/a215041-pr110615-reconciliation.json",
+    "parent_research_unchanged": true
   }
 }
