@@ -1,0 +1,5 @@
+import W19MixedLeafSplitExclusion
+#print axioms W19MixedLeafSplitExclusion.stages
+#print axioms W19MixedLeafSplitExclusion.counts
+#print axioms W19MixedLeafSplitExclusion.noLeafHeader
+#print axioms W19MixedLeafSplitExclusion.aboveLeaf

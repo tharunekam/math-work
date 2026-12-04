@@ -1,0 +1,3 @@
+import W19PrincipalBicliques
+#print axioms W19PrincipalBicliques.embed
+#print axioms W19PrincipalBicliques.failure_iff

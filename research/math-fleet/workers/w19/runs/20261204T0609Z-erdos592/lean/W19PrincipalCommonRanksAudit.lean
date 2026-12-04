@@ -1,0 +1,3 @@
+import W19PrincipalCommonRanks
+#print axioms W19PrincipalCommonRanks.successor
+#print axioms W19PrincipalCommonRanks.all_arities

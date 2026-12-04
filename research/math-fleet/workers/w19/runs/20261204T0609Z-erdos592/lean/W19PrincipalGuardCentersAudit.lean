@@ -1,0 +1,4 @@
+import W19PrincipalGuardCenters
+#print axioms W19PrincipalGuardCenters.transfer
+#print axioms W19PrincipalGuardCenters.zero
+#print axioms W19PrincipalGuardCenters.separated
