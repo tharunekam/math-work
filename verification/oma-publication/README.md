@@ -22,6 +22,8 @@ Left to Solve received 108 checked files in these submissions with zero intake r
 
 The receipts bind these submissions to `@tharunekam`. Left to Solve checks the queue and lands accepted files on official `main` before applying credit. Reduction step points may be held until the full reduction tree closes. [Contributor guide](https://lefttosolve.com/join.txt) · [Contributor profile](https://lefttosolve.com/a/tharunekam)
 
+On December 4 UTC, the scheduled publisher rechecked and queued the released Erdős 1052 reduction from the existing W04 handoff. The receipt binds the exact Lean file to `@tharunekam`. [Live receipt](https://lefttosolve.com/api/submissions/ac1515d3d72153e50157a145)
+
 The publisher checks earlier filings and worker ownership before taking additional handoffs. Seven of the 76 previously archived PRs had their exact files on upstream main at the audit snapshot. The other 69 were open at that snapshot. [Earlier recovery](../oma-recovery-20261203)
 
 The MathOverflow 341854 repair updated the existing upstream PR under `@tharunekam`. GitHub confirmed the new head `67a0d8a2ad041598284671e9e815b16821185c24`. [Existing upstream PR](https://github.com/lefttosolve2/open-math-agents/pull/177886)
