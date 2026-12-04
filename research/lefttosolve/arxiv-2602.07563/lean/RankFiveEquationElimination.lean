@@ -337,6 +337,7 @@ theorem forwardNumerator_eq (m n : ℕ) (hm : 5 ≤ m) (hn : 5 ≤ n) (z : ℂ)
     dsimp only [horizon, denominator, p00, p10, p11, p20, p21, p22, p30, p31, p32, p33, p40, p41, p42, p43, p44, p50, p51, p52, p53, p54, p55, d10, d11, d20, d21, d22, d30, d31, d32, d33, d40, d41, d42, d43, d44, d50, d51, d52, d53, d54, d55, h1, h2, h3, h4, h5]
     simp only [one_mul, sub_zero] <;> ac_rfl
   rw [hp]
+  dsimp only [forwardNumerator, n55, n54, n53, n52, n51, n50, n44, n43, n42, n41, n40, n33, n32, n31, n30, n22, n21, n20, n11, n10, n00, d55, d54, d53, d52, d51, d50, d44, d43, d42, d41, d40, d33, d32, d31, d30, d22, d21, d20, d11, d10, h5, h4, h3, h2, h1] at e55 ⊢
   exact e55
 
 /-- A nonzero cleared numerator excludes a zero endpoint for every R1 array. -/
