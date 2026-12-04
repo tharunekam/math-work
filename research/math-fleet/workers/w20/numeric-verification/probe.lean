@@ -1,7 +1,8 @@
 import Mathlib
 
-/- Numeric5: fixed Fast scalar soundness, representative per-leaf cases,
-then a concrete five-node recursive TieredFast computation. -/
+/- Numeric6: two independent ordinary kernel computations over exact recorded
+preorder instructions. First the representative 104-node no281 subtree, then
+the full 6889-node no281 root. This does not assert the target theorem. -/
 
 /- Component: certificate/CertificateCore.lean -/
 
@@ -348,8 +349,6 @@ theorem choice_valid_facts (s : State) (c : Choice) (h : choiceValid s c = true)
 
 end FleetCertificate
 
-#print axioms FleetCertificate.divisorList_complete
-
 #print axioms FleetCertificate.choice_valid_facts
 
 /- Component: certificate/CertificateBounds.lean -/
@@ -509,298 +508,181 @@ def with281Initial : State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
 
 end FleetCertificate
 
-#print axioms FleetCertificate.potentialChecks_sound
+#print axioms FleetCertificate.priceChecks_sound
 
-/- Component: certificate/CertificateBoundsFast.lean -/
+/- Component: certificate/CertificateLinear.lean -/
 
-/- UNCOMPILED ALTERNATIVE. Requires CertificateCore, CertificateEngine and
-CertificateBounds earlier in the compilation unit. Existing sources are unchanged.
-All code is ordinary functional Lean. The fast validator implies the original
-potentialChecks predicate, so its mathematical soundness interface is preserved. -/
-
+/- Linear token cap, using singleton dyadic prices and the global smallest
+   token for all other costs. No divisor enumeration or factorization is
+   evaluated by the checker. Requires Core, Engine and Bounds. -/
 namespace FleetCertificate
 
-/-- Proposed prime tokens consumed by d. Correctness of their product is checked
-by the validator; membership in the original token list is proved once below. -/
-def costTokens : ℕ → List ℕ → List ℕ
-  | _, [] => []
-  | d, p :: ps =>
-      if 1 < p ∧ d % p = 0 then p :: costTokens (d / p) ps
-      else costTokens d ps
+def linearMinimum : List ℕ → ℕ
+  | [] => 1
+  | q :: qs => qs.foldl min q
 
-theorem costTokens_mem (d : ℕ) (ps : List ℕ) {q : ℕ}
-    (member : q ∈ costTokens d ps) : q ∈ ps := by
-  induction ps generalizing d with
-  | nil => simpa only [costTokens] using member
-  | cons p ps ih =>
-      by_cases hit : 1 < p ∧ d % p = 0
-      · have cases : q = p ∨ q ∈ costTokens (d / p) ps := by
-          simpa only [costTokens, if_pos hit, List.mem_cons] using member
-        rcases cases with rfl | tail
-        · exact List.mem_cons_self
-        · exact List.mem_cons_of_mem p (ih (d / p) tail)
-      · have tail : q ∈ costTokens d ps := by
-          simpa only [costTokens, if_neg hit] using member
-        exact List.mem_cons_of_mem p (ih d tail)
+def linearLower (N m q : ℕ) : ℕ := max N (2 * q * m - 1)
 
-/-- Repeated subproducts are harmless and avoid a quadratic deduplication pass. -/
-def subdivisorList (ps : List ℕ) (e : ℕ) : List ℕ := divisorList (costTokens e ps)
+def linearIncrement (composite : ℕ → Bool) (N m q : ℕ) : ℕ :=
+  max (roundedCharge composite (dyadicFloor composite q N) - scale)
+    (ceilDiv scale (linearLower N m q - 1))
 
-theorem subdivisorList_complete (ps : List ℕ) (e : ℕ)
-    (primes : ∀ p ∈ ps, p.Prime)
-    (product : (costTokens e ps).prod = e) {d : ℕ} (divisor : d ∣ e) :
-    d ∈ subdivisorList ps e := by
-  have selected_prime : ∀ p ∈ costTokens e ps, p.Prime := by
-    intro p hp
-    exact primes p (costTokens_mem e ps hp)
-  have selected_divisor : d ∣ (costTokens e ps).prod := by
-    simpa only [product] using divisor
-  exact divisorList_complete (costTokens e ps) selected_prime selected_divisor
+/-- Only the independently checked inequalities, not the proposal formula or
+    minimum implementation, are used in the mathematical argument. -/
+def linearChecks (composite : ℕ → Bool) (s : State) (m : ℕ) (W : ℕ → ℕ) : Bool :=
+  s.tokens.all (fun q => decide (m ≤ q) &&
+    chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) &&
+    decide (scale ≤ W q * (linearLower s.lower m q - 1)))
 
-private theorem list_all_true_of_forall {α : Type*} (f : α → Bool) (xs : List α)
-    (h : ∀ x ∈ xs, f x = true) : xs.all f = true := by
-  induction xs with
-  | nil => rfl
-  | cons x xs ih =>
-      have head : f x = true := h x List.mem_cons_self
-      have tail : xs.all f = true :=
-        ih (fun y hy => h y (List.mem_cons_of_mem x hy))
-      simp only [List.all_cons, head, tail] <;> rfl
+theorem linearChecks_sound (composite : ℕ → Bool) (s : State) (m : ℕ) (W : ℕ → ℕ)
+    (checks : linearChecks composite s m W = true) (q : ℕ) (hq : q ∈ s.tokens) :
+    m ≤ q ∧ chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) = true ∧
+      scale ≤ W q * (linearLower s.lower m q - 1) := by
+  have entry := all_true_of_mem _ _ checks hq
+  have row : decide (m ≤ q) = true ∧
+      chargeCheck composite (dyadicFloor composite q s.lower) (scale + W q) = true ∧
+      decide (scale ≤ W q * (linearLower s.lower m q - 1)) = true := by
+    simpa only [Bool.and_eq_true, and_assoc] using entry
+  exact ⟨of_decide_eq_true row.1, row.2.1, of_decide_eq_true row.2.2⟩
 
-/-- Validate only genuine sub-divisor transitions. A wrong extraction product
-causes rejection before any shorter transition list can be trusted. -/
-def potentialChecksFast (ps ds : List ℕ) (C B : ℕ → ℕ) : Bool :=
-  ds.all (fun e =>
-    decide ((costTokens e ps).prod = e) &&
-      (decide (scale ≤ B e) &&
-        (subdivisorList ps e).all (fun d =>
-          decide (1 < d → C d * B (e / d) ≤ scale * B e))))
+def linearWeights (composite : ℕ → Bool) (s : State) (m : ℕ) : List (ℕ × ℕ) :=
+  s.tokens.map (fun q => (q, linearIncrement composite s.lower m q))
 
-theorem potentialChecksFast_implies (ps ds : List ℕ) (C B : ℕ → ℕ)
-    (primes : ∀ p ∈ ps, p.Prime)
-    (h : potentialChecksFast ps ds C B = true) : potentialChecks ds C B = true := by
-  unfold potentialChecks
-  apply list_all_true_of_forall
-  intro e he
-  have row := all_true_of_mem _ _ h he
-  have parts : decide ((costTokens e ps).prod = e) = true ∧
-      (decide (scale ≤ B e) = true ∧
-        (subdivisorList ps e).all (fun d =>
-          decide (1 < d → C d * B (e / d) ≤ scale * B e)) = true) := by
-    simpa only [Bool.and_eq_true] using row
-  have product : (costTokens e ps).prod = e := of_decide_eq_true parts.1
-  have transitions : ds.all (fun d =>
-      decide (1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e)) = true := by
-    apply list_all_true_of_forall
-    intro d _
-    apply decide_eq_true
-    intro hd
-    have member := subdivisorList_complete ps e primes product hd.2
-    have entry := all_true_of_mem _ _ parts.2.2 member
-    have implication : 1 < d → C d * B (e / d) ≤ scale * B e :=
-      of_decide_eq_true entry
-    exact implication hd.1
-  simp only [parts.2.1, transitions] <;> rfl
-
-theorem potentialChecksFast_sound (D : ℕ) (ps ds : List ℕ) (C B : ℕ → ℕ)
-    (primes : ∀ p ∈ ps, p.Prime)
-    (complete : ∀ e : ℕ, e ∣ D → e ∈ ds)
-    (h : potentialChecksFast ps ds C B = true) :
-    (∀ e : ℕ, e ∣ D → scale ≤ B e) ∧
-    (∀ e : ℕ, e ∣ D → ∀ d : ℕ, 1 < d → d ∣ e →
-      C d * B (e / d) ≤ scale * B e) :=
-  potentialChecks_sound D ds C B complete
-    (potentialChecksFast_implies ps ds C B primes h)
-
-/-- A producer over only sub-divisors; duplicate entries do not change maxima. -/
-def nextPotentialFast (ps : List ℕ) (C : ℕ → ℕ)
-    (prior : List (ℕ × ℕ)) (e : ℕ) : ℕ :=
-  (subdivisorList ps e).foldl (fun B d => if 1 < d then
-    max B (ceilDiv (C d * lookup (e / d) prior) scale) else B) scale
-
-def makePotentialsFast (ps ds : List ℕ) (C : ℕ → ℕ) : List (ℕ × ℕ) :=
-  ds.foldl (fun prior e => (e, nextPotentialFast ps C prior e) :: prior) []
-
-def makeBoundsFast (composite : ℕ → Bool) (s : State) : BoundsPacket :=
-  let ds := sortedDivisors s
-  let prices := makePrices composite s ds
-  let potentials := makePotentialsFast s.tokens ds (fun d => lookup d prices)
-  let pure := roundedPure composite s.lower
-  { divisors := ds
-    prices := prices
-    potentials := potentials
-    pure := pure
-    combined := ceilDiv (lookup s.budget potentials * pure) scale }
-
-def leafOKFast (composite : ℕ → Bool) (s : State) : Bool :=
-  let p := makeBoundsFast composite s
-  smallPureCheck composite &&
-    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
-    potentialChecksFast s.tokens p.divisors
-      (fun d => lookup d p.prices) (fun e => lookup e p.potentials) &&
-    purePriceChecks composite s.lower &&
-    decide (p.combined * s.needDen < scale * s.needNum)
-
-def searchFast (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
-  close (leafOKFast composite) (children composite) fuel s
-
-end FleetCertificate
-
-#print axioms FleetCertificate.costTokens_mem
-
-#print axioms FleetCertificate.potentialChecksFast_implies
-
-#print axioms FleetCertificate.potentialChecksFast_sound
-
-/- Component: certificate/CertificateSeparable.lean -/
-
-/- UNCOMPILED EXECUTABLE ALTERNATIVE.
-Requires CertificateCore, CertificateEngine, CertificateBounds and the costTokens
-utility from CertificateBoundsFast. All proposal code is ordinary structural
-recursion over lists and integer arithmetic. A separate cover checker validates
-all divisor rows before the resulting cap can accept a leaf. This file does not
-claim mathematical leaf soundness until SeparableTokenBound is connected. -/
-
-namespace FleetCertificate
-
-/-- Structural insertion and sorting are used only to propose weights. No
-    property of the ordering is trusted by the independent cover checker. -/
-def proposalInsert {α : Type} (before : α → α → Bool) (x : α) : List α → List α
-  | [] => [x]
-  | y :: ys => if before x y then x :: y :: ys else y :: proposalInsert before x ys
-
-def proposalSort {α : Type} (before : α → α → Bool) : List α → List α
-  | [] => []
-  | x :: xs => proposalInsert before x (proposalSort before xs)
-
-structure SeparableRow where
-  divisor : ℕ
-  factors : List ℕ
-  price : ℕ
-  deriving Repr
-
-/-- Each row caches the consumed token list and its existing rounded price. -/
-def separableRows (ps ds : List ℕ) (prices : List (ℕ × ℕ)) : List SeparableRow :=
-  (ds.filter (fun d => decide (1 < d))).map
-    (fun d => ⟨d, costTokens d ps, lookup d prices⟩)
-
-/-- Smaller total-token-count / consumed-count is preferred. Ties prefer a
-    larger current increment and then the smaller prime, matching the integer
-    audit's ascending prime-index rule. All comparisons are cross-multiplied. -/
-def preferSeparableToken (ps rs : List ℕ) (weights : List (ℕ × ℕ))
-    (candidate incumbent : ℕ) : Bool :=
-  let left := ps.count candidate * rs.count incumbent
-  let right := ps.count incumbent * rs.count candidate
-  decide (left < right ∨ (left = right ∧
-    (lookup incumbent weights < lookup candidate weights ∨
-      (lookup incumbent weights = lookup candidate weights ∧ candidate < incumbent))))
-
-def chooseSeparableToken (ps rs : List ℕ) (weights : List (ℕ × ℕ)) : ℕ :=
-  rs.foldl (fun incumbent candidate =>
-    if preferSeparableToken ps rs weights candidate incumbent then candidate else incumbent)
-    (rs.headD 0)
-
-def increaseSeparableWeight (q increment : ℕ) (weights : List (ℕ × ℕ)) :
-    List (ℕ × ℕ) :=
-  weights.map (fun entry =>
-    if entry.1 = q then (entry.1, entry.2 + increment) else entry)
-
-def greedySeparableStep (ps : List ℕ) (weights : List (ℕ × ℕ))
-    (row : SeparableRow) : List (ℕ × ℕ) :=
-  let covered := (row.factors.map (fun q => lookup q weights)).sum
-  let deficit := row.price - scale - covered
-  if deficit = 0 then weights else
-    let q := chooseSeparableToken ps row.factors weights
-    let increment := ceilDiv deficit (row.factors.count q)
-    increaseSeparableWeight q increment weights
-
-/-- The initial singleton weights and each subsequent increment are proposals.
-    A malformed proposal merely fails separableChecks; it cannot weaken them. -/
-def greedySeparableWeights (ps ds : List ℕ) (prices : List (ℕ × ℕ)) :
-    List (ℕ × ℕ) :=
-  let keys := proposalSort (fun a b : ℕ => decide (a ≤ b)) ps.eraseDups
-  let initial := keys.map (fun q => (q, lookup q prices - scale))
-  let rows := proposalSort (fun a b : SeparableRow => decide (a.divisor ≤ b.divisor))
-    (separableRows ps ds prices)
-  rows.foldl (greedySeparableStep ps) initial
-
-/-- Check each consumed token product and additive coverage. Multiplicative
-    coverage follows from the generic nonnegative product-versus-sum lemma. -/
-def separableChecks (ps ds : List ℕ) (C W : ℕ → ℕ) : Bool :=
-  ds.all (fun d => if 1 < d then
-    decide ((costTokens d ps).prod = d ∧
-      C d ≤ scale + ((costTokens d ps).map W).sum)
-    else true)
-
-theorem separableChecks_sound (ps ds : List ℕ) (C W : ℕ → ℕ)
-    (checked : separableChecks ps ds C W = true)
-    (d : ℕ) (member : d ∈ ds) (large : 1 < d) :
-    (costTokens d ps).prod = d ∧
-      C d ≤ scale + ((costTokens d ps).map W).sum := by
-  have entry := all_true_of_mem _ _ checked member
-  have decision : decide ((costTokens d ps).prod = d ∧
-      C d ≤ scale + ((costTokens d ps).map W).sum) = true := by
-    simpa only [if_pos large] using entry
-  exact of_decide_eq_true decision
-
-/-- Rounded product of the token weights, counting repeated prime tokens. -/
-def roundedSeparable (ps : List ℕ) (W : ℕ → ℕ) : ℕ :=
+def linearRounded (ps : List ℕ) (W : ℕ → ℕ) : ℕ :=
   ps.foldl (fun B q => ceilDiv (B * (scale + W q)) scale) scale
 
-structure SeparablePacket where
-  divisors : List ℕ
-  prices : List (ℕ × ℕ)
-  weights : List (ℕ × ℕ)
-  nonpure : ℕ
-  pure : ℕ
-  combined : ℕ
-  deriving Repr
-
-def makeSeparableBounds (composite : ℕ → Bool) (s : State) : SeparablePacket :=
-  let ds := sortedDivisors s
-  let prices := makePrices composite s ds
-  let weights := greedySeparableWeights s.tokens ds prices
-  let nonpure := roundedSeparable s.tokens (fun q => lookup q weights)
+def leafOKLinear (composite : ℕ → Bool) (s : State) : Bool :=
+  let m := linearMinimum s.tokens
+  let weights := linearWeights composite s m
+  let W := fun q => lookup q weights
+  let nonpure := linearRounded s.tokens W
   let pure := roundedPure composite s.lower
-  { divisors := ds
-    prices := prices
-    weights := weights
-    nonpure := nonpure
-    pure := pure
-    combined := ceilDiv (nonpure * pure) scale }
-
-def leafOKSeparable (composite : ℕ → Bool) (s : State) : Bool :=
-  let p := makeSeparableBounds composite s
-  smallPureCheck composite &&
-    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
-    separableChecks s.tokens p.divisors
-      (fun d => lookup d p.prices) (fun q => lookup q p.weights) &&
+  let combined := ceilDiv (nonpure * pure) scale
+  smallPureCheck composite && linearChecks composite s m W &&
     purePriceChecks composite s.lower &&
-    decide (p.combined * s.needDen < scale * s.needNum)
-
-/-- Attempt the cheap token bound first; retain the original checked DP as the
-    fallback for states where separable weights are intrinsically too coarse. -/
-def leafOKTiered (composite : ℕ → Bool) (s : State) : Bool :=
-  leafOKSeparable composite s || leafOK composite s
-
-def searchTiered (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
-  close (leafOKTiered composite) (children composite) fuel s
-
-theorem leafOKTiered_sound_of (Bad : State → Prop) (composite : ℕ → Bool)
-    (separable_sound : ∀ s, leafOKSeparable composite s = true → ¬ Bad s)
-    (ordinary_sound : ∀ s, leafOK composite s = true → ¬ Bad s)
-    (s : State) (accepted : leafOKTiered composite s = true) : ¬ Bad s := by
-  have cases : leafOKSeparable composite s = true ∨ leafOK composite s = true := by
-    simpa only [leafOKTiered, Bool.or_eq_true] using accepted
-  rcases cases with hit | fallback
-  · exact separable_sound s hit
-  · exact ordinary_sound s fallback
+    decide (combined * s.needDen < scale * s.needNum)
 
 end FleetCertificate
 
-#print axioms FleetCertificate.separableChecks_sound
+#print axioms FleetCertificate.linearChecks_sound
 
-#print axioms FleetCertificate.leafOKTiered_sound_of
+/- Component: certificate/CertificateLinearDirect.lean -/
+
+/- Direct linear producer: it evaluates exactly the same integer token bound as
+   the checked-row version. A separate theorem proves all the omitted per-row
+   checks universally for prime tokens. The small-exponent composite obligation
+   is independent of the state and is supplied once to root soundness. -/
+namespace FleetCertificate
+
+def leafOKLinearDirect (composite : ℕ → Bool) (s : State) : Bool :=
+  let m := linearMinimum s.tokens
+  let nonpure := linearRounded s.tokens (linearIncrement composite s.lower m)
+  let combined := ceilDiv (nonpure * roundedPure composite s.lower) scale
+  decide (combined * s.needDen < scale * s.needNum)
+
+end FleetCertificate
+
+/- Component: certificate/CompactPlan.lean -/
+
+/-!
+# Checked preorder search plans
+
+An ordinary list of natural-number opcodes directs a proof search over a stack
+of pending states. Code `0` checks the first leaf predicate; `1` checks the
+second. Code `k + 2` computes the actual certified children, checks that their
+length is `k`, and replaces the current state with all of them. Acceptance
+requires both the opcode list and the pending stack to be exhausted together.
+No leaf bound is evaluated at a node marked as a branch.
+-/
+
+namespace FleetCertificate
+
+def checkPlan {α : Type*} (firstLeaf secondLeaf : α → Bool)
+    (children : α → Option (List α)) : List ℕ → List α → Bool
+  | [], pending => pending.isEmpty
+  | _ :: _, [] => false
+  | 0 :: code, s :: pending =>
+      if firstLeaf s then checkPlan firstLeaf secondLeaf children code pending else false
+  | 1 :: code, s :: pending =>
+      if secondLeaf s then checkPlan firstLeaf secondLeaf children code pending else false
+  | (k + 2) :: code, s :: pending =>
+      match children s with
+      | none => false
+      | some cs => if cs.length = k then
+          checkPlan firstLeaf secondLeaf children code (cs ++ pending) else false
+
+/-- A successful finite plan excludes every semantic counterexample on its
+    initial stack. In particular, a plan cannot silently drop a child, and an
+    empty child list is accepted only through successful child computation. -/
+theorem checkPlan_sound {α : Type*} (Bad : α → Prop) (firstLeaf secondLeaf : α → Bool)
+    (children : α → Option (List α))
+    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
+    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t) :
+    ∀ code pending, checkPlan firstLeaf secondLeaf children code pending = true →
+      ∀ s ∈ pending, ¬ Bad s := by
+  intro code
+  induction code with
+  | nil =>
+    intro pending accepted
+    cases pending with
+    | nil => simp
+    | cons s pending => simp [checkPlan] at accepted
+  | cons op code ih =>
+    intro pending accepted
+    cases pending with
+    | nil => simp
+    | cons s pending =>
+      cases op with
+      | zero =>
+        by_cases hit : firstLeaf s = true
+        · have rest : checkPlan firstLeaf secondLeaf children code pending = true := by
+            simpa [checkPlan, hit] using accepted
+          intro t ht
+          rcases List.mem_cons.mp ht with rfl | ht
+          · exact first_sound _ hit
+          · exact ih pending rest t ht
+        · simp [checkPlan, hit] at accepted
+      | succ op =>
+        cases op with
+        | zero =>
+          by_cases hit : secondLeaf s = true
+          · have rest : checkPlan firstLeaf secondLeaf children code pending = true := by
+              simpa [checkPlan, hit] using accepted
+            intro t ht
+            rcases List.mem_cons.mp ht with rfl | ht
+            · exact second_sound _ hit
+            · exact ih pending rest t ht
+          · simp [checkPlan, hit] at accepted
+        | succ k =>
+          cases child : children s with
+          | none => simp [checkPlan, child] at accepted
+          | some cs =>
+            by_cases arity : cs.length = k
+            · have rest : checkPlan firstLeaf secondLeaf children code (cs ++ pending) = true := by
+                simpa [checkPlan, child, arity] using accepted
+              have closed := ih (cs ++ pending) rest
+              intro t ht
+              rcases List.mem_cons.mp ht with rfl | ht
+              · intro bad
+                obtain ⟨u, hu, next⟩ := step_sound _ cs child bad
+                exact closed u (List.mem_append.mpr (Or.inl hu)) next
+              · exact closed t (List.mem_append.mpr (Or.inr ht))
+            · simp [checkPlan, child, arity] at accepted
+
+theorem checkPlan_root_sound {α : Type*} (Bad : α → Prop)
+    (firstLeaf secondLeaf : α → Bool) (children : α → Option (List α))
+    (first_sound : ∀ s, firstLeaf s = true → ¬ Bad s)
+    (second_sound : ∀ s, secondLeaf s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s → ∃ t ∈ cs, Bad t)
+    (code : List ℕ) (root : α)
+    (accepted : checkPlan firstLeaf secondLeaf children code [root] = true) : ¬ Bad root :=
+  checkPlan_sound Bad firstLeaf secondLeaf children first_sound second_sound step_sound
+    code [root] accepted root List.mem_cons_self
+
+end FleetCertificate
+
+#print axioms FleetCertificate.checkPlan_root_sound
 
 /- Component: mathematics/LeanCompositeOracle.lean -/
 
@@ -903,76 +785,84 @@ end W20CompositeOracle
 
 #print axioms W20CompositeOracle.isComposite_sound
 
-/- Executable prefix only; semantic proofs need the mathematical modules. -/
+namespace FleetCertificate.Numeric6
 
-/- UNCOMPILED COMPOSITION.
-Requires CertificateSeparable, CertificateBoundsFast, PacketLeafSemantics,
-SeparableLeafSemantics and StepSemantics. Existing executable definitions and
-Numeric4 are unchanged. -/
+open W20CompositeOracle
 
-namespace FleetCertificate
-
-/-- Try the inexpensive separable token cover, then the shorter checked
-    sub-divisor dynamic program. -/
-def leafOKTieredFast (composite : ℕ → Bool) (s : State) : Bool :=
-  leafOKSeparable composite s || leafOKFast composite s
-
-/-- Optional recursive evaluator. A proof may instead compose children and leaf
-    certificates explicitly, avoiding unnecessary cap attempts at branch nodes. -/
-def searchTieredFast (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
-  close (leafOKTieredFast composite) (children composite) fuel s
-
-end FleetCertificate
-namespace FleetCertificate
-
-def numeric5Leaf512 : State :=
-  ⟨[127, 8191, 786431, 2031103, 536866807, 588775423, 2147477503,
-    2147483647, 77294501887], 220, 77294501888⟩
-
-/-- Actual no383 path [431,751,991,6143,8191,16381,131071].
-    This leaf has a certified intrinsic separable obstruction in the research
-    audit, so it exercises the checked DP fallback rather than only the easy tier. -/
-def numeric5Exception128 : State :=
-  ⟨[131071, 16381, 6143, 991, 751, 431, 127], 82, 131072⟩
+private def sSubtree104 : State := ⟨[262111, 144061, 24571, 7927, 761, 3], 77, 262112⟩
+private def pSubtree104 : List ℕ := [9,10,3,2,3,0,0,7,3,0,0,0,5,3,2,0,0,0,0,0,6,0,0,0,0,0,0,3,0,0,0,5,0,0,0,9,9,5,0,3,0,0,0,0,0,5,0,7,6,8,0,4,0,0,0,0,0,6,0,0,0,3,0,0,0,0,3,0,0,6,7,0,4,0,0,0,0,5,0,0,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,0,2,0,5,2,0,0,0,0]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem numeric5_separable_leaf512 :
-    leafOKSeparable W20CompositeOracle.isComposite numeric5Leaf512 = true := by
+theorem direct_plan_104 :
+    checkPlan (leafOKLinearDirect isComposite) (leafOKLinearDirect isComposite)
+      (children isComposite) pSubtree104 [sSubtree104] = true := by
   decide +kernel
-#print axioms numeric5_separable_leaf512
+#print axioms direct_plan_104
 
-/-- Reuse the kernel-checked first tier; no second expensive evaluation is needed. -/
-theorem numeric5_tiered_leaf512 :
-    leafOKTiered W20CompositeOracle.isComposite numeric5Leaf512 = true := by
-  rw [leafOKTiered, numeric5_separable_leaf512]
-  rfl
-#print axioms numeric5_tiered_leaf512
+private def sRoot6889 : State := no383Initial
+private def pRoot6889c0 : List ℕ := [16,12,7,0,6,0,0,0,0,8,0,0,10,0,0,7,0,0,0,5,0,0,0,0,0,0,9,0,0,7,0,0,0,5,0,5,0,0,0,4,0,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,11,9,0,0,8,5,0,0,3,0,5,0,4,5,0,0,4,0,0,0,0,6,4,0,3,0,5,5,0,9,8,4,0,5,0,0,0,4,0,6,0,3,2,0,4,0,0,4,5,0,0,0,3,0,0,7,0,6,3,3,0,4,0,0,0]
+private def pRoot6889c1 : List ℕ := [3,0,0,0,10,3,0,0,3,0,5,2,2,2,3,0,0,0,8,5,0,4,4,0,0,0,0,9,7,4,0,0,0,0,0,4,0,0,0,0,0,0,0,7,4,0,0,3,3,0,4,3,0,0,2,4,0,0,5,3,0,0,3,2,3,0,5,0,7,6,4,0,0,0,4,0,2,0,0,0,0,5,0,5,3,0,0,3,0,0,0,0,0,8,0,0,0,0,7,0,0,0,0,0,0,0,0,8,8,0,0,0,0,7,0,4,4,0,0,0,0,0,7,4,0,0,6,0]
+private def pRoot6889c2 : List ℕ := [3,0,0,0,2,0,0,6,0,3,0,0,0,0,0,0,0,8,7,4,0,0,4,0,0,4,0,0,0,6,0,5,2,0,0,0,0,0,0,0,0,6,0,3,3,0,0,0,0,0,0,4,0,6,6,0,0,5,4,0,0,0,4,0,0,4,0,0,0,0,0,0,0,4,6,0,0,0,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,5,0,0,3,0,0,0,9,6,4,0,0,0,0,5,0,0,0,3,0,4,0,0,0,0,6,9,9,0,0,0,0]
+private def pRoot6889c3 : List ℕ := [0,8,0,0,0,0,0,0,0,0,6,5,0,0,7,6,4,0,4,3,0,0,0,3,2,3,0,0,0,0,0,0,4,4,0,0,3,5,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,5,0,0,0,9,0,8,0,0,0,0,7,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6,5,0,5,6,0,0,6,6,0,0,0,6,0,0,0,0,0,0,6,7,0,5,0,0,0,4,0,0,0,5,3,0,5,0,7,0,0,0]
+private def pRoot6889c4 : List ℕ := [0,7,0,0,0,4,0,0,0,7,0,0,0,0,0,4,4,4,3,0,0,0,0,0,0,0,0,0,0,0,3,0,0,4,0,4,3,4,0,4,0,0,0,0,0,0,0,5,0,0,0,3,0,7,0,7,0,0,0,0,0,6,0,0,0,0,0,0,0,6,8,0,0,0,0,0,0,0,0,0,0,0,5,0,4,0,0,0,8,3,4,0,0,0,0,5,0,0,0,0,0,0,13,8,0,7,0,0,7,0,0,0,5,0,0,0,0,0,0,9,0,0,8,0,6,0,4,6]
+private def pRoot6889c5 : List ℕ := [0,0,7,0,0,5,4,0,3,0,0,3,0,0,4,0,0,0,0,4,0,0,3,0,0,0,6,0,0,4,4,4,4,0,0,0,0,0,5,4,5,0,4,0,0,0,0,0,4,4,0,0,0,5,0,0,4,4,0,0,0,6,0,0,0,5,0,0,3,0,0,0,0,0,0,7,0,0,0,0,0,0,9,10,0,5,5,0,0,0,0,4,5,7,0,0,0,0,0,0,0,0,3,0,8,7,0,0,0,0,5,0,0,0,8,8,0,0,0,5,0,0,0,0,7,0,0,0]
+private def pRoot6889c6 : List ℕ := [6,0,0,0,0,0,0,8,10,0,5,0,5,0,0,0,0,6,6,0,0,0,0,0,0,0,0,9,9,0,0,0,0,8,0,0,0,0,0,0,0,0,0,5,3,0,0,2,0,11,12,9,0,5,0,5,5,0,0,0,0,0,0,0,6,0,6,0,0,0,0,0,0,7,5,5,0,4,0,0,0,0,0,0,7,0,0,7,0,0,4,0,0,0,0,0,0,4,0,0,0,3,0,0,0,5,6,5,0,4,0,3,4,0,0,0,5,4,0,0,0,0,0,0,0,0,0,0]
+private def pRoot6889c7 : List ℕ := [10,10,5,0,4,0,3,0,0,4,0,0,0,7,6,5,5,0,4,0,0,3,0,4,0,3,0,0,0,4,0,0,0,3,0,10,0,3,7,0,0,5,0,0,0,0,6,3,0,0,5,4,3,0,0,0,5,3,3,0,3,0,0,4,4,3,0,0,0,0,0,6,0,0,4,0,0,0,0,5,0,6,0,0,7,0,6,0,0,4,0,0,4,0,3,3,0,0,0,6,0,0,0,0,0,3,0,0,0,3,0,0,0,7,5,5,0,0,0,0,0,0,0,5,0,0,0,0]
+private def pRoot6889c8 : List ℕ := [0,0,3,0,0,0,5,0,0,0,0,9,9,0,4,0,3,0,4,0,0,0,7,0,4,0,0,3,2,9,0,0,3,3,0,0,0,9,0,0,0,0,0,3,0,0,0,4,0,0,4,0,0,5,0,4,0,0,0,3,0,3,0,0,4,5,4,4,0,3,0,0,3,0,0,2,0,0,0,6,6,0,4,4,0,0,0,4,0,3,0,0,0,0,0,5,0,0,0,8,5,5,5,5,2,0,0,0,0,3,0,0,2,0,6,0,7,7,4,0,0,0,0,4,0,3,0,6]
+private def pRoot6889c9 : List ℕ := [7,0,0,0,0,6,4,0,0,0,0,0,0,5,0,0,0,7,0,0,0,0,7,0,0,4,0,3,0,4,0,4,0,0,4,0,3,0,3,0,0,3,0,5,4,0,0,0,4,0,0,0,0,0,0,4,0,0,3,0,0,0,0,0,8,7,0,0,0,0,0,0,0,0,0,7,7,0,0,0,5,0,0,0,0,0,0,0,0,0,0,11,8,0,0,0,5,0,5,0,0,0,0,7,0,0,7,0,0,5,0,0,0,0,0,4,0,0,0,3,0,0,5,5,0,4,4,2]
+private def pRoot6889c10 : List ℕ := [0,0,0,0,0,0,0,9,10,3,2,3,0,0,7,3,0,0,0,5,3,2,0,0,0,0,0,6,0,0,0,0,0,0,3,0,0,0,5,0,0,0,9,9,5,0,3,0,0,0,0,0,5,0,7,6,8,0,4,0,0,0,0,0,6,0,0,0,3,0,0,0,0,3,0,0,6,7,0,4,0,0,0,0,5,0,0,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,0,2,0,5,2,0,0,0,0,0,5,5,4,3,2,0,0,3,2,0,0,0,0,0,5,0]
+private def pRoot6889c11 : List ℕ := [5,6,0,0,0,6,0,0,0,0,0,0,0,11,8,6,0,0,4,2,0,0,4,0,0,5,5,0,4,3,2,2,4,0,0,3,0,0,3,0,5,6,0,4,0,0,4,3,0,0,0,4,3,0,0,0,2,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,6,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,6,6,0,0,0,0,0,0,0,0,0,6,0,0,4,0,0,0,7,0,6,0,0,5,0]
+private def pRoot6889c12 : List ℕ := [0,4,0,0,0,5,0,5,0,5,6,0,7,6,0,5,5,0,0,4,0,0,0,5,5,5,5,4,0,3,0,5,0,4,4,2,0,0,3,0,0,0,0,3,0,0,0,0,0,5,3,0,5,4,0,3,3,0,3,0,3,0,0,0,7,4,0,4,0,0,0,4,0,3,4,0,0,0,3,3,0,0,5,0,5,0,0,4,4,0,3,3,2,0,0,0,0,0,5,0,5,4,5,5,0,4,4,0,0,0,0,0,0,0,0,4,4,3,0,0,0,4,4,4,3,0,0,0]
+private def pRoot6889c13 : List ℕ := [0,3,5,0,0,5,0,0,0,3,0,0,0,0,6,0,0,0,0,5,0,0,0,9,0,9,5,6,6,0,5,0,4,0,3,0,0,0,0,0,0,0,0,0,6,6,6,6,0,5,0,5,0,5,5,4,0,4,0,4,0,0,0,0,0,0,0,4,0,0,6,0,9,7,6,5,0,4,0,3,0,0,5,6,0,5,0,0,9,0,0,5,0,5,0,0,4,4,0,0,0,0,6,0,0,0,0,0,0,9,5,0,0,0,0,4,5,0,0,4,0,0,0,7,5,3,0,0]
+private def pRoot6889c14 : List ℕ := [3,0,0,0,0,6,6,3,0,2,3,0,0,3,0,0,3,0,0,0,6,5,3,0,0,3,0,0,0,0,0,4,4,0,0,0,0,3,0,0,0,4,5,0,0,7,0,0,4,0,3,0,4,0,0,5,3,2,0,4,3,2,2,0,0,7,5,5,0,0,0,5,7,6,0,0,0,0,0,0,0,4,3,0,0,0,3,0,0,5,0,0,4,0,0,5,4,5,0,0,0,0,0,0,0,0,0,0,6,0,5,0,0,5,5,4,0,3,0,0,0,0,0,0,0,0,0,7]
+private def pRoot6889c15 : List ℕ := [5,0,4,4,4,0,3,0,0,0,0,5,4,3,0,4,0,3,0,3,0,3,3,0,0,6,5,5,0,0,0,0,4,0,0,0,4,4,0,4,0,3,0,0,0,0,0,7,7,7,4,0,0,7,6,0,8,0,0,0,0,0,0,0,0,5,0,5,0,0,0,0,0,0,6,0,7,4,0,4,0,0,0,0,0,5,4,0,0,0,0,7,4,0,0,0,0,6,5,0,4,0,0,4,0,5,0,0,0,0,0,5,0,0,4,0,0,0,0,0,0,5,5,0,7,0,0,0]
+private def pRoot6889c16 : List ℕ := [0,0,0,4,0,4,0,0,0,0,6,0,0,0,0,0,0,0,5,0,0,4,0,0,0,7,6,0,6,5,0,0,5,4,0,3,2,0,0,0,6,0,4,0,0,0,6,0,0,0,5,3,3,0,0,0,0,0,4,3,0,0,0,4,4,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,8,11,10,0,0,10,8,0,0,0,0,0,0,0,0,0,9,9,5,0,0,0,0,0,0,0,5,0,0,0,0,0,5,5,0,0,0,0,4,0,0,0,0,0,7]
+private def pRoot6889c17 : List ℕ := [10,5,4,0,0,0,0,5,5,4,3,0,0,0,0,0,0,0,0,0,3,0,7,5,5,4,3,0,0,0,0,0,0,4,3,0,0,0,3,4,0,0,0,0,0,0,0,0,0,3,5,0,0,5,0,0,0,0,0,0,7,6,0,0,0,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,8,0,0,0,0,7,0,0,0,0,0,0,6,5,3,0,0,3,3,0,0,4,0,3,4,0,2,0,0,0,12,6,0,0,7,5,0,5,4,0,0,3,0,0,0,8,0,8]
+private def pRoot6889c18 : List ℕ := [0,0,5,0,0,0,0,0,0,0,0,0,0,0,8,0,6,0,0,0,0,0,8,0,0,5,2,3,0,3,0,0,0,6,5,0,0,0,0,0,0,3,0,0,3,0,4,0,0,6,0,0,0,0,0,8,8,4,3,0,0,7,5,0,0,0,0,3,0,6,0,6,2,0,0,5,3,0,4,0,0,4,0,0,3,0,3,0,0,0,3,0,4,4,0,0,0,0,3,4,0,0,2,4,0,0,4,0,0,0,4,4,4,0,0,0,0,0,7,8,4,0,3,0,0,3,2,0]
+private def pRoot6889c19 : List ℕ := [5,0,0,0,0,0,2,0,5,6,0,0,6,4,0,0,5,0,0,0,0,2,0,0,0,0,4,5,0,0,4,0,3,0,0,8,3,0,0,2,0,7,0,0,0,6,3,0,3,0,2,0,0,0,6,0,0,0,0,0,7,0,4,0,5,5,0,0,4,0,5,4,5,0,4,0,0,0,0,0,0,0,0,4,0,0,0,7,7,7,0,0,0,0,0,0,0,0,0,0,0,0,8,9,4,0,3,2,4,0,3,0,0,0,0,6,0,3,0,0,0,0,0,3,0,0,0,0]
+private def pRoot6889c20 : List ℕ := [0,0,0,0,0,7,7,11,12,7,0,0,0,0,0,0,5,0,4,0,0,0,0,6,6,0,0,0,0,0,0,0,6,6,6,0,0,6,0,5,6,0,4,0,0,0,0,4,0,0,0,0,4,5,0,4,3,0,5,5,0,0,0,4,0,0,0,0,0,5,0,5,5,0,0,0,0,0,0,0,0,4,0,0,5,0,5,6,0,4,0,0,0,0,3,0,0,0,0,0,0,9,6,0,0,0,4,0,0,0,5,0,3,0,4,4,0,0,0,0,6,8,4,0,3,0,0,0]
+private def pRoot6889c21 : List ℕ := [0,5,0,0,0,0,0,0,7,7,5,0,0,4,0,0,0,2,5,3,0,5,0,4,0,3,0,0,0,0,0,0,0,0,0,6,9,0,0,0,0,0,5,0,0,0,0,0,0,0,0,4,0,4,5,0,0,4,0,0,0,0,0,0,12,6,6,0,0,0,5,0,5,4,0,0,5,7,0,0,0,5,2,0,0,4,2,0,0,0,0,3,4,0,0,0,3,4,0,3,6,0,0,0,6,0,0,0,5,0,0,5,0,0,0,2,8,0,5,0,5,0,0,0,0,0,6,5]
+private def pRoot6889c22 : List ℕ := [5,4,0,0,0,0,0,0,7,0,5,0,0,0,0,0,0,4,0,0,0,0,0,0,5,5,0,5,5,3,0,4,0,4,0,3,0,0,0,0,0,0,0,0,9,9,3,2,4,4,0,4,0,4,0,0,0,0,7,4,0,0,0,5,0,5,0,0,3,0,0,0,5,0,0,0,0,5,0,0,0,0,0,3,3,0,0,5,0,0,0,0,8,6,0,3,0,5,0,0,4,0,5,5,0,0,0,0,0,0,0,3,4,0,4,0,3,0,0,5,3,0,0,4,0,0,0,0]
+private def pRoot6889c23 : List ℕ := [5,5,5,5,0,4,0,3,0,0,0,0,0,3,0,0,0,0,0,0,4,0,0,8,0,0,0,0,6,0,0,0,0,0,0,0,6,0,0,4,0,0,0,0,7,0,0,7,9,0,0,0,0,0,0,0,0,0,7,7,3,0,3,0,0,3,0,0,0,3,3,0,0,3,3,3,0,0,0,0,6,0,5,0,4,4,3,0,0,0,0,0,0,5,0,4,0,0,6,0,0,7,0,5,4,0,3,0,0,0,0,6,8,0,0,0,0,6,5,0,0,0,0,0,0,0,0,0]
+private def pRoot6889c24 : List ℕ := [5,0,0,0,0,0,0,0,0,5,5,5,4,0,7,7,0,5,0,0,4,4,0,0,0,0,0,6,6,5,0,4,0,0,0,6,7,6,0,0,5,0,0,0,0,0,0,0,6,0,0,0,3,0,0,5,5,0,4,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,5,0,0,0,5,0,5,4,0,0,0,0,5,5,0,0,5,0,6,0,0,6,0,0,5,0,0,4,3,0,0,4,0,0,0,0,0,0,0,0,0,0,0,10,0,0,9,0,0,7,7,0,0,0]
+private def pRoot6889c25 : List ℕ := [0,5,0,0,0,5,6,0,0,0,6,0,6,0,0,5,0,0,6,0,0,3,4,0,0,0,0,0,0,0,0,6,7,0,0,6,0,0,0,0,0,7,0,0,8,0,7,0,0,0,0,0,5,0,0,5,4,0,0,0,0,0,6,0,7,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,6,9,8,0,5,6,0,6,0,0,0,0,0,0,0,0,7,6,0,7,0,0,7,8,0,0,6,4,0,0,0,0,0,7,3,0,0,4,0,0,0,0,0,0,0]
+private def pRoot6889c26 : List ℕ := [6,0,4,0,0,0,0,7,0,4,0,0,0,6,0,4,0,3,0,0,4,0,0,0,0,0,0,0,6,0,0,6,7,0,0,6,4,4,6,0,0,0,0,0,0,0,0,0,0,0,0,6,0,4,0,0,0,0,0,0,4,3,3,0,0,0,0,0,0,6,0,6,6,4,0,4,0,0,0,0,5,0,5,0,0,0,8,0,0,4,3,0,0,0,0,8,6,5,4,0,0,0,3,0,0,0,0,5,0,0,0,0,0,5,4,2,0,3,0,0,0,0,0,5,3,4,0,0]
+private def pRoot6889c27 : List ℕ := [0,0,0,5,7,0,0,8,0,5,0,4,4,4,0,0,0,0,0,6,0,2,0,4,0,4,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,5,6,4,0,0,0,0,0,0,4,4,0,5,0,3,0,0,0,8,6,0,5,0,0,0,6,0,6,5,0,0,5,4,0,0,0,0,5,0,0,0,6,0,3,3,0,0,5,5,0,0,4,0,0,0,0,0,4,0,4,0,2,0,0,4,0,0,0,4,0,5,0,0,0,0,0,0,6,0,0,6,0,5,0,0,4,4]
+private def pRoot6889c28 : List ℕ := [2,0,0,0,0,0,0,0,5,0,6,0,0,0,5,0,6,6,0,0,0,5,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,5,0,0,0,0,0,0,7,0,0,0,5,0,4,0,0,0,0,0,0,0,7,0,6,0,5,6,0,5,0,0,4,0,0,0,6,0,0,5,0,6,5,5,0,0,0,0,0,0,0,5,5,0,0,0,0,0,5,5,0,0,0,0,0,0,5,0,7,5,0,0,4,3,0,3,4,0,3,0,0,6,4,5,5,5,4,0,0]
+private def pRoot6889c29 : List ℕ := [0,0,0,0,0,3,0,4,0,0,0,4,4,4,4,0,0,3,0,2,0,0,0,0,3,0,0,0,4,4,5,0,5,0,0,4,0,0,0,0,0,0,5,0,0,5,5,5,0,4,0,4,0,0,0,0,0,0,0,0,6,0,0,4,0,0,0,4,0,0,0,4,0,0,7,0,6,0,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,0,8,10,0,10,0,5,0,0,0,4,5,0,0,0,0,7,6,0,0,0,0,6,8,0,0,0,0,0,0,0,0,0,6,6]
+private def pRoot6889c30 : List ℕ := [0,0,0,0,7,7,0,6,0,4,0,0,0,0,0,0,6,0,6,0,7,0,0,0,4,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,5,0,0,0,0,6,0,4,0,0,0,0,0,8,0,0,8,0,0,0,0,0,0,0,0,0,10,0,0,8,0,7,0,5,0,4,7,0,6,7,0,7,6,0,0,0,0,0,6,6,0,6,5,0,0,6,0,0,0,0,0,4,0,5,0,0,4,0,0,0,0,0,0,0,6,5,7,0,0,6,0,4]
+private def pRoot6889c31 : List ℕ := [4,0,0,0,4,0,0,3,0,0,0,0,6,0,0,0,0,0,5,4,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,5,0,0,5,0,0,0,4,0,0,4,0,0,0,4,0,0,0,0,0,6,0,0,5,0,0,4,4,6,0,0,5,0,2,4,4,0,0,0,6,5,0,0,0,0,0,0,0,0,0,0,7,0,0,0,0,6,0,0,4,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,6,0,0,0,0,0,0,0,4,0]
+private def pRoot6889c32 : List ℕ := [0,7,7,0,7,5,0,0,0,0,0,5,5,0,0,0,4,0,0,0,0,8,0,0,0,0,0,0,0,0,3,0,0,7,0,0,4,6,6,0,4,6,0,6,0,6,0,0,0,0,0,6,4,0,0,0,0,5,0,0,0,0,4,0,5,0,0,0,4,0,0,4,3,0,3,4,0,3,0,0,0,5,0,4,0,3,3,0,0,0,4,0,0,6,0,4,0,3,6,0,0,0,4,0,4,0,0,0,0,4,0,0,0,12,14,0,10,7,0,0,0,4,0,4,0,4,0,0]
+private def pRoot6889c33 : List ℕ := [4,0,3,0,6,7,0,6,0,0,0,0,0,7,6,0,0,0,0,8,10,0,6,4,0,0,0,5,5,0,0,0,0,0,0,5,0,4,0,0,0,6,5,4,0,0,4,0,0,0,3,2,2,2,5,5,0,0,0,2,2,0,5,0,0,0,6,4,4,0,3,0,0,0,3,0,3,2,0,0,8,0,6,0,0,0,5,0,0,0,5,0,0,0,0,0,5,0,0,0,7,0,4,0,0,3,0,7,0,5,3,0,4,5,3,0,4,5,0,0,0,3,0,0,0,5,0,0]
+private def pRoot6889c34 : List ℕ := [0,3,2,3,0,4,2,3,4,3,3,0,0,0,0,0,0,0,6,7,7,0,0,0,0,0,0,5,5,0,0,0,0,0,0,0,0,0,0,0,5,0,5,0,0,0,5,0,0,0,0,0,5,5,0,0,0,5,4,0,3,0,0,4,5,0,0,0,0,4,0,0,0,8,10,0,0,0,10,9,0,0,0,5,0,0,0,0,0,5,0,0,0,6,6,0,0,0,6,0,0,7,6,0,0,0,5,4,5,0,0,0,0,3,4,0,0,0,0,0,0,5,0,0,0,0,0,0]
+private def pRoot6889c35 : List ℕ := [0,0,0,0,0,0,0,0,0,14,15,10,5,0,0,4,0,0,0,0,4,0,0,5,0,0,4,0,0,0,4,0,0,0,0,5,6,8,0,0,8,3,4,0,3,0,0,5,5,0,0,0,0,0,0,4,0,3,0,6,5,0,0,0,0,0,5,0,0,3,2,7,0,0,0,6,0,0,0,0,0,6,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,10,10,6,3,3,0,0,4,0,5,0,0,4,0,4,0,0,3,0,7,5,6,0,0,0,0,0,0,4,0]
+private def pRoot6889c36 : List ℕ := [0,0,4,6,0,0,0,0,0,0,5,0,0,0,6,0,7,0,6,4,0,4,3,0,0,3,4,3,0,3,3,0,0,3,2,0,0,0,0,0,3,0,0,7,0,0,7,3,0,0,6,3,0,0,0,7,5,0,0,0,0,0,0,0,0,5,5,0,0,0,0,0,6,0,0,0,0,6,0,0,0,6,3,3,0,0,6,4,4,4,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,5,6,0,0,5,4,0,2,0,0,0,3,0,0,0,4,0,0,0,4,6]
+private def pRoot6889c37 : List ℕ := [0,7,0,0,7,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,6,6,0,7,4,0,3,0,0,5,4,0,3,0,5,0,0,6,6,2,0,0,0,0,3,0,0,0,0,4,0,0,0,4,0,0,3,0,6,0,0,6,0,0,0,0,0,0,0,0,4,5,0,0,4,0,0,0,0,0,0,0,8,7,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,4,5,0,0,0,5,5,0,0,6,5,4,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0]
+private def pRoot6889c38 : List ℕ := [0,0,6,0,0,7,6,0,0,0,0,5,4,0,4,5,0,0,4,4,0,4,0,0,0,0,0,0,0,0,0,0,0,7,8,0,0,7,0,0,0,0,0,7,7,0,6,0,6,6,5,4,0,0,0,5,6,0,4,0,0,0,6,0,5,4,0,0,0,0,0,0,0,0,0,0,4,3,0,0,0,0,5,4,3,0,4,0,0,0,0,0,0,5,6,0,0,0,0,0,5,6,0,5,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,8,6,0,5,0,4,0,2]
+private def pRoot6889c39 : List ℕ := [0,5,0,5,4,0,3,0,3,0,3,0,3,0,3,0,4,3,0,0,0,6,6,0,0,5,0,0,0,5,0,2,0,0,2,5,0,0,5,0,0,0,0,4,0,0,8,7,0,0,0,0,0,0,0,11,11,7,0,0,0,0,0,0,4,0,5,8,7,0,0,6,4,5,0,0,0,0,0,4,4,5,0,0,4,0,0,0,0,0,6,5,0,4,4,0,0,0,0,0,0,0,0,6,0,0,5,0,0,0,0,0,4,2,2,5,0,0,4,0,0,0,0,0,0,7,7,0]
+private def pRoot6889c40 : List ℕ := [0,0,5,0,0,0,0,0,0,3,0,6,7,4,0,0,0,5,0,0,3,0,0,6,5,4,0,0,0,0,0,0,0,0,0,0,4,0,0,0,3,0,10,9,5,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,5,6,0,0,4,0,3,0,5,0,2,7,0,4,0,0,0,0,0,0,0,0,0,0,4,6,0,0,0,5,0,0,0,0,0,0,0,0,6,0,0,0,5,5,0,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,0]
+private def pRoot6889c41 : List ℕ := [6,0,0,0,0,0,0,0,0,6,0,0,7,6,0,0,0,4,0,0,5,5,0,4,0,4,5,4,4,0,6,0,0,0,5,0,0,0,0,0,0,0,3,0,0,3,4,0,3,0,0,0,4,0,0,0,7,0,6,0,6,0,0,5,8,6,6,0,6,4,0,6,0,5,0,0,0,0,0,0,6,6,0,6,0,5,0,4,0,0,0,4,0,0,0,5,2,0,4,0,0,0,0,3,0,4,0,5,0,4,0,0,0,3,0,0,4,0,0,0,5,5,0,6,0,5,0,4]
+private def pRoot6889c42 : List ℕ := [0,0,0,4,0,0,0,0,0,3,0,0,0,5,4,4,5,0,0,5,0,4,0,0,0,0,0,4,0,0,0,5,5,0,0,0,5,4,0,3,5,0,0,5,0,0,4,2,0,0,3,0,0,4,0,0,0,0,6,4,0,3,0,0,4,4,5,0,0,4,0,0,3,0,0,0,5,6,0,6,7,6,6,6,0,0,0,0,0,0,0,0,0,0,0,7,6,5,0,0,0,0,6,0,0,0,0,0,0,0,0,4,0,0,0,6,8,0,0,0,4,5,0,0,0,0,0,6]
+private def pRoot6889c43 : List ℕ := [0,0,0,0,5,7,0,0,0,0,6,0,0,0,0,0,0,4,0,0,0,0,0,6,0,0,5,0,0,4,4,4,6,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,5,0,0,5,7,0,8,8,0,7,8,0,7,0,7,0,7,7,0,0,6,0,6,5,4,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,8,0,6,0,6,0,0,0,0,0,0,0,3,3,0,0,7,0,6,7,0,6,6,0,5,0,4,4,0,0]
+private def pRoot6889c44 : List ℕ := [0,3,0,0,0,4,2,4,0,4,0,0,0,0,3,0,0,0,0,0,4,0,0,6,6,5,4,5,0,0,6,0,0,0,0,0,0,0,6,6,0,0,6,0,0,0,6,4,0,4,0,0,3,0,0,0,0,3,0,0,0,0,0,0,4,0,0,0,0,0,0,0,5,0,5,0,5,0,0,0,0,0,5,7,0,0,0,0,0,0,0,3,3,0,0,0,0,5,6,6,0,0,0,7,0,0,0,0,0,0,0,0,0,6,8,0,0,8,7,5,0,5,0,0,0,0,0,0]
+private def pRoot6889c45 : List ℕ := [6,0,4,5,5,4,0,3,0,0,0,0,0,0,0,0,0,0,4,0,3,6,0,0,0,6,4,4,0,0,0,4,3,0,0,0,0,5,3,3,0,3,2,0,0,5,4,0,3,0,0,0,0,0,6,0,0,4,3,3,0,0,4,3,2,0,0,0,0,0,6,7,0,7,0,8,0,0,7,7,5,5,4,4,0,0,0,0,0,0,0,0,6,3,0,4,3,0,0,0,0,0,0,0,0,5,4,3,0,0,0,0,0,0,0,5,3,0,0,3,0,0,6,0,0,7,6,0]
+private def pRoot6889c46 : List ℕ := [5,4,3,3,0,0,0,0,0,0,0,0,5,4,0,0,0,0,0,0,0,6,0,0,6,0,0,5,0,0,0,4,3,0,0,0,0,0,0,5,0,0,5,0,0,0,0,0,7,0,0,5,0,0,4,0,0,0,6,5,4,0,0,0,0,0,5,5,0,6,6,4,0,0,3,0,0,0,0,0,4,0,3,3,0,4,0,0,0,4,0,5,4,4,4,0,0,0,0,0,3,0,0,5,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,4,8,8,5,0,5,0,5,0]
+private def pRoot6889c47 : List ℕ := [0,0,0,3,0,6,7,0,8,7,0,8,0,0,6,6,0,0,0,0,0,0,0,0,6,5,0,0,0,0,6,5,4,0,0,3,0,0,0,4,4,3,0,0,0,0,0,0,0,0,0,0,8,8,6,3,0,5,0,0,0,3,4,0,0,0,5,4,3,0,0,3,2,0,3,2,4,3,3,0,0,3,0,0,0,7,4,4,2,0,0,6,3,0,4,5,0,0,0,0,2,0,3,0,4,2,2,0,0,5,4,0,0,0,0,0,5,0,0,0,0,0,0,0,7,6,0,7]
+private def pRoot6889c48 : List ℕ := [5,0,0,0,0,0,5,5,0,4,0,0,0,0,0,0,0,0,0,8,7,6,4,0,0,6,0,0,0,5,0,0,0,3,5,0,0,0,0,5,4,3,0,0,3,2,0,4,3,3,0,0,3,0,0,0,0,7,5,0,5,4,3,0,0,2,0,0,0,4,0,0,5,2,2,3,5,0,0,4,3,0,3,3,0,0,0,0,5,0,0,0,0,5,0,0,0,0,5,0,5,4,0,0,0,5,3,2,0,0,0,4,4,0,4,0,4,0,0,0,6,7,5,0,0,0,5,0]
+private def pRoot6889c49 : List ℕ := [5,0,0,0,0,5,6,0,0,0,0,0,0,0,0,0,7,0,0,0,0,6,0,0,0,0,0,6,7,0,0,0,0,7,4,0,5,0,0,0,4,0,2,0,5,5,5,0,4,0,0,0,3,0,0,0,0,0,0,0,6,0,0,0,0,0,0,6,0,5,0,4,0,3,4,0,4,4,0,0,0,3,0,0,0,6,0,5,4,0,0,2,0,4,0,3,0,0,6,4,0,0,6,4,0,0,5,5,0,0,0,3,0,4,0,0,0,4,5,0,5,0,4,0,4,3,4,0]
+private def pRoot6889c50 : List ℕ := [0,0,0,0,0,4,4,0,0,4,4,0,4,0,0,0,0,4,0,3,3,0,0,4,0,4,0,0,0,5,0,2,0,10,0,9,6,0,0,0,0,5,0,4,5,0,0,7,0,0,0,8,7,0,0,0,0,0,0,0,0,0,8,7,5,5,0,0,4,0,3,0,0,5,0,0,0,4,3,4,3,0,0,2,5,3,0,0,6,6,0,0,0,0,0,0,0,5,5,0,0,4,0,0,0,0,3,0,0,5,0,4,3,0,0,0,4,4,0,0,0,0,0,0,0,0,7,7]
+private def pRoot6889c51 : List ℕ := [0,0,0,0,5,0,0,0,5,6,0,0,6,0,0,0,0,7,0,0,0,0,6,5,0,4,0,0,0,0,0,0,5,0,5,0,0,5,0,0,0,0,0,0,6,7,0,6,5,0,0,4,0,0,6,6,4,5,0,4,0,0,0,0,5,4,5,0,0,0,0,0,3,4,0,0,0,4,0,4,0,0,0,4,0,0,5,0,4,3,2,3,4,0,0,0,0,0,0,0,10,0,0,0,0,4,0,4,0,0,0,6,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+private def pRoot6889c52 : List ℕ := [5,7,0,0,0,0,5,0,0,0,0,0,0,0,0,0,7,5,0,0,0,4,0,0,5,4,0,0,0,0,0,0,0,0,0,0,0,8,0,0,6,0,5,0,3,3,0,4,3,0,3,6,0,0,0,0,0,0,6,0,0,0,0,0,0,0,7,0,5,4,0,0,0,4,4,0,4,0,4,0,0,0,0,0,5,0,4,0,0,0,5,0,0,0,8,0,5,0,0,4,0,0,0,6,4,5,0,5,0,0,0,6,0,6,0,0,0,0,0,0,3,0,2,4,4,0,0,0]
+private def pRoot6889c53 : List ℕ := [3,0,5,4,0,0,5,5,5,0,0,0,0,7,0,7,5,5,0,0,5,0,0,0,0,4,3,0,0,0,5,0,0,0,4,4,0,0,2,3,0,0,6,0,0,5,5,0,0,4,0,0,0,0,0,0,0,5,5,0,0,4,0,0,0,0,0,0,6,0,6,6,0,0,5,0,0,0,0,0,0,0,5,0,4,4,0,0,0,0,0,0,5,0,0,0,0,5,3,0,0,0,0,0,0]
+private def pRoot6889 : List ℕ := [pRoot6889c0,pRoot6889c1,pRoot6889c2,pRoot6889c3,pRoot6889c4,pRoot6889c5,pRoot6889c6,pRoot6889c7,pRoot6889c8,pRoot6889c9,pRoot6889c10,pRoot6889c11,pRoot6889c12,pRoot6889c13,pRoot6889c14,pRoot6889c15,pRoot6889c16,pRoot6889c17,pRoot6889c18,pRoot6889c19,pRoot6889c20,pRoot6889c21,pRoot6889c22,pRoot6889c23,pRoot6889c24,pRoot6889c25,pRoot6889c26,pRoot6889c27,pRoot6889c28,pRoot6889c29,pRoot6889c30,pRoot6889c31,pRoot6889c32,pRoot6889c33,pRoot6889c34,pRoot6889c35,pRoot6889c36,pRoot6889c37,pRoot6889c38,pRoot6889c39,pRoot6889c40,pRoot6889c41,pRoot6889c42,pRoot6889c43,pRoot6889c44,pRoot6889c45,pRoot6889c46,pRoot6889c47,pRoot6889c48,pRoot6889c49,pRoot6889c50,pRoot6889c51,pRoot6889c52,pRoot6889c53].flatten
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem numeric5_separable_exception :
-    leafOKSeparable W20CompositeOracle.isComposite numeric5Exception128 = false := by
+theorem direct_plan_no281_6889 :
+    checkPlan (leafOKLinearDirect isComposite) (leafOKLinearDirect isComposite)
+      (children isComposite) pRoot6889 [sRoot6889] = true := by
   decide +kernel
-#print axioms numeric5_separable_exception
+#print axioms direct_plan_no281_6889
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem numeric5_fast_exception :
-    leafOKFast W20CompositeOracle.isComposite numeric5Exception128 = true := by
-  decide +kernel
-#print axioms numeric5_fast_exception
-
-/-- The exact no383 path [563,1151,1523] has four children (2251,3967,
-    4603,6091), all terminal in the recorded search. This small entire subtree
-    exercises branch enumeration, the disjunctive leaf test, and fuel recursion. -/
-def numeric5Subtree : State := ⟨[1523, 1151, 563, 31], 38, 1524⟩
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem numeric5_five_node_subtree :
-    searchTieredFast W20CompositeOracle.isComposite 3 numeric5Subtree = true := by
-  decide +kernel
-#print axioms numeric5_five_node_subtree
-
-end FleetCertificate
+end FleetCertificate.Numeric6
