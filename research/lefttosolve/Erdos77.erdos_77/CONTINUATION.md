@@ -143,3 +143,7 @@ Read [JointWitnessHall.md](JointWitnessHall.md). Actual maximum order implies ev
 ## Successor run: trimmed L-free lift census
 
 Sections 4–5 of [JointWitnessHall.md](JointWitnessHall.md) strengthen the selected-pair Hall result: L-free witnesses have transversal number at least t-nu(L) on the deleted-old and new endpoints, and hence a packing of pairwise disjoint restored-interface variable sets. The exact color-resolved independent-lift expectation (46) remains bounded below by t-nu(L)-|Z| after trimming any fixed endpoint set Z. The missing result is a conflicting upper bound on this genuinely joint census; the i=j=1 term needs new control. This is written mathematics. JointWitnessHall's pinned check is in progress. Parent remains open.
+
+## Successor run: verified selected-witness Hall theorem
+
+Run 47395346248 passed all twelve modules and 53 declaration audits. JointWitnessHall.lean is promoted unchanged, digest `92309afb3242c180051b3128fd89b4f11257653fdf888d2be7c03b36abade555`. There are now 24 verified helper records and no pending draft checks. The selected-pair-to-injection theorem uses the actual finite Ramsey threshold and pinned Mathlib Hall theorem; the L-free trimming and expectation arguments remain written mathematics. Next: find a conflicting upper bound for (46), particularly the i=j=1 term, or a genuinely different separated-scale argument. The exact parent remains IN_PROGRESS with two holes; no official parent verdict, answer or upstream PR.
