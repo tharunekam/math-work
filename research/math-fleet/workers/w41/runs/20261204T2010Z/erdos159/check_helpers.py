@@ -122,7 +122,6 @@ def main():
                        "compile-" + module.stem, work)
             except ValueError as error:
                 compile_errors.append(str(error))
-        require(not compile_errors, "; ".join(compile_errors))
         audits = []
         audit_errors = []
         for name in audit_modules:
@@ -132,7 +131,10 @@ def main():
                                      "audit-" + module.stem, work))
             except ValueError as error:
                 audit_errors.append(str(error))
-        require(not audit_errors, "; ".join(audit_errors))
+        receipt["compile_errors"] = compile_errors
+        receipt["audit_errors"] = audit_errors
+        require(not compile_errors and not audit_errors,
+                "; ".join(compile_errors + audit_errors))
         audit = "\n".join(audits)
         allowed = {"propext", "Classical.choice", "Quot.sound"}
         receipt["declarations"] = {}

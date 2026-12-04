@@ -18,7 +18,7 @@ universe u
 variable {V : Type u} (G : SimpleGraph V)
 
 /-- The graph on roots whose adjacency is tested on the chosen representatives. -/
-def representativeGraph (J : Finset V) (p : V → V) : SimpleGraph J :=
+abbrev representativeGraph (J : Finset V) (p : V → V) : SimpleGraph J :=
   G.comap (fun v : J => p (v : V))
 
 /-- The literal two-root subsets count actual unordered graph edges exactly. -/
@@ -46,8 +46,7 @@ theorem representativeEdgePairs_card_eq [DecidableEq V] [DecidableRel G.Adj]
       refine Sym2.inductionOn e ?_
       intro a b hab
       have hadj : G.Adj (p (a : V)) (p (b : V)) := by
-        simpa only [H, representativeGraph, SimpleGraph.mem_edgeFinset,
-          SimpleGraph.mem_edgeSet, SimpleGraph.comap_adj] using hab
+        exact SimpleGraph.mem_edgeFinset.mp hab
       have habroot : (a : V) ≠ (b : V) := by
         intro heq
         exact hadj.ne (congrArg p heq)
@@ -73,8 +72,7 @@ theorem representativeEdgePairs_card_eq [DecidableEq V] [DecidableRel G.Adj]
       let b' : J := ⟨b, hAJ hb⟩
       apply Finset.mem_image.mpr
       refine ⟨s(a', b'), ?_, ?_⟩
-      · simpa only [H, representativeGraph, SimpleGraph.mem_edgeFinset,
-          SimpleGraph.mem_edgeSet, SimpleGraph.comap_adj, a', b'] using hadj
+      · exact SimpleGraph.mem_edgeFinset.mpr hadj
       · simpa only [rootPair, Sym2.map_mk, Sym2.toFinset_mk_eq, a', b'] using hApair.symm
   calc
     (representativeEdgePairs G J p).card = (H.edgeFinset.image rootPair).card := by
