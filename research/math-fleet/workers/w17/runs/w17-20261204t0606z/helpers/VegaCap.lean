@@ -23,6 +23,13 @@ noncomputable def Q (f : V → ℝ) : ℝ := by
   classical
   exact ∑ x, ∑ y, if adj x y then f x * f y else 0
 
+theorem univ_eq : (Finset.univ : Finset V) =
+    {Sum.inl 0, Sum.inl 1, Sum.inl 2, Sum.inl 3,
+     Sum.inl 4, Sum.inl 5, Sum.inl 6, Sum.inl 7,
+     Sum.inr 0, Sum.inr 1, Sum.inr 2, Sum.inr 3,
+     Sum.inr 4, Sum.inr 5, Sum.inr 6, Sum.inr 7} := by
+  decide
+
 def maskI : Finset V :=
   {Sum.inl 3, Sum.inl 4, Sum.inl 5, Sum.inl 6, Sum.inl 7,
    Sum.inr 0, Sum.inr 3, Sum.inr 6}
@@ -72,26 +79,32 @@ theorem pair_le_upper (w : V → ℝ) (M : ℝ)
     by_cases hz : z ∈ S
     · simpa [fill, hz] using hw z
     · by_cases hzj : z = j
-      · simpa [fill, hz, hzj] using hr
+      · subst z
+        simpa [fill, hz] using hr
       · simp [fill, hz, hzj]
   have hfu : ∀ z, fill w S j r z ≤ upper S j M r z := by
     intro z
     by_cases hz : z ∈ S
     · simpa [fill, upper, hz] using hcap z
-    · by_cases hzj : z = j <;> simp [fill, upper, hz, hzj]
+    · by_cases hzj : z = j
+      · subst z
+        simp [fill, upper, hz]
+      · simp [fill, upper, hz, hzj]
   have hc : ∀ z, 0 ≤ w z - fill w S j r z := by
     intro z
     by_cases hz : z ∈ S
     · simp [fill, hz]
     · by_cases hzj : z = j
-      · simpa [fill, hz, hzj] using sub_nonneg.mpr hj
+      · subst z
+        simpa [fill, hz] using sub_nonneg.mpr hj
       · simpa [fill, hz, hzj] using hw z
   have hcu : ∀ z, w z - fill w S j r z ≤ upperComplement S j M r z := by
     intro z
     by_cases hz : z ∈ S
     · simp [fill, upperComplement, hz]
     · by_cases hzj : z = j
-      · simpa [fill, upperComplement, hz, hzj] using sub_le_sub_right (hcap j) r
+      · subst z
+        simpa [fill, upperComplement, hz] using sub_le_sub_right (hcap j) r
       · simpa [fill, upperComplement, hz, hzj] using hcap z
   exact add_le_add (Q_mono _ _ hf hfu) (Q_mono _ _ hc hcu)
 
@@ -101,8 +114,8 @@ theorem upper_I_5 (M r : ℝ) :
     Q (upper maskI (Sum.inr 5) M r) +
       Q (upperComplement maskI (Sum.inr 5) M r) =
         16 * M ^ 2 + 2 * M * r := by
-  norm_num [Q, upper, upperComplement, maskI, adj,
-    Fintype.sum_sum_type, Fin.sum_univ_succ] <;> ring
+  norm_num [Q, univ_eq, upper, upperComplement, maskI, adj,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
@@ -110,8 +123,8 @@ theorem upper_I_7 (M r : ℝ) :
     Q (upper maskI (Sum.inr 7) M r) +
       Q (upperComplement maskI (Sum.inr 7) M r) =
         16 * M ^ 2 := by
-  norm_num [Q, upper, upperComplement, maskI, adj,
-    Fintype.sum_sum_type, Fin.sum_univ_succ] <;> ring
+  norm_num [Q, univ_eq, upper, upperComplement, maskI, adj,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
@@ -119,8 +132,8 @@ theorem upper_J_3 (M r : ℝ) :
     Q (upper maskJ (Sum.inl 3) M r) +
       Q (upperComplement maskJ (Sum.inl 3) M r) =
         16 * M ^ 2 + 2 * M * r := by
-  norm_num [Q, upper, upperComplement, maskJ, adj,
-    Fintype.sum_sum_type, Fin.sum_univ_succ] <;> ring
+  norm_num [Q, univ_eq, upper, upperComplement, maskJ, adj,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
@@ -128,8 +141,8 @@ theorem upper_J_7 (M r : ℝ) :
     Q (upper maskJ (Sum.inl 7) M r) +
       Q (upperComplement maskJ (Sum.inl 7) M r) =
         16 * M ^ 2 + 2 * M * r := by
-  norm_num [Q, upper, upperComplement, maskJ, adj,
-    Fintype.sum_sum_type, Fin.sum_univ_succ] <;> ring
+  norm_num [Q, univ_eq, upper, upperComplement, maskJ, adj,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
 
 theorem small_cap_pair (w : V → ℝ)
     (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
@@ -138,6 +151,8 @@ theorem small_cap_pair (w : V → ℝ)
       (∑ z ∈ S, w z) ≤ 1 / 2 ∧
       1 / 2 - (∑ z ∈ S, w z) ≤ w j ∧
       25 * (Q (choose w S j) + Q (fun z => w z - choose w S j z)) < 2 := by
+  have hcardI : maskI.card = 8 := by decide
+  have hcardJ : maskJ.card = 8 := by decide
   have hcompl : maskIᶜ = maskJ := by decide
   have htotal := Finset.sum_compl_add_sum maskI w
   rw [hcompl, hsum] at htotal
@@ -145,15 +160,15 @@ theorem small_cap_pair (w : V → ℝ)
     calc
       _ ≤ ∑ z ∈ maskI, (1 : ℝ) / 15 :=
         Finset.sum_le_sum fun z _ => hcap z
-      _ = 8 / 15 := by norm_num [maskI]
+      _ = 8 / 15 := by norm_num [hcardI]
   have hJcap : (∑ z ∈ maskJ, w z) ≤ 8 / 15 := by
     calc
       _ ≤ ∑ z ∈ maskJ, (1 : ℝ) / 15 :=
         Finset.sum_le_sum fun z _ => hcap z
-      _ = 8 / 15 := by norm_num [maskJ]
+      _ = 8 / 15 := by norm_num [hcardJ]
   have hpairI : (1 : ℝ) / 15 ≤ w (Sum.inr 5) + w (Sum.inr 7) := by
     have hs := hsum
-    norm_num [Fintype.sum_sum_type, Fin.sum_univ_succ] at hs
+    norm_num [univ_eq, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] at hs
     linarith [
       hcap (Sum.inl 0), hcap (Sum.inl 1), hcap (Sum.inl 2), hcap (Sum.inl 3),
       hcap (Sum.inl 4), hcap (Sum.inl 5), hcap (Sum.inl 6), hcap (Sum.inl 7),
@@ -161,7 +176,7 @@ theorem small_cap_pair (w : V → ℝ)
       hcap (Sum.inr 4), hcap (Sum.inr 6)]
   have hpairJ : (1 : ℝ) / 15 ≤ w (Sum.inl 3) + w (Sum.inl 7) := by
     have hs := hsum
-    norm_num [Fintype.sum_sum_type, Fin.sum_univ_succ] at hs
+    norm_num [univ_eq, Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] at hs
     linarith [
       hcap (Sum.inl 0), hcap (Sum.inl 1), hcap (Sum.inl 2),
       hcap (Sum.inl 4), hcap (Sum.inl 5), hcap (Sum.inl 6),
@@ -172,14 +187,14 @@ theorem small_cap_pair (w : V → ℝ)
     have hr : 0 ≤ r := by dsimp [r]; linarith
     have hrmax : r ≤ 1 / 30 := by dsimp [r]; linarith
     by_cases hj : r ≤ w (Sum.inr 5)
-    · refine ⟨maskI, Sum.inr 5, by norm_num [maskI], hm, hj, ?_⟩
+    · refine ⟨maskI, Sum.inr 5, by decide, hm, hj, ?_⟩
       change 25 * (Q (fill w maskI (Sum.inr 5) r) +
         Q (fun z => w z - fill w maskI (Sum.inr 5) r z)) < 2
       have he := pair_le_upper w (1 / 15) hw hcap maskI (Sum.inr 5) r hr hj
       rw [upper_I_5] at he
       nlinarith
     · have hj7 : r ≤ w (Sum.inr 7) := by linarith
-      refine ⟨maskI, Sum.inr 7, by norm_num [maskI], hm, hj7, ?_⟩
+      refine ⟨maskI, Sum.inr 7, by decide, hm, hj7, ?_⟩
       change 25 * (Q (fill w maskI (Sum.inr 7) r) +
         Q (fun z => w z - fill w maskI (Sum.inr 7) r z)) < 2
       have he := pair_le_upper w (1 / 15) hw hcap maskI (Sum.inr 7) r hr hj7
@@ -190,14 +205,14 @@ theorem small_cap_pair (w : V → ℝ)
     have hr : 0 ≤ r := by dsimp [r]; linarith
     have hrmax : r ≤ 1 / 30 := by dsimp [r]; linarith
     by_cases hj : r ≤ w (Sum.inl 3)
-    · refine ⟨maskJ, Sum.inl 3, by norm_num [maskJ], hmJ, hj, ?_⟩
+    · refine ⟨maskJ, Sum.inl 3, by decide, hmJ, hj, ?_⟩
       change 25 * (Q (fill w maskJ (Sum.inl 3) r) +
         Q (fun z => w z - fill w maskJ (Sum.inl 3) r z)) < 2
       have he := pair_le_upper w (1 / 15) hw hcap maskJ (Sum.inl 3) r hr hj
       rw [upper_J_3] at he
       nlinarith
     · have hj7 : r ≤ w (Sum.inl 7) := by linarith
-      refine ⟨maskJ, Sum.inl 7, by norm_num [maskJ], hmJ, hj7, ?_⟩
+      refine ⟨maskJ, Sum.inl 7, by decide, hmJ, hj7, ?_⟩
       change 25 * (Q (fill w maskJ (Sum.inl 7) r) +
         Q (fun z => w z - fill w maskJ (Sum.inl 7) r z)) < 2
       have he := pair_le_upper w (1 / 15) hw hcap maskJ (Sum.inl 7) r hr hj7
@@ -214,6 +229,129 @@ theorem large_vertex_of_obstruction (w : V → ℝ)
   classical
   by_contra! hcap
   obtain ⟨S, j, hj, hS, hp, hE⟩ := small_cap_pair w hw hsum hcap
+  have hbad := hobs S j hj hS hp
+  linarith
+
+end MathFleetVegaCap
+
+namespace MathFleetVegaCap
+
+def regularNat (z : V) : ℕ :=
+  match z with
+  | Sum.inl p => ![1, 3, 3, 3, 3, 1, 3, 3] p
+  | Sum.inr p => ![7, 7, 6, 7, 7, 6, 1, 1] p
+
+noncomputable def regularCap (z : V) : ℝ :=
+  (regularNat z : ℝ) / 61
+
+def regularMask : Finset V :=
+  {Sum.inl 3, Sum.inl 4, Sum.inl 5, Sum.inr 0, Sum.inr 2, Sum.inr 3}
+
+theorem pair_le_weighted_upper (w c : V → ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hcap : ∀ z, w z ≤ c z)
+    (S : Finset V) (j : V) (r : ℝ)
+    (hr : 0 ≤ r) (hj : r ≤ w j) :
+    Q (fill w S j r) + Q (fun z => w z - fill w S j r z) ≤
+      Q (fill c S j r) + Q (fun z => c z - fill c S j r z) := by
+  have hf : ∀ z, 0 ≤ fill w S j r z := by
+    intro z
+    by_cases hz : z ∈ S
+    · simpa [fill, hz] using hw z
+    · by_cases hzj : z = j
+      · subst z
+        simpa [fill, hz] using hr
+      · simp [fill, hz, hzj]
+  have hfu : ∀ z, fill w S j r z ≤ fill c S j r z := by
+    intro z
+    by_cases hz : z ∈ S
+    · simpa [fill, hz] using hcap z
+    · by_cases hzj : z = j
+      · subst z
+        simp [fill, hz]
+      · simp [fill, hz, hzj]
+  have hc : ∀ z, 0 ≤ w z - fill w S j r z := by
+    intro z
+    by_cases hz : z ∈ S
+    · simp [fill, hz]
+    · by_cases hzj : z = j
+      · subst z
+        simpa [fill, hz] using sub_nonneg.mpr hj
+      · simpa [fill, hz, hzj] using hw z
+  have hcu : ∀ z, w z - fill w S j r z ≤ c z - fill c S j r z := by
+    intro z
+    by_cases hz : z ∈ S
+    · simp [fill, hz]
+    · by_cases hzj : z = j
+      · subst z
+        simpa [fill, hz] using sub_le_sub_right (hcap j) r
+      · simpa [fill, hz, hzj] using hcap z
+  exact add_le_add (Q_mono _ _ hf hfu) (Q_mono _ _ hc hcu)
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem regular_upper (r : ℝ) :
+    Q (fill regularCap regularMask (Sum.inr 5) r) +
+      Q (fun z => regularCap z - fill regularCap regularMask (Sum.inr 5) r z) =
+        336 / 61 ^ 2 - (14 / 61) * r := by
+  norm_num [Q, fill, regularCap, regularNat, regularMask, adj, univ_eq,
+    Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff] <;> ring
+
+theorem regular_cap_pair (w : V → ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
+    (hcap : ∀ z, w z ≤ regularCap z) :
+    ∃ (S : Finset V) (j : V), j ∉ S ∧
+      (∑ z ∈ S, w z) ≤ 1 / 2 ∧
+      1 / 2 - (∑ z ∈ S, w z) ≤ w j ∧
+      25 * (Q (choose w S j) + Q (fun z => w z - choose w S j z)) < 2 := by
+  have hj : (Sum.inr 5 : V) ∉ regularMask := by decide
+  have hbase : (∑ z ∈ regularMask, regularCap z) = 27 / 61 := by
+    norm_num [regularMask, regularCap, regularNat,
+      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff]
+  have htotalcap : (∑ z, regularCap z) = 62 / 61 := by
+    norm_num [regularCap, regularNat, univ_eq,
+      Sum.inl_ne_inr, Sum.inr_ne_inl, Fin.ext_iff]
+  have hpivotcap : regularCap (Sum.inr 5) = 6 / 61 := by
+    norm_num [regularCap, regularNat]
+  have hrestcap :
+      (∑ z ∈ (insert (Sum.inr 5) regularMask)ᶜ, regularCap z) = 29 / 61 := by
+    have h := Finset.sum_compl_add_sum (insert (Sum.inr 5) regularMask) regularCap
+    rw [Finset.sum_insert hj, hbase, hpivotcap, htotalcap] at h
+    linarith
+  have hIcap : (∑ z ∈ regularMask, w z) ≤ 27 / 61 := by
+    calc
+      _ ≤ ∑ z ∈ regularMask, regularCap z :=
+        Finset.sum_le_sum (fun z _ => hcap z)
+      _ = 27 / 61 := hbase
+  have hrest :
+      (∑ z ∈ (insert (Sum.inr 5) regularMask)ᶜ, w z) ≤ 29 / 61 := by
+    calc
+      _ ≤ ∑ z ∈ (insert (Sum.inr 5) regularMask)ᶜ, regularCap z :=
+        Finset.sum_le_sum (fun z _ => hcap z)
+      _ = 29 / 61 := hrestcap
+  have htotal := Finset.sum_compl_add_sum (insert (Sum.inr 5) regularMask) w
+  rw [Finset.sum_insert hj, hsum] at htotal
+  have hm : (∑ z ∈ regularMask, w z) ≤ 1 / 2 := by linarith
+  let r : ℝ := 1 / 2 - ∑ z ∈ regularMask, w z
+  have hr : 0 ≤ r := by dsimp [r]; linarith
+  have hrmin : (7 : ℝ) / 122 ≤ r := by dsimp [r]; linarith
+  have hp : r ≤ w (Sum.inr 5) := by dsimp [r]; linarith
+  refine ⟨regularMask, Sum.inr 5, hj, hm, hp, ?_⟩
+  change 25 * (Q (fill w regularMask (Sum.inr 5) r) +
+    Q (fun z => w z - fill w regularMask (Sum.inr 5) r z)) < 2
+  have he := pair_le_weighted_upper w regularCap hw hcap regularMask (Sum.inr 5) r hr hp
+  rw [regular_upper] at he
+  nlinarith
+
+theorem outside_regular_cap_of_obstruction (w : V → ℝ)
+    (hw : ∀ z, 0 ≤ w z) (hsum : (∑ z, w z) = 1)
+    (hobs : ∀ (S : Finset V) (j : V), j ∉ S →
+      (∑ z ∈ S, w z) ≤ 1 / 2 →
+      1 / 2 - (∑ z ∈ S, w z) ≤ w j →
+      2 < 25 * (Q (choose w S j) + Q (fun z => w z - choose w S j z))) :
+    ∃ z, regularCap z < w z := by
+  classical
+  by_contra! hcap
+  obtain ⟨S, j, hj, hS, hp, hE⟩ := regular_cap_pair w hw hsum hcap
   have hbad := hobs S j hj hS hp
   linarith
 
