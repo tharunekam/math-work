@@ -424,6 +424,10 @@ At height three, `W19FiniteCutLift.triangle_of_bound` turns coverage of fixed pr
 
 For every left gap record X = 1 ++ U ++ 3 ++ V ++ 1, where U has a 2 and no 3 and V contains a 2 or 3, `W19FlatHardShape.triangle` proves an actual triangle at the original winning game whenever the right gaps are all 1. There is no bound on the intervening gaps. The proof constructs all three physical marked trees, directly checks five clock phases of independently variable lengths, and checks both observations on every owner. These hypotheses cover the central difficult terrain; the separate analytic end cases are available in earlier modules. Eleven declaration audits used only standard axioms.
 
+## Five earlier fork PRs reconciled with upstream main
+
+The upstream merge receipt records PRs 151442, 151058, 150996, 150699 and 150538, including each target proof path, merge time, fork head, merge commit and proof blob at both the merge and the current upstream head 9314949f8a53776a4523ed7207bc9ab2e52d2d3a. The merged files still matched. These are refinements submitted from the fork. They belong to their credited authors. In particular PRs 151058 and 150699 supersede the two pending entries in w03's historical inventory. We recorded the correction without altering that worker's branch. All 137 live fork heads were examined. Of 56 open PRs, 33 had successful checks, one had a skipped check and 22 had no checks. No confirmed failing CI check or merge conflict was available to fix. Unknown mergeability remains unknown. See the two paired immutable inventories.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
