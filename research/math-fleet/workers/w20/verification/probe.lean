@@ -706,8 +706,16 @@ theorem odd_cost_product_dvd (E : Finset ℕ) (k D : ℕ)
     apply Nat.Coprime.prod_left
     intro r _
     exact oddCost_coprime_two r
+  have pointwise : ∀ F : Finset ℕ,
+      (∏ r ∈ F, oddCost r) ∣ ∏ r ∈ F, (r + 1) := by
+    intro F
+    induction F using Finset.induction_on with
+    | empty => simp
+    | @insert a F ha ih =>
+      rw [Finset.prod_insert ha, Finset.prod_insert ha]
+      exact Nat.mul_dvd_mul (oddCost_dvd a) ih
   have div : (∏ r ∈ E, oddCost r) ∣ 2 ^ k * D :=
-    (Finset.prod_dvd_prod (fun r _ => oddCost_dvd r)).trans budget
+    (pointwise E).trans budget
   exact (co.pow_right k).dvd_of_dvd_mul_left div
 
 end FleetOddTerminalCost
@@ -793,8 +801,11 @@ theorem card_le_primeFactors_product (E : Finset ℕ) (cost : ℕ → ℕ) :
     have ep : 0 < ∏ r ∈ E, cost r :=
       Finset.prod_pos (fun r hr => lt_trans Nat.zero_lt_one (rest r hr))
     have ap : 0 < cost a := by omega
-    have alen : 0 < (cost a).primeFactorsList.length :=
-      List.length_pos.mpr ((Nat.primeFactorsList_ne_nil (cost a)).mpr a1)
+    have alen : 0 < (cost a).primeFactorsList.length := by
+      by_contra! zero
+      have nil := List.length_eq_zero_iff.mp
+        (show (cost a).primeFactorsList.length = 0 by omega)
+      exact ((Nat.primeFactorsList_ne_nil (cost a)).mpr a1) nil
     have split := (Nat.perm_primeFactorsList_mul ap.ne' ep.ne').length_eq
     rw [List.length_append] at split
     have er := ih rest
@@ -903,7 +914,7 @@ theorem not_prime_of_factor {n d : ℕ} (hd : 1 < d) (hdn : d < n)
 
 /-- Finite composite exclusions certify a lower bound for every prime parent. -/
 theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
-    (K2 : 2 ≤ K)
+    (_K2 : 2 ≤ K)
     (excluded : ∀ k : ℕ, 2 ≤ k → k < K → Even k → ¬ (k * r - 1).Prime) :
     ∀ i : ℕ, i.Prime → 3 < i → r ∣ i + 1 → K * r ≤ i + 1 := by
   intro i ip i3 edge
@@ -913,7 +924,10 @@ theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
   have k2 : 2 ≤ k := by
     by_contra small
     have cases : k = 0 ∨ k = 1 := by omega
-    rcases cases with rfl | rfl <;> simp at eq <;> omega
+    rcases cases with rfl | rfl
+    · simp at eq
+    · simp at eq
+      omega
   have even : Even k := by
     apply Nat.even_iff.mpr
     have mods := congrArg (fun t : ℕ => t % 2) eq
@@ -1003,9 +1017,13 @@ theorem terminal_product_bound (E : Finset ℕ) (N M : ℕ)
     Finset.sum_sdiff sub
   have total : (∑ r ∈ E, 2 / ((r : ℚ) + 1)) ≤
       (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) := by
-    rw [← split]
-    have h := add_le_add other pure
-    convert h using 1 <;> ring
+    calc
+      (∑ r ∈ E, 2 / ((r : ℚ) + 1)) =
+          (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) +
+            (∑ r ∈ P, 2 / ((r : ℚ) + 1)) := split.symm
+      _ ≤ 2 * (M : ℚ) / ((N : ℚ) + 1) + 4 / ((N : ℚ) + 1) :=
+        add_le_add other pure
+      _ = (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) := by ring
   have large : ∀ r ∈ E, 1 < r := by
     intro r hr
     have := lower r hr
@@ -1047,6 +1065,764 @@ theorem terminal_product_bound (E : Finset ℕ) (N M : ℕ)
 
 end FleetCoarseCutoff
 
+
+/- Assembly dependencies, before this source in the research probe:
+   ReservedTerminalBudget.lean, TerminalTokenCount.lean,
+   DivisorEnumeration.lean. These local helpers are intentionally supplied by
+   the assembly rather than importing any canonical reduction module. -/
+
+open scoped BigOperators
+
+namespace FleetMinimumTerminal
+
+/-- Odd prime successors grow by at least a factor of two along a divisor edge.
+    This is the same elementary argument as the canonical ancestor's growth lemma. -/
+theorem prime_successor_growth {q r : ℕ} (hq : q.Prime) (hr : r.Prime)
+    (q3 : 3 < q) (r3 : 3 < r) (divisor : q ∣ r + 1) : 2 * q ≤ r + 1 := by
+  obtain ⟨t, eq⟩ := divisor
+  have qo := hq.odd_of_ne_two (by omega)
+  have ro := hr.odd_of_ne_two (by omega)
+  have two : 2 ≤ t := by
+    by_contra! small
+    obtain ⟨a, ha⟩ := qo
+    obtain ⟨b, hb⟩ := ro
+    rcases (show t = 0 ∨ t = 1 by omega) with h | h <;> subst t <;> simp at eq
+    omega
+  simpa [eq, Nat.mul_comm] using Nat.mul_le_mul_right q two
+
+theorem minimum_is_terminal (R : Finset ℕ) (r : ℕ)
+    (primes : ∀ s ∈ R, s.Prime ∧ 3 < s) (member : r ∈ R)
+    (minimum : ∀ s ∈ R, r ≤ s) : ∀ q ∈ R, ¬ q ∣ r + 1 := by
+  intro q hq edge
+  have growth := prime_successor_growth (primes q hq).1 (primes r member).1
+    (primes q hq).2 (primes r member).2 edge
+  have lower := minimum q hq
+  have large := (primes r member).2
+  omega
+
+/-- The successor of the least remaining support prime spends only the current
+    odd budget and powers of two after reserving a three from Q and from z+1. -/
+theorem minimum_terminal_budget (p v D : ℕ) (R : Finset ℕ) (r z : ℕ)
+    (primes : ∀ s ∈ R, s.Prime ∧ 3 < s)
+    (member : r ∈ R) (minimum : ∀ s ∈ R, r ≤ s)
+    (seed_member : z ∈ R) (distinct : z ≠ r)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (balance : (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) =
+      2 ^ (p - v) * (9 * D) * (∏ s ∈ R, s)) :
+    r + 1 ∣ 2 ^ (p - v) * D := by
+  classical
+  have sub : ({r} : Finset ℕ) ⊆ R := Finset.singleton_subset_iff.mpr member
+  have no_seed : z ∉ ({r} : Finset ℕ) := by simpa using distinct
+  have terminal : ∀ x ∈ ({r} : Finset ℕ), ∀ q ∈ R, ¬ q ∣ x + 1 := by
+    intro x hx
+    have eq : x = r := Finset.mem_singleton.mp hx
+    subst x
+    exact minimum_is_terminal R r primes member minimum
+  have reserved := FleetReservedTerminalBudget.reserved_terminal_budget
+    R {r} sub p v (9 * D) z seed_member no_seed seed reserve primes terminal balance
+  have cancelled := FleetTerminalTokenCount.cancel_reserved_nine {r} (p - v) D reserved
+  simpa using cancelled
+
+/-- A minimum support prime has a fully enumerated dyadic successor: a positive
+    exponent and a positive odd divisor of the current scalar budget. -/
+theorem minimum_dyadic_extraction (p v D : ℕ) (R : Finset ℕ) (r z : ℕ)
+    (primes : ∀ s ∈ R, s.Prime ∧ 3 < s)
+    (member : r ∈ R) (minimum : ∀ s ∈ R, r ≤ s)
+    (seed_member : z ∈ R) (distinct : z ≠ r)
+    (seed : 3 ∣ 2 ^ p + 1) (reserve : 3 ∣ z + 1)
+    (balance : (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) =
+      2 ^ (p - v) * (9 * D) * (∏ s ∈ R, s)) :
+    ∃ a d : ℕ, 1 ≤ a ∧ 0 < d ∧ Odd d ∧ r + 1 = 2 ^ a * d ∧ d ∣ D := by
+  have budget := minimum_terminal_budget p v D R r z primes member minimum
+    seed_member distinct seed reserve balance
+  obtain ⟨a, d, positive, odd, form⟩ :=
+    FleetDivisorEnumeration.exists_two_pow_mul_odd (r + 1) (by omega)
+  have divisor : d ∣ D := FleetDivisorEnumeration.odd_component_dvd odd form budget
+  have rodd := Nat.odd_iff.mp ((primes r member).1.odd_of_ne_two (by have := (primes r member).2; omega))
+  have dodd := Nat.odd_iff.mp odd
+  have exponent : 1 ≤ a := by
+    by_contra small
+    have zero : a = 0 := by omega
+    rw [zero, pow_zero, one_mul] at form
+    omega
+  exact ⟨a, d, exponent, positive, odd, form, divisor⟩
+
+end FleetMinimumTerminal
+
+
+namespace FleetCertificate
+
+/-- Numeric state carried by the finite certificate.  The semantic predicate
+    also carries the remaining prime support and the reserved large prime. -/
+structure State where
+  tokens : List ℕ
+  exponent : ℕ
+  lower : ℕ
+  deriving DecidableEq, Repr
+
+def huge : ℕ := 2 ^ 200
+def scale : ℕ := 2 ^ 80
+def State.budget (s : State) : ℕ := s.tokens.prod
+def State.needNum (s : State) : ℕ :=
+  9 * s.budget * huge * (huge - 1)
+def State.needDen (s : State) : ℕ :=
+  2 ^ s.exponent * (huge + 1) ^ 2
+
+/-- A small extraction lemma keeps the soundness theorem independent of
+    implementation-specific simplification rules for Boolean list folds. -/
+theorem all_true_of_mem {α : Type*} (f : α → Bool) (xs : List α)
+    (h : xs.all f = true) {x : α} (hx : x ∈ xs) : f x = true := by
+  induction xs with
+  | nil => simp at hx
+  | cons a xs ih =>
+    simp only [List.all_cons, Bool.and_eq_true] at h
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact h.1
+    · exact ih h.2 hx
+
+/-- A failed local check or exhausted depth returns false. A successful leaf
+    closes the state; otherwise every listed successor must close. -/
+def close (leafOK : State → Bool) (children : State → Option (List State)) :
+    ℕ → State → Bool
+  | 0, _ => false
+  | fuel + 1, s =>
+      if leafOK s then true
+      else match children s with
+        | none => false
+        | some cs => cs.all (close leafOK children fuel)
+
+/-- The finite evaluator cannot certify a counterexample once the two local
+    mathematical interfaces have been proved. This theorem does not assume
+    that those interfaces hold for any particular numerical implementation. -/
+theorem close_sound
+    (Bad : State → Prop)
+    (leafOK : State → Bool) (children : State → Option (List State))
+    (leaf_sound : ∀ s, leafOK s = true → ¬ Bad s)
+    (step_sound : ∀ s cs, children s = some cs → Bad s →
+      ∃ t ∈ cs, Bad t) :
+    ∀ fuel s, close leafOK children fuel s = true → ¬ Bad s := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro s h
+    simp [close] at h
+  | succ fuel ih =>
+    intro s h bad
+    by_cases leaf : leafOK s = true
+    · exact leaf_sound s leaf bad
+    · cases next : children s with
+      | none => simp [close, leaf, next] at h
+      | some cs =>
+        have accepted : cs.all (close leafOK children fuel) = true := by
+          simpa [close, leaf, next] using h
+        obtain ⟨t, ht, counterexample⟩ := step_sound s cs next bad
+        exact ih t (all_true_of_mem _ _ accepted ht) counterexample
+
+end FleetCertificate
+
+
+/- Requires CertificateCore.lean earlier in the combined research/submission
+   source. Every evaluator below is ordinary Lean code; no native proof axiom,
+   external computation, or claimed target theorem is used. -/
+namespace FleetCertificate
+
+/-- A bounded search stops at the first index it cannot rule out. Exhausting
+    fuel also stops conservatively. -/
+def scan (excluded : ℕ → Bool) : ℕ → ℕ → ℕ
+  | 0, start => start
+  | fuel + 1, start =>
+      if excluded start then scan excluded fuel (start + 1) else start
+
+theorem scan_ge (excluded : ℕ → Bool) (fuel start : ℕ) :
+    start ≤ scan excluded fuel start := by
+  induction fuel generalizing start with
+  | zero => simp [scan]
+  | succ fuel ih =>
+    by_cases h : excluded start = true
+    · simpa [scan, h] using (Nat.le_succ start).trans (ih (start + 1))
+    · simp [scan, h]
+
+theorem scan_le (excluded : ℕ → Bool) (fuel start actual : ℕ)
+    (lower : start ≤ actual) (live : excluded actual = false) :
+    scan excluded fuel start ≤ actual := by
+  induction fuel generalizing start with
+  | zero => simpa [scan] using lower
+  | succ fuel ih =>
+    by_cases h : excluded start = true
+    · have different : start ≠ actual := by
+        intro eq
+        subst actual
+        simp [h] at live
+      have next : start + 1 ≤ actual := by omega
+      simpa [scan, h] using ih (start + 1) next
+    · simpa [scan, h] using lower
+
+theorem scan_excludes_below (excluded : ℕ → Bool) (fuel start n : ℕ)
+    (lower : start ≤ n) (upper : n < scan excluded fuel start) :
+    excluded n = true := by
+  induction fuel generalizing start with
+  | zero => simp [scan] at upper; omega
+  | succ fuel ih =>
+    by_cases h : excluded start = true
+    · by_cases eq : n = start
+      · simpa [eq] using h
+      · apply ih (start + 1) (by omega)
+        simpa [scan, h] using upper
+    · simp [scan, h] at upper
+      omega
+
+def scanLimit : ℕ := 2 ^ 50
+def exponentLimit : ℕ := 60
+
+def dyadicIndex (composite : ℕ → Bool) (d N : ℕ) : ℕ :=
+  scan (fun a => decide (d * 2 ^ a - 1 < N) ||
+    (decide (d * 2 ^ a - 1 < scanLimit) && composite (d * 2 ^ a - 1))) 100 1
+
+def dyadicFloor (composite : ℕ → Bool) (d N : ℕ) : ℕ :=
+  d * 2 ^ dyadicIndex composite d N - 1
+
+def parentIndex (composite : ℕ → Bool) (r : ℕ) : ℕ :=
+  scan (fun k => decide (2 * k * r - 1 < scanLimit) &&
+    composite (2 * k * r - 1)) 40 1
+
+def parentFloor (composite : ℕ → Bool) (r : ℕ) : ℕ :=
+  2 * parentIndex composite r * r - 1
+
+theorem composite_false_of_prime (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (r : ℕ) (prime : r.Prime) :
+    composite r = false := by
+  cases h : composite r with
+  | false => rfl
+  | true => exact False.elim (sound r h prime)
+
+/-- An actual prime dyadic candidate is never skipped by the floor scan. -/
+theorem dyadicIndex_le (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (d N a : ℕ)
+    (positive : 1 ≤ a) (large : N ≤ d * 2 ^ a - 1)
+    (prime : (d * 2 ^ a - 1).Prime) : dyadicIndex composite d N ≤ a := by
+  have live := composite_false_of_prime composite sound (d * 2 ^ a - 1) prime
+  apply scan_le _ 100 1 a positive
+  simp [live, not_lt.mpr large]
+
+theorem dyadicFloor_le (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (d N a : ℕ)
+    (positive : 1 ≤ a) (large : N ≤ d * 2 ^ a - 1)
+    (prime : (d * 2 ^ a - 1).Prime) :
+    dyadicFloor composite d N ≤ d * 2 ^ a - 1 := by
+  have index := dyadicIndex_le composite sound d N a positive large prime
+  have powers := Nat.pow_le_pow_right (by decide : 0 < 2) index
+  exact Nat.sub_le_sub_right (Nat.mul_le_mul_left d powers) 1
+
+theorem parentIndex_ge (composite : ℕ → Bool) (r : ℕ) :
+    1 ≤ parentIndex composite r := scan_ge _ 40 1
+
+theorem parentIndex_excludes (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (r k : ℕ)
+    (positive : 1 ≤ k) (before : k < parentIndex composite r) :
+    ¬ (2 * k * r - 1).Prime := by
+  have excluded := scan_excludes_below
+    (fun j => decide (2 * j * r - 1 < scanLimit) && composite (2 * j * r - 1))
+    40 1 k positive before
+  exact sound _ (Bool.and_eq_true.mp excluded).2
+
+/-- All subproducts of the prime-token list. Repetitions are removed only
+    after enumeration; no factorization of the potentially huge budget occurs. -/
+def divisorList : List ℕ → List ℕ
+  | [] => [1]
+  | p :: ps => divisorList ps ++ (divisorList ps).map (fun d => p * d)
+
+theorem divisorList_complete (ps : List ℕ)
+    (primes : ∀ p ∈ ps, p.Prime) {d : ℕ} (hd : d ∣ ps.prod) :
+    d ∈ divisorList ps := by
+  induction ps generalizing d with
+  | nil =>
+    have one : d = 1 := Nat.dvd_one.mp hd
+    simp [divisorList, one]
+  | cons p ps ih =>
+    have pp := primes p (by simp)
+    have rest : ∀ q ∈ ps, q.Prime := fun q hq => primes q (by simp [hq])
+    change d ∣ p * ps.prod at hd
+    by_cases hpd : p ∣ d
+    · obtain ⟨a, rfl⟩ := hpd
+      have ha : a ∣ ps.prod := Nat.dvd_of_mul_dvd_mul_left pp.pos hd
+      exact List.mem_append.mpr (Or.inr (List.mem_map.mpr ⟨a, ih rest ha, rfl⟩))
+    · have co : d.Coprime p := (pp.coprime_iff_not_dvd.mpr hpd).symm
+      have smaller : d ∣ ps.prod := co.dvd_of_dvd_mul_left hd
+      exact List.mem_append.mpr (Or.inl (ih rest smaller))
+
+/-- A proposed residual token list. Its product and membership properties are
+    checked before any recursive branch can be accepted. -/
+def removeCost : ℕ → List ℕ → List ℕ
+  | _, [] => []
+  | d, p :: ps =>
+      if 1 < p ∧ d % p = 0 then removeCost (d / p) ps
+      else p :: removeCost d ps
+
+structure Choice where
+  oddPart : ℕ
+  dyadicExponent : ℕ
+  deriving DecidableEq, Repr
+
+def Choice.value (c : Choice) : ℕ := c.oddPart * 2 ^ c.dyadicExponent - 1
+def Choice.rest (c : Choice) (s : State) : List ℕ := removeCost c.oddPart s.tokens
+def Choice.child (c : Choice) (s : State) : State :=
+  { tokens := c.value :: c.rest s
+    exponent := s.exponent + c.dyadicExponent
+    lower := c.value + 1 }
+
+def cutoff (s : State) : ℕ :=
+  ((2 * s.tokens.length + 4) * s.needDen) / (s.needNum - s.needDen) +
+    2 * s.tokens.length + 4
+
+def rawChoices (s : State) : List Choice :=
+  (divisorList s.tokens).eraseDups.flatMap (fun d =>
+    (List.range exponentLimit).map (fun a => ⟨d, a + 1⟩))
+
+theorem rawChoices_complete (s : State) (d a : ℕ)
+    (hd : d ∈ divisorList s.tokens) (ha : 0 < a) (hb : a ≤ exponentLimit) :
+    (⟨d, a⟩ : Choice) ∈ rawChoices s := by
+  apply List.mem_flatMap.mpr
+  refine ⟨d, ?_, ?_⟩
+  · simpa using hd
+  · apply List.mem_map.mpr
+    refine ⟨a - 1, List.mem_range.mpr (by omega), ?_⟩
+    have eq : a - 1 + 1 = a := by omega
+    simp [eq]
+
+def choiceActive (composite : ℕ → Bool) (s : State) (c : Choice) : Bool :=
+  decide (s.lower ≤ c.value ∧ c.value ≤ cutoff s ∧ composite c.value = false ∧
+    2 ^ (c.child s).exponent < 9 * (c.child s).budget)
+
+def choiceValid (s : State) (c : Choice) : Bool :=
+  decide (0 < c.oddPart ∧ 0 < c.dyadicExponent ∧
+    c.oddPart * (c.rest s).prod = s.budget ∧
+    s.exponent + c.dyadicExponent ≤ huge) &&
+  (c.rest s).all (fun q => decide (q ∈ s.tokens))
+
+def stepGate (s : State) : Bool :=
+  decide (s.needDen < s.needNum ∧ cutoff s + 1 < 2 ^ exponentLimit ∧
+    cutoff s < huge ∧ 3 < s.lower)
+
+def branchChecks (composite : ℕ → Bool) (s : State) : Bool :=
+  stepGate s && (rawChoices s).all (fun c =>
+    if choiceActive composite s c then choiceValid s c else true)
+
+def childList (composite : ℕ → Bool) (s : State) : List State :=
+  ((rawChoices s).filter (choiceActive composite s)).map (fun c => c.child s)
+
+def children (composite : ℕ → Bool) (s : State) : Option (List State) :=
+  if branchChecks composite s then some (childList composite s) else none
+
+theorem children_checks (composite : ℕ → Bool) (s : State) (cs : List State)
+    (h : children composite s = some cs) : branchChecks composite s = true := by
+  by_cases checks : branchChecks composite s = true
+  · exact checks
+  · simp [children, checks] at h
+
+theorem children_list (composite : ℕ → Bool) (s : State) (cs : List State)
+    (h : children composite s = some cs) : childList composite s = cs := by
+  have checks := children_checks composite s cs h
+  simpa [children, checks] using h
+
+theorem children_gate (composite : ℕ → Bool) (s : State) (cs : List State)
+    (h : children composite s = some cs) : stepGate s = true := by
+  exact (Bool.and_eq_true.mp (children_checks composite s cs h)).1
+
+theorem choice_valid_of_children (composite : ℕ → Bool) (s : State) (cs : List State)
+    (h : children composite s = some cs) (c : Choice) (hc : c ∈ rawChoices s)
+    (active : choiceActive composite s c = true) : choiceValid s c = true := by
+  have all := (Bool.and_eq_true.mp (children_checks composite s cs h)).2
+  have row := all_true_of_mem _ _ all hc
+  simpa [active] using row
+
+theorem choice_child_mem (composite : ℕ → Bool) (s : State) (cs : List State)
+    (h : children composite s = some cs) (c : Choice) (hc : c ∈ rawChoices s)
+    (active : choiceActive composite s c = true) : c.child s ∈ cs := by
+  rw [← children_list composite s cs h]
+  apply List.mem_map.mpr
+  exact ⟨c, List.mem_filter.mpr ⟨hc, active⟩, rfl⟩
+
+theorem choice_valid_facts (s : State) (c : Choice) (h : choiceValid s c = true) :
+    0 < c.oddPart ∧ 0 < c.dyadicExponent ∧
+    c.oddPart * (c.rest s).prod = s.budget ∧
+    s.exponent + c.dyadicExponent ≤ huge ∧
+    (∀ q ∈ c.rest s, q ∈ s.tokens) := by
+  have parts := Bool.and_eq_true.mp h
+  have numeric : 0 < c.oddPart ∧ 0 < c.dyadicExponent ∧
+      c.oddPart * (c.rest s).prod = s.budget ∧
+      s.exponent + c.dyadicExponent ≤ huge := of_decide_eq_true parts.1
+  refine ⟨numeric.1, numeric.2.1, numeric.2.2.1, numeric.2.2.2, ?_⟩
+  intro q hq
+  exact of_decide_eq_true (all_true_of_mem _ _ parts.2 hq)
+
+end FleetCertificate
+
+
+/- Requires CertificateCore and CertificateEngine earlier in the combined
+   source. The arithmetic checks below are executable, but their mathematical
+   connection to terminal forests must still be supplied to close_sound. -/
+namespace FleetCertificate
+
+def ceilDiv (a b : ℕ) : ℕ := (a + b - 1) / b
+
+theorem ceilDiv_cover (a b : ℕ) (hb : 0 < b) : a ≤ ceilDiv a b * b := by
+  have remainder := Nat.mod_lt (a + b - 1) hb
+  have division := Nat.mod_add_div (a + b - 1) b
+  rw [Nat.mul_comm b ((a + b - 1) / b)] at division
+  have positive : 1 ≤ a + b := by omega
+  have cancel := Nat.sub_add_cancel positive
+  unfold ceilDiv
+  omega
+
+def lookup : ℕ → List (ℕ × ℕ) → ℕ
+  | _, [] => 0
+  | k, (a, b) :: rest => if k = a then b else lookup k rest
+
+def sortedDivisors (s : State) : List ℕ :=
+  (divisorList s.tokens).eraseDups.mergeSort (fun a b => a ≤ b)
+
+def chargeNum (composite : ℕ → Bool) (r : ℕ) : ℕ :=
+  (r + 1) * (parentFloor composite r + 1)
+
+def chargeDen (composite : ℕ → Bool) (r : ℕ) : ℕ :=
+  r * (parentFloor composite r - 1)
+
+def roundedCharge (composite : ℕ → Bool) (r : ℕ) : ℕ :=
+  ceilDiv (scale * chargeNum composite r) (chargeDen composite r)
+
+def chargeCheck (composite : ℕ → Bool) (r C : ℕ) : Bool :=
+  decide (1 < r ∧ 0 < chargeDen composite r ∧
+    scale * chargeNum composite r ≤ C * chargeDen composite r)
+
+def makePrices (composite : ℕ → Bool) (s : State) (ds : List ℕ) : List (ℕ × ℕ) :=
+  ds.map (fun d => (d, if 1 < d then roundedCharge composite (dyadicFloor composite d s.lower)
+    else scale))
+
+def priceChecks (composite : ℕ → Bool) (s : State) (ds : List ℕ)
+    (C : ℕ → ℕ) : Bool :=
+  ds.all (fun d => if 1 < d then chargeCheck composite (dyadicFloor composite d s.lower) (C d)
+    else true)
+
+def nextPotential (ds : List ℕ) (C : ℕ → ℕ) (prior : List (ℕ × ℕ)) (e : ℕ) : ℕ :=
+  ds.foldl (fun B d => if 1 < d ∧ d ∣ e then
+    max B (ceilDiv (C d * lookup (e / d) prior) scale) else B) scale
+
+/-- The generation routine is deliberately separate from validation. A bug
+    in sorting or generation cannot bypass the checked inequalities below. -/
+def makePotentials (ds : List ℕ) (C : ℕ → ℕ) : List (ℕ × ℕ) :=
+  ds.foldl (fun prior e => (e, nextPotential ds C prior e) :: prior) []
+
+def potentialChecks (ds : List ℕ) (C B : ℕ → ℕ) : Bool :=
+  ds.all (fun e => decide (scale ≤ B e) &&
+    ds.all (fun d => decide (1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e)))
+
+/-- Every scalar divisor transition required by DivisorKnapsack follows from
+    the finite Boolean table, once divisor enumeration is known complete. -/
+theorem potentialChecks_sound (D : ℕ) (ds : List ℕ) (C B : ℕ → ℕ)
+    (complete : ∀ e : ℕ, e ∣ D → e ∈ ds)
+    (h : potentialChecks ds C B = true) :
+    (∀ e : ℕ, e ∣ D → scale ≤ B e) ∧
+    (∀ e : ℕ, e ∣ D → ∀ d : ℕ, 1 < d → d ∣ e →
+      C d * B (e / d) ≤ scale * B e) := by
+  constructor
+  · intro e he
+    have row := all_true_of_mem _ _ h (complete e he)
+    exact of_decide_eq_true (Bool.and_eq_true.mp row).1
+  · intro e he d hd de
+    have row := all_true_of_mem _ _ h (complete e he)
+    have entry := all_true_of_mem _ _ (Bool.and_eq_true.mp row).2 (complete d (de.trans he))
+    have implication : 1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e :=
+      of_decide_eq_true entry
+    exact implication ⟨hd, de⟩
+
+theorem priceChecks_sound (composite : ℕ → Bool) (s : State) (ds : List ℕ)
+    (C : ℕ → ℕ) (h : priceChecks composite s ds C = true)
+    (d : ℕ) (hd : d ∈ ds) (nontrivial : 1 < d) :
+    chargeCheck composite (dyadicFloor composite d s.lower) (C d) = true := by
+  have row := all_true_of_mem _ _ h hd
+  simpa [nontrivial] using row
+
+def smallPureExponents : List ℕ := [2, 3, 5, 7, 13, 17, 19, 31]
+
+def smallPureCheck (composite : ℕ → Bool) : Bool :=
+  (List.range 61).all (fun a =>
+    if 2 ≤ a ∧ a ∉ smallPureExponents then composite (2 ^ a - 1) else true)
+
+theorem smallPureCheck_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime)
+    (h : smallPureCheck composite = true) (a : ℕ) (ha : 2 ≤ a)
+    (upper : a < 61) (omitted : a ∉ smallPureExponents) :
+    ¬ (2 ^ a - 1).Prime := by
+  apply sound
+  have entry := all_true_of_mem _ _ h (List.mem_range.mpr upper)
+  simpa [ha, omitted] using entry
+
+def purePriceChecks (composite : ℕ → Bool) (N : ℕ) : Bool :=
+  smallPureExponents.all (fun a =>
+    if N ≤ 2 ^ a - 1 then chargeCheck composite (2 ^ a - 1) (roundedCharge composite (2 ^ a - 1))
+    else true)
+
+/-- For all exponents a≥61 the generic reciprocal-loss cap is
+    2^59/(2^59-1). This deliberately includes even exponents as well. -/
+def roundedPureTail : ℕ := ceilDiv (scale * 2 ^ 59) (2 ^ 59 - 1)
+
+def roundedPureFinite (composite : ℕ → Bool) (N : ℕ) : ℕ :=
+  smallPureExponents.foldl (fun B a => if N ≤ 2 ^ a - 1 then
+    ceilDiv (B * roundedCharge composite (2 ^ a - 1)) scale else B) scale
+
+def roundedPure (composite : ℕ → Bool) (N : ℕ) : ℕ :=
+  ceilDiv (roundedPureFinite composite N * roundedPureTail) scale
+
+structure BoundsPacket where
+  divisors : List ℕ
+  prices : List (ℕ × ℕ)
+  potentials : List (ℕ × ℕ)
+  pure : ℕ
+  combined : ℕ
+  deriving Repr
+
+def makeBounds (composite : ℕ → Bool) (s : State) : BoundsPacket :=
+  let ds := sortedDivisors s
+  let prices := makePrices composite s ds
+  let potentials := makePotentials ds (fun d => lookup d prices)
+  let pure := roundedPure composite s.lower
+  { divisors := ds
+    prices := prices
+    potentials := potentials
+    pure := pure
+    combined := ceilDiv (lookup s.budget potentials * pure) scale }
+
+def leafOK (composite : ℕ → Bool) (s : State) : Bool :=
+  let p := makeBounds composite s
+  smallPureCheck composite &&
+    priceChecks composite s p.divisors (fun d => lookup d p.prices) &&
+    potentialChecks p.divisors (fun d => lookup d p.prices) (fun e => lookup e p.potentials) &&
+    purePriceChecks composite s.lower &&
+    decide (p.combined * s.needDen < scale * s.needNum)
+
+def search (composite : ℕ → Bool) (fuel : ℕ) (s : State) : Bool :=
+  close (leafOK composite) (children composite) fuel s
+
+def no383Initial : State := ⟨[3, 3, 3, 3, 31, 47, 127], 27, 414⟩
+def with281Initial : State := ⟨[3, 3, 3, 31, 127, 281], 28, 681⟩
+
+end FleetCertificate
+
+
+/- Assemble after CertificateCore, ResidualStep and PrimeTokenCount. -/
+
+open scoped BigOperators
+
+namespace FleetCertificate
+
+/-- A semantic counterexample at an exact numerical search state. The binary
+    seed and a reserved large prime are retained through every branch. -/
+structure Witness (s : State) where
+  p : ℕ
+  support : Finset ℕ
+  reserved : ℕ
+  p_prime : p.Prime
+  p_large : huge ≤ p
+  exponent_small : s.exponent ≤ huge
+  lower_large : 3 < s.lower
+  token_primes : ∀ q ∈ s.tokens, q.Prime
+  support_primes : ∀ r ∈ support, r.Prime ∧ s.lower ≤ r
+  reserved_mem : reserved ∈ support
+  reserved_large : huge ≤ reserved
+  seed_three : 3 ∣ 2 ^ p + 1
+  reserve_three : 3 ∣ reserved + 1
+  unique_parent : ∀ r ∈ support, ∀ i ∈ support, ∀ j ∈ support,
+    r ∣ i + 1 → r ∣ j + 1 → i = j
+  balance : (2 ^ p + 1) * (∏ r ∈ support, (r + 1)) =
+    2 ^ (p - s.exponent) * (9 * s.budget) * (∏ r ∈ support, r)
+
+def Counterexample (s : State) : Prop := Nonempty (Witness s)
+
+theorem Witness.support_positive {s : State} (w : Witness s) :
+    ∀ r ∈ w.support, 0 < r := fun r hr => (w.support_primes r hr).1.pos
+
+theorem Witness.budget_positive {s : State} (w : Witness s) : 0 < s.budget :=
+  FleetPrimeTokenCount.prime_product_pos s.tokens w.token_primes
+
+/-- Exact state transition. The next token list is checked by a product
+    identity and membership, so its construction algorithm need not be trusted. -/
+def Witness.erase {s : State} (w : Witness s)
+    (r a d : ℕ) (rest : List ℕ)
+    (member : r ∈ w.support) (small : r < huge)
+    (dyadic : r + 1 = 2 ^ a * d) (d_positive : 0 < d)
+    (budget : s.budget = d * rest.prod)
+    (tokens : ∀ q ∈ rest, q ∈ s.tokens)
+    (exponent : s.exponent + a ≤ huge)
+    (minimum : ∀ q ∈ w.support.erase r, r + 1 ≤ q) :
+    Witness ⟨r :: rest, s.exponent + a, r + 1⟩ := by
+  have rp : r.Prime := (w.support_primes r member).1
+  have rlarge : 3 < r := lt_of_lt_of_le w.lower_large (w.support_primes r member).2
+  have zne : w.reserved ≠ r := by have := w.reserved_large; omega
+  have original : (2 ^ w.p + 1) * (∏ q ∈ w.support, (q + 1)) =
+      2 ^ (w.p - s.exponent) * (d * (9 * rest.prod)) *
+        (∏ q ∈ w.support, q) := by
+    rw [w.balance, budget]
+    ring
+  have reduced := FleetResidualStep.erase_balance w.p s.exponent a d
+    (9 * rest.prod) r w.support d_positive (exponent.trans w.p_large)
+    member dyadic original
+  refine {
+    p := w.p
+    support := w.support.erase r
+    reserved := w.reserved
+    p_prime := w.p_prime
+    p_large := w.p_large
+    exponent_small := exponent
+    lower_large := by omega
+    token_primes := ?_
+    support_primes := ?_
+    reserved_mem := Finset.mem_erase.mpr ⟨zne, w.reserved_mem⟩
+    reserved_large := w.reserved_large
+    seed_three := w.seed_three
+    reserve_three := w.reserve_three
+    unique_parent := ?_
+    balance := ?_
+  }
+  · intro q hq
+    rcases List.mem_cons.mp hq with rfl | hq
+    · exact rp
+    · exact w.token_primes q (tokens q hq)
+  · intro q hq
+    exact ⟨(w.support_primes q (Finset.mem_of_mem_erase hq)).1, minimum q hq⟩
+  · intro q hq i hi j hj first second
+    exact w.unique_parent q (Finset.mem_of_mem_erase hq)
+      i (Finset.mem_of_mem_erase hi) j (Finset.mem_of_mem_erase hj) first second
+  · dsimp [State.budget]
+    convert reduced using 1 <;> ring
+
+theorem Witness.euler_lower {s : State} (w : Witness s) :
+    ((2 : ℚ) ^ 200 / (2 ^ 200 + 1)) * ((9 * s.budget : ℕ) : ℚ) /
+      (2 : ℚ) ^ s.exponent <
+        ∏ r ∈ w.support, (((r : ℚ) + 1) / r) := by
+  have cutoff : 200 < huge := by norm_num [huge]
+  have bound := FleetResidualStep.ratio_lower 200 w.p s.exponent (9 * s.budget)
+    w.support (cutoff.trans_le w.p_large) (w.exponent_small.trans w.p_large)
+    (Nat.mul_pos (by decide) w.budget_positive) w.support_positive w.balance
+  convert bound using 1 <;> ring
+
+end FleetCertificate
+
+
+/-! UNCOMPILED DRAFT. Sound composite screening for the force383 certificate.
+The bounded binary exponentiation uses structural recursion on64, so kernel
+evaluation never recurses on the potentially huge exponent itself. -/
+
+namespace W20CompositeOracle
+
+/-- Binary modular exponentiation with an explicit recursion budget. -/
+def modPow : ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, _, _, m => 1 % m
+  | fuel + 1, a, e, m =>
+      if e = 0 then 1 % m else
+        let q := modPow fuel a (e / 2) m
+        if e % 2 = 0 then (q * q) % m else (q * q * a) % m
+
+theorem modPow_eq (fuel a e m : ℕ) (h : e < 2 ^ fuel) :
+    modPow fuel a e m = a ^ e % m := by
+  induction fuel generalizing e with
+  | zero =>
+      have he : e = 0 := by simpa using h
+      subst e
+      rfl
+  | succ fuel ih =>
+      by_cases hz : e = 0
+      · subst e
+        simp [modPow]
+      · have hhalf : e / 2 < 2 ^ fuel := by
+          rw [pow_succ] at h
+          omega
+        have hrec := ih (e / 2) hhalf
+        by_cases heven : e % 2 = 0
+        · have he : e / 2 + e / 2 = e := by omega
+          have hp : a ^ e = a ^ (e / 2) * a ^ (e / 2) := by
+            calc
+              a ^ e = a ^ (e / 2 + e / 2) := congrArg (fun k : ℕ => a ^ k) he.symm
+              _ = _ := pow_add a (e / 2) (e / 2)
+          simp only [modPow, if_neg hz, if_pos heven, hrec]
+          rw [hp]
+          simp only [Nat.mul_mod, Nat.mod_mod]
+        · have he : e / 2 + e / 2 + 1 = e := by omega
+          have hp : a ^ e = a ^ (e / 2) * a ^ (e / 2) * a := by
+            calc
+              a ^ e = a ^ (e / 2 + e / 2 + 1) := congrArg (fun k : ℕ => a ^ k) he.symm
+              _ = _ := by rw [pow_succ, pow_add]
+          simp only [modPow, if_neg hz, if_neg heven, hrec]
+          rw [hp]
+          simp only [Nat.mul_mod, Nat.mod_mod]
+
+theorem fermat_mod (n a : ℕ) (hp : n.Prime) : a ^ n % n = a % n := by
+  letI : Fact n.Prime := ⟨hp⟩
+  apply (ZMod.natCast_eq_natCast_iff' (a ^ n) a n).mp
+  simpa only [Nat.cast_pow] using (ZMod.pow_card (a : ZMod n))
+
+def properFactor (n d : ℕ) : Bool := decide (1 < d ∧ d < n ∧ n % d = 0)
+
+theorem properFactor_sound {n d : ℕ} (h : properFactor n d = true) : ¬ n.Prime := by
+  have hd : 1 < d ∧ d < n ∧ n % d = 0 := of_decide_eq_true h
+  intro hp
+  have hdiv : d ∣ n := Nat.dvd_of_mod_eq_zero hd.2.2
+  rcases hp.eq_one_or_self_of_dvd d hdiv with he | he <;> omega
+
+/-- The last nine factors cover the only observed base-two pseudoprimes not
+already covered by the small-factor prefix. Each use rechecks divisibility. -/
+def trialFactors : List ℕ :=
+  [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53,
+   59, 61, 67, 71, 73, 79, 83, 89, 97,
+   157, 733, 233, 223, 13367, 431, 2351, 6361, 179951]
+
+def trialComposite (n : ℕ) : Bool := trialFactors.any (properFactor n)
+
+theorem trialComposite_sound {n : ℕ} (h : trialComposite n = true) : ¬ n.Prime := by
+  obtain ⟨d, _, hd⟩ := List.any_eq_true.mp h
+  exact properFactor_sound hd
+
+/-- Values beyond64 bits remain unknown to this screen. -/
+def fermatComposite (n : ℕ) : Bool :=
+  decide (n < 2 ^ 64) && decide (modPow 64 2 n n ≠ 2 % n)
+
+theorem fermatComposite_sound {n : ℕ} (h : fermatComposite n = true) : ¬ n.Prime := by
+  have hh := Bool.and_eq_true.mp h
+  have hn : n < 2 ^ 64 := of_decide_eq_true hh.1
+  have hne : modPow 64 2 n n ≠ 2 % n := of_decide_eq_true hh.2
+  intro hp
+  exact hne ((modPow_eq 64 2 n n hn).trans (fermat_mod n 2 hp))
+
+def isComposite (n : ℕ) : Bool := trialComposite n || fermatComposite n
+
+theorem isComposite_sound {n : ℕ} (h : isComposite n = true) : ¬ n.Prime := by
+  rcases Bool.or_eq_true.mp h with h | h
+  · exact trialComposite_sound h
+  · exact fermatComposite_sound h
+
+end W20CompositeOracle
+
+
+/- UNCOMPILED BENCHMARK TAIL. Dependency: definitions and soundness lemmas
+from LeanCompositeOracle.lean must appear earlier in the same compilation unit.
+This file imports only Mathlib and intentionally contains no oracle definitions.
+When appending it to that unit, remove the single import line. -/
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace W20CompositeOracle
+
+/- UNCOMPILED KERNEL BENCHMARK: this theorem uses `by decide`, not evaluation output. -/
+def benchmarkSamples : List ℕ :=
+  [15, 2047, 8911, 49141, 60907, 215807, 503935, 942461, 1252697, 1572863, 2338831, 3427375, 4609983, 6290653, 7926561, 8388607, 10254351, 13396337, 15563571, 19460605, 24338175, 27660271, 35464495, 40097013, 47369967, 54671485, 60372251, 72471535, 80277927, 91388029, 107033245, 112269467, 124416983, 146029503, 160487295, 168126207, 197130783, 218779645, 226446327, 248726493, 289973731, 301934587, 328578103, 365582659, 402109429, 437386995, 449420287, 492989007, 536870911, 566281315, 584953311, 638360915, 657719791, 731217909, 797960247, 868718523, 883525615, 956913083, 993513603, 1134243103, 1169424371, 1207810335, 1302729423, 1326225565, 1544306431, 1598029821, 1736979055, 1754982887, 1810145467, 1954508525, 2063341551, 2286018465, 2339505163, 2415443973, 2569874301, 2648674523, 2892730013, 3116909055, 3290352139, 3475918625, 3509902203, 3614828031, 3849367291, 3973748975, 4341770405, 4638710675, 4680248063, 4830953471, 5135806145, 5259489161, 5383374207, 6103425357, 6241124095, 6796439797, 6957046321, 7018524931, 7189662023, 7639636485, 7885127231, 8173307575, 9052507167, 9280795255, 9361648355, 9633447929, 10262728647, 10496920523, 10597957231, 11434236145, 12380049311, 12756454347, 13594455295, 13902702453, 14028326435, 14169599935, 14493044753, 15397190765, 15805534301, 16624191487, 18138448861, 18569534361, 18718506933, 19172845055, 20365423073, 20550460477, 21030292977, 21210471223, 22699766679, 24736909233, 24960041023, 25769754591, 27391574271, 27842828055, 28072576263, 28696911615, 28984672447, 30619450571, 31539831103, 31813998767, 33984346529, 36490236433, 37139562975, 37432540031, 38313717471, 38654705663, 41051543503, 41683654073, 42098097405, 42453772797, 45983199731, 49474674121, 49909696323, 51410654547, 54415346585, 55567659903, 56056987647, 56223810331, 57453411811, 57971048051, 61227455901, 63063056347, 63575152971, 66488283243, 71754626539, 74119195791, 74755390847, 74877964513, 76642516955, 77309406207, 82088959311, 82266023975, 84123108813, 84782996991, 86293499465, 94220659701, 98971635711, 99819343075, 102273376255, 108636507127, 109606916343, 111341635571, 112196296767, 113044876287, 114963769235, 115946455165, 122311054335, 123413019583, 126270165435, 127372099583, 134146168953, 137438953471, 144947461183, 148276575231, 149498510015, 149730291711, 151834743507, 154559026821, 162938442795, 164229827331, 166631752875, 168278779903, 169565975807, 172186830847, 184946085875, 197694651441, 199430196015, 201524566015, 206158022647, 217531381503, 219356802045, 222826641675, 224397785525, 226061014015, 229807721095, 231679762431, 244390238865, 246307221651, 252315755367, 254280559375, 261636152553, 273662610069, 290312831607, 296818540543, 298919734473, 299449297411, 302115509295, 306783098903, 315452638039, 326291667455, 328778338941, 334008520697, 336742213707, 339131975975, 344300100823, 367149973465, 390377293447, 396260560831, 399330406623, 409043615235, 430967009521, 437885060771, 444367761471, 445659613885, 448759931243, 452051308815, 459066516967, 460232031231, 477301309409, 489330651257, 493169494445, 504712660285, 508603861055, 523091688433, 543202826229, 574787911473, 585113954621, 593831555475, 598135168517, 598919700115, 604233899811, 613518606335, 618396450815, 651767151173, 656821533487, 657653461043, 672667935643, 673516179711, 678243057663, 683273990881, 711559698043, 762755206913, 791627123887, 797683426047, 798848921637, 818185515015, 856107277353, 875603206803, 877000278687, 890515896327, 896728013623, 898208911343, 904357034353, 919114582415, 924356613547, 945449866237, 977850946847, 985320265727, 1009250090201, 1010219689095, 1017944489983, 1056676372143, 1094792028229, 1156814481879, 1170288345087, 1187591371215, 1196073748735, 1197628169565, 1198936361103, 1225447670527, 1227284547703, 1249245963285, 1303561027695, 1313658372667, 1315283793045, 1343341983361, 1346464719377, 1356164351935, 1357568833047, 1380471275801, 1466485029413, 1534076682069, 1583445788397, 1595246658111, 1597425845935, 1636074522111, 1681698467829, 1739204271157, 1752780090013, 1777838972113, 1782384567811, 1794198023417, 1796405459805, 1808495586815, 1835999619809, 1840593235577, 1855048384505, 1954936479725, 1957601562611, 1971642130151, 2018527195077, 2020393053077, 2034793401855, 2111262687231, 2164306379521, 2199023255551, 2265641224309, 2335377719295, 2372824447743, 2376866967363, 2392537011231, 2395525568287, 2397973766503, 2445341146869, 2454271832111, 2473585801695, 2606613466215, 2610869946207, 2627879043067, 2631060856895, 2688341538857, 2692460429727, 2712097248295, 2714793775247, 2753133797251, 2832583957341, 3013957226229, 3122920558611, 3169153941333, 3191712843775, 3195061535215, 3272098624257, 3324926727773, 3476154380611, 3503302023225, 3508117212733, 3561654392703, 3565855309727, 3589397160655, 3593289970965, 3617404139567, 3671188290343, 3681152115455, 3709624612657, 3852441123517, 3910557397055, 3940675839783, 3991603825239, 4037229094941, 4041113189311, 4069573619791, 4187835144361, 4260054437823, 4437336510107, 4637100060929, 4680296235567, 4749443143291, 4753928198405, 4785108728855, 4790743238471, 4793042994175, 4836553939327, 4907730192681, 4946184758687, 5050970976069, 5214144893123, 5254184540343, 5257683304443, 5262314471423, 5374696095731, 5383760379903, 5390135320761, 5425901902065, 5430938419247, 5522446948583, 5833872923085, 6059340792743, 6249398171647, 6338113333011, 6382271186943, 6389585056947, 6536104853503, 6595715009023, 6842618794563, 6958172463103, 7009892237341, 7033877168127, 7123939132003, 7131507720191, 7178144296081, 7185676114015, 7232848535551, 7249900942175, 7355586083591, 7363704847863, 7420287396063, 7819157999955, 7821716309291, 7881360756031, 7917621215231, 8074103956455, 8080455786487, 8137607258253, 8145079631871, 8452447674301, 8589882819993, 8796093022207, 8913626795509, 9276254237395, 9358342750207, 9498206762223, 9507140286087, 9567951921151, 9574462783231, 9582704929087, 9599130454903, 9775161277669, 9816414224383, 9892454967391, 10093969888409, 10427192095743, 10438125559295, 10510164949251, 10521140688047, 10664276500293, 10764964693791, 10770672115277, 10782561844265, 10852002703903, 10861853277447, 11032250045177, 11482378355593, 11979286862629, 12395042889061, 12665987756105, 12679332571063, 12771671408893, 12780193781831, 13077927431487, 13191334613763, 13575587234557, 13905512532541, 14012350006497, 14028513230847, 14227711837183, 14251021619253, 14337913441131, 14357623945215, 14371463839103, 14464813981707, 14482597422783, 14706270214087, 14724933470063, 14838553882927, 15140727734505, 15639709399871, 15649428125153, 15763209128285, 15955673968869, 16148179434335, 16158231056647, 16273302331225, 16287493172571, 16756161618125, 17036045976703, 17533005914009, 18162160228205, 18579289784511, 18724616420695, 18997495300843, 19012361296511, 19019222471511, 19146813548943, 19164659642367, 19170207217577, 19335619011325, 19616891147183, 19635460557823, 19787354741871, 20250188331625, 20854739644767, 20866863325183, 21018366589451, 21034518522655, 21052505718783, 21493471733791, 21531845525503, 21549982085091, 21642469130169, 21704297497751, 21723665301823, 22039877625183, 22575882764763, 23674936402925, 24416741843123, 24997586726655, 25338230996991, 25363750185211, 25550329710591, 25560524783603, 26147560968127, 26311592827639, 26942748168469, 27805907329907, 27862779769151, 28046750322727, 28084898316857, 28468060834815, 28519257073003, 28681755382885, 28715396366335, 28742770431771, 28760247826187, 28960545046525, 29381938545631, 29445631150783, 29560521162209, 29681024778175, 31109653615845, 31279967887471, 31297190377807, 31525708343615, 31586180593817, 32292844571607, 32301061993503, 32326793514431, 32550788467305, 32581354459615, 33801080596585, 34080370475775, 35136453446643, 36276636303329, 37140423592473, 37432957021183, 37968640857855, 38002740932607, 38031421525555, 38275931418975, 38297851132927, 38330158197215, 38344811217727, 38671774892031, 39231836493817, 39267522356407, 39569818821121, 39582303256581, 41701274687245, 41713636419455, 42028390332615, 42040329299967, 42071473529407, 42106031932407, 42980417113341, 43062212798783, 43079367655423, 43119406986367, 43401084603363, 43436414581231, 43492450500607, 44362875038761, 45818126665443, 47441054627829, 48822126217307, 49958412238567, 50666780762367, 50713631948863, 51062782365695, 51107963338751, 51204746309631, 52346988821215, 52761124257781, 53901977927189, 55609890186043, 55668417375487, 56055896424445, 56118003734523, 56898141749247, 56992495042941, 57044448751615, 57391421149951, 57434007473663, 57485393173055, 57508902754927, 57878905683967, 58014453536763, 58846658085183, 58902194074007, 59311112966381, 59373057475431, 62550911786165, 62561589825343, 62594871513087, 63050886048255, 63102351572991, 64576288957183, 64593251014107, 64632895345387, 65080100917503, 65105089396735, 65241743884285, 67568430751615, 68151971287303, 69809533422051, 71305259162109, 73615960753539, 74361004982271, 74904882586623, 75980405720367, 76005494423547, 76062228042015, 76537712672503, 76587835850751, 76656311158663, 76670418178571, 76807147920655, 77399453399807, 78484641619343, 78541917134815, 79141786958111, 79164560376027, 83170359911457, 83424050811411, 83454236650495, 84071132846767, 84091269545983, 84174645452047, 85301454631423, 86092251470751, 86127397568503, 86178516953263, 86238306614777, 86801700328935, 86855868667135, 86895529648063, 88159021489231, 89382518980565, 93630866829129, 95722558855669, 98053807247319, 99978152587681, 101336947228671, 101425694121535, 102107502938127, 102214608441927, 102253169840801, 104351029680501, 104727658529023, 105539929399487, 109108298193745, 111235146299383, 111377701893375, 112112753030547, 112227810807807, 113781694215295, 113973137226751, 114077028292015, 114691999884483, 114839350856431, 114921681453055, 114985228653453, 115602288527593, 115843863537021, 116066342089343, 117693219065775, 117798762494967, 118603022118791, 118725282931775, 123299919946717, 125116345954847, 125133530393851, 125343339380697, 126104768044115, 126274991398265, 129154339329881, 129186327441407, 129212869705715, 129358438954775, 130202947573783, 130316154574455, 133551104937965, 136168004083711, 137275474699733, 140720040083455, 140737488355327, 145050019243509, 148404410995219, 149481974635777, 150459420493437, 151971092758527, 152010988683257, 152122737313831, 152153821331575, 153155810426537, 153294943318015, 153323427705155, 153430613532291, 154668511854591, 156866965394951, 157060463455815, 157092266049535, 158297995054111, 159960133002209, 166801740616483, 166846688333791, 166871210226431, 168137699704257, 168169300926125, 168296952209447, 168394063085551, 170976944495417, 172226754124483, 172270474625023, 172387808349135, 172482054746911, 173603324815151, 173651921928447, 173787947855887, 176262022091065, 177784954912905, 185748661207029, 189950414144619, 194140817090195, 199118837545893, 202566996716287, 202778282819583, 202869619802367, 204252296773631, 204431171953143, 204507352927663, 208955700899019, 209454243389695, 211078617433855, 217208694132439, 222444476203551, 222655877528623, 224195833431981, 224395024706301, 224528125892607, 227657268002815, 227971657131863, 228174387250001, 229436597895391, 229681073813503, 229836911485023, 229950936242175, 230055182959543, 231513864644865, 231991777715583, 235281670925775, 235589214247095, 235637203602815, 237416000349311, 237490761898975, 249351571374009, 250233438181335, 250260665026255, 250550123162623, 252203785892487, 252306754895871, 258274790269965, 258369139911435, 258402734439487, 258581269374967, 260354053236735, 260409692752623, 260633940848703, 267094208120813, 271130140398051, 272677772197887, 280278428782069, 286854438288969, 294282319364067, 297268958577987, 299305931442375, 303483708671887, 303964361170671, 304052400423415, 304247967567867, 304307035290223, 306275120663293, 306548392817151, 306645033276101, 306721844612983, 308647766263807, 311645354552741, 313911581602815, 314138381152251, 316007824642529, 316600651743103, 322973092960119, 333605995375193, 333670875878147, 333717486174207, 336237707164415, 336295176310255, 336490768774105, 336680744183645, 340963367059455, 342282717923897, 344462645673501, 344525591067583, 344709013001727, 344867163464191, 347165055298703, 347231152668671, 347511955387091, 347885014543327, 352639985385471, 357342816370653, 373047062261385, 379863684188129, 387863911071731, 396317185263967, 401935381797893, 405359278267375, 405668876931073, 407001381777457, 408691925852415, 408883631740927, 409016710725631, 418080757383101, 418862193934587, 422140143226951, 430947707985909, 441647850061795, 444947760718333, 445606604812287, 448444789015003, 448824953110527, 449716925673191, 455287975706623, 455939345969215, 456313926012943, 458502099571231, 459325555868767, 459471763503407, 459815614492407, 459959245476901, 462764943582773, 463220994635791, 463990970904063, 470511086185407, 471128465375563, 471247203655687, 474414181876735, 474897855979647, 485517075255513, 500418396172635, 500471024537757, 500544198243103, 501662421620057, 504408178985341, 504613509791743, 514567377432497, 516681774753921, 516747220413823, 516839142171135, 517201418651135, 520750066383395, 520884906524715, 521270806683863, 534251641834097, 541087088926527, 545288200924255, 558479455089655, 567384520003757, 580468781293851, 593185936101375, 594889594164583, 598972819439577, 607067253315855, 607928647532287, 608078429261823, 608488359860057, 608572601778687, 612454334187007, 612753350251647, 613249714575613, 613308868132671, 613902829902831, 617925534810111, 626013448230147, 627878263005567, 628278560045055, 630926038556609, 633194999534127, 637188278583273, 659212022744235, 667302249723793, 667400731719615, 667501258555391, 672543176422923, 672610223352831, 673011004382031, 673418728127611, 681992260419583, 684169093947485, 688873553969601, 689013319532507, 689121560552191, 689647316883455, 689971517128671, 694409936301567, 694541355608703, 695067962139327, 695942509692927, 706148448780281, 714967772703057, 744564709130229, 757247877623771, 775119814638131, 785461942681929, 799487483097663, 810559294890247, 811109937315967, 811436582766847, 816765388819455, 817607883640831, 817824029212663, 819615049762105, 836613937271837, 837721325177823, 844183187427375, 853247985696613, 875867088447217, 889777817404483, 890548432451007, 896728759049215, 896950917776383, 897784437146623, 904190096270453, 910562178891775, 911872997087225, 912587830743387, 912754116613343, 918144399835135, 918816821187127, 919291379264415, 919770798358527, 919941767676415, 925899436189945, 926750908296175, 928111187738623, 941188715536503, 942259680930513, 942401324777983, 947754833834313, 949783514834943, 955960633535731, 1000135082158053, 1000926906761215, 1000979679407731, 1001138942754423, 1008684705291807, 1008820672452565, 1009346326567261, 1026793365571853, 1033344510959625, 1033485930032887, 1033622844300411, 1034273556962083, 1035069897474041, 1041615485933311, 1041812903568575, 1043737329370715, 1071981043130353, 1082738130180973, 1090571704249183, 1113973436973033, 9007199254740991, 576460752303423487, 1152921504606846975]
+
+theorem benchmark_1000 : benchmarkSamples.all isComposite = true := by decide
+
+#print axioms isComposite_sound
+#print axioms benchmark_1000
+
+end W20CompositeOracle
+
 #print axioms FleetRefinedForest.refined_leaf_product
 #print axioms FleetRefinedForest.weighted_erase_cap
 #print axioms FleetReservedTerminalBudget.reserved_terminal_budget
@@ -1065,3 +1841,14 @@ end FleetCoarseCutoff
 #print axioms FleetDivisorEnumeration.exponent_lt_of_bound
 #print axioms FleetSuccessorCertificates.parent_lower
 #print axioms FleetCoarseCutoff.terminal_product_bound
+#print axioms FleetMinimumTerminal.minimum_dyadic_extraction
+#print axioms FleetCertificate.close_sound
+#print axioms FleetCertificate.rawChoices_complete
+#print axioms FleetCertificate.dyadicFloor_le
+#print axioms FleetCertificate.choice_valid_facts
+#print axioms FleetCertificate.potentialChecks_sound
+#print axioms FleetCertificate.smallPureCheck_sound
+#print axioms FleetCertificate.Witness.erase
+#print axioms FleetCertificate.Witness.euler_lower
+#print axioms W20CompositeOracle.modPow_eq
+#print axioms W20CompositeOracle.isComposite_sound

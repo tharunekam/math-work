@@ -74,9 +74,13 @@ theorem terminal_product_bound (E : Finset ℕ) (N M : ℕ)
     Finset.sum_sdiff sub
   have total : (∑ r ∈ E, 2 / ((r : ℚ) + 1)) ≤
       (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) := by
-    rw [← split]
-    have h := add_le_add other pure
-    convert h using 1 <;> ring
+    calc
+      (∑ r ∈ E, 2 / ((r : ℚ) + 1)) =
+          (∑ r ∈ Q, 2 / ((r : ℚ) + 1)) +
+            (∑ r ∈ P, 2 / ((r : ℚ) + 1)) := split.symm
+      _ ≤ 2 * (M : ℚ) / ((N : ℚ) + 1) + 4 / ((N : ℚ) + 1) :=
+        add_le_add other pure
+      _ = (2 * (M : ℚ) + 4) / ((N : ℚ) + 1) := by ring
   have large : ∀ r ∈ E, 1 < r := by
     intro r hr
     have := lower r hr

@@ -28,8 +28,11 @@ theorem card_le_primeFactors_product (E : Finset ℕ) (cost : ℕ → ℕ) :
     have ep : 0 < ∏ r ∈ E, cost r :=
       Finset.prod_pos (fun r hr => lt_trans Nat.zero_lt_one (rest r hr))
     have ap : 0 < cost a := by omega
-    have alen : 0 < (cost a).primeFactorsList.length :=
-      List.length_pos.mpr ((Nat.primeFactorsList_ne_nil (cost a)).mpr a1)
+    have alen : 0 < (cost a).primeFactorsList.length := by
+      by_contra! zero
+      have nil := List.length_eq_zero_iff.mp
+        (show (cost a).primeFactorsList.length = 0 by omega)
+      exact ((Nat.primeFactorsList_ne_nil (cost a)).mpr a1) nil
     have split := (Nat.perm_primeFactorsList_mul ap.ne' ep.ne').length_eq
     rw [List.length_append] at split
     have er := ih rest

@@ -10,7 +10,7 @@ theorem not_prime_of_factor {n d : ℕ} (hd : 1 < d) (hdn : d < n)
 
 /-- Finite composite exclusions certify a lower bound for every prime parent. -/
 theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
-    (K2 : 2 ≤ K)
+    (_K2 : 2 ≤ K)
     (excluded : ∀ k : ℕ, 2 ≤ k → k < K → Even k → ¬ (k * r - 1).Prime) :
     ∀ i : ℕ, i.Prime → 3 < i → r ∣ i + 1 → K * r ≤ i + 1 := by
   intro i ip i3 edge
@@ -20,7 +20,10 @@ theorem parent_lower (r K : ℕ) (rp : r.Prime) (r3 : 3 < r)
   have k2 : 2 ≤ k := by
     by_contra small
     have cases : k = 0 ∨ k = 1 := by omega
-    rcases cases with rfl | rfl <;> simp at eq <;> omega
+    rcases cases with rfl | rfl
+    · simp at eq
+    · simp at eq
+      omega
   have even : Even k := by
     apply Nat.even_iff.mpr
     have mods := congrArg (fun t : ℕ => t % 2) eq

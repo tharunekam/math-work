@@ -81,8 +81,16 @@ theorem odd_cost_product_dvd (E : Finset ℕ) (k D : ℕ)
     apply Nat.Coprime.prod_left
     intro r _
     exact oddCost_coprime_two r
+  have pointwise : ∀ F : Finset ℕ,
+      (∏ r ∈ F, oddCost r) ∣ ∏ r ∈ F, (r + 1) := by
+    intro F
+    induction F using Finset.induction_on with
+    | empty => simp
+    | @insert a F ha ih =>
+      rw [Finset.prod_insert ha, Finset.prod_insert ha]
+      exact Nat.mul_dvd_mul (oddCost_dvd a) ih
   have div : (∏ r ∈ E, oddCost r) ∣ 2 ^ k * D :=
-    (Finset.prod_dvd_prod (fun r _ => oddCost_dvd r)).trans budget
+    (pointwise E).trans budget
   exact (co.pow_right k).dvd_of_dvd_mul_left div
 
 end FleetOddTerminalCost
