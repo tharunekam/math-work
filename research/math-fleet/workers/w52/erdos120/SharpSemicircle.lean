@@ -103,8 +103,8 @@ theorem resonant_width {P ε : ℝ} (hP : 0 < P)
 theorem semicircle_necessary {P ε : ℝ} (hP : 0 < P) (hh : blocks P ε) : 1/2 ≤ ε :=
   resonant_width hP (hh _ (resonant_slope_mem hP))
 
-/-- Any real period and strictly shorter arc admit a missed translate at a rational
-slope. Boundedness allows the resonant-slope obstruction to survive perturbation. -/
+/-- For any real period and strictly shorter arc, some rational slope has a missed
+translate. Boundedness preserves the resonant-slope obstruction under perturbation. -/
 theorem rational_slope_escapes {P ε : ℝ} (hP : 0 < P) (he : ε < 1/2) :
     ∃ s : ℚ, (s : ℝ) ∈ Icc (1 : ℝ) 2 ∧ ∃ b : ℝ, ∀ (n : ℕ) (z : ℤ),
       ¬ ((z : ℝ) ≤ (b + (s : ℝ) * pattern n) / P ∧

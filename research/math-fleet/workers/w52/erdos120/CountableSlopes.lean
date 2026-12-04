@@ -117,7 +117,7 @@ theorem compact_avoids_countable_set_of_slopes {S : Set ℝ}
     ∃ K U : Set ℝ, K ⊆ Icc (0 : ℝ) 1 ∧ IsCompact K ∧
       1 - ε ≤ volume K ∧ 0 < volume K ∧ IsOpen U ∧ S ⊆ U ∧
       ∀ t ∈ U, ∀ b : ℝ, ¬ (fun x => t*x+b) '' Set.range a ⊆ K := by
-  letI : Countable S := hS.to_subtype
+  let : Countable S := hS.to_subtype
   have hs (s : S) : s.val ≠ 0 := fun h => hS₀ (h ▸ s.property)
   obtain ⟨K, U, hKI, hK, hmass, hpos, hU, hSU, havoid⟩ :=
     compact_avoids_countable_slopes ha hzero (fun s : S => s.val) hs hε
