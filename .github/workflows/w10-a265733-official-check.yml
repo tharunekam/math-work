@@ -1,0 +1,91 @@
+name: W10 A265733 official checker
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - .github/workflows/w10-a265733-official-check.yml
+      - research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/ci/**
+permissions:
+  contents: read
+concurrency:
+  group: w10-a265733-official-check
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Initialize evidence directory
+        run: |
+          mkdir results
+          echo "$GITHUB_SHA" > results/workflow-commit.txt
+          date -u +%FT%TZ > results/job-started.txt
+          df -h . > results/disk-before.txt
+      - name: Read triggering research packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/ci/
+            /research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/proofs/
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Read canonical checker inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e61e86bef86176b0eb2b0ba4987c83a481f344eb
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /content/proposals/
+            /reductions/
+            /statements/
+      - name: Read pinned FormalConjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Prepare pinned Lean and dependency cache
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          while read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
+          free -h > results/memory-before-check.txt
+          df -h . > results/disk-before-check.txt
+      - name: Run unchanged official checker
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 -I "evidence/$PACKET/ci/run_official.py" \
+            --request "evidence/$PACKET/ci/request.json" --source evidence \
+            --canonical canonical --formal formal --results results
+      - name: Retain fresh checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-a265733-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

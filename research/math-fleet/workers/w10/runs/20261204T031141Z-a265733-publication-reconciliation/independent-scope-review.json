@@ -1,0 +1,97 @@
+{
+  "target": "oeis-a265733.R1.H1",
+  "verdict": "Historical exact-target kernel acceptance and independent finite arithmetic audit verified.",
+  "review_kind": "offline; no new Lean kernel invocation and no publication action",
+  "source": {
+    "bytes": 111812,
+    "sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+    "git_blob": "0021c5f02293ab3615a4fb18fe1ff93492c21642",
+    "git_commit": "3a3698cb726eecb1be7568065892e525af306c56",
+    "tree": "b124e2a98087a3b5517f911cfa31c1d0dfa6d116",
+    "author": "Tharun <87104995+tharunekam@users.noreply.github.com>",
+    "committer": "Tharun <87104995+tharunekam@users.noreply.github.com>",
+    "tree_delta_binding": "Commit object header recomputed locally. Archive review records its one-file tree delta and blob; the full candidate tree object is not present in this audit directory.",
+    "provenance": "Historical w07 run w07-20261203-54d670a7-a265733-finish. The saved OEIS statement credits Sudharsan Rajendiran and Altug Alkan. The candidate explicitly credits reduction PR 175412 for digit classification and its cardinality argument."
+  },
+  "scope": {
+    "formal_target": "OMA.R_oeis_a265733_R1.H1",
+    "declaration": "OMA.solution",
+    "exact_H1": "\u2200 n : \u2115, 4 \u2264 n \u2192 n < period \u2192 4*n < bound n \u2192 a n \u2264 4*n",
+    "period": 720,
+    "actual_strength": "a(n) \u2264 4n for every n from 4 through 719, including rows outside the residual condition. The final proof discards the 4*n < bound n hypothesis.",
+    "excluded": "The unbounded H2 is separate. The imported statement has a sorry for the root conjecture; the audited solution has no sorryAx in its actual dependency log."
+  },
+  "arithmetic": {
+    "method": "Reconstructed the decision tree from every by_cases cutoff and exact at_length leaf, checked every branch interval is the required singleton, checked the full primorial by enumerating primes, checked each row modulus divides it, and independently recomputed GCD on every digit replacement using a closed-form repunit.",
+    "lengths": 716,
+    "length_interval": [
+      4,
+      719
+    ],
+    "decision_tree_depth_range": [
+      9,
+      10
+    ],
+    "candidate_pairs_checked": 2329506,
+    "number_of_primes_in_modulus": 54,
+    "all_rows_pass": true,
+    "min_slack": 0,
+    "rows_at_equality": 39,
+    "justification": "Every admissible prime is either the all-ones repunit or one of the allowed one-digit changes. It exceeds 251, so it is coprime to the full primorial. The image-cardinality upper bound allows leading-zero candidates and repeated images. Testing a divisor of the primorial is a conservative sieve."
+  },
+  "kernel": {
+    "checker_revision": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+    "recorded_official_checker_unmodified": true,
+    "wrapped_command": [
+      "check",
+      "proofs/oeis-a265733.R1.H1.lean"
+    ],
+    "exit_code": 0,
+    "verdict": "accepted",
+    "theorem": "OMA.solution",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "raw_verdict_sha256": "976b49135ed68008de91aa90240628dc653fb1b0408da3456fae95c223dc554e",
+    "receipt_sha256": "9e7b7fbfd84099cfa9f126239627f1662a4e06f48e3285eb518ae30cce9fe341",
+    "raw_log_sha256": "5a5b99adf8925e123de5a0ee3ae4732401a9d6f7d160e4924f6f2cf84f3ad8c5",
+    "admitted_or_native_trust_in_candidate": false,
+    "source_after_matches": true,
+    "pinned_lean": "4.33.1",
+    "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "pinned_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "elapsed_wall_seconds": 1860.238,
+    "timing_qualification": "This is wrapper wall time including any setup/wait. The receipt does not isolate the timed Lean step."
+  },
+  "compatibility": {
+    "canonical_cache_commit": "d75f41bab0b00a0e0a69b34db23a7e3e260c9b12",
+    "checked_file_count": 8,
+    "all_tracked_checker_prerequisite_and_catalog_files_match_receipt": true,
+    "file_blobs": {
+      "data/catalog.json": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+      "reductions/oeis-a265733.R1.lean": "98999fa5c80049f5c64c68126e25370ff4d65bf1",
+      "statements/oeis-a265733.lean": "b9c52701f2e2e3a2115724ef887cbef881409c39",
+      "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+      "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "tools/proof_checkout.py": "a13369755aaf056681e56e446673c55d7fbd145d"
+    },
+    "historical_tools_tree": "3e951aefba1a5adc15699d4bc3a97925da514d05",
+    "cached_tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree_matches": true,
+    "proposal_tree_matches": true,
+    "limitation": "The complete tools directory has a different tree hash at the cached main commit, although all eight individually bound files match. A fresh check on a newer main or its CI and any priority decision are separate."
+  },
+  "checks": {
+    "all_archived_git_blobs_recomputed": 16,
+    "raw_verdict_equals_embedded_receipt_verdict": true,
+    "raw_kernel_log_hash_matches": true,
+    "exact_target_guard_recorded": "example : _root_.OMA.R_oeis_a265733_R1.H1 := _root_.OMA.solution",
+    "source_bytes_and_staged_guard": "Source bytes reproduced independently. Staged temporary guard input bytes are attested by the prior review and not independently available here.",
+    "new_kernel_run": false,
+    "canonical_merge_asserted": false
+  }
+}

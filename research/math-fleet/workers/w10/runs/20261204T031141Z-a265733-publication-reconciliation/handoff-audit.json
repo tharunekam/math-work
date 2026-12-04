@@ -1,0 +1,59 @@
+{
+  "archive": {
+    "repo": "tharunekam/math-work",
+    "ref": "be089268bc42ea7721a1e0ad97f09f7ff6f5fa38",
+    "dir": "research/math-fleet/workers/w07/runs/20261203T0756Z-a265733-54d670a7-helper"
+  },
+  "target": "oeis-a265733.R1.H1",
+  "local_path": "proofs/oeis-a265733.R1.H1.lean",
+  "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+  "proof_git_blob": "0021c5f02293ab3615a4fb18fe1ff93492c21642",
+  "bytes": 111812,
+  "source_commit": "3a3698cb726eecb1be7568065892e525af306c56",
+  "author_and_committer": "Tharun, GitHub handle tharunekam",
+  "run_id": "w07-20261203-54d670a7-a265733-finish",
+  "source_credits": {
+    "oeis_entry": "Sudharsan Rajendiran",
+    "normalized_maximum_observation": "Altug Alkan, Dec 16 2015",
+    "digit_classification_and_image_cardinality": "Explicitly adapted from upstream PR 175412, reduction blob 98999fa5c80049f5c64c68126e25370ff4d65bf1."
+  },
+  "formal_H1": "∀ n : ℕ, 4 ≤ n → n < period → 4*n < bound n → a n ≤ 4*n",
+  "period": 720,
+  "a": "Count of n-digit primes having at least n−1 decimal digits equal to 1.",
+  "bound": "1 + (n / period) * surviving (n % period) period + surviving (n % period) (n % period), as defined by the registered reduction.",
+  "coverage": "Candidate in fact proves a n ≤ 4*n for every 4 ≤ n < 720, all 716 lengths. No claim for the unbounded H2 or the root.",
+  "canonical_prerequisite": {
+    "path": "reductions/oeis-a265733.R1.lean",
+    "blob": "98999fa5c80049f5c64c68126e25370ff4d65bf1",
+    "statement_blob": "b9c52701f2e2e3a2115724ef887cbef881409c39"
+  },
+  "checker_revision": "a863f1f4d19cd28d108a7c9d19934c556da2caff",
+  "checker_modified": false,
+  "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+  "lint_sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "finished_utc": "2026-12-03T09:05:27.807906+00:00",
+  "exit_code": 0,
+  "actual_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verdict_sha256": "976b49135ed68008de91aa90240628dc653fb1b0408da3456fae95c223dc554e",
+  "verdict": "accepted",
+  "independent_review": {
+    "verdict": "pass",
+    "proof_sha256": "9aac2ba772cb47a3283372f7db2d39926636d89ebd2c59e58c37a611beb3091b",
+    "reviewer_id": "codex-independent-a265733-receipt-audit-54d670a7",
+    "report_ref": "active-work/a265733/review/final-binding.json"
+  },
+  "verified_local": "All 16 archived Git blobs, candidate commit object, proof SHA256, raw verdict SHA256, receipt SHA256, prerequisite and statement SHA256 independently recomputed. No new kernel run.",
+  "handoff": {
+    "publisher_ready_marker_commit": "2b487aeb6bccb25ec019eb0964ce6eb8d756c094",
+    "release_commit": "3841c45ec0b4ff1badf6ad331af85403add1f0f6",
+    "source_snapshot": "5b55d3d85d908b64075905265a6c0549271ede23",
+    "scope": "Historically eligible existing authenticated publisher handoff. Current priority and canonical submission status require coordinator clearance; no external mutation performed."
+  }
+}
