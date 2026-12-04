@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T20:39:12Z",
+  "updated_at": "2026-12-04T20:42:23Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -1390,8 +1390,66 @@
           "ProfiniteDomain.PointBounds.exists_nat_threshold_sqrt_error",
           "ProfiniteDomain.PointBounds.exists_monic_hypersurface_relative_error_threshold"
         ]
+      },
+      "primitive-model-inputs": {
+        "status": "REQUESTED",
+        "sha256": "575eede15be4516c67f329d47c916a3654c467d7f5c7874662b981c3be341615",
+        "requested_helpers": [
+          "ProfiniteDomain.GenericLine.coordinatesInAdjoin_generate",
+          "ProfiniteDomain.GenericLine.primitive_polynomial_irreducible_over_coordinateField"
+        ]
+      },
+      "fraction-spreading": {
+        "status": "REQUESTED",
+        "sha256": "75d3c8e3c30df1f2a71e4fe4dd92d6ac898f9f897458c2b254d032a401cc9aa9",
+        "requested_helpers": [
+          "ProfiniteDomain.PointBounds.exists_away_isLocalization_of_fraction_embedding",
+          "ProfiniteDomain.PointBounds.exists_away_equiv_of_fraction_embedding",
+          "ProfiniteDomain.Spreading.awayToFraction",
+          "ProfiniteDomain.Spreading.awayToFraction_algebraMap",
+          "ProfiniteDomain.Spreading.awayToFraction_injective",
+          "ProfiniteDomain.Spreading.exists_away_lift_of_finiteType",
+          "ProfiniteDomain.Spreading.exists_away_lift_of_finiteType_injective"
+        ]
+      },
+      "constant-field-tensor-domain": {
+        "status": "REQUESTED",
+        "sha256": "0d782760cc69107d5857d93968812fb512dd1d1c129f5a219e59828c72218ee6",
+        "requested_helpers": [
+          "finite_separableClosure_kernel_aux_domain",
+          "finite_separableClosure_kernel",
+          "essFiniteType_separableClosure",
+          "part2",
+          "ProfiniteDomain.FiniteConstants.algebraicClosure_eq_separableClosure",
+          "ProfiniteDomain.FiniteConstants.moduleFinite_algebraicClosure",
+          "ProfiniteDomain.FiniteConstants.finite_algebraicClosure",
+          "ProfiniteDomain.FiniteConstants.algebraicClosure_card_eq_pow",
+          "ProfiniteDomain.FiniteConstants.separableClosure_over_constants_eq_bot",
+          "ProfiniteDomain.FiniteConstants.fractionRing_constants_finite",
+          "directedUnion_subdomain_isDomain",
+          "tensorSep_minpoly_irreducible",
+          "tensorSep_finite_isField",
+          "geomIrred_tensor_sep_isDomain",
+          "ProfiniteDomain.FiniteConstants.numberField_algebraicClosure",
+          "ProfiniteDomain.FiniteConstants.numberField_constants_of_finiteType_int",
+          "ProfiniteDomain.FiniteConstants.isDomain_tensor_algebraicClosure_over_constants",
+          "ProfiniteDomain.FiniteConstants.isDomain_tensor_algebraicClosure_of_injective_constants"
+        ]
+      },
+      "arithmetic-global-mass": {
+        "status": "REQUESTED",
+        "sha256": "03b0451f68fe0d7ce6881604934c7508f9701a42544e662b12d9908a7cd15422",
+        "requested_helpers": [
+          "ProfiniteDomain.ClosedPointFiberMass.actual_fiber_mass_error",
+          "ProfiniteDomain.PrimeIdealMass.primeIdeal_mass_order_one",
+          "ProfiniteDomain.ArithmeticGlobalMass.primeFiberMass_eq_fiber",
+          "ProfiniteDomain.ArithmeticGlobalMass.coefficient_fiber_summable",
+          "ProfiniteDomain.ArithmeticGlobalMass.sum_by_coefficient_primes",
+          "ProfiniteDomain.ArithmeticGlobalMass.prime_fiber_estimate",
+          "ProfiniteDomain.ArithmeticGlobalMass.actual_mass_order_one"
+        ]
       }
     }
   },
-  "next_action": "Complete the whole-polynomial generic-line bridge and quantitative hypersurface count; verify integer model spreading and assemble uniform arithmetic closed-point mass estimates."
+  "next_action": "Discharge uniform geometric estimates using the verified whole-polynomial count, finite constants and fraction-open spreading; join the actual arithmetic mass and finite-characteristic periodic counts to component/domain transfer."
 }
