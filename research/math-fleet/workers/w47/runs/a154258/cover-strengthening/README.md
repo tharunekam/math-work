@@ -1,5 +1,12 @@
 # An unrestricted-prime lower bound for modular obstructions to A154258
 
+The completed finite computation excludes **24 arbitrary odd primes on each input parity**. Consequently a covering modulus requires at least **25 distinct odd prime factors**. Its odd radical is at least 116431182179248680450031658440253681535, the product of the odd primes from 3 through 101. This is a bound on the modulus. The root theorem still quantifies over every input integer.
+
+| Input parity | Distinct shifts through $10^{13}$ | Explicit primes retained | Search nodes | Capacity prunes |
+|---|---:|---:|---:|---:|
+| Even | 830 | 231 | 12,336,450 | 11,667,733 |
+| Odd  | 840 | 230 | 10,623,393 | 10,031,895 |
+
 A modular cover must assign one residue to each odd prime so that it covers every admissible Fibonacci shift appropriate to the chosen input parity. The completed searches in `receipt.json` bound the number of distinct odd primes such a cover requires. Each parity was searched separately. The bound applies to odd primes of any size, with arbitrary residues selected independently. It concerns the prime factors of the modulus, so increasing a prime's exponent does not create an additional residue choice modulo that prime.
 
 ## Finite search and soundness
@@ -24,3 +31,5 @@ python3 receipt.py
 ```
 
 The Python validator bypasses difference factorization. It enumerates all odd primes through the shift width, constructs every relevant residue class and checks the relaxation by a direct fixed-order recursion, with no marginal-capacity pruning. It compares 54 instances including both feasible and infeasible cases. These files record a reproducible C++ finite search. They contain no new Lean claim about the root conjecture.
+
+Combining the count with the independent exclusion of primes up through 293 in ../lifting/contiguous-293.json raises the lower bound on the odd radical to **353904682465637078199601179615424556745**. Its minimizing factors are the first 24 odd primes, 3 through 97, together with 307. The unbounded-input progression criterion then gives the same lower bound on the step of any full arithmetic progression of counterexamples. See radical.py and radical.json.
