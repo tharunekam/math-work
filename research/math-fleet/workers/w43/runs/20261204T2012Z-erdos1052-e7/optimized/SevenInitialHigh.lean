@@ -46,7 +46,7 @@ theorem initial_cases {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
       obtain ⟨b,hb⟩ := hbig
       have hm3 : 2^m % 3 = 1 := by
         rw [hb, pow_mul, Nat.pow_mod (2^1048576) b 3]
-        rw [show (2:ℕ)^1048576 % 3 = 1 by rw [show (1048576:ℕ) = 2*524288 by decide, pow_mul, Nat.pow_mod (2^2) 256 3]; norm_num, one_pow]
+        rw [show (2:ℕ)^1048576 % 3 = 1 by rw [show (1048576:ℕ) = 2*524288 by decide, pow_mul, Nat.pow_mod (2^2) 524288 3]; norm_num, one_pow]
         decide
       obtain ⟨r,hr,hd,hr3⟩ := mod_three_factor (2^m+1) (by omega)
       have hr2 : r ≠ 2 := by

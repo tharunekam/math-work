@@ -32,6 +32,7 @@ theorem seed_not_three_bottom {P : Finset ℕ} {m r : ℕ}
     (honly : ∀ c : ℕ, c.Prime → c ≠ 2 → c ∣ r + 1 → c = 3) : False := by
   obtain ⟨i, j, heq⟩ := two_pow_mul_pow_of_odd_primes_eq
     (Nat.succ_ne_zero r) honly
+  change r + 1 = 2 ^ i * 3 ^ j at heq
   have hj : j ≤ 7 := by
     by_contra hlarge
     have h8 : 8 ≤ j := by clear * - hlarge; omega
@@ -226,7 +227,7 @@ theorem root_weight_envelope {P : Finset ℕ} {m N : ℕ} {X : List ℕ}
       simpa [threeMass, threeCapacity, hs] using hpow
     | false =>
       have hcase := SevenReservedTail.reserved_three_budget C hstate
-        (by simpa only [seedResidues] using hs) hBP hBX hthreeB
+        (by change X.any SevenHigh.seedResidues = false; exact hs) hBP hBX hthreeB
       have hsmall : B.card + 1 ≤ ledgerLeft X := by
         rcases hcase with hc | ⟨r, hrB, _, hrmod, _, _⟩
         · exact hc
@@ -352,7 +353,8 @@ theorem sharp_kill {m L V : ℕ} {P : Finset ℕ} {X : List ℕ} (C : (Ctx) P m)
     rw [div_pow, div_mul_div_comm]
     dsimp only [A, D, classNumerator, classDenominator]
     simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_add_one,
-      Nat.cast_sub (by clear * - hthree; omega : 1 ≤ 2 * threeCut xs O V), Nat.cast_one]
+      Nat.cast_sub (by clear * - hthree; omega : 1 ≤ 2 * threeCut xs O V),
+      Nat.cast_zero, zero_add, W]
   have hmass := (cut_mass) C state hL hV
   change ∏ p ∈ P.filter (fun p => p ∉ X), (1+1/(p:ℚ)) ≤
     (∏ c ∈ O.toFinset, pathWeight (anchorCut xs V c)) * threeMass X (threeCut xs O V) *

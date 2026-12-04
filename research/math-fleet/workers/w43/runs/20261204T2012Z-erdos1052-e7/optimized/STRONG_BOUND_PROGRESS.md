@@ -4,4 +4,4 @@
 
 `SevenModThreePotential.lean` separately compiles. Its stronger weight is2(q+1)/(2q−1) whenq is2mod3, because a prime successor cannot equal2q−1. Its independent full audit timed out; the integrated Strong theorem will perform the decisive recursive axiom audit. No passing audit is claimed for that timeout.
 
-`SevenHighStrong.lean` is an UNVERIFIED integration draft. It combines the modulo-three potential, a reserved large seed factor, and the proved Mersenne tail. In the absence of a known seed, the three-class factor isH(w)^(c−1)*H(max(w,2097153)); otherwise it isH(w)^c. The exact target remains incomplete.
+`SevenHighStrong.lean` has now passed its integrated soundness check; see HIGH_STRONG_VERIFICATION.md. It combines the modulo-three potential, a reserved large seed factor, and the proved Mersenne tail. In the absence of a known seed, the three-class factor is nowH(w)^(c−1), because the large seed cannot be a pure three-bottom; otherwise it isH(w)^c. The exact target remains incomplete.

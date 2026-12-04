@@ -1,0 +1,79 @@
+/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenHighStrong.lean:39:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  r.succ
+in the target expression
+  3 ^ j ∣ r + 1
+
+P : Finset ℕ
+m r : ℕ
+C : Ctx P m
+hrP : r ∈ P
+hmod : r % 2097152 = 1
+honly : ∀ (c : ℕ), Nat.Prime c → c ≠ 2 → c ∣ r + 1 → c = 3
+i j : ℕ
+heq : r.succ = 2 ^ i * 3 ^ j
+hlarge : ¬j ≤ 7
+h8 : 8 ≤ j
+⊢ 3 ^ j ∣ r + 1
+/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenHighStrong.lean:52:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  r.succ
+in the target expression
+  2 ∣ r + 1
+
+P : Finset ℕ
+m r : ℕ
+C : Ctx P m
+hrP : r ∈ P
+hmod : r % 2097152 = 1
+honly : ∀ (c : ℕ), Nat.Prime c → c ≠ 2 → c ∣ r + 1 → c = 3
+i j : ℕ
+heq : r.succ = 3 ^ j
+hj : j ≤ 7
+hrOdd : r % 2 = 1
+hsmall : ¬1 ≤ i
+hi0 : i = 0
+hd : 2 ∣ r + 1
+⊢ False
+/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenHighStrong.lean:229:12: error: Type mismatch: After simplification, term
+  hs
+ has type
+  @Eq Bool (X.any seedResidues) false
+but is expected to have type
+  @Eq Bool (X.any fun p => p % 3 == 2 && p % 2097152 == 1) false
+/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenHighStrong.lean:344:57: error: unsolved goals
+m L V : ℕ
+P : Finset ℕ
+X : List ℕ
+C : Ctx P m
+state : St P X [3] L
+xs : List ℕ := possibleRoots X L V
+O : List ℕ := opens X
+W : List ℕ := List.map (anchorCut xs V) O
+A : ℕ := classNumerator X xs O V
+D : ℕ := classDenominator X xs O V
+t : ℕ := twoCut xs O V
+hnum : (2 ^ 256 + 1) * 2188 * succProd X * A * (3 * (t + 1)) < 2 * 2 ^ 256 * 2187 * X.prod * D * (3 * t - 5)
+hL : 5 ≤ L
+hV : L ≤ V
+hps : ∀ p ∈ xs, 5 ≤ p
+hcut : ∀ (f : ℕ → Bool), 5 ≤ firstAt V f xs
+ht : 5 ≤ t
+hW : ∀ w ∈ W, 2 ≤ w
+hWden : 0 < precProd W
+hthree : 5 ≤ threeCut xs O V
+hthreeDen : 0 < 2 * threeCut xs O V - 1
+hWD : 0 < D
+hO : O.Nodup
+hanchor : ∏ c ∈ O.toFinset, pathWeight (anchorCut xs V c) = ↑(succProd W) / ↑(precProd W)
+⊢ ↑(succProd W) * (2 * (↑(threeCut xs O V) + 1)) ^ threeCapacity X /
+      (↑(precProd W) * (2 * ↑(threeCut xs O V) - 1) ^ threeCapacity X) =
+    ↑(succProd (List.map (anchorCut xs V) O)) * (2 * (↑(threeCut xs O V) + 1)) ^ threeCapacity X /
+      (↑(precProd (List.map (anchorCut xs V) O)) * (2 * ↑(threeCut xs O V) - (↑0 + 1)) ^ threeCapacity X)
+/workspace/scratch/0cb2449a39b6/math-work/research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/optimized/SevenHighStrong.lean:355:75: error: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_add_one,
+    Nat.cast_sub (by clear * - hthree; omega : 1 ≤ 2 * threeCut xs O V)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'SevenHighStrong.sharpSound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
