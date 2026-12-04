@@ -12,7 +12,7 @@ The physical partition has four 16×16 corners, four half-cross segments and one
 
 The independent replay now confirms eight cap/seam certificates only. Missing terminal obligations include all required lower extensions of 402 five-hole cap signatures, all 43 minimum-cap-six orbits, sixteen q2552 corner signatures, and q3443. Earlier diagnostic UNSAT results are not credited as complete terminal certificates. See the exact audit report and receipt. Saved cap and seam certificates alone are not a whole-board disproof. The earlier Lean handoff concerns side 35 and cannot be relabeled as a checked side-33 bridge.
 
-`formal/DisproofBridge.lean` preserves the exact registered definitions and states the elementary implication from `a 33 ≤ 214` to the negation of the registered universal formula. It is conditional and not yet compiled. There is no completed root proof or official checker acceptance.
+`formal/DisproofBridge.lean` preserves the exact registered definitions and states the elementary implication from `a 33 ≤ 214` to the negation of the registered universal formula. Its three conditional helper theorems compiled with Lean 4.33.1, strict warnings and only the standard allowed axioms in run 47404202990; the exact artifact and raw command receipts are preserved under verification/lean-bridge-47404202990. There is no completed root proof or official checker acceptance.
 
 ## Verification and delivery
 
