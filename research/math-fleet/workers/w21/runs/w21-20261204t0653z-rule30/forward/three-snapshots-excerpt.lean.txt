@@ -1,0 +1,33 @@
+/-- At ages w+a, w+b, w+c, once c≥2b and the observed block reaches 2(c−a)
+sites east from −w, all three windows cannot agree. -/
+theorem three_snapshots (w a b c : Nat) (ab : a<b) (bc : b<c) (late : 2*b≤c)
+    (room : 2*(c-a)≤w+1) (e1 : Agree (w+1) (east (-(w:Int)) (w+a)) (east (-(w:Int)) (w+b)))
+    (e2 : Agree (w+1) (east (-(w:Int)) (w+a)) (east (-(w:Int)) (w+c))) : False := by
+  let i := -(w:Int)
+  let t := w+a
+  let u := b-a
+  let v := c-b
+  have cu : t+u=w+b := by dsimp [t,u];omega
+  have cv : t+u+v=w+c := by dsimp [t,u,v];omega
+  have lim : 2*(u+v)≤w+1 := by dsimp [u,v];omega
+  have once : Agree (w+1) (east i t) (east i (t+u)) := by rwa [cu]
+  have eq := shared_inputs i t u v (mono once lim) (by rw [cv];exact mono e2 lim)
+  have matchFuture (s : Nat) (hs : s≤b) : Agree 2 (east i (t+s)) (east i (t+u+s)) := by
+    have short := congrArg (List.take s) eq
+    rw [input_take i t v s (by dsimp [v];omega),input_take i (t+u) v s (by dsimp [v];omega)] at short
+    rw [←driven,←driven i (t+u),←short]
+    apply drive_agree
+    apply mono once
+    unfold incoming
+    rw [seg_len]
+    dsimp [u,v] at lim
+    omega
+  apply window_jen_col (t₁:=t) (t₂:=t+u) (i:=i) b (by dsimp [u];omega) (by dsimp [t,i,u];omega)
+  · intro s hs
+    simpa [east] using matchFuture s hs 0 (by omega)
+  · intro s hs
+    have a0 : cell (t+s) i=cell (t+u+s) i := by simpa [east] using matchFuture s (by omega) 0 (by omega)
+    have a1 : cell (t+s) (i+1)=cell (t+u+s) (i+1) := by simpa [east] using matchFuture s (by omega) 1 (by omega)
+    simp [orCol,a0,a1]
+
+
