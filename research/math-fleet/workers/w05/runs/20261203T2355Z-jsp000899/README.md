@@ -56,3 +56,5 @@ Second checkpoint: ADVANCES.md records the reviewed infinite families, expanded 
 Third checkpoint: GEOMETRIC-CHECKPOINT.md records the centrally symmetric sixteen-point proof, complete hexagon and pentagon family searches, independent reproductions, and the balanced Eisenstein reduction. The original target remains open.
 
 Fourth checkpoint: LATER-CHECKPOINT.md records all-scale Eisenstein bounds through23, the unrestricted H8-containing twelve-distance theorem, completed independent search reviews, and the second checked polynomial Lean helper. JSP-000899 is still unresolved.
+
+Fifth checkpoint: EXACT-CASE-CHECKPOINT.md records independently replayed Eisenstein-field bounds through25 and the sharp all-real regular-pentagon seven-distance theorem. The original JSP-000899 target remains unresolved.

@@ -1,0 +1,72 @@
+{
+  "cwd": "research/theory",
+  "commands": [
+    "python classify_k5_three.py",
+    "python all_five_color_eight.py",
+    "python hexagon_five_budget_five.py",
+    "python screen_five_four.py",
+    "python extend_finite_five_four.py",
+    "python five_four_local_screen.py",
+    "g++ -std=c++20 -O3 extend_eight_words.cpp -o /tmp/e9-cf-k8-ext",
+    "g++ -std=c++20 -O3 canonical_eight_words.cpp -o /tmp/e9-cf-k8-can",
+    "g++ -std=c++20 -O3 eight_word_gram.cpp -o /tmp/e9-cf-k8-gram",
+    "/tmp/e9-cf-k8-ext extend_eight_word_roots.txt 8 -1 /tmp/e9-cf-k8words > /tmp/e9-cf-k8extstats",
+    "/tmp/e9-cf-k8-can /tmp/e9-cf-k8words /tmp/e9-cf-k8canonical",
+    "/tmp/e9-cf-k8-gram /tmp/e9-cf-k8canonical /tmp/e9-cf-k8gram",
+    "python eight_gram_exact.py /tmp/e9-cf-k8gram > /tmp/e9-cf-k8exact",
+    "python eight_gram_finalize.py /tmp/e9-cf-k8gram /tmp/e9-cf-k8exact > /tmp/e9-cf-k8final"
+  ],
+  "source_sha256": {
+    "classify_k5_three.py": "d72479a003c16905b635532a143ae00e2bb818a3e2af4f5dad3058e6b24cc6cc",
+    "two_eisenstein_blocks.py": "ec442ffa84fe80bb91236b2ee3b57fe459aa9839660e2eafc30415a4d8c0277e",
+    "hexagon_five_extensions.py": "c88f3f55c558bb00d45a381e38b4154a96b193853c141827e832a3cbd724c9dc",
+    "hexagon_five_budget_five.py": "047df74ad0c12bf4117a2b494ff9936aec9efa326a833a06944358ce2b4d315b",
+    "all_five_color_eight.py": "6b03b225ec49d9c1210dba3da1bc65ff74507109d660dba5e565306a061cdaf5",
+    "screen_five_four.py": "0a726c3073740d4bb1fa01f756c70e17078fc4080bfe613dc234414c03261c63",
+    "extend_finite_five_four.py": "49ff22a214d5c5888a8b08c240cbd6643bd5c732f7c994496321aff2d6347d7b",
+    "five_four_local_screen.py": "25fd617526a2f9032df925a187db8908df8774fa6dec125e479defcba48e7247",
+    "extend_eight_word_roots.txt": "dd3cd52b18ccbb4b59bdf079e710ad06271183d1aa5f30867d3fc686d45adadf",
+    "extend_eight_words.cpp": "dc6f67deabe9de9d57980c3e51982c3ac8763b19bd3a600f790f69df387f590e",
+    "canonical_eight_words.cpp": "da45418a608bf0c5b760bc30a3c1e56200745151e371e2fa44e4b2c361051f9d",
+    "eight_word_gram.cpp": "00b15ff952d19f9f992dce3c39cf3642240d3734ccd7a129aaf07238f53f06c0",
+    "eight_gram_exact.py": "42884efed5e2eba32b21f0b0351764565500b9c61ce6ad809702eb46917366c8",
+    "eight_gram_finalize.py": "a118d7aec90f70f58d95cec570d62cc25d3fe6af9578bdc8c744872589f4695a"
+  },
+  "independently_replayed_result_sha256": {
+    "classify_k5_three.json": "6d621680b71805f80ac2f0c0322178978e5535b1518a3915aed6b6f0e5d226e7",
+    "all_five_color_eight.json": "23f9fcf6430143cb2e39f7d3524e973c8d28081d16f9e10dbb8f7b071b17621c",
+    "hexagon_five_budget_five.json": "aaeda214546bff9d7701ed5116fb7600b473be15c2295214645de235d366b0a0",
+    "screen_five_four.jsonl": "3e6bb99d813aa9ce19dc612601567869c9abf923d4c0f363635810f13c310f29",
+    "extend_finite_five_four.jsonl": "92e9db02c2c8fc0e7e6661ad71e24987b09f3d923925a32739ba01f11d8407dc",
+    "five_four_local_screen.jsonl": "f96e1e14d1c8d198b16ea60a66fdb2b95a9714b8215fe4621857f4f5df2a2163",
+    "extend_eight_words_stats.txt": "e8f07a3796baf82555aeae68f8054130ba3e1be6372deab1e8a98e149a12c8bc",
+    "canonical_eight_words.txt": "a16ec5fc0092ccbb79ae292cd32f614fc4c1d354b81fc6a7dad067347a11157e",
+    "eight_gram_pivots.txt": "b99429c6684bbf7f02d68db4117277264879f170f4adbcdf83ed3d696ff3efe8",
+    "eight_gram_exact.jsonl": "40e5fe22a4664b1ef97447b5475938bc57dc4d5a8593d4b842d7c218f818a489",
+    "eight_gram_result.json": "90bbdad900316f3088902f8ead93de037d93466e554757c3414a5f1a208455aa"
+  },
+  "raw_word_count": 449994,
+  "raw_words_sha256": "b48ce59f8d3c550adf64af805bf8ddefeec76d3a861bd4cec3fcb652255a76d0",
+  "root_partition_independent_enumeration": {
+    "unfiltered": 23,
+    "all_raw_partitions": 243,
+    "label_mixing_rejected_word_id": [
+      311
+    ],
+    "surviving_root_count": 22
+  },
+  "exact_final": {
+    "canonical_words": 6806,
+    "exclusions": {
+      "explicit_product_in_Q_rowspan": 159,
+      "rational_fifth_label_impossible": 1,
+      "spanned_by_binary_evaluations": 6646
+    },
+    "last_exception": [
+      {
+        "excluded_fifth_label_polynomial": "(d-1)^2*(16*d^2-12*d+1)",
+        "word": "1023413204331143243442012214"
+      }
+    ]
+  }
+}
