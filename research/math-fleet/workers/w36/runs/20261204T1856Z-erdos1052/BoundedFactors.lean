@@ -1,4 +1,5 @@
 import Mathlib.Data.Rat.BigOperators
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
@@ -38,8 +39,121 @@ theorem prod_nat_lt_prod_succ {s : Finset ℕ} (hs : s.Nonempty)
     ∏ q ∈ s, q < ∏ q ∈ s, (q + 1) := by
   exact Finset.prod_lt_prod_of_nonempty hpos (fun q _ => Nat.lt_succ_self q) hs
 
+/-- A rational product with a fixed nontrivial ratio has a small denominator. -/
+theorem exists_small_factor {A B k : ℕ} {s : Finset ℕ}
+    (hAB : A < B) (hcard : s.card ≤ k)
+    (heq : A * (∏ q ∈ s, (q + 1)) = B * (∏ q ∈ s, q)) :
+    ∃ q ∈ s, q < B * k := by
+  have hB : (0 : ℚ) < B := by exact_mod_cast (lt_of_le_of_lt (Nat.zero_le A) hAB)
+  have hD : (0 : ℚ) < (B : ℚ) * k + 1 := by positivity
+  have heqQ : (A : ℚ) * (∏ q ∈ s, ((q : ℚ) + 1)) =
+      B * (∏ q ∈ s, (q : ℚ)) := by
+    simpa only [Nat.cast_mul, Nat.cast_prod, Nat.cast_add, Nat.cast_one] using
+      congrArg (fun n : ℕ => (n : ℚ)) heq
+  have hprod : (∏ q ∈ s, (q : ℚ) / (q + 1)) = (A : ℚ) / B := by
+    rw [Finset.prod_div_distrib]
+    apply (div_eq_div_iff (ne_of_gt (Finset.prod_pos (fun q _ => by positivity)))
+      (ne_of_gt hB)).2
+    nlinarith [heqQ]
+  have hunion := one_sub_sum_le_prod s (fun q : ℕ => (q : ℚ) / (q + 1))
+    (fun q _ => by positivity)
+    (fun q _ => (div_le_one (by positivity)).2 (by linarith))
+  rw [hprod] at hunion
+  by_contra hnone
+  push Not at hnone
+  have hterm (q : ℕ) (hq : q ∈ s) :
+      (1 : ℚ) - q / (q + 1) ≤ 1 / ((B : ℚ) * k + 1) := by
+    have hq : (B : ℚ) * k ≤ q := by exact_mod_cast hnone q hq
+    have hidentity : (1 : ℚ) - q / (q + 1) = 1 / (q + 1) := by
+      field_simp; ring
+    rw [hidentity]
+    exact one_div_le_one_div_of_le hD (by linarith)
+  have hsum : (∑ q ∈ s, ((1 : ℚ) - q / (q + 1))) ≤
+      (k : ℚ) / ((B : ℚ) * k + 1) := by
+    calc
+      _ ≤ ∑ _q ∈ s, (1 : ℚ) / ((B : ℚ) * k + 1) := Finset.sum_le_sum hterm
+      _ = (s.card : ℚ) * (1 / ((B : ℚ) * k + 1)) := by simp
+      _ ≤ (k : ℚ) / ((B : ℚ) * k + 1) := by
+        have hc : (s.card : ℚ) ≤ k := by exact_mod_cast hcard
+        simpa [div_eq_mul_inv] using
+          mul_le_mul_of_nonneg_right hc (by positivity : 0 ≤ (1 : ℚ) / ((B : ℚ) * k + 1))
+  have hstrict : (k : ℚ) / ((B : ℚ) * k + 1) < 1 / B := by
+    apply (div_lt_div_iff₀ hD hB).2
+    nlinarith
+  have hgap : (A : ℚ) / B ≤ 1 - 1 / B := by
+    apply (div_le_iff₀ hB).2
+    rw [sub_mul, one_mul, div_mul_cancel₀ _ (ne_of_gt hB)]
+    have hab1 : A + 1 ≤ B := hAB
+    have habQ : (A : ℚ) + 1 ≤ B := by exact_mod_cast hab1
+    linarith
+  linarith
+
 #print axioms one_sub_sum_le_prod
 #print axioms prod_nat_lt_prod_succ
+#print axioms exists_small_factor
+
+/-- If the numerator is at least the denominator, every positive-factor solution is empty. -/
+theorem eq_empty_of_product_eq_of_le {A B : ℕ} {s : Finset ℕ}
+    (hA : 0 < A) (hBA : B ≤ A) (hpos : ∀ q ∈ s, 0 < q)
+    (heq : A * (∏ q ∈ s, (q + 1)) = B * (∏ q ∈ s, q)) : s = ∅ := by
+  by_contra hs
+  have hp := prod_nat_lt_prod_succ (Finset.nonempty_iff_ne_empty.mpr hs) hpos
+  have hlt := Nat.mul_lt_mul_of_pos_left hp hA
+  have hle := Nat.mul_le_mul_right (∏ q ∈ s, q) hBA
+  nlinarith
+
+/-- Finite sets of positive factors representing a fixed rational product, with a size bound. -/
+def ProductSolutions (A B k : ℕ) : Set (Finset ℕ) :=
+  {s | s.card ≤ k ∧ (∀ q ∈ s, 0 < q) ∧
+    A * (∏ q ∈ s, (q + 1)) = B * (∏ q ∈ s, q)}
+
+/-- A fixed rational product admits only finitely many positive-factor sets of bounded size. -/
+theorem finite_product_solutions : ∀ k A B : ℕ, 0 < A → (ProductSolutions A B k).Finite := by
+  classical
+  intro k
+  induction k with
+  | zero =>
+      intro A B hA
+      refine (Set.finite_singleton (∅ : Finset ℕ)).subset ?_
+      intro s hs
+      have hc : s.card = 0 := Nat.eq_zero_of_le_zero hs.1
+      simpa only [Set.mem_singleton_iff] using Finset.card_eq_zero.mp hc
+  | succ k ih =>
+      intro A B hA
+      by_cases hAB : A < B
+      · have hfinite :
+            (⋃ q ∈ Set.Iio (B * (k + 1)),
+              (fun t : Finset ℕ => insert q t) ''
+                ProductSolutions (A * (q + 1)) (B * q) k).Finite := by
+          apply (Set.finite_Iio (B * (k + 1))).biUnion
+          intro q hq
+          exact (ih (A * (q + 1)) (B * q) (by positivity)).image _
+        refine hfinite.subset ?_
+        intro s hs
+        obtain ⟨q, hq, hsmall⟩ := exists_small_factor hAB hs.1 hs.2.2
+        apply Set.mem_iUnion_of_mem q
+        apply Set.mem_iUnion_of_mem hsmall
+        refine ⟨s.erase q, ?_, Finset.insert_erase hq⟩
+        refine ⟨?_, ?_, ?_⟩
+        · exact Nat.le_of_lt_succ ((Finset.card_erase_lt_of_mem hq).trans_le hs.1)
+        · exact fun r hr => hs.2.1 r (Finset.mem_of_mem_erase hr)
+        · have heq := hs.2.2
+          rw [← Finset.insert_erase hq] at heq
+          simp only [Finset.prod_insert (Finset.notMem_erase q s)] at heq
+          simpa only [Nat.mul_assoc] using heq
+      · refine (Set.finite_singleton (∅ : Finset ℕ)).subset ?_
+        intro s hs
+        exact eq_empty_of_product_eq_of_le hA (Nat.le_of_not_gt hAB) hs.2.1 hs.2.2
+
+#print axioms eq_empty_of_product_eq_of_le
+#print axioms finite_product_solutions
+
+/-- The products themselves form a finite set under the same cardinality restriction. -/
+theorem finite_solution_products (k A B : ℕ) (hA : 0 < A) :
+    ((fun s : Finset ℕ => ∏ q ∈ s, q) '' ProductSolutions A B k).Finite :=
+  (finite_product_solutions k A B hA).image _
+
+#print axioms finite_solution_products
 
 end MathFleet.W36
 
