@@ -208,6 +208,23 @@ shows that A_k is the maximum canonical-path survival over invariant
 square-free laws. The law attaining A_k may depend on k; no single
 simultaneous maximizing law is asserted.
 
+There is a further qualification, proved in
+`INVARIANT_LAW_STRUCTURE_AND_LIMITS.md`: for each invariant law its
+canonical probabilities b_k are the moments of one probability measure
+on [-1,1]. The even-root sequence b_(2j)^(1/(2j)) is therefore
+nondecreasing by Lp norm monotonicity. Taking maxima over laws preserves
+this comparison, so A_(2j)^(1/(2j)) is also nondecreasing. In particular
+
+    inf_{even k>=2} A_k^(1/k)=sqrt(A_2).
+
+Thus sufficient condition (7) is exactly the second-moment target
+A_2<=1/4. Since A_2 maximizes E[Theta(0)^2], where Theta is the limiting
+root degree divided by dimension, that target imposes more than merely
+the first-moment density bound. An all-law asymptotic average-path
+half-rate theorem would also force A_2<=1/4 and all of the higher even
+moment bounds. No equivalence between those stronger conclusions and
+the original density conjecture is established here.
+
 What remains missing is an upper bound of exponential base1/2 for the
 relevant averaged survival probabilities. Consistency and invariance
 alone have not been shown here to provide it. A proof for these laws could

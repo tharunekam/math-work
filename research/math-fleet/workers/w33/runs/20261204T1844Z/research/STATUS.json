@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T20:39:41.239868+00:00",
+  "recorded_at_utc": "2026-12-04T20:51:45.434721+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -121,6 +121,21 @@
       "kind": "minimum_energy_oddness_incompatibility",
       "result": "At132edges in Q6, minimum squared-degree energy is1096, whereas every odd-face graph has energy1104; no energy minimizer at that edge count is odd-face.",
       "verification": "Published witness copied at immutable commit and independently checked for all2016common-neighbor pairs and all240faces. Integer degree inequality proves the fixed-count energy minimum. Global ex(Q6,C4)=132 is a separately attributed published result, not certified here."
+    },
+    {
+      "kind": "average_even_face_density_verified",
+      "result": "The exact inequality (4e−nN)²≤N[nN+2Σ_v E_v] and the upper bound e≤(n+√(n+2E))2^n/4 from an average face budget are Lean verified.",
+      "verification": "Run47420971372 passed the entire EvenFaceAverage.lean file,40requested allowed-axiom audits and29artifact checksums. No arbitrary-C4-free bound on the average face budget is proved."
+    },
+    {
+      "kind": "odd_edit_and_operator_normalization_obstruction",
+      "result": "Explicit density-half and slightly-above-half C4-free families with D=0 remain a positive edge fraction from every odd-face graph. The filled-direction family satisfies both star conditions but has signed operator norm√((n−1)²+1).",
+      "verification": "Ordinary family/link/gauge proofs independently reviewed; standard-library checker passed dimensions2through8 and87376star choices. It does not refute a fixed-positive-density-gap/global-extremizer normalization or a subquadratic signed-defect bound."
+    },
+    {
+      "kind": "global_law_moment_compatibility",
+      "result": "All path survival probabilities of an invariant law are moments of one measure on[−1,1]. The even maximum-moment roots are nondecreasing, so inf_even A_k^(1/k)=√A_2. Ergodic C4-free laws are dense in the full invariant-law simplex by a phase-gating argument.",
+      "verification": "Ordinary finite spectral compactness and explicit weak-mixing phase arguments reviewed, with standard ergodic-decomposition inputs identified. No transfer to exact maximizing laws or half-density proof is claimed."
     }
   ],
   "verifier": {
@@ -128,7 +143,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run10 found2elaboration errors; packet11 fixes both and appends average-even-face density bounds. Previously verified odd-face theorem remains accepted. Root remains1sorry.",
+    "status": "Run11 fully passed the weighted, uniform and average even-face bounds with40allowed audits. Packet12 restricts the operator interface to actual vector supports. Root remains1sorry.",
     "official_checked": false,
     "attempts": [
       {
@@ -270,6 +285,19 @@
         "receipt_path": "receipts/run-47419478560",
         "official_checked": false,
         "failure_scope": "Two elaboration errors: dependent conditional rewrite and additive inequality orientation. No declarations in the failed file are accepted by the audit policy."
+      },
+      {
+        "run_id": 47420971372,
+        "commit": "7bcd188c06621552c0d106318c85883635bf6cb5",
+        "status": "exploratory_compile_passed",
+        "compile_exit_codes": [
+          0
+        ],
+        "allowed_axiom_audits": 40,
+        "artifact_id": 15889570334,
+        "artifact_zip_sha256": "610f77e71ddeea71f497c0edde2a2dfd50d36195493d9935fc04a5e0345d5f4e",
+        "receipt_path": "receipts/run-47420971372",
+        "official_checked": false
       }
     ],
     "active_run": null
@@ -279,5 +307,6 @@
     "operations_lease_last_write": "43e62fa8f3320fddf618e5fc2913e3d0705ace40",
     "site_exact_registration": true,
     "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active."
-  }
+  },
+  "prior_fleet_audit": "research/prior-fleet-audit-20261204T2050Z.json"
 }

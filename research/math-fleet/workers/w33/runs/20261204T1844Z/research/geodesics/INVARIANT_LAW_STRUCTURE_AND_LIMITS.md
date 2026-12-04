@@ -21,8 +21,10 @@ Austin's 2008 paper [1] studies this same acting group on vertex-indexed
 random colorings. It proves that their invariant-measure simplex has dense
 extreme points, and explains why the usual representation templates for
 set-indexed exchangeability do not apply directly. This statement is about
-the vertex-coloring ambient space: it is not being asserted here for the
-different space of square-free edge configurations.
+the vertex-coloring ambient space and does not by itself establish the
+corresponding fact for square-free edge configurations. A separate
+constraint-preserving construction at the end of this note establishes
+the dense-ergodic property for our edge-law space.
 
 Candela, Gonzalez-Sanchez, and Szegedy [2] give a representation under the
 stronger symmetry of all affine automorphisms of the vector space over F2.
@@ -136,6 +138,51 @@ This example has density p^2/2 below one half. It does not disprove a
 possible additional regularization theorem specific to density maximizers.
 Such a theorem would require an argument beyond full-group ergodicity.
 
+## Arbitrary graphon degree correlations occur in the same construction
+
+The vertex-mark example has a broader version. Let W:[0,1]^2->[0,1] be
+any symmetric measurable function. Assign iid uniform vertex labels U_x
+and iid uniform edge coins Z_xy, independently of the fair vertex gauges.
+Retain xy when its gauged fully frustrated sign is positive and
+Z_xy<=W(U_x,U_y). This is again an invariant, translation-mixing,
+square-free law. The preceding proofs apply because disjoint endpoint
+sets, together with their edge coins, use independent random variables.
+
+Put d_W(u)=integral W(u,v)dv. Conditional on the label and gauge at the
+root, its edge indicators are independent with mean d_W(U_0)/2. Thus
+
+    Theta(0)=d_W(U_0)/2,
+    rho=(1/2) integral W(u,v)du dv.                        (4)
+
+For any fixed finite forest, the products eta_x eta_y on its edges are
+independent fair signs: choose the gauge at one vertex in each component,
+then the edge products determine all the other gauges bijectively.
+Multiplication by fixed sigma signs preserves this property.
+Consequently, if b_k is the probability that the canonical retained
+k-step geodesic survives, then
+
+    b_k=2^(-k) integral product_{j=0}^{k-1} W(u_j,u_(j+1))
+                                      du_0...du_k
+       =2^(-k) <1,T_W^k 1>,                              (5)
+
+where T_W is the usual integral operator with kernel W. This formula
+exhibits general graphon path correlations inside translation-ergodic
+square-free cube laws. The density of this family is at most one half;
+it is not a counterexample to the conjecture.
+
+For a concrete warning about degree correlations, partition [0,1] into
+parts of measures p and q=1-p, and let W be one on cross pairs and zero
+within each part. If p!=q and both are positive, then
+
+    b_3=p^2 q^2/4,
+    E[Theta^3]=pq(p^2+q^2)/8,
+    b_3-E[Theta^3]=-pq(p-q)^2/8<0.                         (6)
+
+Thus even in this invariant, mixing, square-free setting it is invalid
+to assume b_3>=E[Theta^3], automatic degree assortativity, or a deterministic
+root degree. An argument using such properties must establish extra
+hypotheses for the extremizers under study.
+
 ## Elementary root-star moment identities that are valid
 
 For any coordinate-permutation-invariant edge law, let X_i again denote
@@ -149,19 +196,19 @@ Direct counting of equal and unequal indices gives, for n>=m>=1,
 
     E[Theta_n^2]=q+(rho-q)/n,
     E[Theta_n Theta_m]=q+(rho-q)/n,
-    E[(Theta_n-Theta_m)^2]=(rho-q)(1/m-1/n).               (4)
+    E[(Theta_n-Theta_m)^2]=(rho-q)(1/m-1/n).                (7)
 
 The sequence is Cauchy in L2. Its limit Theta can be chosen in [0,1],
 and
 
-    E[Theta]=rho,      E[Theta^2]=q.                       (5)
+    E[Theta]=rho,      E[Theta^2]=q.                        (8)
 
 For every fixed positive integer k, expand Theta_n^k by sampling indices
 with replacement. The fraction with a repeated index is at most
 binom(k,2)/n. Exchangeability makes every distinct-index product have the
 same expectation, so
 
-    E[Theta^k]=P(X_1=...=X_k=1).                           (6)
+    E[Theta^k]=P(X_1=...=X_k=1).                           (9)
 
 Passing to the limit is justified by boundedness and L2 convergence: on
 [0,1], the map t -> t^k is k-Lipschitz. These identities need no general
@@ -174,15 +221,154 @@ edge from 0 to {i}, translation by {i} fixes this edge and swaps its
 endpoints. Therefore, for every bounded measurable function f,
 
     E[E_i f(Theta(0),Theta({i}))]
-      =E[E_i f(Theta({i}),Theta(0))].                       (7)
+      =E[E_i f(Theta({i}),Theta(0))].                      (10)
 
 The empirical definitions commute with this translation in L2; deleting
 or reordering finitely many directions does not change the limit. Equation
-(7) is a valid reversibility constraint across a retained edge. It does
+(10) is a valid reversibility constraint across a retained edge. It does
 not imply that the two endpoint degree parameters are independent or
 equal. The moment and reversibility identities are potential inputs for
 further global inequalities, not an existing proof of the desired density
 bound.
+
+## A spectral moment constraint for every invariant law
+
+There is also a genuine compatibility condition for the entire canonical
+path-survival sequence b_0=1,b_1,b_2,... . For every invariant cube edge
+law, even without square-freeness, there exists a probability measure nu
+on [-1,1] such that
+
+    b_k=integral lambda^k dnu(lambda) for every k>=0.       (11)
+
+To prove this, restrict a sampled graph to Q_n. Let B_n be its symmetric
+adjacency matrix divided by n and let u_n be the constant unit vector.
+Since every degree is at most n, ||B_n||<=1. The finite spectral theorem
+gives a probability measure nu_n supported on [-1,1] whose kth moment is
+E[<u_n,B_n^k u_n>], after averaging over the random graph.
+
+Translation invariance makes the expected average rooted walk count equal
+to the expected walk count from the origin. Among all n^k coordinate
+words, exactly (n)_k use distinct directions, and each such word has
+retention probability b_k by coordinate-permutation invariance. Every
+other word contributes a number between zero and one. Hence, for n>=k,
+
+    abs(integral lambda^k dnu_n-b_k)
+       <=1-(n)_k/n^k<=binom(k,2)/n.                       (12)
+
+Compactness of probability measures on [-1,1] supplies a convergent
+subsequence, and (12) proves (11). Moments determine the limit uniquely
+because polynomials are dense in continuous functions on this compact
+interval; alternatively existence alone is enough for the inequalities
+below.
+
+In particular, for every finite real vector (c_0,...,c_m),
+
+    sum_{i,j} c_i c_j b_(i+j)>=0,
+    sum_{i,j} c_i c_j [b_(i+j)-b_(i+j+2)]>=0.              (13)
+
+These follow by integrating respectively a polynomial square and
+(1-lambda^2) times that square. They are valid global restrictions on
+the path sequence that arbitrary independent local extremizers need not
+satisfy. The representing measure may have negative support; positivity
+of the edge adjacency entries does not justify restricting nu to [0,1].
+The bipartite graphon construction above, when p!=q, already supplies
+negative spectral support with nonzero weight.
+
+Finally b_(k+1)<=b_k because surviving the longer canonical path implies
+surviving its prefix. Together with (11), this implies that all kth-root
+survival rates have the same limit, equal to the largest absolute value
+in the support of nu: the even subsequence converges to that number by
+the elementary Lp norm limit, and the odd subsequence is squeezed between
+its adjacent even terms. This identifies an exact limiting parameter;
+there is no proof here that its value is at most one half for arbitrary
+square-free invariant laws.
+
+## Ergodic square-free laws are dense: a constraint-preserving construction
+
+This section adapts the phase-and-joining mechanism in Austin [1,
+Section 4], with a new restriction on selected edges that preserves
+square-freeness. It is structural context, not a half-density bound.
+
+Let G be the countable group of finite coordinate permutations and finite
+translations, and let K be its invariant probability laws on square-free
+infinite cube edge configurations. The configuration space is compact
+metrizable: the forbidden-square condition is an intersection of closed
+cylinder conditions. The standard measure-theoretic inputs used here are:
+
+* An invariant probability law on a standard Borel G-space has an ergodic
+  decomposition, and its extreme invariant laws are precisely the ergodic
+  ones.
+* A probability-preserving G-action is weakly mixing when its diagonal
+  twofold product is ergodic; equivalently, its independent product with
+  every ergodic G-action is ergodic.
+* An equivariant measurable factor of an ergodic action is ergodic.
+
+These are used explicitly, rather than assuming that an arbitrary product
+of ergodic laws is ergodic.
+
+### The weakly mixing phase law
+
+Choose 0<epsilon<1, a fair bit eta, and independent Bernoulli(epsilon)
+bits Z_i. At vertex x put
+
+    P_x=eta+sum_{i in x} Z_i mod 2.
+
+Coordinate permutations permute the iid increments. Translation by A
+replaces eta by eta+sum_{i in A}Z_i, which remains conditionally uniform.
+Thus the phase law is G-invariant. This is the phase construction used
+in [1, Lemma 4.1]. For completeness, weak mixing can be checked directly:
+in the twofold product eta is uniform in F2^2, and the iid increment
+vectors have full support on F2^2. An event invariant under coordinate
+permutations depends only on eta, by the iid zero-one law applied at
+each fixed eta. Translation invariance then forces its indicator to be
+unchanged by every possible increment in F2^2, so the event is trivial.
+The diagonal product is therefore ergodic. Only weak mixing in this
+standard countable-group sense is needed here.
+
+### Midpoints can be approximated within the square-free class
+
+Let mu_0 and mu_1 be ergodic members of K. Take an ergodic component
+lambda of their independent joining. Its marginals remain mu_0 and mu_1:
+the marginal decompositions average to these extreme invariant laws, so
+almost every component has the original marginals. Take the independent
+product of lambda with the weakly mixing phase process. This product is
+ergodic by the stated criterion.
+
+For a sampled pair of graphs H_0,H_1, define a graph H by retaining xy
+exactly when P_x=P_y=a for some a in {0,1} and xy belongs to H_a.
+Cross-phase edges are deleted. This is an equivariant measurable rule,
+so the law nu_epsilon of H is ergodic. Every retained connected component
+lies in one phase and uses edges of its corresponding H_a. In particular
+any retained four-cycle would be a four-cycle in H_a, which is impossible.
+Thus nu_epsilon belongs to K.
+
+On a fixed k-dimensional coordinate face, the phase is constant exactly
+when its k varied-coordinate increments vanish. This event has probability
+(1-epsilon)^k. Conditional on it, the constant phase is still fair and
+independent of the graph joining. Therefore the law on that face differs
+from (mu_0+mu_1)/2 in total variation by at most
+
+    1-(1-epsilon)^k<=k*epsilon.                            (14)
+
+For the single-edge density the exact identity is
+
+    rho(nu_epsilon)=(1-epsilon)*(rho(mu_0)+rho(mu_1))/2.    (15)
+
+Consequently every midpoint of two ergodic square-free laws is a local
+limit of ergodic square-free laws.
+
+Let C be the closure of the ergodic laws in K. Approximating two members
+of C first by ergodic laws and then applying the preceding construction
+shows that C is midpoint closed. It is closed, so dyadic approximation
+makes it convex. Ergodic decomposition says that the closed convex hull
+of ergodic laws is all of K. Therefore C=K: ergodic square-free laws are
+dense in the whole square-free invariant-law space.
+
+This conclusion does not say that ergodic laws are dense inside the face
+of exact density maximizers. Formula (15) generally lowers the density,
+so the approximating laws can lie outside that face. An additional theorem
+about exact extremizers could still impose structure absent from general
+ergodic laws. No such theorem is proved here.
 
 ## Sources
 
