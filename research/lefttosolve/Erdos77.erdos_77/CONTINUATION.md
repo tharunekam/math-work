@@ -107,3 +107,7 @@ Read [BoundedCapacityConcentration.md](BoundedCapacityConcentration.md). Run 473
 ## Successor run: witness-core anchoring and verified TemplateMass
 
 Read [AnchorCore.md](AnchorCore.md). The new argument bounds arbitrary correlated or edited rows that preserve a fixed surviving red/blue witness core. The exact mean inequality (26) and simultaneous tail bound rule out fixed relative amplification via typical old-pattern reuse at the k-limsup scale; (27) requires macroscopic new rows to differ in Omega(k) coordinates from every old row. The new finite AnchorCore draft is pending hosted verification. TemplateMass passed run 47360830777 with 28 total audits across five modules, and is promoted byte-for-byte (18 helper records). No parent solution, official acceptance or publication.
+
+## Successor run: robust bounded-edit packing and verified AnchorCore
+
+Read [NearRowPacking.md](NearRowPacking.md). All six modules in hosted run 47372740718 passed (33 audits); AnchorCore is promoted unchanged (19 verified helper records). The new mask bound (28) and weak-anchor bottleneck (29) handle bounded-edit rows that actually alter designated witnesses. The degree gate (31) is conditional on weak vertices. The NearRows finite draft awaits fresh hosted verification. Neither convergence nor the answer is established.
