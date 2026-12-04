@@ -694,6 +694,7 @@ theorem integer_regular_away (A : Type*) [CommRing A] [IsNoetherianRing A] :
   refine ⟨N, hN, ?_⟩
   intro p hp hpd a b hab
   let x := a - b
+  change (p : A) * a = (p : A) * b at hab
   have hp0 : (p : A) * x = 0 := by
     change (p : A) * (a - b) = 0
     rw [mul_sub, hab, sub_self]
@@ -726,6 +727,8 @@ theorem regular_element_spreads (A : Type*) [CommRing A] [IsNoetherianRing A]
   let I := Ideal.span {(p : A)}
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective b
+  change Ideal.Quotient.mk I h * Ideal.Quotient.mk I x =
+    Ideal.Quotient.mk I h * Ideal.Quotient.mk I y at hab
   have hm : h * (x - y) ∈ I := by
     apply Ideal.Quotient.eq_zero_iff_mem.mp
     rw [map_mul, map_sub, mul_sub, hab, sub_self]
@@ -738,6 +741,7 @@ theorem regular_element_spreads (A : Type*) [CommRing A] [IsNoetherianRing A]
   obtain ⟨v, hv⟩ := Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp ht0)
   have hxy : x - y = (p : A) * v := by
     apply reg
+    change h * (x - y) = h * ((p : A) * v)
     rw [ht, hv, mul_left_comm]
   apply sub_eq_zero.mp
   rw [← map_sub]
