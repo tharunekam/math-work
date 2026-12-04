@@ -1,0 +1,19 @@
+function firstTarget(wheel,c){const mods=[[2n,1n],...Object.entries(wheel).map(([p,r])=>[BigInt(p),BigInt(r)]),...c.groups.flatMap(g=>g.assignments.map(v=>[BigInt(v.p),BigInt(v.residue)]))];let R=0n,M=1n;function inv(a,p){let b=p,u=1n,v=0n;while(b){let t=a/b;[a,b]=[b,a-t*b];[u,v]=[v,u-t*v]}if(a!==1n)throw Error("not coprime");return (u%p+p)%p}for(let [p,r] of mods){R+=M*((r-R%p+p)*inv(M%p,p)%p);M*=p}if(mods.some(([p,r])=>R%p!==r))throw Error("CRT");return {R,M,mods}}
+
+function census(wheel,cert){let {R,M,mods}=firstTarget(wheel,cert),F=[0n,1n],C=[1n];while(F.at(-1)+F.at(-2)<=R-4n)F.push(F.at(-1)+F.at(-2));for(let t=0;t<100000;t++){let v=C[t]*BigInt(4*t+2)/BigInt(t+2);if(v>R-4n)break;C.push(v)}let nf=F.length,nt=C.length,B=new Uint8Array(nf*nt),end=new Int32Array(nt),total=0,minr=R;let nn=nf;for(let t=1;t<nt;t++){while(nn>2&&F[nn-1]+C[t]>R-3n)nn--;end[t]=nn;total+=nn-2;if(nn>2&&R-F[nn-1]-C[t]<minr)minr=R-F[nn-1]-C[t]}let qp=mods.reduce((m,[p])=>m>p?m:p,0n);if(minr<=qp)throw Error("equal-prime cases need inspection");
+for(let [p,r] of mods){let bucket=new Map,A=0n,D=1n;for(let i=0;i<nf;i++){if(i>=2){if(!bucket.has(A))bucket.set(A,[]);bucket.get(A).push(i)}[A,D]=[D,(A+D)%p]}for(let t=1;t<nt;t++){let off=t*nf,hit=bucket.get((r-C[t]%p+p)%p);if(hit)for(let s of hit){if(s>=end[t])break;B[off+s]=1}}}
+let survivors=0,rows=0,hist={},sample=[];for(let t=1;t<nt;t++){let n=0,off=t*nf;for(let s=2;s<end[t];s++)if(!B[off+s]){n++;if(sample.length<2048)sample.push([s,t])}hist[n]=(hist[n]??0)+1;survivors+=n;if(n)rows++}return {summary:{target_decimal:R.toString(),target_bits:R.toString(2).length,modulus_bits:M.toString(2).length,fibonacci_values:nf-2,catalan_values:nt-1,eligible_index_pairs:total,surviving_index_pairs:survivors,rows_with_survivors:rows,smallest_positive_eligible_residual_bits:minr.toString(2).length,largest_screening_prime_bits:qp.toString(2).length,residuals_equal_to_selected_prime:0,histogram_survivors_per_row:hist},sample}}
+
+function examine(R,sample){const F=[0n,1n],C=[1n];const limit=Math.max(...sample.map(x=>x[0]));while(F.length<=limit)F.push(F.at(-1)+F.at(-2));const ct=Math.max(...sample.map(x=>x[1]));for(let t=0;t<ct;t++)C.push(C[t]*BigInt(4*t+2)/BigInt(t+2));let z=new Uint8Array(100001),ps=[];for(let q=2;q<z.length;q++)if(!z[q]){ps.push(BigInt(q));for(let j=q*q;j<z.length;j+=q)z[j]=1}
+function strong(n,a){let d=n-1n,j=0;while(!(d&1n)){j++;d>>=1n}let v=1n;while(d){if(d&1n)v=v*a%n;a=a*a%n;d>>=1n}if(v===1n||v===n-1n)return true;for(let i=1;i<j;i++){v=v*v%n;if(v===n-1n)return true}return false}
+let tested=0,divisors=0,fermat=0;for(let [s,t] of sample){let n=R-F[s]-C[t];tested++;if(ps.some(p=>n%p===0n)){divisors++;continue}if(!strong(n,2n)){fermat++;continue}let bases=[2,3,5,7,11];if(bases.slice(1).every(a=>strong(n,BigInt(a))))return {tested,factors_le_100000:divisors,failed_base2_strong_tests:fermat,s,t,residual_decimal:n.toString(),residual_bits:n.toString(2).length,passed_strong_bases:bases,status:"strong_probable_prime_only_not_a_proven_representation"}}
+return {tested,factors_le_100000:divisors,failed_base2_strong_tests:fermat,status:"no_five_base_survivor_in_prefix"}}
+
+const {readFileSync}=await import("node:fs");
+const read=n=>readFileSync(new URL(n,import.meta.url),"utf8");
+const base=Object.fromEntries([...read("../weighted-joint-55.json").matchAll(/"(\d+)":\s*(\d+)/g)].map(m=>[m[1],m[2]]));
+const mid=JSON.parse(read("../lifted-347/certificate.json"));
+const extra=JSON.parse(read("certificate.json")).additions.map(x=>({p:Number(x.p),residue:Number(x.r)}));
+if(!extra.every(x=>Number.isSafeInteger(x.p)&&Number.isSafeInteger(x.residue)))throw Error("large residue");
+mid.groups.push({lift_multiplier:1,assignments:extra});
+const a=census(base,mid);console.log(JSON.stringify({census:a.summary,probe:examine(BigInt(a.summary.target_decimal),a.sample)},null,2));

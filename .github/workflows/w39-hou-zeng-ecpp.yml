@@ -1,0 +1,31 @@
+name: W39 certify first 355-prime CRT candidate
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-hou-zeng-ecpp.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/lifted-355/ecpp.py
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/lifted-355/finite-height.json
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install PARI from Ubuntu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp pari-seadata
+      - name: Generate and reload the primality certificate
+        run: python3 -u "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/lifted-355/ecpp.py" "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/lifted-355" results
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-first355-ecpp-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
