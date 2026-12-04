@@ -1,0 +1,123 @@
+name: W41 exact guarded operations transition
+on:
+  push:
+    branches: ['research/agent-claims-host-w41-20261204t2334z']
+    paths: ['research/agent-claims-host-w41/request.json']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pinned planner with normal nonforced fast-forward and readback
+        env:
+          GH_AUTH_TOKEN: ${{ github.token }}
+          REQUEST_COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, urllib.request
+          repo = "tharunekam/math-work"
+          token = os.environ["GH_AUTH_TOKEN"]
+          pin = "d1aaa8ceef0064c166e2e329c14a6535b20c767a"
+          key = "lefttosolve:Erdos159.erdos_159"
+          run = "w41-20261204t2334z"
+          path = "research/agent-operations/CONTROL.json"
+          legacy_path = "research/math-fleet/CONTROL.json"
+          root = pathlib.Path.cwd()
+          def get(path):
+              req = urllib.request.Request("https://api.github.com/repos/"+repo+"/"+path, headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","User-Agent":"w41-guarded-planner"})
+              with urllib.request.urlopen(req, timeout=30) as resp: return json.load(resp)
+          def head(branch): return get("git/ref/heads/"+branch)["object"]["sha"]
+          def blob(raw): return hashlib.sha1(("blob %d\0" % len(raw)).encode()+raw).hexdigest()
+          def read(path, commit, dest, expected=None):
+              doc=get("contents/"+path+"?ref="+commit)
+              raw=base64.b64decode(doc["content"])
+              sha=blob(raw)
+              assert sha==doc["sha"] and (expected is None or sha==expected)
+              pathlib.Path(dest).write_bytes(raw)
+              return sha
+          read("tools/agent_claims.py",pin,"agent_claims.py","64238cfd456f6017c3e78dbf0747b44ac0cb435d")
+          read("research/agent-claims-host-w41/request.json",os.environ["REQUEST_COMMIT"],"request.json")
+          request=json.loads(pathlib.Path("request.json").read_bytes())
+          assert request["run_id"]==run and request["track"]=="lefttosolve" and request["task"]=="Erdos159.erdos_159"
+          assert request["op"] in ("claim","release")
+          if request["op"]=="release":
+              cp=request["checkpoint"]
+              read(cp["path"],cp["commit"],"checkpoint.txt")
+          env=dict(os.environ)
+          env.pop("GH_AUTH_TOKEN",None)
+          for k in list(env):
+              if k.startswith("GIT_CONFIG_"): env.pop(k)
+          git_env=dict(env)
+          git_env.update(GIT_CONFIG_COUNT="1",GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",GIT_CONFIG_VALUE_0="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+token).encode()).decode(),GIT_TERMINAL_PROMPT="0")
+          (root/"checkout").mkdir()
+          def git(*args,check=True):
+              return subprocess.run(["git",*args],cwd=root/"checkout",env=git_env,check=check,capture_output=True,text=True)
+          git("init","-q")
+          git("remote","add","origin","https://github.com/"+repo+".git")
+          git("config","user.name","github-actions[bot]")
+          git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(1,6):
+              ops=head("agent-operations")
+              legacy=head("math-fleet-control")
+              a=read(path,ops,"ops.json")
+              b=read(legacy_path,legacy,"legacy.json")
+              before=json.loads((root/"ops.json").read_bytes())
+              old=before["tasks"][key]
+              if request["op"]=="release" and old["generation"]==request["generation"] and old["run_id"]==run and old["expires_at"] is None and old["checkpoint"]==request["checkpoint"]:
+                  print("Already released at exact requested checkpoint; no write")
+                  break
+              now=dt.datetime.now(dt.UTC)
+              worker=json.loads((root/"legacy.json").read_bytes())["workers"].get("w41",{}).get("lease")
+              if worker and worker.get("expires_at") and dt.datetime.fromisoformat(worker["expires_at"])>now:
+                  raise SystemExit("Live legacy w41 worker: do not overlap")
+              action={**request,"now":now.isoformat()}
+              (root/"action.json").write_text(json.dumps(action))
+              raw=subprocess.check_output([sys.executable,str(root/"agent_claims.py"),"--state","ops.json","--action","action.json","--head",ops,"--blob",a,"--legacy-state","legacy.json","--legacy-head",legacy,"--legacy-blob",b],env=env)
+              p=json.loads(raw)
+              if not p["changed"] or p["status"]!=request["op"]:
+                  print("Planner declined: "+json.dumps({k:v for k,v in p.items() if k!="content"},sort_keys=True))
+                  break
+              assert p["task"]==key and p["run_id"]==run and p["expected_head"]==ops and p["expected_blob"]==a and p["legacy_head"]==legacy
+              content=p["content"].encode()
+              assert blob(content)==p["new_blob"]
+              after=json.loads(content)
+              new=after["tasks"][key]
+              assert after["revision"]==before["revision"]+1
+              assert new["generation"]==p["generation"] and new["run_id"]==run and new["expires_at"]==p["expires_at"]
+              if request["op"]=="claim":
+                  assert new["generation"]==old["generation"]+1 and new["phase"]==old["phase"]=="work" and new["checkpoint"]==old["checkpoint"]
+              else:
+                  assert new["generation"]==request["generation"] and new["checkpoint"]==request["checkpoint"] and new["expires_at"] is None and new["phase"]=="work"
+              before.pop("revision");after.pop("revision")
+              before["tasks"].pop(key);after["tasks"].pop(key)
+              assert before==after
+              git("fetch","--no-tags","--depth=1","origin","refs/heads/agent-operations")
+              if git("rev-parse","FETCH_HEAD").stdout.strip()!=ops:
+                  print("Registry moved during fetch; replan")
+                  continue
+              git("checkout","--detach","-f",ops)
+              assert (root/"checkout"/path).read_bytes()==(root/"ops.json").read_bytes()
+              (root/"checkout"/path).write_bytes(content)
+              git("add","--",path)
+              git("commit","-q","-m","W41 guarded "+request["op"]+" for Erdos159.erdos_159")
+              commit=git("rev-parse","HEAD").stdout.strip()
+              assert git("rev-parse","HEAD^").stdout.strip()==ops
+              if head("math-fleet-control")!=legacy or head("agent-operations")!=ops:
+                  print("Snapshot moved before push; replan")
+                  continue
+              pushed=git("push","origin","HEAD:refs/heads/agent-operations",check=False)
+              observed=head("agent-operations")
+              read(path,observed,"observed.json")
+              record=json.loads((root/"observed.json").read_bytes())["tasks"][key]
+              if record==new:
+                  assert get("git/commits/"+commit)["parents"][0]["sha"]==ops
+                  print("W41_RECEIPT="+json.dumps({"op":request["op"],"commit":commit,"observed_head":observed,"new_blob":p["new_blob"],"previous_head":ops,"legacy_head":legacy,"proposal_sha256":hashlib.sha256(raw).hexdigest(),"record":record},sort_keys=True))
+                  break
+              if pushed.returncode==0 or observed==ops:
+                  raise SystemExit("Push readback failed; stop without retry")
+              print("CAS conflict or ambiguous push not applied; readback complete, replan")
+          else: raise SystemExit("All exact snapshot attempts conflicted")
+          PY
