@@ -1,0 +1,361 @@
+Erdős 132 — Lean research verification
+GitHub Actions job: https://github.com/tharunekam/math-work/actions/runs/47446315066/job/145436565019
+Run: 47446315066; job: 145436565019; conclusion: success
+Worker source commit: f2a5ba33c835636e168652afde1d01a9e106787e
+Canonical upstream statement: 4d0004b46c486530ced0f894213c0a2e65801b36 statements/erdos-132.lean
+formal-conjectures: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Job started: 2026-12-04T23:23:32Z; job completed: 2026-12-04T23:26:47Z
+Verified research modules: 37; successful module axiom/source audits: 37; distinct declarations with printed axiom reports: 63
+Observed axiom names in these reports are confined to propext, Classical.choice and Quot.sound. The original statement contains the upstream problem placeholder. This run checks the research modules. The unrestricted root has no solution verdict.
+
+Complete checker step, including the expanded shell commands, per-module SHA-256 and timestamped stdout/stderr. Terminal color escapes removed.
+
+2026-12-04T23:25:00.2079381Z ##[group]Run set -uo pipefail
+2026-12-04T23:25:00.2079800Z set -uo pipefail
+2026-12-04T23:25:00.2080202Z cd formal
+2026-12-04T23:25:00.2080498Z export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+2026-12-04T23:25:00.2080941Z packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+2026-12-04T23:25:00.2081374Z mkdir -p OMAStatements
+2026-12-04T23:25:00.2081708Z cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+2026-12-04T23:25:00.2082174Z lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
+2026-12-04T23:25:00.2082539Z failed=0
+2026-12-04T23:25:00.2084795Z for module in finite/TriangularModels ChordSpectrum SeparatedShell lines/GapCounting lines/CollinearRare lines/LineOutliers lines/IncreasingCharges lines/OutlierChargeCore lines/Progression lines/SingleOutlier lines/RankBound lines/LinearBound incidence/IncidenceBudget incidence/CircleIncidence finite/PlanarGram finite/DiameterArc finite/HullDiameterIncidence finite/GramConnector finite/FrequencyBudget finite/FiveColors finite/Bridge finite/FiveObstruction finite/FiveMain finite/DiameterChart incidence/TwoLengthCover incidence/CoverMultiplicity finite/FiveCycle six/Geometry six/SixFrequency six/CycleOnSet six/SixMain diameter/EndpointChart diameter/EndpointEdges diameter/RefinedFiber diameter/DiameterCountBase diameter/DiameterCount diameter/AllDiameter; do
+2026-12-04T23:25:00.2086810Z   name="${module##*/}"
+2026-12-04T23:25:00.2087097Z   cp "$packet/$module.lean" "$name.lean" || exit 1
+2026-12-04T23:25:00.2087411Z   echo "::group::$name"
+2026-12-04T23:25:00.2087663Z   sha256sum "$name.lean"
+2026-12-04T23:25:00.2087935Z   echo "+ lean -o $name.olean $name.lean"
+2026-12-04T23:25:00.2088388Z   lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+2026-12-04T23:25:00.2088710Z   status=("${PIPESTATUS[@]}")
+2026-12-04T23:25:00.2089000Z   echo "Lean exit ${status[0]}"
+2026-12-04T23:25:00.2089311Z   if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
+2026-12-04T23:25:00.2089724Z   python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+2026-12-04T23:25:00.2090093Z   echo "::endgroup::"
+2026-12-04T23:25:00.2090348Z done
+2026-12-04T23:25:00.2090575Z exit "$failed"
+2026-12-04T23:25:00.2124001Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T23:25:00.2124339Z ##[endgroup]
+2026-12-04T23:25:04.2116970Z OMAStatements/S_erdos_132.lean:55:8: warning: declaration uses `sorry`
+2026-12-04T23:25:04.3606169Z ##[group]TriangularModels
+2026-12-04T23:25:04.3616716Z 8d7e36371ce9c5e493c43213f30042419755574b0035fb82c358ccf51f0ca1e1  TriangularModels.lean
+2026-12-04T23:25:04.3617452Z + lean -o TriangularModels.olean TriangularModels.lean
+2026-12-04T23:25:04.9817223Z 'Erdos132.TriangularModels.triangular_counts' does not depend on any axioms
+2026-12-04T23:25:04.9817951Z 'Erdos132.TriangularModels.triangular_deletions' does not depend on any axioms
+2026-12-04T23:25:04.9818680Z 'Erdos132.TriangularModels.hexagram_counts' does not depend on any axioms
+2026-12-04T23:25:05.0008807Z Lean exit 0
+2026-12-04T23:25:05.0176885Z Axiom audit passed for TriangularModels.lean
+2026-12-04T23:25:05.0206268Z ##[endgroup]
+2026-12-04T23:25:05.0220008Z ##[group]ChordSpectrum
+2026-12-04T23:25:05.0230545Z 0682ab06c3a2ba5dc5d45eafc71d2455d6c6bcfa4fd94376f6f2b5c5ff5889bc  ChordSpectrum.lean
+2026-12-04T23:25:05.0231795Z + lean -o ChordSpectrum.olean ChordSpectrum.lean
+2026-12-04T23:25:06.4440309Z 'Erdos132.ChordSpectrum.common_midpoint_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:06.4444131Z 'Erdos132.ChordSpectrum.not_three_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:06.4445034Z 'Erdos132.ChordSpectrum.cosine_pair_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:06.4445653Z 'Erdos132.ChordSpectrum.no_three_cosine_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:06.5024259Z Lean exit 0
+2026-12-04T23:25:06.5202401Z Axiom audit passed for ChordSpectrum.lean
+2026-12-04T23:25:06.5233433Z ##[endgroup]
+2026-12-04T23:25:06.5244740Z ##[group]SeparatedShell
+2026-12-04T23:25:06.5254882Z 099efee79c2c253a94ba7a90ef30ad5d9659cbd35f07616f7f1934dc18e56755  SeparatedShell.lean
+2026-12-04T23:25:06.5255550Z + lean -o SeparatedShell.olean SeparatedShell.lean
+2026-12-04T23:25:07.5962576Z 'Erdos132.SeparatedShell.covariogram_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:07.6374038Z Lean exit 0
+2026-12-04T23:25:07.6543276Z Axiom audit passed for SeparatedShell.lean
+2026-12-04T23:25:07.6573812Z ##[endgroup]
+2026-12-04T23:25:07.6586849Z ##[group]GapCounting
+2026-12-04T23:25:07.6596707Z df28a09d3bf7280a79f226d6331557fcc92956d4c00501abd556f02871a18eb5  GapCounting.lean
+2026-12-04T23:25:07.6599387Z + lean -o GapCounting.olean GapCounting.lean
+2026-12-04T23:25:09.1685037Z 'Erdos132.ChordSpectrum.bound_gap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:09.2415242Z Lean exit 0
+2026-12-04T23:25:09.2585577Z Axiom audit passed for GapCounting.lean
+2026-12-04T23:25:09.2616190Z ##[endgroup]
+2026-12-04T23:25:09.2627872Z ##[group]CollinearRare
+2026-12-04T23:25:09.2637770Z 94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971  CollinearRare.lean
+2026-12-04T23:25:09.2638912Z + lean -o CollinearRare.olean CollinearRare.lean
+2026-12-04T23:25:12.4989264Z 'Erdos132.CollinearRare.line_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:12.4994749Z 'Erdos132.CollinearRare.ordered_edges_le_twice_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:12.4995473Z 'Erdos132.CollinearRare.multiplicity_le_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:12.4996211Z 'Erdos132.CollinearRare.rare_eq_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:12.4996756Z 'Erdos132.CollinearRare.pred_card_le_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:12.6545647Z Lean exit 0
+2026-12-04T23:25:12.6713523Z Axiom audit passed for CollinearRare.lean
+2026-12-04T23:25:12.6743696Z ##[endgroup]
+2026-12-04T23:25:12.6755720Z ##[group]LineOutliers
+2026-12-04T23:25:12.6764886Z c67addfa644fe1d9a8941dd522e4a2f9723d5e4effaaa2be72deecbd1a6b5c30  LineOutliers.lean
+2026-12-04T23:25:12.6765511Z + lean -o LineOutliers.olean LineOutliers.lean
+2026-12-04T23:25:13.8176380Z 'Erdos132.LineOutliers.line_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:13.8177229Z 'Erdos132.LineOutliers.line_outlier_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:13.8645676Z Lean exit 0
+2026-12-04T23:25:13.8812307Z Axiom audit passed for LineOutliers.lean
+2026-12-04T23:25:13.8844146Z ##[endgroup]
+2026-12-04T23:25:13.8857981Z ##[group]IncreasingCharges
+2026-12-04T23:25:13.8866777Z 0e9c00b995bd92650397c213ac2a0628ef7726baab3bffb96cdc8ce1d42d0baa  IncreasingCharges.lean
+2026-12-04T23:25:13.8867984Z + lean -o IncreasingCharges.olean IncreasingCharges.lean
+2026-12-04T23:25:14.6617093Z 'Erdos132.LineOutliers.increasing_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:14.6871427Z Lean exit 0
+2026-12-04T23:25:14.7040795Z Axiom audit passed for IncreasingCharges.lean
+2026-12-04T23:25:14.7071901Z ##[endgroup]
+2026-12-04T23:25:14.7084794Z ##[group]OutlierChargeCore
+2026-12-04T23:25:14.7096312Z baedfc4be32844bcff61373aed3aafbeab739c3de1c305ceb4b5d1993ab3a371  OutlierChargeCore.lean
+2026-12-04T23:25:14.7097081Z + lean -o OutlierChargeCore.olean OutlierChargeCore.lean
+2026-12-04T23:25:15.1077201Z 'Erdos132.OutlierCharge.frequent_endpoint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:15.1078137Z 'Erdos132.OutlierCharge.triangular_lower' depends on axioms: [propext, Quot.sound]
+2026-12-04T23:25:15.1078653Z 'Erdos132.OutlierCharge.frequent_endpoint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:15.1187056Z Lean exit 0
+2026-12-04T23:25:15.1364261Z Axiom audit passed for OutlierChargeCore.lean
+2026-12-04T23:25:15.1395300Z ##[endgroup]
+2026-12-04T23:25:15.1405507Z ##[group]Progression
+2026-12-04T23:25:15.1417788Z 18e96db3f474e6e3cf6e885046e81b569b955e68a856d195ed4a10492b167681  Progression.lean
+2026-12-04T23:25:15.1418334Z + lean -o Progression.olean Progression.lean
+2026-12-04T23:25:18.1852312Z 'Erdos132.CollinearRare.progression_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:18.1864833Z 'Erdos132.CollinearRare.minRareCount_le_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:18.3349107Z Lean exit 0
+2026-12-04T23:25:18.3522945Z Axiom audit passed for Progression.lean
+2026-12-04T23:25:18.3555020Z ##[endgroup]
+2026-12-04T23:25:18.3567315Z ##[group]SingleOutlier
+2026-12-04T23:25:18.3578564Z 3447b70c35dc34cb9d39bdbbcc865e86a09677f5d0d98a051a80cf5104de0647  SingleOutlier.lean
+2026-12-04T23:25:18.3579294Z + lean -o SingleOutlier.olean SingleOutlier.lean
+2026-12-04T23:25:21.3421684Z 'Erdos132.LineOutliers.all_rare_one_outlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:21.4944716Z Lean exit 0
+2026-12-04T23:25:21.5114176Z Axiom audit passed for SingleOutlier.lean
+2026-12-04T23:25:21.5145239Z ##[endgroup]
+2026-12-04T23:25:21.5158894Z ##[group]RankBound
+2026-12-04T23:25:21.5168727Z 4c938ee17438ba9a186c9e0585d70fb5add85ed72bd09275d9737f13cd144d70  RankBound.lean
+2026-12-04T23:25:21.5169928Z + lean -o RankBound.olean RankBound.lean
+2026-12-04T23:25:24.8117070Z 'Erdos132.LineOutliers.rare_count_with_outliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:24.9584265Z Lean exit 0
+2026-12-04T23:25:24.9754901Z Axiom audit passed for RankBound.lean
+2026-12-04T23:25:24.9785170Z ##[endgroup]
+2026-12-04T23:25:24.9798177Z ##[group]LinearBound
+2026-12-04T23:25:24.9807011Z d932dbc4b80f3e59e584382f89d9989ef6056f538342a9eca8fc14e0ab9eaed0  LinearBound.lean
+2026-12-04T23:25:24.9807595Z + lean -o LinearBound.olean LinearBound.lean
+2026-12-04T23:25:28.7856627Z 'Erdos132.LineOutliers.rare_count_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:28.7904309Z Lean exit 0
+2026-12-04T23:25:28.8074457Z Axiom audit passed for LinearBound.lean
+2026-12-04T23:25:28.8106682Z ##[endgroup]
+2026-12-04T23:25:28.8118637Z ##[group]IncidenceBudget
+2026-12-04T23:25:28.8129555Z d3c47dc0e057f56c137f1783eccda58eced8e5c7706c59e4c0e734246e157d7b  IncidenceBudget.lean
+2026-12-04T23:25:28.8130363Z + lean -o IncidenceBudget.olean IncidenceBudget.lean
+2026-12-04T23:25:29.3997376Z 'Erdos132.IncidenceBudget.sum_card_le_union_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:29.3998109Z 'Erdos132.IncidenceBudget.sum_card_le_ambient_add_twice_choose' depends on axioms: [propext,
+2026-12-04T23:25:29.3998708Z  Classical.choice,
+2026-12-04T23:25:29.3998951Z  Quot.sound]
+2026-12-04T23:25:29.4274862Z Lean exit 0
+2026-12-04T23:25:29.4430323Z Axiom audit passed for IncidenceBudget.lean
+2026-12-04T23:25:29.4461610Z ##[endgroup]
+2026-12-04T23:25:29.4473227Z ##[group]CircleIncidence
+2026-12-04T23:25:29.4482560Z 2f9282e2ed6d16fec21e0676a37f97f1acbdd131a50d7af4610f0b4285ac4207  CircleIncidence.lean
+2026-12-04T23:25:29.4483915Z + lean -o CircleIncidence.olean CircleIncidence.lean
+2026-12-04T23:25:30.5068710Z 'Erdos132.CircleIncidence.overlap_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:30.5069444Z 'Erdos132.CircleIncidence.total_incidence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:30.5070333Z 'Erdos132.CircleIncidence.total_indexed_incidence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:30.5532649Z Lean exit 0
+2026-12-04T23:25:30.5704324Z Axiom audit passed for CircleIncidence.lean
+2026-12-04T23:25:30.5733233Z ##[endgroup]
+2026-12-04T23:25:30.5746299Z ##[group]PlanarGram
+2026-12-04T23:25:30.5757021Z 9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9  PlanarGram.lean
+2026-12-04T23:25:30.5758253Z + lean -o PlanarGram.olean PlanarGram.lean
+2026-12-04T23:25:32.4862598Z 'Erdos132.PlanarGram.sqDist_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:32.4863567Z 'Erdos132.PlanarGram.sqDist_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:32.4864084Z 'Erdos132.PlanarGram.gram_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:32.5333556Z Lean exit 0
+2026-12-04T23:25:32.5499742Z Axiom audit passed for PlanarGram.lean
+2026-12-04T23:25:32.5531049Z ##[endgroup]
+2026-12-04T23:25:32.5542753Z ##[group]DiameterArc
+2026-12-04T23:25:32.5552117Z 91f94ca219981fff71c1c20028782e12a3e67f322ef9aa478e066e8652c9331d  DiameterArc.lean
+2026-12-04T23:25:32.5553424Z + lean -o DiameterArc.olean DiameterArc.lean
+2026-12-04T23:25:35.7896908Z 'Erdos132.DiameterArc.middle_not_farthest' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:35.8354294Z Lean exit 0
+2026-12-04T23:25:35.8524939Z Axiom audit passed for DiameterArc.lean
+2026-12-04T23:25:35.8555132Z ##[endgroup]
+2026-12-04T23:25:35.8566100Z ##[group]HullDiameterIncidence
+2026-12-04T23:25:35.8575845Z cafdaddcd94619a53291dfb2fa12dcf7b07a92637a51400ddfc2e06f0bb6af07  HullDiameterIncidence.lean
+2026-12-04T23:25:35.8577044Z + lean -o HullDiameterIncidence.olean HullDiameterIncidence.lean
+2026-12-04T23:25:37.5389865Z 'Erdos132.DiameterArc.horizontal_diameter_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:37.5849821Z Lean exit 0
+2026-12-04T23:25:37.6017819Z Axiom audit passed for HullDiameterIncidence.lean
+2026-12-04T23:25:37.6050363Z ##[endgroup]
+2026-12-04T23:25:37.6061637Z ##[group]GramConnector
+2026-12-04T23:25:37.6071580Z aea1caf4bae56968eeb5b3a43e066136a7e9ca11de7a20c03f493d210c438d0e  GramConnector.lean
+2026-12-04T23:25:37.6072346Z + lean -o GramConnector.olean GramConnector.lean
+2026-12-04T23:25:38.6860350Z 'Erdos132.PlanarGram.not_three_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:38.6861085Z 'Erdos132.PlanarGram.gramPolynomial_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:38.6861924Z 'Erdos132.PlanarGram.gram_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:38.7283519Z Lean exit 0
+2026-12-04T23:25:38.7450641Z Axiom audit passed for GramConnector.lean
+2026-12-04T23:25:38.7481320Z ##[endgroup]
+2026-12-04T23:25:38.7493303Z ##[group]FrequencyBudget
+2026-12-04T23:25:38.7505253Z 18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b  FrequencyBudget.lean
+2026-12-04T23:25:38.7505922Z + lean -o FrequencyBudget.olean FrequencyBudget.lean
+2026-12-04T23:25:41.6867406Z 'Erdos132.FrequencyBudget.frequent_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:41.6873985Z 'Erdos132.FrequencyBudget.distinct_lt_rare_add_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:41.8306745Z Lean exit 0
+2026-12-04T23:25:41.8481497Z Axiom audit passed for FrequencyBudget.lean
+2026-12-04T23:25:41.8511447Z ##[endgroup]
+2026-12-04T23:25:41.8523192Z ##[group]FiveColors
+2026-12-04T23:25:41.8532439Z 4701cd9001e655d5d6279df7f11077f263555b5cd0eddcbf30c87865ba524ab6  FiveColors.lean
+2026-12-04T23:25:41.8533910Z + lean -o FiveColors.olean FiveColors.lean
+2026-12-04T23:25:56.0362808Z 'Erdos132.FiveColors.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:56.0867937Z Lean exit 0
+2026-12-04T23:25:56.1038727Z Axiom audit passed for FiveColors.lean
+2026-12-04T23:25:56.1069794Z ##[endgroup]
+2026-12-04T23:25:56.1081868Z ##[group]Bridge
+2026-12-04T23:25:56.1092474Z 2565aeaf4cfbeca4f55878430c14545f936b7e5f974b22de7b68c9a159ff11da  Bridge.lean
+2026-12-04T23:25:56.1093343Z + lean -o Bridge.olean Bridge.lean
+2026-12-04T23:25:59.1683383Z Bridge.lean:14:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-04T23:25:59.1684184Z 'Erdos132.FiveBridge.five_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:25:59.3149989Z Lean exit 0
+2026-12-04T23:25:59.3320910Z Axiom audit passed for Bridge.lean
+2026-12-04T23:25:59.3354732Z ##[endgroup]
+2026-12-04T23:25:59.3366467Z ##[group]FiveObstruction
+2026-12-04T23:25:59.3375659Z 9a48e0752630e56d46124a503ccd88f411cc83ddcbc9c72acf21a5263f2968ca  FiveObstruction.lean
+2026-12-04T23:25:59.3376238Z + lean -o FiveObstruction.olean FiveObstruction.lean
+2026-12-04T23:26:00.7654953Z FiveObstruction.lean:40:55: warning: This simp argument is unused:
+2026-12-04T23:26:00.7655472Z   ha.ne'
+2026-12-04T23:26:00.7655587Z 
+2026-12-04T23:26:00.7655895Z Hint: Omit it from the simp argument list.
+2026-12-04T23:26:00.7656272Z   [apply] simp [w, weight, e, x]
+2026-12-04T23:26:00.7656500Z 
+2026-12-04T23:26:00.7656831Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-04T23:26:00.7657452Z FiveObstruction.lean:40:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-04T23:26:00.7657882Z 
+2026-12-04T23:26:00.7658116Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-04T23:26:00.7658723Z FiveObstruction.lean:49:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-04T23:26:00.7659015Z 
+2026-12-04T23:26:00.7659232Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-04T23:26:00.7659716Z FiveObstruction.lean:50:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-04T23:26:00.7659968Z 
+2026-12-04T23:26:00.7660179Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-04T23:26:00.7660630Z FiveObstruction.lean:51:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-04T23:26:00.7660943Z 
+2026-12-04T23:26:00.7661134Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-04T23:26:00.7661591Z FiveObstruction.lean:52:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-04T23:26:00.7662203Z 
+2026-12-04T23:26:00.7662492Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-04T23:26:00.7662967Z FiveObstruction.lean:53:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-04T23:26:00.7663437Z 
+2026-12-04T23:26:00.7663631Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-04T23:26:00.7664120Z FiveObstruction.lean:54:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-04T23:26:00.7664404Z 
+2026-12-04T23:26:00.7664584Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-04T23:26:00.7665119Z 'Erdos132.FiveColors.no_five_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:00.8285122Z Lean exit 0
+2026-12-04T23:26:00.8456703Z Axiom audit passed for FiveObstruction.lean
+2026-12-04T23:26:00.8487372Z ##[endgroup]
+2026-12-04T23:26:00.8499783Z ##[group]FiveMain
+2026-12-04T23:26:00.8509532Z a1f2c5af855aea1bdeee43fe5eaad5857dbd46d77578cf99c953a9494afcabe0  FiveMain.lean
+2026-12-04T23:26:00.8510687Z + lean -o FiveMain.olean FiveMain.lean
+2026-12-04T23:26:03.6840799Z 'Erdos132.FiveSites.two_rare_of_card_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:03.8319436Z Lean exit 0
+2026-12-04T23:26:03.8493973Z Axiom audit passed for FiveMain.lean
+2026-12-04T23:26:03.8525423Z ##[endgroup]
+2026-12-04T23:26:03.8536663Z ##[group]DiameterChart
+2026-12-04T23:26:03.8546709Z e3560854258d89c4ffe66567bc93dec479f8f3018c744a69522fd2cdad297d4e  DiameterChart.lean
+2026-12-04T23:26:03.8547762Z + lean -o DiameterChart.olean DiameterChart.lean
+2026-12-04T23:26:04.9058132Z 'Erdos132.DiameterArc.diameter_fiber_of_support_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:04.9508912Z Lean exit 0
+2026-12-04T23:26:04.9681681Z Axiom audit passed for DiameterChart.lean
+2026-12-04T23:26:04.9713466Z ##[endgroup]
+2026-12-04T23:26:04.9724902Z ##[group]TwoLengthCover
+2026-12-04T23:26:04.9735318Z 043701c1cefe56983e9ca6254ca5cc6b700d5f79e082b839b3303c8486837f15  TwoLengthCover.lean
+2026-12-04T23:26:04.9736599Z + lean -o TwoLengthCover.olean TwoLengthCover.lean
+2026-12-04T23:26:06.1168642Z 'Erdos132.TwoLengthCover.ordered_pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:06.1605055Z Lean exit 0
+2026-12-04T23:26:06.1772815Z Axiom audit passed for TwoLengthCover.lean
+2026-12-04T23:26:06.1801721Z ##[endgroup]
+2026-12-04T23:26:06.1813027Z ##[group]CoverMultiplicity
+2026-12-04T23:26:06.1823011Z a158eebf0f0fbc00cbcdbb7246430c9d5f865b09683612155a80e6da4f43e47c  CoverMultiplicity.lean
+2026-12-04T23:26:06.1824398Z + lean -o CoverMultiplicity.olean CoverMultiplicity.lean
+2026-12-04T23:26:09.1176276Z 'Erdos132.TwoLengthCover.two_frequent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:09.1177024Z 'Erdos132.TwoLengthCover.two_frequent_cover_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:09.2621989Z Lean exit 0
+2026-12-04T23:26:09.2789295Z Axiom audit passed for CoverMultiplicity.lean
+2026-12-04T23:26:09.2820124Z ##[endgroup]
+2026-12-04T23:26:09.2832062Z ##[group]FiveCycle
+2026-12-04T23:26:09.2842182Z 61ddce6a0da9a4a691934d4f7fc585b20182eed9bbd76dfb053d2260fcfc3ace  FiveCycle.lean
+2026-12-04T23:26:09.2843380Z + lean -o FiveCycle.olean FiveCycle.lean
+2026-12-04T23:26:20.6717075Z 'Erdos132.FiveColors.cycle_of_five_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:20.7375220Z Lean exit 0
+2026-12-04T23:26:20.7547954Z Axiom audit passed for FiveCycle.lean
+2026-12-04T23:26:20.7579344Z ##[endgroup]
+2026-12-04T23:26:20.7591509Z ##[group]Geometry
+2026-12-04T23:26:20.7601622Z 7883fe051b6d6f6372197d2c63c40c9b7620c5a471a5cc3a895765a7105155c9  Geometry.lean
+2026-12-04T23:26:20.7602789Z + lean -o Geometry.olean Geometry.lean
+2026-12-04T23:26:23.8754981Z Geometry.lean:13:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-04T23:26:23.8755606Z Geometry.lean:18:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-04T23:26:23.8756109Z 'Erdos132.SixGeometry.collinear_of_equidistant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:23.8756687Z 'Erdos132.SixGeometry.no_two_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:23.8757262Z 'Erdos132.SixGeometry.no_six_almost_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:24.0177408Z Lean exit 0
+2026-12-04T23:26:24.0346177Z Axiom audit passed for Geometry.lean
+2026-12-04T23:26:24.0376527Z ##[endgroup]
+2026-12-04T23:26:24.0388368Z ##[group]SixFrequency
+2026-12-04T23:26:24.0398908Z b2c1af6db97f2b6399ef86b1b342effe0f5a53566590ff1ee0c422037b24b97d  SixFrequency.lean
+2026-12-04T23:26:24.0399644Z + lean -o SixFrequency.olean SixFrequency.lean
+2026-12-04T23:26:27.1926836Z 'Erdos132.SixFrequency.almost_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:27.3383557Z Lean exit 0
+2026-12-04T23:26:27.3553362Z Axiom audit passed for SixFrequency.lean
+2026-12-04T23:26:27.3584846Z ##[endgroup]
+2026-12-04T23:26:27.3596828Z ##[group]CycleOnSet
+2026-12-04T23:26:27.3606865Z fab4b514c9583f42c75e3a48bce17ab3134616250a37fd562917fec610aa8dba  CycleOnSet.lean
+2026-12-04T23:26:27.3607997Z + lean -o CycleOnSet.olean CycleOnSet.lean
+2026-12-04T23:26:30.7293951Z CycleOnSet.lean:10:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-04T23:26:30.7294668Z CycleOnSet.lean:16:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-04T23:26:30.7295553Z 'Erdos132.CycleOnSet.classifier_to_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:30.8717809Z Lean exit 0
+2026-12-04T23:26:30.8886654Z Axiom audit passed for CycleOnSet.lean
+2026-12-04T23:26:30.8917403Z ##[endgroup]
+2026-12-04T23:26:30.8928488Z ##[group]SixMain
+2026-12-04T23:26:30.8937935Z c62326393cee638d4527ec40d7b3301ea3d3e806b0c764f20eb3bbc890d6a86d  SixMain.lean
+2026-12-04T23:26:30.8939131Z + lean -o SixMain.olean SixMain.lean
+2026-12-04T23:26:33.6793637Z 'Erdos132.SixSites.two_rare_of_card_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:33.8229713Z Lean exit 0
+2026-12-04T23:26:33.8401047Z Axiom audit passed for SixMain.lean
+2026-12-04T23:26:33.8432646Z ##[endgroup]
+2026-12-04T23:26:33.8444803Z ##[group]EndpointChart
+2026-12-04T23:26:33.8454779Z 6895e45b611c3ec53e54b8fe7a299dc2e693159385b72d19b6e5637ef4b06d49  EndpointChart.lean
+2026-12-04T23:26:33.8455948Z + lean -o EndpointChart.olean EndpointChart.lean
+2026-12-04T23:26:35.6648762Z 'Erdos132.DiameterArc.support_chart_of_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:35.7111930Z Lean exit 0
+2026-12-04T23:26:35.7280429Z Axiom audit passed for EndpointChart.lean
+2026-12-04T23:26:35.7311281Z ##[endgroup]
+2026-12-04T23:26:35.7323037Z ##[group]EndpointEdges
+2026-12-04T23:26:35.7332815Z 3034326a19c7b77ea75c10ead86cb4016e9536a1d63f27fe80a6faafffd65787  EndpointEdges.lean
+2026-12-04T23:26:35.7334142Z + lean -o EndpointEdges.olean EndpointEdges.lean
+2026-12-04T23:26:36.7500319Z 'Erdos132.DiameterArc.subdiameter_edges_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:36.7942460Z Lean exit 0
+2026-12-04T23:26:36.8109715Z Axiom audit passed for EndpointEdges.lean
+2026-12-04T23:26:36.8139926Z ##[endgroup]
+2026-12-04T23:26:36.8151563Z ##[group]RefinedFiber
+2026-12-04T23:26:36.8161474Z ae073253ca294194289c7ab43407ec7f078ababd19c97ba6ffc35bcf27776fa8  RefinedFiber.lean
+2026-12-04T23:26:36.8162605Z + lean -o RefinedFiber.olean RefinedFiber.lean
+2026-12-04T23:26:38.4991845Z 'Erdos132.DiameterArc.horizontal_diameter_fiber_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:38.4992664Z 'Erdos132.DiameterArc.diameter_fiber_other_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:38.5461480Z Lean exit 0
+2026-12-04T23:26:38.5631286Z Axiom audit passed for RefinedFiber.lean
+2026-12-04T23:26:38.5661700Z ##[endgroup]
+2026-12-04T23:26:38.5673505Z ##[group]DiameterCountBase
+2026-12-04T23:26:38.5682515Z 64d1112f28e69f944e01cde9d5e6ac70c14f025f08a49385d8992e133867fa49  DiameterCountBase.lean
+2026-12-04T23:26:38.5683981Z + lean -o DiameterCountBase.olean DiameterCountBase.lean
+2026-12-04T23:26:39.7303645Z 'Erdos132.DiameterArc.diameter_edges_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:39.7771038Z Lean exit 0
+2026-12-04T23:26:39.7939346Z Axiom audit passed for DiameterCountBase.lean
+2026-12-04T23:26:39.7969381Z ##[endgroup]
+2026-12-04T23:26:39.7981416Z ##[group]DiameterCount
+2026-12-04T23:26:39.7992671Z 43a4fca7505620cef7e94b305434ec0f182de08f60b3d551b5425e6a6928b4fa  DiameterCount.lean
+2026-12-04T23:26:39.7993483Z + lean -o DiameterCount.olean DiameterCount.lean
+2026-12-04T23:26:40.7633939Z 'Erdos132.DiameterArc.diameter_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:40.8102378Z Lean exit 0
+2026-12-04T23:26:40.8271472Z Axiom audit passed for DiameterCount.lean
+2026-12-04T23:26:40.8302220Z ##[endgroup]
+2026-12-04T23:26:40.8313704Z ##[group]AllDiameter
+2026-12-04T23:26:40.8323329Z 4c326cbfe5279516c553e1e09883e7a78bb09689c6624a4b5e62f326ffd7f1d5  AllDiameter.lean
+2026-12-04T23:26:40.8324634Z + lean -o AllDiameter.olean AllDiameter.lean
+2026-12-04T23:26:43.7682446Z 'Erdos132.DiameterArc.one_le_rare_of_two_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:43.7683728Z 'Erdos132.DiameterArc.all_rare_of_diameter_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:43.7684384Z 'Erdos132.DiameterArc.twice_rare_ge_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-04T23:26:43.9104702Z Lean exit 0
+2026-12-04T23:26:43.9272089Z Axiom audit passed for AllDiameter.lean
+2026-12-04T23:26:43.9302784Z ##[endgroup]
