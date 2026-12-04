@@ -10,10 +10,10 @@ fiber identity is independent of the odd-order Fourier arguments.
 
 namespace W34GroupSigned
 
-variable {G : Type*} [AddCommGroup G] [DecidableEq G]
+variable {G : Type*}
 
 /-- The exact cardinality-three uniqueness condition used in Erdos241.f. -/
-def IsB3 (A : Finset G) : Prop :=
+def IsB3 [AddCommGroup G] (A : Finset G) : Prop :=
   ∀ m₁ m₂ : Multiset G,
     m₁.card = 3 → m₂.card = 3 →
     (∀ x ∈ m₁, x ∈ A) →
@@ -23,7 +23,7 @@ def IsB3 (A : Finset G) : Prop :=
 /-- A signed triple whose negative entry differs from both positive entries
 has a unique negative entry and unique unordered positive pair. Repetitions
 within the positive pair are allowed. -/
-theorem signedTriple_unique
+theorem signedTriple_unique [AddCommGroup G]
     {A : Finset G} (hB3 : IsB3 A)
     {a b c d e f : G}
     (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A)
@@ -84,6 +84,8 @@ theorem pair_eq_cases
       (Multiset.cons_inj_right e).mp hpair
     exact (Multiset.cons_inj_left (0 : Multiset G)).mp hs
 
+variable [AddCommGroup G] [DecidableEq G]
+
 abbrev Triple (G : Type*) := (G × G) × G
 
 def signedValue (p : Triple G) : G := p.1.1 + p.1.2 - p.2
@@ -102,7 +104,15 @@ def indicator (S : Finset G) (x : G) : ℤ := if x ∈ S then 1 else 0
 theorem mem_tripleFiber {A : Finset G} {x : G} {p : Triple G} :
     p ∈ tripleFiber A x ↔
       p.1.1 ∈ A ∧ p.1.2 ∈ A ∧ p.2 ∈ A ∧ p.1.1 + p.1.2 - p.2 = x := by
-  simp only [tripleFiber, signedValue, Finset.mem_filter, Finset.mem_product, and_assoc]
+  constructor
+  · intro hp
+    rcases Finset.mem_filter.mp hp with ⟨hpA, hval⟩
+    rcases Finset.mem_product.mp hpA with ⟨hab, hc⟩
+    rcases Finset.mem_product.mp hab with ⟨ha, hb⟩
+    exact ⟨ha, hb, hc, hval⟩
+  · rintro ⟨ha, hb, hc, hval⟩
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_product.mpr ⟨Finset.mem_product.mpr ⟨ha, hb⟩, hc⟩, hval⟩
 
 theorem mem_signedSupport {A : Finset G} {x : G} :
     x ∈ signedSupport A ↔ ∃ p, p ∈ tripleFiber A x := by
@@ -315,9 +325,21 @@ theorem doubled_sum_eq_coordinates
     · simpa only [Multiset.sum_cons, Multiset.sum_zero, add_zero, add_assoc] using hs
   have had : a = d := by
     by_contra h
-    have hc := congrArg (Multiset.count a) hm
-    by_cases hab : a = b <;> by_cases hae : a = e <;>
-      simp [h, Ne.symm h, hab, hae, eq_comm] at hc
+    have haMem : a ∈ d ::ₘ d ::ₘ e ::ₘ (0 : Multiset G) := by
+      rw [← hm]
+      simp
+    have hae : a = e := by simpa [h] using haMem
+    rw [← hae] at hm
+    have hSwap : (a ::ₘ d ::ₘ d ::ₘ (0 : Multiset G)) =
+        (d ::ₘ d ::ₘ a ::ₘ (0 : Multiset G)) := by
+      calc
+        _ = (d ::ₘ a ::ₘ d ::ₘ (0 : Multiset G)) := Multiset.cons_swap a d _
+        _ = _ := congrArg (fun q : Multiset G => d ::ₘ q)
+          (Multiset.cons_swap a d (0 : Multiset G))
+    have hPair := (Multiset.cons_inj_right a).mp (hm.trans hSwap.symm)
+    rcases pair_eq_cases hPair with ⟨had, _⟩ | ⟨had, _⟩
+    · exact h had
+    · exact h had
   refine ⟨had, ?_⟩
   rw [← had] at hs
   exact add_left_cancel hs

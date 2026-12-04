@@ -137,7 +137,7 @@ theorem diagonal_deficit_identity
         3 * ((A.card - 1 : ℕ) : ℝ) * ((A.card - 2 : ℕ) : ℝ) := by
     exact_mod_cast coordinate_deficit_identity hB3 hF hi
   rw [Nat.cast_sub h1, Nat.cast_sub hsize] at hc
-  norm_num at hc
+  norm_num only at hc
   have hs := sum_blockVector_sq hF i
   simp only [pow_two] at hs
   rw [hs]
@@ -172,7 +172,8 @@ theorem centeredLabel_sum {A : Finset ℕ} (hA : 0 < A.card) :
   simp only [centeredLabel, Finset.sum_sub_distrib]
   simp only [Finset.sum_const, nsmul_eq_mul]
   dsimp only [meanLabel]
-  field_simp [hcard] <;> ring
+  field_simp [hcard]
+  ring
 
 theorem centeredLabel_sum_sq_pos {A : Finset ℕ} (hA : 2 ≤ A.card) :
     0 < ∑ i ∈ A, centeredLabel A i ^ 2 := by

@@ -5,7 +5,7 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-04T22:51:31Z",
+  "timestamp": "2026-12-04T22:53:58Z",
   "status": "IN_PROGRESS",
   "operations_claim_commit": "853bbe7097dc7c54502f3c9aa3e98cfb454cfed3",
   "generation": 1,
@@ -45,7 +45,7 @@
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Repair the four direct source errors from the 346-declaration request, then trigger the next exact development check. The main asymptotic theorem remains unproved.",
+  "next_action": "Inspect the corrected 346-declaration request; continue toward the still-open coefficient-one asymptotic.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "fac77e3b29c9f8c4c8a709d546b297b212020981",
@@ -89,37 +89,26 @@
     "official_checked": false
   },
   "pending_development_check": {
-    "status": "failed_diagnostics_under_repair",
-    "requested_at": "2026-12-04T22:36:31Z",
+    "status": "requested_unverified",
+    "requested_at": "2026-12-04T22:53:58Z",
     "module_count": 47,
     "requested_declarations": 346,
-    "request_sha256": "721b5db9da52fe029c63c8f1bd0768517dc4e64cd1c8249885af0af55f7f1c4c",
-    "new_modules": [
-      "W34GroupFourier",
-      "W34GroupSigned",
-      "W34CyclotomicModes",
-      "W34SignedTransform",
-      "W34OddGroupGap"
-    ],
+    "request_sha256": "cd6872fb0825654d994ce9f473addf6516f53fdec8dc36993a901000f4907dbe",
+    "new_modules": [],
     "driver_sha256": "a3adf16687f1ccf4784640ff33daea607dd86f0d4e1ccc661723f7b8b8ba6cf7",
     "source_sha256": {
-      "W34CoordinateIncidence": "2a04395a605969b5fc3e203f765ca75481eb2fa59c78c74e7e9573b4b00ba97d",
-      "W34SixFiberCover": "b97b7734488a371fb46572f3c66b61999259bc1b72f1b00f09f51b673c2b6a21",
-      "W34RepeatedExceptions": "adaa66fe7cbca98afdf6d67915e05ef551b9996cbe9ac9c80b53b3f5f246b6db",
-      "W34SignedPairCounts": "7459a756826b9ed7e7f7109f340ec3949a1c7705e35455315de7ff01e99aeb78",
-      "W34GroupFourier": "d017b5d8d615b69fe683482a56b65ccb51c59b324bdd6d279bb0fcf6509d8daa",
-      "W34GroupSigned": "255e58fae2b40ef5a338ddccdc8f629d3a814db7e17c6227af7cbbe4fc4e3ae5",
-      "W34CyclotomicModes": "8c1c7a4ab88b8aa791d1ace23f2058825583a56ea97443089b1a4fb1fdd3a975",
-      "W34SignedTransform": "315a51d814a5b663f6a265786f93780b958756e88dac8693b5c966a013a7d681",
-      "W34OddGroupGap": "cc7b76a9ccd2c9d78d39a74f8c43877037c6e44584180dc056ced35e3537c70d"
+      "W34PackingVectors": "8f0d72019e2fb9d604b75c878be01a545d47ad5887b8dd5c0c576d0e7578cd95",
+      "W34GroupFourier": "164fd7ee58e271e15ce49b17bb50631a51065e78e2352250d19f9ea0e735c3d8",
+      "W34SignedPairCounts": "701420a5e300e9a8d8e4afa387ebc9be7f0eea84a9cbb2af8c26ec6663e57a4e",
+      "W34GroupSigned": "9eb6efee64c45643902f2d451065029431af2553027183fcd4c6935c77e6a7cd"
     },
     "repairs": [
-      "Split each conditional finite-set fiber before summing its cardinality in CoordinateIncidence.",
-      "Use explicit positive and negative tag-split finite-set identities before applying the SignedPairCounts rewrites; two new audited lemmas expose these identities.",
-      "Match the explicit triple-label sums on both sides of SixFiberCover's integer equality.",
-      "Remove the two unused Nat.mul_left_comm simp arguments in RepeatedExceptions."
+      "Use explicit Finset.mem_filter directions in the two SignedPairCounts tag equivalences.",
+      "Preserve the union-membership filtered finset when normalizing casts in PackingVectors and split the unnecessary focused tactic.",
+      "Transpose the two finite double sums explicitly in GroupFourier and narrow the Fintype assumptions.",
+      "Use explicit filter/product membership and multiset cancellation in GroupSigned; remove unused typeclass assumptions."
     ],
-    "prior_failed_run_id": 47437590412,
+    "prior_failed_run_id": 47439684362,
     "upstream_prerequisite": "FormalConjectures.ErdosProblems.«241»",
     "prerequisite_scope": "Pinned definition import only; upstream admitted conjectures are not used as proofs.",
     "finite_energy_gap_candidate": "For a repeated-multiset B3 set A with 6 <= |A| and nonzero integer t, E6(A,t) < (2-1/5000)|A|^3 + 67|A|^2, and its non-strict consequence.",
@@ -127,11 +116,7 @@
     "packing_scope": "The full finite packing and energy-gap candidate remains unverified until the complete dependency chain passes. This receipt does not prove the original interval asymptotic.",
     "official_checked": false,
     "perfect_recurrence_scope": "Three conditional arithmetic and finite-sum obstructions. No Fourier, B3, or arithmetic-realization bridge is formalized by this module.",
-    "additional_scope": "The new 40-declaration finite-group chain concerns signed-sum coverage under explicit odd finite abelian group and B3 hypotheses. Its Fourier, spatial, cyclotomic, transform and noncoverage statements remain candidates for this exact run. The existing PerfectRecurrence module has passed as conditional arithmetic only. Neither the written hole divergence nor the interval coefficient-one conjecture is proved by the current receipt.",
-    "actual_run_id": 47439684362,
-    "actual_source": "ec7ccec418b5b72d7e81fe5de107ecb025cc5739",
-    "passing_modules": 35,
-    "passed_declarations": 245
+    "additional_scope": "The manifest retains all 346 candidate declarations. The prior 245 audited declarations and finite six-tuple cover are recorded in the original failed receipt. The remaining finite packing and odd-group conclusions, and especially the coefficient-one interval root, are not yet certified."
   },
   "latest_failed_development_check": {
     "status": "development_failed",

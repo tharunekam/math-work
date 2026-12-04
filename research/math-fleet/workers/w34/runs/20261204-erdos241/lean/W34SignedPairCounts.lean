@@ -130,6 +130,7 @@ theorem positive_pair_tag_split (L R : Finset Triple) (i j : ℕ) :
   · apply congrArg Finset.card
     ext z
     simp only [Finset.mem_filter, positiveLabels]
+    exact ⟨Finset.mem_filter.mp, Finset.mem_filter.mpr⟩
   · apply congrArg Finset.card
     ext z
     simp only [Finset.mem_filter, positiveLabels, Finset.mem_singleton]
@@ -149,6 +150,7 @@ theorem negative_pair_tag_split (L R : Finset Triple) (i j : ℕ) :
   · apply congrArg Finset.card
     ext z
     simp only [Finset.mem_filter, negativeLabels]
+    exact ⟨Finset.mem_filter.mp, Finset.mem_filter.mpr⟩
 
 /-- Two positive labels use the singleton choices from the negative part. -/
 theorem card_block_positive_pair

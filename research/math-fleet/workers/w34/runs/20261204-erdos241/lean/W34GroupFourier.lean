@@ -12,7 +12,7 @@ open scoped BigOperators ComplexConjugate
 
 namespace W34GroupFourier
 
-variable {G : Type*} [AddCommGroup G] [Fintype G]
+variable {G : Type*} [AddCommGroup G]
 
 noncomputable def amplitude (A : Finset G) (χ : AddChar G ℂ) : ℂ :=
   ∑ a ∈ A, χ a
@@ -28,13 +28,13 @@ theorem power_zero (A : Finset G) :
     power A 0 = (A.card : ℝ)^2 := by
   simp [power, amplitude_zero]
 
-theorem amplitude_norm_le (A : Finset G) (χ : AddChar G ℂ) :
+theorem amplitude_norm_le [Fintype G] (A : Finset G) (χ : AddChar G ℂ) :
     ‖amplitude A χ‖ ≤ (A.card : ℝ) := by
   calc
     _ ≤ ∑ a ∈ A, ‖χ a‖ := norm_sum_le _ _
     _ = _ := by simp [χ.norm_apply]
 
-theorem power_le (A : Finset G) (χ : AddChar G ℂ) :
+theorem power_le [Fintype G] (A : Finset G) (χ : AddChar G ℂ) :
     power A χ ≤ (A.card : ℝ)^2 := by
   have h := amplitude_norm_le A χ
   have hn := norm_nonneg (amplitude A χ)
@@ -42,7 +42,7 @@ theorem power_le (A : Finset G) (χ : AddChar G ℂ) :
   unfold power
   nlinarith [mul_nonneg (sub_nonneg.mpr h) (add_nonneg hm hn)]
 
-theorem power_as_character_sum (A : Finset G) (χ : AddChar G ℂ) :
+theorem power_as_character_sum [Fintype G] (A : Finset G) (χ : AddChar G ℂ) :
     (power A χ : ℂ) = ∑ p ∈ A ×ˢ A, χ (p.1-p.2) := by
   calc
     _ = amplitude A χ * conj (amplitude A χ) := by
@@ -50,8 +50,9 @@ theorem power_as_character_sum (A : Finset G) (χ : AddChar G ℂ) :
     _ = _ := by
       simp only [amplitude, map_sum, Finset.sum_mul, Finset.mul_sum, Finset.sum_product,
         sub_eq_add_neg, AddChar.map_add_eq_mul, AddChar.map_neg_eq_conj]
+      exact Finset.sum_comm
 
-theorem sum_power (A : Finset G) :
+theorem sum_power [Fintype G] (A : Finset G) :
     (∑ χ : AddChar G ℂ, power A χ) = (Fintype.card G : ℝ) * (A.card : ℝ) := by
   classical
   have hc : (∑ χ : AddChar G ℂ, (power A χ : ℂ)) =
@@ -81,8 +82,9 @@ theorem amplitude_doublePlusSet [DecidableEq G] (A : Finset G)
   rw [Finset.sum_image hinj]
   simp only [Finset.sum_product, addDouble, AddChar.map_add_eq_mul, AddChar.add_apply,
     Finset.sum_mul, Finset.mul_sum]
+  exact Finset.sum_comm
 
-theorem sum_power_times_double [DecidableEq G] (A : Finset G)
+theorem sum_power_times_double [Fintype G] [DecidableEq G] (A : Finset G)
     (hinj : Set.InjOn addDouble (↑(A ×ˢ A) : Set (G × G))) :
     (∑ χ : AddChar G ℂ, power A χ * power A (χ+χ)) =
       (Fintype.card G : ℝ) * (A.card : ℝ)^2 := by
