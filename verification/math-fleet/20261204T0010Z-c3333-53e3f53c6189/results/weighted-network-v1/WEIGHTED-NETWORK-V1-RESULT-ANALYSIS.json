@@ -1,0 +1,108 @@
+{
+  "kind": "actual_completed_hosted_failure_analysis",
+  "run_id": 47276293475,
+  "checked_commit": "f1880e92b3cf549c1e68fd2dd20cb25f9625646b",
+  "raw_receipt_sha256": "113815e1f53cf1d13b117bfdf95d81ba2cf6f0eabb4e3a15c474e3900f142258",
+  "artifact_integrity_passed": true,
+  "helper_check_passed": false,
+  "compiled_modules": [
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "CounterGates35Review",
+    "SignedGateAssembly35Review"
+  ],
+  "actual_axiom_reports": 54,
+  "audit_scope": "successful_modules_only",
+  "failed_modules": [
+    {
+      "module": "WeightedNetwork35Review",
+      "elapsed_seconds": 19.016932408999992,
+      "timeout_seconds": 300,
+      "exit_code": 1,
+      "stopped_for": null,
+      "compiler_error_count": 101,
+      "first_errors": [
+        {
+          "caption": "",
+          "data": "unexpected token 'variable'; expected '_' or identifier",
+          "endPos": {
+            "column": 42,
+            "line": 19
+          },
+          "fileName": "/packet/derived/WeightedNetwork35Review.lean",
+          "isSilent": false,
+          "keepFullRange": true,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 34,
+            "line": 19
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "unexpected token ':'; expected '(', '[', '{' or '\u2983'",
+          "endPos": {
+            "column": 44,
+            "line": 19
+          },
+          "fileName": "/packet/derived/WeightedNetwork35Review.lean",
+          "isSilent": false,
+          "keepFullRange": true,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 42,
+            "line": 19
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "unexpected token ','; expected '(', '[', '{' or '\u2983'",
+          "endPos": {
+            "column": 56,
+            "line": 20
+          },
+          "fileName": "/packet/derived/WeightedNetwork35Review.lean",
+          "isSilent": false,
+          "keepFullRange": true,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 55,
+            "line": 20
+          },
+          "severity": "error"
+        }
+      ],
+      "final_error": {
+        "caption": "",
+        "data": "maximum number of errors (100; from option `maxErrors`) reached, exiting",
+        "endPos": {
+          "column": 12,
+          "line": 217
+        },
+        "fileName": "/packet/derived/WeightedNetwork35Review.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 4,
+          "line": 217
+        },
+        "severity": "error"
+      },
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "source_sha256": "1a982713e93bfbea1cc9c3f2bbd619759c762cef4119a81439dffbd8512736bd",
+      "stdout_sha256": "fdab62f919cffb60492eeeaff04a939e7abc69b57664a73ea5f0ece1f3ab5215",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "interpretation": "The first error is a reserved Lean keyword used as a binder. Subsequent bitValue unknown-identifier errors follow the failed definition, and compilation stops at the configured 100-error threshold. No weighted theorem acceptance is asserted.",
+  "next_step": "Rename the reserved binder variable in a new V2 packet; retain all eleven theorem statements, gate and clause data, and strict six-module acceptance requirements.",
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "state_control_or_lease_changed": false
+}

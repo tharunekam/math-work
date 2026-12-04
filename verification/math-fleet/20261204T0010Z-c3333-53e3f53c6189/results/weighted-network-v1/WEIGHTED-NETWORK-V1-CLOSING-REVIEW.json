@@ -1,0 +1,313 @@
+{
+  "status": "PASS_NO_CONCRETE_LAUNCH_BLOCKER_FOUND_BY_SCOPED_STATIC_REVIEW",
+  "reviewer": "/root/direct_rup_witnesses",
+  "recorded_at": "2026-12-04T05:44:41.565218+00:00",
+  "packet": "hosted-lean-weighted-network-v1",
+  "scope": "Independent read-only closing review of the sealed packet, actual complete driver/workflow deltas, launch builder and new completed-result profile. This is not Lean execution or new helper acceptance.",
+  "packet_inventory": {
+    "total_files_including_manifest": 35,
+    "total_bytes_including_manifest": 368880,
+    "bound_files_excluding_manifest": 34,
+    "bound_bytes_excluding_manifest": 362396
+  },
+  "exact_files": {
+    "hosted-lean-weighted-network-v1/MANIFEST.json": {
+      "sha256": "f40fdcd2ce6105d1c2c66eaf379eb02004d1dbc8376a523d2eb3cb4e12c975ab",
+      "bytes": 6484
+    },
+    "hosted-lean-weighted-network-v1/helper-request.json": {
+      "sha256": "8c7c64aef8eb85d9f77d2a0ac267618f8993dd9fb0c69288572688659da5b255",
+      "bytes": 11973
+    },
+    "hosted-lean-weighted-network-v1/run_hosted.py": {
+      "sha256": "a87713272b0c1b23559f27513a2be0b2ddac8797c41af1e15dc0dbdd58668a19",
+      "bytes": 32262
+    },
+    "hosted-lean-weighted-network-v1/replay.yml": {
+      "sha256": "6e92186b7f4ac1586c77b90f09ab16d644c915ce431cc8551b572d5f39ba2a00",
+      "bytes": 10866
+    },
+    "hosted-lean-weighted-network-v1/run_hosted.sh": {
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4",
+      "bytes": 5541
+    },
+    "c3333-weighted-network-review/MANIFEST.json": {
+      "sha256": "3c384140850e9aa954261bee627400728c2d20ae085927c4ed42540e3c36160e",
+      "bytes": 3956
+    },
+    "c3333-weighted-network-review/WeightedNetwork35Review.lean": {
+      "sha256": "1a982713e93bfbea1cc9c3f2bbd619759c762cef4119a81439dffbd8512736bd",
+      "bytes": 84249
+    },
+    "prepare_weighted_network_launch.py": {
+      "sha256": "de2505f3999bbe1372dbeeafcd6be8b443dfe6cd7dcba51937882bd2fe2f19d2",
+      "bytes": 7630
+    },
+    "prepare_completed_results.py": {
+      "sha256": "310a10957b218949f6cc31cc2051ee5cf88fa58156196f406f917ae4e73f6cf9",
+      "bytes": 17269
+    },
+    "prepare_bridge_update.py": {
+      "sha256": "45e44d5a7d30c023a8e4cc5dec6b5f7c4683889ca06ca2ffdb22b6e1c67475be",
+      "bytes": 11601
+    }
+  },
+  "module_inventory": [
+    {
+      "name": "Geometry35",
+      "source": "derived/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+      "imports": [
+        "OMAStatements.S_oeis_a214294"
+      ],
+      "local_imports": [],
+      "declaration_count": 23
+    },
+    {
+      "name": "Sinz35",
+      "source": "derived/Sinz35.lean",
+      "bytes": 2315,
+      "sha256": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+      "imports": [
+        "Geometry35"
+      ],
+      "local_imports": [
+        "Geometry35"
+      ],
+      "declaration_count": 7
+    },
+    {
+      "name": "Encoding35",
+      "source": "derived/Encoding35.lean",
+      "bytes": 7868,
+      "sha256": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+      "imports": [
+        "Sinz35"
+      ],
+      "local_imports": [
+        "Sinz35"
+      ],
+      "declaration_count": 7
+    },
+    {
+      "name": "CounterGates35Review",
+      "source": "derived/CounterGates35Review.lean",
+      "bytes": 4025,
+      "sha256": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+      "imports": [
+        "Encoding35"
+      ],
+      "local_imports": [
+        "Encoding35"
+      ],
+      "declaration_count": 6
+    },
+    {
+      "name": "SignedGateAssembly35Review",
+      "source": "derived/SignedGateAssembly35Review.lean",
+      "bytes": 10535,
+      "sha256": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+      "imports": [
+        "CounterGates35Review"
+      ],
+      "local_imports": [
+        "CounterGates35Review"
+      ],
+      "declaration_count": 11
+    },
+    {
+      "name": "WeightedNetwork35Review",
+      "source": "derived/WeightedNetwork35Review.lean",
+      "bytes": 84249,
+      "sha256": "1a982713e93bfbea1cc9c3f2bbd619759c762cef4119a81439dffbd8512736bd",
+      "imports": [
+        "SignedGateAssembly35Review"
+      ],
+      "local_imports": [
+        "SignedGateAssembly35Review"
+      ],
+      "declaration_count": 11
+    }
+  ],
+  "new_declarations": [
+    "Packing35.WeightedNetworkReview.cross_level_0_conservation",
+    "Packing35.WeightedNetworkReview.cross_level_1_conservation",
+    "Packing35.WeightedNetworkReview.cross_level_2_conservation",
+    "Packing35.WeightedNetworkReview.cross_level_3_conservation",
+    "Packing35.WeightedNetworkReview.cross_level_4_conservation",
+    "Packing35.WeightedNetworkReview.cross_level_5_conservation",
+    "Packing35.WeightedNetworkReview.cross_gates_conservation",
+    "Packing35.WeightedNetworkReview.cross_formula_eq",
+    "Packing35.WeightedNetworkReview.cross_units_iff",
+    "Packing35.WeightedNetworkReview.cross_units_value",
+    "Packing35.WeightedNetworkReview.cross_exact_three"
+  ],
+  "inventory_and_dependency_evidence": {
+    "required_modules": 6,
+    "required_unique_reports": 65,
+    "retained_modules": 5,
+    "retained_reports": 54,
+    "new_modules": 1,
+    "new_reports": 11,
+    "prior_successful_run": 47267141299,
+    "prior_checked_commit": "a78be2d1a88df4fb667b658f2b2dcf30b2e5360e",
+    "prior_receipt_bytes": 21307,
+    "prior_receipt_sha256": "dcaa3b3f00c8f857024f5ffb629d0f655a531e8069c390057a11f294cc3e89f8",
+    "prior_artifact_integrity_sha256": "f286a2c9dffbd248451e51afafbb0b31d8986b1f1d51de5c415e6977a8164212",
+    "first_five_source_bytes_and_declaration_inventories_retained": true,
+    "retained_sources_and_54_allowed_reports_bound_to_genuine_success": true,
+    "prior_success_accepts_new_request": false
+  },
+  "actual_delta_review": {
+    "baseline": "hosted-lean-signed-gates-v2",
+    "complete_driver_diff_read": true,
+    "driver_delta": "Added WeightedNetwork35Review source/import/cap; changed request kind, revision and counts; changed corresponding error labels and descriptive receipt limitations. Source policy, process commands, dependency-aware scheduling, diagnostics, pin authentication, audit generation and acceptance logic are unchanged.",
+    "complete_workflow_diff_read": true,
+    "workflow_delta": "Only weighted packet identity/prefix, dedicated workflow/name/concurrency/artifact identity and the extra exact weighted-source trigger differ. The existing own-branch restriction remains.",
+    "shell_byte_identical": true,
+    "finalizer_run_block_byte_identical": true,
+    "original_source_authentication_modules": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35"
+    ],
+    "source_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "total_absolute_seconds": 1500,
+    "weighted_module_cap_seconds": 300,
+    "memory_limit_gib": 6,
+    "resource_and_source_policy_increases": false,
+    "strict_acceptance": "All six exact source rows must succeed, all-module audit scope must match the exact inventory, and all 65 distinct declarations must report only the allowed axioms. Failed/skipped sources and partial diagnostics remain false.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "publication_identity": {
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "remote_packet": "verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-weighted-network-v1",
+    "workflow_path": ".github/workflows/c3333-weighted-network.yml",
+    "workflow_name": "C3333 weighted counter network",
+    "concurrency_group": "c3333-weighted-network-53e3f53c6189"
+  },
+  "launch_builder_review": {
+    "concrete_blockers": [],
+    "frozen_packet_and_source_manifest_bytes_verified_before_use": true,
+    "exact_five_retained_sources_and_54_reports_bound_to_pinned_genuine_raw_receipt": true,
+    "exact_new_source_and_eleven_declarations_bound": true,
+    "archived_metadata_now_includes_prepare_completed_results_py": true,
+    "text_only_payload_no_zip_copies": true,
+    "intended_all_paths_new": true,
+    "dedicated_workflow_only": true,
+    "remote_parent_path_absence_preflight_still_required": true,
+    "remote_parent_path_absence_checked_by_this_review": false,
+    "false_new_result_helper_official_full_target_state_claims_preserved": true,
+    "executed_by_this_review": false
+  },
+  "completed_result_profile_review": {
+    "exact_weighted_profile": "hosted-lean-weighted-network-v1",
+    "exact_six_module_inventory_and_23_7_7_6_11_11_report_counts": true,
+    "first_54_declaration_names_equal_signed_v2": true,
+    "exact_eleven_weighted_names": true,
+    "actual_set_accounting": {
+      "original_reports": 69,
+      "current_reports": 65,
+      "overlap": 37,
+      "union_reports": 97,
+      "union_modules": 13
+    },
+    "accounting_interpretation": "The 13-module / 97-declaration union is conditional on current success and compares against the original successful 10-module / 69-report check only; 37 declaration names overlap. It does not claim that the current or any other active packet passed.",
+    "actual_run_request_receipt_artifact_binding_retained": true,
+    "existing_diagnostic_profiles_keep_full_pattern_acceptance_and_progress_false": true,
+    "result_archive_new_prefix_and_remote_absence_preflight_retained": true,
+    "executed_by_this_review": false
+  },
+  "closing_command": "python3 -B hosted-lean-weighted-network-v1/review/static_check.py --packet hosted-lean-weighted-network-v1 --check-manifest",
+  "closing_command_invocations_by_this_review": 1,
+  "closing_command_exit_code": 0,
+  "static_group_count": 13,
+  "static_result": {
+    "status": "WEIGHTED_HOSTED_PACKET_STATIC_PASS_NEW_SOURCE_UNCOMPILED",
+    "packet_kind": "hosted_weighted_network",
+    "packet_revision": 1,
+    "module_count": 6,
+    "theorem_count": 65,
+    "dependency_theorem_count": 54,
+    "new_theorem_count": 11,
+    "request_sha256": "8c7c64aef8eb85d9f77d2a0ac267618f8993dd9fb0c69288572688659da5b255",
+    "driver_sha256": "a87713272b0c1b23559f27513a2be0b2ddac8797c41af1e15dc0dbdd58668a19",
+    "workflow_sha256": "6e92186b7f4ac1586c77b90f09ab16d644c915ce431cc8551b572d5f39ba2a00",
+    "checks": {
+      "python_json_shell_syntax": "PASS",
+      "exact_six_module_65_report_closure_54_checked_plus_11_new": "PASS",
+      "frozen_sources_pins_policy_imports_and_exact_axiom_print_inventory": "PASS",
+      "generated_exact_audit_source": "PASS",
+      "frozen_exact_counter_references_bound_without_generator_rerun": "PASS",
+      "genuine_signed_v2_all_five_sources_and_54_allowed_reports": "PASS",
+      "whole_driver_diff_limited_to_inventory_identity_and_descriptive_limits": "PASS",
+      "compiler_scheduler_diagnostics_pin_checks_and_acceptance_logic_unchanged": "PASS",
+      "same_1320_source_180_audit_bounds_and_original_three_authentication": "PASS",
+      "dedicated_workflow_name_path_group_and_twelve_exact_triggers": "PASS",
+      "shell_finalizer_permissions_actions_and_upload_unchanged": "PASS",
+      "previously_executed_runtime_preserved_without_repeating_controls": "PASS",
+      "provenance_manifests_protected_packets_and_privacy_guard": "PASS"
+    },
+    "manifest_checked": {
+      "sha256": "f40fdcd2ce6105d1c2c66eaf379eb02004d1dbc8376a523d2eb3cb4e12c975ab",
+      "bound_files": 34,
+      "bound_bytes": 362396
+    },
+    "new_source_kernel_checked": false,
+    "lean_executed": false,
+    "controls_rerun": false,
+    "network_requests": 0,
+    "git_writes": 0,
+    "hosted_jobs_started": 0,
+    "official_checked": false,
+    "full_root_accepted": false,
+    "publication_ready": false
+  },
+  "source_scope": {
+    "saved_counter": "cross_exact_three",
+    "gates": 66,
+    "input_occurrences": 69,
+    "clauses": 903,
+    "base_clause_rows_inclusive": [
+      60494,
+      61396
+    ],
+    "six_level_conservation_derived_from_gate_arithmetic": true,
+    "global_weighted_identity_is_a_premise": false,
+    "prior_source_shape_review_no_concrete_blocker": true,
+    "new_source_kernel_checked": false,
+    "new_source_resource_behavior_measured": false,
+    "excluded_claims": [
+      "constructive auxiliary extension",
+      "physical interpretation of boundary variables",
+      "other twenty counter networks",
+      "complete strengthened-CNF connection",
+      "kernel refutation",
+      "other budget orbits",
+      "official A214294 target acceptance"
+    ]
+  },
+  "review_actions": {
+    "frozen_inputs_modified": false,
+    "own_new_review_artifact_only": true,
+    "lean_executed": false,
+    "historical_controls_rerun": false,
+    "generators_rerun": false,
+    "network_requests": 0,
+    "hosted_jobs_started": 0,
+    "git_writes": 0,
+    "zip_copies": 0,
+    "state_control_or_target_lease_changed": false
+  },
+  "new_hosted_result_observed": false,
+  "helper_check_passed": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "actual_completed_hosted_failure_analysis",
+  "run_id": 47274716696,
+  "checked_commit": "d560b54641fa42cf24e2a841edbb47b043f151b4",
+  "raw_receipt_sha256": "bb42e2bf84768b3b2f1f5b239fc73783e58f4ef8f6e8da3b4b397b5a2cb58871",
+  "artifact_integrity_passed": true,
+  "helper_check_passed": false,
+  "compiled_modules": [
+    "Geometry35",
+    "Sinz35",
+    "Encoding35",
+    "Component35Review",
+    "Projection35Review",
+    "RegionEncoding35Review",
+    "ConcreteCatalog35Review",
+    "CounterGates35Review",
+    "PhysicalSymmetry35Review",
+    "BudgetNormalization35Review",
+    "PhysicalBudgetNormalization35Review"
+  ],
+  "actual_axiom_reports": 165,
+  "audit_scope": "successful_modules_only",
+  "failed_modules": [
+    {
+      "module": "PatternNormalization35Review",
+      "elapsed_seconds": 890.105164296,
+      "timeout_seconds": 900,
+      "exit_code": -9,
+      "stopped_for": null,
+      "compiler_error_count": 0,
+      "first_errors": [],
+      "final_error": null,
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 44\noom 1\noom_kill 1\noom_group_kill 0\nsock_throttled 0\n",
+      "source_sha256": "3a42f9fb0eb56740c040531538f17fe64cdfef6a339bcf6364a3d92ced77be45",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "interpretation": "The Pattern process was killed after 890.105 seconds. Its cgroup reports one OOM kill; empty logs do not identify the failing internal declaration. The 900-second watchdog did not stop it.",
+  "next_step": "Full Pattern V4 still fails; new bounded prefixes will locate the remaining resource boundary without changing the required full-module inventory.",
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false,
+  "state_control_or_lease_changed": false
+}
