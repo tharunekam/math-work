@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T21:35:32.311623+00:00",
+  "recorded_at_utc": "2026-12-04T21:56:04.966694+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -181,6 +181,16 @@
       "kind": "facet_cloning_obstruction_and_imbalance",
       "result": "Exact two-facet optimization is e0+e1+\u03b1(H0\u2229H1). Global edge extremality implies each direction p_i\u22651/2 and |degree Fourier coefficient{i}|\u2264p_i\u22121/2. Literal cloning loses two edges in a regular global Q4 optimum.",
       "verification": "Ordinary intersection-independence and clone comparison reviewed;3072independent-set masks checked in the explicit24-edge Q4 graph. Only first-order degree variation is controlled; no full variance reduction is claimed."
+    },
+    {
+      "kind": "facet_regularization_and_direction_obstruction",
+      "result": "Exact degree-Fourier estimates leave a growing middle-order variance gap; a nonregular Q3 global optimum blocks every literal facet clone. The regular paired-parity family is lexicographically optimal under replacing any full coordinate direction.",
+      "verification": "Ordinary proofs reviewed by root; no Lean certification. They rule out specific normalization inferences, not the root theorem."
+    },
+    {
+      "kind": "conditional_curvature_partition_bound",
+      "result": "A partition into subcubes gives rho<=1/2+mean(codimension)/(2n)+1/(2sqrt(n))+2^(-4/3)*mean(internal curvature variance)^(1/3). Mean codimension equals the entropy of the piece label in bits.",
+      "verification": "Ordinary finite derivation from the measured-curvature bound, boundary counting and Jensen. Independent review pending; no general existence of low-entropy, low-variance partitions proved."
     }
   ],
   "verifier": {
@@ -188,7 +198,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run14 fully passed the conditional asymptotic interface43audits. Packet15 checks weighted direction means and coordinate subsets,50audits. Root remains1sorry.",
+    "status": "Run15 rejected the entire weighted-direction source after four elaboration failures; no new audits accepted. Previously verified average-even-face and conditional asymptotic helpers remain valid. Root remains1sorry.",
     "official_checked": false,
     "attempts": [
       {
@@ -388,10 +398,26 @@
         "artifact_zip_sha256": "a9afd5ee4a18aebbce4819e6773c09f251450dacf73a9809db8a07e1cbabc637",
         "receipt_path": "receipts/run-47426699468",
         "official_checked": false
+      },
+      {
+        "run_id": 47430152595,
+        "job_id": 145380988808,
+        "commit": "4f131938338d133f91e2d0a2259a27f30c460f92",
+        "status": "exploratory_compile_failed",
+        "compile_exit_codes": [
+          1
+        ],
+        "allowed_axiom_audits": 0,
+        "artifact_id": 15891598253,
+        "artifact_zip_sha256": "ed46996971867f387695562d3a7ddb8edd6a9d942744e71bad2af6a2194bfaf3",
+        "checksums_verified": 29,
+        "receipt_path": "receipts/run-47430152595",
+        "official_checked": false,
+        "failure_scope": "Five elaboration diagnostics at four proof sites: numeral normalization, finite sum ordering, an opaque local definition in a cast, and a multiplication-inequality theorem name. Entire failed source rejected; correction in preparation."
       }
     ],
     "active_run": null,
-    "pending_request_sha256": "d215ac868a60c6203dd4a27b8f6f16913b6672ad14e87c90625ffbe35252579d"
+    "pending_request_sha256": null
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {
@@ -409,5 +435,11 @@
     "certified_local_obstruction": "Exact critical-face and coloring certificates show every683-edge C4-free graph removes\u22656 and adds\u22657 edges relative to the immutable682 seed; symmetric difference\u226513. Ordinary exhaustive certificate, not Lean or global nonexistence.",
     "completed_receipt": "overlap/q8-683/completed-search-receipt.json",
     "search_summary": "900seconds,340453481cover moves,68restarts; best683candidate has2C4s. Generic/facet MILP yielded no feasible candidate. All timeouts remain inconclusive."
+  },
+  "latest_upstream_refresh": {
+    "path": "research/upstream-refresh-20261204T2154Z.json",
+    "main_commit": "c16d58c64351b9e3b7738bf1b3793c8d71d05cfa",
+    "root_proof_get_status": 404,
+    "tools_and_catalog_blob_identical_to_checker_pin": true
   }
 }
