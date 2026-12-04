@@ -6,7 +6,7 @@
   "claim_commit": "c924bde829931155c2e22a32eb920ac7b9bda73f",
   "branch": "verification/northwest-catalog-repair-e88d2515-20261204",
   "packet": "cleanup/northwest-catalog-semantics-repair-11d05b8c/hosted",
-  "status": "PREPARED_FOR_PINNED_COMPILE",
+  "status": "REPAIRING_TWO_REMAINING_MODULES",
   "required_modules": 21,
   "required_axiom_reports": 206,
   "candidate_source_bytes": 276261,
@@ -20,7 +20,7 @@
     "CornerSavedBlockerReview"
   ],
   "workflow_path": ".github/workflows/northwest-catalog-repair-e88d2515.yml",
-  "workflow_run": null,
+  "workflow_run": 47412235115,
   "helper_check_passed": false,
   "official_checked": false,
   "full_root_accepted": false,
@@ -41,5 +41,28 @@
     "git_blob": "5cab1cea745e5d23e62405222b4c1116d9242da7",
     "workflow_run": 47411501474,
     "observed_result": "not_yet_checked_by_this_run"
-  }
+  },
+  "workflow_conclusion": "failure",
+  "checked_source": "fba3a4dc9167609ab486cf50fb5b1f798f434fe5",
+  "pull_request": 172,
+  "receipt": "cleanup/northwest-catalog-semantics-repair-11d05b8c/receipts/run-47412235115/final-receipt.json",
+  "receipt_sha256": "bb2c84ef00588f6392e9ea7766d87a5c9630279c91a8831fa638f4e9b37807f8",
+  "compiled_modules": 19,
+  "observed_axiom_reports": 179,
+  "verified_candidate_modules": [
+    "CounterCap3SavedReview",
+    "CornerSlotDecodeReview",
+    "CornerIncidenceReview"
+  ],
+  "remaining_modules": [
+    "CornerSavedBlockerReview",
+    "CornerBlockerNumericReview"
+  ],
+  "owner_parallel_blocker_work": {
+    "pull_request": 171,
+    "commit": "232516957d963249fbf49c7a90532dbdb1892476",
+    "modules": 31,
+    "theorems": 221
+  },
+  "next_action": "Use the accepted counter/decoder/incidence bytes. Repair Numeric's dependent decide rewrite. Review and coordinate with the original owner's new separately compiled blocker groups before scheduling another full helper run."
 }
