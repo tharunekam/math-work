@@ -69,7 +69,7 @@ theorem index_succ (s : ℂ) (d : ℕ) (f : Seq) :
     tr s (d+1) (fun j => (j:ℂ)*f j) =
       ((d:ℂ)+1)*(tr s (d+1) f-s*tr s d f) := by
   let e : Seq := fun j => f (j+1)
-  have he : (fun j => (j:ℂ)*f j)=lower e := by
+  have he : (fun j : ℕ => (j:ℂ)*f j)=lower e := by
     funext j
     cases j <;> simp [lower,e]
   have hl := linear s 1 s d e f

@@ -23,7 +23,7 @@ jobs:
       MANIFEST_SHA256: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
       SOURCE_DIR: research/lefttosolve/arxiv-2602.07563/lean
       MODULES_JSON: |
-        [{"name":"RankFiveBoxData","sha256":"e972a2f3487d6f60db2a5969ff766b2e959ccd2511056a72ca3cb9375f6b5df7","declarations":["WastlundRankFiveBoxData.raw"]},{"name":"RankFiveBoxSeparator","sha256":"3006192043bc5bac6e04b86689cbea2d24ef039458979f8de4aaa5cc65785897","declarations":["WastlundRankFiveBoxSeparator.norm_eval_le","WastlundRankFiveBoxSeparator.eval_re_pos","WastlundRankFiveBoxSeparator.patch"]},{"name":"RankFiveBoxArithmetic","sha256":"8db9249de8cb1b4e1e7a1474dc05eb2c753f38c9b0f76a3e11d3d4b7be2c9d6d","declarations":["WastlundRankFiveBoxArithmetic.accepted"]},{"name":"RankFiveBoxRecurrence","sha256":"00b433ab98ef80576c5037bde43938e391934c114890a04877650b126198f5a5","declarations":["WastlundRankFiveBoxRecurrence.forwardNumerator"]},{"name":"RankFiveDirectModel","sha256":"8ee83acd8ee64c857a22c06f45547d60b304074ba88d23209599b25a02e8881d","declarations":["WastlundRankFiveDirect.difference"]},{"name":"RankFiveBoxTransfer","sha256":"26ed2d80029df8a101172f19e37ca9fa12f0fd02af9bc8e020acc4d4f092da8c","declarations":["WastlundRankFiveBoxTransfer.transform","WastlundRankFiveBoxTransfer.concrete_ne_zero"]},{"name":"RankFiveDirectBindingCore","sha256":"951c206b23afd9248ebc8c25ff9504ce65b36d8cd79e4efe4231f3d22671f0f4","declarations":["WastlundRankFiveDirect.value_pair","WastlundRankFiveDirect.forward_table_of_identity"]},{"name":"RankFiveDirectConsequence","sha256":"dac3138bf41cc33d18a9b1e76ff6f128e0c970edde9d0f52cce881fd50b13042","declarations":["WastlundRankFiveDirectDisk.forward_of_identity","WastlundRankFiveDirectDisk.spectral_of_identity"]},{"name":"RankFiveDirectGridBase","sha256":"17db2c176baa5f2bb6a46d128eace87d89d83d0c72fbacc379ae1c275299061a","declarations":["WastlundRankFiveDirect.y_step","WastlundRankFiveDirect.xy_step"]},{"name":"RankFiveDirectRows0","sha256":"46e2b748a3bbc143c2f82c776a5e96818687136f986dc3b4d373f8bd8eca9e31","declarations":["WastlundRankFiveDirect.checked0","WastlundRankFiveDirect.checked1","WastlundRankFiveDirect.checked2","WastlundRankFiveDirect.checked3"]},{"name":"RankFiveDirectRows4","sha256":"1bad2f3adfba5e9af3270c5fe948b93ec3f8820076862273b20a54b8d2a32ec2","declarations":["WastlundRankFiveDirect.checked4","WastlundRankFiveDirect.checked5","WastlundRankFiveDirect.checked6","WastlundRankFiveDirect.checked7"]},{"name":"RankFiveDirectRows8","sha256":"a92f9008b6b0ce21d2b736616483624ad84f16057d17b94ac6f11fa18ecce8a9","declarations":["WastlundRankFiveDirect.checked8","WastlundRankFiveDirect.checked9","WastlundRankFiveDirect.checked10","WastlundRankFiveDirect.checked11"]},{"name":"RankFiveDirectRows12","sha256":"3c7fa576cd0f6c812a249f4962f82192bc8b3dc3dbd4d6f883d1accf716449c1","declarations":["WastlundRankFiveDirect.checked12","WastlundRankFiveDirect.checked13","WastlundRankFiveDirect.checked14","WastlundRankFiveDirect.checked15"]},{"name":"RankFiveDirectGridJoined","sha256":"edc8cf9e471737cfef7ff8c58359577142badabdd2f32266bda98da9c7b6e67e","declarations":["WastlundRankFiveDirect.checked","WastlundRankFiveDirect.grid_zero"]}]
+        [{"name":"QueuePivotRatio","sha256":"a5ec4deff8d28ef1eff8e460c23591019651711c03a460b350ff530f0d417055","declarations":["WastlundQueuePivotRatio.paired","WastlundQueuePivotRatio.damping","WastlundQueuePivotRatio.slack"]},{"name":"QueueBinomialTranslation","sha256":"123160347920c2fd04665db9820152a7950450b11cbf48c070aea48a2b59af68","declarations":["WastlundQueueBinomialTranslation.linear","WastlundQueueBinomialTranslation.locality","WastlundQueueBinomialTranslation.combine","WastlundQueueBinomialTranslation.unshifted","WastlundQueueBinomialTranslation.lower_succ","WastlundQueueBinomialTranslation.index_succ","WastlundQueueBinomialTranslation.norm_bound"]},{"name":"QueueCenteredRow","sha256":"42e5d8fe5f9f2d06e8ec46b30fef7c789e6c42c60fe8981542f7a01ca9b15381","declarations":["WastlundQueueCenteredRow.centered","WastlundQueueCenteredRow.change_center","WastlundQueueCenteredRow.step_bound"]}]
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
@@ -106,6 +106,7 @@ jobs:
               return run.stdout.decode()
 
           failed_modules = []
+          compiled = []
           for spec in json.loads(env["MODULES_JSON"]):
               name = spec["name"]
               filename = name + ".lean"
@@ -124,16 +125,22 @@ jobs:
                   continue
               print(f"Compiled {filename} (exit 0, SHA-256 {digest})", flush=True)
               record = {"path": str(path), "sha256": digest, "bytes": len(src), "compile_exit": 0, "declarations": {}}
-              decls = spec["declarations"]
-              driver = f"import {name}\n" + "".join(f"#print axioms {d}\n" for d in decls)
-              audit = work / (name + "AxiomAudit.lean")
+              compiled.append((name, spec["declarations"], record))
+          if compiled:
+              audit = work / "CompleteAxiomAudit.lean"
+              decls = [d for _, ds, _ in compiled for d in ds]
+              owners = {d: r for _, ds, r in compiled for d in ds}
+              if len(owners) != len(decls):
+                  raise SystemExit("duplicate declaration in combined audit")
+              driver = "".join(f"import {n}\n" for n, _, _ in compiled)
+              driver += "".join(f"#print axioms {d}\n" for d in decls)
               audit.write_text(driver)
-              (out / (name + ".audit.lean")).write_text(driver)
-              raw = lean([str(audit)], out / (name + ".axioms.log"))
+              (out / audit.name).write_text(driver)
+              raw = lean([str(audit)], out / "combined.axioms.log")
               print(raw.rstrip(), flush=True)
               chunks = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", raw)
               if chunks[0].strip() or len(chunks) != 1 + len(decls):
-                  raise SystemExit(f"{name}: incomplete or unexpected combined axiom audit")
+                  raise SystemExit("incomplete combined axiom audit")
               for decl, raw in zip(decls, chunks[1:], strict=True):
                   (out / (decl + ".axioms.log")).write_text(raw)
                   message = " ".join(raw.split())
@@ -146,11 +153,11 @@ jobs:
                       raise SystemExit(f"unrecognized output for {decl}: {message}")
                   if set(axioms) - allow:
                       raise SystemExit(f"{decl} uses a disallowed axiom: {axioms}")
-                  record["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
-              receipt["modules"].append(record)
+                  owners[decl]["declarations"][decl] = {"axioms": axioms, "audit_exit": 0}
+              receipt["modules"].extend(r for _, _, r in compiled)
           if failed_modules:
               raise SystemExit("Modules failed to compile: " + ", ".join(failed_modules))
-          receipt["audit_mode"] = "one driver per module, one #print axioms command per declaration"
+          receipt["audit_mode"] = "one combined driver, one #print axioms command per declaration"
           receipt["result"] = "standalone_compile_and_axiom_checks_passed"
           raw = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
           (out / "receipt.json").write_bytes(raw)
