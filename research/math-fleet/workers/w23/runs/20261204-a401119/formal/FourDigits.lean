@@ -23,8 +23,11 @@ theorem four_digit_add (n : ℕ) (f g : ℕ → ℕ) :
   | succ n ih =>
     obtain ⟨hv,hm⟩ := ih (fun i => f (i+1)) (fun i => g (i+1))
     simp only [fourDigitValue, fourDigitMass]
-    dsimp only at hv hm
-    omega
+    constructor
+    · rw [hv]
+      omega
+    · rw [hm]
+      omega
 
 theorem four_digit_zero (n : ℕ) :
     fourDigitValue n (fun _ => 0) = 0 ∧ fourDigitMass n (fun _ => 0) = 0 := by
@@ -40,15 +43,15 @@ theorem four_digit_unit {n a : ℕ} (ha : a < n) :
   | succ n ih =>
     cases a with
     | zero =>
-      simp only [fourDigitValue, fourDigitMass, if_pos rfl, Nat.succ_ne_zero, if_false,
+      simp only [fourDigitValue, fourDigitMass, if_true, Nat.succ_ne_zero, if_false,
         (four_digit_zero n).1, (four_digit_zero n).2, Nat.mul_zero, Nat.add_zero, pow_zero, and_self]
     | succ a =>
-      obtain ⟨hv,hm⟩ := ih (by omega : a<n)
+      obtain ⟨hv,hm⟩ := ih (by omega : a < n)
       simp only [fourDigitValue, fourDigitMass, Nat.zero_ne_add_one, if_false,
         Nat.add_right_cancel_iff, Nat.zero_add, hv, hm, pow_succ]
-      exact ⟨Nat.mul_comm _ _, rfl⟩
+      exact ⟨Nat.mul_comm _ _, trivial⟩
 
-theorem four_digit_histogram_value {n : ℕ} (l : List ℕ) (hb : ∀ a ∈ l, a<n) :
+theorem four_digit_histogram_value {n : ℕ} (l : List ℕ) (hb : ∀ a ∈ l, a < n) :
     fourDigitValue n (fourDigitHistogram l) = (l.map (fun a => 4^a)).sum ∧
     fourDigitMass n (fourDigitHistogram l) = l.length := by
   induction l with
@@ -57,17 +60,21 @@ theorem four_digit_histogram_value {n : ℕ} (l : List ℕ) (hb : ∀ a ∈ l, a
     obtain ⟨hi,hm⟩ := ih (fun b h => hb b (List.mem_cons_of_mem a h))
     obtain ⟨hu,hw⟩ := four_digit_unit (hb a List.mem_cons_self)
     obtain ⟨hc,hs⟩ := four_digit_add n (fun i => if i=a then 1 else 0) (fourDigitHistogram l)
-    change fourDigitValue n (fun i => (if i=a then 1 else 0)+fourDigitHistogram l i) = _ ∧
-      fourDigitMass n (fun i => (if i=a then 1 else 0)+fourDigitHistogram l i) = _
-    rw [hc,hs,hu,hw,hi,hm]
-    simp only [List.map_cons, List.sum_cons, List.length_cons]
-    omega
+    constructor
+    · calc
+        _ = fourDigitValue n (fun i => if i=a then 1 else 0) + fourDigitValue n (fourDigitHistogram l) := hc
+        _ = 4^a + (l.map (fun j => 4^j)).sum := congrArg₂ Nat.add hu hi
+        _ = _ := rfl
+    · calc
+        _ = fourDigitMass n (fun i => if i=a then 1 else 0) + fourDigitMass n (fourDigitHistogram l) := hs
+        _ = 1 + l.length := congrArg₂ Nat.add hw hm
+        _ = _ := Nat.add_comm _ _
 
-theorem four_digit_bound (n : ℕ) (f : ℕ → ℕ) (hf : ∀ i<n, f i<4) :
+theorem four_digit_bound (n : ℕ) (f : ℕ → ℕ) (hf : ∀ i < n, f i < 4) :
     fourDigitValue n f < 4^n ∧
     (fourDigitValue n f + 1 = 4^n → fourDigitMass n f = 3*n) := by
   induction n generalizing f with
-  | zero => exact ⟨by decide,fun _ => rfl⟩
+  | zero => exact ⟨by change 0 < 1; decide, fun _ => rfl⟩
   | succ n ih =>
     obtain ⟨hb,hm⟩ := ih (fun i => f (i+1)) (fun i hi => hf (i+1) (by omega))
     have h0 := hf 0 (by omega)
@@ -79,9 +86,9 @@ theorem four_digit_bound (n : ℕ) (f : ℕ → ℕ) (hf : ∀ i<n, f i<4) :
       have hsum := hm hd
       omega
 
-theorem four_digit_unique (n : ℕ) (f g : ℕ → ℕ) (hf : ∀ i<n, f i<4)
-    (hg : ∀ i<n, g i<4) (he : fourDigitValue n f = fourDigitValue n g) :
-    ∀ i<n, f i=g i := by
+theorem four_digit_unique (n : ℕ) (f g : ℕ → ℕ) (hf : ∀ i < n, f i < 4)
+    (hg : ∀ i < n, g i < 4) (he : fourDigitValue n f = fourDigitValue n g) :
+    ∀ i < n, f i=g i := by
   induction n generalizing f g with
   | zero => intro i hi; omega
   | succ n ih =>
@@ -93,15 +100,16 @@ theorem four_digit_unique (n : ℕ) (f g : ℕ → ℕ) (hf : ∀ i<n, f i<4)
     intro i hi
     cases i with
     | zero => exact h0
-    | succ i => exact ih _ _ (fun j hj => hf (j+1) (by omega))
+    | succ i =>
+      exact ih (fun j => f (j+1)) (fun j => g (j+1)) (fun j hj => hf (j+1) (by omega))
         (fun j hj => hg (j+1) (by omega)) ht i (by omega)
 
 theorem four_power_multiset_rigidity {m : ℕ} (xs ys : List ℕ)
-    (hx : ∀ i ∈ xs, i<m) (hy : ∀ i ∈ ys, i<m)
-    (hxc : ∀ i<m, fourDigitHistogram xs i<4) (hyc : ∀ i<m, fourDigitHistogram ys i<4)
-    (hxl : xs.length<3*m) (hyl : ys.length<3*m)
+    (hx : ∀ i ∈ xs, i < m) (hy : ∀ i ∈ ys, i < m)
+    (hxc : ∀ i < m, fourDigitHistogram xs i < 4) (hyc : ∀ i < m, fourDigitHistogram ys i < 4)
+    (hxl : xs.length < 3*m) (hyl : ys.length < 3*m)
     (he : Nat.ModEq (4^m-1) (xs.map (fun i => 4^i)).sum (ys.map (fun i => 4^i)).sum) :
-    ∀ i<m, fourDigitHistogram xs i = fourDigitHistogram ys i := by
+    ∀ i < m, fourDigitHistogram xs i = fourDigitHistogram ys i := by
   obtain ⟨hxv,hxm⟩ := four_digit_histogram_value xs hx
   obtain ⟨hyv,hym⟩ := four_digit_histogram_value ys hy
   obtain ⟨hxb,hxe⟩ := four_digit_bound m _ hxc

@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a401119",
+  "dimension": 28,
+  "computed_a_28": 3,
+  "conclusion_type": "Hybrid finite result: Lean-checked general lower bound specialized at 28, combined with exhaustive ordinary finite-field witness coverage for the upper bound. The finite upper bound is not a Lean kernel theorem.",
+  "all_even_dimensions_completed": false,
+  "formal_lean_equality_a28_eq_three": false,
+  "positive_exhaustive_histogram_scan": false,
+  "canonical_target": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
+    "path": "statements/oeis-a401119.lean",
+    "blob": "31bd532a378d07d1900cf213d0fac125832db78f"
+  },
+  "lower_bound_lean": {
+    "repository": "tharunekam/math-work",
+    "run19_url": "https://github.com/tharunekam/math-work/actions/runs/47301429100/job/144935051528",
+    "head_commit": "57edb8391edf3ef1452fea050eb6864de7f8ea28",
+    "module": "Inverse45",
+    "source_blob": "89421db732c519470ad5e561ac099100e27cfc65",
+    "namespace": "MathFleet.W23.A401119",
+    "declarations": [
+      "diffUnif_bl_eq_four",
+      "three_le_a_bracken",
+      "three_le_a_of_mod_eight_four"
+    ],
+    "applicable_signature": "theorem three_le_a_of_mod_eight_four {n : ℕ} (hn : 12 ≤ n) (hmod : n % 8 = 4) : 3 ≤ a n",
+    "specialization": "n=28, 12 ≤ 28 and 28 % 8 = 4. Also k=7 satisfies 3≤k and Odd k in three_le_a_bracken.",
+    "status": "These declarations were independently read from the immutable source. Parent inspected their successful axiom reports in run19. A separate Gold-helper module failed in the same job, so the whole job is not claimed as a clean repository gate.",
+    "raw_receipt_blob": "331d2e412667a2a49d1ca701a21653838817c31a",
+    "raw_receipt_sha256": "6e52d7e404c13fa52a21856e2d1589901ef8ee1f7e06a11e38cc70d69618a691",
+    "raw_job_log_blob": "f60dd0dd1c5540d192935e2e235e396df1ef4aff",
+    "raw_job_log_sha256": "2843e5e0d0ecd62e4ae068b7033554ec9e1be566e2aad90ec636600fc69126f5",
+    "clean_axiom_guard_count_in_first_three_modules": 107
+  },
+  "published_positive_theorem": {
+    "doi": "10.1016/j.ffa.2010.03.001",
+    "authors": "Carl Bracken and Gregor Leander",
+    "theorem": "Theorem 1",
+    "open_primary_pdf": "https://mural.maynoothuniversity.ie/id/eprint/2635/1/CB_Nonlinear.pdf"
+  },
+  "positive_orbit_association": {
+    "source": "df5cb9a4609fdcc08372c60a6d3fdd7a46fdbf88",
+    "result": "bd3163a36b5d1dc31116113601ddb4dae54fd1d8",
+    "modulus": 268435455,
+    "k": 7,
+    "canonical_representatives": [
+      16513,
+      44915381,
+      134217727
+    ],
+    "canonical_doublings": [
+      0,
+      19,
+      27
+    ],
+    "binary_weights": [
+      3,
+      15,
+      27
+    ],
+    "inverse_identity": "16513*179661397 = 1 + 11052*268435455",
+    "normalized_four_point_witness": {
+      "b": 1,
+      "inputs_in_tower": [
+        0,
+        1,
+        8648,
+        8649
+      ]
+    }
+  },
+  "finite_upper_bound": {
+    "explicit_model": "GF(2^14)[u]/(u^2+u+512), base modulus16427; A+Bu packed as A | (B<<14).",
+    "unit_exponents": 132765696,
+    "excluded_by_GF_2_14": 130482688,
+    "remaining_after_GF_2_14": 2283008,
+    "additional_excluded_by_GF_2_4": 1141504,
+    "remaining_after_both_proper_subfields": 1141504,
+    "proper_subfield_witness_count": 10406,
+    "proper_subfield_witnesses_replayed_in_full_model": 10406,
+    "classes_after_both_proper_subfields_mod_frobenius": 40768,
+    "classes_after_both_mod_frobenius_and_inversion": 20386,
+    "inversion_fixed_frobenius_orbits_after_both": 4,
+    "retained_as_standard_classes_mod_inversion": 2,
+    "remaining_classes_searched": 20384,
+    "witness_rejected_classes": 20384,
+    "witness_rejected_raw_unit_exponents": 1141420,
+    "unresolved_classes": [],
+    "unprocessed_classes": [],
+    "remaining_raw_exponents": 84,
+    "remaining_actual_frobenius_orbits": 3
+  },
+  "inputs": {
+    "restriction": [
+      {
+        "name": "full28-restriction-inventory.cjs",
+        "sha": "a145021a69398beedcbb26c0809fed67e1e71211",
+        "bytes": 8149
+      },
+      {
+        "name": "full28-restriction-results.json",
+        "sha": "6cd28c31a726d4e4937c9afb95e9ba5968e36ba5",
+        "bytes": 269740
+      },
+      {
+        "name": "full28-residual-candidates.txt",
+        "sha": "2e5bc94c42ae2343639d16934484a24847432c65",
+        "bytes": 167423
+      }
+    ],
+    "restriction_sha256": [
+      "6ecbc3e55512ec6f550acd46fb5bd45f1b1c5d7f00d62b35226ea6b6e78ba856  full28-restriction-inventory.cjs",
+      "c02aa26da40ba65ace9032c114b0f19f0f6b227d7eac2684acd2ae2c21678c0e  full28-restriction-results.json",
+      "acbb6e8dbd0f20c206e78c4e7c658717d474c0fc0df9a41de7d426ace0da5830  full28-residual-candidates.txt"
+    ],
+    "tower_subfield_bridge": [
+      {
+        "name": "full28-subfield-bridge.cjs",
+        "sha": "03c0afef7f30c0714dd548444a6c89272bd0c1b5",
+        "bytes": 2816
+      },
+      {
+        "name": "full28-subfield-bridge.json",
+        "sha": "ff0823bb065bda30e347450f39229d9caff07d31",
+        "bytes": 894
+      }
+    ],
+    "initial_resource_estimate": "bd79e7b00a045a3a28c3670b30123fd351e8432d",
+    "pilot_receipt": "429d158d75eea5e57ba88cd3405a50e51080c9fc",
+    "source": "b9f192cc3de89af881e1108c9d8451d5b1879046",
+    "verifier": "8629e273d0a84ca4cb0f039314fbdb4cadc4041a",
+    "measure": "d74f1dd34feb4872bb3af8086588d0ed5d719b09",
+    "residual_replay": "3aeab5313ef0bb3bcd33f5874530b0e3ba1a6a50",
+    "aggregate": "934dbd8c8610bd571bdf45254fa3f1df639d3b4e"
+  },
+  "aggregate_verification": {
+    "input_pairs_searched": 1449205434,
+    "ordinary_full_powers_in_independent_residual_replay": 122304,
+    "sum_shard_wall_seconds": 580.985072952004,
+    "peak_shard_rss_kib": 33664,
+    "separate_shard_receipts": [
+      {
+        "id": 0,
+        "exitCode": 0,
+        "scheduled": 2548,
+        "processed": 2548,
+        "rejected": 2548,
+        "unresolved_after_sample": [],
+        "scheduled_unprocessed": [],
+        "seconds": 68.51609354500033,
+        "rss_kib": 33664,
+        "tsv": "fc9b3a76a7ce3c7ab6e4f19e7b745efca6240232",
+        "replay": "da4422be0a2c8c5e00ad89eb29e4b807071d5322",
+        "time": "3bff7fe3ba4e0174591f756860a7de18d6a74c32",
+        "receipt": "cec4ce6e453dd616ae9b0bfd54a570ff5e0529d9"
+      },
+      {
+        "id": 1,
+        "exitCode": 0,
+        "scheduled": 2548,
+        "processed": 2548,
+        "rejected": 2548,
+        "unresolved_after_sample": [],
+        "scheduled_unprocessed": [],
+        "seconds": 70.70919441600199,
+        "rss_kib": 33664,
+        "tsv": "6caf66a290ddeb504687baec2c6b0824cf118374",
+        "replay": "48bf3cbe0d11ec11d7d396be2e5c1513ce3df4da",
+        "time": "9c474e43c80359e9fc055c5f82e55a7fd9ebad71",
+        "receipt": "3bf4c26944a82a41a6c9928e63ebeb78f7c77b43"
+      },
+      {
+        "id": 2,
+        "exitCode": 0,
+        "scheduled": 2548,
+        "processed": 2548,
+        "rejected": 2548,
+        "unresolved_after_sample": [],
+        "scheduled_unprocessed": [],
+        "seconds": 71.32660943299925,
+        "rss_kib": 33536,
+        "tsv": "8b3953d2f379c7cc77dc9c638011c9722733c9bc",
+        "replay": "22c779dc23e5dcf1bbd1e0cf73297acabee400d2",
+        "time": "45c2913897b970daf6bb0b0759de8b605bc6edd2",
+        "receipt": "ae48838697c7582c6ff2099c11071991a2c6830a"
+      },
+      {
+        "id": 3,
+        "exitCode": 0,
+        "scheduled": 2548,
+        "processed": 2548,
+        "rejected": 2548,
+        "unresolved_after_sample": [],
+        "scheduled_unprocessed": [],
+        "seconds": 66.24334975400052,
+        "rss_kib": 33664,
+        "tsv": "657df9c1e731a21f5678bb12423abe3b429de596",
+        "replay": "8cc49bfd8f9fa6b366e4b8059d9cf02f33f1f167",
+        "time": "511edca32a33386ffcbb66e1bf76765aab4ee161",
+        "receipt": "007e5e31376482921a3d2ce8263c48e9de2755e0"
+      },
+      {
+        "id": 4,
+        "exitCode": 0,
+        "scheduled": 2548,
+        "processed": 2548,
+        "rejected": 2548,
+        "unresolved_after_sample": [],
+        "scheduled_unprocessed": [],
+        "seconds": 70.88354967900159,
+        "rss_kib": 33664,
+        "tsv": "69181861c1a01c57e672d1a2d8796b8d639175db",
+        "replay": "b15cf55f7278dd3b7cf127a602825e651047307d",
+        "time": "4da6501f5a214e150121ac6826bc5841166223ba",
+        "receipt": "4b6e2cb9f0d85e5bbcf0fd153a79f8410293148c"
+      },
+      {
+        "id": 5,
+        "exitCode": 0,
+        "scheduled": 2548,
+        "processed": 2548,
+        "rejected": 2548,
+        "unresolved_after_sample": [],
+        "scheduled_unprocessed": [],
+        "seconds": 77.2434523310003,
+        "rss_kib": 33664,
+        "tsv": "9480c9705dd91a9fef476b1f5be7da600f9d0b55",
+        "replay": "ac6b51b22c67a36454f9f12342606d84d067de52",
+        "time": "7ade6c0f0ee3d040a59e3fad57efa2dcc5f3d516",
+        "receipt": "0477f754bdcfb6eeee56eb9ad9fe08d327381f65"
+      },
+      {
+        "id": 6,
+        "exitCode": 0,
+        "scheduled": 2548,
+        "processed": 2548,
+        "rejected": 2548,
+        "unresolved_after_sample": [],
+        "scheduled_unprocessed": [],
+        "seconds": 73.96605247299885,
+        "rss_kib": 33664,
+        "tsv": "b40e5c1fde35f4efc011bc34a2ffb6c7c57ab4e2",
+        "replay": "185e44490c962c8c936e74d8bc260f4c8081608c",
+        "time": "ebbfa412bcfd5ac449ecefc697c6aa483c7f97d1",
+        "receipt": "457cabe037458952d080ce6fbdcb0a942ee8de69"
+      },
+      {
+        "id": 7,
+        "exitCode": 0,
+        "scheduled": 2548,
+        "processed": 2548,
+        "rejected": 2548,
+        "unresolved_after_sample": [],
+        "scheduled_unprocessed": [],
+        "seconds": 82.09677132100114,
+        "rss_kib": 33408,
+        "tsv": "2fb6093647230e1d52d5dbb202a2b25e744661b8",
+        "replay": "b19bfdfe36d90339aa249b6a29bf32355ec75730",
+        "time": "b1b440d8a7f37e43be557240ba2f8b7f6ac43afe",
+        "receipt": "a4b64fb916ebebd56b738b6cf1002b56591de5aa"
+      }
+    ],
+    "combined_replay_exit": 0
+  },
+  "readme_blob": "8a06a75eeafae35fc8767056660b7dac0a2b9561"
+}

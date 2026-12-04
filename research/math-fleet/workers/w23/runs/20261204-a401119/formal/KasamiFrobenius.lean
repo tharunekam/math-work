@@ -20,9 +20,10 @@ theorem kasami_frobenius_iterate (n k r : ℕ) (x : GaloisField 2 n) :
     (kasamiFrobenius n k : GaloisField 2 n → GaloisField 2 n)^[r] x =
       iterateFrobenius (GaloisField 2 n) 2 (k * r) x := by
   induction r generalizing x with
-  | zero => simp [iterateFrobenius_def]
+  | zero => simp
   | succ r ih =>
     rw [Function.iterate_succ_apply, ih, Nat.mul_succ, iterateFrobenius_add_apply]
+    simp only [kasami_frobenius_apply, iterateFrobenius_def]
 
 theorem kasami_frobenius_iterate_pow (n k r : ℕ) (x : GaloisField 2 n) :
     (kasamiFrobenius n k : GaloisField 2 n → GaloisField 2 n)^[r] x =
@@ -41,7 +42,7 @@ theorem kasami_frobenius_period {n k : ℕ} (hn : 2 ≤ n) (hg : Nat.gcd n k = 2
     exact FiniteField.pow_card z
   have hmultiple (t : ℕ) : iterateFrobenius (GaloisField 2 n) 2 (n * t) x = x := by
     induction t with
-    | zero => simp [iterateFrobenius_def]
+    | zero => simp
     | succ t ih => rw [Nat.mul_succ, iterateFrobenius_add_apply, hbase, ih]
   have htwoN : 2 ∣ n := by simpa only [hg] using Nat.gcd_dvd_left n k
   have htwoK : 2 ∣ k := by simpa only [hg] using Nat.gcd_dvd_right n k
