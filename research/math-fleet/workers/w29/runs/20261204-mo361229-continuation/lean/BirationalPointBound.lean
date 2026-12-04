@@ -59,8 +59,8 @@ theorem common_principal_open_point_bound (k A B : Type*) [Field k] [CommRing A]
   refine ⟨max c c', ?_⟩
   intro K _ _ _
   have hopen := Nat.card_congr (pointsCongr (K := K) e)
-  have hleft := point_count_open_add_closed (K := K) a
-  have hright := point_count_open_add_closed (K := K) b
+  have hleft := point_count_open_add_closed (k := k) (K := K) a
+  have hright := point_count_open_add_closed (k := k) (K := K) b
   have lc := (hc K).trans (Nat.mul_le_mul_right _ (le_max_left c c'))
   have rc := (hc' K).trans (Nat.mul_le_mul_right _ (le_max_right c c'))
   exact ⟨by omega, by omega⟩
