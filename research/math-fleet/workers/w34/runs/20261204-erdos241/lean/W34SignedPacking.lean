@@ -77,6 +77,14 @@ theorem blocks_eq_of_shared_card_three
   have hsP'I := Finset.sum_sdiff (f := id) hIP'
   have hsQJ := Finset.sum_sdiff (f := id) hJQ
   have hsQ'J := Finset.sum_sdiff (f := id) hJQ'
+  change (P \ I).sum id + I.sum id = P.sum id at hsPI
+  change (P' \ I).sum id + I.sum id = P'.sum id at hsP'I
+  change (Q \ J).sum id + J.sum id = Q.sum id at hsQJ
+  change (Q' \ J).sum id + J.sum id = Q'.sum id at hsQ'J
+  have hresidual :
+      (P \ I).sum id + (Q' \ J).sum id =
+        (P' \ I).sum id + (Q \ J).sum id := by
+    omega
   have hdisj : Disjoint (P \ I) (Q \ J) := by
     apply Finset.disjoint_left.mpr
     intro x hx hy
@@ -89,7 +97,7 @@ theorem blocks_eq_of_shared_card_three
       (fun x hx => hQA (Finset.mem_sdiff.mp hx).1)
       (fun x hx => hP'A (Finset.mem_sdiff.mp hx).1)
       (fun x hx => hQ'A (Finset.mem_sdiff.mp hx).1)
-      hdisj (by omega) (by omega) (by omega) (by omega)
+      hdisj (by omega) (by omega) (by omega) hresidual
   have hPsub : P ⊆ P' := by
     intro x hx
     by_cases hxI : x ∈ I

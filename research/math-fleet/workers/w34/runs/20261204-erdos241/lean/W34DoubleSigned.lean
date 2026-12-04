@@ -31,7 +31,7 @@ theorem doubleSigned_unique
 
 theorem doubleSignedValue_injOn
     {A : Finset ℕ} (hB3 : IsB3 A) :
-    Set.InjOn doubleSignedValue (A ×ˢ A) := by
+    Set.InjOn doubleSignedValue ((A ×ˢ A : Finset (ℕ × ℕ)) : Set (ℕ × ℕ)) := by
   intro p hp q hq heq
   rcases p with ⟨u, v⟩
   rcases q with ⟨r, s⟩
