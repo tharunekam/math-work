@@ -24,3 +24,7 @@ open curves. None of these coefficient-six proofs is end-to-end Lean.
 [Checkpoint twelve](SELMER_STRUCTURE.md) proves Selmer dimension at least three
 for class43 and exact intersections of the constructed subspace. Bare
 2-descent cannot give its rank upper bound two; global rank is unknown.
+
+## Extended Selmer space and cover
+
+[Checkpoint thirteen](EXTENDED_SELMER_AND_COVER.md). The original remains open.

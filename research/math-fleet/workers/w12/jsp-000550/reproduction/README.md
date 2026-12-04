@@ -140,3 +140,17 @@ Require zero exit status, empty stderr and exact output agreement. The
 point-search packet is worker discovery evidence, not a root-replayed proof.
 Magma inputs and transcripts are preserved with successful results, timeouts
 and errors distinguished explicitly. GRH experiments imply no proof result.
+
+## Checkpoint thirteen
+
+Extract `prime-support-grid-and-exact-covers.tar.gz` after the preceding
+ten archives. `CHECKPOINT_THIRTEEN_MANIFEST.json` lists exact sources and
+receipts. The individual proof notes give the portable commands; use
+Python3 and PARI/GP2.17.2. Eight root replay receipts record actual runs,
+empty stderr and exact expected outputs. The root's extra covering-map
+and prime-support audits are included. Discovery class-group calculations
+are not premises for the explicitly supplied witnesses.
+
+The large-height and prime-support claims require the mathematical proofs,
+not just the finite controls. Magma timeouts and cancellations are recorded
+as such. No unfinished calculation supplies a rank or pairing result.

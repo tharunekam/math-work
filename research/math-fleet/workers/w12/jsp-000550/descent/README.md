@@ -49,3 +49,7 @@ Earlier headings retain their historical scope. The original remains open.
 
 [Polynomial-height exclusion and arithmetic structure](CHECKPOINT_TWELVE_REVIEW.md).
 The original remains open; earlier headings retain their historical scope.
+
+## Checkpoint thirteen
+
+[Checkpoint thirteen](CHECKPOINT_THIRTEEN_REVIEW.md). The original remains open.

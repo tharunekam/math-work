@@ -178,3 +178,7 @@ modulo24 in rootclass7. Rational points on this cover remain unclassified.
 
 [Checkpoint twelve](PRYM_RANK.md) certifies Prym rank at least four and local
 full dimension at7 and11. It supplies no further center exclusion.
+
+## Exact quartic covers
+
+[Checkpoint thirteen](EXACT_QUARTIC_COVERS.md). The original remains open.

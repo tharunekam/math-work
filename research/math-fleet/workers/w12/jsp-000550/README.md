@@ -22,23 +22,23 @@ https://github.com/tharunekam/math-work/issues/59 , operations key
 
 ## Current proof obligations
 
-[Checkpoint twelve](descent/CHECKPOINT_TWELVE_REVIEW.md) proves that possible
-disjoint one-way LCM divisibilities eventually exceed every fixed polynomial
-in their interval length. [Proof, analytic estimate and independent review](all-length/POLYNOMIAL_HEIGHT.md).
-Fixed lengths and the unevaluated exceptional ranges remain unresolved.
+[Checkpoint thirteen](descent/CHECKPOINT_THIRTEEN_REVIEW.md) proves a stronger
+[prime-support height exclusion](all-length/PRIME_SUPPORT_AND_GRID.md),
+large-height shared-prime restrictions and exact separation subfamilies.
+The unbounded original remains open; no numerical exceptional threshold
+or contradiction to the large-height grid has been established.
 
-[Coefficient-six structure](ratio-six/SELMER_STRUCTURE.md) gives an unramified
-twist and exact intersections of the four constructed Selmer classes.
-Class43 has Selmer dimension at least three; its global rank is unknown.
-[Coefficient-two Prym rank](ratio-two/PRYM_RANK.md) blocks the simplest
-relative linear Chabauty rank premise, without excluding the remaining cover.
+[Two coefficient-two quartics](ratio-two/EXACT_QUARTIC_COVERS.md) and a new
+[coefficient-six cover and Selmer space](ratio-six/EXTENDED_SELMER_AND_COVER.md)
+have exact independently replayed certificates. Auxiliary conic points
+construct covers; they do not solve those covers or give a pairing value.
+Root-number signs are verified without inferring algebraic rank parity.
 
-Complete coefficient cases4/3 and3, coefficient2 rootclass4 and coefficient6
-rootclass40 exclusions, and all28 kernel-checked Lean research sources remain
-preserved. The coefficient proofs are not end-to-end Lean. The original,
-five full coefficient ratios and the global rank/classification obligations
-remain open. No complete original submission, acceptance, award or upstream
-solution merge is claimed.
+The complete coefficient cases4/3 and3, root exclusions coefficient2/class4
+and coefficient6/class40, and all28 kernel-checked Lean research sources
+are retained. Five full length-five coefficients and arbitrary lengths
+remain unresolved. No complete original submission, organizer acceptance,
+award or original-solution upstream merge is claimed.
 
 ## Checked results retained
 

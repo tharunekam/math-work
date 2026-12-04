@@ -1,0 +1,28 @@
+read("first_data.gp");
+decode6(z)=Mod(sum(i=1,15,z[i+1]*y^(i-1)),pairpoly)/z[1];
+[nA,nB]=apply(decode6,c6normInput);[nsa,nsb]=apply(decode6,c6normScales);[xx,yy]=apply(decode6,c6normPoint);
+if(xx^2-nA*yy^2!=nB||nfeltnorm(pairnf,nA)!=1||nfeltnorm(pairnf,nB)!=-21306969,error("norm witness"));
+print("VERIFIED NORM ",[nfeltnorm(pairnf,nA),nfeltnorm(pairnf,nB)]);
+E57=extraDat[3][5];E58=extraDat[4][5];p57=extraPts[3];p58=extraPts[4];
+P=ellsub(E57,p57[2],p57[1]);Q=ellsub(E58,elladd(E58,p58[2],p58[3]),p58[1]);
+hs=E57.c6*Ebas.c4/(E57.c4*Ebas.c6);ts=E58.c6*Ebas.c4/(E58.c4*Ebas.c6);
+U=(P[1]+E57.a2/3)/hs;V=(Q[1]+E58.a2/3)/ts;b0=hs*(U-V);al=U^2+U*V+V^2-Ebas.c4/48;
+ch=hs*ts;chi0=pushRoot(3);sqis=nfroots(pairnf,x^2-ch/chi0);if(#sqis!=2,error("quadratic character"));sqi=sqis[1];
+if(nA!=chi0*nsa^2||nB!=b0*nsb^2,error("norm scaling"));
+mdc=x^3-Ebas.c4*x/48-Ebas.c6/864;rt=Mod(x,mdc);sc=dat6[3][5].c6*Ebas.c4/(dat6[3][5].c4*Ebas.c6);
+alpha=ch*(rt-U)*(rt-V);normScale=P[2]*Q[2]/ch^2;
+BB0=xx/nsb;BB1=yy*nsa/(sqi*nsb);if(BB0^2-ch*BB1^2!=b0,error("b norm"));
+AA0=(P[2]/hs*BB0-ch*Q[2]/ts^2*BB1)/b0;AA1=(Q[2]/ts^2*BB0-P[2]/hs*BB1)/b0;if(AA0^2-ch*AA1^2!=al,error("a norm"));
+C=matrix(3,3,i,j,polcoef(lift(alpha*rt^(i+j-2)),2));D=matid(3);
+D[,2]-=C[1,2]/C[1,1]*D[,1];D[,3]-=C[1,3]/C[1,1]*D[,1];D[,3]-=(D[,2]~*C*D[,3])/(D[,2]~*C*D[,2])*D[,2];
+G=D~*C*D;if(-G[2,2]/G[1,1]!=al||-G[3,3]/G[1,1]!=-ch*normScale^2/al,error("diagonalization"));
+vv=D*[1,AA0/al,AA1/normScale]~;if(vv~*C*vv,error("first conic"));vv/=vv[3];
+multiplier6=sum(j=1,3,vv[j]*rt^(j-1));lin=lift(alpha*multiplier6^2);
+if(poldegree(lin)!=1,error("linear representative"));print("FIRST CONIC VERIFIED");
+bd=varhigher("tbin",x);w=[bd,1,0]~;S=(w~*C*w)*vv-2*(vv~*C*w)*w;
+if(S~*C*S,error("parametrization"));Z=sum(j=1,3,S[j]*rt^(j-1));
+Braw=sum(j=0,4,polcoef(lift(alpha*polcoef(Z^2,j,bd)),1)*bd^j);graw=-Braw/sc;
+invq(g)={my(a=polcoef(g,4,bd),b=polcoef(g,3,bd),c=polcoef(g,2,bd),d=polcoef(g,1,bd),e=polcoef(g,0,bd));return([12*a*e-3*b*d+c^2,72*a*c*e+9*b*c*d-27*a*d^2-27*b^2*e-2*c^3]);}
+ij=invq(graw);std=[dat6[3][5].c4/16,dat6[3][5].c6/32];m2=ij[2]*std[1]/(ij[1]*std[2]);
+if(m2^2!=ij[1]/std[1]||m2^3!=ij[2]/std[2]||#nfroots(pairnf,x^2-m2)!=2,error("quartic invariants"));
+g304=graw/m2;if(invq(g304)!=std,error("normalized quartic"));print("BINARY QUARTIC VERIFIED ",poldegree(g304,bd));

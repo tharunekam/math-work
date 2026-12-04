@@ -9,7 +9,7 @@
   "justin_submission": null,
   "upstream_merge": null,
   "award_claim": null,
-  "checkpoint_parent": "f19267c0380b544971aa8c7b45ea7b38f141595a",
+  "checkpoint_parent": "5eaf0fe8e68095203cd355235d28ab80566ac990",
   "kernel_checked_research_files": [
     "lean/CenteredFive.lean",
     "lean/ScaleMonotonicity.lean",
@@ -116,9 +116,9 @@
     "manifest": "reproduction/ARCHIVE_MANIFEST.json",
     "members": 80
   },
-  "remaining_gap": "Original all-length conjecture open. Fixed polynomial heights are eventually excluded, without an evaluated exceptional threshold. Complete length-five coefficients4/3 and3; complete root exclusions coefficient2/class4 and coefficient6/class40. Five full coefficient ratios remain, with coefficient2 final cover and coefficient6 classes0,3,43 globally unresolved.",
+  "remaining_gap": "Original all-length conjecture open. Stronger prime-support height range excluded eventually, without numerical threshold. Large heights force shared-prime grids without contradiction. Complete length-five coefficients4/3 and3 and root exclusions coefficient2/class4, coefficient6/class40 retained. Five full coefficients, global pairing/rank/classification and arbitrary lengths remain unresolved.",
   "submission_policy": "Do not submit any bounded or structural result here as a full Justin solution.",
-  "saved_at_utc": "2026-12-04T06:26:58.932034+00:00",
+  "saved_at_utc": "2026-12-04T06:58:53.266850+00:00",
   "operations_key": "justin-sun:jsp-000550",
   "operations_run": "w12-justin-20261204",
   "operations_generation": 1,
@@ -491,6 +491,20 @@
       "root_replayed": true,
       "integral_center_exclusion": false,
       "proof": "ratio-two/PRYM_RANK.md"
+    },
+    "exact_matching_quartics": {
+      "masks": [
+        10649644,
+        2277420
+      ],
+      "original_conic_witnesses_verified": true,
+      "full_polynomial_covering_maps_verified": true,
+      "common_normalized_invariants": true,
+      "root_replayed": true,
+      "quartic_rational_points_determined": false,
+      "pairing_value_certified": false,
+      "full_rank_upper_bound_changed": false,
+      "proof": "ratio-two/EXACT_QUARTIC_COVERS.md"
     }
   },
   "ratio_two_reproduction_archive": {
@@ -857,7 +871,58 @@
       "root_main_and_transfer_replays": true,
       "proof": "ratio-six/SELMER_STRUCTURE.md"
     },
-    "remaining_obligation": "Classify global directions in classes0,3,43. Class43 Selmer dimension is at least3, so bare 2-descent cannot prove rank<=2; find an additional point or higher-descent information. Class3 remains globally undecided."
+    "remaining_obligation": "Classify global directions in classes0,3,43. Constructed Selmer dimensions are at least3 for E0/E3 and4 for E40/E43. New explicit quartic c enables a proposed Cassels--Tate test; its pairing and global rank consequences remain to be proved.",
+    "extended_constructed_selmer": {
+      "presentation_classes": 9,
+      "dimension": 8,
+      "relation_mask": 240,
+      "new_class_masks": [
+        304,
+        448
+      ],
+      "exact_intersections": {
+        "0,3": [
+          "b",
+          "h0",
+          "c"
+        ],
+        "40,43": [
+          "b",
+          "h40",
+          "h43",
+          "c"
+        ]
+      },
+      "full_selmer_upper_bound": false,
+      "class43_selmer_dimension_lower_bound": 4,
+      "root_replayed": true,
+      "original_direction_exclusion": false,
+      "proof": "ratio-six/EXTENDED_SELMER_AND_COVER.md"
+    },
+    "exact_class304_quartic": {
+      "norm_input_rational_norms": [
+        1,
+        -21306969
+      ],
+      "original_conic_verified": true,
+      "full_polynomial_elliptic_map_verified": true,
+      "root_replayed": true,
+      "class_group_or_grh_premise": false,
+      "quartic_rational_point_known": false,
+      "pairing_value_certified": false
+    },
+    "root_numbers": {
+      "signs": {
+        "0": 1,
+        "3": 1,
+        "40": -1,
+        "43": -1
+      },
+      "dyadic_precision_checked": true,
+      "prime_support_certified": true,
+      "root_replayed": true,
+      "algebraic_rank_parity_inferred": false
+    }
   },
   "all_length_effective_height_bounds": {
     "one_way_lcm_divisibility": true,
@@ -917,5 +982,112 @@
     "sha256": "c3adf7949cd491eca9ca109afca11a57a2f55ecf2818c1e92dc677d1cd9ec6d2",
     "manifest": "reproduction/CHECKPOINT_TWELVE_MANIFEST.json",
     "members": 84
+  },
+  "prime_support_height_exclusion": {
+    "statement": "For some absolute d,rho>0,C>1 and all large k, every disjoint pair with log m<=d*(log k)^(3/2)/sqrt(log log k) has at least rho*k/log k primes in (k,Ck] hitting only the later block.",
+    "excludes_one_way_prime_support_containment": true,
+    "constants_evaluated": false,
+    "exceptional_threshold_evaluated": false,
+    "independent_symbolic_review": true,
+    "primary_statements_root_verified": true,
+    "finite_controls_root_replayed": true,
+    "original_solved": false,
+    "end_to_end_lean_checked": false,
+    "novelty_claimed": false,
+    "proof": "all-length/PRIME_SUPPORT_AND_GRID.md"
+  },
+  "large_height_shared_prime_grid": {
+    "hypotheses": [
+      "k>=3",
+      "m>=n+k",
+      "M(m,k)|M(n,k)",
+      "log m>100k^12"
+    ],
+    "coefficient_degree": "d=deg_Q((b/a)^(1/k))>=k/log_2(k)",
+    "distinct_shared_prime_lower_bound": "k*d",
+    "primitive_case": "d=k, in particular prime k: k^2 distinct shared prime bases, one unique cross edge each",
+    "edge_gcd_upper": "m^(1/(d-3/4))",
+    "primitive_edge_gcd_lower": "m^(1/(4k-3))",
+    "complete_grid_impossible_proved": false,
+    "actual_root_replay": true,
+    "proof": "all-length/PRIME_SUPPORT_AND_GRID.md"
+  },
+  "fixed_prime_band_limitation": {
+    "full_band_valuations_agree": true,
+    "full_lcms_equal": false,
+    "bound_from_origin_zero": "2*binom(5*pi(Y),pi(Y))+1 aligned blocks",
+    "arbitrary_window_bound": "2*(binom(9*pi(Y),pi(Y))+pi(Y)+1) aligned blocks",
+    "exact_examples": 4,
+    "first_distinguishing_primes": [
+      23,
+      43,
+      53,
+      73
+    ],
+    "actual_root_replay": true
+  },
+  "complete_separation_subfamilies": {
+    "equal_lcms_required": true,
+    "excluded": [
+      "prime Delta and b<=65",
+      "prime H and b<=12000*k",
+      "Delta divides one earlier entry, is coprime to the other offsets, and b<=65"
+    ],
+    "arbitrary_height": true,
+    "arbitrary_length": true,
+    "sparse_numerator_finiteness": "Fixed omega(b) and a prime-power divisor >=D^(1/2+eta), eta>0 fixed; D=Delta or H",
+    "finite_exception_list_enumerated": false,
+    "proof": "all-length/PRIME_SUPPORT_AND_GRID.md"
+  },
+  "brave_magma_checkpoint13": {
+    "rows": [
+      {
+        "input": "root/magma-brave/six43-rootnumber.m",
+        "input_sha256": "b71178cc08755de4875ebbd3cbaa5038bd3faef94d0707762adce36bc53268dd",
+        "output": "root/magma-brave/six43-rootnumber.txt",
+        "output_sha256": "68adab5af1b60b6d103db57dfb40f15911febb226f600d9972503a07f635bdc0",
+        "seed": 2498602027,
+        "status": "Time limit299.3s; no root number returned",
+        "browser_mathematical_result_returned": false
+      },
+      {
+        "input": "general/ratio2/matching-pairing/norm2.m",
+        "input_sha256": "6d4e55a62e3950a4625e94f359c09ecbda8186272a10baf898db32c4e044f8e1",
+        "output": "root/magma-brave/norm2.txt",
+        "output_sha256": "6d0eea7b9fb849336db7331971934e24243b4202e20976cbde531318e7d2d868",
+        "seed": 2498601417,
+        "status": "Time limit299.4s; no norm witness returned",
+        "browser_mathematical_result_returned": false
+      },
+      {
+        "input": "general/ratio2/matching-pairing/norm2_tiny.m",
+        "input_sha256": "e58b68c99527f06a156a714b308f0dd686b08d866561a6c62893075f33238185",
+        "output": "root/magma-brave/norm2-tiny-cancelled.txt",
+        "output_sha256": "f2e0859caa22610e782f6fbed20428445a463db724e01d4bd163190817391d45",
+        "seed": null,
+        "status": "Cancelled at17.7s after local worker reported independent exact witness; no browser witness",
+        "browser_mathematical_result_returned": false
+      },
+      {
+        "input": "general/ratio2/matching-pairing/pair_quartics.m",
+        "output": "root/magma-brave/pair-quartics.txt",
+        "seed": 1779655187,
+        "status": "Both quartic conics, degree/discriminants and common invariants verified; pairing timed out at299.4s with no pairing value",
+        "browser_mathematical_result_returned": false,
+        "quartic_construction_checks_returned": true,
+        "pairing_value": null,
+        "input_sha256": "ca6b078da1c14e435a39104fdcaada29de813fea3926c3b197d47a1da7941135",
+        "output_sha256": "42ce9a8ba79893e0b2b223834b5200f3b27c240094a2e9b1d47565a900d573a2"
+      }
+    ],
+    "pairing_input": "descent/sources/general/ratio2/matching-pairing/pair_quartics.m",
+    "checked_pairing_value": null,
+    "complete_original_submission": false
+  },
+  "checkpoint_thirteen_reproduction_archive": {
+    "file": "reproduction/prime-support-grid-and-exact-covers.tar.gz",
+    "sha256": "c96e46e2e00b77ab624fd5330f1601234888944edd55b04a4cf15db4743e35fe",
+    "manifest": "reproduction/CHECKPOINT_THIRTEEN_MANIFEST.json",
+    "members": 110
   }
 }
