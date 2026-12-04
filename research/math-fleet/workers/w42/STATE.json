@@ -3,7 +3,7 @@
   "worker": "w42",
   "worker_branch": "research/math-fleet/w42",
   "run_id": "math04-review-20261204",
-  "updated_at": "2026-12-04T21:10:11Z",
+  "updated_at": "2026-12-04T21:12:46Z",
   "status": "IN_PROGRESS",
   "scope": "Complete and publish the three outstanding Green14 gap-112 cases; preserve the checked reduction route and immutable official verification evidence.",
   "exact_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
@@ -36,7 +36,7 @@
     "generation": 2,
     "claim_commit": "6084419c1f765776d1cc733db9c5326205acd3e0",
     "run_id": "math04-review-20261204",
-    "expires_at": "2026-12-04T22:29:53Z"
+    "expires_at": "2026-12-04T22:40:15Z"
   },
   "last_completed_work": {
     "publisher_repair_pr": "https://github.com/tharunekam/math-work/pull/165",
@@ -62,7 +62,7 @@
   },
   "direct_h3": {
     "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3",
-    "stage": "candidate",
+    "stage": "runner communication loss; no official verdict",
     "sha256": "d022a0aa41dbbddf5c57dd809cdf623aaac877d50ec1e8d6ae614e1591609f30",
     "git_blob": "263f4306eb3e0cfb2b9bc10c301b33908bcc1a75",
     "bytes": 452049,
@@ -72,7 +72,17 @@
       "path": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h3/review/green14-h3-independent-review.json",
       "sha256": "de2ac74b4f26c97985e289d7ed10c33fadafe10ebf8c2a7b36af3cbcd034da6b",
       "status": "passed; fresh Lean pending"
-    }
+    },
+    "verification_attempts": [
+      {
+        "run": 47416268576,
+        "job": 145332698856,
+        "result": "hosted runner lost communication",
+        "official_checked": false,
+        "artifact_count": 0,
+        "evidence": "research/math-fleet/workers/w42/runs/green14-publication-20261204/direct-h3/attempt-1/incident.json"
+      }
+    ]
   },
   "direct_h4": {
     "target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4",
@@ -123,8 +133,8 @@
     "h3": {
       "id": 47416268576,
       "name": "Green14 direct H3 proof check",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "run_number": 1,
       "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47416268576/jobs",
       "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47416268576/logs",
@@ -370,10 +380,12 @@
     },
     "publisher_ready": [
       11177,
+      11178,
       11179,
       11181,
       11186
-    ]
+    ],
+    "publication_route": "Existing specialized 73-file dependency-retry manifest; nested markers preserve evidence and are not generic worker discovery."
   },
   "wave2_plan": {
     "stage": "prepared and exact lint checked; fresh kernel run pending",
