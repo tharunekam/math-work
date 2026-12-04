@@ -1,0 +1,36 @@
+/tmp/erdos159-helper-_1g26fia/C4PrivateLoss.lean:46:2: error: Tactic `tauto` failed
+
+V : Type u
+G : SimpleGraph V
+inst✝ : DecidableEq V
+I : Finset V
+v x u : V
+hx : x ∉ I
+⊢ (u ∈ (insert x (I.erase v)).erase x ∧ ∃ q, PrivateNeighbor G (insert x (I.erase v)) u q) ∧
+      ¬(u ∈ I.erase v ∧ ∃ q, PrivateNeighbor G I u q) ↔
+    u ∈ I.erase v ∧ (¬∃ q, PrivateNeighbor G I u q) ∧ ∃ q, PrivateNeighbor G (insert x (I.erase v)) u q
+/tmp/erdos159-helper-_1g26fia/C4PrivateLoss.lean:45:4: warning: This simp argument is unused:
+  mem_swapped_erased_positivePrivateRoots G hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [privateSwapGains, Finset.mem_sdiff, mem_erased_positivePrivateRoots]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/erdos159-helper-_1g26fia/C4PrivateLoss.lean:56:2: error: Tactic `tauto` failed
+
+V : Type u
+G : SimpleGraph V
+inst✝ : DecidableEq V
+I : Finset V
+v x u : V
+hx : x ∉ I
+⊢ (u ∈ I.erase v ∧ ∃ q, PrivateNeighbor G I u q) ∧
+      ¬(u ∈ (insert x (I.erase v)).erase x ∧ ∃ q, PrivateNeighbor G (insert x (I.erase v)) u q) ↔
+    u ∈ I.erase v ∧ (∃ q, PrivateNeighbor G I u q) ∧ ¬∃ q, PrivateNeighbor G (insert x (I.erase v)) u q
+/tmp/erdos159-helper-_1g26fia/C4PrivateLoss.lean:55:4: warning: This simp argument is unused:
+  mem_swapped_erased_positivePrivateRoots G hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [privateSwapLosses, Finset.mem_sdiff, mem_erased_positivePrivateRoots]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

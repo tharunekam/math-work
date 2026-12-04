@@ -41,8 +41,9 @@ theorem mem_privateSwapGains [DecidableEq V] {I : Finset V} {v x u : V}
       u ∈ I.erase v ∧ ¬ (∃ q, PrivateNeighbor G I u q) ∧
         ∃ q, PrivateNeighbor G (insert x (I.erase v)) u q := by
   classical
-  simp only [privateSwapGains, Finset.mem_sdiff,
-    mem_swapped_erased_positivePrivateRoots G hx, mem_erased_positivePrivateRoots]
+  have hux : u ∈ I → u ≠ x := fun hu heq => hx (heq ▸ hu)
+  simp only [privateSwapGains, Finset.mem_sdiff, Finset.mem_erase,
+    mem_positivePrivateRoots, Finset.mem_insert]
   tauto
 
 theorem mem_privateSwapLosses [DecidableEq V] {I : Finset V} {v x u : V}
@@ -51,8 +52,9 @@ theorem mem_privateSwapLosses [DecidableEq V] {I : Finset V} {v x u : V}
       u ∈ I.erase v ∧ (∃ q, PrivateNeighbor G I u q) ∧
         ¬ (∃ q, PrivateNeighbor G (insert x (I.erase v)) u q) := by
   classical
-  simp only [privateSwapLosses, Finset.mem_sdiff,
-    mem_swapped_erased_positivePrivateRoots G hx, mem_erased_positivePrivateRoots]
+  have hux : u ∈ I → u ≠ x := fun hu heq => hx (heq ▸ hu)
+  simp only [privateSwapLosses, Finset.mem_sdiff, Finset.mem_erase,
+    mem_positivePrivateRoots, Finset.mem_insert]
   tauto
 
 /-- All hypotheses for a private swap are discharged before using optimality. -/
