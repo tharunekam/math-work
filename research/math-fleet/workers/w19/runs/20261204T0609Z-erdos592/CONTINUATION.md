@@ -472,6 +472,10 @@ The complete candidate in `drafts/W19InducedHexagons.lean` composes the checked 
 
 `W19FlatTwoBeyondAnalytic.family` constructs a physical certificate for every X = 1^(n+1) ++ [3] ++ S ++ [1] with arbitrary finite ternary S and constant-two right profile, and proves the four earlier executable tests reject every such pair. The rejection proof works for all left profiles that begin and end with 1 and have an interior 3. Separately, `W19WagnerExclusivity.exact` checks the smaller eight-point template has an induced six-cycle exactly when at least one of its optional chords is absent. Thus the larger seventeen-role proof in the countergraph is genuinely necessary for this line of argument.
 
+## Two surviving shapes on the original winning trace
+
+`W19FixedTraceDichotomy.trace` and `.witness` retain the given fixed record, winning sequence and floor. The same actual inside trace provides two positive read tables, exact leaf counts, at least seven left and six right cuts, and all numerical moves on the original sequence. On every accepted trace the right word either contains two different heights or consists only of twos and the left word is 1 ++ L ++ 2 ++ M ++ 3 ++ S, with L entirely ones and M containing no three. These alternatives are disjoint. Constant-one and constant-three right profiles have been excluded at all finite lengths. The theorem narrows the fixed-record case without asserting that every winning game has a fixed record.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
