@@ -1,5 +1,5 @@
 import GhostMarkedEdge
-import GhostBoardMatchingLimit
+import GhostMixed
 
 noncomputable section
 open MeasureTheory Set

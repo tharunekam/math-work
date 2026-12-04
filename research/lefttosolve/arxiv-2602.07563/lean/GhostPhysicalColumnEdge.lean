@@ -2,7 +2,6 @@ import GhostColumnAssembly
 import GhostColumnEdgeSlice
 import GhostColumnInsertCube
 import GhostColumnAveraging
-import GhostColumnSymmetry
 import GhostActiveUniqueness
 
 noncomputable section

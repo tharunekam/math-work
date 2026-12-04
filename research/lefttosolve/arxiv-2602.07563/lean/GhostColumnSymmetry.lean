@@ -1,4 +1,6 @@
 import GhostColumnEdgeSlice
+import GhostBoardSections
+import GhostStatisticLimit
 import GhostColumnMeasure
 import GhostColumnShare
 import GhostRelabel
@@ -11,7 +13,7 @@ namespace WastlundGhostColumnSymmetry
 
 open WastlundGhostStatistic WastlundGhostSwitch WastlundGhostDeletion WastlundGhostRelabel
 open WastlundGhostStatisticLimit WastlundGhostColumnMeasure WastlundGhostColumnEdgeSlice
-open WastlundGhostBoardLimit WastlundGhostBoardSections WastlundGhostBoardMatchingLimit
+open WastlundGhostBoardSections
 open WastlundGhostBoardMoments WastlundGhostVolume WastlundExponentialBoard
 
 variable {R C : Type*} [Fintype R] [Fintype C] [DecidableEq R] [DecidableEq C]
@@ -76,7 +78,8 @@ theorem totalTransport (e : Fin n ≃ Fin n) (a : Board m n) :
 
 def raw (m n k d : ℕ) (z : ℂ) (S : Finset (Fin n)) :=
   ∫ a, (∫ v in cube (↥S) (boardTotal a),
-    recordedCubes (family (R:=Fin m) k univ) z d S (a,v)) ∂boardLaw m n
+    recorded (family (R:=Fin m) k univ ∩ {s | enabled (S : Set (Fin n)) s}) a
+      (fill S (boardTotal a) v) z d) ∂boardLaw m n
 
 theorem invariant (k d : ℕ) (z : ℂ) (e : Fin n ≃ Fin n) (S : Finset (Fin n)) :
     raw m n k d z (S.map e.toEmbedding) = raw m n k d z S := by
@@ -87,7 +90,7 @@ theorem invariant (k d : ℕ) (z : ℂ) (e : Fin n ≃ Fin n) (S : Finset (Fin n
   apply integral_congr_ae
   apply Filter.Eventually.of_forall
   intro a
-  simp only [recordedCubes,totalTransport]
+  simp only [totalTransport]
   rw [cubeReindex (onSubset e S)]
   apply integral_congr_ae
   apply Filter.Eventually.of_forall

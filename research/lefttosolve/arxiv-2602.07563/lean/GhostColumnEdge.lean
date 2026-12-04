@@ -1,5 +1,6 @@
 import GhostPhysicalColumnEdge
 import GhostColumnCount
+import GhostColumnSymmetry
 
 noncomputable section
 open MeasureTheory Set
