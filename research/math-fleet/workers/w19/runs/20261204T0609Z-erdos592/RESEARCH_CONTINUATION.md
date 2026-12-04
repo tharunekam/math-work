@@ -14,7 +14,8 @@ the exact statements and completed cases.
 Start at FIXED_SHAPE_CONTINUATION.md. W19ExactInstruction.sound verifies
 a single shared physical leaf operation with both live wins preserved for
 arbitrary fixed records. The next obligation is to compose operations
-under the three original pair clocks, then close the C endpoint. The
+under the three original pair clocks, then use W19ExactFinish.finishExact. It closes the C endpoint for arbitrary
+fixed records and permits an unfinished AB continuation. The
 handoff gives a five-event fixture and a second early-finish fixture.
 COMMON_LATE_TRIANGLE.md covers the complete delayed family for every
 natural parameter. Its proof already includes all four exceptional small

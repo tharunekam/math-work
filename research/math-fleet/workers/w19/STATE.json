@@ -2,7 +2,7 @@
   "schema_version": 1,
   "worker": "w19",
   "branch": "research/math-fleet/w19",
-  "run_id": "w19-20261204-0607",
+  "run_id": "w19-20261204-1032",
   "status": "IN_PROGRESS",
   "started_at": "2026-12-04T06:07:07Z",
   "target": "Erdos592.erdos_592",
@@ -21,10 +21,10 @@
     "No mechanical CI failure established on queued fleet PRs 177886, 179310, 179759, 189032; mergeability unknown is not a conflict.",
     "Pinned installed runtime: Lean4.33.1; FC9097e2f90e66d2f6244209cb1c07f7120d17ec53; Mathlib0df444a360eaa60ab8c11dca51a86af692955474. Building private output path with shared dependency caches."
   ],
-  "next_action": "Take the next substantive proof obligation from RESEARCH_CONTINUATION.md. Preserve the permanent IN_PROGRESS claim; reacquire transient leases with fresh generations on successor runs.",
+  "next_action": "Prove the three-clock global word induction around W19ExactInstruction.sound, W19ExactFinish.finishExact and its verified 33-mark early termination regression. Read RESEARCH_CONTINUATION.md.",
   "claim_timestamp": "2026-12-04T06:09:13Z",
-  "operations_generation": 1,
-  "operations_registration_commit": "77c8efb856ecb9b2affc06f71fe841a7f4efab50",
+  "operations_generation": 2,
+  "operations_registration_commit": "e839e333d96322aab1e412e1b0d2af6b1ccd3001",
   "proof_status": {
     "complete": false,
     "research_skeleton_sorry_count": 2,
@@ -287,17 +287,24 @@
       "W19ObstructionChain",
       "W19CutDepthWord",
       "W19DiagonalTable",
-      "W19FiniteObstructions"
+      "W19FiniteObstructions",
+      "W19ExactFinish",
+      "W19ExactFinishRegression",
+      "W19ObstructionRanks"
     ],
     "superseded_drafts": [
       "W19OrdinalCore"
     ]
   },
-  "updated_at": "2026-12-04T10:31:37Z",
+  "updated_at": "2026-12-04T10:35:21Z",
   "last_milestone": {
-    "kind": "253-module joint audit of 1,033 declarations and 49-source independent late-family rebuild",
-    "verified_modules": [],
-    "audited_declarations": 1033,
+    "kind": "Arbitrary paired-record termination, 33-move root regression, and unbounded obstruction ranks in late rows",
+    "verified_modules": [
+      "W19ExactFinish",
+      "W19ExactFinishRegression",
+      "W19ObstructionRanks"
+    ],
+    "audited_declarations": 5,
     "official_root_check": false,
     "whole_target_solved": false
   },
@@ -880,6 +887,14 @@
       "official_root_check": false,
       "whole_target_solved": false,
       "commit": "dacc5d967838cabf1570ea26d68a392c2cde5948"
+    },
+    {
+      "kind": "253-module joint audit of 1,033 declarations and 49-source independent late-family rebuild",
+      "verified_modules": [],
+      "audited_declarations": 1033,
+      "official_root_check": false,
+      "whole_target_solved": false,
+      "commit": "c8685f767c734425f46999b438fc1d7b82a26f0c"
     }
   ],
   "continuation": "runs/20261204T0609Z-erdos592/CONTINUATION.md",
@@ -889,5 +904,14 @@
     "Discharge all known-region Ramsey verdicts with actual formal proofs or accepted exact prerequisites.",
     "Prove the appropriate verdicts for every countable three-summand instance, including mixed exponents; joint adaptive realization remains unresolved.",
     "Run the unchanged official exact-target checker, then clean submission and verified upstream acceptance."
+  ],
+  "prior_operations_owners": [
+    {
+      "run_id": "w19-20261204-0607",
+      "generation": 1,
+      "registration_commit": "77c8efb856ecb9b2affc06f71fe841a7f4efab50",
+      "last_checkpoint": "c8685f767c734425f46999b438fc1d7b82a26f0c",
+      "release_commit": "a3a19686db50f5e728732eeaa8c72f5b53c2bfcf"
+    }
   ]
 }
