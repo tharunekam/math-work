@@ -1,0 +1,60 @@
+import Init
+
+namespace W40Packed
+
+-- Each five printable ASCII digits contain one little-endian 32-bit word.
+-- Codes 35 to 120 are used, skipping the string escape byte 92.
+private def asciiDigit (src : ByteArray) (i : Nat) : Nat :=
+  let v := (src[i]?.getD 0).toNat
+  if v < 92 then v - 35 else v - 36
+
+private def wordAt (src : ByteArray) (i : Nat) : Nat :=
+  asciiDigit src i + 85 * (asciiDigit src (i+1) + 85 * (asciiDigit src (i+2) +
+    85 * (asciiDigit src (i+3) + 85 * asciiDigit src (i+4))))
+
+structure Cursor where
+  offset : Nat := 0
+  word : Nat := 0
+  remaining : Nat := 0
+  recent : List Nat := []
+  deriving Inhabited
+
+private def readBit (src : ByteArray) (s : Cursor) : Option (Nat × Cursor) :=
+  if s.remaining > 0 then
+    some (s.word % 2, { s with word := s.word / 2, remaining := s.remaining - 1 })
+  else if s.offset + 5 ≤ src.size then
+    let w := wordAt src s.offset
+    some (w % 2, { s with offset := s.offset + 5, word := w / 2, remaining := 31 })
+  else none
+
+-- Internal nodes index consecutive pairs of edges; leaves encode 32768 + rank.
+@@TABLES@@
+
+private def lookup (table : ByteArray) (i : Nat) : Option Nat :=
+  let j := (i / 2) * 5
+  if j + 5 ≤ table.size then
+    let w := wordAt table j
+    some (if i % 2 = 0 then w % 65536 else w / 65536)
+  else none
+
+private def decodeRank (src : ByteArray) (s : Cursor) (node : Nat) :
+    Nat → Option (Nat × Cursor)
+  | 0 => none
+  | fuel + 1 => do
+    if node ≥ 32768 then return (node - 32768, s)
+    let (b, t) ← readBit src s
+    let child ← lookup edges (2 * node + b)
+    decodeRank src t child fuel
+
+-- A decoded symbol of zero is a conflict leaf. For a branch, symbol / 2 is
+-- the DIMACS variable and an odd symbol means the negative branch is visited first.
+def next (src : ByteArray) (depth : Nat) (s : Cursor) : Option (Nat × Cursor) := do
+  let root ← roots[min (depth / 6) 7]?
+  let (r, t) ← decodeRank src s root @@FUEL@@
+  if r = 0 then return (0, t)
+  let v ← if r ≤ 16 then t.recent[r-1]? else lookup alphabet (r-17)
+  return (v, { t with recent := v :: (t.recent.erase v).take 15 })
+
+@@STREAMS@@
+
+end W40Packed
