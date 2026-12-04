@@ -1502,3 +1502,250 @@ theorem crossedRational_disjoint
   exact (hscale.mul_ratCast hz).ne_rat x hcoord.symm
 
 end Fleet661
+
+namespace Fleet661
+
+noncomputable def binaryQuadraticValue (a b c : ℝ) (z : ℚ × ℚ) : ℝ :=
+  a * (z.1 : ℝ) ^ 2 +
+    2 * b * (z.1 : ℝ) * (z.2 : ℝ) +
+    c * (z.2 : ℝ) ^ 2
+
+def RatProportionalTriple (a b c : ℝ) : Prop :=
+  ∃ (t : ℝ) (A B C : ℚ),
+    a = t * (A : ℝ) ∧ b = t * (B : ℝ) ∧ c = t * (C : ℝ)
+
+def rationalPairDet (u v : ℚ × ℚ) : ℚ :=
+  u.1 * v.2 - u.2 * v.1
+
+def rationalVeroneseDet (u v w : ℚ × ℚ) : ℚ :=
+  u.1 ^ 2 * ((2 * v.1 * v.2) * w.2 ^ 2 - v.2 ^ 2 * (2 * w.1 * w.2)) -
+    (2 * u.1 * u.2) * (v.1 ^ 2 * w.2 ^ 2 - v.2 ^ 2 * w.1 ^ 2) +
+    u.2 ^ 2 * (v.1 ^ 2 * (2 * w.1 * w.2) - (2 * v.1 * v.2) * w.1 ^ 2)
+
+lemma rationalVeroneseDet_factor (u v w : ℚ × ℚ) :
+    rationalVeroneseDet u v w =
+      2 * rationalPairDet u v * rationalPairDet u w * rationalPairDet v w := by
+  dsimp only [rationalVeroneseDet, rationalPairDet]
+  ring
+
+lemma rat_det_zero_exists_multiple (u v : ℚ × ℚ)
+    (hu : u ≠ 0) (hdet : rationalPairDet u v = 0) :
+    ∃ t : ℚ, v = (t * u.1, t * u.2) := by
+  have hcross : u.1 * v.2 = u.2 * v.1 := sub_eq_zero.mp hdet
+  by_cases hu1 : u.1 = 0
+  · have hu2 : u.2 ≠ 0 := by
+      intro h
+      exact hu (Prod.ext hu1 h)
+    have hmul : u.2 * v.1 = 0 := by
+      rw [← hcross, hu1, zero_mul]
+    have hv1 : v.1 = 0 := (mul_eq_zero.mp hmul).resolve_left hu2
+    refine ⟨v.2 / u.2, ?_⟩
+    apply Prod.ext
+    · change v.1 = (v.2 / u.2) * u.1
+      simp only [hv1, hu1, mul_zero]
+    · change v.2 = (v.2 / u.2) * u.2
+      field_simp [hu2] <;> ring
+  · refine ⟨v.1 / u.1, ?_⟩
+    apply Prod.ext
+    · change v.1 = (v.1 / u.1) * u.1
+      field_simp [hu1] <;> ring
+    · change v.2 = (v.1 / u.1) * u.2
+      calc
+        v.2 = (u.1 * v.2) / u.1 := by
+          field_simp [hu1] <;> ring
+        _ = (u.2 * v.1) / u.1 := by rw [hcross]
+        _ = (v.1 / u.1) * u.2 := by ring
+
+lemma binaryQuadraticValue_multiple (a b c : ℝ) (u : ℚ × ℚ) (t : ℚ) :
+    binaryQuadraticValue a b c (t * u.1, t * u.2) =
+      (t : ℝ) ^ 2 * binaryQuadraticValue a b c u := by
+  dsimp only [binaryQuadraticValue]
+  push_cast
+  ring
+
+lemma same_nonzero_level_det_zero
+    (a b c r : ℝ) (hr : r ≠ 0) (u v : ℚ × ℚ)
+    (hu : binaryQuadraticValue a b c u = r)
+    (hv : binaryQuadraticValue a b c v = r)
+    (hdet : rationalPairDet u v = 0) :
+    v = u ∨ v = -u := by
+  have hu0 : u ≠ 0 := by
+    intro h
+    apply hr
+    simpa [binaryQuadraticValue, h] using hu.symm
+  obtain ⟨t, hmultiple⟩ := rat_det_zero_exists_multiple u v hu0 hdet
+  have hscaled : (t : ℝ) ^ 2 * r = r := by
+    have h := hv
+    rw [hmultiple, binaryQuadraticValue_multiple, hu] at h
+    exact h
+  have htR : (t : ℝ) ^ 2 = 1 := by
+    apply mul_right_cancel₀ hr
+    simpa only [one_mul] using hscaled
+  have htQ : t ^ 2 = 1 := by exact_mod_cast htR
+  have hfactor : (t - 1) * (t + 1) = 0 := by
+    linear_combination htQ
+  rcases mul_eq_zero.mp hfactor with hminus | hplus
+  · have ht : t = 1 := sub_eq_zero.mp hminus
+    left
+    simpa only [ht, one_mul] using hmultiple
+  · have ht : t = -1 := by linarith only [hplus]
+    right
+    simpa only [ht, neg_one_mul] using hmultiple
+
+/-- Cramer identities for a rational coefficient matrix and constant right side. -/
+lemma rational_three_equations_force_proportional
+    {a b c r : ℝ} (A B C D E F G H I : ℚ)
+    (hdet :
+      A * (E * I - F * H) - B * (D * I - F * G) +
+        C * (D * H - E * G) ≠ 0)
+    (h1 : a * (A : ℝ) + b * (B : ℝ) + c * (C : ℝ) = r)
+    (h2 : a * (D : ℝ) + b * (E : ℝ) + c * (F : ℝ) = r)
+    (h3 : a * (G : ℝ) + b * (H : ℝ) + c * (I : ℝ) = r) :
+    RatProportionalTriple a b c := by
+  let detQ : ℚ :=
+    A * (E * I - F * H) - B * (D * I - F * G) + C * (D * H - E * G)
+  let numA : ℚ := (E * I - F * H) + (C * H - B * I) + (B * F - C * E)
+  let numB : ℚ := (F * G - D * I) + (A * I - C * G) + (C * D - A * F)
+  let numC : ℚ := (D * H - E * G) + (B * G - A * H) + (A * E - B * D)
+  have hdetQ : detQ ≠ 0 := hdet
+  have hdetR : (detQ : ℝ) ≠ 0 := by exact_mod_cast hdetQ
+  have hA : a * (detQ : ℝ) = r * (numA : ℝ) := by
+    dsimp only [detQ, numA]
+    push_cast
+    linear_combination
+      ((E : ℝ) * (I : ℝ) - (F : ℝ) * (H : ℝ)) * h1 +
+      ((C : ℝ) * (H : ℝ) - (B : ℝ) * (I : ℝ)) * h2 +
+      ((B : ℝ) * (F : ℝ) - (C : ℝ) * (E : ℝ)) * h3
+  have hB : b * (detQ : ℝ) = r * (numB : ℝ) := by
+    dsimp only [detQ, numB]
+    push_cast
+    linear_combination
+      ((F : ℝ) * (G : ℝ) - (D : ℝ) * (I : ℝ)) * h1 +
+      ((A : ℝ) * (I : ℝ) - (C : ℝ) * (G : ℝ)) * h2 +
+      ((C : ℝ) * (D : ℝ) - (A : ℝ) * (F : ℝ)) * h3
+  have hC : c * (detQ : ℝ) = r * (numC : ℝ) := by
+    dsimp only [detQ, numC]
+    push_cast
+    linear_combination
+      ((D : ℝ) * (H : ℝ) - (E : ℝ) * (G : ℝ)) * h1 +
+      ((B : ℝ) * (G : ℝ) - (A : ℝ) * (H : ℝ)) * h2 +
+      ((A : ℝ) * (E : ℝ) - (B : ℝ) * (D : ℝ)) * h3
+  refine ⟨r, numA / detQ, numB / detQ, numC / detQ, ?_, ?_, ?_⟩
+  · push_cast
+    rw [← mul_div_assoc]
+    exact (eq_div_iff hdetR).2 hA
+  · push_cast
+    rw [← mul_div_assoc]
+    exact (eq_div_iff hdetR).2 hB
+  · push_cast
+    rw [← mul_div_assoc]
+    exact (eq_div_iff hdetR).2 hC
+
+lemma three_nonparallel_level_points_proportional
+    (a b c r : ℝ) (u v w : ℚ × ℚ)
+    (hu : binaryQuadraticValue a b c u = r)
+    (hv : binaryQuadraticValue a b c v = r)
+    (hw : binaryQuadraticValue a b c w = r)
+    (huv : rationalPairDet u v ≠ 0)
+    (huw : rationalPairDet u w ≠ 0)
+    (hvw : rationalPairDet v w ≠ 0) :
+    RatProportionalTriple a b c := by
+  apply rational_three_equations_force_proportional (r := r)
+    (u.1 ^ 2) (2 * u.1 * u.2) (u.2 ^ 2)
+    (v.1 ^ 2) (2 * v.1 * v.2) (v.2 ^ 2)
+    (w.1 ^ 2) (2 * w.1 * w.2) (w.2 ^ 2)
+  · change rationalVeroneseDet u v w ≠ 0
+    rw [rationalVeroneseDet_factor]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) huv) huw) hvw
+  · push_cast
+    dsimp only [binaryQuadraticValue] at hu
+    linear_combination hu
+  · push_cast
+    dsimp only [binaryQuadraticValue] at hv
+    linear_combination hv
+  · push_cast
+    dsimp only [binaryQuadraticValue] at hw
+    linear_combination hw
+
+/-- A nonzero level of a nonarithmetic real binary form contains
+at most four rational points. -/
+theorem rat_binary_quadratic_level_card_le_four
+    (a b c r : ℝ) (hr : r ≠ 0)
+    (hnonarith : ¬ RatProportionalTriple a b c)
+    (S : Finset (ℚ × ℚ))
+    (hS : ∀ z ∈ S, binaryQuadraticValue a b c z = r) :
+    S.card ≤ 4 := by
+  classical
+  by_cases hne : S.Nonempty
+  · obtain ⟨u, hu⟩ := hne
+    by_cases hall : ∀ v ∈ S, rationalPairDet u v = 0
+    · have hsubset : S ⊆ ({u, -u} : Finset (ℚ × ℚ)) := by
+        intro v hv
+        rcases same_nonzero_level_det_zero a b c r hr u v
+          (hS u hu) (hS v hv) (hall v hv) with h | h <;> simp [h]
+      calc
+        S.card ≤ ({u, -u} : Finset (ℚ × ℚ)).card := Finset.card_le_card hsubset
+        _ ≤ 2 := Finset.card_le_two
+        _ ≤ 4 := by decide
+    · push_neg at hall
+      obtain ⟨v, hv, huv⟩ := hall
+      have hsubset : S ⊆ ({u, -u, v, -v} : Finset (ℚ × ℚ)) := by
+        intro w hw
+        by_cases huw : rationalPairDet u w = 0
+        · rcases same_nonzero_level_det_zero a b c r hr u w
+            (hS u hu) (hS w hw) huw with h | h <;> simp [h]
+        by_cases hvw : rationalPairDet v w = 0
+        · rcases same_nonzero_level_det_zero a b c r hr v w
+            (hS v hv) (hS w hw) hvw with h | h <;> simp [h]
+        exact False.elim (hnonarith
+          (three_nonparallel_level_points_proportional a b c r u v w
+            (hS u hu) (hS v hv) (hS w hw) huv huw hvw))
+      exact (Finset.card_le_card hsubset).trans Finset.card_le_four
+  · have hEmpty : S = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne
+    simp [hEmpty]
+
+theorem int_binary_quadratic_level_card_le_four
+    (a b c r : ℝ) (hr : r ≠ 0)
+    (hnonarith : ¬ RatProportionalTriple a b c)
+    (S : Finset (ℤ × ℤ))
+    (hS : ∀ z ∈ S,
+      a * (z.1 : ℝ) ^ 2 +
+        2 * b * (z.1 : ℝ) * (z.2 : ℝ) +
+        c * (z.2 : ℝ) ^ 2 = r) :
+    S.card ≤ 4 := by
+  classical
+  let f : ℤ × ℤ → ℚ × ℚ := fun z : ℤ × ℤ => ((z.1 : ℚ), (z.2 : ℚ))
+  have hinj : Function.Injective f := by
+    intro p q hpq
+    have h1 : (p.1 : ℚ) = (q.1 : ℚ) := congrArg Prod.fst hpq
+    have h2 : (p.2 : ℚ) = (q.2 : ℚ) := congrArg Prod.snd hpq
+    apply Prod.ext
+    · exact_mod_cast h1
+    · exact_mod_cast h2
+  have hlevels : ∀ z ∈ S.image f, binaryQuadraticValue a b c z = r := by
+    intro z hz
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hz
+    simpa [binaryQuadraticValue, f] using hS w hw
+  have hbound :=
+    rat_binary_quadratic_level_card_le_four a b c r hr hnonarith (S.image f) hlevels
+  simpa only [Finset.card_image_of_injective S hinj] using hbound
+
+/-- Finite sets avoiding the zero level have at least one form value
+for every four rational vectors. -/
+theorem rat_binary_quadratic_card_le_four_mul_image_card
+    (a b c : ℝ) (hnonarith : ¬ RatProportionalTriple a b c)
+    (S : Finset (ℚ × ℚ))
+    (hnonzero : ∀ z ∈ S, binaryQuadraticValue a b c z ≠ 0) :
+    S.card ≤ 4 * (S.image (binaryQuadraticValue a b c)).card := by
+  classical
+  refine Finset.card_le_mul_card_image S 4 ?_
+  intro r hr
+  obtain ⟨z, hz, hzr⟩ := Finset.mem_image.mp hr
+  have hr0 : r ≠ 0 := by
+    rw [← hzr]
+    exact hnonzero z hz
+  exact rat_binary_quadratic_level_card_le_four a b c r hr0 hnonarith
+    (S.filter (fun w => binaryQuadraticValue a b c w = r))
+    (fun w hw => (Finset.mem_filter.mp hw).2)
+
+end Fleet661
