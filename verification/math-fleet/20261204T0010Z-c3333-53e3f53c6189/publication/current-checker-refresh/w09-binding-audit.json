@@ -1,0 +1,27 @@
+{
+  "status": "SAVED_W09_OFFICIAL_RECEIPT_BINDING_VERIFIED",
+  "checked_at_utc": "2026-12-04T00:33:25.327094+00:00",
+  "checks": [
+    "Saved receipt, raw verdict and job-log bytes match their immutable Git blob IDs.",
+    "Raw verdict and saved job-log SHA-256 hashes match the binding receipt.",
+    "Exactly one actual timestamped base64 verdict record decodes byte-for-byte to the saved raw verdict.",
+    "Target, declaration, proof path, prerequisite and accepted raw verdict belong specifically to MO503885.",
+    "Already-fetched Actions metadata confirms the receipt's run ID, workflow commit, completed state and success.",
+    "The successful job pins proof/checker/runtime identities, verifies proof/statement hashes before and after, and invokes the official tools/check.sh.",
+    "The successful job explicitly asserts the same full tools and data tree IDs present in the earlier local canonical snapshot."
+  ],
+  "checks_passed": 7,
+  "problem": "mo-503885",
+  "checker_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+  "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47234258189",
+  "workflow_commit": "d8f81c5124cccdac3a86e97250cb9a4eaec3e429",
+  "proof_sha256": "ff236abdeed6301c822a4e32f252d0c59bfa187d248f7504b77618faa41577a4",
+  "raw_verdict_sha256": "134b77f03183a5d7e07969e5620ac6a5a27b53ad4aca46b239488da9ced1913f",
+  "job_log_sha256": "01e9352e2935be52d63992a2ba7e110d5563691c34cc25f7854c9521b2330416",
+  "proof_checker_run_binding_consistent": true,
+  "limitations": [
+    "The workflow YAML and Actions artifact archive were not fetched before backoff; the declared workflow file hash is not independently recomputed.",
+    "The saved log is authenticated to its immutable math-work blob and binding receipt; it was not separately redownloaded from the Actions log endpoint in this audit.",
+    "No new acceptance for MO341854 is inferred from MO503885's acceptance."
+  ]
+}

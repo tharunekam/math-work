@@ -1,0 +1,78 @@
+{
+  "all_expected_checks_passed": true,
+  "checker_and_inputs_unchanged": true,
+  "empty_clause_appended": false,
+  "forward_mode": true,
+  "negative_tail": {
+    "command": [
+      "/workspace/scratch/53e3f53c6189/c3333-verifier/drat-trim/drat-trim",
+      "/workspace/scratch/53e3f53c6189/c3333-direct-rup-review/base.cnf",
+      "/workspace/scratch/53e3f53c6189/c3333-direct-rup-witnesses/negative-tail.drup",
+      "-f",
+      "-U",
+      "-I",
+      "-t",
+      "120"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "expected_failing_proof_line": 1030,
+    "fresh_variable": 18643,
+    "meaningful_lines": [
+      "c RUP check failed",
+      "c failed at proof line 1030 (modulo deletion errors)",
+      "s NOT VERIFIED"
+    ],
+    "proof_sha256": "e063c86691cce21b4bb6e259192b5a830e8c3d0f1c0199b0019a4a7debe8e3f0",
+    "rejected_exactly_at_tail": true,
+    "stderr_file": "drat-negative-tail.stderr.log",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_file": "drat-negative-tail.stdout.log",
+    "stdout_sha256": "2a14a5703a75c9a9fb5349627b4a0dde0255d334a1833ccf287e1ae137e4bb5c",
+    "tail_clause": [
+      18643
+    ],
+    "timed_out": false,
+    "wall_seconds": 0.41762832299991715
+  },
+  "pinned_hashes_after": {
+    "/workspace/scratch/53e3f53c6189/c3333-direct-rup-review/base.cnf": "b25a92d87681181f5fe6658f9eacc64efd7fd1280ef8e2c8a7dba06022a74906",
+    "/workspace/scratch/53e3f53c6189/c3333-verifier/drat-trim/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+    "/workspace/scratch/53e3f53c6189/c3333-verifier/drat-trim/drat-trim.c": "d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee"
+  },
+  "pinned_hashes_before": {
+    "/workspace/scratch/53e3f53c6189/c3333-direct-rup-review/base.cnf": "b25a92d87681181f5fe6658f9eacc64efd7fd1280ef8e2c8a7dba06022a74906",
+    "/workspace/scratch/53e3f53c6189/c3333-verifier/drat-trim/drat-trim": "b6974d090765ed6191d94fede7a082e58b5020c655865a27a2ad98214f6a3f74",
+    "/workspace/scratch/53e3f53c6189/c3333-verifier/drat-trim/drat-trim.c": "d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee"
+  },
+  "positive": {
+    "accepted_as_partial_derivation": true,
+    "command": [
+      "/workspace/scratch/53e3f53c6189/c3333-verifier/drat-trim/drat-trim",
+      "/workspace/scratch/53e3f53c6189/c3333-direct-rup-review/base.cnf",
+      "/workspace/scratch/53e3f53c6189/c3333-direct-rup-witnesses/direct-rup.drup",
+      "-f",
+      "-U",
+      "-I",
+      "-t",
+      "120"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "meaningful_lines": [
+      "c VERIFIED derivation: all lemmas preserve satisfiability",
+      "c WARNING: no empty clause detected, this is not a refutation",
+      "s DERIVATION"
+    ],
+    "proof_sha256": "a849e98d49d2821aefe16f8f5c78bc4df226473d7bf0f68e7dad67b4acabc3d7",
+    "stderr_file": "drat-positive.stderr.log",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_file": "drat-positive.stdout.log",
+    "stdout_sha256": "e66fcf72e0f47991e75fae0e3028efd27cf729e841b84c6074efdf90f6567ef8",
+    "timed_out": false,
+    "wall_seconds": 0.41677187899949786
+  },
+  "qualification": "Pinned drat-trim accepted a partial derivation, not an UNSAT refutation. Independent hint replay separately establishes fixed-base dependence.",
+  "runner_sha256": "c675b1e176fcc701fad1ec47132a4db5360efd38f5388069bea0291f0f711962",
+  "rup_only": true
+}

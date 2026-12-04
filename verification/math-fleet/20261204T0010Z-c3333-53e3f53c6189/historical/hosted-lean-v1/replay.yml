@@ -1,0 +1,115 @@
+name: C3333 independent Lean helpers
+on:
+  push:
+    branches:
+      - verification/math-fleet/20261204-c3333-53e3f53c6189
+    paths:
+      - .github/workflows/c3333-independent-lean.yml
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/run_hosted.py
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/run_hosted.sh
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/helper-request.json
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/derived/Geometry35.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/derived/Sinz35.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/derived/Encoding35.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/derived/Rup35.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/derived/CertificateBridge35.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/derived/Unit446Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/derived/Component35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/reference/pinned-statement.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean/reference/lake-manifest.json
+permissions:
+  contents: read
+concurrency:
+  group: c3333-independent-lean-53e3f53c6189
+  cancel-in-progress: false
+jobs:
+  helpers:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/math-fleet/20261204-c3333-53e3f53c6189'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean
+      GIT_OPTIONAL_LOCKS: '0'
+      GIT_TERMINAL_PROMPT: '0'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Initialize partial evidence
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          printf '%s\n' '{"status":"NOT_YET_CHECKED","official_checked":false,"full_root_accepted":false,"publication_ready":false}' > results/initial-status.json
+      - name: Read this exact verification request
+        timeout-minutes: 3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean
+      - name: Read the original five modules at the frozen source commit
+        timeout-minutes: 3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d29d7f9d190fbd19a99c676c38194ee0cb184cfe
+          path: original
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w10/runs/20261203T1455Z-new-math/packing35/lean-audit/derived
+      - name: Read the fixed canonical checker and A214294 statement
+        timeout-minutes: 3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 45583739b5a48476aafa12295eb4ffdca4394523
+          path: canonical
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a214294.lean
+      - name: Read pinned Formal Conjectures
+        timeout-minutes: 3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prepare the pinned runtime then compile and audit helpers offline
+        timeout-minutes: 57
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=20 3360 bash "evidence/$PACKET/run_hosted.sh"
+      - name: Finalize a fail-closed helper receipt
+        if: always()
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          set -euo pipefail
+          helper_rc=125
+          if [[ -f results/helper.exit ]]; then helper_rc=$(cat results/helper.exit); fi
+          if [[ -f "evidence/$PACKET/run_hosted.py" ]]; then
+            timeout --signal=TERM --kill-after=5 45 python3 -I "evidence/$PACKET/run_hosted.py" receipt \
+              --packet "evidence/$PACKET" --results results --exit-code "$helper_rc" \
+              > results/final-receipt.stdout.log 2> results/final-receipt.stderr.log
+          else
+            printf '%s\n' '{"status":"CHECKOUT_OR_SETUP_FAILED","helper_check_passed":false,"official_checked":false,"full_root_accepted":false}' > results/research-helper-receipt.json
+            exit 1
+          fi
+      - name: Preserve sources, compilation logs and axiom receipts
+        if: always()
+        timeout-minutes: 5
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c3333-independent-lean-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 90

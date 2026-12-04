@@ -1,0 +1,28 @@
+2026-12-04T00:13:11.0871148Z proofs/mo-503885.lean: OK
+2026-12-04T00:13:11.0871467Z statements/mo-503885.lean: OK
+2026-12-04T00:13:11.8011308Z true
+2026-12-04T00:13:11.8044746Z ##[group]Run set -euo pipefail
+2026-12-04T00:13:11.8045233Z [36;1mset -euo pipefail[0m
+2026-12-04T00:13:11.8045552Z [36;1mresults="$GITHUB_WORKSPACE/results"[0m
+2026-12-04T00:13:11.8045855Z [36;1mruntime="$RUNNER_TEMP/mo503885-runtime"[0m
+2026-12-04T00:13:11.8046141Z [36;1mmkdir -p "$runtime"[0m
+2026-12-04T00:13:11.8046387Z [36;1mcd "$runtime"[0m
+2026-12-04T00:13:11.8046638Z [36;1marchive=lean-4.33.1-linux.tar.zst[0m
+2026-12-04T00:13:11.8047160Z [36;1mcurl --fail --location --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"[0m
+2026-12-04T00:13:11.8047857Z [36;1mprintf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --strict --check[0m
+2026-12-04T00:13:11.8048322Z [36;1mtar --zstd -xf "$archive"[0m
+2026-12-04T00:13:11.8048589Z [36;1mrm -- "$archive"[0m
+2026-12-04T00:13:11.8048854Z [36;1mbin="$runtime/lean-4.33.1-linux/bin"[0m
+2026-12-04T00:13:11.8049261Z [36;1mecho "$bin" >> "$GITHUB_PATH"[0m
+2026-12-04T00:13:11.8049538Z [36;1mexport PATH="$bin:$PATH"[0m
+2026-12-04T00:13:11.8049811Z [36;1mcd "$GITHUB_WORKSPACE/formal"[0m
+2026-12-04T00:13:11.8050125Z [36;1mlean --version | tee "$results/lean-version.txt"[0m
+2026-12-04T00:13:11.8050536Z [36;1mgrep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$results/lean-version.txt"[0m
+2026-12-04T00:13:11.8051004Z [36;1mlake exe cache get 2>&1 | tee "$results/cache.log"[0m
+2026-12-04T00:13:11.8051348Z [36;1mwhile read -r name rev; do[0m
+2026-12-04T00:13:11.8051692Z [36;1m  test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"[0m
+2026-12-04T00:13:11.8052108Z [36;1mdone < <(jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json)[0m
+2026-12-04T00:13:11.8079979Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T00:13:11.8080309Z env:
+2026-12-04T00:13:11.8080633Z   SOURCE_COMMIT: c7b53a39daaaae582688886e2e7a648d934554e0
+2026-12-04T00:13:11.8081042Z   PACKET: research/math-fleet/workers/w09/runs/20261202T0452Z-mo503885-lean
