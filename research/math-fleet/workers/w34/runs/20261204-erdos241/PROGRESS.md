@@ -79,3 +79,11 @@ W34ModularAlgebra.quadratic_smoothing_envelope is now compiler-verified in the 1
 The [analytic review log](audits/modular-energy-review.md) records two statement corrections in the written note: the fixed-profile corollary requires N_j→∞, and the variational competitor must be supported on [0,1]. These note corrections do not change the compiled Lean source or establish the root asymptotic.
 
 A bounded upstream PR refresh is preserved in [the audit record](audits/upstream-pr-audit-20261204T201813Z.json). It found no new actionable source changes in its stated search/direct-check scope and left existing owners and filings untouched.
+
+## Completed written review and shifted-energy probe
+
+The [final independent modular-energy review](audits/modular-energy-review-final.md) found no remaining substantive gap in the corrected written argument. Its two minor kernel qualifications are now explicit in the research note. The accompanying exact BigInt replay and receipt preserve 19,200 smoothing cases, 4,800 occupancy cases, 8,280 modular-Sidon cases, and 5,440 rational periodization samples, with zero failures. The numerical tensor lower check uses only the universal constant 1/2; it does not certify the unknown optimal c_*. This remains a written analysis result, outside the Lean receipt.
+
+[RESEARCH_SHIFTED_ENERGY.md](RESEARCH_SHIFTED_ENERGY.md) derives the finite bound E6(d)+17m≤2m³+6m²+10 for nonzero d∈A−A from the checked component lemmas. Its assembly into a new Lean theorem is in preparation. An exact replay of fourteen sparse-family examples is preserved in validation/energy6-on-difference-probe.py and the adjacent receipt. Those examples do not settle the stronger leading-coefficient-one question.
+
+The root theorem remains open with one explicit placeholder in its excluded skeleton. The latest passing Lean scope is still the 16 modules and 114 declarations recorded above.

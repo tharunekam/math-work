@@ -128,7 +128,7 @@ There is also a weak-measure proof: the empirical residue components μ_r on [0,
 
 (μ*μ*tildeμ)_r ≤ [2/(ΛQ)] dx.
 
-This follows by testing against continuous nonnegative functions and using residue-class Riemann sums; the exceptional A-term has total mass O(1/m). To use that cap in an energy inequality, first smooth all components by a common probability kernel supported in [−δ,δ]. The cap survives, while (T) applies on an interval of length 1+2δ. Let δ tend to zero. Integrating an a.e. cap directly against a possibly singular μ_r would leave a gap, so that shortcut is not used.
+After passing to a jointly weakly convergent subsequence of the empirical components, this follows by testing against compactly supported continuous nonnegative functions and using residue-class Riemann sums; the exceptional A-term has total mass O(1/m). To use that cap in an energy inequality, first smooth all components by a common nonnegative smooth probability density supported in [−δ,δ]. The cap survives, while (T) applies on an interval of length 1+2δ. Let δ tend to zero. Integrating an a.e. cap directly against a possibly singular μ_r would leave a gap, so that shortcut is not used.
 
 Let k=|A mod Q|. Counting the two trivial ordered-pair matchings gives
 
@@ -166,7 +166,7 @@ https://arxiv.org/pdf/2602.07292
 
 Uniform residue profiles have Q E₄(ρ)=1 and permit the existing constant 2/c_*. Taking Q≈m²/c_* makes k≤m imply k²/Q≤c_* automatically, but then Qm/N≈(m³/N)/c_*, so the small-error hypothesis fails for positive density. This is not an argument for the root theorem.
 
-There is an exact obstruction at the critical scale. Suppose reduction A→ℤ/Qℤ is injective and its image is a B2 set. For any common smoothing probability kernel κ, every congruent pair equality is then a trivial matching with zero integer displacement. Consequently
+There is an exact obstruction at the critical scale. Suppose reduction A→ℤ/Qℤ is injective and its image is a B2 set. For any common smoothing probability kernel κ with finite ||κ*κ||₂², every congruent pair equality is then a trivial matching with zero integer displacement. Consequently
 
 E_G(f)=(2m²−m)m⁻⁴ ||κ*κ||₂².
 
