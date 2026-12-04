@@ -1,0 +1,3 @@
+# Computational value a(28) = 3
+
+All 132,765,696 unit exponents are covered by the proper-subfield inventory and the residual search. The residual disjoint-union verifier reports 20,384 explicit exclusions, 122,304 full-power replays and no missing or unresolved indices. Exactly three standard Frobenius orbits remain possible. Pinned Lean run 47301429100 verifies `three_le_a_of_mod_eight_four`, hence a(28)≥3, so the finite census gives equality. The exclusion computation is not a Lean proof of a(28)≤3 and the all-dimensions conjecture remains open. Computational files, model, generators, inclusion weights and verifiers are recorded alongside this file.
