@@ -159,3 +159,7 @@ Between two successive activations, take four disjoint residue classes mod 17160
 
 ## What the generic CRT does not settle
 For the least positive representative of the original zero-plus-four construction, actual magnitude allows t through 52181 at s=1986. Of 52166 eligible even Catalan rows, 42251 prime residual candidates remain coprime to the full modulus. Fixed-index recurrence and product-gap bounds in `theory/joint-row-covers/five-shifts/target-height/README.md` explain the limited power of prescribing nonzero residues modulo fresh large primes. Gcd = 1 makes no primality claim.
+
+
+## Two completed checks
+Full exact-search job 145443226813: all 15854860 distinct inputs had ≥5 distinct odd-prime shifts; 178032 full fallback calls, 112 complete independent samples, no low case. The artifact 15899519735 preserves all 174403460 witness bytes; checked receipts, hash and logs are in `search/activation-gap-2307t/evidence`. Grouped Lean job 145443078097 accepted three actual compiler invocations, the true two-lift cell and four allowed-axiom reports. Its durable record is under `review/grouped-fiber-run-47448237636`. Neither result establishes the root.
