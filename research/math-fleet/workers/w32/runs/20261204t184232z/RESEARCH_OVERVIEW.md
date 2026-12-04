@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Updated: 2026-12-04T22:16:20Z.
+Updated: 2026-12-04T22:25:32Z.
 Worker branch:research/math-fleet/w32.
 Target:Erdos661.erdos_661.
 Status:IN_PROGRESS. No upstream submission. Full root is not accepted and is not submission-eligible.
@@ -113,6 +113,15 @@ The active construction search now targets difference-dependent residue agreemen
 
 
 [cm-split-prime-agreement-code-bound.md](audit/cm-split-prime-agreement-code-bound.md) proves that arbitrary, asymmetric residue codes at arbitrary finite split-prime depths have density-adjusted guaranteed allocation multiplicity at most 3^d; one layer improves this to (25/16)^d. This does not lower-bound actual palettes or assume uniform occupancy for growing fields. [sparse-shell-sum-palette-obstruction.md](audit/sparse-shell-sum-palette-obstruction.md) proves the full additive sumset has an injective actual pin for all summand counts k in the high-trace-degree orbit model. Arbitrary sparse selections have pinned-fiber bound k 2^(2k-1); for fixed k their palette therefore grows at least linearly. The source, exact 19-case receipt and [independent review](audit/agreement-and-additive-shell-review.md) are archived.
+
+
+### New construction tests and exact finite witnesses
+
+[Inverse integer spectra](research/inverse-integer-spectra.md) includes an explicit 16-by-16 squared-distance matrix with seven entries, optimal over the whole integer plane for the listed spectrum. Adding 41 to that spectrum gives exactly 18 points per color. The full 9,893-decision experiment, integral witnesses, matrix, and reproducible code are archived. These are finite benchmarks.
+
+[Finite nonuniform CM windows](audit/cm-nonuniform-split-prime-windows.md) gives the exact guaranteed allocation bound, degree-uniform covering-radius limits and short-span restrictions. [All norm fibers with a small rotation](audit/cm-small-rotation-full-norm-fiber.md) gives an actual exp(o(d)) bound for every bounded-house integral norm fiber if a nontorsion norm-one element has sublinear logarithmic denominator. [Small-house actual palettes](audit/cm-small-house-actual-palette.md) gives a uniform linear lower bound for fixed R<2 and a partial theorem at the R=2 threshold. [High-mass spectral flips](audit/high-mass-zero-flip-palette.md) treats homometric layers, radial phase selections, and a polynomial fiber bound in the coefficient mass. [Review and numerical evidence](audit/finite-windows-and-inverse-spectra-review.md) documents the scope of these results.
+
+[Exact bounded-capacity criterion](audit/exact-bounded-capacity-construction-criterion.md) is a five-declaration Lean candidate covering attenuation of oversampling, exact trimming and all-cardinality equivalence. Pinned run [47437038845](https://github.com/tharunekam/math-work/actions/runs/47437038845) is under review; the 238-declaration run remains authoritative pending a complete clean successor.
 
 ## Remaining research paths
 
