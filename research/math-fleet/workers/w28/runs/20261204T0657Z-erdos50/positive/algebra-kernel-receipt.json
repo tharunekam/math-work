@@ -1,0 +1,46 @@
+{
+  "status": "standalone_pinned_kernel_check",
+  "observed_at": "2026-12-04T07:37:27.644057+00:00",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "erdos50-research/positive/AlternatePrimePattern.lean",
+  "source_sha256": "51b6a948f873970b2ac1c9ab59b71dcee333f8f73a7b3ac81eddf2ef72c4de15",
+  "compiler_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "command": [
+    "/workspace/scratch/594793f51e18/research-runtime/lean-4.33.1-linux/bin/lean",
+    "--json",
+    "--stdin"
+  ],
+  "cwd": "/workspace/scratch/594793f51e18",
+  "guard_and_audit_suffix": "\nexample (u v w : Int) :\n    v * (u - 1) * (w - 1) - u * w * (v - 1) =\n      w * (u - v) - v * (u - 1) :=\n  _root_.Erdos50Research.Positive.alternate_prime_numerator u v w\nexample (u v : Int) :\n    2 * u + 1 ≤ 2 * v - 1 ∨ 2 * v + 1 ≤ 2 * u + 1 :=\n  _root_.Erdos50Research.Positive.odd_even_separation u v\nexample (u v : Int) (eqn : (u + 1) * (v - 1) = u * v + 1) :\n    v = u + 2 := _root_.Erdos50Research.Positive.rational_spine_step u v eqn\n#print \"W28_ALGEBRA_d7619a71f2c6385860febf0cb3e8285f\"\n#print axioms _root_.Erdos50Research.Positive.alternate_prime_numerator\n#print axioms _root_.Erdos50Research.Positive.odd_even_separation\n#print axioms _root_.Erdos50Research.Positive.rational_spine_step\n",
+  "guarded_source_sha256": "c799fcb424557f41d63699c23512f0ed1959eb736add551ee33d93631a20d01b",
+  "exit_code": 0,
+  "stdout": "{\"caption\":\"\",\"data\":\"'Erdos50Research.Positive.alternate_prime_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":19},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":19},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'Erdos50Research.Positive.odd_even_separation' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":20},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":20},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'Erdos50Research.Positive.rational_spine_step' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":21},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":21},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"W28_ALGEBRA_d7619a71f2c6385860febf0cb3e8285f\",\"endPos\":{\"column\":6,\"line\":34},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":34},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'Erdos50Research.Positive.alternate_prime_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":35},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":35},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'Erdos50Research.Positive.odd_even_separation' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":36},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":36},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'Erdos50Research.Positive.rational_spine_step' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":37},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":37},\"severity\":\"information\"}\n",
+  "stderr": "",
+  "axiom_audits": [
+    {
+      "declaration": "Erdos50Research.Positive.alternate_prime_numerator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos50Research.Positive.odd_even_separation",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Erdos50Research.Positive.rational_spine_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "official_root_verdict": null,
+  "scope": "Only the three independently guarded integer helper statements. No analytic construction, probability estimate, or full Erdos50 root was checked."
+}

@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          printf '%s  %s\n' 0af3dec55b3ae794cbcd142bf4244eae90a0f4313b4dad42ba53ae395e631581 "$DRIVER" | sha256sum -c -
+          printf '%s  %s\n' 8200693b4ac45f63f50bc49d48c1e09cc9712f71162682db28731ed76e9b44d4 "$DRIVER" | sha256sum -c -
           python3 -I "$DRIVER" prepare
       - name: Restore the pinned compiler and cache on the disposable runner
         shell: bash

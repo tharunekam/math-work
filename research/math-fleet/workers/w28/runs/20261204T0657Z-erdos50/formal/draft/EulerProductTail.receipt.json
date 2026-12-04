@@ -1,0 +1,56 @@
+{
+  "status": "standalone_pinned_kernel_check",
+  "official_root_verdict": null,
+  "source": "erdos50-research/formal/draft/EulerProductTail.lean",
+  "source_sha256": "d6b50b3469925f043654dac8422e4b07313d7c09718f607af1a6f819f65b9963",
+  "guard_and_audit_suffix": "\nexample (p : Nat) (pl : 0 < p) (factors : List Nat)\n    (h : \u2200 divisor \u2208 factors, p \u2264 divisor) :\n    p * factors.prod \u2264 p * (List.map (fun d : Nat => d - 1) factors).prod\n      + factors.length * factors.prod :=\n  _root_.MathFleet.W28.euler_product_tail_bound p pl factors h\n#print \"W28_TAIL_bd03dce9c5e9e7337443af35ced4ff9d\"\n#print axioms _root_.MathFleet.W28.euler_product_tail_bound\n",
+  "guarded_sha256": "829a8135b0038d720580d19028585df5d86db482d281c109c16d0a71e729bbe8",
+  "command": [
+    "lean",
+    "--json",
+    "--stdin"
+  ],
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checked_utc": "2026-12-04T07:25:12.120126+00:00",
+  "exit_code": 0,
+  "messages": [
+    {
+      "caption": "",
+      "data": "W28_TAIL_bd03dce9c5e9e7337443af35ced4ff9d",
+      "endPos": {
+        "column": 6,
+        "line": 41
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 41
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.euler_product_tail_bound' depends on axioms: [propext, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 42
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 42
+      },
+      "severity": "information"
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

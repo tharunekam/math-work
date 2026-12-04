@@ -1,0 +1,113 @@
+{
+  "status": "standalone_pinned_kernel_check",
+  "official_root_verdict": null,
+  "source": "erdos50-research/formal/PrimeCountBarrier.lean",
+  "source_sha256": "1594cfc914d17fb5ed1bb77b0241ebd15339b2927a5f5e53e104aa0dc0b06906",
+  "guard_and_audit_suffix": "\nexample : \u2200 {denom count cutoff : Nat} {denoms : Nat \u2192 Nat},\n    0 < denom \u2192 0 < count \u2192 denoms 0 = 1 \u2192 cutoff \u2264 denoms count \u2192\n    (\u2200 i, i < count \u2192 denoms i < cutoff \u2192\n      denoms (i+1) \u2264 2 * denom * count * (denoms i)^2) \u2192\n    cutoff \u2264 (2 * denom * count)^(2^count-1) := @_root_.MathFleet.W28.quadratic_prefix_crossing\n#print \"W28_BARRIER_2b2b36db229326413938b03925c61fe2\"\n#print axioms _root_.MathFleet.W28.prefix_growth_until_crossing\n#print axioms _root_.MathFleet.W28.prefixExponent_two\n#print axioms _root_.MathFleet.W28.quadratic_prefix_crossing\n",
+  "guarded_sha256": "cf938a16af8f6a0aad2fac6f10262c219b255fed683cc62389bd8077bcc76946",
+  "command": [
+    "lean",
+    "--json",
+    "--stdin"
+  ],
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "checked_utc": "2026-12-04T07:20:12.345562+00:00",
+  "exit_code": 0,
+  "stderr": "",
+  "messages": [
+    {
+      "caption": "",
+      "data": "W28_BARRIER_2b2b36db229326413938b03925c61fe2",
+      "endPos": {
+        "column": 6,
+        "line": 65
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 65
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.prefix_growth_until_crossing' depends on axioms: [propext, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 66
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 66
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.prefixExponent_two' depends on axioms: [propext, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 67
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 67
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.quadratic_prefix_crossing' depends on axioms: [propext, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 68
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 68
+      },
+      "severity": "information"
+    }
+  ],
+  "axiom_audits": [
+    {
+      "declaration": "MathFleet.W28.prefix_growth_until_crossing",
+      "line": 66,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "MathFleet.W28.prefixExponent_two",
+      "line": 67,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "MathFleet.W28.quadratic_prefix_crossing",
+      "line": 68,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

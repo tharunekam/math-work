@@ -60,7 +60,7 @@ theorem not_hasDerivAt_of_moving_interval_mass
     ¬ HasDerivAt f d x := by
   intro hd
   have hlim := moving_interval_quotient hd hh ha hb hw
-  have hc0 : c ≤ 0 := le_of_tendsto hlim hmass
+  have hc0 : c ≤ 0 := ge_of_tendsto hlim hmass
   exact (not_le_of_gt hc) hc0
 
 end MathFleet.W28

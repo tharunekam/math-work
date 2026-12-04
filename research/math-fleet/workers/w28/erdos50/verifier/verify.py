@@ -174,13 +174,18 @@ def sandbox(compiler, mounts, cwd, command, env=None):
     for key, value in {'PATH': f'{compiler}/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', **(env or {})}.items():
         result += ['--setenv', key, value]
     return result + ['--chdir', str(cwd), '--', 'setpriv', '--reuid', str(os.getuid()), '--regid', str(os.getgid()),
-                     '--clear-groups', '--no-new-privs', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all', '--', *command]
+                     '--clear-groups', '--no-new-privs', '--bounding-set=-all', '--inh-caps=-all', '--ambient-caps=-all',
+                     '--', '/usr/bin/env', f'LD_LIBRARY_PATH={compiler}/lib/lean:{compiler}/lib', f'LEAN_SYSROOT={compiler}', *command]
 
 
 def run_logged(command, name, seconds):
+    record(**{name + '_command': [str(arg) for arg in command], name + '_timeout_seconds': seconds})
     with (RESULTS / (name + '.log')).open('wb') as log:
         ret = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=seconds)
-    record(**{name + '_exit': ret.returncode, name + '_log_sha256': digest((RESULTS / (name + '.log')).read_bytes())})
+    raw = (RESULTS / (name + '.log')).read_bytes()
+    record(**{name + '_exit': ret.returncode, name + '_log_sha256': digest(raw)})
+    if ret.returncode:
+        print(name + ' diagnostic tail ' + json.dumps(raw[-10000:].decode('utf-8', errors='replace')), flush=True)
     return ret.returncode
 
 
@@ -279,6 +284,11 @@ def check():
     require(digest(manifest) == receipt['manifest_sha256'] and digest((FC / receipt['target_file']).read_bytes()) == receipt['target_sha256'], 'pinned sources changed during setup')
     for p in json.loads(manifest)['packages']:
         require(git(FC / '.lake/packages' / p['name'], 'rev-parse', 'HEAD') == p['rev'], 'package revision mismatch: ' + p['name'])
+    # Resolve the toolchain DSOs after dropping privileges and clearing the runner environment.
+    # The version probe runs inside the same namespace and with the same loader paths as the proof.
+    probe = sandbox(compiler, [(False, FC)], FC, [str(compiler / 'bin/lean'), '--version'])
+    require(run_logged(probe, 'sandbox_compiler', 30) == 0, 'isolated compiler loader failed')
+    require(COMPILER in (RESULTS / 'sandbox_compiler.log').read_text(), 'isolated compiler version mismatch')
     (official if receipt['mode'] == 'root' else lemma)(compiler, receipt)
 
 
