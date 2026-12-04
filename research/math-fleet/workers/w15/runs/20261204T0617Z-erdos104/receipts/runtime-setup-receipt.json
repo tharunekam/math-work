@@ -1,0 +1,255 @@
+{
+  "prepared_at": "2026-12-04T06:05:25.367967+00:00",
+  "source_project": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures",
+  "private_project": "/workspace/scratch/c7d3a459ceaa/lean-project",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_catalog": "/workspace/scratch/c7d3a459ceaa/upstream/data/catalog.json",
+  "upstream_catalog_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "packages": [
+    {
+      "name": "mathlib",
+      "expected_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "actual_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/mathlib",
+      "usage": "read-only; do not run package updates or dependency builds"
+    },
+    {
+      "name": "plausible",
+      "expected_commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "actual_commit": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/plausible",
+      "usage": "read-only; do not run package updates or dependency builds"
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "actual_commit": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/LeanSearchClient",
+      "usage": "read-only; do not run package updates or dependency builds"
+    },
+    {
+      "name": "importGraph",
+      "expected_commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "actual_commit": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/importGraph",
+      "usage": "read-only; do not run package updates or dependency builds"
+    },
+    {
+      "name": "proofwidgets",
+      "expected_commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "actual_commit": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/proofwidgets",
+      "usage": "read-only; do not run package updates or dependency builds"
+    },
+    {
+      "name": "aesop",
+      "expected_commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "actual_commit": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/aesop",
+      "usage": "read-only; do not run package updates or dependency builds"
+    },
+    {
+      "name": "Qq",
+      "expected_commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "actual_commit": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/Qq",
+      "usage": "read-only; do not run package updates or dependency builds"
+    },
+    {
+      "name": "batteries",
+      "expected_commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "actual_commit": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/batteries",
+      "usage": "read-only; do not run package updates or dependency builds"
+    },
+    {
+      "name": "Cli",
+      "expected_commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "actual_commit": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "shared_path": "/workspace/scratch/993f2fea07fd/lean-env/formal-conjectures/.lake/packages/Cli",
+      "usage": "read-only; do not run package updates or dependency builds"
+    }
+  ],
+  "shared_source_lakefile_sha256": "94e8e9396fb97f4caddf22b62229cb1be95662aa5afec1345bd56694299e1a2c",
+  "tracked_diff_before_smoke": "",
+  "prior_smoke": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      ".runtime/Smoke.lean"
+    ],
+    "import": "Mathlib",
+    "status": "timed_out",
+    "timeout_seconds": 120,
+    "note": "The initial broad Mathlib import exceeded the smoke budget. Replaced it with Mathlib.Data.Nat.Basic."
+  },
+  "smoke": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      ".runtime/Smoke.lean"
+    ],
+    "cwd": "/workspace/scratch/c7d3a459ceaa/lean-project",
+    "started_at": "2026-12-04T06:08:03.799799+00:00",
+    "completed_at": "2026-12-04T06:08:43.859865+00:00",
+    "elapsed_seconds": 40.060086719997344,
+    "exit_code": 124,
+    "stdout": "",
+    "stderr": "\nTimeout after 40 seconds.",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "tracked_diff_after_smoke": "",
+  "shared_source_lakefile_unchanged": true,
+  "final_smoke": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "RuntimeSmoke.lean"
+    ],
+    "cwd": "/workspace/scratch/c7d3a459ceaa/lean-project",
+    "elapsed_seconds": 240.50778698999784,
+    "exit_code": 124,
+    "stdout": "",
+    "stderr": "",
+    "progress": [
+      {
+        "elapsed_seconds": 20.02,
+        "status": "running",
+        "system_load": [
+          16.9716796875,
+          15.533203125,
+          11.75048828125
+        ],
+        "process_cpu_seconds": 3.56
+      },
+      {
+        "elapsed_seconds": 40.05,
+        "status": "running",
+        "system_load": [
+          17.99755859375,
+          15.8564453125,
+          11.93798828125
+        ],
+        "process_cpu_seconds": 7.13
+      },
+      {
+        "elapsed_seconds": 60.07,
+        "status": "running",
+        "system_load": [
+          19.32470703125,
+          16.302734375,
+          12.16943359375
+        ],
+        "process_cpu_seconds": 11.01
+      },
+      {
+        "elapsed_seconds": 80.1,
+        "status": "running",
+        "system_load": [
+          18.27880859375,
+          16.2919921875,
+          12.25634765625
+        ],
+        "process_cpu_seconds": 14.08
+      },
+      {
+        "elapsed_seconds": 100.18,
+        "status": "running",
+        "system_load": [
+          21.1279296875,
+          17.0166015625,
+          12.578125
+        ],
+        "process_cpu_seconds": 16.02
+      },
+      {
+        "elapsed_seconds": 120.2,
+        "status": "running",
+        "system_load": [
+          25.1337890625,
+          18.19873046875,
+          13.06201171875
+        ],
+        "process_cpu_seconds": 18.05
+      },
+      {
+        "elapsed_seconds": 140.22,
+        "status": "running",
+        "system_load": [
+          29.2861328125,
+          19.5830078125,
+          13.626953125
+        ],
+        "process_cpu_seconds": 20.87
+      },
+      {
+        "elapsed_seconds": 160.24,
+        "status": "running",
+        "system_load": [
+          31.96875,
+          20.82568359375,
+          14.16357421875
+        ],
+        "process_cpu_seconds": 24.1
+      },
+      {
+        "elapsed_seconds": 180.26,
+        "status": "running",
+        "system_load": [
+          32.228515625,
+          21.6005859375,
+          14.56103515625
+        ],
+        "process_cpu_seconds": 28.33
+      },
+      {
+        "elapsed_seconds": 200.28,
+        "status": "running",
+        "system_load": [
+          30.25537109375,
+          21.8505859375,
+          14.794921875
+        ],
+        "process_cpu_seconds": 32.83
+      },
+      {
+        "elapsed_seconds": 220.33,
+        "status": "running",
+        "system_load": [
+          28.25,
+          21.94140625,
+          14.97607421875
+        ],
+        "process_cpu_seconds": 36.62
+      },
+      {
+        "elapsed_seconds": 240.4,
+        "status": "running",
+        "system_load": [
+          26.19384765625,
+          21.90576171875,
+          15.11572265625
+        ],
+        "process_cpu_seconds": 37.2
+      }
+    ],
+    "completed_at": "2026-12-04T06:18:50.239862+00:00"
+  },
+  "ready": true,
+  "readiness": {
+    "direct_minimal_mathlib_smoke_passed": true,
+    "direct_smoke_receipt": "direct-minimal-receipt.json",
+    "lake_startup_verified": false,
+    "expanded_direct_search_path_tested": false,
+    "expanded_direct_search_path_note": "Exact pinned library directories, with built-in Lean libraries first; prepared for the next research-file run, not separately retested.",
+    "active_command_sessions": [],
+    "updated_at": "2026-12-04T06:23:33.678120+00:00"
+  },
+  "tracked_diff_after_final_check": "",
+  "shared_source_lakefile_still_unchanged": true,
+  "private_source_pins_match": true
+}
