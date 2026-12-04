@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "COMPUTATIONAL_RESEARCH_RECEIPT_NOT_LEAN",
+  "created_at_utc": "2026-12-04T07:50:35Z",
+  "target": "oeis-a401119",
+  "worker": "w23",
+  "canonical_claim": "1076309b8142fbd6a21a1f72cf51369b6ac4a579",
+  "repository": "tharunekam/math-work",
+  "artifacts": [
+    {
+      "suggested_filename": "norm26-research.cjs",
+      "git_blob_sha1": "156f627f7c6fca25b1701604cc047317e78b0718",
+      "utf8_bytes": 15641,
+      "exact_readback": true
+    },
+    {
+      "suggested_filename": "norm26-results.json",
+      "git_blob_sha1": "1c97170acc21b59b72f3662d30ba6d18bce7d54f",
+      "utf8_bytes": 606772,
+      "exact_readback": true
+    }
+  ],
+  "reproduction": "node norm26-research.cjs > norm26-results.json",
+  "dependency_notes": "Standard JavaScript only; no network or external dependencies. Full source is deterministic. No GitHub branch/ref/PR was changed by the scout.",
+  "scope": {
+    "dimension": 26,
+    "subfamily": "d=i*(2^13+1)+1",
+    "index_range": [
+      0,
+      8190
+    ],
+    "excluded_nonunit_index": 4095,
+    "unit_exponents": 8190,
+    "rejected_with_explicit_six_input_witnesses": 8187,
+    "known_standard_indices_retained": [
+      1,
+      2730,
+      8190
+    ]
+  },
+  "stages": {
+    "complete_degree13_restriction_rejections": 7813,
+    "relative_trace_zero_or_one_rejections": 26,
+    "deterministic_sample_rejections": 348,
+    "partial_nonstandard_survivors": 0,
+    "input_orbits_available_per_sample": 65536,
+    "multiplier": 10368889,
+    "seed_start": 0
+  },
+  "independent_replay": {
+    "accepted": true,
+    "source": "independentlyVerifyNormCertificates in source blob",
+    "method": "Carryless polynomial arithmetic and generic quadratic-extension multiplication, followed by binary exponentiation of each full d. Does not use the search's log tables or norm-power shortcut.",
+    "full_exponent_power_evaluations": 49122,
+    "subfield_polynomial_integer": 8219,
+    "subfield_irreducibility_checks": true,
+    "subfield_primitive_order_checks": true,
+    "quadratic_extension_trace_check": true
+  },
+  "limits": [
+    "This excludes only the stated norm-scaling subfamily.",
+    "The three retained cases are standard known functions, but their DU4 was not computationally or Lean-verified by this run.",
+    "The full n=26 count of 25 orbits is not established.",
+    "The all-even-dimensions conjecture is not proved or refuted.",
+    "No Lean compiler or official upstream checker was run for these artifacts."
+  ],
+  "source_statement": {
+    "commit": "1628738516e1604b29f22905af0a2a9a092fb75c",
+    "path": "statements/oeis-a401119.lean",
+    "blob": "31bd532a378d07d1900cf213d0fac125832db78f"
+  },
+  "prior_n24_archive": {
+    "valid_commit": "a0ede08b7af60bb28ce3b1c172efcc49d620a27c",
+    "path": "research/math-fleet/workers/w10/runs/20261202T0633Z-a401119",
+    "manifest_blob": "9b909b9502c9a1a0500944c6176e75f0ad40caba",
+    "status": "Read and recovered; not rerun or newly Lean-verified."
+  },
+  "source_urls": [
+    "https://github.com/oeis/oeisdata/blob/3b4af0e758dc686db8f67f25863f4c9eb1a8f842/seq/A401/A401119.seq",
+    "https://arxiv.org/abs/2003.12794",
+    "https://www.rocq.inria.fr/secret/Pascale.Charpin/ijicot-16.pdf"
+  ]
+}

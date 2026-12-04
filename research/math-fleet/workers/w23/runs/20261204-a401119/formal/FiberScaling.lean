@@ -82,4 +82,77 @@ theorem diffUnif_le_pow (n d : ℕ) (hn : n ≠ 0) :
   rw [← GaloisField.card 2 n hn]
   exact diffUnif_le_card n d
 
+variable [CharP K 2]
+
+theorem difference_frobenius (d k : ℕ) (a x : K) :
+    (x + a) ^ (2 ^ k * d) + x ^ (2 ^ k * d) =
+      iterateFrobenius K 2 k ((x + a) ^ d + x ^ d) := by
+  rw [map_add]
+  simp only [iterateFrobenius_def, ← pow_mul, Nat.mul_comm d]
+
+theorem differenceFiber_frobenius (d k : ℕ) (a b : K) :
+    differenceFiber (2 ^ k * d) a (iterateFrobenius K 2 k b) =
+      differenceFiber d a b := by
+  ext x
+  change (x + a) ^ (2 ^ k * d) + x ^ (2 ^ k * d) =
+      iterateFrobenius K 2 k b ↔ (x + a) ^ d + x ^ d = b
+  rw [difference_frobenius]
+  exact (iterateFrobenius K 2 k).injective.eq_iff
+
+theorem diffUnif_frobenius (n d k : ℕ) :
+    OMA.S_oeis_a401119.diffUnif n (2 ^ k * d) =
+      OMA.S_oeis_a401119.diffUnif n d := by
+  have hsurj : Function.Surjective (iterateFrobenius (GaloisField 2 n) 2 k) :=
+    Finite.injective_iff_surjective.mp
+      (iterateFrobenius (GaloisField 2 n) 2 k).injective
+  unfold OMA.S_oeis_a401119.diffUnif
+  apply congrArg sSup
+  ext m
+  constructor
+  · rintro ⟨a, ha, b, rfl⟩
+    obtain ⟨c, rfl⟩ := hsurj b
+    exact ⟨a, ha, c, congrArg Set.ncard (differenceFiber_frobenius d k a c)⟩
+  · rintro ⟨a, ha, b, rfl⟩
+    exact ⟨a, ha, iterateFrobenius (GaloisField 2 n) 2 k b,
+      (congrArg Set.ncard (differenceFiber_frobenius d k a b)).symm⟩
+
+theorem diffUnif_congr (n d e : ℕ)
+    (h : ∀ x : GaloisField 2 n, x ^ d = x ^ e) :
+    OMA.S_oeis_a401119.diffUnif n d = OMA.S_oeis_a401119.diffUnif n e := by
+  unfold OMA.S_oeis_a401119.diffUnif
+  simp_rw [h]
+
+theorem galoisField_pow_mod (n d : ℕ) (hn : n ≠ 0) (hd : d ≠ 0)
+    (hr : d % (2 ^ n - 1) ≠ 0) (x : GaloisField 2 n) :
+    x ^ d = x ^ (d % (2 ^ n - 1)) := by
+  classical
+  let : Fintype (GaloisField 2 n) := Fintype.ofFinite (GaloisField 2 n)
+  by_cases hx : x = 0
+  · simp [hx, hd, hr]
+  have hp : x ^ (2 ^ n - 1) = 1 := by
+    simpa only [← Nat.card_eq_fintype_card, GaloisField.card 2 n hn] using
+      (FiniteField.pow_card_sub_one_eq_one x hx)
+  calc
+    x ^ d = x ^ (d % (2 ^ n - 1) + (2 ^ n - 1) * (d / (2 ^ n - 1))) :=
+      congrArg (fun e : ℕ => x ^ e) (Nat.mod_add_div d (2 ^ n - 1)).symm
+    _ = x ^ (d % (2 ^ n - 1)) := by
+      rw [pow_add, pow_mul, hp, one_pow, mul_one]
+
+theorem diffUnif_mod (n d : ℕ) (hn : n ≠ 0) (hd : d ≠ 0)
+    (hr : d % (2 ^ n - 1) ≠ 0) :
+    OMA.S_oeis_a401119.diffUnif n d =
+      OMA.S_oeis_a401119.diffUnif n (d % (2 ^ n - 1)) := by
+  exact diffUnif_congr n d (d % (2 ^ n - 1)) (galoisField_pow_mod n d hn hd hr)
+
+theorem diffUnif_shift_mod (n d k : ℕ) (hn : n ≠ 0) (hd : d ≠ 0)
+    (hr : (2 ^ k * d) % (2 ^ n - 1) ≠ 0) :
+    OMA.S_oeis_a401119.diffUnif n ((2 ^ k * d) % (2 ^ n - 1)) =
+      OMA.S_oeis_a401119.diffUnif n d := by
+  calc
+    OMA.S_oeis_a401119.diffUnif n ((2 ^ k * d) % (2 ^ n - 1)) =
+        OMA.S_oeis_a401119.diffUnif n (2 ^ k * d) :=
+      (diffUnif_mod n (2 ^ k * d) hn
+        (Nat.mul_ne_zero (pow_ne_zero k (by decide)) hd) hr).symm
+    _ = OMA.S_oeis_a401119.diffUnif n d := diffUnif_frobenius n d k
+
 end MathFleet.W23.A401119

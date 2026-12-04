@@ -18,7 +18,7 @@ theorem three_dvd_mersenne_of_even {n : ℕ} (hn : Even n) :
 theorem inverse_power {n : ℕ} (hn : 2 ≤ n) (x : GaloisField 2 n) :
     x ^ (2 ^ n - 2) = x⁻¹ := by
   classical
-  letI : Fintype (GaloisField 2 n) := Fintype.ofFinite _
+  let : Fintype (GaloisField 2 n) := Fintype.ofFinite _
   have hfour : 4 ≤ 2 ^ n := by
     simpa using (Nat.pow_le_pow_right (by decide : 0 < 2) hn)
   have hpos : 2 ^ n - 2 ≠ 0 := by omega
@@ -159,7 +159,7 @@ theorem inverse_fiber_one_ncard_eq_four_of_cube_root [Finite K] {z : K}
 
 theorem exists_nontrivial_cube_root {n : ℕ} (hn : 2 ≤ n) (heven : Even n) :
     ∃ z : GaloisField 2 n, z ≠ 0 ∧ z ≠ 1 ∧ z ^ 3 = 1 := by
-  letI : Fact (Nat.Prime 3) := ⟨by decide⟩
+  let : Fact (Nat.Prime 3) := ⟨by decide⟩
   have hdiv : 3 ∣ Nat.card (GaloisField 2 n)ˣ := by
     rw [Nat.card_units, GaloisField.card 2 n (by omega : n ≠ 0)]
     exact three_dvd_mersenne_of_even heven
