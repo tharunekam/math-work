@@ -83,7 +83,8 @@ class DependencyRecovery(TestCase):
                 self.assertFalse(publisher.dependency_receipt_matches(changed, row, plan))
         for key, value in [
             ("id", OTHER_SUBMISSION), ("handle", "another-author"), ("state", "shadow"),
-            ("manifest", record["manifest"].replace(row["git_blob"], "0" * 40)), ("receipts", []),
+            ("manifest", record["manifest"].replace(row["git_blob"], "0" * 40)),
+            ("signature", ""), ("receipts", []), ("receipts", record["receipts"] * 2),
         ]:
             with self.subTest(submission_field=key):
                 changed = dict(record, **{key: value})
@@ -152,11 +153,12 @@ class DependencyRecovery(TestCase):
             "path": SIBLING, "source": sibling_source,
             "digest": hashlib.sha256(sibling_source).hexdigest(), "worker": None,
         }]
-        args = SimpleNamespace(math_work=None, oma=None, dry_run=False, formal_conjectures=None,
-                               state_dir=None, site_key=None)
         original = dict(plan["source_batch"], status="ready", next_attempt=0, published=True)
         state = {"batches": {BRANCH: original}, "receipts": {}, "external_prs": {}}
-        with ExitStack() as stack:
+        with TemporaryDirectory() as temporary, ExitStack() as stack:
+            root = Path(temporary)
+            args = SimpleNamespace(math_work=root, oma=root, dry_run=False, formal_conjectures=root,
+                                   state_dir=root, site_key=None)
             def patch(name, **kwargs):
                 return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
             patch("load_dependency_recovery", return_value=plan)
@@ -170,9 +172,11 @@ class DependencyRecovery(TestCase):
             patch("earlier_paths", return_value={})
             fresh = patch("fresh_checks", return_value={})
             submit = patch("consider_batch", return_value=False)
-            publisher.publish(args, None, state, priority_paths=lambda state: set())
+            for batches in ({BRANCH: original}, {}):
+                state["batches"] = batches
+                publisher.publish(args, root / "state.json", state, priority_paths=lambda _: set())
+                self.assertEqual(state["candidate_count"], 0)
             self.assertEqual(original["status"], "retired")
-            self.assertEqual(state["candidate_count"], 0)
             submit.assert_not_called()
             fresh.assert_not_called()
 
@@ -338,3 +342,38 @@ class DependencyRecovery(TestCase):
                 events = self.exercise_recovery(replay=replay)
                 self.assertEqual(events.count("check"), 1)
                 self.assertEqual(events.count("signed"), 1)
+
+    def test_mixed_ready_batch_cannot_bypass_the_signed_recovery_path(self):
+        plan, row, _ = fixture()
+        clean = "proofs/independent.lean"
+        contents = {row["git_blob"]: row["source"], git_blob(b"independent"): b"independent"}
+        other = {"branch": "oma/batch-earlier-wave", "head": "6" * 40, "base": BASE,
+                 "files": {CHILD: row["git_blob"], clean: git_blob(b"independent")},
+                 "status": "ready", "next_attempt": 0, "published": False}
+        with TemporaryDirectory() as temporary, ExitStack() as stack:
+            root = Path(temporary)
+            args = SimpleNamespace(math_work=root, oma=root, dry_run=False, formal_conjectures=root,
+                                   state_dir=root, site_key=None)
+            state = {"batches": {other["branch"]: other}, "receipts": {}, "external_prs": {}}
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            patch("load_dependency_recovery", return_value=plan)
+            patch("fetch_context", return_value=(CURRENT, {"targets": {}}, canonical()))
+            patch("load_starter_batches")
+            patch("sync_fork_main", return_value={})
+            patch("own_open_paths", return_value=set())
+            patch("checked_worker_candidates", return_value=[])
+            patch("archived_ready", return_value=[])
+            patch("retired_ready", return_value=[])
+            patch("earlier_paths", return_value={})
+            patch("git", side_effect=lambda *argv: contents[argv[-1]])
+            fresh = patch("fresh_checks", return_value={})
+            patch("existing_pr", return_value=None)
+            patch("fork_tip", return_value=other["head"])
+            patch("check_batch_inputs", return_value=True)
+            patch("tree", return_value={})
+            patch("worker_batch_authorized", return_value=True)
+            post = patch("create_pr", side_effect=AssertionError("protected retry reached PR creation"))
+            publisher.publish(args, root / "state.json", state, priority_paths=lambda _: set())
+            post.assert_not_called()
+            self.assertEqual([r["path"] for r in fresh.call_args.args[4]], [clean])
