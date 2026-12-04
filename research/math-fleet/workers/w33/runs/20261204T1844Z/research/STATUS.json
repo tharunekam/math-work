@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T22:22:39.137514+00:00",
+  "recorded_at_utc": "2026-12-04T22:31:04.329053+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -211,6 +211,36 @@
       "kind": "weighted_directional_curvature_verified",
       "result": "The nonnegative weighted signed-row and signed-mean quadratic bounds in terms of direction-pair even-face fractions are kernel checked; the file also verifies all requisite flip and counting helpers.",
       "verification": "Run47434081356 DirectionalWeights.lean fully passed50 requested allowed-axiom audits. All34 artifact checksums and the exact nonce/location audits were verified. Its combined69-target continuation failed at two sites and is not accepted."
+    },
+    {
+      "kind": "joint_normal_individual_direction_counterexamples",
+      "result": "Exact Q4 and Q5 graphs satisfy both single-star and whole-direction cardinality/energy optima but have Q0=2, disproving individual-direction nonpositivity.",
+      "verification": "Root replayed the independent direct witness verifier:256/1024 star choices and1024/327680 full-direction subsets. Total D is respectively\u22123/\u22122; no global extremality or Lean claim."
+    },
+    {
+      "kind": "q4_directional_total_defect_exhaustion",
+      "result": "Every Q4 graph optimal under each full-direction replacement has total D\u22640.",
+      "verification": "Two independent exhaustive C++20 integer algorithms, facet/MIS and direct28-edge recursion, agree on zero positive-total-D graphs and four oriented positive-Q0 graphs; root recompiled warning-free and replayed both. Finite n4 only, no higher-dimensional inference."
+    },
+    {
+      "kind": "low_entropy_curvature_partition_obstruction",
+      "result": "A square-free above-half-density parity selector-block family has mean conditional curvature variance tending to3/16 under every axis-aligned partition of mean codimension o(n).",
+      "verification": "Ordinary exact leaf formula and Markov argument reviewed; finite checker covered9828 leaves and140780 faces. Nonoptimal family, no claim specific to extremizers. Its directional Gram is the identity and D=0, illustrating cancellation beyond absolute curvature control."
+    },
+    {
+      "kind": "regular_odd_direction_uniqueness",
+      "result": "Every regular positive odd-face graph has a unique maximum-cardinality set of edges in each whole direction, via the strict factor(\u03bb+1)/(\u03bb\u22121) Hall expansion.",
+      "verification": "Ordinary signed-adjacency compression proof reviewed. The distinct raw star matrix violates the analogous norm bound in a genuinely regular Q16 graph; a Q64 radius-two counterexample is explicitly not globally regular. No Lean or unrestricted-graph theorem."
+    },
+    {
+      "kind": "odd_core_product_obstruction_and_linear_bound",
+      "result": "The Q5-positive-direction product attains positive total D with a Q16 odd core, but explicit star and whole-direction exchanges defeat its normality. Compatible fixed odd-block substitutions from any nonpositive-D base have normalized defect at most the final dimension (at most one eighth of it when every core mean is\u22651).",
+      "verification": "Exact all-dimension counting/exchange/orthogonality/Cauchy proofs reviewed; Q8 instance648edges is directly audited,495 block-product instances checked. No general normalization or repeated-substitution conclusion is asserted in the frozen bound."
+    },
+    {
+      "kind": "forced_direction_pressure_localization",
+      "result": "In any direction-energy optimum, optional components contribute exactly minus their parity-weight gaps and twice an optimization gap. Only cardinality-forced sites can supply positive total pressure.",
+      "verification": "Ordinary matching/cover proof reviewed and four exact graphs checked. No bound on the aggregate forced contribution is proved; Q8 reference has every site forced."
     }
   ],
   "verifier": {
@@ -453,7 +483,7 @@
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {
-    "operations_lease_last_write": "c11d96d2cc20d47e8f5e842e9553db55f7bb0cd5",
+    "operations_lease_last_write": "569c47395d024d313b5384def6633fefd54057b7",
     "site_exact_registration": true,
     "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active."
   },

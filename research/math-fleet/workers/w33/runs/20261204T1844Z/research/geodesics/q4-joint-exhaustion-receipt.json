@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-04T22:19:16.343085+00:00",
+  "scope": "Two independent exhaustive integer enumerations for Q4; no higher-dimensional or asymptotic exclusion.",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "runs": [
+    {
+      "source": "exhaust_q4_joint_normal.cpp",
+      "source_sha256": "1aa50a596a77b1f308c366a950a84bb47c9c1cf6ad74b6e67031b35d99f83e27",
+      "compile_exit_status": 0,
+      "run_exit_status": 0,
+      "run_seconds": 0.18965557900082786,
+      "counts": {
+        "dimension": 4,
+        "density_threshold_edges": 16,
+        "q3_facets": 2902,
+        "q3_facets_with_normalized_empty_face": 240,
+        "facet_pairs": 696480,
+        "pairs_meeting_edge_threshold_at_vertical_maximum": 415968,
+        "vertical_lex_optimal_completions_at_threshold": 570844,
+        "positive_D_before_other_normalizations": 2020,
+        "positive_Q0_before_other_normalizations": 68036,
+        "positive_D_after_all_directions": 0,
+        "positive_Q0_after_all_directions": 4,
+        "positive_D_after_joint_normalization": 0,
+        "positive_Q0_after_joint_normalization": 4,
+        "first_joint_positive_D_mask": 0,
+        "first_joint_positive_Q0_mask": 1994080108
+      }
+    },
+    {
+      "source": "exhaust_q4_joint_direct.cpp",
+      "source_sha256": "26983c26fd27bd26748e94700b327922191d12c501eb7294a588089d05038f4c",
+      "compile_exit_status": 0,
+      "run_exit_status": 0,
+      "run_seconds": 0.671938465000494,
+      "counts": {
+        "dimension": 4,
+        "normalized_free_edge_variables": 28,
+        "density_threshold_edges": 16,
+        "square_free_graphs_at_threshold": 8947264,
+        "edge_saturated_graphs_at_threshold": 1908,
+        "saturated_positive_D_or_Q0": 700,
+        "positive_D_after_all_directions": 0,
+        "positive_Q0_after_all_directions": 4,
+        "positive_D_after_joint_normalization": 0,
+        "positive_Q0_after_joint_normalization": 4,
+        "joint_positive_Q0_masks": [
+          3946241900,
+          2067193708,
+          3873128300,
+          1994080108
+        ]
+      }
+    }
+  ],
+  "script_sha256": "8b38f469274d69585029d3a37eb2ad3e44049f7050569f47d44360d7b9e16aa5"
+}
