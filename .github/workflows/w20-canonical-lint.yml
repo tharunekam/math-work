@@ -1,0 +1,68 @@
+name: W20 canonical lint evidence
+on:
+  push:
+    branches: [research/math-fleet/w20]
+    paths:
+      - research/math-fleet/workers/w20/verification/request.json
+      - research/math-fleet/workers/w20/verification/proof.lean
+      - research/math-fleet/workers/w20/verification/lint_evidence.py
+      - research/math-fleet/workers/w20/verification/driver.py
+      - research/math-fleet/workers/w20/verification/elan-init.sh
+      - .github/workflows/w20-canonical-lint.yml
+permissions:
+  contents: read
+concurrency:
+  group: w20-canonical-lint
+  cancel-in-progress: false
+jobs:
+  lint:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w20'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PACKET: research/math-fleet/workers/w20/verification
+    steps:
+      - name: Read the exact immutable worker packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w20/verification/
+            /.github/workflows/w20-canonical-lint.yml
+      - name: Validate exact source identities before provisioning
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/driver.py" prepare --packet "evidence/$PACKET"
+      - name: Read the unmodified pinned canonical checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.request.outputs.checker_commit }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+      - name: Check canonical lint and immutable input identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "evidence/$PACKET/lint_evidence.py" "evidence/$PACKET" checker results
+      - name: Preserve separate lint result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w20-lint-evidence
+          path: |
+            results/standalone-lint.json
+            results/lint.*.log
+            results/lint.invocation.json
+            results/source-inputs.json
+          if-no-files-found: warn
+          retention-days: 30
