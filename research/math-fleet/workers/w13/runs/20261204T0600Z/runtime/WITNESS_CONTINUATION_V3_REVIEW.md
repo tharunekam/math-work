@@ -1,7 +1,8 @@
 # Independent review of the thirteen-shift continuation
 
-**Source and configuration review: PASS. Exact archive-replay results will
-be recorded after the independent checker completes.**
+**PASS: exact source/configuration review and complete independent replay
+of all 53 archives, all ordered congruence counts, and all four explicit
+divisor certificates.**
 Reviewer: `/root/local_toolchain`.
 
 | Artifact | SHA-256 |
@@ -48,6 +49,53 @@ ending at `t=2775002776093294042`, `n=1000000000392979440975120`.
 The first n is `1000000000072550050774200`.
 
 The 32 MiB output cap and stop-on-unresolved behavior retain the v2
-semantics. This source review by itself does not establish any v3 endpoint
-coverage. Original v2 remains stopped on its archived candidate, whose
+semantics. Original v2 remains stopped on its archived candidate, whose
 independent subsequent resolution is recorded separately.
+
+## Independent execution result
+
+The stand-alone review process returned exit 0 in 208.827848713001 seconds.
+It reused the frozen independent standard-library archive checker, bound
+to the v3 source/configuration hashes, absolute index origin, and 13
+shifts. It never imported the search program, consulted an exploratory
+cofactor Boolean to justify rejection, or called a factorizer. Trial
+division separately reconstructed the 6,536 small test moduli. The raw
+search summary retains its original `independently_replayed=false`; this
+separate receipt records the later replay.
+
+| Check | Result |
+| --- | ---: |
+| Checked adjacent archives, indices 011–063 | 53 |
+| Multipliers covered | 889,192,448 |
+| Individually replayed modular rules and first counts | 4,503,304 |
+| Congruence rejections including the fixed rules | 889,192,444 |
+| Sieve survivors | 4 |
+| Explicit divisor rejections | 4 |
+| Individual positive divisors checked | 116 |
+| Unresolved endpoints | 0 |
+
+The four survivors occurred in chunks 012, 024, 055, and 063, with
+respectively 32, 32, 20, and 32 distinct positive divisors in their
+rejection certificates. The repeated checking covered all 53 archive
+hashes and all internal member manifests, exact residue progressions and
+first-rejection counts, survivor lists, arbitrary-precision endpoint and
+factor identities, all explicit divisor counts/remainders, stop status,
+final source binding, and the top-level output manifest. The 25,905,923
+total output bytes fit within the 32 MiB cap.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Frozen run manifest | `ed2c9ab32e3e1ba27a4808b2d55e0d7667116eedf5a3fdc6ba407539b2ebc898` |
+| Frozen run summary | `5f0f7d6da20a272c3ddab59880ad7daf52476f717697ff49108e7061a04c0231` |
+| Frozen run receipt | `7edded135e4b1d4facbcec9259d215f17f086cbc469f239b772a8cb9474e41c0` |
+| Independent v3 driver | `e428c5cb09e0bec91fa5e8d0b36c65dea5bdb5638b93a977fcdd893dbfee4db4` |
+| Independent v3 full receipt | `a7d0f8df428dd393f610cce4c409e0f9ebe4784eb019df76a77560a7896beebc` |
+
+The detailed per-chunk records are in `WITNESS_CONTINUATION_V3_REVIEW.json`.
+Together, v1, the completed v2 prefix plus its separate follow-up, and v3
+cover exactly 1,090,519,040 consecutive multipliers with no unresolved
+endpoint. `NECESSARY_WHEEL_BRIDGE_REVIEW.md` gives the separate inference
+to all integers in the bounded window using the prior upstream necessary
+wheel theorem. The interval-wide result is an external arithmetic replay;
+only the separately identified concrete candidate rejection has a new
+Lean proof. The global Erdős 647 existence question remains open here.

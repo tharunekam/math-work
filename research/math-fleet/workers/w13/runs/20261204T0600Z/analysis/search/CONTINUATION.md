@@ -91,3 +91,20 @@ No large-integer probable-prime label is used as a rejection certificate.
 - Third runner SHA256: `3b868f5172b59ee2c16df050d11159cbfb515c9439723129d75173837751b8c6`.
 - Third configuration SHA256: `66f4134833fd7a81c76186e7874d2a65fb0c10d6a5c094368c62c8b334c0e71f`.
 - Shared frozen arithmetic helper SHA256: `8b1a9db412a519fe28b948391443e56b2f8a7c88125ae7a07c16c112279243c0`.
+
+The [completed v3 run](run_10e24_continuation_v3/run_summary.json)
+processed all 53 requested chunks in 205.33081690999825 seconds. Its
+congruence rules rejected 889,192,444 multipliers and explicit divisors
+rejected all four survivors. It left zero unresolved multipliers. Its
+53 lossless archives occupy 25,826,745 bytes.
+
+- [V3 summary](run_10e24_continuation_v3/run_summary.json) SHA256: `5f0f7d6da20a272c3ddab59880ad7daf52476f717697ff49108e7061a04c0231`.
+- [V3 receipt](run_10e24_continuation_v3/run_receipt.json) SHA256: `7edded135e4b1d4facbcec9259d215f17f086cbc469f239b772a8cb9474e41c0`.
+- [V3 manifest](run_10e24_continuation_v3/SHA256SUMS) SHA256: `ed2c9ab32e3e1ba27a4808b2d55e0d7667116eedf5a3fdc6ba407539b2ebc898`.
+
+Combined, the initial run and the two extension runs cover 65 adjacent
+chunks of 2²⁴ multipliers: **1,090,519,040 wheel multiples**. The single
+follow-up at shift five is essential to that total. The original run
+receipts retain their literal progression-only scope. A separate
+consecutive-integer inference uses the existing upstream wheel theorem;
+see [CONTINUOUS_INTERVAL_COROLLARY.md](CONTINUOUS_INTERVAL_COROLLARY.md).
