@@ -1,6 +1,8 @@
 import WheelCoverFull
 import IntervalBridge
 
+/-! The exact Erdős 647 endpoint inequality fails on the interval from just above 10¹³ through 2·10¹³. This file combines the necessary wheel with all upper interval blocks. -/
+
 open ArithmeticFunction.sigma
 
 namespace W49.FrontierInterval

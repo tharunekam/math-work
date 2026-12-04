@@ -3,6 +3,8 @@ import SmallExclusion
 import LowerWheelCover
 import BoundedExclusion
 
+/-! The canonical Erdős 647 inequality fails at every endpoint from 25 through 2·10¹³. The original existence question therefore reduces to endpoints above this verified prefix. -/
+
 open ArithmeticFunction.sigma
 
 namespace W49.FrontierInterval
