@@ -53,7 +53,11 @@ theorem separated (p g : ℕ) (h : Fin 10) (ds : List (Fin 10))
   have hz : 0 < z := appendRun_pos 0 (g+1) hp
   have hzm : z%10 = 0 := appendRun_mod p 0 g (by decide)
   have hzd : a040115 z = 10^g*(p%10+10*a040115 p) := by
-    simpa [z, jump] using appendRun_shift (d := 0) g hp (by decide)
+    have hzeroJump (j : ℕ) : jump 0 j = j := by
+      change Int.natAbs ((0 : ℤ) - (j : ℤ)) = j
+      rw [zero_sub, Int.natAbs_neg] <;> rfl
+    change a040115 (appendRun p 0 (g+1)) = _
+    rw [appendRun_shift g hp (by decide), hzeroJump]
   have hd : h.val < 10 := h.isLt
   have hzero : a040115 h.val = 0 := by
     unfold a040115
