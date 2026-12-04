@@ -89,3 +89,7 @@ The new [MATCHING-CIRCLE-CHECKPOINT.md](MATCHING-CIRCLE-CHECKPOINT.md) adds revi
 ## Resumed checkpoint 21
 
 [FOUR-PLUS-NINE-AND-RATIONAL-SUBSETS.md](FOUR-PLUS-NINE-AND-RATIONAL-SUBSETS.md) Four-plus-nine excluded: 176 disconnected thirteen-endpoint patterns remain. Rational angles on 29 sites force circle plus possible center; a sufficiently large rational-angle subset guarantees the target on the full configuration. Nine checked partial Lean sources. Full n18, original and upstream submission remain open.
+
+## Resumed checkpoint 22
+
+[RATIONAL-CORES-AND-EIGHT-SITE-PATHS.md](RATIONAL-CORES-AND-EIGHT-SITE-PATHS.md) At least 26 rational-angle sites are forced onto a circle plus possibly its center; sufficient mixed-core criterion. Two partial finite certificates now pass Lean, eleven checked source files total. Eight-site constant-turn path excluded for m13; 176 whole forest patterns remain at this checkpoint. Full target open.
