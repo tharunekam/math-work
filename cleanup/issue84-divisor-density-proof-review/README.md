@@ -46,6 +46,12 @@ Compilation ran offline with read-only sources and dependencies. The receipt rec
 
 Earlier runs 47265033065, 47265830911, 47267066879 and 47267870516 failed with genuine compiler diagnostics; the fixes were checked in subsequent runs. Historical preflight reviews are retained under `verification/preflight`. They are checker/source reviews, not additional compiler executions. `FORMALIZATION.md` is the original implementation assessment, superseded for current status by this README and the actual successful evidence.
 
+## Verified single-file distribution
+
+[standalone/A071324Median.lean](standalone/A071324Median.lean) contains the complete proof in 94,700 bytes with only `import Mathlib`. Its SHA-256 is `02050124bc45d1a06b94464568abe96facb2320647d27cfb0a2cd306511644b2`. The deterministic generator preserves every checked proof body and the original statement prefix.
+
+The separate [standalone run 47270149793](https://github.com/tharunekam/math-work/actions/runs/47270149793) compiled that exact file and passed the full 41-declaration axiom audit. [Its evidence and independent review](verification/run-47270149793) verify the original ZIP, all 22 members, exact reconstruction and a byte-identical receipt replay. Official catalogue status remains separate.
+
 ## Companion density result
 
 `PAPER.md` also gives a complete handwritten proof that the integers satisfying n − χ(n) > φ(n) have a natural density δ ≥ 1/210. That second assertion has internal mathematical review, but no complete Lean verification in this packet.
