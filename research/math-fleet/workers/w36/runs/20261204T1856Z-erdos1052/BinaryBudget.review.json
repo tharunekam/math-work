@@ -1,0 +1,39 @@
+{
+  "file": "research/math-fleet/workers/w36/runs/20261204T1856Z-erdos1052/BinaryBudget.lean",
+  "sha256": "f4b11fdb1226179dda253e332fab961969ae8c220b447492926569928d9c206d",
+  "reviewed_at": "2026-12-04 19:05:16 UTC",
+  "reviewer": "fleet_audit subagent",
+  "scope": "Independent mathematical statement/proof and source review of the exact bytes; no redundant compilation.",
+  "decision": "PASS",
+  "theorems": [
+    {
+      "name": "UnitaryPerfectResearch.two_pow_card_dvd_successor_prod",
+      "assessment": "Every odd q has 2 dividing q+1. Finite product divisibility gives 2^card(s) dividing the successor product. No primality or pairwise-coprimality assumption is needed."
+    },
+    {
+      "name": "UnitaryPerfectResearch.component_count_le_binary_budget",
+      "assessment": "The exact balance transfers that divisibility to 2^(a+1) times the odd component product. Coprimality with the odd product permits cancellation, leaving 2^card(s) dividing 2^(a+1), hence card(s)<=a+1. The hypotheses are sufficient including a=0 and empty s."
+    },
+    {
+      "name": "UnitaryPerfectResearch.binary_successor_dvd_odd_product",
+      "assessment": "The exact balance gives the seed factor dividing 2^(a+1) times the component product. For positive a the seed is odd, hence coprime to the power of two, which can be canceled. The explicit positivity hypothesis is necessary: a=0 and empty s satisfy balance but would falsely require 2 dividing 1."
+    }
+  ],
+  "source_checks": {
+    "no_sorry_or_admit": true,
+    "no_custom_axioms": true,
+    "no_native_decide": true,
+    "no_import_of_open_Erdos1052_statement": true,
+    "axiom_print_commands_present": true
+  },
+  "verification": {
+    "compiled_by_reviewer": false,
+    "independent_build_not_required_for_this_review": true,
+    "parent_report": "Clean Lean exit 0, three theorem axiom reports within propext, Classical.choice, Quot.sound."
+  },
+  "limitations": [
+    "These are arithmetic helper lemmas conditional on an exact component balance; connecting that balance to Erdos1052.IsUnitaryPerfect is separate work.",
+    "The component count depends on a. No uniform bound on a or on component count is proved.",
+    "No root completion or publication readiness is certified."
+  ]
+}
