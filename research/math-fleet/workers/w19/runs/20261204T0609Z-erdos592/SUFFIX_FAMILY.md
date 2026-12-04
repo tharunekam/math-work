@@ -26,3 +26,15 @@ empty stdout. [FOUR_CORE.md](FOUR_CORE.md) explains the base case.
 This family is a proper part of the historically negative four-or-more
 summand region. It does not prove the open three-summand case, in particular
 β=ω³. The worker remains IN_PROGRESS on the full classification.
+
+## Range consequences
+
+[W19SuffixRegion.iff_before_omega_omega_except_three](lean/W19SuffixRegion.lean)
+proves the canonical equivalence for every countable β<ω^ω **except
+β=ω³**: the only positive values on that domain are 0, 1, 2, ω and ω².
+The statement is silent at the excluded point and at the upper endpoint.
+For every countable δ the same module proves that the open interval
+ω^(δ+3)<β<ω^(δ+ω) is entirely negative: an additive principal β there
+has a trailing-four exponent, and every other β is already negative by
+pinning. All these statements have separate native builds and axiom
+receipts; see the [range audit](verification/W19SuffixRegion/audit-summary.json).

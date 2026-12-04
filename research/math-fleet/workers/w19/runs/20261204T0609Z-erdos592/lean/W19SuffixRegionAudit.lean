@@ -1,0 +1,4 @@
+import W19SuffixRegion
+#print axioms W19SuffixRegion.negative_core
+#print axioms W19SuffixRegion.negative_band
+#print axioms W19SuffixRegion.iff_before_omega_omega_except_three
