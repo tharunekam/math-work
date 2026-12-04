@@ -9,7 +9,7 @@ namespace A308734Research
 private theorem not_two_squares {p z : ℕ} (hp : p.Prime) (h3 : p % 4 = 3)
     (hdiv : p ∣ z) (hndiv : ¬ p ^ 2 ∣ z) : ¬ ∃ u v : ℕ, z = u ^ 2 + v ^ 2 := by
   intro h
-  letI : Fact p.Prime := ⟨hp⟩
+  let _ : Fact p.Prime := ⟨hp⟩
   have hz : z ≠ 0 := by
     intro e
     apply hndiv
@@ -82,7 +82,7 @@ private theorem construct_blocks (S count : ℕ) (hcount : count ≤ S) :
       (fun h => (Nat.not_lt_of_ge (Nat.le_of_dvd hM h)) hpM)).symm.pow_right 2
     let R := Nat.chineseRemainder hcop r r'
     let T := Nat.chineseRemainder hcop t t'
-    refine ⟨M * p ^ 2, R.val, T.val, by positivity, ?_⟩
+    refine ⟨M * p ^ 2, R.val, T.val, Nat.mul_pos hM (pow_pos hp.pos 2), ?_⟩
     intro x y hx hy
     have hleft : M ∣ M * p ^ 2 := ⟨p ^ 2, rfl⟩
     have hright : p ^ 2 ∣ M * p ^ 2 := ⟨M, Nat.mul_comm ..⟩

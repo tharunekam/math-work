@@ -14,7 +14,13 @@ The claim is w25 / completion-support-3dc47d81-20261204, shared generation1. Exa
 
 ## Formal verification
 
-FourAdic.lean compiled successfully at the pinned Lean4.33.1/Formal Conjectures/Mathlib versions. The first declaration's axiom report showed the standard three axioms. The strict receipt parser then stopped because the audit driver lacked a module docstring; its correction preserves strict parsing. The new PrimeSquareLift module expresses the local congruence step needed for a generic finite-offset theorem. The next run checks all three frozen modules. No complete receipt is asserted yet.
+At the exact pinned Lean4.33.1 / Formal Conjectures / Mathlib versions, run47285493786 compiled and audited all four FourAdic declarations, all three WitnessCheck declarations, and prime_square_norm_lift. Every axiom report contained only the allowed standard axioms (witness_iff uses only propext). The complete raw checker logs and frozen source hashes are preserved. These are eight genuine checked auxiliary declarations.
+
+OffsetBarrier.lean reached a single remaining elaboration error: the CRT modulus needs explicit positivity instead of the positivity tactic. The next run replaces it with Nat.mul_pos hM (pow_pos hp.pos 2) and rechecks all10 declarations. No complete four-module success receipt is asserted yet. The full target itself remains unproved.
+
+## Current pointwise approaches
+
+The analytic lane has derived an exact bilinear divisor expression for each primitive residue class, with a concrete unproved one-sided lower bound sufficient for the full theorem. Multiplicative independence of3 and5 gives only finite exact offset collisions and a sharp high-modulus Parseval identity; the required signed cancellation across moduli is still missing. The algebraic lane is testing adaptive quaternion transformations and has recorded exact failures of fixed affine transfer and universal one-step descent.
 
 ## Remaining central obligation
 
