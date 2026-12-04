@@ -1,0 +1,19 @@
+/home/runner/work/_temp/w34-lean-7tpphtav/W34PackingVectors.lean:144:2: error: linarith failed to find a contradiction
+case h1
+A : Finset ℕ
+t : ℤ
+hB3 : W34Signed.IsB3 A
+F : Finset Block
+hF : F ⊆ properBlocks A t
+hsize : 2 ≤ A.card
+i : ℕ
+hi : i ∈ A
+h1 : 1 ≤ A.card
+hc : ↑(uncoveredDegree A F i) + 9 * ↑{x ∈ F | i ∈ x.1 ∨ i ∈ x.2}.card = 3 * (↑A.card - 1) * (↑A.card - 2)
+hs : ∑ x ∈ F, blockVector x i * blockVector x i = ↑{B ∈ F | i ∈ B.1 ∪ B.2}.card
+a✝ : ↑{B ∈ F | i ∈ B.1 ∪ B.2}.card < (↑A.card - 1) * (↑A.card - 2) / 3 - ↑(uncoveredDegree A F i) / 9
+⊢ False
+failed
+/home/runner/work/_temp/w34-lean-7tpphtav/W34PackingVectors.lean:175:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

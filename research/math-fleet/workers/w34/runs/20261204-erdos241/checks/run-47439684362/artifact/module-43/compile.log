@@ -1,0 +1,106 @@
+/home/runner/work/_temp/w34-lean-7tpphtav/W34GroupSigned.lean:26:0: warning: automatically included section variable(s) unused in theorem `W34GroupSigned.signedTriple_unique`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/_temp/w34-lean-7tpphtav/W34GroupSigned.lean:59:0: warning: automatically included section variable(s) unused in theorem `W34GroupSigned.pair_eq_cases`:
+  [AddCommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/_temp/w34-lean-7tpphtav/W34GroupSigned.lean:104:67: error: unsolved goals
+G : Type u_1
+inst✝¹ : AddCommGroup G
+inst✝ : DecidableEq G
+A : Finset G
+x : G
+p : Triple G
+⊢ p ∈ {p ∈ (A ×ˢ A) ×ˢ A | p.1.1 + p.1.2 - p.2 = x} ↔ p.1.1 ∈ A ∧ p.1.2 ∈ A ∧ p.2 ∈ A ∧ p.1.1 + p.1.2 - p.2 = x
+/home/runner/work/_temp/w34-lean-7tpphtav/W34GroupSigned.lean:105:39: warning: This simp argument is unused:
+  Finset.mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tripleFiber, signedValue, Finset.mem_product, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-7tpphtav/W34GroupSigned.lean:105:58: warning: This simp argument is unused:
+  Finset.mem_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tripleFiber, signedValue, Finset.mem_filter, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-7tpphtav/W34GroupSigned.lean:105:78: warning: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tripleFiber, signedValue, Finset.mem_filter, Finset.mem_product]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-7tpphtav/W34GroupSigned.lean:316:22: error: unsolved goals
+case pos
+G : Type u_1
+inst✝¹ : AddCommGroup G
+inst✝ : DecidableEq G
+A : Finset G
+hB3 : IsB3 A
+a b d e : G
+ha : a ∈ A
+hb : b ∈ A
+hd : d ∈ A
+he : e ∈ A
+hs : a + a + b = d + d + e
+hm : a ::ₘ a ::ₘ b ::ₘ 0 = d ::ₘ d ::ₘ e ::ₘ 0
+h : ¬a = d
+hab : a = b
+hae : a = e
+hc : 3 = Multiset.count b (d ::ₘ d ::ₘ {e})
+⊢ False
+
+case neg
+G : Type u_1
+inst✝¹ : AddCommGroup G
+inst✝ : DecidableEq G
+A : Finset G
+hB3 : IsB3 A
+a b d e : G
+ha : a ∈ A
+hb : b ∈ A
+hd : d ∈ A
+he : e ∈ A
+hs : a + a + b = d + d + e
+hm : a ::ₘ a ::ₘ b ::ₘ 0 = d ::ₘ d ::ₘ e ::ₘ 0
+h : ¬a = d
+hab : a = b
+hae : ¬a = e
+hc : 3 = Multiset.count b (d ::ₘ d ::ₘ {e})
+⊢ False
+
+case pos
+G : Type u_1
+inst✝¹ : AddCommGroup G
+inst✝ : DecidableEq G
+A : Finset G
+hB3 : IsB3 A
+a b d e : G
+ha : a ∈ A
+hb : b ∈ A
+hd : d ∈ A
+he : e ∈ A
+hs : a + a + b = d + d + e
+hm : a ::ₘ a ::ₘ b ::ₘ 0 = d ::ₘ d ::ₘ e ::ₘ 0
+h : ¬a = d
+hab : ¬a = b
+hae : a = e
+hc : Multiset.count e {b} + 1 + 1 = Multiset.count e (d ::ₘ d ::ₘ {e})
+⊢ False
+/home/runner/work/_temp/w34-lean-7tpphtav/W34GroupSigned.lean:320:15: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, hab, hae, eq_comm] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
