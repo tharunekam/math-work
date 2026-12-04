@@ -15,7 +15,7 @@
     {
       "kind": "finite_witness",
       "result": "A square-free Q6 encoding with 73 antipodal increasing paths; optimum is not established.",
-      "verification": "Python square enumeration and two independent path counts; Lean source prepared."
+      "verification": "Python enumeration passes; Lean mask compatibility and square test pass, original path-count proof needs the prepared permutation reduction fix."
     },
     {
       "kind": "disproved_route",
@@ -25,7 +25,7 @@
     {
       "kind": "lean_helpers",
       "result": "Common-neighbor uniqueness and exact punctured second-neighborhood counting, reusing canonical R2 lemmas.",
-      "verification": "Source prepared with zero proof holes; first remote compile not yet observed."
+      "verification": "Generic helper proofs compile; the cube specialization needs the prepared extensional equality fix. No successful whole-file receipt yet."
     }
   ],
   "verifier": {
@@ -33,8 +33,21 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "prepared",
-    "official_checked": false
+    "status": "first attempt failed; corrected source prepared",
+    "official_checked": false,
+    "attempts": [
+      {
+        "run_id": 47403966701,
+        "commit": "b9014e52b537ae88dd04d3e222b97e6fbf4f1c84",
+        "status": "exploratory_compile_failed",
+        "compile_exit_codes": [
+          1,
+          1
+        ],
+        "artifact_sha256": "6fbc693d90eda902e4c6a3f8d2a3711f9ab61aca29957b5a985c8a2c2ada854e",
+        "receipt": "receipts/run-47403966701/result.json"
+      }
+    ]
   },
   "remaining": "No proof bridges the present finite/local results to the required asymptotic edge-density bound of one half.",
   "coordination": {

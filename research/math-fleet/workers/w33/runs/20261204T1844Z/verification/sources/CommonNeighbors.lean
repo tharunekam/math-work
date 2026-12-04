@@ -1,6 +1,6 @@
 import OMAReductions.R_Erdos86_erdos_86_R2
 
-/-
+/-!
 Research helpers for the exact Erdős 86 target.
 
 The square-to-cycle construction is reused from the canonical reduction by
@@ -72,8 +72,11 @@ lemma cube_punctured_neighborFinsets_disjoint {n : ℕ}
     (hi : H.Adj v (Function.update v i (!v i)))
     (hj : H.Adj v (Function.update v j (!v j))) :
     Disjoint ((H.neighborFinset (Function.update v i (!v i))).erase v)
-      ((H.neighborFinset (Function.update v j (!v j))).erase v) :=
-  punctured_neighborFinsets_disjoint H hfree hi hj
+      ((H.neighborFinset (Function.update v j (!v j))).erase v) := by
+  classical
+  have h := punctured_neighborFinsets_disjoint H hfree hi hj
     (OMA.R_Erdos86_erdos_86_R2.flip_ne_flip v hij)
+  simpa only [Finset.disjoint_left, Finset.mem_erase,
+    SimpleGraph.mem_neighborFinset] using h
 
 end Erdos86W33

@@ -1,19 +1,27 @@
 {
-  "status": "ready_for_first_research_check",
+  "status": "corrected_after_first_compile; awaiting rerun",
   "lean_compiled": false,
   "official_checked": false,
   "checks": [
     "packet runner matches reviewed strict-audit runner",
     "Python syntax",
-    "both research sources contain zero sorry/admit/custom axiom/native_decide tokens",
+    "Research sources have no proof holes, custom axioms, or native_decide; every declared non-alias helper has an audit target.",
     "exploratory-only mode, mandatory helper axiom audits, exact installer digest",
     "nonce parser accepts valid exact-position evidence and rejects four altered/missing cases"
   ],
   "files": {
     "inputs/runtime/elan-init.sh": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
-    "request.json": "4a86d8430a203480f61ec7ba22bb5494525049928de4757cd0813d0680fd9751",
+    "request.json": "11e9dfc602ebd34a7cc73ca18194cd1e545faa10c189fb4232c1c9fc222a1ff6",
     "run_verification.py": "83a5ce08088873735c81e6f30bcb95d572825f9bd00e5b3d7d8b66b750457ef1",
-    "sources/CommonNeighbors.lean": "ab2ca8392b6fa927067f98a668bc1d832579ada77e1c4b1a57b23b4c6284f8b8",
-    "sources/GeodesicWitness6.lean": "5e67de2193a58253a1c73a79a1f3f2fe46109ca72f5373433834367f252633eb"
-  }
+    "sources/CommonNeighbors.lean": "213969ebf0c91373162d115719c9a249e1f5934398d5e7c91570312ab9771b62",
+    "sources/GeodesicWitness6.lean": "3249de873b75770f1550b3af59e560ec616d915f6846332d8b6b39a10143fd73",
+    "sources/CubeFaceBridge.lean": "cb33224615ac9ffdea56322c078541b07efeaa39f5507f9355e6eab8033fc1cd"
+  },
+  "prior_run": 47403966701,
+  "prior_status": "exploratory_compile_failed",
+  "corrections": [
+    "Disjointness proved extensionally across decidable equality instances.",
+    "The original permutation count is transported to structurally recursive permutations' before kernel reduction."
+  ],
+  "new_source": "Generic equivalence of coordinate-square exclusion and C4-freeness inside the cube."
 }

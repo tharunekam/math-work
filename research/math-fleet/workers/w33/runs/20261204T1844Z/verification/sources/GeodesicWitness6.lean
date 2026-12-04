@@ -53,6 +53,11 @@ theorem maskCompatible_eq_true : maskCompatible = true := by decide +kernel
 
 theorem squareFreeCheck_eq_true : squareFreeCheck = true := by decide +kernel
 
-theorem survivingPathCount_eq_73 : survivingPathCount = 73 := by decide +kernel
+theorem survivingPathCount_eq_73 : survivingPathCount = 73 := by
+  have h := List.permutations_perm_permutations' (List.range 6)
+  calc
+    survivingPathCount = ((List.range 6).permutations'.filter survives).length :=
+      (h.filter survives).length_eq
+    _ = 73 := by decide +kernel
 
 end MathFleet.W33.GeodesicWitness6
