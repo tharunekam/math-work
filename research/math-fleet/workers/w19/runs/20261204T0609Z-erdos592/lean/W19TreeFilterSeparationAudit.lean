@@ -1,0 +1,3 @@
+import W19TreeFilterSeparation
+#print axioms W19TreeFilterSeparation.range_mem
+#print axioms W19TreeFilterSeparation.separates

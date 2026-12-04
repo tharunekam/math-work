@@ -508,6 +508,14 @@ For every countable δ, any triangle-free graph on ω^δ without an infinite hal
 
 `W19Erdos592HalfGraph.alternative` applies to arbitrary well-ordered hosts, with triangle-freeness required only inside the prescribed suborder. `failure_iff` is an exact characterization at the registered, universe-polymorphic Ramsey predicate: failure at ω^δ is equivalent to a triangle-free graph on ω^δ in which every full-type subset contains an induced infinite half-graph. The two sides of that induced graph are independent and its cross edges have exactly the incidence i≤j. This is one genuine infinite pattern, not merely a family of finite witnesses. Universality of that pattern in a particular graph is still undecided for the first open exponent. The separate well-order extraction allows both sides to increase with arbitrary filter-large stage sets under any asymmetric ultrafilter pair.
 
+## Exact countable classification after excluding an induced infinite half-graph
+
+`W19StableClassification.classification` proves, for each countable ordinal α in any universe, that every triangle-free graph on α with no infinite half-graph has an independent set of full order type if and only if α is closed under sums of two smaller ordinals. Equivalently, α=0 or α=ω^δ. The reverse obstruction is concrete: when α is not additively principal it embeds into two consecutive copies of some b<α. The cut graph joining exactly vertices of different copies is triangle-free, admits no half-graph, and every independent subset embeds monotonically into b.
+
+`W19ReachableAsymmetry.ordinal` obtains genuinely branching reachable nodes of the original persistent tree whose iterated adjacency decisions disagree if no full independent set exists. `W19TreeFilterSeparation.separates` handles comparable and incomparable nodes; in the ancestor case it uses all children after the descendant's first child. This provides strictly ordered support sets in both ultrafilters.
+
+GitHub Actions run 47344971013 independently completed all 288 commands over the 284 source inputs requested at 4e0da331e5e5dde9a59be610794256028e5d8c9e, including 14 explicit root audits. Its SHA-bound artifact receipt is included. A fresh request checks the stable classification, ordered support construction, physical seven/six edge and the first-limit roots. The entire registered Erdős 592 target remains open with its two placeholders.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.

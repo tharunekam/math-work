@@ -1,0 +1,5 @@
+import W19StableClassification
+#print axioms W19StableClassification.cut_free
+#print axioms W19StableClassification.cut_no_half
+#print axioms W19StableClassification.necessary
+#print axioms W19StableClassification.classification
