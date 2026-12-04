@@ -142,6 +142,7 @@ theorem card_leftStar (A : Finset ℕ) (a : ℕ) :
   unfold leftStar
   apply Finset.card_image_of_injective
   intro u v h
+  change (a : ℤ) - (u : ℤ) = (a : ℤ) - (v : ℤ) at h
   omega
 
 theorem card_rightStar (A : Finset ℕ) (b : ℕ) :
@@ -149,6 +150,7 @@ theorem card_rightStar (A : Finset ℕ) (b : ℕ) :
   unfold rightStar
   apply Finset.card_image_of_injective
   intro u v h
+  change (u : ℤ) - (b : ℤ) = (v : ℤ) - (b : ℤ) at h
   omega
 
 theorem card_star_union
