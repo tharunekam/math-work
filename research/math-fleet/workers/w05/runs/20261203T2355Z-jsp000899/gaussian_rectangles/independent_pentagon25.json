@@ -1,0 +1,37 @@
+{
+  "binary_sha256": "701441a9f46f7993cb0834a98c61753c543660956372db969cad2de9a68e4dc8",
+  "commands": [
+    "python research/minkowski_pentagons/pentagon_strata.py --stats /tmp/jsp899_pentagon.review_stats.json | sha256sum",
+    "g++ -O3 -std=c++20 research/minkowski_pentagons/scan.cpp -o /tmp/jsp899_pentagon.review",
+    "zcat research/minkowski_pentagons/strata_input.txt.gz | /tmp/jsp899_pentagon.review > /tmp/jsp899_pentagon.review_output"
+  ],
+  "compressed_input_sha256": "38e3744a7cd14a19ac6cb45e3c9864f43d3b4333bf176afbed4b943aec7b47b4",
+  "exit": 0,
+  "generated_input_sha256": "44fc40f40061dd6dc1ab1c18ed93e71026db20ca0738cf567146f430e63284e6",
+  "independent_generated_counts": {
+    "area_profiles": 193,
+    "case_counts": {
+      "empty_affine": 116,
+      "linear_K": 4091,
+      "negative_discriminant": 16320,
+      "quadratic_K": 10615,
+      "quadratic_extension": 31985
+    },
+    "distinct_K_rational_parameters": 10231,
+    "duplicate_parameters": 31,
+    "formal_distances": 44,
+    "labels": 25,
+    "nonconstant_collision_planes": 444,
+    "rank_zero": 1,
+    "total_strata": 42661,
+    "two_plane_rowspaces": 63127
+  },
+  "mathematical_review": "For K=Q(T), T=(sqrt(5)-1)/2 and O_K=Z[T], a square root of an integral discriminant in K is integral. Try both signs of its integral norm. The trace square is Tr(a)+2N(s); for nonzero trace, the T coefficient of the square equals its trace times the T coefficient of s. Trace zero gives s=u sqrt(5) with integral u. This covers all field roots. Projective normalization by the conjugate pivot respects all K-scalar equivalences since scaling by lambda multiplies the product by the rational norm N(lambda). The geometric norm x\u00b2+Txy+y\u00b2, physical sign of T, rank forests and nondegeneracy checks were independently verified. Fresh generator and C++ replay exactly matched the frozen input and stdout hashes.",
+  "scope": "All 16\u201325 site subsets in general position of \u03bc5+t\u03bc5 for all t.",
+  "source_sha256": {
+    "pentagon_strata.py": "d6159917faf08051efbf9f570e1f8628570b9576793477e9e8584413c1071ebb",
+    "scan.cpp": "6d51a3aa2441ab57ca81873c3730aea179a0b08aeb3ad21cf6490421cecb83a8"
+  },
+  "stdout_file": "review_pentagon25.stdout",
+  "stdout_sha256": "085fc94af88a379ca9c671d2c839f0a4782e1cd7c48da813c9cb2d74ded047b9"
+}

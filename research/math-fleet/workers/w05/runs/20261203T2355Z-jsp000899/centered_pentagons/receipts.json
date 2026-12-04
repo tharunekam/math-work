@@ -1,0 +1,70 @@
+{
+  "scope": "All 16\u201336-site general-position physical subsets of (U5 union {0})+t(U5 union {0}), arbitrary complex t.",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": {
+    "proof.md": "642e2267fe9677ef5a544cd8acadc3b30888290d52647c4241f4bdc7cf992187",
+    "geometry.py": "319f36b259e9135ef6536996413f3da7880834c46f360fbf62e0b8c11ef9ff43",
+    "strata.py": "4d7b3bf5fe1d1237444aa8ed43a0807d3c54d7a5214dc22f3ba92ed51bba1ac7",
+    "build_scan.py": "6ef8c175e9903df63ec410783918a88893fb9e64cb7c124c5ea971d3faf0fa02",
+    "scan.cpp": "b30c54a405acf7e6c4e6fc2f8e4d7702de8d0d8e141574836b132f3824426fa1",
+    "controls.py": "5c2652ee0fc3bba6f37965d713e35c61806b302d13e7a4505f5e61a0a630c3ae"
+  },
+  "result_sha256": {
+    "profile.json": "e6187f94aad30675ff4f469e11131d9443d2b5e5896971af0f841cc35a0bccc3",
+    "strata_summary.json": "12888a08024b455fecd5fc9090fd3976300f7705e86ba66d0591c3707844e754",
+    "generate.progress": "d74dafb45a5dca281e5dbb60c9997b5b4d9c6ab7a5b529f54d5b7f3368661193",
+    "input_validation.json": "a79c5b4a8144188a3d8f743e038b6b8e581d8aa10a10e77515d8bc556a02311f",
+    "input.txt.gz": "cce91b1d2aa8e3d3a10a2493e44479cf1c23db1a7753b5d103d9a4d43b5ab6a0",
+    "scan.out": "32e595154c0da276c4c058d869eacc42218cd17a237376e4322b7576fc737044",
+    "scan.progress": "940fef967b1b9a2878c854672e14a3d42d8099c8a233b21f9f28df27195c6e42",
+    "controls.jsonl": "67188b2de9837684aabd4faacc10d0d3d9713372ed3c4d5d6e032447b3fbec5b"
+  },
+  "dependencies_sha256": {
+    "pentagon_strata.py": "d6159917faf08051efbf9f570e1f8628570b9576793477e9e8584413c1071ebb",
+    "controls.py": "0b6c23262ffee35aa93a6b05eef08b7605e36a5f3ad9a92139383bc5f2f2a6ef",
+    "scan.cpp": "6d51a3aa2441ab57ca81873c3730aea179a0b08aeb3ad21cf6490421cecb83a8"
+  },
+  "uncompressed_input_sha256": "666af930d018bec837bb9c723f3cf3c82da7c8fb9c65b941fdbdd77224645d0e",
+  "binary_sha256": {
+    "optimized": "1cbd6f32a0a512b513998252d434aeedcd739ebc0dfad53fc55e29a2f74f0784",
+    "ubsan": "cfe2187d2db9e1eb5d9fd2049864042414af75620ddd1a5c8714a4408a0de3e1"
+  },
+  "commands_from_workspace_root": [
+    "python research/centered_pentagons/geometry.py > research/centered_pentagons/profile.json",
+    "python research/centered_pentagons/build_scan.py > research/centered_pentagons/scan.cpp",
+    "g++ -std=c++20 -O3 research/centered_pentagons/scan.cpp -o /tmp/e9b14_cpent_scan",
+    "python research/centered_pentagons/strata.py --summary research/centered_pentagons/strata_summary.json > /tmp/e9b14_cpent_input.txt 2> research/centered_pentagons/generate.progress",
+    "gzip -n -c /tmp/e9b14_cpent_input.txt > research/centered_pentagons/input.txt.gz",
+    "python research/centered_pentagons/controls.py /tmp/e9b14_cpent_scan > research/centered_pentagons/controls.jsonl",
+    "/tmp/e9b14_cpent_scan < /tmp/e9b14_cpent_input.txt > research/centered_pentagons/scan.out 2> research/centered_pentagons/scan.progress",
+    "g++ -std=c++20 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined research/centered_pentagons/scan.cpp -o /tmp/e9b14_cpent_ubsan",
+    "/tmp/e9b14_cpent_ubsan < /tmp/e9b14_cpent_input.txt > /tmp/e9b14_cpent_ubsan.out 2> /tmp/e9b14_cpent_ubsan.progress",
+    "cmp /tmp/e9b14_cpent_ubsan.out research/centered_pentagons/scan.out",
+    "python research/centered_pentagons/build_scan.py | cmp - research/centered_pentagons/scan.cpp"
+  ],
+  "exit_statuses": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "counts": {
+    "strata": 456028,
+    "rational": 47739,
+    "irrational_lines": 407977,
+    "planes": 312,
+    "rank_zero": 0,
+    "dfs_instances": 5489,
+    "dfs_nodes": 101209,
+    "candidates": 0
+  },
+  "unresolved_cases": 0
+}

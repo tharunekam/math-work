@@ -1,0 +1,52 @@
+{
+  "scope": "All >=16-site general-position physical subsets of H8+tU3 omitting at least one site of each translated Harborth cluster; n<=21, even targets16,18,20 suffice.",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": {
+    "proof.md": "c1bc53247ecdf4bc9e2c5c6a5b0141d08d5fc9309810a16b2b3c7163c86bee58",
+    "strata.py": "8edd71c328fa94f56299e3bb77508075834f5e56e18d6f57648fc2cfad10a99b",
+    "build_scan.py": "414d52f040a58fda8a706f22b3bd1c1268240e5494c97c9ff6b1058b0e9b03c0",
+    "scan.cpp": "71c23935311c4cb15dfc0d7982939735347fbf03974d3074aec63e94f3d8b858",
+    "controls.py": "92520b5ae66b2dce17fed1a35f813078d22fe153e558e81112294465251562fd"
+  },
+  "output_sha256": {
+    "strata_summary.json": "49956cf7c15c1ea1a7214d10704ad6fb85493ff93454ba51ee0e68e1bf6fb128",
+    "input.txt.gz": "0b2f05c8e804b777353a06af7130742842effa0cb5d51550fe6754dc91dba61d",
+    "input_validation.json": "0a94f0697282f693569d46cf359ea6c972b28f51580ebd0b3a33b5ac048764a1",
+    "scan.out": "2e920511819cb2d75405f5e8a85636f90b676620fc5b7f2ef5c6288695aafd62",
+    "scan.progress": "b757fd000a1ce542326f6c9868b63b7c05a206995df53405a66f8f7f1b763da9",
+    "controls.jsonl": "7fa88dd6f0a609fce8d385eb28b0b804b5465fd5b6fc70a9abbb9afb69705ca7"
+  },
+  "graph_engine_dependency_sha256": "6d51a3aa2441ab57ca81873c3730aea179a0b08aeb3ad21cf6490421cecb83a8",
+  "uncompressed_input_sha256": "f173a7e125b100118176cd604f5658032ac32beedc64ef5fda3936fcda027c3c",
+  "binary_sha256": "3c52396ade9a3cdf2842bd267b36145ab41b18456abf21dfd6f0fe8037e5a71f",
+  "counts": {
+    "strata": 125526,
+    "rational": 71545,
+    "irrational_lines": 53268,
+    "planes": 712,
+    "rank_zero": 1,
+    "dfs_instances": 126397,
+    "dfs_nodes": 1281520,
+    "candidates": 0
+  },
+  "unresolved_cases": 0,
+  "commands_from_workspace_root": [
+    "python research/harborth_triangles/strata.py --summary research/harborth_triangles/strata_summary.json > /tmp/e9b14_htri_input.txt",
+    "gzip -n -c /tmp/e9b14_htri_input.txt > research/harborth_triangles/input.txt.gz",
+    "python research/harborth_triangles/build_scan.py > research/harborth_triangles/scan.cpp",
+    "g++ -std=c++20 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined research/harborth_triangles/scan.cpp -o /tmp/e9b14_htri_scan",
+    "/tmp/e9b14_htri_scan < /tmp/e9b14_htri_input.txt > research/harborth_triangles/scan.out 2> research/harborth_triangles/scan.progress",
+    "python research/harborth_triangles/controls.py /tmp/e9b14_htri_scan > research/harborth_triangles/controls.jsonl",
+    "python research/harborth_triangles/build_scan.py | cmp - research/harborth_triangles/scan.cpp"
+  ],
+  "exit_statuses": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

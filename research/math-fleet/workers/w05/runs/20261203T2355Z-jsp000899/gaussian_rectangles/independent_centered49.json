@@ -1,0 +1,32 @@
+{
+  "binary_sha256": "673f211cba6ccb875b3e643eccb35c02dcd5fd45d2b8bc9b1afb736e3bb86be4",
+  "commands": [
+    "python research/minkowski_eisenstein/centered_grid_strata.py | sha256sum",
+    "python research/minkowski_eisenstein/build_centered.py | sha256sum",
+    "g++ -O3 -std=c++20 research/minkowski_eisenstein/centered_grid_check.cpp -o /tmp/jsp899_centered49.check",
+    "zcat research/minkowski_eisenstein/centered_grid_input.txt.gz | /tmp/jsp899_centered49.check > /tmp/jsp899_centered49.result"
+  ],
+  "compressed_input_sha256": "88c0ab14a1ee0f99c85d6688ec19b2af21b54d4edf1bfa5fdb16713e93d6fb62",
+  "exit": 0,
+  "generated_input_sha256": "a01e966fdf421789c84a06e83456da785bcd316ce97079c3219162014afc7792",
+  "independently_checked_shards": 120,
+  "largest_basis_coefficient": 6348,
+  "largest_input_form_coefficient": 8,
+  "mathematical_review": "The 13 zero-digit labels cannot supply 16 sites. Independent cyclic permutations can therefore reanchor one selected site at (1,1) with changed t. All global rank cases were considered, including the generic case, all 1052 compatible single-collision planes, and all rank-two and rational roots. Triple collinearity on generic distance strata is conservatively relaxed. Fresh expansion reproduced the C++ source and input data. Independently verified 120 contiguous shard ranges and hashes against the regenerated uncompressed input, then performed a full monolithic replay.",
+  "scope": "All 16\u201349 site subsets in general position of two centered hexagons, full site set V+tV, V={0}\u222a\u03bc6.",
+  "source_sha256": {
+    "build_centered.py": "145098a2d7775acd54b365f8317b08b2f0ff89300d0785b533df544b6afb4a0d",
+    "centered_grid_check.cpp": "f42158d7c3f9d48170beebc992b69bd33102b17099a2ac7ba0ee17a073023c25",
+    "centered_grid_controls.py": "9b29f4c7e1622eba4d0aaadc38ddd6323e5b3d90d26ca9c107d81556812fd720",
+    "centered_grid_geometry_check.py": "bf9914050f8e4950307c322a5ef447a394ef70bbd9f0206bcbbe7f1f15e084ef",
+    "centered_grid_proof.md": "9dd55a6483034715de59eed4a161743948a0345c9da2ccec72f278e20f428160",
+    "centered_grid_replay.py": "3504afa326057767161ef4d8e3878111095fedd26d6345c89a1de997e92c1c25",
+    "centered_grid_strata.py": "99537e395b3315db46f3233e6615c836b7ab68e75ae64036af482e41a2583005",
+    "full_grid_check.cpp": "3fa9fba565265918a3059e13da5231582c0d4593bac94139bba8b1f373337a8e",
+    "full_grid_strata.py": "4b07a2767d7ec251143130b5d5ccfcc08632458a370c10362b8c253544fd8e15",
+    "hexagon_masks.py": "0445a8c3628996232762a4afa697089ae5f780472887e2336da9f52f93f4aba2",
+    "triangle_hexagon.py": "27816833043086b576f83d3b783e7e50d2758232db93aaace46f18bb05ca693f"
+  },
+  "stdout_file": "review_centered49.stdout",
+  "stdout_sha256": "4253373281cdc671a675f7893440ae92599ea73a4620e0b8c35b5feb5374aa68"
+}
