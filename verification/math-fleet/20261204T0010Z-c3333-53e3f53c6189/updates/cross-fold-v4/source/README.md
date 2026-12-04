@@ -1,0 +1,9 @@
+# CrossFold V3: explicit closure of the observed Boolean goal
+
+Actual hosted CrossFold V3, run 47295296843 at `e9825e01f4ef448eedb895a9b91c0338109ba2bd`, failed. Its only compiler error was an unsolved `freshSequence_take` goal, `(true && true) = true`, after the two established Boolean equalities had been rewritten. The earlier four missing-`gate` errors and unavailable `Bool.and_eq_true.mpr` error did not recur. Fold exited 1 after 4.003649665 seconds, with no timeout, JSON parse errors or recorded memory events. All seven dependencies and their 74 reports passed; the complete 8/87 request did not.
+
+**Correction:** the previous author and peer reviews predicted that `rw` would close the residual goal automatically. The observed compiler result disproves that prediction. The original source and review remain unchanged. This packet includes the actual raw receipt, full text artifact-integrity report and root's result analysis recording the correction.
+
+The new source adds exactly one fourteen-byte line, an indented `rfl`, immediately after that `rw`. Every other source byte is identical, including all thirteen statements and reports, all definitions/imports/options, the preceding binder repair, the 66-gate allocation certificate and the 903-clause target block. The new source is uncompiled.
+
+The separate intended check remains eight modules and 87 required reports, with the genuine Weighted V4 dependency gate, a 180-second Fold cap, a 300-second Weighted cap, 1320 seconds for sources and 180 for audit, and 6g memory. The conditional statement is still restricted to extension of a boundary assignment with cross input sum three to the exact cross block while preserving IDs at most 9150. It proves no other network, physical boundary assignment, whole CNF, other budget orbit or official target. No Lean, solver, network, historical controls or external publication runs in this preparation; no artifact ZIP is copied.

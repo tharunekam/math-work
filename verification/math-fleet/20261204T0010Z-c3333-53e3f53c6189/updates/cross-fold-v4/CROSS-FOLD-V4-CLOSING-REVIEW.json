@@ -1,0 +1,283 @@
+{
+  "kind": "independent_cross_fold_v4_closing_review",
+  "reviewer": "/root/direct_rup_witnesses",
+  "review_date_utc": "2026-12-04",
+  "closing_review_passed": true,
+  "finding": "The sealed CrossFold V4 packet passed all 11 static groups and the manifest check. The builders and hosted request require all eight modules and 87 distinct reports. The 13 Fold reports await compilation.",
+  "packet": "hosted-lean-cross-fold-v4",
+  "packet_manifest_sha256": "6f881e884e792a94ee6d5676ac85c8548e6874cf6412b296e2a038cacbb7a52b",
+  "packet_inventory": {
+    "total_files": 54,
+    "total_bytes": 659903,
+    "manifest_bytes": 16211,
+    "bound_files": 53,
+    "bound_bytes": 643692
+  },
+  "bindings": {
+    "request": {
+      "path": "hosted-lean-cross-fold-v4/helper-request.json",
+      "bytes": 27718,
+      "sha256": "baaa1194b327c997f98b642dd767e5505485fd76b72f92ce1bccd0dd0751188c"
+    },
+    "driver": {
+      "path": "hosted-lean-cross-fold-v4/run_hosted.py",
+      "bytes": 32710,
+      "sha256": "f41b1e0fe5213ce12ed940cfbd5e6cb541d81722e040dacb00d506036e7bc2f7"
+    },
+    "workflow": {
+      "path": "hosted-lean-cross-fold-v4/replay.yml",
+      "bytes": 11023,
+      "sha256": "2b837642eb2883c391a6104b8ce5af4e9b60335517e764f3652e723b783ff291"
+    },
+    "shell": {
+      "bytes": 5541,
+      "sha256": "95b404ad2d5603db100527520f585de355bbc5bcbce4cc177d1c28e6fa5bf6e4"
+    },
+    "checker": {
+      "bytes": 16286,
+      "sha256": "949757bb43d41fb6fa7a7aa7fe8d05242497fa4548651e409f8d65b4facbcfaf"
+    },
+    "runtime_diff": {
+      "bytes": 1443,
+      "sha256": "067acbf21b61491cdc7b2e249ffeb2b020f8cadfd12cc639ab0d84e72b3f2b30"
+    },
+    "workflow_diff": {
+      "bytes": 4288,
+      "sha256": "eac8df019f3b42a9a80f83298a8fa5c7792a570879ba5c793a63b5597cd61357"
+    },
+    "audit": {
+      "bytes": 8990,
+      "sha256": "61b6c4590631ae8cef19b81e6529221cf226235b42cc3abce8dabedafff9360b"
+    },
+    "weighted_prerequisite_check": {
+      "bytes": 6886,
+      "sha256": "a6b37df1df356075baaf0fc09dd329743a980bf12f8d0ccf6c36c2e7bf5f9bb3"
+    }
+  },
+  "focused_check": {
+    "command": "python3 -B review/static_check.py --packet . --check-manifest",
+    "workdir": "/workspace/scratch/53e3f53c6189/hosted-lean-cross-fold-v4",
+    "invocations": 1,
+    "exit_code": 0,
+    "elapsed_seconds": 0.49955141,
+    "static_group_count": 11,
+    "result": {
+      "status": "CROSS_FOLD_V4_STATIC_PASS_REPAIRED_FOLD_UNCOMPILED",
+      "packet_kind": "hosted_cross_fold",
+      "packet_revision": 4,
+      "module_count": 8,
+      "theorem_count": 87,
+      "dependency_theorem_count": 74,
+      "new_theorem_count": 13,
+      "weighted_acceptance_gate": {
+        "status": "OBSERVED_FULL_WEIGHTED_V4_GATE_VERIFIED",
+        "receipt_sha256": "a0580f91db746a7ad565638ca8f3b6253ae4de337e60ce6e0d6acac22ff9d346",
+        "receipt_bytes": 25112,
+        "recovery_sha256": "be0bbe34b2118b8a451203f850554fe8cbdbeb167eb4b6d6c938b600348f03dd",
+        "all_recovery_gates_passed": 23,
+        "integrity_sha256": "c0864d13875109b7998979a319d4a6a13c2409d915875936ef4b0dc71ca25b64",
+        "run_id": 47289533678,
+        "job_id": 144894318211,
+        "evidence_commit": "b2c408e5ef4042f0e3135652f20d542a3be5cf8b",
+        "request_sha256": "db924b85faf95d7ae7f042bfd989663300e8f0ea81707d324a8d93569d717196",
+        "module_count": 6,
+        "report_count": 65,
+        "source_sha256": {
+          "Geometry35": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e",
+          "Sinz35": "e2bad8430e94ca0ff43cb8656fd384008f06f50d5462449e9e219cfd99aa3ba4",
+          "Encoding35": "8d9eb7354e12068395c51555c70e260463224f36507d3bd782bcdcc6c8df58d8",
+          "CounterGates35Review": "67fd6a5e06be07460ffdb38485f6a6ad1313b53b7ae14386c64ba641a106a374",
+          "SignedGateAssembly35Review": "476a78faecb4e67ba4836b6d0e5242750a40ddc5f885eaef35294283cf1e91db",
+          "WeightedNetwork35Review": "fa54ee2fdae0f1dd873ed71444dd7fd26ae4573cc3d3222b1b5fb96719f6e628"
+        },
+        "packet_modified": false,
+        "seal_or_launch_performed": false,
+        "network_requests": 0
+      },
+      "request_sha256": "baaa1194b327c997f98b642dd767e5505485fd76b72f92ce1bccd0dd0751188c",
+      "driver_sha256": "f41b1e0fe5213ce12ed940cfbd5e6cb541d81722e040dacb00d506036e7bc2f7",
+      "workflow_sha256": "2b837642eb2883c391a6104b8ce5af4e9b60335517e764f3652e723b783ff291",
+      "checks": {
+        "python_json_shell_syntax": "PASS",
+        "same_eight_module_87_report_closure_original_three_and_seven_dependency_bytes": "PASS",
+        "exact_reviewed_one_line_rfl_same_13_statements_data_options_and_reports": "PASS",
+        "actual_v3_one_residual_boolean_goal_74_allowed_dependency_reports_zero_memory": "PASS",
+        "genuine_complete_failed_artifact_integrity_reference": "PASS",
+        "unchanged_mandatory_genuine_weighted_v4_gate_65_reports_23_recovery_gates": "PASS",
+        "genuine_cross_extension_union_remains_seven_modules_74_unique_reports": "PASS",
+        "whole_driver_only_source_hash_revision_label_same_strict_8_87_resources": "PASS",
+        "workflow_prefix_only_fourteen_paths_same_finalizer_upload_group_permissions": "PASS",
+        "frozen_failed_v3_source_repair_and_historical_blocked_v1_preserved": "PASS",
+        "provenance_exact_input_hashes_no_zip_or_private_token": "PASS"
+      },
+      "manifest_checked": {
+        "sha256": "6f881e884e792a94ee6d5676ac85c8548e6874cf6412b296e2a038cacbb7a52b",
+        "bound_files": 53,
+        "bound_bytes": 643692
+      },
+      "lean_executed": false,
+      "kernel_checked": false,
+      "controls_rerun": false,
+      "source_author_checker_rerun": false,
+      "network_requests": 0,
+      "git_writes": 0,
+      "hosted_jobs_started": 0,
+      "official_checked": false,
+      "full_root_accepted": false,
+      "publication_ready": false
+    }
+  },
+  "source": {
+    "path": "c3333-cross-fold-preparation-v3/CrossFold35Review.lean",
+    "bytes": 11003,
+    "sha256": "2522ef6ac67d3b6db7b626a0a0dd471ecf942150528f63aa2bad95c8f8f4f4ac",
+    "source_manifest_bytes": 4219,
+    "source_manifest_sha256": "ff5be34ed0c468b71e2f4ff288312ddaa7fd85f8225354e029803d5065eb2219",
+    "source_diff_sha256": "6b0bf836798df736f701498a696c2871103b7746e38ee21c22bcd036a4820eca",
+    "independent_review": "CROSS-FOLD-V3-SOURCE-REVIEW.json",
+    "independent_review_sha256": "391e02538a3e0945918abaed73793df620e431bc7506aba4ee77119bebcffd37",
+    "change": "A single indented rfl in freshSequence_take follows rw and adds 14 bytes including its newline. The previous source plus this insertion reconstructs every new source byte.",
+    "statement_and_report_count": 13,
+    "source_kernel_checked": false
+  },
+  "correction": {
+    "historical_review_sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce",
+    "corrective_analysis_sha256": "463660e56db596284d927801fffb827a3f49b201c87619adcfce3154d34a13e7",
+    "observation": "My earlier source review predicted that rw would automatically close (true && true) = true. The actual V3 compiler left this goal open. The subsequent source review records that error and assesses the explicit reflexivity step.",
+    "historical_review_preserved": true
+  },
+  "actual_v3_failure": {
+    "run_id": 47295296843,
+    "job_id": 144913248030,
+    "head": "e9825e01f4ef448eedb895a9b91c0338109ba2bd",
+    "request_sha256": "13c7bbd3306366af9fe0b0002488ffc6392c14d3ec13347823eb946bae554aa7",
+    "raw_receipt_bytes": 31267,
+    "raw_receipt_sha256": "11982f86712043144233f8c4f24aa3870c2adb467b17ed488651f67244e1d0ac",
+    "checked_source_sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9",
+    "error_count": 1,
+    "error_kind": "Tactic.unsolvedGoals",
+    "error_span": "155:23–161:51",
+    "error_goal": "(true && true) = true",
+    "exit_code": 1,
+    "elapsed_seconds": 4.003649664999983,
+    "stopped_for": null,
+    "cgroup_event_counters_all_zero": true,
+    "artifact_integrity_sha256": "e25b80baa272709917ca8ec94901197add60538b2e38c6f586f3ef3fb68d0900",
+    "artifact_integrity_passed": true,
+    "helper_check_passed": false,
+    "dependency_reports": 74,
+    "fold_reports": 0,
+    "audit_scope": "successful_modules_only"
+  },
+  "earlier_v2_failure": {
+    "run_id": 47292752305,
+    "raw_receipt_sha256": "c10fd32f57ba285a99c855665376fa05bc5d4b838fd24b567752a67a79c58228",
+    "artifact_integrity_sha256": "722a61a37bc81b3a8b69182a86776e6a778c4a6d9dac147fcc3ab97eb41a1caa",
+    "helper_check_passed": false,
+    "error_count": 5
+  },
+  "dependencies": {
+    "modules": [
+      "Geometry35",
+      "Sinz35",
+      "Encoding35",
+      "CounterGates35Review",
+      "SignedGateAssembly35Review",
+      "WeightedNetwork35Review",
+      "CrossExtension35Review",
+      "CrossFold35Review"
+    ],
+    "report_counts": [
+      23,
+      7,
+      7,
+      6,
+      11,
+      11,
+      9,
+      13
+    ],
+    "seven_prior_source_bytes_preserved": true,
+    "weighted_v4_run": 47289533678,
+    "weighted_v4_reports": 65,
+    "weighted_v4_recovery_gates_passed": 23,
+    "extension_run": 47280414298,
+    "extension_raw_sha256": "0857810388b084a3879ec94b2b61e658f60f88b6ade007af1abc717dd35c8b4d",
+    "extension_reports": 63,
+    "shared_reports": 54,
+    "prior_unique_reports": 74,
+    "pending_fold_reports": 13,
+    "complete_required_reports": 87
+  },
+  "runtime": {
+    "driver_delta": [
+      "Fold source SHA256",
+      "request revision",
+      "request validation label"
+    ],
+    "workflow_delta": "Owned packet prefix changes from V3 to V4.",
+    "source_validation_and_original_authentication": "Original Geometry, Sinz and Encoding sources retain their authentication. Ordered imports and source fingerprints bind the eight requested modules.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "acceptance": "All eight successfully compiled modules and an all-modules audit of exactly the 87 allowed reports. The driver records partial audit scope when a module fails.",
+    "module_caps_seconds": [
+      480,
+      480,
+      480,
+      120,
+      300,
+      300,
+      180,
+      180
+    ],
+    "absolute_seconds": 1500,
+    "source_seconds": 1320,
+    "audit_reserve_seconds": 180,
+    "memory": "6g",
+    "cpus": 2,
+    "workflow_path": ".github/workflows/c3333-cross-fold.yml",
+    "paths": 14,
+    "branch": "verification/math-fleet/20261204-c3333-53e3f53c6189",
+    "concurrency_group": "c3333-cross-fold-53e3f53c6189",
+    "cancel_in_progress": false,
+    "contents_permission": "read",
+    "shell_and_finalizer_exact": true
+  },
+  "launch_builder": {
+    "path": "prepare_cross_fold_launch_v4.py",
+    "bytes": 15643,
+    "sha256": "f97e0c1c62a2a06fa7ea80ec8edd52dd111736989db2e067330d1f79457fd53c",
+    "source_review_passed": true,
+    "executed_by_reviewer": false,
+    "findings": [
+      "The builder pins the sealed source and request manifests, validates both accepted prerequisite receipts and their exact ordered source inventories, and requires the original genuine Weighted V4 acceptance record.",
+      "It binds the separate V2 and V3 Fold failures. It reconstructs the source from the V2 bytes with the single rfl insertion and verifies the 13 declared Fold names.",
+      "Its new runtime and update destinations use version 4. The cross-fold workflow is the sole intended replacement. Root must preflight the actual remote parent and destination paths before publishing."
+    ]
+  },
+  "result_builder": {
+    "path": "prepare_completed_results.py",
+    "bytes": 25675,
+    "sha256": "86ee33c9c52ddaca6d313a59e68f8d00e559af3216bea22323a09aeed35167b7",
+    "bounded_profile_review_passed": true,
+    "executed_by_reviewer": false,
+    "profile": "Fold V4 uses the accepted Weighted V4 inventory, the exact CrossExtension names and the 13 Fold names. It binds completed run, attempt, job, request, raw receipt and artifact identifiers. Full success requires an all-modules audit of 87 reports. The union with the earlier 69-report result is conditional on full success and has 119 distinct declarations across 15 modules.",
+    "l8_prior_launch": "L8 used its then-current reviewed result-builder revision before this Fold V4 profile was added."
+  },
+  "remote_parent_and_destination_preflight_still_required": true,
+  "concrete_blockers": [],
+  "current_helper_acceptance": false,
+  "lean_executed": false,
+  "source_author_checker_rerun": false,
+  "old_controls_rerun": false,
+  "network_requests": 0,
+  "hosted_jobs_started": 0,
+  "git_writes": 0,
+  "frozen_packets_modified": false,
+  "official_checked": false,
+  "full_root_accepted": false,
+  "publication_ready": false
+}

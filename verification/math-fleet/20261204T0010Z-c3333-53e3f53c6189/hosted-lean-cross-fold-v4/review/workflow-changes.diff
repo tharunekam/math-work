@@ -1,0 +1,53 @@
+--- hosted-lean-cross-fold-v3/replay.yml
++++ hosted-lean-cross-fold-v4/replay.yml
+@@ -5,19 +5,19 @@
+       - verification/math-fleet/20261204-c3333-53e3f53c6189
+     paths:
+       - .github/workflows/c3333-cross-fold.yml
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/run_hosted.py
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/run_hosted.sh
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/helper-request.json
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/derived/Geometry35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/derived/Sinz35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/derived/Encoding35.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/derived/CounterGates35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/derived/SignedGateAssembly35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/derived/WeightedNetwork35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/derived/CrossExtension35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/derived/CrossFold35Review.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/reference/pinned-statement.lean
+-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3/reference/lake-manifest.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/run_hosted.py
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/run_hosted.sh
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/helper-request.json
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/derived/Geometry35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/derived/Sinz35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/derived/Encoding35.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/derived/CounterGates35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/derived/SignedGateAssembly35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/derived/WeightedNetwork35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/derived/CrossExtension35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/derived/CrossFold35Review.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/reference/pinned-statement.lean
++      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4/reference/lake-manifest.json
+ permissions:
+   contents: read
+ concurrency:
+@@ -29,7 +29,7 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 80
+     env:
+-      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3
++      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4
+       GIT_OPTIONAL_LOCKS: '0'
+       GIT_TERMINAL_PROMPT: '0'
+       MATHLIB_NO_CACHE_ON_UPDATE: '1'
+@@ -49,7 +49,7 @@
+           path: evidence
+           fetch-depth: 1
+           persist-credentials: false
+-          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v3
++          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-cross-fold-v4
+       - name: Read the original three dependencies at the frozen source commit
+         timeout-minutes: 3
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

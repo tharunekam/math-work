@@ -1,0 +1,131 @@
+{
+  "kind": "actual_residual_goal_single_line_source_repair",
+  "revision": 3,
+  "source": {
+    "path": "CrossFold35Review.lean",
+    "bytes": 11003,
+    "sha256": "2522ef6ac67d3b6db7b626a0a0dd471ecf942150528f63aa2bad95c8f8f4f4ac"
+  },
+  "prior_source": {
+    "path": "reference/CrossFold35Review.v2.lean",
+    "bytes": 10989,
+    "sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9"
+  },
+  "source_delta": {
+    "theorem": "freshSequence_take",
+    "inserted_line": "          rfl\n",
+    "added_bytes": 14,
+    "all_other_bytes_unchanged": true,
+    "statement_count": 13,
+    "new_public_helpers": 0
+  },
+  "source_diff": {
+    "path": "source.diff",
+    "bytes": 379,
+    "sha256": "6b0bf836798df736f701498a696c2871103b7746e38ee21c22bcd036a4820eca"
+  },
+  "actual_failure": {
+    "run_id": 47295296843,
+    "job_id": 144913248030,
+    "evidence_commit": "e9825e01f4ef448eedb895a9b91c0338109ba2bd",
+    "request_sha256": "13c7bbd3306366af9fe0b0002488ffc6392c14d3ec13347823eb946bae554aa7",
+    "raw_receipt": {
+      "path": "reference/failed-cross-fold-v3-helper-receipt.json",
+      "bytes": 31267,
+      "sha256": "11982f86712043144233f8c4f24aa3870c2adb467b17ed488651f67244e1d0ac"
+    },
+    "artifact_integrity": {
+      "path": "reference/failed-cross-fold-v3-artifact-integrity.json",
+      "bytes": 12563,
+      "sha256": "e25b80baa272709917ca8ec94901197add60538b2e38c6f586f3ef3fb68d0900"
+    },
+    "result_analysis": {
+      "path": "reference/failed-cross-fold-v3-result-analysis.json",
+      "bytes": 3459,
+      "sha256": "463660e56db596284d927801fffb827a3f49b201c87619adcfce3154d34a13e7"
+    },
+    "failed_module_row": {
+      "module": "CrossFold35Review",
+      "command": [
+        "/home/runner/work/_temp/c3333-independent-lean-47295296843-1/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "--json",
+        "-DautoImplicit=false",
+        "-DmaxHeartbeats=1000000",
+        "-DmaxRecDepth=4096",
+        "-o",
+        "/out/build/CrossFold35Review.olean",
+        "/packet/derived/CrossFold35Review.lean"
+      ],
+      "timeout_seconds": 180,
+      "elapsed_seconds": 4.003649664999983,
+      "exit_code": 1,
+      "stopped_for": null,
+      "kernel_compile_success": false,
+      "source_sha256": "203ac223a69f21ec7f6bb9ad732e4d1619be3b3f5cc74c1096ef7272fcb927b9",
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "unsolved goals\ncase succ.cons\ncount : \u2115\nih :\n  \u2200 (bound : \u2115) (gates : List (Gate \u2115)),\n    freshSequence bound gates = true \u2192 freshSequence bound (List.take count gates) = true\nbound : \u2115\ngate : Gate \u2115\nrest : List (Gate \u2115)\nready : freshSequence bound (gate :: rest) = true\nparts : freshGate bound gate = true \u2227 freshSequence (bound + 2) rest = true\n\u22a2 (true && true) = true",
+          "endPos": {
+            "column": 51,
+            "line": 161
+          },
+          "fileName": "/packet/derived/CrossFold35Review.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "Tactic.unsolvedGoals",
+          "pos": {
+            "column": 23,
+            "line": 155
+          },
+          "severity": "error"
+        }
+      ],
+      "json_parse_error_lines": [],
+      "stdout_sha256": "4b4c6cf450591ad45caf91d21ecfdd5796a236f35b6540e06bf6a2c6d37d6f29",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "scheduler_action": "compile",
+      "blocked_by": [],
+      "local_imports": [
+        "CrossExtension35Review",
+        "WeightedNetwork35Review"
+      ]
+    },
+    "observed_dependency_reports": 74,
+    "overall_helper_passed": false
+  },
+  "historical_correction": {
+    "prior_prediction": "The author and source reviewer predicted the rewritten Boolean goal would close automatically.",
+    "observed_result": "That prediction was wrong. The actual run left the single goal (true && true) = true after rw, with no remaining gate-binder errors.",
+    "new_change": "Explicitly apply rfl after the retained rw. This source is uncompiled and requires its own actual result.",
+    "original_review_retained": {
+      "path": "reference/historical-v2-SOURCE_REVIEW.json",
+      "bytes": 7084,
+      "sha256": "e91cedd41dd759079ee75ae1b682524225a854d63ac2c3fe19625ef837580bce"
+    }
+  },
+  "scope": {
+    "new_source_uncompiled": true,
+    "lean_executed": false,
+    "kernel_checked": false,
+    "official_checked": false,
+    "full_root_accepted": false,
+    "publication_ready": false,
+    "source_policy_changed": false,
+    "runtime_caps_changed": false,
+    "frozen_predecessors_modified": false,
+    "resources_measured_for_new_source": false
+  },
+  "network_requests": 0,
+  "git_writes": 0,
+  "controls_rerun": false,
+  "zip_files_copied": 0,
+  "independent_source_review": {
+    "path": "SOURCE_REVIEW.json",
+    "bytes": 5213,
+    "sha256": "391e02538a3e0945918abaed73793df620e431bc7506aba4ee77119bebcffd37"
+  }
+}
