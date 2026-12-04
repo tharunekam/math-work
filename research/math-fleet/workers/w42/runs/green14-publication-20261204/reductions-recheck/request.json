@@ -1,0 +1,113 @@
+{
+  "checker_commit": "7d709da61b9f54d236127fe217cfd46d6ebdb04f",
+  "execution": {
+    "checker_timeout_policy": "Unmodified canonical tools/check.sh defaults. No timeout, heartbeat or memory override is passed.",
+    "checker_environment": {
+      "OMA_FC": "isolated per-file Formal Conjectures checkout",
+      "other_OMA_variables": []
+    },
+    "outer_process_watchdog_seconds": 3150
+  },
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "support_commit": "fd77c9ea60b9ce8235f937d2b7acde6bb46a552a",
+  "support_driver_sha256": "8408b903d1314c08a8409f139ac04570333fad48241a39368370bf3dfab471c4",
+  "parent": {
+    "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean",
+    "git_blob": "e54a83220f9c5802e87c2fc0f06f801618cce7df",
+    "sha256": "23a907694e6d7b086ae336f366748eb8f42df5b739a3f77e91fcecabffae7cfb"
+  },
+  "runtime": {
+    "elan_installer_sha256": "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53",
+    "elan_manager": "Archived installer downloads current official manager; actual version is logged. Lean compiler and nine package revisions are pinned and verified.",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "packages": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    }
+  },
+  "clean_head": "8480326bc1a4d64b94f1c6b5c0dfcdaabbbdb4d8",
+  "clean_tree": "aa92d6468f35c6e66459b5cfaf266e17cb99dcde",
+  "files": [
+    {
+      "label": "h2",
+      "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.lean",
+      "sha256": "45a17b4d8df19b7df3ebcf9353fdb9d5f35e09c712aaf9de6f6e0ce1217e8e87",
+      "git_blob": "a9b6c0c59d1f2f2630bda5501fdbe27cd98548b0",
+      "original_receipt": 11232,
+      "expected_lint": {
+        "file": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.lean",
+        "type": "reduction",
+        "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H2",
+        "theorem": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H2_R1.main",
+        "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2",
+        "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean",
+        "hypotheses": [
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = true →\n    r (Fin.ofNat 217 83) = false →\n    r (Fin.ofNat 217 85) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = true →\n    r (Fin.ofNat 217 83) = false →\n    r (Fin.ofNat 217 85) = false →\n    r (Fin.ofNat 217 87) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = true →\n    r (Fin.ofNat 217 83) = false →\n    r (Fin.ofNat 217 85) = false →\n    r (Fin.ofNat 217 87) = false →\n    r (Fin.ofNat 217 89) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = true →\n    r (Fin.ofNat 217 83) = false →\n    r (Fin.ofNat 217 85) = false →\n    r (Fin.ofNat 217 87) = false →\n    r (Fin.ofNat 217 89) = false →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+        ]
+      },
+      "bytes": 3829
+    },
+    {
+      "label": "h3",
+      "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.lean",
+      "sha256": "03a0933dcc28eaf42f73f5f176aee8975221ca1698d53082229f2c889ea445f5",
+      "git_blob": "8f9bcc3716455bc337fb21f41e2ccaf2242d9750",
+      "original_receipt": 11236,
+      "expected_lint": {
+        "file": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1.lean",
+        "type": "reduction",
+        "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H3.R1",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H3",
+        "theorem": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H3_R1.main",
+        "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2",
+        "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean",
+        "hypotheses": [
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = false →\n    r (Fin.ofNat 217 77) = true →\n    r (Fin.ofNat 217 69) = true →\n    r (Fin.ofNat 217 18) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = false →\n    r (Fin.ofNat 217 77) = true →\n    r (Fin.ofNat 217 69) = true →\n    r (Fin.ofNat 217 18) = false →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = false →\n    r (Fin.ofNat 217 77) = true →\n    r (Fin.ofNat 217 69) = false →\n    r (Fin.ofNat 217 79) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = false →\n    r (Fin.ofNat 217 77) = true →\n    r (Fin.ofNat 217 69) = false →\n    r (Fin.ofNat 217 79) = false →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+        ]
+      },
+      "bytes": 3735
+    },
+    {
+      "label": "h4",
+      "path": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean",
+      "sha256": "956281714816e8eec8e2c0504fe671b8634f3fb4a057eaf361a4fe3fe3451dda",
+      "git_blob": "5810af56b3e9baeab086f1a0c40ecf54d776c44c",
+      "original_receipt": 11249,
+      "expected_lint": {
+        "file": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.lean",
+        "type": "reduction",
+        "problem": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1",
+        "target": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2.H4",
+        "theorem": "OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2_H4_R1.main",
+        "imports": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H1_R2",
+        "prerequisite": "reductions/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.lean",
+        "hypotheses": [
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = false →\n    r (Fin.ofNat 217 77) = false →\n    r (Fin.ofNat 217 80) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = false →\n    r (Fin.ofNat 217 77) = false →\n    r (Fin.ofNat 217 80) = false →\n    r (Fin.ofNat 217 83) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = false →\n    r (Fin.ofNat 217 77) = false →\n    r (Fin.ofNat 217 80) = false →\n    r (Fin.ofNat 217 83) = false →\n    r (Fin.ofNat 217 86) = true →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true",
+          "∀ r : Fin 217 → Bool,\n    r (Fin.ofNat 217 74) = false →\n    r (Fin.ofNat 217 77) = false →\n    r (Fin.ofNat 217 80) = false →\n    r (Fin.ofNat 217 83) = false →\n    r (Fin.ofNat 217 86) = false →\n    r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 14 * d.val < 217 →\n      ¬ ∀ t : Fin 15, r (Fin.ofNat 217 (a.val + t.val * d.val)) = false) →\n    ∃ d : Fin 109, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 217 (217 - (2 - t.val) * d.val)) = true"
+        ]
+      },
+      "bytes": 3833
+    }
+  ],
+  "clean_branch": "batch/w42-green14-recovery-reductions-20261204",
+  "original_checker_run": 47403552628,
+  "original_artifact_commit": "53bc92f2f976387312033af65830dc2666d371c5"
+}
