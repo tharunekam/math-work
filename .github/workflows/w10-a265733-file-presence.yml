@@ -1,0 +1,41 @@
+name: W10 A265733 immutable head presence
+on:
+  push:
+    branches: [research/math-fleet/w10]
+    paths:
+      - research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/presence-ci/**
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: w10-a265733-immutable-head-presence
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PACKET: research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/presence-ci
+    steps:
+      - name: Read the triggering research packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/presence-ci/
+      - name: Read observed public PR heads
+        timeout-minutes: 55
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 "$PACKET/main.py" results
+      - name: Preserve complete or partial observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w10-a265733-presence-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
