@@ -1,4 +1,4 @@
-name: Math fleet w23 read-only ownership planner
+name: Math fleet w23 guarded ownership planner
 on:
   push:
     branches: [research/math-fleet/w23]
@@ -6,7 +6,7 @@ on:
       - .github/workflows/math-fleet-w23-plan.yml
       - research/math-fleet/workers/w23/planner/request.json
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: math-fleet-w23-plan
   cancel-in-progress: false
@@ -29,11 +29,19 @@ jobs:
           prefix = 'research/math-fleet/workers/w23/planner/'
           out = pathlib.Path('results')
           out.mkdir()
-          def api(path):
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  raise RuntimeError('Redirect refused for authenticated GitHub request')
+          opener = urllib.request.build_opener(NoRedirect)
+          def api(path, method='GET', payload=None):
+              if method != 'GET':
+                  assert path in ('git/blobs','git/trees','git/commits','git/refs/heads/agent-operations')
+              data = None if payload is None else json.dumps(payload).encode()
               req = urllib.request.Request('https://api.github.com/repos/' + repo + '/' + path,
+                  data=data, method=method,
                   headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
                            'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'})
-              with urllib.request.urlopen(req, timeout=60) as r:
+              with opener.open(req, timeout=60) as r:
                   return json.load(r)
           def blob(raw):
               return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
@@ -67,10 +75,81 @@ jobs:
           action['now'] = datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')
           (out/'action.json').write_text(json.dumps(action,indent=2)+'\n')
           (out/'request.json').write_bytes(request)
-          process = subprocess.run(command,capture_output=True,timeout=60)
+          process = subprocess.run(command,capture_output=True,timeout=60,
+              env={'PATH':os.environ['PATH'],'LANG':'C.UTF-8'})
           (out/'proposal.json').write_bytes(process.stdout)
           (out/'planner.stderr.log').write_bytes(process.stderr)
-          receipt = {'schema_version':1,'remote_write_performed':False,
+          applied_head = None
+          mutation_intent = None
+          mutation_error = None
+          live_head = None
+          if process.returncode == 0 and d.get('apply') is True:
+              proposal = json.loads(process.stdout)
+              assert proposal['expected_head'] == head
+              assert proposal['expected_blob'] == state_blob
+              if proposal['changed']:
+                  assert proposal['run_id'] == action['run_id']
+                  assert proposal['task'] == action['track'] + ':' + action['task']
+                  assert (datetime.datetime.now(datetime.timezone.utc) -
+                          datetime.datetime.fromisoformat(action['now'])).total_seconds() < 60
+                  if legacy_head is not None:
+                      assert api('git/ref/heads/math-fleet-control')['object']['sha'] == legacy_head, 'legacy snapshot moved'
+                  assert api('git/ref/heads/agent-operations')['object']['sha'] == head, 'operations snapshot moved'
+                  parent = api('git/commits/' + head)
+                  old_tree = api('git/trees/' + parent['tree']['sha'] + '?recursive=1')
+                  assert not old_tree.get('truncated')
+                  entries = [e for e in old_tree['tree'] if e['path'] == 'research/agent-operations/CONTROL.json']
+                  assert len(entries) == 1 and entries[0]['type'] == 'blob'
+                  assert entries[0]['mode'] == '100644' and entries[0]['sha'] == state_blob
+                  raw_new = proposal['content'].encode('utf-8')
+                  assert blob(raw_new) == proposal['new_blob']
+                  new_blob = api('git/blobs','POST',{'content':proposal['content'],'encoding':'utf-8'})
+                  assert new_blob['sha'] == proposal['new_blob']
+                  tree = api('git/trees','POST',{'base_tree':parent['tree']['sha'],
+                      'tree':[{'path':'research/agent-operations/CONTROL.json','mode':'100644',
+                               'type':'blob','sha':new_blob['sha']}]})
+                  commit = api('git/commits','POST',{'message':'w23: ' + action['op'] + ' ' + action['task'],
+                      'tree':tree['sha'],'parents':[head]})
+                  mutation_intent = {'commit':commit['sha'],'parent':head,'blob':proposal['new_blob'],
+                      'task':proposal['task'],'run_id':action['run_id'],'generation':proposal['generation']}
+                  (out/'mutation-intent.json').write_text(json.dumps(mutation_intent,indent=2)+'\n')
+                  print('OMA_MUTATION_INTENT ' + json.dumps(mutation_intent,sort_keys=True),flush=True)
+                  # The proposed commit has exactly the observed head as its parent.
+                  # Concurrent sibling advances are rejected by this non-forced ref update.
+                  assert (datetime.datetime.now(datetime.timezone.utc) -
+                          datetime.datetime.fromisoformat(action['now'])).total_seconds() < 60
+                  if legacy_head is not None:
+                      assert api('git/ref/heads/math-fleet-control')['object']['sha'] == legacy_head
+                  assert api('git/ref/heads/agent-operations')['object']['sha'] == head, 'operations snapshot moved before CAS'
+                  try:
+                      response = api('git/refs/heads/agent-operations','PATCH',{'sha':commit['sha'],'force':False})
+                      assert response['object']['sha'] == commit['sha']
+                  except Exception as error:
+                      mutation_error = type(error).__name__ + ': ' + str(error)
+                      (out/'mutation-error.txt').write_text(mutation_error+'\n')
+                  # A timed-out write is reconciled before any possible retry.
+                  live_head = api('git/ref/heads/agent-operations')['object']['sha']
+                  if live_head == commit['sha']:
+                      applied_head = commit['sha']
+                  elif live_head != head:
+                      comparison = api('compare/' + commit['sha'] + '...' + live_head)
+                      if comparison['status'] in ('ahead','identical'):
+                          applied_head = commit['sha']
+                  if applied_head is not None:
+                      readback, readback_blob = file('research/agent-operations/CONTROL.json',commit['sha'])
+                      assert readback == raw_new and readback_blob == proposal['new_blob']
+                      live_raw, live_blob = file('research/agent-operations/CONTROL.json',live_head)
+                      live_record = json.loads(live_raw)['tasks'][proposal['task']]
+                      expected_record = json.loads(raw_new)['tasks'][proposal['task']]
+                      assert live_record == expected_record, 'ownership changed after write; do not use lease'
+                      (out/'live-state.json').write_bytes(live_raw)
+                      (out/'applied.json').write_text(json.dumps({'commit':applied_head,
+                          'parent':head,'blob':readback_blob,'live_head':live_head,'live_blob':live_blob,
+                          'revision':proposal['revision'],'task':proposal['task'],
+                          'generation':proposal['generation']},indent=2)+'\n')
+          receipt = {'schema_version':1,'remote_write_performed':applied_head is not None,
+                     'applied_head':applied_head,'live_head':live_head,'mutation_intent':mutation_intent,
+                     'mutation_error':mutation_error,
                      'evidence_commit':os.environ['GITHUB_SHA'],'request_blob':request_blob,
                      'planner_commit':pin,'planner_blob':planner_blob,'command':command,
                      'exit_code':process.returncode,'snapshot_head':head,'snapshot_blob':state_blob,
@@ -83,7 +162,7 @@ jobs:
               print('OMA_PLAN_CHUNK %05d '%(i//2000) + json.dumps(payload[i:i+2000]),flush=True)
           print('OMA_PLAN_END',flush=True)
           sys.stderr.buffer.write(process.stderr)
-          sys.exit(process.returncode)
+          sys.exit(process.returncode or (1 if mutation_intent is not None and applied_head is None else 0))
           PY
       - name: Preserve exact proposal and inputs
         if: always()
