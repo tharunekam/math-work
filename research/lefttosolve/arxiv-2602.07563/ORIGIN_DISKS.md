@@ -1,10 +1,12 @@
-# Proven origin disks and the remaining full-disk target
+# Proven zero-free regions and the remaining full-disk target
 
 For the actual minimum size-k matching cost C on independent rate-one exponential entries, normalize u=kz/(mn) and write F(u)=E exp((mn/k)uC). The target is nonvanishing for every feasible board throughout $\lvert u\rvert$<1.
 
 | Result | Board scope | Evidence |
 |---|---|---|
 | Full conjectured open unit disk | k>=2 and max(m,n)>=18000 k^(3/2) | [Complete Lean proof](THREE_HALVES_LEAN.md), [modular receipt](long-dimension-full-lean-receipt.json), [merged research PR157 receipt](pr157/MERGED_RECEIPT.json). |
+| Full conjectured open unit disk | m>=n>=k>=2 and m>=C k log(2k), with an absolute C | [Tangential contour proof](TANGENTIAL_LOGARITHMIC_FULL_DISK.md), [root audit](TANGENTIAL_LOGARITHMIC_ROOT_REVIEW.md), [closing-surplus saddle](CLOSING_SURPLUS_SADDLE.md). Ordinary mathematics; C is an existence constant. |
+| Half-plane Re z<m, hence the full conjectured disk | n=k>=1 and m>=18k, and transpose | [Established saturated polymer proof](saturated-polymers.md), [independent review](saturated-polymers-review.md). Ordinary mathematics. |
 | Full conjectured open unit disk | m>=n>=k>=2 and m>=C k log^2(2k) log(2 log(2k)), uniformly including n=k | [Near-linear proof](UNIFORM_NEAR_LINEAR_FULL_DISK.md), [enlarged straightened range](STRAIGHTENED_SURPLUS_RANGE.md), [root review](RECTANGULAR_THRESHOLD_ROOT_REVIEW.md), [independent review](RECTANGULAR_THRESHOLD_INDEPENDENT_REVIEW.md), [final addendum review](UNIFORM_NEAR_LINEAR_INDEPENDENT_REVIEW.md), [exact replay](RECTANGULAR_THRESHOLD_REPLAY.json). Ordinary mathematics; C is an absolute existence constant. |
 | Full conjectured open unit disk | For every fixed epsilon>0: m>=n>=(1+epsilon)k and m>=C_epsilon k; no upper n/k or side separation | [Uniform nonsaturated linear proof](UNIFORM_NONSATURATED_LINEAR_DISK.md), [balanced saddle](BALANCED_LINEAR_FULL_DISK.md), [independent audit](UNIFORM_NONSATURATED_LINEAR_INDEPENDENT_REVIEW.md), [root review](NONSATURATED_LINEAR_ROOT_REVIEW.md), [exact replay](NONSATURATED_LINEAR_REPLAY.json). Ordinary mathematics; C_epsilon is an existence constant. |
 | Full conjectured open unit disk, and nonzero natural numerator on its closure | 1+B0<=n/k<=1+B1 with fixed 0<B0<=B1<infinity, and m>=C(B0,B1)k | [Linear fixed-aspect proof](LINEAR_NONSATURATED_FULL_DISK.md) and the preceding reviews/receipt. Ordinary mathematics; shape-dependent existence constant. |
@@ -21,6 +23,23 @@ For the actual minimum size-k matching cost C on independent rate-one exponentia
 | Nonzero natural numerator on n$\lvert1-u\rvert$<=(1-n/m)^2/20 | m>n>=k>=2, and transpose; actual transform nonzero where this intersects the open unit disk | [Reverse count cap](REVERSE_COUNT_FIRST_POLE_CAP.md), [independent review](REVERSE_COUNT_CAP_REVIEW.md), [exact receipt](REVERSE_COUNT_CAP_REPLAY.json). Ordinary mathematics; at fixed asymmetric shape the radius is of order 1/k. |
 | Nonzero natural numerator on Re(1-u)>=0 and k|1-u|<=c log log k | m=n>k, tau=k/n in a fixed compact subset of (0,1), all sufficiently large ranks | [Exact balanced Mellin profile](BALANCED_FIRST_POLE_MELLIN_LIMIT.md), [growing half-cap and review](GROWING_BALANCED_FIRST_POLE_CAP.md), [root audit](BALANCED_MELLIN_ROOT_REVIEW.md), [exact normalization replay](BALANCED_MELLIN_REPLAY.json). Ordinary mathematics; constants depend on the aspect interval. |
 
-The transport proofs use actual tilted survivor masses, including the zero-population flux. They evaluate the correct finite or infinite final horizon and include all terminal paths. The exact checkers validate the finite identities and numerical inequalities; the analytic arguments establish the universal claims. The new origin-disk results have no Lean verdict or official catalog acceptance.
+| Horizontal strip inside the physical disk, with an absolute positive width | Every m,n>=2k, independently of rank and both aspect ratios | [Rectangular diameter theorem](RECTANGULAR_REAL_DIAMETER_STRIP.md), [root audit](RECTANGULAR_REAL_DIAMETER_ROOT_REVIEW.md), [exact scalar replay](REAL_DIAMETER_REPLAY.json). Ordinary mathematics; off-strip points remain open in general. |
+| Fixed first-pole cap inside the physical disk | For every epsilon>0, every m>=n>=(1+epsilon)k and every rank; no further long-side bound | [Uniform nonsaturated cap](UNIFORM_NONSATURATED_FIRST_POLE_CAP.md), [balanced fixed-aspect input](BALANCED_FIXED_ASPECT_FIRST_POLE_CAP.md), [root audit](FIXED_CAPS_ROOT_REVIEW.md). Ordinary mathematics. |
+| First-pole cap of radius c beta, beta=(n-k)/n | m>=Ck, 0<beta<=beta_*, with absolute constants uniform down to integer surplus one | [Proportional cap](SMALL_SURPLUS_PROPORTIONAL_CAP.md), [root audit](FIXED_CAPS_ROOT_REVIEW.md). Ordinary mathematics. |
+| Every fixed bounded ratio $\lvert1-u\rvert$/beta, at all physical angles; also a fixed cap on each closed nontangential sector | m>=C_B k or m>=C_eta k, respectively, for small positive beta | [Closing-surplus saddle](CLOSING_SURPLUS_SADDLE.md), [root audit](CLOSING_SURPLUS_ROOT_REVIEW.md). Ordinary mathematics; constants depend on the ratio bound or sector. |
+| Tangential-inclusive cap $\lvert1-u\rvert$[1+log^+($\lvert1-u\rvert$/beta)]<=a | m>=Ck and 0<beta<=beta_*, with absolute constants | [Logarithmic-dimension proof](TANGENTIAL_LOGARITHMIC_FULL_DISK.md), [root audit](TANGENTIAL_LOGARITHMIC_ROOT_REVIEW.md). Ordinary mathematics. |
+
+The transport proofs use actual tilted survivor masses, including the zero-population flux. They evaluate the correct finite or infinite final horizon and include all terminal paths. The exact checkers validate the finite identities and numerical inequalities; the analytic arguments establish the universal claims. The analytic results without an explicit Lean receipt have no Lean verdict or official catalog acceptance.
 
 The unrestricted radius-one theorem is still the active research obligation. A research merge, a finite grid, or a proof of one row of this table does not complete it. The full physical bridge and long-dimension Lean sources remain available for use when that missing argument is proved.
+
+
+## Square first-pole profile
+
+The [exact square spacing law and Poisson representation](SQUARE_SPACINGS_POISSON_PROFILE.md) identify the limiting pole-normalized profile at t=k^2(1-u). It is nonzero on the certified closed box 0<=Re t<=20, |Im t|<=20 and on the stated unbounded widening tube; compact subsets transfer to sufficiently large finite ranks. See the [proof](SQUARE_PROFILE_BOX_AND_TUBE.md), [root review](SQUARE_PROFILE_ROOT_REVIEW.md), and [exact integer/rational receipts](SQUARE_PROFILE_REPLAY.json).
+
+All logarithmic Taylor coefficients have the [proved alternating sign](SQUARE_POISSON_CLUSTER_SIGNS.md). A [specific exact Hankel witness](SQUARE_PROFILE_CBF_WITNESS.md) rules out a complete Bernstein logarithm, without ruling out an ordinary Bernstein representation. No full right-half-plane zero-free theorem for the limiting profile is asserted.
+
+## Recorded research merges
+
+The [PR179 receipt](pr179/MERGED_RECEIPT.json) and [PR183 receipt](pr183/MERGED_RECEIPT.json) verify actual research merges and preservation of all unrelated base blobs. They are not official upstream acceptance of the unrestricted problem.
