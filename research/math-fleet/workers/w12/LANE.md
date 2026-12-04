@@ -4,17 +4,20 @@ Branch: `research/math-fleet/w12-justin-20261204`.
 Claim: https://github.com/tharunekam/math-work/issues/59 .
 Operations key: `justin-sun:jsp-000550`; foreground run `w12-justin-20261204`, generation 1.
 
-The complete length-five coefficient 4/3 and3 proofs are in
+The original remains open. The length-five coefficient cases 4/3 and 3 are
+complete at all heights in mathematical/CAS scope. Their proofs are in
 `jsp-000550/rank-four/README.md` and `jsp-000550/ratio-three/README.md`.
-Both cover unrestricted heights in mathematical/CAS scope. Coefficient3 uses
-the full rational Jacobian modulo 4 and excludes all 49,888 local comparisons.
-The original conjecture and coefficients 3/2,2,4,6,12 remain open.
+All 27 checked Lean research sources are unchanged; neither complete
+coefficient proof is end-to-end Lean formalized.
 
-The general arithmetic agent owns ratio2. The next coefficient agent owns4;
-its independent verifier develops the disjoint local3/odd-place obligation.
-The primary agent reviews, replays and publishes. No second original is claimed.
+Checkpoint eight records the corrected ratio-two counts 8 and 48, the
+coefficient-four boundary obstruction, and explicit survivors for both
+coefficient-twelve root classes modulo 1,606,651,200. Read
+`jsp-000550/descent/CHECKPOINT_EIGHT_REVIEW.md` for proof scope and replay map.
 
-All27 earlier Lean research sources remain checked and unchanged.
-The complete coefficient proofs are not end-to-end Lean formalized.
-No complete Justin submission, acceptance, prize or upstream merge is claimed.
+The general arithmetic worker owns the ratio-two twist-four Jacobian.
+The coefficient worker owns the coefficient-twelve global obstruction.
+The independent worker audits the original all-length structure.
+The primary agent reviews and publishes. No second original is claimed.
+No complete Justin submission, acceptance, award or upstream merge is claimed.
 Hourly continuation defers to a live owner.

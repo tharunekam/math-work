@@ -157,3 +157,7 @@ the projected global norm kernel, the two candidate classes for true directions,
 and their independent reviews. The global rank bounds remain unproved.
 The complete coefficient 3 case is now proved by a separate rational-Jacobian
 local obstruction, in [its own proof packet](../ratio-three/README.md).
+
+## Corrected finite second covers
+
+The [new review](../descent/CHECKPOINT_EIGHT_REVIEW.md) records the complete matching summand and exact local restrictions. The correct good-prime counts are 8 and 48; the earlier exploratory counts 4 and 32 are superseded. The rational points on these remaining covers are not classified.

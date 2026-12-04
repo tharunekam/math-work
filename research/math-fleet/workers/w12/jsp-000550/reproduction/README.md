@@ -59,3 +59,7 @@ Extract `ratio-two-sources.tar.gz` over the earlier archives. All entries are vi
 ## Coefficient-three completion and further descent
 
 Extract `descent-sources.tar.gz` over the earlier four archives. All entries are visible in `../descent/sources/`; `DESCENT_MANIFEST.json` lists hashes. The complete coefficient 3 result is assembled in `../ratio-three/README.md`. The original problem and five other coefficient ratios remain open.
+
+## Corrected covering sieve and local feasibility
+
+Extract `sieve-sources.tar.gz` after the earlier five archives. `SIEVE_MANIFEST.json` binds its entries. The sources are also visible under `../descent/sources/`. The archive contains actual root replays, the finite-field correction audit, the two complete simultaneous coefficient12 witnesses, and the precise remaining global obligations. No new complete coefficient or original solution is claimed.

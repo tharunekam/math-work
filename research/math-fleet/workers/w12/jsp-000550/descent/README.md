@@ -1,5 +1,13 @@
 # Jacobian and elliptic descent certificates
 
+## Current checkpoint
+
+Read [the checkpoint-eight review](CHECKPOINT_EIGHT_REVIEW.md) for the corrected
+matching-cover restrictions, coefficient-four partial data and coefficient-twelve
+local survivors. All three cases remain open. The complete coefficient-three
+proof below is preserved unchanged.
+
+
 ## Complete coefficient-three case
 
 The length-five coefficient 3 case is excluded at all heights, including overlapping positive blocks. Read [the assembled proof](../ratio-three/README.md). This uses the full rational Jacobian modulo 4 and exhaustive local conditions at 2 and 3. The original all-length problem remains open, and this theorem is not end-to-end Lean formalized.

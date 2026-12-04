@@ -1,0 +1,91 @@
+{
+  "replays": [
+    {
+      "mode": "jacobian",
+      "started_at": "2026-12-04T04:29:03.851831+00:00",
+      "seconds": 3.4893658600012714,
+      "command": [
+        "/workspace/scratch/f1d5558bde9c/cube-research/elliptic/runtime/usr/bin/gp",
+        "-fq",
+        "-s",
+        "512M",
+        "../next-ratio/fields.gp",
+        "../next-ratio/local.gp",
+        "jacobian.gp"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "byte_identical_to": "c/ratio4/jacobian.txt",
+      "stdout_sha256": "e1e2dc803420a6a868ef3c8ec82c8feb24187be70a20bc512a47556e8e6a77d3"
+    },
+    {
+      "mode": "ramified",
+      "started_at": "2026-12-04T04:29:07.341286+00:00",
+      "seconds": 0.027090329000202473,
+      "command": [
+        "/workspace/scratch/f1d5558bde9c/cube-research/elliptic/runtime/usr/bin/gp",
+        "-fq",
+        "-s",
+        "512M",
+        "ramified.gp"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "byte_identical_to": "c/ratio4/ramified.txt",
+      "stdout_sha256": "2b2dd0cf48d8ef681968f9ccd55133d1a933ea2c8be8a968507e137b03246796"
+    },
+    {
+      "mode": "centers",
+      "started_at": "2026-12-04T04:29:07.368485+00:00",
+      "seconds": 0.035327068999322364,
+      "command": [
+        "python3",
+        "centers.py",
+        "9"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "byte_identical_to": "c/ratio4/centers9.gp",
+      "stdout_sha256": "3a678ab8cf9ce7755f6b3e051654c4106fc5692e97fed5f62f2c8a55b8ab68a2"
+    },
+    {
+      "mode": "local8",
+      "started_at": "2026-12-04T04:29:07.404053+00:00",
+      "seconds": 2.214975595998112,
+      "command": [
+        "/workspace/scratch/f1d5558bde9c/cube-research/elliptic/runtime/usr/bin/gp",
+        "-fq",
+        "-s",
+        "512M",
+        "../next-ratio/mw3-complete/arithmetic.gp",
+        "basisloc.gp",
+        "centers9.gp",
+        "coord8.gp"
+      ],
+      "returncode": 0,
+      "stderr_empty": true,
+      "byte_identical_to": "c/ratio4/local8.txt",
+      "stdout_sha256": "685197bb3ecf2a0923ab1b380e407fb001238f44810b0fcd166ddf1d69f4eea7"
+    }
+  ],
+  "source_sha256": {
+    "c/ratio4/RANK_DYADIC_SHA256SUMS": "39c582a6e4c2f139a5ae68b027b3c90f6b36f0604af51cef339c047a81c96c94",
+    "c/ratio4/RANK_AND_DYADIC.md": "a9e381bd92810509214f43ec0ef5639be63d029f31d9c0d48c1d11227e5e77c2",
+    "c/ratio4/jacobian.gp": "f4200dea43f21244b45e6b3dc0190f3b2b01e0d9d200c8b8971ff4dac90e21aa",
+    "c/ratio4/jacobian.txt": "e1e2dc803420a6a868ef3c8ec82c8feb24187be70a20bc512a47556e8e6a77d3",
+    "c/ratio4/ramified.gp": "cd9554feae7e3ee9073a9e91cb3f4c9f2dff9f508d53953a1b04104ba6d64eeb",
+    "c/ratio4/ramified.txt": "2b2dd0cf48d8ef681968f9ccd55133d1a933ea2c8be8a968507e137b03246796",
+    "c/ratio4/centers.py": "babcf3a484983ee9838c2e8041863a5b840d0a76d30ed2dd08483afbcde9027d",
+    "c/ratio4/centers9.gp": "3a678ab8cf9ce7755f6b3e051654c4106fc5692e97fed5f62f2c8a55b8ab68a2",
+    "c/ratio4/basisloc.gp": "939de3eb0f6a6072cf88700b397af0531c34e20752f2e451142bb39f8a756cab",
+    "c/ratio4/coord8.gp": "7fa16c3b5f040f0c96df0bed063d4b489f945cc628c857d7113d239a8bc1f5f7",
+    "c/ratio4/local8.txt": "685197bb3ecf2a0923ab1b380e407fb001238f44810b0fcd166ddf1d69f4eea7",
+    "c/next-ratio/fields.gp": "e6a725646257b18605b8d54e0ff2b83b50de0bbae6b11ef0af16e79642a1f6fd",
+    "c/next-ratio/local.gp": "eeecd356c9b4391ec20d95ff78b8d11743ac06b4f17f02ca6813e70c34841614",
+    "c/next-ratio/survey.txt": "17fb2fc7c2b48bb3294695706bcd4c5dc6b7f1a14e31df1b1057c4b4a9b7c6ef",
+    "c/next-ratio/mw3-complete/arithmetic.gp": "5799025810918537889070558204fa8b69767017f47788b2e5c7f60f193ab1b5",
+    "c/next-ratio/mw3-complete/EXCLUSION_SHA256SUMS": "a2609cb9f869f886e4045fa108f35dc4ca38ffd05166788a279af3ab6f471caa"
+  },
+  "gp_sha256": "96db9f9c75bcf665232278476bb752777086f6a86d1f645cb03a966987b96140",
+  "scope": "Exact coefficient-four Jacobian rank and local arithmetic, with a surviving inadmissible zero-product point. Coefficient-four and the original problem remain open."
+}

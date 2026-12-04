@@ -2,11 +2,11 @@
 
 ## Current result and original target
 
-The **length-five product ratios 4/3 and3 are excluded completely at every height**.
+The **length-five product ratios 4/3 and 3 are excluded completely at every height**.
 The [4/3 proof](rank-four/README.md) uses certified elliptic rank and complete
 rational-direction classification. The [new coefficient 3 proof](ratio-three/README.md)
 uses the full rational Jacobian modulo 4 and exhaustive local conditions at 2 and 3;
-its49,888 comparisons leave no possible collision, including overlapping blocks.
+its 49,888 comparisons leave no possible collision, including overlapping blocks.
 
 The original Justin problem remains open. Five length-five ratios remain:
 3/2,2,4,6,12, as well as arbitrary interval lengths. These coefficient proofs
@@ -20,28 +20,28 @@ For the original problem put `M(n,k)=lcm(n+1,...,n+k)`. The target is
 https://github.com/tharunekam/math-work/issues/59 , operations key
 `justin-sun:jsp-000550`. This lane does not claim another fleet problem.
 
-## Ratio-two progress
+## Current proof obligations
 
-The next coefficient case now reduces to two explicit degree-15 elliptic
-curves. The saturations of three and five known independent points have
-complete rational-direction classifications and contain no disjoint
-integral collision. Global rank upper bounds are still missing.
+The [checkpoint-eight review](descent/CHECKPOINT_EIGHT_REVIEW.md) records the
+corrected ratio-two covering sieve, the coefficient-four boundary obstruction,
+and the complete tested local constraints for coefficient twelve.
 
-The two auxiliary degree-15 class groups are proved odd by exact Brauer
-relations and rigorous regulator reconstruction. The degree-ten field
-has certified class number two and trivial S-class group. The remaining
-degree-36 arithmetic and actual full Selmer calculation are not complete.
-Read [the ratio-two proof packet](ratio-two/README.md), including its
-independent reviews, actual root replays, and precise open obligation.
+Ratio two retains 8 and 48 covering masks. Independent finite-field
+implementations and the actual overlapping solution verify the corrected
+filter. The earlier exploratory counts 4 and 32 were wrong and are superseded.
+Neither twist has a complete rational-point classification.
 
-## New descent certificates
+Coefficient twelve has certified rational Jacobian rank six and verified
+saturation at all primes through 31, but both original squareclasses survive
+the combined local tests modulo 1,606,651,200. Its known rank-two elliptic
+saturation is classified for one class; a global rank upper bound is missing.
+The other class has no known base point in this checkpoint.
 
-The [new source packet](descent/README.md) includes the complete coefficient 3
-proof, its global and local Jacobian certificates, independent Hermite arithmetic,
-and actual root replay receipts. It also records exact two-saturation of the
-known ratio 2 subgroups, the residual projected arithmetic, and precise limits
-of the further covering calculations. No auxiliary permutation rank is treated
-as a class-group or Mordell–Weil rank.
+The active research subtasks address the ratio-two twist-four Jacobian,
+coefficient-twelve arithmetic, and the original all-length structure. These
+are three disjoint obligations within this one claim. The detailed sources,
+independent implementations, actual checker receipts and remaining gaps are
+preserved in [the descent packet](descent/README.md).
 
 ## Checked results retained
 

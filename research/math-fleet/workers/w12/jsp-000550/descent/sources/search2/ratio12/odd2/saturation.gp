@@ -1,0 +1,9 @@
+checkRow(q,p,h,w)={
+ dOrig=Mod(1,p)*(9*x^6+192*x^5-600*x^3+192*x+1296);
+ if(poldegree(gcd(dOrig,deriv(dOrig)))>0||subst(hyperellcharpoly(dOrig),x,1)!=h||valuation(h,q)!=1,error("order"));
+ my(c=0);while(issquare(subst(dOrig,x,Mod(c,p))),c++);initEven(Mod(c,p));
+ my(t=[-1,1,-2,2,-1/2],z=[39,33,12,60,285/8]);
+ my(g=concat(vector(5,j,rawMult(knownEven(Mod(t[j],p),Mod(z[j],p)),h/q)),[rawMult(infEven(),h/q)]));
+ my(j=1);while(j<=6&&w[j]==0,j++);if(j>6||w[j]!=1||g[j]==[1,0]||rawMult(g[j],q)!=[1,0],error("basis"));
+ for(i=1,6,if(rawMult(g[j],w[i])!=g[i],error("character")));
+}
