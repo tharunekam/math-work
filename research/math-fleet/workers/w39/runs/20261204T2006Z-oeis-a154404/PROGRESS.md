@@ -167,3 +167,7 @@ Full exact-search job 145443226813: all 15854860 distinct inputs had ≥5 distin
 
 ## Complete five-row Lean source, receipt pending
 The finite base scan and the grouped-lift bridge are combined into the full intended theorem that each registered witness on this odd progression has Catalan index at least 6. The package independently compiles each period, base chunk and lifted certificate and requests 527 axiom reports. The arithmetic certificate is already verified; this formal result is not marked successful until the pinned compiler has accepted it.
+
+
+## Full phase search and deeper target selection
+A separable exact CRT transform ranks all 17160990 residues, correctly recovers the unique old optimal phase, and finds a missed second phase. A larger modulus using three extra primes selects 512 disjoint never-searched progressions containing 173646 integers with 113–128 surviving shifts. The phase-plan search is in `search/global-phase-rank`; the original-target primality check is a separate step.
