@@ -1,0 +1,3 @@
+import W19SpacedPhysicalLoss
+#print axioms W19SpacedPhysicalLoss.playback
+#print axioms W19SpacedPhysicalLoss.nonedges

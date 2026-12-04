@@ -1,0 +1,4 @@
+import W19HomogeneousWordLengths
+#print axioms W19HomogeneousWordLengths.homogeneous
+#print axioms W19HomogeneousWordLengths.ordered
+#print axioms W19HomogeneousWordLengths.height_three

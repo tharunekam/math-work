@@ -288,6 +288,12 @@ W19ReducedRootDichotomy.heightThree gives a strict sequence within any infinite 
 
 W19UnifiedInsideBranch.joint combines all fixed-scale cut exclusions with the original game's splitting front and increasing exact child records on one common physical clock. Each finite bound has its own winning subpayoff. The four-root hosted check 47324020803 passed at c4e3c788c966b26b664bc5c88c2d6de4db55612d. All 130 commands for 126 inputs were verified against the downloaded artifact and the matched archive digest. See verification/HOSTED_OUTSIDE_ALIGNED.json and NEXT_PROOF_OBLIGATIONS.md. The next hosted request checks the newest graph, physical record growth, joint barrier and shared-scene roots. No claim of full-target verification or PR readiness is made.
 
+## Builder loss, equal-level thinning and independent audits
+
+W19SparseBuilderLoss.avoid turns any negative outcome of a labelled game into a single strict thinning on which every spaced terminal history fails its payoff. W19SpacedPhysicalLoss.nonedges lifts this to any two physical script reads with the exact weave and increasing floor. W19HomogeneousWordLengths.height_three embeds the entire height-three order into a triangle-free graph and removes all edges within each equal outer arity. What remains in the Builder branch is one full-order family with correctly spaced physical weaves for all its cross-layer pairs. See finite-model/HEIGHT_THREE_BUILDER_ROUTE.md for the exact quantifiers and the accepted height-two precedent.
+
+The independent joint audit at 862adea9524d49937e02a35bd7af381abf388fac matched 661 sources and audit files to their immutable Git blob IDs. All 332 precompiled helper modules imported together, 1,365 distinct declaration axiom traversals completed, and no forbidden tokens or unapproved axioms appeared within the audited scope. The separate fresh GitHub-hosted run 47324958452 on that same commit rebuilt 136 inputs for four roots, completed 140 commands and passed. The original two-placeholder Target.lean was deliberately outside both helper checks.
+
 ## Runtime pins and publication
 
 Lean 4.33.1, compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`; Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Foreground runtime was `/workspace/scratch/993f2fea07fd/lean-env`; local verifier `/workspace/scratch/32a809a87589/lean-verifier`. Reuse compatible installations rather than duplicating multi-GB caches; rediscover after resets.
