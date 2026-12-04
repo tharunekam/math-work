@@ -1,0 +1,5 @@
+# A401119: computed a(32) = 1
+
+The proper-subfield screen excludes 2,146,435,072 unit exponents. The relative-trace-one census excludes the other 1,048,544 nonstandard unit exponents. Exactly 32 rotations of ordinary inversion remain: one Frobenius orbit. Each of the 16,384 normalized residual classes has an explicit six-input collision; independent full-field replays check all 98,304 powers, with zero missing classes. The positive inverse exponent has a general Lean proof in all even dimensions. This is an exhaustive finite computational upper bound, not a kernel-verified upper bound or a proof for all dimensions.
+
+For reproduction, the pinned inventory classifies GF(2^16), constructs all 16,384 nonstandard normalized slopes, and lists their Frobenius and inversion equivalents. The aggregate JSON links raw rows, per-shard resource measurements and independent replays by Git blob hash. The separate trace-one note derives the lower-memory test and its explicit lifts. No 2^32-element table is used.
