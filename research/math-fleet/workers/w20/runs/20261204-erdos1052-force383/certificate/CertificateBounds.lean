@@ -69,10 +69,12 @@ theorem potentialChecks_sound (D : ℕ) (ds : List ℕ) (C B : ℕ → ℕ)
   constructor
   · intro e he
     have row := all_true_of_mem _ _ h (complete e he)
-    exact of_decide_eq_true (Bool.and_eq_true.mp row).1
+    simp only [Bool.and_eq_true] at row
+    exact of_decide_eq_true row.1
   · intro e he d hd de
     have row := all_true_of_mem _ _ h (complete e he)
-    have entry := all_true_of_mem _ _ (Bool.and_eq_true.mp row).2 (complete d (de.trans he))
+    simp only [Bool.and_eq_true] at row
+    have entry := all_true_of_mem _ _ row.2 (complete d (de.trans he))
     have implication : 1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e :=
       of_decide_eq_true entry
     exact implication ⟨hd, de⟩

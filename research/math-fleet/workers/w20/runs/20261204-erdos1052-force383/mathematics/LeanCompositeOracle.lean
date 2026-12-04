@@ -48,7 +48,7 @@ theorem modPow_eq (fuel a e m : ℕ) (h : e < 2 ^ fuel) :
           simp only [Nat.mul_mod, Nat.mod_mod]
 
 theorem fermat_mod (n a : ℕ) (hp : n.Prime) : a ^ n % n = a % n := by
-  letI : Fact n.Prime := ⟨hp⟩
+  let : Fact n.Prime := ⟨hp⟩
   apply (ZMod.natCast_eq_natCast_iff' (a ^ n) a n).mp
   simpa only [Nat.cast_pow] using (ZMod.pow_card (a : ZMod n))
 
@@ -78,7 +78,9 @@ def fermatComposite (n : ℕ) : Bool :=
   decide (n < 2 ^ 64) && decide (modPow 64 2 n n ≠ 2 % n)
 
 theorem fermatComposite_sound {n : ℕ} (h : fermatComposite n = true) : ¬ n.Prime := by
-  have hh := Bool.and_eq_true.mp h
+  have hh : decide (n < 2 ^ 64) = true ∧
+      decide (modPow 64 2 n n ≠ 2 % n) = true := by
+    simpa only [fermatComposite, Bool.and_eq_true] using h
   have hn : n < 2 ^ 64 := of_decide_eq_true hh.1
   have hne : modPow 64 2 n n ≠ 2 % n := of_decide_eq_true hh.2
   intro hp
@@ -87,7 +89,9 @@ theorem fermatComposite_sound {n : ℕ} (h : fermatComposite n = true) : ¬ n.Pr
 def isComposite (n : ℕ) : Bool := trialComposite n || fermatComposite n
 
 theorem isComposite_sound {n : ℕ} (h : isComposite n = true) : ¬ n.Prime := by
-  rcases Bool.or_eq_true.mp h with h | h
+  have hh : trialComposite n = true ∨ fermatComposite n = true := by
+    simpa only [isComposite, Bool.or_eq_true] using h
+  rcases hh with h | h
   · exact trialComposite_sound h
   · exact fermatComposite_sound h
 

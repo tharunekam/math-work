@@ -64,7 +64,7 @@ def Witness.erase {s : State} (w : Witness s)
     p_prime := w.p_prime
     p_large := w.p_large
     exponent_small := exponent
-    lower_large := by omega
+    lower_large := by change 3 < r + 1; omega
     token_primes := ?_
     support_primes := ?_
     reserved_mem := Finset.mem_erase.mpr ⟨zne, w.reserved_mem⟩
@@ -94,6 +94,7 @@ theorem Witness.euler_lower {s : State} (w : Witness s) :
   have bound := FleetResidualStep.ratio_lower 200 w.p s.exponent (9 * s.budget)
     w.support (cutoff.trans_le w.p_large) (w.exponent_small.trans w.p_large)
     (Nat.mul_pos (by decide) w.budget_positive) w.support_positive w.balance
-  convert bound using 1 <;> ring
+  convert bound using 1
+  ring
 
 end FleetCertificate

@@ -1,0 +1,193 @@
+{
+  "timestamp": "2026-12-04 07:22:04 UTC",
+  "complete": false,
+  "official_checked": false,
+  "sorry_count": 1,
+  "previous_receipt": {
+    "format": "zip-base64",
+    "bytes": 56987,
+    "sha256": "115bd6aa53e731414c1ee64abd7fdecf5f20a82cc51caea01715dabde1a8996c",
+    "chunks": 7,
+    "github_sha": "d263a0d4fc0b3273bc31629ee3b20e38f66d2953"
+  },
+  "summary": "Kernel checked every earlier generic helper, dyadic minimum extraction, core search soundness and 1000 composite evaluations. Corrected branch activity to use only old-state data, bounded candidate enumeration to the actual interval, and drafted full terminal/coarse/branch semantic soundness. Added representative leaf/root kernel benchmarks. Exact target remains incomplete.",
+  "next_probe": {
+    "schema_version": 1,
+    "mode": "research_only",
+    "checker_commit": "f9ea568c5c40573e7a550f4486500563deba3bc2",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
+    "source_input": "probe.lean",
+    "source_sha256": "141016923926ae3f2d1fdfda87d613dcd83ae55885eacf58fd85069aef0a3577",
+    "import_module": "Mathlib",
+    "timeout_seconds": 900,
+    "expected_prerequisite": {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean",
+      "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36"
+    },
+    "purpose": "Repair Boolean API and state transition, compile terminal/coarse/branch semantics, and kernel-benchmark a complete leaf plus root branching; research only.",
+    "exact_target_import_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2",
+    "inspect_target_inventory": false,
+    "helper_sources": [
+      {
+        "file": "finite-exclusions/FiniteExclusions.lean",
+        "bytes": 3581,
+        "sha256": "161d97b014de4ad11238f11fa659fc0298311253e66f4972c7426ee2f05ed49a"
+      },
+      {
+        "file": "finite-exclusions/GapAfter383.lean",
+        "bytes": 3385,
+        "sha256": "69c710e3ab3b2b9ac5ca8b3af871e11409a6f26c3c157325f4ef4e477d9f39e7"
+      },
+      {
+        "file": "finite-exclusions/RefinedForest.lean",
+        "bytes": 6993,
+        "sha256": "3b983a51b81f881ddb06ad87a6fa7f32e8ee9426d56c48639d47a897126673c7"
+      },
+      {
+        "file": "finite-exclusions/ReservedTerminalBudget.lean",
+        "bytes": 5839,
+        "sha256": "c1cae791fbd7f5778e1527e42a95e0938c8bcbb1faff3c5281c4a96daecb2fe4"
+      },
+      {
+        "file": "finite-exclusions/TerminalTokenCount.lean",
+        "bytes": 2672,
+        "sha256": "04ceac0f57e4aee28f2b5d506ade1804f725a35e3876557ce8ad009efd3b3942"
+      },
+      {
+        "file": "finite-exclusions/PureTerminalTail.lean",
+        "bytes": 5258,
+        "sha256": "12e744117dd04d114d54639915d03ff59c783b74ec4d030efc0e6c602f6d8828"
+      },
+      {
+        "file": "finite-exclusions/ResidualStep.lean",
+        "bytes": 3691,
+        "sha256": "281181d34bfd53dbf382548194b0af03a36f41a53558f042a0917800fa36484f"
+      },
+      {
+        "file": "finite-exclusions/DivisorKnapsack.lean",
+        "bytes": 2757,
+        "sha256": "97525c8c1edd23d38464bfce29d98f0b6ba8efdbb136827efe9435627826bcc0"
+      },
+      {
+        "file": "finite-exclusions/OddTerminalCost.lean",
+        "bytes": 3806,
+        "sha256": "5b7e332207a2aaa6a47437f74485aff5aa895ce7883d4b2d80ee71b88e8978f4"
+      },
+      {
+        "file": "finite-exclusions/FixedPointKnapsack.lean",
+        "bytes": 2386,
+        "sha256": "076bacb6aabb4781465cfb6bf76e0a4db9c42cfa036afe23d9e2227dcad6bc64"
+      },
+      {
+        "file": "finite-exclusions/PrimeTokenCount.lean",
+        "bytes": 2443,
+        "sha256": "a23633748d4e28a6bae39ea5e787dd5e9068602f267e2693978f518605bf40bf"
+      },
+      {
+        "file": "finite-exclusions/DivisorEnumeration.lean",
+        "bytes": 2994,
+        "sha256": "6c513fa591f17b3033a71b0ed4031120a59c17f4910cb4a1f2d5b1dd3b5486f8"
+      },
+      {
+        "file": "finite-exclusions/SuccessorCertificates.lean",
+        "bytes": 1418,
+        "sha256": "27be021a23c8f7d1270a045f73d59586a9237ae3e8b9d438ebab88a729afaa6e"
+      },
+      {
+        "file": "finite-exclusions/CoarseCutoff.lean",
+        "bytes": 5425,
+        "sha256": "9ae925d1428ea4000ba9dfb5bb1c902bfaa9b10360e266faae11ac711fec5d4e"
+      },
+      {
+        "file": "finite-exclusions/MinimumTerminal.lean",
+        "bytes": 3979,
+        "sha256": "26ce8e2ec9c0b472242bc5d0d557548bf85b3680e3bab11233c76eac1ca938cd"
+      },
+      {
+        "file": "finite-exclusions/RoundedProduct.lean",
+        "bytes": 3013,
+        "sha256": "58c2774991ad4be51beae860051fa19268e02162b1aed9c97893e48f72a85bcf"
+      },
+      {
+        "file": "certificate/CertificateCore.lean",
+        "bytes": 2617,
+        "sha256": "506619af661a30832036e41d74438ce93beaa27ddb156a235390564ee1065cd9"
+      },
+      {
+        "file": "certificate/CertificateEngine.lean",
+        "bytes": 11574,
+        "sha256": "1a558ac10f2fd73a6c0fa718cf0d644a6cee5ac64fabde93b0c0dc935554e2a9"
+      },
+      {
+        "file": "certificate/CertificateBounds.lean",
+        "bytes": 6491,
+        "sha256": "fecb9112ce0abb255a92be2fd8a8594957b4e69ca7441a28d30933e934718f6e"
+      },
+      {
+        "file": "certificate/StateSemantics.lean",
+        "bytes": 3975,
+        "sha256": "995dc8e7aa573a83bfdd10c1f7fed00172e502fb2ac8b496b82dc32538ca6e27"
+      },
+      {
+        "file": "certificate/TerminalSemantics.lean",
+        "bytes": 6962,
+        "sha256": "2538ce7993c3f18c91126c10596608d7078d5a8cff2cfee51f98db38dd8bec0e"
+      },
+      {
+        "file": "certificate/StepSemantics.lean",
+        "bytes": 7284,
+        "sha256": "522470762232c9224ebaa9b8df4628588f16cad5b17eee5e1aebd7cd3692af4e"
+      },
+      {
+        "file": "mathematics/LeanCompositeOracle.lean",
+        "bytes": 3987,
+        "sha256": "effdd7e2fa2759bc8fbd33f67e95d4f49cebd4447d268fac9ebf149b553b330b"
+      },
+      {
+        "file": "certificate/CertificateBenchSmall.lean",
+        "bytes": 861,
+        "sha256": "b9be1ba504b506e4e5021dcf15a6ccb2475119ba1594c9d937359765cdad0547"
+      }
+    ],
+    "requested_helper_axiom_reports": [
+      "FleetRefinedForest.refined_leaf_product",
+      "FleetRefinedForest.weighted_erase_cap",
+      "FleetReservedTerminalBudget.reserved_terminal_budget",
+      "FleetTerminalTokenCount.card_le_odd_token_budget",
+      "FleetPureTerminalTail.pure_charge_tail",
+      "FleetResidualStep.erase_balance",
+      "FleetResidualStep.erase_regular",
+      "FleetResidualStep.ratio_lower",
+      "FleetDivisorKnapsack.prod_le_of_divisor_certificate",
+      "FleetOddTerminalCost.odd_cost_product_dvd",
+      "FleetFixedPointKnapsack.certificate_scaling",
+      "FleetPrimeTokenCount.card_le_prime_token_count",
+      "FleetDivisorEnumeration.dvd_mem_subproducts",
+      "FleetDivisorEnumeration.exists_two_pow_mul_odd",
+      "FleetDivisorEnumeration.odd_component_dvd",
+      "FleetDivisorEnumeration.exponent_lt_of_bound",
+      "FleetSuccessorCertificates.parent_lower",
+      "FleetCoarseCutoff.terminal_product_bound",
+      "FleetMinimumTerminal.minimum_dyadic_extraction",
+      "FleetCertificate.close_sound",
+      "FleetCertificate.rawChoices_complete",
+      "FleetCertificate.dyadicFloor_le",
+      "FleetCertificate.choice_valid_facts",
+      "FleetCertificate.potentialChecks_sound",
+      "FleetCertificate.smallPureCheck_sound",
+      "FleetCertificate.Witness.erase",
+      "FleetCertificate.Witness.euler_lower",
+      "W20CompositeOracle.modPow_eq",
+      "W20CompositeOracle.isComposite_sound",
+      "FleetFiniteExclusions.small_member_candidates",
+      "FleetGapAfter383.gap_after_383",
+      "FleetRoundedProduct.rounded_product_bound",
+      "FleetCertificate.Witness.terminal_odd_budget",
+      "FleetCertificate.Witness.need_lt_coarse_terminals",
+      "FleetCertificate.Witness.minimum_le_cutoff",
+      "FleetCertificate.Witness.choice_abundance",
+      "FleetCertificate.children_sound"
+    ]
+  }
+}

@@ -3,6 +3,182 @@ import Mathlib
 
 open scoped BigOperators
 
+namespace FleetFiniteExclusions
+
+def forbiddenFactors : Finset ℕ :=
+  {5, 7, 11, 13, 17, 19, 23, 29, 41, 43, 53, 59, 67, 71, 83, 139, 157, 199}
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem forbiddenFactors_spec :
+    ∀ q ∈ forbiddenFactors,
+      Nat.Prime q ∧ q ≤ 199 ∧ q ≠ 127 ∧ ¬ q ∣ 2 ∧ ¬ q ∣ 1062153 := by
+  decide
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem bounded_candidate_table :
+    ∀ r : Fin 414, Nat.Prime r.val → 199 ≤ r.val →
+      r.val = 281 ∨ r.val = 383 ∨ ∃ q ∈ forbiddenFactors, q ∣ r.val + 1 := by
+  decide
+
+theorem prime_dvd_product_iff (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ) :
+    q ∣ ∏ r ∈ R, r ↔ ∃ r ∈ R, q ∣ r := by
+  classical
+  induction R using Finset.induction_on with
+  | empty => simp [hq.not_dvd_one]
+  | @insert a R ha ih =>
+    rw [Finset.prod_insert ha, hq.dvd_mul, ih]
+    simp only [Finset.mem_insert]
+    constructor
+    · rintro (h | ⟨r, hr, h⟩)
+      · exact ⟨a, Or.inl rfl, h⟩
+      · exact ⟨r, Or.inr hr, h⟩
+    · rintro ⟨r, hr, h⟩
+      rcases hr with rfl | hr
+      · exact Or.inl h
+      · exact Or.inr ⟨r, hr, h⟩
+
+theorem prime_dvd_product_mem (q : ℕ) (hq : Nat.Prime q) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r) (hdiv : q ∣ ∏ r ∈ R, r) : q ∈ R := by
+  obtain ⟨r, hr, hqr⟩ := (prime_dvd_product_iff q hq R).mp hdiv
+  have hqeq : q = r := (Nat.prime_dvd_prime_iff_eq hq (hR r hr)).mp hqr
+  simpa [hqeq] using hr
+
+theorem prime_factor_succ_mem (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    {r q : ℕ} (hr : r ∈ R) (hq : Nat.Prime q)
+    (hq2 : ¬ q ∣ 2) (hqC : ¬ q ∣ 1062153) (hqr : q ∣ r + 1) : q ∈ R := by
+  have hdprod : q ∣ ∏ s ∈ R, (s + 1) :=
+    hqr.trans (Finset.dvd_prod_of_mem (fun s : ℕ => s + 1) hr)
+  have hdleft : q ∣ (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) :=
+    dvd_mul_of_dvd_right hdprod _
+  rw [heq] at hdleft
+  rcases hq.dvd_mul.mp hdleft with hdc | hdR
+  · rcases hq.dvd_mul.mp hdc with hd2 | hdC
+    · exact (hq2 (hq.dvd_of_dvd_pow hd2)).elim
+    · exact (hqC hdC).elim
+  · exact prime_dvd_product_mem q hq R hR hdR
+
+theorem no_199 (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (hlow : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r)) : 199 ∉ R := by
+  intro h199
+  have h5 : 5 ∈ R := prime_factor_succ_mem p R hR heq h199
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have := hlow 5 h5 (by norm_num)
+  omega
+
+theorem small_member_candidates (p : ℕ) (R : Finset ℕ)
+    (hR : ∀ r ∈ R, Nat.Prime r)
+    (hlow : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (heq : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    {r : ℕ} (hr : r ∈ R) (hr127 : r ≠ 127) (hr414 : r < 414) :
+    r = 281 ∨ r = 383 := by
+  have ht := bounded_candidate_table ⟨r, hr414⟩ (hR r hr) (hlow r hr hr127)
+  rcases ht with h281 | h383 | ⟨q, hq, hqr⟩
+  · exact Or.inl h281
+  · exact Or.inr h383
+  · obtain ⟨hqp, hqle, hq127, hq2, hqC⟩ := forbiddenFactors_spec q hq
+    have hqm := prime_factor_succ_mem p R hR heq hr hqp hq2 hqC hqr
+    have hqge := hlow q hqm hq127
+    have hqeq : q = 199 := by omega
+    subst q
+    exact (no_199 p R hR hlow heq hqm).elim
+
+end FleetFiniteExclusions
+
+
+open scoped BigOperators
+
+namespace FleetGapAfter383
+
+theorem prod_id_le_prod_succ (S : Finset ℕ) :
+    (∏ s ∈ S, s) ≤ ∏ s ∈ S, (s + 1) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert a S ha ih =>
+    simp only [Finset.prod_insert ha]
+    exact Nat.mul_le_mul (Nat.le_succ a) ih
+
+theorem scalar_gap (P A B r : ℕ) (hP : 0 < P) (hB : 0 < B) (hBA : B ≤ A)
+    (heq : (1048576 * P + 1) * (49152 * (r + 1) * A) =
+      P * (51664184073 * r * B)) : 414 ≤ r := by
+  have hN : 0 < P * B := Nat.mul_pos hP hB
+  have hbound : P * B * (51539607552 * (r + 1)) ≤
+      P * B * (51664184073 * r) := by
+    calc
+      P * B * (51539607552 * (r + 1)) =
+          (1048576 * P) * (49152 * (r + 1) * B) := by ring
+      _ ≤ (1048576 * P) * (49152 * (r + 1) * A) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hBA)
+      _ ≤ (1048576 * P + 1) * (49152 * (r + 1) * A) :=
+        Nat.mul_le_mul_right _ (Nat.le_succ _)
+      _ = P * B * (51664184073 * r) := by rw [heq]; ring
+  by_contra hbad
+  have hr : r ≤ 413 := by omega
+  have hcoeff : 51664184073 * r < 51539607552 * (r + 1) := by omega
+  have hstrict := Nat.mul_lt_mul_of_pos_left hcoeff hN
+  omega
+
+theorem gap_after_383 (p : ℕ) (R : Finset ℕ) (hp : 20 ≤ p)
+    (hR : ∀ r ∈ R, 0 < r) (h127 : 127 ∈ R) (h383 : 383 ∈ R)
+    (heq : (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ s ∈ R, s)) :
+    ∀ r ∈ R, r ≠ 127 → r ≠ 383 → 414 ≤ r := by
+  classical
+  intro r hr hr127 hr383
+  let T : Finset ℕ := ((R.erase 127).erase 383).erase r
+  let A : ℕ := ∏ s ∈ T, (s + 1)
+  let B : ℕ := ∏ s ∈ T, s
+  let P : ℕ := 2 ^ (p - 20)
+  have h383e : 383 ∈ R.erase 127 := by simp [h383]
+  have hre : r ∈ (R.erase 127).erase 383 := by simp [hr, hr127, hr383]
+  have hT : T ⊆ R := by
+    intro s hs
+    exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hs))
+  have hB : 0 < B := by
+    dsimp [B]
+    exact Finset.prod_pos (fun s hs => hR s (hT hs))
+  have hP : 0 < P := by dsimp [P]; positivity
+  have hBA : B ≤ A := prod_id_le_prod_succ T
+  have hL : (∏ s ∈ R, (s + 1)) = 49152 * (r + 1) * A := by
+    rw [← Finset.mul_prod_erase R (fun s : ℕ => s + 1) h127,
+      ← Finset.mul_prod_erase (R.erase 127) (fun s : ℕ => s + 1) h383e,
+      ← Finset.mul_prod_erase ((R.erase 127).erase 383) (fun s : ℕ => s + 1) hre]
+    dsimp [A, T]
+    ring
+  have hN : (∏ s ∈ R, s) = 48641 * r * B := by
+    rw [← Finset.mul_prod_erase R (fun s : ℕ => s) h127,
+      ← Finset.mul_prod_erase (R.erase 127) (fun s : ℕ => s) h383e,
+      ← Finset.mul_prod_erase ((R.erase 127).erase 383) (fun s : ℕ => s) hre]
+    dsimp [B, T]
+    ring
+  have hpow : 2 ^ p = 1048576 * P := by
+    calc
+      2 ^ p = 2 ^ ((p - 20) + 20) := by congr 1; omega
+      _ = 2 ^ (p - 20) * 2 ^ 20 := pow_add _ _ _
+      _ = 1048576 * P := by dsimp [P]; ring
+  have hscalar : (1048576 * P + 1) * (49152 * (r + 1) * A) =
+      P * (51664184073 * r * B) := by
+    calc
+      (1048576 * P + 1) * (49152 * (r + 1) * A) =
+          (2 ^ p + 1) * (∏ s ∈ R, (s + 1)) := by rw [hpow, hL]
+      _ = 2 ^ (p - 20) * 1062153 * (∏ s ∈ R, s) := heq
+      _ = P * (51664184073 * r * B) := by rw [hN]; dsimp [P]; ring
+  exact scalar_gap P A B r hP hB hBA hscalar
+
+end FleetGapAfter383
+
+
+open scoped BigOperators
+
 namespace FleetRefinedForest
 
 /-- Removing a distinguished terminal costs at most C, including when the
@@ -1150,6 +1326,73 @@ theorem minimum_dyadic_extraction (p v D : ℕ) (R : Finset ℕ) (r z : ℕ)
 end FleetMinimumTerminal
 
 
+open scoped BigOperators
+
+namespace FleetRoundedProduct
+
+theorem scaled_list_prod_nonneg (S : ℕ) (C : ℕ → ℕ) (xs : List ℕ) :
+    0 ≤ (xs.map (fun x => (C x : ℚ) / S)).prod := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.prod_cons]
+    exact mul_nonneg (by positivity) ih
+
+theorem rounding_step (S : ℕ) (up : ℕ → ℕ) (positive : 0 < S)
+    (cover : ∀ n : ℕ, n ≤ up n * S) (b c : ℕ) :
+    ((b : ℚ) / S) * ((c : ℚ) / S) ≤ (up (b * c) : ℚ) / S := by
+  have hs : (0 : ℚ) < S := by exact_mod_cast positive
+  have hs0 : (S : ℚ) ≠ 0 := ne_of_gt hs
+  have rounded : (b : ℚ) * c ≤ (up (b * c) : ℚ) * S := by exact_mod_cast cover (b * c)
+  calc
+    ((b : ℚ) / S) * ((c : ℚ) / S) = ((b : ℚ) * c) / ((S : ℚ) * S) := by ring
+    _ ≤ ((up (b * c) : ℚ) * S) / ((S : ℚ) * S) :=
+      div_le_div_of_nonneg_right rounded (by positivity)
+    _ = (up (b * c) : ℚ) / S := by field_simp
+
+/-- A fold which rounds every multiplication upward dominates the exact rational
+    product, with an arbitrary initial accumulator. -/
+theorem rounded_fold_ratio_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
+    (cover : ∀ n : ℕ, n ≤ up n * S) :
+    ∀ (xs : List ℕ) (b : ℕ),
+      ((b : ℚ) / S) * (xs.map (fun x => (C x : ℚ) / S)).prod ≤
+        (xs.foldl (fun v x => up (v * C x)) b : ℚ) / S := by
+  intro xs
+  induction xs with
+  | nil => intro b; simp
+  | cons x xs ih =>
+    intro b
+    simp only [List.map_cons, List.prod_cons, List.foldl_cons]
+    calc
+      ((b : ℚ) / S) * (((C x : ℚ) / S) *
+          (xs.map (fun y => (C y : ℚ) / S)).prod) =
+        (((b : ℚ) / S) * ((C x : ℚ) / S)) *
+          (xs.map (fun y => (C y : ℚ) / S)).prod := by ring
+      _ ≤ ((up (b * C x) : ℚ) / S) *
+          (xs.map (fun y => (C y : ℚ) / S)).prod :=
+        mul_le_mul_of_nonneg_right (rounding_step S up positive cover b (C x))
+          (scaled_list_prod_nonneg S C xs)
+      _ ≤ (xs.foldl (fun v y => up (v * C y)) (up (b * C x)) : ℚ) / S :=
+        ih (up (b * C x))
+
+theorem rounded_product_bound (S : ℕ) (up C : ℕ → ℕ) (positive : 0 < S)
+    (cover : ∀ n : ℕ, n ≤ up n * S) (xs : List ℕ) :
+    (xs.map (fun x => (C x : ℚ) / S)).prod ≤
+      (xs.foldl (fun v x => up (v * C x)) S : ℚ) / S := by
+  have hs : (S : ℚ) ≠ 0 := by exact_mod_cast positive.ne'
+  simpa [hs] using rounded_fold_ratio_bound S up C positive cover xs S
+
+/-- Extra listed candidates can safely be charged whenever their factors are at
+    least one. This finite-set step is independent of the list fold encoding. -/
+theorem subset_product_le (A B : Finset ℕ) (S : ℕ) (C : ℕ → ℕ)
+    (sub : A ⊆ B) (one : ∀ x ∈ B, (1 : ℚ) ≤ (C x : ℚ) / S) :
+    (∏ x ∈ A, (C x : ℚ) / S) ≤ ∏ x ∈ B, (C x : ℚ) / S := by
+  exact Finset.prod_le_prod_of_subset_of_one_le sub
+    (fun _ _ => by positivity) (fun x hx _ => one x hx)
+
+end FleetRoundedProduct
+
+
 namespace FleetCertificate
 
 /-- Numeric state carried by the finite certificate.  The semantic predicate
@@ -1323,7 +1566,8 @@ theorem parentIndex_excludes (composite : ℕ → Bool)
   have excluded := scan_excludes_below
     (fun j => decide (2 * j * r - 1 < scanLimit) && composite (2 * j * r - 1))
     40 1 k positive before
-  exact sound _ (Bool.and_eq_true.mp excluded).2
+  simp only [Bool.and_eq_true] at excluded
+  exact sound _ excluded.2
 
 /-- All subproducts of the prime-token list. Repetitions are removed only
     after enumeration; no factorization of the potentially huge budget occurs. -/
@@ -1374,24 +1618,52 @@ def cutoff (s : State) : ℕ :=
   ((2 * s.tokens.length + 4) * s.needDen) / (s.needNum - s.needDen) +
     2 * s.tokens.length + 4
 
+/-- Enumerate only dyadic candidates in the numerical interval. In particular
+    a divisor already larger than the cutoff stops immediately. -/
+def choiceRange (d N U : ℕ) : ℕ → ℕ → List Choice
+  | 0, _ => []
+  | fuel + 1, a =>
+      if d * 2 ^ a - 1 ≤ U then
+        let rest := choiceRange d N U fuel (a + 1)
+        if N ≤ d * 2 ^ a - 1 then ⟨d, a⟩ :: rest else rest
+      else []
+
+theorem choiceRange_complete (d N U fuel start a : ℕ)
+    (starts : start ≤ a) (ends : a < start + fuel)
+    (lower : N ≤ d * 2 ^ a - 1) (upper : d * 2 ^ a - 1 ≤ U) :
+    (⟨d, a⟩ : Choice) ∈ choiceRange d N U fuel start := by
+  induction fuel generalizing start with
+  | zero => omega
+  | succ fuel ih =>
+    have powers := Nat.pow_le_pow_right (by decide : 0 < 2) starts
+    have smaller := Nat.sub_le_sub_right (Nat.mul_le_mul_left d powers) 1
+    have in_upper : d * 2 ^ start - 1 ≤ U := smaller.trans upper
+    by_cases same : a = start
+    · subst a
+      simp [choiceRange, in_upper, lower]
+    · have tail : (⟨d, a⟩ : Choice) ∈ choiceRange d N U fuel (start + 1) :=
+        ih (start + 1) (by omega) (by omega)
+      by_cases in_lower : N ≤ d * 2 ^ start - 1
+      · simp [choiceRange, in_upper, in_lower, tail]
+      · simpa [choiceRange, in_upper, in_lower] using tail
+
 def rawChoices (s : State) : List Choice :=
   (divisorList s.tokens).eraseDups.flatMap (fun d =>
-    (List.range exponentLimit).map (fun a => ⟨d, a + 1⟩))
+    choiceRange d s.lower (cutoff s) exponentLimit 1)
 
 theorem rawChoices_complete (s : State) (d a : ℕ)
-    (hd : d ∈ divisorList s.tokens) (ha : 0 < a) (hb : a ≤ exponentLimit) :
+    (hd : d ∈ divisorList s.tokens) (ha : 0 < a) (hb : a ≤ exponentLimit)
+    (lower : s.lower ≤ d * 2 ^ a - 1) (upper : d * 2 ^ a - 1 ≤ cutoff s) :
     (⟨d, a⟩ : Choice) ∈ rawChoices s := by
   apply List.mem_flatMap.mpr
   refine ⟨d, ?_, ?_⟩
   · simpa using hd
-  · apply List.mem_map.mpr
-    refine ⟨a - 1, List.mem_range.mpr (by omega), ?_⟩
-    have eq : a - 1 + 1 = a := by omega
-    simp [eq]
+  · exact choiceRange_complete d s.lower (cutoff s) exponentLimit 1 a
+      (by omega) (by omega) lower upper
 
 def choiceActive (composite : ℕ → Bool) (s : State) (c : Choice) : Bool :=
   decide (s.lower ≤ c.value ∧ c.value ≤ cutoff s ∧ composite c.value = false ∧
-    2 ^ (c.child s).exponent < 9 * (c.child s).budget)
+    2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value)
 
 def choiceValid (s : State) (c : Choice) : Bool :=
   decide (0 < c.oddPart ∧ 0 < c.dyadicExponent ∧
@@ -1426,13 +1698,16 @@ theorem children_list (composite : ℕ → Bool) (s : State) (cs : List State)
 
 theorem children_gate (composite : ℕ → Bool) (s : State) (cs : List State)
     (h : children composite s = some cs) : stepGate s = true := by
-  exact (Bool.and_eq_true.mp (children_checks composite s cs h)).1
+  have checked := children_checks composite s cs h
+  simp only [branchChecks, Bool.and_eq_true] at checked
+  exact checked.1
 
 theorem choice_valid_of_children (composite : ℕ → Bool) (s : State) (cs : List State)
     (h : children composite s = some cs) (c : Choice) (hc : c ∈ rawChoices s)
     (active : choiceActive composite s c = true) : choiceValid s c = true := by
-  have all := (Bool.and_eq_true.mp (children_checks composite s cs h)).2
-  have row := all_true_of_mem _ _ all hc
+  have checked := children_checks composite s cs h
+  simp only [branchChecks, Bool.and_eq_true] at checked
+  have row := all_true_of_mem _ _ checked.2 hc
   simpa [active] using row
 
 theorem choice_child_mem (composite : ℕ → Bool) (s : State) (cs : List State)
@@ -1447,7 +1722,8 @@ theorem choice_valid_facts (s : State) (c : Choice) (h : choiceValid s c = true)
     c.oddPart * (c.rest s).prod = s.budget ∧
     s.exponent + c.dyadicExponent ≤ huge ∧
     (∀ q ∈ c.rest s, q ∈ s.tokens) := by
-  have parts := Bool.and_eq_true.mp h
+  have parts := h
+  simp only [choiceValid, Bool.and_eq_true] at parts
   have numeric : 0 < c.oddPart ∧ 0 < c.dyadicExponent ∧
       c.oddPart * (c.rest s).prod = s.budget ∧
       s.exponent + c.dyadicExponent ≤ huge := of_decide_eq_true parts.1
@@ -1527,10 +1803,12 @@ theorem potentialChecks_sound (D : ℕ) (ds : List ℕ) (C B : ℕ → ℕ)
   constructor
   · intro e he
     have row := all_true_of_mem _ _ h (complete e he)
-    exact of_decide_eq_true (Bool.and_eq_true.mp row).1
+    simp only [Bool.and_eq_true] at row
+    exact of_decide_eq_true row.1
   · intro e he d hd de
     have row := all_true_of_mem _ _ h (complete e he)
-    have entry := all_true_of_mem _ _ (Bool.and_eq_true.mp row).2 (complete d (de.trans he))
+    simp only [Bool.and_eq_true] at row
+    have entry := all_true_of_mem _ _ row.2 (complete d (de.trans he))
     have implication : 1 < d ∧ d ∣ e → C d * B (e / d) ≤ scale * B e :=
       of_decide_eq_true entry
     exact implication ⟨hd, de⟩
@@ -1673,7 +1951,7 @@ def Witness.erase {s : State} (w : Witness s)
     p_prime := w.p_prime
     p_large := w.p_large
     exponent_small := exponent
-    lower_large := by omega
+    lower_large := by change 3 < r + 1; omega
     token_primes := ?_
     support_primes := ?_
     reserved_mem := Finset.mem_erase.mpr ⟨zne, w.reserved_mem⟩
@@ -1703,7 +1981,317 @@ theorem Witness.euler_lower {s : State} (w : Witness s) :
   have bound := FleetResidualStep.ratio_lower 200 w.p s.exponent (9 * s.budget)
     w.support (cutoff.trans_le w.p_large) (w.exponent_small.trans w.p_large)
     (Nat.mul_pos (by decide) w.budget_positive) w.support_positive w.balance
-  convert bound using 1 <;> ring
+  convert bound using 1
+  ring
+
+end FleetCertificate
+
+
+/- Assemble after StateSemantics and all generic terminal/forest lemmas. -/
+open scoped BigOperators Classical
+
+namespace FleetCertificate
+
+noncomputable def terminalSet (R : Finset ℕ) : Finset ℕ :=
+  R.filter (fun r => ∀ q ∈ R, ¬ q ∣ r + 1)
+
+theorem terminalSet_subset (R : Finset ℕ) : terminalSet R ⊆ R :=
+  Finset.filter_subset _ _
+
+theorem terminalSet_terminal (R : Finset ℕ) :
+    ∀ r ∈ terminalSet R, ∀ q ∈ R, ¬ q ∣ r + 1 := by
+  intro r hr
+  exact (Finset.mem_filter.mp hr).2
+
+theorem terminalSet_child (R : Finset ℕ) :
+    ∀ i ∈ R \ terminalSet R, ∃ r ∈ R, r ∣ i + 1 := by
+  intro i hi
+  obtain ⟨member, absent⟩ := Finset.mem_sdiff.mp hi
+  by_contra no
+  push_neg at no
+  exact absent (Finset.mem_filter.mpr ⟨member, no⟩)
+
+noncomputable def Witness.terminals {s : State} (w : Witness s) : Finset ℕ :=
+  (terminalSet w.support).erase w.reserved
+
+theorem Witness.terminals_subset {s : State} (w : Witness s) :
+    w.terminals ⊆ w.support := by
+  intro r hr
+  exact terminalSet_subset w.support (Finset.mem_of_mem_erase hr)
+
+theorem Witness.primes_three {s : State} (w : Witness s) :
+    ∀ r ∈ w.support, r.Prime ∧ 3 < r := by
+  intro r hr
+  exact ⟨(w.support_primes r hr).1,
+    lt_of_lt_of_le w.lower_large (w.support_primes r hr).2⟩
+
+theorem Witness.terminal_budget {s : State} (w : Witness s) :
+    (∏ r ∈ w.terminals, (r + 1)) ∣ 2 ^ (w.p - s.exponent) * s.budget := by
+  have spent := FleetReservedTerminalBudget.reserved_terminal_budget
+    w.support w.terminals w.terminals_subset w.p s.exponent (9 * s.budget)
+    w.reserved w.reserved_mem (by simp [Witness.terminals])
+    w.seed_three w.reserve_three w.primes_three
+    (fun r hr => terminalSet_terminal w.support r (Finset.mem_of_mem_erase hr)) w.balance
+  exact FleetTerminalTokenCount.cancel_reserved_nine w.terminals (w.p - s.exponent)
+    s.budget spent
+
+theorem Witness.terminal_odd_budget {s : State} (w : Witness s) :
+    (∏ r ∈ w.terminals, FleetOddTerminalCost.oddCost r) ∣ s.budget :=
+  FleetOddTerminalCost.odd_cost_product_dvd w.terminals (w.p - s.exponent)
+    s.budget w.terminal_budget
+
+theorem Witness.nonpure_card {s : State} (w : Witness s) :
+    (w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)).card ≤
+      s.tokens.length := by
+  let Q := w.terminals.filter (fun r => ¬ ∃ a : ℕ, r + 1 = 2 ^ a)
+  have sub : Q ⊆ w.terminals := Finset.filter_subset _ _
+  have budget : (∏ r ∈ Q, FleetOddTerminalCost.oddCost r) ∣ s.tokens.prod :=
+    (Finset.prod_dvd_prod_of_subset Q w.terminals FleetOddTerminalCost.oddCost sub).trans
+      w.terminal_odd_budget
+  exact FleetPrimeTokenCount.card_le_prime_token_count Q FleetOddTerminalCost.oddCost
+    s.tokens w.token_primes
+    (fun r hr => FleetOddTerminalCost.oddCost_gt_one r (Finset.mem_filter.mp hr).2) budget
+
+def seedCap : ℚ := ((huge : ℚ) + 1) / ((huge : ℚ) - 1)
+def State.need (s : State) : ℚ := (s.needNum : ℚ) / s.needDen
+
+theorem huge_large : 3 < huge := by norm_num [huge]
+theorem scale_positive : 0 < scale := by norm_num [scale]
+
+theorem seedCap_positive : 0 < seedCap := by
+  have hb : (3 : ℚ) < huge := by exact_mod_cast huge_large
+  dsimp [seedCap]
+  apply div_pos <;> linarith
+
+theorem seedCap_one_le : 1 ≤ seedCap := by
+  exact FleetReservedTerminalBudget.charge_one_le (by have := huge_large; omega)
+
+theorem State.need_seedCap (s : State) :
+    s.need * seedCap =
+      ((2 : ℚ) ^ 200 / (2 ^ 200 + 1)) * ((9 * s.budget : ℕ) : ℚ) /
+        (2 : ℚ) ^ s.exponent := by
+  have hb : (1 : ℚ) < huge := by exact_mod_cast (show 1 < huge by have := huge_large; omega)
+  have hn : 1 ≤ huge := by have := huge_large; omega
+  have h1 : (huge : ℚ) - 1 ≠ 0 := by linarith
+  have h2 : (huge : ℚ) + 1 ≠ 0 := by linarith
+  have hpow : (2 : ℚ) ^ s.exponent ≠ 0 := by positivity
+  simp only [State.need, State.needNum, State.needDen, seedCap, Nat.cast_mul,
+    Nat.cast_pow, Nat.cast_add, Nat.cast_sub hn, Nat.cast_one, Nat.cast_ofNat]
+  have hbpow : (huge : ℚ) = (2 : ℚ) ^ 200 := by norm_num [huge]
+  rw [← hbpow]
+  field_simp
+  <;> ring
+
+theorem Witness.coarse_forest {s : State} (w : Witness s) :
+    (∏ r ∈ w.support, (((r : ℚ) + 1) / r)) ≤
+      ∏ r ∈ terminalSet w.support, FleetReservedTerminalBudget.charge r := by
+  let g : ℕ → ℕ := fun r => 2 * r - 1
+  have large : ∀ r ∈ w.support, 1 < r := by
+    intro r hr
+    have := (w.primes_three r hr).2
+    omega
+  have growth : ∀ r ∈ w.support, 2 * r ≤ g r + 1 := by
+    intro r hr
+    have := large r hr
+    dsimp [g]
+    omega
+  have first : ∀ r ∈ w.support, ∀ i ∈ w.support, r ∣ i + 1 → g r ≤ i := by
+    intro r hr i hi edge
+    have bound := FleetMinimumTerminal.prime_successor_growth
+      (w.primes_three r hr).1 (w.primes_three i hi).1
+      (w.primes_three r hr).2 (w.primes_three i hi).2 edge
+    dsimp [g]
+    omega
+  have forest := FleetRefinedForest.refined_leaf_product w.support
+    (terminalSet w.support) (terminalSet_subset w.support) large
+    (terminalSet_child w.support) w.unique_parent g growth first
+  apply forest.trans
+  apply Finset.prod_le_prod
+  · intro r hr
+    have hrR := terminalSet_subset w.support hr
+    have rr : (1 : ℚ) < r := by exact_mod_cast large r hrR
+    have gg : (1 : ℚ) < g r := by
+      have h : 2 * (r : ℚ) ≤ (g r : ℚ) + 1 := by exact_mod_cast growth r hrR
+      linarith
+    apply mul_nonneg
+    · positivity
+    · exact div_nonneg (by linarith) (by linarith)
+  · intro r hr
+    have hrR := terminalSet_subset w.support hr
+    exact FleetRefinedForest.refined_charge_le r (g r) (large r hrR) (growth r hrR)
+
+theorem Witness.need_lt_coarse_terminals {s : State} (w : Witness s) :
+    s.need < ∏ r ∈ w.terminals, FleetReservedTerminalBudget.charge r := by
+  have zlarge : 1 < w.reserved := by
+    have := huge_large
+    have := w.reserved_large
+    omega
+  have ez := FleetReservedTerminalBudget.terminal_charge_erase_le
+    (terminalSet w.support) w.reserved
+    (fun r hr => by
+      have := (w.primes_three r (terminalSet_subset w.support hr)).2
+      omega) zlarge
+  have zcap : FleetReservedTerminalBudget.charge w.reserved ≤ seedCap :=
+    FleetReservedTerminalBudget.charge_antitone
+      (by have := huge_large; omega) w.reserved_large
+  have prodnonneg : 0 ≤ ∏ r ∈ w.terminals, FleetReservedTerminalBudget.charge r := by
+    apply Finset.prod_nonneg
+    intro r hr
+    apply FleetReservedTerminalBudget.charge_nonneg
+    have := (w.primes_three r (w.terminals_subset hr)).2
+    omega
+  have bounded : (∏ r ∈ w.support, (((r : ℚ) + 1) / r)) ≤
+      seedCap * (∏ r ∈ w.terminals, FleetReservedTerminalBudget.charge r) :=
+    w.coarse_forest.trans (ez.trans (mul_le_mul_of_nonneg_right zcap prodnonneg))
+  have lower := w.euler_lower.trans_le bounded
+  rw [← s.need_seedCap, mul_comm s.need seedCap] at lower
+  exact (mul_lt_mul_left seedCap_positive).mp lower
+
+end FleetCertificate
+
+
+/- Assemble after TerminalSemantics and CertificateEngine. -/
+open scoped BigOperators Classical
+
+namespace FleetCertificate
+
+theorem State.needDen_positive (s : State) : 0 < s.needDen := by
+  dsimp [State.needDen]
+  positivity
+
+/-- The floor in the finite search cutoff is used only through exact integer
+    division. Every larger minimum has a coarse product bound below need. -/
+theorem State.beyond_cutoff (s : State) (r : ℕ)
+    (need : s.needDen < s.needNum) (large : cutoff s < r) :
+    2 * s.tokens.length + 3 < r ∧
+    ((r : ℚ) + 1) / ((r : ℚ) - (2 * (s.tokens.length : ℚ) + 3)) ≤ s.need := by
+  let T := 2 * s.tokens.length + 4
+  let d := s.needNum - s.needDen
+  let q := T * s.needDen / d
+  have dpos : 0 < d := by dsimp [d]; omega
+  have div := Nat.mod_add_div (T * s.needDen) d
+  have rem := Nat.mod_lt (T * s.needDen) dpos
+  have floor : T * s.needDen < (q + 1) * d := by
+    dsimp [q]
+    nlinarith
+  have rbound : q + T < r := by
+    dsimp [cutoff] at large
+    dsimp [q, T, d]
+    omega
+  have rt : 2 * s.tokens.length + 3 < r := by dsimp [T] at rbound; omega
+  refine ⟨rt, ?_⟩
+  have rtq : 2 * (s.tokens.length : ℚ) + 3 < r := by exact_mod_cast rt
+  have denq : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
+  have ndq : (d : ℚ) = (s.needNum : ℚ) - s.needDen :=
+    Nat.cast_sub (Nat.le_of_lt need)
+  have floorq : (T : ℚ) * s.needDen < ((q : ℚ) + 1) * d := by exact_mod_cast floor
+  have rboundq : (q : ℚ) + T < r := by exact_mod_cast rbound
+  have Tq : (T : ℚ) = 2 * (s.tokens.length : ℚ) + 4 := by dsimp [T]; push_cast; ring
+  have dpq : (0 : ℚ) < d := by exact_mod_cast dpos
+  dsimp [State.need]
+  apply (div_le_div_iff₀ (by linarith :
+    (0 : ℚ) < (r : ℚ) - (2 * (s.tokens.length : ℚ) + 3)) denq).mpr
+  nlinarith
+
+theorem Witness.minimum_le_cutoff {s : State} (w : Witness s) (r : ℕ)
+    (minimum : ∀ q ∈ w.support, r ≤ q)
+    (need : s.needDen < s.needNum) : r ≤ cutoff s := by
+  by_contra! large
+  have beyond := s.beyond_cutoff r need large
+  have terminal := FleetCoarseCutoff.terminal_product_bound w.terminals r s.tokens.length
+    beyond.1 (fun q hq => minimum q (w.terminals_subset hq)) w.nonpure_card
+  have lower := w.need_lt_coarse_terminals
+  exact (not_lt_of_ge (terminal.trans beyond.2)) lower
+
+/-- The abundance test for an actual selected prime uses only the old state,
+    before any proposed residual token list has been validated. -/
+theorem Witness.choice_abundance {s : State} (w : Witness s) (r a d : ℕ)
+    (member : r ∈ w.support) (dpos : 0 < d) (form : r + 1 = 2 ^ a * d) :
+    2 ^ (s.exponent + a) * d < 9 * s.budget * r := by
+  let A := ∏ q ∈ w.support.erase r, (q + 1)
+  let B := ∏ q ∈ w.support.erase r, q
+  let P := 2 ^ (w.p - s.exponent)
+  have Bpos : 0 < B := Finset.prod_pos
+    (fun q hq => w.support_positive q (Finset.mem_of_mem_erase hq))
+  have BA : B ≤ A := FleetGapAfter383.prod_id_le_prod_succ (w.support.erase r)
+  have Ppos : 0 < P := by dsimp [P]; positivity
+  have two : 2 ^ w.p = P * 2 ^ s.exponent := by
+    dsimp [P]
+    rw [← pow_add, Nat.sub_add_cancel (w.exponent_small.trans w.p_large)]
+  have balance : (P * 2 ^ s.exponent + 1) * (2 ^ a * d * A) =
+      P * (9 * s.budget) * (r * B) := by
+    have h := w.balance
+    rw [← Finset.mul_prod_erase w.support (fun q : ℕ => q + 1) member,
+      ← Finset.mul_prod_erase w.support (fun q : ℕ => q) member, form, two] at h
+    exact h
+  have positive : 0 < 2 ^ a * d * B := by positivity
+  have prod : (P * B) * (2 ^ (s.exponent + a) * d) <
+      (P * B) * (9 * s.budget * r) := by
+    calc
+      (P * B) * (2 ^ (s.exponent + a) * d) =
+          (P * 2 ^ s.exponent) * (2 ^ a * d * B) := by rw [pow_add]; ring
+      _ < (P * 2 ^ s.exponent + 1) * (2 ^ a * d * B) := by nlinarith
+      _ ≤ (P * 2 ^ s.exponent + 1) * (2 ^ a * d * A) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ BA)
+      _ = (P * B) * (9 * s.budget * r) := by rw [balance]; ring
+  exact Nat.lt_of_mul_lt_mul_left prod
+
+/-- Every semantic counterexample follows an accepted branch. The Boolean
+    procedure is allowed to retain composite or otherwise spurious choices. -/
+theorem children_sound (composite : ℕ → Bool)
+    (sound : ∀ n, composite n = true → ¬ n.Prime) (s : State) (cs : List State)
+    (accepted : children composite s = some cs) (counterexample : Counterexample s) :
+    ∃ t ∈ cs, Counterexample t := by
+  obtain ⟨w⟩ := counterexample
+  have gate := children_gate composite s cs accepted
+  have gateFacts : s.needDen < s.needNum ∧ cutoff s + 1 < 2 ^ exponentLimit ∧
+      cutoff s < huge ∧ 3 < s.lower := of_decide_eq_true gate
+  have nonempty : w.support.Nonempty := ⟨w.reserved, w.reserved_mem⟩
+  let r := w.support.min' nonempty
+  have member : r ∈ w.support := w.support.min'_mem nonempty
+  have minimum : ∀ q ∈ w.support, r ≤ q := fun q hq => w.support.min'_le q hq
+  have upper := w.minimum_le_cutoff r minimum gateFacts.1
+  have small : r < huge := upper.trans_lt gateFacts.2.2.1
+  have distinct : w.reserved ≠ r := by have := w.reserved_large; omega
+  obtain ⟨a, d, apos, dpos, _dodd, form, divides⟩ :=
+    FleetMinimumTerminal.minimum_dyadic_extraction w.p s.exponent s.budget w.support
+      r w.reserved w.primes_three member minimum w.reserved_mem distinct
+      w.seed_three w.reserve_three w.balance
+  have enumerated : d ∈ divisorList s.tokens :=
+    divisorList_complete s.tokens w.token_primes divides
+  have powbound : 2 ^ a < 2 ^ exponentLimit := by
+    have lower : 2 ^ a ≤ 2 ^ a * d := by
+      have power : 0 < 2 ^ a := by positivity
+      nlinarith
+    rw [← form] at lower
+    exact lower.trans_lt ((Nat.succ_le_succ upper).trans_lt gateFacts.2.1)
+  have amax : a < exponentLimit := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp powbound
+  let c : Choice := ⟨d, a⟩
+  have value : c.value = r := by dsimp [c, Choice.value]; rw [Nat.mul_comm d]; omega
+  have raw : c ∈ rawChoices s := rawChoices_complete s d a enumerated apos (by omega)
+      (by simpa only [← value, c, Choice.value] using (w.support_primes r member).2)
+      (by simpa only [← value, c, Choice.value] using upper)
+  have live : composite r = false := composite_false_of_prime composite sound r
+    (w.support_primes r member).1
+  have abundant := w.choice_abundance r a d member dpos form
+  have active : choiceActive composite s c = true := by
+    apply decide_eq_true
+    change s.lower ≤ c.value ∧ c.value ≤ cutoff s ∧ composite c.value = false ∧
+      2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value
+    rw [value]
+    exact ⟨(w.support_primes r member).2, upper, live, abundant⟩
+  have valid := choice_valid_facts s c (choice_valid_of_children composite s cs accepted c raw active)
+  have next := w.erase r a d (c.rest s) member small form dpos valid.2.2.1.symm
+    valid.2.2.2.2 valid.2.2.2.1
+    (fun q hq => by
+      obtain ⟨ne, hq⟩ := Finset.mem_erase.mp hq
+      have lower := minimum q hq
+      omega)
+  refine ⟨c.child s, choice_child_mem composite s cs accepted c raw active, ?_⟩
+  have same : c.child s = ⟨r :: c.rest s, s.exponent + a, r + 1⟩ := by
+    simp only [Choice.child, value, c]
+  rw [same]
+  exact ⟨next⟩
 
 end FleetCertificate
 
@@ -1756,7 +2344,7 @@ theorem modPow_eq (fuel a e m : ℕ) (h : e < 2 ^ fuel) :
           simp only [Nat.mul_mod, Nat.mod_mod]
 
 theorem fermat_mod (n a : ℕ) (hp : n.Prime) : a ^ n % n = a % n := by
-  letI : Fact n.Prime := ⟨hp⟩
+  let : Fact n.Prime := ⟨hp⟩
   apply (ZMod.natCast_eq_natCast_iff' (a ^ n) a n).mp
   simpa only [Nat.cast_pow] using (ZMod.pow_card (a : ZMod n))
 
@@ -1786,7 +2374,9 @@ def fermatComposite (n : ℕ) : Bool :=
   decide (n < 2 ^ 64) && decide (modPow 64 2 n n ≠ 2 % n)
 
 theorem fermatComposite_sound {n : ℕ} (h : fermatComposite n = true) : ¬ n.Prime := by
-  have hh := Bool.and_eq_true.mp h
+  have hh : decide (n < 2 ^ 64) = true ∧
+      decide (modPow 64 2 n n ≠ 2 % n) = true := by
+    simpa only [fermatComposite, Bool.and_eq_true] using h
   have hn : n < 2 ^ 64 := of_decide_eq_true hh.1
   have hne : modPow 64 2 n n ≠ 2 % n := of_decide_eq_true hh.2
   intro hp
@@ -1795,33 +2385,41 @@ theorem fermatComposite_sound {n : ℕ} (h : fermatComposite n = true) : ¬ n.Pr
 def isComposite (n : ℕ) : Bool := trialComposite n || fermatComposite n
 
 theorem isComposite_sound {n : ℕ} (h : isComposite n = true) : ¬ n.Prime := by
-  rcases Bool.or_eq_true.mp h with h | h
+  have hh : trialComposite n = true ∨ fermatComposite n = true := by
+    simpa only [isComposite, Bool.or_eq_true] using h
+  rcases hh with h | h
   · exact trialComposite_sound h
   · exact fermatComposite_sound h
 
 end W20CompositeOracle
 
 
-/- UNCOMPILED BENCHMARK TAIL. Dependency: definitions and soundness lemmas
-from LeanCompositeOracle.lean must appear earlier in the same compilation unit.
-This file imports only Mathlib and intentionally contains no oracle definitions.
-When appending it to that unit, remove the single import line. -/
-
+/- Append after the composite oracle and all three certificate files.
+   These kernel equalities benchmark numeric computation only; they do not
+   instantiate the semantic hypotheses of close_sound. -/
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-namespace W20CompositeOracle
+namespace FleetCertificate
 
-/- UNCOMPILED KERNEL BENCHMARK: this theorem uses `by decide`, not evaluation output. -/
-def benchmarkSamples : List ℕ :=
-  [15, 2047, 8911, 49141, 60907, 215807, 503935, 942461, 1252697, 1572863, 2338831, 3427375, 4609983, 6290653, 7926561, 8388607, 10254351, 13396337, 15563571, 19460605, 24338175, 27660271, 35464495, 40097013, 47369967, 54671485, 60372251, 72471535, 80277927, 91388029, 107033245, 112269467, 124416983, 146029503, 160487295, 168126207, 197130783, 218779645, 226446327, 248726493, 289973731, 301934587, 328578103, 365582659, 402109429, 437386995, 449420287, 492989007, 536870911, 566281315, 584953311, 638360915, 657719791, 731217909, 797960247, 868718523, 883525615, 956913083, 993513603, 1134243103, 1169424371, 1207810335, 1302729423, 1326225565, 1544306431, 1598029821, 1736979055, 1754982887, 1810145467, 1954508525, 2063341551, 2286018465, 2339505163, 2415443973, 2569874301, 2648674523, 2892730013, 3116909055, 3290352139, 3475918625, 3509902203, 3614828031, 3849367291, 3973748975, 4341770405, 4638710675, 4680248063, 4830953471, 5135806145, 5259489161, 5383374207, 6103425357, 6241124095, 6796439797, 6957046321, 7018524931, 7189662023, 7639636485, 7885127231, 8173307575, 9052507167, 9280795255, 9361648355, 9633447929, 10262728647, 10496920523, 10597957231, 11434236145, 12380049311, 12756454347, 13594455295, 13902702453, 14028326435, 14169599935, 14493044753, 15397190765, 15805534301, 16624191487, 18138448861, 18569534361, 18718506933, 19172845055, 20365423073, 20550460477, 21030292977, 21210471223, 22699766679, 24736909233, 24960041023, 25769754591, 27391574271, 27842828055, 28072576263, 28696911615, 28984672447, 30619450571, 31539831103, 31813998767, 33984346529, 36490236433, 37139562975, 37432540031, 38313717471, 38654705663, 41051543503, 41683654073, 42098097405, 42453772797, 45983199731, 49474674121, 49909696323, 51410654547, 54415346585, 55567659903, 56056987647, 56223810331, 57453411811, 57971048051, 61227455901, 63063056347, 63575152971, 66488283243, 71754626539, 74119195791, 74755390847, 74877964513, 76642516955, 77309406207, 82088959311, 82266023975, 84123108813, 84782996991, 86293499465, 94220659701, 98971635711, 99819343075, 102273376255, 108636507127, 109606916343, 111341635571, 112196296767, 113044876287, 114963769235, 115946455165, 122311054335, 123413019583, 126270165435, 127372099583, 134146168953, 137438953471, 144947461183, 148276575231, 149498510015, 149730291711, 151834743507, 154559026821, 162938442795, 164229827331, 166631752875, 168278779903, 169565975807, 172186830847, 184946085875, 197694651441, 199430196015, 201524566015, 206158022647, 217531381503, 219356802045, 222826641675, 224397785525, 226061014015, 229807721095, 231679762431, 244390238865, 246307221651, 252315755367, 254280559375, 261636152553, 273662610069, 290312831607, 296818540543, 298919734473, 299449297411, 302115509295, 306783098903, 315452638039, 326291667455, 328778338941, 334008520697, 336742213707, 339131975975, 344300100823, 367149973465, 390377293447, 396260560831, 399330406623, 409043615235, 430967009521, 437885060771, 444367761471, 445659613885, 448759931243, 452051308815, 459066516967, 460232031231, 477301309409, 489330651257, 493169494445, 504712660285, 508603861055, 523091688433, 543202826229, 574787911473, 585113954621, 593831555475, 598135168517, 598919700115, 604233899811, 613518606335, 618396450815, 651767151173, 656821533487, 657653461043, 672667935643, 673516179711, 678243057663, 683273990881, 711559698043, 762755206913, 791627123887, 797683426047, 798848921637, 818185515015, 856107277353, 875603206803, 877000278687, 890515896327, 896728013623, 898208911343, 904357034353, 919114582415, 924356613547, 945449866237, 977850946847, 985320265727, 1009250090201, 1010219689095, 1017944489983, 1056676372143, 1094792028229, 1156814481879, 1170288345087, 1187591371215, 1196073748735, 1197628169565, 1198936361103, 1225447670527, 1227284547703, 1249245963285, 1303561027695, 1313658372667, 1315283793045, 1343341983361, 1346464719377, 1356164351935, 1357568833047, 1380471275801, 1466485029413, 1534076682069, 1583445788397, 1595246658111, 1597425845935, 1636074522111, 1681698467829, 1739204271157, 1752780090013, 1777838972113, 1782384567811, 1794198023417, 1796405459805, 1808495586815, 1835999619809, 1840593235577, 1855048384505, 1954936479725, 1957601562611, 1971642130151, 2018527195077, 2020393053077, 2034793401855, 2111262687231, 2164306379521, 2199023255551, 2265641224309, 2335377719295, 2372824447743, 2376866967363, 2392537011231, 2395525568287, 2397973766503, 2445341146869, 2454271832111, 2473585801695, 2606613466215, 2610869946207, 2627879043067, 2631060856895, 2688341538857, 2692460429727, 2712097248295, 2714793775247, 2753133797251, 2832583957341, 3013957226229, 3122920558611, 3169153941333, 3191712843775, 3195061535215, 3272098624257, 3324926727773, 3476154380611, 3503302023225, 3508117212733, 3561654392703, 3565855309727, 3589397160655, 3593289970965, 3617404139567, 3671188290343, 3681152115455, 3709624612657, 3852441123517, 3910557397055, 3940675839783, 3991603825239, 4037229094941, 4041113189311, 4069573619791, 4187835144361, 4260054437823, 4437336510107, 4637100060929, 4680296235567, 4749443143291, 4753928198405, 4785108728855, 4790743238471, 4793042994175, 4836553939327, 4907730192681, 4946184758687, 5050970976069, 5214144893123, 5254184540343, 5257683304443, 5262314471423, 5374696095731, 5383760379903, 5390135320761, 5425901902065, 5430938419247, 5522446948583, 5833872923085, 6059340792743, 6249398171647, 6338113333011, 6382271186943, 6389585056947, 6536104853503, 6595715009023, 6842618794563, 6958172463103, 7009892237341, 7033877168127, 7123939132003, 7131507720191, 7178144296081, 7185676114015, 7232848535551, 7249900942175, 7355586083591, 7363704847863, 7420287396063, 7819157999955, 7821716309291, 7881360756031, 7917621215231, 8074103956455, 8080455786487, 8137607258253, 8145079631871, 8452447674301, 8589882819993, 8796093022207, 8913626795509, 9276254237395, 9358342750207, 9498206762223, 9507140286087, 9567951921151, 9574462783231, 9582704929087, 9599130454903, 9775161277669, 9816414224383, 9892454967391, 10093969888409, 10427192095743, 10438125559295, 10510164949251, 10521140688047, 10664276500293, 10764964693791, 10770672115277, 10782561844265, 10852002703903, 10861853277447, 11032250045177, 11482378355593, 11979286862629, 12395042889061, 12665987756105, 12679332571063, 12771671408893, 12780193781831, 13077927431487, 13191334613763, 13575587234557, 13905512532541, 14012350006497, 14028513230847, 14227711837183, 14251021619253, 14337913441131, 14357623945215, 14371463839103, 14464813981707, 14482597422783, 14706270214087, 14724933470063, 14838553882927, 15140727734505, 15639709399871, 15649428125153, 15763209128285, 15955673968869, 16148179434335, 16158231056647, 16273302331225, 16287493172571, 16756161618125, 17036045976703, 17533005914009, 18162160228205, 18579289784511, 18724616420695, 18997495300843, 19012361296511, 19019222471511, 19146813548943, 19164659642367, 19170207217577, 19335619011325, 19616891147183, 19635460557823, 19787354741871, 20250188331625, 20854739644767, 20866863325183, 21018366589451, 21034518522655, 21052505718783, 21493471733791, 21531845525503, 21549982085091, 21642469130169, 21704297497751, 21723665301823, 22039877625183, 22575882764763, 23674936402925, 24416741843123, 24997586726655, 25338230996991, 25363750185211, 25550329710591, 25560524783603, 26147560968127, 26311592827639, 26942748168469, 27805907329907, 27862779769151, 28046750322727, 28084898316857, 28468060834815, 28519257073003, 28681755382885, 28715396366335, 28742770431771, 28760247826187, 28960545046525, 29381938545631, 29445631150783, 29560521162209, 29681024778175, 31109653615845, 31279967887471, 31297190377807, 31525708343615, 31586180593817, 32292844571607, 32301061993503, 32326793514431, 32550788467305, 32581354459615, 33801080596585, 34080370475775, 35136453446643, 36276636303329, 37140423592473, 37432957021183, 37968640857855, 38002740932607, 38031421525555, 38275931418975, 38297851132927, 38330158197215, 38344811217727, 38671774892031, 39231836493817, 39267522356407, 39569818821121, 39582303256581, 41701274687245, 41713636419455, 42028390332615, 42040329299967, 42071473529407, 42106031932407, 42980417113341, 43062212798783, 43079367655423, 43119406986367, 43401084603363, 43436414581231, 43492450500607, 44362875038761, 45818126665443, 47441054627829, 48822126217307, 49958412238567, 50666780762367, 50713631948863, 51062782365695, 51107963338751, 51204746309631, 52346988821215, 52761124257781, 53901977927189, 55609890186043, 55668417375487, 56055896424445, 56118003734523, 56898141749247, 56992495042941, 57044448751615, 57391421149951, 57434007473663, 57485393173055, 57508902754927, 57878905683967, 58014453536763, 58846658085183, 58902194074007, 59311112966381, 59373057475431, 62550911786165, 62561589825343, 62594871513087, 63050886048255, 63102351572991, 64576288957183, 64593251014107, 64632895345387, 65080100917503, 65105089396735, 65241743884285, 67568430751615, 68151971287303, 69809533422051, 71305259162109, 73615960753539, 74361004982271, 74904882586623, 75980405720367, 76005494423547, 76062228042015, 76537712672503, 76587835850751, 76656311158663, 76670418178571, 76807147920655, 77399453399807, 78484641619343, 78541917134815, 79141786958111, 79164560376027, 83170359911457, 83424050811411, 83454236650495, 84071132846767, 84091269545983, 84174645452047, 85301454631423, 86092251470751, 86127397568503, 86178516953263, 86238306614777, 86801700328935, 86855868667135, 86895529648063, 88159021489231, 89382518980565, 93630866829129, 95722558855669, 98053807247319, 99978152587681, 101336947228671, 101425694121535, 102107502938127, 102214608441927, 102253169840801, 104351029680501, 104727658529023, 105539929399487, 109108298193745, 111235146299383, 111377701893375, 112112753030547, 112227810807807, 113781694215295, 113973137226751, 114077028292015, 114691999884483, 114839350856431, 114921681453055, 114985228653453, 115602288527593, 115843863537021, 116066342089343, 117693219065775, 117798762494967, 118603022118791, 118725282931775, 123299919946717, 125116345954847, 125133530393851, 125343339380697, 126104768044115, 126274991398265, 129154339329881, 129186327441407, 129212869705715, 129358438954775, 130202947573783, 130316154574455, 133551104937965, 136168004083711, 137275474699733, 140720040083455, 140737488355327, 145050019243509, 148404410995219, 149481974635777, 150459420493437, 151971092758527, 152010988683257, 152122737313831, 152153821331575, 153155810426537, 153294943318015, 153323427705155, 153430613532291, 154668511854591, 156866965394951, 157060463455815, 157092266049535, 158297995054111, 159960133002209, 166801740616483, 166846688333791, 166871210226431, 168137699704257, 168169300926125, 168296952209447, 168394063085551, 170976944495417, 172226754124483, 172270474625023, 172387808349135, 172482054746911, 173603324815151, 173651921928447, 173787947855887, 176262022091065, 177784954912905, 185748661207029, 189950414144619, 194140817090195, 199118837545893, 202566996716287, 202778282819583, 202869619802367, 204252296773631, 204431171953143, 204507352927663, 208955700899019, 209454243389695, 211078617433855, 217208694132439, 222444476203551, 222655877528623, 224195833431981, 224395024706301, 224528125892607, 227657268002815, 227971657131863, 228174387250001, 229436597895391, 229681073813503, 229836911485023, 229950936242175, 230055182959543, 231513864644865, 231991777715583, 235281670925775, 235589214247095, 235637203602815, 237416000349311, 237490761898975, 249351571374009, 250233438181335, 250260665026255, 250550123162623, 252203785892487, 252306754895871, 258274790269965, 258369139911435, 258402734439487, 258581269374967, 260354053236735, 260409692752623, 260633940848703, 267094208120813, 271130140398051, 272677772197887, 280278428782069, 286854438288969, 294282319364067, 297268958577987, 299305931442375, 303483708671887, 303964361170671, 304052400423415, 304247967567867, 304307035290223, 306275120663293, 306548392817151, 306645033276101, 306721844612983, 308647766263807, 311645354552741, 313911581602815, 314138381152251, 316007824642529, 316600651743103, 322973092960119, 333605995375193, 333670875878147, 333717486174207, 336237707164415, 336295176310255, 336490768774105, 336680744183645, 340963367059455, 342282717923897, 344462645673501, 344525591067583, 344709013001727, 344867163464191, 347165055298703, 347231152668671, 347511955387091, 347885014543327, 352639985385471, 357342816370653, 373047062261385, 379863684188129, 387863911071731, 396317185263967, 401935381797893, 405359278267375, 405668876931073, 407001381777457, 408691925852415, 408883631740927, 409016710725631, 418080757383101, 418862193934587, 422140143226951, 430947707985909, 441647850061795, 444947760718333, 445606604812287, 448444789015003, 448824953110527, 449716925673191, 455287975706623, 455939345969215, 456313926012943, 458502099571231, 459325555868767, 459471763503407, 459815614492407, 459959245476901, 462764943582773, 463220994635791, 463990970904063, 470511086185407, 471128465375563, 471247203655687, 474414181876735, 474897855979647, 485517075255513, 500418396172635, 500471024537757, 500544198243103, 501662421620057, 504408178985341, 504613509791743, 514567377432497, 516681774753921, 516747220413823, 516839142171135, 517201418651135, 520750066383395, 520884906524715, 521270806683863, 534251641834097, 541087088926527, 545288200924255, 558479455089655, 567384520003757, 580468781293851, 593185936101375, 594889594164583, 598972819439577, 607067253315855, 607928647532287, 608078429261823, 608488359860057, 608572601778687, 612454334187007, 612753350251647, 613249714575613, 613308868132671, 613902829902831, 617925534810111, 626013448230147, 627878263005567, 628278560045055, 630926038556609, 633194999534127, 637188278583273, 659212022744235, 667302249723793, 667400731719615, 667501258555391, 672543176422923, 672610223352831, 673011004382031, 673418728127611, 681992260419583, 684169093947485, 688873553969601, 689013319532507, 689121560552191, 689647316883455, 689971517128671, 694409936301567, 694541355608703, 695067962139327, 695942509692927, 706148448780281, 714967772703057, 744564709130229, 757247877623771, 775119814638131, 785461942681929, 799487483097663, 810559294890247, 811109937315967, 811436582766847, 816765388819455, 817607883640831, 817824029212663, 819615049762105, 836613937271837, 837721325177823, 844183187427375, 853247985696613, 875867088447217, 889777817404483, 890548432451007, 896728759049215, 896950917776383, 897784437146623, 904190096270453, 910562178891775, 911872997087225, 912587830743387, 912754116613343, 918144399835135, 918816821187127, 919291379264415, 919770798358527, 919941767676415, 925899436189945, 926750908296175, 928111187738623, 941188715536503, 942259680930513, 942401324777983, 947754833834313, 949783514834943, 955960633535731, 1000135082158053, 1000926906761215, 1000979679407731, 1001138942754423, 1008684705291807, 1008820672452565, 1009346326567261, 1026793365571853, 1033344510959625, 1033485930032887, 1033622844300411, 1034273556962083, 1035069897474041, 1041615485933311, 1041812903568575, 1043737329370715, 1071981043130353, 1082738130180973, 1090571704249183, 1113973436973033, 9007199254740991, 576460752303423487, 1152921504606846975]
+def benchmarkLeaf64 : State :=
+  ⟨[31, 127, 1723, 9007, 16381, 131071], 70, 131072⟩
 
-theorem benchmark_1000 : benchmarkSamples.all isComposite = true := by decide
+theorem benchmark_leaf64 : leafOK W20CompositeOracle.isComposite benchmarkLeaf64 = true := by
+  decide
 
-#print axioms isComposite_sound
-#print axioms benchmark_1000
+theorem benchmark_root_cap : leafOK W20CompositeOracle.isComposite no383Initial = false := by
+  decide
 
-end W20CompositeOracle
+theorem benchmark_root_children :
+    (children W20CompositeOracle.isComposite no383Initial).map List.length = some 14 := by
+  decide
+
+#print axioms benchmark_leaf64
+#print axioms benchmark_root_cap
+#print axioms benchmark_root_children
+
+end FleetCertificate
 
 #print axioms FleetRefinedForest.refined_leaf_product
 #print axioms FleetRefinedForest.weighted_erase_cap
@@ -1852,3 +2450,11 @@ end W20CompositeOracle
 #print axioms FleetCertificate.Witness.euler_lower
 #print axioms W20CompositeOracle.modPow_eq
 #print axioms W20CompositeOracle.isComposite_sound
+#print axioms FleetFiniteExclusions.small_member_candidates
+#print axioms FleetGapAfter383.gap_after_383
+#print axioms FleetRoundedProduct.rounded_product_bound
+#print axioms FleetCertificate.Witness.terminal_odd_budget
+#print axioms FleetCertificate.Witness.need_lt_coarse_terminals
+#print axioms FleetCertificate.Witness.minimum_le_cutoff
+#print axioms FleetCertificate.Witness.choice_abundance
+#print axioms FleetCertificate.children_sound

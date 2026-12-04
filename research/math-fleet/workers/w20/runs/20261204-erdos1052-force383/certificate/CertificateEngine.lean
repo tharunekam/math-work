@@ -102,7 +102,8 @@ theorem parentIndex_excludes (composite : ℕ → Bool)
   have excluded := scan_excludes_below
     (fun j => decide (2 * j * r - 1 < scanLimit) && composite (2 * j * r - 1))
     40 1 k positive before
-  exact sound _ (Bool.and_eq_true.mp excluded).2
+  simp only [Bool.and_eq_true] at excluded
+  exact sound _ excluded.2
 
 /-- All subproducts of the prime-token list. Repetitions are removed only
     after enumeration; no factorization of the potentially huge budget occurs. -/
@@ -153,24 +154,52 @@ def cutoff (s : State) : ℕ :=
   ((2 * s.tokens.length + 4) * s.needDen) / (s.needNum - s.needDen) +
     2 * s.tokens.length + 4
 
+/-- Enumerate only dyadic candidates in the numerical interval. In particular
+    a divisor already larger than the cutoff stops immediately. -/
+def choiceRange (d N U : ℕ) : ℕ → ℕ → List Choice
+  | 0, _ => []
+  | fuel + 1, a =>
+      if d * 2 ^ a - 1 ≤ U then
+        let rest := choiceRange d N U fuel (a + 1)
+        if N ≤ d * 2 ^ a - 1 then ⟨d, a⟩ :: rest else rest
+      else []
+
+theorem choiceRange_complete (d N U fuel start a : ℕ)
+    (starts : start ≤ a) (ends : a < start + fuel)
+    (lower : N ≤ d * 2 ^ a - 1) (upper : d * 2 ^ a - 1 ≤ U) :
+    (⟨d, a⟩ : Choice) ∈ choiceRange d N U fuel start := by
+  induction fuel generalizing start with
+  | zero => omega
+  | succ fuel ih =>
+    have powers := Nat.pow_le_pow_right (by decide : 0 < 2) starts
+    have smaller := Nat.sub_le_sub_right (Nat.mul_le_mul_left d powers) 1
+    have in_upper : d * 2 ^ start - 1 ≤ U := smaller.trans upper
+    by_cases same : a = start
+    · subst a
+      simp [choiceRange, in_upper, lower]
+    · have tail : (⟨d, a⟩ : Choice) ∈ choiceRange d N U fuel (start + 1) :=
+        ih (start + 1) (by omega) (by omega)
+      by_cases in_lower : N ≤ d * 2 ^ start - 1
+      · simp [choiceRange, in_upper, in_lower, tail]
+      · simpa [choiceRange, in_upper, in_lower] using tail
+
 def rawChoices (s : State) : List Choice :=
   (divisorList s.tokens).eraseDups.flatMap (fun d =>
-    (List.range exponentLimit).map (fun a => ⟨d, a + 1⟩))
+    choiceRange d s.lower (cutoff s) exponentLimit 1)
 
 theorem rawChoices_complete (s : State) (d a : ℕ)
-    (hd : d ∈ divisorList s.tokens) (ha : 0 < a) (hb : a ≤ exponentLimit) :
+    (hd : d ∈ divisorList s.tokens) (ha : 0 < a) (hb : a ≤ exponentLimit)
+    (lower : s.lower ≤ d * 2 ^ a - 1) (upper : d * 2 ^ a - 1 ≤ cutoff s) :
     (⟨d, a⟩ : Choice) ∈ rawChoices s := by
   apply List.mem_flatMap.mpr
   refine ⟨d, ?_, ?_⟩
   · simpa using hd
-  · apply List.mem_map.mpr
-    refine ⟨a - 1, List.mem_range.mpr (by omega), ?_⟩
-    have eq : a - 1 + 1 = a := by omega
-    simp [eq]
+  · exact choiceRange_complete d s.lower (cutoff s) exponentLimit 1 a
+      (by omega) (by omega) lower upper
 
 def choiceActive (composite : ℕ → Bool) (s : State) (c : Choice) : Bool :=
   decide (s.lower ≤ c.value ∧ c.value ≤ cutoff s ∧ composite c.value = false ∧
-    2 ^ (c.child s).exponent < 9 * (c.child s).budget)
+    2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value)
 
 def choiceValid (s : State) (c : Choice) : Bool :=
   decide (0 < c.oddPart ∧ 0 < c.dyadicExponent ∧
@@ -205,13 +234,16 @@ theorem children_list (composite : ℕ → Bool) (s : State) (cs : List State)
 
 theorem children_gate (composite : ℕ → Bool) (s : State) (cs : List State)
     (h : children composite s = some cs) : stepGate s = true := by
-  exact (Bool.and_eq_true.mp (children_checks composite s cs h)).1
+  have checked := children_checks composite s cs h
+  simp only [branchChecks, Bool.and_eq_true] at checked
+  exact checked.1
 
 theorem choice_valid_of_children (composite : ℕ → Bool) (s : State) (cs : List State)
     (h : children composite s = some cs) (c : Choice) (hc : c ∈ rawChoices s)
     (active : choiceActive composite s c = true) : choiceValid s c = true := by
-  have all := (Bool.and_eq_true.mp (children_checks composite s cs h)).2
-  have row := all_true_of_mem _ _ all hc
+  have checked := children_checks composite s cs h
+  simp only [branchChecks, Bool.and_eq_true] at checked
+  have row := all_true_of_mem _ _ checked.2 hc
   simpa [active] using row
 
 theorem choice_child_mem (composite : ℕ → Bool) (s : State) (cs : List State)
@@ -226,7 +258,8 @@ theorem choice_valid_facts (s : State) (c : Choice) (h : choiceValid s c = true)
     c.oddPart * (c.rest s).prod = s.budget ∧
     s.exponent + c.dyadicExponent ≤ huge ∧
     (∀ q ∈ c.rest s, q ∈ s.tokens) := by
-  have parts := Bool.and_eq_true.mp h
+  have parts := h
+  simp only [choiceValid, Bool.and_eq_true] at parts
   have numeric : 0 < c.oddPart ∧ 0 < c.dyadicExponent ∧
       c.oddPart * (c.rest s).prod = s.budget ∧
       s.exponent + c.dyadicExponent ≤ huge := of_decide_eq_true parts.1
