@@ -40,7 +40,7 @@ theorem transfer_sharp (s t a d : ℝ) (u : ℂ) (hs : 0 ≤ s) (ht : 0 ≤ t)
     linear_combination u*e
   have hn0 := norm_pos_iff.mpr (hold_ne t d u ht hd hd1 hu)
   rw [norm_div,div_le_div_iff₀ hn0 (by positivity : 0<1+t*(1+d))]
-  rw [hn,norm_mul,show ‖((1+t:ℝ):ℂ)‖=1+t by simp [abs_of_pos hc]]
+  rw [hn,norm_mul,show ‖((1+t:ℝ):ℂ)‖=1+t by rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos hc]]
   rw [show ‖hold s a u‖=s*‖1-(a:ℂ)*u‖ by simp [hold,norm_mul,abs_of_nonneg hs],hc1]
   nlinarith only [mul_le_mul_of_nonneg_left hp (mul_nonneg hs hc.le)]
 
