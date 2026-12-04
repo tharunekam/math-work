@@ -29,7 +29,7 @@ theorem kasami_gold_product_not_power {n k l : ℕ} (hn : 10 ≤ n)
   have hc : Nat.Coprime (k / 2) (n / 2) := by
     have hg := Nat.coprime_div_gcd_div_gcd (m := n) (n := k) (by rw [hkg]; decide)
     simpa only [hkg] using hg.symm
-  have hf (i : ℕ) : (2 : ℕ) ^ (2 * i) = 4 ^ i := by rw [pow_mul]
+  have hf (i : ℕ) : (2 : ℕ) ^ (2 * i) = 4 ^ i := by norm_num [pow_mul]
   have hpn : (2 : ℕ) ^ n = 4 ^ (n / 2) :=
     (congrArg (fun i : ℕ => 2 ^ i) hnr.symm).trans (hf _)
   have hpk : (2 : ℕ) ^ k = 4 ^ (k / 2) :=

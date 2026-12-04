@@ -11,6 +11,7 @@ theorem kasami_exponent_base_four (a : ℕ) :
     kasamiExponent (2 * a) = 4 ^ (2 * a) - 4 ^ a + 1 := by
   unfold kasamiExponent
   rw [pow_mul (2 : ℕ) 2 (2 * a), pow_mul (2 : ℕ) 2 a]
+  norm_num
 
 theorem kasami_standard_product_not_power {n k l : ℕ} (hn : 14 ≤ n)
     (hk : Nat.gcd n k = 2) (hl : Nat.gcd n l = 2) (t : ℕ) :
