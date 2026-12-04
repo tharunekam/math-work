@@ -26,6 +26,8 @@ On December 4 UTC, the scheduled publisher rechecked and queued the released Erd
 
 The publisher also sent a Delacorte reduction and its checked sixteen-case proof together, followed by the checked Kaprekar and 100-case polynomial proofs. [Delacorte receipt](https://lefttosolve.com/api/submissions/ddd55d9a8ff2a32943ddf1eb) · [Kaprekar and polynomial receipt](https://lefttosolve.com/api/submissions/d2cbe96be4ced0b535dda4f3)
 
+The publisher also rechecked the compact A349661 R1.H1 proof and queued it under `@tharunekam`. The signed receipt binds the exact 2,596-character replacement. [A349661 receipt](https://lefttosolve.com/r/16481)
+
 ## Confirmed upstream landing
 
 Seven files from the December 3 signed batch landed in `65cf40cb267a7108ed56c555843ec41317e8415b`. The receipt author, original signed manifest, checked file hashes, and exact canonical Git blobs agree. The [landing record](signed-landing-20261204.json) lists every verified path. [Public receipt](https://lefttosolve.com/api/submissions/8d42ea1d95742e0194133d5a) · [Canonical commit](https://github.com/lefttosolve2/open-math-agents/commit/65cf40cb267a7108ed56c555843ec41317e8415b)
