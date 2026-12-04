@@ -1,4 +1,4 @@
-import Mathlib
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2
 
 /-!
 # The force383 reduction
@@ -4174,15 +4174,87 @@ end
 
 section
 
+open scoped BigOperators
+
+namespace FleetInitialSupport
+
+theorem no383_root_split (p : ℕ) (pp : p.Prime) (big : 2 ^ 200 ≤ p)
+    (pm : p % 3 = 2) (R : Finset ℕ)
+    (primes : ∀ r ∈ R, r.Prime ∧ 107 ≤ r)
+    (balance : (2 ^ p + 1) * (∏ r ∈ R, (r + 1)) =
+      2 ^ (p - 20) * 1062153 * (∏ r ∈ R, r))
+    (member127 : 127 ∈ R) (first_gap : ∀ r ∈ R, r ≠ 127 → 199 ≤ r)
+    (no383 : 383 ∉ R) :
+    (281 ∉ R ∧ FleetCertificate.Counterexample no281State) ∨
+      (281 ∈ R ∧ FleetCertificate.Counterexample with281State) := by
+  have large : 20000 < p := (show 20000 < 2 ^ 200 by norm_num).trans_le big
+  have regular : ∀ r ∈ R, r.Prime ∧ 2 < r ∧ ¬ r ∣ 1062153 := by
+    intro r hr
+    have rp := (primes r hr).1
+    have lower := (primes r hr).2
+    refine ⟨rp, by omega, ?_⟩
+    intro divisor
+    change r ∣ 3 ^ 6 * 31 * 47 at divisor
+    rcases rp.dvd_mul.mp divisor with h | h
+    · rcases rp.dvd_mul.mp h with h | h
+      · have bound := Nat.le_of_dvd (by decide : 0 < 3) (rp.dvd_of_dvd_pow h)
+        omega
+      · have bound := Nat.le_of_dvd (by decide : 0 < 31) h
+        omega
+    · have bound := Nat.le_of_dvd (by decide : 0 < 47) h
+      omega
+  have unique :=
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1.unique_parent
+      regular (by decide : 0 < 1062153) (by positivity : 0 < 2 ^ p + 1) balance
+  obtain ⟨⟨z, member, _seed_divisor, order, residue, _class⟩, _second⟩ :=
+    ResidualRoots.window_support p R pp large pm (fun r hr => (primes r hr).1) balance
+  have order_lower := Nat.le_of_dvd
+    (Nat.sub_pos_of_lt (primes z member).1.one_lt) order
+  have seed_large : FleetCertificate.huge ≤ z := by
+    change 2 ^ 200 ≤ z
+    omega
+  have odd := pp.odd_of_ne_two (by omega)
+  have seed : 3 ∣ 2 ^ p + 1 := by simpa using odd.nat_add_dvd_pow_add_pow 2 1
+  have reserve : 3 ∣ z + 1 := by omega
+  by_cases member281 : 281 ∈ R
+  · exact Or.inr ⟨member281, ⟨with281_witness p R z pp big primes
+      member127 member281 balance member seed_large seed reserve unique⟩⟩
+  · exact Or.inl ⟨member281, ⟨no281_witness p R z pp big primes member127 first_gap
+      balance member281 no383 member seed_large seed reserve unique⟩⟩
+
+/-- Closing the two concrete finite-certificate roots proves the exact upstream
+    H2, including its gap conclusion, with no additional hypothesis on p or R. -/
+theorem solution_of_root_exclusions
+    (no_left : ¬ FleetCertificate.Counterexample no281State)
+    (no_right : ¬ FleetCertificate.Counterexample with281State) :
+    OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2.H2 := by
+  intro p pp big pm R primes balance member127 first_gap
+  have member383 : 383 ∈ R := by
+    by_contra no383
+    rcases no383_root_split p pp big pm R primes balance member127 first_gap no383 with
+      ⟨_, left⟩ | ⟨_, right⟩
+    · exact no_left left
+    · exact no_right right
+  refine ⟨member383, ?_⟩
+  exact FleetGapAfter383.gap_after_383 p R
+    ((show 20 ≤ 2 ^ 200 by norm_num).trans big)
+    (fun r hr => (primes r hr).1.pos) member127 member383 balance
+
+end FleetInitialSupport
+
+end
+
+section
+
 namespace FleetCertificate.ForestChunks
 open W20ShortFactorDispatch
 private def Safe (s : State) : Prop := ¬ Counterexample s
 private def Every (xs : List State) : Prop := ∀ s ∈ xs, Safe s
-private theorem singleton {s : State} (h : Safe s) : Every [s] := by
+private theorem sg {s : State} (h : Safe s) : Every [s] := by
   intro t ht
   rcases List.mem_singleton.mp ht with rfl
   exact h
-private theorem join {xs ys : List State} (a : Every xs) (b : Every ys) :
+private theorem jn {xs ys : List State} (a : Every xs) (b : Every ys) :
     Every (xs ++ ys) := by
   intro s hs
   rcases List.mem_append.mp hs with h | h
@@ -4234,78 +4306,70 @@ private def child (s : State) (r a : ℕ) : State :=
 /-- The low six bits record the dyadic exponent. The remaining bits record the
     candidate prime. A split accepts this proposed vector only when the actual
     child function returns precisely these states in this order. -/
-private def childVector (s : State) (entries : List ℕ) : List State :=
+private def cv (s : State) (entries : List ℕ) : List State :=
   entries.map (fun x => child s (x/64) (x%64))
 
-private def siblings (xs : List State) (offset count : ℕ) : List State :=
+private def sliceG (xs : List State) (offset count : ℕ) : List State :=
   (xs.drop offset).take count
 
-/-- Each slice supplies its own kernel decision at the concrete application.
-    Taking the slice from a named child vector avoids recomputing successors. -/
-private theorem verifyGroup (xs : List State) (offset count size data : ℕ)
-    (checked : checkPlan L0 L1 B (decodeOpcodes size data) (siblings xs offset count) = true :=
-      by decide +kernel) : Every (siblings xs offset count) :=
-  block _ _ checked
 
-private theorem verifySplit (s : State) {xs : List State} (covered : Every xs)
-    (checked : B s = some xs := by decide +kernel) : Safe s :=
-  split s covered checked
+/-- The proposition checked for each recorded group of at most 96 opcodes. -/
+private abbrev fg (xs : List State) (o c n d : ℕ) : Prop :=
+  checkPlan L0 L1 B (decodeOpcodes n d) (sliceG xs o c) = true
 
-private def a0 : State := no383Initial
-private def ca0 := childVector a0 [48068,63429,48705,97474,36034,47555,95172,73671,35649,27588,55237,214210,41411,165829]
-private def a1 := child a0 751 4
-private def ca1 := childVector a1 [63429,253895,48705,97474,95172,73671,285636,55237,214210,165829]
-private def a63 := child a1 761 1
-private def ca63 := childVector a63 [63429,253895,393163,95172,73671,285636,55237,214210,384451]
-private def a64 := child a63 991 5
-private def ca64 := childVector a64 [524237,393163,73671,442312,384451,576706,507331]
-private def a67 := child a64 1151 7
-private def ca67 := childVector a67 [524237,393163,384451,576706,507331,294594]
-private def a84 := child a67 6007 3
-private def ca84 := childVector a84 [524237,393163,2337732,507331]
-private def a89 := child a84 6143 11
-private def ca89 := childVector a89 [524237,507331,1572546]
-private def a90 := child a89 8191 13
-private def ca90 := childVector a90 [8388561,1572546,16775109]
-private def a92 := child a90 24571 2
-private def ca92 := childVector a92 [8388561,33554387,75431882,112116545,16775109,67100615,50321349]
-private def a93 := child a92 131071 17
-private def ca93 := childVector a93 [129892299,75431882,112116545,292004034,67100615,268433349]
-private def a118 := child a93 1048447 7
-private def ca118 := childVector a118 [1793865669,292004034,3149397965,1170259650,268433349]
+private theorem ck {P Q : Prop} [Decidable P] (body : P → Q)
+    (yes : P := by decide +kernel) : Q := body yes
+
+private theorem cg {xs : List State} {o c n d : ℕ}
+    (accepted : fg xs o c n d) : Every (sliceG xs o c) :=
+  block _ _ accepted
+
+private def u0 : State := no383Initial
+private def u11 := child u0 563 2
+private def u13 := child u11 761 1
+private def u14 := child u13 991 5
+private def u15 := child u14 2251 2
+private def u16 := child u15 6143 11
+private def u17 := child u16 7927 3
+private def u18 := child u17 8191 13
+private def u19 := child u18 24571 2
+private def u20 := child u19 72031 5
+private def u21 := child u20 131071 17
+private def u22 := child u21 262111 5
+private def u23 := child u22 524287 19
+private def v23 := cv u23 [50331602,37404616,97406918,50321349,301928390,268433349,67108673,201326145]
+private def u24 := child u23 786271 5
+private def v24 := cv u24 [97406918,268433349,67108673,1073739717,201326145]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private def ha118 : Safe a118 := verifySplit a118 (join (verifyGroup ca118 0 4 13 3767591834) (verifyGroup ca118 4 1 88 3413279143621436140432852465988113319064551359423578211551823431050518000487744258517))
+private abbrev e24 : Safe u24 := ck fun p1 : B u24 = some v24 ∧ fg v24 0 4 95 0x701a071c484868f0668b024340392483871cb03925839a05878e5438240e243848b2cd => ck fun p2 : fg v24 4 1 2 7 => split u24 (jn (cg p1.2) (cg p2)) p1.1
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private def ha93 : Safe a93 := verifySplit a93 (join (verifyGroup ca93 0 4 24 518114446847085446537) (join (singleton ha118) (verifyGroup ca93 5 1 1 0)))
+private abbrev e23 : Safe u23 := ck fun p1 : B u23 = some v23 ∧ fg v23 0 3 11 37864587 ∧ fg v23 4 4 18 1476578108 => split u23 (jn (cg p1.2.1) (jn (sg e24) (cg p1.2.2))) p1.1
+private def u118 : State := with281Initial
+private def u557 := child u118 1151 7
+private def u558 := child u557 3967 7
+private def u575 := child u558 7933 1
+private def u576 := child u575 8191 13
+private def u577 := child u576 13487 4
+private def v577 := cv u577 [8388561,33554387,4061635,16775109]
+private def u578 := child u577 63463 3
+private def v578 := cv u578 [8388561,33554387,75431882,37421250,16775109,67100615]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private def ha92 : Safe a92 := verifySplit a92 (join (singleton ha93) (verifyGroup ca92 1 6 85 182830004686778984194826532138779053924988548288072659458604049))
+private abbrev e578 : Safe u578 := ck fun p1 : B u578 = some v578 => ck fun p2 : fg v578 0 3 96 0x301c90b340e1472cb0242c50e1a343839204870b0d049200f3450e1e3c0724242cd3d1 => ck fun p3 : fg v578 3 3 21 7072902971917722 => split u578 (jn (cg p2) (cg p3)) p1
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private def ha90 : Safe a90 := verifySplit a90 (join (verifyGroup ca90 0 1 1 0) (join (singleton ha92) (verifyGroup ca90 2 1 1 0)))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private def ha89 : Safe a89 := verifySplit a89 (join (singleton ha90) (verifyGroup ca89 1 2 21 158949380826761))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private def ha84 : Safe a84 := verifySplit a84 (join (verifyGroup ca84 0 1 4 905) (join (singleton ha89) (verifyGroup ca84 2 2 22 80938642)))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private def ha67 : Safe a67 := verifySplit a67 (join (verifyGroup ca67 0 2 16 19886913193739) (join (singleton ha84) (verifyGroup ca67 3 3 84 35705947695960016570543257753926887873730461280596615879689622)))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private def ha64 : Safe a64 := verifySplit a64 (join (verifyGroup ca64 0 2 2 6) (join (singleton ha67) (verifyGroup ca64 3 4 8 794)))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private def ha63 : Safe a63 := verifySplit a63 (join (singleton ha64) (join (verifyGroup ca63 1 5 29 13889125569121261612) (verifyGroup ca63 6 3 88 2603439795342895460545828959995238402752666187045407532044420079773325)))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private abbrev ha1 : Safe a1 := verifySplit a1 (join (verifyGroup ca1 0 2 61 16342197813914268958015970037434069157519) (join (singleton ha63) (verifyGroup ca1 3 7 35 226319399222812544523)))
-theorem no281_child751_absent : ¬ Counterexample a1 := ha1
-#print axioms ha118
-#print axioms ha1
-#print axioms no281_child751_absent
+private abbrev e577 : Safe u577 := ck fun p1 : B u577 = some v577 ∧ fg v577 0 2 5 779 ∧ fg v577 3 1 1 0 => split u577 (jn (cg p1.2.1) (jn (sg e578) (cg p1.2.2))) p1.1
+theorem no281_bounded_conjunction_smoke : ¬ Counterexample u23 := e23
+theorem with281_bounded_conjunction_smoke : ¬ Counterexample u577 := e577
+#print axioms ck
+#print axioms cg
+#print axioms e24
+#print axioms e23
+#print axioms e578
+#print axioms e577
+#print axioms no281_bounded_conjunction_smoke
+#print axioms with281_bounded_conjunction_smoke
 end FleetCertificate.ForestChunks
 end
