@@ -2,6 +2,12 @@
 
 The registered statement is the universal assertion in statements/oeis-a154258.lean. The official upstream submission would go in proofs/oeis-a154258.lean. The root is open.
 
+## Latest complete check
+
+All 14 modules in check-modules.sh compiled at dd24c2031d66d318aa58674463e335d88197fbd1. All exits were zero and there were no compiler warnings. The 32 printed declaration reports list only propext, Classical.choice and Quot.sound or subsets. See verification/hosted-dd24c203.log and verification/hosted-dd24c203.json for the complete checker output, exact command, versions, source and upstream hashes. [Hosted Lean check](https://github.com/tharunekam/math-work/actions/runs/47443877469)
+
+The latest run also checks the two-prime support result, its Dirichlet corollary and the prime-divisor covering criterion, including invariance under changing exponents while keeping the same prime support and target residues. The official root statement, checker and catalog/toolchain pin were identical on canonical main at 8d5bc413b1bf65162cad4d10ebc62acbe4c46d10 and the original base.
+
 ## Lean support theorems
 
 Lean 4.33.1, toolchain commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 and mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
