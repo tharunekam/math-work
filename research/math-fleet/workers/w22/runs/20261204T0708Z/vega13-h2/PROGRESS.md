@@ -246,3 +246,7 @@ Unmodified tools/check.sh returned accepted, exit zero, for the four-way reducti
 ### Independent original-checker parent receipt and reproducible argument
 
 GitHub run 47313614056 independently accepted the exact same parent SHA. All four positive jobs entered the official checker. The mathematical note explains the ordered energy, case partition, exact positive affine mixtures, and distinction between arithmetic replay and completed Lean verification. A fresh read of upstream main a3677baeb59f8eced9b539e599b1da9cd968e2f0 confirmed identical check.sh, lint.py, axiom guard, staging tool, and prerequsite blob. No upstream PR was created.
+
+### Whole-region Lean receipts: 22 regions now covered at the witness level
+
+In addition to the eight canonical crown regions, the complete arithmetic root contexts of 6, 7, 8, 9, 11, 14, 15, 21, 22, 23, 25, 27, 30, and 31 now have checked Lean witnesses. Nine of these were verified in a single grouped source, with each theorem individually audited; the 100-policy cell 8 passed separately. The canonical transfer and official positive files remain separately tracked.
