@@ -67,13 +67,6 @@ def canonical():
 
 
 class DependencyRecovery(TestCase):
-    def test_reviewed_manifest_loads_all_exact_archived_sources_and_verdicts(self):
-        root = Path(__file__).resolve().parents[1]
-        plan = publisher.load_dependency_recovery(root, "HEAD")
-        self.assertEqual(len(plan["files"]), 73)
-        self.assertEqual(len(plan["source_batch"]["files"]), 76)
-        self.assertEqual({row["seq"] for row in plan["files"]}, set(range(11177, 11250)))
-
     def test_only_the_bound_terminal_receipt_qualifies(self):
         plan, row, record = fixture()
         self.assertTrue(publisher.dependency_receipt_matches(record, row, plan))
@@ -90,7 +83,8 @@ class DependencyRecovery(TestCase):
                 self.assertFalse(publisher.dependency_receipt_matches(changed, row, plan))
         for key, value in [
             ("id", OTHER_SUBMISSION), ("handle", "another-author"), ("state", "shadow"),
-            ("manifest", record["manifest"].replace(row["git_blob"], "0" * 40)), ("receipts", []),
+            ("manifest", record["manifest"].replace(row["git_blob"], "0" * 40)),
+            ("signature", ""), ("receipts", []), ("receipts", record["receipts"] * 2),
         ]:
             with self.subTest(submission_field=key):
                 changed = dict(record, **{key: value})
@@ -159,11 +153,12 @@ class DependencyRecovery(TestCase):
             "path": SIBLING, "source": sibling_source,
             "digest": hashlib.sha256(sibling_source).hexdigest(), "worker": None,
         }]
-        args = SimpleNamespace(math_work=None, oma=None, dry_run=False, formal_conjectures=None,
-                               state_dir=None, site_key=None)
         original = dict(plan["source_batch"], status="ready", next_attempt=0, published=True)
         state = {"batches": {BRANCH: original}, "receipts": {}, "external_prs": {}}
-        with ExitStack() as stack:
+        with TemporaryDirectory() as temporary, ExitStack() as stack:
+            root = Path(temporary)
+            args = SimpleNamespace(math_work=root, oma=root, dry_run=False, formal_conjectures=root,
+                                   state_dir=root, site_key=None)
             def patch(name, **kwargs):
                 return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
             patch("load_dependency_recovery", return_value=plan)
@@ -177,9 +172,11 @@ class DependencyRecovery(TestCase):
             patch("earlier_paths", return_value={})
             fresh = patch("fresh_checks", return_value={})
             submit = patch("consider_batch", return_value=False)
-            publisher.publish(args, None, state, priority_paths=lambda state: set())
+            for batches in ({BRANCH: original}, {}):
+                state["batches"] = batches
+                publisher.publish(args, root / "state.json", state, priority_paths=lambda _: set())
+                self.assertEqual(state["candidate_count"], 0)
             self.assertEqual(original["status"], "retired")
-            self.assertEqual(state["candidate_count"], 0)
             submit.assert_not_called()
             fresh.assert_not_called()
 
@@ -199,6 +196,9 @@ class DependencyRecovery(TestCase):
                     "submission": OTHER_SUBMISSION, "path": CHILD, "gitBlob": row["git_blob"],
                 })
             events = []
+            if guard == "own open PR":
+                state["batches"][BRANCH] = dict(plan["source_batch"], status="retired",
+                                                pr=f"https://github.com/{publisher.UPSTREAM}/pull/12344")
             journals = {SUBMISSION: original}
             def journal(submission, record, binding):
                 directory = root / "site-submissions" / submission
@@ -277,7 +277,8 @@ class DependencyRecovery(TestCase):
             patch("tree", return_value={})
             patch("known_open_batch_paths", return_value=set())
             patch("own_open_paths", side_effect=lambda *args: (
-                {CHILD} if guard == "own open PR" and "check" in events else set()))
+                {CHILD} if guard == "own open PR" and "check" in events
+                and not any(batch["branch"] == BRANCH for batch in args[3]) else set()))
             patch("earlier_paths", side_effect=lambda paths: (
                 {CHILD: 12345} if guard == "earlier PR" and "check" in events else {}))
             patch("site_earliest", side_effect=lambda paths: (
@@ -308,7 +309,8 @@ class DependencyRecovery(TestCase):
                     args, CURRENT, {"targets": {}}, canonical(), root / "state.json", state,
                     plan, site, {CHILD} if active else set(),
                 )
-                self.assertFalse(state["batches"], "retries must go through the durable signed journal")
+                self.assertEqual(set(state["batches"]), {BRANCH} if guard == "own open PR" else set(),
+                                 "only existing batches belong in the ordinary batch journal")
             post_pr.assert_not_called()
             return events
 
@@ -345,3 +347,115 @@ class DependencyRecovery(TestCase):
                 events = self.exercise_recovery(replay=replay)
                 self.assertEqual(events.count("check"), 1)
                 self.assertEqual(events.count("signed"), 1)
+
+    def exercise_mixed_batch(self, status, *, open_pr=False, replacement=False):
+        plan, row, _ = fixture()
+        clean = "proofs/independent.lean"
+        contents = {row["git_blob"]: row["source"], git_blob(b"independent"): b"independent"}
+        child_blob = git_blob(b"other proof bytes") if replacement else row["git_blob"]
+        other = {"branch": "oma/batch-earlier-wave", "head": "6" * 40, "base": BASE,
+                 "files": {CHILD: child_blob, clean: git_blob(b"independent")},
+                 "status": status, "next_attempt": 0, "published": False}
+        with TemporaryDirectory() as temporary, ExitStack() as stack:
+            root = Path(temporary)
+            args = SimpleNamespace(math_work=root, oma=root, dry_run=False, formal_conjectures=root,
+                                   state_dir=root, site_key=None)
+            state = {"batches": {other["branch"]: other}, "receipts": {}, "external_prs": {}}
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            patch("load_dependency_recovery", return_value=plan)
+            patch("fetch_context", return_value=(CURRENT, {"targets": {}}, canonical()))
+            patch("load_starter_batches")
+            patch("sync_fork_main", return_value={})
+            patch("own_open_paths", return_value=set())
+            patch("checked_worker_candidates", return_value=[])
+            patch("archived_ready", return_value=[])
+            patch("retired_ready", return_value=[])
+            patch("earlier_paths", return_value={})
+            patch("git", side_effect=lambda *argv: contents[argv[-1]])
+            fresh = patch("fresh_checks", return_value={})
+            pr = {"html_url": f"https://github.com/{publisher.UPSTREAM}/pull/12344",
+                  "head": {"sha": other["head"]}, "state": "open"}
+            patch("existing_pr", return_value=pr if open_pr else None)
+            patch("fork_tip", return_value=other["head"])
+            patch("check_batch_inputs", return_value=True)
+            patch("tree", return_value={})
+            patch("worker_batch_authorized", return_value=True)
+            post = patch("create_pr", return_value=pr)
+            publisher.publish(args, root / "state.json", state, priority_paths=lambda _: set())
+            if replacement:
+                post.assert_called_once()
+                self.assertEqual(post.call_args.args[0]["files"][CHILD], child_blob)
+            else:
+                post.assert_not_called()
+            if open_pr or replacement:
+                self.assertEqual(other["status"], "open")
+                fresh.assert_not_called()
+            else:
+                self.assertEqual([r["path"] for r in fresh.call_args.args[4]], [clean])
+
+    def test_mixed_batches_recheck_only_unprotected_bytes_and_preserve_open_prs(self):
+        for status in ("ready", "retry"):
+            with self.subTest(prior_status=status):
+                self.exercise_mixed_batch(status)
+        self.exercise_mixed_batch("ready", open_pr=True)
+        self.exercise_mixed_batch("ready", replacement=True)
+
+    def test_intake_error_without_a_receipt_does_not_spend_the_retry(self):
+        _, row, original = fixture()
+        binding = {"gitBlob": row["git_blob"], "sha256": row["sha256"]}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / "site-submissions" / OTHER_SUBMISSION
+            directory.mkdir(parents=True)
+            (directory / "index.json").write_text(json.dumps({
+                "submission": OTHER_SUBMISSION, "files": {CHILD: binding},
+            }))
+            (directory / "manifest").write_text(original["manifest"])
+            record = dict(original, id=OTHER_SUBMISSION, receipts=[],
+                          rejected=[{"path": CHILD, "reason": "temporary intake error"}])
+            state = {}
+            with mock.patch.object(publisher, "site_request", return_value=(200, record)):
+                active, history = publisher.site_submissions(root, state, False)
+            self.assertFalse(active)
+            self.assertFalse(history)
+            self.assertEqual(state["site_receipt_origins"], [])
+
+    def test_unavailable_original_receipt_does_not_block_unrelated_ready_work(self):
+        plan, row, _ = fixture()
+        clean = "proofs/independent.lean"
+        raw = b"independent"
+        candidate = {"path": clean, "source": raw, "digest": hashlib.sha256(raw).hexdigest(), "worker": None}
+        with TemporaryDirectory() as temporary, ExitStack() as stack:
+            root = Path(temporary)
+            args = SimpleNamespace(math_work=root, oma=root, dry_run=False, formal_conjectures=root,
+                                   state_dir=root, site_key=root / "public-key")
+            state = {"batches": {}, "receipts": {}, "external_prs": {}}
+            def patch(name, **kwargs):
+                return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
+            def api(path):
+                if path == "/api/submissions/" + SUBMISSION:
+                    return 503, {}
+                self.assertEqual(path, "/api/submit")
+                return 200, {"mode": "live", "enabled": True, "receipts": {"open": True}, "limits": {}}
+            patch("site_request", side_effect=api)
+            patch("load_dependency_recovery", return_value=plan)
+            patch("fetch_context", return_value=(CURRENT, {"targets": {}}, canonical()))
+            patch("load_starter_batches")
+            patch("sync_fork_main", return_value={})
+            patch("own_open_paths", return_value=set())
+            patch("checked_worker_candidates", return_value=[])
+            patch("archived_ready", return_value=[row, candidate])
+            patch("retired_ready", return_value=[])
+            patch("earlier_paths", return_value={})
+            patch("site_earliest", return_value=set())
+            fresh = patch("fresh_checks", return_value={})
+            publisher.publish(args, root / "state.json", state, priority_paths=lambda _: set())
+            self.assertEqual([r["path"] for r in fresh.call_args.args[4]], [clean])
+
+    def test_reviewed_manifest_loads_all_exact_archived_sources_and_verdicts(self):
+        root = Path(__file__).resolve().parents[1]
+        plan = publisher.load_dependency_recovery(root, "HEAD")
+        self.assertEqual(len(plan["files"]), 73)
+        self.assertEqual(len(plan["source_batch"]["files"]), 76)
+        self.assertEqual({row["seq"] for row in plan["files"]}, set(range(11177, 11250)))
