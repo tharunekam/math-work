@@ -4374,3 +4374,113 @@ theorem positive_modulus_ringProductPalette_card_mul_bound
   exact H M hM A B
 
 end Fleet661
+
+namespace Fleet661
+
+open Filter Asymptotics
+
+/-- An actual balanced configuration attains the natural-number minimum. -/
+theorem minimalCrossDistances_attained
+    (X : Type*) [MetricSpace X] [Infinite X] (n : ℕ) :
+    ∃ A B : Finset X, A.card = n ∧ B.card = n ∧ Disjoint A B ∧
+      (Erdos661.crossDistanceSet A B).card = Erdos661.minimalCrossDistances X n := by
+  classical
+  obtain ⟨P, hP⟩ := Infinite.exists_subset_card_eq X (2 * n)
+  obtain ⟨A, hAP, hA⟩ := Finset.exists_subset_card_eq (show n ≤ P.card by omega)
+  have hB : (P \ A).card = n := by
+    rw [Finset.card_sdiff_of_subset hAP]
+    omega
+  exact Nat.sInf_mem (s := {m : ℕ | ∃ U V : Finset X,
+    U.card = n ∧ V.card = n ∧ Disjoint U V ∧ (Erdos661.crossDistanceSet U V).card = m})
+    ⟨_, A, P \ A, hA, hB, Finset.disjoint_sdiff, rfl⟩
+
+/-- Trim two oversized disjoint colors independently without enlarging their palette. -/
+theorem minimalCrossDistances_le_of_large_disjoint
+    {X : Type*} [MetricSpace X] (n : ℕ) (A B : Finset X)
+    (hA : n ≤ A.card) (hB : n ≤ B.card) (hAB : Disjoint A B) :
+    Erdos661.minimalCrossDistances X n ≤ (Erdos661.crossDistanceSet A B).card := by
+  classical
+  obtain ⟨U, hUA, hU⟩ := Finset.exists_subset_card_eq hA
+  obtain ⟨V, hVB, hV⟩ := Finset.exists_subset_card_eq hB
+  have hUV : Disjoint U V := Finset.disjoint_left.mpr fun _ hu hv =>
+    Finset.disjoint_left.mp hAB (hUA hu) (hVB hv)
+  have hmin : Erdos661.minimalCrossDistances X n ≤ (Erdos661.crossDistanceSet U V).card :=
+    Nat.sInf_le ⟨U, V, hU, hV, hUV, rfl⟩
+  exact hmin.trans (Finset.card_le_card (crossDistanceSet_mono hUA hVB))
+
+/-- Monotonicity holds for every infinite metric space. -/
+theorem minimalCrossDistances_monotone
+    (X : Type*) [MetricSpace X] [Infinite X] :
+    Monotone (Erdos661.minimalCrossDistances X) := by
+  intro n m hnm
+  obtain ⟨A, B, hA, hB, hAB, hcard⟩ := minimalCrossDistances_attained X m
+  rw [← hcard]
+  exact minimalCrossDistances_le_of_large_disjoint n A B
+    (hnm.trans hA.ge) (hnm.trans hB.ge) hAB
+
+/-- The Erdős scale grows by at most the oversampling factor on a capacity window. -/
+theorem erdosScale_le_of_bounded_capacity
+    (n m : ℕ) (C : ℝ) (hn : 2 ≤ n) (hnm : n ≤ m)
+    (hC : 0 ≤ C) (hm : (m : ℝ) ≤ C * (n : ℝ)) :
+    (m : ℝ) / Real.sqrt (Real.log (m : ℝ)) ≤
+      C * ((n : ℝ) / Real.sqrt (Real.log (n : ℝ))) := by
+  have hn1 : (1 : ℝ) < (n : ℝ) := by exact_mod_cast (show 1 < n by omega)
+  have hnm' : (n : ℝ) ≤ (m : ℝ) := by exact_mod_cast hnm
+  have hs : 0 < Real.sqrt (Real.log (n : ℝ)) := Real.sqrt_pos.2 (Real.log_pos hn1)
+  have hsm : Real.sqrt (Real.log (n : ℝ)) ≤ Real.sqrt (Real.log (m : ℝ)) :=
+    Real.sqrt_le_sqrt (Real.log_le_log (by linarith) hnm')
+  calc
+    _ ≤ (C * (n : ℝ)) / Real.sqrt (Real.log (m : ℝ)) :=
+      div_le_div_of_nonneg_right hm (Real.sqrt_nonneg _)
+    _ ≤ (C * (n : ℝ)) / Real.sqrt (Real.log (n : ℝ)) :=
+      div_le_div_of_nonneg_left (mul_nonneg hC (Nat.cast_nonneg n)) hs hsm
+    _ = _ := by ring
+
+/-- Exact all-cardinality criterion. A construction may supply a nearby larger capacity
+and oversized unequal colors. An unbounded gap between capacities is not assumed away. -/
+theorem erdos661_iff_bounded_capacity_windows
+    (C : ℝ) (hC : 1 ≤ C) :
+    ((fun n : ℕ => (Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n : ℝ))
+      =o[atTop] (fun n : ℕ => (n : ℝ) / Real.sqrt (Real.log (n : ℝ)))) ↔
+    ∀ c : ℝ, 0 < c → ∀ᶠ n : ℕ in atTop,
+      ∃ (m : ℕ) (A B : Finset (EuclideanSpace ℝ (Fin 2))),
+        n ≤ m ∧ (m : ℝ) ≤ C * (n : ℝ) ∧ m ≤ A.card ∧ m ≤ B.card ∧
+        Disjoint A B ∧ ((Erdos661.crossDistanceSet A B).card : ℝ) ≤
+          c * ((m : ℝ) / Real.sqrt (Real.log (m : ℝ))) := by
+  classical
+  constructor
+  · intro hl c hc
+    filter_upwards [hl.def hc] with n hn
+    obtain ⟨A, B, hA, hB, hAB, hcard⟩ :=
+      minimalCrossDistances_attained (EuclideanSpace ℝ (Fin 2)) n
+    refine ⟨n, A, B, le_rfl, ?_, hA.ge, hB.ge, hAB, ?_⟩
+    · simpa only [one_mul] using mul_le_mul_of_nonneg_right hC (Nat.cast_nonneg (α := ℝ) n)
+    · rw [hcard]
+      change ‖(Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n : ℝ)‖ ≤
+        c * ‖(n : ℝ) / Real.sqrt (Real.log (n : ℝ))‖ at hn
+      simpa only [Real.norm_of_nonneg (Nat.cast_nonneg _),
+        Real.norm_of_nonneg (div_nonneg (Nat.cast_nonneg n) (Real.sqrt_nonneg _))] using hn
+  · intro hw
+    apply Asymptotics.isLittleO_iff.mpr
+    intro c hc
+    have hC0 : 0 < C := by linarith
+    have he : 0 < c / C := div_pos hc hC0
+    filter_upwards [hw (c / C) he, eventually_ge_atTop (2 : ℕ)] with n hn hn2
+    obtain ⟨m, A, B, hnm, hcap, hA, hB, hAB, hpal⟩ := hn
+    have hmin : (Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n : ℝ) ≤
+        ((Erdos661.crossDistanceSet A B).card : ℝ) := by
+      exact_mod_cast minimalCrossDistances_le_of_large_disjoint n A B
+        (hnm.trans hA) (hnm.trans hB) hAB
+    change ‖(Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n : ℝ)‖ ≤
+        c * ‖(n : ℝ) / Real.sqrt (Real.log (n : ℝ))‖
+    rw [Real.norm_of_nonneg (Nat.cast_nonneg _),
+      Real.norm_of_nonneg (div_nonneg (Nat.cast_nonneg n) (Real.sqrt_nonneg _))]
+    calc
+      _ ≤ ((Erdos661.crossDistanceSet A B).card : ℝ) := hmin
+      _ ≤ (c / C) * ((m : ℝ) / Real.sqrt (Real.log (m : ℝ))) := hpal
+      _ ≤ (c / C) * (C * ((n : ℝ) / Real.sqrt (Real.log (n : ℝ)))) :=
+        mul_le_mul_of_nonneg_left
+          (erdosScale_le_of_bounded_capacity n m C hn2 hnm hC0.le hcap) he.le
+      _ = _ := by rw [← mul_assoc, div_mul_cancel₀ _ hC0.ne']
+
+end Fleet661
