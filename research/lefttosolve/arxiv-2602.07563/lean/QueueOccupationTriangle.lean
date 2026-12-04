@@ -35,10 +35,10 @@ theorem emptyLevel (m n k : ℕ) (z : ℂ) (i : ℕ) (hk : 0 < k) (hm : k ≤ m)
     (fun r hr => stageFlow hk hm hn hi hr hz) (outside le_rfl _ _ _)
   change incoming (i+1+1) 0 (endpoint nu u) = _
   rw [endpointMoment]
-  simp only [mixed,Nat.add_sub_cancel]
+  simp only [mixed,Nat.add_sub_cancel,Nat.cast_zero,zero_add,one_mul,F,rising,div_one]
   change (c 0 0)*u 0+(nu:ℂ)*occupation (i+1) 0 u =
-    incoming (i+1) 0 e + ((0:ℂ)+1)*t*(occupation (i+1) 1 u / rising nu 0)
-  simp only [c,Nat.choose_zero_right,Nat.cast_one,one_mul,zero_add,rising,div_one]
+    incoming (i+1) 0 e+t*occupation (i+1) 1 u
+  simp only [c,Nat.choose_zero_right,Nat.cast_one,one_mul]
   linear_combination h
 
 theorem top (m n k : ℕ) (z : ℂ) (i : ℕ) :
@@ -64,7 +64,7 @@ theorem column (m n k : ℕ) (z : ℂ) (i d : ℕ) (hi : 0 < i) :
   have hh : ((n-k+i:ℕ):ℂ) ≠ 0 := by exact_mod_cast (show n-k+i ≠ 0 by omega)
   unfold mixed price
   simp only [Nat.cast_add d, Nat.cast_one]
-  field_simp [hh] <;> ring
+  field_simp [hh]
 
 theorem evaluate_eq_total {m n k : ℕ} {z : ℂ}
     (hk : 0 < k) (hm : k ≤ m) (hn : k ≤ n) (hz : ‖z‖ < ((m:ℝ)*n)/k) :
