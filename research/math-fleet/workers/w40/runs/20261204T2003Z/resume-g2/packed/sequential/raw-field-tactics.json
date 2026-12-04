@@ -1,0 +1,47 @@
+[
+  {
+    "case": "Original n00039 clause and tree-leaf counts",
+    "tactic": "decide +kernel",
+    "source": "import PCase39Defs\nopen W40PackedBoardCase\ntheorem clause_count : formula.length = 161 := by decide +kernel\ntheorem leaf_count : tree.count = 9 := by decide +kernel\n#print axioms clause_count\n#print axioms leaf_count\n",
+    "source_sha256": "53f712587db87649b998fd900723b34caf8e8c155d8c94d6fe92c6825127e952",
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+      "--json",
+      "RawCaseFieldsKernel.lean"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.291,
+    "max_rss_kib": 496564,
+    "stdout": "{\"caption\":\"\",\"data\":\"'clause_count' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":5},\"fileName\":\"RawCaseFieldsKernel.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":5},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'leaf_count' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"RawCaseFieldsKernel.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}\n"
+  },
+  {
+    "case": "Original n00039 clause and tree-leaf counts",
+    "tactic": "cbv",
+    "source": "import PCase39Defs\nopen W40PackedBoardCase\ntheorem clause_count : formula.length = 161 := by cbv\ntheorem leaf_count : tree.count = 9 := by cbv\n#print axioms clause_count\n#print axioms leaf_count\n",
+    "source_sha256": "0a3377feabc4d1217f72e5dded0d0abb49a4bc30df0b0c3294f4509560f70d05",
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+      "--json",
+      "RawCaseFieldsCbv.lean"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.3,
+    "max_rss_kib": 498004,
+    "stdout": "{\"caption\":\"\",\"data\":\"'clause_count' depends on axioms: [propext]\",\"endPos\":{\"column\":6,\"line\":5},\"fileName\":\"RawCaseFieldsCbv.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":5},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'leaf_count' depends on axioms: [propext]\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"RawCaseFieldsCbv.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}\n"
+  },
+  {
+    "case": "Original n00039 clause and tree-leaf counts",
+    "tactic": "decide_cbv",
+    "source": "import PCase39Defs\nopen W40PackedBoardCase\ntheorem clause_count : formula.length = 161 := by decide_cbv\ntheorem leaf_count : tree.count = 9 := by decide_cbv\n#print axioms clause_count\n#print axioms leaf_count\n",
+    "source_sha256": "735140dea46eeaa61cb0b1c61c3e516f1973f084d7f3a3949cd0edb4faa5663d",
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+      "--json",
+      "RawCaseFieldsDecideCbv.lean"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.816,
+    "max_rss_kib": 494836,
+    "stdout": "{\"caption\":\"\",\"data\":\"'clause_count' depends on axioms: [propext]\",\"endPos\":{\"column\":6,\"line\":5},\"fileName\":\"RawCaseFieldsDecideCbv.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":5},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'leaf_count' depends on axioms: [propext]\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"RawCaseFieldsDecideCbv.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}\n"
+  }
+]
