@@ -56,7 +56,7 @@ theorem energy_budget (g e v : ℝ) (hg : 0 ≤ g) (h1 : g ≤ 1)
     nlinarith
   · have ve : v ≤ (3/2)*g := by
       by_contra! hn
-      have hp := mul_pos hn (show 0 < v+(3/2)*g by linarith)
+      have hp := mul_pos (sub_pos.mpr hn) (show 0 < v+(3/2)*g by linarith)
       nlinarith [mul_nonneg (show 0 ≤ g-1/2 by linarith) (show 0 ≤ g by linarith)]
     have het := mul_le_mul_of_nonneg_right ve he
     have hb := mul_nonneg (sub_nonneg.mpr h1) (sq_nonneg e)

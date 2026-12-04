@@ -50,6 +50,9 @@ theorem dual_split {a r : ℝ} (ha : a < 1) (t : ℂ) (ht : 1+(1-(a:ℂ))*t ≠ 
     ((((1-r)/(1-a):ℝ):ℂ)) + (((r-a)/(1-a):ℝ):ℂ)/(1+(1-(a:ℂ))*t) := by
   have hd : 1-(a:ℂ) ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast (ne_of_gt ha))
   push_cast
-  field_simp [hd,ht] <;> ring
+  apply (div_eq_iff ht).2
+  rw [add_mul, div_mul_cancel₀ _ ht, div_mul_eq_mul_div, ← add_div]
+  apply (eq_div_iff hd).2
+  ring
 
 end WastlundQueueUpperEnvelope

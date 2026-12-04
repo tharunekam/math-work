@@ -61,7 +61,7 @@ theorem reach_weight (s : ℝ) (hs : 0 ≤ s) (h l : ℕ) :
       _ = ((h+l+1:ℕ):ℝ)*(ladder s (h+l)*reach s h l*(h.factorial:ℝ)) := by
         change ((s+(h+l+1:ℕ))*ladder s (h+l))*(_/(s+(h+l+1:ℕ))*reach s h l)*(h.factorial:ℝ) = _
         field_simp [hp] <;> ring
-      _ = _ := by rw [ih,Nat.factorial_succ,Nat.cast_mul]; ring
+      _ = _ := by rw [ih,← Nat.add_assoc h l 1,Nat.factorial_succ,Nat.cast_mul]; ring
 
 /-- The nondecreasing pivot product is also the falling factorial used in the
 price-zero no-death prefix. -/
