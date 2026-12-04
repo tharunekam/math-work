@@ -7,9 +7,9 @@ Worker branch: research/math-fleet/w25 in tharunekam/math-work.
 Prior run: completion-support-3dc47d81-20261204, operations generation1.  
 Status: IN_PROGRESS. No complete proof, official checker acceptance, root submission PR, upstream merge, or prize award exists from this work.
 
-Read the current agent-operations and math-fleet-control registries before doing work. The registry, not this note, determines ownership. The foreground owner continues research. Any scheduled continuation must yield while its lease is live; a future release will identify an immutable checkpoint in the authoritative registry. A successor must use a new public run ID and obtain the next generation through the unchanged planner and CAS protocol. Preserve every other owner's active branch and publication intent.
+Read the current agent-operations and math-fleet-control registries before doing work. The registry, not this note, determines ownership. The current execution has finished its reviewed research round and is preparing a guarded release with this immutable checkpoint. Until the operations registry actually records that release or expiry, the current owner remains authoritative. A scheduled continuation must yield to any live owner. A successor must use a new public run ID and obtain the next generation through the unchanged planner and CAS protocol. Preserve every other owner's active branch and publication intent.
 
-An hourly continuation task for this exact target is enabled, with live-owner guards and no routine status notifications. This is a configured schedule, not a claim that a future proof or merge is guaranteed. At an execution boundary save substantive edits and release the research lease with the immutable checkpoint so the next run can resume. Do not mark the full target READY_FOR_PUBLISH until its exact statement is proved and checked.
+An hourly continuation task for this exact target is enabled, with live-owner guards and no routine status notifications. Its first run at 07:55–07:56 UTC correctly yielded to the live foreground claim, with no duplicate research or repository changes. This is a configured schedule, not a claim that a future proof or merge is guaranteed. At an execution boundary save substantive edits and release the research lease with the immutable checkpoint so the next run can resume. Do not mark the full target READY_FOR_PUBLISH until its exact statement is proved and checked.
 
 ## Complete Lean packet
 
@@ -50,3 +50,13 @@ The07:31UTC closure audit found no new review/CI/conflict repair on upstream PR1
 ## Publication after an actual full solution
 
 Refresh exact upstream main and toolchain. Verify the exact registered theorem with no sorry/admit/native_decide/custom axioms, preserve the full official receipt, and independently review the same bytes. Create a clean submission branch from lefttosolve2/open-math-agents:main, push only required submission files to tharunekam/open-math-agents, and open a [batch] PR targeting upstream main. Reconcile after any502/timeout before retrying. If fork writes remain unavailable, save a complete READY_FOR_PUBLISH packet for the existing CLI publisher. Record completion only after verifying the same proof on canonical upstream main.
+
+## Latest reviewed approaches
+
+Read these before choosing the next proof strategy:
+
+1. `analytic/exceptional-set-route.md` and its independent review give an omitted-prime obstruction to lower-tail concentration at the actual progression mean, with a fixed-modulus extension to the unweighted indicator count. They distinguish the finite physical-grid density from the full-period density. The complete Euler product of the physical grid evaluates the unknown count itself. The live route is a positive conservative baseline at a feasible finite conductor plus a sufficiently strong lower-deviation bound, not the refuted mean-centered estimate.
+2. `generating-functions/MIXED_PHASE_DESCENT.md` gives the exact positive mixed-digit recurrence and its integer-height pruning. At M=15^h>2n, an allowed residual circle must meet the central box with both absolute coordinates at most sqrt(n). Local unit circles have16M/15 points, but their total size does not establish this intersection. The fixed low-digit selector and isolated-unit-section shortcuts have explicit obstructions.
+3. `independent-attack/covering-height.md` proves the exact58-bit tail-prime-product lower bound for covering310 offsets, with two independently implemented exact checkers. The CRT modulus consequence M>=2^119 does not exclude a much smaller actual integer that is a residue of that large modulus. Fixed-core, large-prime patching also obeys the explicit cubic-cost inequality. Any further counterexample construction must account for these height and order constraints.
+
+The exact source manifest includes these files and every new review/replay receipt. The ordinary mathematical results in this round have not been formalized in Lean. No new proof declaration or upstream acceptance was produced in this round.
