@@ -19,6 +19,12 @@ example {V : Type} (G : SimpleGraph V) {I : Finset V} {v : V} :
 example {V : Type} (G : SimpleGraph V) (I : Finset V) :
     positivePrivateRoots G I ⊆ I := positivePrivateRoots_subset G I
 
+example {V : Type} [Finite V] (G : SimpleGraph V) :
+    ∃ I : Finset V, G.IsMaximumIndepSet I ∧
+      ∀ J : Finset V, G.IsMaximumIndepSet J →
+        (positivePrivateRoots G J).card ≤ (positivePrivateRoots G I).card :=
+  private_optimal_maximum_exists G
+
 example {V : Type} [Finite V] [DecidableEq V] (G : SimpleGraph V)
     {I J : Finset V} (hI : G.IsMaximumIndepSet I)
     (hoptimal : ∀ K : Finset V, G.IsMaximumIndepSet K →
@@ -70,6 +76,7 @@ example {V : Type} [Finite V] [DecidableEq V] (G : SimpleGraph V)
 #print axioms Erdos159Research.finset_gains_le_losses_of_card_le
 #print axioms Erdos159Research.mem_positivePrivateRoots
 #print axioms Erdos159Research.positivePrivateRoots_subset
+#print axioms Erdos159Research.private_optimal_maximum_exists
 #print axioms Erdos159Research.private_optimal_gains_le_losses
 #print axioms Erdos159Research.private_optimal_erased_gains_le_losses
 #print axioms Erdos159Research.mem_erased_positivePrivateRoots

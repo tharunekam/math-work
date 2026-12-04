@@ -68,6 +68,22 @@ def IsPrivateOptimalMaximum [Finite V] (I : Finset V) : Prop :=
     ∀ J : Finset V, G.IsMaximumIndepSet J →
       (positivePrivateRoots G J).card ≤ (positivePrivateRoots G I).card
 
+/-- Every finite graph admits a maximum independent set with maximal primary score. -/
+theorem private_optimal_maximum_exists [Finite V] :
+    ∃ I : Finset V, IsPrivateOptimalMaximum G I := by
+  classical
+  letI : Fintype V := Fintype.ofFinite V
+  let choices : Finset (Finset V) :=
+    Finset.univ.filter (fun I : Finset V => G.IsMaximumIndepSet I)
+  have hchoices : choices.Nonempty := by
+    obtain ⟨I, hI⟩ := SimpleGraph.maximumIndepSet_exists (G := G)
+    exact ⟨I, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hI⟩⟩
+  obtain ⟨I, hI, hoptimal⟩ := Finset.exists_max_image choices
+    (fun J => (positivePrivateRoots G J).card) hchoices
+  refine ⟨I, (Finset.mem_filter.mp hI).2, ?_⟩
+  intro J hJ
+  exact hoptimal J (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hJ⟩)
+
 /-- Primary optimality bounds all gained positive roots by all lost positive roots. -/
 theorem private_optimal_gains_le_losses [Finite V] [DecidableEq V]
     {I J : Finset V} (hI : IsPrivateOptimalMaximum G I)
