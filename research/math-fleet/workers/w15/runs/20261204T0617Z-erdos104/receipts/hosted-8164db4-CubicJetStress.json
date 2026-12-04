@@ -1,0 +1,136 @@
+{
+  "kind": "archived_hosted_research_helper",
+  "run_id": 47296747179,
+  "head_sha": "8164db484b646bb93af54a57dcb36b228ce1fff6",
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47296747179",
+  "overall_conclusion": "failure",
+  "this_helper_passed": false,
+  "official_checker_run": false,
+  "full_target_complete": false,
+  "pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "matches_current_source": true,
+  "helper": {
+    "path": "CubicJetStress.lean",
+    "declarations": [
+      "CubicJetStress.thirteen_row_stress",
+      "CubicJetStress.radical_residual_gt",
+      "CubicJetStress.weighted_scaled_radial_eq",
+      "CubicJetStress.weighted_scaled_radial_pos",
+      "CubicJetStress.no_scaled_radial_solution"
+    ],
+    "status": "failed",
+    "source_sha256": "f86c9ce9af60c792248f56dc12316c608d582164426cf63a5bfe2063faedd2a5",
+    "source_git_blob_sha1": "1ba25b516a1122808d0477bd9ce39bd290f180b3",
+    "source_bytes": 5506,
+    "expected_sha256": "f86c9ce9af60c792248f56dc12316c608d582164426cf63a5bfe2063faedd2a5",
+    "source_hash_matches": true,
+    "declarations_match_manifest": true,
+    "theorem_inventory_matches": true,
+    "forbidden_source_tokens": [],
+    "exit_code": 1,
+    "timed_out": false,
+    "command": {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--stdin",
+        "--json",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "timeout_seconds": 900,
+      "started_at": "2026-12-04T08:28:30.631717+00:00",
+      "stdin_sha256": "cd369253969cb40ab5b6481d39a1699bd7ab40bf8b89bc20f325526d3e53015c",
+      "environment": {
+        "ELAN_HOME": "/home/runner/work/_temp/w15-erdos104-research/elan",
+        "LEAN_NUM_THREADS": "1",
+        "XDG_CACHE_HOME": "/home/runner/work/_temp/w15-erdos104-research/cache"
+      },
+      "pid": 6572,
+      "exit_code": 1,
+      "timed_out": false,
+      "completed_at": "2026-12-04T08:28:33.552576+00:00",
+      "elapsed_seconds": 2.9208848279999984,
+      "stdout_sha256": "5c6805101677b28e0e4b6a6262282cdf8cf8fc5fcb26ded042be73a0f8e4cb8f",
+      "stdout_path": "commands/helper-18-CubicJetStress/stdout.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_path": "commands/helper-18-CubicJetStress/stderr.log"
+    },
+    "audited_input_sha256": "cd369253969cb40ab5b6481d39a1699bd7ab40bf8b89bc20f325526d3e53015c",
+    "audit_marker": "W15_RESEARCH_AUDIT_8fa19843265f441f948da68db5dd4610",
+    "audit_marker_line": 121,
+    "audit_report_lines": {
+      "CubicJetStress.thirteen_row_stress": 122,
+      "CubicJetStress.radical_residual_gt": 123,
+      "CubicJetStress.weighted_scaled_radial_eq": 124,
+      "CubicJetStress.weighted_scaled_radial_pos": 125,
+      "CubicJetStress.no_scaled_radial_solution": 126
+    },
+    "audit": {
+      "passed": false,
+      "axioms": {
+        "CubicJetStress.thirteen_row_stress": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CubicJetStress.radical_residual_gt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CubicJetStress.weighted_scaled_radial_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CubicJetStress.weighted_scaled_radial_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CubicJetStress.no_scaled_radial_solution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "issues": [
+        "Lean reported 1 compiler error diagnostic(s)."
+      ],
+      "compiler_errors": [
+        {
+          "caption": "",
+          "data": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+          "endPos": {
+            "column": 44,
+            "line": 95
+          },
+          "fileName": "<stdin>",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "linter.unnecessarySeqFocus",
+          "pos": {
+            "column": 41,
+            "line": 95
+          },
+          "severity": "error"
+        }
+      ],
+      "unstructured_stdout": []
+    },
+    "source_unchanged": true
+  },
+  "stdout": "{\"caption\":\"\",\"data\":\"Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\\n\\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\",\"endPos\":{\"column\":44,\"line\":95},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"linter.unnecessarySeqFocus\",\"pos\":{\"column\":41,\"line\":95},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.thirteen_row_stress' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":115},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":115},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.radical_residual_gt' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":116},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":116},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.weighted_scaled_radial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":117},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":117},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.weighted_scaled_radial_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":118},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":118},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.no_scaled_radial_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":119},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":119},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"W15_RESEARCH_AUDIT_8fa19843265f441f948da68db5dd4610\",\"endPos\":{\"column\":6,\"line\":121},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":121},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.thirteen_row_stress' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":122},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":122},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.radical_residual_gt' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":123},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":123},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.weighted_scaled_radial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":124},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":124},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.weighted_scaled_radial_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":125},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":125},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'CubicJetStress.no_scaled_radial_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":126},\"fileName\":\"<stdin>\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":126},\"severity\":\"information\"}\n",
+  "stderr": "",
+  "archive": "hosted-research-8164db4.zip"
+}

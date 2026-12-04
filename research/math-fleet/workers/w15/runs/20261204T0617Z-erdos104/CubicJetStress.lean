@@ -92,7 +92,8 @@ theorem weighted_scaled_radial_eq :
   calc
     weightedD scaledRadial = 3780000 - 12000 * Real.sqrt 50 - 1310400 * Real.sqrt 26 +
         835200 * Real.sqrt 29 - 367200 * Real.sqrt 34 + 98400 * Real.sqrt 41 := by
-      norm_num [weightedD, scaledRadial] <;> ring
+      norm_num [weightedD, scaledRadial]
+      ring
     _ = _ := by rw [h50]; ring
 
 /-- The prescribed radial D column gives strictly positive stress. -/

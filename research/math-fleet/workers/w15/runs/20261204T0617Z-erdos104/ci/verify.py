@@ -189,6 +189,14 @@ DECLARATIONS["CubicJetStress.lean"] = [
 ]
 
 
+DECLARATIONS["CubicProjectiveClosure.lean"] = [
+    "CubicProjectiveClosure.intersectJoins_incident",
+    "CubicProjectiveClosure.pointFive_eq",
+    "CubicProjectiveClosure.pointNegTwo_on_line",
+    "CubicProjectiveClosure.omitted_determinant"
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 

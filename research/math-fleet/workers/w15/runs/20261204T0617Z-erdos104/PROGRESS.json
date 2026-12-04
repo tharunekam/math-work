@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:27:10Z",
+  "updated_at": "2026-12-04T08:29:47Z",
   "worker": "w15",
   "problem_id": "Erdos104.erdos_104",
   "status": "IN_PROGRESS",
@@ -232,21 +232,26 @@
   "pending_verification": [
     {
       "file": "CubicJetStress.lean",
-      "source_sha256": "f86c9ce9af60c792248f56dc12316c608d582164426cf63a5bfe2063faedd2a5",
+      "source_sha256": "056944271bef2cee71c030999a66efcebd32ee52aa387cbdaab19c1f8e23603d",
+      "status": "CORRECTED_PENDING_PINNED_HOSTED",
+      "scope": "Finite stress and positive radical residual; one unnecessary tactic sequencing marker removed."
+    },
+    {
+      "file": "CubicProjectiveClosure.lean",
+      "source_sha256": "0559704f6947812051bbac39f164580c617c4e42505d8069977db917204e450f",
       "status": "PENDING_PINNED_HOSTED",
-      "scope": "A thirteen-row finite stress and its exact positive radical residual; distinct from the application to every C² deformation or the unrestricted theorem."
+      "scope": "Polynomial join/meet construction and omitted determinant in a fixed projective frame. Nondegeneracy and local analytic consequence remain separate."
     }
   ],
   "latest_hosted_attempt": {
-    "run_id": 47295403512,
-    "head_sha": "7a976143d07c9d2a892a91b4317dbf83a510d454",
-    "url": "https://github.com/tharunekam/math-work/actions/runs/47295403512",
-    "status": "completed",
-    "conclusion": "success",
-    "receipt": "receipts/hosted-research-7a97614.json",
-    "archive": "receipts/hosted-research-7a97614.zip",
-    "archive_sha256": "482cd22e1d313fe744b4c4bc784c991872d5b3e61e57d646f6d4196d3a5da559",
-    "accepted_file_count": 17
+    "run_id": 47296747179,
+    "head_sha": "8164db484b646bb93af54a57dcb36b228ce1fff6",
+    "conclusion": "failure",
+    "previous_seventeen": "passed",
+    "failed_source": "CubicJetStress.lean",
+    "diagnostic": "Only unnecessarySeqFocus lint at line 95; correction splits the tactics across two lines, preserving the proof statement.",
+    "receipt": "receipts/hosted-research-8164db4.json",
+    "archive": "receipts/hosted-research-8164db4.zip"
   },
   "local_runtime_note": "A shared local direct-Lean check timed out after600s with no output, although the exact DensityPreservingBins source passed two fresh hosted checks. Prefer pinned hosted verification for current integrations; local waits must be bounded."
 }
