@@ -9,7 +9,7 @@ variable {K : Type*} [Field K] [CharP K 2]
 Replacing the parameter by its inverse selects the partner at increment one. -/
 def normOneLift (w : K) : K := (w^2+1)⁻¹
 
-private theorem lift_square_add (a b : K) : (a+b)^2=a^2+b^2 := by
+theorem lift_square_add (a b : K) : (a+b)^2=a^2+b^2 := by
   change (a+b)^(2^1)=a^(2^1)+b^(2^1)
   rw [add_pow_char_pow]
 

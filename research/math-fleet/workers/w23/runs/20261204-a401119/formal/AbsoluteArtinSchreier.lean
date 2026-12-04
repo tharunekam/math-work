@@ -1,3 +1,4 @@
+import OMAStatements.S_oeis_a401119
 import Mathlib
 
 namespace MathFleet.W23.A401119
@@ -7,11 +8,11 @@ variable {K : Type*} [Field K] [CharP K 2]
 /-- Absolute trace polynomial evaluated at x; defined without a finiteness assumption. -/
 def asTraceSum (n : ℕ) (x : K) : K := ∑ i ∈ Finset.range n, x^(2^i)
 
-private theorem as_square_add (a b : K) : (a+b)^2=a^2+b^2 := by
+theorem as_square_add (a b : K) : (a+b)^2=a^2+b^2 := by
   change (a+b)^(2^1)=a^(2^1)+b^(2^1)
   rw [add_pow_char_pow]
 
-private theorem as_frob_succ (x : K) (n : ℕ) : (x^(2^n))^2=x^(2^(n+1)) := by
+theorem as_frob_succ (x : K) (n : ℕ) : (x^(2^n))^2=x^(2^(n+1)) := by
   rw [←pow_mul,pow_succ 2 n]
 
 theorem asTraceSum_succ (n : ℕ) (x : K) :
@@ -68,7 +69,7 @@ def asWeighted (a β : K) : ℕ → K
   | 0 => 0
   | n+1 => asWeighted a β n + asTraceSum n β * a^(2^n)
 
-private theorem as_weight_step {W B T b X : K} (ih : W^2+W=B*X+b*T^2) :
+theorem as_weight_step {W B T b X : K} (ih : W^2+W=B*X+b*T^2) :
     (W+B*X)^2+(W+B*X)=(B^2+b)*X^2+b*(T+X)^2 := by
   have hcancel (u v : K) : (u+v)+u=v := by
     rw [add_right_comm,CharTwo.add_self_eq_zero,zero_add]
