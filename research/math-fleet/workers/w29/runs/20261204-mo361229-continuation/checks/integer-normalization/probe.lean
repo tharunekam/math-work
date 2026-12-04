@@ -991,7 +991,9 @@ theorem exists_integer_open_normalization_of_generic (A B : Type)
     [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ n : ℕ,
       ∃ f : MvPolynomial (Fin n) (Localization.Away z) →+* Localization.Away (z : A),
-        Function.Injective f ∧ f.IsIntegral := by
+        Function.Injective f ∧ RingHom.IsIntegral
+          (R := MvPolynomial (Fin n) (Localization.Away z))
+          (A := Localization.Away (z : A)) f := by
   classical
   obtain ⟨n, g, hg, hgi, hx⟩ := exists_lifted_generic_normalization A B
   choose x hx using hx
@@ -1090,7 +1092,9 @@ theorem exists_integer_open_normalization (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ n : ℕ,
       ∃ f : MvPolynomial (Fin n) (Localization.Away z) →+* Localization.Away (z : A),
-        Function.Injective f ∧ f.IsIntegral := by
+        Function.Injective f ∧ RingHom.IsIntegral
+          (R := MvPolynomial (Fin n) (Localization.Away z))
+          (A := Localization.Away (z : A)) f := by
   let B := ℚ ⊗[ℤ] A
   have hM : Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ) ≤ nonZeroDivisors A := by
     rintro r ⟨z, hz, rfl⟩

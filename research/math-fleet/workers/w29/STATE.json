@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-04T19:01:53Z",
+  "updated_at": "2026-12-04T19:06:12Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "6416bf75eda3a93a36783e9bef0ec17eaf5817bc",
@@ -610,7 +610,7 @@
       },
       "integer-normalization": {
         "status": "REQUESTED_REPAIR",
-        "sha256": "437e2c5944433f1c87c10a9f260b9e99f23739af36ead3f840b3cc00fd99c24a",
+        "sha256": "2b819a58e56b5a5916d2d1dbf4ec34b5fee0aafc5a1c747128692894535ad3ab",
         "requested_helpers": [
           "ProfiniteDomain.Components.exists_common_integral_multiple",
           "ProfiniteDomain.Components.exists_integral_multiple_generators",
@@ -628,8 +628,8 @@
           "ProfiniteDomain.Components.exists_uniform_integer_open_dimension"
         ],
         "source_file": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/lean/IntegerOpenNormalization.lean",
-        "previous_failed_run": 47402264857,
-        "diagnosis": "RingHom semiring-instance transparency prevented statement elaboration; enable the standard elaborator transparency options and use explicit polynomial ringHom extensionality."
+        "previous_failed_run": 47403269116,
+        "diagnosis": "Explicit source and target parameters fix RingHom.IsIntegral metavariable inference; unchanged mathematical statement."
       },
       "elementary-curves": {
         "status": "REQUESTED",
@@ -642,13 +642,15 @@
         ]
       },
       "generic-line-counting": {
-        "status": "REQUESTED",
-        "sha256": "9e334c797151575a0e87e0c0366760cffe6fb7ff522b25e568aa9848b9f9596f",
+        "status": "REQUESTED_REPAIR",
+        "sha256": "e80fd77e5c256f150d7ad77c759b932b7032e65b749818d5d557729d4163e426",
         "requested_helpers": [
           "ProfiniteDomain.PointBounds.sum_card_lineFibers",
           "ProfiniteDomain.PointBounds.sum_error_le_good_bad",
           "ProfiniteDomain.PointBounds.relative_error_of_incidence"
-        ]
+        ],
+        "previous_failed_run": 47403268940,
+        "diagnosis": "Prove the recovered line intercept function explicitly before dependent-pair simplification; use explicit ordered-addition and positive-factor cancellation."
       },
       "dedekind-pole": {
         "status": "REQUESTED",

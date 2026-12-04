@@ -1,0 +1,106 @@
+{
+  "run": 47403268940,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47403268940",
+  "source_commit": "921e4f34f6e51a63c71116d5862491410d624272",
+  "source_sha256": "9e334c797151575a0e87e0c0366760cffe6fb7ff522b25e568aa9848b9f9596f",
+  "verified_manifest_entries": 36,
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_exit": 1,
+  "compiler_seconds": 12.592,
+  "complete_research_check": false,
+  "warning_count": 2,
+  "error_count": 4,
+  "declared_scope": "Count incidences with graph lines exactly and derive a quantitative normalized error from good and exceptional curve fibers.",
+  "accepted_requested": [],
+  "axiom_dependencies": {},
+  "archive_sha256": "95e873c4589312e287a73d478729e8372248ef2b6045739c0678789838ed3ccf",
+  "archive_bytes": 30101,
+  "errors": [
+    {
+      "caption": "",
+      "data": "unsolved goals\nK : Type u_1\ninst\u271d : CommRing K\nn : \u2115\nP : (Fin (n + 1) \u2192 K) \u00d7 K \u2192 Prop\na b : Fin n \u2192 K\nt y : K\nh : P (lineCoordinates (a, b).1 (a, b).2 (t, y).1, (t, y).2)\n\u22a2 \u27e8(fun i => Fin.cons t (fun i => a i + b i * t) i.succ - b i * Fin.cons t (fun i => a i + b i * t) 0, b),\n      \u27e8(t, y), \u22ef\u27e9\u27e9 =\n    \u27e8(a, b), \u27e8(t, y), h\u27e9\u27e9",
+      "endPos": {
+        "column": 83,
+        "line": 28
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 16,
+        "line": 26
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Application type mismatch: The argument\n  add_le_add_left hm ?m.316\nhas type\n  B * (D * q) + ?m.316 \u2264 \u03b4 * L ^ 2 * (D * q) + ?m.316\nbut is expected to have type\n  L ^ 2 * (\u03b5 * q) + B * (D * q) \u2264 L ^ 2 * (\u03b5 * q) + \u03b4 * L ^ 2 * (D * q)\nin the application\n  LE.le.trans bound (add_le_add_left hm ?m.316)",
+      "endPos": {
+        "column": 42,
+        "line": 81
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 20,
+        "line": 81
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression\n  mul_le_mul_right ?m.342\nof type\n  \u2200 (a : ?m.336), a * ?m.340 \u2264 a * ?m.341",
+      "endPos": {
+        "column": 37,
+        "line": 83
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "lean.invalidField._namedError",
+      "pos": {
+        "column": 35,
+        "line": 83
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Application type mismatch: The argument\n  hL\nhas type\n  0 < L\nbut is expected to have type\n  ?m.340 \u2264 ?m.341\nin the application\n  mul_le_mul_right hL",
+      "endPos": {
+        "column": 33,
+        "line": 83
+      },
+      "fileName": "/probe/probe.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 31,
+        "line": 83
+      },
+      "severity": "error"
+    }
+  ],
+  "error_context": [
+    {
+      "line": 26,
+      "source": "    \u27e8((fun i => v.1.1.1 i.succ - v.2 i * v.1.1.1 0), v.2),\n      \u27e8(v.1.1.1 0, v.1.1.2), by\n        simpa only [lineCoordinates_recover] using v.1.2\u27e9\u27e9\n  left_inv v := by\n    rcases v with \u27e8\u27e8a, b\u27e9, \u27e8\u27e8t, y\u27e9, h\u27e9\u27e9\n    simp only [lineCoordinates, Fin.cons_zero, Fin.cons_succ, add_sub_cancel_right]\n  right_inv v := by"
+    },
+    {
+      "line": 81,
+      "source": "  have hs : |N - L * q| * L \u2264 ((\u03b5 + D * \u03b4) * (L * q)) * L := by\n    calc\n      _ \u2264 L ^ 2 * (\u03b5 * q) + (\u03b4 * L ^ 2) * (D * q) :=\n        bound.trans (add_le_add_left hm _)\n      _ = _ := by ring\n  have hr := (mul_le_mul_right hL).mp hs\n  calc"
+    },
+    {
+      "line": 83,
+      "source": "      _ \u2264 L ^ 2 * (\u03b5 * q) + (\u03b4 * L ^ 2) * (D * q) :=\n        bound.trans (add_le_add_left hm _)\n      _ = _ := by ring\n  have hr := (mul_le_mul_right hL).mp hs\n  calc\n    _ = |N - L * q| / (L * q) := by\n      rw [div_sub_one hLq.ne', abs_div, abs_of_pos hLq]"
+    },
+    {
+      "line": 83,
+      "source": "      _ \u2264 L ^ 2 * (\u03b5 * q) + (\u03b4 * L ^ 2) * (D * q) :=\n        bound.trans (add_le_add_left hm _)\n      _ = _ := by ring\n  have hr := (mul_le_mul_right hL).mp hs\n  calc\n    _ = |N - L * q| / (L * q) := by\n      rw [div_sub_one hLq.ne', abs_div, abs_of_pos hLq]"
+    }
+  ]
+}

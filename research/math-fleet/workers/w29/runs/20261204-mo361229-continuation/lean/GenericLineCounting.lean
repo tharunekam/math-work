@@ -25,7 +25,11 @@ noncomputable def lineIncidenceEquiv {K : Type*} [CommRing K] {n : ℕ}
         simpa only [lineCoordinates_recover] using v.1.2⟩⟩
   left_inv v := by
     rcases v with ⟨⟨a, b⟩, ⟨⟨t, y⟩, h⟩⟩
-    simp only [lineCoordinates, Fin.cons_zero, Fin.cons_succ, add_sub_cancel_right]
+    have ha : (fun i => lineCoordinates a b t i.succ -
+        b i * lineCoordinates a b t 0) = a := by
+      funext i
+      simp [lineCoordinates]
+    simpa only [ha]
   right_inv v := by
     rcases v with ⟨⟨⟨x, y⟩, h⟩, b⟩
     simp only [lineCoordinates_recover]
@@ -78,9 +82,12 @@ theorem relative_error_of_incidence
   have hs : |N - L * q| * L ≤ ((ε + D * δ) * (L * q)) * L := by
     calc
       _ ≤ L ^ 2 * (ε * q) + (δ * L ^ 2) * (D * q) :=
-        bound.trans (add_le_add_left hm _)
+        bound.trans (add_le_add le_rfl hm)
       _ = _ := by ring
-  have hr := (mul_le_mul_right hL).mp hs
+  have hr : |N - L * q| ≤ (ε + D * δ) * (L * q) := by
+    by_contra hn
+    have hp := mul_pos (sub_pos.mpr (lt_of_not_ge hn)) hL
+    nlinarith [hs]
   calc
     _ = |N - L * q| / (L * q) := by
       rw [div_sub_one hLq.ne', abs_div, abs_of_pos hLq]
