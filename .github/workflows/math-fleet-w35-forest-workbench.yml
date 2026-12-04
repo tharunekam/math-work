@@ -1,0 +1,226 @@
+name: W35 forest helper workbench
+on:
+  push:
+    branches: [research/math-fleet/w35]
+    paths:
+      - .github/workflows/math-fleet-w35-forest-workbench.yml
+      - research/math-fleet/workers/w35/forest-workbench/run.py
+      - research/math-fleet/workers/w35/forest-workbench/telemetry.py
+      - research/math-fleet/workers/w35/forest-workbench/manifest.json
+      - research/math-fleet/workers/w35/forest-workbench/signatures.json
+      - research/math-fleet/workers/w35/forest-workbench/specs.json
+      - research/math-fleet/workers/w35/forest-workbench/warmup.py
+      - research/math-fleet/workers/w35/forest-workbench/origin.json
+      - research/math-fleet/workers/w35/forest-workbench/canonical-cache.json
+      - research/math-fleet/workers/w35/forest-workbench/canonical-cache.tar.gz
+      - research/math-fleet/workers/w35/forest-workbench/sources/**
+      - research/math-fleet/workers/w35/hosted/helper_verify.py
+      - research/math-fleet/workers/w35/hosted/verify.py
+      - research/math-fleet/workers/w35/hosted/elan-init.sh
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w35-forest-workbench
+  cancel-in-progress: false
+jobs:
+  check-forest-workbench:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w35'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Check out immutable diagnostic evidence
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/math-fleet-w35-forest-workbench.yml
+            /research/math-fleet/workers/w35/
+      - name: Check out unchanged pinned checker tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 63f27075cfded77d0dadcdac59b3e8782c48f667
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Hydrate only the five exact pinned canonical Git objects
+        id: warmup
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/forest-workbench"
+          python3 -I "$packet/warmup.py" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --manifest "$packet/canonical-cache.json" \
+            --archive "$packet/canonical-cache.tar.gz" \
+            --results "$GITHUB_WORKSPACE/results/cache-warmup"
+      - name: Retain cache preparation before runtime setup
+        id: upload_warmup
+        if: always() && steps.warmup.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-forest-canonical-cache-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/cache-warmup/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Install pinned Lean using the archived installer
+        id: bootstrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/hosted"
+          logs="$GITHUB_WORKSPACE/results/bootstrap"
+          mkdir -p "$logs"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$packet/elan-init.sh" | sha256sum --check | tee "$logs/installer-check.log"
+          sh "$packet/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$logs/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$logs/toolchain-install.log"
+          "$HOME/.elan/bin/elan" --version | tee "$logs/elan-version.log"
+      - name: Compile and audit frozen ControlS00
+        id: control
+        if: always() && steps.warmup.outcome == 'success' && steps.upload_warmup.outcome == 'success' && steps.bootstrap.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/forest-workbench/run.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --shared-dir "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/hosted" \
+            --results "$GITHUB_WORKSPACE/results/ControlS00" --stage ControlS00
+      - name: Retain ControlS00 evidence
+        id: upload_control
+        if: always() && steps.control.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-forest-ControlS00-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/ControlS00/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Compile and audit frozen Forest7321
+        id: forest
+        if: always() && steps.warmup.outcome == 'success' && steps.upload_warmup.outcome == 'success' && steps.bootstrap.outcome == 'success' && steps.control.outcome == 'success' && steps.upload_control.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/forest-workbench/run.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --shared-dir "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/hosted" \
+            --results "$GITHUB_WORKSPACE/results/Forest7321" --stage Forest7321
+      - name: Retain Forest7321 evidence
+        id: upload_forest
+        if: always() && steps.forest.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-forest-Forest7321-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/Forest7321/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Compile and audit frozen ForestScalar
+        id: scalar
+        if: always() && steps.warmup.outcome == 'success' && steps.upload_warmup.outcome == 'success' && steps.bootstrap.outcome == 'success' && steps.control.outcome == 'success' && steps.upload_control.outcome == 'success' && steps.forest.outcome != 'skipped' && steps.upload_forest.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/forest-workbench/run.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --shared-dir "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/hosted" \
+            --results "$GITHUB_WORKSPACE/results/ForestScalar" --stage ForestScalar
+      - name: Retain ForestScalar evidence
+        id: upload_scalar
+        if: always() && steps.scalar.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-forest-ForestScalar-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/ForestScalar/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Compile and audit frozen GapInterface
+        id: gap
+        if: always() && steps.warmup.outcome == 'success' && steps.upload_warmup.outcome == 'success' && steps.bootstrap.outcome == 'success' && steps.control.outcome == 'success' && steps.upload_control.outcome == 'success' && steps.scalar.outcome != 'skipped' && steps.upload_scalar.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/forest-workbench/run.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --shared-dir "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/hosted" \
+            --results "$GITHUB_WORKSPACE/results/GapInterface" --stage GapInterface
+      - name: Retain GapInterface evidence
+        id: upload_gap
+        if: always() && steps.gap.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-forest-GapInterface-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/GapInterface/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Compile and audit frozen ForestTail
+        id: tail
+        if: always() && steps.warmup.outcome == 'success' && steps.upload_warmup.outcome == 'success' && steps.bootstrap.outcome == 'success' && steps.control.outcome == 'success' && steps.upload_control.outcome == 'success' && steps.gap.outcome != 'skipped' && steps.upload_gap.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/forest-workbench/run.py" \
+            --evidence "$GITHUB_WORKSPACE/evidence" \
+            --checker "$GITHUB_WORKSPACE/checker" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --shared-dir "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/hosted" \
+            --results "$GITHUB_WORKSPACE/results/ForestTail" --stage ForestTail
+      - name: Retain ForestTail evidence
+        id: upload_tail
+        if: always() && steps.tail.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-forest-ForestTail-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/ForestTail/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Record actual stage results
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PYOUT'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ['GITHUB_WORKSPACE']) / 'results'
+          statuses = {}
+          for name in ['ControlS00', 'Forest7321', 'ForestScalar', 'GapInterface', 'ForestTail']:
+              p = root / name / 'workbench-stage.json'
+              statuses[name] = json.loads(p.read_text()) if p.exists() else {'status':'UNVERIFIED_OR_SKIPPED'}
+          passed = all(row['status'] == 'STAGE_CHECKED' for row in statuses.values())
+          result = {'scope':'forest_workbench_only', 'stages':statuses, 'selected_stages_checked':passed,
+                    'official_checked':False, 'target_complete':False, 'upstream_merged':False}
+          root.mkdir(parents=True, exist_ok=True)
+          (root / 'collection.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result))
+          raise SystemExit(0 if passed else 1)
+          PYOUT
+      - name: Retain bootstrap and stage summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-forest-summary-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/bootstrap/
+            results/collection.json
+          if-no-files-found: warn
+          retention-days: 30

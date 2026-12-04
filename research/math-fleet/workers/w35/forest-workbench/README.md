@@ -1,0 +1,17 @@
+# Forest helper workbench
+
+Five frozen sources compile separately against Lean 4.33.1 and the pinned upstream Mathlib environment. `ControlS00` repeats the seven-theorem source already accepted in run47422066624. `Forest7321` checks four transparent mathematical definitions and nineteen theorems, including the three-seed partition and the nonempty-forest consequence. `ForestScalar` checks four rational arithmetic lemmas. `GapInterface` checks three definitions and five supporting theorems; its two public gamma cases explicitly assume `HargraveGap.TheoremA`. `ForestTail` checks successor closure, a Mersenne tail bound and the gamma3 consequence. This packet does not prove Theorem A, the complete catalogue target or the prize problem.
+
+The exact signatures of all seven control declarations, both public forest theorems, all four scalar theorems, both conditional gap theorems and all three tail results are checked by direct type ascription. Every one of the 45 declarations, including the seven transparent definitions, receives a separate positioned, nonce-tagged transitive-axiom audit. Each candidate's exact source hash, byte length, import, namespace and ordered declaration kinds/names are fixed in a separately hash-pinned inventory. The source-specific forest inspector allows those exact transparent definitions; it does not change the older helper checker or its restrictions.
+
+## Compiler memory
+
+The prior diagnostic aborted before elaboration because the `-M2048` limit measures all resident pages. Both frozen probes loaded about 6,630MiB of file-backed Lean imports, with about 225MiB anonymous memory, before the interpreter threw. The pinned compiler's `src/runtime/memory.cpp` and corresponding release-binary disassembly confirm the `/proc/self/statm` RSS metric. The reproducible evidence is in `w35-work/diagnostics/lean-memory-threshold/` and run47434501260's archived receipts.
+
+This packet uses a finite 10,240MiB compiler RSS threshold to accommodate the measured mapped-import baseline and retain the existing 3GiB private-memory budget. The independent external monitor still counts anonymous and shared-memory residency plus swap, kills owned processes on missing counters or excessive private allocations, stops on low host/cgroup headroom, and samples every 0.2seconds. `-j1` remains in effect. The known-good control gets 120seconds of candidate compile time; each research helper gets 900seconds. Original staging, cache and ancestor-build budgets are unchanged. No proof, kernel or axiom check is weakened.
+
+## Receipts and control flow
+
+The unchanged cache warmup verifies the exact five canonical Git objects and leaves working files, index and metadata untouched. The workflow uploads that receipt before installing Lean. It then uploads the control receipt before checking any research source. Once the control passes, each research stage runs after its predecessor has been attempted and its receipt has uploaded; a bounded failure or Lean error in one research stage does not suppress later feedback. Source hashes, augmented compiled files, actual commands/options, full logs, resource samples, exact type obligations and all axiom reports are retained.
+
+The workflow is read-only, uses pinned Actions and immutable Git revisions, and issues no publication or completion claims. A successful `STAGE_CHECKED` belongs only to that exact frozen source and its recorded interfaces.

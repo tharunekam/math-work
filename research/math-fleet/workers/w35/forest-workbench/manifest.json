@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "scope": "forest_workbench_only",
+  "official_checked": false,
+  "target_complete": false,
+  "upstream_merged": false,
+  "checker_commit": "63f27075cfded77d0dadcdac59b3e8782c48f667",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "shared_engine_sha256": {
+    "helper_verify.py": "6edcc71c6024893495dca7c4599d4cc9391a01bde3f438c049414a682f156765",
+    "verify.py": "88cf2d8c64145eb7e2a767fc723ef441c5913c9a13af4f5bd4e8bd590c73c403"
+  },
+  "resource_policy": {
+    "version": 2,
+    "compile_timeout_seconds": 900,
+    "lean_memory_mb": 10240,
+    "lean_threads": 1,
+    "RLIMIT_AS": null,
+    "RLIMIT_DATA": null,
+    "virtual_limit_omission_reason": "Pinned Lean rejects valid small kernel proofs under4GiB and8GiB AS caps; virtual reservations exceed resident use. Lean-M2048-j1 control passes.",
+    "aggregate_private_memory_ceiling_bytes": 3221225472,
+    "private_memory_capacity_fraction": 0.55,
+    "private_memory_available_fraction": 0.7,
+    "owned_budget_metric": "sum(RssAnon + RssShmem + max(VmSwap, smaps_rollup.Swap)) including driver",
+    "file_backed_rss": "recorded in full but excluded from the private-memory budget",
+    "missing_memory_data": "fail closed for a still-live owned process or driver",
+    "host_available_floor_bytes": 2147483648,
+    "host_available_reserve_fraction": 0.1,
+    "finite_cgroup_headroom_floor_bytes": 134217728,
+    "finite_cgroup_headroom_ceiling_bytes": 536870912,
+    "finite_cgroup_reserve_fraction": 0.1,
+    "sample_seconds": 0.2,
+    "termination_grace_seconds": 2,
+    "process_tracking": "registered_Popen_plus_global_PPid_pgrp_session_starttime",
+    "setup_commands_and_budgets": "unchanged",
+    "resource_envelope": "Lean_memory_and_thread_options_no_preexec_fn_no_AS_or_DATA_cap"
+  },
+  "canonical_cache": {
+    "archive_sha256": "b12e0f8732f9bb4219ef8185847539ccbe3aef528eb125d41e5d2be9bbf7a403",
+    "manifest_sha256": "64e5dfe179e220507e2d92440e41fa63b07bc2255235d8e746ba85b0879b225e",
+    "objects": 5,
+    "source_artifact": 15889083392,
+    "operation": "verify exact pinned tree and hydrate Git object cache only"
+  },
+  "stages": [
+    {
+      "name": "ControlS00",
+      "source": "research/math-fleet/workers/w35/forest-workbench/sources/ControlS00.lean",
+      "sha256": "78252bf489ecf60eef794cf800c3e5d57e6e8df8fbc190e550562ce820621c97",
+      "bytes": 17327,
+      "required_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+      ],
+      "declarations": [
+        "OMA.W35.w35_weighted_abund",
+        "OMA.W35.w35_master5_even",
+        "OMA.W35.w35_fin32",
+        "OMA.W35.w35_q7841_five_and_lower",
+        "OMA.W35.w35_extra_five_forbidden",
+        "OMA.W35.w35_finite_conditions",
+        "OMA.W35.w35_lift_finite_conditions"
+      ],
+      "declaration_kinds": [
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_weighted_abund"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_master5_even"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_fin32"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_q7841_five_and_lower"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_extra_five_forbidden"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_finite_conditions"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_lift_finite_conditions"
+        }
+      ],
+      "public_guard_names": [
+        "OMA.W35.w35_weighted_abund",
+        "OMA.W35.w35_master5_even",
+        "OMA.W35.w35_fin32",
+        "OMA.W35.w35_q7841_five_and_lower",
+        "OMA.W35.w35_extra_five_forbidden",
+        "OMA.W35.w35_finite_conditions",
+        "OMA.W35.w35_lift_finite_conditions"
+      ],
+      "namespaces": [
+        "OMA.W35"
+      ]
+    },
+    {
+      "name": "Forest7321",
+      "source": "research/math-fleet/workers/w35/forest-workbench/sources/Forest7321.lean",
+      "sha256": "15ac978421e5005ab3f464970ad4f2d4b21ff2c1ad01367be13534b3b50c2a54",
+      "bytes": 23998,
+      "required_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+      ],
+      "declarations": [
+        "OMA.W35.Forest7321.ForcedClosed",
+        "OMA.W35.Forest7321.F",
+        "OMA.W35.Forest7321.Tm",
+        "OMA.W35.Forest7321.TameWith",
+        "OMA.W35.Forest7321.odd_of_notin",
+        "OMA.W35.Forest7321.lt_of_dvd_succ",
+        "OMA.W35.Forest7321.mem_F",
+        "OMA.W35.Forest7321.F_min",
+        "OMA.W35.Forest7321.F_sub",
+        "OMA.W35.Forest7321.F_closed",
+        "OMA.W35.Forest7321.F_parent",
+        "OMA.W35.Forest7321.Tm_ne_zero",
+        "OMA.W35.Forest7321.prod_pow_eq",
+        "OMA.W35.Forest7321.fact_eval",
+        "OMA.W35.Forest7321.tame_of_le_one",
+        "OMA.W35.Forest7321.pair_dvd",
+        "OMA.W35.Forest7321.forward",
+        "OMA.W35.Forest7321.coefficient_closed",
+        "OMA.W35.Forest7321.coefficient_forest",
+        "OMA.W35.Forest7321.coefficient_valuations",
+        "OMA.W35.Forest7321.tame_pair_eq",
+        "OMA.W35.Forest7321.three_seed_partition",
+        "OMA.W35.Forest7321.nonempty_of_large_odd_seed"
+      ],
+      "declaration_kinds": [
+        {
+          "kind": "def",
+          "name": "OMA.W35.Forest7321.ForcedClosed"
+        },
+        {
+          "kind": "noncomputable def",
+          "name": "OMA.W35.Forest7321.F"
+        },
+        {
+          "kind": "noncomputable def",
+          "name": "OMA.W35.Forest7321.Tm"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.Forest7321.TameWith"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.odd_of_notin"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.lt_of_dvd_succ"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.mem_F"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.F_min"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.F_sub"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.F_closed"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.F_parent"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.Tm_ne_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.prod_pow_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.fact_eval"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.tame_of_le_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.pair_dvd"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.forward"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.coefficient_closed"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.coefficient_forest"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.coefficient_valuations"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.tame_pair_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.three_seed_partition"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.Forest7321.nonempty_of_large_odd_seed"
+        }
+      ],
+      "public_guard_names": [
+        "OMA.W35.Forest7321.three_seed_partition",
+        "OMA.W35.Forest7321.nonempty_of_large_odd_seed"
+      ],
+      "namespaces": [
+        "OMA.W35.Forest7321"
+      ]
+    },
+    {
+      "name": "ForestScalar",
+      "source": "research/math-fleet/workers/w35/forest-workbench/sources/ForestScalar.lean",
+      "sha256": "2f3934f40ee0c5eac4d471f67520eeb0032c1ef8c455bd3fee0cf0f1f96dd2b4",
+      "bytes": 3094,
+      "required_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+      ],
+      "namespaces": [
+        "OMA.W35"
+      ],
+      "declarations": [
+        "OMA.W35.w35_forest_budget_index",
+        "OMA.W35.w35_forest_ratio_one",
+        "OMA.W35.w35_forest_complement_ratios",
+        "OMA.W35.w35_forest_tail_strict"
+      ],
+      "declaration_kinds": [
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_forest_budget_index"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_forest_ratio_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_forest_complement_ratios"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_forest_tail_strict"
+        }
+      ],
+      "public_guard_names": [
+        "OMA.W35.w35_forest_budget_index",
+        "OMA.W35.w35_forest_ratio_one",
+        "OMA.W35.w35_forest_complement_ratios",
+        "OMA.W35.w35_forest_tail_strict"
+      ]
+    },
+    {
+      "name": "GapInterface",
+      "source": "research/math-fleet/workers/w35/forest-workbench/sources/GapInterface.lean",
+      "sha256": "cacc6461f68ce4140786851c38ea75411f11913c06f4d69012304fdd75c2693c",
+      "bytes": 5900,
+      "required_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+      ],
+      "namespaces": [
+        "OMA.W35.HargraveGap",
+        "OMA.W35"
+      ],
+      "declarations": [
+        "OMA.W35.HargraveGap.Closed",
+        "OMA.W35.HargraveGap.rho",
+        "OMA.W35.HargraveGap.TheoremA",
+        "OMA.W35.w35_augmented_closed",
+        "OMA.W35.w35_augmented_rho",
+        "OMA.W35.w35_three_absent_of_rho",
+        "OMA.W35.w35_gamma1_gap",
+        "OMA.W35.w35_gamma2_gap"
+      ],
+      "declaration_kinds": [
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.Closed"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.rho"
+        },
+        {
+          "kind": "def",
+          "name": "OMA.W35.HargraveGap.TheoremA"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_augmented_closed"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_augmented_rho"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_three_absent_of_rho"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_gamma1_gap"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_gamma2_gap"
+        }
+      ],
+      "public_guard_names": [
+        "OMA.W35.w35_gamma1_gap",
+        "OMA.W35.w35_gamma2_gap"
+      ]
+    },
+    {
+      "name": "ForestTail",
+      "source": "research/math-fleet/workers/w35/forest-workbench/sources/ForestTail.lean",
+      "sha256": "02e0a6def5f38780d0bb51aead103ede49b4c093d5b20f78faf0119392b93f4d",
+      "bytes": 6224,
+      "required_module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+      ],
+      "namespaces": [
+        "OMA.W35"
+      ],
+      "declarations": [
+        "OMA.W35.w35_closed_successor",
+        "OMA.W35.w35_large_mersenne_tail",
+        "OMA.W35.w35_gamma3_tail_gap"
+      ],
+      "declaration_kinds": [
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_closed_successor"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_large_mersenne_tail"
+        },
+        {
+          "kind": "theorem",
+          "name": "OMA.W35.w35_gamma3_tail_gap"
+        }
+      ],
+      "public_guard_names": [
+        "OMA.W35.w35_closed_successor",
+        "OMA.W35.w35_large_mersenne_tail",
+        "OMA.W35.w35_gamma3_tail_gap"
+      ]
+    }
+  ]
+}
