@@ -4484,3 +4484,143 @@ theorem erdos661_iff_bounded_capacity_windows
       _ = _ := by rw [← mul_assoc, div_mul_cancel₀ _ hC0.ne']
 
 end Fleet661
+
+namespace Fleet661
+
+/-- The Euclidean point associated to a Gaussian integer coordinate pair. -/
+noncomputable def integerPlanePoint (p : ℤ × ℤ) : EuclideanSpace ℝ (Fin 2) :=
+  WithLp.toLp 2 ![(p.1 : ℝ), (p.2 : ℝ)]
+
+theorem integerPlanePoint_injective : Function.Injective integerPlanePoint := by
+  intro p q h
+  have hx : (p.1 : ℝ) = (q.1 : ℝ) :=
+    congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) h
+  have hy : (p.2 : ℝ) = (q.2 : ℝ) :=
+    congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) h
+  exact Prod.ext (by exact_mod_cast hx) (by exact_mod_cast hy)
+
+def integerSquaredDelta (p q : ℤ × ℤ) : ℤ :=
+  (p.1 - q.1)^2 + (p.2 - q.2)^2
+
+def integerCrossPalette (A B : Finset (ℤ × ℤ)) : Finset ℤ :=
+  (A ×ˢ B).image fun p => integerSquaredDelta p.1 p.2
+
+lemma integerPlanePoint_dist_sq (p q : ℤ × ℤ) :
+    dist (integerPlanePoint p) (integerPlanePoint q) ^ 2 =
+      (integerSquaredDelta p q : ℝ) := by
+  rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two]
+  change dist (p.1 : ℝ) (q.1 : ℝ) ^ 2 + dist (p.2 : ℝ) (q.2 : ℝ) ^ 2 =
+    (integerSquaredDelta p q : ℝ)
+  simp only [Real.dist_eq, sq_abs, integerSquaredDelta, Int.cast_add, Int.cast_pow, Int.cast_sub]
+
+/-- The actual real palette is the square-root image of the integer palette. -/
+theorem integer_crossDistanceSet_eq (A B : Finset (ℤ × ℤ)) :
+    Erdos661.crossDistanceSet (A.image integerPlanePoint) (B.image integerPlanePoint) =
+      (integerCrossPalette A B).image (fun t : ℤ => Real.sqrt (t : ℝ)) := by
+  classical
+  ext d
+  constructor
+  · intro hd
+    obtain ⟨⟨x, y⟩, hxy, rfl⟩ := Finset.mem_image.mp hd
+    obtain ⟨hx, hy⟩ := Finset.mem_product.mp hxy
+    obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hy
+    apply Finset.mem_image.mpr
+    refine ⟨integerSquaredDelta p q, Finset.mem_image.mpr
+      ⟨(p,q), Finset.mem_product.mpr ⟨hp,hq⟩, rfl⟩, ?_⟩
+    rw [← integerPlanePoint_dist_sq, Real.sqrt_sq (dist_nonneg : 0 ≤
+      dist (integerPlanePoint p) (integerPlanePoint q))]
+  · intro hd
+    obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hd
+    obtain ⟨⟨p, q⟩, hpq, rfl⟩ := Finset.mem_image.mp ht
+    obtain ⟨hp, hq⟩ := Finset.mem_product.mp hpq
+    apply Finset.mem_image.mpr
+    refine ⟨(integerPlanePoint p, integerPlanePoint q), Finset.mem_product.mpr
+      ⟨Finset.mem_image_of_mem _ hp, Finset.mem_image_of_mem _ hq⟩, ?_⟩
+    change dist (integerPlanePoint p) (integerPlanePoint q) =
+      Real.sqrt (integerSquaredDelta p q : ℝ)
+    rw [← integerPlanePoint_dist_sq, Real.sqrt_sq (dist_nonneg : 0 ≤
+      dist (integerPlanePoint p) (integerPlanePoint q))]
+
+theorem integer_crossDistanceSet_card (A B : Finset (ℤ × ℤ)) :
+    (Erdos661.crossDistanceSet (A.image integerPlanePoint) (B.image integerPlanePoint)).card =
+      (integerCrossPalette A B).card := by
+  classical
+  rw [integer_crossDistanceSet_eq]
+  apply Finset.card_image_of_injOn
+  intro x hx y hy he
+  have hn (t : ℤ) (ht : t ∈ integerCrossPalette A B) : 0 ≤ (t : ℝ) := by
+    obtain ⟨⟨p, q⟩, _, rfl⟩ := Finset.mem_image.mp ht
+    change 0 ≤ (integerSquaredDelta p q : ℝ)
+    rw [← integerPlanePoint_dist_sq]
+    positivity
+  have hxy := congrArg (fun z : ℝ => z ^ 2) he
+  change Real.sqrt (x : ℝ) ^ 2 = Real.sqrt (y : ℝ) ^ 2 at hxy
+  rw [Real.sq_sqrt (hn x hx), Real.sq_sqrt (hn y hy)] at hxy
+  exact_mod_cast hxy
+
+/-- Feed any exact integer cross-palette certificate into the canonical plane minimum. -/
+theorem minimalCrossDistances_le_integerCrossPalette
+    (n : ℕ) (A B : Finset (ℤ × ℤ)) (ha : n ≤ A.card) (hb : n ≤ B.card)
+    (hab : Disjoint A B) :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) n ≤
+      (integerCrossPalette A B).card := by
+  classical
+  have hab' : Disjoint (A.image integerPlanePoint) (B.image integerPlanePoint) := by
+    apply Finset.disjoint_left.mpr
+    intro z hz hz'
+    obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hz
+    obtain ⟨q, hq, he⟩ := Finset.mem_image.mp hz'
+    have hqp := integerPlanePoint_injective he
+    exact Finset.disjoint_left.mp hab hp (hqp ▸ hq)
+  have h := minimalCrossDistances_le_of_large_disjoint n
+    (A.image integerPlanePoint) (B.image integerPlanePoint)
+    (by simpa only [Finset.card_image_of_injective _ integerPlanePoint_injective] using ha)
+    (by simpa only [Finset.card_image_of_injective _ integerPlanePoint_injective] using hb) hab'
+  rwa [integer_crossDistanceSet_card] at h
+
+def sevenSpectrumLeft : Finset (ℤ × ℤ) :=
+  {(-5, -3), (-5, -1), (-4, -4), (-4, -2), (-4, 0), (-3, -3), (-3, -1), (-3, 1), (-2, -4), (-2, -2), (-2, 0), (-1, -3), (-1, -1), (-1, 1), (0, -2), (0, 0)}
+
+def sevenSpectrumRight : Finset (ℤ × ℤ) :=
+  {(-5, -2), (-5, 0), (-4, -3), (-4, -1), (-4, 1), (-3, -4), (-3, -2), (-3, 0), (-2, -3), (-2, -1), (-2, 1), (-1, -4), (-1, -2), (-1, 0), (0, -3), (0, -1)}
+
+set_option maxRecDepth 6000 in
+set_option maxHeartbeats 4000000 in
+theorem sevenSpectrum_certificate :
+    sevenSpectrumLeft.card = 16 ∧ sevenSpectrumRight.card = 16 ∧
+    Disjoint sevenSpectrumLeft sevenSpectrumRight ∧
+    integerCrossPalette sevenSpectrumLeft sevenSpectrumRight = {1, 5, 9, 13, 17, 25, 29} := by
+  decide
+
+theorem minimalCrossDistances_16_le_7 :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) 16 ≤ 7 := by
+  obtain ⟨ha, hb, hab, hpal⟩ := sevenSpectrum_certificate
+  have h := minimalCrossDistances_le_integerCrossPalette 16
+    sevenSpectrumLeft sevenSpectrumRight ha.ge hb.ge hab
+  rw [hpal] at h
+  exact h.trans (by decide)
+
+def eightSpectrumLeft : Finset (ℤ × ℤ) :=
+  {(-5, -5), (-5, -3), (-5, -1), (-4, -4), (-4, -2), (-4, 0), (-3, -5), (-3, -3), (-3, -1), (-2, -4), (-2, -2), (-2, 0), (-1, -5), (-1, -3), (-1, -1), (0, -4), (0, -2), (0, 0)}
+
+def eightSpectrumRight : Finset (ℤ × ℤ) :=
+  {(-5, -4), (-5, -2), (-5, 0), (-4, -5), (-4, -3), (-4, -1), (-3, -4), (-3, -2), (-3, 0), (-2, -5), (-2, -3), (-2, -1), (-1, -4), (-1, -2), (-1, 0), (0, -5), (0, -3), (0, -1)}
+
+set_option maxRecDepth 6000 in
+set_option maxHeartbeats 4000000 in
+theorem eightSpectrum_certificate :
+    eightSpectrumLeft.card = 18 ∧ eightSpectrumRight.card = 18 ∧
+    Disjoint eightSpectrumLeft eightSpectrumRight ∧
+    integerCrossPalette eightSpectrumLeft eightSpectrumRight = {1, 5, 9, 13, 17, 25, 29, 41} := by
+  decide
+
+theorem minimalCrossDistances_18_le_8 :
+    Erdos661.minimalCrossDistances (EuclideanSpace ℝ (Fin 2)) 18 ≤ 8 := by
+  obtain ⟨ha, hb, hab, hpal⟩ := eightSpectrum_certificate
+  have h := minimalCrossDistances_le_integerCrossPalette 18
+    eightSpectrumLeft eightSpectrumRight ha.ge hb.ge hab
+  rw [hpal] at h
+  exact h.trans (by decide)
+
+end Fleet661
