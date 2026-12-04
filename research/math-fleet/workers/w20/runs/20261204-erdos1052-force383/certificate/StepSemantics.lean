@@ -15,9 +15,9 @@ theorem State.beyond_cutoff (s : State) (r : ℕ)
     (need : s.needDen < s.needNum) (large : cutoff s < r) :
     2 * s.tokens.length + 3 < r ∧
     ((r : ℚ) + 1) / ((r : ℚ) - (2 * (s.tokens.length : ℚ) + 3)) ≤ s.need := by
-  let T := 2 * s.tokens.length + 4
-  let d := s.needNum - s.needDen
-  let q := T * s.needDen / d
+  let T : ℕ := 2 * s.tokens.length + 4
+  let d : ℕ := s.needNum - s.needDen
+  let q : ℕ := T * s.needDen / d
   have dpos : 0 < d := by dsimp [d]; omega
   have div := Nat.mod_add_div (T * s.needDen) d
   have rem := Nat.mod_lt (T * s.needDen) dpos
@@ -30,7 +30,9 @@ theorem State.beyond_cutoff (s : State) (r : ℕ)
     dsimp [cutoff] at large
     dsimp [q, T, d]
     omega
-  have rt : 2 * s.tokens.length + 3 < r := by dsimp [T] at rbound; omega
+  have rt : 2 * s.tokens.length + 3 < r := by
+    have inner : 2 * s.tokens.length + 3 < T := by dsimp [T]; omega
+    exact inner.trans ((Nat.le_add_left T q).trans_lt rbound)
   refine ⟨rt, ?_⟩
   have rtq : 2 * (s.tokens.length : ℚ) + 3 < r := by exact_mod_cast rt
   have denq : (0 : ℚ) < s.needDen := by exact_mod_cast s.needDen_positive
@@ -133,8 +135,6 @@ theorem children_sound (composite : ℕ → Bool)
   have abundant := w.choice_abundance r a d member dpos form
   have active : choiceActive composite s c = true := by
     apply decide_eq_true
-    change s.lower ≤ c.value ∧ c.value ≤ cutoff s ∧ composite c.value = false ∧
-      2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value
     rw [value]
     exact ⟨(w.support_primes r member).2, upper, live, abundant⟩
   have valid := choice_valid_facts s c (choice_valid_of_children composite s cs accepted c raw active)

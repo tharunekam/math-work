@@ -12,17 +12,19 @@ def benchmarkLeaf64 : State :=
   ⟨[31, 127, 1723, 9007, 16381, 131071], 70, 131072⟩
 
 theorem benchmark_leaf64 : leafOK W20CompositeOracle.isComposite benchmarkLeaf64 = true := by
-  decide
+  decide +kernel
+
+#print axioms benchmark_leaf64
 
 theorem benchmark_root_cap : leafOK W20CompositeOracle.isComposite no383Initial = false := by
-  decide
+  decide +kernel
+
+#print axioms benchmark_root_cap
 
 theorem benchmark_root_children :
     (children W20CompositeOracle.isComposite no383Initial).map List.length = some 14 := by
-  decide
+  decide +kernel
 
-#print axioms benchmark_leaf64
-#print axioms benchmark_root_cap
 #print axioms benchmark_root_children
 
 end FleetCertificate

@@ -1,0 +1,134 @@
+{
+  "archive": {
+    "format": "zip-base64",
+    "bytes": 32651,
+    "sha256": "88255ed4e3ea9cb6e102d13b5e1564c0631bd3db72309915e423b134727be3e1",
+    "chunks": 4,
+    "github_sha": "456abe7c0063529f26e34c64ad91dafc80485816"
+  },
+  "diagnostics": {
+    "result": {
+      "checker_commit": "f9ea568c5c40573e7a550f4486500563deba3bc2",
+      "compiler_exit_code": 1,
+      "compiler_success": false,
+      "exact_target_acceptance": false,
+      "finished_at": "2026-12-04T07:36:32.198966+00:00",
+      "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "github_run_attempt": "1",
+      "github_run_id": "47290151221",
+      "github_sha": "456abe7c0063529f26e34c64ad91dafc80485816",
+      "import_module": "Mathlib",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mode": "research_only",
+      "official_checked": false,
+      "parent_problem_solved": false,
+      "schema_version": 1,
+      "sorry_or_custom_commands_may_be_present": true,
+      "source_sha256": "818fc15ded77d06d3fece216f83263ec5f219c34ed12745faf243797d0ffdc94",
+      "started_at": "2026-12-04T07:34:42.538712+00:00",
+      "status": "research_compile_failure",
+      "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
+      "upstream_merged": false
+    },
+    "invocation": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "512",
+        "--memory",
+        "6g",
+        "--user",
+        "1001:1001",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+        "-v",
+        "/usr:/usr:ro",
+        "-v",
+        "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+        "-v",
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w20/numeric-verification:/probe:ro",
+        "-v",
+        "/home/runner/work/_temp/w20-lean-probe/out:/out:rw",
+        "-e",
+        "LANG=C.UTF-8",
+        "-e",
+        "HOME=/tmp",
+        "-e",
+        "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+        "-w",
+        "/home/runner/work/math-work/math-work/formal",
+        "w20-lean-probe-rootfs:local",
+        "lake",
+        "env",
+        "lean",
+        "--json",
+        "/probe/probe.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_seconds": 20.968,
+      "exit_code": 1,
+      "finished_at": "2026-12-04T07:36:31.779935+00:00",
+      "started_at": "2026-12-04T07:36:10.811528+00:00",
+      "timed_out": false
+    },
+    "errors": [
+      {
+        "caption": "",
+        "data": "Tactic `decide` failed for proposition\n  leafOK W20CompositeOracle.isComposite benchmarkLeaf64 = true\nbecause its `Decidable` instance\n  instDecidableEqBool (leafOK W20CompositeOracle.isComposite benchmarkLeaf64) true\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  match leafOK W20CompositeOracle.isComposite benchmarkLeaf64, true with\n  | false, false => isTrue ⋯\n  | false, true => isFalse ⋯\n  | true, false => isFalse ⋯\n  | true, true => isTrue ⋯",
+        "endPos": {
+          "column": 16,
+          "line": 611
+        },
+        "fileName": "/probe/probe.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 2,
+          "line": 611
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "Tactic `decide` failed for proposition\n  leafOK W20CompositeOracle.isComposite no383Initial = false\nbecause its `Decidable` instance\n  instDecidableEqBool (leafOK W20CompositeOracle.isComposite no383Initial) false\ndid not reduce to `isTrue` or `isFalse`.\n\nReduction got stuck at the `Decidable` instance\n  match leafOK W20CompositeOracle.isComposite no383Initial, false with\n  | false, false => isTrue ⋯\n  | false, true => isFalse ⋯\n  | true, false => isFalse ⋯\n  | true, true => isTrue ⋯",
+        "endPos": {
+          "column": 16,
+          "line": 616
+        },
+        "fileName": "/probe/probe.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 2,
+          "line": 616
+        },
+        "severity": "error"
+      }
+    ],
+    "warnings": [],
+    "axioms": [
+      "'FleetCertificate.close_sound' depends on axioms: [propext, Quot.sound]",
+      "'FleetCertificate.potentialChecks_sound' depends on axioms: [propext]",
+      "'W20CompositeOracle.isComposite_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetCertificate.benchmark_leaf64' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "'FleetCertificate.benchmark_root_cap' depends on axioms: [propext, sorryAx, Quot.sound]",
+      "'FleetCertificate.benchmark_root_children' depends on axioms: [propext, Quot.sound]"
+    ],
+    "stderr": ""
+  }
+}

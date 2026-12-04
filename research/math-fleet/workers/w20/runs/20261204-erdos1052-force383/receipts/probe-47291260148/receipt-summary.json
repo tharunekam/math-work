@@ -1,0 +1,162 @@
+{
+  "archive": {
+    "format": "zip-base64",
+    "bytes": 61541,
+    "sha256": "39d7743a6e925e2df1c684c074afe605036fd7cd07e41b59c87c4bf2ad5d5b5f",
+    "chunks": 7,
+    "github_sha": "8cef16cc56ac6b9314c585346cb8d35c102d98cd"
+  },
+  "diagnostics": {
+    "result": {
+      "checker_commit": "f9ea568c5c40573e7a550f4486500563deba3bc2",
+      "compiler_exit_code": 137,
+      "compiler_success": false,
+      "exact_target_acceptance": false,
+      "finished_at": "2026-12-04T07:44:15.947808+00:00",
+      "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "github_run_attempt": "1",
+      "github_run_id": "47291260148",
+      "github_sha": "8cef16cc56ac6b9314c585346cb8d35c102d98cd",
+      "import_module": "Mathlib",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mode": "research_only",
+      "official_checked": false,
+      "parent_problem_solved": false,
+      "schema_version": 1,
+      "sorry_or_custom_commands_may_be_present": true,
+      "source_sha256": "44ec10caabe0975c30d9ac0ae961d9ba7f5fb02edab8aa1b373b6012e163cfb0",
+      "started_at": "2026-12-04T07:42:09.711852+00:00",
+      "status": "research_compile_failure",
+      "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2",
+      "upstream_merged": false
+    },
+    "invocation": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "512",
+        "--memory",
+        "6g",
+        "--user",
+        "1001:1001",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+        "-v",
+        "/usr:/usr:ro",
+        "-v",
+        "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+        "-v",
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+        "-v",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w20/verification:/probe:ro",
+        "-v",
+        "/home/runner/work/_temp/w20-lean-probe/out:/out:rw",
+        "-e",
+        "LANG=C.UTF-8",
+        "-e",
+        "HOME=/tmp",
+        "-e",
+        "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+        "-w",
+        "/home/runner/work/math-work/math-work/formal",
+        "w20-lean-probe-rootfs:local",
+        "lake",
+        "env",
+        "lean",
+        "--json",
+        "/probe/probe.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "elapsed_seconds": 55.82,
+      "exit_code": 137,
+      "finished_at": "2026-12-04T07:44:15.506296+00:00",
+      "started_at": "2026-12-04T07:43:19.686563+00:00",
+      "timed_out": false
+    },
+    "errors": [
+      {
+        "caption": "",
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  j ≥ 0\n  h ≥ 0\n  g ≥ 0\n  g - h ≤ -1\n  f ≥ 0\n  f - g ≤ 0\n  e ≥ 1\n  e + f - g ≥ 1\n  c ≥ 0\n  b ≥ 0\n  b - c ≥ 1\n  b - i - 2*j ≥ 5\n  b - 2*j ≤ 3\n  a ≥ 0\n  a + e ≥ 0\nwhere\n a := ↑s.needDen\n b := ↑r\n c := ↑(cutoff s)\n e := ↑(s.needNum - s.needDen)\n f := ↑d * ↑(T * s.needDen / d)\n g := ↑T * ↑s.needDen\n h := ↑(q + 1) * ↑d\n i := ↑(T * s.needDen) / ↑d\n j := ↑s.tokens.length",
+        "endPos": {
+          "column": 72,
+          "line": 2226
+        },
+        "fileName": "/probe/probe.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 67,
+          "line": 2226
+        },
+        "severity": "error"
+      }
+    ],
+    "warnings": [
+      {
+        "caption": "",
+        "data": "Unused tactic linter: `change\n  s.lower ≤ c.value ∧\n    c.value ≤ cutoff s ∧\n      composite c.value = false ∧ 2 ^ (s.exponent + c.dyadicExponent) * c.oddPart < 9 * s.budget * c.value` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+        "endPos": {
+          "column": 78,
+          "line": 2330
+        },
+        "fileName": "/probe/probe.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedTactic",
+        "pos": {
+          "column": 4,
+          "line": 2329
+        },
+        "severity": "warning"
+      }
+    ],
+    "axioms": [
+      "'FleetFiniteExclusions.small_member_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetGapAfter383.gap_after_383' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetRefinedForest.refined_leaf_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetReservedTerminalBudget.reserved_terminal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetTerminalTokenCount.card_le_odd_token_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetPureTerminalTail.pure_charge_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetResidualStep.ratio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetDivisorKnapsack.prod_le_of_divisor_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetOddTerminalCost.odd_cost_product_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetFixedPointKnapsack.certificate_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetPrimeTokenCount.card_le_prime_token_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetDivisorEnumeration.exponent_lt_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetSuccessorCertificates.parent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetCoarseCutoff.terminal_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetMinimumTerminal.minimum_dyadic_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetRoundedProduct.rounded_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetCertificate.close_sound' depends on axioms: [propext, Quot.sound]",
+      "'FleetCertificate.choice_valid_facts' depends on axioms: [propext, Quot.sound]",
+      "'FleetCertificate.potentialChecks_sound' depends on axioms: [propext]",
+      "'FleetCertificate.Witness.erase' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetCertificate.Witness.need_lt_coarse_terminals' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FleetCertificate.children_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    ],
+    "inventory": {
+      "checker_commit": "f9ea568c5c40573e7a550f4486500563deba3bc2",
+      "complete_for_official_lint_helper": false,
+      "expected_prerequisite": {
+        "git_blob": "05d77cacddf7900a8e02bbb00710f121fd364e36",
+        "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean"
+      },
+      "inventory_deferred": true,
+      "official_checked": false,
+      "reason": "Independent Mathlib research probe; ancestor sources are not staged or built.",
+      "target_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H2"
+    }
+  }
+}

@@ -20,8 +20,11 @@ def lookup : ℕ → List (ℕ × ℕ) → ℕ
   | _, [] => 0
   | k, (a, b) :: rest => if k = a then b else lookup k rest
 
+/-- Retain subproduct enumeration order. The historical API name is kept;
+    potentialChecks validates every divisor transition independently. No
+    well-founded sort is used during kernel reduction. -/
 def sortedDivisors (s : State) : List ℕ :=
-  (divisorList s.tokens).eraseDups.mergeSort (fun a b => a ≤ b)
+  (divisorList s.tokens).eraseDups
 
 def chargeNum (composite : ℕ → Bool) (r : ℕ) : ℕ :=
   (r + 1) * (parentFloor composite r + 1)

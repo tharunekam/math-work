@@ -361,8 +361,11 @@ def lookup : ℕ → List (ℕ × ℕ) → ℕ
   | _, [] => 0
   | k, (a, b) :: rest => if k = a then b else lookup k rest
 
+/-- Retain subproduct enumeration order. The historical API name is kept;
+    potentialChecks validates every divisor transition independently. No
+    well-founded sort is used during kernel reduction. -/
 def sortedDivisors (s : State) : List ℕ :=
-  (divisorList s.tokens).eraseDups.mergeSort (fun a b => a ≤ b)
+  (divisorList s.tokens).eraseDups
 
 def chargeNum (composite : ℕ → Bool) (r : ℕ) : ℕ :=
   (r + 1) * (parentFloor composite r + 1)
@@ -606,6 +609,11 @@ namespace FleetCertificate
 
 def benchmarkLeaf64 : State :=
   ⟨[31, 127, 1723, 9007, 16381, 131071], 70, 131072⟩
+
+theorem benchmark_divisor_length : (sortedDivisors benchmarkLeaf64).length = 64 := by
+  decide +kernel
+
+#print axioms benchmark_divisor_length
 
 theorem benchmark_leaf64 : leafOK W20CompositeOracle.isComposite benchmarkLeaf64 = true := by
   decide +kernel

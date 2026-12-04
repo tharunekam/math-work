@@ -103,7 +103,7 @@ theorem chargeCheck_bound {composite : ℕ → Bool} {r C : ℕ}
   apply (div_le_div_iff₀ denpos scale_pos).mpr
   have numeric : (scale : ℚ) * (chargeNum composite r : ℚ) ≤
       (C : ℚ) * (chargeDen composite r : ℚ) := by exact_mod_cast checked.2.2
-  nlinarith only [numeric]
+  simpa only [mul_comm] using numeric
 
 theorem dyadicFloor_succ (composite : ℕ → Bool) (d N : ℕ) (hd : 0 < d) :
     dyadicFloor composite d N + 1 = 2 ^ dyadicIndex composite d N * d := by
@@ -159,8 +159,9 @@ theorem refinedCharge_le_dyadic_price (composite : ℕ → Bool)
     have r0r : (1 : ℚ) < r0 := by exact_mod_cast checks.1
     have later_bound : ((r : ℚ) + 1) / ((r : ℚ) - 1) ≤
         ((r0 : ℚ) + 1) / r0 := by
-      apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
-      nlinarith
+      apply (div_le_div_iff₀ (by linarith only [rr])
+        (by linarith only [r0r])).mpr
+      nlinarith only [gapQ]
     exact (refinedCharge_le_coarse composite r (by omega)).trans
       (later_bound.trans ((euler_le_refinedCharge composite r0 checks.1).trans priced))
   · simpa only [same] using priced
