@@ -1,0 +1,73 @@
+\\ All parameter heights for a moving pair of Fermat differences with one common seed root.
+wmul_pair(P,Q,same)={
+    my(l=if(same,3*P[1]^2/(2*P[2]),(Q[2]-P[2])/(Q[1]-P[1])));
+    my(X=l^2-P[1]-Q[1]);
+    return([X,l*(P[1]-X)-P[2]]);
+};
+lower_maps(r,N)={
+    my(d=r^3-1,A=vector(N),L=vector(2*N+1));
+    A[1]=[12*d/(r-1),36*d*(r+1)/(r-1)];
+    for(n=2,N,A[n]=wmul_pair(A[n\2],A[(n+1)\2],n%2==0));
+    for(n=1,N,
+        L[N+1+n]=(A[n][2]-36*d)/(6*A[n][1]);
+        L[N+1-n]=(-A[n][2]-36*d)/(6*A[n][1]);
+    );
+    return(L);
+};
+getv(L,n)=L[(#L+1)\2+n];
+checkroot(a,b,i,j,m,n)={
+    if(a<=1||b<=1||a==b,return());
+    my(roots=[1,a,b]);
+    for(k=1,2,
+        my(h=if(k==1,i,j),l=if(k==1,m,n));
+        my(r=getv(Lx,h),s=getv(Ly,l),hi=-getv(Lx,-h),hj=-getv(Ly,-l));
+        if(subst(denominator(r)*denominator(hi),x,a)==0,return());
+        if(subst(denominator(s)*denominator(hj),y,b)==0,return());
+        my(u=subst(r,x,a),v=subst(s,y,b),A=subst(hi,x,a),B=subst(hj,y,b));
+        if(u!=v||min(min(u,A),B)<=0,return());
+        if(A^3-u^3!=a^3-1||B^3-u^3!=b^3-1,error("invalid Fermat reconstruction"));
+        roots=concat(roots,[u,A,B]);
+    );
+    if(#Set(roots)==9,witness++;print("WITNESS ",[i,j,m,n,a,b,roots]));
+};
+intersect(i,j,m,n)={
+    my(f=numerator(getv(Lx,i)-getv(Ly,m)),g=numerator(getv(Lx,j)-getv(Ly,n)));
+    my(h=gcd(f,g));
+    if(poldegree(h,y)>0||poldegree(h,x)>0,
+        common++;
+        if(h%(x-y)==0,h=h/(x-y);diag++);
+        if(poldegree(h,y)>0||poldegree(h,x)>0,
+            other++;if(other<12,print("COMMON ",[i,j,m,n]," degree ",[poldegree(h,x),poldegree(h,y)]," ",if(poldegree(h,x)+poldegree(h,y)<8,h,"large")));
+        );
+        my(k=gcd(f,g));f=f/k;g=g/k;
+    );
+    my(r=polresultant(f,g,y));
+    if(r==0,error("residual common component"));
+    foreach(nfroots(,r),a,
+        if(a<=1,next);
+        my(ff=subst(f,x,a),gg=subst(g,x,a));
+        if(ff==0,ff=gg);
+        if(ff==0,fib++;next);
+        foreach(nfroots(,ff),b,
+            if(b<=1||b==a||subst(gg,y,b)!=0,next);
+            raw++;checkroot(a,b,i,j,m,n);
+        );
+    );
+    eq++;
+};
+main(N)={
+    Lx=lower_maps(x,N);Ly=lower_maps(y,N);
+    eq=0;common=0;diag=0;other=0;fib=0;raw=0;witness=0;
+    my(I=vector(2*(N-1),k,if(k<=N-1,k+1,-(k-N+2))));
+    for(a=1,#I,for(b=a+1,#I,
+        my(i=I[a],j=I[b]);
+        if(abs(i)==abs(j)||i==-2||j==-2,next);
+        for(c=1,#I,for(d=1,#I,
+            my(m=I[c],n=I[d]);
+            if(abs(m)==abs(n)||m==-2||n==-2,next);
+            intersect(i,j,m,n)
+        ));
+    ));
+    print("N=",N," systems=",eq," common=",common," diagonal=",diag," other=",other," entire_fiber=",fib," positive_distinct_seed_pairs_before_lift=",raw," witness=",witness);
+};
+main(5)

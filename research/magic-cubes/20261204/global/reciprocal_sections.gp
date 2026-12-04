@@ -1,0 +1,4 @@
+\\ E : y^2=x^3+1. Track (x R(w), S(w)) above w=y.
+PS(i,j,D)={my(R=D[i][1],S=D[i][2],U=D[j][1],V=D[j][2],w='w,l,A,B);if(i==j,l=3*R^2/(2*S),l=(V-S)/((w^2-1)*(U-R)));A=(w^2-1)*l^2-R-U;B=(w^2-1)*l*(R-A)-S;return([A,B]);};
+run(N)={my(w='w,D=vector(N),F=vector(N),G=vector(N),f,rs,nr=0,nq=0,sol=0,tm,typ);D[1]=[1,w];for(i=2,N,D[i]=PS(i\2,(i+1)\2,D));for(i=1,N,F[i]=D[i][2];G[i]=(1+w^2)*subst(F[i],w,2*w/(1+w^2)));for(n=1,N,for(m=1,N,forstep(s=-1,1,2,f=G[m]-2*s*F[n];if(f==0,print("identity ",n," ",s*m);next);f=numerator(f);rs=nfroots(,f);nr+=#rs;foreach(rs,v,if(v<=0||v>=1,next);nq++;if(!ispower((1+v)/(1-v),3,&tm),next);if(subst(denominator(F[n]),w,v)==0||subst(denominator(G[m]),w,v)==0,next);typ=if(abs(subst(F[n],w,v))<1 && abs(subst(G[m],w,v)/(1+v^2))<1,"positive","signed");print("t=",tm," indices=",n,",",s*m," ",typ," w=",v);sol++))));print("N=",N," rational roots with multiplicity across equations=",nr," strictly 0<w<1=",nq," positive-t-cube lifts=",sol);};
+run(25)

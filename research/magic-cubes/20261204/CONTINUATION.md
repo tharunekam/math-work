@@ -1,0 +1,51 @@
+# Continue the exact cube-square problem
+
+## Completion status
+
+The target `MagicSquares.exists_semi_magic_square_cubes` is still open in this work. We have not found nine distinct positive rational cube roots of an additive 3×3 grid, and we have no full impossibility proof. There is no root Lean file or unchanged official-checker acceptance to publish. The proved auxiliary statements and completed exact searches must not be reported as solving the root.
+
+The goal remains a faithful full solution, checked in Lean, with one clean publication followed through actual upstream landing. The historical €1,000 offer is not a confirmed current payout commitment.
+
+## Ownership and durable state
+
+Use `tharunekam/math-work`, branch `research/math-fleet/cube-square-20261204`, folder `research/magic-cubes/20261204`. The public claim is https://github.com/tharunekam/math-work/issues/57 . The desk problem is https://lefttosolve.com/p/MagicSquares.exists_semi_magic_square_cubes . Read the latest `STATE.json`, `README.md`, `CHECKPOINT.json`, claim issue, and desk notes before work. Public notes 1163361, 1165810, and 1170726 record the claim and two meaningful auxiliary results.
+
+The user explicitly superseded the old ten-worker allocation for independent targets. This isolated branch does not replace the live w06 worker or its MSE69180 work. Preserve other runs and never edit their claims, state, or proof files. The existing MO485909 signed submission has its own publisher and monitoring task; do not duplicate it.
+
+A dedicated continuation task, `Automation_014d62f3d2d4819184f77db54ab1592e` (Advance cube-square proof), is enabled. It resumes this problem rather than claiming a second copy. Its initially scheduled first check is December 3, 2026 at 9:15 p.m. America/Chicago, then hourly. The schedule is not a guarantee of a solution, runtime availability, or upstream acceptance.
+
+Before mutable work, verify no foreground or scheduled run is still active on this target. Use an atomic expected-SHA branch update to record a unique active run ID and bounded expiry. Do not overwrite a changed head. If an earlier run is live, skip quietly. Read the site's current join/claim documentation, preserve a live desk owner, and resume or reacquire only when authorized by the actual current state. Keep private lease tokens out of GitHub and logs. During active work send the documented heartbeat every seven minutes and read relayed notes. Mark a completed iteration resumable and save the exact next step.
+
+## What is already settled here
+
+Read the topic proofs and independent audits rather than relying only on this index.
+
+- The equation `(t^3+2)(10-q^3)=27` has exactly one rational pair, `(1,1)`, using an archived complete Magma genus-two classification. This closes one singular reflected-chord fiber. It is not Lean verification or a global root disproof.
+- A varying rational weighted construction needs at least two independent sections for its pivot and two compatible columns, even after acquiring division points.
+- Generic degree-two weights with three nonsplit fibers over Q(sqrt(-3)) have rank one. A specific exceptional degree-two weight has an exact saturated rank-two basis. Its eight selected sections do not yield a compatible pair.
+- A nonpivot column at quadratic weight, if compatible with any other nonpivot column, has degree at least eight. There cannot be three independent sections all of degree two. These are independently reviewed function-field statements, not exclusions of isolated rational specializations.
+- A completion family through a fixed positive rectangle with unequal axis-gap cube classes cannot have parameter-curve genus at most two. This leaves isolated points and higher-genus curves. Equal gap classes remain an exception; finite searches found none, without proving nonexistence.
+- The positive 1729 core has exact saturated rank-two groups on both axes. Its full product box with four coefficients in [-100,100] has no new completion. Weighted gap-999 complete-kernel and complementary projection boxes also yielded only controls. Enlarging these same boxes is not the default next step.
+- The reciprocal construction converts five positive cubes `C_i^3=A+B t^(3i)` with A,B>0 into a grid. Avoid the seven entry-collision ratios. Positive A,B correspond to marking the extreme pair in the original rectangle; the inner marking has opposite coefficient signs.
+- The reciprocal construction has no nondegenerate section over its natural rational parameter. Its 18 specified rank-one numerical ratios have no positive-coefficient four-term progression at any root height. A uniform cyclic-group argument excludes a positive-coefficient five-term progression when its pivot index is at most six; all 548 exact equations have independent reproduction.
+- The maximal-height-axis theorem applies to any hypothetical full grid. Use the current review status in `global/full_grid_obstructions.md` and `algebra/full_grid_index_audit.*`; do not promote any still-pending assertion to a proved theorem.
+- The moving two-gap resultants test unbounded rational parameters but only the stated finitely many point indices and the stated choice of common seed. They do not classify all points on all rank-one or higher-rank curves.
+
+## Useful remaining directions
+
+An actual positive numerical witness remains sufficient. A rational family is not required. Use the restrictions to select new constructions rather than repeating finite work.
+
+1. Investigate a maximal normalized axis on a rank-at-least-two twist, or a rank-one twist with the surviving larger pivot index. The established inequality `n^2 <= 2k^2+4` constrains smaller-height neighbors in a cyclic subgroup. Study whether the two opposite neighbors and the other axis impose a further arithmetic relation. Respect the exact coverage of existing coefficient and seed searches.
+2. For quadratic weights, seek genuinely higher-degree sections on a special rank-two or rank-three surface. The three-fiber Galois bound, exact rank-two example, degree-five obstruction, and independent audit specify what remains possible. Repeating universal sections or selected excluded pairs does not advance this route.
+3. For the five-cube construction, investigate higher-rank generated groups or the surviving larger pivot indices. The initial rank-one and low-index families are closed. Results on Weierstrass or Huff geometric progressions do not automatically supply a progression in this specific diagonal-cubic coordinate.
+4. A new arithmetic method may classify a fixed completion surface or suitable quotient. Classical rank-less-than-genus Chabauty is unavailable on the documented fixed-gap and fixed-cross-ratio fibers. Do not rerun it with an assumed smaller rank. Distinguish a failed network computation from a negative mathematical result.
+
+Use disjoint highest-effort agents when available. An independent reviewer should check any proposed witness or unconditional obstruction. Every numerical exclusion must state its precise height, coefficient, parameter, or seed scope. Every algebraic-root calculation must cover poles, projective endpoints, vertical components, repeated factors, and degeneracies.
+
+## Exact acceptance path
+
+For a candidate array, independently check all nine positive rational roots, global distinctness, the four additive identities, denominator clearing, and every row/column sum after reindexing. Then produce the full exact Lean target without sorry, new axioms, native_decide, modified checker, or statement weakening. Preserve raw official checker output, allowed-axiom closure, exact source/toolchain SHAs, and an independent source-fidelity review.
+
+A checked solution uses a clean branch based on `lefttosolve2/open-math-agents:main`, legitimate Lean submission files pushed to `tharunekam/open-math-agents`, and one `[batch]` PR to upstream main. Reconcile canonical files, all-state exact-target/head PRs, filing priority and publisher intent before writing, and after every timeout or HTTP502 before retrying. If only math-work writes are available, stage the exact proof, prerequisites, target, raw checker receipt, and clean publication instructions for the authorized CLI publisher. Never create a competing route while an existing publication is live.
+
+Record completion only from the actual upstream landing, exact canonical bytes, source-faithful statement, and valid checker evidence. Then select another eligible whole problem with live ownership checks and continue as requested by the user.
