@@ -1,0 +1,3 @@
+# Six negative cubic orbits in degree 36 are verified
+
+Run 47332512499, job 145042934072, head c5fe64f52db592a155b068b120c0ac119596e40f. All four modules compiled cleanly, 73/73 axiom guards passed. degree36_six_cubic_exclusions proves that 521, 262153, 2097161, 1073741833, 32833 and 134217793 have differential uniformity strictly greater than four on the actual canonical degree-36 field. Distinct six-point witnesses and the field-model order are certified; the last module took 17.559 seconds. The separate finite support-cover argument to identify the sole surviving cubic orbit is staged in 83. Full all-even root remains open.
