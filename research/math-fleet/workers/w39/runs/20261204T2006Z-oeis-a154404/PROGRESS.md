@@ -183,3 +183,7 @@ The 512-lift search checks 173646 integers from the frozen plan, authenticates e
 
 ## All 110 classes with a missing logarithmic main term
 A complete 720-index scan gives each class a Fibonacci cell with exactly one blocking prime. An explicit infinite family of Catalan indices clears this prime while preserving every other required congruence. The fixed-modulus prime number theorem and Lee's second moment yield a positive proportion with at least c log log X distinct prime summands in each sufficiently large dyadic interval, for every one of these classes. The indexed mean is O((log X)^(log(12)/log(23))). The finite certificates and written proof are in `theory/parity-and-distinct-primes/EXCEPTIONAL-CLASSES.md`.
+
+
+## The compressed five-row progression has a larger leading mean than odd numbers overall
+Exact counts of 52536 generic unit cells and 35280 C₆ unit cells over the full 604800-index period give a distinct-prime leading mean between approximately 1.02048 and 1.02077 times log X. A positive proportion in each large dyadic interval has at least 1.018 log X different prime representations. The first five rows are absent. Bounds and finite receipts are in `theory/parity-and-distinct-primes/COMPRESSED-POSITIVE.md`.

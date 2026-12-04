@@ -1,0 +1,11 @@
+# Long-run behavior after excluding the first five Catalans
+
+The compressed 6286-bit odd progression has no representations using 1,2,5,14 or 42. Nevertheless its mean number of **distinct odd prime summands** divided by log X tends to a coefficient greater than 1.018. A positive proportion in every sufficiently large dyadic interval has at least 1.018 log X different prime summands. This follows from the argument in README.md and the finite verification here. The corresponding coefficient for the full odd numbers is about 0.99935. On this particular progression excluding five low rows does not reduce the leading coefficient.
+
+The verifier scans every one of the 604800 Fibonacci classes. It uses each of the 126 coprime coordinates, confirms each return of both Fibonacci residues, and checks coprimality even for composite moduli. It cross-checks a sample by independent fast doubling and one gcd against the complete CRT modulus. Exactly 52536 classes have gcd(R−F_s,M)=1, with s=15 an example. Shift zero is used here to evaluate the limiting mean because almost all Catalans vanish at all the fixed prime divisors. For the first permitted row C₆=132 the separate number is 35280 classes, including s=27.
+
+The exact leading coefficient for indexed and distinct-prime counts is
+```
+(M/φ_E(M)) · (52536/604800) / (log((1+√5)/2) log 4).
+```
+Trial division through 1000000 identifies 75 prime divisors of M. After stripping their full powers the cofactor permits at most 276 further distinct primes, by an integer power comparison. The totient ratio lies between the exact rational L in the receipt and L·(1000001/1000000)^276. The resulting numerical endpoints for the logarithmic coefficient are approximately 1.0204802 and 1.0207619. For the strict threshold 1.018, use log((1+√5)/2)<0.482 and log 4<1.387. The exponential Taylor sums through degrees 6 and 11 at these rational upper bounds exceed 1.6181 and 4 respectively, while (1+√5)/2<1.6181. The strict inequality L·52536·10^9 > 1018·604800·482·1387 then reduces to integer arithmetic. The proof in README.md transfers the slack to the positive-proportion statement. This classification concerns the progression as a whole. Its least member requires a separate exact primality check.
