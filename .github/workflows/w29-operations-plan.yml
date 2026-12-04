@@ -71,7 +71,7 @@ jobs:
                   break
               now=dt.datetime.now(dt.UTC)
               worker=json.loads((root/"legacy.json").read_bytes())["workers"].get("w29",{}).get("lease")
-              if request["op"]=="claim" and head("research/math-fleet/w29")!="938887f6e9eeb6bd3ce1b5ad0469b9978a692b36":
+              if request["op"]=="claim" and head("research/math-fleet/w29")!="ffa3ec1005d2474b30646e3d235a47c88d6870bd":
                   raise SystemExit("Worker head changed; do not overlap")
               if worker and worker.get("expires_at") and dt.datetime.fromisoformat(worker["expires_at"])>now:
                   raise SystemExit("Live legacy w29 worker: do not overlap")
@@ -107,6 +107,8 @@ jobs:
               git("commit","-q","-m","W29 guarded "+request["op"]+" for mo-361229")
               commit=git("rev-parse","HEAD").stdout.strip()
               assert git("rev-parse","HEAD^").stdout.strip()==ops
+              if request["op"]=="claim" and head("research/math-fleet/w29")!="ffa3ec1005d2474b30646e3d235a47c88d6870bd":
+                  raise SystemExit("Worker head changed before CAS; do not overlap")
               if head("math-fleet-control")!=legacy or head("agent-operations")!=ops:
                   print("Snapshot moved before push; replan")
                   continue
