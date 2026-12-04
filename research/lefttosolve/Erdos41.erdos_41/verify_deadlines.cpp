@@ -5,6 +5,7 @@
 #include <charconv>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string_view>
 #include <vector>
@@ -28,6 +29,8 @@ struct Enumerator {
 
     void visit() {
         const std::size_t depth = prefix.size();
+        if (counts[depth] == std::numeric_limits<Integer>::max())
+            throw std::overflow_error("the prefix count exceeds the supported integer range");
         ++counts[depth];
         if (depth == budget.size()) {
             if (first_witness) answer = prefix;

@@ -246,3 +246,217 @@ The already published continuum example is exactly homogeneous under the *single
 A further Fourier test applies even without periodicity. For each compactly supported finite restriction \(\nu\) of a tangent measure, the ordered positive-triple count gives \(\nu*\nu*\nu\le6\,dx\) by the same product-convergence argument as the signed count. Its density is compactly supported, in both \(L^1\) and \(L^2\). Riemann–Lebesgue and Plancherel therefore give \(\widehat\nu(t)\to0\) and \(\int|\widehat\nu(t)|^6\,dt<\infty\). This excludes non-Rajchman singular candidates. The base-1000 construction uses random perturbations precisely to obtain Fourier decay.
 
 Finally \(D\) cannot contain a length-three **Brauer configuration** \(\{h,x,x+h,x+2h\}\), with \(h>0\). If \(h,x,x+h\in D\), the edge for \(x+h\) is the concatenation of the edges for \(x\) and \(h\). It has the same first or the same last endpoint as the edge for \(h\); its second concatenation with that edge is impossible. Therefore \(x+2h\notin D\). In particular \(D\) contains no interval of \(2h+1\) consecutive integers for any fixed \(h\in D\). A sufficient remaining additive-combinatorial statement would be that a set of integers with lower counting growth \(\gg N^{1/3}\) must have such a configuration in its positive difference set. This recurrence is unproved here. The established finite results on pair-sum spectra and off-spectrum energies in the [independent multiscale investigation](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2622) give additional comparison constraints.
+
+## Brauer configurations modulo integers and the size of their lifts
+
+Assume there are integers \(N_j\to\infty\) and a constant \(c>0\) such that
+\(P_j=A\cap[0,N_j]\) has size \(m_j\ge cN_j^{1/3}\). Write
+\(D_j=\{b-a:a,b\in P_j,\ a<b\}\) and \(D=\bigcup_j D_j\), after taking the
+\(N_j\) increasing. A B₃ set is B₂ by padding with a common summand and cancelling.
+Consequently each positive difference has a unique ordered pair of endpoints,
+and \(M_j=|D_j|=m_j(m_j-1)/2\).
+
+**Theorem.** After passing to one subsequence there are constants \(k,\beta>0\)
+and a positive integer \(Q\) with the following property. Fix any positive
+\(h\in D\cap Q\mathbb Z\) and any \(q>2h\). For all sufficiently large \(j\),
+at least \(k m_j^6/q^2\) ordered triples of actual positive differences
+\((d_0,d_1,d_2)\in D_j^3\) satisfy
+\[
+ d_1-d_0\equiv d_2-d_1\equiv h\pmod q,\qquad
+ |d_1-d_0-h|>\beta m_j^3,\quad |d_2-d_1-h|>\beta m_j^3.
+\]
+Their first terms occupy at least \(k' q\) different residue classes for some
+\(k'>0\) independent of \(h,q\). Both errors are nonzero multiples of \(q\).
+Since \(m_j^3\ge c^3N_j\), both errors exceed a fixed positive fraction of the
+original interval length. There are arbitrarily large eligible *fixed* \(h\):
+one residue class of \(A\) modulo \(Q\) is infinite. For each chosen \(h\), it
+also belongs to \(D_j\) for all large \(j\). The threshold on \(j\) may depend
+on \(q,h\).
+
+**A bound on each integer shift.** For any finite \(P\subseteq A\) of size
+\(m\), write \(D_P\) for its positive differences. For every nonzero integer \(t\),
+\[
+ |\{(d,d')\in D_P^2:d'-d=t\}|\le 3m.
+\]
+Write \(d=v-u\), \(d'=z-w\) using their unique endpoints. The equation becomes
+\(z+u-w=t+v\). When \(w\ne u\), it also differs from \(z\), since \(w<z\).
+For each of the \(m\) choices of \(v\), signed-triple injectivity determines \(w\)
+and the unordered pair \(\{z,u\}\), with at most two possible orders. When
+\(w=u\), the nonzero difference \(z-v=t\) uniquely determines \(z,v\) by B₂,
+and there are at most \(m\) common endpoints \(w=u\). The estimate applies to
+every \(t\), independently of whether \(|t|\) belongs to \(D\).
+
+**Many residue classes carrying three populated fibers.** Use the compatible
+subsequence in [ResidueGrowth.md](ResidueGrowth.md), further extracting so that
+the uniform distributions on \(D_j\) also converge on every finite quotient.
+Denote the latter limit on the profinite integers by \(\lambda\). If
+\(\nu=\sigma*\widetilde\sigma\) is the full limiting difference distribution,
+then \(\lambda\le2\nu\). Indeed the unnormalized positive oriented distribution
+on ordered pairs is at most the full one, and its total mass is
+\(M_j/m_j^2\to1/2\). The finite fourth-collision estimate and compatibility give
+\(\nu\) an \(L^2\) Haar density. Equivalently, the compatible conditional
+densities form an \(L^2\)-bounded martingale along the cofinal quotients
+\(n!\). Thus \(\lambda=g\,du\) for Haar probability \(u\), where \(g\ge0\),
+\(\int g=1\), and \(C=\int g^2<\infty\). In particular the closure of the
+*positive* difference set has Haar measure at least \(1/C\).
+
+Put \(g_q=\mathbb E(g\mid \mathbb Z/q\mathbb Z)\), viewed as a function on the
+quotient. It has mean one and squared norm at most \(C\). Its values in
+\([1/2,4C]\) account for at least \(1/4\) of its integral, so they occupy at
+least \(\delta=1/(16C)\) of quotient Haar measure. Translations of \(g\) are
+continuous in \(L^1\). Choose \(Q\) so that every shift in
+\(Q\widehat{\mathbb Z}\) moves \(g\) by at most \(\delta/16\) in \(L^1\).
+This follows, for example, by approximating \(g\) with a function on a single
+finite quotient. Conditional expectation commutes with translation and
+contracts the \(L^1\) norm. For a multiple \(h\) of \(Q\), both shifts \(h,2h\)
+therefore move \(g_q\) by at most \(\delta/16\), **even when \(Q\nmid q\)**.
+Markov's inequality excludes at most \(\delta/4\) of the residues for each
+shift whose change exceeds \(1/4\). At least \(\eta q\) residues \(r\), where
+\(\eta=\delta/2\), have all three \(g_q(r),g_q(r+h),g_q(r+2h)\) in
+\([1/4,5C]\).
+
+For fixed \(q,h\), convergence on the finite quotient now makes each of the
+three corresponding fibers of \(D_j\) have size between \(M_j/(8q)\) and
+\(U M_j/q\), where \(U=6C\), for all large \(j\). At least
+\(\kappa M_j^3/q^2\) ordered triples lie above these good residues, where
+\(\kappa=\eta/8^3\).
+
+**Counting the possible integer lifts.** Drop subscripts \(j\). For each one
+of the two consecutive steps, an error of absolute value at most \(L\) gives
+at most \(2L/q+1\) possible integer shifts \(t=h+aq\). Every such \(t\)
+is nonzero since \(0<h<q\). The integer-shift bound counts at most \(3m\)
+ordered pairs for each \(t\). Restriction to the good residues permits at
+most \(UM/q\) representatives for the remaining third term, including when
+the second step was fixed. The total number of triples with either error
+at most \(L\) is therefore bounded by
+\[
+ 6m\frac{UM}{q}\left(\frac{2L}{q}+1\right).
+\]
+Set \(L=\kappa M^2/(48Um)\). The displayed upper bound is at most
+\(\kappa M^3/(2q^2)\) once \(M^2/m\ge24Uq/\kappa\). At least half of the
+original lower bound survives. Since \(M\ge m^2/4\) for \(m\ge2\), one may
+take \(k=\kappa/128\) and \(\beta=\kappa/(768U)\). Each good initial
+residue supplies at most \((UM/q)^3\) triples, giving
+\(k'=\kappa/(2U^3)\).
+
+The previously proved integer Brauer exclusion separately rules out two
+simultaneously zero errors for *every* choice of integer representatives.
+The lift count shows that critical density is compatible, at each fixed
+modulus, only with many triples whose two errors both have macroscopic size.
+This profinite proof treats each modulus separately. The finite estimate below
+treats most primes of order \(\sqrt{N_j}\) by controlling their fibers directly.
+
+As a finite example, the B₃ row \((0,4,7,27,32,93,137,212,355,500,667,864)\)
+has 66 positive differences. Modulo 13 with step \(h=4\), direct enumeration
+finds 1,301 ordered modular triples, 1,224 with both errors nonzero, and 729
+with both absolute errors exceeding 100. Its largest multiplicity for a
+nonzero integer shift is 10.
+
+### A finite estimate for growing moduli
+
+The integer-shift bound also gives a measure of the distribution of a single
+finite row without interchanging limits. Let \(M_r=|\{d\in D_P:d\equiv r\bmod q\}|\)
+for \(P\subseteq[0,N]\). Expanding the square and grouping by the exact
+positive multiple of \(q\) gives
+\[
+ \sum_r M_r^2=M+2\sum_{1\le l\le N/q}
+       |\{(d,d')\in D_P^2:d'-d=lq\}|\le M+6mN/q.
+\]
+In particular
+\[
+ |\{d\bmod q:d\in D_P\}|\ \ge\ \frac{q}{\,q/M+6mN/M^2\,}.
+\]
+For \(m\ge cN^{1/3}\), \(m\ge2\), and \(q\le Bm^2\), this occupies at
+least a fraction \(1/(4B+96/c^3)\) of the quotient. Here \(q\) may grow
+with \(N\); this estimate supplies density of the possible residues alone.
+
+For the full difference distribution \(v_q\) in [ResidueGrowth.md](ResidueGrowth.md),
+the exact quadruple multiplicity for \(a+b-c-d=0\) is \(2m^2-m\) by B₂.
+For each *nonzero* integer \(t\), the multiplicity of \(a+b-c-d=t\) is at
+most \(4m\). With \(d\) fixed, the uncancelled triples contributing
+\(a+b-c=t+d\) have at most two orders. The cases \(c=a\) and \(c=b\) each
+give at most \(m\) further quadruples in total because \(t\) has at most one
+oriented B₂ difference representation. There are at most \(4N/q\) nonzero
+multiples of \(q\) between \(-2N\) and \(2N\). Consequently
+\[
+ q\sum_{r\bmod q}v_q(r)^2
+   \le \frac{16N}{m^3}+\frac{q(2m^2-m)}{m^4}.
+\]
+This changes the growing-modulus error term from \(O(q/m)\) to \(O(q/m^2)\).
+
+### Arbitrary fixed steps at prime moduli
+
+For every \(\epsilon>0\), choose a fixed finite quotient \(Q\) such that
+\(\|g-g_Q\|_2<\epsilon\). When \(\gcd(q,Q)=1\), the two quotients are
+independent for Haar measure by the Chinese remainder theorem, hence
+\(\mathbb E(g_Q\mid\bmod q)=1\) and \(\|g_q-1\|_2<\epsilon\).
+It follows that \(g_q\) tends to one in \(L^2\) along moduli whose least
+prime divisor tends to infinity. In particular, for large primes \(p\),
+uniformly in \(h\bmod p\), all three conditional densities at
+\(r,r+h,r+2h\) lie in \([1/2,3/2]\) for a proportion \(1-o(1)\) of \(r\):
+Chebyshev's bound at the three translated residues is at most
+\(12\|g_p-1\|_2^2\). The finite lift argument therefore applies at all
+sufficiently large primes to any preassigned \(h\in D\), including steps
+outside the subgroup \(Q\mathbb Z\).
+
+### Macroscopic lifts at growing prime moduli for a single row
+
+There is also a uniform finite result for most moduli of order \(\sqrt N\).
+Let \(Q=2\lceil\sqrt N\rceil\), and let \(P\subseteq[0,N]\) be a B₃
+row with \(m\ge cN^{1/3}\). For all but an \(o_c(1)\) fraction of primes
+\(Q\le p<2Q\), **every** integer step \(1\le h\le N\) with \(p\nmid h\)
+has at least
+\[
+ \frac{m^6}{2048p^2}
+\]
+distinct triples of positive differences with both consecutive increments
+congruent to \(h\bmod p\) and with both absolute wrap errors greater than
+\(m^3/18432\). Their initial residue classes number at least \(p/108\).
+When \(h\in D_P\), these are modular Brauer configurations with the specified
+difference step. All bounds concern the given row for sufficiently large
+\(N\) depending on \(c\).
+
+To prove the fiber estimate, index a matrix \(B\) by the frequencies
+\(\xi=a/p\), \(1\le a<p\), \(Q\le p<2Q\) prime, and integers
+\(0\le n\le N\), with entries \(e^{2\pi i n\xi}\). The frequencies are
+distinct and at least \(\Delta=1/(4Q^2)\) apart on the circle. A diagonal
+entry of \(BB^*\) is \(N+1\). Its off-diagonal entry at separation \(s\)
+has absolute value at most \(1/(2\|s\|_{\mathbb R/\mathbb Z})\), by summing
+the geometric series. Counting successively farther neighbors clockwise and
+counterclockwise bounds the sum of all off-diagonal absolute values in
+any row by \(\Delta^{-1}(1+\log(1/\Delta))\). The operator norm of this
+Hermitian Gram matrix is bounded by its largest absolute row sum. By
+duality the squared operator norm of \(B\) has the same bound.
+
+Apply this estimate to the indicator of \(D_P\), of squared norm \(M\).
+Orthogonality of characters on the quotient gives
+\[
+ V_p:=\frac1p\sum_{r\bmod p}\left|\frac{p M_{r,p}}M-1\right|^2
+ =\frac1{M^2}\sum_{a=1}^{p-1}
+       \left|\sum_{d\in D_P}e^{2\pi i ad/p}\right|^2 .
+\]
+Thus \(\sum_p V_p\ll (N+Q^2\log(2Q))/M\). The prime number theorem gives
+\(\gg Q/\log Q\) primes in the interval. Since \(M\ge m^2/4\), their
+average \(V_p\) is \(O_c(N^{-1/6}\log^2(2N))=o_c(1)\).
+Outside an \(o_c(1)\) fraction of primes, \(V_p=o_c(1)\); for example use
+the square root of this upper bound as the Markov threshold.
+
+For each remaining prime, all three fiber sizes at \(r,r+h,r+2h\) lie in
+\([M/(2p),3M/(2p)]\) outside at most \(12V_p p\) exceptional \(r\), for
+*every* \(h\bmod p\). For large \(N\), at least half of the \(p\) residues
+are consequently good. The preceding finite lift count applies with
+\(\kappa=1/16\), \(U=3/2\), and \(L=M^2/(1152m)\). Its condition
+\(M^2/m\ge576p\) follows from \(M^2/m\ge c^3 N/16\) and \(p<2Q\).
+The number of surviving triples is at least \(M^3/(32p^2)\). Each good
+residue accounts for at most \(27M^3/(8p^3)\), proving both assertions.
+
+For two distinct primes in this interval their product is greater than
+\(4N\). An integer triple for the same \(h\in D_P\) cannot satisfy the
+two congruences for both primes: its two integer errors have absolute values
+at most \(2N\), so simultaneous divisibility forces both to vanish, which
+contradicts the integer Brauer exclusion. Thus different primes really do
+use disjoint sets of lifts. Summing over the good primes gives at least
+a constant times \(m^6/(\sqrt N\log N)\) distinct integer triples for each
+\(h\in D_P\), whose two errors share a prime of order \(\sqrt N\).
+
+The prime count used here follows from [NIST DLMF, §27.12, Asymptotic Formulas for Primes](https://dlmf.nist.gov/27.12).

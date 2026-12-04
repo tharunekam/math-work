@@ -12,6 +12,8 @@ def witness(cap):
         return (), [1]
     visits = [0] * (len(cap) + 1)
     visits[0] = 1
+    if cap[0] < 0:
+        return None, visits
     # Subtracting the first entry preserves all equalities and only lowers entries.
     # Thus fixing the first entry to zero preserves feasibility.
     def extend(prefix, pair_values, triples):
