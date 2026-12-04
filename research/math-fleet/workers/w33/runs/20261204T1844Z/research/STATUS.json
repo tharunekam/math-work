@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-04T20:13:29.082196+00:00",
+  "recorded_at_utc": "2026-12-04T20:22:02.904135+00:00",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261204t1844z-erdos86",
@@ -60,12 +60,12 @@
     {
       "kind": "general_star_interface_verified",
       "result": "The exact C4-free star-replacement criterion and edge-count/cardinality equivalences are verified for arbitrary finite simple graphs.",
-      "verification": "Run47411704870 StarReplacement.lean exit0; all8requested declarations have only allowed axioms. The specific124-edge witness and energy extension have remaining elaboration fixes queued."
+      "verification": "Run47411704870 StarReplacement.lean exit0 with8allowed audits. Run47413887185 fully verified the124-edge graph obstruction. Run47416426340 now verifies the exact degree-energy extension as well."
     },
     {
       "kind": "restricted_half_rate_theorems",
       "result": "Maximum antipodal geodesic rate is at most one half for sublinear count-invariant coordinate-class models, and for odd-face graphs or graphs with the stated subquadratic even-face controls.",
-      "verification": "Ordinary finite matrix and counting proofs reviewed within this run. Signed-cube ingredient credited to Huang2019. No Lean formalization or reduction of arbitrary square-free graphs to these classes is claimed."
+      "verification": "Ordinary finite matrix and counting proofs reviewed within this run. Signed-cube ingredient credited to Huang2019; its general S²=nI identity was verified inrun47416426340. The complete geodesic-rate proofs and the reduction from arbitrary square-free graphs remain unformalized."
     },
     {
       "kind": "below_half_energy_normal_form",
@@ -81,6 +81,11 @@
       "kind": "average_vs_max_route",
       "result": "Exact even-length density-to-averaged-geodesic bound and invariant infinite-cube-law reformulation distinguish the necessary global consistency from separately optimized antipodal pairs.",
       "verification": "Ordinary spectral-Jensen, restriction and compactness arguments reviewed. No half-rate upper bound for the unrestricted invariant laws is proved."
+    },
+    {
+      "kind": "star_energy_and_odd_signing_verified",
+      "result": "Exact degree-energy change and minimum-energy exchange inequality for star replacement, plus the signed cube identity S²=nI for arbitrary symmetric square-one odd-face signings.",
+      "verification": "Run47416426340 completed successfully: compile_exit_codes[0,0],21allowed-axiom audits,34artifact checksums verified. The odd-face hypothesis is explicit and has not been derived for arbitrary C4-free graphs."
     }
   ],
   "verifier": {
@@ -88,7 +93,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "Run7 fully verified124-edge single-star obstruction and dominant-source classifications. Final energy alignment fix and arbitrary odd-face signed-square algebra queued.",
+    "status": "Run8 passed both source files. Packet9 checks finite Euclidean pairing identities and the odd-face graph edge bound e≤(n+√n)2^n/4; root remains unproved.",
     "official_checked": false,
     "attempts": [
       {
@@ -189,6 +194,20 @@
         "allowed_axiom_audits": 36,
         "artifact_sha256": "9418569e2422dc99377c9ceff297dbbf5dac094a27f24b0702eefa2e0290d04d",
         "receipt": "receipts/run-47413887185/result.json"
+      },
+      {
+        "run_id": 47416426340,
+        "commit": "70b506dc57a638a9c793191797f3f0deaa3d6e7a",
+        "status": "exploratory_compile_passed",
+        "compile_exit_codes": [
+          0,
+          0
+        ],
+        "allowed_axiom_audits": 21,
+        "artifact_id": 15882684507,
+        "artifact_zip_sha256": "e2851b98dada1a616bac97b139f98405f405e2ffe3d805e2b51ff6d9ba5d2c96",
+        "receipt_path": "receipts/run-47416426340",
+        "official_checked": false
       }
     ],
     "active_run": null

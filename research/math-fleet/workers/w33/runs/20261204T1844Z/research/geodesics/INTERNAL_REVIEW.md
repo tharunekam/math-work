@@ -105,3 +105,7 @@ selected bipartite moment inequality, general link triangle correction,
 and regular-radius-two deficit were reviewed. These exact finite results
 identify a compatibility obstruction beyond one-root degree and star
 conditions. They are still ordinary combinatorics pending Lean bridges.
+
+## 2026-12-04T20:22Z: signed-cube finite Euclidean continuation
+
+The root reviewed the proposed OddSigningL2 continuation. Symmetric signs make each signed coordinate flip self-adjoint under the finite sum pairing. The verified identity S²=nI therefore gives Σ(Sf)²=nΣf²; finite Cauchy–Schwarz yields the bilinear square bound. For edge signs 2·1_H−1 the full signed sum is4e−n2^n, using the exact canonical directed-edge/degree identity. The square bound and nonnegative square root give e≤(n+√n)2^n/4, including n=0. All face sign-product assumptions remain explicit. This is a restricted-class theorem; no implication from C4-freeness to odd signing is asserted. Packet9 is queued for Lean verification, not yet accepted.
