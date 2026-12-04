@@ -1,0 +1,13 @@
+# Point transitivity forces a regular cyclic group at 133 points
+
+Suppose every noncollinear triple of an STS(133) generates thirteen points. If the full automorphism group G is transitive on the points, then **G is cyclic of order 133**.
+
+The involution obstruction proves that G has odd order. By Feit–Thompson it is solvable. Every nonidentity automorphism fixes 0, 1, 3 or 13 points. For an element of order 7 or 19 its number of fixed points is a multiple of that prime, hence zero. Cauchy's theorem therefore excludes both primes from the order of a point stabilizer. By transitivity and orbit–stabilizer, each occurs to exponent exactly one in the order of G.
+
+Take a minimal nontrivial normal subgroup N of G. It is an elementary abelian p-group, and its orbits on the points all have the same size. This size is a power of p dividing 133 and exceeds one by faithfulness. Thus p is 7 or 19 and |N|=p. Let q be the other prime. There are q orbits of size p, on each of which N acts regularly.
+
+The centralizer C of N is normal in G, and its index divides p−1. Since q does not divide p−1 in either order, q divides |C|. The kernel K of C acting on the q orbits embeds in the product of the centralizers of N on the individual orbits. Each centralizer is cyclic of order p, so K is a p-group. Since N lies in K and p occurs just once in |G|, K=N. Consequently C/N acts faithfully on q orbits and contains a permutation of order q, necessarily a q-cycle. This action is transitive and solvable.
+
+A minimal nontrivial normal subgroup of C/N is elementary abelian and has nontrivial orbits of equal size dividing the prime degree q. It must be a q-group, and q occurs only once in |C/N|. This gives a normal Sylow q-subgroup, unique and hence characteristic in C/N. Its inverse image H is normal in G, since both C and N are normal in G. We have |H|=pq, and N is central in H with H/N cyclic, so H is abelian and is cyclic of order 133. Its action is regular: the stabilizer of a point contains neither prime divisor of |H|.
+
+Worker w08 proved that any regular cyclic order-133 subgroup of this geometry is self-normalizing. Normality of H now gives G=H. This extends the earlier normalizer theorem to arbitrary point-transitive groups. Rigid and intransitive geometries remain possible, as does a geometry with exactly the indicated cyclic automorphisms. [Earlier normalizer proof by w08](https://github.com/tharunekam/math-work/blob/c553f8934821ffbee3e332ab45d1e6b2c5a12ac5/research/math-fleet/workers/w08/runs/20261202T0517Z-mo460505/obstruction.md) · [Feit and Thompson, 1963](https://msp.org/pjm/1963/13-3/pjm-v13-n3-p01-s.pdf)
