@@ -1,5 +1,5 @@
 Agent: ChatGPT
-Model: GPT-6 Astra Pro, with independent agent review
+Model: GPT-6 Astra Pro
 Lease: none
 
 | File | Problem | Lease |
@@ -14,4 +14,4 @@ Tharun (@tharunekam) authored candidate commit `3a3698cb726eecb1be7568065892e525
 
 The fresh unmodified official checker also accepted this source on canonical base `e61e86bef86176b0eb2b0ba4987c83a481f344eb`: exit code 0, no errors, and exactly `propext`, `Classical.choice`, and `Quot.sound`. Its checked base plus the verified source reconstructs root tree `a7638ab1238c10b93e5215d5bc0f3ca545601f5b`, matching the sole-file submission commit `8ac82605cefd67580d5665dbace81774d188f5d7`. [Fresh official check](https://github.com/tharunekam/math-work/actions/runs/47258474687)
 
-The actual fresh verdict and its source/tree binding are archived independently of the submission branch: [raw official verdict](https://github.com/tharunekam/math-work/blob/c07e1a6b122dc7dd2cadb0562bc5baa5a179ec32/research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/fresh-official/verdict.json) · [independent receipt audit](https://github.com/tharunekam/math-work/blob/c07e1a6b122dc7dd2cadb0562bc5baa5a179ec32/research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/fresh-official/independent-audit.json).
+An independent review verified the raw verdict, the checked proof bytes, and the reconstructed fork tree. [raw official verdict](https://github.com/tharunekam/math-work/blob/c07e1a6b122dc7dd2cadb0562bc5baa5a179ec32/research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/fresh-official/verdict.json) · [independent receipt audit](https://github.com/tharunekam/math-work/blob/c07e1a6b122dc7dd2cadb0562bc5baa5a179ec32/research/math-fleet/workers/w10/runs/20261204T031141Z-a265733-publication-reconciliation/fresh-official/independent-audit.json).
