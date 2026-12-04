@@ -1,5 +1,9 @@
 import FormalConjectures.ErdosProblems.«661»
 import Mathlib.Combinatorics.Additive.CauchyDavenport
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.Algebra.Group.Nat.Even
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Finite-field constraints for Erdős 661 research
@@ -27,6 +31,7 @@ omit [Fintype α] in
     y ∈ verticalFiber A x ↔ (x, y) ∈ A := by
   simp [verticalFiber]
 
+omit [Fintype α] in
 lemma verticalFiber_card (A : Finset (α × β)) (x : α) :
     (verticalFiber A x).card = (A.filter (fun z => z.1 = x)).card := by
   classical
@@ -222,7 +227,7 @@ end PrimePalette
 
 end Fleet661
 
-/-! ## The split squared-distance form -/
+/- ## The split squared-distance form -/
 
 namespace Fleet661
 
@@ -333,7 +338,7 @@ end SplitCoordinates
 
 end Fleet661
 
-/-! ## The nonempty-set strengthening -/
+/- ## The nonempty-set strengthening -/
 
 namespace Fleet661
 
@@ -415,7 +420,7 @@ lemma prime_palette_card_bound_of_large_fiber
       _ = p * 2 := by omega
       _ ≤ p * ((crossProducts A B).card + 1) :=
         Nat.mul_le_mul_left p (by omega)
-  · push_neg at hAcol
+  · push Not at hAcol
     obtain ⟨a, ha, hac⟩ := hAcol
     have hBcap : B.card ≤ (crossProducts A B).card := by
       have h := verticalFiber_card_le_crossProducts_of_mem B A c ha hac
@@ -522,7 +527,7 @@ theorem prime_squaredDistancePalette_card_bound_nonempty
 
 end Fleet661
 
-/-! ## Uniqueness of irrational square-root differences -/
+/- ## Uniqueness of irrational square-root differences -/
 
 namespace Fleet661
 
@@ -612,5 +617,339 @@ theorem nat_sqrt_sub_injective_of_not_isSquare_mul
   · have h := congrArg (fun t : ℝ => t ^ 2) hbd
     rw [hb2, hd2] at h
     exact_mod_cast h
+
+end Fleet661
+
+namespace Fleet661
+
+/-- A shifted squared-distance function takes each value at most twice. -/
+theorem card_le_two_mul_card_image_shifted_square
+    (S : Finset ℝ) (u v : ℝ) :
+    S.card ≤ 2 * (S.image (fun x => u ^ 2 + (x - v) ^ 2)).card := by
+  classical
+  refine Finset.card_le_mul_card_image S 2 ?_
+  intro b hb
+  obtain ⟨a, _, ha⟩ := Finset.mem_image.mp hb
+  have hsubset :
+      S.filter (fun x => u ^ 2 + (x - v) ^ 2 = b) ⊆
+        ({a, 2 * v - a} : Finset ℝ) := by
+    intro x hx
+    have hxvalue : u ^ 2 + (x - v) ^ 2 = b :=
+      (Finset.mem_filter.mp hx).2
+    have hfactor : (x - a) * (x + a - 2 * v) = 0 := by
+      linear_combination hxvalue - ha
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    rcases mul_eq_zero.mp hfactor with hleft | hright
+    · exact Or.inl (sub_eq_zero.mp hleft)
+    · right
+      linarith only [hright]
+  exact (Finset.card_le_card hsubset).trans Finset.card_le_two
+
+end Fleet661
+
+namespace Fleet661.
+This candidate has not been compiled; the root agent owns verification.
+No theorem about real Euclidean cross-distances is asserted here.
+-/
+
+namespace Fleet661
+
+section PrimePaletteProductBound
+
+variable {p : ℕ} [Fact p.Prime]
+
+/-- A proper nonempty palette controls the product of the two cardinalities. -/
+theorem prime_palette_card_mul_bound_nonempty
+    (A B : Finset (ZMod p × ZMod p))
+    (hA : A.Nonempty) (hB : B.Nonempty)
+    (hD : (crossProducts A B).card < p) :
+    A.card * B.card ≤ (p * (crossProducts A B).card) ^ 2 := by
+  classical
+  have hk : 1 ≤ (crossProducts A B).card := by
+    apply Finset.one_le_card.mpr
+    obtain ⟨a, ha⟩ := hA
+    obtain ⟨b, hb⟩ := hB
+    exact ⟨_, mem_crossProducts ha hb⟩
+  have hsum : A.card + B.card ≤ 2 * (p * (crossProducts A B).card) := by
+    calc
+      A.card + B.card ≤ p * ((crossProducts A B).card + 1) :=
+        prime_palette_card_bound_nonempty A B hA hB hD
+      _ ≤ p * ((crossProducts A B).card + (crossProducts A B).card) :=
+        Nat.mul_le_mul_left p (Nat.add_le_add_left hk _)
+      _ = 2 * (p * (crossProducts A B).card) := by ring
+  have hsq := Nat.mul_le_mul hsum hsum
+  have hsqZ :
+      ((A.card : ℤ) + (B.card : ℤ)) * ((A.card : ℤ) + (B.card : ℤ)) ≤
+        (2 * ((p : ℤ) * ((crossProducts A B).card : ℤ))) *
+          (2 * ((p : ℤ) * ((crossProducts A B).card : ℤ))) := by
+    exact_mod_cast hsq
+  have hprodZ :
+      (A.card : ℤ) * (B.card : ℤ) ≤
+        ((p : ℤ) * ((crossProducts A B).card : ℤ)) ^ 2 := by
+    nlinarith [sq_nonneg ((A.card : ℤ) - (B.card : ℤ))]
+  exact_mod_cast hprodZ
+
+/--
+Every prime-field product-distance palette controls the product cardinality.
+Empty sets and the full-palette case are included.
+-/
+theorem prime_palette_card_mul_bound
+    (A B : Finset (ZMod p × ZMod p)) :
+    A.card * B.card ≤ (p * (crossProducts A B).card) ^ 2 := by
+  classical
+  obtain hA | hA := A.eq_empty_or_nonempty
+  · simp [hA]
+  obtain hB | hB := B.eq_empty_or_nonempty
+  · simp [hB]
+  by_cases hD : (crossProducts A B).card < p
+  · exact prime_palette_card_mul_bound_nonempty A B hA hB hD
+  · have hk : p ≤ (crossProducts A B).card := Nat.le_of_not_lt hD
+    have hAcap : A.card ≤ p * p := by
+      simpa using Finset.card_le_card (Finset.subset_univ A)
+    have hBcap : B.card ≤ p * p := by
+      simpa using Finset.card_le_card (Finset.subset_univ B)
+    have hcap : p * p ≤ p * (crossProducts A B).card :=
+      Nat.mul_le_mul_left p hk
+    simpa only [pow_two] using
+      Nat.mul_le_mul (hAcap.trans hcap) (hBcap.trans hcap)
+
+end PrimePaletteProductBound
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem prime_squaredDistancePalette_card_mul_bound
+    {p : ℕ} [Fact p.Prime]
+    (hp2 : p ≠ 2) (r : ZMod p) (hr : r ^ 2 = -1)
+    (A B : Finset (ZMod p × ZMod p)) :
+    A.card * B.card ≤ (p * (squaredDistancePalette A B).card) ^ 2 := by
+  classical
+  have hinj := splitCoordinates_injective hp2 r hr
+  have hcardA : (A.image (splitCoordinates r)).card = A.card :=
+    Finset.card_image_of_injective A hinj
+  have hcardB : (B.image (splitCoordinates r)).card = B.card :=
+    Finset.card_image_of_injective B hinj
+  have hpalette := crossProducts_image_splitCoordinates r hr A B
+  have hbound := prime_palette_card_mul_bound
+    (A.image (splitCoordinates r)) (B.image (splitCoordinates r))
+  simpa only [hcardA, hcardB, hpalette] using hbound
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Cancel a nonzero natural square factor from a square.
+This local helper avoids APIs added after the pinned Mathlib revision. -/
+lemma nat_isSquare_of_mul_sq {x c : ℕ} (hc : c ≠ 0)
+    (hs : IsSquare (x * c ^ 2)) : IsSquare x := by
+  obtain ⟨d, hd⟩ := hs
+  have hcd : c ∣ d := by
+    apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd
+      (show (2 : ℕ) ≠ 0 by decide)).mp
+    refine ⟨x, ?_⟩
+    calc
+      d ^ 2 = x * c ^ 2 := by simpa only [pow_two] using hd.symm
+      _ = c ^ 2 * x := by ring
+  obtain ⟨e, rfl⟩ := hcd
+  refine ⟨e, ?_⟩
+  apply mul_right_cancel₀ (pow_ne_zero 2 hc)
+  calc
+    x * c ^ 2 = (c * e) * (c * e) := hd
+    _ = (e * e) * c ^ 2 := by ring
+
+/-- Square-product partners of a squarefree natural number are exactly
+its multiples by squares; this direction suffices for counting. -/
+lemma nat_squarefree_square_partner {d k : ℕ}
+    (hd : Squarefree d) (hs : IsSquare (d * k)) :
+    ∃ a : ℕ, k = a ^ 2 * d := by
+  obtain ⟨c, hc⟩ := hs
+  have hdc : d ∣ c := by
+    apply (hd.dvd_pow_iff_dvd (show (2 : ℕ) ≠ 0 by decide)).mp
+    exact ⟨k, by simpa only [pow_two] using hc.symm⟩
+  obtain ⟨a, rfl⟩ := hdc
+  refine ⟨a, ?_⟩
+  apply mul_left_cancel₀ hd.ne_zero
+  calc
+    d * k = (d * a) * (d * a) := hc
+    _ = d * (a ^ 2 * d) := by ring
+
+/-- For fixed positive j, every positive square-product partner k ≤ h
+has the same squarefree part and is parametrized by 1 ≤ a ≤ sqrt h. -/
+lemma nat_square_product_partner_parameters (j h : ℕ) (hj : 0 < j) :
+    ∃ d : ℕ, Squarefree d ∧
+      ∀ k ∈ Finset.Icc 1 h, IsSquare (j * k) →
+        ∃ a ∈ Finset.Icc 1 (Nat.sqrt h), k = a ^ 2 * d := by
+  obtain ⟨d, b, hd, hb, hrep, hsf⟩ := Nat.sq_mul_squarefree_of_pos hj
+  refine ⟨d, hsf, ?_⟩
+  intro k hk hsq
+  have hscaled : IsSquare ((d * k) * b ^ 2) := by
+    have heq : (d * k) * b ^ 2 = j * k := by
+      rw [← hrep]
+      ring
+    simpa only [heq] using hsq
+  obtain ⟨a, hka⟩ := nat_squarefree_square_partner hsf
+    (nat_isSquare_of_mul_sq (Nat.ne_of_gt hb) hscaled)
+  have hk1 : 1 ≤ k := (Finset.mem_Icc.mp hk).1
+  have hkh : k ≤ h := (Finset.mem_Icc.mp hk).2
+  have ha : 0 < a := by
+    by_contra h
+    have ha0 : a = 0 := by omega
+    rw [ha0] at hka
+    simp only [zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul] at hka
+    omega
+  have hasq : a ^ 2 ≤ h := by
+    calc
+      a ^ 2 ≤ a ^ 2 * d := by
+        simpa only [mul_one] using
+          (Nat.mul_le_mul_left (a ^ 2) (show 1 ≤ d by omega))
+      _ = k := hka.symm
+      _ ≤ h := hkh
+  refine ⟨a, Finset.mem_Icc.mpr ⟨by omega, Nat.le_sqrt'.mpr hasq⟩, hka⟩
+
+lemma card_square_product_partners_le_sqrt (j h : ℕ) (hj : 0 < j) :
+    ((Finset.Icc 1 h).filter (fun k => IsSquare (j * k))).card ≤ Nat.sqrt h := by
+  classical
+  obtain ⟨d, hd, hparam⟩ := nat_square_product_partner_parameters j h hj
+  have hsub :
+      (Finset.Icc 1 h).filter (fun k => IsSquare (j * k)) ⊆
+        (Finset.Icc 1 (Nat.sqrt h)).image (fun a => a ^ 2 * d) := by
+    intro k hk
+    obtain ⟨a, ha, hka⟩ := hparam k (Finset.mem_filter.mp hk).1
+      (Finset.mem_filter.mp hk).2
+    exact Finset.mem_image.mpr ⟨a, ha, hka.symm⟩
+  calc
+    _ ≤ ((Finset.Icc 1 (Nat.sqrt h)).image (fun a => a ^ 2 * d)).card :=
+      Finset.card_le_card hsub
+    _ ≤ (Finset.Icc 1 (Nat.sqrt h)).card := Finset.card_image_le
+    _ = Nat.sqrt h := by simp
+
+def squareProductPairs (h : ℕ) : Finset (ℕ × ℕ) :=
+  ((Finset.Icc 1 h) ×ˢ (Finset.Icc 1 h)).filter
+    (fun jk => IsSquare (jk.1 * jk.2))
+
+def nonsquareProductPairs (h : ℕ) : Finset (ℕ × ℕ) :=
+  ((Finset.Icc 1 h) ×ˢ (Finset.Icc 1 h)).filter
+    (fun jk => ¬ IsSquare (jk.1 * jk.2))
+
+lemma card_squareProductPairs_le (h : ℕ) :
+    (squareProductPairs h).card ≤ h * Nat.sqrt h := by
+  classical
+  have hmaps : ∀ jk ∈ squareProductPairs h, jk.1 ∈ Finset.Icc 1 h := by
+    intro jk hjk
+    exact (Finset.mem_product.mp (Finset.mem_filter.mp hjk).1).1
+  calc
+    (squareProductPairs h).card ≤ Nat.sqrt h * (Finset.Icc 1 h).card := by
+      apply Finset.card_le_mul_card_image_of_maps_to
+        (f := Prod.fst) hmaps (Nat.sqrt h)
+      intro j hj
+      have hfiber :
+          ((squareProductPairs h).filter (fun jk => jk.1 = j)).card ≤
+            ((Finset.Icc 1 h).filter (fun k => IsSquare (j * k))).card := by
+        apply Finset.card_le_card_of_injOn Prod.snd
+        · intro jk hjk
+          obtain ⟨hjk, hfst⟩ := Finset.mem_filter.mp hjk
+          obtain ⟨hprod, hsq⟩ := Finset.mem_filter.mp hjk
+          refine Finset.mem_filter.mpr ⟨(Finset.mem_product.mp hprod).2, ?_⟩
+          simpa only [hfst] using hsq
+        · intro x hx y hy hxy
+          apply Prod.ext
+          · exact (Finset.mem_filter.mp hx).2.trans
+              (Finset.mem_filter.mp hy).2.symm
+          · exact hxy
+      exact hfiber.trans (card_square_product_partners_le_sqrt j h
+        (by have := (Finset.mem_Icc.mp hj).1; omega))
+    _ = h * Nat.sqrt h := by simp [mul_comm]
+
+/-- Exact square-root lower bound; unlike the later corollary, this is valid
+for every natural h, including zero. -/
+theorem nat_card_nonsquare_product_pairs_lower (h : ℕ) :
+    h * (h - Nat.sqrt h) ≤ (nonsquareProductPairs h).card := by
+  classical
+  have hbad := card_squareProductPairs_le h
+  have hpartition :
+      (squareProductPairs h).card + (nonsquareProductPairs h).card = h * h := by
+    simpa [squareProductPairs, nonsquareProductPairs] using
+      (Finset.card_filter_add_card_filter_not
+        (s := (Finset.Icc 1 h) ×ˢ (Finset.Icc 1 h))
+        (fun jk : ℕ × ℕ => IsSquare (jk.1 * jk.2)))
+  have hsplit :
+      h * (h - Nat.sqrt h) + h * Nat.sqrt h = h * h := by
+    rw [← mul_add, Nat.sub_add_cancel (Nat.sqrt_le_self h)]
+  omega
+
+/-- Integer form of the lower bound "at least half of all ordered pairs". -/
+theorem nat_sq_le_twice_card_nonsquare_product_pairs (h : ℕ) (hh : 4 ≤ h) :
+    h ^ 2 ≤ 2 * (nonsquareProductPairs h).card := by
+  have hs2 : 2 ≤ Nat.sqrt h := by
+    apply Nat.le_sqrt'.mpr
+    change 4 ≤ h
+    exact hh
+  have hs : 2 * Nat.sqrt h ≤ h := by
+    calc
+      2 * Nat.sqrt h ≤ Nat.sqrt h * Nat.sqrt h :=
+        Nat.mul_le_mul_right (Nat.sqrt h) hs2
+      _ ≤ h := Nat.sqrt_le h
+  have hscaled : h * (2 * Nat.sqrt h) ≤ h * h :=
+    Nat.mul_le_mul_left h hs
+  have hsplit :
+      h * (h - Nat.sqrt h) + h * Nat.sqrt h = h * h := by
+    rw [← mul_add, Nat.sub_add_cancel (Nat.sqrt_le_self h)]
+  have hgood := nat_card_nonsquare_product_pairs_lower h
+  nlinarith
+
+end Fleet661
+
+namespace Fleet661
+
+noncomputable def columnSquaredDistances (h : ℕ) (u v : ℝ) : Finset ℝ := by
+  classical
+  exact ((Finset.Icc 1 h) ×ˢ (Finset.Icc 1 h)).image
+    (fun jk => u ^ 2 +
+      (Real.sqrt (jk.1 : ℝ) - Real.sqrt (jk.2 : ℝ) - v) ^ 2)
+
+lemma card_nonsquareProductPairs_le_two_mul_columnSquaredDistances
+    (h : ℕ) (u v : ℝ) :
+    (nonsquareProductPairs h).card ≤ 2 * (columnSquaredDistances h u v).card := by
+  classical
+  let delta : ℕ × ℕ → ℝ :=
+    fun jk => Real.sqrt (jk.1 : ℝ) - Real.sqrt (jk.2 : ℝ)
+  let R : Finset ℝ := (nonsquareProductPairs h).image delta
+  have hinj : Set.InjOn delta (nonsquareProductPairs h) := by
+    intro a ha b hb heq
+    have hns : ¬ IsSquare (a.1 * a.2) := (Finset.mem_filter.mp ha).2
+    have hab := nat_sqrt_sub_injective_of_not_isSquare_mul hns heq
+    exact Prod.ext hab.1 hab.2
+  have hR : R.card = (nonsquareProductPairs h).card :=
+    Finset.card_image_of_injOn hinj
+  have hsub :
+      R.image (fun x => u ^ 2 + (x - v) ^ 2) ⊆ columnSquaredDistances h u v := by
+    intro z hz
+    obtain ⟨r, hr, heq⟩ := Finset.mem_image.mp hz
+    obtain ⟨jk, hjk, rfl⟩ := Finset.mem_image.mp hr
+    exact Finset.mem_image.mpr
+      ⟨jk, (Finset.mem_filter.mp hjk).1, heq⟩
+  calc
+    (nonsquareProductPairs h).card = R.card := hR.symm
+    _ ≤ 2 * (R.image (fun x => u ^ 2 + (x - v) ^ 2)).card :=
+      card_le_two_mul_card_image_shifted_square R u v
+    _ ≤ 2 * (columnSquaredDistances h u v).card :=
+      Nat.mul_le_mul_left 2 (Finset.card_le_card hsub)
+
+/-- Exact square-root form, valid for every natural column height. -/
+theorem columnSquaredDistances_card_lower (h : ℕ) (u v : ℝ) :
+    h * (h - Nat.sqrt h) ≤ 2 * (columnSquaredDistances h u v).card :=
+  (nat_card_nonsquare_product_pairs_lower h).trans
+    (card_nonsquareProductPairs_le_two_mul_columnSquaredDistances h u v)
+
+/-- Every real translation of a radical column determines at least a quarter
+of the square of its height in distinct squared distances. -/
+theorem nat_sq_le_four_mul_columnSquaredDistances_card
+    (h : ℕ) (hh : 4 ≤ h) (u v : ℝ) :
+    h ^ 2 ≤ 4 * (columnSquaredDistances h u v).card := by
+  have hcount := nat_sq_le_twice_card_nonsquare_product_pairs h hh
+  have himage := card_nonsquareProductPairs_le_two_mul_columnSquaredDistances h u v
+  omega
 
 end Fleet661
