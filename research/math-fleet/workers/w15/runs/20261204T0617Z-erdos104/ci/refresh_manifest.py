@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh only the nine reviewed source hashes after deliberate source edits."""
+"""Refresh only the reviewed source hashes after deliberate source edits."""
 import argparse
 import json
 from pathlib import Path
@@ -15,7 +15,7 @@ current = path.read_text() if path.exists() else ""
 if args.check:
     if current != expected:
         raise SystemExit("Manifest differs from current helper sources; review changes and refresh it.")
-    print("Manifest matches all nine reviewed source files.")
+    print("Manifest matches all reviewed source files.")
 elif current == expected:
     print("Manifest already matches; no file changed.")
 else:

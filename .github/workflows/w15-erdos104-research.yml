@@ -13,6 +13,9 @@ on:
       - research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/PinAssociator.lean
       - research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/StructuredFamilies.lean
       - research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/SeparatedPins.lean
+      - research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/DensityPreservingBins.lean
+      - research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/ColoredPins.lean
+      - research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/SinglePin.lean
       - research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/ci/**
 permissions:
   contents: read
@@ -44,6 +47,9 @@ jobs:
             /research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/PinAssociator.lean
             /research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/StructuredFamilies.lean
             /research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/SeparatedPins.lean
+            /research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/DensityPreservingBins.lean
+            /research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/ColoredPins.lean
+            /research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/SinglePin.lean
             /research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/ci/
       - name: Check out the pinned Formal Conjectures runtime
         id: formal
@@ -53,7 +59,7 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Verify all nine research source files serially
+      - name: Verify research source files serially
         id: verify
         if: always()
         shell: bash

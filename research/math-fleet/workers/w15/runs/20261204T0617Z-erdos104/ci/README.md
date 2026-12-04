@@ -1,10 +1,10 @@
 # W15 research-helper verification
 
-This workflow verifies nine research source files on `research/math-fleet/w15`. It does not run the official Left to Solve target checker, establish the full Erdős 104 theorem, or submit anything upstream. The `Erdos104.lean` skeleton is excluded from the trigger, sparse checkout, manifest, and runner.
+This workflow verifies the manifest-listed research source files on `research/math-fleet/w15`. It does not run the official Left to Solve target checker, establish the full Erdős 104 theorem, or submit anything upstream. The `Erdos104.lean` skeleton is excluded from the trigger, sparse checkout, manifest, and runner.
 
 ## Inputs and runtime
 
-`manifest.json` binds the exact UTF-8 source bytes and the complete theorem inventory of DirectionBudget, CountsFromDirections, PairSumRigidity, PinAnnuli, PinWindowCounting, DenseDirectionObstruction, PinAssociator, StructuredFamilies, and SeparatedPins. The two integration bundles repeat frozen helper declarations; the manifest audits all 69 declaration occurrences, representing 44 distinct theorems. After a deliberate helper edit, review the change and run:
+`manifest.json` binds the exact UTF-8 source bytes and the complete theorem inventory of DirectionBudget, CountsFromDirections, PairSumRigidity, PinAnnuli, PinWindowCounting, DenseDirectionObstruction, PinAssociator, StructuredFamilies, SeparatedPins, DensityPreservingBins, ColoredPins, and SinglePin. Integration bundles repeat frozen helper declarations; the manifest inventories every public theorem occurrence. Newly drafted sources remain pending until their exact hashes pass. The first nine files already passed in hosted run 47286869389; its complete evidence is archived in receipts/. After a deliberate helper edit, review the change and run:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 research/math-fleet/workers/w15/runs/20261204T0617Z-erdos104/ci/refresh_manifest.py
@@ -24,7 +24,7 @@ The artifact also includes exact source snapshots, augmented audit inputs, the m
 
 ## Access and execution
 
-The workflow has only `contents: read`, disables stored checkout credentials, references no custom secrets, and contains no repository mutations or publication actions. Only pushes to the exact worker branch that touch the nine listed source files, this CI directory, or this workflow can trigger it. There is no scheduled or dispatch trigger. Concurrency is serial, and no running verification is canceled by a newer push.
+The workflow has only `contents: read`, disables stored checkout credentials, references no custom secrets, and contains no repository mutations or publication actions. Only pushes to the exact worker branch that touch the listed source files, this CI directory, or this workflow can trigger it. There is no scheduled or dispatch trigger. Concurrency is serial, and no running verification is canceled by a newer push.
 
 The root reviewed this package and the new Lean JSON parser passed a native smoke check before its first push. Creating the workflow is a request for hosted verification; only an observed Actions result establishes that a hosted run actually executed.
 

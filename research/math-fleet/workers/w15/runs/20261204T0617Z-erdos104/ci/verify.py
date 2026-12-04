@@ -103,6 +103,26 @@ DECLARATIONS["SeparatedPins.lean"] = (
 )
 
 
+DECLARATIONS["DensityPreservingBins.lean"] = [
+    "W15DensityPreservingBins.good_filter_card_lower",
+    "W15DensityPreservingBins.good_subfamily_sum_lower",
+    "W15DensityPreservingBins.exists_dense_bin_subfamily",
+]
+DECLARATIONS["ColoredPins.lean"] = DECLARATIONS["SeparatedPins.lean"] + [
+    "W15ColoredPins.colored_pin_circle_count",
+    "W15ColoredPins.factor_four_colored_pin_circle_count",
+    "W15ColoredPins.exists_deficit_bin",
+    "W15ColoredPins.deficitBin_spec",
+    "W15ColoredPins.same_parity_bin_gap",
+    "W15ColoredPins.exists_bounded_bin_ranks",
+    "W15ColoredPins.bin_rank_pin_circle_count",
+    "W15ColoredPins.binned_pin_circle_count",
+]
+DECLARATIONS["SinglePin.lean"] = DECLARATIONS["SeparatedPins.lean"] + [
+    "W15SinglePin.fixed_pin_circle_count",
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
@@ -377,7 +397,7 @@ def main():
             if entry.get("path") not in DECLARATIONS:
                 raise ValueError("Manifest contains an unapproved helper path.")
         if [e.get("path") for e in manifest.get("helpers", [])] != list(DECLARATIONS):
-            raise ValueError("Manifest must contain exactly the nine approved source files in serial order.")
+            raise ValueError("Manifest must contain exactly the listed approved source files in serial order.")
     except (OSError, ValueError, TypeError, KeyError) as error:
         problems.append(f"Manifest preflight: {error}")
         manifest = {"helpers": [{"path": n, "declarations": ds} for n, ds in DECLARATIONS.items()]}
@@ -565,7 +585,7 @@ def main():
     summary_lines = [
         "# W15 Erdős 104 research-helper verification",
         "",
-        "This verifies the nine listed research source files only. It is not the official target checker and does not prove the full Erdős 104 statement.",
+        "This verifies the listed research source files only. It is not the official target checker and does not prove the full Erdős 104 statement.",
         "",
         "| Helper | Result | Source SHA-256 |",
         "| --- | --- | --- |",
