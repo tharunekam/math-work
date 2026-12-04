@@ -861,7 +861,7 @@
     "exact_targets_officially_checked_this_run": 2,
     "canonical_merges_this_run": 0
   },
-  "next_action": "Authorized CLI publisher reconciles and opens community proposal PR from existing exact fork head2ea73a535e788be127010bbda053f92f0182dd10. Root has suspended further create attempts to avoid a publication race. Catalog, statement, official checker and real merge remain required.",
+  "next_action": "Follow the existing community proposal PR #189032 for independent review. After admission, confirm statement review and official proof checking before recording a canonical proof merge.",
   "research_branch": "research/math-fleet/w03",
   "schema_version": 1,
   "seed": {
@@ -881,8 +881,8 @@
     "worker_id": "w03"
   },
   "source_checkpoint": "research/hourly-lean/STATE.json at research/lean-hourly-20261129",
-  "status": "full_math_and_standalone_lean_verified_proposal_fork_pushed_upstream_creation_blocked",
-  "updated_at": "2026-12-04T00:09:07Z",
+  "status": "complete_proof_proposal_open_awaiting_community_admission",
+  "updated_at": "2026-12-04T05:45:24Z",
   "worker_id": "w03",
   "last_run": {
     "run_id": "codex-w03-5e79e4361529-20261203T0703Z-new-exact",
@@ -931,7 +931,7 @@
   "latest_publication_support": {
     "target": "mo-474969",
     "fork_head": "2ea73a535e788be127010bbda053f92f0182dd10",
-    "receipt_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/commit-recovery/PUBLICATION_STATUS.json",
+    "receipt_path": "cleanup/w03-mo474969-delivery-pointer/RECEIPT.json",
     "request_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/commit-recovery/CLI_PUBLICATION_REQUEST.json",
     "last_all_state_pr_lookup": {
       "at": "2026-12-04T00:09:07Z",
@@ -940,7 +940,10 @@
     "coordination_comment": "https://github.com/tharunekam/math-work/issues/1#issuecomment-7396512508",
     "fleet_record_commit": "cd31df27712a0f7ee471bc3194c28818d0fde74b",
     "automatic_proof_ready_marker": false,
-    "automatic_proof_ready_marker_reason": "Catalog admission, exact statement admission, and official project verdict must precede automatic proof publication; the existing request is for community proposal PR creation only."
+    "automatic_proof_ready_marker_reason": "Community proposal PR #189032 is open. Catalog admission, faithful statement admission and an official proof verdict remain pending.",
+    "request_status": "fulfilled",
+    "upstream_proposal_pr": "https://github.com/lefttosolve2/open-math-agents/pull/189032",
+    "delivery_checkpoint": "https://github.com/tharunekam/math-work/blob/c32e39b85f00c3eed98f87dcbf876082c6b9728d/research/lefttosolve/mo-474969/delivery-20261204/STATE.json"
   },
   "latest_graph_proof": {
     "updated_at": "2026-12-03T08:48:18Z",
@@ -1308,12 +1311,13 @@
     "worker_generation": 8,
     "target_generation": 6,
     "claim_commit": "2d8f7decd6d8a4f0d02f585d05af9711f1369a71",
-    "phase": "publication",
+    "phase": "community_proposal_review",
     "full_mathematical_proof_complete": true,
     "full_standalone_lean_checked": true,
     "catalog_admitted": false,
     "official_project_acceptance": false,
-    "upstream_merge": null
+    "upstream_merge": null,
+    "upstream_proposal_pr": "https://github.com/lefttosolve2/open-math-agents/pull/189032"
   },
   "session_totals": {
     "complete_registered_targets_official_checked": 2,
@@ -1690,25 +1694,25 @@
     "standalone_kernel_checked": true,
     "official_oma_verdict": null,
     "catalog_admitted": false,
-    "upstream_pr": null,
+    "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/189032",
     "upstream_merge": null,
     "proof_sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8",
-    "publication_result": "Remote proposal branch exists; proposal bytes remain uncommitted in the preserved browser editor and durable math-work packet. This is not a submitted proposal or accepted solution.",
+    "publication_result": "Community proposal PR #189032 opened from the verified fork commit. See the authoritative delivery checkpoint for current status.",
     "excluded_new_candidates": [
       "mo-425658: earlier complete disproof PR178070",
       "mo-379101: earlier whole-proof PRs164623 and119887",
       "mo-143589: earlier exact proof batch187227",
       "mo-421637: public DONE note with exact kernel-accepted disproof; author publication blocked"
     ],
-    "publication_update_path": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/PUBLICATION_UPDATE_2239.json",
+    "publication_update_path": "cleanup/w03-mo474969-delivery-pointer/RECEIPT.json",
     "proposal_branch_exists": true,
-    "proposal_branch_head": "37eb90517bc40d91aab4112d53f71fa90b2eed4e",
+    "proposal_branch_head": "2ea73a535e788be127010bbda053f92f0182dd10",
     "current_target": "mo-393297",
     "proposal_cli_packet": "research/math-fleet/workers/w03/runs/20261203T2157Z-foreground/proposal-cli-ready"
   },
   "current_full_proof": {
     "target": "mo-474969",
-    "phase": "full_math_and_standalone_lean_checked_proposal_pushed_upstream_pr_pending",
+    "phase": "complete_proof_proposal_open_awaiting_community_admission",
     "fork": "tharunekam/open-math-agents",
     "branch": "math-fleet/proposal/mo-474969-924dd6484693",
     "head": "2ea73a535e788be127010bbda053f92f0182dd10",
@@ -1717,8 +1721,10 @@
     "proposal_blob": "9bfd340fae10eb604d805fb451a63544a02d019d",
     "proposal_sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9",
     "ref_readback_verified": true,
-    "all_state_matching_prs": [],
-    "upstream_pr": null,
+    "all_state_matching_prs": [
+      189032
+    ],
+    "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/189032",
     "upstream_merge": null,
     "browser": {
       "name": "Brave",
@@ -1745,7 +1751,8 @@
           "result": "Network error: Network request failed"
         }
       ],
-      "latest_result": "No matching upstream PR found after clean normal and draft attempts; exact prepared form preserved in Brave"
+      "latest_result": "No matching upstream PR found after clean normal and draft attempts; exact prepared form preserved in Brave",
+      "observations_before_pr_creation": true
     },
     "connector_create_pr": {
       "status": 403,
@@ -1753,7 +1760,7 @@
     },
     "standalone_kernel_receipt_sha256": "f5dcde1b62180bc26a9865b45fe9e6cd3858c605b641f29268f530124c8b5248",
     "independent_commit_review_sha256": "1fda9d7b4ec015b01056ea772561d5741b7c87bd526bfbeb4db7a4a84a1b7658",
-    "updated_at": "2026-12-04T00:09:07Z",
+    "updated_at": "2026-12-04T05:45:24Z",
     "admission_prerequisites": [
       "community proposal review and admission (three qualified independent current-head approvals, at least48hours)",
       "faithful statement review and admission",
@@ -1766,8 +1773,10 @@
       "at": "2026-12-04T00:09:07Z",
       "results": []
     },
-    "next_action": "Authorized CLI publisher: reconcile existing PRs, then create the community proposal PR from the existing verified fork branch; do not recreate files or start a second proof submission.",
-    "proof_acceptance_claimed": false
+    "next_action": "Follow the existing community proposal PR #189032 for independent review. After admission, confirm statement review and official proof checking before recording a canonical proof merge.",
+    "proof_acceptance_claimed": false,
+    "proposal_review_earliest_utc": "2026-12-06T02:17:22.000Z",
+    "delivery_checkpoint": "https://github.com/tharunekam/math-work/blob/c32e39b85f00c3eed98f87dcbf876082c6b9728d/research/lefttosolve/mo-474969/delivery-20261204/STATE.json"
   },
   "latest_scouts": {
     "round2": {
@@ -1785,5 +1794,6 @@
       ],
       "public_filing_clearance": "not established: signed/pending endpoints403"
     }
-  }
+  },
+  "delivery_checkpoint": "https://github.com/tharunekam/math-work/blob/c32e39b85f00c3eed98f87dcbf876082c6b9728d/research/lefttosolve/mo-474969/delivery-20261204/STATE.json"
 }
