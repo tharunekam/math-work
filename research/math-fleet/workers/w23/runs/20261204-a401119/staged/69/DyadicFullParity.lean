@@ -931,7 +931,7 @@ theorem direction_pow_injective_of_square {K : Type*} [Field K] [CharP K 2] {d m
     have zero : (x+y)^(2^m)=0 := by rw [add_pow_char_pow,he,CharTwo.add_self_eq_zero]
     exact CharTwo.add_eq_zero.mp (eq_zero_of_pow_eq_zero zero)
 
-theorem direction_subfield_inverse_of_residue {K : Type*} [Field K] {m d : ℕ} (hm : 2≤m)
+theorem direction_subfield_inverse_of_residue {K : Type*} [Field K] {m d : ℕ} (hm : 2≤ m)
     (hn : d%(2^m-1)=2^m-2) (x : K) (hx : x^(2^m)=x) : x^d=x⁻¹ := by
   let q:=2^m
   have hq : 4≤q := Nat.pow_le_pow_right (by decide : 0 < 2) hm
@@ -947,7 +947,7 @@ theorem direction_subfield_inverse_of_residue {K : Type*} [Field K] {m d : ℕ} 
   apply mul_right_cancel₀ hz
   rw [←pow_succ,show q-2+1=q-1 by omega,hp,inv_mul_cancel₀ hz]
 
-theorem direction_normalized_modular_sign {m d : ℕ} (hm : 2≤m)
+theorem direction_normalized_modular_sign {m d : ℕ} (hm : 2≤ m)
     (hn : d%(2^m-1)=2^m-2)
     (hs : Nat.ModEq (2^(2*m)-1) (d^2) 1 ∨ Nat.ModEq (2^(2*m)-1) (d^2) (2^m))
     (hδ : OMA.S_oeis_a401119.diffUnif (2*m) d≤4) :

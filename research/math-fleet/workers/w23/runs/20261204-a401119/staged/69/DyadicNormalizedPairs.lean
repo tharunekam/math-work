@@ -392,7 +392,7 @@ theorem parity_double_modulus (m : ℕ) :
   rw [show 2*m=m+m by omega, pow_add]
   omega
 
-theorem parity_normalized_member {m d : ℕ} (hm : 2≤m)
+theorem parity_normalized_member {m d : ℕ} (hm : 2≤ m)
     (hproj : orbit m (d%(2^m-1)) = orbit m (2^m-2)) :
     ∃ e ∈ orbit (2*m) d, e%(2^m-1)=2^m-2 := by
   have hq : 4≤(2:ℕ)^m := Nat.pow_le_pow_right (by decide : 0<2) hm
@@ -410,14 +410,14 @@ theorem parity_normalized_member {m d : ℕ} (hm : 2≤m)
   rw [Nat.mod_mod_of_dvd _ hdiv]
   simpa only [Nat.mul_mod, Nat.mod_mod] using hr
 
-theorem parity_minus_one_dvd {m d : ℕ} (hm : 2≤m) (hnorm : d%(2^m-1)=2^m-2) :
+theorem parity_minus_one_dvd {m d : ℕ} (hm : 2≤ m) (hnorm : d%(2^m-1)=2^m-2) :
     2^m-1 ∣ d+1 := by
   have hq : 4≤(2:ℕ)^m := Nat.pow_le_pow_right (by decide : 0<2) hm
   apply Nat.dvd_of_mod_eq_zero
   rw [Nat.add_mod, hnorm, Nat.mod_eq_of_lt (by omega : 1<2^m-1),
     show 2^m-2+1=2^m-1 by omega, Nat.mod_self]
 
-theorem parity_normalized_square_one {m d : ℕ} (hm : 2≤m) (hnorm : d%(2^m-1)=2^m-2) :
+theorem parity_normalized_square_one {m d : ℕ} (hm : 2≤ m) (hnorm : d%(2^m-1)=2^m-2) :
     Nat.ModEq (2^m-1) (d*d) 1 := by
   have hd := (parity_minus_one_dvd hm hnorm).modEq_zero_nat
   have hz : (d : ZMod (2^m-1)) + 1 = 0 := by
@@ -443,7 +443,7 @@ theorem power_lt_modulus {n k : ℕ} (hn : 2 ≤ n) (hk : k < n) :
     rw [pow_succ] at hstep
     omega
 
-theorem parity_power_index_dvd {m k : ℕ} (hm : 2≤m)
+theorem parity_power_index_dvd {m k : ℕ} (hm : 2≤ m)
     (h : Nat.ModEq (2^m-1) (2^k) 1) : m ∣ k := by
   have ht : k%m< m := Nat.mod_lt _ (by omega)
   have hl : 1<2^m-1 := mersenne_one_lt hm
@@ -469,7 +469,7 @@ theorem parity_self_orbit_square_power {n d : ℕ} (hn : 0< n) (hd : Nat.gcd d (
   exact ⟨k, Finset.mem_range.mp hk, hp.trans (by
     simpa only [mul_one] using (mersenne_inverse_spec hd).mul_left (2^k))⟩
 
-theorem parity_normalized_self_square {m d : ℕ} (hm : 2≤m)
+theorem parity_normalized_self_square {m d : ℕ} (hm : 2≤ m)
     (hnorm : d%(2^m-1)=2^m-2) (hd : Nat.gcd d (2^(2*m)-1)=1)
     (hs : orbit (2*m) d = orbit (2*m) (mersenneInverse (2*m) d)) :
     Nat.ModEq (2^(2*m)-1) (d^2) 1 ∨ Nat.ModEq (2^(2*m)-1) (d^2) (2^m) := by
@@ -497,7 +497,7 @@ theorem parity_self_orbit_invariant {n d e : ℕ} (hn : 2≤n) (hd : Nat.gcd d (
   have hi := mersenne_inverse_mem_of_mem hn hd he
   exact ((orbit_eq_of_mem (by omega) he).trans hs).trans (orbit_eq_of_mem (by omega) hi).symm
 
-theorem parity_inverse_projection_normalized_square {m d : ℕ} (hm : 2≤m)
+theorem parity_inverse_projection_normalized_square {m d : ℕ} (hm : 2≤ m)
     (hd : Nat.gcd d (2^(2*m)-1)=1)
     (hproj : orbit m (d%(2^m-1))=orbit m (2^m-2))
     (hs : orbit (2*m) d=orbit (2*m) (mersenneInverse (2*m) d)) :
@@ -513,7 +513,7 @@ theorem parity_factors_coprime {m : ℕ} (hm : 0< m) :
   rw [show 2^m+1=(2^m-1)+2 by omega, Nat.coprime_self_add_right]
   exact (two_coprime_mersenne hm).symm
 
-theorem parity_normalized_sign_orbit {m d : ℕ} (hm : 2≤m)
+theorem parity_normalized_sign_orbit {m d : ℕ} (hm : 2≤ m)
     (hdlt : d < 2^(2*m)-1) (hnorm : d%(2^m-1)=2^m-2)
     (hsign : d%(2^m+1)=1 ∨ d%(2^m+1)=2^m) :
     orbit (2*m) d = orbit (2*m) (2^(2*m)-2) := by

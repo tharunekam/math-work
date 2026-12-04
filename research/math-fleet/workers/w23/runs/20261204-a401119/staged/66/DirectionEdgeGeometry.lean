@@ -50,7 +50,7 @@ theorem direction_scaled_trace {m : ℕ} {u v : K}
   rw [h,one_div]
 
 theorem direction_scaled_derivative {m t : ℕ} {u v : K}
-    (hm : 2≤m) (ht : 0< t) (hu : u^(2^m)=u+1) (hv : v^(2^m)=v+1) (hne : u≠v) :
+    (hm : 2≤ m) (ht : 0< t) (hu : u^(2^m)=u+1) (hv : v^(2^m)=v+1) (hne : u≠v) :
     (u/(u+v)+1)^minusNihoExponent m t+(u/(u+v))^minusNihoExponent m t =
       directionSecant (minusNihoExponent m t) u v := by
   rw [direction_scaled_partner hne,div_pow,div_pow,
@@ -255,7 +255,7 @@ theorem direction_rectangle_pair_separated {I : Type*} {m : ℕ} (V : I×Fin 4�
   · exact Or.inl ⟨vi h.1,vi h.2⟩
   · exact Or.inr ⟨vi h.1,vi h.2⟩
 
-theorem direction_rectangle_derivative {I : Type*} {m t : ℕ} (hm : 2≤m) (ht : 0< t)
+theorem direction_rectangle_derivative {I : Type*} {m t : ℕ} (hm : 2≤ m) (ht : 0< t)
     (u v : I→K) (V : I×Fin 4→K) (hv : ∀ j, V j=directionVertices (u j.1) (v j.1) j.2)
     (vi : Function.Injective V) (tr : ∀ j, (V j)^(2^m)=V j+1)
     (hp : ∀ i, directionDelta (minusNihoExponent m t) (u i)=directionDelta (minusNihoExponent m t) (v i))

@@ -875,7 +875,7 @@ theorem direction_pow_period_reduce {K : Type*} [Field K] {x : K} {N : ℕ} (hp 
   _ = x^(a%N+N*(a/N)) := congrArg (fun i : ℕ=>x^i) (Nat.mod_add_div a N).symm
   _ = _ := by rw [pow_add,pow_mul,hp,one_pow,mul_one]
 
-theorem direction_subfield_inverse_of_residue {K : Type*} [Field K] {m d : ℕ} (hm : 2≤m)
+theorem direction_subfield_inverse_of_residue {K : Type*} [Field K] {m d : ℕ} (hm : 2≤ m)
     (hn : d%(2^m-1)=2^m-2) (x : K) (hx : x^(2^m)=x) : x^d=x⁻¹ := by
   let q:=2^m
   have hq : 4≤q := Nat.pow_le_pow_right (by decide : 0 < 2) hm
@@ -917,7 +917,7 @@ theorem direction_pow_injective_of_square {K : Type*} [Field K] [CharP K 2] {d m
 
 /-- Statement ready for the orbit-normalization theorem: all hypotheses are
 residues, the characteristic-two dimension, and the exact differential bound. -/
-theorem direction_normalized_modular_sign {m d : ℕ} (hm : 2≤m)
+theorem direction_normalized_modular_sign {m d : ℕ} (hm : 2≤ m)
     (hn : d%(2^m-1)=2^m-2)
     (hs : Nat.ModEq (2^(2*m)-1) (d^2) 1 ∨ Nat.ModEq (2^(2*m)-1) (d^2) (2^m))
     (hδ : OMA.S_oeis_a401119.diffUnif (2*m) d≤4) :
