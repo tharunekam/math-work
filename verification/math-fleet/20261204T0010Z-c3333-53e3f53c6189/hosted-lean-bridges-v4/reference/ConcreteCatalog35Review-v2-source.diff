@@ -1,0 +1,52 @@
+--- c3333-concrete-encoding-review/ConcreteCatalog35Review.lean
++++ c3333-concrete-encoding-review-v2/ConcreteCatalog35Review.lean
+@@ -72,7 +72,6 @@
+       apply (mem_shape (i := t.1.val) (j := t.2.1.val)
+         (a := t.2.2.1.val) (b := t.2.2.2.val)
+         (by omega) (by omega)).mpr
+-      dsimp [p]
+       exact ⟨span.1, span.2, by omega, by omega, Or.inr rfl⟩
+     apply avoid
+     refine ⟨p, Finset.mem_inter.mpr ⟨selected, ?_⟩⟩
+@@ -83,7 +82,6 @@
+       apply (mem_shape (i := t.1.val) (j := t.2.1.val)
+         (a := t.2.2.1.val) (b := t.2.2.2.val)
+         (by omega) (by omega)).mpr
+-      dsimp [p]
+       exact ⟨by omega, by omega, span.1, span.2, Or.inl rfl⟩
+     apply avoid
+     refine ⟨p, Finset.mem_inter.mpr ⟨selected, ?_⟩⟩
+@@ -154,24 +152,25 @@
+ theorem internalCode_injective :
+     Function.Injective (fun qt : Fin 4 × InternalSlot => internalCode qt.1 qt.2) := by
+   rintro ⟨q, r, c, a, b⟩ ⟨q', r', c', a', b'⟩ same
+-  dsimp [internalCode] at same
+-  simp only [Prod.mk.injEq, Fin.ext_iff]
+-  omega
++  -- Split only the sparse quadrant digit; the coordinate digits stay symbolic.
++  fin_cases q <;> fin_cases q' <;>
++    simp [internalCode] at same <;>
++    simp only [Prod.mk.injEq, Fin.ext_iff] <;> omega
+ 
+ theorem holeCode_injective :
+     Function.Injective (fun qp : Fin 4 × LocalCell => holeCode qp.1 qp.2) := by
+   rintro ⟨q, r, c⟩ ⟨q', r', c'⟩ same
+-  dsimp [holeCode] at same
+-  simp only [Prod.mk.injEq, Fin.ext_iff]
+-  omega
++  fin_cases q <;> fin_cases q' <;>
++    simp [holeCode] at same <;>
++    simp only [Prod.mk.injEq, Fin.ext_iff] <;> omega
+ 
+ theorem internalCode_ne_holeCode (q q' : Fin 4) (t : InternalSlot) (p : LocalCell) :
+     internalCode q t ≠ holeCode q' p := by
+   rcases t with ⟨r, c, a, b⟩
+   rcases p with ⟨r', c'⟩
+   intro same
+-  dsimp [internalCode, holeCode] at same
+-  omega
++  fin_cases q <;> fin_cases q' <;>
++    simp [internalCode, holeCode] at same <;> omega
+ 
+ #print axioms mem_allSlots
+ #print axioms quadrant_inside

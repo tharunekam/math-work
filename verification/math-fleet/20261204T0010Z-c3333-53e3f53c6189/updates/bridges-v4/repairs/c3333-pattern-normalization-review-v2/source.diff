@@ -1,0 +1,164 @@
+--- PatternNormalization35Review.v1.lean
++++ PatternNormalization35Review.v2.lean
+@@ -7,12 +7,18 @@
+ 662-row source catalog. The representative list is exactly the lower-flag
+ choice used by the saved final 329-literal normalization clause.
+ 
+-Only ordinary decide is requested for the finite table facts. The physical
++Ordinary decide checks the retained finite table facts and two explicit
++representative-list identities. Representative cardinality and membership use
++an injective even-index enumeration, so their proof bodies do not decide a
++329-element Finset construction once per catalog row. Normalization membership
++uses order, involution, and absence of fixed indices. The physical
+ lemma retains IsPacking 35 F, equal corner budgets (3,3,3,3), and exact NW
+ catalog membership as explicit premises. It chooses F or the full-board
+ transpose of F; it never assumes a packing is itself invariant.
+ 
+-UNCOMPILED SOURCE: no Lean run, kernel acceptance, catalog completeness,
++V2 UNCOMPILED SOURCE: the original V1 process exited -9 without compiler
++messages in hosted run 47259166210. Its cause is unconfirmed. This V2 has not
++run in Lean. No kernel acceptance, catalog completeness,
+ auxiliary-variable extension theorem, UNSAT or target result is claimed.
+ -/
+ 
+@@ -746,11 +752,19 @@
+ 
+ theorem catalogRows_size : catalogRows.size = 658 := by decide
+ 
++#check catalogRows_size
++
+ theorem transposeRows_size : transposeRows.size = 658 := by decide
+ 
++#check transposeRows_size
++
+ theorem catalogIndex_bounded : ∀ i : PatternIndex, catalogIndex i < 662 := by decide
+ 
++#check catalogIndex_bounded
++
+ theorem transposeRaw_bounded : ∀ i : PatternIndex, transposeRaw i < 658 := by decide
++
++#check transposeRaw_bounded
+ 
+ def transposeIndex (i : PatternIndex) : PatternIndex :=
+   ⟨transposeRaw i, transposeRaw_bounded i⟩
+@@ -758,8 +772,12 @@
+ theorem transposeIndex_involutive :
+     ∀ i : PatternIndex, transposeIndex (transposeIndex i) = i := by decide
+ 
++#check transposeIndex_involutive
++
+ theorem transposeIndex_no_fixed :
+     ∀ i : PatternIndex, transposeIndex i ≠ i := by decide
++
++#check transposeIndex_no_fixed
+ 
+ def representativeIndices : List PatternIndex := [
+   0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30,
+@@ -787,21 +805,80 @@
+ 
+ def representatives : Finset PatternIndex := representativeIndices.toFinset
+ 
+-theorem representatives_card : representatives.card = 329 := by decide
++theorem representatives_card : representatives.card = 329 := by
++  let evenIndex : Fin 329 → PatternIndex := fun j => ⟨2 * j.val, by omega⟩
++  have enumerated :
++      representativeIndices = (List.finRange 329).map evenIndex := by decide
++  have injective : Function.Injective evenIndex := by
++    intro i j same
++    have values : 2 * i.val = 2 * j.val := congrArg Fin.val same
++    apply Fin.ext
++    omega
++  have as_image : representatives = Finset.univ.image evenIndex := by
++    ext i
++    simp only [representatives, List.mem_toFinset, enumerated, List.mem_map,
++      List.mem_finRange, Finset.mem_image, Finset.mem_univ, true_and]
++  rw [as_image, Finset.card_image_of_injective _ injective]
++  simp
++
++#check representatives_card
+ 
+ theorem representatives_lower : ∀ i : PatternIndex,
+-    i ∈ representatives ↔ i.val < (transposeIndex i).val := by decide
++    i ∈ representatives ↔ i.val < (transposeIndex i).val := by
++  let evenIndex : Fin 329 → PatternIndex := fun j => ⟨2 * j.val, by omega⟩
++  have enumerated :
++      representativeIndices = (List.finRange 329).map evenIndex := by decide
++  have numeric_lower : ∀ i : PatternIndex,
++      i.val % 2 = 0 ↔ i.val < (transposeIndex i).val := by decide
++  intro i
++  have member_iff : i ∈ representatives ↔ ∃ j : Fin 329, evenIndex j = i := by
++    simp only [representatives, List.mem_toFinset, enumerated, List.mem_map,
++      List.mem_finRange, true_and]
++  have even_iff : (∃ j : Fin 329, evenIndex j = i) ↔ i.val % 2 = 0 := by
++    constructor
++    · rintro ⟨j, same⟩
++      have values : 2 * j.val = i.val := congrArg Fin.val same
++      omega
++    · intro even
++      have bound := i.isLt
++      refine ⟨⟨i.val / 2, by omega⟩, ?_⟩
++      apply Fin.ext
++      dsimp only [evenIndex]
++      omega
++  exact member_iff.trans (even_iff.trans (numeric_lower i))
++
++#check representatives_lower
+ 
+ def normalizeIndex (i : PatternIndex) : PatternIndex :=
+   if i ∈ representatives then i else transposeIndex i
+ 
+ theorem normalizeIndex_mem :
+-    ∀ i : PatternIndex, normalizeIndex i ∈ representatives := by decide
++    ∀ i : PatternIndex, normalizeIndex i ∈ representatives := by
++  intro i
++  by_cases selected : i ∈ representatives
++  · simpa only [normalizeIndex, if_pos selected] using selected
++  · have not_lower : ¬ i.val < (transposeIndex i).val := by
++      intro lower
++      exact selected ((representatives_lower i).mpr lower)
++    have different : (transposeIndex i).val ≠ i.val := by
++      intro equal
++      exact transposeIndex_no_fixed i (Fin.ext equal)
++    have lower : (transposeIndex i).val < i.val := by omega
++    have transpose_selected : transposeIndex i ∈ representatives := by
++      apply (representatives_lower (transposeIndex i)).mpr
++      simpa only [transposeIndex_involutive] using lower
++    simpa only [normalizeIndex, if_neg selected] using transpose_selected
++
++#check normalizeIndex_mem
+ 
+ theorem pattern_card : ∀ i : PatternIndex, (pattern i).card = 3 := by decide
++
++#check pattern_card
+ 
+ theorem pattern_bounds : ∀ i : PatternIndex, ∀ p ∈ pattern i,
+     p.1 < 17 ∧ p.2 < 17 := by decide
++
++#check pattern_bounds
+ 
+ theorem pattern_inside (i : PatternIndex) :
+     pattern i ⊆ PhysicalSymmetryReview.corner false false := by
+@@ -815,10 +892,14 @@
+     PhysicalSymmetryReview.mapTile PhysicalSymmetryReview.transposeCell (pattern i) =
+       pattern (transposeIndex i) := by decide
+ 
++#check pattern_transpose
++
+ /-- A finite fact about these three-cell sets, not about full packings. -/
+ theorem pattern_no_fixed : ∀ i : PatternIndex,
+     PhysicalSymmetryReview.mapTile PhysicalSymmetryReview.transposeCell (pattern i) ≠
+       pattern i := by decide
++
++#check pattern_no_fixed
+ 
+ /-- Saved interface flag numbering for the compact NW table. -/
+ def flag (i : PatternIndex) : ℕ := 1151 + i.val
+@@ -851,6 +932,8 @@
+ theorem representativeFlags_eq :
+     representativeFlags = representativeIndices.map flag := by decide
+ 
++#check representativeFlags_eq
++
+ theorem representativeFlag_mem (i : PatternIndex) (member : i ∈ representatives) :
+     flag i ∈ representativeFlags := by
+   rw [representativeFlags_eq]

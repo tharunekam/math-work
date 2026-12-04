@@ -5,23 +5,23 @@ on:
       - verification/math-fleet/20261204-c3333-53e3f53c6189
     paths:
       - .github/workflows/c3333-independent-bridges.yml
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/run_hosted.py
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/run_hosted.sh
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/helper-request.json
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Geometry35.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Sinz35.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Encoding35.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Component35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/Projection35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/RegionEncoding35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/ConcreteCatalog35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/CounterGates35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/PhysicalSymmetry35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/BudgetNormalization35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/PhysicalBudgetNormalization35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/derived/PatternNormalization35Review.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/reference/pinned-statement.lean
-      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3/reference/lake-manifest.json
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/run_hosted.py
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/run_hosted.sh
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/helper-request.json
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Geometry35.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Sinz35.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Encoding35.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Component35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/Projection35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/RegionEncoding35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/ConcreteCatalog35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/CounterGates35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/PhysicalSymmetry35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/BudgetNormalization35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/PhysicalBudgetNormalization35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/derived/PatternNormalization35Review.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/reference/pinned-statement.lean
+      - verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4/reference/lake-manifest.json
 permissions:
   contents: read
 concurrency:
@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     env:
-      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3
+      PACKET: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4
       GIT_OPTIONAL_LOCKS: '0'
       GIT_TERMINAL_PROMPT: '0'
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
@@ -53,7 +53,7 @@ jobs:
           path: evidence
           fetch-depth: 1
           persist-credentials: false
-          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v3
+          sparse-checkout: verification/math-fleet/20261204T0010Z-c3333-53e3f53c6189/hosted-lean-bridges-v4
       - name: Read the original three dependencies at the frozen source commit
         timeout-minutes: 3
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

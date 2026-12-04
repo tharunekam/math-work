@@ -1,0 +1,162 @@
+{
+  "status": "FROZEN_SOURCE_PREPARATION_NOT_KERNEL_CHECKED",
+  "module": "PhysicalSymmetry35Review",
+  "namespace": "Packing35.PhysicalSymmetryReview",
+  "theorem_count": 37,
+  "axiom_print_count": 37,
+  "imports": [
+    "Geometry35"
+  ],
+  "pins": {
+    "canonical_commit": "45583739b5a48476aafa12295eb4ffdca4394523",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "statement_blob": "8e6f47db25dce111b34a67c5e5c0c7e474202d37",
+    "statement_sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5",
+    "source_commit": "d29d7f9d190fbd19a99c676c38194ee0cb184cfe",
+    "tools_tree": "bd31ae738464861deea081256c62177c3d90223c",
+    "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+    "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "packet_inputs": [
+    {
+      "path": "PhysicalSymmetry35Review.lean",
+      "bytes": 15185,
+      "sha256": "1f205ce86980814551c859afc1a45f9b9dca3f8b938edaec131e7fa1da02f573"
+    },
+    {
+      "path": "audit_physical_symmetry.py",
+      "bytes": 7880,
+      "sha256": "b49e7e65b5de83c5cd2aaf7dc418a61a5985de1ab21b52c1c1f9da29e50f3a25"
+    },
+    {
+      "path": "finite-audit.json",
+      "bytes": 8139,
+      "sha256": "06809bc8188d10e078852633d224824e243403bc618c26866b52efb6c9b959c9"
+    },
+    {
+      "path": "verify_static.py",
+      "bytes": 7672,
+      "sha256": "8bbef5d9cfed49dad5e6ac4de06ab20f5bd43896064c7a32b632da6072171b7d"
+    },
+    {
+      "path": "reference/Geometry35.lean",
+      "bytes": 9201,
+      "sha256": "9a16f0da93d20fb2c068d88391e34da84ddad9b6040b1166c40b8cfdb44d915e"
+    },
+    {
+      "path": "reference/pinned-statement.lean",
+      "bytes": 2838,
+      "sha256": "25bfbaabd622fca54b35b71a17311b81a8c59ce21db9e8dc1223b03ecd8c99f5"
+    },
+    {
+      "path": "reference/lake-manifest.json",
+      "bytes": 3152,
+      "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
+    }
+  ],
+  "protected_workspace_files": [
+    {
+      "path": "hosted-lean-review-v4/MANIFEST.json",
+      "bytes": 6511,
+      "sha256": "a9f0dd2f768d44db94b82382b68fc0949bbe48dfabbefd614991d162cf93e892"
+    },
+    {
+      "path": "final-handoff/HANDOFF-MANIFEST.json",
+      "bytes": 34038,
+      "sha256": "5f6b988a8de98fa851ef81b6b4684d63c240a9e081d46a2aba1e7584598081cf"
+    },
+    {
+      "path": "final-transport/index.json",
+      "bytes": 15456,
+      "sha256": "2d9e49d018868e3d1d82b96d0e3397d577619ddd3048dc7b525fe25515178629"
+    }
+  ],
+  "dependency_copy_origins": [
+    {
+      "source": "hosted-lean-review-v4/derived/Geometry35.lean",
+      "copy": "reference/Geometry35.lean"
+    },
+    {
+      "source": "hosted-lean-review-v4/reference/pinned-statement.lean",
+      "copy": "reference/pinned-statement.lean"
+    },
+    {
+      "source": "hosted-lean-review-v4/reference/lake-manifest.json",
+      "copy": "reference/lake-manifest.json"
+    }
+  ],
+  "source_commit": null,
+  "specialized_physical_hypotheses": [
+    "IsPacking 35 F"
+  ],
+  "budget_equalities_hypotheses": [],
+  "corner_order": [
+    "NW",
+    "NE",
+    "SW",
+    "SE"
+  ],
+  "source_corner_permutations": {
+    "transpose": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "reflect_rows": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "reflection_after_transpose": [
+      1,
+      3,
+      0,
+      2
+    ]
+  },
+  "physical_endpoints": [
+    "transpose_preserves",
+    "reflect_preserves",
+    "rotate90_preserves"
+  ],
+  "proof_scope": "Actual whole-tile images preserve legal 35x35 packings, disjointness, tile count, covered cells, actual holes and corner budgets for transpose and row reflection; their composition is the declared quarter turn.",
+  "static_reviews": [
+    {
+      "reviewer": "parent root",
+      "findings": "Read actual source and pinned statement; no mathematical blocker found in shape orientations, whole-footprint transports or tuple permutations. Static source review only."
+    },
+    {
+      "reviewer": "direct_rup_witnesses",
+      "findings": "Read actual source; reflection arithmetic is linear after board split and legal bounds, holes transport reduces to correct board and covered membership, all three budget permutations match finite action. No concrete source blocker; no elaboration evidence."
+    },
+    {
+      "reviewer": "lean_packet_v2",
+      "findings": "Prepared and reviewed the actual 37 theorem bodies, extracted policy inventory, exact dependency pins and independently enumerated finite geometric controls. No Lean execution."
+    }
+  ],
+  "remaining_obligations": [
+    "Pinned Lean compilation and actual axiom audit",
+    "Physical derivation of finite budget admissibility bounds",
+    "Formal integration with all eight D4 finite normalizations",
+    "Catalog membership and saved numeric CNF correspondence",
+    "Certificate and root target completion"
+  ],
+  "included_in_frozen_launch_packet": false,
+  "network_accessed": false,
+  "solver_search_performed": false,
+  "lean_executed": false,
+  "kernel_checked": false,
+  "official_checked": false,
+  "full_root_accepted": false
+}

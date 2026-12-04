@@ -1,0 +1,37 @@
+{
+  "kind": "independent_static_source_reviews",
+  "source": {
+    "path": "PatternNormalization35Review.lean",
+    "bytes": 34364,
+    "sha256": "edecf966208d136bc33127c89062fd1e220c63fcc13d9ab2012b13e0326ad8b9"
+  },
+  "status": "NO_CONCRETE_BLOCKER_IDENTIFIED_V2_UNCOMPILED",
+  "reviewers": [
+    {
+      "agent": "/root/lean_packet_v2",
+      "scope": "Read the three changed proof bodies and progress-marker placement.",
+      "findings": [
+        "The evenIndex image/cardinality argument matches the 329 even representatives.",
+        "Membership parity uses i < 658 and division by two.",
+        "normalizeIndex_mem follows strict ordering, involution and no fixed points.",
+        "Fourteen ordinary #check markers are compatible with the existing source policy and add no theorem or axiom reports."
+      ],
+      "limitation": "All other finite reductions still require actual bounded Lean; no SIGKILL cause or speedup confirmed."
+    },
+    {
+      "agent": "/root/direct_rup_witnesses",
+      "scope": "Read-only independent review of all three changed proof bodies.",
+      "findings": [
+        "The local evenIndex let reduces to Fin constructors; the bound proof does not obstruct equality of Fin values in the two literal-list decisions.",
+        "List.mem_map and univ-image membership shapes match.",
+        "Injectivity follows from congrArg Fin.val and omega.",
+        "The bound i.val < 658 and even parity justify the division-by-two witness and its equality.",
+        "normalizeIndex_mem correctly uses representatives_lower at the reversed index, involution and absence of fixed points."
+      ],
+      "limitation": "Remaining finite decisions and actual elaboration require the real bounded Lean run."
+    }
+  ],
+  "lean_executed_by_reviewers": false,
+  "kernel_acceptance_claimed": false,
+  "performance_measured": false
+}
