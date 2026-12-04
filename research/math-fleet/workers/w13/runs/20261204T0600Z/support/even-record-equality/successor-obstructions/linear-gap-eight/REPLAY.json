@@ -1,0 +1,91 @@
+{
+  "status": "CHECKPOINTED_UNCONDITIONAL_MATH_AND_INDEPENDENT_REPLAY_LEAN_PENDING",
+  "scope": "Isolated support only; no root proof or claim transfer",
+  "support_run_id": "w13-support-gap8-20261204t1212z",
+  "parent_commit": "08e0a1d26a284581e9c42f1e3134aa9aa99a2f7b",
+  "source_head": "6ce382447a6be6f6244eebb4797369dc48351597",
+  "readback": {
+    "README.md": {
+      "blob": "5009c9b24e80aaa56c65d7c59f0c1272e8f4d669",
+      "sha256": "1b59b0f035581feb0ca1fc1faefedc66e58f7b4a19eddcd4322593b9a539f061"
+    },
+    "GapEight.lean": {
+      "blob": "831b732763549c8fb38984a3d142b4b44a00438d",
+      "sha256": "8147943f7f9a3e600d432355cad2d10199d385405961f0e12c6ff47b56f7f5b2"
+    },
+    "replay.py": {
+      "blob": "cfe0ccd2a5817c67afbf749bf1ffa19c23478e2e",
+      "sha256": "053ae7e49664daeb7b2c28abbcf5d12a8832634604ccdf89c55c96adc76449a5"
+    },
+    "independent_replay.js": {
+      "blob": "2c40efdd44baba09d1a9235364c99b7461e2b32e",
+      "sha256": "ef8aa67ab8295caa93a1d5c9393025c77d772c5b2c611ab42804f811b8e195ed"
+    },
+    "python.stdout.log": {
+      "blob": "330bfc44edf18b854d89b397076b85b4328538e5",
+      "sha256": "35924efe8f7f9b7fdc5d829b83613068af2978547920fd08db3dc8cb9d2bf3d1"
+    },
+    "javascript.stdout.log": {
+      "blob": "7dab59d3a74b249b68d8d5ee8b3b71e6ce47b5bc",
+      "sha256": "43052e17c9870b6616c1ccb6bbda4b4b4f32507c91e988a969cb51eabb8ea7ac"
+    }
+  },
+  "python": {
+    "command": "python /tmp/w13_gap8_replay.py",
+    "version": "Python 3.13.5",
+    "exit_code": 0,
+    "source": "replay.py",
+    "full_output": "python.stdout.log",
+    "remote_bytes_match_local": true
+  },
+  "javascript": {
+    "command": "replay() in V8 tool execution; standalone replay via node independent_replay.js",
+    "version": "V8 version not exposed",
+    "exit_code": 0,
+    "source": "independent_replay.js",
+    "full_output": "javascript.stdout.log",
+    "agreement": true
+  },
+  "checks": {
+    "sampled_j": 100000,
+    "exact_ties": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "prime_certification": "complete trial division",
+    "example_n": 2664862200,
+    "actual_failure_shift": 24,
+    "tau": 96,
+    "budget": 26,
+    "finite_tuple_J": 128,
+    "universal_bounds": "ordinary proof in README, not inferred from samples"
+  },
+  "lean": {
+    "checked": false,
+    "source": "GapEight.lean",
+    "intended_command": "lake env lean GapEight.lean (run in isolated pinned project)",
+    "archive_pins": {
+      "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "blocker": "Lean/Lake absent and git ls-remote failed Could not resolve host: github.com; no scoped push workflow runs at source head; did not modify out-of-scope CI or caches",
+    "ci_runs": [],
+    "axiom_audit": "pending; no formal acceptance claimed"
+  },
+  "coordination": {
+    "worker_state_unchanged": true,
+    "operations_owner_registered": "w13-20261204t0600z",
+    "operations_revision_observed": 611,
+    "legacy_revision_observed": 1715,
+    "site_public_status": "open; existing owner shown as working in public activity; no lease takeover/release attempted",
+    "principal_generation_not_acquired": "The operations expiry had passed by actual run time, but the exact unmodified planner could not be executed with both complete byte snapshots in local runtime, and public site claim ownership transfer could not be validated. Continued only the explicit isolated support task.",
+    "other_support": "No active gap-eight assignment at observed parent; work item reserved using its blob CAS"
+  },
+  "full_root_solved": false,
+  "official_root_checker_accepted": false,
+  "upstream_pr": null,
+  "next": "Compile all three pending successor Lean modules with archived/current required pins. Avoid redoing mod64/prime-chain proof, fixed-modulus barrier, or completed low-range scans. Actual global tail bounds or another nonlocal obstruction remain necessary; Dickson finite-prefix result is conditional and not a root proof."
+}
