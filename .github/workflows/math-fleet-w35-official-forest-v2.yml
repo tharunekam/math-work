@@ -1,0 +1,127 @@
+name: W35 official forest H1 check
+on:
+  push:
+    branches: [research/math-fleet/w35]
+    paths:
+      - .github/workflows/math-fleet-w35-official-forest-v2.yml
+      - research/math-fleet/workers/w35/official-forest-v2/**
+permissions:
+  contents: read
+concurrency:
+  group: math-fleet-w35-official-forest-v2
+  cancel-in-progress: false
+jobs:
+  official:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w35'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PACKET: research/math-fleet/workers/w35/official-forest-v2
+    steps:
+      - name: Check out the immutable workflow packet
+        id: evidence
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/math-fleet-w35-official-forest-v2.yml
+            /research/math-fleet/workers/w35/official-forest-v2/
+            /research/math-fleet/workers/w35/hosted/verify.py
+            /research/math-fleet/workers/w35/hosted/elan-init.sh
+      - name: Check out the exact already committed candidate
+        id: candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9c2742ec6d8fc1607fb8e6fc896b6086d9a3047c
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w35/runs/w35-20261204t1849z/research/final-forest-v2/proofs/
+      - name: Check out the exact upstream main commit detached
+        id: checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 28137309a673f0c99b37932e5d846b5be4ae59dc
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+      - name: Check out pinned Formal Conjectures
+        id: formal
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and materialize nine upstream Git blobs
+        id: hydrate
+        shell: bash
+        run: |
+          p="$GITHUB_WORKSPACE/evidence/$PACKET"
+          python3 -I "$p/warmup.py" --checker "$GITHUB_WORKSPACE/checker" \
+            --manifest "$p/canonical-cache.json" --archive "$p/canonical-cache.tar.gz" \
+            --results "$GITHUB_WORKSPACE/results/cache-warmup"
+      - name: Restore full canonical ancestry and verify the single-file submission delta
+        id: prepare
+        shell: bash
+        run: python3 -B -I "evidence/$PACKET/run.py" prepare
+      - name: Retain immutable preflight evidence before Lean setup
+        if: always() && steps.prepare.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-official-forest-v2-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Install exact Lean release from the archived installer
+        id: bootstrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w35/hosted"
+          logs="$GITHUB_WORKSPACE/results/bootstrap"
+          mkdir -p "$logs"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$p/elan-init.sh" | sha256sum --check | tee "$logs/installer-check.log"
+          sh "$p/elan-init.sh" -y --no-modify-path --default-toolchain none 2>&1 | tee "$logs/installer.log"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee "$logs/toolchain-install.log"
+          "$HOME/.elan/bin/elan" --version | tee "$logs/elan-version.log"
+      - name: Run the official upstream checker with its original options and limits
+        id: verify
+        shell: bash
+        run: python3 -B -I "evidence/$PACKET/run.py" check
+      - name: Retain workflow outcomes and hash every evidence file
+        if: always()
+        shell: bash
+        env:
+          STAGES: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("results")
+          root.mkdir(exist_ok=True)
+          steps = {name: step.get("outcome") for name, step in json.loads(os.environ["STAGES"]).items()}
+          meta = dict(steps=steps, github_sha=os.environ["GITHUB_SHA"], github_ref=os.environ["GITHUB_REF"],
+                      run_id=os.environ["GITHUB_RUN_ID"], run_attempt=os.environ["GITHUB_RUN_ATTEMPT"])
+          (root / "workflow-outcomes.json").write_text(json.dumps(meta, indent=2) + "\n")
+          rows = [hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(root).as_posix()
+                  for p in sorted(root.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"]
+          (root / "SHA256SUMS").write_text("\n".join(rows)+"\n")
+          PY
+      - name: Upload the official receipt and complete checker stdout and stderr
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w35-official-forest-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
