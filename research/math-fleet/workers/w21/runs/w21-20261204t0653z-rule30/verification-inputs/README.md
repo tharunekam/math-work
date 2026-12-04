@@ -56,3 +56,12 @@ acceptance criteria.
 
 Actions remain pinned and read-only. The workflow runs only on its owned worker
 branch and input paths. Completed receipts belong outside those trigger paths.
+
+## Exact repair receipt
+
+Run `47298215055` compiled the three dependencies, then reported two unfinished
+proof goals in the origin relaxation. This request contains their exact source
+repairs: eliminating an impossible `none = some` equality and rewriting the
+retained `headD` hypothesis before simplification. No other candidate source,
+signature, resource setting, or audit rule changed. The original failed receipt
+is preserved separately.

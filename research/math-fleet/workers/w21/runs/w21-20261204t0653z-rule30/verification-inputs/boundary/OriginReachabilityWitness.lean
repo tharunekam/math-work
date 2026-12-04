@@ -35,6 +35,7 @@ theorem followControls_sound (cs xs : List Bool) (c : Bool) (ys : List Bool) (d 
     · simp only [followControls, if_pos ok] at h
       exact ih (stepAux c xs) next (OriginReachable.tick hr next ok) h
     · simp only [followControls, if_neg ok] at h
+      cases h
 
 /-- Center controls c_1,...,c_120; c_0=true is the initial state. -/
 def originControls : List Bool :=
@@ -71,7 +72,7 @@ theorem stepAux_true_eq_step_of_head_true (xs : List Bool)
 theorem origin_reachable_return {xs : List Bool}
     (hr : OriginReachable xs true) (h : xs.headD false = true) :
     OriginReachable (step (step xs)) true := by
-  have h1 := OriginReachable.tick hr false (by intro _; simp [h])
+  have h1 := OriginReachable.tick hr false (by intro _; rw [h] <;> rfl)
   rw [stepAux_true_eq_step_of_head_true xs h] at h1
   exact OriginReachable.tick h1 true (by intro hf; cases hf)
 

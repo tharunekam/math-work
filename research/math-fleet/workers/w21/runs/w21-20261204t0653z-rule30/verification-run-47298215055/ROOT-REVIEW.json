@@ -1,0 +1,39 @@
+{
+  "result": {
+    "completed_at_utc": "2026-12-04T08:38:35.508912+00:00",
+    "elapsed_seconds": 433.684,
+    "error": "candidate module failed: W21Rule30.OriginReachabilityWitness",
+    "evidence_commit": "f08fae59fdcc40be63fc7c9a057b226cdbbe9f8d",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "full_target_proved": false,
+    "github_run_attempt": "1",
+    "github_run_id": "47298215055",
+    "github_sha": "f08fae59fdcc40be63fc7c9a057b226cdbbe9f8d",
+    "milestone": "Eight new declarations establish the finite witness is reachable in a left-only controlled relaxation; fifteen new high-prefix declarations bind the western encoding to actual canonical states and exclude that specific witness at age120. Twenty-three existing dependency declarations are rechecked.",
+    "official_oma_verdict": null,
+    "research_kernel_checked": false,
+    "schema_version": 1,
+    "scope": "standalone_research_helpers",
+    "started_at_utc": "2026-12-04T08:31:21.825288+00:00",
+    "status": "research_compile_failed",
+    "target_id": "Rule30.centerColumn_not_eventually_periodic",
+    "upstream_merged": false
+  },
+  "original_files": 53,
+  "manifest_entries_verified": 52,
+  "artifact_id": 15823991249,
+  "zip_sha256": "6fa55eddfce6a92fb5b958351010aeb47d1643c013d302983bfd620aae41ee14",
+  "zip_bytes": 62445,
+  "diagnostics": [
+    {
+      "line": 37,
+      "text": "unsolved goals\ncase neg\nys : List Bool\nd next : Bool\nrest : List Bool\nih :\n  ∀ (xs : List Bool) (c : Bool), OriginReachable xs c → followControls rest xs c = some (ys, d) → OriginReachable ys d\nxs : List Bool\nc : Bool\nhr : OriginReachable xs c\nok : ¬(c = true → next = !xs.headD false)\nh : none = some (ys, d)\n⊢ OriginReachable ys d"
+    },
+    {
+      "line": 74,
+      "text": "unsolved goals\nxs : List Bool\nhr : OriginReachable xs true\nh : xs.headD false = true\na✝ : true = true\n⊢ xs.head?.getD false = true"
+    }
+  ],
+  "completed_module_compilations": 3,
+  "audited_new_declarations": 0
+}
