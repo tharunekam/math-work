@@ -14,7 +14,7 @@ noncomputable def cutoff (T n : ℕ) : ℝ :=
 theorem cutoff_congr {T n m : ℕ}
     (h : ∀ d, 0 < d → d ≤ T → (d ∣ n ↔ d ∣ m)) : cutoff T n = cutoff T m := by
   unfold cutoff
-  apply congrArg (fun s : Finset ℕ => alternatingReciprocals s.sort)
+  apply congrArg (fun s : Finset ℕ => alternatingReciprocals (s.sort (fun a b : ℕ => a ≤ b)))
   ext d
   simp only [Finset.mem_filter, Finset.mem_Icc]
   constructor
@@ -249,7 +249,8 @@ private theorem alternating_scale (p : ℕ) (l : List ℕ) :
   induction l with
   | nil => simp [alternatingReciprocals]
   | cons d l ih =>
-    simp [alternatingReciprocals, ih, sub_div, div_div, mul_comm]
+    simp [alternatingReciprocals, ih, sub_div, mul_comm]
+    simp [div_eq_mul_inv, mul_comm]
 
 /-- Adding a larger prime appends one ordered copy of the old divisor list. -/
 theorem prime_mul_separation {s p : ℕ} (hs : 0 < s) (hp : p.Prime) (hsp : s < p) :

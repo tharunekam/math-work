@@ -48,13 +48,15 @@ theorem cellDensity_mul {m n : ℕ} [NeZero m] [NeZero n] (h : m.Coprime n)
     cellDensity (m * n) (fun x => P ((ZMod.chineseRemainder h x).1) ∧
       Q ((ZMod.chineseRemainder h x).2)) = cellDensity m P * cellDensity n Q := by
   classical
-  simp only [cellDensity, card_cells h P Q, Nat.cast_mul]
-  exact (div_mul_div_comm _ _ _ _).symm
+  unfold cellDensity
+  rw [card_cells h P Q]
+  simp only [Nat.cast_mul]
+  rw [div_mul_div_comm]
 
 theorem cells_natCast {m n : ℕ} (h : m.Coprime n) (k : ℕ) :
     ZMod.chineseRemainder h (k : ZMod (m * n)) =
       ((k : ZMod m), (k : ZMod n)) := by
-  simpa using (ZMod.chineseRemainder h).map_natCast k
+  simpa using map_natCast (ZMod.chineseRemainder h) k
 
 end
 

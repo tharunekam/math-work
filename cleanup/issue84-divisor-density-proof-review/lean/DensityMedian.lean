@@ -142,9 +142,9 @@ theorem tendsto_freq_periodic {P : ℕ → Prop} {q : ℕ}
   filter_upwards [eventually_gt_atTop (0 : ℕ), hsmall] with N hN hs
   rw [Real.dist_eq]
   have hu := abs_freq_sub_periodMean_le hq hN hp
+  have hnon : 0 ≤ (periodCount P q : ℝ) / (N : ℝ) := by positivity
   have he : (periodCount P q : ℝ) / (N : ℝ) < ε := by
-    simpa [Real.dist_eq, abs_of_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))]
-      using hs
+    simpa only [Real.dist_eq, sub_zero, abs_of_nonneg hnon] using hs
   exact lt_of_le_of_lt hu he
 
 /-- Approximation on the positive integers; the periodic functions extend to all naturals. -/
