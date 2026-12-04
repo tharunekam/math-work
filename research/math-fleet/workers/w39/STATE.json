@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "mo-review-20261204",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-04T23:22:05Z",
+  "updated_at": "2026-12-04T23:26:04Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -179,7 +179,8 @@
     },
     "four_rows": {
       "status": "new formalization requested",
-      "claim": "On each specified progression every registered witness has Catalan index at least 5; no full-root implication"
+      "claim": "On each specified progression every registered witness has Catalan index at least 5; no full-root implication",
+      "run": 47446182791
     }
   },
   "latest_cancelled_kernel": {
@@ -191,10 +192,12 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "6868230397f134d77b84fbb194a970d26ceb46e2",
-    "observed_at": "2026-12-04T22:35:38.913504Z",
-    "expires_at": "2026-12-05T00:05:38.913504Z",
-    "generation": 1
+    "commit": "314ffaf56ca34e8c4eaefb5b526d68eaa8d43e6d",
+    "registry_blob": "c0cd6490ec1c61607c0527b7853eeff67c34f931",
+    "generation": 1,
+    "phase": "work",
+    "revision": 1215,
+    "lease_expires_at": "2026-12-05T00:51:37.421296Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -416,9 +419,45 @@
     },
     "least_residues_check": {
       "cases": 10,
-      "status": "full-certificate computation requested, don't substitute plausible primality for a proof",
-      "script": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/row-candidates/ecpp.py",
-      "run": 47445706090
+      "exact_representations_certified": 10,
+      "conclusion": "No least representative of the specified pair/triple/quadruple packets is a counterexample.",
+      "method": "fresh PARI ECPP construction and independent fresh-process validation; literal Fibonacci/Catalan identities",
+      "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/row-candidates/certified/receipts.json",
+      "job": "https://github.com/tharunekam/math-work/actions/runs/47445706090/job/145434498689"
+    },
+    "five_shift_lifts": {
+      "positive": {
+        "parity": "odd",
+        "shifts": [
+          1,
+          2,
+          5,
+          14,
+          42
+        ],
+        "period": 604800,
+        "modulus_bits": 16094,
+        "screening_moduli": 137,
+        "missing": 0,
+        "equality": 0
+      },
+      "zero_plus_four": {
+        "parity": "odd",
+        "shifts": [
+          0,
+          1,
+          2,
+          5,
+          14
+        ],
+        "period": 3632428800,
+        "modulus_bits": 104340,
+        "screening_moduli": 304,
+        "missing": 0,
+        "equality": 0
+      },
+      "verification": "exact grouped recurrence and CRT replay; not a Lean result",
+      "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/joint-row-covers/five-shifts"
     }
   }
 }
