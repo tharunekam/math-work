@@ -12,7 +12,7 @@ def certificate : Array Std.Tactic.BVDecide.LRAT.IntAction :=
 
 theorem certificate_checks :
     Std.Tactic.BVDecide.LRAT.check certificate formula = true := by
-  decide
+  decide +kernel
 
 theorem contradiction : formula.Unsat :=
   Std.Tactic.BVDecide.LRAT.check_sound certificate formula certificate_checks
