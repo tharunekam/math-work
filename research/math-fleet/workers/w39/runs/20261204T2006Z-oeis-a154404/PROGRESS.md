@@ -191,3 +191,7 @@ Exact counts of 52536 generic unit cells and 35280 C₆ unit cells over the full
 
 ## Full five-row Lean theorem passed
 Run 47449013231 accepted all 37 pinned Lean invocations and 527 distinct axiom checks. The formal statement is WitnessAt n (p,s,t) → 6≤t on the explicit odd progression built from positive.json. The separate 512-class follow-up search (run 47449481300) found at least five **different** actual prime summands on all 173646 targets and independently authenticated the 868230 returned prime witnesses. Both completed searches together cover 16028506 distinct integers. No Hou–Zeng root proof or counterexample has been registered. Raw formal runner log, compiler invocations and artifact hashes are now in `review/dec4-formal-five-and-fresh-search`.
+
+
+## Constructive Catalan residues and the second search evidence
+`theory/catalan-support/SINGLE-COORDINATE.md` constructs every prescribed nonzero Catalan residue at one prime with arbitrary valuations at all the other finitely many primes. The full deterministic 512-phase search receipts, phase-by-phase counts and independently counted examples are archived under `search/activation-gap-fresh-lifts/evidence`. The sample C₁₂₉≡1848 mod 2310 and its registered decomposition were recomputed directly.
