@@ -1,0 +1,57 @@
+name: W04 C181 disjoint center sweep
+on:
+  push:
+    branches:
+      - research/math-fleet/w04
+    paths:
+      - research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/native-center-sweep-0354/SEARCH_QUEUE.json
+permissions:
+  contents: read
+concurrency:
+  group: w04-c181-disjoint-center-sweep
+  cancel-in-progress: false
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w04'
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - name: Check out the exact bounded search request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/native-center-sweep-0354/
+            /research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/search/direct_sweep.py
+            /research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/input/manifest.json
+            /research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/input/caps/bridge-pack-77.jsonl
+            /research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/review/C181-direct-triangle-automata.json.gz
+      - name: Verify source binding and live worker and owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support
+        run: python3.12 native-center-sweep-0354/guarded_sweep.py --shard ${{ matrix.shard }} --check-only
+      - name: Install the pinned solver
+        run: |
+          python3.12 --version
+          python3.12 -m pip install --user ortools==9.15.6755
+      - name: Search the disjoint center set with exact full degree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support
+        run: python3.12 -u native-center-sweep-0354/guarded_sweep.py --shard ${{ matrix.shard }}
+      - name: Preserve the exact candidate or bounded search receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w04-c181-centers-${{ matrix.shard }}-${{ github.run_id }}
+          path: research/math-fleet/workers/w04/runs/20261204T015844Z-a354457-completion/mo316208-support/native-center-sweep-0354/results/
+          if-no-files-found: warn
+          retention-days: 30
