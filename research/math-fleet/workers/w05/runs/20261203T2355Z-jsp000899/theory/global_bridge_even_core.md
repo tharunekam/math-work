@@ -1,0 +1,42 @@
+# Rational recovery from any even half of a smallest counterexample
+
+Let a smallest planar general-position counterexample have $n=2d+2$ sites and $d$ distinct positive distances. Suppose $m=d+1=2k$ is even, with $k\ge5$. For every $m$-site subset $B$, every full squared distance belongs to the field $F$ generated over the rationals by the squared distances within $B$. Moreover all sites have affine coordinates in $F$ relative to any triangle of $B$.
+
+Use the affine basis and invertible Gram form of the [arbitrary-core proof](global_bridge_recovery.md). If any outside site already has both affine coordinates in $F$, adjoining this one point gives a core of $d+2$ whose squared distances stay in $F$. The arbitrary-core theorem then recovers every site in $F$. Suppose henceforth that all $m$ outside sites fail this test.
+
+Let $e$ be the number of lengths in $B$. Minimality gives $e\ge k$. For an outside point $y$, at most two distances to anchors of $B$ can have squared value in $F$. Otherwise three noncollinear anchors with $F$-valued squared distances recover $y$. No length to $B$ can occur three times, since three equidistant anchors recover $y$ as a circumcenter. In particular the $2k$ anchors include at most two hits using the old palette, and at most $2(d-e)\le2k-2$ other hits. All inequalities must be equalities. Thus $e=k$, exactly two anchor hits use old colors, and each of the $k-1$ missing colors occurs twice. Every missing squared value is outside $F$.
+
+## Parallel pairs force a regular core
+
+The perpendicular bisectors of the $k-1$ pairs of anchors showing repeated missing colors are lines over $F$ passing through $y$. They coincide on a single line $L_y$, since two nonparallel such lines would recover $y$ in $F$. The line obtained by differencing the two $F$-valued squared distances at the remaining anchors also passes through $y$ and must coincide with $L_y$. Thus $B$ is partitioned into $k$ pairs with parallel joining segments, all perpendicular to $L_y$. For the $k-1$ missing-color pairs the actual segment midpoints lie on $L_y$.
+
+For a fixed pair direction the pairing is unique since no three sites are collinear. Each of the two extreme support lines parallel to that direction contains a pair of $B$ sites and defines a hull edge. There are at most $h(B)/2$ such directions, where $h(B)$ is the number of hull vertices of $B$. In a fixed direction there can be only one axis $L_y$ since it contains at least $k-1>k/2$ of the $k$ midpoints and two different candidate axes would be parallel and disjoint. Each axis contains at most two outside sites by general position. Their count therefore satisfies $m\le h(B)\le m$. Equality forces every core site onto its hull, every side direction of the hull to occur as a pair direction, and exactly two outside sites on each of its $k$ axes.
+
+Number the core vertices counterclockwise $v_i$ modulo $2k$ and write $e_i=v_{i+1}-v_i$. For the direction of $e_i$ each pair has indices $(i-j,i+1+j)$ for $0\le j<k$. Indeed the extreme support line through side $i$ is followed on either boundary chain by strictly increasing perpendicular projection until the opposite support side. Each projection level is occupied by two vertices, one per chain, forcing the stated pairing. Consequently both $e_{i-1}+e_i+e_{i+1}$ and the sum of the five consecutive edges from $e_{i-2}$ to $e_{i+2}$ are parallel to $e_i$. Hence
+\[
+ e_{i-1}+e_{i+1}=a_i e_i,\qquad e_{i-2}+e_{i+2}\ \parallel\ e_i
+\]
+for a real $a_i$. Substituting the first recurrence at $i-1,i,i+1$ into the second shows that $(a_{i-1}-a_{i+1})e_{i-1}$ is parallel to $e_i$. Adjacent sides are independent, so $a_i$ depends only on parity.
+
+For each $i$, the index reversal $v_j\mapsto v_{2i+1-j}$ extends to an affine transformation. Its required linear part takes $e_j$ to $-e_{2i-j}$, and these target vectors satisfy the same recurrence just proved because $a_{2i-j}=a_j$. Mapping two successive independent side vectors defines the linear part and then all others follow. Translating the image of $v_0$ fixes the affine map. The map exchanges the two members of each paired chord, and therefore fixes each paired midpoint. These midpoints are distinct because their perpendicular projections are distinct. The fixed set is a line, since the nonidentity affine map fixes two points and cannot fix three noncollinear points. It is $L_y$, which contains at least two paired midpoints. The map is a Euclidean reflection because it fixes that line pointwise and reverses a nonzero vector perpendicular to it.
+
+All such reflections preserve the centroid $O$ of $B$. Two consecutive reversals compose to a rotation advancing the boundary index by two, of order $k$. Each parity class of indices is a full regular $k$-gon about $O$, and a reversal interchanges them, so the two radii are equal. They are disjoint, with relative phase $\phi$ not a multiple of $2\pi/k$. No internal squared chord length of either $k$-gon can equal a cross chord length, since equality of the two cosines would force that excluded congruence. Unless $\phi$ is a half-step modulo $2\pi/k$, the $k$ cross cosines are all distinct and would already exhaust the $k$ allowed lengths without any internal chord. The phase must be a half-step. Therefore $B$ is a regular $2k$-gon.
+
+## Near coincidence of the spoke spectra
+
+Each axis is now one of the $k$ edge-midpoint symmetry lines of $B$. The outside points on these axes have positive radius about $O$, as $O$ itself is an $F$-point. Let $R$ be the circumradius of $B$. The $k$ distinct squared spokes from an outside point at radius $r>0$ have the form
+\[
+ R^2+r^2+2Rr\,T,\qquad
+ T=\left\{\cos\frac{(2j+1)\pi}{2k}:0\le j<k\right\}.
+\]
+The cosine sign is immaterial because $T=-T$. The axis type and the antipodal symmetry of $B$ give this same $T$ on either ray of every axis. Each spoke set consists of the same $k-1$ missing colors and one old color. Thus every two of these positive affine copies of $T$ share at least $k-1$ elements.
+
+We check that two such copies must be equal. It suffices to consider $f(t)=at+b$ with $a>0$ and $|T\cap f(T)|\ge k-1$. If the intersection is all $k$ points, order preservation makes $f$ the identity on $T$. Suppose it is exactly $k-1$. On $T$ draw $t\longrightarrow f(t)$ whenever its image also belongs to $T$. This partial injection has $k-1$ edges and exactly one noncyclic path component, with isolated vertices counted as paths. A positive affine map has no cycle other than fixed points. If $a=1$ and $b\ne0$, the one path contains all points in arithmetic progression. This is impossible because adjacent gaps in the sorted $T$ are proportional to $\sin(j\pi/k)$ for $1\le j<k$, and are not all equal.
+
+For $a\ne1$ there is at most one fixed point. Every nonfixed orbit is monotone and lies strictly on one side of that fixed point. If it is present in $T$, it is therefore an extreme element of $T$ and the single path contains the other $k-1$ elements. Otherwise the path contains all $k$. In either case the gaps along the sorted path are strictly monotone, since they form a positive geometric progression with ratio $a$ or $1/a$ different from one. The full sorted gap list of $T$ is palindromic by $T=-T$. Gaps with indices 2 and $k-2$ are distinct positions when $k\ge5$ and both lie inside the path even if one extreme point has been removed. They cannot be both equal and strictly ordered. This proves the assertion.
+
+All spoke sets therefore coincide. As their spans equal $2Rr$ times the positive span of $T$, the outside radii $r$ are all equal. Each of the $k$ axes contains two distinct outside points, so these must be the two opposite points at that radius. Together they form a second concentric regular $2k$-gon at half-step phase to $B$.
+
+Let $P$ be the $k$-element squared palette of $B$. The exterior polygon has internal squared palette $(r/R)^2P$. There are only $k-1$ missing colors, so some member of this second palette belongs to $P$. Consequently $(r/R)^2\in F$. Every member of $(r/R)^2P$ is now in $F$, whereas every missing squared value is outside $F$. Hence $(r/R)^2P=P$. Comparing maxima gives $r=R$. The whole set would be a regular $4k$-gon with $2k=d+1$ distances, a contradiction.
+
+Thus at least one outside site has affine coordinates in $F$, and the one-site augmentation at the start proves the theorem. The argument removes the possible quadratic extension for even $d+1\ge10$. It does not treat odd $d+1$, or the freedom to vary the core itself.

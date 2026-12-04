@@ -1,0 +1,17 @@
+# The largest diameter degree in a minimum counterexample
+
+Suppose $S$ is a minimum counterexample to the planar no-three-collinear distinct-distance statement, with $2d+2$ sites and $d\ge8$ positive distances. Every vertex of its diameter graph has degree at most $\lfloor(2d+4)/3\rfloor$.
+
+More generally, in any finite planar $d$-distance set an incident diameter degree $k$ with $3k\ge2d+5$ forces the entire diameter graph to have a cover of at most two vertices. This implication does not require the set to have minimum cardinality or to have no collinear triple.
+
+Place the chosen vertex $x$ at zero, normalize the diameter to one and write $A$ for the arguments of its $k$ unit neighbors on their common arc of width at most $\pi/3$. Let $g$ be the number of chord lengths among those neighbors. All positive angular differences on this arc are in one-to-one correspondence with the chord palette, so $|A-A|=2g+1\le2d+1\le3k-4$. By the [real-angle consequence of Lev–Smeliansky Lemma 1](../color_cover_induction/linear_connectivity.md), after a rotation the angles belong to $\{0,\theta,\ldots,M\theta\}$, with both endpoints occupied, $M\theta\le\pi/3$ and $M\le2g+1-k$. Thus there are $h=M+1-k\le2g+2-2k$ unoccupied grid positions. Every old chord has a distinct positive integer multiple of $\theta$ as its unit-circle angular separation. At most $e=d-g$ global lengths lie outside this old palette.
+
+Take any further point $y\ne x$. Its radius $r$ is strictly between zero and one. Suppose its distances to the $k$ neighbors are all distinct. At most $e$ of those distances lie outside the old palette. Delete the corresponding positions, along with the $h$ original holes, from the ordered grid. The retained positions form at most $h+e+1$ consecutive runs. On each run the [strict angular contraction](../diameter_degree/sharp.md) makes all the effective chord angles identical: they are integer multiples of $\theta$, with consecutive differences of magnitude less than $\theta$. By the assumed distinctness every run has at most one position. Hence
+\[
+ k\le e+(h+e+1)\le 2d-2k+3,
+\]
+contradicting $3k\ge2d+5$. Thus $y$ is equidistant to some two unit neighbors and lies on their perpendicular bisector. Its ray must point towards their angular midpoint. The opposite ray would form an obtuse angle with one of the two unit neighbors, giving distance greater than the unit diameter. The positive ray lies within the original occupied arc. It follows that every nonzero point of $S$ is in this closed cone of angle at most $\pi/3$.
+
+Consider any two nonzero points in this cone, at radii $0<r\le R\le1$. Their squared distance is at most $R^2+r^2-Rr\le R^2$. It is strictly less than one if either radius is below one. A unit distance between two unit neighbors requires angular separation $\pi/3$, so only the pair of extreme occupied angles can give such a diameter. Every other diameter meets $x$. Thus at most $x$ and one extreme unit neighbor cover all diameter edges. In a minimum counterexample, deleting this cover would leave at least $2d$ sites with at most $d-1$ distances. This proves the degree bound.
+
+The obstruction puts no restriction on a diameter matching, whose maximum degree is one. The independent rank-and-connectivity conditions and the odd-cycle theorem do not themselves require any diameter vertex of large degree. The bound is a necessary property of a counterexample, rather than a contradiction in all possible diameter graphs.

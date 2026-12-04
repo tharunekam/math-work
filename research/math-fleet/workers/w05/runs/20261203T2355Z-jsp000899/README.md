@@ -66,3 +66,5 @@ Seventh checkpoint: FINITE-THEOREM-CHECKPOINT.md records the sharp unrestricted 
 Eighth checkpoint: UNIFORM-RESULTS-CHECKPOINT.md adds Lean-verified exclusions for203 explicit patterns, the reviewed all-orders theorem for two arbitrary complete regular polygons, uniform circle and bounded-rank results, and independent integer certificates. The unrestricted original target remains open, unsubmitted and unmerged.
 
 Ninth checkpoint: STRUCTURAL-RESULTS-CHECKPOINT.md records the fifth actual Lean helper pass, analytic odd-cycle rigidity from thirteen, independently reviewed minimal-counterexample restrictions, and the common-palette compatibility obstruction. The original target remains unsolved, unsubmitted and unmerged.
+
+Tenth checkpoint: RECONSTRUCTION-DIAMETER-CHECKPOINT.md preserves reviewed arbitrary/half-core field reconstruction, sharp and sparse diameter-star restrictions, regular-cycle attachment bounds, all-endpoint chains, and the rich-circle rank/surplus theorem. Original target remains open; five partial Lean helpers remain checked.
