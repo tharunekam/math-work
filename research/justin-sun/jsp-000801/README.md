@@ -1,6 +1,25 @@
 # JSP-000801 / Erdős 963: active research
 
-## Completed fixed-threshold result
+## Completed fixed-threshold results
+
+Every **15 distinct positive odd integers contain a dissociated six-element
+subset**. This threshold is sharp: the fourteen odds
+1,3,5,7,9,11,13,15,17,19,21,23,27,29 have dissociated dimension five.
+All 38,225 fixed systems passed independent exact checks. Independent flat
+inventories, complete menu comparisons in ranks zero through three, and the
+separate finite rank-four search close every case at arbitrary integer heights.
+The [complete sharp proof archive](theorem15/README.md), all checked components,
+and independent receipts are preserved in this branch.
+
+Every **8 distinct positive odd integers contain a dissociated five-element
+subset**. The seven odds 1,3,5,7,9,11,13 show sharpness. The complete theorem
+has also compiled in Lean using the actual `AddDissociated` predicate and only
+the standard axiom footprint. Independent clean replay passed all seventeen local modules. The immutable
+Lean packet is in [verified-odd8](verified-odd8/README.md), and the independent
+compiler receipt is in `review/odd8-lean-clean/RECEIPT.json`. The direct computational proof and
+review are in `theory/odd8` and `review/ODD8_REVIEW.md`.
+
+## Earlier integrated milestone
 
 Every 18 distinct positive odd integers contain a dissociated six-element
 subset: all 64 subset sums of those six elements are different. The proof
@@ -16,6 +35,11 @@ therefore holds through cardinality 127.
 
 Read the [theorem, complete proof and verification package](theorem18/README.md)
 and the [comparison with pinned prior work](theorem18/PRIOR_WORK.md).
+The eighteen-odd archive and Lean maximum-basis lemmas were integrated through
+[math-work PR 111](https://github.com/tharunekam/math-work/pull/111), merge
+`ebbb5cad54167cd250528d581b6a1e7834dd25a5`. The receipt is in
+`research-integrations/PR111.json`.
+
 The complete all-cardinality catalog conjecture remains **unresolved**.
 No prize submission, award, or external acceptance is claimed.
 
@@ -28,7 +52,7 @@ reals, its connection to the actual `Erdos963.f` floor statement, and an
 attributed regression on Arévalo's previously published 24-positive example.
 Their reported axioms are within `propext`, `Classical.choice`, `Quot.sound`.
 
-The new eighteen-odd theorem has **no end-to-end Lean proof yet**. Its research
+The new fifteen-odd and eighteen-odd theorems have **no end-to-end Lean proof yet**. Their research
 verification is the exact computation and mathematical reduction in the frozen
 package. Formalization of the maximum-sum basis, signed representations,
 exchange steps, and certificate soundness is continuing. The conditional
@@ -43,8 +67,8 @@ JSP-000899 work remains with its owners. This branch preserves the full
 research history, checked sources, receipts, and inconclusive searches.
 
 The current directions are the next dimension, the unrestricted argument,
-and formal verification of the new finite-threshold proof. Sharper dimension-five
-computations are kept distinct until their own independent coverage checks pass.
+and formal verification of the new finite-threshold proofs. Producer-only
+extremal classification work is kept distinct until independent review passes.
 The 32-positive counterexample search is closed by the eighteen-odd theorem;
 its three earlier SMT timeouts remain archived as inconclusive historical runs.
 
